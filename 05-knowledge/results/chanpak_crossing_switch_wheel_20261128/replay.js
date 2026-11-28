@@ -81,6 +81,9 @@ function decode(N,M,R,C){
  return {a,b,h};
 }
 
+module.exports={prep,decode};
+if(require.main===module){
+
 let checks=0;const samples={};
 for(const M of [...Array.from({length:90},(_,i)=>BigInt(i+1)),116n,232n,792n,841n,2310n]){
  const C=prep(M),N=C.P**6n;
@@ -94,3 +97,5 @@ for(const M of [...Array.from({length:90},(_,i)=>BigInt(i+1)),116n,232n,792n,841
 function abs(x){return x<0n?-x:x;}
 assert(checks===285 && samples["792"].K===910 && samples["841"].K===12292);
 console.log({checks,samples});
+
+}
