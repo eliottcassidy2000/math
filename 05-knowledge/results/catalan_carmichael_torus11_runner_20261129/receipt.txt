@@ -1,0 +1,5 @@
+speeds, margin, witness: (2, 3, 5, 7) 1/4 1/4
+speeds, margin, witness: (2, 3, 8, 9) 4/11 2/11
+speeds, margin, witness: (2, 3, 5, 7, 8, 9) 2/11 1/11
+kernel first split over F_ 1024 ; inverse pairs over F_ 32
+Frobenius cycle on the 5 inverse pairs: [1, 2, 4, 3, 5]
