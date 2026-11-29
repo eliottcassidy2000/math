@@ -1,0 +1,50 @@
+# The minimum tournament containing a marked Moore graph
+
+**PROVED.** Let \(G\) be a finite simple triangle-free graph of minimum degree at least two. In a tournament \(T\), mark distinct directed simple odd cycles \(C_v\), one per vertex of \(G\), with \(C_u\) and \(C_v\) sharing a site exactly when \(uv\) is an edge. Write \(D\) for the even-degree vertices of \(G\) and \(\nu\) for maximum matching size. The minimum possible order of \(T\) is
+\[
+                   |E(G)|+|D|-\nu(G[D]).
+\]
+If \(G\) has odd minimum degree \(d\ge3\), **every** such tournament also satisfies the coefficientwise bound
+\[
+ I(\Omega(T),x)\ \succeq\ I\!\left(G,\left(\frac{d-1}{2}\right)^2x\right).
+\]
+Here \(I\) counts independent sets by size and \(\Omega(T)\) has a vertex for each directed odd cycle, adjacent when their supports meet. The full tournament path count equals \(I(\Omega(T),2)\). The older induced-universality construction gave an upper bound for a particular embedding with extra private triangles. The order formula optimizes over all hosts and the replacement inequality applies to all hosts. [THM-5090, induced carriers](../../../01-canon/theorems/THM-5090-universal-induced-odd-cycle-carriers-and-positive-completion-tax.md) · [THM-4940, packing counts](../../../01-canon/theorems/THM-4940-odd-cycle-packing-counts-in-every-base.md)
+
+## One contact per edge and the cost of odd lengths
+
+Each tournament site belongs to at most two marked cycles, by triangle-freeness. For every edge \(uv\) choose one site in \(C_u\cap C_v\). These representatives are distinct. A marked cycle indexed by \(v\in D\) already contains an even number of representatives and needs at least one further site. One further site covers either one even-degree vertex or two adjacent even-degree vertices. Covering all of \(D\) by edges and singletons costs at least \(|D|-\nu(G[D])\). Indeed remove redundant choices in a minimum cover. Its edge components are stars, since every edge must have a private endpoint. One edge from every nonsingleton component forms a matching, and each such component saves one choice over the singleton cover.
+
+Conversely take one site per edge. Double the site of each edge of a maximum matching in \(G[D]\) and give each remaining member of \(D\) one private site. Each vertex of \(G\) now has an odd number of incident sites, at least three. Give them a cyclic order, prescribing the forward orientation along it. Two marked cycles can both constrain the same unordered site pair only at a doubled contact. Each marked cycle contains at most one such pair. Put its two sites consecutively in the same order at both ends of the doubled edge. All orientations are consistent. Orient the remaining pairs arbitrarily. This realizes the exact optimum.
+
+| Marked graph | Minimum host order |
+|---|---:|
+| Degree-two Moore graph \(C_{2r+1}\), \(r\ge2\) | \(3r+2\) |
+| Petersen graph | 15 |
+| Hoffman–Singleton graph | 175 |
+| Degree-57 diameter-two Moore graph, if it exists | 92,625 |
+
+At the optimum for a graph with all degrees odd and at least three, the marked cycles give precisely a cyclic order of the incident edges at each vertex of \(G\). In the language of graph embeddings this is a rotation system. With sites canonically labeled by the edges of \(G\), the number of **marked** minimum-order tournaments is exactly
+\[
+ \left(\prod_v(\deg(v)-1)!\right)2^{\binom{|E|}{2}-2|E|}.
+\]
+Each rotation system prescribes \(\sum_v\deg(v)=2|E|\) distinct tournament arcs. Two different vertex stars cannot prescribe the same arc because two distinct edges of a simple graph have at most one common endpoint. Every remaining pair is free. A tournament admitting several marking systems is counted once per marking. This describes the information the minimal representation retains and the number of orientations forgotten by the marked graph.
+
+The degree-two triangle \(C_3\) at diameter one lies outside the triangle-free hypothesis but obeys the same numerical formula. Four sites allow at most two directed triangles (each of the four triples contributes according to the score sequence), and no longer odd cycle. The regular five-site tournament has at least three directed triangles, necessarily pairwise intersecting. Its least marked host therefore has five sites. At diameter two the graph is \(C_5\) and the formula gives eight.
+
+**Leaves and isolated vertices.** For every nonempty triangle-free graph the exact formula is \( |E|+\sum_v r_v-\nu(G[R])\), where \(r_v\) is the difference between \(\deg(v)\) and the smallest odd integer at least \(\max(3,\deg(v))\), taking this difference as nonnegative, and \(R=\{v:r_v>0\}\). Thus isolated vertices need three sites and leaves need two beyond their designated contact. For the lower bound choose exactly \(r_v\) extra sites to credit at each vertex. A doubly credited site gives an edge of \(G[R]\). Off isolated \(K_2\) components these doubly credited edges form a matching. Indeed every nonleaf in \(R\) with a neighbor has capacity one, and a leaf has a unique neighbor which can credit at most one such site. An isolated \(K_2\) component requires at least four sites since three sites carry at most one directed triangle, giving the claimed bound there as well. Distinct components use disjoint sites. Double one contact on each edge of a maximum matching in \(G[R]\) and give each vertex its outstanding demand in private sites. The same consistent cyclic orders realize the bound, including the strong four-site host for \(K_2\). This recovers the previous optimum of \(3d\) for stars \(K_{1,d}\), \(d\ge2\). [Earlier star optimum](../chanpak_cross_problem_theorems_20261114/CONFLICT_GRAPHS.md)
+
+## How many cycles must be added
+
+**Color lemma.** Give the sites of a strong tournament \(c\) nonempty colors. For each \(3\le l\le c\) it has at least \(c-l+1\) distinct directed \(l\)-cycles meeting two or more colors. To see this, induct on the tournament order. When the order is \(l\) all colors differ and a Hamilton cycle suffices. Otherwise remove a vertex \(w\) leaving a strong subtournament, using Moon's strong deletion theorem. If the color of \(w\) survives, the smaller tournament alone gives the required bound. If the color disappears, the smaller tournament supplies at least \(c-l\) mixed cycles (a vacuous bound when \(c=l\)). Moon's vertex-pancyclicity gives a further \(l\)-cycle through \(w\). Its unique color makes this cycle mixed. [Moon, *On Subtournaments of a Tournament*, Theorems 1 and 2](https://doi.org/10.4153/CMB-1966-038-7)
+
+Inside the strong subtournament induced by \(C_v\), color a site by the other marked cycle containing it, and use one further color for private sites if needed. There are at least \(\deg(v)\) colors. Any mixed cycle in this subtournament is contained in no other marked support. In particular these alternatives at different marked vertices are distinct as directed cycles. When a set of marked vertices is independent, every choice of one alternative at each of them has disjoint supports, and the alternatives determine the original marked vertices uniquely. Summing the color lemma over \(l=3,5,\ldots,d\) gives \(1+3+\cdots+(d-2)=((d-1)/2)^2\) alternatives per vertex, proving the polynomial inequality. One may use the individual degrees instead, with local weight \(\sum_{3\le l\le\deg(v),\ l\text{ odd}}(\deg(v)-l+1)\).
+
+Thus an induced degree-57 Moore copy forces at least \(3250\cdot784=2{,}548{,}000\) directed odd cycles and a Hamiltonian-path count of at least \(I(G,1568)\). This statement concerns every coefficient, so it retains information even when one forgets the Hamiltonian-path specialization. The older classification shows that every triangle-free *full* conflict graph is a disjoint union of singletons and isolated edges. In particular none of the Moore graphs in the table is a full conflict graph. [Triangle-free full conflict graphs](../session313_zeckendorf_target_selection_20261113/FIBONACCI_CONFLICT.md)
+
+## Connectivity in the smallest hosts
+
+For connected \(G\), the union of the marked cycles belongs to one strong component. Hence the order lower bound applies to the size of a single strong component. At degree 57 Busch's strong-tournament minimum already gives \(H(T)\ge 3\cdot5^{30874}\) from 92,625 sites. In comparison the marked graph alone has \(I(G,2)\le3^{3250}\). Busch's exact minimum is monotone and disjoint strong components contribute multiplicatively. [Busch, *A note on the number of Hamiltonian paths in strong tournaments*](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v13i1n3) · [THM-1370, strong floors and the 7/21 omissions](../../../01-canon/theorems/THM-1370-h-spectrum-omits-7-21-all-n.md)
+
+For a diameter-two Moore graph of odd degree \(d\ge3\), every smallest host is **2-vertex-strong**. At the optimum each tournament site is exactly one edge \(uv\) of \(G\). In \(G-\{u,v\}\) put \(A=N(u)\setminus\{v\}\) and \(B=N(v)\setminus\{u\}\). Each \(a\in A,b\in B\) has one common neighbor, since an edge \(ab\) gives a square. These common neighbors are all different by girth five. Together with \(A,B\) they exhaust the remaining \(d^2-1\) vertices, so the subdivided \(K_{d-1,d-1}\) on these sites connects the deletion. After deleting the tournament site \(uv\), the marked cycles indexed by the vertices outside \(\{u,v\}\) therefore still form a connected union of directed cycles. They cover every remaining tournament site, since every edge besides \(uv\) has an endpoint outside \(\{u,v\}\). The remaining tournament is strong. The universal connectivity guarantee is sharp. At any chosen site \(uv\) the cycle prescriptions force exactly two in-neighbors, one from each endpoint's cycle. Orient all free pairs out of that site and deleting its two in-neighbors destroys strong connectivity.
+
+The existence of such marks is a graph-realization predicate. It forces many positive contributions to a tournament count. Proving a new forbidden value would require ruling out that integer in every tournament, including hosts without those marks.
