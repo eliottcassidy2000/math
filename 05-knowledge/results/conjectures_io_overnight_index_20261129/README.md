@@ -1,5 +1,7 @@
 # Conjectures.io overnight session, November 29, 2026
 
+**Follow-up:** [Exact failure density and the sharper square-phase bound](../erdos11_exact_density_square_phase_refinement_20261129/README.md) improve the bound below to \(10^{-816}\) and credit Sun–Zhao for the unconditional finite-cover equivalence. The original overnight estimates and argument are retained below.
+
 Ten catalog problems touched, including one extension to an existing counterexample method. These are partial mathematical results, restricted-model theorems, and computational certificates. No full open problem is claimed closed; nothing was submitted or formalized in Lean.
 
 | Target | Result and proof notes |
