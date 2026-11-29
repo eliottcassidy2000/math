@@ -8,6 +8,7 @@
 #include <fstream>
 #include <iostream>
 #include <memory>
+#include <numeric>
 #include <string>
 #include <vector>
 
@@ -337,8 +338,51 @@ struct CyclicChart {
 
 #include "translation_cut.hpp"
 
+int improve_star(CyclicChart& chart, int center) {
+    auto search = std::make_unique<StarWord>(chart, center);
+    search->solve(3);
+    if (search->best_delta >= 0) return 0;
+    for (int j = 0; j < degree; ++j)
+        if (j != center) chart.set(center, j, search->best[j]);
+    return search->best_delta;
+}
+
+int resume_stars(int argc, char** argv) {
+    if (argc != 7) return 2;
+    std::ifstream input(argv[2], std::ios::binary);
+    CyclicChart chart;
+    for (int i = 0; i < degree; ++i) for (int j = i + 1; j < degree; ++j) {
+        int phase = input.get();
+        if (phase < 0 || phase >= 56) return 2;
+        chart.set(i, j, phase);
+        for (int x = 1; x < 56; ++x)
+            if (input.get() != (phase + x) % 56) return 2;
+    }
+    state = std::stoull(argv[3]);
+    int rounds = std::stoi(argv[4]), sweeps = std::stoi(argv[5]);
+    std::array<int,degree> centers;
+    std::iota(centers.begin(), centers.end(), 0);
+    for (int r = 0; r < rounds; ++r) {
+        for (int k = degree - 1; k > 0; --k)
+            std::swap(centers[k], centers[random_below(k + 1)]);
+        if (sweeps) chart.optimize(sweeps);
+        int expected = chart.base_squares();
+        for (int center : centers) expected += improve_star(chart, center);
+        assert(chart.base_squares() == expected);
+    }
+    Graph graph;
+    graph.chart_seed(chart.a);
+    assert(graph.independent_square_count() == 56 * chart.base_squares());
+    std::ofstream output(argv[6], std::ios::binary);
+    for (int i = 0; i < degree; ++i) for (int j = i + 1; j < degree; ++j)
+        for (int x : graph.matching(i,j)) output.put(static_cast<char>(x));
+    std::cout << "Final disjointness squares " << graph.squares << std::endl;
+    return output ? 0 : 1;
+}
+
 int main(int argc, char **argv) {
     std::string mode = argc > 1 ? argv[1] : "interval";
+    if (mode == "resume-star") return resume_stars(argc, argv);
     bool word = mode == "star";
     bool cut = mode == "cut" || word;
     bool exact = mode == "assignment" || mode == "early" || cut;
@@ -355,14 +399,9 @@ int main(int argc, char **argv) {
                 if(word){
                     int improvements=0;
                     for(int w=0;w<degree;++w){
-                        auto search=std::make_unique<StarWord>(chart,w);
-                        search->solve(3);
-                        if(search->best_delta<0){
-                            for(int j=0;j<degree;++j)if(j!=w)
-                                chart.set(w,j,search->best[j]);
-                            before+=search->best_delta;
-                            ++improvements;
-                        }
+                        int delta = improve_star(chart, w);
+                        before += delta;
+                        if (delta < 0) ++improvements;
                     }
                     assert(chart.base_squares()==before);
                     std::cout<<"star word round "<<u+1<<" improvements "<<improvements<<" squares "<<56*before<<std::endl;

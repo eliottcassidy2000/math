@@ -8,6 +8,8 @@
 
 **PROVED with finite-exact coefficients.** Take any of these pairs and any vertex outside the reversed edge. Replace that vertex in both tournaments by the same transitive tournament of size \(k\), with all external adjacencies inherited. For every integer \(k\ge2\), the resulting Hamiltonian path counts differ by an absolute amount other than two. This leaves multi-site substitutions and other receivers open.
 
+The midpoint 11,866 is \(1\bmod3\), as required by the earlier perfect-number search. Reducing all eleven midpoints modulo 24 gives exactly \(\{0,6,8,10,12,18,20,22\}\). An even perfect number \(2^{p-1}(2^p-1)\) for odd \(p\ge5\) is zero modulo 8 and one modulo 3, hence 16 modulo 24. This excludes precisely these uninflated Petersen flips from matching even the midpoint residue at exponent 61. [Earlier local-to-global target question](../chanpak_apex_flip_local_global_20261122/README.md)
+
 ## A certificate explaining the change of two
 
 Label the Petersen vertices \(0,\ldots,9\) by the two-subsets of \(\{0,1,2,3,4\}\) in lexicographic order. Disjoint sets are adjacent. Bit \(j\) in row \(i\) means \(i\to j\). The tournament with 11,865 directed Hamiltonian paths has outgoing rows

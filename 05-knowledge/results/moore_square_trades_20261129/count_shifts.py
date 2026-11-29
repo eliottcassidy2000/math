@@ -1,4 +1,5 @@
 """Expand a reciprocal cyclic chart's squares via its path multiplicities."""
+import sys
 from collections import Counter
 from itertools import combinations
 from math import comb
@@ -25,6 +26,9 @@ def census(path):
 
 
 if __name__ == '__main__':
-    result = census(Path(__file__).with_name('shifts_785680.txt'))
-    print('Disjoint triples and disjointness squares:', *result)
-    assert result == (0, 785_680)
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name('shifts_778680.txt')
+    triples, squares = census(path)
+    print('Disjoint triples and disjointness squares:', triples, squares)
+    assert triples == 0
+    if len(sys.argv) == 1:
+        assert squares == 778_680

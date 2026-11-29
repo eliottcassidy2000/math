@@ -196,6 +196,18 @@ int main(int argc, char **argv) {
         std::cout<<"Coupled "<<epoch+1<<" squares "<<sq<<" trades "<<changed<<std::endl;
         if(!changed)break;
     }
+    // Optional pinned strips preserve two explicit return permutations at branch 0.
+    if (argc > 6) {
+        if (argc != 8) return 2;
+        int i = std::atoi(argv[6]), j = std::atoi(argv[7]);
+        if (i < 3 || i >= j || j >= d || epochs != 0) return 2;
+        auto pinned = [i,j](std::pair<int,int> ends) {
+            auto [a,b] = ends;
+            return (a == 0 && (b == 1 || b == 2 || b == i || b == j))
+                || (a == 1 && b == 2) || (a == i && b == j);
+        };
+        pairs.erase(std::remove_if(pairs.begin(), pairs.end(), pinned), pairs.end());
+    }
     const int tie_rounds=argc>5 ? std::atoi(argv[5]) : 0;
     long long neutral=0, positive=0;
     for(int t=1;t<=tie_rounds;++t) {
