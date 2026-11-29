@@ -1,0 +1,10 @@
+inverse-pair normal basis: [1021, 516, 144, 264, 96] ; polynomial: [1, 1, 1, 0, 1, 1]
+branch exponent: 1 field size: 2 points: 3
+branch exponent: 2 field size: 2 points: 3
+branch exponent: 1 field size: 4 points: 5
+branch exponent: 2 field size: 4 points: 5
+branch exponent: 1 field size: 32 points: 33
+branch exponent: 2 field size: 32 points: 33
+branch exponent: 1 field size: 1024 points: 1345
+branch exponent: 2 field size: 1024 points: 1345
+Hermitian curve over 1024: 32769
