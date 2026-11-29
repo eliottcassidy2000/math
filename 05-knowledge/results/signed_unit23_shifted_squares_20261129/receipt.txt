@@ -1,0 +1,7 @@
+signed cubic window and literal unit lifts: [(15, 1), (16, 1), (17, 22)] {15: [38], 16: [], 17: [362]}
+23-adic precision of 2 and 9/4: 1, 2
+H=23 rail residue frequencies: [6, 4, 6, 4, 0, 3, 4, 7, 5, 6, 6, 6, 5, 6, 6, 4, 6, 5, 6, 4, 8, 8, 6]
+runner grid: 23 7/23 [2, 21]
+runner grid: 32 15/32 [1, 31]
+runner grid: 36 5/12 [1, 35]
+reduced forms of discriminant -23: [(1, 1, 6), (2, -1, 3), (2, 1, 3)]
