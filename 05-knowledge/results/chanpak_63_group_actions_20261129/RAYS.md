@@ -1,0 +1,35 @@
+# When the factor seven first appears as an actual symmetry
+
+For every \(k\ge2\) there is a tournament with \(7\cdot3^k\) Hamiltonian paths. At \(k=2\) none has an automorphism of order seven. At every \(k\ge3\) such an automorphism is possible, but becomes rare as the number of vertices increases. The exact leading rarity differs by a factor of seven depending on whether one samples isomorphism classes or labeled tournaments.
+
+## The second threshold of a prime ray
+
+**PROVED.** Fix an odd prime \(r\ne3\). Write \(t\) for the least \(i\ge0\) for which \(r3^i\) is attainable, and \(s\) for the least \(i\) for which a tournament of this height has an automorphism of order \(r\). Assume both thresholds are finite. Let \(C_t\) be the number of strong isomorphism classes at \(r3^t\). Let \(D_s\) count just the strong classes at \(r3^s\) with an order-\(r\) automorphism. For fixed \(k\ge s\), take the uniform distribution on the \(n\)-vertex isomorphism classes of height \(r3^k\). As \(n\to\infty\),
+\[
+\Pr(r\mid |\operatorname{Aut}(T)|)\ \sim\
+\frac{D_s}{C_t}\frac{(k-t)!}{(k-s)!}\,n^{-(s-t)}.
+\]
+Consequently the exponent of the decay recovers exactly the number of multiplications by three between the first attained height and the first height admitting that symmetry. This applies also when the exponent is zero.
+
+To see this, order a tournament's strong components by their mutual arcs. Its height is the product of the component heights. Its automorphism group is the direct product of the component groups because the linear order has trivial automorphism group. A nontrivial automorphism acts freely on Hamiltonian paths, so the order of every component group divides its height. There is exactly one component with height divisible by \(r\). Every remaining nonsingleton component has height \(3^j,\ j\ge1\). Only a directed triangle can give \(3\). In particular a symmetry of order \(r\) must occur in the unique \(r\)-bearing component. At the first ordinary or symmetric height, removing all singleton components leaves just that strong component. The number of candidate strong classes at any fixed height is finite by the strong minimum as a function of order. [Strong-component series on a ternary ray](../chanpak_third_ternary_chain_shadow_20261127/README.md) · [Busch’s strong minimum](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v13i1n3/pdf)
+
+An ordered list of \(m\) nonsingleton components on \(b\) vertices admits exactly \(\binom{n-b+m}{m}\) ways of inserting singleton components to reach order \(n\ge b\). The maximum length is \(k-t+1\). Equality requires one first-height component and \(k-t\) triangles. There are \(C_t(k-t+1)\) such lists, since the exceptional component can occupy any position. Lists of smaller length contribute lower-degree polynomials. Thus the denominator has leading term \(C_t n^{k-t+1}/(k-t)!\). Replacing \(t,C_t\) by \(s,D_s\) gives the numerator. [Fixed-count multiplicity law](../chanpak_collatz_mrb_fibers_20261116/SCC_MULTIPLICITY.md)
+
+For the uniform distribution on **labeled** tournaments conditional on the same height, replace \(C_t,D_s\) by the sums of \(1/|\operatorname{Aut}|\) over their respective strong classes, and multiply the displayed ratio by \(3^{s-t}\). Indeed an isomorphism class has \(n!/|\operatorname{Aut}|\) labelings, and each additional triangle contributes a factor of three to its group order.
+
+## The probabilities at five and seven
+
+| Prime factor \(r\) | First ordinary height | First height with order-\(r\) symmetry | Fraction of isomorphism classes at \(r3^k\), to leading order | Fraction of labeled tournaments, to leading order |
+|---:|---:|---:|---:|---:|
+| 5 | 5 | 15 | \(k/n\), \(k\ge1\) | \(3k/(5n)\) |
+| 7 | 63 | 189 | \((k-2)/(2n)\), \(k\ge3\) | \((k-2)/(14n)\) |
+
+For five the first ordinary class is the rigid strong tournament of order four. The first symmetric class is the regular five-vertex tournament, with automorphism group of order five. For seven there are two converse strong classes at 63, both rigid. At 189 the only strong class with sevenfold symmetry is the Paley tournament on seven vertices, with automorphism group of order 21. These data give the four constants in the table. At fixed \(k\ge2\), the generic isomorphism class on the seven ray has group \(C_3^{k-2}\) with probability tending to one. At fixed \(k\ge3\), conditioning on sevenfold symmetry instead gives \(\operatorname{Aut}(\mathrm{Paley}_7)\times C_3^{k-3}\) with probability tending to one. [First-height census](../moore_chanpak_gap63_core_exit_20261129/README.md) · [Classification of the order-five and order-seven actions](GROUPS.md)
+
+## A sixth Fermat prime would preserve the two holes on its entire multiplicative family
+
+**PROVED from inherited constructions.** Let \(\mathcal F\) be any collection of Fermat numbers \(F_i=2^{2^i}+1\) with \(i\ge1\), allowing composite members. In the multiplicative monoid generated by \(3,7,\mathcal F\), every integer other than 7 and 21 is attained as a tournament height.
+
+For \(v_7=0\), join the witnesses for individual generators. No Fermat number is divisible by seven since the order of \(2\bmod7\) is three and \(-1\) is outside the generated subgroup. For \(v_7\ge2\) write its exponent as \(2u+3v\) and use witnesses for 49 and 343. If \(v_7=1\), an accompanying \(F_i\) can be paired with the seven by the strong construction for \(7(2^a+1)\) valid at every \(a\ge2\). Without such a factor, the number is \(7\cdot3^k\), whose first attained member is 63. Ordered joins supply the other required factors in each case. This uses the seven-times-Fermat construction even if the Fermat number itself is composite. [Seven-times-Fermat construction](../session324_busch_inverse_and_gap_structure_20261113/FERMAT_SEVEN_RAIL.md) · [49, 63 and 343 realizations and the atom reduction](../atomic_symmetry_descent_20261117/ATOMS.md)
+
+In particular, six distinct Fermat primes including 3 would give 63 nonempty squarefree products. Each is the odd order of a constructible polygon and is already a tournament height. Among all 64 products including 1, exactly 62 also have an attained companion obtained by multiplying by seven. The failures correspond to multipliers 1 and 3. A least new Chan–Pak exception would have to be an odd prime outside these families or seven times such a prime, by the inherited atom reduction. The integer 61 in the \(61,63,65\) window labels a height. The integer \(E_{61}=2^{60}(2^{61}-1)\) is a separate proposed midpoint. Multiplication by three propagates actual witnesses at either scale. The numerical coincidence of the index 61 with the lower neighbor of 63 supplies no height-\(E_{61}\pm1\) construction. [Polygon criterion and Moore-code comparison](POLYGONS.md) · [Exact midpoint search](PAIRS.md)

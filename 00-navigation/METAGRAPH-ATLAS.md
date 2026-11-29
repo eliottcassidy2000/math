@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+- A single center of height `63·3^j` admits physical flips to both `61·3^j` and `65·3^j` exactly when `j≥3`. At the first scale the two minimum-order centers are converse ten-vertex tournaments. [Ternary thresholds, the 11/13–23/25 construction and group reconstruction](../05-knowledge/results/chanpak_63_group_actions_20261129/README.md)
+
 - The two five-site nines have identical unmarked path-cover profiles. One marked vertex turns their neutral arc into a flip of any prescribed even gain. The ten tetrahedral graph-pairs above the divisor fold have height widths 2, 3 and 4, and only two contain both nines. [Twin construction, graph widths and the Monster comparison](../05-knowledge/results/torsion_24_prime_graphs_20261129/README.md)
 
 - Matching the six external counts of the shared 29–29 edge moves a 19-site one-arc midpoint by four at fixed gain two. An eight-site marked descendant reaches every even congruence class. [Midpoint shifts and exact target restrictions](../05-knowledge/results/chanpak_shared29_midpoint_20261129/README.md)
