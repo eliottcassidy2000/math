@@ -4,6 +4,10 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-11-29 — equal scores for the two five-site nines
+
+The [five-site torsion comparison](../05-knowledge/results/chanpak_shared29_midpoint_20261129/ARITHMETIC.md) suggested that a distinct score sequence separates the two owners of Hamilton count nine. Both have sorted outdegrees `(1,1,2,3,3)` and identical ordered path-cover counts. The inherited blue counts one and three still distinguish them and give the same torsion assignment. With a shared marked vertex, the split-cover counts are nine and eleven, which program a physical flip of any even gain. [Orientation rows, marked counts and construction](../05-knowledge/results/torsion_24_prime_graphs_20261129/NINES.md)
+
 ## 2026-11-13 — transpose invariance was mistaken for loss of a named kernel
 
 - **Scope:** prepublication B1 in [integer32 two-edge bridges](../05-knowledge/results/integer32_twoedge_20261113/bridges/RESULT.md), repaired after merging Session321; the converse-invariant nullity and equal-Q counterexample remain valid.

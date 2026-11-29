@@ -28,7 +28,7 @@ The last four rows of types have exponents \(1/18,1/18,1/24,1/24\). PPVW lists 1
 
 The owner of mass 13 must receive \(C_2\). Among the two nines, exactly one has a blue line to 13. This forces the whole assignment. There is one line on each side. Orienting the lines from the open frame to its closed complement gives \(C_3\to D_2\to C_2\) and \(C_3\to C_2\). Equivalently the arrows increase the lexicographic pair \((C(T),\dim_{\mathbb F_2}T[2])\). The 13-owner also has one paired-black loop.
 
-This supplies a hostile test for extending the same rule to all five small torsion types. A blue edge would be required from the 13-owner labeled \(C_2\) to the owner labeled \(C_4\). Neither of the other two mixed owners, of masses 5 and 11, has a blue edge to 13. The three-class correspondence is maximal among extensions inside the five mixed owners constrained to include \(C_4\). The distinct score sequences and blue neighborhoods remain meaningful side data at equal path count. [Odd blue sheets and the 29 edge](../metagraph_interacting_blocks_20261129/README.md)
+This supplies a hostile test for extending the same rule to all five small torsion types. A blue edge would be required from the 13-owner labeled \(C_2\) to the owner labeled \(C_4\). Neither of the other two mixed owners, of masses 5 and 11, has a blue edge to 13. The three-class correspondence is maximal among extensions inside the five mixed owners constrained to include \(C_4\). The two nines have the same score sequence \(1,1,2,3,3\). Their blue neighborhoods distinguish them. [Odd blue sheets and the 29 edge](../metagraph_interacting_blocks_20261129/README.md)
 
 ## The two nines actually occur at different ports of the 29-edge
 

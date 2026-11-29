@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+- The two five-site nines have identical unmarked path-cover profiles. One marked vertex turns their neutral arc into a flip of any prescribed even gain. The ten tetrahedral graph-pairs above the divisor fold have height widths 2, 3 and 4, and only two contain both nines. [Twin construction, graph widths and the Monster comparison](../05-knowledge/results/torsion_24_prime_graphs_20261129/README.md)
+
 - Matching the six external counts of the shared 29–29 edge moves a 19-site one-arc midpoint by four at fixed gain two. An eight-site marked descendant reaches every even congruence class. [Midpoint shifts and exact target restrictions](../05-knowledge/results/chanpak_shared29_midpoint_20261129/README.md)
 
 - At every odd order at least five, mirror-pair reversal preserves blue multiplicities, reverses closure arrows, and pairs classes with opposite Hamiltonian residues modulo four. The six-site 29–29 edge belongs to both a cyclic and a transitive blue triangle. [Proofs, census and flank selector](../05-knowledge/results/metagraph_interacting_blocks_20261129/README.md)
