@@ -1,0 +1,14 @@
+a, packet sum, mod 25, mod 125
+1 2930 5 55
+2 3445 20 70
+3 4025 0 25
+4 4675 0 50
+p, image size, fibre sizes 5 3 [(1, 2), (3, 1)]
+p, image size, fibre sizes 11 7 [(1, 4), (2, 2), (3, 1)]
+p, image size, fibre sizes 17 11 [(1, 8), (3, 3)]
+p, image size, fibre sizes 257 171 [(1, 128), (3, 43)]
+p, image size, fibre sizes 65537 43691 [(1, 32768), (3, 10923)]
+mixed-modulus controls False 555390000 12
+mixed-modulus controls True 555390000 100
+ramified split index: 1; cyclic indices: 0, 2, 3, 4
+Tate q/11 residue: 8 ; unramified orders: 5 25
