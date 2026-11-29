@@ -4,7 +4,7 @@
 characteristic-two zeta function, the two geometric branch types,
 and the five-bit fixed-field and normal-basis correspondences.
 **FINITE-EXACT:** field and point counts in the replay.
-No rank claim for the genus-five Jacobians over number fields.
+**CITED arithmetic upgrade:** [RANK-AND-PLANE-KNOTS.md](RANK-AND-PLANE-KNOTS.md) identifies the two rational ranks as 0 and 1, and gives the exact Catalan fiber and plane boundary knots.
 
 Inheritance: [the degree-11 exponent map](../catalan_carmichael_torus11_runner_20261129/README.md),
 [the quintic elliptic torsion split](../quintic_tate_fermat_pollock_packets_20261129/README.md),
