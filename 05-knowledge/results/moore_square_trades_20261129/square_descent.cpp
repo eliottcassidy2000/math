@@ -411,7 +411,8 @@ int main(int argc, char **argv) {
     }else{
         DifferenceSet data;
         std::cout << "initial squares " << data.score * half / 2 << std::endl;
-        data.optimize(120000); graph.interval_seed(data.offsets);
+        if(mode!="rawinterval") data.optimize(120000);
+        graph.interval_seed(data.offsets);
         assert(graph.squares == data.score * half / 2);
     }
     unsigned accepted=0;

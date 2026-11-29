@@ -12,7 +12,7 @@ After 320 million deterministic proposals, 64,244 strict trades leave **885,226 
 \[
  1625\binom{57}{2}-\binom{1625}{2}=1,274,000
 \]
-squares, by \(\binom c2\ge c-1\) on each same-side endpoint pair. The resulting graph is therefore nonbipartite under every possible repartition. This count already falls below the bipartite floor after three million proposals.
+squares, by \(\binom c2\ge c-1\) on each same-side endpoint pair. The resulting graph is therefore nonbipartite under every possible repartition. This count already falls below the bipartite floor after three million proposals. A second replay starts at the original interval graph and uses individual two-edge trades throughout. After one million proposals, 78,323 strict trades leave 1,111,462 squares, already crossing the bipartite floor. After 40 million proposals, 115,427 strict trades leave **936,020 squares**.
 
 ## All matchings kept reciprocal on the rooted chart
 
@@ -49,20 +49,24 @@ From this directory run the following commands. Each graph starts at the stated 
 ```sh
 c++ -O3 -std=c++17 square_descent.cpp -o /tmp/moore-square-descent
 /tmp/moore-square-descent interval 320
+/tmp/moore-square-descent rawinterval 40
 /tmp/moore-square-descent assignment 1 /tmp/moore29_agent.board
 /tmp/moore-square-descent star 20 /tmp/moore29star.board
 ```
 
-### Extension to all regular groups of order 56
+The [order-56 quotient theorem](GROUP-BOUND.md) extends the cyclic obstruction to arbitrary groups and includes a separate bound for arbitrary permutations within two blocks. The regular-group exclusion at zero was previously known. [Smith and Montemanni](https://doi.org/10.3390/math14234318)
 
-**PROVED.** The 36,288 bound holds for an arbitrary abelian group of order 56, improving to **36,680** when its group sum is zero. Every group of order 56, including nonabelian groups, forces at least **22,008** squares when matchings are left translations in that common group. Thus even a far-reaching repair of this kind cannot remove all the squares. The qualitative regular-group obstruction was previously known. [Smith–Montemanni, *A Moore Graph of Diameter 2 and Degree 57 Cannot Be Constructed Using a Group of Derangements*](https://doi.org/10.3390/math14234318)
+## How many old contacts must a complete repair destroy?
 
-For an abelian label group use its sum \(N\) in place of 28. It satisfies \(2N=0\) by inversion. Every good edge has gauged displacement \(-N\); a two-step good path has displacement zero. When \(N=0\), triangle-freeness forces \(c_{ij}=0\) on a good pair. The second bound above improves to \(2S-3B+3m\). If \(m\le287\), \(B-m\ge1309\); at \(m\ge288\) the improved bound is already at least 1,310 by balancing the degree list. Evenness gives 1,310 times 28.
+**FINITE-EXACT lower bound.** Starting from the one-matching minimum at 787,584 squares, *any* square-free graph on the same leaf labels must delete at least **30,167 original leaf edges**, in at least **539 distinct interbranch matchings**. It may add arbitrary edges or break the group action completely. In particular, a sequence confined to a small permanent list of exceptional branch pairs cannot finish this chart.
 
-For a general group, project the phases to the abelianization with kernel size \(s\). A good pair traverses all 56 actual group elements once and therefore hits every quotient element exactly \(s\) times. The row-sum gauge in that quotient now gives one fixed projected label, the negative of \(s\) times the quotient group sum, on every good edge. A two-step good path thus lands in the kernel coset labeled zero. For \(s\) even, the direct label of a good pair is also zero in the quotient, consuming one of its \(s\) possible actual labels. The proof only gauges the projected label system; at each endpoint pair the true group counts are partitioned into the translated quotient cosets with unchanged multiplicities.
+For each pair of branches and each phase, collect the \(r\) old two-step routes having exactly this phase. The 89,376 pair-phase bins have sizes 0,1,2,3,4,5 with respective frequencies 26,360, 41,436, 18,572, 2,836, 168, 4. Any two of the \(r\) routes together give a square for every starting sheet. Consequently at least \(r-1\) routes must be broken; their intermediate branches are different, so their required edge deletions cannot coincide inside this one bin. This holds for old branch matchings touched and, for each starting sheet, for actual old leaf edges deleted.
 
-Here \(s\le14\). If there is one Sylow 7-subgroup, quotienting by it gives a group of order eight whose derived group has order at most two. If there are eight Sylow 7-subgroups, they supply 48 distinct nonidentity elements, leaving only eight elements available for a Sylow 2-subgroup. That subgroup is unique and its quotient cyclic of order seven. Consequently a good pair has \(c_{ij}\le13\): this holds directly for \(s\le13\), and at \(s=14\) the direct label occupies one of the fourteen slots. For a bad pair \(\rho_{ij}\ge c_{ij}-14\) by pigeonhole. Therefore
-\[
- \sum_{i<j}\rho_{ij}\ge\max(B-m,\,S-14B+m).
-\]
-For \(m\le811\) the first bound gives 785; for \(m\ge812\) the second is at least 798, since the minimal \(S\) at 1,624 degree incidences is 22,330. Again the sum is even. A zero-voltage base square in a regular action lifts on all 56 sheets and any other base square on none, so at least \(786\cdot28=22,008\) squares remain.
+Give the bins with \(r\ge2\) the nonnegative integer weights in [the certificate](route_weights.txt), zero outside its listed support. The sum of weight times \(r-1\) is 538,694,420, while the largest sum of weights on any old base edge is 999,999. Therefore the number of matched branch pairs changed is at least the ceiling of their ratio, namely 539. For physical edges repeat the inequality on each of the 56 sheets. An individual old leaf edge appears once over the 56 lifts of each incident bin, so the denominator stays unchanged while the numerator gains the factor 56. This gives 30,167. The certificate came from a linear program on route deletion, rounded down and checked in integers.
+
+To replay the certificate, export the original frozen chart without applying the subsequent edits and run the standard-library verifier.
+
+```sh
+/tmp/moore-square-descent cut 0 /tmp/moore-frozen.board
+python3 -B route_cover.py /tmp/moore-frozen.board
+```

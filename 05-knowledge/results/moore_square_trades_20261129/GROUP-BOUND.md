@@ -42,3 +42,19 @@ The number of Sylow 7-subgroups of a group of order 56 is one or eight. In the f
 c++ -O3 -std=c++17 group_rows.cpp -o /tmp/moore-group-rows
 for group in binary cyclic affine8 dihedral; do /tmp/moore-group-rows "$group" 36 100; done
 ```
+
+## Two blocks with arbitrary internal wiring
+
+**PROVED.** Suppose each branch can be split into two sets of 28 sheets so that each matching either preserves or exchanges these sets. Individual bijections within sets may be arbitrary and different on every strip. Any triangle-free chart with this property has at least **18,592 squares**. This quantifies one case of the earlier primitive-transport obstruction and includes charts without a common group law on the sheets. [Primitive holonomy](../moore57_quadratic_tensors_20261125/PRIMITIVE-HOLONOMY-AND-EDGE-SEPARATION.md)
+
+Let \(S\) be the symmetric signed matrix of branch pairs, with zero diagonal and sign \(+1\) for a preserving strip. Set \(E=S^2+S-56I\). For \(i\ne j\), \(E_{ij}\) is the signed excess between the two possible parities of the 56 direct or two-step routes. For each of the 56 starting sheets in \(i\), the more frequent target half has \(28+|E_{ij}|/2\) routes into 28 sheets. There are at least \(|E_{ij}|/2\) pairs of coincident routes, all two-step by triangle-freeness. Summing over \(i<j\) and dividing by two for square diagonals gives \(Q\ge14\sum_{i<j}|E_{ij}|\).
+
+Switch the labels of the halves in branches with odd negative degree. There are an even number of these. Since there are 57 branches, the new negative-edge graph has all degrees even. This operation merely conjugates \(S\) and \(E\) by a diagonal sign matrix. Let \(A\) denote the resulting negative-edge adjacency matrix, \(m\) its number of edges and \(d_i\) its degrees. Expanding \(S=J-I-2A\) gives, off the diagonal,
+\[
+ E_{ij}=56-2(d_i+d_j)+2A_{ij}+4(A^2)_{ij}.
+\]
+Every negative edge therefore has \(|E_{ij}|\ge2\), giving a lower bound \(2m\) on the absolute sum. Also the diagonal of \(E\) is zero, so its signed sum above the diagonal is \((\sum_i (56-2d_i)^2-4m)/2\). For a fixed \(m\) this expression is minimized when the even degrees differ by at most two. Write \(m=57a+r\); its lower bound is
+\[
+ L(m)=\tfrac12\big[(57-r)(56-4a)^2+r(52-4a)^2-4m\big].
+\]
+For \(m\le663\), \(L(m)\) decreases with \(m\) and \(L(663)=1338\). For \(m\ge664\), \(2m\ge1328\). In all cases \(Q\ge14\cdot1328=18,592\). The minimum of this lower-bound computation does not assert an attaining chart. [Integer replay](group_bound.py)
