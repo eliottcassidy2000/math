@@ -46,6 +46,55 @@ The eleven icosahedra $T^aA\{0,1\}$ partition all triples by their **faces**. In
 
 This projective model also exists **inside the Monster**. A known Monster subgroup is $(\mathrm{PSL}_2(11)\times M_{12}):2$. The relation $rTr^{-1}=T^4$ gives an actual order-five conjugation on its subgroup of order eleven. The projective dual and the Pfaffian cover have the same abstract dodecahedral graph. A labeling choice identifies them. Recovering a six-vertex tournament or a sign for every Pfaffian term from an unlabeled dodecahedron would require additional data. [Primary subgroup construction](https://users.monash.edu/~heikod/files/monster_subs_const.pdf)
 
+## A quantitative obstruction at degree 57
+
+**PROVED.** Suppose a simple 57-regular graph on 3,250 vertices admits an abelian group acting freely with two orbits, each of size $m=1625$. It has at least **133,250** unoriented 4-cycles. If it is triangle-free, it has at least **146,250**. This applies to any abelian group of this order and any edges invariant under its action. In particular, a reciprocal trade that keeps such symmetry throughout and keeps all disjoint triples out must leave at least 146,250 disjointness squares at every 57-regular stage.
+
+Call the layers $U,V$. Each vertex has the same number $k$ of cross neighbors, by transitivity on each layer and by counting crossing edges from each end. Write $s=57-k$ for its internal degree. The internal Cayley generators come in distinct opposite pairs because $m$ is odd, so $s$ is even.
+
+At a vertex $x$ in either layer, two distinct nonopposite generators $g,h$ give a square with vertices $x,x+g,x+g+h,x+h$. There are $s(s-2)/2$ eligible unordered pairs at each vertex. Each square is counted at most four times over both layers, giving at least $ms(s-2)/4$ squares. Thus $s\ge 20$ gives at least 146,250 squares.
+
+For the complementary range, fix $x\in U$. There are $s(s-1)+k(k-1)$ two-edge walks to other points of $U$. They can end at at most $m-1-e$ points, where $e=0$ in general and $e=s$ if the graph is triangle-free, since then no internal neighbor can be an endpoint. Every arrival after the first contributes at least one pair of different walks to that endpoint. Each pair gives a square with $x$ and the endpoint opposite. Summing over the $2m$ starting points in both layers counts a square at most four times. Thus the square count is at least
+$$
+\frac m2\bigl(s(s-1)+(57-s)(56-s)-(m-1-e)\bigr).
+$$
+Both choices of the right side decrease for $0\le s\le18$. At $s=18$ they give 133,250 and 147,875, respectively, proving both bounds. Sharpness of either lower bound is open here. The successful Petersen model uses the two free rotation orbits $I_i,O_i$ of size five. Retaining this exact symmetry pattern at degree 57 incurs the obstruction, while graphs with more orbits or a different automorphism structure remain available.
+
+### Keeping only the total of 92,625 edges
+
+**PROVED.** Allow the two layers to have different degrees. At exactly **92,625 edges** every graph with this two-orbit abelian action contains at least **131,625 squares**. Requiring that no three marked cycles be mutually disjoint raises this to **133,250 squares**. Under the additional regularity condition the bounds are the 133,250 and 146,250 above. All four statements allow arbitrary invariant replacements of the edges.
+
+Let $a,b$ be the internal degrees of the layers and $k$ their common cross degree, so $(a+b)/2+k=57$. Both $a,b$ are even. Every orbit of squares contains exactly $m$ squares. The stabilizer of a square acts faithfully on it because the group acts freely on vertices. Its order divides eight by the symmetries of the square, and also divides the odd number $m$.
+
+Work in units of square orbits. For $j=a,b$, the guaranteed number of internal square orbits is $h_j=j(j-2)/8$. Count pairs of two-edge walks with endpoints in layer $j$ as in the regular proof, and divide by two to forget the ordering of the endpoints. The required number of unordered opposite-pair incidences, in units of $m$, is at least
+$$
+d_j=\tfrac12\bigl(j(j-1)+k(k-1)-(m-1)+e_j\bigr),\qquad
+e_j=\begin{cases}j&\text{if triangle-free},\\0&\text{otherwise}.\end{cases}
+$$
+A baseline internal square contributes two incidences in its own layer. Each additional square can supply at most two incidences in total toward the outstanding demands of the two layers. Therefore, writing $x_+=\max(x,0)$, the number of square orbits is at least
+$$
+ h_a+h_b+
+ \left\lceil\frac{(d_a-2h_a)_++(d_b-2h_b)_+}{2}\right\rceil .
+$$
+The minimum over $0\le k\le57$ and nonnegative even $a\le b$ with $a+b=2(57-k)$ is **81** without a triangle condition and **82** with triangle-freeness. Both minimum bounds occur only at $(a,b,k)=(18,20,38)$. The optimization and the two regular cases are reproduced in [two_orbit_squares.py](two_orbit_squares.py). In that exceptional profile the baselines are 36 and 45 internal square orbits. At the larger layer there are 1,786 walks to at most 1,604 other admissible points, requiring 91 opposite-pair incidences in orbit units. Its 45 baseline square orbits supply 90. The remaining demand forces at least one more complete orbit.
+
+### Which reciprocal steps create squares?
+
+Write $A,B$ for the symmetric internal step sets of the two layers of an arbitrary finite odd abelian group $G$, and $K$ for the cross steps from the first layer to the second. Let $m=|G|$. Define $u_x=|A\cap(A+x)|$, $v_x=|B\cap(B+x)|$, $c_x=|K\cap(K+x)|$, and $z_x=|A\cap(B+x)|$. Triangle-freeness is equivalent to $u$ vanishing on $A$, $v$ on $B$, and $c$ on $A\cup B$. Each assertion follows by choosing an edge of the triangle inside one layer.
+
+The number of squares divided by $m$ is exactly the sum of the following six contributions.
+
+| Layer pattern in cyclic order | Square count divided by $m$ |
+|---|---|
+| Four vertices in the first layer | $\tfrac14\sum_{x\ne0}\binom{u_x}{2}$ |
+| Four vertices in the second layer | $\tfrac14\sum_{x\ne0}\binom{v_x}{2}$ |
+| Alternating layers | $\tfrac12\sum_{x\ne0}\binom{c_x}{2}$ |
+| Three vertices in the first layer | $\tfrac12\sum_{x\ne0}u_xc_x$ |
+| Three vertices in the second layer | $\tfrac12\sum_{x\ne0}v_xc_x$ |
+| Two adjacent vertices in each layer | $\tfrac12\sum_xz_xc_x$ |
+
+For the first five entries choose opposite vertices in one layer at displacement $x$ and count common neighbors in the prescribed layers. For the last entry orient an internal first-layer edge of step $g\in A$ and a parallel traversal of a second-layer edge of step $h\in B$. The two cross steps must differ by $g-h$. Each square occurs in both directions, giving the last factor $1/2$. The formula gives the complete square change of any pair-preserving trade in this symmetry class by differencing the six terms. The $x=0$ term alone shows that one shared pair of generators $\{\pm g\}\subseteq A\cap B$ creates at least $m|K|$ squares with two adjacent vertices in each layer, in addition to all internal squares. At $k=38$ that is an additional 61,750. The script also checks every layer pattern directly in all 512 choices of steps on two copies of the cyclic group of order five.
+
 ## The prime partition and the fifth return
 
 Use $R=|M|/|B|$. Because the involution centralizer in $M$ is $2.B$, the $2A$-class index is $I=R/2$. The group orders give the following partition of the first 25 primes. [ATLAS Monster](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/M/) · [ATLAS Baby Monster](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/B/)

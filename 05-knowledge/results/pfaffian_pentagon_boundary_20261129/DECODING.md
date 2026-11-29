@@ -51,4 +51,6 @@ On each of the six fibers the minimax depth for \(H\) is four with raw queries, 
 | 1280 | 15 | 0 | 0 |
 | 1312 | 9 | 6 | 0 |
 
+When the known fiber may determine the fixed questions, the six representatives in table order admit respectively \(0,0,0,5,81,81\) four-arc sets that recover \(H\) nonadaptively. To count them, let \(J\) consist of kernel translations preserving \(H\) on this individual fiber. A set of queries works exactly when every kernel element vanishing on it belongs to \(J\). Thus the ability to choose later questions after earlier answers is essential on the first three fibers.
+
 The four independent switches in the earlier 11+4 description and the four adaptive queries here solve different information problems. The latter recover only the scalar \(H\) from the smaller ten-bit term list. Run the [decision and distance replay](matching_decoder.py) with `python3 -B matching_decoder.py`.

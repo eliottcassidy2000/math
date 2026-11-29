@@ -2,6 +2,8 @@
 
 **PROVED** except where marked finite-exact. There is a literal 11+4 split on the 15 arcs of a labeled six-vertex tournament. Eleven signs encode its class under even cut reversals; four signs describe a position inside that class. The same tournament has 15 signed Pfaffian matching terms, naturally indexed by the 15 edges of the Petersen graph. Their two-sheet lift is always the dodecahedral graph. Thus this beautiful return geometry cannot by itself recover the Hamiltonian-path count.
 
+The [follow-up on detecting arc changes](../pfaffian_pentagon_boundary_20261129/README.md) gives a five-arc decoder, an order-eleven realization on Paley triangles, and a necessary directed four-cycle for every one-arc unit crossing above midpoint 14.
+
 ## 1. Five spokes and ten leaf arcs
 
 Label the vertices \(0,1,\ldots,5\). Write \(a_{ij}=+1\) if \(i\to j\), and \(a_{ji}=-a_{ij}\). A cut reversal replaces \(a_{ij}\) with \(s_i a_{ij}s_j\). Fix \(s_0=+1\), as simultaneous negation of all \(s_i\) has no effect. Set

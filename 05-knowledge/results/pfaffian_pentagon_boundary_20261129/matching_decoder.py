@@ -102,6 +102,11 @@ def adaptive():
         parities = {x if x & 1 == 0 else x ^ domain for x in parities}
         assert len(parities) == 32
         assert query_depth(heights, raw) == query_depth(heights, parities) == 4
+        periods = {y for y in KERNEL if all(paths(m ^ y) == h for m, h in zip(masks, heights))}
+        working_sets = sum(all(y in periods or (mask(es) & y) for y in KERNEL)
+                           for es in combinations(EDGES, 4))
+        expected = {0: 0, 64: 0, 128: 0, 320: 5, 1280: 81, 1312: 81}
+        assert working_sets == expected[rep]
         gains = Counter()
         for e in range(15):
             change = [paths(m ^ (1 << e)) - h for m, h in zip(masks, heights)]
