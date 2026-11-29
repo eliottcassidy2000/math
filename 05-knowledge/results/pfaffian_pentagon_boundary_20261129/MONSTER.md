@@ -1,0 +1,65 @@
+# Eleven as a field for the pentagon
+
+**PROVED**. In the Paley tournament on eleven vertices there are exactly two square-affine-equivariant bijections from its arcs to its directed triangles under which the ten arcs at every vertex give a Petersen disjointness graph. Tournament reversal interchanges the two bijections. One of them takes the five incoming arcs to the five directed triangular faces of an explicit projective icosahedron. The eleven translates of that icosahedron partition the 220 unordered triples of the projective line.
+
+The inheritance is the [Monster prime partition](../monster_levels_square_sum_7_21_20261022.md), the [Pfaffian dodecahedral cover](../tournament_11_plus_4_petersen_pfaffian_20261129/README.md), the [marked Petersen disjointness polynomial](../moore_mazur_contacts_20261129/PETERSEN.md), and the [recorded Hamiltonian count of Paley 11](../fermat_monster_hamiltonian_counts_prime_classes_20261102/README.md). The cover forgets the placement of a triangle's three supporting points. The finite-field model supplies this missing coordinate.
+
+## The arc–triangle correspondence
+
+Let $Q=\{1,3,4,5,9\}=\langle4\rangle$ in $\mathbb F_{11}^{\times}$. Orient $a\to b$ when $d=b-a\in Q$. Associate to this arc the triangle
+$$
+ F_{a,b}=a+d\{8,9,10\}.
+$$
+The cyclic orientation follows from the differences $d,d,-2d$, since $-2=9\in Q$. A three-term arithmetic progression in this field has a unique midpoint $c$, and exactly one choice of half-step $d$ belongs to $Q$. Its inverse arc has source $c-9d$ and target $c-8d$. There are 55 progressions. There are also exactly 55 cyclic triples, since each transitive triple belongs to one source and the outdegree is five.
+
+More generally, for any prime $q>3$ with $q\equiv3\pmod4$, the same counts are $q(q-1)/2$ progressions and $q(q^2-1)/24$ cyclic triples. The latter follows by subtracting $q\binom{(q-1)/2}{2}$ from $\binom q3$. At $q\equiv3\pmod8$ the progressions are cyclic, and at $q\equiv7\pmod8$ they are transitive, by the quadratic character of $-2$. Thus **eleven is the unique such prime at which every cyclic triple is an arithmetic progression**.
+
+Write $P_a$ for the ten triples associated to the arcs incident at $a$, and $B_a$ for its five incoming triples. At $a=0$ the incoming and outgoing triples with step $d=4^i$ are
+$$
+ I_i=4^i\{7,8,9\},\qquad O_i=4^i\{8,9,10\}.
+$$
+Multiplication of the displayed sets gives $I_i\sim I_{i\pm1}$, $O_i\sim O_{i\pm2}$, $I_i\sim O_{i+3}$, with subscripts modulo five and adjacency meaning disjoint supports. These are precisely a Petersen graph. Translation proves the assertion for every center. The graph has exactly fifteen edges and no triangle or square. The packing weight of $B_a$ is $1+2(5)+4(5)=31$, and that of $P_a$ is $1+2(10)+4(15)=81$. Each two packets $P_a,P_b$ intersect in exactly the triangle indexed by the arc between $a,b$. Every directed triangle belongs to two packets and avoids both of its indexing arc's endpoints.
+
+**Rigidity.** The affine group $x\mapsto vx+w$ for $v\in Q$ is regular on arcs. It is also regular on cyclic triples, by the inverse progression formula. Hence its 55 equivariant bijections are exactly the choices of a seed $S$ at the arc $0\to1$. The incoming and outgoing triples at zero are the rotation orbits of $S-1$ and $S$. For two seeds $U,V$ put
+$$
+ D(U,V)=\{j\in\mathbb Z/5: U\cap4^j V=\varnothing\}.
+$$
+An order-five rotation on Petersen, identified with the action of a 5-cycle on the ten pairs of a five-set, has two pentagonal orbits, of complementary steps, joined by a matching. Conversely these conditions give Petersen. Thus one tests exactly
+$$
+ |D(S-1,S-1)|=|D(S,S)|=2,\quad D(S-1,S-1)\ne D(S,S),\quad |D(S-1,S)|=1.
+$$
+Of the 55 seeds $S=c+\{-d,0,d\}$ precisely $\{8,9,10\}$ and $\{2,3,4\}$ pass. This last five-element set calculation is reproduced in [paley_packets.py](paley_packets.py). Negation of field points reverses the Paley tournament. Reversing the indexing arc as well sends $S$ to $1-S$, interchanging the two seeds.
+
+**FINITE-EXACT, uniqueness without equivariance.** Among the 55 cyclic triples, each $B_a$ extends to exactly one ten-triple family inducing Petersen, namely $P_a$. At $a=0$, put its five sites $v_i$ in cyclic disjointness order. A possible new spoke endpoint at $i$ must be disjoint from $v_i$ and intersect each of the other four sites. Take one such endpoint at each site and impose disjointness precisely at distance two in the five new sites. These necessary and sufficient tests give one completion. Translation covers every $a$.
+
+The same exhaustive routine, starting with every induced pentagon in the 55-triangle disjointness graph, counts 35,816 pentagons and 18,172 induced Petersens. Each Petersen is counted from its twelve pentagons. Across all choices of its ten sites the minimum number of occupied incoming packets $B_a$ is **four**. Exactly 275 Petersens attain this minimum, with multiplicities $1,2,3,4$ in 110 cases and $1,1,4,4$ in 165. In particular, combining any two or three of the original pentagons can never supply the ten required sites. The equivariant completion uses one whole pentagon and one site from each of five others.
+
+## Why the triangles come from icosahedra
+
+On $\mathbb P^1(\mathbb F_{11})$ use
+$$
+ T(z)=z+1,\quad r(z)=4z,\quad s(z)=(3z+1)/(z-3).
+$$
+The determinant-one lifts of the last two maps have matrices $\mathrm{diag}(2,6)$ and $\left(\begin{smallmatrix}3&1\\1&-3\end{smallmatrix}\right)$. The orders of $r,s,rs$ are $5,2,3$. They generate the icosahedral group $A\cong A_5$ by the spherical triangle presentation and simplicity of $A_5$. Its orbit of the unordered edge $\{0,1\}$ gives 30 edges and 20 triangular faces. Their face-adjacency graph is the dodecahedron $G(10,2)$, with an explicit vertex bijection in [monster_clock.py](monster_clock.py). Its five finite cyclic faces are exactly $B_0$. The five through infinity leave as their link the directed pentagon $2,7,8,6,10$, whose arc differences run through $Q$. The other ten faces are finite transitive triangles.
+
+The eleven icosahedra $T^aA\{0,1\}$ partition all triples by their **faces**. Indeed $T^a A$ are distinct cosets, exhausting $\mathrm{PSL}_2(11)$ of order 660. This group is transitive on unordered projective triples. The sharply triply transitive projective linear group has the determinant-square subgroup of index two, and the triple stabilizer contains $z\mapsto 1-z$ of nonsquare determinant. Thus all triples occur in the union of the translated face sets, and $11\cdot20=\binom{12}{3}$ gives unique coverage. Their links at infinity partition all 55 arcs of the Paley tournament, while their finite cyclic faces partition all 55 cyclic triples. The explicit incident-arc formula above matches these two incidence problems.
+
+This projective model also exists **inside the Monster**. A known Monster subgroup is $(\mathrm{PSL}_2(11)\times M_{12}):2$. The relation $rTr^{-1}=T^4$ gives an actual order-five conjugation on its subgroup of order eleven. The projective dual and the Pfaffian cover have the same abstract dodecahedral graph. A labeling choice identifies them. Recovering a six-vertex tournament or a sign for every Pfaffian term from an unlabeled dodecahedron would require additional data. [Primary subgroup construction](https://users.monash.edu/~heikod/files/monster_subs_const.pdf)
+
+## The prime partition and the fifth return
+
+Use $R=|M|/|B|$. Because the involution centralizer in $M$ is $2.B$, the $2A$-class index is $I=R/2$. The group orders give the following partition of the first 25 primes. [ATLAS Monster](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/M/) · [ATLAS Baby Monster](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/B/)
+
+| Primes | Valuations in the order quotient |
+|---|---|
+| $2,3,5,7,11,13$ | $5,7,3,4,1,2$, respectively |
+| $17,19,23,31,47$ | Common, all valuations cancel |
+| $29,41,59,71$ | Monster only, all valuation one |
+| $37,43,53,61,67$ | Outside the Monster below 71 |
+| $73,79,83,89,97$ | First five primes after 71 |
+
+The literal valuation chain $13\mapsto2\mapsto5\mapsto3\mapsto7\mapsto4$ stops at a composite, while $11\mapsto1$. There is a precise way to bring eleven back in. The products of the first six valuations of $R,I$ are respectively $840=8\cdot105$ and $672=32\cdot21$. For a cyclic group $C_p$ of prime order, the power maps $x\mapsto x^{840}$ and $x\mapsto x^{13^2}$ agree exactly when $p\mid840-13^2=671$. The power $672$ acts as the identity under exactly the same condition, since $672-1=671=11\cdot61$. At eleven, both $840$ and $13^2$ act by the fourth power, of order five. At 61 they act by the 47th power, of order three. Eleven is uniquely distinguished by the requirement that both act by the fourth power, since $\gcd(840-4,13^2-4)=11$. This gives a typed $13^2\mapsto4$ return on $C_{11}$. The original integer valuation graph still ends at 4.
+
+There is an independent reason that the pentagonal parameter is eleven. Put $\phi=(1+\sqrt5)/2$. Then $\phi^5-1=5\phi+2$ has norm $-11$. In odd prime characteristic a golden root of order five can therefore occur only at eleven. In $\mathbb F_{11}$ the roots are $4,8$, with orders five and ten. The factorization $F_{10}=F_5L_5=5\cdot11=55$ uses the same Lucas norm as the pentagon action and gives the exact number of arcs and cyclic triples above. This is a group action and a counting identity. It places no restriction on arbitrary tournament Hamiltonian counts beyond its explicitly marked families. The inherited full Hamiltonian count of this host is 95,095. The degree-57 square-free realization, where 3,250 cycles would all share one prescribed disjointness geometry, remains open.
+
+Run `python3 -B monster_clock.py` and `python3 -B paley_packets.py --all` in this directory. Both use only the Python standard library.
