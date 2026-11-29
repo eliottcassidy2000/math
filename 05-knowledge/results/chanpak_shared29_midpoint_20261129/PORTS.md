@@ -1,6 +1,8 @@
 # An independent midpoint move on the shared 29 edge
 
-**PROVED.** The two self-converse 29-path classes on the edge shared by the cyclic and transitive blue triangles can be given apex contacts with identical external response and different absolute counts. One choice changes 91 paths to 95. An independently marked physical arc then has gain exactly two on either background. At every positive number of switchable blocks this gives a grid of independent changes, and every natural size-five/six block can be tested by an exact receiver grammar. The exponent-61 crossing remains open outside the families below.
+**PROVED.** A single physical arc can create four consecutive odds in two parallel realizations on the two backgrounds, with the two midpoints four apart. A 19-site example gives 603189, 603191, 603193 and 603195. A logarithmic inverse tests every apex-incident arc in the two shared-edge charts and excludes the exponent-61 target. [Carry inverse and proof](PORT-CARRIES.md)
+
+The two self-converse 29-path classes on the edge shared by the cyclic and transitive blue triangles can be given apex contacts with identical external response and different absolute counts. One choice changes 91 paths to 95. An independently marked physical arc then has gain exactly two on either background. At every positive number of switchable blocks this gives a grid of independent changes, and every natural size-five/six block can be tested by an exact receiver grammar. The exponent-61 crossing remains open outside the families below.
 
 ## The shared-edge switch
 
@@ -73,3 +75,15 @@ To apply the recurrence for height 9 or 51 one needs only strong components of h
 **FINITE-EXACT in an infinite grammar.** Enlarge the receiver to *any ordered list* of singleton components and arbitrary strong components with respective Hamiltonian counts in \(\{5,9,13,17,29\}\). This contains the user-selected mixed owners of masses 13, 9 and 9, both 29s and the two different closures of the shared edge, as well as every other strong class at the listed counts. The cutoff on \(j\), with no bound on tournament order, leaves 384,946 distinct products. The arithmetic inverse leaves 28,248 candidate \((j,e,X,q,t,k)\) rows at 3,230 heights. The exact component recurrence rejects all of them. Restricting the alphabet to \(\{5,17,29\}\) alone gives 5,749 products and 396 arithmetic candidates at 33 heights. This exclusion applies with the marked 50-to-58 flip and its apex mask 17; different active masks or right-component alphabets have separate inverses.
 
 Run `python3 -B ports.py` and `python3 -B ports_grammar.py` from this directory. They use the [Session 67 ordinary class lists](../session67_metagraph_enumeration_information_20261026/session67-root/output), enumerate apex contacts by endpoint subset DP, and exercise the inverse on both positive midpoint controls.
+
+## Moving the active mask
+
+**FINITE-EXACT in an unbounded-order family.** Keep the same physical 50-to-58 arc. Permit all 64 apex masks on the active core, any positive left transitive address, and an arbitrary right tournament of any order with any ordinary height between 3 and 73. None hits the exponent-61 midpoint. All strong components in this range have order at most eight, by Busch's bound. The initial heights 7 and 21 have no component product and contribute no cases.
+
+For the active profiles denote the common first coordinates by \(h,f\) and the remaining differences by \(\Delta P,\Delta Q,\Delta S,\Delta T,\Delta K\). After fixing \(j,t\), the parity \(b\) of the left address and sign \(e\), the gain equation is
+\[
+ \Delta P\,q+j\Delta Q\,X=2e-j\Delta K-\Delta S\,t-j\Delta T\,b .
+\]
+For the two constant profiles there is no gain. In the two other exceptional masks, 1 and 62, \(\Delta Q=0\): the residual equation has no nonnegative integral \(q\) at \(j>1\). In every other case write \(q=(aX+c)/m\) with \(m=|\Delta P|>0\). If \(a<0\), nonnegativity bounds \(X\) directly. Otherwise multiply the endpoint formula by \(m\). Omitting \(hj(g(X)-1)+hk\) gives a quadratic lower bound in \(X\); adding \(hjX+h(q+j-t)\) before multiplication gives a quadratic upper bound. Both have positive leading coefficient and are nondecreasing on nonnegative feasible addresses. Integer square roots give the entire finite interval where the target lies between them. Check exact parities, address divisibility, the required odd \(k\), and then the component decoder above. The shared-edge heights \(3,5,9,11,13,17,29\) leave just four arithmetic candidates. The whole range through 73 leaves 36 prior to the decoder, which rejects them all.
+
+Run `python3 -B ports_masks.py`. The finite anchor at 157955734 is recovered uniquely in the height-29 test. This argument leaves other active physical arcs, larger arbitrary receiver heights, and other flank arrangements open.

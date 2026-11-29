@@ -172,6 +172,12 @@ def main():
     print('shared-edge seeds',seeds)
     assert seeds[0][:-1]==seeds[1][:-1] and seeds[1][-1]-seeds[0][-1]==4
     assert seeds[2][:-1]==seeds[3][:-1] and seeds[3][-1]-seeds[2][-1]==4
+    groups=defaultdict(set)
+    for mask in (43,50):
+        R=tournament(mask,6,schema(6)[0])
+        for u in range(64):
+            Z=profile(attach(R,u,0,0,0,0)); groups[Z[:-1]].add(Z[-1])
+    assert {p:ks for p,ks in groups.items() if len(ks)>1} == {seeds[0][:-1]:{91,95},seeds[2][:-1]:{91,95}}
     for r in (1,2,3):
         data=[independent([1]*s+[0]*(r-s),1) for s in range(r+1)]
         print('switches',r,'X,Y',data[0][:2],'midpoints',[p[-1] for p in data])
