@@ -6,6 +6,8 @@
 
 The numbers in the picture are merged tiling masses. A self-converse class has mass \(H/|\operatorname{Aut}|\). A pair of distinct converse classes has twice that mass. Every numeral in the six-site panel also equals the Hamiltonian count. Panel one shows the complete paired-line graph, panel two only the blue layer, and panel three the full subgraph on the four displayed owners with its closure arrows.
 
+**PROVED across all orders.** For orders at least three, a directed blue cycle on three distinct classes exists **exactly at the even orders at least six**. The concurrent construction on main gives three strong self-converse classes at every such order, including a transitive order with its longest arc reversed, of height \(2^{n-2}+1\). At odd order each blue edge changes triangle parity, and at four there are only two blue-active owners. The existence theorem allows further internal lines at larger orders. [All-even construction](../metagraph_directed_triads_20261129/ALL_EVEN.md) · [Odd-order parity and the covering](SHEETS.md)
+
 ## How far the condensation goes
 
 | Observation retained | Exact conclusion | Scope |
