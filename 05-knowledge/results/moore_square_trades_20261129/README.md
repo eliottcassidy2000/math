@@ -2,6 +2,8 @@
 
 **FINITE-EXACT.** A reproducible sequence of reciprocal matching changes takes a triangle-free rooted board from **44,241,120 to 778,680 disjointness squares**. Each of the 3,250 marked cycles has exactly 57 disjoint partners, whose identities can change. This keeps exactly 92,625 disjoint pairs and excludes a disjoint triple at every step. The construction permits one fixed host tournament throughout: the directed cycles chosen as marks change with the contacts. The ordinary Hamilton-path count of that host therefore stays fixed. The 778,680 residual leaves the degree-57 Moore problem open. [Explicit matching table](shifts_778680.txt) · [Independent short census](count_shifts.py) · [Full symmetric transport at 778,686](PRIMITIVE.md) · [Charts, moves and reproduction](ALGEBRA.md) · [Fixed-host construction](../moore57_marked_strip_trade_barrier_20261129/README.md)
 
+The [next reciprocal-trade packet](../moore_mazur_contacts_20261129/README.md) reaches 752,528 squares and gives minimum-order one-Petersen-edge flips on both sides of 377,001.
+
 | Question | Result |
 |---|---|
 | Can two matchings do what no single matching can? | A full check over all single permutations certifies a strictly frozen translation board. Two incident matchings improve it. A square-free graph on the same labels must break at least 30,167 old contacts across 539 matchings of that frozen board. A second descent starting at the earlier pentagon board reaches 868,816. [Translation chart](ALGEBRA.md) · [Pentagon replay](SEARCH.md) |

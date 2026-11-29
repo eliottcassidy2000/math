@@ -30,6 +30,12 @@ Give each excess bin a nonnegative integer weight \(w_b\). Charge every strip on
 \]
 where \(d_e\) counts the forward contacts of the new matching \(e\) that violate its prescribed displacement. The [certificate](quotient_weights.txt) gives \(D=442,143,097\), \(\max\ell_e=999,999\). Taking ceilings gives at least 24,761 such contacts and 443 strips. This measures changes of the quotient itself. The [earlier full-edge certificate](../moore_square_trades_20261129/ALGEBRA.md) concerned a different board and allowed any deleted edge to meet its demand.
 
+The same counting argument gives a **trade-off before the final step**. Write \(E=\sum d_e\), and let a triangle-free board still have \(Q\) squares. Among routes faithful to the quotient, every route beyond the two available slots contributes at least one pair collision. Each physical square can pay for at most two such incidences, one at each diagonal, each weighted by at most \(w_{\max}=525,712\). Thus
+\[
+                 56D\ \le\ 999999\,E+1051424\,Q .
+\]
+In particular a board at 215 squares already needs at least 24,534 displaced contacts across 439 strips relative to this table. At the 110-square profile required by the [ordinary last switch](../moore_square_trades_20261129/LAST-SWITCH.md) it needs at least 24,645 across 441. These are distances to the inherited quotient on fixed coordinates; the [37-strip final-repair bound](../moore_two_sheet_returns_and_collatz_20261129/README.md) measures a different distance to a hypothetical Moore endpoint.
+
 From this directory run the following. The final bound uses only Python's standard library; the optional creation of the weights uses SciPy.
 
 ~~~sh
