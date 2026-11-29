@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+- Five circuit bits on the regular pentagon give six-site heights 15, 33, 41 and 43. They distinguish the reduced quintic torsion curve from its twist. The one-blue nine belongs to the unique minimum cover for all six-site heights, while every minimum cover for unit-flip class pairs uses the three-blue nine. Simple square-sum circuits realize all 80 individual bit changes at 29, adaptive sequences at 32, and a fixed choice respecting every change at 33. [Quintic points, Pollock trades and six-site selectors](../05-knowledge/results/quintic_pollock_29_20261129/README.md)
+
 - Strong receivers realize all 33 forced cycle residues of the 1701 fork, but the triangle and component budgets remove three of its 51 exterior cases. One arc realizes every prescribed rooted pair two apart. On the eleven additive residues, five points support the eleven-to-both-nines fork, and no six-point difference-rule edit has gain two. [Receiver selection, the exact rooted crossing and elliptic differences](../05-knowledge/results/chanpak_strong_receiver_collatz_20261129/README.md)
 
 - The two 1701→1755 exits become 15665→15667 and 15665→15523 under the same contact. A common fixed-root tail after up to two free contacts never gives the exponent-61 crossing. In a separate substitution family any receiver needs a strong component of order at least ten. One fixed system of rational two-torsion curves realizes the three extended corners at primes 103, 83 and 79. [Marked fork, cover inverses and elliptic triangles](../05-knowledge/results/chanpak_1755_schoenfeld_torsion_20261129/README.md)

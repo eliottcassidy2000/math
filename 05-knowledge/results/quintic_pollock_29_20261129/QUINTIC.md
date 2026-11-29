@@ -38,6 +38,15 @@ recover **all four classes**. Indeed every word folds to weight zero, one or two
 | 2 | 2 | 10 | 92,411 | 56 |
 | 2 | 1 | 10 | 93,467 | 56 |
 
+**The raw mask is an elliptic abscissa.** Put \(x=a\bmod2\in\mathbf F_{32}\), in the period coordinates used in the table. The characteristic-two reduction of \(X_1(11)\) has equation \(y^2+y=x^3+x^2\). The image of the additive map \(y\mapsto y^2+y\) is the absolute-trace-zero subspace (its kernel has two elements, its image is annihilated by trace, and the trace is nonzero). Thus precisely the twelve integral-trace masks are abscissas of the curve, with two points over each. Together with infinity these account for exactly 25 points. Reduction injects the characteristic-zero cyclic group of order 25 because this torsion is prime to two and reduction is good. The equality of group sizes makes reduction a bijection. The two constant masks give \(x=0,1\), each with two rational reductions, completing the five rational points with infinity. **All twenty new quintic points therefore lie two-to-one over the ten masks of the single eleven-point tournament class of height 93,467.** Over both members of an inverse pair \(P,-P\) the abscissa agrees. The twenty strict half-integral masks give the forty affine points on the twist \(y^2+y=x^3+x^2+1\), since the trace of 1 in degree five is one. Adding infinity makes its group cyclic of prime order 41. Its Frobenius at two acts there by multiplication by 10: the curve has one point over \(\mathbf F_2\), so the multiplier solves \(u^2-2u+2=0\pmod{41}\); of the roots 10 and 33 only 10 has fifth power one.
+
+This denominator law extends beyond degree five. For any number field of degree \(d\) in which 2 is inert, the reduction of its trace agrees with absolute trace on \(\mathbf F_{2^d}\). The same trace-of-a-cube argument at 3 still holds. Consequently the number of residue classes giving integral traced tetrahedral sums is
+\[
+ \frac{\#X_1(11)(\mathbf F_{2^d})-1}{2}
+ =2^{d-1}-\frac{(-1+i)^d+(-1-i)^d}{2}.
+\]
+Indeed every qualifying abscissa has two ordinates, and the roots on Frobenius are \(-1\pm i\) since \(a_2=-2\). For odd \(d\), this is \(2^{d-1}+2^{(d-1)/2}\) at \(d\equiv1,7\bmod8\), and \(2^{d-1}-2^{(d-1)/2}\) at \(d\equiv3,5\bmod8\). The quintic count of twelve is the smaller value at degree five.
+
 The pinned 32-point square-sum Hamiltonian necklace lies in the first row by its zero signature. At order 29 every mask, including both constants and all three nonconstant rows, already has a simple circuit witness.
 
 ## The six-point census and the cost of breaking Galois symmetry

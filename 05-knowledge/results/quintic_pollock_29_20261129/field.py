@@ -77,7 +77,11 @@ def main():
         x = transform(z)
         rhs = power(x, 3) ^ power(x, 2)
         curve = trace(rhs)
+        raw_curve = trace(power(z, 3) ^ z)
+        assert raw_curve == ((m.bit_count() + sum((m >> i & 1) * (m >> ((i+1) % 5) & 1)
+                                                  for i in range(5))) % 2)
         h = height(m)
+        assert (raw_curve == 0) == (h in (15, 43))
         assert h == 15 + 5*boundary(m, 1) + 4*boundary(m, 2)
         assert (curve == 0) == (m.bit_count() in (0, 1, 4, 5)) == (h in (15, 33))
         assert transform(z ^ 1) == x ^ 1

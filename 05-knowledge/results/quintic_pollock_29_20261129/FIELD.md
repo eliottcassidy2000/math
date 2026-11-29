@@ -46,3 +46,14 @@ The second coordinate choice is the explicit linear map
 It commutes with Frobenius and preserves complement. It is invertible: \(L(z)=0\) forces \(\operatorname{tr}(z)=0\) on taking traces, then \(z=z^4\) gives \(z\in\mathbf F_2\), and the odd extension degree forces \(z=0\). The image of a unit bit in normal coordinates is the complement of the two nonneighbors \(i,i+2\), hence has \(Q=0\). Together with the two constants and all complements these give all 12 zeros. This proves the second reading of the table. In this coordinate the 12 possible lower masks of the [ordinary odd-gap Pollock cube](POLLOCK.md) become **exactly** the admissible abscissas over the quintic residue field. The map concerns the actual parity of marked indices; it does not prescribe their sizes.
 
 On the quotient of \(k\) by \(\{0,1\}\), the polar form of \(Q\) is nonsingular. Indeed its radical before quotient is given by \(t^{16}+t^2=0\), hence \(t=0,1\). There are five nonzero singular directions in the quotient of dimension four. In the \(L\)-basis these are the five singleton masks modulo complement; they sum to zero, and any four are independent. Every other nonzero direction is the sum of a unique pair of them. This recovers the five points and ten pairs on which the [Petersen transitions](POLLOCK.md) operate. An orientation rule, a reduced abscissa, an elliptic point, and a six-site isomorphism class have different fibers; retaining the chosen difference ordering and the two possible ordinates makes those distinctions explicit.
+
+## Where the 3–4–5 triangle enters
+
+For the choice \(\pi=-1+i\), the fifth power is \(4-4i\). The two point counts are the Gaussian norms
+\[
+ \#E(\mathbf F_{32})=N(1-\pi^5)=N(-3+4i)=25,\qquad
+ \#E'(\mathbf F_{32})=N(1+\pi^5)=N(5-4i)=41.
+\]
+The legs 3 and 4 thus occur in the Frobenius calculation itself. In fact \(-3+4i=(1+2i)^2\), a square of a Gaussian prime of norm five. Multiplying the two elements gives \(1+32i\), so \(25\cdot41=32^2+1=105^2-100^2\). This recovers the earlier 1024 identity after subtracting one. The first equality has the odd-degree generalization above; the second uses the particular factorization \((105-100)(105+100)=5\cdot205\).
+
+The six-edge circuits make the distinction between rational and newly acquired points visible at a later threshold. In the untransformed period marking the ten abscissas of order-25 points constitute exactly the nonconstant integral-trace class (the eleven-vertex circulant of height 93,467). The first individual square-sum hexagon representing any of these abscissas occurs at 52, with consecutive vertices 1,3,13,12,52,48. All ten are represented by 181. In the inherited root-bit order their exact first (size, mask) pairs are (52,13), (61,9), (61,24), (66,22), (73,18), (78,5), (81,26), (85,6), (134,25), (181,7). General simple circuits already represent them all at 29. [Global hexagon census](CIRCUITS.md)
