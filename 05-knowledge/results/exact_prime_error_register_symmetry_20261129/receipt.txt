@@ -1,0 +1,7 @@
+n, baseline, pi, exact residual: 7 5 4 -1
+n, baseline, pi, exact residual: 21 10 8 -2
+n, baseline, pi, exact residual: 23 11 9 -2
+n, baseline, pi, exact residual: 36 15 11 -4
+n, baseline, pi, exact residual: 100 30 25 -5
+atoms in (343,1000]: 119 next: 347
+adjacency adversary: 8 possible single-prefix defects in 32 bits
