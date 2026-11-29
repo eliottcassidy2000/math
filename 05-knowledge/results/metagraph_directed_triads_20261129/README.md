@@ -1,5 +1,7 @@
 # The one-, two-, and three-node motifs inside the metagraph
 
+> **Follow-up:** the anchored blue cycle is now [proved at every even order at least six](ALL_EVEN.md), not just through order 26. The follow-up also verifies inducedness through order 16 and a paired black triangle that lifts to a six-cycle.
+
 **Finite-exact and all-order rules.** At order six there is an induced directed triangle of three mixed classes with only blue lines inside it. Forgetting the surrounding graph, it has a three-fold rotational symmetry; the exterior distinguishes all three vertices, including the pair of height 29. An independent search gives actual blue triangles around the same one-back-arc family at every even order from 6 through 26. At all odd orders the known blue triangle parity forbids this, but there are literal black triangles by order seven.
 
 ## Give a line an orientation, not just a color
