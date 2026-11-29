@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+- Pairing the ten edges of the regular pentagon by their tails identifies 1,024 labeled tournaments with the signed lifts of the 32 square-sum signatures. A signature of weight \(w\) gives mean Hamiltonian path count \((15+6w)/4\) and exactly \(6-w\) elliptic section heights. The all-order average is supported on linear forests of paired wedges. [Hyperelliptic signs, torus knots and path-count distributions](../05-knowledge/results/hyperelliptic_kernel_catalan_20261129/README.md)
+
 - Five circuit bits on the regular pentagon give six-site heights 15, 33, 41 and 43. They distinguish the reduced quintic torsion curve from its twist. The one-blue nine belongs to the unique minimum cover for all six-site heights, while every minimum cover for unit-flip class pairs uses the three-blue nine. Simple square-sum circuits realize all 80 individual bit changes at 29, adaptive sequences at 32, and a fixed choice respecting every change at 33. [Quintic points, Pollock trades and six-site selectors](../05-knowledge/results/quintic_pollock_29_20261129/README.md)
 
 - Strong receivers realize all 33 forced cycle residues of the 1701 fork, but the triangle and component budgets remove three of its 51 exterior cases. One arc realizes every prescribed rooted pair two apart. On the eleven additive residues, five points support the eleven-to-both-nines fork, and no six-point difference-rule edit has gain two. [Receiver selection, the exact rooted crossing and elliptic differences](../05-knowledge/results/chanpak_strong_receiver_collatz_20261129/README.md)
