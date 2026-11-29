@@ -23,6 +23,14 @@ def main():
             heights[v].add(atlas["classes"][owner_class]["H"])
             owners[v].add(owner)
 
+    # Adjacency in the proper-divisor graph changes a single exponent by one.
+    for d, v in letter.items():
+        degree = sum(sum(abs(i - j) for i, j in zip(d, other)) == 1 for other in letter)
+        assert len(owners[v]) == 1 + degree - 2 * (d == (1, 1, 1))
+        assert len(heights[v]) == len(owners[v]) - (degree == 4)
+    assert sum(map(len, owners.values())) == 36
+    assert sum(map(len, heights.values())) == 34
+
     def key(graph):
         return frozenset((graph, edges - graph))
 

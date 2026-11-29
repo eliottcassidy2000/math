@@ -19,11 +19,26 @@ Use the earlier tetrahedral correspondence to label each graph-pair by a proper 
 
 The two stars at \(Q,R\) are distinguished even among the width-four graphs. Each has **five converse classes at only four heights**, \(5,9,13,15\). The one collision is the two nines. At either corresponding divisor \(pr,pq\), after fixing an alignment of the two moved tile pairs and the outer fixed tile, flipping the inner fixed tile exchanges the nines. The one-blue nine carries the torsion label \(C_3\), the three-blue nine \(C_2^2\), and the common mass-13 neighbor carries \(C_2\). On this triple, subgroup comparability exactly picks out the blue edge. Thus forgetting which nine occurs leaves the correct height width while losing the next arc response. The \(2,3,4\) result evaluates a specific statistic across ten marked graph-pairs at order five. A conjecture about a maximum over other orders or a different graph observable would require an additional argument. [Decoder and contact square](TEN.md) · [Torsion comparison and its limits](../chanpak_shared29_midpoint_20261129/ARITHMETIC.md)
 
+### The degree of a divisor predicts exactly when the nines collide
+
+**PROVED by combining the two finite classifications.** In the undirected Hasse graph on the ten proper nontrivial divisors of \(N=p^2qr\), let \(k(d)\) be the number of neighbors of \(d\). An edge changes one prime exponent by one. Let \(c(d)\) count distinct converse classes over \(d\), and \(w(d)\) count their distinct heights. Then
+\[
+\begin{aligned}
+c(d)&=1+k(d)-2\,\mathbf1_{d=\operatorname{rad}(N)},\\
+w(d)&=c(d)-\mathbf1_{k(d)=4}.
+\end{aligned}
+\]
+Indeed \(q,r,p^2q,p^2r\) have degree two, \(p,pqr,p^2,qr\) have degree three, and \(pq,pr\) have degree four. Substituting these in the lift table proves both identities. At each degree-four divisor the discrepancy is exactly the \(C_3\)-labeled and \(C_2^2\)-labeled nines taking the same height. At the radical \(pqr\), all lifts have height 9 or 11 with one class at each height. Thus arithmetic alone locates the collisions before one reads individual boards. [Independent divisor-degree classification](../monster_divisor_torsion_thresholds_20261129/README.md) · [Lift table](TEN.md)
+
+Two consequences retain information lost by each classification alone. Divisor complementation preserves the degree and the degree-four condition, so it preserves width everywhere except on \(p\leftrightarrow pqr\), where the widths are 4 and 2. Also the divisor graph has fourteen edges. Summing the first identity counts **36** incidences of a proper-divisor label with a converse class, \(10+2\cdot14-2=36\). Identifying equal heights at the two maximum-degree divisors leaves 34 incidences. Each incidence counts a class once within its own fibre, regardless of how many boards realize it. [Exact check](ten_graphs.py)
+
 ## Which role 11 plays between 4 and 13
 
 Let \(R=|\mathbb M|/|\mathbb B|\). Following \(l\mapsto v_l(R)\) from 13 gives \(13,2,5,3,7,4\), stopping at the composite endpoint 4. Seek a prime \(q\) outside these six labels and one integer shift \(s\ge0\) for which \(4+q+s\) and \(13+q+s\) are squares. Their difference is nine, forcing the squares to be 16 and 25. Hence \(q+s=12\), which uniquely gives **\(q=11,\ s=1=v_{11}(R)\)**. In particular \(11+13=24\). The one-blue and three-blue multiplicities used as the shift give intermediate labels 11 and 9 respectively. [ATLAS Monster order](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/M/) · [ATLAS Baby Monster order](https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/B/)
 
 For the six pure-\(A\) rank-24 lattice levels with even component multiplicity, exchanging component rank with the number of component pairs gives \(h\mapsto1+12/(h-1)\). Its pairs are \(2\!-\!13,\ 3\!-\!7,\ 4\!-\!5\). Overlay this involution, the valuation path, and the shifted square-sum edges on the seven labels. The graph has exactly one induced pentagon, **\(4,11,13,2,5,4\)**, and one induced square, **\(4,7,3,5,4\)**. Deleting 11 breaks precisely the pentagon. The choice of square-sum edges and lattice involution is explicit; the group orders alone give the open path. A tournament completion and replication of vertices on this graph supply actual one-arc crossings \(27\leftrightarrow29\) and \(495\leftrightarrow497\). The two-block search excludes an exact crossing at exponent 61 within this orientation family. [Construction, replication and full search](ELEVEN.md)
+
+There are two other pentagon predicates in the earlier work. Extending the valuation to composite bases by \(e_R(b)=\max\{j:b^j\mid R\}\) gives \(4\to2\) and already closes \(4,2,5,3,7,4\); 11 is unnecessary for that cycle. In the ATLAS coprime commuting-class graph the marked route through eleven goes \(4A,11A,2A,13A\), and \(5A\) can replace \(11A\) on the specified boundary if order 5 is allowed. The uniqueness proved above concerns the shifted square-sum intermediate. For the actual conjugacy-class index \(I=R/2\), removing the one factor 11 gives \(\Omega(I/11)=24\), with prime factors counted with multiplicity. This supplies a separate group-order interpretation of 24. [Valuation and commuting-class controls](../monster_divisor_torsion_thresholds_20261129/README.md)
 
 ## The two nines in the Monster and Baby Monster
 
