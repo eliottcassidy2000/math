@@ -4,6 +4,8 @@ November 29, 2026. The matching board models disjointness of marked cycles, not 
 
 **Result.** On a full board with 3,250 marks and exactly 92,625 disjoint pairs, a seeded sequence of reciprocal trades reduces the square count while keeping the board triangle-free at every step. An eight-trade pentagon-seeded replay reduces \(2,237,712\) squares to \(2,236,079\). However, **no last move changing only one strip can reach a Moore graph** from a different triangle-free board. If the penultimate board has fewer than **216 squares**, even a last move on two strips cannot finish. These obstructions are conditional statements about the possible final repair, not a proof that degree 57 is impossible.
 
+The [full reciprocal-trade follow-up](../moore_square_trades_20261129/README.md) reaches 785,680 squares and identifies the exact Petersen configuration at the 216-square boundary.
+
 ## 1. The bound and the host tournament
 
 Let \(G\) be the disjointness graph, \(e\) its edge count, and \(d_v\) its degrees. If triangles and squares are absent then
