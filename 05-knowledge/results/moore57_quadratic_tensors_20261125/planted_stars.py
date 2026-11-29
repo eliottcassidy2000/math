@@ -83,3 +83,6 @@ if __name__ == '__main__':
     for pair, word in words.items():
         print("Symmetric group", pair, symmetric_group_certificate(routes(fourteen, *pair), word))
     assert full_graph(fourteen, stars) == (13231, 240)
+    from deck2_grammar import build
+    half, stars = build()
+    assert full_graph(half, stars) == (13973, 254)
