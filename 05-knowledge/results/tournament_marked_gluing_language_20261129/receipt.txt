@@ -1,0 +1,11 @@
+contacts, holonomy, vertices, marked packing coefficients: 3 0 21 [1, 6, 6, 2]
+contacts, holonomy, vertices, marked packing coefficients: 3 1 21 [1, 6, 6, 0]
+contacts, holonomy, vertices, marked packing coefficients: 4 0 28 [1, 8, 16, 8, 2]
+contacts, holonomy, vertices, marked packing coefficients: 4 1 28 [1, 8, 16, 8, 0]
+contacts, holonomy, vertices, marked packing coefficients: 5 0 35 [1, 10, 30, 30, 10, 2]
+contacts, holonomy, vertices, marked packing coefficients: 5 1 35 [1, 10, 30, 30, 10, 0]
+contacts, holonomy, vertices, marked packing coefficients: 6 0 42 [1, 12, 48, 76, 48, 12, 2]
+contacts, holonomy, vertices, marked packing coefficients: 6 1 42 [1, 12, 48, 76, 48, 12, 0]
+one shared contact for three mutually exclusive marks: 7
+actual height 23, score list and marked pack coefficients: [1, 2, 2, 2, 4, 4] [1, 2, 1]
+actual height 23, score list and marked pack coefficients: [1, 1, 3, 3, 3, 4] [1, 2, 0]
