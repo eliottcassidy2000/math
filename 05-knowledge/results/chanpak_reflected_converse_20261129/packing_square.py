@@ -11,11 +11,11 @@ from census import reflection, tournament
 from triangle_ports import run_heights, midpoint
 
 
-def odd_packings(rows):
+def packings(rows, all_lengths=False):
     """Index by the nondecreasing tuple of cycle lengths, keeping labeled cycle multiplicity."""
     n = len(rows)
     pack = Counter({(0, ()): 1})
-    for k in range(3, n + 1, 2):
+    for k in range(3, n + 1, 1 if all_lengths else 2):
         for sites in combinations(range(n), k):
             support = sum(1 << v for v in sites)
             cycles = 0
@@ -75,9 +75,9 @@ def core_with_blocks(blocks, a, b, flip):
     return rows
 
 
-def change(blocks,a,b):
-    delta = odd_packings(core_with_blocks(blocks,a,b,True))
-    delta.subtract(odd_packings(core_with_blocks(blocks,a,b,False)))
+def change(blocks,a,b,all_lengths=False):
+    delta = packings(core_with_blocks(blocks,a,b,True),all_lengths)
+    delta.subtract(packings(core_with_blocks(blocks,a,b,False),all_lengths))
     return {k:v for k,v in delta.items() if v}
 
 
@@ -85,6 +85,8 @@ def check():
     print("11-to-13 rooted channels:", square_census())
     c3 = (2,4,1)
     assert change([c3],1,2) == {(5,):1}
+    assert change([c3],1,2,True) == {(4,):-1,(5,):1}
+    assert change([c3,c3],8,16,True) == {(4,):-1,(5,):1,(3,4):-1,(3,5):1}
     # A second triangle entirely in a flank produces exactly one new (3,5) packing.
     for common in range(8):
         assert change([c3,c3],common | 8,common | 16) == {(5,):1,(3,5):1}

@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" width="1000" height="390" role="img">
+  <title>The ten converse-merged classes of five-vertex tournaments</title>
+  <desc>Twelve paired black edges in the left panel and eight blue edges in the right panel. The same labels refer to the same nodes across panels.</desc>
+  <rect x="0" y="0" width="1000" height="390" fill="white" />
+  <text x="36" y="37" fill="#182635" font-family="Arial, sans-serif" font-size="24" text-anchor="start" font-weight="bold">Five-vertex tournament metagraph</text>
+  <text x="36" y="66" fill="#182635" font-family="Arial, sans-serif" font-size="19" text-anchor="start" font-weight="bold">12 paired black lines</text>
+  <text x="534" y="66" fill="#182635" font-family="Arial, sans-serif" font-size="19" text-anchor="start" font-weight="bold">8 blue lines</text>
+  <path d="M 507 63 V 319" stroke="#c1cbd2" stroke-width="1" />
+  <line x1="325" y1="126" x2="253" y2="209" fill="none" stroke="#975007" stroke-width="2.5" stroke-dasharray="6 4" />
+  <line x1="325" y1="126" x2="438" y2="101" fill="none" stroke="#975007" stroke-width="2.5" stroke-dasharray="6 4" />
+  <line x1="325" y1="126" x2="392" y2="216" fill="none" stroke="#202c37" stroke-width="2.5" />
+  <line x1="325" y1="126" x2="184" y2="130" fill="none" stroke="#202c37" stroke-width="2.5" />
+  <line x1="253" y1="209" x2="111" y2="209" fill="none" stroke="#975007" stroke-width="2.5" stroke-dasharray="6 4" />
+  <line x1="253" y1="209" x2="392" y2="216" fill="none" stroke="#975007" stroke-width="2.5" stroke-dasharray="6 4" />
+  <line x1="253" y1="209" x2="184" y2="130" fill="none" stroke="#975007" stroke-width="2.5" stroke-dasharray="6 4" />
+  <line x1="253" y1="209" x2="326" y2="286" fill="none" stroke="#975007" stroke-width="2.5" stroke-dasharray="6 4" />
+  <path d="M 103 197 C 45 140 33 221 97 214" fill="none" stroke="#202c37" stroke-width="2.5" />
+  <line x1="111" y1="209" x2="184" y2="130" fill="none" stroke="#202c37" stroke-width="2.5" />
+  <line x1="392" y1="216" x2="326" y2="286" fill="none" stroke="#202c37" stroke-width="2.5" />
+  <path d="M 176 118 C 118 61 106 142 170 135" fill="none" stroke="#202c37" stroke-width="2.5" />
+  <circle cx="111" cy="209" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="111" y="214" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">11</text>
+  <circle cx="184" cy="130" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="184" y="135" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">13</text>
+  <circle cx="325" cy="126" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="325" y="131" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">9a</text>
+  <circle cx="392" cy="216" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="392" y="221" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">9b</text>
+  <circle cx="326" cy="286" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="326" y="291" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">5</text>
+  <circle cx="253" cy="209" r="19" fill="#fff6e6" stroke="#975007" stroke-width="1.8" />
+  <circle cx="253" cy="209" r="15.8" fill="none" stroke="#975007" />
+  <text x="253" y="214" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">10</text>
+  <circle cx="438" cy="101" r="19" fill="#fff6e6" stroke="#975007" stroke-width="1.8" />
+  <circle cx="438" cy="101" r="15.8" fill="none" stroke="#975007" />
+  <text x="438" y="106" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">2</text>
+  <line x1="710" y1="292" x2="761" y2="226" fill="none" stroke="#21649a" stroke-width="2.5" />
+  <line x1="569" y1="167" x2="658" y2="167" fill="none" stroke="#21649a" stroke-width="2.5" />
+  <line x1="658" y1="167" x2="761" y2="226" fill="none" stroke="#21649a" stroke-width="2.5" />
+  <line x1="658" y1="167" x2="763" y2="129" fill="none" stroke="#21649a" stroke-width="2.5" />
+  <line x1="761" y1="226" x2="867" y2="167" fill="none" stroke="#21649a" stroke-width="2.5" />
+  <line x1="867" y1="167" x2="763" y2="129" fill="none" stroke="#21649a" stroke-width="2.5" />
+  <line x1="867" y1="167" x2="956" y2="167" fill="none" stroke="#21649a" stroke-width="2.5" />
+  <line x1="763" y1="129" x2="763" y2="83" fill="none" stroke="#21649a" stroke-width="2.5" />
+  <circle cx="658" cy="167" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="658" y="172" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">11</text>
+  <circle cx="761" cy="226" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="761" y="231" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">9b</text>
+  <circle cx="867" cy="167" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="867" y="172" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">13</text>
+  <rect x="742" y="112" width="42" height="34" rx="4" fill="#e8f2fa" stroke="#21649a" stroke-width="1.8" />
+  <text x="763" y="134" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">3</text>
+  <circle cx="763" cy="83" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="763" y="88" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">5</text>
+  <circle cx="569" cy="167" r="19" fill="white" stroke="#202c37" stroke-width="1.8" />
+  <text x="569" y="172" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">9a</text>
+  <rect x="689" y="275" width="42" height="34" rx="4" fill="#e8f2fa" stroke="#21649a" stroke-width="1.8" />
+  <text x="710" y="297" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">1ᵀ</text>
+  <rect x="935" y="150" width="42" height="34" rx="4" fill="#e8f2fa" stroke="#21649a" stroke-width="1.8" />
+  <text x="956" y="172" fill="#182635" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">1ᶜ</text>
+  <text x="36" y="336" fill="#182635" font-family="Arial, sans-serif" font-size="15" text-anchor="start" font-weight="normal">Solid black joins two mixed nodes. Dashed ochre joins a mixed node to a converse pair.</text>
+  <text x="36" y="360" fill="#182635" font-family="Arial, sans-serif" font-size="15" text-anchor="start" font-weight="normal">Node labels give tiling mass. 9a has one blue tiling, 9b has three. 1ᵀ is transitive and 1ᶜ has three paths.</text>
+</svg>

@@ -46,6 +46,8 @@ Take a transitive order on \(0,\ldots,8\), smaller beating larger. Add vertex 9 
 \[
  (3,4,9),\ (3,8,9),\ (5,8,9),\ (6,8,9),\ (7,8,9)
 \]
-as unoriented supports. Deleting 9 destroys them all. This witness minimizes the exterior feedback size. The ten-site witness in the preceding table minimizes total order and has sixteen exterior triangles, a different extremal question.
+as unoriented supports. Deleting 9 destroys them all. The [bounded strong-component search](CENTRAL.md) excludes every exterior with zero to four directed triangles, so this witness simultaneously minimizes the number of exterior triangles and the exterior feedback size. The ten-site witness in the preceding table minimizes total order and has sixteen exterior triangles, a different extremal question.
+
+Both endpoints of this twelve-site witness have trivial automorphism group and degree multisets asymmetric under \(d\mapsto11-d\). Thus they lie in two different merged converse-pair nodes, with tiling masses **16,254 and 16,258**. Exactly **7,738** Hamiltonian paths survive the flip; the other paths number 389 before and 391 after. Each surviving path gives a different common framed presentation by rigidity, with a black complement line on each side of the physical reversal. The five-triangle minimum and the two resulting even tiling masses refer to the same concrete tournaments.
 
 The four integer coefficients of this new witness are \(L=-2901,R=1920,L_e=-1464,R_e=970\). The [independent direct check](shell_selector.py) lists its exterior triangles, counts physical Hamiltonian paths by their last vertex, and tests the extension formula on the smaller seeds.

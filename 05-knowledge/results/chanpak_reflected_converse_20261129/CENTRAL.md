@@ -2,7 +2,7 @@
 
 **PROVED.** On a transitive exterior, a central pair whose gain varies under reflection admits at most two effective reflected words for any prescribed gain. For the neutral seed \(001,010\), the two words giving a gain of two are \(10\) and \(11\). They cross the exact midpoints **340** and **1286**. For pairs whose gain survives every reflection, the allowed differences are exactly antisymmetric under reversing the exterior. A single central bit then permits a binary carry realizing arbitrarily many shared directed squares.
 
-**FINITE-EXACT with an all-orders bound.** Among all pairs of ports on a transitive exterior of any size, there are 723 distinct unit-crossing midpoints at most 8,300. These include the perfect numbers 28 and 496. The nearest attainable midpoints on either side of 8,128 are 8,124 and 8,130. Consequently an arc taking 8,127 Hamiltonian paths to 8,129, if it exists, must leave a directed triangle after its two endpoints are deleted. The subclass whose gain survives every reflected shell attains 63 midpoints up to 8,300 and misses each of 28, 496 and 8,128.
+**FINITE-EXACT with an all-orders bound.** Among all pairs of ports on a transitive exterior of any size, there are 723 distinct unit-crossing midpoints at most 8,300. These include the perfect numbers 28 and 496. The nearest attainable midpoints on either side of 8,128 are 8,124 and 8,130. A ten-vertex tournament is already known to cross 8,128. The exact minimum number of directed triangles left after deleting the two arc endpoints is **five**, over every tournament order. A twelve-vertex witness realizes all five through one site. The strong-component exclusion and attaining witness are given below. [Minimum-order perfect-center certificates](../chanpak_support_birth_grammar_20261122/PERFECT-BIRTH-SEAMS.md) The subclass whose gain survives every reflected shell attains 63 midpoints up to 8,300 and misses each of 28, 496 and 8,128.
 
 ## An exact reflected-word inverse
 
@@ -84,5 +84,64 @@ Run the [reflected search](central_seeds.py) and the [unrestricted search](centr
 python3 -B central_seeds.py --cap 8300
 c++ -std=c++17 -O3 central_all.cpp -o /tmp/chanpak-central-all
 /tmp/chanpak-central-all 8300
+~~~
+
+
+## Five exterior triangles are necessary and sufficient at 8128
+
+**PROVED using a finite-exact exclusion with an all-orders bound.** For any tournament and any arc taking its Hamiltonian count from \(8127\) to \(8129\), delete the endpoints of that arc. The smallest possible number of directed triangles in the remaining tournament is **five**. The [twelve-site certificate](ARBITRARY.md) has exterior triangle supports
+\[
+       349,\quad 389,\quad 589,\quad 689,\quad 789 .
+\]
+Here \(349\) denotes \(\{3,4,9\}\), and similarly for the other four. All contain site nine. The exterior is an ordered sum of three singleton sites followed by a seven-site strong tournament. The [older optimal-order ten-site witness](../chanpak_support_birth_grammar_20261122/PERFECT-BIRTH-SEAMS.md) leaves sixteen triangles. The all-orders lower bound uses the following reduction.
+
+**Step 1. Enumerating strong components.** Directed triangles stay inside a strong component. A strong tournament on \(k\ge3\) sites contains at least \(k-2\) cyclic triangles. Indeed its sorted outdegrees have first \(j<k\) sum at least \(\binom j2+1\), because every proper nonempty vertex set has an outgoing edge. The sequence obtained from \(0,1,\ldots,k-1\) by increasing the first entry and decreasing the last has these extremal prefix sums. It majorizes the actual degree sequence. By convexity it maximizes \(\sum_v\binom{d_v}2\), the number of transitive triples. Its increase in cyclic triples over the transitive order is \(k-2\). Thus with at most four triangles all nontrivial strong components have at most six sites. Order the components by dominance. Enumerating strong tournaments on three through six sites, then ordered lists of total triangle count at most four up to reversing every arc, gives the following list. Singletons may occur anywhere with any multiplicity.
+
+| Total triangles | Nontrivial component orders in order, up to converse | Number of distinct ordered lists up to converse |
+|---:|---|---:|
+| 1 | \(3\) | 1 |
+| 2 | \(4\), \(3+3\) | 2 |
+| 3 | \(5\) (two types), \(4+3\), \(3+3+3\) | 4 |
+| 4 | \(5\) (three types), \(6\) (three converse-orbits), \(5+3\) (two types), \(4+4\), \(4+3+3\), \(3+4+3\), \(3+3+3+3\) | 12 |
+
+The [catalog generator](central_catalog.py) forms every labeled orientation on at most six sites, screens by strong degree prefixes and triangle count, identifies isomorphism orbits, and compares all allowed lists with the solver's actual input masks. Two distinct six-site classes with four triangles are converses, so that row contributes three single-component lists at size six.
+
+**Step 2. Bounding all singleton padding.** Strip initial singleton sites that beat both ports and final singleton sites that lose to both. Let \(U,V\) be the two end components of the reduced exterior. Some port beats a site of \(U\), and some port loses to a site of \(V\). If a nontrivial end component prevents this, it is an ordered factor in both endpoint tournaments. Its odd height is at least three and cannot divide two. Any inversion across distinct components, from a port beating \(u\in U_0\) to losing against \(v\in V_0\) later, allows every even subset of intervening sites in the complete intermediate components. On each nonempty selected subset take a Hamiltonian path, then join paths in component order to produce an odd cycle through the port and \(u,v\). Thirteen intervening sites would force height at least \(1+2^{13}=8193\). Thus there are at most twelve.
+
+If one port makes such an inversion across the end components, \(n\le12+|U|+|V|\). Otherwise the end columns at a chosen initial and final site are the same mixed column, say \(10\). The forced shared directed square supplies a site with column \(01\). If that site is in a third component \(C\), applying the intervening bound to both sides gives
+\[
+                         n\le24+|U|+|C|+|V|.
+\]
+If it lies in either end component the shorter bound applies. An exterior consisting of a single component is already bounded. Consequently for every row of the catalog one need examine orders only through 24 plus the three largest component sizes, supplementing the list with ones as necessary. Across the nineteen cases the bounds range from 29 to 34.
+
+**Step 3. A sharper inversion test from disjoint packings.** Put
+\[
+                       Z(C)=\sum_{S\subseteq C}H(S)H(C-S),\qquad H(\varnothing)=1 .
+\]
+For each complete intermediate component \(C\), choose a path on \(S\) to lie on the cycle through the port, and a packing on its complement. Outside components contribute their full path counts. In the two end components, pack all sites except the chosen endpoint. When there is an intermediate component, the even-size restriction on the union of the selected subsets divides the total mass by exactly two. Indeed in the square-free ring the generating function of \(H(S)\) is a product of \(1+x_v\) over singleton sites and \(1+2x_D\) over directed odd cycles \(D\). Each factor is carried to its inverse by \(x_v\mapsto-x_v\); hence
+\[
+                     \sum_{S\subseteq C}(-1)^{|S|}H(S)H(C-S)=0
+\]
+for every nonempty \(C\). The factor two of the marked odd cycle cancels the half. This yields the following lower bound for each endpoint height when an inversion crosses components \(B_i,B_j\), \(i<j\):
+\[
+ H(W)+
+ \min_{u\in B_i}H(B_i-u)\min_{v\in B_j}H(B_j-v)
+ \prod_{\ell<i\ \mathrm{or}\ \ell>j}H(B_\ell)
+ \prod_{i<\ell<j} Z(B_\ell).
+\]
+For adjacent components multiply the second summand by two. The independent packings counted by \(H(W)\) use neither port. In the other summand the distinguished cycle through the port and its two designated sites recovers each interior path, so the indicated constructions carry their full multiplicities. For a singleton \(Z=2\); for a cyclic triangle \(Z=12\); for a strong four-site component \(Z=32\).
+
+**Step 4. Exhausting the two endpoint patterns.** For each bounded ordered sum in Step 2, the [block solver](central_triangle.cpp) first tests which pairs of components can contain the required inversions. If the two end components cannot do so, name the port beating some first-component site \(a\) and the port losing to some last-component site \(b\). A possible \(01\) site must then be reachable under both inversion bounds in Step 3. The bounds fix a suffix of the outgoing mask of \(a\) to ones and a prefix of that of \(b\) to zeroes. If inversions across the end components are possible, start with all masks. In both cases implement the integral subset-sum rule for the second port. The positive coefficients are affine in the first port bits by the two-fragment identity, so evaluations at zero and single bits determine them for every first port. The one-port height \(H(W+a)\) is quadratic by the path insertion argument; its singleton and pair evaluations permit an additional exact lower filter. If both ports see a three-site cyclic component uniformly, its order-three rotation acts freely on spanning paths and excludes the target immediately.
+
+For the surviving masks compute both heights. In each component enumerate its ordered partitions into three directed paths with empties allowed. The first and last sites of each nonempty piece give its boundary tests in the global three-run transfer. For a cyclic triangle there are 33 such local assignments. The same computation, as a positive control, evaluates the seven-site block of the twelve-site witness and returns \(8127,8129\). The full search returns no hits with one through four exterior triangles. The separate transitive-exterior search above handles zero. Together with the attaining witness these exhaust the minimum.
+
+**Secondary minimum in total order.** Among the crossings with exactly five exterior cyclic triangles, the minimum tournament order is **twelve**. To prove the lower bound, the same strong score-prefix inequality limits the components to seven sites. Enumerate all nondecreasing score sequences of each size at most seven having the required triangle bound, and realize each by assigning a vertex its remaining outgoing degree on the later vertices. Isomorphism of two realizations in sorted score order preserves the degree cells. This gives 26 nontrivial strong types with at most five triangles. Enumerate ordered lists of those types of total triangle count exactly five and total order at most nine, including every singleton placement that survives the same padding reduction. There are respectively \(1,7,15,21,33\) component lists eligible at exterior orders \(5,6,7,8,9\); smaller orders admit none. The transfer and two-port solver finds no crossings in this universe. Ordered singleton padding could only produce a crossing already seen at a smaller order. The twelve-site witness gives the upper bound. Thus the unrestricted order-ten optimum and the five-triangle optimum first appear at different orders. [Secondary-order replay](central_joint_order.py)
+
+Run the following from this directory. An optional last argument to the catalog driver sets the number of concurrently tested component lists.
+
+~~~sh
+c++ -std=c++17 -O3 central_triangle.cpp -o /tmp/chanpak-central-triangle
+python3 -B central_catalog.py /tmp/chanpak-central-triangle
+python3 -B central_joint_order.py /tmp/chanpak-central-triangle
 ~~~
 

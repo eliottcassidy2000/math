@@ -1,5 +1,5 @@
 """The four integer coefficients selecting a word around an arbitrary exterior."""
-from itertools import combinations
+from itertools import combinations, permutations, product
 
 CASES = [(3,(30,52,56,50,32,1),(1,5)),(5,(160,145,67,7,13,30,59,124),(0,2)),
          (7,(988,433,74,34,236,645,938,780,60,286),(8,9))]
@@ -100,6 +100,20 @@ def check():
                if all(sum(rows[u]>>v&1 for v in t)==1 for u in t)}
     assert triangles=={(3,4,9),(3,8,9),(5,8,9),(6,8,9),(7,8,9)}
     assert shell_data(rows,10,11)==([-2901,1920],[-1464,970])
+    partial=list(rows)
+    partial[10] ^= 1<<11
+    assert count_paths(partial)==7738
+    other=list(partial)
+    other[11] ^= 1<<10
+    for g in (rows,other):
+        degrees=[r.bit_count() for r in g]
+        assert sorted(degrees)!=sorted(11-d for d in degrees)
+        groups=[[v for v,d in enumerate(degrees) if d==a] for a in sorted(set(degrees))]
+        aut=0
+        for parts in product(*(permutations(group) for group in groups)):
+            f=dict(zip(sum(groups,[]),[v for block in parts for v in block]))
+            aut+=all((g[u]>>v&1)==(g[f[u]]>>f[v]&1) for u in f for v in f)
+        assert aut==1
     print('One-feedback witness:',paired_heights(rows,10,11),sorted(triangles))
 
 

@@ -2,6 +2,8 @@
 
 **PROVED, all tournament orders.** When flipping one arc increases the number of Hamiltonian paths from \(N-1\) to \(N+1\), its endpoints must be opposite on a common directed four-cycle unless \(N\in\{2,4,10,14\}\). All four exceptional midpoints occur without such a square. The restriction applies in particular at the exponent-61 perfect number. For a fixed exterior and one specified endpoint the exact gain equation is an integer subset sum with positive weights. On a transitive exterior, reflected binary neighborhoods produce an infinite family of exact gains of two. These include unbounded pairs of consecutive odd heights with explicit midpoint formulas. The absolute height imposes one further quadratic equation on the same endpoint choices. [Proof, complete classification, and reproducer](PORTS.md)
 
+The [reflected-word and paired-line sequel](../chanpak_reflected_converse_20261129/README.md) gives a selector on arbitrary exteriors, identifies the pentagon change at the 11-to-13 edge and determines the minimum exterior feedback size at 8,128.
+
 The inherited [six-site signed Pfaffian construction](../tournament_11_plus_4_petersen_pfaffian_20261129/README.md) sends the fifteen pairings of six labels to the fifteen Petersen edges. The two sheets give a dodecahedron. A leaf-arc reversal toggles a star and a root-arc reversal toggles a three-edge matching. Different path counts can share every matching sign. The least-used data for the new question are the locations of changes, the boundaries of the path fragments on either side of the arc, and the supports of the eleven-site Paley triangles.
 
 | Question | Result |

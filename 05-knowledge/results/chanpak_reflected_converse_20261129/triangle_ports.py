@@ -4,7 +4,8 @@ Site order in the exterior is left chain -> C3 -> right chain. Both port
 patterns have the indicated bits on the chains. The first port beats site
 0 of C3, the second site 1. C3 is 0 -> 1 -> 2 -> 0.
 """
-from collections import Counter
+from pathlib import Path
+import sys
 from functools import cache
 from itertools import permutations, product
 
@@ -74,15 +75,6 @@ def run_heights(left, right):
     return off0+on0+on1, off1+on0+on1
 
 
-if __name__ == '__main__':
-    for j in range(5):
-        for k in range(5):
-            for bits in product((0,1),repeat=j+k):
-                lo,hi=run_heights(bits[:j],bits[j:])
-                assert hi-lo == 2
-    print('Bare core:',run_heights((),()))
-
-
 @cache
 def right_read(word, allow_empty):
     if not word:
@@ -101,3 +93,33 @@ def midpoint(left, right):
     forward, backward = left_read(left)
     return 1 + sum(x*t for x,t in zip(forward,right_read(right, True))) + sum(
         x*t for x,t in zip(backward,right_read(right, False)))
+
+def spectrum(cap):
+    found=set()
+    for n in range((cap-2).bit_length()):
+        for j in range(n+1):
+            for bits in product((0,1),repeat=n):
+                left,right=bits[:j],bits[j:]
+                if (left and not left[0]) or (right and right[-1]):
+                    continue
+                h=midpoint(left,right)
+                if h<=cap:
+                    found.add(h)
+    return found
+
+
+if __name__ == '__main__':
+    assert run_heights((),())==(11,13)
+    assert run_heights((1,0),(1,0))==(547,549)
+    assert run_heights((1,0),(1,1,1,0))==(2047,2049)
+    found=spectrum(8300)
+    assert len(found)==262
+    for t,expected in [(28,(12,30)),(496,(468,506)),(8128,(8122,8140))]:
+        assert t not in found
+        assert (max(x for x in found if x<t),min(x for x in found if x>t))==expected
+    print('262 exact midpoints through 8300.')
+    if len(sys.argv)>1:
+        with Path(sys.argv[1]).open() as table:
+            transitive={int(row.split()[0]) for row in table if row.strip()}
+        assert len(transitive)==723 and len(found-transitive)==213
+        print('213 are absent from the complete transitive-exterior spectrum.')
