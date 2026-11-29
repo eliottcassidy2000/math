@@ -5,7 +5,7 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
-- The two 1701→1755 exits become 15665→15667 and 15665→15523 under the same contact. A common fixed-root tail after up to two free contacts never gives the exponent-61 crossing. In a separate substitution family the target forces Hamilton-cycle residues in the possible receivers. [Marked fork, cover inverses and elliptic triangles](../05-knowledge/results/chanpak_1755_schoenfeld_torsion_20261129/README.md)
+- The two 1701→1755 exits become 15665→15667 and 15665→15523 under the same contact. A common fixed-root tail after up to two free contacts never gives the exponent-61 crossing. In a separate substitution family any receiver needs a strong component of order at least ten. One fixed system of rational two-torsion curves realizes the three extended corners at primes 103, 83 and 79. [Marked fork, cover inverses and elliptic triangles](../05-knowledge/results/chanpak_1755_schoenfeld_torsion_20261129/README.md)
 
 - A single center of height `63·3^j` admits physical flips to both `61·3^j` and `65·3^j` exactly when `j≥3`. At the first scale the two minimum-order centers are converse ten-vertex tournaments. [Ternary thresholds, the 11/13–23/25 construction and group reconstruction](../05-knowledge/results/chanpak_63_group_actions_20261129/README.md)
 

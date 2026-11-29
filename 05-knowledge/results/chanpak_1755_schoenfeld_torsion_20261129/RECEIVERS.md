@@ -1,6 +1,6 @@
 # A necessary Hamilton-cycle count inside the receiver
 
-**FINITE-EXACT reductions with open survivors.** Start on either upward arc of the displayed ten-site fork. Add two common vertices, keeping the first above the second and allowing every comparison with the original ten. Keep every labeled choice producing an absolute gain of two. At an arbitrary vertex off the flipped arc, substitute the same nonempty tournament \(T\) on both sides. From 458 such pairs and 4,580 possible sites, only **ten choices of pair and site** survive the tests below for an exact \(E_{61}\pm1\) flip. Counting receiver size and which side takes the upper target leaves **51 cases**. In 33 of those cases one can read a nonzero residue of the receiver's number of directed Hamiltonian cycles from the proposed path counts alone. None of the 51 cases has a constructed receiver. Converse gives the corresponding conclusions with all arrows reversed; exchanging the two added vertex labels removes the fixed comparison convention. [The two-contact construction](ROOTS.md)
+**FINITE-EXACT reductions with open survivors.** Start on either upward arc of the displayed ten-site fork. Add two common vertices, keeping the first above the second and allowing every comparison with the original ten. Keep every labeled choice producing an absolute gain of two. At an arbitrary vertex off the flipped arc, substitute the same nonempty tournament \(T\) on both sides. From 458 such pairs and 4,580 possible sites, only **nine choices of pair and site** survive the tests below for an exact \(E_{61}\pm1\) flip. Counting receiver size and which side takes the upper target leaves **51 cases**, with receiver orders ranging from 31 through 53 (with gaps). In 33 of those cases one can read a nonzero residue of the receiver's number of directed Hamiltonian cycles from the proposed path counts alone. None of the 51 cases has a constructed receiver. Converse gives the corresponding conclusions with all arrows reversed; exchanging the two added vertex labels removes the fixed comparison convention. [The two-contact construction](ROOTS.md)
 
 ## Why the highest cycle matters
 
@@ -58,4 +58,23 @@ c++ -std=c++17 -O3 unit_receivers.cpp -o /tmp/chan-unit-receivers
 /tmp/roots-cube 2 0 0 units | /tmp/chan-unit-receivers > /tmp/chan-unit-profiles
 python3 -B packing_filter.py < /tmp/chan-unit-profiles
 python3 -B receiver_cycles.py < /tmp/chan-unit-profiles
+~~~
+
+## A receiver requires a strong component on at least ten vertices
+
+**FINITE-EXACT.** None of the 51 surviving endpoint cases admits a receiver whose strongly connected components all have at most nine vertices. This excludes every ordering, multiplicity and choice of component classes within that bound.
+
+Every odd cycle lies inside one strong component. The packing polynomial of an ordered join is therefore the product of the component polynomials. Write \(w(S)=(W_S(1),\ldots,W_S(6))\). Inclusion–exclusion expresses both target heights as integral linear forms in the six coordinates of \(w(T)\). Any common divisor of a component's six coordinates divides both heights because \(w(T)\) is their coordinatewise product across components. Since \(\gcd(E_{61}-1,E_{61}+1)=1\), only components with coordinate gcd one are eligible.
+
+At orders one through eight there are respectively \(1,0,0,1,2,11,69,953\) distinct eligible vectors. At order nine, 112,020 of the 178,133 strong classes pass the gcd test, giving 30,265 distinct vectors. Sort these vectors lexicographically and split them into four consecutive groups of nearly equal size. For each smaller order use a single group. At order nine the computation recovers \(W(q)\) from the leading term \(q^9\), the triangle term \(2t_3q^7\), and the three exact color evaluations \(W(1),W(2),W(3)\), which determine the remaining coefficients of \(q,q^3,q^5\).
+
+For every multiset of groups of the required total order, multiply their coordinate minima and maxima separately to enclose \(w(T)\) in an integer box. Include a constant coordinate equal to one. Let \(A,B\) be the two rows giving the predicted heights minus the respective targets. On an exact receiver both rows vanish, as do \(A-B\) and every \(B_iA-A_iB\). To bound a row on a box, choose each coordinate's lower or upper endpoint according to its coefficient's sign. Of **148,285** case/multiset combinations, every box has at least one of these rows strictly on one side of zero. This bound uses both target magnitudes and applies independently of the Hamilton-cycle residue. [Join sieve](join_receivers.py) · [Order-nine profiles](join_nine.cpp) · [Order-one through eight representatives](../../../session212/cycle-levels/MANIFEST.json)
+
+With the chart transcript from above and nauty's `gentourng`, reproduce the bound with
+
+~~~sh
+python3 -B receiver_cycles.py < /tmp/chan-unit-profiles > /tmp/chan-unit-cases
+c++ -std=c++17 -O3 join_nine.cpp -o /tmp/chan-join-nine
+gentourng -cq 9 | /tmp/chan-join-nine > /tmp/chan-nine-profiles
+python3 -B join_receivers.py /tmp/chan-unit-profiles /tmp/chan-unit-cases /tmp/chan-nine-profiles
 ~~~

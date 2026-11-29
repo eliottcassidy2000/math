@@ -78,6 +78,7 @@ def cycle_residue(points, reduced_target):
 def main():
     stats = Counter()
     forced = Counter()
+    surviving_charts = set()
     for line in sys.stdin:
         label, *fields = line.split()
         if label == 'profile':
@@ -106,6 +107,7 @@ def main():
                     stats['rational packing inequalities'] += 1
                     continue
                 stats['open'] += 1
+                surviving_charts.add(tuple(key))
                 if n % 2:
                     modulus, residue = cycle_residue(points, tuple(v//2 for v in rhs))
                     if residue:
@@ -113,6 +115,7 @@ def main():
                 else:
                     modulus, residue = 1, 0
                 print('open', *key, n, sign, 'Hamilton cycle residue', residue, 'mod', modulus)
+    assert stats['open'] == 51 and len(surviving_charts) == 9 and sum(forced.values()) == 33
     print('outcomes:', dict(stats), 'forced cycle residues (modulus, residue):', dict(forced))
 
 

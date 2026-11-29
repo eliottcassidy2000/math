@@ -4,6 +4,10 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-11-29 — removing receiver choices after the last filter
+
+The first [1755 receiver report](../05-knowledge/results/chanpak_1755_schoenfeld_torsion_20261129/RECEIVERS.md) carried the ten distinct branch/contact/site choices of the 75-case lattice screen into the 51-case final result. The height bounds eliminate both remaining sizes of the choice with contact masks 258 and 1022. Nine distinct choices survive. The 51 count already included the final tests. The replay now checks the number of distinct choices at the same stage as the size and orientation count.
+
 ## 2026-11-29 — equal scores for the two five-site nines
 
 The [five-site torsion comparison](../05-knowledge/results/chanpak_shared29_midpoint_20261129/ARITHMETIC.md) suggested that a distinct score sequence separates the two owners of Hamilton count nine. Both have sorted outdegrees `(1,1,2,3,3)` and identical ordered path-cover counts. The inherited blue counts one and three still distinguish them and give the same torsion assignment. With a shared marked vertex, the split-cover counts are nine and eleven, which program a physical flip of any even gain. [Orientation rows, marked counts and construction](../05-knowledge/results/torsion_24_prime_graphs_20261129/NINES.md)
