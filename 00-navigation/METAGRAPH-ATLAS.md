@@ -4,6 +4,8 @@ canonical source; update in place when an aspect moves. "Level k" = c3 = # cycli
 tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
+
+- At every odd order at least five, mirror-pair reversal preserves blue multiplicities, reverses closure arrows, and pairs classes with opposite Hamiltonian residues modulo four. The six-site 29–29 edge belongs to both a cyclic and a transitive blue triangle. [Proofs, census and flank selector](../05-knowledge/results/metagraph_interacting_blocks_20261129/README.md)
 - **|V(G_n)| = A000568**: 1, 1, 2, 4, 12, 56, 456, 6880, … Burnside over all-odd cycle types only
   (even cycles fix nothing — the Feit–Thompson face). Merged |V| = (A000568 + SC)/2; SC = 2, 2, 8,
   12, 88, 176 (n = 3..8). Sources: CLAUDE.md canon; THM-852 (freeness), ORBITS = 2, 3, 22, 101.

@@ -110,6 +110,23 @@ def small_cycles(margins):
         yield from extend([u])
 
 
+def closure_arrows(n, owners):
+    """Retain one representative of each reflection pair, pointing open to closed."""
+    data = json.loads((ATLAS / f'census_n{n}.json').read_text())
+    apex = data['tiles'].index([n, 1])
+    full = (1 << data['m']) - 1
+    perm = data['reflection_permutation']
+    arrows = []
+    for t, u in enumerate(data['pi']):
+        v = data['pi'][full ^ t]
+        if t >> apex & 1 or u not in owners or v not in owners:
+            continue
+        image = sum(((t >> i) & 1) << j for i, j in enumerate(perm))
+        if t <= image:
+            arrows.append((u, v, 'B' if t == image else 'K'))
+    return sorted(arrows)
+
+
 def main():
     for n in range(3, 9):
         mass, blue, black = ledger(n)
@@ -123,6 +140,9 @@ def main():
             print('five-site margins', [margins[u][v] for u,v in [(1,3),(3,6),(6,1)]])
             assert stats == [(0,0),(1,1)]
         if n == 6:
+            arrows = closure_arrows(n, {1,17,23,24})
+            assert arrows == [(1,24,'B'),(17,23,'B'),(17,24,'B'),(23,1,'B'),(24,23,'B')]
+            print('six-site shared edge and closure arrows', arrows)
             print('six-site BK cycles', sorted(small_cycles(margins)))
             for word in ('BBK', 'BKK'):
                 margins = comparison(word, mass, blue, black)

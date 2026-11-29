@@ -60,7 +60,7 @@ def candidate(Z, H, X, Y, dx, dy):
     return None
 
 
-def search(midpoint, profiles):
+def search(midpoint, profiles, show_candidates=False):
     stats = Counter()
     hits = []
     for u, (A,B) in enumerate(profiles):
@@ -85,7 +85,10 @@ def search(midpoint, profiles):
                         xy = candidate(A,H,X0+2*x,Y0+2*y,2*dx,2*dy)
                         if xy is not None:
                             stats['in_bounds'] += 1
-                            if value(*xy,A) == H:
+                            actual = value(*xy,A)
+                            if show_candidates:
+                                print('surviving interval', u, xy, 'gain', gain, 'midpoint error', actual-H)
+                            if actual == H:
                                 assert value(*xy,B) == H + gain
                                 hits.append((u,*xy,gain))
     return dict(stats), hits
@@ -106,7 +109,7 @@ def main():
     targets = [("row 17, x=2, y=1",value(2,1,A)-1)]
     targets.extend((f'E{p}',2**(p-1)*(2**p-1)) for p in (13,17,19,31,61,89,107,127))
     for label,mid in targets:
-        stats,hits = search(mid,profiles)
+        stats,hits = search(mid,profiles,show_candidates=label == 'E61')
         print(label,mid,stats,'hits',hits)
         if label.startswith('row'):
             assert (17,2,1,-2) in hits
