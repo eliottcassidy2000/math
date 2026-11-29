@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+- The two 1701→1755 exits become 15665→15667 and 15665→15523 under the same contact. A common fixed-root tail after up to two free contacts never gives the exponent-61 crossing. In a separate substitution family the target forces Hamilton-cycle residues in the possible receivers. [Marked fork, cover inverses and elliptic triangles](../05-knowledge/results/chanpak_1755_schoenfeld_torsion_20261129/README.md)
+
 - A single center of height `63·3^j` admits physical flips to both `61·3^j` and `65·3^j` exactly when `j≥3`. At the first scale the two minimum-order centers are converse ten-vertex tournaments. [Ternary thresholds, the 11/13–23/25 construction and group reconstruction](../05-knowledge/results/chanpak_63_group_actions_20261129/README.md)
 
 - The two five-site nines have identical unmarked path-cover profiles. One marked vertex turns their neutral arc into a flip of any prescribed even gain. The ten tetrahedral graph-pairs above the divisor fold have height widths 2, 3 and 4, and only two contain both nines. [Twin construction, graph widths and the Monster comparison](../05-knowledge/results/torsion_24_prime_graphs_20261129/README.md)
