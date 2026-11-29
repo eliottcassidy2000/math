@@ -1,0 +1,8 @@
+torus pass count: 3 23 12
+torus pass count: 3 25 0
+torus pass count: 6 383 192
+torus pass count: 6 385 0
+torus pass count: 9 4607 0
+torus pass count: 9 4609 0
+C_141 torus seed: 5
+C_5795: Proth seed 3; quintic residue-degree obstruction
