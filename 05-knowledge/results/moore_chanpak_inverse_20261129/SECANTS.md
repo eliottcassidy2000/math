@@ -1,6 +1,6 @@
 # Why 7 and 21 appear together, and which counts the cycles carry
 
-Let \(r\) be the positive nonprincipal eigenvalue of a diameter-two Moore graph of degree \(d>2\). Thus \(r(r+1)=d-1\). Its spectral separation is \(2r+1\). Set \(q=2r\), \(s=q+1\), and \(v=1+q+q^2\). The calibration gives \((d,q,s,v)=(3,2,3,7),(7,4,5,21),(57,14,15,211)\). It has three interpretations with different mathematical consequences. [Spectral calibration and 211 witnesses](SPECTRAL.md) · [Palette inventory in which 211 is the least odd third value](HOLE.md)
+Let \(r\) be the positive nonprincipal eigenvalue of a diameter-two Moore graph of degree \(d>2\). Thus \(r(r+1)=d-1\). Its spectral separation is \(2r+1\). Set \(q=2r\), \(s=q+1\), and \(v=1+q+q^2\). The calibration gives \((d,q,s,v)=(3,2,3,7),(7,4,5,21),(57,14,15,211)\). Its polynomial is exactly \(1+2r+4r^2\): one empty template, two one-slot templates and four ordered two-slot templates on \(r\) colors. This is also the inventory attaining the least odd third value in the independent orbit-count bound. The same polynomial counts all words of length at most two on an alphabet of size \(2r\). [Spectral calibration and 211 witnesses](SPECTRAL.md) · [Palette inventory in which 211 is the least odd third value](HOLE.md)
 
 ## A genuine one-vertex gap for all three parameters
 
