@@ -131,6 +131,8 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 ## Chan–Pak constructions and exact inverses
 
+- **PROVED + FINITE-EXACT.** The six-vertex 23-path seed reaches 161 in two additions. Eight of ten changing pentagons survive a nine-vertex flip from 735 to 763, the sharp limit at every order. Every attained height above 23 has a bounded return, while the explicit binary-matrix inverse returns by digit deletion. [Sevenfold flips, return ceiling and matrix inverse](../05-knowledge/results/h23_sevenfold_flip_return_20261130/README.md)
+
 - **PROVED + FINITE-EXACT.** From any 23-path tournament, 127 requires at least two moves and a named six-vertex seed attains it in two additions. One flip reaches only $16\log_2 X+O(1)$ distinct heights through $X$ across this whole fibre. One addition admits an explicit binary decoder. A single-edge reversal gives $105\to109$ through two extra pentagons. [Three moves, two readings of 124 and 126, and path counts](../05-knowledge/results/h23_three_tournament_moves_20261130/README.md)
 
 - [Hamilton viewpoints](../05-knowledge/results/chanpak_tiling_viewpoint_20261123/README.md). [Twelve selectors](../05-knowledge/results/chanpak_square25_dilation_20261123/README.md) cover odd residues mod 24 at orders ≥11. [Moore charts](../05-knowledge/results/moore57_thirteen_20261125/README.md) force induced lengths through 29. [Three stars, tensor routes and quadratic obstructions](../05-knowledge/results/moore57_quadratic_tensors_20261125/README.md).
