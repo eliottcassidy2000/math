@@ -1,0 +1,26 @@
+n raw ordinary converse
+3 8 2 2
+source-star group 2 marked 1 ordinary 1 converse 1 fixed 1 1 1 new-fixed 0 0 0 multivalent 0
+alternating-path group 2 marked 1 ordinary 1 converse 1 fixed 1 1 1 new-fixed 0 0 0 multivalent 0
+source-double-star group 2 marked 1 ordinary 1 converse 1 fixed 1 1 1 new-fixed 0 0 0 multivalent 0
+4 64 4 3
+source-star group 6 marked 2 ordinary 2 converse 2 fixed 2 2 2 new-fixed 0 0 0 multivalent 0
+alternating-path group 1 marked 8 ordinary 4 converse 3 fixed 0 2 2 new-fixed 2 2 0 multivalent 1
+source-double-star group 1 marked 4 ordinary 2 converse 2 fixed 0 2 2 new-fixed 2 2 0 multivalent 1
+same chart counterexample 4 alternating-path locked mask 41 locked bits 8 masks 26 30 partners 12 8 path counts 1 5 1
+5 1024 12 10
+source-star group 24 marked 4 ordinary 4 converse 4 fixed 2 2 2 new-fixed 0 0 0 multivalent 0
+alternating-path group 2 marked 32 ordinary 11 converse 9 fixed 8 8 8 new-fixed 0 0 0 multivalent 7
+source-double-star group 2 marked 16 ordinary 4 converse 4 fixed 4 6 6 new-fixed 2 2 0 multivalent 4
+same chart counterexample 5 alternating-path locked mask 657 locked bits 528 masks 890 894 partners 532 528 path counts 1 9 1
+6 32768 56 34
+source-star group 120 marked 12 ordinary 12 converse 11 fixed 8 8 8 new-fixed 0 0 0 multivalent 1
+alternating-path group 1 marked 1024 ordinary 56 converse 34 fixed 0 4 12 new-fixed 4 12 8 multivalent 33
+source-double-star group 4 marked 64 ordinary 12 converse 11 fixed 8 10 10 new-fixed 2 2 0 multivalent 10
+same chart counterexample 6 alternating-path locked mask 21025 locked bits 4128 masks 15866 15870 partners 4132 4128 path counts 1 9 1
+7 2097152 456 272
+source-star group 720 marked 56 ordinary 56 converse 54 fixed 12 12 12 new-fixed 0 0 0 multivalent 2
+alternating-path group 2 marked 16384 ordinary 455 converse 271 fixed 256 308 312 new-fixed 52 56 4 multivalent 268
+source-double-star group 12 marked 688 ordinary 56 converse 54 fixed 0 12 14 new-fixed 12 14 2 multivalent 54
+same chart counterexample 7 alternating-path locked mask 1345601 locked bits 1081408 masks 1832954 1832958 partners 1081412 1081408 path counts 1 9 1
+nontransitive five-vertex control: 884/886 -> 538/536; path counts 5 -> 3/5
