@@ -1,0 +1,4 @@
+"4096 equal arrival counts for distinct sequences; square decoder through sum 317."
+"Even-perfect sum and product checks through order 8128."
+"Product arrival collision checked on power-of-two exponent labels up to 129."
+"First different unordered degree lists:" 9 [1,1,1,1,1,2,2,2,3] [1,1,1,1,2,2,2,2,2]
