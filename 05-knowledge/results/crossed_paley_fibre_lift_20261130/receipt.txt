@@ -1,0 +1,19 @@
+$ python3 replay.py
+rooted host (210, 124, 249, 241, 224, 193, 128, 2) root 7 profile 105 87
+rooted host (246, 124, 232, 241, 228, 192, 128, 2) root 7 profile 101 87
+literal simultaneous division and three-edit change verified on 13 exteriors
+seven lane 1 height 623 quotient 89 prime True
+seven lane 2 height 5495 quotient 785 prime False
+seven lane 3 height 44471 quotient 6353 prime True
+seven lane 4 height 356279 quotient 50897 prime False
+seven lane 5 height 2850743 quotient 407249 prime True
+
+$ python3 -O replay.py
+rooted host (210, 124, 249, 241, 224, 193, 128, 2) root 7 profile 105 87
+rooted host (246, 124, 232, 241, 228, 192, 128, 2) root 7 profile 101 87
+literal simultaneous division and three-edit change verified on 13 exteriors
+seven lane 1 height 623 quotient 89 prime True
+seven lane 2 height 5495 quotient 785 prime False
+seven lane 3 height 44471 quotient 6353 prime True
+seven lane 4 height 356279 quotient 50897 prime False
+seven lane 5 height 2850743 quotient 407249 prime True
