@@ -1,0 +1,10 @@
+3 mean primal return to odd 1: 9
+5 mean primal return to odd 1: 15
+7 mean primal return to odd 1: 21
+9 mean primal return to odd 1: 189/8
+11 mean primal return to odd 1: 33
+15 mean primal return to odd 1: 45
+21 mean primal return to odd 1: 63
+25 mean primal return to odd 1: 75
+27 mean primal return to odd 1: 112347/1376
+All finite-phase laws checked against actual inputs through eight steps.
