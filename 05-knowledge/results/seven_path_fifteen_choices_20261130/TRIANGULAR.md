@@ -1,6 +1,6 @@
 # A Fibonacci family of distinct classes inside the triangular board
 
-**PROVED.** On the prescribed path $0\to1\to\cdots\to n-1$, begin with every chord forward. Choose some shortest chords $i+2\to i$ to reverse, with no two consecutive start positions. At every order $n\ge1$ this produces exactly $F_n$ different ordinary tournament isomorphism classes, each with a unique chosen board in this family. All of its Hamilton path counts are powers of three. The full presentation fibre and the number of its reflection-fixed blue tilings admit a separate exact evaluation.
+**PROVED.** On the prescribed path $0\to1\to\cdots\to n-1$, begin with every chord forward. Reverse some shortest chords to point $i+2\to i$, with no two consecutive start positions. At every order $n\ge1$ this produces exactly $F_n$ different ordinary tournament isomorphism classes, each with a unique chosen board in this family. All of its Hamilton path counts are powers of three. The full presentation fibre and the number of its reflection-fixed blue tilings admit a separate exact evaluation.
 
 The [gap-pair dictionary, THM-830](../../../01-canon/theorems/THM-830-b3-deletion-deck-mirror-current-calculus.md) sends a tile $i,j$ to the pair of path gaps $i,j-1$. A shortest reversed arc is a domino on adjacent gaps. Thus the chosen boards are monomer-domino tilings of the $n-1$ path gaps. The one-site overlap where successive dominoes touch was already treated by the [two-chord calculation](../chanpak_tournament_sl2_20261124/SPINE-STABILIZER.md). A run of consecutive dominoes is an all-parts-two case of [Moon's interval chains, THM-4744](../../../01-canon/theorems/THM-4744-interval-chains-attain-busch-and-are-the-extremal-strong-tournaments-through-order-twelve.md). We use its product law and rigidity. The result here identifies the distinct classes, their *whole* fibres, their blue members and the two orders where the size of this family equals the number of ambient free coordinates.
 
@@ -65,3 +65,35 @@ Indeed any odd-mass node must be self-converse. Its mirrored component pairs con
 **FINITE-EXACT.** Take every chosen board at each order from 3 through 14 and allow the reversal of any one arc, including prescribed path arcs even when the initial marked path breaks. The only ordered height changes of absolute size two are $1\to3, 3\to1, 3\to5, 9\to11, 27\to29$. The last first occurs on seven vertices, with reversed arcs $2\to0,4\to2,6\to4$ initially. Reversing $2\to3$ gives 29. This bounded search permits the final class to leave the family. Unit edges entirely inside the family can only connect heights 1 and 3, since all its heights are powers of three. The scope of the exit census ends at fourteen and gives no all-order restriction on such exits.
 
 From this directory compile TRIANGULAR.cpp with a C++17 compiler at optimization level 3 and run the executable. The program computes literal old path counts on every subset and uses their end/start counts to find every flip change. A pair of ordered covering paths, the first ending at $i$ and second starting at $j$, becomes a path using $i\to j$ in precisely the tournament with that arc direction. Subtract the two counts to read the effect of reversing the arc. [General missing-arc identity](../paley_history_polynomials_20261130/SEAM.md)
+
+## A single closing arc sends all two-rod histories to one height
+
+**PROVED.** In a Moon chain of at least two rod widths $d_1,\ldots,d_t\ge2$ on $0,\ldots,N$, $N=\sum d_i$, reverse the physical outer arc $0\to N$. This loses zero paths. The gain is at least
+$$
+                    \tfrac12\left(\prod_{i=1}^t(2^{d_i}-1)-(-1)^t\right).
+$$
+It is exact for two rods. Thus for every $a,b\ge2$, $a+b=N$, there is a single ordinary arc flip
+$$
+ (2^{a-1}+1)(2^{b-1}+1)\quad\longrightarrow\quad 3\cdot2^{N-2}+1 .
+$$
+All the upper tournaments at this order are strong and rigid. The $N-3$ ordered splits give $N-3$ distinct upper isomorphism classes. For each reversed pair of unequal widths the upper classes are converse, and the equal split, when available, gives a self-converse class.
+
+To see the zero loss, suppose an old path uses $0\to N$. Every rod must use its backward arc. An unused rod has an interior vertex with no used backward step across either of its nearest cuts. That vertex must lie after 0 and before $N$ in the path, contrary to adjacency. Using every rod forces the entire descending boundary segment from $N$ to 0, which rules out the adjacency again.
+
+Count new paths that use $N\to0$ as their *only* backward step. They consist of an increasing first list ending at $N$ and an increasing second list starting at 0. Give each vertex the color of its list. The boundary colors start with the second color at 0 and end with the first at $N$. If both ends of a rod are in the same list, at least one interior vertex must be in that list to skip the forbidden forward arc. With different end colors every interior assignment works. This gives the local transfer matrix
+$$
+ \begin{pmatrix}2^{d-1}-1&2^{d-1}\\2^{d-1}&2^{d-1}-1\end{pmatrix}
+$$
+with common eigenvectors and eigenvalues $2^d-1,-1$. Its product's off-diagonal entry proves the bound. With two rods the old backward arcs are $a\to0$ and $N\to a$. A path already using $N\to0$ cannot use either, so the count is exact. Adding the old Moon product gives the asserted common upper height.
+
+Strong connectivity follows from the forward spine and $N\to0$. For $N\ge5$ the upper outdegrees are $N-i$ for $0<i<N$, together with $N-2$ at 0 and 2 at $N$. Each tied pair $\{0,2\}$ and $\{N-2,N\}$ is ordered even across the different splits: the uniquely identified vertex 1 separates the first by its opposite contacts, and $N-1$ separates the second. All vertex labels are therefore identifiable across all the upper classes. The extra backward-arc endpoints recover $a$. At $N=4$ there is only the split $2+2$; the upper tournament has 13 paths, so its automorphism order divides both 13 and $5!$, giving rigidity. Reflection of the labelled order reverses the two widths and all arrows.
+
+At seven vertices the distinct strong upper classes all have 49 paths. The split $3+3$ arrives from 25; the two unequal splits $2+4$ and $4+2$ arrive from 27. This produces a genuine common integer destination from different lower heights, with the two unequal upper tournaments merged by converse.
+
+**PROVED.** For every integer $p\ge4$ the closest midpoint of these two-rod flips to $E_p=2^{p-1}(2^p-1)$ occurs uniquely at $a=b=p$, and exceeds the target by $2^p+1$. Indeed
+$$
+ \mu(a,b)=2^{N-1}+1+2^{a-2}+2^{b-2}.
+$$
+For $N\ge2p$ the least value occurs at $N=2p$ and the equal split, by convexity and monotonicity. For $N\le2p-1$ the greatest value is at $N=2p-1$ and one width 2. It is $2^{2p-2}+2^{2p-5}+2$, leaving a deficit $7\cdot2^{2p-5}-2^{p-1}-2>2^p+1$. At exponent 61 even the closest flip, on 123 vertices, misses the midpoint by exactly $2^{61}+1$. Its gain itself is large. The positive signs of both width contributions explain the obstruction.
+
+Run [TRIANGULAR-RODS.py](TRIANGULAR-RODS.py) with Python 3 for every connected rod composition on up to twelve vertices and the exact midpoints through exponent 18.
