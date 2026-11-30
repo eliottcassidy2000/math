@@ -1,0 +1,4 @@
+5 0 [-2] 5*T**2 + 2*T + 1 0
+5 1 [-2, 0] (5*T**2 - 2*T + 1)*(5*T**2 + 4*T + 1) 16*T/5 + 8/5
+5 2 [0, 4, 0, 64] 625*T**8 - 50*T**6 - 14*T**4 - 2*T**2 + 1 -192*T/125 - 16/125
+Four split levels, exact E6 prototype, first two no-growth factors, and seven tournament levels verified.
