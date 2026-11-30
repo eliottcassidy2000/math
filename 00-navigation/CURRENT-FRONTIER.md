@@ -209,7 +209,7 @@ proves the full A2 parity response negative at the original zero; beta-skip is O
 - Either exponent-61 perfect-number neighbour requires at least thirteen vertices outside every transitive homogeneous block. The five-return cofactor and signed word search exhaust both twelve-exterior cuts. [Proof and exact replay](../05-knowledge/results/chanpak_twelve_return_arcs_20261130/README.md)
 - [Strong rigid CRT and the square-sum microcosm](../05-knowledge/results/chanpak_tiling_viewpoint_20261123/SQUARE-WINDOW-CRT.md). Six ordinal generators are optimal; capped joins realize all these residues in one strong component, and the same three primes hit an unavoidable false square at 97.
 - The [Chan–Pak and Moore atlas](METAGRAPH-ATLAS.md#chanpak-constructions-and-exact-inverses) covers the selectors, Farey inverses and midpoint bounds. Unit crossing and Chan–Pak are open.
-- [Prime-cycle zetas and the Gauss disk](../05-knowledge/results/prime_cycles_gauss_chanpak_20261129/README.md). Every missing path count costs positive gcd density. A shear-averaged estimate detects both coverage and RH.
+- [Gcd disk](../05-knowledge/results/prime_cycles_gauss_chanpak_20261129/CIRCLE.md). [Paired tournament counts](../05-knowledge/results/gauss_zeckendorf_sevenfold_20261129/README.md) bound its density deficit below 9.314e-12. Equality is open.
 - THM-1880/1885: Pell; THM-3335/3339/3357/3364/3379: Fibonacci
   tournaments. [THM-3509](../01-canon/theorems/THM-3509-reduced-fraction-harmonic-k4-face-and-fibonacci-unit-cassini-ray.md):
   `4/6/3` K4 carriers; matching loses Cassini sign. THM-3497: ancestry
