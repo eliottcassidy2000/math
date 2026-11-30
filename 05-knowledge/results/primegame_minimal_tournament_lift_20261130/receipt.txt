@@ -1,0 +1,3 @@
+Reciprocal pairs: [(11, 13), (11, 29), (13, 17), (19, 23)] edge-cover clones: (11, 13, 19) persistent sites: 12
+Data returns: [(0, 0, 0, 0), (0, -1, 0, 1), (1, 1, -1, -1), (-1, 0, 1, 0)]
+Integer interpreter to candidate 60 in 304878 steps; prime checkpoints: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59]
