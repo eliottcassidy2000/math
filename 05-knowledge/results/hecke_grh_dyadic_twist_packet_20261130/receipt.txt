@@ -1,0 +1,1 @@
+Exact dyadic collision checks: 34335; Gaussian rational bounds and p=5 coefficients passed.
