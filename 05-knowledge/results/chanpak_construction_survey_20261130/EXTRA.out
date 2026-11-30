@@ -1,0 +1,9 @@
+index 1 sign -1 norm divisors 1536 counts [22, 12, 4, 0]
+index 1 sign 1 norm divisors 24 counts [0, 0, 0, 0]
+index 2 sign -1 norm divisors 64 counts [0, 0, 0, 0]
+index 2 sign 1 norm divisors 32 counts [0, 0, 0, 0]
+index 3 sign -1 norm divisors 32 counts [0, 0, 0, 0]
+index 3 sign 1 norm divisors 128 counts [0, 0, 0, 0]
+index 4 sign -1 norm divisors 16 counts [0, 0, 0, 0]
+index 4 sign 1 norm divisors 64 counts [0, 0, 0, 0]
+All eight physical controls recovered.

@@ -1,0 +1,12 @@
+35 strong classes {7: 2} guarded positions 10 matches []
+101 strong classes {7: 10, 8: 4, 9: 4} guarded positions 52 matches [(8, 20482, 7), (8, 71567361, 1)]
+103 strong classes {7: 10, 8: 4, 9: 2} guarded positions 44 matches []
+105 strong classes {7: 4, 8: 11, 9: 3} guarded positions 54 matches [(8, 663682, 7), (8, 142878721, 1)]
+107 strong classes {8: 10, 9: 4} guarded positions 76 matches []
+305 strong classes {8: 28, 9: 36, 10: 13, 11: 11} guarded positions 326 matches [(9, 100729862, 8), (9, 19061016577, 1)]
+307 strong classes {8: 36, 9: 20, 10: 20, 11: 2} guarded positions 240 matches []
+309 strong classes {8: 30, 9: 62, 10: 21, 11: 10} guarded positions 404 matches []
+311 strong classes {8: 26, 9: 34, 10: 16} guarded positions 226 matches []
+313 strong classes {8: 24, 9: 34, 10: 12, 11: 1} guarded positions 183 matches []
+first two widths exact; third coefficients by rooted position [(52, 6), (64, 4), (66, 2)]
+minimum rooted edit distance 3; 228732 one-/two-edit trials
