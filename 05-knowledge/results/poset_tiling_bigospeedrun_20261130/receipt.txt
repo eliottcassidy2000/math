@@ -1,0 +1,8 @@
+["n=7 standard example + isolated site",336,2,12]
+["bridged chains n/states/min defects/optimal extensions",6,12,0,"2"]
+["bridged chains n/states/min defects/optimal extensions",8,19,0,"2"]
+["bridged chains n/states/min defects/optimal extensions",12,37,0,"2"]
+["bridged chains n/states/min defects/optimal extensions",20,91,0,"2"]
+["bridged chains n/states/min defects/optimal extensions",40,331,0,"2"]
+["bridged chains n/states/min defects/optimal extensions",64,817,0,"2"]
+["exact checks extensions/swaps",10105,26700]
