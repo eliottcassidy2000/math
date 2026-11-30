@@ -1,0 +1,3 @@
+Collatz: 6132 initial residues, exact bijection at depths 0..8.
+Signed composition, three determinant networks, and all six-site rank certificates checked.
+Exact rooted prime-mask counts: all 23 even targets <=48 and five even gaps.
