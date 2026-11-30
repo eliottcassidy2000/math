@@ -1,0 +1,4 @@
+["105 panels; 210 incidences; 30 codes in 15+15; each degree 7; same-side common degree 3."]
+["Jacobi derivative difference checked through norm 12."]
+["tau(105), tau(210)","-20380127040","489123048960"]
+["variance corrections",["-6877","331852500"],["6877","1991115000"]]
