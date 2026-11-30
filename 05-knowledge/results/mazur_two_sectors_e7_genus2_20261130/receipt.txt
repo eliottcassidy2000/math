@@ -1,0 +1,9 @@
+anchor 0 old/new star: 3 2 old/new off star: 6 4
+anchor 1 old/new star: 3 2 old/new off star: 6 4
+anchor 2 old/new star: 3 2 old/new off star: 6 4
+anchor 3 old/new star: 3 2 old/new off star: 6 4
+anchor 4 old/new star: 3 2 old/new off star: 6 4
+anchor 5 old/new star: 3 2 old/new off star: 6 4
+E7 J(6,2), E6 K3,3 line graph, and six exact Petersen complements
+Quadratic refinements verified on all pairs of binary even-subset classes
+Each Petersen complement splits into a cyclic-label 6-cycle and a noncyclic-label claw, with 6 bridges.
