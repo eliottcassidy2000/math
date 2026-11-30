@@ -1,0 +1,5 @@
+core 1088 midpoint 124 and 126 edges: 0 2
+core 1096 midpoint 124 and 126 edges: 0 2
+core 1041 midpoint 124 and 126 edges: 4 0
+core 1155 midpoint 124 and 126 edges: 4 0
+92 framed height-23 cores, 5888 one-apex assignments, and all order-seven lower bounds verified.
