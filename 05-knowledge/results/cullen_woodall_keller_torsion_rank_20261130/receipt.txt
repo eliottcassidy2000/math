@@ -1,0 +1,5 @@
+15 rational fibre lifts verified directly in the Alpoge polynomial
+four explicit non-torsion witnesses checked
+two independent mod-torsion Kummer classes on the 65 twist checked
+6 two-prime CRT clock lifts checked by modular exponentiation
+9 complete finite-field 2-torsion/factorization censuses checked
