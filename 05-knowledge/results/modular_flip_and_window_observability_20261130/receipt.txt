@@ -1,0 +1,9 @@
+n 3 all-mask stabilizers tested; radius-two quotient sizes {"3":4,"4":4,"6":4,"8":4}
+n 4 all-mask stabilizers tested; radius-two quotient sizes {"3":32,"4":4,"6":32,"8":32}
+n 5 all-mask stabilizers tested; radius-two quotient sizes {"3":512,"4":502,"6":512,"8":512}
+window 2 2 ambiguous 2 of 16
+window 3 2 ambiguous 18 of 64
+window 4 2 ambiguous 110 of 256
+window 2 3 ambiguous 2 of 64
+window 3 3 ambiguous 42 of 512
+window 4 3 ambiguous 590 of 4096
