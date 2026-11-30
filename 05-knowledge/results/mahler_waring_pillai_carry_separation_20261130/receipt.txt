@@ -1,0 +1,3 @@
+exact rational two-start checks 62000; positive-length repeats 9187
+Waring criterion checked for k=1,...,5000; new upper-gap minima at 1, 5, 8, 10, 12, 14, 46, 58, 105, 157, 163, 455, 1060, 1256, 2677
+old macro carry recentering 74 75
