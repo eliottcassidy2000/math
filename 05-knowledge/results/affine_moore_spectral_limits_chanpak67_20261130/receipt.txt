@@ -1,0 +1,19 @@
+$ python3 replay.py 8
+incidence Gram excess 3 0
+incidence Gram excess 5 0
+incidence Gram excess 7 0
+incidence Gram excess 9 2916
+incidence Gram excess 15 54000
+incidence Gram excess 21 222264
+same characteristic polynomial 67 (26, 108, 121, 112, 98, 65, 1)
+same characteristic polynomial 73 (26, 108, 121, 112, 66, 81, 1)
+same characteristic polynomial 79 (90, 44, 121, 112, 98, 65, 2)
+same characteristic polynomial 91 (58, 76, 121, 112, 98, 66, 1)
+height 67 classes / unit neighbors / cospectral unit neighbors: 1 0 0 0
+height 67 classes / unit neighbors / cospectral unit neighbors: 2 0 0 0
+height 67 classes / unit neighbors / cospectral unit neighbors: 3 0 0 0
+height 67 classes / unit neighbors / cospectral unit neighbors: 4 0 0 0
+height 67 classes / unit neighbors / cospectral unit neighbors: 5 0 0 0
+height 67 classes / unit neighbors / cospectral unit neighbors: 6 0 0 0
+height 67 classes / unit neighbors / cospectral unit neighbors: 7 6 5 0
+height 67 classes / unit neighbors / cospectral unit neighbors: 8 12 10 0
