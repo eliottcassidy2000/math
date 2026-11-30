@@ -125,6 +125,7 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 ## Chan–Pak constructions and exact inverses
 
+- **PROVED + FINITE-EXACT.** A ten-vertex boundary cannot match both exponent-61 neighbors even at the first two block widths. Each neighbor needs at least twelve vertices outside any transitive homogeneous block. For fixed exterior budget the eventual nearest height has square-root error. [Three-width census, factorial obstruction and sharp gap](../05-knowledge/results/chanpak_ten_boundary_flip_20261130/README.md).
 - **PROVED + FINITE-EXACT.** Reversing a directed two-edge path moves a unit flip between two midpoints with identical labelled Hamilton cycles. For opposite transitive flanks and ordinary cores of at most seven vertices, the closest unit midpoint is $E_p-2^{p-2}$ for every integer $p\ge9$. The unrestricted crossing remains open. [Construction survey and exact receiver inverses](../05-knowledge/results/chanpak_construction_survey_20261130/README.md)
 
 - **CITED + PROVED + FINITE-EXACT:** [Verified RH and absolute geometry](../05-knowledge/results/chanpak_rh_absolute_geometry_20261124/README.md): an exact prime-power smoothing/monodromy bridge, an affine strip lift with noncanonical absolute specialization, and explicit success at 7 and failure at 433 of square-root Farey trace bounds.

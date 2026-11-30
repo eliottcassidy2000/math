@@ -48,3 +48,12 @@ For the following budgets the exact offset $b_C$ is
 | An attaining slope $a_2$ | 1 | 1 | 1 | 1 | 64 | 256 | 1024 |
 
 [NEAREST.cpp](NEAREST.cpp) enumerates marked quotients, selects exactly the marks with return matching number one, and computes $a_2=(H(2)-H(1))/2$ and $a_1=H(1)-2a_2$. A bipartite graph has matching number one exactly when it has a nonempty edge set with a common endpoint. A transitive source can pad a smaller exterior without changing the profile, so the census at exactly $C$ includes every attainable intercept from smaller budgets. The finite offsets are checks on the extremal profiles; the eventual nearest-height proof also controls every other growth base.
+
+To reproduce the offset table, use the following commands in this directory. The budget is one less than the quotient order.
+
+~~~sh
+c++ -O3 -std=c++17 NEAREST.cpp -o /tmp/chanpak-nearest-offset
+for n in 3 4 5 6 7 8 9; do
+    gentourng -q "$n" | /tmp/chanpak-nearest-offset "$n"
+done
+~~~

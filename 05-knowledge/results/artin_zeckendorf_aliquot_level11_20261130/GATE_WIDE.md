@@ -6,7 +6,7 @@ At exactly ten exterior vertices the result is a rigidity theorem. Let \(H(w)\) 
 \[
                  H(w)=E_{w+61-d}+\epsilon\qquad(w\ge1).
 \]
-In particular, if reversing one boundary arc crosses \(E_{61}\) with this same module, it crosses **every** \(E_j\) with \(j\ge62-d\) by varying the width. This includes all subsequent even perfect numbers. Whether any of the ten-boundary profiles is physical remains open. The result concerns transitive modules and leaves nontransitive receivers available.
+In particular, if reversing one boundary arc crosses \(E_{61}\) with this same module, it crosses **every** \(E_j\) with \(j\ge62-d\) by varying the width. This includes all subsequent even perfect numbers. A subsequent [three-width search and return-path obstruction](../chanpak_ten_boundary_flip_20261130/README.md) excludes every ten-boundary profile here and raises the individual lower bound to twelve exterior vertices. The result concerns transitive modules and leaves nontransitive receivers available.
 
 ## The perfect-number target forces a whole exponential profile
 

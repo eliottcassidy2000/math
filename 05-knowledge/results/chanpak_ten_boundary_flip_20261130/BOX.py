@@ -39,7 +39,7 @@ def coefficient_box(size, upper):
         higher[j] //= step
     return lower,higher
 
-def exact_count(lower,higher,width,target):
+def exact_count(lower,higher,width,target,first_max=None):
     """Branch only on coefficient integers compatible with the remaining interval."""
     top = len(lower)-1
     weights = [0] + [factorial(j-1)*j**width for j in range(1,top+1)]
@@ -48,15 +48,17 @@ def exact_count(lower,higher,width,target):
     for j in range(1,top+1):
         low_sums.append(low_sums[-1]+lower[j]*weights[j])
         high_sums.append(high_sums[-1]+higher[j]*weights[j])
-    def visit(j, remainder):
+    def visit(j, remainder, first_partial):
         if not low_sums[j] <= remainder <= high_sums[j]:
             return 0
         if j == 1:
-            return 1
+            first = first_partial + remainder
+            return int(first_max is None or 1 <= first <= first_max)
         minimum = max(lower[j],-((high_sums[j-1]-remainder)//weights[j]))
         maximum = min(higher[j],(remainder-low_sums[j-1])//weights[j])
-        return sum(visit(j-1,remainder-v*weights[j]) for v in range(minimum,maximum+1))
-    return visit(top,target)
+        return sum(visit(j-1,remainder-v*weights[j],first_partial+v*factorial(j-1)*j)
+                   for v in range(minimum,maximum+1))
+    return visit(top,target,0)
 
 def verify_small_runs():
     """Compute the five tiny maxima directly from labelled tournaments."""
@@ -92,6 +94,13 @@ def main():
                 for target in (PERFECT-1,PERFECT+1):
                     if exact_count(lower,higher,width,target):
                         raise ValueError((size,upper,width,target))
+            for width in retained:
+                # r <= 5 would give zero coefficients at every higher base.
+                # Width one has 13 vertices. Orienting six disjoint pairs
+                # keeps at most one ordering per group of 64 permutations.
+                for target in (PERFECT-1,PERFECT+1):
+                    if exact_count(lower[:6],higher[:6],width,target,factorial(13)//64):
+                        raise ValueError(("low growth base",upper,width,target))
             print(f"exterior {size}, smaller side {upper}, "
                   f"{len(tested)} widths excluded for both signs, retained {list(retained)}")
 
