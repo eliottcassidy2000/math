@@ -1,0 +1,17 @@
+$ python3 replay.py
+degree 2 vertices 5 involutory folded tournament 10
+degree 3 vertices 10 involutory folded tournament 20
+degree 7 vertices 50 involutory folded tournament 100
+HS nested Petersen quotient diagonal 3 off-diagonal 1
+degree 57 coarse carrier order 5 (internal, adjacent, nonadjacent): [(5, 13, 13), (17, 10, 10)]
+degree 57 coarse carrier order 10 (internal, adjacent, nonadjacent): [(6, 9, 4), (12, 5, 5)]
+degree 57 coarse carrier order 50 (internal, adjacent, nonadjacent): [(8, 1, 1)]
+
+$ python3 -O replay.py
+degree 2 vertices 5 involutory folded tournament 10
+degree 3 vertices 10 involutory folded tournament 20
+degree 7 vertices 50 involutory folded tournament 100
+HS nested Petersen quotient diagonal 3 off-diagonal 1
+degree 57 coarse carrier order 5 (internal, adjacent, nonadjacent): [(5, 13, 13), (17, 10, 10)]
+degree 57 coarse carrier order 10 (internal, adjacent, nonadjacent): [(6, 9, 4), (12, 5, 5)]
+degree 57 coarse carrier order 50 (internal, adjacent, nonadjacent): [(8, 1, 1)]
