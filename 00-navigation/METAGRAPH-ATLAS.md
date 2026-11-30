@@ -125,6 +125,9 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 ## Chan–Pak constructions and exact inverses
 
+- [Hamilton viewpoints](../05-knowledge/results/chanpak_tiling_viewpoint_20261123/README.md). [Twelve selectors](../05-knowledge/results/chanpak_square25_dilation_20261123/README.md) cover odd residues mod 24 at orders ≥11. [Moore charts](../05-knowledge/results/moore57_thirteen_20261125/README.md) force induced lengths through 29. [Three stars, tensor routes and quadratic obstructions](../05-knowledge/results/moore57_quadratic_tensors_20261125/README.md).
+- [Bracket](../05-knowledge/results/chanpak_odd_square_spines_20261122/README.md). [Midpoint bounds](../05-knowledge/results/chanpak_midpoint61_latin_20261125/README.md). [Marked Moore criterion](../05-knowledge/results/moore_chanpak_inverse_20261129/README.md). Unit crossing and Chan–Pak OPEN.
+
 - **PROVED.** Marked prime cycles of a four-vertex tournament give all Farey fractions. A missing Hamiltonian-path count has positive density among disk points classified by their gcd. One shear-averaged estimate holds exactly when Chan–Pak and classical RH both hold. The lower bound for actual tournament counts is open. [Prime cycles and Gauss disk criterion](../05-knowledge/results/prime_cycles_gauss_chanpak_20261129/README.md)
 
 - **PROVED + FINITE-EXACT.** A ten-vertex boundary cannot match both exponent-61 neighbors even at the first two block widths. Each neighbor needs at least twelve vertices outside any transitive homogeneous block. For fixed exterior budget the eventual nearest height has square-root error. [Three-width census, factorial obstruction and sharp gap](../05-knowledge/results/chanpak_ten_boundary_flip_20261130/README.md).
