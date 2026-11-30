@@ -1,0 +1,8 @@
+prefix odd weight 0 first length and certificate: (3, 'OEE', 'EEO', 1, 3)
+prefix odd weight 1 first length and certificate: (6, 'OEEOEE', 'EOEEEO', 2, 27)
+prefix odd weight 2 first length and certificate: (7, 'OEOEEEE', 'EEEOEEO', 2, 81)
+prefix odd weight 3 first length and certificate: (9, 'OEEEOEEEE', 'EOEEEEEEO', 2, 243)
+prefix odd weight 4 first length and certificate: (12, 'OEEEEEOEEEEO', 'EOOEEOEEEEEE', 3, -2187)
+prefix odd weight 5 first length and certificate: (13, 'OOEEEOOEEEEEE', 'EEEEOEEEEEOOO', 4, 19683)
+prefix odd weight 6 first length and certificate: (15, 'OEEEEEEEEEEOEOO', 'EOOOEEEEOEEEEEE', 4, -59049)
+Signed two-short-step cylinder tests passed.
