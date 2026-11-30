@@ -41,10 +41,35 @@ In particular the spectrum of the 2970-vertex remote graph recovers the full cyc
 
 Two especially simple tests require only cycle counts. If c_j(B) counts undirected simple cycles of length j in the remote graph, then
 $$
-c_5(B)=36,383,148-f,qquad
-c_6(B)=1,518,993,610+5f.
+c_5(B)=36,383,149-f,qquad
+c_6(B)=1,518,993,850+5f.
 $$
-For the first, tr(L^5)=10f is the only term depending on π in tr(−I−L)^5, since tr(L^2)=2·275, tr(L^4)=6·275, and tr(L)=tr(L^3)=0. Remove the group-constant contribution (51 per group with the signed fifth-power expansion). For the sixth moment tr(L^6)=20·275, so only 6tr(L^5)=60f varies. Subtract the 52-regular tree contribution to tr(B^6), namely 2970·(5·52³−6·52²+2·52), obtained from the five length-six Dyck paths. Girth at least five ensures every remaining walk is a rooted oriented simple cycle. Hence c_6+5c_5 is constant across all pentagon charts. These are conditional identities and not a construction or a nonexistence proof.
+For the first, tr(L^5)=10f is the only term depending on π in tr(−I−L)^5, since tr(L^2)=2·275, tr(L^4)=6·275, and tr(L)=tr(L^3)=0. The group-constant pentagon contributes −265 to the signed fifth moment, including its ten winding walks; subtract that entire trace. For the sixth moment tr(L^6)=20·275, so only 6tr(L^5)=60f varies. The group-constant pentagon contributes 765, again including winding. Subtract the 52-regular tree contribution to tr(B^6), namely 2970·(5·52³−6·52²+2·52), obtained from the five length-six Dyck paths. Girth at least five ensures every remaining walk is a rooted oriented simple cycle. Hence c_6+5c_5 is constant across all pentagon charts. These are conditional identities and not a construction or a nonexistence proof.
+
+
+### Recovering more cycles from the same permutation
+
+The combined invariant is c₆(B)+5c₅(B)=1,700,909,595. The nonbacktracking trace also gives three more exact counts:
+
+| length j | cⱼ(B) |
+|---:|---:|
+| 5 | 36,383,149 − f |
+| 6 | 1,518,993,850 + 5f |
+| 7 | 64,055,016,575 + 235f |
+| 8 | 2,859,970,044,800 − 1,460f |
+| 9 | 129,672,899,664,275 − 32,105f |
+
+For the [regular Ihara–Bass identity](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2017.46), put p₀(x)=2, p₁(x)=x and pⱼ=x pⱼ₋₁−51 pⱼ₋₂. Sum pⱼ over the spectrum of B and add 74,250·(1+(−1)^j) to obtain the directed cyclically nonbacktracking trace. The correction is m−n, with n=2,970 and m=2,970·52/2, for each of the extra roots ±1. On WU, use pⱼ(−1−L). For k≤9 the centered L moment is 270·binom(k,k/2) if k is even; it is 10(f−1)·binom(k,(k−5)/2) if k is odd, treating negative lower indices as zero. These are zero-displacement and ±5-displacement walks on the port cycles, minus the group-constant pentagon. A cyclically nonbacktracking closed walk of length less than ten in a graph of girth five is simple: a repeat splits it into two closed nonbacktracking parts, each containing a cycle of length at least five. Divide the trace by 2j. Run `node nonbacktracking.js` for the integer arithmetic replay.
+
+### The near-Petersen count is a defect detector
+
+For each fixed pentagon C there are exactly **5(q−f)** induced Petersen-minus-edge copies containing C that are missing a complementary pentagram edge and exactly **5(q−f)** missing a spoke.
+
+* Missing complementary edge: choose one of the five positions, start at the port on one specified side, and follow the other four matchings. The final slot gives the absent edge precisely when the initial slot is nonfixed. These five ports and C induce the desired graph because the only possible port edges are the specified matchings.
+* Missing spoke at group i: choose a start slot in the first of the four retained groups and follow the three matchings around the side avoiding i. The two end ports are consecutive in the original pentagon. They are nonadjacent, and their unique common neighbor is either the closing port in group i or a remote vertex, by the leave theorem. The former corresponds to a fixed slot; the latter replaces the missing port in the near-copy. The remote vertex cannot meet either interior port because that would make a triangle with an end port. Thus there are no extra induced edges.
+* Conversely the deleted edge is specified by the two degree-two vertices; adding it gives the Petersen graph. Relative to C, the missing edge is either a spoke or a complementary edge. In either case the retained matching path and the missing position recover the construction without multiplicity.
+
+Thus at degree 57 any nonidentity holonomy requires **at least 20** such induced near-copies containing that pentagon, since a permutation cannot move only one slot. Globally, if P counts induced Petersen graphs, each full Petersen contributes 12 pentagons and each near-copy contributes eight. Hence the near-copy count is 15(P_max−P), where P_max=q·(number of pentagons)/12. Degree 57 would give P_max=266,266,000, agreeing with the independently published [percolation bound](https://ajc.maths.uq.edu.au/pdf/93/ajc_v93_p060.pdf#page=24). This is conditional, not a claim that a degree-57 Moore graph exists.
 
 ## 4. Ordinary tournament responses at three midpoints
 
