@@ -1,0 +1,37 @@
+$ python3 replay.py
+modulus 61 rotation degree 60 chord degree 30 sign -1 chord factors 1
+modulus 63 rotation degree 6 chord degree 6 sign 1 chord factors 3
+modulus 67 rotation degree 66 chord degree 33 sign -1 chord factors 1
+noncirculant 63-site DRT from skew Hadamard doubling
+cycle length 60 paths 0 reflected 0
+cycle length 61 paths 1 reflected 1
+cycle length 62 paths 5 reflected 1
+cycle length 63 paths 13 reflected 1
+cycle length 64 paths 29 reflected 3
+cycle length 65 paths 60 reflected 2
+cycle length 66 paths 58 reflected 4
+cycle length 67 paths 33 reflected 3
+nested blue cycle 61 pocket (0, 4, 8)
+nested blue cycle 63 pocket (0, 6, 4, 2, 8)
+nested blue cycle 65 pocket (0, 6, 7, 4, 1, 2, 8)
+nested blue cycle 67 pocket (0, 1, 2, 3, 4, 5, 6, 7, 8)
+ordinary 63 -> 61: cyclic triangles 8 -> 7
+
+$ python3 -O replay.py
+modulus 61 rotation degree 60 chord degree 30 sign -1 chord factors 1
+modulus 63 rotation degree 6 chord degree 6 sign 1 chord factors 3
+modulus 67 rotation degree 66 chord degree 33 sign -1 chord factors 1
+noncirculant 63-site DRT from skew Hadamard doubling
+cycle length 60 paths 0 reflected 0
+cycle length 61 paths 1 reflected 1
+cycle length 62 paths 5 reflected 1
+cycle length 63 paths 13 reflected 1
+cycle length 64 paths 29 reflected 3
+cycle length 65 paths 60 reflected 2
+cycle length 66 paths 58 reflected 4
+cycle length 67 paths 33 reflected 3
+nested blue cycle 61 pocket (0, 4, 8)
+nested blue cycle 63 pocket (0, 6, 4, 2, 8)
+nested blue cycle 65 pocket (0, 6, 7, 4, 1, 2, 8)
+nested blue cycle 67 pocket (0, 1, 2, 3, 4, 5, 6, 7, 8)
+ordinary 63 -> 61: cyclic triangles 8 -> 7
