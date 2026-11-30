@@ -1,0 +1,2 @@
+160 integer matrices tested through n=5, including flat extremizers
+48 exact phase masks through n=4: independent Wick vs cycle index, includes one-cell law
