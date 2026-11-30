@@ -1,0 +1,5 @@
+5 0 [0, -6, 0] 125*T**6 + 15*T**4 + 3*T**2 + 1 32/25 - 16*T/25
+5 1 [0, -6, 0] 125*T**6 + 15*T**4 + 3*T**2 + 1 32/25 - 16*T/25
+All 105 pairings with 8 sockets checked: 6 equivariant with no reversed edge.
+5 odd-length necklace models checked against exact socket invariants.
+Tribonacci gate blue sockets, n=4..22: [3, 3, 5, 5, 9, 9, 17, 17, 31, 31, 57, 57, 105, 105, 193, 193, 355, 355, 653]
