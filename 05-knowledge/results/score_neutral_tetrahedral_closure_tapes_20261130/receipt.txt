@@ -1,0 +1,3 @@
+371 calibrated dense tape frame checks and a trace-four difference of eight.
+All isomorphism maps, closure values, and tetrahedral targets checked for up to four gates.
+Preserved four- and three-cycle totals at 15 -> 13; explicit clone formulas replayed through k=8.
