@@ -106,7 +106,30 @@ def even_correction(rows, marks):
     return total
 
 
+STEM = [
+    ((0,2),(0,5)), ((1,5),), ((0,5),(6,7)),
+    ((1,5),(5,7)), ((0,2),(4,7)), ((5,7),(6,7)),
+]
+
+
+def verify_stem():
+    core,root,_,_ = PORTS[0]
+    labels = (0,1,2,4,6,3,5)
+    chart = tuple(sum(1<<j for j,v in enumerate(labels) if TREE[0][u] & (1<<v)) for u in labels)
+    padded = tuple(row | 64 for row in core) + (0,)
+    require(flip(chart,2,4)==padded and height(chart)==height(padded)==25, 'chart stem entrance')
+    rows = tuple(row | 128 for row in padded) + (0,)
+    counts = [height(rows)]
+    for edits in STEM:
+        for i,j in edits:
+            rows = flip(rows,i,j)
+        counts.append(height(rows))
+    require(counts==[25,27,29,33,41,59,93] and rows==gap(core,root,1), 'labelled stem')
+    print('Fixed eight-vertex stem verified: 25, 27, 29, 33, 41, 59, 93.')
+
+
 def verify():
+    verify_stem()
     for d, board in enumerate(TREE):
         p = partial(d)
         require(height(p) == height(board) == 25+2*d, 'chart or tournament height')
