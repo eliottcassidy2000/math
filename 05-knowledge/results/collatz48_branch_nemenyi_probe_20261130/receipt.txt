@@ -1,0 +1,3 @@
+48 synchronized clocks and every projective residue at 5 and 53 on valuation clocks 2..8 checked.
+Ordinary stress sample determinant 2(b-a); divided-difference determinant 2.
+Exactly two split pairs at height <= 12 after mod 265; both fail the p=13 screen.
