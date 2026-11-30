@@ -1,0 +1,2 @@
+Four shared-core starts/square pairs; two admit exactly one adaptive reader order.
+Exact parity means, odd-cycle ledgers, and 23 -> 105 -> 109 -> 23 relabeling verified.
