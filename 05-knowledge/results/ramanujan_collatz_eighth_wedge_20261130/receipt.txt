@@ -1,0 +1,27 @@
+$ python3 replay.py
+table wedges [(3, 1), (5, 3), (7, 6), (9, 10), (11, 15), (15, 28), (21, 55), (57, 406)]
+incidence Gram 3 (3, True, [(0, 2), (3, 6), (9, 1)])
+incidence Gram 5 (5, True, [(0, 4), (5, 20), (25, 1)])
+incidence Gram 7 (7, True, [(0, 6), (7, 42), (49, 1)])
+incidence Gram 9 (27, True, [(0, 20), (9, 54), (27, 6), (81, 1)])
+incidence Gram 11 (11, True, [(0, 10), (11, 110), (121, 1)])
+incidence Gram 15 (75, False, [(0, 78), (15, 120), (45, 20), (75, 6), (225, 1)])
+incidence Gram 21 (147, False, [(0, 140), (21, 252), (63, 42), (147, 6), (441, 1)])
+incidence Gram 25 (125, False, [(0, 104), (25, 500), (125, 20), (625, 1)])
+exact rayleigh lower bound at 6001 6130259696/1764588049 above Ramanujan bound
+exact rayleigh lower bound at 8191 11600424176/3287531569 above Ramanujan bound
+exact rayleigh lower bound at 65537 755729460464/210459820081 above Ramanujan bound
+
+$ python3 -O replay.py
+table wedges [(3, 1), (5, 3), (7, 6), (9, 10), (11, 15), (15, 28), (21, 55), (57, 406)]
+incidence Gram 3 (3, True, [(0, 2), (3, 6), (9, 1)])
+incidence Gram 5 (5, True, [(0, 4), (5, 20), (25, 1)])
+incidence Gram 7 (7, True, [(0, 6), (7, 42), (49, 1)])
+incidence Gram 9 (27, True, [(0, 20), (9, 54), (27, 6), (81, 1)])
+incidence Gram 11 (11, True, [(0, 10), (11, 110), (121, 1)])
+incidence Gram 15 (75, False, [(0, 78), (15, 120), (45, 20), (75, 6), (225, 1)])
+incidence Gram 21 (147, False, [(0, 140), (21, 252), (63, 42), (147, 6), (441, 1)])
+incidence Gram 25 (125, False, [(0, 104), (25, 500), (125, 20), (625, 1)])
+exact rayleigh lower bound at 6001 6130259696/1764588049 above Ramanujan bound
+exact rayleigh lower bound at 8191 11600424176/3287531569 above Ramanujan bound
+exact rayleigh lower bound at 65537 755729460464/210459820081 above Ramanujan bound
