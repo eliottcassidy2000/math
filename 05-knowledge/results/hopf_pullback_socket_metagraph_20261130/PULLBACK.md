@@ -1,6 +1,6 @@
 # Moving the branch pair for the congruent-number curve
 
-**PROVED.** For the fixed target \(E:y^2=x^3-36x\), one rational quadratic pullback increases the number of compatible elliptic factors from two to three. Changing the branch pair produces an elliptic factor with a different field of definition for its identification with \(E\). A finite calculation classifies all such increases at the coefficient height specified below, including after arbitrary algebraic extension of constants. The existence of a fourth copy on a rationally parametrized pullback of the three-copy example remains **OPEN** outside this search.
+**PROVED.** For the fixed target \(E:y^2=x^3-36x\), one rational quadratic pullback increases the number of compatible elliptic factors from two to three. Changing the branch pair produces an elliptic factor with a different field of definition for its identification with \(E\). A finite calculation classifies all such increases at the coefficient height specified below, including after arbitrary algebraic extension of constants. The [subsequent 53-adic rigidity proof](../rational_branch_collision_20261130/QUADRATIC.md) excludes a fourth rational copy on every quadratic parameter change of the three-copy example. Higher-degree changes remain open in general.
 
 ### The predecessor and the exact new summand
 

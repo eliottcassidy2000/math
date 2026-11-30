@@ -57,6 +57,6 @@ The 10,201 resulting distinct pairs all have the two positive reductions display
 
 For every one of these branch pairs, the complementary Jacobian has **no geometric copy** of $E$. At a smooth prime compute $R(Z)=\operatorname{Res}_Y(Y^2-a_pY+p,L(ZY))$. A geometric elliptic factor specializes over a finite extension, hence gives eigenvalues with a root-of-unity ratio. When $R$ has no cyclotomic factor, this rules out the gain over all algebraic constant fields and for every scalar twist. Ignore singular reductions. In successive prime order $37,23,31,41,47,59,61$, the newly excluded counts are **9,096, 736, 285, 36, 39, 8, 1**. [All-powers specialization criterion](../hopf_pullback_socket_metagraph_20261130/PULLBACK.md)
 
-**OPEN.** Rational split pairs of larger height outside this explicit family, nonsplit pairs on a rational conic, and other rational parameter changes remain open as possible sources of a fourth factor. The finite local search cannot justify an infinite supply of forced collision primes.
+**Scope of this census.** Its finite residue computations give necessary conditions for a rational gain. At 53, [comparison with the lifted normalization](QUADRATIC.md) excludes every quadratic change, including the colliding pairs. Higher-degree rational changes remain open.
 
 Replay all table entries, formula checks, positive controls and targeted geometric exclusions with `gp -fq -s 128M sieve.gp` in this directory.

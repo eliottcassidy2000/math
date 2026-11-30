@@ -49,8 +49,7 @@ also fail (branches hitting the reduction of D at 17 are not tested
 by this smooth-model argument).
 
 This is stronger than ruling out a finite list of rational choices.
-It leaves the colliding cases, where the displayed smooth reduction
-method does not apply, open.
+At a collision the smooth-reduction test stops. The [subsequent normalization and rigidity argument](../rational_branch_collision_20261130/QUADRATIC.md) handles the colliding case and excludes a fourth rational factor for every quadratic change.
 
 ## 2. Nonsplit branches are a real alternative, not just the same test
 

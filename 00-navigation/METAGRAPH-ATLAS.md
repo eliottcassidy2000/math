@@ -5,7 +5,7 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
-- Endpoint restriction and closure on every subpath characterize the tournament partner. At five sites, 1,024 permissible rules yield 256 two-color multigraphs. On the arithmetic side, moving branch pairs gives unbounded copies of the same elliptic target over varying function fields; a rational-base search has a finite geometric exclusion. [Odd sockets, torsion capacities, Hopf monodromy and branch changes](../05-knowledge/results/hopf_pullback_socket_metagraph_20261130/README.md)
+- Endpoint restriction and closure on every subpath characterize the tournament partner. At five sites, 1,024 permissible rules yield 256 two-color multigraphs. On the arithmetic side, moving branch pairs gives unbounded copies of the same elliptic target over varying function fields. For the fixed rank-three seed every quadratic rational parameter change preserves rank three. [Branch collision and rigidity proof](../05-knowledge/results/rational_branch_collision_20261130/QUADRATIC.md) [Odd sockets, torsion capacities, Hopf monodromy and branch changes](../05-knowledge/results/hopf_pullback_socket_metagraph_20261130/README.md)
 
 A positive signed Collatz trajectory can traverse the first blue gate on the eighth-wedge board exactly at base-two primitive-root primes for a fixed sign or strict alternation. Choosing signs freely adds 7 and 17. Reflected products decode every first-gate Hamilton path and select its blue incidence. [Wedge, directed arithmetic and class constructions](../05-knowledge/results/blue_gate_collatz_octant_20261130/README.md)
 
