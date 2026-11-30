@@ -125,6 +125,8 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 ## Chan–Pak constructions and exact inverses
 
+- **PROVED.** Marked prime cycles of a four-vertex tournament give all Farey fractions. A missing Hamiltonian-path count has positive density among disk points classified by their gcd. One shear-averaged estimate holds exactly when Chan–Pak and classical RH both hold. The lower bound for actual tournament counts is open. [Prime cycles and Gauss disk criterion](../05-knowledge/results/prime_cycles_gauss_chanpak_20261129/README.md)
+
 - **PROVED + FINITE-EXACT.** A ten-vertex boundary cannot match both exponent-61 neighbors even at the first two block widths. Each neighbor needs at least twelve vertices outside any transitive homogeneous block. For fixed exterior budget the eventual nearest height has square-root error. [Three-width census, factorial obstruction and sharp gap](../05-knowledge/results/chanpak_ten_boundary_flip_20261130/README.md).
 - **PROVED + FINITE-EXACT.** Reversing a directed two-edge path moves a unit flip between two midpoints with identical labelled Hamilton cycles. For opposite transitive flanks and ordinary cores of at most seven vertices, the closest unit midpoint is $E_p-2^{p-2}$ for every integer $p\ge9$. The unrestricted crossing remains open. [Construction survey and exact receiver inverses](../05-knowledge/results/chanpak_construction_survey_20261130/README.md)
 
