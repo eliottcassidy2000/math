@@ -1,0 +1,35 @@
+$ python3 replay.py
+eta coefficients through 11: [1, -2, -1, 2, 1, 2, -2, 0, -2, -2, 1]
+index 1 positive and negative marked representatives 1 0
+index 2 positive and negative marked representatives 0 2
+index 3 positive and negative marked representatives 0 1
+index 4 positive and negative marked representatives 4 2
+index 5 positive and negative marked representatives 1 0
+index 6 positive and negative marked representatives 2 0
+index 7 positive and negative marked representatives 0 2
+index 8 positive and negative marked representatives 8 8
+index 9 positive and negative marked representatives 1 3
+index 10 positive and negative marked representatives 0 2
+index 11 positive and negative marked representatives 1 0
+index 16 positive and negative marked representatives 20 24
+index 25 positive and negative marked representatives 1 5
+index 32 positive and negative marked representatives 64 56
+one bundle tags 11 coefficient packets on 43 vertices using 38 marked pairs
+
+$ python3 -O replay.py
+eta coefficients through 11: [1, -2, -1, 2, 1, 2, -2, 0, -2, -2, 1]
+index 1 positive and negative marked representatives 1 0
+index 2 positive and negative marked representatives 0 2
+index 3 positive and negative marked representatives 0 1
+index 4 positive and negative marked representatives 4 2
+index 5 positive and negative marked representatives 1 0
+index 6 positive and negative marked representatives 2 0
+index 7 positive and negative marked representatives 0 2
+index 8 positive and negative marked representatives 8 8
+index 9 positive and negative marked representatives 1 3
+index 10 positive and negative marked representatives 0 2
+index 11 positive and negative marked representatives 1 0
+index 16 positive and negative marked representatives 20 24
+index 25 positive and negative marked representatives 1 5
+index 32 positive and negative marked representatives 64 56
+one bundle tags 11 coefficient packets on 43 vertices using 38 marked pairs
