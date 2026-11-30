@@ -1,0 +1,3 @@
+7722 Hamilton frames with separate free closing arcs.
+1061 exact continuation pairs, 2 instances of cells with at least four histories.
+First sample (two words, two starts, common endpoint): OEEOOEEEOEEEE OEEOEOEEEEEEO 37213 37165 368
