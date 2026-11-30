@@ -1,0 +1,4 @@
+Six-site masks 73 and 8233: same full and single marks 0,2; distinct joint mark.
+Order-six full and unlabelled one-deletion zeta deck: 32 profiles, no height collision.
+Order-seven double-mark formulas passed on 36 seeded masks.
+Conditional triangle fractions checked for 435 small numerator/denominator pairs.
