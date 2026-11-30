@@ -45,3 +45,5 @@ The node proof applies whenever this connected quotient, the vanishing of its re
 A remaining parameter in these charts must therefore have 53 in its reduced denominator. In the original chart it must also have 5 in its denominator. In the split chart its numerator must be prime to 5. These are necessary conditions only, specific to the two rational deformations.
 
 **FINITE-EXACT in the remaining classes.** For the original family take \(z=a/265\). For the split family take \(z=a/53\) and \(a/265\). In each box require \(1\le a\le128\), \(5\nmid a\) and \(53\nmid a\). All 101 admissible values in each box, hence 303 parameter choices, give rank exactly three. Each has a smooth auxiliary reduction whose Frobenius complement contains no copy of \(E\). [Denominator test](denominators.gp)
+
+The [subsequent denominator calculation](../cubic_denominator53_20261130/DENOM.md) treats the split chart at negative 53-adic valuation and proves rank three for every nonzero rational parameter in that family.

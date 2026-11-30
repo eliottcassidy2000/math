@@ -4,6 +4,8 @@ We keep the seed \(C:w^2=t^{12}-33t^8-33t^4+1\), the target \(E:y^2=x^3-36x\), a
 
 **PROVED for the two constructed collision families.** A cubic gives a fourth independent rational copy on the limiting Jacobian. A second cubic also retains all six individual branch labels over \(\mathbb Q(\sqrt2)\) on the smooth curve. Both families nevertheless have exactly three rational copies on every smooth member with \(v_5(z)>0\) or \(v_{53}(z)>0\). This includes arbitrarily deep simultaneous collisions. A full unit-residue test at 53 extends the exclusion to every nonzero rational \(z\) whose reduced denominator is prime to 53, in particular **every nonzero integer**. In the first family the denominator must also be divisible by 5 for a gain to remain possible. [Exact unit tests and scope](NODES.md#parameters-that-are-units) The existence of a fourth on a smooth rational cubic change of the fixed seed remains **OPEN**.
 
+The [denominator continuation](../cubic_denominator53_20261130/README.md) closes the entire split family for nonzero rational parameters, including denominators divisible by 53. A different rational collision chart retains all marked target images on the boundary. A smooth degree-twelve fourth map is constructed on a cubic base of genus ten.
+
 | What is preserved? | Decisive test |
 |---|---|
 | Three old rational maps and a fourth on the boundary | The degree-three main component supports the old maps, with pairing matrix \(\operatorname{diag}(24,24,12)\). Two conjugate elliptic tails support a fourth of degree two, perpendicular to all three. [Boundary construction](CUBICS.md) · [Level-88 pairing](PAIRING.md) |
