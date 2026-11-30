@@ -1,0 +1,6 @@
+207 proper None
+208 proper (3, 48, 1, 33, 168, 192, 193, 121, 97, 208)
+896 full None
+897 full (1, 97, 24, 3, 337, 481, 624, 192, 360, 744, 40, 897)
+complement-preserving labels in divisor order: [130575, 230675, 331825, 29425, 37839, 323411, 222261, 122161, 239089, 138989, 21011, 340239]
+Hamilton cycle, parity repair and Q25/Q32 common-neighbor check passed.
