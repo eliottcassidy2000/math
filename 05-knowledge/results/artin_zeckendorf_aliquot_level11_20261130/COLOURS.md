@@ -26,6 +26,18 @@ At $p=3$, the parameters are $c=2$ and $t=-3$. The upper-left entry of $(C_{-3}-
 \]
 All $I_j$ can be taken on prefix subribbons of a single $T_m$. For example at $m=3$ the four terms are $-8,12,12,-11$, summing to $a_{27}=5$. This signed transform and the aliquot sum $s(3^m)=(3^m-1)/2$ can therefore be read from one ribbon. Modulo seven the signed colour $-3$ becomes four ordinary colours. The two Frobenius roots shift by 2, explaining the four-colour rule in [the one-bit decoder](FIBRES.md).
 
+## Two signed readings recover the ordinary Hamilton count
+
+Let $A_m=a_{3^m}$ and $A_{-1}=0$. On this family the passage to signs can be reversed.
+\[
+                  H(T_m)=A_m^2+A_m A_{m-1}+3A_{m-1}^2 .
+\]
+Both inputs are given by the preceding signed sums on prefixes of the **same** tournament. For a direct proof let $Q(x,y)=x^2+xy+3y^2$. The Hecke move $(x,y)\mapsto(-x-3y,x)$ multiplies $Q$ by 3. Start at $(1,0)$, and use $H(T_m)=3^m$. Thus $s(H(T_m))=(Q(A_m,A_{m-1})-1)/2$ is also recovered exactly. At $m=3$ the pair $(5,-2)$ gives $25-10+12=27$ paths.
+
+There is a uniqueness statement behind this identity. Write $\alpha,\beta=(-1\pm\sqrt{-11})/2$. In the maximal order $\mathbb Z[\beta]$, $Q(x,y)$ is the norm of $x-\beta y$. The primes $(\alpha)$ and $(\beta)$ above 3 are distinct, of norm 3, and their product is $(3)$. Every ideal of norm $3^m$ is $(\alpha)^j(\beta)^{m-j}$, already principal. The only units are $\pm1$. Hence $Q(x,y)=3^m$ has exactly $2(m+1)$ integral solutions. For $m\ge1$ exactly four have $\gcd(x,y)=1$, since a mixed factorization is divisible by 3 and each pure power is primitive. The identity $\alpha^m=A_m-\beta A_{m-1}$ identifies the pair computed on the tournament. Negation and conjugation $(x,y)\mapsto(x+y,-y)$ give the other primitive solutions. This recovers the Hecke pair from the ordinary count up to those exact symmetries.
+
+At 7 the quadratic form is anisotropic modulo 7, since its discriminant $-11$ is nonsquare. Every nonzero represented integer has even 7-adic valuation. Thus both 7 and 21 are missing from this norm model. An ordinary tournament of height 105, with 7-adic valuation one, is already supplied by the [prime-13 binary blue gate](../blue_gate_collatz_octant_20261130/WALKS.md). This hostile example locates the boundary of the norm explanation for the Chan–Pak gaps.
+
 ## The Frobenius discriminant bounds the colour palette
 
 Write $k=-t$ and $D=1-4k$. A good prime realizes $k$ precisely when $a_p^2-4p=D$. At this level every good prime with odd trace has ordinary reduction. For $p\ge5$ this follows from $|a_p|<p$ and $a_p\ne0$. The two small traces are $a_2=-2,a_3=-1$. The order $\mathbb Z[\pi_p]$ of Frobenius has discriminant $D$. Its endomorphism overorder has discriminant $D/d^2$ for some $d$ with $d^2\mid D$. Here $D\equiv1\bmod4$, so the integral quotients are again quadratic order discriminants.

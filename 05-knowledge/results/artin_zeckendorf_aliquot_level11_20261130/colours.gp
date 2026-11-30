@@ -40,3 +40,13 @@ check(polclass(-11)==x+32768,"class polynomial");
 {C=[1,1;-3,2]; for(m=0,32,
  s=sum(j=0,m,binomial(m,j)*(-2)^(m-j)*(C^j)[1,1]);
  check(s==((C-2*matid(2))^m)[1,1],"marked cycle-packing identity"))}
+{A=1; B=0; for(m=0,16,
+ check(A^2+A*B+3*B^2==3^m && gcd(A,B)==1,"ribbon norm");
+ old=A; A=-A-3*B; B=old)}
+{for(m=1,7, N=3^m; reps=0; primitive=0;
+ for(y=-sqrtint(4*N\11),sqrtint(4*N\11),
+  delta=4*N-11*y^2;
+  if(issquare(delta,&r) && (r-y)%2==0,
+   forstep(x=(-r-y)/2,(r-y)/2,max(r,1),reps++; primitive+=(gcd(x,y)==1))
+  ));
+ check(reps==2*(m+1) && primitive==4,"norm solutions"))}
