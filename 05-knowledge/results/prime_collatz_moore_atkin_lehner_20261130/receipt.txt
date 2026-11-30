@@ -1,0 +1,14 @@
+length 1 exact affine candidates 0 []
+length 2 exact affine candidates 4 [{"P":[5,7],"a":[1,2],"b":[-1,-1],"hol":1}]
+length 3 exact affine candidates 24 []
+length 4 exact affine candidates 96 []
+length 5 exact affine candidates 640 [{"P":[5,7,11,17,13],"a":[1,1,1,2,3],"b":[-1,1,1,1,1],"hol":-1},{"P":[7,11,17,13,19],"a":[1,1,2,1,3],"b":[1,1,1,-1,-1],"hol":1},{"P":[11,17,13,19,29],"a":[1,2,1,1,3],"b":[1,1,-1,1,1],"hol":-1}]
+length 6 exact affine candidates 6720 []
+length 7 exact affine candidates 16128 []
+length 8 exact affine candidates 172032 []
+length 9 exact affine candidates 1284096 []
+length 10 exact affine candidates 4392960 []
+length 11 exact affine candidates 33679360 []
+All determinant coefficients verified (15 evaluations at degree <=14).
+At level 57 the three nontrivial cusp characters have annihilators 40,72,36.
+The quadratic period-six sample gives an actual three-step sheet exchange.
