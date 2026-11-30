@@ -23,6 +23,7 @@ if __name__ == '__main__':
         for s in range(8):
             if s & (1 << i):
                 differences[s] -= differences[s ^ (1 << i)]
+    assert len(set(values)) == 8
     assert differences[-1] == 0
     assert all(differences[s] < 0 for s in (3, 5, 6))
     for s, (h, d) in enumerate(zip(values, differences)):

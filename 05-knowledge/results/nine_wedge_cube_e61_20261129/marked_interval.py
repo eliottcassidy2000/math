@@ -70,6 +70,13 @@ if __name__ == '__main__':
         for mask in (0, 7, 23, 55):
             graph = gate(n, mask, binary=True)
             assert count(graph, range(1, n), n+5) == sum(starts(graph))
+    for length in (2, 3):
+        x = 1 << (length-1)
+        for contact in (0, 1, 3):
+            totals = [sum(starts(gate(length, contact | (s << length), binary=True))) for s in range(8)]
+            pair_differences = [totals[a | b] - totals[a] - totals[b] + totals[0]
+                                for a, b in ((1, 2), (1, 4), (2, 4))]
+            assert pair_differences == [-7*x-4, -6*x-2, -5*x-4]
     width, mask = binary_select(PERFECT-1)
     values = [count(gate(width, mask | (s << width), binary=True), range(1, width), width+5)
               for s in range(8)]
@@ -78,6 +85,7 @@ if __name__ == '__main__':
         for s in range(8):
             if s >> i & 1:
                 mixed[s] -= mixed[s ^ (1 << i)]
+    assert len(set(values)) == 8
     assert mixed[-1] == 0 and all(d < 0 for d in mixed[1:-1])
     for s, (value, difference) in enumerate(zip(values, mixed)):
         print(s, value, difference)

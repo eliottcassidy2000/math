@@ -17,11 +17,12 @@ def spine(length):
     return rows
 
 
-def binary_spine(length):
-    rows = [sum(1 << j for j in range(i+1, length)) | (15 << length) for i in range(length)]
-    rows.extend(bits << length for bits in TAIL)
-    rows[0] ^= 1 << (length+3)
-    rows[length+3] |= 1
+def binary_spine(length, tail=TAIL, entrance=3):
+    tail_mask = ((1 << len(tail))-1) << length
+    rows = [sum(1 << j for j in range(i+1, length)) | tail_mask for i in range(length)]
+    rows.extend(bits << length for bits in tail)
+    rows[0] ^= 1 << (length+entrance)
+    rows[length+entrance] |= 1
     return rows
 
 
@@ -88,6 +89,10 @@ def select(h):
 
 def gate(length, mask, binary=False):
     rows = binary_spine(length) if binary else spine(length)
+    return gate_rows(rows, mask)
+
+
+def gate_rows(rows, mask):
     root = len(rows)
     reader = root + 1
     return tuple(row | (1 << root) | (0 if mask >> j & 1 else 1 << reader)
@@ -121,17 +126,79 @@ def bottom_offsets(tail, entrance):
     return modulus, offsets
 
 
+def universal_cube(bottom):
+    """Return (root index, eight tuples of outgoing row masks), in binary corner order."""
+    if bottom < 1:
+        raise ValueError("positive bottom required")
+    if bottom in (1, 2):
+        word, switches = {
+            1: ("1101111111111111111100111111", (4, 15, 23)),
+            2: ("1110111111111110111100111111", (1, 4, 23)),
+        }[bottom]
+        corners = []
+        for mask in range(8):
+            changed = {switches[i] for i in range(3) if mask >> i & 1}
+            rows = [0]*8
+            for j, (u, v) in enumerate(combinations(range(8), 2)):
+                if (word[j] == "1") != (j in changed):
+                    rows[u] |= 1 << v
+                else:
+                    rows[v] |= 1 << u
+            corners.append(tuple(rows))
+        return 7, corners
+    if bottom == 7:
+        base = binary_spine(1)
+        return len(base), [gate_rows(base, 17 | (mask << 1)) for mask in range(8)]
+
+    for tail, entrance in COVER_TAILS:
+        count = starts(binary_spine(1, tail, entrance))[1:]
+        modulus = sum(count)
+        reserved = [j for j, weight in enumerate(count) if weight == 2][:3]
+        # Offset bit zero denotes the weight H(tail), and bit j+1 denotes tail site j.
+        offsets = {0: 0}
+        for j, weight in enumerate((sum(starts(tail)), *count)):
+            if j-1 not in reserved:
+                offsets.update({x+weight: mask | (1 << j) for x, mask in offsets.items()})
+        for offset, small_mask in offsets.items():
+            if offset > bottom or (bottom-offset) % modulus:
+                continue
+            q = (bottom-offset)//modulus
+            length = max(2, q.bit_length()+1)
+            lower = (small_mask & 1) | ((small_mask >> 1) << length)
+            for i in range(1, length):
+                if q >> (length-1-i) & 1:
+                    lower |= 1 << i
+            base = binary_spine(length, tail, entrance)
+            corners = []
+            for mask in range(8):
+                switch_mask = sum(1 << (length+j) for i, j in enumerate(reserved) if mask >> i & 1)
+                corners.append(gate_rows(base, lower | switch_mask))
+            return len(base), corners
+    raise AssertionError("verified residue cover failed")
+
+
 def verify_universal_cover():
+    for tail, a in COVER_TAILS:
+        assert 0 <= a < len(tail)
+        assert all(row < 1 << len(tail) and not row >> i & 1 for i, row in enumerate(tail))
+        assert all(((tail[i] >> j) ^ (tail[j] >> i)) & 1 for i, j in combinations(range(len(tail)), 2))
     data = [bottom_offsets(tail, a) for tail, a in COVER_TAILS]
     assert all(630 % m == 0 for m, _ in data[:7])
     assert all(any(any((r-b) % m == 0 for b in offsets) for m, offsets in data[:7]) for r in range(630))
     limit = max(max(offsets) for m, offsets in data[:7])
     assert limit == 178
+    seven_missing = {h for h in range(1, limit)
+                     if not any(any(b <= h and (h-b) % m == 0 for b in offsets) for m, offsets in data[:7])}
+    assert seven_missing == {1, 2, 4, 7, 11, 25}
     small_missing = {h for h in range(1, limit)
                      if not any(any(b <= h and (h-b) % m == 0 for b in offsets) for m, offsets in data)}
     assert small_missing == {1, 2, 7}
     assert starts(binary_spine(1)) == (4, 2, 2, 2, 3)
-    print("all 630 residues covered; every h >= 3 is a cube bottom, with h=7 from the five-site base")
+    for h in range(1, 9):
+        root, corners = universal_cube(h)
+        for mask, rows in enumerate(corners):
+            assert rows[root].bit_count() == 1 and starts(rows)[root] == h+2*mask.bit_count()
+    print("all 630 residues covered; positive exceptional bottoms certified; all h >= 1")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,8 @@
 # Three independent arc corrections at the exponent-61 rooted target
 
-**PROVED with an explicit labeled witness.** For every odd exponent \(p\ge3\), there are eight strong tournaments on a common vertex set with a common root, indexed by \(S\subseteq\{0,1,2\}\). Each has exactly
+**PROVED.** Every positive integer \(h\) occurs at the bottom of a strong physical three-cube with rooted Hamiltonian path counts and Hamiltonian cycle counts \(h+2|S|\). A finite family of binary selectors proves the unrestricted statement in the last section. One four-site tail suffices throughout the perfect-number family.
+
+**Explicit all-exponent construction.** For every odd exponent \(p\ge3\), there are eight strong tournaments on a common vertex set with a common root, indexed by \(S\subseteq\{0,1,2\}\). Each has exactly
 \[
                  E_p-1+2|S|
 \]
@@ -58,6 +60,54 @@ Every one of the twelve upward switches **decreases** this ordinary count, even 
 
 The [eight exact counts and differences](ordinary_cube.py) use the earlier [positive two-path transfer](../chanpak_strong_receiver_collatz_20261129/UNROOT.md) with the new four-site tail and entrance 3. The script also compares that transfer to direct vertex-subset enumeration at small widths. Run `python3 -B ordinary_cube.py` in this directory.
 
-On the 125-site binary construction the ordinary count at the lower corner is 13880254251150982155207121602073193520399781611175135578709. All three bottom gains and all three mixed pair differences are again negative; the third difference is zero. Thus all twelve ordinary count changes have negative sign also in the smaller construction.
+On the 125-site binary construction the ordinary count at the lower corner is 13880254251150982155207121602073193520399781611175135578709. All three bottom gains and all three mixed pair differences are again negative; the third difference is zero. Thus all twelve ordinary count changes have negative sign also in the smaller construction. Its eight ordinary counts are distinct, proving that the eight tournaments are pairwise nonisomorphic even after forgetting the root and the three marked arcs. In particular each of the two middle cycle counts occurs on three distinct 125-site tournament isomorphism classes in this cube.
 
 For this second calculation remove the increasing interval of 118 sites, leaving seven exterior vertices. Fix their order. In each gap choose whether to use a nonempty increasing portion of the interval; exterior arcs decide which choices are legal. For the two gaps incident to the reader, its contact bit at the first or last used site must have the appropriate value. Assign each interval vertex in increasing order to a labeled occupied gap, tracking nonemptiness and the last required reader bit. This counts all Hamilton orders once. It yields the eight absolute values without enumerating subsets of 125 vertices. [Seven-vertex exterior computation](marked_interval.py)
+
+## A triple cube with any prescribed positive bottom
+
+**PROVED with a finite covering certificate.** For every integer \(h\ge1\) there are eight strong tournaments of order \(O(1+\log h)\) on the same labeled vertices, indexed by \(S\subseteq\{1,2,3\}\). Their rooted Hamiltonian path counts and their ordinary Hamiltonian cycle counts are both **exactly \(h+2|S|\)**. Each bit has a single fixed arc to reverse. For every \(h\ge3\) the three arcs can share the reader vertex. This puts an arbitrary integer at the bottom.
+
+Apply the binary construction to an arbitrary fixed tail \(T\) and entrance \(a\). Let \(t_i\) count the choices of the split tail order starting at \(i\), put \(m=\sum_i t_i\), and let \(d=H(T)\). The argument that gave the binary prefix weights now gives
+\[
+                   d,\quad m2^{l-2},\ldots,m,\quad (t_i)_{i\in T}.
+\]
+If three tail sites have weight two, reserve them. All bottoms in this family are the nonnegative integers of the form \(mq+b\), where \(q\ge0\) and \(b\) ranges over the subset sums of \(d\) and the unreserved tail weights. The term \(q\) is realized by its binary digits in a prefix of length \(\max(2,1+\operatorname{bitlength}q)\). The following seven tails give a cover of all 630 residue classes. Each displayed integer in the first column is one outgoing row mask, and labels start at zero.
+
+| Tail rows | Entrance | \(m\) | \(d\) |
+|---|---:|---:|---:|
+| 154,252,249,240,224,65,129,32 | 0 | 105 | 79 |
+| 70,124,120,113,33,65,16 | 0 | 63 | 53 |
+| 150,252,248,241,224,193,1,64 | 2 | 105 | 73 |
+| 230,252,248,177,225,64,136,32 | 1 | 90 | 81 |
+| 22,12,24,17,2 | 0 | 14 | 13 |
+| 2,12,9,1 | 3 | 9 | 5 |
+| 22,12,24,17,2 | 3 | 15 | 13 |
+
+To verify the cover, use the same vertex-subset recurrence to count the starts on \(T\) extended by **one** prefix site. Read off the tail coordinates \(t_i\), remove three twos and form the subset sums after adjoining \(d\). All seven \(m\)'s divide 630. For each residue \(r\) the [certificate](rooted_cube.py) finds a row and an offset \(b\equiv r\pmod m\). The maximum possible \(b\) in these seven rows is 178, hence the conclusion follows for every \(h\ge178\). Testing \(1\le h<178\) with the added condition \(b\le h\) gives exactly six missed numbers, 1, 2, 4, 7, 11, 25. The three further row/entrance pairs \(((46,60,56,48,1,16),2)\), \(((54,44,56,49,2,16),3)\), and \(((22,28,24,1,8),2)\) supply 4, 11 and 25. For 7, omit the longer prefix and use the five-site base formed by the original four-site tail with a single prefix site. Its start profile is \((4,2,2,2,3)\). Select 4 and 3 and reserve the three twos.
+
+Finally, two eight-vertex tournaments handle 1 and 2. In the following upper-triangle words, bits are in lexicographic order on vertex pairs, and a one orients its pair from the smaller vertex to the larger. Arc indices use this ordering and start at zero.
+
+| Bottom | Upper-triangle word | Indices of the three switches |
+|---:|---|---|
+| 1 | 1101111111111111111100111111 | 4, 15, 23 |
+| 2 | 1110111111111110111100111111 | 1, 4, 23 |
+
+In each case vertex 7 has outdegree one and all three switch arcs avoid it. Every Hamilton path starting at 7 therefore closes to a cycle, as its sole outneighbor was visited second. The same subset recurrence verifies the eight rooted counts in each row. Since every corner has a positive cycle count, it is strong. The number of tails and their orders are bounded independently of the target, proving the logarithmic order bound.
+
+## The exact cost of forgetting the root
+
+**PROVED for every binary prefix of length \(l\ge2\) and every choice of its reader contacts.** Put \(X=2^{l-1}\). Read the three reserved tail contacts as bits 0,1,2. For the ordinary Hamilton path count on their cube, the three mixed second differences are
+\[
+       \Delta_{01}H=-7X-4,\qquad \Delta_{02}H=-6X-2,
+       \qquad \Delta_{12}H=-5X-4.
+\]
+All choices at other reader contacts disappear. The third mixed difference is zero. In particular the rooted cube has exactly zero mixed differences, whereas each ordinary interaction on the prescribed binary exponent construction has magnitude greater than \(5(E_p-1)/9\).
+
+Indeed the two differentiated arcs share the reader. By [path contraction](CONTRACTION.md) the magnitude is the sum of the two oriented edge-occupancy counts on the two marked tails in the tournament with the reader deleted. The root is now a global sink, so it can be removed. The \(l-1\) transitive sites other than 0 form a homogeneous block in the remaining base in both arc settings. Only site 0 can enter that block from outside. Each compressed path visits it at most twice, and the requirement to use the specified tail edge is preserved by every filling. Thus each occupancy count is affine in \(2^{l-1}\), by the one- and two-run fillings \(1,2^{l-1}-2\). At \(l=2\) the three magnitudes are 18,14,14; at \(l=3\) they are 32,26,24. These two evaluations prove all three identities. The sign is negative since the two positive directions point out of the reader. The binary selector takes \(l-1\) equal to the bit length of \((E_p-1)/9\), hence \(X>(E_p-1)/9\).
+
+There is a sharp approximation consequence, even allowing a free midpoint and three arbitrary real gains. On these eight tournaments the smallest possible maximum error between the ordinary path count and **any affine function of the three bits** is
+\[
+                            \frac{13X+6}{4}.
+\]
+Use centered signs \(z_i=2x_i-1\). Removing an affine function leaves the even quadratic part \(-\sum c_{ij}z_iz_j/4\), where \(c_{ij}=|\Delta_{ij}H|\). For any proposed affine fit, averaging its residual at \(z\) and \(-z\) removes the linear error and cannot increase the maximum absolute residual. The optimum is therefore half the range of the quadratic part. The all-equal signs attain one extreme; the other is obtained by putting the largest possible total weight across a cut of the three sites. This gives one fourth of the maximum cut weight, the sum of the two largest edge weights \(13X+6\). The counting cube retains information of order \(E_p\) even after an optimal affine correction of the rooted measurement. [Small interpolation and exponent-61 readout](marked_interval.py)

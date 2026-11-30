@@ -16,11 +16,13 @@ This obstruction persists in a much larger extension family. Start with any nine
 
 ## The exact exponent-61 cube for cycles and rooted paths
 
+**PROVED.** Every positive integer \(h\) starts a three-dimensional cube of strong tournaments whose Hamiltonian cycle counts, and whose path counts from a common designated root, are exactly \(h+2|S|\). Each of the twelve cube edges reverses one physical arc, and the tournament order is \(O(1+\log h)\). Seven fixed tails cover all residues modulo 630; small positive bottoms, including 1, 2 and 7, have explicit witnesses. [General theorem and all-target construction](ROOTED-CUBE.md#a-triple-cube-with-any-prescribed-positive-bottom)
+
 **PROVED.** For every odd exponent \(p\ge3\), one tournament construction gives three physical arc switches and a designated root such that every corner has exactly
 \[
                             E_p-1+2|S|
 \]
-directed Hamiltonian cycles and the same number of Hamiltonian paths starting at that root. The four-site tail supplies three starting sites of weight two. A transitive prefix supplies weights \(9,18,36,\ldots\). Since \(9\mid(E_p-1)\), select the bottom from the binary digits of \((E_p-1)/9\) while leaving all three switches free. At exponent 61 there are **125 vertices**. A separate 142-site construction reaches the same eight counts with a different prefix. The smaller construction has ordinary bottom count 13880254251150982155207121602073193520399781611175135578709. Every one of its twelve upward cycle gains decreases the ordinary path count. [Arithmetic selector and labeled witnesses](ROOTED-CUBE.md) · [Exact ordinary counts on the compact cube](marked_interval.py)
+directed Hamiltonian cycles and the same number of Hamiltonian paths starting at that root. The four-site tail supplies three starting sites of weight two. A transitive prefix supplies weights \(9,18,36,\ldots\). Since \(9\mid(E_p-1)\), select the bottom from the binary digits of \((E_p-1)/9\) while leaving all three switches free. At exponent 61 there are **125 vertices**. A separate 142-site construction reaches the same eight counts with a different prefix. The smaller construction has ordinary bottom count 13880254251150982155207121602073193520399781611175135578709. Every one of its twelve upward cycle gains decreases the ordinary path count, and all eight unrooted tournaments are nonisomorphic. Three exact pair interactions measure the loss of additivity even after an optimal choice of a new midpoint and gains. [Arithmetic selector and labeled witnesses](ROOTED-CUBE.md) · [Exact ordinary counts on the compact cube](marked_interval.py)
 
 ## A finite route transfers between the square-sum graph and a tournament
 
