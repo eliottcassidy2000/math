@@ -2,6 +2,9 @@
 
 November 30, 2026. Target pages checked in the [Conjectures.io catalog](https://conjectures.io/problems). These are restricted results, not resolutions or Lean submissions. This extends the [previous catalog pass](../conjectures_io_overnight_index_20261129/README.md).
 
+
+**Later extension:** [Binary cut certificates and the first Fano obstruction](../erdos23_binary_cut_fano_certificates_20261130/README.md) handle a different class by fractional cut covers and give an explicit off-palette budget. See its cross-session atlas for square-sum applications.
+
 ## First choice: Erdős 23, absorb many sparsely connected satellites
 
 [Target](https://conjectures.io/problems/erdos23-erdos-23): make every triangle-free graph on \(N=5n\) vertices bipartite with at most \(N^2/25\) edge deletions.
