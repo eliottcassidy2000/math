@@ -1,0 +1,89 @@
+Exact replays. Run the commands from this directory.
+
+gp -s 128M -fq prime53.gp
+script SHA-256 08d95ffe075da5a3c3348aad38cb8e0de9b31fcf18b6f90184156c95f63adbf7
+At 53, split / disjoint conjugate / overlapping counts: [1431, 1372, 6] hits [0, 0, 0]
+Normalization, ordinary/supersingular separation, and irreducibility at 19 verified.
+
+gp -s 128M -fq sieve.gp
+script SHA-256 fd3d1dc1a7cee356552c2d6a2b1e774fc0ab4789da445bf365d51b184c04ac8c
+[5, 15, 4, 2, 0]
+[11, 66, 12, 0, 0]
+[29, 435, 64, 3, 0]
+[43, 946, 132, 1, 0]
+[53, 1431, 196, 0, 0]
+[107, 5778, 756, 9, 0]
+[109, 5995, 784, 9, 0]
+[131, 8646, 1122, 11, 0]
+[149, 11175, 1444, 21, 0]
+[173, 15051, 1936, 15, 0]
+[179, 16110, 2070, 9, 0]
+[10201, [9096, 736, 285, 36, 39, 8, 1], []]
+Validated nodal signs, integer gap, and density bound.
+
+gp -s 128M -fq divisor.gp
+script SHA-256 f706176fb75ce0fae7347dce1a9b5bee4bc03a25a8bdabe544543da881d40e6b
+[5, 10, 6, 0, 4, 4, [[1, 2, 4]]]
+[11, 55, 6, 0, 0, 0, []]
+[29, 406, 6, 0, 12, 0, []]
+[43, 903, 6, 0, 28, 0, []]
+[53, 1378, 6, 0, 24, 0, []]
+[107, 5671, 6, 0, 76, 0, []]
+[109, 5886, 6, 0, 168, 12, [[0, 24, 4], [0, 59, 4], [42, 108, 4]]]
+[131, 8515, 6, 0, 48, 0, []]
+[149, 11026, 6, 0, 124, 4, [[43, 44, 4]]]
+[173, 14878, 6, 0, 192, 0, []]
+[179, 15931, 6, 0, 104, 0, []]
+conjugate pairs: [2601, [0, 1481, 79, 958, 63, 13, 6, 1, 0, 0, 0, 0, 0, 0], []]
+
+python3 level.py
+script SHA-256 cfe1673702b1785db3645b426776c3e48182aedd30762a8afe854a216e7f4d21
+Degree 6, collision 0,1,2,3,4,infinity: [0, 0, 0, 0, 0, 0]
+Degree 8, collision 0,1,2,3,4,infinity: [14, 14, 14, 14, 14, 14]
+33 allocations left; both real quadratic orbits always map to the same fiber.
+Degree six after forgetting the rational orbit partition: [16, 16, 16, 16, 16, 16]
+Explicit degree-eight local control verified.
+Level 88 Gram row: [12, -8, 2, 2] Old and full determinants: 400 2000
+Stress residue triples verified.
+
+python3 hensel.py
+script SHA-256 a76b2645f7a3c8a37a71cd11e24ebfed55af3ca6d108a575aec5f5d2a548fea2
+(0, 1) [(-1, 10), (2, 2), (3, 2)]
+(-1, 1) [(-1, 10), (2, 2), (3, 2)]
+(-2, 1) [(-1, 10), (2, 2), (3, 2)]
+(-3, 1) [(-1, 10), (2, 2), (3, 2)]
+(-4, 1) [(-1, 10), (2, 2), (3, 2)]
+(1, 0) [(-1, 10), (2, 2), (3, 2)]
+
+python3 rigid8.py
+script SHA-256 55456772b3450e9fba85e50d8dd75267e966416b28dbd812be6159a4cc280ae6
+-6 -6 0 []
+-6 0 0 []
+-6 6 0 []
+0 -6 2 ['-4*(t**4 + 1)', '-4*t**4*(t**4 + 1)']
+0 0 0 []
+0 6 2 ['4*(t**4 + 1)', '4*t**4*(t**4 + 1)']
+6 -6 2 ['(t + 1)**4*(t**4 + 6*t**2 + 1)/4', '(t - 1)**4*(t**4 + 6*t**2 + 1)/4']
+6 0 0 []
+6 6 2 ['-(t + 1)**4*(t**4 + 6*t**2 + 1)/4', '-(t - 1)**4*(t**4 + 6*t**2 + 1)/4']
+
+python3 lift.py
+script SHA-256 3a1e9402d0c1464189b2a90641fb67173373c124b195a8c4769079b8c22f987c
+Symbolic Gaussian-rational lift, 125 first-order denominators, four transported pencils, and lifts through 5^13 verified.
+
+python3 dynamics.py
+script SHA-256 45b7480ac013ea97be5f25099b0e95a4ba1c40d97cde2ba4a2fb4f587553b130
+Keller central/outer mandatory divisors: 1243925068792562524818996471633727373663845424803285178005 18818621003070306311626432375641853855
+Outer height lower bound: 4338043453340492568
+Collatz residues and Petersen controls passed.
+
+python3 probes.py
+script SHA-256 2f5237708bebb91f36aefb57f5ea5c04a8105193462d5ef67dbffcf46d08b5ba
+Trace discriminant, derivative recovery, and eleven Collatz clock periods verified.
+
+gp -s 128M -fq cubic.gp
+script SHA-256 3cc78c9b01780f5a992c9e0717506611d0500bb0fe9ad7f62f76c29f1181f102
+A=0, B=265 at 11 and 23: [0, 10001127951936] [2, 0]
+tested 600 tally [49, 438, 106, 7] survivors []
+Non-Galois cubic:
+tested 600 tally [49, 478, 73] survivors []

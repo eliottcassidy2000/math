@@ -14,3 +14,9 @@ The two branch values are \(A\pm B\sqrt{-3}\). They are disjoint from the roots 
 **FINITE-EXACT.** Choose \(0\le A\le24\), \(B=265k\), \(1\le k\le24\), so that the two cubic branch values merge at 5 and 53. All 600 twists have rank exactly three over \(\mathbb Q(u)\). The first exclusions at 7, 11, 13 and 17 occur 49, 438, 106 and 7 times. For \(A=0,B=265\) the complementary polynomial really does contain the target factor twice at 23, but at 11 division by \(X^2+11\) gives the nonzero remainder \(10{,}001{,}127{,}951{,}936\). The two local answers show what one promising reduction can miss.
 
 Reproduce with `gp -s 64M -fq cubic.gp`. The script checks the rational identities, all good reductions, the full old-factor divisibility and the finite census.
+
+## A non-Galois family that can gain one
+
+In the same box take \(t=A+265k(u^3-3u)\). Both finite branch values \(A\pm530k\) are rational and coalesce at 5 and 53. The ramification indices over the two finite critical values and infinity are 2, 2 and 3. This is a non-Galois cubic, and the cyclic parity restriction does not apply. None of the twelve seed roots is a critical value; the genus is again 17. The test therefore divides out the full degree-ten Frobenius polynomial of the old Jacobian and asks for just one copy of the target in the remaining degree 24.
+
+**FINITE-EXACT.** All 600 non-Galois examples have rank three. The primes 7, 11 and 13 first exclude respectively 49, 478 and 73 examples. Together the two cubic searches test 1,200 explicit changes of parameter. The unrestricted higher-degree case remains open.
