@@ -2,6 +2,8 @@
 
 **FINITE-EXACT with an all-width consequence.** Every tournament with $E_{61}-1$ or $E_{61}+1$ Hamilton paths has **at least twelve vertices outside every transitive homogeneous block**. If there are exactly twelve exterior vertices, the smaller side of the cut has either five or six vertices. The only widths still allowed by the screen below are respectively 39 through 47, or 37 through 50. In either case **at least five vertex-disjoint return arcs** must run from the lower to the upper side. Membership in these retained ranges is necessary.
 
+**Continuation.** The [complete twelve-exterior search](../chanpak_twelve_return_arcs_20261130/README.md) eliminates both retained cuts at both targets, raising the lower bound to thirteen.
+
 The [order-ten coefficient box](../artin_zeckendorf_aliquot_level11_20261130/GATE_WIDE.md) treated each exterior order with the same two-colour pattern as potentially legal. Two improvements suffice to exclude eleven exterior vertices with a subsecond integer search on the session machine.
 
 * **Divide each exponential coefficient by its orbit size.** Write $H(w)=\sum a_jj^w$. The return-path formula has coefficient $(k-1)!B_k$ on the surjection count $k!{w\brace k}$. Inclusion–exclusion for surjections gives $a_j=\sum_{k\ge j}(-1)^{k-j}\binom kj(k-1)!B_k$. Thus $a_j$ is an integer multiple of $(j-1)!$ for every $j$.

@@ -95,3 +95,13 @@ for n in 3 5 7 9; do gentourng -cq "$n" | /tmp/chanpak-blue-cores "$n"; done
 c++ -O3 -std=c++17 BLUE-five.cpp -I/opt/homebrew/include -L/opt/homebrew/lib -lnauty -o /tmp/chanpak-blue-five
 gentourng -cq 9 | /tmp/chanpak-blue-five
 ```
+
+## A gain of two requires opposite triangle witnesses
+
+**PROVED.** For an arc $u\to v$ lying on no directed triangle, reversing it gives
+\[
+ H(T')-H(T)\ \ge\ 2\sum_{u\to z\to v} H(T-\{u,v,z\}),
+\]
+with $H(\varnothing)=1$. Indeed every predecessor of $u$ other than $v$ also beats $v$, and $u$ beats every successor of $v$ other than $u$. Embed the old odd-cycle packs in the new ones by swapping consecutive $u,v$ on a cycle when the arc occurs, and otherwise keeping the pack. This preserves the odd cycle lengths, is injective by undoing the swap when $v\to u$ occurs, and preserves the weights. A pack using the new triangle through $u,z,v$ lies outside the image, and any residual odd-cycle pack can accompany it. Distinct intermediate $z$ yield disjoint sets of packs. If there are no intermediates either, then $u,v$ are twins and their transposition identifies the two tournaments.
+
+On a twelve-exterior frame with five disjoint returns, deleting two exterior endpoints and one other site leaves at least two intact returns and at least $t=w-1$ block sites. Two disjoint matched pairs force $B_1\ge9$, $B_2\ge7$, $B_3\ge1$ by the partition formula. These supply at least $2\cdot3^t+2^t+1$ residual paths. Consequently an exterior arc with gain of magnitude two would have to lie on a cyclic triangle *in both orientations*. Two same-flank endpoints require opposite splitters among distinct exterior sites. Two cross-flank endpoints already have the block as a splitter in one direction and require an exterior splitter in the other. For the adjacent $UR$-to-$RU$ move above, relabeling the two consecutive exterior sites realizes a single physical covering-arc reversal. It gives a strict increase at every width, with at least one new triangle per block site.

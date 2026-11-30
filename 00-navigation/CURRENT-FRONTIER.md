@@ -206,6 +206,7 @@ proves the full A2 parity response negative at the original zero; beta-skip is O
 
 ## Tournaments
 
+- Either exponent-61 perfect-number neighbour requires at least thirteen vertices outside every transitive homogeneous block. The five-return cofactor and signed word search exhaust both twelve-exterior cuts. [Proof and exact replay](../05-knowledge/results/chanpak_twelve_return_arcs_20261130/README.md)
 - [Strong rigid CRT and the square-sum microcosm](../05-knowledge/results/chanpak_tiling_viewpoint_20261123/SQUARE-WINDOW-CRT.md). Six ordinal generators are optimal; capped joins realize all these residues in one strong component, and the same three primes hit an unavoidable false square at 97.
 - [Hamilton viewpoints](../05-knowledge/results/chanpak_tiling_viewpoint_20261123/README.md). [Twelve selectors](../05-knowledge/results/chanpak_square25_dilation_20261123/README.md) cover odd residues mod 24 at orders ≥11. [Moore charts](../05-knowledge/results/moore57_thirteen_20261125/README.md) force induced lengths through 29. [Three stars, tensor routes and quadratic obstructions](../05-knowledge/results/moore57_quadratic_tensors_20261125/README.md).
 - [Farey inverses](METAGRAPH-ATLAS.md#chanpak-constructions-and-exact-inverses). [Bracket](../05-knowledge/results/chanpak_odd_square_spines_20261122/README.md). [Midpoint bounds](../05-knowledge/results/chanpak_midpoint61_latin_20261125/README.md). [Marked Moore criterion](../05-knowledge/results/moore_chanpak_inverse_20261129/README.md). Unit crossing and Chan–Pak OPEN.
