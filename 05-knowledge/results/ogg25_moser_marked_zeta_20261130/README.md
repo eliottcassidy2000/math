@@ -30,8 +30,8 @@ color conflicts. Removing these six leaves seven components.
 
 Grow from those fifteen to the first twenty-five prime **values**.
 This is not the earlier [square-sum rail on prime ranks](../first25_spread_target_returns_20261116/QUINTILES.md).
-There are three new isolated primes 37,43,67. Four other new leaves
-or branches are not needed to see the cycle structure. After peeling
+There are three new isolated primes 37,43,67. The pendant paths
+are not needed to see the cycle structure. After peeling
 all degree-zero or degree-one vertices, only three vertices have
 degree above two: 3,23,47. The paths between them in the 2-core are
 ~~~
