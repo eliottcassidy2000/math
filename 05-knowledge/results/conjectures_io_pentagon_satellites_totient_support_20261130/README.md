@@ -17,6 +17,8 @@ with no bound on the number of satellites. For equal augmented type sizes the bo
 
 For the original \(a=20,\Delta=1,D=0\) example, mark one vertex per class, delete the five links between consecutive marks, and add 1,000 independent satellites adjacent to all five marks. The criterion applies. The example is triangle-free but not pentagon-homomorphic. The replay in the strengthened note includes two further examples at \(a=100,\Delta=1,D=21,30\).
 
+For a quantitative Petersen stability bound, a necessary block concentration for a counterexample, and tests of the squared-detour inequality, see the [cross-session Erdős 23 results](../erdos23_session_synthesis_20261130/README.md).
+
 ## Second choice: Erdős 51, a restriction independent of the 2-adic budget
 
 [Target](https://conjectures.io/problems/erdos51-erdos-51): are the ratios of the least preimage \(n_a\) to its totient \(a\) unbounded? The earlier [small 2-adic layers](../conjectures_io_totient_inverse_low_valuation_20261129/README.md) bounded these ratios with \(v_2(a)\) fixed. The following gives another restriction even when \(v_2(a)\) grows without bound.
