@@ -1,0 +1,9 @@
+direct exact controls (bridged families / arbitrary acyclic edge masks) 100 1099
+n / total / states / transitions / coefficient additions / peak node support / final support / least positive defect / max defect 6 10 12 16 26 3 3 2 4
+n / total / states / transitions / coefficient additions / peak node support / final support / least positive defect / max defect 8 35 19 28 70 10 10 3 12
+n / total / states / transitions / coefficient additions / peak node support / final support / least positive defect / max defect 12 462 37 60 520 40 40 6 47
+n / total / states / transitions / coefficient additions / peak node support / final support / least positive defect / max defect 20 92378 91 160 7746 208 208 12 236
+n / total / states / transitions / coefficient additions / peak node support / final support / least positive defect / max defect 32 300540195 217 400 83686 934 934 21 1006
+n / total / states / transitions / coefficient additions / peak node support / final support / least positive defect / max defect 40 68923264410 331 620 275435 1873 1873 27 1990
+n / total / states / transitions / coefficient additions / peak node support / final support / least positive defect / max defect 48 16123801841550 469 888 722514 3308 3308 33 3467
+n / total / states / transitions / coefficient additions / peak node support / final support / least positive defect / max defect 64 916312070471295267 817 1568 3250573 8034 8034 45 8300
