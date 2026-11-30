@@ -1,0 +1,27 @@
+$ python3 replay.py
+normalized covers 3 (1,) (1, 2, 2)
+normalized covers 5 (1, 2) (3, 18, 42)
+normalized covers 7 (1, 2, 4) (9, 78, 318)
+normalized covers 7 (1, 2, 3) (25, 234, 954)
+strong sizes and 2-bin values: [(1, [(1, 2)]), (3, [(3, 12)]), (5, [(4, 32)]), (9, [(5, 84)]), (25, [(6, 304), (7, 548)])]
+2-bin candidate base values at height 9 [84, 144] reject 96
+2-bin candidate base values at height 25 [304, 548, 1024] reject 284
+balanced exterior size 1 quotient and replacement 5 5
+balanced exterior size 2 quotient and replacement 53 45
+balanced exterior size 1 quotient and replacement 27 27
+balanced exterior size 2 quotient and replacement 507 483
+matching guard instances: 300
+
+$ python3 -O replay.py
+normalized covers 3 (1,) (1, 2, 2)
+normalized covers 5 (1, 2) (3, 18, 42)
+normalized covers 7 (1, 2, 4) (9, 78, 318)
+normalized covers 7 (1, 2, 3) (25, 234, 954)
+strong sizes and 2-bin values: [(1, [(1, 2)]), (3, [(3, 12)]), (5, [(4, 32)]), (9, [(5, 84)]), (25, [(6, 304), (7, 548)])]
+2-bin candidate base values at height 9 [84, 144] reject 96
+2-bin candidate base values at height 25 [304, 548, 1024] reject 284
+balanced exterior size 1 quotient and replacement 5 5
+balanced exterior size 2 quotient and replacement 53 45
+balanced exterior size 1 quotient and replacement 27 27
+balanced exterior size 2 quotient and replacement 507 483
+matching guard instances: 300
