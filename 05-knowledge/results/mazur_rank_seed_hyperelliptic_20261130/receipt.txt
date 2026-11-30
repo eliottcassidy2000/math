@@ -1,0 +1,2 @@
+Genus-three polynomial, three quotient equations and differential directions checked symbolically.
+Good prime 11 distinguishes remaining elliptic quotient: traces -4 and 0.
