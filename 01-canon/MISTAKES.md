@@ -4,6 +4,10 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-11-30 — a boundary socket was included in an open degree sum
+
+The [first odd-socket report](../05-knowledge/results/compatible_elliptic_copies_odd_socket_20261130/README.md) recorded the sum of 4, 9, 15, 7, 18, 13 and 21 as 88. Direct addition gives 87. The seven entries are bucket totals for fifteen odd socket counts with multiplicities 4, 3, 3, 1, 2, 1 and 1. Odd parity itself rules out a closed board on just those vertices. Adding a singleton yields 88 sockets, while keeping one vertex per size and adding the singleton yields 60. In the PPVW table the four smallest historical heuristic bounds are 2; replacing every bound by the greatest odd integer below or equal to it gives the stated capacities. [Corrected arithmetic and source table](../05-knowledge/results/hopf_pullback_socket_metagraph_20261130/SOCKETS.md)
+
 ## 2026-11-29 — removing receiver choices after the last filter
 
 The first [1755 receiver report](../05-knowledge/results/chanpak_1755_schoenfeld_torsion_20261129/RECEIVERS.md) carried the ten distinct branch/contact/site choices of the 75-case lattice screen into the 51-case final result. The height bounds eliminate both remaining sizes of the choice with contact masks 258 and 1022. Nine distinct choices survive. The 51 count already included the final tests. The replay now checks the number of distinct choices at the same stage as the size and orientation count.

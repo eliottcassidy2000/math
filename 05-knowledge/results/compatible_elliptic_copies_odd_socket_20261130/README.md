@@ -83,14 +83,14 @@ the sockets at each vertex. Forgetting the temporary labels and
 loop directions gives the denominator. This is an exact count
 with named vertices; forgetting vertex labels is another quotient.
 
-The proposed sums are 88 and 59. The first seven entries mix even
-and odd capacities, so they can be candidate degrees only in a
-mixed/merged view, not in an all-odd census as listed. The second
-list has seven odd capacities and cannot be perfectly paired
-internally: adding one extra singleton port makes a closed 60-socket
-board. The numerical 88 does recur as the [number of self-converse
-classes at order seven](../seven_vertex_tiling_gaps_paley_flags_20261130/README.md),
-but a count of classes is not a total count of their sockets.
+**Arithmetic correction.** The proposed sums are **87 and 59**.
+The first seven entries are the bucket totals for fifteen odd
+capacities of sizes 1, 3, 5, 7, 9, 13 and 21. A singleton boundary
+vertex gives 88 sockets. Taking one representative of each size and
+adding the same boundary gives 60. The old reading of 88 omitted
+this extra socket. The separate [count of 88 self-converse classes
+at order seven](../seven_vertex_tiling_gaps_paley_flags_20261130/README.md)
+counts classes. [Torsion rows, exact sums and matching projections](../hopf_pullback_socket_metagraph_20261130/SOCKETS.md)
 
 ## 3. An intermediate model remembers the symmetry, not yet the tournament
 
