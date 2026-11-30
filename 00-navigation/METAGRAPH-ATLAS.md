@@ -46,6 +46,9 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
   arithmetic, signature n−1 mod 8 — THM-872. n=24: OPEN (Niemeier selection).
 
 ## 3. Symmetry — the odd/solvable world
+
+- **PROVED + FINITE-EXACT.** The three prime-to-prime signed Collatz pentagons act on the four level-57 cusps by the three nonidentity translations. Primitive return words preserve or reverse the twist root number in asymptotic ratio 3:1 on this component. The four-vertex tournament mirror reads the unramified sign. **CONDITIONAL.** Root pentagons detect every two-cover character of a degree-57 Moore graph. [Return arithmetic and tournament square](../05-knowledge/results/moore_signed_prime_involutions_20261129/README.md) · [Moore weight spectrum](../05-knowledge/results/moore_signed_prime_involutions_20261129/MOORE.md)
+
 - **|Aut| always odd ⟹ solvable (Feit–Thompson)**: THM-868 §5. Histograms (exact, this session):
   n=5: {1:7, 3:4, 5:1}; n=6: {1:41, 3:12, 5:2, 9:1}; n=7: {1:399, 3:47, 5:4, 7:1, 9:4, 21:1}
   (21 = QR₇ Paley, the multiplier law Z₇⋊Z₃).

@@ -1,0 +1,55 @@
+# Two local splitting signs, a cusp of each denominator, and a prime-twist root number
+
+Let $p$ be a positive odd prime from either address list $p=4k+1$ or $p=4k-1$. The local comparisons at level $57=3\cdot19$ use $p\nmid57$. The rational orbit classification below also covers $p=3,19$.
+
+## A marked period-two orbit with a complete rational classification
+
+Set $f_p(x)=x^2-(p+3)/4$. The factor encoding a marked point of period two is
+$$
+\Phi_2(x)=\frac{f_p^2(x)-x}{f_p(x)-x}
+=x^2+x+(1-p)/4.
+$$
+On its roots the map sends $x$ to $-1-x$. The two roots $(-1\pm\sqrt p)/2$ are distinct and are exchanged both by iteration and by the nonidentity automorphism of $\mathbb Q(\sqrt p)$. The unordered orbit is defined over $\mathbb Q$. Modulo $\ell=3,19$ with $\ell\ne p$, the orbit still has exact period two over an algebraic closure. Its two marks are individually rational over $\mathbb F_\ell$ exactly when $\lambda_\ell=(p/\ell)=+1$. When $\lambda_\ell=-1$, Frobenius swaps the two marks. The excluded case $\ell=p$ merges them at the fixed point $-1/2$.
+
+**PROVED.** Across both prime lists the only finite rational periodic points are the fixed points $-1,2$ at $p=5$. For $p\equiv3\bmod4$, the constant term has 2-adic valuation $-1$. Any rational input of nonnegative valuation first acquires valuation $-1$. Starting with any negative valuation, subsequent valuations double, excluding every finite cycle. For $p\equiv1\bmod4$ the parameter is integral and the identical denominator argument at each denominator prime makes every rational periodic point integral. On an integral cycle of length greater than one the consecutive differences are nonzero. The identity $f_p(u)-f_p(v)=(u-v)(u+v)$ forces the product of the successive sums to be one. Each sum is therefore an integer unit, and all cyclic steps have the same absolute size. A finite subset of an arithmetic progression with only nearest-neighbor steps supports no simple cycle of length at least three. The period-two marks are irrational. A rational fixed point would make $p+4$ an integer square $t^2$, so $(t-2)(t+2)=p$ with $t\ge3$, forcing $p=5$. The two fixed points follow by substitution. [Inherited integral orbit theorem](../moore57_quadratic_tensors_20261125/INTEGER-ORBITS.md) · [Earlier period-three graph and rational marking distinction](../period3_graph_square_bridge_20261019.md)
+
+The general Poonen period conjecture asks whether a polynomial $x^2+c$ over $\mathbb Q$ can have a rational periodic point of exact period at least four. Morton excluded four, and Flynn, Poonen and Schaefer excluded five. The latter authors also discuss the genuine arithmetic identification of Morton's period-four marked curve with $X_1(16)$ up to birational equivalence. Our particular period-two cover has degree two over its parameter line. Its link to level 57 below uses the splitting of its roots. [Poonen's conjectural classification](https://arxiv.org/abs/math/9512217) · [Flynn–Poonen–Schaefer on marked and unmarked cycles](https://arxiv.org/abs/math/9508211)
+
+## The level-57 cusp square and its actual torsion
+
+Write $P_c=[1/c]$ for each $c\mid57$. These are the four rational cusps on $X_0(57)$. $w_3$ toggles the factor 3 in $c$, $w_{19}$ toggles 19, and $w_{57}=w_3w_{19}$ toggles both. These are permutations of the cusp set. Manin–Drinfeld puts every difference of cusps in the torsion subgroup of its Jacobian. The following computation specifies three particular orders. [Manin–Drinfeld theorem](https://www.numdam.org/item/AST_1990__183__59_0/) · [Squarefree cusp action and sign divisors](https://arxiv.org/html/2607.11926v2#S1.SS2)
+
+For $(s,t)\in\{(-1,1),(1,-1),(-1,-1)\}$ define the degree-zero divisor
+$$
+D_{s,t}=\sum_{i,j=0}^1 s^i t^jP_{3^i19^j}.
+$$
+Its eigenvalues under $w_3,w_{19}$ are $s,t$. Its class has order
+$$
+\frac{L}{\gcd(L,24)},\qquad L=(3+s)(19+t).
+$$
+At these three characters the pairs $(L,\operatorname{ord}[D])$ are $(40,5),(72,3),(36,3)$, respectively. Here is the integer calculation behind the orders. The matrix $A_{c,d}=57\gcd(c,d)^2/(cd)$ has local factors with diagonal $\ell$ and off-diagonal $1$ for $\ell=3,19$. Its eigenvalue on the vector $v_{3^i19^j}=s^it^j$ is $L$. For a genuine weight-zero eta unit $\prod_{d\mid57}\eta(dz)^{r_d}$, its cusp orders are $Ar/24$. Take $m=L/\gcd(L,24)$ and $r=(24m/L)v$. The integral vector $r$ has sum zero. Both extreme cusp orders are integral, giving the two congruences modulo 24 of the weight-zero eta criterion. The sum of the exponents $r_d$ over $d$ divisible by each individual prime is even, since there are two contributions of equal absolute value. Thus the eta product has trivial character and realizes $mD_{s,t}$. The three upper bounds are prime. To see that each class is nonzero, its divisor has two positive and two negative terms, all at distinct cusps. A function with that divisor would give a degree-two map to the projective line. The genus formula gives $g(X_0(57))=1+80/12-0/4-2/3-4/2=5$, and Ogg's list of hyperelliptic modular curves excludes 57. This independently rules out principality and proves the exact orders. [Weight-zero criterion and cusp matrix](https://arxiv.org/html/2607.11926v2#S2) · [Ogg's classification](https://www.numdam.org/item/BSMF_1974__102__449_0/)
+
+## A sign acting on a rational class of order three
+
+For $p>2$ with $p\nmid57$, let $b_\ell=(1-\lambda_\ell)/2$ and set $g_p=w_3^{b_3}w_{19}^{b_{19}}$. This assigns an Atkin–Lehner operator using the two local Frobenius permutations of the period-two orbit. Arithmetic Frobenius itself fixes the four rational cusps. The assigned operator acts on $[D_{-1,1}]$ by $\lambda_3$, on $[D_{1,-1}]$ by $\lambda_{19}$, and on the order-three class $[D_{-1,-1}]$ by $\lambda_3\lambda_{19}$. Each sign can be distinguished on its indicated class since each order exceeds two.
+
+For any elliptic curve $E/\mathbb Q$ of conductor 57, let $E^{(p)}$ be its positive quadratic twist by $p$. The quadratic field has positive fundamental discriminant $d=p$ if $p\equiv1\bmod4$, and $d=4p$ if $p\equiv3\bmod4$. The coprime-conductor twist formula gives
+$$
+\frac{\epsilon(E^{(p)})}{\epsilon(E)}
+=\chi_d(-57)=\lambda_3\lambda_{19}.
+$$
+Indeed $\chi_d(-1)=1$ and the factor 4 is a square at both odd primes. Thus the root-number ratio can be read equivalently from the parity of the two nonsplit local period-two orbits, or by the sign with which $g_p$ acts on the indicated class of order three. [Vatsal, coprime-discriminant twist formula](https://citeseerx.ist.psu.edu/document?doi=03257ef62cc8150e83f37cb034bd7444790929ef&repid=rep1&type=pdf)
+
+A concrete choice is $E\colon y^2+y=x^3-x^2-2x+2$, label 57.a1. It has nonsplit multiplicative reduction at both $3,19$, local root numbers $+1$ there, and global sign $-1$. For the odd residue primes, completing the square gives $Y^2=F(x)=4x^3-4x^2-8x+9$. On twisting, the model $Y^2=pF(x)$ multiplies each of the two local traces $a_\ell=-\sum_x(F(x)/\ell)$ by $(p/\ell)$. At these multiplicative primes the normalized weight-two Atkin–Lehner eigenvalue is $-a_\ell$. The same splitting bits therefore give the two local eigenvalue ratios at the respective levels of $E$ and its twist. [LMFDB 57.a1 data](https://www.lmfdb.org/EllipticCurve/Q/57/a/1) · [Atkin–Lehner signs for newforms](https://wstein.org/books/modform/modform/periods.html)
+
+The two user-specified rails $p=4k+1$ and $p=4k-1$ each realize each ordered pair $(\lambda_3,\lambda_{19})$ on one quarter of their primes in relative natural density. Fixing $p\bmod4$, a unit class mod 3 and a square sign mod 19 leaves $1\cdot1\cdot9=9$ of the $\varphi(228)=72$ reduced residue classes by the Chinese remainder theorem. The prime number theorem for arithmetic progressions makes those classes equidistributed. In either rail exactly half the prime twists have each root-number sign. The primes 17 and 29 both lie in the $4k+1$ list and are both 2 modulo 3. Their residues modulo 19 are respectively a square and a nonsquare. The positive twists of 57.a1 therefore have global signs $+1$ and $-1$, although both polynomials have empty finite rational periodic-point sets.
+
+**Ramified positive twists of 57.a1.** For any positive squarefree $d>1$ let $K=\mathbb Q(\sqrt d)$. The relative sign equals $\epsilon(E/K)$ by the factorization $L(E/K,s)=L(E,s)L(E^{(d)},s)$. Over $K$ the curve remains semistable and the two archimedean factors cancel. At an inert prime among $3,19$ the unique degree-two residue extension splits the original nonsplit multiplicative reduction. At a split prime both completions retain nonsplit reduction, and at a ramified prime the unique residue extension has degree one with the same result. All other finite local factors are positive by good reduction. Consequently
+$$
+\epsilon(E^{(d)})/\epsilon(E)=(-1)^{\#\{\ell\in\{3,19\}:\ell\text{ inert in }K\}}.
+$$
+For $19\mid d$, $3\nmid d$, only $(d/3)$ enters this formula. On the twisted curve over $\mathbb Q_{19}$ the *individual* root number at 19 is $(-1/19)=-1$ by additive potentially multiplicative reduction. The global ratio calculation uses base change of the original curve, where a ramified residue extension has degree one. The square class $d=1$ gives the trivial relative sign. [Artin formalism for elliptic curves](https://annals.math.princeton.edu/2010/172-1/p11) · [Semistable signs and split reduction under base change](https://doi.org/10.1112/blms.12931) · [Local potentially multiplicative root numbers](https://math.stanford.edu/~conrad/papers/rootnumberfinal.pdf)
+
+Goldfeld's density question concerns analytic ranks of twists. The October 2026 primary preprint reports densities $1/2,1/2$ for ranks zero and one in the family of **all signed squarefree parameters ordered by absolute value**. Positive prime parameters form a density-zero subset there. Here the functional equation fixes analytic-rank parity on each prime, and the progression count controls the frequencies of those signs. Katz–Sarnak's orthogonal models concern distributions of low-lying zeros after scaling in a specified family. Our finite cusp and Frobenius calculations supply no such zero statistics. [Goldfeld density preprint and its parameter range](https://github.com/openai/math/tree/main/preprints/Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026) · [Katz–Sarnak, zeroes and symmetry](https://web.math.princeton.edu/~nmk/old/katzsarnakarticle.pdf)
+
+**FINITE-EXACT controls.** Run `python3 -B arithmetic.py` here. The script enumerates all 72 reduced classes, checks the three eta divisors and smaller candidate multiples, counts marked periodic points directly in both finite fields and counts local points on the twisted cubic independently. It includes a fixed-point collision at a ramified prime and an integral square-discriminant period-two control outside the prime family. An additional `python3 -B arithmetic.py --pari` compares the base-change formula with independently computed global and ramified local root numbers for all squarefree positive $d\le228$. [Verification](arithmetic.py)
