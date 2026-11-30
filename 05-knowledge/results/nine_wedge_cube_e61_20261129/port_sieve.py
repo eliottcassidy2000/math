@@ -29,10 +29,14 @@ def coefficient_caps(n):
                 assignments = perm(degree, outs) * perm(ordinary - degree, ins) * factorial(free)
                 by_degree[degree] += assignments // (1 << swaps)
         caps.append(max(by_degree))
-    # A permutation realizing a path must realize a path within each block of five or two.
-    # At most 15 of the 120 orders on five, or one of the two orders on two, can do so.
-    blocks, remainder = divmod(n, 5)
-    caps[1] = min(caps[1], factorial(n) // (8**blocks * 2**(remainder // 2)))
+    # Reordering each disjoint consecutive block independently bounds the path fraction.
+    # At most 45/720, 15/120, and 1/2 of the orders on six, five, and two sites qualify.
+    denominator = [1] * (n + 1)
+    for k in range(2, n + 1):
+        denominator[k] = max([denominator[k-1]] +
+                             [factor * denominator[k-size] for size, factor in ((2, 2), (5, 8), (6, 16))
+                              if size <= k])
+    caps[1] = min(caps[1], factorial(n) // denominator[n])
     return caps
 
 
@@ -41,8 +45,8 @@ def onto(width, visits):
     return sum((-1)**(visits - j) * comb(visits, j) * j**width for j in range(1, visits + 1))
 
 
-def interval_witness(n, distance):
-    """Return one feasible relaxed coefficient vector within distance, or exhaust the box."""
+def interval_profiles(n, distance):
+    """Yield each surviving width with a c1 interval and the higher coefficients."""
     caps = coefficient_caps(n)
     low, high = E - distance, E + distance
     assert caps[1] < low and all(onto(122, j) > high for j in range(2, len(caps)))
@@ -54,24 +58,31 @@ def interval_witness(n, distance):
 
         def search(j, lower, upper):
             if lower > limit[j] or upper < 0:
-                return None
+                return
             if j == 1:
                 count = max(1, lower) | 1
-                return (count,) if count <= min(upper, caps[1]) else None
+                end = min(upper, caps[1])
+                if count <= end:
+                    yield (count, end), ()
+                return
             step = factorial(j - 1)
             first = max(0, -((limit[j - 1] - lower) // (weights[j] * step))) * step
             last = min(caps[j], upper // weights[j])
             for count in range(first, last + 1, step):
                 part = count * weights[j]
-                tail = search(j - 1, lower - part, upper - part)
-                if tail is not None:
-                    return tail + (count,)
-            return None
+                for first_interval, tail in search(j - 1, lower - part, upper - part):
+                    yield first_interval, tail + (count,)
 
-        proposal = search(len(weights) - 1, low, high)
-        if proposal is not None:
-            return width, proposal
-    return None
+        for first_interval, remaining in search(len(weights) - 1, low, high):
+            yield width, first_interval, remaining
+
+
+def interval_witness(n, distance):
+    item = next(interval_profiles(n, distance), None)
+    if item is None:
+        return None
+    width, (first, _), remaining = item
+    return width, (first,) + remaining
 
 
 def relaxed_distance(n):
@@ -91,3 +102,8 @@ if __name__ == '__main__':
     for size in (9, 10, 11, 12):
         print(size, 'caps', coefficient_caps(size)[1:], flush=True)
         print(size, 'relaxed minimum', relaxed_distance(size), flush=True)
+
+    for size in (9, 10):
+        window = list(interval_profiles(size, 2**60 + 1))
+        assert all(tail[0] * 2**w == 2**121 and not any(tail[1:]) for w, _, tail in window)
+        print(size, 'all wide-window powers', [w for w, _, _ in window])

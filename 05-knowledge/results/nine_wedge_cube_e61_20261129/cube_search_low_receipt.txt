@@ -1,0 +1,13 @@
+order 3 strong 1
+order 4 strong 1
+order 5 strong 6
+order 6 strong 35
+order 7 strong 353
+order 8 strong 6008
+order 9 strong 142690
+order 10 strong 252990
+order 11 strong 168625 three_single_candidates 128 cube_incidences 0
+order 12 strong 82185 three_single_candidates 54 cube_incidences 0
+order 13 strong 26292 three_single_candidates 22 cube_incidences 0
+order 14 strong 4007 three_single_candidates 0 cube_incidences 0
+order 15 strong 56 three_single_candidates 0 cube_incidences 0

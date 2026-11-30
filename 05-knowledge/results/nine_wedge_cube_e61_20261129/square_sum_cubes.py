@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import combinations
-from math import isqrt
+from math import factorial, isqrt
 
 
 class SquareSum:
@@ -151,6 +151,11 @@ def check_weights():
 
 
 if __name__ == "__main__":
+    midpoint = (1 << 60) * ((1 << 61) - 1)
+    assert 5**52 < midpoint - 1 < midpoint + 1 < 9 * 5**51
+    assert factorial(38)**10 * factorial(19)**380 * factorial(20)**361 < (midpoint - 1)**380
+    for r in range(2, 38):
+        assert factorial(r)**(2*(r*r-1)) >= factorial(r-1)**(r*(r+1)) * factorial(r+1)**(r*(r-1))
     check_weights()
     print("weighted cube including exponent 61: verified")
     for n, v_counts, e_counts in (

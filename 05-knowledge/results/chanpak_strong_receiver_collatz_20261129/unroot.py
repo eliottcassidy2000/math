@@ -27,8 +27,8 @@ def comp(n,left_one,last_one):
     return ans
 
 
-def unrestricted(l,mask):
-    tail_size=len(TAIL)
+def unrestricted(l,mask,*,tail_rows=TAIL,tail_port=TAIL_PORT):
+    tail_size=len(tail_rows)
     tail_full=(1<<tail_size)-1
 
     def marked(i):
@@ -59,7 +59,7 @@ def unrestricted(l,mask):
         for p in permutations(i for i in range(tail_size) if U>>i&1):
             if first>=0 and p[0]!=first or last>=0 and p[-1]!=last:
                 continue
-            if all(TAIL[i]>>j&1 for i,j in zip(p,p[1:])):
+            if all(tail_rows[i]>>j&1 for i,j in zip(p,p[1:])):
                 h+=1
                 s+=marked(l+p[0])
                 e+=1-marked(l+p[-1])
@@ -71,10 +71,10 @@ def unrestricted(l,mask):
         if not U:
             return run(a,k)
         total=times(run(a,k),tail(U))
-        bit=1<<TAIL_PORT
+        bit=1<<tail_port
         if not U & bit:
             return total
-        forbidden=times(run(a,k,True),tail(U,first=TAIL_PORT))
+        forbidden=times(run(a,k,True),tail(U,first=tail_port))
         total=tuple(x-y for x,y in zip(total,forbidden))
         for j in range(1,k+1):
             # j terminal spine vertices descend from l-1 after the back arc.
@@ -82,7 +82,7 @@ def unrestricted(l,mask):
             for U1 in range(tail_full+1):
                 if U1 & ~U or not U1 & bit:
                     continue
-                q=tail(U1,last=TAIL_PORT)
+                q=tail(U1,last=tail_port)
                 if k>j:
                     q=times(run(a,k-j),q)
                 q=times(q,desc)

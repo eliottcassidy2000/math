@@ -11,88 +11,7 @@
 #include <string>
 #include <vector>
 
-using Word = std::uint64_t;
-using Table = std::vector<int>;
-
-int edge_bit(int i, int j) {
-    if (i > j) std::swap(i, j);
-    return 1 << (j*(j-1)/2 + i);
-}
-
-struct Relabel {
-    int representative;
-    std::vector<int> destination;
-};
-
-// The first word in each isomorphism class is its representative.
-std::vector<Relabel> classify(int n) {
-    int limit = 1 << (n*(n-1)/2);
-    std::vector<Relabel> records(limit, {-1, {}});
-    for (int word = 0; word < limit; ++word) {
-        if (records[word].representative >= 0) continue;
-        std::vector<int> p(n);
-        std::iota(p.begin(), p.end(), 0);
-        do {
-            int image = 0;
-            for (int i = 0; i < n; ++i) {
-                for (int j = i+1; j < n; ++j) {
-                    bool reversed = word & edge_bit(i,j);
-                    if (reversed != (p[i] > p[j])) image |= edge_bit(p[i],p[j]);
-                }
-            }
-            records[image] = {word,p};
-        } while (std::next_permutation(p.begin(), p.end()));
-    }
-    return records;
-}
-
-Table contact_heights(int core, int outside, int m) {
-    int n = 5+m;
-    int limit = 1 << (5*m);
-    Table spectrum(limit);
-    std::vector<int> order(n);
-    std::iota(order.begin(), order.end(), 0);
-    do {
-        int constrained = 0, must_reverse = 0;
-        bool possible = true;
-        for (int i = 1; i < n; ++i) {
-            int u = order[i-1], v = order[i];
-            int lo = std::min(u,v), hi = std::max(u,v);
-            if (hi < 5) {
-                possible = bool(core & edge_bit(lo,hi)) == (u>v);
-            } else if (lo >= 5) {
-                possible = bool(outside & edge_bit(lo-5,hi-5)) == (u>v);
-            } else {
-                int contact = 1 << (5*(hi-5)+lo);
-                constrained |= contact;
-                if (u>v) must_reverse |= contact;
-            }
-            if (!possible) break;
-        }
-        if (!possible) continue;
-        int weight = 1 << (n-1-__builtin_popcount(static_cast<unsigned>(constrained)));
-        for (int s = constrained;; s = (s-1)&constrained) {
-            bool negative = __builtin_parity(static_cast<unsigned>(s & must_reverse));
-            spectrum[s] += negative ? -weight : weight;
-            if (!s) break;
-        }
-    } while (std::next_permutation(order.begin(), order.end()));
-    for (int step = 1; step < limit; step *= 2) {
-        for (int first = 0; first < limit; first += 2*step) {
-            for (int i = first; i < first+step; ++i) {
-                int a = spectrum[i], b = spectrum[i+step];
-                spectrum[i] = a+b;
-                spectrum[i+step] = a-b;
-            }
-        }
-    }
-    for (int& h : spectrum) {
-        assert(h % (1 << (n-1)) == 0);
-        h >>= n-1;
-        assert(h > 0 && h <= UINT16_MAX && h%2 == 1);
-    }
-    return spectrum;
-}
+#include "cube_search_tables.hpp"
 
 class PathLookup {
     int m, outer_bits, shift;
@@ -121,7 +40,7 @@ public:
         tables.resize(nc);
         for (int b = 0; b < (int)cores.size(); ++b) if (b==cores[b].representative) {
             for (int e = 0; e < (int)outer.size(); ++e) if (e==outer[e].representative) {
-                auto h = contact_heights(b,e,m);
+                auto h = contact_heights(b,e,5,m);
                 tables[core_id[b]].emplace_back(h.begin(),h.end());
             }
         }
@@ -158,6 +77,21 @@ int main(int argc, char** argv) {
         std::vector<int> up;
         for (int i = 0; i < (int)edges.size(); ++i) if (lookup.height(t^edges[i])==h+2) up.push_back(i);
         moves += up.size();
+        if (argc > 2 && std::string(argv[2]) == "--edges") {
+            for (int e : up) std::cout << "U " << n << ' ' << h << ' ' << s << ' ' << e << '\n';
+        }
+        if (argc > 2 && std::string(argv[2]) == "--chains" && h>=15 && (h-15)%6==0) {
+            for (int a : up) {
+                const Word first=t^edges[a];
+                for (int b=0; b<(int)edges.size(); ++b) if (b!=a && lookup.height(first^edges[b])==h+4) {
+                    const Word second=first^edges[b];
+                    for (int c=0; c<(int)edges.size(); ++c) {
+                        if (c!=a && c!=b && lookup.height(second^edges[c])==h+6)
+                            std::cout << "P " << h << ' ' << s << ' ' << a << ' ' << b << ' ' << c << '\n';
+                    }
+                }
+            }
+        }
         for (int a : up) for (int b : up) if (a<b) {
             Word x = edges[a], y = edges[b];
             if (lookup.height(t^x^y)!=h+4) continue;

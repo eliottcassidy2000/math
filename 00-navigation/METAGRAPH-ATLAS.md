@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+- Three independently additive physical gains of two are impossible through ten vertices. Two strong nine-site squares cross 2048. A binary selector gives an exact rooted-path and Hamilton-cycle cube at every odd Euclid exponent, with 125 vertices at exponent 61. At order nine, three disjoint flips realize 111, 113, 115, 117 in one order, and lose those increments on reordering. A single growing homogeneous port has a sharp square-root obstruction at the Euclid midpoints. [Gain-two squares, detour cubes and the perfect-number inverse](../05-knowledge/results/nine_wedge_cube_e61_20261129/README.md)
+
 - Pairing the ten edges of the regular pentagon by their tails identifies 1,024 labeled tournaments with the signed lifts of the 32 square-sum signatures. A signature of weight \(w\) gives mean Hamiltonian path count \((15+6w)/4\) and exactly \(6-w\) elliptic section heights. The all-order average is supported on linear forests of paired wedges. [Hyperelliptic signs, torus knots and path-count distributions](../05-knowledge/results/hyperelliptic_kernel_catalan_20261129/README.md)
 
 - Five circuit bits on the regular pentagon give six-site heights 15, 33, 41 and 43. They distinguish the reduced quintic torsion curve from its twist. The one-blue nine belongs to the unique minimum cover for all six-site heights, while every minimum cover for unit-flip class pairs uses the three-blue nine. Simple square-sum circuits realize all 80 individual bit changes at 29, adaptive sequences at 32, and a fixed choice respecting every change at 33. [Quintic points, Pollock trades and six-site selectors](../05-knowledge/results/quintic_pollock_29_20261129/README.md)

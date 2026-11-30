@@ -63,4 +63,28 @@ c++ -std=c++17 -O3 cube_search_lift.cpp -o /tmp/nine-wedge-lift
 /tmp/nine-wedge-lift < cube_search_receipt.txt
 ```
 
-The unrestricted ten-site search and absolute exponent-61 crossing remain open here. The nine-site obstruction concerns physical Hamiltonian path counts. The disjoint-wedge terms of the earlier mean describe averages over many tournaments, so their positive coefficients can coexist with triangle-free graphs of compatible moves at every individual bottom.
+## The unrestricted obstruction at ten
+
+**FINITE-EXACT.** Over all ten-vertex tournaments, no gain-two square has a parallel gain-two square across an independent physical arc with a constant nonzero gain. In particular there is no compatible three-dimensional gain-two cube at order ten. This strengthens the one-vertex extension test to every ten-site bottom. The [incident-arc mixed difference](../../../01-canon/theorems/THM-5272-cut-form-and-bank-rigidity-for-one-head-over-a-base-the-commutator-carry-of-the-dyadic-and-triadic-steps-and-27-63-1473-1729-in-the-descent-tree.md) is strictly nonzero, since the one-apex cut form has a positive weight for every pair. Hence two independently additive physical arcs are necessarily disjoint. This makes the ten-site calculation feasible without generating every ten-vertex tournament isomorphism class.
+
+Root the two gain-two arcs at \(01,23\). The group on the four endpoints preserving their unordered matching has order eight. The 64 orientations of the induced four vertices give eight types as a marked matching. Independently choose one of the 56 six-site tournaments up to isomorphism for the complement. Every one of the \(2^{24}\) contacts is allowed for each pair of types. For each of the **7,516,192,768** assignments the four corner heights are given by the same exact Walsh tables as above, with the four-site and six-site parts fixed. Arithmetic stays within signed 32 bits since the absolute contribution of any one order to any intermediate Walsh entry is at most \(2^9\), and \(10!2^9<2^{31}\). The program checks the final heights before storing them in 16-bit cells. The table memory is reused at every six-site type.
+
+Exactly **250** rooted-square records survive. A third independent arc must lie in the remaining six, by the incident-arc result applied on both faces. Flip each of their 15 arcs and return the new six-site part to its representative, applying the same permutation to the crossing word. None of the resulting records is a square at a different bottom height. The equivalence to a constant third gain follows by subtracting the two translated lists \((h,h+2,h+2,h+4)\). [Exhaustive matching calculation](cube_search_matching.cpp) · [Ten-site rooted representatives](cube_search_ten_receipt.txt)
+
+The 250 records represent **168 distinct marked pairs on 162 bottom isomorphism representatives** in the same counting convention as the 76 at nine. On every one of these squares, re-evaluating all possible third arcs gives at most two correct gains among its four corners. The minimum sum of the four absolute errors is four, again attained by the transitive example. In particular the graph of upward gain-two directions at **every** ten-site bottom is triangle-free already at the three lower two-dimensional faces. These results use the independent endpoint dynamic program in the lift implementation.
+
+To deduplicate, canonically order the vertices by repeated color refinement and exhaustively minimize the upper-triangle word within its stable cells. Keep every image of the pair attaining this minimum. As a direct consistency check, running the independent matching calculation at nine gives 114 rooted records, and deduplication recovers precisely the same 76 marked pairs on the same 71 canonical lower classes as the unrestricted nine-site search. [Canonical marked-pair calculation](cube_search_orbits.py)
+
+```sh
+c++ -std=c++17 -O3 cube_search_matching.cpp -o /tmp/matching-wedge-census
+/tmp/matching-wedge-census 10 > /tmp/ten-census
+diff cube_search_ten_receipt.txt /tmp/ten-census
+python3 cube_search_orbits.py /tmp/ten-census > /tmp/ten-wedge-pairs
+/tmp/nine-wedge-lift < /tmp/ten-wedge-pairs
+```
+
+**FINITE-EXACT at eleven with a retained ten-site face.** The 168 ten-site squares have **172,032** one-vertex contact words, of which **609** retain both gain-two directions. None of the 609 admits a third independent gain-two physical arc. Only seven contacts change the absolute height, always \(1\to11\). All **48** squares on a strongly connected ten-site bottom force the new vertex to be a global source or sink. The optional flag `--words` on the lift program prints all surviving contact words. These results leave open cubes at eleven for which no two-dimensional face survives with its gains on deleting any unmarked vertex. The absolute exponent-61 crossing remains open.
+
+The disjoint-wedge terms of the earlier mean count Hamiltonian orders over many tournaments. Their positive coefficients coexist with physical incompatibility at every individual nine- and ten-site bottom.
+
+Even allowing arbitrary extra vertices, a third independent unit correction can never cross 2,048. Every physical three-cube has bottom height above 2,047 by the [strong-corner reduction and absolute search](ACTIVE-CORE.md).
