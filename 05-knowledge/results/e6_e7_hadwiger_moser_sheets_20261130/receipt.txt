@@ -1,0 +1,3 @@
+6 {1: 54, 3: 6, 0: 12} short multiplicity 9
+7 {1: 90, 3: 6, 0: 30} short multiplicity 15
+All escaped integer shell levels N<=20 match the cross-edge law in the finite box.
