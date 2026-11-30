@@ -1,0 +1,3 @@
+Checked 530 complete inputs through side 3 and 24 seeded side-4 inputs.
+2x2 all-ones, ordinary counts and slot coefficients: ([11, 45, 137], [11, 17, 4])
+Stirling readout, modular guards, one-query rounding, and two-walk products passed.
