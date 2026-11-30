@@ -1,0 +1,2 @@
+["E4 combination checked through q^90; E8 root moment = 120; p=5 real trace -1054/625"]
+["precision / admissible traces / odd-parameter cycle length",[[8,1,1],[9,2,1],[10,2,1],[11,3,1],[12,4,2],[13,7,4],[14,12,8],[15,23,16],[16,44,32],[17,87,64],[18,172,128]]]
