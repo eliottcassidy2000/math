@@ -1,0 +1,53 @@
+FINAL DIRECTORY REPLAY | 2026-11-30
+
+Python 3.10.0, NumPy 2.2.6, SymPy 1.14.0, PARI/GP [2, 17, 4]
+Working directory: 05-knowledge/results/cubic_ogg_cycle_ports_20261130
+Every command exited zero with empty stderr. oggcharts.py invokes oggcharts.gp.
+The 52 prime quartets split into 50 exclusions at 11 and two at 13.
+All 30 deformations have the stated prime of exclusion. All 15 good cusp excesses are zero.
+
+Independent checks
+
+mask 73, all 720 permutations: H=13, triangle marking multiplicities=(0, 3, 1), det(I-uA)=-2*u**5 - 3*u**4 - 4*u**3 + 1
+mask 83, all 720 permutations: H=17, triangle marking multiplicities=(1, 1, 2), det(I-uA)=-2*u**5 - 3*u**4 - 4*u**3 + 1
+Direct Ogg quadruples with c=-6, lambda=27/32: [(5, 7, 13, 23), (5, 11, 29, 59), (11, 13, 19, 29), (13, 23, 29, 31), (17, 23, 41, 71)]
+Square complement enumeration: 24 edges on first 25 primes and 14 on Ogg primes
+Eisenstein norm-three points, via (2a+b)^2+3b^2=12: [(-2, 1), (-1, -1), (-1, 2), (1, -2), (1, 1), (2, -1)]
+Disc_X((X+16)^3-108tX^2)=20639121408*t**2*(t - 1)
+Product of both modular pullback branch polynomials mod 5: degree 72, gcd with derivative has degree 2
+At 19 the same product has degree 72 and gcd with derivative has degree 0, independently proving 72 distinct characteristic-zero branch points.
+Rational-root theorem on the unsieved integral quartics for all 12,650 prime quadruples: 4045 distinct ordered ratios and 52 charts.
+Direct modular Gaussian elimination on (H-14I)^4 for all 51 good normalized cubics at 53: candidates [22, 31, 40, 43, 50].
+
+Input SHA-256
+
+8651b2dfc12e7c35ae8794e182e43a7e0d98a2110761bfc2718686a994a963e4  tournament.py
+1b4fe9a609e1e91cebc1dfc410bc1b7b9bab7c8a5e5555951dbe4e2bf616117d  octahedral.gp
+109559c93b4447adf005d7d524a63cce8bf6728ebe8eb0c1e200374ecab867ac  ogg.py
+f773472922a7290580c332df259e40d7a58b29c1cce65f2a63355f4678f1ee9c  ogg53.gp
+46fbdb413ac02996cadf0181001d84dfc7d920f1ee1e1d91c693c89da024f083  oggcharts.py
+9b4b87a1010dfe7387264115df2ab2a423a82b38132622ed746b61cf1e6f3172  oggcharts.gp
+51ddfde62dcfd671ea0d9f496afba27ae1918634ac1d7f66172c2899d2ac1f7d  ../ihara_mizuno_sato_marked_heights_20261130/replay.js
+
+$ python3 tournament.py
+six-site 73 H 13 triangle monodromies (0, 3, 1) cubic prime counts at 3,27,90 [3, 517880, 7314883349868628037545]
+six-site 83 H 17 triangle monodromies (1, 1, 2) cubic prime counts at 3,27,90 [4, 521426, 7314883631130632273979]
+nineteen-site (Hamilton paths, two-path count, transitive fives) [(1172695746915, 40498536819492, 342), (1172732961771, 40499273649276, 360)]
+
+$ gp -s 128M -fq octahedral.gp
+Octahedral and dual modular cubics, S3 normal closure, and 72 branch points verified.
+Frobenius remainders at 5: [-46702656*x + 59920560, -46702656*x + 59920560, -46702656*x + 59920560, -669404736*x + 858861360]
+
+$ python3 ogg.py
+Tree chords and lengths: [((47, 53), 8), ((47, 97), 6), ((61, 83), 8)] cubic covers: 28 S3 and 13 cyclic.
+Six-port matching: 8 partners, 4 generated regular subgroups. Moser norm-three shell: [(-2, 1), (-1, -1), (-1, 2), (1, -2), (1, 1), (2, -1)]
+Four-sheet cross-ratio discriminant, finite descent, and distinct-branch residue counts verified.
+
+$ gp -s 128M -fq ogg53.gp
+[51, [22, 31, 40, 43, 50], []]
+
+$ python3 oggcharts.py
+Prime quadruples: 52 Ogg: [(5, 7, 13, 23, -6), (5, 11, 29, 59, -6), (11, 13, 19, 29, -6), (13, 23, 29, 31, -6), (17, 23, 41, 71, -6)]
+Prime quartet exclusions: Map([11, 50; 13, 2])
+Deformed quartet exclusions: [[1, 53, 13], [1, 103/2, 11], [1, 50, 11], [1, 51, 11], [1, 52, 11], [1, 1/53, 11], [2, 53, 13], [2, 103/2, 11], [2, 50, 11], [2, 51, 11], [2, 52, 11], [2, 1/53, 11], [3, 53, 13], [3, 103/2, 11], [3, 50, 11], [3, 51, 11], [3, 52, 11], [3, 1/53, 11], [4, 53, 13], [4, 103/2, 11], [4, 50, 11], [4, 51, 11], [4, 52, 11], [4, 1/53, 11], [5, 53, 13], [5, 103/2, 11], [5, 50, 11], [5, 51, 11], [5, 52, 11], [5, 1/53, 11]]
+Good cusp excess at 53: [[1, 53, 0], [1, 103/2, 0], [1, 50, 0], [2, 53, 0], [2, 103/2, 0], [2, 50, 0], [3, 53, 0], [3, 103/2, 0], [3, 50, 0], [4, 53, 0], [4, 103/2, 0], [4, 50, 0], [5, 53, 0], [5, 103/2, 0], [5, 50, 0]]

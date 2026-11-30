@@ -1,0 +1,53 @@
+Arithmetic replay, 2026-11-30
+Run in 05-knowledge/results/cubic_ogg_cycle_ports_20261130 with PARI/GP 2.17.4 and Python 3.10.
+Each exit was successful. Captured output follows with input SHA-256 digests.
+
+gp -s 256M -fq search.gp
+bb87c9d2c5b9f80fee0d72f1887453e6aa6314a6131f2101f9dde21820fa26d6  search.gp
+Stable Jacobian: three rational E copies on main, exactly one on conjugate tail pair.
+[265, 512, [293, 160, 54, 2, 2, 1, 0, 0, 0]]
+[85680595, 64, [0, 0, 0, 0, 0, 51, 10, 2, 1]]
+
+python3 cubic_census.py
+cf7c9824bf4fa3a8adda1734ace9bd822a0db4c667931f30d23f7d7e099ede99  cubic_census.py
+e417225248b443ca139dc8cbcabd400d42a48fa56f20a80cfc342d204179849f  cubic_census.gp
+F5: 75000 degree-three maps; 645 source orbits; triple/noncyclic-smooth/cyclic-smooth/nodal = 18/507/12/108.
+F53: 2757 marked cubic orbits; 148770 projective denominator vectors; 40 smooth auxiliary checks, zero new rational elliptic factors.
+
+gp -s 256M -fq split.gp
+59854d65e812c4bfdbf995e6cab4430f7a98b11790ca0d7ceda13dc8e6f0784a  split.gp
+[265, 128, [0, 93, 22, 0, 11, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], []]
+[85680595, 64, [0, 0, 0, 0, 0, 35, 24, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0], []]
+z=265 (p,extra, -1 for singular): [[7, -1], [11, 0], [13, -1], [17, -1], [19, 0], [23, 0], [29, 0]]
+
+gp -s 256M -fq pell.gp
+03b12f386c252c8e54797ca75122bca514f563434f954dcb1ca3fa86e3d461dd  pell.gp
+4-isogenous curve rank bounds and Cassels information: [0, 0, 2, []]
+N = 11104879520, root number +1, torsion size 4; truncated sum in (0.826,0.827), tail < 0.00025
+Exact partial-sum enclosure: 4132652473470415500011913993399017043071/5000000000000000000000000000000000000000 to 103316311836761455784530204765654474629/125000000000000000000000000000000000000
+
+gp -s 256M -fq collapse53.gp
+e0d3b414061201b20fd1088c757c1460698e65b7d6e84f86d25318eb66e2a808  collapse53.gp
+Split double-triple classes, Hasse-Witt candidates, exact hits: [1431, 72, 0]
+cs [0, 1, 2]
+Conjugate smooth, seed overlaps, preliminaries, exact hits: [4116, 18, 0, 0]
+
+gp -s 256M -fq tails.gp
+cfa79bd1cdcf15994433c4fedcd2ff5efb630f3b55c8f82f4bf08eace087ce1a  tails.gp
+Depth parameter 53; first rejections: [35, 29, 0; 33, 29, 2; 33, 29, 2; 0, 64, 0]
+Survivors []; two good earlier local positives: 0
+Depth parameter 265; first rejections: [30, 34, 0; 28, 30, 6; 28, 30, 6; 0, 64, 0]
+Survivors []; two good earlier local positives: 0
+All selected good Ogg primes and 53, but no fourth at 37: 14300857412628231445
+
+gp -s 192M -fq units.gp
+f0941b569ada00bd779163df93380f8065884768f31365f20ab92c91ebaffdac  units.gp
+Cubic family 1: all 13 nonzero fourth powers at 53 give zero excess.
+Cubic family 2: all 13 nonzero fourth powers at 53 give zero excess.
+First family at 5-adic units: two ordinary double roots, zero excess on normalization.
+
+gp -s 192M -fq denominators.gp
+2a800969fdded2f6eeb97684be53aa7ee2f445b1fbdcd271d6c949466b04fa8b  denominators.gp
+[1, 265, 101, [58, 31, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], []]
+[2, 53, 101, [0, 74, 16, 0, 10, 1, 0, 0, 0, 0, 0, 0, 0, 0], []]
+[2, 265, 101, [0, 73, 18, 0, 8, 1, 1, 0, 0, 0, 0, 0, 0, 0], []]
