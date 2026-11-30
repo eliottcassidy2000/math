@@ -1,0 +1,3 @@
+Small-core sublevel network: 133 classes; all 42 minimal cores reach the same designated seed.
+35: both strong cores fail monotone return; all other odd 25..49 have a monotone witness.
+Fixed connectors: 25→25→49→29 27→51→27 and triple 27→51→27.
