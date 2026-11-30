@@ -1,0 +1,3 @@
+Exact cycles and subset-DP paths on 452 gap boards; Zeckendorf round trips m=1..9.
+3, -2, 2 and odd Fibonacci periods mod 7^k, k=1..4.
+m=4: marked weight 21; all unweighted packs 34; full path count 81; aliquot 40.
