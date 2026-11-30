@@ -131,7 +131,7 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 ## Chan–Pak constructions and exact inverses
 
-- **PROVED + FINITE-EXACT.** The two children of a Hamilton-path count can be realized through three binary digits from 25. Rooted tournaments give infinite families with both children and their sevenfolds, including two prime pairs above the verified prefix. The punctured Paley tournament on ten points supplies a local unitary Hecke factor. A bounded-error sign encoding works over every number field and leaves a global cancellation estimate open. [Compensated tournament moves, disk bound and Hecke reductions](../05-knowledge/results/h25_children_f1_hecke_20261130/README.md)
+- **PROVED + FINITE-EXACT.** The two children of a Hamilton-path count can be realized through three binary digits from 25. Rooted tournaments give infinite families with both children and their sevenfolds, including prime pairs above the verified prefix in all eight odd residues modulo 16. The punctured Paley tournament on ten points supplies a local unitary Hecke factor. A bounded-error sign encoding works over every number field and leaves a global cancellation estimate open. [Compensated tournament moves, disk bound and Hecke reductions](../05-knowledge/results/h25_children_f1_hecke_20261130/README.md)
 
 - **PROVED + FINITE-EXACT.** The six-vertex 23-path seed reaches 161 in two additions. Eight of ten changing pentagons survive a nine-vertex flip from 735 to 763, the sharp limit at every order. Every attained height above 23 has a bounded return, while the explicit binary-matrix inverse returns by digit deletion. [Sevenfold flips, return ceiling and matrix inverse](../05-knowledge/results/h23_sevenfold_flip_return_20261130/README.md)
 

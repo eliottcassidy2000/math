@@ -1,8 +1,8 @@
 # A compensated binary tree and an infinite paired fork
 
-**FINITE-EXACT.** The existing odd binary-matrix chart can be turned into actual tournaments for all binary addresses of length at most three. Each significant digit costs one new vertex and one reversal between old vertices. The smallest uniform number of prescribed chart arcs one must allow to face backwards is three through the second digit, and four through the third.
+**FINITE-EXACT.** The existing odd binary-matrix chart can be turned into actual tournaments for all binary addresses of length at most three. Each significant digit costs one new vertex and at most one reversal between old vertices. The smallest uniform number of prescribed chart arcs one must allow to face backwards is three through the second digit, and four through the third.
 
-**PROVED.** A different construction gives two branches at every height $h_k=25+34\cdot2^k$, together with sevenfold witnesses at the parent and both children for $k\ge3$. At $h_3=297$ the two children are the twin primes 569 and 571. The same construction gives 3983 and 3997. This infinite family has logarithmically many members up to $x$. The general prime coverage and indefinite branching at every board are **OPEN**.
+**PROVED.** A different construction gives two branches at every height $h_k=25+34\cdot2^k$, together with sevenfold witnesses at the parent and both children for $k\ge3$. At $h_3=297$ the two children are the twin primes 569 and 571. The same construction gives 3983 and 3997. A terminal with two backwards arcs then yields a complete paired three-step binary tree at every $h_k$ for $k\ge4$. These infinite families have logarithmically many members up to $x$. The general prime coverage and indefinite branching at every board are **OPEN**.
 
 ## How many old comparisons need to move?
 
@@ -66,4 +66,37 @@ Since $217=7\cdot31$ and height 7 is impossible, any height-217 tournament has o
 
 The [exhaustive gap check](gap217.cpp) tests all strong classes through order nine. There are 22 of height 217 on eight vertices and 19 on nine. For order ten it extends the 726 strong nine-vertex classes of height at most 217 in every nonconstant orientation and finds 22 qualifying insertions before deduplication. Every strong ten-vertex board has a strong nine-vertex deletion, and addition is height-monotone. For each qualifying board it tests every mark, an exterior bidirectional mark, internal flips, and all zero-gap endpoint placements. The finite exponent $k=1$ is the positive control. [THM-1370, strong deletion and insertion bounds](../../../01-canon/theorems/THM-1370-h-spectrum-omits-7-21-all-n.md) · [THM-4744, low-height class census](../../../01-canon/theorems/THM-4744-interval-chains-attain-busch-and-are-the-extremal-strong-tournaments-through-order-twelve.md)
 
-Run `python3 -B children.py --audit` in this directory for both the full small search and the port witnesses. The optional census requires nauty's `gentourng` and a C++17 compiler. The default `python3 -B children.py` checks every displayed witness with standard Python. [Checker](children.py) · [Labelled chart census](chart_audit.cpp)
+An explicit two-flip bypass starts at $(478,508,312,496,480,449,388,4,128)$. Flip $\{5,7\}$ to get 351 and $\{1,8\}$ to get 1169. Thus the flip distance between the two height fibers is exactly two here.
+
+## Two backwards arcs supply all eight offset pairs
+
+**PROVED.** For every $K\ge6$ and every $a\in\{25,27,29,31,33,35,37,39\}$ there exist tournaments of both heights
+$$a+34\cdot2^K,\qquad 7(a+34\cdot2^K).$$
+Moreover, the full three-step binary tree above $25+34\cdot2^k$, including sevenfold partners of **every** node, exists for $k\ge4$. Each transition uses a bounded number of the allowed tournament moves, uniformly in $k$.
+
+Let the terminal beat a nonempty set $M$ of vertices of the core $C$. Keep the remaining arcs of the single-mark construction. For $j\ge1$ its height is
+$$
+ b(C,M)+2^j R(C,M),\qquad
+ R(C,M)=\sum_{r\in M}R(C,r),\qquad b(C,M)=H(C)-2E(C,M).
+$$
+Here $E$ sums $H(C-V(P))$ over even-vertex simple directed paths $P$ beginning and ending in $M$. Every new odd cycle still contains the terminal. Given its initial path $P$ in $C$ starting in $M$, exactly half the spacer subsets have the right parity. The empty subset is inadmissible precisely when $P$ ends in $M$ and has even order, because the closing arc then faces away from the terminal. Subtract its packing weight once. This proves the formula, including for a single mark where $E=0$. Two marks allow the affine intercept to be smaller than the height of the underlying core.
+
+The previous seven core rows give the entries for $a=25,27,29,31$ and $7a=175,189,203$. These additional rows finish both packets. Set bits of the mask identify $M$.
+
+| Intercept $b$ | Slope $R$ | Mask $M$ | Outgoing masks of $C$ |
+|---:|---:|---:|---|
+| 33 | 34 | 32 | 46,28,56,48,33,2 |
+| 35 | 136 | 4 | 86,124,120,113,32,65,16 |
+| 37 | 68 | 4 | 30,44,56,48,34,1 |
+| 39 | 136 | 48 | 110,124,88,112,33,68,16 |
+| 217 | 7616 | 130 | 170,508,409,368,353,452,389,24,129 |
+| 231 | 238 | 128 | 246,188,184,81,224,200,134,8 |
+| 245 | 952 | 68 | 166,220,56,241,225,194,133,4 |
+| 259 | 476 | 32 | 238,220,56,240,161,194,148,4 |
+| 273 | 476 | 4 | 234,252,153,176,97,68,140,48 |
+
+At intercept 217 the underlying height is 1287 and the two marked vertices contribute $E=535$. This changes the earlier zero-correction intercept while restoring the required odd slope factor. Write each unscaled slope as $34\cdot2^s$ and each sevenfold slope as $238\cdot2^t$. Use $K-s$ or $K-t$ spacers, respectively. The largest shift is five, and the 217 row only occurs from depth two in the three-step tree. For $k\ge4$ every resulting spacer count at depth $i$ is $k+i-s\ge1$ or $k+i-t\ge1$. Indeed a depth-$i$ node has offset $25+2d$ for $0\le d<2^i$, exponent $k+i$, and has the two requested children at the next depth. Retain the terminal and the shorter common spacer run, delete the old bounded core and any excess spacers, and adjoin the desired core and additional spacers with the displayed incidences. Thus the charts are connected by actual uniformly bounded edits. The first split has the lower costs exhibited earlier. There is no assertion on the intermediate heights of these edits.
+
+The depth-three result gives three unconstrained binary choices after an arbitrary run of zeroes. Extending the theorem to all digit strings needs a way to construct new marked cores or reuse them while controlling both $b$ and $R$. Scalar height loses that information.
+
+Run `python3 -B children.py --audit` in this directory for both the full small search and the port witnesses. The full replay took 14.89 seconds elapsed on the session host. The optional census requires nauty's `gentourng` and a C++17 compiler. The default `python3 -B children.py` checks every displayed witness with standard Python. [Checker](children.py) · [Labelled chart census](chart_audit.cpp)

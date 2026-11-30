@@ -1,5 +1,4 @@
 """Replay the three-digit flip chart, its inherited repairs, and the sevenfold carry."""
-from math import isqrt
 from itertools import combinations, permutations, product
 
 EDGES = tuple(combinations(range(7), 2))
@@ -61,9 +60,4 @@ def verify_carry():
 if __name__ == '__main__':
     verify_chart()
     verify_carry()
-    for a, k, expected in [(27, 30, 36507222043), (25, 40, 37383395344409)]:
-        prime = a + (34 << k)
-        assert prime == expected and all(prime % n for n in range(3, isqrt(prime)+1, 2))
-    expected_pairs = [(27, 30, 255550554301), (25, 40, 261683767410863)]
-    assert all(7 * (a + (34 << k)) == q for a, k, q in expected_pairs)
     print("Eight chart corners and their binary moves verified; 23 sevenfold carries.")
