@@ -1,0 +1,12 @@
+five-site masks 22,51,12,41:
+22 3 5 1,0,0,-1,0,0
+51 3 5 1,0,0,-1,0,0
+12 11 12 1,0,0,-4,-4,-1
+41 13 41 1,0,0,-4,-3,-2
+native framed 11-to-13 complement pairs [[13,50],[19,44]]
+gated size 9 counts 1119 1161 difference 42
+gated size 10 counts 2171 2249 difference 78
+gated size 11 counts 4275 4425 difference 150
+gated size 12 counts 8483 8777 difference 294
+gated size 13 counts 16899 17481 difference 582
+order-19 doubly regular counts 1172695746915 1172732961771 difference 37214856
