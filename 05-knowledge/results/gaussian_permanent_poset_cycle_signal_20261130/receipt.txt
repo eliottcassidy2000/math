@@ -1,0 +1,2 @@
+1099 labeled tournaments through n=5: paths = Gaussian cycle-chaos L2 = squarefree perm-det.
+60 integer matrices through n=5: exact coefficient norms and Frobenius bounds.
