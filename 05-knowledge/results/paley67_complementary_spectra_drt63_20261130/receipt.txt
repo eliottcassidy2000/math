@@ -1,0 +1,5 @@
+$ python3 replay.py
+full 4-deletion spectrum multiplicities [(0, 265320), (1, 200464), (2, 300696)]
+same spectrum and scores; selected spectral card multiplicities 8 16
+four factored polynomials checked against 280 literal determinants mod 1009
+63-site out-neighborhood fingerprint Counter({0: 32, 5: 31}) Counter({0: 63})
