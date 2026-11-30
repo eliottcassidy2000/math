@@ -1,0 +1,4 @@
+2 2 0 3413 23891
+4 8 1 23965549 167758843
+2 4 0 7420727 51945089
+5,050 raw-height decodes, 1,201 disk identities, 5,001 marked inverses and 224 nonempty literal mark checks; raw scaffold + nontransitive filler checked by DP.
