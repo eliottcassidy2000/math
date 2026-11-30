@@ -1,0 +1,3 @@
+Exact independent order-five reversal checks: 10240
+Of those labeled reversals, +2 responses: 1800
+Every weighted row and column check passed.
