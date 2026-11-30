@@ -1,0 +1,27 @@
+frame n free group boards folded-fixed blue-endpoint-orbits blue-fixed
+path 3 0 1 1 1 1 1
+one-sided star 3 1 2 1 1 1 1
+balanced star 3 0 1 1 1 1 1
+alternating path 3 1 2 1 1 1 1
+source double star 3 1 2 1 1 1 1
+path 4 0 1 1 1 1 1
+one-sided star 4 3 6 2 2 1 1
+balanced star 4 1 2 1 1 1 1
+alternating path 4 3 1 8 0 2 0
+source double star 4 2 1 4 0 2 0
+path 5 0 1 1 1 1 1
+one-sided star 5 6 24 4 2 1 1
+balanced star 5 2 4 1 1 1 1
+alternating path 5 6 2 32 8 1 1
+source double star 5 5 2 16 4 3 1
+path 6 0 1 1 1 1 1
+one-sided star 6 10 120 12 8 1 1
+balanced star 6 4 12 2 2 1 1
+alternating path 6 10 1 1024 0 2 0
+source double star 6 8 4 64 8 3 1
+path 7 0 1 1 1 1 1
+one-sided star 7 15 720 56 12 1 1
+balanced star 7 6 36 4 4 1 1
+alternating path 7 15 2 16384 256 1 1
+source double star 7 13 12 688 0 4 0
+modular pair decoder verified at 126 sizes, through n=128
