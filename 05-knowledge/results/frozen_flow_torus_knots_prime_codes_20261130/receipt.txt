@@ -1,0 +1,26 @@
+general branched-cover Smith controls: 208
+knot and turns, free rank and cyclic factors: (2, 3, 2) (0, [3])
+knot and turns, free rank and cyclic factors: (2, 3, 3) (0, [2, 2])
+knot and turns, free rank and cyclic factors: (2, 7, 6) (0, [7])
+knot and turns, free rank and cyclic factors: (2, 21, 6) (2, [7])
+knot and turns, free rank and cyclic factors: (2, 63, 2) (0, [63])
+knot and turns, free rank and cyclic factors: (2, 63, 6) (2, [21])
+knot and turns, free rank and cyclic factors: (5, 8, 6) (0, [5])
+knot and turns, free rank and cyclic factors: (2, 9, 6) (2, [3])
+knot and turns, free rank and cyclic factors: (2, 11, 6) (0, [11])
+knot and turns, free rank and cyclic factors: (3, 7, 21) (12, [])
+knot and turns, free rank and cyclic factors: (2, 11, 5) (0, [])
+knot and turns, free rank and cyclic factors: (2, 11, 10) (0, [11])
+knot and turns, free rank and cyclic factors: (2, 11, 11) (0, [2, 2, 2, 2, 2, 2, 2, 2, 2, 2])
+knot and turns, free rank and cyclic factors: (2, 11, 22) (10, [])
+d, binary full field degree, inverse-pair field degree:
+3 2 1
+7 3 3
+9 6 3
+11 10 5
+21 6 6
+23 11 11
+63 6 6
+knot width, characteristic, extended code weights: 7 2 [(0, 1), (4, 14), (8, 1)]
+knot width, characteristic, extended code weights: 11 3 [(0, 1), (6, 264), (9, 440), (12, 24)]
+knot width, characteristic, extended code weights: 23 2 [(0, 1), (8, 759), (12, 2576), (16, 759), (24, 1)]
