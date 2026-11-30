@@ -1,0 +1,15 @@
+$ python3 replay.py
+literal edge-flip determinant comparisons through order five: 10650
+uniform-spectrum collision: (1, 0, 0, -7, -9, -7, -2) H: 33 37 ; both squarefree quotient identities passed
+complementary sign words: 254 ; +2 counts by core order: {1: 2, 3: 4}
+Thue-Morse k = 2 , n = 6 , first trace difference at 5 , signed H gap = -4
+Thue-Morse k = 4 , n = 18 , first trace difference at 7 , signed H gap = -11476
+Thue-Morse k = 6 , n = 66 , first trace difference at 9 , signed H gap = -3229876072253041876
+
+$ python3 -O replay.py
+literal edge-flip determinant comparisons through order five: 10650
+uniform-spectrum collision: (1, 0, 0, -7, -9, -7, -2) H: 33 37 ; both squarefree quotient identities passed
+complementary sign words: 254 ; +2 counts by core order: {1: 2, 3: 4}
+Thue-Morse k = 2 , n = 6 , first trace difference at 5 , signed H gap = -4
+Thue-Morse k = 4 , n = 18 , first trace difference at 7 , signed H gap = -11476
+Thue-Morse k = 6 , n = 66 , first trace difference at 9 , signed H gap = -3229876072253041876
