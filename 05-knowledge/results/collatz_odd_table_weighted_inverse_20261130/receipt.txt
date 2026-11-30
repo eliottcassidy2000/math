@@ -1,0 +1,9 @@
+7 support arcs 19
+9 support arcs 54
+11 support arcs 101
+15 support arcs 54
+21 support arcs 114
+25 support arcs 417
+27 support arcs 486
+35 support arcs 323
+Exact CRT prefix witnesses: 8100 ; inverse, determinant, and ternary stationary checks passed.
