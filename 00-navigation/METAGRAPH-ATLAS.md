@@ -131,6 +131,8 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 ## Chan–Pak constructions and exact inverses
 
+- **PROVED + FINITE-EXACT.** Three Keller sheets give square-sum anchors whose common-neighbor growth measures elliptic rank. A single tournament edge switches the Woodall and Cullen heights at indices \(3\cdot2^r\). Fourteen families give both ordinary heights and both sevenfolds. A fixed marked-cycle construction reaches every index. [Elliptic rank, square-sum graphs and signed tournament counts](../05-knowledge/results/cullen_woodall_rank_three_20261130/README.md)
+
 - **PROVED + FINITE-EXACT.** The fourth binary digit gives all offsets 41 through 55 and their sevenfolds. Fourteen core vertices and one terminal support six generations with two fixed backwards arcs. A fixed response has a finite depth limit. The unit-edge four-cube can have fourteen or sixteen image points, with fifteen excluded. [Digit moves, marked partners, prime scales and coloring](../05-knowledge/results/fourth_digit_41_287_20261130/README.md)
 
 - **PROVED + FINITE-EXACT.** The two children of a Hamilton-path count can be realized through three binary digits from 25. Rooted tournaments give infinite families with both children and their sevenfolds, including prime pairs above the verified prefix in all eight odd residues modulo 16. The punctured Paley tournament on ten points supplies a local unitary Hecke factor. A bounded-error sign encoding works over every number field and leaves a global cancellation estimate open. [Compensated tournament moves, disk bound and Hecke reductions](../05-knowledge/results/h25_children_f1_hecke_20261130/README.md)
