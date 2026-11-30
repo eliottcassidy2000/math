@@ -51,6 +51,26 @@ At \(B_n=4\) without a source or sink, both factors are two. A factor of two the
 
 An exterior source or sink can be removed without changing the Hamilton path count or the transitive block. At order twelve this rules out either perfect-number endpoint by the inherited eleven-vertex exclusion. In particular, on the balanced cut a zero \(B_7\) forces composite \(B_6\) for any such endpoint. [Eleven-boundary exclusion](../chanpak_ten_boundary_flip_20261130/BOX.md)
 
+## Stirling bounds in the opposite direction
+
+**PROVED.** Write \(m_j(X)\) for the number of \(j\)-matchings in a finite bipartite graph. For all \(0\le j\le k\le\nu(X)\),
+\[
+ m_j(X)\le {k+1\brace k-j+1}\,m_k(X).
+\]
+This bounds a smaller return layer from a larger one using the same Stirling numbers that count surjections onto marked visits. The two maps use different sets. Here the partition records a collection of shortest repairs to a matching.
+
+Given a \(j\)-matching \(M\), choose a \(k\)-matching \(W\) minimizing the size of the symmetric difference and break ties in a fixed order. Alternating components with equal numbers of edges of each kind could be reverted to \(M\) to give a closer \(W\). A component with one extra \(M\)-edge could be reverted together with one with an extra \(W\)-edge. Thus the differing components are exactly \(k-j\) vertex-disjoint augmenting paths, each beginning and ending with a \(W\)-edge. On each such path label the \(W\)-edges \((x_i,y_i)\) in order starting at its row endpoint. The \(M\)-edges are \((x_{i+1},y_i)\). An edge \((x_i,y_l)\) for \(i<l\) would shortcut the path, giving a closer \(k\)-matching by augmenting on this shorter path and all the other paths. Hence the directed graph on this subset of \(W\)-edges, using \(i\to l\) for each off-diagonal edge \((x_i,y_l)\), is acyclic and contains the spanning backwards path. Its topological order is unique. Each path can therefore be recovered from its unordered subset of \(W\).
+
+Record those \(k-j\) subsets as blocks of a partition of the \(k\) edges of \(W\) together with one dummy element. The dummy block contains precisely the unaltered edges. This gives the claimed injection. For sharpness, take the lower triangular \(k\) by \(k\) return matrix including the diagonal. Its only perfect matching is the diagonal. Every such partition produces a different valid matching by sorting each non-dummy block and shifting along it. For the five-return case the bounds for \(m_1,m_2,m_3,m_4\) are respectively \((15,65,90,31)m_5\). Also \(m_5\le B_6\) because every five-matching contributes at least one path.
+
+**Lower bounds.** For any induced return matrix \(Y\), write \(\tau(Y)\) for its number of edges plus the following contributions for each pair of rows and each pair of columns with neighbor sets \(A,B\):
+\[
+ \min\{|A\setminus B|,|B\setminus A|\}.
+\]
+This is the exact minimum number of directed triangles in the marked tournament at fixed \(Y\). Each return edge gives a triangle through the mark. For a pair of rows or columns the two possible internal orientations give precisely the two mixed-triangle totals in the minimum; their difference is the difference of the two neighborhood sizes. Sorting by these sizes in the appropriate order on each side simultaneously attains every minimum and creates no internal triangles. Thus the odd-cycle expansion gives \(B_k\ge\sum_Q[1+2\tau(X-V(Q))]\), with \(Q\) ranging over matchings of size \(k-1\). Dropping just the mixed triangles gives \(m_{k-1}+2k m_k\). [THM-002, Odd Cycle Formula](../../../01-canon/theorems/THM-002-ocf.md)
+
+At twelve exterior vertices the adjacent layers also obey \(3B_5\ge10B_6\). A five-cycle pack in the definition of \(B_6\) leaves \(s=0,1,2\) exterior vertices. It has at least \(3+s\) odd cycles, since each nontriangle even cycle consumes at least three exterior vertices. Remove an odd cycle to get a four-cycle pack. Its residual path count includes the odd-cycle expansion term using that removed cycle, with weight twice the path count on the \(s\) free exterior vertices. This count is one; the original residual count including the mark is at most one, one or three respectively. These charges are disjoint since the chosen odd cycle contains the mark, so the original pack can be recovered from each charged term. The worst ratio is \(10/3\) at \(s=2\).
+
 ## Exact balanced-cut envelope
 
 **FINITE-EXACT.** For fixed \(X\) the extrema of \(B_6\) over both internal orientations occur when both sides are transitive. With one side fixed, the weighted score contribution from an arc on the other side is the weight of the vertex receiving its unit of score. Ordering by weights realizes all pairwise maxima simultaneously, and reversing this order realizes all minima. Apply this argument to each side successively at a global extremum. It suffices to permute the six integer weights \(1,\ldots,6\) on one side and sort the resulting six weights on the other.
@@ -61,3 +81,43 @@ The small independent [run-word check](RETURN-check.py) exhausts all 64 labelled
 clang++ -std=c++20 -O3 RETURN.cpp -o /tmp/chanpak-6cofactor
 genbg -q 6 6 | /tmp/chanpak-6cofactor
 ```
+
+## The residual polynomial after removing a pack
+
+**PROVED.** For every marked tournament and \(j\ge k\ge1\),
+\[
+ \binom{j-1}{k-1} B_j(T)=
+ \sum_{Q\in\mathcal P_{k-1}(T)} B_{j-k+1}(T-U(Q)).
+\]
+Choose which \(k-1\) members of a pack of \(j-1\) cycles to remove first. In particular the vector of \(\binom{j-1}{k-1} B_j(T)/B_k(T)\) for \(j=k+1,\ldots\) is a convex combination of the residual vectors \(B_{j-k+1}(T_Q)/H(T_Q)\), with weights \(H(T_Q)/B_k(T)\) when \(B_k(T)>0\). Each of the removed cycles consumes a disjoint return edge. Thus after removing \(k-1\) cycles the remaining sides have at most \(|L|-k+1,|U|-k+1\) vertices, and remaining matching number at most \(\nu-k+1\). The equality holds before any bounds or convex relaxation.
+
+**FINITE-EXACT.** For \(k\ge3\) and twelve exterior vertices, every residual has at most nine vertices including the mark. The replay enumerates every tournament isomorphism class through nine vertices and every choice of its mark. It computes all induced path counts by endpoint subset recursion and all induced cycle counts by fixing the least vertex as start. Its pack recursion either leaves the least free exterior vertex in the residual or assigns it to an entire marked cycle on a chosen support. This enumerates unordered packs once each, with the correct multiplicity of cycles on a fixed support.
+
+For example, when a balanced cut has matching number five, \(B_5/B_4\le57/92\), \(B_6/B_4\le6/115\), and \(B_6/B_5\le3/25\) whenever the denominator is positive. For the five–seven cut the three bounds are \(173/188,5/47,7/45\). The exact single-coordinate envelopes for all three surviving cut and rank choices are produced by [RETURN-ratios.py](RETURN-ratios.py) from the [residual census](RETURN-layers.txt).
+
+Joint constraints are stronger. On either balanced cut, after deleting two cycles all residual sides have at most four vertices. One of the exact inequalities from this order-nine computation is
+\[
+ 5880 B_6 \ \le\ 360 B_5+152385 B_7.
+\]
+It follows because \(-60B_3(S)+588B_4(S)-10159B_5(S)\le0\) on every eligible marked residual \(S\). Apply the pack-removal identity with \(k=3\). The [nine integer normals](RETURN-facets.py) give inequalities on the same vector \((B_3,3B_4,6B_5,10B_6,15B_7)\); each normal has maximum zero over all 503,044 eligible marked representatives of orders 2 through 9. The one-vertex residual has the same profile as the order-two residual. The selection of normals used a numerical hull, and each displayed inequality is certified by a signed integer dot product for every eligible marked representative.
+
+Run the following in this directory to regenerate the ratio census, the coefficient envelopes, and the independent dot-product certificates. The profile stream is temporary native integer data.
+
+```sh
+clang++ -std=c++20 -O3 RETURN-layers.cpp -o /tmp/return-layers
+for n in 2 3 4 5 6 7 8 9; do gentourng -q "$n" | /tmp/return-layers "$n"; done
+python3 -B RETURN-ratios.py
+for n in 2 3 4 5 6 7 8 9; do gentourng -q "$n" | /tmp/return-layers "$n" profiles; done > /tmp/return-profiles.bin
+python3 -B RETURN-facets.py /tmp/return-profiles.bin
+```
+
+## The last two balanced return matrices
+
+**FINITE-EXACT.** The joint return-matrix screen leaves the same required \(B_6=20{,}561\) on two balanced matrices at width 37. The first column gives their bicoloured graph6 strings. Transposing either matrix preserves its permanent and cofactor divisor.
+
+| graph6 | distinct cofactor values | \(e\) | \(P\) | \(\gcd_{x,y} P_{xy}\) |
+|---|---|---:|---:|---:|
+| `K??EFr{~Fw^_` | 18, 24, 36, 48, 96, 120 | 31 | 192 | 6 |
+| `K??Ffrw}Fw^_` | 18, 24, 36, 48, 96, 120 | 31 | 192 | 6 |
+
+The exact balanced formula forces \(6\mid B_6\) on each matrix, for **every** orientation of the two internal six-vertex tournaments. The required value is 5 modulo 6. Hence both matrices are excluded for either sign of the target. The [small replay](RETURN-check.py) decodes both strings and evaluates each permanent by its permutation definition.

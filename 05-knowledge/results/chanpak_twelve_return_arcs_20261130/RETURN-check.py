@@ -1,6 +1,6 @@
 """Direct run-word counts for both cofactor identities on small labelled cuts."""
 from itertools import combinations, permutations
-from math import comb, factorial
+from math import comb, factorial, gcd
 
 
 def check(lower_size, upper_size):
@@ -59,6 +59,36 @@ def check(lower_size, upper_size):
     print(f"{lower_size} by {upper_size}: {1 << comb(size,2)} labelled cuts")
 
 
+def check_final_balanced():
+    target = 20561
+    for word in ("K??EFr{~Fw^_", "K??Ffrw}Fw^_"):
+        matrix = [[0]*6 for _ in range(6)]
+        bit = 0
+        for j in range(1,12):
+            for i in range(j):
+                entry = (ord(word[1+bit//6])-63) >> (5-bit%6) & 1
+                if entry:
+                    assert i < 6 <= j
+                    matrix[i][j-6] = 1
+                bit += 1
+
+        def permanent(rows, columns):
+            return sum(all(matrix[i][j] for i,j in zip(rows,p))
+                       for p in permutations(columns))
+
+        vertices = range(6)
+        full = permanent(vertices, vertices)
+        cofactors = [
+            permanent([i for i in vertices if i!=x], [j for j in vertices if j!=y])
+            for x in vertices for y in vertices
+        ]
+        edges = sum(map(sum,matrix))
+        divisor = gcd(*cofactors, (48-edges)*full)
+        assert (full, edges, divisor, target % divisor) == (192,31,6,5)
+        print(word, full, edges, divisor, target % divisor)
+
+
 if __name__ == "__main__":
     check(2,2)
     check(3,1)
+    check_final_balanced()
