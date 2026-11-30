@@ -1,0 +1,25 @@
+# Companion: a marked tournament polynomial that attains abc equality
+
+2026-11-30. **PROVED**, in characteristic zero unless noted; the packs below are marked, not ordinary Hamiltonian totals. This is the second meaning of “two histories”: the two eigenvalue channels become one inverse-pair coordinate. Compare the actual two-deletion decoder in [README](README.md).
+
+## The exact equality family
+
+Use the [marked odd-cycle compiler](https://github.com/eliottcassidy2000/math/commit/6538887a2941c3c61a3c093c414eaf9680d3b229) to realize the conflict ring \(C_m\) and the path on \(m-2\) sites, \(m\ge3\), inside tournaments. Weight each marked cycle by \(z\). A permissible pack is precisely an independent set in its conflict graph. Write \(L_m,U_m\) for the resulting cycle and path polynomials. For \(\alpha+\beta=1,\ \alpha\beta=-z\), the two-state transfer \(\left(\begin{smallmatrix}1&z\\1&0\end{smallmatrix}\right)\) gives \(L_m=\alpha^m+\beta^m\) by its trace; the path deletion recurrence gives \(U_m=(\alpha^m-\beta^m)/(\alpha-\beta)\), with \(U_1=U_2=1\). Hence
+\[
+L_m^2-(1+4z)U_m^2=4(-z)^m.
+\]
+All three terms are pairwise coprime: both packing polynomials are 1 at zero, neither vanishes at \(-1/4\) (their respective values there are \(2^{1-m},m2^{1-m}\)), and the identity rules out any common root of \(L_m,U_m\).
+
+The quotient coordinate is \(z=-r/(1+r)^2\), \(r=\alpha/\beta\). Off \(r=-1\), its fibers identify precisely \(r\) with \(1/r\). The \(L_m\) zeros are the inverse pairs of \(r^m=-1\), excluding \(r=-1\); the \(U_m\) zeros come from \(r^m=1\), excluding \(r=\pm1\). These lists give \(\lfloor m/2\rfloor\) and \(\lfloor(m-1)/2\rfloor\) distinct roots respectively, exactly their degrees as independent-set polynomials. Including \(0,-1/4\) gives \(m+1\) distinct roots, while the maximum degree of a term of the identity is \(m\). This is equality in [Mason–Stothers](https://isa-afp.org/entries/Mason_Stothers.html) at every size.
+
+**Where does strictness first enter?** Substitute any nonconstant complex polynomial \(f(s)\) of degree \(d\). If \(B\) is the old set of \(m+1\) roots, the composed radical loses exactly \(e_c-1\) roots at each finite critical point \(c\) with \(f(c)\in B\), counted from the full \(d(m+1)\) potential preimages; \(e_c\) is local multiplicity. Since the total finite critical multiplicity is \(d-1\), the slack \(\deg\operatorname{rad}-1-dm\) equals the sum of \(e_c-1\) for \(f(c)\notin B\). For instance, \(s^2\) preserves equality, but \(s^2+1\) has slack 1 because all finite roots in \(B\) are nonpositive. Polynomial merging loses one unit of the abc root budget exactly when it branches outside the places recorded by the triple.
+
+## Fixed points, the lost phase, and frozen primitive periods
+
+Powering \(r\mapsto r^m\) descends to \(f_m(z)=-(-z)^m/L_m(z)^2\), with \(f_m\circ f_n=f_{mn}\). The normalized ratio \(L_m^2/(4(-z)^m)=(r^m+r^{-m}+2)/4\) is a second view of the same dynamics. For doubling, \(f_2=-z^2/(1+2z)^2\). Its only characteristic-zero fixed points are \(0,-1,-1/4\): the last two select respectively primitive cube-root phases swapped by squaring and the repeated eigenvalue. Infinity is not fixed. More generally, the characteristic-zero fixed points for \(m>1\) are the image of \(0,\infty\) and the inversion orbits of \(\mu_{m-1}\cup\mu_{m+1}\). There are \(m+1\): for even \(m\) the union has \(2m-1\) elements with one inversion fixed, and for odd \(m\) it has \(2m-2\) with two fixed.
+
+Mod 2, \(f_2(z)=z^2\). For a primitive eleventh root \(r\), its oriented orbit has length 10 since \(\operatorname{ord}_{11}(2)=10\); its quotient \(z=(r+r^{-1})^{-1}\) has length 5, since the first \(2^j\equiv\pm1\bmod11\) occurs at \(j=5\), with minus sign. Thus the earlier [1024-to-32 inverse-pair descent](https://github.com/eliottcassidy2000/math/commit/91d549bf833ed83d7b9920c415cf80c131511ca7) is literally a period-five orbit of the packing transfer. This is the same operations of powering and inversion as in the [torus-knot flow](https://github.com/eliottcassidy2000/math/commit/228fa8278e3997e7e8dfe2d1b2709e57a691b43c), not an identification of a knot with a tournament.
+
+Each primitive phase order \(d\ge3\) gives one irreducible polynomial factor over \(\mathbb Q\) of degree \(\varphi(d)/2\), since the cyclotomic Galois group acts transitively on primitive phases and inversion is the sole identification. Normalize its constant to 1. Then \(U_m\) includes exactly the factors for \(d\mid m,\ d\ge3\), and \(L_m\) those for \(d\mid2m,\ d\nmid m,\ d\ge3\). Consequently \(U_m\) is irreducible exactly at primes and at 4, and \(L_m\) exactly at odd primes and powers of two (\(m\ge3\)). The polynomials store primitive periods, not necessarily primes at integer evaluation.
+
+At \(z=2,m=6\) the identity is \(63^2+256=65^2\), with \(U_6=21\). At \(z=56,m=3\), the two channels are \(8,-7\), so \(U_3=57,\ L_3=169\). No implication for existence of a degree-57 Moore graph or ordinary Chan–Pak realizations at these values follows. The marked compiler preserves the marked polynomials but does not suppress unmarked cycles.
