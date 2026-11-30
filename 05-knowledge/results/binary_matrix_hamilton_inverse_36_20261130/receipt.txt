@@ -1,0 +1,2 @@
+510 relaxed inverse and exact cut checks; sharp gap formula through m=12.
+36-cell example: unmarked and both one-loop contrasts vanish, joint contrast is −u^5, heights unchanged.
