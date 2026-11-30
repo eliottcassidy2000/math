@@ -1,0 +1,11 @@
+$ python3 replay.py parallel.tsv
+3 2 2 2 pairs 1 black>=4 0 blue>=2 0 max 1
+4 4 2 3 pairs 3 black>=4 0 blue>=2 0 max 2
+5 12 8 10 pairs 20 black>=4 0 blue>=2 0 max 2
+6 56 12 34 pairs 183 black>=4 48 blue>=2 4 max 14
+7 456 88 272 pairs 6076 black>=4 1599 blue>=2 10 max 16
+seed H, Aut, frame choices 171 3 8
+lift blue False order 8 literal merged line lower bound 16
+lift blue True order 15 literal merged line lower bound 8
+lift blue False order 15 literal merged line lower bound 128
+lift blue True order 29 literal merged line lower bound 64
