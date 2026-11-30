@@ -1,0 +1,94 @@
+# Which Fibonacci shifts distinguish two Hecke exponents?
+
+**PROVED.** Let $f=\eta(z)^2\eta(11z)^2=\sum a_m q^m$. For $n\ge0$ observe
+$$
+ A_n=a_{3^n},\qquad S_n=s(3^n)=(3^n-1)/2,
+$$
+where $s$ sums proper positive divisors. Take $F_0=0,F_1=1$, so Zeckendorf positions start at $F_2=1,F_3=2$. Two samples a Fibonacci weight apart recover the exponent under the following sharp conditions.
+
+| Observations at $n$ and $n+F_j$, $j\ge2$ | Recovered exponent | Necessary and sufficient condition for all exponents |
+|---|---|---|
+| $(S_n,A_n)\bmod7$ and $A_{n+F_j}\bmod7$ | $n\bmod48$ | $6\nmid j$ |
+| Only $A\bmod11^r$ at each point, $r\ge1$ | $n\bmod(5\cdot11^r)$ | $10\cdot11^{r-1}\nmid j$ |
+
+The two exponent moduli are coprime. Both conditions together therefore characterize recovery modulo $240\cdot11^r$ from the observations in the table. An alternative at the second prime is a single mixed sample $(S_n\bmod11,A_n\bmod11^r)$, which always recovers the exponent. These results concern the actual tournament subfamily formed by ordered joins of $n$ directed triangles. Its path count is $3^n$, since a Hamiltonian path visits each factor in order and has three choices in each. Thus $S_n=(H-1)/2$ for this join with path count $H$. Reconstruction describes exponents within this family. Realizing $E_{61}\pm1$ by one arc flip remains open here.
+
+## Why these two observables fit
+
+The normalized form has $a_3=-1$. The good-prime Hecke recurrence gives $A_{-1}=0,A_0=1$ and $A_{n+1}=-A_n-3A_{n-1}$. Write $\alpha,\beta=(-1\pm\sqrt{-11})/2$. Then $A_n=(\alpha^{n+1}-\beta^{n+1})/(\alpha-\beta)$ and $2A_{n+1}+A_n=\alpha^{n+1}+\beta^{n+1}$. In particular
+$$
+ (2A_{n+1}+A_n)^2+11A_n^2=4\cdot3^{n+1}=12(2S_n+1).
+$$
+The aliquot observation encodes the norm, and the Hecke observation encodes the difference of the two conjugates divided by their fixed difference. [Newform 11.2.a.a](https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/11/2/a/a/)
+
+## The two possible exponents modulo 48
+
+Modulo 7 the polynomial $X^2+X+3$ has nonsquare discriminant 3. Its two roots over the quadratic field are $\alpha,\alpha^7$. Their product is 3, which has order 6 modulo 7. The other proposed multiplier 2 has order 3 there. From $\alpha^8=3$ and $\alpha^{48}=1$, its order $d$ satisfies $d/\gcd(d,8)=6$, forcing $d=48$.
+
+Let $z=\alpha^{n+1}$. A reading of $S_n,A_n$ determines $N=z z^7$ and $D=z-z^7$. The quadratic $x^2-Dx-N=0$ has roots $z,-z^7$, both giving those readings. Since $-1=\alpha^{24}$, the fiber on exponents is exactly the orbit of
+$$
+ n\longmapsto\tau(n)=7n+30\pmod{48}.
+$$
+The fixed exponents satisfy $n\equiv3\pmod8$, giving six singletons and 21 unordered pairs. For any positive shift $h$, an unresolved pair remains unresolved at $n+h$ exactly when $\tau(n)+h=\tau(n+h)\pmod{48}$, or $8\mid h$. Thus every shift with $8\nmid h$ resolves every pair. Fibonacci residues modulo 8 for indices 0 through 11 are $0,1,1,2,3,5,0,5,5,2,7,1$, and the next ordered pair repeats $0,1$. This gives precisely the first line of the table. Only the Hecke coefficient must be sampled at the second point, since $S_{n+h}=3^hS_n+S_h$. For example, $n=0,30$ both read $(0,1)$. Their next Hecke readings are $6,0$ respectively. The exponent $3$ reads $(6,5)$ and is the unique phase with that pair.
+
+## Exactly 21 pairs survive at every power of seven
+
+**PROVED.** At modulus $7^b$, set $R=7^{b-1}$ and $L=48R$. Among the $L$ exponent phases exactly 21 unordered pairs have the same $(S_n,A_n)$. Every other phase gives a singleton. The 42 ambiguous phases all satisfy $n+1\equiv0\bmod R$. A second Hecke sample at distance $h$ resolves all pairs exactly when $8R\nmid h$. For a Fibonacci shift $h=F_j$, the bad indices are precisely
+$$
+ 6\mid j\quad (b=1),\qquad 24\cdot 7^{b-2}\mid j\quad (b\ge2).
+$$
+
+Work in $(\mathbb Z/7^b)[X]/(X^2+X+3)$, with conjugation interchanging $\alpha,\beta$. Here $\alpha\beta=3$, $\alpha-\beta$ is a unit, and the residue field is $\mathbb F_{49}$. Since $3^6-1=7\cdot104$, the order of $3$ is $6R$. The order of $\alpha$ reduces to 48 modulo 7, divides $48R$ by binomial lifting, and is a multiple of $6R$ by the norm. Consequently it equals $48R$.
+
+Write $z=\alpha^{n+1}$ and $z'=\alpha^{m+1}$. Equal readings imply equal norms and equal differences from their conjugates. Thus $\zeta=z'/z$ is norm one and its order divides 8, since $6R\mid m-n$. For a distinct phase, $\zeta-1$ is a unit, because reduction is injective on the subgroup of order 8. The equality of differences then gives
+$$
+  (\zeta-1)(z+\zeta^{-1}\bar z)=0,\qquad z'=-\bar z.
+$$
+It follows that $(\beta/\alpha)^{48(n+1)}=1$. The exact Hecke recurrence gives $A_{47}\equiv21\bmod49$, so $\beta^{48}-\alpha^{48}=(\beta-\alpha)A_{47}$ is divisible by 7 exactly once. Binomial lifting shows $(\beta/\alpha)^{48}$ has order $R$, forcing $R\mid n+1$. This is the extra information that most phases acquire at higher precision.
+
+Within $n+1=Rk$, $z$ belongs to the subgroup of order 48 generated by $\alpha^R$. Its reduction identifies this subgroup with $\mathbb F_{49}^\times$. Each residue has a unique lift solving $x^{48}=1$, as the derivative is a unit. Hence conjugation on the subgroup is the seventh power. In its coordinate $k\bmod48$, replacements with the same reading are exactly $k\mapsto 24+7k$. There are six fixed points, proving the count of 21 pairs at every depth.
+
+For a pair to remain ambiguous after a shift, the new indices must again be in the subgroup, so $R\mid h$. Within that subgroup, translation by $h/R$ commutes with the displayed replacement precisely when $8\mid h/R$. The second aliquot observation is again determined by the first. Finally the Fibonacci matrix $B$ from the last section satisfies $B^8=13I+21B$, and $F_1,\ldots,F_7$ are nonzero modulo 7. The off-diagonal entry of $(13I+21B)^u$ gives $v_7(F_{8u})=1+v_7(u)$. Combining this with $8\mid F_j\iff 6\mid j$ proves the index rule.
+
+## An inverse at every power of eleven
+
+Put $\lambda=-1/2$ over the 11-adic integers and
+$$
+ M=\begin{pmatrix}-1&-3\\1&0\end{pmatrix},\qquad D=M-\lambda I.
+$$
+Then $D^2=-11I/4$, $A_n=(M^n)_{11}$, and $D_{11}=\lambda$. Modulo 11, $A_n=(n+1)\lambda^n$ and $\lambda=5$ has order 5. The companion identity $M^5=M-15I=D-31I/2$ gives
+$$
+ M^{55}\equiv I+11D\pmod{121}.
+$$
+Indeed $-31/2\equiv1\pmod{11}$, so its eleventh power is 1 modulo 121. The linear binomial term contributes $11D$. All intermediate terms of higher degree include a factor from $D^2$ and a multiple of 11 from the binomial coefficient. The last term $D^{11}$ is also zero modulo 121. Raising to powers of 11 now gives $M^{5\cdot11^t}\equiv I+11^tD\pmod{11^{t+1}}$ for every $t\ge1$. As $M^nD\equiv\lambda^nD\pmod{11}$, this gives
+$$
+ A_{n+5\cdot11^t}-A_n\equiv11^t\lambda^{n+1}\pmod{11^{t+1}}.
+$$
+For $t=0$ the same congruence follows directly from $A_n\equiv(n+1)\lambda^n$. Iterating a number of such shifts coprime to 11 gives the exact isometry
+$$
+ v_{11}(A_{n+5d}-A_n)=v_{11}(d)\qquad(d\ge1).
+$$
+It follows that $k\mapsto A_{i+5k}\bmod11^r$ permutes $\mathbb Z/11^r$ for every fixed $i=0,\dots,4$. Since $3=\lambda^2\bmod11$ has order 5, $S_n\bmod11$ selects $i$. Each missing base-11 digit can be decoded by the displayed first-difference congruence. By itself $S_n\bmod11^r$ has period $5\cdot11^{\max(0,r-2)}$, by $3^5-1=2\cdot11^2$ and binomial lifting. The Hecke reading detects both digits lost to this base-3 Wieferich congruence when $r\ge2$.
+
+Now retain two Hecke samples at distance $h\ge1$. Matrix multiplication gives
+$$
+ A_{n+h}=A_hA_n-3A_{h-1}A_{n-1}.
+$$
+For every positive $h$, $v_{11}(A_{h-1})=v_{11}(h)$. Indeed expanding the root formula for $A_{h-1}$ about $\lambda$ gives the first term $h\lambda^{h-1}$. The odd terms $k\ge3$ contain $\binom hk(-11/4)^{(k-1)/2}$, of valuation at least $v_{11}(h)-v_{11}(k)+(k-1)/2>v_{11}(h)$.
+If $11^r\nmid h$, two exponents with the same two samples must therefore also agree on $A_{n-1}\bmod11$. Since $A_n-\lambda A_{n-1}\equiv\lambda^n\pmod{11}$, the phase $n\bmod5$ agrees, and the isometry recovers the entire exponent. If $11^r\mid h$, the second sample is determined by the first, which occurs once in each of the five different phases.
+
+For the requested exponent $61$, take $j=2$ so $F_j=1$. Its mod-7 pair $(1,1)$ allows exponents $13$ and $25$ modulo $48$. The next Hecke readings are $4$ and $2$ respectively, so the observed $4$ selects $13$. Modulo $121$, the Hecke pair is $(46,79)$, selecting $61\bmod605$. Together these recover $61\bmod29040$. They measure the tournament join with count $3^{61}$.
+
+## Translating the resolution criterion into Fibonacci positions
+
+The Fibonacci matrix $B=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ satisfies
+$$
+ B^{10}=I+11\begin{pmatrix}8&5\\5&3\end{pmatrix}.
+$$
+The only zero among $F_0,\ldots,F_9\bmod11$ is $F_0$. Reading the upper right entry of $B^{10u}$ shows $v_{11}(F_{10u})=1+v_{11}(u)$ for $u\ge1$, by expanding the indicated power and observing the leading unit 5. Thus $11^r\mid F_j$ exactly when $10\cdot11^{r-1}\mid j$.
+
+For an entire Zeckendorf word $n=\sum e_jF_j$, its selected positions act successively by $M^{F_j}$ on the Hecke vector and by $x\mapsto3^{F_j}x+(3^{F_j}-1)/2$ on the aliquot register. Adjacent-position normalization preserves both registers, since $F_j+F_{j+1}=F_{j+2}$. The positions of individual weights in the one-sample mixed reader at $11^r$ have least period $20\cdot11^{r-1}$. Its injectivity identifies singleton readings with $F_j\bmod 5\cdot11^r$. Consecutive Fibonacci residues determine $B^j$. The matrix $B$ has order $10\cdot11^{r-1}$ modulo $11^r$ by the preceding computation and order 20 modulo 5, where its fifth power is $3I$ and its previous positive powers are nonscalar. The least common multiple gives the assertion. This distinction between digit position $j$ and exponent $n$ matters already at depth one, where the two periods are 20 and 55.
+
+The finite cyclic Fibonacci quotient in [THM-4592, eleven squares](../../../01-canon/theorems/THM-4592-the-eleven-squares-fibonacci-torus-is-the-period-five-collatz-cycle-set.md) evaluates its shift at $4\bmod11$. Here its square is exactly the ramified root $5\bmod11$, and its fourth power is the aliquot multiplier $3\bmod11$. The integer digits above use the ordinary, noncyclic convention of the [Zeckendorf guard automaton](../zeckendorf_guard_automaton_20261003.md). The prime-power formula is the part inherited from [THM-4805, aliquot sources](../../../01-canon/theorems/THM-4805-aliquot-sources-of-2-5-7-21-twin-prime-collisions-the-powers-and-doublings-chain-structure-and-abc-hits-on-the-row-of-one.md), and the modular form is shared with the [level-11 torsion flags](../schoenfeld_level11_torsion_flags_20261129/README.md).
+
+**FINITE-EXACT companion.** From this directory run `python3 DIGITS_check.py`. The program enumerates every phase through $7^5$ and every shift at $7$ and $7^2$. It also enumerates all phases at $11^r$, $r=1,2,3$, checks both successful and blind shifts, and independently checks the Fibonacci index criterion over complete position periods.
