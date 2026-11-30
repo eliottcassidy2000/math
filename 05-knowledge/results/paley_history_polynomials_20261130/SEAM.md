@@ -17,7 +17,7 @@ Three consequences hold without symmetry assumptions. For a fixed first history 
 
 ## Two integer statistics suffice at an arc-transitive base
 
-**PROVED.** Let $B$ be arc-transitive of order $p>1$, put $H(B)=pt$, and write its one-apex response for any $k$-element outgoing set as $H(B)+d k(p-k)$. Let $S_{ij}=1$ on old arcs and $-1$ on their reverses, with zero diagonal. Then
+**PROVED.** Let $B$ be arc-transitive of order $p\ge3$, put $H(B)=pt$, and write its one-apex response for any $k$-element outgoing set as $H(B)+d k(p-k)$. Let $S_{ij}=1$ on old arcs and $-1$ on their reverses, with zero diagonal. Then
 $$
  D=(2t+(p-1)d)(|y|-|x|)+(2d-4t)x^TSy .
 $$
