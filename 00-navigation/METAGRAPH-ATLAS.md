@@ -61,6 +61,9 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
   even axes are free); K(2I) = 30 (±-descent). Source: THM-870.
 
 ## 4. Edges and layers (the flip structure)
+
+- **PROVED + FINITE-EXACT.** At fixed tetrahedral height, independently writable Hamiltonian closing arcs encode a finite unit-contact graph and an unknown-bias coin tape. Public stopping-time fairness forces a unique dyadic schedule under the twice-run deadline. [Combined construction](../05-knowledge/results/hadwiger_pollock_closing_bits_20261129/README.md) · [Forty-point contact certificate](../05-knowledge/results/hadwiger_pollock_closing_bits_20261129/COLOR.md)
+
 - Waggly = all Hamming layers d = 1..m; wiggly = d = 1; blue/black = d = m (CLAUDE.md canon).
 - H-gradient: mostly increasing, level edges 0,0,1,15,136 (n=3..7), H-decreasing exist n ≥ 7.
 - Mod-16 selection on the d = m flip layer: THM-790 (a FLIP-layer rule, not a level rule).
