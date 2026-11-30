@@ -1,0 +1,2 @@
+19872 standalone and 19224 persistent ordered wheel witnesses with fixed Hamilton circuits.
+11521 one-vertex nested tape witnesses.
