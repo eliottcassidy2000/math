@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+A positive signed Collatz trajectory can traverse the first blue gate on the eighth-wedge board exactly at base-two primitive-root primes for a fixed sign or strict alternation. Choosing signs freely adds 7 and 17. Reflected products decode every first-gate Hamilton path and select its blue incidence. [Wedge, directed arithmetic and class constructions](../05-knowledge/results/blue_gate_collatz_octant_20261130/README.md)
+
 - Three independently additive physical gains of two are impossible through ten vertices. Two strong nine-site squares cross 2048. Every positive integer starts an exact rooted-path and Hamilton-cycle gain-two cube; a binary selector uses 125 vertices at the exponent-61 perfect crossing. No ordinary gain-two cube can start at 2047 or below at any order. At order nine, three disjoint flips realize 111, 113, 115, 117 in one order, and lose those increments on reordering. A single growing homogeneous port has a sharp square-root obstruction at the Euclid midpoints. [Gain-two squares, detour cubes and the perfect-number inverse](../05-knowledge/results/nine_wedge_cube_e61_20261129/README.md)
 
 - Pairing the ten edges of the regular pentagon by their tails identifies 1,024 labeled tournaments with the signed lifts of the 32 square-sum signatures. A signature of weight \(w\) gives mean Hamiltonian path count \((15+6w)/4\) and exactly \(6-w\) elliptic section heights. The all-order average is supported on linear forests of paired wedges. [Hyperelliptic signs, torus knots and path-count distributions](../05-knowledge/results/hyperelliptic_kernel_catalan_20261129/README.md)
