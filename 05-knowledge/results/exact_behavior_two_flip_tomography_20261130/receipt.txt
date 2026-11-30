@@ -1,0 +1,3 @@
+Incident-pair sign and margin checks: 31512
+Raw tournament Walsh coefficients checked: 1096
+One-flip collision: 4-vertex masks 2 and 9; two flips separate them.
