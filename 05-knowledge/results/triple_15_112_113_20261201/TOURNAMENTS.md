@@ -1,0 +1,21 @@
+# What 15, 112 and 113 count for tournaments
+
+## Ordinary directed Hamiltonian paths
+
+**FINITE-EXACT.** Five is the least number of vertices on which the count 15 occurs; seven is the least for 113. In vertex order 0,…,n−1, read the upper triangle row by row, with 1 meaning i→j for i<j. Witness words are `1100110111` on five sites and `111001111011110111111` on seven sites. The first is the regular five-site tournament. On at most three sites the maximum is three. Exhaustive streams at orders 4,5,6,7 have respectively 4,12,56,456 isomorphism types. An ordinary count of 112 is impossible at **every** order by Rédei's oddness theorem. Removing one marked path from the seven-site example does give 112 remaining paths, but choosing that path adds data. [Grinberg–Stanley, The Rédei–Berge symmetric function](https://arxiv.org/abs/2307.05569)
+
+**PROVED, marked nine-site construction.** Take ordered blocks O,I of four vertices each, put every O→I arc in, and add an apex h with I→h→O. Inside each block use its transitive order. Each Hamiltonian path with internal h is described uniquely by the nonempty subset of I preceding h and the nonempty subset of O following h. The two parts of the spine on either side of h must appear in sorted order. These two subset choices suffice for both arcs at h. Hence there are 15 choices on either side, giving 225 internal paths. The two endpoint paths raise the ordinary count to 227. [Prior apex height formula](../chanpak_least_missing_jacobian_20261114/HEIGHT_ENVELOPE.md)
+
+On the nonempty subsets of either marked block, complement each proper subset and fix the whole block. Apply this involution simultaneously to the two choices. The full-full path is the sole fixed point. There are **112 two-element orbits** and **113 orbits altogether**. These are actual orbits of path records under the specified involution. It is extra structure, rather than a symmetry implicit in every tournament. More generally blocks of equal size s give a=2ˢ−1, b=(a²−1)/2 and c=(a²+1)/2. The identity a²+b²=c² follows by subtracting the two squares. In particular, the integral triangle follows from the number of nonempty subsets and a one-fixed-point involution.
+
+## A prescribed 15-cycle, and the field of 113 elements
+
+**PROVED in the earlier enumeration.** Fix one cyclic ordering of 15 labeled sites and require rotation by one step to act as an automorphism. The seven unordered pairs of opposite nonzero differences give 128 orientations. Exactly 112 are prime in the *modular decomposition* sense. This counts tournaments fixed by a specified permutation; it does not count primitive closed walks. [Previous enumeration, § on the prime cycle index](../session79_tournament_enumeration_20261027/PRIME_CYCLE_INDEX.md)
+
+A separate connection to an earlier Hamiltonian path growth calculation uses the ordinary undirected Paley graph on F₁₁₃. The quadratic residues make a symmetric connection set of size 56. Its adjacency A has 27 common neighbors on edges and 28 on nonedges. One direct count uses translation and multiplication by squares to reduce to differences 1 and a fixed nonsquare, then counts the two residue intersections. On the 112-dimensional space perpendicular to constants this gives A²+A=28I. Consequently B=A+5I satisfies
+
+    B²−9B−8I=0.
+
+Both roots (9±√113)/2 occur with multiplicity 56 by rational conjugacy. The positive one is precisely the four-vertex growth multiplier in the alternating floor-unit tournament theorem. The connection is equality of quadratic polynomials and of the associated multiplier. The transfer acts on different states. Multiplication by 15 on the field is a rotation of order four, preserving adjacency because 15 is a square, as 15=2⁷ modulo 113 and 2 is a square modulo 113. [THM-5212, bottleneck-free growth](../../../01-canon/theorems/THM-5212-the-bottleneck-free-growth-bound-floor-units-compose-by-exact-hankel-laws-and-every-bottleneck-free-unit-word-grows-at-least-1.7699-per-vertex.md)
+
+Run `python3 tournaments.py` to count all 9! candidate apex paths and test the two witnesses and Paley intersections. To repeat the minimality search with nauty installed, run `gentourng -q 7 | python3 tournaments.py 7` and repeat for 4,5,6. The independent subset recurrence counts paths by their last vertex and the used vertex set.
