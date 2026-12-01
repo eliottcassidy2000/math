@@ -53,6 +53,8 @@ This builds 650 sites with 4,550 edges: 260 sites already have all 17 internal n
 
 The common-neighbor graph on the right forces g to be an isomorphism between the two unused-distance graphs. Their origin-fixed automorphisms and inter-mask multipliers are checked separately: each isomorphism, after subtracting g(0), is multiplication by a unit congruent to ±1 mod 5. In particular it preserves step 26 up to sign. For any neighboring right sites with difference 26, choose the same d in their two translated five-sets. The corresponding two left sites then also differ by ±26, creating a square. The frozen-contact panel therefore cannot be repaired only at its missing interfaces. Because the three omitted pairs are disjoint, and a retained interface touches at most one of their endpoints, fixing the internal cycles requires unfreezing at least three retained interfaces. This last bound concerns the displayed panel, not a general lift.
 
+A [subsequent product construction](../moore_three_tournament_orders_20261130/README.md) puts the quotient and a Hoffman–Singleton graph on the same fifty sites. Its improved internal packet and inter-packet matchings give an explicit 39,065-edge partial lift containing that graph as an induced transversal.
+
 ## Replay
 
 ```sh
