@@ -1,0 +1,1 @@
+{'pages': 35, 'integer_values': 184, 'decimal_and_label_values': 155, 'commit_count': 31829, 'candidate_blob_versions': 53003, 'scanned_blob_versions': 47527, 'skipped': 5476, 'integers_with_blob_hits': 164, 'integers_with_any_hit': 164}
