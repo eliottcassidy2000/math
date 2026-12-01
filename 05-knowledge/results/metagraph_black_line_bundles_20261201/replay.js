@@ -1,6 +1,6 @@
 "use strict";
 const check=(p,msg)=>{if(!p)throw Error(msg||"check failed")};
-function study(n){
+function study(n, visit=()=>{}){
   const pos=Array.from({length:n},()=>Array(n).fill(-1)), pairs=[];
   for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){
     pos[i][j]=pairs.length;pairs.push([i,j]);
@@ -55,6 +55,7 @@ function study(n){
     hist[t]=(hist[t]||0)+1;
     signedBundles+=+(e.m[0]>0)+ +(e.m[1]>0);
     const detail={...e,sizes:[size[e.a],size[e.b]],converses:[bar(e.a),bar(e.b)]};
+    visit(detail);
     if(e.m[0]&&e.m[1])opposite.push(detail);
     if(t>=max)top.push(detail);
   }
@@ -115,4 +116,5 @@ function run(){
  for(const [n,a,b,k] of [[6,29,29,2],[6,29,43,2],[6,42,92,4],[6,42,106,3],[7,921,1340,4],[7,921,1429,4]])check(align(n,a,b)[5]===k,"independent alignment count");
 }
 
-run();
+if(require.main===module)run();
+module.exports={study,align};
