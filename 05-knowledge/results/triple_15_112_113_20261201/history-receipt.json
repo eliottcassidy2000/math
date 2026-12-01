@@ -1,0 +1,119 @@
+{
+  "excluded_unique_blobs": {
+    "binary": 980,
+    "oversize": 33
+  },
+  "head_blob_paths": 174633,
+  "head_literal_paths": {
+    "05-knowledge/results/collatz_mod6_20260917_pythagorean_semicircle.md": [
+      35,
+      "list"
+    ],
+    "05-knowledge/results/collatz_mod6_20260917_pythagorean_semicircle.out": [
+      17,
+      "list"
+    ],
+    "05-knowledge/results/lrc14_inactive_signature_deck_surgery_thm4282/components/index367/results/analyze_full421_signatures.out": [
+      120,
+      "list"
+    ],
+    "05-knowledge/results/moore_zero_set_centered_pythagorean_20261201/README.md": [
+      39,
+      "list"
+    ],
+    "05-knowledge/results/moore_zero_set_centered_pythagorean_20261201/verify.py": [
+      52,
+      "list"
+    ],
+    "05-knowledge/results/native_guard_moves_farey_20261023/README.md": [
+      246,
+      "list"
+    ],
+    "05-knowledge/results/native_guard_moves_farey_20261023/farey/FAREY_MASSES_AND_NATIVE_CONDUCTANCE.md": [
+      181,
+      "list"
+    ],
+    "05-knowledge/results/native_guard_moves_farey_20261023/farey/check.py": [
+      189,
+      "list"
+    ],
+    "05-knowledge/results/native_guard_moves_farey_20261023/farey/receipt.json": [
+      158,
+      "list"
+    ],
+    "05-knowledge/results/overnight_research_20261029/involution_root_extensions.json": [
+      1,
+      "list"
+    ],
+    "05-knowledge/results/residue_290_transport_20261102/machines/RESULT.md": [
+      61,
+      "list"
+    ],
+    "05-knowledge/results/residue_290_transport_20261102/machines/check.py": [
+      178,
+      "list"
+    ],
+    "05-knowledge/results/session257_permutohedron_squares_20261111/gram/results.json": [
+      430,
+      "list"
+    ],
+    "05-knowledge/results/session45_injective_multisource_moves_20261023/balanced-circuits/image_witnesses.json": [
+      102087,
+      "list"
+    ],
+    "05-knowledge/results/square_sum_contact_step_bound_20261019.json": [
+      112,
+      "list"
+    ],
+    "05-knowledge/results/twin_pythagorean_124_20261026/arithmetic/check_arithmetic.py": [
+      229,
+      "list"
+    ],
+    "05-knowledge/results/twin_pythagorean_124_20261026/tree/RESULT.md": [
+      211,
+      "list"
+    ]
+  },
+  "head_path_counts": {
+    "112": 6447,
+    "113": 5669,
+    "15": 54321,
+    "all_three_somewhere": 1995,
+    "text": 173467,
+    "triple_pattern": 17
+  },
+  "historical_only_literals": [
+    [
+      "05-knowledge/results/collatz_mod6_20260917_pythagorean_semicircle.md",
+      "32718687387b22a36e1f128f9323a1519509915f",
+      35,
+      "list"
+    ],
+    [
+      "05-knowledge/results/collatz_mod6_20260917_pythagorean_semicircle.out",
+      "e531c103f8f35c7a0a68444557e04b083c210000",
+      17,
+      "list"
+    ]
+  ],
+  "historical_unique_blob_counts": {
+    "112": 24144,
+    "113": 25768,
+    "15": 73132,
+    "all_three_somewhere": 19304,
+    "text": 167401,
+    "triple_pattern": 19
+  },
+  "reachability_missing": 0,
+  "recovered_historical_blob_ids": [
+    "2ff8943a0553014edc1f1fc7735e59e93c5a6e7d",
+    "669be2d8ba6e98cfbf0bc6e84dcf421a3a803d76",
+    "7c27196a504929e0599dae6127c811c53a920482",
+    "82b800b62ed44f171a72fe89aca1129b5eaa7c7e",
+    "843566e8eeea8bccd3b447740f0d8d6f34f04d38",
+    "e063af0fcaf13120ca5280e8528596cc3b126e1d",
+    "e4fa942aa3c22b991ef3523b9b10053e13e543c9"
+  ],
+  "shallow": false,
+  "tip": "ce1a6599dda77fb95e06a0f03311298d54882931"
+}
