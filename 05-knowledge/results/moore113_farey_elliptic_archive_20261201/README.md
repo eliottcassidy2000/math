@@ -72,3 +72,7 @@ Ordinary Collatz gives τ(27)=111 and consequently τ(54)=112, τ(108)=113 and �
 Archive method: searched the indexed shared math repository for the compact, spaced and Unicode triple, then filtered individual number searches using mathematical terms and inspected source passages. The catalogue covers the dated sessions linked above, not deleted revisions, inaccessible private repos, or every bare numeric hit. The links with the strongest exact transfers are the elliptic three-square carrier and the Farey pair recovered from a Moore transposition.
 
 Run `python3 verify.py` for the finite checks and literal tournament witnesses.
+
+## Two further exact checks
+
+The October unit-circle archive leads to a **different** Petersen at 113: the Gaussian square of 8+7i splits the standard norm, giving a 112-direction triangle-free host with an induced Petersen that lifts to every 113-adic level. [Ten points, determinant, and lifts](SPLIT-CIRCLE.md). Separately, the route-energy argument now proves a stronger gap: for a triangle-free degree-57 candidate, nonzero means at least **62 squares**. [Square incidence and wedge certificate](SQUARE-GAP.md).
