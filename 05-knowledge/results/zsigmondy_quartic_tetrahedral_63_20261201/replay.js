@@ -102,3 +102,20 @@ let bDeg={}; for(let x=1;x<64;x++){
 }
 assert(bDeg[1]===9&&bDeg[2]===27&&bDeg[4]===27);
 console.log("four spreads: 57 distinct triples, multiplicities",h,"mask degrees",bDeg);
+
+// Field witness with primitive polynomial z^6+z+1.
+function fmul(a,b){let x=0;while(b){if(b&1)x^=a;a<<=1;if(a&64)a^=67;b>>=1;}return x;}
+let powers=[1];for(let i=1;i<=63;i++)powers.push(fmul(powers[i-1],2));
+assert(powers[63]===1&&new Set(powers.slice(0,63)).size===63);
+const E=new Set([0,...powers.slice(0,63).filter((_,i)=>i%9===0)]);
+assert(E.size===8&&[...E].every(x=>[...E].every(y=>E.has(x^y)&&E.has(fmul(x,y)))));
+const F=new Set([0,1,powers[21],powers[42]]);
+assert([...F].every(x=>[...F].every(y=>F.has(x^y)&&F.has(fmul(x,y)))));
+const C=new Set([...E].filter(Boolean).flatMap(u=>[...F].filter(Boolean).map(v=>fmul(u,v))));
+assert(C.size===21);
+assert(new Set([0,1,2].flatMap(k=>[...C].map(x=>fmul(x,powers[k])))).size===63);
+assert(64-new Set([...E,...F]).size===54);
+const diagrams=new Set();
+for(const z of spreads)for(const L of z)if(L.split(",").map(Number).some(x=>pairs.every(e=>(x>>e[0]&1)===(x>>e[1]&1))))diagrams.add(L);
+assert(diagrams.size===13);
+console.log("field controls: 3 Fano packets, 54 exact-degree-six points, 13 common-F2 carrier triples across marks");

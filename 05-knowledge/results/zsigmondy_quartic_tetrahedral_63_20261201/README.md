@@ -52,6 +52,17 @@ The partition depends on the marked vertex, in an exact way. When the mark moves
 
 For example, for a support of size two one gets three lines from each mark; each of these is identified with its counterpart for one other mark (conjugate both occupied coordinates or neither). On full support none are identified. Each of the 9 single-coordinate masks is on one line, the 27 masks of support two are on two lines each, and the 27 full-support masks are on four lines each. On full support, write the three $\mathbb F_4^\times$ phases as exponents in $\mathbb F_3^3$: the 36 triples are the affine lines in the four body-diagonal directions $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$. This is a concrete **57-object alphabet** obtained by forgetting the mark, not a degree-57 Moore adjacency. For instance the graph joining these triples by nonempty intersection has three isolated coordinate-axis triples. Compare the earlier [15 binary labels and fivefold spread](../moore_nested_torsion_list_codec_20261201/README.md): both record a phase inside a line, but their spread dimensions are different.
 
+### The subfield explanation inside the same 63 masks
+
+For a chosen mark, identify the three field coordinates with $\mathbb F_{64}$ by choosing an $\mathbb F_2$-basis of its $\mathbb F_8$ subfield. It is an $\mathbb F_4$-basis too: if a dependence has coefficients $a_i+\omega b_i$ with $a_i,b_i\in\mathbb F_2$, a nonzero $b$ part would put $\omega$ in $\mathbb F_8$, impossible. Then
+$
+\mathbb F_8^\times\mathbb F_4^\times
+\subseteq\mathbb F_{64}^\times
+$
+has size $7\cdot3=21$, since the subfields intersect in $\mathbb F_2$. Its three cosets partition all 63 nonzero masks. Projectively each coset consists of seven points of a copy of the Fano plane, obtained from $\mathbb F_8$ as a three-dimensional binary subspace. This is the [Baer-plane pattern in the archive](../../../05-knowledge/results/baer_partitions_deep_88.out), now synchronized with the six edge bits.
+
+Zsigmondy's exception does **not** mean that no element has exact field degree six. The union of proper subfields is $\mathbb F_4\cup\mathbb F_8$ with ten elements including zero, leaving 54 exact-degree-six elements and nine Frobenius orbits of size six. Their possible orders are $9,21,63$, with counts $6,12,36$. In particular the missing primitive *prime* is not a missing degree or a missing phase. In the underlying binary mask space, the seven nonzero masks which toggle both edges or neither in each opposite pair do not depend on the mark. The four spreads give four versions of their seven-line Fano packet; across them these account for exactly **13** distinct lines (three axes, two per two-coordinate support, and four on full support).
+
 ## 4. Four vertex bits plus six arc bits: an arithmetic quartic array
 
 The [earlier Legendre tournament](../analogy_reduction_atlas_20261025/QR_TOURNAMENT.md) orients distinct primes $p_i,p_j\equiv3\bmod4$ by the sign $S_{ij}=(p_i/p_j)$. Quadratic reciprocity makes $S$ skew off-diagonal. In each such residue field the fourth-power test gives exactly the same bit (squaring is a permutation of its odd-order square subgroup). There is one natural supplementary bit at each vertex, $d_i=(2/p_i)$, distinguishing $3$ from $7\bmod8$. Thus
