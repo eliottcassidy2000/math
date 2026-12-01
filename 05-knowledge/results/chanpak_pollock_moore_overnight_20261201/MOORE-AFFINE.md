@@ -36,3 +36,10 @@ Thus the 14-branch design is not forced to complete by this argument; rather, if
 ### Small controls: the non-flat case is real
 
 The same hollow-table test makes sense over every odd prime \(p\), with \(p+1\) branch labels. Gauging row zero and column zero and the entry \((1,2)\) to zero fixes a spanning tree in the bipartite position graph. The replay enumerates every normalized labelled table by rejecting any completed off-diagonal rectangle whose alternating sum vanishes. Over \(\mathbb F_3\) there are 22, of which 2 are flat and 20 connected. Over \(\mathbb F_5\) there are 960, **all connected**. Thus collision-free affine transport does not force missing cliques, even at a prime directly below the order-6 projective-plane obstruction. These controls are partial incidence designs only; neither proves the existence of a valid table at 13 or its extension to a Moore encoding.
+
+
+### A circulant \(14\)-branch table is impossible
+
+An especially short ansatz takes \(b_{ij}=f(j-i\bmod14)\) in one cyclic order of the branches. It needs only 13 residues as unknowns. For each \(1\le d\le7\), the \(12\) differences \(f(k)-f(k-d)\), with \(k\notin\{0,d\}\), must be distinct. Larger \(d\) impose the same constraints with the signs reversed. Each collision is a homogeneous linear equation to avoid in the 13 residues.
+
+The exact replay fixes \(f(1)=0\) by translation and normalizes the first later nonzero value to 1 by multiplication (the all-zero map cannot work). At each step it forbids a value if it would complete a violating equality; it checks all constraints on any completed assignment. Every normalization and branch is included. The search visits 270,840 nodes, below its 800,000 guard, and finds no table over \(\mathbb F_{13}\). Analogous searches find tables over \(\mathbb F_3,\mathbb F_5\) and rule out the circulant restriction over \(\mathbb F_7\). This rules out a literally circulant table in the **branch labels** after the affine slope normalization; it does not rule out general hollow tables, nor the distinct cyclic shift symmetry of the **slot labels** established by affine reduction. Run `node affine-circulant-replay.js`.
