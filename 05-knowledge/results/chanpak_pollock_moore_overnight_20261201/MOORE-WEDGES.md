@@ -1,0 +1,20 @@
+# A wedge bound for the order-54 incidence ansatz
+
+This strengthens the 7,490-edge lower bound from the [joint word and remote-edge note](https://github.com/eliottcassidy2000/math/tree/880d18c770511272e967e2e4e6228fe4c24efdcc/05-knowledge/results/moore_joint_word_trade_aliquot_20261201). It applies to completions of that ten-fibre cyclic contact model, not to arbitrary hypothetical Moore graphs.
+
+Assume a degree-57 completion exists using the exact 50 normalized contact words over Z/54. Write R for the 2,700 remote vertices and S for the 540 shell sites. Write sigma for simultaneous translation by 27, acting freely on R and S, and fixing the Petersen core. The contact incidence and all incident edges at core and shell sites are preserved by sigma, though the remote edges need not be. Say a remote x is good if its remote adjacency row is the same in C and P C P^-1, where P is the permutation matrix of sigma; write G for the good set and g=|G|. The remaining b=2700−g vertices are bad. Goodness is unchanged under sigma, so g is even.
+
+1. Two mates x and sigma(x) have no shared shell site, because all ten contact coordinates differ by 27, and neither is adjacent to a core vertex. If x is good but not adjacent to its mate, their unique common neighbor z must be remote. Goodness at both ends would make sigma(z), distinct from z, also a common neighbor. Thus good mates are adjacent.
+2. If x and y are good and are in different mate pairs, an edge xy and its image, together with the two mate edges, would give a 4-cycle. Hence the subgraph on G consists precisely of its g/2 mate edges. Each good vertex has remote degree 47, and therefore has 46 bad neighbors.
+3. For each bad remote y let d_y be the number of its good neighbors; for each shell site s let r_s count its good contacts. Two nonmate good vertices are nonadjacent, with exactly one common neighbor. No good vertex can provide it, since each good vertex has only one good neighbor. No core vertex can provide it. Two mates have no common neighbor, since they are adjacent and the graph has girth five. Counting the good pairs by their unique common neighbor gives the exact identity
+
+       sum_bad choose(d_y,2) + sum_shell choose(r_s,2) = g(g−2)/2.
+
+   Moreover sum_bad d_y=46g and sum_shell r_s=10g. For g>0, also b>0 by step 2. Cauchy on the two degree lists yields
+
+       (46g)^2/(2700−g) + (10g)^2/540 − 56g ≤ g(g−2).
+
+   Equivalently 22g²−810g−3,936,600≤0. This polynomial is positive at 442 and increasing from there, so the even g is at most 440. In particular at least 2,260 remote rows disagree with their reflection.
+4. The previous coordinate-trade lemma now applies at each bad row. For two completions on the same incidence board, the multiset of neighbor contact values in each coordinate is identical by the length-two slot condition. Every removed neighbor must find a newly inserted neighbor agreeing with it in each of the ten coordinates. Two different remote words agree in at most one coordinate, so these ten inserted neighbors must all be different. Thus a changed row loses at least ten neighbors. Each changed edge touches two bad rows and is counted twice, yielding at least 2,260·10/2 = 11,300 remote edges whose reflected edges are absent. The symmetric difference of C and its reflection consequently comprises at least 22,600 edges.
+
+The exact integer convexity check at g=440 leaves only 40 spare wedges above the balanced degree lower bound: d_y would be 8 or 9 with sum 20,240 if balanced, and r_s would be 8 or 9 with sum 4,400. Any proposed completion near equality must also satisfy the pointwise identity X_B d = g 1 − (B+2I)r, where B is the shell adjacency and X_B the incidence restricted to bad remotes. Indeed the slot law on good columns accounts for one contact of each vertex itself, one via its good mate (whose aggregate contact counts equal r because G is invariant), B r via shell routes, and X_B d via bad remote routes. This imposes the actual shell-label alignment beyond the scalar wedge count. Whether it improves 11,300 further is open.
