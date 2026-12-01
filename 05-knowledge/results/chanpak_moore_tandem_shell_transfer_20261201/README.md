@@ -1,0 +1,10 @@
+# Tandem Chan–Pak and degree-57 session: nonhomogeneous contacts and phase-blind collisions
+
+**December 1, 2026.** A sequence of exact tests rather than a claim to resolve either open problem.
+
+1. The [Chan–Pak leg](CHAN-PAK.md) replaces the chain in the previous sevenfold pair by an arbitrary tournament, giving $H+6F_2$ and its sevenfold companion. This supplies 38 paired prime targets at filling order at most seven. The ordered-join and colored cycle-pack viewpoints both compute the coordinates.
+2. The [Moore leg](MOORE.md) then holds the whole boundary transfer rather than just its totals. Around an induced Petersen, each two-fibre table is a complement of four matchings; the 2700-site remote graph is forced to be connected with nonprincipal eigenvalues of absolute value at most 8. Around an induced Hoffman–Singleton, remote components have sizes divisible by 50, and each boundary site touches them proportionally. This reproduces the four pentagons outside a pentagon's shell in the standard smaller example.
+3. Bringing the boundary viewpoint back, the same pair of seeds is not proportional in its second readout. More strongly: **no substitution of a single homogeneous module can produce seven times that module's own path count.** This closes one attempted route from a witness for $p$ to a witness for $7p$, without excluding nonhomogeneous constructions.
+4. Going back to Moore, a phase-blind order-three quotient now has a precise acceptance test: solve linear shift equations, then avoid specified hyperplanes. The local $K_4$ example meets every route budget but cannot lift. The proof works as a $K_{m+1}$ obstruction among regular orbits for abelian groups of order $m\ge3$.
+
+Run **node replay.js** for the exact count and small-graph controls, and **node phase-compiler.js** to replay the positive Petersen and negative $K_4$ charts. The latter also exports a sparse reference compiler for the moved-orbit checks. Research leads: search for two-port tournament signatures with a nonhomogeneous cut; incorporate the clique filter and zero-form certificates in the next phase-blind graph solver before attempting individual placements.
