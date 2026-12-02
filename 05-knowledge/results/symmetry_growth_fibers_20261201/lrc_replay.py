@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations, product
 
 
@@ -134,6 +135,13 @@ def check_abstract():
 
 
 
+def cross_parent_disjoint(clock):
+    """Normalize the first speed to 1, which samples every pair ratio."""
+    modulus = clock.n // clock.p
+    return [w for w, mask in zip(clock.units, clock.masks)
+            if folded(w, modulus) != 1 and not (mask & clock.masks[0])]
+
+
 def mixed_clock_test(p, depth):
     """Check every signed speed subset with at most p active rows in a small shell."""
     n = p**depth
@@ -161,13 +169,95 @@ def mixed_clock_test(p, depth):
             tested += 1
     return tested
 
+
+def rank_over_rationals(rows):
+    basis = {}
+    for row in rows:
+        remainder = list(map(Fraction, row))
+        for pivot, earlier in sorted(basis.items()):
+            multiple = remainder[pivot]
+            remainder = [x - multiple * y for x, y in zip(remainder, earlier)]
+        pivot = next((i for i, x in enumerate(remainder) if x), None)
+        if pivot is not None:
+            scale = remainder[pivot]
+            basis[pivot] = [x / scale for x in remainder]
+    return len(basis)
+
+
+def check_triple_relations(depth):
+    p = 7
+    n = p**depth
+    parent = n // p
+    speeds = [1 + j * parent for j in range(p)] + [2]
+    rows = []
+    triples = list(combinations(range(8), 3))
+    for indices in triples:
+        witnesses = {}
+        for coeffs in product(range(-3, 4), repeat=3):
+            value = sum(c * speeds[i] for i, c in zip(indices, coeffs)) % n
+            if value % parent == 0:
+                witnesses.setdefault(value // parent, coeffs)
+        check(set(witnesses) == set(range(7)))
+        row = [0] * 8
+        for i, c in zip(indices, witnesses[1]):
+            row[i] = c
+        check(sum(c * w for c, w in zip(row, speeds)) % n == parent)
+        rows.append(row)
+    rank = rank_over_rationals(rows)
+    check(rank >= 6)
+    return len(triples) * 6, rank
+
+
+def template_covers(p, h, slopes, digits):
+    modulus = p**h
+    radius = Fraction(1, 2 * p)
+    for u in range(1, modulus):
+        if u % p == 0:
+            continue
+        offsets = [Fraction(d * u, modulus) for d in digits]
+        endpoints = {Fraction(0), Fraction(1)}
+        for a, offset in zip(slopes, offsets):
+            for j in range(abs(a)):
+                for sign in (-1, 1):
+                    endpoints.add(((sign * radius - offset + j) / a) % 1)
+        cuts = sorted(endpoints)
+        probes = cuts + [(x + y) / 2 for x, y in zip(cuts, cuts[1:])]
+        for t in probes:
+            phases = [(a * t + offset) % 1 for a, offset in zip(slopes, offsets)]
+            if all(min(x, 1 - x) > radius for x in phases):
+                return False
+    return True
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--deep", action="store_true", help="include the denominator 7^5")
     args = parser.parse_args()
     print("abstract sections by period order", check_abstract())
+    check(6 * 84**3 < 11 * 3**12)
+    for depth in (2, 5, 8):
+        print("triple digit certificates, depth, nonzero targets, rank",
+              depth, *check_triple_relations(depth))
+    templates = [
+        (7, 1, [1] * 7 + [2], list(range(7)) + [0], True),
+        (7, 1, [1, 2, 3, 4, 5, 6, 8, 10], [0] * 8, False),
+        (3, 2, [1, 1, 2, 1], [0, 1, 1, 2], False),
+    ]
+    for p, h, slopes, digits, expected in templates:
+        actual = template_covers(p, h, slopes, digits)
+        check(actual == expected)
+        print("closed circle template, prime, height, slopes, result", p, h, slopes, actual)
     for p, depth in [(3, 3), (3, 4), (5, 2)]:
         print("mixed active sets, prime, depth, tested", p, depth, mixed_clock_test(p, depth))
+    for p, depth, hostile in [(3, 2, None), (3, 3, 5), (3, 4, None),
+                              (5, 2, 3), (5, 3, None), (5, 4, None),
+                              (7, 2, 4), (7, 3, None), (7, 4, None), (11, 3, None)]:
+        clock = Clock(p, depth)
+        disjoint = cross_parent_disjoint(clock)
+        check((disjoint[0] if disjoint else None) == hostile)
+        check(all(mask & clock.masks[0] == 0 for w, mask in zip(clock.units, clock.masks)
+                  if w != 1 and folded(w, clock.n // p) == 1))
+        print("cross-parent disjoint ratios, prime, depth, count, first", p, depth,
+              len(disjoint), disjoint[:1])
     c = Clock(7, 2)
     for count, expected in [(7, (3, 0)), (8, (42, 0)), (9, (273, 175))]:
         result = c.census(count)

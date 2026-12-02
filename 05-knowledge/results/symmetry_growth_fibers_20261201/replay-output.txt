@@ -1,0 +1,109 @@
+[arithmetic]
+abstract period tuples verified: 1000
+least odd squarefree terminal: 33 -> 165, period 40, fixed-origin orders 4 -> 2
+extra (), periods [10, 14, 22], fixed-origin multipliers [1, 111, 309, 351, 419, 461, 659, 769]
+extra (71,), periods [10, 14, 22, 70], fixed-origin multipliers [1, 351, 419, 769]
+extra (331,), periods [10, 14, 22, 110], fixed-origin multipliers [1, 111, 659, 769]
+extra (229769,), periods [10, 14, 22, 154], fixed-origin multipliers [1, 309, 461, 769]
+extra (3851,), periods [10, 14, 22, 770], fixed-origin multipliers [1, 769]
+five-vertex types: 33 before 857, 34 through 857
+first four-leaf center: 857/1716, leaves [(3, 8), (19, 18), (199, 22), (521, 26)]
+six-vertex types: 155 before 13397, 156 through 13397
+first five-leaf center: 13397/26796, marks 3,4,7,11,29
+
+[geometry]
+17-dimensional shell sizes: [(0, 1), (4, 34), (8, 800), (9, 1024), (10, 2048)]
+Coordinate group orders through norms 4, 8, 9, 10: [[355687428096000, 14631321600, 3317760, 18432], [355687428096000, 14631321600, 10368, 10368]]
+r=1, dimension=17, 2 distinct patterns, 8 codewords per lattice
+r=2, dimension=65, 4 distinct patterns, 64 codewords per lattice
+r=3, dimension=145, 8 distinct patterns, 512 codewords per lattice
+r=4, dimension=257, 16 distinct patterns, 4096 codewords per lattice
+r=1, dimension=17, 2 distinct patterns, 8 codewords per lattice
+r=2, dimension=33, 4 distinct patterns, 64 codewords per lattice
+r=3, dimension=49, 8 distinct patterns, 512 codewords per lattice
+r=4, dimension=65, 16 distinct patterns, 4096 codewords per lattice
+Repetition 4: line/basis full symmetry order = 10192/9801
+Repetition 5: line/basis full symmetry order = 124032/143143
+
+[lrc]
+abstract sections by period order [(1, 72), (2, 6), (4, 3)]
+triple digit certificates, depth, nonzero targets, rank 2 336 8
+triple digit certificates, depth, nonzero targets, rank 5 336 7
+triple digit certificates, depth, nonzero targets, rank 8 336 7
+closed circle template, prime, height, slopes, result 7 1 [1, 1, 1, 1, 1, 1, 1, 2] True
+closed circle template, prime, height, slopes, result 7 1 [1, 2, 3, 4, 5, 6, 8, 10] False
+closed circle template, prime, height, slopes, result 3 2 [1, 1, 2, 1] False
+mixed active sets, prime, depth, tested 3 3 298
+mixed active sets, prime, depth, tested 3 4 9919
+mixed active sets, prime, depth, tested 5 2 637
+cross-parent disjoint ratios, prime, depth, count, first 3 2 0 []
+cross-parent disjoint ratios, prime, depth, count, first 3 3 2 [5]
+cross-parent disjoint ratios, prime, depth, count, first 3 4 0 []
+cross-parent disjoint ratios, prime, depth, count, first 5 2 3 [3]
+cross-parent disjoint ratios, prime, depth, count, first 5 3 0 []
+cross-parent disjoint ratios, prime, depth, count, first 5 4 0 []
+cross-parent disjoint ratios, prime, depth, count, first 7 2 8 [4]
+cross-parent disjoint ratios, prime, depth, count, first 7 3 0 []
+cross-parent disjoint ratios, prime, depth, count, first 7 4 0 []
+cross-parent disjoint ratios, prime, depth, count, first 11 3 0 []
+49, speeds, covers containing a full fiber, others, first other 7 (3, 0, None)
+49, speeds, covers containing a full fiber, others, first other 8 (42, 0, None)
+49, speeds, covers containing a full fiber, others, first other 9 (273, 175, (1, 2, 3, 4, 5, 10, 11, 18, 24))
+one-extra search, prime, depth, nodes, witness 3 3 4 (1, 4, 5, 7)
+one-extra search, prime, depth, nodes, witness 3 4 30 ()
+one-extra search, prime, depth, nodes, witness 5 2 6 (1, 2, 3, 6, 7, 8)
+one-extra search, prime, depth, nodes, witness 5 3 157 ()
+one-extra search, prime, depth, nodes, witness 7 2 72 ()
+one-extra search, prime, depth, nodes, witness 7 3 687 ()
+one-extra search, prime, depth, nodes, witness 7 4 2316 ()
+one-extra search, prime, depth, nodes, witness 11 2 592 ()
+one-extra search, prime, depth, nodes, witness 13 2 3497 ()
+one-extra search, prime, depth, nodes, witness 7 5 17079 ()
+13-speed example, modulus, safe primitive ticks, first 7 0 []
+13-speed example, modulus, safe primitive ticks, first 49 0 []
+13-speed example, modulus, safe primitive ticks, first 343 24 [38]
+
+[sign]
+All 212 ternary subspaces in dimension 4 realize exactly the 15 partition sign groups.
+All 67 eligible binary sign groups in dimension 5 realized modulo 4.
+Each of 8 graphs on 3 labelled vertices has identical clock and lattice signs and predicted triangle rotations.
+All 24 observation stages in six orders of the three edges verified by minimum residue norms.
+
+[tournament]
+Order-eight classes by (autonomous triangles, five-cycles, paired rotations)
+{(0, 0, 0): 6558, (0, 0, 1): 30, (0, 0, 7): 2, (0, 1, 0): 10, (1, 0, 0): 262, (1, 1, 0): 2, (2, 0, 0): 16}
+cyclic triangle aut 3 counts (1, 0, 0) survival polynomial {2: 1}
+cyclic five aut 5 counts (0, 1, 0) survival polynomial {4: 1}
+Paley seven aut 21 counts (0, 0, 7) survival polynomial {4: 7, 6: -6}
+round seven aut 7 counts (0, 0, 0) survival polynomial {6: 1}
+Checksum control: all 60 erasure patterns for 2 through 5 triples.
+
+[overlap3]
+p=3 k=3 N=27 ratios=6 mask=3 min=0 [5,11] max=2 [2,13] 6min-mask=-3 mask-(2max-min)=-1
+p=3 k=4 N=81 ratios=24 mask=9 min=2 [4,5,14,16,20,29] max=4 [2,7,23,32,38,40] 6min-mask=3 mask-(2max-min)=3
+p=3 k=5 N=243 ratios=78 mask=27 min=6 [5,41,83,97] max=14 [2,121] 6min-mask=9 mask-(2max-min)=5
+p=3 k=6 N=729 ratios=240 mask=81 min=16 [5,146] max=40 [2,364] 6min-mask=15 mask-(2max-min)=17
+p=3 k=7 N=2187 ratios=726 mask=243 min=48 [5,875] max=122 [2,1093] 6min-mask=45 mask-(2max-min)=47
+p=3 k=8 N=6561 ratios=2184 mask=729 min=146 [5,1312] max=364 [2,3280] 6min-mask=147 mask-(2max-min)=147
+p=3 k=9 N=19683 ratios=6558 mask=2187 min=438 [5,7873] max=1094 [2,9841] 6min-mask=441 mask-(2max-min)=437
+p=3 k=10 N=59049 ratios=19680 mask=6561 min=1312 [5,11810] max=3280 [2,29524] 6min-mask=1311 mask-(2max-min)=1313
+p=3 k=11 N=177147 ratios=59046 mask=19683 min=3936 [5,70859] max=9842 [2,88573] 6min-mask=3933 mask-(2max-min)=3935
+p=3 k=12 N=531441 ratios=177144 mask=59049 min=11810 [5,106288] max=29524 [2,265720] 6min-mask=11811 mask-(2max-min)=11811
+
+[overlap5]
+p=5 k=3 N=125 ratios=45 mask=10 min=1 [7,8,9,13,14,16,18,23,27,28,36,37,38,39,44,47,48,54,58,59] max=5 [2,62] 11min-mask=1 mask-(2max-min)=1
+p=5 k=4 N=625 ratios=245 mask=50 min=5 [9,139] max=25 [2,312] 11min-mask=5 mask-(2max-min)=5
+p=5 k=5 N=3125 ratios=1245 mask=250 min=28 [9,1389] max=125 [2,1562] 11min-mask=58 mask-(2max-min)=28
+p=5 k=6 N=15625 ratios=6245 mask=1250 min=139 [9,1736] max=625 [2,7812] 11min-mask=279 mask-(2max-min)=139
+p=5 k=7 N=78125 ratios=31245 mask=6250 min=695 [9,17361] max=3125 [2,39062] 11min-mask=1395 mask-(2max-min)=695
+p=5 k=8 N=390625 ratios=156245 mask=31250 min=3472 [9,173611] max=15625 [2,195312] 11min-mask=6942 mask-(2max-min)=3472
+p=5 k=9 N=1953125 ratios=781245 mask=156250 min=17361 [9,217014] max=78125 [2,976562] 11min-mask=34721 mask-(2max-min)=17361
+p=5 k=10 N=9765625 ratios=3906245 mask=781250 min=86805 [9,2170139] max=390625 [2,4882812] 11min-mask=173605 mask-(2max-min)=86805
+
+[overlap7]
+p=7 k=3 N=343 ratios=140 mask=21 min=1 [13,25,26,66,96,123,132,145] max=11 [2,171] 17min-mask=-4 mask-(2max-min)=0
+p=7 k=4 N=2401 ratios=1022 mask=147 min=12 [12,13,172,200,341,345,514,515,554,684,858,1027] max=73 [2,1200] 17min-mask=57 mask-(2max-min)=13
+p=7 k=5 N=16807 ratios=7196 mask=1029 min=79 [13,7757] max=515 [2,8403] 17min-mask=314 mask-(2max-min)=78
+p=7 k=6 N=117649 ratios=50414 mask=7203 min=554 [13,9050] max=3601 [2,58824] 17min-mask=2215 mask-(2max-min)=555
+p=7 k=7 N=823543 ratios=352940 mask=50421 min=3878 [13,126699] max=25211 [2,411771] 17min-mask=15505 mask-(2max-min)=3877
+p=7 k=8 N=5764801 ratios=2470622 mask=352947 min=27150 [13,1773785] max=176473 [2,2882400] 17min-mask=108603 mask-(2max-min)=27151
