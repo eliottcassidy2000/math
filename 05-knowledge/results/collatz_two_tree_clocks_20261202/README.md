@@ -28,7 +28,7 @@ In the shortcut tree, from a split x, the even inverse arm reaches the next spli
 - x≡8 mod 9: y≡2 mod 3 and is itself the next split, after one shortcut step.
 - x≡5 mod 9: y≡0 mod 3 and its descendants are an infinite doubling ray with no other split.
 
-All three occur already in the basin: 32, 8, and 5, respectively. Thus consecutive splits on a downward inverse path in the shortcut tree are **only one or two steps apart**, even though a seed can be arbitrarily far from a split. The dead ray does not contain a pair of consecutive splits.
+All three occur already in the basin: 128, 8, and 5, respectively. Thus consecutive splits on a downward inverse path in the shortcut tree are **only one or two steps apart**, even though a seed can be arbitrarily far from a split. The dead ray does not contain a pair of consecutive splits.
 
 Starting at a split, follow the even spine through the three split sites x,4x,16x, then onto 64x. Multiplication by 4 cycles the residues 2→8→5→2 mod 9, so among those first three sites exactly two have a live odd exit. Take the next split on each of those odd exits together with 64x. These three subtrees are disjoint. Their depth offsets are:
 
