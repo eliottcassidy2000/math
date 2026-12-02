@@ -16,6 +16,8 @@ The left graph has an automorphism exchanging the two cycles which reverses an o
 
 A visible pentagon rotation can also lift to the wrong order. If a construction requires an order-five automorphism rotating its pentagon, every boundary permutation cycle length divisible by five must occur with multiplicity divisible by five. Of the 451,276 abstract cycle types on 55 sheets, 167,185 pass this exact local test. [Rotation-lift proof](LAYERS.md#which-rotations-lift-with-their-original-order)
 
+There is also a compatibility condition across pentagons. Fix one root and mark each of its 89,376 fundamental pentagons if its number of orientation-even partners is odd. On physical leaf edges this word is a binary sum of six-cycles coming from Petersen subgraphs. It obeys 4,731 independent parity checks at leaf vertices and across branch matchings. [Derivation, rank and Petersen failure boundary](ROOT-VOTES.md) · [Concurrent rooted sign and forest gluing theorem](../moore_even_graph_gluing_20261202/README.md)
+
 ## What suffices for reconstruction
 
 The local counts above are necessary tests on a candidate. Two separate results give sufficient conditions with all labels still present.
@@ -27,7 +29,7 @@ A pair of tournaments can retain information about an odd graph type that vanish
 
 ## Reproducibility and remaining question
 
-Run these from this directory with Python 3. The five mathematical checks use the standard library.
+Run these from this directory with Python 3. The six mathematical checks use the standard library.
 
 ```sh
 python3 -B tile_check.py
@@ -35,6 +37,7 @@ python3 -B contacts_check.py
 python3 -B two_graph_check.py
 python3 -B grid_check.py
 python3 -B layer_check.py
+python3 -B votes_check.py
 ```
 
-The first script enumerates all admissible ten-vertex matchings and all unmarked graph automorphisms, and combines their signs with the contact counts. The second tests every labelled contact pattern at all 12 Petersen pentagons and all 1,260 Hoffman–Singleton pentagons. The resulting even/odd disjoint-partner counts per base are respectively $1/0$ and $605/204$. The third tests every rooted link in Hoffman–Singleton and the fourth tests every rooted edge of both graphs. The fifth checks the layer reflection signs and the order-five lift criterion. The [diagram source](draw_tiles.py) uses Pillow. The remaining degree-57 task is to produce compatible labelled incidences for every base or prove that no such system exists. The local parameter $f$ may vary with the base.
+The first script enumerates all admissible ten-vertex matchings and all unmarked graph automorphisms, and combines their signs with the contact counts. The second tests every labelled contact pattern at all 12 Petersen pentagons and all 1,260 Hoffman–Singleton pentagons. The resulting even/odd disjoint-partner counts per base are respectively $1/0$ and $605/204$. The third tests every rooted link in Hoffman–Singleton and the fourth tests every rooted edge of both graphs. The fifth checks the layer reflection signs and the order-five lift criterion. The sixth independently row-reduces the leaf and interface checks at every root of both known graphs. The [diagram source](draw_tiles.py) uses Pillow. The remaining degree-57 task is to produce compatible labelled incidences for every base or prove that no such system exists. The local parameter $f$ may vary with the base.
