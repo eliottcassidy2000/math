@@ -55,6 +55,8 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 ## 3. Symmetry — the odd/solvable world
 
+- **PROVED with finite-exact cases.** The sixth Berggren step gives the open Moore degree 57. Every matching quotient would exclude abelian Cayley symmetry. On a specified projective chart a complete radius-two neighborhood exists, but two regulus reversals from any regular spread cannot supply the next star. The 63 tournament core has separate extensions to 127 and 255, with no nested chain through both. [Constructions, obstructions and deletion census](../05-knowledge/results/berggren_sixth_moore_deletions_20261202/README.md)
+
 - **CONDITIONAL on Moore(57) existence.** Each pentagon has $2,316,600+f$ orientation-even disjoint-pentagon partners, where $f$ counts its Petersen completions. Complementary selections of its outer cycles pair even and odd induced graph types. [Counts, proofs and exact construction criteria](../05-knowledge/results/moore_even_odd_pentagon_20261202/README.md)
 
 - **PROVED + FINITE-EXACT.** The three prime-to-prime signed Collatz pentagons act on the four level-57 cusps by the three nonidentity translations. Primitive return words preserve or reverse the twist root number in asymptotic ratio 3:1 on this component. The four-vertex tournament mirror reads the unramified sign. **CONDITIONAL.** Root pentagons detect every two-cover character of a degree-57 Moore graph. [Return arithmetic and tournament square](../05-knowledge/results/moore_signed_prime_involutions_20261129/README.md) · [Moore weight spectrum](../05-knowledge/results/moore_signed_prime_involutions_20261129/MOORE.md)

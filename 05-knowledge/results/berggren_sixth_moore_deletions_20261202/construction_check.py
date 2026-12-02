@@ -58,6 +58,38 @@ def check_obstruction():
     print("65-cell projection", counts, "negative quadratic tests", quadratic)
 
 
+def compositions(total, parts):
+    if parts == 1:
+        yield (total,)
+        return
+    for first in range(total + 1):
+        for rest in compositions(total - first, parts - 1):
+            yield (first,) + rest
+
+
+def check_nonabelian_layers():
+    # Tensoring this centered vector with a uniform Sylow-5 layer tests the 13-cell quotient.
+    v = (2, 2, 1, 0, -1, -1, -2, -2, -1, -1, 0, 1, 2)
+    assert sum(v) == 0
+    overlaps = [sum(x*v[(i+b) % 13] for i, x in enumerate(v)) for b in range(13)]
+    for zero_count, expected in ((2, 4368), (12, 3003)):
+        tested = 0
+        keep = []
+        for offsets in compositions((112-zero_count)//10, 6):
+            tested += 1
+            values = [zero_count*overlaps[0] + 10*sum(t*overlaps[j*b % 13]
+                      for b, t in enumerate(offsets, 1)) for j in range(1, 7)]
+            if all(-18*overlaps[0] <= value <= 12*overlaps[0] for value in values):
+                keep.append(offsets)
+        assert tested == expected
+        if zero_count == 2:
+            assert set(keep) == {tuple(1 if i == j else 2 for i in range(6)) for j in range(6)}
+        else:
+            assert not keep
+        print(f"steps inside each Sylow-5 layer {zero_count}: {len(keep)} of {tested} offset patterns remain")
+
+
 if __name__ == "__main__":
     check_small()
     check_obstruction()
+    check_nonabelian_layers()
