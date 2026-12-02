@@ -1,0 +1,83 @@
+# Two rotations can force a seventh color
+
+**PROVED.** Let $A,B$ be counterclockwise rotations by $120^\circ$ about two points at distance $\sqrt{7/12}$. The least number of colors in a proper coloring of the Euclidean unit-distance graph for which both rotations permute the color classes is **seven**. This holds for arbitrary color classes, including their boundaries. The same lower bound has a finite certificate with **40 points and 58 unit edges** whose ordinary induced graph has chromatic number **three**.
+
+The restriction to two color-permuting rotations is essential. The result locates a pair of spatial symmetries that any proper six-coloring of the whole plane would have to break.
+
+The closest repository result is the triangular lattice mapping to a seven-vertex torus. Its six unit directions cover all nonzero differences in $\mathbb F_7$, although the triangular lattice itself is three-colorable. The missing condition for transporting the lower bound back is that a coloring must take equal values at points identified on the torus. Here that condition follows from permutations of at most six colors and two actual rotations. The underused information is the distinction between a translation that permutes colors and a translation that fixes every color. [Six/seven synthesis, §§1–2](../session61_hadwiger_six_seven_20261025/SYNTHESIS.md) · [Earlier voltage-sensitive torus test](../torus_voltage_and_halfplane_forcing_20261020/README.md)
+
+## Prime-order rotations on a small palette
+
+Write $\zeta=\exp(2\pi i/p)$ for an odd prime $p$ and choose coordinates in which the two rotation centers are $0,P$ with $P\ne0$. Let
+$$
+              A(z)=\zeta z,\qquad B(z)=\zeta z+(1-\zeta)P.
+$$
+Their orientation-preserving group is $G=\Gamma\rtimes\langle A\rangle$, where $\Gamma=(1-\zeta)P\,\mathbb Z[\zeta]$ acts by translations. Indeed $BA^{-1}$ is translation by $(1-\zeta)P$, and conjugation by $A$ supplies its $\zeta$-multiples. A $G$-equivariant coloring with palette $S$ satisfies $c(gx)=\rho(g)c(x)$ for an action $\rho:G\to\operatorname{Sym}(S)$. It suffices that the two generators permute the color classes individually, since their action on used colors is then a homomorphism.
+
+**Palette theorem.** If this coloring is proper and $|S|\le2p$, its palette group on the used colors is one of the following.
+
+* A cyclic group of order $p$ permutes $p$ colors cyclically, fixes the others and sends every translation to the identity.
+* $p=2^h-1$ and the group acts on $p+1$ colors as the affine maps $x\mapsto ax+b$ of $\mathbb F_{2^h}$, fixing any other colors. The translation image is the elementary abelian group of order $p+1$.
+
+Every element of $G\setminus\Gamma$ is a Euclidean rotation of order $p$. Its center's color is fixed. It has a point a unit distance from its own image, by taking radius $1/|1-\zeta^j|$ for linear part $\zeta^j$. Thus its palette permutation is nonidentity, fixes at least one color and has order $p$. On at most $2p$ colors this forces exactly one $p$-cycle. This fixed-point and unit-chord test uses the whole plane.
+
+Let $\alpha=\rho(A)$, $\beta=\rho(B)$, and $T=\rho(\Gamma)$. The supports of the two $p$-cycles intersect, since otherwise $\alpha\beta$ would have two $p$-cycles even though $AB$ is a rotation. The group acts transitively on their union $\Omega$ and fixes everything outside it. The group $T$ is abelian and normal and the cyclic quotient permutes its orbits transitively on $\Omega$. Their number is therefore $1$ or $p$. In the latter case $|\Omega|<2p$ forces singleton orbits, hence $T=1$ and the first case holds.
+
+Otherwise $T$ is transitive and faithful on $\Omega$, so is regular: an element fixing one point fixes them all by commutation. Identify $\Omega$ with $T$ additively by a choice of origin. In these coordinates $\alpha$ is an affine map with linear part $L\in\operatorname{Aut}(T)$. If $|\Omega|=p$, then $T=C_p$ and $L=1$, since $\operatorname{Aut}(C_p)$ has order $p-1$. Some $t\alpha$ would now act trivially, contradicting the unit-chord test. If $|\Omega|>p$, every $t\alpha$ fixes at least one active point, because its sole cycle moves only $p$ points. The equation $(1-L)x=b+t$ is solvable for every $t\in T$. Thus $1-L$ is bijective and every $t\alpha$ has exactly one fixed point. It follows that $|\Omega|=p+1$. Choosing the fixed point of $\alpha$ as origin makes $L$ transitive on all nonzero group elements. All of them have the same order, which must be prime, and since $p+1$ is even, $T$ is an $\mathbb F_2$-vector space. The action is irreducible by transitivity. Consequently $\mathbb F_2[L]$ is the field of size $2^h=p+1$ (a nonzero vector generates the simple module), and $L$ generates its multiplicative group. This proves the second case.
+
+The second permutation action is compatible with the abstract rotation group relations for every such Mersenne prime. Reduce $\mathbb Z[\zeta]$ to $\mathbb F_{2^h}$ by sending $\zeta$ to an element of order $p$. The cyclotomic relation $1+\cdots+\zeta^{p-1}=0$ holds, and the map is onto since the powers exhaust the nonzero elements. Apply it to translation coefficients in units of $(1-\zeta)P$. The resulting affine action passes both the cycle and fixed-point tests. Existence of a proper equivariant coloring of the whole plane at a given scale requires the unit constraints between distinct orbits as well.
+
+In particular, for $p=3$ every translation acts on a palette of at most six through the identity or an involution. For $p=5$ every translation acts trivially on a palette of at most ten. At $p=7$ the exceptional group on eight colors has order $56$ and fixes any additional colors. The source group is abelian-by-cyclic, so a nonabelian finite simple group cannot be its palette image.
+
+## Forcing the norm-seven periods
+
+Take $\omega=\exp(2\pi i/3)$, $\Lambda=\mathbb Z[\omega]$ and $\pi=2-\omega$. After a rigid motion put $P=(5+\omega)/6$. Its squared length is $7/12$, and $(1-\omega)P=\pi/2$. The translation subgroup is $(\pi/2)\Lambda$. Under the six-color hypothesis every doubled translation fixes every color. Thus $\pi\Lambda$ consists of **actual periods** of the coloring.
+
+Restrict the coloring to the unit triangular mesh $\Lambda$. Reduction $a+b\omega\mapsto a+2b\bmod7$ has kernel $\pi\Lambda$. Indeed it is onto, $\pi$ vanishes, and multiplication by $\pi$ has determinant seven. The six unit directions $\pm1,\pm\omega,\pm(1+\omega)$ reduce to all six nonzero elements. Any two distinct residue classes therefore have unit-separated representatives. Actual periodicity means the colors on all representatives of a class agree. This forces seven colors.
+
+More generally, for $z\in\Lambda\setminus\{0\}$, centers at squared separation $7/(12|z|^2)$ have the same obstruction. Orient the unit mesh so that $2(1-\omega)Pz=\pi$. Its ideal $\pi\Lambda$ is then contained in the doubled translation subgroup. The upper bound in the next paragraph is for $|z|=1$.
+
+**Seven-color construction at the stated distance.** Use the regular hexagonal Voronoi cells of $P\Lambda$, and label a cell centered at $P(a+b\omega)$ by $a+2b\bmod7$. A cell's diameter is $2|P|/\sqrt3=\sqrt7/3<9/10$. Distinct centers of the same color are separated by at least $\sqrt7|P|>2$. Thus same-color points of different closed cells are more than one apart by the triangle inequality. This permits any choice of an incident cell at a boundary point.
+
+Choose the boundary owners equivariantly. The only possible nontrivial stabilizers of points in $G$ are rotations, whose centers belong to $P\Lambda$: divide a translation in $(1-\omega)P\Lambda$ by either $1-\omega$ or $1-\omega^2$, which differ by a unit. Thus $G$ acts freely on the cell-boundary points. On one point per boundary orbit choose an incident cell and transport that choice along the orbit. The ownership is well defined and commutes with both generators. The induced palette permutations are $x\mapsto2x$ and $x\mapsto2x-1$ on $\mathbb F_7$. Together they have order $21$ as a group. They preserve the tournament with $x\to y$ when $y-x\in\{1,2,4\}$, because multiplication by two preserves this square class. This describes a symmetry of the seven labels after choosing the marked lattice orientation. The unit-distance constraint on a pair of points uses only inequality of their labels.
+
+## A finite certificate with three ordinary colors
+
+For a finite certificate the palette action is assumed to be an action of $G$. Equivariance is imposed only along the listed generator steps between specified points. Here are the precise constraints used by the replay.
+
+1. For each of $A,B,AB$, take its center $O$ and the unit equilateral triple $O+\omega^j(2+\omega)/3$ for $j=0,1,2$. Include the generator paths for its action on the center and these points. They force $\alpha,\beta,\alpha\beta$ each to be a single $3$-cycle on any palette of size at most six, by order, the fixed center and a unit edge.
+2. Their supports cannot be disjoint. Nor can they meet in one point, since then the product is a five-cycle. For equal supports the product condition forces $\alpha=\beta$. For two common points the image lies in $A_4$ on their four-point union. In $A_4/V_4=C_3$, the images of $\alpha,\beta,\alpha\beta$ are nontrivial, so $\alpha,\beta$ have the same image. Hence $\beta\alpha^{-1}$ and its conjugates have square one in both cases. This finite argument suffices for the doubled-translation conclusion.
+3. Take the central flower $F$ consisting of zero and its six unit neighbors. For each of its 21 unordered pairs $(x,y)$ in the order used by the replay, choose the unique unit direction $u$ such that $x+u-y\in\pi\Lambda$. This difference has norm at most three in ordinary length, so it is zero or one of the six shortest nonzero periods $\pm\omega^j\pi$. Join $y$ to $x+u$ by the corresponding word for a conjugate of $(BA^{-1})^{\pm2}$, including all intermediate points. The transports give $c(y)=c(x+u)$; the unit edge gives $c(x)\ne c(y)$.
+
+**FINITE-EXACT.** The union has 40 points of the form $(x+y\omega)/6$ and 58 induced unit edges. The replay checks all distances as integers and explicitly colors it by $(\lfloor x/6\rfloor+\lfloor y/6\rfloor)\bmod3$. A unit triangle gives the matching ordinary lower bound. Hence a small geometric patch already distinguishes unrestricted coloring from coloring with these prescribed transports. The seven-color construction restricts to this same patch.
+
+**Fully local version.** Complete every generator step of the 40-point patch to its three-point orbit: whenever $x,Ax$ belong to the original patch, add $A^2x$, and do the same for $B$. This gives **58 points and 88 unit edges**, still three-colorable by the displayed formula. Now even a purely local interpretation forces seven. Allow two arbitrary permutations $\alpha,\beta\in S_6$ and require their transport rules only when both endpoints of a generator step occur in the enlarged patch. There is no presentation or a priori order assumption on those permutations.
+
+To prove this, the original fixed centers and unit triangles ensure each generator permutation has a three-cycle and a fixed point. Its remaining two letters can be interchanged. On every original step the completed loop forces $\alpha^3$ or $\beta^3$ to fix the starting color. Thus discarding any extra transposition from each permutation preserves all original transports. The new permutations are single three-cycles. Their product still has a fixed point and a three-cycle thanks to the original paths for $AB$. It is even, so it cannot interchange the two remaining letters. The four-point support argument above now applies and forces all seven flower colors to differ. The seven-color plane construction still supplies an upper bound.
+
+## Which palette groups are possible at seven?
+
+**PROVED, using exhaustive finite permutation tests.** At the specified center distance, the image of any proper equivariant coloring of the plane on seven colors belongs to this list. Orbit sizes refer to the used palette.
+
+| Translation image | Full palette group | Orbit sizes |
+|---|---|---|
+| Trivial | $C_3$ | $1,3,3$ |
+| $C_2^2$ | $A_4$ | $1,6$ or $3,4$ |
+| $C_3$ | $C_3^2$ | $1,3,3$ |
+| $C_7$ | $C_7\rtimes C_3$ | $7$ |
+| $C_2^2\times C_3$ | $A_4\times C_3$ | $4,3$ |
+
+For completeness, $\alpha$ has either one or two three-cycles. Fix one representative of each type. There are exactly 350 possible choices of $\beta$ of order three in $S_7$, 70 of the first type and 280 of the second. For each choice define $t=\beta\alpha^{-1}$, $v=\alpha t\alpha^{-1}$, $w=\alpha v\alpha^{-1}$. These translation images commute and $tvw=1$ by $1+\omega+\omega^2=0$. Thus testing $tv=vt$ and $tvw=1$ suffices, since $w=(tv)^{-1}$. Enumerate $T=\langle t,v\rangle$ and require every permutation in $T\alpha$ to be nonidentity and have a fixed point. Its inverse coset covers the opposite rotation direction. If $T$ has exponent dividing two, $\pi\Lambda$ consists of actual periods. The flower about **any** rotation center must then use seven different colors. That rotation permutes its seven sites with cycle lengths $1,3,3$, so require this cycle type for every member of $T\alpha$. The replay closes the full permutation groups and computes their orbits. When the first generator has one cycle, the surviving counts are 24 for order nine and 24 for order 36. When it has two, the counts by full group orders $3,9,12,21,36$ are $1,6,15,36,12$. The 15 tetrahedral cases split as nine with orbit sizes $1,6$ and six with $3,4$. These are labeled counts relative to a fixed first generator.
+
+Among the order-twelve groups the translations form a Klein four-group, since they have exponent two. The quotient of order three acts nontrivially by conjugation: if it acted trivially, all three conjugates of the basic translation would be equal and could generate at most two translations. Thus the group is $A_4$.
+
+The nine-element group on two triples lies in $A_3\times A_3$, which has order nine. The order-36 group lies in $A_4\times A_3$ because the order-three generators act evenly on each orbit, and equality follows by order. Its abelian translation subgroup has order 12; its four-part is the Klein group inside $A_4$, and its three-part is cyclic. In the transitive case the seven translations act regularly. Their centralizer on the seven letters is just the regular $C_7$, so the additional order-three stabilizer acts by a nontrivial automorphism. This identifies the groups in the table.
+
+**Other images occur on a genuine infinite geometric subgraph.** The whole-plane hexagonal construction realizes the order-21 row. For every other row and orbit signature the replay gives proper colorings on the entire finer mesh $\frac16\Lambda$, including the preceding finite configurations and every one of their translates and rotations under $G$. Colors are periodic modulo $3\pi\Lambda$. In sixth-mesh coordinates this gives the quotient $\Lambda/(18\pi\Lambda)$ of order 2,268, with a coordinate basis of periods $(126,0),(-36,18)$. Rotation and basic translation act by
+$$
+ (x,y)\longmapsto(-y,x-y),\qquad (x,y)\longmapsto(x+6,y-3).
+$$
+There are 23 orbits. The replay specifies one color at the least coordinate of each and propagates both rules through the whole torus, checking every return for consistency. Examples of the transports $(\alpha,t)$ are $((012)(345),1)$ for the cyclic group, $((345),(012))$ for order nine, and $((012),(01)(23)(456))$ for order 36. The two $A_4$ examples use its actions on the six tetrahedral edges plus a fixed color, or on the four vertices together with the three partitions into opposite edge pairs.
+All squared-norm-36 displacements in $\Lambda$ are the six unit directions multiplied by six, verified using $4\cdot36=(2x-y)^2+3y^2$. Checking the six neighbors at every quotient site therefore certifies properness for **all** unit edges of the infinite sixth mesh. These constructions show that even its full geometry and rotation transport fail to isolate the order-21 action. Extension of any alternate palette image to the entire Euclidean plane at this scale is **OPEN here**.
+
+**Reproduction.** Run `python3 -B 05-knowledge/results/prime_clocks_plane_tournaments_20261201/plane_replay.py` from the repository root. The script also enumerates every possible second palette cycle relative to a fixed first cycle in degrees $(p,q)=(3,6),(5,10),(7,8)$. The numbers of surviving choices with a nontrivial translation image are $9,0,14$, respectively. They count labeled generator choices satisfying the permutation relations and rotation tests.
