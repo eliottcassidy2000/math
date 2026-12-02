@@ -143,6 +143,8 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 **PROVED with exact finite lemmas.** A literal $-17$ shadow reaches 65,537 in one reversal. Reaching $7\cdot65{,}537$ from a circular tournament takes exactly two reversals, or four incident to one site. One shadow arc in a larger host reaches both targets with the same marked loss. [Proofs, orbit witnesses and fixed-receiver families](../05-knowledge/results/shadow_entropy_prescribed_switch_20261202/README.md)
 
+**PROVED with finite-exact lemmas.** Four circular arc reversals suffice for every $7(2^k+1)$ with $k\ge2$. The exact distances through $k=18$ are at most three, with three necessary at $13,14,15,17$. Labeled cut entropies select shortest edits on explicit modular windows. One-arc drops onto $p$ and $7p$ can share their induced marked factors. The case $p=5$ rules out a universal construction. [Distances, prime constructions, primitive flows and conditional Moore crossing bounds](../05-knowledge/results/septuple_two_edit_growth_20261202/README.md)
+
 **FINITE-EXACT.** Every odd lower height from 5,271 through 99,999,999 occurs in a strong one-arc switch on at most 30 sites, with a marked endpoint-product drop at most 120. Every single fixed loss in the bank misses a positive density of odd heights. [Absolute inverses, prime–septuple pairs and entropy recovery](../05-knowledge/results/chanpak_absolute_entropy_27_31_33/README.md)
 
 - **PROVED.** A single tournament arc subtracts a product of two marked endpoint counts on disjoint inputs, with any positive even left factor and an arbitrary right tournament. [Construction, absolute-height example and binary-matrix inverse](../05-knowledge/results/chanpak_marked_product_switch_20261202/README.md)

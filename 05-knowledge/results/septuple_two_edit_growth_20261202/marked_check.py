@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "chanpak_absolute_entropy_27_31_33"))
-from tail_targets import path_counts, profiles, reindex, signature, strong, tournament
+from tail_targets import inversions, path_counts, profiles, reindex, signature, strong, tournament
 
 
 def flip(rows, i, j):
@@ -145,11 +145,48 @@ def prime_examples():
         print(f"p={prime} on payload order {len(payload)}, common loss {gap*h}, septuple {7*prime}")
 
 
+def tail_bank():
+    """Decide constant-block Fermat families in the existing TAIL coefficient bank."""
+    lines = iter(sys.stdin)
+    num_kernels, num_seeds = map(int, next(lines).split())
+    assert num_kernels in (23, 26) and num_seeds == 52570
+    kernels = [tuple(map(int, next(lines).split())) for _ in range(num_kernels)]
+    totals = {1: 0, 7: 0}
+    hits = {1: 0, 7: 0}
+    for _ in range(num_seeds):
+        height, response, starts, h, z, a_sum, ending, _strong = map(int, next(lines).split())
+        for a, b, e, _delta in kernels:
+            base = a*height + b*response - e*starts
+            beta, alpha, gamma = a*a_sum + b*z, a*h, a*(h-ending)
+            assert alpha % 2 and beta > 7
+            for slope, intercept, ones in (
+                (beta + alpha, base, False), (beta, base - beta + gamma, True)
+            ):
+                slope_odd = slope // (slope & -slope)
+                for q in (1, 7):
+                    if q % slope_odd:
+                        continue
+                    prefix = q // slope_odd
+                    correction = inversions(prefix-1) if ones else inversions(prefix)-prefix+1
+                    totals[q] += 1
+                    hits[q] += intercept + alpha*correction == q
+    assert not any(line.strip() for line in lines)
+    assert totals == ({1: 27, 7: 71} if num_kernels == 26 else {1: 25, 7: 68})
+    assert hits == {1: 0, 7: 0}
+    print(f"{num_kernels} kernels, {num_seeds} seeds; slope-compatible counts {totals}, hits {hits}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--literal", action="store_true",
                         help="also count all eight full singleton-payload hosts by subset DP")
+    parser.add_argument("--tail-bank", action="store_true",
+                        help="read the emitted TAIL bank on stdin and test the exact Fermat conditions")
     args = parser.parse_args()
+    if args.tail_bank:
+        tail_bank()
+        return
+    assert tuple(row[5] for row in profiles((2, 12, 9, 1))) == (1, 1, 2, 1)
     assert profiles(FACTOR_TWO)[-1][5] == 2 and profiles(FACTOR_SEVEN)[-1][5] == 7
     for hosts, (p, q, gap) in CHARTS:
         assert gcd(p, 2*q) == 1

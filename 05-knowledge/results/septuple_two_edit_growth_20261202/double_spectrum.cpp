@@ -83,7 +83,11 @@ int main(int argc,char** argv) {
         int shapes=0;
         for (int s=0;s<(1<<n);++s) if (__builtin_popcount(unsigned(s))%2 && bracelet(n,s)==s) ++shapes;
         require(int(phases.size())==shapes,"clock coverage");
-        std::map<int,std::array<int,7>> witnesses;
+        struct Witness {
+            int phase, first_start, first_end, second_start, second_end;
+            Count via, original;
+        };
+        std::map<int,Witness> witnesses;
         std::vector<std::pair<int,int>> pairs;
         for (int i=0;i<n;++i) for (int j=i+1;j<n;++j) pairs.emplace_back(i,j);
         for (auto [shape,d]:phases) {
@@ -122,14 +126,14 @@ int main(int argc,char** argv) {
                         auto final=child;
                         final[v]^=1u<<w;final[w]^=1u<<v;
                         require(EndpointDP(final).height==h,"direct height check");
-                        witnesses[k]={d,i,j,v,w,int(dp.height),int(original.height)};
+                        witnesses[k]={d,i,j,v,w,dp.height,original.height};
                     }
                 }
             }
         }
         for (auto [k,w]:witnesses) {
-            std::cout<<"k "<<k<<" n "<<n<<" d "<<w[0]<<" pairs "<<w[1]<<" "<<w[2]
-                     <<" "<<w[3]<<" "<<w[4]<<" via "<<w[5]<<" from "<<w[6]<<"\n";
+            std::cout<<"k "<<k<<" n "<<n<<" d "<<w.phase<<" pairs "<<w.first_start<<" "<<w.first_end
+                     <<" "<<w.second_start<<" "<<w.second_end<<" via "<<w.via<<" from "<<w.original<<"\n";
         }
         std::cout<<"orders through "<<n<<std::endl;
     }

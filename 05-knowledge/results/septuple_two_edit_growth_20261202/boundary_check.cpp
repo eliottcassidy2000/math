@@ -331,4 +331,5 @@ int main(int argc,char** argv) {
                   << " cross " << tally.boundary << " full " << tally.candidates
                   << " hits " << tally.hits << std::endl;
     }
+    return 0;
 }

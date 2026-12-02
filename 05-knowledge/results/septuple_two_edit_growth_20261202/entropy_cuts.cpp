@@ -82,25 +82,12 @@ static void test(int phase, int first, int second) {
              <<" retains "<<feasible_other[best]<<" other phases.\n";
 }
 
-static void find_pair(int phase) {
-    Table own=Shape(phase).table();
-    std::array<int,cuts> alternatives{};
-    for (int d=1;d<=count;++d) if (d!=phase) {
-        auto e=Shape(d).table();
-        for (int mask=1;mask<cuts;++mask) alternatives[mask]+=e[mask]==own[mask];
-    }
-    int first=std::min_element(alternatives.begin()+1,alternatives.end())-alternatives.begin();
-    std::array<int,cuts> remaining{};
-    for (int d=1;d<=count;++d) if (d!=phase) {
-        auto e=Shape(d).table();
-        if (e[first]!=own[first]) continue;
-        for (int mask=1;mask<cuts;++mask) remaining[mask]+=e[mask]==own[mask];
-    }
-    int second=std::min_element(remaining.begin()+1,remaining.end())-remaining.begin();
-    test(phase,first,second);
-}
+
 };
 int main() {
     Clock<13>::test(39,106,2106);
-    Clock<12>::find_pair(58);
+    Clock<12>::test(58,940,452);
+    Clock<13>::test(153,2710,40);
+    Clock<12>::test(147,1690,50);
+    Clock<13>::test(278,680,415);
 }
