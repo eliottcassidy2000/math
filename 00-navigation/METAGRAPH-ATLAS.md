@@ -141,6 +141,8 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 ## Chan–Pak constructions and exact inverses
 
+**PROVED with exact finite lemmas.** A literal $-17$ shadow reaches 65,537 in one reversal. Reaching $7\cdot65{,}537$ from a circular tournament takes exactly two reversals, or four incident to one site. One shadow arc in a larger host reaches both targets with the same marked loss. [Proofs, orbit witnesses and fixed-receiver families](../05-knowledge/results/shadow_entropy_prescribed_switch_20261202/README.md)
+
 **FINITE-EXACT.** Every odd lower height from 5,271 through 99,999,999 occurs in a strong one-arc switch on at most 30 sites, with a marked endpoint-product drop at most 120. Every single fixed loss in the bank misses a positive density of odd heights. [Absolute inverses, prime–septuple pairs and entropy recovery](../05-knowledge/results/chanpak_absolute_entropy_27_31_33/README.md)
 
 - **PROVED.** A single tournament arc subtracts a product of two marked endpoint counts on disjoint inputs, with any positive even left factor and an arbitrary right tournament. [Construction, absolute-height example and binary-matrix inverse](../05-knowledge/results/chanpak_marked_product_switch_20261202/README.md)

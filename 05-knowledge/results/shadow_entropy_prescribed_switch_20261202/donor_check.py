@@ -73,6 +73,10 @@ def physical_cases(emit):
     check(signature(upper) == (23,24,8) and signature(lower) == (23,24,10), "balance")
     check(signature(opposite(upper)) == (23,75,1) and
           signature(opposite(lower)) == (23,87,1), "converse control")
+    sigma = (4,1,2,5,0,3)
+    check(all(i == j or bool((upper[i] >> j) & 1) != bool((lower[sigma[i]] >> sigma[j]) & 1)
+              for i in range(6) for j in range(6)), "converse relabeling")
+    check(profiles(upper)[5][4:6] == (24,10), "reflected port")
     k = Kernel(oriented, lower, PORT, 23, 24, 10, 2)
     check(endpoint_factor(k) == (27,4), "left factor")
     for target, s, seed, y, h, end in CASES:
@@ -126,6 +130,28 @@ def read_certificate():
     print("with 0->2, four cuts suffice and three fail; matching masks", compatible)
 
 
+def incident_witness(emit=False):
+    """Map the optimal same-site edit certificate back to the 16 observation times."""
+    clock = sample(positive_start(17, 11*15, Q, 2951), 7, 16, Q)
+    labels = (8,3,9,11,4,15,1,10,5,6,14,0,13,2,12,7)
+    q = 28672
+    blocks = (0,)*11 + (1,)*3 + (2,)
+    for i in range(15):
+        for j in range(15):
+            expected = (blocks[i] == blocks[j] and i < j) or (blocks[j]-blocks[i])%3 == 1
+            check(bool((clock[labels[i]] >> labels[j]) & 1) == expected, "carousel deletion")
+        check(((clock[labels[15]] >> labels[i]) & 1) == ((q >> i) & 1), "apex placement")
+    arc_order = [11,15,1,14]
+    if emit:
+        print(*clock)
+    for j in arc_order:
+        clock = flip(clock,7,j)
+        if emit:
+            print(*clock)
+    if not emit:
+        print("four incident edits at observation 7, other endpoints", arc_order)
+
+
 def clock_windows():
     targets = [return_board(d) for d in (3,4825,1846,1)]
     hits = [[] for _ in targets]
@@ -164,7 +190,12 @@ if __name__ == "__main__":
     parser.add_argument("--certificate", action="store_true")
     parser.add_argument("--windows", action="store_true")
     parser.add_argument("--emit", action="store_true", help="output just eight full host adjacency lists")
+    parser.add_argument("--four-matrices", action="store_true",
+                        help="output five consecutive boards of the incident-distance witness")
     args = parser.parse_args()
+    if args.four_matrices:
+        incident_witness(emit=True)
+        sys.exit(0)
     physical_cases(args.emit)
     if args.certificate:
         read_certificate()
