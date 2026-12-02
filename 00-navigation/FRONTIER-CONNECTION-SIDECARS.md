@@ -60,8 +60,12 @@ HYP-8810's JC/LRC AP-rigidity is a **wildcard, not a reduction**; THM-1017 is on
 
 **PROVED with finite base cases.** On every primitive clock of denominator $7^k$, $k\ge2$, eight unit speeds block the threshold $1/14$ exactly when seven exhaust one signed parent fiber. Nine can break this rigidity already at 49. General LRC(14) is open. [Proof and depth bounds for other odd primes](../05-knowledge/results/symmetry_growth_fibers_20261201/EIGHT-SPEEDS.md)
 
+For every prime $p\ge7$, a primitive $p^k$-clock cover by $p+1$ unit speeds contains a full signed parent at all $k\ge3$. The square is settled through $p=71$ and every exception would need at least five parents. [Prime-clock proofs and current square frontier](../05-knowledge/results/prime_clocks_plane_tournaments_20261201/README.md)
+
 ## Coupling
 
 When adding pieces or observations, write the allowed local actions and the relations joining them. Measure the change under one new relation or one named mark. For Fibonacci clocks and integral lattices, an edge can impose exactly the same equality of signs. A mod-four parity constraint shows where a graph of pairwise equalities fails. [Clock and lattice proof](../05-knowledge/results/symmetry_growth_fibers_20261201/SIGNS.md)
 
 For tournaments, count how many independent color equalities each move requires. Bounded arity makes the smallest witnesses sparse. A single relation adding the rotations of many triangles defeats that conclusion. [Random-mark theorem](../05-knowledge/results/symmetry_growth_fibers_20261201/RANDOM-MARKS.md) · [Cross-field survey](../05-knowledge/results/symmetry_growth_fibers_20261201/README.md)
+
+Two actual $120^\circ$ rotations with centers $\sqrt{7/12}$ apart force seven colors when both must permute a proper plane coloring. On tournament incidence, separating tail and head sites permits eight labels in a planar unit-distance realization. The Fano matrix has eight compatible identifications of its two shores, carrying the action of the simple group of order 168. [Planar constraints and split extremizers](../05-knowledge/results/prime_clocks_plane_tournaments_20261201/README.md)

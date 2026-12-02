@@ -174,8 +174,10 @@ def finite_plane_witness():
     completed_edges = [(u, v) for u, v in combinations(completed, 2)
                        if norm(add(u, scale(-1, v))) == 36]
     assert all(color(u) != color(v) for u, v in completed_edges)
+    assert len(completed) == 58 and len(completed_edges) == 88
     print(f"Local generator certificate: {len(completed)} points, "
           f"{len(completed_edges)} unit edges, 3 ordinary colors")
+    return completed, completed_edges
 
 
 def seven_color_images():

@@ -1,6 +1,7 @@
 // Exhaustive p+1-speed exceptional covers at denominator p^2.
 // c++ -std=c++17 -O3 -march=native square_replay.cpp -o /tmp/square_clock
-// /tmp/square_clock 17 19 23    or    /tmp/square_clock all
+// /tmp/square_clock all    (historical census through 61)
+// /tmp/square_clock 67 71  (additional explicit primes)
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -8,6 +9,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 using Word = std::uint64_t;
@@ -40,14 +42,16 @@ class CoverSearch {
     static constexpr int Parents = (P - 1) / 2;
     static constexpr int Size = P * Parents;
     static constexpr int N = P * P;
-    static constexpr Word AllDigits = (Word(1) << P) - 1;
+    static_assert(P < 128 && Parents <= 64, "digit and parent masks exceed capacity");
+    using Digits = std::conditional_t<(P < 64), Word, unsigned __int128>;
+    static constexpr Digits AllDigits = (Digits(1) << P) - 1;
     using Set = SpeedSet<(Size + 63) / 64>;
 
     std::array<int, Size> units{}, parent{};
     std::array<std::array<unsigned char, Parents>, Size> digit{};
     std::array<Set, Size> incident{};
     std::array<int, Parents> selected_from{};
-    std::array<Word, Parents> occupied{};
+    std::array<Digits, Parents> occupied{};
     std::vector<int> chosen;
     std::uint64_t nodes = 0;
 
@@ -56,18 +60,27 @@ class CoverSearch {
         return std::min(residue, modulus - residue);
     }
 
+    // Called only for nonempty masks. The second word uses physical digits 64..P-1.
+    static int first_digit(Digits mask) {
+        const Word low = static_cast<Word>(mask);
+        if constexpr (P >= 64) {
+            if (!low) return 64 + __builtin_ctzll(static_cast<Word>(mask >> 64));
+        }
+        return __builtin_ctzll(low);
+    }
+
     bool search(Set candidates, Word sealed) {
         ++nodes;
         if (chosen.size() == P + 1) {
             return std::all_of(occupied.begin(), occupied.end(),
-                               [](Word occupied_here) { return occupied_here == AllDigits; });
+                               [](Digits occupied_here) { return occupied_here == AllDigits; });
         }
 
         Set options;
         int best = Parents + 1;
         for (int f = 0; f < Parents; ++f) {
-            for (Word holes = AllDigits ^ occupied[f]; holes; holes &= holes - 1) {
-                const int d = __builtin_ctzll(holes);
+            for (Digits holes = AllDigits ^ occupied[f]; holes; holes &= holes - 1) {
+                const int d = first_digit(holes);
                 const Set& hitting = incident[f * P + d];
                 const int count = candidates.common_count(hitting);
                 if (!count) return false;
@@ -92,7 +105,7 @@ class CoverSearch {
                 Word next_sealed = sealed;
                 for (int f = 0; f < Parents; ++f) {
                     const int d = digit[speed][f];
-                    const Word mark = Word(1) << d;
+                    const Digits mark = Digits(1) << d;
                     if ((sealed >> f) & 1) {
                         // Every previously occupied point here is already forbidden.
                         if (occupied[f] & mark) throw std::logic_error("sealed fiber hit twice");
@@ -100,8 +113,8 @@ class CoverSearch {
                     } else if (occupied[f] & mark) {
                         // This is the sole double. Every further hit must be fresh.
                         next_sealed |= Word(1) << f;
-                        for (Word used = occupied[f]; used; used &= used - 1)
-                            next.remove(incident[f * P + __builtin_ctzll(used)]);
+                        for (Digits used = occupied[f]; used; used &= used - 1)
+                            next.remove(incident[f * P + first_digit(used)]);
                     }
                     occupied[f] |= mark;
                 }
@@ -148,7 +161,7 @@ public:
         // At most (p-1)/2 overlap edges on p+1 vertices leave an isolated
         // selected mask. Normalize it to 1 and exclude all its neighbors.
         for (int f = 0; f < Parents; ++f) {
-            occupied[f] = Word(1) << digit[0][f];
+            occupied[f] = Digits(1) << digit[0][f];
             candidates.remove(incident[f * P + digit[0][f]]);
         }
         chosen = {0};
@@ -162,7 +175,7 @@ public:
     }
 };
 
-const std::vector<int> primes{5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61};
+const std::vector<int> historical_primes{5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61};
 
 template <int P, int... Others>
 void dispatch(int requested) {
@@ -171,18 +184,18 @@ void dispatch(int requested) {
     } else if constexpr (sizeof...(Others) > 0) {
         dispatch<Others...>(requested);
     } else {
-        throw std::invalid_argument("supported primes are 5 through 61");
+        throw std::invalid_argument("supported primes are 5 through 71");
     }
 }
 
 int main(int argc, char** argv) {
     std::vector<int> selected;
     if (argc == 2 && std::string(argv[1]) == "all") {
-        selected = primes;
+        selected = historical_primes;
     } else {
         for (int i = 1; i < argc; ++i) selected.push_back(std::stoi(argv[i]));
         if (selected.empty()) selected = {5, 7, 11, 13, 17, 19, 23};
     }
     for (int p : selected)
-        dispatch<5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61>(p);
+        dispatch<5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71>(p);
 }

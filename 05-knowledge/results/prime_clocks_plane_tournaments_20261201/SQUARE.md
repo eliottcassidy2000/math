@@ -7,7 +7,7 @@ $$
 $$
 In particular $T(m)\sim m/(2\log m)$. If the added speeds must all come from a specified second parent, a different exact cost applies. The least such cost over second parents is $1+\lceil m/2\rceil$ for all sufficiently large primes. Thus unrestricted repairs and repairs within two parents have different growth rates.
 
-**FINITE-EXACT.** For every prime $7\le p\le61$, no $p+1$ unit speeds cover the square clock without containing a full parent. At $p=5$ there is a six-speed exception. The unbounded prime-square question is open here. [Earlier seven-speed theorem and 5-adic hostile](../symmetry_growth_fibers_20261201/LRC.md) · [All septimal depths](../symmetry_growth_fibers_20261201/EIGHT-SPEEDS.md)
+**FINITE-EXACT.** For every prime $7\le p\le71$, no $p+1$ unit speeds cover the square clock without containing a full parent. At $p=5$ there is a six-speed exception. The unbounded prime-square question is open here. [Earlier seven-speed theorem and 5-adic hostile](../symmetry_growth_fibers_20261201/LRC.md) · [All septimal depths](../symmetry_growth_fibers_20261201/EIGHT-SPEEDS.md)
 
 ## Traces on a missing mask
 
@@ -96,6 +96,13 @@ The search branches on the admissible speeds that hit a least-supported uncovere
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Search nodes | 6 | 12 | 46 | 127 | 386 | 400 | 1,121 | 8,394 | 6,866 | 31,228 | 134,805 | 102,256 | 211,670 | 657,454 | 5,384,337 | 5,207,840 |
 
+For primes above 64, the C++ replay uses a 128-bit digit mask (Clang or GCC) with the same branching rules. Each row below is a separate run.
+
+| Prime | Search nodes | Exceptional covers found | SHA-256 of standard output |
+|---:|---:|---:|---|
+| 67 | 27,593,336 | 0 | `e5447f30f6fbdc2bb65ce997916832657add2bf0b96167aefc4841b2676d984a` |
+| 71 | 53,518,239 | 0 | `1e473e1ba41c36310dbda8601d564a19d5662dd2fc6e891bf6e3bc9af3d97e79` |
+
 Only $p=5$ has a witness, $\{1,3,4,6,7,8\}$ modulo $25$. An independent implementation using global collision counts and ordinary speed normalization reproduces nonexistence at $p=17,19,23$ in 20,752, 35,423 and 281,101 nodes. [Independent algorithm](../symmetry_growth_fibers_20261201/lrc_replay.py)
 
 From this directory, run the following commands. The Python replay compares every signed-unit trace to its rational formula, independently optimizes both the prime hitting set and the actual outsider cover, builds the two-parent minimum covers and checks each primitive time through $p=61$.
@@ -103,9 +110,11 @@ From this directory, run the following commands. The Python replay compares ever
 ```sh
 c++ -std=c++17 -O3 -march=native square_replay.cpp -o /tmp/square_clock
 /tmp/square_clock all
+/tmp/square_clock 67
+/tmp/square_clock 71
 python3 -B square_replay.py
 ```
 
-The SHA-256 digests of standard output are `88766ee1c928530e6f512bd2010ef6e229c6029ca28f787146f1c747eb90a3af` for the C++ all-prime run and `a465d5b5597d111a96f0e6c213e22fa28f8910ffe465c21006c809752a36ee40` for the Python run.
+The SHA-256 digests of standard output are `88766ee1c928530e6f512bd2010ef6e229c6029ca28f787146f1c747eb90a3af` for the C++ `all` run through 61 and `a465d5b5597d111a96f0e6c213e22fa28f8910ffe465c21006c809752a36ee40` for the Python run.
 
-The node counts concern only the square clock, unit speeds and the specified threshold. For larger primes the surviving configurations need at least three parents and at least $T(m)-1$ missing children in every occupied parent. [Exhaustive search](square_replay.cpp) · [Trace and construction checks](square_replay.py)
+The node counts concern only the square clock, unit speeds and the specified threshold. For larger primes the [heavy-parent theorem](HEAVY.md) requires at least five parents, and the replacement formula requires at least $T(m)-1$ missing children in every occupied parent. [Exhaustive search](square_replay.cpp) · [Trace and construction checks](square_replay.py)

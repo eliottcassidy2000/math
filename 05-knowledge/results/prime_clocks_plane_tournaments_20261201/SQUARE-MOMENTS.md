@@ -61,7 +61,7 @@ In fact let $S$ and $S_2$ be the sum and sum of squares of all child constants $
 
 ## Three parents are impossible for every prime $p\ge7$
 
-**PROVED, with a finite-exact conic calculation.** A square-clock cover supported on exactly three parents contains a full parent or requires more than $p+1$ speeds. Thus a possible exception to the general $p+1$ question needs four or more parents, as well as the growth bound above.
+**PROVED, with a finite-exact conic calculation.** A square-clock cover supported on exactly three parents contains a full parent or requires more than $p+1$ speeds. This argument requires four or more parents in a possible exception. The subsequent [heavy-parent theorem](HEAVY.md) excludes exactly four as well.
 
 A parent with $p-1$ children leaves one missing mask that two outsiders cannot cover, by the [missing-child trace theorem](SQUARE.md). Directly, normalize the missing mask to $\{1,\ldots,h\}$. An outsider meeting 1 covers only an initial segment through at most $\lfloor h/2\rfloor$. The second outsider would have to cover two consecutive integers in $(h/2,h]$. Its trace is a segment of multiples of a denominator, so that denominator must be 1, also confining its trace to the initial half. Thus every parent in a three-parent exception has at most $p-2$ children, and at least two parents have multiplicity at least two. Call these parents heavy.
 
