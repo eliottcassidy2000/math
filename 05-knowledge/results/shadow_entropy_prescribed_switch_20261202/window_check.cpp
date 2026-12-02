@@ -396,4 +396,5 @@ int main(int argc,char** argv) {
             <<exact[t]<<"/"<<drops[t]<<"/"<<neutral[t]<<"/"<<older[t];
         std::cout<<std::endl;
     }
+    return 0;
 }
