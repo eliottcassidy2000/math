@@ -139,6 +139,8 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
 
 ## Chan–Pak constructions and exact inverses
 
+**FINITE-EXACT.** Every odd lower height from 5,271 through 99,999,999 occurs in a strong one-arc switch on at most 30 sites, with a marked endpoint-product drop at most 120. Every single fixed loss in the bank misses a positive density of odd heights. [Absolute inverses, prime–septuple pairs and entropy recovery](../05-knowledge/results/chanpak_absolute_entropy_27_31_33/README.md)
+
 - **PROVED.** A single tournament arc subtracts a product of two marked endpoint counts on disjoint inputs, with any positive even left factor and an arbitrary right tournament. [Construction, absolute-height example and binary-matrix inverse](../05-knowledge/results/chanpak_marked_product_switch_20261202/README.md)
 
 - **PROVED + FINITE-EXACT.** A single vertex insertion takes 113 Hamiltonian paths to 791, with smallest parent order nine. One strong witness accepts an arbitrary tournament at a marked vertex and still multiplies the path count by seven. Transitive substitutions give every lower endpoint 75·2ᵐ−37 for m≥1. [Extension and census](../05-knowledge/results/triple_15_112_113_20261201/EXTENSION.md) · [The 15–112–113 archive and its square-sum, Lee, and Petersen constructions](../05-knowledge/results/triple_15_112_113_20261201/README.md)

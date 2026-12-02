@@ -12,6 +12,8 @@ Measure both qubits of every site outside a specified triple in the computationa
 
 For $U=\{u,v,w\}$ the singleton entropy at $v$ is 1 if its two incident arcs both enter or both leave, and 2 if exactly one enters. Indeed the two binary cross rows have rank zero or one; each is nonzero exactly when the corresponding direction occurs. The inherited 27/33 collision, with outgoing masks $(32,29,17,5,9,30)$ and $(28,33,18,6,10,29)$, gives respectively $(1,1,2)$ and $(2,2,2)$ on sites $(0,1,2)$.
 
+The [concurrent scalar triple decoder](../tournament_entropy_triple_decoder_20261202/README.md) independently obtains the cyclic-triple bit by the input/output cut of each induced triple and proves invariance of all ordered path-cover counts. It also shows that the six-site full-cut table needs at most one additional adaptively chosen scalar triple probe for the ordinary height. The query counts below use conditioned triples by themselves.
+
 ## What the labeled measurements recover
 
 Let $M=\binom n2$. Give each unordered pair $e$ a fixed reference direction and let $z_e\in\{-1,1\}$ record its actual orientation. The singleton reading above determines $z_ez_f$ for the two incident edges, after the known signs correcting their reference directions at the shared vertex. Make a comparison graph on the $M$ edges of $K_n$, linking $e,f$ whenever their product is known. Along a path multiply the products to recover the relative signs of its endpoints. A realizable set of readings on a comparison graph with $c$ components has exactly $2^c$ compatible labeled tournaments, one independent sign choice per component.
@@ -49,6 +51,8 @@ $$d_{\rm FS}([z],[z'])=\arccos|1-2k/M|,\qquad
 Here the Fubini–Study Riemannian metric uses the convention that orthogonal rays have distance $\pi/2$. Both expressions are unchanged at $k\mapsto M-k$. The ambient complex projective space is Kähler. On its real locus its Kähler form vanishes, since the Hermitian inner product of real horizontal tangent vectors has zero imaginary part. Adding a fixed positive reference coordinate to $z$ distinguishes the two converse rays. The conditional entropies alone do not supply that reference.
 
 There is also a different, intrinsic Kähler construction in the repository. For odd $n$, center the skew tournament matrix on $\mathbf1^\perp$. Its nondegenerate integral alternating form and Euclidean polar decomposition give a flat Kähler structure on the quotient by the sum-zero lattice. Converse preserves the metric and reverses the alternating form. The projective construction above records all relative *edge* signs, while the integral torus uses *site* circulations. Its scalar volume can identify tournaments of distinct Hamiltonian counts. [Tournament Kähler circulation](../tournament_kahler_circulation_and_set_mapping_20261202/README.md)
+
+The underlying topology of that quotient torus remembers the rank. At six sites both the 27- and 33-path examples give a real four-torus, with Betti numbers $(1,4,6,4,1)$ from the exterior algebra on its four independent circle classes. The ordinary topology already agrees here while the path count changes. Relative signs, the marked circulation form and the metric retain more of the adjacency data.
 
 ## A limitation on transferring the linked set-mapping construction
 

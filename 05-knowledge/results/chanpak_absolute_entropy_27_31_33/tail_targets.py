@@ -51,7 +51,22 @@ def representatives(n, connected=False):
         yield tuple(rows)
 
 
-def kernels(max_order):
+def endpoint_factor(k):
+    # Neither orientation of the switched arc is used inside this factor.
+    full = (1 << len(k.upper)) - 1
+    reverse = tuple(full ^ (1 << i) ^ row for i,row in enumerate(k.upper))
+    starts = path_counts(reverse)[1]
+    edited = sum(1 << i for i, row in enumerate(k.upper) if row != k.lower[i])
+    for mask in sorted(range(1, full+1), key=int.bit_count):
+        if mask & edited == edited:
+            continue
+        for v, count in enumerate(starts[mask]):
+            if count == k.diff:
+                return mask, v
+    return None
+
+
+def kernels(max_order, require_mark=False):
     seen = set()
     for n in range(5, max_order + 1):
         stats = lru_cache(16384)(profiles)
@@ -67,8 +82,10 @@ def kernels(max_order):
                 for r, (u, v) in enumerate(zip(before, stats(lower))):
                     key = u[0], u[1], v[2], v[2]-u[2]
                     if u[:2] == v[:2] and key[-1] > 0 and key not in seen:
-                        seen.add(key)
-                        yield Kernel(upper, lower, r, *key)
+                        k = Kernel(upper, lower, r, *key)
+                        if not require_mark or endpoint_factor(k):
+                            seen.add(key)
+                            yield k
         stats.cache_clear()
 
 
@@ -219,7 +236,20 @@ def literal():
         marked = reindex(rows, [1,2,3,4,5,0])
         direct = [path_counts(g)[0][-1] for g in switched(marked, 0, six())]
         assert direct == ([1677,1671] if flip else [1245,1239])
-    print("literal rooted controls", tests, "full one-arc pairs", 6, "large inverse controls", 4)
+    small = (2, 4, 1)  # Directed triangle, marked at site two.
+    small_seed = signature(small, profiles(small)[-1])
+    n_kernels = 0
+    for k in kernels(7):
+        n_kernels += 1
+        for word in (0, 1, 5):
+            predicted = small_seed.transfer(k)
+            p = predicted.height(word, inversions(word))
+            output = list(switched(small, word, k))
+            assert all(strong(g) for g in output)
+            assert [path_counts(g)[0][-1] for g in output] == [p+predicted.gap,p]
+    assert n_kernels == 26
+    print("literal rooted controls", tests, "full one-arc pairs", 6 + 3*n_kernels,
+          "large inverse controls", 4)
 
 
 def census(entries, cores, limit, gap):
@@ -277,7 +307,11 @@ def main():
     parser.add_argument("--target", type=int)
     parser.add_argument("--kernels-through", type=int, choices=(5, 6, 7),
                         help="use every balanced strong one-arc kernel through the specified order")
-    parser.add_argument("--gap", type=int)
+    request = parser.add_mutually_exclusive_group()
+    request.add_argument("--gap", type=int)
+    request.add_argument("--upper", type=int, help="prescribe the initial height together with --target")
+    parser.add_argument("--two-marks", action="store_true",
+                        help="require both factors of the loss to be marked starts of disjoint induced tournaments")
     parser.add_argument("--literal", action="store_true", help="count returned boards directly by subset DP")
     parser.add_argument("--controls", action="store_true")
     parser.add_argument("--emit", action="store_true", help="emit the kernel and seed data for the C++ census")
@@ -285,8 +319,14 @@ def main():
     if args.controls:
         literal()
         return
+    if args.upper is not None:
+        if args.target is None or args.upper <= args.target:
+            parser.error("--upper needs a strictly smaller --target")
+        args.gap = args.upper - args.target
     entries = bank(args.order)
-    cores = list(kernels(args.kernels_through)) if args.kernels_through else [six()]
+    cores = list(kernels(args.kernels_through, args.two_marks)) if args.kernels_through else [six()]
+    if args.two_marks and not all(endpoint_factor(k) for k in cores):
+        raise RuntimeError("a displayed kernel has no physical endpoint factor")
     if args.emit:
         print(len(cores), len(entries))
         for k in cores:
@@ -308,6 +348,9 @@ def main():
                     boards = list(switched(board, y, k))
                     print("upper, lower", args.target+s.gap, args.target, "gap", s.gap)
                     print("kernel", k)
+                    factor = endpoint_factor(k)
+                    if factor:
+                        print("left induced mask and mark", *factor, "left and right starts", k.diff, seed.starts)
                     print("seed, tail integer", board, y)
                     print("upper rows", boards[0], "lower rows", boards[1])
                     if args.literal:

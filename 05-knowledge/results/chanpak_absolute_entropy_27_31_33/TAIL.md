@@ -1,6 +1,6 @@
 # Prescribing a lower Hamiltonian count and the size of its one-arc drop
 
-**PROVED.** A transitive tail can change the two positive terms in the one-arc join formula while preserving its marked endpoint product exactly. The two absolute heights are explicit functions of one nonnegative integer. There is an exact inverse for a prescribed pair of heights within each family. **FINITE-EXACT.** The bank below reaches every odd lower count from 5,271 through 99,999,999 on at most 30 vertices with one physical downward arc reversal in a strong tournament. The size of the drop may depend on the target. The stronger same-gap count for primes and their septuples is given separately below.
+**PROVED.** A transitive tail can change the two positive terms in the one-arc join formula while preserving its marked endpoint product exactly. The two absolute heights are explicit functions of one nonnegative integer. There is an exact inverse for a prescribed pair of heights within each family. **FINITE-EXACT.** The bank below reaches every odd lower count from 5,271 through 99,999,999 on at most 30 vertices with one physical downward arc reversal in a strong tournament. The drop is at most 120 and equals the product of marked starting-path counts on two disjoint induced subtournaments. The size of the drop may depend on the target. The stronger same-gap count for primes and their septuples is given separately below.
 
 ## The two controls
 
@@ -51,6 +51,10 @@ The kernel census enumerates every strong tournament of orders five through seve
 
 At all three ceilings there are 393 missing odd lower heights, the largest being 5,269. The largest missing prime is 4,441 and the largest missing eligible septuple is 3,829. With only the original six-site $(23,24,10,2)$ kernel the million-target numbers for primes, septuples and common-gap pairs fall to 73,218, 12,355 and 1,353, respectively. Kernel diversity changes the attainable absolute counts. The [repository's unrestricted prefix work](../session150_hamiltonian_spectrum_20261103/status/STATUS.md) and [Chan–Pak's Conjecture 6.2](https://www.math.ucla.edu/~pak/papers/DominoPermanent16.pdf#page=17) concern existence at a single height. Here each counted target also has an explicitly constructed strong neighbor of verified larger height.
 
+**Both physical endpoints.** For each balanced kernel, look for an induced vertex set $I$ omitting at least one endpoint of the switched arc and a mark $t\in I$ satisfying $S_t(K[I])=\delta$. Then $K[I]$ is independent of the edit and disjoint from $W$. The identity for this kernel on *every* right input is the product $S_t(K[I])S_r(W)$. Exactly 23 of the 26 coefficient signatures have a kernel admitting such a certificate through order seven; all realizations are tried until a certificate is found or exhausted. This gives a finite menu for the left input. Independent programming of arbitrary positive even left counts uses the gated construction above.
+
+The 23-signature subfamily *still covers the whole interval from 5,271 through 99,999,999*. It reaches 49,999,603 odd targets overall, and 900,672 eligible prime pairs with the same physically marked product value in both switches. The unrestricted 26-signature count in the table is 905,374. The least uniform loss cap for either family on the interval is **120**. All targets have a witness with loss at most 120, while $47{,}163{,}577$ has no witness at a smaller loss in the full bank. One literal recipe there has kernel rows $(78,60,88,112,33,69,18)$, root 6, reversing $\{0,2\}$. The seed is $(142,244,120,114,33,193,17,92)$ with the last site marked and $Y=137$. The marked factors are 2 and 60 and the counts are $47{,}163{,}697\to47{,}163{,}577$. The cap is a minimax statement about these specified families; the minimum over all tournament constructions is open.
+
 The order bound uses the actual tail length. If the right seed has $v$ sites, $z\ge2^{v-1}$ since each subset of the $v-1$ body sites and its complement both have a directed spanning path. A nonempty $m$-site tail has $Y\ge2^{m-1}$. Thus $N\ge b2^{v+m-2}$ and a $k$-site kernel gives at most $k+2+\lfloor\log_2(N/b)\rfloor$ sites. The minimum $b$ at kernel orders five, six and seven is respectively 9, 15 and 33, so all three bounds are at most 30 for the hundred-million ceiling. Bare seeds use at most fifteen sites.
 
 For example the original six-site kernel by itself achieves
@@ -69,10 +73,11 @@ Run in this directory with Python 3 and nauty's `gentourng` on the path. The C++
 
 ```sh
 python3 -B tail_targets.py --controls
-python3 -B tail_targets.py --target 80669 --gap 4
+python3 -B tail_targets.py --target 80669 --upper 80673 --two-marks
 python3 -B tail_targets.py --order 8 --kernels-through 7 --target 100003 --gap 22
 python3 -B tail_targets.py --order 8 --kernels-through 7 --limit 1000000
 python3 -B tail_targets.py --order 8 --kernels-through 7 --emit > /tmp/chanpak-tail-bank.txt
 c++ -std=c++17 -O3 tail_census.cpp -o /tmp/chanpak-tail-census
 /tmp/chanpak-tail-census 100000000 < /tmp/chanpak-tail-bank.txt
+python3 -B tail_targets.py --order 8 --kernels-through 7 --two-marks --emit | /tmp/chanpak-tail-census 100000000
 ```
