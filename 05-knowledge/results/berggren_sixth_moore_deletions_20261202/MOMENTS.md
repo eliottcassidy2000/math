@@ -1,6 +1,6 @@
 # Direction moments and a symmetry obstruction for the next spread
 
-**PROVED with a finite-exact exclusion.** In the prescribed $q=7$ field chart, every compatible next spread has trivial stabilizer in the chart's group of eight rotations and eight reflections. Consequently any solutions occur in orbits of 16. The result permits completely asymmetric spreads and does not decide whether this chart extends or whether a degree-57 Moore graph exists.
+**PROVED with a finite-exact exclusion.** In the prescribed $q=7$ field chart, every compatible next spread has trivial stabilizer in the chart's group of eight rotations and eight reflections. Consequently any solutions occur in orbits of 16. The two moment equations below also reduce the unrestricted calculation to a finite search, which excludes asymmetric continuations of this particular chart. Degree-57 Moore existence remains open. [Unrestricted exclusion](ARBITRARY-SPREAD.md)
 
 ## One permutation for the boundary
 
@@ -40,6 +40,14 @@ $$
 Thus $E_w$ has degree at most six and **$\sum_{w\in U} w E_w=0$** by the same power-sum argument. Before excluding the two marked graph points, this condition has rank exactly two over $\mathbb F_7$ for every moment-compatible $\pi$. Indeed the possible $E_w$ range over one $\mathbb F_7$-line and satisfy $\bar E_w=-E_w/D_w$. For a nonzero value, $(wE_w)^6=-1/(w\pi(w))$. The eight contribution lines cannot all coincide, since that would make $w\pi(w)$ a fixed nonzero constant, contrary to $\sum w\pi(w)=0$ in characteristic seven. Two distinct lines span $K$.
 
 Removing lines containing 0 or 1 excludes $E_w=0$ and $E_w=1-D_w$, which can coincide. Over all 1,320 direction permutations the independent choices then give **631,542,741** boundary profiles, of which **12,966,509** satisfy the offset equation. The per-permutation totals after filtering range from 7,889 to 34,296. The replay counts by summing an additive histogram on the 49 field values. These counts precede any symmetry quotient and any choice of the 40 remaining affine graphs.
+
+The two boxed and offset conditions extend to the analogous chart over every odd prime power $q$. Replace $7,8,42$ by $q,q+1,q^2-q$. The power sum at degree $q-1$ detects the omitted line direction, and the coefficients at indices $q-1,q$ in the complementary polynomial detect its direction and offset. In the slope polynomial $T^2(T^{q^2-1}-1)/(T^{q+1}-1)$ the shifts below the leading term are all multiples of $q+1$, so the needed highest coefficients vanish. A constant $w\pi(w)$ would again sum to a nonzero field element because $q+1=1$ in the field. For nonprime $q$, the lower-moment expansion gives an individual mixed moment only when its binomial coefficient is nonzero in the characteristic. The finite exclusions below concern $q=7$.
+
+## At $q=3$ the next spread is forced without regularity
+
+Here $K=\mathbb F_3[i]$, $i^2=-1$. The four nonzero slopes outside $U$ are $a=\pm1\pm i$, all of norm 2. Disjointness from the two marked graphs requires $N(b_a)\ne2$ and $N(b_a-1)\ne2$. With $b_a\ne0$, this leaves precisely $b_a=\pm1$. If two slopes differ in just their real coordinate or just their imaginary coordinate, their difference has norm one. Different allowed centers also have difference of norm one, which would make the two graphs intersect. The four slopes form a connected square under those comparisons, so **all four centers are equal**.
+
+Multiplying all four slopes by any $w\in U$ permutes them. If their common center is $1$, the three missing normalized values are $-1,1+i,1-i$. These are noncollinear and cannot form a boundary line. For common center $-1$ the missing values are $-1,-1+i,-1-i$, giving the line $-1+i\mathbb F_3$ at every $w$. Its vertical direction label is $-w$, so the four physical vertical directions are distinct. This is the unique unrestricted next spread. Translation $y\mapsto y-ax$ and scaling $y\mapsto y/b$ transport any marked child $M_{a,b}$, $b\ne0$, to this calculation and permute the prescribed root stars. Consequently all 72 children of the $q=3$ field chart have their next star forced. The 1,296 incompatible pairs of these forced stars rule out completion of this prescribed chart even with arbitrary spreads. [Pair-intersection census](PROJECTIVE.md)
 
 ## Eliminating three involutions
 

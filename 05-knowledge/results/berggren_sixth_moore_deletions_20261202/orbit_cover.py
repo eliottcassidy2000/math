@@ -158,9 +158,35 @@ def verify_fourfold(rotation, reflection, lines, labels, columns):
           f"all {len(columns)} column sums equal four")
 
 
+def verify_partial_star(lines):
+    """Forty-one extra lines grow one marked child's graph degree to 50."""
+    pairs = [
+        (1, 353), (3, 306), (4, 259), (5, 158), (6, 205), (7, 13),
+        (9, 78), (10, 85), (11, 92), (12, 99), (15, 77), (16, 84),
+        (17, 91), (18, 98), (20, 63), (22, 76), (24, 90), (27, 62),
+        (28, 69), (29, 75), (30, 82), (32, 96), (33, 103), (34, 61),
+        (35, 68), (36, 74), (38, 88), (39, 95), (40, 102), (41, 60),
+        (42, 67), (45, 87), (46, 94), (48, 59), (49, 66), (50, 72),
+        (51, 79), (52, 86), (53, 93), (54, 100), (55, 58),
+    ]
+    occupied = set(affine(ZERO, ZERO)) | set(affine(ZERO, ONE))
+    bins = set()
+    for p, q in pairs:
+        line, = [line for line in lines if p in line and q in line]
+        assert occupied.isdisjoint(line)
+        occupied.update(line)
+        a = lines[line]
+        if a is not None:
+            assert a not in bins
+            bins.add(a)
+    assert len(occupied) == 43*8
+    print("one child's closed line star has 43 disjoint lines, total degree 50")
+
+
 if __name__ == "__main__":
     rotation, reflection = projective_group()
     lines, labels, columns = possible_lines()
+    verify_partial_star(lines)
     verify_fourfold(rotation, reflection, lines, labels, columns)
     odd_reflection = [rotation[i] for i in reflection]
     tests = [("cyclic", [power(rotation, 2)]),
