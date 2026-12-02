@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+- For locally transitive tournaments on at least six sites, all raw site-cut entropies recover labeled adjacency up to converse. The $-17$ Collatz shadow modulo 65,537 realizes all 3,840 labeled six-site cases. [Fermat clocks, signed returns and the cut decoder](../05-knowledge/results/fermat_signed_collatz_triangle_probe_20261202/README.md)
+
 - Endpoint restriction and closure on every subpath characterize the tournament partner. At five sites, 1,024 permissible rules yield 256 two-color multigraphs. On the arithmetic side, moving branch pairs gives unbounded copies of the same elliptic target over varying function fields. For the fixed rank-three seed every quadratic rational parameter change preserves rank three. [Branch collision and rigidity proof](../05-knowledge/results/rational_branch_collision_20261130/QUADRATIC.md) [Odd sockets, torsion capacities, Hopf monodromy and branch changes](../05-knowledge/results/hopf_pullback_socket_metagraph_20261130/README.md)
 
 - Two non-Galois cubic families carry a fourth elliptic copy on conjugate tails. The split family also preserves all six marked branch points, while specialization of the polarized maps prevents a smooth fourth at the imposed primes. Joint marks split six-vertex tournament zeta twins on a three-sheeted cover. [Cubic branches, Ogg-prime square sums and marked tournament lifts](../05-knowledge/results/cubic_ogg_cycle_ports_20261130/README.md)
