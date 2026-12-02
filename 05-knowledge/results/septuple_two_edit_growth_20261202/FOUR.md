@@ -34,13 +34,21 @@ The decisive equality is $45\cdot5-218=7$. For example, the finite coefficients 
 
 In the second host at $m=1$, name the eight $I$ sites $0,\ldots,7$, the block $8$, the three $W$ sites $9,10,11$, and $y=12$. Retain these block names as $m$ grows. Toggle the four pairs
 $$e_0=\{9,12\},\quad e_1=\{1,0\},\quad e_2=\{3,0\},\quad e_3=\{4,6\}.$$
-The resulting board is circular. Indeed, reverse the cut of in-neighbors of site 8 to make it a source. The other sites now follow the transitive order
+There is a short description of the starting board. Take the directed triangle $A\to B\to C\to A$ on the three chains
+$$A=(1,2,3,4),\quad B=(0,5,7,6,X,9,10,11),\quad C=(12).$$
+The lengths are $4,k-3,1$. Orient each chain in the written order, then reverse the four displayed pairs to obtain the septuple. The first edit of the displayed list is between $B,C$ and the other three are between $A,B$. This description follows directly by comparing the two lists of rows in the construction. In particular the starting board is circular by clustering the three chains near an inscribed equilateral triangle. Equivalently, reverse the cut of in-neighbors of site 8 to make it a source. The other sites now follow the transitive order
 $$9,10,11,1,2,3,4,12,0,5,7,6.$$
 Reversing a cut of a transitive order gives a circular board, realized by placing the vertices in ordered consecutive projective positions and moving each switched site to its antipode. Replacing site 8 by a transitive interval preserves this representation. Undoing the four toggles reaches the required target.
 
 For the order $e_3,e_2,e_1,e_0$ of undoing edits the successive counts, with $t=2^m$, are
 $$1920t-13,\quad4824t-109,\quad5840t-141,\quad8192t-173,\quad7168t+7.$$
 To verify these formulas, $e_1,e_2,e_3$ are internal to $I$, and $e_0$ only changes the apex in $W+y$. Thus every intermediate is a one-return host with the same payload, so each expression is affine in $t$. Independent full-board counts for $m=1,2$ uniquely determine the five lines. In particular the last edit strictly subtracts $1024t-180$.
+
+## What grows with the count
+
+Both the three-chain parent and the septuple landing have trivial automorphism group for every $k\ge11$. Here is a short check independent of the size of the growing chain. Join sites having identical comparisons with every third site. The connected components are transitive intervals: a vertex cannot have two outgoing or two incoming such partners, and along a directed chain each outside comparison propagates. No directed cycle of these pairs can occur because a chain of partners is transitive. Hence every relabeling acts on their quotient and each interval, once fixed setwise, has its linear order fixed pointwise. [Twin-interval proof](BOUNDARY.md)
+
+For the parent the quotient is a directed triangle with the three distinct interval sizes above. For the landing the intervals on the original labels are $0,1,2,3,4,(5,7),6,X,9,(10,11),12$, in this listing order. Inflating $X$ preserves the quotient: if two original singleton intervals were distinguishable by a third site, such a site remains available, while consecutive copies in $X$ are partners. The eleven unweighted quotient rows are $(2026,1020,1017,1008,929,1984,1936,1792,512,1024,286)$. Begin with one color and repeatedly replace the color of each vertex by its previous color together with the multiset of colors it beats. Successive numbers of colors are $5,8,10,11$. Every automorphism preserves these colors, so the quotient is rigid. Thus the doubling term in the path count comes from the choices of which growing sites occupy each of two slots, despite every site being fixed by every automorphism.
 
 ## Exact distance of this construction
 

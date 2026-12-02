@@ -72,6 +72,28 @@ def check():
     base = host(chain(1))
     print("distance checker input", *base)
     parent = edit(base, 15)
+    parent_blocks = ((1, 2, 3, 4), (0, 5, 7, 6, 8, 9, 10, 11), (12,))
+    for index, block in enumerate(parent_blocks):
+        for position, site in enumerate(block):
+            assert all(parent[site] >> later & 1 for later in block[position+1:])
+            assert all(parent[site] >> other & 1 for other in parent_blocks[(index+1) % 3])
+
+    intervals = ((0,), (1,), (2,), (3,), (4,), (5, 7), (6,), (8,), (9,), (10, 11), (12,))
+    representatives = [block[0] for block in intervals]
+    quotient = [sum(1 << j for j, v in enumerate(representatives) if base[u] >> v & 1)
+                for u in representatives]
+    assert quotient == [2026, 1020, 1017, 1008, 929, 1984, 1936, 1792, 512, 1024, 286]
+    for i in range(len(base)):
+        for j in range(i):
+            same = any(i in block and j in block for block in intervals)
+            assert same == ((base[i] ^ base[j]) & ~(1 << i | 1 << j) == 0)
+    colors = [0]*len(quotient)
+    for expected in (5, 8, 10, 11):
+        signatures = [(colors[i], tuple(sorted(colors[j] for j in range(len(colors)) if row >> j & 1)))
+                      for i, row in enumerate(quotient)]
+        classes = {s: j for j, s in enumerate(sorted(set(signatures)))}
+        colors = [classes[s] for s in signatures]
+        assert len(classes) == expected
     x = 8
     incoming = transpose(parent)[x]
     for index, i in enumerate(ORDER):
