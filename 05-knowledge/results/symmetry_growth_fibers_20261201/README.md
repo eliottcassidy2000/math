@@ -10,6 +10,13 @@ There is an exact baseline for the question about the size of numbers. If $m_j(n
 
 The Fibonacci construction makes the contrast arbitrarily large in a single step. Start with the $r$ independent prime clocks constructed in the arithmetic note and append the one prime that couples all their reversals. Their squarefree divisor-lattice group grows by a factor $r+1$. On the unchanged Fibonacci orbit, the origin-fixing isometry group shrinks by $2^{r-1}$. The maximum attainable number of independent reversals below an integer size bound also grows; its exact order is open. [Construction and quantitative envelope](ARITHMETIC.md)
 
+There is a general bookkeeping identity wherever the construction actually supplies a restriction homomorphism $\rho:G_{\rm new}\to G_{\rm old}$ between finite symmetry groups:
+$$
+  \frac{|G_{\rm new}|}{|G_{\rm old}|}
+    =\frac{|\ker\rho|}{[G_{\rm old}:\rho(G_{\rm new})]} .
+$$
+The numerator counts symmetries invisible on the older object. The denominator measures how many old symmetries cease to extend. In the 40-state clock example the new distance is measured on the same set, so the kernel is trivial and the index is two. In the divisor example a symmetry of the larger poset can exchange the new prime with an old one, so restriction to the old divisors requires first marking that subposet. Deciding whether a restriction map even exists is part of explaining growth.
+
 ## Which mechanisms recur in the repository?
 
 | Starting result | What survives the passage to a larger or coarser object? | What has to be kept to make the next inference? |
@@ -25,7 +32,7 @@ The survey led to four quantities worth tracking together: the number of indepen
 
 ## What the session proved
 
-**1. Clocks and lattices can have exactly the same symmetry changes.** Take any graph on labelled coordinates. An edge can be realized by a new Fibonacci prime, or by imposing equality of two lattice coordinates modulo three. Across *every subset* of edges the full origin-fixing isometry group in these realizations is the same sign group on the labels. One bit survives per connected component. A tournament realization gives one ternary rotation per component. Any growing sequence of the resulting sign constraints can also be read at successive radii of one integral lattice, after projection to the labelled axes. This is an actual group identification in the arithmetic and Euclidean cases. The tournament identification preserves the supports of independently movable coordinates. [Constructions and maps](SIGNS.md)
+**1. Clocks and lattices can have exactly the same symmetry changes.** Take any graph on labelled coordinates. An edge can be realized by adjoining a prime modulus to the Fibonacci orbit, or by imposing equality of two lattice coordinates modulo three. Across *every subset* of edges the full origin-fixing isometry group in these realizations is the same sign group on the labels. One bit survives per connected component. A tournament realization gives one ternary rotation per component. Any growing sequence of the resulting sign constraints can also be read at successive radii of one integral lattice, after projection to the labelled axes. This is an actual group identification in the arithmetic and Euclidean cases. The tournament identification preserves the supports of independently movable coordinates. [Constructions and maps](SIGNS.md)
 
 **2. Divisibility by four is the boundary for coordinate signs.** For $m\mathbb Z^d\subseteq L\subseteq\mathbb Z^d$, at odd modulus the allowed sign flips are exactly independent reversals on blocks of a partition. Division by two converts each allowed flip into an allowed coordinate projection. Modulo four, every binary linear sign subgroup containing simultaneous reversal is realizable, including even parity on four axes. A single nearly uniform integral diagonal metric makes these the full Euclidean isometry groups in the original dimension. Thus magnitude alone misses a specific arithmetic transition. [Modulus classification](SIGNS.md)
 

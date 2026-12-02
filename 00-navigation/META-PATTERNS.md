@@ -389,8 +389,4 @@ Burnside budgets and Pisot slices for rooted-tournament recovery. **Limits:** fi
 ambiguity; intervals need lattice ancestry and physical seeds. Contraction need not survive switching; fixed
 seed/suffix banks need not cover targets.
 
-## Test which local symmetries must move together
-
-When adding pieces or observations, write the allowed local actions and the relations joining them. Measure the change under one new relation or one named mark.
-For prime clocks and integral lattices, an edge can impose exactly the same equality of signs. A mod-four parity constraint shows where a graph of pairwise equalities fails. [Clock and lattice proof](../05-knowledge/results/symmetry_growth_fibers_20261201/SIGNS.md)
-For tournaments, use the number of independent color equalities a move requires. Bounded arity makes its smallest witnesses sparse; a global checksum on many triangles defeats that conclusion. [Random-mark theorem](../05-knowledge/results/symmetry_growth_fibers_20261201/RANDOM-MARKS.md)
+[Coupling](FRONTIER-CONNECTION-SIDECARS.md#coupling)

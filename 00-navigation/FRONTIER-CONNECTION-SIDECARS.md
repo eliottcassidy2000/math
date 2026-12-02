@@ -55,3 +55,13 @@ Reusable bridges (not literal object identifications):
 | Weighted-sector obstruction | THM-2045 factorized `R` family | Does the unique constant-producing sector fail on a broader Lee–Li inner edge? |
 
 HYP-8810's JC/LRC AP-rigidity is a **wildcard, not a reduction**; THM-1017 is one-way. Every bridge needs a map, predicate, loss, sidecar and hostile.
+
+## Clocks
+
+**PROVED with finite base cases.** On every primitive clock of denominator $7^k$, $k\ge2$, eight unit speeds block the threshold $1/14$ exactly when seven exhaust one signed parent fiber. Nine can break this rigidity already at 49. General LRC(14) is open. [Proof and depth bounds for other odd primes](../05-knowledge/results/symmetry_growth_fibers_20261201/EIGHT-SPEEDS.md)
+
+## Coupling
+
+When adding pieces or observations, write the allowed local actions and the relations joining them. Measure the change under one new relation or one named mark. For Fibonacci clocks and integral lattices, an edge can impose exactly the same equality of signs. A mod-four parity constraint shows where a graph of pairwise equalities fails. [Clock and lattice proof](../05-knowledge/results/symmetry_growth_fibers_20261201/SIGNS.md)
+
+For tournaments, count how many independent color equalities each move requires. Bounded arity makes the smallest witnesses sparse. A single relation adding the rotations of many triangles defeats that conclusion. [Random-mark theorem](../05-knowledge/results/symmetry_growth_fibers_20261201/RANDOM-MARKS.md) · [Cross-field survey](../05-knowledge/results/symmetry_growth_fibers_20261201/README.md)

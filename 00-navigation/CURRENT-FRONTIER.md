@@ -21,7 +21,7 @@
 
 ### Headline
 **Repository proof OPEN.** THM-2923 closes `3,432` seven-window roots; <=6 speeds remain.
-THM-2051/2052: sparse code rank `>=11`; failed gates are not danger. [Eight unit speeds on every primitive septimal clock](../05-knowledge/results/symmetry_growth_fibers_20261201/EIGHT-SPEEDS.md) block exactly when seven exhaust one signed parent. Nine can break rigidity at 49.
+THM-2051/2052: sparse code rank `>=11`; failed gates are not danger. [Eight speeds](FRONTIER-CONNECTION-SIDECARS.md#clocks).
 
 ### Proved reductions and terminals
 
