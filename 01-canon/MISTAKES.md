@@ -4,6 +4,10 @@
 statements so future agents do not repeat them. Search this ledger before using
 a historical synthesis or promoting computational evidence.
 
+## 2026-12-02 — a seven-clique tests the boundary of the palette argument
+
+An unpublished intermediate classification for two plane rotations discarded every seven-color action whose translations have exponent dividing two. Doubled translations do force true periods and a seven-clique in the quotient. With at most six colors this is a contradiction. With exactly seven it forces a rainbow clique. In that case a rotation about the center fixes one color and permutes the other six in two three-cycles. The repaired test admits five abstract group types across six actions. The cyclic order-three action and both tetrahedral actions have explicit seven-color realizations on the whole sixth-Eisenstein mesh. The affine group of order 21 is realized on the entire plane. The possible whole-plane extension of the alternatives remains open. [Boundary proof and finite witnesses](../05-knowledge/results/prime_clocks_plane_tournaments_20261201/PLANE.md)
+
 ## 2026-11-30 — a boundary socket was included in an open degree sum
 
 The [first odd-socket report](../05-knowledge/results/compatible_elliptic_copies_odd_socket_20261130/README.md) recorded the sum of 4, 9, 15, 7, 18, 13 and 21 as 88. Direct addition gives 87. The seven entries are bucket totals for fifteen odd socket counts with multiplicities 4, 3, 3, 1, 2, 1 and 1. Odd parity itself rules out a closed board on just those vertices. Adding a singleton yields 88 sockets, while keeping one vertex per size and adding the singleton yields 60. In the PPVW table the four smallest historical heuristic bounds are 2; replacing every bound by the greatest odd integer below or equal to it gives the stated capacities. [Corrected arithmetic and source table](../05-knowledge/results/hopf_pullback_socket_metagraph_20261130/SOCKETS.md)

@@ -60,7 +60,7 @@ HYP-8810's JC/LRC AP-rigidity is a **wildcard, not a reduction**; THM-1017 is on
 
 **PROVED with finite base cases.** On every primitive clock of denominator $7^k$, $k\ge2$, eight unit speeds block the threshold $1/14$ exactly when seven exhaust one signed parent fiber. Nine can break this rigidity already at 49. General LRC(14) is open. [Proof and depth bounds for other odd primes](../05-knowledge/results/symmetry_growth_fibers_20261201/EIGHT-SPEEDS.md)
 
-For every prime $p\ge7$, a primitive $p^k$-clock cover by $p+1$ unit speeds contains a full signed parent at all $k\ge3$. The square is settled through $p=71$ and every exception would need at least five parents. [Prime-clock proofs and current square frontier](../05-knowledge/results/prime_clocks_plane_tournaments_20261201/README.md)
+For every prime $p\ge7$, a primitive $p^k$-clock cover by $p+1$ unit speeds contains a full signed parent at all $k\ge3$. The square is settled through $p=71$ and every exception would need at least six parents. [Prime-clock proofs and current square frontier](../05-knowledge/results/prime_clocks_plane_tournaments_20261201/README.md)
 
 ## Coupling
 

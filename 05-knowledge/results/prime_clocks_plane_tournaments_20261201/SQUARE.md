@@ -117,4 +117,4 @@ python3 -B square_replay.py
 
 The SHA-256 digests of standard output are `88766ee1c928530e6f512bd2010ef6e229c6029ca28f787146f1c747eb90a3af` for the C++ `all` run through 61 and `a465d5b5597d111a96f0e6c213e22fa28f8910ffe465c21006c809752a36ee40` for the Python run.
 
-The node counts concern only the square clock, unit speeds and the specified threshold. For larger primes the [heavy-parent theorem](HEAVY.md) requires at least five parents, and the replacement formula requires at least $T(m)-1$ missing children in every occupied parent. [Exhaustive search](square_replay.cpp) · [Trace and construction checks](square_replay.py)
+The node counts concern only the square clock, unit speeds and the specified threshold. For larger primes the [five-parent exclusion](FIVE-SUPPORT.md) requires at least six parents, and the replacement formula requires at least $T(m)-1$ missing children in every occupied parent. [Exhaustive search](square_replay.cpp) · [Trace and construction checks](square_replay.py)

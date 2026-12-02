@@ -56,6 +56,7 @@ def main():
     total = 0
     last_prime = None
     represented_primes = 0
+    last_at_ten = None
     for p in range(5, 2 * cap**2 + 2):
         if not is_prime(p):
             continue
@@ -68,12 +69,15 @@ def main():
             if h <= cap:
                 by_height[h].append(g)
                 total += 1
+        if any(height <= 10 for height in by_height):
+            last_at_ten = p
         if by_height:
             represented_primes += 1
             last_prime = p
             groups = '  '.join(f'h={h}: ' + ','.join(map(str, by_height[h]))
                                for h in sorted(by_height))
             print(f'p={p}  {groups}')
+    assert last_at_ten == 37
     assert (last_prime, represented_primes, total) == (89, 22, 335)
     print(f'cap={cap}, last prime={last_prime}, primes={represented_primes}, ratios={total}')
 

@@ -1,15 +1,34 @@
 """Sharp four-winding agreement bound used in BOUNDS.md."""
 
 from fractions import Fraction
-from itertools import combinations
-from math import gcd
+from itertools import combinations, product
+from math import factorial, gcd
 
 
 def agreement(orders):
     return Fraction(gcd(*orders), max(orders))
 
 
+
+def interval_covers():
+    for p, lengths in ((13, (4,5,5)), (13, (5,5,5)), (17, (4,4,5,5)),
+                       (17, (4,5,5,5)), (17, (6,7,7))):
+        excess = sum(lengths) - p
+        all_sites = (1 << p) - 1
+        shifts = [[sum(1 << ((x+i) % p) for i in range(d)) for x in range(p)]
+                  for d in lengths]
+        count = 0
+        for translated in product(*shifts[1:]):
+            hits = shifts[0][0]
+            for mask in translated:
+                hits |= mask
+            count += hits == all_sites
+        assert count == factorial(len(lengths)+excess-1) // factorial(excess)
+        print(f"intervals {lengths} mod {p}, excess {excess}, relative vectors {count}")
+
+
 def main():
+    interval_covers()
     # If the agreement reaches 5/12, two primitive triples have largest
     # entries at most 7 and 23. Their coprime gcds bound all four orders.
     candidates = set()

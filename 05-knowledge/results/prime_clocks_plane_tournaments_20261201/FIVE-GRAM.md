@@ -18,6 +18,8 @@ where the brackets give centered residues. Indeed equality of vectors of shifts 
 
 For each prime $q\le m$ and parent $g$, record the numerators $y$ with $q\mid y$ and $q\mid[gy]_p$. Intersect these sets over all chosen parents at each $q$, then take the union over $q$. Its complement contains exactly the primitive joint vectors. Adding parents can only increase the count of these vectors, so an incomplete tuple exceeding the bound needs no extensions. Decreasing-prime search stops at the first attaining tuple.
 
+The subsequent [support census](FIVE-SUPPORT.md) and [multiplicity test](FIVE-COUNTS.md) exclude actual covers throughout both remaining ranges.
+
 ## The collision budget as a Fourier inequality
 
 It remains to rule out three heavy parents at $67\le p\le233$. Let their multiplicities be $n_1,n_2,n_3\ge2$, totaling $p-1$, and write $S_i\subset\mathbb F_p$ for the three child-digit sets. Retain the digit coordinate
