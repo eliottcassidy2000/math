@@ -30,7 +30,7 @@ The audit exhausts the circles for 1≤n≤5, checks Pépin for 1≤n≤12, and 
 - [Fermat Search](https://www.fermatsearch.org/)
 - [Cowie's factor and compositeness tables](https://64ordle.au/fermat/small/)
 - [Mlucas Fermat testing notes](https://github.com/primesearch/Mlucas/blob/main/docs/Fermat-testing.md)
-- [Siegel's integral-point theorem, as discussed by Bennett, Győry, and Pintér](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf)
+- [Siegel's integral-point theorem, as discussed by Bennett and Dahmen](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf)
 - [Gauss–Wantzel theorem](https://www.math.stonybrook.edu/~aknapp/download/b2-alg-inside.pdf). A sixth Fermat prime would double the current catalogue of odd constructible side counts, from 32 to at least 64, counting 1 formally and counting the known primes' products. Equivalently, there are exactly 31 actual odd regular constructible polygon sizes if and only if there are exactly five Fermat primes.
 
 The missing step is a uniform source of second points (or a nonconstructive reason they exist) for every remaining index. The methods here exclude several simple recipes but leave the conjecture open.
