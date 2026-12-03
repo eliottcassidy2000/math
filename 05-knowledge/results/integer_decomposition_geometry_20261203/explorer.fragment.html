@@ -1,0 +1,114 @@
+<div id="integer-ferrers-atlas">
+  <h2>One integer, two Ferrers diagrams</h2>
+  <div class="viz-controls">
+    <label class="form-label">Integer <input class="form-control" data-n type="number" min="0" step="1" value="24"></label>
+    <label class="form-label">First family <select class="form-select" data-family-a></select></label>
+    <label class="form-label">Second family <select class="form-select" data-family-b></select></label>
+  </div>
+  <div class="viz-controls" data-shapes>
+    <label class="form-label" data-side-label>Polygon sides <input class="form-control" data-s type="number" min="3" step="1" value="5"></label>
+    <label class="form-label" data-dim-label>Simplex dimension <input class="form-control" data-d type="number" min="1" step="1" value="4"></label>
+  </div>
+  <div class="viz-row text-small" data-legend></div>
+  <svg role="img" aria-label="Comparison of two integer partitions sharing an upper-left corner"></svg>
+  <p data-detail aria-live="polite"></p>
+  <details><summary>One witness per family</summary><div data-all></div></details>
+  <script type="application/json" data-data><!--ATLAS_DATA--></script>
+</div>
+<style>
+#integer-ferrers-atlas {display:grid;gap:calc(var(--font-size-base, 1rem)*.7)}
+#integer-ferrers-atlas svg {display:block;width:100%}
+#integer-ferrers-atlas [data-all] {display:grid;grid-template-columns:minmax(7.5em,auto) 1fr;gap:calc(var(--font-size-base, 1rem)*.35) var(--font-size-base, 1rem);margin-top:calc(var(--font-size-base, 1rem)*.6)}
+#integer-ferrers-atlas [hidden] {display:none}
+</style>
+<script>
+(() => {
+  const root=document.getElementById("integer-ferrers-atlas");
+  const get=s=>root.querySelector(s), ds=key=>get("[data-"+key+"]");
+  const data=JSON.parse(ds("data").textContent);
+  const fields={n:ds("n"),s:ds("s"),d:ds("d"),a:ds("family-a"),b:ds("family-b")};
+  const keys=["Zeckendorf","Two primes","Three primes","Polygonal",...Object.keys(data.solids),"Simplex","Factor rectangle"];
+  const svg=get("svg"),ns="http://www.w3.org/2000/svg";
+  fields.n.max=data.cap;fields.n.value=Math.min(24,data.cap);
+  for(const select of [fields.a,fields.b])for(const key of keys)select.add(new Option(key,key));
+  fields.a.value="Cube";fields.b.value="Octahedron";
+  function state(){return {n:fields.n.valueAsNumber,s:fields.s.valueAsNumber,d:fields.d.valueAsNumber,a:fields.a.value,b:fields.b.value}}
+  function valid(z){return [z.n,z.s,z.d].every(Number.isSafeInteger)&&z.n>=0&&z.n<=data.cap&&z.s>=3&&z.d>=1&&keys.includes(z.a)&&keys.includes(z.b)}
+  function name(key,z){return key==="Polygonal"?z.s+"-gonal":key==="Simplex"?z.d+"-simplex":key}
+  function parts(key,z){
+    const entry=data.entries[z.n];
+    const i=keys.indexOf(key);
+    if(i<3)return entry[i];
+    if(key==="Factor rectangle")return entry[3]?Array(entry[3][1]).fill(entry[3][0]):null;
+    const table=key==="Polygonal"?data.polygons[Math.min(z.s-3,data.polygons.length-1)]:
+                key==="Simplex"?data.simplices[Math.min(z.d-1,data.simplices.length-1)]:data.solids[key];
+    const values=[];let n=z.n;
+    while(n){const value=data.tables[table][n];values.push(value);n-=value}
+    return values;
+  }
+  function expr(row){
+    if(row===null)return "No representation";
+    if(!row.length)return "Empty sum";
+    const runs=[];
+    for(const part of row){
+      if(runs.length&&runs[runs.length-1][0]===part)runs[runs.length-1][1]++;
+      else runs.push([part,1]);
+    }
+    return runs.map(([v,k])=>k===1?String(v):k+" × "+v).join(" + ");
+  }
+  function shape(tag,atts){
+    const el=document.createElementNS(ns,tag);
+    for(const [key,val] of Object.entries(atts))el.setAttribute(key,val);
+    svg.appendChild(el);
+    return el;
+  }
+  function redraw(){
+    const z=state();svg.replaceChildren();ds("legend").replaceChildren();ds("all").replaceChildren();
+    if(!valid(z)){svg.style.height="0px";ds("detail").textContent="Enter an integer from 0 to "+data.cap+", at least 3 sides, and a positive dimension.";return}
+    const pair=[z.a,z.b];
+    ds("side-label").hidden=!pair.includes("Polygonal");
+    ds("dim-label").hidden=!pair.includes("Simplex");
+    ds("shapes").hidden=ds("side-label").hidden&&ds("dim-label").hidden;
+    const a=parts(z.a,z),b=parts(z.b,z);
+    for(const key of keys){
+      const label=document.createElement("span"), value=document.createElement("span");
+      label.textContent=name(key,z);value.textContent=expr(parts(key,z));ds("all").append(label,value);
+    }
+    const shared="var(--viz-series-1, CanvasText)",first="var(--viz-series-2, Highlight)",second="var(--viz-series-3, GrayText)";
+    const legends=[[first,"●",name(z.a,z)+" only"],[shared,"■","Shared"],[second,"◆",name(z.b,z)+" only"]];
+    for(const [color,symbol,label] of legends){
+      const item=document.createElement("span"), swatch=document.createElement("span");
+      swatch.style.color=color;swatch.textContent=symbol+" ";item.append(swatch,document.createTextNode(label));ds("legend").append(item);
+    }
+    const aa=a||[],bb=b||[],width=Math.max(1,aa[0]||0,bb[0]||0),height=Math.max(aa.length,bb.length,1);
+    const W=Math.max(250,svg.clientWidth), cell=Math.min(25,(W-12)/width,235/height);
+    const H=Math.max(30,height*cell+10);
+    svg.style.height=H+"px";svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    let common=0;
+    for(let y=0;y<Math.max(aa.length,bb.length);y++){
+      const u=aa[y]||0,v=bb[y]||0, both=Math.min(u,v);
+      common+=both;
+      for(const [lo,hi,color] of [[0,both,shared],[both,u,first],[both,v,second]]){
+        if(hi<=lo)continue;
+        const label="Row "+(y+1)+", columns "+(lo+1)+"–"+hi;
+        shape("rect",{x:4+lo*cell,y:4+y*cell,width:(hi-lo)*cell,height:cell,fill:color,"data-tooltip":label});
+        if(cell>=5){
+          for(let j=lo;j<hi;j++)shape("rect",{x:4+j*cell,y:4+y*cell,width:cell,height:cell,fill:"none",stroke:"var(--background, Canvas)","stroke-width":1,"pointer-events":"none"});
+        }
+      }
+    }
+    ds("detail").textContent=a===null||b===null?(a===null?name(z.a,z):name(z.b,z))+" has no such diagram at "+z.n+".":common+" shared cells · "+(z.n-common)+" single-cell moves between diagrams";
+  }
+  function restore(s){
+    if(s&&valid(s))for(const k of Object.keys(fields))fields[k].value=s[k];
+    redraw();
+  }
+  for(const e of Object.values(fields)){
+    e.addEventListener("input",redraw);
+    e.addEventListener("change",()=>{const s=state();if(valid(s))window.openai?.setWidgetState?.({modelContent:s,privateContent:null}).catch(()=>{})});
+  }
+  window.addEventListener("openai:set_globals",e=>restore(e.detail?.globals?.widgetState?.modelContent));
+  let oldWidth=0;new ResizeObserver(()=>{if(svg.clientWidth!==oldWidth){oldWidth=svg.clientWidth;redraw()}}).observe(svg);
+  restore(window.openai?.widgetState?.modelContent);
+})();
+</script>
