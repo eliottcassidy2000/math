@@ -34,6 +34,14 @@ The graph site at the junction is isolated: every potential edge touching it or 
 1958 884 1784 1395 1569 960 1937 1306 532 1160 290
 ```
 
+**A collision in the ordinary count and every labelled score.** A second tournament $T'$ on the same eleven sites has rows
+
+```text
+1468 1457 1898 1010 1412 1680 1587 1860 608 19 776
+```
+
+Both have the same labelled outdegrees $(7,6,7,7,4,4,6,5,3,3,3)$, 41 cyclic triples, vertex connectivity three and six minimum vertex cuts, each an in- or out-neighborhood. Both have **exactly 43,283 Hamilton paths**. The numbers of paths decoding to Petersen are **seven in $T$ and zero in $T'$**. The replay enumerates all paths in both tournaments and tests their decoded masks against all 30,240 labelled Petersen boards. Thus even the joint observation consisting of the score vector, ordinary height and these connectivity statistics cannot decide whether a tournament class contains a Petersen presentation. Reversing random directed triangles of $T$ preserved its labelled scores during the search; the two displayed matrices suffice to reproduce the conclusion without the search.
+
 For the four-site tournament $U$ with rows $(6,12,8,1)$, the five paths decode once to an edge and an isolated site, three times to the three-site path $P_3$, and once to $K_3$. By the displayed product, the **single 15-site node** $T\oplus U$ has the following statistics:
 
 | Filter on its 216,415 ordinary paths | Paths |

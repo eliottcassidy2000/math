@@ -90,16 +90,36 @@ def main():
     assert len(boards) == 30240
     seed = [1958, 884, 1784, 1395, 1569, 960, 1937, 1306, 532, 1160, 290]
     assert decode(seed, tuple(range(11))) in boards
-    total = marked = 0
-    for path in iter_paths(seed):
-        total += 1
-        marked += decode(seed, path) in boards
-    assert marked == 7
+    collision = [1468, 1457, 1898, 1010, 1412, 1680, 1587, 1860, 608, 19, 776]
+    expected_scores = [7, 6, 7, 7, 4, 4, 6, 5, 3, 3, 3]
+    for rows, expected_marked in ((seed, 7), (collision, 0)):
+        assert [r.bit_count() for r in rows] == expected_scores
+        total = marked = cyclic_triples = cuts = 0
+        for path in iter_paths(rows):
+            total += 1
+            marked += decode(rows, path) in boards
+        assert (total, marked) == (43283, expected_marked)
+        all_sites = (1 << 11) - 1
+        back = [all_sites ^ r ^ (1 << i) for i, r in enumerate(rows)]
+        for u, v in combinations(range(11), 2):
+            surviving = all_sites ^ (1 << u) ^ (1 << v)
+            first = surviving & -surviving
+            assert reachable(rows, first, surviving) and reachable(back, first, surviving)
+        for u, v, w in combinations(range(11), 3):
+            cyclic_triples += (rows[u] >> v & 1) == (rows[v] >> w & 1) == (rows[w] >> u & 1)
+            erased = (1 << u) | (1 << v) | (1 << w)
+            surviving = all_sites ^ erased
+            first = surviving & -surviving
+            cut = not (reachable(rows, first, surviving) and reachable(back, first, surviving))
+            assert cut == (erased in rows or erased in back)
+            cuts += cut
+        assert (cyclic_triples, cuts) == (41, 6)
+        print('11-site paths, Petersen-compatible, cyclic triples, minimum cuts:',
+              total, marked, cyclic_triples, cuts)
     gate = [6, 12, 8, 1]
     types = Counter(decode(gate, path).bit_count() for path in iter_paths(gate))
     assert types == {1: 1, 2: 3, 3: 1}
-    print('11-site paths, Petersen-compatible:', total, marked)
-    print('15-site paths and two marked counts:', 5*total, marked, 3*marked)
+    print('15-site paths and two marked counts:', 5*total, 7, 21)
     print('Petersen two-deletion checks, three-deletion checks, three-site cuts:', deletion_census(boards))
     print('First seven (odd leg, even leg, hypotenuse, degree):')
     for t in range(3, 16, 2):

@@ -1,5 +1,7 @@
 # Moore adjacency matrices on the diagonal of the two-tiling model
 
+A follow-up determines exact compatible path sets of sizes 7 and 21 for Hoffman–Singleton, bounds both within-class and across-class multiplicities at degree 57, and gives a common-arc test for when two markings must encode the same graph. [Compatible paths within one tournament class](../moore_class_paths_and_odd_spectra_20261203/README.md)
+
 ## Fix the convention first
 
 Use 0,...,n−1 for graph labels and 0,...,n for tournament positions. The empty matrix diagonal is ignored. For each i<j, read A_ij on the upper tiling and A_ji on the lower using the same pair-to-arc map (i,j) ↦ (i,j+1). Keep 0→1→⋯→n. The unused arc i→j+1 is reversed iff the corresponding bit is 1. This identifies each triangular half of an arbitrary loopless binary matrix with a tournament including a fixed Hamiltonian path. A different lower-half orientation convention might complement that half; here both read the same bit as a reversal. For symmetric matrices the halves agree exactly. Thus one does not get two independent metagraph nodes for a Moore adjacency. The information can be lost when forgetting the Hamiltonian path, not when passing to a pair of halves.
