@@ -80,6 +80,18 @@ def tests():
     prime = sieve(11_000_000)
     assert [x for x in range(1,12) if not prime[table(x)]] == [2,5,6,8,11]
     assert [x for x in range(1,12) if not prime[table(-x)]] == [4,7,9,10]
+    words = {1:'PPC', -1:'PP', -5:'PCCPC', -17:'PPCCCPCCCPPCPCPCPC'}
+    for start, word in words.items():
+        x = start
+        visited = []
+        for symbol in word:
+            assert bool(prime[table(x)]) == (symbol == 'P')
+            assert x not in visited
+            visited.append(x)
+            x = step(x)
+        assert x == start
+    assert star(star(star(-1,1),4),64) == -16384
+    assert prime[65537] and table(-16384) == 3*5*17*257
     for radius in range(1,301):
         left = sum(abs(step(-n))>radius for n in range(1,radius+1))
         right = sum(step(n)>radius for n in range(1,radius+1))
