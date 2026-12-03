@@ -262,3 +262,20 @@ if __name__ == '__main__':
     assert counts == {False: 14622, True: 14647}
     assert isqrt(64 * 6**28 * 8**29)**2 != 64 * 6**28 * 8**29
     print("Integral -8 vectors: norm squared 116 fails; 14647 of 29269 cycle types pass at 118.")
+    from row_decoder import fill_from_footprints
+
+    # At this pivot HS has enough old three-edge witnesses for the actual
+    # one- and two-row erasures, even beyond the uniform sufficient inequality.
+    for k in (1, 2):
+        for hidden in combinations(range(6), k):
+            old = sorted(alphabet - set(hidden))
+            saved = {(i, j): moves[i][j] for i, j in product(old, repeat=2)}
+            old_edges = {i * 6 + a: sum(1 << (j * 6 + moves[i][j][a]) for j in old if j != i)
+                         for i, a in product(old, range(6))}
+            feet = [(c, sum(1 << (i * 6 + a) for i, a in product(old, range(6)) if moves[i][r][a] == c))
+                    for c, r in product(range(6), hidden)]
+            result = fill_from_footprints(6, old, hidden, old_edges, feet, saved)
+            assert result is not None and any(
+                all(result[i, j] == moves[rho[i]][rho[j]] for i, j in product(range(6), repeat=2))
+                for perm in permutations(hidden) for rho in [dict(zip(hidden, perm)) | {i: i for i in old}])
+    print("Recovered erased edges and row names from footprints in all 21 one- and two-row HS cases.")

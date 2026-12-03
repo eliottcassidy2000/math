@@ -199,6 +199,16 @@ def complete_rows(q, retained, slots):
                 classes += 1
             if classes != k:
                 return None
+    if fill_from_footprints(q, old, hidden, adjacent, footprints, table) is None:
+        return None
+    return validate()
+
+
+def fill_from_footprints(q, old, hidden, adjacent, footprints, table):
+    """Fill erased slots from their recovered surviving neighborhoods, in place."""
+    alphabet = tuple(range(q))
+    k = len(hidden)
+    cells = [(i, a) for i in old for a in alphabet]
     # Append anonymous erased vertices beyond the full grid label interval.
     base = q * q
     for u, (_, footprint) in enumerate(footprints, base):
@@ -242,4 +252,4 @@ def complete_rows(q, retained, slots):
                         return None
                     p.append(values[0])
                 table[i, j] = tuple(p)
-    return validate()
+    return table
