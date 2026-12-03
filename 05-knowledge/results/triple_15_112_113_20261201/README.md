@@ -6,6 +6,8 @@ The same consecutive Euclid parameters explain much of the recurrence:
 \]
 The difference of squares \((113-112)(113+112)=225\) recovers 15 from the consecutive sides. Neither short leg 15 alone nor a decimal occurrence of 113 determines this object. For example, (8,15,17) is another primitive triangle. There is exactly one primitive triangle with hypotenuse 113. [Arithmetic and completeness proofs](ARITHMETIC.md)
 
+The Moore degree sends leg 9 to 21 and leg 15 to 57. Two vertex additions realize 19, 57, 133 and 399 on one tournament. Every such marked tournament is an ordered assembly of a cyclic triangle and one of two seven-vertex components, with any number of singleton components. [Tripling, missing counts and the classification](TRIPLING.md)
+
 ## Where all three have an interpretation
 
 | Object and status | 15 | 112 | 113 |
