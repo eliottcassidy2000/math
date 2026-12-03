@@ -147,6 +147,45 @@ def dodecad_incidence(families, action, group, lines, full):
             assert min(overlap, 12 - overlap) == (6 if point in line else 3)
 
 
+def petersen_splits(grid, group, action):
+    rotations = {g: perm[0] for g, perm in zip(group, action) if g[1] == 1}
+    axes = [g for g in rotations if sorted(map(len, cycles(g))) == [1, 1, 2, 4]
+            and g < inverse(g)]
+    assert len(axes) == 3
+    recovered = set()
+    for code in grid.values():
+        enabled = []
+        pentagon_dimensions = []
+        generators = basis(code)
+        for axis, quarter in enumerate(axes):
+            half = compose(quarter, quarter)
+            pairs = {mask([i, rotations[compose(g, half)]]) for g, i in rotations.items()}
+            faces = {mask(rotations[compose(g, h)] for h in
+                          (tuple(range(8)), quarter, half, inverse(quarter))) for g in rotations}
+            assert (len(pairs), len(faces)) == (12, 6)
+            pentagon_words = sum(all((w & p) in (0, p) for p in pairs) for w in code)
+            pentagon_dimensions.append(pentagon_words.bit_length() - 1)
+            face_words = [w for w in code if all((w & f) in (0, f) for f in faces)]
+            for blocks, constant_count in ((pairs, pentagon_words), (faces, len(face_words))):
+                blocks = sorted(blocks)
+                projected = [sum(((w & f).bit_count() % 2) << i for i, f in enumerate(blocks))
+                             for w in generators]
+                assert (1 << len(basis(projected))) * constant_count == 1 << len(blocks)
+            if len(face_words) == 2:
+                continue
+            enabled.append((axis, len(face_words)))
+            weights = Counter(w.bit_count() // 4 for w in face_words)
+            if len(face_words) == 32:
+                assert pentagon_words == 64 and weights == {0: 1, 2: 15, 4: 15, 6: 1}
+            else:
+                assert len(face_words) == 16 and pentagon_words == 32
+                assert weights == {0: 1, 2: 3, 3: 8, 4: 3, 6: 1}
+        assert len(enabled) == 1
+        assert sorted(pentagon_dimensions) == ([4, 5, 6] if enabled[0][1] == 16 else [3, 3, 6])
+        recovered.add(enabled[0])
+    assert recovered == set(product(range(3), (16, 32)))
+
+
 def main():
     group = linear_group()
     u = next(g for g in group if sorted(map(len, cycles(g))) == [1, 7])
@@ -192,6 +231,7 @@ def main():
     assert len(oct_families) == 3 and len(dod_families) == 2
     assert set(grid) == set(product(oct_families, dod_families))
     dodecad_incidence(dod_families, action, group, lines, full)
+    petersen_splits(grid, group, action)
     for (o, d), (p, e) in combinations(grid, 2):
         dimension = 9 if o == p else 4 if d == e else 1
         intersection = grid[o, d] & grid[p, e]
@@ -212,6 +252,7 @@ def main():
     print("Intersections of different codes have ranks 9, 4 or 1; power and duality permute the grid.")
     print("Balanced dodecad overlap recovers all 21 Fano incidences between the two seven-sets.")
     print("Corresponding Leech lattices share 24528, 1488 or 1152 minimum vectors.")
+    print("A unique Petersen split marking supports 16 or 32 patterns; its axis and count identify the code.")
 
 
 if __name__ == "__main__":
