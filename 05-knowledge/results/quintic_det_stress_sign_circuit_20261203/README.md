@@ -1,0 +1,38 @@
+# From the quintic determinant bit to a square, and to an isothermal stress readout
+
+## 1. A marked two-vertex state is the orientation of the root set
+
+For a separable five-root set \(\Omega\), the two elements of \(\operatorname{Bij}(\{1,\ldots,5\},\Omega)/A_5\) are its two orientations. A chosen ordering names them \(+,-\), or encodes the chosen bit in one marked arc. There is just one *unlabelled* two-vertex tournament; the names are necessary to read a bit. A root permutation \(g\) exchanges the orientations iff \(\det P_g=-1\). Changing the ordering replaces \(P_g\) by a conjugate and does not alter its determinant. Equivalently the Vandermonde product is multiplied by \(\operatorname{sgn}g\). For the golden quintic the discriminant is \(5^7\), so its determinant character is the quadratic action on \(\mathbb Q(\sqrt5)\). See [the trace-quintic calculation](../golden_quintic_recursive_colors_20261203/QUINTIC.md).
+
+For \(g:j\mapsto aj+b\) on \(\mathbb F_5\), the translation is even and \(\operatorname{sgn}g=(a/5)\) (multiplication by 2 is a four-cycle on the nonzero labels and generates the multiplier group). This is the same sign carried by reversal of the [local inverse Euler polynomial](../mobius_reciprocal_six_flip_no_go_20261203/). It does not record the whole Frobenius permutation.
+
+## 2. Two physical bits, with a quarter-turn
+
+On the five roots, a translation-invariant tournament chooses a winning sign for each opposite difference pair \(\{\pm1\},\{\pm2\}\). Write \(s,t\in\{\pm1\}\) for the two signs. Multiplication by 2 acts by \((s,t)\mapsto(-t,s)\). This rotates the four states, changes just one coordinate at every step, and negates \(st\). Relative to baseline \((+,+)\), \(st\) is exactly the multiplier's determinant character. Two steps negate both signs and give converse on the five roots, but have **positive** quintic determinant. Thus relabeling the presentation, multiplication of root addresses, and taking converse are three distinct operations.
+
+The exact same four-state action can be made literal on four vertices: fix the cyclic square \(0\to1\to2\to3\to0\), mark the diagonals \(0\)--\(2\) and \(1\)--\(3\), and let the cyclic permutation of the four labels act. Its action on the two diagonal signs is \((s,t)\mapsto(-t,s)\). Every corner is isomorphic and has five Hamiltonian paths by a direct enumeration, so the determinant bit is invisible to unmarked path totals despite being a one-arc move at every step. Four vertices are necessary for a literal relabeling of order four. Retaining the four phase states plus the image \(b\) of a marked origin recovers all 20 affine actions; the sign alone has only two states, and the four phases alone cannot distinguish primes 11 and 211. This is a reconstruction \(2\to4\to20\) of observations, not a correspondence between dimensions of unrelated spaces.
+
+## 3. What five stress parameters preserve
+
+Use the [local Neményi model](../five_stress_connection_atlas_20261112/STRESS.md): homogeneous isotropic linear elasticity, no body force, a simply connected conformal chart \(w=Z(z)\) and no prescribed boundary tractions. The four signed-amplitude coefficients are
+\[
+ q(z)=(Z'(z))^2\lambda(z),\qquad
+ \lambda(x,y)=c+bx+dy+e(x^2+y^2).
+\]
+One independent hydrostatic constant recovers the fifth parameter. The comparator is \(\operatorname{sgn}\operatorname{Im}(\bar q_i q_j)\). At distinct generic sites, excluding zero and parallel samples, the sign compared to a fixed all-positive amplitude reference is \(u_i u_j\) where \(u_i=\operatorname{sgn}\lambda_i\). In particular the hydrostatic constant never appears, and \(\lambda\) and \(-\lambda\) give the same edge readout. Multiplying the amplitudes by signs changes a cut, not arbitrary independently chosen edges. This uses [Neményi's isothermal framework](https://doi.org/10.1002/zamm.19330130506), not a claim that [Sáenz's broader inverse problem](https://doi.org/10.1007/s00707-008-0118-3) always has dimension five.
+
+Here is a literal fixed-site stress circuit. Take \(Z=z^2/2\) on the right half-plane and sites \((1,0),(1,1),(2,1),(2,3)\). Their lifts \((1,x,y,x^2+y^2)\) are independent; impose amplitudes \((1,s,1,t)\) by setting
+\[
+ e=(t+1-2s)/6,\quad d=s-1-e,\quad b=1-s-3e,\quad c=1-b-e.
+\]
+The three arcs \(01,03,13\) report \(s,t,st\) respectively (their baseline determinants are \(2,12,10\)). On the evaluation coordinates \((\lambda_0,\lambda_1,\lambda_2,\lambda_3,p_0)\) take \((\lambda_0,-\lambda_3,\lambda_2,\lambda_1,p_0)\). This realizes the order-four **state update** on actual stresses and makes the third edge compute the determinant label. It is a reprogramming of coefficients, not a spatial rotation of the net. The whole stress tournament necessarily switches a cut, so it does not implement the literal diagonal-only square move on the same sites.
+
+There is a sharp geometric separation between the two implementations. The directed-square gadget is plane determinant-realizable with movable vectors: use \((1,0),(1,2),(-3,1),(-2,-3)\) for the \((+,+)\) state and rotate the labels for its other corners. But no two distinct corners can be realized at fixed sites of one fixed net, since their edge difference is one or two disjoint diagonals, never a nonempty cut of \(K_4\). Further, appending one fixed exterior vertex with equal comparisons to both members of each opposite pair destroys all plane determinant realizations of the gadget. Orient the plane vectors using its anchor so it is a source. Its forward semicircle gives a transitive order on the other four; however the anchor switching is necessarily constant on each opposite pair. The arcs between the opposite pairs, which form the directed square, remain a directed square, possibly reversed. This is a four-to-five version of the [earlier six-sheet exterior-anchor restriction](../nemenyi_six_sheet_stress_obstruction_20261128/).
+
+## 4. At five generic sites one cut is missing, not one degree of freedom recovered
+
+At five sites with no four concyclic or collinear on a generalized circle, the four-column evaluation matrix \(M\) has all maximal minors nonzero. Its image in the five readings is the hyperplane \(u^\top L=0\), with \(u_i=(-1)^i\det M_{\widehat i}\). A strict sign pattern is attainable exactly when the terms \(u_i L_i\) have both signs: necessity is immediate, and sufficiency is obtained by scaling positive magnitudes on the two sides to the same sum. Thus just two opposite sign patterns are impossible, and they give one missing *cut* after identifying simultaneous sign reversal. Of the 16 labeled cut-switchings of the reference tournament, exactly **15** can occur. More generally the general-position central arrangement of \(n\) evaluation hyperplanes in the four amplitude parameters gives \(\sum_{j=0}^3\binom{n-1}{j}\) labeled states after quotienting simultaneous sign reversal (the chamber recurrence adds the rank-three arrangement on the last hyperplane). The pressure coordinate does not enlarge that number.
+
+At the explicit four sites above, adjoin \((3,1)\). The relation vector is \((2,-5,5,1,-3)\). The unique forbidden cut is the class of its sign pattern. Our four programmed states do extend to this choice of fifth site: its amplitude is \((7-5s+t)/3>0\) in all four. This does not contradict the uniform-exterior obstruction, since these comparisons are not the exterior of the literal rotational square. The cofactor relation specifies the missing switching state, whereas the quintic determinant transports the orientation of an already specified root set. These are distinct determinant roles, and both have exact marked tournament readouts.
+
+Run [check.js](check.js) with Node.js.
