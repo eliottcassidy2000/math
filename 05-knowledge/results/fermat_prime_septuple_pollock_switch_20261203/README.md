@@ -1,0 +1,39 @@
+# Prescribed prime switches with a separate marked score membrane
+
+Follow-up to [the four-flip successes at 233 and 1631](../prescribed_start_primegame_f1_20261203/README.md) and the [golden color system](../golden_colors_quintic_euler_20261203/README.md).
+
+## Solid obstruction and constructive escape
+
+Write F(j)=(j^3-j)/6. The old route (x,x+2,x+2,x+2,w) -> (x+1,x+1,x+1,x+3,w) cannot begin at either requested score, even allowing a zero spectator. Exhaustively test the finite scalar equation F(x)+3F(x+2)+F(w)=S, x,w>=1. In fact enumerate all nondecreasing five-index lists with each index at least 2, using the inverse F-table at the last slot. At S=32768 and S+1 there are 85 and 102 lists; at 229379 and 229380 there are 441 and 619. Within either pair of levels no two lists have the same pair of moments (sum, sum of squares). Hence no five-positive-row moment-preserving transfer at these heights, regardless of switch length or host. Global triangle preservation can still hold: the *unmarked* degrees absorb the difference.
+
+The following certificates use a strong core between two transitive chains. The external ordering is fixed up to swaps of adjacent ranks inside a chain, so the ordinary path count is exactly the core count. The ordinal padding shifts core indices uniformly but cannot account for any path-count gain.
+
+| H before and after | Core order, downstream padding, total order | Fixed marked indices before and after | Triangle count at both endpoints | Flips |
+|---|---|---|---:|---:|
+| 65537 -> 65539 | 11, 4, 51 | (10,22,27,32,51) -> (11,21,26,33,51) | 49 | 5 |
+| 458759 -> 458761 | 19, 6, 102 | (22,27,36,62,102) -> (23,28,35,62,102) | 62 | 4 |
+
+Both rows give H=2S+1 at both endpoints. In the first core, reverse pairs {2,7},{7,10}; its four counts in bitmask order are 65537,63103,64111,65539. This board comes from the repository's order-11 prime census; the two-arc contact and padding are new. The chain swaps are rank-address pairs 21/22, 26/27, 32/33. The marked changes are +55−231−351+528=1, and the marked square sum falls by ten.
+
+In the second core, start with the earlier mask-5 five-site center and right flank 8064. Reverse {2,18},{3,18}, landing at center mask 9 rather than the previously used 24. The four counts are 458759,289407,628103,458761. Swap rank pairs 27/28 and 35/36 in the prefix. The marked gain is +253+378−630=1. The marked first and second moments grow by 1 and 29; the unmarked change is opposite. All marked indices are positive tetrahedral summands at both endpoints. Thus a different four-flip switch works at the septuple. The prime uses five flips here; a different four-flip prime construction is not excluded.
+
+## What the cuts predict
+
+Use labelled binary cut entropy, the sum of the ranks of the two directed adjacency cuts over F_2. To reconstruct labels of the padded host: list the core first, then list every noncore vertex in initial increasing rank order (rank is 1+outdegree), starting at label equal to the core size. Rank intervals [1,t] and [t+n+1,N] are the chain labels. The replay constructs every labelled arc.
+
+On the 51-vertex edit cube, cuts {19,21,31,33} and {3,4,5,7,24,25} give (8,8) uniquely at the source among all 32 masks. At the 102-vertex cube use cuts {0,1,2,27,28,35,36} and {0,1,3}. With the two core reversals first, and the two prefix swaps next, their readings are exactly
+
+    (8+2(b0+b2+b3), 4+2b1).
+
+They recognize source (8,4) and simultaneous target (14,6) uniquely among all 16 masks. On an interior state they reveal b1 and the number, not identities, of the other three moves. A single new cut or a positional label can help in that restricted decoding problem. These results predict edits from the starting measurements *with the labelled edit family calibrated*. They do not identify arbitrary arcs on arbitrary tournaments. The older shadow example already shows the dependence on exterior attachment information even when local adjacency is fixed.
+
+For an arbitrary odd target the same conditional composition principle applies: find a core edit of ordinary gain two, track all its labelled degrees, shift by a common suffix length, and use adjacent prefix/suffix ranks to complete the five-row unit edit. Each chain swap preserves global cyclic triples. The particular original scalar stencil offers only O(X^(2/3)) candidate starts through X, hence cannot cover all primes (or their septuples) by the prime number theorem. Its modulo-all-M solvability does not fix absolute height. New compensation templates already have additional free directions: the three-step signature +F(a+1)−F(a)+F(b+1)−F(b)−F(c+1)+F(c)=1 is equivalent to (2a+1)^2+(2b+1)^2−(2c+1)^2=9. Put c=b+k to solve linearly for b after choosing a and k; our septuple picks (a,b,c)=(22,27,35). This parameterizes valid score transfers, not the required ordinary Hamiltonian cores.
+
+## 7, 8, 9 as typed readouts
+
+- For the union of the [summand and multiplicand graphs](../../../07-reflections/summand-multiplicand-farey-basis-merge-codex-s171.md), retain a pair as an edge between its sum and product addresses (with two roles if they coincide). The pair (2,4) joins 6 to 8, (3,3) joins 6 to 9, (1,7) joins 8 to 7, and (1,8) joins 9 to 8. Given marked sum s and product m, recover the unordered incident pair from the roots of X^2−sX+m. The balancing edit (k−1,k+1) -> (k,k) keeps sum 2k and raises product by exactly one. At k=3 it is the additive/multiplicative contact behind 8->9. This is distinct from global Catalan uniqueness. In general common sum and product at the very same address from the same positive pair is possible only for (2,2), by (a−1)(b−1)=1.
+- For negative Collatz on absolute values, the unhalved odd rule 3x−1 is multiplication by 3 about center 1/2. The golden norm-one relation u^2=3u−1 is different: the trace 3 gives u+u^−1=3, so the powers satisfy a reversible two-register law y_(k+1)=3y_k−y_(k−1), with first pair (1,u). Freezing the prior register to 1 gives the shape of the signed odd line for a single step but is not an invariant state. Division by two and the true parity test are still missing. The earlier [modular 7–8–9 atlas](../modular_789_bridge_20261116/README.md) also found cusps 24,24,36 and genera 3,5,10 at levels 7,8,9; neither the golden recurrence nor these levels prove a Collatz cycle or a Chan–Pak statement.
+- In the [15–112–113 archives](../moore113_farey_elliptic_archive_20261201/README.md), 7 and 8 were Euclid's adjacent parameters. The entire 7–8–9 window is now a triple of Gaussian choices: (8+7i)^2=15+112i, (9+8i)^2=17+144i, and ((9+7i)/(1+i))^2=(8−i)^2=63−16i. The two adjacent pairs yield consecutive half-lattice gaps 1/2 after scaling, while the endpoints require removing the factor 1+i to become primitive. For opposite parity m,n, the doubled argument has cosine (m²−n²)/(m²+n²), sine 2mn/(m²+n²), and half-angle tangent n/m. Scaling the primitive triangle by 1/2 makes the odd leg and hypotenuse strict halves and the other leg an even integer. Two integral legs cannot yield a strict half-integral hypotenuse, by reducing the squares modulo 1. No geometric inference here claims a Moore graph.
+- On actual tournaments, the locally transitive rotation examples at 7,8,9 have triangle counts 14,20,30 (maximal by convexity of the degree-square sum) and path counts 175,629,3267. The order-8 board deletes one site from the order-9 cyclic tournament and has four degrees 3 and four 4. Paley's seven-site tournament shares all its labelled degrees and the triangle budget with the cyclic seven-site model, but has 189 paths. This is a finite illustration of why neither the triangle budget nor the numeral 7 itself fixes a switch.
+
+Run node check.js. It checks the four literal endpoint cores by subset DP and validates the appended ranks, marks, moments, and cut signatures.
