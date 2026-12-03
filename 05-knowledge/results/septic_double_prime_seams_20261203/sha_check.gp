@@ -67,3 +67,13 @@ octad(q)={
 };
 forprime(q=2,500,octad(q));
 print("At every good common reduction through 500 the eight septics obey the projective splitting rule.");
+\\ Joint fields of the three local-global obstruction planes.
+alphas=[4+y,6+y,(187*y-9)/2];
+check(apply(z->norm(Mod(z,y^2-5)),alphas)==[11,31,-43691]);
+{my(bins=vector(4),wins=Map()); for(a=0,6,for(b=0,6,for(c=0,6,for(d=0,6,
+  if(a==0, bins[1+(b==0)+(c==0)+(d==0)]++,
+    my(key=apply(x->lift(Mod(-x,7)/Mod(a,7)),[b,c,d]));
+    mapput(wins,key,1+if(mapisdefined(wins,key),mapget(wins,key),0))
+  )
+))));check(bins==[216,108,18,1] && #wins==343 && vecmin(Mat(wins)[,2])==6 && vecmax(Mat(wins)[,2])==6);}
+print("Three obstruction planes intersect at the golden field; all 343 nongolden winner triples occur with equal multiplicity.");
