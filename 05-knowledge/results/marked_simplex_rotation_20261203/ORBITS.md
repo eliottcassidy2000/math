@@ -74,3 +74,16 @@ This strengthens the twelve-site collision to the path polynomial. If a group of
              \frac{Z_h(Q;x)+8Z_h(C_3;x)}9 .
 \]
 With every type required the two actions again have equal orbit counts, now precisely \(Z_h^*(Q;x)/9\), since only the identity can contribute. Thus even all copy counts, all activities, and both the path and subset measurements on the *same underlying board* cannot decide which action is present. Fixing two independent group elements simultaneously leaves a directed triangle in the first action and the empty board in the second. The resulting unmarked path polynomials are \(Z_h(C_3;x)\) and 1. Keeping just the single-element data discarded exactly this test.
+
+## Which activity detects a bounded digit?
+
+The common exponential at sparse activity can hide the difference between a Boolean bit and a digit allowed to take a value of two. The independent mixed-radix work identifies a different limiting distribution when the height is uniform and the centered cost is divided by the dimension. The scale below measures the cost polynomial instead. [Typical mixed-radix costs and their non-Gaussian limit](../multiplier35_8_mixed_radix_periods_20261203/README.md)
+
+**PROVED.** For fixed \(s\ge2\), write \([b]_x=1+x+\cdots+x^b\) and let \(k\) digits have capacities \(b_{j,k}\ge s-1\). If a proportion tending to \(\theta\) of them can also take the value \(s\), then for \(\lambda\ge0\), at \(x=\lambda/k^{1/s}\),
+\[
+       \frac{\prod_{j=1}^k [b_{j,k}]_x}{[s-1]_x^k}
+       \longrightarrow \exp(\theta\lambda^s).
+\]
+For a digit reaching \(s\), the log of its factor divided by \([s-1]_x\) is \(x^s+O_s(x^{s+1})\), uniformly in the upper capacity, by the geometric series bound. All the other factors cancel exactly. The summed error is \(O(k^{-1/s})\) for fixed \(\lambda\). When \(\theta>0\) and \(x\to0\), the ratio tends to 1 if \(kx^s\to0\) and diverges if \(kx^s\to\infty\).
+
+On the simplex staircase with \(d=\mathrm{lcm}(1,\ldots,k)\), every fixed \(s\) eventually has \(\theta=1\), since \(d\) is divisible by \(k(k-1)\) for \(k\ge2\). Both its digit polynomial and the Boolean cube give \(e^\lambda\) at \(x=\lambda/k\). The first separating scale is \(x=\lambda/\sqrt k\), where their ratio tends to \(e^{\lambda^2}\). Successively allowing higher occupancies exposes all the laws \(e^{\lambda^s}\). The activity scale records exactly which extra multiplicity can be observed.

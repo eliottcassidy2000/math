@@ -113,8 +113,24 @@ def simplex_budget():
     assert (sum(b//3 for b in capacities),sum(b%3 for b in capacities)) == (362,3)
 
 
+def occupancy_threshold():
+    def low_coefficients(capacities, degree):
+        coeff = [1]+[0]*degree
+        for cap in capacities:
+            coeff = [sum(coeff[max(0,j-cap):j+1]) for j in range(degree+1)]
+        return coeff
+
+    for s in range(2,7):
+        caps = [s-1,s+2,s,s-1,s+4]
+        main = low_coefficients(caps,s)
+        capped = low_coefficients([s-1]*len(caps),s)
+        assert main[:s] == capped[:s]
+        assert main[s]-capped[s] == sum(b>=s for b in caps)
+
+
 if __name__ == '__main__':
     simplex_filter()
+    occupancy_threshold()
     simplex_budget()
     twelve_sites()
     first_collision()

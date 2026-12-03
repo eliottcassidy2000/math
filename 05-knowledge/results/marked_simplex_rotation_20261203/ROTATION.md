@@ -91,3 +91,15 @@ This is the smallest positive \(u^2+3v^2\) on the same-parity lattice whose rota
 Finally, take \(h\) independent copies of the equal-center shell edit in disjoint index windows and one copy of the genuine three-cycle in separate windows. The centers and singleton sizes can be chosen successively far enough apart to recover each choice from the unordered combined rows. For fixed starting phase in the triangle, the two-state choices have polynomial \((1+x)^h\), marking one orientation per optional shell. Counting the triangle's Hamiltonian paths gives \(3(1+x)^h\). Each chosen shell change costs 96 translated fourth differences, so marking that actual cost instead gives \(3(1+x^{96})^h\). This product counts marks in distinct windows; identifying identical windows instead identifies choices and changes the polynomial.
 
 All identities, the shell factorization, every pair of circle representations with offsets at most 120, and the first norm of a genuine cycle can be replayed with `python3 -B rotation_check.py` in this directory. [Integer checker](rotation_check.py)
+
+## Equal-shell separation persists above the escape boundary
+
+The independent phase calculation finds that feeding the offsets themselves into \(U(n)=(n^2-29)/4\) gives a collision followed by separation on the three-cycle. Its Thue–Morse construction delays the first observable difference by matching higher initial moments. If the **translated row indices** are iterated instead, we obtain a uniform direction and a quantitative guarantee against future collisions. [Phase collision and arbitrarily delayed separation](../norm50_rational_cycle_phase_collision_20261203/README.md)
+
+**PROVED.** For any equal-shell edit above with cost \(K=\sum q_j\), let \(D_s=L(U^{\circ s})\) be the difference in the sums of the four iterated row indices, with the wider layout first. At every center \(D_0=D_1=0\) and \(D_2=3K/8\). If the smallest row index \(m=c-b\) is at least 8, then for every \(s\ge2\)
+\[
+ D_{s+1}\ge \frac{U^{\circ s}(m)}2\,D_s\ge4D_s>0.
+\]
+Thus each such translated edit separates permanently. On shell 50 the second-step difference is 36 for **every** center.
+
+Indeed \(U^{\circ2}(x)=((x^2-29)^2-464)/64\), whose fourth difference is \(24/64\). For the remaining steps put \(m_s=U^{\circ s}(m)\) and \(V_s(z)=U^{\circ s}(m+z)-m_s\). The interval \([8,\infty)\) maps into itself. Since \(V_0=z\) and \(V_{s+1}=(m_s/2)V_s+V_s^2/4\), each \(V_s\) has nonnegative coefficients. Every monomial in the nonnegative integer offset \(z\) has nonnegative fourth difference. Applying the nonnegative stencil decomposition therefore gives \(L(V_s^2)\ge0\), where the polynomials are evaluated at the row index minus \(m\). The constant part cancels, giving the displayed recurrence. Here the sign of the future separation follows from the entire nonnegative stencil, extending the bare fact of fourth-moment separation.

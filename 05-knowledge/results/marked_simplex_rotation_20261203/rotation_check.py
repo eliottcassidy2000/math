@@ -131,9 +131,34 @@ def check_three_cycle():
     return totals.pop()
 
 
+def check_forward_gaps():
+    def quadratic(x):
+        return (x*x-29)/4
+
+    for a,b,r,s in [(0,5,3,4),(1,7,5,5),(1,8,4,7)]:
+        for smallest in (8,9,17):
+            center = smallest+b
+            wider = [Fraction(center+i) for i in (-a,a,-b,b)]
+            narrower = [Fraction(center+i) for i in (-r,r,-s,s)]
+            cost = (a**4+b**4-r**4-s**4)//12
+            previous_gap = previous_min = 0
+            for j in range(6):
+                gap = sum(wider)-sum(narrower)
+                if j<2:
+                    assert gap==0
+                if j==2:
+                    assert gap==Fraction(3*cost,8)
+                if j>=3:
+                    assert gap>=previous_min*previous_gap/2
+                previous_gap, previous_min = gap, min(wider)
+                wider = list(map(quadratic,wider))
+                narrower = list(map(quadratic,narrower))
+
+
 if __name__ == '__main__':
     print('Equal-shell comparisons through offset 120:', check_shells(120))
     check_minima()
+    check_forward_gaps()
     check_special()
     print('Norm 50 costs exactly 96 unit fourth-difference stencils.')
     print('Three diagrams, smallest norm 28; cube, tetrahedral and octahedral heights:',
