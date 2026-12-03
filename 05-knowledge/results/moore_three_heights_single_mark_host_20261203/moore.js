@@ -50,7 +50,19 @@ const test=shared(hs,0,[0,1,3]);
 console.log(test);
 for(let u=0;u<50;u++)assert(shared(hs,u,[0,1,3]).map(o=>o.Z).join(",")==="801,797,789","Hoffman Singleton control");
 
-assert(N.every((Y,v)=>v===u||Y.some(x=>!C.has(x))),"outside carrier");
+
+function universe(A,u){
+ const N=A.map(row=>row.flatMap((b,j)=>b?[j]:[])), d=N[u].length,n=A.length,old=N[u];
+ const R=old.map(v=>N[v].filter(x=>x!==u));
+ let seed=0x73a44206;
+ function next(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n;}
+ let choice,master,C;
+ for(let trial=0;trial<1000;trial++){
+  choice=R.map(X=>{const a=next(X.length),b=next(X.length-1);return [X[a],X[b>=a?b+1:b]];});
+  master=[old[0],...choice.flat(),...old.slice(1)];C=new Set(master);
+  if(N.every((Y,v)=>v===u||Y.some(x=>!C.has(x))))break;
+ }
+ assert(N.every((Y,v)=>v===u||Y.some(x=>!C.has(x))),"outside carrier");
  const fixed=N.map((Y,v)=>{
   if(v===u)return null;
   const s=master.findIndex(x=>old.includes(x)&&!Y.includes(x));
@@ -84,7 +96,15 @@ assert(N.every((Y,v)=>v===u||Y.some(x=>!C.has(x))),"outside carrier");
 let sum=0;for(let center=0;center<50;center++)sum+=universe(hs,center);
 console.log({HoffmanSingletonCenters:50,cycleVersionsChecked:sum});
 
-[2],P[1]];if(consistent(P))add(P);else if(consistent(Q))add(Q);else{pass=false;break;}}
+
+function psolve(A,u,v){
+ const N=A.map(row=>row.flatMap((b,j)=>b?[j]:[])),a=N[u],x=N[v].filter(w=>w!==u),n=A.length;
+ for(const C of [a,[a[0],a[2],a[1]]])for(const e of [x,[x[1],x[0]]])for(let k=0;k<3;k++){
+   const D=C.slice(0,k+1).concat(e,C.slice(k+1)), s=new Set();
+   function consistent(p){return p.every((x,j)=>!s.has(p[(j+1)%p.length]*n+x));}
+   function add(p){for(let j=0;j<p.length;j++)s.add(p[j]*n+p[(j+1)%p.length]);}
+   add(C);if(!consistent(D))continue;add(D);
+   let pass=true;for(let j=0;j<n;j++)if(j!==u){const P=N[j],Q=[P[0],P[2],P[1]];if(consistent(P))add(P);else if(consistent(Q))add(Q);else{pass=false;break;}}
    if(pass)return [C,D];
  }
 }
