@@ -5,11 +5,19 @@
 | Object on the 3,250 vertices | What is proved for each hypothetical support |
 |---|---|
 | Undirected Moore graph | At least $56!/2$ distinct Hamiltonian cycles. Every edge lies on such a cycle. At each vertex all but at most one pair of incident edges can be prescribed together. |
-| Independently chosen directions on its 92,625 edges | Counts of 0, 1 and 2 directed Hamilton paths are attainable. The maximum $M$ over orientations satisfies $4.91\cdot10^{100}<M<5.5\cdot10^{3450}$. |
+| Independently chosen directions on its 92,625 edges | Each of the six counts from 0 through 5 is attainable. The maximum $M$ over orientations satisfies $4.91\cdot10^{100}<M<5.5\cdot10^{3450}$. |
 | Tournament from a total order, with graph edges backward and missing edges forward | Every order gives an odd count $H$ with $2^{20961}<H<\tfrac9{10}2^{26853}$. At least one order gives $H>2^{22308}$. |
 | Paths marked by the number of Moore edges they use | For each $k=0,\dots,3249$ some order has a directed spanning path with exactly $k$ Moore edges. Summing the top coefficient over orders recovers the undirected support's ordered spanning-path count. |
 
-The complete degree-57 spectra in rows two and three are **OPEN**. With the interpreting order fixed, a Moore edge is a backward arc. Whether that arc participates in a cyclic triple also depends on a third vertex. Counting paths as vertex sequences in their direction of traversal gives a strict separation between the two models. Even the smallest ordered-tournament count exceeds the largest possible sparse count by a factor greater than $10^{2859}$. [Sparse orientations](ORIENTATIONS.md) · [Tournament completions](TOURNAMENT.md) · [Edge-marked counts](COLORS.md)
+The complete degree-57 spectra in rows two and three are **OPEN**. With the interpreting order fixed, a Moore edge is a backward arc. Whether that arc participates in a cyclic triple also depends on a third vertex. Counting paths as vertex sequences in their direction of traversal gives a strict separation between the two models. Even the smallest ordered-tournament count exceeds the largest possible sparse count by a factor greater than $10^{2859}$. [Sparse orientations](ORIENTATIONS.md) · [Constructing totals 0 to 5](FIVE.md) · [Tournament completions](TOURNAMENT.md) · [Edge-marked counts](COLORS.md)
+
+## What the cyclic triangles tell us
+
+**PROVED.** The labelled cyclic triples and the given order uniquely determine the entire degree-57 Moore graph, for **every** order. They still determine it if one vertex and every measurement involving it are erased, including which 57 edges to restore at that vertex. With up to 107 erased vertices and the surviving degrees supplied, they determine the induced graph on the survivors. Far-apart pairs are identified by how many cyclic triangles contain them. Known two-edge directed paths then determine further pairs one at a time. Diameter two rules out a large set of mutually ambiguous pairs, and the common degree settles the remaining isolated pairs. The input here is the full table of conditioned triangle probes. [Constructive reconstruction and erasure proofs](RECONSTRUCTION.md)
+
+If the missing edges were required to avoid every cyclic triangle, girth five would force the tournament to be transitive. Under the order convention, every order puts at least 5,005,056 missing edges into cyclic triangles. The number of actual Moore edges in cyclic triangles has the exact spectrum 92,567 through 92,625. Some orders even put every pair of either kind in a cyclic triangle. Knowing *which third vertices* complete the triangles is what makes reconstruction possible. [Missing-edge counts and marked grid](CLEAN.md) · [Exact true-edge spectrum](CYCLIC-ARCS.md)
+
+For the prescribed-count problem, the universal lower bound already places both $65,537$ and $7\cdot65,537=458,759$ below the possible Hamilton totals of these 3,250-site tournaments. To encode that particular pair using Moore data, a construction would have to change the tournament family, for example by restricting the vertex set. The five small sparse-orientation constructions treat a different observable. [Prior 13-site two-edit witness and uniform four-edit construction](../septuple_two_edit_growth_20261202/README.md) · [Common marked-product realizations](../shadow_entropy_prescribed_switch_20261202/FERMAT.md)
 
 ## The larger graph
 
@@ -26,10 +34,14 @@ Run these commands in this directory with Python 3 and a C++17 compiler.
 ```sh
 python3 -B routing_check.py
 python3 -B two_path_gate.py
+python3 -B five_gate.py
 python3 -B orientation_check.py
 python3 -B completion_bounds.py
 c++ -std=c++17 -O3 completion_orders.cpp -o /tmp/moore57-order-census
 /tmp/moore57-order-census
 python3 -B colors_check.py
+python3 -B clean_arcs.py
+python3 -B cyclic_arcs_check.py
+python3 -B reconstruction_check.py
 python3 -B host_check.py
 ```

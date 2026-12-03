@@ -2,10 +2,10 @@
 
 **PROVED, conditional only on existence of the degree-57 Moore graph.** Fix any such graph $G$ and orient its 92,625 edges individually. Write $h(D)$ for the number of *ordered* directed spanning paths, and $M(G)=\max_D h(D)$. Then
 \[
-  \min_D h(D)=0,\qquad 1,2\text{ are attainable},\qquad
+  \min_D h(D)=0,\qquad 1,2,3,4,5\text{ are attainable},\qquad
   4.91\cdot10^{100}<M(G)<5.5\cdot10^{3450}.
 \]
-Here the lower bound is attained as an inequality by some single orientation. The entire integer spectrum between these bounds remains **OPEN**. The bare graphs $C_5$ and Petersen already have different patterns of gaps. The [routing proof](ROUTING.md) establishes Hamiltonicity of the undirected support and provides the starting point for counting. Earlier work gave a [3,138-vertex path](../moore57_graph_spine_tiles_20261124/moore57-hamilton-path.md). The [Brouwer–Haemers sufficient condition](https://research.tilburguniversity.edu/files/959851/2008-28.pdf) requires, in this integral strongly regular case, $-s\le\mu+1$ and gives no conclusion at $s=-8$, $\mu=1$.
+The [five-head construction](FIVE.md) proves all five positive small totals using a 15-vertex induced subgraph. Here the lower bound is attained as an inequality by some single orientation. The entire integer spectrum between these bounds remains **OPEN**. The bare graphs $C_5$ and Petersen already have different patterns of gaps. The [routing proof](ROUTING.md) establishes Hamiltonicity of the undirected support and provides the starting point for counting. Earlier work gave a [3,138-vertex path](../moore57_graph_spine_tiles_20261124/moore57-hamilton-path.md). The [Brouwer–Haemers sufficient condition](https://research.tilburguniversity.edu/files/959851/2008-28.pdf) requires, in this integral strongly regular case, $-s\le\mu+1$ and gives no conclusion at $s=-8$, $\mu=1$.
 
 Zero follows by orienting all incident edges away from each of two nonadjacent vertices, creating two sources. For one path, choose an undirected spanning path and orient every edge forward in its vertex order. The only possible spanning word is the chosen order. This last construction characterizes traceability of any support via attainability of one. The Moore routing here supplies the requisite path.
 
