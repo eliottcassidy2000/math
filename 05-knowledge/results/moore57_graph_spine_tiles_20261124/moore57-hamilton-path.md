@@ -1,5 +1,7 @@
 # Conditional near-Hamiltonicity of Moore57
 
+**Updated bound.** A constructive route through the branch matchings now proves that every degree-57 Moore graph, if one exists, has a Hamiltonian cycle, even after deleting one full branch at any root. The spectral estimates below also apply without that construction. [Branch routing and proof](../moore57_oriented_supergraphs_20261202/ROUTING.md)
+
 Assume a Moore graph on \(n=3250\) vertices with degree 57 exists. It contains a path through at least **3138 vertices** and a cycle through at least **2388 vertices**. These are finite guarantees, not a claim of Hamiltonicity.
 
 Let \(A\) be its adjacency matrix and \(W=A+\tfrac12 I\). The exact Moore identity gives

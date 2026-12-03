@@ -1,0 +1,35 @@
+# Hamilton paths in a degree-57 Moore graph, its hosts and its ordered tournaments
+
+**CONDITIONAL on existence.** Every degree-57 diameter-two Moore graph has a Hamiltonian cycle. Fixing any root and deleting one of its 57 branches, including the head and all 56 leaves, still leaves a Hamiltonian cycle on 3,193 vertices. The construction gives a way to turn any proposed set of Moore matchings into explicit spanning walks. The existence of a set satisfying all the Moore conditions remains **OPEN**. [Branch routing proof and constructor](ROUTING.md)
+
+| Object on the 3,250 vertices | What is proved for each hypothetical support |
+|---|---|
+| Undirected Moore graph | At least $56!/2$ distinct Hamiltonian cycles. Every edge lies on such a cycle. At each vertex all but at most one pair of incident edges can be prescribed together. |
+| Independently chosen directions on its 92,625 edges | Counts of 0, 1 and 2 directed Hamilton paths are attainable. The maximum $M$ over orientations satisfies $4.91\cdot10^{100}<M<5.5\cdot10^{3450}$. |
+| Tournament from a total order, with graph edges backward and missing edges forward | Every order gives an odd count $H$ with $2^{20961}<H<\tfrac9{10}2^{26853}$. At least one order gives $H>2^{22308}$. |
+| Paths marked by the number of Moore edges they use | For each $k=0,\dots,3249$ some order has a directed spanning path with exactly $k$ Moore edges. Summing the top coefficient over orders recovers the undirected support's ordered spanning-path count. |
+
+The complete degree-57 spectra in rows two and three are **OPEN**. With the interpreting order fixed, a Moore edge is a backward arc. Whether that arc participates in a cyclic triple also depends on a third vertex. Counting paths as vertex sequences in their direction of traversal gives a strict separation between the two models. Even the smallest ordered-tournament count exceeds the largest possible sparse count by a factor greater than $10^{2859}$. [Sparse orientations](ORIENTATIONS.md) · [Tournament completions](TOURNAMENT.md) · [Edge-marked counts](COLORS.md)
+
+## The larger graph
+
+**PROVED.** There is an explicit 3,307-vertex graph in which a Moore graph exists exactly when deleting one specified spare branch and selecting edges gives a spanning, 57-regular graph of girth at least five. If the larger graph must itself be connected, 58-regular and have girth at least five, its smallest possible order, conditional on a Moore graph, lies in $[6500,9750]$. In a host with these girth constraints, two distinct Moore cores overlap on at most 58 vertices. In a cyclic host made of copies, a matrix of marked start and end counts computes the Hamilton paths that traverse each copy once. [Host constructions, intersection proof and transfer formulas](HOSTS.md)
+
+The supplied finite check constrains a particular repair of seven saturated stars on a matching board. The host uses that same branch representation. The Hamiltonian argument uses one ring of perfect matchings and one chord, while the repair and existence question involves all interbranch matchings. This difference lets us prove Hamiltonicity for every admissible board without exhibiting an admissible degree-57 board. [Linked finite checks](https://github.com/eliottcassidy2000/math/commit/1f92069b0a51ad2985e121fa21456a92e5d16d03) · [Prior cochain and repair results](../moore_harmonic_cochain_tomography_20261202/README.md)
+
+## Finite controls and reproduction
+
+**FINITE-EXACT.** Petersen has sparse directed path counts $0,1,\ldots,7$. Completing it to a tournament as above gives 4,291 distinct totals ranging from 1,233 to 13,901. On the five-cycle the corresponding sets are $\{0,1,5\}$ and $\{5,11,13,15\}$. These controls exhibit both a gap and a gap-free sparse spectrum. The degree-57 synthetic controls below use arbitrary permutations at specified branch boundaries and test the constructive routing claims.
+
+Run these commands in this directory with Python 3 and a C++17 compiler.
+
+```sh
+python3 -B routing_check.py
+python3 -B two_path_gate.py
+python3 -B orientation_check.py
+python3 -B completion_bounds.py
+c++ -std=c++17 -O3 completion_orders.cpp -o /tmp/moore57-order-census
+/tmp/moore57-order-census
+python3 -B colors_check.py
+python3 -B host_check.py
+```
