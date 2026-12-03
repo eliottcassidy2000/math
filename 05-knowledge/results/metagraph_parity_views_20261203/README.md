@@ -1,0 +1,64 @@
+# Which metagraph counts recover the wiring?
+
+A line has two ends. Knowing how many ends belong to each tournament class gives its degree. Knowing *which two classes share an end pair* gives much more. For a uniformly sampled large tiling, the ordered pair of ordinary endpoint classes identifies the entire tiling with probability $1-2^{-\Omega(n)}$. In the other direction, even exact counts at every node can permit millions of class-to-class wirings already at five sites. [Reconstruction proof](ENDPOINTS.md) · [Finite inverse problem](COLOR.md)
+
+## Nodes, tilings and lines
+
+Fix a directed Hamiltonian path on $n\ge3$ positions. A tiling records the binary choices on its $m=\binom{n-1}{2}$ nonconsecutive pairs. Its ordinary node is the isomorphism class of the resulting tournament. The line operation complements all $m$ bits. Positional reflection reverses the spine and takes tournament converse. A blue tiling is fixed by reflection. Each other tiling is black. Here a line always counts once between its two ends, parallel lines retain their multiplicities, and a loop has two incidences. Merging a tournament with its converse preserves all these literal lines.
+
+**PROVED, inherited counts.** There are $2^m$ tilings and $2^{m-1}$ lines. Reflection has $b=\lfloor(n-1)^2/4\rfloor$ orbits on the free pairs, so $2^{b-1}$ lines are blue and $2^{m-1}-2^{b-1}$ are black. If the order is unknown, the total number of lines determines $m$ and then $n$. For an ordinary node $T$, its number of tilings is $h(T)/|\operatorname{Aut}(T)|$, where $h(T)$ counts directed Hamiltonian paths. The automorphisms act freely on paths, and this quotient is odd. The number of ordinary nodes can also be computed without a tiling census by Burnside averaging $2^{o(g)}$ over all odd-order permutations $g$, dividing the sum by $n!$. Here $o(g)$ counts the permutation orbits of unordered pairs. Permutations with an even cycle fix no tournament. [THM-643, blue/black line parity](../../../01-canon/theorems/THM-643-blue-black-line-parity-structure.md) · [Transport laws for the same incidence convention](../metagraph_transport_and_even_graph_coordinates_20261203/README.md)
+
+| Node convention | Blue incidences | Black incidences | Total tilings at node |
+|---|---|---|---|
+| Self-converse class | Odd | Even | Odd |
+| One ordinary class distinct from its converse | 0 | Odd | Odd |
+| Two converse classes merged into one node | 0 | Twice an odd number | $2\bmod 4$ |
+
+Reflection pairs the nonfixed tilings of a self-converse class internally. It pairs the entire tiling sets of two distinct converse classes across their nodes. This immediately recovers both node counts from the **uncolored histogram of merged tiling counts**. If $a_d$ merged nodes have $d$ tilings, there are $\sum_{d\ \mathrm{odd}}a_d$ self-converse classes and $\sum_{d\ \mathrm{odd}}a_d+2\sum_{d\ \mathrm{even}}a_d$ ordinary classes. No merged node can have a positive multiple of four tilings. Recovering $h(T)$ separately requires its automorphism order. At five sites the two ordinary classes represented by masks 0 and 8 both have one tiling and respectively one and three Hamiltonian paths.
+
+**FINITE-EXACT.** The final column counts distinct unordered merged pairs occupied by at least one line, including loops.
+
+| Sites | Ordinary nodes | Self-converse | Merged nodes | Tilings | All lines | Blue lines | Black lines | Occupied pairs |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 2 | 2 | 2 | 2 | 1 | 1 | 0 | 1 |
+| 4 | 4 | 2 | 3 | 8 | 4 | 2 | 2 | 3 |
+| 5 | 12 | 8 | 10 | 64 | 32 | 8 | 24 | 20 |
+| 6 | 56 | 12 | 34 | 1,024 | 512 | 32 | 480 | 183 |
+| 7 | 456 | 88 | 272 | 32,768 | 16,384 | 256 | 16,128 | 6,076 |
+| 8 | 6,880 | 176 | 3,528 | 2,097,152 | 1,048,576 | 2,048 | 1,046,528 | 438,216 |
+
+**PROVED.** The merged node count itself strictly increases with order from two onward, so it also determines these line totals. The counts at smaller orders determine which lines touch a decomposable tournament. A blue tiling peels into a freely chosen first strong component, its forced reflected partner at the other end, and a smaller blue tiling in the middle. At eight sites exactly 70 blue lines touch a decomposable node. Of those, 64 come from adjoining a source and a sink to a six-site blue tiling. [Recursion and counts by endpoint connectivity](COMPONENTS.md)
+
+At five sites the numbers of ordinary nodes with $1,3,5,9,11,13$ tilings are respectively $4,1,3,2,1,1$. The sum weighted by those fibre sizes is 64. Of the 55 possible unordered merged node pairs including diagonals, 35 have no line, eight have one blue line, and twelve have two black lines. The checker produces the full multiplicity distributions for both colors and the joint incidence histogram at the nodes through order eight. [Census and histogram replay](counts.py)
+
+## How much information each observation carries
+
+* **Per-node incidence counts.** Keep the class names, the colors, and the counts of open and closed ends at every node. The open end has its long corner arc pointing forward. At five sites these margins permit 2,892 blue and 11,340 black multiplicity matrices, independently. If each end additionally reports the score profiles of both ends, only four matrices survive. The two unresolved choices are independent exchanges of black partners, and two yes/no queries select the genuine wiring. Rewiring slots is the comparison experiment. At every order the optimum number of arbitrary common tags needed in each color equals the maximum matching size of its open-to-closed support. A common linear blue address needs all $b-1$ bits for $n\ge5$. A separate incoming construction keeps the entire position-indexed score vector and allows triangle and square moves within its sectors. [Proof, four alternatives and optimum tags](COLOR.md) · [Position-indexed score sectors](../metagraph_score_sectors_and_wedge_panels_20261203/README.md)
+* **Both endpoint classes of one line.** After reversing the partner's orientations, the changed arcs are exactly one directed Hamiltonian path. A second explanation would require a relabelling with at most four disagreements per vertex. A uniformly sampled large tiling has such a nonidentity relabelling with probability $2^{-\Omega(n)}$. Consequently its two ordered ordinary endpoints recover its whole bit word except with exponentially small probability. Merging converses leaves a reflection ambiguity; forgetting which endpoint came first adds the choice of end. With one merged node the exact uncertainty at eight sites is 9.443 bits. With two in order it is 1.362 bits. At large orders almost every *ordinary* line occupies its own class pair, even as the fraction of class pairs joined tends to zero. [Proof, uncertainty and polynomial-time decoder](ENDPOINTS.md)
+* **Views inside one node.** At eight sites the exact fractions of presentations having forward arcs at positions $02,04,13,24$ identify every one of the 3,528 merged nodes. These fractions refer to all tilings of a node. At nine sites even all single-chord frequencies leave two class pairs unresolved. The full separate star distributions at positions 2 and 3 identify all 97,144 nodes. Ten is the first failure of the full collection of separate star laws. For every $n\ge10$ there are distinct merged nodes with identical separate distributions of the *entire* visible star at every position. Two ten-site examples both have nine paths, yet the paths at their black partners number 245 and 217. Simultaneously observing two positions of the same tiling recovers the missing relative choice. [Exact menus, family and partner counts](VIEWS.md)
+* **Invariant graph coordinates.** The orientation-even graphs of Royle et al. index a signed basis of real functions on ordinary tournament classes. The explicit operator on this basis recovers each colored line multiplicity. Ordinary Hamiltonian path count has Fourier degree $2\lfloor(n-1)/2\rfloor$ in the arc signs. Counting only the blue ones needs degree $\binom n2-\lfloor n/2\rfloor$, with a highest term given by a Pfaffian. This supplies a precise sense in which selecting the symmetric views can require more joint information than counting all views. [Royle et al.](https://doi.org/10.1007/s10801-022-01197-0) · [Class kernel and degree proofs](ROYLE.md)
+* **Even and odd induced parts.** Orientation parity of automorphisms and degree parity of induced graphs are different predicates. At every merged node the reflected black lines contribute zero to adjacency modulo two. The kernel of the binary blue adjacency on self-converse nodes describes *every* partition into an odd-degree induced part and an even-degree induced part. Its dimension drops from 194 to 84 between nine and ten sites even as the number of self-converse nodes increases. At ten, exactly 84 selected node-membership bits suffice to determine the full partition. [Partition equations and exact ranks](ROYLE.md)
+
+## Exactly how much the invariance saves
+
+There is an observation model in which the tournament class is optimally informative. An encoding that answers **every** relabelling-invariant yes/no question must distinguish all $K$ ordinary classes, since membership in any particular class is such a question. The class itself attains that minimum, using $\lceil\log_2 K\rceil$ fixed-width bits. For a uniform *labelled* tournament with $N=\binom n2$ independent arc bits, the Shannon entropy of its class is exactly $N-\log_2(n!)+\mathbb E\log_2|\operatorname{Aut}(T)|$, by conditioning on the uniform labellings of each class. Merging converses costs precisely $\Pr(T\not\cong T^{\rm op})$ additional bits on average. A self-converse class costs zero; the two ordinary alternatives in each other merged node are equiprobable.
+
+The even-graph coordinates measure this same distinction without enumerating the class pairs. Write $e_0,e_1$ for the counts of orientation-even graph types with respectively an even and an odd number of edges. Converse multiplies their signed orbit sums by $+1,-1$. Its trace in this basis is $e_0-e_1$; its trace on ordinary class indicators is the number of self-converse classes. Thus $e_0$ is exactly the number of merged nodes and $e_1$ counts the pairs of distinct converse classes. For example the eight-site numbers are 3,528 and 3,352, with difference 176. Relabelling-invariant functions that additionally agree on converse classes use exactly the $e_0$ coordinates. A pair of endpoints of the *same* line and a collection of separate viewpoint marginals answer different questions about these nodes. [Signed graph basis](ROYLE.md) · [Class census and converse traces](../metagraph_transport_and_even_graph_coordinates_20261203/README.md)
+
+## Relation to Moore graphs and prescribed path counts
+
+There is an exact appearance of 30,240 in the graph-coordinate calculation. On a uniform labelled ten-site tournament, form the product of its arc signs on a specified Petersen graph. The mean square of the conditional expectation of that sign given the ordinary isomorphism class is $1/30{,}240$, the reciprocal of the number of labelled Petersen copies. Its conditional expectation given the converse-merged class is identically zero because Petersen has an odd number of edges. For the Petersen complement a different one-bit marking, the parity of relabelling, recovers the corresponding signal. The Hoffman–Singleton and conditional degree-57 calculations obey the same odd-edge principle as Petersen. [Proof, conditional degree-57 formula and exact Petersen witness](MOORE.md)
+
+For a specified graph $G$, the Moore-board question singles out the paths at a tournament class whose decoded adjacency matrix is isomorphic to $G$. That is a finer count than the ordinary height $h$. Prior work gives two eleven-site tournaments of equal height 43,283, one with seven Petersen-compatible paths and one with zero. In our ten-site examples the ordinary height and every separate star distribution agree, but the partner heights differ, with $217=7\cdot31$. This illustrates an ambiguity a predictor for a prescribed target has to overcome. The metagraph operation here changes every nonspine bit, while the Chan–Pak switch changes a single arc. The full tournament spectrum conjecture (all positive odd counts except 7 and 21) and existence of the degree-57 Moore graph both remain open. [Moore-compatible fibres](../moore_class_paths_and_odd_spectra_20261203/README.md) · [Two-edit witnesses and the marked single-arc switch](../shadow_entropy_prescribed_switch_20261202/README.md)
+
+Run the scripts from this directory for the exact checks.
+
+~~~sh
+python3 -B counts.py --max-order 8 --histograms
+python3 -B color_check.py --max-order 8
+python3 -B path_decoder.py
+python3 -B views_check.py
+python3 -B views_order9.py
+python3 -B royle_check.py --ten
+python3 -B moore_sheet_check.py
+~~~

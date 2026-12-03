@@ -1,6 +1,7 @@
 """Compute the node-size and endpoint-multiplicity spectra from the repo's exact census."""
 import argparse
 from collections import Counter
+from itertools import combinations
 from math import comb, log2
 from pathlib import Path
 from runpy import run_path
@@ -17,6 +18,32 @@ def histogram(nodes, ordinary):
         else:
             answer[size] += 1
     return dict(sorted(answer.items()))
+
+
+def line_histogram(incidences, node_count):
+    """Number of unordered node pairs, including diagonals, of each multiplicity."""
+    frequencies = Counter()
+    for (u, v), count in incidences.items():
+        if u > v:
+            continue
+        if u == v:
+            assert count % 2 == 0
+        frequencies[count // 2 if u == v else count] += 1
+    frequencies[0] = comb(node_count + 1, 2) - sum(frequencies.values())
+    assert sum(k * v for k, v in frequencies.items()) * 2 == sum(incidences.values())
+    return dict(sorted(frequencies.items()))
+
+
+def decomposable_counts(n):
+    """Return all and blue tilings with more than one strong component."""
+    all_tilings = [1] + [2 ** comb(k - 1, 2) for k in range(1, n + 1)]
+    blue_tilings = [1] + [2 ** ((k - 1) ** 2 // 4) for k in range(1, n + 1)]
+    strong = [0]
+    for size in range(1, n + 1):
+        decomposable = sum(strong[k] * all_tilings[size - k] for k in range(1, size))
+        strong.append(all_tilings[size] - decomposable)
+    blue = sum(strong[k] * blue_tilings[n - 2 * k] for k in range(1, n // 2 + 1))
+    return all_tilings[n] - strong[n], blue
 
 
 def report(n, detailed):
@@ -38,6 +65,12 @@ def report(n, detailed):
     sc = sum(bool(fix) for _, _, fix in nodes.values())
     assert sum(k*v for k, v in ordinary.items()) == 2**m
     assert 2*len(nodes) == sc + sum(ordinary.values())
+    chords = [(u, v) for u, v in combinations(range(n), 2) if v > u + 1]
+    cuts = [sum(1 << k for k, (u, v) in enumerate(chords) if u <= i < v) for i in range(n-1)]
+    weak = {u for u in nodes if any(u & cut == 0 for cut in cuts)}
+    weak_all, weak_blue = decomposable_counts(n)
+    assert (weak_all, weak_blue) == (sum(nodes[u][0] for u in weak), sum(nodes[u][2] for u in weak))
+    assert not any(u in weak and v in weak for u, v in all_lines)
 
     def uncertainty(table):
         return sum(x * log2(x) for x in table.values()) / sum(table.values())
@@ -54,10 +87,15 @@ def report(n, detailed):
     print(f"  hidden bits: one merged owner {rooted_one:.6f}; both ordered {uncertainty(all_lines):.6f}; "
           f"blue-only both ordered {uncertainty(blue):.6f}; only forced orbit and distinct ends "
           f"{optimal_orbits}/{2**m}.")
+    print(f"  lines touching a decomposable node: blue {weak_blue}, black {weak_all - weak_blue}.")
     if detailed:
         print("  ordinary class fibre histogram", ordinary)
         print("  merged fibre histogram", histogram(nodes, False))
+        joint = Counter((fixed, size - fixed) for size, _, fixed in nodes.values())
+        print("  merged nodes by (blue incidences, black incidences)", dict(sorted(joint.items())))
         print("  ordered merged endpoint multiplicity histogram", dict(sorted(Counter(all_lines.values()).items())))
+        for name, table in [("all", all_lines), ("blue", blue), ("black", black)]:
+            print(f"  unordered merged pairs by number of {name} lines", line_histogram(table, len(nodes)))
     return buckets(all_lines)
 
 
