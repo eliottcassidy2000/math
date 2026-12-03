@@ -205,8 +205,15 @@ def svg(n, rows):
     nonempty = [row for row in rows.values() if row]
     scale = min(212/max((r[0] for r in nonempty),default=1),
                 132/max(map(len,nonempty),default=1),22)
-    for i,(name,parts) in enumerate(rows.items()):
-        x,y = 20+(i%3)*260,72+(i//3)*200
+    y, caption_offset = 68, 0
+    items = list(rows.items())
+    for i,(name,parts) in enumerate(items):
+        if i%3 == 0:
+            if i:
+                y += caption_offset + 38
+            tallest = max((len(row or []) for _,row in items[i:i+3]),default=0)
+            caption_offset = 31+tallest*scale
+        x = 20+(i%3)*260
         title = f"{name} · {len(parts)} rows" if parts is not None else name
         panels.append(f'<g transform="translate({x} {y})"><title>{escape(name)}: {escape(expression(parts))}</title>'
                       f'<text y="0" font-weight="bold">{escape(title)}</text>')
@@ -223,8 +230,8 @@ def svg(n, rows):
         caption = expression(parts)
         if len(caption) > 32:
             caption = caption[:31]+'…'
-        panels.append(f'<text y="166" font-size="11">{escape(caption)}</text></g>')
-    h = 75+200*((len(rows)+2)//3)
+        panels.append(f'<text y="{caption_offset}" font-size="13">{escape(caption)}</text></g>')
+    h = y+caption_offset+24
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="{h}" viewBox="0 0 800 {h}">'
             f'<title>Ferrers diagrams of {n}</title><rect width="100%" height="100%" fill="#fff"/>'
             f'<g font-family="sans-serif" fill="#223638"><text x="20" y="32" font-size="22">Decompositions of {n}</text>'
