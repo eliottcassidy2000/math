@@ -21,6 +21,8 @@ The pairs $\{24,25\}$ and $\{210,211\}$ encode the known forbidden tournament pa
 
 Allowing two different donors changes the answer at $421$. An eight-site donor with a singleton receiver gives $425\to421$. A second eight-site donor with a five-site receiver gives $2951\to2947$. Each reversal subtracts four. The donor factor is the same five-site rooted tournament up to relabelling in both hosts. It supplies four paths starting at its distinguished vertex, and each receiver supplies one. [Explicit masks, marks and exact path counts](DONORS.md)
 
+For the four displayed eight-site donor examples, the 56 labelled cuts of three sites against five recover the donor up to global converse. The direction of arc $(0,1)$ then predicts the unique edit at each specified target. In the $421/2947$ experiment those edits are $(1,3)$ and $(3,4)$. Every positive balanced landing on 211 reduces to the eight-site donor and requires the factor $4\cdot1$. Whether a different donor can reach 1477 with these same factors remains open beyond the search in the low-height certificate. [Entropy-selected edits](ENTROPY.md) · [Independent 1477 search](EAR-CERTIFICATE.md)
+
 ## What 12, 24 and 168 act on
 
 * **A 24-coordinate Leech construction.** The simple group $\mathrm{GL}(3,2)$ of order 168 permutes the 24 members of one conjugacy class of order-seven elements. The cube rotations act freely and transitively on these coordinates. Exactly six labelled extended Golay codes are invariant for this action. Choose one of three families of 21 octads (eight-coordinate words) and one of two families of seven complementary dodecad pairs (twelve-coordinate words). Their span gives the entire code. Take a dodecad from each of the two different families: intersection in six coordinates recovers the incidence of a Fano point and a Fano line. The corresponding Leech lattices have 24,528, 1,488 or 1,152 common minimum vectors according to which choices agree. [Construction, exact classification and Leech intersections](GOLAY.md)
@@ -29,6 +31,8 @@ Allowing two different donors changes the answer at $421$. An eight-site donor w
 * **Seven octahedral summands.** Put the summands on the seven Fano points. The group of order 168 permutes the slots at fixed target. Marking a zero leaves a group of order 24. Each of the seven line sums can also be measured by the balanced dodecad intersections above. In the 180 known targets requiring more than five positive terms, the **unordered** sums distinguish all 19,846 arrangements up to Fano symmetry. Given any one of these 180 targets, six of the seven readings suffice; five can confuse different zero counts at 555. The twelve hardest targets cannot form a transitive orbit under this group, which has no subgroup of index twelve. A different prior occurrence of twelve, the nonrational Clebsch lines, gives $12\binom72=252$ real cancellation planes on seven indices. That count describes parameter planes. [Fano reconstruction and zero counts](OCTAHEDRAL.md) · [Clebsch line construction](../pollock_graph_cancellation_and_billion_seed_20261203/README.md)
 
 **PROVED by finite linear reduction.** For arbitrary real weights on seven Fano points, supplying the unordered point weights together with the unordered line sums always determines the weighted plane up to isomorphism. For nonnegative octahedral weights, the line sums alone suffice for every target through 100,000. The proof checks the 18 pairs of different summand multisets in that range having both the same sum and the same sum of squares. A collision from exchanging just two line readings would require a specific repeated-difference identity among octahedral numbers; none occurs with displacement at most $10^{10}$. Full recovery at unrestricted octahedral height remains open. [Exact linear reduction and finite inverse](DECK.md)
+
+Among the 19,846 weighted Fano orbits at the hard targets, 16,708 have trivial stabilizer. The full group of order 168 survives precisely at the two constant placements $42=7\cdot6$ and $308=7\cdot44$. With $q$ available weights the chance of a nonidentity symmetry for a uniformly labelled placement is asymptotic to $21/q^2$. [Exact symmetry polynomial and placements](FANO-GROWTH.md)
 
 ## What “exactly one zero” means
 
@@ -41,7 +45,9 @@ Run these commands from this directory. The checks use NumPy, a C++17 compiler a
 ~~~sh
 python3 -B pairs_check.py
 python3 -B donors.py
-python3 -B ear_donors.py
+python3 -B ear_donors.py --independent-1477
+python3 -B entropy_donors.py
+python3 -B fano_stabilizers.py
 python3 -B reducible_check.py
 python3 -B octa_steps.py
 python3 -B golay_flags.py

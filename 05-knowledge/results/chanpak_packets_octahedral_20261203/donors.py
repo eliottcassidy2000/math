@@ -159,9 +159,31 @@ def nine(exe):
     return totals
 
 
+def individual_211(exe, dst):
+    from ear_donors import extend
+    ears = str(Path(dst) / 'ears')
+    subprocess.run(['c++','-std=c++17','-O3',str(HERE/'low_ears.cpp'),'-o',ears],check=True)
+    parents = [(8,m) for m,h in archive(8) if h <= 249]
+    for n, expected in [(9,4),(10,0)]:
+        parents, _ = extend(ears,parents)
+        candidates = []
+        for (order,m),(a,_,grades) in profiles(exe,parents).items():
+            for u,(b,e,_,_) in enumerate(grades):
+                if a + b - e == 211:
+                    candidates.append((m,u,a,b,e))
+        assert len(candidates) == expected
+        for m,u,a,b,e in candidates:
+            changes = [(n,m^(1<<k)) for k in range(n*(n-1)//2)]
+            for aa,strong,rows in profiles(exe,changes).values():
+                bb,ee,_,_ = rows[u]
+                assert not (strong and (aa,bb)==(a,b) and ee<e)
+        print('Individual 211, donor order',n,':',len(candidates),'candidate roots, zero drops.')
+
+
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as dst:
         exe = str(Path(dst) / 'profiles')
         subprocess.run(['c++','-std=c++17','-O3',str(HERE/'donor_profiles.cpp'),'-o',exe],check=True)
         search(exe)
         nine(exe)
+        individual_211(exe, dst)

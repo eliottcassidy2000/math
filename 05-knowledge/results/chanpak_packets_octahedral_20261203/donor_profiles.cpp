@@ -7,7 +7,7 @@
 #include <utility>
 #include <vector>
 
-constexpr int max_order = 11, max_subsets = 1 << max_order;
+constexpr int max_order = 13, max_subsets = 1 << max_order;
 using Count = std::int64_t;
 using Rows = std::array<int, max_order>;
 using Endings = std::array<std::array<Count, max_order>, max_subsets>;
@@ -44,7 +44,9 @@ int main(int argc, char **argv) {
         if (receivers.empty()) return 3;
     }
     while (std::cin >> n >> mask) {
-        if (n < 1 || n > max_order) return 2;
+        // Larger row tables are available to the included ear recursion.
+        // The standalone input format uses a 64-bit upper-triangle mask.
+        if (n < 1 || n*(n-1)/2 > 64) return 2;
         Rows outgoing{}, incoming{};
         int k = 0, full = (1 << n) - 1;
         for (int i = 0; i < n; ++i) for (int j = i+1; j < n; ++j) {

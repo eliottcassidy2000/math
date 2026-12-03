@@ -20,3 +20,9 @@ $$\sum_{i\in I}E_V(i)+\sum_{j\in O}L_V(j)+\sum_{i\in I,\ j\in O}W_{ij}.$$
 These terms put $x$ last, first, or between vertices $i,j$. After generating the children, a fresh endpoint recursion calculates $(a,b,e)$ at each mark and each surviving flip. Run **python3 -B ear_donors.py** in this directory with nauty's labelg and a C++17 compiler. [Enumeration](ear_donors.py) · [Extension height](low_ears.cpp) · [Independent rooted calculation](donor_profiles.cpp)
 
 The [reducible-donor lemma](REDUCIBLE.md) extends this strong-donor test to arbitrary marked donors.
+
+## Independent donor for a drop of four at 1,477
+
+**FINITE-EXACT.** Allow a different strong donor from the known $215\to211$ switch, retaining the two factors $d=4$ and $s=1$. Among strong donors of orders ten and eleven with $a\le249$, nine marked ten-site roots and zero eleven-site roots have $e\ge4$ and satisfy $ah+br-e=1477$ for some receiver. The nine eligible roots admit fourteen arc choices preserving $a,b$. None decreases $e$ by four. Order twelve and above supply no strong donors in this height band.
+
+This covers every receiver at this cutoff. At these donor orders $a\ge125$ and $ah\le1477$, so $h\le11$. A receiver with marked starting count one has the mark in its first strong component and a suffix of Hamiltonian count one. Removing the suffix preserves $h,r,s$. A strong component of height at most eleven has at most five vertices. Enumerating these gives thirteen distinct pairs $(h,r)$ at $s=1$. The independent-donor question for 1,477 at larger donor heights remains outside this check. Run **python3 -B ear_donors.py --independent-1477** to reproduce both the nine-root test and the complete common-donor census above.

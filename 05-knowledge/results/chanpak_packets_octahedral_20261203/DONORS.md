@@ -30,7 +30,7 @@ Both products have actual disjoint, unchanged marked factors. At donor subset ma
 
 In each row the flip changes one donor arc outside the indicated induced subboard or with an end outside it. All its four marked paths persist and the other marked factor is the receiver's one starting path. Substitution gives $219+239-37=421$ and $87\cdot9+88\cdot25-36=2947$. A direct count on the nine- and thirteen-site hosts gives both upper heights as well. Hence requiring the same literal donor, or requiring the same values of the marked factors, has genuinely different consequences at this particular prime.
 
-One can even keep the isomorphism type of the marked four-start factor identical. In the first donor use the vertex order $(2,5,6,3,0)$, and in the second use $(0,5,6,2,4)$. Both induce backward mask 952 on five sites with the first vertex marked. Its four starts survive each edit.
+One can even keep the isomorphism type of the marked four-start factor identical. In the first donor use the vertex order $(2,5,6,3,0)$, and in the second use $(0,5,6,2,4)$. Both induce backward mask 952 on five sites with the first vertex marked. Its four starts survive each edit. For these witnesses, the labelled triple-cut entropies and a calibrated arc determine the donor and its unique target switch. [Entropy-based recovery and the converse ambiguity](ENTROPY.md)
 
 ## Absolute landing determines the two possible receivers
 
