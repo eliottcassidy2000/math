@@ -111,3 +111,12 @@ $$
 We have $1/c>7$ and $\gamma_E<H_4-\log4<0.7$, hence $b>0.5$. All nonzero prime-power traces start at 11, and each has absolute value at most four. Thus $|D_j|\le4\int_{10}^{\infty}(\log t)t^{-j}dt$, giving $|D_3|<0.06$ and $|D_4|<0.004$. Substitution proves strict positivity. Some $|\rho|<6$ follows in the on-line case, and the residue comparison gives the claimed unconditional amplitude. This locates a zero only in the indicated branch of the argument. Both inequalities about $A$ hold in either branch.
 
 **FINITE-EXACT.** The prime-only race first becomes positive at 461. Through 1000 its successive strict signs begin at $11^-,461^+,641^-,691^+,761^-,881^+,941^-,991^+$. The verifier compares integer products representing $e^{A(X)}$, without numerical logarithms. From this directory run `python3 prime_check.py` to reproduce the finite signs and the rational kernel margin.
+
+## A stronger concurrent certificate
+
+**PROVED with validated zero enclosures in the linked packet.** For this same \(A(X)\), three critical-line zeros and bounds at the pairwise differences of their signed ordinates give
+\[
+ \liminf A(X)/\sqrt X<-2.0845,\qquad
+ \limsup A(X)/\sqrt X>0.0845 .
+\]
+Thus the original prime sum itself takes both signs infinitely often. The elementary low-zero bound above supplies smaller explicit excursions using only hand estimates. The stronger bound uses the separate numerical certificate. Neither excursion estimate supplies the missing upper bound on absolute growth. [Integral bounds, zero enclosures and the amplified oscillation argument](../golden_prime_seams_20261203/PRIME.md)

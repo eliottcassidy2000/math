@@ -38,6 +38,11 @@ def primitive_power(n, exponent=1):
 
 
 if __name__ == "__main__":
+    winning = frozenset((1, 2))
+    orbit = {frozenset((a*d) % 5 for d in winning) for a in range(1, 5)}
+    assert len(orbit) == 4
+    pairs = {frozenset((w, frozenset((-d) % 5 for d in w))) for w in orbit}
+    assert len(pairs) == 2
     for m in range(1, 61):
         assert sum(fixed(g, m) - 1 for g in group) == 20 * indicator(m)
     # A nonuniform multiset checks that inversion doesn't assume uniformity.
