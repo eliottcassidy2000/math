@@ -2,7 +2,7 @@
 from collections import defaultdict
 from fractions import Fraction
 from itertools import combinations_with_replacement, permutations
-from math import gcd, isqrt
+from math import isqrt
 
 
 def F(x):
@@ -162,7 +162,26 @@ def window():
     print('Maximal window at marks 23,25: [5988,5990].')
 
 
+def stripe_alignment():
+    assert (1414+isqrt(5*1414**2))//2==2287
+    word='C'
+    while len(word)<5990:
+        word=''.join({'A':'B','B':'CA','C':'CA'}[x] for x in word)
+    assert word[5987:5990]=='BCA'
+    for k in range(1,8):
+        modulus=23**k
+        j=6*modulus
+        u,c,v=30*j+4,360*j*j+96*j+7,120*j*j+32*j+2
+        rows=phases(c,-u,v)
+        assert (sum(map(F,rows[0]))+F(25)-5988)%modulus==0
+        for phase,(x,y) in zip((-1,-7,5),[(-u,v),((u-3*v)//2,(-u-v)//2),
+                                            ((u+3*v)//2,(u-v)//2)]):
+            assert (6*(x+2*y)-7*(phase+1))%modulus==0
+    print('5988 reads B; the 23-adic phase and height controls pass through 23^7.')
+
+
 if __name__=='__main__':
     window()
+    stripe_alignment()
     conics()
     handoff()

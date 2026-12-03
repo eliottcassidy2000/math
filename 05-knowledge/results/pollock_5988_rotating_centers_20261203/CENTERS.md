@@ -64,3 +64,21 @@ These last equations cancel the linear and quadratic coefficients in the height 
 Indeed \(z_0+z_1+z_2=0\) for an order-three plane rotation. Integral row indices force each center and its offset to have the same fractional part, either zero or a half. Three half-integers cannot sum to zero. Hence \(c,d,z_i\) are integral. Reducing modulo 2 gives \(Q(z_2)=Q(z_0+z_1)\equiv Q(z_0)+Q(z_1)=0\), using the common norm. The baseline \(2F(c)+2F(d)\) is even. For the special centers \(c,3c\) the whole height is divisible by four: \((28c^3-4c)/3\) is a multiple of four and the norm \(u^2+3v^2\) is a multiple of four for equal-parity offsets. Thus at adjacent heights **both** four-row cores cannot carry full rotations with the same external singleton. This still permits a fully rotating predecessor and a different kind of successor, as at 5988.
 
 **A change of singleton permits rotations at both endpoints.** Put \(w=72j+1\) for \(j\ge1\) and \(c=(w(w+1)/2-1)/36\). At center pair \((c,3c)\) use \((u,v)=(8,4)\) with singleton \(w\) below and \((8,2)\) with singleton \(w+1\) above. Both inputs have complete, distinct, positive three-phase orbits. Their upper pair loses \(3c(16-4)=36c\), and the singleton gains \(\binom{w+1}{2}=36c+1\). The lower pair \(c-8,c+8\) is shared. Thus the fixed-singleton obstruction has a concrete boundary even when both endpoints must rotate.
+
+## The actual height address selects the editing phase
+
+**PROVED.** Use the canonical Zeckendorf diagonal, one-based addresses, and the phase convention \(C=-7,A=5,B=-1\). The color at **address 5988 is B**. Indeed the 1414th B occurs at \(1414+2\lfloor1414\varphi\rfloor=1414+2\cdot2287=5988\). Its next two colors are C and A. The B phase at this height is precisely the signed offset \((-4,2)\) whose positive edit keeps 23 and 25. This aligns the numerical address with a phase before the move. [Color address formula and boundary convention](../ferrers_zeckendorf_stripe_lanes_20261203/README.md) · [Return map](PHASE.md)
+
+There is an infinite version of this alignment with the external singleton **fixed at 25**. In the bounded-displacement construction take
+\[
+ u_j=30j+4,\quad c_j=360j^2+96j+7,\quad v_j=120j^2+32j+2,\quad z_j=(-u_j,v_j)
+\]
+and let \(n_j=F(25)+2F(c_j)+2F(3c_j)+c_j(u_j^2+3v_j^2)\). This starting height is a rational polynomial of degree six with positive leading coefficient. Prescribe the editing phase as B before consulting the word. The three states \(z_j,Rz_j,R^2z_j\) admit the explicit reading
+\[
+                   \ell_j(t)=-1-6\,\frac{\det(z_j,t)}{\det(z_j,Rz_j)}.
+\]
+The denominator is nonzero, and \(I+R+R^2=0\) gives the readouts \((-1,-7,5)\) in order. At \(j=0\) this is exactly the original reading \(-1+6(t_1+2t_2)/7\). It is a parameter-dependent observable away from the base.
+
+Let \(\alpha=\varphi^{-2}\). The address \(n\) has color B precisely if \(0<\{\alpha n\}<1-2\alpha\). On every fixed arithmetic progression of parameters \(j\), the sequence \(\alpha n_j\) is equidistributed modulo one, by Weyl's polynomial criterion: its leading coefficient remains irrational after substitution of the progression. Hence a relative proportion exactly \(1-2\alpha=\sqrt5-2\) of the parameters are asymptotically selected at their own height. At every selected positive \(j\) the unit edit has four positive output rows. This is density in parameters. Through height \(X\) this fixed-mark polynomial family has only \(O(X^{1/6})\) starts.
+
+In particular fix any precision \(23^k\). Taking \(j\equiv0\pmod{6\cdot23^k}\) makes every source and output index congruent to the base indices modulo \(6\cdot23^k\), hence the corresponding heights are congruent modulo \(23^k\). The *original* fixed phase reading also agrees modulo \(23^k\) on all three states, because 2 and 7 are units there. On this very progression the same proportion \(\sqrt5-2\) is selected by the exact, real Zeckendorf address. Thus arbitrarily precise agreement with the 5988 phase data coexists with a genuine positive integer unit edit and with an unbounded choice of centers. Over the rationals the original reading agrees on the entire orbit only for the original three states, as the [isolation theorem](PHASE.md) proves.
