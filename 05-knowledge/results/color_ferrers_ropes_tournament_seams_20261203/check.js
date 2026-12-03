@@ -50,3 +50,19 @@ function check(n, yes){
 }
 for(let n=4;n<=7;n++)check(n);
 console.log("OK: 100000 carry and stripe positions, 1000 physical rows, all tilings through seven vertices for the seam laws");
+
+let frontier=[];
+for(let i=0;i<100000;i++){
+  const c=W[i];
+  if(c==="C")frontier.push(2);
+  else {const last=frontier.pop();assert.equal(last,c==="A"?2:3);frontier.push(last+1);}
+  while(frontier.at(-2)===frontier.at(-1)+1){
+    const rank=frontier.pop();frontier.pop();frontier.push(rank+2);
+  }
+  assert.equal(frontier.reduce((a,j)=>a+F[j],0),i+1);
+  if(i<1000) assert.equal(frontier.map(j=>layers[j]).join(""),W.slice(0,i+1));
+}
+const choose=(n,k)=>{let a=1n;for(let i=1;i<=k;i++)a=a*BigInt(n-i+1)/BigInt(i);return a;};
+assert.equal(choose(10,4),210n);
+assert.equal(choose(27,10),8436285n);
+console.log("OK: literal color dispatch and the 21/55 reflection counts");

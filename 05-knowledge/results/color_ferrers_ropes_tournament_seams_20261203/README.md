@@ -144,3 +144,46 @@ previous blue/black bit alone. Neither identifies Chan–Pak
 gaps or determines the remaining Pollock budgets.
 
 Run node check.js for the finite cross-checks.
+
+## Strengthening: let the incoming cell choose the cut operation
+
+If the next cell arrives precolored from W, C appends V_2, A
+extends the final V_2 to V_3, and B extends the final V_3 to V_4.
+Then erase cuts between consecutive ranks at the end. These
+operations do not recolor any cell: the relevant equalities are
+C+A=CA and CA+B=CAB as strings, followed by exact concatenations.
+Indeed an old last rank >=4 permits a new rank 2; old rank 2
+promotes to 3, old rank 3 promotes to 4, and any further carry
+adds two to the rank, preserving the incoming letter's phase.
+Count each promotion as one merge (between the old block and
+the new cell) to recover N-s_Z(N). The earlier recoloring
+description applies only to emitting an uncolored unit before
+deciding its stripe.
+
+## Golden growth inside every cyclic packet
+
+On a circle with n=d+j positions, take the weight-d words and
+mark one position. The new layer S_d(j+1) is all these words;
+the old S_d(j) is the words with zero at the mark. Every
+rotation orbit of size n/s has exactly j/s old words (a period
+contains j/s zeros), so the ratio 1+d/j holds inside each orbit,
+even for periodic words. With consecutive Fibonacci parameters
+(d,j)=(F_k,F_(k+1)), all orbits are full, and taking the k-th
+iterate of CA -> (CA)B, B -> CA (k>=1), with B as one, gives a
+distinguished necklace with d ones. Its expanded prefix has
+2j+d=F_(k+3) color cells. On odd circles the reflection through
+the mark fixes only that position and pairs every other position,
+so the marked bit must equal d mod 2 in every blue (fixed) word.
+At (d,j)=(8,13), all 210 blue words are old, whereas at (21,34)
+all 8,436,285 are new. For even n and odd d, exactly one of
+two fixed positions must be selected, and old and new blue
+populations are equal. This is the same equality-on-pairs
+test as a tiling reflection, not an identification with actual
+tournament line counts.
+
+The pair count has polynomial (1+z)^f(1+z^2)^h with f fixed
+positions and h pairs. At z=1 this is 2^(f+h). For bounded f and
+h tending to infinity, at z=t/sqrt(h) it tends to exp(t^2);
+individual positions require scale z=t/n for exp(t) in the
+unrestricted polynomial (1+z)^n. That mismatch is caused by the
+two distinct sizes of independent choices.
