@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="336" viewBox="0 0 860 336" role="img" aria-labelledby="title desc">
+<title id="title">Ferrers diagrams at consecutive heights</title>
+<desc id="desc">The unique seven-slot octahedral diagrams at 79 and 80 share no positive row length. At 20 tetrahedral cells, five equal fours get stuck, but one row of twenty can be kept when a cell is appended.</desc>
+<defs>
+ <pattern id="blue" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="7" height="7" rx="0.8" fill="#286480"/></pattern>
+ <pattern id="orange" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="7" height="7" rx="0.8" fill="#ac5c2c"/></pattern>
+ <pattern id="green" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="7" height="7" rx="0.8" fill="#267660"/></pattern>
+</defs>
+<rect width="860" height="336" rx="7" fill="#fbfaf6"/>
+<g fill="#182d37" font-family="Inter,Arial,sans-serif">
+<text x="22" y="29" font-size="20" font-weight="650">Octahedral · A forced change of every row</text>
+<text x="22" y="61" font-size="18" font-weight="650">79</text>
+<text x="234" y="61" font-size="18" font-weight="650">80</text>
+<g transform="translate(22 72)">
+<rect x="0" y="0" width="152" height="8" fill="url(#blue)"/>
+<rect x="0" y="8" width="152" height="8" fill="url(#blue)"/>
+<rect x="0" y="16" width="152" height="8" fill="url(#blue)"/>
+<rect x="0" y="24" width="152" height="8" fill="url(#blue)"/>
+<rect x="0" y="32" width="8" height="8" fill="url(#blue)"/>
+<rect x="0" y="40" width="8" height="8" fill="url(#blue)"/>
+<rect x="0" y="48" width="8" height="8" fill="url(#blue)"/>
+</g>
+<g transform="translate(234 72)">
+<rect x="0" y="0" width="352" height="8" fill="url(#orange)"/>
+<rect x="0" y="8" width="48" height="8" fill="url(#orange)"/>
+<rect x="0" y="16" width="48" height="8" fill="url(#orange)"/>
+<rect x="0" y="24" width="48" height="8" fill="url(#orange)"/>
+<rect x="0" y="32" width="48" height="8" fill="url(#orange)"/>
+<rect x="0" y="40" width="48" height="8" fill="url(#orange)"/>
+<rect x="0" y="48" width="48" height="8" fill="url(#orange)"/>
+</g>
+<text x="192" y="96" font-size="24" font-weight="400">→</text>
+<text x="22" y="152" font-size="14" font-weight="400">4 × 19 + 3 × 1</text>
+<text x="234" y="152" font-size="14" font-weight="400">44 + 6 × 6</text>
+<path d="M22 172H838" stroke="#d3d5cc"/>
+<text x="22" y="204" font-size="20" font-weight="650">Tetrahedral · The choice at 20 determines what can survive</text>
+<text x="22" y="236" font-size="18" font-weight="650">20</text>
+<text x="220" y="236" font-size="18" font-weight="650">20</text>
+<text x="463" y="236" font-size="18" font-weight="650">21</text>
+<g transform="translate(22 247)">
+<rect x="0" y="0" width="32" height="8" fill="url(#blue)"/>
+<rect x="0" y="8" width="32" height="8" fill="url(#blue)"/>
+<rect x="0" y="16" width="32" height="8" fill="url(#blue)"/>
+<rect x="0" y="24" width="32" height="8" fill="url(#blue)"/>
+<rect x="0" y="32" width="32" height="8" fill="url(#blue)"/>
+</g>
+<g transform="translate(220 247)">
+<rect x="0" y="0" width="160" height="8" fill="url(#green)"/>
+</g>
+<g transform="translate(463 247)">
+<rect x="0" y="0" width="160" height="8" fill="url(#green)"/>
+<rect x="0" y="8" width="8" height="8" fill="url(#orange)"/>
+</g>
+<text x="421" y="259" font-size="24" font-weight="400">→</text>
+<text x="22" y="313" font-size="14" font-weight="400">Five 4s get stuck.</text>
+<text x="220" y="313" font-size="14" font-weight="400">One row of 20 can continue.</text>
+<text x="463" y="313" font-size="14" font-weight="400">Keep 20 and append 1.</text>
+</g></svg>
