@@ -1,6 +1,6 @@
 """Five-root and quintic reciprocity checks for global rational-trace models."""
 from itertools import product
-from math import gcd
+from math import gcd, isqrt
 
 
 def require(condition, description):
@@ -49,6 +49,21 @@ def main():
             count = (3 if z in (1,p-1) else 5) if xi==1 else 0
             require(root_count(p, 2*(t*t+5), t*t-5)==count,
                     "Dickson root census, including branch collisions")
+    integral_traces = [(t,2+20//(t*t-5)) for t in range(3,6) if 20%(t*t-5)==0]
+    require(integral_traces == [(3,7),(5,3)] and 6**2-5>20, "integral traces")
+    # Check the excluded progression by trial division and Fibonacci doubling.
+    def fib(n,p):
+        if n==0:
+            return 0,1
+        a,b = fib(n//2,p)
+        c,d = a*(2*b-a)%p,(a*a+b*b)%p
+        return (d,(c+d)%p) if n%2 else (c,d)
+    hits = []
+    for j in range(1,14):
+        p = 7840*j+1
+        if all(p%q for q in range(2,isqrt(p)+1)) and fib((p-1)//5,p)[0]==0:
+            hits.append(p)
+    require(hits==[101921], "first split prime in the excluded progression")
     print("Opposite splits at 11 and 211; all 25 ordered exponents interpolated and root-checked.")
 
 

@@ -53,6 +53,16 @@ def main():
             row = formal[d*e]
             for p,k in factors[e].items():
                 row[p] = row.get(p,0)+k*t
+    # Moving the logarithm onto the inverse coefficients gives the same stream
+    # because (1/L)' times L is -L'/L.
+    reversed_logs = [{} for n in range(limit+1)]
+    for d in range(2,limit+1):
+        for e in range(1,limit//d+1):
+            weight = -inverse[d]*direct[e]
+            if weight:
+                row = reversed_logs[d*e]
+                for p,k in factors[d].items():
+                    row[p] = row.get(p,0)+k*weight
     for n in range(1,limit+1):
         observed = {p:c for p,c in formal[n].items() if c}
         expected = {}
@@ -61,7 +71,8 @@ def main():
             trace = coefficients(p,k)[2]
             if trace:
                 expected[p] = trace
-        if observed != expected:
+        moved = {p:c for p,c in reversed_logs[n].items() if c}
+        if moved != expected or observed != expected:
             raise ArithmeticError((n,observed,expected))
     print("All symbolic log-prime coefficients agree through norm", limit)
 
