@@ -1,7 +1,6 @@
 """Construct both positive five-row hosts and test all sixteen partial flips."""
 from itertools import combinations
 from math import comb, gcd
-from collections import Counter
 
 
 def theta(j):
@@ -130,6 +129,8 @@ if __name__ == '__main__':
         test(septuple, '--walks' in sys.argv)
     for n in (32768,229379):
         assert balanced_steps(n) is None
+        indices = range(1, next(x for x in range(2,200) if theta(x) > n))
+        assert not any(theta(x)+3*theta(x+2)+theta(w) == n for x in indices for w in indices)
     for a,b,c,d in ((10,32,21,26), (61,73,53,79)):
         scale, triple = pythagorean(a,b)
         other, prev = pythagorean(c,d)

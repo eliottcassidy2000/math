@@ -51,3 +51,24 @@ The four signed score contributions are respectively $(55,-231,-351,528)$ and $(
 Both examples can also be placed on the *same* labelled ground set with the same five marked labels and the same four unordered pairs of flip sites, if the source orientation is allowed to depend on the target. Add 40 upstream transitive vertices to the smaller host; then identify the four edges as a matching with one marked endpoint per edge and identify the spectator. Upstream padding does not change any recorded outdegree, path count or triangle count. The two sets of initial arcs need not have the same direction relative to the common marked endpoint, and the entropy decoders below are certified on the original hosts.
 
 Use the [checker](synchronized_check.py) with the optional argument **--walks** for a second computation of both ordinary rungs by inclusion–exclusion over omitted vertices, independent of the rooted profile search and the subset path dynamic program.
+
+## How far the rank criterion gets on other primes
+
+**FINITE-EXACT.** For odd primes $p\le10^6$ ask for the two numerical moves at $N=(p-1)/2$ and $(7p-1)/2$. Require exactly five positive rows on both sides, allowing repeated values. First allow any five terms at $N,N+1$. Requiring both height pairs excludes exactly
+\[
+ 3,5,7,11,13,17,19,23,29,31,37,41,43,61,67,73,79,107,113,313
+\]
+in this finite range. For example 6 has no representation by five positive tetrahedral numbers. This is a stricter budget than Pollock's “at most five.”
+
+Next test the numerical effect of four disjoint arc flips, each exchanging two adjacent outdegrees. A flip with just one marked endpoint changes one positive index by one; a flip with two marked ends exchanges their two values and contributes zero to the multiset. Thus at most four of the five slots change by one. The balanced column asks specifically for two increases and two decreases. The final column allows every possible sign pattern and up to four active slots. Both columns count **primes passing the numerical condition at both heights**. A pass still requires a tournament realization and the correct Hamiltonian response.
+
+| Prime limit | Odd primes after excluding $3,5,7,19$ | Two increases and two decreases | Any signs, at most four active |
+|---:|---:|---:|---:|
+| 1,000 | 163 | 21 | 108 |
+| 10,000 | 1,224 | 275 | 1,027 |
+| 100,000 | 9,587 | 2,807 | 8,713 |
+| 1,000,000 | 78,493 | 25,801 | 73,980 |
+
+For $p=999563$ the normalized prime start fails even the last column despite five positive representations existing at all four individual heights. At $p=999983$ the normalized septuple fails the balanced test and both targets pass the arbitrary-sign test. Thus the physically successful adjacent-degree method cannot extend to every large-looking prime even after the two forbidden ordinary counts have been removed. The evidence stops at the stated finite range. Overlapping flips and flips with nonadjacent endpoint degrees can implement other index changes.
+
+For completeness of the sieve enumerate all pairs of triangular jumps $\tau(a)+\tau(b)$. For four active slots match a pair to another pair at distance one, or match a triple sum to a single jump at distance one. For three slots compare a pair to a single jump. At one or two active positive slots the minimum positive jump is three, and distinct triangular numbers with indices at least two are separated by at least three, so no unit is possible. Decreasing rows begin at index $j+1$ and increasing rows at $j$, where $j$ is the index of the jump. Add one or two free tetrahedral summands to fill the unused slots. The checker compares this procedure against direct signed edits of all five-row lists through 260 before scanning primes. [Exact prime sieve](prime_sieve.py)

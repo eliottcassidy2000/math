@@ -131,19 +131,67 @@ def check(i):
     queries = [tuple(v for v in range(16) if m >> v & 1) for m in (25856,38144)]
     def reading(state):
         return tuple(entropy(state, q) for q in queries)
-    target = reading(flip(board,*arc))
-    assert reading(board) != target
-    choices = []
-    for u, v in combinations(range(len(board)), 2):
-        edge = (u,v) if board[u] >> v & 1 else (v,u)
-        if reading(flip(board,*edge)) == target:
-            choices.append(edge)
-    assert choices == [arc]
+    def check_all_neighbors(host):
+        target = reading(flip(host,*arc))
+        assert reading(host) != target
+        choices = []
+        for u, v in combinations(range(len(host)), 2):
+            edge = (u,v) if host[u] >> v & 1 else (v,u)
+            if reading(flip(host,*edge)) == target:
+                choices.append(edge)
+        assert choices == [arc]
+        return target
+    target = check_all_neighbors(board)
+    for prefix_size in range(3):
+        for suffix_size in range(3):
+            extension = join(base_core, [(1 << v)-1 for v in range(suffix_size)])
+            extension.extend((1 << v)-1 for v in range(16+suffix_size,
+                                                        16+suffix_size+prefix_size))
+            assert reading(extension) == reading(board)
+            assert check_all_neighbors(extension) == target
     print(total, 'to', total+2, 'core arc', arc, 'triangles', triangle_count,
           'five-row scores', HALF[i], HALF[i]+1, 'entropy corners', len(set(signatures)),
           'arc selector', reading(board), target)
 
 
+
+def check_prime_product():
+    assert [pow(2,j,73) for j in range(9)] == [1,2,4,8,16,32,64,55,37]
+    assert [pow(2,j,9) for j in range(6)] == [1,2,4,8,7,5]
+    left = (510,1020,1016,1008,96,64,128,304,624,241)
+    right_dual = (2,16,11,131,13,31,63,119)
+    assert rooted_profile(left,9) == (167,731,1)
+    assert rooted_profile(right_dual,1) == (73,73,17)
+    assert rooted_profile(flip(right_dual,7,5),1) == (73,73,15)
+    root_board = flip(join(left,dual(right_dual)),9,11)
+    upper = flip(root_board,15,17)
+    assert hamilton_count(root_board) == 65537 and hamilton_count(upper) == 65539
+    board = join(root_board, [(1 << j)-1 for j in range(30)])
+    board.extend((1 << j)-1 for j in (48,49,50))
+    arcs = ((15,17),(28,27),(39,38),(44,43))
+    marks = (27,39,44,17,50)
+    cuts = ((15,16),(28,29,39,40),(28,29,37,39,44,45))
+    readings = set()
+    for mask in range(16):
+        a,b,c,d = bits = [(mask >> j)&1 for j in range(4)]
+        state = board
+        for active, edge in zip(bits, arcs):
+            if active:
+                state = flip(state,*edge)
+        assert comb(51,3) - sum(comb(row.bit_count(),2) for row in state) == 21
+        signature = tuple(entropy(state,s) for s in cuts)
+        assert signature == (2+2*a, 4+2*b+2*c, 8+2*b-2*c+2*d)
+        readings.add(signature)
+        if mask in (0,15):
+            indices = [1+state[v].bit_count() for v in marks]
+            assert min(indices) >= 2
+            assert sum(comb(x+1,3) for x in indices) == 32768 + int(mask==15)
+    assert len(readings) == 16
+    print('Alternative 18-site pure endpoint-product core, 65537 to 65539, '
+          '21 triangles, five positive rows, 3 cuts decode 16 corners.')
+
+
 if __name__ == "__main__":
     check(0)
     check(1)
+    check_prime_product()
