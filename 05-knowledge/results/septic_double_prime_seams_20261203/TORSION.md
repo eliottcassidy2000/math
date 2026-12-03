@@ -32,6 +32,8 @@ At the prime seven only the trivial and \(C_7\) rows become indistinguishable. A
 
 One can coarsen the **proved height exponents** by this operation. For a fixed pair of observations, its population is a disjoint finite union of exact torsion families, so its exponent is the maximum of their exponents. For the eight possible doubled groups just listed, the resulting historical thresholds in that order are \(21,7,9,3,5,2,3,2\). For example the doubled group \(C_3\) merges original groups \(C_3,C_6,C_2\times C_6\) with respective thresholds \(9,5,3\). This hiding of a family by a larger counting exponent is independent of the eventual ranks in any of those families.
 
+The same 15 rows can also be recovered from four supersingular local embedding tests and one intrinsic bit. The two image sizes above act directly on the given rational torsion group. [Ogg-prime probe construction and metagraph Pfaffians](../ramanujan_ogg_torsion_flags_20261203/README.md)
+
 ## The two nines have a sharp common extension
 
 The unique Mazur group containing *both* a subgroup of type \(C_3\) and one of type \(C_2\times C_2\) is \(C_2\times C_6\). Their orders are coprime, so they generate a subgroup of order 12 containing the entire Klein four-group; the classification leaves only that possibility. It belongs to the historical threshold-three row. Its newer rank-four family illustrates why a statement about possible subgroup incidences and a statement about limsup rank have different force.
