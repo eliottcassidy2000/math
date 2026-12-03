@@ -146,3 +146,22 @@ period-six orbit of g.
    emphasizes that distinction for the planar Jacobian problem.
 
 Replay: node check.js.
+
+### Thue–Morse gives arbitrary observation delays
+
+For an intended first separating step j>=2, set m=2^j.
+Divide offsets 1,...,2^m by the parity of the binary digit
+sum of u-1; optionally include both signs of every offset.
+The signed power-sum generating polynomial is
+z*product_(r=0 to m-1)(1-z^(2^r)). Its zero at z=1 has
+exact order m, so the packets agree through moment m-1
+and differ at moment m. Since g^h has degree exactly
+2^h, the arithmetic means under g are identical through
+step j-1 and differ at step j. If both signs are included,
+the initial sums are zero as well. The fixed-center
+tetrahedral score agrees because the squared moments
+agree (take a center bigger than every offset). This is
+an explicit delay for every j, at a growing slot budget;
+it does not provide a five-slot arbitrary delay. The
+norm-50 example gets its first separation at step 2
+with just two offsets instead of the generic eight.
