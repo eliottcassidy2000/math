@@ -72,8 +72,8 @@ assert tau*L>3
 assert 23*log(2)[1]+log(6)[1]/2-5*log(3)[0]<F(1135,100)
 assert 71*log(2)[1]+log(6)[1]/2-18*log(3)[0]<F(3034,100)
 p=log(F(15*8127360)/C)[1]+gap*L
-a=log(96/C)[1]+F(7335,100)-log(factorial(8))[0]+log(F(513,50000))[1]+9*log(L+50)[1]-eta*L
-b=log(96/C)[1]+F(7634,100)-log(factorial(4))[0]+log(F(77,125))[1]+8*log(L+50)[1]-eta*L
+a=log(96/C)[1]+F(7335,100)-log(factorial(8))[0]+log(F(513,50000))[1]+9*log(L+2200)[1]-eta*L
+b=log(96/C)[1]+F(7634,100)-log(factorial(4))[0]+log(F(77,125))[1]+8*log(L+2200)[1]-eta*L
 c=log(96/C)[1]+13667+6*log(L+12)[1]-psi*L
 assert p<-F(2,100) and a<-F(31,100) and b<-F(14,10) and c<-10
 def exp_lower(x):
