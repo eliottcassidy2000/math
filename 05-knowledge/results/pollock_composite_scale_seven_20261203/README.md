@@ -97,7 +97,10 @@ x -> 2a-1=x(L+k(D+L^2*x^2)) is an odd-unit multiplication
 mod 32, so odd x spans all a mod 16. The values of T_(a-1)
 span mod 8; since H=1+e+4T_(a-1), choose H-B_0=4p mod 32,
 i.e. R=1 mod 8. CRT joins these prescriptions. Thus at least
-one residue of x modulo 96 works.
+one residue of x modulo 96 works. Composite scales can be forced
+on a full subprogression without factoring: take any admissible x0,
+write p0=L^2*x0^2+D, and use x=x0+96*p0*m for m>=1. Then
+p(x) is a proper multiple of p0 and all previous phase tests survive.
 
 The height window has a uniform elementary bound.
 Let beta_j=j/6+(3-j)*4/3. Then B_j/p^3 differs from beta_j by
