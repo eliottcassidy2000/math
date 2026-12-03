@@ -91,7 +91,7 @@ If \(\liminf S(X)/\sqrt X>-1\), choose a real \(k<1\) with \(S(X)+k\sqrt X\ge0\)
 \[
           D(s)/s + k/(s-1/2).
 \]
-An eventually nonnegative Mellin integrand has a real singularity at a finite abscissa of convergence (Landau). Here the continuation is regular on the real ray above \(1/2\), so the integral converges for real \(s>1/2\). Its residue at \(1/2\) would be \(k-1<0\). This would force the integral to tend to minus infinity as real \(s\downarrow1/2\), impossible for a nonnegative tail plus a bounded initial integral. This proves the claimed liminf. In particular, an \(o(\sqrt X)\) signed-prime estimate is impossible. [Diamond and Pintz, application of Landau's oscillation theorem](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.687.pdf)
+An eventually nonnegative Mellin integrand has a real singularity at a finite abscissa of convergence (Landau). Here the continuation is regular on the real ray above \(1/2\), so the integral converges for real \(s>1/2\). Its residue at \(1/2\) would be \(k-1<0\). This would force the integral to tend to minus infinity as real \(s\downarrow1/2\), impossible for a nonnegative tail plus a bounded initial integral. This proves the claimed liminf. In particular, an \(o(\sqrt X)\) signed-prime estimate is impossible. [Diamond and Pintz, application of Landau's oscillation theorem](https://www.numdam.org/item/10.5802/jtnb.687.pdf)
 
 ### Off-line zeros would force large excursions of both signs
 

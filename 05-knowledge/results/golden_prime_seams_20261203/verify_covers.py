@@ -2,6 +2,12 @@
 
 from collections import Counter, deque
 from itertools import combinations, permutations, product
+from pathlib import Path
+import sys
+
+TOWER = Path(__file__).resolve().parent.parent / "petersen_golden_seams_20261203"
+sys.path.insert(0, str(TOWER))
+from tower_check import lift, pentagons
 
 
 def require(ok, message):
@@ -128,6 +134,17 @@ def check_torus():
         require(len(dist) == 125 and len(graph[u]) == 6, "torus degree/connectivity")
         require(sum(d <= 2 for d in dist.values()) == 37, "girth at least five")
         diam = max(diam, max(dist.values()))
+    vertices = sorted(graph)
+    index = {v: i for i, v in enumerate(vertices)}
+    base = [{index[w] for w in graph[v]} for v in vertices]
+    parent_counts = pentagons(base)
+    require(parent_counts == [32, 31, 31, 31, 32] * 25, "rooted integer defect")
+    child, group_order = lift(base)
+    child_counts = pentagons(child)
+    require(len(child) == 625 and len(child[0]) == 8 and group_order == 20, "second lift")
+    require(all(sum(child_counts[5*i:5*i+5]) == 155+count
+                for i, count in enumerate(parent_counts)), "625-site pentagon conservation")
+    print("125 rooted counts per cell: 32,31,31,31,32; all 125 child sums at size 625 agree")
     return square_count, pentagon_count, seam_count, diam
 
 
