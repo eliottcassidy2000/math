@@ -64,6 +64,7 @@ def prime_tests():
                 require(x == 0 and len(orbit) == (1 if expected else 5), (p, orbit))
                 print("Projective orbit of zero", p, orbit)
         counts[expected] += 1
+    require(counts == [246, 60], counts)
     print("Eligible primes through 10000, nonsplit/split", counts)
 
 
@@ -85,6 +86,7 @@ def marked_modules():
         require(len(classes) == expected, (r, len(classes)))
         symmetric = sum(permutation_key(tuple(1-v for v in bits), tuple(1-v for v in colors),
                                          images, edges) == (colors, bits) for colors, bits in classes)
+        require(symmetric == (1, 0, 2, 0, 8)[r], r)
         print("Size, subgroup classes, generator-marked, self-converse unmarked",
               5+r, expected, 4*expected, symmetric)
     edges = list(combinations(range(5), 2))
@@ -94,6 +96,17 @@ def marked_modules():
     types = {iso_key(bits) for bits in product((0, 1), repeat=10)}
     converse = {t: iso_key(tuple(1-b for b in t)) for t in types}
     require(len(types) == 12 and sum(t == u for t, u in converse.items()) == 8, 'converse classes')
+    colored = 0
+    height_three = []
+    for t in types:
+        arcs = {(i, j) if bit else (j, i) for (i, j), bit in zip(edges, t)}
+        automorphisms = [p for p in images if all((p[i], p[j]) in arcs for i, j in arcs)]
+        colored += len({min(tuple(c[p[i]] for i in range(5)) for p in automorphisms)
+                        for c in product((0, 1), repeat=5)})
+        height = sum(all((i, j) in arcs for i, j in zip(p, p[1:])) for p in images)
+        if height == 3:
+            height_three.append(t == converse[t])
+    require(colored == 296 and sorted(height_three) == [False, False, True], 'order five')
     hist = [0, 0, 0]
     for a, b, c in product(types, repeat=3):
         hist[int(a != converse[c]) + int(b != converse[b])] += 1

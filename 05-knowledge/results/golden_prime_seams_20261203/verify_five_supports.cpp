@@ -88,5 +88,6 @@ int main(int argc, char** argv) {
     std::cout << "n=" << n << " classes=" << total << " hits=" << hits
               << " multiple_supports=" << multiple << " self_converse=" << opposite << '\n';
     if (total != std::array<int,3>{456,6880,191536}[n-7] ||
-        hits != std::array<int,3>{4,12,48}[n-7] || multiple != 0) return 1;
+        hits != std::array<int,3>{4,12,48}[n-7] ||
+        opposite != std::array<int,3>{2,0,8}[n-7] || multiple != 0) return 1;
 }

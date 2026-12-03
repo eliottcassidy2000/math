@@ -8,7 +8,7 @@ The ratio in the question counts self-converse isomorphism classes per unordered
 \[
                    \sum_W z^{d(W)}=(12+132z)^m(8+4z)^e.
 \]
-Each pair has 12 compatible and 132 incompatible assignments. At a center 8 letters work and 4 fail. Exactly \(12^m8^e\) words are self-converse. One may adjoin an arbitrary outer five-vertex block together with its converse at the other end; this preserves the *integer* defect at every depth. A free center chooses its initial defect. Hamiltonian paths visit the blocks consecutively, so their count multiplies under concatenation. Replacing the center by its converse preserves that count even when it changes the word. For a center alone, its converse status needs the class rather than the path count. This refines the [strong-component reversal grammar](../a000568_fourier_metagraph_spectrum_20261202/README.md). Of the 1,728 three-block words the counts at defects 0, 1, 2 are 96, 1,104, 528.
+Each pair has 12 compatible and 132 incompatible assignments. At a center 8 letters work and 4 fail. Exactly \(12^m8^e\) words are self-converse. One may adjoin an arbitrary outer five-vertex block together with its converse at the other end; this preserves the *integer* defect at every depth. A free center chooses its initial defect. Hamiltonian paths visit the blocks consecutively, so their count multiplies under concatenation. Replacing the center by its converse preserves that count even when it changes the word. At height 3 there are three five-vertex classes: one is self-converse and the other two form a converse pair. This refines the [strong-component reversal grammar](../a000568_fourier_metagraph_spectrum_20261202/README.md). Of the 1,728 three-block words the counts at defects 0, 1, 2 are 96, 1,104, 528.
 
 ## Carrying a five-cycle as a marked automorphism
 
@@ -25,6 +25,8 @@ For the unmarked construction, converse acts by reversing the outside tournament
 | 7 | 456 | 88 | 4 | 2 | 16 |
 | 8 | 6,880 | 176 | 12 | 0 | 48 |
 | 9 | 191,536 | 2,752 | 48 | 8 | 192 |
+
+At order ten the overlap bound becomes sharp. Two supports must form an ordinal sum of two regular five-site tournaments. This is one unmarked class, with two inequivalent choices of support, and it is self-converse by exchanging the blocks. Every other supported class has a unique support and five outsiders, so none of these is self-converse. Burnside gives \(c_5=(32768+20\cdot128+24\cdot8)/120=296\): only the identity, a single 3-cycle or a single 5-cycle can fix an oriented and binary-colored tournament on five sites. The fixed counts include the choices of color on every vertex orbit. There are therefore 295 unmarked classes with a five-cycle fixing the rest, exactly one self-converse.
 
 The count \(c_r=4,12,48\) for \(r=2,3,4\) is reproduced by relabeling every binary-colored outside tournament. A second check streams every ordinary representative at the three orders, detects the support directly and tests isomorphism to converse. See [McKay's tournament census](https://users.cecs.anu.edu.au/~bdm/data/digraphs.html).
 
