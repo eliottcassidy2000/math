@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+- On 16 vertices three directed-cycle reversals take the ordinary path count from 65,537 to 458,759 with all labelled degrees fixed. Two cut entropies identify all eight states throughout ordinal extensions. At 233 and 1,631, four physical arc reversals increase the five-row tetrahedral score by one and the path count by two. Ferrers words at order 63 support 330 successive cubic unit gains at a fixed path count. [Certificates, Pollock starts and PRIMEGAME registers](../05-knowledge/results/prescribed_start_primegame_f1_20261203/README.md)
+
 - The two ordered endpoint classes recover a uniformly sampled large tiling with exponentially small failure probability. Five-site open/closed color margins permit 32,795,280 arrangements; endpoint score profiles leave four. Four normalized chord frequencies identify every eight-site merged node. At nine sites the separate vertex-view laws at positions 2 and 3 identify all 97,144 nodes. Ten is the first order admitting distinct nodes with every separate law equal; their partners can have heights 245 and 217. The binary blue adjacency gives all induced even/odd partitions. [Counts, inverse theorems and exact census](../05-knowledge/results/metagraph_parity_views_20261203/README.md)
 
 - For locally transitive tournaments on at least six sites, all raw site-cut entropies recover labeled adjacency up to converse. The $-17$ Collatz shadow modulo 65,537 realizes all 3,840 labeled six-site cases. [Fermat clocks, signed returns and the cut decoder](../05-knowledge/results/fermat_signed_collatz_triangle_probe_20261202/README.md)
