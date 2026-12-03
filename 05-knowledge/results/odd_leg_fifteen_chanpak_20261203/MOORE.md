@@ -38,6 +38,18 @@ For \(I=\{1,3,21\},\{3,7,21\}\), take \((u,v)=((w-3)/9,z/27)\). These coordinate
 
 Every surviving row has the requisite three individual squares by the explicit odd coordinates at 1 and 13. This also classifies every \(H\) for which *any* three-factor product is a square. [Cremona integral-point data below conductor 10,000](https://raw.githubusercontent.com/JohnCremona/ecdata/master/intpts/intpts.00000-09999) · [Cremona integral-point data for conductors 140,000–149,999](https://raw.githubusercontent.com/JohnCremona/ecdata/master/intpts/intpts.140000-149999) · [Definition of XLIST in the published data](https://raw.githubusercontent.com/JohnCremona/ecdata/master/docs/file-format.txt) · [Rigorous computation and cross-check](https://www.lmfdb.org/knowledge/show/rcs.rigor.ec.q)
 
+### Which subsets actually occur?
+
+**PROVED.** Exactly 13 of the 16 subsets of \(\{1,3,7,21\}\) occur as \(\{i:iH\in\mathcal D\}\). Every subset of size at most two occurs at infinitely many positive odd starts. The only larger subsets occur at the two individual starts above.
+
+For a desired pair \(i<j\), start with odd \(x,y\) at \(H=1\) satisfying \(x^2=4iH-3\), \(y^2=4jH-3\). Their invariant is \(jx^2-iy^2=3(i-j)\). Choose positive \(a,b\) with \(a^2-ijb^2=1\). For \(ij=3,7,21,63,147\) one can take \((a,b)=(2,1),(8,3),(55,12),(8,1),(97,8)\), respectively. The update
+\[
+ (x,y)\longmapsto (a x+ib y,\; jb x+a y)
+\]
+preserves the invariant and oddness and increases both coordinates. Also \((ax+iby)^2\equiv a^2x^2\equiv x^2\pmod i\), so \((x'^2+3)/(4i)\) is integral, and odd since \(x'^2+3\equiv 4\pmod8\). The preserved invariant gives \(y'^2=4jH'-3\). Repetition gives arbitrarily large starts with the chosen pair. Above 13 the classification guarantees exactly that pair.
+
+For a singleton use modulus 19. In order \(i=1,3,7,21\) take pairs \((h,r)=(2,9),(4,8),(14,3),(6,8)\). In each case \(r^2\equiv4ih-3\pmod{19}\), and \(4jh-3\) is a nonsquare modulo 19 for the other three \(j\). Let \(x_0\) be the odd coordinate of \(i\) at \(H=1\). By CRT there are arbitrarily large \(x\equiv x_0\pmod{4i}\) with \(x\equiv r\pmod{19}\). Then \(H=(x^2+3)/(4i)\) is a positive odd integer, \(H\equiv h\pmod{19}\), and only \(iH\) lies in \(\mathcal D\). For the empty set take any positive odd \(H\equiv9\pmod{19}\), where all four residues are nonsquares.
+
 ## The individual directions
 
 **PROVED.** Every positive odd solution of \(D(y)=3D(x)\) comes from \((1,3)\) by iterating

@@ -78,12 +78,34 @@ def check_integral_curves():
             assert y_scale**2 * cubic(slope*h-offset) == k*k*square
 
 
+def check_supports():
+    corners = [1, 3, 7, 21]
+    units = {3: (2, 1), 7: (8, 3), 21: (55, 12), 63: (8, 1), 147: (97, 8)}
+    for pos, i in enumerate(corners):
+        for j in corners[pos+1:]:
+            x, y = isqrt(4*i-3), isqrt(4*j-3)
+            a, b = units[i*j]
+            assert a*a - i*j*b*b == 1
+            for _ in range(8):
+                x, y = a*x+i*b*y, j*b*x+a*y
+                h, rem = divmod(x*x+3, 4*i)
+                assert rem == 0 and h % 2 == 1 and y*y == 4*j*h-3
+                if h > 13:
+                    assert [m for m in corners if isqrt(4*m*h-3)**2 == 4*m*h-3] == [i, j]
+    squares = {r*r % 19 for r in range(19)}
+    for i, (h, r) in zip(corners, [(2, 9), (4, 8), (14, 3), (6, 8)]):
+        assert [j for j in corners if (4*j*h-3) % 19 in squares] == [i]
+        assert (r*r-4*i*h+3) % 19 == 0
+    assert all((4*j*9 - 3) % 19 not in squares for j in corners)
+
+
 def main():
     limit = 100_001
     triples = check_pell(3, [(1, 3)], lambda x, y: (2*x + y, 3*x + 2*y), limit)
     sevens = check_pell(7, [(1, 5), (3, 9), (7, 19)],
                         lambda x, y: (8*x + 3*y, 21*x + 8*y), limit)
     check_integral_curves()
+    check_supports()
     for prime, survivors in [(5, {0}), (7, {0, 3, 4})]:
         # One odd lift of each class allows the address formula to divide by 2.
         assert {t % prime for t in range(1, 2*prime, 2)
