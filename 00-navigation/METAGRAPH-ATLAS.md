@@ -101,6 +101,8 @@ A positive signed Collatz trajectory can traverse the first blue gate on the eig
   tournament refutation H(D_11) ≡ 3 (THM-865). "The OCF is the Toda tower" (opus-S316).
 
 ## 6. Truncation grammar (the shadow calculus this all sits in)
+
+- Polygonal, Platonic and simplex counts arise from finite layers of simplex faces. At fixed area, Ferrers diagrams retain all additive decompositions, factor rectangles and the unique Zeckendorf choice. An initial mixed-radix box gives exact simplex minima and rules out every fixed linear budget across dimensions. [Geometric construction, proof and generator](../05-knowledge/results/integer_decomposition_geometry_20261203/FERRERS.md)
 - Vandermonde tail: polygonal = rank-1 truncation of Pascal; Moser/A000127; D-sequence; the (r,g)
   master cancellation + missing-region law (deficit exactly 1 at d₀ = (g+2)(r+2)−1); Brown
   completeness everywhere. Sources: HYP-6911/6912/6946/6947, drafts S313/S313c2.

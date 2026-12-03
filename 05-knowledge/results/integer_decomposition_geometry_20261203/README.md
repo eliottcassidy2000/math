@@ -4,6 +4,8 @@ Extend the repo's summand vs multiplicand antidiagonals and
 hyperbolas:
 ../../../07-reflections/the-geometry-of-the-summand-and-multiplicand-graphs-and-why-the-AP-is-the-LRC-wall-s560o.md
 
+[Ferrers diagrams of every integer](FERRERS.md) sort these blocks into rows of a common area. They recover factor grids as rectangles, make the minimum term count visible as height, and give a mixed-radix obstruction to every fixed linear bound across simplex dimensions. [Drawn examples at 24](24.svg) · [Arbitrary-target diagram generator](atlas.py) · [Sharp budget proofs](BUDGETS.md)
+
 ## A common object for each N, with two different operations
 
 Use the N marks of a strip, or equivalently the N vertices of the
