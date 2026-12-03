@@ -90,3 +90,12 @@ for(const n of [3,4,5,6,7]){
  console.log(n,p);
 }
 console.log("Counterfeit preserves every color/closure quota; exact port test rejects it");
+
+for(const [n,V,E,C] of [[5,2,0,2],[6,22,157,1],[7,184,5104,1]]){
+ const G=census(n),P=[...G.info].filter(([_,v])=>!v.B).map(([k])=>k);
+ const S=new Set(P),edges=G.edges.filter(e=>e.b==="K"&&S.has(e.c)&&S.has(e.o));
+ const parent=new Map(P.map(x=>[x,x]));
+ function root(x){while(parent.get(x)!==x)x=parent.get(x);return x;}
+ for(const {c,o} of edges)parent.set(root(c),root(o));
+ assert.deepEqual([P.length,edges.length,new Set(P.map(root)).size],[V,E,C]);
+}

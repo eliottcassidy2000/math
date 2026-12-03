@@ -70,6 +70,29 @@ the abstract slot system, and does not claim any tournament
 realizes it. Different lifts of a link between two split
 nodes can already choose different relative sheets.
 
+
+### Quantifying the loss from merging the converse sheets
+
+Hold the abstract oriented black bundles fixed and label the
+bundles individually. On the subgraph induced by split nodes a
+bundle either connects the same sheets or opposite sheets; mark
+it by one sign. Interchanging the two sheets at a vertex toggles
+all signs across its cut. Therefore the surviving data are exactly
+the cycle sign products: set all forest signs to + by relabelling
+and then each nonforest edge contributes an independent bit.
+For E bundles, V split nodes and c components this gives
+2^(E-V+c) abstract lift classes modulo sheet relabelling (not
+modulo arbitrary permutations of the individually labelled bundles).
+Loops are nonforest edges; directions do not change this count.
+
+The genuine size-six merged graph has 22 split nodes, 157 such
+bundles, one connected component and 136 independent bits in
+this abstract model. At size seven the corresponding numbers are
+184, 5104, 1 and 4921. These are counts of abstract ambiguities,
+not of tournament-realizable lifts. This makes explicit which
+relative-sheet information is discarded before one even asks
+about tournament score profiles.
+
 ## A cycle packet restriction beyond degree parity
 
 On closed tilings rotate the starting vertex of the rooted
