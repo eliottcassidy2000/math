@@ -13,7 +13,7 @@ The common observable is the integer \(f_m(g)=\#\operatorname{Fix}(g^m)\). It is
 | Slope −1 | 5 | 1,2,2 | 1,5,1 | 5 |
 | Slope 2 or 3 | 10 | 1,4 | 1,5,1 | 1 |
 
-A nonunit *multiplier* is never needed here. A slope different from 1 has one fixed point and acts on the four remaining points by multiplication around that point. This proves the table. Consequently, for any list of \(M\) loop transports, with repetitions and \(R_j=\sum f_j\), the number of nonzero translations is \((5M-R_8)/5\). Writing this number as \(t\), the number of identities is \((R_7-M+t)/4\), and the number of slopes −1 is \((R_2-R_7)/4\). The duplicate reading \(R_9=R_7\) is a consistency check. No power trace separates the two inverse quarter-turn slopes or two different translations. Recording the composed affine map resolves those distinctions. For two based quarter turns with slopes \(a,c\) and centers \(s,t\), their commutator (composition from right to left) translates by \((1-a)(1-c)(s-t)\). This follows by subtracting the intercepts of the compositions in opposite orders. Different centers therefore generate a nonzero translation and, together with either quarter turn, the whole group.
+A slope different from 1 has one fixed point and acts on the four remaining points by multiplication around that point. This proves the table. Consequently, for any list of \(M\) loop transports, with repetitions and \(R_j=\sum f_j\), the number of nonzero translations is \((5M-R_8)/5\). Writing this number as \(t\), the number of identities is \((R_7-M+t)/4\), and the number of slopes −1 is \((R_2-R_7)/4\). The duplicate reading \(R_9=R_7\) is a consistency check. No power trace separates the two inverse quarter-turn slopes or two different translations. Recording the composed affine map resolves those distinctions. For two based quarter turns with slopes \(a,c\) and centers \(s,t\), their commutator (composition from right to left) translates by \((1-a)(1-c)(s-t)\). This follows by subtracting the intercepts of the compositions in opposite orders. Different centers therefore generate a nonzero translation and, together with either quarter turn, the whole group.
 
 For a quotient square with nonzero translation all three return counts vanish and the fifth return fixes all addresses. For a simple odd quotient cycle the counts are \((1,5,1)\). They detect its fourfold closing time. For an unramified prime with cyclotomic projection 1, the same trace at the first power is either +4 or −1. These are pointwise identities. What fraction of a specified set of loops lies in each class is a separate property of its graph.
 
@@ -38,3 +38,19 @@ For the base consisting of one vertex and one loop, at every even \(m\) we obtai
 The four tables \(L_a(x,b)=ax+b\) give four mutually orthogonal Latin squares of order five. Each is Latin because \(a\ne0\); two distinct slopes recover \(x,b\) uniquely from their outputs by subtraction. They describe the available charts. Selecting a compatible chart on every physical edge is the global problem. The 56-symbol Moore grid instead has coupled near-orthogonal squares with specified missing and doubled entries. The two Latin statements have different orders and different incidence conditions. [Coupled order-56 squares](../moore57_coupled_latin_matrices_20261126/README.md) · [Order-55 closure squares](../moore_order55_closure_squares_20261128/README.md)
 
 Run `python3 traces_check.py` from this directory for the group table, inversion counts, small primitive-word tests and seven/eight/nine evaluations.
+
+## The eighth trace distinguishes the actual Gewirtz covers
+
+**PROVED at all odd lengths; FINITE-EXACT at length eight.** For the *horizontal* graph alone, write \(B\) for its adjacency and \(A\) for the quotient adjacency. At every odd \(m\),
+\[
+ \operatorname{tr} B^m=\operatorname{tr} A^m.
+\]
+In fact every odd closed quotient walk has slope 2 or 3 and exactly one starting address that closes, even for walks that backtrack. This gives the same zero augmentation trace on the subset of primitive odd walks as well. At even lengths the offsets can be detected:
+
+| Rooted walk trace | Length 7 | Length 8 | Length 9 |
+|---|---:|---:|---:|
+| Gewirtz quotient | 9,676,800 | 101,319,680 | 994,775,040 |
+| First horizontal cover minus quotient | 0 | 15,853,280 | 0 |
+| Second horizontal cover minus quotient | 0 | 15,923,280 | 0 |
+
+The eighth trace separates the actual horizontal graphs by **70,000**. Full lifts include the internal pentagon edges; their independent isomorphism obstruction is the distribution of rooted pentagon counts. The table uses every rooted closed walk with multiplicity. It uses ordinary adjacency powers, whereas the earlier freely decorated primitive-walk formula uses a different ensemble. Run `python3 horizontal_check.py` to generate all three adjacency operators and compute the traces by pairing integer path counts from each root.

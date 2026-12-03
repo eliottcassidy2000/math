@@ -5,6 +5,8 @@ tie-splits from transitive; x = (n³−n)/3 − 8k.)*
 
 ## 1. Vertices and quotients
 
+- Two nonisomorphic 280-vertex graphs realize the Petersen matchings on a nonbipartite Gewirtz quotient. The rooted pentagon count gives an odd integer conserved across every subsequent fiber. Adjoining a source and sink to each synchronized Fermat switch makes one cut sufficient to certify its endpoint and three necessary to decode every setting. [Petersen lifts, Fermat switches and golden prime traces](../05-knowledge/results/petersen_golden_seams_20261203/README.md)
+
 - Four disjoint arc reversals synchronize two positive five-row unit steps with the ordinary path counts 65,537→65,539 and 458,759→458,761. Two cut entropies recover every partial setting. At five sites the hidden pentagram opens to 11 or 13 paths, determined by Fano-plane incidence, while quadrilateral reversals give two icosahedra. [Fermat switches, exact cut recovery and Platonic geometry](../05-knowledge/results/five_site_fermat_lifts_20261203/README.md)
 
 - On 16 vertices three directed-cycle reversals take the ordinary path count from 65,537 to 458,759 with all labelled degrees fixed. Two cut entropies identify all eight states throughout ordinal extensions. At 233 and 1,631, four physical arc reversals increase the five-row tetrahedral score by one and the path count by two. Ferrers words at order 63 support 330 successive cubic unit gains at a fixed path count. [Certificates, Pollock starts and PRIMEGAME registers](../05-knowledge/results/prescribed_start_primegame_f1_20261203/README.md)

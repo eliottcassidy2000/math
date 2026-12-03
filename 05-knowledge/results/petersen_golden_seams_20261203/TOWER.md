@@ -10,11 +10,35 @@ Indeed each child belongs to its fiber pentagon and five mixed pentagons for eve
 
 After any number of further lifts, take two vertices \(x,y\) at the same level. The difference between the sums of the rooted pentagon counts over their respective descendants is always exactly \(c_Q(x)-c_Q(y)\). Each has the same number of descendants, so the constant in the formula cancels at every step. Equivalently, subtract the mean at each level; the centered count at a parent is the sum of its five children's centered counts. This is stronger than preservation of a residue or an asymptotic average.
 
+## An odd integer bounds the lifetime of equal rooted counts
+
+**PROVED.** At an actual vertex of a regular graph of degree \(k\) define
+\[
+ D_Q(x)=8c_Q(x)-50k+115.
+\]
+This is always an odd, nonzero integer. For every square-free stage above,
+\[
+                 D_Q(x)=\sum_{i=0}^4D_{\widetilde Q}(x,i).
+\]
+Substitute the pentagon sum and the new degree \(k+2\). The normalization can be derived by seeking a linear function of the degree which cancels the additive source term: if the mean rooted count is \(a\), one step sends \((a,k)\) to \((a/5+1+5k,k+2)\). The quantity \(8a-50k+115\) is divided by five. The local identity keeps this conservation before averaging.
+
+If all \(5^r\) descendants of \(x\) have the same rooted count at depth \(r\), then \(5^r\mid D_Q(x)\). In particular **no unbounded tower of this kind can have pentagon-regular or vertex-transitive graphs at arbitrarily large depths**, regardless of the offsets chosen. Every starting vertex supplies a finite bound \(r\le v_5(D_Q(x))\). This is necessary even for equality just inside that one descendant family. For \(C_5\) the starting defect is 23, and the five children carry \(11,3,3,3,3\). No positive depth can be uniform within any of the original fibers.
+
+The exact correction when the starting quotient has admissible squares is also visible. Write \(q_x\) for its number of squares through \(x\), and \(b_x\) for those whose horizontal translation at \(x\) is by a pentagon edge. The square count in the [transport theorem](TRANSPORT.md) adds \(2q_x+b_x\) pentagons to the count through *each* child. Therefore
+\[
+ \sum_iD_{\widetilde Q}(x,i)=D_Q(x)+40(2q_x+b_x).
+\]
+Summing over all \(x\), each quotient square contributes exactly **400** to the total integer defect, since four vertices see it and precisely two can close it vertically. All subsequent levels preserve the resulting total. The first Gewirtz lift acquires \(400\cdot630=252000\) in this step.
+
 **The same tower can carry the small golden phase.** If \(A_Q f=\lambda f\), copy the parent value to all five children. Its adjacency eigenvalue upstairs is \(\lambda+2\), since a child has two internal neighbors and one contact with every neighboring fiber. Its combinatorial Laplacian eigenvalue is unchanged. Take \(Q=C_5\), put \(u=(3+\sqrt5)/2\) with conjugate \(\bar u\), and start the recursion. At depth \(r\), the order is \(5^{r+1}\), the degree is \(2+2r\), and the two inherited adjacency eigenvalues are
 \[
  2r+u-2,\qquad 2r+\bar u-2.
 \]
 Each has at least its original multiplicity two. At the first lift, every fiber has one address lying on 12 pentagons and four lying on 11. Choose the fixed address and any one of the other four. Their descendant pentagon totals differ by **exactly one forever**, for *any* later choice of legal matchings. This realizes spectral transport and an integer seam discrepancy in the very same sequence of graphs.
+
+![Five fibers and their returning addresses](tower_figure.png)
+
+The repeated fiber at the right shows how one pass closes the zero address. The four other addresses close after four passes. [Reproducible figure](tower_figure.py)
 
 From depth one onward, one can prescribe **full horizontal loop group** \(\operatorname{AGL}(1,5)\) at every lift. In any connected nonbipartite base with at least two independent cycles, fix a spanning tree. Some chord has a fundamental cycle of odd length. Give it and all tree edges offset zero. Give one different chord a nonzero offset, and choose all slopes in \(\{2,3\}\). The odd fundamental transport fixes zero and has slope of order four. The other based fundamental transport has nonzero intercept. If it is a translation it already generates the order-five subgroup. Otherwise its commutator with the first is a nonzero translation because their fixed points differ. Thus they generate all 20 possible transports. At the initial base \(C_5\) there is just one independent cycle and its group is cyclic of order four.
 
