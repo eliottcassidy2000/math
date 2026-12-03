@@ -4,7 +4,7 @@
 \[
                   D_5(x)=3,\qquad x^4=2,\qquad D_7(x)^2=-1.
 \]
-The unique characteristic is **113** and the unique common geometric root is 66. This field element has ordinary multiplicative order **112**, and D₇(66) has least residue **15**. Necessity follows because two integer resultants have gcd 113; substitution proves sufficiency. The first two equations alone also allow 23. The third eliminates it. Requiring a fourth root of 2 and a quarter-turn at trace seven are design choices. [Proof and cached calculation](SELECTION.md)
+The unique characteristic is **113** and the unique common geometric root is 66. This field element has ordinary multiplicative order **112**, and D₇(66) has least residue **15**. Independently of how residues are written, joining points by steps ±1 and ±D₇(x) gives odd girth 15, 112 nonzero points and 113 points altogether. Two integer resultants have gcd 113, which forces the characteristic. Substitution proves sufficiency. The first two equations alone also allow 23. The third eliminates it. Requiring a fourth root of 2 and a quarter-turn at trace seven are design choices. [Proof and cached calculation](SELECTION.md)
 
 ## Start from the letters
 

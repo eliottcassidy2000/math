@@ -24,6 +24,8 @@ At 113 the direct evaluations are
 \]
 The only prime divisors of 112 are 2 and 7; the tests at 56 and 16 prove full order. The outputs satisfy the integral triangle identity. Multiplication by 66 permutes all 28 cosets of the subgroup of order four transitively. This is exactly the decomposition of the complete 113-vertex graph in the earlier study. [Four-regular factors and their prime cycles](../triple_15_112_113_20261201/LEE.md)
 
+**A count independent of how residues are written.** Join two field elements when their difference is one of ±1 or ±D₇(x). Replacing the chosen square root of −1 by its negative gives the very same graph. Its order is 113, its number of nonzero sites is 112, and its shortest odd cycle has length 15. For the last count, lift a walk to the square grid, mapping (a,b) to a+15b. The period lattice has perpendicular basis (8,7),(−7,8) with determinant 113. These vectors have grid length 15. Any period using coefficients with sum of squares at least two has Euclidean length at least √226>15. An odd closed walk must lift to a nonzero period, and eight horizontal plus seven vertical steps attain length 15. Thus the integer 15 can be recovered from the incidence relation without choosing a representative or reading a numeral.
+
 ## One cached evaluation of the colored number
 
 Attach to a letter its ABC unit vector and the determinant-one transfer matrix

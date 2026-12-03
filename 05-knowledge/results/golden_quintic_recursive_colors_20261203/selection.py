@@ -56,6 +56,13 @@ def characteristic_test():
     assert [a for a in range(113) if constraint(113,a)==(0,0,0)] == [66]
     assert constraint(23,8) == (0,0,10)
     assert (pow(66,56,113),pow(66,16,113),pow(66,28,113)) == (112,16,15)
+    # A route of odd length back to zero is the first odd return in the step graph.
+    step = pow(66,28,113)
+    reached = {0}
+    for length in range(1,16):
+        reached = {(x+d)%113 for x in reached for d in (1,-1,step,-step)}
+        if length%2:
+            assert (0 in reached) == (length == 15)
 
 
 MOD = 113
