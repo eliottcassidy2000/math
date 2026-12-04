@@ -1,0 +1,26 @@
+# Why the golden packing obstruction does not rule out degree 57
+
+## Correct arithmetic and the canonical Moore candidate
+
+The golden polynomial f(t)=t²−t−1 is irreducible not just at 2,3,7: for primes other than 5, exactly the primes 2 or 3 mod 5 are inert, by its discriminant 5 and quadratic reciprocity (check 2 directly). Prime 13 is another example. The [golden packing](../golden_105_210_pell_packing_20261204/README.md) argument needs an actual rank-two lattice preserved by an operator satisfying f=0. No such operator is required by the definition of a Moore graph. The degree-57 diameter-two case remains open in the [Hoffman–Singleton classification](https://people.orie.cornell.edu/dpw/orie6334/HoffmanS60.pdf) and in [Ishida's newer automorphism work](https://arxiv.org/abs/2606.29183).
+
+For a hypothetical Moore graph of degree d and diameter two, its adjacency matrix satisfies A²+A=(d−1)I+J. On vectors of coordinate sum zero, f(−A)=(d−2)I. Thus at d=57 the canonical candidate −A has defect 55, and becomes golden only in characteristics 5 and 11, where f is repeated or split. It does not become golden at 2,3,7. This recovers the [mod-11 Petersen/C5 comparison scope](../moore55_level11_signed_fibonacci_diagonals_20261201/README.md): walk relations can agree without a covering or a global extra symmetry.
+
+The nonprincipal eigenvalues at 57 are 7,−8 with multiplicities 1729 and 1520. A rational endomorphism G commuting with A and satisfying f(G)=0 would make each eigenspace a vector space over Q(√5). The 1729-dimensional sector is impossible. On the full space the constant line already poses the same obstacle. This excludes an assumed extra commuting golden action, not the graph. Over characteristic 2, the proper quotient W=1^⊥/<1> illustrates why picking the module matters: A is idempotent on W with dimensions 1728 and 1520, both even, so an F4-linear structure commuting with A does exist on that quotient as abstract linear algebra. It need not be induced by graph vertices. For the rank statement, the full char-2 generalized zero part has dimension 1520 and the generalized one part 1730 by reduction of the characteristic polynomial; W removes the all-ones vector and the sum functional in the generalized one part. Indeed the zero part is annihilated by the sum functional since A acts as 1 on that functional.
+
+## An exact obstruction to gluing the pentagons, without assuming a golden action
+
+Fix any 2-path u–v–w in a diameter-two Moore graph with d≥3. Set {a_i}=N(u) minus v and {b_i}=N(w) minus v. Each a_i has exactly one common neighbor with w, necessarily some b_i: the alternative a_i adjacent to w would make a square, and v adjacent to a_i would make a triangle. The correspondence is a bijection, and the induced graph on these two sets is a matching of d−1 edges. Thus exactly d−1 pentagons pass through the 2-path, with rows u,v,w,b_i,a_i.
+
+Write x=e_u−e_w and y_i=e_(b_i)−e_(a_i). The natural golden map on the zero-sum coordinate space of a pentagon is negative of its cycle adjacency: its square minus itself minus I is zero. In the i-th pentagon this map sends the same x to y_i. Its average over this entire 2-path is exactly
+    (Σ_i y_i)/(d−1) = −Ax/(d−1).
+So the failure is not simply that a common map has an odd-dimensional target. One and the same input already gets d−1 distinct answers from the actual geometry of the local pentagons.
+
+This persists after projection to either real nonprincipal eigenspace, not just in the raw coordinates. At d=57 set P_+=(A+8I)/15 and P_-=(7I−A)/15 on sum-zero vectors. Each P restriction to the four-dimensional zero-sum space supported on a pentagon is injective: in the quadratic form replace A on this support by pentagon adjacency, whose spectrum is contained in [−2,2]. The local golden operator can therefore be transported to its projected subspace. But the d−1 images of the projected input are still pairwise distinct:
+    <P_+ y_i,P_+ y_j>=(14/15)δ_ij,
+    <P_- y_i,P_- y_j>=(16/15)δ_ij.
+These follow directly from the induced matching: <y_i,y_j>=2δ_ij and <y_i,Ay_j>=−2δ_ij. Thus 56 local golden outputs are mutually orthogonal in either sector. Their centroids are −P_+ x/8 and P_- x/7. No common proposed output z can agree with two of the 56, and its mean squared error is exactly 11/12+||z+P_+x/8||² or 22/21+||z−P_-x/7||², respectively. These are sharp unconstrained lower bounds. Averaging the projected maps on this input gives the scalars −1/8 and 1/7, with f-defects −55/64 and −55/49. More generally a Moore nonprincipal root r satisfies r²+r=d−1, hence f(1/r)=(2−d)/r². Only d=2 gives zero in characteristic zero by this route.
+
+## What could still constitute an obstruction
+
+The exact gluing failure is forced by the Moore axioms and it occurs for Petersen and Hoffman–Singleton as well. Thus it cannot decide 57. It rules out a proof strategy that assumes the pentagon maps all gluing to one phase. A possible next strategy is to keep the 56 different outputs as a local orthogonal frame, then compare joint incidence of several such frames anchored at overlapping 2-paths. A contradiction would need an additional necessary Moore compatibility that works in degrees 3 and 7 and fails at 57. Merely assuming an invariant golden lattice or assuming an actual golden graph automorphism is not that step.
