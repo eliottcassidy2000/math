@@ -1,0 +1,31 @@
+# Two pilot cells, 30 free bits, and a signed Collatz hexagon
+
+Extends the [opening chess flag](../chess_material_symplectic_flag_chess960_20261204/README.md), [nine-vertex 7+21 matching packets](../clifford_tournament_codec_height_obstruction_20261204/README.md), [three-port knight honeycomb](../recursive_chess_grid_keller_firewall_20261204/README.md), and earlier [native Collatz honeycomb limits](../collatz_tree_tournament_sink_hex_20261116/HEX_PLATONIC.md).
+
+## 1. A reversible checkerboard codec
+
+Use the two colour classes of the 8×8 board as **two separate 32-bit plates**. A square (r,c) on colour \(\epsilon=(r+c)\bmod 2\) can be indexed by (r,j) with \(j=\lfloor c/2\rfloor\), i.e. \(c=2j+(\epsilon\operatorname{xor}(r\bmod2))\). Each row has four slots on each plate.
+
+Fix a directed Hamiltonian spine on nine vertices numbered 0,...,8. Its 28 free chords can be indexed by pairs \(\{i,j\}\) of the eight spine positions, \(0\le i<j<8\), via \(\{i,j\}\mapsto\{i,j+1\}\). For each nonzero \(r\in\mathbb F_2^3\), the pairs \(\{i,i\mathbin{\mathrm{xor}}r\}\) form a matching of four; use these in row r ordered by their smaller endpoints. They partition the 28 positions. Row zero leaves four register slots, with the eight spine arcs already prescribed, not new free bits.
+
+Setting two named register cells to 0 and 1 leaves \(32-2=30\) free bits on a plate, precisely \(28+2\). In particular the spare bits can carry capture and check, without altering any chord. Requiring only *disagreement* instead leaves 31 bits, including the shared polarity of the pilots; it is important not to subtract two in that model. Likewise, two pilot cells fixed once on the entire 64-bit board leave 62 free, not 60: the 30 count is a per-plate normalization. By choosing the second plate independently one gets two marked tournaments and metadata. It is not a claim that the data give intrinsic coordinates of an unlabelled tournament or that the marked spine can be recovered after forgetting the labels.
+
+A knight move always swaps plate colours. It therefore accesses the other marked board rather than acting within the same 28-bit packet. The code gives a fixed reversible address table, not a new equivalence of legal moves and tournament rewrites.
+
+## 2. The hexagon that closes its phase but not its address
+
+The earlier honeycomb arguments disallow bounded-stretch routing of the actual integer inverse trees; this is a different, labelled three-port model adapted to the signed shortcuts. Fix \(m>1\) with \(\gcd(m,6)=1\). On one pair of black and white residue sheets, use the three candidate maps \(x/2,(3x+1)/2,(3x-1)/2\). These present possible arithmetic ports, not a choice of the legal parity word. Double all white labels to normalize to \(g_0=x,g_+=3x+1,g_-=3x-1\). The plus and minus ports differ by two everywhere, and the zero port collides with exactly one sign at each of the two residues \(x=\pm1/2\bmod m\). This is why the resulting object is a labelled bipartite multigraph, not necessarily a simple honeycomb.
+
+Use the alternating six-step word \(+,0^{-1},-,+^{-1},0,-^{-1}\), traversing reverse edges on inverse steps. For three fixed lattice directions the net translation is zero, since each direction is traversed once in each sense. Here the black return map is
+\[
+g_-^{-1}g_+^{-1}g_-g_+(x)=x+\frac49 .
+\]
+After two growing shortcut steps, the linear factor \(9/4\) from the integer map becomes the reciprocal \(4/9\) as a **modular holonomy displacement**, not a new growth law. The translation \(4/9\) is a unit modulo m, so the return map has order exactly m. In the six-phase lift, it produces one directed orbit of length \(6m\): at any one phase the \(m\) addresses are distinct because each partial map is a bijection. This is explicitly not a claim that these are simple 6m-cycles in the graph after forgetting phases, or Collatz cycles on integers. At m=7,19 the shifts are 2,11 respectively; at m=63 the inverse ports involving 3 do not exist, so this particular calculation does not apply.
+
+This also rules out making all three ports pure translations of an abelian address lattice by any joint two-sheet relabeling that preserves the chosen port labels: a return word acts by conjugacy on the black-sheet addresses, and an identity return cannot be conjugate to a nontrivial translation. Thus the two actual questions are distinct: a geometric length-six pattern versus the arithmetic return after unfolding its phases.
+
+## 3. Tempo, move channels, and two-vertex tournaments
+
+The ordinary chess opening's piece array is invariant under reflecting ranks and swapping colours, with symmetric initial castling permissions and no en-passant target. The mover tag flips under that involution. Turn choice (White first) is the initial asymmetry in that rule-state comparison, not a proof of advantage or of the repository's earlier explicitly proposed value axiom. See [the game-state proof notes](../chess_proof_system_20261012.md) and [FIDE rule 1.2](https://handbook.fide.com/chapter/e012023). The two options for the mover are not connected by a legal null move. For a labelled two-vertex tournament the arc similarly selects one ordered comparison from a symmetric pair; forgetting labels makes the two choices isomorphic. These are parallel marked seeds, not an equivalence of subsequent game graphs.
+
+For the earlier “quiet, capture, check” triple, distinguish material removal from a new constraint on the opponent. Encode capture C and giving check K as two independent bits; “quiet” in the restricted sense of noncapture and noncheck is (0,0), with promotions and other special flags handled separately. Check can appear with either value of C. E.g. the position diagram FEN 4k3/8/8/8/R3p3/p7/8/7K w - - 0 1 has from a4 four rook moves Rb4, Rxa3, Ra8+, Rxe4+ realizing the four tag pairs. This is a check of local legal move rules, not a game-tree reachability claim. At the opening the usual 20 legal moves are all no-capture and no-check (16 pawn moves, 4 knight moves), but the quiet/noncheck label alone does not say an edit is reversible. The repo's irreversibility strata distinguish quiet pawn pushes from a reversible knight move. The two tag bits are precisely what fits into the two uncommitted registers of one normalized colour plate without turning a status label into an arc orientation.
