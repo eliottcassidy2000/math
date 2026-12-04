@@ -52,7 +52,7 @@ At a split prime, the numerator local denominators use phases \(\xi,\xi^{-1}\), 
 
 The map \(R(x)=1-x^{-1}\) on the projective line cycles \(x,(x-1)/x,1/(1-x)\); their product is −1. Its integral representative \((v,u)\mapsto(v-u,v)\) has third power −I. This is the same difference/rotation mechanism as the prior projective order-six lift, without claiming that the rational quadratic dynamical map equals R.
 
-For coprime odd \(0<u<v\), the three projective states have primitive unsigned coordinates \((v,u),(v,v-u),(u,v-u)\) and parity types odd/odd, odd/even, even/odd before reordering. Use the odd-factor chart for the first and the usual Euclid chart for the other two. The resulting hypotenuses are
+For coprime odd \(0<u<v\), the primitive signed coordinate pairs are \((v,u),(v-u,v),(-u,v-u)\), with parity types odd/odd, even/odd, odd/even. For the two noninitial states take absolute values and put the larger Euclid parameter first. Use the odd-factor chart for the first and the usual Euclid chart for the other two. The resulting hypotenuses are
 \[
 C_0=(v^2+u^2)/2,\quad C_1=v^2+(v-u)^2,\quad C_2=u^2+(v-u)^2.
 \]
