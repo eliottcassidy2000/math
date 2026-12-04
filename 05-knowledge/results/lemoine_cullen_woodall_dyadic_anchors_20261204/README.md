@@ -30,6 +30,20 @@ For the direct and mirrored tests to both hold, \(M\bmod5\) must avoid \(\pm1,\p
 
 For two successive odd targets, let \(\delta p=p_+-p_-\), \(\delta q=q_+-q_-\). With odd primes and \(|\delta p|,|\delta q|\le2\), the equation \(\delta p+2\delta q=2\) allows exactly \((2,0)\) and \((-2,2)\). The second uses two twin packets; swapping one packet is a special case. Equivalently \(M=P+2Q\) where \(P,Q\) are centers of twin primes, taking \((p_-,q_-)=(P+1,Q-1)\) and \((p_+,q_+)=(P-1,Q+1)\); discard any diagonal. For \(P=Q\) this is the mirrored case. Allowing independent packets is a genuinely wider problem. There is also a proved unbounded family of adjacent target pairs on every dyadic level \(v_2(M)=j\ge2\), not necessarily on the Cullen–Woodall diagonal: choose \(M=2q+6\) with \(q\equiv2^{j-1}-3\bmod 2^j\) prime by Dirichlet, \(q>7\). Then \(M-1=5+2q,\ M+1=7+2q\). The density of available centers in the full dyadic chart is a different question from hitting the specified centers \(n2^n\).
 
+
+At \(n=15\), both rigid synchronization tests fail, but the widened move succeeds. The twin centers \(P=491040,\ Q=240\) satisfy \(P+2Q=491520\), and
+\[
+491519=491041+2\cdot239,\qquad
+491521=491039+2\cdot241 .
+\]
+All four primes were checked by trial division. This is a concrete separation between a genuine two-port unit edit and either one-packet rule.
+
+### No finite bank of doubled primes can cover the rails
+
+For any \(B\ge3\), choose \(n\) to be a sufficiently large multiple of the product of the odd primes at most \(2B+1\). Then for every prime \(q\le B\) each of the prospective undoubled values \(M-1-2q\) and \(M+1-2q\) is composite: choose a prime factor of \(2q+1\) or \(2q-1\) respectively, and use that it divides \(M\). The same proof applies to any fixed even coefficient, replacing the bound \(2B+1\) with \(tB+1\). This conclusion holds on an infinite progression of indices for each fixed bank. It is about the **size of any witness**, not nonexistence of witnesses.
+
+Taking \(n=\prod_{3\le r\le x,\ r\ \mathrm{prime}}r\) for growing \(x\) makes every \(q\le(x-1)/2\) impossible in both signs. The prime number theorem gives \(\log n\sim x\) and \(\log\log(M\pm1)\sim x\). Thus at these specific centers any doubled prime in any solution must exceed \((1/2-o(1))\log\log(M\pm1)\). This quantifies the gap between a fixed bank and a target-dependent selector.
+
 A replay for the finite sieve is: sieve primality below \(200000\); for each odd \(N\) and \(t=2^a\) test primes \(q\le(N-3)/t\) for \(P[N-tq]\) and \(N-tq\ne q\); record misses. No claim here proves that all odd targets have a Lemoine representation, with or without distinctness.
 
 Sources: [standard statement](https://openproofnetwork.org/problems/lemoine-conjecture/); [Woodall/Riesel tests](https://www.jstage.jst.go.jp/article/jsiaml/6/0/6_1/_article); [generalized Cullen–Woodall in base b](https://www.primegrid.com/forum_thread.php?id=7073).
