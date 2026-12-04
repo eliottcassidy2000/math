@@ -53,3 +53,33 @@ Suppose V:X→R is continuous and nonincreasing on all actual positive Collatz e
 The signed affine length also has both signs on closed paths of this compactification: over the all-odd 2-adic fixed point −1 choose any basin of residue 2, giving a loop with log multiplier log(3/2)>0; over the all-even point 0, alternate a residue-1 label and residue-2 label, giving a two-edge loop of log multiplier −2 log 2<0. These need not be positive Collatz circuits. Adding a potential difference to the edge weight changes no closed-path sum and therefore cannot make these lengths uniformly signed on the closure. The genuine angular identity is useful precisely when its height correction is retained; compactifying away positive real scale introduces closed paths of opposite types. Thus a proof by angle deficits would need to rule out or control these artificial loops by keeping actual sizes or the accumulated threshold, rather than asserting global contraction of a finite phase model.
 
 No Collatz conjecture is settled by these observations.
+
+## 5. Exact numerical checks using the real defect
+
+There are 43·2^(k−1) allowable triples (input address mod 2^k, source basin, target basin). At k=5 an independent scan witnesses all 688 of them by n=76576. This is a check of the construction, not its proof.
+
+As a small self-contained illustration of the angle-deficit cycle test, a positive T_+ cycle of length k having r odd steps and minimum at least M would require
+`3^r < 2^k  and  2^k M^r ≤ (3M+1)^r`.
+This follows by comparing every odd correction with its value at M. For each r just test the least k such that 2^k>3^r, since increasing k only makes the second test harder. This avoids roundoff in a logarithmic estimate entirely. Exact powers give cutoff M=1193 for k≤100, with bottleneck (r,k)=(41,65), and cutoff M=99781 for k≤1000, with bottleneck (306,485). Thus any cycle of at most 1000 shortcut steps must contain a value below 99781. Exact iteration of all positive starts ≤99780 (the largest intermediate value was 785412368) reaches 1. Combined, this excludes nontrivial positive cycles of up to 1000 shortcut steps; much stronger cycle bounds are known. This check is included to demonstrate the real defect method, not a record cycle bound.
+
+    def passes(K, M):
+        for r in range(1, K + 1):
+            k = (3**r).bit_length()
+            if k > K:
+                break
+            if 2**k * M**r <= (3*M + 1)**r:
+                return False
+        return True
+    assert passes(100,1193) and not passes(100,1192)
+    assert passes(1000,99781) and not passes(1000,99780)
+    known = {1}
+    peak = 1
+    for start in range(2,99781):
+        x = start
+        trace = []
+        while x not in known:
+            trace.append(x)
+            peak = max(peak,x)
+            x = (3*x+1)//2 if x%2 else x//2
+        known.update(trace)
+    assert peak == 785412368
