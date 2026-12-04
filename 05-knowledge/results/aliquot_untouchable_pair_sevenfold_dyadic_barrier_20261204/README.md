@@ -1,0 +1,37 @@
+# The two gap pairs and a dyadic obstruction for aliquot inverses
+
+This follows the [October inverse-fibre audit](../session69_prime_ports_power_aliquot_20261026/session69-aliquot/REPORT.md), the [source-faithful gap comparison](../session73_paid_root_exception_budgets_20261027/session73-arithmetic/REPORT.md), the [1–2–4 bridge](../aliquot_power_124_20261026/README.md), and the [excess-two ladder](../twenty_aliquot_mod9_clock_and_tilings_20261204/README.md). All sources are positive integers n, and s(n)=σ(n)−n includes 1 for n>1.
+
+## 1. What the two gap statements actually say
+
+The values 2 and 5 are proved untouchable; that there are no further *prime* untouchables is not known. If s(n)=m>1 then n is composite. Write n=pq with p a least prime divisor and q≥p. Unless n is a prime square, 1,p,q are distinct proper divisors, so p+q≤m−1 and 4n≤(m−1)². For a prime square s(p²)=p+1. At m=2 or 5 these possibilities are impossible (the square branch would require p=1 or 4; the non-square branch gives n≤1/4 or n≤4). Distinct-prime Goldbach for every even value at least 8 implies every odd m≥9 has the odd source pq with p+q=m−1. The small exceptions 1,3,7 have sources 2,4,8. Thus that Goldbach form implies 5 is the only odd gap, which implies that 2 and 5 are the only prime gaps. Neither implication is reversed. See [Pomerance–Yang](https://math.dartmouth.edu/~carlp/uupaper3.pdf) and [Booker, hypothesis G and footnote 2](https://arxiv.org/pdf/1610.07471) for the distinct-prime verification through 4·10^18.
+
+In tournaments 7 and 21 are proved exclusions for ordinary Hamiltonian path count H; the conjecture is that they are the only positive odd exclusions. In contrast, 5 occurs as H(C3[transitive pair,1,1]), and the aliquot fibres of 7 and 21 are actually {8} and {18,51,91}. These are inverse-image statements, not claims about forward termination. See [Chan–Pak](https://www.math.ucla.edu/~pak/papers/DominoPermanent16.pdf#page=17) and [the repository's exclusion proof](../exclusion_7_21_20261103/README.md). Odd aliquot values also do not form the same multiplicative image as H, and the full aliquot image is not multiplicatively closed: 4 and 13 occur but 52 does not (the earlier exact audit covers it), whereas ordered joins multiply H.
+
+## 2. The exact bridge uses 2 and 5 as source primes
+
+For distinct primes p and q and a≥1, direct multiplication of divisor sums gives
+`s(q^a p)−1=(p+q)(q^a−1)/(q−1).`
+Thus the *first two* positive outputs of a prime-support row after dropping the unit divisor have ratio q+1. The output pair (7,21) uniquely determines q=2 and p=5. The same identification holds if only knowing the two values are distinct outputs along one such row: the ratio of entries separated by at least two steps exceeds q², hence cannot be 3. The ratio of consecutive entries with positions a≥2 is 2 plus 1/(2^a−1) if q=2, less than 3; q≥3 gives ratio strictly greater than 3. So any realization is necessarily the pair at a=1,2. This spells out the inference that a coinciding pair of numbers does not by itself justify.
+
+Concretely s(10)−1=7 and s(20)−1=21; the unshifted values are 8 and 22. The complete shifted row is 7,21,49,105,217,441,… . Its first two entries are globally impossible as H; the [sevenfold Mersenne tournament theorem](../chanpak_changed_contacts_20261117/MERSENNE.md) realizes every later entry. Hence this particular common ray has a sharp threshold in tournament realization, while on the shifted aliquot side it had no missing entry at all. Indeed s(p²)−1=p for every prime p, so deleting the unit divisor changes the gap question drastically: the shifted function has **no prime gaps**.
+
+There is a second, genuinely distinct realization of the tournament pair as a *marked* not full readout. The [Petersen star](../chanpak_petersen_star_aliquot_gap_20261130/README.md) has three mutually intersecting marked odd cycles; its packing weight is 1+2·3=7. The disjoint hub makes it 3·7=21. Completing the odd-cycle family forces the minimal repairs 7→9 and 21→27 in that model. Even 49, the first ordinary realization on the shared ray, cannot retain that Petersen mark. This separates a numerical gap, a missing source, and an obstruction to preserving a named marking.
+
+## 3. A uniform quadratic gate on any fixed range of even-source depths
+
+Suppose m is odd and m=s(n) with n even. Write n=2^a u² with u odd, a≥1: σ(n)=m+n is odd, so the odd part must be a square. Put M_a=2^(a+1)−1. Reducing the divisor-sum equation gives
+`−2m ≡ u² mod M_a`.
+Thus if q is any prime divisor of M_a, a nonsquare value of −2m mod q rules out this entire valuation-a layer, irrespective of the size or factorization of u. This is only a necessary gate, not an existence criterion.
+
+**Every finite range of even-source depths can be excluded simultaneously for infinitely many prime targets.** For each prime ℓ≤A+1 choose one prime q_ℓ dividing 2^ℓ−1. Its order for 2 is exactly ℓ, so it divides every M_a for which ℓ divides a+1. Every a≤A is covered by some such ℓ. At each q_ℓ prescribe m in a nonzero class for which −2m is a nonsquare. The primes q_ℓ are distinct, so CRT gives a reduced class and Dirichlet's theorem gives infinitely many prime m there. Each has no even source with valuation a≤A. Moreover exactly π(A+1) different test primes are necessary and sufficient **within this divisor-of-M_a gate scheme**: for a+1 prime, all test primes applicable to that layer have order a+1, and therefore cannot serve the layer of a different prime index.
+
+Example: q=3,7,31 correspond to orders 2,3,5. The reduced progression m≡218 mod 651 has m=2 mod 3 and m=1 mod 7 and 31. Consequently no even source can have a+1 divisible by 2,3 or 5, in particular none has a≤5. This does not create an untouchable progression. Its first prime, 8681, has the elementary odd source 3·8677: both factors are prime and 1+3+8677=8681.
+
+A complementary size fact: for any even source n of an odd target m≤X, n≤2X because n/2 is a proper divisor. Since σ(n) is odd, n is an even square or twice a square. Thus at most floor(sqrt(X/2))+floor(sqrt(X)) odd target values up to X can have even sources. Almost all prime targets *have no even source*, irrespective of whether they are touchable. The CRT result gives explicit progression-wise obstructions on selected layers, not the first proof of sparsity. Along with the older fixed-core obstructions, this points toward growing odd-source families rather than a finite list of even templates.
+
+## 4. Keep the named labels when transferring to small geometry
+
+In the inherited [arithmetic Fano chart](../fano_quadrangle_defect_collatz_holonomy_20261204/README.md), 2 XOR 5 = 4. The pair is completed by a touchable point: the line is {2,4,5}, and the unique incoming aliquot source for 4 is 9, the off-line point in {2,4,5,9}. The 7 label is another instructive apparent hole if one restricts to only the seven Fano labels, since its actual source 8 lies outside. The boundary of a selected source set, the boundary of a marked tournament expansion, and a genuine empty fibre are thus visible in the same small example but give different notions of gap.
+
+There is also the [prime-square/perfect intersection](../aliquot_power_124_20261026/README.md): although the target 5 has no source, the source 5² enters the fixed point via 25→6→6, while 2 itself has s(2)=1. Being untouchable constrains incoming edges, not outgoing edges.
