@@ -54,3 +54,25 @@ For the restricted tetrahedral polynomial g(x)=36x³−x, at every modulus and f
 No finite menu of fixed positive rational ratios of the two symmetric pair centers covers positive density, even with a free positive singleton. For a fixed ratio a:b with coprime positive integers a,b, write integer centers m=au,n=bu. With Θ(t)=(t³−t)/6, each pair contributes 2Θ(m)+m x² or 2Θ(n)+n y². So the offsets contribute u(ax²+by²), where the offsets have size O(u) by positivity. If p∤2ab and (−ab|p)=−1, a positive represented value of ax²+by² cannot have v_p=1 (vanishing mod p forces p to divide both coordinates). Any finite set of these primes bounds its upper density by ∏(1−1/p+1/p²), by CRT; the sum of reciprocal primes in these nonempty fixed residue classes diverges. Thus there are o(u²) offset values up to O(u²). Summing over u=O(X^(1/3)) and a singleton index O(X^(1/3)) gives o(X). Half-integer centers are covered by doubling all centers and offsets; the same binary-form counting argument applies over the resulting integral sublattice. This restriction does not preclude bounded additive shifts, whose ratios vary with u.
 
 The [five-row phase result](../pollock_five_dyadic_power_saving_20261205/README.md) adapts the existing 5/6+ε exceptional exponent to any fixed compatible dyadic phases while keeping the summands positive and distinct. It still leaves possible isolated exceptions at arbitrarily large heights.
+
+
+## Stronger cap for later phases and sharp transition at n=6
+
+The same replay can use the bank below, run from M_10 by nine squarings and assert M_10=M_22, and use the loop bound 1,000,000,000. This excludes the entire cap for all n≥10. The full 38-prime run and a separate 35-prime 400,000,000 run both gave zero survivors on their respective claimed caps.
+    [5,41,29,37,73,109,113,313,337,433,449,521,577,1093,1153,1613,
+     3457,4733,15361,5153,6337,13441,23041,26881,10753,11701,14561,
+     18433,20161,23297,32257,38737,39937,42641,61,181,421,937]
+
+For n=6,…,9 the public complete prime factorizations give the Gaussian factorizations below. Row entries are the real and imaginary parts of one associate above each rational prime. Take all conjugate choices up to simultaneous conjugation, multiply, order the absolute coordinates, and subtract the largest from M_n. Since all these rational primes occur to the first power, every representation is primitive.
+    6: (516,89), (8083111,1394180)
+    7: (208648999,126945596), (64525082940,39258156761)
+    8: (25515304,24246559),
+       (7008009763344264886811252498145,6659537436806661440902187783464)
+    9: (1552,127), (2309684611791092143448404,1456351543997298815477479),
+       (21774668369095421353702165740643740714437630312164,
+        16355545849755248835041073078440391248636709218471)
+The least positive offsets for these four rows begin 248164040, 2064393852174087137, 442122521932951683979896311427945345, and 1540403489484573095125954172683337174778957216989472394505033024924710994912. Thus **the minimum positive inward offset over all n≥6 is exactly 248164040**. It is attained by the F_6 point (4046803256,1438793759). This uses the n≥10 excluded cap, not an existence claim at every n.
+
+One elementary exclusion grows with n: for an offset u=2v² and 0<u<2M_n^(1/3), put W=2v√M_n, an integer for n≥2. Then W²=2uM_n and u²<2W, so W²−u²+1 lies strictly between (W−1)² and W². No offset of that shape in this growing band works.
+
+There is also no bounded multiplier search for Fermat factors. For each fixed K and any n₀≥2, choose an odd prime r_k dividing k·2^(n₀+2)+1 for each k≤K. Let L be the lcm of the orders of 2 at those primes. For every n=n₀+jL with j≥1, all these K candidates are divisible by their old r_k but larger, hence composite. Yet every prime divisor of F_n must be 1 mod 2^(n+2) (its 2-order is 2^(n+1), and quadratic reciprocity makes 2 a square for n≥2). Therefore on this infinite progression all Fermat prime factors have multiplier k>K, regardless of whether F_n itself is prime.
