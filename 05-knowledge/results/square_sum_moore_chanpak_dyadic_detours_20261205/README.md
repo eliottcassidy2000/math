@@ -4,7 +4,7 @@ Builds on the [3,4,5 components at square-sum order 12](../square_sum_345_leech_
 
 ## 1. A square-sum fold of the 3–4–5 triangle
 
-For \(d=2^r\) let \(t=d^2-1,\ e=2d,\ h=d^2+1\). The primitive triple \((t,e,h)\) always supplies the actual edges \(t-1\) (the edge between \(t\) and vertex \(1\)) and \(e-h\), since their sums are \(d^2\) and \((d+1)^2\). **Its two odd endpoints are never adjacent and never have a common neighbor**, even in the infinite integer-label square-sum graph: their sum is \(2d^2\), nonsquare, and two squares at a common neighbor would differ by 2. Their separation in the graph is at least three.
+For \(d=2^r\) let \(t=d^2-1,\ e=2d,\ h=d^2+1\). The primitive triple \((t,e,h)\) always supplies the actual edges \(\{t,1\}\) and \(\{e,h\}\), since their sums are \(d^2\) and \((d+1)^2\). **Its two odd endpoints are never adjacent and never have a common neighbor**, even in the infinite integer-label square-sum graph: their sum is \(2d^2\), nonsquare, and two squares at a common neighbor would differ by 2. Their separation in the graph is at least three.
 
 For \(r\ge2\), a scaled right triangle gives a canonical shortest route already in \(Q_h\):
 \[
@@ -44,3 +44,8 @@ Both \(t=d^2-1\) and \(h=d^2+1\) are actual tournament path counts at every dyad
 The single extras are obtained by specializing the shared-endpoint formula for two arcs, \(H=1+2^{k}-2^{k-s}+2^{s-1}\), at \(s=r,r+1\). The doubly marked corner is exactly the fan. The two diagonal corners thus give a **literal two-arc route** at every dyadic scale, while the square-sum graph requires three edges. The lower intermediate dips by \(d/2-2\) below the lower endpoint; the upper overshoots by \(d/2\).
 
 At \(d=4\) the lower intermediate coincides with 15, so an actual single arc joins 15 to 17. For \(3\to5\) a single flip on four sites also works: from the increasing order with \(02\) reversed, reverse \(03\); the counts are 3 and 5. At \(d=8\) the four values are \(65,61,69,63\), in agreement with the old bounded two-switch fold; the [prior complete arc-fibre calculation](../chanpak_arc_fiber_grammar_20261122/README.md) excludes a one-arc \(63\leftrightarrow65\) at **any** order. Thus square-sum route length does not predict tournament flip distance. The 63 height is independently the first attained member of \(7,21,63,189,\ldots\); ordered joins with directed triangles give the rest of that ray. This particular \(d^2\pm1\) construction cannot hit the two gaps 7 and 21 (neither is one away from an integral square on either side here). The geometry supplies a genuine family of switches, not unrestricted Chan–Pak coverage.
+
+
+## 4. The older arithmetic-progression lift draws a triangle, not a detour
+
+The [earlier AP construction](../ap_square_pythagorean_20261019.md) gives three square-sum vertices \(2(h^2-4te),2h^2,2(h^2+4te)\). Their pair-sum roots are \(2|t-e|,2h,2(t+e)\). On \(d=2,4\) the first vertex is negative; on \(d=8\) the three become **386, 8450, 16514**, with roots 94,130,158. This is the first positive AP lift *on this dyadic branch*, not a claim it is globally smallest. It is a triangle, and is therefore forbidden as even a subgraph in a girth-five Moore graph. This does not conflict with the induced four-vertex fold or its possible ambient pentagon completion. The same primitive triple has two square-sum interpretations with opposite consequences for the Moore-girth test.
