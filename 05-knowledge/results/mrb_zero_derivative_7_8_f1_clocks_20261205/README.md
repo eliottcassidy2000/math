@@ -3,7 +3,7 @@
 Continue the [MRB signed gain transform](https://github.com/eliottcassidy2000/math/commit/d1eda55c7a931016abe43f373c6eeb23fa1595ad). Put \(u_n=\log(n)/n\), \(a=u_2=u_4\), \(b=u_3\), and \(c=b-a=\log(9/8)/6\). If \(M(z)=\sum_{n\ge2}(-1)^n(e^{zu_n}-1)\), the recentered transform \(W(z)=e^{-az}M(z)/z\) equals
 \[
 W(z)=\int_E e^{-zx}\,dx-\int_0^c e^{zy}\,dy,\qquad
-E=\bigcup_{j\ge2}[a-u_{2j+1},a-u_{2j}]
+E=\bigcup_{j\ge2}[a-u_{2j},a-u_{2j+1}]
 \]
 up to zero-measure endpoints. This follows by grouping \(n=2\) separately and integrating adjacent pairs of gains \((u_3,u_4),(u_5,u_6),\ldots\). The \(2,4\) plateau is what locates the sign change. The Catalan seam \(3^2-2^3=1\) supplies its right-hand width. Differentiation weights each side by a power of its distance from the cut.
 
@@ -35,3 +35,12 @@ At \(z=ms+t\) with \(t\) in a compact interval, the left and right integrals are
 A directed cycle with \(n\) sites and \(n\) parallel edges at just one junction, all other edges single, has exactly \(n\) choices per lap. Its adjacency \(A_n\) satisfies \(A_n^n=nI\), so its Perron rate per step is \(e^{u_n}=n^{1/n}\). Thus MRB is exactly the alternating sum of the Perron excesses over the single-choice reference. One can define this model with finite choice sets and disjoint union before assigning a scalar count. This is a precise set-theoretic analogy with a [pointed-monoid \(\mathbb F_1\) viewpoint](https://arxiv.org/abs/1005.0287), not a field construction. The unit is a single possible transition, and the factor \(z\) vanishes because each differential gain is zero at exposure zero. At \(n=2,4\), one marked choice of four can be recoded by two choices of two; twice the clock length then leaves the per-step rate unchanged. In the [exponential graph theorem](https://github.com/eliottcassidy2000/math/commit/c4e2f2d7b3e6b76f5af626476c3d027cd714e979) this was the unique flat power arc.
 
 There is a literal link to [cycle zeta functions](https://people.math.harvard.edu/~knill/history/lanford/papers/BowenLanford.pdf) and our [marked tournament zeta work](https://github.com/eliottcassidy2000/math/commit/64e5f3f859c14a8fc46f8f304edb98155a52c968). The cycle model has zeta series \(\det(I-q A_n)^{-1}=(1-nq^n)^{-1}\), since its primitive edge choices are counted per lap. The alternating virtual product \(\prod_{n\ge2}(1-nq^n)^{(-1)^{n+1}}\), after separating \(n=2,3,4\), has a nonvanishing analytic tail for \(|q|<5^{-1/5}\). In that disk the three zeros of \(1-3q^3\) precede the two double poles at \(\pm1/\sqrt2\) and two simple poles at \(\pm i/\sqrt2\). The product tracks radii and their multiplicities, not the real switching root of the different signed Laplace sum. No tournament adjacency or automorphic zeta identity is claimed.
+
+
+## After dividing out the two roots, positivity is exact
+
+Write \(M(z)/z=\int_0^b e^{zu}\,d\nu(u)\) in the uncentered coordinate, with the single sign change at \(a\). Tilt by its real balance point \(r=r_0\): \(\int e^{ru}\,d\nu=0\). The cumulative \(B(u)=\int_0^u e^{rs}\,d\nu(s)\) is nonnegative, rising before the divider and falling afterwards to zero. Integration by parts gives the exact entire factorization
+\[
+\frac{M(z)}{z(r-z)}=\int_0^b e^{(z-r)u} B(u)\,du.
+\]
+In particular the root-removed transform is strictly positive on all real arguments. Its logarithm is strictly convex, since its second derivative is the variance of the normalized tilted positive density. This is a reusable statement about a one-switch signed measure, including situations where the two bands have very irregular internal geometry. It does not extend to arbitrary signed measures with mixed supports.
