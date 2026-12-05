@@ -1,0 +1,41 @@
+# Boundary readouts, angular resolution, and reverse-digit checks
+
+## Source map
+
+The [Micah Warren repository](https://github.com/micah541/kaczynski-mathematical-works) is a Lean formalization and reconstructed blueprint, not just scans. I checked the [pinned boundary statements](https://raw.githubusercontent.com/micah541/kaczynski-mathematical-works/main/TJK/MainTheorems.lean), [errata](https://github.com/micah541/kaczynski-mathematical-works/blob/main/ERRATA.md), [harmonic blueprint](https://raw.githubusercontent.com/micah541/kaczynski-mathematical-works/main/paper/sections/H-harmonic.tex), [Sutcliffe digit proof](https://raw.githubusercontent.com/micah541/kaczynski-mathematical-works/main/TJK/Sutcliffe.lean), and [Wedderburn file](https://raw.githubusercontent.com/micah541/kaczynski-mathematical-works/main/TJK/Wedderburn.lean). The archive distinguishes ordinary limits, limits along arcs, and cluster sets. In the disk McMillan's \(F_{\sigma\delta}\) result and the cluster-set extension use arc convergence of a single continuous function. Separate results realize \(F_{\sigma\delta}\) sets, construct a bounded harmonic example with an arc-boundary function not of Baire class one, and construct a bounded continuous cube example with non-Borel curvilinear convergence set. None implies these complexities for the specific scaling model below. The repository describes its Lean checker status; this session did not rebuild the full formalization.
+
+## 1. Exact angular zoom and two sharp board-resolution scales
+
+In the [tiling angular shadow](https://github.com/eliottcassidy2000/math/commit/e108a2fec89bc22ca519b40691cc5cdb3f585058), normalized mirror energy is \(x=2a/m\) with \(m=\binom{n-1}{2}\), \(a\) the number of unequal mirror pairs. The map \(F(x)=4x(1-x)\) is angle doubling under \(x=\sin^2\theta\), and becomes \(z^2-2\) under \(z=2-4x\). For any real sequence \(\theta_k=\theta_0+\delta_k\),
+\[
+F^k(\sin^2\theta_k)=\sin^2(2^k\theta_0+2^k\delta_k).
+\]
+So an incoming angle difference \(o(2^{-k})\) is invisible at depth \(k\), while order \(2^{-k}\) can prescribe a finite phase offset. Similarly the exact complex lift \(w=e^{s/2^k+i\theta}\) gives \(f^k(w+w^{-1})=e^{s+i2^k\theta}+e^{-s-i2^k\theta}\) for \(f(z)=z^2-2\). The radial parameter is resolved at the same exponential scale in \(\log|w|\).
+
+For a board with denominator \(m\), an available one-mirror-pair edit has energy size \(2/m\). At any fixed interior energy, \(\arcsin\sqrt{x}\) is smooth, so an \(O(1/m)\) grid approximation is invisible if \(m/2^k\to\infty\). At the blue endpoint \(\arcsin\sqrt{x}\sim\sqrt{x}\), so the uniform sufficient scale for an \(O(1/m)\) energy error is instead \(m/4^k\to\infty\). The two rates are sharp:
+- Start exactly blue (\(0\)), or introduce one mirror disagreement (\(2/m_k\)). When \(m_k\sim C4^k\), the latter depth-\(k\) shadow tends to \(\sin^2\sqrt{2/C}\), while exact blue stays zero. This can realize any desired nonzero limiting energy by choosing \(C\).
+- At interior \(x=1/2\), the exact orbit goes \(1/2\to1\to0\), whereas \(1/2+2/m_k\) at \(m_k\sim C2^k\) tends after \(k\) steps to \(\sin^2(2/C)\). Here \((\arcsin\sqrt{x})'=1\) at \(1/2\), and \(2^k\pi/4\) is a multiple of \(\pi\) for \(k\ge2\). Choose \(n_k\equiv1\bmod8\) near the desired order so \(m_k\) is divisible by four and both incoming marks are valid on the mirror grid. Triangular \(m_k\)'s in this subsequence have relative successive spacing tending to zero. The calculation requires each initial mark to be realizable on its board, not every subsequent shadow to remain on that same board.
+
+This separates boundary-angle accuracy from board-denominator accuracy. It is a moving-time limit, not by itself a curvilinear boundary theorem.
+
+## 2. A single bounded continuous function with completely explicit radial readout
+
+To test the archive's limit distinctions on a genuine fixed function, choose \(r_k=1-2^{-k-1}\). Prescribe \(U(r_ke^{i\theta})=2\cos(2^k\theta)\), interpolate linearly in radius on each intervening annulus, and use \(U(z)=4\Re z\) on \(|z|\le1/2\). This is a bounded continuous real function on the open disk.
+
+- At every boundary point its unrestricted cluster set is \([-2,2]\): on each prescribed circle choose an angle within \(2\pi/2^k\) of the boundary angle with the desired doubled cosine. It has **no general limit anywhere**.
+- On a fixed radius the cluster set is the interval between the liminf and limsup of the sampled cosines, since linear interpolation connects successive samples. Almost every angle, and a residual set of angles, gives the full interval: the binary shift of the angle in turns visits every binary cylinder infinitely often (independent disjoint blocks for the measure statement, dense open cylinder hits for the category statement).
+- A radial limit nevertheless exists at a **countable dense set**. If the samples converge, the limit must be a fixed point of \(z^2-2\), either 2 or \(-1\). Both are repelling; once sufficiently near a fixed point, a nonzero error strictly expands on the next step, so convergence requires eventually landing exactly on it. In angles in turns, these are dyadic rationals and preimages under angle doubling of \(1/3,2/3\), respectively. Conversely all those angles converge by the interpolation.
+
+This establishes three distinct readouts: fixed-radius paths, arbitrary sequences, and the remaining question of general continuous arcs. We do not classify the latter here. The function is not asserted harmonic or analytic.
+
+## 3. A genuine digit-reversal bridge, not an analogy to a circle
+
+The [Sutcliffe blueprint](https://raw.githubusercontent.com/micah541/kaczynski-mathematical-works/main/paper/sections/A-sutcliffe.tex) proves that for \(B\ge4\), a two-digit number that becomes its reversal after multiplication by an integer greater than one exists iff \(B+1\) is composite. Kaczynski's result gives the same criterion for three digits. The errata explicitly exclude base 3 from that general equivalence. For \(B=2^j\), this is a short-reversal test for primality of \(2^j+1\); a prime candidate requires \(j\) to be a power of two, not that every such candidate is prime.
+
+More specifically multiplier **2** reverses a two-digit number iff \(B\ge5,\ B\equiv2\bmod3\), and then the two-digit solution is unique. Indeed \(a(2B-1)=c(B-2)\), with gcd \(\gcd(3,B-2)\); the digit bounds force coprime scaling one in the admissible case, yielding \(a=(B-2)/3,\ c=(2B-1)/3\). The same multiplier reverses the three-digit word \((a,B-1,c)\), directly by substitution or the blueprint's construction with \(B+1=3e\). Thus every odd \(j\ge3\) in base \(2^j\) gives a literal doubling/reversal pair (in base eight, \(25_8\to52_8\) and \(275_8\to572_8\)). This is a carry identity, not geometric angular doubling.
+
+The first two orders that carry the nonzero fixed-board quarter marks already separate the tests. At order 17 the chord denominator is \(120\), and \(121=11^2\) allows short reversal in base 120. At order 18 the denominator is \(136\), and \(137\) is prime, blocking both lengths. Both boards admit quarter-energy shadow dynamics. There are arbitrarily large examples on the composite side: for \(n=17\bmod176\), the chord denominator is divisible by eight and its successor divisible by 11. The analogous infinite prime-side assertion is not needed and is not claimed.
+
+## 4. An algebraic negative control
+
+The [Wedderburn formalization](https://raw.githubusercontent.com/micah541/kaczynski-mathematical-works/main/TJK/Wedderburn.lean) proves that a finite associative division ring is commutative. Hence a finite associative division-ring register in odd characteristic cannot preserve a nonzero anticommuting quaternion pair: commutativity and anticommutation would force \(2ij=0\). This is an axiom-level limit on one proposed finite model of our [octonion/Clifford clocks](https://github.com/eliottcassidy2000/math/commit/2b32b1e5dcabd34ca6faf8f5a1a04f42da0be994), not a ban on matrix algebras, nonassociative models, or finite encodings such as the signed permutation. It reinforces the main distinction: a finite readout may preserve the operation of interest without preserving every algebraic property of the source.
