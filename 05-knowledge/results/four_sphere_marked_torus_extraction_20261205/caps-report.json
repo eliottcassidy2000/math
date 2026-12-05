@@ -1,0 +1,114 @@
+[
+  {
+    "polygon": 0,
+    "cap_facets": 1296,
+    "collared_facets": 3888,
+    "boundary_tetrahedra": 648,
+    "absolute_betti_F2": [
+      1,
+      2,
+      1,
+      0,
+      0
+    ],
+    "relative_betti_F2": [
+      0,
+      0,
+      1,
+      2,
+      1
+    ],
+    "f_vector": [
+      225,
+      2835,
+      8766,
+      10044,
+      3888
+    ],
+    "sha256": "5d6bdfaff86c316213daed070511c7643f04da968513e1e8dac01a7cb849b6a8"
+  },
+  {
+    "polygon": 1,
+    "cap_facets": 1296,
+    "collared_facets": 3888,
+    "boundary_tetrahedra": 648,
+    "absolute_betti_F2": [
+      1,
+      2,
+      1,
+      0,
+      0
+    ],
+    "relative_betti_F2": [
+      0,
+      0,
+      1,
+      2,
+      1
+    ],
+    "f_vector": [
+      225,
+      2835,
+      8766,
+      10044,
+      3888
+    ],
+    "sha256": "92d9e4f78b2671d52389766930847faf914507aeae34ae32bd49b0af13519def"
+  },
+  {
+    "polygon": 2,
+    "cap_facets": 972,
+    "collared_facets": 2916,
+    "boundary_tetrahedra": 486,
+    "absolute_betti_F2": [
+      1,
+      2,
+      1,
+      0,
+      0
+    ],
+    "relative_betti_F2": [
+      0,
+      0,
+      1,
+      2,
+      1
+    ],
+    "f_vector": [
+      171,
+      2133,
+      6579,
+      7533,
+      2916
+    ],
+    "sha256": "4ac5d43908cebdc09d069327b9859d0f4f2f86aa21356c428e78a1c0523ef67d"
+  },
+  {
+    "polygon": 3,
+    "cap_facets": 648,
+    "collared_facets": 1944,
+    "boundary_tetrahedra": 324,
+    "absolute_betti_F2": [
+      1,
+      2,
+      1,
+      0,
+      0
+    ],
+    "relative_betti_F2": [
+      0,
+      0,
+      1,
+      2,
+      1
+    ],
+    "f_vector": [
+      117,
+      1431,
+      4392,
+      5022,
+      1944
+    ],
+    "sha256": "ab360fd1c246843e477206273b4ced717272a67e02afc02594786524540baa4a"
+  }
+]
