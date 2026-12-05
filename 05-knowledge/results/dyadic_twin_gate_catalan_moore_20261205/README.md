@@ -1,0 +1,19 @@
+# Catalan seam at the dyadic twin-prime gate
+
+For midpoint \(m=2^k\), \(k\ge2\), the candidates are \(2^k-1,2^k+1\). At even \(k\) the lower is divisible by 3, at odd \(k\) the upper is. Precisely, the obstructing endpoint is \(2^k-(-1)^k\), and its 3-adic valuation is \(1+v_3(k)\) by LTE applied to \((-2)^k-1\). The only time it equals 3 is \(k=2\), and the other endpoint is then 5. The blocked endpoint need not have just one factor (e.g. 33 at \(k=5\)); high 3-adic valuation does not imply perfect-power structure (e.g. 513 at \(k=9\)).
+
+## Exact dyadic classification
+
+For \(k\ge2\), \(2^k-1\) is never a proper power. A positive odd square is \(1\bmod4\), so an even exponent is impossible. For an odd exponent \(j>1\), \(a^j+1=(a+1)(a^{j-1}-a^{j-2}+\cdots-a+1)\) has an odd factor greater than one. The same argument for \(a^j-1=(a-1)(1+a+\cdots+a^{j-1})\) excludes odd exponents for \(2^k+1\). For an even exponent write \(b^2-1=(b-1)(b+1)=2^k\); the only positive powers of two differing by two are \(2,4\). Thus \(b=3\), \(k=3\). This is an elementary classification on the whole dyadic rail, not a new proof of the global [Catalan theorem](https://doi.org/10.1515/crll.2004.048).
+
+Consequently 4 is the unique dyadic twin midpoint, and 8 the unique dyadic midpoint with a proper-power flank. The same prime 3 that permits (3,5) at 4 supplies the obstruction 9 to (7,9) at 8. At 24 the false pair (23,25) is square-adjacent but not Catalan: 24 is not a proper power (valuations 3 and 1). Both center and square being powers is the extra global constraint.
+
+## Two distinct clocks
+
+For signed shortcuts, write \(C_\varepsilon(x)=(3x+\varepsilon)/2\) for odd \(x\), and \(x/2\) otherwise, with \(\varepsilon=\pm1\). The even predecessor of any positive \(m\) is \(2m\). Its possible odd predecessor is \((2m-\varepsilon)/3\), integral and positive when \(2m\equiv\varepsilon\bmod3\). At \(m=2^k\) it therefore occurs on the minus sheet for even \(k\) and plus sheet for odd \(k\). The sieve's obstructing endpoint and the sign of the incoming odd edge read the same parity of \(k\): \(3\mapsto4\) on the minus sheet, \(5\mapsto8\) on the plus sheet. At \(m=3\) and \(m=9\) neither sheet has an odd predecessor. As in the earlier odd multiplication tables, this is a residue constraint on a branch, not a prediction of an arbitrary integer's forward parity.
+
+The Fibonacci periods are \(\Pi(2^k)=3\cdot2^{k-1}\), \(\Pi(3)=8\). The first follows from \(Q^3-I=2Q\), \(Q^6-I=4Q^3\), and squaring inductively lifts the exact matrix congruence by one bit thereafter. The mod-3 period follows from \(Q^4\equiv-I\). By CRT the ratios \(\Pi(3\cdot2^k)/\Pi(2^k)\) are \(8,4,2,1,1,\ldots\). Thus \(8\) is the last dyadic center whose period is increased by tripling (12 to 24), and 16 is the first to absorb the independent 8-step phase. This is distinct from \(\Pi(7)=\Pi(21)=16\), where the 8-step phase already divides the odd rail's period. Compare the [prior Moore/Pisano/Collatz analysis](https://github.com/eliottcassidy2000/math/commit/2302ef8a3849fcdb81fd95a9c844ad56bc7221fc).
+
+## A test on the Moore analogy
+
+For a degree \(d>2\) diameter-two Moore candidate the nonprincipal eigenvalues are \(r,-r-1\) with \(r\) integral. Indeed irrational conjugates would have equal multiplicity and the trace would force \(d-d^2/2=0\). Put \(t=2r+1\); then \(d=r^2+r+1=(t^2+3)/4\), and the multiplicity of \(r\) is \(((r+1)d^2-d)/t\). Hence \(t\mid d(d-2)\), and \(16d(d-2)=(t^2+3)(t^2-5)\) gives \(t\mid15\). This explains the elementary divider test without using prime gaps. The pair \(2,3\) gives \(t=5,d=7\) (Hoffman–Singleton); \(7,8\) gives \(t=15,d=57\) (unresolved); \(8,9\) gives \(t=17,d=73\) and fails integrality. In particular Catalan plus the Moore test excludes two proper powers as the absolute nonprincipal eigenvalues. It does not exclude one of them being a proper power, as at \(d=57\).
