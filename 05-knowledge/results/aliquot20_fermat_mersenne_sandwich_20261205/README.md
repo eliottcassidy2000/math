@@ -54,3 +54,12 @@ Indeed \(2C\equiv5\bmod P\), and the order of 2 modulo \(P\) is exactly \(2^{j+1
 Necessity is Euler's criterion. Conversely, if the congruence holds, any prime divisor of \(P\) sees 20 of exact order \(2E=P-1\), because \(E\) is a power of two. It is therefore at least \(P\), proving primality. This is genuinely equivalent to [Pépin's test](https://kconrad.math.uconn.edu/blurbs/ugradnumthy/fermat-numbers-and-factors.pdf), not a shortcut that avoids the large modulus.
 
 For the first failed rung \(P=F_5=4294967297\), the residue for base 20 (and base \(C\)) is \(3484838166\), not \(P-1\). The replay verifies the identities and tests through \(F_8\). To prove exactly five Fermat primes by this route still requires a uniform proof that this residue never returns to \(-1\) for \(j\ge5\). The aliquot surplus/deficit chart and the twin sandwich do not provide that step. Moreover Fermat numbers are pairwise coprime, so a fixed finite list of prime divisors cannot prove compositeness for all later indices. The [known Fermat data](https://www.fermatsearch.org/) are consistent with five but not a proof of exhaustiveness.
+
+
+## 4. The actual \(3,4,5\) rotation supplies another exact test
+
+There is a geometric version of the preceding test, not a prime-to-prime transfer. At \(P=F_j=D_0^2+1\) with \(D_0=2^{2^{j-1}}\), map the Gaussian \(i\) to \(D_0\bmod P\). The \(3,4,5\) rotation is
+\[
+ z=\frac{2+i}{2-i}=\frac{3+4i}{5}.
+\]
+Its modulus-\(P\) value is \((3+4D_0)5^{-1}\). For \(j\ge2\), 5 is invertible modulo \(P\), as is the denominator \(2-D_0\) since \((2-D_0)(2+D_0)\equiv5\). If \(P\) is prime, \(z=(2+D_0)^2/5\) is a quadratic nonresidue, so \(z^E\equiv-1\pmod P\). Conversely the same exact-order argument as in section 3 proves primality from this congruence. Thus repeatedly squaring the flattened \(3,4,5\) rotation gives another Fermat test. The aliquot label 20 is literally the norm of \(4+2i\), and using \(4+2i\) instead of \(2+i\) gives the same Gaussian ratio. The test depends on the final signed modular rotation, not on primality of the integer norm or of a neighboring hypotenuse.
