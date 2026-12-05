@@ -1,0 +1,33 @@
+# The actual swept-hole bundle and the marked corner filling
+
+[Source Section 2, Figure 2 and the corner slope](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/build/X-geometry.tex#L67)
+
+## The bundle before corner attachment
+
+Use a rectangle with three square holes. Thickening the base bouquet is implemented as a central triangulated disk with two rectangular bands, attached at four pairwise disjoint boundary edges in order B-in, B-out, C-in, C-out. The noninterleaved attachment gives the oriented pair of pants. Over the disk take the product with the four-holed surface. Over the bands, take the product of the transverse interval and the swept 3D fiber on each outgoing path. Each elementary slide is by one grid unit. In the swept block the cell walls have affine coordinates, the cells are convex, degenerate endpoint faces are removed, and each cell is coned from an interior point on its compatibly triangulated faces. Spatial endpoints always recover the same integer grid, so each entire band meets the central product in the two checked copies of the fiber times an interval, not just some tori with equivalent homology.
+
+The first path takes the left hole down, the right hole left, the left hole right, then restores its height. This is a counterclockwise half exchange: the relative vector goes from the negative to the positive horizontal axis through the lower half-plane with increasing argument. The third hole stays fixed outside the rectangle of motion. The second path performs the same positive exchange twice on q,y, away from p. This realizes \(\sigma_1,\sigma_2^2\), with the paper's boundaries unparametrized; no permutation of labels is substituted for the braid. Regina validates the **124,704 pentachora** of the total unfilled bundle, which has one connected boundary (70,944 tetrahedra). The individual bands contribute 38,016 and 76,032 pentachora.
+
+In particular, a second positive exchange on q,y cannot be canceled just because it returns their labels. The lower-left corner of the moving q square gives the actual time walk on the C corner: the replay computes its winding numbers relative to p,q,y as \((0,0,1)\). In abelian notation let \(\mu=x_0\) be the positive q meridian and \(t\) that co-moving time walk; then its class is \(x_5+y\), whereas the rotating-disk fiber \(x_7\) carries \(x_5+x+y\). In the literal torus basis this is \(x_7=t+\mu\): the co-moving square did not spin about itself while the disk's rotating reference frame winds once. The required meridian \(x_7+2x_0\) is therefore \((3,1)\) in \((\mu,t)\). The 176 triangles of this specific q-corner torus are actual faces in the 4D boundary. The artifact gives their planar lifts and two actual edge-marking loops. Their lifted areas sum to exactly one fundamental parallelogram and all edges have two incident faces.
+
+## Filling piece and measured interface
+
+Refine the boundary of a triangulated solid torus using the exact affine map sending disk meridian to \((3,1)\) and longitude to \((1,0)\) in the corner chart. The overlay has **1,900 triangles** with an exact barycentric address in both original triangulations. The cone refinements propagate edge splits into the solid torus, not just into its chart; the result is a 3,138-tetrahedron solid torus. The corner piece is its product with an interval: **12,552 pentachora** and **5,700 attaching tetrahedra**. Regina validates both. The exceptional slope is now certified on the actual core corner **in dimension two**. The 3D attaching collar on the core side has not yet been extended to this overlay (nor identified to the product collar as a tetrahedral gluing), so the block is not yet attached to the core. After that, the eight seam regions and bar/cap attachments are still to be matched. These are not closed-sphere facets.
+
+## What the old sessions supplied
+
+* March's [odd-cycle packing comparison](https://github.com/eliottcassidy2000/math/commit/9464ed4a35665920dad0c4536a343dd6aef54b09) separated local counts from compatibility of disjoint pieces. For the swept bundle this becomes two exact tests: no collisions along an exchange, and agreement of the full triangulated faces when two blocks meet. One does not follow from the other.
+* March's [monodromy and marked portal notes](https://github.com/eliottcassidy2000/math/commit/432196fef94b195e6fd296f9d24aa8a08acbd4e4) count what is seen when a path returns with an internal choice retained. At the corner we now have a direct example of forgetting: the end permutation is identity, but the signed q–y winding is one. If one substitutes only the permutation, the y in the marked relation \(x_5+3x+y=0\) disappears while the rank of the abelianization stays the same.
+* August's [Berggren collision torsor](https://github.com/eliottcassidy2000/math/commit/5e43ad0d8f6faf76b630096152f4d5bee7a324a2) offers a different instance of keeping lifts over a shared shadow. Here the analog is explicit, not historical attribution: the interface overlay stores the barycentric address on both sides instead of just a list of coincident vertices.
+
+## The Ramanujan omission, without invented intent
+
+[Ramanujan's 1915 paper](https://doi.org/10.1112/plms/s2_14.1.347), section 7, says the successive records were found by trial. [Berndt](https://rexresearch1.com/RamanujanMathLibrary/Ramanujan%20Notebooks4Berndt.pdf#page=32) says the omitted pair was added in the Collected Papers, and does not assign an intentional message. The separate publication note about an abridgment for costs is not evidence that this row was deliberately removed.
+
+There is a crisp retrospective theorem. The adjacent records are
+\[
+(A,\tau(A))=(240940299600,4800),\quad
+(N,\tau(N))=(293318625600,5040),\quad
+(B,\tau(B))=(321253732800,5376).
+\]
+The exact ratios \(N/A=28/23,\ B/N=23/21\) make \(N^2>AB\). The gain ratios \(21/20,\ 16/15\) make \(\tau(N)^2<\tau(A)\tau(B)\). Thus for *every* fixed nonnegative size penalty \(\epsilon\), the score \(\tau(N)/N^\epsilon\) is strictly below the geometric mean of the neighboring scores. This witness needs no real logarithms or numerical threshold. Maximizing only such scores must miss an actual divisor-count record. Likewise a search that never drops an existing largest prime cannot make \(N=A\cdot4\cdot7/23\), but can jump right over it by going directly to \(B=4A/3\). The proof target for the assembly should likewise be the marked interface, not the best candidate by a fixed score or by a state-inheritance rule. This is our interpretation of the omission's mathematical lesson, not a claim that Ramanujan meant to tell us so.
