@@ -55,3 +55,20 @@ The upper and lower targets differ by **one arc**, so the earlier four-reversal 
 ## What is still missing for Chan–Pak
 
 The step \(H\mapsto H+2\) is certified for this family, but its starting height is not prescribed. With the displayed fixed cores and prefixes, the three run parameters give only \(O((\log N)^3)\) heights up to \(N\), by the positive growing coefficients at the permitted base point. Thus these boards by themselves cannot cover all odd heights, much less supply the two induction branches at each \(m\). The improvement is structural: the two branches can use the same exact board up to a single arc, so from now on the main target can be phrased as **placing a board with a marked, transmission-preserving arc at the required lower height**, rather than finding an independent second board.
+
+
+## The marked +2 starts have no congruence obstruction
+
+This statement uses the five-core \((a,B,h)=(9,41,23)\) with an arbitrary transitive comparison prefix \(A\) ending in 0, not the more restrictive 23-anchored pair of slopes. For **every** modulus \(M\), every residue compatible with an odd height is the starting height of infinitely many such one-arc +2 gates. In particular the obstruction to prescribing the lower height of this gate is not a fixed residue exclusion.
+
+Write \(M=2^e m_o\) with \(m_o\) odd. Choose \(r\ge\max(1,e)\) a multiple of the order of \(2\) modulo \(m_o\) (use 1 when \(m_o=1\)). Repeat the transitive comparison block \(1^r0^r\) before a fixed final comparison tail. After each block the binary value of the entire prefix is \(0\bmod M\) and is even: appending the block adds \(2^r(2^r-1)\) to the shifted old value. In the transitive path-count scan the ones add nothing; the first zero receives an odd input and the later zeros receive even inputs. Therefore each block adds
+\[
+J=(2^r-1)^2+1\pmod M
+\]
+to the prefix path count. This is \(1\bmod m_o\) and \(2\bmod2^e\). These conclusions also hold for the first block starting with the empty word.
+
+Append a fixed tail with even binary value \(v\). After the tail, both the change in the prefix value and the change in the scan contributions from the tail vanish modulo \(M\) when increasing the number of repeated blocks by one: the input values are congruent modulo \(M\) and have the same parity. Thus the gate starting height
+\[
+9[H(A+\mathrm{apex})-1]+41\,\operatorname{val}(A)+23
+\]
+advances by \(9J\bmod M\) for each repeat. Its period reaches exactly one class modulo \(\gcd(9J,M)=\gcd(9,M)\gcd(2,M)\). Oddness supplies the \(2\)-condition. For the remaining condition, choose \(v\) to solve \(23+41v\equiv\text{target}\pmod{\gcd(9,M)}\). An even choice always exists since 41 is prime to 3. This proves the residue statement; increasing by whole repeat periods gives unbounded heights with each residue. It does not prove that any one of these absolute heights is prime, or that the exact 23-anchored fork has the same residue flexibility.
