@@ -16,7 +16,7 @@ The [old endpoint estimate](https://github.com/eliottcassidy2000/math/commit/6fc
 \[
 w(x)=\frac{t^5}{720}G(t),\qquad G(t)=\left(\sum_{j\ge0}\frac{t^j}{j+1}\right)^6=\sum_{j\ge0}c_jt^j.
 \]
-All \(c_j\) are positive rational numbers, \(c_0=1,\ c_1=3,\ c_2=25/4\). For fixed \(r\ge0\) subtract the rational density \(t^5\sum_{j<r}c_jt^j/720\) and call the remaining positive weight \(w_r\). Its moments are still \(\zeta(7)\) minus known rational numbers, using \(\int_0^1 x^\ell(1-x)^a dx=\ell!a!/(\ell+a+1)!\). The same Hankel endpoint minimization gives a rational approximant \(a_{h,r}\) with
+All \(c_j\) are positive rational numbers, \(c_0=1,\ c_1=3,\ c_2=23/4\). For fixed \(r\ge0\) subtract the rational density \(t^5\sum_{j<r}c_jt^j/720\) and call the remaining positive weight \(w_r\). Its moments are still \(\zeta(7)\) minus known rational numbers, using \(\int_0^1 x^\ell(1-x)^a dx=\ell!a!/(\ell+a+1)!\). The same Hankel endpoint minimization gives a rational approximant \(a_{h,r}\) with
 \[
 E_{h,r}=\zeta(7)-a_{h,r}=\min_{\deg P<h,\ P(1)=1}\int_0^1P^2w_r.
 \]
