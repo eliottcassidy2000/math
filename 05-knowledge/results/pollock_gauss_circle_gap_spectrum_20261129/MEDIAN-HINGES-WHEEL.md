@@ -1,0 +1,51 @@
+# Three midpoint hinges: six flags, a 3-by-3 lattice refinement, and the prime wheel
+
+This extends [Lee Sallows's median dissection](https://www.leesallows.com/index.php?page_menu=Varia&pagename=Triangle+Theorem) and the [Platonic / Mittenpunkt circle chart](PLATONIC-MITTENPUNKT.md). The new bridge is that the hinge acts on the lattice and its marks, not just on triangle shape.
+
+## 1. The three daughters are translates
+
+Set the centroid at zero and write the ordered vertices as vectors \(A,B,C\), with \(A+B+C=0\). At the midpoint of \(AB\), turn the \(B\)-piece through \(180^\circ\) and leave the \(A\)-piece fixed. The turn sends \(B\) to \(A\), and sends the old centroid to \(-C\), so the joined daughter has vertices \(\{0,A,-C\}\). The two small triangles lie on opposite sides of the glued half-edge, and fill this triangle. Use cyclic choices at the other two midpoints. The three daughters are
+\[
+D,\quad D+C,\quad D+C+B,\qquad D=\{0,A,-C\}
+\]
+(where the braces denote their vertex sets). No rotation between daughters is needed. In its natural order the edge vectors of \(D\) are exactly \(A,B,C\), the original centroid spokes. Each length is two thirds of a median length and the area is one third of the original. For a nonregular triangle the hinges are local moves, not a global planar symmetry.
+
+If \(a,b,c\) are original opposite side lengths, daughter squared side lengths are \((2b^2+2c^2-a^2)/9\) and cyclic permutations. The mean of the squared lengths shrinks by \(1/3\), and the centered contrasts are multiplied by \(-1/3\). So in scale-free squared-side coordinates the hinge reverses the contrasts: equilateral stays fixed, and isosceles stays isosceles but swaps whether the equal sides are long or short (unless equilateral). Two generations give nine triangles similar to the starting shape, each with side lengths divided by three [as also noted in the geometric iteration](https://www.cut-the-knot.org/m/Geometry/LeeSwallows.shtml).
+
+A further exact criterion: one generation returns the **unlabelled** shape iff the squared side lengths form an arithmetic progression (including equality). Their normalized reflected set must equal itself, forcing the middle term to be its own reflection. A primitive right triangle with legs \(u,v\) and hypotenuse \(w\) gives the candidate side lengths \(|u-v|,w,u+v\), with squared side lengths in arithmetic progression. This is nondegenerate iff \(w>2\min(u,v)\). Thus \((5,12,13)\) produces the one-generation similar shape \((7,13,17)\), \((7,24,25)\) gives \((17,25,31)\), and \((15,112,113)\) gives \((97,113,127)\). The examples \(3,4,5\) and \(20,21,29\) do not pass the inequality. Moreover the hinge of a right triangle with integer legs \(u\le v\) is acute when \(v^2<2u^2\), obtuse when \(v^2>2u^2\), never right; compare its largest squared side against the other two. Thus the right angle returns only at the second generation.
+
+## 2. Two refinements, and an exact Gauss-count identity
+
+Let \(K=\mathbb Z(B-A)+\mathbb Z(C-A)\) be the original edge lattice and \(L=\mathbb Z A+\mathbb Z B\) the daughter edge lattice. In the \(A,B\) coordinates the basis of \(K\) is \((-1,1),(-2,-1)\), of determinant 3. Thus \(L/K\cong\mathbb Z/3\mathbb Z\), and \(A,B,C\) represent the same nonzero class. The three translations of \(D\) in §1 occupy exactly the three cosets modulo \(K\). The positive tile \(D\) and the centrally inverted tile with vertices \(\{0,B,A+B\}\) fill one fundamental parallelogram of \(L\), so on the torus \(\mathbb R^2/K\) these are six tiles, two over each translation coset.
+
+The daughter centroid is \(g'=(A-C)/3\). Its three spokes after recentering are \((C-A)/3,(A-B)/3,(B-C)/3\), so the next edge lattice is **literally \(K/3\)**, regardless of starting shape:
+\[
+K\subset L=K+\mathbb Z A\subset K/3=L+\mathbb Z g'.
+\]
+Both indices are 3. For the disk count \(N_K(R,c)\) with fixed Euclidean norm, union of cosets and central symmetry give the closed identity
+\[
+N_K(3R,0)=N_K(R,0)+2N_K(R,A)+2N_L(R,g').
+\]
+No equilateral hypothesis, boundary convention change, or approximate circle is needed. Subtracting the respective area/determinant terms yields the same formula for discrepancies. An \(O(R^\theta)\) estimate for the **sum** of the two translated discrepancies is equivalent to the unshifted estimate, for \(\theta>0\), by telescoping down by 3. This does not separately estimate the two translated errors. A rational-coordinate triangle cannot generally turn the *first* refinement into an ordinary circle rescaling: in fact none can have \(K,L\) Euclidean similar, since a real similarity sending rational lattices to one another has rational entries, and scale \(\sqrt3\) would require 3 to be a sum of two rational squares (impossible by reduction mod 3 and descent). Equilateral triangles escape that rational-coordinate obstruction.
+
+There are four choices of intermediate order-three subgroup in \((K/3)/K=\mathbb F_3^2\). The eight nonzero residual shifts are four opposite pairs. If \(L_\ell\) is the intermediate lattice associated to a line, the four possible refinements give
+\[
+\sum_{\ell\in\mathbb P^1(\mathbb F_3)}N_{L_\ell}(R,0)=N_K(3R,0)+3N_K(R,0).
+\]
+The zero coset occurs four times and every other one occurs once.
+
+**Comparison with the exact four-vertex metagraph atom.** Pair the eight tilings by chord complement. The path-axis reflection fixes the two blue pairs and interchanges the two black pairs. On the four projective lines in \(\mathbb F_3^2\), the linear reflection \((x,y)\mapsto(x,-y)\) fixes the two axes and swaps the two diagonals. This gives an isomorphism of the two four-pair systems with their involution. It does *not* extend to a linear isomorphism on the eight individual shifts: the tiling reflection has four fixed tilings, while a linear involution on \(\mathbb F_3^2\) can have only 0, 2 or 8 fixed nonzero vectors.
+
+**Two centers can be carried independently.** On an ambient square lattice, the previous primitive-right-triangle Mittenpunkt has order \(D=2p^2+pq+q^2\) coprime to 3. Thus adjoining its shifts and a complete two-step 3-refinement gives \((\mathbb Z/3)^2\times\mathbb Z/D\) independent addresses. In the previous discriminant −7 ellipse, the \(9D\) shifts yield exactly the unshifted count at radius \(3\sqrt D R\): its Mittenpunkt superlattice is already similar with factor \(1/\sqrt D\), and multiplying that superlattice by \(1/3\) gives precisely the combined shifts. This statement is about refining the ambient square lattice, not an assertion that it coincides with the triangle's own edge lattice in every embedding.
+
+## 3. Two different symmetry groups behind the six pieces
+
+The six median pieces are flags (marked side midpoint, chosen endpoint of that side), so they are naturally the six permutations of the vertex labels. Relabeling gives a regular \(S_3\) action on the flags, by left multiplication, preserving the three midpoint pairs as a family. On the same flags there is a different action: cycle the three sides by cyclic vertex relabeling and independently exchange the endpoint at every side. The latter is a right action of the transposition of the two endpoint positions; it commutes with the 3-cycle on vertex names. This produces a regular \(C_3\times C_2=C_6\) wheel. It is a combinatorial action and is not in general a rigid action on a scalene triangle. A global half-turn on the lattice torus, unlike this local endpoint exchange, inverts the translation cosets.
+
+On the wheel a step by \(k\) decomposes the flags in a familiar way: steps 2 or 4 give two cycles of length three (orientation sheets); step 3 gives the three hinge pairs; steps 1 and 5 visit all six flags and give opposite directions. Primes \(p>3\) must use these last two steps, which is the exact mod-six sieve, not a sufficient primality test. Twin primes above 3 use the two sides of one hinge address \(6m\). Refining the sieve at 5 requires a new compatibility test, not bigger versions of the same six flags.
+
+The equilateral geometry distinguishes the two prime rails further. In \(E=\mathbb Z[\zeta]\), with \(\zeta=e^{\pi i/3}\), a rotation/dilation preserving the lattice and having prime index \(p\) means multiplication by an integer of Eisenstein norm \(p\), up to orientation reversal. For \(p>3\) this exists **only on the \(p\equiv1\bmod6\) rail**. One elementary proof uses \(E/(p)\): the polynomial \(t^2-t+1\) has two distinct roots precisely when \(\mathbb F_p^\times\) has an element of order six. These roots give two conjugate ideals of index \(p\); the Eisenstein norm is Euclidean by rounding to a nearby lattice point, so the ideals are principal. On the \(5\bmod6\) rail the quotient is a field and there is no such refinement. At 3 there is only one ideal of index 3, the ramified centroid/hinge refinement generated by \(1+\zeta\) in the downward lattice. This aligns the two phenomena without confusing them: both rails pass the wheel, but only one survives as an equilateral prime-index similarity. The split/inert distinction is the standard [Eisenstein-prime classification](https://onlinelibrary.wiley.com/doi/10.1155/2014/146873).
+
+## 4. A higher-dimensional construction and its limitation
+
+For a centered \(d\)-simplex, turn its \(d+1\) centroid spokes into the edges of a closed polygon in the chosen cyclic order, and use the \(d+1\) partial sums (before the loop closes) as a new simplex. This agrees with the triangular daughter construction. If \(P\) cycles the \(d+1\) slots, cyclic differentiation is \(P-I\) on the sum-zero subspace, and constructing the new simplex applies its inverse there. Its determinant has absolute value \(d+1\), so the new volume is \(1/(d+1)\) of the old volume. In the regular simplex the singular values of \(P-I\) on those coordinates are \(2\sin(\pi j/(d+1))\) for \(1\le j\le d\). They are equal in the triangle, and unequal for \(d\ge3\). In particular the same recipe applied twice to a **regular tetrahedron** does not return its shape: its cyclic difference has singular values \(\sqrt2,2,\sqrt2\). This gives a concrete obstruction to extrapolating the two-generation triangular similarity, and is not a claim about all ways of hinging a tetrahedron.
