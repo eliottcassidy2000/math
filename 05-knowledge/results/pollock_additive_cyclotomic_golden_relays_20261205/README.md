@@ -31,7 +31,7 @@ Both are positive for r≥2 and are exact by substitution. The two centers a dif
 
 ## 3. Quantitative obstruction: microscopic moves need macroscopic row placement
 
-For heights ≤X put A≍X^(1/3), large enough to bound all the indices and the centers. Restrict k≤K≤A, and allow both signs, reversing a minus certificate to get an upward move. There are O(A²(K+√(AK))) accessible lower heights in this relay class. In particular **any sublinear offset cap K=o(A) gives density zero**, even though the pair centers themselves move by just one.
+For heights ≤X put A≍X^(1/3), large enough to bound all the indices and the centers. Restrict k≤K≤A, and allow both signs, reversing a minus certificate to get an upward move. There are O(A²(K+1+√(A(K+1)))) accessible lower heights in this relay class. In particular **any sublinear offset cap K=o(A) gives density zero**, even though the pair centers themselves move by just one.
 
 Indeed for each k the integer x has size O(√(A(k+1))) and must be in one of ρ_D(q) root classes, with D=−3 or 5. Its count is O(ρ_D(q)(1+√(A/q))). For odd q the root count is bounded by the coefficient a_D(q)=Σ_{d|q}χ_D(d) of the quadratic ideal norm series: at split prime powers there are two roots, at inert ones none, and at ramified ones at most one. Multiplicativity applies. Dirichlet's hyperbola partition gives Σ_{q≤K}a_D(q)≪K: split at d≤√K, use boundedness of Σχ(d)/d there, and for the rest sum over q/d≤√K and use bounded partial sums of the nonprincipal character. Partial summation gives Σ_{q≤K}ρ_D(q)/√q≪√K. Count the triples (a,b,x), then the two free indices contribute O(A²). This rules out small k for this particular relay but not for arbitrary additive center schemes.
 
@@ -48,3 +48,16 @@ The old strict singleton relay stopped approaching 6004. The present move does n
     6005: (6,11,12,18,30)
     6006: (5,11,14,17,30).
 The first edge uses (a,b,x)=(10,10,3), moves (7,13) to (6,12) and 9 to 11, holding 18 and 30. The second uses (12,13,6), moves (6,18) to (5,17) and 12 to 14, holding the now-protected row 11 and singleton 30. This is an actual change of pair assignments, not just relabeling. The fixed-size archive targets 1083 and 1089 do not support this exact relay even without bounding k; other five-row schemes are not excluded.
+
+
+## 5. Consecutive centers give large families without requiring adjacent edits
+
+This is a separate test of additive offsets: fix the actual pair centers at m and m+h, h a fixed nonzero integer, and vary the two offsets x,y and the singleton z in positive disjoint boxes of widths comparable to m. For h=1, one can use x∈[1,m/8], y∈[m/4,m/3], z∈[m/20,m/10]; all five centered indices are distinct for large m. This gives ≍m³ inputs on a range of heights comparable to m³.
+
+The four-term offset values m x²+(m+h)y² lose only O_(h,ε)(m^(1+ε)) pairs to collisions: a nontrivial collision forces the two opposite square differences to be multiples of (m+h)/g and m/g with the same nonzero multiplier, and g=gcd(m,h)≤|h|. There are O_h(m) multipliers and Oε(m^ε) total choices of the two difference-of-squares factorizations per multiplier (absorbing divisor exponents).
+
+Adding the singleton, fix z,z' in a collision. Modulo m there are O_h(m) possible values of the bounded difference y²−y'² and each fixes x²−x'². When both are nonzero, the same divisor bound gives Oε(m^(1+ε)) colliding pairs for z,z'. If exactly one difference is zero, the other is fixed by the equation, giving Oε(m^(1+ε)) as well. Both vanish only for z=z'; those pairs total O(m³). Hence the full collision count is O_(h,ε)(m^(3+ε)), and Cauchy–Schwarz gives ≫_(h,ε) m^(3−ε) distinct heights. This does not establish positive density, but fixed additive separation avoids the earlier fixed-ratio sparsity mechanism.
+
+For prime p with h=1, after subtracting 2Θ(p)+2Θ(p+1)+Θ(z) from N, the result is p x²+(p+1)y². Its residue mod p gives y² and hence at most one y with 1≤y≤(p−1)/2. A square-root test for x then finishes. Use the selector to propose witnesses and verify each by the exact integer Θ formula. The [512-row witness table](consecutive-centers.tsv) contains **every** height from 70031624833083000 through 70031624833083511 inclusive, using 12 prime centers and five distinct positive terms throughout. Combined with the previous prefix, this raises the inclusive endpoint to 70031624833083511. It certifies individual heights, not a single edit path across these heights.
+
+For the two-shift unit edit of §1 the factor expressions also have an exact field reading: a²−a+1 is the Eisenstein norm of a+ω, with ω²+ω+1=0; a²−a−1 is the golden norm of a−φ, with φ²−φ−1=0.
