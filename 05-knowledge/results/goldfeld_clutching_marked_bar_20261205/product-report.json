@@ -1,0 +1,8 @@
+{
+  "type": "S^1\u00d7H(K(11)), source-relative generalized 4D triangulation; not a closed sphere",
+  "input_tetrahedra": 17266,
+  "pentachora": 4972608,
+  "boundary_tetrahedra": 49680,
+  "random_access_pairing_reciprocity_samples": 3076,
+  "control_pentachora": 1440
+}
