@@ -43,7 +43,7 @@ For an odd source the upper entry is \(x=3n+\epsilon\) even, and since \(v_2(x^2
 \[
 v_2(3n+\epsilon)=1+v_2(U(x)).
 \]
-So the **cubic readout of the table label** measures how many initial halvings an even start has; the **cubic readout of the upper entry** measures every factor of two in the odd jump, before the odd-to-odd acceleration. On the even chart \(x=6d+\epsilon\), the original divided-by-six move can also be written \(U(x)=d\,x(x+\epsilon)\); the two consecutive integer factors \(d\) and \((x+\epsilon)/2=3d+\epsilon\) have opposite parity, and \(v_2 U(x)=1+v_2(d)+v_2(3d+\epsilon)\).
+So the **cubic readout of the table label** measures how many initial halvings an even start has; the **cubic readout of the upper entry** measures every factor of two in the odd jump, before the odd-to-odd acceleration. On the even chart \(x=6d+\epsilon\), the original divided-by-six move can also be written \(U(x)=d\,x(x+\epsilon)\); the two factors \(d\) and \((x+\epsilon)/2=3d+\epsilon\) have opposite parity, and \(v_2 U(x)=1+v_2(d)+v_2(3d+\epsilon)\).
 
 The normalization \(R_\epsilon\) is not merely a valuation probe; it is an **invertible dyadic coordinate**. For \(m=4n+\epsilon,\tilde m=4\tilde n+\epsilon\),
 \[
