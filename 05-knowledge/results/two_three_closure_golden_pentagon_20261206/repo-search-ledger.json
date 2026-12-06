@@ -1,0 +1,339 @@
+{
+  "total_queries": 48,
+  "distinct_paths": 80,
+  "scope": "Connector's ranked excerpts only; no hit does not establish archive absence. Starter and external-source queries discussed in SURVEY.md are additional.",
+  "waves": [
+    {
+      "name": "Algebra and geometry neighbor expansion",
+      "queries": [
+        [
+          "Pachner 2 3 pentagon Ptolemy cluster",
+          []
+        ],
+        [
+          "Y delta star triangle electrical metagraph",
+          [
+            "05-knowledge/results/session36_information_curl_contexts_20261023/metagraph/DYADIC-ELECTRICAL-METAGRAPH.md",
+            "05-knowledge/results/capacity_flow_metagraph_transport_20261021/session23b-capacity/PROOF.md",
+            "05-knowledge/results/session38_incidence_ports_electrical_20261023/theory/RESIDUAL_COUNTERFEITS.md",
+            "00-navigation/METAGRAPH-PRESERVATION-AVENUES-2026-07-14.md",
+            "05-knowledge/results/hopf_sierpinski_port_recovery_20261023/REPORT.md",
+            "05-knowledge/results/session38_incidence_ports_electrical_20261023/incidence/README.md"
+          ]
+        ],
+        [
+          "Garside B3 trefoil Hurwitz 2 3",
+          []
+        ],
+        [
+          "D4 folding G2 triality Langlands",
+          [
+            "05-knowledge/results/five_stress_connection_atlas_20261112/history_commits.txt"
+          ]
+        ],
+        [
+          "cusp 5/6 log canonical threshold 2 3",
+          [
+            "05-knowledge/hypotheses/HYP-6820-q25-and-n12-uniformity-audit.md",
+            "05-knowledge/results/five_stress_connection_atlas_20261112/history_commits.txt",
+            "00-navigation/METAGRAPH-ATLAS.md",
+            "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/draw_excerpts.txt",
+            "05-knowledge/results/eleven_squares_integer_zeckendorf_atlas_20261201/integer-atlas.tsv"
+          ]
+        ],
+        [
+          "3-manifold double branched cover 3 color Fox",
+          []
+        ],
+        [
+          "tensor rank 2 3 secant algebraic statistics",
+          []
+        ],
+        [
+          "majority median ternary binary Post Schaefer",
+          []
+        ]
+      ]
+    },
+    {
+      "name": "Dimension and constraint expansion",
+      "queries": [
+        [
+          "binary ternary Golay tmf elliptic tame primes",
+          []
+        ],
+        [
+          "Freiman Ruzsa 2 3 Roth cap set",
+          [
+            "04-computation/lrc14_small_pattern_adjacency_atlas_codex_20260628.py",
+            "05-knowledge/results/lrc14_small_pattern_adjacency_atlas_codex_20260628.out",
+            "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt",
+            "05-knowledge/results/reciprocal_lucas_carriers_20261028/recovery.json"
+          ]
+        ],
+        [
+          "characteristic 2 3 Weierstrass wild ramification",
+          [
+            "05-knowledge/results/rational_branch_collision_20261130/QUADRATIC.md",
+            "05-knowledge/results/sha_marked_join_f1_20261029/RECOVERY_AND_ARITHMETIC.md",
+            "07-reflections/two-hopf-problems-repair-quotients-factorial-cusps-and-frontier-extension-root-20260824.md",
+            "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt"
+          ]
+        ],
+        [
+          "cubic graph edge coloring 3 flow Tutte defect",
+          [
+            "05-knowledge/reference/CORE-PAPERS-APEX-CUBIC-2026-08-25.md",
+            "05-knowledge/results/graph_pythagorean_20261018_graph_audit.md",
+            "07-reflections/snark-apex-boundary-atlas-defect-budget-and-cross-frontier-compilers-codex-20260825.md",
+            "05-knowledge/results/geometry_567_collatz_observers_20261004.md",
+            "05-knowledge/results/lrc14_small_pattern_adjacency_atlas_codex_20260628.out",
+            "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt"
+          ]
+        ],
+        [
+          "Kakeya dimension 2 3 proof",
+          [
+            "07-reflections/four-dimensional-kakeya-focal-selector-quadratic-carrier-and-atlas-seams-2026-08-26.md",
+            "07-reflections/kakeya-needles-are-an-adaptive-graphic-rank-not-a-dimension-analogy-codex-S16.md",
+            "07-reflections/the-kakeya-needle-obstruction-to-3-over-38-medium-modulus-needles-cover-the-band-boxeph-S124.md",
+            "05-knowledge/results/kakeya_marked_context_intake_20261011.md",
+            "01-canon/theorems/THM-2077-terminal-kakeya-needle-and-recursive-quarter-escape.md",
+            "05-knowledge/hypotheses/HYP-2235-finite-field-kakeya-falconer-carrier.md"
+          ]
+        ],
+        [
+          "three distance theorem 2 gap floor continued fraction",
+          [
+            "00-navigation/LRC14-CONTINUED-FRACTION-FRONTIER-2026-07-14.md",
+            "07-reflections/the-burst-consolidated-onto-the-three-gap-frame-and-a-caveat-opus-S132.md",
+            "05-knowledge/hypotheses/HYP-3717-three-gap-gives-the-covering-min-and-torus-lift-hex-patch.md",
+            "07-reflections/zeta2-governs-the-lonely-runner-floor.md",
+            "07-reflections/the-density-floor-reduces-to-a-mean-max-gap-reverse-markov-kps-S57.md",
+            "07-reflections/the-governing-pattern-is-three-gap-quantization-the-additive-multiplicative-duality-macmini-S15.md"
+          ]
+        ],
+        [
+          "2 dimensional 3 dimensional unsolvable knot recognition",
+          []
+        ],
+        [
+          "persistence triangle rank matrix pairwise consistency",
+          []
+        ]
+      ]
+    },
+    {
+      "name": "Arity-boundary and transport expansion",
+      "queries": [
+        [
+          "Pachner bistellar retriangulation pentagon",
+          []
+        ],
+        [
+          "Wall finite D2 homotopy 3",
+          [
+            "01-canon/theorems/THM-3205-odd-primary-lambda-algebra-engine-and-toda-gate-family.md",
+            "01-canon/theorems/THM-3054-affine-moving-lower-tropical-beta-gamma-tail-holotopy.md",
+            "comms/CLUSTER-FEED.md",
+            "05-knowledge/results/session171_knots_information_20261103/winding_codes/NOTE.md",
+            "05-knowledge/results/planar_jc48_sep08_moving_tubes.md",
+            "07-reflections/lrc14-reflected-four-thirds-cone-proof-codex-20260801.md"
+          ]
+        ],
+        [
+          "supersingular isogeny Bruhat Tits 2 3 mixed square",
+          []
+        ],
+        [
+          "Gleason qubit qutrit frame function",
+          []
+        ],
+        [
+          "Collatz composition commutator exchange valuation order",
+          [
+            "05-knowledge/results/collatz_blueprint_20260921_synthesis.md",
+            "05-knowledge/results/collatz_operator_tensor_bridges_20261007.md",
+            "05-knowledge/results/collatz_branch_toll_rank_20261004.md",
+            "04-computation/experiments/collatz_branch_toll_rank_20261004.py",
+            "05-knowledge/results/source_frames_eit_20261011.md",
+            "05-knowledge/results/planar_triangle_carrier_20261011.md"
+          ]
+        ],
+        [
+          "Pachner diagonal defect Schur complement",
+          []
+        ],
+        [
+          "Mahler 3/2 Cantor truncation carry",
+          [
+            "05-knowledge/results/procgen_continuous_20260925_natural_boundary_mahler_harmonic.md",
+            "07-reflections/eth-sigma-four-the-four-vertex-tournament-galactic-algorithms-and-the-micro-macrocosm-macmini-20261027.md"
+          ]
+        ],
+        [
+          "marked loop incidence spin trace signs",
+          []
+        ]
+      ]
+    },
+    {
+      "name": "Electrical and elliptic refocus",
+      "queries": [
+        [
+          "two generators order two order three triangle group two three synthesis",
+          [
+            "01-canon/theorems/THM-5242-the-triangle-law-cyclic-joins-of-three-blocks-are-a-symmetric-trilinear-jacobi-form-diagonal-joins-read-the-metagraph-closure-mod-16-and-the-collatz-group-is-the-2-adic-norm-group-of-q-sqrt-minus-two.md",
+            "05-knowledge/results/collatz_blueprint_20260921_synthesis.md",
+            "05-knowledge/results/session250_sixteen_20261110/SYNTHESIS.md",
+            "05-knowledge/results/chanpak_waves_20261113/GRAND_SYNTHESIS.md",
+            "04-computation/coxeter_three_infinity_s131.py"
+          ]
+        ],
+        [
+          "Pachner moves electrical Y Delta",
+          []
+        ],
+        [
+          "3adic two thirds affine clocks Collatz",
+          []
+        ],
+        [
+          "ternary split two slot tournament capacity",
+          []
+        ],
+        [
+          "level2 level3 elliptic isogeny diamond commute",
+          []
+        ],
+        [
+          "Lieb ice graph height three coloring",
+          [
+            "00-navigation/HISTORIAN-TANGENT-INDEX.md",
+            "07-reflections/snark-apex-boundary-atlas-defect-budget-and-cross-frontier-compilers-codex-20260825.md"
+          ]
+        ],
+        [
+          "two dimensions three dimensions D2 problem",
+          [
+            "05-knowledge/results/kps_s23_flip_spin_kernels_20261111/audit/a7_pg32.py",
+            "04-computation/three_periodicity_s92x.py",
+            "05-knowledge/results/overnight_rank_return_20261029/THREE_RUN.md",
+            "00-navigation/PROBLEM-LEDGER.md",
+            "05-knowledge/results/section_defect_two_error_geometry_20261019/README.md"
+          ]
+        ],
+        [
+          "median majorization three sample Schur",
+          [
+            "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Closure A: alternative terminology",
+      "queries": [
+        [
+          "two primary three primary torsion obstruction spectrum",
+          []
+        ],
+        [
+          "triangle vs pair Gram parity midpoint",
+          []
+        ],
+        [
+          "3x plus 1 carry 2adic natural boundary",
+          []
+        ],
+        [
+          "cyclic trilinear joins two three rotation",
+          []
+        ],
+        [
+          "binary ternary ramification representation",
+          [
+            "05-knowledge/results/cyclotomic_depth_towers_20261004.md",
+            "05-knowledge/results/overnight_rank_return_20261029/README.md",
+            "05-knowledge/results/fibonacci_dyadic_two_dilation_20261203/README.md",
+            "05-knowledge/results/two_three_wheels_synthesis_20261116/LIST.md",
+            "comms/CLUSTER-FEED.md"
+          ]
+        ],
+        [
+          "seam exterior cancellation electrical",
+          []
+        ],
+        [
+          "modular free product Bass Serre two three",
+          [
+            "01-canon/theorems/THM-3145-bass-serre-two-three-tree-and-tetrahedral-congruence-quotient.md",
+            "01-canon/theorems/THM-2768-modular-c2-c3-quotients-to-a4-s4-and-bass-serre-cycle-ranks.md",
+            "07-reflections/modular-two-three-farey-v4-c3-information-ledger-codex-20260801.md",
+            "07-reflections/modular-two-three-v4-order-six-fork-codex-20260727.md",
+            "01-canon/theorems/THM-2596-modular-free-factor-farey-gram-owner-cocycle.md"
+          ]
+        ],
+        [
+          "Furstenberg orbit measure two and three",
+          []
+        ]
+      ]
+    },
+    {
+      "name": "Closure B: invariant-side adversarial search",
+      "queries": [
+        [
+          "continuation transport fixed lift prime norm arithmetic",
+          [
+            "01-canon/theorems/THM-829-unimodular-bezout-owner-transport.md",
+            "05-knowledge/results/overnight_rank_return_20261029/PRIME_POWER.md",
+            "07-reflections/lrc14-first-x7-lift-fibre-as-grouped-covering-code-20260824.md",
+            "01-canon/theorems/THM-3178-squarefree-resultant-tangent-cone-and-first-witt-norm.md",
+            "05-knowledge/results/overnight_research_20261029/ARITHMETIC_INTEGRATION.md"
+          ]
+        ],
+        [
+          "cubic discriminant two branch collision loop",
+          []
+        ],
+        [
+          "two thirds drift log three half resonance",
+          [
+            "05-knowledge/results/mazur_positive_density_20260928.md",
+            "01-canon/theorems/THM-2941-critical-seven-slot-scalar-wall-and-balanced-boundary.md",
+            "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt",
+            "05-knowledge/results/reciprocal_lucas_carriers_20261028/recovery.json",
+            "05-knowledge/results/eleven_squares_integer_zeckendorf_atlas_20261201/integer-atlas.tsv"
+          ]
+        ],
+        [
+          "ternary branch binary signs path frame",
+          []
+        ],
+        [
+          "two squares three squares local obstruction",
+          []
+        ],
+        [
+          "finite rules 2 3 automata carries",
+          []
+        ],
+        [
+          "SL2 Cayley Hamilton two three composition",
+          []
+        ],
+        [
+          "phase triangle determinant two first moments",
+          [
+            "01-canon/theorems/THM-3362-odd-berggren-determinant-ray-factorial-closure.md",
+            "07-reflections/finite-state-harmonic-two-cubic-bouquet-observer-synthesis-20260814.md",
+            "04-computation/lrc14_j7_reflected_low_two_star_limit_selector_scout_20260812.py",
+            "01-canon/theorems/THM-3044-pointed-correspondence-determinant-hall-dual-and-cycle-boundary.md",
+            "07-reflections/selector-sidecars-cycles-first-mismatch-and-operation-saturation-all-frontiers-20260823.md"
+          ]
+        ]
+      ]
+    }
+  ]
+}
