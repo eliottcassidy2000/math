@@ -30,7 +30,7 @@ Choose the A, B, A, B, B order of lifts. The **same induced tower** then has
 | 17 | 132,055 |
 | 18 | 924,385 |
 
-The cell-wise replay is \(D(\{v\},v)=1\), \(D(S,v)=\sum_{u\in S-\{v\},\,u\to v}D(S-\{v\},u)\), \(H(S)=\sum_v D(S,v)\); the six local counts above were also checked against the final masks after the search. For the earlier 12-board the 385 subset masks are \(4083,4071,4055,4023,3959,3831,3575,3063\) with vertex labels \(0,1,2,3,4,5_1,\ldots,5_6,6\); deletion checks use the same recurrence. No minimality of the new board orders is claimed. The final A and B boards have no *one-contact* extension for their respective next targets \(1715,26411\) (256 and 1024 masks checked by the one-contact cut formula); shortness does not automatically re-enter the needed signature.
+The cell-wise replay is \(D(\{v\},v)=1\), \(D(S,v)=\sum_{u\in S-\{v\},\,u\to v}D(S-\{v\},u)\), \(H(S)=\sum_v D(S,v)\); the seven local counts above were also checked against the final masks after the search. For the earlier 12-board the 385 subset masks are \(4083,4071,4055,4023,3959,3831,3575,3063\) with vertex labels \(0,1,2,3,4,5_1,\ldots,5_6,6\); deletion checks use the same recurrence. No minimality of the new board orders is claimed. The final A and B boards have no *one-contact* extension for their respective next targets \(1715,26411\) (256 and 1024 masks checked by the one-contact cut formula); shortness does not automatically re-enter the needed signature.
 
 Independent repetition gives a scalable but honest theorem. From any seed \(5^a11^b\) with \(a,b\ge0\) not both zero, join \(a\) copies of A's seed and \(b\) copies of B's seed. Then one induced chain visits every \(5^a11^b7^j\) for \(0\le j\le2a+3b\). In particular one can see a full period 30 of the joint clock by joining six copies of the complete 55 tower. Unbounded length here needs a varying seed. It is not an infinite tower with seed 55, nor a selector at every odd height.
 
@@ -42,7 +42,7 @@ Let \(\pi=\mathrm{Frob}_7\) and use arithmetic Frobenius on the torsion. Its cha
 \[
 \pi^3=14-3\pi,\qquad \mathrm{tr}(\pi^3)=34,\qquad \det(\pi^3)=343.
 \]
-The trace 34 fills the literal Fibonacci interval \(21,34,55\); it is not the Hecke coefficient \(a_{7^3}=48\). The point counts in the first two extensions are \(\#E(\mathbb F_{49})=60\) and \(\#E(\mathbb F_{343})=310\). In particular
+The trace 34 fills the literal Fibonacci interval \(21,34,55\); it is not the Hecke coefficient \(a_{7^3}=20\). The point counts in the first two extensions are \(\#E(\mathbb F_{49})=60\) and \(\#E(\mathbb F_{343})=310\). In particular
 \[
 \frac{\#E(\mathbb F_{343})}{\#E(\mathbb F_7)}
   =N(1+\pi+\pi^2)=N(-6-\pi)=31.
