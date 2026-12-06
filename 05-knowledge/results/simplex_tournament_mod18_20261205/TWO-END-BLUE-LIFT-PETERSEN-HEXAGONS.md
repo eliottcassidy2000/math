@@ -1,0 +1,31 @@
+# Two-ended growth of blue lines and the Petersen fibre hexagon
+
+Companion to the [eight-spine-slot theorem](EIGHT-SPINE-SLOTS-2030-30240.md). Fix aligned old labels and keep the induced pair of tournaments. Each line has two sheets, sharing the forward spine and complementing all chords. Blue means the chord bits in either sheet are fixed by spine reflection. Write nu for the maximum number of disjoint cyclic triangles.
+
+## Internal single insertion cannot repair the bottleneck
+
+The agreement graph of an induced restriction is the subgraph of the larger spine on the retained sites. On n >= 8 old sites, this graph can be switched to an old spanning path only if it already is that path: both have maximum degree two and at most n-1 edges, so apply the cross-degree argument at n >= 9; at n=8 the only surviving cut would toggle 16 edges, more than the two graphs' combined 14. Thus the retained sites must be consecutive. For a one-site lift only end insertion can work. Its normalized orientation can change by reversal; the alternating cut needed to restore the forward order adds a correction depending only on chord span. This cannot make non-span-constant data span-constant. Therefore the previous one-end obstruction survives relative switching and reversing the recovered spine. Two added sites is the minimum for a universal upgrade in this aligned model.
+
+## A one-chord stencil lifts all 2,030 old lines
+
+Put the old eight sites in the middle of the new ten-site spine. Normalize the first sheet by making its first old span-two chord forward. Reflection makes the last old span-two chord forward too. Set all new chords forward except the chord joining the new extremes, which is backward. This is blue, since that one reversed chord is fixed by reflection. In the first sheet the new extremes form a triangle with every old site. Keep any old two-packing and use one leftover. In the second sheet the extremes form a triangle with every old interior site: the two comparisons to that site are chords, hence become backward, while the extreme chord becomes forward. Both old boundary triples are cyclic in this second sheet and disjoint, leaving an old interior vertex. Both resulting three-packings use the new extremes. Apply the same new-chord rule once more to get a perfect four-packing in both sheets on twelve sites, since the previous leftover site in each sheet was interior. No choices of old chords have been changed.
+
+## The packings can stay maximal at every even order, not just every sixth
+
+Suppose the current order N >= 12 is divisible by six and the two sheets have perfect triangle packings. Place two new vertices at each end, with labels 0,1 and N+2,N+3, so the old block is 2,...,N+1. Pair the new vertices as (0,N+2) and (1,N+3); the pairs are reflected mates. For either pair (l,r) and every interior old vertex x orient the triangle l -> x -> r -> l in the first sheet. All three are chord comparisons, so their complements in the other sheet also make a cycle. The prescriptions are compatible with reflection (spine reflection reverses the three arrows when it exchanges the left and right sides). Choose any remaining new chord orbits consistently.
+
+In each sheet choose one old packed triangle wholly in the interior; it exists because at most two triangles meet the two old extremes and there are at least four triangles. Replace this triangle by two, using one of its vertices with each new pair. This adds one to the packing and leaves its third (interior) vertex unused. The middle N+2 sites already give an intermediate blue extension with the old packing still maximal there. At N+4 the new packing is maximal. Now use the one-chord, two-ended stencil to N+6: the old unused vertex is interior in each sheet, so add one triangle in each. This is perfect and can repeat. Thus from each of the 2,030 starts there is one nested chain at orders 8,10,12,14,... in which both sheets attain the upper bound floor(n/3) at every stage. The selection of the triangle is allowed to differ by sheet; the chord stencil does not depend on that selection.
+
+## The hexagon lives inside each six-element fibre
+
+Fix one of the equivariant nine-site-spine-to-marked-Petersen maps from the previous note. Let H=C2 x S3 be a pointed Petersen stabilizer; the stabilizer of the chosen spine inside H is K=< (s,t) >, where s generates C2 and t is a transposition in S3. Each coset of H/K has a unique representative (1,pi). The S3 factor acts by left translation; s acts by right translation by t. Join pi to pi*a and pi*b where a,b are the two transpositions different from t. They generate S3, and conjugation by t interchanges them. The resulting equivariant graph on each fibre is a hexagon. The central C2 acts antipodally: t=aba=bab is the unique element at distance three from the identity in this Cayley graph. Thus the chosen map carries the 181,440 spine classes as 30,240 hexagons, with three opposite pairs per hexagon. This construction depends on which spine-to-Petersen map is fixed, and elects no preferred spine.
+
+## Exact finite census and optimized stencils
+
+On the old block 1,...,8 in the ten-site frame, enumerate the 12 old reflection coordinates lexicographically, with the first bit zero (the normalization). The eight independent new chord coordinates have representatives 02,03,...,09; a chord and its reflected mate get the same bit. The census enumerates the 2048 x 256 extensions. It checks triples, disjoint pairs, and the four surviving possible third triples, not Hamiltonian path counts. The unique old line that cannot reach two three-packings has one transitive sheet: each cyclic triangle there must use at least one new vertex, so two new vertices cannot yield three disjoint triangles. The universal stencil 21 reverses 02,04,06 and their reflected mates and works on the other 2047 lines.
+
+The exact replay gives 509,282 qualifying extensions across all lines, including 505,561 extensions of the original 2,030. There are 83 universal stencils for the 2,047. Weight three is minimal for a fixed universal stencil in this normalization (19 stencils attain it); the best weight-two stencil reaches 2,046. Weight is counted in reflection coordinates, not individual arcs. The single-chord stencil 128 reaches exactly the original 2,030.
+
+```js
+undefined
+```
