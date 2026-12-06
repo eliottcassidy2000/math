@@ -1,0 +1,45 @@
+# Pair derivatives, staircase erasures, and a literal tournament Vitali relation
+
+This continues [the older staircase investigation](https://github.com/eliottcassidy2000/math/blob/a68b3b5a78a80fc1338c0b4b030b82a4a967eecd/07-reflections/staircase-as-dna.md), the [finite Vitali atom](https://github.com/eliottcassidy2000/math/tree/3bdea23146d234ad839543412b7b75ee1eea141e/05-knowledge/results/pollock_vitali_four_window_atom_20261203), [Golay erasures](GOLAY-BOTT-AND-THE-PRECISION-SAFE-INFINITE-TOURNAMENT.md), and the [Collatz irrelevance front](ZSIGMONDYS-SIXTH-EXCEPTION-AND-THE-IRRELEVANCE-FRONT.md). The earlier finite atom asks what a local signature forgets. Here on the countable board there is also a literal Vitali-type equivalence relation.
+
+## 1. Why second differences really give the staircase
+
+For a set function \(F\) and a set \(S\) not containing \(i,j\), define
+\[
+D_iD_j F(S)=F(S\cup\{i,j\})-F(S\cup\{i\})-F(S\cup\{j\})+F(S).
+\]
+If \(F(S)=\sum_{\{i,j\}\subset S}w_{ij}\), then the second difference is exactly \(w_{ij}\), regardless of \(S\). Conversely, vanishing all third differences is precisely what makes a set function quadratic (constant, one-body and pair terms), by Boolean Möbius inversion. This works on every finite ground set or on the finite subsets of a countably infinite ground set; it does not assert all observables are quadratic. Taking \(w_{ij}=1\) gives \(\binom n2\), with first growth increment \(n\) and second increment 1.
+
+A labeled tournament has one orientation bit per unordered pair, not two. Fixing a Hamiltonian spine removes \(n-1\) bits, leaving \(\binom{n-1}{2}\). The chord \((i,j)\), \(j\ge i+2\), is cell \((i,j-2)\) of the staircase of lengths \(n-2,n-3,\dots,1\). A cumulative version of the second derivative recovers each cell: if \(w_{ab}\) is a weight on chord \(ab\) and \(C(i,j)=\sum_{a\le i,b\ge j}w_{ab}\) on separated intervals (take spine weights zero), then
+\[
+w_{ij}=C(i,j)-C(i-1,j)-C(i,j+1)+C(i-1,j+1).
+\]
+This is an exact mixed difference on a rotated staircase. It explains why a family of **joint** cumulative pair readouts preserves the sheet. Row or column marginals separately can lose the rectangle interaction. In particular a quadratic coordinate *space* does not make Hamiltonian counts or other global readouts quadratic functions of the bits.
+
+## 2. The erasure lemma and two opposite uses of parity
+
+For any binary linear code \(C=\ker P\) on a finite set of positions, and any fixed consistent reading off an erased set \(A\), the fillings form an affine copy of \(\ker P_A\). Indeed the difference of any two fillings has support in \(A\), and every codeword supported in \(A\) can be added back. The exact number is \(2^{|A|-\operatorname{rank}P_A}\). An erased minimal codeword support (a circuit of the parity-check matrix) leaves exactly one unresolved bit: no nonzero proper subset supports a codeword, and the whole set supports precisely the all-one vector. This is why a Golay octad erasure leaves two codewords, not 256. In the unrestricted tournament cube, the same eight erased contacts really do have \(2^8\) fillings.
+
+Two related but distinct tournament/graph examples:
+- **Fixed vertex parity.** If the orientation perturbations must have zero boundary mod 2 (equivalently preserve the outdegree parity at every vertex), their differences are even subgraphs. For an erased-edge graph \(A\) on all \(n\) vertices the ambiguity dimension is \(|A|-n+c(A)\), where isolated vertices count as components. This is the rank formula for the binary incidence matrix (or choose a spanning forest and solve the remaining parity equations from the leaves). Erasing a simple eight-cycle leaves exactly two assignments differing around the whole cycle: a graph-theoretic octad mechanism, without requiring a Golay code. This does not preserve absolute scores in general.
+- **Fixed triangle flux.** If all triangle XORs are retained (orientation signs measured against one reference), edge differences have the form \(u_i+u_j\), i.e. cut switches. To see it, use the triangle with a reference vertex to solve each edge difference in terms of the differences to that vertex. This is the [oriented-two-graph switching invariant](https://doi.org/10.37236/1516). The retained edges mean the potential \(u\) is constant on each component of the retained graph. Thus the ambiguity dimension is \(c(\bar A)-1\) on a finite complete board, with \(\bar A\) the retained edges. Recoverability is equivalent to connectivity, and a spanning tree is a smallest connected anchor. Erasing one cut that leaves exactly two components again leaves one bit; erasing a cycle generally doesn't in this version.
+
+These codes are dual on a finite complete graph, and the staircase is a particularly transparent gauge. For an edge-bit board \(x\), on each free chord put
+\[
+w_{ij}=x_{ij}+\sum_{a=i}^{j-1}x_{a,a+1}\pmod2 .
+\]
+This is the XOR on the fundamental cycle consisting of the chord and its spine segment. The values form a **complete**, not merely necessary, test for switching equivalence: equality gives \(x_{ij}+y_{ij}=u_i+u_j\) by recursively taking \(u_{a+1}+u_a=x_{a,a+1}+y_{a,a+1}\). Every spine assignment and staircase assignment together give exactly one board. The same proof works on the infinite numbered spine, since the sum for any individual chord is finite.
+
+## 3. A literal Vitali relation on a fixed infinite staircase
+
+Fix one infinite staircase \(w\). Its full switching class is a copy of \(\{0,1\}^{\mathbb N}\): use the spine bits as the coordinates and recover the other edges as above. Allowing switches of **only finitely many vertices** amounts exactly to allowing **only finitely many spine-bit changes**. One implication follows from the boundary of a finite potential; conversely, any finitely supported spine difference integrates to an eventually constant potential, and subtracting its final constant makes the switch finite. Thus inside a fixed full switching class, finite switching is the usual eventual-equality relation on binary sequences.
+
+This gives an exact separation of local and global equivalence. Every orbit of finite switches is countable and has Haar/product measure zero on the full class, yet it meets every finite pattern of that class: just match the finitely many needed spine bits. For example, the empty cut and the odd/even cut are indistinguishable under relative equivalence on every finite window, but the latter changes infinitely many spine bits and cannot be achieved by a finite switch. A continuous finite-view invariant of the finite switch action is therefore constant on the entire full switching class. Passing to all switches can be a legitimate completion; treating it as if it represented only finite switches is the loss of an actual distinction.
+
+There is no measurable way to choose exactly one board per finite-switch orbit inside the class. If a measurable transversal existed, its translates under the (enumerably infinite) finite-spine-flip group would be disjoint and cover the space, all with the same measure. Either zero or a positive measure contradicts countable additivity. This is a concrete [Vitali-type selector obstruction](https://www.mimuw.edu.pl/~piotrzak/selectors.pdf), distinct from the finite named-profile analogy. Fixing the whole spine chooses a unique representative **of the full switching class** but cannot provide a measurable representative of each finite-switch orbit. No appeal to general choice is required for the finite gauges, the equivalence proof or the no-measurable-selector proof.
+
+## 4. What transfers to the Collatz front
+
+The closer comparison is **surjective finite projections versus thin coverage**, not an assertion that the Collatz basin is an orbit of an edge-flip group. From the predecessor construction, for every fixed binary precision \(k\), the positive odd starts reaching 1 in at most \(k+1\) odd-to-odd jumps meet every *odd* class mod \(2^k3^r\), for every \(r\). Yet below \(X\) this set has only \(O_k((\log X)^{k+1})\) points. Halving labels can be added as separate finite records. As \(k\) increases, these families give witnesses through any prescribed finite view but do not prove that a given integer is one of their vertices. Full coverage in a finite view, topological density in its inverse limit, and natural density along integer heights are different assertions.
+
+If a nonterminating integer exists, the landing-target version puts both the basin and its residual in every combined \(2,3\)-adic cylinder (on the odd board in the odd cylinders). Consequently no procedure which halts on every input after observing only finitely many of its binary/ternary residue bits, with no magnitude or end-of-integer information, could decide membership if both sides exist. Any halting sequence of queries fixes a cylinder with that answer. This is a scoped limitation of finite-view reasoning, not undecidability of the Collatz problem with ordinary explicit integer inputs. The full graph problem still asks whether its residual contains any actual integer vertices.
