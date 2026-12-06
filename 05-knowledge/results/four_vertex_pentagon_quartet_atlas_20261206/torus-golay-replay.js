@@ -30,7 +30,7 @@ function calc(p){
     for(const P of N)for(const c of C)assert(C.has(translate(c,P)));
     const O=cyc(rot), masks=O.map(L=>L.reduce((x,j)=>x|(1<<j),0));let octads=[];
     for(let i=0;i<masks.length;i++)for(let j=i+1;j<masks.length;j++)if(C.has(masks[i]|masks[j]))octads.push([i,j]);
-    const fixed=[...C].filter(c=>translate(c,rot)===c); const weights={}; for(const c of fixed){const w=c.toString(2).replace(/0/g,'').length;weights[w]=(weights[w]??0)+1;} golay={octads,cycles:O,fixedCount:fixed.length,weights};
+    const fixed=[...C].filter(c=>translate(c,rot)===c); const weights={}; for(const c of fixed){const w=c.toString(2).replace(/0/g,'').length;weights[w]=(weights[w]??0)+1;} const anti=[...C].filter(c=>translate(c,rot)===(c^((1<<24)-1)));const half=[...C].filter(c=>c.toString(2).replace(/0/g,'').length===12&&translate(c,comp(rot,rot))===c);assert(anti.length===8&&half.length===32);golay={octads,cycles:O,fixedCount:fixed.length,weights,complementedDodecads:anti.length,example:anti[0].toString(16),halfTurnFixedDodecads:half.length};
   }
   return {p,d,sizes,involFix:[...new Set(N.filter(P=>ord(P)===2).map(P=>P.filter((x,i)=>x===i).length))],rotations:[...new Set(T.map(ord))].sort((a,b)=>a-b),golay}
 }
