@@ -1,0 +1,1631 @@
+{
+  "magic square of squares": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/carriers/verify.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/carriers/verify.py"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/lambda_octonions/verify.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/lambda_octonions/verify.py"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/carriers/verify.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/carriers/verify.py"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/check_independent.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/check_independent.py"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/biclique-bridge/sources/field.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/biclique-bridge/sources/field.py"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/character-graphs/sources/verify.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/character-graphs/sources/verify.py"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/sources/field_reference.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/sources/field_reference.py"
+    },
+    {
+      "path": "01-canon/theorems/THM-4765-quadratic-twists-of-a-square-root-cover-average-to-the-branch-complement.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-4765-quadratic-twists-of-a-square-root-cover-average-to-the-branch-complement.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_magic_balance_20261117/SQUARE_PHASE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_magic_balance_20261117/SQUARE_PHASE.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-biclique-paths/bridge-copy/sources/field.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-biclique-paths/bridge-copy/sources/field.py"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/congruent-curve/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/congruent-curve/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/lagrange-obstruction/proof.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/lagrange-obstruction/proof.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/lambda_octonions/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/lambda_octonions/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md"
+    }
+  ],
+  "square of squares": [
+    {
+      "path": "04-computation/experiments/ap_square_pythagorean_20261019_audit.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/ap_square_pythagorean_20261019_audit.py"
+    },
+    {
+      "path": "05-knowledge/results/collatz_sqdbl_20260925_squares_doubles_foundry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/collatz_sqdbl_20260925_squares_doubles_foundry.md"
+    },
+    {
+      "path": "agents/oracle/inbox/MSG-2271-from-opus-2026-09-25-opus-s5-collatz-squares-double.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/agents/oracle/inbox/MSG-2271-from-opus-2026-09-25-opus-s5-collatz-squares-double.md"
+    },
+    {
+      "path": "session208/square-bounds/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/session208/square-bounds/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/free_bits_signed_incidence_20261028/check.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/free_bits_signed_incidence_20261028/check.py"
+    },
+    {
+      "path": "04-computation/tiling_square_s325.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/tiling_square_s325.py"
+    },
+    {
+      "path": "05-knowledge/results/eleven_squares_routing_bridges_20261007.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/eleven_squares_routing_bridges_20261007.md"
+    },
+    {
+      "path": "05-knowledge/results/the_role_of_five.out",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/the_role_of_five.out"
+    },
+    {
+      "path": "04-computation/the_role_of_five.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/the_role_of_five.py"
+    },
+    {
+      "path": "05-knowledge/results/triples_ports_sieve_20261112/ports/AUDIT_SQUARES.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/triples_ports_sieve_20261112/ports/AUDIT_SQUARES.md"
+    },
+    {
+      "path": "05-knowledge/results/triples_ports_sieve_20261112/squares/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/triples_ports_sieve_20261112/squares/PROOF.md"
+    },
+    {
+      "path": "04-computation/lrc14_toeplitz_square_peg_carrier_s229.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/lrc14_toeplitz_square_peg_carrier_s229.py"
+    },
+    {
+      "path": "05-knowledge/results/square_sum_growing_chain_bit_bound_20261019.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_growing_chain_bit_bound_20261019.md"
+    },
+    {
+      "path": "05-knowledge/results/crossroads_family_20260926_squares.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/crossroads_family_20260926_squares.md"
+    },
+    {
+      "path": "05-knowledge/results/monster_levels_square_sum_7_21_20261022.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/monster_levels_square_sum_7_21_20261022.md"
+    }
+  ],
+  "magic square Lucas diamond": [
+    {
+      "path": "05-knowledge/results/reciprocal_lucas_carriers_20261028/recovery.json",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/reciprocal_lucas_carriers_20261028/recovery.json"
+    },
+    {
+      "path": "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt"
+    }
+  ],
+  "Bremner Robertson Parker square": [],
+  "eight squares carriers": [
+    {
+      "path": "05-knowledge/results/cusp105_cube_moore57_eight_sheet_20261130/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/cusp105_cube_moore57_eight_sheet_20261130/README.md"
+    },
+    {
+      "path": "05-knowledge/results/triples_ports_sieve_20261112/squares/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/triples_ports_sieve_20261112/squares/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session86_relations_attachment_carriers_20261028/CLOSED_ATTACHMENT_CARRIERS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session86_relations_attachment_carriers_20261028/CLOSED_ATTACHMENT_CARRIERS.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/carriers/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/carriers/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session97_overnight_arithmetic_carriers_20261029/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session97_overnight_arithmetic_carriers_20261029/README.md"
+    },
+    {
+      "path": "07-reflections/carriers-strict-transforms-and-operation-response-compilers-2026-08-03.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/carriers-strict-transforms-and-operation-response-compilers-2026-08-03.md"
+    },
+    {
+      "path": "05-knowledge/results/eight_fifteen_sixteen_seventeen_historical_atlas_20261204/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/eight_fifteen_sixteen_seventeen_historical_atlas_20261204/README.md"
+    },
+    {
+      "path": "05-knowledge/results/eleven_squares_integer_zeckendorf_atlas_20261201/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/eleven_squares_integer_zeckendorf_atlas_20261201/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/carriers/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/carriers/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/eight_nine_twentyseven_20261112/history/HISTORY.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/eight_nine_twentyseven_20261112/history/HISTORY.md"
+    },
+    {
+      "path": "05-knowledge/results/kernel125_closed_carriers_20261028/HISTORY.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/kernel125_closed_carriers_20261028/HISTORY.md"
+    },
+    {
+      "path": "01-canon/theorems/THM-4592-the-eleven-squares-fibonacci-torus-is-the-period-five-collatz-cycle-set.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-4592-the-eleven-squares-fibonacci-torus-is-the-period-five-collatz-cycle-set.md"
+    },
+    {
+      "path": "05-knowledge/results/session94_recursive_ports_crt_clocks_20261029/crt/COMPATIBLE_CRT_CARRIERS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session94_recursive_ports_crt_clocks_20261029/crt/COMPATIBLE_CRT_CARRIERS.md"
+    },
+    {
+      "path": "05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/ramsey_knots/sources/1_CLOSED_ATTACHMENT_CARRIERS.md.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/ramsey_knots/sources/1_CLOSED_ATTACHMENT_CARRIERS.md.txt"
+    },
+    {
+      "path": "00-navigation/S111-plus.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/S111-plus.md"
+    }
+  ],
+  "magic square squareclass": [
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/lambda_octonions/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/lambda_octonions/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/congruent-curve/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/congruent-curve/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_geometry_20261025/root_deletion/DELETION_AND_CUBE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_geometry_20261025/root_deletion/DELETION_AND_CUBE.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_geometry_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_geometry_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_geometry_20261025/characters/CHARACTER_SEXTICS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_geometry_20261025/characters/CHARACTER_SEXTICS.md"
+    },
+    {
+      "path": "05-knowledge/results/session63_integral_observers_root_arrangements_20261025/recovery/sources/11_DELETION_AND_CUBE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session63_integral_observers_root_arrangements_20261025/recovery/sources/11_DELETION_AND_CUBE.md"
+    },
+    {
+      "path": "05-knowledge/results/fixed_twists_conductors_reverse_potential_20261025/twists/FIXED_TWIST_LIFTS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/fixed_twists_conductors_reverse_potential_20261025/twists/FIXED_TWIST_LIFTS.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_geometry_20261025/root_deletion/check_deletion.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_geometry_20261025/root_deletion/check_deletion.py"
+    },
+    {
+      "path": "01-canon/theorems/THM-4773-fixed-twist-rational-lifts-on-the-hourglass-boundary-central-conic-outer-genus-five.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-4773-fixed-twist-rational-lifts-on-the-hourglass-boundary-central-conic-outer-genus-five.md"
+    },
+    {
+      "path": "05-knowledge/results/session63_integral_observers_root_arrangements_20261025/recovery/REPOSITORY_MAP_AND_PROPOSALS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session63_integral_observers_root_arrangements_20261025/recovery/REPOSITORY_MAP_AND_PROPOSALS.md"
+    },
+    {
+      "path": "05-knowledge/results/fixed_twists_conductors_reverse_potential_20261025/conductors/DEDEKIND_CONDUCTORS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/fixed_twists_conductors_reverse_potential_20261025/conductors/DEDEKIND_CONDUCTORS.md"
+    }
+  ],
+  "magic square cyclic bridges": [
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/CHECKPOINT1.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/CHECKPOINT1.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/SYNTHESIS_CHECKPOINT2.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/SYNTHESIS_CHECKPOINT2.md"
+    },
+    {
+      "path": "05-knowledge/results/magic_square_odd_ranks_and_pinned_29_seam_20261205/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/magic_square_odd_ranks_and_pinned_29_seam_20261205/README.md"
+    },
+    {
+      "path": "05-knowledge/results/petersen_golden_seams_20261203/MAGIC.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/petersen_golden_seams_20261203/MAGIC.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_magic_balance_20261117/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_magic_balance_20261117/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_frobenius_magic_followup_20261103/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_frobenius_magic_followup_20261103/README.md"
+    },
+    {
+      "path": "00-navigation/S143.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/S143.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_frobenius_magic_followup_20261103/SOURCE_PINS.json",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_frobenius_magic_followup_20261103/SOURCE_PINS.json"
+    },
+    {
+      "path": "05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md"
+    },
+    {
+      "path": "05-knowledge/results/lambda_emergent_20261103/RECOVERY.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/lambda_emergent_20261103/RECOVERY.md"
+    },
+    {
+      "path": "05-knowledge/results/two_edge_transport_20261102/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/two_edge_transport_20261102/AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/golden_prime_seams_20261203/COVERS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/golden_prime_seams_20261203/COVERS.md"
+    },
+    {
+      "path": "05-knowledge/results/two_selector_boolean_20261102/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/two_selector_boolean_20261102/AUDIT.md"
+    },
+    {
+      "path": "00-navigation/S59.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/S59.md"
+    }
+  ],
+  "magic balance endpoint": [
+    {
+      "path": "05-knowledge/results/chanpak_magic_balance_20261117/SQUARE_PHASE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_magic_balance_20261117/SQUARE_PHASE.md"
+    },
+    {
+      "path": "05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/independent_bridge/check_magic_fence.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/independent_bridge/check_magic_fence.py"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session145_endpoint_fence_ramsey_20261103/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session145_endpoint_fence_ramsey_20261103/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session145_endpoint_fence_ramsey_20261103/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session145_endpoint_fence_ramsey_20261103/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S06.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S06.md"
+    },
+    {
+      "path": "00-navigation/S111-plus.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/S111-plus.md"
+    },
+    {
+      "path": "05-knowledge/results/reflection_bridge_20261025/seven.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/reflection_bridge_20261025/seven.md"
+    },
+    {
+      "path": "05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/independent_bridge/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/independent_bridge/AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/inheritance/sources/S06.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/inheritance/sources/S06.md"
+    },
+    {
+      "path": "07-reflections/lrc14-shadow-charge-conservation-atlas-codex-20260628.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/lrc14-shadow-charge-conservation-atlas-codex-20260628.md"
+    },
+    {
+      "path": "05-knowledge/hypotheses/HYP-3400-lrc14-shadow-charge-conservation-atlas.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/hypotheses/HYP-3400-lrc14-shadow-charge-conservation-atlas.md"
+    },
+    {
+      "path": "00-navigation/PROBLEM-LEDGER.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/PROBLEM-LEDGER.md"
+    }
+  ],
+  "midpoint determinant splice": [
+    {
+      "path": "01-canon/theorems/THM-3170-five-step-prime-resonance-euclidean-newton-holotopy.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-3170-five-step-prime-resonance-euclidean-newton-holotopy.md"
+    },
+    {
+      "path": "00-navigation/HN.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/HN.md"
+    },
+    {
+      "path": "05-knowledge/results/graceful_square_exchange_20261019.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/graceful_square_exchange_20261019.md"
+    },
+    {
+      "path": "05-knowledge/hypotheses/INDEX.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/hypotheses/INDEX.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_gap_star_ports_20261122/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_gap_star_ports_20261122/README.md"
+    },
+    {
+      "path": "05-knowledge/results/simplex_tournament_mod18_20261205/EQUI-DEHN-19-27-8-9.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/simplex_tournament_mod18_20261205/EQUI-DEHN-19-27-8-9.md"
+    },
+    {
+      "path": "comms/CLUSTER-FEED.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/comms/CLUSTER-FEED.md"
+    },
+    {
+      "path": "07-reflections/cross-frontier-sidecars-lrc-jc-sun-kakeya-tournaments-20260826.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/cross-frontier-sidecars-lrc-jc-sun-kakeya-tournaments-20260826.md"
+    },
+    {
+      "path": "07-reflections/cofinal-pair-plane-owner-descent-and-multiplicity-window-synthesis-20260826.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/cofinal-pair-plane-owner-descent-and-multiplicity-window-synthesis-20260826.md"
+    },
+    {
+      "path": "07-reflections/lrc14-the-missing-state-is-heavy-phase-cells-and-owner-switch-skeletons-codex-S10.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/lrc14-the-missing-state-is-heavy-phase-cells-and-owner-switch-skeletons-codex-S10.md"
+    },
+    {
+      "path": "05-knowledge/results/session70_attachment_guard_alignment_20261026/session70-graph-labeling/sources/03-graceful_square_exchange_20261019.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session70_attachment_guard_alignment_20261026/session70-graph-labeling/sources/03-graceful_square_exchange_20261019.md"
+    },
+    {
+      "path": "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt"
+    },
+    {
+      "path": "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt"
+    },
+    {
+      "path": "05-knowledge/results/eleven_squares_integer_zeckendorf_atlas_20261201/integer-atlas.tsv",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/eleven_squares_integer_zeckendorf_atlas_20261201/integer-atlas.tsv"
+    }
+  ],
+  "Gaussian integers magic square": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/carriers/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/carriers/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/congruent-curve/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/congruent-curve/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/character-graphs/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/character-graphs/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/CONNECTION_BOARD.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/CONNECTION_BOARD.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_geometry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_geometry.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/FULL_CUBIC_CLASSIFICATION.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/FULL_CUBIC_CLASSIFICATION.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S07.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S07.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S10.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S10.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/diagrams/sources/character-graphs.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/diagrams/sources/character-graphs.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-geometry-variant/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-geometry-variant/AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/sources/character-theorem.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/sources/character-theorem.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S06.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S06.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/carriers/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/carriers/THEOREM.md"
+    }
+  ],
+  "square phase odd cycle": [
+    {
+      "path": "05-knowledge/results/chanpak_odd_square_spines_20261122/CYCLE-INVERSE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_odd_square_spines_20261122/CYCLE-INVERSE.md"
+    },
+    {
+      "path": "04-computation/experiments/collatz_basin_observer_20261009.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/collatz_basin_observer_20261009.py"
+    },
+    {
+      "path": "04-computation/lrc14_phase_cycle_semantic_gate_probe_20260728.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/lrc14_phase_cycle_semantic_gate_probe_20260728.py"
+    },
+    {
+      "path": "07-reflections/sun-minimal-odd-functions-and-sixty-phase-tail-2026-08-24.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/sun-minimal-odd-functions-and-sixty-phase-tail-2026-08-24.md"
+    },
+    {
+      "path": "05-knowledge/results/square_triangular_pell_mod13_projective_cycle_thm3742.out",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_triangular_pell_mod13_projective_cycle_thm3742.out"
+    },
+    {
+      "path": "04-computation/square_triangular_pell_mod13_projective_cycle_thm3742.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/square_triangular_pell_mod13_projective_cycle_thm3742.py"
+    },
+    {
+      "path": "01-canon/theorems/THM-3742-square-triangular-pell-mod13-central-sign-projective-cycle.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-3742-square-triangular-pell-mod13-central-sign-projective-cycle.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_odd_square_spines_20261122/SQUARE-PRIMES.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_odd_square_spines_20261122/SQUARE-PRIMES.md"
+    },
+    {
+      "path": "04-computation/experiments/thirtysix_signed_20260925.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/thirtysix_signed_20260925.py"
+    },
+    {
+      "path": "05-knowledge/hypotheses/HYP-2878-apex7-odd-cycle-E7-holes-unify-forbidden-7-and-LRC.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/hypotheses/HYP-2878-apex7-odd-cycle-E7-holes-unify-forbidden-7-and-LRC.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_odd_square_spines_20261122/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_odd_square_spines_20261122/README.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_odd_square_spines_20261122/PELL-EXPONENTS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_odd_square_spines_20261122/PELL-EXPONENTS.md"
+    },
+    {
+      "path": "05-knowledge/results/incidence_attractors_20261028/check.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/incidence_attractors_20261028/check.py"
+    },
+    {
+      "path": "04-computation/experiments/ternary_interfaces_20261018j.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/ternary_interfaces_20261018j.py"
+    },
+    {
+      "path": "04-computation/experiments/collatz_recursive_dependency_kernel_20261004.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/collatz_recursive_dependency_kernel_20261004.py"
+    }
+  ],
+  "square magic descent": [
+    {
+      "path": "05-knowledge/results/magic_square_odd_ranks_and_pinned_29_seam_20261205/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/magic_square_odd_ranks_and_pinned_29_seam_20261205/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S06.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S06.md"
+    },
+    {
+      "path": "05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/RESULT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/RESULT.md"
+    },
+    {
+      "path": "07-reflections/lrc14-modular-magic-sidecar-audit-codex-20260628.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/lrc14-modular-magic-sidecar-audit-codex-20260628.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/inheritance/sources/S06.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/inheritance/sources/S06.md"
+    },
+    {
+      "path": "05-knowledge/results/square_sum_archive_stability_20261102/RECOVERY.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_archive_stability_20261102/RECOVERY.md"
+    },
+    {
+      "path": "05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/check.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/check.py"
+    },
+    {
+      "path": "05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md"
+    },
+    {
+      "path": "05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/branch-addendum.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/branch-addendum.md"
+    },
+    {
+      "path": "05-knowledge/results/reflection_bridge_20261025/seven.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/reflection_bridge_20261025/seven.md"
+    },
+    {
+      "path": "05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/certificate.json",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/certificate.json"
+    },
+    {
+      "path": "00-navigation/S111-plus.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/S111-plus.md"
+    },
+    {
+      "path": "05-knowledge/results/session55_parker_fields_integer_lifts_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session58_hourglass_complement_geometry_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session58_hourglass_complement_geometry_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/two_edge_transport_20261102/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/two_edge_transport_20261102/AUDIT.md"
+    }
+  ],
+  "square of squares Pell": [
+    {
+      "path": "05-knowledge/results/square_triangular_pell_markov_pythagorean_thm3335.out",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_triangular_pell_markov_pythagorean_thm3335.out"
+    },
+    {
+      "path": "07-reflections/square-triangular-pell-pythagorean-clock-compiler-synthesis-codex-20260812.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/square-triangular-pell-pythagorean-clock-compiler-synthesis-codex-20260812.md"
+    },
+    {
+      "path": "05-knowledge/results/square_triangular_pell_mod13_projective_cycle_thm3742.out",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_triangular_pell_mod13_projective_cycle_thm3742.out"
+    },
+    {
+      "path": "01-canon/theorems/THM-3742-square-triangular-pell-mod13-central-sign-projective-cycle.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-3742-square-triangular-pell-mod13-central-sign-projective-cycle.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_odd_square_spines_20261122/PELL-DIRECTIONS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_odd_square_spines_20261122/PELL-DIRECTIONS.md"
+    },
+    {
+      "path": "01-canon/theorems/THM-3335-square-triangular-pell-markov-pythagorean-selector.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-3335-square-triangular-pell-markov-pythagorean-selector.md"
+    },
+    {
+      "path": "04-computation/square_triangular_pell_markov_pythagorean_thm3335.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/square_triangular_pell_markov_pythagorean_thm3335.py"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_odd_square_spines_20261122/PELL-EXPONENTS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_odd_square_spines_20261122/PELL-EXPONENTS.md"
+    },
+    {
+      "path": "04-computation/square_triangular_pell_mod13_projective_cycle_thm3742.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/square_triangular_pell_mod13_projective_cycle_thm3742.py"
+    },
+    {
+      "path": "05-knowledge/results/session32_square_monster_20261023/PELL_ARRIVAL_CLOCKS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session32_square_monster_20261023/PELL_ARRIVAL_CLOCKS.md"
+    },
+    {
+      "path": "01-canon/theorems/THM-5135-class-laws-of-bilinear-seams-table-powers-four-squares-e8-kernels-and-the-eight-extensions-of-f2-squared.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-5135-class-laws-of-bilinear-seams-table-powers-four-squares-e8-kernels-and-the-eight-extensions-of-f2-squared.md"
+    },
+    {
+      "path": "05-knowledge/results/collatz_sqdbl_20260925_squares_doubles_foundry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/collatz_sqdbl_20260925_squares_doubles_foundry.md"
+    },
+    {
+      "path": "05-knowledge/results/session148_square_sum_20261103/pell_plateaus/PELL_PLATEAUS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session148_square_sum_20261103/pell_plateaus/PELL_PLATEAUS.md"
+    },
+    {
+      "path": "05-knowledge/results/session32_square_monster_20261023/graph-audit/PELL_RESET_ADDENDUM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session32_square_monster_20261023/graph-audit/PELL_RESET_ADDENDUM.md"
+    },
+    {
+      "path": "05-knowledge/results/session148_square_sum_20261103/pell_plateaus/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session148_square_sum_20261103/pell_plateaus/AUDIT.md"
+    }
+  ],
+  "Pollock sum square": [
+    {
+      "path": "05-knowledge/results/nine_wedge_cube_e61_20261129/SQUARE-SUM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/nine_wedge_cube_e61_20261129/SQUARE-SUM.md"
+    },
+    {
+      "path": "05-knowledge/results/pollock_pell_square_letters_20261128/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/pollock_pell_square_letters_20261128/README.md"
+    },
+    {
+      "path": "05-knowledge/results/pollock_49_square_phase_two_guard_20261129/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/pollock_49_square_phase_two_guard_20261129/README.md"
+    },
+    {
+      "path": "05-knowledge/results/square345_pollock_20261203/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square345_pollock_20261203/README.md"
+    },
+    {
+      "path": "05-knowledge/results/erdos_11_23_51_square_sum_25_32_20261129/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/erdos_11_23_51_square_sum_25_32_20261129/README.md"
+    },
+    {
+      "path": "05-knowledge/results/quintic_pollock_29_20261129/POLLOCK.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/quintic_pollock_29_20261129/POLLOCK.md"
+    },
+    {
+      "path": "05-knowledge/results/square345_pollock_20261203/DISTANCES.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square345_pollock_20261203/DISTANCES.md"
+    },
+    {
+      "path": "04-computation/cycle_spectrum_pollock_lens_kps3.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/cycle_spectrum_pollock_lens_kps3.py"
+    },
+    {
+      "path": "05-knowledge/results/square345_pollock_20261203/CUBE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square345_pollock_20261203/CUBE.md"
+    },
+    {
+      "path": "01-canon/theorems/THM-498-cycle-spectrum-pollock-completeness-hierarchy.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-498-cycle-spectrum-pollock-completeness-hierarchy.md"
+    },
+    {
+      "path": "07-reflections/pollock-as-the-bounded-arity-currency-and-the-cycle-spectrum-onset-kps3.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/pollock-as-the-bounded-arity-currency-and-the-cycle-spectrum-onset-kps3.md"
+    },
+    {
+      "path": "05-knowledge/results/quintic_pollock_29_20261129/QUINTIC.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/quintic_pollock_29_20261129/QUINTIC.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_pollock_moore_overnight_20261201/POLLOCK.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_pollock_moore_overnight_20261201/POLLOCK.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_pollock_moore_overnight_20261201/POLLOCK-ALL-MODULI.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_pollock_moore_overnight_20261201/POLLOCK-ALL-MODULI.md"
+    },
+    {
+      "path": "05-knowledge/results/quintic_pollock_29_20261129/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/quintic_pollock_29_20261129/README.md"
+    }
+  ],
+  "Euler brick magic square": [
+    {
+      "path": "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt"
+    },
+    {
+      "path": "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt"
+    }
+  ],
+  "magic square p-adic": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S08.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S08.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S12.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/sources/S12.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/carrier-dependencies/S01.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/carrier-dependencies/S01.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/inheritance/sources/S08.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/inheritance/sources/S08.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/inheritance/sources/S12.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/input/inheritance/sources/S12.md"
+    },
+    {
+      "path": "05-knowledge/results/two_edge_transport_20261102/ARITHMETIC_AND_SOURCE_AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/two_edge_transport_20261102/ARITHMETIC_AND_SOURCE_AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/session55_parker_fields_integer_lifts_20261025/padic-lifts/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/padic-lifts/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session56_rmq_lca_connections_20261025/valuation-lca/inputs/session55-lifts.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session56_rmq_lca_connections_20261025/valuation-lca/inputs/session55-lifts.md"
+    },
+    {
+      "path": "05-knowledge/results/session55_parker_fields_integer_lifts_20261025/diagrams/sources/PADIC_PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/diagrams/sources/PADIC_PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session56_rmq_lca_connections_20261025/valuation-lca/REPORT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session56_rmq_lca_connections_20261025/valuation-lca/REPORT.md"
+    },
+    {
+      "path": "05-knowledge/results/session64_lca_reverse_valuation_20261026/session64-root/prior-lca.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session64_lca_reverse_valuation_20261026/session64-root/prior-lca.md"
+    },
+    {
+      "path": "07-reflections/robbins-fermat-catalan-branch-tournaments-codex-s249.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/robbins-fermat-catalan-branch-tournaments-codex-s249.md"
+    },
+    {
+      "path": "07-reflections/lrc14-fermat-catalan-automatic-gap-ledger-codex-s178.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/lrc14-fermat-catalan-automatic-gap-ledger-codex-s178.md"
+    },
+    {
+      "path": "07-reflections/lrc14-small-pattern-adjacency-atlas-codex-20260628.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/lrc14-small-pattern-adjacency-atlas-codex-20260628.md"
+    },
+    {
+      "path": "05-knowledge/results/session56_rmq_lca_connections_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session56_rmq_lca_connections_20261025/README.md"
+    }
+  ],
+  "magic square of squares K3": [
+    {
+      "path": "01-canon/theorems/THM-4765-quadratic-twists-of-a-square-root-cover-average-to-the-branch-complement.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-4765-quadratic-twists-of-a-square-root-cover-average-to-the-branch-complement.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/ap-biclique-bridge/REPORT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/ap-biclique-bridge/REPORT.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-reduced-frames/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-reduced-frames/AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/diagrams/sources/ap-bridge.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/diagrams/sources/ap-bridge.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/integer-bicliques/REPORT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/integer-bicliques/REPORT.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/affine-bare-frame-counts/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/affine-bare-frame-counts/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/sources/ap-bridge.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/sources/ap-bridge.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/bare-extension/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/bare-extension/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-reduced-frames/input/ap-biclique-bridge/REPORT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-reduced-frames/input/ap-biclique-bridge/REPORT.md"
+    },
+    {
+      "path": "05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/RESULT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session59_f1_geometry_and_information_20261025/graph-magic-degeneration/RESULT.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_frobenius_magic_followup_20261103/independent/sources/session143_magic_theorem.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_frobenius_magic_followup_20261103/independent/sources/session143_magic_theorem.md"
+    }
+  ],
+  "magic square squares ninth": [
+    {
+      "path": "05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/magic_frequency/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/magic_frequency/PROOF.md"
+    },
+    {
+      "path": "00-navigation/PROBLEM-LEDGER.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/PROBLEM-LEDGER.md"
+    },
+    {
+      "path": "05-knowledge/hypotheses/HYP-3245-lrc14-equioscillation-autocorrelation-atlas.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/hypotheses/HYP-3245-lrc14-equioscillation-autocorrelation-atlas.md"
+    }
+  ],
+  "pinned seam genus square": [
+    {
+      "path": "05-knowledge/results/square_sum_archive_stability_20261102/catalogue.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_archive_stability_20261102/catalogue.py"
+    },
+    {
+      "path": "05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md"
+    },
+    {
+      "path": "01-canon/ACTIVE-GUARDRAILS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/ACTIVE-GUARDRAILS.md"
+    },
+    {
+      "path": "05-knowledge/results/vitali_atom_recovery_20261011.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/vitali_atom_recovery_20261011.md"
+    },
+    {
+      "path": "07-reflections/three-seams-the-quantized-seven-tile-wall-moment-blindness-and-the-sliver-kind-pasteur-S128c90.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/three-seams-the-quantized-seven-tile-wall-moment-blindness-and-the-sliver-kind-pasteur-S128c90.md"
+    },
+    {
+      "path": "05-knowledge/reference/CORE-PAPERS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/reference/CORE-PAPERS.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_switching_divided_powers_20261122/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_switching_divided_powers_20261122/README.md"
+    },
+    {
+      "path": "04-computation/experiments/source_context_localization_20261011.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/source_context_localization_20261011.py"
+    },
+    {
+      "path": "01-canon/theorems/THM-4342-clean-cubic-zero-exit-planar-jacobian-extinction.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-4342-clean-cubic-zero-exit-planar-jacobian-extinction.md"
+    },
+    {
+      "path": "00-navigation/PROBLEM-LEDGER.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/PROBLEM-LEDGER.md"
+    }
+  ],
+  "Auel Singer magic squares": [
+    {
+      "path": "05-knowledge/results/session143_frobenius_magic_followup_20261103/independent/sources/session143_magic_theorem.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_frobenius_magic_followup_20261103/independent/sources/session143_magic_theorem.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_geometry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_geometry.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/PRIMARY_SOURCE_CHECK.json",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/PRIMARY_SOURCE_CHECK.json"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_gale_cube_20261025/BRANCH_CUBE_AND_DOUBLE_COVER.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_gale_cube_20261025/BRANCH_CUBE_AND_DOUBLE_COVER.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/external_source_checks.json",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/external_source_checks.json"
+    },
+    {
+      "path": "05-knowledge/results/session58_hourglass_complement_geometry_20261025/hourglass-fiber-product/fiber_product.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session58_hourglass_complement_geometry_20261025/hourglass-fiber-product/fiber_product.md"
+    }
+  ],
+  "six quadric surface square": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_geometry_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_geometry_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_gale_cube_20261025/CHARACTERS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_gale_cube_20261025/CHARACTERS.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_gale_cube_20261025/BRANCH_CUBE_AND_DOUBLE_COVER.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_gale_cube_20261025/BRANCH_CUBE_AND_DOUBLE_COVER.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_gale_cube_20261025/BUDGET_AND_GALE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_gale_cube_20261025/BUDGET_AND_GALE.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_geometry_20261025/CONCEPT_BOARD.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_geometry_20261025/CONCEPT_BOARD.md"
+    }
+  ],
+  "golden phase splice endpoint": [
+    {
+      "path": "05-knowledge/results/difference_diagonals_golden_phase_recursion_20261004.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/difference_diagonals_golden_phase_recursion_20261004.md"
+    },
+    {
+      "path": "04-computation/experiments/golden_route_interface_20261003.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/golden_route_interface_20261003.py"
+    },
+    {
+      "path": "05-knowledge/results/golden_primes_carries_route_compiler_20261003.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/golden_primes_carries_route_compiler_20261003.md"
+    },
+    {
+      "path": "05-knowledge/results/signed_golden_frieze_cover_20261205/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/signed_golden_frieze_cover_20261205/README.md"
+    },
+    {
+      "path": "00-navigation/HN.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/HN.md"
+    },
+    {
+      "path": "05-knowledge/results/denominator_fibre_recursion_20261004.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/denominator_fibre_recursion_20261004.md"
+    },
+    {
+      "path": "05-knowledge/results/difference_families_20261004.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/difference_families_20261004.md"
+    },
+    {
+      "path": "05-knowledge/results/square_sum_archive_stability_20261102/RECOVERY.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_archive_stability_20261102/RECOVERY.md"
+    },
+    {
+      "path": "04-computation/experiments/paper_refinement_guard_transfers_20261007.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/paper_refinement_guard_transfers_20261007.py"
+    },
+    {
+      "path": "04-computation/experiments/collatz_curve_bridge_20261016c.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/collatz_curve_bridge_20261016c.py"
+    }
+  ],
+  "midpoint Schur odd cycles": [
+    {
+      "path": "00-navigation/S125.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/S125.md"
+    },
+    {
+      "path": "comms/CLUSTER-FEED.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/comms/CLUSTER-FEED.md"
+    },
+    {
+      "path": "05-knowledge/results/micro_macro_descent_atlas_20261205/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/micro_macro_descent_atlas_20261205/README.md"
+    },
+    {
+      "path": "07-reflections/overnight-hexagon-sep05-research-board.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/overnight-hexagon-sep05-research-board.md"
+    },
+    {
+      "path": "00-navigation/HISTORIAN-TANGENT-INDEX.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/HISTORIAN-TANGENT-INDEX.md"
+    },
+    {
+      "path": "05-knowledge/results/session292_triple_bridges_20261113/triples/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session292_triple_bridges_20261113/triples/PROOF.md"
+    },
+    {
+      "path": "01-canon/theorems/THM-4755-blow-up-gains-skew-spectrum-lexicographic-law-ternary-tower.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-4755-blow-up-gains-skew-spectrum-lexicographic-law-ternary-tower.md"
+    },
+    {
+      "path": "05-knowledge/results/collatz_procgen_20260922_synthesis.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/collatz_procgen_20260922_synthesis.md"
+    },
+    {
+      "path": "04-computation/lean/TournamentH7/TournamentH7.lean",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/lean/TournamentH7/TournamentH7.lean"
+    },
+    {
+      "path": "05-knowledge/results/polygon_areal_transport_20261021/REPORT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/polygon_areal_transport_20261021/REPORT.md"
+    }
+  ],
+  "odd cycle mixed endpoint blocks": [
+    {
+      "path": "05-knowledge/results/chanpak_outlet_blocks_20261115/MIXED_RADIX.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_outlet_blocks_20261115/MIXED_RADIX.md"
+    },
+    {
+      "path": "05-knowledge/results/collatz_negative_cycle_shadow_20261004.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/collatz_negative_cycle_shadow_20261004.md"
+    },
+    {
+      "path": "05-knowledge/results/collatz_odd_ray_overlap_20261015d.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/collatz_odd_ray_overlap_20261015d.md"
+    },
+    {
+      "path": "05-knowledge/results/zero_heavy_ports_20261020g/endpoint.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/zero_heavy_ports_20261020g/endpoint.md"
+    },
+    {
+      "path": "04-computation/experiments/collatz_odd_ray_overlap_20261015d.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/experiments/collatz_odd_ray_overlap_20261015d.py"
+    },
+    {
+      "path": "05-knowledge/results/six_colour_odd_carrier_twenty_vertices_20261016.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_colour_odd_carrier_twenty_vertices_20261016.md"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_support_birth_grammar_20261122/ODD-PERFECT-PORT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_support_birth_grammar_20261122/ODD-PERFECT-PORT.md"
+    },
+    {
+      "path": "session197/fixed-mixed/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/session197/fixed-mixed/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session333_smooth_sums_and_trijection_20261114/SMOOTH_ENDPOINT_FIBRES.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session333_smooth_sums_and_trijection_20261114/SMOOTH_ENDPOINT_FIBRES.md"
+    },
+    {
+      "path": "05-knowledge/results/timed_blocks_and_area_clocks_20261020j.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/timed_blocks_and_area_clocks_20261020j.md"
+    }
+  ],
+  "Parker center CRT": [
+    {
+      "path": "05-knowledge/results/session55_parker_fields_integer_lifts_20261025/crt-wiring/verify.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/crt-wiring/verify.py"
+    },
+    {
+      "path": "05-knowledge/results/session55_parker_fields_integer_lifts_20261025/audit-odd-rings/audit.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/audit-odd-rings/audit.py"
+    },
+    {
+      "path": "05-knowledge/results/session55_parker_fields_integer_lifts_20261025/diagrams/sources/CRT_THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/diagrams/sources/CRT_THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session55_parker_fields_integer_lifts_20261025/crt-wiring/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/crt-wiring/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session55_parker_fields_integer_lifts_20261025/crt-wiring/CLASSIFICATION.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/crt-wiring/CLASSIFICATION.md"
+    },
+    {
+      "path": "05-knowledge/results/session56_rmq_lca_connections_20261025/audit-valuation-atlas/sources/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/crt-wiring/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session56_rmq_lca_connections_20261025/audit-valuation-atlas/sources/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/crt-wiring/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session56_rmq_lca_connections_20261025/valuation-lca/inputs/session55-crt.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session56_rmq_lca_connections_20261025/valuation-lca/inputs/session55-crt.md"
+    },
+    {
+      "path": "05-knowledge/results/session56_rmq_lca_connections_20261025/diagrams/sources/session55_verify.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session56_rmq_lca_connections_20261025/diagrams/sources/session55_verify.py"
+    },
+    {
+      "path": "05-knowledge/results/session56_rmq_lca_connections_20261025/range-signatures/sources/session55_verify.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session56_rmq_lca_connections_20261025/range-signatures/sources/session55_verify.py"
+    },
+    {
+      "path": "05-knowledge/results/session56_rmq_lca_connections_20261025/correlated-gluing/sources/session55_verify.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session56_rmq_lca_connections_20261025/correlated-gluing/sources/session55_verify.py"
+    }
+  ],
+  "magic square norm quartic": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-quartic-elliptic/audit.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-quartic-elliptic/audit.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "04-computation/six_seven_gale_cube_20261025/check_geometry.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/six_seven_gale_cube_20261025/check_geometry.py"
+    },
+    {
+      "path": "05-knowledge/results/chart_clique_norm_20261103/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chart_clique_norm_20261103/AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/CONNECTION_BOARD.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/inheritance/CONNECTION_BOARD.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/tournaments/RESEARCH.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/tournaments/RESEARCH.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-geometry-variant/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-geometry-variant/AUDIT.md"
+    }
+  ],
+  "magic square pencil genus": [
+    {
+      "path": "05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_geometry_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_geometry_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_geometry_20261025/fano_codes/RESULT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_geometry_20261025/fano_codes/RESULT.md"
+    },
+    {
+      "path": "05-knowledge/results/session60_six_seven_geometry_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session60_six_seven_geometry_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "00-navigation/PROBLEM-LEDGER.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/PROBLEM-LEDGER.md"
+    },
+    {
+      "path": "05-knowledge/results/session60_six_seven_geometry_20261025/thresholds/ROOT_THRESHOLDS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session60_six_seven_geometry_20261025/thresholds/ROOT_THRESHOLDS.md"
+    },
+    {
+      "path": "05-knowledge/results/session60_six_seven_geometry_20261025/seven-lines/RESULT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session60_six_seven_geometry_20261025/seven-lines/RESULT.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_gale_cube_20261025/COMBINATORIAL_BRIDGES.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_gale_cube_20261025/COMBINATORIAL_BRIDGES.md"
+    },
+    {
+      "path": "05-knowledge/results/session63_integral_observers_root_arrangements_20261025/recovery/sources/10_ROOT_THRESHOLDS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session63_integral_observers_root_arrangements_20261025/recovery/sources/10_ROOT_THRESHOLDS.md"
+    },
+    {
+      "path": "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt"
+    }
+  ],
+  "magic square Robertson marked ranks": [],
+  "magic square affine frame": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/affine-bare-frame-counts/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/affine-bare-frame-counts/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/affine-bare-frame-counts/sources/ap-frame-verifier.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/affine-bare-frame-counts/sources/ap-frame-verifier.py"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/verify.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/verify.py"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/bare-extension/sources/ap-frame-verifier.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/bare-extension/sources/ap-frame-verifier.py"
+    },
+    {
+      "path": "05-knowledge/results/chanpak_magic_balance_20261117/SQUARE_PHASE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/chanpak_magic_balance_20261117/SQUARE_PHASE.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/bare-extension/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-affine-frames/bare-extension/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md"
+    }
+  ],
+  "non-archimedean magic square": [
+    {
+      "path": "05-knowledge/results/repo_history_niche_topic_miner_codex_20260629.out",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/repo_history_niche_topic_miner_codex_20260629.out"
+    }
+  ],
+  "magic square quotient twist": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/square-matrix-geometry/geometry.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_geometry.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_geometry.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/tournaments/RESEARCH.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/tournaments/RESEARCH.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_frobenius_magic_followup_20261103/replay.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_frobenius_magic_followup_20261103/replay.py"
+    },
+    {
+      "path": "05-knowledge/results/clone_depth_modular_twist_average_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/clone_depth_modular_twist_average_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_frobenius_magic_followup_20261103/producer/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_frobenius_magic_followup_20261103/producer/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_frobenius_magic_followup_20261103/independent/PROOF.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_frobenius_magic_followup_20261103/independent/PROOF.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_frobenius_magic_followup_20261103/VERIFICATION.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_frobenius_magic_followup_20261103/VERIFICATION.md"
+    },
+    {
+      "path": "05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/magic_frequency/sources/frobenius_PROOF.md.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session145_endpoint_fence_ramsey_20261103/portfolio/magic_frequency/sources/frobenius_PROOF.md.txt"
+    },
+    {
+      "path": "05-knowledge/results/session143_frobenius_magic_followup_20261103/producer/check_bridge.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_frobenius_magic_followup_20261103/producer/check_bridge.py"
+    }
+  ],
+  "magic square sixteen elliptic": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-quartic-elliptic/audit.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-quartic-elliptic/audit.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md"
+    },
+    {
+      "path": "05-knowledge/results/square_sum_archive_stability_20261102/RECOVERY.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_archive_stability_20261102/RECOVERY.md"
+    },
+    {
+      "path": "05-knowledge/results/session60_six_seven_geometry_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session60_six_seven_geometry_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session60_six_seven_geometry_20261025/outer-picard/LOWER_BOUND.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session60_six_seven_geometry_20261025/outer-picard/LOWER_BOUND.md"
+    },
+    {
+      "path": "05-knowledge/results/session60_six_seven_geometry_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session60_six_seven_geometry_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_gale_cube_20261025/COMBINATORIAL_BRIDGES.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_gale_cube_20261025/COMBINATORIAL_BRIDGES.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_gale_cube_20261025/BRANCH_CUBE_AND_DOUBLE_COVER.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_gale_cube_20261025/BRANCH_CUBE_AND_DOUBLE_COVER.md"
+    }
+  ],
+  "eight square rational Auel": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/REVIEW.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/REVIEW.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-geometry-variant/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-geometry-variant/AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/sources/S57_synthesis.md"
+    },
+    {
+      "path": "05-knowledge/results/session59_f1_geometry_and_information_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session59_f1_geometry_and_information_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/external_source_checks.json",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/external_source_checks.json"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_geometry_20261025/characters/CHARACTER_SEXTICS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_geometry_20261025/characters/CHARACTER_SEXTICS.md"
+    },
+    {
+      "path": "05-knowledge/results/six_seven_gale_cube_20261025/BRANCH_CUBE_AND_DOUBLE_COVER.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/six_seven_gale_cube_20261025/BRANCH_CUBE_AND_DOUBLE_COVER.md"
+    },
+    {
+      "path": "05-knowledge/results/session55_parker_fields_integer_lifts_20261025/recovered/ATLAS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session55_parker_fields_integer_lifts_20261025/recovered/ATLAS.md"
+    }
+  ],
+  "magic square root cover": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-geometry-variant/audit.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-geometry-variant/audit.py"
+    },
+    {
+      "path": "01-canon/theorems/THM-4765-quadratic-twists-of-a-square-root-cover-average-to-the-branch-complement.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-4765-quadratic-twists-of-a-square-root-cover-average-to-the-branch-complement.md"
+    },
+    {
+      "path": "05-knowledge/results/session124_recursive_square_prefix_20261031/audit_independent.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session124_recursive_square_prefix_20261031/audit_independent.py"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/SYNTHESIS.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/magic_cycle/THEOREM.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/SYNTHESIS_CHECKPOINT2.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/SYNTHESIS_CHECKPOINT2.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/REPORT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/audit-carriers/REPORT.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/ap-biclique-bridge/REPORT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/ap-biclique-bridge/REPORT.md"
+    },
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/biclique-bridge/THEOREM.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/biclique-bridge/THEOREM.md"
+    }
+  ],
+  "Fourier Hamiltonian even linear forest tournament": [
+    {
+      "path": "05-knowledge/results/tournament_cut_fourier_squares_20261020/FOURIER_MODES_AND_COMMUTING_SQUARES.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/tournament_cut_fourier_squares_20261020/FOURIER_MODES_AND_COMMUTING_SQUARES.md"
+    },
+    {
+      "path": "04-computation/tiling_fourier.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/tiling_fourier.py"
+    },
+    {
+      "path": "05-knowledge/results/tiling_fourier.out",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/tiling_fourier.out"
+    },
+    {
+      "path": "05-knowledge/results/primegame_port_spectrum_20261103/FOREST_RESPONSE_RECURRENCE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/primegame_port_spectrum_20261103/FOREST_RESPONSE_RECURRENCE.md"
+    },
+    {
+      "path": "04-computation/tournament_matrix_expansion_atlas_codex_s212.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/tournament_matrix_expansion_atlas_codex_s212.py"
+    },
+    {
+      "path": "05-knowledge/results/clock_even_guarded_composition_20261026/THEORY.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/clock_even_guarded_composition_20261026/THEORY.md"
+    },
+    {
+      "path": "05-knowledge/results/tournament_matrix_expansion_atlas_codex_s212.out",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/tournament_matrix_expansion_atlas_codex_s212.out"
+    },
+    {
+      "path": "05-knowledge/results/session145_endpoint_fence_ramsey_20261103/carrier/sources/FOREST_RESPONSE_RECURRENCE.md.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session145_endpoint_fence_ramsey_20261103/carrier/sources/FOREST_RESPONSE_RECURRENCE.md.txt"
+    }
+  ],
+  "Walsh spectrum Hamiltonian path tournament": [
+    {
+      "path": "01-canon/theorems/THM-848-hamiltonian-path-walsh-needle-stalk.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-848-hamiltonian-path-walsh-needle-stalk.md"
+    },
+    {
+      "path": "05-knowledge/results/tournament_cut_fourier_squares_20261020/check_fourier_squares.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/tournament_cut_fourier_squares_20261020/check_fourier_squares.py"
+    },
+    {
+      "path": "07-reflections/repo-as-tournament.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/repo-as-tournament.md"
+    },
+    {
+      "path": "07-reflections/riemann-zeta-tournament.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/riemann-zeta-tournament.md"
+    },
+    {
+      "path": "04-computation/infinite_tournament_s339.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/infinite_tournament_s339.py"
+    },
+    {
+      "path": "03-artifacts/tournament-theory-unified.html",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/03-artifacts/tournament-theory-unified.html"
+    },
+    {
+      "path": "07-reflections/tournament-compression-and-beyond.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/07-reflections/tournament-compression-and-beyond.md"
+    },
+    {
+      "path": "04-computation/tournament_toys_s315.py",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/04-computation/tournament_toys_s315.py"
+    }
+  ],
+  "magic square genus 49": [
+    {
+      "path": "05-knowledge/results/session57_square_sum_magic_paths_20261025/integer-bicliques/REPORT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session57_square_sum_magic_paths_20261025/integer-bicliques/REPORT.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/REVIEW.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent/REVIEW.md"
+    },
+    {
+      "path": "05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent_checkpoint1/REVIEW.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session143_magic_square_cyclic_bridges_20261103/independent_checkpoint1/REVIEW.md"
+    },
+    {
+      "path": "05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/square_sum_archive_stability_20261102/CATALOG.md"
+    },
+    {
+      "path": "01-canon/theorems/THM-5134-f1-local-densities-at-every-odd-modulus-prime-power-factor-and-the-four-square-singular-series.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/theorems/THM-5134-f1-local-densities-at-every-odd-modulus-prime-power-factor-and-the-four-square-singular-series.md"
+    },
+    {
+      "path": "05-knowledge/results/session60_six_seven_geometry_20261025/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session60_six_seven_geometry_20261025/README.md"
+    },
+    {
+      "path": "05-knowledge/results/session60_six_seven_geometry_20261025/audits/final/AUDIT.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session60_six_seven_geometry_20261025/audits/final/AUDIT.md"
+    },
+    {
+      "path": "05-knowledge/results/session60_six_seven_geometry_20261025/SYNTHESIS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session60_six_seven_geometry_20261025/SYNTHESIS.md"
+    }
+  ],
+  "magic square pinned line Faltings": [],
+  "marked endpoint determinant odd circuits": [
+    {
+      "path": "01-canon/ACTIVE-GUARDRAILS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/01-canon/ACTIVE-GUARDRAILS.md"
+    },
+    {
+      "path": "00-navigation/CURRENT-FRONTIER.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/CURRENT-FRONTIER.md"
+    },
+    {
+      "path": "00-navigation/METAGRAPH-ATLAS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/00-navigation/METAGRAPH-ATLAS.md"
+    },
+    {
+      "path": "05-knowledge/results/aliquot_66_five_fifteen_20261028/ATLAS.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/aliquot_66_five_fifteen_20261028/ATLAS.md"
+    },
+    {
+      "path": "05-knowledge/hypotheses/HYP-8846-lrc14-pointed-plane-transport.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/hypotheses/HYP-8846-lrc14-pointed-plane-transport.md"
+    },
+    {
+      "path": "05-knowledge/results/cubic_adelic_20261016e.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/cubic_adelic_20261016e.md"
+    },
+    {
+      "path": "05-knowledge/results/collatz_torsion_mod8_channels_20261203/README.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/collatz_torsion_mod8_channels_20261203/README.md"
+    },
+    {
+      "path": "05-knowledge/results/moore_signed_prime_involutions_20261129/MOORE.md",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/moore_signed_prime_involutions_20261129/MOORE.md"
+    }
+  ],
+  "magic square genus 5 six radicals": [
+    {
+      "path": "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/reflections_universe.txt"
+    },
+    {
+      "path": "05-knowledge/results/reciprocal_lucas_carriers_20261028/recovery.json",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/reciprocal_lucas_carriers_20261028/recovery.json"
+    },
+    {
+      "path": "05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt",
+      "url": "https://github.com/eliottcassidy2000/math/blob/69b275a9c7ef19ee92f412208ef8daa758cb1c05/05-knowledge/results/session68_tournament_composition_classification_20261026/session68-arithmetic/theorems_universe.txt"
+    }
+  ]
+}
