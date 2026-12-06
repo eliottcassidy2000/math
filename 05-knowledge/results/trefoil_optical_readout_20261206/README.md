@@ -1,0 +1,21 @@
+# Optical trefoils and a constant-Hamilton tournament braid
+
+This extends the repository's [score/circulation trefoil](../micro_macro_descent_atlas_20261205/THE-TREFOIL-IN-SCORE-AND-CIRCULATION-SPACE.md). The new construction keeps a fixed directed tournament with strictly positive weights and an exactly constant weighted Hamilton total.
+
+## A path-based pair of views
+
+Mark a source $r$ in a four-vertex tournament; its other vertices form the directed cycle $0\to1\to2\to0$. Write $s_i>0$ for the spoke $r\to i$, and $w_i>0$ for the rim edge $i\to i+1$. The three possible Hamilton paths all begin at $r$, and the one whose first step goes to $i$ weighs $a_i=s_iw_iw_{i+1}$ (product of edge weights). Thus the paired local view $(s_i,a_i)$ reads a spoke and the Hamilton route it launches.
+
+Conversely any strictly positive $s_i,a_i$ arise from this fixed orientation. Put $b_i=a_i/s_i$ and take $w_i=\sqrt{b_i b_{i-1}/b_{i+1}}$, with indices modulo three. In particular set $s_i=1+\epsilon\Re z_i,\ a_i=1+\epsilon\Im z_i$ for three bounded centered complex views $z_i$, taking $\epsilon>0$ small enough. Both totals stay exactly 3, including the weighted Hamilton count $\sum_i a_i$. Every sufficiently small centered complex view chart therefore has a positive-weight realization, with no arc reversal.
+
+## Three things not to conflate
+
+1. **The locus of collisions.** Forget which vertex supplied each paired view, keeping their unordered triple. The cubic is $X^3+pX+q$. A collision is $-4p^3-27q^2=0$; its parametrization is $p=-3t^2,\ q=2t^3$, from the repeated root $t$. On a small sphere about the origin the modulus of $t$ is fixed. Its phase winds the two coordinates twice and three times: the trefoil is the link of this collision locus. A parallel derivation and a different physical realization, via three complex eigenvalues, appear in [Patil et al., Nature](https://harrislab.yale.edu/files/publications/2021/41586-2022.pdf).
+2. **A braid around the collisions.** On the collision-free axis $p=0$, take $z_j(t)=\exp(i(kt+2\pi j)/3)$, $0\le t\le2\pi$. The endpoint permutation is $j\mapsto j+k\bmod3$; the discriminant winds $2k$ times. The closed braid is $T(3,k)$ for the positive examples. In particular $k=1$ and $k=4$ give the very same endpoint permutation, with weighted Hamilton total 3 throughout, but closures that are an unknot and a nontrivial torus knot, respectively. The winding distinguishes them; the visible permutation does not. The $k=-2$ example is a mirror trefoil with the same endpoint permutation. The included script checks the weighted realization and all three windings.
+3. **The direction of the rim.** If the observer still knows the directed cyclic order, the quotient on the three slots is $C_3$, not $S_3$. Equivalently keep the alternating Vandermonde $v=\prod_{i<j}(z_i-z_j)$ as well as $p,q$, with $v^2=-4p^3-27q^2$. Odd exchanges change the sign of $v$. The collision-free cyclic-order chart is a two-sheeted cover of the unordered chart; a meridian switches sheets. This is the specific observable that distinguishes retaining orientation from forgetting vertex ownership altogether.
+
+## What the hologram actually does
+
+The [intensity-caustic experiment](https://journals.aps.org/prl/accepted/10.1103/mfzh-6ssx) puts a bright ridge along a trefoil designed in physical space. The optics **does not** trace the roots of a tournament cubic. An exact intermediary is the older [Milnor-polynomial optical model](https://cpl.iphy.ac.cn/fileCPL/journal/article/cpl/html/2022/0256-307X/0256-307X-2022-39-10-104101.html): there the trefoil is a phase-vortex zero line, obtained from the same $(2,3)$ polynomial on a three-sphere by projection. So the tournament discriminant is literally the same algebraic knot model as the dark-vortex construction; the bright caustic is another way to render that knot in space. A continuous discriminant phase or signed Vandermonde is the useful extra readout here, not brightness, endpoint relabeling, or scalar Hamilton count alone.
+
+This supplies a constant-height test for hidden continuation data. It does not identify the ordinary discrete tournament metagraph with a braid space or construct a new unweighted Chan–Pak count.
