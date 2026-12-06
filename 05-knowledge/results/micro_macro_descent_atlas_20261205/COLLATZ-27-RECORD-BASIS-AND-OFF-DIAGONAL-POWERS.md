@@ -4,7 +4,7 @@ Merge the [Berggren edge-transport work](../collatz_mod6_20260921_berggren_edge_
 
 ## 1. Which kind of record should a proof start from?
 
-Write C for the ordinary map, T for the shortcut map (3n+1)/2 on odd n and n/2 on even n, and U for the odd-to-odd map (3n+1)/2^v, with v the exact valuation. Compare ordinary time to first 1, ordinary first-drop time, and the odd landing point of the first drop (for odd starts):
+Write C for the ordinary map, T for the shortcut map (3n+1)/2 on odd n and n/2 on even n, and U for the odd-to-odd map (3n+1)/2^v, with v the exact valuation. Compare ordinary time to first 1, ordinary first-drop time, and the landing point of the first drop:
 
 | Start | Ordinary time to 1 | Ordinary first drop | First drop |
 |---:|---:|---:|---:|
@@ -15,7 +15,7 @@ Write C for the ordinary map, T for the shortcut map (3n+1)/2 on odd n and n/2 o
 |41|109|3|31|
 |54|112|1|27|
 |73|115|3|55|
-|703|170|132|593|
+|703|170|132|628|
 
 For 27 the ordinary peak is 9,232, and the elapsed time is 70 shortcuts or 41 odd-to-odd jumps. Its first drop is after 59 shortcuts or 37 odd-to-odd jumps. Ordinary first-drop times count the shortcut odd step as two ordinary steps; e.g. the descent of 3 first reaches an even integer 2, and its odd-to-odd landing below 3 is instead 1. The table reports the first integer (even or odd) below the start.
 
