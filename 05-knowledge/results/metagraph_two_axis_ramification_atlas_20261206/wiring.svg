@@ -1,0 +1,404 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="578" viewBox="0 0 552 578">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="sans-serif" fill="#192e42" text-anchor="middle">
+<text x="276" y="19" font-weight="bold">Order six: count-pair wiring</text>
+<text x="71.5" y="48" font-size="11">1</text>
+<text x="41" y="75" font-size="11">1</text>
+<rect x="59" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 9: blue 0, black 0</title></rect>
+<rect x="159" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 15: blue 0, black 0</title></rect>
+<rect x="234" y="59" width="24" height="24" fill="#8dbaf0"><title>1 to 17: blue 1, black 0</title></rect>
+<rect x="259" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 19: blue 0, black 0</title></rect>
+<rect x="284" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 23: blue 0, black 0</title></rect>
+<rect x="309" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 25: blue 0, black 0</title></rect>
+<rect x="334" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 29: blue 0, black 0</title></rect>
+<rect x="384" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 31: blue 0, black 0</title></rect>
+<rect x="409" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 33: blue 0, black 0</title></rect>
+<rect x="434" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 37: blue 0, black 0</title></rect>
+<rect x="459" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="59" width="24" height="24" fill="#f2f4f7"><title>1 to 45: blue 0, black 0</title></rect>
+<text x="96.5" y="48" font-size="11">3</text>
+<text x="41" y="100" font-size="11">3</text>
+<rect x="59" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 9: blue 0, black 0</title></rect>
+<rect x="159" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="84" width="24" height="24" fill="#333b47"><title>3 to 15: blue 0, black 2</title></rect>
+<rect x="234" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 17: blue 0, black 0</title></rect>
+<rect x="259" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 19: blue 0, black 0</title></rect>
+<rect x="284" y="84" width="24" height="24" fill="#333b47"><title>3 to 23: blue 0, black 2</title></rect>
+<rect x="309" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 25: blue 0, black 0</title></rect>
+<rect x="334" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 29: blue 0, black 0</title></rect>
+<rect x="384" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 31: blue 0, black 0</title></rect>
+<rect x="409" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 33: blue 0, black 0</title></rect>
+<rect x="434" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 37: blue 0, black 0</title></rect>
+<rect x="459" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="84" width="24" height="24" fill="#f2f4f7"><title>3 to 45: blue 0, black 0</title></rect>
+<text x="121.5" y="48" font-size="11">5</text>
+<text x="41" y="125" font-size="11">5</text>
+<rect x="59" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 9: blue 0, black 0</title></rect>
+<rect x="159" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="109" width="24" height="24" fill="#333b47"><title>5 to 15: blue 0, black 2</title></rect>
+<rect x="234" y="109" width="24" height="24" fill="#333b47"><title>5 to 17: blue 0, black 2</title></rect>
+<rect x="259" y="109" width="24" height="24" fill="#333b47"><title>5 to 19: blue 0, black 2</title></rect>
+<rect x="284" y="109" width="24" height="24" fill="#333b47"><title>5 to 23: blue 0, black 2</title></rect>
+<rect x="309" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 25: blue 0, black 0</title></rect>
+<rect x="334" y="109" width="24" height="24" fill="#333b47"><title>5 to 27: blue 0, black 2</title></rect>
+<rect x="359" y="109" width="24" height="24" fill="#8dbaf0"><title>5 to 29: blue 2, black 0</title></rect>
+<rect x="384" y="109" width="24" height="24" fill="#333b47"><title>5 to 31: blue 0, black 2</title></rect>
+<rect x="409" y="109" width="24" height="24" fill="#8dbaf0"><title>5 to 33: blue 1, black 0</title></rect>
+<rect x="434" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 37: blue 0, black 0</title></rect>
+<rect x="459" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="109" width="24" height="24" fill="#f2f4f7"><title>5 to 45: blue 0, black 0</title></rect>
+<text x="146.5" y="48" font-size="11">9</text>
+<text x="41" y="150" font-size="11">9</text>
+<rect x="59" y="134" width="24" height="24" fill="#f2f4f7"><title>9 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="134" width="24" height="24" fill="#f2f4f7"><title>9 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="134" width="24" height="24" fill="#f2f4f7"><title>9 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="134" width="24" height="24" fill="#f2f4f7"><title>9 to 9: blue 0, black 0</title></rect>
+<rect x="159" y="134" width="24" height="24" fill="#f2f4f7"><title>9 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="134" width="24" height="24" fill="#f2f4f7"><title>9 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="134" width="24" height="24" fill="#333b47"><title>9 to 15: blue 0, black 4</title></rect>
+<rect x="234" y="134" width="24" height="24" fill="#5479ac"><title>9 to 17: blue 1, black 4</title></rect>
+<rect x="259" y="134" width="24" height="24" fill="#333b47"><title>9 to 19: blue 0, black 2</title></rect>
+<rect x="284" y="134" width="24" height="24" fill="#333b47"><title>9 to 23: blue 0, black 2</title></rect>
+<rect x="309" y="134" width="24" height="24" fill="#333b47"><title>9 to 25: blue 0, black 2</title></rect>
+<rect x="334" y="134" width="24" height="24" fill="#333b47"><title>9 to 27: blue 0, black 2</title></rect>
+<rect x="359" y="134" width="24" height="24" fill="#333b47"><title>9 to 29: blue 0, black 10</title></rect>
+<rect x="384" y="134" width="24" height="24" fill="#333b47"><title>9 to 31: blue 0, black 4</title></rect>
+<rect x="409" y="134" width="24" height="24" fill="#333b47"><title>9 to 33: blue 0, black 2</title></rect>
+<rect x="434" y="134" width="24" height="24" fill="#333b47"><title>9 to 37: blue 0, black 4</title></rect>
+<rect x="459" y="134" width="24" height="24" fill="#f2f4f7"><title>9 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="134" width="24" height="24" fill="#f2f4f7"><title>9 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="134" width="24" height="24" fill="#f2f4f7"><title>9 to 45: blue 0, black 0</title></rect>
+<text x="171.5" y="48" font-size="11">11</text>
+<text x="41" y="175" font-size="11">11</text>
+<rect x="59" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 9: blue 0, black 0</title></rect>
+<rect x="159" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 15: blue 0, black 0</title></rect>
+<rect x="234" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 17: blue 0, black 0</title></rect>
+<rect x="259" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 19: blue 0, black 0</title></rect>
+<rect x="284" y="159" width="24" height="24" fill="#333b47"><title>11 to 23: blue 0, black 6</title></rect>
+<rect x="309" y="159" width="24" height="24" fill="#333b47"><title>11 to 25: blue 0, black 2</title></rect>
+<rect x="334" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="159" width="24" height="24" fill="#333b47"><title>11 to 29: blue 0, black 4</title></rect>
+<rect x="384" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 31: blue 0, black 0</title></rect>
+<rect x="409" y="159" width="24" height="24" fill="#333b47"><title>11 to 33: blue 0, black 2</title></rect>
+<rect x="434" y="159" width="24" height="24" fill="#333b47"><title>11 to 37: blue 0, black 8</title></rect>
+<rect x="459" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="159" width="24" height="24" fill="#f2f4f7"><title>11 to 45: blue 0, black 0</title></rect>
+<text x="196.5" y="48" font-size="11">13</text>
+<text x="41" y="200" font-size="11">13</text>
+<rect x="59" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 9: blue 0, black 0</title></rect>
+<rect x="159" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 15: blue 0, black 0</title></rect>
+<rect x="234" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 17: blue 0, black 0</title></rect>
+<rect x="259" y="184" width="24" height="24" fill="#333b47"><title>13 to 19: blue 0, black 2</title></rect>
+<rect x="284" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 23: blue 0, black 0</title></rect>
+<rect x="309" y="184" width="24" height="24" fill="#333b47"><title>13 to 25: blue 0, black 4</title></rect>
+<rect x="334" y="184" width="24" height="24" fill="#333b47"><title>13 to 27: blue 0, black 2</title></rect>
+<rect x="359" y="184" width="24" height="24" fill="#333b47"><title>13 to 29: blue 0, black 2</title></rect>
+<rect x="384" y="184" width="24" height="24" fill="#333b47"><title>13 to 31: blue 0, black 2</title></rect>
+<rect x="409" y="184" width="24" height="24" fill="#333b47"><title>13 to 33: blue 0, black 6</title></rect>
+<rect x="434" y="184" width="24" height="24" fill="#333b47"><title>13 to 37: blue 0, black 8</title></rect>
+<rect x="459" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="184" width="24" height="24" fill="#f2f4f7"><title>13 to 45: blue 0, black 0</title></rect>
+<text x="221.5" y="48" font-size="11">15</text>
+<text x="41" y="225" font-size="11">15</text>
+<rect x="59" y="209" width="24" height="24" fill="#f2f4f7"><title>15 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="209" width="24" height="24" fill="#333b47"><title>15 to 3: blue 0, black 2</title></rect>
+<rect x="109" y="209" width="24" height="24" fill="#333b47"><title>15 to 5: blue 0, black 2</title></rect>
+<rect x="134" y="209" width="24" height="24" fill="#333b47"><title>15 to 9: blue 0, black 4</title></rect>
+<rect x="159" y="209" width="24" height="24" fill="#f2f4f7"><title>15 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="209" width="24" height="24" fill="#f2f4f7"><title>15 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="209" width="24" height="24" fill="#333b47"><title>15 to 15: blue 0, black 4</title></rect>
+<rect x="234" y="209" width="24" height="24" fill="#f2f4f7"><title>15 to 17: blue 0, black 0</title></rect>
+<rect x="259" y="209" width="24" height="24" fill="#333b47"><title>15 to 19: blue 0, black 2</title></rect>
+<rect x="284" y="209" width="24" height="24" fill="#333b47"><title>15 to 23: blue 0, black 4</title></rect>
+<rect x="309" y="209" width="24" height="24" fill="#333b47"><title>15 to 25: blue 0, black 2</title></rect>
+<rect x="334" y="209" width="24" height="24" fill="#333b47"><title>15 to 27: blue 0, black 2</title></rect>
+<rect x="359" y="209" width="24" height="24" fill="#333b47"><title>15 to 29: blue 0, black 6</title></rect>
+<rect x="384" y="209" width="24" height="24" fill="#333b47"><title>15 to 31: blue 0, black 4</title></rect>
+<rect x="409" y="209" width="24" height="24" fill="#333b47"><title>15 to 33: blue 0, black 6</title></rect>
+<rect x="434" y="209" width="24" height="24" fill="#333b47"><title>15 to 37: blue 0, black 8</title></rect>
+<rect x="459" y="209" width="24" height="24" fill="#f2f4f7"><title>15 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="209" width="24" height="24" fill="#f2f4f7"><title>15 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="209" width="24" height="24" fill="#f2f4f7"><title>15 to 45: blue 0, black 0</title></rect>
+<text x="246.5" y="48" font-size="11">17</text>
+<text x="41" y="250" font-size="11">17</text>
+<rect x="59" y="234" width="24" height="24" fill="#8dbaf0"><title>17 to 1: blue 1, black 0</title></rect>
+<rect x="84" y="234" width="24" height="24" fill="#f2f4f7"><title>17 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="234" width="24" height="24" fill="#333b47"><title>17 to 5: blue 0, black 2</title></rect>
+<rect x="134" y="234" width="24" height="24" fill="#5479ac"><title>17 to 9: blue 1, black 4</title></rect>
+<rect x="159" y="234" width="24" height="24" fill="#f2f4f7"><title>17 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="234" width="24" height="24" fill="#f2f4f7"><title>17 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="234" width="24" height="24" fill="#f2f4f7"><title>17 to 15: blue 0, black 0</title></rect>
+<rect x="234" y="234" width="24" height="24" fill="#5479ac"><title>17 to 17: blue 2, black 4</title></rect>
+<rect x="259" y="234" width="24" height="24" fill="#333b47"><title>17 to 19: blue 0, black 2</title></rect>
+<rect x="284" y="234" width="24" height="24" fill="#333b47"><title>17 to 23: blue 0, black 6</title></rect>
+<rect x="309" y="234" width="24" height="24" fill="#f2f4f7"><title>17 to 25: blue 0, black 0</title></rect>
+<rect x="334" y="234" width="24" height="24" fill="#333b47"><title>17 to 27: blue 0, black 2</title></rect>
+<rect x="359" y="234" width="24" height="24" fill="#8dbaf0"><title>17 to 29: blue 2, black 0</title></rect>
+<rect x="384" y="234" width="24" height="24" fill="#333b47"><title>17 to 31: blue 0, black 2</title></rect>
+<rect x="409" y="234" width="24" height="24" fill="#8dbaf0"><title>17 to 33: blue 3, black 0</title></rect>
+<rect x="434" y="234" width="24" height="24" fill="#5479ac"><title>17 to 37: blue 1, black 2</title></rect>
+<rect x="459" y="234" width="24" height="24" fill="#f2f4f7"><title>17 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="234" width="24" height="24" fill="#f2f4f7"><title>17 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="234" width="24" height="24" fill="#f2f4f7"><title>17 to 45: blue 0, black 0</title></rect>
+<text x="271.5" y="48" font-size="11">19</text>
+<text x="41" y="275" font-size="11">19</text>
+<rect x="59" y="259" width="24" height="24" fill="#f2f4f7"><title>19 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="259" width="24" height="24" fill="#f2f4f7"><title>19 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="259" width="24" height="24" fill="#333b47"><title>19 to 5: blue 0, black 2</title></rect>
+<rect x="134" y="259" width="24" height="24" fill="#333b47"><title>19 to 9: blue 0, black 2</title></rect>
+<rect x="159" y="259" width="24" height="24" fill="#f2f4f7"><title>19 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="259" width="24" height="24" fill="#333b47"><title>19 to 13: blue 0, black 2</title></rect>
+<rect x="209" y="259" width="24" height="24" fill="#333b47"><title>19 to 15: blue 0, black 2</title></rect>
+<rect x="234" y="259" width="24" height="24" fill="#333b47"><title>19 to 17: blue 0, black 2</title></rect>
+<rect x="259" y="259" width="24" height="24" fill="#333b47"><title>19 to 19: blue 0, black 4</title></rect>
+<rect x="284" y="259" width="24" height="24" fill="#333b47"><title>19 to 23: blue 0, black 2</title></rect>
+<rect x="309" y="259" width="24" height="24" fill="#333b47"><title>19 to 25: blue 0, black 2</title></rect>
+<rect x="334" y="259" width="24" height="24" fill="#f2f4f7" stroke="#d14226" stroke-width="2"><title>19 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="259" width="24" height="24" fill="#333b47"><title>19 to 29: blue 0, black 4</title></rect>
+<rect x="384" y="259" width="24" height="24" fill="#333b47"><title>19 to 31: blue 0, black 2</title></rect>
+<rect x="409" y="259" width="24" height="24" fill="#333b47"><title>19 to 33: blue 0, black 4</title></rect>
+<rect x="434" y="259" width="24" height="24" fill="#333b47"><title>19 to 37: blue 0, black 10</title></rect>
+<rect x="459" y="259" width="24" height="24" fill="#f2f4f7"><title>19 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="259" width="24" height="24" fill="#f2f4f7"><title>19 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="259" width="24" height="24" fill="#f2f4f7"><title>19 to 45: blue 0, black 0</title></rect>
+<text x="296.5" y="48" font-size="11">23</text>
+<text x="41" y="300" font-size="11">23</text>
+<rect x="59" y="284" width="24" height="24" fill="#f2f4f7"><title>23 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="284" width="24" height="24" fill="#333b47"><title>23 to 3: blue 0, black 2</title></rect>
+<rect x="109" y="284" width="24" height="24" fill="#333b47"><title>23 to 5: blue 0, black 2</title></rect>
+<rect x="134" y="284" width="24" height="24" fill="#333b47"><title>23 to 9: blue 0, black 2</title></rect>
+<rect x="159" y="284" width="24" height="24" fill="#333b47"><title>23 to 11: blue 0, black 6</title></rect>
+<rect x="184" y="284" width="24" height="24" fill="#f2f4f7"><title>23 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="284" width="24" height="24" fill="#333b47"><title>23 to 15: blue 0, black 4</title></rect>
+<rect x="234" y="284" width="24" height="24" fill="#333b47"><title>23 to 17: blue 0, black 6</title></rect>
+<rect x="259" y="284" width="24" height="24" fill="#333b47"><title>23 to 19: blue 0, black 2</title></rect>
+<rect x="284" y="284" width="24" height="24" fill="#333b47"><title>23 to 23: blue 0, black 12</title></rect>
+<rect x="309" y="284" width="24" height="24" fill="#333b47"><title>23 to 25: blue 0, black 4</title></rect>
+<rect x="334" y="284" width="24" height="24" fill="#f2f4f7"><title>23 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="284" width="24" height="24" fill="#333b47"><title>23 to 29: blue 0, black 10</title></rect>
+<rect x="384" y="284" width="24" height="24" fill="#333b47"><title>23 to 31: blue 0, black 6</title></rect>
+<rect x="409" y="284" width="24" height="24" fill="#333b47"><title>23 to 33: blue 0, black 10</title></rect>
+<rect x="434" y="284" width="24" height="24" fill="#333b47"><title>23 to 37: blue 0, black 20</title></rect>
+<rect x="459" y="284" width="24" height="24" fill="#f2f4f7"><title>23 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="284" width="24" height="24" fill="#333b47"><title>23 to 43: blue 0, black 4</title></rect>
+<rect x="509" y="284" width="24" height="24" fill="#333b47"><title>23 to 45: blue 0, black 2</title></rect>
+<text x="321.5" y="48" font-size="11">25</text>
+<text x="41" y="325" font-size="11">25</text>
+<rect x="59" y="309" width="24" height="24" fill="#f2f4f7"><title>25 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="309" width="24" height="24" fill="#f2f4f7"><title>25 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="309" width="24" height="24" fill="#f2f4f7"><title>25 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="309" width="24" height="24" fill="#333b47"><title>25 to 9: blue 0, black 2</title></rect>
+<rect x="159" y="309" width="24" height="24" fill="#333b47"><title>25 to 11: blue 0, black 2</title></rect>
+<rect x="184" y="309" width="24" height="24" fill="#333b47"><title>25 to 13: blue 0, black 4</title></rect>
+<rect x="209" y="309" width="24" height="24" fill="#333b47"><title>25 to 15: blue 0, black 2</title></rect>
+<rect x="234" y="309" width="24" height="24" fill="#f2f4f7"><title>25 to 17: blue 0, black 0</title></rect>
+<rect x="259" y="309" width="24" height="24" fill="#333b47"><title>25 to 19: blue 0, black 2</title></rect>
+<rect x="284" y="309" width="24" height="24" fill="#333b47"><title>25 to 23: blue 0, black 4</title></rect>
+<rect x="309" y="309" width="24" height="24" fill="#333b47"><title>25 to 25: blue 0, black 8</title></rect>
+<rect x="334" y="309" width="24" height="24" fill="#f2f4f7"><title>25 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="309" width="24" height="24" fill="#333b47"><title>25 to 29: blue 0, black 2</title></rect>
+<rect x="384" y="309" width="24" height="24" fill="#333b47"><title>25 to 31: blue 0, black 2</title></rect>
+<rect x="409" y="309" width="24" height="24" fill="#333b47"><title>25 to 33: blue 0, black 6</title></rect>
+<rect x="434" y="309" width="24" height="24" fill="#333b47"><title>25 to 37: blue 0, black 10</title></rect>
+<rect x="459" y="309" width="24" height="24" fill="#333b47"><title>25 to 41: blue 0, black 2</title></rect>
+<rect x="484" y="309" width="24" height="24" fill="#333b47"><title>25 to 43: blue 0, black 4</title></rect>
+<rect x="509" y="309" width="24" height="24" fill="#f2f4f7"><title>25 to 45: blue 0, black 0</title></rect>
+<text x="346.5" y="48" font-size="11">27</text>
+<text x="41" y="350" font-size="11">27</text>
+<rect x="59" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="334" width="24" height="24" fill="#333b47"><title>27 to 5: blue 0, black 2</title></rect>
+<rect x="134" y="334" width="24" height="24" fill="#333b47"><title>27 to 9: blue 0, black 2</title></rect>
+<rect x="159" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="334" width="24" height="24" fill="#333b47"><title>27 to 13: blue 0, black 2</title></rect>
+<rect x="209" y="334" width="24" height="24" fill="#333b47"><title>27 to 15: blue 0, black 2</title></rect>
+<rect x="234" y="334" width="24" height="24" fill="#333b47"><title>27 to 17: blue 0, black 2</title></rect>
+<rect x="259" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 19: blue 0, black 0</title></rect>
+<rect x="284" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 23: blue 0, black 0</title></rect>
+<rect x="309" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 25: blue 0, black 0</title></rect>
+<rect x="334" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="334" width="24" height="24" fill="#333b47"><title>27 to 29: blue 0, black 2</title></rect>
+<rect x="384" y="334" width="24" height="24" fill="#333b47"><title>27 to 31: blue 0, black 2</title></rect>
+<rect x="409" y="334" width="24" height="24" fill="#333b47"><title>27 to 33: blue 0, black 2</title></rect>
+<rect x="434" y="334" width="24" height="24" fill="#333b47"><title>27 to 37: blue 0, black 2</title></rect>
+<rect x="459" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 41: blue 0, black 0</title></rect>
+<rect x="484" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 43: blue 0, black 0</title></rect>
+<rect x="509" y="334" width="24" height="24" fill="#f2f4f7"><title>27 to 45: blue 0, black 0</title></rect>
+<text x="371.5" y="48" font-size="11">29</text>
+<text x="41" y="375" font-size="11">29</text>
+<rect x="59" y="359" width="24" height="24" fill="#f2f4f7"><title>29 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="359" width="24" height="24" fill="#f2f4f7"><title>29 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="359" width="24" height="24" fill="#8dbaf0"><title>29 to 5: blue 2, black 0</title></rect>
+<rect x="134" y="359" width="24" height="24" fill="#333b47"><title>29 to 9: blue 0, black 10</title></rect>
+<rect x="159" y="359" width="24" height="24" fill="#333b47"><title>29 to 11: blue 0, black 4</title></rect>
+<rect x="184" y="359" width="24" height="24" fill="#333b47"><title>29 to 13: blue 0, black 2</title></rect>
+<rect x="209" y="359" width="24" height="24" fill="#333b47"><title>29 to 15: blue 0, black 6</title></rect>
+<rect x="234" y="359" width="24" height="24" fill="#8dbaf0"><title>29 to 17: blue 2, black 0</title></rect>
+<rect x="259" y="359" width="24" height="24" fill="#333b47"><title>29 to 19: blue 0, black 4</title></rect>
+<rect x="284" y="359" width="24" height="24" fill="#333b47"><title>29 to 23: blue 0, black 10</title></rect>
+<rect x="309" y="359" width="24" height="24" fill="#333b47"><title>29 to 25: blue 0, black 2</title></rect>
+<rect x="334" y="359" width="24" height="24" fill="#333b47"><title>29 to 27: blue 0, black 2</title></rect>
+<rect x="359" y="359" width="24" height="24" fill="#5479ac"><title>29 to 29: blue 2, black 16</title></rect>
+<rect x="384" y="359" width="24" height="24" fill="#333b47"><title>29 to 31: blue 0, black 8</title></rect>
+<rect x="409" y="359" width="24" height="24" fill="#5479ac"><title>29 to 33: blue 1, black 10</title></rect>
+<rect x="434" y="359" width="24" height="24" fill="#5479ac"><title>29 to 37: blue 2, black 22</title></rect>
+<rect x="459" y="359" width="24" height="24" fill="#8dbaf0"><title>29 to 41: blue 3, black 0</title></rect>
+<rect x="484" y="359" width="24" height="24" fill="#333b47"><title>29 to 43: blue 0, black 4</title></rect>
+<rect x="509" y="359" width="24" height="24" fill="#5479ac"><title>29 to 45: blue 2, black 2</title></rect>
+<text x="396.5" y="48" font-size="11">31</text>
+<text x="41" y="400" font-size="11">31</text>
+<rect x="59" y="384" width="24" height="24" fill="#f2f4f7"><title>31 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="384" width="24" height="24" fill="#f2f4f7"><title>31 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="384" width="24" height="24" fill="#333b47"><title>31 to 5: blue 0, black 2</title></rect>
+<rect x="134" y="384" width="24" height="24" fill="#333b47"><title>31 to 9: blue 0, black 4</title></rect>
+<rect x="159" y="384" width="24" height="24" fill="#f2f4f7"><title>31 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="384" width="24" height="24" fill="#333b47"><title>31 to 13: blue 0, black 2</title></rect>
+<rect x="209" y="384" width="24" height="24" fill="#333b47"><title>31 to 15: blue 0, black 4</title></rect>
+<rect x="234" y="384" width="24" height="24" fill="#333b47"><title>31 to 17: blue 0, black 2</title></rect>
+<rect x="259" y="384" width="24" height="24" fill="#333b47"><title>31 to 19: blue 0, black 2</title></rect>
+<rect x="284" y="384" width="24" height="24" fill="#333b47"><title>31 to 23: blue 0, black 6</title></rect>
+<rect x="309" y="384" width="24" height="24" fill="#333b47"><title>31 to 25: blue 0, black 2</title></rect>
+<rect x="334" y="384" width="24" height="24" fill="#333b47"><title>31 to 27: blue 0, black 2</title></rect>
+<rect x="359" y="384" width="24" height="24" fill="#333b47"><title>31 to 29: blue 0, black 8</title></rect>
+<rect x="384" y="384" width="24" height="24" fill="#333b47"><title>31 to 31: blue 0, black 4</title></rect>
+<rect x="409" y="384" width="24" height="24" fill="#333b47"><title>31 to 33: blue 0, black 4</title></rect>
+<rect x="434" y="384" width="24" height="24" fill="#333b47"><title>31 to 37: blue 0, black 14</title></rect>
+<rect x="459" y="384" width="24" height="24" fill="#333b47"><title>31 to 41: blue 0, black 2</title></rect>
+<rect x="484" y="384" width="24" height="24" fill="#333b47"><title>31 to 43: blue 0, black 4</title></rect>
+<rect x="509" y="384" width="24" height="24" fill="#f2f4f7"><title>31 to 45: blue 0, black 0</title></rect>
+<text x="421.5" y="48" font-size="11">33</text>
+<text x="41" y="425" font-size="11">33</text>
+<rect x="59" y="409" width="24" height="24" fill="#f2f4f7"><title>33 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="409" width="24" height="24" fill="#f2f4f7"><title>33 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="409" width="24" height="24" fill="#8dbaf0"><title>33 to 5: blue 1, black 0</title></rect>
+<rect x="134" y="409" width="24" height="24" fill="#333b47"><title>33 to 9: blue 0, black 2</title></rect>
+<rect x="159" y="409" width="24" height="24" fill="#333b47"><title>33 to 11: blue 0, black 2</title></rect>
+<rect x="184" y="409" width="24" height="24" fill="#333b47"><title>33 to 13: blue 0, black 6</title></rect>
+<rect x="209" y="409" width="24" height="24" fill="#333b47"><title>33 to 15: blue 0, black 6</title></rect>
+<rect x="234" y="409" width="24" height="24" fill="#8dbaf0"><title>33 to 17: blue 3, black 0</title></rect>
+<rect x="259" y="409" width="24" height="24" fill="#333b47"><title>33 to 19: blue 0, black 4</title></rect>
+<rect x="284" y="409" width="24" height="24" fill="#333b47"><title>33 to 23: blue 0, black 10</title></rect>
+<rect x="309" y="409" width="24" height="24" fill="#333b47"><title>33 to 25: blue 0, black 6</title></rect>
+<rect x="334" y="409" width="24" height="24" fill="#333b47"><title>33 to 27: blue 0, black 2</title></rect>
+<rect x="359" y="409" width="24" height="24" fill="#5479ac"><title>33 to 29: blue 1, black 10</title></rect>
+<rect x="384" y="409" width="24" height="24" fill="#333b47"><title>33 to 31: blue 0, black 4</title></rect>
+<rect x="409" y="409" width="24" height="24" fill="#333b47"><title>33 to 33: blue 0, black 20</title></rect>
+<rect x="434" y="409" width="24" height="24" fill="#5479ac"><title>33 to 37: blue 1, black 18</title></rect>
+<rect x="459" y="409" width="24" height="24" fill="#333b47"><title>33 to 41: blue 0, black 4</title></rect>
+<rect x="484" y="409" width="24" height="24" fill="#333b47"><title>33 to 43: blue 0, black 16</title></rect>
+<rect x="509" y="409" width="24" height="24" fill="#5479ac"><title>33 to 45: blue 1, black 4</title></rect>
+<text x="446.5" y="48" font-size="11">37</text>
+<text x="41" y="450" font-size="11">37</text>
+<rect x="59" y="434" width="24" height="24" fill="#f2f4f7"><title>37 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="434" width="24" height="24" fill="#f2f4f7"><title>37 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="434" width="24" height="24" fill="#f2f4f7"><title>37 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="434" width="24" height="24" fill="#333b47"><title>37 to 9: blue 0, black 4</title></rect>
+<rect x="159" y="434" width="24" height="24" fill="#333b47"><title>37 to 11: blue 0, black 8</title></rect>
+<rect x="184" y="434" width="24" height="24" fill="#333b47"><title>37 to 13: blue 0, black 8</title></rect>
+<rect x="209" y="434" width="24" height="24" fill="#333b47"><title>37 to 15: blue 0, black 8</title></rect>
+<rect x="234" y="434" width="24" height="24" fill="#5479ac"><title>37 to 17: blue 1, black 2</title></rect>
+<rect x="259" y="434" width="24" height="24" fill="#333b47"><title>37 to 19: blue 0, black 10</title></rect>
+<rect x="284" y="434" width="24" height="24" fill="#333b47"><title>37 to 23: blue 0, black 20</title></rect>
+<rect x="309" y="434" width="24" height="24" fill="#333b47"><title>37 to 25: blue 0, black 10</title></rect>
+<rect x="334" y="434" width="24" height="24" fill="#333b47"><title>37 to 27: blue 0, black 2</title></rect>
+<rect x="359" y="434" width="24" height="24" fill="#5479ac"><title>37 to 29: blue 2, black 22</title></rect>
+<rect x="384" y="434" width="24" height="24" fill="#333b47"><title>37 to 31: blue 0, black 14</title></rect>
+<rect x="409" y="434" width="24" height="24" fill="#5479ac"><title>37 to 33: blue 1, black 18</title></rect>
+<rect x="434" y="434" width="24" height="24" fill="#333b47"><title>37 to 37: blue 0, black 12</title></rect>
+<rect x="459" y="434" width="24" height="24" fill="#5479ac"><title>37 to 41: blue 1, black 12</title></rect>
+<rect x="484" y="434" width="24" height="24" fill="#333b47"><title>37 to 43: blue 0, black 24</title></rect>
+<rect x="509" y="434" width="24" height="24" fill="#5479ac"><title>37 to 45: blue 2, black 4</title></rect>
+<text x="471.5" y="48" font-size="11">41</text>
+<text x="41" y="475" font-size="11">41</text>
+<rect x="59" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 9: blue 0, black 0</title></rect>
+<rect x="159" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 15: blue 0, black 0</title></rect>
+<rect x="234" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 17: blue 0, black 0</title></rect>
+<rect x="259" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 19: blue 0, black 0</title></rect>
+<rect x="284" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 23: blue 0, black 0</title></rect>
+<rect x="309" y="459" width="24" height="24" fill="#333b47"><title>41 to 25: blue 0, black 2</title></rect>
+<rect x="334" y="459" width="24" height="24" fill="#f2f4f7"><title>41 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="459" width="24" height="24" fill="#8dbaf0"><title>41 to 29: blue 3, black 0</title></rect>
+<rect x="384" y="459" width="24" height="24" fill="#333b47"><title>41 to 31: blue 0, black 2</title></rect>
+<rect x="409" y="459" width="24" height="24" fill="#333b47"><title>41 to 33: blue 0, black 4</title></rect>
+<rect x="434" y="459" width="24" height="24" fill="#5479ac"><title>41 to 37: blue 1, black 12</title></rect>
+<rect x="459" y="459" width="24" height="24" fill="#8dbaf0"><title>41 to 41: blue 2, black 0</title></rect>
+<rect x="484" y="459" width="24" height="24" fill="#333b47"><title>41 to 43: blue 0, black 12</title></rect>
+<rect x="509" y="459" width="24" height="24" fill="#8dbaf0"><title>41 to 45: blue 3, black 0</title></rect>
+<text x="496.5" y="48" font-size="11">43</text>
+<text x="41" y="500" font-size="11">43</text>
+<rect x="59" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 9: blue 0, black 0</title></rect>
+<rect x="159" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 15: blue 0, black 0</title></rect>
+<rect x="234" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 17: blue 0, black 0</title></rect>
+<rect x="259" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 19: blue 0, black 0</title></rect>
+<rect x="284" y="484" width="24" height="24" fill="#333b47"><title>43 to 23: blue 0, black 4</title></rect>
+<rect x="309" y="484" width="24" height="24" fill="#333b47"><title>43 to 25: blue 0, black 4</title></rect>
+<rect x="334" y="484" width="24" height="24" fill="#f2f4f7"><title>43 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="484" width="24" height="24" fill="#333b47"><title>43 to 29: blue 0, black 4</title></rect>
+<rect x="384" y="484" width="24" height="24" fill="#333b47"><title>43 to 31: blue 0, black 4</title></rect>
+<rect x="409" y="484" width="24" height="24" fill="#333b47"><title>43 to 33: blue 0, black 16</title></rect>
+<rect x="434" y="484" width="24" height="24" fill="#333b47"><title>43 to 37: blue 0, black 24</title></rect>
+<rect x="459" y="484" width="24" height="24" fill="#333b47"><title>43 to 41: blue 0, black 12</title></rect>
+<rect x="484" y="484" width="24" height="24" fill="#333b47"><title>43 to 43: blue 0, black 12</title></rect>
+<rect x="509" y="484" width="24" height="24" fill="#333b47"><title>43 to 45: blue 0, black 6</title></rect>
+<text x="521.5" y="48" font-size="11">45</text>
+<text x="41" y="525" font-size="11">45</text>
+<rect x="59" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 1: blue 0, black 0</title></rect>
+<rect x="84" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 3: blue 0, black 0</title></rect>
+<rect x="109" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 5: blue 0, black 0</title></rect>
+<rect x="134" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 9: blue 0, black 0</title></rect>
+<rect x="159" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 11: blue 0, black 0</title></rect>
+<rect x="184" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 13: blue 0, black 0</title></rect>
+<rect x="209" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 15: blue 0, black 0</title></rect>
+<rect x="234" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 17: blue 0, black 0</title></rect>
+<rect x="259" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 19: blue 0, black 0</title></rect>
+<rect x="284" y="509" width="24" height="24" fill="#333b47"><title>45 to 23: blue 0, black 2</title></rect>
+<rect x="309" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 25: blue 0, black 0</title></rect>
+<rect x="334" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 27: blue 0, black 0</title></rect>
+<rect x="359" y="509" width="24" height="24" fill="#5479ac"><title>45 to 29: blue 2, black 2</title></rect>
+<rect x="384" y="509" width="24" height="24" fill="#f2f4f7"><title>45 to 31: blue 0, black 0</title></rect>
+<rect x="409" y="509" width="24" height="24" fill="#5479ac"><title>45 to 33: blue 1, black 4</title></rect>
+<rect x="434" y="509" width="24" height="24" fill="#5479ac"><title>45 to 37: blue 2, black 4</title></rect>
+<rect x="459" y="509" width="24" height="24" fill="#8dbaf0"><title>45 to 41: blue 3, black 0</title></rect>
+<rect x="484" y="509" width="24" height="24" fill="#333b47"><title>45 to 43: blue 0, black 6</title></rect>
+<rect x="509" y="509" width="24" height="24" fill="#8dbaf0"><title>45 to 45: blue 4, black 0</title></rect>
+<text x="276" y="561" font-size="11">Gray: no line · Dark: black only · Light blue: blue only · Blue-gray: both</text></g></svg>
