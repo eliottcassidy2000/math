@@ -22,7 +22,7 @@ There are at most four slots because at least j−1 different old vertices must 
     (133,126,36,0)  (133,126,36,0)
     (133,126,36,0)  (135,126,36,0).
 
-Thus no higher coefficient changes, and the j=1 factor is exactly one at every nonempty k. Substituting 2! S(k,2)=2^k−2 and 3! S(k,3)=3^k−3·2^k+3 gives the asserted rule. Without the coordinated reversal at 0 the second and fourth columns would be (133,124,32,0) and (135,126,32,0). The constant +2 still looks right at height one, but is not protected against the repeated block. The mixed difference would be 2−2(2^k−2), zero already at k=2.
+Thus no higher coefficient changes, and the j=1 factor is exactly one at every nonempty k. Substituting 2! S(k,2)=2^k−2 and 3! S(k,3)=3^k−3·2^k+3 gives the asserted rule. Without the coordinated reversal at 0 the second and fourth columns would be (133,124,32,0) and (135,126,32,0). The constant +2 still looks right at height one, but is not protected against the repeated block. The mixed difference would be 2+2(2^k−2), already 6 at k=2. Meanwhile the joint setting minus the baseline would be 2−4(3^k−3·2^k+3), already −22 at k=3. Those are different diagnostics.
 
 The principle is to compare *profiles by number of recontacts*, rather than compare the count at a chosen height or try to hold the contact mask fixed. A seam variable can move an old orientation and one whole column of new orientations together; then we only need equality of the higher profile and a change in the coefficient of the single visit. The four columns here are realized by two edge-disjoint edit bundles, not independently picked paths or an arithmetic interpolation.
 
