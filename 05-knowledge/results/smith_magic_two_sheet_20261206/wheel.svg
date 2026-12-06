@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="410" viewBox="0 0 640 410" role="img" aria-label="Two-sheet Smith wheel with a and minus a on opposite rim edges">
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="context-stroke"/></marker></defs>
+<rect width="640" height="410" rx="16" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#202635"><text x="24" y="31" font-size="20" font-weight="600">The marked Smith wheel</text><text x="24" y="53" font-size="13">Switch all + and − vertices; every paired current changes sign.</text></g>
+<g stroke-width="2.4" fill="none" marker-end="url(#arr)">
+<path d="M193 209L303 113" stroke="#126e98"/><path d="M447 231L337 327" stroke="#126e98"/>
+<path d="M447 209L337 113" stroke="#b04a36"/><path d="M193 232L303 327" stroke="#b04a36"/>
+<path d="M320 121V198" stroke="#626c7e"/><path d="M320 317V242" stroke="#626c7e"/>
+<path d="M440 220H342" stroke="#626c7e"/><path d="M201 220H298" stroke="#626c7e"/>
+</g>
+<g fill="#f0f4f9" stroke="#59687a" stroke-width="1.4"><circle cx="320" cy="99" r="20"/><circle cx="459" cy="220" r="20"/><circle cx="320" cy="339" r="20"/><circle cx="180" cy="220" r="20"/><circle cx="320" cy="220" r="18"/></g>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#202635" text-anchor="middle" dominant-baseline="middle">
+<text x="320" y="99">U+</text><text x="459" y="220">V+</text><text x="320" y="339">U−</text><text x="180" y="220">V−</text><text x="320" y="220">G</text>
+<text x="237" y="150" fill="#126e98">a</text><text x="402" y="285" fill="#126e98">−a</text>
+<text x="406" y="150" fill="#b04a36">b</text><text x="234" y="285" fill="#b04a36">−b</text>
+<text x="333" y="163">c</text><text x="337" y="274">−c</text><text x="393" y="209">d</text><text x="250" y="210">−d</text>
+<text x="320" y="382">At U+: a+b=c. At V+: a−b=d. Negative currents run against their arrows.</text></g></svg>
