@@ -1,0 +1,56 @@
+# Frankl's golden threshold, the one-pair Fibonacci defect, and what cuts forget
+
+## 1. The golden fixed point is exactly the previous 21–34–55 interval
+
+The attached [Olson–Sagan paper](https://arxiv.org/abs/1706.04985) is on a different probability space: a \(1/3\)-balanced pair concerns the order of two elements in a uniform random linear extension. Frankl asks for an element in at least half of the members of a finite union-closed family with a nonempty member. The golden value \(\gamma=(3-\sqrt5)/2\) is the classical independent-coupling threshold, **not** the conjectural answer or the latest general lower bound. See [Chase–Lovett](https://arxiv.org/abs/2211.11689) for that threshold and its sharpness for approximate closure, and [Costa–Sadhu](https://arxiv.org/abs/2610.02295) for a later strict improvement using richer couplings.
+
+If two independent membership bits each have probability \(p\), OR has probability \(q=2p-p^2\). Binary entropy is symmetric about \(1/2\). For \(0<p<1/2\) the gain is positive exactly when \(p<q<1-p\); the nontrivial equality is \(q=1-p\), equivalently \((1-p)^2=p\). Thus the golden constant comes from **union exchanging the two outcomes' probabilities**, not from a pair having equal occurrence counts. On odds \(z=p/(1-p)\) the OR map is \(z\mapsto z(z+2)\), and complement inverts the odds. So at the golden mark the step \(\varphi^{-1}\to\varphi\) is literally exchanged by inversion. The full families in the entropy proof need a genuine multi-coordinate inequality; checking this scalar equation is not a proof of such an inequality.
+
+There is an exact finite Fibonacci witness on either side of the cut:
+\[
+p_n=\frac{F_n}{F_{n+2}},\qquad
+(2p_n-p_n^2)-(1-p_n)=\frac{(-1)^{n+1}}{F_{n+2}^2}.
+\]
+Writing \(s=F_n,t=F_{n+1}\), the numerator before division by \((s+t)^2\) is \(s(s+t)-t^2=(-1)^{n+1}\), by Cassini. Starting with a deck of \(F_{n+2}\) equiprobable choices and \(F_n\) marked, independent OR misses or overshoots the complementary target by **exactly one ordered pair**. At the [level-11 trace interval](LEVEL-11-FROBENIUS-AND-THE-FIFTY-FIVE-TOWER.md), \(p=21/55\), its complement is \(34/55\), and OR has \(55^2-34^2=1869\) positive pairs, not the \(55\cdot34=1870\) of the complement. This is the finite transfer law linking the Fibonacci trace 34, the 55 arc budget and the Frankl entropy cut.
+
+Two checks distinguish which knob matters. Taking *more independent copies* moves the entropy-neutral cut to \(p=(1-p)^k\) for \(k\) inputs, strictly lowering the threshold. Changing the coupling moves the cut in the opposite useful direction: with equal marginal \(p\) and intersection probability \(t\), the union marginal is \(2p-t\). For \(\gamma\le p<1/2\), one can arrange the one-bit output to be exactly fair by taking \(t=2p-1/2\); this is feasible since \(0\le t\le p\). But the per-coordinate prescriptions need not be simultaneously realizable by a coupling of whole sets.
+
+In fact, for a uniform input on an exact union-closed family the **only** coupling attaining the input's entropy after OR is the diagonal coupling. The output is supported on the family, so equality forces it to be uniform. It contains either input, and its expected size must equal the expected input size; therefore it equals both inputs almost surely. Thus a genuinely off-diagonal coupling must lose entropy on an exact family. The challenge is finding a gain from the small marginals *before* assuming closure; no general gain is proved here.
+
+## 2. The common object is an ideal lattice, but the measures don't travel together
+
+Olson–Sagan Propositions 2.3 and 2.6 explain two separate half-balance mechanisms: swap two labels by an order-preserving automorphism, or fix both under an order reversal and read the whole extension backward. Their Proposition 3.4 lifts the swap to the order-ideal lattice \(J(P)\); Figure 5 shows that an accidental fair pair does not automatically lift. That is exactly the mark distinction in [the prior divisor census](TWENTY-SEVEN-UNIVERSAL-TUNNELS-AND-BALANCE.md): \(pq,pr\) are exchanged by the order-preserving \(q/r\) swap, while complement both reverses order and exchanges \(qr,p^2\), leaving their comparison event unchanged.
+
+**Frankl on \(J(P)\) uses a different injection.** If \(m\) is minimal in the ground poset, every ideal omitting it can have \(m\) added; this injects those ideal members into the members containing it. The image contains exactly those ideals containing \(m\) but none of its strict successors. Consequently
+\[
+2\,\Pr_{\mathrm{uniform}\ I\in J(P)}(m\in I)-1
+ = \Pr_{I}(I\cap U_m\ne\varnothing).
+\]
+Equality at half occurs precisely when \(m\) is isolated. This proves the ideal-lattice case of Frankl; also if an actual union-closed family is a distributive lattice under inclusion, an order isomorphism with \(J(P)\) transfers the count at a minimal atom to containment of any ground point in the corresponding member. No such transfer is automatic for a nondistributive family. A symmetry alone can make a pair of members perfectly balanced while the corresponding ground labels are extremely rare: take the union-closed family of all subsets of \(C\) plus \(C+a,C+b,C+a+b\), where \(a,b\notin C\). The order-preserving swap balances \(C+a,C+b\) under uniform linear extensions; both ground marginals are \(2/(2^{|C|}+3)\), arbitrarily low. This is already an ideal lattice (both \(a,b\) above all members of \(C\)).
+
+On the actual \(p^2qr\) board \(J(P)=C_3\times C_2\times C_2\), the two copies of \(p\) form a chain and \(q,r\) are isolated. Four ground frequencies are \(2/3,1/3,1/2,1/2\). For independent uniform ideals the union is coordinatewise maximum. Its three exponent distributions are \((1,3,5)/9\) and two copies of \((1,3)/4\). Thus total entropy drops from \(\log_2 12\) to approximately \(2.9742004\) bits, a loss of \(0.6107621\). The q/r pair has exact comparison balance and fair inputs, but iid OR makes each probability \(3/4\). Removing bottom and top leaves the \(F=U+S\) disk of ten sites, but no longer a union-closed family: exactly **22 of the 100 ordered pairs** escape to the deleted top (full-board top count \(5\cdot3\cdot3=45\), of which 23 already use the top as input). This is a concrete cost of forgetting the terminal state.
+
+For a general union-closed \(\mathcal F\) containing \(\varnothing\), the union of an ideal of its nonempty members (ordered by inclusion) defines a surjective join map \(J(\mathcal F\setminus\{\varnothing\})\to\mathcal F\). But uniform ideals push forward with weights proportional to the fiber sizes, not uniformly. The cumulative fiber sum below \(A\in\mathcal F\) equals the number of ideals of the subposet of nonempty members inside \(A\); Möbius inversion recovers each weight. This is the missing measure in a naïve reduction of Frankl to distributive lattices.
+
+## 3. Exact closure can be invisible to *every* bounded-width observation
+
+The [prior switch-Hessian example](MOORE-SPHERE-MISSING-POINT-AND-TOURNAMENT-HESSIAN.md) keeps low-order views while changing a global path count. There is a fully general counterpart for union. For each \(d\ge2\), use a ground set of \(2d\) labels grouped into \(d\) named pairs. A word picks one label from every pair; its parity is the parity of the number of 1-labels. Fix the marker \(M\) to be the singleton containing the 0-label in the first pair.
+
+Let \(\mathcal A_d\) be generated under union by the empty set, \(M\), and all even words. Let \(\mathcal B_d\) replace only the even words in \(\mathcal A_d\) by the odd words. No other sets move. Their common extras, besides empty and \(M\), are exactly:
+* every set taking a label from each pair, with both labels in at least two of the pairs;
+* sets with both labels in the first pair only, where the fixed choices of the other pairs have odd parity.
+
+For the first claim, with two or more free pairs, both choices at each free pair can occur in even words contained in the candidate, and their union realizes it. With only the first pair free, there is just one contained even word. It has first bit 1 exactly when the remaining parity is odd, so the marker supplies the other bit exactly then. With only a different pair free, the marker cannot supply either missing bit. This describes the entire original family, including its even word layer.
+
+**Coincident data.** Uniform draws from the two families have identical distributions on every set of at most \(d-1\) coordinates. A view of that width leaves at least one logical pair unread, and flipping its word bit bijects the changed layers without changing the view. In particular this equality also holds for every such view of independent OR outputs. All entropy curves restricted to these views coincide. Thus no fixed-order collection of these joint marginal observations can detect closure in all dimensions.
+
+**Exactly how it breaks.** The only failing ordered pairs in \(\mathcal B_d\) are \(M\) paired with an odd word whose first bit is 1, in either order. The resulting union has both labels in the first pair and even remaining parity, so is missing. Two odd words either coincide or differ in at least two pairs and hence have an allowed union. If an odd word is unioned with a common first-pair-double set, either it agrees on the remaining pairs (then no change) or it produces a second double. Other cases stay within the common extras. Thus
+\[
+|\mathcal A_d|=|\mathcal B_d|=3^d-(2d+1)2^{d-2}+2,\qquad
+\#\text{failed ordered pairs}=2^{d-1}.
+\]
+At \(d=3\) these are two 15-member families with the same every one- and two-coordinate statistics, yet one has four missing ordered unions. The first cases \(d=2,3,4,5,6\) were also exhausted directly.
+
+**The first projection that can see a failure has exactly \(d+1\) coordinates.** Projections involving fewer than \(d\) logical pairs have the same support as the closed family's projection, hence are closed. For a \(d\)-coordinate projection using exactly one label from each pair, every projected set with at least two positives is present (double those two pairs in a common face). Any selection of singletons and the empty set on top of that is still closed. But retain both first-pair labels and, at each other pair, the label *opposite* one fixed even-parity choice of the remaining positions. Then the projected marker and the projected odd word beginning in 1 are present, but their union with both first labels and no others is missing. A realizing set would require exactly the forbidden single-double face (any other doubled pair would leave a visible positive). This proves the sharp projection threshold, not just an ambiguity in low-order moments.
+
+These examples are a test of information loss, not counterexamples to Frankl or a new golden frequency bound. To improve an entropy argument by conditioning, the condition has to retain a correlated collection of slots that actually sees the missing union; a proof from bounded-order views alone cannot certify even exact closure.
