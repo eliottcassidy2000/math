@@ -1,0 +1,37 @@
+# Which Platonic and Fermat structures really grow from the ternary tree?
+
+The answer uses three different carriers: integer slopes, modular frames, and quadratic extensions of finite fields. They meet at the triangle (3,4,5) and at the A5 action on five labels. The projection and what is retained matter more than the common cardinality.
+
+## 1. One actual branch contains every Fermat hypotenuse except 3
+
+Use Euclid coordinates (m,n)=(2,1) at the root, and Berggren branches on m/n
+    A:x→2−1/x, B:x→2+1/x, C:x→x+2.
+The C branch has (m,n)=(2+2k,1). For j≥1 set m=2^(2^(j−1)). The triple is
+    (F_j−2, 2 sqrt(F_j−1), F_j),   F_j=2^(2^j)+1.
+This is primitive even when F_j is composite. The formula for these hypotenuse triangles is already in the [Fermat packet](../fermat_pythagorean_moore_packets_20261204/README.md). Their addresses are the literal C-depths 0,1,7,127,32767,…, with k_(j+1)=2(k_j+1)^2−1, because the Euclid coordinate squares each time. Thus a nonlinear return is sampling one linear Berggren ray, not changing the linear branch rule into exponentiation. F_0=3 cannot be a positive integer right triangle's hypotenuse; it survives as the odd leg of the root. The known prime rungs give constructible regular prime-sided polygons; the ray is not a primality test.
+
+## 2. The Platonic actions really are quotients of the same tree, at the same depth
+
+Berggren matrices in this slope convention are A=[[2,-1],[1,0]], B=[[2,1],[1,0]], C=[[1,2],[0,1]]. On projective frames modulo 3 and 5, their joint positive-word image is
+    PGL(2,3) × PSL(2,5) = S4 × A5.
+Indeed S=C^(-1)A is the quarter-turn matrix, and C³ isolates a nontrivial upper unipotent at 5, while C⁵ isolates one at 3. Powers realize all upper parameters separately; conjugating with S produces lower ones. Elementary row operations generate the full determinant-one factors. B has nonsquare determinant at 3 and square determinant at 5. Negative powers are harmless in this finite group, where they can be replaced by positive powers. The individual group identifications and Platonic readings are inherited from the [September Fermat–Platonic bridge](../gilbreath_fermat_platonic_20260926.md) and [October conic packet](../pythagorean_form_conic_graphs_rp_margin_20261018.md). The A4 subgroup rotates a tetrahedron, S4 rotates cube/octahedron, and A5 rotates icosahedron/dodecahedron. These rotations do not themselves perform polar duality; swapping the marks for vertices and faces does. That swap fixes the tetrahedral type and exchanges the two dual pairs. The five types are exhausted by the spherical inequality (p−2)(q−2)<4, not by a calculation of Fermat primes.
+
+**Full-frame replenishment.** The earlier [projective point compiler](../hamilton_insertion_berggren_three_five_20261201/README.md) placed one point modulo 3 and one modulo 5 at depth five. Now the states are matrices modulo scalars, retaining the entire projective frame. The exact layer sizes, starting at the identity, are
+    1,3,9,27,77,219,537,1035,1331,1422,1436,1440.
+Thus **every pair of frames occurs at exact depth 11**, and at every greater depth, from any starting frame. Even at depth 11, at most two B letters suffice for all 1440 pairs. With A,C alone, consecutive letters represent the same generator of A4/V4 (A=C S, and S belongs to V4), so each exact length has a fixed ternary phase. The exact layers from 12 on attain all 240 states in their respective phase coset, cycling through three cosets. The replay certifies each finite equality by multiplying and normalizing projective matrices separately at the two primes. Once the unrestricted layer is full, multiplying by C preserves it, even with the two-B budget. These are simultaneous statements about whole permutations, not stronger conclusions from merely hitting every individual point.
+
+## 3. Where the five-label constructions overlap, they cannot vary independently
+
+The [prior cube reconstruction](../five_cubes_fermat_moore_defect_cover_20261201/README.md) gives five cubes inside the dodecahedron, two cubes per antipodal vertex axis and one axis per unordered pair of cubes. This is Petersen on two-subsets, with disjointness as adjacency. The geometry of inscribed cubes and polar octahedra goes back to [Coxeter](https://roice3.org/ruen/1940_Regular_and_Semi-Regular_Polytopes_I.pdf). In the existing conic chart its six spoke matchings are the six Sylow-5 subgroups of A5. Mark a cube c, a spoke matching M, and a Petersen vertex v. There are 5·6·10=300 frames. The first two marks are freely jointly placeable: the normalizer of M is the dihedral group of order ten and it acts transitively on the five cubes. The remaining stabilizer fixes c and acts as reflection of its cyclic index. Thus, holding c and M fixed, the ten v's split into six orbits:
+    {±1} and {±2} as two individually fixed unordered pairs;
+    two orbits of pairs containing c;
+    two orbits of cross-pairs using one member of each noncentral pair.
+Equivalently the ten axes are the two pentagonal edge families, each split into 1+2+2. The full A5 orbit sizes on the 300 frames are 30,30,60,60,60,60. If odd label permutations are allowed, the stabilizer of (c,M) is the cyclic group of order four and the multiplier 2 exchanges the step families. The sizes fuse to 60,120,120. This gives an exact contrast: frames at distinct primes compose independently; attaching two more overlapping marks to a single five-set creates six constrained orbits, not a rectangular family of choices. No tournament symmetry with an involution is asserted.
+
+## 4. A different literal 3→5 is the first Fermat-field extension
+
+Put q_j=2^(2^j). The tower F_(q_j) ⊂ F_(q_j²)=F_(q_(j+1)) comes from repeated quadratic extension. Its projective line has q_j+1=F_j points. Over the next line, x↦x^q fixes the old q+1 projective points and pairs the other q²−q. In the first extension 3 grows to 5 as **3+2**, not 1+2+2. On the resulting five-set P¹(F4), instead apply x↦x+1: infinity stays and the four affine points form two pairs. So the two accounts genuinely coexist: Frobenius swaps only the pair outside F2, while translation swaps that pair and the old affine pair. The former is odd, the latter even. PGL(2,4)=A5 on these five points, the same abstract five-point action used for the inscribed cubes. Adding the field automorphism gives S5. This is not a reduction of integral Berggren matrices: reducing those matrices in characteristic two lands in the prime subfield and cannot generate the F4 frame action by itself.
+
+More generally identify a projective point with a one-dimensional F_q-subspace of F_(q²). Multiplication by F_(q²)^* induces a free transitive cyclic action modulo scalar F_q^*, of order q+1. Thus each Fermat rung has an actual cycle with F_j positions, including composite F_5, but straightedge-and-compass constructibility of the corresponding regular polygon is a separate arithmetic predicate. The [earlier odd-polygon transport](../odd_polygon_transport_20261205/README.md) made the same distinction for modular arithmetic on the integers, which is a different dynamical system from the projective field tower.
+
+The common principle is not “all fives are one.” It is that a coarse split becomes reusable if one carries its action, stabilizer and overlap marks. Here this turns an analogy into both a selector (all two-prime frames at fixed depth) and a sharp obstruction (only six joint types in one five-set). No Chan–Pak or Fermat-primality conclusion follows from either. Replay: node replay.js.
