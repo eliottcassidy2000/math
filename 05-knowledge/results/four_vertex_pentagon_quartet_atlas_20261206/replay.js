@@ -35,4 +35,12 @@ function expand(L,n){let M=range(n).map(i=>range(4).map(x=>4*i+x));for(let [a,b,
 function cover(L,n){let m=new Map();for(let U of L)for(let [i,j] of comb([...U].sort((a,b)=>a-b),2)){ok(i!==j&&!m.has([i,j].join()),'each pair used at most once');m.set([i,j].join(),1);}
  eq(m.size,n*(n-1)/2,'pair cover');}
 let L=[[0,1,2,3]];for(let n of [4,16,64]){cover(L,n);L=expand(L,n);}
+const C=code('010'), W=words(C), labels=W.map(w=>R.map(([i,j])=>+!C[w[i]][w[j]]).join(''));
+eq(labels,['010','011','101','111','110'],'central colours');
+const reloc=(i,j)=>range(4).some(v=>W[i].filter(w=>w!==v).join()===W[j].filter(w=>w!==v).join());
+for(const [i,j] of comb(range(5),2))
+ eq(reloc(i,j),[1,4].includes(i)!==[1,4].includes(j),'central relocation K2,3');
+function P5(a){if(a.length===5)return reloc(a.at(-1),a[0])?1:0;
+ return range(5).filter(v=>!a.includes(v)&&reloc(a.at(-1),v)).reduce((s,v)=>s+P5([...a,v]),0);}
+eq(P5([0,2]),2,'exactly two pentagons after adding the internal blue edge');
 console.log('PASS: four literal lines; five frames; prime obstruction; same labelled quartet deck, different H; exact F4 refinement.');
