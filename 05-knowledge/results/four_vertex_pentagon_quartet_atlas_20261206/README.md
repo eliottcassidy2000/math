@@ -40,7 +40,10 @@ Two independent bits per unordered pair, not six. G=1 gives a transitive four-ca
 
 Every ordinary tournament V embeds in this world via its **converse double** V⇒V*, pairing each vertex with its copy. In this double every invariant two-pair card is transitive. Despite that, the U bits on their marks read the original arbitrary V, and the Hamilton count of the double is H(V)^2 by ordered join. Thus a deck of transitive marks can conceal an arbitrary tournament and a genuine square of its path count. This gives p² a precise role when H(V)=p, independently of whether the labels in a proposed figure refer to this construction.
 
-## 4. Exact information loss already at five vertices
+## 4. The order-five information loss and its recovery
+
+[Follow-up: the named quartet deck determines the count from order six onward.](TRIANGLE-DECK.md) From order seven it recovers all cyclic triples and hence the full orientation fibre, but not the marked endpoint counts throughout that fibre.
+
 
 On sites 0,...,4 start from increasing orientation. Reverse the edges listed (equivalently use the lexicographic increasing-pair masks shown):
 
