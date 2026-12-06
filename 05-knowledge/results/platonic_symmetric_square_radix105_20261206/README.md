@@ -1,0 +1,46 @@
+# Five signed Platonic addresses, the 105 frame, and radix memory
+
+## 1. Two maps out of one branch: address and real rotation
+
+In the earlier [point compiler](../hamilton_insertion_berggren_three_five_20261201/README.md), the C branch sends slope x to x+2. Its five affine residues modulo 5 fold to {0},{±1},{±2}: at 0 the even leg is divisible by 5, at ±1 the odd leg is, and at ±2 the hypotenuse is. The [prior Platonic frame result](../platonic_fermat_berggren_overlap_20261206/README.md) concerned full modular permutations rather than the real geometry, and the [frieze result](../petersen_frieze_345_20261206/README.md) retained the two real signs. Now put the two constructions together as follows:
+
+| Signed residue j | Divisible component | r=3+abs(j) | Schläfli mark | Solid |
+|---|---|---:|---|---|
+| 0 | even leg | 3 | {3,3} | tetrahedron |
+| +1 | odd leg | 4 | {4,3} | cube |
+| −1 | odd leg | 4 | {3,4} | octahedron |
+| +2 | hypotenuse | 5 | {5,3} | dodecahedron |
+| −2 | hypotenuse | 5 | {3,5} | icosahedron |
+
+This is a chosen equivariant dictionary for reflection/polarity. Positive sign marks the r-gon faces, negative sign marks valence r; reversing signs can be chosen as a whole convention. From the root x=2 the first five depths along C read +2,−1,+1,−2,0. The map is not equivariant for the translation C: there is no proposed rigid motion sending those five nonisomorphic solids around one orbit. The [Coxeter geometry](https://roice3.org/ruen/1940_Regular_and_Semi-Regular_Polytopes_I.pdf) supplies the finite real group at each radius. Spherical curvature has already exhausted the pairs via (p−2)(q−2)<4. There is a meaningful common dimension lift, but it is not applying Sym² to the real matrix C itself, which is parabolic.
+
+**Same real lift for all three radii.** Let E_r=[[t,-1],[1,0]] with t=2cos(π/r). Its eigenvalues are exp(±iπ/r); E_r^r=-I. The action X→E_r X E_r^T on the three-dimensional space of real symmetric 2×2 matrices is the symmetric square. In coordinates where E_r is a planar rotation, the scalar line is fixed, while the two-dimensional traceless plane rotates through 2π/r. Thus the same representation turns three planar transfers into actual spatial rotations of orders 3, 4, 5. The planar traces are 1,√2,φ; the spatial traces are 0,1,φ because tr Sym²(E)=tr(E)²−1 at determinant one. One can arrange the rotation axes through a tetrahedron vertex, the center of a cube face or an octahedron vertex, and the center of a dodecahedron face or an icosahedron vertex. This describes one rotation and its polar readings, not an action which exchanges the solids. Point–face dual uses the same spatial rotation.
+
+At r=5 the two Galois traces φ and 1−φ agree with the two spatial traces, since t²−1=t. Cubing E_5 sends the planar trace to t³−3t=1−t. The spatial angle goes from 72° to 216°, equivalent up to sign to 144°, exchanging the two nontrivial order-five rotation types. The sign lost by treating it as +1/φ is exactly the sign read by the two tournament completions (Hamilton counts 1 and 11) in the [previous frieze experiment](../petersen_frieze_345_20261206/README.md). Identical projective period was never a proof of identical routing.
+
+## 2. The 105 enlargement has one locked sign, not three independent rotations
+
+Berggren at modulus 105=3·5·7 reads projective matrices separately at 3,5,7. In PGL at each prime let χ be the quadratic character of determinant. Every word obeys χ_3=χ_7, since B has determinant −1 and A,C have +1; χ_5 is always +1. Conversely the three determinant-one factors are fully independent: C^35, C^21, C^15 respectively isolate upper transvections at 3,5,7, and S=C^(-1)A gives the lower transvections by conjugating. Together they generate the determinant-one factors, and one B gives the other common-sign coset. This proves the image has 24·60·336/2=241920 states. The prime 7 brings the hyperbolic (2,3,7) scale as a comparison, not an extra convex Platonic solid.
+
+The exact forward frame layer census has 241809 at depth 14, and all 241920 at depth 15. Depth 15 is sharp: the replay propagates each exact layer, using complete normalized projective matrices. Multiplying by C shows that every greater depth also suffices. The loss relative to three fully free frames is precisely one shared bit. This extends the previous depth-11 two-panel result.
+
+The golden operators also distinguish the three panels. The inherited [golden 105 lattice calculation](../golden_105_210_pell_packing_20261204/README.md) has 3 and 7 inert and 5 ramified in t²−t−1; the minimum invariant-lattice index divisible by 105 is 2205=5·21². In the frieze representation E, the inert panels need F9 and F49 for the trace. The projective action there has respectively two and ten five-cycles, no fixed lines (the multiplicative field orders are 8 and 48, so no nontrivial fifth-root eigenvalue ratio); at 5 it has one fixed line and one five-cycle. Golden multiplication instead uses Q=[[0,1],[1,1]], determinant −1, whose **ordinary** orders at 3,5,7 are 8,20,16, and projective orders 4,5,8. Hence golden position memory returns projectively at 40 mod 105, not 5. The same quadratic algebra feeds different operators. The earlier triangular 105→210 comes from the Pell pair (20,21,29), and is neither of these periods.
+
+## 3. Ten shifts; eleven really needs eleven states
+
+Write D(n) for decimal cube-digit sum. It is a homomorphism of the digit concatenation monoid to additive totals, so appending a zero gives D(10n)=D(n). Multiplying by 11 adds n and its shift; the carry can feed back into the next overlap. Read digits a from least significant to most significant. Let s be the previous digit plus carry. The exact transition and output contribution are
+    s' = a + floor((a+s)/10),
+    contribution = ((a+s) mod 10)^3.
+Finish with output s³ for s<10, and 1 for s=10. This is an eleven-state additive transducer, with a separate running sum. It contrasts with the [golden two-coordinate shift](../conway_golden_memory_20261013d.md): there 11 also appears as tr(Q^5), but the golden value updates by a quadratic basis rule, not by a decimal carry.
+
+**All bases and nontrivial powers.** Replace 10 by b≥3 and cube by any integer power k≥2. The (b+1) states 0,…,b are both sufficient and necessary for deterministic least-significant-first additive-output machines, even allowing different fixed output offsets from reaching a state. Each is reachable (first digits reach 0 through b−1, and two copies of b−1 reach b). Let F_s(w) be remaining output including the final flush. To rule out state mergers compare F_s(w)−F_s(empty), which removes any offset. For one-digit suffix 1, states 0 through b−2 have strictly increasing responses (s+1)^k−s^k+1. State b−1 has nonpositive response 2^k−(b−1)^k and state b has response 2^k, equal only to the response of state 1 among the first group. Suffix b−1 separates those two, with normalized responses 0 and (b−1)^k. This proves minimality in the stated model, not for arbitrary nonstreaming algorithms.
+
+There is a strong adverse test: D(46)=D(64)=280. After multiplication by 11 the first lands in basin 371 (506→341→92→737→713→371), the second in basin 407 (704→407). Thus the same digit multiset, exact cubed sum, and residue mod 3 do not recover the continuation. The carry is genuine information.
+
+## 4. Nine orbits and the role of 105
+
+The [prior divisor-alphabet and digit-cube work](../decimal_cube_divisor_alphabet_collatz_independence_20261204/README.md) proved the mod-3 invariant, the nine positive attractors (15 positive periodic points), and the ten-letter alphabet on the proper nontrivial divisors of p²qr. The nine attractors distribute 1,6,2 by residue 0,1,2. All four nontrivial cycles lie in residue 1. The distinction from p, p³, p²qr is exact: only 919 and 1459 among the positive periodic points fit those divisor-balance shapes, both as p, on one two-cycle; the ten-letter p²qr transport preserves a modular report, not the cube dynamics. A check up to 2916 suffices, since all numbers with at least five digits strictly decrease until reaching four or fewer digits, and all those map to at most 2916. The cycle list is also in [Yiu's published note](https://journal-1.eu/2015/01/Paul-Yiu-Iterations-of-Sum-of-Powers-pp.21-26.pdf).
+
+On this particular four-digit trapping interval, exactly 105 positive starts end at 407; the smaller closed interval through 2188 gives 80, so this is a cutoff-dependent count, not a density. The integer 105 itself goes to the unique nonzero residue-0 attractor 153. Multiplying by 3,5,7 separately turns 105 into three different p²qr examples, 315,525,735, all still draining to 153 because the same mod-3 restriction holds, not because of balance. Shifting gives 1050→126 just as 105 does; after multiplication by 11, 1155→252, and the two orbits coalesce at 141. This illustrates the shared theme without conflating equal tails with equal next steps.
+
+Close: the Platonic lift remembers which role is signed; the 105 constraint remembers one determinant bit; the digit machine remembers the last overlap with carry. They do not yield a universal Chan–Pak selector. They provide three exact tests for proposed compositions that would otherwise discard information.
