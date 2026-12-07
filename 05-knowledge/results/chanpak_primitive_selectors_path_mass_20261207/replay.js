@@ -56,6 +56,7 @@ for(let a=2;a<=8;a++){
    let A=num(V),D=num(V,true),X=A<<BigInt(L-i-k),Y=D<<BigInt(i-1);
    let short=wordH(V)-1n-A;
    if(i===a+1&&V[0]==='1')short--;
+   if(i+k<b&&V[k-1]==='1')short++;
    const delta=X-Y-((X+Y)>>BigInt(a))+short;
    assert.equal(wordH(W)-wordH(w),delta);
    const edits=Array.from({length:k},(_,j)=>i+j).filter((_,j)=>V[j]==='1');
