@@ -1,0 +1,64 @@
+# How much of an order does a Hamilton count carry?
+
+This is the quantitative companion to the [primitive-triple selectors](SELECTORS.md). The three denominators matter: unlabelled classes, uniformly labelled tournaments, and uniformly path-marked objects. The last means fix a Hamiltonian ordering of the labels and uniformly orient the other arcs, as in the tiling model.
+
+## 1. The three exact generating functions at fixed count
+
+For \(q>1\), let \(\mathcal S_q\) be the finite set of strong isomorphism classes with exactly \(q\) Hamilton paths. Finiteness follows from [Busch's lower bound](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v13i1n3). Define
+\[
+ b_q(z)=\sum_{C\in\mathcal S_q}z^{|C|},\qquad
+ a_q(z)=\sum_{C\in\mathcal S_q}\frac{z^{|C|}}{|\operatorname{Aut}C|}.
+\]
+Every tournament decomposes uniquely into a linearly ordered sequence of strong components. Its Hamilton count is the product, and its automorphism size is the product, since components cannot be interchanged. If \(f_q=a_q\) or \(b_q\), then
+\[
+ G_h(z)=\sum_{r\ge0}\frac{1}{(1-z)^{r+1}}
+ \sum_{\substack{q_1,\ldots,q_r>1\\q_1\cdots q_r=h}}\prod_i f_{q_i}(z).
+ \tag{1}
+\]
+There are \(r+1\) singleton gaps, including the two ends. The empty list contributes only at \(h=1\). Since \(q_i\ge3\), the numerator data are finite at fixed \(h\). This gives an eventual polynomial in \(n\) with degree the largest realizable \(r\), and positive leading term if \(h\) occurs.
+
+Let \(B_n(h)\) or \(A_n(h)\) be the coefficient with \(f=b\) or \(a\). The three probabilities at order \(n\ge1\) are
+\[
+ \frac{B_n(h)}{\#\{\text{isomorphism classes at }n\}},\qquad
+ \frac{n!\,A_n(h)}{2^{\binom n2}},\qquad
+ \frac{h\,A_n(h)}{2^{\binom{n-1}2}} .
+\]
+For the last formula, an automorphism fixes no individual Hamilton ordering unless it is identity, so a class with \(h\) paths has \(h/|\operatorname{Aut}|\) path-framed tilings. Equivalently choose a uniformly labelled tournament with probability proportional to its \(H\), then a path uniformly in it. These are exact, not approximations by the typical class size.
+
+In particular **one preferred witness per count cannot represent a nonnegligible share of the path mass**, even if it covers every admissible count. In order \(n\) there are at most \(n!\) possible heights, each class has at most \(n!\) paths, and such a selector occupies fraction at most \((n!)^2/2^{\binom{n-1}2}\). Even retaining all primitive triangles with hypotenuse at most \(n!\) as separate choices, while using only one tournament per triangle, leaves the same asymptotic bound up to a constant: there are \(O(n!)\) pairs of positive Euclidean parameters with \(m^2+n^2\le n!\). Existence and mass are radically different scales.
+
+## 2. The dominant component carrying the sevenfold partner
+
+Suppose \(h=\prod p^{e_p}\) uses only realized odd prime counts \(p\ne7\), each with a realized \(7p\) partner; in particular this applies to the earlier Gaussian atlas on \(5,13,113\). Let \(E=\sum_p e_p\). A leading-order SCC list at \(h\) has \(E\) nontrivial components, all at prime counts: no factor can occupy more than one prime factor per component. At \(7h\), count 7 is unavailable, so again a list has at most \(E\) components; all \(E\)-component lists have exactly one \(7p\) component and the other factors are prime. For \(F_p=f_p(1)\), the two leading terms from (1) are
+\[
+ [z^n]G_h(z)\sim n^E\prod_p\frac{F_p^{e_p}}{e_p!},\qquad
+ \frac{[z^n]G_{7h}(z)}{[z^n]G_h(z)}
+ \ \longrightarrow\sum_p e_p\frac{F_{7p}}{F_p}.
+\]
+The ordering multinomial cancels the gap factor \(1/E!\). Thus, among the dominant lists with count \(7h\), the chance that \(p\) is the carrier of 7 is proportional to \(e_pF_{7p}/F_p\). Taking \(f=b\) gives uniform unlabelled classes; taking \(f=a\) gives either uniform labelled or uniform path-gauged within that fixed target, since the factor \(7h\) is then constant. Comparing the two targets in the **global path-framed law**, the odds ratio is seven times its labelled-law analogue.
+
+For a concrete check, the atlas has one rigid strong core of count 5 (order 4), and two rigid strong cores of count 35 (both order 7), exhausted by the Busch cutoffs. Thus \(B_n(5)=A_n(5)=n-3\) for \(n\ge4\), and \(B_n(35)=A_n(35)=2(n-6)\) for \(n\ge7\). In the path-framed law the ratio of their total masses tends to **14**, not 7 or 2. More generally for \(h=5^e\) the limiting ratio for \(7h\) versus \(h\) is \(14e\), even if other smaller-component-count lists contribute at finite order.
+
+## 3. Globally, path bias has a different limit
+
+Let \(H\) be the count of a uniform labelled tournament and \(\mu_n=n!/2^{n-1}\). The previous fixed-fibre ratio does not mean the whole path-framed and labelled distributions diverge. In fact the two distributions of \(H\) have total variation distance
+\[
+                \operatorname{TV}\sim\frac{1}{\sqrt{\pi n}}.
+ \tag{2}
+\]
+Here is a direct proof, and an exact low-degree explanation. Normal asymptotics for Hamiltonian counts in random tournaments go back to [Janson's random-tournament work](https://doi.org/10.1002/rsa.3240060209); the proof below also gives the explicit bias constant.
+
+Expand \(H/\mu_n\) in the orthogonal monomials of the independent signed edge variables. For a fixed ordering, its Hamilton event contributes a product of \(1\) plus one signed variable on each consecutive pair. A set of edges occurs only if it is a linear forest. Contract its paths to blocks; reversing any odd-edge block cancels its coefficient. Therefore for a forest of \(k>0\) edges in \(c\) positive components, each of even length, its coefficient has magnitude \(2^c(n-k)!/n!\). There are
+\[
+ \frac{n!}{2^c c!(n-k-c)!}\binom{k/2-1}{c-1}
+\]
+such forests: choose the composition of \(k/2\), fill ordered blocks with distinct vertices, divide by their reversals and ordering. Parseval gives their total squared coefficient by multiplying these two formulas (the coefficient is squared). The first part, \(k=2,c=1\), is exactly \(2(n-2)/(n(n-1))\). The tail \(k\ge4\) is \(O(n^{-2})\): use \((n)_k\ge(n/e)^k\), from the average of \(\log j\), and \((n-k)!/(n-k-c)!\le n^c\) with \(c\le k/2\); all remaining factors grow at most exponentially in \(k\), so sum the geometric upper bound. In particular
+\[
+ H/\mu_n=1+\frac{8(C_3-\mathbb EC_3)}{n(n-1)}+R_n,\qquad
+ \mathbb E R_n^2=O(n^{-2}).
+\]
+To identify the quadratic term, let \(S_v=\sum_{w\ne v}X_{vw}\), with \(X_{wv}=-X_{vw}\). Its signed wedge sum is \(U=-\tfrac12\sum_v(S_v^2-(n-1))=4(C_3-\mathbb EC_3)\); the latter equality follows by subtracting the number of transitive triples \(\sum_v\binom{(n-1+S_v)/2}{2}\). The first bias is therefore a directed-triangle effect, not a selector for an individual integer.
+
+For completeness, \(U\) is asymptotically normal divided by \(\sqrt{M}\), \(M=n\binom{n-1}{2}\) by orthogonality. Replace the independent signs one by one by standard Gaussians. For a fixed variable, \(U/\sqrt M=B+X_eD\) with \(B,D\) independent of that input and \(\mathbb E|D|^3=O(n^{-3})\): at most \(2(n-2)\) coefficients of magnitude \(1/\sqrt M\) appear in \(D\), and the fourth moment gives this estimate for mixed sign/Gaussian inputs. Taylor expansion for smooth tests with bounded third derivative cancels the first two moments, so the total replacement error is \(O(n^{-1})\). For Gaussian variables, diagonalization reduces to a sum of independent centered multiples of \(\chi_1^2\). The off-diagonal matrix has at most \(2(n-2)\) entries of magnitude \(1/2\) in each row, so its operator norm is \(O(n)\), while its Frobenius norm is of order \(n^{3/2}\). The maximum normalized coefficient tends to zero and the Lyapunov bound follows. The remainder estimate above then gives \(\sqrt{n/2}(H/\mu_n-1)\Rightarrow N(0,1)\) with bounded second moment. Consequently its first absolute moment tends to \(\sqrt{2/\pi}\). Since the path law has likelihood ratio \(H/\mu_n\), a function of \(H\) alone, its total variation distance equals \(\tfrac12\mathbb E|H/\mu_n-1|\) even after projecting to counts. This proves (2).
+
+The global result neither gives a pointwise local limit for any particular count nor says how much mass falls in a prescribed rare arithmetic family of counts. The fixed-fibre analysis is exactly where those counts should be compared instead.
