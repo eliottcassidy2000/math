@@ -39,6 +39,18 @@ The ordering multinomial cancels the gap factor \(1/E!\). Thus, among the domina
 
 For a concrete check, the atlas has one rigid strong core of count 5 (order 4), and two rigid strong cores of count 35 (both order 7), exhausted by the Busch cutoffs. Thus \(B_n(5)=A_n(5)=n-3\) for \(n\ge4\), and \(B_n(35)=A_n(35)=2(n-6)\) for \(n\ge7\). In the path-framed law the ratio of their total masses tends to **14**, not 7 or 2. More generally for \(h=5^e\) the limiting ratio for \(7h\) versus \(h\) is \(14e\), even if other smaller-component-count lists contribute at finite order.
 
+
+The independent [atlas replay](replay.js) also finds one rigid count-13 core at order 5, and 29 rigid count-91 cores (15, 12, 2 at orders 7, 8, 9). Thus for \(h=5^a13^b\), the limiting path-framed mass ratio \(7h:h\) is \(14a+203b\). Given \(H=7h\), the probability that a \(13\)-component carries the factor 7 tends to \(29b/(2a+29b)\). The two norm generators are not interchangeable choices.
+
+### The literal case 57: the shortest triangle becomes dominant only later
+
+The only two coprime leg factorizations are \(1\cdot57\) and \(3\cdot19\), giving \((57,1624,1625)\) and \((57,176,185)\). In this special fibre they are also the two possible nontrivial-component patterns; both orders of \(3,19\) count separately. The numerator inventories verified in the replay give the weighted (labelled divided by \(n!\)) series
+\[
+ G_{57}(z)=\frac{(8/3)z^7+3z^8}{(1-z)^2}+\frac{(4/3)z^9}{(1-z)^3},
+ \qquad G_{29}(z)=\frac{4z^6+2z^7}{(1-z)^2}.
+\]
+In the unlabelled series replace \((8/3)z^7+3z^8\) by \(4z^7+3z^8\) and \((4/3)z^9\) by \(4z^9\). The count-29 series is the same in both models. Thus 57 is asymptotically \(n/9\) times as prevalent as 29 among labelled boards, \(n/3\) among unlabelled classes, and carries \(19n/87\) times the **path-framed** mass. The one-core pattern appears first, but its fraction conditional on count 57 tends to zero; the two-core pattern first appears at order nine and eventually supplies almost every board in the fibre. In this case the geometrically shortest triangle selects the eventual majority, not the first witness.
+
 ## 3. Globally, path bias has a different limit
 
 Let \(H\) be the count of a uniform labelled tournament and \(\mu_n=n!/2^{n-1}\). The previous fixed-fibre ratio does not mean the whole path-framed and labelled distributions diverge. In fact the two distributions of \(H\) have total variation distance
