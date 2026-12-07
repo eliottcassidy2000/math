@@ -1,0 +1,29 @@
+# Three meanings of a sixth object
+
+December 7, 2026. The [Fibonacci–Frey companion](FREY.md) makes the odd/odd/even and nonsplit/split/split comparison literal. This note distinguishes the three proposed changes to the five-object picture and gives a genuine sixth figurate construction, with its own summand question.
+
+## 1. Sixth generator, sixth regular type, sixth summand
+
+**Fermat:** A new prime \(F_j=2^{2^j}+1\) would not break the [five-generator Gauss–Wantzel chart](../fermat_five_pepin_collatz_20261025/FIVE_LADDER.md) on its existing domain. It adds an *independent* bit. With \(P=\prod_{i=0}^4F_i=2^{32}-1\), the 32 squarefree products of the known five, including the empty product, would gain a disjoint copy \(F_j\) times themselves. Hence **at least 64** such products, or **63 nontrivial odd constructible polygons**. The new squarefree rank is not a metaphor: the six distinct prime square classes (with the conventional sign \((-1)^{(p-1)/2}\) for the quadratic subfield of \(\mathbb Q(\zeta_p)\)) are independent by prime valuations. The compositum of the quadratic subfields has degree \(2^6\) instead of \(2^5\), and multiplying by \(F_j\) raises the degree of a product's full cyclotomic field by \(F_j-1\). The [composite-Fermat depth-loss proof](../fermat_dyadic_budget_cullen_woodall_20261207/DYADIC-BUDGET.md) remains true for every composite candidate, and does not exclude this prime branch.
+
+**Platonic:** For a convex regular polyhedron with \(p\)-gons and \(q\) faces per vertex, \(2E=pF=qV\). Euler's formula gives \(E(2/p+2/q-1)=2\), so \((p-2)(q-2)<4\). Positive integer pairs yield exactly \((1,1),(1,2),(2,1),(1,3),(3,1)\), the self-dual one and the two dual pairs. A sixth would have to alter the assumptions, not just enlarge an exponent range. Equality gives the flat symbols \((3,6),(4,4),(6,3)\); the [dodecahedron-to-Petersen map](../erdos50_star_moore_platonic_20261207/MOORE-PLATONIC.md) changes the global site identification, not the convex-solid classification. This supplies a closure inequality that the Fermat chart has no counterpart for.
+
+**Pollock:** The [classical five families of cubic counts and their budgets](https://arxiv.org/abs/1509.04316) reuse the shapes, but the additive question is a different predicate. Needing a sixth tetrahedral summand would refute the five-summand statement; it would not construct a sixth solid. Nor would adding a new family force any existing summand bound to fail. The [repo's local budgets](../pollock_platonic_barycentric_space_20261204/README.md) are already smaller than the global budgets, so local coverage cannot bootstrap the necessary exact absolute height.
+
+## 2. An actual sixth figurate object from past gluing
+
+Glue two tetrahedral barycentric boards of layer size \(n\) along a triangular face, retaining the common layer once. Write \(T(n)=\binom{n+2}{3}\). The coefficient model counts
+\[
+ 2T(n)-\binom{n+1}{2}
+   =\frac{n(n+1)(2n+1)}6
+   =\sum_{i=1}^n i^2.
+\]
+This is the square-pyramidal family \(P(n)\), even though the same triangulated incidence pattern can be drawn as a triangular bipyramid. Indeed a convex square pyramid is also triangulated by the base diagonal into two tetrahedra sharing a face. The integer barycentric counting space sees two tetrahedra and one shared face; it does not distinguish the coplanar base from a nonregular bipyramid. This is a legitimate sixth sequence in the framework after dropping *regularity*, not a sixth Platonic solid. The [separately proposed six-square-pyramid conjecture](https://oeis.org/A282173) is an example of an additional Pollock-style question, not a claim about which questions Pollock himself asked.
+
+Here the six budget is genuinely necessary: **23 has least square-pyramidal summand count six**. Below 23 the only positive values are \(1,5,14\). If 14 is used, the remaining 9 requires at least a 5 and four 1s (or nine 1s); if 14 is not used, at most five copies of 1 and 5 cannot give 23, since \(5b+a=23\) and \(a+b\le5\) have no nonnegative solution. Thus \(23=14+5+1+1+1+1\) is sharp. A finite dynamic check through 100000 found six sufficient on that prefix, but the all-integer assertion is not established here.
+
+In contrast, **two positive square pyramids suffice modulo every integer**. For \(p\ge5\) translate \(n=x-1/2\); \(P(n)\) becomes \(x^3/3-x/12\). The nonzero depressed linear coefficient permits the same conic-collision argument as the earlier Platonic local budget: the image size is \((2p+(-3/p))/3>p/2\), and every image value has a simple preimage (a double root has a distinct remaining simple root). Thus two images span the field, and Hensel lifts one variable. At 2, \(P(2u)=u(2u+1)(4u+1)/3\) is linear mod 2 with unit derivative. At 3, \(P(3u)=u(3u+1)(6u+1)/2\) is linear mod 3 with unit derivative. One term suffices at these two prime powers. CRT with the index guards at 2 and 3 gives the result for every modulus, and adding periods \(6M\) makes both indices positive without changing the residue. One term does not suffice uniformly (take \(p=5\)). So the sharp global lower bound can be **six even though the sharp congruence budget is two**.
+
+There is a signed shortcut too: \(P(n+1)+P(n-1)-2P(n)=2n+1\), so the signed second difference realizes every large odd integer. It does not realize it by positive summands. The physical shared-face gluing and the signed second difference each discard something different. This is the same distinction as in the [Frey–Ferrers example](FREY.md): even all block parity marks may survive while the observed arithmetic predicate changes.
+
+In short, a sixth Fermat prime would add a generator without breaking the geometry; a sixth convex Platonic solid would break the fixed curvature inequality; a sixth required summand can occur already in a perfectly valid piecewise simplex geometry. These are not competing predictions of one finiteness law.
