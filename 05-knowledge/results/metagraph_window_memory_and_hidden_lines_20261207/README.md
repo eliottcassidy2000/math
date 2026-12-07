@@ -36,6 +36,8 @@ Now require **every proper contiguous window** to be blue. For d≤n−3, the le
     2^(n−4) such pairs of reflected lines.
 They are determined by n−4 short stripe bits, a disagreement side, and the longest chord. Their invisible disagreement is not a statistical effect: it is carried by the one pair that no shorter window can compare.
 
+**Separate reports from joint recovery.** Saying that every proper window is individually blue is weaker than knowing the ordered windows themselves. The two maximal proper windows together recover every chord except the longest, which is fixed by reflection anyway. Thus their joint framed data determines the global color exactly, and has precisely two full-frame lifts differing only in the longest comparison. The unresolved bit controls whether the marked Hamiltonian path closes to a directed cycle. In a hidden-black frame, the two windows can each pass their own symmetry test but disagree across the global reflected pair. This is why pooling two blue labels loses information that aligning their entire overlap preserves.
+
 ## 4. Some wiring is forced, even after forgetting the window
 
 For a framed line, let c3 be the cyclic triangle count and d_s,d_t be the outdegrees at the initial and terminal spine positions. Complement off the spine sends degree d_i to n−1−d_i except for +1 at the initial site and −1 at the final site. Since c3=binom(n,3)−Σ_i binom(d_i,2), the change along the line is
