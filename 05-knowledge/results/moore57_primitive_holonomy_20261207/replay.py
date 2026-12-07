@@ -159,6 +159,7 @@ def seven_packets(G,D,expected):
     assert not solve(cover)
     A=[g for g in D if g.translate(g+TAIL)==I]
     assert len(A)==280
+    assert min(sum(g[x]!=i for i,x in enumerate(g)) for g in D if g.translate(g+TAIL)!=I)==48
     a=A[0]
     assert all(not (der(g.translate(a+TAIL)) and g.translate(a+TAIL)==a.translate(g+TAIL))
                for g in A)
