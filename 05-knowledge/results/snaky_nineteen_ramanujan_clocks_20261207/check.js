@@ -93,3 +93,12 @@ check(ds.length,5040);
 check([new Set(ds.map(x=>x[1])).size,new Set(ds.map(x=>x[2])).size,new Set(ds.map(x=>x.slice(1).join(","))).size],[90,52,302]);
 check([ds.filter(x=>x[1]===151200),ds.filter(x=>x[2]===37800),ds.filter(x=>x[1]===151200&&x[2]===37800)].map(y=>[y.length,Math.min(...y.map(v=>v[0]))]),[[32,1684800],[112,99225],[16,6350400]]);
 console.log("All local graph and clock checks passed.");
+
+const mod=n=>(n%19+19)%19;
+function mul([a,b],[c,d]){return [mod(a*c-b*d),mod(a*d+b*c)];}
+let xy=[1,0], powers=new Map();
+for(let i=1;i<=90;i++){xy=mul(xy,[15,1]);powers.set(i,xy);}
+check([18,20,30,45,90].map(i=>powers.get(i)),[[2,15],[17,0],[7,0],[18,0],[1,0]]);
+const seq=[1,6,4];
+for(let k=3;k<200;k++)seq.push(mod(9*seq[k-1]-14*seq[k-2]+4*seq[k-3]));
+check(seq.findIndex((_,i)=>i>0&&i<150&&seq.slice(i,i+3).join()==="1,6,4"),90);
