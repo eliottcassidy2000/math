@@ -24,6 +24,13 @@ If \(\gcd(a,b)=1\), the two Mersenne factors are coprime, so the odd leg \(H-2\)
 
 With \(a=2\) and \(b\) odd this constructs \(3\cdot2^b-1=23,95,383,\ldots\) for \(b=3,5,7,\ldots\), in \(b+3\) vertices. At 23, the primitive odd leg is \(21=3\cdot7\), giving \((21,20,29)\). Thus **21 is forbidden as a count, but it supplies the two nonempty-subset multiplicities for an exact 23-path tournament**. Neither a tournament with 7 paths nor one with 21 paths was inserted. The additive two routes are the two ends of a marked vertex, not two unused vertices.
 
+
+The shifted chart admits a deterministic inverse. Restrict to \(1\le a<b\). Then \(v_2(H-3)=a\), since \(H-3=2^{a+b}-2^a-2^b\). Once \(a\) is read, the other Mersenne factor determines \(b\). Thus there are no duplicate heights among strict pairs. Since \(\log_2 H=a+b+O(1)\), the number of distinct heights \(\le X\) contributed by the strict **primitive** pairs is
+\[
+(3/(2\pi^2)+o(1))(\log_2 X)^2.
+\]
+Indeed the triangle \(1\le a<b,\ a+b\le L\) has area \(L^2/4+O(L)\) in lattice counting, and Möbius inversion for \(\gcd(a,b)=1\) gives the factor \(6/\pi^2\). This gives an exact construction grammar with a reversible choice, rather than relying on unrelated presentations of the same height.
+
 ## 3. Hypotenuse as the path count: two infinite rails, plus a real leg swap
 
 The hypotenuse route is arithmetically narrower: an odd \(H>1\) is a primitive hypotenuse exactly when all its prime factors are 1 modulo 4. In Gaussian integers choose a full prime-power factor from one of each conjugate pair; choosing both would make the legs nonprimitive. Up to units, exchange, and overall conjugation this gives \(2^{\omega(H)-1}\) shapes. In particular hypotenuses alone cannot exhaust the odd targets (their natural density is zero by sieving primes 3 modulo 4). The Moore norm-height \(q^2+q+1\) rail has only \(O(\sqrt X)\) labels below \(X\); that is another sparse constructive chart, not an exhaustive one.
