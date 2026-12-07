@@ -105,6 +105,15 @@ def gtype(G,gs,A4,gs4):
         b=[act(g,x) for x in mk]
         assert all((y>=21) == ((i>=21) ^ (b[0]>=21)) for i,y in enumerate(b))
     assert all(act(g,P[0])>=21 for g in G if der(g) and g.translate(g+TAIL)==I)
+    hist=Counter()
+    def order(p):
+        from math import lcm
+        return lcm(*map(len,orbitparts(p)))
+    for g in G:
+        if der(g) and act(g,P[0])<21:
+            hist[order(g),sum(act(g,mk[i])==i for i in range(21)),sum(act(g,mk[i])==i for i in range(21,42))]+=1
+    assert hist=={(7,0,0):5760,(14,0,0):5760,(4,1,1):2520,(8,1,1):5040}
+    print("preserving derangements by order, point fixes and line fixes:",sorted(hist.items()),flush=True)
     Z=[]
     for g in G:
         if act(g,P[0])>=21:continue
