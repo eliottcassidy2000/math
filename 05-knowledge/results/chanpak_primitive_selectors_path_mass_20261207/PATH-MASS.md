@@ -2,6 +2,9 @@
 
 This is the quantitative companion to the [primitive-triple selectors](SELECTORS.md). The three denominators matter: unlabelled classes, uniformly labelled tournaments, and uniformly path-marked objects. The last means fix a Hamiltonian ordering of the labels and uniformly orient the other arcs, as in the tiling model.
 
+
+There is also a proportion *inside a given tournament*: \(H(T)/n!\) is the chance a uniform vertex ordering is a directed path. This is a literal rational period in the language of the attached Ayoub article: the orderings cut \([0,1]^n\) into open rational simplices of volume \(1/n!\); integrate \(1\) over the union indexed by directed paths, ignoring measure-zero boundaries. For an ordinal join of sizes \(m,n\), this volume is the product of the two inner proportions divided by \(\binom{m+n}{m}\). The divisor is the interleaving choice lost when the first component must entirely precede the second. Thus “counts multiply” and “volume fractions multiply” are not the same statement. Individual ordering fractions tend to zero even for the extremal tournament, by [Alon's upper bound](https://web.math.princeton.edu/~nalon/PDFS/hamilton1.pdf) \(H(T)/n!\ll n^{3/2}2^{1-n}\). This inner volume is also different from the count-fibre probabilities below.
+
 ## 1. The three exact generating functions at fixed count
 
 For \(q>1\), let \(\mathcal S_q\) be the finite set of strong isomorphism classes with exactly \(q\) Hamilton paths. Finiteness follows from [Busch's lower bound](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v13i1n3). Define
