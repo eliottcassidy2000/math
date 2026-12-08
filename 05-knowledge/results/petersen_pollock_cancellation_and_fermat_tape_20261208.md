@@ -112,3 +112,14 @@ The impossibility in Section 2 is about *reading the same indices with two diffe
 In each five-row identity the centered constant and linear contributions cancel exactly; for odd \(t\ge3\) all five indices on each sheet are positive and distinct. Both heights are also ordinary Hamiltonian counts for \(t=3^j,j\ge1\). Use the old H=11 ring, and the H=77 tournament on \(0,\ldots,6\) orienting all comparisons in increasing order except \(05,13,16,35\). Its path-end count vector is \((5,9,7,13,13,5,25)\), obtained by the subset recurrence, summing to 77. Appending \(2+3j\) directed-triangle modules in ordinal sum multiplies each count by \(3^{2+3j}\). The two resulting counts are precisely \(99t^3\) and \(693t^3\). These are composite target heights, not a prime selector, and the two sheets are not a single-arc switch.
 
 An exact obstacle to copying this pure-cube identity with positive affine octahedral indices: for a growing row \(n=at+b\) with \(a>0\), the coefficient of t in \(O(n)\) is \(a(6b^2+1)/3>0\). Any fixed number of nonnegative eventually-positive affine octahedral rows has positive aggregate linear coefficient if there is a growing row. So an octahedral analogue needs to retain a linear term in the target or abandon positive affine rows. The two cubic families genuinely behave differently under this transfer.
+
+## 6. An infinite exact octahedral / tournament 7× overlap
+
+There is a different family that carries the obligatory linear term. Put \(t=6\cdot2^j\) and \(N=(3t+1)(2t^2+1)\), \(j\ge0\). Direct expansion gives
+\[
+\begin{aligned}
+N&=O(t+1)+O(2t),\\
+7N&=O(t+2)+O(2t-1)+O(3t)+O(3t+1)+O(1).
+\end{aligned}
+\]
+Both lists consist of distinct positive indices at every such t. The factor 3t+1 is the old \(p_j=1+18\cdot2^j\) rail, while \(2t^2+1=p_{2j+2}\). By the [proved six rails](chanpak_six_rails_zagier_wedge_20261208/README.md), each \(p_i\) and \(7p_i\) has a physical tournament. Ordered joins give the exact new counts \(p_jp_{2j+2}\) and \(p_j(7p_{2j+2})\); one never needs a 7-path factor. For example \(j=0\) gives \(1387=O(7)+O(12)\) and \(9709=O(8)+O(11)+O(18)+O(19)+O(1)\), both ordinary path totals. This has no prime target claim or density guarantee and uses separate actual boards, not one common switch. Together with Section 5 it gives two actual Pollock-to-tournament bridges of different arithmetic types, not merely local congruences.
