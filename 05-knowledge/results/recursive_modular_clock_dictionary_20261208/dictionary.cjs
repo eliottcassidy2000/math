@@ -23,18 +23,26 @@ function digitHistogram(k,b,e,M,N){
  return v;
 }
 // For unit modulus m, the high-only inverse into r. Use when output can buy the chosen trades.
-function highInverse(b,e,m,r,Y){
+function highInverse(b,e,m,r,Y,width=0n){
  let T=1n,phase=b%m;while(phase!==1n%m){phase=phase*b%m;T++}
  const delta=[b-1n,...range(Number(b)-2).map(j=>{const d=BigInt(j+2);return d-d**e})];
  const from=new Map([[0n,[]]]),v=[0n];
  for(let i=0;i<v.length;i++)delta.forEach((d,j)=>{const s=mod(v[i]+d,m);if(!from.has(s)){from.set(s,[...from.get(v[i]),j]);v.push(s)}});
  const w=from.get(mod(r-Y,m));if(!w)throw Error('incompatible residue');
- let rem=Y, ans=0n,i=1n;
+ let rem=Y, ans=0n,i=width+1n;
  for(const j of w){if(j===0){ans+=b**(i*T+1n);rem--;}else{const d=BigInt(j+1);ans+=d*b**(i*T);rem-=d**e;}i++;}
  if(rem<0n)throw Error('insufficient budget');
  while(rem>0n){ans+=b**(i*T);rem--;i++;}
  return ans;
 }
+function exactInverse(b,e,M,r,Y){
+ let m=M,g=gcd(m,b);while(g!==1n){m/=g;g=gcd(m,b)}
+ let power=1n,width=0n;while(power%(M/m)!==0n){power*=b;width++;}
+ const suffix=mod(r,power),rest=Y-digitPower(suffix,b,e);
+ return suffix+highInverse(b,e,m,mod(r-suffix,m),rest,width);
+}
+function wordGuard(M,word){return word.reduce((d,[b,e])=>gcd(d,guard(b,e)),M);}
+const wordRelation=(M,word)=>{const g=Number(wordGuard(BigInt(M),word));return rel(M,M,(i,j)=>(i-j)%g===0);};
 const affineCompose=([a,c],[b,d],m)=>[mod(b*a,m),mod(b*c+d,m)];
 function pisano(m){let a=0,b=1%m,t=0;do{[a,b]=[b,(a+b)%m];t++;}while(a!==0||b!==1%m);return t;}
 function pack(M){
@@ -44,6 +52,10 @@ function pack(M){
  return {U,L,diag:M.map((r,i)=>r[i])};
 }
 const unpack=({U,L,diag})=>diag.map((x,i)=>diag.map((_,j)=>i===j?x:i<j?U[i][j+1]:L[j][i+1]));
+if(typeof module!=='undefined'&&typeof require!=='undefined'){
+ module.exports={mod,gcd,mul,bool,rel,graph,guard,digitRelation,digitPower,digitHistogram,highInverse,exactInverse,wordGuard,wordRelation,affineCompose,pisano,pack,unpack};
+ if(require.main!==module) return;
+}
 const assert=require('node:assert/strict');
 assert.deepEqual([10,11,12,19,20,50].map(pisano),[60,10,24,18,60,300]);
 assert.deepEqual([[10n,3n],[11n,5n],[16n,5n],[7n,4n],[7n,3n]].map(([b,e])=>guard(b,e)),[3n,10n,15n,2n,6n]);
@@ -51,6 +63,10 @@ const R=digitRelation(30,30,11n,5n),S=digitRelation(30,30,16n,5n);
 assert.deepEqual(bool(R,S),rel(30,30,(i,j)=>(i-j)%5===0));
 for(const [b,e,m,r,Y] of [[7n,4n,5n,3n,102n],[10n,3n,27n,16n,52n],[3n,2n,7n,5n,27n],[2n,3n,9n,2n,19n]]){
  const x=highInverse(b,e,m,r,Y);assert.equal(x%m,r);assert.equal(digitPower(x,b,e),Y);
+}
+assert.deepEqual(wordRelation(30,[[11n,5n],[16n,5n]]),bool(R,S));
+for(const [b,e,m,r,Y] of [[10n,3n,54n,1n,73n],[4n,3n,108n,23n,47n]]){
+ const x=exactInverse(b,e,m,r,Y);assert.equal(x%m,r);assert.equal(digitPower(x,b,e),Y);
 }
 const H=digitHistogram(4,10n,3n,9,9),ref=Array.from({length:9},()=>Array(9).fill(0n));
 for(let n=0;n<10000;n++)ref[n%9][Number(digitPower(BigInt(n),10n,3n)%9n)]++;
