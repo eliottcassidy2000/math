@@ -2,7 +2,7 @@
 
 from collections import Counter
 from itertools import combinations, product
-from math import comb
+from math import comb, gcd
 
 from flint import fmpz_mat
 
@@ -22,6 +22,25 @@ def fork_counts(p):
         assert dets.count(0) == int(value == 0)
         totals["branch" if not value else "split" if value in squares else "nonsplit"] += 1
     return tuple(totals[key] for key in ("branch", "split", "nonsplit"))
+
+
+def check_composite_forks():
+    # Count every primitive column, then divide by the free unit scaling action.
+    for modulus, expected in [(25, (6, 6)), (65, (36, 12))]:
+        roots = collisions = 0
+        units = sum(gcd(t, modulus) == 1 for t in range(modulus))
+        for m, n in product(range(modulus), repeat=2):
+            if gcd(m, n, modulus) != 1:
+                continue
+            children = [(2*m-n, m), (2*m+n, m), (m+2*n, n)]
+            roots += m*n*(m**4-n**4) % modulus == 0
+            collisions += any(determinant(a, b) % modulus == 0 for a, b in combinations(children, 2))
+        assert (roots, collisions) == (expected[0] * units, expected[1] * units)
+    p, q = 641, 6700417
+    m = p * pow(p, -1, q)
+    assert m % p == 0 and m % q == 1 and p*q == 2**32+1
+    assert m*(m**4-1) % (p*q) == 0
+    assert all(v % (p*q) for v in (-2*m, -(m*m+1), 1-m*m))
 
 
 def check_farey(p):
@@ -175,6 +194,7 @@ if __name__ == "__main__":
     }
     for prime, expected in expected_forks.items():
         assert fork_counts(prime) == expected
+    check_composite_forks()
     for prime in (3, 5, 17):
         print(f"Farey {prime}: vertices, faces, projected links per root, Euler =", check_farey(prime))
     print("Six-face subsets of Petersen, by defective corners:", check_petersen())

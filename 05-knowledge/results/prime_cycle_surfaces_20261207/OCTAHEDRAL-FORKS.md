@@ -32,6 +32,25 @@ The four real-coordinate zeros are rational at every odd prime and the pair $\pm
 
 For any $h\ge1$, exactly $5+(\frac{-1}{p})$ projective addresses modulo $p^h$ still have a collision at that precision: in a unit coordinate each root is simple and lifts uniquely. The total number of projective addresses is $(p+1)p^{h-1}$. This extension concerns all modular addresses; the prime-level transitivity assertion already suffices for the counts above.
 
+## A primality test on the Fermat rungs themselves
+
+**PROVED.** Fix $j\ge1$, let $N=F_j$ and write $r=\omega(N)$ for the number of distinct prime factors. Among projective Berggren parents modulo $N$ the exact counts are
+
+$$
+\#\{D=0\}=6^r,\qquad
+\#\{\text{some two children agree modulo }N\}=3\cdot 2^r.
+$$
+
+Consequently $F_j$ is prime **if and only if exactly six parent addresses have a collision**. Equivalently it is prime iff every zero of the sextic actually gives a collision between the same pair of children modulo the whole number. This criterion takes *Fermat numbers* as input, including the composites. The exceptional initial prime 3 has four collision addresses as above.
+
+Here a projective parent is a unimodular pair in $(\mathbb Z/N)^2$ up to unit scaling. Every such address is reached by the integer tree. Indeed the two determinant-one branches generate the unit translation and signed inversion modulo odd $N$, hence all elementary shears. For a unimodular column $(x,y)$, choose $t$ so $x+ty$ is a unit, avoiding a single forbidden residue at each prime where $y$ is a unit. CRT combines these choices. Elementary shears and a unit pivot reduce the column to $(1,0)$ (a diagonal unit and its inverse are products of elementary shears). In the resulting finite group inverses are positive powers. This also explains the importance of allowing a local infinity chart at each prime separately.
+
+Every prime divisor of $F_j$ is $1\bmod4$, since the order of 2 there is exactly $2^{j+1}$. At each prime power there are therefore two simple solutions of each of the three distinct collision types $AB,AC,BC$. CRT gives six choices per prime for the sextic zero set. An actual sibling equality must choose the *same* type at every prime, leaving three choices for the type and two choices independently at each prime. This proves both counts. For completeness a Fermat number cannot be a proper odd-prime power: if $N=q^a$ with odd $a>1$, $(q^a-1)/(q-1)$ is odd and exceeds one, although $N-1$ is a power of two. If $a$ is even, $q^{a/2}-1$ and $q^{a/2}+1$ must be powers of two differing by two, hence are 2 and 4. This would give $N=9$, outside the Fermat sequence. Thus $r=1$ really means prime here. At other inputs the prime-power boundary is genuine, for example $N=25$ also has six collision addresses.
+
+The incoming Gaussian wedge counts $2^{r-1}$ primitive representations $N=a^2+b^2$ in $0<a<b$. Thus the number of actual collision parents is exactly **six times the wedge count**. For each of the three types the free change of sign at all primes together pairs its $2^r$ choices. For $AC$ these are precisely square roots of $-1$ up to sign, which the wedge parametrizes. This relates two prime-sensitive observations of the same Pythagorean input. [Incoming wedge theorem](../wedge_curvature_pollock_clebsch_20261208/README.md)
+
+At $F_5=641\cdot6700417$ the sextic vanishes at 36 projective addresses and only 12 have an actual collision. At one of the other 24, choose the affine slope $0$ modulo 641 and $1$ modulo 6700417. Then $A=B$ in the first projective reduction and $B=C$ in the second. The three children are pairwise distinct modulo $F_5$. CRT, rather than a numerical coincidence, explains exactly what changed. Whether this occurs at *every* $F_j$ for $j\ge5$ is precisely the open Fermat-prime question. The criterion does not require assuming its answer.
+
 ## The third Fermat prime is singled out by a quadratic character
 
 **PROVED, using Hasse–Weil.** Among all odd primes having at least one parent with three distinct child lines, $17$ is the only prime for which the square class of $D$ is constant on all such parents. In the displayed normalization every one of the twelve nonzero values there is a square. This condition is unchanged as a *constancy* test if one rescales the sextic by a nonzero field element. Changing the representative of a projective parent multiplies $D$ by a sixth power, so even its square class is well defined.
