@@ -29,7 +29,7 @@ Sum this over nonreal pairs (with zero on the real blocks), or square each term 
 
 ## 2. Detect the local defects with matrices made only from Euler jets
 
-Define \(m_u=\sum_\rho t_\rho^{u+1}\) for real \(u\ge0\), using the principal power on the right half-plane. Integer \(m_k\) are the Taylor coefficients at zero of the folded logarithmic derivative whose Euler jets are taken at \(s=2\). Half-indices require no new zero data:
+Define \(m_u=\sum_\rho t_\rho^{u+1}\) for real \(u\ge0\), using the principal power on the right half-plane. Integer \(m_k\) are the Taylor coefficients at zero of \(-2\,d\log(\xi(1/2+(3/2)\sqrt{1-v}))/dv\), whose Euler jets are taken at \(s=2\). The factor two counts both functional-equation mates in the all-zero sum; it may instead be absorbed by squaring the folded \(\xi\). Half-indices require no new zero data:
 \[
 m_{k+1/2}=\sum_{j\ge0}(-1)^j\binom{1/2}{j}
                    \sum_{\ell=0}^j(-1)^\ell\binom j\ell\,m_{k+\ell}.
