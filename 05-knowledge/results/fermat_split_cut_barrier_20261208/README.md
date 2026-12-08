@@ -1,0 +1,23 @@
+# Splitting later Fermat totals: exact ports, not just factorizations
+
+**Status.** F5 has the [33-vertex split witness](https://github.com/eliottcassidy2000/math/blob/37714ff70b7bf9a97cfb29e4da7e12d3fc3991a0/05-knowledge/results/fermat_factor_split_chan_pak_20261208/README.md). Below is a 20-vertex witness for the smaller prime factor of F6 and a universal obstruction to bounded banks of single Fermat cuts (even when their port sizes can grow by unrestricted powers of two). The all-rung splitting theorem is not proved.
+
+## Arithmetic, geometry, and the remaining inverse problem
+
+For Fk=2^(2^k)+1, a split tournament witness exists iff there is some factorization into two nonunit realized counts. The forward implication groups components, the backward implication takes their ordered join. Every nonunit divisor d of Fk has ord_d(2)=2^(k+1), because 2^(2^k)=-1 there and 2^(k+1) is a power of two. In particular 7 cannot divide any rung. A sufficiently complete Chan–Pak construction would handle the arithmetic factors whenever the rung is composite; there is no known proof that every later rung is composite. See [Brent's factorizations and discussion](https://maths-people.anu.edu.au/~brent/pd/rpb161tr.pdf#page=3).
+
+There is an exact geometry equivalence on these rungs: the regular Fk-gon is ruler-and-compass constructible iff Fk is prime. [Gauss–Wantzel](https://www.math.wustl.edu/~matkerr/5032/A2IL.pdf#page=14) requires distinct Fermat primes for an odd polygon. Pairwise coprimality prevents any earlier *or later* Fermat number from dividing Fk: the identity F0···F(k−1)=Fk−2 gives the result. Indeed the adjacent Fk−2 always has a split count witness (all its factors have the backward-seam witnesses), while its polygon is constructible exactly when every preceding Fermat number is prime. Thus the geometry and tournament dictionaries separate rather than coincide.
+
+The additive analogue is concrete but limited. A distinct-prime Goldbach pair p+q=Fk−1 would give the aliquot witness s(pq)=Fk via 1+p+q. A Lemoine decomposition N=p+2q has exactly the shape of the one-cut equation at exponent j=1, but that only gives a physical tournament if the source of count p has the particular port q. An unconstrained prime pair supplies neither that port nor an ordered-product split of Fk.
+
+## Growing-source theorem for the existing cut
+
+Use the [Busch staircase / Fermat cuts](https://github.com/eliottcassidy2000/math/commit/5c2532c19762fadbbec65ca18516a7998398c4dc) rule N=h+2^j L(A,v) with h=H(A). Write L=2^a u with u odd and put t=j+a. If h=1, the source is transitive and its port is a power of two, hence N=1+2^t. Such a number cannot be a nonunit proper divisor of Fk: ord_(1+2^t)(2)=2t for t>0, since all smaller candidate orders are at most t and their return integers are too small. The t=0 case is even.
+
+Now take a nonunit proper divisor D of Fk. Each prime dividing it is 1 mod 2^(k+1), hence so is D. If 1<h≤B<1+2^(k+1), the equality D=h+2^t u forces 2^t≤h−1: were 2^t>h−1, reducing modulo 2^min(t,k+1) would give h≡1 with 0<h−1<2^min(t,k+1). Consequently D≤B+(B−1)u. For a bank with bounded source counts B and bounded odd port parts u≤U, all nonunit proper divisors are excluded as soon as 1+2^(k+1)>B+(B−1)U. This allows unlimited powers of two multiplying its ports. A bank that does not change its odd data cannot solve the infinite problem.
+
+This is the precise analogue of the Zeckendorf distinction: the low digits can force the next move, but here the forced small prefix h=1 does not permit the odd carry. Increasing the exponent alone cannot fix that. As an independent numerical checkpoint, the exact 18- and 36-step doubling clocks modulo 19 and 37 both induce a six-phase clock on Fk for k≥2 (divide out the exhausted 2-primary part and use the order six of 2 modulo 9). None of the six phases is zero. In the old {2,3,6,18,36} Pollock ledger, the reciprocal sums 1/2+1/3+1/6=1 and 1/18+1/36=1/12 control counting exponents for sums of simplex numbers, not exact coverage; likewise these modular phases don't find a physical factor.
+
+## F6: one factor constructed
+
+F6=274177·67280421310721, both prime. On an ascending 19-vertex spine 0,...,18 add an apex beating {0,4,5,7,11,13,14}. Its Hamilton path count is 274177. The exact audit counts two endpoint paths, four pairs with consecutive increasing endpoints around the apex, and 274171 paths with a nonempty overlap of the two possible runs. Run `node replay.js`. A complete split for F6 requires the large prime count, since its two prime factors are the only nontrivial factor pair. The bounded-bank theorem suggests seeking a growing odd port rather than applying bigger shifts to the same roots.
