@@ -1,0 +1,18 @@
+"use strict";
+const ck=(x,m)=>{if(!x)throw Error(m)},p=641n,q=6700417n,F4=65537n,F5=2n**32n+1n;
+const pow=(a,e,n)=>{let b=1n;while(e){if(e&1n)b=b*a%n;a=a*a%n;e>>=1n;}return b;};
+const prime=n=>{for(let i=2n;i*i<=n;i++)if(n%i===0n)return false;return true;};
+for(const N of [p,q,F4,17449n])ck(prime(N),"prime");
+ck(p*q===F5&&p===5n**4n+2n**4n&&p===5n*2n**7n+1n,"Euler");
+const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],norm=([a,b])=>a*a+b*b;
+const A=[25n,4n],B=[2556n,-409n],C=[65536n,-1n];
+ck(mul(A,B).every((x,i)=>x===C[i])&&norm(A)===p&&norm(B)===q,"Gaussian lattice factors");
+ck(norm([256n,-1n])===F4&&pow(2n,8n,F4)===256n&&pow(2n,16n,p)===154n&&pow(2n,16n,q)===65536n,"marked rotations");
+ck(p%3n===2n&&q===517n**2n-517n*2808n+2808n**2n,"hexagonal test");
+const order=(a,d,N,primes)=>pow(a,d,N)===1n&&primes.every(r=>pow(a,d/r,N)!==1n);
+ck(order(3n,65536n,F4,[2n])&&order(3n,640n,p,[2n,5n])&&order(3n,558368n,q,[2n,17449n]),"read 3");
+const U=2787373473n;
+ck(U%p===357n&&U%q===1n&&U!==1n&&pow(U,5n,F5)===1n,"nontrivial multiplier");
+const degree=(p-1n)*(q-1n)/2n;
+ck(degree===2n**13n*261735n&&pow(3n,1n<<31n,F5)===10324303n,"degree and Pepin");
+console.log({squareFactors:[A,B].map(x=>x.map(String)),multiplier:String(U),realDegree:String(degree),pepin:String(pow(3n,1n<<31n,F5))});
