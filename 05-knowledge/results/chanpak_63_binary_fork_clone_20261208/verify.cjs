@@ -74,5 +74,9 @@ function listPaths(A){const n=A.length,m=(1<<n)-1,P=[];
  go([],0);return P;}
 const T=ap(orig,23),orph=listPaths(T).filter(s=>{const k=s.indexOf('8');return k>0&&k<s.length-1&&!orig[+s[k-1]][+s[k+1]];});
 a.deepEqual(orph,['384675120','538467120','675384120','738465120','753846120']);
+a.equal(listPaths(orig).filter(p=>[...p].some((x,j)=>j&&(23>>+p[j-1]&1)&&!(23>>+x&1))).length,59);
+for(const r of L){const A=rowsToA(r);for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){
+ A[i][j]^=1;A[j][i]^=1;a.equal(H(A)===125,false);A[i][j]^=1;A[j][i]^=1;
+}}
 let S=T;for(let j=1;j<=4;j++){a.equal(H(S),1+63*2**j);S=ap(S,23);}
 console.log('Verified the complete bounded induced-extension tests and the reusable minus ray.');
