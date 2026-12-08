@@ -6,7 +6,7 @@ This joins the [actual Snaky placement honeycomb](snaky_nonbacktracking_collatz_
 
 Use the three honeycomb matchings with displacements \(0,e_1,e_2\). Starting on the left with incoming color 0, let each shortcut even step E turn by \(-1\) and each odd step O by \(+1\) around the colors. A word of length k with s odd steps has slope \(3^s/2^k\). A closed walk requires even k and \(2s-k\equiv0\bmod3\). Because \(3=2^{13}\bmod19\) and 2 has order 18, slope one modulo 19 requires \(13s-k\equiv0\bmod18\). Together these imply \(k\equiv0\bmod6\) and \(s\equiv0\bmod3\).
 
-Below 24, the only candidates \((k,s)\) are \((6,6),(12,12),(18,0),(18,18)\). Each has only one branch word. Hence **no two distinct closed words can preserve the slope and act identically modulo 19** at a shorter common length. The equal-count requirement is substantive: it preserves the exact rational slope, not just its reduction. At length 24 the first flexible case has s=6.
+Below 24, the only candidates \((k,s)\) are \((6,6),(12,12),(18,0),(18,18)\). Each has only one branch word. Hence **no two distinct closed words can preserve the slope and both act as the identity modulo 19** at a shorter common length. The equal-count requirement is substantive: it preserves the exact rational slope, not just its reduction. At length 24 the first flexible case has s=6.
 
 Among the \(\binom{24}{6}\) words, exactly 3,388 close in shore, color **and actual displacement**; 244 of those act as identity modulo 19. Write the affine map as \((3^6x+C)/2^{24}\). For these 244 words \(C\equiv0\bmod19\). The frequencies of \(C/19\bmod19\), in order 0–18, are
 \[
@@ -35,6 +35,8 @@ function scan(i,s,c,x,y,C){
 scan(0,0,0,0,0,0);
 if(closed!==3388 || v.join()!=="8,19,20,11,20,12,12,10,16,11,17,10,10,10,11,13,11,12,11")throw Error("census");
 ~~~
+
+There is a shorter **nonidentity** switch, which shows why the identity condition matters. At length 10 the two closed words `1111011110` and `1011110111` have eight odd letters and numerators 7345 and 11639. They agree modulo 19 as affine maps, but their numerator difference is \(4294=19\cdot226\), not divisible by \(19^2\). Another such pair is `1110111101` and `0111101111`, whose numerators are 8249 and 14690. These are the only pairs at length 10 (group the ten closed words by odd count and numerator mod 19). This is the first length with a nonidentity switch: below 10 only the two single-color length-six loops close and those have different slopes. So the three thresholds are **6 for closure, 10 for a hidden carry between matching views, and 24 for full control without moving the first address**.
 
 ## 2. A recursive carry switch at every depth, using only forward words
 
