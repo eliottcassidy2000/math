@@ -99,3 +99,16 @@ In the old and new physical skeletons of the preceding note, replace private ver
 The card menus likewise become \((p_X,h_X)\), and the projective packet for identical modules on the two sides is exactly the Eisenstein norm \(p_X^2+p_Xh_X+h_X^2\). The marked norm and the ordinary path total are different measurements at the same seam. Arbitrary ordinal transitive padding of the signed old rays only multiplies p parameters by powers of two. It cannot make two of those rays hit \(N\) and \(7N\) on the same \(X,Y\): equality would make \(3p_Xp_Y\) divide a nonzero integer of absolute value at most \(8h_Xh_Y\), but splitting each Hamiltonian path into an ordered two-bin cover gives \(p_X\ge2h_X\), and likewise for Y.
 
 The next proof obligations are now concrete. Pollock needs positive representatives at the right height with an adjustable cubic term; extra finite congruence tests cannot supply it. Chan–Pak needs an attachment richer than the one-contact tape or the fixed two-module sign choice, with room to control the ordinary excess rather than just the marked norm.
+
+## 5. An infinite exact five-tetrahedron / tournament 7× overlap
+
+The impossibility in Section 2 is about *reading the same indices with two different cubics*, not about matching counts using legitimate separate index sheets. With \(U(x)=(x^3-x)/6=T(x-1)\), direct expansion gives
+\[
+\begin{aligned}
+99t^3&=U(t)+U(3t-1)+U(3t)+U(3t+1)+U(8t),\\
+693t^3&=U(2t)+U(6t-1)+U(6t+1)+U(7t)+U(15t).
+\end{aligned}
+\]
+In each five-row identity the centered constant and linear contributions cancel exactly; for odd \(t\ge3\) all five indices on each sheet are positive and distinct. Both heights are also ordinary Hamiltonian counts for \(t=3^j,j\ge1\). Use the old H=11 ring, and the H=77 tournament on \(0,\ldots,6\) orienting all comparisons in increasing order except \(05,13,16,35\). Its path-end count vector is \((5,9,7,13,13,5,25)\), obtained by the subset recurrence, summing to 77. Appending \(2+3j\) directed-triangle modules in ordinal sum multiplies each count by \(3^{2+3j}\). The two resulting counts are precisely \(99t^3\) and \(693t^3\). These are composite target heights, not a prime selector, and the two sheets are not a single-arc switch.
+
+An exact obstacle to copying this pure-cube identity with positive affine octahedral indices: for a growing row \(n=at+b\) with \(a>0\), the coefficient of t in \(O(n)\) is \(a(6b^2+1)/3>0\). Any fixed number of nonnegative eventually-positive affine octahedral rows has positive aggregate linear coefficient if there is a growing row. So an octahedral analogue needs to retain a linear term in the target or abandon positive affine rows. The two cubic families genuinely behave differently under this transfer.
