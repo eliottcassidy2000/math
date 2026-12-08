@@ -18,7 +18,7 @@ In particular the average is asymptotic to \(D_{k,y}\) as \(y\to\infty\) if
  \log T\ \ge (4k+\eta)\log y\,
         \frac{\log\log y}{\log\log\log y}
 \]
-for any fixed \(\eta>0\) and all sufficiently large \(y\). This is far less time than first bounding all possible addresses by an exponential in \(y\). The asserted constant \(4k\) is sufficient, not claimed optimal.
+for any fixed \(\eta>0\) and all sufficiently large \(y\). This is far less time than first bounding all possible addresses by an exponential in \(y\). The stated two-sector estimate uses a convenient cut, but changing that cut improves the subsequent time criterion from \(4k+\eta\) to \(2k+\eta\): take \(D\le Q=T/(\log y)^{2k+1}\) instead of \(D\le\sqrt T\). In general the same proof bounds the error by \(2Q/T+(C_k/u_Q)^{u_Q}\), where \(u_Q=\log Q/\log y\). The new first term is \(o((\log y)^{-2k})\) and \(u_Q\log u_Q>(2k+\eta/2)\log\log y\) eventually at the improved time. No sharpness of the new constant is claimed.
 
 **Proof.** In the moment expansion let \(S_p,T_p\) be two independent \(\operatorname{Bin}(k,1/p)\) counts, and set \(c_p=S_p-T_p\). It is the expected average of \(e^{it A}\) for
 \[
