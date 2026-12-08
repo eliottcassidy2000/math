@@ -1,0 +1,9 @@
+# A whole hexagon family, with a unique literal 3/2 hexagon
+
+Use R=Z[ω], ω²+ω+1=0. In the axial basis 1,−ω the six neighbor steps are ±(1,0), ±(0,1), ±(1,−1), so the graph ball of radius r has 3r(r+1)+1 cells. Define α_r=(r+1)−rω. Its norm is that very number, and its graph distance from the origin is 2r+1. Multiples by units still have distance 2r+1. Multiples by nonunits have Euclidean length at least sqrt(3·Norm(α_r))>2r, since the first nonunit norm is 3. Thus no two cells of the radius-r ball can differ by a nonzero multiple of α_r. As the index equals the ball size, the ball is a complete system of representatives for R/(α_r). This works for composite sizes too.
+
+The quotient is the ordinary cyclic ring Z/(3r(r+1)+1): in it ω↦(r+1)/r for r≥1 (r is invertible modulo the norm, and the resulting element satisfies ω²+ω+1=0). The first quotients have sizes **7,19,37,61,91**; 91=7·13 is the first composite one. At radius two the formula becomes **ω↦3/2=11 mod19**. Therefore the centered odd Collatz branch on modulus 19 is exactly multiplication by the 120° lattice rotation reduced modulo the radius-two ideal. The other Eisenstein chart, ω↦7, uses its inverse rotation. This equality is stricter than equal clock periods.
+
+Moreover **radius two is unique** among the nontrivial balls of this family where the image of a unit rotation ω can equal 3/2. If equal, α_r divides 3−2ω, whose norm is 19, so the ball norm must be 19. The conjugate rotation has the same norm criterion. This isolates the 19-site geometry by the Collatz ratio itself.
+
+Adjoin the even ideal (2) to any such odd quotient and CRT gives F₄×Z/(3r(r+1)+1). The ordinary integer slice has half as many states, namely Z/(2·(3r(r+1)+1)). The residue-zero rail and the three rotating nonzero rails in the [even-clock note](README.md#4-hexagonal-carry-with-three-nonzero-colors) are therefore literal local states of the same hexagon, not a drawing of a binary sequence on an arbitrary grid.

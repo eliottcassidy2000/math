@@ -1,0 +1,33 @@
+# Two rotation geometries for the Fermat and Cullen–Woodall signs
+
+December 7, 2026. Companion to the [dyadic carry and constructible-depth gap](DYADIC-BUDGET.md). This continuation uses the [signed Collatz clocks](../cullen_woodall_signed_collatz_clocks_20261127/README.md), [same-torus Cullen–Woodall certificate](../cullen_woodall_pollock_orbit_exact_20261129/README.md), [rank-three square-sum carrier](../cullen_woodall_rank_three_20261130/README.md), and the [Fermat landing/Pépin work](../fermat_landing_points_pepin_20261026.md). This work gives arithmetic/geometric tests for one candidate, not a proof of an eventual cutoff.
+
+## 1. The matching rule and how to break it
+
+For an odd prime \(p\) away from a discriminant \(\Delta\), the norm-one points in the quadratic algebra \(\mathbb F_p[D]/(D^2-\Delta)\) form a cyclic group of order \(p-(\Delta/p)\). In the split case use \((u,u^{-1})\); in the inert case take the kernel of the finite-field norm. In particular, for any \(8\mid X\) with \(X+1\) and \(X-1\) both prime, the **Gaussian** norm-one group has order \(X\) on both signs, because \(-1\) splits at \(X+1\) and is inert at \(X-1\). This is a second exact match for the prior Eisenstein Cullen–Woodall clock. It also exhibits a loss: the marked Gaussian quarter-turn \(D\) has norm one and order 4 on both signs, so testing that turn alone cannot see split versus inert.
+
+For a Fermat candidate \(N=F_n\), \(n\ge2\), all its prime factors \(q\) are \(1\bmod8\), and their factorization obeys the dyadic restriction in the companion note. Let \(r\) count distinct prime factors; set \(s_\Delta=\#\{q\mid N:(\Delta/q)=1\}\), for any \(\gcd(\Delta,N)=1\). For every \(1\le j\le n+2\) the number of norm-one points killed by \(2^j\) modulo \(N\) is exactly
+\[
+ |T_\Delta[2^j](\mathbb Z/N)|=2^{j s_\Delta+(r-s_\Delta)} .
+\]
+To see this, at a split prime \(v_2(q-1)\ge n+2\), while at an inert prime \(v_2(q+1)=1\). The count at a prime power is unchanged: smooth norm-one points lift through the successive powers of \(q\) with kernels of odd order (each stage has \(q\) lifts, as the norm equation has nonzero gradient). Multiplication by \(2^j\) is invertible on those kernels, so every torsion point lifts uniquely as torsion. Finally apply CRT. Thus **two consecutive high readings recover the number of split factors**, rather than just a phase modulo one distinguished component.
+
+For \(\Delta=-3\), a prime \(N\) is inert because \(F_n\equiv2\bmod3\). If \(F_n\) is a semiprime, there must be one split and one inert factor, since their residues mod 3 multiply to 2. Here the Gaussian ladder has \(2^{2j}\) states, the Eisenstein ladder \(2^{j+1}\); for a prime the corresponding numbers are \(2^j\) and 2. For the known \(F_5\), the factor 641 is the inert sheet and 6700417 the split sheet. More generally \(F_n\) is composite if the Eisenstein torus has a great-enough witness of order four, meaning a point \(z=x+yD\) with \(z^4=1\) but \(z^2\ne1\). The inert factors have \(z=\pm1\), and the order-four components have \(x=0\), so \(\gcd(x,N)\) gives a proper divisor. This existence test covers every semiprime; it is not a fast method to find that point.
+
+Here is a precise adaptive variant: **\(F_n\) is composite iff there is a negative fundamental discriminant \(\Delta\) with \((\Delta/F_n)=-1\) and such a norm-one order-four point.** If \(N\) is prime the Jacobi condition leaves only the inert group, with 2-part of size 2. If \(N\) is composite it is not a square, so choose an odd-valuation factor to be inert, and a different factor to be split; take all others split. Choose a negative integral representative via CRT and remove square factors (which does not affect the symbols), multiplying by 4 if needed to get a fundamental discriminant. The Jacobi symbol is then \(-1\), and one split component supplies the fourth-order point with all others chosen equal to 1. This works with repeated factors. The discriminant was chosen from the unknown factor labels, and the last gcd recovers some of them: the equivalence names an inverse problem, not a universal discriminant selector.
+
+## 2. An elliptic replacement for the Woodall side
+
+There is also a direct specialization of elliptic-order primality certification. Write \(n2^n=k2^e\) with \(k\) odd and take \(W=n2^n-1\), \(n\ge5\). On \(E:y^2=x^3+x\) modulo \(W\), \(W\) is prime precisely when there is a point \(P\) with
+\[
+ [k2^{e-1}]P=(0,0).
+\]
+The curve has good reduction at every odd prime dividing \(W\). If \(W\) is prime, \(W\equiv-1\bmod4\). The \(x\) and \(-x\) character contributions cancel, so \(\#E(\mathbb F_W)=W+1\); \(x^3+x\) has only one root, giving exactly one rational involution. The 2-primary part is therefore cyclic of order \(2^e\), and a generator in that part gives the equation. Conversely reduction modulo any prime factor \(p\) makes \([k2^{e-1}]P\) a nonzero involution, forcing \(2^e\mid\#E(\mathbb F_p)\). Hasse's bound implies \(p\ge(2^{e/2}-1)^2>2^{e-1}>\sqrt W\) for \(e\ge n\ge5\), excluding composite \(W\). This is an existential certificate, not a fixed point formula or an infinitude theorem.
+
+This elliptic geometry is genuinely different from the two-dimensional norm equation, though it keeps the same full-order logic. For Fermat primes themselves, [Denomme–Savin already give a CM elliptic primality test](https://www.math.utah.edu/~savin/fermat_jnt.pdf), with an explicit endomorphism recursion. It does not follow from that recursion that every \(F_n\), \(n\ge5\), fails. Likewise [Boklan–Conway](https://arxiv.org/abs/1605.01371) give a strong rarity heuristic, not an exclusion.
+
+## 3. What kind of finiteness would finish the job?
+
+For the Platonic solids there is a fixed face–vertex inequality before any construction. For the Fermat polygons, the quadratic tower can be arbitrarily deep in principle; prime factors awaken new odd cyclotomic degrees, and a changing discriminant can expose those hidden sheets after the fact. The two-factor carry in [the companion note](DYADIC-BUDGET.md) says exactly how to reject an independent bounded-coefficient model for the hidden factors. To demonstrate there are exactly five Fermat primes still requires a uniform reason that **some** sheet appears for every \(n\ge5\), or a substitute obstruction that does not assume a split. None of the three geometries supplies that presently.
+
+Practical warning for the repo's square-sum/Pollock and tournament applications: the minus and plus integer counts can both be realized by physical gadgets without being prime. A completed torus or elliptic certificate is additional data and does not follow from the gadget, the rank, or a finite moduli walk.
