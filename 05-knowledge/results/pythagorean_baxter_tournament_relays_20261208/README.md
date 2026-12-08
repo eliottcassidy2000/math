@@ -1,0 +1,25 @@
+# Pythagorean tournament relays and a parameterized braid identity
+
+This extends the [Dirichlet prime relay](https://github.com/eliottcassidy2000/math/blob/7dc20d5fbbe9a92299a716bdd320ca3f3aec85e6/05-knowledge/results/dirichlet_grh_tournament_character_relay_20261208/README.md), the [Pythagorean square-sum walk](https://github.com/eliottcassidy2000/math/blob/54a3ea2d7e0d727aff803b1ad8fd983e695dacf4/05-knowledge/results/moore_cover_projective_flag_8910_20261208/README.md), and the [earlier tournament trefoil chart](https://github.com/eliottcassidy2000/math/commit/669117746668c3eb52b12a584bbcc7f328b49dc0).
+
+## Three relays, two reads
+
+On two sheets let S denote the swap. Straight is I, crossed is S, and neutral is N=(I+S)/2. On even and odd coordinates the eigenvalues are respectively (1,1), (1,−1), and (1,0). Thus neutral is an idempotent projection, not an invertible crossing. The composition table really is the sign monoid {+1,−1,0}: crossed squared is straight and neutral absorbs either on that pair. In the symmetric monoidal category of finite stochastic kernels, the deterministic swap is a braiding; the average is an endomorphism, not a braiding.
+
+With aggregate nonnegative masses s,c,n for straight/crossed/neutral, the effective straight and crossed masses are p=s+n/2 and q=c+n/2. Put T=p+q and D=p−q. The exact Pythagorean relation is T²=D²+4pq. Thus the even total is the hypotenuse, the signed imbalance is a leg (take its absolute value), and the other leg detects mixing. For p=u², q=v² one gets Euclid's (u²−v²,2uv,u²+v²). In serial normalized composition the odd contrast D/T multiplies. Consequently the three Berggren children of one such mixture cannot all be obtained by inserting additional fixed passive relays: for instance the contrast 3/5 can increase to 15/17 at a child, while multiplication by a normalized contrast of magnitude at most one cannot increase it. That is one limit of the simple local Pythagorean chart.
+
+## The actual braid-sized Pythagorean identity
+
+Use states indexed by arrangements of three distinct strands, with S1 and S2 the adjacent swaps. Define the normalized positive kernel R_i(t)=(I+t S_i)/(1+t), t≥0. Its limiting values are straight at t=0, neutral at t=1, crossed as t→infinity. Kernels are physically realizable by the marked tournament relay: from each input state offer two middle ports, unchanged with weight 1/(1+t), swapped with weight t/(1+t); match the output state exactly. Put three stages in sequence. It is a marked transfer construction, not the count of all Hamiltonian paths in the ambient tournament.
+
+For a,b,c≥0 the difference of the unnormalized products
+    (I+a S1)(I+c S2)(I+b S1) − (I+b S2)(I+c S1)(I+a S2)
+is exactly (a+b−c)(S1−S2). Expand and use S1²=S2²=I, S1 S2 S1=S2 S1 S2. The two normalizing denominators agree, so on these three-strand states the parameterized braid relation holds **iff c=a+b**. This is the rational additive Yang–Baxter mechanism (compare [Yang's original permutation-operator setting](https://doi.org/10.1103/PhysRevLett.19.1312)). Setting all three t=1 does not work: the difference is (S1−S2)/8. This demonstrates why replacing a crossing by a neutral one in a braid diagram is not harmless.
+
+Now require all three parameters to be squares. Write a=m²,b=n²,c=h². The three-stage relay closes consistently **exactly when m²+n²=h²**. In particular the 3–4–5 root gives parameters (9,16,25), the same three target squares as the square-sum path, but here they act as explicit relative weights. The six output-route numerators from 123 are 145,25,25,400,225,3600 in the order 123,213,132,312,231,321, and both sides have denominator 4420. Every primitive Berggren triple supplies a new square-parameter relay identity. To include an actual neutral stage, allow rational squares: (1,9/16,25/16) is the scaled 4–3–5 example. There is no such nondegenerate positive-integer-square example with a neutral parameter because positive consecutive squares never differ by 1 except 0 and 1.
+
+## What a torus closure remembers
+
+With only deterministic swaps, the braid action factors through the endpoint permutation, not the braid itself. For the closed torus braid (σ1···σ_(m−1))^n, the permutation is an m-cycle raised to n and records gcd(m,n) components. It cannot distinguish the trefoil T(2,3) from the unknot T(2,1): both leave the same two-strand transposition. See [Jones's original Hecke/braid paper](https://ymsc.tsinghua.edu.cn/__local/3/3F/62/1293A0A1D1BE2BC710A48385251_F41A5764_34E7A6.pdf#page=25). Marking the over/under braid transport or using an invertible deformation with a closure invariant is extra data. The stochastic identity above preserves the full marked transfer across one local Yang–Baxter move with the proper parameters, but it has not supplied a knot invariant. In particular a singular neutral step erases the odd coordinate irrevocably in any serial continuation.
+
+Run `node replay.js` for exact unnormalized route counts, square and rational-square examples, and the constant-neutral failure.
