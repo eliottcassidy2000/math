@@ -28,7 +28,7 @@ In particular **no tournament made by this comparator has 63 Hamiltonian paths, 
 
     1,3,5,9,11,15,17,23,33,41,45,47,51.
 
-This is an all-order result for the comparator, not a new obstruction for general tournaments. It omits 63 even though 63 is realizable in the full tournament spectrum (the six-vertex Mersenne fan gives the old example). Note that the generic five-site angular model sees 15 as well; the older five-site collinear restriction sees only 1,9,11.
+This is an all-order result for the comparator, not a new obstruction for general tournaments. It omits 63 even though 63 is realizable in the full tournament spectrum (the old Mersenne-family witnesses give examples). Note that the generic five-site angular model sees 15 as well; the older five-site collinear restriction sees only 1,9,11.
 
 The constructive implication is fairly strict: adjusting amplitude coefficients, moving arbitrary sites in the net, or adding more angular sample points is not enough to reopen 63. To keep stress as an engineering analogy for Chan–Pak, the next reader must use more than the determinant sign of one pair of plane vectors, for example retain a marked multi-site response with higher-order contacts. Equal angular information is not equal physical continuation information.
 
