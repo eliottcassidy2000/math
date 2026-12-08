@@ -1,0 +1,9 @@
+# When a primitive Gram vector can hide arbitrarily deep divisibility
+
+This gives sharp rank-one controls for the [cyclotomic Gram twist](GRAM-TWIST.md). Let \(v=(v_1,\ldots,v_N)\in\mathbb Z^N\) have at least one \(p\)-unit coordinate. The least squared-minor valuation is then zero. Ask for the smallest \(N\) in which the unweighted Gram value \(\sum v_i^2\) can nevertheless be divisible by arbitrarily high powers of \(p\).
+
+* For \(p\equiv1\bmod4\), the threshold is **two**. Start with \((1,x)\) and lift a nonzero root of \(x^2=-1\bmod p\) by Hensel. One primitive coordinate alone has valuation zero.
+* For odd \(p\equiv3\bmod4\), the threshold is **three**. A primitive sum of two squares is nonzero modulo \(p\). The two subsets of \(\mathbb F_p\) given by \(x^2\) and \(-1-y^2\) each have \((p+1)/2\) elements, so intersect. In the resulting representation \(1+x^2+y^2=0\bmod p\), at least one variable is nonzero modulo \(p\); lift in that variable.
+* For \(p=2\), the threshold is **five**. At most four primitive coordinates can give divisibility by four only if all four are odd, in which case the sum is \(4\bmod8\). Five coordinates \((1,1,1,2,x)\) yield \(7+x^2\), and \(-7\equiv1\bmod8\) is a square in \(\mathbb Z_2\). Explicitly, from an odd solution modulo \(2^k\), \(k\ge3\), preserving \(x\) or adding \(2^{k-1}\) changes the next bit of \(x^2\) by \(2^k\) modulo \(2^{k+1}\).
+
+So a positive cost at the real place may look arbitrarily divisible at a finite place for reasons having nothing to do with the prescribed divisibility of any coordinate. The thresholds \(2,3,5\) come from actual local solvability, and the jump from four to five at 2 is forced by the mod-8 test. This explains why keeping a marked minor ledger matters before trying to route information through a single determinant. It does not yet produce the arithmetic family needed for GRH.
