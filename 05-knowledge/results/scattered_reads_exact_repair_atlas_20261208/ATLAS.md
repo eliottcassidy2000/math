@@ -1,0 +1,36 @@
+# A compatibility test across the sampled sessions
+
+This is a cross-read with a proof-producing filter: preserve a named object, find the operation that changes it, and write down the boundary at which the analogy stops being an implication. The [two-switch physical repair](README.md) is the main construction to emerge.
+
+| Past trail | What to keep from it |
+|---|---|
+| [Aliquot recovery](../session78_fourth_power_aliquot_20261027/ALIQUOT.md) | 27 and 35 both read 13, but doubling exposes their different odd-part carries. Test an apparently neutral pair in another exterior. |
+| [Ford/Farey divisor layers](../ford_farey_ferrers_harmonic_eleven_20261208.md) | The missing 11 is a full harmonic layer with multiplicities, not a lone geometric mark. Keep the complete response polynomial. |
+| [MRB live-suffix pressure](../chanpak_collatz_mrb_fibers_20261116/MRB_PRESSURE.md) | A full residue controller may have sparse absolute output. Test signed steps and the budget of moves together. |
+| [Bott vs MRB](../mrb_7_8_bott_phase_ladder_20261205/README.md) | A full marked transport, not a repeat in one scalar plot, is what must recur. The Collatz words with common slope and different intercept are a usable control. |
+| [Heisenberg](../chanpak_heisenberg_target_20261115/GAP_HEISENBERG.md) | At t=1, a bubble sort gives unit area moves. At t=2 the physically counted gap increases, which made opposing switches necessary. |
+| [Lonely Runner / Moore cap](../lonely_runner_moore_cap_covering_20261201/README.md) | Local witnesses can be numerous and still miss many prescribed joint labels. Count the union's support, not the number of lists. |
+| [Erdős 50 maximal prime bands](../erdos50_40_overnight_20261208/HIGH-RADICAL.md) and [one-prime stars](../erdos50_weighted_tangents_20261207/LARGEST-PRIME-STARS.md) | Selecting a sufficiently large bank is not the same as sufficient mass in every requested interval; don't discard how prime selections combine. |
+| [Penrose/dissection](https://github.com/eliottcassidy2000/math/commit/e219c26c8730f4f59f8ad836c8abbb2848dbd85a) | Named native conjunction guards exist; product-only matching and formal length cancellation need not give real geometric attachment. |
+| [Fruit and square of squares](../fruit_tetrahedron_smith_20261206/ELLIPTIC.md) | A discriminant sign doesn't provide a rational split, and even related elliptic recipes need not be isogenous. Keep the actual lifting witness. |
+| [Rule 30](../nine_ten_catalan_projective_cullen_rule30_20261208.md) | A cyclic carry set and a vector-address set with the same cardinality can have different dynamics. |
+| [Zeckendorf archive](../flat_ramp_zeckendorf_tetrahedron_20261207/ARCHIVE.md) | The flat/ramp surrogate can match endpoints without reproducing carries. Closure rules must travel with a compressed state. |
+| [Golay and Moore readouts](https://github.com/eliottcassidy2000/math/commit/661414a355008c1ac8a96aceb6d030a42b305c8a) | A projection may lose a parity relation even if it leaves many coordinates. Find the lost relation, not just a size match. |
+| [Double readout 3→5](../three_to_five_trace_tower_20261208/README.md) | The square plus bypass and the five-edge path have the same two margins. A real mixed choice lives on their difference in wiring. |
+
+## Exact selector theorem for a physical flow model
+
+Suppose a construction's editable choices really are integer edge loads on a given finite bipartite graph with given row and column totals and lower/upper capacities, and their target is an integer weighted sum of the edge loads. Define the charge of a simple cycle as the alternating sum of its edge weights.
+
+1. Any two feasible integral tables can be joined by legal unit alternating cycle moves. Orient their difference by its sign (positive and negative in opposite left-right directions). Equal margins make it a circulation; choose directed simple cycles and send one unit at a time, always moving toward the other table on each affected edge. Intermediate tables stay between the two endpoints edgewise, so capacities are respected.
+2. The attainable target set is an integer interval for **every** feasible choice of capacities and margins **iff** every simple cycle charge has absolute value at most one. Sufficiency: follow a path from a minimum to a maximum; step sizes at most one fill the interval. Necessity: turn off all edges outside a cycle with larger charge, and set margins and edge capacities to one on that cycle. There are just its two alternating perfect matchings, separated by the cycle charge. If capacities can't be chosen freely, the converse need not hold.
+3. Zero charge on all cycles is precisely the condition that the weights are of the form u_i+v_j on existing edges (integrate along a spanning tree, then use fundamental cycles). Then the target is fixed by the margins. A forest admits no repair at all. The path alternative in our 3→5 classifier is such a forest; the square alternative gives one free unit of circulation. This identifies the structural variable the coarse summaries hid.
+4. Gcd one of available increments is not enough: two one-use squares of charges 2 and 3 give offsets {0,2,3,5}. This reproduces the past problem of residue reach without the absolute landing. The unweighted planar-Jacobian and MRB analogies must not be read as claims that a finite cyclic model fills intervals.
+
+The circulation step is a concrete instance of the [Markov basis principle](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Diaconis/Diaconis8.pdf). For a native Chan–Pak use, one has to prove the physical tournament family realizes the *integral cycle moves with the required capacity*; arbitrary tables of marginal counts are not automatically tournament profiles. The mirrored +2 paper above exhibits one physical move, but it does not supply all the flow moves or a target-dependent network.
+
+## Third-order readout: an exact eight-entry obstruction in an actual tournament
+
+Take the one-seam board with three internal vertices. Its actual paths include the bypass and the eight marked seam subsets. Consider two banks: bypass plus the four seam subsets of even cardinality, or bypass plus the four of odd cardinality. Their projections to every proper subset of the three membership bits agree, by flipping an unobserved bit. They are disjoint on seam paths and native converse exchanges the banks (it reverses the order and complements all three bits). For binary arrays, any difference with all pairwise marginals zero is a multiple of the alternating parity array: hold two bits fixed and use the forgotten one to force opposite values. Thus an honest nonzero three-way trade needs all eight entries; four-entry rectangle switches cannot implement it with all pairwise marginals fixed.
+
+This is the smallest higher contact to try after a square cannot keep the third reading. It is a physical **bank of valid paths** of one tournament, not a proof that the banks can be selected as the full Hamiltonian path sets of two other tournaments. For the six-seam proposed Q compensation, that exact difference matters: the immediate task is to build a native guard which selects an entire bank without introducing a new free visit.
