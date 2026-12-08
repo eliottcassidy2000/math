@@ -80,3 +80,23 @@ console.log([5,10,11,15,33].map(b=>[b,[5,11,15,33].map(n=>go(b,n).slice(2))]));
 ```
 
 References for prior digit-cycle classification: [Grundman–Teeple, Generalized Happy Numbers](https://www.fq.math.ca/Scanned/39-5/grundman.pdf); [their work on sequences in small bases](https://cs.uwaterloo.ca/journals/JIS/VOL10/Grundman/grundman5.pdf). No historical novelty claim for the classical decimal attractors.
+
+
+## 5. Gaussian fixed points, and an exact inverse at every sufficiently large output
+
+For square-digit sums a nontrivial fixed point has exactly two digits u,v. Thus ub+v=u²+v² and
+  (2u−b)²+(2v−1)²=b²+1.
+Equivalently, a given 2-digit fixed integer n must be a sum of two squares; test each ordered representation n=u²+v² by b=(n−v)/u and 0≤v<b, 0<u<b. Indeed once there are three or more digits, the excess of place value over the square on the leading digit alone exceeds the largest possible negative contribution from squaring the units, and all other non-unit positions contribute nonnegatively. The only single-digit fixed positive integer is 1.
+
+1105 is fixed in **exactly** two square-digit bases: 47 with digits (23,24), and 268 with digits (4,33). The first is the general family b=2u+1, n=(b²+1)/2 with digits (u,u+1); it is the unit-gap Pythagorean hypotenuse attached to odd leg b. In base 47 the entire square-digit fixed-point chart is a parity slice of the Gaussian shell of norm 2210=2·1105. It has 15 fixed points, sharing just 1,153,250 with the 15 periodic points of decimal cubing. In particular 250 is fixed in that square chart but not in the cube chart. Base 268 has 17 fixed points and shares only 1 and 1105 with the base-47 chart. By contrast 3315 is **not** a square-digit fixed point in any base, because 3 is inert in the Gaussian integers and occurs to odd exponent. This is a direct transfer of the Gaussian obstruction, not an inference from the crossed cube periods. Also 35 cannot be fixed by digit squaring in any base (inert 7), but is fixed by digit cubing in base 11: digits (3,2) give 27+8=35.
+
+The progression argument in §2 gives more than basin access. For fixed b,e,m and an input class r, **every sufficiently large output Y** satisfying Y≡r mod gcd(m,G) has an exact predecessor in that class. Choose a finite witness n_0 for each allowed output residue s mod m by §1; after that, pad with Y−C(n_0) high 1s in one eventual weight phase. A direct bounded alternative for cubes is to choose the low suffix that fixes the part of the input supported on primes dividing b, start with the required number of high 1s, replace eight 1s by one 2 at the same phase (shift −6), and independently move one 1 forward a phase (shift b−1). Both moves preserve the exact output. For general e replace d^e units by one d to shift d−d^e. This explains why a nonzero local modular invariant is the only obstruction to sufficiently large outputs in any one input class.
+
+No finite census can cap cycle lengths across all bases. The [Hargreaves–Siksek construction](https://samirsiksek.github.io/siksek.github.io/papers/harsik.pdf), §5, gives arbitrary period r≥2 for cubes with b=2^(3^(r−1))−1. Start at 2: until the last transition each input is a single digit and cubes; 2^(3^(r−1))=b+1 is then written 11 and returns to 2. In fact this family keeps b≡1 mod3 and is odd, so even fixing the strongest cube conservation register G=6 does not bound the cycle lengths.
+
+### Extra replay
+```js
+function pairs(n){let a=[];for(let u=1;u*u<n;u++){let v=Math.sqrt(n-u*u);if(Number.isInteger(v)&&(n-v)%u===0){let b=(n-v)/u;if(b>Math.max(u,v))a.push([b,u,v]);}}return a;}
+function fixed(b){let a=[1];for(let u=1;u<b;u++)for(let v=0;v<b;v++)if(u*b+v===u*u+v*v)a.push(u*b+v);return a;}
+console.log([pairs(1105),pairs(3315),fixed(47),fixed(268)]);
+```
