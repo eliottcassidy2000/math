@@ -14,6 +14,8 @@ A Fermat height F_j=2^(2^j)+1 for j≥1 has the Euclidean witness (2u,u²−1,u�
 
 Use the marked prime-level modular mesh: vertices are nonzero vectors in F_p² modulo sign; adjacency means determinant ±1; fill each triangular clique. The projection to directions in P¹(F_p) is a graph cover of K_(p+1), of degree (p−1)/2. Indeed from a fixed vertex to a different direction there is exactly one neighbor modulo sign. The mesh is connected: SL₂(F_p) acts transitively, the shear fixing e₁ and the quarter-turn taking e₁ to a neighbor generate SL₂(F_p), and the orbit stays in the same connected component.
 
+There is a literal address map from the ternary tree into this mesh. In odd-pair coordinates (u,v), its child operations are (u,v+2u), (v,2v+u), and (v,2v−u). Modulo odd p the first and third generate the lower shear of parameter 2 and, by composing the inverse of the first with the third, the quarter-turn matrix. They generate SL₂(F_p); inverses can be expressed as positive words in the corresponding finite-order matrices. Thus the tree reaches every nonzero marked vector modulo p up to sign. This is an address surjection, not an assertion that every tree edge is a mesh edge.
+
 At the direction of e₁, the lifts are [a,0], a modulo sign. Write their neighbors as [t,a⁻¹]. The link upstairs is a p-cycle: neighboring t differ by ±a. Project to the affine direction coordinate z=at, so each link projects to the p-cycle with step ±a². The number of distinct projected links over any base direction is therefore
 
     (p−1)/gcd(4,p−1).
