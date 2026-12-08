@@ -23,6 +23,10 @@ If both are integers, irrationality of \(g/h\) forces \(r_{\mathbf k}=0\). The p
 
 This is a new way to avoid the conjectural step on pairs, not a proof of the conjecture. It preserves arbitrary already-attained finite trailing data, but leads to a statistical statement about a box of real phases, not an inverse at a prescribed integer.
 
+## A single sequence can carry both clocks
+
+The same limit laws hold along \(m=m_0+Lj,\ n=n_0+Mj^2\). The trailing congruences remain fixed. On any character with \(r_{\mathbf k}\ne0\) the polynomial phase has coefficients \(Lg\,r_{\mathbf k}\) and \(Mh\,r_{\mathbf k}\); they cannot both be rational since \(g/h\) is irrational. Weyl's polynomial equidistribution criterion gives zero character average, while for \(r_{\mathbf k}=0\) the character is identically 1 in the main term. The trace error tends to zero. This is a physically single clock sequence if the second exponent advances by the odd increment \(M(2j+1)\) at step \(j\). Advancing both linearly instead can collapse back to a single frequency.
+
 ## A precise combinatorial condition on the still-unknown triples
 
 Call a triple of distinct prime bases resonant if their reciprocal logs are rationally dependent. Such a relation uses all three terms. Fix a pair \(p,q\) and let \(u=\log p/\log q\). If \(r\) is a third base on a resonant triple, then \(\log p/\log r=A+B u\) for nonzero rationals \(A,B\). It follows that \(u\log q=\log p\) and \(u\log r=(\log p-A\log r)/B\) both exponentiate to algebraic numbers. Thus even one triple would give a counterexample to the **four exponentials conjecture**. If two other bases \(r,s\) completed that same pair, the rows \(1,u\) and the three columns \(\log q,\log r,\log s\), linearly independent internally over \(\mathbb Q\), would give six algebraic exponentials. This contradicts the six exponentials theorem; see [Waldschmidt](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf).
