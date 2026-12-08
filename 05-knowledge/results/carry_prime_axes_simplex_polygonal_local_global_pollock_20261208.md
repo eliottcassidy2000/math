@@ -43,3 +43,23 @@ Write \(n_1+n_2=u,\ n_3+n_4=v,\ u+v=L\), with pair differences \(x,y\). The cubi
 Take \(t=2\), \(u=L/(1-t^2)\), \(v=-t^2u\) if \(L\) is a unit. Then \(ux^2+vy^2=u(x-ty)(x+ty)\) takes every value. When \(p\mid L\), instead set \(u=1,v=L-1\). The unit \(-v\equiv1\bmod p\) has a square root \(t\) by Hensel, so the same split formula works. In both cases one linear factor can be set to 1 and the other chosen exactly, and division by 2, 3, 4 or 6 is harmless at these primes. Thus both totals lift simultaneously, without adjusting one at the expense of the other. CRT yields simultaneous congruences for every modulus coprime to 6. This four-row lemma concerns only the pair of totals; it does not impose distinct indices, matching switches, or literal equality over nonnegative integers.
 
 For integer indices the same identity exposes a guard invisible to these congruences: all rows spend the finite budget \(L\), and convexity bounds \(X\) above by \(T(L)\) and below by the nearly equal split of \(L\) across the rows. Thus the unbounded local selector and the bounded real simplex are genuinely different axes. The remaining hard direction is choosing representatives at the right sizes while preserving target count and any marked row constraints, not finding an extra prime residue test for the two-slot problems.
+
+## 5. The fifth row is locally necessary and sufficient: the obstruction is ternary
+
+**Sharp simultaneous theorem.** Five shared indices suffice to hit every pair \((X,Y)\) of residues for every modulus. Four do not suffice, already at 3-adic precision. Binary carries are not the obstruction.
+
+The general adjustment preserving index sum is
+\[
+T(a+h)+T(b-h)-T(a)-T(b)
+=\frac{a+b}{2}\big((a-b)h+h^2\big).
+\]
+At 2 choose \(a=1,b=0\) and some remaining index \(L-1\), with other indices zero. On \(h=2t\) the correction is \(t+2t^2\), a bijective binary isometry, so the two targets can be prescribed simultaneously, even with three slots.
+
+At 3 write each index \(n=r+3t\), \(r\in\{0,1,2\}\). The expansions give \(T(n)\equiv T(r)+t\bmod3\) and hence
+\[
+3T(n)-n\equiv 0,-1,+1\pmod9
+\quad\text{for }r=0,1,2.
+\]
+With five slots every signed residue \(K\in[-4,4]\) of \(3X-L\bmod9\) can be set with at least one zero-residue index and at least one nonzero-residue index: for \(K\ne0\) use \(|K|\) signs and pad with zeros; for \(K=0\) use both signs and pad. The residue choice guarantees the index sum is congruent to \(L\bmod3\); add a multiple of three to one index to make the sum exactly \(L\). The tetrahedral total is now \(X\bmod3\). Choose the marked zero/nonzero pair \(a,b\). Both \(a+b,a-b\) are units at 3. With \(h=3t\), the correction is three times a bijective 3-adic isometry and therefore supplies all the remaining digits of \(X\) without changing \(L\). The construction for \(p\ge5\) takes four, with a zero fifth row. The 2, 3, and odd-prime charts combine for any finite modulus by CRT on the five input indices (negative or p-adic chart coordinates pose no problem for finite congruences, which have nonnegative representatives).
+
+Four rows are impossible for \((X,Y)=(53,223)\) modulo 27. Here \(L=11\bmod27\), and \(3X-L\equiv4\bmod9\), so all four signed residues must be \(+1\), hence all indices \(n_i=2+3t_i\). Their sum forces \(\sum t_i\equiv1\bmod9\). But \(T(2+3t)\equiv1+t\bmod9\) (expand the cubic), so the total is \(5\bmod9\), not \(53\equiv8\bmod9\). This is a **genuine fifth-row necessity for the simultaneous target problem**, not for the separate tetrahedral or octahedral conjectures. Neither this theorem nor its sharp counterexample controls globally bounded nonnegative rows, distinctness, or tournament legality.
