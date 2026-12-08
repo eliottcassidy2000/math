@@ -42,7 +42,7 @@ The forward direction is finiteness from §1. For the converse choose \(3\epsilo
 
 ## 3. A sharper zero-defect tail and why it still is not zero
 
-For the previous squared quartic defect, the contribution of a folded zero is at most \(4(\beta-1/2)^2/|\gamma|^6\). Use reflection and apply the [Selberg–Jutila density estimate as stated by Radziwiłł and Rodgers](https://arxiv.org/abs/1404.3080), \(N(1/2+u,T)\ll_c T\log T\,e^{-cu\log T}\) for a fixed \(c>0\). Layer-cake integration against \(2u\,du\) bounds the sum of \((\beta-1/2)^2\) in a height shell \(T<|\gamma|\le2T\) by \(O(T/\log T)\). Thus the remaining defect above a certified line height \(H\) is \(O(H^{-5}/\log H)\), two logarithms better than merely counting all zeros. This is still not vanishing. Its exact vanishing would exclude the negative blocks in §2, and conversely a power-saving estimate on those blocks would make the defect exactly zero via RH.
+For the previous squared quartic defect, the contribution of a folded zero is at most \(4(\beta-1/2)^2/|\gamma|^6\). Use reflection and apply the [Selberg–Jutila density estimate as stated by Maples and Rodgers](https://arxiv.org/abs/1404.3080), \(N(1/2+u,T)\ll_c T\log T\,e^{-cu\log T}\) for a fixed \(c>0\). Layer-cake integration against \(2u\,du\) bounds the sum of \((\beta-1/2)^2\) in a height shell \(T<|\gamma|\le2T\) by \(O(T/\log T)\). Thus the remaining defect above a certified line height \(H\) is \(O(H^{-5}/\log H)\), two logarithms better than merely counting all zeros. This is still not vanishing. Its exact vanishing would exclude the negative blocks in §2, and conversely a power-saving estimate on those blocks would make the defect exactly zero via RH.
 
 ## 4. The archive mechanisms that survive transfer
 
