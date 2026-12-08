@@ -56,7 +56,7 @@ Their first squared-coordinate changes have magnitudes 24 and 25. Give each refl
 
     (1,5,10,19,25)  →  (0,6,12,16,26).
 
-Add the same nonnegative center to all offsets. The sums of the offsets and their squares agree, and the cube sum increases by exactly 6. Hence the five Platonic sequences give simultaneous gains **1,4,6,15,27** in tetrahedral, octahedral, cubic, icosahedral and dodecahedral order. This uses the leading coefficient of each polynomial, not the number of summands asserted by Pollock. A checkable derivation of the cancellation: use centers (0,1) for the 24-trade and (1,2) for the 25-trade; form L_24+R_25 minus R_24+L_25, where L_D uses the larger first offset. Cancel offsets −4,1,6 and translate by 8. The identity is exact, but its five-row starting heights lie on a sparse cubic rail.
+Add the same nonnegative center to all offsets. The sums of the offsets and their squares agree, and the cube sum increases by exactly 6. Hence the five Platonic sequences give simultaneous gains **1,4,6,15,27** in tetrahedral, octahedral, cubic, icosahedral and dodecahedral order. This uses the leading coefficient of each polynomial, not the number of summands asserted by Pollock. A checkable derivation of the cancellation: use centers (0,1) for the 24-trade and (1,2) for the 25-trade; form L_24+R_25 minus R_24+L_25, where L_D uses the larger first offset. Cancel offsets −4,1,6 and translate by 11. The identity is exact, but its five-row starting heights lie on a sparse cubic rail.
 
 ## 4. What actually makes the 2→3 transition finite
 
@@ -92,6 +92,10 @@ for(let [d,L,R,p,ratio,ord] of [[259,325,843,19,13,18],[76,139,291,37,17,36],[70
 }
 let f=[1,5,10,19,25],g=[0,6,12,16,26];
 check([1,2,3].map(k=>g.reduce((s,x)=>s+x**k,0)-f.reduce((s,x)=>s+x**k,0)).join()==="0,0,6");
+let L=[-5,5,-4,6,1,1,-11,15],R=[-1,1,-6,8,-4,6,-10,14];
+for(const s of [-4,1,6]){L.splice(L.indexOf(s),1);R.splice(R.indexOf(s),1);}
+check(L.map(x=>x+11).sort((a,b)=>a-b).join()===g.join());
+check(R.map(x=>x+11).sort((a,b)=>a-b).join()===f.join());
 check(72*53-65*2===97*38 && 65*53+72*2===97*37);
 check(75**2+2812**2===2813**2);
 ```
