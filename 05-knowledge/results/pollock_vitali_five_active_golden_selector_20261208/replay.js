@@ -5,12 +5,12 @@ const scan=(C)=>{
  const V=Math.floor((C-429)/1604), q=new Int32Array(V+1), G=new Map;
  for(let v=1;v<=V;v++){const j=v>>1;q[v]=q[j]+(v&1)*Math.ceil(j/2);const h=1662*v-58*q[v]+427;if(h+2<=C&&v.toString(2).startsWith("1010"))G.set(h,v);}
  let charts=0,heightReads=0;const matches=new Map;
- for(let d=0;d<=B-2;d++){
- const norm=d*d-5,D=Math.abs(norm), ds=[];
+ for(const gap of [1,-1])for(let d=0;d<=B-2;d++){
+ const norm=d*d-1-4*gap,D=Math.abs(norm), ds=[];
  for(let s=1;s*s<=D;s++)if(D%s===0){ds.push(s,-s);if(s*s!==D)ds.push(D/s,-D/s);}
  for(const Q of ds){const U=Q-3;
  if(Math.abs(U)>2*(B-2)||(U-d)%2)continue;
- const r=(d*d-(U+6)**2+4)/(4*Q);
+ const r=(d*d-(U+6)**2+8-4*gap)/(4*Q);
  if(!Number.isInteger(r))continue;
  const X=[(U-d)/2,(U+d)/2,r,U+r+4,0],e=[1,1,1,-1,-2],Y=X.map((x,i)=>x+e[i]),Z=X.concat(Y);
  if(new Set(Z).size!==10)continue;
@@ -18,10 +18,10 @@ const scan=(C)=>{
  if(mx-mn>B-2)continue;
  charts++;
  for(let t=2-mn;t<=B-mx;t++){
-  const X1=X.map(x=>x+t),H=2*X1.reduce((s,x)=>s+F(x),0)+1;
+  const X1=(gap===1?X:Y).map(x=>x+t),H=2*X1.reduce((s,x)=>s+F(x),0)+1;
   if(H+2>C)break;
   heightReads++;const v=G.get(H);
-  if(v!==undefined){const Y1=Y.map(y=>y+t);if(2*Y1.reduce((s,y)=>s+F(y),0)+1!==H+2)throw Error([d,Q,U,r,H]); const rec={H,v,X:X1,Y:Y1,d,Q,t}; if(!matches.has(H))matches.set(H,[]);matches.get(H).push(rec);}
+  if(v!==undefined){const Y1=(gap===1?Y:X).map(y=>y+t);if(2*Y1.reduce((s,y)=>s+F(y),0)+1!==H+2)throw Error([d,Q,U,r,H]); const rec={H,v,X:X1,Y:Y1,d,Q,t,gap}; if(!matches.has(H))matches.set(H,[]);matches.get(H).push(rec);}
  }
  }
  }
