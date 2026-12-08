@@ -14,7 +14,7 @@ where S subsets the eight interior vertices. Reflect the labels i↦9−i and re
 
 That is a bijection with the **slots**, not with possible 18-site tilings or their path counts. It pins down a literal appearance of the neighboring bases 120 and 136 from the [digit-reversal work](anchored_prime_patterns_2184_reversal_1089_20261205/README.md): the 120 is the moving-pair sector and the extra 16 are the nonexceptional fixed paths. Its older arithmetic distinction remains separate: base 120 closes at the composite 121 and admits the digit flip, whereas base 136 closes at the prime 137 and does not.
 
-For E_(2^r+2), r≥1, set Q=2^(2^(r−1)). The same construction gives F_r=Q²+1 paths, F_(r−1)=Q+1 fixed paths, Q(Q−1)/2 swapped pairs, and binom(Q+1,2)+1 total orbits. The chord board has order Q+2, exactly the seam order of the *next* Fermat number. Thus the 257-path reflection does not yield 65537 paths by iteration; it supplies the chord sites on the 18-vertex board that houses the next seam.
+For E_(2^r+2), r≥1, set Q=2^(2^(r−1)). The same construction gives F_r=Q²+1 paths, F_(r−1)=Q+1 fixed paths, Q(Q−1)/2 swapped pairs, and binom(Q+1,2)+1 total orbits. The chord board has order Q+2. This is the seam order of the *next* Fermat number precisely when 2^(r−1)=r+1, which holds only at r=3 for integers r≥1: check 1,2,3 directly, then the left side increases faster. So at 257 alone the reflection quotient supplies the chord sites of the very board that houses the next seam (18 vertices, 65537 paths). It does not itself yield those 65537 paths. The next rung's own mirror enumerates the chord slots of a 258-site board instead of the order-34 next seam.
 
 ## 2. A finite field that actually remembers the physical reflection
 
