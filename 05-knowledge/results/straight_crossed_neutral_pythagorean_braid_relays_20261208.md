@@ -46,6 +46,8 @@ R_1(x)R_2(x+y)R_1(y)=R_2(y)R_1(x+y)R_2(x).
 \]
 The linear swap coefficient demands the middle spectral difference be the sum of the outer differences; the other coefficients match, using the ordinary permutation braid relation. This gives coherent interchanges on three tagged lines whose pairwise parameters are differences of their addresses. It asserts the parameter-dependent Yang–Baxter move, not a braiding obtained from identical unmarked relays.
 
+There is another boundary: if a *positive* crossing of address labels (a,b) always uses the ordered difference (a-b), a second positive crossing sees (b-a), so the two operators cancel. Together with the three-line relation this factors the colored transport through permutations; it is a symmetric interchange convention, not a detector of genuine positive full twists. An independent over/under or winding record is necessary. It is legitimate to use one fixed nontrivial (U) for the single generator of (B_2) as below, where there is no three-strand relation, but that one-generator example does not extend to identical crossings on three strands.
+
 There is a sharp obstruction to forgetting phase *during* that move. Replace each crossing independently by \(M_i(t)=(I+t^2P_i)/(1+t^2)\). Then left minus right is
 \[
 -\frac{2xy}{(1+x^2)(1+(x+y)^2)(1+y^2)}(P-Q).
