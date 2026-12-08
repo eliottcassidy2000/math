@@ -87,3 +87,14 @@ The order-\(X\) remainder has an exact nonzero mean on logarithmic scales:
 The absolute uniformly convergent Hilbert-valued series for \(X^{-1/2}D\) allows termwise Cesàro averaging. Different ordinates are orthogonal in the infinite logarithmic mean, but equal ordinates are grouped first, so multiplicities are squared. On a single octave a pair has the exact overlap \(\int_{j\log2}^{(j+1)\log2}e^{i(\gamma-\eta)y}dy\). A nonzero dyadic alias \(\gamma-\eta=2\pi k/\log2\) is killed on integrating the whole octave, although it would not be killed by sampling at \(2^j\) alone. No cancellation of every off-diagonal zero pair on a single octave is claimed.
 
 Thus the frequency window and dyadic packet construction preserve a positive order-\(X\) signal even after cancellation of the larger prime diagonal. The original independent-proof problem is to establish the one-sided aggregate pair bound in §2 without using known zero confinement.
+
+## 4. Prime-only packets retain the criterion; squares shift the mean
+
+Replace every \(\Lambda(n)\) in the packets by \((\log n){\bf1}_{n\text{ prime}}\), and call the resulting difference \(D_{\rm p}\). By Chebyshev, \(\sum_{k\ge2,\,p^k\le4X}\log p=O(\sqrt X)\), so \(D-D_{\rm p}=O_W(\sqrt X)\) uniformly in \(t\). The square-root octave criterion is therefore unchanged by removing all higher prime powers, by the triangle inequality in the octave Hilbert space. The exact growth exponent is unchanged as well: if \(\beta_*>1/2\), the error cannot affect that exponent, and when \(\beta_*=1/2\) the mean computed below gives a positive lower bound along some octaves.
+
+At the finer order-\(X\) energy scale, however, prime squares matter. Let \(d_2=1\) when \(\chi^2\) is principal and \(0\) otherwise. The fixed-modulus prime number theorem, applied to \(\chi(p)^2\log p\), gives
+\[
+X^{-1/2}(D(X,t)-D_{\rm p}(X,t))
+ \longrightarrow \frac{d_2}{2}(\sqrt2-2)\widehat W(1/2-it)
+\]
+uniformly on bounded frequency windows. Indeed the prime-square part of \(A(X,t)\) is a prime sum with weight \(W((p/\sqrt X)^2)(p/\sqrt X)^{-2it}\); the substitution \(u=(p/\sqrt X)^2\) gives \(\widehat W(1/2-it)/2\) in its main term. All powers of exponent at least three have total weight \(O(X^{1/3}\log X)=o(\sqrt X)\). Therefore, under the known Dirichlet theorem, the log-mean formula in §3 for prime-only energy is exactly the same except that the central coefficient uses \(m_0+d_2/2\) instead of \(m_0\), taking \(m_0=0\) if there is no central zero and including the term at zero when this new coefficient is nonzero. The other ordinates are unchanged. In particular prime squares are negligible for deciding the exponent, but not for predicting the quadratic-character frequency profile.
