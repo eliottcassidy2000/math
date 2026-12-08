@@ -42,6 +42,6 @@ The ordinary subset recurrence \(F(S,j)=\sum_{i\in S-\{j\},\,i\to j}F(S-\{j\},i)
 - 293 on 8 primes from \(3167+6720i\);
 - 641 on 8 primes from \(6043+840i\);
 - 1873 on 9 primes from \(21031+9240i\);
-- 2447 on infinitely many 9-prime progressions by the classification with \(b=1,\eta=1,s_3=s_5=1,s_7=-1\).
+- 2447 on infinitely many 9-prime progressions by the classification with \(b=1,\eta=1,s_3=-1,s_5=s_7=1\).
 
 When \(b=\eta=1\) and all odd signs are positive, backward edges are confined to even indices and odd dyadic valuations. All indices through the last even index form a strong component when there are at least three vertices (overlapping directed triangles at \(2i,2i+1,2i+2\)); a trailing odd index is only a sink. Consequently the path sequence starts \(1,1,3,3,9,9,65,65,665,665,10303,10303,\dots\). The 63 near-miss is literally 65 here. The separate issue of finding both a target prime and its sevenfold value from a uniformly controlled family of such patterns is not settled.
