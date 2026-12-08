@@ -8,7 +8,7 @@ Use Euclid's (m,n) for the triple (m²−n²,2mn,m²+n²) with odd leg first. On
 
     A:(m,n)↦(2m−n,m),  B:(m,n)↦(2m+n,m),  C:(m,n)↦(m+2n,n).
 
-From the root (2,1) these are exactly Berggren's three children. See [Quadratic forms and their Berggren trees](https://doi.org/10.1016/j.jnt.2017.10.016) for the underlying recursion (the proof below only needs the displayed maps).
+From the root (2,1) these are exactly Berggren's three children. See [Quadratic forms and their Berggren trees](https://www.sciencedirect.com/science/article/pii/S0022314X1730344X) for the underlying recursion (the proof below only needs the displayed maps).
 
 The projective address stores [m:n] modulo 3^s, up to joint multiplication by a unit, not the two absolute legs. At *exactly depth three* the 27 positive words are distinct as triples, but reduce to **4, 12, 21, 25, 27** projective addresses at moduli 3,9,27,81,243, respectively. In particular the sharp first readout precision for that level is 243. The six double fibres at 27 are
 
