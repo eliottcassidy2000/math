@@ -83,8 +83,8 @@ detect distinct prime packets, but they cannot detect repeated
 powers in one packet. The divisor-row weights can. In particular
 if \(R>1\) and this tangent count is two, \(R=p^e\). If it is
 composite and its aliquot defect is \(\Delta\), then
-\(\Delta/4=p+\cdots+p^{e-1}\); its least prime divisor is p and
-\(e\) is determined by \(R\). At 121 the mark is visible even
+\(\Delta/4=p+\cdots+p^{e-1}\). In particular \(\gcd(R,\Delta/4)=p\),
+and \(e\) is determined by \(R\) and \(p\). At 121 the mark is visible even
 though the tangent criterion alone is silent.
 
 ## 4. Prime depth is a clock, not a certificate of primality
