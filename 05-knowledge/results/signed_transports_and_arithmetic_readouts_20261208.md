@@ -32,6 +32,8 @@ For any prime \(p\ge5\), with initial and terminal signs both 1 and a variable n
 
 ## 4. Dirichlet GRH as one Euler-jet row energy
 
+**Multiplicity convention.** In this section the zero sums use folded multiplicity: each pair of zeros reflected about \(1/2\) in the product (or in \(\xi\)) gives one folded zero, retaining its multiplicity. If instead summing over every zero of the unfolded function, multiply the logarithmic derivative and the rows by two. This has no effect on the growth criteria.
+
 Put \(D=9/4\), \(t_\rho=D/(D-(\rho-\tfrac12)^2)\) at zeros of the product of the two conjugate primitive completed Dirichlet L-functions; use \(\xi\) for zeta. The [functional equation](https://dlmf.nist.gov/25.15) makes \(F(v)=(\Lambda_\chi\Lambda_{\bar\chi})(\tfrac12+\tfrac32\sqrt{1-v})\) entire of order at most \(1/2\); thus \(-F'(v)/F(v)=\sum_\rho t_\rho/(1-t_\rho v)\). Its Taylor coefficients at zero are computed at \(s=2\) using absolutely convergent arithmetic input. Let \(B_{j,k}=\sum_\rho t_\rho^{j+1}(1-t_\rho)^k\) and \(P_N(z)=\sum_{j=0}^N\binom NjB_{j,N-j}z^j\). Then
 \[
  \limsup_N \|P_N\|_{\ell^2}^{1/N}
