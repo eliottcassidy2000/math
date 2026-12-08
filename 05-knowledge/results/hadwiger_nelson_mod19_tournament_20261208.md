@@ -26,6 +26,8 @@ It is even-return equivariant if one allows a single 3-cycle and two fixed color
 
 The radius-two hexagon B in R is a transversal of the norm-19 quotient. Its 19 lattice points give 42 actual unit edges and 15 extra quotient edges. For instance axial points (-2,0) and (0,2) differ by 2+2rho of squared length 12, but the quotient reads its residue as -1. Thus marking only the residue of the edge loses a winding bit exactly where a physical proof needs it. The earlier [geometric Collatz representation](../session140_collatz_hexagonal_geometry_20261102/hadwiger_nelson/README.md) retains actual displacements; the [Moore/Hadwiger contact comparison](../moore57_quadratic_tensors_20261125/HADWIGER-NELSON-PHYSICAL-SLOTS.md) similarly distinguishes actual jointly legal contacts from projected shadows.
 
+**No alternative planar placement rescues the full quotient.** If G19 had an injective unit-distance realization, pull it back to the triangular lattice. The four vertices of any two adjacent elementary triangles have distinct residue labels by the radius-two injection. Once the image of one triangle is fixed, the adjacent triangle's third vertex must occupy the other intersection of the two unit circles; it cannot coincide with the previous triangle's third vertex. Propagate through the connected dual graph of the lattice triangles. The entire pullback must be a single Euclidean isometry, contradicting periodicity by the nonzero kernel vector 3+2rho. Thus even changing every coordinate cannot realize all 57 contacts of G19 in the plane.
+
 Exact finite seam census: with the 42 physical edges held fixed, one of nine seams suffices to obstruct three colors; the other six seams can all be imposed without changing the three-colorability. At four colors at least nine seams are necessary to obstruct coloring; exactly nine distinct 9-seam sets do it. Twelve compatible seams can still be imposed, but no thirteen. This separates how many contacts one takes from which contacts one takes.
 
 ## 4. An exact tournament form of the unrestricted bit
@@ -91,5 +93,9 @@ for(let k of [3,4]){
 }
 let conflicts=(a,b)=>U.flatMap((z,j)=>U.includes(M(b*z-a))?[j]:[]);
 check([conflicts(1,2),conflicts(1,4),conflicts(2,4)].map(x=>x.join()).join(";")==="0;1,2;1,2,5");
+let offsets=0;
+for(let d=0;d<6;d++)for(let e=0;e<6;e++)
+  if(!conflicts(1,2).includes((6-d)%6)&&!conflicts(1,4).includes((6-e)%6)&&!conflicts(2,4).includes((d-e+6)%6))offsets++;
+check(offsets===9);
 check(11**3%19===1 && 64*11%19===1 && (3**6-2**6)%19===0);
 ```
