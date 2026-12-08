@@ -61,4 +61,6 @@ The relative bound for a degree-three pole needs both mixed inequalities; merely
  \ge 4E+5P+2Q-r
  \ge 3r .
 \]
-The symmetric bound holds for a pole of \(\bar\chi\). This threshold is sharp for the restriction inequalities: the vector \((r,-r,-r,-r,r,r)\), whose \(P=Q=0,\ E=r,\ A=0\) gives \(m_{\rm rel}=3r\). It is an admissible virtual multiplicity pattern, not an example of a pole.
+The symmetric bound holds for a pole of \(\bar\chi\). This threshold is sharp for the restriction inequalities: the vector \((r,-r,-r,-r,r,r)\) has \(P=Q=0,\ E=r,\ A=0\), and gives \(m_{\rm rel}=3r\). It is an admissible virtual multiplicity pattern, not an example of a pole.
+
+If the opposite orientation is nonnegative (\(c\ge0\)), then \(Q\ge-r+E+f\), giving instead \(m_{\rm rel}\ge5E+6P+2Q-r\ge4r\). Equality at the lower \(3r\) threshold forces \(P=Q=0,\ E=r,\ b=c=d=-r,\ f=r,\ a\ge r\): it requires simultaneous poles in both orientations and in dimension six, at a base-field zero. A pole visible in just one orientation costs at least \(4r\) in the relative marker.
