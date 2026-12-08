@@ -85,3 +85,37 @@ These are research leads and retained interfaces, not audits or new claims about
 | [Conway refinement](https://github.com/gaearon/conway-refinement) | The marked gluing philosophy transfers, not the surreal proof. Over ordinary positive integers, valuation makes each multiplicative refinement a transportation matrix: prescribe row/column sums prime-by-prime; allowed cells give Hall inequalities, and cycle circulations account for nonuniqueness. For path order it is *directed precedence* cycles that obstruct existence. Both cases say what the cycle does, without identifying the algebra. |
 
 Strongest next problem: find a completion whose **ordinary** Hamiltonian excess is an explicitly controlled correction for a freely variable ring packet address. This session proves packet realizability and one synchronized four-excess witness. It does not prove a uniform correction or Chan–Pak.
+
+## 6. Growing the same physical cards: projective orders, a binary carry, and exact ordinary counts
+
+Replace private vertices 3 and 4 by transitive modules of sizes a,b≥1, respectively, with identical outside contacts as before. The directed-triangle card \(u\to v\to X\to u\) then has exactly \(2^{|X|}\) paths inducing u before v: choose the subset of X before the consecutive block uv; both runs of X are in transitive order. It has exactly one path inducing v before u, namely vXu. Write \(q=2^a,r=2^b\). The first two cards now have menus \((q,1),(1,r)\), so with the last edge intact there are \(qr+r+1\) compatible tuples.
+
+With equal modules let \(q=r=2^a\). The tuple set is literally a projective coordinate chart: the two menus are each \(\mathbb F_q\sqcup\{\infty\}\) after a choice of field basis, with the one exceptional path mapped to infinity. The deleted choices are \(\mathbb F_q\times\{\infty\}\). The kept choices split as \(\mathbb F_q^2\), \(\{\infty\}\times\mathbb F_q\), and one point, just the usual \(q^2+q+1\) projective point addresses. If 5 becomes a third transitive module of size c≥1, the extra menu is \((2^c,1)\). The forbidden two sets among the first two cards have equal size q, so the same sheet-repair rule yields a physical \((2^c+1)\)-sheet cover of the projective point addresses. This realizes **every \(2^{2a}+2^a+1\)** as a count of marked packets, not by asserting these integers are all tournament gaps.
+
+For \(a=1,c=1\) this is 7→21; for \(a=2,c=1\) it is 21→63. The 21 middle addresses can also be organized geometrically into three Fano subplanes: \(\mathbb F_{64}^\times/\mathbb F_4^\times\) has order 21, the image of \(\mathbb F_8^\times\) is a Fano subplane of seven points (the fields of degrees 2 and 3 are linearly disjoint), and its three scalar cosets are disjoint Fano subplanes. The next lift is the actual field-restriction map from Section 4. Mark the two three-way choices separately: in the 3-primary part of the Singer clock the pair of digits is \(i+3j\bmod9\), not \(C_3\times C_3\). The second gluing genuinely carries. The indicated correspondences use labels and field bases; no claim is made that the arbitrary tournament completion carries Singer automorphisms.
+
+On the particular nested orientation in Section 2, the **unmarked** counts of the growing boards have simple exact formulas too:
+\[
+ H_{\rm edge}=3\,2^{a+b}-1,\qquad H_{\rm triangle}=3\,2^{a+b+c}+1.
+\]
+The three modular shelves have transitive mutual arrows \(4\to3\to5\), \(4\to5\). Collapse each maximal run of a module to a symbol. Any symbol can recur at most four times because successive visits require a different fixed port. In a run word of the quotient skeleton, the multiplicity of a module with size d and j nonempty runs is \(j!S(d,j)\), with \(S\) a Stirling number. Enumerating only the fixed skeleton gives no word with over two runs per symbol. For two modules the number of words with both counts one is 11, with just one count two is 6 per choice, and with both counts two is 3. For three modules the corresponding coefficients are 25, 12, 6, 3 per choice of which modules occur twice. Inserting \(2!S(d,2)=2^d-2\) gives the displayed formulas. Here is a minimal reproducible certificate for the word coefficients:
+ 
+    from collections import Counter
+    edges = [(0,1),(1,3),(3,0),(2,1),(1,4),(4,2),(2,0),
+             (4,0),(3,2),(4,3),(0,5),(5,2),(1,5),(3,5),(4,5)]
+    def words(n):
+        E = set(edges)
+        total = Counter()
+        def walk(last, used, runs):
+            if used == 7 and all(runs): total[runs] += 1
+            for z in range(n):
+                if last >= 0 and (last,z) not in E: continue
+                if z < 3:
+                    if not (used >> z & 1): walk(z, used | (1 << z), runs)
+                elif runs[z-3] < 4:
+                    rr = list(runs); rr[z-3] += 1
+                    walk(z, used, tuple(rr))
+        walk(-1, 0, (0,)*(n-3))
+        return total
+
+Taking c=1 gives a reusable physical edit \(H\mapsto 2H+3\) on this specific growing family, with projective packets tracking a different \(P\mapsto3P\) output when a=b. The four-path excess of the smallest example does not persist: at q=r=4 the nested ordinary counts are 47→97, while the marked counts are 21→63. And no pair of these two growing signed rays is separated by exact multiplication by 7: writing \(7(3\cdot2^u+\epsilon)=3\cdot2^v+\epsilon'\), mod 3 forces \(\epsilon=\epsilon'\); division gives \(2^v-7\cdot2^u=2\epsilon\), impossible mod 4 for u,v≥2. Thus a projective cover really is present, but the placement mechanism for p and 7p must alter more than these transitive module sizes.
