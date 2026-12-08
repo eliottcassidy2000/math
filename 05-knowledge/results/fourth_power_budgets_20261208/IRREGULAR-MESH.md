@@ -1,0 +1,25 @@
+# Fourth-power sampling with missing windows: a cubic-gap theorem
+
+This extends the repository's [prior sharp Holtz-style sampling theorem](https://github.com/eliottcassidy2000/math/commit/744cf457a0f67795dc0e0bd81ea5d208645cde84) and complements the [separate pointwise Riesz certificate](../grh_sparse_samples_and_gram_twists_20261208/SPARSE-RIESZ.md). Here it is the integrated, signed prime-weight stream that is sampled. The relevant statistic is a **sum of cubes of gaps**, not the largest gap and not a sum over fourth powers of primes.
+
+Let \(R\) be bounded and locally absolutely continuous, with \(R'(y)=(\Psi(y)-c y)/y^2\) almost everywhere. Assume \(\Psi(y)=O(y)\), and, on every interval \([a,b]\) comparable to \(Y\), its total variation is \(O((b-a+1)\log(2Y))\). This holds for the signed bounded prime-power coefficients used in the old golden Hecke note: their absolute weight at any integer is \(O(\log(2n))\), and their total is \(O(Y)\) by Chebyshev. Boundedness of \(R\) is part of the hypothesis, not a conclusion about all weighted streams.
+
+Take increasing integer cutoffs \(x_i\), with gaps \(h_i=x_{i+1}-x_i=o(x_i)\) as \(i\to\infty\). Define the dyadic mesh energy and trapezoid weights by
+\[
+ E(Y)=\sum_{Y\le x_i<2Y} h_i^3,\qquad w_i=(h_{i-1}+h_i)/2
+\]
+(with the first weight taken as half of its outgoing gap). Put \(M(s)=\int_{x_1}^{\infty}R(y)y^{-s}\,dy\), \(D(s)=\sum_i w_i R(x_i)x_i^{-s}\) initially for \(\Re(s)>1\).
+
+**Transfer.** If \(E(Y)\ll_\epsilon Y^{5/2+\epsilon}\) for every \(\epsilon>0\), \(M-D\) is holomorphic for \(\Re(s)>1/2\). More generally, if \(\gamma=\limsup_{j\to\infty}\log E(2^j)/\log(2^j)\), it continues to \(\Re(s)>\gamma-2\). If a dyadic bin is eventually empty, give it log energy \(-\infty\).
+
+For \(f(y)=R(y)y^{-s}\) use the exact trapezoid difference on one interval \([a,b]\): it is the integral of \(f'(y)\) against a linear weight of mean zero and magnitude at most \((b-a)/2\). Subtract any constant value of \(f'\) to bound its absolute magnitude by \(O(h^2\operatorname{Var}_{[a,b]} f')\). The assumptions give \(|R'|\ll1/Y\), \(\operatorname{Var}R'\ll (h+1)Y^{-2}\log(2Y)\), and thus \(\operatorname{Var} f'\ll_{\mathcal K}(h+1)Y^{-\Re(s)-2}\log(2Y)\) on a compact \(s\)-set \(\mathcal K\). Summing the cell errors over a dyadic block costs \(O_\mathcal K(E(Y)Y^{-\Re(s)-2}\log(2Y))\), since \(h\ge1\). This converges locally uniformly in the asserted region and agrees with \(M-D\) initially. For the old one-sided Landau argument replace \(4j^3R(j^4)\) by \(w_j R(x_j)\) in the signed summatory bound. The proof there uses only that quadrature difference is holomorphic in the open half-plane; the new arithmetic summatory bound is still required.
+
+**Individual erasures and optimum overall density.** For the regular fourth-power mesh, there are \(\asymp Y^{1/4}\) cells of width \(\asymp Y^{3/4}\), producing \(E(Y)\asymp Y^{5/2}\). Deleting a block of \(\asymp Y^{1/12}\) consecutive fourth-power marks merges those gaps into one of width \(\asymp Y^{5/6}\). A bounded number of such holes per dyadic scale still obeys the criterion; for example place one hole near each \(2^j\), where the deleted blocks are separated for all sufficiently large \(j\). But if \(r\) cells cover \([Y,2Y]\), their cubed (possibly clipped) lengths sum to at least \(Y^3/r^2\) by convexity. Thus any globally valid critical mesh needs \(\gg_\epsilon Y^{1/4-\epsilon}\) cells per dyadic block (using neighboring blocks for crossing cells). It can redistribute where it looks, but not use a lower exponent of total observations by this theorem.
+
+**Sharpness for the stated analytic class.** On each cell \([a,b)\) take \(\Psi(y)=ab\log(b/a)/(b-a)\), \(c=1\), and \(R(x_1)=0\). The constant lies strictly inside its cell, making \(\Psi\) increasing; the integral of \(R'\) on the cell is zero. Thus every sample vanishes, and between endpoints \(R\ge0\). As \(b/a\to1\), the constant is \(a+h/2+O(h^2/a)\), so the cell integral for each fixed real \(\sigma\) satisfies
+\[
+ \int_a^b R(y)y^{-\sigma}\,dy\asymp_\sigma h^3 a^{-\sigma-2}.
+\]
+This gives exact abscissa \(\gamma-2\), with a real singularity there by Landau for nonnegative Mellin integrands. A technical distinction: this cell model has large jumps in \(\Psi\) at sample boundaries, so does not itself satisfy the local variation hypothesis if large gaps occur. A bounded-increment realization gives the same obstruction: set \(R(y)=a^{-2}h^2 f((y-a)/h)\) on each cell with \(f(v)=v^2(1-v)^2\), and \(\Psi(y)=y+y^2 R'(y)\). Both \(R\) and \(R'\) vanish at every boundary; \(\Psi\) is continuous with uniformly bounded slope on all late cells because \(h/a\to0\). It satisfies the stated variation hypothesis, has the same positive cell integral order, and hence the same hidden singularity. Neither control is a prime model.
+
+This extends “fourth powers are all you need” in its precise analytic sense: a critical observation budget survives missing data if its cubic cost remains bounded. It does not assert that quartic sampling itself creates arithmetic cancellation.
