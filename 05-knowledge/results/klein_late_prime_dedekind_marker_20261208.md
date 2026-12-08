@@ -50,3 +50,15 @@ Choose \(c>0\) small enough that \(\widehat h(v)\ge3/4\) for \(|v|\le c\), and s
  \left|\frac{B_{\chi,Y}-B_{\bar\chi,Y}}{M_Y}\right|-\frac1Y .
 \]
 The error follows by taking \(N\ge2\). A pole fails by a fixed negative order ratio on its cluster, whereas no poles gives the inequality even at a negative lobe. This is a rigorously centered inequality pairing the signed even and odd prime responses against a common physical reference. It proves no arithmetic bound of the displayed kind: that is the live problem. The number of time addresses is linear in \(Y\), not the number of prime ideals used per address. 
+
+## 4. A better marker removes the Dedekind pole
+
+Replace the full marker everywhere by the explicit-formula readout of \(Z_{\rm rel}=\zeta_L/\zeta_K\). In the open critical strip its orders are \(m_{\rm rel}=m-a\), with \(a=\operatorname{ord}\zeta_K\). This is a positive marker that contains **all** nontrivial Artin divisors. Direct proof: the local virtual character \(\Theta\) has \(|\Theta(g)|\le m\) by its honest restrictions to cyclic groups, while \(a=|G|^{-1}\sum_g\Theta(g)\). Hence \(a\le m\). Equality forces \(\Theta(g)=m\) at every group element, and then all nontrivial coefficients vanish. Under RH for \(\zeta_L\) the relative zero support is therefore on the line, and all the uniform-grid and ratio conclusions remain valid with \(m_{\rm rel}\) in place of \(m\). The pole terms at \(0,1\) cancel, because both completed Dedekind zeta functions have simple poles there. Unlike the full marker, the relative marker has no exponentially large pole main term to subtract. Its own prime powers and gamma term remain part of the exact arithmetic readout.
+
+The relative bound for a degree-three pole needs both mixed inequalities; merely subtracting the base order from a full-field bound is invalid. For example, if \(b=-r\) and \(U=b+P+E\ge0\), then \(P+E\ge r\), but \(d=P-f\) may be negative. Using \(c\ge-(P+E)\) nevertheless gives \(Q\ge f-r-P\) (dropping no term except using that lower bound). Equivalently \(f\le Q+r+P\). Therefore
+\[
+ m_{\rm rel}=d+4E+5P+3Q
+ \ge 4E+5P+2Q-r
+ \ge 3r .
+\]
+The symmetric bound holds for a pole of \(\bar\chi\). This threshold is sharp for the restriction inequalities: the vector \((r,-r,-r,-r,r,r)\), whose \(P=Q=0,\ E=r,\ A=0\) gives \(m_{\rm rel}=3r\). It is an admissible virtual multiplicity pattern, not an example of a pole.
