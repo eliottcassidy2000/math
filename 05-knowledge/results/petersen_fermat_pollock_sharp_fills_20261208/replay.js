@@ -18,11 +18,22 @@ function modular(p,expected){
  }
  ck(links.size===expected,'projected link counts');
 }
+const projective=(p)=>{
+ const dirs=rng(p+1),v=i=>i===p?[1,0]:[i,1],d=(i,j)=>{const [a,b]=v(i),[c,e]=v(j);return mod(a*e-b*c,p)};
+ const qr=new Set(rng(p).slice(1).map(x=>x*x%p));
+ return dirs.flatMap(i=>dirs.flatMap(j=>j>i?dirs.filter(k=>k>j&&qr.has(mod(d(i,j)*d(j,k)*d(k,i),p))).map(k=>[i,j,k]):[]));
+};
 modular(3,1);modular(5,1);modular(7,3);modular(17,4);modular(31,15);
 const V=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)V.push((1<<i)|(1<<j));
 const E=[];for(let i=0;i<10;i++)for(let j=i+1;j<10;j++)if(!(V[i]&V[j]))E.push([i,j]);
 const F=rng(1024).filter(m=>rng(10).filter(i=>m>>i&1).length===5).map(m=>E.map((e,i)=>e.every(j=>m>>j&1)?i:-1).filter(x=>x>=0)).filter(L=>L.length===5);
 ck(F.length===12,'pentagons');
+const face5=projective(5);
+ck(face5.length===10,'ten faces');
+const D=face5.map(a=>face5.map(b=>+(a.filter(v=>b.includes(v)).length===2)));
+ck(D.every(row=>row.reduce((a,b)=>a+b,0)===3),'dual cubic');
+ck(D.every((row,i)=>row.every((c,j)=>i===j||row.reduce((s,x,k)=>s+x*D[j][k],0)===1-c)),'dual Moore');
+console.log('prime-five quotient face list',face5);
 const good=rng(4096).filter(m=>rng(15).every(i=>F.filter((L,j)=>(m>>j&1)&&L.includes(i)).length===2));
 ck(good.join()==='1625,2470'&&(good[0]^good[1])===4095,'two complementary surfaces');
 const A=F.filter((_,i)=>good[0]>>i&1),B=A.map(L=>F.find(K=>K.every(x=>!L.includes(x))));
