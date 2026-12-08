@@ -18,3 +18,28 @@ for(let i=2n;i<=5n;i++){const N=(1n<<(1n<<i))+1n,t=(N+1n)/2n;eq(String(b2(N)),'0
 eq(String(p3(2147483649n,4294967297n)),'61945821','F5 exact residue');
 for(let t=1;t<=5;t++){const build=(b)=>{const n=b+t,B=Array.from({length:n},()=>0);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(i<t&&j>=t&&((j-t)&1))B[j]|=1<<i;else B[i]|=1<<j;return B;};eq(H(build(2)),2**t+1,'triangle');eq(H(build(4)),2*3**t+4*2**t-5,'four outside sites');}
 console.log('PASS: marked spokes, clock periods, 63/385 witnesses, Carmichael probe controls, signed Fermat return');
+
+function literalPaths(a){const R=[];function walk(w,S){if(w.length===a.length){R.push(w.join(','));return;}for(let i=0;i<a.length;i++)if(!(S>>i&1)&&(!w.length||(a[w[w.length-1]]>>i&1)))walk([...w,i],S|(1<<i));}walk([],0);return R.sort();}
+function Wwords(s){const j=Math.floor(s/2),k=s+1-j, rows=apex(s,[0,j,k]),x=s+1,A=[];
+function path(B){const U=new Set(B);return [...B,x,...Array.from({length:s+1},(_,i)=>i).filter(i=>!U.has(i))].join(',');}
+const missing=[];
+for(let mask=1;mask<1<<s;mask++){const B=Array.from({length:s},(_,i)=>i+1).filter(i=>mask>>(i-1)&1), i=B[B.length-1];
+if(i!==j&&i!==k){A.push(path(B));continue;}
+const q=s+1-i,S=B.slice(0,-1).map(z=>s+1-z).sort((a,b)=>a-b), l=S.length?S[S.length-1]:q-1;
+if(l===j||l===k){missing.push(B);continue;}
+const before=Array.from({length:q},(_,i)=>i).filter(i=>i!==l).concat(S);if(!S.length)before.push(l);A.push(path(before));
+}
+A.push([x,...Array.from({length:s+1},(_,i)=>i)].join(','),[...Array.from({length:s+1},(_,i)=>i),x].join(','));
+eq(A.sort(),literalPaths(rows),'word-reflection literal bijection');
+eq(missing.map(x=>x.join(',')).sort(),(s%2===0?[[j],[j,k]]:[[j,k],[j,j+1,k]]).map(x=>x.join(',')).sort(),'two named deletions');
+}
+for(let s=4;s<=9;s++)Wwords(s);
+
+const L383=[254,508,376,368,224,320,128,300,81];
+const L385=[254,508,120,368,224,320,128,300,85];
+eq([H(L383),H(L385)],[383,385],'physical n=6 flank adjacency');
+const f0=new Set(literalPaths(L383)), f1=new Set(literalPaths(L385));
+const lost=[...f0].filter(x=>!f1.has(x)), gain=[...f1].filter(x=>!f0.has(x));
+eq([lost.length,gain.length,f0.size-lost.length],[47,49,336],'marked arc exchange');
+eq(wheel(65,780),[[4,57,66,97,146,163,197,323,324,646,723,764],[256,333,374,394,447,456,487,536,553,587,713,714],[390]],'65 wheel');
+console.log('PASS: named two-path deletion, 383/385 arc exchange, and 65 mirror square');
