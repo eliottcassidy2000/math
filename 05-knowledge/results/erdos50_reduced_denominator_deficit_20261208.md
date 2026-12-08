@@ -37,3 +37,22 @@ At \(\alpha=0.7\) the right side is \(0.739672460757...\). Relative to the uncon
 A sufficient next target is a **landing-conditioned upper bound** at even one non-anchor, e.g. \(\limsup_n \mathbb E[\min(S_{h_n},1)\mid\mathcal L_{h_n}]\le0.7\) along the inherited dyadic scales. Equivalently, write it before division as a signed finite-head sum with observable \(\min(S_h,1)-0.7\); a putative slope forces its limit inferior after division by \(h\) to be positive. For a numerical probe, use the rational ratio coordinate and attach the denominator mask to each head atom; it is not enough to group by \(\omega(D)\), by \(D\), or by approximate positions. The [finite-grid bracket](erdos50_persistent_finite_grid_failure_20261208.md) can test the base landing mass, but a larger cutoff changes denominator marks and must be explicitly controlled, not silently identified with the \(p\le Y\) labels.
 
 **Hostile controls.** At a finite anchor the Farey difference can vanish, and this proof's budget no longer applies. Long lists of adjacent shells with an unconditional Euler-product mean do not establish the signed conditional bound. The repository's sparse-window comparison measures already show why a flat tangent, singularity, and support size alone cannot force the signed prime average.
+
+## 3. Fixed-multiplier deletion below the square-root cutoff
+
+**PROVED under centered linear growth.** Assume only that the full log law puts \(O_t(R)\) in its radius-\(R\) neighborhood of \(t\) as \(R\downarrow0\). Keep the \(p\le Y=h^{-1}\) head and a fixed bounded landing interval \(t+hI\). For \(2\le P\le Y\) and any fixed integer \(m\ge1\),
+\[
+ \Pr\big(\mathcal L_h,\ \exists\, P<p<q\le Y\text{ both selected with }p^m\mid q-1\big)
+ \ll_{I,t,m} (1+\log Y)(P^{-m-2}+hP^{-m}).
+\]
+For \(m=1\) this improves the large cancellation bound in §1: it is \(o(h)\) for \(P=Y^\alpha\), \(\alpha>1/3\), or \(P/(Y\log Y)^{1/3}\to\infty\). More generally the same conclusion for depth \(m\) follows for powers \(\alpha>1/(m+2)\). No prime-pair asymptotic is needed.
+
+**Proof.** Use [event-preserving two-bit deletion](erdos50_vitali_event_preserving_deletion_20261208.md) and the shift inversion from the [signed landing kernel](erdos50_lemniscate_node_two_sided_prime_mass_20261208.md), but freeze the congruence multiplier \(k\) in \(q=kp^m+1\), not the larger prime. On \(M<p\le2M\) exact deletion integrates against the *same* head measure with both bits absent, with odds \(1/((p-1)(q-1))\). Dropping their absence only increases the integral. A prefix restriction measurable below \(P\) can be left in place.
+
+At any fixed residual position, the allowed \(p\)'s put
+\[
+ u(p)+u(kp^m+1)\in\text{an interval of length }O_I(h).
+\]
+Both terms decrease. The first alone gives derivative magnitude \(\gg M^{-2}\), so the preimage contains \(O_I(1+hM^2)\) integer candidates. Their individual odds are \(O(1/(kM^{m+1}))\). For the entire shell every contributing residual position is within \(O_I(1/M)\) of \(t\), since \(q>p\) and \(M\le Y\). The head centered bound \(O(R+h)\) follows by restoring the independent real tail, whose chance of displacement at most \(h\) is bounded below. Thus the shell and multiplier cost \(O_{I,t}((M^{-m-2}+hM^{-m})/k)\). Summing over \(1\le k\le Y/M^m\), then geometrically over the nonempty dyadic shells, proves the bound.
+
+**Use and boundary.** Under a *positive* finite tangent the selected and reduced-denominator prime processes above \(Y^{1/3+\epsilon}\) agree with conditional probability \(1-o(1)\) under their literal coupling in the landing window. This does not prove a prime-mark law in the newly accessible range: the known Poisson result still needs \(\alpha>30/43\). In particular it does not settle the signed prime discrepancy, the conditional upper bound at \(3/4\), or #50. At \(m=1,\alpha=1/3\) the integer-count remainder in this proof does not give \(o(h)\).
