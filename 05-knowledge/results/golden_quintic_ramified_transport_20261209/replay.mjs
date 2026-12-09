@@ -26,6 +26,19 @@ function ring(l,f){
    ck(delta.slice(0,-1).every((v,j)=>(v-lead*f[j])%m===0n),"polygon branch");
   }
  }
+ const modp=1009n;
+ const rpoly=(a,b)=>a.reduceRight((z,t)=>add(mul(z,b),red([t])),Z);
+ function Ap(n){
+   const O=pow(BigInt(n),modp), dn=add(O[0],O[3]);
+   return [dn,[D,add(O[0],neg(dn)),Z,O[2]]];
+ }
+ for(const n of [2,3,5,7,11])for(const m of [2,3,5,7,11]){
+   const [dn,Pn]=Ap(n),[,Pm]=Ap(m),[,Pnm]=Ap(n*m);
+   const got=mp(Pn,Pm.map(q=>rpoly(q,dn)),modp);
+   ck(eq(reduce(Pnm,modp),got),"marked comparison cocycle");
+   ck(eq(mp(pow(BigInt(n),modp),Pn,modp),mp(Pn,[dn,neg(D),D,Z],modp)),"intertwiner");
+ }
+
 }
 ring(5,[-1,1]);ring(7,[-1,-2,1]);ring(11,[1,3,-3,-4,1]);
 function v5(x){if(!x)return Infinity;let n=0;while(x%5n===0n){n++;x/=5n;}return n;}
