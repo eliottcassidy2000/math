@@ -26,3 +26,16 @@ Subtracting or adding the prescribed radius to a center changes its constant, no
  4h^2+2j^2\pm4hj .
 \]
 For the two based at \(z\), it gives \(4h^2-j^2\pm 8hj\). All six discriminants are \(2\bmod3\), since \(3\mid h\) and \(3\nmid j\). Thus all six are nonsquares over the rationals. A nonconstant affine change of variable and multiplication by a nonzero rational preserve irreducibility; hence the admissible tuple in \(k\) is irreducible and qualifies for Hypothesis H.
+
+### Direct check of the reported \(D=-576\) exception
+
+At \(h=9,j=-16\) the defining equation gives \(16z=u^2+16u+47\). Since \(x=z+u\), one gets
+\[
+ 16(x+9)=u^2+32u+191=(u+16)^2-65,
+\]
+not \((u+19)(u-3)\). The discriminant is \(260\equiv2\bmod3\). More generally, in the equivalent \(k=-j/2,\ d=u+k\) notation,
+\[
+ 2k(x\pm h)=(d+k)^2-(h^2+2k^2\mp2kh),\qquad
+ 2k(y\pm h)=(d-k)^2-(h^2+2k^2\mp2kh).
+\]
+The \(2k^2\) term is indispensable and explains the discrepancy between the two earlier constant lists.
