@@ -48,6 +48,16 @@ for(const G of [I,M,S,mm(M,S)]) {
  const [x,y]=G.map(r=>2*r[0]+r[1]);
  eq(mod(x-2*y,5),0,"preserved ramification ideal");
 }
+const vv=[1,0,-1,1], ww=[1,-1,1,0];
+const move=([a,b,d,e])=>[...G.map(row=>-row[0]*d-row[1]*e),...G.map(row=>row[0]*a+row[1]*b)];
+const phiV=([a,b,d,e])=>[b,a+b,e,d+e];
+const legs=[vv,phiV(vv),ww,phiV(ww)];
+eq(Math.abs(det(legs)),5,"orthogonal Artin lines have index five");
+for(const x of [vv,ww])eq(move(x),x,"fixed Artin frame");
+for(const x of [vv,ww])eq(move(phiV(x)),x.map((a,i)=>a-phiV(x)[i]),"conjugation on coefficients");
+const seam=([a,b,d,e])=>mod(d+3*e-2*(a+3*b),5);
+for(const x of legs)eq(seam(x),0,"lines vanish at the seam");
+for(const x of kron(I,I))eq(seam(move(x)),mod(-seam(x),5),"sign action at the seam");
 const coeff=(p,a=2)=>{let n=p**a, out=0;
  // delta^2=p and Frobenius kills delta in the first quotient.
  for(let x=0;x<n;x+=p)for(let y=0;y<n;y+=p)
