@@ -24,7 +24,23 @@ assert len(p) == 16
 assert collide == [((103,185527),(13,43,47),(19,31,53))]
 ~~~
 
-For any two equally summed triples of primes >3 with equal cube sum, the second-moment change is divisible by 48: odd x satisfy x³−x≡x²−1 mod 16 since (x−1)(x²−1) is divisible by 16, and the squares are all 1 mod 3. Thus 48 is the only candidate for a smaller positive absolute defect. Whether defect 48 is possible outside these radii is not asserted here.
+For any two distinct equally summed triples of primes >3 with equal cube sum, the second-moment defect is a multiple of 48 and is congruent to 0 or ±1 modulo 5. In particular its least nonzero magnitude is exactly **96**, attained above, even allowing repeated prime indices within a triple.
+
+For the factor 48, any odd x satisfies x³−x≡x²−1 mod 16 since (x−1)(x²−1) is divisible by 16, and the squares are all 1 mod 3. For the mod-5 filter, the following list gives all distinct nondecreasing residue triples, each with at most one zero, sharing their (sum, cube sum) key mod 5. In each row the square sums differ by 1 or −1 mod 5.
+
+| Residue triples | Square sums mod 5 |
+|---|---|
+| 011,444 | 2,3 |
+| 014,023 | 2,3 |
+| 022,333 | 3,2 |
+| 033,222 | 3,2 |
+| 044,111 | 2,3 |
+| 114,123 | 3,4 |
+| 124,223 | 1,2 |
+| 134,233 | 1,2 |
+| 144,234 | 3,4 |
+
+This is an exact 30-triple table (20 without zero and 10 with one zero). For the exceptional possibility of two or three zeros, the integer triple has at least two copies of 5. A distinct partner cannot share a 5: a common entry cancels, and sum and cube sum determine the two remaining positive entries by their product. All entries of a distinct partner would therefore be ≥7. With a fixed sum S, the greatest cube sum of three numbers each ≥7 is achieved by (7,7,S−14), by convexity. For S≥21 this is strictly less than the cube sum of (5,5,S−10), again by strict convexity or the strictly negative derivative of 2t³+(S−2t)³ for 5≤t<S/3. If S<21 the partner is impossible already. This excludes multiple zeros. Finally ±48 reduce to ±2 mod 5, so neither is possible. Defect zero for a distinct pair is excluded by Newton's identities.
 
 ## At radii (3,3,6), no smaller negative defect
 
