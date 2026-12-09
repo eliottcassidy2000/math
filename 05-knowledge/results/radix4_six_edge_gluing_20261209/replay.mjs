@@ -43,3 +43,29 @@ function reads(m){
 const T=[12354,77890,528450,135234];
 for(let i=0;i<4;i++)ck(eq(reads(T[i]),[11+2*i,6]),"four physical window readers");
 console.log("exact degree fibers, forced contact products, loop readout and physical four-choice windows passed");
+
+
+function dp(A){
+const n=A.length,z=(1<<n)-1,T=new Uint32Array((z+1)*n),H=new Uint32Array(z+1);H[0]=1;
+for(let i=0;i<n;i++)T[(1<<i)*n+i]=1;
+for(let s=1;s<=z;s++)for(let i=0;i<n;i++){let c=T[s*n+i];if(!c)continue;H[s]+=c;let M=A[i]&~s;while(M){const a=M&-M,k=31-Math.clz32(a);T[(s|a)*n+k]+=c;M^=a;}}
+return {T,H,z,n};}
+function read(A){
+const {T,H,z,n}=dp(A),M=z-1;
+let a=0;for(let s=M;s;s=(s-1)&M)a+=T[(s|1)*n]*H[M^s];
+const R=A.map((_,i)=>A.reduce((m,v,j)=>m|((v>>i&1)<<j),0));
+const b=H[z]-dp(R).T[z*n]+H[M]-a;
+return [a,b];}
+function append(A,q){return [...A.map((x,i)=>q>>i&1?x:x|1<<A.length),q];}
+
+const Ee=edges(6);
+for(const [m,a,b] of [[75,18,-7],[139,18,-5],[18,18,-3],[357,18,-1],[312,32,1],[337,32,3],[144,32,5],[1315,32,7]]){
+ const A=Array(6).fill(0);Ee.forEach(([i,j],k)=>{if(m>>k&1)A[j]|=1<<i;else A[i]|=1<<j;});ck(eq(read(A),[a,b]),"additional physical center");
+}
+const S=groups((v,i,j,x)=>x[v?i:j]++);
+const low={2:[3,1,0,2],3:[3,0,1,2]},g=[1,2,1,2],h=[2,1,1,2];
+for(const b of [2,3]){
+ const a=low[b],c=[a[1],a[0],a[2],a[3]];
+ ck([a,c,g,h].every(x=>S[x.join()])&&eq(a.map((x,i)=>x+b*g[i]),c.map((x,i)=>x+b*h[i])),"whole vector collision below radix four");
+}
+console.log("additional physical centers and radix minimality passed");
