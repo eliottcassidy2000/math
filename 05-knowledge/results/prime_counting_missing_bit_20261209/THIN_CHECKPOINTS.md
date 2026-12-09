@@ -21,7 +21,7 @@ The [Montgomery–Vaughan Brun–Titchmarsh bound](https://doi.org/10.1112/S0025
  \Delta\pi_{4,\pm1} < \frac{h}{\log(h/4)}
  \le \frac{2^k k}{\log 2}<M/2.
 \]
-A shorter final cell fits inside one of length h. The canonical even residue, divided by two, is therefore the exact class increment. This uses **half the modulus needed by the naive total-prime unwrapping bound**: class-by-class gluing is doing work. Anchor both counts at 16 and carry them across shared shell endpoints. The race error need not be bounded or predicted. An elementary option with larger modulus is to bound each increment by the number of integer slots.
+A shorter final cell fits inside one of length h. The canonical even residue, divided by two, is therefore the exact class increment. This uses **half the sufficient modulus obtained by the same rounding rule for the total-prime bound**: class-by-class gluing is doing work. It is not a claim about the smallest modulus at every individual k. Anchor both counts at 16 and carry them across shared shell endpoints. The race error need not be bounded or predicted. An elementary option with larger modulus is to bound each increment by the number of integer slots.
 
 For comparison, monotonicity alone interpolates E from its true endpoint values: \(E(a)-(B(t)-B(a))\le E(t)\le E(b)+(B(b)-B(t))\). Baseline variation over a cell is O(2^k k), so endpoint control at the von Koch scale suffices. The grid has O(2^k/k²) checkpoints per shell.
 
