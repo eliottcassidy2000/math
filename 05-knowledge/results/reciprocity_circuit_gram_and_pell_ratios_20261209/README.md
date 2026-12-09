@@ -29,7 +29,7 @@ Keep the pair of arithmetic orders rather than tracing it. On the graph with ver
  \|e_a-e_b\|^2=I(ab^{-1},m)=\frac3{2m}\|z_a-z_b\|^2,\qquad
  \boxed{\ \langle e_a,e_b\rangle=\frac3{2m}\langle z_a,z_b\rangle\ } .
 \]
-The second equality follows from the first by centering the full distance table. Equivalently the half-triangle slack of the inversion distance counts the closed circuits of change: the comparisons for which \(a,c\) agree and \(b\) disagrees. It also equals \(3\langle z_a-z_b,z_c-z_b\rangle/(2m)\). The marked two-point kernel retains these joint circuit responses; a single aggregate variance cannot.
+The second equality follows from the first by centering the full distance table. Equivalently the half-triangle slack of the inversion distance counts exactly the two-step comparison returns, namely the comparisons for which \(a,c\) agree and \(b\) disagrees. It also equals \(3\langle z_a-z_b,z_c-z_b\rangle/(2m)\). The marked two-point kernel retains these joint circuit responses; a single aggregate variance cannot.
 
 ### Exact cut and circulation fractions
 
