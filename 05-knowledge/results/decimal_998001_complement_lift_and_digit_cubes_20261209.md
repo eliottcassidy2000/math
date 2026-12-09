@@ -89,6 +89,22 @@ The square period subtracts one from basin 371; the cube period multiplies the e
 
 3. **Concatenate the whole repetend, then cube its digits.** Summing the reports gives \(H_e k10^{k-1}2025\) plus the signed one-block correction since \(\sum_{d=0}^9d^3=2025\). In particular this aggregate is always \(1\bmod9\), although input mod 9 is not a universal quotient of the digit cube map. For the square it is \(605530\), which flows into the \((55,250,133)\) cycle. For the cube it is \(606285001\), which flows to 370. So **the denominator, a typical single block, and the entire repetend are three genuinely different starting points**.
 
+## 5. A hidden 3–4–5 identity in the first collision of the paired report
+
+The next question is what the pair \((C(q),C(D-q))\) forgets. Exhaust sorted decimal digit multisets: the pair distinguishes all \(10,55,220\) multisets of sizes \(1,2,3\), respectively. At size four there are \(715\) multisets and \(712\) distinct paired reports, with exactly these three collisions:
+\[
+ 0347\sim1166,\qquad1458\sim2277,\qquad2569\sim3388.
+\]
+They are translations of one solution, and are not just rearrangements. The moments in degrees one, two, and three coincide, but degree four differs by \(144\).
+
+The first collision consists of two configurations symmetric about \(7/2\). After centering and multiplying by two their signed coordinates are
+\[
+ (-7,-1,1,7)\quad\hbox{and}\quad(-5,-5,5,5).
+\]
+Odd centered moments vanish on both sides, and equality of the second moments is exactly \(1^2+7^2=2\cdot 5^2\), the rotated \(3^2+4^2=5^2\) via \(1=4-3,7=4+3\). More generally a primitive Pythagorean triple \((a,b,c)\) gives centered coordinates \(\{\pm(a+b),\pm(a-b)\}\) and \(\{\pm c,\pm c\}\); translation and division by two produce integer digit configurations whenever they fit the alphabet. Their first three power sums agree, since \((a+b)^2+(a-b)^2=2c^2\). This is a concrete point where the old Pythagorean “two changes cancel” mechanism survives digit cubing and its complement simultaneously. All three decimal translations above fit; no other size-four paired collisions occur in the finite check below.
+
+For the finite check enumerate \(0\le a_1\le\cdots\le a_k\le9\); use the pair \((\sum a_i^3,\sum(9-a_i)^3)\) as dictionary key. Taking \(k=1,2,3,4\) gives the counts just recorded.
+
 ### Replay and scope
 
 For the histogram, iterate integer long division until the first remainder returns, keeping a \(B\)-entry frequency array. I checked all decimal cut phases at \((k,e)=(1,2),(1,3),(1,4),(2,2),(2,3),(3,2),(3,3)\), including all 998001 block positions for the cube at each of its three phases. The basin table is obtained by iterating \(C\) for the 1000 three-digit seeds until the first repeat. The classical positive cycle list and the [finite absorbing interval](digit_cube_ternary_gates_two_step_20261208/README.md) are independent of the period proof.
