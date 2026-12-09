@@ -66,6 +66,8 @@ Take the other evaluation \(u=(3e+\chi)/2\), an integer since \(e\equiv\chi\bmod
 \[
  \mathcal P=\{u\ge0:v_2(u+1)\ \text{is even}\}.
 \]
+The indicator is the complement of the usual [period-doubling word A096268](https://oeis.org/A096268), which marks odd valuation. Here it arose from the two-colored nonadjacency rank, not from identifying A and B with multiples of a single Jacobsthal place weight. For example, at place 1 the A and B ranks are 3 and 4, not 3 and 6.
+
 Indeed the legal low-digit decomposition in this coordinate is the disjoint recursion
 \(2\mathcal P\,\sqcup\,(2+4\mathcal P)\,\sqcup\,(3+4\mathcal P)\). The proposed set obeys this exactly: all evens are present, and membership of \(2v+1\) is the complement of membership of \(v\). Thus an even \(2v\) uses the first case when \(v\) is present, otherwise \(v=2w+1\) with \(w\) present and it uses the second case. An odd admitted \(u\) must be \(3+4w\) with \(w\) present. Recursion on \(u>0\) gives uniqueness. In fact rank order is preserved: the maximum value using \(m\) sites is \(2^{m+1}-1\) for odd \(m\), \(2^{m+1}-2\) for even \(m\), by the same no-adjacent recurrence. At a top site \(j\), this leaves the previous block below A's first value \(2^{j+1}\) and A's last value below B's first \(3\cdot2^j\). The initial values of \(u\) are \(0,2,3,4,6,8,10,11,12,\ldots\).
 
