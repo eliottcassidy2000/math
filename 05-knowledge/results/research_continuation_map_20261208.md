@@ -70,3 +70,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Prime square–hexagon glue and the first Moore turn](prime_square_hexagon_fermat_moore_gluing_20261209.md): Coxeter cell, spectator square-class transport, hidden F5 nonsquares, exact rail odd girth and envelope four-cycle count.
 
 - [Adaptive determinant arithmetic atlas](adaptive_determinant_arithmetic_atlas_20261209.md): two-landmark relational charts, exact same-prime inconsistency index, and a parallel real–adic reconstruction threshold.
+
+- [Seminar: adaptive height and collision traces](slack_seminar_adaptive_height_and_collision_trace_20261209.md): congruence-invisible repeated-prime debt and exact stage-marked Frobenius collision counts.
