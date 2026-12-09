@@ -283,19 +283,20 @@ than \(k/2\). This prunes the unresolved all-order duplicate
 question without assuming the full coset of cycles is by
 itself enough to imply rigidity.
 
-The completed certificate adds **658,560** loops at order 22.
+The completed certificate adds **658,560** loops at order 22 and **5,212,416** at order 24.
 Its rows are:
 
 | order | terraces | signed transports | blue loops |
 | ---: | ---: | ---: | ---: |
 | 20 | 6,068 | 194,176 | 97,088 |
 | 22 | 41,160 | 1,317,120 | 658,560 |
-| 24 | 162,888 | 10,424,832 | at most 5,212,416 |
+| 24 | 162,888 | 10,424,832 | 5,212,416 |
 | 26 | 1,656,792 | 106,034,688 | at most 53,017,344 |
 
-At orders 24 and 26 the terrace/transport counts are exact;
-a finite upper bound is not an assertion that there are no
-duplicate transports there.
+All **10,424,832** lifts at order 24 are certified by stable
+colour cells of size at most two; no unresolved transport
+centralizers remain there. At order 26 the terrace/transport
+count is exact but the line number is only an upper bound.
 
 
 
@@ -322,7 +323,7 @@ Chan–Pak spectrum remains open.
 
 ## Reproduction
 
-Run the following with Node.js. The first argument is the last
+Run the following with Node.js (use argument 12 for the complete order-24 check). The first argument is the last
 half-order for the transport rigidity test (default 11). The
 small finite endpoint heights 41 and 45 can also be read by
 decoding the two \(k=3\) phases and applying the ordinary
