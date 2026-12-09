@@ -1,0 +1,23 @@
+# Two directions survive in a common square-sum quotient: the 49-site rehearsal
+
+A primitive Pythagorean triple with smaller leg a, larger leg b, and hypotenuse c gives \(A=a^2,M=b^2\). This extends the [even-modulus 8–9 Ferrers lift](../squaresum_ferrers_three_bit_port_lift_20261209/README.md) to both parities. Use the two marked reflections
+\[
+ R(x)=-x,\qquad S(x)=A-x\quad\text{on }\mathbb Z/M.
+\]
+Allow their fixed points as holds during the folded reading, not as graph edges. The path starting at 0 alternates S,R and has \(x_{2j}=-jA,\ x_{2j+1}=(j+1)A\). In its first M positions every residue occurs once: each parity is injective, and an equality across parities would require a positive integer below M to be divisible by M. Every distinct R edge is sum M; every S edge sum A or \(A+M\). Hence after removing 0 this is an actual Hamilton path in the square-sum graph on \(1,\ldots,M-1\), since all three allowed sums are squares. Its first point is A. Before removing 0 its other end is \(M/2\) for even M and \(A/2\bmod M\) for odd M, with the latter quotient interpreted modulo M.
+
+**Every quotient preserving the two directions comes from a divisor.** A congruence preserved by R and S is preserved by their product, translation by A, which generates the entire cyclic action since \(\gcd(A,M)=1\). Thus its classes are cosets of one subgroup of \(\mathbb Z/M\), or ordinary reduction mod \(d\mid M\). Conversely these reductions preserve both involutions. This exposes divisors, hence prime-power scales, in the marked square-sum geometry. It is not a claim that the complete unmarked square-sum graph at every order recovers factorization. The marked path projects to \(M/d\) consecutive blocks of d positions, each complete traversal of the quotient path in alternately forward and reverse order: at either endpoint the scheduled next involution fixes the image, and the remaining alternating moves backtrack the path. The carry bit here is whether a block is read forward or backward, in the spirit of the older Ferrers/Zeckendorf folds. Retaining both involutions certifies the recontact; just retaining the cycle length does not.
+
+## The two triples of 65 literally share a quotient
+
+Their two larger legs are 63 and 56, with gcd 7. Hence the larger moduli are 3969 and 3136 and the largest common one is \(d=49\). The smaller-square steps are 256 and 1089, both congruent to \(65^2\equiv11\bmod49\). Thus the two paths fold onto *one* marked 49-site path with \(R=-x\), \(S=11-x\). They make **\(81=9^2\)** and **\(64=8^2\)** traversals. The odd number ends at the other port \(11/2=30\bmod49\); the even number ends at 0. At full scale the square-sum paths have orders 3968 and 3135 after deleting the seed 0 and endpoints \(256,128\) and \(1089,1568\), respectively. Mod 49 they start at 11 and end at 30 or 0. Both lift directions really exist. The 8 and 9 here are the side quotients, not claimed to identify the order-15 graph with the order-49 graph.
+
+More generally for two primitive triangles at a common hypotenuse c, their larger legs \(b_1,b_2\) give the largest common marked quotient \(d=\gcd(b_1,b_2)^2\); the smaller legs have the same square \(c^2\bmod d\). Opposite parity of \(b_i/\gcd(b_1,b_2)\) yields opposite terminal ports. This is an all-order transport identity, not just the first numerical sample.
+
+## An infinite family in the exact same 49 chart
+
+Take \(E,F,Q\) from the branch \(F-E=7\) of primitive Pythagorean triples. With \(s=E+F\) the Pell equation is \(s^2-2Q^2=-49\). Start at \((s,Q)=(17,13)\) and repeat the positive norm-one unit \(3+2\sqrt2\) in batches of 42. The transformation \((s,Q)\mapsto(3s+4Q,2s+3Q)\) has orbit periods 2, 6, 21 modulo 4, 5, 49 respectively at that seed (direct iteration). Thus \(s\equiv17,Q\equiv13\bmod980\), keeping E odd, F even, \(7\nmid s\), and \(5\nmid Q\). The triples remain primitive. Compose their leg pair with \((3,4,5)\) by multiplication and a conjugation. The two resulting triples have common hypotenuse \(5Q\) and respective **larger** legs
+\[
+ 3E+4F=7(E+4),\qquad 3F+4E=7(E+3).
+\]
+Indeed their other legs are \(|3F-4E|\) and \(|3E-4F|\), which are smaller for E≥5 and F=E+7. Primitivity of both products follows from the coprime input hypotenuses: for any prime dividing one hypotenuse the other leg pair gives an invertible complex multiplication modulo that prime. The larger legs have gcd exactly 7, their quotient widths are consecutive with opposite parity, and \((5Q)^2=11\bmod49\). Thus at infinitely many heights the same pair of reflection directions and the same opposite terminal ports reappear, with traversals \((E+4)^2\) and \((E+3)^2\). This is a concrete meaning for the rehearsal at 65, beyond an isolated equality.
