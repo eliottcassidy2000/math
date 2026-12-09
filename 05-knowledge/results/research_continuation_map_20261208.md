@@ -91,3 +91,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Raw opposite-class transport](slack_seminar_square_sum_opposite_class_raw_reserve_20261209.md): exact square-sum root counts with disjoint parity-track supports.
 
 - [Raw square-sum histogram classification](slack_seminar_square_sum_arbitrary_raw_track_reserve_20261209.md): any two reserve classes suffice, giving an exact support-sensitive test for all sufficiently long paths.
+
+- [Unequal signed holonomy and raw subdivisions](slack_seminar_square_sum_unequal_holonomy_raw_subdivisions_20261209.md): primewise forest pins and simultaneous exact edge histograms at shared branch vertices.
