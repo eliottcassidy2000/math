@@ -17,9 +17,9 @@ Modulo 16, odd x satisfy x³−x≡x²−1. Modulo 3, unit squares are 1. Modulo
 
 Let the first two radii be 1, and the last 2. Set x=z+d−k, y=z−d−k and use triples (x−1,y−1,z+2), (x+1,y+1,z−2). The needed identities follow from
 \[
- 2kz=d^2+k^2-1,\qquad D=-24k .
+ 2kz=d^2+k^2-1,\qquad D=-8k .
 \]
-For any p≠3 this defines k in Z_p for odd p, and in 2Z_2 at 2 under 16|D. The formula
+For odd p this defines k in Z_p; at 2 it lies in 2Z_2 under 16|D. The formula
 \[
  d=1+kt,\qquad z=t+k(t^2+1)/2
 \]
