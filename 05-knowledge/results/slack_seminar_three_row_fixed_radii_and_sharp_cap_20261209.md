@@ -25,3 +25,22 @@ If 3 does not divide ab(a+b), there are no examples with six distinct prime indi
 For an infinite family of admissible choices of radii, put a=b=s with s divisible by 2310. In the seed parametrization at t=2k+1 the leading coefficient of the six endpoint polynomials is s². For each prime dividing s the endpoints are fixed at ±1, avoiding zero. Every other prime is >11 and rules out at most twelve residue classes for the six quadratics, hence cannot cover the field. The discriminants, divided by s², are (s+2)²+4 or (s−2)²+4 for the four outside endpoints and (s±4)²−20 for the third-row endpoints. For s≥2310 these are all nonsquares (between adjacent squares), so all six polynomials are irreducible. Thus infinitely many distinct radius packets are unconditionally irreducible and locally admissible. Infinitely many all-prime edits for any fixed such packet would follow from Bateman–Horn; no claim of an unconditional prime tuple infinitude.
 
 As a small independent control at s=15 and k=2, direct substitution gives (1409,1259,1381) → (1439,1289,1321). Trial division certifies all indices prime. The index sum and cubic sum agree exactly by the center identity, and Δ₂=−16s=−240. The two moved solid-number totals are 600 and 1080.
+
+
+## Synchronizing the complete local filter at a fixed negative defect
+
+Fix D<0 with 48|D and D mod 5 in {0,±1}, put h=3^v_3(D/4), and j=D/(4h). In the equal-radius packet (h,h,2h), set v=j−u and
+
+    z = (h² − u² + ju − j²/2)/j,     x=z+u,  y=z+v.
+
+For every integer u giving integral z this has defect D; its six endpoints have positive quadratic leading coefficient as functions of u, since j<0. There is a single arithmetic progression of u on which z is integral and the six resulting integer polynomials are jointly admissible. The precise claim here is not only separate p-adic feasibility, but one synchronized one-parameter integer family at the desired defect.
+
+At 2, u=h gives z=h−j/2 odd and x,y even, so all six endpoints are odd. Preserve this by choosing u modulo 2^(v_2(j)+1). At 3 choose u≡0; j is a unit and h≡0, so z≡j and the endpoints all remain units. At an odd prime p≥5 dividing j, h is a unit. Choose z modulo p avoiding 0,±2h, and lift the solution u≡h to the equation u²−ju+j²/2+jz−h²=0, whose derivative in u is a unit. Then preserve the endpoints by fixing u modulo p^(v_p(j)+1). This gives integrality at all primes dividing j.
+
+For p=5,7,11 not dividing j, scale by h to use radius 1. With normalized j running through 1,...,p−1, one may use these normalized u values:
+
+    p=5:  (2, impossible, impossible, 1)
+    p=7:  (0,0,0,0,0,0)
+    p=11: (0,0,0,1,1,2,1,0,0,0)
+
+Substitute directly in the normalized equation and check all six endpoints are units. At 5 the allowed choices are exactly the ones needed because scaling a square-moment change by h² preserves the set {0,±1} mod 5. CRT combines these finitely many prescriptions. Along the resulting progression u=u0+Kt, z(t) is an integer polynomial: K is divisible by all prime-power factors of j, and z(u0) is integral. At an unlisted p≥13, both j and K are units. The six genuine quadratics in t rule out at most twelve classes, so leave at least one admissible t. This proves simultaneous local admissibility at a fixed defect. Positivity and distinctness hold for large |t| because the centers grow quadratically and their pairwise differences linearly. The discriminants of the moving endpoint quadratics (up to squares) are 4h²−j²±8hj for the z row and 4h²+2j²±4hj for the other rows. If those are all nonsquares, the construction also provides six distinct irreducible polynomials, for which Bateman–Horn predicts actual prime values. No unconditional prime-production claim is made.
