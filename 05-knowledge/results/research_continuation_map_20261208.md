@@ -72,3 +72,6 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Adaptive determinant arithmetic atlas](adaptive_determinant_arithmetic_atlas_20261209.md): two-landmark relational charts, exact same-prime inconsistency index, and a parallel real–adic reconstruction threshold.
 
 - [Seminar: adaptive height and collision traces](slack_seminar_adaptive_height_and_collision_trace_20261209.md): congruence-invisible repeated-prime debt and exact stage-marked Frobenius collision counts.
+
+- [Three-row fixed-radius and prime-defect gluing](slack_seminar_three_row_fixed_radii_and_sharp_cap_20261209.md): sharp cap, synchronized integer family and irreducibility.
+- [Prime-ending bridge memory](slack_seminar_prime_bridge_memory_20261209.md): exact stationary ledger and held-out one- versus two-symbol comparison.
