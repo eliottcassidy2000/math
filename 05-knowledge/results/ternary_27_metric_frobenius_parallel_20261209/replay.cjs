@@ -40,3 +40,18 @@ for(const n of R(27)){
  eq(L(base3(z)),base3((3*n+1-13+27)%27),"unhalved Collatz affine digit shift");
 }
 console.log("PASS: induced 27-point metric chart, Collatz digit shift, and exact Frobenius saturation chromatic jump 3 to 9.");
+
+const lines=R(3).flatMap(j=>P.filter(p=>p[j]===0).map(p=>[j,p]));
+const incidence=Array.from({length:54},()=>[]);
+for(let j=0;j<27;j++)for(let n=0;n<27;n++){
+ const [d,v]=lines[j];
+ if(P[n].every((a,k)=>k===d||a===v[k])){incidence[n].push(27+j);incidence[27+j].push(n);}
+}
+function layers(s){
+ const d=Array(54).fill(-1),q=[s];d[s]=0;
+ for(let k=0;k<q.length;k++)for(const y of incidence[q[k]])if(d[y]<0){d[y]=d[q[k]]+1;q.push(y);}
+ return Array.from({length:1+Math.max(...d)},(_,i)=>d.filter(x=>x===i).length);
+}
+eq(layers(0),[1,3,6,12,12,12,8],"Gray graph point-root shells");
+eq(layers(27),[1,3,6,12,16,12,4],"Gray graph line-root shells");
+console.log("PASS: Gray graph has different point and line perspectives.");
