@@ -86,3 +86,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Three-step square-sum linkage](./slack_seminar_square_sum_three_step_robust_linkage_20261209.md): constant robust diameter, optimal genuine linkage, and directed macroscopic reservations.
 - [Exact square-sum route lengths](slack_seminar_square_sum_exact_length_sqrt_budget_20261209.md): adaptive triangle switches at the full square-root budget.
 - [Simple signed square-sum linkage](slack_seminar_square_sum_signed_simple_linkage_20261209.md): neutral macroscopic transport, projected-simple paths, and exact length with signed root histogram.
+
+- [Two-track square-sum clocks](slack_seminar_square_sum_two_track_histograms_20261209.md): exact lengths and independently marked odd and even root slots, with a mixed-precision Smith test.
