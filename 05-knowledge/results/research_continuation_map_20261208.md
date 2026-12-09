@@ -54,3 +54,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Golden ramification, Petersen sensing, and an integral pentagon](golden_petersen_nemenyi_integral_pentagon_20261209.md): exact folded lattice, golden collision depth, 3+2 stress charts and a local Frobenius compatibility test.
 
 - [Golden and Petersen foundations, with an exact holonomy detector](golden_petersen_foundations_and_holonomy_20261209.md): Moore saturation, interpolation ranks, ramified Frobenius obstruction, and a projective-plane overlap whose determinant-one twist survives six face checks.
+
+- [Quarter traces and the diagonal-free tiling edge space](quarter_traces_94_tiling_edge_seams_20261209.md): exact shifted tripling, merged witness counts, and minimal multiplication seam per fixed pair.
