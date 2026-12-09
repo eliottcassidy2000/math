@@ -79,3 +79,5 @@ Follow-up: [cyclic period fields and simple groups](../absolute_cyclic_marked_si
 - Read the primary statement archive as data again: SHA-256 still begins 8320c39d8c43ba74. The Vojta local heights, truncation, and degree scopes remain the inputs to reconstruct, not established inequalities.
 
 **Ramified coefficient test:** [The Pisano phase and polarized Artin seam](../absolute_pisano_ramified_phase_20261209/README.md) constructs a marked divided difference, the rank-one first carry at 5, and positive integral coupling with an index-five sign quotient and unchanged rational Artin factors. Transfer these actual comparison maps, not the binary period indicators, into a genuine local correspondence on the absolute base.
+
+**Wild quintic refinement:** [Polarized golden-quintic pentagon](../golden_quintic_polarized_pentagon_20261209/README.md) gives two rank-eight integral lattices with identical rational Artin factors but different mod-5 translation heads and sharp equivariant comparison index (5^4). Carry the actual ideal through reassociation; a full four-phase transport is necessary even though the determinant only uses two phases.
