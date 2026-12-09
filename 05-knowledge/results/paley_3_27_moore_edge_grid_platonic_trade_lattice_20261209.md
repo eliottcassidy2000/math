@@ -352,6 +352,38 @@ heights. It gives the exact local rewiring law for mixed
 shape inventories, and explains why a pure additive-basis
 proof needs an index-changing operation, not just duality.
 
+
+### Why the five-point duality does not preserve the five polynomials
+
+The marked \(\mathbb F_5\) chart matches geometric duality, but
+there is **no nontrivial permutation of the five solid labels**
+preserving all fixed-index polynomial exchange fibres.
+Indeed \(O\) is intrinsically the only homogeneous palette
+admitting a nontrivial exchange, so any such permutation
+fixes it. Its unique eight-term alternative \(5T+2C+I\)
+then identifies \(T,C,I\) by their multiplicities and forces
+\(D\) as well. In particular the affine quarter-turn of the
+Moore direction chart cannot act as a symmetry of the
+figurate arithmetic simply by renaming pieces.
+
+There is an exact repair instead of that incorrect symmetry.
+For an inventory \((t,o,c,i,d)\) retain the two differences
+\(o-c\) and \(i-d\) after folding the dual pairs. Swapping both
+pairs changes the polynomial by
+\[
+                    2(o-c)U+4(i-d)V .
+\]
+Because \(U,V\) are independent, this vanishes identically
+exactly when both differences vanish; recording either
+one alone cannot determine the correction. Thus the missing
+directional information is two integer registers with
+different step sizes, not a fifth common orientation sign.
+At many different indices one must also retain the weighted
+versions \(\sum_O U(n)-\sum_C U(n)\) and
+\(\sum_I V(n)-\sum_D V(n)\) if the two axes are to be
+preserved separately. Equality accidentally at a single
+numeric height can have more solutions.
+
 ### A tournament realization of the two pure height readings
 
 For odd regular tournaments of order \(2k+1\), the maximum
