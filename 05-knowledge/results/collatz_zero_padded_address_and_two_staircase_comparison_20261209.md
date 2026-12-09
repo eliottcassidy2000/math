@@ -1,0 +1,30 @@
+# Zero-padded input addresses and the two staircases of a Collatz orbit
+
+Use the shortcut \(T(n)=n/2\) for even \(n\) and \((3n+1)/2\) for odd \(n\). Write \(x_j=T^j(n)\), \(o_j=\#\{0\le i<j:x_i\text{ odd}\}\), and \(D_j=o_j\log3-j\log2\). Do not confuse the binary digits of the input \(n\) with its parity itinerary, related by the [Bernstein–Lagarias conjugacy](https://websites.umich.edu/~lagarias/doc/bernstein.pdf). If it is the *parity itinerary* that is eventually zero, then \(o_j\) is eventually constant and necessarily falls below \(j\log_3 2\). The question is substantive for an eventually-zero **input** address, i.e. a positive ordinary integer.
+
+## Exact equivalence: a zero-padded address above the line exists iff a positive orbit diverges
+
+The exact identity is
+\[
+\log(x_j/n)=D_j+B_j,\qquad B_j=\sum_{\substack{i<j\\ x_i\ {\rm odd}}}\log(1+1/(3x_i)).
+\]
+If \(D_j\ge0\) for every \(j\ge1\), then \(D_j>0\) there by unique factorization. A bounded orbit would eventually cycle; a period contains at least one odd input and adds positive \(B\), so return of the height forces strictly negative \(D\)-drift per period. That contradicts survival above the line. An unbounded integer orbit cannot repeat and tends to infinity.
+
+Conversely, on any divergent orbit the positive carry sum \(B_j\) converges by the [single-orbit capacity estimate](https://github.com/eliottcassidy2000/math/blob/fc9ceb86e6cb730e99edf07eed8276cefabbce07/05-knowledge/results/collatz_tensor_endpoint_capacity_and_summable_carry_20261209.md); qualitative reciprocal summability also follows from [García–Tal](https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf#page=2). Therefore \(D_j\to+\infty\), and it has a unique global minimum at a finite index \(s\), since different indices cannot have the same \(D\). Restart at the integer \(x_s\). Its parity count has \(D_{s+j}-D_s>0\) for every \(j\ge1\). Thus this question is precisely the divergence part of Collatz, not the nontrivial-cycle part. It remains open.
+
+Every divergent orbit in fact supplies infinitely many *marked* above-the-line addresses: take the strict suffix minima of \(D\). If \(s<t\) are consecutive such minima, then \(0<D_t-D_s\le D_{s+1}-D_s=\log(3/2)\). Indeed \(t\) is the minimum of the tail starting at \(s+1\), and the next step from \(s\) must be odd. On the tail of \(s\), \(x_{s+j}\ge x_s\) because \(D_{s+j}-D_s>0\) and \(B\) is nondecreasing. Thus the selected integer heights are strictly increasing and satisfy
+\[
+\frac{x_t}{x_s}\le \tfrac32\exp\!\left(O(x_s^{-\delta}/\sqrt{\log(2x_s)})\right),
+\qquad \delta=1-H_2(\log_3 2).
+\]
+One isolated forever-survivor would therefore supply a whole sequence of genuine integer checkpoints in a factor-\(1.5+o(1)\) ladder on the same orbit. This is not a positive natural-density statement.
+
+## Two honest staircases and the forbidden paired state
+
+On \(N+1\) chronological sites \(0,\ldots,N\), let the upper staircase record increases of \(D\) on every nonneighbor pair, and its lower counterpart record increases of \(H_j=\log x_j\) on the same pair. Specifically the entry \((i,j)\), \(1\le i<j\le N\), compares sites \((i-1,j)\). As in the [two-staircase array](https://github.com/eliottcassidy2000/math/blob/fdc3a80fee2bda9ba7945a7d902f05ef7a307f6b/05-knowledge/results/simplex_tournament_mod18_20261205/TWO-STAIRCASES-LINE-ALGEBRA.md), the diagonal stores the \(N\) neighboring comparisons. They agree for the two readings because one odd shortcut grows and one even shortcut contracts, exactly as their coefficients do. The chronological spine is marked but need not itself be a directed Hamilton path. Each pair has only \(00,01,11\): a positive increase of \(D\) cannot become a drop in \(H\), since \(H_j-H_i=(D_j-D_i)+(B_j-B_i)\). The \(01\) bit measures when the \(+1\) terms overturn a negative multiplicative reading. In a simple trajectory, this occurs precisely for \(0<D_i-D_j<B_j-B_i\); equality would be a repeated height. If four additional sites on the end of the spine are reserved as boundary data, the corresponding ordinary core has \(N-3\) vertices and the free square core is \((N-4)^2\); there are \(8(N-2)\) border cells outside it. This counts slots, not an extra arithmetic symmetry.
+
+There is a quantitative diagonal band of agreement. If every intervening height is at least \(m\), then for a lag \(h=j-i\), \(B_j-B_i\le h/(3m)\). When the log coefficient is negative, its gap below zero is \(\log(2^h/3^q)\ge 2^{-h}\) for \(q=o_j-o_i\), by the nonzero integer gap. Thus at every lag with \(h2^h<3m\) the two staircases agree. For longer lags in a tail above \(m\), using the uniform carry ceiling \(\varepsilon_m=O(m^{-\delta}/\sqrt{\log(2m)})\), an exceptional chord requires \(0<h\log_3 2-q<\varepsilon_m/\log3\). Among lags \(h\le L\) the eligible lags have asymptotic proportion at most \(\varepsilon_m/\log3\) when this is less than one, by equidistribution of the irrational rotation. This does not force the largest-time chord to agree or supply a negative coefficient excursion.
+
+## What the 1/8 wedge forgets
+
+In a multiplication table modulo an odd modulus, swapping factors and independently signing them gives an action of order eight, with smaller boundary orbits. A wedge retaining orbit representatives and the sign transform reconstructs the table, but does not supply binary input digits. For *any* prescribed length-\(h\) parity word, one residue class mod \(2^h\) realizes it; by CRT that class can be paired with **any** specified starting residue modulo an odd \(m\). Hence even the full odd table cannot choose the branch. In particular every finite all-odd prefix that beats the line occurs at positive integers with arbitrary chosen odd-modulus address. Its least positive representative (without an odd-modulus constraint) is \(2^h-1\), and the infinite all-odd address is \(-1\), not eventually zero. This is why no finite number of exact wedge reconstructions can stand in for stabilization of a single positive input.
