@@ -23,7 +23,7 @@ for(const q of Q){
 }
 const pair=R(4).flatMap(i=>R(i).map(j=>[j,i]));
 const p4=a=>a.length===0?[[]]:a.flatMap(x=>p4(a.filter(y=>y!==x)).map(p=>[x,...p]));
-const seen=new Set();
+const seen=new Map(),inc=k=>seen.set(k,(seen.get(k)??0)+1);
 for(let mask=0;mask<64;mask++){
  const edge=(i,j)=>{if(i===j)return false;if(i>j)return !edge(j,i);return !!(mask>>pair.findIndex(([a,b])=>a===i&&b===j)&1);};
  const deg=R(4).map(i=>R(4).filter(j=>edge(i,j)).length);
@@ -34,10 +34,10 @@ for(let mask=0;mask<64;mask++){
  }
  const hp=p4(R(4)).filter(P=>P.slice(1).every((x,k)=>edge(P[k],x))).length;
  eq(hp,strong?5:Math.min(...deg)===0&&Math.max(...deg)===3?1:3);
- if(strong)seen.add('fix');
- else for(const d of [0,3])if(deg.includes(d))seen.add(hp+':'+d);
+ if(strong)inc('fix');
+ else for(const d of [0,3])if(deg.includes(d))inc(hp+':'+d);
 }
-eq([...seen].sort(),['1:0','1:3','3:0','3:3','fix']);
+eq([...seen.entries()].sort(),[['1:0',24],['1:3',24],['3:0',8],['3:3',8],['fix',24]]);
 // Exact coefficients in Z[phi], phi^2=1+phi.
 const add=([a,b],[c,d])=>[a+c,b+d], neg=([a,b])=>[-a,-b], mul=([a,b],[c,d])=>[a*c+b*d,a*d+b*c+b*d];
 const dot=(A,B)=>A.map((x,i)=>mul(x,B[i])).reduce(add,[0,0]);
