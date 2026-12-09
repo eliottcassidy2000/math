@@ -29,6 +29,8 @@ for(let n=4;n<=20;n++){
  const b=E(n)-E(Math.floor(n/2));
  eq(b,B(n),"anchored prefix");
 }
+const edge=n=>E(n)-E(n-1);
+for(let n=4;n<=max/2;n++)eq(H(n)-H(n-1),edge(2*n-1)+edge(2*n)-3*edge(n)+(n%2?0:2*edge(n/2)),"exact signed update");
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 function haar(a){
  if(a.length===1)return [a[0]];
