@@ -4,6 +4,7 @@ This map merges the research threads developed together on December 8 with the n
 
 | Thread | Where the work lives | What to retain or try next |
 |---|---|---|
+| Primitive equal-power diagonal | [Exact minima through exponent seven and a quartic tangent curve](equal_powers_diagonal_minima_and_tangent_quartics_20261209.md) | Distinguish common-sum and max-base objectives; two successive signed moments give an infinite primitive quartic family. |
 | Paley 3→27, Moore seven, and pyramidal sums | [Seven-vertex tournament link and exact local Waring classification](paley27_moore_seven_pyramidal_pollock_20261209.md) | The (1,3,3) closure gives count 99 and a three-flip local Moore repair; a separate congruence theorem finds all two-summand obstructions. |
 | Collatz packets and Chan–Pak registers | [Half-slope guards, two five-vertex registers and the 8–9 voltage](collatz_count_neutral_tournament_packets_20261209.md) | Glue affine packets by the live low bits, share the small exception table, and preserve exact path counts in uniform port replacements. |
 | Alice–Dodgson routing and counting | [Rooted certificates, triangle surgery, and a compact countermodel](tournament_cube_routing_and_triangle_flux_20261209.md) | Use adaptive brackets for construction, point the repaired join for counts, and certify exact pinned infeasibility by an incoming cut. |
