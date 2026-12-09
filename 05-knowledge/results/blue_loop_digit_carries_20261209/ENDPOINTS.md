@@ -43,3 +43,20 @@ For each \(s\) the closing transports are obtained from \(r=k-s\). At odd \(k\) 
 At 10 vertices, the 24 splits into two prime-clock bins of three terraces times four lifts. At 12 vertices the midpoint bin contributes 16 and the ordinary pair contributes 72; the \(\pm1\) endpoint bins are matched by the negation and three-cut operations. At 14 vertices, the three bins of 96 are distinguished by an intrinsic diameter count, and all 288 loops are further separated by their Hamilton-path totals in this census. At order 8 there are four different Hamilton-path counts (621, 637, 653, 657), despite a single diameter bin. The structural distinction is between three choices of **where to cut** and binary choices of **how to lift**. Only the quotient, not an isolated numeral, connects this with the other digit systems.
 
 The cut-and-normalize argument is related to the prior [square-sum reflection lift](../squaresum_ferrers_three_bit_port_lift_20261209/README.md) but makes the seam movable: every cut in its orbit is valid. The older [phase reader](../aliquot20_base9_tournament_phase_decoder_20261209/README.md) separates marked phases from collapsed reports. Here the diameter statistic recovers one coarse bucket, and Hamilton weights recover strictly more without reconstructing the digit word. 
+
+
+## Setting the intended endpoint before choosing the high digits
+
+The mixed-radix construction doesn't just supply many terraces. Its terminal residue modulo \(ab\) is
+\[
+ r=y_{b-1}+b(c_{b-1}x_{a-1}+t_{b-1}\bmod a).
+\]
+Therefore for any fixed low-terrace terminal \(u\) all \(a\) lifts of \(u\) occur, by a unique setting of the last translation. The other translations, coefficients and the outer terrace remain free. In particular the endpoint-bin bound (prime \(p\)) is
+\[
+ T(pb;r)\ge p^{b-2}C_p(b)\,T(p)\,T(b;r\bmod b)
+\]
+for \(r\bmod b\ne0\). For general odd \(a\) the analogous lower bound uses the alternating coefficients and drops \(C_p(b)\).
+
+With \(b=2\) every odd \(r\) at \(k=2a\), \(a\) odd, is realized. This is **all arithmetically allowed** endpoints for \(k\equiv2\pmod4\), so every admissible intrinsic diameter bucket occurs at all tournament orders \(4\bmod8\) with \(k\ge2\). At odd order of the folded clock, in particular, every \(r\) that is coprime to at least one prime divisor \(p\mid k\) can be obtained by taking \(b=p\) and using unit symmetry at the prime base (or directly at prime \(k\)). This includes all units, and some nonunits at composite clocks. Nothing here implies every remaining gcd class is attainable.
+
+The [integer replay](replay.js) checks all signed words through folded order 10, the literal closure arrow, cut orbits, degree and diameter buckets, path counts through folded order 7, and 1,920 mixed-radix constructions including repeated factors.
