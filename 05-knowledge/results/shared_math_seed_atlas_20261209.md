@@ -18,7 +18,13 @@ An infinite family for \((1,1,2)\) is obtained by setting \(m=2k^2-1,\ x=m+2k,\ 
 \]
 Thus the defects of the five families, in the order above, are \((0,0,0,20h^2,36h^2)\). For example, \((22,10,20)\to(24,12,16)\) realizes \((0,0,0,20,36)\). For two triples, holding all three moments fixes the multiset by Newton's identities. Consequently, every nontrivial three-row edit holding the first three of those five totals must move both remaining totals, in ratio \(5:9\). This is a classification of a blindness among observables, not Pollock coverage.
 
-**Next handoff:** classify the radii \((a,b,a+b)\) that allow nontrivial positive edits, rather than permutation solutions. The known rational point \((x,y,z)=(z+b,z-a,z)\) always gives a permutation; use it to parametrize the quadric and then impose integral and residue conditions. Compare with the prior \(p^2qr\) program: for equal index sums \(S\), equality of cube sums is exactly equality of the products \((x+y)(y+z)(z+x)\), since \(\sum x^3=S^3-3(x+y)(y+z)(z+x)\). This gives an equivalent divisor-fiber problem with triangle conditions.
+**All additive radius triples work.** For arbitrary \(a,b\ge1\) and large odd \(t\), set
+\[
+ z=1+\frac{ab(t^2-1)}4,\qquad x=z+bt-2,\qquad y=z-at-2.
+\]
+Integrality comes from \(8\mid t^2-1\). The centered equality follows by expanding \(a(x-z)+b(y-z)=-2(a+b)\) and \(a(x-z)^2+b(y-z)^2=(a+b)(ab\,t^2+4)\). For sufficiently large odd \(t\) the entries are positive and all six are distinct, since the centers grow quadratically and their separations grow linearly. This time \(\Delta_2=-8(a+b)\). Hence within the \((+,+,-)\) three-row switching model, the exact admissible radii for holding the first three centered totals are precisely the additive triples \((a,b,a+b)\): necessity follows from the index sum, and the formula supplies sufficiency.
+
+**Next handoff:** impose extra restrictions such as prime indices, or classify the possible nonzero second moments at fixed radii. Compare with the prior \(p^2qr\) program: for equal index sums \(S\), equality of cube sums is exactly equality of the products \((x+y)(y+z)(z+x)\), since \(\sum x^3=S^3-3(x+y)(y+z)(z+x)\). This gives an equivalent divisor-fiber problem with triangle conditions.
 
 ## 2. The 15–16–17 hinge: identify which rigidity transfers
 
