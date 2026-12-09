@@ -56,3 +56,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Golden and Petersen foundations, with an exact holonomy detector](golden_petersen_foundations_and_holonomy_20261209.md): Moore saturation, interpolation ranks, ramified Frobenius obstruction, and a projective-plane overlap whose determinant-one twist survives six face checks.
 
 - [Quarter traces and the diagonal-free tiling edge space](quarter_traces_94_tiling_edge_seams_20261209.md): exact shifted tripling, merged witness counts, and minimal multiplication seam per fixed pair.
+
+- [Base-five phase refinement and tensor carries](base5_phase_cut_fractal_and_tensor_carry_20261209.md): 625-ary construction, exact determinant wrap recursion, rank test for new lifting constraints, and the persistent étale core of a scalar Frobenius lift.
