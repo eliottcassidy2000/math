@@ -75,3 +75,10 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - [Three-row fixed-radius and prime-defect gluing](slack_seminar_three_row_fixed_radii_and_sharp_cap_20261209.md): sharp cap, synchronized integer family and irreducibility.
 - [Prime-ending bridge memory](slack_seminar_prime_bridge_memory_20261209.md): exact stationary ledger and held-out one- versus two-symbol comparison.
+
+- [Seminar: phase transport and mixed Smith seams](slack_seminar_phase_parallel_time_20261209.md): exact parallel depth, convex costs, and triangular absorption.
+- [Ramified Frobenius chart toll](slack_seminar_frobenius_chart_smith_cost_20261209.md): finite-level self-lift obstruction and optimal tame and large-prime chart changes.
+- [Wild monogenic Frobenius](slack_seminar_wild_monogenic_frobenius_budget_20261209.md): exact determinant and odd-prime Smith profile.
+- [One missing Frobenius generator](slack_seminar_one_missing_frobenius_generator_20261209.md): first-digit defect and its dependence on the next wild layer.
+- [Square-sum modular closing](slack_seminar_square_sum_modular_closing_test_20261209.md): uniform convolution estimate and single balanced-side criterion.
+- [Square-sum protected-block repair](slack_seminar_square_sum_protected_linear_forest_repair_20261209.md): one bounded-degree repair for all small prescribed path forests; compare [the independent block-repair proof](slack_seminar_square_sum_repair_prescribed_paths_20261209.md).
