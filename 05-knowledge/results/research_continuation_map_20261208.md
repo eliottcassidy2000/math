@@ -4,6 +4,7 @@ This map merges the research threads developed together on December 8 with the n
 
 | Thread | Where the work lives | What to retain or try next |
 |---|---|---|
+| Collatz first descent | [Fixed-phase stopping and the residual dyadic tree](collatz_stopping_phase_subtree_20261209.md) | Even the all-odd valuation phase has negative mean drift; non-descent addresses still form a positive-dimensional dyadic set. |
 | Curried Euler products and Zeckendorf carries | [The Zeckendorf seam Euler factor](curried_euler_zeckendorf_seam_20261209.md); [Jacobsthal dyadic phase and square–cube count](dyadic_phase_ternary_euler_asymptotics_20261209.md) | Ternary valuation digits are independent; three legal Fibonacci seam pairs require a two-state response. Forgetting it creates explicit shifted zeta factors. |
 | Circuit variance and reciprocity | [Marked moments and the 6–12–24 ledger](relational_circuit_reciprocity_6_12_24_20261209.md) | Signed triangular comparisons recover the inversion and Jacobi sign; an unsigned Gram determinant can erase both. |
 | Summand/multiplicand and parity diagonals | [Consecutive-square gaps and grading carries](summand_multiplicand_square_gaps_parity_carry_20261209.md) | Allowed gaps are Pell returns on the common squarefree width lane. The parity series is an ordinary grading with a tetrahedral carry slope, not a tournament move. |
