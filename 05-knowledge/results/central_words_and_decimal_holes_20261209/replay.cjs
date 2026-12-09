@@ -115,4 +115,32 @@ function profile(A){
  eq(exceptions[0].flat(),[9,144,99,61,61,31,61,31,31,9]);
  eq(exceptions[1].flat(),[45,432,159,141,141,135,189,159,159,141]);
 }
+
+for(let w=1;w<=2;w++){
+ const B=10**w,L=9;
+ const base=range(B).map(u=>[2*u%B,(2*u+1)%B]);
+ const edited=range(B).map(u=>neighbors(B,(u+B-1)%B).map(v=>(v+1)%B));
+ eq(edited[1].slice().sort((a,b)=>a-b),[3,4]);eq(edited[2],[5]);
+ for(let u=0;u<B;u++)if(u!==1&&u!==2)eq(edited[u].slice().sort((a,b)=>a-b),base[u]);
+ const mult=(a,b)=>range(L+1).map(i=>range(i+1).reduce((s,k)=>s+(a[k]??0n)*(b[i-k]??0n),0n));
+ function data(out){
+  let W=range(B).map(i=>range(B).map(j=>+(i===j))),p=[0n],R=[];
+  for(let k=0;k<=L;k++){
+   R.push([W[4][1]-W[2][1],W[4][2]-W[2][2],-W[4][1],-W[4][2]]);
+   if(k){p[k]=BigInt(range(B).reduce((s,i)=>s+W[i][i],0));}
+   W=out.map(row=>range(B).map(i=>row.reduce((s,j)=>s+W[j][i],0)));
+  }
+  const D=[1n];for(let k=1;k<=L;k++){
+   let s=range(k).reduce((s,i)=>s+p[i+1]*D[k-i-1],0n);ck(s%BigInt(k)===0n);D.push(-s/BigInt(k));
+  }
+  return [D,R,p];
+ }
+ const [D,R,p]=data(base), [target]=data(edited);
+ for(let k=1;k<=L;k++)eq(p[k],2**k-1+gcd(B,2**k-1));
+ let canonical=mult([1n,-2n],[1n]);for(let r=1;r<=w;r++){let len=4*5**(r-1),v=[1n];if(len<=L)v[len]=-1n;canonical=mult(canonical,v);}
+ eq(D,canonical);
+ const a=[1n,...R.map(r=>BigInt(-r[0]))],b=[0n,...R.map(r=>BigInt(-r[1]))],c=[0n,...R.map(r=>BigInt(-r[2]))],d=[1n,...R.map(r=>BigInt(-r[3]))];
+ const ad=mult(a,d),bc=mult(b,c);
+ eq(target,mult(D,ad.map((x,j)=>x-bc[j])));
+}
 console.log('Signed Burnside, exact decimal holes, score placement and conditional ranks passed.');
