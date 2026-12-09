@@ -43,3 +43,8 @@ This is an exact [Pólya-type recurrence split](https://pages.uoregon.edu/dlevin
 - [Plane and escape](PLANE_AND_ESCAPE.md): exact induced unit-distance embeddings for the ternary quotient and Berggren tree, and the distinct roles of intrinsic recurrence, TREE(3), compact fixed points and proper Jacobian inversion.
 - [Torsion ports](TORSION_PORTS.md): the non-split 27-site Frobenius flag, a literal seven-port dictionary on elliptic 3-torsion, and the full `(Z/18)^2` group over the field of 343 elements.
 - [Replay](replay.js): checks all 324 curve points by finite-field group arithmetic, the nine-site torsion plane and its three fixed points, and illustrates the proved Green asymptotic by numerical integration. The proof of the logarithmic coefficient is independent of that quadrature.
+
+
+## Why this switch occurs specifically at three directions
+
+The same two-state resolvent applies to d independent coordinate directions by replacing \(f\) by their uniform character average. At perfect alternation, \(1-|f|^2\) vanishes quadratically transverse to the common-angle circle, so the active dimension is \(d-1\) (d=1 simply gives a periodic two-site walk). For \(0<\epsilon<1\), the denominator is bounded above and below by fixed positive multiples of \(1-\Re f\), using \(1-|f|^2\le2(1-\Re f)\); its only zero is quadratic of full dimension d. The numerator is positive near that zero. Thus perfect alternation is recurrent exactly for d≤3, while nonzero stochastic leakage is recurrent exactly for d≤2. **Three is the unique direction count at which this phase edit crosses the recurrence threshold.** The 27-site field model then uses ternary residues on those three axes, rather than stipulating 27 by numerology.
