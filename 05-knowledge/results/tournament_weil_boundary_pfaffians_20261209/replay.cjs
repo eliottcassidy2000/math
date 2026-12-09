@@ -97,4 +97,22 @@ for(const S of [signs(3,2),C,A,switched])for(let k=1;k<=5;k++){
  const ra=sub(a[0],dot(b,solve(R,a.slice(1))));
  eq(div(ra,sc),X[0]);ok(sc[0]>0n);
 }
+
+for(const [p,B] of [[5,2],[13,2],[29,2],[37,6],[53,2],[101,10]]){
+ let log;
+ for(let g=2;g<p;g++){
+   let m=new Map,x=1;for(let j=0;j<p-1;j++){m.set(x,j);x=x*g%p;}
+   if(m.size===p-1){log=m;break;}
+ }
+ const S=range(p).map(i=>range(p).map(j=>i===j?0:log.get((j-i+p)%p)%4<2?1:-1));
+ const U=(i,j)=>i===j?0:log.get((j-i+p)%p)%2?-1:1;
+ let a=0,b=0;
+ for(let x=2;x<p;x++){
+   let t=(log.get(x)+log.get((1-x+p)%p))%4;
+   a+=(t===0?1:t===2?-1:0);b+=(t===1?1:t===3?-1:0);
+ }
+ eq(a*a+b*b,p);eq(Math.abs(b),B);
+ const G=gram(S);
+ for(let i=0;i<p;i++)for(let j=0;j<p;j++)eq(G[i][j],(i===j?p-1:-1)-b*U(i,j));
+}
 console.log('Boundary Pfaffians, marked decoder, exact norm defects and rational positive kernel passed.');
