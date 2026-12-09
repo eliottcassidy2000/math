@@ -77,7 +77,39 @@ asymmetric pair and smaller orders have none.
 Thus this is minimal **as five ordinary classes**, unlike
 the inherited five presentations of one four-vertex class.
 
+
+### A linear quarter-converse on the entire six-chord cube
+
+The selected five states do not even require a nonlinear
+gate. On their three chosen coordinates define
+\[
+ R(a,b,c)=(a+c,\ b+c,\ c+a+b)\quad\text{in }\mathbb F_2.
+\]
+Write \(R=I+N\). Then \(N^3=0\), \(N^2(a,b,c)=(a+b,a+b,0)\),
+and \(R^2(a,b,c)=(b,a,c)\) at **every** input. This linear
+version agrees with \(Q\) on the selected four-state orbit
+and fixes the selected center. Unlike the masked gate \(Q\),
+it need not fix every off-register input with \(a=b\).
+
+On the other three free chords apply another copy:
+\((03,14,04)\) is a reflection pair with a fixed chord,
+just as \((02,24,13)\) is. Their direct sum is an exact
+linear square root of **all** normalized converse on the
+six-bit fixed-spine cube. There are four fixed presentations,
+six 2-cycles, and twelve 4-cycles (a single block has
+two fixed presentations, one 2-cycle, one 4-cycle; the
+full cube has 16 points fixed by the square).
+This identifies a literal four-step circuit behind
+the selected five-state geometry. It does *not* induce
+a permutation of the complete isoclass metagraph:
+pinned masks 4 and 6 are isomorphic, but the full root
+sends them to masks 12 and 46, whose canonical masks
+are 12 and 10 respectively. The finite scan verifies
+these labels. Keeping the rooted comparison frame is
+essential outside the five prescribed distinct classes.
+
 ### Two different three-element views, both exact
+
 
 The angle rule is still doing real work. For \(p,q\ge3\),
 flat closure \(1/p+1/q=1/2\) gives the three stated symbols;
@@ -337,6 +369,43 @@ function charts(n) {
  return {hits,sk,h:non.map(x=>[x,height(x)]),centers:[...new Set(C)].filter(x=>C[x^V]===x).map(x=>[x,height(x),non.filter(y=>adj(x,y))]),pins:[...new Set(C.filter((_,i)=>pinned(i)))],rows:hits[0]?[hits[0].w,hits[0].v,hits[0].r,hits[0].s].map(inv):[]};
 }
 console.log([3,4,5].map(charts));
+function linearCharts(n) {
+ const pairs=Array.from({length:n},(_,i)=>Array.from({length:n-i-1},(_,j)=>[i,i+1+j])).flat(), m=pairs.length,V=(1<<m)-1;
+ const id=Array.from({length:n},()=>Array(n).fill(-1));pairs.forEach(([i,j],t)=>id[i][j]=id[j][i]=t);
+ function perms(a){if(!a.length)return [[]];return a.flatMap((x,i)=>perms(a.filter((_,j)=>i!==j)).map(w=>[x,...w]));}
+ const pp=perms([...Array(n)].map((_,i)=>i)).map(p=>pairs.map(([i,j])=>[1<<id[p[i]][p[j]],p[i]>p[j]]));
+ function ca(w){let x=V;for(let p of pp){let s=0;for(let j=0;j<m;j++)if(Boolean(w&p[j][0])!==p[j][1])s|=1<<j;x=Math.min(s,x);}return x;}
+ let C=Array.from({length:V+1},(_,i)=>ca(i)),non=[...new Set(C)].filter(x=>C[x^V]!==x);
+ let f={}; for(let w=0;w<=V;w++)if(non.includes(C[w]))for(let j=0;j<m;j++)for(let k=j+1;k<m;k++){
+ const F=[w,w^(1<<j),w^(1<<j)^(1<<k),w^(1<<k)],d=F.map(x=>C[x]);
+ if(new Set(d).size===4&&d.every(x=>non.includes(x))&&C[F[0]^V]===d[2]&&C[F[1]^V]===d[3]){
+   const key=String([...d].sort((x,y)=>x-y));
+   if(!f[key])f[key]={F,d,bits:[j,k],pairs:[pairs[j],pairs[k]]};
+ }}
+ function adj(x,y){for(let w=0;w<=V;w++)if(C[w]===x)for(let j=0;j<m;j++)if(C[w^(1<<j)]===y)return true;return false;}
+ const g=non.map(x=>[x,C[x^V],non.filter(y=>x!==y&&adj(x,y))]);
+ const height=w=>{let ct=0;for(let p of perms([...Array(n)].map((_,i)=>i)))if(p.slice(1).every((v,i)=>Boolean(w&(1<<id[p[i]][v]))===(p[i]>v)))ct++;return ct;};
+ const first=Object.values(f)[0];
+ let centers=first?[...new Set(C)].filter(x=>C[x^V]===x).map(x=>[x,height(x),first.d.filter(y=>adj(x,y))]):[];
+ function linear(w){
+ const r=(w,a,b,c)=>{
+  const x=w>>a&1,y=w>>b&1,z=w>>c&1;
+  return w^(z<<a)^(z<<b)^((x^y)<<c);
+ };
+ return r(r(w,1,8,5),2,6,3);
+}
+const pinned=w=>!pairs.some(([i,j],t)=>j===i+1&&(w>>t&1));
+const own=new Map(),shist={};let hit=null;
+for(let w=0;w<=V;w++)if(pinned(w)){
+ let x=linear(w),k=1;while(x!==w){x=linear(x);k++;}
+ shist[k]=(shist[k]??0)+1;
+ let c=C[w],v=C[linear(w)],rec=own.get(c);
+ if(rec&&rec[1]!==v&&!hit)hit=[rec,[w,v],c,linear(rec[0]),linear(w)];
+ if(!rec)own.set(c,[w,v]);
+}
+return {shist,hit};
+}
+console.log(linearCharts(5));
 const p4 = x => x**4;
 let witnesses=[];
 for(let a=1;a<=12;a++)for(let b=a+1;b<=12;b++)
