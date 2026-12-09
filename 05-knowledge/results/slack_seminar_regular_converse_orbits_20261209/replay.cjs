@@ -27,7 +27,7 @@ function census(c,r){
   if(deg.every(x=>x===(n-1)/2))regular.add(m);
  }
  const count=regular.size;
- if(r===1)for(const m of regular){
+ for(const m of regular){
   const q=[m];regular.delete(m);
   for(let t=0;t<q.length;t++)for(const g of gens){
    let y=0;for(let j=0;j<b;j++)y|=((((q[t]>>g[j][0])&1)^g[j][1])<<j);
@@ -39,6 +39,7 @@ function census(c,r){
   for(let i=0;i<n;i++)dp[1<<i][i]=1;
   for(let mask=1;mask<1<<n;mask++)for(let i=0;i<n;i++) if(dp[mask][i]) for(let t=out[i]&~mask;t;t&=t-1){const a=t&-t;dp[mask|a][31-Math.clz32(a)]+=dp[mask][i];}
   const h=dp[(1<<n)-1].reduce((a,b)=>a+b);
+  if(r!==1){classes[h]=(classes[h]??0)+1;continue;}
   let fixed=0;
   function path(a,mask){if(a.length===c){
     const w=a.concat([0],a.slice().reverse().map(i=>p[i]));
@@ -51,4 +52,4 @@ function census(c,r){
  }
  return {n,r,c,b,count,classes};
 }
-for(const [c,r] of [[1,1],[2,1],[3,1],[4,1]]) console.log(JSON.stringify(census(c,r)));
+for(const [c,r] of [[1,1],[2,1],[3,1],[4,1],[1,3]]) console.log(JSON.stringify(census(c,r)));
