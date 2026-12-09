@@ -50,3 +50,17 @@ For a fixed reversing involution with one fixed point and c pairs, the regularit
 Let c→∞ and choose uniformly from the 2^(c²+c) tournaments reversed by the fixed involution. The probability of regularity is (πc)^(-c/2) exp(O(c^(3/4))). In the score sum let T now be uniform on labeled c-vertex tournaments, let k_i be its scores, and put b(k)=2^(-k)binom(k,floor(k/2)). Since sum k_i=binom(c,2), the probability is exactly 2^(-c) E[∏ b(k_i)].
 
 With probability tending to 1 all scores lie within c^(3/4) of (c−1)/2, by binomial tails and a union bound. Uniform Stirling estimates there give b(k_i)=(2/sqrt(πc))(1+O(c^(-1/4))), yielding the lower bound. For the upper bound call a score low when it falls below this window. For a specified set S of s low scores, the total score in S is binom(s,2) plus a binomial variable with s(c−s) trials. Its deficit from the mean is at least s c^(3/4), so Hoeffding bounds the probability by exp(−Ω(s sqrt(c))); the case s=c is impossible. For all non-low vertices, b(k_i)≤(2/sqrt(πc))(1+O(c^(-1/4))) by monotonicity of b and Stirling. Each low vertex can improve this bound by at most a factor O(sqrt(c)). Summing over subsets leaves a factor at most (1+O(sqrt(c))exp(−Ω(sqrt(c))))^c=1+o(1). The low score tail therefore does not change the exponential constant.
+
+
+## From the limiting density to an ordinary isomorphism count
+
+The seminar's sharper prefactor for the regular proportion is (e^(-1/4)+o(1))(πc)^(-c/2). Its argument yields more than convergence of the mean: after multiplication by (πc)^(c/2), the weight W=∏_i 2^(-k_i-1) binom(k_i,floor(k_i/2)) converges in L¹ to e^(-1/4) and stays bounded in L². Specifically the quadratic score term has a bounded Gaussian-integral exponential moment for every fixed exponent, and the global bound with log c in the exponent is polynomial in c in every fixed moment, dominated by the exponentially small atypical-score probability. Since the density of the allocation tournament under the uniform regular-mark measure is W/E W, its law tends to the uniform tournament law in total variation.
+
+A centralizer stabilizer projects faithfully into the automorphisms of the allocation tournament. The chosen representative of a pair may change, but this only changes sign, not which pair receives the contact. In the kernel, any nontrivial flip within a pair would change one of its arrows to the reversing involution's fixed vertex. Thus the kernel is trivial.
+
+For a uniform allocation tournament let Z be its number of nonidentity automorphisms. An odd-order permutation of support s leaves no unordered pair touching the support fixed, so reduces the number of free orientations by at least half of s(c−s)+s(s−1)/2, hence by at least s(c−1)/4. Even-order permutations cannot act. In E Z² group pairs of permutations by their maximum support size s; there are at most (2c^s)² such pairs, and each joint event has probability at most 2^(-s(c−1)/4). Hence E Z²→0 exponentially. Cauchy–Schwarz transfers this to mean stabilizer size 1+o(1) under the regular-mark law, using its bounded L² density. The seminar's fusion lemma identifies centralizer orbits with ordinary self-converse isomorphism classes. Dividing the named count by 2^c c! by orbit averaging therefore gives
+
+    number of regular self-converse tournament classes of order 2c+1
+      ~ e^(-1/4) 2^(c²) / (c! (πc)^(c/2)).
+
+This is for ordinary regular self-converse tournaments, not for a specified affine chart or Frobenius depth.
