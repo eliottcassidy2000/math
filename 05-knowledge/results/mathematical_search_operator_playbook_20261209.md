@@ -1,0 +1,25 @@
+# An operator-first research loop
+
+**Goal:** Generate mathematical connections that survive proof or exact computation, rather than reward repeated keywords. Keep source text separate from mathematical outputs.
+
+## Generate and evaluate
+
+1. **Translate the seed** into objects, operations, equivalences, invariants and one unsolved proof obligation. Keep names or numbers as alternate search keys, not mathematical evidence.
+2. **Expand three branches:** retrieve the nearest previous result, a contrary example or failed transfer, and a date-stratified distant result. Use operators such as finite difference, conjugation, parity projection, residue lifting, orbit quotient, or determinant correction to widen retrieval. Given a suitable pool, take a reproducible random distant result by sorting candidate commit identifiers by a hash of the run date and target. Follow one useful reference from each branch rather than reading an entire archive.
+3. **Generate competing prompts:** repair an invariant by adding exactly its lost coordinate; extend an isolated witness to a classification; reverse the implication and minimize a counterexample; or transfer the operator but change the domain. Each prompt must specify an exact output: a formula, proof obligation, finite enumeration with an exhaustiveness argument, or a falsifiable bound.
+4. **Run a baseline control:** compare with using only the nearest hit. Record which background changed the proposed lemma, proof or counterexample. An analogy alone scores zero; a reproducible separating example scores one; a proved bridge or precise transfer theorem scores two. Mark novelty relative to the checked archive, not automatically relative to the literature. Keep the operator that generated evidence, change the query/operator after two dry traversals, and carry forward only specific live obligations.
+5. **Publish only the mathematical delta.** Archive deduplicated claims, exact proofs and minimal replays. Keep provenance that would reveal a personal source out of shared outputs.
+
+## First pass: a precise boundary for three-row solid-number edits
+
+The repo has [three-row edits and Pell families](https://github.com/eliottcassidy2000/math/commit/5b41636441d07a477ff166c49844442e23e82c50), a [tetrahedral switch and signed register](https://github.com/eliottcassidy2000/math/commit/b09cb5faada9a8ed641dc4c61ee822098b9470c7), and a [distant finite-difference/Pfaffian lane](https://github.com/eliottcassidy2000/math/commit/f956c7e43ef77fe89ff68f5dba88b49cfddd05d1) warning that additive compressions do not automatically transfer to nonlinear observables. The generated question is: when does a mirrored three-row update preserve the cubic total under a common dilation, and what exactly does its partner total detect?
+
+Use a centered tetrahedral index \(T(x)=\binom{x+1}3\) (one less than the usual tetrahedral index) and \(O(x)=(2x^3+x)/3\). Then \(O(x)-4T(x)=x\) exactly. So for *any* two finite lists of indices with equal \(T\)-sum, the difference in their \(O\)-sums is exactly the difference in their index sums. This is the missing linear statistic, not an approximation.
+
+For a positive integer radius \(d\), exchange \((x-d,y-d,z+d)\) for \((x+d,y+d,z-d)\), where all entries are positive. The centered difference is \(T(x+d)-T(x-d)=d x^2+(d^3-d)/3\). Hence equality of the tetrahedral sums is equivalent to
+\[
+ z^2-x^2-y^2=(d^2-1)/3.
+\]
+There are infinitely many positive-index solutions if \(3\nmid d\), and none if \(3\mid d\). Necessity follows by reducing \(3(z^2-x^2-y^2)=d^2-1\) modulo 3. For sufficiency, set \(M=(d^2-1)/3\); choose arbitrarily large \(x\) with parity \(x^2\equiv 1-M\bmod2\), and put \(y=(x^2+M-1)/2,\ z=y+1\). For large \(x\) all six indices are positive and distinct. The octahedral difference is always \(2d\), since the index-sum change is \(2d\). This sharpens the unit-radius Pythagorean construction to a radius classification. It does not show that these edits cover all integers by bounded sums of solid numbers.
+
+A separating test is \(d=8\) versus \(d=9\). At radius 8 the centers \(10,60,61\) give \((2,52,69)\to(18,68,53)\) and octahedral change \(16\). Radius 9 is impossible in the stated model, not just missing from a finite search. The parameter construction, obstruction, and exact difference refine distinct examples rather than assume their numerical resemblance proves a transfer.
