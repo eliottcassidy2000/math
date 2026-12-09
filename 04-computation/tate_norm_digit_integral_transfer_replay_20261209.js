@@ -65,5 +65,12 @@ for(const [t,m] of [[24n,5n],[288n,17n]]){
 }
 assert(JSON.stringify(curves.map(x=>x[2]))==="[[[3,2,1],[5,4,8]],[[11,2,1],[89,2,4]],[[3,4,2],[17,4,8]]]");
 
+
+for(const [t,p,u,v] of [[24n,5n,10,14],[88n,89n,8,10],[288n,17n,10,14]]){
+ const s=t+1n,D1=16n*t*t*s*s,D2=256n*t*s**4n;
+ const c41=16n*(t*t+t+1n),c42=16n*(t*t-14n*t+1n);
+ assert(val(p**6n*D1,p)===u&&val(p**6n*D2,p)===v);
+ assert(val(p*p*c41,p)===2&&val(p*p*c42,p)===2);
+}
 console.log(JSON.stringify({weightsAndDigitOrbits:W,curves},null,2));
 console.log("Exact Tate norm, digit, and integral elliptic certificates passed.");
