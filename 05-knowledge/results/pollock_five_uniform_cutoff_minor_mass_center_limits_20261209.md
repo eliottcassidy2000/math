@@ -30,7 +30,7 @@ One way to state a properly signed target is to define \(M_4(m)=\int_{\mathfrak 
 \[
 M_5(N)=\sum_{x}w(x/P)M_4(N-g(x)).
 \]
-For the band and weights with uniformly positive real density in the inherited proof, it would suffice to bound this sum **from below** by \(-cP^2/2\) for every large target in the band, where \(cP^2\) is a valid lower bound for the major term. An individual upper bound on each shifted residual is not the same estimate; neither is Bessel's bound allowing infinitely many sparse exceptions. This locates the needed sign on one exact polynomial-shift sum.
+For the band and weights with uniformly positive real density in the inherited proof (or a common weight dominating its five weights), it would suffice to bound this sum **from below** by \(-cP^2/2\) for every large target in the band, where \(cP^2\) is a valid lower bound for the major term. An individual upper bound on each shifted residual is not the same estimate; neither is Bessel's bound allowing infinitely many sparse exceptions. This locates the needed sign on one exact polynomial-shift sum.
 
 ## 2. A growing interval with many misses at one fixed center
 
@@ -42,7 +42,17 @@ J=\tfrac16\sum d_i^3,\quad
 \]
 The earlier note gives the first nonzero fixed-center gap \(C\). A quantitative extension holds on a much longer interval: for \(Y\ge C\), the number of distinct positive repairs \(D\le Y\) at this center is \(O((Y/C)^{5/2})\), with an absolute constant. Indeed \(d_i\ge2-C\) gives \(J\ge-(C-2)K/3\), hence \(K\le 3Y/(2C+2)\). For fixed integral \(K\), the admissible heights lie in an interval centered at \(CK\) of width at most \(2K^{3/2}/\sqrt{10}\). Count its integer slots and sum these bounds. In particular for \(Y=C^{5/3-\epsilon}\), \(0<\epsilon<2/3\), the represented fraction at this center is \(O(C^{-3\epsilon/2})\). This holds even though that center passes the modular residue tests.
 
-There is a precise interpretation at actual large targets. For \(N=5F(C)+D\) with \(0<D\le C^{5/3-\epsilon}\) and \(C\) large, the maximal possible total of the five positive indices is \(5C\): the minimum with total \(5C+1\) is \(4F(C)+F(C+1)=5F(C)+C(C+1)/2\), by discrete convex balancing. Thus for almost every height in these windows, **any** five-term representation must use an index total below the largest feasible one. The method cannot freeze the Ferrers row sum at the maximal value and hope that local solvability fills the remaining arithmetic. This is not a nonrepresentation theorem for unrestricted five terms; it identifies which global mark must move.
+There is a precise interpretation at actual large targets. For \(N=5F(C)+D\) with \(0<D\le C^{5/3-\epsilon}\) and \(C\) large, the largest total of the five positive indices not ruled out by convexity is \(5C\): the minimum with total \(5C+1\) is \(4F(C)+F(C+1)=5F(C)+C(C+1)/2\), by discrete convex balancing. Thus for almost every height in these windows, **any** five-term representation must use an index total below the largest feasible one. The method cannot freeze the Ferrers row sum at the maximal value and hope that local solvability fills the remaining arithmetic. This is not a nonrepresentation theorem for unrestricted five terms; it identifies which global mark must move.
+
+One can turn this into a constraint on **all other centers** at these targets. When a representation has total \(S\le5C-1\), let \(\mu=S/5\), \(R=\max_i u_i-\min_i u_i\), and \(d_i=u_i-\mu\). The exact Taylor expansion gives
+\[
+N-5F(\mu)\le(\mu/2+R/6)\sum_i d_i^2\le (3C+R)R^2/5 .
+\]
+For the last inequality the variance of five numbers in an interval of length \(R\) is maximized at its endpoints: round coordinates successively to an endpoint using convexity of the variance. The maximizing endpoint multiplicities are 2 and 3, giving \(\sum d_i^2\le6R^2/5\). On the other hand
+\[
+N-5F(\mu)\ge5(F(C)-F(C-1/5))=(1/2+o(1))C^2 .
+\]
+If \(R/\sqrt C\) is bounded, comparison forces \(R\ge(\sqrt{5/6}-o(1))\sqrt C\); unbounded span already satisfies the lower scale bound. Thus for the density-one subset of these short windows excluded at total \(5C\), **every** five-term witness has index spread of order at least \(N^{1/6}\). Any eventual-coverage construction that keeps all indices within \(o(N^{1/6})\) of each other misses arbitrarily large targets, even if it can vary the mean. This is a constraint on putative representations, not a disproof of Pollock.
 
 ## 3. Where to push for the requested cutoff
 
