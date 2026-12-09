@@ -53,3 +53,9 @@ The number of parity words with \(o>\lfloor\alpha b\rfloor-1\) is \(O(2^{b H_2(\
  O(X^{\,H_2(\log_3 2)}).
 \]
 This is a resource theorem for single links, using the standard parity-vector counting mechanism. It says neither that every seed has a short link nor that the density-one set is closed under choosing children. The latter would be an extra global assertion; this proof deliberately does not substitute an average for the same seed recursively.
+
+## Companion results and replay
+
+[The Chan–Pak reader](CHANPAK_READER.md) adds one vertex and reads the order and pointer from a single strong Hamilton total. It also gives the exact fixed-count capacity and the seven-adic rail. [The recursive subtree](RECURSIVE_SUBTREE.md) starts at the accepted root 85 and uses only pointer 1.
+
+The [integer replay](replay.js) checks odd seeds from 3 through 200,001. It finds 71,374 one-packet descents and only one (a>n-3) overflow, at the base seed 3. The largest pointer is 32 at 35,655, reaching 29,405 in 135 shortcuts. It also checks 90 Hamilton totals independently, the triangle-slide pulse, and 1,023 vertices of the recursive subtree. The finite seed range tests the format, not the known numerical frontier.
