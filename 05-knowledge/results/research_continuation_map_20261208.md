@@ -4,6 +4,7 @@ This map merges the research threads developed together on December 8 with the n
 
 | Thread | Where the work lives | What to retain or try next |
 |---|---|---|
+| Tournament Grassmannian and Weil test | [Positive curve product, marked determinant and Hodge threshold](tournament_f1_correspondence_surface_20261209.md) | Separate subset specialization, genuine adjoint composition, the special norm relation, and retention of exact counting coefficients. |
 | Tate norm and integral transfer | [1, 2, 4, 24, 88, 288 and the nodal height test](tate_norm_digit_integral_transfer_20261209.md) | Preserve primitive Smith factors plus the residue-primary component marker; cyclotomic norm identities test local leg balance but do not bound individual height slopes. |
 | Even/odd strong order metagraph | [Parity lanes, exact edit repairs, and opposite-parity port matches](chanpak_even_odd_order_metagraph_20261209.md) | Remove singleton padding, then retain pointed deletions; both lanes cover 233–77,531 in the bank and share infinite matched-port families. |
 | Two-hub Chan–Pak construction | [Exact path constructor by spine contacts](chanpak_two_hub_constructor_20261209.md) | Verified contiguous odd counts through 230,519, classified neutral clone-edge flips, and proved all-moduli coverage in the one-hub class. |
