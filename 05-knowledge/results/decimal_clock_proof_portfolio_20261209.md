@@ -90,6 +90,19 @@ For the infinite tail, the following open intervals work for all thirteen origin
 
 To verify the interval ledger without decimals, subdivide at the above crossings, test a mediant in each piece, and check the interior endpoints themselves. Off the cut set no threshold can change sign. This extends single-clock experiments to a proved infinite family using the same repair idea: **keep one strict interval after the deletion, then let a length bound pay for the inserted constraint**. Positive-width witnesses for the tail are also eventually hit by higher powers of the decimal clock.
 
+
+### Second follow-through: two replacements, uniformly
+
+The same strict \(67/1000\) bound holds after replacing **any two** of \(1,\ldots,14\) by **any distinct** integers \(x,y\ge15\). This time the forbidden intervals may overlap; one maximum-width bound alone does not handle both.
+
+Write \(a=134/1000\) for the fraction of a period forbidden by one speed. On any real interval \(I\) of length \(L\), the forbidden measure for speed \(v\) is at most \(aL+a(1-a)/v\). To see this, the periodic primitive of \(1_{\|t\|\le 67/1000}-a\) grows by exactly \(a(1-a)\) on its forbidden arc and falls by the same amount on the complementary arc. Its total oscillation bounds the correction between arbitrary endpoints; rescale by \(v\). Now combine this bound with the intersection of the thirteen or twelve old interval constraints:
+
+* If \(x,y\ge68\), each of the 91 twelve-speed cores has a strict interval of length at least \(526000/112000000\). On it the sum of the two forbidden measures is strictly less than the interval length, by \(2aL+2a(1-a)/68<L\).
+* If \(15\le x\le67<y\), every core augmented by \(x\) has a strict interval of length at least \(1377000/684000000\). It exceeds the largest connected closed forbidden interval \(134/(1000y)\) for \(y\). One more speed cannot cover it.
+* If \(x,y\le67\), all **125,398** finite instances have a strict witness on the same 999-phase \(1/998001\) clock. Compute a 999-bit mask for each speed; intersect the old core mask with the two new masks. Every intersection is nonempty.
+
+The replay computes both minimum interval widths exactly, by sorted rational crossings and mediants, and exhausts the finite masks. This is an infinite-family theorem with exact finite certificates. It does not depend on the global Lonely Runner conjecture.
+
 ## 5. Twenty-four techniques to reuse
 
 The four worked sections are the main deliverable; the other rows give a specific test or construction, not a claim that the distant problem has been solved. The older reflections were sampled by a deterministic LCG with seed 998001 from markdown reflections of 1,450–29,999 bytes in the returned directory listing. This supplements targeted reads; it is not a whole-repo census.
@@ -121,4 +134,4 @@ The four worked sections are the main deliverable; the other rows give a specifi
 | 23. Signed telescoping, [type-A roots](../../07-reflections/formalization-root-signs-and-packet-modules.md) | Encode a boundary shift as a signed difference of two adjacent level certificates. Summing along chronological edges cancels interior comparisons; the wrap carries the residual. |
 | 24. Structural vs numerical identity, [30,240 and Moore balance](30240_jacobian_moore_forced_balance_20261203/README.md) | Require an explicit map on states and forecasts. Multiplicative order gives one for \(1/512\) versus \(1/998001\) at the level of lift rule, not at the level of labeled tournament graphs. |
 
-The next strongest experiment is to extend the now-proved one-swap family to two replacements. Two overlapping periodic forbidden sets require a stronger bound than the single forbidden-component width; retain the components and the relative phase rather than extending the old argument by analogy. In parallel, compare the chronological decoder on the two shifted grids at bases \(3,7,11\), where a single carry may require a coset mark as well. The existing theorem makes both comparisons precise.
+The next strongest experiment is to extend the proved two-replacement family to three replacements by stratifying small, mixed and large inserted speeds, with periodic measure for the large speeds and exact support intersections for the small ones. In parallel, compare the chronological decoder on the two shifted grids at bases \(3,7,11\), where a single carry may require a coset mark as well. The existing theorem makes both comparisons precise.
