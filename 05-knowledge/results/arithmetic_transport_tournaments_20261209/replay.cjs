@@ -69,4 +69,35 @@ for(let M of [5,7,10,23])for(let a=0;a<M;a++)for(let b=0;b<M;b++)for(let s=0;s<M
  eq(k(a,b)+k((a+b)%M,s),k(b,s)+k(a,(b+s)%M));
  eq(k(s*a%M,s*b%M),s*k(a,b)+q((a+b)%M)-q(a)-q(b));
 }
+
+for(const [p,e] of [[3,4],[5,3],[7,3],[13,2],[17,2]]){
+ const N=p**e,L=logMap(p),T=t(p-1),K=p**(e-1);
+ function sg(a,u){return (L[u]+a)%T<T/2?1:-1;}
+ function strip(x){let a=0;while(x&&x%p===0){a++;x/=p;}return [a,x];}
+ // Reduce modulo Phi_{p^e}(Z)=1+Z^K+...+Z^{(p-1)K}.
+ function reduce(co){const O=co.slice(0,(p-1)*K);
+  for(let a=0;a<K;a++)for(let b=0;b<p-1;b++)O[a+b*K]-=co[a+(p-1)*K];
+  return O;
+ }
+ for(let j=0;j<e;j++){
+  const R=new Int32Array(N),E=new Int32Array(N);
+  for(let x=1;x<N;x++){const [a,u]=strip(x);R[p**j*x%N]+=sg(a,u%p);}
+  for(let u=1;u<p;u++)E[K*u]=p**j*sg(e-j-1,u);
+  eq(reduce(R),reduce(E));
+ }
+ if(N<=125){
+  const U=units(N), H=U.filter(u=>pow(u,U.length/g(N),N)===1);
+  const ids=new Map(),marks=new Map();
+  for(let x=0;x<N;x++)for(let y=0;y<N;y++){
+   const C=Math.min(...H.map(h=>N*(h*x%N)+h*y%N));
+   let m='zero';
+   if(x||y){const [a,u]=x?strip(x):[e,0], [b,v]=y?strip(y):[e,0];
+    const s=a<=b?u:v,j=Math.max(a,b),w=a<=b?v:u,n=p**(e-j);
+    let r=0;if(n>1)while(r*s%n!==w%n)r++;
+    m=[a,b,L[s%p]%T,r].join(',');
+   }
+   if(ids.has(m))eq(ids.get(m),C);if(marks.has(C))eq(marks.get(C),m);ids.set(m,C);marks.set(C,m);
+  }
+ }
+}
 console.log('Unit-phase families, additive-order inversion, arithmetic buckets and sharp radix windows passed.');
