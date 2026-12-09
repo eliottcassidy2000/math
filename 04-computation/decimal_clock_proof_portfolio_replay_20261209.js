@@ -70,4 +70,34 @@ for(const [omit,[l,r]] of intervals){
  for(let i=1;i<a.length;i++)assert(good([a[i][0]+a[i-1][0],a[i][1]+a[i-1][1]],vs));
  for(let v=15;v<=49;v++)assert(Array.from({length:999},(_,h)=>h).some(h=>good([1+999*h,998001],[...vs,v])));
 }
+{
+
+
+function widest(vs) {
+ let a=[[0,1],[1,2]];
+ for(let w of vs)for(let j=0;j<=w/2;j++)for(let c of [-67,67]){let p=1000*j+c,q=1000*w;if(p>=0&&2*p<=q)a.push([p,q]);}
+ a.sort(cmp);a=a.filter((x,i)=>!i||cmp(x,a[i-1]));
+ let runs=[];
+ for(let i=1;i<a.length;i++){const [p,q]=a[i-1],[r,t]=a[i];if(good([p+r,q+t],vs)){if(runs.length&&cmp(runs.at(-1)[1],a[i-1])===0&&good(a[i-1],vs))runs.at(-1)[1]=a[i];else runs.push([a[i-1],a[i]])}}
+ let best=[0,1];for(const [[p,q],[r,t]] of runs){let z=[r*q-p*t,q*t];if(cmp(best,z)<0)best=z;}return best;
+}
+const sp=Array.from({length:14},(_,i)=>i+1), cores=[];
+let min=[1,1],who=null;
+for(let i=1;i<=14;i++)for(let j=i+1;j<=14;j++){
+ let vs=sp.filter(v=>v!==i&&v!==j);cores.push([i,j,vs]);let w=widest(vs);if(cmp(w,min)<0){min=w;who=[i,j];}
+}
+const cutoff=Math.floor((2*134*866*min[1])/(732000*min[0]))+1;
+let min2=[1,1],who2=null;
+for(const [i,j,vs] of cores)for(let x=15;x<cutoff;x++){let w=widest([...vs,x]);if(cmp(w,min2)<0){min2=w;who2=[i,j,x];}}
+const cap=Math.floor(134*min2[1]/(1000*min2[0]))+1;
+
+assert(cutoff===68&&cap===67);
+assert(cmp(min,[526000,112000000])===0&&cmp(min2,[1377000,684000000])===0);
+
+let mask=[0n];for(let v=1;v<68;v++){let z=0n;for(let h=0;h<999;h++)if(good([1+999*h,998001],[v]))z|=1n<<BigInt(h);mask.push(z);}
+const misses=[];let total=0;
+for(const [i,j,vs] of cores){let A=vs.reduce((z,v)=>z&mask[v],(1n<<999n)-1n);
+ for(let x=15;x<68;x++)for(let y=x+1;y<68;y++){total++;if(!(A&mask[x]&mask[y]))misses.push([i,j,x,y]);}}
+assert(total===125398&&misses.length===0);
+}
 console.log("All decimal clock portfolio certificates passed.");
