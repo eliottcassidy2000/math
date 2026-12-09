@@ -1,0 +1,39 @@
+# Tournament-valued bridge weights: exact cyclic linear rank
+
+This generalizes [Shannon's weighted scalar formula](https://app.slack.com/archives/C0CR5PHT4LR/p1796856882127819), the [open rank theorem](slack_seminar_bridge_optimal_state_rank_20261209.md), and the [closed rank theorem](slack_seminar_cyclic_bridge_linear_rank_20261209.md). It separates the Boolean interaction cost from the rank of the directed anchor comparison itself.
+
+Let \(\mathcal A\) be a finite set of anchors, \(\mathcal C\) the remaining letters, and work over any field. On a bridge with missing-color set \(M\subseteq\mathcal C\), the ordered anchor pair \((i,j)\) receives the entry \(W(M)_{ij}\) of an alternating matrix (skew with zero diagonal, also in characteristic two). Expand by Boolean inversion:
+\[
+ W(M)=\sum_{T\subseteq M} A_T.
+\]
+Anchor pair matrices \(A_T\) need not be scalar multiples of a common matrix. Choose a reference anchor o. Replace just \(A_\emptyset\) by its centered part
+\[
+ A_\emptyset^c(i,j)=A_\emptyset(i,j)-A_\emptyset(i,o)-A_\emptyset(o,j).
+\]
+The subtracted term is a potential difference, and its total around every cyclic word vanishes. For the theorem let \(A_0=A_\emptyset^c\), and use the original \(A_T\) for nonempty T. Call a block live if this (possibly centered) matrix is nonzero.
+
+**Exact rank.** If no blocks are live the cyclic score is identically zero. Otherwise the prefix–suffix matrix of the cyclic score has rank
+\[
+ \boxed{2+\sum_{T\ {\rm live}}\big(2\,\mathrm{rank}(A_T)+2\big).}
+\]
+The formula does not depend on the reference anchor: changing the reference changes the basis for the restriction of the constant block to balanced vectors. For two anchors its centered constant block is always zero, and every live nonempty block has matrix rank two, recovering \(6r+2\).
+
+## Feature decomposition
+
+For a marked word, denote its first and last anchors by a,b and its leading and trailing missing masks by L,R. Keep the marked flag M₀=1 and the internal (noncyclic) score s after the constant block has been centered. Set both to zero for anchorless words. At each live T, keep:
+- leading endpoint projected through the row/column space of \(A_T\), multiplied by \(\mathbf1_{T\subseteq L}\);
+- trailing endpoint in the paired quotient, multiplied by \(\mathbf1_{T\subseteq R}\);
+- \(J_T=A_T(b,a)\mathbf1_{T\subseteq L\cap R}\);
+- \(U_T\), the indicator of an anchorless word whose whole missing mask contains T.
+
+The first three features are zero on anchorless words, and the fourth vanishes on marked words. Projection means keeping the evaluations of a basis of the rank-\(A_T\) linear forms on the one-hot anchor, enough to recover the bilinear pairing. The \(T=\emptyset\) forms vanish at the reference anchor because of centering.
+
+A concatenation of two marked words contributes the two internal scores and the two cross-boundary bridges. For an anchorless second word the only bridge to close is from the marked word's last anchor back to its first, with its end masks intersected with the anchorless mask. For two anchorless words the score is zero. Expanding the weight on these intersections expresses the cyclic kernel as the nonsingular pair \(s(u)M_0(v)+M_0(u)s(v)\), plus for each live T the rank-\(A_T\) leading/trailing perfect pairing in opposite word orders, plus the nonsingular pair \(J_T(u)U_T(v)+U_T(u)J_T(v)\). Each block therefore contributes exactly the number of its coordinates, provided those features are independent as functions of words.
+
+## Independence
+
+For anchorless words, the live \(U_T\) are independent by Boolean inclusion. Thus in any putative linear dependence their coefficients vanish. On marked words, the internal score can be changed nontrivially without changing any seam marks. If a nonempty block is live, Möbius inversion supplies two missing masks for which one anchor-pair weight differs. A two-bridge excursion going from that anchor to the other and back with those respective masks has nonzero score and returns to the initial anchor. If only the centered constant block is live, a triangle via the reference o and any nonzero matrix entry gives a nonzero excursion instead. Insert between fixed leading and trailing boundaries. This eliminates the score coefficient.
+
+Now first take both missing end masks empty. Every nonempty-T feature vanishes. Taking both anchors at o and then one at o shows that the flag and any empty-T leading/trailing form coefficients vanish. If the constant block is live, its joint coefficient vanishes by taking its nonzero anchor pair. Next, with one missing end mask still empty, vary the other mask and its anchor. Boolean inversion eliminates all nonempty-T forms at that end individually, and reversing the roles eliminates the other end forms. Finally with both missing end masks equal to an arbitrary Z, the remaining relation says \(\sum_{T\subseteq Z} c_T A_T(b,a)=0\) for every anchor pair. Invert again and use \(A_T\ne0\) to eliminate all \(c_T\).
+
+Thus the factorization is exact over the field, including characteristic two. In a tournament dictionary, different deletion interactions may carry different oriented anchor matrices: reducing mod p can lower each comparison rank independently, while a whole interaction block disappears only when its matrix (centered for the constant block) vanishes. This is a finite relational theorem, not a statement about distribution of primes.
