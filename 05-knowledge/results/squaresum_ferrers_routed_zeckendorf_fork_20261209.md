@@ -2,6 +2,8 @@
 
 This combines the [8–9 square-sum macro clock and Pell rails](square_sum_15_eight_phase_clock_and_two_pell_closures_20261209.md), the [Zeckendorf–Ferrers A/B/C stripes](ferrers_zeckendorf_stripe_lanes_20261203/README.md), the [two-axis carry](zeckendorf_ferrers_ternary_double_carry_20261208/README.md), and the [routed observer](tournament_routed_observer_target_selective_20261209.md). Other usable strands here are the [three marked tournament bits and cubic quadrature](tournament_cube_zeckendorf_ferrers_packing_20261209.md), [seven-sheet voltage](squaresum_15_endpoints_and_343_phase_lift_20261209.md), [aliquot 41](aliquot_period20_mathieu_hexads_signed_mod19_20261209.md), and [ternary cubic/Collatz addresses](magic_square_rank_cutoff_cubic_ternary_27_20261209.md). The common construction preserves a cheap phase chart and reads a carry exactly at its live seam.
 
+[Runnable replay](../../04-computation/squaresum_ferrers_fork_replay_20261209.js) checks ten rational scales, the 13/21 return, the cutoff, and twenty members on each Pell rail.
+
 ## 1. One exact carry combines the physical 8-clock and the golden rotation
 
 Put \(\alpha=(3-\sqrt5)/2\). The Ferrers stripe reads B, C, A on the successive intervals cut by \(0,1-2\alpha,1-\alpha\). A block of \(q-2\) successive letters on rotation by \(\alpha\) uses the \(q\) endpoints \(-j\alpha\bmod1\), \(0\le j<q\). The stripe factor theorem distinguishes its \(q\) open atoms. Label them by increasing position starting at 0. Endpoints can be assigned by the right-hand itinerary; the statements below use open intervals to avoid any boundary convention.
