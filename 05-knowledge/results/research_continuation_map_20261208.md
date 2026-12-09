@@ -82,3 +82,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [One missing Frobenius generator](slack_seminar_one_missing_frobenius_generator_20261209.md): first-digit defect and its dependence on the next wild layer.
 - [Square-sum modular closing](slack_seminar_square_sum_modular_closing_test_20261209.md): uniform convolution estimate and single balanced-side criterion.
 - [Square-sum protected-block repair](slack_seminar_square_sum_protected_linear_forest_repair_20261209.md): one bounded-degree repair for all small prescribed path forests; compare [the independent block-repair proof](slack_seminar_square_sum_repair_prescribed_paths_20261209.md).
+
+- [Three-step square-sum linkage](./slack_seminar_square_sum_three_step_robust_linkage_20261209.md): constant robust diameter, optimal genuine linkage, and directed macroscopic reservations.
