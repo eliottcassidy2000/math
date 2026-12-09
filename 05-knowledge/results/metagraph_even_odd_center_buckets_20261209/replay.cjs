@@ -3,7 +3,7 @@ const R=n=>Array.from({length:n},(_,i)=>i);
 const eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(JSON.stringify([a,b]));};
 const E=n=>R(n).flatMap(i=>R(n).filter(j=>j>i+1).map(j=>[i,j]));
 const idx=(n,i,j)=>E(n).findIndex(([a,b])=>a===i&&b===j);
-const togg=x=>x?(1<<x)-1:0;
+const tog=x=>x?(1<<x)-1:0;
 function reflect(n,x){return E(n).reduce((v,[a,b],i)=>v|((x>>i&1)<<idx(n,n-1-b,n-1-a)),0);}
 function tiling(n,x){
  let A=R(n).map(i=>i+1<n?1<<(i+1):0);
@@ -113,5 +113,16 @@ for(const [n,s,aa,bb,ha,hb] of witnesses){
    eq((r-3**n*h)%16===0,true);
  }
  eq(isos(A,B),0);eq(isos(op(A),B),0);eq(hist(A),ha);eq(hist(B),hb);
+}
+
+for(let n=3;n<=7;n++){
+ const m=E(n+2).length, old=E(n+2).map(([i,j],k)=>i>0&&j<n+1?k:-1).filter(k=>k>=0);
+ const rim=R(m).filter(i=>!old.includes(i));eq(rim.length,2*n-1);
+ eq(rim.filter(i=>reflect(n+2,1<<i)===(1<<i)).length,1);
+ for(let x of [0,1,7,tog(m)]){
+  const restrict=y=>old.reduce((s,j,k)=>s|((y>>j&1)<<k),0);
+  eq(restrict(x^tog(m)),restrict(x)^tog(E(n).length));
+  eq(restrict(reflect(n+2,x)),reflect(n,restrict(x)));
+ }
 }
 console.log('Center maps, parity witnesses, Gram and tensor ledger passed.');
