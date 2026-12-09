@@ -61,6 +61,8 @@ The lower lane needs less: effective abc bounds every vanishing nondegenerate th
 
 ## Next sessions: what would change the ledger
 
+Completed-chart follow-up: [one integral gauge for all Habiro jets](../absolute_shtuka_completed_habiro_transport_20261209.md) classifies all rank-two triangular Tate weight pairs and shows ordinary analytic completion at the fixed archimedean point does not supply the missing real flow. Compare the concurrent [actual Kummer torsor overlap](../absolute_shtuka_kummer_torsor_overlap_20261209.md), which carries a local logarithm tied to common valuations. The next constructive target is a twisted or moving comparison base that realizes that marked Kummer class and its real logarithmic period together.
+
 Follow-up: [cyclic period fields and simple groups](../absolute_cyclic_marked_simple_groups_20261209/README.md) identifies the exact marked Artin contrast and the scalar no-pole inequality left over; in degree eleven, same ramification costs and the same cyclic sector give different simple monodromy. See the concurrent [marked modular triangles](../marked_modular_triangles_and_monster_exponents_20261209.md) for the integral congruence mechanism.
 
 - First priority: a rank-two comparison with a single integral lattice and small **nonzero** determinant after the explicit primitive-contact and ramification costs. Search actual theta/Stepanov compositions and possible effectivity of the section construction; do not substitute a local jet identity or another pure height reformulation.
