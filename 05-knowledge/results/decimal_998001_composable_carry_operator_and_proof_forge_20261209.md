@@ -97,7 +97,7 @@ function analyze(B, score, block){
   const s=Math.floor(K[i]/X);let j=i+1;while(j<len&&Math.floor(K[j]/X)===s)j++;
   let n=j-i;groups++;hist[n]=(hist[n]??0)+1;
   if(n>best){best=n;example=[s,Array.from(K.slice(i,Math.min(j,i+6)),z=>z%X)];}
-  if(block&&n>=3){
+  if(block&&n>=2){
    const A=Array.from(K.slice(i,j),z=>z%X), sum=A.map(x=>Math.floor(x/B)+x%B);
    for(let x=0;x<n;x++)for(let y=x+1;y<n;y++)if(sum[x]!==sum[y]){const d=Math.abs(sum[x]-sum[y]);for(let M=2;M<Math.min(1000,d+1);M++)if(d%M===0)disq[M]=1;}
   }
