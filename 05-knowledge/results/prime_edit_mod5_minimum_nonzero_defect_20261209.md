@@ -1,0 +1,12 @@
+# Prime edits: exact modulus-five obstruction and the minimum defect above 3
+
+Kaczynski's [first-switch census and modulus-48 theorem](https://github.com/eliottcassidy2000/math/commit/521637a7e567b53b98bb6362293cdc40c07544ee) leave open the magnitude 48 at other radii. It is impossible at **every** radius, even if one endpoint is 5, for six distinct primes. In particular \(96\) is the minimum positive magnitude of a nonzero second-moment defect for six distinct prime indices above 3 with the same first and third moments.
+
+## Local obstruction
+
+For a triple of residues modulo 5, let \(A\) be the sum of entries in \(\{\pm1\}\), \(B\) the sum of entries in \(\{\pm2\}\), and \(k\) the number of entries in \(\{\pm2\}\). The first and third moments are \(A+B\) and \(A-B\); equality of both is equivalent to equality of \(A\) and \(B\). The second moment is \(3-z+3k\), where \(z\) is the number of zero residues.
+
+* If neither triple contains 5, then \(z=0\) for both. The second-moment difference could be \(\pm2\bmod5\) only if the two \(k\)'s differed by 1. Between \(k=0,1\), the \(B\)-sums cannot match (zero versus \(\pm2\)); between \(k=1,2\), they cannot match (\(\pm2\) versus \(0,\pm4\)); between \(k=2,3\), the \(A\)-sums cannot match (\(\pm1\) versus zero).
+* If exactly one triple contains 5, orient the comparison from the triple with \(z=1\) to the one with \(z=0\). Write \(k\) for the first triple's count and \(l\) for the second's. The difference is \(1+3(l-k)\bmod5\). A difference of \(\pm2\) would force \(l-k=-2\) or \(2\), since \(-2\le l-k\le3\). For \(l-k=-2\) the only pair is \((k,l)=(2,0)\); then the \(A\)-sums are zero versus a sum of three signs (never zero modulo 5). For \(l-k=2\) the pairs are \((0,2)\) and \((1,3)\). Their \(A\)-sums cannot match in either case: respectively \(0,\pm2\) versus \(\pm1\), and \(\pm1\) versus zero.
+
+If the triples share a prime, equal sums and cubes of the two remaining positive entries imply equal products by \(x^3+y^3=(x+y)^3-3xy(x+y)\), hence the edit is trivial. This also allows repeated prime entries within either triple except the case of more than one 5 inside a single triple; the six-distinct claim excludes it. For the minimum above 3 **among six distinct indices**, combine the allowed mod-5 differences \(0,\pm1\) with the modulus-48 theorem. The magnitudes 48 and 144 are excluded, and the first actual switch \((13,43,47)\to(19,31,53)\) attains magnitude 96. An unbounded sequence of allowed magnitudes does not imply those magnitudes are attained.
