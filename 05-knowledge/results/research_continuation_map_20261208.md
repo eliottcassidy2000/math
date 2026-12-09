@@ -68,3 +68,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Square-knot RH bit and the eighth wedge](square_knot_rh_bit_eighth_wedge_39_20261209.md): modular band unwrapping on squares, 59 joint signatures on 64 tilings, and one minimal quadratic discriminator.
 
 - [Prime square–hexagon glue and the first Moore turn](prime_square_hexagon_fermat_moore_gluing_20261209.md): Coxeter cell, spectator square-class transport, hidden F5 nonsquares, exact rail odd girth and envelope four-cycle count.
+
+- [Adaptive determinant arithmetic atlas](adaptive_determinant_arithmetic_atlas_20261209.md): two-landmark relational charts, exact same-prime inconsistency index, and a parallel real–adic reconstruction threshold.
