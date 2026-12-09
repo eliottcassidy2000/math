@@ -59,7 +59,18 @@ For a component at valuation \(a_i\) and anchor \(x_0\) at valuation \(a_0\), th
 
 Keep the degree as well when comparing an input and its product: under a common change of unit \(h\), a degree-\(r\) homogeneous expression scales by \(h^r\). For unit channels of weights \(r_i\), and a weight-one unit anchor \(s\), dividing each \(x_i\) by \(s^{r_i}\) gives the corresponding invariant normalized ratio; addition takes equal weights and multiplication adds weights. A named anchor carries the unit for inhomogeneous comparisons. Forgetting that degree is another way to make distributivity look like a false identity of marginal tables.
 
-## 4. What the representation does and does not give
+## 4. An additive spectral probe reads exactly one multiplicative depth
+
+For a minimum-family tournament at \(p^e\), let \(s_a(u)=\pm1\) be its signed direction on first digits \(u\in\mathbb F_p^\times\) at valuation \(a\). The skew adjacency matrix is the translation kernel with these signs. Its eigenvalue at additive character \(x\mapsto e^{2\pi i\xi x/p^e}\), using the outgoing-minus-incoming sign convention, is the additive Fourier read of the difference sign. At \(\xi=p^j\) the exact read is
+\[
+ \boxed{\lambda_{p^j}=p^j\sum_{u=1}^{p-1}s_{e-j-1}(u)e^{2\pi i u/p}},
+ \qquad 0\le j<e .
+\]
+Indeed at each valuation \(a\) sum the higher unit digits after fixing the leading one. When \(e-a-j>1\), their additive characters cancel. When \(e-a-j\le0\), the character is constant and the opposite directions cancel. Only \(e-a-j=1\) survives, and it has \(p^j\) equal lifts. In particular a primitive additive probe sees the **deepest** multiplicative layer, not the shallow edges. Multiplying the frequency by a unit Galois-transports that layer and exposes no other depth.
+
+The exact algebraic read at each listed frequency determines that layer, not just a moment. If two sign lists give the same read, their difference is a degree-\(\le p-1\) rational polynomial with zero constant term vanishing at a primitive \(p\)-th root. The minimal polynomial \(1+X+\cdots+X^{p-1}\) forces it to vanish identically. These \(e\) marked frequencies recover the whole tower, and fewer such single-frequency probes cannot do so: each frequency sees only one layer, whose antipodal choices are otherwise independent. This is an exact additive Fourier / multiplicative valuation junction, like the earlier [metagraph Walsh sheets](../metagraph_walsh_sheet_forms_20261208/README.md), now on an arithmetic comparison graph. Over composite odd \(N\), one sample per nontrivial additive conductor is sufficient for rational signed orientations by Galois conjugacy and Fourier inversion; do not treat coupled CRT signs as an independent product without a mark.
+
+## 5. What the representation does and does not give
 
 The directed geometry is not a replacement axiom system for all of number theory. It exhibits one shared mechanism: **edge differences add, scale maps compose, and locally indivisible carries or relative unit phases are the minimum extra data for transport**. The mixed law lives on a *marked diagram*, not the isolated value at a vertex. In the decimal graph the 1→2→4 exception was a lost boundary route; in Ferrers addition a carry can have no visible net effect in one projection; in the preceding even/odd tournament there were equal count buckets with different neighbors. Here the missing data are explicitly classifiable: deck phases for one edge, ratios on shared edges, and (next note) the exact residual polynomial at a radix cut.
 
