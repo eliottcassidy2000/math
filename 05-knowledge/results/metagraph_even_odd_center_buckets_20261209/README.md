@@ -57,7 +57,7 @@ For any nonempty tournament let \(R_j\) be the ordered \(j\)-slot path-cover cou
 \[
  R_j=\sum_{\mathcal P}2^{|\mathcal P|}j^{n-\sum_{C\in\mathcal P}(|C|-1)}.
 \]
-Every exponent has parity \(n\); the empty pack furnishes the degree-\(n\) monic term. In strong odd order \(n\), the lowest possible exponent 1 is realized by Camion's Hamilton cycle, and its coefficient is exactly twice the number of directed Hamilton cycles. In strong even order \(n\ge4\), the lowest exponent is 2 (use the \(n-1\) cycle from [Moon's pancyclicity theorem](https://doi.org/10.4153/CMB-1966-073-0)); its coefficient is twice the number of \((n-1)\)-cycles plus four times the number of spanning packs of two odd cycles. This is a separate even/odd difference alongside the geometric center split.
+Every exponent has parity \(n\); the empty pack furnishes the degree-\(n\) monic term. In strong odd order \(n\), the lowest possible exponent 1 is realized by Camion's Hamilton cycle, and its coefficient is exactly twice the number of directed Hamilton cycles. In strong even order \(n\ge4\), the lowest exponent is 2 (use the \(n-1\) cycle from [Moon's pancyclicity theorem](https://doi.org/10.4153/CMB-1966-038-7)); its coefficient is twice the number of \((n-1)\)-cycles plus four times the number of spanning packs of two odd cycles. This is a separate even/odd difference alongside the geometric center split.
 
 Because \(2\equiv-1\bmod3\), \(R_2\equiv(-1)^nH\bmod3\). The recent 24/25 packet example shows \(H,R_2\) can agree **exactly** across parities. But the empty term and the weight of every other pack give
 \[
