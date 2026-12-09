@@ -221,6 +221,26 @@ special case. The multiplicative clock preserves distance phase,
 and not the independent mod-\(k\) terrace eligibility test. The
 field mark and this combinatorial test are both needed.
 
+
+The exact integral repair when projecting to a prime is also known.
+For odd \(p\nmid B\), put \(r=\operatorname{ord}_p(B)\) and
+\(e=v_p(B^r-1)\). Binomial lifting gives
+\[
+ \operatorname{ord}_{p^a}(B)=r\,p^{\max(0,a-e)} .
+\]
+Indeed raising \(1+p^e u\) to \(p\) increases its valuation above
+1 by exactly one, while raising it to a \(p\)-unit leaves that
+valuation unchanged. At size 6, \(8\equiv-1\pmod9\):
+the full signed six-clock really does require the second
+3-adic digit. At size 18 the reductions modulo \(3,9,27\) have
+orders \(2,6,18\); the factor of nine invisible modulo 3 is
+recovered through the actual \(3^3\) component of \(513\).
+At size 20, the mod-5 order is just 4 but modulo 25 it is 20,
+and the half-turn there is \(24=-1\bmod25\). So the recurring
+8/9, \(3^3\), 24/25, and 41/42 labels touch genuine *level-sensitive*
+clocks in this model, without identifying a modular clock with
+Collatz, a square-sum path, or the prime-side RH filter.
+
 ## 5. Push the rigidity test to the next orders
 
 Write the high semicircle of a loop in its \(\tau\) coordinates
