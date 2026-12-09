@@ -64,3 +64,10 @@ For a uniform allocation tournament let Z be its number of nonidentity automorph
       ~ e^(-1/4) 2^(c²) / (c! (πc)^(c/2)).
 
 This is for ordinary regular self-converse tournaments, not for a specified affine chart or Frobenius depth.
+
+
+## Smallest-support symmetry through the fixed vertex
+
+For a specified reversal pair, require the fixed vertex and that pair to carry a 3-cycle automorphism fixing everything else. Among uniform reversing marks this condition costs 2^(-2c+1): between the triple and each of the c−1 external pairs, three free bits must agree, and half the allowed internal marks are cyclic. Each vertex in the triple has one internal win and one external win per outside pair, so it is automatically balanced.
+
+Among the external pairs, replace the usual single fixed vertex by a block of weight three. The local root-and-partner factor changes from z+2+z^(-1) to z²+z+z^(-1)+z^(-2). At a fixed score-allocation count k, the constant-term ratio of the new local factor to the old is k/(k+2) if k is even and 1 if k is odd. For the induced allocation tournament on u=c−1 pairs, almost all scores are u/2+O(u^(3/4)) and half are even up to o(u); the score parity vector is uniform on its fixed-XOR hyperplane. The product of the ratios tends to e^(-2) in probability, and the same holds for its mean under the regular allocation measure since it is bounded by one and that allocation law tends to uniform in total variation. Combining with P_(c−1)/P_c ~ sqrt(πc)e^(1/2) shows that the specified symmetry under regularity has probability asymptotic to 2^(-2c+1) sqrt(πc)e^(-3/2). No dominance over other automorphism types is claimed.
