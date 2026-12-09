@@ -4,6 +4,7 @@ This map merges the research threads developed together on December 8 with the n
 
 | Thread | Where the work lives | What to retain or try next |
 |---|---|---|
+| Guarded ternary slots, 998001 and the metagraph | [Literal middle branch, reciprocity marks and shared 37-adic clock](guarded_ternary_ferrers_decimal_metagraph_collatz_20261209.md) | Keep odd-prime parity for reciprocity, refine the real node report to 15 for exchange, and separate the reversible 37-clock from the contracting ternary strip. |
 | Pythagorean orientations and the cubic Moore transition | [Two rails, exact diameters, and the Fermat-prime cycle inputs](fermat_orientation_cubic_moore_transition_20261209.md) | The only double-rail Moore case is Petersen; a second primitive orientation gives a different unmarked diameter. |
 | Square-sum prime ports and the 65 rehearsal | [Factor-pair visibility and bidirectional Ferrers quotients](squaresum_prime_ports_ferrers_65_20261209.md) | The port cutoff distinguishes primes after two exceptions; keep ternary weights and live run splitters to preserve both directions. |
 | Fermat Farey certificates and Berggren rails | [Dot-labeled Farey edges, a gap-one theorem and an axis fence](fermat_farey_edges_and_berggren_leg_fence_20261209.md) | A unimodular edge certifies compositeness; run-length replay finds alternate routes while local guards bound their first possible offset. |
