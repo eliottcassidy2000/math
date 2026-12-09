@@ -105,4 +105,42 @@ eq(N,38);eq(order38.map((r,j)=>r.toString(2).replace(/0/g,'').length===1?j:-1).f
 eq(order38[36],1n<<37n);
 for(let i=0;i<N;i++)eq((order38[i]>>BigInt((i+1)%N))&1n,1n);
 const dig=[2,3,4,11];eq([12*dig[0]+dig[1],12*dig[2]+dig[3]],[27,59]);
+
+function attachRing(rows,v){
+ const n=v.length,R=Array(n).fill(0n);
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(rows[i]>>BigInt(j)&1n)R[v[i]-1]|=1n<<BigInt(v[j]-1);
+ return R;
+}
+function decodeHost(A){
+ const n=A.length, V=range(n), b=V.find(i=>pop(A[i])===1);
+ ok(b!==undefined&&V.filter(i=>pop(A[i])===1).length===1);
+ const z=V.find(i=>A[b]>>BigInt(i)&1n), U=V.filter(i=>i!==b&&i!==z), bit=i=>1n<<BigInt(i);
+ const mask=U.reduce((a,i)=>a|bit(i),0n),r=new Map();
+ for(let i of U){
+  let active=bit(i),current;
+  do{current=active;for(let j of U)if(active&bit(j))active|=A[j]&mask;}while(active!==current);
+  r.set(i,active);
+ }
+ const unseen=new Set(U),groups=[];
+ for(let i of U)if(unseen.has(i)){
+  let C=U.filter(j=>(r.get(i)&bit(j))&&(r.get(j)&bit(i)));C.forEach(j=>unseen.delete(j));groups.push(C);
+ }
+ groups.sort((X,Y)=>A[X[0]]&bit(Y[0])?-1:1);
+ const ds=[];let t=0;
+ for(const X of groups){
+  if(X.length===1){ok(ds.length===0);t++;continue;}
+  eq(X.length,7);
+  const C=X.map(i=>X.reduce((s,j,k)=>s|((A[i]>>BigInt(j)&1n)?1<<k:0),0));
+  const d=atoms.findIndex(R=>iso(R,C));ok(d>=0);ds.push(d);
+ }
+ return [t,ds];
+}
+const worked=chain.map(([n,k,m])=>{
+ const digits=[Math.floor(n/12),n%12,Math.floor(k/12),k%12];
+ const R=attachRing(host(digits,8),v38),[t,d]=decodeHost(R);
+ eq(t,8);eq(d,digits);
+ const root=d[0]*12+d[1], depth=d[2]*12+d[3];
+ eq([root,depth],[n,k]);eq(tape(BigInt(root),depth).v,m);
+ return R.map(String);
+});
 console.log('Collatz packets, exact return counts, prime certificates, and explicit square-sum transports passed.');
