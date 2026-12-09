@@ -95,3 +95,6 @@ Follow-up: [cyclic period fields and simple groups](../absolute_cyclic_marked_si
 **One actual bit at perfect squares:** [The integrated square prime bit and the 39/20 wedge](../square_prime_bit_39_wedge_20261209/README.md) proves the highest-bit criterion at squares even with a logarithmically smaller modulus, and identifies the four complement pairs where the merged order-five node misses the physical half-turn.
 
 **Hexagon and repeated-square flag atlas:** [The Petersen comparison](../prime_hexagon_petersen_flag_atlas_20261209/README.md) realizes the two comparison cells on the same marked geometry. The face Gram forces exactly two projective pentagon systems and the odd arithmetic deck swap exchanges them. Norm restriction to the common constant line gives the repeated-prime conductor, while explicit Gaussian lifts show why it does not create another primitive orientation.
+
+
+**Parallel graph and arithmetic tests:** [The 27-point chart and parallel advances](../ternary_27_metric_frobenius_parallel_20261209/README.md) separate an induced 3-color metric model from a 9-color transport closure; the companion gives a Moore port coset obstruction, short common-center Pollock runs, and the F9 metric and angular packet census.
