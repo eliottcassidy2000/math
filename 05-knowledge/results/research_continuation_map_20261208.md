@@ -60,3 +60,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Base-five phase refinement and tensor carries](base5_phase_cut_fractal_and_tensor_carry_20261209.md): 625-ary construction, exact determinant wrap recursion, rank test for new lifting constraints, and the persistent étale core of a scalar Frobenius lift.
 
 - [Base-four six-edge gluing atlas](base4_six_edge_atlas_gluing_obstruction_20261209.md): stars recover vertices; projective V4 necessarily carries a fresh digit; arbitrary Boolean products force the whole vertex seam.
+
+- [Half trace, Pythagorean rails, and Petersen gluing](half_trace_pythagorean_petersen_gluing_20261209.md): canonical trace-integral order, dyadic mixed carry, and extremal adjacency-stable rail lattices.
