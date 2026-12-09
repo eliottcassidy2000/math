@@ -56,3 +56,10 @@ Thus even a signed local norm estimate, if taken independently at every prime or
 2. **Protect reference slack.** Analyze the archimedean or Dirichlet form that was discarded by the crude \(Q_R\ge0\). Couple it to the window-dependent arithmetic residual before taking a supremum. A successful estimate should beat the fresh \(\sqrt Y\) full-aperture hostile rather than rebuilding it. Compare the short-packet obstruction with the split-prime Pascal fingerprint.
 3. **Algebraic route in parallel sequence.** Start with the complete cubic standard factor over \(\mathbf Q(\sqrt{-3})\), not GOAL=all Artin at once. Use the [Alpöge primary note](https://alpo.ge/remark.pdf) to isolate the theta-lift/divisibility step whose conductor dependence would actually transfer to a quadratic base. Retain which arithmetic input is genuinely missing.
 4. **Final wake.** Synthesize real advances, failed assumptions, exact certificates/replay links, and the remaining gap. Do not claim GRH if only a bounded-support test or a conditional transfer was proved.
+
+
+## 07:10 UTC handoff
+
+- **Strongest verified aperture:** [direct unconditional positivity through \(\log19\)](GAMMA-TAIL-19.md), margin \(10^{-3}\), after the [log-thirteen precursor](GAMMA-TAIL-13.md). Both proofs pay the high complement explicitly and do not need the benchmark GRH assumption.
+- **New mechanism for arbitrary finite signed packets:** [monotone gamma truncations plus a guarded compressed resolvent](SIGNED-RESOLVENT.md), complete whenever the aperture has strictly positive margin. This avoids requiring simultaneous alignment of three or more incommensurate clocks.
+- **Next nonduplicative move:** Treat the third incoming prime shift at 19 or prove a scalable bound on the guarded resolvent. If finite aperture certification starts to dominate the work, take a structural pass on the split-prime Pascal row or on the exact obstacle to transporting the smallness/divisibility theorem to quadratic-base Hecke characters. A longer positivity window is not full GRH.
