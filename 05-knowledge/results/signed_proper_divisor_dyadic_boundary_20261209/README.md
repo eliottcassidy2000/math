@@ -53,3 +53,7 @@ For \(q=3\) the critical weight is \(u_*=-\log_3((\sqrt{10}-1)/3)=0.29805797\ldo
  \frac{1-1/q}{(1+q^{-u_*})(1+q^{u_*})}>0
 \]
 in the partial fraction \(1/(1+q^{1+u_*}z)\). The old 65% statistic is recovered at u=1. This is a comparison of specified weighted ensembles, not a theorem of identical arithmetic measures.
+
+## Companions and replay
+
+[Tree and matrices](TREE_AND_MATRICES.md) gives the duplicate correction on ternary branches, a marked bijection of the two twenty-address sets, and exact lift/integrality constraints. [Artin–Tate boundary](ARTIN_TATE_BOUNDARY.md) identifies the one proper-divisor quotient line and distinguishes inertia filtering from the filled and deleted dyadic boundaries. [Replay](replay.js) checks the four integer weights to root 40,000, obtains the finite-field share by exact degree coefficients, and verifies all twenty graph addresses.
