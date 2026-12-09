@@ -64,3 +64,28 @@ const An=29185n,Ad=4225n,delta=4n*An*Ad-(An-2n*Ad)**2n;
 eq(String(delta),String(3n*65n*65n*4993n),"auxiliary triangle discriminant");
 ck(An>6n*Ad&&An<7n*Ad&&4993n%3n!==0n&&70n*70n<4993n&&4993n<71n*71n,"positive discriminant and new quadratic");
 console.log("PASS: exact circumradii, outward-certified two-vertex exclusion, and distinct external triangle.");
+
+const Vcorner=[[C(0n),C(0n)],[C(1n),C(0n)],[[S/2n,S/2n],times(root3,[S/2n,S/2n])]];
+const zadd=(a,b)=>[plus(a[0],b[0]),plus(a[1],b[1])],zsub=(a,b)=>[sub(a[0],b[0]),sub(a[1],b[1])];
+const zm=(a,b)=>[sub(times(a[0],b[0]),times(a[1],b[1])),plus(times(a[0],b[1]),times(a[1],b[0]))];
+const zscale=(a,k)=>[times(a[0],k),times(a[1],k)];
+const avg=zscale(Vcorner.reduce(zadd),div(C(1n),C(3n)));
+const pegs=[];
+for(const [a,b,c] of [[8n,4n,5n],[18n,12n,13n],[129n,112n,65n]]){
+ const l=div(C(a*a+b*b),C(c*c)), x=div(sub(l,C(2n)),C(2n));
+ const raw=[div(C(a),C(c)),div(C(b),C(c))];
+ const center=zscale(zm(raw,avg),C(130n));
+ const rot=zscale(zm(raw,[x,sqi(sub(l,sq(x)))]),div(C(1n),l));
+ for(const v of Vcorner)pegs.push(zadd(center,zscale(zm(rot,zsub(v,avg)),C(130n))));
+}
+const all=Q.concat(pegs), nb=all.map(()=>[]);
+for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++)if(isIn(U,dst(all[i],all[j]))){nb[i].push(j);nb[j].push(i);}
+eq(pegs.map((_,i)=>nb[i+27].filter(t=>t<27)),[[0],[12],[24],[0],[10],[20],[0],[13],[26]],"only the intended old anchors");
+const ct=P.map(x=>x.reduce((a,b)=>a+b,0)%3);
+function color(i){
+ if(i===36)return true;
+ for(let c=0;c<4;c++)if(nb[i].every(j=>ct[j]!==c)){ct[i]=c;if(color(i+1))return true;}
+ ct.length=i;return false;
+}
+ck(color(27),"four colors suffice for the certified supergraph");
+console.log("PASS: explicit 36-site four-chromatic extension; auxiliary colors "+ct.slice(27));
