@@ -3,16 +3,16 @@
 This uses [Gauss's finite-mode lemma](slack_seminar_square_sum_linear_rotation_core_20261209.md) to turn linearly large marked endpoint packets into a finite congruence test. Standard square major-arc background: [Rice, Two Theorems of Sárközy](https://alexricemath.com/wp-content/uploads/2013/06/DoubleSarkozy.pdf#page=8).
 
 For every η>0 one can fix an integer M and then, for large N, approximate the square-sum edge count between *every pair* A,B⊂[1,N] by
-[
-E(A,B)=sum_{ain A,bin B}rac{r_M(a+b)}{2sqrt{a+b}}+O_{m abs}(etasqrt{N|A||B|}),
-]
+
+`E(A,B) = Σ_{a∈A,b∈B} r_M(a+b)/(2√(a+b)) + O(η√(N|A||B|))`.
+
 where r_M(s) counts roots of t²=s mod M. The count is ordered; omitting loops costs O(√N), which can be absorbed for linear-size packets.
 
 In particular, fix δ,α>0. There is one fixed modulus M=M(δ,α) such that if |A|,|B|≥δN and **just A** has at least α|A|/M in every class, there is a nonloop edge A–B. No equidistribution of B or joint equidistribution in real intervals is required. More generally, define the observed score
-[
-S_M(A,B)=sum_{i,jmod M}r_M(i+j)|A_i||B_j|.
-]
-The positive support of the weighted term gives at least (S_M/(2sqrt{2N})). Thus if two endpoint packets have no edge, (S_M/(|A||B|)) can be forced arbitrarily small by selecting M in advance from their density bound and the desired tolerance. This is useful only when the pairs selected from the two packets are admissible path-closing pairs; it does not assert they are or that actual rotation packets are residue-balanced.
+
+`S_M(A,B) = Σ_{i,j mod M} r_M(i+j)|A_i||B_j|`.
+
+The positive support of the weighted term gives at least (S_M/(2√(2N))). Thus if two endpoint packets have no edge, (S_M/(|A||B|)) can be forced arbitrarily small by selecting M in advance from their density bound and the desired tolerance. This is useful only when the pairs selected from the two packets are admissible path-closing pairs; it does not assert they are or that actual rotation packets are residue-balanced.
 
 ## Uniform convolution estimate
 
