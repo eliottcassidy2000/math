@@ -52,3 +52,11 @@ There is a general one-carry repair. Choose e,f with \(T(ef)=1\) and write \(x=u
  T(mx)=uv+T(zw).
 \]
 The two discarded coordinate spaces pair nondegenerately. For z nonzero the carry \(T(zw)\) takes every value equally often; for z zero it is identically zero. For the 3→27 case there are exactly three carry values, and they are **necessary** if both intercepts can be read: different carries select different incident trace rows. This is not a failure of the earlier Paley descent. It explains what that descent gains by using a difference kernel, and what additional information multiplicative incidence needs. An averaged matrix can hide the entire readout even if its marginal Gram test survives.
+
+### A spectral warning at 3 and 27
+
+On the directed branch the two real primitive eigenvalues do **not** make the centered hybrid normal. For \(B=A+I/2\) on U, one has \(BB^\top=(5q/4)I+\mathcal S\mathcal N\). The mixed term is symmetric and squares to \(q^2I\), with trace zero. Hence the singular values are \(3\sqrt q/2\) and \(\sqrt q/2\), despite the eigenvalues of B both having magnitude \(\sqrt{3q}/2\). The pure Paley kernel's one-scale Weil norm is lost on adding incidence, even though the hybrid keeps exact integrality on the 3 tower. The undirected q=5 chart has no such nonnormal split.
+
+## Companion results and replay
+
+[Seven triangle ports](TRIANGLE_PORTS.md) identifies the two opposite Paley phase packets, matches them to the marked Moore neighborhood, and separates all three triangle types by the response of one additional vertex. [Solid axes](SOLID_AXES.md) distinguishes degree, curvature, and dimension and gives the exact five ternary solid-number budgets. The [integer replay](replay.js) checks the affine quadratic identity at orders 18, 50 and 1458, reconstructs a separate Fano model of the 50-vertex graph, checks all cubic-lift trace rows, and verifies the local solid budgets through \(3^5\).
