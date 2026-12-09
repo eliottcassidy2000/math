@@ -1,0 +1,21 @@
+# One marked probe matrix at every prime
+
+Extend [Shannon's finite-prime probe budget](https://app.slack.com/archives/C0CR5PHT4LR/p1796856968309229), the [joint bridge Smith law](slack_seminar_joint_bridge_ledger_smith_law_20261209.md), and the repo's [distinct-prime frame gluing](prime_hexagon_platonic_fermat_joint_overlap_20261209.md). Finite CRT glues prescribed chambers, but does not by itself rule out new lost digits at primes outside the prescribed set.
+
+Normalize each nonzero coefficient vector \(\alpha_i\in\mathbb Z^n\) by dividing out its positive content \(g_i\), leaving a primitive vector \(v_i\). An integer \(d\times n\) probe matrix preserves every boundary Smith scale exactly if and only if \(Pv_i\) is primitive for every i. This preserves **all** prime-power valuations of each scale simultaneously, not the joint accumulated-score lattice unless one retains enough independent output coordinates.
+
+**All-prime theorem.** For any \(d\ge2\), such an integer P exists if and only if for each prime p the reductions \(v_i\bmod p\) admit a feasible d-probe matrix over \(\mathbb F_p\). If there are r vectors, it is enough to test primes with \(1+p+\cdots+p^d\le r\), by the projective criterion. With d=1, the local-to-global implication can fail even for three primitive vectors in \(\mathbb Z^2\).
+
+## Proof: control the new primes using a marked first row
+
+Necessity is reduction. For sufficiency, for each p≤r choose one feasible d-probe matrix and prescribe its first row mod p. Choose a single integer row ℓ in this CRT progression with \(\ell(v_i)\ne0\) for every i. This is possible because integer points in a full coset are not contained in a finite union of proper rational hyperplanes (for example use a sufficiently large integer argument along a polynomial curve with independent coordinate monomials).
+
+Let S be the finite set of primes dividing \(\prod_i\ell(v_i)\). For p≤r complete the prescribed first row using the original local choices. For each p∈S with p>r, only the rays screened out by the first row need attention. Each such ray forbids a hyperplane for the second row. At most r hyperplanes cannot cover the p^n possible rows, because \(r p^{n-1}<p^n\). Thus a **single** second row mod p handles all residual rays there. Prescribe the rest arbitrarily at these new primes. CRT now gives all the remaining integer rows simultaneously, and no prime outside S can hurt since the first row already passes. One may include any previously prescribed finite set of feasible local matrices in the first and second CRT steps.
+
+For the finite projective test, in the quotient by a chosen safe partial kernel, the next kernel line is forbidden by at most r distinct projective rays. Even on the final step this quotient has dimension d+1, hence at least \(1+p+\cdots+p^d\) choices. If d≥n the identity, padded if necessary, works. If d<n, the guarantee \(r<2^{d+1}-1\) therefore works uniformly at all primes. It is sharp at the next integer: use the 0/1 representatives of all nonzero rays of a (d+1)-dimensional subspace mod 2. Any mod-2 kernel of codimension at most d meets that subspace. In particular **two integer probes always preserve all scales for up to six interactions**, and seven can force a third.
+
+## A one-row failure invisible at every prime
+
+Use the three rays from \(v_1=(1,0),v_2=(0,1),v_3=(2,5)\). At p=2 the row (1,1) passes; for each odd p there are p+1 projective directions and at most three forbidden ones, so one row passes. But an integer row simultaneously passing at all primes must take values ±1 on v₁ and v₂, so it equals (±1,±1). On v₃ its possible values are ±3 and ±7, none primitive. Each individually feasible prime chart can be glued over every finite set, yet no one-row probe globally preserves the scales.
+
+For comparison, preserving the entire score lattice together with all boundary scales can always be done with d equal to the rational rank of the span of the coefficient vectors: project isomorphically from its saturated lattice in \(\mathbb Z^n\) onto \(\mathbb Z^d\) along an integral complement. This preserves the lattice inclusion and its Smith factors, and no smaller d can preserve rational score rank. The theorem above is what remains when preserving every individual scale is required even below that rank.
