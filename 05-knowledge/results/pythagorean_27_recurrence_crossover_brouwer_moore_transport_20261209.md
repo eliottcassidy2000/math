@@ -95,6 +95,27 @@ returns have lifted endpoints \(\pm(a,b,-c)\). Their
 extra probability is exactly
 \(2\,L!/(a!b!c!)\,6^{-L}\).
 
+
+**All rational Berggren directions still have one common
+two-coloring.** This obstruction is not confined to one
+hypotenuse. Let \(R=\mathbb Z_{(2)}\), the rationals with odd
+reduced denominator. Every rational unit vector lies in
+\(R^2\): after clearing denominators minimally, an even
+hypotenuse would force both numerators to be even modulo
+four. In fact the reduction of its coordinate sum modulo two
+is always one. Thus even allowing every rational unit vector
+from the entire Berggren tree and every rational translation,
+unit edges stay within cosets of \(R^2\) in \(\mathbb Q^2\).
+Choose one origin for each coset and reduce the relative
+coordinate sum modulo two. This gives a genuine two-coloring
+of the full rational-plane unit-distance graph. The same
+ternary address system can generate a nonplanar box and a
+microscopic three-dimensional walk while being incapable
+of creating even an odd unit-distance cycle in those
+rational coordinates. To attack the coloring problem through
+these carriers one must add a nonrational constraint, not
+just run the rational tree longer.
+
 ## 2. Drunk men and drunk birds: the crossover is at \(c^2\)
 
 Let \(S_t\) be simple symmetric random walk on \(\mathbb Z^3\).
