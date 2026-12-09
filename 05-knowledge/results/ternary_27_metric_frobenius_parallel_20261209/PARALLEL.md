@@ -64,3 +64,6 @@ For the Fermat lane, the angular collision criterion also gives the exact minimu
           k_{\min}=2+\max\{v_2(\Im P):P\text{ is a signed product on a nonempty proper packet support}\}.
 \]
 Every such signed support occurs as the difference of two distinct unoriented marked states; every comparison, including its reflected alternative, uses such a proper support. This gives a direct angular optimization without discrete logarithms.
+
+There is also a literal guarded \(3^3\) arithmetic packet: the shortcut Collatz map on \(8t-1\), \(12t-1\), and \(18t-1\) applies its odd branch three times and lands at \(27t-1\). Recenter to get the same multiplier 27 as on the angular register. To repeat this comparison one must explicitly reenter the input guard \(8t-1\) for the next packet; this is not the unguarded Collatz orbit. Finally the eight F9 marked spinors can be labeled by the binary cube in the basis \(1,\alpha,\alpha^2\) of \(\mathbb F_{27}\), \(\alpha^3=\alpha+1\), and oriented by the Paley difference test. The resulting eight-port board has 293 Hamiltonian paths, verified by the subset-endpoint recurrence. Its metric single-length graphs are matchings; the Paley orientations add algebraic information, not extra unit distances.
+
