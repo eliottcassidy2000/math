@@ -37,3 +37,9 @@ In fact
 For the coefficient, use \(u=\theta_1-\theta_3,v=\theta_2-\theta_3,w=\theta_3\) on the torus. Put \(Q=1-b\), independent of w. Its only zero in \((u,v)\) is (0,0) and its quadratic term is \((u^2+v^2+(u-v)^2)/9\), of determinant \(1/27\). On \(Q\ge\epsilon\), average over w: the numerator has mean 1 and the difference from \(1/Q\) inside the averaged integrand is \(O(\epsilon/Q^2)\), using the lower bound \(D\ge Q/2\) for small epsilon. Its u,v integral is bounded. On \(Q<\epsilon\), the w-denominator is \(A-B\cos(w+w_0)\), \(A=(1-2\epsilon)Q+2\epsilon,\ B=2\epsilon\sqrt b\). The mean reciprocal \(1/\sqrt{A^2-B^2}\) is at most \(C/\sqrt{\epsilon Q}\), which again integrates to O(1). The singular integral of \(1/Q\) over \(Q\ge\epsilon\), with normalized two-dimensional Haar measure, is \((4\pi\sqrt{1/27})^{-1}\log(1/\epsilon)+O(1)\). This proves the coefficient.
 
 This is an exact [Pólya-type recurrence split](https://pages.uoregon.edu/dlevin/polya.pdf) with the one-step laws held constant. A positive density of defects in a *deterministic* sequence is not claimed sufficient; the sign law and correlations are part of the theorem. In particular this is not a probabilistic proof of Collatz.
+
+## Companion results and replay
+
+- [Plane and escape](PLANE_AND_ESCAPE.md): exact induced unit-distance embeddings for the ternary quotient and Berggren tree, and the distinct roles of intrinsic recurrence, TREE(3), compact fixed points and proper Jacobian inversion.
+- [Torsion ports](TORSION_PORTS.md): the non-split 27-site Frobenius flag, a literal seven-port dictionary on elliptic 3-torsion, and the full `(Z/18)^2` group over the field of 343 elements.
+- [Replay](replay.js): checks all 324 curve points by finite-field group arithmetic, the nine-site torsion plane and its three fixed points, and illustrates the proved Green asymptotic by numerical integration. The proof of the logarithmic coefficient is independent of that quadrature.
