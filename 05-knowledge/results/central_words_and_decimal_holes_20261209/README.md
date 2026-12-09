@@ -44,3 +44,12 @@ The size-\(2k\) to size-\((2k+1)\) factor is strictly less than \(2^k\) for \(k\
 \end{aligned}
 \]
 Here \((k)_3=k(k-1)(k-2)\). To bound the other terms let \(a=k-c\) (an even deficiency), \(d_i=\ell_i-1\). For two nonzero \(d_i,d_j\), \(\gcd(\ell_i,\ell_j)-1\le d_i d_j/2\); if one is zero the difference is zero. Therefore \(D-\binom c2\le (a^2-2a)/4\). The loss relative to the leading \(E_k\) exponent is at least \(a(2k-3a/2-1)\); for \(O_k\) it is larger by \(a\). The type \(a=2\) is \(3,1,\ldots,1\), giving exactly the displayed correction. The types with \(a=4,6\) move at most \(3a/2\) labels, so their multiplicities are at most \(2^a k^{3a/2}\), and they give \(O(k^6 2^{-8k})\) jointly. For \(8\le a\le k/2\) the same multiplicity bound and exponent loss \(\ge a(5k/4-1)\) form a geometric tail of smaller order; for \(a>k/2\) there are at most \(k!\) permutations and the loss exceeds \(k^2/4-k/2\). This proves the expansion. The strict inequality also follows term by term from \(2^c\le2^k\) with a strict contribution from the 3-cycle. It explains why the naive \(12\cdot8=96\) misses by eight.
+
+
+## 4. The equal-size parity buckets still retain their own counts
+
+In the actual order-six census the two exceptional parents have \((H,R_2)=(9,144)\) and \((45,432)\). The replay finds all twelve classes from their physical orientations; **none** has \(R_2=288\). The old order-six \(R_2=288\) atom really lies outside these twelve, so the two occurrences of 288 cannot be identified by picking an exceptional class.
+
+In central-word parity 0 then 1, the \(H\) values of the two extension orbits over \((9,144)\) are \((99,31)\) and \((9,61)\), with the fixed-word orbit listed first in each case. Over \((45,432)\) they are \((135,159)\) and \((189,141)\). Thus the parity buckets are the same as orbit arrangements, but are *not* the same as Hamiltonian-count buckets. This is a second explicit instance, after the [even/odd central-cut counterexamples](../metagraph_even_odd_center_buckets_20261209/README.md), where the arrangement and the listed scalar counts are different data.
+
+[Replay](replay.cjs) checks the physical Burnside calculation, exceptional parent/child counts, and decimal theorems. The latter give a separate literal occurrence of the three small anchors: in the binary graph of missing addresses, precisely \(1\to2\to4\) is replaced by the shortcut \(1\to4\), with an exact two-coordinate correction to its cycle determinant.
