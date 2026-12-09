@@ -55,3 +55,17 @@ const Cb=[1,3,3,1];
 eq(Cb.slice(1).map((a,i)=>[5+2*i,a]),[[5,3],[7,3],[9,1]]);
 eq(Cb.slice(1).map((a,i)=>[5+2*i,a%3]).filter(x=>x[1]),[[9,1]]);
 console.log('Verified 4:1:4 returns, 99 paths and quintic/nonary jet thresholds.');
+
+let dist=Array(27).fill(0n);dist[0]=1n;
+for(let n=1;n<=36;n++){
+ const next=Array(27).fill(0n);
+ for(let i=0;i<27;i++)for(const h of steps){
+  const [a,b,c]=word(G[i],h);next[a+3*b+9*c]+=dist[i];
+ }
+ dist=next;
+ if(n%3===0){
+  const k=BigInt(n/3), t=(-3n)**k, b=(3n**BigInt(n-1)-t)/3n;
+  for(let j=0;j<3;j++)assert(dist[9*j]===b+(n/3%3===j?t:0n),'all-lap return formula');
+ }
+}
+console.log('Exact central mixing law replayed through 36 steps.');
