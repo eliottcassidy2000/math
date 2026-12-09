@@ -62,3 +62,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Base-four six-edge gluing atlas](base4_six_edge_atlas_gluing_obstruction_20261209.md): stars recover vertices; projective V4 necessarily carries a fresh digit; arbitrary Boolean products force the whole vertex seam.
 
 - [Half trace, Pythagorean rails, and Petersen gluing](half_trace_pythagorean_petersen_gluing_20261209.md): canonical trace-integral order, dyadic mixed carry, and extremal adjacency-stable rail lattices.
+
+- [Hidden overlap bit and prime-knot mixed trace](missing_bit_prime_knot_mixed_trace_20261209.md): one bit at each precision, saturated gluing, rational prime baseline and an RH-equivalent knot test.
