@@ -59,7 +59,7 @@ The [replay](replay.js) evaluates the fixed-ring cubes at all orders 3–8. The 
 | 65 | 0 | 280 | 24 |
 | 67 | 0 | 147 | 0 |
 
-In particular the neighboring odd heights 63 and 67 need different strong sizes, and 23 and 63 would both be lost in an odd-*spanning*-ring-only proof. At order 7 the spectrum straddles 63 but misses it, which is a hostile check for any intermediate-value argument based only on the chord cube's connectivity.
+In particular the nearby odd heights 63 and 67 need different strong sizes, and 23 and 63 would both be lost in an odd-*spanning*-ring-only proof. At order 7 the spectrum straddles 63 but misses it, which is a hostile check for any intermediate-value argument based only on the chord cube's connectivity.
 
 Run **node replay.js --all** to print all three histograms, the smaller controls, and exact first and second moment checks. The implementation records coefficients using per-ordering even-run masks, not witness graphs or Hamiltonian-path subset DP.
 
