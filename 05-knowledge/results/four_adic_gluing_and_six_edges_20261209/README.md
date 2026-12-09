@@ -1,0 +1,64 @@
+# Start with the gluing: a four-adic atlas for the six quarter-trace points
+
+**2026-12-09.** This continues the [quarter-trace normalization](../quarter_trace_three_report_normalization_20261209.md) and the concurrent [marked seam-first lattice construction](../seam_first_matrix_and_frobenius_gluing_20261209/README.md) alongside its [base-five phase carry](../base5_phase_cut_fractal_and_tensor_carry_20261209.md). Here the dynamics itself forces the atlas, the conductor and all integral interpolation conditions can be read directly from its residue tree, and the six sites have two distinct graph realizations. These are finite and 2-adic local coefficient models, not an absolute shtuka over Spec Z. [Exact replay](replay.cjs).
+
+## 1. Specify what remains visible, then force the gluing
+
+Use \(X=\mathbb Z_2\) and \(F(z)=(z^2-z-6)/2\). Its observation is the parity \(z\bmod2\). The maximal equivalence respecting that observation after \(r-1\) future steps identifies precisely points having the same first \(r\) itinerary bits. This equivalence is not a discretionary quotient. At the transition between two successive depths the new mark is just the next parity. Sending the same parity observation through **all** future \(F\)-steps separates every two different points, as follows.
+
+For equal-parity \(x,y\),
+\[
+ F(x)-F(y)=(x-y)(x+y-1)/2,\qquad
+ v_2(F(x)-F(y))=v_2(x-y)-1 .
+\]
+Each of the two parity classes maps bijectively to all of \(X\): for prescribed \(y\), both residues 0 and 1 are simple roots of \(z^2-z-6-2y\bmod2\) and lift uniquely. The infinite itinerary is consequently an isometry to binary addresses with distance \(2^{-\text{length of common prefix}}\), and conjugates \(F\) to left shift. This is an explicit instance of the [p-adic shift framework](https://www.aimsciences.org/article/doi/10.3934/dcds.2011.30.209); the formula above makes it exact in this particular arithmetic coordinate.
+
+**Four-adic refinement.** Group the bits into pairs. The four inverse branches of \(F^2\) are similarities of ratio \(1/4\); a depth-\(k\) chart is exactly a coset of \(4^k\mathbb Z_2\), not just asymptotically one. Its four subcharts are determined by the next two observations. For gluing lengths, do not throw out the intermediate binary comparison: if two addresses have \(k\) common base-four digits and then differ, their distance exponent is
+\[
+        2k+[\text{the first bit of the next digit still agrees}].
+\]
+Thus powers of four give the spacing, and a conditional one-bit mark supplies the intermediate integral depth.
+
+Every period-\(n\) itinerary is a fixed point of its contracting \(n\)-step inverse branch. Consequently \(\operatorname{Fix}(F^n)\) consists of \(2^n\) points, one in every class mod \(2^n\). Exact period \(n\) means the word is primitive under rotation. The two constant words are the fixed points at \(n=3\); removing them leaves exactly the old six sites. Their residues modulo 8 are \(0,3,4,5,6,7\), with words \(011,101,010,110,001,100\) respectively. All future parities of the finite sector are therefore accounted for at depth three; at bigger scales the same inverse-branch rule, not separate enumeration, supplies the new points.
+
+**Forced coefficient algebra.** On any of these finite periodic sets \(S\), the smallest \(F\)-stable \(\mathbb Z_2\)-subalgebra of \(\mathbb Z_2^S\) containing the coordinate \(z\) is the entire product. Indeed the reduced itinerary reports generate all delta functions because their joint bits separate \(S\); Nakayama finishes. On \(X\), the corresponding closed algebra under the uniform 2-adic norm is \(C(X,\mathbb Z_2)\). From an integral report \(g\) one can produce the indicator of its odd locus as the uniform limit of \(g^{2^j}\); products and complements then give every cylinder indicator. Finite-prefix functions approximate all continuous functions. This gives a precise meaning to doing the construction from the gluing: once the initial observation and allowed continuations are fixed, the least stable coefficient algebra is forced. It does not say every choice of observation forces this same algebra.
+
+## 2. Before saturating, read the conductor and Smith form off the tree
+
+For a finite subset \(S\subset\mathbb Z_2\), write \(B_S=\mathbb Z_2[z]|_S\subset A_S=\mathbb Z_2^S\). This is the **one-report order**, not its dynamical saturation. There is a conductor square
+\[
+ B_S=A_S\times_{A_S/\mathfrak f_S}(B_S/\mathfrak f_S),\qquad
+ \mathfrak f_S=\bigoplus_{x\in S}2^{h_x}\mathbb Z_2\,e_x,\quad
+ h_x=\sum_{y\ne x}v_2(x-y).
+\]
+To prove the exponent, a polynomial supported only at \(x\) must be divisible by the monic \(\prod_{y\ne x}(z-y)\), and the latter attains that valuation at \(x\). The pullback identity then follows from taking the inverse image of \(B_S/\mathfrak f_S\). This is a concrete instance of [conductor and pinching](https://perso.imj-prg.fr/daniel-ferrand/wp-content/uploads/ferrand-pub/Conducteur.pdf). The conductor depths locate where data is glued, and the finite subring in the conductor quotient gives the actual compatibility, not just its size.
+
+The following procedure produces those compatibility equations and their exact Smith slots. Choose \(x_0\) arbitrarily. Having chosen \(x_0,\ldots,x_{j-1}\), choose \(x_j\) minimizing \(\sum_{i<j}v_2(x-x_i)\) among the remaining points. In the monic Newton polynomial basis \(N_j(z)=\prod_{i<j}(z-x_i)\) the evaluation matrix is lower triangular. Every entry in column \(j\) is divisible by its diagonal valuation, by the choice of \(x_j\). After dividing each column by the corresponding power of 2, the remaining matrix is integral lower triangular with unit diagonal entries. This is the [Bhargava \(P\)-ordering mechanism](https://collaborate.princeton.edu/en/publications/p-orderings-and-polynomial-functions-on-arbitrary-subsets-of-dede/) on this residue tree. In particular, a tuple belongs to \(B_S\) iff, in this order, subtracting the earlier Newton terms gives a remainder divisible by \(N_j(x_j)\) at every point. These equations give the inherited gluing explicitly. The Smith slots are the attained valuations, up to sorting.
+
+No \(2\)-adic root computations beyond finite residue addresses are needed. In the binary residue tree, a subtree containing \(d\) already selected points adds \(d\) to the next candidate's cost as you descend into it; recursively merge the two resulting cost lists at every split. Equivalently use the paired base-four tree and include the intermediate bit in the distance formula above. On all of \(\operatorname{Fix}(F^n)\), choose the points in order of their residues \(0,\ldots,2^n-1\). The Smith slots are exactly \(v_2(j!)\) for \(0\le j<2^n\): the column values have the same valuations as the falling factorial \(j!\binom{i}{j}\) evaluated at the residue \(i\). All conductor depths are \(2^n-n-1\) by counting the number of other leaves sharing each positive prefix length. For the primitive six, the greedy residue order \(0,3,5,6,4,7\) gives
+\[
+ \operatorname{ord}_2(\mathrm{Smith})=(0,0,1,1,3,3),\qquad
+ (h_x)=(3,3,2,2,3,3).
+\]
+This recovers index \(256\), but also identifies every Smith slot and each named branch's conductor depth. The old two-report quotient \((\mathbb Z/2)^2\) now has a graph explanation: the two colliding prefix fibers are exactly \(01,10\); the other two vertices already distinguish their site. The coordinate order, the two-report order, and the forced stable order are three different rings.
+
+## 3. Exactly how four vertices have these six edges
+
+There are two useful graphs, and identifying them would lose the seam.
+
+1. **The actual two-report transition graph.** Its four vertices are \(00,01,10,11\). The six nonconstant words \(abc\) are the directed edges \(ab\to bc\). It consists of two edge-disjoint directed triangles sharing the vertices \(01,10\). The pair \(01,10\) occurs in both directions; \(00,11\) is absent. So this is not a tournament. The two common vertices are precisely where vertex data fails to specify the next edge.
+2. **An equivariant \(K_4\) edge registry.** Take vertices \(\mathbb F_2^2\) with distinguished zero and let \(d=(a+b,b+c)\) for a word \(abc\). For each \(d\ne0\) send the weight-one word to star edge \(\{0,d\}\) and the weight-two word to its opposite edge. This gives all six unordered edges exactly once. Rotation of the word acts by \(R(u,v)=(v,u+v)\), which fixes zero and cycles the other three vertices; complement takes every edge to its opposite. Thus one period-three orbit is the star, the other is its complementary triangle. This registry describes the comparison positions of a four-vertex tournament, not a forced orientation of them. The same \(R\) rotates the three perfect matchings of \(K_4\) indexed by nonzero differences. If a chosen intermediate bit distinguishes one such matching in the registry, the choice must be transported around the three phases, not held invariant by fiat.
+
+The first graph implements the dynamics using shared addresses. The second encodes the same six states by the six comparisons on four vertices, keeping the involution that exchanges the two trace branches. It is the **marked identification**, not the repeated numbers four and six, that makes the bridge reusable.
+
+## 4. AMM 12592 and the exact hidden-bit budget
+
+The [original AMM 12592](https://sites.math.rutgers.edu/~zeilberg/EM26/AMM326.pdf#page=3) is biased-coin extraction under a pathwise deadline, not a question about Boolean matrix products. The [repository's spine normal form](../../../06-writeups/amm12592-minimal-c-frontier-synthesis.md) groups cylinder probabilities by weight while retaining their continuation. Here is an exact small overlap with that work. With probabilities \(p\) for 0 and \(q=1-p\) for 1, the four branch weights in a base-four refinement are \(p^2,pq,pq,q^2\). The unequal pair \(01,10\) is the fair pair; on the equal branches, normalized odds are \((p/q)^2\), so conditioning and then grouping again squares the odds again. On the six primitive length-three sites every weight-one orbit element has weight \(p^2q\) and every weight-two element has weight \(pq^2\). To report two outputs fairly for every \(p\), the acceptance counts must balance in **each** weight bin (divide the probability identity by \(p^3\) and compare the polynomial in \(q/p\)). Each bin has three words. Exactly one word per bin must be deferred in a maximally deciding block; the other two can be paired, giving total success \(2pq\). Pairing opposite \(K_4\) edges across the two weight bins instead is not fair except at \(p=q\). This is a finite weighted gluing rule, not a new AMM uniform-deadline bound.
+
+**Boolean products need an independent seam.** For an \(m\times m\) board whose two marked tilings are already fixed, there are \(2^m\) possible diagonal fills. With Boolean OR–AND multiplication, any permitted off-diagonal matrix unit \(E_{ij}\) with \(i\ne j\) gives \((B E_{ij})_{ij}=B_{ii}\). Alternatively \(E_{ji}B E_{ij}\) isolates \(B_{ii}\) after closing the marked port. Thus retaining exactly \(m\) bits is sufficient and necessary for arbitrary future products, even if the displayed output suppresses diagonal entries. This proof does not need addition by cancellation or an ordinary trace, so it applies to the Boolean model literally. The visible off-diagonal tilings are fixed in this lower bound; it is not a count of all entries. Compare the [marked matrix observation theorem](../quarter_trace_three_report_normalization_20261209.md#4-exactly-what-each-metagraph-edge-represents).
+
+The common operational principle is conditional memory. In the finite arithmetic graph the ambiguous continuation forces a bit only over two vertices, and the base-four tower forces exactly two new bits for unrestricted two-step address recovery. In the Boolean rectangle, arbitrary future products force all \(m\) missing bits. In biased-coin gluing, a pair can be fused only at equal probability weight as a function of the unknown parameter (or with a larger exact balanced combination). These three distinctions prevent accepting a coincidence of unweighted counts as a comparison theorem.
+
+## Next geometric criterion
+
+An absolute coefficient chart should specify its permitted observations and continuation maps first. Test its underlying order via the finite conductor square, test closure under the actual maps, and keep the minimal additional labels on those fibers where closure fails. The four-adic model proves this rule without choices of arbitrary lifts and computes the full initial gluing cost. To advance on [Scholze's absolute base](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=85), the next step is to realize these conductor comparisons and their maps as actual geometric correspondences with norm control, not to call the cylinder shift a Frobenius on \(\operatorname{Spec}\mathbb Z\).
