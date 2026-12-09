@@ -87,7 +87,7 @@ planes or certifies no eligible basis exists. The second test
 is necessary: already over \(\mathbb F_2\), with columns
 \((1,0),(0,1),(1,0),(1,1)\), and all comparisons in ascending
 order except \(3\to0\), the candidate is \(\{0,1\}\), a basis,
-but the 3rd-indexed column has forbidden nonzero 0-coordinate.
+but the column labelled 3 has forbidden nonzero 0-coordinate.
 Everything here is polynomial in the matrix input, by Gaussian
 elimination over the explicitly presented field. It is a
 rank-query rule in the matroid formulation; no search through
@@ -296,6 +296,41 @@ absolute value \(q\). This is the surface's weight-two piece,
 not weight one or a global arithmetic zero theorem. At arbitrary
 rank the copies of this surface catalogue are indexed by the
 actual low-defect spots, not glued into a global surface here.
+
+
+**A point-count trace on the same marked surface.** Let \(\rho\) be
+the cyclic label rotation and \(F\) the \(q\)-power map. For
+\(Q=q^m\), the fixed-point count of \((\rho F)^m\) on \(X_C\) is
+\[
+ 1+Q^2+Q\big(2+\zeta_3^m+\zeta_3^{2m}\big).
+\]
+If \(3\mid m\), the strata are split: the open torus contributes
+\((Q-1)^2\), six punctured boundary curves contribute \(6(Q-1)\),
+and the six corners contribute 6. Otherwise no boundary stratum
+is setwise fixed. The first projection identifies the open
+torus with the nonzero-coordinate points of the plane. For the
+semilinear cyclic fixed-point equation one can scale coordinates
+to remove its common factor (solve the scalar \((Q-1)\)-power
+equation over the algebraic closure). Its points are then
+parameterized, up to inverse rotation, by
+\([a:a^Q:a^{Q^2}]\) with \(a\in\mathbb F_{Q^3}^{\times}\), modulo
+\(\mathbb F_Q^\times\), giving \(Q^2+Q+1\).
+Thus the same negative primitive intersection lattice contributes
+the \(Q(\zeta_3^m+\zeta_3^{2m})\) term, while the two plane classes
+supply \(2Q\). This is a genuine toy counterpart of the
+point-count normalization, not just a norm attached to an unrelated
+matrix.
+
+Conversely **the positive aggregate defect polynomial is not
+itself such a spectral factor**. For a regular five-vertex
+tournament and \(k=2\), all ten cut exponents are 3. Substitution
+in (2) gives \(R(q)=q^4+3q^3+7q^2+3q+1\). Its quotient by \(q^2\)
+as a function of \(y=q+q^{-1}\) is \(y^2+3y+5\), with no real zero,
+so none of its four roots lies on the unit circle. Even strong
+coefficient positivity and reciprocal symmetry of the *correct*
+defect count do not supply a pure-weight operator. The local
+surface with an actual trace does; extension beyond these
+marked strata is a different problem.
 
 The aggregate scalar \(R(1)\) forgets which triples are cyclic.
 The **marked** rank-one obstruction tori, or the marked
