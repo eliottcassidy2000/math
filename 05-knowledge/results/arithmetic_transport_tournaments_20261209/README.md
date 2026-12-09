@@ -25,6 +25,14 @@ There is also an exact Euler product for the number \(A(N)\) of orientations on 
 \]
 Indeed the additive-order-\(q\) layer (\(q\mid N,\ q>1\)) is a copy of \((\mathbb Z/q)^\times\), and \(H\) maps onto the odd unit part there by reduction and CRT. It leaves \(2^{v_2(\varphi(q))}\) orbits, paired by negation. Each pair contributes one free bit. Sum over divisors including the missing singleton \(q=1\), then factor by primes. At \(N=9\), four tournaments attain minimum phase-family size two. At \(N=15\), 128 tournaments attain size eight (sixteen minimal unit families); at \(N=45\) the numbers are 4096 tournaments and size eight; at \(N=161\) there are sixteen tournaments and minimum size four. The product is an exact local-to-global law for this orientation entropy, not an analogy between a path count and zeta.
 
+**Primitive phases by Möbius inversion.** On odd integers denote the minimum orbit size by \(g(N)=|(\mathbb Z/N)^\times|_2\), with \(g(1)=1\), and the entropy count by \(E(N)=1+2\log_2 A(N)\). The actual difference layers give \(E=1*g\), Dirichlet convolution, so \(g=\mu*E\): subtract the smaller additive-order layers to recover the primitive phase count. In particular it has the literal Euler series
+\[
+ \sum_{N\ {\rm odd}} E(N)N^{-s}
+ =\prod_{p\ {\rm odd}}\frac{1+(2^{v_2(p-1)}-1)p^{-s}}{(1-p^{-s})^2},
+ \qquad \Re s>1.
+\]
+The convergence range here follows without a prime-count estimate. For \(\sigma>1\), expand \(2^{v_2(p-1)}=1+\sum_{1\le j\le v_2(p-1)}2^{j-1}\) and bound the sum for primes \(p\equiv1\bmod2^j\) by the sum on all \(1+2^j m,\ m\ge1\). This makes the total \(\sum_p 2^{v_2(p-1)}p^{-\sigma}\) convergent by \(\sum_j2^{j(1-\sigma)}<\infty\). This is additive tournament geometry producing a primitive/divisor convolution and an actual multiplicative Euler product.
+
 **One sign fails for a mixed modulus.** Suppose every unit is required either to preserve or to reverse a *single* tournament globally. Its effect would be a character \(\eta:U\to\{\pm1\}\), with \(\eta(-1)=-1\). On a nonzero difference supported on just the \(p\) coordinate, every unit trivial on that coordinate fixes its direction. Therefore \(\eta\) must factor through that local \(p\)-unit group, for every prime \(p\mid N\). If there are two primes this forces the trivial character. For a single \(p^e\), the requirement is possible exactly for \(p\equiv3\bmod4\), since \(U_{p^e}\) is cyclic and \(-1\) must be sent to \(-1\). A local quadratic-character orientation on the first nonzero digit supplies the converse. At even \(N\) there is no translation-invariant tournament at all: translation by \(N/2\) swaps a pair. For the additive graph alone one can keep the unique order-two difference unoriented, keeping the other differences signed. A two-sheet or partially oriented object is needed there, not a purported extra directed edge.
 
 ## 2. Prime-local geometry: valuation and first nonzero digit
