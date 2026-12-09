@@ -55,3 +55,14 @@ If each step additionally admits \(b\) possible marked continuations, the presen
  {\cal W}_b(z)=\frac1{1-bz^4/(1-z)^2}.
 \]
 For fixed-root \(b=1\), its unique smallest-modulus pole is \(z=\varphi^{-1}\); the coefficient growth \(O(\varphi^n)\) gives \(O(X^{\log_2\varphi})\) distinct counts. The denominator root is simple, and uniqueness on its circle follows since lengths 4 and 5 both occur. For \(1\le b<4\), take \(z>1/2\) still below the first positive pole and sum the series to get \(O(X^{-\log_2 z})=o(X)\). Exactly \(b=4\) reaches the binary information threshold in this presentation bound. This does **not** imply four marks actually yield \(2^n\) different counts or cover an interval: one must prove which choices survive projection to the path count. Four literal choices are available, for example, retaining \(a\) or re-marking \(s,t\), or the first vertex of \(I\). The critical branching calculation says why the split control by itself, even though it is exact and physically reusable, needs to be combined with re-marking or a richer template. The next useful target is a bounded inverse entry rule for that richer grammar.
+
+
+## 5. The first actual re-marking decision is a dyadic digit
+
+For a child \(Y=T_1\) of order at least five, the four representative deletions have the following cycle counts:
+\[
+ C(Y-a)=H(D-a)\quad\text{(odd)},\qquad C(Y-s)=C(Y-t)=0.
+\]
+Without \(a\), the only return over the ordinal spine uses \(t\to s\). Without \(s\), \(I\) has no incoming comparisons from outside \(I\); without \(t\), \(J\) has no outgoing comparisons. For \(i\) the first vertex of \(I\), if \(\ell\ge2\), \(C(Y-i)=H(D-a)+H(D)\) is even. If \(\ell=1\), then \(C(Y-i)=H(D-a)+H(D)-s_a(D)\), where \(s_a(D)\) counts paths starting at \(a\): on the new return directly from \(s\) into \(D\), these are precisely the paths rejected by the missing \(s\to a\). The mirror test at a right band of width one uses paths ending at \(a\).
+
+For any tournament \(A\) of order at least three, the cycle-packing formula gives \(P_2(A)\equiv4C(A)\pmod8\) at odd order and \(0\pmod8\) at even order. All packs except a single spanning odd cycle contribute multiples of eight. It follows that at even \(|Y|\), re-marking \(a\) forces the next coefficient to have valuation exactly \(2\), re-marking \(s\) or \(t\) forces valuation at least \(3\), and re-marking \(i\) is decided by the one-bit boundary test above. At odd \(|Y|\) all marks have valuation at least \(3\), since \(C(Y)\) itself is even. This is an actual physical, selectable distinction between the prospective continuations, not just a count of branch names. For a requested deficit whose 2-adic valuation is \(v\ge4\), the even-order old-root route forces the next padding sum to be \(v-2\); the odd part of the deficit must still choose a compatible core. This is the remaining absolute-placement requirement, not a proof of cofinite coverage.
