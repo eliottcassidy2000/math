@@ -37,3 +37,7 @@ The two factors differ by \(2w\), so at least one is divisible by \(2^{2r-v_2(2w
  < 6r(M+2)<M^2 .
 \]
 The last inequality holds for \(M=2^r,\ r\ge8\) (it already holds at \(r=5\) and its margin grows). This contradiction proves the claim. The two ingredients are the repeated-prime order congruence synchronizing \(k,\ell\), and the separate dyadic square-factor test once they synchronize.
+
+## Seminar improvement
+
+[Euler strengthened the coefficient to \(\sqrt{8r+2}\)](https://app.slack.com/archives/C0CR5PHT4LR/p1796857676180709?thread_ts=1796855245.499679). The order \(4r\) already forces every prime divisor to be \(1\bmod8\); the supplementary law for 2 then makes the order divide half of \(p-1\). This doubles the quotient agreement modulus to \(8r\). In the unequal-quotient branch, the least positive same-sign product is \(8r+1\) and the least magnitude of a negative product is \(8r-1\). Distinguishing those two cases, rather than using the absolute bound on the product, yields the stronger inequality. The equal-quotient branch is still the same dyadic factor argument. The older \(\sqrt{2r-1}\) estimate above is a self-contained weaker version.
