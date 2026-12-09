@@ -41,3 +41,10 @@ The graded polygonal board uses \(u=s-2,\ v=n-1\) and cell \(v+1+u\binom{v+1}{2}
  \frac{z^{a+b}}{(1-z^a)^2(1-z^b)^3}.
 \]
 This formula and the carry inverse are prior results. The alternate step here regrades a coordinate (three slots have weight b); it is not dilation of the numerical bases, which multiplies a k-power total by \(d^k\). Algebraically each of the two operations retains a different register: changing lengths/indices versus changing values.
+
+## What the gap and free-base extensions add
+
+- [Gap slopes](GAP_SLOPES.md): no fixed or sublinear gap works indefinitely for any fixed higher power, and finite limiting gap ratios obey an explicit lattice condition.
+- [Cubic discriminant](CUBIC_DISCRIMINANT.md): a stronger exact theorem for cubes. Completing a quartic square rules out **all linear gaps** and forces more than `(36/sqrt(73)) n^2` omitted slots. A fixed-width smooth cubic or a rational free base does not evade the common-lattice condition.
+- [Free diagonal](FREE_DIAGONAL.md): infinite primitive cubic identities, exact smallest-maximum witnesses in degrees 3, 4, and 5, and the cyclotomic recovery of the ordered polygonal grading.
+- [Exact replay](replay.js): 2,088 rational bracket checks, 8,288 cubic-discriminant checks, three finite minimality tests, and an all-gap exact bounded search through negative cubic drift 120 (no positive rectangles; the proof of the lower bound is independent of that search).
