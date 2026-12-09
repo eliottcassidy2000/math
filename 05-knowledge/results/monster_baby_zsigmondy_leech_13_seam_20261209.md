@@ -17,6 +17,16 @@ Independently, \(h\in\{4,2,5,3,7,13\}\) means \(h-1\mid12\). These are exactly t
 \]
 Here 3 is **not** new at index 6, precisely the Bang–Zsigmondy exception; 13 **is** new at index 12. So the binary clock retains the same six-rank incidence as the Niemeier pairability test while distinguishing the exceptional missing novelty from the genuine terminal phase. This does not recover the order of the six integers from Coxeter data. The [MRB corridor clock](chanpak_mrb_leech_clock_20261114/README.md) separately uses the first five labels and a reset at 13, but its height obstruction is not resolved by this shared divisor lattice.
 
+### The exact 2184/315 lift
+
+The six labels multiply to 10920=5·2184. The archived residual after removing 2184 from the shared-prime excess was \(572\cdot315^3\), or \(286\cdot315^3\) for the true class index. And \(315=(2^{12}-1)/13=\Phi_2(2)\Phi_3(2)\Phi_4(2)\Phi_6(2)\). Both the reused packet 315 and the new prime 13 have binary period 12. At higher precision,
+\[
+ \operatorname{ord}_{315^k}(2)=12\cdot315^{k-1},\quad
+ \operatorname{ord}_{13^k}(2)=12\cdot13^{k-1},\quad
+ \operatorname{ord}_{4095^k}(2)=12\cdot4095^{k-1}\qquad(k\ge1).
+\]
+In each relevant prime component, the base order has valuation exactly one in \(2^{\operatorname{ord}_p(2)}-1\), and raising to the pth power raises this valuation by one by the binomial theorem. Combining the local orders by CRT gives the display, including the doubled 3-adic precision within 315. The odd normalized residual \(11\cdot13\cdot315^3\) has period \(12\cdot315^2=1,190,700\), already divisible by the spare 11 and 13 periods 10 and 12. This gives an exact interpretation of the three 315 blocks as three levels of one binary packet; it does not force the exponent 3 in the group-order ratio.
+
 ## 2. Classify every Monster- and Baby-supported binary period
 
 Say that an index n is supported if every prime factor of \(2^n-1\) is in the specified group's order. Then the complete sets are
