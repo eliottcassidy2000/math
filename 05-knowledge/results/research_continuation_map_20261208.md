@@ -4,6 +4,7 @@ This map merges the research threads developed together on December 8 with the n
 
 | Thread | Where the work lives | What to retain or try next |
 |---|---|---|
+| Absolute Kummer overlap and radius tests | [Finite-flat decks, integral cyclotomic jets, and the real-flow obstruction](absolute_kummer_overlap_integral_clocks_20261209.md) | Preserve ordered leg valuations, the repeated-prime jet and Smith factors; use several Witt coordinates beyond the first critical radius. |
 | Second Chan–Pak gap, Latin contact macro test, and parallel passes | [Two-triangle cut, the 19→23 switch, and ordered-leg tests](chanpak_second_gap_latin_switch_and_parallel_tests_20261209.md) | Explain the 17→23 packing jump; use exact Collatz bridge counts and partial-Frobenius maps to retain missing interface data. |
 | Prime-ending current and its ghost axes | [Tetrahedral braid chambers, wheel signs and magic-square prime guards](prime_ending_braid_wheel_magic_ghost_20261209.md) | Conservation forces the five-path form, the 30/210 wheel gives its direction in a model, and erased ghost ports can destroy an entire current. |
 | Square-root sign law and prime-ending tournaments | [Exact square-root shares, wheel reversal, and hidden digit bit](square_root_divisor_sign_prime_wheel_tournaments_20261209.md) | The squarefree kernel reproduces 59.06%, 22.24%, 28.45% and 65%; the tens carry repairs the four-ending quotient. |
