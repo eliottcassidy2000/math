@@ -18,7 +18,7 @@ In particular, for a prime \(p\ge5\), \(g(p)=(p-5)(p-7)/24\). This sees why the 
 * every prime \(\ge11\) has positive genus, and any multiple maps nonconstantly to that lower-level curve;
 * for levels supported on \(2,3,5,7\), the minimal numbers outside the proposed list under divisibility are
 \[
-\begin{array}{c|rrrrrrrrrr}
+\begin{array}{c|rrrrrrrrrrr}
 N&14&15&16&18&20&21&24&25&27&35&49\\ \hline
 g(N)&1&1&2&2&3&5&5&12&13&25&69 .
 \end{array}
