@@ -27,6 +27,12 @@ The same cumulative signs hold for all \(0<t\le2/5\). Indeed the sums through 6 
 
 **Actual primes through two million** give cumulative currents \(4874,-2498,756,-712,1397,631\) at those cutoffs, matching the alternating sign pattern. In particular, 14 first repairs the negative current after the \(4,6\) pair, 16 breaks it again, and **24 is the first cutoff after which positivity persists** all the way through this observed gap list. The full current is 747. Taking only gaps up to 8 is not a proof of the arrow; it gets its sign wrong. The comparison provides a genuinely matching pattern in the finite sample, not a claim that the independent model predicts the actual counts or proves an arrow for every larger prime cutoff.
 
+For a numerical baseline rather than just a sign test, set \(t=148929/457143\), the observed prime fraction among 210-wheel candidates through two million (omit the four wheel primes from the calibration). This is one fitted **marginal** parameter, not a fit to any transition. The exact finite-model expected current at a gap \(d\) is calculated by summing \(t^2u^e(\lfloor(X-r-d)/210\rfloor+1)\) over each allowed starting residue \(r\) and its signed target. It gives, at the above six cutoffs, approximately
+\[
+ (5054,-2420,781,-667,1352,671),
+\]
+against the actual \((4874,-2498,756,-712,1397,631)\). Updating the distribution of the last retained ending across the whole finite candidate word gives about 676.6 for the full **unclosed** expected current, versus 747 observed; closing can change the model current by at most one. This is a useful baseline at this cutoff, not a stochastic error bound for primes. A small phase change as in the next section defeats the qualitative conclusion despite the same marginals.
+
 ## 2. A hidden Fibonacci phase can overturn the uniform-wheel theorem
 
 Index the eight candidates in a 30 period starting at 1. Record the Fibonacci state \((F_j,F_{j+1})\bmod3\) at candidate rank \(j\); its exact period is 8. Select one retention probability \(p\) for phases \(j=0,1,6,7\), and another \(q\) for \(j=2,3,4,5\); coin tosses are still independent. Each group of four phases sees **exactly one of each** ending \(1,3,7,9\). Also reflection \(j\mapsto7-j\) preserves the groups. Thus the four marginal expected ending counts per period all equal \(p+q\), and the mirror-odd mode is exactly zero. These are not models with a skewed marginal prime-density table.
