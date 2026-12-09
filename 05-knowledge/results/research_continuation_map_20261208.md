@@ -98,3 +98,4 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - [Finite-field two-sparse probe classification](slack_seminar_quaternary_pairwise_probe_complete_budget_20261209.md): exact quaternary budgets and synthesis of the binary, ternary, and larger-field formulas.
 - [Three-sparse Hamming witnesses](slack_seminar_three_sparse_hamming_witnesses_through_20_20261209.md): explicit optimal encoders and exact replay for degrees 2–20.
+- [Complete degree-twelve three-sparse Hamming shortening](slack_seminar_three_sparse_hamming_shortening_beyond_8_20261209.md): 2,047 certificates and optimal binary three-sparse probes at every rank through 4083.
