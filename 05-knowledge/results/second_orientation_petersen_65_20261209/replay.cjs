@@ -35,6 +35,15 @@ eq(stars.length,5);eq(stars.map(A=>A.length),[4,4,4,4,4]);
 const mark=k=>k===0?0:k<=3?[0,1,3,2][k]:pin([0,2,1][Math.floor((k-4)/2)],1-((k-4)%2));
 eq(stars.filter(S=>JSON.stringify(S)===JSON.stringify(S.map(mark).sort((x,y)=>x-y))).length,1);
 const graphLabels=[];
-for(let s=9;s<9+65;s++)if((s*s-1)%65===63)graphLabels.push(s);
+for(let s=12;s<12+65;s++)if((s*s-1)%65===63)graphLabels.push(s);
 eq(graphLabels,[18,47,57,73]);
 console.log('Verified 65 and F5–F8 contrast, Petersen duality, square roots, and the complete reversible 65 register.');
+
+const rho=R(65).map(t=>R(65).filter(s=>s*s%65===t).length);
+const phi=d=>R(d).filter(s=>gcd(BigInt(s),BigInt(d))===1n).length;
+const ds=[1,5,13,65];eq(ds.map(d=>phi(65/d)),[48,12,4,1]);
+for(const a of R(65))for(const b of R(65)){
+ const gram=R(65).reduce((s,t)=>s+rho[(a+t)%65]*rho[(b+t)%65],0);
+ eq(gram,ds.filter(d=>(a-b)%d===0).reduce((s,d)=>s+d*phi(65/d),0));
+}
+console.log('Exact 65 square-sum Gram kernel and all four divisor multiplicities verified.');
