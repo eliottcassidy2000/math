@@ -47,11 +47,11 @@ const sign=(x,s)=>s===1?x:neg(x);
 const cube=pm.flatMap(x=>pm.flatMap(y=>pm.map(z=>[[x,0],[y,0],[z,0]])));
 const D=cube.concat(R(3).flatMap(i=>pm.flatMap(x=>pm.map(y=>rot([zero,sign(a,x),sign(phi,y)],i)))));
 const F=R(3).flatMap(i=>pm.flatMap(x=>pm.map(y=>rot([zero,sign(phi,x),sign(I,y)],i))));
-const val=([a,b])=>a+b*(1+Math.sqrt(5))/2;
+const cmp0=([a,b])=>{const A=2*a+b;if(!b)return Math.sign(A);if(A*b>=0)return Math.sign(b);return Math.sign(A)*Math.sign(A*A-5*b*b);};
 const near=(v,w)=>v!==w&&JSON.stringify(dot(v,w))==='[-1,2]';
 const facets=F.map(n=>D.filter(v=>JSON.stringify(dot(n,v))==='[1,1]'));
 for(let i of D){eq(dot(i,i),[3,0]);eq(D.filter(j=>near(i,j)).length,3);}
-for(let i of F)assert(D.every(v=>val(dot(i,v))<=val([1,1])),'supporting face');
+for(let i of F)assert(D.every(v=>cmp0(add(dot(i,v),[-1,-1]))<=0),'supporting face');
 for(let A of facets){eq(A.length,5);for(let v of A)eq(A.filter(w=>near(v,w)).length,2);}
 for(let i of D)for(let j of D)if(near(i,j))eq(facets.filter(A=>A.includes(i)&&A.includes(j)).length,2);
 // Ogg primes: rational Legendre parameters and the two 3-torsion actions.
