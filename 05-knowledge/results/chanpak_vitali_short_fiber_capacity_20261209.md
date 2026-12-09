@@ -24,6 +24,20 @@ In particular bounded h and one selected fiber per order cover at most O((log X)
 
 The [twelve-bit seam](session231_overnight_completion_20261109/fibers/SHORT_INTERVALS.md) makes this distinction vivid: its movable fixed-interface bands have 2k width and center asymptotic to a constant times 4096^k. The deletion bound is small: delete its closing root and the remaining ordered spine has H=45. Its contextual interval transport is useful, but a family of separately located bands cannot be called a cover unless there are enough baselines and their *actual integer supports* fit.
 
+## A certified overlap between orders seven and eight
+
+There are literal overlaps, not only near-touches. The known order-seven short fiber c3=12, d33=8 contains all odds 131–143. At order eight a fiber with (c3,c5,d33,d35)=(10,20,9,2) contains the pair 133,135; a second with (9,21,8,3) contains 139,141. Here d35 is the count of vertex-disjoint triangle/pentagon pairs. These are the entire short cycle-type data at order eight; the varying count is c7.
+
+For replay, fix the spanning cycle 0→1→...→n−1→0. List its unused unordered pairs lexicographically from least significant bit upward; a 1 points the pair in the descending direction. Witness codes in increasing path-count order:
+
+| order | odd band | masks |
+|---:|---|---|
+| 7 | 131–143 | 15934,16213,16215,15894,15669,15958,14430 |
+| 8 | 133,135 | 901128,4599 |
+| 8 | 139,141 | 135231,1037311 |
+
+Literal directed-path enumeration checks H, and cycles counted once from their least vertex independently check the short profiles. At order eight the two c7 pairs are (14,15) and (17,18). No assertion of maximal intervals or full order-eight enumeration is needed. This is a genuine finite instance of the requested overlap, not an all-orders recurrence.
+
 ## One hub: the whole long-cycle read is a boundary calculation
 
 Let T−v be transitive, with word x_1,...,x_L recording neighbors beaten by v. Strongness is exactly x_1=1 and x_L=0. Every cycle goes through v and its remaining vertices appear in increasing order. For each pair i<j with x_i=1 and x_j=0, the (2r+3)-cycle count has contribution binom(j−i−1,2r). The pairs are exactly the occupied cells of the Ferrers inversion diagram (record, for each 1 in order, the number of 0s to its right). Triangle count is the area; higher odd-cycle counts give binomially weighted distance reads, not a new independent geometry.
