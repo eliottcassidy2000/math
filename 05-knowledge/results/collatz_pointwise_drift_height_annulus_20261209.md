@@ -38,7 +38,7 @@ For \(r/n\) large this is \(\gg (r/n)^{8/9}\), with an absolute constant for \(n
 
 ## 2. What the tensor must keep marked
 
-For any valuation prefix \(w\) of length \(j\), let \(P=3^j,\ Q=2^{A_j}\), and \(B\) be the carry in \(x_j=(Pn+B)/Q\). The recurrence is \(B_0=0,\ B_i=3B_{i-1}+2^{A_{i-1}}\). The literal valuation-word guard is \(Pn+B\equiv Q\pmod{2Q}\), giving one source class \(n\equiv a\bmod 2Q\). To see sufficiency, reduce the final congruence successively modulo \(2^{A_i+1}\): later terms in the carry vanish and the remaining multiplier of the \(i\)-th numerator is a unit. Each earlier quotient is therefore odd as prescribed. The exact compatible pairs are
+For any valuation prefix \(w\) of length \(j\), let \(P=3^j,\ Q=2^{A_j}\), and \(B\) be the carry in \(x_j=(Pn+B)/Q\). The recurrence is \(B_0=0,\ B_i=3B_{i-1}+2^{A_{i-1}}\). The literal valuation-word guard is \(Pn+B\equiv Q\pmod{2Q}\), giving one source class \(n\equiv a\bmod 2Q\). For sufficiency at a prefix \(i<j\), reduce the final congruence modulo \(2^{A_i+1}\). The right side is 0, and the carry after the \(i\)-th numerator contributes exactly \(2^{A_i}\) modulo \(2^{A_i+1}\): its first new term is an odd multiple of that power, while every subsequent term vanishes. The multiplier \(3^{j-i}\) of the \(i\)-th numerator is a unit, so that numerator is \(2^{A_i}\) modulo \(2^{A_i+1}\). Thus every prefix quotient is odd as prescribed. The exact compatible pairs are
 \[
  (n,x_j)=(a+2Q\ell,\ b+2P\ell),\qquad b=(Pa+B)/Q .
 \]
