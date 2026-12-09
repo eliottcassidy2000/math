@@ -28,7 +28,7 @@ Choose \((a,b,ab)=(-1,3,-3)\). The three pairs of boundary roots have exactly th
     \#\left(P(\mathbb Z^2)\cap[-T,T]\right)
                    = O_P(T/\sqrt{\log T})\qquad(T\ge2).
 \]
-In particular its image cannot be \(\mathbb N\). Such a polynomial also cannot be injective on \(\mathbb Q^2\), without the bounded-below assumption: a nonconstant linear or quadratic rational slice has collisions (for a linear slice, use two distinct parallel slices with nonzero slope, each onto \(\mathbb Q\)); constant slices have collisions already.
+In particular its image cannot be \(\mathbb N\). Such a polynomial also cannot be injective on \(\mathbb Q^2\), without the bounded-below assumption: a quadratic slice has a rational reflection collision, and any constant slice has collisions already. In transverse degree one, choose two distinct slices with nonzero slope; each is onto \(\mathbb Q\).
 
 For the counting claim, scale the direction to a primitive integral column and complete it to a unimodular basis. Translating by a constant if necessary, assume nonnegative values. Write \(P=A(x)y^2+B(x)y+C(x)\), with rational polynomials. At any integer \(x\), \(A(x)\ge0\), and \(A(x)=0\) implies \(B(x)=0\). If \(A\equiv0\), then \(B\equiv0\) and the one-variable claim is immediate (a nonconstant bounded-below polynomial has positive even degree). Otherwise discard a finite set of \(x\)'s at a cost \(O(\sqrt T+1)\) values; in the remaining estimates use
 \[
