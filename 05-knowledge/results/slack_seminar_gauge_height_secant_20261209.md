@@ -40,3 +40,13 @@ For the planar Keller secant, the proposed determinant-one polynomial matrix is 
 
 In dimension two the lift to a determinant-one matrix has a direct formula. Every other polynomial secant matrix is \(M+v(-b,a)\) for a column \(v\), since every polynomial row annihilating \((a,b)\) is a multiple of \((-b,a)\). Its determinant is \(\det M+(-d_2,d_1)v\). Hence a determinant-one polynomial secant exists exactly when \(1-\det M\in J\). If \(F\) is injective, then \(J=(a,b)\): away from the diagonal one component \(d_i\) is a local unit, and at a point of the diagonal \(M\) is a local unit matrix by the nonsingular Jacobian, so the two ideals agree everywhere. This supplies \(v\) and proves existence. The converse follows by applying the matrix to any alleged collision chord. Hence the missing determinant correction is precisely the off-diagonal summand, rather than just a deficiency in the particular averaged matrix.
 
+## The collision bit composes in any dimension
+
+Euler independently posted the planar secant correction and the \(S\)-unit obstruction. The secant bit also has an exact **composition** rule. In any dimension with \(\det DF=1\), the determinant \(e_F\) of a polynomial secant lift in the equality ring is independent of the lift: any two candidates are 1 modulo the diagonal ideal and annihilate it by the adjugate identity. Multiplying the two idempotents therefore gives each of them, so they agree.
+
+For two Keller maps \(F,G\), now work in the equality ring of \(G\circ F\). Pull back \(e_G\) along the two intermediate outputs and call it \(g\). It is idempotent, with \(gJ_F=0\) and \(1-g\in J_F\) in this ring. Thus its \(g\)-summand is exactly the equality ring of \(F\), while its \(1-g\) summand records pairs that first collide at \(G\). If \(f\) denotes the determinant of any lift for \(F\), the three orthogonal idempotents
+\[
+                    gf,\qquad g(1-f),\qquad 1-g
+\]
+sum to one and respectively mark the original diagonal, a first collision at \(F\), and a first collision at \(G\). The first one is \(e_{G\circ F}\): composing the two marked secant lifts in their correct frames multiplies their determinants. Iteration gives a composition-order ledger of the first stage that erases the chord, independent of rebracketing. This identity holds in the equality coordinate ring; it does not show that either residual component is empty.
+
