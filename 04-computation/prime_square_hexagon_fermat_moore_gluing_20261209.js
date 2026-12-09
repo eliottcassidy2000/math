@@ -24,6 +24,10 @@ for(const qs of [[5],[25],[5,13],[5,17],[5,13,17]]){
 const pow=(b,e,m)=>{let v=1n;for(;e;e>>=1n,b=b*b%m)if(e&1n)v=v*b%m;return v};
 const leg=(p,q)=>pow(p,(q-1n)/2n,q)===1n?1:-1;
 const fs=[3n,5n,17n,257n,65537n];
+const isPrime=n=>{if(n<2||n%2===0)return n===2;for(let d=3;d*d<=n;d+=2)if(n%d===0)return false;return true};
+for(const p of [...fs,641n,6700417n,274177n,67280421310721n])a.equal(isPrime(Number(p)),true);
+a.equal(641n*6700417n,2n**32n+1n);
+a.equal(274177n*67280421310721n,2n**64n+1n);
 for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){a.equal(leg(fs[j],fs[i]),i<2?-1:1);a.equal(leg(fs[i],fs[j]),i<2?-1:1);}
 for(const p of [641n,6700417n,274177n,67280421310721n])a.deepEqual(fs.map(q=>leg(q,p)),p===641n?[-1,1,-1,-1,-1]:p===6700417n?[1,-1,-1,-1,-1]:p===274177n?[1,-1,1,1,1]:[-1,1,1,1,1]);
 console.log('Coxeter facets, CRT cycle moments and Fermat pairing signs: PASS');
