@@ -141,6 +141,33 @@ def main(path):
     print(f"{len(states)} profiles, {count} paired symbolic transitions, {len(x['seeds'])} actual seed pairs")
     keys=defaultdict(set)
     for a,d,b,W in rows: keys[a].add(d)
+    if x.get("reset"):
+        require(set(map(int,x["reset"]))==set(range(4,13)),"nine reset branches")
+        R={(a,d,b):W for a,d,b,W in rows}
+        for digit,L in x["reset"].items():
+            require(1<=len(L)<=3 and L[0][1]==int(digit),"bounded and independently chosen first residue")
+            s="F"
+            for a,d,b in L:
+                require(a==s and (a,d,b) in R,"reset chain")
+                s=b
+            require(s=="F","reset returns F")
+        def follow(s,P,L):
+            for a,d,b in L:
+                require(a==s,"execution state")
+                p=len(P[0])%2
+                P=expand(states[a],states[b],P,d if p==0 else 16-d,R[a,d,b])
+                s=b
+            return s,P
+        Fseed=next(P for a,P in x["seeds"] if a=="F")
+        for L in x["reset"].values():
+            follow("F",Fseed,L)
+        _,odd=follow("F",Fseed,x["reset"]["9"])
+        for L in x["reset"].values():
+            follow("F",odd,L)
+        print("all nine bounded resets on literal even and odd inputs")
+        if x.get("probe_4_10_5"):
+            _,P=follow("F",Fseed,x["probe_4_10_5"])
+            print(f"4,10,5 also expands literally to {len(P[0])}/{len(P[1])}")
     if x.get("closed"):
         require(all(keys[a]==set(range(4,13)) for a in states),"all nine residues close")
         print("CLOSED under all nine residues and both input parities")
