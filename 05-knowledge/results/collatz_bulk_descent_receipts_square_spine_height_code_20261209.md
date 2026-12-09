@@ -245,6 +245,50 @@ by a controlled additive remainder, as in the earlier
 [23-anchored unit-offset fork](chanpak_single_arc_offset_fork_20261205/README.md);
 the \(3/2\) factor alone cannot provide that.
 
+
+### The exact spacing of the height code, and a reason not to use it as an energy
+
+For \(m\ge2\), let \(B_m=\prod_{i<m}(1+2^{b_i})\) and
+\(r_i=\frac32(1+\epsilon_i)\). The *least difference between any
+two distinct heights* at width \(m\) is exactly
+\[
+ B_m(r_{m-2}-r_{m-1})
+   = 9\,2^{b_{m-2}-1}B_{m-2}.
+\]
+It is attained by the two single-one words at the final
+two sites; the gap is 72 already at width 2. For distinct
+popcounts, the gap is bigger than
+\(B_m(3/2-12/11)\), by the separation of the bands
+and \(e^{1/12}<12/11\); this exceeds the displayed candidate,
+which is \(<B_m(3/2)2^{-4}\).
+At the same popcount let \(i\) be the first differing place;
+then \(i\le m-2\). If \(i=m-2\), the last two digits must be
+\(10\) versus \(01\), and the common earlier product can only
+increase the gap. If \(i<m-2\), put \(x=2^{-b_i}\).
+After removing the common factors and the \(3/2\) powers,
+the gap is at least
+\[
+ (1+\epsilon_i)-\prod_{j>i}(1+\epsilon_j)
+ \ \ge\ \frac{16}{17}x-\frac{x}{3-x}\ >\ x/2.
+\]
+Here \(x\le1/16\), the product is bounded by \(e^{x/3}\), and
+\(e^u-1\le u/(1-u)\) for \(0\le u<1\).
+But \(x\ge4\cdot2^{-b_{m-2}}\); even before reinstating the
+\(3/2\) powers this gap beats the last-two candidate.
+Thus not even many coordinated bit flips can give a unit
+gap in this fixed-width register. A second additive channel
+would really have to enlarge it, not just choose smarter
+digits.
+
+The injective Hamilton height is an **address**, not a
+decreasing Collatz energy: on any common width,
+\(H(2^{j-1})>H(2^j)\) although the arithmetic even step
+\(2^j\to2^{j-1}\) lowers the seed. Both have a single one
+and \(r_{j-1}>r_j\). Keeping the decoded comparison
+\(y<x\) in the receipt is therefore essential. The count
+stores the address reversibly without substituting for the
+order relation used to certify the descent.
+
 ## 3. Square-sum microcosm: protect a route without rebuilding the board
 
 The archived [mod-seven construction](induced_square_forests_subdivisions_20261019/SUBDIVISION_MOD7_CONSTRUCTION.md)
