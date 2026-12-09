@@ -1,6 +1,6 @@
 # Chan–Pak: strong-order intervals, a return-ring decoder, and unused chord choices
 
-**Proved.** There are odd values with arbitrarily many consecutive strong orders. There are also odd values with arbitrarily many strong orders in steps of two **without any prescribed finite set of prime factors**. An explicit prime, \(5\,406\,020\,745\,259\), has strong witnesses at orders 33 and 35. The constructions vary the **size at one exact value**, rather than using nearby path counts or adding transitive vertices outside a strong component. The universal target assertion is not proved.
+**Proved.** There are odd values with arbitrarily many consecutive strong orders. There are also odd values with arbitrarily many strong orders in steps of two **without any prescribed finite set of prime factors**. Explicit primes have two, three, four and five certified strong orders, including a 54-digit prime at orders 135, 137, 139, 141 and 143. There are also literal chord flips that preserve the count and the same named spanning ring, independently in as many packets as desired. The constructions vary the **size at one exact value**, rather than using nearby path counts or adding transitive vertices outside a strong component. The universal target assertion is not proved.
 
 The [odd-cycle order-spectrum note](../chanpak_odd_cycle_order_spectrum_20261209.md) gives singleton padding and the prime/\(7p\) reduction. The [fixed-short fibres](../chanpak_short_fibre_interval_overlap_and_template_rigidity_20261209.md) vary counts at fixed order; the new theorem creates exact overlap at a number of orders growing without bound. The [three-slot reader](../chanpak_two_three_archive_20261115/verify_chan.py) and [permanent gap and delayed read](../chanpak_unit_gap_dyadic_gate_20261128/README.md) motivated keeping an unused coordinate. The [fixed-prefix seams](../chanpak_fixed_prefix_exact_gap_20261209/README.md) give residue placement near a target, which does not imply a fixed-height size lift. Primary sources: [Chan–Pak](https://arxiv.org/abs/2308.10214), [Grinberg–Stanley](https://arxiv.org/abs/2307.05569), [Busch](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v13i1n3).
 
@@ -34,8 +34,8 @@ For an outgoing-mask row, bit \(i\) means that the vertex beats vertex \(i\). Th
 |---|---|---:|---:|---:|
 | \(C\) | 2,4,1 | 3 | 12 | 33 |
 | \(D\) | 6,12,8,1 | 5 | 32 | 117 |
-| \(E\) | 14,20,24,18,1 | 15 | 108 | 369 |
-| \(F\) | 30,52,56,50,32,1 | 27 | 288 | 1269 |
+| \(E\) | 14,20,24,18,1 | 15 | 108 | 477 |
+| \(F\) | 30,52,56,50,32,1 | 27 | 288 | 1683 |
 | \(J\) | 30,60,56,48,32,1 | 17 | 224 | 1449 |
 | \(K\) | 50,124,121,113,96,64,1 | 25 | 548 | 4947 |
 | \(L\) | 26,12,185,48,98,195,143,27 | 425 | 6272 | 47817 |
@@ -61,7 +61,31 @@ Thus \(N_m=h^m+Q^m\) occurs at orders \(29m+2,29m+4,\ldots,31m+2\). The same \(\
 
 This also produces actual prime witnesses. With one coprime packet, one additional interior singleton and \(t=2\), formula (1) reads \(6Q-h=5\,406\,020\,745\,259\), prime by trial division through its square root, at orders **33 and 35**. The ordinary spectrum then includes all orders \(\ge33\); the strong spectrum need not include intervening order 34. The two atoms sizes cannot be swapped by relabeling, but the count does not depend on which is chosen. Their \(R_3\)'s are \(7\,548\,939\,496\,809\,711\) and \(16\,635\,515\,624\,475\,111\), so a second \(\mathcal F_1\) deliberately makes this invisible choice visible, via (2). For \(m\) packets, the retained \(R_3\) is a product of the two values with exponents \(m-k,k\).
 
-## 3. What orders and unused arcs mean
+**More prime fibres.** Write \(s\) for additional transitive interior singletons, and let \(m\) count coprime packets. Our [replay](replay.cjs) supplies recursive primality certificates using complete factorizations of \(N-1\) and order witnesses; no probabilistic test is used for the claims. The first line instead uses trial division. Every order in each displayed list has an explicit strong witness.
+
+| \(m,s,t\) | prime \(N=(3-2^t)h^m+(2^t-1)2^sQ^m\) | strong orders certified |
+|---|---:|---|
+| 1,1,2 | 5406020745259 | 33,35 |
+| 2,0,2 | 2435422505232222742718663 | 61,63,65 |
+| 3,5,1 | 23406127620002490659411008494052794733 | 94,96,98,100 |
+| 4,12,6 | 170061739839360949871145091461842079656615424268940243 | 135,137,139,141,143 |
+
+## 3. A truly unused chord that can be switched at every packet independently
+
+The two strong order-eight atoms
+\[
+ U=(82,108,105,177,38,193,152,23),\qquad
+ V=(82,108,73,177,38,197,152,23)
+\]
+differ only on the chord joining vertices 2 and 5. Both preserve the same ordered ascending Hamiltonian cycle. They are not merely relabelings: \(U\) has 11 induced transitive 4-vertex subtournaments, \(V\) has 10. Nevertheless they have the **same whole slot polynomial**
+\[
+ R_x=x^8+40x^6+296x^4+320x^2.
+\]
+Indeed for a tournament of order eight, the odd-cycle formula gives degree eight with leading coefficient 1 and only the remaining exponents 6,4,2; each odd cycle reduces degree by its length minus one. The DP verifies the matching values \(657,8832,62577\) at \(x=1,2,3\), which determine those three coefficients (divide by \(x^2\) and interpolate in \(x^2\)). So the chord remains invisible under **any** sequence of ordinal attachments and return-ring wrappers, by multiplicativity and (2).
+
+In particular one can have both kinds of freedom in one construction: use \(m\) unit-size packets and \(b\) neutral chord packets, then one return. This gives exactly \(10935^m657^b+(2^{19}3^7)^m8832^b\) at *every* order in \([24m+8b+2,25m+8b+2]\). At each of those orders choose the size assignments once and use a Hamiltonian path in each block following the common ascending backbone. The \(b\) named chords are outside the resulting named spanning ring and can be flipped independently; all \(2^b\) completions are strong and have that count. In addition, the ordered strong components after removing the two marked terminals distinguish the \(U,V\) choices up to marked isomorphism. This separates genuinely unused chords from the arcs that control size or height, rather than assuming all unused comparisons are harmless.
+
+## 4. What orders and unused arcs mean
 
 * **Ordinary**: if \(q\) is realizable, the least order exists and every larger order is available by source or sink padding. There is no largest ordinary order. This padding is not counted in the strong intervals above.
 * **Strong**: by Busch the minimum of \(H\) at order \(n\equiv0,1,2\pmod3\) is respectively \(3\cdot5^{(n-3)/3},5^{(n-1)/3},9\cdot5^{(n-5)/3}\) (for \(n\ge3\)). Hence a prescribed strong count has a finite order window. For the explicit prime above, this gives an upper order **55**. There is also a lower order **19**: the exact six-vertex maximum is 45 (verify all tournaments, or all strong ones by pinning a spanning cycle and check nonstrong products). Divide 18 ordered positions into three six-vertex groups; for each set partition there are at most \(45^3\) intra-group path choices, even before requiring the group junctions. The resulting bound \(18!/16^3=1\,563\,079\,518\,000\) also rules out all smaller orders by ordinary padding. So its current proved strong extremes lie within \([19,33]\) for the minimum and \([35,55]\) for the maximum, not claimed exact.
