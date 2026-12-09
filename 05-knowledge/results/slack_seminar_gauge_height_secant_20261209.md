@@ -28,3 +28,15 @@ One can get a **larger exact debt while preserving the same finite charts and li
 
 Here the hypotenuse is exactly \(C=5p^{Lj}\), and the rational reduced denominator is \(C^2\). The single-prime debt of \(C\) is exactly \(\log C-\log(5p)=\tfrac12\log(C^2)-O_p(1)\). A finite-shadow construction can therefore miss either a height supported on mostly fresh primes or a macroscopic depth in one fixed supporting prime. This is a pinpointed obstacle to controlling height from finite views alone, not an abc counterexample.
 
+## Two follow-up obstructions: constant support and the determinant-one secant
+
+The two constructions charging the even leg \(B\) and the hypotenuse \(C\) separately cannot be combined by keeping both supports in one fixed finite prime set \(S\). In a primitive Pythagorean triple \(B=2uv,\ C=u^2+v^2\), that would make \(u,v,C\) all \(S\)-units (include 2 if necessary). Then \((v/u)^2+C(-1/u^2)=-1\), or equivalently
+\[
+       - (v/u)^2+C/u^2=1 ,
+\]
+is an \(S\)-unit equation. The [classical \(S\)-unit finiteness theorem](https://pub.math.leidenuniv.nl/~evertsejh/publications.shtml) leaves finitely many \(v/u\), hence finitely many primitive triangles. This requires a common *fixed* support, not merely bounded numbers of prime factors that can vary.
+
+For the planar Keller secant, the proposed determinant-one polynomial matrix is exactly an injectivity test, not just a sufficient guess. Work in \(R=\mathbb C[x,y,x',y']\), put \(a=x'-x,b=y'-y\), and let \(J=(d_1,d_2)\) where \(d=F(x',y')-F(x,y)\). Take a polynomial divided-difference matrix \(M\) with \(M(a,b)^\top=d\) and \(M|_{\Delta}=DF\). Write \(e=\det M\bmod J\). The adjugate identity gives \(ea=eb=0\bmod J\). Also \(\det M-1\in(a,b)\) for a Keller map. Thus \(e(e-1)=0\). It is literally the idempotent that is 1 on the diagonal and 0 on the off-diagonal collision locus. This is the usual reduced [Bézoutian viewpoint](https://arxiv.org/abs/2005.09797) written as a gluing bit in the two-point ring.
+
+In dimension two the lift to a determinant-one matrix has a direct formula. Every other polynomial secant matrix is \(M+v(-b,a)\) for a column \(v\), since every polynomial row annihilating \((a,b)\) is a multiple of \((-b,a)\). Its determinant is \(\det M+(-d_2,d_1)v\). Hence a determinant-one polynomial secant exists exactly when \(1-\det M\in J\). If \(F\) is injective, then \(J=(a,b)\): away from the diagonal one component \(d_i\) is a local unit, and at a point of the diagonal \(M\) is a local unit matrix by the nonsingular Jacobian, so the two ideals agree everywhere. This supplies \(v\) and proves existence. The converse follows by applying the matrix to any alleged collision chord. Hence the missing determinant correction is precisely the off-diagonal summand, rather than just a deficiency in the particular averaged matrix.
+
