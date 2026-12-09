@@ -52,3 +52,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 **Next session on main.** The [inheritance ledger and exact bridges](prior_ideas_inheritance_and_exact_bridges_20261208.md) records which earlier constructions are inherited, sharpened, or retained separately. The [#50 reduced-denominator deficit](erdos50_reduced_denominator_deficit_20261208.md) turns the prime-star marks into a sharper necessary budget at rational non-anchors. At (3/4), the next gate is a landing-conditioned bound on the small-prime part of the reduced denominator, not another unconditional mean.
 
 - [Golden ramification, Petersen sensing, and an integral pentagon](golden_petersen_nemenyi_integral_pentagon_20261209.md): exact folded lattice, golden collision depth, 3+2 stress charts and a local Frobenius compatibility test.
+
+- [Golden and Petersen foundations, with an exact holonomy detector](golden_petersen_foundations_and_holonomy_20261209.md): Moore saturation, interpolation ranks, ramified Frobenius obstruction, and a projective-plane overlap whose determinant-one twist survives six face checks.
