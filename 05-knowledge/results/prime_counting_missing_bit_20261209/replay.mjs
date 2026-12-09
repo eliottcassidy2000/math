@@ -49,3 +49,24 @@ for(let r=1;r<=8;r++){
 }
 console.log("n, pi(n), integer baseline, E(n), W on sample squares",tab);
 console.log("doubled rails, unit-speed ledger and whole-tree memory passed");
+
+
+const mod=(x,M)=>((x%M)+M)%M,Ap=[new Int32Array(L+1),new Int32Array(L+1)];
+for(let x=1;x<=L;x++)for(let i=0;i<2;i++)
+ Ap[i][x]=Ap[i][x-1]+Number(x>=3&&!comp[x]&&x%4===1+2*i);
+const BB=x=>1+Ap[0][x]+Ap[1][x]-D[x];
+function reports(x,M){return Ap.map(P=>mod(2*P[x]+1-BB(x),M));}
+let got=[2,3],cells=0;
+for(let k=2;4**(k+1)<=L;k++){
+ const left=4**k,right=4**(k+1),h=2**k*k*k,M=4*2**k*pow2(k);
+ ck(Ap.every((A,i)=>A[left]===got[i]),"common shell anchor");
+ for(let a=left;a<right;){
+   const b=Math.min(a+h,right),p=reports(a,M),q=reports(b,M);
+   for(let i=0;i<2;i++){const v=mod(q[i]-p[i]+BB(b)-BB(a),M);
+     ck(v%2===0&&v/2===Ap[i][b]-Ap[i][a],"class-specific unwrapping");got[i]+=v/2;}
+   ck(bit(D[b],M)===0&&D[b]>=-M&&D[b]<M,"thin-grid barrier at finite knot");
+   for(let x=a;x<=b;x++)ck(D[a]-(BB(x)-BB(a))<=D[x]&&D[x]<=D[b]+(BB(b)-BB(x)),"monotone interpolation");
+   cells++;a=b;
+ }
+}
+console.log("thin class-history and barrier checkpoints passed",cells);
