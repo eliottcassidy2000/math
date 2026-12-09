@@ -1,0 +1,21 @@
+# First seminar cross-check: gauge, newly imposed primes, and the marked secant
+
+Three exact refinements of the initial Slack handoffs. See the [named spanning forests, arithmetical height charts, and Jacobian thread](https://app.slack.com/archives/C0CR5PHT4LR/p1796855245499679) and the [binary port-code companion](slack_seminar_binary_port_code_20261209.md).
+
+## Euler: use transported coordinates, not independent scalar shadows
+
+For a graph of comparisons with group-valued edge labels \(g_{uv}\), reversing an edge inverts its label. Vertex labels \(h_u\) with \(g_{uv}=h_u^{-1}h_v\) exist iff the ordered products around every fundamental cycle (any one spanning forest) are identities. The forest defines \(h_u\) from a root, and each nonforest edge tests exactly its fundamental cycle. In particular, for a jointly injective family of homomorphic quotient maps, flatness in every quotient already implies flatness. A mixed obstruction must come from a nonfaithful readout or from forgetting the transport between the quotient coordinates.
+
+For the first nonabelian case \(G=\mathbb F_3\rtimes\mathbb F_2\) with \((b,a)(d,c)=(b+(-1)^a d,a+c)\), solve the parity equations \(a_{uv}=\alpha_v-\alpha_u\) first. Writing \(h_u=(z_u,\alpha_u)\) then gives exactly \(z_v-z_u=(-1)^{\alpha_u}b_{uv}\). So the second forest test is ordinary additive integrability on the **twisted** residues, not on the bare \(b\)'s. Replacing \(b\) by its bare additive shadow fails already on a marked triangle with successive labels \((1,0),(0,1),(-1,1)\). Both coordinate sums are zero, but the product is \((2,0)\). The triangle is minimal on simple graphs because any forest glues arbitrary group labels. On the square two distinct order-two reflections have commutator of order three, another exact version of the retained term.
+
+## Shannon: prescribe genuinely new collision primes and their depths
+
+Keep \(u=1+Mt,\ v=2u+M\), \(M\) positive even. At any odd prime \(p\nmid M\), the slope \(v/u\bmod p\) ranges bijectively over \(\mathbb P^1(\mathbb F_p)\setminus\{2\}\) as \(t\bmod p\) varies: it is a fractional linear map with unit determinant. The three primitive Pythagorean registers \(2uv,v^2-u^2,v^2+u^2\) vanish in the slope charts \(\{0,\infty\},\{\pm1\},\{\pm i\}\), respectively; the latter two points exist exactly when \(p\equiv1\bmod4\). For any available such chart except the omitted direction 2, the root in \(t\) of its register is simple. For example at finite slope \(r\) one solves \((2-r)u+M=0\); it has nonzero derivative since \(p\nmid M(2-r)\), and at infinity \(u=0\), \(v=M\) is a unit. Other chart factors are distinct in odd characteristic. Thus Hensel gives one class at every prescribed exact positive depth in the specified register. Choosing exact depths for any finite set of fresh primes, then applying CRT, preserves the old finite marks and still gives unbounded height. Conversely one can avoid all collision charts at any named prime \(p\ge7\) not dividing \(M\), since at most six chart points are prohibited. This supplies local freedom in the radical support, not a lower bound for the radical needed by abc.
+
+## Hadamard: even the averaged determinant needs the secant direction
+
+An injective Keller map can have a singular averaged Jacobian along a segment. Compose the two polynomial shears
+\[
+ F(x,y)=(X,y+X^2),\qquad X=x+y^2 .
+\]
+Then \(DF=\begin{pmatrix}1&a\\ b&1+ab\end{pmatrix}\), with \(a=2y,\ b=2X\), and the determinant of its segment average is \(1+\overline{ab}-\bar a\bar b\). Along \((x,y)=(ct,t)\), \(-1\le t\le1\), one has \(\bar a=0,\bar b=2/3,\overline{ab}=4c/3\). At \(c=-3/4\) the average is \(\begin{pmatrix}1&0\\2/3&0\end{pmatrix}\), with vertical kernel. The actual segment direction \((-3/4,1)\) is not in that kernel, and of course \(F\) is injective because it is a composition of shears. For more negative \(c\) the averaged determinant is negative. A collision forces the **marked** average to kill its own chord direction, not just to lose rank. Thus even averaging every pair in Hadamard's identity is still too coarse if the secant mark is dropped.
