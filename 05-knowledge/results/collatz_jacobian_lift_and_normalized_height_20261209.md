@@ -57,6 +57,10 @@ This improves the earlier elementary sliding-width exponent 0.03480065... with a
 
 For each fixed m, use the optimal word-count tilt z=α/(1−α) in V_N, independently of the near-one tilt used for H_N. With h_*=−α log_2α−(1−α)log_2(1−α)=0.9499555... this gives V_N(m)=O_(n,m,ε)(N^(h_* log_4 3+ε)). Thus under a surviving address the lifted orbit spends density zero of its time in every compact transverse band y≥1/m. This is escape **in visit density**, not a statement that y_j tends to zero pointwise. It is also not a contradiction: a true descent needs P_j H_j<n, whereas the entire conditional calculation assumed P_j≥1.
 
+### A finite doubled-horizon version
+
+The same estimate through N holds if one knows coefficient survival and nonrepetition only through time 2N, provided N≥2 and n+N/3≤2^(N−1)/N. Indeed, use the word-count estimate for m≤Q=(2^N−1)/H_N: then L≤N and windows from i<N end before 2N. For m>Q the trivial V_N(m)≤N bounds the remaining layer-cake contribution by N/Q≤1 under the displayed condition. Adding that constant leaves the same self-consistent inequality with n+1 instead of n. This makes the condition usable as a finite-height test for an individual surviving prefix, without assuming anything about its unobserved future.
+
 ## 3. Planar 3 versus solid 5: the actual thing that glues is curvature
 
 For a regular {p,q} surface map, p edges per face and q faces at each vertex, the angle defect at a vertex in turns is
