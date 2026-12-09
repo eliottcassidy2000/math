@@ -126,3 +126,8 @@ For the ternary witness the two histories agree for 12650 symbols, and the next 
 - A strong 9-vertex tournament with outgoing row masks \(182,332,248,225,74,210,1,82,253\) has 999 Hamiltonian paths, checked by exact subset DP. An ordered join of two copies has \(999^2=998001\) paths; that join is not strong. This gives a literal finite tournament count equal to the reciprocal's block period, separate from the near-de Bruijn comparison board and not a new Chan–Pak interval result.
 
 The reusable distinction is between **period width**, **what a digit chart sees**, and **which relations the chart loses**. The cubic reciprocal makes each of the three measurable on the same carrier, and the seam is small enough to transport explicitly between decimal carries, a binary amplitude stencil, a tournament constraint and a digit-cube quotient.
+
+
+## Proof-transfer continuation
+
+[The 998001 workshop](../decimal_998001_proof_transfer_workshop_20261209/README.md) constructs the two reflected cube totals with a finite residue atlas, computes their quadratic and linear counting terms, and combines a sharp forbidden-suffix count with interchangeable digit blocks. It also gives the sparse graph at an old-lap lag and the exact count on the dominant boundary strip.
