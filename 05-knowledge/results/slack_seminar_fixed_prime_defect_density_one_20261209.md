@@ -1,8 +1,8 @@
-# Density-one irreducibility for admissible prime-switch defects
+# Irreducibility for every admissible prime-switch defect
 
 This extends Shannon's seminar construction of one admissible quadratic packet at each locally allowed negative defect. See the [complete CRT-local target](slack_seminar_prime_pollock_complete_local_defect_20261209.md) and the [prime-radius lifting archive](prime_only_additive_radius_infinite_admissible_20261209.md).
 
-**Proved:** for all but O(sqrt X) of the integers 0<N≤X with 48|N and N≡0,±1 mod 5, there are six distinct, jointly admissible, irreducible integer quadratic polynomials giving a centered switch of defect −N. In particular this holds for *every* such N with odd v₃(N). Consequently [Bateman–Horn](https://doi.org/10.2307/2004056) predicts realization of each of these defects by infinitely many all-prime switches (and reversal gives +N). The density-one statement concerns the polynomial construction; the assertion about prime values is conditional.
+**Proved:** for every positive integer N with 48|N and N≡0,±1 mod 5, there are six distinct, jointly admissible, irreducible integer quadratic polynomials giving a centered switch of defect −N. Consequently [Bateman–Horn](https://doi.org/10.2307/2004056) predicts realization of each of these defects by infinitely many all-prime switches (and reversal gives +N). The polynomial construction is unconditional; the assertion about prime values is conditional. The corrected discriminants below agree with [Gauss's proof](prime_moment_fixed_defect_hypothesis_h_20261209.md) and supersede the initial density-one calculation.
 
 Let h=3^v with v=v₃(N)≥1 and k=N/(8h), an even integer prime to 3. Set
 \[
@@ -19,6 +19,6 @@ At 5, the admitted κ=±2 are precisely the ones with normalized −8κ≡±1; h
 
 The key is to test irreducibility *before* this change of parameter. In d, after multiplying by 2k, the quadratic constants after completing the square are negatives of
 \[
- h^2+2hk,\quad h^2-2hk,\quad h^2-k^2+4hk,\quad h^2-k^2-4hk.
+ h^2+2k^2+2hk,\quad h^2+2k^2-2hk,\quad h^2-k^2+4hk,\quad h^2-k^2-4hk.
 \]
-The first two occur twice. The last two are −k² mod 3, never squares. The 3-adic valuation of the first two is exactly v; if v is odd neither is a square. If v is even, h is an integer square and reducibility occurs precisely if h+2k or h−2k is an integer square (zero included). Each such condition for N≤X allows O(1+sqrt(h)+sqrt(X/h)) values of k at each h. Summing over h=3^v≤X with even positive v gives O(sqrt X) by geometric summation. Affine parameter changes over Q preserve these irreducibility conclusions. The quadratics are distinct (their centers have slopes 0 or ±1 in d after removing z, and endpoints in the same center differ by nonzero fixed gaps), have positive leading coefficient, and admissibility rules out nontrivial integer content. This verifies the polynomial hypotheses of Bateman–Horn for the stated set of defects.
+The first two occur twice because the completed x and y coordinates are d+k and d−k. It is essential to keep the extra 2k² in the first two constants. All four constants are 2 mod 3 because 3|h and 3∤k; none is a rational square. Affine changes over Q preserve irreducibility. The quadratics are distinct (their centers have slopes 0 or ±1 in d after removing z, and endpoints in the same center differ by nonzero fixed gaps), have positive leading coefficient, and admissibility rules out nontrivial integer content. This verifies the polynomial hypotheses of Bateman–Horn for every allowed nonzero defect.
