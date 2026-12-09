@@ -89,3 +89,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - [Two-track square-sum clocks](slack_seminar_square_sum_two_track_histograms_20261209.md): exact lengths and independently marked odd and even root slots, with a mixed-precision Smith test.
 - [Raw opposite-class transport](slack_seminar_square_sum_opposite_class_raw_reserve_20261209.md): exact square-sum root counts with disjoint parity-track supports.
+
+- [Raw square-sum histogram classification](slack_seminar_square_sum_arbitrary_raw_track_reserve_20261209.md): any two reserve classes suffice, giving an exact support-sensitive test for all sufficiently long paths.
