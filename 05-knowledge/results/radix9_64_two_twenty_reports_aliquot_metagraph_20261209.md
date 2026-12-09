@@ -30,6 +30,18 @@ The actual ten-node partition is **not** a state space for the uniform single-ti
 \]
 One simultaneous Markov refinement (old label plus multiset of neighbor labels) gives **40** labels, exactly the reflection orbits on the 64 tilings, and then stabilizes. This is the minimum exact refinement of the ten-node report for uniform single flips: any partition refining the names with well-defined neighbor probabilities must separate distinct first profiles; the 40 reflection classes suffice by symmetry. Complement alone produces a different refinement (38 states).
 
+### New finite frontier: does exact repair always recover the reflection orbit?
+
+I also computed the entire local-response refinement at orders 6 and 7, without using approximate tournament hash keys. Enumerate each new unseen representative by its directed Hamilton paths: each path gives another mask of the same node, and reversing the path in the converse gives its reflected mask. This labels precisely the merged-node fiber. Refine by the previous state together with the sorted list of all its one-bit neighbor states.
+
+| Order | Initial merged nodes | After one refinement | After two refinements | Reflection orbits |
+|---|---:|---:|---:|---:|
+| 5 | 10 | 40 | 40 | 40 |
+| 6 | 34 | 512 | 544 | 544 |
+| 7 | 272 | 16154 | 16640 | 16640 |
+
+Each last column is independently computed by Burnside from the fixed-path bit reflection. Since reflection preserves the input labels and adjacency, it can never be separated by this process. The equal counts certify that **every exact single-flip Markov refinement through order seven has to preserve the whole reflection orbit**, not just a marginal statistic. Whether this persists at all larger orders is an open target of this note; a genuinely indistinguishable pair not related by reflection would refute it.
+
 **The failure persists in all orders \(n\ge5\).** At order six the same exact test already fails for masks 1 and 3: their common canonical node is 1026, and the respective lists are
 \[
  (1024,1026,1032,1032,1041,1043,1105,1105,1154,1157),\quad
