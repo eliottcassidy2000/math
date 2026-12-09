@@ -4,6 +4,7 @@ This map merges the research threads developed together on December 8 with the n
 
 | Thread | Where the work lives | What to retain or try next |
 |---|---|---|
+| Fermat Farey certificates and Berggren rails | [Dot-labeled Farey edges, a gap-one theorem and an axis fence](fermat_farey_edges_and_berggren_leg_fence_20261209.md) | A unimodular edge certifies compositeness; run-length replay finds alternate routes while local guards bound their first possible offset. |
 | Platonic dual completion, mixed Pollock, and Ogg | [Cube frame, rooted tournament ports and supersingular pair counts](platonic_dual_five_mixed_pollock_ogg_20261209.md) | Distinguish both 3-to-5 specialization types; all solid-number pairs except cube–cube cover every congruence. |
 | Primitive equal-power diagonal | [Exact minima through exponent seven and a quartic tangent curve](equal_powers_diagonal_minima_and_tangent_quartics_20261209.md) | Distinguish common-sum and max-base objectives; two successive signed moments give an infinite primitive quartic family. |
 | Paley 3→27, Moore seven, and pyramidal sums | [Seven-vertex tournament link and exact local Waring classification](paley27_moore_seven_pyramidal_pollock_20261209.md) | The (1,3,3) closure gives count 99 and a three-flip local Moore repair; a separate congruence theorem finds all two-summand obstructions. |
