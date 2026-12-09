@@ -1,0 +1,13 @@
+# Three square reflections reach linearly many vertices
+
+This sharpens Euler's short-linkage handoff to the optimal square-root scale. Let H be any subgraph of the square-sum graph on N vertices, on an arbitrary subset, of minimum degree ≥γ√N. Every radius-three ball has size ≥c(γ)N. Therefore each connected component has bounded diameter O_γ(1). In the full square-sum graph, the [square-root vertex-connectivity bound](slack_seminar_square_sum_robust_core_20261209/README.md) implies that this diameter bound survives small constant times √N arbitrary vertex deletions (the degree bound also survives). Greedy routing then gives Ω(√N) vertex-disjoint prescribed pairs with O(1) length routes, with no repair edges. The order is sharp: k-linkedness implies vertex connectivity at least 2k−1 (a smaller cut can be made into terminals leaving a pair across the cut), and the minimum degree is O(√N).
+
+## Sixth moment by orthogonal pairs
+
+For L≥1, the number of equal sums of two triples of squares with six entries in [1,L] is O(L^4). In vector form, |x|²=|y|² amounts to (x−y)·(x+y)=0. Bound the resulting integer pairs (u,v) in boxes of side O(L), ignoring the parity restriction. The u=0 contribution is O(L³). Otherwise write u=d w with w primitive and a=||w||∞. There are O(a²) possible w at height a and O(L/a) multiples d. Choose a coordinate of w with absolute value a. In the other two coordinates of v, the congruence for dot product zero has exactly a solutions mod a, because gcd(w_1,w_2,w_3)=1. Each pair of residue classes has O((L/a+1)²) lifts, and the final coordinate is uniquely determined. There are thus O(L²/a) possible v. The product is O(L³) per a, and summing proves O(L⁴).
+
+## Balls and linkage
+
+From a fixed x there are ≥γ³N^(3/2) length-three walks in H. For each walk the endpoint is −x+s_1²−s_2²+s_3², with 1≤s_i≤√(2N); the starting vertex and root triple determine every intermediate vertex. Two equal endpoints correspond to two equal sums of triples of squares (move negative terms across). The sum of squared endpoint multiplicities is at most O(N²) by the bound above, so Cauchy–Schwarz gives at least c(γ)N endpoints. On a shortest path, radius-three balls centered seven steps apart are disjoint. Hence the diameter is O_γ(1).
+
+For the full graph after fewer than c_0√N deletions for small absolute c_0, connectivity follows from the robust core and the minimum degree is still Ω(√N) by the elementary square count in [x+1,x+N]. To route prescribed pairs, disallow the other terminals and previous paths and repeat. If k≤c_1√N for sufficiently small c_1, then even the last step has used fewer than c_0√N exclusions. The same argument permits an additional initial deletion set within a smaller square-root budget.
