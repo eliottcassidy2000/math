@@ -1,0 +1,27 @@
+# Bounded-degree square-sum repair with a protected path system
+
+Extend [Euler's all-endpoints matching repair](slack_seminar_square_sum_matching_repair_hamilton_connected_20261209.md), the [robust random completion](slack_seminar_square_sum_robust_random_completion_20261209.md), and [the accessible ports perspective](https://github.com/eliottcassidy2000/math/commit/2361591c). A prescribed path is treated as one solid block: rotations may reverse it or move it to a new position but cannot split it.
+
+**Theorem.** Fix \(\gamma>0\) and a fixed spanning square-sum subgraph H with minimum degree at least \(\gamma\sqrt N\). Add \(D(\gamma)\) independent uniform perfect matchings, using a discarded dummy for odd N. With probability \(1-\exp(-\Omega_\gamma(N))\), the same repair works simultaneously for:
+- any deleted vertex set Z;
+- any vertex-disjoint family \(\mathcal P\) of prescribed paths in \([N]\setminus Z\), with \( |Z|+|\bigcup_{P\in\mathcal P} V(P)|\le(\gamma/2)\sqrt N\).
+
+The repaired graph, with the prescribed edges adjoined, has a Hamilton cycle after the deletions that carries every edge of every path as a consecutive block. If the prescribed edges already belong to the repaired graph, no extra edges are needed. An artificial extra path consisting of \(xy\), disjoint from the other protected blocks, can be removed at the end to realize the designated spanning path from x to y. No claim is made that the repair edges have square sums.
+
+## Fix the deleted vertices and protected blocks
+
+Call a vertex ordinary if neither deleted nor marked in \(\mathcal P\), and write W for the ordinary set. In the auxiliary graph, ignore nonprescribed edges touching internal block vertices and ignore edges between separate marked vertices. Keep all H-edges between ordinary vertices and from a block endpoint to an ordinary vertex. Every ordinary vertex and block endpoint still has at least \((\gamma/2)\sqrt N\) H-neighbors in W. The [Fourier expansion estimate](slack_seminar_square_sum_linear_rotation_core_20261209.md), using these edges for its lower degree count, gives
+\[
+ |N_W(U)|>6|U| \quad\text{if }1\le |U|\le c_\gamma N
+\]
+for any set U of ordinary vertices or block endpoints. Here \(N_W(U)\) uses the current auxiliary graph but the estimate needs only the H-edges into W. In particular ordinary components are linearly large. First connect the graph induced on W by the available random pairs. Each protected block already has H-edges from its endpoints to W.
+
+An admissible path contains each prescribed block either in its entirety, in either direction, or not at all. Choose a longest admissible path; it has an ordinary vertex, and its endpoints are ordinary or block endpoints. Rotate with one endpoint fixed and only use **ordinary pivots**. The cut edge cannot be protected since one of its ends is ordinary, so every rotated path is still admissible. Let U be the resulting set of other endpoints. Every neighbor in W of U is on the path, since an outside ordinary vertex would extend an admissible path. Apart from the fixed endpoint, such a neighbor must be in U or an original-path neighbor of U: otherwise no original incident path edge could ever be broken there (the first break would expose that vertex or its original neighbor as a reachable endpoint), and pivoting at the ordinary neighbor would then expose its other original neighbor as a reachable endpoint. Thus \(|N_W(U)|\le3|U|+1\), and \(|U|>c_\gamma N\). All but \(O_\gamma(\sqrt N)\) of U are ordinary. The same argument applies again with each reachable ordinary endpoint fixed.
+
+Hence if no admissible spanning cycle exists there are \(\Omega_\gamma(N^2)\) useful missing ordinary–ordinary pairs. Each closes one of the rotated paths into a cycle carrying all its blocks. If there is any ordinary vertex outside that cycle, use the connectivity of the ordinary graph to attach an outside ordinary vertex to an ordinary vertex on the cycle and break a nonprotected cycle edge there. If all ordinary vertices are already on the cycle but a block is missing, attach one whole block using an endpoint's H-edge to an ordinary vertex on the cycle and similarly break a nonprotected edge. Either operation makes a longer admissible path. If nothing is missing, the desired cycle is already complete.
+
+## Uniform bounded-degree repair
+
+For each fixed choice of Z and \(\mathcal P\), exposing only the first \(\delta N\) pairs per matching loses at most \(O(\delta N^2)\) useful pairs by removing already exposed vertices, plus \(O_\gamma(N^{3/2})\) by excluding marked or deleted vertices. A sufficiently small fixed \(\delta\) leaves a positive conditional probability of progress at each reveal, in both the ordinary connectivity stage and the protected path stage. A sufficiently large fixed D gives more than \(N+O_\gamma(1)\) progress events with failure probability \(\exp(-\Omega_\gamma(N))\), by binomial lower-tail domination. At most that many events suffice, since ordinary components are linearly large and each later event lengthens a longest admissible path or closes it spanning.
+
+There are at most \(\exp(O_\gamma(\sqrt N\log N))\) choices of the small deleted and marked sets, the order inside the marked paths, and their partition into blocks. A union bound proves the simultaneous assertion. The marked-system budget is in vertices: it ensures every admissible endpoint retains the needed degree into ordinary vertices, not just degree into the union of all blocks.
