@@ -66,3 +66,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Hidden overlap bit and prime-knot mixed trace](missing_bit_prime_knot_mixed_trace_20261209.md): one bit at each precision, saturated gluing, rational prime baseline and an RH-equivalent knot test.
 
 - [Square-knot RH bit and the eighth wedge](square_knot_rh_bit_eighth_wedge_39_20261209.md): modular band unwrapping on squares, 59 joint signatures on 64 tilings, and one minimal quadratic discriminator.
+
+- [Prime square–hexagon glue and the first Moore turn](prime_square_hexagon_fermat_moore_gluing_20261209.md): Coxeter cell, spectator square-class transport, hidden F5 nonsquares, exact rail odd girth and envelope four-cycle count.
