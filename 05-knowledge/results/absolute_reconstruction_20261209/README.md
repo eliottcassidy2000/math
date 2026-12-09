@@ -61,6 +61,8 @@ The lower lane needs less: effective abc bounds every vanishing nondegenerate th
 
 ## Next sessions: what would change the ledger
 
+Follow-up: [cyclic period fields and simple groups](../absolute_cyclic_marked_simple_groups_20261209/README.md) identifies the exact marked Artin contrast and the scalar no-pole inequality left over; in degree eleven, same ramification costs and the same cyclic sector give different simple monodromy. See the concurrent [marked modular triangles](../marked_modular_triangles_and_monster_exponents_20261209.md) for the integral congruence mechanism.
+
 - First priority: a rank-two comparison with a single integral lattice and small **nonzero** determinant after the explicit primitive-contact and ramification costs. Search actual theta/Stepanov compositions and possible effectivity of the section construction; do not substitute a local jet identity or another pure height reformulation.
 - Test the same construction on the elliptic model with both ordinary and supersingular primes, preserving its linked F/V arms through local comparisons. On a finite nonabelian Artin sample demand a genuine full-group positivity witness, not an average over restrictions.
 - On the first non-toric mixed example compare common cocycles plus marked metrics, and seek an effective complexity bound. Aim to generate the exceptionally small-height flags needed for the exact finite Skolem search, rather than a bound only on their number.
