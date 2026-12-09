@@ -122,6 +122,20 @@ assert count(board(8,2094616)) == 63 and strong(board(8,2094616))
 assert count(board(8,3617)) == 343
 ```
 
+
+### Full order-eight check through 73
+
+An independent capped cycle census over all \(2^{21}\) spine masks gives the exact strong order-eight support and presentation counts:
+ 
+| \(H\) | 45 | 49 | 51 | 53 | 57 | 59 | 61 | 63 | 65 | 69 | 71 | 73 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| masks |225|49|204|318|171|236|244|126|195|414|284|803|
+| possible numbers of pairs |0,1,2|4|0,5|0,4,6|2,8|4|0|0|0,7|0,5,6|4,5|0,2,4,6,8|
+
+There are no triple packs on eight vertices. In the capped replay, generate all odd cycles once, rooted at their least vertex; when a new one is found add two plus four for each earlier disjoint cycle. Stop as soon as the sum exceeds 73, since later additions are nonnegative. This gives the same quantities as the subset census with substantially less work on large counts. The table shows the contrast between 49 and 63 on eight vertices: all \(49\)-path boards there have four disjoint pairs, while all \(63\)-path boards there have none. At order seven, 49 also has a pairwise-intersecting realization, so it is the **order and height together** that force the packing arrangement.
+
+Across all orders, the attainable odd totals at most 73 that force a pair are exactly \(29,35,41,43,55,57,59,67,71\). A tournament with two nontrivial strong components already has a disjoint pair across them, so adding such components cannot remove any of these obstructions.
+
 ## What remains of the nonconstructive program
 
 The first useful relaxation is **quadratic**, not linear: look for support of \(c_1+2c_2\) over tournaments with no three disjoint cyclic triangles. Two apices above a transitive spine are a tractable subfamily. Here is the exact overlap kernel for this subfamily, connecting directly to the [three-run capacity obstruction](chanpak_dyadic_unit_forks_and_three_run_capacity_20261209.md). A pack of two must use one apex per cycle. Fix the four distinct first/last spine endpoints marking an inversion on each apex row. Excluding those four sites, let \(a,b\) count eligible intermediate spine sites on only the first or only the second interval, and \(c\) count their intersection. Each cycle must take an even number of intermediate sites. The number of pairs on these endpoints is
