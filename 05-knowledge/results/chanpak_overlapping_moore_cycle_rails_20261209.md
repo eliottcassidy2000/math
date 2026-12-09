@@ -162,6 +162,39 @@ Equation (1) extends that corner to weighted, nontransitive interiors.
 The least-used ingredient here is the signed two-path split, not a
 new fit to a known ternary series.
 
+
+### Moving a seam instead of growing it gives exact neighbors
+
+Use five cells with middles \(1,0,M,0,2\), the first and last
+transitive, and keep all three nonempty-cell returns on. Let the
+two empty returns be independently switchable on the **same**
+labelled host. Write \(h=H(M),F=h+A(M)\) with \(M\ne\varnothing\).
+The complete square of counts is
+\[
+\begin{array}{c|cc}
+ &\text{right off}&\text{right on}\\\hline
+\text{left off}&15F&30F-3h\\
+\text{left on}&30F-5h&60F-15h .
+\end{array}
+\]
+The upper left comes from the product law, and the off-diagonal
+counts apply the one-gap rule to the corresponding two cells.
+For the lower right, start with state \((3,1,0)\); after the first
+empty cell and \(M\) the state is \((6F-h,5h,0)\). The second empty
+cell and the last transitive cell then give \(60F-15h\) by (1).
+Thus turning off one empty return and turning on the other changes
+the total by only \(2h\), even though either bit on its own moves
+by order \(F\). For transitive \(M\) of size \(b\ge1\), the exact
+adjacent odd pair is \(30\cdot2^b+25,\ 30\cdot2^b+27\) on \(b+9\)
+vertices. There are no edits on any other arc. Each of the two
+nearby boards has two nonsingleton strong components, and the
+intermediates are far away. This is not a single-arc unit seam,
+but is an arbitrarily high exact neighboring-count family from
+a compensated two-comparison exchange. The uncovered step toward
+cofiniteness is to vary \(F\) more freely while preserving or
+compensating the \(h\) in the residual; a large family of \(F\)'s
+alone would not give that step.
+
 ## 3. Maximum size has three different answers
 
 Write \(q=H(T)>1\). Ordinary possible sizes, if any, form a ray from
