@@ -139,6 +139,17 @@ loops at order \(2k\)**. They are distinct lines, whether or not
 they all lie on different class nodes. Duplication of transports,
 when possible, must be sought across different base terraces.
 
+
+
+There are \(2^{(k-1)^2-1}\) blue lines at order \(2k\): the
+\((k-1)^2\) free reflected off-spine bit orbits give that exponent
+after the antipodal pair identification. The normalized terrace
+count is at most \((k-1)!\). Therefore the lower bound and the
+transport upper bound squeeze the logarithm of the fraction that
+are loops to \(-k^2+O(k\log k)\) in base 2, without an all-order
+rigidity result. The exact maximum triangle order and exponentially
+growing absolute count coexist with a rapidly thinning loop bucket.
+
 ## 4. A repunit clock decodes the forced orientations
 
 For \(1\le d\le k\) let \(b_d(x)\) be the bit for \(x\to x+d\) in
@@ -267,6 +278,20 @@ a finite upper bound is not an assertion that there are no
 duplicate transports there.
 
 
+
+
+**Hamilton heights at the six initial levels.** Direct path DP on
+the actual blue-loop endpoints, discarding the duplicate reading
+from the other endpoint of a line, gives respectively
+\(1,2,4,22,87,288\) distinct heights, not the line list.
+At order 10, heights 15,257 and 15,393 each occur on two lines;
+at order 12, height 524,153 does the same. At order 14 all 288
+lines have different heights (range 24,292,961 to 24,855,901).
+This is a finite statement about the loop subgraph, not a full
+spectrum at those orders. Counting paths forgets a little of the
+loop-arrangement data at 10 and 12 even when the exact future
+transport is unique for each named presentation.
+
 In the finite code the number of transports over an endpoint
 is its commuting automorphism count. Its contribution to the
 line count is thus \(1/(2|G|)\) per transport, not always \(1/2\)
@@ -282,7 +307,9 @@ half-order for the transport rigidity test (default 11). The
 small finite endpoint heights 41 and 45 can also be read by
 decoding the two \(k=3\) phases and applying the ordinary
 subset/last-vertex path recurrence. The following finite scan
-does not enumerate all tournaments; the cited classification
+does not enumerate all tournaments. Add `--heights` for the
+path totals through order 14 (with half-order cap at least 7).
+The cited classification
 reduces it to these terraces and lifts.
 
 ~~~js
@@ -298,8 +325,117 @@ function terraces(k, cb=null) {
  }
  dfs(1,0);return [k,count,nodes];
 }
-undefined
+
+function lineStats(k, terraces, heights = false) {
+  const n=2*k, N=(1<<k)-1, pc=new Uint8Array(1<<k);
+  for(let j=1;j<=N;j++) pc[j]=pc[j>>1]+(j&1);
+  const starts=new Int32Array(k+1), a=new Int32Array(k), b=new Int32Array(k);
+  const colors=new Int32Array(k), out=new Int32Array(k);
+  const sizes=new Int32Array(k), lists=new Int32Array(k);
+  const init=new Int32Array(2*k), pair=new Int32Array(k*k);
+  const freq=new Map(), full=(1<<n)-1;
+  const dp=heights?new Int32Array((1<<n)*n):null, row=new Int32Array(n);
+  let transports=0, unresolved=0, lines=0;
+  const arc=(x,d)=>(x-starts[d]+n)%n<k;
+  function height(){
+    dp.fill(0);
+    for(let i=0;i<k;i++){
+      row[i]=a[i]|(b[i]<<k);
+      row[i+k]=(N^b[i])|((N^a[i]^(1<<i))<<k);
+    }
+    for(let v=0;v<n;v++)dp[(1<<v)*n+v]=1;
+    for(let s=1;s<full;s++)for(let z=s;z;z&=z-1){
+      let v=31-Math.clz32(z&-z),h=dp[s*n+v];
+      if(h)for(let zz=row[v]&~s;zz;zz&=zz-1){
+        let q=zz&-zz;
+        dp[(s|q)*n+31-Math.clz32(q)]+=h;
+      }
+    }
+    let h=0;
+    for(let i=0;i<n;i++)h+=dp[full*n+i];
+    freq.set(h,(freq.get(h)||0)+1);
+  }
+  function numberCentralizers() {
+    a.fill(0); b.fill(0); init.fill(0);
+    for(let i=0;i<k;i++){
+      if(arc(i,k)) b[i]|=1<<i;
+      for(let j=i+1;j<k;j++){
+        if(arc(i,j-i)) a[i]|=1<<j; else a[j]|=1<<i;
+        if(!arc(j+k,k+i-j)){ b[i]|=1<<j; b[j]|=1<<i; }
+      }
+    }
+    if(heights)height();
+    let p=0;
+    for(let i=0;i<k;i++){
+      if(pc[a[i]]+pc[b[i]]!==k)throw Error('degree');
+      let key=2*pc[a[i]]+((b[i]>>i)&1);
+      if(!init[key])init[key]=++p;
+      colors[i]=init[key]-1;
+    }
+    while(p<k){
+      sizes.fill(0); lists.fill(0);
+      for(let i=0;i<k;i++){let t=colors[i];sizes[t]++;lists[t]|=1<<i;}
+      if(sizes.every(s=>s<=2)) return 1;
+      for(let i=0;i<k;i++)for(let j=0;j<p;j++)
+        pair[i*k+j]=pc[a[i]&lists[j]]*(k+1)+pc[b[i]&lists[j]];
+      let q=0;
+      for(let i=0;i<k;i++){
+        let match=-1;
+        for(let j=0;j<i;j++)if(colors[i]===colors[j]){
+          let same=true;
+          for(let v=0;v<p;v++)if(pair[i*k+v]!==pair[j*k+v]){same=false;break;}
+          if(same){match=out[j];break;}
+        }
+        out[i]=match<0?q++:match;
+      }
+      if(q===p)break;
+      p=q;colors.set(out);
+    }
+    if(p===k)return 1;
+    unresolved++;
+    const image=new Int32Array(k);
+    function search(i,used){
+      if(i===k)return 1;
+      let ans=0;
+      for(let j=0;j<k;j++)if(!(used>>j&1)&&colors[j]===colors[i]){
+        let ok=true;
+        for(let t=0;t<i;t++){
+          let v=image[t];
+          if((((a[i]>>t)^(a[j]>>v))&1) ||
+             (((b[i]>>t)^(b[j]>>v))&1)){ok=false;break;}
+        }
+        if(ok){image[i]=j;ans+=search(i+1,used|1<<j);}
+      }
+      return ans;
+    }
+    return search(0,0);
+  }
+  const [,base]=terraces(k,list=>{
+    function lift(i,x,used){
+      if(i===k){
+        starts[k]=x;
+        const c=numberCentralizers();
+        transports++;
+        lines+=1/(2*c);
+        return;
+      }
+      const r=(list[i]-list[i-1]+k)%k, d=k-r;
+      if(!(used>>r&1)){starts[r]=x;lift(i+1,(x+r)%n,used|1<<r);}
+      if(!(used>>d&1)){
+        let y=(x-d+n)%n;
+        starts[d]=(y+k)%n;lift(i+1,y,used|1<<d);
+      }
+    }
+    lift(1,0,0);
+  });
+  const sorted=[...freq].sort((x,y)=>x[0]-y[0]);
+  return {k,base,transports,lines,unresolved,distinctHeights:freq.size,
+          repeated:sorted.filter(([h,c])=>c>2),min:sorted[0]?.[0],
+          max:sorted.at(-1)?.[0]};
+}
+
 const cap = +(process.argv[2] || 11);
-for (let k=2; k<=cap; k++) console.log(lineStats(k,terraces));
+const giveHeights = process.argv.includes("--heights");
+for (let k=2; k<=cap; k++) console.log(lineStats(k,terraces,giveHeights&&k<=7));
 console.log("base-only checks", terraces(12), terraces(13));
 ~~~
