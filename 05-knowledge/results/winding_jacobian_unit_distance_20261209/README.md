@@ -22,7 +22,7 @@ The useful rational normal form is explicit:
  \left(H+\frac6{C^2}(K-H),\,\frac2{C^2}(K-H)\right)
       =(x^2-Dy^2,\,2xy).
 \]
-In fact \(H=x^2-6xy-Dy^2\), while \(K-H=C^2xy\). In the real embedding \(z=x+i\sqrt D\,y\) this is \(z\mapsto z^2\), proving the degree-two statement at every nonzero target. Its Jacobian-one linear changes of coordinates should not be presumed Euclidean isometries; the formula specifies the pulled-back metric.
+In fact \(H=x^2-6xy-Dy^2\), while \(K-H=C^2xy\). In the real embedding \(z=x+i\sqrt D\,y\) this is \(z\mapsto z^2\), proving the degree-two statement at every nonzero target. The linear changes of coordinates are not in general Euclidean isometries; the formula specifies which metric is being pulled back.
 
 The rational squareclasses of \(D\) are \(3\cdot601\) and \(3\cdot28393\). Both 601 and 28393 are prime, verified by trial division. They are distinct rational normal forms: the discriminant squareclass of a homogeneous Jacobian binary quadratic form is invariant under invertible rational linear changes of source and target (a square multiplier times the determinant-square of the source change). Here the Jacobian form becomes a scalar times \(x^2+D y^2\). Thus even separately chosen rational linear changes cannot turn these selector maps into the same rational squaring model. The original norm triangles were both Gaussian; the selector's rational metric fields need not be Gaussian.
 
