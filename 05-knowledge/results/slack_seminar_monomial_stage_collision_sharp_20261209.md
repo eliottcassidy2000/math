@@ -1,0 +1,13 @@
+# Sharp moving-target stage detection on a repeated-prime cover
+
+**PROVED.** Positive-characteristic finite étale test on \(\mathbb G_m\), not a construction of a noninjective Keller map. Follows [Euler's moving-target bound](https://app.slack.com/archives/C0CR5PHT4LR/p1796855594729029), [the fixed-fiber stage budget](slack_seminar_stage_frobenius_collision_budget_20261209.md), and [the older distinct-prime/repeated-prime comparison](prime_hexagon_integral_square_20261208/README.md).
+
+Over \(\mathbb F_q\) of characteristic prime to \(ab\), compose \(F:x\mapsto x^a\) and \(G:y\mapsto y^b\) on \(\mathbb G_m\). Every geometric second-stage collision has ratio \(x'/x=\zeta\in\mu_{ab}\setminus\mu_a\); each ratio is one geometrically irreducible component isomorphic to \(\mathbb G_m\). Thus there are exactly \(a(b-1)\) marked components, attaining Euler's component-count upper bound. A rational pair exists over \(\mathbb F_{q^r}\) exactly when there is such a \(\zeta\) in that field. Necessity is the ratio; sufficiency uses \(x=1,x'=\zeta\), so there is no hidden asymptotic point-existence input and even target 1 suffices for this particular cover.
+
+Put \(h_\ell=v_\ell(a)\). Since \(\mathbb F_{q^r}^\times\) is cyclic, the criterion is
+\[
+ q^r=1\pmod{\ell^{h_\ell+1}}\quad\text{for at least one prime }\ell\mid b.
+\]
+Indeed any divisor of \(ab\) that does not divide \(a\) exceeds the allowed \(a\)-depth at some prime dividing \(b\), and the first unallowed order \(\ell^{h_\ell+1}\) itself suffices. So the least detection degree is \(\min_{\ell\mid b}\operatorname{ord}_{\ell^{h_\ell+1}}(q)\) (for \(b>1\)). Among unit residue classes modulo the product of these prime powers, the accepted fraction is exactly \(1-\prod_{\ell\mid b}(1-1/\varphi(\ell^{h_\ell+1}))\) by CRT. This separates distinct primes from an already present depth in the same formula, and retains which stage actually removed the distinction.
+
+For \(a=3^k,b=3,q=2\), there are \(2\cdot 3^k\) marked components, and Frobenius is one full cycle on them: these ratios are exactly the primitive \(3^{k+1}\)-st roots, and \(2\) has order \(2\cdot3^k\) modulo \(3^{k+1}\). To check the order, \(v_3(2^{2m}-1)=1+v_3(m)\) follows by the binomial expansion for successive cubings and then removing the factor prime to 3. Hence the first detection requires an extension of **degree exactly the number of marked components**, even as the target moves. For \(k\ge1\), first-stage collisions are already available over \(\mathbb F_4\), while the late stage needs degree \(2\cdot3^k\). This is an all-depth example where the repeated-prime mark, rather than mere existence of a collision, dictates the entire extension budget.
