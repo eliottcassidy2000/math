@@ -31,3 +31,29 @@ function test(p){
 }
 eq([101,1009,10007,100003].map(test),[[[61,25],[2,281],[0,404]],[[630,44],[14,1229],[0,4036]],[[6158,56],[147,1571],[0,40028]],[[61397,73],[1463,2630],[31,71656]]],"positive Pollock port coverage");
 console.log("PASS: F9 six-bit phase saturation, and exact cyclic Pollock-template gaps.");
+
+function edits(g){
+ if(g<=1)return 0;
+ for(let s=0;s<g;s++){
+   const h=4*s*(g-s),n=4*(s+1)*(g-s-1),v=g*(g-1);
+   if(h>=v)return 2500*s;
+   if(h<v&&n>=v)return 2500*s+Math.ceil(2500*(v-h)/(n-h));
+ }
+ throw Error("missing inverse");
+}
+let best=1e9,minima=[];
+for(let i=0;i<=15;i++)for(let j=i;j<=15;j++){const k=15-i-j;if(k<j)continue;const e=edits(i)+edits(j)+edits(k);
+ if(e<best){best=e;minima=[[i,j,k]];}else if(e===best)minima.push([i,j,k]);
+}
+eq([best,minima],[10625,[[4,4,7]]],"exact coset repair bound");
+function plus(a,b){let m=0,k=1;for(let i=0;i<3;i++){m+=k*((a%3+b%3)%3); a=Math.floor(a/3);b=Math.floor(b/3);k*=3;}return m;}
+function minus(a){return plus(a,a);}
+function prod(a,b){const va=[a%3,Math.floor(a/3)%3,Math.floor(a/9)],vb=[b%3,Math.floor(b/3)%3,Math.floor(b/9)],w=[0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)w[i+j]+=va[i]*vb[j];for(let j=4;j>=3;j--){w[j-3]+=w[j];w[j-2]+=w[j];}return w[0]%3+3*(w[1]%3)+9*(w[2]%3);}
+const square=new Set(Array.from({length:26},(_,i)=>prod(i+1,i+1)));
+const cube=[0,1,3,4,9,10,12,13];
+const rows=cube.map(x=>cube.reduce((s,y,j)=>s+(+square.has(plus(y,minus(x)))<<j),0));
+eq(rows,[222,188,120,224,232,193,130,4],"one explicit F9 Paley port board");
+const dp=Array.from({length:256},()=>Array(8).fill(0));for(let i=0;i<8;i++)dp[1<<i][i]=1;
+for(let m=1;m<256;m++)for(let i=0;i<8;i++)if(m>>i&1)for(let j=0;j<8;j++)if(!(m>>j&1)&&(rows[i]>>j&1))dp[m|1<<j][j]+=dp[m][i];
+eq(dp[255].reduce((a,b)=>a+b,0),293,"Paley cube Hamiltonian paths");
+console.log("PASS: 10,625 coset chart edit lower bound; standard eight-port Paley cube.");
