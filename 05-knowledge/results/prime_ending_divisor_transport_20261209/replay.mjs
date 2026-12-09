@@ -24,7 +24,7 @@ for(const d of [1,3,7,9]){
 }
 const D=[1,3,7,9], M=D.map(()=>D.map(()=>0)), c=D.map(()=>0);
 let start=-1,last=-1;
-for(let p=7;p<=N;p++) if(spf[p]===p){
+for(let p=3;p<=N;p++) if(p!==5 && spf[p]===p){
   const i=D.indexOf(p%10); c[i]++;
   if(last<0)start=i; else M[last][i]++;
   last=i;
