@@ -42,7 +42,7 @@ For r≥3 it is a six-cell trade: in the (0,1,2) frame it is the signed adjacenc
 
 **Hidden carry.** Let G=(N(X)−r)(Y−1), with N(X)=1+X+⋯+X^(r−1). Its first two marginals vanish and its diagonal is −r(z−1). Modulo r all three views vanish. It has no zero-marginal integral lift of that same mod-r array: such a lift would be G+rE, with zero first two marginals forcing the diagonal of E to lie in I², whereas the required diagonal z−1 does not. For prime r, the rank drops by exactly one over F_r from the cokernel calculation. For r=7 this is an explicit zero mod 7 with a first visible defect −7(z−1) mod 49, of order seven, in a different object from the earlier packet.
 
-**Gram check.** Over R (real numbers), the Gram matrix MMᵗ has diagonal blocks rI_r and off-diagonal blocks the all-ones matrix. Its spectrum is r (multiplicity 3r−3), 3r (one), 0 (two). It sees the two missing total constraints but cannot detect the integral Z/r carry.
+**Gram check.** Over the real numbers, the Gram matrix MMᵗ has diagonal blocks rI_r and off-diagonal blocks the all-ones matrix. Its spectrum is r (multiplicity 3r−3), 3r (one), 0 (two). It sees the two missing total constraints but cannot detect the integral Z/r carry.
 
 ## 4. Actual compact homology, and a metagraph connectivity warning
 
@@ -56,6 +56,11 @@ It need not represent every **integral** class. The diagonal marginal of the lat
 Here ker M is embedded via its cycle classes: zero diagonal on a face combination implies it is zero. The last isomorphism follows because I/rI is free of rank r−1 over Z/r and the derivative sends z−1 to 1. Thus the index is r^(r−2), e.g. 16,807 when r=7. This torsion is in the *quotient by the harmonic lattice*, not torsion in the homology of a surface. Away from r one can use the harmonic model for homology without losing integral information.
 
 The integral generators give a connected move graph on *signed* arrays in each marginal fibre. A graph on nonnegative tables can be different. For prime r≥5, the r permutation tables j=i+b have row, column and diagonal margins all ones. Each is isolated under every margin-preserving move on at most six cells. Indeed a nontrivial permutation change on at most six cells changes exactly two or three assigned columns. A two-swap replaces the two diagonal labels 2a+b,2c+b by two equal labels a+c+b; impossible. For a three-cycle on distinct a,c,d, let s=a+c+d. The new diagonal multiset after suppressing b is {s−a,s−c,s−d} and the old is {2a,2c,2d}. Equality makes {a,c,d} invariant under t↦(s−t)/2. This affine map has a unique fixed point, and a nonfixed orbit cannot have size 2 or 3: the multiplier −1/2 has neither square nor cube 1 for primes r≥5. Hence the equality is impossible. This explicitly shows why a spanning signed relation system is not necessarily a positive recursive move system.
+
+
+### The exact exponent tower
+
+For R=mr there is a morphism \(C_R\to C_r\) given by raising all three coordinates to the mth power, commuting with the two Belyi maps. It takes sheet labels and all three partition labels modulo r. On edge arrays, pushforward sums over the m² lifts of each edge, and pullback copies its value to each lift. Both maps preserve three-way balance: in each of the three partitions, pushforward adds the marginals of the lifted classes, and a pullback marginal is m times the old marginal. They are adjoints for the unit-edge inner product and their composite downstairs is m² times the identity. In fact pushforward on integral harmonic lattices is already onto: a translated six-cell generator at level R projects to precisely that generator translated at level r, and those generate. Hence there is an orthogonal splitting over \(\mathbb Q\) into old directions and zero-pushforward directions, and an integral splitting after inverting m. This is a genuine recursive metagraph across Fermat exponents, distinct from endpoint deletion in the tournament tower. It is also an explicit test of what prime-power refinement adds without treating residues as field elements.
 
 ## 5. The same character windows as arithmetic Frobenius
 
