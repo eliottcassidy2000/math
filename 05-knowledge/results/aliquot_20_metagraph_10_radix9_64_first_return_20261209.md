@@ -76,6 +76,15 @@ Explicitly a monomial in the symmetric cube of the four factor modes has total W
 
 **Next step.** The optimum is one common bottleneck bound, not a classification of optimal clocks. Try optimizing a second, signed port observable on the unused detours (e.g. blue versus black complement endpoints) while keeping both ten-point transversals. The graph result supplies a model of how an explicit sidecar can restore an operation lost under scalar compression, and an exact adversary against pretending that the sidecar was unnecessary.
 
+
+## 5. A second optimum: exactly five blue representatives at most
+
+The displayed section also maximizes the number of **blue complement lines** it selects, in the following explicitly finite model. Partition the six raw tiling bits arbitrarily into three pairs, choose low/high within each pair (up to simultaneously exchanging low/high in all three), and keep the three pair-digits without bit offsets. Range over directed antipodal 20-cycles of physical flips that visit each report exactly once. Count each length-ten consecutive section whose actual merged nodes occur once each. A selected mask is blue iff positional path reflection fixes it, i.e. bit 1 equals bit 6 and bit 2 equals bit 5.
+
+Among 60 marked pair charts, the exact replay finds 69,120 directed report cycles normalized at mask 0, and 384 eligible half-circle sections, with direction and chart retained. Of these, 132 also close to a Hamilton cycle in the local metagraph. A section selects **at most five** blue lines, even without requiring metagraph closure or extension to a 64-cycle. The distribution across all 384 sections is 128 with three blue lines, 180 with four, and 76 with five. Of the 24 sections that both close in the metagraph and lie in a fixed coordinate hyperplane, 20 select five blue lines. The first-return clock above attains this second maximum *and* the minimum largest gap five. No claim on digit charts with independently complemented input coordinates is made.
+
+Completeness of the enumeration is small and explicit. A section covering the actual nodes must contain mask 0, because the transitive node has that one marked tiling. Start each oriented short cycle at mask 0, extend by one-bit flips without repeating an antipodal report pair for the first ten distinct states, check the join to 63, and append the complementary half. Then test precisely the ten cyclic half-circle starting positions whose windows contain 0. There are 15 raw-bit matchings and four independent orientation choices after the common swap. The simultaneous low/high swap just exchanges digit symbols 1 and 2 throughout and therefore changes no report fibres. This tracks symmetry and coverage separately, as in the earlier signed-line atlases. The code below replays the optimum rather than guessing it from the apparent density \(8/32\) of blue lines.
+
 ## Exact replay
 
 ~~~js
@@ -130,5 +139,33 @@ assert(T[0]!==T[63]&&tg.get(0).has(2)&&tg.get(2).has(4)&&tg.get(4).has(0),"actua
 const deg=Array(41).fill(0);let x=1;
 for(let j=0;j<20;j++){assert(!deg[x],"distinct clock phases");deg[x]=1;if(j===10)assert(x===40,"half turn");x=(2*x)%41;}
 assert(x===1,"clock return");
-console.log("64/20 joint cycle, optimal return gaps, ten-node path and quotient obstructions verified");
+const blue=w=>((w&1)===((w>>5)&1)&&((w>>1)&1)===((w>>4)&1));
+const ps=S=>!S.length?[[]]:S.slice(1).flatMap(i=>ps(S.slice(1).filter(j=>j!==i)).map(M=>[[S[0],i],...M]));
+const stats={};let best=0, sol=null, cl=0;
+for(const M0 of ps(R(6)))for(let orientation=0;orientation<4;orientation++){
+ const M=M0.map((M,i)=>i&&orientation>>(i-1)&1?[M[1],M[0]]:M);
+ const rp=w=>M.map(([i,j])=>((w>>i)&1)+2*((w>>j)&1)).sort((a,b)=>a-b).join(""), r=R(64).map(w=>can(rp(w)));
+ function go(P,s){
+  if(P.length===10){
+   if(wt(P.at(-1)^63)!==1)return;
+   cl++;const C=P.concat(P.map(x=>x^63));
+   for(const j of [0,...R(9).map(i=>i+11)]){
+    const H=R(10).map(k=>C[(j+k)%20]), t=H.map(w=>T[w]);
+    if(new Set(t).size!==10)continue;
+    const cycles=t.every((w,k)=>tg.get(w).has(t[(k+1)%10]));
+    const axis=R(6).find(i=>H.every(w=>((w^H[0])>>i&1)===0));
+    const nb=H.filter(blue).length,key=[nb,cycles,axis!==undefined].join(":");
+    stats[key]=(stats[key]??0)+1;if(nb>best){best=nb;sol=[M,H,axis,cycles];}
+   }
+   return;
+  }
+  for(let i=0;i<6;i++){const w=P.at(-1)^(1<<i);if(!s.has(r[w]))go([...P,w],new Set([...s,r[w]]))}
+ }
+ go([0],new Set(["000"]));
+}
+const hist=k=>Object.entries(stats).filter(([s])=>s.startsWith(k+":")).reduce((a,[,v])=>a+v,0);
+const closed=Object.entries(stats).filter(([s])=>s.split(":")[1]==="true").reduce((a,[,v])=>a+v,0);
+assert(cl===69120&&[3,4,5].map(hist).join()==="128,180,76"&&Object.values(stats).reduce((a,b)=>a+b,0)===384,"exhaustive blue counts");
+assert(closed===132&&best===5&&stats["5:true:true"]===20&&stats["4:true:true"]===4,"signed-port optimum");
+console.log("64/20 joint cycle, gap-five optimum, and complete blue-port census verified");
 ~~~
