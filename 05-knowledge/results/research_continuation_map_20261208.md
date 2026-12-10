@@ -427,4 +427,4 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - **Ratio-three binomial collisions (December 10).** [All-gap Farey sieve](binomial_ratio_three_farey_sieve_all_gaps_20261210.md) (`7f5a3655`): determinant spacing gives O(d log H) slopes at gap d; the central-row cutoff d=O(√H) gives O(H log H) candidates across all rows through H.
 
-- **Even-simplex power multipliers (December 10).** [Lost-slope descent and the four-simplex obstruction](simplex_even_dimension_lost_slope_and_four_simplex_two_prime_20261210.md) (`5f04e83d`): use qy-divisibility to bound the nonroot input at exponent (d−1)/(d+1); four-simplex bases need at least three primes, while the triangular root branch gives an explicit infinite family.
+- **Even-simplex power multipliers (December 10).** [Lost-slope descent and the four-simplex obstruction](simplex_even_dimension_lost_slope_and_four_simplex_two_prime_20261210.md) (`9f33c83d`): the corrected even congruence keeps the constant term; four-simplex bases require at least three primes, while the triangular root branch gives an explicit infinite family.
