@@ -268,3 +268,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Joint Smith drift/intensity and exact top-face deficit](affine_smith_joint_drift_intensity_and_deficit_budget_20261210.md): each suppressed duty start charges a nonmaximal digit; one such digit per logarithmic block is optimal.
 
 - [Critical Smith defect spacing](affine_smith_critical_defect_spacing_optimal_lattice_20261210.md): at overlap density, equalized gaps minimize the remaining rate to second order, by a discrete convex lattice sum.
+
+- [Optimal base identification from repeated Gaussian Smith scans](affine_smith_rank_scan_optimal_base_identification_20261210.md): the first Hermite mode attains the sharp large-base testing limit, with exact tail control.
