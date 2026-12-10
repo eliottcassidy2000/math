@@ -320,3 +320,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact six-swap Smith lattice with one order-eight mode](tournament_disjoint_six_swaps_exact_integral_carry_mod8_20261210.md): pair-deletion weights glue across base charts to verify every intermediate invariant factor.
 
 - [All-order Wick hierarchy of random tournament Hamilton paths](tournament_random_hamilton_path_all_order_wick_forest_expansion_20261210.md): exact orthogonal forest subtractions isolate one fresh Gaussian mode at every odd half-order.
+
+- [Full all-arity balanced block Smith law](tournament_balanced_block_full_smith_all_arities_20261210.md): odd blocks erase all two-primary carries, while even blocks split into the exact root swap lattice and a scaled boundary swap lattice.
