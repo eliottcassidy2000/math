@@ -37,3 +37,11 @@ F=c_0+\sum_{i=1}^d c_i X_i^n+c_*X_1\cdots X_d,
 Its exact convolution distance is \(d+2\) in every field. The last tap is interior to the standard simplex. If \(F\) were a power of a simplex polynomial as above, alignment would give a factor with exponents \(0,me_1,\ldots,me_d\); the mixed tap forces \(m=1\). Thus \(F\) would be the \(n\)th power of a nondegenerate linear trinomial (more generally, linear form in \(d\) variables with a constant term). If \(p\mid n\), all its exponents would be divisible by \(p\), incompatible with the mixed tap. Otherwise the coefficient of \(X_1\) in this power is nonzero, also incompatible with the stencil. In characteristic zero the irreducible-simplex argument already suffices. The upper bound \(d+2\) is the stencil itself.
 
 For \(d=2,n=4\), this gives the same four positions from the binary calculation simultaneously in **all** characteristics. With freely variable incidences, that polygon still guarantees only its three corners. With tied taps, the extra term forbids the only possible shape of a minimum multiple.
+
+## A simultaneous integral coding consequence
+
+Take all coefficients equal to one and choose any \(r\) translated rows using the [optimal simplex placements for multiple layers](slack_seminar_simplex_probe_exact_multidimensional_boundary_20261209.md). The resulting **same** integer 0–1 matrix works in every characteristic, with \(d+2\) inputs per output, distance at least \(d+2\), and length
+\[
+|A+T|\ \le\ |A+(d+1)\Sigma_d|=r+O_d(r^{1-1/d}).
+\]
+Here \(T\) is the exhibited tap set for \(n=d+1\), and \(A\) is the rank-\(r\) simplex-lex placement. Each translate is independent over every field because multiplication by the nonzero Laurent polynomial is injective; the single translated rows also show exact distance. In particular at distance \(D=d+2\) the free-stencil exponent is \(1-1/(D-2)\) rather than \(1-1/(D-1)\) for the single \((D-1)\)-dimensional vertex-only simplex. This is a simultaneous integral construction, not the [finite-bank logarithmic construction](slack_seminar_logarithmic_overhead_every_fixed_sparse_distance_20261210.md), whose field bank must be fixed in advance.
