@@ -23,3 +23,11 @@ Fix distinct r₁,r₂. If their difference is square, the counts of r₃ adjace
 This is an exact law of the twist-pair halving codes. The cubic Walsh coefficient of the sign buckets still contains the full elliptic trace; the halving code is genuinely a coarser projection. Conversely the labeled code can tell which root halves, information not supplied by an unmarked trace alone.
 
 As a further contrast, for p≡3 mod 4, nonsquare twisting reverses the signed tournament. A cycle is cyclic in either direction. In a transitive triple each curve has one halving mark, but the labels are opposite extremes in the original order. Neither statement addresses how either half lifts through higher powers of two.
+
+## The next depth for a path graph is a fourth-power address
+
+Suppose e=2, so the graph is a path and its unique degree-two vertex gives the only halving mark. Translate that root to zero and write the others as −u²,−v². Then **16 divides #E(F_p) exactly when u/v is a square**, equivalently when the ratio u²/v² of the two marked incident differences is a fourth power. This condition is independent of the signs chosen for u and v because −1 is a square.
+
+By the explicit division-by-two formula in [Zarhin](https://arxiv.org/abs/1605.09279), the halves of (0,0) have x=±uv. If χ(u)≠χ(v), both x-coordinates are nonsquares, precluding any further half. Otherwise each x-coordinate is square. For +uv the other differences are u(u+v) and v(u+v), so the condition is χ(1+v/u)=1. At −uv they give χ(1−v/u)=1, using χ(−1)=1. Since the edge between the two noncentral roots is absent, χ(1−(v/u)²)=−1. Exactly one of those two tests therefore passes. As there is only one divisible 2-torsion mark, a point of order eight exists exactly when 16 divides the order. The same readout for e=1 is applied to the nonsquare twist. For e=3, both independent marks already halve, so 16 divides automatically. For e=0, 8 does not divide.
+
+At p=17 the roots (0,−1,−4) and (0,−1,−8) have the same labeled two-edge Paley graph, but the incident ratio is a fourth power only for the first. Direct enumeration gives curve orders 16 and 24, respectively. This is the p≡1 mod 4 counterpart to the [marked-source next digit at p≡3 mod 4](https://app.slack.com/archives/C0CR5PHT4LR/p1796902593892369), with a different marked invariant.
