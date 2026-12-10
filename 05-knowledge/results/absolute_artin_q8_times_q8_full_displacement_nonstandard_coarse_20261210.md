@@ -38,3 +38,15 @@ Adjoin the halves of the graph pairs for a basis of \(L/2L\) inside \(E_0\oplus 
 Any fixed residual frame must have an unglued representative \((e,l)\), since \(z_1z_2\) reads all the half-directions. Then each coarse action difference must equal the graph image of the corresponding detector difference. On every detector input the sum of the prescribed diagonal entries is zero: the four source matrices were individually traceless and sink differences vanish. Consequently \(\mathrm{aug}(e)\equiv0\), contradicting a frame.
 
 The standard chart's row budget was a real geometric restriction, not a universal lattice bound. At the same rational rank the four diagonal equations can cancel without requiring any extra trivial directions. This is a finite Artin result only.
+
+## All three central involutions can individually attain eight
+
+The same positive parity chart realizes the permuted profile \((8,4,4)\) by using one pure rank-four Hurwitz sector on the first factor and one mixed rank-four square sector. Exchanging factors gives \((4,8,4)\). Together with the pure construction, this shows that **any specified nonidentity central element can attain the absolute maximum eight**, although these are different detector choices.
+
+Here is a replay certificate for the mixed case. In the original generator masks \(i_1,j_1,i_2,j_2\), the isotropic symplectic basis \((a_1,b_1,a_2,b_2)\) for the square detector's central product is \((5,6,11,15)\). Each mask involves both quaternion factors, hence squares to the trivial sign in the quotient; the commutator form pairs \(a_j,b_j\) and no cross axes. Use the parity lattice for the two square coordinates, whose sources are the singleton vertices and sinks the empty and full vertices. Order the total sink basis as (mixed empty, mixed full, pure \(1+i\), pure \(1+j\)). Map them to the coarse discrepancy vectors with masks \((3,4,1,11)\), a binary basis.
+
+For the two mixed sources and then the two pure sources, the untransformed sink-mask columns at the four original generators are
+\[
+ (2,3,2,3),\quad(3,1,1,2),\quad(4,8,0,0),\quad(8,12,0,0).
+\]
+The mixed rows follow by expanding the original axes in the stated symplectic basis and applying the translation/sign arrows of the square. Transforming by the displayed sink map yields packed words \(29812,17207,177,171\), all traceless. With the **same** \(u_\chi\) table as above, exact character-selection masks \((6768,26465,1286,1283)\) give these words. This embeds the entire mixed plus pure residue by the same augmentation-zero lift. The first center is negative on both sectors, the second on just the mixed one, and the product on just the pure one. The gluing and nonsplitting proof therefore applies verbatim.
