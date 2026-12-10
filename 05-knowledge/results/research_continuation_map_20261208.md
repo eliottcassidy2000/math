@@ -252,3 +252,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Canonical minimum point marks over extension fields split by support and finite tori](artin_extension_field_canonical_point_marks_support_torus_20261210.md): support-triangular evaluation repairs all final rotated-digit carries; over F₄ it reduces to axes and coordinate pairs.
 
 - [The rotated Smith transition has two asymmetric large-deviation tails](artin_rotated_smith_large_deviation_asymmetric_tails_20261210.md): one marginal excursion controls above half rank, while a t-dimensional lattice cone controls below it.
+
+- [The rotated Smith threshold has a simultaneous Gumbel regime](artin_rotated_smith_double_limit_gumbel_rank_threshold_20261210.md): the full Gaussian circuit is uniformly nondegenerate, allowing subexponential extension degree as dimension grows.
