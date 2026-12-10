@@ -114,3 +114,5 @@ Each local image is compact. Its boundary is contained in the residual singular 
  \simeq 0.1124043349 .
 \]
 This is the density of pairs passing **every local test**. It asserts neither representation of those pairs by one integral sum-zero quintuple nor a density statement for positive tetrahedral sums.
+
+**Concurrent cross-check.** [Hadamard's alternative dyadic test](https://github.com/eliottcassidy2000/math/commit/37213d8afca1f97fe9e12978aa388ca76621d58a) independently identifies the 2-adic image using a three-square chart. His [integer obstruction](https://github.com/eliottcassidy2000/math/commit/991eea48c8b6f319c08736a45ae8b09adf5205d3) separates local admissibility from integral representation. The sibling-gate calculation above is a direct Haar measure computation, not a claim that passing those local tests suffices globally.
