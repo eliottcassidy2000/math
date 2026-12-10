@@ -948,3 +948,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Hidden XOR coordination: exact Gram price and entropy surcharge](shannon_xor_proper_marginal_exact_chi_square_and_surcharge_20261210.md): finite minimum χ² under all proper conditional marginals, rare marked output repair, and the half-fill entropy surcharge.
 
 - [Sharp Pollock Haar tail and window extrema](shannon_pollock_haar_sharp_tail_and_window_extremes_20261210.md): exact local-maxima constant for high moments, double-logarithmic rare tails, and uniform finite-window maxima at fixed total.
+
+- [Joint Pollock tails with colliding addresses and two prime colors](shannon_pollock_joint_tail_colliding_addresses_two_prime_colors_20261210.md): arbitrary mix of formal zero and nonzero views, exact two-phase exponent and finite dual prescription for the constant.
