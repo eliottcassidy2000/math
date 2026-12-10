@@ -94,3 +94,40 @@ The largest allowed even L is 26. Since two such cycles cover at most
 The gain comes from keeping the reference branch in the variance estimate:
 discarding it after the rank test allows a cycle of length 30; its actual
 coherent parity readout uses a positive amount of squared norm.
+
+## Addendum: weighted support and the missing 113-edit budget
+
+[Euler's literal-difference test](https://app.slack.com/archives/C0CR5PHT4LR/p1796933174194879)
+improves the equality-case cap above to 14. The same reference readout also
+constrains inexpensive **non-equality** cases without assuming transpositions.
+
+In the common-label chart consider a comparison with at most 124 edits.
+Combining [the 112 bound and its two rail corrections](moore57_triple_code_110_matching_edits_20261210.md)
+with [Weil's distance 30](https://github.com/eliottcassidy2000/math/commit/0a2e002b95c5f4229f1224a060092ed0d7923f0d)
+forces s=56: for 10≤s≤54 the incident charge yields at least 135,
+and at s=55 every branch needs at least six, so costs at least 165.
+Each touched branch has broken degree at least two. If M_j counts its
+incident edits on broken tables, M_j≥4. Since their sum is at most 248,
+each M_j≤248−55·4=28<30. For a generic input in W_j, every differing
+output row of each incident table gives a nonzero read, because two
+distinct triples are distinct linear functionals. The unprojected sum
+therefore cancels literally at the sole outside (reference) branch.
+
+In particular, every incident table weight m has m≤M_j−m: each one
+of its nonzero mismatched slots needs a distinct occurrence from the
+other tables, whose total support must cover it. At a broken-degree-two
+branch, the two incident weights are equal **and their transported
+mismatch supports agree exactly**. Hence every maximal degree-two chain
+can be contracted to a single constant weight with its length retained;
+each isolated degree-two cycle is monochromatic, and the core vertices
+satisfy the incident polygon inequalities above.
+
+An immediate consequence is that **exactly 113 edits are impossible**.
+At least 56 broken tables are required, and 57 would cost 114. With
+exactly 56 all branches have degree two. Hence the cost of changes on
+broken tables is a sum of monochromatic cycle costs, each cycle of
+length at least three and each weight at least two. Its excess over
+112 is either zero or at least three, never one. Extra edits on an
+unbroken table also cannot amount to one, because two permutations
+cannot disagree at just one position. This does not exclude 112, so it
+does not improve the minimum lower bound.
