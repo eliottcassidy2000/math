@@ -150,3 +150,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [One-deletion ambiguity in dependency dimension five](slack_seminar_rank_five_one_deletion_spectral_collision_20261210.md): two colorings with the same hyperplane counts give identical 66-site decks; two marks separate them.
 
 - [The marked deck exactly retains the additive color-sum span](slack_seminar_one_mark_parity_span_exact_reconstruction_20261210.md): parity cancellation yields a computable sufficient reconstruction test even without singleton weights.
+
+- [Logarithmic linked-mark recovery via parity spans](slack_seminar_marked_deletion_parity_hierarchy_logarithmic_recovery_20261210.md): linked depth 1+floor(log₂ M) reconstructs the span of a weight class containing M words.
