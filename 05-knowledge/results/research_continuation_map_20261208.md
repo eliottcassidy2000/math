@@ -134,3 +134,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Shared diffusive-scale phase on both real edge ladders](slack_seminar_rectangle_edge_root_diffusive_phase_20261210.md): growing addresses i∼a√N have exact limiting shift arctan(erfi(a))/π.
 
 - [Rank-one real edge matrix and collective rational-factor trace gate](slack_seminar_edge_rank_one_random_walk_trace_gate_20261210.md): squared root addresses are diagonal endpoints coupled by exact binomial weights.
+
+- [Nonsplit sign test for even edge rungs through 30](slack_seminar_edge_even_rungs_signed_groups_through_30_20261210.md): powering odd Frobenius cycles gives an odd sign vector and a square linear root keeps one fixed sign.
