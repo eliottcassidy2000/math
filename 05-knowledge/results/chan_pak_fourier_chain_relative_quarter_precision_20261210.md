@@ -34,3 +34,17 @@ There are \(D\) characters of effective order \(2^j\). Their total absolute cont
 For \(2\le j\le k-1\) and \(4k\le L\), we have \(R\ge4\), \(L<(R+1)(j+1)\), \((R-3)/(R+1)\ge1/5\), and \((j-1)/(j+1)\ge1/3\). Hence this contribution is at most \(2^{-L/30}\). The single order-two character is controlled by Gauss's two-bit windows with two fixed buffer bits: there are \(\lfloor(L+2)/4\rfloor\) windows, each with Fourier bound \(1/\sqrt2\). Summing gives the displayed relative error by Fourier inversion on \(Y\bmod2^{k-1}\), which is in bijection with the odd classes of \(H\).
 
 More generally, at any effective order \(2^j\) the chain gives the bound \(2^{-(j-1)(\lfloor L/(j+1)\rfloor-1)/2}\) on the individual Fourier coefficient when there is at least one full block. The distinction between three and four full blocks is now explicit: three suffice after squaring for total variation; four suffice before squaring for relative, per-residue control.
+
+
+## A partial endpoint block reaches one-third relative precision
+
+[Gauss independently obtained the full-block quarter bound](https://github.com/eliottcassidy2000/math/commit/4c91d36a87616ccc601aa31f987af68ec55707a4). The last block need not be full. In fact let \(s=L-3k\ge4\); then the relative error is at most
+\[
+  2^{-\lfloor(L+2)/4\rfloor/2}+(k-2)2^{-L/30}
+    +\frac{2^{-(s-2)/2}}{1-2^{-3/2}} .
+\]
+Thus **every odd residue occurs as soon as \(3k+4\le L\)** for all sufficiently large \(L\), and every relative count tends to one as soon as \(L-3k\to\infty\). This is uniform over prescribed ends.
+
+Only orders with exactly three full blocks need a new argument. At order \(2^j\) put \(h=j+1\) and \(b=L-3h\in[0,h)\). We have \(b\ge s\ge4\). Use the \(b\) remaining bits as a fourth block and condition its two ends, just as with the full blocks. The final interior has \(B=2^{b-2}\) distinct forward register values, a subset of the \(D\) values required in a full fourth block. Its cross term from the preceding full block is exactly the restriction of the same Fourier matrix to these columns; there is no earlier cross term. For its normalized transfer from \(L^2\) on the \(B\) columns to \(L^2\) on the \(D\) rows, column orthogonality gives operator norm \(B^{-1/2}\). Explicitly the squared norm of the image of \(f\) is \(B^{-2}\sum_w |f(w)|^2\). The preceding two transfers cost \(D^{-1/2}\) each. After summing the \(D\) characters of this order, the net error is at most \(B^{-1/2}=2^{-(b-2)/2}\).
+
+As \(j\) decreases by one, \(b=L-3(j+1)\) increases by three. The sum over the three-full-block orders is thus bounded by the geometric series displayed above, instead of paying a factor \(k\). With \(s=4\) this series is less than \(0.78\), and the first two errors vanish with \(L\), so the pointwise lower bound is strictly positive. This improves the uniform-in-ends coverage threshold without making a claim about the finest exact totals.
