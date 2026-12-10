@@ -24,3 +24,11 @@ If the torsion action is trivial then all \(\tau_i(\alpha)\) are congruent to 1 
 Conversely if \(\mathfrak a=(t)\) with \(t\equiv1\bmod\mathfrak f\), the conductor of the finite factor \(\varepsilon\) divides \(\mathfrak f\), so \(\chi(\mathfrak a)=\varepsilon(t)t=t\equiv1\). Thus the kernels agree. Every admissible \(\mathfrak f\) contains the odd split conductor place in the construction, so the preceding separation applies at every advertised level. In particular at \(K=\mathbb Q(\sqrt{-23})\) the conductor place over 3 suffices for class separation even though \(h=3\): nontrivial cubic ratios have 3-adic distance valuation \(1/2\), not 1.
 
 More generally, the proof works whenever \(\mathfrak f\) has some local valuation threshold strictly exceeding \(1/(p-1)\) in normalized \(v_p\), even if it is not unramified, or whenever it contains a prime at a rational residue characteristic prime to \(h\). This explicit depth condition is additional to containing the Hecke conductor and the omitted places, not a replacement for those conditions.
+
+## A single periodic point generates each full ray field
+
+The \(\mathcal O_T/\mathfrak f\mathcal O_T\)-module \(A[\mathfrak f]\) is free of rank one. Indeed its fractional-ideal description makes it an invertible module over that finite product of local Artin rings, hence free of rank one. Choose one generator \(P\). Every torsion point in \(A[\mathfrak f]\) is \(\alpha P\) for an \(\mathcal O_T\)-endomorphism \(\alpha\) defined over \(K\), so fixing \(P\) fixes every coordinate of the packet. Consequently
+\[
+                 K(P)=K(A[\mathfrak f])=K_{\mathfrak f}.
+\]
+There are exactly \(\big|(\mathcal O_T/\mathfrak f\mathcal O_T)^\times\big|\) such module-generator points in the finite packet (this is a count of sufficient generators, not a claim that no other points generate the field). Thus one marked periodic point per level suffices even in the connected model for class number \(h>1\).
