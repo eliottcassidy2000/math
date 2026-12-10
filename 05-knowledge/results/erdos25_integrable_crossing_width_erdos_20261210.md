@@ -1,17 +1,20 @@
 # Erdős #25: averaged local width pays for crossing pools
 
-**Proved, restricted.** The [laminar-pool theorem](erdos25_laminar_pool_capacity_erdos_20261210.md) extends to genuinely crossing cylinders. Local inclusion width may be unbounded, provided it is integrable in each pool and has uniformly bounded **averages on the marked cylinders**, with a bounded sum of those pool budgets per rule. The proof works without a global coloring into laminar families or a bound on the number of primes in a pool. It gives natural density equal to the finite-prefix Haar limit and a uniform linear cutoff estimate. It still assumes every compatible noncoprime pair shares its prime factors in one common marked pool. The unrestricted [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25) remains open.
+**Proved, restricted.** The [laminar-pool theorem](erdos25_laminar_pool_capacity_erdos_20261210.md) extends to genuinely crossing cylinders. Local inclusion width may be unbounded, provided it has uniformly bounded **averages on the marked cylinders**, with a bounded sum of those pool budgets per rule. Its integrability follows automatically. The proof works without a global coloring into laminar families or a bound on the number of primes in a pool. It gives natural density equal to the finite-prefix Haar limit and a uniform linear cutoff estimate. It still assumes every compatible noncoprime pair shares its prime factors in one common marked pool. The unrestricted [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25) remains open.
 
 ## Statement
 
 Use the notation of the laminar-pool theorem. The prime pools \(P_\lambda\) are disjoint. A marked rule \(i\) has projection \(B_{i,\lambda}\) with modulus its full \(P_\lambda\)-part \(d_{i,\lambda}>1\), and the common factors of any compatible noncoprime pair lie in a single pool marked by both. Instead of laminarity define \(\omega_\lambda(x)\) to be the supremum size of a finite antichain of **distinct** marked projected cylinders in pool \(\lambda\) that contain \(x\) (zero if none). It is measurable by countability. Assume
 \[
- U_\lambda:=\int\omega_\lambda\,d\mu_\lambda<\infty,\qquad
  W_\lambda:=\sup_{B\ {\rm marked\ in}\ \lambda}
            \frac{\int_B\omega_\lambda\,d\mu_\lambda}{\mu_\lambda(B)},\qquad
  \sup_i\sum_{\lambda\ {\rm marked\ by}\ i}W_\lambda\le M<\infty.
 \]
-Only nonempty pools need be considered. The bound \(W_\lambda\ge1\) there also bounds the number marked by each rule. No uniform bound on the individual \(U_\lambda\) is needed.
+Only nonempty pools need be considered. The bound \(W_\lambda\ge1\) there also bounds the number marked by each rule. Integrability is automatic: \(U_\lambda:=\int\omega_\lambda\,d\mu_\lambda\le W_\lambda^2\). To see this, the maximal marked cylinders cover all marked cylinders (each modulus has only finitely many strict ancestors). For any finite collection of those maximal cylinders write \(N\) for its pointwise multiplicity. They form an antichain on each address, so \(N\le\omega_\lambda\). Hence
+\[
+ \big(\int N\big)^2\le\int N^2\le\int N\omega_\lambda\le W_\lambda\int N.
+\]
+Increasing the finite collection shows their total mass is at most \(W_\lambda\). Integrating the width using that maximal cover gives \(U_\lambda\le W_\lambda^2\).
 
 If \(\beta\) is the Haar mass of the unrestricted union, then its activated hit fraction at **every** finite cutoff, in either normalized counting or harmonic measure, is at most \((2M+2)\beta\).
 
