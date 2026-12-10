@@ -35,3 +35,37 @@ First enlarge the coarse lattice by halves of augmentation-zero lifts of the spa
 Then outer-glue the entire detector to that embedded module. The center negates the detector, so it reads every added half-direction independently, and any residual fixed frame must come from the unglued sum. Its positive differences would have to be in the graph image and hence have zero \(v\)-coordinates. Their diagonal trace forces even augmentation, ruling it out. Local frames survive both enlargements from the original coarse extension.
 
 The two-color split is not a duplication of the character cube: it shares a spanning active-coordinate support through a nonlinear binary color, and the row counts survive because the free bits still carry the requisite degree-two divisibility.
+
+## At \(n=5\), let the two color supports overlap but keep their readings independent
+
+The disjoint-color requirement is unnecessarily strong. The [small-support obstruction](https://github.com/eliottcassidy2000/math/commit/c0c2ac216ffa18fe1f04637b091aecf86abfdb98) prevents disjoint full-span \(4\)-divisible colors from leaving a puncture at \(n=5\). Overlapping colors avoid the obstruction. The construction below attains the full displacement \(2^{n+1}=64\) at \(n=5\), at sharp rank. It uses **integer sums of protected lifts**, not binary indicators of their unions.
+
+### A six-dimensional two-color template
+
+A site has four active square bits \(x=(x_1,x_2,x_3,x_4)\) and two free quaternion bits. Use the two support indicators on the square bits
+\[
+ f_1=x_1x_2+x_3,\qquad f_2=x_3x_4+x_2+x_3.
+\]
+Each set \(f_j=1\), with the quaternion bits free, is the disjoint union of two affine four-flats: branch on \(x_1\) for the first and on \(x_4\) for the second. Each flat has one additional independent affine equation. Therefore every count of one or two affine factors on either support is divisible by four. This also holds after any affine change of the four square bits.
+
+Both colors' indicators and their products with all six active coordinates are jointly linearly independent. For the square part, the ten functions \(f_1,f_1x_i,f_2,f_2x_i\) have binary rank ten. A short replay uses words in which bit \(x\) records the function at the square mask \(x\in[0,15]\); the ten words are
+\[
+ (30840,10280,18504,28784,30720,52284,34856,52236,49200,52224).
+\]
+Eliminating highest bits in this order gives pivot indices \(14,13,12,11,6,15,10,5,4,3\). The remaining four product words use the two independent quaternion variables multiplied by \(f_1,f_2\); their coefficients cannot cancel each other or the constant square part. The unused square masks are exactly \(\{0,1,7,8,9\}\).
+
+### Mark the zero site without having to split either color by rows
+
+Use the cyclic inactive-bit rule from above on all nonzero sites. At the zero site instead set **all its inactive bits to one**. Every site now has an inactive bit fixed to one, so use a single valid marked row for both template supports of that site.
+
+Between nonzero sites the only collisions are complementary pairs, with one forced square mask on each side (both quaternion bits remain free). The changed zero-site cube also intersects a nonzero site's cube exactly when every zero bit of that site's cycle is followed by a one. For four coordinates these sites have weight three or four, or are the two alternating words with masks 5 and 10. The weight-three or weight-four collision has at most two possible square masks in each site. For the two alternating sites, their overlaps **in the zero site's square coordinates** are the flats \(x_1=x_3=0\) and \(x_2=x_4=0\). The untransformed template's holes contain two points in each flat, respectively \(\{0,8\}\) and \(\{0,1\}\). The remaining collision in each alternating site therefore consists of at most two square masks.
+
+Assign these residual zero-site collisions to be excluded in their nonzero sites. For each complementary pair of nonzero sites, in addition choose one side to exclude its pair-collision mask. Thus no site is asked to exclude more than **three distinct square masks**. The template can do this after an affine change of its square coordinates: any three distinct points of the binary affine space are affinely independent, and the template has five holes. The zero-site template stays untransformed. This makes the two-color union supports disjoint *between sites*, but not within a site.
+
+### Why overlap is legal for integral gluing
+
+Use each protected indicator and label word as an **integer** lift with zero trivial coordinates. Its marked count, and its count after multiplication by a single generator character, are divisible by four, by the four-flat decomposition. For any relations in the span, choose integer linear combinations of these lifts (exactly as written, without reducing an overlapping coefficient from 2 to 0). Both divisibilities are then preserved by ordinary integer linearity. In the old \(v_j\)-coordinates, this means every lifted relation and every generator difference on its half has zero old-row projection modulo 2. The binary character projection is still the required linear combination; integral lift choices are what avoid a spurious cross term from XOR.
+
+The labels for different site-color sources are independent by the template rank certificate and intersite disjointness. Now halve the source indicators and the kernel of the label-to-detector-bottom map, exactly as in the general construction above. Use its quotient to embed the entire detector, and outer-glue. All outer images have zero old-row coordinates, so the same diagonal trace excludes a residual global frame. The center moves all 64 glued detector directions independently.
+
+Thus the mod-four obstruction for **disjoint** colors is real but is not a no-go result for this Artin lattice construction. It can be bypassed by an overlapping presentation with independent readings and consistent integral lifts. The case \(n=4\) is still not covered here.
