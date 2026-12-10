@@ -1,4 +1,4 @@
-# Adaptive repeated fresh draws keep the one-hot tariff
+# Robust capped one-hot tariff with nonuniform intermediate states
 
 **Proved.** On \(N\) uniform states in a \(Q\)-symbol coordinate space, give each state a nonnegative score \(f\). A policy can read the current state and the entire past, choose fresh uniform coordinate draws, and stop after at most \(r\) attempts, with mean at most \(p\); only the **initial and final marginals** must be uniform. Suppose each allowed coordinate fiber is constant-score or is one-hot (one positive mark, every other score zero). Then covariance loss is no more than
 \[
@@ -8,7 +8,7 @@
 \]
 If every mark can be given a disjoint one-hot fiber, the bound is attained. The optimum fills the largest squared marks first. The per-crossing **attempt** tariff \(Q^2/(Q-1)\) does not change with the cap; only the maximum flux from each mark increases to \(1-Q^{-r}\). Repeating until the first genuine change on a single fiber attains it; a whole \(Q^r\) cube is unnecessary in this clean model.
 
-This extends the seminar's [one-fresh tariff](slack_seminar_ferrers_fresh_assignment_and_one_hot_tariff_20261210.md) and refines the [fixed-cap exponential interpolation](https://app.slack.com/archives/C0CR5PHT4LR/p1796944606850969) at a finite budget in a clean model. It does not assume that full Ferrers seams are clean at the relevant finite-octave scale.
+The clean weighted case and its same-line stopping policy were obtained independently in [the concurrent capped tariff](ferrers_repeated_one_hot_exact_capped_tariff_20261210.md). The focus here is the allowance for constant-score lines, the weighted contamination bound with no intermediate stationarity, and its profile-information consequence. This extends the seminar's [one-fresh tariff](slack_seminar_ferrers_fresh_assignment_and_one_hot_tariff_20261210.md) and refines the [fixed-cap exponential interpolation](https://app.slack.com/archives/C0CR5PHT4LR/p1796944606850969) at a finite budget in a clean model. It does not assume that full Ferrers seams are clean at the relevant finite-octave scale.
 
 ## 1. Charge actual crossings, not intermediate stationarity
 
