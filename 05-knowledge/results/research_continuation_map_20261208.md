@@ -464,3 +464,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Mixed wild critical orders (December 10).** [Bounded-digit exact image reader](mixed_wild_critical_orders_finite_padic_image_20261210.md) (`155b0697`): at odd p use one plus the maximum order valuation, and an lcm valuation clock. The wild 3² square and 3³ cube example has exact image mass 43/729.
 
 - **Wild local frequency windows (December 10).** [Exact signed conductor energy](mixed_wild_critical_frequency_window_exact_20261210.md) (`726ef511`): finite width 1+max vₚ(e) controls wild interference, with exact separation of centers and a sharp L² criterion; pure p-power orders have a completely blind conductor-one band.
+
+- **Wild coefficient inversion (December 10).** [Exact top-band variance](wild_top_fourier_band_exact_marked_coefficient_inverse_20261210.md) (`39a4862f`): the top band reads last-digit deviations plus total mass; its kernel is explicit and vanishes for order p.
