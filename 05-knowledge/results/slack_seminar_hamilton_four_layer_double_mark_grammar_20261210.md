@@ -15,3 +15,12 @@ Let q=2m≥4 and take any B distinguishable flexible layers. The coefficient at 
 Every maximum matching on the even physical cycle is one of its two alternating perfect matchings E or O. They both switch vertex parity, and their product translates the two parity classes by one unit in opposite directions (in rescaled height along that parity class). Thus a product of an even number of E and O, after canceling equal neighbors, translates the two parity classes by opposite integers. Composing it with the +1 wrap exchanges the classes, with two-step return a one-unit translation on each m-cycle (the opposing translations cancel). It is Hamilton. For odd B the product already switches parity, so the wrap preserves both parity classes and cannot be Hamilton. This proves the top coefficient and the empty-free four-layer statement at once.
 
 The term at maximum budget for a permutation product is therefore controlled by a parity obstruction in the number of layers, even when each individual layer is a perfect matching; the open-run grammar shows that sparse defects can have directional effects below that budget.
+
+## Exact double-only transfer and a guardless count-vector construction
+
+The four-layer double-only grammar has the following seven-state transfer. The states are empty and the six unordered pairs. An empty state may precede or follow any state; from an occupied pair, the only occupied transition is to its complementary pair, and delete the single directed transition {1,3}→{2,4}. Weight arrival at a pair by w and at empty by 1. Take the qth power trace and add 2w^q when q is even, to restore the two all-occupied interleaved alternations. This counts the full double-only sublanguage including the empty repair. In particular at w=1 its growth rate is the largest root of
+```
+λ^4−2λ³−5λ²+λ+1=0.
+```
+Indeed the occupied submatrix has two bidirectional complement pairs and a single directed complement pair. Its resolvent sum is 4/(λ−1)+2/λ+1/λ². Eliminating the occupied states at the empty state gives λ−1 equal to that sum. The independent direct replay matched the grammar on all 335,936 permitted double-only masks through q=10.
+
