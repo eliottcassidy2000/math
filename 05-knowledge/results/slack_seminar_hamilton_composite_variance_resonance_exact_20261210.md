@@ -41,3 +41,26 @@ Since J0(M)=1+1/(4M)+O(M^−2) by a trapezoidal sum with the two endpoints, the 
 ## The resonance cannot be omitted uniformly
 
 On a primorial q, the divisor sum sum_(b|q) φ(b)/b² is a product of the terms 1+(p−1)/p² and is of order log log q (compare its convergent ratio to the reciprocal Mertens product). Taking B tending to infinity much slower than log log q therefore lets the positive leading resonance diverge relative to the constant term in the normalized second moment; the O(σ_(-1)/B²) remainder is smaller by a factor O(1/B). Thus the prime-style constant plus o(1) really does fail on some composite boards, even though the count and work still share the same weak Haar limit.
+
+## The entire depth correction has Euler products
+
+The resonance admits a uniform fixed-order expansion
+```
+R_(q,B) = S_0(q)/(4B)
+          + sum_(k=1)^N c_k S_k(q)/B^(2k)
+          + O_N(σ_(-1)(q)/B^(2N+2)),
+c_k = 2(1−2^(−2k−1)) Bernoulli_(2k).
+```
+Here S_0(q)=sum_(b|q) φ(b)/b². For k>=1 put
+```
+F_(p,k)(a)=1+(1−p^(−a))/p
+             + p^(−a)(1−p^(2k−1))/(p^(2k+1)−1).
+S_k(q) = ζ(2k+1)/ζ(2) * prod_(p|q) F_(p,k)(v_p(q))/F_(p,k)(0).
+```
+In particular the second correction is always positive; these coefficients retain the full prime-power valuations of the board, rather than just a generic composite error.
+
+To see this, Euler–Maclaurin gives J0(M)=1+1/(4M)+sum_(k<=N)c_k M^(-2k)+O_N(M^(-2N−2)), by taking the difference of the reciprocal-square harmonic sums at M and 2M. In D_B(t), the coefficient at power B^(-2k) is
+```
+1/[t^(2k−1)φ(t)] * sum_(d|t) μ(d)d^(2k−1).
+```
+The remainder is O_N(τ(t)/(B^(2N+2)φ(t))) and sums as above. Multiplicativity then gives the Euler product for S_k: if p^a exactly divides q, exponents e<=a contribute sum_(e=0)^a φ(p^e)/p^(2e)=1+(1−p^(−a))/p. Exponents e=a+l, l>=1, contribute p^(−a)(1−p^(2k−1)) times the geometric series in p^(-(2k+1)l). At a=0 this local factor simplifies to (1−p^−2)/(1−p^(-(2k+1))), giving the stated baseline zeta ratio. This also explains why replacing q by a large prime recovers the zeta coefficients of the fixed-depth kernel.
