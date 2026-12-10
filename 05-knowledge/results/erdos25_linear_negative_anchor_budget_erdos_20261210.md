@@ -2,6 +2,8 @@
 
 **PROVED, restricted.** In [the summable common-anchor theorem](gauss_erdos25_summable_anchor_haar_groups_20261210.md), the sufficient summability weight for negative anchors can be reduced from quadratic \(K_j^2\) to linear \(K_j\). The logarithmic density is for the **original activated union**, without thinning. This does not settle general [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25).
 
+The [parallel finite-window proof](erdos25_linear_negative_anchor_and_hybrid_tail_20261210.md) also obtains the linear weight, and adds a groupwise minimum with the reciprocal-modulus budget. The derivation below uses the Dirichlet comparison instead.
+
 Partition the rules into countably many nonempty groups. In group \(j\), all labels have a common representative \(b_j<q\) at each of its moduli \(q\). Let \(Q_j\) be the least modulus in the group, \(\theta_j\) the Haar measure of the union of its zero-residue classes, and \(K_j=1+\max(0,-b_j)/Q_j\). Assume
 \[
 M=\sum_j K_j\theta_j<\infty.
