@@ -334,3 +334,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact rank loss of one damaged star on a tight swap board](tournament_single_deficient_vertex_exact_rational_rank_20261210.md): missing coordinates and hidden mixed comparisons give adjacent Pascal terms, with no odd-primary torsion.
 
 - [Exact sparse critical swap rank defect](tournament_sparse_swap_full_rank_loss_poisson_not_just_hitting_20261210.md): the linked clique core makes the defect exactly one independently named mode per deficient vertex, with no odd torsion.
+
+- [Full sparse critical Smith quotient by partner substitutions](tournament_sparse_swap_full_integral_poisson_free_defect_20261210.md): disjoint deficient stars contribute free modes only, with a direct integer certificate via the virtual linked core.
