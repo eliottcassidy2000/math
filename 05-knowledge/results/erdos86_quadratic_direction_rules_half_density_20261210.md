@@ -61,3 +61,21 @@ Quadratic masks are genuinely larger than affine masks in small dimension. On \(
 Directly counting the four edges in each of the 24 squares gives exactly one deletion, leaving 24 of 32 edges. Each deletion pair is an affine line in the three-dimensional direction address, whose indicator is a product of two affine linear equations; all retained masks are quadratic. This is consistent with the familiar four-cube optimum, and only illustrates the strict finite separation from affine masks, not a new unrestricted cube lower bound.
 
 The supplied [shared linear-address bound](https://github.com/eliottcassidy2000/math/commit/925dd7eb27782c6fc0257c7e826660103983d1e2) controls low global address dimension; the theorem here permits every direction to read a different full-dimensional set of coordinates and controls the rank of each biased quadric instead. The [Petersen–Johnson adjacency comparison](https://github.com/eliottcassidy2000/math/commit/a676d2c3fe9b35bfe1d268d50ab8a6167d3b7f61) is an archive reminder to distinguish an ordered local incidence from an unordered type: the middle-only triple is exactly the difference. Next tests: quantify the unrestricted quadratic Ramsey selection using its low-rank constraints, classify the highest finite excess among cubic-potential odd-square models, or prove a higher-degree analogue using higher-order bias structure.
+
+
+## A uniform double-logarithmic bound without odd-square parity
+
+In the unrestricted square-free quadratic class the deviation can be made explicit:
+\[
+                    \text{edge density}\le
+                  \tfrac12+O(1/\log\log n).
+\]
+The following direct ordered extraction gives a short bound without quoting a three-uniform Ramsey estimate. Start from the directions of bias at least \(\delta\), each polar rank at most \(R\), and select a long increasing list. After choosing its new smallest remaining member \(i\), refine the future pool by:
+
+1. the row functional \(T_{f_i}(e_j,\cdot)\) of each future \(j\) (at most \(2^R\) types);
+2. the vector \(T_{f_j}(e_a,e_i)\) as \(a\) ranges over previously selected members (at most \(2^k\) types after \(k\) prior choices).
+
+Always keep the largest common type. For any ultimately selected triple \(a<i<j\), the first-position coefficient is zero, by the first rule applied when \(a\) was selected: the two later row functionals agree and an alternating row vanishes on its own direction. The middle-position coefficient \(T_{f_i}(e_a,e_j)\) no longer depends on which later \(j\) is selected, by the first rule at \(i\). The last-position coefficient \(T_{f_j}(e_a,e_i)\) likewise no longer depends on \(j\), by the second rule at \(i\). So the two remaining bits form an ordinary four-coloring of the *ordered pairs* \(a<i\) of the selected list.
+
+A four-color graph Ramsey selection produces a homogeneous subset of size \(t>\max(R+2,5/(4\delta))\) once the list has length \(\exp(O(t))\) (the standard greedy graph Ramsey bound suffices). As in Section 2, the last bit cannot be 1 by the rank at the greatest vertex. The first bit is already zero; only the rank-two middle cross can remain. Thus the same restricted-face contradiction applies. To extract a list of length \(M\), the starting pool \(2^{O(RM+M^2)}\) suffices, by multiplying the type counts at the successive steps. With \(M=\exp(O(t))\), this bounds the exceptional number of high-bias directions by
+\(\exp(\exp(O(1/\delta)))\). Choosing \(\delta\) a sufficiently large constant times \(1/\log\log n\) makes the exceptional fraction go to zero polynomially in \(n\), proving the displayed bound. This is still a fixed degree-two estimate, not a density bound for arbitrary masks.
