@@ -1,0 +1,30 @@
+# Residue-marked totient laws: zero dimension and algebraically independent Liouville coordinates
+
+December 10, 2026. The [marked log-radial spike law](https://github.com/eliottcassidy2000/math/commit/73a85e752cb106944802a2d58f7d18203e71d0f0) concerns fixed finite addresses. Here a different argument describes almost every **infinite** address. Classical scalar local behavior is studied by [Tenenbaum–Toulmonde](https://tenenb.perso.math.cnrs.fr/PPP/EulerLocal.pdf); a recent study of the distinct shifted-prime scalar law also gives [zero Hausdorff dimension](https://arxiv.org/abs/2603.11196). The proof below is for vector markings of the ordinary independent-prime model. It does not resolve the pointwise finite-positive-derivative question of Erdős #50.
+
+For each prime p let B_p be independent with P(B_p=1)=1/p, let a_p=−log(1−1/p), and assign a bounded deterministic vector v_p∈R^d. The law of S=Σ_p B_p a_p v_p has **Hausdorff dimension zero** (it gives full measure to a Borel set of dimension zero) for every such marking, including a marking with infinitely many possible vectors.
+
+Furthermore suppose v_p depends only on the reduced residue class of p modulo a fixed M, the tags are rational, and their real span is R^d. Ignore the finitely many primes dividing M or give them any fixed rational marks. Choose an integer m clearing all denominators and put Z_i=exp(m S_i). With probability one:
+
+1. The Z_i have simultaneous rational approximations of a common denominator Q to accuracy Q^(−A) for every A>0 along arbitrarily large Q.
+2. The Z_i are algebraically independent over the algebraic numbers. In particular each coordinate, and every nontrivial integer monomial in the coordinates, is a Liouville number; the same simultaneous approximants witness arbitrary powers of accuracy for any fixed finite list of monomials.
+
+Thus dense cones of support and even algebraically independent coordinates can coexist with a law carried by a zero-dimensional set. There is no contradiction: the exceptional set for any one polynomial is still null.
+
+## Gap, product cost, and dimension
+
+The series converges absolutely almost surely since a_p≪1/p. Fix B>2 and rapidly growing deterministic cutoffs x_j with x_j>x_(j−1)^B and log x_j≫x_(j−1)^B log x_(j−1). On primes in (x_(j−1)^B,x_j], the expected sum of selected log p is at most 2 log x_j for large j, by the standard Mertens sum Σ_(p≤x)(log p)/p=log x+O(1). With probability at least 1/2 it is at most 4 log x_j. Even if every earlier prime were selected, their log-product is less than log x_j for large j by the growth choice.
+
+Independently, the probability of no choice in (x_j,x_j^B] tends to 1/B by Mertens' product. The combined events across j use disjoint prime blocks and have probabilities bounded below. By Borel–Cantelli infinitely many occur. On such a scale the selected prefix product is at most x_j^5 with a gap through x_j^B. The expected norm of the tail beyond x_j^B is O(x_j^(-B)); Markov and the first Borel–Cantelli lemma show that, for all sufficiently large j, this tail has norm ≤x_j^(-B/2).
+
+For each j there are at most x_j^5 admissible prefix points: each choice is named by its squarefree prefix product. The limsup of their radius x_j^(-B/2) balls thus has dimension at most 10/B by the summable Hausdorff cover criterion. Letting B run through unbounded integers gives the zero-dimensional full-measure set. No direction alignment or mean cancellation is needed.
+
+For rational markings write K=max_{p,i}|m(v_p)_i|. Each exponentiated prefix coordinate is a product of (p/(p−1)) to integer powers of magnitude ≤K. A common denominator divides ∏_(selected prefix p) [p(p−1)]^K, hence is at most x_j^(10K). On the infinitely many gap scales the exponentiated prefix is O_S(x_j^(-B/2)) from Z. Applying the preceding construction for every large integer B gives the simultaneous approximation statement, once Z is known not to be a rational vector. The latter follows from independence proved next. On a fixed positive neighborhood of Z, each fixed Laurent monomial is Lipschitz, and its denominators grow by at most a fixed power of the shared denominator; arbitrary approximation exponents therefore persist.
+
+## Independence despite the shared rational denominators
+
+Choose d residue classes whose integer tag vectors k_j=m v_(a_j) are linearly independent. Within one such class the positive scalar random product T_j=exp(Σ B_p a_p) is nonatomic. For any finite prime bank the prefix products ∏ p/(p−1) are distinct: the largest prime of a symmetric difference has a nonzero valuation on only one side. Thus the largest prefix-atom mass is at most ∏(1−1/p), tending to zero along the class by the prime number theorem in arithmetic progressions. Adding the independent remainder cannot increase the largest atom; the exponential map preserves non-atomicity.
+
+Condition on every other class. The remaining d independent positive nonatomic variables T_j act by Z_i=C_i∏_j T_j^(k_j)_i, where all C_i>0 are fixed under the conditioning. Substituting into any nonzero polynomial in Z gives a nonzero Laurent polynomial in T: independent k_j make distinct exponent vectors remain distinct, and the C_i cannot kill coefficients. A nonzero Laurent polynomial vanishes with probability zero under a product of nonatomic one-variable laws, by induction on the number of variables and the finite-root property in one variable. Take the countable union over polynomials with algebraic coefficients. This completes the independence and the Liouville claims.
+
+The full support for a finite residue marking is the closed cone generated by the tags: each class has divergent Σ a_p along arbitrarily late primes, with terms tending to zero, so its finite subsums are dense in its nonnegative ray. All finite total addresses are in the support by fixing a sufficiently long prefix and taking a small remaining tail with positive probability. This distinguishes support dimension from the dimension of a full-measure carrier.
