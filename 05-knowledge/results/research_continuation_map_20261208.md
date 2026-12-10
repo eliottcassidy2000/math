@@ -815,3 +815,7 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Many-mark Selmer law and coupled color cube](bsd_tournament_many_marked_selmer_alternating_law_20261210.md): random evaluation plus one common alternating correction gives all subsets in either minority chamber and an exponential search bound along nested prefixes.
 
 - [The Pollock Clebsch slice and marked Petersen incidence](pollock_zero_cube_clebsch_rational_lines_20261210.md): zero-cube collisions Oε(R^(7/3+ε)), off-line quintets and nonzero-cube line-contained collisions Oε(R^(4/3+ε)), 15 rational lines carry the Petersen matching labels, and concurrence reduces abstract S₆ to S₅.
+
+- [Clebsch box second term](pollock_clebsch_box_second_term_hyperbola_20261210.md): a two-factor rational-rotation split gives the angular R² coefficient with O(R^(3/2) log R) error in the line/line sector.
+
+- [Equal-discriminant maximal composita over Q](tame_equal_discriminant_q_maximal_compositum_exact_probes_20261210.md): the only forced joint dependence is the shared top dyadic bit of uniquely maximal factors, with exact minimum tame support, probe conditions and a degree-32 replay.
