@@ -966,3 +966,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Ferrers logarithmic exact targeting](shannon_ferrers_logarithmic_exact_design_and_fractional_matching_20261210.md): growing corner matchings and exact placement of a single fractional refresh.
 
 - [Exact trimmed Ferrers spectrum and triangular noise shield](shannon_ferrers_trimmed_spectrum_and_triangular_noise_shield_20261210.md): all nonsingleton stars cancel, permitting a cheaper polynomial-decorrelation construction.
+
+- [Ferrers continuum transport shield](shannon_ferrers_soft_core_sparse_reservoir_polynomial_shield_20261210.md): deficit recycling and a finite grid bracket with exact interpolation of both marginal caps.
