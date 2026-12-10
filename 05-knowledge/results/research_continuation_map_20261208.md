@@ -823,3 +823,7 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Synchronized Frobenius cross-ratio and concurrency](frobenius_pencil_density_cross_ratio_and_concurrency_20261210.md): four linked binary readings are sharp in rank two, while three detect a triple intersection in rank three; explicit tame prime probes and finite reconstruction in any rank.
 
 - [Sharp local threshold for inner Pollock fibers](pollock_inner_prime_local_sharp_threshold_20261210.md): good threshold 101, exact singular conic count from 23, complete large-prime Z_p classification by forced anisotropic scaling, and explicit degree-256 elliptic splitting.
+
+- [Exact affine Frobenius collision geometry](frobenius_affine_collision_geometry_optimal_batch_20261210.md): collision sets are affine copies of one marked set, giving exact minimum distance, optimal high-radix error-correcting banks and a list bound.
+
+- [Sharp Pollock integral shell and superlinear denominator](pollock_inner_shell_superlinear_denominator_20261210.md): coefficient 4 is attained, Θ(m) deficits per selected scale are everywhere locally soluble, and a marked nonsquare prime forces q≫m√log m for any rational point in the primorial family.
