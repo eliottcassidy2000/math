@@ -1,0 +1,19 @@
+# The entire low-height window around a canonical Euler record
+
+December 10, 2026. Put together [Shannon's forward record reset](erdos50_totient_record_reset_future_trajectory_20261210.md), [the backward record kernel](harmonic_erdos50_record_backward_tilt_kernel_20261210.md), and [Euler's independence from the totient address](https://app.slack.com/archives/C0CR5PHT4LR/p1796894408868109). In the limiting record mark, the two halves of the history are independent, including when the address value is also retained. The number of consecutive heights below 2 straddling the reset has an explicit shifted negative binomial law.
+
+Fix a prime-odds tilt θ>0. Write ηθ for the stationary record-tilted height law and put
+    aθ=ηθ((1,2))=θ integral_0^1 u^(θ−1)/(1+u)^θ du.
+At a limiting extreme, let B count trailing heights below 2 going backward from the height *before* the large gap, with B=0 when that height is at least 2. Let F count successive heights below 2 starting from the *after-gap* reset. If B=0 the low block starts just after the gap; otherwise it spans the gap.
+
+The backward kernel from w is the tilted law conditioned on v>w−1, so whenever w<2 it samples a fresh unrestricted ηθ. The height at the record itself has law ηθ. Hence Pr(B≥r)=aθ^r and B has P(B=r)=(1−aθ)aθ^r.
+
+The forward chain starts at H₁=1 and has H_(j+1)=1+U_j H_j, with U_j iid Beta(θ,1). First H₂<2 almost surely. Given H_j=w∈[1,2), the probability of H_(j+1)<2 is w^(−θ), and conditioned on success the new height has density θ(v−1)^(θ−1) on [1,2], independent of w. Testing the next step against this conditional density gives success probability aθ. Thus F−2 also has the geometric law (1−aθ)aθ^r. Independence of the histories gives
+    Pr(B+F=2+r) = (r+1)(1−aθ)^2 aθ^r,    r≥0.
+For θ=1, aθ=log 2, and the mean block length is 2/(1−log 2). There is a readout of the heights inside the block too: conditional on a forward run having survived r transitions from H₁, all interior heights H₂,…,H_r are iid from ηθ restricted to (1,2), while H_(r+1) has the unweighted density θ(v−1)^(θ−1). The extra factor v^(−θ) on each interior height is exactly the cost of making the following step survive.
+
+## Justification for the joint limiting mark
+
+For fixed past depth r and future depth s, apply the finite-memory argument from the forward-reset note to a test of the entire marked window. Truncate each of the finitely many past heights at depth L. At an index i the test depends only on the waits in [i−r−L,i+s]. In the inclusion-exclusion expansion, overlap tuples are negligible because each nonzero summand still forces the fresh wait E_i above log N+O(1), independently for distinct i. The limit of single-index intensities factors into the stationary history with current-height inverse tilt, the size law, and the independent future waits. Then let L grow, using the same mean perpetuity error bound for each of the finitely many tracked heights. This proves simultaneous convergence and not merely two coincident marginal descriptions. Since the run tails are geometric in the limit, fixed-window formulas determine the full run law.
+
+The same finite-memory argument makes the joint marked process asymptotically independent of every bounded measurable statistic of the totient address. For a statistic depending only on the first m waits, discard the O(m+r+L) tests whose windows meet them; the rest are independent of that statistic in the truncated proof. The discarded expected count is O((m+r+L)/N). After N→∞ and L→∞, approximate any bounded address statistic in L¹ by its conditional expectations on finite initial segments and let m→∞. In particular the block law is independent of the limit totient value as well as of the limiting record position and size. The forward reset marks and all conclusions here concern canonical prefixes, not arbitrary approximants.
