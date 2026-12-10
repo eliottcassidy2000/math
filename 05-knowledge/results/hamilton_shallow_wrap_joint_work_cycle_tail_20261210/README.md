@@ -41,3 +41,28 @@ The cancellation is exact in the limiting density: totient counting weights the 
 ## Integer replay
 
 The companion code computes exact C and W for all captured wraps with b≤sqrt(q/B)/5 on prime grids up to q=10,000,019. For B=1 on the largest board, 122,906 wraps satisfy the cycle threshold, and the four equal work bins contain proportions .24814, .25013, .25240, .24933. Requiring twice the cycle threshold leaves proportions .06184, .06185, .06208, .06213 of the original total, consistent with independent one-quarter survival. This is arithmetic replay of the marked theorem; physical realizability is supplied by the earlier matching construction.
+
+
+## Full joint Haar density (optional, uses Hecke equidistribution)
+
+Euler independently identified the count observable and entropy-shaped work marginal in the Haar lattice. The following joint density marks both at arbitrary thresholds; the elementary high-tail argument above does not require this input.
+
+The scaled winding lattice has coordinates (x,y)=(ℓ sqrt(B/q),(qw−rℓ)/sqrt(Bq)), cone x≥|y|, and target (sqrt(Bq),0). For r modulo prime q these lattices have the form D_B times the normalized index-q sublattices of Z² except one, with fixed diagonal D_B=diag(sqrt(B),1/sqrt(B)). [Eskin–Oh's Hecke equidistribution](https://arxiv.org/abs/math/0409507) gives Haar measure. Reflection and omission of O_B(1) endpoints preserve the limit. The reading is continuous at lattices with no vectors along the cone boundaries or horizontal axis, up to the null set of those exceptions: the exposing functional is strictly positive on the cone, so only finitely many local candidates need be compared in a bounded region.
+
+A generic sail edge meeting the horizontal axis has bracketing vectors (x,y),(u,−z), y,z>0, with xz+uy=1. As in the shallow sail proof, neighboring points give a basis. Among bases inside the cone the edge is exposed exactly when |x−u|<y+z: if the difference is in the cone, it lies below the edge; conversely an integer coefficient combination with coefficient sum ≤0 would force one of the two signed differences into the cone, since adding a nonnegative multiple of either basis vector stays in the cone. Put c=y+z, θ=y/c, and x−u=c(2j−1). Solving the determinant equation, the cone conditions become
+\[
+c^2\le [2\max(\theta(1-j),(1-\theta)j)]^{-1},\qquad 0<\theta,j<1.
+\]
+The basis measure is 2c dc dθ dj/ζ(2) (in coordinates c,θ,x−u the determinant Jacobian cancels the factor c from dy dz). Each generic lattice has exactly one such ordered bracketing basis. For a target on the axis its two normalized multiplicities are z and y. Therefore the limit coordinates are Z=c and T=yz=c²θ(1−θ).
+
+For c>0 and 0<u<min(1/2,c²/4) set
+\[
+\theta=\frac{1-\sqrt{1-4u/c^2}}2,\qquad
+J(u,\theta)=\min\left(1,\frac{\theta}{2u}\right)+
+\min\left(1,\frac{1-\theta}{2u}\right)-1.
+\]
+The exact limiting joint density at (c,u) is
+\[
+\frac{4J(u,\theta)}{\zeta(2)c\sqrt{1-4u/c^2}}.
+\]
+Indeed the allowed j interval has length J, and the two values of θ giving u contribute equally to the Jacobian. The density is zero outside the stated support. Integrating instead over c before θ recovers Euler's work density: the density of V=2T is H(v)/(ζ(2)v), where H(v)=−v log v−(1−v)log(1−v). In particular E T=3/(2π²). On every fixed interior work offset u, the joint density is asymptotic to 2/(ζ(2)c³), independent of u as c→∞; the top boundary layer has width 1/(4c²). This gives the same extreme-law independence and additionally locates where it fails at finite c.
