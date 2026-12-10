@@ -46,3 +46,16 @@ The [class transfer](https://github.com/eliottcassidy2000/math/commit/4d1943bd8c
 The occupancy-and-score channel is genuinely different from revealing the fully signed inter-pair board. If one additionally knows Q, the sum L_T+L_(T') is supplied by −X−Q up to P=O_(L²)(sqrt m). The remaining antisymmetric difference (L_(T')−L_T)/2 is orthogonal to every statistic invariant under swapping T and T' at each pair; its variance is Var(L_(T'))/2. Hence the observation (C,Q) loses exactly 1/[4m(m−1)]+O(m^(−5/2)), half the score-only loss: use the quadratic X term plus (−X−Q)/(2D_m) as predictor for the odd residual; the symmetric projection cannot recover any of the difference. This transfers to classes with the involution marked, and to rigid unmarked classes where it is unique.
 
 Finally, there is a synthetic triangle readout that loses only O(m^(−3)): delete the odd center and reorient each intra-pair edge to its center-derived sign T_i. The resulting even board has exactly the same fixed-antipodal Hamilton paths after dropping or inserting the center. Its even triangle count therefore supplies the [even-order estimator](https://app.slack.com/archives/C0CR5PHT4LR/p1796924987933929). This pinpoints the distinction: ordinary scores blend two fair terminal signs; the synthetic score distinguishes which one the blue path actually uses.
+
+## A conditional Gaussian law on exact score fibers
+
+The posterior calculation yields more than a mean-square obstruction. In the fixed-involution model write ℱ for the occupancy-and-signed-score observation. Given ℱ the row variables A_i=S_i T'_i are independent. Write a_i=E[A_i|ℱ], q_i=E[S_i²|ℱ]. Then, in probability,
+```
+∑ a_i/m → 0,       (∑ (q_i−a_i²))/m² → 1/2,
+m^(-4) ∑ E[(A_i−a_i)^4 | ℱ] → 0.
+```
+The first follows from the exact posterior. For the second, conditional on occupancies the independent q_i have means d_i and variances bounded by E[S_i⁴|d_i]=O((d_i+1)²), so their sum differs in L² by O(m^(3/2)) from ∑d_i=D_m/2. Also E∑a_i²=O(m) by the row posterior bound. For the third, Jensen's inequality and E S_i⁴=O((d_i+1)²) give expected sum O(m³). Thus conditional Lindeberg on any subsequence for which those parameters converge almost surely, or the direct characteristic-function expansion, proves
+```
+E[ exp(it L_(T')/m) | ℱ ] → exp(−t²/4)
+```
+in probability for every fixed real t. The convergence also holds in L¹ since these functions are bounded. It descends by the tower property to the score list or the single exact triangle count. The Walsh remainder multiplied by m tends to zero in L², and the conditional posterior mean of the remaining term does too. Consequently the same conditional Gaussian statement holds for the optimal blue prediction error m(W−E[W|C]), and analogously for the score list. Exponentially small class transfer suffices here: bounded characteristic functions transfer directly, and the error from recentering by the projected likelihood ratios is bounded in L¹ by the likelihood range times the total variation error (using the common finite observation space and its conditional means). In particular arbitrary bounded tests of the **exact** observed score data, even changing with m, cannot detect this Gaussian term to leading order. This strengthens the joint weak-limit independence, which alone would not exclude fine lattice leakage.
