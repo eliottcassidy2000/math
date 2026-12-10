@@ -694,3 +694,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Character-preserving finite covers of the strict marked Habiro axis](absolute_habiro_marked_finite_cover_coinvariant_gap_20261210.md): the exact compatible degrees are coprime to p(p−1). The separated register sums by the part of the index supported on primes dividing p−1. The algebraic quotient adds a continuum-dimensional Q_p kernel invisible at every finite Witt length, in degree zero only. Allowing all degrees at odd p instead leaves only constants.
 
 - [Square-root recoloring complexity of the odd-cycle length ledger](chan_pak_square_root_color_cycle_ledger_20261210.md): a first-visible relation in r colors has the forced factor product x_i³ times product (x_i+x_j), while a moment determinant gives an order-matching obstruction realized in the difference span of genuine tournament ledgers.
+
+- [Exact first recoloring aliases at 29 and 43](chan_pak_odd_moment_first_alias_29_43_20261210.md): the first four color thresholds are 9, 18, 29, 43, with kernel dimensions 1, 2, 1, 2. The last two are certified by finite-field rank lower bounds and exact integer kernel relations.
