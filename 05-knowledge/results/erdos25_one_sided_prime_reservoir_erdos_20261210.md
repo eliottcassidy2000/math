@@ -64,3 +64,31 @@ new limit, even for products of many low modes. The unresolved
 task is controlling which products the full marked union needs,
 and their weight or dependence on the high reservoir. The
 conductor range is no longer a limitation at that pruning scale.
+
+## Addendum: subpower individual conductors
+
+A sharper standard character form, recorded by
+[Bennett, “The prime number theorem”](https://www1.cmc.edu/pages/faculty/lenny/AMS_Vaaler-talks/Saturday/3-bennet.pdf#page=36),
+retains the same negative exceptional term with error
+`O(t (log q)^4 exp(−c log t/(sqrt(log t)+log q)))`.
+For q≤exp((log X)^η) with **any fixed η<1**, choose a fixed
+η<b<1 and Y=exp((log X)^b). Throughout t≥Y the exponential
+saving dominates the polynomial logarithmic factor. The same
+Abel summation and separation proof now supplies Θ(log log X)
+flags, with constants allowed to depend on b,η. Thus the
+main stated range extends from η<1/2 to any fixed η<1 without
+a loss to the order of the reservoir size.
+
+There is also a range/size tradeoff. With T=log X and L=log T,
+allow q≤exp(T/L^κ) for fixed κ>1. Choose 0<ε<κ−1 and
+Y=exp(T/L^(κ−1−ε)). For t≥Y the exponent in the displayed
+character error is at least a constant times L^(1+ε):
+log t/log q≥L^(1+ε), and sqrt(log t) is much larger than
+L^(1+ε). This still dominates (log q)^4. The reciprocal
+prime mass between Y and X is now
+(κ−1−ε)log L+O(1). Hence use M≍log L rather than L as the
+flag budget: the forcing cost is O(k/sqrt(log L)), and
+the one-character failure terms are exp(−c k)+exp(−c log L).
+This variant allows much larger individual conductors if
+the mode count or weighted complexity is small enough to
+choose k=o(sqrt(log L)). Joint spectra remain uncontrolled.
