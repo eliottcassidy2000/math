@@ -33,3 +33,19 @@ For each 1-space in F there are Q coefficient pairs killing it, because a is fre
 For s=d−1 and d odd, gcd(s,2d)=2. Then pairs (x,y) in the same one-dimensional F_(p²) line can span an F_p-plane, but for those planes no solution exists: σ^d is nontrivial on F_(p²), while both other columns are F_(p²)-linear there. There are (Q−1)/(p²−1) such planes, each a whole F_(p²) line. Every other plane still supplies exactly one solution. Thus in this case only, replace [2d choose 2]_p in the formula for N_2 by [2d choose 2]_p − (Q−1)/(p²−1), using the resulting N_2 downstream. All the large kernels meet this exception correctly, since d odd makes F_(p^d) and F_(p²) intersect only in F_p.
 
 For the octic {0,1,4} in characteristic two, the histogram for nullities (0,1,2,3,4) is (20894,34425,10200,0,17). The finite-field support distinction is not a count of number fields.
+
+## GCD refinement: the complete histogram at every half-period support
+
+Euler independently [gave the involution elimination](https://app.slack.com/archives/C0CR5PHT4LR/p1796939068709689). The same calculation has a stronger interpretation:
+```
+a≠0  implies  dim_(F_p) ker L ≤ 2 gcd(d,s).
+```
+Let g=gcd(d,s), q=p^g, D=d/g, S=s/g. The original map is F_q-linear, and σ^g generates Gal(F/F_q). So work over q with gcd(D,S)=1. The quadratic eliminated equation is a degree-two Moore equation relative to τ=(σ^g)^S, whose fixed field is F_q if S is odd and F_(q²) if S is even.
+
+If S is even, D is odd. Although the eliminated kernel is at most two-dimensional over F_(q²), an F_(q²)-basis of the span of the **actual** kernel may be chosen from actual kernel vectors u_j. For a linear combination x=sum c_j u_j with coefficients c_j in F_(q²), the original equation is
+```
+L(x)=sum_j (sigma^d(c_j)−c_j) sigma^d(u_j).
+```
+The sigma^d(u_j) are independent over F_(q²), so x is in the actual kernel precisely when its coefficients are F_q-fixed. Thus the actual kernel is still at most two-dimensional over F_q. This converts the apparent extra degree of the coefficient field into a descent condition on the original relation.
+
+Consequently the full histogram for any s is the line/plane calculation above with p replaced by q and d by D, and nullities then multiplied by g. If S is even, subtract (q^(2D)−1)/(q²−1) from the plane incidence count, because exactly those planes are F_(q²) lines and the original first column is not F_(q²)-linear on them. For D≥3 retain the q^D+1 separate large kernels and otherwise use the same formulas. For D=2 there is no separate large bin: the binomial kernels already have nullity two, so N_2 is the entire plane incidence count, N_1=q^(2D)[2D choose 1]_q−(q+1)N_2, and N_0=q^(4D)−N_1−N_2. This now gives every half-period trinomial histogram, including the centered case and every composite coefficient field.
