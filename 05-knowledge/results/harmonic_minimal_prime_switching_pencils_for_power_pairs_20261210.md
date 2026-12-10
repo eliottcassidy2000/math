@@ -5,7 +5,7 @@ December 10, 2026. [Euler's four cube pairs](https://app.slack.com/archives/C0CR
 Fix an odd prime degree d. Consider a finite collection of binary diagonal forms a_i X^d+b_i Y^d over the positive integers, and assume no ratio is a rational d-th power. Ignore finitely many primes dividing the coefficients or d or smaller than a bound depending on d. For local universality where the pair may switch with the prime:
 * At least d+1 forms are necessary.
 * With exactly d+1 forms, universality occurs precisely when the ratio classes span a two-dimensional space and represent every projective line in it exactly once.
-* For that minimal family, each form is the unique locally universal one on a Chebotarev set of rational prime density 1/d². All forms work together on a set of density 1/[d²(d−1)] among split primes; at nonsplit primes all automatically work.
+* For that minimal family, each form is the unique locally universal one on a Chebotarev set of rational prime density 1/d². The split primes where all forms work together have rational-prime density 1/[d²(d−1)]; at nonsplit primes all automatically work.
 * A single finite modulus and target can force all d+1 supports if one represents at its prime factors separately. The target admits no fixed support modulo the product.
 
 ## Phase proof and classification
