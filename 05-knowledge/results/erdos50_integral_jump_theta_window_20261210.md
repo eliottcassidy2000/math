@@ -49,3 +49,16 @@ For bounded \(k-\{\tau\}\) this is the Taylor expansion of \(f\) at its maximum;
                        \exp(-(k-\{\tau\})^2/(2c)).
 \]
 The fractional saddle position survives as a bounded, nonconstant theta factor, rather than averaging away. This is a bridge toward the separate large-saddle regime, not an approximation asserted when \(j\) is of order \(\log P/\log\log P\).
+
+
+## Joint law of the count, overshoot, and the two ends of the deficit spectrum
+
+[Shannon](https://github.com/eliottcassidy2000/math/commit/ac33fff0a6f05677025a8dafc9c24d52928d1b3f) and [Gauss](https://github.com/eliottcassidy2000/math/commit/154f941e607baf774d3305f6a42a31d437efe2ca) obtained overshoot/maximum laws in the fixed-extra and two-branch moving windows. At \(j/\ell^2\to c>0\), these extend jointly across the entire moving lattice Gaussian. Under \(Y>j\), let \(n=N_>\) and sort the deficiencies \(V_i=1-\text{jump}_i\) of those \(n\) jumps. Then the following marks become mutually independent in the limit:
+- the moving discrete Gaussian count \(n-j-\lfloor\tau\rfloor\) above;
+- the overshoot \((j/\tau)(Y-j)\), with unit exponential law;
+- the upper endpoint process \(\sum_{i=1}^n\delta_{(j/\tau)V_i-\log n}\), whose limit is Poisson of intensity \(e^{-u}\,du\) (tested on bounded sets or upper tails);
+- the lower endpoint process \(\sum_{i=1}^n\delta_{n(j/\tau)V_i}\) on \([0,\infty)\), whose limit is unit-intensity Poisson.
+
+Thus the largest scaled deficit is Gumbel and the smallest deficit at its finer scale is exponential, independently of the jump-count phase and overshoot. The moving discrete Gaussian in the joint assertion means comparison against the indicated distribution at the actual \(\{\tau\}\), not convergence of \(\{\tau\}\).
+
+The proof is uniform on each bounded set of lattice offsets about \(\tau\); the Gaussian majorant then removes that restriction. In each stratum, the preceding uniform-integrability proof shows that the simplex product density divided by \(e^{t+t^2/n}\) tends to 1 in \(L^1\), hence can be omitted in conditional probabilities. The deficit rounding grid and removal of the small jumps are negligible even on the finer endpoint scale \(n(j/\tau)\), since the errors decay exponentially in \(\ell\), whereas \(n,j/\tau\) are only polynomial. In the simplex model, use \(V_i=t E_i/S\) and \(V_0=tE_0/S\). Now \(Y-j\) is \(V_0\) plus the negligible omitted small-jump contribution; \(E_0\) is independent of the \(E_i\), and \(n/S=1+O_{\mathbb P}(n^{-1/2})\). The substitution of \(j/\tau\) for \(n/t\) has relative error \(O(1/\ell)\) for bounded lattice offsets, enough even after multiplication by \(\log n\) for the upper process. Finally independent exponentials have independent Poisson readouts at their two ends: each cell after upper centering or lower rescaling has probability equal to its respective limiting intensity divided by \(n\), plus \(o(1/n)\); the two sets of cells are disjoint for large \(n\), so the joint multinomial limit is independent Poisson. This also proves independence from \(E_0\), and from the count by the stratum-uniform estimates.
