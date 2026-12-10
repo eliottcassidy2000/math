@@ -962,3 +962,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Ferrers Fourier rectangles](shannon_ferrers_fourier_rectangle_noise_geometry_20261210.md): coefficientwise domination pins the full spectral support, noise scale, and effect of deterministic entry resampling.
 
 - [Ferrers star correction and four tied corner entries](shannon_ferrers_exact_star_correction_and_four_corner_influence_20261210.md): exact multirow spectrum and single-entry influence at every finite size.
+
+- [Ferrers logarithmic exact targeting](shannon_ferrers_logarithmic_exact_design_and_fractional_matching_20261210.md): growing corner matchings and exact placement of a single fractional refresh.
