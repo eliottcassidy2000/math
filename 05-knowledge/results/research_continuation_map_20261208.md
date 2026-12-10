@@ -911,3 +911,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact affine voltage law on minimum Hamilton domino covers](shannon_cayley_domino_exact_affine_voltage_law_20261210.md): exact signed Fourier factors, full support from three links, alternating ordered nonabelian law, and 9,856 checks.
 
 - [Pinned three-link physical domino voltage programming](shannon_cayley_domino_outward_programming_weld_20261210.md): arbitrary bijective local group labels, full support with both exterior states fixed, and direct S₃ traversal replay.
+
+- [Random domino voltage concentration](shannon_domino_random_voltage_collision_variance_20261210.md): exact two-torsion-sensitive collision variance, four-pattern transfer, typical near-Haar law at entropy scale.
