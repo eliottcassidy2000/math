@@ -37,8 +37,34 @@ $$
 \nu_s=\frac1q\sum_{\substack{j\ge1\\ \gcd(j^2,q)\mid s}}
        \frac{\mu(j)\gcd(j^2,q)}{j^2}.
 $$
-Indeed each \(j^2\)-divisibility condition in the class \(s\bmod q\) has density \(\gcd(j^2,q)/(qj^2)\) if compatible, and the count through \(U\) has total error \(O_q(\sqrt U)\) after summing through \(j\le\sqrt U\) and bounding the omitted main-term tail. Representatives with squarefree part in class \(s\) have density \(\nu_s/k_s^2\); their counts inherit the same error. Thus the nonrepresentative count through \(U\) is \(\Delta_J U+O_q(\sqrt U)\). It has positive density: at least one compatible \(s\) has \(\nu_s>0\), since the active set itself has positive density and is a union of square classes with multipliers, and the next multiplier \(k_s+q\) gives a positive-density set of nonrepresentatives for this \(s\).
+Indeed each \(j^2\)-divisibility condition in the class \(s\bmod q\) has density \(\gcd(j^2,q)/(qj^2)\) if compatible, and the count through \(U\) has total error \(O_q(\sqrt U)\) after summing through \(j\le\sqrt U\) and bounding the omitted main-term tail. Representatives with squarefree part in class \(s\) have density \(\nu_s/k_s^2\); their counts inherit the same error. Thus the nonrepresentative count through \(U\) is \(\Delta_J U+O_q(\sqrt U)\). It has positive density: at least one compatible \(s\) has \(\nu_s>0\), since among active integers through U the proportion with multiplier k>K is O(1/K), and each fixed k uses only finitely many squarefree residue classes, and the next multiplier \(k_s+q\) gives a positive-density set of nonrepresentatives for this \(s\).
 
 Partial summation now gives a total ramp cost \(\Delta_J L^3/(6\alpha^2)+O_q(L^2)\). The \(O(\log L)\) slack per index and the lower-bound cutoff extension cost \(O(L^2\log L)=o(L^3)\). Uniform mixing cannot increase the event probability past the normalized edge probability; restricting \(X\) to lie within \(O(\epsilon)\) of 1 and proving a narrower normalized hit supplies the reverse lower bound on the log scale. A fixed conditional \(x\) only changes \(L\) by \(O(1)\).
 
 The real \(q=3\) example with both Fourier classes active has \(k_s=1\) for \(s=1,2\) and no class at \(s=0\). The representative density is \((1-1/3)/(\zeta(2)(1-1/9))=9/(2\pi^2)\), so the all-height coefficient is a fraction \(1-27/(4\pi^2)\) of the per-unit coefficient. For alternation \(q=2,J=\{1\}\), the fraction is \(1-8/\pi^2\), as in the original calculation. These are results about the limiting field with unrestricted height search, not a transfer to the original deterministic deformation.
+
+## Refinement: the shared invariant budget gives the next term as well
+
+In fact both probabilities have the expansion
+$$
+-\log P(\epsilon)=\frac{\Delta_J}{6\alpha^2}L^3
++\frac{\Delta_J}{4\alpha^2}L^2\log L+O(L^2),
+$$
+and the same for \(P_x\) with fixed \(x>0\).
+
+For the upper bound, denote by \(I_n^*\) the invariant's target value with all contributing phases \(-1\). On a hit, the unit-circle product inequality applied to the invariant gives
+$$
+\left|\frac{I_n}{I_n^*}-1\right|
+\ll_q |Q_n+1|+k|Q_r+1|+k|Q_{n_1}+1|.
+$$
+Multiply its square by \(w_n=p_n/(1+k)^2\) and sum over nonrepresentatives outside the distinguished class. For each representative \(r=d k_s^2\), the sum of all later radii in its class is \(O(p_r)\), uniformly in \(d\): the amplitude ratios are bounded and successive integer multipliers have exponential ratio controlled by \(\exp(-\alpha\sqrt d)\). The \(n_1\) contribution costs only \(O(|Q_{n_1}+1|^2)=O(\epsilon)\), since \(p_{n_1}\) is fixed and the total radius is 1. Thus the invariants satisfy one shared budget
+$$
+\sum_n w_n |I_n/I_n^*-1|^2=O(\epsilon).
+$$
+Condition on the same reference phases as before. The invariant phases are independent, so the [exponential tilt argument for the per-unit edge](https://github.com/eliottcassidy2000/math/commit/b9aec79daed505c66bda7420498d627e4c37a014) with \(t=L^2/\epsilon\) bounds the log probability of this budget by
+\(-\tfrac12\sum_n(\log(tw_n))_++O(L^2)\). Unlike the per-unit bound, no direction mesh is necessary. The multiplier penalty in \(\log w_n\) costs at most \(O(L^2)\) in the entire ramp: through \(U=O(L^2)\), the number of \(n=d k^2\) with \(k\ge K\) is at most \(\sum_{k\ge K}U/k^2=O(U/K)\). Layer summation gives \(\sum_{n\le U}\log(1+k)=O(U)\). Ignoring the distinguished square class also costs only \(O(L^2)\).
+
+The lower arc construction already allocates one shared budget over \(M\asymp L^2\) coordinates, so its negative log cost is at most
+\(\tfrac12\sum_n(\log(M/(\gamma\epsilon))+\log p_n)_++O(L^2)\), up to the \(O(L^2)\) contribution from the distinguished class. Both sums therefore have the same two terms. To evaluate them, the relevant form is
+\(\sum_{\mathrm{nonrep}\ n}(L+2\log L-\alpha\sqrt n-\tfrac34\log n+O(1))_+\).
+Replacing \(\log n\) by \(2\log L\) costs \(O(L^2)\) as in the per-unit calculation. For the square-root ramp of height \(Y=L+\tfrac12\log L+O(1)\), the counting error \(O_q(\sqrt U)\) costs \(O(L^2)\) after integration, and the main term is \(\Delta_J Y^3/(3\alpha^2)\). Multiply by \(1/2\). Rescaling the strip by fixed constants or restricting the uniform clock to an \(O(\epsilon)\) endpoint interval has no effect on the first two terms.
