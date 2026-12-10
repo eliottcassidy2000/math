@@ -33,3 +33,13 @@ To see this, choose 0≤a_i<m_i. On n≥m_i a hit has n=a_i+k m_i with k≥1 and
 On the example, retain all even rules and only a slowly growing initial segment of the hostile primes, choosing it so the product of the retained primes has logarithm o(sqrt(log log X)). With center zero and that product as E, retained labels fit exactly; the discarded reciprocal tail tends to zero. So the combined method succeeds where adaptive unrestricted rounding fails.
 
 The obstruction isolates a previously invisible direction: a prime outside *every* low chart modulus can be locally present in every chart while every local read loses it. This is analogous to the difference between shortest-vector sectors and complete integral generation on the [105-clock signed incidence lattice](https://github.com/eliottcassidy2000/math/commit/dc5115c0192b96154d0b9e2b798a7a7cddbc895d). The mathematical proof here is elementary CRT plus the earlier minimal envelope theorem.
+
+## Addendum: exact terminal-window pruning, and why it cannot fix the obstruction
+
+No multiplicity bound is needed to delete **all** rules with M<m_i≤X. Their delayed hits necessarily lie in (M,X], so their normalized harmonic charge is at most
+
+    (1/log X) Σ_{M<n≤X} 1/n = (log(X/M)+O(1/M))/log X.
+
+This bound is sharp even with one rule per modulus: use the zero class for every integer modulus in (M,X]; each n in the window is hit by its own modulus n. This bypasses the reciprocal-union charge for a whole terminal band and gives o(1) whenever log M/log X→1, including widths far beyond sqrt(log X). Thus all preceding cutoff criteria may be tested on any prefix m_i≤M(X) with log M(X)∼log X, while the harmonic comparison is still performed up to X. The Haar upper bound only decreases when this terminal suffix is removed.
+
+By contrast the hostile residue obstruction remains after this deletion. Use cutoffs with log X/log p_j→2, obtained by taking the first log-dense cutoff at least p_j². Then p_j<M(X) for large j, while the same subpower height and reduced-modulus conditions imply H≤p_j^(1/2), B≤p_j^(1/8). The older active hostile rule still forces the full rounded envelope. The distinction is between an entire late activation window, which can be deleted by its elapsed harmonic clock, and an older sparse tail, which needs its own charge.
