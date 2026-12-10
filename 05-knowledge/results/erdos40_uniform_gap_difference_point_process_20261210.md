@@ -49,33 +49,33 @@ But the weight of an individual atom of λ_j at z is an integer multiple of z. T
 
 The key distinction is between separate scalar moment equations and all weights on the **same** difference fiber. A nonatomic solution to the continuum equalities cannot be lifted to those integer atoms. The compactness proof can be converted into a finite list of temperature tests and tolerances for each R₀, but no explicit constants are asserted here.
 
-## Explicit absolute correction by a finite analytic test
+## Explicit absolute correction by a radial area test
 
-Quantifying [Kaczynski's holomorphic obstruction](https://github.com/eliottcassidy2000/math/commit/9419f4410f7c7145158273c766061d053848e473) gives the following cap-independent number:
+Combining [Kaczynski's holomorphic obstruction](https://github.com/eliottcassidy2000/math/commit/9419f4410f7c7145158273c766061d053848e473) with Euler's common trimmed arc and an averaged harmonic test gives
 
-    (π/4)c(A)^2 ≤ R₀−1−2^(−100).
+    (π/4)c(A)^2 ≤ R₀−1−2^(−32).
 
-The constant is deliberately conservative. Fix one candidate A and cap, put L=R₀−1, and suppose η=L−πc(A)^2/4 is between zero and 2^(−100). Along any vaguely convergent sequence of normalized measures μ_X=(XL)^(-1/2)∑δ_(a/X), let B(u)=∫e^(−2ux)dμ. Define the random holomorphic function of z (θ uniform on the circle)
+Fix one set and cap, and write L=R₀−1 and η=L−πc(A)^2/4. Assume 0≤η≤2^(−32). Along a vague subsequence use the measure μ normalized by (XL)^(-1/2), B(u)=∫exp(−2ux)dμ, and
 
     G_X(z,θ) = (XL)^(-1/4)∑_(a∈A) exp(−az/X+2πiaθ),
     b(u)=(2u)^(-1/2).
 
-All cutoffs below may be chosen for this fixed cap before sending X to infinity; all numerical bounds in the resulting test are independent of the cap. Pair counting gives A(t)≤3sqrt(Lt) for t≥1 (R≤L+2≤3L, 2 floor(t)+1≤3t), and no positive integers for t<1. The normalized counting measure therefore has CDF at most 3sqrt(t). By integrating against the exponential, for u≥1/4 we have E|G_X(u+iv)|²≤3sqrt(π)/(2sqrt(2u))<4. The lower liminf envelope and the central/outer split give
+On 1/2≤u≤3/2 the same cap, central Cauchy–Schwarz, and counting envelope give 1−η/L≤2u B(u)^2≤1, hence B≤1 and |B−b|≤η. On the circle excise the arc |θ|≤(M+1)/X before testing z in the disk |z−1|<1/2. After the imaginary shift v/(2πX), the removed set still contains the central arc |θ|≤M/X; it costs o(1) of the normalized second moment at each fixed M. Expanding the squared deviation from b(u) on the remaining region gives, first X→∞, then M→∞, a pointwise upper bound
 
-    1−η/L ≤ 2u B(u)^2 ≤ 1.
+    L B(u)^2(1−2uB(u)^2)+(B(u)−b(u))^2 ≤ η+η².
 
-Here the central fourth-moment bill in the new normalization is at least 2u L B(u)^4 and the total bill is at most (L+1)B(u)^2. On the complement of the arc of radius M/X, the mean squared modulus tends to B(u) for fixed M. Expanding the squared deviation about B(u), then taking X→∞ and M→∞, bounds the outer mean squared deviation of |G_X(u)|² by L B(u)^2(1−2u B(u)^2)≤η B(u)^2. The removed probability vanishes, and imaginary shifts preserve the distribution. On 3/4≤u≤5/4 we have |B(u)−b(u)|≤η and B(u)^2≤1. Thus with τ=2^(−12), at each fixed z on that strip
+In detail the full fourth-moment upper bound is (L+1)B(u)^2, and the removed fourth moment has lower limit at least L times the truncated fourth moment of the tangent Fourier transform on [−M,M], tending to 2uLB(u)^4 or more. The other terms in the squared-deviation expansion use the full second moment and the remaining length tending to 1. The full fourth moments are bounded uniformly in u∈[1/2,3/2] for this fixed L by the representation cap and the uniform counting growth bound, so the same bounds integrate on the disk by dominated upper limits. Thus the trimmed expectation of the disk area error E below is at most (π/4)(η+η²) in the double upper limit. For a suitable fixed large M and arbitrarily large X, the trimmed set has probability close to 1 and some θ gives a holomorphic g=G_X(·,θ) with
 
-    limsup Pr( | |G_X(z)|² − b(Re z) | > τ/2 ) ≤ 16 η / τ².
+    E = ∫_(|z−1|<1/2) (|g(z)|²−b(Re z))² darea < 2^(−30).
 
-This statement follows by Chebyshev on the outer arc with threshold τ/4 and then letting M→∞; it does not bound the fourth moment on the central arc.
+We now rule out any such g using two direct estimates.
 
-On the disk D of radius 1/2 about 1, the sub-mean inequality for |G|² over radius-1/4 disks gives
+1. Cauchy–Schwarz gives ∫|g|² ≤ π/4+sqrt((π/4)E)<1. Sub-mean on radius-1/8 disks gives |g|<5 on |z−1|≤3/8, and Cauchy gives |g'|≤80 on |z−1|≤5/16. Thus |g|²−b(Re z) has Lipschitz constant <801 there. If |g|²≤1/4 at a point within radius 1/4, its deviation from b is initially at least sqrt(2/5)−1/4, and stays >1/4 on the centered radius-2^(−13) disk. That disk alone costs more than π·2^(−30), impossible. Therefore h=log|g|² is harmonic on the quarter disk and ||h−f||₂≤4sqrt E there, where f(u)=−(1/2)log(2u).
 
-    E sup_D |G_X|² ≤ (16/π) ∫_(|z−1|≤3/4) E|G_X(z)|² darea ≤ 36.
+2. On that quarter disk take ψ(z)=|z−1|²−r²/2, r=1/4. It integrates to zero against every harmonic h, by the circular mean rule. But it sees the deterministic curvature: f''≥8/25 there. If F(t) is the circular average of f on the circle of radius sqrt(t) about 1, differentiating and using f'(1+u)−f'(1) with u=sqrt(t)cos θ gives F'(t)≥2/25. Indeed averaging (f'(1+u)−f'(1))cos θ is at least (8/25)sqrt(t)/2, then divide by 2sqrt(t). Under normalized area the variable t is uniform on [0,r²]; covariance with t is nonnegative for any nondecreasing function (average (t−t')(F(t)−F(t'))). Therefore the inner product of ψ with f is at least (2/25)||ψ||₂². By Cauchy–Schwarz,
 
-Hence sup_D |G_X|≤16 with probability at least 1−36/256. Call this the bounded event. There the derivative is at most 64 on the disk of radius 1/4 about 1 by the Cauchy estimate. On that smaller disk the Lipschitz constant of |G_X|²−b(Re z) is less than 4096: use 2·16·64 for the first term and less than 1 for the second.
+       4 sqrt E ≥ (2/25)||ψ||₂,    ||ψ||₂² = π r⁶/12 = π/49152.
 
-Cover this smaller disk by squares of side 2^(−26), and select one point of intersection in every square that meets it. A partition of the enclosing side-1/2 square gives fewer than 2^52 sample points, including boundary conventions. Each disk point is at distance at most sqrt(2)·2^(−26) from one sample. By the union bound the limiting probability that at least one sample misses the τ/2 tolerance is at most 2^52·16η/τ²≤2^(−20). This and the bounded event have positive intersection for arbitrarily large X. On that intersection the Lipschitz estimate makes the tolerance τ valid **everywhere** on the closed smaller disk, since 4096·sqrt(2)·2^(−26)<τ/2.
+   This would force E≥π/122880000>2^(−30). Contradiction.
 
-In particular G_X is zero-free there and log|G_X|² is harmonic. On the disk its distance from f(Re z)=−(1/2)log(2 Re z) is at most 2τ (use b≥sqrt(2/5) and the mean-value theorem for log). However f''(u)≥8/25 on [3/4,5/4]. On the radius-1/4 circle centered at 1, the coordinate increment has mean zero and second moment 1/32, so the circle average of f exceeds f(1) by at least (4/25)/32=1/200. Harmonic mean value and the uniform 2τ approximation would make this gap at most 4τ<1/200. This is a contradiction. No effective control of how far out the counting liminf begins was needed for the numerical constant.
+The improvement comes from a radial zero-mean test against the *area* error, not a uniform approximation of the whole disk to a tiny tolerance. The bound still leaves the fixed-cap critical-density problem open.
