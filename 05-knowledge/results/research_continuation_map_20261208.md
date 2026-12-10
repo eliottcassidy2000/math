@@ -803,3 +803,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Programmable tame inertia and equal-discriminant families](cyclotomic_programmable_ray_inertia_20261210.md): arbitrary marked finite abelian quotients and every deletion map on one prime bank, using at most one balancing prime; same-order, same-exponent types occur in arbitrarily large families with identical tame relative discriminants.
 
 - [Erdős #40: difference atoms and weighted radial gap](erdos40_uniform_gap_difference_point_process_20261210.md): discrete difference fibers rule out fixed-cap saturation; keeping the exact disk weight and the second radial moment gives the absolute explicit correction 10^(-5) below the R₀−1 Abel ceiling.
+
+- [Periodic MRB zero-edge expansion through the squared-log term](mrb_zero_edge_log_cubic_second_term_20261210.md): weighted phase alignment and sharp exponential tilting give three explicit terms for the limiting expected strip mass, conditionally and in the time mixture.
