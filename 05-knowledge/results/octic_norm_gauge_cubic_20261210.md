@@ -9,7 +9,7 @@ Write \(z(c)\) for the number of projective lines \([a]\) in \(E\) satisfying
                   \operatorname{Tr}_{E/p}(a)=0,\qquad
                   \operatorname{Tr}_{E/p}(c/a)=0.
 \]
-This is the trace/reciprocal-trace carrier, studied for instance in [Özbudak and Çakıroğlu's irreducible-polynomial counts](https://open.metu.edu.tr/handle/11511/99031), here with the explicit gauge. Define \(\Delta_c=z(c)-(p+1)\). Then
+This is the trace/reciprocal-trace carrier, studied for instance in [Çakıroğlu, Yayla and Yılmaz's irreducible-polynomial counts](https://open.metu.edu.tr/handle/11511/99031), here with the explicit gauge. Define \(\Delta_c=z(c)-(p+1)\). Then
 \[
  \#(T_c\cap\{\operatorname{Tr}=0\})=(p-1)(p^3+1-p\Delta_c),\qquad
  \#(T_c\cap\{\operatorname{Tr}=t\})=p^4-p^3+p\Delta_c\quad(t\ne0).
