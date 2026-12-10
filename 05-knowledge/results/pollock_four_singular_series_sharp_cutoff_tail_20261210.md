@@ -47,3 +47,13 @@ Fix \(\delta>0\), set \(Y=(1+\delta)y\), and impose \(p\mid U_p\) for \(z<p\le Y
 The maximal product through \(Y\) is above the threshold on the logarithmic scale by \(2\log(1+\delta)/\log y+o(1/\log y)\), exceeding all those losses. The event therefore forces the desired value and costs \(\exp[-(1+\delta)y+o(y)]\). For integers it is one CRT class of log modulus \((1+\delta)y+o(y)\). For \(y\le(1-\epsilon)\log X\), first take \(\delta\) small enough in terms of \(\epsilon\), so the modulus stays below a fixed power of \(X\) strictly smaller than one. The class then has the same proportion to relative \(1+o(1)\). Sending \(\delta\) to zero completes the asymptotic.
 
 The natural next question is the transition at \(y\sim\log X\). There the CRT period itself approaches the sampling interval, so the finite-window lower bound would require more than the limiting Euler-product law.
+
+## The constant term in high moments
+
+The moment upper bound is an equality to its displayed precision. For the lower bound use the same congruence-ball and divisibility construction with \(Y=y\) rather than \((1+\delta)y\). The event has log probability \(-y+o(y)\) and log value at least \(\log(C(\log y)^2)-o(1/\log y)\), sufficient after raising to \(s=y\log y/2\). Thus, defining \(y\log y=2s\),
+\[
+ \log\mathbb E\mathcal S^s=s\log(C(\log y)^2)-y+o(y),\qquad
+ \sqrt{\|\mathcal S\|_s/C}
+   =\log s-\log\log s+\log 2-1+o(1).
+\]
+Here \(\|\mathcal S\|_s=(\mathbb E\mathcal S^s)^{1/s}\). The \(\log 2\) comes from the local bias coefficient and the \(-1\) from paying the prime divisibility cost. The same moment expansion applies to the finite integer average whenever this \(y\) remains a fixed proportion below \(\log X\).
