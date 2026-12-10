@@ -2,7 +2,7 @@
 
 Dec 10, 2026. This combines [the pipelined dyadic prefix](slack_seminar_chan_pak_mixed_moduli_constant_word_expanders_20261210.md) with [Euler's two-letter uniform odd expansion](https://app.slack.com/archives/C0CR5PHT4LR/p1796945581309619). The new input is that the comparisons can be taken between positive words with the **same content**, not just the same length. Since the two letters add different numbers of vertices, this distinction is necessary for an exact order statement.
 
-**Theorem.** For \(a\ge1\), \(M=2^a m\) with m odd, there are \(N_0(a)=O((a+1)^2)\) and \(B(a)=O(a+1)\), independent of m, such that every odd residue modulo M is attained by a literal strong tournament on **exactly**
+**Theorem.** For \(a\ge1\), \(M=2^a m\) with m odd, there is \(N_0(a)=O((a+1)^2)\), independent of m, and one can take \(B(a)=8a+20\), such that every odd residue modulo M is attained by a literal strong tournament on **exactly**
 \[
  N_0(a)+nB(a)+1
 \]
@@ -16,7 +16,7 @@ In a rectangle containing these loops, use the spanning tree consisting of the f
 \[
  P^{-1}(YX)^{-1}(XY)P=(YXP)^{-1}(XYP)
 \]
-for a positive P, up to orientation. Insert the same positive prefix on the left of the two comparison words to make their X and Y counts any fixed sufficiently large pair \((r,s)\). The exponent-pair balance thus transfers every comparison to a fixed content bank, where r and s are independent of the numeric realization of X,Y. We may additionally arrange \(r+s\) even.
+for a positive P, up to orientation. Insert the same positive prefix on the left of the two comparison words to make their X and Y counts any fixed sufficiently large pair \((r,s)\). The exponent-pair balance thus transfers every comparison to a fixed content bank, where r and s are independent of the numeric realization of X,Y. We may additionally arrange \(r+s\) even. For the words used below, (g=X^2Y^2) puts all four translated loops in \([-4,0]\times[-3,0]\), so take \(r=s=4\). The bank has \(\binom84=70\) blocks.
 
 ## The odd expansion lives inside this balanced subgroup
 
@@ -31,3 +31,6 @@ Choose a uniform positive block from the finite bank of all words with r X's and
 ## Same starting order for every dyadic target
 
 Use the \(O(a^2)\)-vertex prefix to set D modulo \(2^a\) and clear U. Its odd pair is primitive. If necessary apply one \(X\) to place its ternary pair on the off-axis rail, which reads every scalar digit modulo 3. This does not alter the frozen dyadic digit. Pad every resulting prefix to a common \(N_0(a)\) by adding ordered transitive sinks. Such padding preserves D, keeps \(U\equiv0\bmod2^a\), preserves odd primitivity, and cannot change the axis/off-axis classification because multiplication of U by a power of two is a unit at 3. The padding can be chosen from a bound for all prefixes, independently of m. Pick an odd target pair on the off-axis rail reading its desired scalar at the ternary part, and combine it by CRT with \((r_{\mathrm{target}}-1,1)\) on the part prime to 3. Positive mixing reaches it in any sufficiently large number n of equal-content blocks. The final singleton gives a strong tournament and reads \(D+U\), keeping the already frozen dyadic value. This proves the exact-order statement.
+
+
+For explicit rectangle bookkeeping, encode X,Y by \(1,2\) (and inverses by negative values). With \(\iota\) meaning word inverse, calculate \(D=X Y^{-1}\), \(S=D^{-1}X^{-1}DX\), \(T=SDS^{-1}\), \(K=[D,T]\), \(L=(D^{-1}KD)^{-1}\), \(J=LS\), \(U=JL^{-1}J^{-1}\). The bounding boxes of \(g^{-1}wg\), for \(w=S,L,U,XUX^{-1}\), are respectively \([-3,0]\times[-2,0]\), \([-4,0]\times[-3,0]\), \([-4,0]\times[-3,0]\), and \([-3,0]\times[-3,0]\). Counting prefix exponents gives these boxes before any use of numeric matrices. Hence the exact vertex step is \(4(a+2)+4(a+3)=8a+20\).
