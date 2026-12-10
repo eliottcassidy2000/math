@@ -21,7 +21,7 @@ A homogeneous closed component of \(\beta\) of weight \(N'\) prime to \(p\) is e
 
 On the other hand, the coefficient of \(X^{2p-1}\) in \(X/(1+X)^3\) is \(\binom{2p}{2}=0\bmod p\). In the second term of \(h_1\), use \((1+X)^{-(p+1)}=(1+X)^{-1}(1+X^p)^{-1}\); its coefficient of \(X^p\) is \(-2\). Neither source graph has a term at degree \(2p-1\). Thus the required vector from \(x\,d(h_i-g_i)\) is a nonzero multiple of \((1,0)\), not proportional to \((1,2)\). Contradiction.
 
-## A bank whose other rays are fixed pointwise as sets
+## A bank whose other rays are fixed setwise
 
 The phenomenon does not require changing the other straight directions as sets. Mark all \(p-1\) nonzero prime-field slopes; only the slope-one branch is curved, with \(g_1(x)=x+x^{p-1}\). Send the bank by \(X=xf(x),Y=yf(x)\), \(f(x)^2=1+x^{p-2}\), \(f(0)=1\). This map has determinant \(f^2+xf f'=1\) in characteristic \(p\) and preserves every straight slope as a set. With \(U=X^{p-2}\), \(H=x^{p-2}\), one has \(U=H(1+H)^{p/2-1}\), so
 \[
