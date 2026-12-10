@@ -1,6 +1,6 @@
-# Ternary erasure on the seventeen-clock strong tournament graft
+# Ternary erasure on strong tournament grafts with up to nineteen clocks
 
-**Proved using the certified clock banks.** A fixed literal strong S225 graft family can reach every simultaneous prescribed output at its 17 clocks, with a unit at 3, by one target-dependent shortcut Collatz word. The word can be chosen with exactly \(r\) odd steps when the target modulo \(3^r\) is a unit, and length at most
+**Proved using the certified clock banks.** A fixed literal strong S225 graft family can reach every simultaneous prescribed output at its 17 clocks, with a unit at 3, by one target-dependent shortcut Collatz word. The [four fixed seeds](slack_seminar_chan_pak_fixed_four_seed_nineteen_clocks_20261210.md) extend exactly the same claim to 19 clocks. The word can be chosen with exactly \(r\) odd steps when the target modulo \(3^r\) is a unit, and length at most
 \[
                  \left\lfloor\frac{13(r-1)+81}{6}\right\rfloor+2 .
 \]
@@ -20,7 +20,7 @@ Indeed \(w\) has one dyadic start residue \(a\bmod2^H\), with \(a\) odd, and for
 \]
 To reach any \(y_2\bmod2^{e_2}\), choose \(t\bmod2^{e_2}\) by inverting \(3^r\). This is a single odd start residue modulo \(2^{H+e_2}\). For each odd \(p\ne3\), inverting the affine map gives the start residue \(3^{-r}(2^H y_p-c_w)\bmod p^{e_p}\).
 
-Apply [the one-seed 17-clock certificate](chan_pak_graft_norm_clock_zero_shadow_20261210/README.md) to those start residues, taking any built-in base class at 3 rather than requesting higher ternary precision. The chosen graft-depth progression produces real positive Hamilton counts with the valid parity word and all prescribed outputs. The two-seed certificate works identically, choosing one seed for the whole combined input, not a different seed for different clocks.
+Apply [the one-seed 17-clock certificate](chan_pak_graft_norm_clock_zero_shadow_20261210/README.md) to those start residues, taking any built-in base class at 3 rather than requesting higher ternary precision. The chosen graft-depth progression produces real positive Hamilton counts with the valid parity word and all prescribed outputs. The two-seed and four-seed certificates work identically, choosing one seed for the whole combined input, not a different seed for different clocks. In particular the four-seed lift keeps the same fixed overlap at 2 and computes deeper dyadic digits in the selected seed, exactly what the parity-word cylinder requires.
 
 The lifting proofs for the banks give a conservative common progression modulus dividing
 \[
@@ -43,3 +43,13 @@ For example \(\operatorname{ord}_{383}(2/3)=191\) and \(\operatorname{ord}_{479}
 ## 3. Source precision is the operative distinction
 
 The period bound does not depend on which 3-adic lift the bank happens to supply above its fixed base level. By contrast, with a fixed short-order H29 menu the required honest dyadic cylinder cannot be freely selected, and the [exponential literal readout obstruction](shared_root_radix_lattice_20261210.md#4-a-collatz-loss-that-modular-controllers-cannot-pay-for-this-grammar) applies. The target module gained here is programmable erasure of a ternary input, not an economical exact integer constructor.
+
+## 4. Literal Collatz readout cannot erase the ordinary height barrier
+
+After up to \(H\) honest shortcut steps every positive integer is at least its start divided by \(2^H\), since even the odd step never decreases by a larger factor. Thus outputs at most \(X\) must come from starting counts at most \(2^HX\). Each distinct starting count supplies at most \(H+1\) outputs, regardless of the number of affine words on paper.
+
+For the fixed four-seed menu, the dominant-root growth quoted in its proof gives \(O(\log X+H)\) starting counts in this range. Hence the number of distinct outputs below \(X\) is
+\[
+                         O((H+1)(\log X+H)).
+\]
+Even permitting the full variable suffix and depth, the [two-knob growth census](slack_seminar_chan_pak_sink_family_height_census_20261210.md) gives only \(O((H+1)(\log X+H)^2)\) actual outputs. In particular any scheme covering a positive fraction of \([1,X]\) from these two grammars requires respectively \(H\gg X^{1/2}\) or \(H\gg X^{1/3}\), for all sufficiently large \(X\) on which that fraction is covered. The exponents are necessary, not claimed sharp. So selecting a linear-length word in the number of residue digits changes what the finite clock reads, without overcoming the ordinary size obstruction.
