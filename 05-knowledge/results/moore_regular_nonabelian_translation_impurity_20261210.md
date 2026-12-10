@@ -65,3 +65,24 @@ not an exclusion of automorphisms permuting the immediate neighbors.
 None of the fractional bounds implies nonexistence of the unrestricted
 Moore graph. In particular the mean 576/3192 from the weakest bound is
 below the available uniform rounding cutoff.
+
+## Turning the fractional bound into an edit-distance certificate
+
+[Euler's contemporaneous averaging argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796932500961479)
+works without commutativity. For an actual Boolean Moore board A, its
+regular G-average remains feasible and has impurity equal to the squared
+Frobenius distance from A. Orthogonal projection gives at least 288
+undirected changed edges from any invariant Boolean template (441 if no
+degree-seven irrep).
+
+For a comparison to a translation *matching* bank, each off-branch
+matching decomposes into 56 offset counts n_s using the centralizer of a
+regular action (the opposite regular action). Its averaged block has
+entries n_s/56; no abelian character argument is needed for this part.
+If k=56−max n_s matches disagree with the closest right translation,
+the ordered impurity of that block and its transpose is at most
+2[2k−(k²+k)/56] ≤ (109/28)k for k≥2, while k=1 is impossible for two
+permutations. Thus even the best translation matching bank needs at least
+ceil(576·28/109)=148 matching-edge replacements; with no degree-seven
+irrep it needs at least ceil(882·28/109)=227. These are nonabelian
+edit-distance guarantees for a hypothetical actual Moore graph.
