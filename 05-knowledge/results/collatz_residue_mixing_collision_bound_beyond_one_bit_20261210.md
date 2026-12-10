@@ -24,3 +24,17 @@ The matrix K* K is symmetric nonnegative. Its kernel is the periodization of r^|
 For a fair chain, the k branch choices place all the mass from a fixed start on at most 2^k endpoints. A set of s endpoints has stationary mass at most √s ||π_a||₂ by Cauchy–Schwarz. Thus the stationary mass of that support is at most
     2^(k/2) (85/189)^((a−1)/2) ||π_1||₂,
 uniformly in the start. It tends to zero whenever the stated strict inequality on k/a holds. For biased choices the same argument on the typical branch strings gives lower slope −log C₂(α)/h(α), with binary entropy h(α) in natural log units. This collision method can beat the ceiling of the maximum-atom method even though the large atoms themselves persist.
+
+## A two-column Hölder bound raises the slope above 1.294
+
+For fair branches one can exploit a norm closer to entropy than the collision norm. Split the sign-2 cycle into three classes of its index j modulo 3, with two source classes occupied. Put p=11/10. For either source class separately, convolution into a fixed target class has its ℓ^p norm bounded by its total geometric weight, by the triangle inequality over the cyclic translates between the classes. Since the geometric weights in the three lag classes are 1,r,r² divided by 1−r³, r=1/4, the ℓ^p norms of the three output classes on the first sign are bounded componentwise by Bx, where x is the two-vector of ℓ^p norms of the source classes. Up to relabeling,
+    B = (1/63) [[32,2],[8,32],[2,8]].
+The factor 1/2 from the contracting probability is already included in B. The second sign gives a copy scaled by 1/2, so the bound on the p-th power of the entire norm acquires the factor 1+2^(−p).
+
+For any positive test vector u, weighted Jensen gives
+    Σ_i (Bx)_i^p ≤ max_j [Σ_i B_ij ((Bu)_i/u_j)^(p−1)] · Σ_j x_j^p .
+Indeed apply Jensen to x_j/u_j with weights B_ij u_j/(Bu)_i and then sum. Take u=(27,23). Then Bu=(910,952,238)/63. The following exact upper bounds, in millionths, certify the required tenth roots of (Bu)_i/u_j, listed first for j=1 and then j=2:
+    (939364,943612,821462), (954547,958864,834740).
+Each bound can be checked by raising the integer to the tenth power and comparing after multiplying by 63u_j. The analogous bound for (1/2)^(1/10) is 933033 millionths. Consequently the full one-step norm factor to power p is at most
+    115182147577846 / 126000000000000 < 4571/5000.
+It follows that ||π_a||_p^p≤(4571/5000)^(a−1)||π_1||_p^p. Hölder's inequality bounds the stationary mass of at most 2^k reachable points by 2^(k(1−1/p))||π_a||_p. It tends to zero below slope −10 log₂(4571/5000), which exceeds 1.294. No numerical optimization or unrigorous floating-point constant enters the bound.
