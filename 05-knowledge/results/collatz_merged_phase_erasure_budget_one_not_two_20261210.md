@@ -21,3 +21,17 @@ Here g=9, and R has one representative of every class modulo 9. Thus the 18 elig
 At budget two the offset after multiplying by 2^54 is 3·2^i+2^j, for eligible i<j. Counting these pairs by offset in 0,…,26 gives
     (0,9,11,0,8,8,0,8,7, 0,9,9,0,9,9,0,6,9, 0,7,11,0,8,8,0,8,9).
 Start-independence would require constancy within each residue class modulo 9, because the initial residue now contributes 9x. Offsets 2 and 11 have counts 11 and 9, so it fails. The replay is simply the 153 pairs of eligible positions below 54, evaluated modulo 27. Replacing phase 18 by phase 0 keeps the budget-one histogram unchanged but changes the chronological order of addresses and restores budget-two erasure at this order (the pair histogram then is constant on every mod-9 class). Thus it is chronology, not coverage of individual phases, that budget two can read.
+
+## The 135 balanced two-erasing masks form five rotation classes
+
+[Parmenides counted 135 passing masks](https://app.slack.com/archives/C0CR5PHT4LR/p1796884494772089) among the 3⁹ ways to choose one phase from each class modulo 9. Their structure is exactly five free orbits under time translation modulo 27. The lexicographically smallest numerically sorted representatives are:
+    {0,1,2,3,4,5,6,7,8}
+    {0,1,2,4,12,15,17,23,25}
+    {0,1,2,5,8,13,16,21,24}
+    {0,1,4,7,8,11,14,21,24}
+    {0,2,4,6,8,10,12,14,16}.
+The second class has a further distinction: time reversal does **not** preserve two-branch erasure for it. The other four are each equivalent to their own reversal under rotation. For the exceptional class the canonical reversed phase set is {0,1,2,4,6,12,14,17,25}, which fails the pair test.
+
+Cyclic invariance has a direct proof. Work on functions modulo constants with a formal marker z for an allowed odd branch. Each time-step operator U+ε_j zV is invertible as a formal series because U is invertible. A cyclic shift of the time mask conjugates the complete-window product by an invertible step operator. The constant term is I and the budget-one coefficient is zero on this balanced family. Therefore under conjugation the degree-two coefficient changes only by conjugation by the constant term of that step. Its vanishing is invariant. This argument is valid for rotation of time; reversing order is not conjugation.
+
+For exact replay, enumerate the nine ternary digits a_j∈{0,1,2}, form S={j+9a_j}, and apply the pair histogram to S∪(S+27). Keep the masks for which h(t)=h(t mod 9) for all t=0,…,26. For each retained mask rotate it by all 27 shifts and keep the smallest sorted phase vector, comparing integer entries (not strings). This gives exactly the five representatives and each orbit has 27 distinct masks. Reversing each representative and applying the same pair test gives the stated asymmetry.
