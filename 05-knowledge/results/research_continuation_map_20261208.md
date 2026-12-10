@@ -704,3 +704,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Sharp geometric alias threshold and the five-cycle weight-39 boundary](chan_pak_two_excess_geometric_threshold_and_39_20261210.md): minimal visible grouped specializations have double collision zeros even with unequal block sizes, giving the exact geometric threshold 3k+2q(q+1). With three biases and five cycles weight 39 has one geometric alias and one pure cancellation alias.
 
 - [Completed type of the suspended transfer obstruction](absolute_habiro_transfer_inverse_limit_topological_type_20261210.md): a normalized isometric embedding splits the bounded torsion by the tail liminf valuation. The remaining completed free Z_p register has continuum rank at every valuation profile.
+
+- [Sharp full-recoloring fiber entropy constant](chan_pak_full_recoloring_fiber_sharp_entropy_constant_20261210.md): largest full moment fibers have log₂ size (1/√2+o(1))n√log₂n, even among strong tournaments. Local same-size groups pay either raw code or permutation plus recursion; charging nonheavy sizes along leaf chains costs O(n).
