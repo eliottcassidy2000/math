@@ -38,7 +38,7 @@ return records;
 
 }
 const C=x=>x*(x-1)/2;
-const q=[-228,228,116,-46,-4,-53];
+let q=[-228,228,116,-46,-4,-53];
 const V=(a,b)=>[1,a,b,C(a),C(b),a*b];
 const dot=(x,y)=>x.reduce((s,z,i)=>s+z*y[i],0);
 const f=(a,b)=>dot(V(a,b),q);
@@ -48,12 +48,15 @@ const types=(k,res)=>{
     if((a+3*b-res)%5===0)L.push([a,b]);
   return L;
 };
-if(types(9,1).some(([a,b])=>f(a,b)<0))throw Error("exterior certificate fails");
-for(const W of [87,88,89]){
+for(const W of [87,88,89,90]){
+  const cap=W===90?11:9;
+  if(W===90)q=[-33,33,1,-6,31,-8];
+  if(types(cap,1).some(([a,b])=>f(a,b)<0))throw Error("exterior certificate fails");
+  if(W===90&&6*(11*W-650)<=W*(W-10)/5)throw Error("ordinary 90 not excluded");
   const rows=new Map();
   let max=-Infinity;
   for(const [k,_inside,_b,_dom,_K,ns,other] of reduce(W)){
-    if(other||k>9)throw Error("unresolved broader colour pattern "+[W,k,other]);
+    if(other||k>cap)throw Error("unresolved broader colour pattern "+[W,k,other]);
     for(const n of ns){
       const m=W-n;
       const alpha=Math.min(...types(k-1,3).map(([a,b])=>2*f(a,b)+q[3]*a+q[5]*b));
