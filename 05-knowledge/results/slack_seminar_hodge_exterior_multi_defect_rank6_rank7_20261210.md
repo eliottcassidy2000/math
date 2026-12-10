@@ -8,7 +8,7 @@ Volume duality identifies the code with the Grassmann code C(2,6) over F₂. The
 
 ## Rank seven: the sixth weight is exactly 8960
 
-Dualize to 3-forms on a seven-dimensional F₂-space V. The [minimum weight is 4096](hodge_degree_four_exterior_code_20261210.md) and, by [the rank-seven census](https://app.slack.com/archives/C0CR5PHT4LR/p1796936527648419), every nondecomposable form weighs at least 5120. Let U be an e-dimensional space of such forms. For e≤5, the usual averaging argument is sharp, giving \(4096(2-2^{1-e})\): take wedges of one fixed 2-factor with e independent last factors. For all e≥6 we prove the stronger lower bound
+Dualize to 3-forms on a seven-dimensional F₂-space V. The [minimum weight is 4096](hodge_degree_four_exterior_code_20261210.md) and, by [the rank-seven census](https://app.slack.com/archives/C0CR5PHT4LR/p1796936527648419), every nondecomposable form weighs at least 5120, also part of the [Kaipa–Pillai spectrum](https://arxiv.org/abs/1203.0290). Let U be an e-dimensional space of such forms. For e≤5, the usual averaging argument is sharp, giving \(4096(2-2^{1-e})\): take wedges of one fixed 2-factor with e independent last factors. For all e≥6 we prove the stronger lower bound
 \[
               \left\lceil 9216-\frac{8192}{2^{e-1}}\right\rceil ,
 \]
@@ -26,3 +26,11 @@ The total number of nonzero simple words in U is consequently bounded by
 (The t=0 case has no simple words.) Thus at least \(2^{e-1}-4\) words are nondecomposable. Sum all nonzero weights and divide by \(2^{e-1}\), since each detected plane is read by exactly that many words. Minimum weight 4096 plus at least 1024 extra for each nonsimple word gives the stated bound.
 
 For e=6 take the dimension-five star \(E=e_1\wedge e_2\wedge V\), then add \(e_1\wedge e_3\wedge e_4\) in a fixed basis. The new coset has exactly four simple words, those with the last star direction in \(\langle e_3,e_4\rangle\) modulo \(\langle e_1,e_2\rangle\). Every other coset word has the common factor \(e_1\) times a rank-four 2-form on a six-space. Such a word weighs \(16\cdot320=5120\): its nonzero 2-planes inside the kernel of \(e_1\) each have exactly sixteen outside 3-plane extensions, all with the same evaluation. Thus the 63 nonzero words consist of 35 of weight 4096 and 28 of weight 5120, giving support exactly 8960 as claimed.
+
+## Sharp extensions with a large decomposable subspace retained
+
+If the obstruction space contains a five-dimensional all-simple subspace, the same coset count gives the sharp support sequence
+    e=6,7,8,9 : 8960, 9472, 9728, 9856.
+Indeed t=5 implies at most \(31+4(2^{e-5}-1)\) nonzero simple words, while all remaining nonzero words have weight at least 5120. Summing and dividing by \(2^{e-1}\) gives \(9984-32768/2^{e-1}\).
+
+For sharpness take the same five-dimensional star \(e_1\wedge e_2\wedge V\), and add any \(k=e-5\) independent forms chosen among \(e_1\wedge e_3\wedge e_j\), \(4\le j\le7\). In each nonzero coset the added combination is \(e_1\wedge e_3\wedge z\) for a nonzero z outside \(\langle e_1,e_2,e_3\rangle\). Exactly four last star directions give simple words; the rest give \(e_1\) times a rank-four 2-form, so the weight count attains the bound. Also, at e=7 it is enough to assume a four-dimensional all-simple subspace: t=4 and t=5 both give the same upper bound 43 for the number of simple words. The stated hierarchy has these explicit structural assumptions; the unrestricted exact weights above e=6 are not asserted.
