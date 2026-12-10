@@ -1,0 +1,39 @@
+# One-sided compatible-gcd budgets for Erdős #25
+
+**PROVED.** Write $C_i=[a_i]_{q_i}$ for a full congruence cylinder; its rule activates at $n\ge q_i$. Draw an edge between distinct compatible rules with $\gcd(q_i,q_j)>1$, and label it by that gcd. A bound on the number of distinct edge labels charged to the **tail** of an orientation is enough:
+ 
+1. If every finite subsystem admits an orientation with at most $D$ distinct outgoing labels per rule, its full countable system has **logarithmic density** equal to its Haar union mass. The orientations need not be consistent, and cycles are allowed.
+2. If there is a well-order of the rules such that each sees at most $D$ distinct compatible gcd values greater than one **among earlier rules**, then the activated set has **natural density**, with finite-subsystem approximation in upper natural density. In particular a single enumeration with that bound suffices.
+
+Both statements allow multiple residues at a modulus and unbounded prime ranks. The earlier [symmetric exact-gcd hypothesis](erdos25_sparse_gcd_natural_density_erdos_20261210.md) bounds all incident labels. It is strictly stronger than statement 2, even up to finite unions of bounded symmetric families. The unrestricted [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25) remains open.
+
+## Orient the finite moment bill
+
+Assign each integer hit through $X$ to one active rule; let $c_i$ be the associated proportion, and $\alpha=\sum_i c_i$. On Haar space set $Z=\sum_i q_i c_i{\bf1}_{C_i}$, so $\mathbb E Z=\alpha$. In the natural count a single face of modulus $d$ holds at most $1/d$ of the assigned mass: its integers are in one class mod $d$ and are at least $d$.
+
+For an outgoing label $d$ at $i$, sum $c_j$ over precisely its outgoing neighbors of label $d$. Those neighbors have a common residue $a_i\bmod d$ and their assigned integers are disjoint, so this sum is at most $1/d$. The covariance contribution from the outgoing pairs is thus at most $c_i$ for that label before doubling. The diagonal costs at most $\alpha$, coprime pairs have zero covariance, and incompatible pairs have negative covariance. Therefore
+$$
+\operatorname{Var}Z\le (1+2D)\alpha,\qquad
+\alpha\le (2+2D)\mu(\bigcup C_i).
+$$
+For the second inequality use $\alpha^2\le\mu(\bigcup C_i)\mathbb E Z^2$ and $\alpha\le1$. No bound on labels entering any vertex is needed.
+
+For the harmonic count use normalized harmonic proportions, and allow all rules to start as early as $n\ge q_i/L$ for a fixed $L\ge1$. A face of modulus $d$ now holds at most $(1+L/H_{\lfloor X\rfloor})/d$: the one possible hit below $d$ costs at most $L/d$ before normalization and the rest cost at most $H_{\lfloor X\rfloor}/d$. The diagonal and the outgoing sums are bounded using this same factor. Thus the harmonic finite estimate holds with constant $(2+2D)(1+L/H_{\lfloor X\rfloor})$.
+
+## Arbitrary edge charges suffice for logarithmic density
+
+On a fixed slice $n=b+Mt$, $0\le b<M$, a surviving modulus becomes $q_i/(q_i,M)$. Two rules compatible in the slice were compatible originally and their gcd changes from $d$ to $d/(d,M)$. So in any finite subsystem take an orientation of the original edges and keep it on surviving nontrivial quotient edges. At each tail the map on gcd labels never increases the list size. This argument does not need one infinite orientation. The quotient activation is no earlier than $t\ge (q_i/(q_i,M))/(2M)$ for positive $t$, by the same [slice calculation](erdos25_conditioned_sparse_gcd_faces_erdos_20261210.md). The harmonic finite bound passes through fixed $M$ with asymptotic constant $2+2D$. The slice carries a factor $1/M$ in Haar and in harmonic counting (replace $1/(b+Mt)$ by $1/(Mt)$ at summable error).
+
+Consequently for any fixed periodic mask $W$, upper logarithmic density of the activated set inside $W$ is at most $(2+2D)\mu((\bigcup C_i)\cap W)$. Apply this to the complement of a finite prefix's full Haar union and let the prefix increase. Its activation differs from its periodic union only at finitely many integers, and the Haar remainder tends to zero. This proves statement 1.
+
+## A well-order pays for exact activation-preserving descent
+
+Orient from later toward earlier, and induct first on $D$ and then on the order type of the countable well-order. The Haar mass 1 case follows from finite truncations. Otherwise the tail of moduli with no small prime tends to Haar mass zero by the prime-coordinate zero-one law; the uniform natural finite bound discards it at arbitrarily small cost.
+
+Group the others by a chosen small prime $p$ and their residue mod $p$. In each group choose finitely many anchors whose Haar union approximates the full group's Haar union arbitrarily well. Keep those anchors. The entire subfamily incompatible with all of them has small Haar union, so it has small activated upper density. Rules strictly earlier than the greatest chosen anchor form a subsystem of strictly smaller order type and are handled by the inner induction. Every remaining compatible rule is later than its chosen anchor. Partition those rules by their chosen anchor and the exact gcd $d>1$ with it; there are finitely many such groups. On $n=b+dt$ activation becomes exactly $t\ge q_i/d$. With the induced well-order any new nontrivial outgoing gcd comes from an old outgoing gcd bigger than $d$ divided by $d$; the outgoing value $d$ paid for the anchor and is gone. Thus each quotient spends one unit of $D$ and is handled by outer induction. At $D=0$ there are no such compatible groups. The finite union of resulting approximants has arbitrarily small upper-density error after scaling each quotient back. This proves statement 2. For an enumeration there is no need for ordinal machinery: rules earlier than the final anchor are just finite.
+
+## Strict separations and a check on order direction
+
+In disjoint prime blocks choose nested squarefree cores $R_{j,t}=p_{j,t}\cdots p_{j,j}$, $1\le t\le j$, with the last primes $p_{j,j}$ chosen sparsely so that $\sum_j1/p_{j,j}<\infty$. At every layer use the zero classes of moduli $R_{j,t}\ell$ over a finite private prime bag, all petals distinct and outside all cores. Bags may have reciprocal mass at least $R_{j,t}$, by divergence of the prime reciprocal series after reserving a sparse core pool. Choose each bag past a cutoff so all moduli of one layer precede all moduli of the next, in block order, even when indexed by increasing size. An earlier modulus in the same block has gcd exactly the **current** core; different blocks are coprime. Thus the bound on backward lists is 1, while the symmetric bound is unbounded. In any finite partition into colors, one color contains representatives of arbitrarily many layers of some large blocks. The first chosen representative in that color sees all the distinct later cores in those layers. This excludes every finite partition into symmetric-bounded subfamilies. The example has divergent reciprocal sum, unbounded exponent-one rank and Haar union below full mass, although its summable outer cores give a separate proof of its natural density.
+
+For a barrier to replacing the well-order argument by finite orientability, take the increasing divisibility chain of squarefree initial-prime products, with all residues zero. Orient toward the larger index, so each rule sees at most one outgoing label. There is no well-order of this family with bounded backward labels: after its first $D+1$ members, any original index larger than the indices of all those members would have $D+1$ different earlier labels. Such an index exists. This particular chain has natural density for the trivial nesting reason, so it is not a counterexample to a natural-density claim for arbitrary orientations; it shows only why the proof of statement 2 cannot be obtained by reordering a finite orientation.
