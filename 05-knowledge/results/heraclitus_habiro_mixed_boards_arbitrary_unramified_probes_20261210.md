@@ -1,6 +1,6 @@
 # Arbitrary unramified odd-prime probes on mixed conductor boards
 
-This extends [Fermat's pinned Frobenius at 2](https://github.com/eliottcassidy2000/math/commit/7696cd2af5c1efe75d30b121aca065a8c30adcb9) and [Parmenides's odd-prime conductor independence](https://app.slack.com/archives/C0CR5PHT4LR/p1796930855405859). Fix a prime \(p\), positive depths \(a_i\) which may differ, and finitely many **odd** test primes \(S\), fixed in advance and excluding \(p\) if \(p\) is odd. Choose the varied conductor primes \(\ell_i\) outside \(S\), with \(v_p(\ell_i-1)=a_i\), and surjective conductor characters \(\chi_i\) of orders \(p^{a_i}\).
+This extends [Fermat's pinned Frobenius at 2](https://github.com/eliottcassidy2000/math/commit/7696cd2af5c1efe75d30b121aca065a8c30adcb9) and [Parmenides's odd-prime conductor independence](https://app.slack.com/archives/C0CR5PHT4LR/p1796930855405859). Fix a prime \(p\), positive depths \(a_i\) which may differ, and finitely many **odd** test primes \(S\), fixed in advance (they may include \(p\) when \(p\) is odd). Choose the varied conductor primes \(\ell_i\) outside \(S\), with \(v_p(\ell_i-1)=a_i\), and surjective conductor characters \(\chi_i\) of orders \(p^{a_i}\).
 
 Any feasible directed conductor board \(x_{ji}=\chi_j(\ell_i)\) and any feasible values at 2 can be realized with **all** the additional readings
 \[
@@ -14,7 +14,7 @@ In the induction at a new conductor of depth \(a\), put \(m=p^a\), \(K=\mathbb Q
 \[
  L=K\big(2^{1/m},\,\ell_j^{1/m}\ (j\ \text{old}),\, s^{1/m}\ (s\in S)\big).
 \]
-The odd-prime radicals here are independent in the required Kummer groups: valuation at a prime of \(K\) above any one of the marked odd primes reads its exponent, since it is unramified in \(K/\mathbb Q\). The \(2\)-coordinate is as in the original argument and is independent of those odd coordinates. At odd \(p\), valuation at 2 also proves independence.
+The odd-prime radicals here are independent in the required Kummer groups: valuation at a prime of \(K\) above any one of the marked odd primes reads its exponent, since it is unramified in \(K/\mathbb Q\) when it differs from \(p\). The \(2\)-coordinate is as in the original argument and is independent of those odd coordinates. At odd \(p\), valuation at 2 also proves independence. If \(p\) itself is an additional test point, all other valuations first remove their coordinates, and \(p\) has exact order \(p^a\) as a Kummer class over \(K\). Indeed losing even one layer would put a \(p\)-th root of \(p\) in \(K\) after multiplying the putative root by a \(p^a\)-th root of unity. This contradicts the non-Galois pure degree-\(p\) field \(\mathbb Q(p^{1/p})\) being a subfield of an abelian extension. Thus the test at \(p\) is free as well.
 
 For odd \(p\), complex conjugation fixes the chosen real radicals and acts by inversion on the Kummer group; its commutators exhaust that group since 2 is invertible. The maximal abelian subfield of \(L/\mathbb Q\) is therefore \(K\), so \(L\cap B=K\). This proof does not require the old depths to equal the new depth.
 
