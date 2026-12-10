@@ -27,3 +27,15 @@ Choose H to be the integer part of N exp(−(8+ε)G(N)²−C_ε), with C_ε larg
 There are fewer than H possible positive gaps. If m_d counts short pairs with gap d, then ∑_d binom(m_d,2)≥∑_d(m_d−1)_+≥c_ε H. Two distinct occurrences (a,a+d) and (b,b+d) produce the distinct unordered representations (a+d,b) and (a,b+d) of the same sum. An unordered pair of representations admits at most two cross-matchings that give equal side lengths, including if one representation is a diagonal. Thus each sum accounts for at most 2 binom(g,2) witnesses. Dividing gives the claimed bound. In particular this extends the short-side reduction without needing to treat the optimal [nested finite repair problem](harmonic_erdos158_exact_worst_case_repair_via_augmented_euclidean_matching_20261210.md) as though it controlled arbitrary infinite sets.
 
 The remaining issue is still to control the global supply of double sums under the cap. Stronger short-pair production alone does not rule out that supply.
+
+## Sharper uniqueness ceiling, and sharpness for the continuum energy relaxation
+
+[Euler's weighted ceiling correction](https://app.slack.com/archives/C0CR5PHT4LR/p1796895192668989) improves 8 to 4 without changing the lower quadratic form. Keep the triangle weight:
+    sum_(d<H)(H−d) m_d ≥ H² [L−O(1)]/(8G(N)²) − H A(N)/2.
+One occurrence per gap has ceiling sum_(d<H)(H−d)=H(H−1)/2. Taking L≥(4+ε)G(N)²+O_ε(1) leaves ≫ε H² of excess. Each repeat contributes at most H, giving ≫ε H repeat witnesses and the same distinct-sum conversion. Thus the improved quantitative scale uses 4+ε in place of 8+ε, also enlarging the regime with H≫sqrt(N).
+
+The leading coefficient cannot be improved just by tightening the sliding-energy inequality in its continuum relaxation. For the measure with density c/(2sqrt x) on [0,N], the cumulative profile is exactly c sqrt t. Its moving-window mass on [2H,N] is
+    c (sqrt t−sqrt(t−H)) = c H/(2sqrt t) · [1+O(H/t)].
+Outside that range the squared integral contributes O(c²H²). Therefore the weighted pair energy, half the squared moving-window integral for this atomless measure, is
+    c²H² log(N/H)/8 + O(c²H²).
+The unit-density uniqueness ceiling for the continuous gap variable is exactly H²/2. Their equality is log(N/H)≈4/c². This does not assert that a discrete bounded-representation set realizes the continuum energy extremizer with gap uniqueness; exploiting discrete structure would be an additional argument.
