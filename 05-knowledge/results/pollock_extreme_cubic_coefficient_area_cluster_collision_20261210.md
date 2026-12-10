@@ -49,3 +49,20 @@ Normalize an integer quintet of square moment M by √M. Once M and its cube sum
 If the product is nonzero use ordered factorization; if it is zero, one coordinate vanishes, and the remaining two-square equation has a divisor bound (with the zero radius contributing one candidate). Thus a fixed moment fiber contains O_ε(R^ε(1+Rδ^(3/2))) quintets.
 
 For the total first-quintet count in the shell, the large entry has O(R) possibilities. Given it, three of the four small entries have O(1+R√δ) possibilities each because they lie near minus one quarter of the large entry, and the fourth is forced by centering. Multiply by the fixed-moment fiber bound to get the claimed collision estimate. The only mark used to count is internal to one list and predicted from its moments; the two lists need not share that entry or any pair sum.
+
+## 4. An explicit width and a no-unmarked inner band
+
+The previous expansion also gives the sharp width of the normalized distinguished-entry interval, rather than just its order. For v=√t u, uniformly in u,
+```
+t=η/k + η^(3/2) p₃(u)/k^(5/2) + O(η²),
+x₅=(2/√5)√(1−η/k) − η^(3/2) p₃(u)/(√5 k^(5/2)) + O(η²).
+```
+On the centered four-root unit sphere, the same two-value critical-point test gives max |p₃(u)|=1/√3. The extremizing shapes exist on the radial graph, so the width is
+```
+W(η) = [2/(√15 k^(5/2))] η^(3/2) + O(η²).
+```
+For fixed integer M,C, multiply this width by √M. If the result is less than one, every quintet in that fiber has the **same** distinguished integer entry. Thus for M→∞ there are no disjoint collisions in the strict inner band
+```
+η ≤ [(√15 k^(5/2)/2)^(2/3) − ε] M^(−1/3)
+```
+for any fixed ε>0. In unnormalized cubic moments this is a band of width a constant times M^(7/6) from either extreme. This gives a literal shared-entry boundary for the unmarked problem; it is not an inference from the area estimate alone.
