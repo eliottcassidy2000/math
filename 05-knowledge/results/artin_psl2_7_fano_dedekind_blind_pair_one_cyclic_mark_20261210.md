@@ -40,3 +40,35 @@ A fifth- or seventh-root mark need not always be used for a blind direction. In 
 For the first, the weighted class counts are \((1,-3,8,-6,0,0)\). For the second they are \((1,0,-7,0,3,3)\) because the two nontrivial quotient values add to \(-1\). Both detecting \(L\)-functions are nontrivial degree-one Hecke functions over their intermediate fields before induction; their Artin orders are nonnegative. The unimodular system recovers the other orders, but the signed differences needed to recover them do not imply their holomorphy.
 
 Related: the [signed Gaussian divisor charts](artin_dedekind_gaussian_signed_divisor_charts_finite_failure_20261210.md) read actual orders even if a chosen factorization cancels, and the [weak signed enclosure rule](artin_gaussian_signed_divisor_weak_enclosures_cancellation_20261210.md) separates which local probes remain numerically certifiable under close pole-zero cancellation.
+
+## The full Fano Hecke positivity cone has eight extremal rays
+
+At a regular nonzero point of the base zeta, write \((a,b,c,d,e)\) for the signed orders of \((3,\overline3,6,7,8)\). Requiring that **every induced linear-character Hecke probe be nonnegative** is equivalent to
+\[
+ c,d,e\ge0,\qquad a+b+d+e\ge0,\qquad
+ a+c+d+e\ge0,\quad b+c+d+e\ge0 .
+\]
+Necessity uses \(S_4\) trivial for \(c\), the two pure Hecke probes above for \(d,e\), the \(D_8\) character trivial on its rotations and \(-1\) on reflections for \(a+b+d+e\), and the two conjugate \(C_7\) marks for the one-port constraints.
+
+For sufficiency all proper subgroup types lie in \(S_4\) or \(7{:}3\), the maximal subgroup types in the GAP list (the two \(S_4\) classes have the same order-class statistics). Averaging the character table against the possible linear-character values gives the following projected rows; each pair of distinct conjugate marks is displayed once where its rows agree.
+\[
+\begin{array}{c|l}
+H&\text{distinct linear-probe rows on }(a,b,c,d,e)\\\hline
+1&(3,3,6,7,8)\\
+C_2&(1,1,4,3,4),(2,2,2,4,4)\\
+C_3&(1,1,2,3,2),(1,1,2,2,3)\\
+C_4&(1,1,2,1,2),(0,0,2,2,2),(1,1,1,2,2)\\
+V_4&(0,0,3,1,2),(1,1,1,2,2)\\
+S_3&(0,0,2,1,1),(1,1,0,2,1)\\
+D_8&(0,0,2,0,1),(1,1,0,1,1),(0,0,1,1,1)\\
+A_4&(0,0,1,1,0),(0,0,1,0,1)\\
+S_4&(0,0,1,0,0),(0,0,0,1,0)\\
+C_7&(0,0,0,1,2),(1,0,1,1,1),(0,1,1,1,1)\\
+7{:}3&(0,0,0,1,0),(0,0,0,0,1).
+\end{array}
+\]
+For example the three \(D_8\) weighted distributions on the identity, order-two and order-four classes are \((1,5,2),(1,-3,2),(1,1,-2)\). All symmetric rows in \(a,b\) are nonnegative combinations of \(a+b+d+e\) and the three unit inequalities (each has enough \(d,e\) coefficient); the two asymmetric marks are the remaining inequalities.
+
+Put \(S=c+d+e\), \(A=a+S\), \(B=b+S\). In these variables the cone is \(A,B,c,d,e\ge0\), \(A+B\ge2c+d+e\). Allocate the compulsory sum \(2c+d+e\) from the three resources to the two ports, and allocate the nonnegative excess to \(A\) or \(B\). This gives precisely eight extreme directions: the positive \(a,b\) axes, \((-1,1,1,0,0),(1,-1,1,0,0)\), and \((-1,0,0,1,0),(0,-1,0,1,0),(-1,0,0,0,1),(0,-1,0,0,1)\). Each listed resource ray is extreme since it is supported on one resource and one of the two transformed ports, with the sum inequality tight.
+
+In contrast with A5, the Fano cone allows a **negative sum** \(a+b\): a zero in degree 7 or 8 can pay for one of the complex sheets without an opposing order on the other. On the real axis conjugation enforces \(a=b\), reducing the constraint on that common order to \(2a+d+e\ge0\); positivity alone still does not exclude a common pole. These are formal allowable directions, not examples of actual poles.
