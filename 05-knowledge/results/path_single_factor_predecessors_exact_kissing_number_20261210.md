@@ -32,3 +32,17 @@ Only vectors with one, two, or three coordinates of magnitude one can occur. For
 Summing the latter two counts cancels the linear \(u\)-term. Including the first count gives coefficient \(2^u(3^u-3)/6\) for every \(u\ge2\), per parity and row tuple. Multiply by two for the parities and sum over subsets with weight \(\prod_{i\in I} r_i\). The result is \((\prod_i(1+6r_i)-3\prod_i(1+2r_i)+2)/3\), as claimed.
 
 At \(3,5,7\) the rank is 92 and the determinant is \(35^2\,21^4\,15^6\). The numerical products give \((7\cdot13\cdot19-315+2)/3=(1729-315+2)/3=472\) shortest vectors. An independent explicit sum over folded coordinate supports gives 88 singles, 288 nested pairs, and 96 cancelling triangles. Removing the longer paths instead yields Euler's rank-48 tensor sublattice and a larger minimum; the interaction orders removed by these two projections are not the same.
+
+## When three free positions do and do not form a triangle
+
+Beyond three predecessors, the three-free-coordinate sector itself splits. All three nonempty missing groups give a genuine comparison triangle. If exactly one missing group is empty, the comparisons instead form a two-edge path: its two edge groups each contain at least two predecessors, making all three coordinates free even without a closing edge. For \(u\) used predecessor rows, these two assignment counts are respectively
+\[
+3^u-3\cdot2^u+3,\qquad 3(2^u-2-2u),
+\]
+before multiplying by \(2^u/6\) per row tuple and parity. The first formula is inclusion-exclusion for three nonempty groups; for the second choose the empty group and require at least two elements in each other group. In particular this path sector cannot appear until a fourth predecessor is present.
+
+Equivalently, with \(m_i=a_i-1\), the total number of genuine triangle vectors is
+\[
+\frac{\prod_i(1+3m_i)-3\prod_i(1+2m_i)+3\prod_i(1+m_i)-1}{3}.
+\]
+Thus “uses three free coordinates” ceases to certify a triangle at four predecessors; the missing-group pattern is the additional comparison needed.
