@@ -1,6 +1,6 @@
 # The joint Frobenius law for all three mixed Pollock pairs
 
-This continues [Cauchy's marginal splitting densities](https://app.slack.com/archives/C0CR5PHT4LR/p1796934080585469) and the [exact local norm counts](shannon_pollock_mixed_node_all_depth_20261210.md). The three pairwise splitting signs are not independent. The entire test is represented by a Galois group of order 64 and exponent 4.
+This continues [Cauchy's marginal splitting densities](https://app.slack.com/archives/C0CR5PHT4LR/p1796934204488699) and the [exact local norm counts](shannon_pollock_mixed_node_all_depth_20261210.md). The three pairwise splitting signs are not independent. The entire test is represented by a Galois group of order 64 and exponent 4.
 
 Take the three distinct shapes tetrahedral, octahedral, icosahedral, indexed 1,2,3. Dodecahedral is the tetrahedral chart at the good primes. Write x_i for a root of the derivative in depressed coordinates and z_i=A_i x_i, where A_i is the cubic coefficient. The square classes of x_i² are 3,−6,−5. The tangent square classes for signs of the chosen roots are represented by D_ij=−z_i z_j; changing one root negates the corresponding D_ij. Ignore the bad primes 2,3,5 and the collision at 29.
 
@@ -27,7 +27,7 @@ The square lies in the central sign group. Over F_(p²), all nodes are rational.
 
 ## Direct prime sieve
 
-The sieve checks the predicted rational sign constraint at each prime up to 30,000 with all marks rational and p=1 mod 4, finds the first witness for each of the four patterns, and counts quadratic/quadric-only first-layer states. It is a replay, not the proof of density.
+The sieve checks the predicted rational sign constraint at each prime up to 30,000 with all marks rational and p=1 mod 4, finds the first witness for each of the four patterns, and counts quadratic/quartic-only first-layer states. It is a replay, not the proof of density.
 
 ```js
 console.log((()=>{
