@@ -45,3 +45,20 @@ For such v let \(W(s)=(1+s)v'(s)/v(s)\). It begins \(s^2+s^3+O(s^4)\). The exten
 Differentiate \(W(h)=W(s)\) and cancel the common nonzero numerator to get \(h'/(1+h)=1/(1+s)\). This says the relative ratio for the first probe is a square; using \(W(h)=W(s)\) again says the same for v.
 
 The involution is nonidentity tangent to the identity. If its first difference order D were greater than two, in \(W(h)-W(s)\) the coefficient at degree D+2 from the cubic \(s^3\) could not cancel: the \(s^2\) term starts at \(2D>D+2\), and higher terms start later. Hence D=2. Under the first-probe constraint it is detected by \(1+s^5\) at degree 7 as above, so these two marks fail for every M≥7. The three-probe upper bound is therefore exact at every such cutoff.
+
+## Exact minimum number at every cutoff
+
+Write \(Q=p^n\). Excluding the trivial actions listed separately, the exact counts are:
+* For odd p, or binary q>2, one unit if \(M\le Q\), two if \(M\ge Q+1\).
+* For q=2 and n≥2, one unit if \(2\le M\le Q+1\), two if \(M\ge Q+2\). At M=1 the action is trivial (zero units).
+* For q=2, n=1, zero units if \(M\le2\), one if \(3\le M\le6\), and three if \(M\ge7\).
+
+The one-probe upper bounds follow from the earlier sufficiency calculations: if \(1+s\) is fixed, its first difference D is a multiple of Q, and in each indicated range no full probe can see differences left in the allowed terminal degrees. In the binary first-digit case the explicit low-degree generators give the stated range 3 through 6. At q=2, n=1, M≤2 the only possible nonlinear degree is a square; at M≥3 a degree-three difference is seen. At q=2,n≥2 degree two is seen, and for q>2 a nontrivial dilation is seen at degree one.
+
+For the two-probe lower bounds, suppose first that a single proposed probe u has zero linear coefficient. Choose a formal change whose first difference is D=M when Q does not divide M, and D=M−1 otherwise. In the relevant two-probe ranges D≥2 and the full action is seen by \(1+s\) at degree D. The change in u begins in degree at least D+1. If D=M−1 this leaves only degree M, which is a Q-power and invisible. Thus u alone cannot suffice.
+
+If u has a nonzero linear coefficient, use formal inversion to define the nonidentity h by
+\[
+ u(h(s))=u(s)(1+s^Q).
+\]
+This fixes u in the relative quotient at every depth and has first difference exactly D=Q. In odd characteristic the full bank sees it by \(1+s^2\) at D+1. In binary q>2 some \(1+cs\) sees it by D+1: if the coefficients of \(\delta\) in degrees D,D+1 are a,a', the degree D+1 of its ratio is \(ca'+c^2a\), not zero for all c. For binary q=2,n≥2, \(1+s^3\) sees it at degree D+2. This proves the remaining exact lower bounds without assuming a particular measuring unit.
