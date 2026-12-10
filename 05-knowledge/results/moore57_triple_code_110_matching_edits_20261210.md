@@ -1,4 +1,4 @@
-# The triple reader forces at least 110 matching-edge replacements
+# The triple reader forces at least 112 matching-edge replacements
 
 2026-12-10. Extends the [broken-table support](gauss_moore57_minimum_29_broken_matching_tables_20261210.md) and [31-table refinement](gauss_moore57_31_broken_tables_anticommutator_20261210.md) in the marked-edge degree-57 chart. This is a conditional distance bound from any actual Moore matching bank to any eight-symbol triple-preserving comparison bank in that chart. It allows a different comparison permutation in every table. No Moore completion is exhibited.
 
@@ -47,3 +47,57 @@ if(best!==110||String(at)!=="10,55")throw Error("matching distance");
 console.log({best,at});
 ```
 The new lower bound is 110 matching-edge replacements (220 in the undirected symmetric difference between matching banks). It does not show there are more than 32 broken tables, since it charges actual changes rather than merely nonpreserving tables.
+
+## Addendum: the two equality rails raise the bound to 112
+
+At s=10 a touched branch actually needs m≥23. If m=22 and every outside
+branch has a collision between transported mismatch positions, then every
+transported sum is supported on at most 21 positions and hence vanishes.
+The same isolation argument (47 outside branches versus at most 20 other
+spikes) contradicts this. Thus some outside branch transports all 22
+mismatch positions to distinct slots.
+
+At that branch the map from the input W_j to W_o is supported on a fixed
+22-set. Its rank is at most one: two independent words on the same 22
+positions could be combined to kill one coordinate, violating distance 22.
+At each of the 22 positions the reading is the difference of two
+distinct triple coordinates. In point coordinates its coefficient vector
+has entries in {−1,0,1}, is nonzero and has sum zero. Rank one makes them
+all proportional, hence each is the same vector up to sign. A nonzero
+output would be a constant-magnitude word of weight 22.
+
+But any triple codeword with values in {0,±c} for c≠0 has weight a
+multiple of 15. Scale by c. Comparing triples with two common points
+makes every point-coordinate difference integral. Their common
+residue modulo 1 is killed by both 3 (the triple sums are integral) and
+8 (the point sum is zero), hence every point coordinate is integral.
+Then the sum of squared triple coordinates is 15 times an integer.
+Weight 22 is impossible.
+
+At s=55 a touched branch needs m≥6. If m≤5 there are just two broken
+incident tables, with edits 2+2 or 2+3. The two-position table produces a
+nonzero opposite-sign pair for generic input. The transported sum
+vanishes in both outside branches because its support is at most five.
+Each sign of the two-position table must meet an opposing sign from the
+other table in each outside branch. The other table must therefore provide
+at least two spikes of each sign, since a collision with any particular
+spike can happen at only one outside branch. But it has at most three
+spikes. This is impossible.
+
+Replacing the source bounds at 10 and 55 by 23 and 6, respectively, gives
+**112 matching-edge replacements**, with only s=56 left numerically at
+equality. That boundary requires all 56 touched branches to be degree two
+and all breaks to be transpositions. It is not claimed to be attainable.
+
+```js
+let best=Infinity,at=[];
+for(let s=10;s<=56;s++){
+ const l=Math.max(Math.ceil(56/(s-1)),s<=38?3:2);
+ const m=s===10?23:s===55?6:Math.min(22,59-s);
+ const v=Math.ceil(s*Math.max(2*l,m)/2);
+ if(v<best){best=v;at=[];}
+ if(v===best)at.push(s);
+}
+if(best!==112||String(at)!=="56")throw Error("matching distance");
+console.log({best,at});
+```
