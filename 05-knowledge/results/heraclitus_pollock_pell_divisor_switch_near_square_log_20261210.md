@@ -60,3 +60,21 @@ The period saving now satisfies
  \ =\ T-(2+o(1))U.
 \]
 In the last step both \(\log(5Y)\) and \(n\log(5Z)\) are \((1+o(1))U\). The full order is therefore at most \(J\exp((2+o(1))U)\); the Euler-product factor contributes just \(O(\log T)=o(U)\) to its logarithm. Take \(k\) the first multiple of this order at least \(J\exp((2+\varepsilon/4)U)\). As before \(\log m\asymp_s k\), and the norm excess is \(\asymp_s\sqrt m/j^2\). Since \(\log\log m=T+O_\varepsilon(U)\), the conversion to \(\log m\) gives the stated coefficient \(4+\varepsilon\) after absorbing the lower-order terms. The increasing calibration \(J\exp((2+\varepsilon/4)\sqrt{\log J\log\log J})\) ranges through all sufficiently large scales, so choosing it a small fixed multiple of \(\log X\) gives the advertised abundance.
+
+## Many witnesses in a shrinking logarithmic height band
+
+For fixed \(A>2\) and \(0<\beta<A-2\), put \(T=\log X\) and \(U=\sqrt{\log T\,\log\log T}\). For every sufficiently large \(X\) there are at least
+\[
+ \exp\!\big((A-2-\beta-o(1))U\big)
+\]
+distinct \(m\) with \(0\le\log(X/m)\le T e^{-\beta U}\), each carrying a nonrigid triple with
+\[
+ 0<L-E(m,s)\ll_s \frac{\sqrt m}{(\log m)^2}\exp(2A U).
+\]
+This replaces a fixed lower power of \(X\) with \(X^{1-\exp(-\beta U)}\) and gives multiplicity at the same time.
+
+Take \(J=T\exp(-AU)\) in the endpoint construction. Since \(\log J=\log T-AU\), the period bound there reads
+\[
+ K_j\le J\exp((2+o(1))U)=T\exp(-(A-2-o(1))U).
+\]
+Keep that one slope \(j\). The exact scale relation \(\log m=\kappa k+O_s(\log j)\), with \(\kappa=2\log(3+2\sqrt2)\), holds for Pell multiples \(k\) of \(K_j\) at the relevant scale. Set \(W=Te^{-\beta U}\) and choose such \(k\) with \(\kappa k\in[T-2W/3,T-W/3]\). The interval contains \(\gg W/(K_j+\log j)\) multiples separated by a sufficiently large constant times \(\log j\): take a grid step that is the first multiple of \(K_j\) above that separation. The separation ensures distinct \(m\) despite the uniform \(O_s(\log j)\) remainder, and \(W\gg_s\log j\) ensures the target band. The usual excess bound \(\asymp_s\sqrt m/j^2\), with \(j\asymp J\) and \(\log m\asymp T\), completes the claim. Primitivity at \(s=1\) is unaffected.
