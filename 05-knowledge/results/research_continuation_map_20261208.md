@@ -128,3 +128,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Frobenius edge polynomials and full cube symmetry](slack_seminar_rectangle_edge_polynomials_frobenius_splitting_20261210.md): fourth rung is quadratic, fifth dihedral, and seventh the full signed action on three opposite face pairs.
 
 - [Split-prime theorem for all edge-root signs](slack_seminar_rectangle_edge_general_independent_signs_20261210.md): if 2n−1 is prime, one split place separates every sign; rung nine gives full 4-cube symmetry and exact sign bias.
+
+- [Nonsplit sign isolation through odd edge rung 29](slack_seminar_rectangle_edge_signed_groups_through_29_20261210.md): eight full signed groups, with one local factorization criterion and exact modular replay.
