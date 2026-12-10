@@ -10,7 +10,7 @@ In particular \(E_b\) is obtained by a first-order scalar recurrence, since
  S_0=1,\qquad S_b=1+\frac{b+1}{2b}S_{b-1}
      =\frac{b+1}{2^{b+1}}\sum_{j=1}^{b+1}\frac{2^j}{j}.
 \]
-The two below-range values are \(E_2=8,\ E_3=56/3\). The formula gives \(E_4=122/3,\ E_5=312/5,\ E_6=1256/15\).
+The two below-range values are \(E_2=8,\ E_3=56/3\). The formula gives \(E_4=122/3,\ E_5=312/5,\ E_6=2423/30\).
 
 ## Bulk and five edge corrections
 
