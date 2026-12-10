@@ -246,3 +246,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Signed Artin divisor charts certify continuous readings under close cancellation](artin_gaussian_signed_divisor_weak_enclosures_cancellation_20261210.md): weak local probes terminate at prescribed precision, whereas a hidden close pair can straddle a sharp boundary.
 
 - [The Fano group has one hidden Artin channel and an eight-ray Hecke cone](artin_psl2_7_fano_dedekind_blind_pair_one_cyclic_mark_20261210.md): a seventh-root mark repairs the unmarked blind pair, and degrees 7 or 8 can pay for a negative pair sum.
+
+- [Extension-field Artin charts have rotated digit Smith grades](artin_extension_field_marks_rotated_digit_smith_layers_20261210.md): all noninvariant Smith depths are given by cyclic base-p rotations, with each extra marked field direction removing the active grades only.
