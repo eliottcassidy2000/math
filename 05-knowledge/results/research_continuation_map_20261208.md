@@ -650,3 +650,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Odd coverings, shallow ternary branch.** [Ten repeating cofactors via two weighted slabs](erdos7_shallow_ternary_two_slab_ten_repeat_obstruction_20261210.md) (`6279f0b7`): all but two live leaves require eight extras; weighting the 3- and 2-leaf blocks separately forces ten repeated cofactors, eleven once six leaves survive.
 
 - **Full shallow ternary allocation (#7).** [Exact two-slab relaxation replay](erdos7_shallow_ternary_full_slab_allocation_20261210.md) (`3e8c428e`) supersedes the previous simple ledger: live leaves 5,6,8,9 require at least 11,12,17,20 distinct repeating cofactors, respectively.
+
+- **Unequal shallow ternary survival products (#7).** [Weighted macroblock ledger](erdos7_shallow_ternary_unequal_slab_products_20261210.md) (`d11e2beb`): live leaves 5,6,8,9 require 14,18,40,52 repeats, or 20,26,57,76 without repeated 5. Supersedes weaker cofactor-count-only lower bounds; necessary conditions, not a solution.
