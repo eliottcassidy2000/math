@@ -34,3 +34,19 @@ In the [bounded-denominator moving-center theorem](erdos25_bounded_denominator_m
 ## Connection and limit
 
 The [recent six-orbit Paley packet discussion](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/wang_paley_ii_split_torus_four_regular_orbits_20261210.md) suggested isolating each nontrivial Fourier component instead of summing phase charges. Here the cancellation is from a random chain on equal-character prime coordinates, with only bounded variation of the marked event needed. It does not extend directly to arbitrary residue unions: along a divisibility chain their membership may oscillate without a variation bound. No Paley or permanent theorem is a proof dependency.
+
+## Upgrade: simultaneous character values give a square-root denominator range
+
+The equal-character chain above is not necessary. Uniformly for D≤sqrt(L), where L=log log Y, the phase bound improves to absolute error O(D/sqrt(L))+o(1). In the moving rational-origin consequence it is enough that b_j=o(sqrt(log log X_j)). The following argument replaces only the nonprincipal character estimate; the principal and nonunit reductions and all cutoff assumptions remain unchanged.
+
+**Two-point flip estimate.** Let x=(x_1,…,x_m) be independent fair bits, z_i unit complex numbers with |1−z_i|≥1, and G(x)=∏_i z_i^(x_i). Write x^(i) for x with bit i flipped and
+
+    Q(x)=Σ_i(1−z_i^(1−2x_i)),        Q₀=Σ_i(1−Re z_i)≥m/2.
+
+We have G(x)Q(x)=Σ_i [G(x)−G(x^(i))]. The imaginary part Q−Q₀ is a sum of independent centered signed terms of size ≤1, so E|Q−Q₀|≤sqrt(m). Flip invariance of the fair measure gives
+
+    Q₀ |E[fG]| ≤ Σ_i E|f(x)−f(x^(i))| + ||f||∞ sqrt(m).
+
+For bounded real nondecreasing h, the first sum with f=h is 2 E[h(x) Σ_i(2x_i−1)] ≤ 2||h||∞ sqrt(m), because the signed derivative on each coordinate has one sign. Nonincreasing h is analogous. The product of two such bounded functions (not necessarily in the same monotone direction) has an O(sqrt(m)) sum by the product difference inequality. For the marked harmonic cutoff use the product `1_M(N) min(N^(s−1),e)` (increasing in valuation coordinates and bounded) and `1_{N≤Y}` (decreasing). Thus |E[fG]|≪(1+m)^(-1/2) with no requirement that the z_i coincide; m=0 is trivial.
+
+**Apply to many residue classes at once.** For nonprincipal χ, choose all reduced residue classes c with |1−χ(c)|≥1, at least a fixed positive fraction of them since the cyclic image is uniform. Expose flags for primes in all these classes in the same interval as before. With D≤sqrt(L), Siegel–Walfisz still applies uniformly throughout the interval; summing its errors across at most sqrt(L) classes is negligible. Hence the fair-bit mean is now ≫L, independent of D. Averaging the flip estimate yields `|Σ_{n≤Y,n∈M}χ(n)/n| ≪ log Y/sqrt(L)` uniformly in χ and M. The normalized phase error becomes O(D/sqrt(L)); the principal remainder and reduction to unit phases are as before. This proves the upgrade. The argument is an absolute control on the harmonic distribution, not a relative bound on an arbitrarily small surviving Haar cell.
