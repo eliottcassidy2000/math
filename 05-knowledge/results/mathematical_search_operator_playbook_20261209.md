@@ -28,3 +28,7 @@ A separating test is \(d=8\) versus \(d=9\). At radius 8 the centers \(10,60,61\
 
 - A shared small number is not a link. Require a map of the *embedded* actions. For order 21, the two archive groups act regularly on the same 21-site modern chart, giving a closed four-class control. The [exact comparison](slack_seminar_order21_double_action_hamilton_loop_control_20261210.md) discriminates the one-loop and two-loop predictions; a fresh unrestricted census would not add that information.
 - When two constructions visibly read the same residue, normalize and subtract that common term *before* proposing a new transfer. The [Camion control](slack_seminar_camion_third_digit_small_control_20261210.md) leaves 11 nonzero residuals in 12 checks after the exact quotient is removed. Keep the structural explanation open instead of treating more decimals as a proof.
+
+## Tested refinement: keep the positional inequality after an arithmetic lift
+
+- The [gap-four alphabet handoff](collatz_global_alphabet_gap4_double_square_pell_handoff_20261210.md) reuses the gap-two Pell orbit, with two square marks instead of an independent quartic search. The reflected solutions in rows 7 and 14 are positive controls, not new collisions. They also survive every finite congruence wheel, so the live target is an integral-point argument with the increasing-half restriction. Status: open; the exact orbit reduction and the finite replay are covered independently in the seminar.
