@@ -86,15 +86,54 @@ bins (wS,S) for all six copies in the displayed pair example.
 The equal histograms and the three unequal intermediate splits all
 agree with the Fourier test.
 
+
+## 3. Exact coupled phase test for simultaneous antipodal transfers
+
+This tests changes that preserve the total at every antipodal pair, not
+arbitrary changes of those totals. Fix a support A and choose one
+representative u of each **full** pair {u,u+N/2} in A. Move d_u copies
+from u to u+N/2 simultaneously, keeping all occupied counts positive.
+
+For each x mod N such that x+N/2 is **not** in A, form the following
+linear congruence modulo four:
+```text
+sum over full pairs u of c_x(u) d_u = 0 (mod 4),
+
+c_x(u) = -r mod 4  if u-x = r N/4 with r odd;
+          2         if J>=3 and u-x = r N/8 with r odd;
+          0         otherwise.
+```
+The entire joint law is preserved **if and only if** all these
+congruences hold. Notably each equation has at most one odd coefficient
+and at most two coefficients equal to 2.
+
+Proof. Frequencies with a even cannot distinguish the transfers. For
+a odd, write b=-ax. The original and changed coefficient both vanish
+exactly when x+N/2 belongs to A. Otherwise the ratio from pair u is
+the fourth-root phase in Section 2, with its argument numerator
+multiplied by a. This raises the phase to the a-th power both at
+conductor 4 and at conductor 8, since a is odd. The congruence is
+therefore both necessary (take a=1) and sufficient for all primitive
+W rows. The bound on the row support follows because the two
+quarter-period points form one antipodal pair and the four odd
+eighth-period points form two.
+
+For a move at just u the exact invisibility period is consequently:
+- **4**, if at least one of u±N/4 is absent;
+- **2**, if both quarter-period neighbors are occupied, J>=3, and
+  at least one of the four odd eighth-period neighbors is absent;
+- **1**, otherwise.
+
+In the middle case masked conductor-four probes leave only signs.
+In the last case every potentially informative probe is masked.
+This explains both the pair and the fully occupied quartet at J>=3,
+and applies with arbitrary other occupied residues and multiplicities.
+
 ## Boundary and next test
 
-A single additional level suffices if the formerly antipodal weights were
-already distinct mod N and no new collisions between lifts occur: their
-differences are not zero mod N, so they cannot be antipodal modulo 2N.
-The fixed-level collision is not an infinite-level one. With general
-mixed supports at fixed level, zeros can mask the phase probe for one
-pair because of another pair. The next inverse problem is to determine
-which phase probes survive for each occupied pair, and whether their
-mod-four constraints mix across pairs. Unlike the unmarked scalar
-spline, the sample rows here live on a residue tree rather than the line
-of conductor levels.
+If the original distinct weights were already distinct mod N, increasing
+to 2N makes their residue support antipode-free. The finite-level
+collision is then resolved by Section 1. At fixed level, the remaining
+inverse question is whether the pooled antipodal totals can themselves be
+recovered in a mixed or saturated support; Section 3 isolates the exact
+phase problem only after those totals are fixed.
