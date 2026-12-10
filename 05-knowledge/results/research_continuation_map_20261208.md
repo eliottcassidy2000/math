@@ -688,3 +688,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Invisible de Rham Frobenius resolvent and nonsplit separated quotient](absolute_habiro_mixed_global_ghost_frobenius_spectrum_20261210.md): exact kernels/cokernels of all integral Frobenius iterates minus scalars, and a surjective torsion connecting map proving the ordinary-to-separated quotient does not split integrally.
 
 - [Nonabelian unmarked gauge descent of mixed Habiro connections](absolute_habiro_mixed_nonabelian_gauge_liminus1_20261210.md): finite-precision-trivial unipotent connections form a horizontal-transition groupoid. Rank three has exact hidden fiber K/(Z_p x+Z_p y); Frobenius-fixed classes lift through all higher superdiagonals.
+
+- [Half-size selector for the single-count strong tournament probe](chan_pak_half_exterior_odd_cycle_profile_probe_20261210.md): odd-cycle contraction deficits leave exactly floor((n−1)/2) affine registers. A positive tridiagonal contact form reads them with floor((n−1)/2)−1 fixed exterior vertices, while the Stirling growth block keeps the exact one-count decoding. The register still respects the six-site packing alias.
