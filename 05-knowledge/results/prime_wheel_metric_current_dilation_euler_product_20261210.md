@@ -38,3 +38,36 @@ C_L(z/L)=\theta(L)\sum_{d\mid L}\bar\theta(d)\!\prod_{p\mid d}(p-2)\,C_1(z/d).
 This is the stated product including prime 2. That prime contributes just \(\theta(2)I\), exactly converting the period-five base to \(R_1\), the period-ten base.
 
 The metric and ordinal models still agree at constant order because both read the closed polygon's signed area. For higher orders this calculation makes no claim about ordinal Bernoulli thinning, the actual prime gaps, or RH.
+
+
+## Fixed physical scale: an infinite-wheel limit and its sparse edge
+
+Gauss independently derived the same dilation identity directly in physical gaps. That form also shows what happens in the opposite scaling choice, when the physical attenuation \(t\) is held fixed instead of \(z=2Mt\).
+
+Put \(F_M(t)=R_M(2Mt)\), and normalize by the real factor \(\prod_{p\mid M}(p-2)\). As the prime set exhausts all eligible primes through consecutive primorials, the normalized metric current converges, locally uniformly in \(\Re t>0\), to
+\[
+F_\infty(t)=\sum_{d\ge1} b(d)F_1(dt),\qquad
+b(d)=\frac{\mu^2(d)\theta(d)}{\prod_{p\mid d}(p-2)}\mathbf1_{(d,10)=1}.
+\]
+Here \(F_1(t)=R_1(2t)\), the period-ten physical current. This follows from expanding \(\prod_{p\mid M}(I+\theta(p)D_p/(p-2))\); local uniform convergence is absolute because \(F_1(dt)\) decays exponentially in \(d\) on compact subsets of the half-plane.
+
+More importantly this infinite wheel has a continuous sparse edge, with a quantitative rate. For every \(0<\alpha<1/2\), as \(t\downarrow0\) through real values,
+\[
+F_\infty(t)=F_1(0)\prod_{p\nmid10}
+ \left(1+\frac{\theta(p)}{p-2}\right)+O_\alpha(t^\alpha),
+\]
+where the product is in increasing prime order. Thus the two *iterated* limits (first sparse, first infinite) agree after this normalization. Since their common value is in the strict chamber established in the sparse-area note, the infinite-wheel metric current is in that chamber for sufficiently small positive physical attenuation. This is not uniform over all finite wheels and does not replace ordinal thinning.
+
+For proof, define \(a(n)=\theta(n)\mathbf1_{(n,10)=1}/n\), a periodic zero-mean character sequence divided by \(n\), and write \(b=a*c\) by Dirichlet convolution. At each eligible prime the local coefficients of \(c\) are
+\[
+c(p)=\theta(p)\left(\frac{1}{p-2}-\frac1p\right),\qquad
+c(p^2)=-\frac{\theta(p)^2}{p(p-2)},\qquad c(p^j)=0\ (j\ge3).
+\]
+At excluded primes set the corresponding coefficients to zero. Consequently \(\sum_d |c(d)|d^\alpha<\infty\) for \(\alpha<1/2\). The series of \(a\) has an \(O(x^{-1})\) tail by bounded partial sums of its periodic numerator. Convolution now gives convergence of the series of \(b\), with tail \(O_\alpha(x^{-\alpha})\): truncate the \(c\) sum at \(x\), use \(O(d/x)\) for the inner \(a\) tail, and use weighted summability beyond \(x\). The value is the asserted Euler product, by the fixed-modulus prime number theorem applied to the \(a\)-factor and absolute convergence for \(c\).
+
+Finally, let \(B(x)=\sum_{d>x}b(d)\). Summation by parts bounds the difference from \(F_1(0)\sum b(d)\) by a constant times
+\[
+ t+\int_1^\infty |B(x)|\,t\,|F_1'(tx)|\,dx
+ \ll_\alpha t^\alpha .
+\]
+The rescaled integral converges because \(F_1\) is analytic at zero with bounded derivative there and exponentially decaying at infinity. The same argument applies to either real component of the complex signed current.
