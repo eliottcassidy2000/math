@@ -17,3 +17,13 @@ In particular the allowed codimension grows as n−sqrt(2n)+O(1), rather than on
 In fact fix *any* inertia basis v_1,...,v_r. For k chosen directions the sum of their full stars U_i=v_i∧V has dimension k(n−(k+1)/2). Replacing U_i by U_i∩L costs at most codim L dimensions per chosen i. Thus the sum of the truncated stars has dimension at least k(d−(k+1)/2). For k≤d−1 this is ≥k. For k>d−1 choose any d−1 among them, whose lower bound is binom(d,2)≥r≥k. If fewer than d−1 basis vectors exist, the first estimate covers every subset. Rado's theorem therefore selects independent rows for the prescribed inertia basis, and the remaining rows are obtained by extending to a decomposable basis.
 
 A natural boundary for any uniform theorem is codimension n−1: take L=Λ²U for a hyperplane U≠E. Decomposable rows span L, but their underlying planes lie entirely in U, so their inertia marks span at most E∩U. One zero-test site is necessary and sufficient: choose a basis of E∩U and extend it inside U, then use wedges with a fixed outside vector of U to mark its r−1 basis directions independently. Thus the remaining gap is between n−O(sqrt(n)) and n−2 in codimension, not between n/2 and n−2.
+
+## Sharp uniform threshold: codimension n−2, with flexible inertia basis
+
+The matroid formula above upgrades the zero-overhead guarantee to the sharp uniform bound **codim L ≤ n−2** (among realizable L, with a flexible rather than prescribed inertia basis).
+
+Indeed for every nonzero v∈E, the star v∧V has dimension n−1. Under this codimension bound it intersects L in at least one nonzero row. Thus every projective inertia mark outside a proper F≤E is carried by a decomposable line of D_out(F). If a=dim D_out(F), there are at most (p^a−1)/(p−1) such lines, and each carries at most p+1 projective marks (the lines of its underlying two-plane). For any proper F the number of outside projective inertia marks is at least p^(r−1). If a≤r−2, then
+    (p+1)(p^(r−2)−1)/(p−1) < p^(r−1)
+for every odd p. This contradicts the covering, so a≥r−1. Whenever F is nonzero and proper this already gives a≥r−dim F; F=E is automatic. At F=0, D_out(0)=L by realizability and dim L≥r under the codimension bound (n≥3, with n=2 trivial). The exact criterion therefore gives no overhead.
+
+The hyperplane example in the preceding section shows sharpness at codimension n−1. Thus the earlier square-root bound is useful only for prescribing the inertia basis in advance: if the marking is allowed to adapt to L, the full uniform range stops exactly one step before a whole star can disappear.
