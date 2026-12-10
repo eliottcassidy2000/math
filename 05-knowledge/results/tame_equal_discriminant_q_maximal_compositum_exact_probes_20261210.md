@@ -34,3 +34,11 @@ Take G_1=C8×C4, G_2=C8×C2², primes (6529,11617,13441,15073,17137), primitive 
 (1,0;1,0,0), (1,1;1,0,0), (1,0;3,0,0), (1,0;1,1,0), (1,0;1,0,1).
 ```
 The generated group is the order-512 equal-parity group with both projections of order 32; five primes are necessary for it. Their common discriminant is M^28, with M=263333878053868587313 the product of the five primes. The common quadratic field is Q(sqrt M). At 2 and 3, all five Frobenius exponents are zero. At 13 the exponents are (6,5,2,3,4), giving joint Frobenius (4,1;0,1,0) and residue degrees four versus two. These exponents can be checked by equating q^((ℓ−1)/8) and g^(((ℓ−1)/8)·j) modulo each ℓ for 0≤j<8; joint generation can be checked by taking all 8^5 linear combinations. The joint complete-splitting density is 1/512, rather than the 1/1024 for two independent degree-32 fields. The equality of their tame discriminants does not prevent unramified primes from distinguishing them.
+
+## Joint residue-degree profile
+
+At unramified rational primes let f_i be the residue degree in the i-th field of a maximal family. For positive b_i put g_i=|G_i[b_i]|/D. If w is even let r be the number of marked factors with v₂(b_i)<a; put r=0 for odd w. Then Chebotarev gives the exact joint density
+```
+density{ f_i divides b_i for all i } = 2^max(r−1,0) · ∏ g_i .
+```
+In the product group the order-dividing events are independent. Conditional on them, the common-bit constraint defining H changes their weight only when at least two marked factors have had their top dyadic subgroup cut away: each such factor forces its bit to zero, while the uncut marked ones still have fair bits. Conditioning on bit equality therefore multiplies the product probability by exactly the stated factor. In particular every single-field order profile is unchanged, and joint profiles fail to factor precisely when at least two of the marked factors are tested below their top dyadic layer. Exact-order densities follow by finite Möbius inversion on divisors.
