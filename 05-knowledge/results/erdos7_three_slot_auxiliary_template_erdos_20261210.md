@@ -68,3 +68,29 @@ used twice **must contain 5 or 7 in its period**, with no synchronized
 radix assumption. The next issues are occupied slots at 5 and 7 and
 the two-slot problem for prime repeat cofactors. The unfrozen
 original odd covering problem is not decided.
+
+## Addendum: a slot criterion when 5 or 7 is already present
+
+For a branch n=a+A t, an auxiliary rule t≡b mod m can be realized
+by n≡a+A b mod md for any d|A with gcd(m,A/d)=1. Indeed
+gcd(A,md)=d, so md|A(t−b) if and only if m|t−b. Different m
+can never collide as output moduli: projection recovers m. For each
+m, it is enough that as many admissible, unoccupied divisors are
+available as the number of template rules at m. This criterion allows
+common primes between the template, A and the unchanged rules.
+
+In particular, suppose the repeated composite modulus A has the
+**maximum 5-adic and 7-adic exponents of the entire input** (zero
+counts if a prime is absent). If the part of A coprime to 35 has at
+least three divisors, the above auxiliary template still removes a
+duplicate. For each auxiliary modulus m, form d by taking the entire
+prime-power part of A on primes dividing m and multiplying it by one
+of three chosen divisors of the part of A coprime to 35. Choose r
+fresh, so these factors are coprime and the resulting choices are
+admissible and distinct. Every resulting md uses either the new
+prime r or a 5- or 7-adic exponent exceeding the input maximum.
+Thus no old rule occupies an output modulus. This rules out the
+hypothetical 3-free near-cover also when its input contains 5 and 7,
+provided their maximum exponents are concentrated on the repeated
+modulus. The obstruction in the remaining cases is an occupied-slot
+problem, not the lack of a three-slot template.
