@@ -140,3 +140,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [The real edge matrices converge to boundary-condition switches](slack_seminar_edge_ladders_boundary_condition_resolvent_limits_20261210.md): trace-norm convergence of both inverse matrices, with a ground-state transform on the even rail.
 
 - [Both edge rails are radial spectra of punctured halved cubes](slack_seminar_edge_ladder_punctured_halved_hypercube_20261210.md): one integer graph quotient unifies the binomial update and both parities.
+
+- [Code punctures and dual-coset spectra on the halved cube](slack_seminar_halved_cube_code_punctures_coset_weight_spectra_20261210.md): every character sees a separate rank-one compression, with exact lower-rung copies at balanced prefixes.
