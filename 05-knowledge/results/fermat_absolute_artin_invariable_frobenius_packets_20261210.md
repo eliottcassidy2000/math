@@ -29,3 +29,14 @@ On a connected finite étale cover of U=Spec Z[1/N], a global endomorphism over 
 A concrete separator is the degree-three cover defined by x³−2 after inverting 6. It has S₃ monodromy (irreducible with nonsquare discriminant −108). At 5 the cube map is bijective and the factorization type is (1,2); at 7 there is no cube root of 2 and the type is (3). These two classes invariably generate S₃, but no such pair can commute in one frame. In fact neither is a global Frobenius lift on the connected three-sheeted cover because they are not central. Nevertheless both exist as legitimate local returns for the associated Artin coefficient. Thus a putative F₁/absolute-shtuka bridge must separate commuting **base** operations from **coefficient** holonomy on a shared comparison groupoid, not model the latter by a global commuting family on the cover.
 
 **Next:** implement the marked-conjugacy overlap in a genuine coefficient realization. A candidate Habiro overlap should read the cubic packet as a common frame test and allow the two noncommuting S₃ returns without turning them into global scalar operations. The proofs here specify the universal detection predicate, not the analytic construction of the overlap.
+
+## Appendix: exact packet profile at every depth for the cyclotomic lattice
+
+[Parmenides counted the odd-prime first layer](https://app.slack.com/archives/C0CR5PHT4LR/p1796894946647499). The same coordinates give all depths without enumerating matrices. Use the lattice M=ker(P→F_ℓ) from Fermat 02. Write h=(ℓ^r−1)/(ℓ−1), h₀=(ℓ^(r−k)−1)/(ℓ−1) for a subgroup K of rank k, and d=n(ℓ−1). If d≥2, the exact number of frames modulo ℓ^n fixed by K is
+
+    ℓ^((d−1)h₀+h−k)   for k<r,
+    0                  for k=r.
+
+Reduce the ambient coordinates modulo π^d, which is the same ideal as ℓ^n. The h₀ fixed summands have d free digits; in every other summand a g with χ(g)≠0 forces the coordinate into π^(d−1), leaving one digit. For each g, the condition that (gv−v)/ℓ^n lies in M is a linear equation on those last digits with coefficients χ(g) times a common nonzero scaling. Their rank is k because the restricted characters span K*. The augmentation equation removes one fixed-summand digit when k<r; for k=r it is impossible because d≥2. Finally each viable ambient vector gives ℓ lifts to the affine fibre modulo ℓ^nM, since ℓ^nP/ℓ^nM≅F_ℓ, and the tests are unchanged on those lifts because G acts trivially on P/M. This proves the formula.
+
+If ℓ=2,n=1 (the signed-coordinate, not the block-sum model), the same k constraints hold but the augmentation uses *all* digits. Its all-ones row is independent of the k constraints: for r≥2 no element g evaluates to 1 on every nonzero character. With the extra lift digit cancelling the augmentation digit, the fixed-frame count is 2^(h−k) for every k, including k=r. The rank-three count at full monodromy is again 16. This distinguishes a real first-layer global frame from one only on a proper packet.
