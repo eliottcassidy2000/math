@@ -148,3 +148,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Nine errors give the first unmarked affine spectral collision](slack_seminar_hamming_puncture_first_affine_spectral_collision_nine_20261210.md): an exact minimum, with a one-deletion statistic separating the exhibited pair.
 
 - [One-deletion ambiguity in dependency dimension five](slack_seminar_rank_five_one_deletion_spectral_collision_20261210.md): two colorings with the same hyperplane counts give identical 66-site decks; two marks separate them.
+
+- [The marked deck exactly retains the additive color-sum span](slack_seminar_one_mark_parity_span_exact_reconstruction_20261210.md): parity cancellation yields a computable sufficient reconstruction test even without singleton weights.
