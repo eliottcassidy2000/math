@@ -36,7 +36,7 @@ All old time classes for the chosen bit are therefore compatible with one anothe
 
 ## Replay
 
-Verifies the finite interface, both local coverage scans outside the excluded sets, and the common-bit condition for all 7,680 compatible phase pairs. Integer modular calculations use the S225 graft matrix.
+The two maximum search lengths by bit are 5605 and 5571 at 383, and 5958 and 5827 at 479. The replay verifies the finite interface, both local coverage scans outside the excluded sets, and the common-bit condition for all 7,680 compatible phase pairs. Integer modular calculations use the S225 graft matrix.
 
 ```js
 const rows=[[3,26],[5,40],[37,124944],[41,34460],[53,148876],[509,67122964560],[653,181824635280],[691,37998017560],[1031,1129886087520],[1283,677402248980],[1579,1036041780680],[1811,537828491892],[1831,3746555086240],[131,147249960],[433,1952895840],[563,16744891160],[383,21517662720],[479,17547724160]];
@@ -91,4 +91,13 @@ const U=H/(191n*239n), k=U*9851n;
 if(k%191n!==1n||k%239n!==1n||H!==5479766022071187150634900440n||
    Math.max(...rows.map(r=>v(r[1],2)))!==9)throw Error("suffix");
 console.log({literalSuffixes:[String(H),String(k)]});
+function factorSet(n){let out=[];for(let d=2;d*d<=n;d++)if(n%d===0){out.push(d);while(n%d===0)n/=d;}if(n>1)out.push(n);return out;}
+for(const [i,g] of [[16,7680],[17,640]]){
+ const [p,T]=rows[i],prev=rows.slice(0,i),bank=new Set([2,...prev.flatMap(x=>[x[0],...factorSet(x[1])])]);
+ if(bank.has(p))throw Error("new prime in earlier time bank");
+ let supported=1;for(const l of factorSet(T))if(bank.has(l))supported*=l**v(T,l);
+ if(g%supported)throw Error({p,g,supported});
+}
+if(gcd(BigInt(rows[16][1]),BigInt(rows[17][1]))!==640n)throw Error("new period gcd");
+
 ```
