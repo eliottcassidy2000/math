@@ -48,3 +48,23 @@ Keep the base compact gate \(H=(c-D_2)WKF_\chi\) and the parameter \(A=(c+2^{-3/
 Indeed choose \(n\) within this span and use the convergence of \(\operatorname{arcosh}(\beta)/h\) above. Positivity gives a bound of 1 outside the target band for paying the same tail. Only primes in \((X,RX)\) are then needed, with \(\log R\) bounded by the displayed span plus \(\log 16\). The eventual sign threshold in \(X\) is still unestimated. Conversely the mechanism in the previous gate remains valid since this filter introduces no off-line Mellin zeros and is positive on the real Mellin axis. This is an improvement within a GRH-equivalent family of tests, not an unconditional prime sign or a proof of GRH.
 
 Archive transfers: the [prime arithmetic session](overnight_prime_arithmetic_20261020/README.md) separates a valid polynomial detector from the extra realizability conditions; here positivity and rationality are checked separately from minimax. [Session 65](../../00-navigation/S65.md) keeps finite-lift data distinct from an infinite realization; here smoothing and alias control are needed to obtain a continuous lower bound from exact grid tests. [Session 75](../../00-navigation/S75.md) separates the priced spectral band from the exceptional tail; here the optimal packet only has to suppress the former for the GRH gate.
+
+
+## 4. A two-state path representation of the continuum optimizer
+
+There is a probabilistic realization of the limiting packet independent of the grid. Set \(a=L/2\). Run a particle at velocity \(+1\) or \(-1\), initially equiprobable; switch velocity at rate \(g\) for time \(a\), and condition on an even number of switches. Its displacement \(Z\) is supported on \([-a,a]\). For the Fourier-weighted return probabilities the generator is
+\[
+ -gI+\begin{pmatrix}iy&g\\g&-iy\end{pmatrix}.
+\]
+The trace of its time-\(a\) exponential divided by 2 counts exactly return to the initial sign, averaged over that sign (this also follows by expanding over ordered switch times). The non-scalar matrix squares to \((g^2-y^2)I\). Thus the unconditional weighted return is \(e^{-ga}\cosh(a\sqrt{g^2-y^2})\), and dividing by the return probability \(e^{-ga}\cosh(ga)\) gives the extremal characteristic function of Section 2. Translation by \(a\) supplies the required packet on \([0,L]\).
+
+In particular the optimizer has endpoint atoms of mass \(1/(2\cosh(ga))\) each. Its interior has the positive density
+\[
+ \frac{a g^2}{4\cosh(ga)}
+ \sum_{j=0}^\infty
+ \frac{\left(g^2(a^2-x^2)/4\right)^j}{j!(j+1)!},
+ \qquad -a<x<a .
+\]
+Indeed the conditional probability of \(2m\) switches is \((ga)^{2m}/((2m)!\cosh(ga))\). For \(m\ge1\) the \(2m+1\) spacings of the uniform ordered switch times are uniform on their simplex. Averaging the two initial directions gives the \({\rm Beta}(m,m)\) law for \((Z+a)/(2a)\) (average the \({\rm Beta}(m+1,m)\) and \({\rm Beta}(m,m+1)\) densities). The stated density follows by summing those terms. The atom contribution is the no-switch path. In this representation positivity is literal, and the frequency gap \(g\) is the flip rate rather than an imposed sign cancellation.
+
+For a finite continuum band \([g,T]\), the optimal maximum is monotone in \(T\) and tends to the all-frequency value above: take weak limits of minimizing packets along \(T\to\infty\) and test each fixed \(y\). This is separate from the sparser zero-ordinate minimax problem.
