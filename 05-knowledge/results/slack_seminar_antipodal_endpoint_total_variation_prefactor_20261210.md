@@ -34,3 +34,12 @@ Thus ||Δ_L||_1 tends to the sum of the absolute boundary terms and Δ_L(total)�
 μ_L−μ = φ^L / v_L(total) * (Δ_L − Δ_L(total) μ)
 ```
 now proves the formula, including the factor 1/2 converting ℓ¹ mass to total variation. Numerically the unnormalized A_+≈0.4736068, A_−≈3.7855953, B≈−3.3152476, and sum |d_i|σ^i≈0.4963744. The expression itself, rather than a finite fitted slope, fixes the constant.
+
+## Shortest signed representatives: the rate and constant really change
+
+Let μ_L^short use the shortest lift modulo n=2L+3. Push μ forward by the same residue map. Total variation between the two pushforwards is O(γ^L) by contraction of total variation and the first theorem. For μ's negative odd support, the pushforward moves exactly j> L/2. The first moved segment, floor(L/2)<j≤L, lands at positive **even** representatives, disjoint from μ's support; the remaining j>L contributes O(γ^L). Thus the variation created by that wrap equals the moved tail up to O(γ^L). The pole a_j=K φ^j+O(1) evaluates it:
+```
+d_TV(μ_L^short, μ)
+  = (K/[Z(1−γ)] + o(1)) γ^(floor(L/2)+1).
+```
+The effect is not an artifact of the upper bound for the shortest lift. It is a geometric change of the measurement, with an exact parity-dependent prefactor when written as a multiple of γ^(L/2).
