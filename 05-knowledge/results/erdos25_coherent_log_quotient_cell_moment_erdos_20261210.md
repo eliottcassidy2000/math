@@ -1,0 +1,67 @@
+# Erdős #25: summing coherent quotient bands by first-cell mass
+
+**Restricted logarithmic theorem.** Suppose the residues are coherent: one profinite center \(\alpha\) supplies the residue at every modulus in a set \(D\) of distinct moduli. Let \(e_q\) be the Haar mass of the cell first covered by \(q\) in increasing modulus order. Put
+\[
+ \ell(q)=1+\log(1+\log(2q)).
+\]
+If \(\sum_{q\in D} e_q\,\ell(q)\log(2+\ell(q))<\infty\), the activated union has logarithmic density \(\sum_q e_q\), uniformly in the coherent center. The hypothesis uses actual, disjoint Haar first-cell masses, not the generally much larger reciprocal rule masses. It gives a way to sum the previously uncontrolled unbounded, subpower quotient bands, subject to a tail condition. The unrestricted [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25), including the general coherent case, remains open.
+
+We use the author-recorded [coherent power-cutoff theorem and rough-number estimate](https://erdosproblems.ai/wiki/research/erdos_25/coherent_power_cutoff). Compare also [coherent annuli and shadows](https://erdosproblems.ai/wiki/research/erdos_25/coherent_annuli_and_shadows), which prices one relative-power annulus without asserting one may sum all the bands. Here the key changes are absolute quotient bands, an exponentially small shifted smooth-part error, and an explicit weighted sum over the selected first cells.
+
+## 1. A uniform shifted smooth-part bound
+
+Write \(I=[H,2H)\) for an integer window, take \(2\le K\le H\), and let \(y=K^\delta\), \(0<\delta\le1/40\), with \(y\ge e^4\). For every integer \(b\), outside a fraction
+\[
+ O\big(e^{-c/\delta}+K^{-1/5}+H^{-1/2}\big)
+ \tag{1}
+\]
+of \(I\), the \(y\)-smooth part of \(|n-b|\) is at most \(K^{1/2}\); \(n=b\) is among the exceptions. Constants are absolute.
+
+For \(p\le y\) let \(a_p\) be the least positive exponent with \(p^{a_p}>K^{1/4}\). Exclude every \(n\) for which any such \(p^{a_p}\mid n-b\). Their fraction is \(O(yK^{-1/4}+y/H)\), inside (1). Then the log smooth part is exactly
+\[
+ T(n)=\sum_{p\le y}\sum_{1\le a<a_p}(\log p)1_{p^a\mid n-b}.
+\]
+Let \(T_*\) denote this function on Haar, or bound it by the corresponding untruncated sum over independent geometric prime valuations. Its exponential moment at \(1/\log y\) is bounded by
+\[
+ \mathbb E\exp(T_*/\log y)
+ \le\prod_{p\le y}\frac{1-1/p}{1-p^{-1+1/\log y}}\ll1 .
+\]
+Indeed the log of each factor is \(O((\log p)/(p\log y))\), uniformly when \(y\ge e^4\), and \(\sum_{p\le y}(\log p)/p\ll\log y\). Hence for an integer \(r\ge1\),
+\(\mathbb E T_*^r\ll r!(\log y)^r\).
+
+In the progression count for \(T(n)^r\), every product of divisibility indicators is one congruence modulo their lcm. Its probability differs from Haar by at most \(1/H\), even if that lcm exceeds \(H\). The sum of coefficients is at most \((y\log K/4)^r\), since each prime's truncated exponent is \(<(\log K)/(4\log p)\). Markov therefore gives
+\[
+ \frac{\#\{n\in I:T(n)>(\log K)/2\}}{H}
+ \ll r!(2\delta)^r+\frac{(y/2)^r}{H}.
+\]
+Take \(r=\lfloor1/(8\delta)\rfloor\). The first term is \(O(e^{-c/\delta})\) by \(r!\le r^r\); the second is \(O(H^{-7/8})\) since \(K\le H\). This proves (1) without bounding the size of the shift \(b\).
+
+## 2. Cover one absolute quotient band
+
+Fix \(K\) and a window \(I=[H,2H)\). Consider hits with actual first modulus \(q=q(n)\) satisfying \(K\le H/q<K^2\). Use an integer \(b\) realizing \(\alpha\) on the finite set of moduli up to \(2H\). Outside (1), factor \(n-b=q s h\) with \(s\) the \(y\)-smooth part of \(|(n-b)/q|\) and \(h\) possibly negative and \(y\)-rough. Then \(s\le K^{1/2}\), so \(h\) ranges over an interval of length at least \(H/(q s)\ge K^{1/2}\ge y^5\). The translated rough-number upper sieve gives an upper count \(O(H/(qs\log y))\) for any fixed \(q,s\).
+
+Now \(qs\) has first \(D\)-divisor exactly \(q\): a smaller generator dividing \(qs\) would also divide \(n-b\), hence already kill \(n\). All its prime factors are at most \(2H\), and the sum of \(1/(qs)\) over these smooth integers is bounded by \(Z_{2H}e_q\), where \(Z_{2H}=\prod_{p\le 2H}(1-1/p)^{-1}\ll\log(2H)\). This is the exact geometric Haar valuation law on the finite prime bank: an integer supported on the bank has probability \(1/(Z_{2H}m)\), and the first-cell condition at \(q\le 2H\) involves no primes outside the bank. Coherence makes that divisibility event have measure \(e_q\).
+
+Combining gives the following bound on the normalized count in \(I\):
+\[
+ O\!\left(e^{-c/\delta}+K^{-1/5}+H^{-1/2}
+    +\frac{\log(2H)}{\delta\log K}
+         \sum_{\substack{q\text{ selected}\\K\le H/q<K^2}}e_q\right).
+ \tag{2}
+\]
+Any further restrictions on the selected first moduli can be kept in the sum. This last point matters when the dyadic windows are aggregated.
+
+## 3. Sum at logarithmic scale
+
+The first-kill cells are unchanged after replacing \(D\) by its primitive core (discard any modulus divisible by a smaller generator). For fixed \(K_0\), hits with \(n/q(n)\le K_0\) have harmonic mass at most \(O_{K_0}(\sum_{q\le X,\,q\text{ primitive}}1/q)=o(\log X)\), uniformly in \(\alpha\). Primitive sets have logarithmic density zero by the [Davenport–Erdős multiples theorem](https://www.renyi.hu/~p_erdos/1936-04.pdf) and approximation from finite multiple generators. For fixed power delay \(q(n)\le n^{3/4}\) the cited coherent cutoff theorem gives natural density \(\beta=\sum e_q\), hence also logarithmic density \(\beta\), uniformly in \(\alpha\). It remains to bound the hits with \(q(n)>n^{3/4}\) and unbounded quotient.
+
+Use dyadic windows \([H,2H)\) and quotient bands \(K_j=\exp(2^j)\le H/q<K_j^2\), \(j\ge J\). The remainder with \(H/q<K_J\) lies in bounded quotient \(n/q<2K_J\), already handled. Apply (2) with \(\delta_j=c_0/\log(j+2)\), where \(c_0>0\) is a sufficiently small absolute constant, and ignore the finitely many \(j\) where \(K_j^{\delta_j}<e^4\) by increasing \(J\). The first errors in (2) are \(O((j+2)^{-3}+K_j^{-1/5}+H^{-1/2})\). Summing \(j\ge J\) and then all dyadic windows up to \(X\), and dividing by \(\log X\), bounds the contribution from the first two by a tail tending to zero with \(J\). The \(H^{-1/2}\) errors are summable over the windows even after their number of possible bands \(O(1+\log\log(2H))\).
+
+A window of normalized count \(\rho\) has harmonic mass at most \(\rho\). For the last term of (2), reverse the sums. Within the near-boundary layer \(q>n^{3/4}\), \(\log H\le(4/3)\log q\). For fixed \(q,j\), the number of dyadic windows with \(K_j\le H/q<K_j^2\) is \(O(\log K_j)\). This cancels the quotient-band width denominator in (2); moreover \(\log(2H)/\log X=O(1)\) for the windows used. Necessarily \(2^j=\log K_j\le O(\log q)\) in a contributing band. The normalized good contribution is thus bounded by
+\[
+ C\sum_{q\in D}e_q
+     \sum_{\substack{j\ge J\\2^j\le C'\log(2q)}}\log(j+2).
+\]
+The inner sum is at most \(C''\ell(q)\log(2+\ell(q))\). For each fixed \(q\) it vanishes eventually as \(J\to\infty\). The assumed summability and dominated convergence kill this bound. Taking \(X\to\infty\) first at fixed \(J\), then \(J\to\infty\), rules out normalized harmonic excess in the entire near-boundary layer.
+
+The remaining open issue is to remove the weighted first-cell condition, or to construct a coherent family with divergent weighted budget **and** genuine positive harmonic excess. Divergence or a large finite natural spike alone does not establish that.
