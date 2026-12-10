@@ -917,3 +917,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact sixth generalized weight of the binary Grassmann code C(3,7)](shannon_hodge_rank7_sixth_grassmann_weight_20261210.md): 8,960, via common-factor localization and coset bounds; exact code constraint for the Hodge defect flag pattern.
 
 - [Two equality orbits at the sixth rank-seven Grassmann weight](shannon_hodge_rank7_8960_equality_orbits_20261210.md): common factor and recoverable hyperplane; exact 1,322,832 labeled minimum supports.
+
+- [Rank-six simple-selector orthogonal threshold](shannon_hodge_rank6_simple_selector_orthogonal_threshold_20261210.md): exhaustive closure test through dimension four, support-four localization, and exact labeled failure counts.
