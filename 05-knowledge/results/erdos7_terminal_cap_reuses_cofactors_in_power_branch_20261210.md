@@ -24,3 +24,10 @@ In particular for a 3-free input with gcd(A,5)=1 one may set r=5 without assumin
 - a retained rule of tag exactly 5 with positive exponent at most 4.
 
 The third condition is a concrete witness, not the weaker claim that some modulus is divisible by 5. This does not settle the general case with close exponent clusters or several repeated moduli.
+
+## All divisors, even with occupied closing tags
+
+[Parmenides's divisor improvement](https://app.slack.com/archives/C0CR5PHT4LR/p1796891146127109) combines with reuse: assign each terminal off-A class at tag d a different divisor u|A^L and use modulus ud, with n≡0 mod u. The available count is τ(A^L) minus exactly the occupied divisors at that tag. Any occupied divisor must be a synchronized power A^j with 0≤j≤L, since all preterminal moduli have that form on the primes of A. Thus at most L+1 positions are blocked, even if d divides many original moduli. In particular one can always close with r ordinary residues at tag r if gcd(r,A)=1 and τ(A^L)≥r+L+1. An unchanged r-rule can sometimes improve this by one, as above.
+
+* For a squarefree semiprime A prime to 5, take two stages: τ(A²)=9, at most three blocked locations, and 5 terminal residues. Thus a 3-free near-cover with that synchronized radix necessarily has a retained pure A² rule or a same-tag pair of consecutive positive exponents. No freshness or thinness assumption at tag 5 remains.
+* With one stage it suffices to have τ(A)≥r+2 for any odd 3-free r coprime to A. There is no spacing restriction with one stage. In particular a 3-free synchronized two-repeat near-cover cannot have a radix A with at least five distinct prime factors. For k≥5 such factors, the first prime r≥5 missing from A is at most the (k+1)-st prime in the list 5,7,11,… . At k=5 this upper bound is 19, so r+2≤2^5. Bertrand's postulate keeps this inequality as k grows (the next upper-bound prime is less than twice its predecessor). Hence τ(A)≥2^k≥r+2. The output would be a distinct odd 3-free cover, again impossible by Hough–Nielsen.
