@@ -855,3 +855,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Four-mark atlas for sparse prime-slot packing](graph_face_disjointness_tutte_obstruction_atlas_20261210.md): Tutte deficiency needs only stars, triangles, one- or two-edge isolate patterns, four-mark subfamilies or the full list. The parity-matching choice remains separate.
 
 - [Sharp global cyclic Habiro prime-twist switch](habiro_cyclic_conductor_twist_sharp_prime_switch_20261210.md): two nonliftable same-shadow comparisons jointly drop 3→2 exactly at a nontrivial Kummer Frobenius, with relative densities and controls 7 versus 97.
+
+- [Cyclotomic descent removes odd Habiro localization kernels](habiro_odd_cyclic_banks_cyclotomic_descent_no_sha_20261210.md): Tate dual has no cyclotomic invariants if μ_p is absent from the base, so arbitrary cyclic banks have the exact local 2/3 test without a full-image place.
