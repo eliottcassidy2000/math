@@ -8,6 +8,8 @@ Necessity of spanning is immediate: each line move preserves the coset of the li
 \]
 At level \(i\), there are \(p^{r-i}\) prescribed parallel lines in the quotient by the first \(i-1\) directions and each has \(p^{i-1}\) lifts in the chosen original direction. This counts the fixed ordered construction, not a union over bases.
 
+The parallel-class contraction was independently obtained in [Euler's concurrent argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796928275629159). The spanning criterion above and the exact no-full-class family below concern additional sectors.
+
 ## Exact contraction and rank three
 
 Write \(\mathcal T_r(\mathbf w)\) for the weighted count of spanning incidence trees of affine lines. For a given direction \(d\), trees containing its full parallel class are counted by
@@ -31,3 +33,18 @@ For \(p=2\) an affine line is an ordinary edge. Fourier diagonalization of the w
            \left(2\sum_{d:\chi(d)=1}w_d\right).
 \]
 The factor vanishes precisely if the available directions fail to span. With all directions present and unit weights the graph is complete on \(2^r\) sites and the answer is \( (2^r)^{2^r-2}\). At \(r=3\), the rank-three parallel-class formula counts only \(7168\) of \(262144\) trees. The eight full pencils (stars) are disjoint from that class and still leave many others. Thus the two exact plane templates do not classify higher rank, even though contraction preserves every lift label in the subclass.
+
+
+## A third exact rank-three sector, even with only three directions
+
+Assume the only available directions are the independent coordinate axes \(x,y,z\), with positive weights. Classify the minimum trees using **exactly one \(z\)-line**. Removing this line leaves \(p\) horizontal slices. Each slice must be a plane line tree on its own: it meets the removed connector in only a single point, so two separate components within a slice could not both connect to the sole vertical line. Conversely any such \(p\) plane trees plus the one connector form a spanning incidence tree. The total is
+\[
+ p^2w_z\big(p w_x^p w_y+p w_y^p w_x\big)^p.
+\]
+The two terms inside the power are the two plane types allowed with only \(x,y\). They correspond to which direction supplies the entire parallel class of that slice. **There is no complete parallel class anywhere in the original three-dimensional tree if and only if the \(p\) slices use both choices.** Thus the exact count of these additional trees is
+\[
+ p^2w_z\left[
+ (p w_x^p w_y+p w_y^p w_x)^p
+ -(p w_x^p w_y)^p-(p w_y^p w_x)^p\right].
+\]
+Their direction support has size 3, so none is a full pencil on the three-dimensional space. The sectors with exactly one connector in \(x\), \(y\), or \(z\) are disjoint: each horizontal slice already needs at least one line of each other direction. With all three coordinate weights 1, summing the three mixed-slice sectors gives \(3p^{p+2}(2^p-2)\) cycles outside both plane templates, for every prime \(p\), not just the binary example. This is an exact added sector, not a claim that it exhausts the nonparallel, nonpencil trees.
