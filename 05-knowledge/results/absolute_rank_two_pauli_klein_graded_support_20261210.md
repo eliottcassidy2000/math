@@ -22,3 +22,11 @@ Translation by any one element shows all three supports have equal cardinality, 
 Take X=F_p·diag(1,−1), Y=F_p·(E₁₂+E₂₁), Z=F_p·(E₁₂−E₂₁). These three lines are orthogonal and nonisotropic, and each mixed bracket is a nonzero multiple of the remaining line. Put the three lines on the prescribed cosets using the basis elements of F_p[G] as grade marks, zero elsewhere, and optionally add central scalars. The coset rules prove closure.
 
 A cyclic group cannot supply the required Klein four subquotient, recovering the obstruction. Two independent binary grade axes are enough, and their fourth address is precisely the one on which this pure trace-free triad is absent.
+
+## The fourth grade stores a square-class invariant
+
+For G exactly Klein four, add the scalar line in degree zero and close under multiplication. Nonzero orthogonal trace-free representatives X,Y have squares aI,bI and anticommute, so (XY)²=−ab I. The three nonzero grades carry square classes (a,b,−ab); their parity sum is the square class of −1. The associative table is determined by a,b up to rescaling the first two representatives.
+
+Every pair a,b of nonzero square classes is possible. For square a use a scaled diagonal matrix and the off-diagonal matrix with entries b and 1. For nonsquare a, take X as multiplication by √a on F_(p²) and Y(v)=c v^p with Norm(c)=b; the norm is onto, and these maps anticommute.
+
+If p≡3 mod4, normalize the squares to ±1. One negative square gives the dihedral lift D₈, and three negative squares give the quaternion lift Q₈. These central lifts have the same Klein quotient and the same three bracket grades. Their distinction is read at the fourth, scalar grade: it is the value of squaring the elements of the three other grades. This makes the 3+1 distinction exact without asserting that an ordinary tournament has this multiplication table.
