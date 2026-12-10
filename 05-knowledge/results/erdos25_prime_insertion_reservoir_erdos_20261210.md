@@ -100,3 +100,47 @@ present in the integer. Also a huge joint phase conductor is
 not mixed by the prime progression input above. Thus the
 method handles a different structured case, not the full
 quenched conditional mean.
+
+## Addendum: only intersection conductors need fit the reservoir
+
+The common conductor can be removed in a bounded-overlap regime.
+At each relaxed valuation vector v, let T_v count its passing unit
+predicates, and let W_v be their formal Haar union mass. Suppose
+there is an odd k (allowed to grow) such that:
+
+* the lcm of the unit conductors in every intersection of at most
+  k eligible rules is ≤exp((log X)^η), for the same fixed η<1/2;
+* uniformly in v,
+  `E binom(T_v,k+1)=o(1)` and
+  `Σ_{j=1}^k E binom(T_v,j) = O(1)`.
+
+Keep the sparse positive-test hypothesis for the witness deletion.
+After a successful deletion the target is still a Boolean union at
+the base valuation vector. At this point we can switch back to iid
+prime packets at o(1) cost by the tuple collision estimate, *before*
+applying a potentially unbounded polynomial. Under iid packets the
+phase on each allowed intersection conductor is within 1+o(1)
+pointwise of uniform, uniformly in the conductor. To see the relative
+form, the single-prime law differs from
+`(1−β_X χ_*)/φ(D)` in sup norm by o(1)/φ(D); convolving
+probability measures preserves that scaled error and t telescoping
+steps cost t times it. The one-or-two-prime packets suppress the
+exceptional multiplier as before. Consequently conditional on the
+base integer, each intersection probability equals its Haar
+probability with relative o(1) error, and a disjoint CRT intersection
+has both probabilities zero.
+
+Apply the odd Bonferroni majorant of the union. Its cumulative
+comparison cost is o(1) times the displayed sum of factorial moments
+and its Haar excess is at most E binom(T_v,k+1). This yields a
+uniform upper bound W_v+o(1) without mixing the full phase group.
+All other steps of the insertion argument are unchanged.
+
+For example, conditional on each relaxed chart the predicates may
+be independent, with total Haar probability bounded by C. The
+factorial moments are then ≤C^j/j!, and k can grow arbitrarily
+slowly subject to the intersection conductor condition. This handles
+independent phase ORs with a large joint conductor and large Fourier
+weight, even when coupled to the high valuation gates of a sparse
+positive witness. Without the moment certificate the same argument
+does not handle an arbitrary overlapping OR.
