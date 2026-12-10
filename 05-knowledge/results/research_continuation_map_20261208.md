@@ -768,3 +768,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Erdős 25 with finitely many deep hubs and sparse petals](erdos25_finite_deep_hubs_sparse_petals_20261210.md): hub-only local tag finiteness and sparse residual supports imply natural density equal to Haar, even with divergent reciprocal sums and arbitrarily wide crossing at the hubs.
 
 - [Localized hub stopping with bounded-read composite residuals](erdos25_local_hub_filtration_activated_stopping_20261210.md): retain original activation under local hub refinement, then apply coordinate-wise Hölder. Natural density holds under the stated condition even with unbounded residual conflict cliques; the stopped upper cover has exponential Haar error. Erdős #25 remains open in general.
+
+- [Crossing-free bounded-read composite residuals](erdos25_crossing_free_bounded_read_shell_20261210.md): moving common hub resolution removes the local width condition whenever residual reciprocal mass vanishes in each fixed polylogarithmic top shell. Allows nonsummable composite examples of unbounded conflict chromatic number and a growing prime-petal residue budget.
