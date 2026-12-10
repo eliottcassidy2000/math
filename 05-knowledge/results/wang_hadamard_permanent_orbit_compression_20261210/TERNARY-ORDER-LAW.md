@@ -58,6 +58,25 @@ the Hadamard order is divisible by 4, so the signed formula is
 simply per(H)≡det(H+D) mod 3. The greedy procedure uses at
 most 2n determinant tests.
 
+## The q=6961 Paley II case is now certified
+
+For every Paley II field q≡1 mod 12, the order n=2(q+1)
+is 4 mod 12. In the symmetric doubling convention
+H=C⊗A₂+I⊗K₂ of [the nonsplit lift note](NONSPLIT-LIFT-SMITH.md),
+the signed residue is **−1**. In fact take the sign matrix
+D=I⊗diag(−1,1). Over F_3 the conference C has eigenvalues
++1 and −1, each with multiplicity (q+1)/2, from its
+integer characteristic polynomial (T²−q)^((q+1)/2).
+The two blocks of H+D at these eigenvalues have determinants
+−1 and −5≡1 respectively, using the displayed A₂,K₂ of that
+convention. Since (q+1)/2 is odd, det(H+D)=−1 in F_3.
+This applies in particular at q=6961, order 13924.
+
+Thus the previously remaining case in the bounded two-orbit
+census is **nonzero as an integer**, even though its specific
+mod-59² residue remains unknown. There is no need to compute
+that higher residue in order to certify the matrix for Wang.
+
 ## Why the other two order classes are blind
 
 For an orthogonal U over a field of characteristic 3, let
