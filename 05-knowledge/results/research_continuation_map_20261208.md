@@ -903,3 +903,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Sharp sparsity threshold for partial Witt prime counts](shannon_witt_partial_bank_sparsity_threshold_20261210.md): maximum matching at row size two; exact-cover NP-completeness at size three, even with unlimited lift depth.
 
 - [Gain-Witt star precision hardness](shannon_witt_gain_star_precision_hardness_20261210.md): weak NP-completeness at treewidth one and variable precision; explicit charge DP at bounded width and fixed modulus.
+
+- [Rank-three cubic Frobenius probe diameter](shannon_dickson_rank_three_probe_diameter_20261210.md): exact admissible width 144, conditional Dickson infinity, explicit prime bank at 180 and sieve through 20 million.
