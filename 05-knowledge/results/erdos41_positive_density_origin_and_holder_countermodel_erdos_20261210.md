@@ -17,6 +17,16 @@ It follows that \(\mu^{*3}=c(\mu)1_{[0,\infty)}\,dx\). The Laplace transform of 
 \]
 But this power profile has infinite signed triple mass even on the output interval \([0,1]\): take the first two inputs independently in \([r,2r]\), \(r\ge1\), and the negative input in \([a+b-1,a+b]\). The weight of such triples is bounded below by a positive constant independent of \(r\), using volume \(r^2\) and density product comparable to \(r^{-2}\). Sum over disjoint geometric crowns. This contradicts the signed bound. In particular a strategy to prove existence of that averaged origin derivative, rather than regularity off the origin, would rule out stationary critical sceneries.
 
+## A fixed two-clock oscillation gap
+
+Under a law invariant under **all** \(S_R\), the obstruction can be read at just two ratios. Fix uniform positive lower and upper growth constants and finite positive/signed convolution caps. If the class of invariant laws with these constants is nonempty, there is \(\epsilon>0\), depending on the constants, such that
+\[
+ \mathbb E\big(|F_\mu(2)-F_\mu(1)|+|F_\mu(3)-F_\mu(1)|\big)\ge\epsilon.
+\]
+This is a compactness gap, not an explicit numerical constant.
+
+Indeed the measures with the prescribed growth and caps form a compact metrizable space in the vague topology. Upper growth gives local compactness of the family; the positive convolution cap bounds \(\mu(I)^3\le 3\,(\text{cap})\,|I|\) for any bounded interval \(I\), uniformly ruling out atoms and allowing the growth inequalities to pass to limits. Both convolution caps are closed: first restrict all inputs to a compact set using continuous compactly supported cutoffs, pass to a vague limit of these product measures, and then increase the cutoffs by monotone convergence. Each \(F_\mu(t)\) at fixed \(t>0\) is continuous on the class, since the positive output puts no mass on the boundary at \(t\) and its inputs are in the compact interval \([0,t]\). The dilation maps are continuous and preserve the class, so the space of invariant probability laws is compact. If the displayed minimum were zero, invariance and the covariance identity would give \(F_\mu(2t)=F_\mu(3t)=F_\mu(t)\) almost surely for each rational \(t>0\). Countability and continuity in \(t\) give these equalities for every real \(t>0\) on one full-probability event. Since \(\log 2/\log 3\) is irrational, the positive multiplicative group they generate is dense. Thus \(F_\mu\) is constant, which already contradicts the signed cap by the Laplace argument.
+
 ## How regular can the continuous countermodel be?
 
 For every \(0<\eta<1/3\), there is a singular measure \(\mu\) with exact discrete scaling, \(\mu([0,t])\asymp t^{1/3}\), and bounded positive and signed triple densities in \(C^\eta_{\mathrm{loc}}(\mathbb R\setminus\{0\})\). The following gives an independent subtrees proof of sufficient Fourier decay and the weighted estimate for output regularity.
