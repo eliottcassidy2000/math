@@ -108,3 +108,4 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Balanced sparse tensor boundaries](slack_seminar_tensor_probe_balanced_boundaries_20261210.md): mixed chart exponents and sharp leading constants.
 - [Sparse BCH through distance twelve](slack_seminar_sparse_bch_distance_8_10_12_20261210.md): 32 checked cyclic and extended witnesses.
 - [Named binary pairwise probes](slack_seminar_binary_named_pairwise_all_distances_20261210.md): exact direct-read interpolation at all distances.
+- [Exact punctured-ray blocker deficit](slack_seminar_three_punctured_rays_blocker_exact_deficit_20261210.md): a 21-site three-ray union always misses at least 28 plane boxes.
