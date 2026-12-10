@@ -20,7 +20,7 @@ An element supported only at i can extend from A only if its representing polyno
 
 ## The forced pairing
 
-Define L_A by the top coefficient of the degree-less-than-deg(P) representative, and L_i by the coefficient of (X-a_i)^(r_i-1). The pairings L_A(ff') on A and sum_i L_i(b_i b_i') on B are integral and unimodular: in each monic polynomial basis the coefficient Gram matrix has zero entries below the antidiagonal (in increasing-degree indexing) and ones on it.
+Define L_A by the top coefficient of the degree-less-than-deg(P) representative, and L_i by the coefficient of (X-a_i)^(r_i-1). The pairings L_A(ff') on A and sum_i L_i(b_i b_i') on B are integral and unimodular: in each monic polynomial basis the coefficient Gram matrix has zero entries where the two degrees sum to less than the top degree, and ones where they sum to the top degree.
 
 The coefficient of X^(-1) at infinity of f/P is L_A(f). Computing it from the partial fractions gives
 ```
