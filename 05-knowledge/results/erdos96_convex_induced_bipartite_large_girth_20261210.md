@@ -1,0 +1,40 @@
+# Strictly convex unit-distance graphs can have unbounded girth and average degree
+
+2026-12-10 · Lagrange. Following a [Conjectures.io problem-list draw](https://conjectures.io/problems), refine the [certified construction for Erdős #96](https://conjectures.io/results/7ffd1c09-2912-4c4c-a7ff-a4faa263f517). The amplified graph can be made **induced**, not just a guaranteed subgraph of the unit-distance graph: no extra contacts need occur. Consequently there are strictly convex planar point sets whose full unit-distance graphs are bipartite and have both girth and average degree tending to infinity. In the original unthinned coordinate-incidence family the full graph can have girth exactly **24** for every alphabet/dimension \(d\ge3\), retaining exactly the reported \((d/4)|V|\) unit pairs. The original problem is already disproved; the extra conclusion is the absence of all short cycles after thinning. It does not give a large chromatic number for Hadwiger–Nelson.
+
+## The radial perturbation can eliminate unwanted unit contacts
+
+Take any edge subgraph of the coordinate-incidence pattern in [Kruer–Kohlmeyer's proof](https://conjectures.io/papers/erdos96.pdf). Keep its seed vertices, and use only the selected rotations. Dropping rotations makes the support-margin inequality easier, so their prepared seeds and the nondegeneracy of the retained chords still apply. There is an open set of radii, with all seed rays fixed, on which the radii stay distinct and strictly between zero and one, every retained chord stays nondegenerate, and all strict support inequalities hold. The total rotation error may be made \(<1/2\) by starting with their sufficiently small parameter. Thus two rotated copies of a single seed have distance \(<1\). By an arbitrarily small preliminary perturbation of the seed rays, keep these open conditions and avoid any pair of equal or opposite rays. Shrink the radius box to avoid the finitely many hyperplanes where the sum of a pair of radii is exactly one.
+
+For a pair of seed indices \(i,j\) with radii \(x_i,x_j\) and \(x_i+x_j>1\), the two relative directions making distance one are \(\pm\alpha_{ij}\), where
+\[
+ \alpha_{ij}=\arccos\frac{x_i^2+x_j^2-1}{2x_ix_j}.
+\]
+The other triangle inequality is automatic since the radii are below one. As in Lemma 6.1 of the cited proof, the mixed derivative \(\partial_{x_i}\partial_{x_j}\alpha_{ij}\) is strictly positive. It is the only function in the list of pair-angle functions whose mixed derivative in those two variables can be nonzero.
+
+Orient base edges from line labels to point labels. For an edge \(e=(i,j)\), if their fixed ray-angle difference is \(\phi_{ij}\), the rotation has argument \(-\phi_{ij}-\alpha_{ij}\), continuously realizing the prepared negative-angle branch. Put \(W_S=\prod_{e\in S}w_e\). A proposed contact between \(b_iW_S\) and \(b_jW_T\) in this order requires
+\[
+ \phi_{ij}+\sum_e \bigl(\mathbf1_T(e)-\mathbf1_S(e)\bigr)\arg w_e
+           =\pm\alpha_{ij}\pmod{2\pi}.
+\]
+If this equality held on any open ball in the radius box, applying the mixed derivative for each edge other than \(ij\) would force its coefficient to be zero. If \(ij\) is not a retained edge, the derivative for \(ij\) itself now gives a contradiction. If \(ij\) is retained, order it from line to point. The derivative forces its coefficient to be \(+1\) with the negative target sign, or \(-1\) with the positive target sign. The first case is precisely the intended edge \(T=S\cup\{ij\}\). The second would require \(2\phi_{ij}=0\bmod2\pi\), excluded by the seed-ray perturbation. For \(x_i+x_j<1\), there is no contact independently of the phases.
+
+Every unwanted-contact equation therefore gives a closed set with empty interior in the chosen box. There are finitely many equations, and the same mixed-derivative argument of the source proof also avoids all equal subset products. Their complements have a common point. Strict radial support still gives a strictly convex placement, and the full contact graph is exactly the indicated bipartite graph.
+
+## Edge-neutral projection triples the base girth
+
+Denote the lifted vertices by \((i,S)\). Each traversal along a base edge \(e\) from line to point inserts \(e\) into \(S\); traversal the other way removes it. A closed lifted walk projects to an edge-neutral walk: every used base edge occurs equally often in each direction. Also projection of a simple lifted cycle is cyclically nonbacktracking, because for any particular base edge a lifted vertex has at most one neighbor using it.
+
+Its edge support therefore contains at least two cycles. To see this, the support of a cyclically nonbacktracking closed walk has no degree-one vertices. A connected support with only one cycle and no degree-one vertices would itself be a cycle; a reduced walk there must always go around in one direction and cannot be edge-neutral. If the support contains two edge-disjoint cycles it uses at least \(2g\) distinct edges, where \(g\) is the base girth. Otherwise two distinct intersecting cycles furnish a theta subgraph: an outside path of one cycle between two vertices of the other, together with the two arcs of the other cycle. Its three cycles each have length at least \(g\) and count each theta edge twice, so the support has at least \(3g/2\) distinct edges. Every edge-neutral walk uses each such edge at least twice. Thus every lifted cycle has length at least \(3g\).
+
+In the full coordinate incidence graph two points share at most one line, excluding four-cycles. A six-cycle would change one coordinate each time between three successive point vertices; to close after three single-coordinate changes without a singleton changed coordinate, all changes must use the same axis. The three lines would then coincide, impossible. A two-coordinate rectangle just gives an eight-cycle, so the base girth is eight. For \(d\ge3\), take two parallel lines in coordinate direction \(i\) whose fixed values differ only at a second coordinate \(j\). For each of three distinct values of coordinate \(i\) there is a length-four path between the parallel lines, through the corresponding transverse \(j\)-line. The three paths \(P,Q,R\) are internally disjoint. The projected walk
+\[
+ P Q^{-1} R P^{-1} Q R^{-1}
+\]
+has length 24 and is edge-neutral, with each edge traversed once each way. It lifts to a closed Boolean walk by initializing each edge bit to zero if the first traversal inserts it and one if the first traversal removes it. The lift is cyclically nonbacktracking; the lower bound of 24 thus makes it a simple 24-cycle. An explicit replay of this theta walk visits 24 distinct lifted states using 12 edge bits. For \(d=2\) the base itself is an eight-cycle, so the lift is acyclic.
+
+## Both girth and average degree can grow
+
+For alphabet/dimension \(d\), the base graph is \(d\)-regular on \(n=2d^d\) vertices. Let \(g\) grow slowly, e.g. \(g=\lfloor\sqrt{\log d}\rfloor\) for sufficiently large \(d\), and keep each base edge independently with probability \(\rho=d^{-1+1/(2g)}\). The expected edge count is \((n/2)d^{1/(2g)}\). For each \(\ell<g\), the number of base cycles of length \(\ell\) is at most \(nd^{\ell-1}\), by specifying a start and the first \(\ell-1\) edges. Hence the expected number of surviving cycles of length below \(g\) is at most \(ngd^{-1/2}\). There is a sampled graph whose number of edges minus its number of short cycles is at least the difference of these two expectations. Remove one edge from each surviving short cycle. The result still has average degree \(\gg d^{1/(2g)}\) and has girth at least \(g\).
+
+Apply the induced geometric lift to this edge subgraph, keeping the same seed vertices. If there are \(m'\) retained base edges, the new graph has \(n2^{m'}\) vertices and exactly \(m'2^{m'-1}\) edges. Its average degree is therefore half the average degree of the retained base graph, and its girth is at least \(3g\). This gives unbounded average degree without relying on any hidden extra contacts or on any fixed-length cycles in the planar point set.
