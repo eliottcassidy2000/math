@@ -33,3 +33,17 @@ Use the projective monomial Smith basis of [Chandler–Sin–Xiang, Corollary 7.
 For an affine reduced monomial with exponents \(0\le b_i\le p-1\) and degree \(D=\sum_{i=1}^d b_i\not\equiv0\bmod p-1\), there is exactly one lift to a projective basis monomial with \(1\le b_0\le p-2\): take \(b_0\equiv-D\bmod(p-1)\). It vanishes at infinity, has nontrivial scalar weight, and has \(s=\lceil D/(p-1)\rceil\). Conversely every nontrivial scalar basis monomial occurs this way. Counting these affine monomials gives the formula.
 
 Thus the old “three plus one” picture has a precise arithmetic distinction here: merely adding more cyclic phases supplies rational recovery, while raising the rank of the probes pays one integral carry layer at a time. The calculation concerns the measurement lattice, not the existence of poles for any represented \(L\)-function.
+
+
+## Canonical one-step saturation and optimal extra mark count
+
+The drop in the individual valuations reflects an exact **lattice equality**, not just two abstractly isomorphic cokernels:
+\[
+L_{r+1}=(L_r:p)
+=\{v\in\mathbb Z^{p^d}:pv\in L_r\},\qquad 1\le r<d .
+\]
+For inclusion, let \(S\) be any affine codimension-\(r+1\) flat and choose an affine codimension-\(r-1\) parent containing it. Quotient the parent by the direction of \(S\); it becomes an affine plane in which \(S\) is one point. The sum of the \(p+1\) line indicators through that point equals the full parent indicator plus \(p\) times the point indicator. Pull it back: all the line lifts have codimension \(r\) and the parent row is a sum of parallel codimension-\(r\) rows. Thus \(p1_S\) lies in \(L_r\). The unmarked rows already lie there. This proves \(L_{r+1}\subseteq (L_r:p)\).
+
+For equality, the difference of the two Smith index exponents just computed is the number \(D_r\) of positive Smith exponents at rank \(r\), counted with multiplicity. The group \((L_r:p)/L_r\) is the \(p\)-torsion of \(\mathbb Z^{p^d}/L_r\); its order is exactly \(p^{D_r}\). The inclusion must be an equality. Iterating proves \(L_{r+j}=(L_r:p^j)\) for all permitted \(j\).
+
+This also determines the **minimum number of additional rank-\((r+1)\) scalar marks needed to realize the entire next lattice**: exactly \(D_r\). Necessity follows because \(L_{r+1}/L_r\) is an elementary \(p\)-group of dimension \(D_r\); sufficiency follows by taking a basis from the codimension-\((r+1)\) indicator generators. In the 27-address example, ten selected rank-two marks produce the next lattice, then three selected rank-three marks finish this two-stage repair. If arbitrary rank-three marks may be used immediately, ten suffice in a single step, since the full quotient needs ten generators and the point indicators generate it. The cost depends on whether the intermediate gluing is required.
