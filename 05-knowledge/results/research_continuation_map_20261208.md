@@ -110,3 +110,4 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Named binary pairwise probes](slack_seminar_binary_named_pairwise_all_distances_20261210.md): exact direct-read interpolation at all distances.
 - [Exact punctured-ray blocker deficit](slack_seminar_three_punctured_rays_blocker_exact_deficit_20261210.md): a 21-site three-ray union always misses at least 28 plane boxes.
 - [Punctured-ray exchange barrier](slack_seminar_punctured_ray_three_exchange_barrier_20261210.md): no 21-site blocker lies within three exchanges of any optimal punctured-ray set.
+- [Full 22-site blocker repair rigidity](slack_seminar_full_22_plane_box_blocker_three_swap_rigidity_20261210.md): exact private-family repair degree and all three-site exclusions.
