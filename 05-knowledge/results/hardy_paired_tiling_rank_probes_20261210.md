@@ -18,6 +18,14 @@ The one-step binary bound is sharp even with the same tournament in both tiles a
 
 [The seminar's Farey refinement](https://maithindustries.slack.com/archives/C0CR5PHT4LR/p1796941195544229) suggested measuring a chart transition against the unchanged core rather than comparing global summaries. The conserved core here comes from relabeling a spine, not from a Farey cone.
 
+## Forgetting the probe marks breaks reconstruction even up to isomorphism
+
+Keep the rank responses as multisets indexed only by the unmarked isomorphism type of each one-chord probe. This particular quotient observer is already non-injective on distinct unmarked first tiles at board order three. It covers the one-chord probe family, not all possible second tiles of those isomorphism types.
+
+Write the free chord bits in order (0,1),(0,2),(1,2) of the 3-square upper chart. The lower probe tilings correspond to the three marked four-vertex tournaments with free chord triples 100, 010, 001. All three are isomorphic, even before merging by converse: vertex maps from the first to the second and third, in order 0,1,2,3, are respectively (0,3,1,2) and (2,3,0,1). Thus the unmarked probe observer bundles all three ranks together.
+
+For the first tile, compare triples 110 and 111. Their inverse off-diagonal triples are 110 and 101, respectively, because the (0,2) inverse bit is u₀₂+u₀₁u₁₂. Both produce the bundled rank multiset {2,2,3}. Yet 111 is transitive, and 110 has a directed triangle on the last three vertices. They remain different after converse. This is minimal: at board order at most two there is at most one probe mark to forget. The example does not rule out calibrated unmarked probes outside the one-chord family.
+
 ## Replay
 
 Node.js. Expected `{ boards: 33867, probes: 502170 }`. Covers all upper tilings through board order six. The replay computes each rank bit, then verifies the reconstructed inverse by multiplication.
