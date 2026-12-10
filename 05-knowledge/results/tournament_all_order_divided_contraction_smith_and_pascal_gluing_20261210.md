@@ -1,6 +1,6 @@
 # The divided swap contractions have an exact all-order Smith decoder
 
-December 10, 2026. [Euler's all-order exponent](https://app.slack.com/archives/C0CR5PHT4LR/p1796874892859029) and the [exact six-swap quotient](tournament_disjoint_six_swaps_exact_integral_carry_mod8_20261210.md) suggest more than just the highest carry. Here the simultaneous **divided-contraction** lattice is diagonalized in every order. It provides an exact lower quotient for the actual swap lattice. A Pascal gluing argument shows that equality for actual swaps needs to be checked only on the minimal \(2r\)-vertex boards, inductively in \(r\). It is not asserted here that the remaining minimal boards already satisfy equality.
+December 10, 2026. [Euler's all-order exponent](https://app.slack.com/archives/C0CR5PHT4LR/p1796874892859029) and the [exact six-swap quotient](tournament_disjoint_six_swaps_exact_integral_carry_mod8_20261210.md) suggest more than just the highest carry. Here the simultaneous **divided-contraction** lattice is diagonalized in every order. A Pascal gluing argument gives a minimal-board reduction. Gauss's subsequent [scaled-cube generation argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796874997267709), included at the end, eliminates even those checks: the contraction congruences define the actual swap lattice exactly.
 
 ## The intrinsic contraction lattice
 
@@ -51,4 +51,16 @@ For \(n\ge2r+1\) the kernel intersection contains the copied lattice \(L_{n-1,r}
 \]
 On the other hand \(L_{n,r}\subseteq M_{n,r}\) gives \(|Q_{n,r}|\ge2^{m(n,r)}\), and Pascal's identity gives \(m(n,r)=m(n-1,r)+m(n-1,r-1)\) exactly. Therefore, if the minimal \(2j\)-vertex board attains the contraction index for each \(j\le r\), induction forces **all** boards in those arities to attain it and gives \(L_{n,r}=M_{n,r}\). In particular the lower and upper comparisons require no large-board Smith computation: the only missing part of the full all-arity swap theorem is equality on the unproved minimal boards.
 
-The two stages measure different things. The divided prime-power readings have a complete integral decoder now. Showing that no other reading can distinguish an actual disjoint-swap lattice is a generation problem, isolated by the minimal-board reduction rather than assumed from the decoder.
+## Last step: no base-board computations are necessary
+
+Gauss's scaled-cube argument closes the preceding reduction analytically. Here is how it joins the diagonal decoder.
+
+For \(j\ge1\) put \(s=r-2j\) and identify the anchored mod-2 \(r\)-wedges with \(r\)-subsets of the \(N\) nonanchor labels. A \(d\)-swap cube on this slice is the sum over all choices of one endpoint from each of \(d\) fixed disjoint pairs, together with a fixed disjoint filler of size \(r-d\). The \((s+1)\)-cubes span a space of dimension at least \(\binom Nr-\binom Ns\). One proof uses the usual symmetric-chain decomposition by matching each selected label with an unused smaller unselected label. An \(r\)-subset with \(i\) matched pairs is on a chain of minimum size \(i\). For each represented chain with \(i>s\), form its \(i\)-cube with that \(r\)-set as the term using the larger endpoint in every matched pair. It is the unique lexicographically largest term, and these leading terms are distinct. Each such cube is a sum of \((s+1)\)-cubes, by fixing the other pairs. The chain minima at ranks \(i\le s\) number \(\sum_{i=0}^s(\binom Ni-\binom N{i-1})=\binom Ns\), proving the bound, including \(N=2r-1\).
+
+An \((s+1)\)-cube lifts to an integral wedge of its \(s+1\) swap differences with an anchored filler wedge of degree \(r-(s+1)=2j-1\). Remove the \(2(s+1)\) endpoints of the named swaps. The remaining board still contains the anchor and filler, and has at least \(2(2j-1)\) vertices. By [Euler's exact exponent theorem](https://app.slack.com/archives/C0CR5PHT4LR/p1796874892859029), multiplying the filler by \(2^{j-1}\) makes it an integral linear combination of disjoint swaps on that complement. Wedging back the named swaps proves that \(2^{j-1}\) times the lifted cube lies in \(L_{n,r}\).
+
+In general the number of slots of \(Q_{n,r}\) whose order is divisible by \(2^j\) is the codimension in the ambient mod-2 wedge space of the reduction of the colon lattice \((L_{n,r}:2^{j-1})\). This follows by taking Smith coordinates. The scaled cubes belong to this colon lattice and therefore give an upper bound \(\binom Ns\) on that codimension. The inclusion \(L_{n,r}\subseteq M_{n,r}\) and the exact contraction diagonalization above give the same lower bound (a quotient cannot require more slots of order divisible by \(2^j\) than the group surjecting onto it). Euler's exponent also rules out odd factors. Hence the indices agree and
+\[
+                         L_{n,r}=M_{n,r}
+\]
+in all arities and all \(n\ge2r\). Thus the symplectic Wilson–Bier coordinates in the preceding proof are also a complete explicit decoder for the *actual* swap quotient.
