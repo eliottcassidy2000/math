@@ -614,3 +614,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Actual geometric torsion class split (December 10).** [Fixed coarse double-coset table](paley_legendre_geometric_class_coarse_double_cosets_20261210.md) (`a176c00a`): mod-4 geometric class table with one extra norm digit for even trace; one ambient class splits into six in a single Legendre chart.
 
 - **Erdős #7, lone 11-square branch eliminated (December 10).** [Exact bank-113 shallow certificate](erdos7_lone_eleven_unrestricted_excluded_131_20261210.md) (`8b1c9a26`): v₃≤2 and v₅≤1 force 49 or two squared primes through 113, with unrestricted 11-depth and later primes.
+
+- **Discriminant −23 GRH Type I cancellation (December 10).** [Matched norm lattices and exact remaining bilinear term](grh_s3_cubic_theta_type_i_exact_cancellation_20261210.md) (`1cc177e9`): all residue classes, including the ramified modulus, cancel smoothly at arbitrary power below the square-root lattice scale. Type II remains unproved.
