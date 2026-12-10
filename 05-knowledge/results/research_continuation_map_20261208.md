@@ -338,3 +338,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Full sparse critical Smith quotient by partner substitutions](tournament_sparse_swap_full_integral_poisson_free_defect_20261210.md): disjoint deficient stars contribute free modes only, with a direct integer certificate via the virtual linked core.
 
 - [Integral Hall–Smith basis for overlapping damaged stars](tournament_multistar_virtual_core_integral_hall_smith_basis_20261210.md): ambient Smith blocks indexed by Hall feasibility, with an explicit inclusion–exclusion count for disjoint stars.
+
+- [Ferrers extremality for every Hall–Smith loss layer](tournament_hall_smith_ferrers_compression_extremal_loss_20261210.md): union/intersection column compression maximizes all lost carry counts at fixed marked degrees.
