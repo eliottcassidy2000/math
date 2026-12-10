@@ -79,3 +79,35 @@ into an unconditional almost-sure theorem.
 uses the jth hit being at least jm, uniformly in the chosen
 label. Without activation an early residue can carry a fixed
 harmonic weight and this bound by 1/m is false.
+
+## Addendum: cut off prime-power depths, not only prime axes
+
+The same concentration theorem holds if the conditioning record
+includes only the residues of U_p modulo p^{d_p}, where
+d_p=max{j:p^j≤z}, with d_p=0 when p>z. Write each Haar unit
+as its first nonzero digit (uniform among 1,...,p−1) and
+independent uniform subsequent base-p digits. Changing the
+digit of depth j affects no label whose reduced conductor
+does not contain p^j. Its oscillation is therefore
+`≤2 H_floor(X/p^j)/p^j`: divisibility by p^j of the reduced
+conductor implies divisibility of the original modulus.
+All unrevealed digits have p^j>z, and distinct prime powers
+are distinct integers. The same bound on the sum of squared
+oscillations follows by comparison to Σ_{q>z}q^{-2}.
+The first digit is included in this argument, even at p=2
+where it is deterministic.
+
+For the conditional mean use the corresponding kernel
+K_p=ker[Z_p^×→(Z/p^{d_p})^×]; d_p=0 means the full group.
+After a representative of the known class has been factored
+out, the unseen unit is Haar in K_p. Fix one representative
+per class mod p^{d_p}. On any passing low mark, both the
+normalized arithmetic unit and the label have the same
+class after removing the known rotation, so dividing by
+its representative puts them in K_p. Integrating the
+unseen rotation is therefore equivalent to selecting rules
+using a formal Haar kernel vector, independently of n.
+The retained deterministic phase tests have individual
+prime-power depths ≤z (joint conductor can still be enormous).
+Thus the quenched problem localizes to low depths even at
+the small primes, not just to low prime support.
