@@ -33,3 +33,22 @@ Adjacent constants are automatic. For a possible edge between a nonconstant stat
 This leaves precisely the constant clique.
 
 Over \(\mathbb F_3(t)\) itself the same conclusion about edges is even simpler: every admissible state has value 2 at 1, so every pair difference vanishes there and is not a unit. This last assertion needs no classification in characteristic three. Passing to the interrupted arithmetic Fermat tower inverts 3, so adjacency is not excluded by bare residue evaluation after specialization. The formal obstruction was equality of *Gauss* and *evaluation* valuations for the putative difference, not a claim that inversion of 3 is unavailable in the integers.
+
+
+## Specialization exposes a single deep matching per six-chart orbit
+
+This also gives a measurable replacement for a formal edge, whether or not the specialized difference is an \(S\)-unit. Specialize \(T=t^{2^j}=2^N\) with \(N=2^h\), \(h\ge1\). All twelve compared states and their complements are 3-adic units. Every pair difference within either fixed six-chart orbit has valuation at least one. In each orbit exactly one involution gives valuation greater than one, hence those three deeper comparisons form a perfect matching.
+
+For the primary orbit at \(-T\), the reciprocal comparison has valuation \(v_3(T-1)=1\), and each order-three comparison has valuation \(v_3(T^2+T+1)=1\). The remaining two involutions have difference valuations
+\[
+v_3(2T+1)=1+v_3(N+1),\qquad
+v_3(T+2)=1+v_3(N-1).
+\]
+These are the elementary lifting-the-exponent identities for \(2^{N\pm1}+1\), with \(N\pm1\) odd. Exactly one of them is greater than one. The deep matching is \(s:x\mapsto1-x\) for odd \(h\) and \(srs:x\mapsto x/(x-1)\) for even \(h\); its depth is exactly \(2+v_3(h)\). Indeed \(v_3(2^h-(-1)^h)=1+v_3(h)\).
+
+For the quadratic orbit, at \(-2T/(1+T^2)\) all six cross-ratios have derivative zero at \(T=1\). Since \(v_3(T-1)=1\), they agree modulo 9 with their values at 1. These are \(-1,2,1/2\), three distinct residues modulo 9, each attained twice. The only deep partner of the basepoint is therefore its reciprocal, and their difference has valuation exactly two:
+\[
+v_3\left(\frac{(1+T^2)^2-4T^2}{2T(1+T^2)}\right)
+=v_3\left(\frac{(T^2-1)^2}{2T(1+T^2)}\right)=2.
+\]
+All conclusions transport around each six-point orbit because the difference under the generators is multiplied by a 3-adic unit. In particular primary depth 3 is seen exactly when \(3\mid h\), and the quadratic matching never reaches depth 3. This is a six-chart distinction at the same prime that certifies formal isolation; it does not assert that becoming close at 3 suffices for an arithmetic unit edge.
