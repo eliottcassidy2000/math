@@ -6,7 +6,7 @@ $$
 $$
 Here the set contains distinct gcd **values**, not indices. If $|\mathcal D_i|\le D$ uniformly, the activated union has natural density equal to $\mu(\bigcup_i C_i)$, and admits finite-prefix approximation in upper natural density. There is no bound on the size or prime rank of any individual gcd, and no assumption of almost surely finitely many hits. The unrestricted [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25) remains open.
 
-The [previous sparse-gcd criterion](erdos25_conditioned_sparse_gcd_faces_erdos_20261210.md) proves logarithmic density by allowing early activation on periodic slices. The weighted certificate there is more general; the natural-density upgrade here uses the exact gcd values and a different operation. Divide by the gcd with one selected compatible rule, not by a prescribed common period. The quotient preserves activation exactly and removes at least one nontrivial gcd value from each remaining rule's list.
+The [previous sparse-gcd criterion](erdos25_conditioned_sparse_gcd_faces_erdos_20261210.md) proves logarithmic density by allowing early activation on periodic slices. This note uses exact gcd values. A [follow-up](erdos25_weighted_overlap_natural_density_erdos_20261210.md) proves that the weighted certificate also implies natural density and that both uniform boundedness conditions are equivalent. Divide by the gcd with one selected compatible rule, not by a prescribed common period. The quotient preserves activation exactly and removes at least one nontrivial gcd value from each remaining rule's list.
 
 ## 1. Finite upper bound for a small Haar union
 
