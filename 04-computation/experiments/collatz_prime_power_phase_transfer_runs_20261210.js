@@ -64,4 +64,36 @@ for(const p of [2,3,5,7,11,13,17,19])for(let h=p;h*p<100000;h*=p){
  const H=Array.from({length:p*h},(_,k)=>mod(Math.floor(k/h)-k%h,p));
  need(test(H,p,h)===h+p-1,"construction count");checks++;
 }
-console.log(JSON.stringify({boards,valid,largeConstructions:checks,exact}));
+function compositions(n,r){
+ if(r===1)return [[n]];
+ const o=[];for(let j=1;j<=n-r+1;j++)for(const a of compositions(n-j,r-1))o.push([j,...a]);return o;
+}
+let arbitraryDirections=0,optimalDirections=0;
+for(const [A,B,p,h] of [[1,2,2,2],[2,1,2,2],[2,3,2,2],[3,4,2,2],[1,2,2,4],[2,1,2,4]]){
+ const q=p*h;
+ for(let r=1;r<Math.min(2*h,5);r++){
+  for(const aa of compositions(A*q,r))for(const bb of compositions(B*q,r)){
+   let x=0,y=0;const packets=new Map();arbitraryDirections++;
+   for(let j=0;j<r;j++){
+    for(let i=0;i<aa[j];i++,x++){
+     const t=B*x-A*y,k=Math.floor(x/A)%q;
+     if(!packets.has(t))packets.set(t,Array(q).fill(0));
+     packets.get(t)[k]++;
+    }
+    y+=bb[j];
+   }
+   let good=true,primitive=false;
+   for(const f of packets.values()){
+    const c=Array(h).fill(0);for(let k=0;k<q;k++)c[k%h]+=f[k];
+    if(c.some(v=>v!==c[0])){good=false;break;}
+    if(f.some(v=>v!==f[0]))primitive=true;
+   }
+   if(good&&primitive){
+    optimalDirections++;
+    need(aa.every(v=>v%A===0)&&bb.every(v=>v%B===0),"non-aligned optimal direction");
+    need(r>=h+p-1,"too few runs in arbitrary direction");
+   }
+  }
+ }
+}
+console.log(JSON.stringify({boards,valid,largeConstructions:checks,exact,arbitraryDirections,optimalDirections}));
