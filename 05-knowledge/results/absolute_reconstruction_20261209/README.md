@@ -98,3 +98,7 @@ Follow-up: [cyclic period fields and simple groups](../absolute_cyclic_marked_si
 
 
 **Parallel graph and arithmetic tests:** [The 27-point chart and parallel advances](../ternary_27_metric_frobenius_parallel_20261209/README.md) separate an induced 3-color metric model from a 9-color transport closure; the companion gives a Moore port coset obstruction, short common-center Pollock runs, and the F9 metric and angular packet census.
+
+## 10 Dec continuation: short factors and exact finite payment
+
+[Two exact wedge coupons with short factors](SHORT-EXACT-WEDGE-FACTORS.md) constructs four marked common sections over each fixed imaginary quadratic field. Two prescribed minors jointly generate the primitive determinant ideal, and each factor product is within a field constant of the reference successive-minima product. Four is sharp even for a free primitive-contact lattice: the short saturated line and its quotient can both be nonprincipal even when their product is principal. This adds a factor bound to the finite gluing, not a new height bound. Next: construct a marked Stepánov transfer bounding the reference successive-minima product; carry the two flag ideals through the ordinary/supersingular controls, not only their product.
