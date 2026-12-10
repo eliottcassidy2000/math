@@ -51,3 +51,23 @@ A_1(N)=\sum_{\substack{d\le N^{1/3}\\d\ \mathrm{odd}}}
 \qquad m_d=\lfloor N/d^3\rfloor .
 \]
 So the one-sided test uses \(O(N^{1/3})\) rational summands at each square knot, with no fractional powers of the individual lags. It is a deliberately altered counting observable, not the integrated prime count.
+
+
+## Eliminate even the rational normalization by a dyadic comparison
+
+Following the seminar's ternary filter for the square-gate quadratic area, the linear cube-gate area has a particularly short dyadic comparator:
+\[
+T(N)=A_1(4N)-6A_1(2N)+8A_1(N).
+\]
+Either one-sided \(O_\epsilon(N^{1/2+\epsilon})\) envelope on \(T(m^2)\) is equivalent to RH. The filter is \((\mathcal D_2-4)(\mathcal D_2-2)\), where \(\mathcal D_2D(X)=D(2X)\), so the two main terms vanish exactly. Its inverse on functions growing strictly more slowly than \(X\) is positive:
+\[
+D(X)=\frac18\sum_{i,j\ge0}4^{-i}2^{-j}T(2^{i+j}X).
+\]
+Indeed invert each factor by a forward geometric series. In this application \(D=O(X)\), so for the \(2-\mathcal D_2\) factor that estimate alone does not suffice. The needed decay follows already **unconditionally** from the identity with \(E\): its first integrated centered error is
+\[
+D(X)=-\sum_{d\ \mathrm{odd}}\frac{\mu(d)}{d^2}\,d^3
+               \int_0^{X/d^3}(\{u\}-1/2)\,du=O(X^{2/3}).
+\]
+Below \(X^{1/3}\) the periodic primitive is bounded, giving \(O(\sum d)=O(X^{2/3})\); above it use \(O(X/d^3)\), giving \(O(X\sum d^{-2})=O(X^{2/3})\). Thus both inverses converge and there is no missing linear mode. Also \(D'\) is bounded, hence \(T'\) is bounded wherever defined. Transferring a one-sided bound from squares to real \(X\) costs \(O(\sqrt X)\), so the dyadic iterates in the inverse need not themselves be squares. The positive inverse preserves the chosen side and proves the equivalence.
+
+The rational kernel in this comparator changes sign exactly once: it is \(-3n\) for \(n\le N\), \(5n-8N\) for \(N<n\le2N\), and \(4N-n\) for \(2N<n\le4N\). Thus it compares two positive rational sums separated at \(8N/5\), with no evaluation of either \(\pi\) or \(\zeta(5)\). The algebraic main terms are gone, while the one-sided error criterion remains.
