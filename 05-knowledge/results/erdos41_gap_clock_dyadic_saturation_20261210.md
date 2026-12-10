@@ -1,0 +1,12 @@
+# Saturated B₃ gap clocks split into two incompatible dyadic patterns
+
+**Proved.** Let \(S(m,L)\) be the occupied slots \(1\le t\le L\) such that \(mt\) is a positive gap of a \(B_3\) set. Uniformly as \(L\to\infty\), a bank with \(|S(m,L)|=L/2-o(L)\) differs in \(o(L)\) slots from either the odd slots or the upper half. In particular, for the *same* underlying set its two nested readings satisfy
+\[
+ \bigl(|S(m,\lfloor L/2\rfloor)|,\ |S(2m,\lfloor L/2\rfloor)|\bigr)
+ = (L/4,0)+o(L)\quad\text{or}\quad(0,L/4)+o(L).
+\]
+Both alternatives are realizable by finite \(B_3\) sets. The clock modulus may vary or grow with \(L\); the conclusion does not assume it is fixed. This is a restriction on simultaneous gap occupancy, not on the one-input scenery, and does not settle Erdős #41.
+
+**Proof.** The [short-gap triangle law](erdos41_short_gap_triangle_clock_20261210.md) gives at most \(O(L^{4/3})\) ordered Schur triples in \(S=S(m,L)\), with an absolute constant. By [Green's arithmetic removal lemma](https://arxiv.org/abs/math/0310476), deleting \(o(L)\) slots makes \(S\) sum-free. This is uniform over all such \(S\); for example embed the interval in a cyclic group of size \(3L\), where ordinary and cyclic Schur relations on these slots coincide. The remaining set \(R\) has size \(L/2-o(L)\). The [Deshouillers–Freiman–Sós–Temkin structure theorem](https://www.numdam.org/item/AST_1999__258__149_0.pdf) says that a sum-free \(R\subset[1,L]\) either has size at most \(2L/5+1\), is entirely odd, or satisfies \(|R|\le\min R\). The first case eventually fails. The second leaves only \(o(L)\) differences from the odd slots. The third puts \(R\) above \(L/2-o(L)\), leaving only \(o(L)\) differences from the upper half. Restoring the removed slots preserves these conclusions.
+
+The first child reading is exactly the lower half of the original bank; the second is exactly its even slots relabeled by dividing by 2. For the odd template the resulting sizes are \(L/4+O(1)\) and \(0\); for the upper-half template they are \(0\) and \(L/4+O(1)\). Both parent templates are sum-free and the separated-pair construction in the triangle law realizes each as the full bank, so the incompatibility is sharp. In particular an almost maximally occupied parent forces one of its two child clocks to be asymptotically empty. This is a multiscale constraint that independent one-clock saturation cannot satisfy. It uses removal only at the saturated end and gives no comparable obstruction for sparsely occupied clocks.
