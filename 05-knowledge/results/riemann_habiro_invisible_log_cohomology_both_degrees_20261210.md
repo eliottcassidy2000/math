@@ -37,3 +37,17 @@ In degree one, \(1-\mathcal T\) is invertible on \(P\) itself: the unsuppressed 
 [q]\longmapsto[(1-\mathcal T)q].
 \]
 It is well defined and bijective by invertibility on \(P\). For example the single allowed negative monomial in the right side pulls back to the full ray of unit coefficients in \(P\), recovering the known fixed class. Thus the degree-one fixed defect and the degree-two absence of any fixed defect reflect the extra Frobenius factor on two-forms, not a difference in their invisible additive modules.
+
+## The whole invisible ideal is square-zero, without a Frobenius hypothesis
+
+The [concurrent global calculation](https://github.com/eliottcassidy2000/math/commit/f5f538aaed8fc46a0b452cb7488e6e9242d185c9) deduces that two Frobenius-fixed invisible classes have zero cup product. The same vanishing holds for **any** two degree-one invisible classes. The following support argument does not require either factor to be an eigenvector.
+
+Take their divided families \(q,r\in P\); the corresponding closed forms have coefficients \(x q_x\) and \(y r_y\) in log coordinates at exponents \(x,y\), respectively. For \(z=x+y\ne0\), their wedge coefficient is the sum of terms
+\[
+\det(x,y)q_x r_y .
+\]
+At \(z=0\) every determinant vanishes. For \(z\ne0\), divide the determinant by \(p^{e(z)}\). This gives an integer multiple of \(p^{\max(e(x),e(y))}\): use both \(\det(x,y)=\det(x,z)\) and \(\det(x,y)=\det(z,y)\), factoring the common coordinate powers out of each determinant. Hence modulo \(p^N\) the divided wedge only uses pairs with \(e(x),e(y)<N\).
+
+On those bounded-depth slices the unweighted \(q\) and \(r\) satisfy the curved support condition at every precision: multiply by \(p^{N-1-e}\) on the individual slices of \(wq\) or \(wr\), and divide the resulting admissible family by the fixed \(p^{N-1}\). The [curved multiplication support argument](https://github.com/eliottcassidy2000/math/commit/073af809502ff078c24e5aa2aa07e3e9b4b6d1d5) applies to the two support sets before any cancellations: each target has finitely many contributing pairs modulo \(p^N\), and only finitely many output exponents escape any prescribed cut. Inserting integral determinant weights cannot enlarge those sets. The divided wedge is therefore in \(S\), not merely \(P\). This shows that the wedge itself belongs to \(wS\), so it is exact integrally.
+
+Degree reasons then give a square-zero ideal of all finite-precision-invisible classes in the graded cohomology ring. The ideal is **not** annihilated by all positive-degree classes: the constant class \(d\log t\) sends the invisible negative \(u\)-ray of \(H^1\) isomorphically onto that ray in \(H^2\), by the same coefficient identification.
