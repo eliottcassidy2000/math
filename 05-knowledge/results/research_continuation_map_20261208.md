@@ -226,3 +226,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Dyadic residues and sub-square-root one-apex gaps coexist in one word](chanpak_one_apex_joint_subsquare_root_gap_and_dyadic_residue_20261210.md): the innermost mirrored pair chooses the mod-4 class and the deeper palindrome mixes every higher bit.
 
 - [The beta-GRH rational sign gate fits in an eightfold prime band](beta_grh_eightfold_prime_band_three_moment_zero_budget_20261210.md): three real derivatives bound the whole GRH zero contribution without numerically locating zeros.
+
+- [Compact rational quadratic-GRH signs also detect exceptional real zeros](quadratic_grh_compact_sign_gates_detect_real_and_nonreal_zeros_20261210.md): a movable rational multiplier reverses a real zero contribution, while two incommensurable dilations attenuate every noncentral critical-line phase.
