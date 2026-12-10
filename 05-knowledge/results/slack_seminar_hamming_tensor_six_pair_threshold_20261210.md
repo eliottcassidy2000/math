@@ -12,3 +12,18 @@ In particular the second type already exists for two **three-dimensional** affin
 Let $\gamma$ be the XOR of the six column labels. The pair of zero positions in every row must have XOR $\gamma$, so $\gamma\ne0$. Such candidate pairs are disjoint, and all six labels must belong to them since each column has two zeros. Thus the columns split into three $\gamma$-pairs. The same argument gives three pairs on the row axis. When a row misses a column pair, the two columns in that pair miss the same two rows. This makes the zero set a perfect pairing of the three row pairs with the three column pairs. The resulting word is the three-by-three matrix with zero diagonal and ones elsewhere, expanded in $2\times2$ blocks; its binary rank is two.
 
 **Count.** On an $s$-dimensional affine axis, there are $B_s=(2^s-1)\binom{2^{s-1}}3$ possible six-label pair sets; their direction is uniquely determined by the XOR of all six labels. Thus the number of rank-two words at the threshold is exactly $6B_sB_t$ for axis dimensions $s,t$. For $s=t=3$ this is $6\cdot28^2=4704$, compared with 196 plane boxes at weight 16. Products of this 24-slot pattern with affine planes in further factors also give nonbox ambiguities at $6\cdot4^{j-1}$ without any factor of dimension four.
+
+## Counting slabs and higher-axis weaves
+
+Write $P_s=2^{s-2}{s\brack2}_2$ for the plane count and $W_s$ for the six-label zero-XOR count. The exact formula is
+\[
+W_s=\frac{2^s\,{s\brack2}_2\,16\,{s-2\brack2}_2}{20},
+\]
+with the usual zero when $s<4$. Indeed split a six-label zero-XOR set into two unordered triples, in ten ways. Each triple has the same XOR $z$, outside the six-set (otherwise there would be a four-set of XOR zero, leaving a forbidden distinct two-set of XOR zero). Adjoin $z$ to each triple, giving two planes that intersect only at $z$. Conversely such a pair makes a six-word. For fixed $z$ and a fixed direction plane $U$, the other direction plane must avoid $U$; it is a graph of one of 16 maps over a two-plane in the quotient $V/U$. Count unordered plane pairs by dividing by two, then the ten splittings.
+
+With Euler's independent higher-dimensional classification by minimum slices, there are therefore
+\[
+\sum_i W_{s_i}\prod_{j\ne i}P_{s_j}
++6\sum_{i<j} B_{s_i}B_{s_j}\prod_{k\notin\{i,j\}}P_{s_k}
+\]
+threshold supports. The axis projections distinguish the cases and identify the participating axes, so this has no overlaps. For three eight-slot axes, this gives $3\cdot 4704\cdot14=197568$ first nonbox ambiguities, versus $14^3=2744$ minimum boxes.
