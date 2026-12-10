@@ -30,6 +30,16 @@ Split the sum at b and replace the infinite tail by one L-block divided by 1−p
 
 For Euler's test p=7 and S=7²x²+7³y³, k=6 is the first marked zero. At that scale m=(2,1), I={1,2}, w_6=7^−5 and N_6(0)=6: x²=1 and y³=−1 are the only nonzero possibilities. At k=7 no slot is active. Thus the whole valuation-seven shell gets its probability from the first carry, with total mass 36/7^6, split equally among the six unit digits. It is attained despite having no direct source packet at its own valuation.
 
+## Sharp L^q threshold from the packet law
+
+Put σ=Σ_i 1/e_i. For k≥b each nonzero density factor p^(k+1)w_k has size comparable to p^((1−σ)k), since the rounding errors and the active count are bounded. All comparability constants may depend on the fixed chart. On any active scale at least one nonzero leading digit receives a packet (set every slot except one active slot to zero).
+
+* If σ<1, the density is O(p^((1−σ)l)) on every depth-l shell, by the geometric sum in the formula. It is also at least a fixed multiple of that size on one digit class at an unbounded arithmetic progression of depths (choose any one slot). Since a digit class at depth l has Haar mass p^(−l−1), for finite q≥1 the law has L^q density exactly when q(1−σ)<1; equality diverges. The density is unbounded.
+* If σ>1, the accumulated carry terms sum geometrically, so the density is bounded.
+* If σ=1, the density is bounded if every recurring N_k(0) vanishes, and otherwise grows linearly in l up to bounded errors, with a strictly positive slope on every sufficiently deep shell. In the latter case the recurring zero terms form a nonnegative periodic sequence, and subtracting its mean leaves bounded partial sums. Either way the density is in every finite L^q.
+
+For a positive mixture of finitely many such charts at different centers the finite L^q threshold is the worst threshold of an individual chart, as norms cannot cancel. This is a spatial counterpart to the [signed frequency-window calculation](https://github.com/eliottcassidy2000/math/commit/6d85a01eb65cfecb99ded44ce7103e63e8929aaa), which retains phase information not needed to decide the positive-law integrability threshold.
+
 ## Scope
 
 Any tame critical chart with an exact Haar-preserving power normal form fits the result. The offsets b_i may be unequal even when the exponents coincide, and the same theorem allows a locally affine unfolded chart (e_i=1). Translate by the sum of the actual critical values before combining charts; different center ledgers can then be added as positive measures. No conjectural distribution over globally bounded integral points is used.
