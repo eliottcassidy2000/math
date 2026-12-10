@@ -680,3 +680,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [First unpaired rational cubic packets by rotation](pollock_first_unpaired_rational_cubic_rotation_packets_20261210.md): six distinct directions of rank two attain the first unpaired arity 2d+2 after padding, and eight distinct rank-three conic directions give a fully live unweighted cancellation. Both yield explicit tetrahedral quadratic families after shifting.
 
 - [Polygon rotation and simultaneous figurate balances](pollock_hexagonal_rotation_all_moments_and_figurate_balances_20261210.md): two rational hexagon orbits have identical polynomial readouts through degree five and differ at six. The triangle, square and hexagon share the rational norm-plane construction.
+
+- [Log-curvature symbols and exact rational-slice index](absolute_habiro_curved_log_curvature_azumaya_and_rational_index_20261210.md): the curved model has an explicit two-symbol Azumaya register. On rational Laurent curvature slices, Artin–Schreier rank gives the exact index, so even one parameter can require two independent splitting layers. No comparison to Scholze's chart is claimed.
