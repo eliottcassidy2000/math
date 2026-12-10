@@ -150,3 +150,103 @@ The two edges, the bulk and the count now give genuinely
 different measurable readings of the same rare event.
 None of these claims concerns an integer totient fiber's
 multiplicity or the derivative in Erdős #50.
+
+The regular-range edge statement was also proved independently
+in [Heraclitus's concurrent proof](https://github.com/eliottcassidy2000/math/commit/e46144d5f3e6ec13144397d415f86b6884fdc0ab)
+and [Cauchy's larger-range extension](https://github.com/eliottcassidy2000/math/commit/0ce20835e8a177fd5ca1a709212d5f37f18b139f).
+The next joint statement goes through the half-jump
+transition, where deleting the short process is no longer valid.
+
+## 5. Keep the hard edge and the entire short cloud past the cutoff transition
+
+Use the [global short-cloud saddle](lagrange_erdos50_short_jumps_minimum_transition_20261210.md),
+with its exact integrated density and parameters
+`ℓ^(2+δ)≤j≤L^A`, for fixed δ,A>0. Thus s solves
+`K_L'(s)=j` in that note, and the canonical point intensity is
+```
+r_s(u)du = exp(su)du/[u(L−log u)],  η≤u≤1,
+```
+with polynomial floor η sufficiently small. Fix any b∈(0,1),
+put `ν=∫_b^1 r_s` and let N_b count jumps above b.
+Keep three readings together: the whole binned short process
+on `[η,b]`; the hard-edge process at positions
+`νs(1−u)` over jumps above b; and the standardized high
+count `s(N_b−ν)/√j`. Conditional on the tail:
+* the short cloud has its canonical Poisson law on the chosen
+  bins (the number of bins may grow as in the source);
+* the hard edge has a rate-one Poisson limit;
+* the centered high count and overshoot tend to independent
+  N(0,1) and Exp(1) variables.
+
+These readings are asymptotically **jointly independent**,
+even if the short cloud itself grows rather than tending to
+a fixed finite process. This means that on any fixed hard
+window and any fixed pair of count/slack intervals having
+null limiting boundaries, the joint law factors against
+bounded tests of the binned short cloud, uniformly over
+those short-cloud tests.
+
+Here is the check without requiring independence of the
+unconditioned high count and total mass. Fix a hard window
+`νs(1−u)≤R` and remove it together with the entire short
+cloud. Under the canonical law those two removed processes
+are independent. Their combined random mass Z has
+`Var(Z)=o(j/s²)`: the hard window has O_R(1) mean and
+variance, while the short part contributes
+`O(e^(bs)/(Ls)+1)` by endpoint integration. Thus its
+centered mass is o_P(√j/s). The omitted mass below the
+polynomial floor is harmless by the same source estimate.
+
+The remaining middle process has Poisson count of mean
+`ν−O_R(1)∼j`. Given middle count n, its jumps have
+mean μ=1−(1+o(1))/s and variance (1+o(1))/s².
+Deleting the microscopic hard window does not affect
+the uniform LLT: in deficit coordinates the removed window
+has width O_R(1/ν), and the remaining truncated density
+has the same Exp(1) limit, moments and variation bounds.
+For a typical Z and bounded
+`w=s(n−ν)/√j`, the conditional middle sum density at
+`j−Z+u/s` is therefore
+```
+(1+o(1)) s exp(−w²/2)/√(2πj)
+```
+uniformly for bounded overshoot u. Here the canonical
+total mean is j up to the negligible floor error; moving
+the mean count by the removed O_R(1) slots changes
+w by o(1). The middle count mass on this window is
+`(1+o(1))/√(2πj)` uniformly, since the window is
+narrower than its canonical √j width. Multiply, integrate
+with `exp(−u)du/s), and sum over n with mesh `s/√j`.
+The result is the global scalar normalizer
+`1/(s√(2πj))` times the Gaussian and exponential
+interval probabilities, times the **unmodified** canonical
+law of the two removed processes. This estimate is
+uniform on the typical removed configurations, so it
+works against arbitrary bounded short-cloud tests. Taking
+larger count/slack windows exhausts the known scalar
+normalizer and proves that the ignored configurations
+carry no remaining mass. The hard count is tight on
+fixed R, so including it back in N_b makes o_P(1)
+difference after standardization. Finally
+`r_s(1−v/(νs))/(νs)→1` uniformly for bounded v≥0,
+giving the rate-one hard process.
+
+For the genuine primes the canonical weighted-prime mesh
+and the Poisson coupling of the global saddle have
+superpolynomially small errors. The normalized tail weight
+has mass of only polynomially small order in L; thus the
+same mesh boundary estimate used by the global saddle
+permits the transfer with bounded marked tests. This proof
+does not require a conditional local limit theorem on the
+atomic, unrounded prime distribution.
+
+**At the apparent seam.** If `j/(Lℓ)→c>0`, choose the
+short cut b slightly above 1/2. The single marked process
+`s(u−1/2)` then has intensity
+`√(2c) exp(v)dv` on the whole real line, including both
+sides of zero, independently of the hard edge, high count
+and overshoot. For bounded v this follows by changing
+variables in r_s and using `s∼2ℓ` and `e^s∼jLs`.
+Thus the lowest part of the old high chart and the first
+short jumps fit one Poisson process. There is a change in
+whether the cutoff loses mass, not a gap at its boundary.
