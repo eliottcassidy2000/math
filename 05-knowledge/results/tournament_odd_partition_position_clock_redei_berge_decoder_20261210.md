@@ -9,6 +9,13 @@ For a composition \(\mu=(\mu_1,\ldots,\mu_k)\) of \(n\), put neutral marks at it
 \]
 The boundaries between blocks are unrestricted. If \(n-k=0\) this is \(n!\) without probing. Otherwise \(n-k+1\) evaluations at \(\theta=\pi j/(n-k+1)\) suffice, because the available exponents differ by multiples of two. The clock is selfadjoint by taking the adjoint reverse transitions; between its two extreme ports the shortest walk takes every forward clock step. That movement is independent of whether each tournament comparison agrees with the ordering.
 
+
+Gauss's [Gaussian prime-power readout](magnetic_tournament_one_phase_prime_power_readout_20261210.md) reduces this further to **one phase per partition**. Put \(m=n-k\), \(\pi=2+i\), choose \(r\) with \(5^{2r}>n!\), and evaluate at \(z=(\bar\pi/\pi)^r\). The normalized report has form \(P_\mu(z)=\sum_{e=0}^m t_e z^{m-2e}\). Then
+\[
+ 5^{rm}P_\mu(z)=\sum_{e=0}^m t_e\bar\pi^{2r(m-e)}\pi^{2re}.
+\]
+After reduction modulo \(\pi^{2r}\), divide by the known unit \(\bar\pi^{2rm}\) to read \(t_0=B_\mu(T)\). Since \(\pi\) is over the split rational prime 5, the map of ordinary integers into \(\mathbb Z[i]/(\pi^{2r})\) has kernel \((5^{2r})\); the bound \(B_\mu\le n!\) recovers it exactly. This is an exact algebraic readout and trades phase evaluations for precision.
+
 ## Why odd partitions suffice
 
 For a given vertex ordering and the fundamental quasisymmetric function with descents at its backward positions, the coefficient of \(x_1^{\mu_1}\cdots x_k^{\mu_k}\) is 1 if and only if its descents occur only at block boundaries. Thus \(B_\mu(T)\) is that monomial coefficient of \(U_{T^{\mathrm{op}}}\) in the arc-as-descent convention of [Grinberg–Stanley](https://arxiv.org/abs/2307.05569). The opposite has the same odd directed-cycle packings by reversing every cycle. Their power-sum expansion for tournaments then gives \(U_{T^{\mathrm{op}}}=U_T\), with only odd partitions in its power-sum support and coefficient \(2^{\#\text{nontrivial parts}}\) per such packing. Symmetry also gives the same \(B_\mu\) for any reordering of the parts of \(\mu\).
