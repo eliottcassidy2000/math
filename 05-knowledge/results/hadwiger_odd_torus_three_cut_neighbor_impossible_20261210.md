@@ -2,7 +2,7 @@
 
 2026-12-10 · Lagrange
 
-**PROVED.** In an injective planar unit-distance realization of a spanning subgraph of the odd side-\(m\) triangular torus, \(m\ge7\), either band neighboring a two-cut band needs at least **four** deletions among its own edges. In particular the torus requires at least \(\lceil9m/4\rceil\) deletions. This matches the [even-side lower bound](hadwiger_even_triangular_band_three_seams_20261210.md); it is not an exact torus answer. The construction with \(4m-1\) cuts remains the upper bound. This argument allows arbitrary injective planar placements, not just triangles placed in one common lattice.
+**PROVED.** In an injective planar unit-distance realization of a spanning subgraph of the odd side-\(m\) triangular torus, \(m\ge5\), either band neighboring a two-cut band needs at least **four** deletions among its own edges. In particular the torus requires at least \(\lceil9m/4\rceil\) deletions. This matches the [even-side lower bound](hadwiger_even_triangular_band_three_seams_20261210.md); it is not an exact torus answer. The construction with \(4m-1\) cuts remains the upper bound. This argument allows arbitrary injective planar placements, not just triangles placed in one common lattice.
 
 ## One crack, two cuts
 
@@ -30,8 +30,18 @@ They are both positive. The option with only \(d_j\) deleted is the mirror argum
 
 ## A disjoint kink and a cyclic charge
 
-The kink packet \(\{c_{-1},r_{-1},d_{-1},r_0,d_0\}\) also demands a deletion: otherwise the three intact equilateral faces along \(B_{-1},B_0,B_1\) straighten that noncollinear triple. It is disjoint from the crack-packet union for \(j\ge3\). Adding the already-missing \(B_jB_{j+1}\) gives four deletions in band \(B,C\). Reversing the three rows and indices proves the same for the other neighbor of a two-cut band.
+The kink packet \(\{c_{-1},r_{-1},d_{-1},r_0,d_0\}\) also demands a deletion: otherwise the three intact equilateral faces along \(B_{-1},B_0,B_1\) straighten that noncollinear triple. It is disjoint from the crack-packet union for \(j\ge2\). Adding the already-missing \(B_jB_{j+1}\) gives four deletions in band \(B,C\). Reversing the three rows and indices proves the same for the other neighbor of a two-cut band.
 
 In each direction its parallel bands form a cycle of length \(m\). Each cost-two letter sends a charge of \(1/2\) to each neighboring letter; those neighbors all cost at least four, so their excess over three covers the charge. Thus total cost is at least \(3m\) in each direction. Counting each torus edge four times gives \(4|D|\ge9m\). Furthermore, on an odd cycle a direction with a two-cut band has total at least \(3m+1\): equality in charging and the presence of a two would force alternating two and four around the whole cycle.
 
-**Hostile boundary.** A shared deleted cross edge hits both old crack packets, so a set-cover argument using only their supports does not prove the new result. The retained horizontal edge measures the relative phase of the two remaining equilateral patches and rules out exactly that alias. The \(m\ge7\) condition comes from the forced two-cut classification used here, not the two distance inequalities. Neither the directional equality word (all threes) nor the lower bound is asserted to be geometrically attainable.
+## Closing the five-column exception
+
+The only exclusion in the inherited two-cut classification that used \(m\ge7\) was the case of two cuts of the same cross type. For \(m=5\) interchange rungs and diagonals if necessary, so the cuts are diagonals. The five intact rungs and both complete horizontal rows force a common unit rung vector \(u\) by the equilateral-rhombus argument. In coordinates with \(u=(1,0)\), the three steps having an intact diagonal are \((1/2,\pm\sqrt3/2)\). Their sum is \((3/2,\ell\sqrt3/2)\), where \(\ell\in\{-3,-1,1,3\}\). If \(|\ell|=3\), its length exceeds two, so the two remaining unit steps cannot close the row. If \(|\ell|=1\), the two unit vectors that sum to its negative are uniquely the unordered pair
+\[
+ (-1,0),\qquad (-1/2,-\ell\sqrt3/2).
+\]
+The step \(-u\) identifies its destination with an opposite-row rung neighbor: for example, if the steps are read on \(B\) and \(u=B_i-A_i\), then \(B_{i+1}=B_i-u=A_i\). This contradicts injectivity. All other parts of the odd classification apply: a same-row double horizontal cut requires an integer horizontal projection equal to the half-integer \(m/2\); the adjacent, mixed, and distinct cross-type cases are excluded as in the [even-band argument](hadwiger_even_triangular_band_three_seams_20261210.md).
+
+With \(j=2\), the kink indices are \(4,0\) and the crack indices are \(1,2,3\), still disjoint. Thus the four-cut neighbor theorem includes \(m=5\), giving a lower bound of 12 there.
+
+**Hostile boundary.** A shared deleted cross edge hits both old crack packets, so a set-cover argument using only their supports does not prove the new result. The retained horizontal edge measures the relative phase of the two remaining equilateral patches and rules out exactly that alias. Neither the directional equality word (all threes) nor the lower bound is asserted to be geometrically attainable.
