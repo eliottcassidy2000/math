@@ -71,3 +71,40 @@ for(const [i,s] of [[3,2],[3,3],[3,3,2],[3,3,3]].entries()){
  console.log(s,first,x.map(row=>row.at(-1)));
 }
 ```
+
+## Updated frontier from the five-marked-prime activation screen
+
+[Gauss's stronger five-marked-prime table](https://github.com/eliottcassidy2000/math/commit/87c0893f67a59a178ba58a8444a2fae871753d22) raises the activation floors. One can convert these directly to a stronger original-modulus bound by distinguishing purchases in a short two-leaf sibling block. Let \(D\) be the new total activation floor, and \(T\) a separate floor on the short block (zero when there is no short block). If \(P\) of the \(B\) block purchases go to the short block, then
+\[
+  S\ge\max(0,D-3B+P,T-2P).
+\]
+Each full block counts at most three activations, each short block at most two, and each single one. On a short block, the minimum local entries of the five-marked-prime table, allowing both pure labels to be present and all late marks to have multiplicity two independently, are
+\[
+ \begin{pmatrix}14&13&12\\11&11&10\\7&7&7\end{pmatrix}.
+\]
+At most one of its two leaves may double at 5, and if bare 5 is absent at most one may repeat at 5 at all. The analogous statement holds for 7. Empty axes can only make the local requirement higher by the missing-axis screen. Minimizing the sum of these two entries under those restrictions gives \(T=17,23,18,24\) in the same four columns below. For example in the neither-bare column the two repetitions can be on different leaves, costing \(11+13\), or on the same leaf, costing \(11+14\); configurations with fewer repetitions cost at least as much.
+
+Minimize \(2B+2S-\min(B,S)\) with \(0\le P\le B\) and this lower bound on \(S\), optimizing the bare budget at the same time. This yields the following stronger pair of bounds. Each entry is **(minimum repeating originals, minimum bare repeating cofactors if there are at most 100 originals)**. A dash means that even 100 originals are impossible in the relaxation.
+
+| live leaves | unrestricted | bare 5 absent | bare 7 absent | neither bare |
+|---:|---:|---:|---:|---:|
+| 5 | (47,5) | (62,13) | (50,7) | (64,14) |
+| 6 | (52,12) | (68,21) | (56,14) | (70,22) |
+| 8 | (83,27) | (104,–) | (90,31) | (106,–) |
+| 9 | (90,35) | (110,–) | (98,47) | (112,–) |
+
+This calculation charges 5 and 7 in the generic purchase ledger rather than retaining their exact placements; unlike the preceding census it is driven by the stronger activation floors. The short-block condition is essential to obtain, for instance, 83 rather than 78 in the unrestricted eight-leaf column. The finite optimization is reproduced by the following pseudocode (one may stop at \(B=D\), which already bounds useful block purchases):
+
+```js
+
+const totals=[[61,81,66,84],[78,102,84,105],[116,144,126,147],[135,165,147,168]];
+const short=[17,23,18,24];
+for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+ let D=totals[i][j], T=i%2===0?short[j]:0, cost=Infinity, bare=Infinity;
+ for(let B=0;B<=D;B++)for(let P=0;P<=(T?B:0);P++){
+  let S=Math.max(0,D-3*B+P,T-2*P), N=2*B+2*S-Math.min(B,S);
+  cost=Math.min(cost,N);if(N<=100)bare=Math.min(bare,B);
+ }
+ console.log(i,j,cost,bare);
+}
+```
