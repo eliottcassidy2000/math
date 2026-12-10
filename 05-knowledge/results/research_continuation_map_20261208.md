@@ -466,3 +466,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Wild local frequency windows (December 10).** [Exact signed conductor energy](mixed_wild_critical_frequency_window_exact_20261210.md) (`726ef511`): finite width 1+max vₚ(e) controls wild interference, with exact separation of centers and a sharp L² criterion; pure p-power orders have a completely blind conductor-one band.
 
 - **Wild coefficient inversion (December 10).** [Exact top-band variance](wild_top_fourier_band_exact_marked_coefficient_inverse_20261210.md) (`39a4862f`): the top band reads last-digit deviations plus total mass; its kernel is explicit and vanishes for order p.
+
+- **Shifted wild-power construction (December 10).** [Exact minimum-support digit inverse](shifted_power_haar_exact_sparse_digit_constructor_20261210.md) (`144f908a`): before the first editable tail each discrepancy forces one slot; equal orders give a binomial sparsity law. Shifted ternary cubes always need at most two nonzero variables.
