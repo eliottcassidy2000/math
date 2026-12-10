@@ -23,3 +23,19 @@ the exact law for t≡0 mod p is
 Indeed smooth residues lift in p^(k−1) ways. In a singular chart count pairs of elements of pZ/p^k with product t. For v<k the two factors' valuations range over 1,...,v−1 for the first factor, each contributing (1−1/p)p^k possibilities; for v≥k, count the full zero-product fiber by the valuation of the first factor and subtract the two unit-axis contributions. This also works for k=1, when a singular residue contributes 1/p.
 
 In particular the density right on t=0 grows linearly with resolution k at a split intersection prime, not just by the factor two suggested by the mod-p density. For the tetrahedron–dodecahedron pair the split condition is that 3 is a square modulo p. The doubled regular term and the singular linear term are distinct. Neither implies that positive integer points fill the real height window.
+
+## The 29 seam splits one digit later
+
+[Euler's finite-prime comparison](https://app.slack.com/archives/C0CR5PHT4LR/p1796933988628779) identifies 29 as the only good prime above five that matches two distinct rational shapes that are not already matched over Q. At the octahedral–icosahedral pair, the depressed target is t=N−4/27. Choose critical inputs alpha and beta in Z_29 with
+    alpha²=−1/6, alpha≡13 mod 29;
+    beta²=−1/45, beta≡3 mod 29.
+The two intersecting points of the reduced line and conic lift separately to critical values plus and minus tau, where tau=(2alpha+beta)/9. Indeed beta+2alpha vanishes modulo 29, and
+    (beta+2alpha)(beta−2alpha)=29/45
+with the second factor a unit. Thus v_29(tau)=1, and more explicitly tau≡696 mod 841 (alpha≡303, beta≡612). The two singular centers differ already over the second digit, where their centered residues are 696 and 145.
+
+In each residue chart around a critical pair, use the Taylor identities
+    f(alpha+u)−f(alpha)=3a alpha·u²[1+u/(3alpha)],
+    g(beta+v)−g(beta)=3b beta·v²[1+v/(3beta)].
+The bracketed factors have analytic unit square roots on 29Z_29; absorbing them gives invertible coordinates. The resulting binary quadratic splits into independent linear forms over Z_29 because its mod-29 tangent cone splits (the line and conic intersect transversely). The two product charts therefore give the *exact* shifted law
+    N_k(t)=55/29+B_k(v_29(t−tau))+B_k(v_29(t+tau))
+for t≡0 mod 29 and k≥1, with B_k from above. In particular the centered target t=0 has density 55/29 at all k≥2, not growing with k. The growing densities have moved into the two separate second-digit classes. On any fixed rational target the valuation is finite: the nonzero critical values plus and minus tau are purely imaginary in the corresponding complex embedding and so are not rational. The large local density can still be engineered to any finite depth by choosing the integer target in a suitable residue class.
