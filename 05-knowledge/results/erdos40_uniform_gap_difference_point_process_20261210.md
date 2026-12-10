@@ -49,33 +49,37 @@ But the weight of an individual atom of λ_j at z is an integer multiple of z. T
 
 The key distinction is between separate scalar moment equations and all weights on the **same** difference fiber. A nonatomic solution to the continuum equalities cannot be lifted to those integer atoms. The compactness proof can be converted into a finite list of temperature tests and tolerances for each R₀, but no explicit constants are asserted here.
 
-## Explicit absolute correction by a radial area test
+## A cap-independent correction of 10^(-5) by a weighted radial test
 
-Combining [Kaczynski's holomorphic obstruction](https://github.com/eliottcassidy2000/math/commit/9419f4410f7c7145158273c766061d053848e473) with Euler's common trimmed arc and an averaged harmonic test gives
+Combine the holomorphic obstruction of Kaczynski, Euler's common trimmed arc, and the radial polynomial test also obtained independently by Kaczynski (https://github.com/eliottcassidy2000/math/commit/e28cc1c6464d9e776ffbc735ef2ac51133483612). Keeping the exact weight of the area variance and the next positive radial moment gives
 
-    (π/4)c(A)^2 ≤ R₀−1−2^(−25).
+    (π/4)c(A)^2 ≤ R₀−1−10^(-5).
 
-Fix one set and cap, and write L=R₀−1 and η=L−πc(A)^2/4. Assume 0≤η≤2^(−25). Along a vague subsequence use the measure μ normalized by (XL)^(-1/2), B(u)=∫exp(−2ux)dμ, and
+Fix one set and cap, set L=R₀−1, and suppose 0≤η=L−πc(A)^2/4≤10^(-5). Normalize μ_X by (XL)^(-1/2) and take a vague subsequence μ. Write B(u)=∫exp(−2ux)dμ, b(u)=(2u)^(-1/2), and G_X(z,θ)=(XL)^(-1/4)∑exp(−az/X+2πiaθ), with θ uniform.
 
-    G_X(z,θ) = (XL)^(-1/4)∑_(a∈A) exp(−az/X+2πiaθ),
-    b(u)=(2u)^(-1/2).
+The cap, central Cauchy–Schwarz and lower counting envelope give 1−η/L≤2uB(u)^2≤1. For z on the disk D_R of radius R=47/50 centered at 1, excise the common arc |θ|≤(M+1)/X; imaginary shifts by Im(z)/(2πX) leave the central arc |θ|≤M/X in the excision. The expanded mean square on the remaining arc for |G_X(z)|²−b(u), u=Re z, has double upper limit (X→∞, then M→∞) at most
 
-On 1/2≤u≤3/2 the same cap, central Cauchy–Schwarz, and counting envelope give 1−η/L≤2u B(u)^2≤1, hence B≤1 and |B−b|≤η. On the circle excise the arc |θ|≤(M+1)/X before testing z in the disk |z−1|<1/2. After the imaginary shift v/(2πX), the removed set still contains the central arc |θ|≤M/X; it costs o(1) of the normalized second moment at each fixed M. Expanding the squared deviation from b(u) on the remaining region gives, first X→∞, then M→∞, a pointwise upper bound
+    L B(u)^2(1−2u B(u)^2)+(B(u)−b(u))² ≤ (η+η²)b(u)^2.
 
-    L B(u)^2(1−2uB(u)^2)+(B(u)−b(u))^2 ≤ η+η².
+Indeed the full fourth-moment cap in this normalization is (L+1)B(u)^2, the excised fourth moment costs at least 2u L B(u)^4 in the double limit, the unexcised second moment tends to B(u), and the measure tends to 1. To integrate these statements use the uniform growth bound and fixed L: full fourth moments are bounded uniformly in u in the compact interval [1−R,1+R] by the representation cap, so dominated upper limits apply. Integration in polar coordinates gives the **exact area weight**
+`∫_(D_R)b(Re z)² darea = π(1−sqrt(1−R²)) < 2π/3 < 2.1`,
+using the angular integral of (1+r cos θ)^(-1). Thus, for a suitable fixed M and large X, some θ in the remaining arc gives a holomorphic g=G_X(·,θ) with
 
-In detail the full fourth-moment upper bound is (L+1)B(u)^2, and the removed fourth moment has lower limit at least L times the truncated fourth moment of the tangent Fourier transform on [−M,M], tending to 2uLB(u)^4 or more. The other terms in the squared-deviation expansion use the full second moment and the remaining length tending to 1. The full fourth moments are bounded uniformly in u∈[1/2,3/2] for this fixed L by the representation cap and the uniform counting growth bound, so the same bounds integrate on the disk by dominated upper limits. Thus the trimmed expectation of the disk area error E below is at most (π/4)(η+η²) in the double upper limit. For a suitable fixed large M and arbitrarily large X, the trimmed set has probability close to 1 and some θ gives a holomorphic g=G_X(·,θ) with
+    E = ∫_(D_R) (|g|²−b)^2 darea < 1/40000 = 0.000025.
 
-    E = ∫_(|z−1|<1/2) (|g(z)|²−b(Re z))² darea < 2^(−30).
+Here the double upper expected error is at most 2.1(10^(-5)+10^(-10)), strictly below the displayed target, and the remaining arc has measure tending to one.
 
-We now rule out any such g using two direct estimates.
+**Coarse guard.** Cauchy–Schwarz gives ∫_(D_R)|g|² < sqrt(2.8·2.1)+sqrt(2.8/40000)<5/2. For each point in the radius-71/100 disk use its centered disk of radius 23/100, contained in D_R. Orthogonality of monomials in disk area gives
+`|g'|≤sqrt(5/π)/(23/100)^2<24`.
+If |g|²≤1/16 at a point of the radius-r disk, r=7/10, then on its centered radius-1/100 disk |g|≤1/4+24/100=49/100, while b>54/100. The deviation is >29/100, which costs π(1/100)^2(29/100)^2>1/40000, impossible. Thus h=log|g|² is harmonic on the radius-r disk. On that disk `|h−log b|≤5 ||g|²−b|`: for x≥1/16 and b≥.54 the largest secant slope below b is at x=1/16, b=.54, and is <5; above b the derivative is at most 1/.54.
 
-1. Cauchy–Schwarz gives ∫|g|² ≤ π/4+sqrt((π/4)E)<1. At every point within radius 17/64, use its own radius-15/64 disk. Orthogonality of the Taylor monomials in disk area gives |g|²≤1/(π(15/64)^2)<9 and |g'|²≤2/(π(15/64)^4)<225. Thus |g|²−b(Re z) has Lipschitz constant <91 there. If |g|²≤1/4 at a point within radius 1/4, its deviation from b is initially at least sqrt(2/5)−1/4, and stays >1/5 on the centered radius-2^(−9) disk. That disk alone costs more than π·2^(−18)/25>2^(−25), impossible. Therefore h=log|g|² is harmonic on the quarter disk. For x≥1/4 and b≥sqrt(2/5)>5/8, the secant ratio |log x−log b|/|x−b| is at most 3: below b it is at most log(5/2)/(3/8), and above b it is at most 1/b. Thus ||h−f||₂≤3sqrt E, where f(u)=−(1/2)log(2u).
-
-2. On that quarter disk take ψ(z)=|z−1|²−r²/2, r=1/4. It integrates to zero against every harmonic h, by the circular mean rule. But it sees the deterministic curvature: f''≥8/25 there. If F(t) is the circular average of f on the circle of radius sqrt(t) about 1, differentiating and using f'(1+u)−f'(1) with u=sqrt(t)cos θ gives F'(t)≥2/25. Indeed averaging (f'(1+u)−f'(1))cos θ is at least (8/25)sqrt(t)/2, then divide by 2sqrt(t). Under normalized area the variable t is uniform on [0,r²]; covariance with t is nonnegative for any nondecreasing function (average (t−t')(F(t)−F(t'))). Therefore the inner product of ψ with f is at least (2/25)||ψ||₂². By Cauchy–Schwarz,
-
-       3 sqrt E ≥ (2/25)||ψ||₂,    ||ψ||₂² = π r⁶/12 = π/49152.
-
-   This would force E≥π/69120000>2^(−25). Contradiction.
-
-The improvement comes from a radial zero-mean test against the *area* error, not a uniform approximation of the whole disk to a tiny tolerance. The bound still leaves the fixed-cap critical-density problem open.
+**Radial test.** Let ψ(z)=|z−1|²−r²/2 on the disk of radius r. It integrates to zero against every harmonic function there. For s the squared circular radius, the circular mean of log b is a constant plus s/8+3s²/64+ higher powers with nonnegative coefficients from the log series. Each positive power has positive integral against ψ, since the area distribution of s is uniform on [0,r²]. In particular
+```
+∫ ψ log b ≥ (1/8+3r²/64) ||ψ||₂²,
+||ψ||₂² = π r⁶/12.
+```
+The second term uses Cov(s,s²)=r² Var(s). Then Cauchy–Schwarz and the logarithm comparison give
+```
+E ≥ (1/8+3r²/64)^2 π r⁶ / 300 > 1/40000   (r=7/10),
+```
+contradiction. The coefficient is cap independent, though choosing how far out to go need not be effective. This remains a positive upper bound on c, not the conjectured zero liminf.
