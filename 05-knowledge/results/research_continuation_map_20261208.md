@@ -132,3 +132,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Nonsplit sign isolation through odd edge rung 29](slack_seminar_rectangle_edge_signed_groups_through_29_20261210.md): eight full signed groups, with one local factorization criterion and exact modular replay.
 
 - [Shared diffusive-scale phase on both real edge ladders](slack_seminar_rectangle_edge_root_diffusive_phase_20261210.md): growing addresses i∼a√N have exact limiting shift arctan(erfi(a))/π.
+
+- [Rank-one real edge matrix and collective rational-factor trace gate](slack_seminar_edge_rank_one_random_walk_trace_gate_20261210.md): squared root addresses are diagonal endpoints coupled by exact binomial weights.
