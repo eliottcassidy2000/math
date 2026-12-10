@@ -600,3 +600,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Mixed cubic–quadratic critical shells (December 10).** [All critical depths for two pure and two perturbed cubes](pollock_two_pure_two_perturbed_all_critical_depths_20261210.md) (`cd799029`): central mean valuation versus outer nonsplit parity; exact three-digit recursion.
 
 - **Joint Artin minimal carriers in every degree (December 10).** [Betti recurrence, tensor product, and subgroup restriction](absolute_shtuka_all_degree_minimal_finite_carriers_20261210.md) (`3dc401fb`): exact finite class transport and polynomial growth for elementary abelian marks; analytic image open.
+
+- **Four-cubic Airy classification (December 10).** [Arbitrary coefficients and signed Chebotarev records](pollock_four_cubics_airy_classification_all_parameters_20261210.md) (`89bc8e86`, `d8dfd71d`): nonpure type b³/a; pure slots contribute cubic-character signs, with diagonal (1,1,1,2) record powers 5/3 and −1.
