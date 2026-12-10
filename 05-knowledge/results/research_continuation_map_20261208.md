@@ -958,3 +958,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Rank-conditioned Ferrers tail transform](shannon_ferrers_rank_conditioned_atom_palm_transform_20261210.md): a far terminal jump reduces the entire wing record by one dimension and distinguishes the odd wings at a common rank.
 
 - [Exact Ferrers variance and seam covariance](shannon_ferrers_exact_variance_and_seam_agreement_covariance_20261210.md): two kernel witnesses give the finite variance and the location-dependent diagonal agreement kernel.
+
+- [Ferrers Fourier rectangles](shannon_ferrers_fourier_rectangle_noise_geometry_20261210.md): coefficientwise domination pins the full spectral support, noise scale, and effect of deterministic entry resampling.
