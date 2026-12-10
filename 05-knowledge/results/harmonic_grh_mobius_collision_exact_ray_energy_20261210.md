@@ -43,3 +43,14 @@ Thus one band has continuum volume (log 2) times this ray energy, and there are 
 For the unweighted square the same bounded slice variation proof gives ray energy 2(3−4 log 2): equivalently integrate 2(2−1/u)² over 1/2≤u≤1. More generally the leading cross energy for two weights is the inner product of their ray profiles, by polarization. An example of a nonzero symmetric ray-null weight is
     w=(x∂_x−y∂_y) Ψ,  Ψ(x,y)=(x−y) h(x)h(y),
 with a nonzero smooth h supported in (1,2). The differential is the derivative in log x along xy=s, so its ray integral is exactly zero. Unlike antisymmetrizing a summand, this weight is symmetric and does not trivially cancel each ordered pair. The obstruction and its repair are both in the actual Möbius box at long time. Applying the repair without changing the fixed-character prime identity, or proving the remaining signed pointwise estimate, is still open.
+
+
+## The minimum symmetric separable signed repair has rank three
+
+The ray constraint can be tested by a one-dimensional Mellin transform. Write \(F_i(s)=\int_0^\infty f_i(x)x^s\,dx\) for compactly supported factor rows. For a separable symmetric weight \(w=\sum_i \epsilon_i f_i\otimes f_i\), the Mellin transform of R_w is \(\sum_i \epsilon_i F_i(s)^2\), by changing variables u=xy. The transforms are entire. If the real symmetric rank is one or two, this sum can vanish identically only for the zero weight: in rank two factor the sum of two squares (over the complex numbers) and use the absence of zero divisors among entire functions and injectivity of the Mellin transform. This rules out a nontrivial rank-one or rank-two real symmetric repair. Allowing positive semidefinite weights of any rank does not help, since the sum at real s is then a sum of nonnegative real squares.
+
+Rank three is attained. For a nonzero compactly supported smooth f let D=x∂_x and take
+    w=(D²f)⊗f + f⊗(D²f) − 2 Df⊗Df.
+This equals (x∂_x−y∂_y)²(f(x)f(y)); its ray integral vanishes by two integrations along log x, and it is symmetric. The three factor rows f,Df,D²f are linearly independent: a dependence would give a nonzero constant-coefficient polynomial times the entire Mellin transform of f identically zero. The displayed coefficient matrix on those three rows is invertible, so its symmetric rank is exactly three. This is the minimum number of separable symmetric directions that cancels the coherent collision energy without using an identically antisymmetric row.
+
+There is also a sharp structural limitation: ray-nulling annihilates every continuum product-only test \(\int w(x,y)F(xy)\,dx\,dy\), since that test pairs F with R_w. Thus it cannot preserve an originally nonzero radial main term of the fixed prime identity by itself. It is a filter for the part of the kernel not fixed by the product observable; the radial term still needs an arithmetic cancellation method.
