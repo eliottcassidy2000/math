@@ -32,3 +32,12 @@ Pure slots are constant on a cube coset in this calculation. Their normalized va
 ## Higher conductors
 
 A nonpure complete sum at primitive conductor \(p^j\) has absolute value \(\le2p^{j/2}\) by the simple stationary points. A pure sum is \(p\) at \(j=2\), and has the exact size recursion \(S_j=p^2S_{j-3}\) at \(j\ge3\) from the zero input branch, so its normalized magnitude is at most \(2p^{-j/3}\). With \(m\le3\) pure slots the \(j=2\) term is \(O(p^{-2})\), and the remaining primitive conductor terms total \(O(\sum_{j\ge3}p^{-j(1-m/6)})=O(p^{-3/2})\). When every slot is pure the origin is the sole singular ball and restores \(p^{-1}s_p(N/p^3)\) precisely when \(p^3\mid N\), replacing the single residue contribution \(p^{-3}\) at zero. Iteration gives the uniform first-order term above.
+
+## A pure cubic with both a growing maximum and a vanishing minimum
+
+For \(x_1^3+x_2^3+x_3^3+2x_4^3\), the all-pure rule gives \(D_p=6\) when \(2\) is a cube at a split prime, \(-3\) at the other split primes, and \(0\) at inert primes. The three fixed Chebotarev densities for the splitting field of \(x^3-2\) are \(1/6,1/3,1/2\), respectively. On the identity class the local maximal first-order reward is \(7/p\); on the two three-cycles it is 0; on the transpositions it is \(1/p\). For the minimum only the three-cycles matter: impose \(p\mid N\) but \(p^3\nmid N\) for loss \(3/p\). Consequently for the product \(S_{>P}\) over sufficiently large primes, through height \(X\),
+\[
+  \max S_{>P}(N)\asymp_P(\log\log X)^{5/3},\qquad
+  \min S_{>P}(N)\asymp_P(\log\log X)^{-1}.
+\]
+Indeed cap the absolute large-prime tail at \(p>\log X\) using the prime divisor budget and summable errors; apply Chebotarev Mertens to local envelopes through this cutoff. Conversely prescribe residues mod \(p^3\) through \(c\log X\) with small fixed \(c>0\) (unit, singly divisible, or cube-divisible as appropriate to the class). CRT gives an integer below \(X\), and the tail past this cutoff cannot alter the bounded-factor comparison. This example distinguishes the occurrence of a divisibility bias from its sign.
