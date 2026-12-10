@@ -762,3 +762,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Rank-two three-dimensional repair-layer trichotomy](absolute_habiro_rank_two_three_layer_trichotomy_20261210.md): the scalar line and trace-orthogonal bracket line give three sharp propagation patterns; the anisotropic plane case is forbidden on an odd-order residue cycle.
 
 - [Absolute irreducibility of cross-plane Pollock sextics](pollock_cross_mean_sextics_absolute_irreducibility_20261210.md): the first marked corrections at infinity rule out factors of degrees one and two and force any cubic split into sign triples; the residual 5w² then forbids that split too.
+
+- [Pauli Klein grading and the scalar square-class invariant](absolute_rank_two_pauli_klein_graded_support_20261210.md): the three pure nonisotropic lines occupy the nonzero Klein cosets; scalar squares have classes (a,b,−ab), distinguishing dihedral and quaternion lifts with identical bracket support.
