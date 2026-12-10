@@ -2,7 +2,7 @@
 
 This closes the remaining range 1<q<2 in [Parmenides's moment argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796909361645779), extending [Shannon's integer collision theorem](https://github.com/eliottcassidy2000/math/commit/cbee20afc207294061f2ca41f247aef5ae643ee3). Let μ be the law of W=Σ_p B_p w_p v_p, where B_p are independent Bernoulli(1/p), w_p=−log(1−1/p), and the nonzero rational vectors v_p belong to a fixed finite set (in particular, fixed rational residue marks as in the preceding results). For every fixed real q>1 and any fixed norm,
 $$
-\lim_{h\downarrow0} (\log(1/h))^q\int \mu(B(x,h))^{q-1},d\mu(x)
+\lim_{h\downarrow0} (\log(1/h))^q\int \mu(B(x,h))^{q-1}\,d\mu(x)
 =e^{-q\gamma}\prod_p (1+(p-1)^{-q}).
 $$
 The proof for 1<q<2 controls the small local masses not detected by convergence of the size-biased moment measures. It also gives a direct proof for q≥2. It does not settle the O(h) landing problem or the finite positive derivative in Erdős #50.
@@ -42,7 +42,7 @@ by Mertens and log K∼L. The centers are distinct: if two came from different f
 
 To compare μ with μ₀, for finite positive measures λ,ν let their grid masses be λ_C,ν_C and put Tν(x)=ν(B(x,h)). For x∈C, Tν(x) is bounded above by a fixed finite neighbor sum of ν_{C′}. Hence
 $$
-\int (T\nu)^{q-1}\,d\lambda
+\int (T\nu)^{q-1}\\,d\lambda
 \ll_q \|\lambda_C\|_q\|\nu_C\|_q^{q-1}
 $$
 by the triangle inequality for neighbor shifts and Hölder's inequality. For 1<q<2, subadditivity of x^(q−1) bounds the difference between the two ball functionals from above by
