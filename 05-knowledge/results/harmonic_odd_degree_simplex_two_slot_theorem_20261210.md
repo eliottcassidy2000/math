@@ -20,7 +20,13 @@ If a fibre has an affine line component it has v=αu+β (neither vertical nor ho
     p+1−(D−1)(D−2)√p > D+2(D−1),
 since we discard at most D points over infinity and two per node. At B=0, use (0,0), regular because f'(0)=(−1)^r(r!)² is a unit. Every regular pair lifts in one coordinate for every a; approximating p-adic inputs by nonnegative integers proves the modular assertion.
 
+### Exactly what splits in the zero fibre
+
+At the good primes above, the singular points of the zero fibre are precisely (u,−u) with f'(u)=0: distinct critical values force that matching. All are nodes, so one branch is the line u+v=0 and the other lies on the residual curve. That residual degree-(D−1) curve is smooth at every such point and elsewhere. It is geometrically irreducible, since any two positive-degree components would meet by Bézout and violate smoothness. Thus the exceptional fibre is exactly a line and a smooth plane curve, meeting transversely at the D−1 derivative roots. Frobenius permutes those intersection points but does not control the existence of a regular point on the line. This separates the geometry of gluing from the arithmetic obstruction to lifting.
+
 ## Degree five: the exact small-prime correction
+
+Euler [independently posted the same exact degree-five classification](https://app.slack.com/archives/C0CR5PHT4LR/p1796888502952169), with a more detailed singularity argument at 29. The new extension here is uniform in every fixed odd degree at good large primes.
 
 Here f(u)=u(u²−1)(u²−4), f'=5u⁴−15u²+4. At a critical point with t=u², 5t²−15t+4=0 and f(u)²=(116t+16)/25. For p≥7 other than 29, the two t's are distinct and nonzero, f(u)≠0, and their squared values are distinct. The large-prime estimate is automatic for p≥173. The following complete bounded check handles the remainder including p=29:
 ```python
