@@ -6,14 +6,15 @@ const mod=x=>((x%P)+P)%P;
 function pow(x,e,p=P){let y=1;for(;e;e=Math.floor(e/2),x=x*x%p)if(e%2)y=y*x%p;return y;}
 function order(x,m){let y=1,k=0;do{y=y*x%m;k++;}while(y!==1);return k;}
 const root=Array.from({length:P-2},(_,i)=>i+2).find(x=>order(x,P)===P-1);
-function rank(A){
+function rank(A,pp=P){
+ const md=x=>((x%pp)+pp)%pp;
  A=A.map(r=>r.slice());let i=0;
  for(let j=0;j<A[0].length;j++){
   const k=A.findIndex((r,h)=>h>=i&&r[j]);if(k<0)continue;
-  [A[k],A[i]]=[A[i],A[k]];const c=pow(A[i][j],P-2);
+  [A[k],A[i]]=[A[i],A[k]];const c=pow(A[i][j],pp-2,pp);
   for(let h=i+1;h<A.length;h++)if(A[h][j]){
-   const z=A[h][j]*c%P;
-   for(let a=j;a<A[0].length;a++)A[h][a]=mod(A[h][a]-z*A[i][a]);
+   const z=A[h][j]*c%pp;
+   for(let a=j;a<A[0].length;a++)A[h][a]=md(A[h][a]-z*A[i][a]);
   }i++;
  }
  return i;
@@ -82,3 +83,21 @@ for(const [p,n] of [[2,1],[2,2],[2,3],[2,4],[3,2],[3,3],[5,2]]){
  }
 }
 console.log(JSON.stringify({modulus:P,checked,intersections,actions}));
+
+let divisibility=0;
+for(const [p,n] of [[2,1],[2,2],[2,3],[2,4],[2,5],[3,1],[3,2],[3,3],[3,4],[5,1],[5,2],[5,3],[7,1],[7,2]]){
+ const N=p**n,X=Array.from({length:N},(_,i)=>i);
+ for(let rep=0;rep<3;rep++){
+  const f=new Set([0]);
+  for(let i=0;i<(p===2?n-1:n);i++){
+   let u=1+(Math.imul(rep+19,25513+i*53)>>>0)%(p**(n-i)-1);
+   if(u%p===0)u++;f.add(u*p**i);
+  }
+  const M=X.map(x=>X.map(y=>Number(f.has(x*y%N))));
+  const expected=(p**(n+1)+(n%2?p:1))/(p+1);
+  assert(rank(M,p)===expected,"p-primary nonunit count");
+  if(p===5||p===7)assert(rank(M,p-2)===N-1,"tame torsion count");
+  divisibility++;
+ }
+}
+console.log(JSON.stringify({divisibility}));
