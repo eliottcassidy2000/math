@@ -1,0 +1,23 @@
+# An effective subtraction cutoff even on flat population charts
+
+2026-12-10. **Proved.** Extends the [strict Schur cutoff](https://github.com/eliottcassidy2000/math/commit/57590ec021ed80a4bd7cae2738466faa57d523d0) and turns the compactness step of [Gauss's bounded-deficit semilinearity theorem](tournament_bounded_deficit_marked_population_semilinear_families_20261210.md) into a finite rational computation. It covers the flat case δ=0 without assuming the outside quadratic is positive. This is an effective cutoff for **ray populations**; it does not on its own compute the minimal marked-tournament witnesses.
+
+Let Q be a rational copositive matrix on R coordinates, q(x)=xᵀQx, and fix a finite rational budget B≥0. For every realized pair (I,J) of support and tight set of a normalized zero p≥0, Σp=1, q(p)=0, choose an even integral v≥0 whose support is I and with Qv zero on J. The existence and finite rational enumeration are as in the original argument: solve the linear equations and the strict inequalities defining the support and tight set, select a rational solution, then scale. At a copositive zero, Qv≥0 and q(v)=0. Say v is subtractable from x if v≤x and vᵀQx=0.
+
+**Theorem.** There is a computable bound N=N(Q,B,alphabet) such that every integral x≥0 with q(x)≤B and Σx>N has some subtractable v. Hence the finite core populations and compatible direction sets in the ray-level semilinear decomposition can be obtained by finite exact arithmetic.
+
+## Freeze only the bounded coordinates
+
+Choose an integer V≥1 at least the largest coordinate of any alphabet vector. For each coordinate specify either an exact small value in {0,…,V−1} or the condition x_i≥V. These are finitely many cells even if the quadratic has flat directions. The support is constant within a cell. For each alphabet vector, v≤x is constant there, and vᵀQx=0 is also constant: Qv≥0, so equality asks only whether every coordinate in its positive support is zero. Discard cells that permit a subtraction.
+
+On each remaining cell there cannot even be an unbounded sequence of **real** points with q(x)≤B. Otherwise normalize such a sequence by its total n and pass to a limit p on the simplex. It is a zero. If a coordinate j outside its tight set J belonged to the cell's fixed support, x_j≥1 in that cell. Moving one unit from j to any i in I stays in the nonnegative orthant. Its quadratic change is 2[(Qx)_i−(Qx)_j]+O(1), a strictly negative multiple of n at leading order. This contradicts copositivity and q(x)≤B. Thus the cell support is contained in J. Every coordinate in I grows linearly, so the chosen vector for (I,J) is a valid subtraction, another contradiction.
+
+## Compute each blocked cell's last possible total
+
+For a blocked cell and a prescribed real total n, minimize q on that cell with Σx=n. The feasible set is compact when nonempty. Enumerate which of the coordinates constrained by x_i≥V sit at their bound V; the small coordinates and these bound coordinates are frozen. On the other coordinates F, a minimum satisfies the rational linear system
+    (Qx)_i=t  (i in F),    Σx=n.
+When F is empty the total is fixed. Otherwise, solve the system with n as a parameter. The parameters n with a feasible stationary solution on that chart form a rational interval or a point, by projection of the associated linear inequalities. On an interval choose an affine rational representative of the linear system, without requiring that representative itself to meet the inequalities. All stationary representatives at a fixed n give the same quadratic value: their difference is supported on F, has zero total, and its pairings with the two gradients vanish. Evaluating the affine representative therefore gives a rational quadratic in n for the value of **every feasible** stationary point on that chart.
+
+Take the minimum of those feasible candidate quadratics; an actual minimum occurs among them. For each chart intersect its feasible interval with the inequality that its quadratic be ≤B. The previous paragraph guarantees every such sublevel interval is bounded above. Their maximum right endpoint across all blocked cells gives N, with integer rounding if desired. No strict curvature or nonsingular stationary matrix is required.
+
+Finally enumerate x of total at most N, and retain only compatible alphabet directions (pairwise Q-orthogonal and Q-orthogonal to the core). Subtractions preserve q and terminate at one of these bounded cores. Conversely additions within each compatible family preserve q exactly. This is a finite, albeit not complexity-efficient, way of obtaining the ray-level families in every bounded deficit band, including cases like the six-mask flat sector.
