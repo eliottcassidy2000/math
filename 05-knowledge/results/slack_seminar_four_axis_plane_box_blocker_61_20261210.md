@@ -47,3 +47,44 @@ for(let a=1;a<8;a++)for(let b=1;b<8;b++)for(let c=1;c<8;c++)for(let d=1;d<8;d++)
 if(missed||missedBase!==196||Math.min(...privateBoxes)!==8)throw Error("box check");
 console.log(T.length,missedBase,missed);
 ~~~
+
+## A more symmetric 61-site construction: the Frobenius rails
+
+The seven starting lines can instead be the torus orbit
+\[
+(x,xt,xt^2,xt^4),\qquad x\in\mathbb F_8,\quad t\in\mathbb F_8^\times.
+\]
+The 50 sites miss the same number of boxes, but the missing boxes now have a concise formula. For directed normal coefficients \(A,B,C,D\ne0\), normalize the first two via \(x'=Ax,\ t'=(B/A)t\). The last two coefficients become \(C A/B^2,\ D A^3/B^4\). The only exceptional normalized pair is \((1,1)\). There the first trace bit is zero and the other three bits have odd parity. Indeed
+\[
+\operatorname{Tr}(xt)+\operatorname{Tr}(xt^2)+\operatorname{Tr}(xt^4)
+ =\operatorname{Tr}(x)\operatorname{Tr}(t).
+\]
+The 49-normal replay below establishes that these are all the missing masks, explaining the count \(49\cdot4=196\).
+
+A local repair can stay entirely on the plane \(x_1=0\). Parametrize the exceptional normals by \(a=B,\ b=C\), so \(D=b^3/a^2\). The finite condition becomes: the marked triples \((y,z,w)\) must realize each of \(001,010,100,111\) under \((\operatorname{Tr}(ay),\operatorname{Tr}(bz),\operatorname{Tr}((b^3/a^2)w))\), for all \(a,b\ne0\). Eleven sites suffice, in indices \(64y+8z+w\):
+\[
+4,24,117,167,215,226,315,329,366,398,448.
+\]
+Thus the mixed patch is not only smaller than the Cartesian product budget, but can preserve the first-axis trace of every missed reading exactly.
+
+~~~js
+function mul(a,b){let z=0;while(b){if(b&1)z^=a;a<<=1;if(a&8)a^=11;b>>=1}return z;}
+const sq=a=>mul(a,a), tr=a=>a^sq(a)^sq(sq(a));
+const inv=a=>{for(let i=1;i<8;i++)if(mul(a,i)===1)return i;throw Error("zero");};
+const target=(1<<1)|(1<<2)|(1<<4)|(1<<7);
+for(let c=1;c<8;c++)for(let d=1;d<8;d++){
+  let seen=0;
+  for(let x=0;x<8;x++)for(let t=1;t<8;t++){
+    const a=tr(x), b=tr(mul(x,t)), e=tr(mul(mul(x,c),sq(t))), f=tr(mul(mul(x,d),sq(sq(t))));
+    seen|=1<<(8*a+4*b+2*e+f);
+  }
+  if((65535^seen)!==(c===1&&d===1?target:0))throw Error("exception");
+}
+const add=[4,24,117,167,215,226,315,329,366,398,448];
+for(let a=1;a<8;a++)for(let b=1;b<8;b++){
+  const c=mul(mul(b,sq(b)),inv(sq(a)));
+  let seen=0;
+  for(const x of add)seen|=1<<(4*tr(mul(a,x>>6))+2*tr(mul(b,(x>>3)&7))+tr(mul(c,x&7)));
+  if((seen&target)!==target)throw Error("patch");
+}
+~~~
