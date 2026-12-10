@@ -31,7 +31,7 @@ As in the squared-gate proof,
  \mathfrak S=\sum_\gamma ((3/2)^2+\gamma^2)^{-1}
        =\tfrac23\Lambda'/\Lambda(2).
 \]
-For this narrower gate use the elementary strengthening \(\Lambda'/\Lambda(2)<0.230\). One rational check uses the alternating beta series through denominator \(61\) for an upper bound on \(L'(2)\) and through \(59\) for a lower bound on \(L(2)\), giving respectively \(L'(2)<0.0822\), \(L(2)>0.9158\). (The derivative starts with zero at denominator 1 and positive at denominator 3, so at denominator 61 use the next denominator 63 for the positive last term if using an alternating upper bound; the same \(0.0822\) bound holds there.) Combine \(.5(\log(4/\pi)+2-\gamma-2\log2)<0.140\) with these inequalities, or use the sharper bound \(0.1391\) for that gamma-plus-conductor term to verify \(0.230\) with room. The logarithms can be bounded by their elementary atanh series. It follows that \(\mathfrak S<23/150\). Pairing conjugate zeros gives \(\gamma^2>2/\mathfrak S-9/4\), and therefore
+For this narrower gate use the elementary strengthening \(\Lambda'/\Lambda(2)<0.230\). The alternating beta series through denominator \(63\) gives the upper bound \(L'(2)<0.0822\), and through denominator \(59\) gives the lower bound \(L(2)>0.9158\). The gamma-plus-conductor term \(\tfrac12(\log(4/\pi)+2-\gamma-2\log2)\) is less than \(0.1391\). These give \(0.230\) with room. The logarithms can be bounded by their elementary atanh series. It follows that \(\mathfrak S<23/150\). Pairing conjugate zeros gives \(\gamma^2>2/\mathfrak S-9/4\), and therefore
 \[
  \sum_\gamma |M(-i\gamma)|
  \le4\sum_\gamma\gamma^{-2}
