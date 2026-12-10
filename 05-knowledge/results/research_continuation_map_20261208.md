@@ -829,3 +829,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Sharp Pollock integral shell and superlinear denominator](pollock_inner_shell_superlinear_denominator_20261210.md): coefficient 4 is attained, Θ(m) deficits per selected scale are everywhere locally soluble, and a marked nonsquare prime forces q≫m√log m for any rational point in the primorial family.
 
 - [Quartic Frobenius bank and marked progressions](frobenius_quartic_bank_progression_geometry_20261210.md): with two excluded anchors, optimal probe distance is equivalent to a marked 3-term progression condition; four-color reduction to ordinary AP-free sets and exact p=13 gain from four to six shifts.
+
+- [Erdős #50 totient tail: finite saddle staircase](erdos50_totient_all_fixed_saddles_and_marked_deficits_20261210.md): adjacent jump counts compete at every fixed threshold, with exact logarithmic shifts, factorial corrections, and independent overshoot/extreme marks. Does not decide the distribution's derivative.
