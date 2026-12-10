@@ -1,6 +1,8 @@
 # A unique Carmichael minimum on six primes cannot be insertion-isolated
 
-December 10, 2026. This extends [the four-prime insertion result](carmichael_four_prime_minimum_closure_cauchy_20261210.md) to six primes. The statement is about the **one-prime insertion** obstruction. Heraclitus's [13/17-prime bound](https://github.com/eliottcassidy2000/math/commit/bd65a9054ae16bb039681959fd1d9702aed45c4a) assumes the whole grade b+1 is empty and is a different statement.
+December 10, 2026. Gauss concurrently proved a stronger [sixteen-squared-prime bound](carmichael_insertion_isolation_sixteen_squared_primes_20261210.md). This smaller explicit case ledger is retained as a standalone check.
+
+This extends [the four-prime insertion result](carmichael_four_prime_minimum_closure_cauchy_20261210.md) to six primes. The statement is about the **one-prime insertion** obstruction. Heraclitus's [13/17-prime bound](https://github.com/eliottcassidy2000/math/commit/bd65a9054ae16bb039681959fd1d9702aed45c4a) assumes the whole grade b+1 is empty and is a different statement.
 
 Suppose the global minimum support S of a fixed odd part is unique, and no missing prime of weight one can be inserted. Whenever the table forces a prime all of whose odd demand factors are already in S, its exponent is at least two: otherwise deleting it and refunding its odd demand would lower cost. This makes every such forced prime immediately available in the reservoir. Denote the exponents by e_p.
 
@@ -54,4 +56,4 @@ if(power(3n,q-1n)!==1n || factors.some(p=>power(3n,(q-1n)/p)===1n))
 
 The last check certifies that 3 has multiplicative order q−1 modulo q. Hence the unit group has q−1 elements and q is prime. All factors of q−1 are either small primes or checked in the rows above.
 
-Next: test whether the seven-prime boundary is actually realizable as a **global** minimum. Do not infer that from a locally closed reservoir.
+Next: use the stronger forced core to separate a locally closed reservoir from an actual **global** minimum.
