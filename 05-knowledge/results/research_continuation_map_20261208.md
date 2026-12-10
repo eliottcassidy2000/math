@@ -801,3 +801,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Cyclotomic ray realization at every phase order](cyclotomic_ray_partition_realization_all_phase_orders_20261210.md): Kummer-selected tame primes over Q(ζ_w) realize every finite graph or partition phase board in actual ray class fields; all divisor readouts use the same primes, and explicit order-eight choices are supplied.
 
 - [Programmable tame inertia and equal-discriminant families](cyclotomic_programmable_ray_inertia_20261210.md): arbitrary marked finite abelian quotients and every deletion map on one prime bank, using at most one balancing prime; same-order, same-exponent types occur in arbitrarily large families with identical tame relative discriminants.
+
+- [Erdős #40: difference atoms and weighted radial gap](erdos40_uniform_gap_difference_point_process_20261210.md): discrete difference fibers rule out fixed-cap saturation; keeping the exact disk weight and the second radial moment gives the absolute explicit correction 10^(-5) below the R₀−1 Abel ceiling.
