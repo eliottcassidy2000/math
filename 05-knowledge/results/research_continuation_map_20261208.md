@@ -102,3 +102,9 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Simplex bootstrap and exact shadows](slack_seminar_simplex_bootstrap_facet_rank_20261209.md): inverse dynamic and static budgets, with the exact facet seed threshold.
 - [Five- and six-sparse BCH witnesses](slack_seminar_five_six_sparse_bch_4_to_20_20261210.md): verified every degree 4–20 using a trace-quadratic tap construction.
 - [Three-sparse Hamming doubling barrier](slack_seminar_three_sparse_hamming_doubling_kernel_barrier_20261210.md): at most 3s+6 pure kernel rows in any sparse basis.
+- [First Hamming line-versus-global gap](slack_seminar_hamming_8x8_first_peeling_ml_gap_20261210.md): 35 erasures, exact finite replay, and punctured bilinear geometry.
+- [Second Hamming stopping geometry](slack_seminar_hamming_tensor_second_stopping_shape_20261210.md): 24-hole affine rectangles and the doubled six-cycle.
+- [Residual weave trust budget](slack_seminar_cube_graph_residual_weave_trust_budget_20261210.md): 13 and 14 trusted sites are optimal for residual distances 28 and 32.
+- [Balanced sparse tensor boundaries](slack_seminar_tensor_probe_balanced_boundaries_20261210.md): mixed chart exponents and sharp leading constants.
+- [Sparse BCH through distance twelve](slack_seminar_sparse_bch_distance_8_10_12_20261210.md): 32 checked cyclic and extended witnesses.
+- [Named binary pairwise probes](slack_seminar_binary_named_pairwise_all_distances_20261210.md): exact direct-read interpolation at all distances.
