@@ -28,15 +28,15 @@ This defines a group action preserving $\alpha$. This elementary sector $F$ is i
 For each long $i$ put $j=j(i)$ and use the two augmentation-zero residues of
 $$
 A_i=X_{\epsilon_j}+X_{\epsilon_j+\epsilon_i}-U_j,
-\qquad B_i=U_j-2X_{\epsilon_j}.
+\qquad C_i=U_j-2X_{\epsilon_j}.
 $$
-They span a two-dimensional plane in $F/2F$. The generator $g_i$ sends $A_i$ to $A_i+B_i$ mod 2 and fixes $B_i$, and all other generators fix both residues. In particular the diagonal $U_i$ coordinate is absent from this plane. The planes for different $i$ live in distinct blocks, so are independent.
+They span a two-dimensional plane in $F/2F$. The generator $g_i$ sends $A_i$ to $A_i+C_i$ mod 2 and fixes $C_i$, and all other generators fix both residues. In particular the diagonal $U_i$ coordinate is absent from this plane. The planes for different $i$ live in distinct blocks, so are independent.
 
 ## Glue each plane to the top two cyclotomic residues
 
-For $i\in I$ let $W_i=\mathbf Z_2[\zeta_{2^{e_i}}]$ with only $g_i$ acting by its primitive root. Writing $M_i=2^{e_i-1}$ and $\pi_i=\zeta-1$, one has $W_i/2W_i=\mathbf F_2[\pi_i]/(\pi_i^{M_i})$. Its plane spanned by $\pi_i^{M_i-2},\pi_i^{M_i-1}$ has the same residual action as $(A_i,B_i)$, including $e_i=2$. Let $L=F\oplus\bigoplus_i W_i$ and extend it by the two half-vectors
+For $i\in I$ let $W_i=\mathbf Z_2[\zeta_{2^{e_i}}]$ with only $g_i$ acting by its primitive root. Writing $M_i=2^{e_i-1}$ and $\pi_i=\zeta-1$, one has $W_i/2W_i=\mathbf F_2[\pi_i]/(\pi_i^{M_i})$. Its plane spanned by $\pi_i^{M_i-2},\pi_i^{M_i-1}$ has the same residual action as $(A_i,C_i)$, including $e_i=2$. Let $L=F\oplus\bigoplus_i W_i$ and extend it by the two half-vectors
 $$
-(A_i,\pi_i^{M_i-2})/2,\qquad (B_i,\pi_i^{M_i-1})/2
+(A_i,\pi_i^{M_i-2})/2,\qquad (C_i,\pi_i^{M_i-1})/2
 $$
 for each $i$; the remaining detector coordinates are zero. The residue graph of the plane identifications is invariant, so this is a stable lattice. All half-vectors have augmentation zero. Its rational rank is unchanged and the proper-subgroup frames already in $F$ remain integral.
 
