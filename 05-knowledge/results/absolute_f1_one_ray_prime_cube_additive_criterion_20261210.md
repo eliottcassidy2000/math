@@ -20,7 +20,7 @@ Take three distinct primes \(p_1<p_2<p_3<2p_1\), for example \(7,11,13\), and le
 - If \(j\) is a product of two of the primes, every marked nondivisor is divisible by the single omitted prime; their sum cannot be \(j\).
 - Every mark divides the product of all three.
 
-A decreasing cube gives \(\Delta_j\subseteq\Delta_{j_\nu}\) whenever \(j_\nu\mid j\), so it satisfies the exact criterion. Hence any decreasing named three-prime face cube is realizable using such a trio, including cubes violating the squarefree union identities. No assertion is made for every triple of prime sizes.
+A decreasing cube gives \(\Delta_j\subseteq\Delta_{j_\nu}\) whenever \(j_\nu\mid j\), so it satisfies the exact criterion. Hence any decreasing named three-prime face cube is realizable using such a trio, including cubes violating the squarefree union identities. In fact for \(p<q<r\) the exact universality condition in this nonradial marking is \(r\notin p\mathbf Z_{\ge0}+q\mathbf Z_{\ge0}\): the singleton \(r\) is the only target not covered by the divisibility argument. If \(r\) is such a sum, take the decreasing cube that keeps a face only at the source and after applying \(r\), but not after \(p\) or \(q\). If it is not, every additive decomposition has a dividing summand as above. For instance \((5,7,13)\) works here even though \(13>5+7\), distinguishing this test from the monotone radial threshold.
 
 ## Four primes force an obstruction for every choice of sizes
 
