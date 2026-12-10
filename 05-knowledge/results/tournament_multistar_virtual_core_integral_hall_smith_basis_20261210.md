@@ -32,3 +32,18 @@ To see these multiples give *all* of \(D_r(K_V)\), take the latest nonzero \(U\)
 Every legal generator has zero coefficient at any failing \(R\): each marked coordinate it selects must have a distinct real partner outside the other selected labels. Conversely an element of the complete difference lattice supported only on passing indices can be reduced using passing lifts alone, since every such lift is allowed and cannot introduce a failing support. Thus precisely the passing multiples generate the allowed lattice, proving the diagonal formula.
 
 In the sparse setting the same result applies if the core is only virtual: whenever it can route each generator's core-core pairs by vertex-disjoint paths avoiding the already matched core endpoints of marked edges, expand the virtual differences by telescoping along those paths as in the [linked-core transfer](tournament_sparse_swap_lattice_exact_hitting_time_linked_core_20261210.md). This covers overlapping neighborhoods with a spacious linked reserve, even at degrees where the lost groups carry higher Smith values.
+
+## A smallest Hall failure controls the deepest lost carry
+
+Let \(N(S)\) denote the union of the core neighbors of a nonempty marked subset \(S\subseteq I_0\). The smallest cardinality of a failing index is
+\[
+ \tau=\min_{\varnothing\ne S\subseteq I_0}\max\{|S|,\ |N(S)|+1\}.
+\]
+Indeed, a Hall witness \(S\) needs at least \((|N(S)|-|S|+1)_+\) of its neighbors placed in \(J\); choosing precisely that many and taking \(I=S\) attains the bound. Thus if \(\tau>r\) the entire lattice survives. If \(\tau\le r\), the deepest Smith carry that can be removed has exponent \(2^{\lfloor(r-\tau)/2\rfloor}\), with exponent 1 interpreted as losing only a unit slot. This detects a collective obstruction even when every individual star has enough neighbors.
+
+For disjoint closed neighborhoods \(C_v=\{v\}\cup N(v)\), put \(b_v=|C_v|\). The number of originally \(2^j\)-divisible slots turned free, \(j\ge0\), is explicitly
+\[
+ L_j=\sum_{\varnothing\ne S\subseteq I_0}(-1)^{|S|+1}
+       \binom{n-1-\sum_{v\in S} b_v}{r-2j-\sum_{v\in S} b_v}.
+\]
+Indeed an outside set fails exactly when it contains a whole closed neighborhood. Apply inclusion–exclusion and sum the reservoir binomial \(\binom{|O|-1}{r-|R|-2j}\) by Vandermonde. Take negative lower indices as zero. At \(j=0\) this gives the number of free slots, while \(L_j-L_{j+1}\) gives the exact number of original slots of order \(2^j\) that were lost. This includes the unit slots at \(j=0\).
