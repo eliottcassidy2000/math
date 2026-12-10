@@ -53,9 +53,9 @@ The key distinction is between separate scalar moment equations and all weights 
 
 Combining [Kaczynski's holomorphic obstruction](https://github.com/eliottcassidy2000/math/commit/9419f4410f7c7145158273c766061d053848e473) with Euler's common trimmed arc and an averaged harmonic test gives
 
-    (π/4)c(A)^2 ≤ R₀−1−2^(−32).
+    (π/4)c(A)^2 ≤ R₀−1−2^(−25).
 
-Fix one set and cap, and write L=R₀−1 and η=L−πc(A)^2/4. Assume 0≤η≤2^(−32). Along a vague subsequence use the measure μ normalized by (XL)^(-1/2), B(u)=∫exp(−2ux)dμ, and
+Fix one set and cap, and write L=R₀−1 and η=L−πc(A)^2/4. Assume 0≤η≤2^(−25). Along a vague subsequence use the measure μ normalized by (XL)^(-1/2), B(u)=∫exp(−2ux)dμ, and
 
     G_X(z,θ) = (XL)^(-1/4)∑_(a∈A) exp(−az/X+2πiaθ),
     b(u)=(2u)^(-1/2).
@@ -70,12 +70,12 @@ In detail the full fourth-moment upper bound is (L+1)B(u)^2, and the removed fou
 
 We now rule out any such g using two direct estimates.
 
-1. Cauchy–Schwarz gives ∫|g|² ≤ π/4+sqrt((π/4)E)<1. Sub-mean on radius-1/8 disks gives |g|<5 on |z−1|≤3/8, and Cauchy gives |g'|≤80 on |z−1|≤5/16. Thus |g|²−b(Re z) has Lipschitz constant <801 there. If |g|²≤1/4 at a point within radius 1/4, its deviation from b is initially at least sqrt(2/5)−1/4, and stays >1/4 on the centered radius-2^(−13) disk. That disk alone costs more than π·2^(−30), impossible. Therefore h=log|g|² is harmonic on the quarter disk and ||h−f||₂≤4sqrt E there, where f(u)=−(1/2)log(2u).
+1. Cauchy–Schwarz gives ∫|g|² ≤ π/4+sqrt((π/4)E)<1. At every point within radius 17/64, use its own radius-15/64 disk. Orthogonality of the Taylor monomials in disk area gives |g|²≤1/(π(15/64)^2)<9 and |g'|²≤2/(π(15/64)^4)<225. Thus |g|²−b(Re z) has Lipschitz constant <91 there. If |g|²≤1/4 at a point within radius 1/4, its deviation from b is initially at least sqrt(2/5)−1/4, and stays >1/5 on the centered radius-2^(−9) disk. That disk alone costs more than π·2^(−18)/25>2^(−25), impossible. Therefore h=log|g|² is harmonic on the quarter disk. For x≥1/4 and b≥sqrt(2/5)>5/8, the secant ratio |log x−log b|/|x−b| is at most 3: below b it is at most log(5/2)/(3/8), and above b it is at most 1/b. Thus ||h−f||₂≤3sqrt E, where f(u)=−(1/2)log(2u).
 
 2. On that quarter disk take ψ(z)=|z−1|²−r²/2, r=1/4. It integrates to zero against every harmonic h, by the circular mean rule. But it sees the deterministic curvature: f''≥8/25 there. If F(t) is the circular average of f on the circle of radius sqrt(t) about 1, differentiating and using f'(1+u)−f'(1) with u=sqrt(t)cos θ gives F'(t)≥2/25. Indeed averaging (f'(1+u)−f'(1))cos θ is at least (8/25)sqrt(t)/2, then divide by 2sqrt(t). Under normalized area the variable t is uniform on [0,r²]; covariance with t is nonnegative for any nondecreasing function (average (t−t')(F(t)−F(t'))). Therefore the inner product of ψ with f is at least (2/25)||ψ||₂². By Cauchy–Schwarz,
 
-       4 sqrt E ≥ (2/25)||ψ||₂,    ||ψ||₂² = π r⁶/12 = π/49152.
+       3 sqrt E ≥ (2/25)||ψ||₂,    ||ψ||₂² = π r⁶/12 = π/49152.
 
-   This would force E≥π/122880000>2^(−30). Contradiction.
+   This would force E≥π/69120000>2^(−25). Contradiction.
 
 The improvement comes from a radial zero-mean test against the *area* error, not a uniform approximation of the whole disk to a tiny tolerance. The bound still leaves the fixed-cap critical-density problem open.
