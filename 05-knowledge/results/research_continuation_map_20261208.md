@@ -662,3 +662,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Curved-bank parameter gap.** [Equivalent formal banks that cannot preserve the individual parameters](planar_multibranch_reparameterization_genuine_gap_20261210.md) (`a2b039d0`): an explicit determinant-one reparameterization over F_p changes the marked radial report in a way no fixed-x comparison can. Formal local; does not contradict straightening to a common straight bank.
 
 - [Exact rational-square filters and the single-filter width premium](grh_single_filter_exact_rational_pair_and_width_premium_20261210.md): generically a strictly wider single safe filter is needed for four or more near-harmonic frequencies. Two exact jointly safe readings use the same rational-square knots with real positive weights via guard moment correction.
+
+- [Exact projection interval of spurious Mellin zeros](grh_symmetric_filter_exact_mellin_zero_strip_20261210.md): a two-ellipse phase repair fills the interval up to outer-axis dominance. The generic single-filter width penalty remains even if only off-line zeros in the GRH critical strip are forbidden.
