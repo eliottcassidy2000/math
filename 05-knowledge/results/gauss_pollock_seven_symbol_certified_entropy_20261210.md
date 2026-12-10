@@ -70,3 +70,36 @@ for(const e of [0,1]){
  out.push({twist:e,tau,primeExponent:tau/2,smallBudget:N,distinctWords:seen.size});
 }console.log(out);
 ```
+
+### Rational check for the displayed 0.44 threshold
+
+For each cost C, round C^(−22/25) down in units of one millionth, using the integer comparison n^25·C^22≤10^150. The positive test vectors are (9265,10000,9237,9970) and (10000,9207,9967,9176) respectively. With the rounded matrix multiplied by 10^6, their componentwise surpluses over 10^6 times themselves are (49035760,53354631,48878645,52954189) and (54598851,49214315,54709969,49911896). Thus both spectral radii at 22/25 exceed one by the positive-vector test, and both exact prime exponents exceed 0.44 without relying on floating point.
+
+```js
+const letters=[
+  [[6,18],[3,12],[-3,8],[0,12]],
+  [[4,6],[-2,4]],
+  [[1,4],[-2,6]],
+  [[0,2]]
+];
+function symbols(e,u,v,w){return letters[2*(e^v)+(e^u^w)];}
+function matrix(e,t){
+ const M=Array.from({length:4},()=>Array(4).fill(0));
+ for(let u=0;u<2;u++)for(let v=0;v<2;v++)for(let w=0;w<2;w++)for(const [,C]of symbols(e,u,v,w))M[2*u+v][2*v+w]+=C**(-t);
+ return M;
+}
+function bound(e,t){
+ const M=matrix(e,t);let x=[1,1,1,1];
+ for(let i=0;i<80;i++){const y=M.map(a=>a.reduce((b,z,k)=>b+z*x[k],0)),max=Math.max(...y);x=y.map(z=>z/max);}
+ const z=M.map((a,i)=>a.reduce((b,y,j)=>b+y*x[j],0)/x[i]);return [Math.min(...z),Math.max(...z)];
+}
+
+const scale=1000000n, power=scale**25n;
+function lower(C){let a=0n,b=scale;while(b-a>1n){const k=(a+b)/2n;if(k**25n*BigInt(C)**22n<=power)a=k;else b=k;}return a;}
+for(const e of [0,1]){
+ const M=matrix(e,22/25);let z=[1,1,1,1];for(let j=0;j<60;j++){const a=M.map(v=>v.reduce((s,w,k)=>s+w*z[k],0));let m=Math.max(...a);z=a.map(x=>x/m);}
+ const H=z.map(y=>BigInt(Math.round(y*10000))),D=[];
+ for(let u=0;u<2;u++)for(let v=0;v<2;v++){let F=0n;for(let w=0;w<2;w++)for(const [,C] of symbols(e,u,v,w))F+=lower(C)*H[2*v+w];D.push(F-scale*H[2*u+v]);}
+ if(D.some(n=>n<=0))throw Error("positive certificate");console.log({e,H:H.map(Number),positiveSurplus:D.map(Number)});
+}
+```
