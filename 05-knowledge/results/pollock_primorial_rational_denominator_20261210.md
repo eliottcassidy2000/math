@@ -1,0 +1,17 @@
+# Locally soluble inner Pollock fibers can force a superlinear denominator
+
+Consider [Euler's locally soluble family](https://app.slack.com/archives/C0CR5PHT4LR/p1796926615772499) \(a^2+b^2+c^2=3m^2+1,\ abc=m^3\), with \(m=\prod_{p\le Y}p\) and \(Y\ge101\). The primorial is among the parameters for which all the local tests pass. **Every rational solution, if any exists, has least common denominator \(D\gg m\sqrt Y\), and hence \(D\gg m\sqrt{\log m}\).** This strengthens the [linear denominator bound](https://app.slack.com/archives/C0CR5PHT4LR/p1796926628192999); it does not assert rational solubility. More generally if \(m\) eventually becomes divisible by each fixed prime, the ratio \(D/m\) must grow without bound.
+
+Take positive absolute legs \(m+h_i\); put \(S=\sum h_i,\ H=h_1h_2h_3\). The AM–GM deficit in the squared normalized legs bounds all \(h_i\) by \(O(1)\) uniformly: the three normalized squares have sum \(3+m^{-2}\), product 1, and lie in a compact subset of \((0,\infty)\). On that subset the second derivative of \(-\log\) is bounded below by a positive constant, so the deviation of each square from their mean is \(O(m^{-1})\). The two equations now give
+\[
+ 4m^2S+mS^2-m+2H=0,\qquad \sum_i h_i^2=1-2mS.
+\]
+The first identity gives \(S=1/(4m)-H/(2m^2)+O(m^{-3})\) (first use boundedness to get \(S=O(1/m)\)) and hence \(1/S=4m+8H+O(m^{-1})\). Also \(\sum_i h_i^2=1/2+O(m^{-1})\). For centered triples of squared norm \(1/2\) the largest absolute product is \(1/(12\sqrt3)\): a nonzero product extremum has two coordinates equal by the Lagrange multiplier equations, giving \((u,u,-2u)\). Centering the bounded \(h_i\) thus proves \(|1/S-4m|<0.4\) for sufficiently large \(m\).
+
+Write \(h_i=n_i/D\), \(s=\sum n_i=DS>0\) and \(r=D-4ms\in\mathbf Z\). Thus \(|r|<0.4s\). At **every odd prime \(q\mid m\)** the norm and product equations in integral numerators give
+\[
+ n_1n_2n_3=0,\qquad \sum n_i^2=D^2=r^2,\qquad \sum n_i=s \pmod q.
+\]
+One numerator vanishes, and the difference of the other two must have square \(2r^2-s^2\) mod \(q\). But this integer \(\Delta=2r^2-s^2\) is strictly negative. There exists an odd prime \(q\le8|\Delta|\le8s^2\) with \((\Delta/q)=-1\). Indeed take the nonprincipal primitive quadratic Dirichlet character of its squarefree part, whose conductor is \(\le4|\Delta|\), choose a negative character residue represented by an odd positive integer at most twice the conductor, then take an odd prime divisor with negative character value. If \(8s^2\le Y\), this prime divides \(m\), contradicting the square constraint. Therefore \(s>\sqrt{Y/8}\), and \(D=s/S\gg m\sqrt Y\). Chebyshev's elementary bound \(\sum_{p\le Y}\log p=O(Y)\) gives the logarithmic version. For the unquantified assertion, bounded \(D/m\) leaves finitely many pairs \((s,r)\), each with a fixed forbidden prime eventually dividing \(m\).
+
+Separately, \(D\) is supported only on primes \(q\equiv1\bmod4\). For \(q\mid D\), at least one of the original integer leg numerators is a unit by least common denominator, and at least one is a nonunit by the product equation. The norm equation forces exactly two units. Their squares sum to zero modulo \(q\), giving \(-1\) a square if \(q\) is odd; at 2 their odd squares instead sum to 2 mod 4, impossible.
