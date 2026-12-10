@@ -6,7 +6,7 @@
  \qquad
  \mathbb E[\beta_p(a)]=1+O(p^{-3/2}).
 \]
-These are uniform local estimates with absolute constants. In particular replacing the good-prime-only averages in the [real-mass result](weil_pollock_definite_archimedean_cubic_mass_20261210.md) by the **true** local averages still gives a convergent positive Euler product over \(p\ge7\). This does not justify exchanging the prime-cutoff and height limits for integer collisions. The rank-zero strata really can have large weights: the local density has finite moments of orders \(0<q<3\), but its third moment is infinite at each such prime.
+These are uniform local estimates with absolute constants. In particular replacing the good-prime-only averages in the [real-mass result](weil_pollock_definite_archimedean_cubic_mass_20261210.md) by the **true** local averages still gives a convergent positive Euler product over \(p\ge7\). A [concurrent bad-prime averaging calculation](https://github.com/eliottcassidy2000/math/commit/c4464689fb85dac0bbe75645035d58aef5eea395) independently reaches the first-moment conclusion for \(p>8\). The exact moment threshold below is a separate consequence of recording the full content depth. This does not justify exchanging the prime-cutoff and height limits for integer collisions. The rank-zero strata really can have large weights: the local density has finite moments of orders \(0<q<3\), but its third moment is infinite at each such prime.
 
 ## 1. A rank dichotomy
 
