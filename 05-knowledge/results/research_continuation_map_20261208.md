@@ -236,3 +236,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Critical cumulative GRH energy has a sharp logarithmic threshold](dirichlet_grh_cumulative_energy_critical_log_threshold_20261210.md): the exact positive Cesàro power of the zero frequencies gives the tail on the critical line without linear independence.
 
 - [Higher indexed tail energies detect additive relations among zero ordinates](dirichlet_grh_indexed_tail_resonance_hierarchy_20261210.md): each additional marked probe exposes higher-frequency resonances without an independence assumption.
+
+- [A Gaussian log window localizes the unconditional Dirichlet zero abscissa](dirichlet_zero_abscissa_gaussian_parabola_ordinate_readout_20261210.md): the exact growth rate is an ordinate-penalized parabolic extremum over the zeros.
