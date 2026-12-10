@@ -58,4 +58,16 @@ Indeed it is \(q-1\) minus the increase in balanced rank. This is also a first-d
 
 [Exact replay](../../04-computation/experiments/five_direction_rank_20261210.js) constructs the incidence rows directly in ten fields, does elimination over the prime field on both full and balanced rows, and checks every normalized pair for \(q\le16\) and a representative of every joint field degree in the larger cases. This is a check of the formulas, not the proof. For context on prime-order net ranks see [Moorhouse, Ranks of nets](https://ericmoorhouse.org/pub/ranks_webs.pdf); the argument here uses the actual Desarguesian coordinates and does not assert a rank bound for arbitrary nets.
 
-Archive transfer: the [S61 palette discussion](../../00-navigation/S61.md) separates pair information from higher-order information. In this carrier the residue of each digit pair does not independently count the cubic loss: the *same* congruence class must contain all three digit positions. Next test: for six directions the corresponding four-row secant problem can detect more than a joint subfield; find the first two configurations of identical joint field degree with different ranks, or prove that none exist in small characteristic.
+Archive transfer: the [S61 palette discussion](../../00-navigation/S61.md) separates pair information from higher-order information. In this carrier the residue of each digit pair does not independently count the cubic loss: the *same* congruence class must contain all three digit positions.
+
+## Six directions refute the joint-field-only rule
+
+**FINITE-EXACT.** With a fourth nonzero slope after normalization, the interior column has four entries and the three-row argument no longer applies. In fact the jointly generated field does not determine the rank. Here the complete collection of slopes is \(0,\infty,1\) plus the indicated triple. Integers encode polynomial-basis coefficients in base \(p\), with constant term least significant.
+
+| Field presentation | Two extra triples | Joint degree (both) | Ranks | Degrees where ranks differ |
+| --- | --- | ---: | --- | --- |
+| \(\mathbb F_2[z]/(z^6+z+1)\) | \((2,3,4), (2,5,10)\) | 6 | 325, 323 | 21, 42 |
+| \(\mathbb F_3[z]/(z^3+2z+1)\) | \((2,3,4), (3,7,10)\) | 3 | 130, 127 | 7, 11, 21 |
+| \(\mathbb F_5[z]/(z^2+2)\) | \((2,3,5), (2,5,6)\) | 2 | 121, 123 | 7, 11 |
+
+The [six-direction replay](../../04-computation/experiments/six_direction_crossratio_census_20261210.js) locates the differing degree blocks via the digit criterion and confirms both ranks for each pair independently by constructing the full point-line incidence matrix and eliminating over the prime field. The binary equality census at \(q=8,16,32\) has one rank at each order (25, 63, 147 respectively), exhausting all triples after normalizing three directions. Thus \(64\) is the first binary order at which the joint-field-only rule fails for six directions. At that order the two changed degrees, \(21=(010101)_2\) and \(42=(101010)_2\), are Frobenius partners and each uses just three digits. The first extra invariant already lives in that three-digit block, not in a higher-order lifting obstruction. What geometric invariant predicts all four-row blocks remains open.
