@@ -29,3 +29,19 @@ Some consequences:
 * If \(Q\) consists of all primes outside a fixed finite working set \(P\), the capacity is exactly the number of integers at most \(X\) coprime to \(\prod_{p\in P}p\cdot q_0\). Therefore the least height for \(M\) tracks is \(M/\rho+O_P(1)\), where \(\rho=\prod_{p\in P\cup\{q_0\}}(1-1/p)\), by counting complete residue periods. The linear height uses a growing prime alphabet instead of the exponential height of two primes.
 
 As in the basic tagged construction, powering at working primes does not change auxiliary valuations, so this choice imposes no extra loss on the named track transport wherever the chart maps exist.
+
+## Stronger tags for the whole binomial root-packet retraction
+
+The [vertexwise cyclotomic Čech retraction](https://github.com/eliottcassidy2000/math/commit/9591a01cbd9c598643b6162fefcf542811849d3a) uses entire binomials \(X^{R_u}-1\) and not just factors with the full designated tag. For that application the condition above must be **strengthened**: merely different prime-free parts do not prevent one order from dividing an exponent of another track. The right uniform substitute for two private primes is that for each ordered pair of distinct tags \(a,b\),
+\[
+\#\{q:v_q(a)>v_q(b)\}\ \ge 2.
+\]
+After removing any one characteristic, the remaining part of \(a\) still does not divide \(b\). Conversely, if this condition fails in one direction, some characteristic erases the only witness to nondivisibility, and equal base indices give a collision of the former root order with the other track's binomial. In the cited retraction proof use the product of cyclotomic factors whose auxiliary part is the *entire* chosen tag. The strengthened condition guarantees that the primitive root used there is missed by every other track's binomials in every characteristic. For characteristic a working prime, the full chain of its powers in the chosen factor is unchanged because auxiliary primes are outside the grid; for auxiliary characteristic the cited proof needs only a positive multiplicity. Thus the existing common-face functional construction works with these stronger shared tags. This does not assert simultaneous Adams covariance of the retractions.
+
+For \(h\) auxiliary primes with **squarefree tags**, this is the directed set condition \(|A\setminus B|,|B\setminus A|\ge2\). The capacity is \(\Theta(2^h/h^{3/2})\), hence the least number of auxiliary primes for \(M\) tracks is
+\[
+\log_2 M+\tfrac32\log_2\log_2 M+O(1).
+\]
+For the lower bound, take \(k=\lfloor h/2\rfloor\) and split the \(k\)-subsets into \(h\) classes by the sum of their elements modulo \(h\) (label the positions by distinct residues). A single exchange changes the sum, so the largest class has the required separation and size at least \(\binom hk/h\). For the upper bound take all the immediate lower shadows \(A-\{a\}\) of each selected set. They form an antichain, as a containment between shadows from distinct parents would imply \(A\setminus B\) has at most one element. The LYM chain count gives \(\sum_A |A|/\binom h {|A|-1}\le1\). The maximum reciprocal \(\max_k\binom h {k-1}/k\) is \(O(2^h/h^{3/2})\); for \(k\ge h/4\) use the central binomial coefficient, and below \(h/4\) the exponential binomial tail suffices. The upper bound applies even when different parents use different weights.
+
+If prime powers are allowed, **four** auxiliary primes are necessary for even two tracks and sufficient for arbitrarily many: use exponent tags \((i,i,M-1-i,M-1-i)\) for \(0\le i<M\). Every pair has two strict gains and two strict losses. The analogous two-prime code earlier in the note solves only the full-factor CRT separation, not this stronger binomial noncontainment problem.
