@@ -970,3 +970,6 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Ferrers continuum transport shield](shannon_ferrers_soft_core_sparse_reservoir_polynomial_shield_20261210.md): deficit recycling and a finite grid bracket with exact interpolation of both marginal caps.
 
 - [Ferrers optimal shield stability](shannon_ferrers_optimal_shield_stability_unique_density_20261210.md): unique mesoscopic limit for arbitrary near-optimal deterministic erase designs and their exterior strips.
+
+- [Adaptive Ferrers affine refresh](shannon_ferrers_adaptive_affine_refresh_constant_budget_20261210.md): constant expected replacement cost preserves uniform tiles and bounds the correction covariance.
+- [Sharp adaptive Ferrers budget](shannon_ferrers_sharp_exponential_adaptive_budget_20261210.md): uniform bounded-error covariance law under expected replacement budgets, via depth-dependent reservations.
