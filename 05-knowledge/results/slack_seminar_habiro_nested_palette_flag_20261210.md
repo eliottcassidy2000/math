@@ -1,0 +1,11 @@
+# Nested strict-catalog palettes admit a flag of cut witnesses
+
+December 10, 2026. Refines [the coordinate-palette partition formula](heraclitus_habiro_catalog_palette_partition_20261210.md) for a nested list of permitted edge sets. Use the common vertex set and the full-star model. In coordinate i let E_i be the available couplings; assume \(E_1\supseteq\cdots\supseteq E_c\). Old rows may be absent, or may be coordinate-pure with old component partitions \(O_i\) satisfying \(O_1\) coarser than \(O_2\), and so on. Then a maximizing tuple of partition witnesses can be taken to form a **single flag**, from coarsest at the broadest palette to finest at the narrowest. This is an exact reduction over every field in the stated model, not an assertion for arbitrary old label directions.
+
+For coordinate-pure frozen rows, the rank term in coordinate i is \(|P_i|-|P_i\vee O_i|\), where join is the least common coarsening. Replacing \(P_i\) by \(P_i\vee O_i\) preserves \(|P_i|-1-\rho_i\) and can only reduce edge charges. Restrict to tuples with each \(P_i\) coarser than \(O_i\).
+
+For adjacent coordinates replace \((P_i,P_{i+1})\) by
+    (P_i∨P_(i+1), P_i∧P_(i+1)).
+Here meet is the common refinement. The new partitions remain coarser than their own old partitions thanks to the nested \(O_i\). The sum of part counts does not decrease: graphic rank is submodular on the two complete edge sets internal to the original partitions, whose intersection gives the meet and whose union has components the join. The union of charged new edges cannot grow. A crossing in the new wide coordinate crossed there already. A crossing in the new narrow coordinate crossed at least one of the old partitions; since every narrow edge is wide-eligible, it was charged in the old union.
+
+Select an optimal tuple maximizing the part counts lexicographically from its last coordinate to its first. If an adjacent pair was not ordered from coarser to finer, its meet would strictly refine the later partition, increasing its part count without changing any still later coordinate. The replacement never worsens the score, contradicting this choice. Thus some optimal tuple is a flag. The result compresses a product of arbitrary partition witnesses while retaining the fact that each edge is billed only once.
