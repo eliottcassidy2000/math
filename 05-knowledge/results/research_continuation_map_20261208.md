@@ -285,3 +285,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Shift averaging recovers the independent zeta address](prime_valuation_shift_averaging_recovers_independent_zeta_law_20261210.md): Gallagher averaging reconnects fixed relational collisions with independent sampling in total variation on the shared address.
 
 - [Moving subpower cutoff for translated valuation collisions](prime_valuation_collision_uniform_moving_cutoff_sieve_20261210.md): finite interval counts have the same address-by-address main term uniformly beyond the primorial regime.
+
+- [Buchstab refinement genealogy and all fixed prime-factor marks](harmonic_address_collision_genealogy_buchstab_marks_20261210.md): finer valuation prefixes peel off vertices one at a time, with power-scale and terminal linear clocks.
