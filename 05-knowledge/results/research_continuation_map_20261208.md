@@ -831,3 +831,7 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Quartic Frobenius bank and marked progressions](frobenius_quartic_bank_progression_geometry_20261210.md): with two excluded anchors, optimal probe distance is equivalent to a marked 3-term progression condition; four-color reduction to ordinary AP-free sets and exact p=13 gain from four to six shifts.
 
 - [Erdős #50 totient tail: finite saddle staircase](erdos50_totient_all_fixed_saddles_and_marked_deficits_20261210.md): adjacent jump counts compete at every fixed threshold, with exact logarithmic shifts, factorial corrections, and independent overshoot/extreme marks. Does not decide the distribution's derivative.
+
+- [Dense totient theta and signed two-mark bias](erdos50_totient_dense_saddle_signed_two_mark_tilt_20261210.md): explicit total variation constant from slack and bulk alone; first phase-sensitive correction to the moving theta factor.
+
+- [Count-resolved all-order arithmetic totient saddle](erdos50_totient_arithmetic_all_order_local_saddle_20261210.md): the actual prime law through every fixed sublinear log power, with low-jump faces removed and independent marked slack plus Gaussian count.
