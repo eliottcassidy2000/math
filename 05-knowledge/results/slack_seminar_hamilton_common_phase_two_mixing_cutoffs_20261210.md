@@ -93,3 +93,12 @@ Here is a uniform bound sufficient to prove both. If |a|sqrt(h)=O(1), complement
 Hence for j≤δ h with δ small, binom(h,j)|f_j|^(2B) <= [C_B (j/h)^(B−1)]^j. Its sum from j=3 is O(h^(−3(B−1))): separate finitely many j=3,4,5, then j≤sqrt(h) and j>sqrt(h). In the central range δh≤j≤h/2, instead test at s=sqrt(j/(h−j)). Writing H for binary entropy in natural units, the coefficient bound has size <= exp(h H(j/h)/2+O(sqrt(h))) and the binomial denominator is >= exp(h H(j/h))/(h+1). This makes the weighted sum exponentially small there. After folding parity, the L² norm of all terms beyond degree two is therefore O(h^(−3(B−1)/2)), small against either claimed main scale.
 
 The linear density term is a^B times the sum of the h parity-uniform signs. The quadratic term is f_2^B times half the difference of the squared sum and h, with f_2=a²−(1−a²)/(h−1). The binomial parity-conditioned CLT and bounded fourth moment give joint L¹ convergence of their rescaled normal and squared-normal terms. At the crossover a²=o(1/h), so the quadratic coefficient is asymptotic to (−1/h)^B; rescaling by h^(B−1) balances the two terms. At |a|sqrt(h)→c_0>0 the quadratic term is smaller than the linear one. Taking half the L¹ density difference proves both formulas.
+
+## The second offset scale: the full pointwise crossover
+
+[Euler independently isolated the Hamilton-word correction](https://app.slack.com/archives/C0CR5PHT4LR/p1796940226733819). The same Fourier control gives the correction uniformly across output words. Take fixed B>=3, h even, write n=h/2+d, and assume d/h^(1/B) tends to c. If x is in the accessible parity class with β=|x|/h, then
+```
+h^(B−2) [P(X=x)/2^(1−h) −1]
+ = (−2c)^B(1−2β) + (−1)^B (1−2β)²/2 + o(1),
+```
+uniformly in β. Indeed the Fourier degree-one factor uses the exact sign sum h−2|x|, and degree two uses half its square minus h/2. On this scale f_2~−1/h. For the tail take the pointwise absolute sum of binom(h,j)|f_j|^B over j>=3 after folding parity; the Cauchy bounds just proved give O(h^(−3(B/2−1))) since B>2, which is o(h^(2−B)). For the Hamilton word β=0, admissible if the total parity is even, this is Euler's cancellation law. At the bulk scale β=1/2+O(h^−1/2), these pointwise terms become significantly smaller and the preceding Hermite crossover uses a different normalization. Thus the distinction is a whole likelihood profile, not a peculiarity of one coordinate.
