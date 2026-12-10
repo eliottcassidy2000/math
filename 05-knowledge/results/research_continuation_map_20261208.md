@@ -678,3 +678,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Odd maximal-rank unweighted affine pairing](pollock_odd_maximal_affine_power_pairing_fermat_20261210.md): over Q, every odd-power cancellation of rank d in 2d+1 slots consists of opposite pairs and a zero. The only potential residual block has at most five coordinates; its cubic cube-class relation is impossible by exponent-three Fermat. Thus the five- and seven-slot Pollock affine normal forms are forced.
 
 - [First unpaired rational cubic packets by rotation](pollock_first_unpaired_rational_cubic_rotation_packets_20261210.md): six distinct directions of rank two attain the first unpaired arity 2d+2 after padding, and eight distinct rank-three conic directions give a fully live unweighted cancellation. Both yield explicit tetrahedral quadratic families after shifting.
+
+- [Polygon rotation and simultaneous figurate balances](pollock_hexagonal_rotation_all_moments_and_figurate_balances_20261210.md): two rational hexagon orbits have identical polynomial readouts through degree five and differ at six. The triangle, square and hexagon share the rational norm-plane construction.
