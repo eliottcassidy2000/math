@@ -44,3 +44,16 @@ These right sides have a simple pole in the tame field, so cannot be Artin–Sch
 ## 3. Transfer to the explicit chart
 
 Use the same cutoff on source and target, or comparable cutoffs where the [triangular comparison theorem](https://github.com/eliottcassidy2000/math/commit/c1193fd12b43aa8693f622a33d09304cbfcc66c2) applies. That theorem identifies the coefficient field extension with base change of Laurent-series fields; adjoining \(\eta\) is another triangular step. The separable Galois field map \(K/F\) is a finite étale \(G\)-torsor, and remains so after base change to the explicit source ring. Equivalently all its uniformizer substitutions have nonzero linear term and preserve the cutoff at fixed \(u\). The boundary valuation records wild ramification, whereas the Laurent curved chart, which makes the parameter a unit, sees a finite étale refinement.
+
+
+## 4. The tame symmetry removes the exceptional wild descent character
+
+For odd \(p\), pullback along the **full affine Galois closure of Laurent-series fields** is an isomorphism
+\[
+ H^1_{\acute et}(F,\mathbb F_p)
+ \ \xrightarrow{\ \sim\ }\
+ H^1_{\acute et}(K,\mathbb F_p)^{\operatorname{AGL}_1(\mathbb F_p)}.
+\]
+Indeed \(G=C_p\rtimes\mathbb F_p^\times\), and prime-to-\(p\) averaging reduces \(H^i(G,\mathbb F_p)\) to the tame-invariant part of \(H^i(C_p,\mathbb F_p)\). In degree one the nontrivial character is the dual of the multiplier character on \(C_p\). In degree two it is the same character, because the mod-\(p\) Bockstein gives a natural isomorphism from degree one to degree two for \(C_p\) (e.g. lift a generator into \(\mathbb Z/p^2\) to see the nonzero connecting class). Neither has tame invariants when \(p>2\). The first terms of the finite étale descent spectral sequence now give the asserted isomorphism, using connectedness of the two field spectra. The same argument applies to any connected chart-level base change of the affine torsor.
+
+By comparison the [wild cyclic step](https://github.com/eliottcassidy2000/math/commit/1ba8a2a28ce0ed46be82b8034a4a30259ad740cb) has nonzero group characters and a nonzero transgression target. Over the affine closure for odd \(p\), the tame multiplier acts nontrivially on both of those group-cohomological registers, rather than leaving a scalar additional invariant.
