@@ -813,3 +813,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Centered Pollock collisions with a common pair sum](pollock_centered_collision_equal_pair_sum_paucity_20261210.md): a shifted triple-product identity and gap factorization bound the entire marked integer sector by Oε(R^(3+ε)), including cases with no shared entries.
 
 - [Many-mark Selmer law and coupled color cube](bsd_tournament_many_marked_selmer_alternating_law_20261210.md): random evaluation plus one common alternating correction gives all subsets in either minority chamber and an exponential search bound along nested prefixes.
+
+- [The Pollock Clebsch slice and marked Petersen incidence](pollock_zero_cube_clebsch_rational_lines_20261210.md): zero-cube collisions Oε(R^(7/3+ε)), off-line quintets and nonzero-cube line-contained collisions Oε(R^(4/3+ε)), 15 rational lines carry the Petersen matching labels, and concurrence reduces abstract S₆ to S₅.
