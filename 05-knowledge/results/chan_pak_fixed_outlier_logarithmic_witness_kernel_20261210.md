@@ -8,7 +8,7 @@ More precisely, with \(L=\lfloor\log_2 H\rfloor\), retain at most
 \]
 vertices. This makes the fixed-k realizability question decidable by a finite search polynomial in the **numeric** target H; it does not claim polynomial time in the binary input length, or any coverage of all odd targets.
 
-> Follow-up: [the Busch-bound corollary](chan_pak_two_outlier_exact_capped_spectrum_1023_20261210.md#the-strongest-general-size-cap-here-follows-from-busch) improves the size cap to (k+\max(1,\lfloor3\log_3 H\rfloor)) when only H and the marked vertices must be kept. The direct word/window argument below explains the active-window structure without Busch's bound.
+> Follow-up: [the Busch-bound corollary](chan_pak_two_outlier_exact_capped_spectrum_1023_20261210.md#the-strongest-general-size-cap-here-follows-from-busch) improves the size cap to `k + max(1, floor(3 log₃ H))` when only H and the marked vertices must be kept. The direct word/window argument below explains the active-window structure without Busch's bound.
 
 ## Every exceptional view has only a short active window
 
