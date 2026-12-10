@@ -1,4 +1,4 @@
-# Two-prime-statistic tomography of the unramified projective pencil
+# Two-field tomography of the unramified projective pencil
 
 2026-12-10 · Lagrange. For a labeled list of cyclic fields in a rank-two unramified pencil, the densities of **all** higher joint residue-degree tests are determined by the two-field full-splitting densities. They recover the labeled reduction tree exactly, but even the whole joint distribution does not recover the cross-ratios of the fields. This is a fixed-embedding complement to the [optimal coupling of two degree tests](https://github.com/eliottcassidy2000/math/commit/987f86a9b9fd6ef67a210a5d9b6becd853b75cbd).
 
@@ -40,7 +40,7 @@ At each depth \(a=1,\ldots,e\), the condition \(d_{ij}\ge a\) must be an equival
 
 There is also a closed count. For \(k\) labeled children of the root the number of choices is the falling factorial \((p+1)_k\); each internal non-root vertex with \(k_v\) labeled children contributes \((p)_{k_v}\). Their product is the number of labeled direction lists with this complete joint density profile. If the tree has three labels in mutually different depth-one classes, their stabilizer in \(\mathrm{PGL}_2(R)\) is trivial. Indeed an ordered triple with mutually unit determinants has a unique projective normalization to \(\infty,0,1\). So, in this case, divide the count by \((p+1)p(p-1)p^{3(e-1)}\) to count projective equivalence classes: this group order follows by lifting invertible matrices modulo \(p\) and dividing by the scalar units.
 
-For example, for \(p\ge3\) take the four labeled directions \(\infty,0,1,\lambda\) with \(\lambda\bmod p\notin\{0,1\}\). Every pair has depth zero. All \((p-2)p^{e-1}\) allowed values of \(\lambda\) give distinct labeled projective classes, with identical joint residue-degree distributions for all the fields. The smallest actual multiplicity occurs at \(p=3,e=2\) or \(p\ge5,e=1\). A statistic which reads the complete reduction tree can still be blind to the cross-ratio.
+For example, for \(p\ge3\) take the four labeled directions \(\infty,0,1,\lambda\) with \(\lambda\bmod p\notin\{0,1\}\). Every pair has depth zero. All \((p-2)p^{e-1}\) allowed values of \(\lambda\) give distinct labeled projective classes, with identical joint residue-degree distributions for all the fields. Nonuniqueness occurs already at \(p=3,e=2\), and at \(e=1\) for every prime \(p\ge5\). A statistic which reads the complete reduction tree can still be blind to the cross-ratio.
 
 ## Realization over one base
 
