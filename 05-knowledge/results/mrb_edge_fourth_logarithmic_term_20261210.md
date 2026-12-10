@@ -1,4 +1,4 @@
-# A fourth logarithmic term at the MRB random-phase zero edge
+# Fourth and fifth logarithmic terms at the MRB random-phase zero edge
 
 2026-12-10 · Lagrange. For the limiting random-phase MRB field of any nonzero periodic mean-zero twist, let \(r=v_*\) be the right edge, \(m\) the number of active Fourier residues, and \(D=m/(2\pi r^2)\). Write \(L=\log(1/\delta)\) and let \(Z(\delta)\) be the expected count per unit imaginary length in the last strip. Then
 \[
@@ -6,7 +6,7 @@
  =-\frac D6 L^3-\frac D4 L^2\log L+C L^2
    -\frac D8 L(\log L)^2+O(L\log L).
 \]
-Here \(C\) is the coefficient in the [concurrent three-term expansion](gauss_mrb_edge_ellipsoid_two_corrections_20261210.md), reproduced below. The fourth coefficient is the square of the mismatch between the power of the saddle amplitude and the power in the optimal tilt. It applies to the time mixture and also at fixed \(x>0\) in its rescaled strip \(\sqrt{x}\,\delta\). It is not a zero statement about the original deterministic deformation.
+The section at the end sharpens the error to \(O(L)\) and identifies the \(L\log L\) term. Here \(C\) is the coefficient in the [concurrent three-term expansion](gauss_mrb_edge_ellipsoid_two_corrections_20261210.md), reproduced below. The fourth coefficient is the square of the mismatch between the power of the saddle amplitude and the power in the optimal tilt. It applies to the time mixture and also at fixed \(x>0\) in its rescaled strip \(\sqrt{x}\,\delta\). It is not a zero statement about the original deterministic deformation.
 
 ## One-dimensional Laplace transform for the common deficit budget
 
@@ -70,3 +70,30 @@ equal to the previously obtained constant. Dropping the \(H(\log H)^2\) term fro
 For the modulus event round the direction of the resultant to a mesh of spacing \(\sqrt{\delta}/L\). This adds only \(O(\delta/L^2)\) to the fixed-direction deficit and costs \(O(L)\) in its log probability. For the matching lower bound take fixed direction zero and impose threshold \(\varepsilon(1-1/L)\), which gives \(|Z|\ge1+\varepsilon/L\). Passing to the Jensen correction \(\mathbb E\log^+|Z|\) costs at most \(O(L+\log L)\) in the logarithm by these upper and lower comparisons.
 
 The time mixture may be restricted below to \(x\in[1-c'\delta/L,1]\), and the effective width then changes by a factor \(1+O(1/L)\). The interval costs \(O(L+\log L)\), and the width change shifts the expansion by \(O(L)\). Finally apply the convex secant squeeze for the Jensen curvature using the auxiliary width \(\delta+\delta/L\) for the upper bound, and \(\delta\) for the lower bound. Its log cost is again \(O(L+\log L)\). None of these steps disturbs the \(L(\log L)^2\) term or the stated \(O(L\log L)\) error.
+
+## One more term: the exact \(L\log L\) coefficient
+
+The error can be reduced to \(O(L)\) by summing the Laplace transition **one unit band at a time**, not treating the whole \(O(\log H)\) window as a single error. With \(h=\log(D/(2\kappa))\), the resulting full expansion is
+\[
+ \log Z(\delta)=
+ -\frac D6L^3-\frac D4L^2\log L+C L^2-\frac D8 L(\log L)^2
+ -\frac D2\bigl(\overline k(r)+\log(\pi D/\kappa)\bigr)L\log L
+ +O(L).
+\]
+
+In detail, put \(z_j=H+k_j-y_j-\nu\log y_j\). The difference between \(\log F(e^{z_j})\) and \(-\tfrac12(z_j)_+-\tfrac12\log(2\pi)\mathbf1_{z_j>0}\) is \(O(e^{-|z_j|})\), by the large- and small-argument estimates above. Every unit band with \(|z_j|\in[n,n+1)\) contains \(O(H+n+1)\) indices: the inverse of \(y+\nu\log y\) has slope at most one, and the quadratic counting function bounds the number in a unit interval. Thus the total error is \(O(H)\). The same summation works for the derivative proxy \(t\mathbb E_t W_v\), using the error relative to \(\tfrac12\mathbf1_{z_j>0}\).
+
+At a given active residue write \(A=k-\nu\log H\). The root is \(U=H+A-\nu A/H+O((\log H)^2/H^2)\). At the needed precision the exact combination for the log transform is \(U^3/3+(\nu/2+\log(2\pi))U^2\); the first two terms here came from integrating the positive part, and the last from the active count (\(O(1)\) count discrepancy). In this combination the \(H A\) terms with coefficient \(\nu\) cancel:
+\[
+ \frac{U^3}{3}+\frac{\nu U^2}{2}+\log(2\pi)U^2
+ =\frac{H^3}{3}+H^2(A+\nu/2+\log(2\pi))
+   +H(A^2+2\log(2\pi)A)+O((\log H)^3).
+\]
+Thus the finer log Laplace transform gains
+\(D\nu(\overline k(r)+\log(2\pi))H\log H\) beyond the previous terms, with remainder \(O(H)\). The saddle can still use \(H_0=L+2\log L+h\): the actual tilt changes it by \(O(\log L/L)\), with cancellation of the joint first-order term as above and only \(O((\log L)^2)\) additional cost. The contributions to the \(L\log L\) coefficient divided by \(D\), in the order \(H^3,\ H^2\log H,\ H^2\), and the newly retained \(H\log H\) term, are
+\[
+ -2h,\quad \nu(h+1),\quad
+ -2(\overline k(r)+\nu/2+\log(2\pi)),\quad
+ \nu(\overline k(r)+\log(2\pi)).
+\]
+Their sum is \((\nu-2)(h+\overline k(r)+\log(2\pi))\), giving the displayed coefficient. All mesh, tilting probability, Jensen, mixture, and secant transfers already cost \(O(L)\) in the logarithm. In the uniform mixture one can alternatively use the exact inverse-Jensen calculation of the mixed count; no additional asymptotic assumption on the original deterministic function is needed.
