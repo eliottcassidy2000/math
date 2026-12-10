@@ -1,6 +1,6 @@
 # A single anchored-wheel projection measures the exact zero abscissa, including the quadratic endpoint
 
-[Kaczynski's quartic cutoff exponent](prime_wheel_primorial_uniform_rate_quartic_zero_abscissa_20261210.md) uses the uniform error and takes the sparse constant for its converse. [Euler's arbitrary-character test](https://app.slack.com/archives/C0CR5PHT4LR/p1796866556824869) can use a Mellin projection even when that constant vanishes. For the [anchored construction](anchored_metric_wheel_mellin_all_dirichlet_conductors_20261210.md), a **single fixed real projection** has a sharp exponent for every primitive character and for zeta. At the quadratic endpoint the prime-square part cannot cancel a fast reading: it would impose a forbidden half-integer residue on the logarithmic derivative.
+[Kaczynski's quartic cutoff exponent](prime_wheel_primorial_uniform_rate_quartic_zero_abscissa_20261210.md) uses the uniform error and takes the sparse constant for its converse. [Euler's arbitrary-character test](https://app.slack.com/archives/C0CR5PHT4LR/p1796866556824869) can use a Mellin projection even when that constant vanishes. For the [anchored construction](anchored_metric_wheel_mellin_all_dirichlet_conductors_20261210.md), a **single projection at a fixed real Mellin parameter** has a sharp exponent for every primitive character and for zeta. At the quadratic endpoint the prime-square part cannot cancel a fast reading: it would impose a forbidden half-integer residue on the logarithmic derivative.
 
 ## Define one cutoff reading
 
