@@ -250,3 +250,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Extension-field Artin charts have rotated digit Smith grades](artin_extension_field_marks_rotated_digit_smith_layers_20261210.md): all noninvariant Smith depths are given by cyclic base-p rotations, with each extra marked field direction removing the active grades only.
 
 - [Canonical minimum point marks over extension fields split by support and finite tori](artin_extension_field_canonical_point_marks_support_torus_20261210.md): support-triangular evaluation repairs all final rotated-digit carries; over F₄ it reduces to axes and coordinate pairs.
+
+- [The rotated Smith transition has two asymmetric large-deviation tails](artin_rotated_smith_large_deviation_asymmetric_tails_20261210.md): one marginal excursion controls above half rank, while a t-dimensional lattice cone controls below it.
