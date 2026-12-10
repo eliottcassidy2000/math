@@ -43,6 +43,6 @@ At fixed c and for any such m, the condition m|Δ is a congruence for d in the c
 
 This counts even the full singleton intervals, so applies to the selected representatives. Summing the sieve bound and restoring Δ=0 gives O(Y³/log Y), proving the pair overlap.
 
-Finally, if K=floor(√log X), the first moment of the number of sets E_a containing N is ≍ KX/√log X ≍ X. The second moment is O(KX/√log X + K²X/log X)=O(X). Cauchy–Schwarz yields at least cX distinct represented integers. Bertrand or the prime number theorem provides far more than K primes in the required range. The logarithmic lower bound on K follows from the previously proved one-center upper bound, which permitted all singleton indices.
+Finally, if K=floor(√log X), the first moment of the number of sets E_a containing N is ≍ KX/√log X ≍ X. The second moment is O(KX/√log X + K²X/log X)=O(X). Cauchy–Schwarz yields at least cX distinct represented integers. The prime number theorem provides far more than K primes in the required range. The logarithmic lower bound on K follows from the previously proved one-center upper bound, which permitted all singleton indices.
 
 The method controls pair overlap and gives a fixed positive density only. It does not show that the missing portion vanishes, even if more centers are added.
