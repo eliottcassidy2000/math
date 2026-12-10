@@ -919,3 +919,6 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Two equality orbits at the sixth rank-seven Grassmann weight](shannon_hodge_rank7_8960_equality_orbits_20261210.md): common factor and recoverable hyperplane; exact 1,322,832 labeled minimum supports.
 
 - [Rank-six simple-selector orthogonal threshold](shannon_hodge_rank6_simple_selector_orthogonal_threshold_20261210.md): exhaustive closure test through dimension four, support-four localization, and exact labeled failure counts.
+
+- [Random quadratic detector nullity law](shannon_hodge_random_quadratic_detector_rank_law_20261210.md): fixed-overhead iid rank distribution, via kernel moments and quadratic Fourier bounds.
+- [Random chart universality in fixed higher degree](shannon_hodge_random_all_prime_detector_nullity_20261210.md): the same exact limiting law for affine or projective puncturing via a partition-rank bound.
