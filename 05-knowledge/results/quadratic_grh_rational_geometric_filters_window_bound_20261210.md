@@ -60,4 +60,26 @@ In the upper half-plane \(|\phi|\le1\), while \(\phi(ig)\ge e^{-gL}\) by positiv
 - [October parabolic clocks](parabolic_scaling_session_20261019.md): a reminder to separate exact cancellations from accumulated analytic loss. The three tail moments here are canceled exactly; control of the remaining spectrum is a separate estimate.
 - [November weighted Lemoine exceptional sets](lemoine_weighted_diagonal_20261124/GRH-EXCEPTIONAL.md): a separate conditional prime application of truncated spectral/error control. Its two-prime minor arcs are not treated by this one-prime gate.
 
-**OPEN next test:** can one beat the uniform-band span for an actual character by combining exact positive filters tuned to a certified finite set of ordinates with the geometric filter above, while retaining the no-off-line-erasure condition and rational knots?
+## 4. Discrete ordinates: pay once per isolated low frequency
+
+The continuous-band obstruction need not be paid at an actual finite set of ordinates. Keep \(A,n\) as above (increasing the absolute constant \(C\) if needed), and choose any split \(G>0\). Let \(\Gamma_G\) be the set of **distinct positive** ordinates less than \(G\) of the nontrivial zeros. Under GRH one can replace the support bound by
+\[
+ \log R\ \le\ \log16+
+ \min\left\{\frac{8n}{g},\
+       \pi\sum_{\gamma\in\Gamma_G}\frac1\gamma+\frac{8n}{G}\right\}.
+\]
+Only the second term uses the individual low frequencies. In particular there is no dependence on the smallest ordinate in the *repeated* damping cost if that ordinate is isolated and the next is substantially farther away.
+
+For each \(\gamma\in\Gamma_G\), prepend one factor \(Q_\gamma={\cal P}_{b_\gamma,2}\), with \(b_\gamma\) a rational square chosen so that
+\[
+ 0<\log b_\gamma<\pi/\gamma,\qquad
+ |\cos(\gamma\log b_\gamma/2)|<\delta,\qquad
+ \delta=[C A\log(2q)]^{-1}.
+\]
+Density of rational squares guarantees these simultaneous conditions. Each factor costs less than \(\pi/\gamma\) in log-span, independently of \(\delta\), and has modulus at most \(1\) on the critical Mellin line. Its zeros all lie on that line. The product is bounded by \(\delta\) at each low ordinate and its negative. The geometric packet of §1, now using \(G\) in place of \(g\), handles \(G\le|\gamma|\le T\); take \(T\ge2G\) large enough for the usual unfiltered tail. Each of the three portions of the normalized zero budget is at most \(1/16\), counting multiplicities in the sum but not in the filter cost. This proves the sign. If low ordinates are supplied by certified intervals, it suffices that each interval admits one rational-square \(b_\gamma\) satisfying the displayed inequalities throughout; no exact real zero ordinates are needed. No certificate for a numerical conductor is claimed here.
+
+The converse is unchanged for the enlarged family of filters (allow any finite product of these rational geometric factors): no factor can erase an off-line Mellin singularity and every factor is positive on the real axis in the detection strip.
+
+For a **single** frequency this span cost is sharp in the positive-filter model. After shifting the support to \([-L/2,L/2]\), if \(0<\gamma L\le\pi\), the real part of the Fourier transform is at least \(\cos(\gamma L/2)\). Consequently achieving modulus at most \(\delta\) requires \(L\ge2\arccos(\delta)/\gamma\). Equality in the unrestricted positive model is attained by equal masses at the two endpoints. Rational-square dilations with the exact critical tilt can approach this infimum from above. The span obstruction for one frequency approaches \(\pi/\gamma\) as \(\delta\to0\), rather than growing like \(\log(1/\delta)\).
+
+**OPEN next test:** optimize simultaneous low-frequency suppression by positive rational filters whose Mellin roots stay on the critical line; in particular quantify savings when several low ordinates lie near odd multiples of one base ordinate. The single-frequency optimum does not prove optimality of paying the sum over \(\Gamma_G\).
