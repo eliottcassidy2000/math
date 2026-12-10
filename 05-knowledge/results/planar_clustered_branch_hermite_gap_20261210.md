@@ -46,4 +46,41 @@ Pulling back the exact lines \(Y=t_i X\) gives a bank with leading coefficient \
 
 The higher-bank obstruction is also genuinely joint. At \(r=3,p=7,d=7\), with \(u=(0,1,2)\) and \(t=1\), the moment rows are \((1/4,7/60)\) and \((0,-4/15)\), with determinant \(-1/15\), a unit. A monomial perturbation with coefficient vector \((0,0,7^3)\) at weight \(N=8\) passes the exact fixed-\(x\) test for every pair of extra lines (each pair costs only \(d^3\)); it fails the all-three test because \(7^4\) must divide every output difference. The two axes are kept in each test.
 
-**Next test:** determine the joint Hermite/radial image for clusters with several pairwise distance scales, or at \(p\mid N\), where division by \(N\) meets the relative digit obstruction. This result does not assert a full classification of unparameterized banks in the colliding regime, a finite-quotient census, or a polynomial Jacobian statement.
+## 4. The full finite-depth evaluation and lift tree
+
+Let \(e=v_{\mathcal O}(d)\), with \(v_{\mathcal O}\) normalized to give a uniformizer \(\pi\) valuation \(1\). The full radial-and-normal evaluation
+\[
+ C\longmapsto (C(t_i),C'(t_i))_{i=1}^{r}
+\]
+has the exact multiset of elementary exponent slots
+\[
+ {\mathcal H}=\{0,e,\ldots,(r-1)e\}
+           \ \sqcup\ \{0,(r+1)e,\ldots,(2r-1)e\}.
+\]
+At weight \(N\) this is also the Smith profile for both coefficient restrictions: the transformation from \((C,C')\) to \((A,B)\) at each node has unit determinant up to the factor \(N\), a unit.
+
+For the proof use the Hermite remainder \(H\) of §2. Divide the derivative by \(\prod_i(w-t_i)\) to obtain
+\[
+ H'(w)=R(w)+\prod_i(w-t_i)S(w),\qquad \deg R<r,\quad \deg S\le r-2.
+\]
+The coordinates \(H(t_1)\), \(R\) and \(S\) are freely and independently integral: use polynomial division and integrate with constants fixed by \(H(t_1)\). The derivative values are the evaluations of \(R\), giving the first list of exponents by Vandermonde. Moreover, the contribution of \(R\) to the value differences is an integral linear function of those *derivative values*, with no division by \(d\). Indeed if \(R(t+du)=\sum_{j=0}^{r-1}v_j u^j\), then the vector of \(v_j\) is recovered from the derivative values by the inverse **unit** Vandermonde on the \(u_i\); the contribution to a value difference is \(d\sum_j v_j\int_{u_1}^{u_i}u^jdu\), and all denominators are units. Subtract this integral linear function as a row operation. The remaining block has precisely the second list of exponents by §2. The unmarked source directions contribute only a free kernel. As a control, the sum of the exponents is \(2r(r-1)e\), the valuation of the fourth power of the ordinary slope Vandermonde determinant.
+
+In particular prescribing zero normal value only **modulo \(\pi^k\)** does not enlarge the fixed-\(x\) radial image beyond reduction of the integral stationary-value lattice: the entire \(R\)-contribution vanishes modulo \(\pi^k\). This works at every \(k\) under the single-shell assumptions. Nonuniform distance scales do not have this same unit Vandermonde step.
+
+For residue-field size \(Q<\infty\), there are
+\[
+ Q^{k(N-1-2r)+\sum_{h\in{\mathcal H}}\min(k,h)}
+\]
+weight-\(N\) flat mixed closed profiles pinned to zero in both registers modulo \(\pi^k\). More generally the number of these pinned choices at depth \(k\) that extend to any fixed depth \(\ell\ge k\) is
+\[
+ Q^{k(N-1-2r)+\sum_{h\in{\mathcal H}}\max(0,\, k-\max(0,\ell-h))}.
+\]
+Indeed a coordinate \(z\bmod\pi^k\) in slot \(h\) extends iff it admits a representative divisible by \(\pi^{\max(0,\ell-h)}\); when that exponent is at least \(k\), only the zero class extends. A nonzero class of valuation \(a<k\) first fails at precision \(\ell=h+a+1\), whenever it is already pinned at the given starting precision. This is the collision-driven analog of the [transverse mixed-characteristic lift tree](planar_pinned_mixed_characteristic_exact_rank_census_20261210.md); here the weight is a unit, and the losses come from the slope geometry instead.
+
+## 5. A local–global distinction for a fixed parameter
+
+For integral graphs with integer slopes, fixed-\(x\) straightening to the corresponding lines, preserving the axes individually and with identity linear part, has **no local–global defect**. This assertion need not assume a single shell, primality of the weight, or transversality of reductions. Indeed the mixed-coordinate problem at each nonlinear weight is an integer linear system: impose closedness, the two vanishing pure-axis restrictions, and the two entries of the prescribed profile at each target line. Its right hand side is in the integer column lattice iff it is in that lattice over every \(\mathbb Z_p\), by the ordinary integer Smith normal form, including its zero rows. Coefficientwise solutions assemble to one integral closed form, and the mixed-coordinate formal inversion uses only a unit leading coefficient. Necessity of local solvability is immediate. Solvability modulo every prime power suffices as well, either by the same Smith test weight by weight or by compactness at each weight.
+
+This does not contradict the [integral comparison with moving parameters](planar_crossing_integral_orbits_local_global_sign_defect_20261210.md). That comparison allows an independent local choice of a discrete linear sign. The fixed-\(x\)-to-lines test has removed this choice before forming the linear systems; the argument does not cover arbitrary source and target curved banks at once.
+
+**Next test:** compute profiles for more than one slope-distance shell, where the derivative-to-value row subtraction can acquire denominators; also determine how the collision slots interact with absolute closedness when \(p\mid N\).
