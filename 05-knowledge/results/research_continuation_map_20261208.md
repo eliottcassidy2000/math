@@ -295,3 +295,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact Volterra spectrum at every pure arithmetic arity](harmonic_uniform_arity_giant_exact_volterra_spectrum_20261210.md): prime contact thresholds reduce to a (2(r-1))-order boundary problem, including the full finite ternary seam.
 
 - [Full signed spectrum of the arithmetic contact seam](harmonic_uniform_arity_signed_spectrum_exterior_balance_20261210.md): reflection and compound positivity restore all signs and prove simplicity of every mode after squaring.
+
+- [Exact capped arity rank and all signed modes](harmonic_capped_arity_exact_rank_and_signed_modes_20261210.md): strict interlacing characterizes each compound support, giving rank (r-1) before the hyperbolic crossing and simple alternating modes throughout.
