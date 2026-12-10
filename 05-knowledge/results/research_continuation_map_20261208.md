@@ -636,3 +636,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Proper toric Frobenius budget.** [Glued face defects and global sections](absolute_toric_face_frobenius_global_determinant_budget_20261210.md) (`fb57260d`): actual commuting Frobenius lifts over Z with two local determinant orders (n−1)(m−1)/2, and sharp twist n−1 whose sections cover the defect. A toric test, not an absolute shtuka.
 
 - **Ramified toric comparison.** [Kernel split and exact smaller twist](absolute_toric_ramified_kernel_and_section_threshold_20261210.md) (`9af3d8d8`): repeated-target blocks give adjacent syzygies, image of slope −n/gcd(n,m), and a separate torsion budget; the first sufficient twist on the surviving rows is n/gcd(n,m)−1.
+
+- **Full-mask registers over all primes.** [Integral/local equality and density](full_mask_register_integral_local_global_sieve_20261210.md) (`8db06e32`): no extra rows beyond the worst local dimension; geometric sieve gives an Euler-product density off the square boundary, and eight labels with triple masks still admit an optimal six-row integral register.
