@@ -646,3 +646,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Artin zeta twins.** [Cyclic-blind descent exponents](absolute_artin_zeta_identical_cyclic_blind_exponent_twins_20261210.md) (`d02b365b`): a rational permutation identity gives two degree-12 étale algebras with all cyclic marked restrictions identical, and arithmetic exponent one versus two. General elementary-abelian construction; no analytic survival claim.
 
 - **Unequal projective flag tolerances.** [Exact asymmetric weighted nesting threshold](projective_flag_exact_asymmetric_nesting_tolerance_20261210.md) (`995f0863`): the least support forcing failure with point and line allowances x,y over F_q is 2x+y+3+3ceil((x+y+2)/(q−1)).
+
+- **Odd coverings, shallow ternary branch.** [Ten repeating cofactors via two weighted slabs](erdos7_shallow_ternary_two_slab_ten_repeat_obstruction_20261210.md) (`6279f0b7`): all but two live leaves require eight extras; weighting the 3- and 2-leaf blocks separately forces ten repeated cofactors, eleven once six leaves survive.
