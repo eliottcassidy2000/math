@@ -18,7 +18,7 @@ The table is for arbitrary tournaments at the listed r,s, not only strong ones.
 
 ## Why this is a finite classification despite arbitrary order
 
-In the [Rédei–Berge defect expansion](https://arxiv.org/abs/2307.05569), a packing of directed odd cycles contributes (2^{#mathrm{cycles}}k^{n-sum(ell-1)}). Thus (P_k=k^sF(k^2)), with monic (F) of degree (r). Condensation components of a tournament are linearly ordered, and a directed cycle lies entirely within one component. Consequently the polynomials (P) multiply across components, and (r,s) add. A singleton contributes just (k). A nontrivial strong component of size (m) contains cycles of every length from 3 to (m), by [the classical tournament pancyclicity theorem](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5D7CCBE66AB073F90F771D1CD3CD08/S0008439500052875a.pdf) (another link to the [published note](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5D7CCBE66AB04F3F1B2854EBBB590000/S0008439500052875a.pdf) is not needed for the computation). Its longest odd cycle therefore forces (mle2r+2), so the component list for (rle3) stops at 8. Also the nontrivial components use (sle2r) in total. This isolates arbitrarily many transitive filler vertices without assuming any particular gcd-multiplication rule.
+In the [Rédei–Berge defect expansion](https://arxiv.org/abs/2307.05569), a packing of directed odd cycles contributes (2^{#mathrm{cycles}}k^{n-sum(ell-1)}). Thus (P_k=k^sF(k^2)), with monic (F) of degree (r). Condensation components of a tournament are linearly ordered, and a directed cycle lies entirely within one component. Consequently the polynomials (P) multiply across components, and (r,s) add. A singleton contributes just (k). A nontrivial strong component of size (m) contains cycles of every length from 3 to (m), by [the classical tournament pancyclicity theorem](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5D7CCBE66AB07BB3F90F771D1CD3CD08/S0008439500052875a.pdf/div-class-title-on-subtournaments-of-a-tournament-div.pdf#page=1). Its longest odd cycle therefore forces (mle2r+2), so the component list for (rle3) stops at 8. Also the nontrivial components use (sle2r) in total. This isolates arbitrarily many transitive filler vertices without assuming any particular gcd-multiplication rule.
 
 This is a concrete triangle-to-pentagon comparison in the defect book: two disjoint directed triangular faces and one directed pentagonal face both spend four coordinates, but their terms carry weights four and two respectively. The square and hexagonal tiling faces themselves are even, so neither contributes as an odd-cycle term. The pentagon can be an actual dodecahedral face. These are tests on the cycle contribution, not identifications of the planar tilings or Platonic graphs with tournaments; the tournament chords and its other cycles still matter for the gcd.
 
@@ -72,7 +72,7 @@ for(let n=2;n<=8;n++){
  summary.push([n,masks.size,strong]);
 }
 const cat=[...C.values()];const gcd=(a,b)=>b?gcd(b,a%b):a;
-const cat=[...C.values()]; let prod=[[],[],[],[]];
+let prod=[[],[],[],[]];
 const times=(a,b)=>{const c=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];return c};
 function gen(pos,r,s,F,seq){if(r>0)prod[r].push({r,s,F,seq});for(let j=pos;j<cat.length;j++){let a=cat[j];if(a.r+r<=3)gen(j,a.r+r,a.s+s,times(F,a.F),[...seq,j]);}}
 gen(0,0,0,[1],[]);
