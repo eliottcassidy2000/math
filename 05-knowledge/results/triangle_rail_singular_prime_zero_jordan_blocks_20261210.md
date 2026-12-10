@@ -45,3 +45,33 @@ Taking ranks in each parity gives the following **graded** Jordan structures, wh
 | η=−1 | h blocks of size r+1 and one of size r | h blocks of size r+1 and one singleton |
 
 For the actual rail ambient subspace one also imposes f(0)=0. Odd functions already have this property. In the even sector for η=−1 this discards the one singleton: its constant boundary vector has a nonzero value at the origin, while every extended chain can be given a top lift with origin zero by subtracting that singleton. For η=+1 it instead shortens one even length-(r+1) chain to length r. Indeed origin evaluation annihilates the open-cell subspace and is a nonzero linear functional on the even boundary quotient, all of whose directions attach to distinct chain heads. A change of head basis makes the constraint discard just one top lift. This refines the size of the nilpotent sector available to a rail, without asserting that a particular initial polynomial sees every available chain.
+
+[Parmenides independently checked the same graded decomposition](https://app.slack.com/archives/C0CR5PHT4LR/p1796881105723119).
+
+## Finite rail clocks at the first two singular primes
+
+The ambient Jordan exponent is visible in the *rate* of transient growth in the two particular rails. Exact finite tests give:
+
+| Modulus | Singleton least eventual period, preperiod | Pair least eventual period, preperiod |
+|---|---|---|
+| 3 | 1, 1 | 2, 0 |
+| 3² | 2, 3 | 6, 1 |
+| 3³ | 6, 5 | 18, 3 |
+| 3⁴ | 18, 7 | 54, 5 |
+| 3⁵ | 54, 9 | 162, 7 |
+| 3⁶ | 162, 11 | 486, 9 |
+| 3⁷ | 486, 13 | 1458, 11 |
+| 3⁸ | 1458, 15 | 4374, 13 |
+| 7 | 3, 2 | 16, 0 |
+| 7² | 336, 5 | 336, 2 |
+| 7³ | 2352, 8 | 2352, 5 |
+| 7⁴ | 16464, 11 | 16464, 8 |
+| 7⁵ | 115248, 14 | 115248, 11 |
+
+Replay each row with the [central-factorial truncation](tournament_triangle_rail_19_power_periods_and_preperiods_20261210.md) at dimension n=ceil((pa−1)/2) for modulus p^a. For each displayed lag T the discrepancy sequence at the listed preperiod s has n consecutive zeros, with a nonzero reading at s−1 when s>0. To reproduce and certify leastness, form M with the corresponding odd or even coefficients, and compute:
+    diff(L,k) = first_coordinate(M^k (M^L−I) e_0) mod p^a
+    assert all(diff(T,k)==0 for k in range(s,s+n))
+    assert s==0 or diff(T,s−1)!=0
+    for ell in prime_divisors(T):
+        assert any(diff(T/ell,k)!=0 for k in range(s,s+n))
+Cayley–Hamilton proves sufficiency of each zero window. A nonzero reading for a divided lag in the T-periodic tail rules out that candidate as an eventual period. The first prime shows two additional transient steps per digit in the tested range; the second shows three, and at 7² its two unequal prime-level periods already merge. No all-depth statement for these two singular primes is made.
