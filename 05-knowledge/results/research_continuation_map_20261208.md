@@ -278,3 +278,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Critical second-log ceiling gauge is zero](affine_smith_farey_ceiling_critical_second_log_zero_20261210.md): two stopping thresholds make the cover cheap while bounding the entire terminal remainder.
 
 - [Full exceptional ceiling gauge series test](affine_smith_farey_ceiling_full_integral_test_20261210.md): zero or infinite measure is decided by the reciprocal series of the doubling gauge factor; a variable stopping schedule handles every divergent boundary.
+
+- [Sharp finite-resolution Farey ceiling cover budget](affine_smith_farey_ceiling_sharp_gauge_content_rate_20261210.md): in the convergent regime the minimum adaptive cover cost grows like the reciprocal of the remaining gauge series tail.
