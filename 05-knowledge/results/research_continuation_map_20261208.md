@@ -936,3 +936,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Near-antipodal inverse-winding Hamilton domino counts](shannon_hamilton_domino_antipodal_run_transfer_20261210.md): exact all-budget formulas at the first two antipodal offsets, a bounded-range matrix and finite-state count for every fixed offset, and physical permutation replays.
 
 - [All cycle counts in near-antipodal multi-layer domino boards](shannon_hamilton_near_antipodal_all_layer_cycle_spectrum_20261210.md): time-split localization, characteristic-two rank-one identity, exact bounded-width cycle-spectrum transfer, and four-state two-layer formula.
+
+- [Exact first blue-metagraph shortcut census](shannon_metagraph_first_shortcut_exact_census_20261210.md): two-mask orbit coefficient, mod-four quadratic multiplicity jump with independent fair mark, and the first vertex-collision count.
