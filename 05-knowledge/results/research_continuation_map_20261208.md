@@ -293,3 +293,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact giant threshold at the arithmetic square-root seam](harmonic_prime_contact_giant_square_root_spectral_threshold_20261210.md): semiprime eligibility gives a hyperbolic-domain operator with explicit boundary-value spectrum and a new sample scale.
 
 - [Exact Volterra spectrum at every pure arithmetic arity](harmonic_uniform_arity_giant_exact_volterra_spectrum_20261210.md): prime contact thresholds reduce to a (2(r-1))-order boundary problem, including the full finite ternary seam.
+
+- [Full signed spectrum of the arithmetic contact seam](harmonic_uniform_arity_signed_spectrum_exterior_balance_20261210.md): reflection and compound positivity restore all signs and prove simplicity of every mode after squaring.
