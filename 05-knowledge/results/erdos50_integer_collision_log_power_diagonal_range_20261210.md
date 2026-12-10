@@ -1,6 +1,6 @@
 # Exact-radical dominance extends to a power of log X above X^-2
 
-**PROVED**, for scalar totient readings on actual integers. The earlier [exact-radical law](erdos50_integer_totient_collision_three_scales_20261210.md) supplies the diagonal constant \(K_k\). The observed \(2\)-adic cross-determinant obstruction also excludes an asymptotically relevant set of unequal radicals in a wider range: count divisibility out to a Kubilius cutoff and use the full valuation of \(p-1\), not just the parity of \(p\).
+**PROVED**, for scalar totient readings on actual integers. The earlier [exact-radical law](erdos50_integer_totient_collision_three_scales_20261210.md) supplies the diagonal constant \(K_k\). The observed \(2\)-adic cross-determinant obstruction also excludes an asymptotically relevant set of unequal radicals in a wider range. A [concurrent single-prime improvement](erdos50_ultrafine_totient_logarithmic_window_20261210.md) charges the minimum valuation across the entire cluster. The stronger multi-prime result in the final section gives **every \(\eta<1/(k-1)\)**; the intermediate one-prime estimate is included as a separate calculation.
 
 For fixed integer \(k\ge2\) and \(\eta\ge0\), set \(h\le X^{-2}(\log X)^\eta\). Write
 \[
@@ -53,4 +53,44 @@ Here \(W(r)=\varphi(r)/r\), and the power \(D_0^{k-2}\) is the elementary convex
 \]
 Both degree bounds apply because the underlying graph is symmetric, even when only low-source edges are retained. Thus the full off-diagonal count is \(O_{J,k}(XD_0^{k-1}P_{\rm low}^{1-k/J})\). Under (1), take \(J\) so large that the exponent of \(\log X\) is negative. This is \(o(X)\). Equal radicals retain exactly the old asymptotic \(K_kX\), proving the claim after normalization.
 
-**Next test:** combine several simultaneous determinant divisibilities to further widen the range, and distinguish the first existence of unequal neighbors from the much stronger event that they affect the total leading collision mass.
+## The multi-prime determinant gives \(\eta<1/(k-1)\)
+
+For every fixed \(k\ge2\) the exact-radical asymptotic holds uniformly for all
+\[
+ 0<h\le X^{-2}(\log X)^\eta,\qquad \eta<\frac1{k-1}.
+ \tag{2}
+\]
+The strengthening uses simultaneous divisibilities at a finite bank of rational primes, with a different endpoint allowed to supply each divisibility. No interaction between the prime factors of different sampled integers is assumed.
+
+For a finite set \(\mathcal P\) of prime labels and a radical \(r\), define
+\[
+ D_\ell(r)=\#\{p\mid r:p\equiv1\bmod\ell\},\qquad
+ S_A(r)=\sum_{\ell\in A}(\log\ell)D_\ell(r)\quad(A\subseteq\mathcal P).
+\]
+Each \(\ell^{D_\ell(r)}\) divides \(\varphi(r)\), so for distinct close radicals \(r,s\),
+\[
+ \sum_{\ell\in\mathcal P}(\log\ell)\min(D_\ell(r),D_\ell(s))
+       \ \le\ \eta\log\log X.
+ \tag{3}
+\]
+Assign each label to the endpoint attaining its minimum, obtaining a partition \(A,\mathcal P\setminus A\). In particular \(S_A(r)\) and \(S_{\mathcal P\setminus A}(s)\) are each at most \(\eta\log\log X\).
+
+Fix a real \(\lambda>0\), and put
+\[
+ g_\ell=1-\frac{1-\ell^{-\lambda}}{\ell-1},\qquad
+ G(A)=\prod_{\ell\in A}g_\ell .
+\]
+For each fixed subset \(A\), the proportion of integers with \(S_A(\operatorname{rad} n)\le\eta\log\log X\) is at most
+\[
+ (\log X)^{-1+G(A)+\lambda\eta+o(1)}.
+ \tag{4}
+\]
+To prove this, use the identical Kubilius truncation and the nonnegative partial sum over \(p\le y\). For a uniformly distributed reduced prime residue modulo \(\prod_{\ell\in A}\ell\), the events \(p\equiv1\bmod\ell\) have independent probabilities \(1/(\ell-1)\) by CRT, including the deterministic event at \(\ell=2\). Thus the mean value of \(\exp(-\lambda\sum_{\ell\in A}(\log\ell){\bf1}_{p\equiv1\bmod\ell})\) over reduced residues is \(G(A)\). In the independent prime model the Bernoulli transform is a product with logarithm \(-(1-G(A)+o(1))\log\log y\), using the reciprocal-prime law in that fixed modulus and the summability of \(p^{-2}\). Finitely many exceptional primes may be dropped. Markov's inequality gives (4), and the Kubilius error is negligible.
+
+For any fixed \(\lambda>0\), the product \(G(\mathcal P)\) can be made as small as desired by taking sufficiently many **fixed** labels, since \(\sum_\ell (1-g_\ell)\) diverges by the reciprocal-prime sum. For every partition in (3), one of its sides has \(G\)-product at most \(\sqrt{G(\mathcal P)}\). Therefore every unequal edge has at least one endpoint in the union of the low-sum sets (4) for subsets with \(G(A)\le\sqrt{G(\mathcal P)}\). This is a finite union; its integer proportion is bounded by
+\[
+ (\log X)^{-1+\sqrt{G(\mathcal P)}+\lambda\eta+o(1)} .
+\]
+When \(\eta(k-1)<1\), first make \(\lambda\eta\) small, then make \(\sqrt{G(\mathcal P)}\) small by the fixed-bank choice, and finally take the moment power \(J\) large in the low-anchor Hölder bound above. That bound gives \(o(X)\) off-diagonal tuples. The diagonal still contributes \(K_kX\), proving (2). For pairs the new exponent cap is \(1\); for triples it is \(1/2\).
+
+**Boundary:** this does not settle the critical log power or show that unequal ratios are absent below it. The argument controls their total contribution, not the first unequal neighbors.
