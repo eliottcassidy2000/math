@@ -857,3 +857,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Sharp global cyclic Habiro prime-twist switch](habiro_cyclic_conductor_twist_sharp_prime_switch_20261210.md): two nonliftable same-shadow comparisons jointly drop 3→2 exactly at a nontrivial Kummer Frobenius, with relative densities and controls 7 versus 97.
 
 - [Cyclotomic descent removes odd Habiro localization kernels](habiro_odd_cyclic_banks_cyclotomic_descent_no_sha_20261210.md): Tate dual has no cyclotomic invariants if μ_p is absent from the base, so arbitrary cyclic banks have the exact local 2/3 test without a full-image place.
+
+- [Two-contact Borsuk partitions with a near-apex witness](borsuk_four_two_anchor_contacts_near_apex_20261210.md): sparse tetrahedral deficit vectors and one witness of mass ≤1/8 give five parts of squared diameter ≤125/128.
