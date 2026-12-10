@@ -48,7 +48,11 @@ Suppose $F(g)=F(g')$ and consider the highest band in which the two monomial val
 
 Define $P_j=\sum_{t<j}g_t$ for the ordered $2k$ marks, so $P_1=0$. The valuation at two of single $i$ gives $D_i=P_{k+i}-P_i$. The valuation at three of the adjacent pair $i,i+1$ gives $E_i=P_{k+i}-P_{i+1}$. Consequently $g_i=D_i-E_i$ for $i<k$. These determine $P_1,\ldots,P_k$, and the $D_i$ give the remaining $P_{k+i}$. Thus the monomial values determine all $2k-1$ gap lengths. The box $NB$ has $\gg_k N^{2k-1}$ integer points and all its counts are at most $\exp(O_k(N))$. All gains are positive: the empty monomial gives the original path and at least one admissible nonempty backward subset gives new paths. Take $N$ a sufficiently small fixed multiple of $\log X$ to finish.
 
-**Finite control.** The integer coefficient computation below enumerates core permutations and prohibitions up to four flips. The numbers of nonzero base vectors are $2,4,9,22$, and every required single and adjacent pair is retained. This verifies the finite combinatorial model at these orders; the interpolation-free proof above supplies all orders and large gap lengths.
+### Exact-size refinement
+
+If the number $n$ of vertices is fixed as well, the number of gains at most $X$ is $\Theta_{H,k}(\min\{n,\log X\}^{2k-1})$ as $\min\{n,\log X\}\to\infty$. For the upper bound each relevant length is also at most $n$ in the strip argument. For the lower bound use $N$ a sufficiently small fixed multiple of $\min\{n,\log X\}$, and fill out to exactly $n$ vertices with unchanged ordinal singleton components outside the construction. These contribute factors of one to both counts. In particular, a single common size $O_{H,k}(\log X)$ suffices for the full lower exponent. The constants do not depend on $n$ or $X$, but do depend on the absolute starting count $H$; if the starting count grows with the board size, this theorem gives a different comparison.
+
+**Finite control.** The integer coefficient computation below enumerates core permutations and prohibitions up to four flips. The numbers of nonzero base vectors are $2,4,9,22$, and every required single and adjacent pair is retained. This verifies the finite combinatorial model at these orders; the proof above supplies all orders and large gap lengths.
 
 ```js
 function check(k){
