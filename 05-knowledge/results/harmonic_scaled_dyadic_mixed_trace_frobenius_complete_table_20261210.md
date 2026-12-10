@@ -29,6 +29,8 @@ The second factor is a unit by its odd-order reduction. If η has order at least
 
 Thus the possible normalized outputs are subsets either of {−2,0,2} or of {−1,1}. If u distinct values are used, h is annihilated by their scaled monic polynomial of degree u. Reduction implies x^(2u)=0 in the scaled special fibre. For a nonconstant lift this gives 3≤D≤2u≤6: in degree ≤2, if two values are used there must be two rational charts, whose two-root fibre-product order has only constant Frobenius selections. Any order of degree at most six has φ(n)≤12 (apart from n=1,2 handled directly), hence n≤288 by φ(n)≥sqrt(n/2). The latter inequality follows by multiplying φ(p^e)≥sqrt(p^e) on odd primary factors and allowing a factor 1/sqrt(2) at two.
 
+For these small orders, each trace polynomial is also irreducible over Q_2, so assigning one rational value per chart is exhaustive. Indeed the odd parts are 1,3,5,7,9,11,13,15,21. In each case 2 and −1 generate the odd unit group, as checked directly. At two the entire 2-power cyclotomic group is inertia, independently of the odd-order unramified Frobenius. Their image modulo simultaneous inversion is therefore transitive on the trace roots.
+
 ## Exact interpolation replay
 
 For each of the 48 possible small packets passing the rational-image and dimension filters, the following replay assigns each chart one of the finite rational images of matching parity. There is a unique rational interpolant H. When D≥3, the required odd quadratic coefficient of h determines the scale exactly: s=v_2(H_2). The remaining test is v_2(H_j)+s(1−j)≥1 for every j≠2. Hence a single finite enumeration tests *all scales*, without a cutoff on s. As every image is a selected trace root, an interpolant passing these conditions actually defines the lift.
@@ -90,5 +92,9 @@ if(seen.length!==48 || out.length!==28) throw Error("unexpected census");
 console.log(out);
 
 ```
+
+## What even the complete Frobenius bank fails to read
+
+In each nonconstant row the two lifts use the **same pair of rational marks**, exchanging their assignments. Thus their common generic kernel is exactly the ideal of tuples supported on all remaining charts, including any third rational chart. This follows by applying a polynomial a(x) to either generator image: both lifts read exactly a(x_u), a(x_v), and each uses both values. Every iterated lift is constant after two applications, as substituting either of the two rational images into its own polynomial gives the same value. The pair does recover the normalized first difference (a(x_v)−a(x_u))/(x_v−x_u) between those rational marks, by dividing the paired Frobenius readings in the normalization before reduction. It cannot recover a value on a third chart, even if one retains all such comparisons and higher congruence digits. In particular an actual trace or conductor-based reading is necessary on the invisible charts. This agrees with [Euler's independent census](https://app.slack.com/archives/C0CR5PHT4LR/p1796887702345299); the joint-kernel interpretation is an additional consequence.
 
 These are local polynomial-order comparisons, not global shtuka data. The exceptional scales encode the individual evaluation separations and cannot be inferred from the rational fields or a resultant valuation alone.
