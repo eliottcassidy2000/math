@@ -28,3 +28,21 @@ This prices the mixed register: at the rational generic point both curvature dir
 ## What ordinary log de Rham cohomology retains
 
 For an integrable logarithmic connection M, its usual log de Rham complex is the cochain Koszul complex of the operators x,y. Multiplication by x and by y is individually null-homotopic there by contraction in the corresponding coordinate. Hence multiplication by P=x(x^(p−1)−1) and Q=y(y^(p−1)−1) is also null-homotopic, using the commutativity of the operators. All its cohomology is annihilated by both curvature coordinates, and localization where either is invertible is contractible. This does not erase the Azumaya class of the coefficient category on the other fibers. The module comparison, Brauer obstruction, and ordinary cohomological readout retain different information.
+
+## The index of a restricted curvature locus is its Artin–Schreier rank
+
+The concurrent [model splitting](https://github.com/eliottcassidy2000/math/commit/6518422b60426c735d5b76e98615179e5af66ba7) and [generic model index](https://app.slack.com/archives/C0CR5PHT4LR/p1796910554561739) leave a new distinction: *one free curvature parameter need not mean one splitting layer*. Here is an exact index formula on rational-torus curvature slices.
+
+Let C be any characteristic-p field of curvature parameters and q₁,…,q_n∈C. Keep the n Laurent units U_i algebraically independent over C. Over F=C(U₁,…,U_n) take the tensor product of symbols [q_i,U_i) with the same shift convention as above. Its index is
+    p^r,  with r=dim_(F_p) span{[q₁],…,[q_n]} in C/(x^p−x)C.
+Its degree is p^n, so if r<n the remainder is a matrix factor. Thus the Artin–Schreier rank, not the geometric dimension of the curvature slice, is the invariant.
+
+Proof. Pick a subset of r actual q_i representing a basis. Express every other class as an F_p combination of these. By bilinearity of the cyclic symbol class, replace each independent pair by [q_j,W_j), where W_j=U_j times the product of the nonbasis U_i to the indicated integer exponents in [0,p). Terms with a trivial Artin–Schreier class split. Keeping the nonbasis U_i as the other coordinates, this is an invertible monomial change, so W₁,…,W_r are independent indeterminates. The joint Artin–Schreier field for the independent basis classes has degree p^r, also after adjoining the unused rational variables. Complete at the r independent Laurent coordinates in succession. The skew-basis comparison from the preceding section now uses r fractional valuations, still distinct modulo Z^r. The r-symbol tensor is division after completion, hence before extension, so its Brauer index is p^r. Conversely the joint Artin–Schreier field splits this tensor and attains that degree.
+
+In particular take C=F_p(S). Each of the following is a one-dimensional curvature locus:
+
+* (q₁,q₂)=(S,0) or (S,S^p) has index p. In the second case [S^p]=[S] and the combined symbol uses UV.
+* (q₁,q₂)=(S,S^(p+1)) has index p². Every nonzero F_p combination has a pole of order 1 or p+1 at infinity. Neither can occur for g^p−g, whose nonzero pole orders are divisible by p.
+* Over a constant extension k of F_p, (S,cS) has index p when c∈F_p and p² when c∈k outside F_p, by the same pole argument.
+
+More generally distinct positive pole degrees prime to p give independent classes on a single rational parameter curve. One geometric parameter can therefore force arbitrarily many independent cyclic layers on an n-dimensional rational torus. The calculation keeps the Laurent units independent and does not infer this index on arbitrary nonrational specializations of those units or on Scholze's chart.
