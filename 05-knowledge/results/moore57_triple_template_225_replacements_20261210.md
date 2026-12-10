@@ -1,0 +1,19 @@
+# The Moore-57 triple template requires 225 replacements
+
+**Proved with the inherited exact reader certificates.** The common-slot eight-symbol template is at least **225 individual matching replacements** from a hypothetical Moore-57 bank. Equality can occur only with ten touched branches all of incident cost 45. This uses the [222 bound and its 44-slot rank-two exclusion](moore57_triple_template_222_replacements_20261210.md), together with a previously unused intersection of the cheap-source rule and the reader spectral rule. It does not establish an equality board or decide Moore-57 existence.
+
+## The cheap-source rail costs at least 229
+
+At cost-four source \(j\) the [remote pair-probe argument](moore57_triple_template_220_replacements_20261210.md#3-neither-54-55-nor-56-touched-branches-fits-220-edits) forces every other touched branch to cost at least eight. This rail can occur only with 56 touched branches, so its baseline is \(4+55\cdot8=444\) incident units.
+
+Now use [the spectral defect on the preserving comparison reader](https://github.com/eliottcassidy2000/math/commit/16f3f8836c9696c17c6e9349fd8fc87d4e1a040c). Its restriction to the \(399\)-dimensional reader is nonzero: if \(C^2+C-56I\) vanished there, trace zero would force 399 to be divisible by 15. The diagonal blocks vanish, and a nonzero block on distinct branches \(i,k\) requires \(M_i+M_k-m_{ik}\ge30\), by the minimum exterior reader support. The baseline pair sum is at most 16 (also if the cheap or untouched branch is one of the pair). Thus at least 14 excess incident units are necessary. This proves \(2R\ge444+14\), or \(R\ge229\), independently of how the excess is spread.
+
+If there is no cost-four branch, the same [cost-nine probe lemma](moore57_triple_template_220_replacements_20261210.md#3-neither-54-55-nor-56-touched-branches-fits-220-edits) excludes \(R\le225\) on all \(s=54,55,56\). The minimum source cost is at most eight by averaging, and the minima \(b=8,6,6\) give at least \(\lceil(10s-450)/(10-b)\rceil=45,25,28\) eligible low-cost probes, respectively, before removing at most five source-related sites. At most ten can meet the forced collision requirement for any source cost 6, 7 or 8.
+
+## The two small intervening supports
+
+For \(s=14\) the incident lower bound was 32. The [parallel-swap energy inequality](moore57_triple_template_200_replacements_20261210.md#2-a-small-source-is-forced-into-one-literal-difference-direction) excludes incident \(M=32\) too. Here \(O=43\) and degree at least five. Its left side \(M(O-M/2)\) is \(864\). The type-one upper bound with minimum five parts is \((11/8)((32-8)^2+16)=814\); type two gives at most \(26\cdot32=832\), and type three cannot supply 32 moves on thirteen tables. Odd \(M=33\) is prohibited by the rank-one raw-line argument, so every source costs at least 34, and \(R\ge238\).
+
+For \(s=15\), \(O=42\) and degree at least four. At incident \(M=30\) the left side is 810, whereas the type-one upper bound is \((11/8)((30-6)^2+12)=1617/2<810\), type two is at most 780 and type three at most 28 moved slots. Again 31 is odd and impossible. Hence \(R\ge240\). For these two uses the raw-line argument applies directly: \(M\le33\), every exterior reader has support at most \(M\), and any remaining raw occurrences after annihilating the common line are fewer than the number of exterior branches. The finite certificate and minimum-support argument are already given in the 200 and 220 proofs.
+
+The [44-slot proof](moore57_triple_template_222_replacements_20261210.md) gives each of the ten sources incident cost at least 45 and excludes the last \(s=13\) rail below 234. Eleven sources need 231, twelve need 228, and the earlier signed support bound gives at least 240 for \(16\le s\le43\) and at least 265 for \(44\le s\le53\). This leaves the ten-source rail alone at 225.
