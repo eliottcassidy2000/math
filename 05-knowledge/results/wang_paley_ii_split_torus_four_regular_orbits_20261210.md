@@ -32,3 +32,25 @@ since the transported projective vectors are (u,u^(-1)). Then x=2T_11+1. For a p
 | 4373 | 1093 | −12 | −23 | 567 |
 
 The corresponding Hadamard orders are 108 and 8748. Both residues agree with a direct subset permanent on the twelve-coordinate split quotient. This does not yet say when P(x) can vanish in general, nor does it resolve the small blind cases whose q−1 has no odd prime divisor.
+
+## Switching back to a nonsplit prime rescues the two blind split examples
+
+[Parmenides found two actual zeros of the split test](https://app.slack.com/archives/C0CR5PHT4LR/p1796884032418659): q=653 at ℓ=163 and q=1373 at ℓ=7. Both complete permanents are nevertheless nonzero. Their q+1 values are 6·109 and 6·229. Use the odd norm-one subgroup of order 109 or 229, respectively. It is free on projective points and has six orbits, so each certificate uses just a twelve-dimensional quotient at this **different** prime. There is no need to compute the substantially larger split prime-power lift.
+
+Here are conference row-sum blocks, in one representative convention, sufficient to replay both modular permanents. For q=653:
+    [[16,-3,-3,3,-19,-3],
+     [-3,16,3,-3,-3,-19],
+     [-3,3,16,19,-3,3],
+     [3,-3,19,-16,-3,3],
+     [-19,-3,-3,-3,-16,3],
+     [-3,-19,3,3,3,-16]].
+For q=1373:
+    [[24,13,-13,13,13,-11],
+     [13,24,11,-13,-13,13],
+     [-13,11,-24,13,-13,13],
+     [13,-13,13,24,-11,13],
+     [13,-13,-13,-11,-24,-13],
+     [-11,13,13,13,-13,-24]].
+In each case the twelve-dimensional matrix is M⊗A+I⊗K. The integer permanents of these quotients are 280420102107933696 and 4411522379185744896, respectively; their decisive residues are **55 modulo 109** and **10 modulo 229**. This certifies Hadamard orders 1308 and 2748. To reproduce the orbit blocks, use the first nonsquare d as the model for F_(q²); scan norm-one pairs a+b√d with b then a increasing, raise the first eligible pair to (q+1)/ℓ until the result has order ℓ. Scan projective slopes in order 0,…,q−1,∞ for orbit representatives, transporting each by the chosen generator. The conference entry is χ of the determinant of the two representative vectors.
+
+For q+1=6ℓ^e with ℓ≠3, there is also a useful normal form for this twelve-dimensional test. Transport representatives by the entire subgroup of odd order 3ℓ^e, and then split its two projective orbits into ℓ^e-orbits. The residual order-three element simultaneously cycles the three smaller orbits in both groups. Hence the six-by-six quotient M consists of two symmetric circulant 3×3 diagonal blocks and a circulant off-diagonal block with its transpose. This form may reduce future symbolic tests, but no general nonvanishing result for that family is asserted here.
