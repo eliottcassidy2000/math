@@ -138,3 +138,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Nonsplit sign test for even edge rungs through 30](slack_seminar_edge_even_rungs_signed_groups_through_30_20261210.md): powering odd Frobenius cycles gives an odd sign vector and a square linear root keeps one fixed sign.
 
 - [The real edge matrices converge to boundary-condition switches](slack_seminar_edge_ladders_boundary_condition_resolvent_limits_20261210.md): trace-norm convergence of both inverse matrices, with a ground-state transform on the even rail.
+
+- [Both edge rails are radial spectra of punctured halved cubes](slack_seminar_edge_ladder_punctured_halved_hypercube_20261210.md): one integer graph quotient unifies the binomial update and both parities.
