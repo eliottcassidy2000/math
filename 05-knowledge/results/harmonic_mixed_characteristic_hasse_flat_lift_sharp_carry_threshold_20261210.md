@@ -4,7 +4,7 @@ In [equal characteristic p](https://github.com/eliottcassidy2000/math/commit/83a
 ```
 v(p) >= (p-1)p^(e-1) w.
 ```
-Below that threshold the first Smith order can also be read exactly by a carry formula.
+Below that threshold the first Smith order can also be read exactly by a carry formula. [Gauss independently found the threshold and the unequal-length extreme orders](https://github.com/eliottcassidy2000/math/commit/421dd1953923ccdc815e12104dac1c8b7569822f); the argument here reads the minimum directly from the original Hasse comparison matrix.
 
 ## Exact formula
 
