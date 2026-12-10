@@ -752,3 +752,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Complete odd/odd Chebyshev collision ladder](grh_chebyshev_complete_collision_ladder_20261210.md): every interior odd winding removes four real roots, with a possible terminal triple removing two. A uniform leakage curve counts off-line filter roots to within four; it does not prove a prime-side inequality.
 
 - [Exact nonreal heights in commensurate Mellin filters](grh_commensurate_filter_exact_imaginary_heights_20261210.md): the ellipse band has discrete odd Bézout windings with strictly monotone height, yielding an exact open-strip safety test and uniform height tail count.
+
+- [Transcendental odd/odd upper-approximation obstruction](grh_odd_odd_upper_approximation_obstruction_family_20261210.md): alternating even≥6 and unit partial quotients force upper odd/odd norm above 533/378; periodic [0;overline{6,1}] has exact 11/√60, and explicit rapidly growing cases are transcendental.
