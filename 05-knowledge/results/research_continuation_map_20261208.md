@@ -797,3 +797,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Optimal affine-ray mark sets at every phase depth](affine_ray_first_digit_optimal_marks_20261210.md): exact integer affine-line inversion; for every affine plane of order q and weakening divisor d|q, the degree loss reaches (q/d)^(q−1) precisely when the marks are a complete line in the omitted direction, and the maximal readout splits.
 
 - [Hyperplane marks and sharp lift orders](affine_hyperplane_mark_codimension_lift_20261210.md): codimension c forces a factor q^c in lift order, binary boards need exactly n−h marks at depth h, and full split visibility is equivalent to internal affine blocking.
+
+- [Cyclotomic ray realization at every phase order](cyclotomic_ray_partition_realization_all_phase_orders_20261210.md): Kummer-selected tame primes over Q(ζ_w) realize every finite graph or partition phase board in actual ray class fields; all divisor readouts use the same primes, and explicit order-eight choices are supplied.
