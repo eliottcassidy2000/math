@@ -194,3 +194,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact bridge ranges and the parity long-window determinant seam](artin_parity_long_window_bridge_boundary_determinant_20261210.md): all fixed trace boundary constants and the explicit determinant correction with exponential error.
 
 - [The critical parity Fredholm determinant has a Dirichlet crossover](artin_parity_critical_fredholm_dirichlet_crossover_20261210.md): a Robin comparison controls the relative product, and uniform bridge tails fix the absolute normalization.
+
+- [Two explicit parity moments bound the nonpositive Artin window index](artin_root_conductor_finite_negative_index_parity_moments_20261210.md): at root conductor 23, every possible nonpositive subspace has dimension at most two at the certified window length.
