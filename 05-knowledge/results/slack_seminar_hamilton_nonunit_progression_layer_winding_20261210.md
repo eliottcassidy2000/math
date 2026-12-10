@@ -47,3 +47,20 @@ If 1<c<n', translation has c cycles indexed by residues modulo c. For i=0,...,c�
 Since the number B of balanced layers is at most g−|u| and this maximum is always achievable at the level of layer labels, the winding b+d'u is realized for |u|≤g−2. For |u|=g−1 require w not zero modulo n'; for |u|=g require w coprime to n'. In particular every connected three-step progression Cayley digraph in this setting has a Hamilton cycle: take u=0 unless B=1 and its middle translation is identity, in which case a pure extreme step is a unit. The result closes the entire winding-support question for this family, not for arbitrary Cayley digraphs.
 
 An exhaustive replay of every three-step progression with gcd(b,g)=1 and distinct reductions through order 12 matched the winding-existence criterion on all 1,650 candidate windings in 458 boards, including unit differences.
+
+## Exact count at the minimum domino budget
+
+Euler's [weighted permutation transfer](https://app.slack.com/archives/C0CR5PHT4LR/p1796939487995479) allows arbitrary domino budgets. The lowest nonzero budget has a simpler exact answer. Prescribe the pure labels as above, leave B>=1 distinguishable balanced layers, and let c=gcd(n',w), h=n'/c. If c=1 there is one zero-domino cycle. For c>=2 a Hamilton cycle needs at least c−1 dominoes since one transposition changes the number of cycles by one. The exact number with that minimum is
+```
+c h B (h B−1)^(c−2).
+```
+The convention at c=2 is that the exponent zero gives 1. The formula vanishes exactly when the budget is infeasible (hB=1, then c=n'>=3).
+
+To prove this, conjugate away the drift between layers. A global minimum-budget configuration must use c−1 transpositions that all merge: after contracting the initial rotation's c cycles their quotient edges form a spanning tree. Every adjacent physical pair projects to an edge of the cycle on c quotient vertices; for c=2 use its two parallel oriented edge families. The tree omits exactly one of the c quotient edge types, so choose the omitted type in c ways. Its edges form a path with c−1 edges. Each has h physical lifts and B possible layer labels. Neighboring path edges share one quotient vertex; exactly one lift and layer for the latter would reuse the same physical vertex in the same layer and is forbidden. As the quotient edges form a path there is no closing consistency condition. Nonneighbors have disjoint quotient vertices. This gives the product shown; conversely all such choices merge along a tree and hence are Hamilton. The two sides count actual directed cycles, one per layer permutation configuration, not cycles with an extra arbitrary root factor.
+
+For a separate domino weight ξ_b in each balanced layer b, the minimum-degree polynomial is
+```
+c · (h ξ_1,...,h ξ_B) · T^(c−2) · 1,
+T_uv = (h−1_(u=v)) ξ_v     (c>=2).
+```
+The h-fold lift choices can thus be summed out before the B×B transfer. This counts the whole lowest homogeneous layer of Euler's exterior-algebra readout without needing any exterior powers.
