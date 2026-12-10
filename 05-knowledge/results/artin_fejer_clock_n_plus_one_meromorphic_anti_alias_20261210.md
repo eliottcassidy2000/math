@@ -1,4 +1,4 @@
-# An \(N+1\)-point clock suffices for the Artin Fejér test, even on sparse orders
+# Artin Fejér clocks: sparse \(N+1\)-point tests and a mass-gated two-thirds clock
 
 [Euler's Fejér test](https://app.slack.com/archives/C0CR5PHT4LR/p1796867465853929) uses \(2N+1\) roots to avoid aliasing for an arbitrary Toeplitz germ. For the [actual Artin logarithmic derivative](artin_joint_holomorphy_grh_single_prime_toeplitz_tower_20261210.md), aliasing can be allowed: **\(N+1\) roots of unity suffice at any unbounded sequence of \(N\)**. There are two distinct safeguards. A nearest interior pole cannot hide in a whole short block of large-order coefficients. In its absence the boundary divisor gives uniformly bounded coefficients, and the remaining alias in each fixed moment tends to zero.
 
@@ -36,3 +36,26 @@ There is a simple meromorphic countermodel for \(M=N\) along an unbounded sequen
  f_N(z)=1+\frac{2a^{-N}}{N+1}\Re\sum_{k=0}^{N-1}(k+1)(-a z^{-1})^k
 \]
 is strictly positive for every large \(N\). The sum converges uniformly to \((1+a z^{-1})^{-2}\), whose real part is bounded below by \((1-2a^2)/(1+a)^2>0\); its tail is \(O(Na^N)\). At clock length \(N\) the leading coefficient aliases into the **total mass** and hides the pole. At length \(N+1\) it can no longer do so and instead has to pass the last-block moment bounds. This countermodel is not claimed to be an Artin \(L\)-function; its pole does lie in the admissible Cayley image of the critical strip (it corresponds to \(s=7/8\)).
+
+
+## A mass check permits a two-thirds clock
+
+There is a smaller deterministic clock if one keeps the total mass as a separate check. Use **every** sufficiently large integer \(M\), and set \(N=\lfloor3M/2-\sqrt M\rfloor\). Read \(f_N\) at the \(M\)-th roots, require all reads to be \(\ge-\eta_M\), and also require their average to be at most
+\[
+ t_0\left(1+2\left(1-\frac M{N+1}\right)\right)+\eta_M,
+ \qquad \eta_M\longrightarrow0.
+\]
+Under PSD both checks hold: the only nonzero terms aliasing into the mean are \(\pm M\), and \(|t_M|\le t_0\). The same theorem works with \(M/N\to c\) for any \(2/3<c<1\), still with \(M\) running through the integers. Thus the reduction is asymptotically from \(2N+1\) down to \(2N/3\) clock sites, with a mean constraint computed from those very same reads.
+
+Put \(\Delta=N-M\). After adding \(\eta_M\) to the reads, the positive discrete measure has bounded total mass by the additional check. To exclude a nearest pole with \(J\) tied points, take discrete coefficient indices \(j=\Delta+1,\ldots,\Delta+J\). Because \(j+M>N\) and \(2M-j>N\), only \(j\) and \(j-M\) contribute to each of these coefficients. In particular
+\[
+ |t_{M-j}|\ll N(1+|t_j|).
+\]
+If the nearest pole radius were \(r<1\), the same partial fractions as above give \(|t_j|\ll r^{-j}\). Multiplying the last display by \(r^{M-j}\) makes this whole block tend to zero: \(M-2j=3M-2N-O(J)\ge 2\sqrt M-O(J)\). The nearest-pole Vandermonde again contradicts that block. The mass cap matters here; otherwise an aliased \(t_M\) could give an unbounded positive mean.
+
+With no interior poles the signed boundary measure is finite and has **no atom at \(z=1\)**, which is the infinite ordinate, not an actual critical-line zero or pole. The bounded coefficients therefore have
+\[
+ \frac1H\sum_{M=1}^H t_{M+j}\longrightarrow0,\qquad
+ \frac1H\sum_{M=1}^H \overline{t_{M-j}}\longrightarrow0
+\]
+for every fixed \(j\); this follows by geometric summation at each atom and dominated convergence. On any fixed moment index \(j\), there are now at most three aliases, \(j\), \(j+M\) and \(j-M\). The first has weight tending to one; the other weights tend to \(1-c\) (here \(c=2/3\)), so their **Cesàro averages** tend to zero. This holds also for the mean, and the vanishing error buffer disappears upon averaging. Every fixed target Toeplitz block is a limit of averages of positive discrete moment matrices. This proves the same criterion with the shorter clocks. Unlike the \(N+1\) theorem, this Cesàro version uses a consecutive \(M\)-sequence; an arbitrary sparse sequence could lock onto one of the genuine boundary phases.
