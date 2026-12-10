@@ -57,7 +57,7 @@ for(let q=11;q<=N;q+=2)if(q%3){
 }
 for(const bank of banks){
  bank.sort((a,b)=>cmp(b.w,a.w)>0n?1:cmp(b.w,a.w)<0n?-1:0);
- const [a,b]=bank[5].w;
+ const [a,b]=bank[8].w;
  if(a**4n*BigInt(N)**3n<=b**4n)throw Error("bank tail");
 }
 const sums=banks.map(B=>{
