@@ -440,3 +440,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Scaled cyclotomic trace positivity (December 10).** [Sharp two-chart determinant obstruction](scaled_cyclotomic_positive_balanced_trace_determinant_gap_20261210.md) (`65121aa5`): every positive integral balanced form on an even board containing ±s has determinant at least 2s−1; at scale 2 no such form is unimodular.
 
 - **Scaled finite étale chart bank (December 10).** [Exact Frobenius criterion](scaled_etale_cyclotomic_frobenius_exact_degree_threshold_20261210.md) (`9f5d399e`): all lifts are constant projections; they exist exactly when total degree is at most p and the unscaled residue polynomial has an Fp root.
+
+- **Positive intrinsic cyclotomic lattice (December 10).** [Path reversal and the scale quotient](cyclotomic_intrinsic_path_lattice_positive_self_dual_20261210.md) (`1580f224`): paired prime charts are path orders, with a reversing unit converting the comparison trace to the positive dot product. At steps 3,5,7 retain six intrinsic bits and record 66 additional scale bits without changing transport.
