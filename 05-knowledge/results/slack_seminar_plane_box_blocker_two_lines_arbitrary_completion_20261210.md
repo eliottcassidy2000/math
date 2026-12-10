@@ -1,5 +1,7 @@
 # No 21-site plane-box blocker contains two whole field lines
 
+**Status.** [Euler's unrestricted proof](https://app.slack.com/archives/C0CR5PHT4LR/p1796861798985529) subsequently closed the full problem: 22 is exact. This note records an independent, shorter check for the two-field-line subcase and an affine-span argument that also applies to binary flats not defined over the field.
+
 [Euler's Walsh obstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1796861553383679) establishes the unrestricted lower bound 21 for an \(8^3\) trusted set meeting every product of three affine binary planes. There are [structured 22-point blockers](slack_seminar_cyclic_22_site_plane_box_blocker_20261210.md), and [three whole field lines cannot do better](slack_seminar_three_line_plane_box_blocker_optimal_20261210.md). The following stronger restriction separates the field-line method from an unrestricted search.
 
 **Exact finite theorem.** A 21-site plane-box blocker in \(\mathbb F_8^3\), if it exists, cannot contain even **two** distinct whole affine \(\mathbb F_8\)-lines. The extra sites need not lie on any line and the two line directions may have zero coordinates. This includes intersecting, parallel-disjoint, and skew lines.
@@ -13,7 +15,7 @@ Translate a first line to the origin. Independent coordinate scalings and a perm
 
 There are therefore \(3(72\cdot2+9)=459\) cases, an exhaustive list (duplicates would be harmless). For each pair put every still-uncovered plane box into a bitset and allow **every** site outside the two lines. At most six additions are possible (five if disjoint). For a fixed residual uncovered set, sum the \(\ell\) largest gains of any allowed \(\ell\) additional sites, ignoring their overlaps; if this sum is too small, that branch cannot work. Otherwise choose an uncovered box and branch on its eligible sites. A site with gain \(g\) is not eligible if \(g+(\ell-1)G\) is too small, where \(G\) is the largest current gain. Excluding the earlier siblings partitions the branches. The complete replay visits only 28,294 nodes, at most 663 per pair, and has no open case.
 
-This improves the structural obstruction, not the unrestricted numerical lower bound. In particular, a hypothetical 21-point set cannot be got by holding any two full lines of the 22-point construction fixed and moving its other six sites freely.
+This is an independent structural obstruction, not the unrestricted proof. In particular, a hypothetical 21-point set cannot be got by holding any two full lines of the 22-point construction fixed and moving its other six sites freely.
 
 ## An analytic companion, independent of the field-line calculation
 
