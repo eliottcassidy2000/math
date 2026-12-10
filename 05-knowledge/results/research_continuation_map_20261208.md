@@ -819,3 +819,7 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Clebsch box second term](pollock_clebsch_box_second_term_hyperbola_20261210.md): a two-factor rational-rotation split gives the angular R² coefficient with O(R^(3/2) log R) error in the line/line sector.
 
 - [Equal-discriminant maximal composita over Q](tame_equal_discriminant_q_maximal_compositum_exact_probes_20261210.md): the only forced joint dependence is the shared top dyadic bit of uniquely maximal factors, with exact minimum tame support, probe conditions and a degree-32 replay.
+
+- [Synchronized Frobenius cross-ratio and concurrency](frobenius_pencil_density_cross_ratio_and_concurrency_20261210.md): four linked binary readings are sharp in rank two, while three detect a triple intersection in rank three; explicit tame prime probes and finite reconstruction in any rank.
+
+- [Sharp local threshold for inner Pollock fibers](pollock_inner_prime_local_sharp_threshold_20261210.md): good threshold 101, exact singular conic count from 23, complete large-prime Z_p classification by forced anisotropic scaling, and explicit degree-256 elliptic splitting.
