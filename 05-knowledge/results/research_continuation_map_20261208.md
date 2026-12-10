@@ -934,3 +934,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Critical Pollock residue likelihood, entropy, and hypothesis testing](shannon_pollock_critical_information_and_testing_20261210.md): positive-part Gaussian information spectrum, explicit KL divergence, and the sharp exponentially-small false-alarm testing curve; supersedes the preliminary log-gap bounds together with Kaczynski's Gaussian transition.
 
 - [Near-antipodal inverse-winding Hamilton domino counts](shannon_hamilton_domino_antipodal_run_transfer_20261210.md): exact all-budget formulas at the first two antipodal offsets, a bounded-range matrix and finite-state count for every fixed offset, and physical permutation replays.
+
+- [All cycle counts in near-antipodal multi-layer domino boards](shannon_hamilton_near_antipodal_all_layer_cycle_spectrum_20261210.md): time-split localization, characteristic-two rank-one identity, exact bounded-width cycle-spectrum transfer, and four-state two-layer formula.
