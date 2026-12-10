@@ -28,3 +28,13 @@ For \(M\gg m^{3/2}\), the [extreme-root width estimate](https://github.com/eliot
  D_5\gg\min\{M^2/m^3,\ m\sqrt Y\}.
 \]
 Taking \(M\gg m^2Y^{1/4}\) transfers the full superlinear charge to the unmarked moment equations. The local and real solubility of the fiber is unchanged. This lower bound is conditional on a rational point, and makes no assertion about the rational Hasse principle.
+
+
+## The dyadic mark always puts this family in the cubefree branch
+
+[Euler’s least-nonresidue refinement](https://app.slack.com/archives/C0CR5PHT4LR/p1796926844871649) applies uniformly with the stronger exponent, not just on a subfamily. Since \(m\) is even and \(D\) is odd, the integral norm equation for offsets gives \(\sum_i n_i^2=D^2-2msD\equiv1\bmod4\). Exactly one of the three \(n_i\) is odd, so \(s\) is odd. The integer \(r=D-4ms\) is odd as well. Hence \(\Delta=2r^2-s^2\equiv1\bmod8\). Its squarefree part is also \(1\bmod8\), as odd squares are \(1\bmod8\), so its fundamental discriminant is odd. Take the induced real character modulo \(2\operatorname{rad}(|\Delta|)\). This is squarefree, nonprincipal, and has zeros at all primes dividing \(2\Delta\), including those from the square part. By [Lau–Wu, Theorem 1](https://hkumath.hku.hk/~imr/IMRPreprintSeries/2007/IMR2007-4.pdf#page=2), some odd prime \(q\) with \((\Delta/q)=-1\) is \(\ll_\epsilon |\Delta|^{1/(4\sqrt e)+\epsilon}\): factor the least integer with negative character into primes. It follows that for every \(\epsilon>0\),
+\[
+ D\gg_\epsilon mY^{\,2\sqrt e-\epsilon}
+       \gg_\epsilon m(\log m)^{2\sqrt e-\epsilon}.
+\]
+This uses the dyadic norm constraint on any putative rational triple, not a new assumption on the primorial. The unmarked moment fiber inherits this exponent by the same width transfer when \(M\) is taken large enough that \(M^2/m^3\gg mY^{2\sqrt e}\).
