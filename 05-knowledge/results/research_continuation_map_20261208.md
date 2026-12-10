@@ -634,3 +634,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Sharp odd-prime probe completions.** [Adaptive direct sum and exact predetermined polynomial cost](odd_scalar_paley_adaptive_direct_sum_and_exact_polynomial_20261210.md) (`44554ccf`): adaptive affine cost is J times the finite Paley decision depth, and predetermined ordinary polynomial cost is p^(J−2)r_p for J≥4 by a conductor-p³ companion tag.
 
 - **Proper toric Frobenius budget.** [Glued face defects and global sections](absolute_toric_face_frobenius_global_determinant_budget_20261210.md) (`fb57260d`): actual commuting Frobenius lifts over Z with two local determinant orders (n−1)(m−1)/2, and sharp twist n−1 whose sections cover the defect. A toric test, not an absolute shtuka.
+
+- **Ramified toric comparison.** [Kernel split and exact smaller twist](absolute_toric_ramified_kernel_and_section_threshold_20261210.md) (`9af3d8d8`): repeated-target blocks give adjacent syzygies, image of slope −n/gcd(n,m), and a separate torsion budget; the first sufficient twist on the surviving rows is n/gcd(n,m)−1.
