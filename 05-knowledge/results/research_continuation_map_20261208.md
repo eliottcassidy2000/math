@@ -430,3 +430,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Even-simplex power multipliers (December 10).** [Lost-slope descent and the four-simplex obstruction](simplex_even_dimension_lost_slope_and_four_simplex_two_prime_20261210.md) (`9f33c83d`): the corrected even congruence keeps the constant term; four-simplex bases require at least three primes, while the triangular root branch gives an explicit infinite family.
 
 - **Planar prime-gap multiplier dictionary (December 10).** [Semiprime squares in triangular and hexagonal numbers](triangular_semiprime_square_multiplier_prime_gap_20261210.md) (`e1ad0cd5`): exact criterion from the two coprime Lehmer factors; fixed nontwin gaps have finitely many candidates, with the first admissible nontwin gap at 12.
+
+- **Prime-step Pell sandwich (December 10).** [Cyclotomic norms, exact dyadic overlap, and local sieve](pell_prime_sandwich_cyclotomic_norms_and_dyadic_overlap_20261210.md) (`fb55249c`): the integral comparison has exactly r order-two coordinates, with Frobenius determined by 2 mod ℓ; both planar prime pairs are locally admissible.
