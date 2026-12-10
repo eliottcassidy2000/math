@@ -6,7 +6,7 @@ This uses [the arbitrary-attachment scan](https://app.slack.com/archives/C0CR5PH
 
 ## Exact certificate and independent replay (Python 3)
 
-Row bit (j) of row (i) means (i	o j). A child mask has bit (i) set if the old vertex (i) beats the new last vertex. Pair entries in the table are the minus child and then the plus child, and each entry is [mask, optional pair of old endpoints to flip]. All indices are zero-based.
+In the row masks, bit j of row i records the arc from i to j. A child mask has bit (i) set if the old vertex (i) beats the new last vertex. Pair entries in the table are the minus child and then the plus child, and each entry is [mask, optional pair of old endpoints to flip]. All indices are zero-based.
 
 ```python
 root = [14,60,24,48,33,5]
