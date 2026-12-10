@@ -35,4 +35,4 @@ $$
 $$
 They imply $3u_3=2$, a contradiction.
 
-The surviving profiles have to use at least three high rows and cannot concentrate evenly on exactly three. The regular 280 graph and the five remaining six-unit profiles, as well as the non-Gewirtz actions, remain outside this argument.
+The surviving profiles have to use at least three high rows and cannot concentrate evenly on exactly three. The regular 280 graph and the six remaining six-unit profiles, as well as the non-Gewirtz actions, remain outside this argument.
