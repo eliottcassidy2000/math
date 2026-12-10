@@ -41,3 +41,22 @@ Under Artin holomorphy, \(L\) is entire of finite order by its Brauer decomposit
 Under holomorphy and GRH, for each fixed \(\delta>0\) the reciprocal is subpolynomial on \(\Re u=1/2+\delta\). One can use the standard logarithm argument: on a slightly wider zero-free strip a normalized analytic logarithm is \(O_\delta(\log(2+|T|))\) by Borel–Carathéodory and polynomial vertical bounds for \(L\). It is bounded on a line strictly right of one by the Euler product. Localized three-lines interpolation of the logarithm makes it \(o_\delta(\log |T|)\) on the desired line. The minus contour can therefore shift to \(\Re s=-1+(1/2+\delta)/k\), with absolute convergence from the compact kernel. Finally the finite set of field embeddings and the rational coordinate vector are related by an invertible fixed matrix, so taking squared norms gives the announced exponents.
 
 This separates the two goals operationally: a failure of the holomorphy target cannot be mistaken for a zero in the reciprocal reading, and no choice of character projection can silently remove it.
+
+
+## A genuinely one-sided variant, even if a real pole or zero is possible
+
+For a real Artin \(L\)-function, replace the direct and reciprocal coefficient streams by the coefficients of \(L(u,\rho)^2\) and \(L(u,\rho)^{-2}\), respectively. These are just the Dirichlet convolution squares of the two streams. Use the same difference of compact kernels, with e.g. \(r\ge4D+4\), but test only
+\[
+V_+(m)\le C_\epsilon m^{-k+1/4+\epsilon},\qquad
+V_-(m)\le C_\epsilon m^{-k+1/2+\epsilon}
+\]
+eventually for every \(\epsilon>0\). These one-sided tests have the same two equivalences. For a complex character, take the real analytic functions
+\[
+L_0(u)=\tfrac12\big(L(u)+\overline{L(\bar u)}\big),\qquad
+L_1(u)=\tfrac1{2i}\big(L(u)-\overline{L(\bar u)}\big)
+\]
+and apply the direct tests to their two convolution squares. Define the analogous two components using \(1/L\) for the reciprocal tests, and test the desired cyclotomic orbit. This uses two real readings, not the modulus squared of a function of one complex variable. The two readouts preserve every pole since at least one component has it. If the character is rational valued, its single real reading has rational coefficients.
+
+The forward estimates are unchanged after increasing the kernel order. For the converse use the real nonnegative-transform principle from the [wheel oscillation argument](prime_wheel_mobius_sparse_edge_signed_oscillation_20261210.md). For \(s\in(-1,0)\) the multiplier of the difference kernel is **positive**, since \(1-2^{-s}<0\) and \(s(s+1)\cdots(s+r)<0\). Every real pole of the squared component therefore makes its real Mellin transform tend to \(+\infty\) from the right; its leading Laurent coefficient is a real square times a positive multiplier. If the proposed upper envelope is true, subtract the reading from the envelope, obtaining a nonnegative small-\(t\) integrand. A pole ahead of the envelope's convergence line forces a real singularity at its convergence abscissa. At an ordinary real point this contradicts analyticity; at a real pole the envelope-subtracted transform tends to \(-\infty\) from the right, also impossible for a nonnegative integral. This excludes nonreal as well as possible real poles before either target boundary, without assuming a real zero-free interval for the Artin function.
+
+In short, the convolution square changes the real-pole sign rather than throwing away the difference of the two complementary analytic readings. It yields a one-sided holomorphy target even in representations where the sign of the original real pole is not known.
