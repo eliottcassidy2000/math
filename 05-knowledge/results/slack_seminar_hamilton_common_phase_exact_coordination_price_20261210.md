@@ -41,3 +41,28 @@ The reverse output divergence itself has a sharp higher-order law. Let K=4m be t
 D(U || ν) ∼ [c_m^(2B)/(2 K!)] h^(−K(B−1)).
 ```
 Indeed use the Hermite expansion in the quadrature note; its leading normalized L² mass is c_m^(2B)/K! by Gaussian Hermite orthogonality, with the higher-degree tail smaller. The remaining requirement for the reverse KL Taylor expansion is a positive uniform lower bound on L=dν/dU. For two layers use any chosen near-half size n from the mixture with limiting weight positive. For even w<=h/2 the branch with both rows of size n has fiber size binom(w,w/2)binom(h−w,n−w/2), normalized by binom(h,n)^2. Since |n−h/2|=O(sqrt(h)), the second binomial remains a constant-factor central value throughout w<=h/2, and the same central-binomial bound as for exact half-filling applies. For w>=h/2 instead use the branch with one row of size h−n, mapping w to h−w; the mixture is symmetric and that branch again has positive weight. Further layers preserve the bound by convolution. This proves the reverse divergence formula. The distinction between a guaranteed lower bound and an achievable exact cost is precisely whether the mixing weights of the physical sizes are themselves part of the mark.
+
+## Preserving the whole random size-vector law costs no first-order extra information
+
+For fixed B>=3, the high-order divergence lower bound just above is actually sharp even if the coupling must preserve **the entire original joint law of the size vector** (so the sizes remain mutually independent). It is not required that this vector be independent of the final XOR. Therefore the individual full layer marginals, including their quadrature weights, can all be retained exactly.
+
+Let N denote the size vector, p(N) its original joint law, and L_N the density of the XOR on uniform parity conditional on N for the independent-subset experiment. The size support is finite uniformly in h. Since each conditional size is within O(sqrt(h)) of half, the Cauchy Fourier bounds, multiplying the B coefficient bounds across its different sizes, give uniformly in N
+```
+||L_N−1||_∞=O(h^(1−B/2))=o(1),
+||L_N−1||_2=O(h^((1−B)/2)).
+```
+For example the term of Fourier degree one is of those orders, and the previously bounded tails at Fourier powers B and 2B give smaller orders. This also proves that every XOR word is available in every conditional size chamber for large h. Let L=E_N L_N.
+
+The unconstrained uniform-output coupling Q_1 on (N,W) has density p(N)L_N(W)/L(W) against counting in N and uniform parity U(W). Denote its N-marginal by p_1. Since E_U(L_N−L)=0,
+```
+|p_1(N)/p(N)−1|
+ = |E_U[(L_N−L)(1/L−1)]|
+ ≤ O(h^((1−B)/2)) ||L−1||_2.
+```
+Now add the signed correction U(W)(p(N)−p_1(N)) to Q_1. It preserves its uniform W-marginal because the total size correction sums to zero, and fixes the size marginal exactly. It remains a positive joint law Q_2 because the conditional densities above are uniformly 1+o(1). Inside each (N,W) fiber use the original conditional rule. The resulting coordinate-exchangeable coupling has the required layer marginals.
+
+Relative to Q_1 its extra divergence is bounded by the chi-square cost
+```
+D(Q_2||Q_1) <= O(h^(1−B) ||L−1||_2²).
+```
+The entropy projection identity gives D(Q_2||P_0)=D(U||ν)+D(Q_2||Q_1), because log(Q_1/P_0) depends only on W. The displayed extra cost is lower order than D(U||ν)~||L−1||_2²/2. Hence the optimal cost with the exact size-vector law is asymptotic to the same high-order constant c_m^(2B)/(2K!) times h^(−K(B−1)). The correction restores precisely the lost size marginal without asking for unwanted independence from the observed word.
