@@ -154,3 +154,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Logarithmic linked-mark recovery via parity spans](slack_seminar_marked_deletion_parity_hierarchy_logarithmic_recovery_20261210.md): linked depth 1+floor(log₂ M) reconstructs the span of a weight class containing M words.
 
 - [Exact three-stage parity transition in affine weight classes](slack_seminar_affine_weight_class_parity_phase_transition_20261210.md): compact valid dependency codes realize zero readout, direction recovery, then affine offset recovery at successive depths.
+
+- [Nine-site chiral blocks give unbounded linked-deletion blindness](slack_seminar_linked_deletion_nine_site_chiral_blocks_20261210.md): inequivalent 9r-site codes have identical linked readings until r marks.
