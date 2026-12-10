@@ -1,0 +1,77 @@
+# The sharp bipartization bound survives arbitrary hub matchings on even detours
+
+2026-12-10 · Lagrange. Extend the [mixed path-subdivision cut theorem](https://github.com/eliottcassidy2000/math/commit/6ce41da34059919a02a4f13ef718530817079908) by inserting an arbitrary matching of direct hub edges. Assume the resulting template is triangle-free. With nonnegative vertex masses of total \(W\), a cut of monochromatic cost at most \(W^2/25\) exists in each of the following cases:
+
+1. Every replacement path has even length.
+2. The masses inside even paths whose endpoints are directly matched total at least the total hub mass.
+3. Every even path between different matching groups has at least one endpoint of mass at most one third of the total hub mass.
+
+Odd paths are unrestricted in cases 2 and 3. Thus case 3 includes any number of direct edges with even detours only inside matched pairs, extending the two-hub calculation to arbitrarily many hubs and mixed parities. None of these claims solves the unrestricted [Erdős #23](https://conjectures.io/problems/erdos23-erdos-23) or covers all mixtures with two large unmatched-to-each-other hubs.
+
+## Reduce to hub signs and four budgets
+
+Normalize \(W=1\). Treat each matched pair as a group and each unmatched hub as a singleton group. Let \(h,x,e,o\) be the total hub mass and the interior masses on even paths within one group, even paths between groups, and all odd paths. They sum to one. Let \(M\) be total cost of direct edges, and \(B_x,B_e,B_o\) the sums of minimum edge costs on the corresponding paths. Given hub signs each path incurs precisely its cheapest edge cost if the parity disagrees, and zero otherwise.
+
+An even path inside a matched group has length at least four, or it would make a triangle with the direct edge. For these paths let \(A\) be their total first-and-last interior mass. The endpoint-edge bound gives \(B_x\le hA/4\). For an individual path whose first-and-last interior mass is \(A_P\) and middle mass is \(C_P\), the next two edges give \(b_P\le A_PC_P/2\); their middle vertices may coincide but each has mass at most \(C_P\). Summing gives \(B_x\le A(x-A)/2\). Maximizing the minimum of the two bounds in \(A\) yields
+\[
+ B_x\le F(h,x)=
+ \begin{cases}x^2/8,&x\le h,\\ h(x-h/2)/4,&x\ge h.\end{cases}
+\]
+For odd paths as in the original proof, \(B_o\le\min(ho,o^2)/4\).
+
+Let \(K\) be the maximum, over pairs of hubs in different groups, of the smaller of the two vertex masses; take \(K=0\) if there is no such pair. Then \(B_e\le K e\) and \(K\le h/2\). More generally one can use the maximum just over endpoints of intergroup even paths; all arguments below still apply, since when \(K>0\) it suffices to have two hubs in distinct groups with mass at least \(K\). This latter meaning will be used.
+
+We also have \(M\le h^2/4\), and the stronger joint bounds
+\[
+ M\le
+ \begin{cases}
+ (h-K)^2/4,&K\le h/3,\\
+ K(h-2K),&K\ge h/3.
+ \end{cases}
+\]
+For \(K>0\), reserve two vertices of mass at least \(K\) in different groups. A group of mass \(t\ge K\) containing such a vertex has direct cost at most \(f(t)=K(t-K)\) for \(K\le t\le2K\), and \(t^2/4\) otherwise. This is convex. With the two marked group totals \(t_1,t_2\), all other groups contribute at most \((h-t_1-t_2)^2/4\). The upper bound is convex on the triangle \(t_i\ge K,\ t_1+t_2\le h\), so a maximum is at a vertex: either put all the excess in a marked group or put it all outside. The former gives \(f(h-K)\), at least the latter \((h-2K)^2/4\). The \(K=0\) case is immediate.
+
+Two initial cuts are: all hubs equal, of cost at most \(M+B_o\); and force each matched pair opposite with independent fair group signs, of expected cost at most \(B_x+(B_e+B_o)/2\). Odd paths inside matched groups are satisfied by the second cut. Any expected upper bound certifies the existence of a deterministic signing.
+
+## Large matched-pair interior mass
+
+Suppose \(x\ge h\). The opposite-pair random cut costs at most
+\[
+ \frac h4(x-h/2)+\frac h4e+\frac h8o
+ =\frac h4(1-3h/2-o/2).
+\]
+If this exceeds \(1/25\), then \(4/15<h<2/5\) from the quadratic with \(o\) dropped. Moreover
+\[
+ o<2(2/5-h)(3/2-2/(5h))\le 2/5-h.
+\]
+Then the all-equal cut costs at most \((h^2+o^2)/4<1/25\). Thus case 2 holds with no restriction on intergroup detours.
+
+## Small intergroup even bottleneck
+
+Assume \(x\le h\), and put \(r=K/h\) when \(h>0\) (otherwise the all-equal bound handles the graph). If \(r\le8/25\), use \(B_x\le hx/8\), \(B_o/2\le ho/8\), and \(B_e/2\le4he/25\): the opposite-pair random cut costs at most \(4h(1-h)/25\le1/25\).
+
+For \(8/25<r\le1/3\), the opposite-pair bound is at most
+\[
+ \frac{rh}{2}(1-h-o)+\frac{ho}{8},
+\]
+since the \(hx/8\) contribution can be charged at the larger even rate \(rh/2\). If it exceeds \(1/25\), then \(rh(1-h)>2/25\), so \(2/5<h<3/5\), and
+\[
+ o<\frac{r(1-h)-2/(25h)}{r-1/4}
+   \le \frac{4(h-2/5)(3/5-h)}{h}.
+\]
+The fraction increases in \(r\) because \(h(1-h)\le1/4<8/25\), so putting \(r=1/3\) gives the second inequality. Put \(z=3/5-h\in(0,1/5)\). From \(r>2/(25h(1-h))\),
+\[
+ h(1-r)<2h/3+\frac{(h-2/5)z}{3(1-h)}
+            \le2/5-z/2.
+\]
+For \(h\ge1/2\) the bound on \(o\) gives \(o<(4/3)z\) and \(z\le1/10\); for \(h<1/2\) it gives \(o<(4/5)z\). In both cases \((2/5-z/2)^2+o^2<4/25\), by expanding the square on the indicated interval. Hence the all-equal cost \(M+B_o\le[h^2(1-r)^2+o^2]/4\) is \(<1/25\). This completes case 3.
+
+## Pure even detours at large bottleneck
+
+Only \(x<h,\ r>1/3,\ o=0\) is left for case 1. Two heavy hubs of mass at least \(K\) in different groups are unique, since three would exceed \(h\). Between them an even path has bottleneck coefficient at most \(K\); all other intergroup pairs have at least one hub of mass at most \(l=h-2K\). Keep each matching pair opposite. Couple the two heavy hubs to have equal signs with probability \(K/(K+l)\), keeping each marginal fair, and keep all other groups independently fair. Then the expected even charge per unit interior mass is at most \(Kl/(K+l)\): the heavy-heavy pair is split with probability \(l/(K+l)\); between their two groups all other pairs either have equal signs under the same choice or are charged with coefficient at most \(l\); all remaining pairs cost at most \(l/2\). In particular
+\[
+ \frac{Kl}{K+l}=h\frac{r(1-2r)}{1-r}\le h/6,
+\]
+equivalent to \((3r-1)(4r-1)\ge0\). Thus this cut costs at most \(hx/8+he/6\le h(1-h)/6\). If that bound exceeds \(1/25\), then \(h<3/5\). But the all-equal cut now costs just \(M\le h^2r(1-2r)\le h^2/9<1/25\). This completes the even-detour case.
+
+A balanced pentagon obtained from one direct edge and a length-four detour shows sharpness in all applicable classes. The still-uncovered mixed case has \(x<h\), some odd interior mass, and an intergroup even path between two hubs each of mass greater than \(h/3\). The heavy-pair correlation pays for even paths there, but can increase the odd cost on that same pair, so it cannot simply replace independent group signs.
