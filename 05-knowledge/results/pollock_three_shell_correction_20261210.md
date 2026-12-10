@@ -17,7 +17,7 @@ Let \(\rho_{01}(M)\) be the known adjacent two-label density, \(\rho_{02}(M)\) t
            -\big(\rho_{02}(M)-\rho_{012}(M)\big)J_2
            +O_\epsilon(R^{5/2-1/72}).
 \]
-The preceding truncation argument applies without new estimates: translating and intersecting at most three density brackets at each prime increases bracket uncertainty by at most three, uniformly in \(M\). Monotone interval lengths give the same \(O(R^2)\) residue-class discrepancy. The explicit result here is the new \(\rho_{012}\); this formula defines the distinct distance-two density by its joint Haar test and does not evaluate its dyadic factor.
+The preceding truncation argument applies without new estimates: translating and intersecting at most three density brackets at each prime increases bracket uncertainty by at most three, uniformly in \(M\). Monotone interval lengths give the same \(O(R^2)\) residue-class discrepancy. The explicit result here is the new \(\rho_{012}\); this formula defines the distinct distance-two density by its joint Haar test and evaluates its dyadic factor when \(M\) is even below.
 
 ## 2. Exact two-adic three-label rule
 
@@ -42,4 +42,14 @@ At each odd prime there is at most one descended origin among the three translat
 \]
 at 5 it is \((13,0)\) and at 13 it is \((157,0)\); at \(19,23,47\) it is \((p^2-3,3)\). The [integer replay](../../04-computation/experiments/pollock_three_shell_local_20261210.js) lists the 7- and 11-tables from the primitive predicates and compares exact rational products over one period. The minimum is attained at \(M\equiv78\) and the maximum at \(M\equiv49\) modulo 1386 (not necessarily unique).
 
-To make the next-window formula equally explicit, one still needs the distance-two dyadic pair factor. It includes even--even cases without an intervening odd gate, so the three-square residue is then correlated with another possibly singular dyadic chart. Keeping that distinction avoids the invalid shortcut of using two adjacent pair factors to approximate the triple.
+The distance-two dyadic pair factor includes even--even cases without an intervening odd gate. For odd \(M\) a three-square residue can therefore be correlated with another possibly singular chart. Keeping that distinction avoids the invalid shortcut of using two adjacent pair factors to approximate the triple.
+
+## 4. The distance-two dyadic correction at even \(M\)
+
+The odd outer labels never coexist, so one even endpoint descends from \((4a,8b)\). When it is the first endpoint, the other label is \((4a+2,8b-2M)\); the preceding even-\(M\) triple derivation did not otherwise use the middle label, so this orientation contributes \((\mu_2-1/8)/32\).
+
+When the descent is at the last endpoint, the initial label is \((4a-2,8b+2M)\). If \(a\) is odd, its regular condition \(B\equiv 2(a-1)\bmod4\) is automatic. If \(a\) is even, that condition fails and the singular \(A\equiv6\bmod8\) rule instead requires \(2M\equiv2a\bmod8\). Thus this orientation contributes \((1/4+\nu_{M\bmod4})/32\), where \(\nu_j\) is the single-label mass on \(a\equiv j\bmod4\). The dyadic chart gives
+\[
+ \nu_0=1/8+\mu_2/32,\qquad \nu_2=\mu_2-1/4-\nu_0 .
+\]
+The first term of \(\nu_0\) is the odd-cubic regular branch and the second is all-even descent. Hence the distance-two dyadic pair factor is \((33\mu_2/32+1/4)/32\) for \(M\equiv0\bmod4\) and \((63\mu_2/32-1/4)/32\) for \(M\equiv2\bmod4\). At the odd primes the pair factor again uses two primitive tests plus at most one descended origin, now at shift \((2,-2M)\). The remaining odd-\(M\) dyadic pair direction with initial descent is not included in these formulas.
