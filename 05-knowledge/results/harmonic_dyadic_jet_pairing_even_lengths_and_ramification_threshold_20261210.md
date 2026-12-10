@@ -24,3 +24,16 @@ For two nodes the global chart is the fibre product over \(S=O[X]/(X^r,(X-\delta
 computed by expanding \((T-\delta)^{-2}\) modulo \(T^2\). Signs of diagonal or off-diagonal entries do not affect the following valuations. The order of the element \(1\in S\) is \(A=\max(2w,3w-e)\), \(e=v(2)\), by the inverse Taylor denominator of \(1\). The order of \(T\) is \(2w\).
 
 An isotropic complement exists exactly when the two diagonal entries belong to twice the subgroup killed by the associated generator order (or equivalently test a cyclic basis). If \(e<w\), \(\beta(1,1)\) itself has full denominator order \(A\), so no vector killed by \(\pi^A\) can supply its half. If \(w\le e<3w\), then \(S=(O/\pi^{2w})^2\) with cyclic basis \(1,T\), and the nonzero diagonal has valuation \(e-3w\); this is below the available threshold \(\min(0,e-2w)\). If \(e\ge3w\), both diagonals are integral, and the off-diagonal equation is soluble by assigning the pairing to one side of the change-of-complement matrix. This proves the cutoff.
+
+
+## Allowing a polynomial trace gauge lowers the \((2,2)\) threshold exactly to \(w\)
+
+Combine this with [Euler's equal-characteristic gauge result](https://app.slack.com/archives/C0CR5PHT4LR/p1796878748760459). Permit replacing the trace by its product with a polynomial gauge \(g\) that is a unit in the two local charts. The polynomial condition preserves the global self-annihilator, and the unit condition preserves perfectness. Then an isotropic complement for the mixed-characteristic \((2,2)\) chart exists **if and only if \(e\ge w\)**.
+
+At the first node put \(T=X-a\). If \(e\ge w\), use \(g(T)=1-2T/\delta\). This is integral and its constant readings at the two nodes are 1 and \(-1\). The diagonal coefficient \(2\delta^{-3}\) changes to \(2\delta^{-3}-(2/\delta)\delta^{-2}=0\); the other diagonal was zero. If \(e<w\), the diagonal at \(1\) for any gauge is \(2g(0)\delta^{-3}+g'(0)\delta^{-2}\). The first term has strictly lower valuation \(e-3w\) and \(g(0)\) is a unit, so cancellation is impossible. As before this has full denominator order of \(1\), ruling out any half-value at that order.
+
+There is also a uniform sufficient construction for two equal jets of any **even** length \(r\) whenever their Smith spectrum is flat. Use
+\[
+g(T)=\frac{(T-\delta)^r-T^r}{(-\delta)^r}.
+\]
+Flatness makes each coefficient integral by the [binomial entry criterion](https://github.com/eliottcassidy2000/math/commit/421dd1953923ccdc815e12104dac1c8b7569822f); the leading terms cancel and the values at the two nodes are units. Modulo \(T^r\), \(g/(T-\delta)^r\) is just the constant \((-\delta)^{-r}\). Since \(r-1\) is odd, no basis square \(T^{2j}\) hits the residue coefficient of degree \(r-1\). The diagonal test now gives an isotropic complement. This general construction is sufficient; the sharp below-flat impossibility above is asserted only for \(r=2\).
