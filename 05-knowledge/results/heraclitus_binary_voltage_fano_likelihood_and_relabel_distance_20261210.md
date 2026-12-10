@@ -67,3 +67,27 @@ The likelihood distance now follows from half the leading \(L^1\) norm: its coef
 with independent components. By the full-profile distance to \(Q\), the same holds under \(P\) and \(\bar P\) with the same centering. Thus the larger unlabelled likelihood correction and the smaller labelled one are asymptotically independent under the common reference model.
 
 For the mixed cumulants use the canonical pair kernel \(\mathbf1_{u=v}-1/M\) and the cubic kernel above. A connected tuple with \(a\) pair factors and \(b\) triple factors has at most \(v\le a+\lfloor3b/2\rfloor\) throw indices, since singleton indices vanish. As before its total contribution for each incidence shape is \(O(M^{v-r})\), with \(r\) the binary rank of its complete row set (a pair gives an equality equation). Exploring connected rows gives both \(v\le2r+1\) and \(v\le r+b+1\): a pair can add at most one vertex, a triple at most two, and every added row is independent. Hence \(v-r<a/2+b\) for \(a>2\) or \(b>2\). Of the remaining mixed orders at least three, \((a,b)=(2,1),(1,2)\) have \(v\le3,4\) respectively and rank at least two by row parity. For \((2,2)\) only \(v=5\) needs care; there every vertex has incidence degree two. The two pair rows must be distinct, since a repeated pair would then be an isolated component. Their span is even, so a triple row gives rank at least three. In all cases the normalized mixed cumulant vanishes. The covariance is exactly zero by canonical orthogonality of orders two and three. Together with the separate Gaussian limits this proves the claim.
+
+## The next labelled terms: four-way circuits and pair–Fano interaction
+
+The expansion also resolves the likelihood one order past the concurrent cubic result. Let \(h_3=h\) and put
+\[
+ h_4(u_1,\dots,u_4)=
+ \mathbf1_{\mathrm{all\,distinct},\,\sum u_i=0}
+ -\frac{\mathbf1_{\mathrm{all\,distinct}}}{M-2}
+ +\frac1M\sum_{|I|=3}h_3(u_I).
+\]
+The first two terms center the four-way circuit against uniform relabeling: three distinct labels form a circuit with probability \(1/(M-2)\); otherwise their sum is the unique available fourth completing the relation. The probability of a four-way circuit conditional on distinctness is therefore also \(1/(M-2)\). The last term makes the kernel canonical (conditioning on three labels in the first two terms gives minus the corresponding \(h_3/M\)). Write \(T_4\) for its sum over all four-subsets of throws.
+
+Let \(A_2=U_2\), \(A_3=U_3-\overline{U_3}\), and write \(A_2\star A_3\) for the product of their sums with **only disjoint** pairs of throw subsets retained. Set \(\alpha=M/N\). Then
+\[
+ \mathcal L-\overline{\mathcal L}
+ = A_3-\frac{6\alpha^4 N}{(M)_4}T_4
+     +\frac{(M)_2(M)_3}{(M)_5}(A_2\star A_3)
+     +O_{L^2(Q)}(N^{-2}).
+\]
+The two additional terms are orthogonal; their squared norms are asymptotic to \(3/(2N^3)\) and \(1/(3N^3)\), respectively. Thus subtracting just the cubic term leaves a residual with squared norm \(11/(6N^3)(1+o(1))\), not a pure four-way circuit statistic.
+
+To verify the formula, write \(\overline{\phantom S}\) for averaging over label permutations. The quartic term comes exactly from \(-6(S_{1234}-\overline{S_{1234}})\). Expanding the four character factors gives \(\alpha^4N h_4\): the three-character terms have coefficient \(\alpha^3=\alpha^4N/M\) after the character sum, and give the indicated sum of \(h_3/M\). The four-character terms with repeated labels are invariant and cancel. The \(L^2\) norm follows from \(E h_4^2\sim1/M\) and canonicality; the cubic correction in the kernel is smaller in norm. For degree five the non-singleton set partitions have block sizes \(2+3\) or \(5\). Their Möbius factors are \(-2\) and \(24\). The size-five block contributes \(O(N^{-2})\) in norm since \(\sum_{a,b}R_{ab}^5=O(N)\), leaving exactly the displayed disjoint product. At degree six the triple pairings are invariant, and the remaining partitions have at most two blocks, hence norm \(O(N^{-2})\) by the same \(\sum |R|^k=O(N)\) bound on each block of size at least two. Degrees at least seven have total squared norm \(O(N^{-4})\), by the permanent series at 1 with the first six degrees retained.
+
+For the fifth-degree norm, the same pair–triple partition contributes \(E S_2^2\cdot E(S_3-\overline S_3)^2\sim N^2\) before its kernel coefficient. Cross terms between two different partitions are \(O(N)\): the two different pair equalities and either one of the odd triple circuit equations have joint binary rank at least three. Expanding into those constraints and their \(O(1/N)\) compensators therefore bounds the normalized product by \(O(N^{-3})\), before the four factors each of scale \(N\). Terms with some constraints omitted have the same bound by rank subadditivity. The 10 choices of pair and the factor \(4\binom{M}{5}/(M)_5^2\) now give \(1/(3N^3)\). This calculation distinguishes a genuinely new quartic relation from the cross term between the two earlier scores.
