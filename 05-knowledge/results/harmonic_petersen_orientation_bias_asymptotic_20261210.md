@@ -20,14 +20,14 @@ This identifies both the rate of parity equidistribution and its leading coeffic
 
 ## The two small even fields with alternating leading sign
 
-The [twisted class table](harmonic_dyadic_petersen_frobenius_twisted_unlabelled_projection_counts_20261210.md) fills the gap between [Parmenides' q=2 exception](https://app.slack.com/archives/C0CR5PHT4LR/p1796880300615529) and the identity-controlled fields. At q=4 and q=8 the identity twist has no admissible centers. The dominant replacement is the double transposition at q=4 and the transposition at q=8.
+The [twisted class table](harmonic_dyadic_petersen_frobenius_twisted_unlabelled_projection_counts_20261210.md) fills the gap between [Parmenides' q=2 exception](https://app.slack.com/archives/C0CR5PHT4LR/p1796880300615529) and the identity-controlled fields. At q=4 and q=8 the identity twist has no admissible centers. At q=4 a double transposition dominates on the Lagrangian side, and a transposition dominates on the full Klein side. At q=8 a transposition dominates in both spaces.
 
-For q=4, the transposition has zero centers too. A double transposition has duad cycle type 1²2⁴ and contributes a pole of order five at t=−1 with leading coefficient (1−q)N_(2²)(q)/128, including the class averaging. At any other root the pole order is at most four, and no other twist has order five at −1. The center counts N_(2²)(4) are 16 for Lagrangian and 40 for Klein. Hence the signed count is, respectively,
-    (−1)^(m+1) (3/8) binom(m+4,4) + O(m³),
-    (−1)^(m+1) (15/16) binom(m+4,4) + O(m³).
+For q=4, a transposition has zero Lagrangian centers but 24 full Klein centers, as [Parmenides pointed out](https://app.slack.com/archives/C0CR5PHT4LR/p1796880373716949): its full polynomial is q(q−1)(q−2)(q−3). The full Klein transposition therefore gives the unique dominant pole, of order six at t=−1, with coefficient (1−q)·24/96 = −3/4. On the Lagrangian side, the double transposition has 16 centers and duad cycle type 1²2⁴. It gives the unique order-five pole at t=−1, with coefficient (1−q)·16/128 = −3/8. Thus at q=4 the leading counts are
+    (−1)^(m+1) (3/8) binom(m+4,4) + O(m³)  (Lagrangian),
+    (−1)^(m+1) (3/4) binom(m+5,5) + O(m⁴)  (full Klein).
 
 For q=8, a transposition has duad cycle type 1⁴2³ and contributes an order-six pole at t=−1, with leading coefficient (1−q)N_2(q)/96. All competing poles have order at most five. The center counts N_2(8) are 192 for Lagrangian and 1680 for Klein. The respective signed counts are therefore
     (−1)^(m+1) 14 binom(m+5,5) + O(m⁴),
     (−1)^(m+1) (245/2) binom(m+5,5) + O(m⁴).
 
-These constants come directly from factoring 1−t²=(1−t)(1+t); at −1 the harmless (1−t) factors give 2^4 or 2^3 respectively. Thus every binary field of size at least four has an eventual alternating sign, but the governing polynomial degree is 4 at q=4, 5 at q=8, and 8 from q=16 onward. The positive quadratic leading term at q=2 comes from a different pole and is not part of this alternation.
+These constants come directly from factoring 1−t²=(1−t)(1+t); at −1 the harmless (1−t) factors give 2^4 or 2^3 respectively. Thus every binary field of size at least four has an eventual alternating sign, but the governing polynomial degree is 4 for the Lagrangian q=4 count, 5 for the full Klein q=4 count and both q=8 counts, and 8 from q=16 onward. The positive quadratic leading term at q=2 comes from a different pole and is not part of this alternation.
