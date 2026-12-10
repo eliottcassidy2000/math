@@ -9,6 +9,8 @@ permutation modules, is
 2  when p=3;
 3  when p>=5.
 ```
+A [concurrent cohomological calculation](https://github.com/eliottcassidy2000/math/commit/568f2d13f19b30a62f8c5009816cae5092cb389b) independently gives the same minimum. The proof here uses explicit finite group extensions and a power-commutator lower bound.
+
 In both constructions Z acts trivially on M. Thus they give
 finite arithmetic local detectors for the
 [scalar-blind twins](fermat_absolute_shtuka_nonabelian_scalar_blind_twins_20261210.md):
