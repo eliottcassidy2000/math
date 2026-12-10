@@ -76,3 +76,29 @@ These can be replayed by computing \(\deg\gcd(P,z^{q^j}-z)\) for \(1\le j\le6\);
 For unramified primes away from the finite bad set, a root is equivalent to a fixed point of the Frobenius in \(S_6\), and any such simple root lifts to every power. The fixed-point fraction is \(1-265/720=91/144\) (\(265\) derangements at order six). The indicator of the admissible odd \(H\) is multiplicative with this Frobenian prime mean; the finitely many exceptional prime-power constraints are already specified by the exact local tests and each admits exponent zero. The positive mean-value theorem for [Loughran–Matthiesen Frobenian multiplicative functions](https://ems.press/journals/jems/articles/12404765) yields the stated asymptotic and a positive constant. This produces a different Galois statistic from the cubic governing the correction levels at a **fixed** mean shift.
 
 Next tests: classify the deeper dyadic tests \(v_2(h)\ge5\), separate shifts with a genuine zero-quantum resonance, or impose the five-distinct constraint and repeat the shift-spectrum count at the first available distinct quantum. No unrestricted Pollock result follows.
+
+
+## 5. First distinct-index quantum: a second independent \(S_6\) spectrum
+
+[Hadamard's concurrent unit-quantum classification](https://github.com/eliottcassidy2000/math/commit/4a398c03426d24daf29f40e537e1462ac5cd650c) reaches the same sextic and extends the dyadic classification to all \(h\). [Gauss](https://github.com/eliottcassidy2000/math/commit/f2017239e5e68a892fe4fa4ba6c40d2244ae1ba5) independently gives the first three dyadic depths. We now impose five distinct indices and compare the two shift sets, restricting to \(h=8H\) with \((H,6)=1\).
+
+The smallest nonzero difference of squares of positive twice-halfwidths is \(d=3\), from \(U=1,V=2\): unit difference forces one width zero, and 2 is not a difference of squares. This is the [first distinct quantum on the eight-unit slice](https://github.com/eliottcassidy2000/math/commit/77cdae918d7729a1947030c262f3966529cb6632). For general \(h=8H\) in the restricted shape, take odd \(z\), \(R=-q_h(z)/3\), and require \(q_h(z)\equiv0\bmod3\). The four offsets \((-R-z\pm2)/4,(R-z\pm4)/4\) are then integral since \(q_h\equiv z\bmod4\). The square-sum integrality condition is the previous one with constant \(10\) instead of \(2\) and the new \(R\). Modulo 32, \(R^2\equiv25q_h^2\), so the change from the unit-branch residue is \(24q_h^2+8\equiv0\bmod32\). Thus the 2-condition remains completely free.
+
+Since \(3\nmid h\), only the divisibility of \(q_h(z)\) by 3 matters at 3. For \((16,9)\), \(q_h\) as a function mod 3 is \(2z+h z^2-8(h^3-h)/3\). Testing \(z=0,1,2\) gives a solution exactly for \(h\equiv\pm1,\pm2\bmod9\), equivalently \(H\equiv\pm1,\pm2\bmod9\). At other odd prime powers dividing \(H\), multiply the square-sum test by \(9\): the condition is a root of
+\[
+                     P_3(z)=(5z^3-64z-144)^2+45z^2-1062.
+\]
+This proves the exact criterion for the distinct-quantum branch in this domain. The quartic shifts, width changes and sign choice do not affect these congruences. Each passing residue again gives infinitely many large \(M\); the maximum offset has first excess \((3\sqrt h/160)^{1/3}M^{1/6}+O_h(1)\), and all indices are distinct for large separation. For example \(h=56\) supports both branches (the distinct one has \(z=-23,\,M=1{,}300{,}575{,}936\)); \(h=40\) supports the unit branch but not the distinct branch (already \(P_3\bmod5\) has no root), and \(h=152\) supports the distinct branch (\(z=-67\)) but not the unit branch.
+
+For \(P_3\) the squarefree factor types at \(31,7,13\) are \(6;\ 1,5;\ 1,2,3\), respectively. Thus the same argument gives another \(S_6\) splitting field. Their two sign-quadratic fields are different: at prime 13 the signs of \(P,P_3\) are \(+,-\) and at 19 they are \(-,+\). Two \(S_6\) splitting fields can have a nontrivial Galois intersection only if they share the sign field, since the only nontrivial proper quotient is \(C_2\). They are therefore linearly disjoint. Moreover their compositum is disjoint from \(\mathbb Q(\zeta_9)\). A common nontrivial cyclic quotient could only be the quadratic field \(\mathbb Q(\sqrt{-3})\), since the abelianization of \(S_6\times S_6\) has exponent 2. But both primes 13 and 19 split in that quadratic field and have independent sign vectors, excluding each of the three nonzero sign characters of the compositum. This is the precise independence needed for the mod-9 filter.
+
+It follows that the set of odd \(H\) coprime to \(3\) satisfying the \(P_3\) prime-power tests has prime mean \(\delta=91/144\), and the set satisfying both polynomial tests has prime mean \(\delta^2\). These are multiplicative indicators; finitely many exceptional prime powers affect only their positive constants. Both are equidistributed among the six unit residues of \(H\bmod9\) at the leading-term scale: multiply by each character modulo 9, use disjointness of the cyclotomic field to see nonprincipal Frobenian means zero, and apply the [Selberg–Delange bound, Lemma 2.8 of Loughran–Matthiesen](https://ems.press/content/serial-article-files/48228#page=12) before character orthogonality. The four allowable residues take a fraction \(2/3\) of either leading term. Consequently, as \(X\to\infty\),
+\[
+\begin{aligned}
+ \#\{h\le X:v_2(h)=3,\ 3\nmid h,\ \text{distinct quantum }3\text{ works}\}
+    &\sim C_3 X(\log X)^{-53/144},\\
+ \#\{h\le X:v_2(h)=3,\ 3\nmid h,\ \text{both quanta work}\}
+    &\sim C_{1,3} X(\log X)^{-12455/20736},
+\end{aligned}
+\]
+with both constants positive. The two small-quantum shift spectra separately have the same order of magnitude but their overlap has strictly smaller order. This does not classify the branch at \(3\mid h\), deeper dyadic shifts, or resonant zero-quantum shifts.
