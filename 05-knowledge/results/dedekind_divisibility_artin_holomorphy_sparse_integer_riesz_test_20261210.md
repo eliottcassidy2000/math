@@ -15,7 +15,7 @@ Then
        |V_r(m)|=O_{K,L,r,\epsilon}(m^{r^2+\epsilon})
        \quad\text{for every }\epsilon>0.\quad}
 \]
-One may split the terms of \(V_r\) by sign and compare two nonnegative integers. The test uses just the \(r\)-th-power knots. For orientation on known cases, see [Iwasawa's paper on Dedekind zeta divisibility](https://projecteuclid.org/journals/proceedings-of-the-japan-academy/volume-33/issue-6/On-the-divisibility-of-Dedekinds-zeta-functions/10.3792/pja/1195525020.full), not an assumption of divisibility for arbitrary \(L/K\).
+One may split the terms of \(V_r\) by sign and compare two nonnegative integers. The test uses just the \(r\)-th-power knots. For orientation on known cases, see [Ishida's paper on Dedekind zeta divisibility](https://www.jstage.jst.go.jp/article/pjab1945/33/6/33_6_293/_article/-char/en), not an assumption of divisibility for arbitrary \(L/K\).
 
 ### Shared Riesz proof
 
