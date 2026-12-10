@@ -63,3 +63,7 @@ if(seen.size!==540||x.some(Boolean))throw Error("not Hamiltonian");
 console.log(seen.size, x);
 
 ```
+
+## 4. Why the old four-band binary board needs a different mechanism
+
+**FINITE-EXACT.** The four fixed quotient bands of the 144-vertex construction do not admit a rank-three version of this coset argument even if their eight actual band labels may be chosen afresh. I enumerated its 64 Hamilton masks (all \(256\) orbit masks tested), and the \(\binom{64}{3}=41664\) triples. For each, record the prefix and return as multiplicity vectors over \(\mathbb F_3^8\), before giving the eight band labels their new voltages. If the three formal returns are dependent they cannot span three directions; 37,440 triples pass this first test. For each remaining triple let \(U\) be the span of all vertexwise prefix differences. The dimension of its return span **modulo \(U\)** is at most one in every such triple. Two independent projected returns with common projected prefixes are therefore impossible. This excludes the present assembly mechanism on exactly that four-band board, not other morphisms or further interlaced switching. The [iterated interlaced construction](https://github.com/eliottcassidy2000/math/commit/fb9adbb963449c9c2f4f9a39d87b7735dc3a0397) escapes that restriction by changing the intermediate cycle.
