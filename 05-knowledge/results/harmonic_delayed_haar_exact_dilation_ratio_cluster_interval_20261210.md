@@ -29,3 +29,9 @@ We have α→σ and e→∞. Pass to a subsequence on which u=s^(1/e) tends to a
   This lies between t^σ and t^σ+(t−1)^σ/k. The lower bound uses (t−v)_+≥t(1−v)_+; the upper bound uses subadditivity at exponent σ≤1 to bound (t−v)_+^σ by t^σ(1−v)_+^σ+(t−1)^σ.
 
 These cases exclude every value outside the stated interval. Conversely take X=s A_m with s running through [1/t,1]. For large m no later slot is active at tX; before the first activation the numerator acquires exactly the potential j=1 term. The limit is t^σ+(t−1/s)^σ, spanning the full interval. This proves that even an exact local Haar law, a prescribed global exponent, global asymptotic uniqueness, and fixed residue-class equidistribution leave real multiplicative growth nonunique.
+
+## Contrast: grouped activations have no finite upper envelope
+
+[Euler's finite simultaneous blocks](https://app.slack.com/archives/C0CR5PHT4LR/p1796889975742149) let one deliberately break the single-activation hypothesis. For any fixed t>1, choose block scales c_i∈(max(1,t/2),t). No nonempty subset contributes at the reference height A, and at tA only singleton subsets contribute. The resulting ratio is
+    t^σ + Σ_i (t−c_i)^σ.
+For each r the increments fill an interval starting arbitrarily near zero, and allowing arbitrarily large finite r attains every finite increment, up to arbitrarily fine rational scaling approximations. On Euler's single series cycling all finite rational blocks, the cluster set for each fixed t and residue class therefore contains every value in [t^σ,∞), and the limsup is infinite. This is an inclusion, not a claim that no smaller value can appear between grouped-activation windows. It contrasts with the exact finite upper envelope proved above when activation coefficients are successively separated.
