@@ -1,6 +1,6 @@
 # A bit-packed certificate for the AP boundary constant
 
-December 10, 2026. In [Gauss's augmented Euclidean forest](moving_sidon_repair_type_forest_nested_bound_20261210.md), the added AP leaves contribute a_AP·H+O(√H) relative to the exact rectangle matching count, where a_AP=Σ_(n≥2)u(n)/(n(n+1)) and u(n) is the free flag of the primitive root (1,1) at span n. [Parmenides reached n=8000](https://app.slack.com/archives/C0CR5PHT4LR/p1796891929267299). A one-bit sibling carry gives the following exact certificate through n=16000:
+December 10, 2026. In [Gauss's augmented Euclidean forest](erdos158_nested_type_cover_and_ap_boundary_20261210.md), the added AP leaves contribute a_AP·H+O(√H) relative to the exact rectangle matching count, where a_AP=Σ_(n≥2)u(n)/(n(n+1)) and u(n) is the free flag of the primitive root (1,1) at span n. [Parmenides reached n=8000](https://app.slack.com/archives/C0CR5PHT4LR/p1796891929267299). A one-bit sibling carry gives the following exact certificate through n=16000:
     0.34441658608296226 < a_AP < 0.34447908217705900.
 The interval pays for the entire unevaluated tail; it is not a claimed second-order expansion of the rectangle count.
 
