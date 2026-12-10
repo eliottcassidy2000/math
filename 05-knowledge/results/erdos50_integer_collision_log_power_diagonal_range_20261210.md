@@ -93,4 +93,27 @@ For any fixed \(\lambda>0\), the product \(G(\mathcal P)\) can be made as small 
 \]
 When \(\eta(k-1)<1\), first make \(\lambda\eta\) small, then make \(\sqrt{G(\mathcal P)}\) small by the fixed-bank choice, and finally take the moment power \(J\) large in the low-anchor Hölder bound above. That bound gives \(o(X)\) off-diagonal tuples. The diagonal still contributes \(K_kX\), proving (2). For pairs the new exponent cap is \(1\); for triples it is \(1/2\).
 
+## Projected rational marks: mixed signs still give a logarithmic extension
+
+The scalar range (2) was also obtained by a [concurrent assigned-minimum counting argument](https://github.com/eliottcassidy2000/math/commit/da4a568b6d4654e1771acad207239ee4a6abf103); the simultaneous-label scalar range (2) was independently recovered by an assigned-minimum spacing method in the same discussion. The low-endpoint proof here extends directly to vector readings with fixed rational residue marks, even with opposite signs in the projected reading.
+
+Choose a rational linear functional and scale it so that its value \(w_a\) on each residue mark is a **nonzero integer**, also so for the finitely many exceptional-prime marks. Such a choice exists by avoiding finitely many rational hyperplanes. Put \(B=\max_a|w_a|\), including exceptions, and let \(\delta\) be the larger of the two sign proportions among the reduced classes. For the vector log-totient readings of the earlier integer collision note, the exact-radical asymptotic holds uniformly for
+\[
+ 0<h\le X^{-2B}(\log X)^\eta,\qquad \eta<\frac{\delta}{k-1}.
+ \tag{5}
+\]
+In particular a projection with one sign in every reduced class recovers the full logarithmic power \(1/(k-1)\) above its projected rational separation scale. The exponent \(2B\) may depend on the projection and is not claimed sharp for the vector norm.
+
+Indeed the exponential of the projected reading at a radical \(r\) is the positive fraction
+\[
+ A_r/B_r=\prod_{p\mid r}(p/(p-1))^{w_p},
+\]
+with integer numerator and denominator each at most \(X^B\) before reduction. It distinguishes radicals by the largest differing prime, since every \(w_p\ne0\). A close vector pair gives projected log distance \(O(h)\), hence nonzero determinant \(A_rB_s-A_sB_r=O(hX^{2B})\), by the mean-value inequality for logarithms of the integer cross products. It also gives spacing at least \(X^{-2B}\) between distinct projected log values, so the graph of vector-close radicals has degree \(O(1+hX^{2B})\).
+
+Choose the sign \(\sigma\) of proportion \(\delta\), and restrict \(D_\ell(r)\) to primes \(p\equiv1\bmod\ell\) of that sign. For the positive sign, each such factor contributes \(\ell\) through \(p-1\) in \(B_r\); for the negative sign, it contributes through \(A_r\). In either case the two cross terms give the minimum valuation across endpoints in (3), now with the chosen sign restriction and an \(O(1)\) change in its upper bound. Use a fixed bank \(\mathcal P\) disjoint from the primes dividing the residue modulus. The prime-residue mean in (4) is now \(1-\delta+\delta G(A)\), since the sign is determined modulo the original modulus and the \(\ell\)-tests occur in the coprime CRT coordinates. Thus one endpoint of every off-diagonal edge lies in an integer set of proportion at most
+\[
+ (\log X)^{-\delta+\delta\sqrt{G(\mathcal P)}+\lambda\eta+o(1)} .
+\]
+The same degree and high-moment estimate proves \(o(X)\) off-diagonal tuples whenever \(\eta(k-1)<\delta\); the exact-radical diagonal has the same \(K_k\) as before. This extension is specific to nonzero rational marks and a single fixed linear projection, not to arbitrary real marks permitting exact address collisions.
+
 **Boundary:** this does not settle the critical log power or show that unequal ratios are absent below it. The argument controls their total contribution, not the first unequal neighbors.
