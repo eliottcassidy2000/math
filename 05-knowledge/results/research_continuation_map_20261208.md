@@ -266,3 +266,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Independent pinned Brownian bulk and programmed Poisson endpoint](affine_smith_full_residue_bulk_and_endpoint_independence_20261210.md): deletion and independent digit blocks separate centered carry noise from rare repairs, including singular intensities.
 
 - [Joint Smith drift/intensity and exact top-face deficit](affine_smith_joint_drift_intensity_and_deficit_budget_20261210.md): each suppressed duty start charges a nonmaximal digit; one such digit per logarithmic block is optimal.
+
+- [Critical Smith defect spacing](affine_smith_critical_defect_spacing_optimal_lattice_20261210.md): at overlap density, equalized gaps minimize the remaining rate to second order, by a discrete convex lattice sum.
