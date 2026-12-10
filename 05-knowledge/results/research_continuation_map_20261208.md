@@ -420,3 +420,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Collatz symbolic phase, left prime-power band (December 10).** [Fermat quotient and stabilized higher digits](collatz_phase_energy_left_prime_power_fermat_quotient_20261210.md) (`b1a31b50`): generically pole depth a−1 below an odd prime power, and a−2 for 1093 and 3511, with independent quadratic offsets. No actual orbit descent is asserted.
 
 - **Solid-number multiplier comparison (December 10).** [Tetrahedral, octahedral, dodecahedral, and cube ratios](platonic_multiplier_dictionary_octahedral_dodecahedral_20261210.md) (`ef83b73a`): complete classification at 2, 3, 4, 8, 9, 27 by signed primitive remainder and a centered residue slice; all octahedral and dodecahedral entries are empty.
+
+- **Fixed binomial gaps (December 10).** [Finiteness and a power-ratio cutoff](binomial_fixed_gap_finiteness_and_power_ratio_cutoff_20261210.md) (`16008053`): published factorial-curve theorem makes every fixed gap ≥3 integrally finite (≥5 rationally finite); rational leading slopes also admit an explicit elementary bound.
