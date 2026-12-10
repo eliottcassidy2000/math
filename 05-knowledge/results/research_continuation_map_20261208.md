@@ -893,3 +893,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Universal codimension-two tame Plücker realization](habiro_plucker_codimension_two_all_ranks_20261210.md): patch four-dimensional tests around one inertia anchor; codimension three can fail and large realizable charts need no extra zero-test sites.
 
 - [No two-hub Moore-57 spectral defect](shannon_moore57_no_two_hub_defect_20261210.md): the 6/7 table forces integral split projectors, ruled out by A₇ and parity. Independent of edit budget.
+
+- [Mixed Pollock nodes at every depth](shannon_pollock_mixed_node_all_depth_20261210.md): exact finite and stable density, including the even-valuation-only nonsplit contribution, and 252 exact replays.
