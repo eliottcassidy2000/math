@@ -45,6 +45,18 @@ By the [complete local calculation](https://github.com/eliottcassidy2000/math/co
 
 By Bessel, the number of Fourier coefficients of the minor-arc integral of magnitude \(\gg PH\) is \(O_{\theta,\epsilon}(P^{3-\rho+\epsilon})\). Outside this exceptional set the positive weighted representation count is \(\gg PH\). The total number of tuples with a repeated long index across all targets is \(O(P^3H)\), so repetition can exhaust that lower bound at only \(O(P^2)\) further targets. The short index cannot coincide with a long one for large \(P\). This proves the claim with five distinct indices and actual equality.
 
+## 4. Robustness to removing short choices
+
+Fix also \(0<\kappa<\theta\). Except for \(O_{\theta,\kappa,\epsilon}(X^{1-\min(\rho,\kappa)/3+\epsilon})\) targets, at least \(c_{\theta,\kappa}X^{(\theta-\kappa)/3}\) **different short indices** occur in a representation with all five indices distinct. Thus one may remove that many short choices, up to a sufficiently small fixed constant, even after seeing the target. This is stronger than the fixed finite bank union bound.
+
+To see this, let \(r_4(m)\) count all ordered quadruples in the unweighted long support and let \(I_H\) denote the short support. Hua and Parseval give
+\[
+ \sum_{N\in[X,2X]}\sum_{h\in I_H} r_4(N-F(h))^2
+ \le |I_H|\sum_{m\in\mathbb Z}r_4(m)^2
+ \ll_\epsilon H P^{5+\epsilon}.
+\]
+Hence the inner second moment exceeds \(HP^{2+\kappa}\) for at most \(O(P^{3-\kappa+\epsilon})\) targets. Away from the analytic and repeat exceptions of §3, the weighted count *restricted to distinct indices* is \(\gg PH\) after making the repeat threshold a small fixed fraction of that count (still only \(O(P^2)\) extra exceptions). Apply Cauchy–Schwarz in the short index; the squared contribution at a given \(h\) is bounded by \(r_4(N-F(h))^2\). The number of short indices used is then \(\gg (PH)^2/(HP^{2+\kappa})\). The moving-target order of quantifiers is important: this is uniform over deletions at each nonexceptional target, yet still gives no bound forcing a hit at every target.
+
 ## Historical transfer and boundary
 
 Three fresh sources: [the real metagraph's signed cofactor boundary](https://github.com/eliottcassidy2000/math/commit/d77455b5fd341632201c85a0887d7d46601b5fcb) suggested keeping separate budgets for the two observation scales; [the tree-incidence Weyl clutch](https://github.com/eliottcassidy2000/math/commit/c35fd62026af766c2ae2dc6ff6b175d4a475c747) was a reminder that a uniform local certificate by itself does not select a positive coefficient; [the complex radial and cross-shell calculation](https://github.com/eliottcassidy2000/math/commit/88269eb0be980b117bd3b4016dec91b6c14377b3) suggested budgeting the intermediate part separately rather than treating two scales as one. The seminar's cutoff comparisons and overlap-depth pruning suggest choosing an arc family by its own scale and separately charging what it omits. The small-characteristic distinctions motivate retaining the normalized complete factor, and the marked apex probe suggests the separate short coordinate. These analogies supply no arithmetic implications. The relevant next pointwise question is whether one can control the translated four-term exceptional sets at the scale of this short bank. None of the arguments above do that.
