@@ -19,7 +19,7 @@ non-diagonal homogeneous collisions with a shared coordinate. Translate both tup
 
 ## Exact difference-sum lattice and form
 
-For a pair with no shared offset, put \(z=x-y\), \(w=x+y\); all \(z_i\ne0\), \(\sum z_i=\sum w_i=0\), and \(w\equiv z\bmod2\). Let \(d=\gcd_{i<j}|z_i-z_j|\) and \(g=\gcd_i|z_i|\). They are positive and \(d=g\) or \(5g\): every difference divides the congruence relation \(5z_i\equiv0\bmod d\), and the gcd of the normalized coordinates is one.
+For a pair with no shared offset, put \(z=x-y\), \(w=x+y\); all \(z_i\ne0\), \(\sum z_i=\sum w_i=0\), and \(w\equiv z\bmod2\). Let \(d=\gcd_{i<j}|z_i-z_j|\) and \(g=\gcd_i|z_i|\). They are positive and \(d=g\) or \(5g\): the congruences \(z_j\equiv z_i\bmod d\) imply \(5z_i\equiv0\bmod d\), and the gcd of the normalized coordinates is one.
 
 The affine lattice \(\sum w_i=0,\ \sum z_iw_i=h,\ w\equiv z\bmod2\) is nonempty exactly when \(2d\mid h\). To see this, \(w=z+2v\) with \(\sum v_i=0\), and the possible dot products \(z\cdot v\) are exactly \(d\mathbb Z\). Also \(\sum z_i^2/d=\sum z_i(z_i-z_5)/d\) is even: if \(d\) is odd use \(\sum z_i^2\equiv\sum z_i=0\bmod2\), and if \(d\) is even all \(z_i\) have the same parity and must all be even. Within the indicated parity class, the free lattice is a translate of \(2\Lambda_z\), where
 \[
@@ -73,3 +73,18 @@ Replay by looping \(a<b<c<d\) in the box, taking \(e=-a-b-c-d\), retaining \(d<e
 - [October's conditional source-energy law](https://github.com/eliottcassidy2000/math/commit/f128982d824452a919602687554ffea9ef33155c) separates aggregate energy from conditional energy on the true marked fibers. Here \(z\) is the conditioning data; modulus and signature survive even when the aggregate count does not see them.
 
 To replace the remaining \(R^\epsilon\) loss in the balanced count, a genuinely useful next estimate is an upper bound over these indefinite ternary forms with varying determinant and the sorted box. Bounds for generic real phases, averages of congruence phases, or the common-coordinate part cannot on their own finish it.
+
+
+## A scale that can be discarded unconditionally
+
+For each fixed difference \(z\) with all coordinates nonzero, the homogeneous fiber has \(O(R^2)\) lattice points, uniformly in \(z\). There is always a three-coordinate direction in \(V_z\) on which \(q_z\) is nonzero. For coefficients \(a,b,c\) on those coordinates use the direction \((b-c,c-a,a-b)\), whose squared value is
+\[
+ (a+b+c)(ab+bc+ca)-9abc.
+\]
+If two of the \(z_i\) coincide, pick them and any different coordinate; the value is the nonzero \(2a(a-b)^2\) with \(a\) the repeated coefficient. Otherwise fix two distinct values \(a,b\). If \(a+b=0\), the expression is \(8a^2c\ne0\); if not, it is a nonzero quadratic in \(c\), so it cannot vanish for all three remaining distinct values of \(c\). Fix the other two coordinates of \(w\), at cost \(O(R^2)\). The two linear equations on the chosen triple leave an affine line in this direction, where the final quadratic has at most two roots.
+
+In particular the number of disjoint homogeneous collisions with \(\gcd_i z_i\ge H\) is
+\[
+        O(R^6/H^3).
+\]
+For each \(g\ge H\) there are \(O((R/g)^4)\) choices of \(z/g\) with sum zero, and summing \(g^{-4}\) proves the bound. Thus the very imprimitive stratum \(g\ge R^{2/3}\) is also not responsible for the log gap. It is the variable, mostly primitive indefinite forms that need an actual average or repulsion theorem.
