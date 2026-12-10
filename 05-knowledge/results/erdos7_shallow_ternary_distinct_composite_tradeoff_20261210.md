@@ -1,6 +1,6 @@
 # Erdős #7: distinct composite budgets force shallow ternary double collisions
 
-December 10, 2026. Assume a hypothetical distinct odd cover, with ternary depth at most two. Use the live-leaf convention and the [prime-slab conditional product](erdos7_shallow_ternary_prime_slab_debt_erdos_20261210.md) and [five-label classification](erdos7_shallow_ternary_five_label_obstruction_20261210.md) from the seminar. No bound is imposed on the 5-adic depth or any larger exponent. This is a necessary-condition result only.
+December 10, 2026. Assume a hypothetical distinct odd cover, with ternary depth at most two. Use the live-leaf convention and the [prime-slab conditional product](erdos7_shallow_ternary_prime_slab_debt_erdos_20261210.md) and [five-label classification](erdos7_shallow_ternary_five_label_classification_20261210.md) from the seminar. No bound is imposed on the 5-adic depth or any larger exponent. This is a necessary-condition result only.
 
 At a live leaf, let n be the number of extra residue labels, d the number of cofactors that supply two extra labels there, and a the number of extra labels at cofactor 5 (0, 1 or 2). The following bounds hold.
 
@@ -22,7 +22,7 @@ Use the primary-only distortion measure of the cited notes. Its extras must cove
 
 Once the pure 5 labels are priced, fix the number of doubled and singleton cofactors separately for primes and composites. The largest bound uses doubles at the heaviest available distinct cofactors, then singles at the next heaviest. For the sum this is the rearrangement inequality. For the product, comparing weights b≤c gives (1−2c)(1−b)≤(1−c)(1−2b), and replacing an occupied slot by an unoccupied heavier one can only lower survival. Composite prime powers are in the composite list.
 
-The replay exhausts the two budgets at a=0, 1; for a=2, five extras necessarily include a second doubled cofactor by the prior classification. The six largest masses in the excluded boundary cases, in order below, are <0.711090, 0.722523, 0.724064, 0.728314, 0.730107 and 0.678718. All smaller budgets follow by monotonicity (the relaxation allows new distinct singleton labels). The tail uses the earlier w(q)≤q^(-3/4) bound, verified against the 15th retained slot in both lists.
+The replay exhausts the boundary budgets at a=0, 1; for a=2, five extras necessarily include a second doubled cofactor by the prior classification. The six largest masses in the excluded boundary cases, in order below, are <0.711090, 0.722523, 0.724064, 0.728314, 0.730107 and 0.678718. All smaller budgets follow by monotonicity (the relaxation allows new distinct singleton labels). The tail uses the earlier w(q)≤q^(-3/4) bound, verified against the 15th retained slot in both lists.
 
 ## Global charge
 
