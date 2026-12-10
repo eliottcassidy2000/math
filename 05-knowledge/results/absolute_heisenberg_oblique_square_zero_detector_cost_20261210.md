@@ -6,7 +6,7 @@ Let \(P=U_3(\mathbb F_\ell)^m\), with central coordinates \(Z=\mathbb F_\ell^m\)
 \[
  2s+1 .
 \]
-In comparison, transitive permutation detectors with stabilizer containing \(Z\) can require \(\ell^s\) coordinates. At \(\ell=3\), a square-zero detector of dimension \(s+1\) exists; no general lower bound matching it is claimed here. These are algebraic/arithmetic detectors, with no analytic Habiro survival claim.
+In comparison, transitive permutation detectors with stabilizer containing \(Z\) can require \(\ell^s\) coordinates. At \(\ell=3\), the exact minimum in this class is \(s+1\). These are algebraic/arithmetic detectors, with no analytic Habiro survival claim.
 
 ## Lower bound
 
@@ -15,6 +15,14 @@ Put \(K=\bigcap_{y\in P}\ker(T_y-1)\). Square-zero action gives \((T_y-1)M\subse
  C^\ell=[X^\ell,Y]=(1-T_y)X^\ell .
 \]
 Here the expression on the right is written additively in \(M\), and \(X^\ell\in M\) since \(P\) has exponent \(\ell\). Choose a basis \(v_i\) of \(P/Z\), lifts \(X_i\), and put \(b_i=X_i^\ell\bmod K\). Thus the alternating commutator form \((v_i,v_j)\mapsto\lambda([v_i,v_j])\) factors through the rows \(b_i\) in \(M/K\): its \(j\)-th column is the functional \(\alpha(1-T_{v_j})\) on \(M/K\). No additivity of the lift-power operation needs to be assumed. The form has rank \(2s\), by the independent two-dimensional alternating blocks of the active factors. Hence \(\dim M-\dim K\ge2s\). The image of some \(1-T_y\) is nonzero (otherwise the form would vanish), lies inside \(K\), and forces \(\dim K\ge1\). This proves the lower bound.
+
+At three, retain the \(D^2C\) term instead. The square-zero condition makes \(v\mapsto T_v-1\) an additive map on \(P/Z\). Define \(U\subseteq P/Z\) to be the kernel of
+\[
+ v\longmapsto \big(m\bmod K\longmapsto \alpha((T_v-1)m)\big).
+\]
+Its codimension is at most \(\dim M-\dim K\). If \(v,w\in U\), the same commutator expression at three gives
+\(\alpha(3C)=\alpha((1-T_w)X^3)-\alpha((T_v-1)DC)=0\);
+the first term vanishes by \(w\in U\), the second by \(v\in U\) and \(DC\in M\). Thus \(U\) is isotropic for the rank-\(2s\) alternating form, forcing its codimension to be at least \(s\). As \(K\ne0\), this yields \(\dim M\ge s+1\).
 
 ## Constructions
 
