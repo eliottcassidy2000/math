@@ -24,7 +24,7 @@ Midpoint quadrature, not rigorous decimal bounds: about 0.36031 at w=1/4, 0.3496
 
 The cost problem uses inner profile gamma and exterior variables z_L,z_R in [0,1]. Its constraints are row(gamma)+w z_L>=u and col(gamma)+w z_R>=v, and its cost is integral G(gamma)+w integral G(z_L)+w integral G(z_R). Eliminating z gives the fixed-width variational law cited above. Work on the full interval [0,1] for gamma; clipping to 3/4 is in general incorrect at finite width.
 
-The operator has sup norm at most h(2M)<1 for finite M, by integrating k exactly (it acts on bounded measurable functions). B and D are continuous increasing functions of M by dominated convergence in the series locally in M, with B strictly increasing on (1/2,infinity) because its zeroth term already is. At 1/2 both vanish. If B grows without bound, the scalar equation certainly has a crossing. If B stays bounded, the positive monotone limiting function is integrable. Integrating its equation on the positive half-line and using Tonelli gives B=infinity-limit of B=1+B−D, hence D tends to 1; the scalar equation again crosses strictly. This also justifies finding M by bisection, with rigorously controlled Neumann truncation at each cutoff.
+The operator has sup norm at most h(2M)<1 for finite M, by integrating k exactly (it acts on bounded measurable functions). B and D are continuous increasing functions of M by dominated convergence in the series locally in M, with B strictly increasing on (1/2,infinity) because its zeroth term already is. At 1/2 both vanish. If B grows without bound, the scalar equation certainly has a crossing. If B stays bounded, the positive monotone limiting function is integrable. Integrating its equation on the positive half-line and using Tonelli gives B=1+B−D for the limiting integrals, hence D tends to 1; the scalar equation again crosses strictly. This also justifies finding M by bisection, with rigorously controlled Neumann truncation at each cutoff.
 
 Write A(s)=integral h(s+t)dnu(t)+w h(s). The scalar equation gives a+w=1/(B+D), so
 ```
@@ -41,3 +41,26 @@ C(w) is strictly decreasing and strictly convex on (0,infinity). For monotonicit
  C'(w) = 2 integral [G(h(s))−s h(s)] dnu(s) < 0.
 ```
 Indeed the inner optimizer at either endpoint is feasible at both widths for small changes, since h(M)<1 there, and the envelope derivative is uniform on that interior range. This gives the marginal price of width without numerically differencing the cost.
+
+## A nonanalytic narrow-width correction
+
+As w decreases to zero, the cutoff grows as M~1/(2 sqrt(w)). The resulting price has a finite initial slope, but a fractional-power correction:
+```
+C(w)=C(0)+L w+(4/3) w^(3/2)+o(w^(3/2)),
+L = 2 integral_[0,infinity) [G(h(s))−s h(s)] dnu_infty(s) < 0.
+```
+Here nu_infty=(delta_0+f_infty ds)/(1+B_infty), with f_infty the half-line resolvent and B_infty its integral. In particular an ordinary quadratic Taylor remainder fails at the zero-width endpoint.
+
+For details, on the half-line T1(s)=1−h(s). For s<=1 at least 1/16 of its kernel mass lies at t>=1 where T1(t)<=1/4; for s>=1 already T1(s)<=1/4. Hence ||T²||_infty<=1−3/64, with the same bound for every truncation. This gives a bounded f_infty, and its equation first gives f_infty(s)=O(s^(−2)) using integral k(s+t)dt=O(s^(−2)); thus it is integrable. Multiplying the equation by s³ and applying dominated convergence now gives the sharp tail
+```
+ f_infty(s) ~ (1+B_infty)/(2s³).
+```
+Also D_infty=1 by integrating the equation. On [0,M] the truncated and full equation differ by the forcing integral over t>M of k(s+t) f_infty(t), uniformly O(M^(−5)); the uniform inverse bound gives f_infty−f_M=O(M^(−5)) there. Combined with the sharp tail, this shows both B and D differ from their limiting values by O(M^(−2)).
+
+Integrating the finite equation gives
+```
+ 1−D(M) = 1−h(M) + integral_0^M [1−h(M+t)] f_M(t) dt.
+```
+For large M each bracket is 1/[4(M+t)²], so M²(1−D(M)) tends to (1+B_infty)/4. Since w=(1−D)/(B+D), this proves the cutoff asymptotic. Finally G(h(s))−s h(s)=0 below 1/2 and equals 1−s−1/(4s) above it. Comparing the derivative integral at finite and infinite width, the discarded tail contributes +1/M+o(1/M); all normalization and retained-density changes contribute O(M^(−2)) (the weighted retained-density error alone is O(M^(−3))). Consequently C'(w)=L+2 sqrt(w)+o(sqrt(w)), yielding the displayed expansion after integration. The resolvent formula converges to C(0) by dominated convergence, agreeing with the zero-relative-width optimization.
+
+Euler announced the same finite-width cutoff independently during this pass. The added conclusions here are the exact price slope and strict convexity at positive widths, and the fractional-power correction at zero.
