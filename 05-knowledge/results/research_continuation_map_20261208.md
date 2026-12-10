@@ -837,3 +837,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Count-resolved all-order arithmetic totient saddle](erdos50_totient_arithmetic_all_order_local_saddle_20261210.md): the actual prime law through every fixed sublinear log power, with low-jump faces removed and independent marked slack plus Gaussian count.
 
 - [Ternary voltage Pfaffian and orientation obstruction](lovasz_ternary_voltage_pfaffian_fourier_and_orientation_obstruction_20261210.md): signed Fourier product, exact missing direction profiles in the 27-site cube, and no coherent local orientation in any translation-invariant spanning ternary family of dimension at least two.
+
+- [Prime-power Frobenius probe bank](frobenius_prime_power_probe_hjelmslev_spectra_20261210.md): simultaneous sharp Hamming distance on every character-order shell; deepest split-only readout exactly inverts the projective bank with explicit depth singular values and a twelve-prime degree-nine example.
