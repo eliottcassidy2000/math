@@ -96,5 +96,48 @@ function shellCensus(n){
  let a2=new Map();for(const G of collision){let N=new Map();for(let x of G){const c=c2(x);if(!N.has(c))N.set(c,[]);N.get(c).push(x);}for(const C of N.values())if(C.length>1)a2.set(code(C[0]),C);}
  return {n,d,shell:space.length,initial:a0.size,first:a1.size,firstBlurs:collision.map(c=>c.map(x=>x.map(z=>pairs[z].map(v=>v+1)))),unresolved:a2.size,unresolvedClasses:[...a2.values()], memo0:at0.size,memo1:at1.size };
 }
+
+function shellPathCensus(n){
+ const pairs=[],base=[], rowall=(1<<n)-1;for(let i=0;i<n;i++){base[i]=rowall^((1<<(i+1))-1);for(let j=i+1;j<n;j++)pairs.push([i,j]);}
+ const d=pairs.length,q=d+1, free=[],adjacent=[];pairs.forEach(([i,j], k)=>(j===i+1?adjacent:free).push(k));const reflect=pairs.map(([i,j])=>pairs.findIndex(([u,v])=>u===n-1-j&&v===n-1-i));
+ const reflOf=x=>x.map(t=>reflect[t]).sort((a,b)=>a-b);
+ function code(x){let k=1;for(const a of x)k=k*q+a+1;return k;}
+ function flip(x,j){const u=x.indexOf(j);if(u>=0)return x.slice(0,u).concat(x.slice(u+1));const a=x.slice();let k=0;while(k<a.length&&a[k]<j)k++;a.splice(k,0,j);return a;}
+ const at0=new Map(),at1=new Map(),at2=new Map();
+ function enc(outs){
+   const po=new Uint8Array(n);
+   for(let i=0;i<n;i++){let u=outs[i],s=0;while(u){u&=u-1;s++;}po[i]=s;}
+   const seq=Array.from({length:n},(_,i)=>i).sort((i,j)=>po[j]-po[i]),row=new Uint32Array(n);const bounds=[];
+   let best=null;
+   for(let i=0;i<n;){let j=i+1;while(j<n&&po[seq[i]]===po[seq[j]])j++;if(j-i>1)bounds.push([i,j]);i=j;}
+   function branch(t){
+     if(t===bounds.length){for(let k=0;k<n;k++){let m=0,y=outs[seq[k]];for(let j=0;j<n;j++)m|=((y>>>seq[j])&1)<<j;row[k]=m;}const s=String.fromCharCode(...Array.from(row).flatMap(v=>[v&65535,v>>>16]));if(best===null||s<best)best=s;return;}
+     const [a,b]=bounds[t];perm(a);function perm(i){if(i===b){branch(t+1);return;}for(let j=i;j<b;j++){const v=seq[i];seq[i]=seq[j];seq[j]=v;perm(i+1);seq[j]=seq[i];seq[i]=v;}}
+   }
+   branch(0);return best;
+ }
+ function init(x){
+   const k=code(x);let s=at0.get(k);if(s!==undefined)return s;
+   const outs=base.slice();for(let j of x){let [u,v]=pairs[j];outs[u]^=1<<v;outs[v]^=1<<u;}
+   const rev=outs.map((u,i)=>u^rowall^(1<<i));const a=enc(outs),b=enc(rev);s=a<b?a:b;
+   at0.set(k,s);at0.set(code(reflOf(x)),s);return s;
+ }
+ const sign0=new Map(),sign1=new Map(),sign2=new Map();
+ function id(map,s){let a=map.get(s);if(a===undefined){a=map.size;map.set(s,a);}return a;}
+ function c0(x){return id(sign0,init(x));}
+ function c1(x){return pass(x,at1,sign1,c0);}
+ function c2(x){return c1(x);} // Only the first omitted-edge signature is used as a certificate.
+ function pass(x,cache,sign,f){
+   const k=code(x);let v=cache.get(k);if(v!==undefined)return v;
+   const a=[];for(const j of adjacent)a.push(f(flip(x,j)));a.sort((a,b)=>a-b);
+   v=id(sign,[f(x),...a].join(","));cache.set(k,v);cache.set(code(reflOf(x)),v);return v;
+ }
+ let space=[];
+ let long=0;for(const i of free)for(const j of free)if(i<j){let x=[i,j];if(code(x)<=code(reflOf(x))){if([i,j].some(z=>pairs[z][1]-pairs[z][0]<=4))space.push(x);else long++;}}
+ function stage(f){let groups=new Map();for(let x of space){const c=f(x);if(!groups.has(c))groups.set(c,[]);groups.get(c).push(x);}return groups;}
+ const a0=stage(c0),a1=new Map();let ka=0;for(const g of a0.values()){const tmp=new Map();for(const x of g){const c=g.length===1?0:c1(x);if(!tmp.has(c))tmp.set(c,[]);tmp.get(c).push(x);}for(const gg of tmp.values())a1.set(ka++,gg);}const collision=Array.from(a1.values()).filter(c=>c.length>1);
+ let a2=new Map();for(const G of collision){let N=new Map();for(let x of G){const c=c2(x);if(!N.has(c))N.set(c,[]);N.get(c).push(x);}for(const C of N.values())if(C.length>1)a2.set(code(C[0]),C);}
+ return {n,d:free.length,shell:space.length+long,initial:a0.size+long,first:a1.size+long,firstBlurs:collision.map(c=>c.map(x=>x.map(z=>pairs[z].map(v=>v+1)))),unresolved:a2.size,unresolvedClasses:[...a2.values()], memo0:at0.size,memo1:at1.size };
+}
 if (process.argv.includes("--full8")) console.log(JSON.stringify(census(8), null, 2));
-else {const max=Number(process.argv[2] || 16);if(!Number.isInteger(max)||max<5||max>30)throw Error("choose an integer between 5 and 30");for(let n=5;n<=max;n++)console.log(JSON.stringify(shellCensus(n)));}
+else {const mark=process.argv.indexOf("--path"),pathMode=mark>=0;const max=Number(process.argv[pathMode?mark+1:2] || 16);if(!Number.isInteger(max)||max<5||max>30)throw Error("choose an integer between 5 and 30");for(let n=5;n<=max;n++)console.log(JSON.stringify((pathMode?shellPathCensus:shellCensus)(n)));}
