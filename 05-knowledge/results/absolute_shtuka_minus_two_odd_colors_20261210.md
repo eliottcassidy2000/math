@@ -2,7 +2,7 @@
 
 December 10, 2026. Extends the [even-site construction](absolute_shtuka_hurwitz_even_block_glue_20261210.md) and the seminar's [mixed one-color increment](https://github.com/eliottcassidy2000/math/commit/789360514cad99c707283dad3e1767c5a3fa740).
 
-For minus type, at sharp total first-dyadic rank, the parity/Hurwitz tensor detector and standard coarse blocks attain displacement \(2^n+2n+1\) for \(n\ge4\), and \(14\) for \(n=3\). The stated \(n\ge4\) value is the exact tensor/block maximum for \(n\ge9\), even with arbitrary equivariant glue subspaces, not just coordinate marks. We do not bound other detector or coarse lattices.
+For minus type, at sharp total first-dyadic rank, the parity/Hurwitz tensor detector and standard coarse blocks attain displacement \(2^{n-1}+2n+1\) for \(n\ge4\), and \(10\) for \(n=3\). The stated \(n\ge4\) value is the exact tensor/block maximum for \(n\ge9\), even with arbitrary equivariant glue subspaces, not just coordinate marks. We do not bound other detector or coarse lattices.
 
 Use \(m=n-1\) square coordinates, a Hurwitz factor \(H\) with fixed plane \(U\), and quaternion differences \(A,B:H/U\to U\) as in the preceding even-site construction. Let \(S\) be an odd square vertex. Let \(T_i\) be its \(i\)-th even neighbor, \(P_i\) the generator in that coordinate active at \(S\), and \(Q_i\) its inactive partner. Keep all the fixed \(U\)-planes at even sites, both movable Hurwitz top colors at each \(T_i\), and both bottom colors at \(S\). For \(m\ge3\) also keep one top color at a spare even site, using the two quaternion rows with exactly the earlier two-diagonal cancellation.
 
@@ -18,6 +18,6 @@ Let \(a\) be the dimension of its projection to even tops, and \(b\) the dimensi
 
 For the \(b\)-dimensional odd-bottom subspace choose a row-echelon basis, ordering first by square vertex and then by the two color coordinates of \(U\). Each active square operator preserves this order on its domain and keeps the color. Thus its colored even neighbors of all pivot addresses occur as leading terms of radical vectors. There can be at most \(2m+2\) such terms, the dimension of the total coarse difference space. For three pivots of the same color, the ordinary cube shadow has at least \(3m-5\) neighbors, by the plus shadow lemma. If split between colors, the two color shadows are disjoint and contribute at least \((2m-2)+m=3m-2\). For \(m\ge8\) both exceed \(2m+2\). Therefore \(b\le2\), and
 \[
- \dim K\le 2^n+a+b\le2^n+2m+3=2^n+2n+1.
+ \dim K\le 2^{n-1}+a+b\le2^{n-1}+2m+3=2^{n-1}+2n+1.
 \]
 The construction reaches this bound.
