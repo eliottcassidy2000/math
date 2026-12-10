@@ -162,3 +162,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Seven-eighths stability with two outer center directions](slack_seminar_mark_stability_seven_eighths_two_outer_directions_20261210.md): for d≥6, exact scalar circuit completion holds at mean deficit below 7/8, without a span assumption.
 
 - [Infinite metric wheel and its sparse edge](prime_wheel_metric_current_dilation_euler_product_20261210.md): a twisted convolution gives commuting iterated limits, with O(t^α) error for α<1/2.
+
+- [The corrected metric wheel has unavoidable signed oscillations](prime_wheel_mobius_sparse_edge_signed_oscillation_20261210.md): no eventual centered sign; a critical pole forces explicit two-sided size under quadratic GRH.
