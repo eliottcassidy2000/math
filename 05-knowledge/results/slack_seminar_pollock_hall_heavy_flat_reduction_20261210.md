@@ -36,3 +36,14 @@ With two equal heavy multiplicities m the pair beats the singleton, and crosses 
     m = [ (ℓ²−ℓ+1)(g−2) ]/[ 2(ℓ−1) ].
 
 For the Fano bank (ℓ=2, g=7) the switch is at 7.5: at eight copies of each heavy direction, the exponent is 15/64 from the pair, while the full bank would predict 5/21. The calculation allows genuinely distinct integer addresses in each Kummer direction, by multiplying representative values by distinct ℓth powers.
+
+## Principal fairness tiers inherit the same reduction
+
+[Gauss’s principal allocation chain](https://github.com/eliottcassidy2000/math/blob/66b8fdeff3b9706b5c368686f1670beaba172ca6/05-knowledge/results/gauss_pollock_hall_principal_allocation_chain_20261210.md) freezes the largest tight cut and removes the prime supply already used there. If all cuts frozen so far form T⊂P(W), the residual supply for J is δ(T∪J)−δ(T). For A=J∩P(W) and b=|J outside W|, apply the very same incidence argument to the inner base T∪A (if T is already nonempty this is valid even for A empty). It gives the chord
+
+    δ(T∪J)−δ(T)
+      ≥ (1−b/O)[δ(T∪A)−δ(T)] + (b/O)[1−δ(T)].
+
+The new demand is w(A)+cb. If A is empty the ratio on b>0 is directly bounded below by the full-remaining ratio. Otherwise the two endpoint ratios give either an inner cut or the full remaining bank; the chord is strict against an interior mixed cut whenever the full-remaining slope is greater than the inner optimum. In a tie where full remaining is optimal, it is the largest tight cut. Starting at T empty uses the earlier proof. Induction shows that all nonfinal tiers stay entirely inside W: the whole exterior is in **one final tier**, possibly together with some inner directions. Exact min cuts only need to see the interior until they compare with the one full-remaining demand.
+
+For monotone flag-shell demands this recursively gives the lower convex hull of the points (demand of F, δ(F)) for complete flats in the flag, together with (0,0). In this complete-projective case it simplifies further: each flat of dimension at least two already has capacity 1, so every such interior point is dominated by the full bank. There are at most two tiers. If the innermost one-dimensional direction of demand w is a strict bottleneck among total demand W_tot (so (1−1/ℓ)/w<1/W_tot), its exponent is 5(1−1/ℓ)/w and every other direction has exponent 5/[ℓ(W_tot−w)]; otherwise all directions share 5/W_tot. This refinement concerns the whole fair allocation, not just its diagonal.
