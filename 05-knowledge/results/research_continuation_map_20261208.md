@@ -859,3 +859,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Cyclotomic descent removes odd Habiro localization kernels](habiro_odd_cyclic_banks_cyclotomic_descent_no_sha_20261210.md): Tate dual has no cyclotomic invariants if μ_p is absent from the base, so arbitrary cyclic banks have the exact local 2/3 test without a full-image place.
 
 - [Two-contact Borsuk partitions with a near-apex witness](borsuk_four_two_anchor_contacts_near_apex_20261210.md): sparse tetrahedral deficit vectors and one witness of mass ≤1/8 give five parts of squared diameter ≤125/128.
+
+- [Voltage cover exact two-tour coset selector](two_tour_voltage_cover_coset_selector_exact_20261210.md): prefixes need agree only modulo the selector subgroup; the quotient return and one residual drift classify full-block Hamilton lifts, including a 144-vertex noncompatible-prefix replay.
