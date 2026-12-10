@@ -33,4 +33,18 @@ Now the positive difference under r is exactly U₁ modulo 2 (the r-signs on a,c
 
 **Sidecar:** the quotient E/(E⁺⊕E⁻) is a single F₂ gluing bit, not an extra rational direction. The glue preserves the obstruction in the augmentation sector while making the commutator act by a non-scalar shear on the reduced whole lattice. This is exactly what a single scalar projective sector could not do. The same G is realized by the splitting field of x⁴−2. The two good-prime returns at 3 and 5 generate D₈ because their abelianized signs are independent and no proper subgroup surjects; any global or common-frame statement therefore has the corresponding marked-prime test. The assertion here about proper subgroups does not claim that every ramified decomposition subgroup is proper.
 
-**Next:** generalize the gluing-bit calculation to higher extraspecial monodromy and decide when optimal positive and negative lattices can retain both first-layer tests. Transport this mixed lattice through the actual Artin realization before attempting a claim on the unrefined Habiro chart.
+**Finite-exact replay:** in the integral basis U₁,T,x_a,x_b,x_c,w₁,w₂, enumerate the 128 binary vectors, with augmentation condition x_a+x_b+x_c=1. The respective numbers of fixed frames for r,s,z,rs are 8,8,32,16, and for r and s together zero.
+
+## 4. The same one-bit glue is optimal for extraspecial groups of plus type
+
+Let G be the central product of n copies of D₈, with common central involution z, so V=G/⟨z⟩=F₂^(2n). The exact minimum rank of E with the same conditions is
+
+    2^(2n) + 2n + 2^n − 1.
+
+For the lower bound repeat §1: the invariant augmentation factors through V with integral splitting on all hyperplanes, forcing central-positive rank at least 2^(2n)+2n−1. The central-negative rank is at least 2^n by the Weyl commutator eigenvalue argument of [Fermat 10](fermat_absolute_shtuka_projective_corner_rank_20261210.md), applied after scalar extension to an algebraic closure of Q₂.
+
+For equality take the sharp block extension E₀ on V with the ordered axes r₁,…,r_n,s₁,…,s_n, where r_i,s_i are the displayed D₈ generators in each factor. In the negative sector use the tensor product of n standard rank-two lattices; the identified central z acts as −I and each s_i acts trivially modulo 2. The tensor of the n vectors (1,1) is a nonzero invariant residue w. In the positive block variables v_j=(u_j−Σ_(χ in block j)x_χ)/2 choose A=U_(2n)−U₁; again α(A)=0 and A is invariant mod 2. The same glue defines E and z acts nontrivially mod 2 on its extra coset. Every proper subgroup of G projects properly to V: if lifts project onto V, the nondegenerate commutator pairing forces the subgroup to contain z, hence it is all of G.
+
+A z-fixed candidate mod 2 is still represented in E₀⊕W. If an augmentation-one vector (x,y) were fixed by all of G modulo 2, its positive differences modulo 2 would be λ(g)A for every g, with the same `λ(g)` governing the negative difference λ(g)w. Evaluating the *last* block v_(2n) shows λ(g)=x_last χ_last(g), since that block contains only the last coordinate character. But s_n acts trivially on W/2, so λ(s_n)=0 and χ_last(s_n)=1 give λ identically zero. Then x is a mod-2 global frame of E₀, impossible. This proof preserves both first-layer defects with exactly one gluing bit for every plus-type rank.
+
+**Next:** compare minus type and odd coefficient primes (where the minimal negative lattice may need additional scalars), and transport the mixed lattice through the actual Artin realization. No assertion about the unrefined Habiro chart follows.
