@@ -67,6 +67,14 @@ There is a comparable distance certificate for the eight-symbol 3-subset templat
 \quad \bar A=\mathcal P(A).
 \]
 The last equality uses orthogonality and Booleanity of \(A\); it does not require entrywise positivity of the pinched matrix. The first equality is the algebraic Moore trace, using zero diagonal and the original degree. Sections 1–2 therefore give squared distance at least 72 from the block-diagonal comparison space, and hence from every eight-symbol Boolean matching template. Within fixed marked-grid shells this is **at least 18 matching-edge replacements**, whether or not the hypothetical graph has any automorphisms.
+
+## 6. Triangle-free rounding gives the 114-exception certificate at degree 57
+
+Combine the triangle exclusion from section 3 with [Gauss's 112-exception signed-column argument](gauss_moore57_rounding_112_exceptional_rows_20261210.md). If every row impurity is below \(2s_*(1-s_*)\) and at most **114** rows reach \(1/4\), rounding gives a Moore graph.
+
+Only the exceptional signed columns with half-support \(k=1\) need a new argument. Let the column be indexed by \(j\) with one positive site \(u\) and one negative site \(v\). They have identical exterior neighborhoods by commutation, of size \(t\le1\). Write \(\varepsilon=B_{uv}\). In the rounded triangle-free graph, \(B_{ju}=B_{jv}=0\): positive means zero length-one or length-two contacts; negative means two contacts and, without triangles, these must be two length-two contacts. Thus \(j\) is unavailable as an internal neighbor of either endpoint. Their internal neighbor sets, after excluding each other, have combined occupancy \(2(57-t-\varepsilon)\) across at most \(s-3\) sites, where \(s\) is the true defect support size. If \(t=1\) then \(\varepsilon=0\) and the sets are disjoint, since any shared inside neighbor closes a square through the outside. If \(t=0,\varepsilon=1\) they are disjoint by triangle-freeness. If \(t=\varepsilon=0\) their intersection has size at most two by the ternary defect cap. In all cases the union has at least 112 sites, giving \(s\ge115\).
+
+For \(k\ge2\), extend the integer loop in Gauss's note from 112 to 114: the minimum surviving half-support is still 46 (the two added support sizes each admit eleven profiles). Hence every internal site has degree at least \(58-114+92=36\), contradicting the same upper bound \(2s(s-1)\) on the sum of squared internal degrees. The stronger impurity hypothesis is essential to this extension from 112; no 114-row result is asserted all the way to \(1/2\).
 ## Archive transfers
 
 - [Characteristic-two hyperoval minimum words](https://github.com/eliottcassidy2000/math/commit/ea824defdbb53609c0fe73f50d01ba40878881a9): real and modular invariant spaces can see different obstructions. This suggested checking the Moore augmentation in the coalescing characteristic-five spectrum, not only over the reals.
