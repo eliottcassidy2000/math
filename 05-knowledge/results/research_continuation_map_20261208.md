@@ -312,3 +312,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact realized tournament fibers modulo odd primes](tournament_balanced_modular_cut_exact_tournament_fibers_20261210.md): finite signs collapse the modular kernel to component rotations, except for genuine cyclic blow-up reversals at prime three.
 
 - [Mod-three balanced cuts retain exact Hamiltonian counts](tournament_mod_three_balanced_cuts_determine_hamiltonian_counts_20261210.md): reversing the order of unchanged module runs proves the Chan–Pak statistic survives every modular ambiguity.
+
+- [Full balanced four-block integral Smith lattice](tournament_balanced_four_block_full_integral_smith_lattice_20261210.md): unmixed reads cancel all root parity for odd blocks, but even blocks retain a vector of binary defects and one doubled boundary factor.
