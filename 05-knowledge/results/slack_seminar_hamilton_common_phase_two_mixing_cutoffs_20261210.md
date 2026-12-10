@@ -71,3 +71,25 @@ Relative uniformity at every accessible word holds starting at B=3: the Fourier 
 1 + (−1)^B binom(h,2)/(h−1)^B + O(h^(4−2B)).
 ```
 For B=2 it is not near 1 at all: the rows must equal, so its relative density is 2^(h−1)/binom(h,h/2) ∼ sqrt(πh/8). Thus exact half-filling collapses the two logarithmic clocks to *two layers for TV, three for pointwise relative density*, while preserving a sharp separation at the middle layer.
+
+## Mesoscopic imbalance: the exact linear-to-quadratic crossover
+
+Fix B>=2 and let a=1−2n/h have either sign. If
+```
+h^(1−1/(2B)) a → c ∈ R,
+```
+then in the actual parity class
+```
+h^(B−1) d_TV(P_X, uniform parity)
+ → (1/2) E | c^B Z + (−1)^B (Z²−1)/2 |,   Z standard normal.
+```
+The exact half-filled constant is the case c=0. For larger imbalance with |a|sqrt(h)→c_0 in (0,∞), the dominant linear term instead gives TV∼c_0^B h^((1−B)/2)/sqrt(2π). These are fixed-B laws, not the earlier logarithmic-layer cutoff.
+
+Here is a uniform bound sufficient to prove both. If |a|sqrt(h)=O(1), complement the entire row for purposes of estimating magnitudes if needed. The Fourier numerator polynomial is (1+x)^r(1−x²)^n, r=h−2n=O(sqrt(h)). Taking coefficient absolute values and testing at s=sqrt(j/h) shows
+```
+|f_j| <= binom(h,j)^−1 (h/j)^(j/2) exp(O(sqrt(j))+j/2)
+       <= (j/h)^(j/2) exp(Cj).
+```
+Hence for j≤δ h with δ small, binom(h,j)|f_j|^(2B) <= [C_B (j/h)^(B−1)]^j. Its sum from j=3 is O(h^(−3(B−1))): separate finitely many j=3,4,5, then j≤sqrt(h) and j>sqrt(h). In the central range δh≤j≤h/2, instead test at s=sqrt(j/(h−j)). Writing H for binary entropy in natural units, the coefficient bound has size <= exp(h H(j/h)/2+O(sqrt(h))) and the binomial denominator is >= exp(h H(j/h))/(h+1). This makes the weighted sum exponentially small there. After folding parity, the L² norm of all terms beyond degree two is therefore O(h^(−3(B−1)/2)), small against either claimed main scale.
+
+The linear density term is a^B times the sum of the h parity-uniform signs. The quadratic term is f_2^B times half the difference of the squared sum and h, with f_2=a²−(1−a²)/(h−1). The binomial parity-conditioned CLT and bounded fourth moment give joint L¹ convergence of their rescaled normal and squared-normal terms. At the crossover a²=o(1/h), so the quadratic coefficient is asymptotic to (−1/h)^B; rescaling by h^(B−1) balances the two terms. At |a|sqrt(h)→c_0>0 the quadratic term is smaller than the linear one. Taking half the L¹ density difference proves both formulas.
