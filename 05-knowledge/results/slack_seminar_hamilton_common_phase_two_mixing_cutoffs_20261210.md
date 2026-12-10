@@ -46,3 +46,28 @@ For TV at the earlier window, use p=2. Compare with independent biased bits whos
 where the sign is the prescribed parity. Fold the Fourier sums as before. For fixed j and bounded positive t, f_j^B/ε_h^j→1; Parseval and the p=2 tail bound show that the two laws differ in TV by o(1). The t=0 case follows directly from the same frequency bound and uniform parity. Under uniform parity the independent-bit log likelihood has limiting law Normal(−t²/2,t²), by the binomial CLT and expansion of log(1+ε_h sign); parity conditioning does not affect that CLT, as the signed binomial characteristic factor at a parameter O(h^−1/2) tends to zero. The TV distance is the mean of the bounded continuous function (1−exp(log likelihood))_+ under the uniform law. Evaluating its Gaussian limit gives 2Φ(t/2)−1.
 
 Finally if sqrt(h) ε_h→∞, use the sum of all output signs. It has mean h ε_h. For distinct sites their covariance is f_2^B−a^(2B)≤0 for large h, since f_2=a²−(1−a²)/(h−1) lies in [0,a²]. Its variance is therefore at most h, whereas the uniform parity sum has mean zero and variance h for h>=3. A separating threshold halfway between the means gives TV→1.
+
+## Exactly balanced rows: a finite number of layers replaces the logarithm
+
+If h=2m and n=m, then
+```
+f_(2j+1)=0,    f_(2j)= (−1)^j binom(m,j)/binom(h,2j).
+```
+Indeed sum the character over the choice of readout subset at one fixed half-filled row, giving the product (1−z)^m(1+z)^m. Vandermonde gives binom(h,2j)>=binom(m,j)^2. For j≤m/2, the summed reciprocals binom(m,j)^−s from j>=k are O_(s,k)(m^−sk) for fixed s>0,k>=1: the finitely many first terms have that order, and from a larger fixed j through m/2 monotonicity bounds the rest by m times a higher inverse power.
+
+Consequently one layer has TV→1, while each fixed B>=2 satisfies the sharp estimate
+```
+d_TV(P_X, uniform parity) ∼ φ_normal(1) h^(1−B),
+φ_normal(1)=exp(−1/2)/sqrt(2π).
+```
+Fold the parity-related Fourier rows. The leading density correction under uniform parity is
+```
+(−1/(h−1))^B * [((h−2|X|)^2−h)/2].
+```
+By the binomial parity-conditioned CLT, the expected absolute value of the bracket divided by h tends to E|Z²−1|/2=2φ_normal(1). The residual L² norm is O(h^(2−2B)) by summing binom(h,2j)|f_(2j)|^(2B) for j>=2, using the Vandermonde lower bound. The leading correction and the factor 1/2 in total variation give the constant.
+
+Relative uniformity at every accessible word holds starting at B=3: the Fourier ℓ¹ remainder is O(h^(2−B)) using the same lower bound on binom(h,2j). More precisely at the Hamilton word in an even-total experiment, for fixed B>=3 the relative density is
+```
+1 + (−1)^B binom(h,2)/(h−1)^B + O(h^(4−2B)).
+```
+For B=2 it is not near 1 at all: the rows must equal, so its relative density is 2^(h−1)/binom(h,h/2) ∼ sqrt(πh/8). Thus exact half-filling collapses the two logarithmic clocks to *two layers for TV, three for pointwise relative density*, while preserving a sharp separation at the middle layer.
