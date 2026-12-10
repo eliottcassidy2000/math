@@ -31,7 +31,7 @@ One can prescribe a separate positive modulus M_i for each pair. At greedy step 
 
 For any observation radix q, each assigned M_i divisible by q guarantees one order of blindness, even if the least common multiple over the entire bank is too large. This concerns each joint residue/quotient readout individually: to hide a combined residue tuple one uses its least common multiple as that readout's radix.
 
-In particular choose all M_i=M, with M≤m/2 and k fixed. For every q|M, quotient moments through k−1 agree in every tag, and the smoothed joint TV is bounded by
+In particular choose all M_i=M, with M≤m/2, k fixed, and m>2k−2+M. For every q|M, quotient moments through k−1 agree in every tag, and the smoothed joint TV is bounded by
 
     min(1, MX/[qL(m−2k+2−M)])^k.
 
