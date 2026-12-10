@@ -10,13 +10,15 @@ Let \(R_1(a)<R_2(a)\le\cdots\) be the positive transfer poles (with multiplicity
    \left(1-\frac1a-\frac1{2a^2}+O(a^{-3})\right),
  \qquad R_2(a)-1\ \ge\ \frac{1+o(1)}{\log a}.
 \]
-The same expansion holds for \(1-1/R_1(a)\), which is the loss per selection step in the leading long-window mode. Thus the slow escape is a single mode, separated from every other pole on a much smaller scale than any power of the height cutoff. More precisely,
+The same expansion holds for \(1-1/R_1(a)\), which is the loss per selection step in the leading long-window mode. Thus the slow escape is a single mode, whose distance from 1 is smaller than every inverse power of the cutoff, while no other pole is that close. More precisely,
 \[
  \sum_{j\ge2}\frac{1}{R_j(a)-1}\sim\log a .
 \]
 These are spectral statements and do not by themselves assert an exponential law for hitting times in a simultaneous cutoff-and-time limit.
 
-## The entire activity polynomial comes from a fractional integral
+## Fractional-integral input (also obtained concurrently)
+
+The [concurrent fractional-inversion note](https://github.com/eliottcassidy2000/math/commit/12b56f7fa4b8bc45255163cf23dfdc8ccf7c44ff) also proves the exact transform and the fractional representation below, and gives the different fixed-activity asymptotic for z<1. Here the transform is used for derivatives at z=1 and the poles above one.
 
 Write \(P_a(z)\) for the spacing polynomial, with \(P_a(z)=1\) for \(0\le a\le1\). At this tilt,
 \[
