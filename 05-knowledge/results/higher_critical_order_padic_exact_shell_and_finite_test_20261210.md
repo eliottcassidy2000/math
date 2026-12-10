@@ -23,3 +23,17 @@ The change of variables \(w\mapsto w(1+p w U_i(w))^{1/e}\) is an integral Haar-p
 Let \(g=\gcd(e,p-1)\). Each finite-field one-slot image has size \(1+(p-1)/g\). Cauchy–Davenport therefore gives \(T=\mathbb F_p\) whenever \(h\ge g\), even with different \(\alpha_i\). The zero-target equation over \(\mathbb F_p\) can use degree \(g\) instead of \(e\), because the \(g\)-th and \(e\)-th power images coincide there and are zero only on zero inputs. For \(h>g\), Chevalley–Warning (the number of solutions to one equation of degree less than the variable count is divisible by \(p\)) gives a nonzero zero solution. Thus **\(g+1\)** such slots always fill the entire depth-\(e\) coset of their summed centers. At \(h=g\), just one finite test remains: a nonzero zero solution gives the full coset, otherwise the exact image of its displacement is zero plus all valuation shells with exponents divisible by \(e\). For odd \(e\) and equal coefficients there is already the nonzero zero solution \((1,-1,0,\ldots)\) as soon as two slots are available.
 
 At \(e=2\), the rank-two norm-shell versus full-coset distinction and the rank-three unconditional lift are recovered. At higher order this theorem requires the displayed actual center and calibrated germ. Terms of smaller order that are merely invisible mod \(p\) cannot be dropped: they can unfold the singularity and require their own marked chart.
+
+## Multiple marked centers: sharp occupancy bounds for the valuation clock
+
+When the finite field is fully covered at rank \(g\) but has no nonzero zero solution, each critical tuple contributes a translate of the full depth-scaled shell \(v_p(t-C)\equiv0\bmod e\), including its center. After rescaling within a common depth-\(e\) output ball, the union of the translated shells is a finite trie problem. This extends the [two-slot even-shell trie](https://app.slack.com/archives/C0CR5PHT4LR/p1796888728138689).
+
+With desired valuation phase \(r\in[0,e-1]\), a center only contributes inside its own prefix of length \(r\). In that prefix rescale to phase zero. At phase zero two centers in different next-digit children fill the whole ball. A single center occupies the fraction
+\[
+ A_0=(1-p^{-1})/(1-p^{-e})>1/2
+\]
+for \(e\ge2\). Thus the **maximum** covered fraction at phase \(r>0\), with \(M\) distinct centers allowed to be placed freely, is exactly
+\[
+ \frac{A_0\min(M,p^r)+(1-A_0)\min((M-p^r)_+,p^r)}{p^r}.
+\]
+There are \(p^r\) relevant prefixes, and in each the optimal gains are \(A_0\) for the first center and \(1-A_0\) for the second; further centers cannot help. Fill the first-center opportunities before second-center ones, which is possible since \(A_0>1/2\). In particular filling a whole phase-\(r\) ball needs exactly \(2p^r\) centers. If a phase-zero ball has all its centers in one first-digit child, it needs exactly \(2p^{e-1}\) to fill: the other children are automatically full and the occupied child rescaled has phase \(e-1\). For a fixed placement, exact coverage comes from the same digit recursion, bottoming out at singleton fractions \(A_0p^{-r}\). These are support fractions, not the density of the pushed-forward random sum.
