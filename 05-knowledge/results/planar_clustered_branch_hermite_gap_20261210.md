@@ -83,4 +83,23 @@ For integral graphs with integer slopes, fixed-\(x\) straightening to the corres
 
 This does not contradict the [integral comparison with moving parameters](planar_crossing_integral_orbits_local_global_sign_defect_20261210.md). That comparison allows an independent local choice of a discrete linear sign. The fixed-\(x\)-to-lines test has removed this choice before forming the linear systems; the argument does not cover arbitrary source and target curved banks at once.
 
-**Next test:** compute profiles for more than one slope-distance shell, where the derivative-to-value row subtraction can acquire denominators; also determine how the collision slots interact with absolute closedness when \(p\mid N\).
+## 6. The clustered probe code need not be Reed–Solomon
+
+For \(0\le a\le2r-1\), look at reports \(c_i=d^a w_i\) modulo \(\pi^{ae+1}\), with \(w_i\) in the residue field. The fixed-\(x\) admissibility code is exactly
+\[
+ {\cal C}_a=\{(W(\bar u_i))_i:\ \deg W\le a,\quad
+                           W'(\bar u_i)=0\ (1\le i\le r)\}.
+\]
+This is a stationary Hermite code, not an ordinary evaluation code of dimension \(a+1\). Its dimension is \(1+\max(0,a-r)\): the derivative must be a multiple of \(\prod_i(u-\bar u_i)\); integration is invertible modulo constants in the stated degree range. Evaluation on these stationary polynomials is injective because a vanishing word would give \(r\) double roots.
+
+For necessity use the exact-stationarity reduction of §4 to replace the congruence solution by an integral stationary polynomial with the same value reports modulo \(\pi^{ae+1}\). Take its remainder \(H\) in the small Hermite problem. The polynomial \(d^{-a}H(t+du)\) has integral coefficients: its values at the \(u_i\) are integral, its derivatives there vanish, and Hermite interpolation at distinct residue nodes is invertible over \(\mathcal O\) (its reduction is injective by the double-root argument). Coefficients of \(u^j\) with \(j>a\) are divisible by \(\pi\), since \(H(w)\) was integral. Thus reduction belongs to the displayed code. Conversely lift \(W\) to a polynomial stationary at the actual \(u_i\) of the same degree bound by integrating \(\prod_i(u-u_i)S(u)\) and choosing the constant, using any lift of the residue quotient \(S\). Then \(d^a\widetilde W((w-t)/d)\) is integral, gives the desired reports, and is stationary. The pure-value repair at \(w=0\) from §2 supplies an allowed \(C\).
+
+With \(r\ge3\), choose \(a=2r-3\). **Every proper subbank passes for every word**: a subbank of size \(s\ge2\) has largest stationary-image exponent at most \((2s-1)e\le ae\) and therefore contains the whole scaled register; one node is always free. Yet **every single nonzero corrupted digit fails for the full bank**: a polynomial realizing such a word would have a double root at the other \(r-1\) nodes, exceeding degree \(2r-3\). More generally the distance of \({\cal C}_a\) is at least \(r-\lfloor a/2\rfloor\), since each zero position is a double root. This gives a genuinely all-branch probe for fixed-\(x\) in the single collision shell. It is separate from the transverse unparameterized probe at a nonunit weight.
+
+The distance need not reach the Singleton bound. At \(p=11,r=4\) take the residue nodes \(1,-1,3,-3\) and \(a=5\). The stationary degree-five polynomial
+\[
+ W(u)=u^5/5-10u^3/3+9u
+\]
+has derivative \((u^2-1)(u^2-9)\) and reports \((0,0,1,-1)\) modulo 11. These values follow by substitution using \(3^{-1}=4\) and \(5^{-1}=9\) in \(\mathbb F_{11}\). The code has dimension two and distance exactly two, not three. Thus all single errors are detected, but one error need not be uniquely correctable. The Hermite code is a different mechanism from the Reed–Solomon code coming from the [transverse mixed radial ladder](planar_unparameterized_first_jet_smith_ladder_20261210.md).
+
+**Next tests:** characterize when a stationary probe code is MDS, compute profiles for more than one slope-distance shell, and determine how collision slots interact with absolute closedness when \(p\mid N\). These fixed-\(x\) codes do not classify comparison between two arbitrary curved banks, where the shared reparameterization can matter even for transverse slopes.
