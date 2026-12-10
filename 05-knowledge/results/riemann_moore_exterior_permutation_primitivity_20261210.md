@@ -4,6 +4,8 @@
 
 The input is the exterior grid around a *marked edge*, as opposed to the tree around a single root in the [classical Moore argument](https://people.orie.cornell.edu/dpw/orie6334/HoffmanS60.pdf). The recent [56-star rational certificate](https://github.com/eliottcassidy2000/math/commit/d2b85335d855199d16e519997e1ef98eedfa51ac) concerns fractional load constraints. Those constraints alone do not produce the permutations used here.
 
+The parallel [equitable-quotient proof](https://github.com/eliottcassidy2000/math/commit/c04136e037381913200ccbb924ac1e8956d7df13) obtains the common-partition obstruction from the full Moore adjacency. The exterior trace below also treats arbitrary invariant subrepresentations, identifies the degree-seven permutation group by exact replay, and tests row-dependent partition gauges.
+
 ## 1. The exterior permutation partition
 
 At an edge \(uv\), write \(n=d-1\), and index the other neighbors of \(u\) and of \(v\) as row and column labels. The \(n^2\) remaining vertices form an \(n\times n\) grid: an exterior vertex has a unique neighbor in each shell, and a row label and a column label have exactly one common neighbor. These are exterior since triangles and four-cycles are forbidden. Exterior edges stay out of each row and each column (they would make a triangle with the corresponding shell neighbor). Between distinct rows \(i,j\) the edges form a perfect matching: any exterior vertex in row \(i\) has a unique two-step route to the shell anchor of row \(j\), through the desired exterior vertex. Write the permutation matrix of that matching as \(P_{ij}\), using the **same canonical column labels** on every row, and set \(P_{ii}=0\), \(P_{ji}=P_{ij}^{\mathsf T}\).
