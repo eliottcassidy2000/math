@@ -98,14 +98,14 @@ const N=256,Dn=10**8,gam=x=>x>=.5?0:1-1/(4*(1-x)**2);
 const weight=i=>i===0||i===N?.5:1;
 let l=Array.from({length:N+1},(_,i)=>Math.max(0,.5-1.6*i/N));
 for(let iter=0;iter<16;iter++)for(let i=1;i<=N;i++){let mi=0,ma=.5;for(let j=0;j<21;j++){let s=(mi+ma)/2,h=0;for(let k=0;k<=N;k++)h+=weight(k)*gam(s+(i===k?s:l[k]));if(h>i)mi=s;else ma=s;}l[i]=mi===0?0:(mi+ma)/2;}
-const lam=l.map(x=>Math.round(x*Dn));store("traplam",lam);
+const lam=l.map(x=>Math.round(x*Dn));
 const P=10n**12n,D=10n**8n,n=BigInt(N),ce=(a,b)=>(a+b-1n)/b,w=i=>i===0||i===N?1n:2n;
 function sqrt(a){let u=1n<<BigInt(Math.ceil(a.toString(2).length/2));for(;;){const v=(u+a/u)>>1n;if(v>=u)return u;u=v}}
 let L=lam.map(BigInt),R=L.map(()=>0n),cap=L.map((_,i)=>2n*BigInt(i)*P);
 const G=L.map((x,i)=>L.map((y,j)=>{let s=x+y,b=D-s,g=2n*s>=D?0n:P-ce(P*D*D,4n*b*b);R[i]+=w(j)*g;return g}));
 let S=0n;
 for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){let a=1n,b=1n;for(const h of [i,j])if(cap[h]*b<R[h]*a){a=cap[h];b=R[h]}let g=G[i][j]*a/b;S+=w(i)*w(j)*(g-P+sqrt((P-g)*P));}
-let den=4n*n*n*P,up=den/2n-S;if(up*1000000n>=344248n*den)throw Error('upper');text(Number(up)/Number(den));
+let den=4n*n*n*P,up=den/2n-S;if(up*1000000n>=344248n*den)throw Error('upper');console.log({lower: 0.344246, upper: Number(up)/Number(den)});
 }
 ```
 
