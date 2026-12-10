@@ -36,3 +36,24 @@ Put \(a=3/4\). By the RH contour estimate, \(H\) is given by its integral for \(
 \le \mathcal M(Ct^a-h)(\sigma)\quad(\sigma>-a),
 \]
 where \(\gamma'=\Im s_0\) and the same small cutoff is used on both sides. Multiply by \(\sigma+a\) and let \(\sigma\downarrow-a\). The right limit is \(C\), while the left tends to \(|r|\) at a simple pole and diverges at a multiple pole. Apply the same argument to \(-h\). Thus a mere one-sided signed inequality for the centered wheel at this order cannot be a proof strategy; any positive bias must live in a different term or a different observable.
+
+
+## A one-sided envelope really can test GRH
+
+The inevitable oscillation rules out a fixed sign for the centered remainder, but **a one-sided bound permitting a positive envelope is enough** to test the quadratic GRH. For each of its two ordinary real projections \(h\), it suffices, for every \(\epsilon>0\), to prove either
+\[
+h(t)\le C_\epsilon t^{3/4-\epsilon}
+\quad\text{or}\quad
+-h(t)\le C_\epsilon t^{3/4-\epsilon}
+\]
+eventually. The choice of side is free, even separately for the two projections. These conditions for both projections are equivalent to GRH for \(\psi\), since the forward RH contour bounds are already two-sided.
+
+To see sufficiency, put \(a=3/4-\epsilon\) and, changing sign if needed, replace the cutoff integrand by \(C_\epsilon t^a-h(t)\ge0\). The continuation of its Mellin integral is analytic at every real point above \(-a\): its only new real singularity is the possible pole at \(-a\). If a nonreal pole of \(H\) had real part greater than \(-a\), it would persist in the nonnegative transform and force its abscissa of convergence to be greater than \(-a\). The real-axis singularity principle just proved would contradict analyticity there. Thus the one-sided bound excludes *all* poles of that projection to the right of \(-a\); take the two projections and let \(\epsilon\downarrow0\).
+
+In fact one can use just one projection for every angle outside a countable exceptional set: for a fixed possible quadratic pole, the leading Laurent coefficient of the real projection in direction \(\phi\) is
+\[
+\tfrac12(e^{-i\phi}r_++e^{i\phi}\overline{r_-}),
+\]
+where \(r_+\) and \(r_-\) are the coefficients at conjugate poles of the original transform, using zero if the conjugate has smaller order. At least one is nonzero. Only finitely many angles can cancel that leading coefficient, and there are countably many poles. This gives a genuine one-sided formulation of the mod-five quadratic test, with the caveat that the argument certifies almost every viewing direction, not a preselected one.
+
+The same positivity argument removes the need to assume RH in the residue lower bound at a chosen pole: if \(s_0=-a+i\gamma\) is an uncancelled simple pole, any eventually finite one-sided upper envelope at order \(t^a\) already implies, by the real-axis argument, convergence of the nonnegative cutoff transform throughout \(\Re s>-a\). The residue inequality of the preceding section then applies. If a farther-right pole is present in that projection, finite one-sided envelopes were impossible in the first place.
