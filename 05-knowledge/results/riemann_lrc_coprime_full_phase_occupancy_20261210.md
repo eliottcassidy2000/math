@@ -22,7 +22,7 @@ where \(\Delta\) is the difference of the signed odd indices and \(j\) the diffe
 | \(d\) odd | −1 | \(Q-d\) | \(m+t\) |
 | \(d<D\), either parity | 2 | \(2d\) | \(-2t\) |
 
-For example the third reading is valid even when no triple is possible, so it cannot be omitted from the second moment. Conversely every pair of retained indices in the table gives a pair in the circle: the atom equation solved modulo \(M\) gives exactly the addressed endpoints and the stated lift of their difference. There is no double counting since \(L\le M/2\), so at most one orientation of any unordered pair has this distance.
+The two boundary residues are inadmissible: \(d=1\) would force \(m\equiv D+1\pmod Q\), and \(d=L\) would force \(m\equiv D\pmod Q\), since \(2M\equiv1\pmod Q\). For example the third reading is valid even when no triple is possible, so it cannot be omitted from the second moment. Conversely every pair of retained indices in the table gives a pair in the circle: the atom equation solved modulo \(M\) gives exactly the addressed endpoints and the stated lift of their difference. There is no double counting since \(L\le M/2\), so at most one orientation of any unordered pair has this distance.
 
 For each row in the table let \(N(\Delta)\) count odd \(k\) with both \(k,k+\Delta\in[1-D,D-1]\) and neither equal to \(\pm m\). This is \(\max(0,D-|\Delta|/2)\) minus the number of distinct forbidden candidates in \(\{m,-m,m-\Delta,-m-\Delta\}\) lying in the allowed overlap. The exact sum of the second binomial moment over the continuous circle is
 \[
@@ -48,7 +48,7 @@ As \(t/D=1-uv+O(D^{-1})\), the three leading normalized second-moment contributi
            \tfrac12v(1-u+uv),\qquad
            \mathbf1_{v<1/2}uv(1-2v).
 \]
-Their square integrals are \(7/24,5/24,1/48\). The first two are each present on only one parity, so the limiting average of \(B/M\) is \(13/48\). The limiting \(T/M\) is half the third integral, or \(1/96\), and \(A/M\) tends to one. Substituting gives the displayed distribution, also with integer uniform phases. The average pair moment is not the frequency of exactly two hits: every three-hit phase contributes three to that moment.
+Integrating these over the unit square gives \(7/24,5/24,1/48\). The first two are each present on only one parity, so the limiting average of \(B/M\) is \(13/48\). The limiting \(T/M\) is half the third integral, or \(1/96\), and \(A/M\) tends to one. Substituting gives the displayed distribution, also with integer uniform phases. The average pair moment is not the frequency of exactly two hits: every three-hit phase contributes three to that moment.
 
 ## Exact replay
 
