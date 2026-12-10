@@ -146,3 +146,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Sparse Hamming eigenvalues order affine-dependency ledgers](slack_seminar_hamming_puncture_high_root_affine_dependency_census_20261210.md): exact moment dictionary and leading gap from the first differing even weight.
 
 - [Nine errors give the first unmarked affine spectral collision](slack_seminar_hamming_puncture_first_affine_spectral_collision_nine_20261210.md): an exact minimum, with a one-deletion statistic separating the exhibited pair.
+
+- [One-deletion ambiguity in dependency dimension five](slack_seminar_rank_five_one_deletion_spectral_collision_20261210.md): two colorings with the same hyperplane counts give identical 66-site decks; two marks separate them.
