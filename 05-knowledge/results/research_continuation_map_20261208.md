@@ -648,3 +648,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Unequal projective flag tolerances.** [Exact asymmetric weighted nesting threshold](projective_flag_exact_asymmetric_nesting_tolerance_20261210.md) (`995f0863`): the least support forcing failure with point and line allowances x,y over F_q is 2x+y+3+3ceil((x+y+2)/(q−1)).
 
 - **Odd coverings, shallow ternary branch.** [Ten repeating cofactors via two weighted slabs](erdos7_shallow_ternary_two_slab_ten_repeat_obstruction_20261210.md) (`6279f0b7`): all but two live leaves require eight extras; weighting the 3- and 2-leaf blocks separately forces ten repeated cofactors, eleven once six leaves survive.
+
+- **Full shallow ternary allocation (#7).** [Exact two-slab relaxation replay](erdos7_shallow_ternary_full_slab_allocation_20261210.md) (`3e8c428e`) supersedes the previous simple ledger: live leaves 5,6,8,9 require at least 11,12,17,20 distinct repeating cofactors, respectively.
