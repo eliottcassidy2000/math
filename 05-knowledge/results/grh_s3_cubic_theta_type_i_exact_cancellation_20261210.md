@@ -34,3 +34,25 @@ This follows from \(a*\Lambda_L=a\log\) and \(b*a=\mathbf1_{\{1\}}\). In a smoot
 The local form equality and its two-dimensional Poisson cancellation are arithmetic inputs not supplied by an arbitrary nonnegative Fourier packet. The exact remaining obstacle is a Type II estimate, not a loss of one more elementary prime-square correction.
 
 Exact finite checks compared every target residue for moduli 2, 4, 8, 9, 23, 46, 49, 529 and 625. In particular the two forms have identical local count vectors at 23², where the maximum fiber count is 1058.
+
+## Unit packets extend past the square-root lattice scale
+
+For odd \(Q\) coprime to 23 and \((c,Q)=1\), one can also exploit cancellation inside each nonzero Poisson frequency:
+\[
+ \sum_{n\equiv c\bmod Q}a(n)w(n/X)
+ \ll_{w,A}\tau(Q)\sqrt Q
+ \begin{cases}
+ (Q/\sqrt X)^A,&Q\le\sqrt X,\\
+ 1,&Q\ge\sqrt X .
+ \end{cases}
+\]
+In the large-modulus range this saves against the natural packet size \(X/Q\) all the way to \(X^{2/3-\epsilon}\), without assuming prime cancellation.
+
+For either quadratic form and dual frequency \(\xi\), the Fourier transform of a mod-\(Q\) norm slice is an elementary Kloosterman combination. Insert \(Q^{-1}\sum_s e_Q(s(q_i(x)-c))\), and write \(g=(s,Q)\). The quadratic sum vanishes unless \(g\mid\xi_1,\xi_2\); then it gives \(g^2\) identical lifts times the nonsingular binary quadratic Gauss sum mod \(Q/g\). Since \(Q/g\) is odd and the determinant is prime to it, completing the square gives a Gauss factor of modulus \(Q/g\), independent of the unit part of \(s\) (two quadratic factors make its character even), times an inverse-frequency phase. Summing \(s/g\) gives a Kloosterman sum mod \(Q/g\) whose first entry is \(-c\), a unit. The residue \(s=0\) is included by taking \(g=Q\) and modulus one. The [Weil bound, Iwaniec–Kowalski Theorem 11.11](https://people.math.ethz.ch/~kowalski/ik-ant-exp-sums.pdf#page=14) therefore yields the uniform bound
+\[
+ |\widehat{1_{q_i=c}}(\xi)|\le \tau(Q)\sqrt Q
+       \sum_{g\mid(Q,\xi_1,\xi_2)}\sqrt g .
+\]
+The zero Poisson mode still cancels identically between the two forms. For each \(g\mid Q\) put \(\xi=g v\ne0\) in the remaining sum; the smooth integral is bounded by \(O_A(XQ^{-2}(1+g\sqrt X|v|/Q)^{-A})\). If \(Q\ge\sqrt X\), the two-dimensional nonzero lattice sum is \(\ll (Q/(g\sqrt X))^2\), and \(\sum_g g^{-3/2}\) converges. If \(Q\le\sqrt X\), it is \(\ll_A (Q/(g\sqrt X))^{A+2}\); sum again and simplify. This proves the displayed bound for composite \(Q\) as well as primes.
+
+In the exact logarithmic-derivative split, the Type I terms with short product \(d\le UV\) now cost at most \(O_\epsilon(X^\epsilon UV\sqrt Q)\) on a unit residue, because terms with \((d,Q)>1\) do not hit the packet and the new estimate applies to the remaining variable. Hence Type I is power-saving relative to \(X/Q\) whenever \(UVQ^{3/2}\le X^{1-\delta}\). This is genuinely beyond the earlier \(UVQ^2\) range for the nonramified unit packet. It does not shrink the required Type II class of bilinear convolutions to zero.
