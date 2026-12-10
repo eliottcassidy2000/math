@@ -1,4 +1,4 @@
-# Averaging the integer quotient gives \(X^{8/9-\epsilon}\) distinct balanced Pollock targets
+# Almost-linear distinct integer coverage at Pollock’s critical balance scale
 
 **Initial theorem (sharpened below).** Every sufficiently large dyadic interval \([X,2X]\) contains \(\gg X^{5/6}\) distinct integers that are exact sums of five distinct positive tetrahedral values, with all indices \(5\bmod6\) and the five values differing from the equal split by \(O(X^{5/6})\). The exponent has no epsilon loss. This improves the [explicit injective-box lower bound \(X^{3/4}\)](https://github.com/eliottcassidy2000/math/commit/fc1f3892549de35a413b4ac63c68f348d1fad7d9) by counting energy in the full square-root-radius family, not by making a thinner box injective. It remains a lower bound, not a density-one or pointwise result at this critical width.
 
