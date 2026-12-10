@@ -827,3 +827,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact affine Frobenius collision geometry](frobenius_affine_collision_geometry_optimal_batch_20261210.md): collision sets are affine copies of one marked set, giving exact minimum distance, optimal high-radix error-correcting banks and a list bound.
 
 - [Sharp Pollock integral shell and superlinear denominator](pollock_inner_shell_superlinear_denominator_20261210.md): coefficient 4 is attained, Θ(m) deficits per selected scale are everywhere locally soluble, and a marked nonsquare prime forces q≫m√log m for any rational point in the primorial family.
+
+- [Quartic Frobenius bank and marked progressions](frobenius_quartic_bank_progression_geometry_20261210.md): with two excluded anchors, optimal probe distance is equivalent to a marked 3-term progression condition; four-color reduction to ordinary AP-free sets and exact p=13 gain from four to six shifts.
