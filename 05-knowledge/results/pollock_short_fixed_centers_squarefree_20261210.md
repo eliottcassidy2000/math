@@ -46,3 +46,26 @@ Take the center a to be a sufficiently large power of two, so it is a unit modul
 when δ<1/4. Choose δ small and k large in terms of ε so the exponent is at most 3/4+ε. The center a can be chosen as the smallest power of two exceeding the uniform radius bound by at least two; doubling costs only a constant. All a±u,a±v are then at least two in the centered convention; replace radii by their absolute values if desired. The identity 4T(a)+a(u²+v²)+c proves the required coverage.
 
 The finite palette is used only to keep a product of simultaneous bad prime divisors under control, not to force a particular target to be a unit at every prime. It therefore does not conflict with the [prime-target palette obstruction](pollock_prime_palette_uniform_sieve_20261210.md), which concerns fixed ratios of the *whole* center tuple in exact integer representations.
+
+## Exact finite sanity check and three archived controls
+
+A small direct replay checks common-center coverage for squarefree composite moduli, using the miniature two-value palette {1,4}; these examples do not certify the asymptotic constant.
+
+~~~js
+const T=n=>(n**3-n)/6;
+for(const m of [15,21,35,105,165,385,1155,15015]){
+  let a=1;while(a<3*m**0.875+2)a*=2;
+  const S=new Set();
+  for(let u=0;u<a-1;u++)S.add((a*u*u)%m);
+  const R=[...S], seen=new Uint8Array(m);
+  for(const u of R)for(const v of R){
+    const t=(4*T(a)+u+v)%m;
+    seen[(t+1)%m]=seen[(t+4)%m]=1;
+  }
+  if(seen.some(x=>x===0))throw Error([m,a,R.length]);
+}
+~~~
+
+- [Finite unit-distance polygon ladders](../../01-canon/theorems/THM-4663-polygon-ladder-of-the-finite-unit-distance-graphs-closed-walks-are-kloosterman-moments-pentagons-level-15-hexagons-level-6.md): the conic’s character data, not only its cardinality, control marked walks. Here only the zero frequency gives the main term, and its primewise analogues must be tracked separately.
+- [The common cyclic tournament covariance](grh_cyclic_tournament_covariance_20261204/README.md): a nonnegative quadratic readout can control the total only when observables are kept together. The positive triangular Fourier weights let us bound all divisibility sublattices simultaneously rather than assuming independent main terms.
+- [Platonic multiplier classes](platonic_multiplier_dictionary_octahedral_dodecahedral_20261210.md): a residue slice can survive exact identification between families. Here the singleton choices are compared through their actual differences; replacing them by a generic size-k alphabet would not control the exceptional primes of the gcd calculation.
