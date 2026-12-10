@@ -67,6 +67,17 @@ For the second use the uniform counting estimate in Section 3, then sum the resu
 \]
 The integrand is bounded by \(H\). It vanishes eventually where \(L>H\), and tends to \(\sum_{i>J}1_{B_i}/m_i\) where \(L\le H\) (the inequality is inclusive, so there is no boundary issue at equality). Dominated convergence first as \(X\to\infty\), then as \(J\to\infty\), kills this error for fixed \(H\). Now send \(H\to\infty\). The lower density is at least \(\mu(U)\) by finite-prefix periodicity. This proves the theorem.
 
+### A uniform finite-cutoff version
+
+The same split at \(H=1\), with no prefix, also gives
+\[
+ \sup_{\text{families with fixed }S,M}
+ \big(\alpha_X-(2+2M)\mu(U)\big)
+ \ll_{S,M}\frac{\log\log X}{\log X}
+\]
+for large \(X\), where \(\alpha_X\) is the normalized activated count. In fact, Cauchy–Schwarz and (2) give
+\(\Pr(Y>0\mid z)\ge L_X(z)/(L_X(z)+1+2M)\) when \(L_X>0\). Thus for every \(z\), the sum of the high-region indicator and the low-region load, \(\min(1,L_X(z))\), is at most \((2+2M)\mu(U\mid z)\). Integrate and apply Section 3 to the low part, while counting the high periodic region at discrepancy at most \(Q_X\). The discarded contribution has the displayed uniform error, dominated by the short high-prime range. This finite-cutoff estimate does not replace the upper bound with coefficient one in the density proof.
+
 ### Scope and next gap
 
 At the start of a cutoff the finite-core atlas has only polylogarithmically many residue classes, but it is allowed to grow: the explicit counting error is what permits moving it with \(X\). Individual box occupancy alone cannot justify such a moving-chart comparison, as the [digital rectangle obstruction](erdos25_bit_reversal_rectangle_capacity_obstruction_erdos_20261210.md) shows. Condition (1) can be weakened in two logically separate ways: one needs both conditional Haar coverage at high load and a sufficiently sparse very-late outside denominator tail. Replacing fixed \(S\) by an increasing prime window additionally needs the CRT period and the high-\(d_i\) reciprocal tail controlled together. These requirements are not known in the unrestricted problem.
