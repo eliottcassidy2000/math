@@ -843,3 +843,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Odd affine-plane coherence and square-root sign repair](lovasz_odd_plane_coherence_and_paley_repair_growth_20261210.md): complete pair-sign test since every tree is a parallel class plus transversal or full pencil; exact Paley variational formula for the parallel sector and sharp liminf repair constant in both reciprocity classes.
 
 - [Actual Habiro exponent at real and imaginary restrictions](habiro_dyadic_exponent_real_place_dichotomy_20261210.md): all dyadic fiber powers survive at a real place, mixed cups give exact exponent three after imaginary restriction, and odd-primary exponent three persists after every finite restriction. Does not assert absolute shtukas or compute the section ring.
+
+- [Finite Artin repair of the dyadic Habiro comparison](habiro_finite_artin_real_repair_exact_small_exponents_20261210.md): real fixed-point criterion, exact exponent-one orbit criterion, and single positive rational quadratic repairs of exponent two or three detected by a norm from K(i).
