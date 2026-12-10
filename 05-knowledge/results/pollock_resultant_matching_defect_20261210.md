@@ -26,7 +26,7 @@ By the [weighted pencil crossing identity](pollock_collision_pair_sum_and_gap_pr
 
 ## The 2- and 3-adic floors
 
-Put \(\Delta p_j=\sum_i x_i^j-\sum_j y_j^j\); Newton's identities at equal moments through degree three and zero first moment give \(\lambda=-\Delta p_4/4\), \(\mu=-\Delta p_5/5\). The sign of the latter uses constant term \(-e_5\).
+Put \(\Delta p_j=\sum_i x_i^j-\sum_i y_i^j\); Newton's identities at equal moments through degree three and zero first moment give \(\lambda=-\Delta p_4/4\), \(\mu=-\Delta p_5/5\). The sign of the latter uses constant term \(-e_5\).
 
 At 2, each tuple has an even number of odd entries, and their counts agree mod 4 by the square identity. If they differ, one has zero odds and the other has four. For the latter let \(t\) be the unique even entry. Cubes sum to zero modulo 8 on the all-even side; on the four-odd side the cubic sum is \(-t\bmod8\), since odd \(u^3\equiv u\bmod8\). Thus \(8\mid t\), and its side has square sum \(4\bmod8\). But the other side has an even number of entries \(2\bmod4\) by centering, so its square sum is \(0\bmod8\), a contradiction. The equal odd counts yield \(\Delta p_4\equiv0\bmod16\). Also \(u^5-u^3\) is always divisible by 8, giving \(8\mid\mu\).
 
