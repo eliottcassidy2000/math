@@ -450,3 +450,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Small-predecessor path complements (December 10).** [Exact kissing and triangle counts](path_single_factor_predecessors_exact_kissing_number_20261210.md) (`a7ac79ef`): norm-three vectors have a closed count; after four predecessors, three free positions can be a genuine triangle or a two-edge path, with separate exact counts.
 
 - **Genuine triangle sublattice (December 10).** [Even signed-incidence kernel](path_genuine_triangle_lattice_even_signed_incidence_20261210.md) (`dc5115c0`): exact triangle relations present the even-sum comparison lattice, so the 96 genuine shortest triangles of the 105-clock generate a saturated rank-32 sublattice of determinant 34560².
+
+- **Dyadic grids and positive trace (December 10).** [Every power of two freezes centrally](power_two_grid_positive_trace_central_singleton_all_sizes_20261210.md) (`f1346c21`): a central singleton strictly beats a parity-first freeze for every power-of-two size ≥4, and the residual groups are the consecutive 2-adic valuation classes of the compressed rank.
