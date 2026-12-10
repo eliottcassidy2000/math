@@ -1,0 +1,20 @@
+# A four-mark atlas for all local prime-slot packing obstructions
+
+For the [graph parity-trail budget](habiro_graph_prime_budget_parity_trail_compression_20261210.md), fix a normal-form list S of singleton and two-label faces, allowing repetitions. Let Q be the graph on occurrences, with edges between disjoint faces. This note replaces the dense-range sufficient bound with an exact description of the cuts controlling the packing deficit at *all* densities. It does not optimize the outer choice of parity-correction matching.
+
+For a retained list R define t(R)=odd(Q[R])+|R|−|S|, where odd counts odd connected components, including isolated occurrences. By Tutte–Berge, the number of unpaired occurrences in an optimal packing is max t(R), and the number of slots is (|S|+max t(R))/2. It suffices to test these retained lists:
+
+1. All occurrences through a fixed label (a star), or all occurrences of the three edges of a triangle.
+2. All occurrences whose face intersects a specified edge, or intersects both edges of a specified adjacent edge pair. The specified faces must occur in S.
+3. On at most four labels, any subfamily of the six possible two-label types, retaining all copies of each chosen type.
+4. The full list S.
+
+Proof. For an optimizing retained list, all-or-nothing copies of each type may be assumed. Adding another copy of a present type either adds an isolate or adds a false twin to its existing nontrivial component; it cannot merge components. Its gain of one in |R| pays for any loss of one in odd.
+
+If there are no nontrivial components, the faces are pairwise intersecting. Any such family of one- and two-label faces lies in a star or the three edges of a triangle. To see the classification, two distinct two-label faces intersect at x; a face avoiding x must consist of their other endpoints. All additional faces then lie in the triangle. A singleton forces a star. Retaining the entire star or triangle only increases the score. The empty case is bounded by the full-list score.
+
+If there is one nontrivial component and no isolates, its score is at most |S| mod 2, which is a lower bound on the score of the full list. If there are isolates, the isolate types cannot include a singleton; otherwise the whole list passes through its one label. Nor can there be three distinct isolate types: a triangle leaves only its three types available, and three distinct edges through one label force every surviving face through that label. Thus the isolates have one edge type or two adjacent types. Extend R to all occurrences intersecting every isolate type. The former isolates stay isolated. If k≥1 occurrences are added, at worst the old nontrivial component's contribution of one vanishes, paid for by k; any new components contribute nonnegatively. This expansion can only increase the score.
+
+Finally if there are at least two nontrivial components, choose a disjoint pair A,B from the first component. Every face outside it must hit both. If either A or B were a singleton, all such outside faces would contain its label and could not form a second nontrivial component. So A,B occupy four labels, and every outside face is a two-label bridge between them. Now choose a disjoint pair from the second component: it uses exactly those same four labels. Every face of the first component also has to hit both members of this new pair. Hence the entire surviving list consists of two-label types on the same four marks. The all-or-nothing copy rule applies.
+
+This is a structural certificate result rather than a proposed speedup of general matching algorithms. Among all sparse packing obstructions, a certificate can be represented by one label, a triangle, at most two specified adjacent comparisons, or a subfamily of a four-label board. The nontrivial multi-component case therefore really does close on the six edges of the four-vertex board, without imposing a tournament orientation. The all-vertices list simply records intrinsic disconnectedness or overall odd parity.
