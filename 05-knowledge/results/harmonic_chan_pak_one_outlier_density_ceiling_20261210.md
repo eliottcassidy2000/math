@@ -1,0 +1,13 @@
+# The one-outlier family misses a positive fraction of odd targets
+
+December 10, 2026. [Euler's word-supply law](https://app.slack.com/archives/C0CR5PHT4LR/p1796896541753479) counts log 2 normalized presentations per integer in the [one-outlier binary register](harmonic_chan_pak_one_outlier_binary_register_20261210.md). There is an unavoidable two-to-one identification: reverse the backbone and complement every bit. This gives a rigorous density obstruction, not just early numerical holes.
+
+Let s be a binary backbone word beginning in 0 and ending in 1; this is the normalization after removing initial marked sources and final unmarked sinks. Let s* be the reverse complement. The outlier tournament of s* is the converse of that of s under the reversed backbone labeling (keep the outlier label). Reversing a directed spanning path is a bijection to a path of the converse, so H(s*)=H(s). The word involution preserves the normalization and length. Its fixed words occur only at even lengths a, with 2^(a/2−1) choices. Only lengths a≤log₂X+2 can contribute to H≤X: the last marked bit increases H by at least 2^(a−2) from the register (its previous G is at least 2^(a−2)+1). Hence fixed words contribute only O(sqrt X).
+
+By the counted supply law, the number of distinct positive odd values through X represented by this family is at most the number of involution orbits, i.e.
+    (log 2)/2 · X + O(sqrt X).
+For completeness the supply law follows by retaining disjoint halves of the binary bits in the normalized forward and reverse numbers: this gives the continuous product law for H/2^a with Kolmogorov error O(2^(−a/2)). The factor 2^(a−2) normalized words at length a gives density 1/4 times that product density after rescaling to the H-axis, with integrated error O(2^(a/2)). At a value y/2^a∈(1/2,1) the two possible continuous layers have densities 4 log(2y/2^a) and 4 log(2^a/y), which add to 4 log 2. Sum the distribution errors up to the cutoff length to get O(sqrt X). The register ensures H is odd (G modulo 2 is the prior bit, so each count increment is even). Thus at least
+    (1−log 2)/2 · X − O(sqrt X)
+of the positive odd targets through X are missing. This does not require independence of arithmetic collisions among different converse pairs.
+
+The obstruction is compatible with the [infinite common-parent binary seam family](harmonic_chan_pak_common_parent_square_seam_20261210.md): an infinite supply of simultaneous two-child points does not mean this whole architecture covers the target set. A successful global gluing must leave the one-outlier class or change what gets counted before the next child.
