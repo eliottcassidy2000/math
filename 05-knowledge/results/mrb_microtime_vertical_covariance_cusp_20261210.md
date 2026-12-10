@@ -55,6 +55,8 @@ Poisson summation on the smooth test, using \(R(k)=\sum_j c_j e^{2\pi ijk/q}\) a
 \]
 Its absolute integral over \(0<u<\infty\) is finite, bounded by a constant depending on \(\phi\) times \(\sum_{j,\ell} c_j|\ell+j/q|^{-3/2}\). Therefore the prefix/tail limits can be taken. For the product without conjugation, the Fourier argument in the central window is instead \(T(h(n)+h(m))\gg_M N\). Even summing over all \(O_M(N^2)\) index pairs its contribution is \(o(N)\), by rapid decay. The same prefix/tail comparison gives a zero limit.
 
+The normalized first moment also vanishes. For a smooth time test, in the same central window each single frequency satisfies \(Th(n)\gg_M N\), so its Fourier transform is negligible after division by \(\sqrt N\), even after summing over the window. The prefix and tail estimates then finish by Cauchy–Schwarz. The same endpoint approximation used below gives this on the sharp interval.
+
 ## Sharp cutoff and cusp
 
 For the indicator of \([0,1]\), smooth majorants and minorants differ only near the endpoints. To pass from smooth tests to the indicator in either product, bound the error by Cauchy–Schwarz and the corresponding smooth-test auto-energies of the two shifted factors. The auto-energy limiting measure is absolutely continuous in the scaled time variable: in the preceding Poisson formula at zero relative shift, change \(u\) to \(x=2\pi(\ell+j/q)u^2\) term by term. On each side of zero the density is a constant times \(\sqrt{|x|}\). Thus errors from the endpoints vanish as the majorants and minorants approach the indicator.
@@ -71,3 +73,14 @@ As a complementary large-lag readout, \(\rho_b\) has bounded variation: its jump
        \frac{c_j}{2\pi\lambda^2}e^{i\tau\sqrt{2\pi\lambda}}+o_b(1/|\tau|).
 \]
 This keeps the locations of the harmonic thresholds as well as the small-lag power law. All limits are in the order \(T\to\infty\) at fixed shift, then \(\tau\to0\) or \(|\tau|\to\infty\); no growing-\(\tau\) uniformity is asserted.
+
+## Aperiodic extension
+
+The same covariance and cusp hold when \(b\) is real with bounded partial sums and every Cesàro autocorrelation \(R(k)=\lim_{L\to\infty}L^{-1}\sum_{n\le L}b_nb_{n+k}\) exists. Replace the sum of point masses \(c_j\delta_{j/q}\) by the symmetric Herglotz measure \(\sigma\) of \(R\) on \(\mathbb R/\mathbb Z\); then
+\[
+ \rho_\sigma(v)=\frac{2\pi}{v^4}
+       \int \#\{\ell\in\mathbb Z:0<\ell+x\le v^2/(2\pi)\}\,d\sigma(x).
+\]
+Here \(D_b\) is replaced by \(R(0)\). The bounded-partial-sum estimate is unchanged, and in the central block weighted Riemann sums for each gap need only the Cesàro limit (subtract two prefix sums on each subinterval). Nonnegativity and positive-definiteness are inherited by \(\sigma\) because \(R\) is the limit of finite time-averaged Gram matrices.
+
+The integrability condition that replaces the absence of a zero Fourier mode is automatic. As in the [aperiodic mean-square extension](https://app.slack.com/archives/C0CR5PHT4LR/p1796923684097649), \(\int|\sum_{j=0}^{L-1} e^{2\pi ijx}|^2d\sigma(x)\) equals the limiting mean square of length-\(L\) block sums and is uniformly bounded in \(L\). This rules out an atom at zero. Averaging in \(L\) and applying Fatou gives \(\int \sin^{-2}(\pi x)d\sigma(x)<\infty\). Thus the integrable \(3/2\)-power harmonic bound still justifies all window limits. The step count has the same uniform large-\(v\) remainder, giving \(\rho_\sigma(v)=R(0)v^{-2}+O(v^{-4})\); integrability near zero is sufficient for the same small-lag expansion. The covariance is also \(O(1/|\tau|)\) at large lag: the staircase derivative after multiplying by \(2\pi v^{-4}\) has finite mass, bounded using \(\int\sum_{0<\ell+x}|\ell+x|^{-2}\,d\sigma(x)<\infty\), and the intervening derivative from \(v^{-4}\) has finite absolute integral by the same bound. For continuous singular spectra the resulting Fourier–Stieltjes leading term need not be a sum of point jumps.
