@@ -18,7 +18,7 @@ Indeed \(\beta\)-Newton evaluation at \(\beta=4\) gives
 \]
 The Gaussian-binomial matrix on the first r+1 rows is integral lower unit triangular, and the monomial-to-monic-Newton change is unimodular. The displayed diagonal has successive divisibility. Every further row is an integral combination in these diagonal coordinates. Multiplying each reading by its \(k^\ell\) factor cannot affect the odd gcd, and the first reading H rules out any factor of 2.
 
-Euler's upper bound is sharp for **formal** defect coefficients: take \(Q_r(X)+D_r\), and replace the lower coefficients by even nonnegative congruent values modulo the odd \(D_r\) if desired (keep the constant divisible by \(D_r\)). Since \(c_r=1\), the bound is attained. This does not say that every such formal polynomial is realized by a tournament.
+Euler's upper bound is sharp for **formal** defect coefficients: take \(Q_r(X)+D_r\), and replace the lower coefficients by even nonnegative congruent values modulo the odd \(D_r\) if desired; this preserves every evaluation modulo \(D_r\), including the constant shift at \(X=1\). Since \(c_r=1\), the bound is attained. This does not say that every such formal polynomial is realized by a tournament.
 
 ## All integer ports: include nonunit squares at their correct cost
 
