@@ -2,7 +2,7 @@
 
 December 10, 2026. [The intrinsic path construction](cyclotomic_intrinsic_path_lattice_positive_self_dual_20261210.md) keeps positivity and transport on a complete divisor board. What is the exact positive cost of **deleting** a complete predecessor? In a path of size qm−1, deleting the spectrum of the path of size m−1 leaves an intrinsic positive lattice isometric to
     A_(q−1)^(m−1) ⊕ Z^(q−1).
-Its determinant is q^(m−1), with (Z/q)^(m−1) exact gluing coordinates. For q=p prime and m=p^(a−1), this is a marked positive model for just the two signed primitive charts at order p^a. It computes the distinguished path form, not a universal minimum over all positive forms on the primitive order.
+Its determinant is q^(m−1), with (Z/q)^(m−1) exact gluing coordinates. For an odd prime q=p and m=p^(a−1), this is a marked positive model for just the two signed primitive charts at order p^a. At p=2 the relative quotient instead selects the single primitive trace chart at order 2^(a+1). It computes the distinguished path form, not a universal minimum over all positive forms on the primitive order.
 
 ## Periodic blocks produce the root lattice
 
@@ -24,4 +24,4 @@ Under this identification the positive form is balanced for multiplication by t 
     ⟨a,b⟩_L = sum_(F(α)=0) a(α)b(α) u(α)G(α)/F'(α).
 This follows from the full path's weight u/H' and the two factors of G coming from the embedding, since H'=G F' at a new root. The twist is uG, no longer generally a unit; its norm is q^(m−1), consistent with the root-lattice determinant.
 
-For N=p^a this says the lower-level and top-level marked spectra glue through exactly m−1 p-valued coordinates on the positive lattice, and the top pair by itself carries the corresponding explicit cost. For instance N=9,m=3,q=3 gives A_2⊕A_2⊕Z² of determinant 9. This supplements the [trace-board Smith law](real_cyclotomic_multichart_gluing_exact_smith_20261210.md) with an actual orthogonal positive decomposition. It does not produce a global Frobenius-compatible positive arithmetic surface.
+For N=p^a this says the lower-level and top-level marked spectra glue through exactly m−1 p-valued coordinates on the positive lattice, and the top packet by itself carries the corresponding explicit cost. For instance N=9,m=3,q=3 gives A_2⊕A_2⊕Z² of determinant 9. This supplements the [trace-board Smith law](real_cyclotomic_multichart_gluing_exact_smith_20261210.md) with an actual orthogonal positive decomposition. It does not produce a global Frobenius-compatible positive arithmetic surface.
