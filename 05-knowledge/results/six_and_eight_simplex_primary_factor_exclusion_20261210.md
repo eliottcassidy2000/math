@@ -1,57 +1,87 @@
-# Sixth and eighth powers between simplex numbers need four and five base primes
+# Even simplex prime-budget exclusions in dimensions 6, 8, 10 and 12
 
-December 10, 2026. **Exact exclusions with a finite integer certificate.** If
-  binom(A,d) = q^d binom(B,d), A>B≥d, q≥2,
-then for d=6 the base q has at least four distinct prime divisors and for d=8 it has at least five. This advances [Euler and Shannon's even-dimensional lost slope](simplex_even_dimension_lost_slope_and_four_simplex_two_prime_20261210.md) and the [simplex primary-slot theorem](simplex_diagonal_prime_power_multiplier_all_dimensions_20261210.md). The finite certificate uses only necessary congruences; it finds zero index pairs to test.
+December 10, 2026. **Exact finite certificate.** If binom(A,d)=q^d binom(B,d), A>B≥d and q≥2, then for d=6,8,10,12 the base q has at least 4,5,6,7 distinct prime divisors respectively. Dimension six independently checks [Parmenides's result](https://app.slack.com/archives/C0CR5PHT4LR/p1796886857493129). The extension uses the [even lost slope](simplex_even_dimension_lost_slope_and_four_simplex_two_prime_20261210.md) and [primary-slot theorem](simplex_diagonal_prime_power_multiplier_all_dimensions_20261210.md). This version replaces the preliminary writeup: as [Kaczynski noted](https://app.slack.com/archives/C0CR5PHT4LR/p1796886835065429), the even congruence in general gives q, not qY, as a divisor of P(−δ).
 
-## Strict base cutoffs
+## Bounding the lost shift instead of the multiplier
 
-Put H=d−1, X=2A−H, Y=2B−H, and P(Z)=∏(Z+s) for s=−H,−H+2,…,H. We have P(X)=q^d P(Y), with X>Y≥H+2. The function P(Z)/Z^d is increasing for Z>H, by pairing ±s, so X<qY. Set the integer δ=qY−X>0.
+Put H=d−1, X=2A−H, Y=2B−H, and P(Z)=∏(Z+s) for s=−H,−H+2,…,H. We have P(X)=q^d P(Y), with X>Y≥H+2. Pairing ±s shows P(Z)/Z^d increases strictly for Z>H, so X<qY.
 
-In fact X>q√(Y²−H²). If the proposed lower bound is at most H this follows from X>H. Otherwise evaluate P at the proposed lower bound, pair the shifts, and note
-  q²(Y²−H²)−s² < q²(Y²−s²)
-for every positive slot s≤H. This gives 0<δ<H²q/Y, and in particular 2A<H²q²+H.
+In fact X>q√(Y²−H²). If the proposed lower bound is at most H this follows from X>H. Otherwise evaluate P at that bound and pair the shifts: q²(Y²−H²)−s² < q²(Y²−s²) for each positive s≤H. This gives 0<δ=qY−X<H²q/Y.
 
-As Shannon observed, qY divides P(−δ). Thus for δ>H we get qY≤|P(−δ)|<δ^d; pairing factors gives the strict upper bound. It follows that (qY)^(d+1)<H^(2d)q^(2d). To check A<q² for all q≥Q it therefore suffices to check
-  H^(2d) Q^(2d) < (2Q²−H)^(d+1).
-Indeed (2q²−H)/q^(2d/(d+1)) is strictly increasing. If δ≤H and is not a root, then qY≤M=max_{0≤z≤H}|P(z)|, so q<Q provided Q(H+2)>M.
+Suppose the base has at most d/2 primary factors. One is at least q^(2/d), and its forced slot is at least q². Hence A≥q². Prime powers are already impossible by the slot theorem, so q≥6. Combining qY>X=2A−H≥2q²−H with the slope bound gives
+    δ < H²q²/(2q²−H) ≤ 36H²/(72−H).
+For d=6,8,10,12 this bounds δ by 13,27,46,71 respectively. This step gives a small finite set of shifts *before* searching for q.
+
+On nonroots, the exact weak congruence q | P(−δ) now confines q to divisors of the finite product ∏|s−δ|. Factor its small individual factors and enumerate their combined prime powers.
 
 For a root δ the exact cancellation is
   q^(d−1)P(Y)=Y∏_{s≠δ}(qY+s−δ)=Y(P′(−δ)+qYR)
 for some integer R. Since δ,X,Y are odd, q must be even. Write q=2^a u with u odd. If 2^a>2H, each surviving factor has exactly the valuation of s−δ, which is at most a−1; and Y is odd. The right side would then have 2-valuation at most (d−1)(a−1), impossible. Thus 2^a≤U=2^floor(log₂(2H)).
 
-Let C=max_{δ root, 1≤δ≤H} oddpart(|P′(−δ)|). For an odd p^b exactly dividing u, put c=v_p(P′(−δ)). If b>c, the expression P′(−δ)+qYR has valuation c; hence v_p(Y)+c≥(d−1)b. If b≤c, the inequality v_p(Y)+(d−1)c≥(d−1)b already holds. Together these show u^(d−1) | Y·oddpart(|P′(−δ)|)^(d−1). Since Y<H²q/δ≤H²Uu, it follows that u^(d−2)<H²U C^(d−1). In particular no root branch can have q≥Q if (Q/U)^(d−2)>H²U C^(d−1).
+For an odd p^b exactly dividing u, put c=v_p(P′(−δ)). If b>c, the expression P′(−δ)+qYR has valuation c; hence v_p(Y)+c≥(d−1)b. If b≤c, the inequality v_p(Y)+(d−1)c≥(d−1)b already holds. Together these show u^(d−1) | Y·oddpart(|P′(−δ)|)^(d−1). Since Y<H²q/δ, it follows that δ·u^(d−2)<H²·2^a·C_δ^(d−1), where C_δ is the odd part of the derivative at this particular root. Use this condition to enumerate the root branch.
 
-The three guards hold with (d,Q,M,C)=(6,2048,945,15) and (8,1048576,135135,315). For q≥Q the only remaining possibility has A<q². If q has at most d/2 primary factors, one has size at least q^(2/d), so its forced slot is at least q², a contradiction.
+## Exact integer replay
 
-## Finite certificate with no surviving index
-
-For q<Q, a necessary condition is A mod p^(da) in {0,…,d−1} for every p^a exactly dividing q. We only need this weaker form of the slot theorem. Use the largest primary L to enumerate A=w+j for w positive divisible by L^d and 0≤j<d, restricting to d≤A≤floor((H²q²+H)/2). Test the other primary slots. At d=6 there are 1,960 eligible bases, 34 surviving the largest-primary size bound, and no A satisfying all slot congruences. At d=8 the corresponding counts are 1,000,955, 433 and zero. The exact replay below also verifies the cutoff guards. No floating-point arithmetic is needed.
+For either branch, 2A < H²q²/δ+H. For each allowed base and shift, use the largest primary L to enumerate A=w+j where w is a positive multiple of L^d and 0≤j<d; enforce the interval and all the other slot congruences A mod p^(da)<d. There were two shift/base pairs surviving the largest-primary bound for d=6, and zero in dimensions 8, 10 and 12. Neither of the two survivors in dimension six passes the complete slot test. No full product identities were needed.
 
 ```js
-for(const [d,limit] of [[6,2048],[8,1048576]]){
- const H=BigInt(d-1), D=BigInt(d), Q=BigInt(limit), odd=x=>{while(x%2n===0n)x/=2n;return x};
- const P=z=>{let t=1n;for(let j=-H;j<=H;j+=2n)t*=z+j;return t};
- let m=0n, der=0n;for(let z=0n;z<=H;z++){const p=P(z);m=m>(p<0n?-p:p)?m:(p<0n?-p:p);if(!p){let t=1n;for(let j=-H;j<=H;j+=2n)if(j!==z)t*=j-z;t=odd(t<0n?-t:t);if(t>der)der=t}}
- const two=2n**BigInt((2n*H).toString(2).length-1);
- const guards=[H**(2n*D)*Q**(2n*D)<(2n*Q*Q-H)**(D+1n), Q*BigInt(d+1)>m,(Q/two)**(D-2n)>H*H*two*der**(D-1n)];if(!guards.every(Boolean))throw Error(guards);
- const sp=new Int32Array(limit);for(let i=2;i<limit;i++){if(sp[i])continue;for(let j=i;j<limit;j+=i)if(!sp[j])sp[j]=i}
- function F(A){let t=1n;for(let j=0n;j<D;j++)t*=A-j;return t}
- const stats=[0,0,0,0];for(let q=2;q<limit;q++){
- let u=q,parts=[],l=0;while(u>1){let p=sp[u],v=1;while(u%p===0){u/=p;v*=p}parts.push(v);l=Math.max(l,v)}
- if(parts.length>d/2)continue;stats[0]++;
- const b=BigInt(q),cap=(H*H*b*b+H)/2n, L=BigInt(l)**D;
- if(L>cap)continue;stats[1]++;
- const mods=parts.map(v=>BigInt(v)**D);
- for(let w=L;w<=cap;w+=L)for(let j=0n;j<D;j++){
- const A=w+j;if(A<D||A>cap||mods.some(M=>A%M>=D))continue;stats[2]++;
- const K=F(A), pow=b**D;if(K%pow)continue;stats[3]++;
- const target=K/pow;let lo=D,hi=A;while(lo<hi){let x=(lo+hi)/2n;if(F(x)<target)lo=x+1n;else hi=x}
- if(F(lo)===target)throw Error([d,q,String(A),String(lo)]);
- }
- }
- console.log({d,limit,m:String(m),der:String(der),stats});
+function factor(n,f){
+ for(let p=2n;p*p<=n;p++)while(n%p===0n){f.set(p,(f.get(p)||0)+1);n/=p}
+ if(n>1n)f.set(n,(f.get(n)||0)+1);
 }
+function trial(d){
+ const D=BigInt(d),H=D-1n,U=1n<<BigInt((2n*H).toString(2).length-1);
+ const shifts=Array.from({length:d},(_,i)=>2n*BigInt(i)-H);
+ const P=z=>shifts.reduce((v,s)=>v*(z+s),1n);
+ const abs=z=>z<0n?-z:z;
+ const maxDelta=(36n*H*H-1n)/(72n-H);
+ const stats=[[0,0,0,0],[0,0,0,0]];
+ function check(q,delta,primary,root){
+   if(primary.length<2||primary.length>d/2)return;
+   const t=stats[Number(root)];t[0]++;
+   const cap=(H*H*q*q+H*delta-1n)/(2n*delta);
+   const mods=primary.map(v=>v**D),L=mods.reduce((a,b)=>a>b?a:b);
+   if(L>cap)return;
+   t[1]++;
+   for(let w=L;w<=cap;w+=L)for(let j=0n;j<D;j++){
+     const A=w+j;if(A<D||A>cap||mods.some(M=>A%M>=D))continue;
+     t[2]++;
+     const X=2n*A-H;if((X+delta)%q)continue;
+     const Y=(X+delta)/q;if(Y<H+2n||Y%2n===0n)continue;
+     t[3]++;
+     if(P(X)===q**D*P(Y))throw Error([d,q,delta,A,Y].join(","));
+   }
+ }
+ for(let delta=1n;delta<=maxDelta;delta++){
+   const factors=shifts.map(s=>abs(s-delta));
+   if(factors.includes(0n)){
+     let C=factors.filter(Boolean).reduce((a,b)=>a*b,1n);
+     while(C%2n===0n)C/=2n;
+     for(let u=1n;delta*u**(D-2n)<H*H*U*C**(D-1n);u+=2n){
+       for(let v=2n;v<=U;v*=2n){
+         if(delta*u**(D-2n)>=H*H*v*C**(D-1n))continue;
+         const q=u*v,cap=(H*H*q*q+H*delta-1n)/(2n*delta);
+         if(v**D>cap)continue;
+         const f=new Map();factor(u,f);
+         check(q,delta,[v,...Array.from(f,([p,e])=>p**BigInt(e))],true);
+       }
+     }
+   } else {
+     const f=new Map();for(const a of factors)factor(a,f);
+     const entries=[...f];
+     function walk(i,q,primary){
+       if(i===entries.length){check(q,delta,primary,false);return}
+       walk(i+1,q,primary);
+       if(primary.length===d/2)return;
+       const [p,e]=entries[i];
+       for(let j=1,v=p;j<=e;j++,v*=p)walk(i+1,q*v,[...primary,v]);
+     }
+     walk(0,1n,[]);
+   }
+ }
+ console.log({d,maxDelta:String(maxDelta),stats});
+}
+for(const d of [6,8,10,12])trial(d);
 ```
 
-This does not exclude bases with more distinct prime factors.
+The checks do not exclude bases with more distinct prime factors.
