@@ -349,3 +349,4 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - [Integral golden Petersen gain and exact odd-field dimension](harmonic_petersen_integral_golden_gain_exact_odd_field_dimension_20261210.md): the six-dimensional cycle lattice is rank three over golden integers, with cycle-safe reduction at every prime including 5.
 - [Petersen's exact binary extension gain dimension](harmonic_petersen_golden_gain_binary_extension_exact_dimension_20261210.md) — a single primitive fifth-root block forces six slots over odd-degree binary extensions; three suffice over even-degree extensions. Six circuit orbits give the integral unit certificate.
+- [S-unit bypass extremizer rigidity and sign-stable budget](harmonic_bypass_sunit_extremizer_rigidity_and_sign_stable_budget_20261210.md) — unique binary maximum, all ternary-rail maximizers obtained by fusion, and three extremal sign-stable width-four arrangements.
