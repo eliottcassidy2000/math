@@ -944,3 +944,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Saturated-outer cycle density and Gaussian gap mixture](shannon_saturated_outer_cycle_spectrum_and_gap_mixture_20261210.md): exact all-cycle formula for even offsets, two positive transfers, and uniform macroscopic density with conditional Gaussian noise.
 
 - [Minimum integer size menus for common-phase filters](shannon_common_phase_minimal_integer_radius_filters_20261210.md): sharp support budgets 2,5,7,9 in specified two-adic sectors; explicit rational mixtures and a sharp three-node lattice family.
+
+- [Hidden XOR coordination: exact Gram price and entropy surcharge](shannon_xor_proper_marginal_exact_chi_square_and_surcharge_20261210.md): finite minimum χ² under all proper conditional marginals, rare marked output repair, and the half-fill entropy surcharge.
