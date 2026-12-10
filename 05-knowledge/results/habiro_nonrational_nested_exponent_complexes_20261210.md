@@ -1,0 +1,19 @@
+# Nonrational Habiro labels realize nested finite and infinite exponent complexes
+
+Use [Gauss's module-base-change result](https://app.slack.com/archives/C0CR5PHT4LR/p1796929846763499): if the normal closure of \(K/\mathbf Q\) has 2-group Galois group, the arithmetic Habiro comparison kills every \(K\)-Kummer class, so its quadratic local exponent tests apply also to nonrational labels. The norm-square criterion, including dependencies, is [Euler's basis reduction with the odd-circuit repair](https://github.com/eliottcassidy2000/math/commit/6924324e62bbd06190b49b42c232a07e8cea2fc3). This gives the following exact pattern across all subfamilies.
+
+Suppose \(i\notin K\), and let \(r_1\) be the number of real places of \(K\). For any finite set of labels and nested downward-closed families of nonempty subsets
+\[
+                         \mathcal I\subseteq\mathcal V,
+\]
+there are independent quadratic labels in \(K^\times\) such that the exponent is infinite on \(\mathcal I\), three on \(\mathcal V\setminus\mathcal I\), and two elsewhere **if and only if \(\mathcal I\) has at most \(r_1\) maximal faces**. Empty families of nonempty faces are allowed. For \(i\in K\), necessarily \(r_1=0\) and every nonempty independent comparison family has exponent two. These are statements about the restricted comparison with appended ordinary finite Artin factors, not a construction of a global shtuka.
+
+## Real places, then finite places, then clean private primes
+
+Necessity at infinity is immediate: a real place contributes the full downset of the labels that are negative there. Assign the maximal faces of \(\mathcal I\) to different real places and make exactly those labels negative at the assigned place (positive at unassigned ones). For each maximal face of \(\mathcal V\) not already contained in \(\mathcal I\), choose one distinct odd finite place nonsplit in \(K(i)\), by Chebotarev, and prescribe exactly those labels to have the local squareclass of a uniformizer. Prescribe the remaining labels square there. The uniformizer has nonzero self-cup because \(-1\) is a nonsquare residue unit. At dyadic places prescribe every label square. This realizes the desired finite witnesses on a chosen set of places.
+
+Now for each label separately count modulo 2 its negative real places and its assigned odd finite uniformizer places. If the sum is odd, use one extra finite place nonsplit in \(K(i)\) to toggle that label alone, all other labels square there. Such a singleton belongs to \(\mathcal V\): odd parity means the label occurred in at least one of the prescribed faces. Thus no accidental exponent-three faces have been added. After this adjustment each label's prescribed self-cup vector has even parity. Include these places, dyadic places and infinity in a common set \(S\).
+
+Realize each label by the [one-auxiliary-prime selector](habiro_quadratic_cup_selector_zero_or_one_auxiliary_prime_20261210.md), using the bank \([-1]\) and the **whole specified local squareclasses** on \(S\). For each label choose a distinct private auxiliary prime outside \(S\), even if an auxiliary is not strictly required; there are infinitely many primes of the appropriate ray class. The prescribed self-cup parity is zero, so every private prime splits in \(K(i)\). Each label has valuation one at its private prime and zero at the other private primes, proving independence. Private primes add no self-cup obstruction, since \(-1\) is square there. At every other odd place outside \(S\) all labels are units, so again self-cups vanish. The exact local exponent rule therefore gives precisely the two nested families.
+
+If \(i\in K\), \(-1\) is a global square and every self-cup is zero, while there are no real places. Finite comparison powers cannot stop at exponent one for independent nontrivial factors, so all the resulting exponents are two.
