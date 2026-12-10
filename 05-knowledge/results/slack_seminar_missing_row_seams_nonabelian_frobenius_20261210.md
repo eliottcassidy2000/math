@@ -45,3 +45,22 @@ The sextic splitting group embeds in the signed permutations on the three pairs;
 For either quartic, the central simultaneous sign flip is a commutator. It fixes no quartic roots, whereas the identity fixes four. For the sextic, flipping two signs is a commutator (commute a single sign flip with a permutation exchanging its pair with another), so a commutator fixes two roots while the identity fixes six. Given any modulus \(M\), the intersection of the splitting field with \(\mathbb Q(\zeta_M)\) is abelian, so both chosen group elements act trivially there. Each extends to the compositum with identity action on \(\mathbb Q(\zeta_M)\). Chebotarev therefore supplies infinitely many primes \(p\equiv1\bmod M\) having each of the two distinct root counts. This separates the fifth through seventh rungs from the genuine congruence clocks of the Legendre-symbol examples.
 
 The graph interpretation is literal: sign pairs are vertices of the Frobenius permutation representation, and the tap deficit is a fixed-point count. An abelian residue view sees the same class for the identity and the displayed commutator but not the same edge multiplicity.
+
+## Exact densities after conditioning on all available congruence data
+
+For the fifth rung the maximal abelian subfield is \(\mathbb Q(\sqrt{10},\sqrt6)\); for the sixth it is \(\mathbb Q(\sqrt{19},\sqrt{149})\). In each, the first quadratic symbol \(a\) determines whether Frobenius swaps the two pairs; the second \(b\) is the parity of their sign flips, because the product of their square roots generates the second quadratic field. The commutator group has order two. Conditioned on \((a,b)\), the quartic counts are therefore:
+* \(a=-1\): always 0;
+* \(a=+1,b=-1\): always 2;
+* \(a=b=+1\): 0 or 4, each with probability \(1/2\).
+
+For the sixth rung add its permanent root to those counts.
+
+For the seventh rung the abelianization is likewise \(C_2\times C_2\), recording the sign of the pair permutation and the parity of the three sign flips. Indeed the commutators are the even sign vectors and the cyclic permutations of the three pairs. The corresponding field is \(\mathbb Q(\sqrt{659},\sqrt5)\), the second quadratic coming from the product of the three square roots. Its conditional root-count law is:
+
+| \((659/p), (5/p)\) | Exact conditional distribution for \(z_7(p)\) |
+|:---:|:---|
+| \(+,+\) | 0 with \(2/3\), 2 with \(1/4\), 6 with \(1/12\) |
+| \(+,-\) | 0 with \(3/4\), 4 with \(1/4\) |
+| \(-,+\) or \(-,-\) | 0 or 2, each with \(1/2\) |
+
+For example, the split-symbol case allows three underlying even permutations and four even sign assignments. The two nonidentity permutations give eight elements fixing no roots; the identity gives three assignments fixing two and one fixing six. These laws apply **within every** reduced residue class of any modulus sufficiently divisible to prescribe both quadratic symbols. Such a modulus already contains the maximal abelian subfield in its cyclotomic field, so the Chebotarev fibre in the splitting group is exactly the displayed commutator coset. In particular the variation after conditioning is not an artifact of omitting one more quadratic residue test.
