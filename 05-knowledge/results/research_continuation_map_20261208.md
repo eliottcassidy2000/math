@@ -871,3 +871,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [MRB zero transport: digamma and geometric shifts](mrb_euler_zero_transport_digamma_geometric_shift_20261210.md): paired saddle errors resolve a starting-index ratio exp(ψ(c)−ψ(b)); geometric Euler tails move actual interpolation roots by −2+o(1).
 
 - [Conductor sign repair needs only the smallest tight prefix](habiro_conductor_arbitrary_mixed_allocation_rooted_forest_20261210.md): rooted forest solves mixed allocations; strict clique uncrossing yields a single minimal prefix determining all useful sign flips.
+
+- [Fractional monitoring of the Petersen Borsuk footprint](borsuk_fractional_petersen_footprint_rotation_20261210.md): failure requires two flagged marks; fractional cover improves the shell bound to five charges, pushing the 4D squared-radius increment to 1.5·10⁻⁵.
