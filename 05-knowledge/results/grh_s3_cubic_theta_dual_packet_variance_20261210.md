@@ -35,3 +35,28 @@ The final term restores the omitted frequency zero. By Cauchy its relative size 
 The local first coefficients of the square mean Euler series are traces of \(V\otimes V\), where \(V\) is the standard two-dimensional representation of \(S_3\). Since \(V\otimes V=1\oplus {\rm sgn}\oplus V\), dividing that Euler series by \(\zeta(s)L(s,\chi_{-23})L(s,V)\) leaves an Euler product of \(1+O(p^{-2\Re s})\) at good primes and a holomorphic finite correction for \(\Re s>1/2\). At 1 all local ratios are positive; \(L(1,V)\) is positive by the Dedekind residue quotient, so the residue \(\kappa\) is positive. The mean square asymptotic follows by Wiener–Ikehara on this nonnegative Dirichlet series, and smooth summation yields \(\sum_n|u_n|^2\sim \kappa Y\int|W(v)|^2dv\) for nonzero \(w\). Since \(Y\to\infty\) throughout the range, the error is uniform in \(q\). Finally radial Euclidean Parseval gives \(\int_0^\infty|W(v)|^2dv=\int_0^\infty|w(v)|^2dv\). Substituting \(Y\) and the Poisson coefficient produces the boxed constant.
 
 This is an actual signed energy calculation on the standard nonabelian row, not a reformulation of GRH. It explains both why very large rational charts do not destroy lattice cancellation for typical residue classes and why a square-root variance alone still does not control the single prime-deficit row or the remaining long-long logarithmic-derivative block.
+
+## Composite moduli: the conductor layers restore the same constant
+
+For every **odd composite or prime modulus** \(Q\) prime to 23 in the same range \(X^{1/2+\epsilon}\le Q\le X^{1-\epsilon}\), the boxed asymptotic remains true when summed over **all** residue classes \(c\bmod Q\). This is stronger than using a single largest coprime layer; the smaller additive conductors also contribute, with exact weights.
+
+Take additive Fourier transform in \(c\). For \(s\bmod Q\) of exact additive conductor \(d\mid Q\), the quadratic Gauss computation and Poisson in the same normalization give the transform of \(S_c\) at \(s\) as
+\[
+ \frac{2X\chi_d(-23)}{\sqrt{23}\,d}
+   \sum_{n\ge1} a(n) W(n/Y_d)e_d(-\overline{s'}n/23),
+ \qquad s'=s/(Q/d),\quad Y_d=23d^2/(4X),
+\]
+using the trivial character and trivial phase for \(d=1\). Here the binary Gauss factor at odd composite \(d\) still has magnitude \(d\) and sign \(\chi_d(-23)\) on each unit frequency by the prime-power formula/CRT. The formula is directly for the additive twist of the two lattices: its zero dual shell cancels. Finite Parseval on \(c\) now separates different primitive conductors exactly, with overall factor \(1/Q\).
+
+For \(d>X^{1/2+\epsilon/2}\), truncate the dual sequence at \(T_d=Y_d X^{\epsilon/2}\ll d X^{-\epsilon/2}\), again with negligible total error. In the squared moment over units modulo \(d\), use \(\mathbf1_{(s',d)=1}=\sum_{e\mid(s',d)}\mu(e)\). The \(e\)-piece before its sign is \((d/e)\) times the sum of squared masses in classes mod \(d/e\). If \(d/e\ge T_d\) these classes have no collisions at all. Otherwise each class has at most \(1+T_d/(d/e)\) terms, so the whole piece differs from its diagonal by at most \(O(T_d)\sum|u_n|^2\), by Cauchy. We obtain
+\[
+ \sum_{s'\bmod d}^{*}\left|\sum_n u_ne_d(-\overline{s'}n/23)\right|^2
+   =\big(\varphi(d)+O(\tau(d)T_d)\big)\sum_n|u_n|^2 .
+\]
+Inversion on units and multiplication by \(-1/23\) do not affect the average. The errors summed over \(d\mid Q\) are \(o(X)\) after Parseval and normalization (\(T_d/d\ll X^{-\epsilon/2}\), with divisor counts subpolynomial).
+
+For the remaining \(d\), use the full additive Fourier average to bound the unit average by \(O_w(dY_d)\). Indeed \(Y_d\ll d\), so the weight sum in each class mod \(d\) is \(O(1)\) and weighted Cauchy followed by \(\sum_{n\le v}|a(n)|^2\ll v\) gives a total squared shell mass \(O(Y_d)\), also when \(Y_d<1\) by rapid decay. The corresponding contribution is \(O(Xd/Q)\), and hence \(o(X)\) for the small conductors since \(Q\ge X^{1/2+\epsilon}\). The large conductors have uniform diagonal asymptotic because \(Y_d\to\infty\); after the exact radial Parseval normalization their main terms are
+\[
+ \kappa X\left(\int |w(u)|^2du\right)\frac{\varphi(d)}Q .
+\]
+They sum to the original constant since \(\sum_{d\mid Q}\varphi(d)=Q\) and the small-conductor weights are negligible. For composite \(Q\) no claim is made here that dropping every nonunit residue preserves the same constant.
