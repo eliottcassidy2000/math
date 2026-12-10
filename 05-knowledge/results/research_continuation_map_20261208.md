@@ -714,3 +714,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Inverse profile of primitive wild-cover lines](absolute_habiro_wild_marked_line_inverse_profile_20261210.md): two coordinate stabilizers read the full multiplier budget, all marked lines recover lift powers up to common unit, and one named commutator comparison restores that scalar. Exact line histograms include the quadratic dyadic carry.
 
 - [Pollock many-target expansion via higher-order short banks](pollock_sparse_bank_many_target_plunnecke_expansion_20261210.md): a growing sum-uniqueness order is compatible with spacing and deletion tolerance. Common fully missed targets force |E| ≥ m^(1−1/j) binom(k+j−1,j)^(1/j), by Plünnecke growth, not a pointwise representation proof.
+
+- [Stable Pollock B₃ residual obstruction and sharp first gap](pollock_b3_residual_stability_and_first_gap_20261210.md): relative to km−binom(m,2), small defect forces a dominant negative translate, and for 64≤m≤k the first positive excess is exactly m−2 in the additive model.
