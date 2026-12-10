@@ -19,7 +19,7 @@ length L. First allow all odd addresses a whose signed residue
 `b=mn a mod M` satisfies `|b|<D`. There are D such addresses,
 since mn is odd and the signed interval contains D odd residues.
 To recover the actual varying deleted set, omit the two addresses
-with `a≡±1 mod L), by
+with `a≡±1 mod L`, by
 [the one-deletion fibre law](riemann_lrc_one_fibre_bit_decoder_20261210.md).
 All other contributions to the query count are known and common.
 
