@@ -45,3 +45,24 @@ This is the second carry constraint. The hypothesis \(7E\ge2M+2\) is exactly \(E
 For any \(p\mid F_n\), \(2\) has exact multiplicative order \(2^{n+1}\) modulo \(p\). In the cyclic group \(\mathbb F_p^\times\), \(2\) is a \(2^{E-(n+1)}\)-th power exactly when \(v_2(p-1)\ge E\). If condition 2 holds, choose such roots modulo all the primes. The derivative of \(X^{2^{E-(n+1)}}-2\) is nonzero at each root because the primes are odd and the root is a unit; Hensel lifting and CRT give the single root modulo \(N\) in condition 3. The implication back is immediate by reduction. Since a prime \(N\) itself has \(v_2(N-1)=M\ge E\), this proves the equivalence.
 
 For \(F_5\) the certificate asks for \(E=10\), i.e. four split steps above conductor exponent 6; its two marked factors both stop after one. In general the budget is about \(2M/7\), rather than \(M/3\) for a single carry and \(M/2\) for a simple lower bound on the smallest prime factor. The saving uses the fact that the remaining cofactor in \(N-1\) is itself a pure power of two. It does not follow merely from bounded height of the mark.
+
+
+## A third carry improves the sufficient scale to three-elevenths
+
+The same equivalence actually holds with
+\[
+E=\max\bigl(n+1,\lceil(3M+5)/11\rceil\bigr).
+\]
+Only sufficiency of universal splitting needs attention. If \(3E>M\) use the first carry, and if \(E\ge2j+2\) with \(j=M-3E\), use the original second carry. The intervening value \(E=2j+1\) would give \(M=7j+3\), impossible for a power of two modulo 7. Thus assume \(E\le2j\). Write \(B=2^j\), and define the next small integer
+\[
+b_0=ac-B=(a^2-c)/D.
+\]
+We have \(c\le B<D\) under \(2E\ge3j+5\), so \(b_0\ge0\). Equality would again give \(a^3=B\), impossible. Consequently
+\[
+1\le b_0<4B^2/(Dc^2),\qquad c^2<4B^2/D.
+\]
+Substituting \(ac=B+b_0\) back into the second carry yields the **third carry**
+\[
+D\bigl(b_0c^2-2^{2j-E}\bigr)=2Bb_0+b_0^2-c^3.
+\]
+The right side is positive: \(c^3<2^{3+3j-3E/2}<2B\). It is also strictly less than \(D\): the ratios of the first two terms to \(D\) are bounded, respectively, by \(2^{3+3j-2E}\le 1/4\) and \(2^{4+4j-3E}\le 2^{-(j+7)/2}\). This contradiction proves the improvement, since \(11E\ge3M+5\) is exactly \(2E\ge3j+5\). The \(F_5\) example still requires the same four split steps; for large \(n\) the leading length coefficient changes from \(2/7\) to \(3/11\).
