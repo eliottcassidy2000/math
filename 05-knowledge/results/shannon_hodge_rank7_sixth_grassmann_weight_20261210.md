@@ -1,0 +1,26 @@
+# The sixth generalized weight of the binary Grassmann code C(3,7) is 8960
+
+This closes [Euler's 8768–8960 bracket](https://app.slack.com/archives/C0CR5PHT4LR/p1796936609465599) for six independent degree-four obstruction tests in the rank-seven surface-conic Hodge encoding. It is a statement of exterior-code theory, not a Brauer realization or a Hodge conjecture result.
+
+By volume duality work with a six-dimensional subspace C of Λ³V on V=F₂⁷. Its support is evaluated on the 3-planes in V*. The [Kaipa–Pillai scalar spectrum](https://arxiv.org/abs/1203.0290) gives weight 4096 for the nonzero decomposable vectors, and at least 5120 for each other nonzero vector. Denote by D the decomposable vectors in C (zero not counted). If |D|≤35, each active coordinate is hit by exactly 32 words, so
+```
+|support C| ≥ [35·4096 + 28·5120]/32 = 8960.
+```
+
+## Localize a putative larger set of decomposable words
+
+Suppose |D|≥36. A six-dimensional decomposable space cannot exist: pairwise intersecting-in-a-plane supports of decomposable 3-vectors then either share a common 2-plane, giving dimension at most 5, or lie in a common 4-space, giving at most 4. This is also the decomposable-subspace theorem of [Ghorpade–Patil–Pillai](https://www.math.iitb.ac.in/~srg/preprints/Decomposable-ffa.pdf). Choose a nondecomposable β∈C. Partition the 64 words into pairs under translation by β; at least |D|−31≥5 pairs have both words in D, since the pair {0,β} has neither.
+
+Two summands of such a pair cannot meet in a 2-plane (their sum would be decomposable). If they have disjoint 3-planes, β has supporting dimension six and that disjoint split is unique. Indeed on its six-dimensional support U⊕W the covectors whose contraction with β is zero or decomposable are exactly U⊥∪W⊥: a covector nonzero on both produces a sum of two 2-vectors on disjoint spaces, of rank four. The two maximal three-dimensional linear pieces of that union recover the unordered split. Supporting dimension here is intrinsic, the span of all double contractions. Thus β must have a split with intersection a line ℓ. In that case β has supporting dimension five and normal form ℓ∧η for η of rank four on the quotient. The line ℓ is unique: it is the kernel of v↦v∧β (on the four symplectic directions wedging with η is injective; the remaining exterior directions are separate). So every two-decomposable split of β uses that same line.
+
+Put C_ℓ=C∩(ℓ∧Λ²V), k=dim C_ℓ. The five pairs give at least ten distinct nonzero elements inside C_ℓ, so k≥4. If k=6, every word has the common linear factor. Under the quotient, C is a six-dimensional code of alternating 2-forms on F₂⁶. Each 2-plane of the kernel of ℓ extends to sixteen 3-planes transverse to it, all giving the same evaluation. Consequently its support is 16 times that of the induced C(2,6) code. The [rank-six table](https://github.com/eliottcassidy2000/math/commit/63b6ce1a4bd62de80119fe9a7b3692a486377acf), using the Grassmann weight hierarchy, gives d₆(C(2,6))=560, proving the target.
+
+## The k=4 and k=5 coset bounds
+
+Identify C_ℓ with a k-dimensional space S⊂Λ²(V/ℓ). In a nonzero coset of C_ℓ in C, a decomposable word must project to the one fixed nonzero three-vector in Λ³(V/ℓ), hence to one fixed 3-plane U. The decomposable lifts of that word are graphs of linear maps U→ℓ. Their difference space is Λ²U inside the factor chart, so the coset holds either no decomposable word or exactly 2^dim(S∩Λ²U), at most eight.
+
+* **k=4.** If S contains no Λ²U, each of the three other cosets contributes at most four, giving at most 15+12=27. If S contains such a Λ²U (dimension three), it has at most 11 nonzero decomposables: seven there and at most four in its one other coset. For the latter assertion, start with a decomposable representative with support plane T not contained in U. If T∩U=0, adding a nonzero Λ²U word gives rank four. If T∩U is a line, the added decomposable planes must contain that line, and there are three, plus the zero addition. Thus |D|≤11+3·8=35.
+* **k=5, all nonzero S decomposable.** Its support planes share a common line (the other decomposable family lies in a fixed 3-space and has dimension at most three). Hence dim(S∩Λ²U)≤2, and |D|≤31+4=35.
+* **k=5, S not decomposable.** Pair S by a nondecomposable two-vector. A rank ≥6 two-vector has no split into two rank-two vectors; a rank-four vector has exactly ten unordered decomposable splits in the ambient space. In its four-dimensional symplectic support the decompositions correspond to a symplectic two-plane and its orthogonal complement. There are 15·8/6=20 such planes (count ordered symplectic pairs), or ten complementary pairs. Of the sixteen translation pairs in S, the zero/translation-vector pair is empty and at most ten are double. Thus S contributes at most 25 decomposables, and C contributes at most 25+8=33.
+
+These cases contradict |D|≥36 except in the common-factor case, where the weight bound is already proved. Finally the factor case attains 16·560=8960 by choosing a six-dimensional minimum-support subcode of C(2,6), or using Euler's explicit shared-two-factor star plus one word. The geometric conclusion is necessary only: six independent Hodge defect functionals force at least 8960 index-four planes out of 11811. Equality in the code does not assert a surface realizing the flag arrangement.
