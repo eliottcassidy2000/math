@@ -1,6 +1,6 @@
 # Exact smoothing of the 3-adic cube laws under convolution
 
-December 10, 2026. [Gauss's four onto cube laws](https://github.com/eliottcassidy2000/math/commit/2fd29fde7e6befefd89055d331deb0e49f52693e) have the same support but different single-law energy. Adding independent outputs gives an exact regularity hierarchy and a mixed example where **two individually spiking densities produce a dip** at the common center.
+December 10, 2026. [Gauss's four onto cube laws](https://github.com/eliottcassidy2000/math/commit/2fd29fde7e6befefd89055d331deb0e49f52693e) have the same support but different single-law energy. The general [p-phase theorem](wild_prime_power_density_sharp_phase_regularity_20261210.md) independently gives the regularity thresholds. The convolution calculation below gives an exact finite histogram, a scale-by-scale identity, and a mixed example where **two individually spiking densities produce a dip** at the common center.
 
 Let μ₁,…,μₘ be any of those normalized output laws, with m≥2, allowing repeated or distinct types and unit rescalings. Write each renewal as
     μ_i=g_i λ + (1/27) σ_* μ_i,
