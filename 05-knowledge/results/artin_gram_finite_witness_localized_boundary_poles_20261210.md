@@ -41,3 +41,15 @@ the \(2N\)-th Gram order is guaranteed to fail whenever
 At small \(\delta\), the sufficient order is \(O(\delta^{-1}\log(\|\nu\|_{\rm TV}/b+2))\), rather than the \(\delta^{-2}\) scale of taking powers of the one-step factor \((1+\bar\xi w)/2\). The polynomial is an explicit certificate, not just an existence argument. If one only wants to recover the signed mass rather than bound the first failure, normalized geometric vectors give the Fejér approximate identity and recover the mass by its pointwise limit.
 
 These two mechanisms preserve the interpretation of the entries as prime-power filters. They clarify which loss a single perspective can never see: off-line failures already create pairwise growth, while an isolated negative on-line mass is naturally a localized many-coordinate measurement. No assumption of holomorphy was used in the signed boundary argument beyond the stated absence of off-line zeros and poles.
+
+
+## Exact minimax property when only the gap is known
+
+The Chebyshev certificate is not just of the right asymptotic order. Among polynomials of degree at most \(2N\) normalized by \(P(\xi)=1\), its supremum modulus on the complement of the gap is exactly minimal:
+\[
+\inf_P\sup_{\operatorname{dist}(w,\xi)\ge\delta}|P(w)|
+=\frac1{T_N^{\rm Ch}(x_0)}.
+\]
+Rotate to \(\xi=1\). For any proposed \(P\), center its powers by forming \(w^{-N}P(w)\), and average the real parts at \(w=e^{i\vartheta}\) and \(w=e^{-i\vartheta}\). This does not increase the supremum bound, keeps the value one at the center, and yields a real polynomial of degree at most \(N\) in \(x=\cos\vartheta\). The allowed interval is \([-1,c]\). After the affine rescaling used above, the ordinary Chebyshev alternation gives the exact optimum for a polynomial normalized at \(x_0>1\). To see it directly, a strictly better bound would force the difference from the normalized Chebyshev polynomial to have alternating signs at its \(N+1\) extrema, hence at least \(N\) distinct interval zeros plus its normalization zero at \(x_0\), impossible for degree \(N\).
+
+Accordingly, if one knows only a negative mass, a gap, and an upper bound on positive mass, this polynomial is the best way at its degree to minimize the worst possible *uniform leakage* into other atoms. Knowledge of particular atom locations could permit a smaller witness; no optimality over that more informed task is claimed.
