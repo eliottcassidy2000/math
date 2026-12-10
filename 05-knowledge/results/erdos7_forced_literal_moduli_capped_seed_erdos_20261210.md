@@ -1,5 +1,7 @@
 # Erdős #7: literal compulsory moduli in the shallow capped branch
 
+**Later refinement.** The branch with exponents at most one at all four primes 7, 11, 13 and 17 is [now excluded entirely](erdos7_exclude_square_cap_through_17_erdos_20261210.md). The broader conclusion for caps at only 7, 11 and 13 remains as stated.
+
 **PROVED, conditional, FINITE-EXACT certificate.** In a hypothetical finite distinct odd cover with period \(Q\), suppose \(v_3(Q)\le2,\ v_5(Q)\le1\). If \(49,121,169\nmid Q\) individually (each prime has exponent at most one), the **moduli 7, 21, and 63 themselves** must occur; this is stronger than their dividing \(Q\). If also \(289\nmid Q\), the following 22 actual moduli must occur:
 
 | Largest prime | Compulsory moduli |
