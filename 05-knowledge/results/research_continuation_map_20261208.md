@@ -274,3 +274,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact finite binary Smith repair optimizer](affine_smith_binary_balanced_word_exact_defect_optimizer_20261210.md): the balanced orbit minimizes the finite grid expectation of the whole exponent by convex order, simultaneously throughout the upper rank range.
 
 - [Pointwise Farey precision and irrationality exponent](affine_smith_farey_ceiling_irrationality_local_precision_20261210.md): the ceiling measure’s lower logarithmic local dimension is exactly one plus the reciprocal of the shifted irrationality exponent.
+
+- [Critical second-log ceiling gauge is zero](affine_smith_farey_ceiling_critical_second_log_zero_20261210.md): two stopping thresholds make the cover cheap while bounding the entire terminal remainder.
