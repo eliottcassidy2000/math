@@ -1,0 +1,43 @@
+# Erdős #25: descending rainbow stops through higher shared faces
+
+**Proved.** Partition the primes into disjoint coordinate blocks. A rule of modulus \(q\) uses at most \(r\) blocks, and activates at \(n\ge q\). Suppose the distinct exact block supports of rules intersect in at most \(k\) blocks. For each nonempty block set \(F\) of size at most \(k\), assume **all projected moduli of rules whose supports contain \(F\) form a divisibility chain**. Finally assume either bounded residue multiplicity per modulus and one divisibility chain of factors in each individual block, or a uniformly finite number of divisibility chains of full moduli per exact support (arbitrary residue multiplicity).
+
+Then the activated union has natural density equal to the full Haar union. In the second case no bound is imposed on actual prime rank, nor on the number of primes in a shared face. In particular, with fixed one-factor per coordinate block one can use arbitrary block supports of bounded size and arbitrary residues: distinct supports automatically intersect in at most \(r-1\) blocks. This extends [one-block rainbow stopping](erdos25_two_prime_moduli_directional_stopping_erdos_20261210.md); the unrestricted [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25) remains open.
+
+## 1. Induction with a fixed rainbow coloring
+
+First suppose the blocks have \(K\) colors and every support is rainbow. Prove the result by induction on \(k\), simultaneously for all bounded ranks and both counting hypotheses. The base \(k=0\) has disjoint exact supports. If the sum of their Haar event masses diverges, independence forces full coverage; if it converges, the supportwise reciprocal estimate below proves natural finite-prefix approximation.
+
+Write \(A_S\) for the Haar union of the **currently unpromoted** rules at an exact support \(S\), and \(\alpha_{S,F}(x_F)=\Pr(A_S\mid x_F)\) for \(F\subseteq S\). Descend through face sizes \(s=k,k-1,\ldots,1\). At the start of level \(s\), for each larger possible shared face \(F\) there is a pointwise bound
+\[
+             \sum_{S\supseteq F}\alpha_{S,F}(x_F)\le T_{|F|}.
+\]
+For \(s=k\) this is vacuous. Put \(B_s=1+2^r\max_{s<j\le k}T_j\), where the empty maximum is zero.
+
+**Conditional large load forces a hit.** Fix a face \(G\) of size \(s\) and the coordinate address \(x_G\). In a finite subfamily of its incident exact supports, let \(W=\sum_{S\supseteq G}\Pr(A_S\mid x_G)\). Two groups whose intersection is exactly \(G\) are conditionally independent. If their intersection is a larger \(F\), their joint probability conditional on \(x_G\) is the conditional average of \(\alpha_{S,F}\alpha_{S',F}\), since their remaining coordinates are disjoint given \(x_F\). Sum ordered pair contributions by \(F\):
+\[
+ \sum_{S\cap S'=F}\Pr(A_S\cap A_{S'}\mid x_G)
+ \le \mathbb E\!\left[\left(\sum_{S\supseteq F}\alpha_{S,F}\right)^2\Bigm|x_G\right]
+ \le T_{|F|}\sum_{S\supseteq F}\Pr(A_S\mid x_G).
+\]
+All sums here run over the selected finite support family. Each support has at most \(2^r\) possible faces. The variance of the conditional hit count is therefore at most \(B_s W\), and the no-hit probability is at most \(B_s/W\). By finite approximation this applies to infinite finite-load families as well, and infinite load forces a hit almost surely.
+
+**Stop in the common projection chain.** For each \(G\) of size \(s\), use its stipulated chain of projected moduli as a filtration of the \(G\)-coordinate product. At a given prefix count only those incident rules whose \(G\)-projection belongs to that level or earlier, and sum their conditional support masses. Stop at the first prefix where this load exceeds \(T_s\). The stopping prefixes for this \(G\) are disjoint. Add them as activated gates, and remove every current rule extending one of the gates. This never loses an activated hit: the gate modulus divides the old one. After removal, for every \(x_G\) the remaining load is at most \(T_s\), by comparison to the level preceding its first stop, or by monotone convergence if there is no stop. Previously obtained larger-face bounds cannot increase.
+
+**Pay once per color set, not once per face.** A gate of type \(c\) uses exactly a set \(c\) of \(s\) colors. Condition on all blocks of these colors. Any incident rainbow support at a chosen stopped \(G\) then sees only \(x_G\) among those coordinates; its other coordinates are all outside those colors. Choose one stopped \(G\) of this type measurably from these coordinates if there is one. The conditional estimate above says that a point inside the gate but outside the original Haar union has conditional probability at most \(B_s/T_s\). Thus the entire level contributes excess Haar mass at most \(\binom Ks B_s/T_s\). Choose the finite thresholds in descending order to make the sum of these error bounds less than any given \(\varepsilon>0\).
+
+## 2. The upper cover itself has natural density
+
+The gate family produced at one level \(s\) has exact supports of size \(s\) and maximum distinct-support intersection \(s-1\). Each exact gate support has its moduli in the single chain used to stop there. Each gate modulus is a projection of some current rule modulus; restriction to further faces therefore inherits the required chains from the original family. It follows by induction that each level's gate union has natural finite-prefix approximation. The gate groups need not be independent of one another for this use of the induction.
+
+In the final residual all possible nonempty overlap faces have bounded load. The same variance calculation, now starting with \(G=\varnothing\), gives \(\operatorname{Var}\le(1+2^r\max_j T_j)W\) for the unconditioned sum over a finite set of support events. If the remaining sum \(W\) is divergent, the residual Haar and natural densities are both one by finite approximation.
+
+Otherwise the remaining support masses are summable. In the bounded-multiplicity case the same-support estimate in [the one-block proof](erdos25_two_prime_moduli_directional_stopping_erdos_20261210.md) applies: block factors lie on their chains, so for \(m\le n\) the ratio \(\gcd(m,n)/n\) is at most \(2^{-\|j(n)-j(m)\|_1/2}\), with \(j\) the vector of block chain indices. The summed kernel gives \(\sum_{q\text{ at }S}1/q\), counted with residues, bounded by a uniform multiple of \(\mu(A_S)\). In the bounded-number-of-chains case, prune to disjoint maximal cylinders within each whole-modulus chain; every pruned rule is redundant under activation. The remaining reciprocal sum is again bounded by a uniform multiple of its support mass. Thus the residual activated family has natural finite-prefix approximation under either hypothesis.
+
+A finite union of families with natural finite-prefix approximation has the same property, by summing omitted-tail errors. The final residual and the finitely many gate levels therefore form a natural-density upper cover. Its Haar mass is at most the original Haar mass plus \(\varepsilon\). Finite original families give the matching lower bound; then send \(\varepsilon\) to zero.
+
+Finally remove the coloring exactly as in one-block stopping: color all blocks independently with \(K\) colors and restrict to rainbow supports. For each \(n\) with an original activated witness, a deterministically chosen witness is retained with probability at least \(1-\binom r2/K\). For every coloring the retained union has natural density at most the original Haar union mass. Averaging and bounded convergence give the upper density bound after \(K\to\infty\), and finite prefixes give the lower bound.
+
+## A case genuinely involving larger intersections
+
+Use disjoint groups of blocks, a fixed nonunit factor in each block, and all triples of blocks within each group. Put one distinguished prime in each block; allow all lifts of the zero residue modulo the product of the three distinguished primes. The block factors may include arbitrarily many extra primes, and the pools of distinguished primes can each have reciprocal mass comparable to one. The sum of the support-event masses over the triples then diverges. Every pair of blocks lies in many triple supports, so the one-shared-block theorem does not apply; actual moduli can have unbounded prime rank and residue multiplicity. The projection-chain requirement holds trivially here (one projected modulus per face). In other examples one can allow arbitrarily deep crossings between blocks that never occur together in a shared face. The requirement still excludes arbitrary crossing of exponent vectors on a shared multi-block face, which is the gap for this method.
