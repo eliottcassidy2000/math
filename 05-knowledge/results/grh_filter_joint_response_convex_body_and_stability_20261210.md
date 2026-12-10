@@ -1,0 +1,27 @@
+# Exact joint tangent body and sharp stability for near-shortest positive filters
+
+This extends [Euler's scalar price for recovering a signal](https://app.slack.com/archives/C0CR5PHT4LR/p1796908527764369) and the [anchored positive retuning](grh_paired_exact_filters_common_zero_and_sharp_window_20261210.md). Work with m frequencies sufficiently close to 1,…,m, the unique shortest packet μ* anchored on [0,L], and its real dual certificate H, positive except at the packet knots. Its endpoint zeros are simple and its interior zeros double. Let w be the mass at L and C=w|H'(L)|. No actual zero cluster or prime sign is asserted.
+
+## A joint response body, not separate coordinate bounds
+
+Choose any finite list z₁,…,z_d of Mellin arguments in the centered variable. For each f_j(t)=exp(z_j t), let U_j be its Hermite interpolant in the complex span of 1 and the marked sines/cosines, matching values at all knots, derivatives at the interior knots, and the derivative at L. This system is invertible: a homogeneous interpolant has zero constant coefficient by the exact quadrature, belongs to the one-dimensional dual space by its vanishing conditions, and vanishes since its derivative at L must be zero. Put R_j=f_j−U_j and write V(t)=(R_j(t)/H(t))_j on the interior away from the knots. The ratio extends continuously to the whole closed interval, by the specified vanishing orders, including value zero at L.
+
+For δ>0 let B_δ be the set of all complex response differences
+`δ^(−1)( ∫ f_j dμ − ∫ f_j dμ* )_(j=1)^d`
+over probability filters supported in [0,L+δ] and annihilating the prescribed frequencies exactly. Then, in real dimension 2d,
+`B_δ → C conv({0} ∪ {V(t):0≤t≤L})`
+in Hausdorff distance. In particular any simultaneous linear or nonlinear continuous scoring of the first-order vector can be optimized on this *one* body, not by independently attaining the separate scalar maxima.
+
+**Upper bound.** The common moments cancel the U_j differences; the optimal packet annihilates all R_j. The interval just beyond L contributes O(δ²) because each R_j and its derivative vanish there. On [0,L] the residual vector is the integral of V against the nonnegative measure H dμ. The total mass of this measure is at most Cδ+o(δ): H has zero mean and slope H'(L) at the edge, and the amount of probability in the extension is at most w+o(1). The latter follows uniformly from compactness and uniqueness of the optimum as δ→0. This places all responses in the stated convex body plus o(1).
+
+**Attainment.** Choose any finite convex combination of the interior V(t_i), with coefficients λ_i≥0 and sum at most one. Add mass ε_i≈δ C λ_i/H(t_i) at those points and retune the old packet using the anchored invertible Jacobian. The first-order endpoint displacement is Σ ε_i H(t_i)/C, by differentiation of the zero H moment; only the right endpoint contributes among the original knots. Take a common factor 1−√δ in the new masses so the O(δ²) terms cannot make the span too long, even when the coefficients sum to one. The normalized response tends to CΣ λ_i V(t_i), since the old contributions to the change in each R_j vanish to first order. Approximate any desired endpoint V by nearby interior values. Compactness of the limiting convex set gives uniform Hausdorff convergence (a finite ε-net suffices). By Carathéodory, at most 2d+1 generators from {0}∪V([0,L]) are needed in the limiting mixture. For a finite list of unprescribed Mellin arguments, each corresponding R_j is nonzero as an analytic function, so one interior t can recover them all at nonzero first-order amplitude.
+
+## The packet can be farther away than its response: sharp transport scale
+
+Let W₁ be the 1-Wasserstein distance on the anchored line, with transport cost |x−y|. Every exact filter supported in [0,L+δ] is O(√δ) from μ*. This estimate is sharp for m≥2; for m=1 the sharp scale is δ.
+
+For the upper bound, H bounds a positive constant times squared distance to the knot set on [0,L], from its simple and double zeros. The extension contributes at most δ² to that squared distance. The preceding H ledger yields expected squared distance O(δ). Project to the nearest optimal knot, incurring O(√δ) in W₁. This projected measure's first m complex moments differ from the optimal ones by O(√δ) by the uniform Lipschitz bounds. The square complex Vandermonde moment matrix on the optimal knots is invertible near harmonic, so its weights differ by O(√δ) too. For m=1 both zeros are simple, giving linear rather than squared distance in the same proof.
+
+For m≥2, split one interior optimal atom symmetrically into two equal nearby atoms separated by 2h, and let their common center and combined weight be the original unknown for that node. The exact constraints differ initially only by O(h²), so the same anchored implicit-function theorem restores them with all old parameters changing by O(h²). The interval widens by at most O(h²); both split masses stay positive and lie distance at least h/2 from the original knot set. Thus any transport to μ* costs Ω(h), and h proportional to √δ is possible. If m=1, add a small mass at a fixed interior location and retune; width increases linearly in the mass and that mass stays a fixed positive distance from the two original knots, giving Ω(δ).
+
+Thus Mellin responses at fixed arguments are first-order in the width slack even though the underlying filter can move at square-root scale. Both conclusions are analytic filter geometry, not a proof of any arithmetic sign.
