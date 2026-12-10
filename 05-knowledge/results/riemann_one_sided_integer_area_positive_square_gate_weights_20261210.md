@@ -69,3 +69,17 @@ and the inner sum evaluates by the usual first- and second-power formulas. So th
 ## The same one-sided test needs only square knots
 
 One can test the area at \(N=m^2\), \(m\) a positive integer, without loss. More generally any increasing knots with consecutive gap \(O(X^{5/8})\) suffice (for example \(\lfloor m^{8/3}\rfloor\) after discarding any repetitions). In fact \(D''(X)=E(X)+B=O(1)\) almost everywhere, and \(D'\) is absolutely continuous. On an interval of length \(h\), the error of linear interpolation between endpoints is therefore \(O(h^2)\). The interpolated value uses nonnegative coefficients, so it preserves one-sided bounds. At square knots \(h=O(\sqrt X)\), giving an unconditional interpolation cost \(O(X)\), strictly smaller than the RH target \(X^{5/4}\). At the larger stated gaps the cost \(O(X^{5/4})\) is still admissible. Thus this is a sparse discrete one-sided test, stated purely in terms of positive finite weights at marked knots.
+
+
+## Rational constants at the square knots
+
+The comparator at \(N=m^2\) can use only rational arithmetic without approximating \(\pi\). Define
+\[
+Z_2(m)=\sum_{j=1}^m j^{-2}+m^{-1},\qquad
+Z_4(m)=\sum_{j=1}^m j^{-4}+\frac1{3m^3}.
+\]
+Integral comparison gives \(Z_2(m)=\zeta(2)+O(m^{-2})\) and \(Z_4(m)=\zeta(4)+O(m^{-4})\): the difference between the omitted series and the tail integral is bounded by its first possible term. Thus the rational baseline
+\[
+\frac{8N^3}{45Z_4(m)}-\frac{N^2}{3Z_2(m)}
+\]
+differs from \(16N^3/\pi^4-2N^2/\pi^2\) by \(O(N)\), which is smaller than the allowable error. Combine this with the divisor formula above (only \(d\le m\)) to test the same one-sided envelope with \(O(m)\) rational summands and no exponential, prime count, or numerical value of \(\pi\). This is a positive-area counterpart of the seminar's [rational Möbius-tail comparator](riemann_one_sided_every_square_integer_mobius_comparator_20261210.md), not a replacement for its sharper signed tail.
