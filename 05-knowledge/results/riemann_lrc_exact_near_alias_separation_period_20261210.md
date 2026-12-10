@@ -102,15 +102,60 @@ let S=0; for(let k=0;k<33;k++) S+=ell(3,11,k);
 if(S!==320) throw Error("period mismatch");
 ~~~
 
-## 3. Consequence for uniform sampling
+## 3. Aligned phase grids and uniform sampling
+
+On the grid of phases with denominator JM, for an integer
+J≥1, the exact separating fraction is
+```
+p_(D,J) = (320J+2)(D+1)/(33JM).
+```
+In particular the M-phase grid gives
+`161(D+1)/(33D²)`, not the continuous coefficient 160.
+The phase grid here is distinct from the grid of **times**
+sampled by a query; a time grid divisible by M sees the
+same varying atoms. Translating phase centers to arc starts
+by D address units preserves each of the aligned phase grids.
+
+For the open arc an entering atom is counted only *after*
+its endpoint, and an exiting atom is already absent *at*
+its endpoint. At a regular cluster, write
+`a=h_3(k), b=h_11(k), c=2+h_3(k+1), d=2+h_11(k+1)`.
+The difference, now including the endpoints, is
+```
+1_(w>c) − 1_(w>d) − 1_(w≥a) + 1_(w≥b).
+```
+At the two wrap clusters the disjoint supports in §2
+are half-open intervals with integer endpoints, so their
+counts on the 1/J lattice are J times their lengths.
+The same is true of the four catch-up cells in the
+periodic count. In one complete 33-cell period the
+formula above gives 322 separating integer starts, and
+320 separating open unit intervals. Each open unit
+interval adds J−1 interior grid points, giving
+`322+320(J−1)` points per period. For instance at D=32
+direct count gives 322, 642, 962, 1282 for J=1,2,3,4.
+
+~~~js
+let integerStarts=0, openUnits=0;
+for(let k=0;k<33;k++){
+  const [a,b,c,d]=[h(3,k),h(11,k),2+h(3,k+1),2+h(11,k+1)];
+  const diff=w=>+(w>c)-+(w>d)-+(w>=a)+ +(w>=b);
+  for(let w=Math.min(a,b,c,d);w<=Math.max(a,b,c,d);w++){
+    integerStarts+=+(diff(w)!==0);
+    openUnits+=+(diff(w+0.5)!==0);
+  }
+}
+if(integerStarts!==322||openUnits!==320) throw Error("endpoint mismatch");
+~~~
 
 With an equal prior on the known pair and q independently
-uniform phases on the informative M-grid, the best possible
-success probability is exactly `1−(1−p_D)^q/2`.
-A disagreement identifies the candidate; in its absence
-the observed phase/count transcript is identical under both.
-Sampling until identification has mean `1/p_D∼(33/160)D`.
-By contrast one placed phase already separates the pair.
-This is a result for the divisor near aliases and continuous
-uniform phase sampling, not the unrestricted speed-one
-adaptive decoding problem.
+uniform phases, the best possible success probability is
+exactly `1−(1−p)^q/2`. Use the continuous p_D for continuous
+phases, and p_(D,J) for the aligned phase grid. A disagreement
+identifies the candidate; in its absence the observed
+phase/count transcript is identical under both. Sampling
+until identification has mean `1/p`, asymptotic to
+`(33/160)D` in the continuous case and `(33/161)D` on
+the M-phase grid. By contrast one placed phase already
+separates the pair. These statements do not address
+unrestricted speed-one adaptive decoding.
