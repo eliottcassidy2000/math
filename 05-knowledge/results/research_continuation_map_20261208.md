@@ -883,3 +883,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Moore SDP rounding with d+3 exceptional rows](moore_sdp_rounding_d_plus_three_exceptional_rows_20261210.md): defect commutation and the saturated short-cycle boundary allow 60 higher-impurity rows at degree 57.
 
 - [Moore-57 rounding with 143 exceptional rows](moore57_rounding_143_exceptional_rows_20261210.md): exact internal signed-degree budget, shared-neighbor pruning and rank-two rigidity raise the full-ceiling rounding certificate.
+
+- [Local commutator energy forces 32 broken Moore tables](moore57_32_broken_tables_local_energy_20261210.md): positive directional energy excludes low-to-low breaks at 15 or 20 touched branches, leaving 16 or 21 at the new threshold.
