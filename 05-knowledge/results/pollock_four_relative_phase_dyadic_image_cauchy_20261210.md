@@ -1,6 +1,6 @@
 # Relative four-tetrahedron phases: exact dyadic image and almost-all coverage
 
-December 10, 2026. The [three independently prescribed phases](https://github.com/eliottcassidy2000/math/commit/88f9545777b0badd0bfd2c431384648a51c31eaa) leave one independent slot to solve the congruence. If instead all four phases must translate together, there is a genuine dyadic obstruction. This describes it exactly and transfers the [saved-shift phase estimate](pollock_four_phase_saved_shift_cauchy_20261210.md). The open [Conjectures.io target](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral) is pointwise five-term coverage; the statement here is restricted and almost-all.
+December 10, 2026. The [three independently prescribed phases](https://github.com/eliottcassidy2000/math/commit/88f9545777b0badd0bfd2c431384648a51c31eaa) leave one independent slot to solve the congruence. If instead all four phases must translate together, there is a genuine dyadic obstruction. This independently reaches [Parmenides’s relative-offset image](https://app.slack.com/archives/C0CR5PHT4LR/p1796901745690979), with an explicit finite obstruction, and transfers the [saved-shift phase estimate](pollock_four_phase_saved_shift_cauchy_20261210.md). The open [Conjectures.io target](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral) is pointwise five-term coverage; the statement here is restricted and almost-all.
 
 Fix four offsets δ_i mod R=2^k. A common translation c prescribes phases c+δ_i. Let D=Σδ_i, Q=Σδ_i², C=Σf(δ_i) for f(x)=4x³−x, and write
      
@@ -19,6 +19,6 @@ To prove the second case, H′/2=6c²+3Dc+(3Q−1)/2 has odd derivative and affi
 
 ## A representative obstruction and the analytic transfer
 
-For offsets (0,0,0,1), H(c)=4c³+3c²+2c. Its values mod 8 lie in {0,1,4}. Thus the possible targets 3N mod 32 are {3,7,19}. In particular many targets satisfying the necessary phase equation mod 4 have no common translate even locally.
+For offsets (0,0,0,1), H(c)=4c³+3c²+2c. Its values mod 8 lie in {0,1,5}. Thus the possible targets 3N mod 32 are {3,7,23}. In particular many targets satisfying the necessary phase equation mod 4 have no common translate even locally.
 
 At fixed R and offsets, the candidate ordered phase vectors number at most R, one per possible translate. The per-vector summed squared relative error from the [saved-shift dyadic law](pollock_four_phase_saved_shift_cauchy_20261210.md) is O_ε(X^ε P^(3−1/20) R^(9/2)) with P=X^(1/3)/R. Sum over those at most R vectors: the count of eligible targets that lack a representation in at least one of their compatible translates is O_ε(X^(59/60+ε)R^(51/20)). In either parity, the eligible targets have uniformly positive proportion: the even case gives a class mod 4, and in the odd case the u+4+8Z₂ branch gives at least one class mod 32 (or its reduction for R<32). Thus for η<1/153 and R≤X^η, almost every eligible target has a representation in *every* one of its compatible translates for these offsets. This is uniform over the choice of a fixed offset vector, not simultaneous over all possible offset vectors.
