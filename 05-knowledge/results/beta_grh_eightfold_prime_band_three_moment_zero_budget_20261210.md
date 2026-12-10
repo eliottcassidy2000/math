@@ -64,7 +64,7 @@ const W=10n**18n,N=32768;
 function ceil(a,b){return (a+b-1n)/b}
 function subLog(a,b){let u=a,v=b, s=0n;for(let r=0;r<24;r++){s+=2n*W*u/(v*BigInt(2*r+1));u*=a*a;v*=b*b;}return s;}
 const L2=subLog(1n,3n);
-function logBounds(n){const m=Math.floor(Math.log2(n)),p=2**m;
+function logBounds(n){const m=31-Math.clz32(n),p=2**m;
 const l=BigInt(m)*L2+subLog(BigInt(n-p),BigInt(n+p));return [l,l+25n*BigInt(m+1)];}
 const L=Array(4).fill(0n),U=Array(4).fill(0n);
 for(let i=0;i<=N;i++){const n=2*i+1,[a,b]=logBounds(n),d=BigInt(n)**2n;
