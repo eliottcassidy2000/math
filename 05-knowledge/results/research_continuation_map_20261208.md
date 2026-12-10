@@ -340,3 +340,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Integral Hall–Smith basis for overlapping damaged stars](tournament_multistar_virtual_core_integral_hall_smith_basis_20261210.md): ambient Smith blocks indexed by Hall feasibility, with an explicit inclusion–exclusion count for disjoint stars.
 
 - [Ferrers extremality for every Hall–Smith loss layer](tournament_hall_smith_ferrers_compression_extremal_loss_20261210.md): union/intersection column compression maximizes all lost carry counts at fixed marked degrees.
+
+- [Flagged ballot determinant for arbitrary Ferrers profiles](tournament_ferrers_hall_arbitrary_profile_ballot_determinant_20261210.md): nonintersecting paths count every Hall address size and every Smith layer, with no ramp assumption.
