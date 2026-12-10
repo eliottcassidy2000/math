@@ -3,11 +3,15 @@
 **PROVED**, for exactly the squarefree two-prime family. Given an
 arbitrary set of moduli pq, p and q distinct primes, with arbitrary
 one residue class per modulus, activate each class only at n>=pq.
-Then the resulting union has logarithmic density equal to the Haar
+Then the resulting union has natural density equal to the Haar
 mass of the unactivated profinite union. No common anchor, polynomial
 root, sparsity, or uniform degree restriction is required. This
 extends the [bounded-overlap divergent regime](erdos25_divergent_edge_second_moment_20261210.md).
-It does not treat rules with additional arbitrary prime factors.
+The density conclusion was already known in greater generality; see
+[the bounded-prime-rank proof](https://erdosproblems.ai/wiki/research/erdos_25/bounded_prime_rank).
+The point here is an alternative proof by a fractional packing versus
+summable marked cover, with a certificate on either side. The appendix
+uses the same mechanism for squarefree moduli of any fixed prime rank.
 
 ## 1. Finite fractional overlap budget
 
@@ -67,12 +71,11 @@ normalized harmonic mass uniformly in X, because its progression
 is activated at pq. Each discarded marked vertex covers just one class modulo p, and all
 hits from its edges activate no earlier than p.
 
-For completeness, a class modulo d with that activation has
-uniform normalized harmonic mass O(1/d): the interval
-[kd,(k+1)d) contains at most one term of size at most 1/(kd)
-for each k≥1. Sum for k≤X/d and divide by the harmonic normalizer.
-The same root cylinder has Haar mass 1/d. Both discarded
-cover costs therefore tend to zero.
+A class modulo d activated at d contributes at most floor(X/d)
+hits below X: every block [kd,(k+1)d), k>=1, has at most one
+hit, including the last partial block. Its Haar mass is 1/d.
+Both discarded cover costs are therefore uniformly small in normalized
+natural counts as well as in Haar mass.
 
 Each retained marked vertex (p,r) gives a star. Inside its
 center cylinder, the neighbors' demands are independent,
@@ -82,18 +85,50 @@ converges, trim its tail by the same activated block estimate.
 If it diverges, fixed finite sets of genuine spokes cover an
 arbitrarily large Haar fraction of the center cylinder,
 since their avoidance product is product_q(1−1/q).
-The harmonic deficit from the entire star relative to these
-finite spokes is at most the deficit from the periodic center
-cylinder, which has the same limiting harmonic mass as its
-Haar mass. This argument works even when some neighbor labels
-also appear in other retained stars: use the sum of the
-individual deficits, not independence between different stars.
+The difference between the periodic center cylinder and the finite spokes has natural density equal to its Haar mass, an upper bound on the missing part of that star. Distinct stars need not be independent: add their deficits.
 
-Given any ε>0, the cover tails, the finitely many star
-approximations, and the retained finite edges together give a
-finite set of **actual original rules** whose limiting harmonic
-deficit from the union is at most ε. Finite prefix densities
-equal their Haar masses, and increase under exhaustion to the
-unactivated union Haar mass. The lower and upper bounds now give
-the claimed equality. No density claim for square moduli or
-unbounded larger prime supports follows from this proof.
+Given any ε>0, the tails, finitely many star approximations, and retained edges give a finite set of actual rules whose upper natural-density deficit from the activated union is at most ε. Exhaustion then gives natural density equal to the unactivated Haar mass, and logarithmic density follows as well.
+
+## Appendix: bounded-size squarefree support
+
+Allow at most k distinct primes per rule and condition on an
+optional fixed residue tag, with all varying primes coprime
+to its modulus. Use conditional Haar, and in all natural bounds
+retain the original activation, which implies an upper count
+X/d for a sub-cylinder of modulus d before scaling for the tag.
+Deduplicate identical cylinders. A marked support F is a set
+of prime/residue pairs with at most one label at each prime.
+Write w(B)=product_(p in B) 1/p for every nonempty sub-support B.
+
+In a finite family of rule supports F, solve the fractional packing
+```text
+maximize A=sum_F x_F,
+x_F≥0,       sum_(F⊇B) x_F ≤ w(B) for each nonempty B.
+```
+This includes B=F, so each coefficient t_F=x_F/w(F) is at most
+one. For any two compatible rules whose marked intersection is B
+nonempty, the weighted joint expectation is x_F x_G/w(B).
+Incompatible pairs have nonpositive covariance, and rules on
+disjoint prime sets are independent. The diagonal is bounded by A.
+Consequently the variance is at most
+```text
+A + sum_(B nonempty) (sum_(F⊇B) x_F)^2 / w(B)
+  ≤ A + sum_(B nonempty) sum_(F⊇B) x_F
+  ≤ 2^k A .
+```
+As in the pair proof, unbounded A yields density one relative
+to the fixed tag.
+
+If the optima are bounded, the same finite duality and compactness
+give nonnegative weights y_B of finite total cost sum_B w(B)y_B,
+such that sum_(B⊆F,B nonempty) y_B≥1 for every rule. Taking
+y_B≥1/(2^k−1) gives an ordinary marked cover of summable cost.
+Discard its tail via the activation bound. The remaining rules
+meet one of finitely many retained marked sub-cylinders. For each,
+absorb its primes and labels into the fixed tag, leaving strictly
+fewer varying primes, and apply induction to that class of rules.
+At rank zero the rule family has at most the one tagged cylinder.
+This proves finite actual-rule approximation in upper natural
+density with the original activations; it neither needs a common
+root relation nor permits arbitrarily large prime rank in the
+variance estimate or thresholding step.
