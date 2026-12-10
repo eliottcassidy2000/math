@@ -518,3 +518,7 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Sparse positive integer conductor probe (December 10).** [Paired kernel steps](grh_sparse_integer_positive_primitive_conductor_probe_20261210.md) (`6622ad01`): one fixed integer weight, ≤3^ω(q) residue classes, strictly positive on all primitive characters and zero on smaller conductors. Shared zero multiplicities cannot cancel; only two running affine-ramp moments remain.
 
 - **Sharp two-axis conductor support counts (December 10).** [Four/six versus seven/nine probes](grh_two_axis_probe_exact_four_six_seven_nine_support_20261210.md) (`f8a55e2d`): half-plane positivity has minimum 4 or 6; real positivity has the exact 4,6,7,9 table. The q=45 seven-mark certificate is a different statistic than primitive rank or unrestricted shared-zero noncancellation.
+
+- **All-axis conductor conflict graph (December 10).** [Component-wise trace construction](grh_all_axis_minimal_conductor_cube_conflict_graph_20261210.md) (`d00ee9ab`): the minimum cube exists iff the graph is empty; one bad pair costs the exact first jump; components give the general upper bound.
+
+- **Non-star conductors skip the second support tier (December 10).** [Second-tier tensor classification](grh_second_support_gap_conductor_conflict_graph_20261210.md) (`34a4b13d`): either one 3-tap axis or one six-cycle block can carry the excess. Marginalizing the block exposes every outside conflict, so non-star graphs require at least 7·2^(d−2) taps. Exact rational feasibility test for stars at the second tier.
