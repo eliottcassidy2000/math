@@ -1,4 +1,4 @@
-# The joint quadratic/cubic Pollock chart: exact local image away from 2 and 3
+# The joint quadratic/cubic Pollock chart: exact local image at every odd prime
 
 This concerns the fixed-center portion of [Pollock's five tetrahedral numbers conjecture](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral), not the whole conjecture. Write \(F(x)=36x^3-x=T_{6x-1}\), \(x_i=M+y_i\), and \(\sum y_i=0\). Put
 \[
@@ -32,6 +32,25 @@ are nonzero squares. The quadratic character sums for \(f,g,fg\) have bounds \(3
 For \(B=0, A\ne0\), use \((a,-a,b,-b,0)\); the conic \(a^2+b^2=A\) has a solution over every odd prime field (the two sets of candidate squares each have size \((p+1)/2\)). At least one of \(a,b\) is nonzero, giving three values. For \(A=B=0\) use the smooth projective complete intersection of the quadratic and cubic in the sum-zero projective 3-space: this is [Bring's genus-4 curve](https://link.springer.com/article/10.1007/s40879-023-00706-0). The two-value argument above proves smoothness for \(p>5\). The quadric has rank four there; a common surface component would force the cubic to be divisible by the quadric, contradicting the gradient calculation. On the smooth quadric over the algebraic closure the cubic cuts a divisor of type \((3,3)\), which is connected: any disjoint partition of components would have zero intersection number, impossible for effective classes summing to \((3,3)\). Adjunction gives genus 4. Hasse–Weil gives a point for \(p\ge67\), since \(p+1>8\sqrt p\). Its nonzero vector gives a regular lift.
 
 For the scalar projection, at every prime \(p>3\) the line \(B=K-3MA\) contains a regular pair. For \(p=5,11,13\) the total number of forbidden pairs is below \(p\), and all allowed pairs are regular. At 7 the two exceptional rows exclude four points on a constant-\(B\) line or at most two on a nonconstant line, and deleting the origin still leaves candidates. At \(19,23,47\) delete only the origin. Hence this obstruction does not strengthen the known scalar congruence condition; it tells us exactly which joint fibers a refinement of the collision argument must retain.
+
+## The exact 3-adic chart
+
+There are two regular classes, \(A\equiv1,2\pmod3\) with \(B\equiv0\pmod3\). In addition, the primitive singular charts lift **exactly** in these classes:
+- \(A\equiv0\pmod3,\quad B\equiv \pm(2A+2)\pmod9\);
+- \(A\equiv1\pmod3,\quad B\equiv\pm1\pmod9\).
+
+If \(A\equiv B\equiv0\pmod3\), the only residue tuple is zero, so require \(9\mid A,\ 27\mid B\), divide the two coordinates respectively by 9 and 27, and repeat (accept the exact pair zero). All other pairs are impossible.
+
+To see this, \(B=e_3/2\) on the sum-zero slice, an integral polynomial at 3. Even at 3, its differential on that slice is the restriction of the row \((y_i^2/2)_i\). If the counts of residue 1 and \(-1\) are \(n_+,n_-\), they agree modulo 3. The three-value cases have \((n_+,n_-)=(1,1),(2,2)\) and give the two regular classes by evaluation. The nonzero two-value patterns, up to sign and permutation, have exact representatives \(y_0=(1,1,1,0,-3)\) and \(y_0=(1,1,1,1,-4)\), with \((A_0,B_0)=(6,-4),(10,-10)\). For a pair of distinct residues \(r,s\), select an integer \(\lambda\equiv(r+s)/2\pmod3\): take \(2\) for the first pattern and \(0\) for the second. On \(y=y_0+3z\), \(\sum z_i=0\), define
+\[
+ U=\frac{A(y)-A_0}{3},\qquad
+ V=\frac{B(y)-B_0-\lambda(A(y)-A_0)}{9}.
+\]
+These are integral polynomials over \(\mathbb Z_3\): the potentially fractional linear term in \(V\) is integral because \(y_{0,i}^2/2-\lambda y_{0,i}\) is constant mod 3, and the cubic term in \(V\) is \(\sum z_i^3/2=3e_3(z)/2\) and vanishes mod 3. Thus the displayed mod-9 conditions are necessary.
+
+Modulo 3, \(U\) is a nonzero linear form, and on each of its fibers the quadratic part of \(V\) is \(\frac12\sum(y_{0,i}-\lambda)z_i^2\). Its underlying tangent space splits into the two within-group sum-zero spaces. On the \(3+2\) pattern these forms, up to opposite nonzero scalars, reduce to \(2(u-v)^2\) and \(2t^2\), respectively. The resulting binary rank-two form is split. On the \(4+1\) pattern the form is nondegenerate ternary (4 is a unit); over \(\mathbb F_3\) such a form is isotropic and contains a hyperbolic plane. On that plane any polynomial with this quadratic part is, after translation, a constant plus a nonzero multiple of \(uv\), so it attains each value with nonzero differential. Thus every \((U,V)\) has a rank-two point modulo 3 and lifts by Hensel. Sign reversal negates \(B\). Finally the two-value patterns have \(B\not\equiv0\pmod3\) and the regular ones have \(A\not\equiv0\); this leaves only the zero tuple over \((0,0)\).
+
+The scalar conclusion still holds at 3. For \(K\equiv0\pmod3\), take any \(A\equiv1\pmod3\) and \(B=K-3MA\) in the regular class. Otherwise select the sign in \(B\equiv\pm(2A+2)\pmod9\) to match \(K\pmod3\). The resulting congruence for \(A\) has an invertible coefficient mod 9 and forces \(A\equiv0\pmod3\) as needed.
 
 ## Reproducible finite check (Node.js)
 
@@ -79,4 +98,4 @@ for (let p=5; p<173; p++) {
 - [Session 71c, quadratic-residue-orbit computation for \(P_{19}\)](https://github.com/eliottcassidy2000/math/commit/6ce173b51ee40ec43c0a0e826240a57cd87bf291): compressed an exhaustive check by quotienting a symmetry. Our scan uses coordinate sorting, which preserves the fiber and rank, not a transfer of the tournament homology result.
 - The seminar's wild-clock examples distinguish an output surviving mod \(p\) from surviving deeper along a degenerate direction. The exact Pollock counterpart is an output pair that survives mod \(p\) but then incurs distinct quadratic and cubic dilation costs. The split/exchanged-spectrum discussion likewise suggested keeping the two outputs separate rather than inferring their joint behavior from the scalar projection.
 
-This is a local result for moments only. It gives no short-box integral witness or improvement to the critical-width density bound. The wild primes 2 and 3 for the normalized pair are not classified here.
+This is a local result for moments only. It gives no short-box integral witness or improvement to the critical-width density bound. The prime 2 for the normalized pair is not classified here.
