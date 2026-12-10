@@ -38,3 +38,5 @@ Each transition weights the arriving state and forbids overlap of the two layer 
 Indeed the sign involution tests the parity of k+m, the same as k−m. Hamilton is the even-degree projection of Z_q(a,b,0). At q=11 the cycle-count histogram for all 39,601 ordered pairs of matchings is
     1:8119, 2:15774, 3:10835, 4:3916, 5:836, 6:110, 7:11.
 Directly composing the two matchings and the rotation verifies the local formula on all 46,339 layer pairs at q=5,7,9,11.
+
+The general band and full cycle formula were also checked against the exact port crossings and physical permutations for 1,086,901 configurations across all 17 usable boards with odd 5≤q≤11, 0≤j≤2, B=2 or 3 (three layers through q=9). As a comparison, at q=11 and B=2 the counts by cycles are (13080,19800,6721) for j=1 and (10726,18744,9075,1056) for j=2.
