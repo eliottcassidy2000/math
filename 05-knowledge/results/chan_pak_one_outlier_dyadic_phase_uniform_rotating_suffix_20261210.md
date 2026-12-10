@@ -56,3 +56,27 @@ Write \(x\) for the bits at the \(a_i\)'s and \(y\) for the bits at the \(b_i\)'
 where \(L_j\) is the linear interaction at \(b_j\), including the odd reduced numerator. By another Cauchy–Schwarz this is at most the square root of the same expectation with each cosine squared. Integrate \(x_i,x_i'\) in increasing \(i\). At step \(i\) all previously integrated factors have been replaced by constants, later factors do not see \(x_i,x_i'\), and the diagonal adds a half-turn to \(L_i/2^r\) precisely when the two bits differ. Their difference has fair parity. Thus the squared cosine averages to \((\cos^2 \theta+\sin^2\theta)/2=1/2\), regardless of all later bits. The original Fourier coefficient is at most \(2^{-D_r/4}\). The bound is uniform in the conditioned bits, so it also holds after removing the conditioning.
 
 In particular all nontrivial frequencies are bounded by \(2^{-(L-k)/8}\). Parseval gives TV at most \(2^{(k-1)/2-(L-k)/8}/2\), and pointwise Fourier inversion gives relative error to the uniform point mass at most \(2^{k-1-(L-k)/8}\). These yield the asserted \(1/5\) and \(1/9\) ranges. Conditioning on both word ends furthermore gives the same separation of macroscopic location and low dyadic phase as above, now at linear resolution in the number of still-random middle bits.
+
+## Strongest proportions: half for mixing, a third for every phase
+
+Combine [Gauss's shared-middle Fourier windows](https://github.com/eliottcassidy2000/math/commit/53b87cac898fa0103a81f9eca740000765d02cb3) with the small-frequency triangular bound. **With \(L\) fair bits between arbitrary fixed ends, the odd \(k\)-bit phase is exponentially close to uniform if \(k\le(1/2-\epsilon)L\); each phase occurs and has relative probability \(1+O_\epsilon(e^{-c_\epsilon L})\) if \(k\le(1/3-\epsilon)L\).** These fractions are sufficient, not proved optimal.
+
+For an effective character of order \(2^r\), \(r\ge 2\), put \(h=r+1\), \(D=2^{r-1}\). Choose \(b\) adjacent full blocks of length \(h\), then one terminal block of length \(s+2\) where \(1\le s\le r-1\). Condition on the first and last bit of each block and all bits outside the blocks. No non-neighbor block interaction survives: the intervening full block has length \(r+1\). For adjacent blocks the interior coefficient at indices \(u,v\) (zero-based from the left boundary of each) is
+\[
+ 2^{h+v-u-2}=2\left(2^{h-2-u}\right)\left(2^{v-1}\right).
+\]
+The right and left full-block readings are respectively forward and reverse binary words ranging over \(\mathbb Z/D\). The terminal reading ranges over \(K=2^s\) distinct residues of \(\mathbb Z/D\). All within-block terms and fixed bits act as unit-modulus diagonal factors.
+
+Each full-to-full neighbor pairing is a normalized Fourier transform on \(D\) points, up to permutations including reversal and the odd character multiplier. In normalized \(L^2\) its norm is \(D^{-1/2}\). More generally the last full-to-partial step sends \(f\) on the \(K\) terminal suffixes to
+\[
+ u\longmapsto \frac1K\sum_{v=0}^{K-1} f(v)\exp(2\pi i t u v/D),\qquad (t,2)=1.
+\]
+Orthogonality on the full \(D\) domain gives exactly \(K^{-1/2}\) for its operator norm. Starting from a unit-modulus terminal vector, compose these transforms and the unitary diagonal factors and finish with a normalized inner product. The resulting bound is
+\[
+ |\widehat\mu(\chi)|\le D^{-(b-1)/2} K^{-1/2}.
+\]
+Neither the forward and reversed readings nor the coefficient phases of an interior block are assumed independent. Average over the conditioned bits after taking absolute values.
+
+For \(r\le L/12\), the preceding triangular-pair bound already gives an exponentially small sum of the **absolute** Fourier coefficients over that effective order: \(2^{r-1-(L-r-1)/8}\ll e^{-cL}\). For \(r>L/12\) and \(r\le(1/2-\epsilon)L\), take \(b=2\) and \(s=\min(r-1,L-2h-2)\gg_\epsilon L\). The sum of squares across the \(D\) frequencies of that order is at most \(1/K\). Sum over effective orders and use Parseval. For the pointwise assertion take \(b=3\) and \(s=\min(r-1,L-3h-2)\gg_\epsilon L\) when \(r\le(1/3-\epsilon)L\); the sum of absolute coefficients over that effective order is at most \(K^{-1/2}\). Fourier inversion gives the claimed relative probability bound.
+
+Allowing the last Fourier block to be short is what improves both proportions: it need only pay down the remaining error after the preceding blocks, not enumerate an entire additional \(D\)-state word. This still does not solve the integer-address problem at full \(k\) comparable to the whole backbone length.
