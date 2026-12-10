@@ -200,3 +200,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [The ramified 2–3 Artin window passes the 7-shift](artin_ramified_23_even_two_prime_744_window_20261210.md): exact integer Schur rows prove a gap above 0.006 at log(186/25) for discriminant 24 and the corresponding root-conductor class.
 
 - [Subcritical stable seams have exact one- and two-big-jump constants](stable_jump_subcritical_one_two_jump_seams_20261210.md): reflection costs one rare jump while closure costs a pair, for every regularly varying symmetric density in the theorem.
+
+- [The stable critical reflection crossover retains the one-jump coefficient](stable_reflection_crossover_first_large_parameter_correction_20261210.md): a continuous Poisson split yields the first relative inverse-parameter correction, matching the fixed-subcritical seam.
