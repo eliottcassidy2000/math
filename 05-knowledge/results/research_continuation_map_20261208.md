@@ -706,3 +706,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Completed type of the suspended transfer obstruction](absolute_habiro_transfer_inverse_limit_topological_type_20261210.md): a normalized isometric embedding splits the bounded torsion by the tail liminf valuation. The remaining completed free Z_p register has continuum rank at every valuation profile.
 
 - [Sharp full-recoloring fiber entropy constant](chan_pak_full_recoloring_fiber_sharp_entropy_constant_20261210.md): largest full moment fibers have log₂ size (1/√2+o(1))n√log₂n, even among strong tournaments. Local same-size groups pay either raw code or permutation plus recursion; charging nonheavy sizes along leaf chains costs O(n).
+
+- [Two alphabets exhaust all geometric recoloring layers](chan_pak_geometric_recoloring_layers_exact_two_alphabet_20261210.md): the rank gain from r−1 to r colors equals greedy exactly-r packet count, with Hilbert series z^(r(r−1)) [k−1 choose r−1]_z/(z;z)_r. This equals the two-alphabet submodule before localization, closing all collision-supported gaps.
