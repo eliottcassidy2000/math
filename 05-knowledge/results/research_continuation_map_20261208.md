@@ -853,3 +853,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Arbitrary-graph Habiro prime-budget compression](habiro_graph_prime_budget_parity_trail_compression_20261210.md): normalize surplus faces slotwise by parity trails, then pair disjoint occurrences; dense range reduces to one matching per dyadic family. C5 stays 3; Petersen goes 10 to 9.
 
 - [Four-mark atlas for sparse prime-slot packing](graph_face_disjointness_tutte_obstruction_atlas_20261210.md): Tutte deficiency needs only stars, triangles, one- or two-edge isolate patterns, four-mark subfamilies or the full list. The parity-matching choice remains separate.
+
+- [Sharp global cyclic Habiro prime-twist switch](habiro_cyclic_conductor_twist_sharp_prime_switch_20261210.md): two nonliftable same-shadow comparisons jointly drop 3→2 exactly at a nontrivial Kummer Frobenius, with relative densities and controls 7 versus 97.
