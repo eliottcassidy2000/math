@@ -608,3 +608,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Paley marks and Legendre trace independence (December 10).** [Joint conditional Sato–Tate for overlapping shifted triangles](paley_legendre_marked_joint_trace_independence_20261210.md) (`658b5a6e`): uniform box error p^(-1/(2r+2)), with fixed finite tame torsion detectors allowed.
 
 - **Growing torsion trace charts (December 10).** [Uniform Legendre traces conditioned on a growing detector](paley_legendre_growing_torsion_trace_independence_20261210.md) (`81abc557`): rank-weighted character expansion cancels constant-field size; all compatible conditions up to (1/(6r)−epsilon) log₂p.
+
+- **Full nonscalar torsion classes (December 10).** [Conjugacy-volume bound and independent deep congruence charts](paley_legendre_full_nonscalar_torsion_classes_20261210.md) (`ee796a65`): quarter-log depth for all nonscalar factors even without dropping full matrix classes.
