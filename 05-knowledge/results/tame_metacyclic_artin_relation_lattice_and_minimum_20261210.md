@@ -42,4 +42,33 @@ Summing over classes inside \(I\) shows that \(|H\cap I|=|K\cap I|\), so the two
 
 In particular, two local fields viewed as transitive markings in a common finite tame Galois splitting field cannot furnish a counterexample: inertia is cyclic and the residue Galois quotient is cyclic. This refers to the **full decomposition-group permutation character**, not merely equality of the local Euler polynomial, which sees inertia invariants. Disconnected tame algebras can lose the orbit allocation, exactly as in the line relations above.
 
-**Next test:** decide which coefficient combinations in this explicit relation ladder can change the compatible-splitting obstruction, and whether the degree-117 construction is minimal for an actual descent-exponent change at \(p=3,s=2\). Nothing here asserts a Habiro realization or a smallest degree for that stronger property.
+## 4. Which relations actually change the tame descent square?
+
+Now use the exact local presentation of the [arithmetic example](fermat_equal_character_artin_exponents_two_three_20261210.md), so that \(T=\mathbb Z_p\rtimes_q\mathbb Z_p\) maps onto \(D\), \(v_p(q-1)=s\), and \(x(a^u b^v)=u\bmod p^s\). By its point-and-pair criterion a marking has nonzero square exactly when the lifts of \(x\) to \(\mathbb Z/p^{s+1}\) over all stabilizer preimages can be chosen equivariantly and compatibly. We call this compatible. Here \(Z=A_s\), \(B=\langle b\rangle\), and let \(U_t=\langle Z,a^{t p^{s-1}} b\rangle\), \(t\in\mathbb F_p^\times\). Thus all stabilizers with inertia intersection \(Z\) and surjective Frobenius projection are \(V_s\) and these \(U_t\).
+
+Up to exchanging the markings, **all** equal-character pairs with different squares have the following form:
+\[
+ \begin{split}
+ X&=m\bigl([D/1]+p[D/V_s]\bigr)+C,\\
+ Y&=m\bigl([D/Z]+p[D/B]\bigr)+C,\qquad m\ge1.
+ \end{split}
+\]
+The common positive marking \(C\) uses only the stabilizers \(1,B,A_1,\ldots,A_s\), up to conjugacy, and uses at least one \(A_j\) with \(1\le j<s\). In this statement \(X\) has zero square and \(Y\) has nonzero square. In particular the minimum degree for such a difference in this local presentation is
+\[
+ p^{s+2}+p^{s+1}+p^2,
+\]
+attained uniquely up to exchanging sides by \(m=1,\ C=[D/A_1]\). The minimum is 117 for \(p=3,s=2\). The classification concerns the local square and does not claim a global minimum over other groups or presentations.
+
+### The two split-coordinate readouts
+
+A normal stabilizer forces its section to be invariant under conjugation: all its conjugate points have the same stabilizer, and compatibility compares the entire preimage. Every subgroup \(H\) with nonzero Frobenius projection and \(H\cap A_0=A_j\) for \(j<s\) is normal, since conjugating a generator lift by \(a\) and \(b\) shifts its inertia exponent by a multiple of \(p^s\). An invariant section \(f\) there must have \(f(a^{p^s})=0\), by conjugating the lift of \(b\) by \(a\) and using \(v_p(q-1)=s\). But lifting \(x\) on \(a^{p^j}\) forces \(f(a^{p^s})=p^s\bmod p^{s+1}\), since \(s-j\ge1\). Such an orbit is individually incompatible. The pure inertia stabilizer \(A_0\) is also individually incompatible, by conjugating \(a\) by \(b\). In contrast on \(A_j\) with \(1\le j<s\), any section still forces \(f(a^{p^s})=p^s\), but no internal obstruction follows: the section \(u\bmod p^{s+1}\) is conjugacy-invariant because \(u\in p\mathbb Z_p\) and the lift of the Frobenius exponent is in \(p\mathbb Z_p\).
+
+For \(U_t\) or \(V_s=U_0\), invariance again forces \(f(a^{p^s})=0\). Taking the \(p\)-th power of \(a^{t p^{s-1}}b\) then forces \(f(b^p)=tp^s\bmod p^{s+1}\): the inertia part of the power lies in \(\langle a^{p^s}\rangle\), whereas \(p f(a^{t p^{s-1}}b)=tp^s\) from its prescribed lift. The stabilizer \(B\) forces \(f(b^p)=0\), since \(f(b)\) is a multiple of \(p^s\). Both \(a^{p^s}\), where present, and \(b^p\) are compared on the relevant intersections. These are the two different compatibility registers.
+
+### Eliminate the shallower basis levels
+
+Let \(j\) be the *least* index with nonzero coefficient in a character difference \(\sum_j n_jR_j\). If \(j<s\), one side has an uncancelled orbit \(D/V_j\) of coefficient \(p n_j\): the only other potential contribution to its coordinate is from \(R_{j-1}\), which is absent. This side is incompatible. The opposite side has the Frobenius-projecting cyclic line preimages from \(R_j\): they meet inertia in \(A_{j+1}\), and as cyclic projecting lines they do not appear at any other basis index. If \(j<s-1\) they are individually incompatible. If \(j=s-1\), these include the \(p-1\) distinct normal \(U_t\), which cannot coexist because their \(b^p\) readouts differ. Here oddness of \(p\) guarantees at least two. Hence any difference involving a shallower basis level gives zero squares on **both** sides. Only a nonzero multiple of \(R_s\) can change the square.
+
+Its positive and negative parts are the two stated base lists. A common individually incompatible orbit rules out both sides, as does a common \(U_t\) with \(t\ne0\) (both bases force \(b^p\) readout zero). In the absence of \(A_j\) with \(1\le j<s\), all remaining stabilizers have \(x=0\) on their preimages and the zero sections make both lists compatible. If such an \(A_j\) is present, the base \(V_s\) makes \(X\) incompatible, and a common \(V_s\) would also make \(Y\) incompatible. With no common \(V_s\), choose the section \(u\bmod p^{s+1}\) on the pure inertia preimages of the \(Y\)-list and zero on the preimages of the conjugates of \(B\) and of \(1\). These are invariant where needed and agree on intersections: a \(B\)-line meets inertia trivially in \(D\), and distinct \(B\)-lines also intersect trivially in \(D\); on the preimage of \(1\) the inertia coordinate is zero. This proves necessity and sufficiency for the common marking. Each base contains a faithful orbit, and all indices used in the classification are divisible by \(p\), so the first obstruction survives. The local group has cohomological dimension two, yielding exact exponents two and three as in the original example.
+
+**Boundary:** this relation-lattice classification supplements the direct stabilizer argument for the local minimum and the [global example over \(\mathbb Q\)](fermat_zeta_twins_descent_over_q_normal_join_20261210.md). It does not prove that every locally differing pair here globalizes with the same pair of exponents, or anything about survival after Habiro realization.
