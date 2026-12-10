@@ -805,3 +805,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Erdős #40: difference atoms and weighted radial gap](erdos40_uniform_gap_difference_point_process_20261210.md): discrete difference fibers rule out fixed-cap saturation; keeping the exact disk weight and the second radial moment gives the absolute explicit correction 10^(-5) below the R₀−1 Abel ceiling.
 
 - [Periodic MRB zero-edge expansion through the squared-log term](mrb_zero_edge_log_cubic_second_term_20261210.md): weighted phase alignment and sharp exponential tilting give three explicit terms for the limiting expected strip mass, conditionally and in the time mixture.
+
+- [Six-term MRB edge law and time-mixing split](mrb_zero_edge_six_terms_mixture_split_20261210.md): the moving Laplace transition gives explicit L log L and L coefficients; fixed-time and mixed negative log intensity first differ by L.
