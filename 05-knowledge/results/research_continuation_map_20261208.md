@@ -660,3 +660,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Pinned planar lift census.** [Exact ranks at every precision](planar_pinned_mixed_characteristic_exact_rank_census_20261210.md) (`b3ff3b52`): relative loss is zero through depth v_p(N) and then has exact codimension s−min(s,1+N/p^v); explicit F9 five-branch control. Formal local only.
 
 - **Curved-bank parameter gap.** [Equivalent formal banks that cannot preserve the individual parameters](planar_multibranch_reparameterization_genuine_gap_20261210.md) (`a2b039d0`): an explicit determinant-one reparameterization over F_p changes the marked radial report in a way no fixed-x comparison can. Formal local; does not contradict straightening to a common straight bank.
+
+- [Exact rational-square filters and the single-filter width premium](grh_single_filter_exact_rational_pair_and_width_premium_20261210.md): generically a strictly wider single safe filter is needed for four or more near-harmonic frequencies. Two exact jointly safe readings use the same rational-square knots with real positive weights via guard moment correction.
