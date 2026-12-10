@@ -49,3 +49,15 @@ For comparison there is a universal lower cost within this *continuum shared-cor
     ∫ g(γ(x,y)) dy ≤ g(min(x,3/4)).
 
 Hence the ansatz coefficient is at least 1/2−∫_0^1 g(min(x,3/4))dx=31/96. This is not a lower bound on arbitrary deterministic refresh designs.
+
+## The continuum marginal optimum is itself a realizable shield
+
+Euclid reported a [numerical dual optimum](https://app.slack.com/archives/C0CR5PHT4LR/p1796943626853999) near 0.34424 for the unrestricted two-marginal relaxation. That relaxation has no hidden cost for enforcing monotone deficits: its infimum is an attainable leading coefficient in this shield family. In particular, the exact coefficient for this family can be bracketed by finite optimization with explicit O(1/m) interval width, without rounding penalties for row reversals.
+
+Let S_* be the supremum of ∫∫g(γ) over both marginal inequalities ∫γ(x,y)dy≤x, ∫γ(x,y)dx≤y and 0≤γ≤3/4. On nodes x_i=i/m, 0≤i≤m, use trapezoid weights w_0=w_m=1/(2m), w_i=1/m otherwise. Maximize Σw_iw_j g(G_ij) with Σw_jG_ij≤x_i and the corresponding column bounds; call the value S_m. Then
+
+    S_m ≤ S_* ≤ S_m + 1/(4m).
+
+For the first inequality interpolate the grid bilinearly. Its row masses interpolate the weighted sums, so the caps hold, and concavity gives continuous savings at least the weighted grid objective. For the other inequality start from any continuous feasible measurable profile and average its values on the m² products of uniform bins. Jensen gives uniform-grid savings at least its original savings; give the resulting averages indices i,j≥1 and add a zero row and column at index 0. The old bin average marginal is ≤(i−1/2)/m≤x_i. The node weights only lower the last bin's weight, and the zero bin contributes nothing, so the grid is feasible. The weighted savings loss is at most sup g times the drop in total masses of nonzero-index cells, i.e. (1/4)(1−(1−1/(2m))²)≤1/(4m).
+
+Choose symmetric KKT multipliers λ_i on the nonzero grid nodes, by symmetrizing the dual; strict feasibility of the marginal caps there gives the standard finite convex dual (the zero row and column are removed as constants). Each entry maximizes g(u)−(λ_i+λ_j)u on [0,3/4], and is therefore nonincreasing in each multiplier. The λ_i are nonincreasing in i: if i<j and λ_i<λ_j then j has a positive multiplier and is saturated, but the i-th row has at least its mass, above its own smaller cap. Consequently G_ij is nondecreasing along either axis. Active multipliers force zero deficit. All zero-multiplier rows have the same row mass τ, so the nodal sequence of deficits is nonnegative and nondecreasing (zero first, then x_i−τ). Bilinear interpolation preserves coordinate monotonicity and linearly interpolates deficits, hence supplies exactly the hypotheses of the reservoir construction without paying to cover any reversal. At every fixed m this is a feasible construction with savings at least S_m, and letting m tend to infinity slowly realizes 1/2−S_* as a leading upper coefficient. This argument proves sharpness *within the two-marginal core/exterior optimization*, not global deterministic optimality.
