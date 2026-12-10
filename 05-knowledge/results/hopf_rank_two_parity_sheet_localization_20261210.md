@@ -1,6 +1,12 @@
 # The rank-two Hopf triangle via involution sheets
 
-For the [Euler-sign Hopf problem](https://arxiv.org/html/2610.22173v1), a triangle of primitive weights does not require transporting the exact circle weights between fixed components. The three nonzero characters modulo two already force the dimension comparison needed for localization. In particular, this removes both characteristic-class nilpotence hypotheses in the [integral-slope argument](https://github.com/eliottcassidy2000/math/blob/a72e97b83c83127948c1a7397dcc128c36c031c3/05-knowledge/results/hopf_triangle_integral_weight_defect_20261210.md) for its multiplicity-two case.
+For the [Euler-sign Hopf problem](https://arxiv.org/html/2610.22173v1), a triangle of primitive weights does not require transporting the exact circle weights between fixed components. The three nonzero characters modulo two already force the dimension comparison needed for localization. In particular, this supplies a parity-sheet alternative to the [integral-slope argument](https://github.com/eliottcassidy2000/math/blob/a72e97b83c83127948c1a7397dcc128c36c031c3/05-knowledge/results/hopf_triangle_integral_weight_defect_20261210.md) for its multiplicity-two case. A still shorter circle-sheet proof below gives the local positivity conclusion in full generality.
+
+## Shorter local argument: a weight line of multiplicity at most two
+
+There is an even simpler, stronger proof of the local multiplicity-two conclusion. It needs **no parity hypothesis**. Choose any one rational weight line of complex multiplicity $a$, and let $S$ be the component through $F$ fixed by its kernel circle. Then $\dim S=f+2a$. Any other torus-fixed component $C^h\subset S$ is disjoint from $F$ and totally geodesic in this very same sheet. Frankel **inside $S$** immediately forces $h<2a$. The lifted-pair localization in Section 2 now proves $\chi(F)>0$ for $a=1,2$, for arbitrary other weights and any $f$. At $a=3$ the same argument gives the stated exceptional degrees $3,f-3$ and the square-zero assertion for $H^3$ when $f\ge8$, also without the parity assumptions.
+
+So the separate value of the involution argument below is the dimension test for an entire parity sheet (which may contain several integral lines), and its global corollary controlling components outside that sheet. The parity hypotheses in the initial statement are sufficient, not necessary, for the local conclusion. In particular the basic Hopf fixed-component reduction can now reserve its unresolved branch for weight lines of multiplicity at least three.
 
 ## Statement
 
