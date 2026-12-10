@@ -6,7 +6,7 @@ Let \(E\) be the exceptional ceiling over one unit density band, and let \(F:[1,
 \[
  h_F(r)=\frac{F(\log\log(1/r))}{\log^2(1/r)}.
 \]
-Use an equivalent monotone gauge if needed; \(F\) doubling makes the displayed scale comparable to a monotone interpolation at dyadic values of \(\log\log(1/r)\). Then
+If needed, first interpolate \(\log F(x)\) linearly as a function of \(\log x\) between successive dyadic \(x\). Doubling makes the interpolated factor comparable to \(F\), and its bounded logarithmic slope makes the resulting gauge eventually monotone. Then
 \[
  \boxed{\quad \mathcal H^{h_F}(E)=0 \ \text{if }\sum_j F(j)^{-1}=\infty,\qquad
  \mathcal H^{h_F}(E)=\infty \ \text{if }\sum_j F(j)^{-1}<\infty.\quad}
