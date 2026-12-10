@@ -1,8 +1,8 @@
-# Five distinct and balanced tetrahedral values for all but O(X^(13/15+epsilon)) targets
+# Five distinct and balanced tetrahedral values for all but O(X^(5/6+epsilon)) targets
 
 December 10, 2026. The [modular short-box argument](https://github.com/eliottcassidy2000/math/commit/eac49df73e3599dbdd5ba266804c7e376aa07429) used $F(t)=36t^3-t=T_{6t-1}$ to get a uniform positive local density. Here the *same* restriction gives actual equalities over the integers, using a real singular integral and spending a square-mean bound on the major-arc approximation error as well as on the minor arcs.
 
-**Theorem.** For every fixed $\eta>0,\epsilon>0$, all but $O_{\eta,\epsilon}(X^{13/15+\epsilon})$ integers $N\in[X,2X]$ are sums of five distinct positive tetrahedral numbers, all five indices $5\bmod6$, and each individual tetrahedral value lying in $[(1-\eta)N/5,(1+\eta)N/5]$. This leaves an exceptional set and does not prove [Pollock's conjecture](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral).
+**Sharp-cutoff theorem (improved to $5/6+\\epsilon$ below).** For every fixed $\eta>0,\epsilon>0$, all but $O_{\eta,\epsilon}(X^{13/15+\epsilon})$ integers $N\in[X,2X]$ are sums of five distinct positive tetrahedral numbers, all five indices $5\bmod6$, and each individual tetrahedral value lying in $[(1-\eta)N/5,(1+\eta)N/5]$. This leaves an exceptional set and does not prove [Pollock's conjecture](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral).
 
 ## A fixed real box
 
@@ -32,6 +32,18 @@ The $N$-th Fourier coefficient of $M^5$ is $\mathfrak S(N)J_H(N)+O_\epsilon(H^2Q
 ## Balance and distinctness
 
 Cover $[X,2X]$ by $O_\eta(1)$ subintervals on each of which a fixed real parameter box of width a small fixed multiple of $X^{1/3}$ surrounds the common inverse point for $N/5$. Choose the subintervals shorter by a fixed factor than the resulting five-value range. Then all five selected values lie in $[(1-\eta)N/5,(1+\eta)N/5]$, and their target range sits in a compact interior interval for the box throughout. Take $H\asymp X^{1/3}$ and sum the exceptional bounds. Within a fixed box there are only $O(H^4)$ tuples with a repeat, summed over all $N$. They cannot exhaust a lower count $\gg H^2$ on more than $O(H^2)$ targets. Discarding those targets ensures the five values can be distinct as asserted.
+
+## Stronger exponent by smoothing the same physical boxes
+
+The theorem actually holds with **$5/6+\epsilon$** in place of $13/15+\epsilon$. Replace the indicator of $I_H$ by a fixed nonnegative smooth function $w(t/H)$ supported in that box, with $0\le w\le1$ and strictly positive on an interior subinterval. Choose the compact target interval inside the corresponding fivefold real range. All the singular-series statements are unchanged and the weighted singular integral keeps its $\gg H^2$ lower bound, by making the common inverse point lie in the subinterval where $w>0$. In the dyadic-cell argument the target windows can be chosen accordingly. Hua's eighth moment still holds for the weighted sum: expansion by orthogonality gives a nonnegative weighted count bounded by the unweighted count.
+
+Let $Q=H^{1-\nu}$ with arbitrary fixed $0<\nu<1/10$ and take the same arc rule. Poisson summation in each congruence class gives the same main term $M=C_q(a)V_w(\beta)/q$ on the arc $a/q+\beta$, where $V_w(\beta)=\int w(t/H)e(\beta F(t))\,dt$. In the term of Poisson frequency $k\ne0$, the phase in the scaled variable $s=t/H$ is
+$
+ \beta F(Hs)-Hks/q.
+$
+Its derivative differs from $-Hk/q$ by $O(Q/q)$, and its higher derivatives on the support of $w$ are $O(Q/q)$. As $Q/H\to0$, it is nonstationary uniformly. Repeated integration by parts gives the unscaled integral $O_A(H(q/(H|k|))^A)$ for any fixed $A$. The complete twisted sum prefactor after division by $q$ has absolute value at most one. Summation over nonzero $k$ gives $S_w-M=O_A(H(q/H)^A)$, uniformly on the major arcs, and hence $O(H^{-100})$ with $A$ sufficiently large in terms of $\nu$. The uniform Fourier main-term truncation still costs only $O_\epsilon(H^2Q^{-1/2+\epsilon})$, precisely as above.
+
+On the minor arcs, partial summation transfers the Weyl bound to $S_w$ (the smooth weight has bounded total variation). Thus the square-integral of the minor fifth powers is $\ll_\epsilon H^{7+\epsilon}Q^{-1/2}=H^{13/2+\nu/2+\epsilon}$, and the major approximation loses only a negligible amount in square mean. Bessel now gives at most $O_\epsilon(H^{5/2+\nu/2+\epsilon})$ exceptions. Letting $\nu$ be small in terms of the desired exponent error proves the stated $5/6+\epsilon$ on the $X$ scale. Tuples with a repeated index still affect at most $O(H^2)$ additional targets. The smooth proof, unlike the preliminary sharp-cutoff bound, spends no power on major-arc approximation.
 
 ## Archive transfers
 
