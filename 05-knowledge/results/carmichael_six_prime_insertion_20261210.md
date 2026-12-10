@@ -1,5 +1,7 @@
 # Carmichael: seven-prime minima cannot be insertion-isolated
 
+**Status update:** A [concurrent sixteen-squared-prime certificate](https://github.com/eliottcassidy2000/math/commit/6466d73e982f89a4ac1d2030c583af8e2e56db00) supersedes the numerical bound below under the same hypotheses. The six-row proof here is retained as a shorter, direct-exchange certificate.
+
 **PROVED**, in the fixed odd-part support problem. This extends the
 [four-prime obstruction](https://github.com/eliottcassidy2000/math/commit/8c84199ee1ca937d054c3e2537cf6ffa62b14e0d).
 A unique global minimum odd support with at most seven primes has a
