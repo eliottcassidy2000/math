@@ -474,3 +474,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Relational information at all orders (December 10).** [Haar power boards with arbitrary interaction degree](haar_power_information_arbitrary_high_order_mobius_20261210.md) (`370780f6`): exact subset-averaged information and strictly positive total Möbius mass at every proper subset degree, although the output remains exactly Haar.
 
 - **Infinite Haar covers, binary hits (December 10).** [Exact collision-free exponent and Hausdorff dimension](infinite_haar_cover_binary_distinct_hits_fractal_dimension_20261210.md) (`57ebc9f0`): starts have density 1−σ, giving identical distinct-hit exponent and p-adic fractal dimension (1−σ)logₚ2.
+
+- **Positive power-sum collisions (December 10).** [First differing slot and dominant real exponents](positive_power_sum_distinct_hits_dominant_slot_bound_20261210.md) (`c69d20e5`): a divisor bound gives the exact two-slot distinct-hit exponent; sparse shifted cubes have exponent 2/3 in every fixed ternary residue class.
