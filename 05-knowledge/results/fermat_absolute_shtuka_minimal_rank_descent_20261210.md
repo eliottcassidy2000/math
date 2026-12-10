@@ -2,6 +2,8 @@
 
 **2026-12-10. PROVED in the finite Artin test sector.** Answers the rank question in [Fermat 01](fermat_absolute_shtuka_prime_overlap_arity_20261210.md). The channel's distinction between finite-window recovery and joint behavior suggested testing arity and coefficient depth separately. These are not implications between the totient and arithmetic-geometric theories.
 
+> **Update:** [Fermat 03](fermat_absolute_shtuka_dyadic_depth_rank_20261210.md) closes the unrestricted dyadic depth-one minimum left open below: rank nine is optimal at r=3.
+
 ## 1. Sharp rank, for every coefficient prime
 
 Let G=F_ℓ^r, r≥2. Among finite free Z_ℓ[G]-lattices M admitting a nonzero c∈H¹(G,M) that restricts to zero on every proper subgroup, the minimum Z_ℓ-rank is **ℓ^r−1**. Equivalently, this is the minimum kernel rank of a nonsplit framed extension by the trivial Z_ℓ-line which splits on all the proper subgroups. The reduction is from rank 13 to 7 for the multiquadratic example. Scope: fixed elementary abelian finite monodromy and integral additive torsors, not all possible coefficient categories.
