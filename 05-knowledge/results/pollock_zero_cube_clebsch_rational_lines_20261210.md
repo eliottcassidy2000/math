@@ -49,3 +49,28 @@ For directions on the rational lines, write d=(h,−h,k,−k,0) up to permutatio
 C=−3(s+t)(s²+3st+t²)/4.
 ```
 Here s,t are integers for any line with an integer point, since they are invariant along the direction. For nonzero C, d₀=s+t is a nonzero divisor of −4C/3 (centered integer C is divisible by three); then st=−4C/(3d₀)−d₀² is fixed. The sums s,t and the direction ratio h²/k²=−t/s admit only a bounded number of ordered choices per divisor. Again Oε(R^ε) lines and O(R) points/collisions per line suffice. This is an algebraic line-contained sector, not a claim that all equal-cube pairs lie on a line in the level.
+
+## Exact box-height main term for the rational-line collisions
+
+Euler's radial count is R² log R/16 at cutoff a²+b²≤R². For the actual Pollock box |a|,|b|≤R the unordered off-diagonal rational-line collision count instead has the asymptotic
+```
+( log 2 / π² ) R² log R.
+```
+The angular factor matters because two different representations of the same norm must independently fit the square.
+
+Identify (a,b) with a Gaussian integer. For nonzero z,z' of equal norm there is a unique rational rotation z'/z. Parametrize it by (a+ib)/(a−ib) for a primitive integer pair (a,b) up to simultaneous sign (the real and imaginary exceptional directions are included). Put r²=a²+b², φ=arg(a+ib) modulo π. On reducing the fraction in Z[i], the denominator has squared norm r²/δ, with δ=2 when both a,b are odd and δ=1 otherwise: a common Gaussian factor divides 2a and 2b, and the 1+i valuation is exactly one when both are odd. The integral vectors z carried to integral z' are precisely multiples of that reduced denominator, a rotated square lattice of covolume r²/δ.
+
+Let A(θ) be the area of intersection of the unit square [−1,1]² with its rotation by θ. Counting lattice points in the overlapping box, excluding zero, gives
+```
+R² δ A(2φ)/r² + O(R/r+1).
+```
+The error is the boundary-cell estimate for a convex polygon of bounded perimeter in lattice units; it is uniform in the orientations. Any nonzero such z forces r≤2R since its norm is at least that of the reduced denominator. The summed error over primitive pairs r≤2R is O(R²).
+
+Among all integer pairs the primitive both-odd density is (1/4)∏_(p odd)(1−p^(−2))=2/π², and the primitive opposite-parity density is 4/π². Möbius inversion in sectors gives the same densities angularly; this follows by first truncating the odd divisor sum and bounding the remaining tail by O(T²∑_(d>D)d^(−2)) in a radius-T disk. Thus the δ-weighted density is 8/π². Angular Riemann approximation and radial partial summation give
+```
+∑_(primitive ±pairs, r≤2R) δ A(2φ)/r²
+   ∼ (8/π²) log R ∫_0^π A(2φ)dφ.
+```
+For 0≤θ≤π/4, subtracting the four equal corner triangles gives A(θ)=4(cosθ+sinθ−1)/(cosθ sinθ). With t=tan(θ/2), its integral on this interval is
+`8∫_0^(sqrt(2)−1) dt/(1+t)=4 log 2`.
+By the square's dihedral symmetry, ∫_0^π A(2φ)dφ=16 log 2. The ordered Gaussian-pair count therefore has leading coefficient 128 log 2/π². A generic sorted list (0,±a,±b) accounts for eight Gaussian choices; pass to two sorted lists by 8² and to unordered collisions by another factor two. The on-axis and equal-leg cases involve only O(R) possible norms and Oε(R^ε) partners per norm, and the diagonal sorted lists themselves number O(R²), neither affecting the logarithmic coefficient.
