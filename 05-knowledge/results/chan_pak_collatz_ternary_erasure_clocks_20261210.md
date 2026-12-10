@@ -1,6 +1,6 @@
 # Ternary erasure on the seventeen-clock strong tournament graft
 
-**Proved using the certified clock banks.** A fixed literal strong S225 graft family can reach every simultaneous prescribed output residue at its 17 clocks by one target-dependent shortcut Collatz word. The word can be chosen with exactly \(r\) odd steps when the target modulo \(3^r\) is a unit, and length at most
+**Proved using the certified clock banks.** A fixed literal strong S225 graft family can reach every simultaneous prescribed output at its 17 clocks, with a unit at 3, by one target-dependent shortcut Collatz word. The word can be chosen with exactly \(r\) odd steps when the target modulo \(3^r\) is a unit, and length at most
 \[
                  \left\lfloor\frac{13(r-1)+81}{6}\right\rfloor+2 .
 \]
