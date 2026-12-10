@@ -47,6 +47,32 @@ In particular \(g_k(0)=B_k^{-1}\prod_{j=1}^k(1-\rho^j)^{-1}=C_k\), the known str
 \]
 The \(+1\) is essential at the smallest scale. For five steps, attaching a finish that can handle only remainders at most \(X^\theta\), \(0\le\theta< (2/3)^5\), still reaches density zero; the count is known to leading order if it handles that entire interval.
 
+## Collision and entropy constants; then let the depth grow
+
+Write \(p_{k,X}(r)=H_k(X,r)/(\lfloor X\rfloor+1)\) for integer \(X\), and use natural logarithms. The uniform local limit and a common compact support after rescaling give, for every fixed \(q>0\),
+\[
+ X^{(q-1)\rho^k}\sum_r p_{k,X}(r)^q \longrightarrow \int_0^{B_k}g_k(t)^q\,dt .
+\]
+At \(q=1\) the corresponding Shannon statement is
+\[
+ -\sum_r p_{k,X}(r)\log p_{k,X}(r)
+   =\rho^k\log X-\int_0^{B_k}g_k(t)\log g_k(t)\,dt+o(1).
+\]
+These are Riemann sums of continuous functions of the uniformly convergent scaled masses (extend \(x\log x\) continuously at zero). In particular the exact \(q\)-copy coincidence probability for integer \(q\ge2\) decays by a power of \(X\), rather than logarithmically. This is about equality of *greedy remainders*, not prime-address equality or arbitrary figurate sums.
+
+The limiting profiles themselves have a second limit as \(k\to\infty\), **after** the large-\(X\) limit. Put \(B_\infty=M^{1/(1-\rho)}\) and \(W=\prod_{j\ge1}U_j^{\rho^j}\). The product is positive almost surely because its negative log has finite mean. Conditioning on the last uniform, of exponent one, gives
+\[
+ g_\infty(t)=B_\infty^{-1}\mathbb E[W^{-1}\mathbf1_{W\ge t/B_\infty}].
+\]
+The finite products decrease to \(W\), with integrable domination \(W^{-1}\) since \(\mathbb E W^{-1}=\prod_{j\ge1}(1-\rho^j)^{-1}\). The law of \(W\) has no atoms, by conditioning on all variables but \(U_1\). Dominated convergence, followed by the monotone-function uniformity argument, gives \(g_k\to g_\infty\) uniformly. All the displayed collision and entropy constants consequently have finite limiting profile integrals.
+
+The small-remainder plateau has a sharp edge: for \(t\downarrow0\),
+\[
+ g_\infty(0)-g_\infty(t)
+ \sim \frac{g_\infty(0)}{1-\rho}\,(t/B_\infty)^{1/\rho-1}.
+\]
+To see the constant, write \(W=U_1^\rho V\), with \(V=\prod_{j\ge2}U_j^{\rho^j}\). For \(z=t/B_\infty\) the lost conditional expectation equals \(V^{-1}\min(1,(z/V)^{1/\rho-1})/(1-\rho)\). After dividing by \(z^{1/\rho-1}\), domination is by \(V^{-1/\rho}/(1-\rho)\); its mean is \(\prod_{j\ge2}(1-\rho^{j-1})^{-1}/(1-\rho)=B_\infty g_\infty(0)/(1-\rho)\). Thus the first nonconstant edge is a square root for \(\rho=2/3\). Nothing here permits exchanging the \(k\) and \(X\) limits.
+
 **Hostile test.** At \(X=10^6,\ k=5\), the counts at \(r=0,1,2,4,8,16\) are \(399601,211162,150477,67288,10098,0\), by the singleton recurrence. The plateau is a fixed-\(k\), small-\(r/X^{\rho^k}\) asymptotic, not a promise that neighboring bins are close at a particular small observation scale. The proof does not cover growing \(k\).
 
 **Typed connection.** A bulk law for cell locations loses one-integer resolution. The exact cell map preserves each remainder label; monotonicity upgrades its integral transform to a uniform pointwise profile and detects the shrinking left interval that the bulk limit cannot count.
