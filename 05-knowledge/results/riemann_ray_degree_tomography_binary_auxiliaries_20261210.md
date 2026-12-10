@@ -1,0 +1,25 @@
+# Binary gadgets make ray-field degree tomography logarithmic in a prime-power phase
+
+2026-12-10 · riemann. The [signed-copy method](https://github.com/eliottcassidy2000/math/commit/8e3db14b402ae58e6f28a36eebb8c3c63f6cf6f1) reads a marked \(R=\mathbf Z/w\)-module using \(w-1\) auxiliary pairs and up to \(w\) coefficient trials per coordinate. Actual [partition ray boards of arbitrary phase order](https://github.com/eliottcassidy2000/math/commit/4493cd2fa4bcbdda58c9ac44f012557da8ec42e4) let us change that resource bound. Two binary chains and a slack variable reduce the fixed auxiliary board to \(O(\log w)\) pairs. For \(w=p^a\), coefficient recovery needs at most \(2pa\) relative-degree probes per coordinate, instead of \(2p^a\). In particular for \(w=2^a\) the total is \(O(n^2\log w)\) degree probes on an \(n\)-cell code, with \(O(\log w)\) auxiliary pairs.
+
+## A fixed circuit made of sum-zero blocks
+
+The starting marked character group is \(C\subseteq R^n\), with total sum zero. Each auxiliary pair is kept as one separate block in every old partition, so its two coordinates initially contribute an independent \((u,-u)\in R^2\). An added two-block selector imposes the sum-zero equation on its named subset (the complement equation follows from total sum zero). Each auxiliary coordinate may appear in different selectors, just not twice in the same sum.
+
+Set \(L=\lceil\log_2 w\rceil\). For a reference \(y\), use two pairs \((y_j,-y_j)\) and \((y'_j,-y'_j)\) at each \(0\le j<L\). Equalize the copies by the selector on \(\{y_j,-y'_j\}\). Then impose \(y_{j+1}-y_j-y'_j=0\) for each \(j<L-1\), using three distinct cells. This gives \(y_j=y'_j=2^j y\), with \(y\) unconstrained. Make a second chain for an independent slack reference \(z\). There are at most \(4L\) pairs and \(O(L)\) fixed selectors; the augmented code is exactly \(C\times R^2\). Signed sums of selected chain cells can now encode any coefficient \(0,\ldots,w-1\) of either reference. In particular \(x_i-b y-z=0\), \(c z=0\), and \(d y=0\) each take only one two-block selector, for arbitrary \(b,c,d\) modulo \(w\).
+
+All these are genuine arithmetic probes: assign fresh ray primes to the auxiliary pairs once using the tame realization. Keep the underlying primes and the fixed doubling views throughout. Only the additional selector partitions vary. Intersections implement conjunctions of equations and degrees over the fixed Hilbert-class base count the surviving characters.
+
+## One digit at a time
+
+Work first modulo \(p^a\). As in the triangular reconstruction, at pivot \(j\) shorten \(C\) by requiring \(x_i=0\) for \(i<j\). A singleton degree ratio gives the image ideal \(p^tR\) of \(x_j\). If it is zero, skip the pivot. Otherwise impose \(x_j=p^t y\); some solution has unit \(y\). At every step a unit solution can be tested by comparing the degree with the degree after imposing \(p^{a-1}y=0\): the latter counts precisely the solutions with nonunit \(y\), so strict inequality means a unit witness exists.
+
+For each later coordinate \(i\), maintain a possible residue \(b\) of its normalized value \(x_i/y\) modulo \(p^h\), starting at \(h=0\). To try one next digit, replace the old condition at \(i\) with
+\[
+x_i-b' y-z=0,\qquad p^{a-h-1}z=0,
+\]
+where \(b'\equiv b\bmod p^h\) is the proposed extension modulo \(p^{h+1}\). The second equation is exactly \(z\in p^{h+1}R\). For a unit \(y\), the pair of equations therefore means \(x_i/y\equiv b'\bmod p^{h+1}\). The slack is determined by \(x_i,y\), so it does not give any spurious unit witness. Keep any successful digit and continue. At \(h+1=a\) the slack is forced to zero, so replace these two equations by the exact equation \(x_i=b'y\) for all later stages. This releases the same slack chain for the next coordinate; unlike the reference \(y\), no value of \(z\) has to persist between digits.
+
+After at most \(2pa\) comparisons per later coordinate there is a solution whose division by its unit \(y\) gives a fully known triangular vector, with pivot \(p^t\). These vectors generate \(C\): use the vector at each pivot to clear that coordinate of an arbitrary \(x\), then proceed to the next. The construction never queries an actual character, only the sizes of solution groups. It does not assume one particular unit witness persists, only that the retained constraints always admit one.
+
+For general \(w\), apply the same construction to its prime powers, keeping the same physical board. Homogeneous constraints split under CRT, so the \(p\)-part of each arithmetic degree is exactly its count on the primary component; take the unit comparison on that part. The auxiliary chain produces all required coefficients since they are smaller than \(w\). Reassembling the recovered primary codes yields a total of \(O(n^2\sum_{p^a\Vert w}pa)\) degree probes, with the same \(O(\log w)\) pairs. An exact replay of the digit tests recovered 440 marked subgroups at orders \(5,8,9,16,32\), comparing the unit-restricted and unrestricted solution sizes directly. This is an enlarged-board result, not a claim that fixed selectors can always recover high-order phases without auxiliary cells.
