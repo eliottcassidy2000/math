@@ -38,3 +38,10 @@ Over \(\mathbb F_{43^2}\), take \(\zeta\) with \(\zeta^2-14\zeta+1=0\). Its succ
 Thus \(f_\zeta(15)=\zeta^3\) and \(f_{\zeta^2}(23)=\zeta^6\), an extra balance. It is lawful: \(\mathbb F_{43}^{\times}\) has no element of exact order 11, and \(15\ne1,0\). It does not lift to any characteristic-zero proportional balance.
 
 More generally, for each \(j\ne0,1,2\), the cosine difference is a nonzero cyclotomic integer in characteristic zero by the argument above. Its norm has only finitely many prime divisors, and these are a computable candidate list for extra residue charts; one must then check the chosen root and the lawful-scale constraints. For \(n=11,k=2,j=3\), taking the equivalent cross-multiplied product \(s_j s_{kj}-s_{j-2}s_{k(j-2)}\) gives absolute norm \(11^2\,43^2\). The exceptional prime here is genuinely a reduction phenomenon, not a failure of uniqueness on the complex rail.
+
+
+The \((11,2,43)\) branch dies at the next digit. For a short explicit check, in the unramified quadratic ring use \(\eta^2-14\eta+1=0\). The primitive-root lift through the next digit is \(\zeta=1548+259\eta\bmod43^2\), by substituting in \(\zeta^{11}=1\). For \(q=\zeta^3\) the cross-multiplied discrepancy
+\[
+\zeta^3(q-1)(q^2-1)-(q-\zeta^2)(q^2-\zeta^4)
+\]
+reduces to \(516+172\eta=43(12+4\eta)\pmod{43^2}\), giving valuation exactly one. Solving the outer equation for the prescribed gain gives a unique simple scale lift. For any scale in the residue branch, either it deviates from that outer lift at order one (the outer equation detects it) or the inner equation has the just-computed order one. This is the quadratic-residue analogue of [Hadamard's independent \((11,3,23)\) branch](https://github.com/eliottcassidy2000/math/commit/158b6b7f09253619dd03f68bd4729da758c6a212), but the primitive root here is visible only after a quadratic residue extension.
