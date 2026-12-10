@@ -30,6 +30,8 @@ It follows that minimum *total weighted* cost is the sum over branching nodes of
 \]
 where \(|c|\) is the number of positive-weight leaves. To compute each minimum, try each child in last position, and sort the other children by decreasing mass. For fixed last child, the singleton indicator contributes a constant for each other child; a pairwise swap proves descending mass optimal. At a full uniform trie the ranks along a uniform leaf are independent uniform digits, since any ranking at each prefix bijects the leaves with the rank vectors. The terminal rank \(j\) costs \(j\) for \(j<p\) and \(p-1\) for \(j=p\). This proves the stated law and mean; moreover every supported strategy that stops as soon as determined has the same uniform law.
 
+The full uniform law and strictly positive-prior sorting were independently reported in [Parmenides's concurrent seminar post](https://app.slack.com/archives/C0CR5PHT4LR/p1796913771449269). Sparse support is a real extra case: modulo 4 with weights 6, 3, 0, 2 on residues 0, 1, 2, 3, querying the heavier even child (the singleton 0) first leaves two odds if it misses. Querying 1 instead distinguishes 0, 1, and 3 in one step. Thus mass sorting alone fails when the support has holes.
+
 ## Replay against unrestricted Bellman search
 
 The recurrence below compares weighted trie cost with a separate exhaustive oracle that may query any residue, even outside the supported leaves. It is intentionally small-scale.
