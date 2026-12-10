@@ -126,3 +126,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Fifth coupled rectangle power: independent exact distance certificate](slack_seminar_rectangle_fifth_power_exact_distance_20261210.md): eleven possible axis shapes, 29 nontrivial kernels, and an exact intermediate distance 34 at widths (6,7) in characteristic 7.
 
 - [Frobenius edge polynomials and full cube symmetry](slack_seminar_rectangle_edge_polynomials_frobenius_splitting_20261210.md): fourth rung is quadratic, fifth dihedral, and seventh the full signed action on three opposite face pairs.
+
+- [Split-prime theorem for all edge-root signs](slack_seminar_rectangle_edge_general_independent_signs_20261210.md): if 2n−1 is prime, one split place separates every sign; rung nine gives full 4-cube symmetry and exact sign bias.
