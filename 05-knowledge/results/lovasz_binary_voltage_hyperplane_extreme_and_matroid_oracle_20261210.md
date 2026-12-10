@@ -47,3 +47,19 @@ Given \(B\) a known independent list of \(r<d\) marked directions and another di
 where \(A\) counts the remaining \(r-k\) fair bits. All finite differences shown on the right are strictly positive, since \(f(s)-f(s+1)=\int_0^1(2/N)/(1-2(s+y)/N)\,dy\) has strictly positive derivatives of every order on the relevant interval. Multiply the expectations by \(N\) for log probabilities. The assumption \(r+1\le d<N/2\) ensures the log is finite. For fixed \(r,k\) the discrepancy starts with \((-1)^k k!N^{-k}\).
 
 Select a basis by testing marked directions greedily this way (stop at rank \(d\)). For each remaining \(v\), query against the \(d\) independent lists obtained by deleting one basis direction. The \(i\)-th test reports independence exactly when the \(i\)-th basis coefficient of \(v\) is one. This reads the entire binary projective configuration up to the selected basis, hence all circuits, from \(O(dm)\) scalar avoidance queries. It assumes exact probabilities; the small signal for long circuits is a genuine precision requirement.
+
+
+## A density-versus-precision tradeoff for noisy avoidance queries
+
+At the [sharp short-relation density threshold](https://github.com/eliottcassidy2000/math/commit/ca8d8c88f55d0f80a0cc20b8d63f71b2c02e8fdf), \(|S|\ge (r+2)2^{d-r}\), a panel can be decoded using only avoidance queries on subsets of size at most \(r\), even with deterministic additive error in each \(\log q\) smaller than
+\[
+                    \tfrac13 (r-1)!\,N^{1-r}.
+\]
+This is a precision improvement over a long basis query at large rank, at the expense of enumerating \(O(|S|^r)\) small subsets for fixed \(r\).
+
+Process subsets in increasing size, discarding supersets of a circuit already found. Each remaining subset of size \(g\) is either independent or a minimal circuit. For an independent set the logarithmic probability equals its known independent benchmark. For a circuit all proper visibility moments match the benchmark; the all-ones count differs by exactly \(N/2^g\) in absolute value. Euler's mixed-difference identity therefore gives a gap of magnitude
+\[
+ (N/2^g)\left|\Delta^g\log(1-2s/N)\big|_{s=0}\right|
+       \ \ge\ (g-1)!\,N^{1-g}.
+\]
+The inequality follows by integrating the \(g\)-th derivative over the unit \(g\)-cube; it has constant sign and magnitude at least \((g-1)!(2/N)^g\) on that cube. For \(g\le r\le d<N/2\) the stated smallest gap is attained in the lower-bound expression at \(g=r\). Thus noisy queries distinguish the short circuits by a threshold. They generate all short relations, and at the cited density generate the complete labelled relation code. In particular the 3/8 threshold can be realized with a scalar log-avoidance accuracy of order \(N^{-3}\).
