@@ -31,3 +31,11 @@ To pass to the single reported gain G=sum_{B≠empty}c_B M_B, use [Evertse–Sch
 Taking all gap lengths between 1 and floor(c_k log X) for sufficiently small c_k gives gains <=X and Omega_k((log X)^(2k−1)) distinct outputs. For general attainable H, append an unchanged tournament of count H as an ordinal summand of the transitive starting board. Gains multiply by H; this changes no exponent. Together with the existing strip upper bound this settles the exact fixed-k exponent.
 
 The selected orientations are used essentially: overlapping pairs read a ternary choice, while singleton intervals read a binary choice. The private gap makes local legality exact, so those two arithmetic coordinates can be combined without a signed cancellation or artificial positivity hypothesis.
+
+## Exact injectivity on a full-dimensional box
+
+The same unit-equation argument upgrades bounded multiplicity to a region with no collisions. For each B let L_B be the linear form log M_B in the gap coordinates. The forms are distinct because their private-gap coefficients identify B. Choose a positive real vector v outside all hyperplanes L_B=L_B', and a small closed box U about v such that the real intervals L_B(U) are pairwise disjoint with a positive separation. For two integral addresses g,g' in tU, a collision writes
+```
+sum_(B≠empty) c_B M_B(g) − sum_(B≠empty) c_B M_B(g') = 0.
+```
+Partition the terms into minimal nonempty zero subsums. Any such subsum has at least one term from each side. Divide it by its last unit monomial to put the remaining ratios in an equation with right side 1, fixed rational coefficients and units in 2^Z 3^Z. Minimality is nondegeneracy. There are only finitely many signed subsets of the labeled terms, so the same theorem gives a uniform bound on every ratio within any minimal zero subsum, now independent of both g and g'. But terms with different labels B have ratios tending exponentially to zero or infinity as t grows, by the separated intervals. Therefore every minimal zero subsum pairs identical labels on the two sides, with identical values. The monomial decoder gives g=g'. The gain is thus exactly injective on the integer addresses in tU for all sufficiently large t. The unit theorem gives existence; no small numerical threshold is claimed.
