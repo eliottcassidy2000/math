@@ -31,3 +31,13 @@ For B=2, p/u~sqrt(πh/8), and the binary divergence is p(1+o(1)). For fixed B>=3
 p/u = 1 + (−1)^B binom(h,2)/(h−1)^B + O_B(h^(4−2B)).
 ```
 For a relative difference Δ=p/u−1→0, direct expansion of the binary divergence gives u Δ²/2·(1+o(1)). Substitution yields u h^(4−2B)/8. Hence even after the scalar bias has become small, fixing it exactly has an exponentially lower coordination cost than imposing the full parity-uniform law.
+
+## After a high-order size filter
+
+Apply the same fiber construction to the [positive quadrature mixture](slack_seminar_hamilton_mixed_size_gaussian_quadrature_filters_20261210.md), preserving each layer's **entire** independent marginal law (conditional on size it is uniform). The independence law has a slightly different point here: coordinate symmetry alone preserves exchangeability but not the size probabilities. Thus the chain-rule lower bound D(π||ν) still holds if those probabilities are also prescribed, but the conditional construction need not attain it. If only exchangeability and the one fixed parity are prescribed, the exact projection still applies with D(Q||P_0) measured against the chosen independent mixture P_0, or if the extra size-marginal constraints happen to be retained.
+
+The reverse output divergence itself has a sharp higher-order law. Let K=4m be the first surviving Fourier degree and h^(K/2) f_K→−c_m. For fixed B>=2, the parity-uniform-to-XOR divergence is
+```
+D(U || ν) ∼ [c_m^(2B)/(2 K!)] h^(−K(B−1)).
+```
+Indeed use the Hermite expansion in the quadrature note; its leading normalized L² mass is c_m^(2B)/K! by Gaussian Hermite orthogonality, with the higher-degree tail smaller. The remaining requirement for the reverse KL Taylor expansion is a positive uniform lower bound on L=dν/dU. For two layers use any chosen near-half size n from the mixture with limiting weight positive. For even w<=h/2 the branch with both rows of size n has fiber size binom(w,w/2)binom(h−w,n−w/2), normalized by binom(h,n)^2. Since |n−h/2|=O(sqrt(h)), the second binomial remains a constant-factor central value throughout w<=h/2, and the same central-binomial bound as for exact half-filling applies. For w>=h/2 instead use the branch with one row of size h−n, mapping w to h−w; the mixture is symmetric and that branch again has positive weight. Further layers preserve the bound by convolution. This proves the reverse divergence formula. The distinction between a guaranteed lower bound and an achievable exact cost is precisely whether the mixing weights of the physical sizes are themselves part of the mark.
