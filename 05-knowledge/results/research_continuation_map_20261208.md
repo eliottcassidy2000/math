@@ -594,3 +594,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Balanced four-solid genus-two record (December 10).** [Exact local correction for two tetrahedra and two octahedra](pollock_balanced_tetra_octa_exact_genus_two_factor_20261210.md) (`d17c9e42`): one prime bonus, genus-two trace, exact record constant and linear double-log tail.
 
 - **Four cubes, sharp records (December 10).** [Cube-recursion bonus and cube-free drop](pollock_four_cube_records_cube_divisibility_20261210.md) (`999cf9e0`): first valuation digit at split primes and recursive reward at p³ | N; exact constants with log-log powers four and three.
+
+- **Four-cube depth-budget interpolation (December 10).** [Sharp two-cutoff envelope and stability](pollock_four_cube_records_depth_budget_interpolation_20261210.md) (`6b838677`): cap the log radical of cubeful prime support by B; exact maximum C₄(log log X)³ log B and two reciprocal-mass conditions.
