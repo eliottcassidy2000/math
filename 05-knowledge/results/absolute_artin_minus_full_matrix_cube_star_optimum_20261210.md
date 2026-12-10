@@ -35,3 +35,31 @@ This gives an isomorphism \(T:R\to\mathbf F_2^{2n}\) whose matched diagonals sum
 Adjoining its half-vectors preserves every integral proper-subgroup frame. The center detects the full \(U\) and hence forces any residual fixed frame to be represented in the unglued lattice. A fixed frame's detector differences must then land in \(R\): all coarse differences are discrepancy vectors, whereas the other graph directions were placed independently outside that space (a non-invariant combination cannot disappear there because it has a nonzero difference). The trace computation forbids augmentation one. Thus this lattice attains the row-budget bound without needing any triangular ordering.
 
 The arithmetic distinction is that an independently raised quaternion site accepts full-color incoming comparisons while spending none outward. Keeping them within a single parity class is what lets every changed edge satisfy the integral depth constraints simultaneously.
+
+## The missing small cubes: 8 at \(n=2\), 14 at \(n=3\)
+
+The requirement that the raised sites be independent was convenient but not necessary. If two adjacent sites are both raised, the edge between them has its original two uniformizer differences, both **top to bottom**, so it stays inside the chosen bottom span. With this observation the same row-budget maximum is attained also at \(n=2,3\), by the following small exact trace certificates.
+
+Index axes by \((a_1,b_1,\dots,a_m,b_m,i,j)\), where \(a_s\) is translation, \(b_s\) sign. Order the bottom coordinates by increasing selected binary site, with two Hurwitz colors per site. On top colors at any site, \(i-1\) and \(j-1\) have columns \((a,b)\) and \((b,a+b)\) in the bottom basis \(a=1+i,\ b=1+j\), with top basis \(1,(1+i+j+ij)/2\). Right multiplication by \(\pi=1+i\) sends those top basis vectors to \(a,a+b\). The reverse uniformizer edge differs by right \(i\), which is identity on the bottom layer modulo 2. Full up edges send bottom colors identically in these coordinates.
+
+* At \(n=3\), raise sites \(1,2,3\) (all but 0). Glue all eight bottom colors and the six top colors at raised sites; the moved span is the six raised bottom coordinates. For those six top inputs, ordered site-first, and then the two bottom colors at site 0, the input's images under the six generators, packed as bottom vector masks, are:
+\[
+\begin{array}{rrrrrr}
+0&0&16&0&1&2\\
+0&0&48&0&2&3\\
+16&0&0&0&4&8\\
+48&0&0&0&8&12\\
+0&4&0&1&16&32\\
+0&12&0&3&32&48\\
+1&0&4&0&0&0\\
+2&0&8&0&0&0 .
+\end{array}
+\]
+Use the six trace-marking row masks \((22,55,59,44,46,50)\), of full rank six. Each table row \(v=(v_1,\dots,v_6)\) obeys \(\sum_j \operatorname{popcount}(v_j\,\&\,T_j)=0\bmod2\). Top at site 0 is inadmissible for a fixed-frame comparison, since its \(i-1\) difference has a bottom component at site 0 outside the moved span. Thus the table checks **all** admissible inputs. The full rank-six coarse chart realizes the glue, giving 14 displacements.
+* At \(n=2\), raise both sites \(0,1\) and glue the entire rank-eight detector. The four top-input image rows across \((a_1,b_1,i,j)\) are \((4,0,1,2),(12,0,2,3),(0,1,4,8),(0,3,8,12)\). Use the invertible marking with row masks \((14,5,1,8)\). The packed coarse matrices are \((5635,28938,37728,43376)\), all traceless. The rank-four positive chart with parity columns
+\[
+ (7,7,14,13,14,11,4,14,8,2,2,4,8,14,13)
+\]
+satisfies the same odd-weight and unit diagonal rules as the [nonstandard Q₈×Q₈ chart](absolute_artin_q8_times_q8_full_displacement_nonstandard_coarse_20261210.md). Its character-selection masks \((24158,17785,17815,2186)\) give the four prescribed words by the same column-wise XOR rule. Thus every detector direction glues at sharp total rank 27; the central displacement is 8, the absolute maximum even outside this chart.
+
+In both cases the rows give augmentation-zero lifts, the full graph displacement equals its dimension because the center is \(-1\) on the detector, and any fixed frame would have to be unglued and satisfy exactly the checked trace condition. No small-order search or completeness heuristic enters the certificate.
