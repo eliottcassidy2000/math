@@ -84,3 +84,70 @@ The useful loss allocation is one digit per bad prime, then an explicitly contro
 - [Dyadic block integrality](https://github.com/eliottcassidy2000/math/commit/2310613d467496ff1f587fafea097af72e0830c1) emphasizes an actual unit minor rather than just rational rank. Here the normalized local gradient has an isometry after one bad digit, not merely a nonzero rational Hessian.
 - [Odd-partition binary packing clocks](https://github.com/eliottcassidy2000/math/commit/15600c8ab3807bfc57db7c276636f62eabd57775) extract a signal only after division by the exact common dyadic factor. This suggested dividing the dyadic surface by four before choosing the scalar chart.
 - [Quadratic-residue versus interval sum traces](https://github.com/eliottcassidy2000/math/commit/ad2c339f4fcf764057998a30112997057ddabff3) have equal coarse counts with different collision structure. Here positive local point counts alone are not enough: discard degenerate curvature slices and count stationary characters on the surviving marked surface.
+
+## Finite replay
+
+This independently enumerates projected graph points in the dyadic, ternary, peeled-prime and good-prime cases. It verifies the actual congruences and tests sampled Fourier coefficients on 439,078 points; the stationary phase proof handles general depths and frequencies.
+
+~~~js
+const mod=(x,q)=>(x%q+q)%q;
+const T=c=>(c*c*c-c)/6;
+function val(x,p,j){if(!x)return j;let i=0;while(i<j&&x%p===0){x/=p;i++;}return i;}
+function check(p,j,kind,a,t) {
+  const q=p**j;
+  let w0=0;
+  const F=w=>(4*w*w*w-w)/3;
+  if(kind===2)while(mod(F(w0)-t,4)!==0)w0++;
+  let r=0,s=0;
+  if(kind===5) {
+    outer: for(r=0;r<p;r++)for(s=0;s<p;s++)if(mod(a*(r*r+s*s)-t,p)===0)break outer;
+  }
+  const roots=new Map();
+  for(let w=0;w<q;w++){
+    let g=kind===2?(F(w0+4*w)-F(w0))/4:kind===3?T(3*w):kind===5?T(p*w)/p:T(w);
+    if(kind===17) {
+      const tp=mod((3*w*w-1)*3,p); // 6^(-1)=3 at 17
+      if(!tp || !mod(tp*tp+2*(t-T(w))*w,p))continue;
+    }
+    const key=mod(g,q);
+    if(!roots.has(key))roots.set(key,[]);
+    roots.get(key).push(w);
+  }
+  if(kind!==17&&roots.size!==q)throw Error("graph not a permutation");
+  const freqs=[[1,0,0],[1,1,1],[0,0,1],[1,2,3],[5,3,1],[0,2,1],[3,5,7]];
+  const Re=new Float64Array(freqs.length), Im=new Float64Array(freqs.length);
+  let n=0;
+  for(let x=0;x<q;x++)for(let y=0;y<q;y++){
+    const U=kind===2?2*x:kind===5?r+p*x:x;
+    const V=kind===2?2*y:kind===5?s+p*y:y;
+    const off=kind===2?F(w0):0;
+    const fac=kind===2?4:kind===5?p:1;
+    const need=mod((t-a*(U*U+V*V)-off)/fac,q);
+    for(const w of roots.get(need)??[]){
+      const C=kind===2?2*w0+8*w:kind===3?3*w:kind===5?p*w:w;
+      if(mod(a*(U*U+V*V)+T(C)-t,q)!==0)throw Error("not an actual point");
+      n++;
+      const P=kind===5?x:U,Q=kind===5?y:V,R=kind===5?w:C;
+      freqs.forEach(([A,B,D],i)=>{
+        const z=2*Math.PI*mod(A*P+B*Q+D*R,q)/q;
+        Re[i]+=Math.cos(z); Im[i]+=Math.sin(z);
+      });
+    }
+  }
+  if(!n)throw Error("empty");
+  freqs.forEach(([A,B,D],i)=>{
+    const h=Math.min(val(A,p,j),val(B,p,j),val(D,p,j));
+    const factor=kind===2?64:kind===3?9*3**(2*val(a,p,j)):kind===5?p**3:20;
+    if(Math.hypot(Re[i],Im[i])/n>factor*p**(h-j)+1e-9)throw Error("Fourier bound");
+  });
+  return n;
+}
+let checked=0;
+for(const t of [0,1,3,7,11]) {
+  checked+=check(2,7,2,5,t);
+  checked+=check(3,4,3,9,t);
+  checked+=check(5,3,5,2,t);
+}
+for(const t of [0,2,5])checked+=check(17,2,17,3,t);
+console.log(checked, "graph points checked");
+~~~
