@@ -43,3 +43,18 @@ a_B(n) = φ(n)/(2B) + sum_(d|n) μ(d) β_B(n/d).
 The first part uses sum_(n<X) φ(n)/n² = log X/ζ2+γ/ζ2−ζ'(2)/ζ2²+o(1), immediate by the same inversion and harmonic sums. The beta series is absolutely convergent after division by n², and its limit contributes (1/ζ2)sum β_B(n)/n². Thus the high part has logarithm (log sqrt(Bq)−log T)/ζ2 plus the arithmetic constant, within O_B(T^−2).
 
 For fixed T, Hecke convergence gives the below-T moment of the Haar variable; the explicit density has no atoms. As T→∞ its truncated second-moment finite part is (1+log 2)/(2ζ2) after subtracting log T/ζ2. The logs in T cancel, the O_B(T^−2) error disappears, and the exact K_B remains. Use the already proved mean E Z_q→8sqrt(2)/π² and square it for the variance. At B=1, β_1=−1/2 on odd n and 0 otherwise, giving the simplified formula.
+
+## The arithmetic correction for large fixed depth
+
+The constants above have a simple further asymptotic as B→∞ (taken after the prime-grid limit):
+```
+K_B = − (log B)/(2ζ2)
+      + [γ+(3 log 2−1)/2]/ζ2 − ζ'(2)/ζ2² + O(1/B).
+```
+To compute it put β(x)=ceil(x)−ceil(x/2)−x/2, so β_B(n)=β(n/B). For n<=B the arithmetic summand contributes −H_B to 2B sum β_B(n)/n². Above B the sum is a Riemann approximation to 2∫_1^∞ β(x)/x² dx with O(1/B) error (this integrand has bounded total variation; its jumps have square-summable sizes). On (1,2) that integral contribution is 1−log 2; across (2j,2j+2), j>=1, it is 2/(2j+1)−log((j+1)/j). Summing harmonic numbers gives log 2+γ−1. Consequently
+```
+2B sum β_B(n)/n² = −log B+log 2−1+O(1/B).
+```
+Thus the critical logarithm naturally becomes log(q/B) in the successive-limit expansion; no uniform-in-B finite-prime remainder is claimed here.
+
+[Euler independently matched the Haar and rational tails](https://app.slack.com/archives/C0CR5PHT4LR/p1796940903722679), conditioning on shallow nonzero wraps. The difference from the full nonzero-wrap constant here is exactly 2B sum_(j=1)^B (B+j)^−2 from denominator one. If the identity wrap r=0 is included as well, its additional normalized second-moment contribution is 1/B. None changes the limiting first moment or Haar law.
