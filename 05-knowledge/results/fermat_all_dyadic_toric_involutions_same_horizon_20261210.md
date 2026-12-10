@@ -1,4 +1,4 @@
-# All unramified toric involutions preserve the dyadic recovery horizon
+# Signed permutation toric descent preserves the dyadic recovery horizon
 
 In the [polarized toric Kummer model](fermat_nonsplit_toric_unramified_recovery_horizon_20261210.md), work over \(\mathbf Z_2\) at an odd residue cardinality \(Q\). Let \(G^2=I\) be any integral torus descent action, not necessarily integrally split into eigenlattices. Let \(N\) be the fixed nonsingular symmetric inertia matrix, \(GNG^T=N\), \(a\) its largest Smith exponent, and \(X,X'\) two symmetric Frobenius parameters. The arithmetic unit group is
 \[
@@ -39,4 +39,20 @@ Define \(P_1=P_0+W P_0^{-T}N^{-1}\). Both \(W P_0^{-T}\) and \(N\) are invariant
 
 Now the inverse-square-root correction of \(P_1NP_1^TN^{-1}\), as in the split-sign proof, gives an exact commuting isometry; it changes \(P_1\) only modulo \(2^{R-a-1}\). This is the same residue as the original \(P\) modulo \(2^r\). The original intertwiner is upper triangular modulo \(2^r\), so its symplectic diagonal acts by \(X\mapsto PXP^T\), while its unipotent part contributes a symmetric Frobenius coboundary. Replacing that diagonal by the exact commuting isometry proves the theorem. If \(2^r\) kills \(\mathcal U\) this detects the full integral polarized type at fixed \(N,G\).
 
-The general point is that the loss in a linear descent projection is not necessarily a loss in the isometry problem. For involutions the monodromy error that survives to first order is a mixed block, in the image of \(W\mapsto W+W^T\) without dividing by two. The proof does not treat higher \(2\)-power order descent, the odd cyclotomic Smith example, or identify an absolute shtuka. 
+The general point is that the loss in a linear descent projection is not necessarily a loss in the isometry problem. For involutions the monodromy error that survives to first order is a mixed block, in the image of \(W\mapsto W+W^T\) without dividing by two. Section 4 gives the higher-order signed-permutation extension; this still does not address the odd cyclotomic Smith example or identify an absolute shtuka. 
+
+## 4. The same correction works for every signed permutation at two
+
+**Extension.** The same recovery horizon holds for any signed permutation \(G\), of arbitrary finite order, not only for involutions. This extends the [all-negative-cycle case](https://github.com/eliottcassidy2000/math/blob/acc412c302861682edc2433c32f96de7977487ee/05-knowledge/results/toric_dyadic_negative_cycle_no_descent_loss_20261210.md).
+
+Decompose the coordinates into stable signed cycles, of length \(d_i\) and sign \(\epsilon_i\). Here the approximate invariance of \(Y=PN\) is \(G^{-1}YG^{-T}=Y\bmod 2^R\); taking its inverse gives \(GYG^T=Y\bmod 2^R\). On any coordinate-pair orbit of positive product sign, retain one entry and propagate it exactly around the orbit, changing no entry modulo \(2^R\). On a negative product orbit all entries are divisible by \(2^{R-1}\), so set the whole orbit to zero. As above the result \(Y_0\) is exactly invariant and \(K=Y-Y_0\) is divisible by \(2^{R-1}\).
+
+The key observation is that a negative-product orbit can occur between cycles \(i,j\) only if their rational spectra are disjoint. With \(L=\operatorname{lcm}(d_i,d_j)\), the orbit sign is \(\epsilon_i^{L/d_i}\epsilon_j^{L/d_j}\). If this is negative, a shared eigenvalue \(\lambda\) would have to satisfy both \(\lambda^L=\epsilon_i^{L/d_i}\) and \(\lambda^L=\epsilon_j^{L/d_j}\), a contradiction. This includes all mixed-sign cases. There is no negative product on a cycle paired with itself, since the action on matrices uses ordered coordinate pairs.
+
+The blocks of \(P_0=Y_0N^{-1}\) are exact intertwiners between the corresponding cyclic summands, so \((P_0)_{ij}=0\) for each pair of cycles with a negative-product orbit, by spectral disjointness. Therefore
+\[
+(KP_0^T)_{ii}=\sum_j K_{ij}(P_0)_{ij}^T=0\pmod {2^R}
+\]
+for every cycle \(i\), and the same is true of the transpose. It follows that \(E=P_0NP_0^T-N\bmod 2^R\) has zero diagonal cycle blocks. There is no need for the negative orbit pairs to form cliques, and \(N\) need not be diagonal in the cycle decomposition.
+
+Order the cycles, put \(W_{ij}=-E_{ij}\) on the strict upper cycle blocks and zero on all the others, and use the same \(P_1=P_0+W P_0^{-T}N^{-1}\). Block selection preserves exact invariance, and \(W+W^T=-E\bmod 2^R\), so the correction and the final square root give the original bound. Thus the full signed-permutation case costs no more precision than the split case even when the linear Smith exponent is one. Arbitrary descent representations that do not admit a signed-permutation basis are outside this extension, except that the integral normal form above covers every involution.
