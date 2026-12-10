@@ -40,3 +40,17 @@ Here || · ||_1 is the trace norm; 1−v<=exp(−v) bounds the individual magnit
 Summing over all j>=1 therefore gives the stated convergent product, rather than bounding every hook by its first eigenvalue and its full dimension.
 
 Finally det(I−P on V)=q if a permutation P is one cycle and zero otherwise, and its expansion is the alternating sum of the hook traces. Independence supplies T_j^B, and the orthogonal wrap is harmless in the trace-norm bound; the trivial hook contributes exactly one. This completes the observable mixing estimate. The product bound is uniform all the way down to finite q; no assertion of a matching lower bound is made here.
+
+## Extension to fixed-dimensional discrete tori
+
+The same proof replaces the physical circle by any connected simple bounded-degree graph on q sites. Color edges with a bounded number of classes of disjoint edges (a greedy coloring of its line graph suffices); deletion of the bounded number of neighboring edges makes any edge free with probability bounded below. The exact hook Laplacian is still additive exterior action of the physical graph Laplacian. Thus with nonzero graph eigenvalues λ_i the general bound is
+```
+|q P(one cycle)−1| <= 2 sum_(nonempty J⊆[q−1]) exp[−c_z B (sum_(i∈J) λ_i)/|J|].
+```
+Constants also depend on the degree bound. In particular take the D-dimensional torus with side length L and q=L^D, D fixed, and fixed fugacity. The Fourier eigenvalues, counted by lattice balls, obey λ_i>=c_D (i/q)^(2/D).
+- For D=2, put a=c_z B/q. For each j the increasing-index sum is at most the infinite sum with weights exp(−a sum i/j), equal to
+  exp(−a(j+1)/2) prod_(r=1)^j(1−exp(−ar/j))^−1,
+  by the gap variables between successive indices. The logarithm of the product factor is at most (j/a) integral_0^∞ −log(1−exp(−x)) dx=π²j/(6a), using decreasing right-endpoint sums. Thus B/q→∞ suffices, with exponential error in B/q. This is the diffusive side-length scale L².
+- For D>=3 put α=2/D<1. The exponent is at least c_z B j^α/q^α. The log binomial multiplicity is at most j log(eq/j), and q^α j^(1−α) log(eq/j)=O_D(q). Hence B>=C_z,D q with a sufficiently large fixed constant yields relative error O(q exp(−c q^(1−α))) as q→∞.
+
+This extension also allows an arbitrary fixed wrap and uses no statistical assumption on the walk other than independent Gibbs-weighted matching layers. The distinction between the planar diffusive bound and the higher-dimensional volume bound comes from the whole hook heat spectrum, not from a new choice of test observable.
