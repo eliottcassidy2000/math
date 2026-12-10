@@ -39,3 +39,33 @@ For averages over r-free positive integers the finite coordinate restrictions ar
 ## Archive cues and the exact scope
 
 The calculation grew from the contrasting [cube-free four-cube law](https://github.com/eliottcassidy2000/math/commit/999cf9e0d72d09f9a02b56ca397fcac979def5f5). It uses the squared critical-value norms to mark **feasible** replacements; merely removing the all-zero digit from a histogram would not identify which other digits preserve both readings. It uses products of joint local pairs; independently choosing two optimizing residues at one prime would give the wrong answer (already at 5). Finally, the CRT and the power-free sieve are needed to realize the admissible markings infinitely often. None of these steps supplies a pointwise positive-integer representation.
+
+## Exact replay and three fresh archive draws
+
+For small primes the following checks the pair-valued replacement directly by counting all centered-index residues at depth three. The proof, rather than this finite test, gives the result at all primes and depths.
+
+~~~js
+for(const p of [5,7,11]){
+  const q=p**3, mod=x=>(x%q+q)%q;
+  const H=[];
+  for(const [s,A,B,D] of [[5,1,-1,6],[7,2,1,3]]){
+    const inv=Array.from({length:q},(_,i)=>i).find(i=>mod(D*i)===1);
+    const hist=Array(q).fill(0n);
+    for(let x=0;x<q;x++)hist[mod(mod(A*x**3+B*x)*inv)]++;
+    let h=Array(q).fill(0n); h[0]=1n;
+    for(let i=0;i<s;i++)
+      h=h.map((_,r)=>h.reduce((z,c,j)=>z+c*hist[mod(r-j)],0n));
+    H.push(h);
+  }
+  const base=H.map(h=>h[0]);
+  for(let j=0;j<p;j++)if(H.some((h,i)=>h[j*p*p]!==base[i]))
+    throw Error([p,j,"deep class"]);
+  if(!Array.from({length:p-1},(_,j)=>j+1).some(u=>
+      H.every((h,i)=>h[p*u]===base[i])))
+    throw Error([p,"no common replacement"]);
+}
+~~~
+
+- The [square-zero bridge from Carmichael products to graph cycles](squarefree_cycle_inventory_20261019/SQUAREFREE_CYCLE_BRIDGES.md) retains distinct prime labels even when the residues coincide. Here also it is not valid to drop a divisor mark just because two centered readings look the same; we explicitly replace the joint p² class.
+- The [Paley history moments](paley_history_polynomials_20261130/HISTORIES.md) separate equal low moments from a unique maximizing coset. Here the converse surprise is that the exact joint records survive cube-free conditioning even while the mean changes.
+- The [flag-octad Golay classification](chanpak_packets_octahedral_20261203/GOLAY.md) uses actual labeled components rather than reconstructing a combined object from sizes. Here the compact product is built from pairs with the same local N, not from products of two unlabeled local ranges.
