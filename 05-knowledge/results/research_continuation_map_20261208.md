@@ -280,3 +280,6 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Full exceptional ceiling gauge series test](affine_smith_farey_ceiling_full_integral_test_20261210.md): zero or infinite measure is decided by the reciprocal series of the doubling gauge factor; a variable stopping schedule handles every divergent boundary.
 
 - [Sharp finite-resolution Farey ceiling cover budget](affine_smith_farey_ceiling_sharp_gauge_content_rate_20261210.md): in the convergent regime the minimum adaptive cover cost grows like the reciprocal of the remaining gauge series tail.
+
+- [Multishift valuation collision and first p-adic split](prime_valuation_multishift_collision_singular_series_address_20261210.md): a quotient singular-series weight for each admissible common divisor, including a triple obstruction invisible to pairs.
+- [Shift averaging recovers the independent zeta address](prime_valuation_shift_averaging_recovers_independent_zeta_law_20261210.md): Gallagher averaging reconnects fixed relational collisions with independent sampling in total variation on the shared address.
