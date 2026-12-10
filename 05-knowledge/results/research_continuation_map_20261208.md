@@ -742,3 +742,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Optimal common carrier for many two-root spectra](absolute_ghost_joint_marked_spectrum_optimal_forest_20261210.md): a single missing index supports independently selected readouts; minimum index and prime count reduce to a forest optimization because a nonbase clock has only its largest prime as a possible parent.
 
 - [First fully nonbinary balanced array: equality rigidity](absolute_ghost_first_nonbinary_shape_rigidity_20261210.md): at p(2^n−1) the unique decomposition is two binary boxes sharing a single vertex; the canonical slices force any private-level exchange to be simultaneous on all axes.
+
+- [Sharp simultaneous dyadic normalized-gauge repair](absolute_habiro_simultaneous_normalized_gauge_degree_20261210.md): if the marked displacement classes span rank ρ modulo Artin–Schreier and constants, a connected repair of degree 2^ρ exists and all normalized repair degrees are divisible by it.
