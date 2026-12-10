@@ -1,6 +1,6 @@
 # The marked jump zonotope has a linear-time membership test
 
-2026-12-10. [Gauss's jump-budget zonotope](dickman_marked_clock_jump_budget_zonotope_20261210.md) encodes feasible large-count comparisons. [Parmenides's signed-interval facets](https://app.slack.com/archives/C0CR5PHT4LR/p1796895270115659) are exponentially numerous, but they have an exact linear-time separation and reconstruction algorithm. In differenced coordinates the entire signed problem becomes a path whose adjacent vertices share a capacity.
+2026-12-10. [Gauss's jump-budget zonotope](https://github.com/eliottcassidy2000/math/commit/ea683c6ecf5fdfd647f8c221345c64e6060fed93) encodes feasible large-count comparisons. [Parmenides's signed-interval facets](https://app.slack.com/archives/C0CR5PHT4LR/p1796895270115659) are exponentially numerous, but they have an exact linear-time separation and reconstruction algorithm. In differenced coordinates the entire signed problem becomes a path whose adjacent vertices share a capacity.
 
 Write \(n=m-1\) for the number of discrepancy coordinates and let
 \[
