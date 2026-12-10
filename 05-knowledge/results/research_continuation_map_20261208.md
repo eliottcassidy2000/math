@@ -938,3 +938,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [All cycle counts in near-antipodal multi-layer domino boards](shannon_hamilton_near_antipodal_all_layer_cycle_spectrum_20261210.md): time-split localization, characteristic-two rank-one identity, exact bounded-width cycle-spectrum transfer, and four-state two-layer formula.
 
 - [Exact first blue-metagraph shortcut census](shannon_metagraph_first_shortcut_exact_census_20261210.md): two-mask orbit coefficient, mod-four quadratic multiplicity jump with independent fair mark, and the first vertex-collision count.
+
+- [Fixed-mask rotation depth and circular queues](shannon_domino_rotation_fixed_mask_depth_and_queue_20261210.md): exact crossing-poset height, finite reflected-walk and bridge strip counts, and logarithmic versus Brownian random depth overhead.
