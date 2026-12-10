@@ -17,3 +17,14 @@ The same one phase can recover the entire defect polynomial if desired. Choose \
 ## Exact small-order replay
 
 For each labelled tournament of orders 2 through 5, enumerate the ordered lists, tally the signed exponents, and compute \(M_T\) in integer arithmetic. Scaled Chebyshev entries \(u_k=B^kC_k(1/B)\) satisfy \(u_0=2,\ u_1=1,\ u_k=u_{k-1}-B^2u_{k-2}\); for \(k>0\) multiply each \(u_k\) by \(B^{d-k}\) and the number of lists at exponent \(+k\), and add \(B^d\) times the zero-exponent count. Compare \(M_T\bmod B^2\) to the counted lists at exponent \(d\). The exact replay matched all 2, 8, 64 and 1,024 cases, using \(B=2,4,8,16\) respectively. This tests the rational readout, not the continuum heat operator.
+
+
+## Open endpoint upgrade: one Gaussian prime reads the oriented matrix
+
+The open-port version of the magnetic zeta has a Laurent polynomial \(P_{ij}(z)\in\mathbb Z[z,z^{-1}]\) in each entry. It encodes Hamiltonian lists with ordered endpoints \(i,j\), so it need not be reciprocal. The same one-read principle survives in a split Gaussian prime, without averaging a path with its reverse. Choose \(\pi=2+i\), \(\bar\pi=2-i\), \(p=5\), or any conjugate pair above an odd split prime. At the one unit phase \(z=(\bar\pi/\pi)^r\), take the Gaussian integer
+\[
+M_{ij}=p^{rd}P_{ij}(z)=
+ \sum_{k\equiv d\bmod2} a_{ij,k}
+      \pi^{r(d-k)}\bar\pi^{r(d+k)} .
+\]
+Reduce modulo \(\pi^{2r}\), then multiply by the inverse of \(\bar\pi^{2rd}\) in that quotient. The result is \(a_{ij,d}\), the **oriented** Hamiltonian path count \(i\to j\), modulo \(p^{2r}\). Indeed all \(k<d\) have \(d-k\ge2\), while the conjugate prime is a unit. The natural map from \(\mathbb Z/p^{2r}\) to \(\mathbb Z[i]/(\pi^{2r})\) is an isomorphism: the integer kernel is exactly \((p^{2r})\), and both finite rings have the same cardinality. It follows that \(p^{2r}>n!\) suffices for exact recovery of every entry from one matrix-valued phase; for a numerical output, error \(<1/(2p^{rd})\) in each real and imaginary coordinate suffices before Gaussian rounding. The conjugate residue retains the opposite extreme instead. Thus the two Gaussian prime ideals are literal separate registers for forward and reverse transport.
