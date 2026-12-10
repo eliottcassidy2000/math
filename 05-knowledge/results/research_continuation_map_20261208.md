@@ -144,3 +144,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Code punctures and dual-coset spectra on the halved cube](slack_seminar_halved_cube_code_punctures_coset_weight_spectra_20261210.md): every character sees a separate rank-one compression, with exact lower-rung copies at balanced prefixes.
 
 - [Sparse Hamming eigenvalues order affine-dependency ledgers](slack_seminar_hamming_puncture_high_root_affine_dependency_census_20261210.md): exact moment dictionary and leading gap from the first differing even weight.
+
+- [Nine errors give the first unmarked affine spectral collision](slack_seminar_hamming_puncture_first_affine_spectral_collision_nine_20261210.md): an exact minimum, with a one-deletion statistic separating the exhibited pair.
