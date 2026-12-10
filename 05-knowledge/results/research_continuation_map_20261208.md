@@ -113,3 +113,4 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Full 22-site blocker repair rigidity](slack_seminar_full_22_plane_box_blocker_three_swap_rigidity_20261210.md): exact private-family repair degree and all three-site exclusions.
 - [Binary-flat blocker rigidity](slack_seminar_binary_flat_stars_force_f8_lines_20261210.md): every concurrent binary-flat optimum reduces to an F₈ line star.
 - [Fano-normal defects of tight blocker sections](slack_seminar_tight_sections_fano_affine_defect_20261210.md): each seven-tight-plane axis needs at least three nonstandard 22-site sections.
+- [Coefficient-uniform sparse supports](slack_seminar_sparse_support_forced_pivots_across_fields_20261210.md): singleton-neighbor characterization and an explicit cyclic failure of universality.
