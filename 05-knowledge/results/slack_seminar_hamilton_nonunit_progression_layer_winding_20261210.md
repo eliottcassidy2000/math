@@ -31,3 +31,17 @@ The conservation argument survives a nonabelian ambient group. Let H be normal i
 where c_r=0 except at the wrap, where c_r=[b^g] and g=[G:H]. For any spanning directed 1-factor (in particular a Hamilton cycle) the output is a permutation of H. Its total abelianized coordinate equals the input total, which is unchanged by conjugation. Also |H| c_r=0. Therefore in each separate layer the sum of the chosen step labels [h_s] is zero in H/[H,H]. This is stronger than imposing the same equality only after summing over all layers. The cyclic case above is its direct specialization; it needs no commutativity of the physical path outside the coordinate being read.
 
 Direct subset traversal for every nonunit three-step board of orders 4 through 12 with distinct reductions and gcd(b,g)=1 checked the layer constraint on 11,272 rooted cycles across 86 boards and the profile-preserving recut on 4,368 marked cycles.
+
+## Exact existence in every winding sector
+
+The layer invariant also gives a constructive characterization, not just a necessary condition. A balanced layer, after subtracting its common height shift and rescaling by the inverse of d', acts by a permutation with each point either fixed or moved to a neighboring point of C_(n'). Its nontrivial cycles are only neighboring transpositions (the only longer simple cycle in the cycle graph is the full cycle, which would be pure). Conversely every matching of neighboring pairs gives such a balanced layer, with one + and one − for each transposition.
+
+Fix any prescribed pure-layer pattern with u=P−M and B balanced layers left, and put w=b+d'u, c=gcd(n',w). In rescaled height coordinates the g-step return is the translation by w/d' composed with one arbitrary matching per balanced layer. This follows by gathering the layer translations at the end; conjugating a matching by intermediate translations still permits every cycle matching. A spanning directed cycle is equivalent to this return being a single n'-cycle. The exact criterion is:
+```
+B=0:       possible iff c=1.
+B=1:       possible iff c<n'.
+B>=2:      always possible.
+```
+If 1<c<n', translation has c cycles indexed by residues modulo c. For i=0,...,c−2 swap the neighbors at i+(i mod 2)c and i+1+(i mod 2)c. These are disjoint physical pairs since n'≥2c. Each joins consecutive residue cycles and the swaps form a path on those c cycles. Applying the transpositions thus merges all cycles into one. If c=1 use the empty matchings. If c=n', the translation is identity, and one matching cannot be a single cycle of length n'≥3. With two matchings use the alternating edges of an ordinary path through 0,...,n'−1. Their product is a single cycle: in any order, inserting each transposition of a tree merges two parts of the forest not yet joined. This proves necessity and sufficiency, and is an explicit construction.
+
+Since the number B of balanced layers is at most g−|u| and this maximum is always achievable at the level of layer labels, the winding b+d'u is realized for |u|≤g−2. For |u|=g−1 require w not zero modulo n'; for |u|=g require w coprime to n'. In particular every connected three-step progression Cayley digraph in this setting has a Hamilton cycle: take u=0 unless B=1 and its middle translation is identity, in which case a pure extreme step is a unit. The result closes the entire winding-support question for this family, not for arbitrary Cayley digraphs.
