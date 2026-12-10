@@ -26,6 +26,16 @@ An equivalent signed-polynomial form for the difference of entire marked debit h
 \]
 Forgetting any one row sets one \(x_i=1\) and annihilates the difference. Extracting the all-ones coefficient recovers \(A-B\) exactly. The sign form also shows why joint **support labels** or additional joint arithmetic information are outside the impossibility claim: it applies to these marginal **counts**.
 
+## Any finite family, not just two colors
+
+The same prefix can disguise an arbitrarily large prescribed list of different full histograms. Let \(k\ge2\) and \(A_0,\ldots,A_{k-1}\) be any allowed higher-grade polynomials. Widen each marked debit to \(\{0,\ldots,k-1\}\) and let the color debit range over the same alphabet. For exact positive debit \(a\), prescribe residue \(1+q^a\bmod q^{a+1}\); for 0 use residue 2 modulo \(q\). Keep the one-choice selector and the same forcing rule for \(W\). Give color \(c\) a grade-one reserve at \(b_*=(k-1,\ldots,k-1)\); at a vector \(b\) give it higher-grade polynomial
+\[
+A_{\,c+\sum_i(b_i-(k-1))\bmod k}(z).
+\]
+The full target \(D_c=s^cD_0\) has marked residual vector \(b_*\), hence polynomial \(z+A_c(z)\). Fix the values at any proper set \(J\) of marked rows. Vary one unobserved coordinate; it runs through the checksum group once for each of the \(k^{r-|J|-1}\) settings of the other free coordinates. Thus the projected higher-grade polynomial is \(k^{r-|J|-1}\sum_j A_j(z)\), independent of the color, and reserves also have equal projections. In particular the number of different full first-gap polynomials compatible with even these exact proper projections has **no bound independent of the alphabet**, with the same row primes and forced support throughout one family. The checksum uses the same missing-share mechanism as [the seminar’s joint-inertia example](https://github.com/eliottcassidy2000/math/commit/e5da9e83ebcb511809a18a1eb1d59e7d2970f808): missing one marked row restores uniformity even after jointly conditioning on all the others. This is the prefix counterpart of [Shannon's simultaneous equal-observable family](https://github.com/eliottcassidy2000/math/commit/b53d6183edfd82e213ef7122d9175457f5811070).
+
+The checksum formula was also replayed on 37,380 proper projected fibers for alphabets 2 through 7 and widths 2 through 5.
+
 ## Explicit replay at three marks
 
 Take \(X=10^{12}\), selector 17, color 41, marks \((73,89,97)\), grade cutoff 2, \(A=0,\ B=z^2\). The masks below are integers with bit 0 corresponding to row 73. \(W\), \(D_0\) and \(D_1\) are specified by the formula above, without enumerating hundreds of billions of allowed integers. The proof accounts for **every** other prime below the cutoff; the code checks the optional labels by trial division and their projected counts exactly.
