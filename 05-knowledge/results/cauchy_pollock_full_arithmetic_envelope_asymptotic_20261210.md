@@ -58,4 +58,42 @@ Insert fixed finite residue tests in the earlier Dirichlet-factor approximation.
 
 This proves the main-term asymptotic. No estimate proved here makes the quaternary error small after restricting to genuine off-diagonal points. In particular a cubic arithmetic envelope cannot pay the quartic uncut diagonal.
 
+## Exact Gram replay
+
+The following uses the actual symmetric matrices, not just ranks of polynomial functions in small characteristic. It checks 37,338 primitive-vector/prime cases, including 5,452 positive-depth tubes, at primes \(2,3,5,7,11,13\).
+
+~~~js
+const primes=[2,3,5,7,11,13], gcd=(a,b)=>b?gcd(b,a%b):a;
+const val=(n,p)=>{if(n===0n)return 99;let k=0;while(n%p===0n){n/=p;k++;}return k;};
+const det=M=>M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])
+ -M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])
+ +M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+let cases=0,tubes=0;
+for(let a=1;a<=9;a++)for(let b=1;b<=9;b++)for(let c=1;c<=9;c++)for(let d=1;d<=9;d++){
+ if(gcd(gcd(a,b),gcd(c,d))!==1)continue;
+ const w=[a,b,c,d].map(BigInt),S=w.reduce((s,x)=>s+x,0n),N=(S**3n-w.reduce((s,x)=>s+x**3n,0n))/3n;
+ for(const P of primes){
+  const p=BigInt(P),j=w.findIndex(z=>z%p),A=w[j],v=w.filter((_,i)=>i!==j);
+  const M=Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>
+   i===3||j===3?(i===j?-A*N:0n):v[i]*v[j]+(i===j?A*v[i]:0n)));
+  const k=Math.min(...M.flat().map(x=>val(x,p)));
+  const forms=[...w,S];let h=0;
+  for(let i=0;i<4;i++){
+   h=Math.max(h,Math.min(...w.filter((_,j)=>i!==j).map(x=>val(x,p))));
+   for(let j=i+1;j<4;j++){
+    forms.push(w[i]+w[j]);
+    h=Math.max(h,Math.min(val(w[i]+w[j],p),...w.filter((_,l)=>l!==i&&l!==j).map(x=>val(x,p))));
+   }
+  }
+  if(k!==h)throw Error("tube");
+  let t=99;
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)
+   t=Math.min(t,val(det(M.filter((_,l)=>l!==i).map(row=>row.filter((_,l)=>l!==j))),p));
+  if(t-3*k>3*forms.map(x=>val(x,p)).sort((x,y)=>y-x)[1])throw Error("depth");
+  cases++;tubes+=Number(k>0);
+ }
+}
+if(cases!==37338||tubes!==5452)throw Error("coverage");
+~~~
+
 Three fresh archive draws: [April's two-layer tournament truncation](https://github.com/eliottcassidy2000/math/commit/952b467b6dfb39b6ba2fb0a880938ec2fedd27be) suggested looking for the precise next invariant rather than charging the entire determinant; [August's primitive Gaussian content cocycle](https://github.com/eliottcassidy2000/math/commit/0746cfec36b083f117e7ecee546d73f239444723) suggested stripping the exact content before measuring the residual; [November's transverse packing lattice](https://github.com/eliottcassidy2000/math/commit/61167eaeb1d7c82d91a1d6f2eef94ca4fc3f6a77) suggested reading the actual transverse integer conditions, here simultaneous linear divisibility, not a scalar polynomial shadow.
