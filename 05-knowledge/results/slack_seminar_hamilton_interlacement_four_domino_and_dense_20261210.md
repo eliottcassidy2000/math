@@ -46,3 +46,13 @@ The first term is a spacing-1 pair with next gap at least four; the second sums 
 [x^q] x d/dx (−log(1−B(x,z))).
 ```
 A configuration of k components contributes exactly k times when one of them is distinguished; after choosing the distinguished first site in q ways the coefficient is (q/k)[x^q]B(x,z)^k. Add one for the empty repair. This is a rational generating function in x,z and gives every budget in that angular layer.
+
+## A rational transfer for every fixed short inverse length
+
+For every fixed ℓ, not just ℓ≤3, the labeled-circle counting series in x,z is rational. This does not require an explicit run decomposition. Encode a mask m_i and a putative nonzero radical vector v_i in two synchronized binary tracks. Require v_i=0 if m_i=0, forbid m_i m_(i+ℓ)=1, and for every occupied row impose
+```
+sum_(1≤|h|<ℓ) v_(i+h) = 0 mod 2.
+```
+Impose these at all indices modulo q, for q>2ℓ, and require a nonzero bit somewhere in the v track. These are bounded-window conditions: a finite automaton remembers the first and the most recent 2ℓ bits of each track to check both ordinary and wrap constraints, along with an ever-nonzero flag. Project to the single mask track, determinize, and complement inside the legal mask language. The resulting deterministic finite machine accepts exactly nonsingular masks and counts each labeled circle just once; weight an occupied symbol by xz and an empty one by x. Its generating function is rational by the transfer identity (I−T)^−1. This provides an exact all-budget transfer throughout the fixed-short regime, complementary to [Shannon's fixed distance from antipodality](shannon_hamilton_domino_antipodal_run_transfer_20261210.md), with no claim of a small state count for arbitrary ℓ.
+
+The explicit ℓ=3 formula independently matched every mask at q=7,8,10,11,13,14,16,17. The same guarded grammar was found independently by [Euler](https://app.slack.com/archives/C0CR5PHT4LR/p1796939699561069).
