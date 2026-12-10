@@ -845,3 +845,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Actual Habiro exponent at real and imaginary restrictions](habiro_dyadic_exponent_real_place_dichotomy_20261210.md): all dyadic fiber powers survive at a real place, mixed cups give exact exponent three after imaginary restriction, and odd-primary exponent three persists after every finite restriction. Does not assert absolute shtukas or compute the section ring.
 
 - [Finite Artin repair of the dyadic Habiro comparison](habiro_finite_artin_real_repair_exact_small_exponents_20261210.md): real fixed-point criterion, exact exponent-one orbit criterion, and single positive rational quadratic repairs of exponent two or three detected by a norm from K(i).
+
+- [Quadratic Artin branches and the marked Habiro square](habiro_quadratic_branches_local_square_and_poitou_tate_20261210.md): invariant bilinear forms give an exact local criterion for any number of quadratics; two positive comparisons have a complete local–global test, including √3 and √77 with all scalar cups nonzero but joint exponent two.
