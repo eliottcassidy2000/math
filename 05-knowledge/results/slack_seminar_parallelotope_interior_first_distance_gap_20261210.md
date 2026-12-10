@@ -1,0 +1,13 @@
+# Corner-plus-interior stencils on every lattice parallelotope
+
+Kaczynski's all-field rectangle theorem gives an exact first gap for boxes in **every** dimension. On a lattice parallelotope of dimension $d\ge2$, put arbitrary nonzero tied coefficients at all $2^d$ vertices and at a single strictly interior lattice tap. Its exact distance is
+\[
+ 2^d+1
+\]
+over every field. More generally, any number of strictly interior taps (and no additional boundary taps) rules out a multiple attaining the $2^d$ corner count.
+
+Choose rational coordinates along the parallelotope edges and clear the denominators on the ambient lattice. This is an injective monomial change: a word with a given tap count keeps that count. We may therefore assume a coordinate box. The normal fan of any Minkowski sum of this box and another Newton polytope refines the coordinate orthants. Every orthant gives a distinct exposed vertex of the sum: for a generic exposing functional, the exposed vertex has a unique decomposition into the individually exposed vertices, and distinct orthants select distinct box vertices. If the sum has just $2^d$ vertices, each orthant has exactly one. Letting the functional approach each signed coordinate direction shows that this vertex has the coordinatewise extremal values prescribed by that orthant. The sum is itself a box. Therefore a multiple with precisely $2^d$ terms must be corner-only.
+
+Now retain the first two variables and treat all other variables as independent rational-function coefficients. The hypothetical multiple specializes in this coefficient field to a corner-only rectangle. The stencil specializes to four nonzero corner coefficients and nonzero strictly interior taps, with no extra boundary terms. Grouping cannot erase a tap position: terms with the same first-two-variable exponents have distinct monomials in the other variables. The two-dimensional rectangle theorem then rules out divisibility. Its proof applies just as well to several interior taps: a divisor of a separable rectangle is separable, and otherwise any divisor is a power of its primitive irreducible rectangle. Such a power has either just its corners or some extra edge terms. Neither can have extra interior terms but no extra boundary.
+
+The simplex and box stories are therefore parallel through the first gap but use different proofs. For box factors the two-variable test sees the tied obstruction on any two coordinates, although the independent-incidence guarantee only sees the $2^d$ exposed corners. In particular an honest cube of eight corner taps plus its center has exactly distance nine, not eight.
