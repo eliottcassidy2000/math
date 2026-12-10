@@ -65,6 +65,28 @@ Their determinant \(\lambda\mu-\lambda-\mu\) is nonzero and the unique solution 
 
 If both maxima are unique at different indices and both these indices are shared, take their two-element union for \(H\). At either endpoint \(T\le\sum_H t_i+(n-3)M\) and \(\sum_H t_i\ge M\). The required equality \(A_H=-1\) then implies \(M(n-4)\ge n-2\). For \(n=4\) this is impossible, and for \(n>4\) it excludes this stratum whenever squared ball radius \(a<(n-2)/(n-4)\), since \(M\) is a difference of two squared distances in the common ball and \(M\le a\). These exclusions do not yet rule out asymmetric overlaps where a top block is not entirely shared. The new wall is the **whole tied block**: moving just one of its coordinates would not justify the differentiations.
 
+
+## 5. Geodesic shell transport nearly doubles the certified rotating-cone increment
+
+[Shannon's fractional Petersen monitoring](https://github.com/eliottcassidy2000/math/commit/9e173dbe6f37db2e131a176ef0b9e237f50b1185) gives failure at most \(5p\) when both marks of any failed pair fall in a shell of spherical probability \(p\). The support function \(f(u)=\max_{c\in C}\langle u,c\rangle\) has a better local modulus than its ambient unit Lipschitz bound: \(\arccos f(u)\) is **distance on the unit sphere** from \(u\) to \(C\), so it is 1-Lipschitz for the spherical metric. Near \(f=2/3\) the conversion back from angle costs only about \(0.745\), not 1.
+
+This proves that any diameter-one set in \(\mathbf R^4\) contained in a ball of squared radius \(3/10+2.9\cdot10^{-5}\) admits a rotation of the five cones with squared cell diameters at most \(1-10^{-7}\). A Haar rotation achieves this with probability greater than \(1.5\%\). Here are explicit bounds avoiding a numerical integration assumption.
+
+Put \(H=2.91\cdot10^{-5}\), \(\eta=10^{-7}\). Scaling a putative pair of squared distance at least \(1-\eta\) to a unit pair gives squared-radius excess less than \(H\). The [retained gap and sign-split stability estimates](https://github.com/eliottcassidy2000/math/commit/d975c15f) still apply: \(1/(4\sqrt2)-\sqrt{5H/4}-6H>0.17\), and \(4(\sqrt{5H/4}+21H)+5\sqrt{H/2}<2/(4\sqrt2)\). Thus each endpoint is within \(\sqrt{10H}+42H+\eta\sqrt{3/10}\) of its respective duad mark; both squared norms are within \(H\) of \(3/10\). The chord of the two normalized directions, allowing the radial error \(2H\) as in the earlier proof, is at most
+\[
+ q=\frac{\sqrt{10H}+42H+\eta\sqrt{3/10}+2H}{0.547}<0.03353=:q_0 .
+\]
+The angular distance is at most \(2\arcsin(q_0/2)\). The actual endpoint direction has support reading in \([l,u]=[2/3-7H,2/3+7H]\) by the same near-unit cosine-rule estimate. The mark's reading is therefore in the outward interval \([A,B]=[0.64108,0.69150]\): the lower bound
+\(l(1-q_0^2/2)-0.7456q_0>A\)
+and upper bound
+\(u(1-q_0^2/2)+0.7452q_0<B\)
+follow by applying cosine to \(\arccos l+2\arcsin(q_0/2)\) and \(\arccos u-2\arcsin(q_0/2)\). The coefficients \(0.7456,0.7452\) are rational upper bounds for \(\sqrt{1-l^2},\sqrt{1-u^2}\); the cosine at the limiting angle is exactly \(1-q_0^2/2\). These bounds are valid for both marks, not just one endpoint.
+
+For \(F(v)=\int_v^1\sqrt{1-z^2}\,dz\), the [normalized shell estimate](https://github.com/eliottcassidy2000/math/commit/d607a0cbc655af4bbae42146e4911dee1f31288e) gives \(p\le(F(A)-F(B))/F(A)\). Concavity of \(\sqrt{1-z^2}\) bounds the numerator by \((B-A)\sqrt{1-((A+B)/2)^2}<0.03760\). A chord lower bound for \(\sqrt{1+z}\) gives
+\[
+ F(A)>\frac23(1-A)^{3/2}(0.6\cdot1.281+0.4\cdot1.4142)>0.191.
+\]
+Indeed \(\sqrt{1+A}>1.281,\sqrt2>1.4142\); integrate the chord against \(\sqrt{1-z}\), whose mean scaled displacement from \(A\) is \(2/5\). Hence success is greater than \(1-5(0.03760)/0.191>0.015\). This is a strengthened small-radius result, not unrestricted Borsuk.
 ## Archive transfers
 
 - [Dedekind cocycles and the loop-map dictionary](https://github.com/eliottcassidy2000/math/commit/f416e05b7486a142641fe162ab3b0f927f843f60): distinguish equivalent readings that preserve the same obstruction. The prefix slack is both a clique-deficiency readout and an actual tournament's incoming-cut count.
