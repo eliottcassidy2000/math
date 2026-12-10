@@ -324,3 +324,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Full all-arity balanced block Smith law](tournament_balanced_block_full_smith_all_arities_20261210.md): odd blocks erase all two-primary carries, while even blocks split into the exact root swap lattice and a scaled boundary swap lattice.
 
 - [Unequal block mod-two rank and exact seat-repair cost](tournament_unequal_block_mod2_rank_and_optimal_seat_repair_20261210.md): odd blocks become singleton slots, giving a sharp cube deficit and optimal (lceil r/2ceil) transfers to saturate the lattice.
+
+- [Full unequal block Smith law via mixed cubes](tournament_mixed_cube_smith_and_full_unequal_block_law_20261210.md): a one-singleton core pays each local Smith scale; the mixed binary factors have exact binomial multiplicities.
