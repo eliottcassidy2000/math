@@ -34,3 +34,17 @@ where the sum is over primitive conic vectors and the bound follows from the \(O
 For the lower-bound candidates, \(g=\gcd(x_1,\ldots,x_5,y_1,\ldots,y_5)\) divides both \(2m\) and \(2p\), because \(u\) and \(d\) are primitive. Since \(m<p\), \(g=1\) or \(2\). After dividing by \(g\), the paired difference gcd is exactly \(2p/g\), and \(p\) is recovered from it. The ordered preimage is recovered too: the parity factor is determined by the paired gcd, and then \(m,u\) are recovered from \(w\). Forgetting the pairing, sorting, or taking color or reversal equivalence only loses a bounded multiplicity. Coefficientwise congruence of the two root polynomials modulo \(p\) proves the content divisibility. For the matching upper bound on primitive candidates with paired gcd \(p\) or \(2p\), every such pair has an injective integral rescaling to one with \(t=p\) (double it if the gcd is \(p\)); the height bound remains \(O(R)=O(p)\).
 
 On each chosen compact patch the output height is comparable to \(p\), with an upper bound uniform on the four patches. Choose \(c>0\) sufficiently small. The prime number theorem gives \(\asymp R/\log R\) primes in \([cR,2cR]\); summing the per-prime count gives the claim. The logarithm here comes from distributing midpoint size between a primitive conic direction and its integral scale. Unlike the nonsingular split case, it survives even with the prime difference coordinate fixed.
+
+## Prescribing a divisor, including a linear-size smooth gcd
+
+In fact one can prescribe **any** integer \(1\le M\le cR\) as a divisor of the paired difference gcd, with
+\[
+\gg R\log R\,\frac{\varphi(M)}{M}
+\]
+primitive pairs in each of the four cells, uniformly in \(M\). Set \(t=2^kM\) in \([cR,2cR]\). In the lower-bound construction restrict to conic batches with \(U\ll R^{1/3}\) and use only \(m\) coprime to \(t\); there are still \(\gg\log R\) batches. In each interval \([at/U,bt/U]\), inclusion-exclusion counts
+\[
+(b-a)\frac{t}{U}\frac{\varphi(t)}t+O(2^{\omega(t)}).
+\]
+Uniformly for \(t\ll R\), \(2^{\omega(t)}=R^{o(1)}\) and \(\varphi(t)/t\ge 2^{-\omega(t)}\): for any fixed \(\epsilon>0\), absorb the factor 2 for each sufficiently large prime into \(p^\epsilon\), leaving a constant from the finitely many small primes. Thus the main term dominates the error on these batches. Now \(g\mid\gcd(2m,2t)=2\), so the paired difference gcd is exactly \(t\) or \(2t\), and \(M\) divides the coefficient content. Since \(\varphi(t)/t\ge\varphi(M)/(2M)\), summing the batches gives the displayed bound.
+
+In particular taking \(M=1\) gives \(\gg R\log R\) primitive pairs per cell whose paired difference gcd is a **pure power of two comparable to height**. Taking instead \(M\) as the product of primes at most \(\frac12\log R\) gives the same height scale with a paired difference gcd supported on primes \(O(\log R)\) and containing every prime up to that cutoff. The prime number theorem ensures \(M\le cR\) for large \(R\). In either case only the matched difference gcd, not the remaining content, is proved smooth. Compare the [bilinear congruence construction on nonsingular split rays](https://github.com/eliottcassidy2000/math/commit/49d905dd67c34f6d4ab62a26c03248b7df8a9124), which covers five cells with a different modulus range.
