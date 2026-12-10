@@ -22,7 +22,7 @@ Norm_(K_r/K_(r-1)) e_r(T)
  = 1+T^4-c_(r-1) T²
  = e_(r-1)(-T²).
 ```
-This is literal multiplication of the two conjugate marked comparisons, and iterates with no loss of the local ideal. If p divides 1+T^(2d_r), the marked full-tower root has cyclotomic value -T. The lower-tower root is its square, T²; that equals -(-T²), so it is exactly the mark prescribed by the transported anchor. At T=2 this transports the selected prime pair {-2,-1/2} to the pair {4,1/4}, and continues by squaring. A prime remains split through all these real subfields and the valuation stays on the chosen restriction with the same exponent.
+This is literal multiplication of the two conjugate marked comparisons, and iterates with no loss of the local ideal. If an odd prime p divides 1+T^(2d_r), the marked full-tower root has cyclotomic value -T. The lower-tower root is its square, T²; that equals -(-T²), so it is exactly the mark prescribed by the transported anchor. At T=2 this transports the selected prime pair {-2,-1/2} to the pair {4,1/4}, and continues by squaring. A prime remains split through all these real subfields and the valuation stays on the chosen restriction with the same exponent.
 
 Starting from e_r(2), after j downward norm maps the parameter is T_j=-2^(2^j) for j>=1. In this same frame the height is multiplied exactly by 2^j while the field degree drops by 2^j. Their product stays constant; it is not possible to compare the smaller-degree chart with the original normalized height while retaining the full norm. Even at the first step the element 17-4c_(r-1) is not the fixed-anchor element 5+2c_(r-1); the first has a different marked prime locus. Treating these as the same chart would hide the transport.
 
