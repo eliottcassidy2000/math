@@ -3,7 +3,7 @@
 December 10, 2026. [Gauss's moving-window schedule](https://github.com/eliottcassidy2000/math/commit/2fd792c6a245f2fd232c4c6093f27a6350112dfc) pays both endpoints of initiating edges; [Euler's parity cover](https://app.slack.com/archives/C0CR5PHT4LR/p1796891750325809) already improves that to about 0.134475 H². One can tighten Euler's constant without changing the cover at all: pay a type at its first **assigned edge span**, which can be strictly larger than the type's own span. The nested coefficient becomes
     c_delay = 2/9 − (5/27)log 2 + π/48 − π/(54√3)
             = 0.1257226… .
-For any B₂[2] set and nondecreasing H, one deletion set makes every [a,a+H(a)] Sidon and has ≤(c_delay+o(1))H(N)² deletions through N as H(N) grows. No lower-density conjecture is resolved.
+For any B₂[2] set and nondecreasing H, one deletion set makes every [a,a+H(a)] Sidon and has ≤(c_delay+o(1))H(N)² deletions through N as H(N) grows. This calculation is elementary; [Euler’s parallel depth-parity argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796891817905639) gives the slightly stronger 1/8 constant using incomplete Kloosterman bounds. No lower-density conjecture is resolved.
 
 ## Assignment rather than selection
 
