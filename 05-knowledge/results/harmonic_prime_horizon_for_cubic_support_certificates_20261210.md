@@ -16,3 +16,11 @@ To have L>y at least one line must survive. The sum of line probabilities gives 
 ## Transfer to uniform bounded integers
 
 For each prime ℓ≤y take k_ℓ=ceil(A log y/log ℓ), for a fixed A≥3. Approximate its clipped valuation from n modulo ℓ^(k_ℓ). Clipping can change the event only when some ℓ^(k_ℓ) divides n. Under Haar this probability is at most y·y^(-A); for uniform n≤X it is bounded by the same quantity plus y/X. The clipped events are functions of one residue modulo M=Π_(ℓ≤y)ℓ^(k_ℓ). By the prime counting bound log M≤(A+1)π(y) log y=O_A(y). Uniform n≤X and uniform residues mod M differ in total variation by at most M/X. Choose c small enough that M≤X^(1/2) when y≤c log X. All these errors are smaller than any relevant inverse power of log y. The elementary CRT transfer therefore preserves the whole finite-lattice law at mesoscopic cutoff y, without any claim of independence of prime divisibility beyond that range.
+
+## One fixed almost-prime experiment already recovers the rank ledger
+
+[Shannon's almost-prime result](https://github.com/eliottcassidy2000/math/commit/faacce6b788415044ef2ab5cd93d4f1168b90692) gives the binomial moment of the unlabelled survivor count S at any fixed factor count k:
+    E binom(S,j) = Σ_b c_(j,b) 3^(−kb),
+where c_(j,b) counts j-element subsets of rank b in the menu. It is not necessary to vary k. For m menu members, choose a single k with B=3^k>binom(m,floor(m/2)). Then every coefficient is a digit in base B. If r is an upper bound for the rank (m always suffices), multiply the observed moment by B^r and read the integer's digits; they recover every c_(j,b) with no carries. A limiting moment known to absolute error strictly below (1/2) B^(−r) suffices by rounding. Doing this for j=0,…,m recovers the full rank-size table and therefore the Tutte polynomial, all from one fixed unlabelled law. It does not recover the labelled matroid, which contains strictly more than a rank-size ledger.
+
+This is the complementary finite experiment to the stopping law above: the random bounded integer answers whether enough phase rows arrive by a prime cutoff, while the fixed-k law, with a sufficiently large single k, separates all finite rank masses through positional encoding.
