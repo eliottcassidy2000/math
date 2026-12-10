@@ -84,3 +84,43 @@ if(cache.size!==337) throw Error('search count changed: '+cache.size);
 console.log('Exact width 3; 31 positive witness boards; 337 negative subproblems');
 
 ```
+
+## Depth-five extension: width three is still exact
+
+The following move table can replace `moves` in the standalone replay. Run the positive replay at depth **five**. All 63 boards have exact target counts and a feedback-vertex deletion set of size at most three. Since any full depth-five tree contains a full depth-four tree, the earlier width-two impossibility is also a depth-five impossibility. Thus the exact minimum width is **three at both depth four and depth five**. The odd depth-five leaves are 1025 through 1087. No width-three conclusion at depth six is asserted.
+
+```js
+const moves = {
+  33: [[1,null],[31,null]],
+  65: [[1,null],[66,null]],
+  67: [[107,[0,1]],[75,[0,1]]],
+  129: [[1,null],[161,[0,7]]],
+  131: [[239,null],[219,[0,1]]],
+  133: [[111,[2,3]],[159,[2,3]]],
+  135: [[63,[2,3]],[155,[2,3]]],
+  257: [[1,null],[495,null]],
+  259: [[433,[0,4]],[137,[0,4]]],
+  261: [[192,[3,5]],[198,[0,1]]],
+  263: [[231,[0,4]],[474,[2,3]]],
+  265: [[143,[0,4]],[34,[4,7]]],
+  267: [[347,[0,3]],[315,[0,5]]],
+  269: [[1,[0,4]],[10,[4,6]]],
+  271: [[223,[2,4]],[303,[0,5]]],
+  513: [[1,null],[1007,null]],
+  515: [[272,[0,5]],[194,[0,4]]],
+  517: [[423,[0,5]],[195,[4,9]]],
+  519: [[497,[0,5]],[429,[0,5]]],
+  521: [[193,[0,5]],[723,[1,9]]],
+  523: [[763,[2,9]],[706,[0,5]]],
+  525: [[1,[4,8]],[227,[2,3]]],
+  527: [[991,null],[130,[8,9]]],
+  529: [[239,[0,3]],[495,[0,3]]],
+  531: [[787,[2,7]],[775,[2,7]]],
+  533: [[282,[4,7]],[1019,[7,8]]],
+  535: [[91,[0,3]],[315,[0,3]]],
+  537: [[959,[0,3]],[547,[5,7]]],
+  539: [[130,[0,3]],[267,[0,3]]],
+  541: [[959,[0,4]],[767,[2,9]]],
+  543: [[443,[2,4]],[131,[6,7]]],
+};
+```
