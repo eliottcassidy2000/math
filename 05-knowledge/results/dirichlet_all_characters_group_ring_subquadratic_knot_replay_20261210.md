@@ -51,3 +51,27 @@ This includes low sieving, fixed-group convolution, and integer roots, and does 
 For precision, use fixed-point scale \(B=T^{\ell+5}\). Progression and scalar prefixes have uniform norm error \(O_{q,\ell}(S/B+S^{-\ell-3})\). The \(O(\sqrt T)\) groups per recursive state multiply this error by at most \(O(\sqrt T)\), and the uniform contraction prevents exponential growth. The \(O(\sqrt T)\) outer boundaries then give final error \(O_{q,\ell}(T^{-\ell})\), just as in the scalar replay. \(L_N=P(N)\) and \(H_N^{(\ell)}\) need only one tail evaluation each. This precision is below the test scale \(m^{-2\ell+1}\) in norm. The bit lengths of fixed-point numerators and of the arguments to the rational corrections are \(O_{q,\ell}(\log m)\) for fixed \(q,\ell\).
 
 Thus one grouped rational calculation gives all residue-class perspectives and their orbit projections at once. It improves the replay, not the analytic bound that would establish GRH.
+
+
+## Aggregate the low block: a faster all-power exponent
+
+Euler's two-aggregate saving for the square gate extends to **all** fixed \(\ell\ge2\) and every residue-class vector simultaneously. At accuracy \(O(T^{-\ell+1/2})\), which suffices for the GRH test, the cost becomes
+\[
+\widetilde O_{q,\ell}\!\left(T^{\,2/3+(\ell-1)/(3(\ell^2-\ell+1))}\right)
+=\widetilde O_{q,\ell}\!\left(m^{\,4/3+2(\ell-1)/(3(\ell^2-\ell+1))}\right).
+\]
+It recovers \(m^{14/9}\) at \(\ell=2\) and approaches \(m^{4/3}\) at high fixed gate orders.
+
+Set \(D=\ell^2-\ell+1\) and split the outer divisor sum at \(S=\lfloor T^{1-1/(2D)}\rfloor\). Below \(S\), integral comparison, including the floor error, gives
+\[
+H_{\lfloor(T/d)^\ell\rfloor}^{(\ell)}=\zeta(\ell)
+-\frac{(d/T)^{\ell(\ell-1)}}{\ell-1}
++O_\ell\!\big((d/T)^{\ell^2}\big).
+\]
+Summing the errors with outside \(d^{-\ell}\) costs \(O_\ell(S^D/T^{\ell^2})=O_\ell(T^{-\ell+1/2})\). Thus the low block needs only \(F(S)\) and the **integer** moment
+\[
+M_j(S)=\sum_{d\le S,\ (d,q)=1}\mu(d)[d]d^j,\qquad j=\ell(\ell-2),
+\]
+with multiplier \(-1/((\ell-1)T^{\ell(\ell-1)})\). Compute this moment by the analogous exact divisor recurrence, with coefficients \(k^j[k]\). It need not contract: the arithmetic is exact on polynomially bounded integers for fixed \(\ell,q\), and grouped progression power sums are computed by polynomial formulas of fixed degree. Its single high query costs \(O_{q,\ell}(S/\sqrt Y)\) with a low sieve to \(Y\).
+
+Above \(S\) there are only \(Q=O(T^{\ell/(2D)})\) floor-quotient groups. The high weighted recursions now cost \(O_{q,\ell}(TQ^{1-1/\ell}/\sqrt Y)\). Balancing this with \(Y\) gives exactly the exponent displayed above; the moment query is cheaper. Use as many fixed Euler–Maclaurin correction terms as required for the selected \(\ell\) to keep weighted-vector rounding below the target. All powers and correction coefficients have \(O_{q,\ell}(\log m)\) bits for fixed parameters. The divisor recurrence preserves the residue relations even though no Möbius signs above \(Y\) are queried one by one.
