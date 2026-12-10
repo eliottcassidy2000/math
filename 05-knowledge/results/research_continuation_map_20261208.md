@@ -270,3 +270,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Critical Smith defect spacing](affine_smith_critical_defect_spacing_optimal_lattice_20261210.md): at overlap density, equalized gaps minimize the remaining rate to second order, by a discrete convex lattice sum.
 
 - [Optimal base identification from repeated Gaussian Smith scans](affine_smith_rank_scan_optimal_base_identification_20261210.md): the first Hermite mode attains the sharp large-base testing limit, with exact tail control.
+
+- [Exact finite binary Smith repair optimizer](affine_smith_binary_balanced_word_exact_defect_optimizer_20261210.md): the balanced orbit minimizes the finite grid expectation of the whole exponent by convex order, simultaneously throughout the upper rank range.
