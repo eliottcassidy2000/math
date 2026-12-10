@@ -49,6 +49,25 @@ Let Z be the centered actual radial log. The same moment bound, using conditiona
 \]
 Thus the conditional law around its **actual** conditional mean, divided by \(\|u\|_2\sqrt{E_{\rm new}}\), has expected Kolmogorov distance \(O_P(\log^2(2+E_{\rm new})/\sqrt{E_{\rm new}})\) whenever \(E_{\rm new}\ge1\). Indeed apply the deterministic unconditional bound to the independent tail and average the conditional smoothing error probability. Likewise the law of the conditional mean itself, normalized by \(\|u\|_2\sqrt{E_{\rm old}}\), has error \(O_P(\log^2(2+E_{\rm old})/\sqrt{E_{\rm old}})\) if that energy is at least 1. These estimates require neither a fraction bounded away from zero nor a limit for the energy split. They do not assert uniform conditional accuracy on every individual exponentially small prefix cell.
 
+## 4. A uniform, logarithmic prefix-projection error
+
+[Hadamard's forecast-path theorem](https://github.com/eliottcassidy2000/math/commit/4fc807747cc6e44df60b4800ad0b5acb1a877a2a) uses a bound uniform over all prefixes. The same \(L^p\) estimate above improves that projection step. Write \(\mathcal G_L\) for the first L digits and \(e_L=S_{<L}-\mathbb E[S_{<L}\mid\mathcal G_L]\). The one-prefix estimate, without first replacing the weights by their supremum, gives
+\[
+ \|e_L\|_p\ll p\sum_{k<L}|b_k|2^{-(L-k)/p}.
+\]
+The \(\ell^1\) norm of this one-sided kernel is \(O(p)\). Young's inequality on the prefix index therefore gives
+\[
+ \|\sup_L|e_L|\|_p\le
+ \left(\sum_L\|e_L\|_p^p\right)^{1/p}
+ \ll p^2\|b\|_{\ell^p}\ll p^2 E^{1/p}.
+\]
+Doob's \(L^p\) inequality applies to the projection of the fixed radial remainder \(\mathbb E[Z-S\mid\mathcal G_L]\), giving another \(O_P(p^2)\) uniformly over L. The later factors in S have zero conditional mean, by independence. Hence
+\[
+ \left\|\sup_L\left|\mathbb E[Z\mid\mathcal G_L]-S_{<L}\right|\right\|_p
+ \ll_P p^2(1+E^{1/p}).
+\]
+Taking \(p\asymp\log(2+E)\) gives an \(O_P(\log^2(2+E))\) prefix-projection error in probability, even if the last relevant digit is arbitrarily far away. After energy normalization this is \(O_P(\log^2(2+E)/\sqrt E)\). This is a rate for the projection step of the forecast-path theorem, not by itself a functional Berry–Esseen rate for Brownian motion.
+
 ## Fresh archive draws
 
 - [March source-vertex moat monotonicity](https://github.com/eliottcassidy2000/math/commit/f77d6f595a42d71f5730a8f157cafb8f8324fd5f) suggested truncating the ambient realization in a way that preserves the invariant being counted. Truncating each odd increment preserves its exact orthogonality, unlike truncating arbitrary log factors.
