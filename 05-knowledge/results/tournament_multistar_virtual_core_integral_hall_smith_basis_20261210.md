@@ -39,7 +39,7 @@ Let \(N(S)\) denote the union of the core neighbors of a nonempty marked subset 
 \[
  \tau=\min_{\varnothing\ne S\subseteq I_0}\max\{|S|,\ |N(S)|+1\}.
 \]
-Indeed, a Hall witness \(S\) needs at least \((|N(S)|-|S|+1)_+\) of its neighbors placed in \(J\); choosing precisely that many and taking \(I=S\) attains the bound. Thus if \(\tau>r\) the entire lattice survives. If \(\tau\le r\), the deepest Smith carry that can be removed has exponent \(2^{\lfloor(r-\tau)/2\rfloor}\), with exponent 1 interpreted as losing only a unit slot. This detects a collective obstruction even when every individual star has enough neighbors.
+Indeed, a Hall witness \(S\) needs at least \((|N(S)|-|S|+1)_+\) of its neighbors placed in \(J\); choosing precisely that many and taking \(I=S\) attains the bound. Thus if \(\tau>r\) the entire lattice survives. If \(\tau\le r\), the deepest Smith carry that can be removed has exponent \(2^{\lfloor(r-\tau)/2\rfloor}\), with exponent 1 interpreted as losing only a unit slot. In particular \(\tau=1+\min_v\deg(v)\): taking one vertex attains that value, and a union of neighborhoods cannot be smaller. Overlaps do not deepen the largest lost carry, but can add failing indices and hence change its multiplicity; for a given index each single vertex can have an available partner while the group has no injection.
 
 For disjoint closed neighborhoods \(C_v=\{v\}\cup N(v)\), put \(b_v=|C_v|\). The number of originally \(2^j\)-divisible slots turned free, \(j\ge0\), is explicitly
 \[
