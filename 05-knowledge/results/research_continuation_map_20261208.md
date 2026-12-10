@@ -142,3 +142,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Both edge rails are radial spectra of punctured halved cubes](slack_seminar_edge_ladder_punctured_halved_hypercube_20261210.md): one integer graph quotient unifies the binomial update and both parities.
 
 - [Code punctures and dual-coset spectra on the halved cube](slack_seminar_halved_cube_code_punctures_coset_weight_spectra_20261210.md): every character sees a separate rank-one compression, with exact lower-rung copies at balanced prefixes.
+
+- [Sparse Hamming eigenvalues order affine-dependency ledgers](slack_seminar_hamming_puncture_high_root_affine_dependency_census_20261210.md): exact moment dictionary and leading gap from the first differing even weight.
