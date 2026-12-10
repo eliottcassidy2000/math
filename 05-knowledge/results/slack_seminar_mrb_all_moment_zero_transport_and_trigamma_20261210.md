@@ -81,6 +81,28 @@ In particular individual displacement is \(-m_1+(2b+1)\operatorname{Var}(J)/(2K)
 
 The entire sequence of matched shifts, measured to the corresponding scales, determines a kernel with an exponential moment. Recover the mean first, then for each \(r\) use an auxiliary finite **signed** kernel on \(0,\ldots,r-1\) with the already recovered lower moments (invert its Vandermonde matrix). The displayed limit recovers the next moment. Exponential moments make the moment generating function analytic near zero, so its coefficients determine the kernel. This is a reconstruction from asymptotic measurements, not a finite root-finding or arithmetic decision procedure.
 
+
+## 4. Adjacent geometric follow-through: exact disjoint-ray virtual-cell maximum
+
+[Euler's odd-dimensional virtual bracket](https://app.slack.com/archives/C0CR5PHT4LR/p1796931839410599) uses a balanced disjoint-ray lower witness. The following calculation optimizes **the entire disjoint-support sector**, not just that witness. It isolates any remaining odd-dimensional improvement to genuinely overlapping ray supports or a different integer split.
+
+Let \(n=d+1\), and put \(C=a-(n-1)/(2n)>0\) for the ball intersection of squared radius \(a\) about the centered unit simplex. Write a vector in the designated nearest-center cell as \(x=\sum_{j\ne i} t_j(-v_j)\) with \(t_j\ge0\), \(T=\sum_j t_j\), and \(M=\max_jt_j\). The common-ball condition is exactly
+\[
+                         \|x\|^2+M-T/n\le C,
+\]
+because \(2\langle x,v_j\rangle=T/n-t_j\) (take \(t_i=0\)). If the positive ray support has size \(k\), the smallest directional coefficient \((M-T/n)/\|x\|\) is
+\[
+                       \gamma_k=\sqrt{\frac{2(n-k)}{nk}},
+\]
+attained by equal ray coefficients on that support. Indeed set \(z_j=t_j/M\in[0,1]\) and \(Z=\sum z_j\le k\). Since \(\|x\|^2/M^2=(\sum z_j^2-Z^2/n)/2\) and \(\sum z_j^2\le Z\), the squared coefficient is at least \(2(1/Z-1/n)\ge2(1/k-1/n)\). The maximal radius on any such support is therefore \(R_k=(\sqrt{\gamma_k^2+4C}-\gamma_k)/2\), again attained by equal coefficients.
+
+If the two ray supports are disjoint of sizes \(k,\ell\), their most negative cosine is \(-\sqrt{k\ell/((n-k)(n-\ell))}\), with equality by the same equal coefficients (minimize the norms at fixed sums). Hence both radius bounds and the angular bound attain equality simultaneously on that pair of uniform ray supports. The exact supremum among disjoint-ray pairs is consequently
+\[
+ \max_{\substack{k,\ell\ge1\\k+\ell=n-1}}
+ \left[R_k^2+R_\ell^2+
+                2R_kR_\ell\sqrt{\frac{k\ell}{(n-k)(n-\ell)}}\right].
+\]
+Using all \(n-1\) rays loses nothing, since \(R_k\) and the cosine magnitude are increasing in each separate support size. This is an exact finite one-dimensional scalar reduction for every \(n,a\) in that sector. It is not an upper bound on pairs with overlapping ray supports and does not identify the full odd-dimensional cutoff.
 ## Archive transfers
 
 - [A common elliptic kernel at distinct Mellin moments](https://github.com/eliottcassidy2000/math/commit/5a304ee2c6d662e2583c5dfd51f78fdff627f332): keeping the function fixed while reading a parameter family suggested making all kernels probe the same Newton interpolation.
