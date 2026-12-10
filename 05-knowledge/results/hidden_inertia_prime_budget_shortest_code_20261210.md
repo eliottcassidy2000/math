@@ -10,6 +10,8 @@ In particular:
 - For two hidden factors at any p, put d=t+1. The answer is 2+d+ceil(d/p).
 - Over the binary field with s=3 or 4, the answer is s+Σ_(j=0)^(s−1) ceil(d/2^j), for every d. Thus four binary hidden factors behind all two-mark independence tests require 11 primes, not the unattainable MDS target 10. Behind all four-mark tests they require 15.
 
+Euler independently obtained the shortest-code equivalence and the two-factor formula [in the seminar](https://app.slack.com/archives/C0CR5PHT4LR/p1796923306777459). The binary formulas above, and the unrestricted-factor count below, give explicit budgets beyond those cases.
+
 The square-cut condition matters: with a larger or smaller ambient rank than the number of cut marks, the count of missing pivots and the count of residual generators need not coincide.
 
 ## Exact reduction to a shortest code
@@ -30,3 +32,17 @@ The s-dimensional binary simplex block consists of one copy of each nonzero colu
 - For s=4 the lengths are 4,5,7,8,11,12,14,15. The first two use the identity and single parity check. For d=3 use the binary Hamming code with the seven nonzero three-bit columns as parity checks. For d=4 use all affine linear functions on F_2³. For d=5 or 6, delete four or three columns from the length-15 simplex, the deleted set in both cases containing a whole projective line {u,v,u+v}. No linear word takes value 1 at all three points of that line. Thus removing four columns costs at most three nonzeros, and removing that line costs at most two, giving distances 5 and 6. The last two are a one-column puncture and the simplex itself.
 
 Appending simplex blocks completes every distance in both binary dimensions; no search assumption enters the sharp arithmetic prime counts. The same reduction permits any sharper shortest-code theorem to be used as an exact inertia budget without changing the ray-field construction.
+
+## Any number of hidden factors at the first two test depths
+
+For t=2 over any F_p, let r be the least integer satisfying
+```
+s+r ≤ (p^r−1)/(p−1).
+```
+The exact prime count is 2s+r. Indeed the parity-check matrix of a cut code of length s+r has rank r, and all columns must be nonzero and pairwise nonproportional. The right side is exactly their available projective capacity. Conversely select s+r distinct projective points including a basis. Their parity-check kernel has dimension s and distance at least three.
+
+For t=3 over F_2, let r instead be the least integer satisfying
+```
+s+r ≤ 2^(r−1).
+```
+Again the exact count is 2s+r. The columns now form a subset A of F_2^r with no zero, no repeats, and no distinct triple summing to zero. Fix a∈A. The sets A and A+a are disjoint: a common vector would force a triple, and the degenerate cases would use zero. Thus |A|≤2^(r−1). Conversely take any s+r points in an affine hyperplane not containing zero, including r independent points: in a suitable chart take e_1 and e_1+e_i for 2≤i≤r and then fill arbitrarily. Three points in that hyperplane cannot sum to zero. This is the sharp arithmetic prime count for all s at that depth, not just when an MDS code exists.
