@@ -7,7 +7,7 @@ We work over the localization of Z at 2 and all Fermat primes, known or unknown.
 2, 4, 16, 256, 65536, 4294967296,
 -8, -2, -4, -16, -256, -65536.
 ```
-The negative seeds -1 and 1/2 (the latter has positive value) belong to the orbit of 2, up to taking complements and inverses. The theorem uses all unit differences on the closure, not the ambient graph of every S-unit.
+The seeds -1 and 1/2 belong to the orbit of 2, by taking complements and inverses. The theorem uses all unit differences on the closure, not the ambient graph of every S-unit.
 
 ## Excluding all cross-fibre comparisons
 
@@ -42,7 +42,7 @@ The fibre of the new -A has no internal edges by [the six-fibre calculation](htt
 
 ## Known component: exact replay
 
-No unknown Fermat prime can change an edge on the known vertices: the cross numerators have magnitude below F_6 (the largest known orbit parameter is 2^32 and there is only one fibre at that height; check the determinant of its six fractions directly). Alternatively, one can include F_6 as a candidate temporarily, after using the known compositeness of F_5, and bound every determinant by 2*(2^32+1)^2<F_7. The replay confirms that including F_6 makes no additional edge, so its primality is not needed.
+No unknown Fermat prime changes an edge on the known vertices. Include F_6 as a candidate temporarily, after using the known compositeness of F_5, and bound every determinant by 2*(2^32+1)^2<F_7. The replay confirms that including F_6 makes no additional edge, so its primality is not needed.
 ~~~python
 from fractions import Fraction as F
 from itertools import combinations
