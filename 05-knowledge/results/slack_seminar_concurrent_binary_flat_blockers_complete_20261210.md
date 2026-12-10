@@ -1,8 +1,8 @@
-# Every concurrent binary-three-flat blocker comes from the field-line geometry
+# Every binary-three-flat 22-site blocker comes from the field-line geometry
 
 Gauss [classified the 22-site blockers made of whole \(\mathbb F_8\)-lines](slack_seminar_minimum_whole_line_blocker_complete_normal_form_20261210.md). A binary affine 3-flat is a more general eight-site chart, and need not be a line in any *fixed* field coordinates. The following completes the concurrent case for binary flats.
 
-**Theorem.** Suppose a 22-site plane-box blocker in \((\mathbb F_2^3)^3\) is the union of three concurrent binary affine 3-flats. Then independent binary affine coordinate changes take it to the field-line construction. There are exactly **231,211,008** distinct embedded blockers in this family. Under the group acting on the three labeled axes separately, they form two equal orbits, exchanged by swapping two axes. This does not classify blockers that cannot be decomposed into three concurrent affine 3-flats.
+**Theorem.** Suppose a 22-site plane-box blocker in \((\mathbb F_2^3)^3\) is the union of three binary affine 3-flats. They are necessarily concurrent. Then independent binary affine coordinate changes take it to the field-line construction. There are exactly **231,211,008** distinct embedded blockers in this family. Under the group acting on the three labeled axes separately, they form two equal orbits, exchanged by swapping two axes. This does not classify blockers that cannot be decomposed into three affine 3-flats.
 
 ## Why all three axes are genuine coordinate charts
 
@@ -79,3 +79,24 @@ if(out.modes!==196||out.success!==4||out.weighted!==96||out.notfield)
  throw Error(JSON.stringify(out));
 console.log(out,512*168**2*out.weighted/6);
 ~~~
+
+## Why nonconcurrent triples cannot work
+
+Two nonconcurrent overlap topologies can have size 22: a chain with two distinct singleton intersections, or a pair intersecting in a two-point line plus a third flat disjoint from both. This follows directly from inclusion–exclusion, since each flat has eight sites and any pair intersection has power-of-two size.
+
+**Local rigidity on an axis.** If a half misses one flat, one of the other two must lie entirely in that half. Otherwise the half contains at most four sites from each of those two flats. Equality would require an optimal eight-site blocker on the other axes, yet a four-point linear slice cannot project to a plane-to-nonplane bijection.
+
+In a chain the middle flat must project bijectively to every axis: if a half misses its image, neither endpoint flat can be contained in the half, as each shares a point with the middle. If an end has rank below two, the family of all halves missing its projection has empty intersection. The other end would have to be contained in all of them, again impossible. Thus each axis either has all full projections, or has the two ends projecting to opposite affine planes and the middle projecting bijectively.
+
+In the one-intersection topology, neither of the intersecting pair can project with rank below two, by the same argument: only the third flat could be contained in the halves missing its image. The third flat cannot have rank below two either. At least three halves would miss it, whereas either of the intersecting pair, now known to have rank at least two, can be contained in at most one. A rank-two projection on an axis therefore has a rank-two partner in the opposite plane. There cannot be three rank-two projections on one axis: each would require an opposite partner, so the three images would be two copies of one plane and one copy of its parallel complement. The lone half would then expose just one eight-site flat, not a plane-to-nonplane graph. Thus an axis with deficient rank has exactly two opposite-plane projections and one full projection.
+
+The deficient pair cannot change from axis to axis. For instance, if \(A,C\) have opposite images on one axis and \(B,C\) have opposite images on another, take the half on the first axis containing \(A\) and the half on the second containing \(C\). Only \(A\) remains, and only a four-point affine slice of \(A\) because its second projection is full. Its image on the last axis lies in an affine plane, so the complementary half gives a missed box. Hence the same pair is deficient on every deficient axis, and the remaining flat is transversal.
+
+**Exact replay.** The [standalone checker](../../04-computation/slack_seminar_nonconcurrent_binary_three_flat_blockers_20261210.cjs) does the following, after permuting axes to place the \(m\) deficient axes last:
+
+* For a chain, normalize its middle flat to the diagonal and one intersection to zero. If there are no deficient axes, there are 1113 normalized choices of first end and location of the second intersection. For \(m=1,2,3\), normalize that second intersection to \((1,1,1)\), quotient by the simultaneous basis changes fixing 1, and test every other end with the same direction plane on each deficient axis. The first-end class counts are 1040, 1040, and 1017. In all four cases no third flat works.
+* For one two-point intersection, translate one shared point to zero. Normalize one full transversal flat of the intersecting pair to the diagonal. For \(m>0\) this is the flat not in the deficient pair, and the common nonzero point can be set to \((1,1,1)\); its coordinates are nonzero because one flat projects fully on every axis. For \(m=0\) there are 33 normalized pair classes; for \(m=1,2,3\) there are 115, 94, and 208. Again none completes.
+
+In the last case the two intersecting direction spaces span dimension five. If the third direction intersects this span nontrivially, the full configuration cannot affinely span dimension nine. Otherwise their linear sum is a hyperplane (dimension eight), and the third offset must lie outside that hyperplane. It is unnecessary to enumerate offsets: **all box requirements are linear in that offset** once the direction of the third flat is fixed. For each normal tuple, let \(W\) be the trace-bit patterns still missing from the first two flats. If nonempty, \(W\) must fit in a single coset of the image \(I\) of the third direction. Choose \(w\in W\); test \(W-w\subseteq I\), then impose that the offset's bit image equals \(w\) modulo \(I\). Each annihilator of \(I\) gives a single binary equation on the offset. Join these equations with the condition that the offset lies outside the common linear span and with the opposite-half conditions on deficient axes. The code uses exact binary elimination on nine unknowns. This both proves the exclusion and supplies a translation test for more general marked-flat covering problems.
+
+This closes the whole **three binary 3-flats** model while leaving unrestricted 22-site blockers open to other shapes.
