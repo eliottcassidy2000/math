@@ -1,7 +1,7 @@
-# No prime-power diagonal multiplier in any simplex dimension at least three
+# No prime-power diagonal multiplier in any simplex dimension at least two
 December 10, 2026. This extends [Shannon's tetrahedral CRT argument](https://github.com/eliottcassidy2000/math/commit/91529b6b18cdfb2e409b0bc83ccac566bb87a4b8) to all simplex dimensions, using the [rational-slope separation](https://github.com/eliottcassidy2000/math/commit/16008053e784ff15d7c69ed995c87982396b9bfe) and [local forcing principle](solid_cube_multiplier_forcing_prime_obstruction_20261210.md).
 
-Let \(d\ge3\), \(q\ge2\) and \(A,B\ge d\) be integers. If
+Let \(d\ge2\), \(q\ge2\) and \(A,B\ge d\) be integers. If
 \[
  \binom{A}{d}=q^d\binom{B}{d},
 \]
@@ -9,7 +9,7 @@ then \(A<q^d\), and for every \(p\mid q\), writing \(a_p=v_p(q)\), there is some
 \[
  A\equiv j_p\pmod {p^{d a_p+v_p(d)}}.
 \]
-In particular **no prime-power \(q\)** is possible, for any \(d\ge3\). The same theorem bounds the mixed-prime search by \(d^{\omega(q)}\) candidate integers \(A\), rather than requiring a scan to order \(q^2\).
+In particular **no prime-power \(q\)** is possible, for any \(d\ge2\). The same theorem bounds the mixed-prime search by \(d^{\omega(q)}\) candidate integers \(A\), rather than requiring a scan to order \(q^2\).
 
 ## The index size bound, uniform in the dimension
 
@@ -29,7 +29,7 @@ The left-hand side is at least \(1/2\) always, and at least 1 when \(d\) is odd.
 \[
  A<2Vq^2+c(q+1)
 \]
-for every \(d\), with \(2V\) replaceable by \(V\) for odd \(d\). At \(d=3\) this is \(A<(2/3)q^2+q+1<q^3\) for \(q\ge2\). For \(d\ge4\), divide by \(q^2\); the right side is at most
+for every \(d\), with \(2V\) replaceable by \(V\) for odd \(d\). At \(d=2\) the general bound is \(A<q^2/2+(q+1)/2<q^2\) for \(q\ge2\). At \(d=3\) the sharper bound is \(A<(2/3)q^2+q+1<q^3\) for \(q\ge2\). For \(d\ge4\), divide by \(q^2\); the right side is at most
 \[
  P(d)=(d^2-1)/6+3(d-1)/8 < 2^{d-2}\le q^{d-2}.
 \]
@@ -43,4 +43,4 @@ For each \(p\mid q\), choose a most divisible term \(A-j_p\) in the product of \
 \]
 The whole product has valuation at least \(d a_p+v_p(d!)\); keeping the input term also gives the stronger lower bound with \(v_p(\binom B d)\) added. Subtract the bound for the other slots to obtain the claimed congruence. If \(q=p^{a_p}\), the positive term \(A-j_p\) must be at least \(p^{d a_p+v_p(d)}\ge q^d\), a contradiction.
 
-For a general \(q\), assign one of the \(d\) slots to each distinct prime divisor. CRT yields one class modulo \(q^d\prod_{p\mid q}p^{v_p(d)}\), so the archimedean interval contains at most one representative. For each representative, test divisibility of \(\binom A d\) by \(q^d\) and invert the strictly increasing simplex sequence to test the only possible \(B\). This is an exact general recipe, not a claim that all mixed \(q\) are impossible. It distinguishes the centered facet slots of simplices from the monomial family \(n^d\), where \(q^d\) is always allowed.
+For a general \(q\), assign one of the \(d\) slots to each distinct prime divisor. CRT yields one class modulo \(q^d\prod_{p\mid q}p^{v_p(d)}\), so the archimedean interval contains at most one representative. For each representative, test divisibility of \(\binom A d\) by \(q^d\) and invert the strictly increasing simplex sequence to test the only possible \(B\). This is an exact general recipe, not a claim that all mixed \(q\) are impossible. The mixed exception \(\binom92=6^2\binom22=36\) shows that the prime-power hypothesis cannot simply be removed in dimension two. It distinguishes the centered facet slots of simplices from the monomial family \(n^d\), where \(q^d\) is always allowed.
