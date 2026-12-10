@@ -19,6 +19,8 @@ Consequently both sums equal \(12h^2\), while the unnormalized second moments ar
 
 The three color-\(c\) directions \(\{1,2,3\}\) are the nonzero vectors of a projective line in the word-parameter space. A column label \(x\) leaves exactly one color-\(c\) direction in its perpendicular exactly when \(x\) is not perpendicular to the whole line. Among those labels, computing the four color totals under \(x\cdot v=0\) gives it precisely at labels \(x=6,9,15\), in both charts. These labels themselves form a projective line in the column space. Their Walsh multiplicity is \(c/8=h\) at each label. Thus the first-ledger condition selects an observable three-way group, without supplying geometric labels to the statistic.
 
+The first-mark condition can in fact be reduced to *no parity loss in any color*. In [Shannon's additive read](slack_seminar_one_mark_parity_span_exact_reconstruction_20261210.md), the class XORs here are \((15,6,0,9)\) in A and \((15,9,0,6)\) in B. Their common span \(W=\{0,6,9,15\}\) is self-perpendicular: \(6\) and \(9\) have even weight and disjoint supports. The loss-parity vector at \(x\) pairs \(x\) against the class XORs. Hence it vanishes exactly on \(W^\perp=W\), recovering exactly the same three root labels without their full first-mark ledgers. In label space the first-mark parity read is the quotient by \(W\); the one conditional variance probes precisely its zero fiber.
+
 For \(x\) of this group, take the partner set by testing the nonzero \(v\) satisfying \(v\cdot x=v\cdot y=0\). The partner labels are:
  
 | First label | Chart A | Chart B |
