@@ -952,3 +952,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Joint Pollock tails with colliding addresses and two prime colors](shannon_pollock_joint_tail_colliding_addresses_two_prime_colors_20261210.md): arbitrary mix of formal zero and nonzero views, exact two-phase exponent and finite dual prescription for the constant.
 
 - [Ferrers tail atoms and the planted odd seam](shannon_ferrers_critical_tail_atoms_and_planted_odd_seam_20261210.md): deletion identifies the strict tail at powers of Q and the finite-board edge.
+
+- [Exact Ferrers atom signs](shannon_ferrers_atom_sign_exact_two_form_recursion_20261210.md): two independent linear forms per wing step give rational sign recursion and certified boundary constants.
