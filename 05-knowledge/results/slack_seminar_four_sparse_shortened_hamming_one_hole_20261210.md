@@ -1,0 +1,15 @@
+# Four-sparse extended Hamming with one hole, in every degree
+
+The full affine doubling from [the preceding note](slack_seminar_four_sparse_extended_hamming_all_degrees_20261210.md) admits a different construction for a single missing label. It does not try to shorten by dropping several rows of a full basis and repairing their rank. Instead it maintains one light coordinate and spends its spare capacity in the next doubling.
+
+For $s\ge3$ let $V=\mathbb F_2^s$ and take check columns $(1,x)$ for all nonzero $x\in V$. The resulting one-coordinate shortening of the extended Hamming code has a four-sparse basis of weight-four words, with at least one coordinate occurring exactly once. Its parameters are $[2^s-1,2^s-s-2,4]$. At these ranks the general distance-four length bound shows that the length is optimal: redundancy $s$ would require $2^s-2>2^{s-1}$ check columns. Lower redundancy is impossible for the same reason.
+
+**Start.** For $s=3$, take supports $\{x:x_i=1\}$ for the three coordinate functions. Each support has size four and XOR zero. The three rows are independent (evaluate at the three coordinate unit vectors), their number equals the code dimension, and every coordinate unit vector is used once.
+
+**Inductive construction.** Double the old labels into $(x,0),(x,1)$ and add just $(0,1)$, leaving $(0,0)$ missing. Write $S=V\setminus\{0\}$, and let $y$ be an old coordinate used exactly once. Choose three distinct $a,b,c\in S\setminus\{y\}$ with $a+b+c=0$: pick $a\notin\{0,y\}$ and then $b\notin\{0,y,a,a+y\}$, and put $c=a+b$.
+
+1. Use the balanced lifts of the old basis from the preceding note. Each copy of $x$ gets at most two incidences. At $y$ the two copies together get only one.
+2. For the identical-layer even kernel, use a tree on $S$ whose only degree-three vertex is $y$ and whose leaves are $a,b,c$. This exists by taking three paths from $y$ to the leaves and inserting all remaining labels as interior vertices. An edge gives the pair of labels in both layers. The $|S|-1$ edge vectors form a basis of the even kernel: their independence follows by peeling leaves. Together with the old basis lifts, they span the code on the doubled old labels. At $y$ each copy has total load at most four; at the leaves, each copy has at most three; everywhere else it is at most four.
+3. Add the row with support $(0,1),(a,1),(b,1),(c,1)$. It has weight four, XOR zero, and uses only the spare slots at the three leaves. It is independent because it is the only row using $(0,1)$. Conversely any new codeword using $(0,1)$ can subtract this row to land in the span on the doubled labels. The new singleton is used exactly once, maintaining the induction.
+
+Translation of the affine labels moves the missing coordinate to any desired point without altering checks. The construction therefore works for a specified single deletion, not just for a favorable choice of hole. It retains four-sparsity with the minimum redundancy; with two or more missing labels the tree must pay for several separate new rows, so the choice of low-load coordinates becomes a joint problem.
