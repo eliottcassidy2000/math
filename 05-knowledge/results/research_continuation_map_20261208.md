@@ -879,3 +879,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Primitive permutation banks in the marked Moore grid](moore_marked_grid_primitive_permutation_bank_20261210.md): trace of an equitable column quotient forces b≡1 mod 5, excluding all nontrivial blocks for n=56 or 6 and all solvable banks.
 
 - [Spectral impurity tax for symmetric Moore templates](moore_sdp_fractional_symmetry_impurity_tax_20261210.md): fractional traces charge invariant subspaces separately; a regular abelian degree-57 template has total impurity at least 2970.
+
+- [Moore SDP rounding with d+3 exceptional rows](moore_sdp_rounding_d_plus_three_exceptional_rows_20261210.md): defect commutation and the saturated short-cycle boundary allow 60 higher-impurity rows at degree 57.
