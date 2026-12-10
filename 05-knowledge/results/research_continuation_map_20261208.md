@@ -928,3 +928,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Two parity chains for Pollock word pressures](shannon_pollock_two_parity_pressure_20261210.md): exact finite spectral factorization, full Rényi pressure, shared Gaussian term, and cubic twist asymmetry.
 
 - [Exact wild Frobenius pairing spectrum through degree seven](shannon_wild_degree_six_complete_and_half_kernel_20261210.md): half-degree three-offset kernel rigidity, all degree-six/seven supports, and a characteristic-two gap.
+
+- [Pinned Pollock prime-residue threshold](shannon_pollock_pinned_prime_residue_threshold_20261210.md): cubic product coordinates, optimal power 2/3 for the normalized window, and two-log-power gap via the Farey large sieve and concentrated prime-factor counts.
