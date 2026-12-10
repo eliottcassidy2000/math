@@ -30,3 +30,11 @@ A nonzero signed real function on a finite Boolean cube whose monomial moments t
 Apply it to the difference of the two uniform orbit measures. Distinct orbits are disjoint, so the signed difference is nonzero and has support size exactly \(o(H)+o(H')\). At \(k=\lfloor\log_2(o(H)+o(H'))\rfloor\) that support is too small to annihilate all listed moments. One of them separates the pair, and the coefficient reconstruction above turns it into a recoloring distinction.
 
 The ceiling is unchanged: reversing an interval (module) bijects cycle packings preserving supports by reversing every maximal in-module run, as Euler observes; hence no moment increases beyond the cyclic-triple structure. By [Boussaïri–Ille–Lopez–Thomassé](https://perso.ens-lyon.fr/stephan.thomasse/liste/bilt.pdf), equal labeled cyclic-triple structure is precisely equivalence by interval inversions; on indecomposable tournaments it allows only equality or global converse. The finite-order result therefore recovers an indecomposable tournament up to relabeling and converse. This is an information theorem, not an efficient reconstruction algorithm or a Chan–Pak coverage result.
+
+## Second-order separation of the first individual one-color alias
+
+For [Euler's two strong order-nine masks](https://app.slack.com/archives/C0CR5PHT4LR/p1796912223164879), 0x44db171a6 and 0xa3ae0934e, the ordered triangle-pair counts by overlap 0,1,2,3 are respectively (118,322,112,24) and (118,328,106,24). These follow by enumerating the 84 triples, testing cyclicity, then taking each ordered pair of the 24 cyclic triples. Thus with marginal retention q_1,q_2 and joint retention q_12, their triangle-by-triangle correlated readout differs by
+\[
+24q_1q_2q_{12}(q_{12}-q_1q_2).
+\]
+It is nonzero for any feasible interior choice with nonzero correlation. At independent retention it vanishes, just as the individual one-color readings do. Thus ordinary bias and relational correlation are genuinely different readout controls already at the first individual alias.
