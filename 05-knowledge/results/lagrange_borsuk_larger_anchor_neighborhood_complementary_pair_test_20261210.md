@@ -1,46 +1,47 @@
-# Two-contact Borsuk: a larger witness-free strip and a complementary-pair test
+# Two-contact Borsuk: both exterior hemispheres stay small through mass 1.233
 
-In the [two-contact tetrahedral setup](https://github.com/eliottcassidy2000/math/commit/fcf8d21373f8d2f565d7bbbe9216fc6556c0290d), let \(X\subset\mathbb R^4\) have diameter one and contain the four anchors \(v_i\) of a unit regular tetrahedron. Every point has unit distance to at least two anchors. Write \(\delta_i=1-|x-v_i|^2\), \(s=\sum_i\delta_i\), and \(z\) for height over the anchor span. There is a cover by five sets of uniformly smaller diameter if
+In the [two-contact tetrahedral setup](https://github.com/eliottcassidy2000/math/commit/fcf8d21373f8d2f565d7bbbe9216fc6556c0290d), let \(X\subset\mathbb R^4\) have diameter one and contain the four anchors \(v_i\) of a unit regular tetrahedron. Every point has unit distance to at least two anchors. Write \(\delta_i=1-|x-v_i|^2\), \(s=\sum_i\delta_i\), and \(z\) for height over the anchor span. There is a cover by five sets of squared diameter **at most \(999/1000\)** if
 \[
-        s\le 207/200=1.035\quad\text{outside the four open radius-}197/1000
-                     \text{ neighborhoods of the anchors}.
+             s\le 1233/1000
+     \quad\text{outside the four open radius-}39/200
+                         \text{ neighborhoods of the anchors}.
 \]
-There is no lower- or upper-mass condition inside those neighborhoods, and no assumption that a near-apex witness exists. This extends the [\(49/48\) strip with radius \(3/20\)](https://github.com/eliottcassidy2000/math/commit/b563d102). It is not a result for unrestricted Borsuk. The gain is to attach an anchor neighborhood using the exact signed distance formula rather than the triangle inequality.
+There is no mass restriction inside those neighborhoods and no near-apex assumption. The [concurrent full two-contact proof](https://github.com/eliottcassidy2000/math/commit/5820b60e) covers arbitrary masses with squared gap \(1/5000\); this supplies a larger explicit gap on a substantial mass strip via a different cover. It substantially exceeds the [earlier \(49/48\) support-ratio strip](https://github.com/eliottcassidy2000/math/commit/b563d102): on the larger strip there is no need to prove that one sheet has intersecting supports. In fact **both sheets** outside the neighborhoods have small diameter, even when they contain opposite supports.
 
-## Points routed to an anchor can absorb a larger neighborhood
+## Moving an anchor neighborhood into its anchor color
 
-Pass to the compact closure. If any witness has mass at most \(A=279/500=0.558\), use the [sharp one-sided-cap theorem](https://github.com/eliottcassidy2000/math/commit/d71bb936), since \(A<0.5589029\ldots\). One may use a fixed gap for this fixed input threshold. Otherwise the mass of every point exceeds \(A\).
+Set \(A=5/9,\ r=39/200,\ r'=1951/10000,\ B=1-r^2\). Work in the compact closure, using radius \(r'>r\) for the coloring so the mass hypothesis persists at all closed exterior points. If the closure has a point of mass at most \(A\), the [sharp one-sided-cap theorem](https://github.com/eliottcassidy2000/math/commit/d71bb936) already gives the claimed \(999/1000\) bound. Assume every mass is larger than \(A\).
 
-Set \(r=197/1000,\ B=1-r^2\), and let \(x\) be a point of mass \(s\) assigned to anchor \(i\) because \(\delta_i\) is largest. For any \(y\) in anchor \(i\)'s radius-\(r\) neighborhood write its deficits \(\varepsilon\), mass \(t\), and height \(w\). Then \(\delta_i\ge s/2,\ \varepsilon_i\ge B,\ t\ge B,\ |w|\le r\). The exact identities give
+If \(x\), of mass \(s\), is assigned anchor \(i\) by its largest deficit, and \(y\), of mass \(t\), is within \(r'\) of that anchor, then
+\(\delta_i\ge s/2,\ \varepsilon_i\ge B'=1-(r')^2,\ t\ge B',\ |w|\le r'\).
+The exact distance identities give
 \[
- |x-y|^2-1\le (1-s)(1-t)/4-sB/2+2U(s)r,\qquad
- U(s)^2=(5-2s-s^2)/8,
+ |x-y|^2-1\le(1-s)(1-t)/4-sB'/2+2U(s)r',
+                  \qquad U(s)^2=(5-2s-s^2)/8.
 \]
-and \(s,t\le\sqrt6-1<3/2\). For \(A\le s\le1\), this is at most
+For \(A\le s\le1\) the right side is at most \((1-A)(r')^2/4-AB'/2+2U(A)r'<-1/1000\): use the exact rational upper bound \(U(A)<67/100\), giving a value less than \(-0.00154\).
+For \(s\ge1\), use \(s,t\le\sqrt6-1<3/2\), \(U(s)\le1/2\); the bound is at most \(1/16-B'/2+r'<-1/5\). The ball itself has diameter at most \(2r'\). Thus each whole neighborhood may be absorbed into its anchor color with the claimed gap, independent of which side its points occupy.
+
+## No complementary-pair exclusion is needed on this strip
+
+Each exterior point has all deficits at most \(B\). Write \(R=r^2\), and for an exterior high point let \(s=1+h\), \(0\le h\le233/1000\). Its two nonzero deficits obey \(uv\ge B(h+R)\), so the exact height identity gives
 \[
-          (1-A)r^2/4-AB/2+2U(A)r< -1/2000 .
+                         z^2=uv-h-3h^2/8\ \ge\ BR-Rh-3h^2/8.
 \]
-For an entirely rational comparison \(U(A)^2=0.4465795<0.6683^2\); using \(0.6683\) gives the exact upper value \(-0.0005736945\). If \(s\ge1\), bound the product term by \(1/16\), the dot contribution below by \(B/2\), and \(U(s)\le1/2\); the upper bound is \(1/16-B/2+r<-1/5\). Thus the **whole** ball may join that anchor color with a strict gap, regardless of signs. Pairs inside the ball have distance at most \(2r\).
+The decreasing lower bound at the top of the strip is \(0.007360899375\) exactly. In particular every high exterior point has height squared bigger than \(7/1000\). For low exterior points, if \(s\le1-R/2\), the ordinary lower bound \(L(s)^2=(1-s)(5+3s)/8\) exceeds \(7/1000\). If \(1-R/2<s\le1\), both deficits are positive because \(s>B\); their product is at least \((1-R/2)R/4>7/1000\), and then \(z^2\ge uv\). All exterior heights are therefore bounded away from zero.
 
-## Complementary pairs and the fifth piece
-
-For any exterior point of mass \(s=1+h\ge1\), its two positive deficits \(u,v\) are both at most \(B\). Hence \(uv\ge B(h+r^2)\), while the exact height relation is \(z^2=uv-h-3h^2/8\). On \(0\le h\le 7/200\),
+Now take two points of the **same sign** outside the balls. Ignoring their nonnegative deficit dot product, the only possible adverse term in the squared-distance formula is \((1-s)(1-t)/4\).
+- If both masses are high, the normal product exceeds that term by at least
 \[
-                    B(h+r^2)-2h-3h^2/4>0 .
+          2(0.007360899375)-(233/1000)^2/4
+                      =0.00114954875>1/1000.
 \]
-The polynomial decreases and its endpoint value is the exact decimal \(0.000025796519\). Thus every high exterior point satisfies \(z^2>uv/2\) and has nonzero height. Exterior points with \(s<1\) also have nonzero height, by \(z^2\ge(1-s)(5+3s)/8\).
+  This does not even require an overlap of their supports.
+- If the masses straddle 1, the adverse term is nonpositive and \(2|zw|>14/1000\).
+- If both are low, \(L(s)\ge\sqrt{5/8}(1-s)\), so the normal product beats the adverse term by at least \((8/5)|zw|>(8/5)(7/1000)>1/1000\).
 
-The complementary-support argument of the earlier strip now applies at the larger radius. If both signs have complementary two-coordinate supports among their high points, choose one such pair in each sign. A cross-sign disjoint support is impossible because \(s,t\ge1\) and both heights are nonzero, so the two partitions of the anchors into two pairs are different. Each of the four cross pairs shares exactly one coordinate. Its deficit product on that coordinate is at least twice the product of the height magnitudes, by the diameter constraint. Multiplying gives \(\prod uv\ge16\prod z^2\), contradicted by the strict ratios above. Hence one sign's high supports are pairwise intersecting.
+Use either exterior sign as the fifth piece and color the other exterior sign by a largest deficit. Add each ball to its own anchor color. The site subsets of the second exterior sign already satisfy the same \(999/1000\) bound even ignoring their assigned sites, and the ball comparisons prove the bound for the enlarged subsets. This gives the claimed cover, including nonclosed input sets.
 
-Use that sign outside the balls as the fifth piece. It is compact, since there is no exterior zero height. All its pair distances are strictly below one: for two masses below one use the coupled same-sign cap bound \(1-\sqrt{(1-s)(1-t)}\) on squared distance; for a strictly low and strictly high mass use the negative mass product in the distance identity; for a low point and a threshold point use their nonzero same-sign heights. For two high masses with intersecting supports, each positive deficit is at least its mass minus one, so the dot product wins over \((s-1)(t-1)/4\) when both masses exceed one. At unit mass a shared positive deficit still gives strictness (and heights also contribute). Compactness gives a uniform gap on this fifth piece.
+## Heavier outliers: test only opposed support pairs
 
-Color the other exterior sign by largest deficit, and give each of the balls its anchor color. For two exterior points in the same anchor color their dot product is at least \(st/4\). If \(s+t\ge1+A/2\), the same-sign squared distance is at most \(1-A/8\). Otherwise \(s,t\le1-A/2\) and the coupled cap bound is at most \(1-A/2\). These gaps and the ball-to-color calculation complete the cover.
-
-## A condition involving only the actually opposed supports
-
-More generally, suppose there is no exterior zero height, but do not impose an exterior mass ceiling. For each of the three complementary support partitions \(P\) and each sign \(\sigma\), let \(m_\sigma(P)\) be the infimum, over all pairs of high exterior points of sign \(\sigma\) realizing \(P\), of the product of their two ratios \(z^2/(uv)\); ignore missing partitions. The same cover applies if
-\[
-           m_+(P)\,m_-(Q)>1/16
-           \quad\text{whenever both configurations exist and }P\ne Q.
-\]
-The preceding four-pair multiplication proves it directly, while equal partitions are already excluded by a disjoint cross pair. This only tests high points that actually have a complementary partner on their sheet: isolated heavy support types need no individual pointwise ratio bound. Thus the criterion is stronger than imposing a lower ratio on every high point of each sign.
+One can also allow heavy exterior points without a single global mass cutoff, at the price of a qualitative gap. Use the same anchor routing, assume no zero height in the **closed** exterior region, and use complementary pairs as in the earlier strip. For each of the three complementary support partitions \(P\) and sign \(\sigma\), let \(m_\sigma(P)\) be the infimum of the product of the two values \(z^2/(uv)\) over high exterior points of sign \(\sigma\) realizing the two supports of \(P\). Ignore missing partitions. The cover works whenever \(m_+(P)m_-(Q)>1/16\) for all realized distinct \(P,Q\). Indeed, if both sheets have a complementary pair, those partitions cannot be equal: disjoint cross-sheet supports with masses at least 1 and nonzero heights have distance greater than 1. For distinct partitions all four cross pairs have one shared coordinate; the four diameter bounds multiply to \(\prod uv\ge16\prod z^2\), contradicting the stated test. This hypothesis checks only high points with an actual complementary partner, not every heavy exterior point. Put the sheet with intersecting high supports in the fifth color: high pairs sharing a site have deficit dot product at least \((s-1)(t-1)\), while low and mixed pairs use the ordinary same-sign height estimates. All pairs in this compact fifth piece are strictly below distance one. The remaining sheet's site-colored pairs have a uniform gap by the largest-deficit estimate \(1-(s+t-1)/4\) if \(s+t\ge1+A/2\), or by the same-sign low-mass bound otherwise. The anchor routing proved above still applies to every site color.
