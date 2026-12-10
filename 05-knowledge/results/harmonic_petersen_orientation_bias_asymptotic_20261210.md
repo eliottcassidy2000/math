@@ -17,3 +17,17 @@ In particular, eventually odd Frobenius permutations outnumber even ones for eve
 Indeed its full-line numerator is (1+t)(1−q t²), and every forbidden orbit deletes one factor 1+t^|C|. The remaining poles are roots of unity and contribute only a polynomial error. Thus U_m asymptotic to A_q q^m, and the relative bias is asymptotic, with its alternating sign, to
     (−1)^(m+1) (q−1)N/(120·8!·A_q) · m^8/q^m.
 This identifies both the rate of parity equidistribution and its leading coefficient. For fields where N=0 the identity term disappears, and the argument deliberately does not give the leading signed order or its sign.
+
+## The two small even fields with alternating leading sign
+
+The [twisted class table](harmonic_dyadic_petersen_frobenius_twisted_unlabelled_projection_counts_20261210.md) fills the gap between [Parmenides' q=2 exception](https://app.slack.com/archives/C0CR5PHT4LR/p1796880300615529) and the identity-controlled fields. At q=4 and q=8 the identity twist has no admissible centers. The dominant replacement is the double transposition at q=4 and the transposition at q=8.
+
+For q=4, the transposition has zero centers too. A double transposition has duad cycle type 1²2⁴ and contributes a pole of order five at t=−1 with leading coefficient (1−q)N_(2²)(q)/128, including the class averaging. At any other root the pole order is at most four, and no other twist has order five at −1. The center counts N_(2²)(4) are 16 for Lagrangian and 40 for Klein. Hence the signed count is, respectively,
+    (−1)^(m+1) (3/8) binom(m+4,4) + O(m³),
+    (−1)^(m+1) (15/16) binom(m+4,4) + O(m³).
+
+For q=8, a transposition has duad cycle type 1⁴2³ and contributes an order-six pole at t=−1, with leading coefficient (1−q)N_2(q)/96. All competing poles have order at most five. The center counts N_2(8) are 192 for Lagrangian and 1680 for Klein. The respective signed counts are therefore
+    (−1)^(m+1) 14 binom(m+5,5) + O(m⁴),
+    (−1)^(m+1) (245/2) binom(m+5,5) + O(m⁴).
+
+These constants come directly from factoring 1−t²=(1−t)(1+t); at −1 the harmless (1−t) factors give 2^4 or 2^3 respectively. Thus every binary field of size at least four has an eventual alternating sign, but the governing polynomial degree is 4 at q=4, 5 at q=8, and 8 from q=16 onward. The positive quadratic leading term at q=2 comes from a different pole and is not part of this alternation.
