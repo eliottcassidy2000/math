@@ -744,3 +744,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [First fully nonbinary balanced array: equality rigidity](absolute_ghost_first_nonbinary_shape_rigidity_20261210.md): at p(2^n−1) the unique decomposition is two binary boxes sharing a single vertex; the canonical slices force any private-level exchange to be simultaneous on all axes.
 
 - [Sharp simultaneous dyadic normalized-gauge repair](absolute_habiro_simultaneous_normalized_gauge_degree_20261210.md): if the marked displacement classes span rank ρ modulo Artin–Schreier and constants, a connected repair of degree 2^ρ exists and all normalized repair degrees are divisible by it.
+
+- [Eight-unit Pollock near-optimal census](pollock_eight_unit_near_optimal_exact_count_20261210.md): exact residue classes z≡3,5 mod 6, two sign branches, and positive next correction 409/(360t) give sharp X^(1/6) height counts and settle both additive cuts.
