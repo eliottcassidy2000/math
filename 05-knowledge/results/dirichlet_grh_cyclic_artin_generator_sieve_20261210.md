@@ -9,10 +9,11 @@ proof or nonabelian Artin holomorphy is assumed.
 
 Let K be a subfield of Q(ζ_q), let G be its Galois group over Q,
 and let C be a cyclic subgroup of order n and index I.
+Put h=ω(n) and Z=min(log(2n), (h+1)log(h+2)).
 For any ε>0, every interval (x/2,x) contains a prime p not
 dividing q whose Frobenius generates C once
 ```text
-x ≫_ε I² (log(2n))^(4+ε) (log log(3n))² (log(2q))².
+x ≫_ε I² Z^(4+ε) (log(2Z))² (log(2q))².
 ```
 One may take the smaller of this threshold and the prior
 I²·4^ω(n)·(log(2q))² threshold, with their corresponding
@@ -40,7 +41,7 @@ on higher powers. Only characters of G are used.
 
 ## 2. Sieve small divisors, then remove large ones
 
-Choose η in (0,1) with 2η<=ε, and let z=A_η log(2n), where A_η
+Choose η in (0,1) with 2η<=ε, and let z=A_η Z, where A_η
 will be a sufficiently large constant. Sieve only the primes
 r<=z dividing n. With a generator c of C, a group element c^j
 lies in C^d precisely when d divides j for every d|n, so this
@@ -67,10 +68,14 @@ since each newly rejected element fails at least one of
 those large primes, and the small-prime lower test never
 exceeds one. The lost density is at most
 ```text
-(1/I) sum_(r|n, r>z) 1/r ≤ log(n)/(I z log z).
+(1/I) sum_(r|n, r>z) 1/r ≤ (1/I) min(h/z, log(n)/(z log z)).
 ```
 This is smaller than half the positive small-sieve density
-with the stated choice of A_η. The total number of analytic
+with the stated choice of A_η. If the minimum defining Z uses
+log(2n), take the second bound; otherwise h/z is smaller
+than a sufficiently small constant times 1/log(2z). In the
+latter case this follows uniformly since log(2z)/log(h+2)
+is O(1+log A_η), and (1+log A_η)/A_η tends to zero. The total number of analytic
 error terms is O(D+ω(n))=O_η(z^(2+η)), allowed even if n is
 small (or treat bounded n with the exact indicator).
 
