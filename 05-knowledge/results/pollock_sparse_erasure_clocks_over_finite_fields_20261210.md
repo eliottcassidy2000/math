@@ -45,7 +45,7 @@ For tests on the **entire** retained word, conditional on a mask of $K$ selected
 
 ## Exact transfer control
 
-The code verifies the exclusive probabilities, both total variations, and the absence of other cubic-sized decisive clusters by integer arithmetic.
+The code verifies the exclusive probabilities, both total variations, and the absence of other cubic-sized decisive clusters by integer arithmetic. It then counts actual field inputs giving good cubic and quintic windows, and verifies that every nonsingular word counted is in its true model support. For the positive twist, the good counts at primes 1009, 10009, 65521 are (101,24), (931,218), (6019,1161); for the negative twist, at 1019, 10007, 65519 they are (107,20), (794,162), (5599,1194). These are checks, not asymptotic inputs to the proof.
 
 ```js
 const W=[[[6,1],[3,2],[0,2],[-3,4]],[[4,3],[-2,6]],[[-2,3],[1,6]],[[0,9]]];
@@ -81,4 +81,34 @@ check([1,1,0,1,0,1,1],[8317,2689],[472392,157464]);
 const mask=[1,1,0,1,0,1,1],A=mass(0,mask),B=mass(1,mask),N=4n*18n**7n;
 let d=[...new Set([...A.keys(),...B.keys()])].reduce((s,w)=>{const z=(A.get(w)??0n)-(B.get(w)??0n);return s+(z<0n?-z:z)},0n);
 if(d*1889568n!==2n*N*371293n)throw Error("quintic TV");
+function finite(p) {
+ function mod(a){a%=p;return a<0?a+p:a}
+ function power(a,n){let z=1;while(n){if(n%2)z=z*a%p;a=a*a%p;n=Math.floor(n/2)}return z}
+ const e=p%4===1?0:1, r=new Int32Array(p).fill(-1),U=new Int8Array(p).fill(-1),V=new Int8Array(p).fill(-1);
+ for(let t=0;t<p;t++)r[t*t%p]=t;
+ const inv6=power(6,p-2),inv972=power(972,p-2),a=r[power(243,p-2)];
+ if(a<0)throw Error("ineligible");
+ for(let y=0;y<p;y++){
+  U[mod(y*y%p*y-y)*inv6%p]++;
+  const z=r[mod(20-y*y%p*y+12*y)*inv972%p];
+  if(z>=0){V[z]++;if(z)V[p-z]++;}
+ }
+ const B=Array.from({length:p},(_,t)=>{
+  const A=mod(1-243*t*t),D=mod(1-27*t*t);
+  return (A===0||D===0)?null:2*U[t]+(r[A]>=0?1:-1)*V[t];
+ });
+ const output=[];
+ for(const mask of [[1,1,1],[1,1,0,1,0,1,1]]){
+  let good=0;const opposite=mass(1-e,mask),same=mass(e,mask);
+  for(let t=0;t<p;t++){
+   const w=mask.map((z,j)=>z?B[mod(t-j*2*a)]:undefined).filter(x=>x!==undefined);
+   if(w.includes(null))continue;
+   const key=","+w.join(",");if(!same.has(key))throw Error([p,w]);
+   if(!opposite.has(key))good++;
+  }
+  output.push(good);
+ }
+ return {p,e,good:output}
+}
+console.log([1009,1019,10009,10007,65521,65519].map(finite));
 ```
