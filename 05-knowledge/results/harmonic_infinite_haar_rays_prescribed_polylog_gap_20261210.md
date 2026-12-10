@@ -24,3 +24,11 @@ For a permanent leaf through J let B_i=(X/p^(b_i))^(1/e_i). The enclosing box co
     Π B_i = X^(1−K/p^J) p^(−K(p−1)J/2+O(1))
           ≍ X/(log X)^(K(p−1)/2),
 since T/p^J stays bounded above and below away from zero. The sparsity is purely an integer positive-height budget, despite the complete local readout.
+
+## A thin infinite forest makes the gap polynomial, not just logarithmic
+
+Finite critical-budget boards have Σ1/e=1. An infinite board can be Haar with arbitrarily smaller budget, since the nonnegative conductor addresses are countable and need not have the same measure as their cylinder union in the profinite address space. For any prime p and any ε>0, construct disjoint cylinders greedily: at step j take the least nonnegative address b_j still uncovered and give it exponent e_j=p^(d_j)>b_j, increasing depths and requiring 1/e_j<ε/2^j (take e_j≥4 at p=2). The new class is disjoint from previous ones because its depth is larger and b_j was uncovered. The chosen shifts strictly increase, and every finite address is eventually covered. Thus the sum remains exactly Haar at p by the null-band rule. Coefficients tend to zero, and the same finite Cauchy–Davenport/Hensel/CRT argument proves every congruence is onto.
+
+For a tuple of total value at most X, only shifts b_j≤log_p X can contribute. There are at most floor(log_p X)+1, and for each of their enclosing-box sides B_j=(X/p^(b_j))^(1/e_j)≥1 one has floor(B_j)+1≤2B_j. It follows that the full finite-support, nonnegative tuple count is
+    O_p(X^(log_p 2 + ε)).
+In particular for any prescribed δ>0, choosing p sufficiently large and then ε sufficiently small gives a single fixed series with exact p-adic Haar law, full congruence coverage, and only O(X^δ) positive integer hits (even counting tuples). The reserve in the tree lies in a closed profinite set avoiding every nonnegative address; unlike the finitely many negative escape rays in the first theorem, this reserve may have positive Haar measure. There is no contradiction with the finite-board budget bound: for countably many progressions, covering every integer does not force the sum of their natural densities to be one.
