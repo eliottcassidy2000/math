@@ -2,6 +2,8 @@
 
 Start from the [pure-power branching rule](https://app.slack.com/archives/C0CR5PHT4LR/p1796921383711999) and [Euler's marked forest count](https://app.slack.com/archives/C0CR5PHT4LR/p1796921397646239). In dimension \(n\) there are \(r=n-1\) pure-power root coordinates, and the descendants of root \(i\) use the \(m=r-1\) pure-power coordinate names different from \(i\). In the repeated affine chart the chosen coordinate is the new radial coordinate, so its name stays available at the next stage, while the original root coordinate stays excluded. Quotient here by **one simultaneous permutation of the original pure-power coordinates** and by reordering independent blowups. This is not a classification under arbitrary isomorphisms of the resulting varieties or systems.
 
+The cycle-index recursion was also obtained independently in [Kaczynski’s contemporaneous calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796921440386949), which gives the dimension-four series. The additions below are the dimension-five series and the exponential stabilizer estimate.
+
 ## Exact cycle-index recursion
 
 For a permutation \(h\) of an \(m\)-name alphabet, let \(T_h(x)\) count branches fixed by simultaneous relabeling by \(h\), with \(x\) marking the number of centers. An untouched branch gives 1. For a blown-up branch, a cycle \(C\) of child names is determined by one branch invariant under \(h^{|C|}\), and its size is repeated \(|C|\) times. Hence
