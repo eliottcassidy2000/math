@@ -712,3 +712,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Full Schur lifetime range over one abelian cover](absolute_habiro_full_schur_lifetime_spectrum_same_abelian_cover_20261210.md): two lift-power marks give a two-variable Hopf/Smith matrix, hence every finite-only lifetime 0 through s at fixed degree p^(3s) and the same marked maximal abelian subcover. The dyadic carry distinguishes the top two profiles.
 
 - [Inverse profile of primitive wild-cover lines](absolute_habiro_wild_marked_line_inverse_profile_20261210.md): two coordinate stabilizers read the full multiplier budget, all marked lines recover lift powers up to common unit, and one named commutator comparison restores that scalar. Exact line histograms include the quadratic dyadic carry.
+
+- [Pollock many-target expansion via higher-order short banks](pollock_sparse_bank_many_target_plunnecke_expansion_20261210.md): a growing sum-uniqueness order is compatible with spacing and deletion tolerance. Common fully missed targets force |E| ≥ m^(1−1/j) binom(k+j−1,j)^(1/j), by Plünnecke growth, not a pointwise representation proof.
