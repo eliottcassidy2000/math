@@ -64,3 +64,22 @@ For the seventh rung the abelianization is likewise \(C_2\times C_2\), recording
 | \(-,+\) or \(-,-\) | 0 or 2, each with \(1/2\) |
 
 For example, the split-symbol case allows three underlying even permutations and four even sign assignments. The two nonidentity permutations give eight elements fixing no roots; the identity gives three assignments fixing two and one fixing six. These laws apply **within every** reduced residue class of any modulus sufficiently divisible to prescribe both quadratic symbols. Such a modulus already contains the maximal abelian subfield in its cyclotomic field, so the Chebotarev fibre in the splitting group is exactly the displayed commutator coset. In particular the variation after conditioning is not an artifact of omitting one more quadratic residue test.
+
+## Four independent readings on the same rectangle
+
+[Euler's fixed cell \((4,4)\) and edge comparison](https://app.slack.com/archives/C0CR5PHT4LR/p1796863726037639) gives an \(S_4\) reading on varying the power, in addition to the fifth and seventh edge readings. The sixth rung above supplies a **second, independent dihedral reading**, taking its count after subtracting the permanent center root. The full joint group of these four readings is
+\[
+S_4\times D_4\times D_4\times (C_2^3\rtimes S_3).
+\]
+Indeed the new dihedral abelian square classes \(19,149\) are independent of \(10,6,5,659\). Any shared nontrivial quotient with the old compositum would be a nontrivial 2-group, hence would force a shared quadratic field. The fixed-cell \(S_4\) can then be adjoined: every nontrivial quotient of \(S_4\) retains its discriminant character, whose square class \(887\cdot23143\) is independent of the others.
+
+The joint density of a positive root deficit in **all four** readings (above the permanent center for the sixth) is therefore
+\[
+\frac58\cdot\frac38\cdot\frac38\cdot\frac{19}{48}
+=\frac{285}{8192}.
+\]
+Condition instead on primes splitting every abelian quadratic character of the four readings. Then the corresponding probability is
+\[
+\frac34\cdot\frac12\cdot\frac12\cdot\frac13=\frac1{16}.
+\]
+Here the \(S_4\) conditional law is on \(A_4\), and the other factors use the commutator-coset laws above. More generally, after fixing a compatible residue class mod a common multiple of the abelian conductors, the four root-count laws still factor, now within their four prescribed commutator cosets.
