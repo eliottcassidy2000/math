@@ -865,3 +865,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Sharp weighted pruning for the partial pentagon](erdos23_partial_pentagon_sharp_weighted_pruning_20261210.md): use witness rectangles to prune outside neighborhoods, retaining an exact M/5 core credit. Erdős #23 exact bound in the specified partial-core regime.
 
 - [Pentagon break boundary fields by exact minimum cut](erdos23_pentagon_break_boundary_field_mincut_20261210.md): gauge the bipartite active graph to a terminal cut; coherent balanced boundaries give exact edge probabilities 3/5,0,1/5 and #23 through b≤40m/7.
+
+- [Residual 2-SAT certificates for the pentagon roof cut](erdos23_roof_residual_2sat_gap_certificates_20261210.md): exact attainability, weighted residual objective and additive obstruction witnesses, sharp on an active C5.
