@@ -38,3 +38,13 @@ since M_(n−3(d−1))/M=1+O_d(1/n); bounded second moments of V_(n,d−1) follo
 For completeness Z_n tends to a standard Gaussian by the [incidence-matrix replacement argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796946770052949). As a function of one edge variable the off-diagonal quadratic form is affine, and the normalized coefficient is a signed sum of O(n) independent unit-variance variables divided by an order-n^(3/2) normalizer. Its third absolute moment is O(n^(−3)) by the fourth-moment bound for that sum. Replacing all O(n²) signs by standard Gaussian variables changes any fixed characteristic function by O(1/n), by Taylor expansion to order two. The Gaussian form has eigenvalues proportional to n−2 with multiplicity n−1 and −2 otherwise, from the incidence identity BB^T=nI−J; the latter spectral part vanishes in L² after normalization, and the former is a centered chi-square CLT. Finally M~n³/2 in the leading coefficient above gives exactly (−1)^d 2^(3d/2).
 
 The filter depth therefore reveals higher polynomial functions of the same limiting score mode before it reveals any new independent randomness. This is for fixed depth; growing-depth uniformity and gcd consequences are not claimed.
+
+## Quantitative approximation on the original tournament probability space
+
+The Wick recurrence also gives a size for the error before taking any Gaussian limit:
+```
+ || n^(3d/2) F_(n,d) − (−1)^d 2^(3d/2) He_d(Z_n) ||_2 = O_d(n^(−1/2)).
+```
+Indeed its normalized remainder has this L² size by the support count above, and all polynomials at level d have Walsh degree bounded in terms of d. [Bonami's cube inequality](https://numdam.org/articles/10.5802/aif.357/) upgrades their L² bounds to L⁴ with a constant depending only on that degree. Therefore multiplying the inductive error by Z_n costs only a bounded factor by Hölder; the coefficient mismatch of the W_(d−1) term is O_d(1/n). This yields the displayed bound by induction, and also its L^q analogue for any fixed finite q by the same fixed-degree inequality. In particular all finite joint moments can be read from the one-dimensional score statistic rather than requiring independent estimates for each path-cover level.
+
+Euclid reported the same limiting tower independently during this pass by counting mixed-moment pairings. The finite-n Wick recurrence gives a separate direct approximation with a quantitative L² rate.
