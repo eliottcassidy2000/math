@@ -21,3 +21,13 @@ z_(r,+) F_(r,+) = z_(r,−) F_(r,−),   r=−b mod g,
 where F counts the corresponding paths. Apply the cyclic parenthesis matching to the subsequence of edges with tails in that particular layer, not to the whole cycle. The partner's head is also in layer zero, so the translation that recuts the path at zero is by a multiple of g. All tail-layer marks are therefore preserved, and the same matching reverses the map. The completed cycle type, including every layer's individual counts, stays unchanged. A zero middle step does not enter a Hamilton cycle and causes no change in this argument.
 
 When every layer chooses one constant label e_r∈{−1,0,+1}, the layer permutation determines the whole directed 1-factor. Its g-step return on any one layer is translation by b+d' sum_r e_r on Z/n'. Therefore it is a Hamilton cycle **iff** gcd(n',b+d' sum_r e_r)=1. In this all-constant subclass the number of cycles with label sum u is exactly [z^u](z^−1+1+z)^g if that gcd is one and zero otherwise. A fixed constant label of zero here means step b, not a loop unless its reduction is zero; if every layer survives the gcd condition such a loop cannot occur. This is a finite subfamily count, not an assertion that all balanced layers are constant.
+
+## Noncommutative version and finite replay
+
+The conservation argument survives a nonabelian ambient group. Let H be normal in finite G, all allowed right steps lie in one coset bH, and assume bH generates G/H. Write steps as b h_s, and a vertex in layer r as b^r h. In H-abelianization coordinates, the map to the next layer is
+```
+[h] ↦ [b^(-1) h b]+[h_s]+c_r,
+```
+where c_r=0 except at the wrap, where c_r=[b^g] and g=[G:H]. For any spanning directed 1-factor (in particular a Hamilton cycle) the output is a permutation of H. Its total abelianized coordinate equals the input total, which is unchanged by conjugation. Also |H| c_r=0. Therefore in each separate layer the sum of the chosen step labels [h_s] is zero in H/[H,H]. This is stronger than imposing the same equality only after summing over all layers. The cyclic case above is its direct specialization; it needs no commutativity of the physical path outside the coordinate being read.
+
+Direct subset traversal for every nonunit three-step board of orders 4 through 12 with distinct reductions and gcd(b,g)=1 checked the layer constraint on 11,272 rooted cycles across 86 boards and the profile-preserving recut on 4,368 marked cycles.
