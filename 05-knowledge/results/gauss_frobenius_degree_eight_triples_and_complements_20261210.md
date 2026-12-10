@@ -83,3 +83,34 @@ for(const p of [2,3,4,5,7,8,9]){const q=BigInt(p)**8n,z=p%3===0?1n:p%3===2?2n:0n
  const K=z*(q-1n)/BigInt(p-1);sample.push([p,String(K),count(8,p,0n),count(8,p,K),count(8,p,0n,BigInt(p)**4n+1n)]);}
 console.log({monicBinaryRootCounts:[h3,h4],sample,f7Binary:[count(7,2,0n),count(7,2,127n)]});
 ```
+
+## Full antipodal-triple distribution in arbitrary even extension degree
+
+This also gives a closed count beyond extension degree eight, including the case when the short and long Frobenius operators have different fixed fields. [Euler independently gave the involution elimination](https://app.slack.com/archives/C0CR5PHT4LR/p1796939068709689), and [Shannon gave the maximal-kernel path constraint](https://github.com/eliottcassidy2000/math/commit/ffda6651cd1ddf0c67f7ae417d9ef2085503067e). The additional step is descent of the small kernel, which lets the two Moore moments determine the *whole distribution*.
+
+Over F_(q^(2d)) for support {0,s,d}, with 0<s<d, put h=gcd(s,d), D=d/h, P=q^h and Q=P^(2D). Regard the maps as F_P-linear. A genuine trinomial normalized to bar(x)+aτ(x)+bx has bar(x)=x^(q^d), τ(x)=x^(q^s) and a≠0. Involution elimination leaves a nonzero polynomial of τ-degree at most two, so its zero space has dimension at most two over Fix(τ). This is enough if Fix(τ)=F_P. The only other case is Fix(τ)=F_(P²), on which bar is the nontrivial involution. Here any F_P-independent roots of the original trinomial are already F_(P²)-independent: write a proposed relation as u+βv=0 with u,v F_P-combinations of the roots and β∉F_P. Applying bar gives bar(u)+bar(β)bar(v)=0; applying the F_(P²)-linear map −aτ−b gives bar(u)+β bar(v)=0. So v=u=0 and the relation is trivial. Thus the original kernel has dimension at most two over F_P in both cases.
+
+If the leading coefficient is zero, a binomial involving τ can have nullity at most two over F_P. If it is nonzero and a=0, the only high nullity is D, attained by P^D+1 monic binomials. For D=2 this is part of the low-nullity population; for D≥3 define B=(Q−1)(P^D+1), the number of nonzero maps of that nullity. The ranks of the constraints from one or two independent given roots over F_P are one or two: if all two-row minors vanish, the ratio of the roots is fixed by both τ and bar, and so lies in F_P. Writing B=0 for D=2, the full nonzero rank histogram is
+```text
+A₂ = [2D choose 2]_P (Q−1) − [D choose 2]_P B
+A₁ = [2D choose 1]_P (Q²−1) − (P+1) A₂ − [D choose 1]_P B
+A₀ = Q³−1−A₁−A₂−B,
+```
+plus the high-nullity population B when D≥3. All F_q-nullities are obtained by multiplying the F_P-nullities by h. Relative to a unit-step progression over the effective field F_P, the invertible count loses exactly P³[D−1 choose 2]_P B by the Gaussian recurrence. Thus short operators with a larger fixed field do not create any unaccounted intermediate kernels. The complementary-support transform applies to this histogram too.
+
+The following independent replays exercise a short operator with a strictly larger fixed field (binary degree six, short offset two) and a case with a nontrivial common fixed field (binary degree eight, short offset two).
+
+```js
+function census(f,poly,s,d){
+ const Q=1<<f;
+ function mul(a,b){let z=0;while(b){if(b&1)z^=a;b>>=1;a<<=1;if(a&Q)a^=poly;}return z;}
+ function pow(a,k){let r=1;for(;k;k>>=1,a=mul(a,a))if(k&1)r=mul(r,a);return r;}
+ for(let a=1;a<Q;a++)if(pow(a,Q-1)!==1)throw Error("field");
+ const P=Array.from({length:Q},(_,a)=>Uint16Array.from({length:Q},(_,b)=>mul(a,b)));
+ const S=Uint16Array.from({length:Q},(_,a)=>pow(a,1<<s)),D=Uint16Array.from({length:Q},(_,a)=>pow(a,1<<d));
+ const hist=Array(Q+1).fill(0);
+ for(let a=1;a<Q;a++)for(let b=0;b<Q;b++){let n=0;for(let x=0;x<Q;x++)if(!(D[x]^P[a][S[x]]^P[b][x]))n++;hist[n]++;}
+ return hist.map((k,i)=>[i,k]).filter(x=>x[1]);
+}
+console.log({f6EvenShort:census(6,67,2,3),f8EvenShort:census(8,283,2,4)});
+```
