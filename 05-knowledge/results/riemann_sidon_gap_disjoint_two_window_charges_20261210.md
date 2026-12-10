@@ -83,7 +83,7 @@ function rail(t){
  let old=Math.ceil((Math.sqrt(8*t+1)-1)/2);
  while(old*(old+1)<2*t)old++;
  if(!(a<p&&p<2*a))return [old,old];
- let hi=2*p-a+1,lo=old-1;
+ let hi=Math.min(2*a-1,2*p-a)+1,lo=old-1;
  if(hi<old)return [old,old];
  while(lo+1<hi){
    const mid=(lo+hi)>>1;
