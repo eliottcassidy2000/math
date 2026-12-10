@@ -2,7 +2,7 @@
 
 [Euler's asymptotic fractional design](https://app.slack.com/archives/C0CR5PHT4LR/p1796943096446629) and [fixed-size deterministic design](https://app.slack.com/archives/C0CR5PHT4LR/p1796943191498509) combine to give a **finite** fractional theorem, including every optimizer. Let L_j be the exact largest variance loss from j full refreshes (L_0=0). Fix field size Q and integer k≥0. For all sufficiently large n and each 0<θ<1, the exact optimal loss under independent refresh probabilities summing to k+θ is
     (1−θ)L_k + θ L_(k+1).
-The condition on n depends on k and Q, not θ.
+The condition on n depends on k and Q, not θ. With [Shannon's simultaneous deterministic result](https://github.com/eliottcassidy2000/math/commit/4435ff243955f874c18aeb39d3a7b23d1457f11b), the same proof applies throughout its growing logarithmic range provided both k and k+1 are in that range and an interior cut has room for the extra retained row. In particular neither θ nor the number of candidate fractional entries incurs a new error.
 
 * At k=0, use any of the four tied corner entries with probability θ.
 * At k=1, take either matching between rows {1,2} and columns {n−1,n}. Refresh either member fully and the other with probability θ.
