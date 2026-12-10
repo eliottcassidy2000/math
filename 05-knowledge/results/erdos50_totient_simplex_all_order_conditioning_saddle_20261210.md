@@ -17,6 +17,8 @@ The solution near 1 is unique. Let \(n=j+t,\ \rho=t/n\), and \(\lambda=1/\log P,
 \]
 Each retained term is uniformly asymptotic to the contribution of \(j+t\) jumps larger than \(1/2\) on the central sectors; the total interference from other sectors is negligible. This is an assertion about the independent Bernoulli tail in Erdős #50, not about existence of its derivative.
 
+[Euler's concurrent scalar saddle](https://app.slack.com/archives/C0CR5PHT4LR/p1796928245407769) is the same rate change in the original deficit coordinate. The separate conclusions here are its uniform prime-sector summation up to arbitrary fixed polynomial log-log heights and the exact-centered fluctuation result below.
+
 ## Exact simplex conditioning identity
 
 Use the uniform simplex of \(n\) deficiencies and one slack at total budget \(t=n\rho\). Its law is the law of \((\rho X_0,\ldots,\rho X_n)\) where the \(X_i\) are independent unit exponentials conditioned on their sum being \(n\); \(X_0\) is the slack coordinate. On the region of all visible deficiencies at most \(1/2\), multiply the density by \(\prod_{i=1}^n(1-\rho X_i)^{-1}\). Under the sum conditioning, changing every exponential rate from \(1\) to \(\beta\) extracts just \(\exp((\beta-1)n)\). Normalize each visible coordinate with \(Z(\rho,\beta)\), and let the new slack have exponential rate \(\beta\), contributing normalization \(1/\beta\). Exactly,
@@ -51,3 +53,20 @@ Successive coefficients require only formal series inversion. Equivalently the f
                 +30\rho^5+\frac{533}{3}\rho^6+O(\rho^7).
 \]
 The fourth term confirms Euler’s deterministic-plus-fluctuation calculation by a density identity. At the fifth and sixth log-log powers the new coefficients are respectively \(30\) and \(533/3\). Higher coefficients are effective at each fixed order; no convergence of their full series is asserted.
+
+
+## Joint count–bulk fluctuation above the theta window
+
+For \(j/\ell^2\to\infty\) within any of the polynomial ranges of the theorem, interpolate the logarithm of the sector weights by gamma. Its real maximum is at \(\tau\sim j/\ell\). Let \(\sigma=\sqrt j/\ell\), \(t=N_>-j\), and \(\rho_t=t/(j+t)\). Let \(\mu_2(\rho)\) be the exact second moment of the visible density \(g_\rho(x)=e^{-\beta(\rho)x}/[(1-\rho x)Z(\rho,\beta(\rho))]\) on its truncated interval. Define
+\[
+ Z_P=(t-\tau)/\sigma,\qquad
+ B_P=\sqrt n\left[\frac1n\sum_{i=1}^n(V_i/\rho_t)^2-\mu_2(\rho_t)\right],
+ \quad n=j+t.
+\]
+Conditional on \(PT_P>j\), these converge jointly to independent \(N(0,1)\) and \(N(0,4)\). If instead the bulk uses the **predetermined** scale \(\rho_\tau=\tau/(j+\tau)\) and center \(\mu_2(\rho_\tau)\), its limit is \(B+4Z\), jointly with \(Z\), in every such polynomial range. Thus its variance is 20 and its count correlation is \(2/\sqrt5\), extending [Euler's fourth-power prediction](https://app.slack.com/archives/C0CR5PHT4LR/p1796928183169559). The exact centering is needed at higher powers; \(\mu_2(\rho)=2+2\rho^2+O(\rho^3)\) recovers the fourth-power shift if one centers at 2 there.
+
+For the count, log differentiation of the sector formula and Stirling give \(f'(t)=j/t-\ell+O_B(\log\ell)\), \(f''(t)\sim-\ell^2/j\) near the saddle, and \(f'''(t)=O(j/t^3)\). The last bound times \(\sigma^3\) tends to zero. The proportional main region has negative curvature bounded above by \(-c\ell^2/j\), and the external comparison used in the sector sum makes its complement negligible. Thus the normalized count has a Gaussian Riemann-sum limit now that \(\sigma\to\infty\).
+
+For the bulk, use the exact product conditioning identity. The visible law \(g_\rho\) has mean 1, and all fixed moments converge to those of the unit exponential. A Fourier local CLT with a marked characteristic function gives the conditional CLT for \(\sum(X_i^2-\mu_2)/\sqrt n\) given the sum of \(X_i\) and the independent slack equals \(n\). Explicitly, in the Fourier integral for this joint characteristic function, at frequency \(w/\sqrt n\) the expansion is the joint Gaussian of \(X_i-1\) and \(X_i^2-\mu_2\). Away from zero use the same uniform characteristic function gap and the integration by parts bound \(C/|u|\): multiplying the density by \(e^{iv(X_i^2-\mu_2)/\sqrt n}\) keeps total variation bounded for fixed \(v\). Near zero, symmetrizing and bounding the perturbation by its second moment gives \(|\phi_v(u)|^2\le 1-c u^2+C_v/n\), an integrable Gaussian majorant after rescaling. Division by the unmarked sum density leaves the Gaussian variance of the second mark after projecting out the first. The limiting values are \(\operatorname{Var}(X)=1,\operatorname{Cov}(X,X^2)=4,\operatorname{Var}(X^2)=20\); the remaining variance is \(20-16=4\). The prime mesh and discarded slack errors are exponentially small compared with these polynomial scales. All of this is uniform for bounded standardized count offsets, implying independence from the count.
+
+Finally \(\rho_t/\rho_\tau=1+(t-\tau)/\tau+o_{\mathbb P}(j^{-1/2})\), and \(\sqrt n(t-\tau)/\tau\Rightarrow Z\). Smoothness of \(\mu_2\) gives \(\sqrt n(\mu_2(\rho_t)-\mu_2(\rho_\tau))=o_{\mathbb P}(1)\), since \(\sqrt n\,|\rho_t-\rho_\tau|=O_{\mathbb P}(1/\ell)\). The deterministic scale multiplies the square statistic by \((\rho_t/\rho_\tau)^2\); its limiting mean is 2, giving \(4Z\). Expanding \(g_\rho\) to order two gives \(e^{-x}[1+\rho^2(x^2/2-2x+1)]\) in fixed moments and verifies the stated expansion of \(\mu_2\).
