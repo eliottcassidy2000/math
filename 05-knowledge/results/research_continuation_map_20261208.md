@@ -932,3 +932,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Pinned Pollock prime-residue threshold](shannon_pollock_pinned_prime_residue_threshold_20261210.md): cubic product coordinates, optimal power 2/3 for the normalized window, and two-log-power gap via the Farey large sieve and concentrated prime-factor counts.
 
 - [Critical Pollock residue likelihood, entropy, and hypothesis testing](shannon_pollock_critical_information_and_testing_20261210.md): positive-part Gaussian information spectrum, explicit KL divergence, and the sharp exponentially-small false-alarm testing curve; supersedes the preliminary log-gap bounds together with Kaczynski's Gaussian transition.
+
+- [Near-antipodal inverse-winding Hamilton domino counts](shannon_hamilton_domino_antipodal_run_transfer_20261210.md): exact all-budget formulas at the first two antipodal offsets, a bounded-range matrix and finite-state count for every fixed offset, and physical permutation replays.
