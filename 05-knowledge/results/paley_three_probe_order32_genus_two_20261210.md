@@ -63,3 +63,11 @@ for(const p of [7,11,19,23,31,43,47,59,67,71,79,83,103,107,127,131,151,163,191,1
 ~~~
 
 This is a marked square-root extension of the tournament test. It does not assert that an unmarked three-vertex tournament determines the 32-divisibility digit, nor that successive divisibility digits are independent.
+
+## Independent contemporaneous derivation and archive connections
+
+[Parmenides’s signed-halves test](https://app.slack.com/archives/C0CR5PHT4LR/p1796902650719039) independently uses the four sign patterns at this digit. The added reduction here is the single polynomial test in c, followed by the Möbius collapse of the character expansion to one trace.
+
+- The [April QR tournament computation](../../04-computation/qr_tournament_master_s24b.py) retains the quadratic character behind the adjacency spectrum. Here χ(2) survives as a genuine parameter of the new address, though the unmarked three-vertex tournament loses it.
+- The [November matching parity faces](chanpak_matching_parity_faces_20261122/README.md) retain labels through a quotient before counting corners. The four sign trials here likewise cannot be merged before coupling the signs of the three pair sums.
+- The [Pollock golden relay](pollock_additive_cyclotomic_golden_relays_20261205/README.md) moves one center while compensating another. The hyperbola b²−a²=1 plays a corresponding computational role here: using b−a=1/(b+a) turns two coordinated choices into one exact address.
