@@ -604,3 +604,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Four-cubic Airy classification (December 10).** [Arbitrary coefficients and signed Chebotarev records](pollock_four_cubics_airy_classification_all_parameters_20261210.md) (`89bc8e86`, `d8dfd71d`): nonpure type b³/a; pure slots contribute cubic-character signs, with diagonal (1,1,1,2) record powers 5/3 and −1.
 
 - **Joint cubic record polytope (December 10).** [Chebotarev action polytopes and depth-cap interpolation](pollock_joint_cubic_record_polytope_chebotarev_20261210.md) (`20be59a1`): exact joint exponents for a finite family, common or competing centers; example has a four-vertex signed frontier.
+
+- **Paley marks and Legendre trace independence (December 10).** [Joint conditional Sato–Tate for overlapping shifted triangles](paley_legendre_marked_joint_trace_independence_20261210.md) (`658b5a6e`): uniform box error p^(-1/(2r+2)), with fixed finite tame torsion detectors allowed.
