@@ -4,7 +4,7 @@
 \[
  \log_2 F(n)=\Theta(n\sqrt{\log_2 n}).
 \]
-The same growth order holds if all the boards are required to be **strongly connected**. In fact the leading constant is exact: \(\log_2 F(n)=(1/\sqrt2+o(1))n\sqrt{\log_2 n}\), also under the strongness requirement. Section 4 sharpens the simpler cutoff argument in Section 2.
+The same growth order holds if all the boards are required to be **strongly connected**. In fact the leading constant is exact: \(\log_2 F(n)=n\sqrt{\tfrac12\log_2 n}+O(n\log_2\log_2 n)\), also under the strongness requirement. Section 4 sharpens the simpler cutoff argument in Section 2.
 
 The [cyclic-triple readout](chan_pak_triangle_hypergraph_log_factorial_copy_bound_20261210.md) identifies each full fiber with the tournament isomorphism classes above one cyclic-triple hypergraph isomorphism type. So it suffices to count the freedom in orientations after that hypergraph has been fixed.
 
@@ -51,8 +51,11 @@ bits in log-count: choose a permutation of the given multiset, or use at most \(
 
 The size sequences cost only \(O(n)\) bits in all, not \(O(n\log n)\). If a node has a child of size greater than half its own size, that child is unique and known from the tree; encode only its position, at cost \(O(r)\) for \(r\) children. Encode the other sizes with an integer prefix code of length \(O(\log(s+1))\) per size \(s\), e.g. a unary length followed by the binary digits. Each such child has size at most half its parent's. Charge its code length equally to its \(s\) leaves. Along any leaf path the sizes of these charged children at least double from one to the next, so \(\sum \log(s+1)/s=O(1)\) per leaf. The quotient and heavy-child position bits likewise total \(O(n)\).
 
-Now charge the type ordering cost of a size-\(s\) group equally to its \(r_s s\) leaves. A charge on a particular leaf is at most \(\min(\log_2(r_s)/s,s/2)\), and we can omit the zero charges where \(r_s=1\). Along a leaf path the remaining charged sizes \(s_1,s_2,\ldots\), from bottom to top, satisfy \(s_{i+1}\ge r_{s_i}s_i\ge2s_i\), since the previous parent's size is at least the total size of that previous group. Fix \(0<\varepsilon<1\). The sum of charges with \(s_i<\varepsilon\sqrt L\) is at most \(\varepsilon\sqrt L\) by geometric summation of \(s_i/2\). The charges with \(s_i>\sqrt L/\varepsilon\) total at most \(2\varepsilon\sqrt L\) by geometric summation of \(L/s_i\). For each remaining charge except the last in its intervening size band, the next charged size stays in that band, so \(r_{s_i}\le1/\varepsilon^2\). There are only \(O_\varepsilon(1)\) such charges, totaling \(O_\varepsilon(1/\sqrt L)\). The last intervening charge is at most
+Now charge the type ordering cost of a size-\(s\) group equally to its \(r_s s\) leaves. A charge on a particular leaf is at most \(\min(\log_2(r_s)/s,s/2)\), and we can omit the zero charges where \(r_s=1\). Along a leaf path the remaining charged sizes \(s_1,s_2,\ldots\), from bottom to top, satisfy \(s_{i+1}\ge r_{s_i}s_i\ge2s_i\), since the previous parent's size is at least the total size of that previous group. Use the size band \(1\le s_i\le L\). The charges above the band total at most 2, by geometric summation of \(L/s_i\). For every charge in the band except its last, the next charged size is still at most \(L\), so \(r_{s_i}\le L\). Their sum is at most \(2\log_2 L\), because the charged sizes at least double and \(\sum 1/s_i\le2\). The last in-band charge is at most
 \[
  \max_{s>0}\min(L/s,\ s/2)=\sqrt{L/2}.
 \]
-Thus the log count per leaf, including the global overhead after summation, is at most \(\sqrt{L/2}+3\varepsilon\sqrt L+O_\varepsilon(1)\). First let \(n\) grow and then \(\varepsilon\) decrease to zero. This matches the strong wrapped lower construction and proves the leading constant.
+Including the size and quotient overhead, this bounds the log count by \(n\sqrt{L/2}+O(n\log_2 L)\). In the lower construction \(k=\sqrt{2L}+O(\log_2 L)\) gives \(\log_2(r!)\ge n\sqrt{L/2}-O(n\log_2 L)\). Thus, even within strong boards, the sharpened estimate is
+\[
+ \log_2 F(n)=n\sqrt{\tfrac12\log_2 n}+O\!\left(n\log_2\log_2 n\right).
+\]
