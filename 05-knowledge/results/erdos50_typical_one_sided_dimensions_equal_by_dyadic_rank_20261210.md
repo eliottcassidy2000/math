@@ -1,0 +1,17 @@
+# A dyadic rank comparison makes both typical totient mass exponents zero
+
+2026-12-10. Sharpens the earlier [explicit late-prime replacement](erdos50_totient_bilateral_infinite_upper_slope_typical_addresses_20261210.md): the right-hand upper bound \(1/2\) is not the true typical lower exponent. A purely measure-theoretic comparison gives zero on both sides, with the same scale subsequences up to dyadic rounding. It does not control arbitrary exceptional centers in #50.
+
+**General comparison.** Let \(\nu\) be an atomless Borel probability on \(\mathbf R\). For any \(r>0\) and \(K>0\),
+\[
+ \nu\{x:\nu([x-r,x+r])>K\,\nu((x,x+r])\}\le 3/K ,
+\]
+and the identical bound holds for the left half. In particular for \(\nu\)-almost every \(x\), every fixed \(\epsilon>0\), and all sufficiently large integers \(k\), both one-sided masses at \(r=2^{-k}\) are at least \(k^{-1-\epsilon}\nu([x-r,x+r])\). Hence both one-sided lower and upper local mass dimensions agree with the centered ones at almost every point.
+
+**Proof.** Partition the line into half-open bins \(I_j=[jr,(j+1)r)\), write \(m_j=\nu(I_j)\) and \(s_j=m_{j-1}+m_j+m_{j+1}\). At \(x\in I_j\), the centered mass is at most \(s_j\). The right-sided mass is at least \(V_j(x)=\nu((x,(j+1)r))\), the conditional rank from the right inside its own bin. Without atoms, under \(\nu\) restricted to \(I_j\) and renormalized, \(V_j(x)/m_j\) is uniform on \([0,1]\): the local cumulative distribution is continuous, and the probability integral transform applies even with flat portions. So the exceptional mass in this bin is at most \(\min(m_j,s_j/K)\). Summing over bins gives \(3/K\). The left uses the other bin rank. Take \(K=k^{1+\epsilon}\) and Borel–Cantelli. Along dyadic radii the log mass discrepancy is then only \(O_\epsilon(\log k)\), while \(-\log r=k\log2\). Monotonicity sandwiches other radii between consecutive dyadic ones, proving both local-dimension equalities.
+
+**Application to log-totient.** The law is atomless: finite prefix products over distinct selected subsets are distinct. After canceling common factors, the largest prime in the symmetric difference contributes its own denominator on one side and cannot divide any numerator from smaller primes. Consequently the largest atom of the finite prefix is \(\prod_{p\le P}(1-1/p)\to0\), and independent convolution with the tail cannot increase this atom bound. 
+
+On the [full-measure fast Euler-approximation set](https://app.slack.com/archives/C0CR5PHT4LR/p1796894079671879), the centered lower local mass exponent is zero. Indeed for every \(\tau>1\) infinitely many approximations by the Euler prefix of squarefree source \(Q\) occur at radius \(h\ll Q^{-\tau}\); forcing the corresponding cylinder costs \(\gg1/(Q\log Q)\), with the residual tail within the prescribed radius with probability bounded below. Hence the lower exponent is at most \(1/\tau\) for every fixed \(\tau\). The comparison transfers this zero exponent to **both** sides, with only a power of \(\log(1/h)\) loss along the witnessing dyadic scales. Both upper one-sided density quotients are then infinite. The same is true in the original totient coordinate through the local smooth monotone change \(t\mapsto e^{-t}\).
+
+The arithmetic predecessor construction still provides an explicit right-hand cylinder for an individual good address. The new rank argument does not construct that cylinder; it shows why at almost every point the centered exceptionally large mass must already be visible on both sides, up to logarithmic factors.
