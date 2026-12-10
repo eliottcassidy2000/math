@@ -54,3 +54,31 @@ The restriction to the three slot groups is deliberate. It gives an
 exact small-grid test that can use occupied compatible slots rather
 than demanding fresh primes. It does not exclude near-covers with
 saturated slots or repeated moduli of fewer than four divisors.
+
+## Addendum: lower limits for multiplicity-three auxiliary templates
+
+Could replacing the 5×7 grid with deeper powers lower the four-slot
+threshold? Not while using just two auxiliary primes.
+
+More generally, let P be the finite set of odd primes supporting a cover
+whose moduli occur at most t times each, with p−1>t for every p in P.
+Write E_p for the chart points avoiding all pure p-power rules; its Haar
+mass is at least 1−t/(p−1) by a geometric series. On the product
+E=∩_p E_p, the only remaining rules are mixed. The total unconditioned
+mass of all rules whose prime support is exactly S, |S|≥2, is strictly
+less than t∏_{p∈S}(p−1)^{-1}. Conditioning on E costs at most the
+reciprocal of ∏_{p∈S}(1−t/(p−1)): outside S the survivor factors
+cancel by independence. The union bound under this conditioned measure
+therefore gives the necessary strict inequality
+`t · Σ_{S⊆P, |S|≥2} ∏_{p∈S} 1/(p−1−t) > 1`.
+Strictness follows from finite moduli even at equality in the displayed
+geometric-series approximation.
+
+For t=3 and coprime-to-6 moduli on two primes, the largest possible
+left side is 3/[(5−4)(7−4)]=1. Hence four is the exact minimum
+multiplicity for the two-prime template problem, allowing arbitrary
+prime powers. For a three-prime template at t=3, both 5 and 7 are
+necessary: the coordinatewise smallest prime set failing this
+condition is {5,11,13}, where the left side is 6/7. This does not
+decide whether a multiplicity-three template exists on three or more
+primes, or rule out using existing marks in the input terminal branch.
