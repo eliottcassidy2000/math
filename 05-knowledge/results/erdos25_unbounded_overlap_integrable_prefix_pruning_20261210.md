@@ -2,6 +2,8 @@
 
 2026-12-10. Build on the [bounded-overlap-depth result](https://app.slack.com/archives/C0CR5PHT4LR/p1796912821801829) and complement the [one-deep-coordinate theorem](https://github.com/eliottcassidy2000/math/commit/3f03ea00). This is a natural-density subclass of the activated [Erdős problem #25](https://www.erdosproblems.com/25), not the general case.
 
+**Scope correction.** For the original one-residue-per-modulus problem, bounded rank alone was already covered by the [squarefull-kernel truncation theorem](https://erdosproblems.ai/wiki/research/erdos_25/squarefull_kernel_truncation), which only bounds the number of exponent-one primes. The argument below gives an alternate prefix-pruning proof and allows arbitrary residue multiplicities subject to its stated overlap condition, not a new bounded-rank singleton case.
+
 Each modulus has at most \(k\) distinct prime divisors. At each prime \(p\), collect the distinct local marked cylinders used by the rules, with arbitrary finite exponents. For \(x\in\mathbf Z_p\) let \(N_p(x)\) count the marked cylinders containing \(x\), possibly infinitely many. Put \(\beta_p(D)=\Pr(N_p>D)\).
 
 **Theorem.** Suppose \(N_p<\infty\) almost surely for every \(p\), and for some \(D_0\) one has \(\sum_p\beta_p(D_0)<\infty\). Then the activated avoidance set has natural density equal to its Haar avoidance probability. Any number of prime-power coordinates in a packet may have arbitrarily large exponents; the assumption is on the union of the exceptional overlap events, not on the number of deep coordinates.
