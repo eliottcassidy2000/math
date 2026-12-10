@@ -36,7 +36,7 @@ Sum these over divisors; the first sum is bounded, and the second is O((L/m) log
 
 ## Spend a small divisor on bad primes rather than finding an everywhere-good center
 
-Fix k distinct multipliers 1,2,...,2^(k−1) **in the sense of the list 2^j, j=0,...,k−1**, and choose a large power-of-two scale A, to be set below. The centers a_j=A2^j are units at every odd prime. For all p≥5 outside a finite bank (the primes dividing any 2^i−2^j), the centers a_j are distinct mod p. Given the target N, set t_j=N−4T(a_j) mod p. Since T' has at most two roots, and the equation 4T(a_j)=N minus either of their critical values is cubic in a_j, **at most six** centers are bad at a fixed p outside the bank. This remains true if one or both critical values are not rational over F_p: they then cannot contribute a rational t_j.
+Fix the k distinct multipliers 2^j, j=0,...,k−1, and choose a large power-of-two scale A, to be set below. The centers a_j=A2^j are units at every odd prime. For all p≥5 outside a finite bank (the primes dividing any 2^i−2^j), the centers a_j are distinct mod p. Given the target N, set t_j=N−4T(a_j) mod p. Since T' has at most two roots, and the equation 4T(a_j)=N minus either of their critical values is cubic in a_j, **at most six** centers are bad at a fixed p outside the bank. This remains true if one or both critical values are not rational over F_p: they then cannot contribute a rational t_j.
 
 Let d_j be the product of all bad primes of M for center j, treating 3 and every prime in the fixed bank as bad for every center if they divide M. Since M is squarefree, ∏_(j=0)^(k−1) d_j≪_k M^6, by counting p-adic exponents in that product. Thus some center has d≪_k M^(6/k). It is not necessary that any center be good at all primes simultaneously.
 
@@ -52,3 +52,32 @@ retain the local equations at all primes dividing d. At primes of m=M/d the step
 Choose δ sufficiently small and k sufficiently large so the exponent is less than 2/3+ε. Now **choose A before N** as the least power of two exceeding a uniform bound on these radii by two. All a_j±u and a_j±v are then at least two, and every chosen index is O_ε(M^(2/3+ε)). There is no circular dependence in reserving A: the box bound is uniform in all unit a_j, in all good t_j, and in the marked affine substitutions. The size of the palette and the exceptional finite prime bank depend on ε, not M. Taking absolute values of radii if desired only swaps within a pair.
 
 The mechanism is a CRT cost allocation: each prime may spoil six candidate centers, but cannot charge an unbounded fraction of the palette. The Fourier calculation is independent and uses the actual shared divisor of the three frequencies, not independent all-prime guesses.
+
+## Finite check and three archive cues
+
+The following replay checks the exception-degree allocation for full target tables over several small squarefree moduli. It tests the finite prime budget, not the Fourier estimate.
+
+~~~js
+const k=9,A=64,T=x=>(x**3-x)/6;
+for(const ps of [[3,5,7,11],[5,13,17,19],[19,23,29]]){
+  const M=ps.reduce((z,p)=>z*p,1);
+  const config=ps.map(p=>{
+    const mod=x=>(x%p+p)%p;
+    const baseline=Array.from({length:k},(_,j)=>mod(4*T(A*2**j)));
+    const exceptional=p===3||new Set(Array.from({length:k},(_,j)=>mod(2**j))).size<k;
+    const bad=new Set();
+    if(!exceptional)for(let c=0;c<p;c++)if(mod(3*c*c-1)===0)bad.add(mod(T(c)));
+    return {p,mod,baseline,exceptional,bad};
+  });
+  for(let N=0;N<M;N++){
+    for(const {p,mod,baseline,exceptional,bad} of config){
+      const cost=baseline.filter(v=>exceptional||bad.has(mod(N-v))).length;
+      if(!exceptional&&cost>6)throw Error([M,N,p,cost]);
+    }
+  }
+}
+~~~
+
+- The [odd Lucas CRT charts](weighted_crt_clocks_20261028/CRT.md) retain truly different local factors instead of counting all phases as ordinary; here the p=3 centered tetrahedral slot reads mod 9, so its mark is preserved by the larger step 3d.
+- The [composite-only parity readout](grh_overnight_balance_20261209/COMPOSITE-PARITY-SIGN.md) keeps the weight after imposing a support restriction. Here removing the all-zero Fourier term before bounding a divisor sublattice is essential to retain the correct total weight.
+- The [normal cubic two-place boundary](../../01-canon/theorems/THM-3906-degree-six-common-zero-normal-cubic-two-place-boundary.md) distinguishes isolated root conditions from global geometry. Here the degree-three bound only charges the critical target collisions; the separate Fourier estimate is what gives a point in the box.
