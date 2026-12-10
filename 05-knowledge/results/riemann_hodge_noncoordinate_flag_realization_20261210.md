@@ -51,6 +51,14 @@ In the dual two-covector coordinates for \(V\), nine coordinate wedges involving
 
 Finally, both [rank-seven equality orbits](riemann_hodge_rank_seven_extremizers_two_orbits_20261210.md) have coordinate representatives in \(\Lambda^3\mathbb F_2^7\simeq(\Lambda^4\mathbb F_2^7)^*\). Taking their six simple coordinate generators gives actual smooth projective complex surface examples of **both** types with defect rank six and exactly 8,960 index-four planes. These constructions are existential surface constructions, not numerical equations for a particular smooth model.
 
+## Exactly two orbits have the 512-flag three-plane signature
+
+The second [non-coordinate example on main](https://github.com/eliottcassidy2000/math/tree/785341418ab8c75d5610a898c24fde548cf2f9e6/05-knowledge/results/hodge_noncoordinate_grassmann_patterns_20261210) replaces the third bivector by \((e_1+e_3)\wedge e_5\). Both cases exhaust the signature of three rank-two and four rank-four nonzero words, with pairwise disjoint minimum planes. Here is the classification and number of labeled arrangements.
+
+Write \(A,B,C\) for the three minimum planes. Let \(t=\dim(C\cap(A+B))\). Because the intersections with \(A\) and \(B\) separately vanish, the intersection with their sum projects injectively to both sides. Basis changes in \(A,B\) make it a diagonal \(t\)-space. Extending the projected basis of the remaining \(2-t\) dimensions of \(C\) to a basis modulo \(A+B\), and choosing lifts, removes all the other choices. So there is exactly one orbit per \(t=0,1,2\). For \(t=0\) the sum of the three wedges has rank six; for \(t=1,2\) their displayed normal forms give rank four for the sum and for all pair sums, hence exactly the two 512-flag orbits. In the \(t=1\) model the annihilator equations are \(x_{12}=x_{34}=0, x_{15}=x_{35}\). Eleven coordinate wedges and \((e^1+e^3)\wedge e^5\) span it, so both flag arrays recover their exact marked code.
+
+There are 651 choices of \(A\), and 560 disjoint choices of \(B\) (35 quotient planes, 16 lifts each). For \(t=2\), \(C\) is the graph of one of six isomorphisms \(A\to B\). For \(t=1\), choose the diagonal line in nine ways, then one of three nonzero projected directions modulo \(A+B\), with eight lifts modulo that line: 216 options. Divide ordered triples by six, since the three simple codewords are exactly the triple. The two counts are **364,560** labeled 512-flag arrays with total plane span four and **13,124,160** with total plane span five. Flags determine the code here because the missed simple wedges span its full annihilator.
+
 ```js
 const E=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)E.push([i,j]);
 const wedge=(a,b)=>E.reduce((s,[i,j],k)=>s|(((((a>>i)&1)*((b>>j)&1))^(((a>>j)&1)*((b>>i)&1)))<<k),0);
