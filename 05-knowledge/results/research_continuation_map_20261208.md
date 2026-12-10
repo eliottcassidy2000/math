@@ -954,3 +954,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Ferrers tail atoms and the planted odd seam](shannon_ferrers_critical_tail_atoms_and_planted_odd_seam_20261210.md): deletion identifies the strict tail at powers of Q and the finite-board edge.
 
 - [Exact Ferrers atom signs](shannon_ferrers_atom_sign_exact_two_form_recursion_20261210.md): two independent linear forms per wing step give rational sign recursion and certified boundary constants.
+
+- [Rank-conditioned Ferrers tail transform](shannon_ferrers_rank_conditioned_atom_palm_transform_20261210.md): a far terminal jump reduces the entire wing record by one dimension and distinguishes the odd wings at a common rank.
