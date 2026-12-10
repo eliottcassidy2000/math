@@ -1,6 +1,6 @@
 # One-deletion ambiguity already occurs in dependency dimension five
 
-The sixteen-site example in dependency dimension eight bounds the number of sites required. A different construction bounds the **dependency dimension**: five suffices, at 66 sites. Together with the all-length rank-three reconstruction, only dimension four remains undecided for the minimum dependency dimension. There is again a simple two-deletion separator.
+The sixteen-site example in dependency dimension eight bounds the number of sites required. A different construction bounds the **dependency dimension**: five suffices, at 66 sites. [Hadamard's concurrent dimension-four construction](https://github.com/eliottcassidy2000/math/blob/cd88fa8e6b9a6acd401cd96b5d1f5dad832ebf22/05-knowledge/results/slack_seminar_rank_four_all_unmarked_deletion_decks_collision_20261210.md) closes the minimum-rank question; the example below gives a separate two-color mechanism. There is again a simple two-deletion separator.
 
 Take the following two color classes \(S,S'\) of eight points among the 31 nonzero vectors of \(\mathbb F_2^5\), with vectors encoded as bit integers:
 \[
