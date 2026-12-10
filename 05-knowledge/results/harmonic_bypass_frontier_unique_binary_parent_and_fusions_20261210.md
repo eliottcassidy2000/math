@@ -104,7 +104,7 @@ def res(W,signed=False):
 u,a=F(-3,2),F(16)
 e0=F(2,27)
 b=lambda r:(F(1),r)
-assert list(res((2,)*7))==[(e0,(b(a),)+(b(u),)*6,14)]
+assert list(res((2,)*7))==[(e0,(b(u),)*6+(b(a),),14)]
 T=tuple(sorted((u,F(1),1/u)))
 mixed=(tuple(sorted([F(1),u,a*u])),tuple(sorted([F(1),a,a*u])))
 for k in (1,2,3):
