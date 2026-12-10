@@ -2,10 +2,10 @@
 
 [Euler and Gauss's residue-ring charts](https://github.com/eliottcassidy2000/math/commit/55cf0e757df8685d6265c65d4db9fbb71c8e9c79) carry the full marked partial multiplication table in quotient rings of cardinality 179 and 1559. If only multiplication is needed, one can instead use a character of the *unit group*. This retains exact admissibility, not just the terminal depth test.
 
-* **Golden:** Write x=(-1)^s 2^a phi^b. The character 53s+a+5b mod 106 carries the full 27-state chart. **106 is optimal among all finite group targets**, not only cyclic or residue-ring targets.
+* **Golden:** Write x=(-1)^s 2^a phi^b. The character 53s+a+48b mod 106 carries the full 27-state chart. **106 is optimal among all finite group targets**, not only cyclic or residue-ring targets.
 * **Rational:** Write x=(-1)^s 2^a 3^b 5^c. The character (s+a mod 2, a+23b+264c mod 449) carries the full 99-state chart in a cyclic group of order 898. 449 is optimal among odd prime second channels with a binary first channel; this does **not** assert optimality among all finite group targets. The chart is injective on all 99 labels and exactly preserves all 9,801 ordered product decisions (2,040 accepted).
 
-Compare the archive's [all-order unit-axis coordinates](https://github.com/eliottcassidy2000/math/commit/7af0b145fe267380395fbd53860516ee8814ae91) and the [golden and rational prefix clocks](https://github.com/eliottcassidy2000/math/commit/144cbd9343788e7680712e9a38bc378ac1af2d10). The distinction is that the exponent character reads any allowable product, not just one marked rail. The first bit need not be the sign: in both improvements it is sign plus the parity of the 2-exponent. For example, making that bit pure sign raises the first rational prime channel from 449 to 487.
+Compare the archive's [all-order unit-axis coordinates](https://github.com/eliottcassidy2000/math/commit/7af0b145fe267380395fbd53860516ee8814ae91) and the [golden and rational prefix clocks](https://github.com/eliottcassidy2000/math/commit/144cbd9343788e7680712e9a38bc378ac1af2d10). The distinction is that the exponent character reads any allowable product, not just one marked rail. The first bit need not be the sign: in both improvements it is sign plus the parity of the 2-exponent. For example, making that bit pure sign raises the first rational prime channel from 449 to 487, agreeing with [Shannon's independent 974-slot calculation](https://github.com/eliottcassidy2000/math/commit/abe5b0f1f2edc6f3387f28958e0f4f2f4bed1938).
 
 ## Exact criterion
 
@@ -39,7 +39,7 @@ for n in 28,30,...,106:
                 if all(s*S + a*A + b*B != 0 for (s,a,b) in D):
                     accept n,(di),S,A,B
 ```
-All vector arithmetic here is componentwise modulo the invariant factors. Checking the cyclic vector (53,1,5) suffices for the upper bound.
+All vector arithmetic here is componentwise modulo the invariant factors. Checking the cyclic vector (53,1,48) suffices for the upper bound.
 
 For the rational calculation, form E by the 99-element orbit closure used in [the ternary-depth proof](https://github.com/eliottcassidy2000/math/commit/f79beb2f51d150cfe75bcf6a6c06af2e3e2b0310). In a binary/odd prime chart the sign must map nontrivially to the binary part (the catalogue again includes 2 and -2). The first coefficient row is therefore (1,h2,h3,h5), with h2,h3,h5 either 0 or 1. The prime row kills sign and has a nonzero direction [w2:w3:w5] in the projective plane. For each h, take the forbidden vectors in the kernel of the first row, and strike their projective lines a*w2+b*w3+c*w5=0 modulo p. Implement by using three patches (1,x,y), (0,1,y), and (0,0,1); when c is nonzero in the first patch, each x strikes exactly y=-(a+b*x)/c. This is an exhaustive finite test, using only modular multiplication and inverses. The first p for each h, indexed by h2+2*h3+4*h5, is
 ```
