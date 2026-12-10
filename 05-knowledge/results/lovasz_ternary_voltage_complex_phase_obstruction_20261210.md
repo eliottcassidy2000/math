@@ -30,3 +30,19 @@ For detail, let \(\chi\) be the quadratic character. On any two-direction family
 Send that fixed vertex to infinity and represent the finite slopes by \((1,t)\). Pair signs with infinity are \(+1\), while the sign between slopes \(t,u\) is \(\chi(u-t)\). Constancy of the triples through infinity therefore means either all differences are squares, or all are nonsquares; an overall nonsquare rescaling of the finite coordinate switches the second case to the first. Conversely either constant sign gives the required phase switch.
 
 The rank-two incidence-tree theorem leaves one other possible type, a full pencil through a point. But it uses **all** \(p+1\) directions. That full direction set already fails the pair test (finite slopes have both square and nonsquare differences). Thus the pencils impose no additional conditions in any coherent plane, answering the remaining sufficiency issue. In this \(p=1\bmod4\) case real sign switches are already enough whenever arbitrary complex phases are enough.
+
+
+## Complex repair has sharp square-root cost at every odd prime
+
+[Shannon's real-sign repair](https://github.com/eliottcassidy2000/math/commit/f4d05a9be21338a5a236e906b28649faa9d8bfd4) has liminf constant 1 in the square-root scale along prime sequences. Allowing **unit complex line phases** (and complex linear combinations, cost the sum of coefficient moduli), the full-plane repair cost \(R_p^{\mathbf C}\) instead satisfies uniformly over all odd primes
+\[
+             \sqrt p\ \le R_p^{\mathbf C}
+                         \ \le \sqrt p+1+O(p^{-1/2}).
+\]
+This uses phases as coefficient marks, not a coherent single gauge (which remains impossible for the full plane).
+
+In Shannon's parallel-sector notation, let \(C\) be the Paley conference matrix, \(a_u\) the product of the \(p\) unit line phases in direction \(u\), and \(b_u\) their sum. The parallel aggregate is \(a^\top Cb\). Since \(\|a\|_2=\sqrt{p+1}\), \(\|b\|_2\le p\sqrt{p+1}\) and \(CC^\top=pI\), its absolute value is at most \(p(p+1)\sqrt p\). The flat unsigned target has \(p^2(p+1)\) parallel coefficients, giving the lower cost bound.
+
+For an asymptotically matching marking on **every** prime, fix \(a_t=e^{2\pi i t/p}\) on finite directions and any unit value at infinity. The finite components of \(C^\top a\) are \(\gamma a_t+c\) with \(|\gamma|=\sqrt p\) by the ordinary quadratic Gauss sum, and \(c\) a unit constant from infinity. Multiplying the \(t\)-th component by \(\bar a_t\) and summing kills the constant, so their summed absolute values are at least \(p\sqrt p\). In each direction choose all its line phases equal to a single \(p\)-th root of \(a_u\), chosen within angle \(\pi/p\) of the conjugate phase of \((C^\top a)_u\). This meets the prescribed product and gives real part of the parallel sum at least \(p^2\sqrt p\cos(\pi/p)\). Affine averaging, absorbing the global determinant signs in the scalar coefficients, makes every parallel coefficient equal to its orbit average, without increasing cost. Scaling gives parallel-only repair cost at most \((1+1/p)\sec(\pi/p)\sqrt p\).
+
+Shannon's direction-flip projection still works on complex phase marks: remove the pencil sector at cost factor \((p+1)/(p-1)\), then add the pure-pencil vector at cost 1. This proves the uniform upper bound. Thus the complex repair pays an unavoidable growing cost but needs no reciprocity subsequence to attain its leading constant.
