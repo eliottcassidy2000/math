@@ -1,0 +1,8 @@
+# A three-exchange barrier around the best punctured-ray blockers
+
+The [98 best punctured three-ray sets](slack_seminar_three_punctured_rays_blocker_exact_deficit_20261210.md) are related by the affine chart symmetries in [Gauss's chiral normal form](slack_seminar_punctured_ray_chiral_normal_form_20261210.md). None can be turned into a 21-site blocker by replacing at most three points. Thus a successful 21-site construction must leave the three-exchange neighborhood of the ray-based starting points; the unrestricted optimum remains open.
+
+For the exemplar B of 21 sites, the missed set U consists of 28 boxes. Every non-origin outsider meets at most 12 of them. When the origin is restored each of the other 21 points has a private family of 19 boxes, and any one outsider meets at most 11 of each such family. These counts already rule out one or two exchanges: without the origin even two new sites cannot hit U, and with it a single outsider cannot replace an old point.
+
+For three exchanges with the origin among the new points, test all 119,805 outsider pairs. None covers the full private families of even three old points. Without the origin, at least two new sites must hit more than six of the original missed boxes, since 12+6+6<28. There are only 21 such sites. Testing their pairs against one additional outsider leaves exactly 21 new triples that hit U. None covers all private boxes of even three old points. Covering the private boxes is necessary regardless of the compatibility of deletions, so these are exact exclusion tests. The [integer replay](../../04-computation/slack_seminar_punctured_ray_three_exchange_barrier_20261210.cjs) checks all numbers using existence of trace bits, with no optimization solver.
+
