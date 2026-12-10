@@ -86,3 +86,22 @@ the equation map splits into independent scalar component tests.
 This is an exact sparse analogue of the one-constraint component
 count; it makes no assertion about a realization of an absolute
 shtuka outside the conductor model.
+
+## The cut deficit is also the exact number of generic couplings to add
+
+Assume all local stars already have full dimension c and c≤floor(r/2).
+If any unlisted pairing of marks may be added as a new edge with a generic
+label, the minimum number of new edges required for generic realizability is
+exactly the cut deficit above. Each new row increases rank by at most one,
+giving necessity. Conversely take a maximum union-independent edge set of G.
+The graph K_r has c edge-disjoint spanning trees in this range, so the union
+matroid on K_r has a basis of size c(r−1). Extend the maximum independent set
+to a basis of that matroid. Every added edge lies outside G (an edge of G
+dependent on the initial independent set stays dependent after extension).
+The number added is exactly c(r−1)−r_c(G), as desired. If multiple couplings
+between the same marks are allowed, the analogous construction works for
+any c on at least two marks by completing each of the c forests separately.
+
+This is a budget for adding missing pair couplings to the constraint
+architecture, not the number of arithmetic sites needed to realize rows
+for a fixed architecture.
