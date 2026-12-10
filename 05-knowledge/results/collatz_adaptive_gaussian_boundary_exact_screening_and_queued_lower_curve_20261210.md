@@ -53,3 +53,23 @@ For reference, a converse refinement valid for any adaptive protocol follows fro
  \mathrm{kl}(\Phi(c-s)\|P)\le \kappa s/\sqrt2
 \]
 for every such fixed \(s\), by applying binary data processing to the success event. This does not yet match the queued lower curve at all \(\kappa,c\).
+
+## Extension to every fixed total budget, and optimal queue thresholds within this scheme
+
+For any fixed \(b\), let \(d_m\) be the full one-draw KL and let \(\rho_b=g_b(1)/g_b(\infty)\) be its best one-sign symbol fraction, as in the [global alphabet law](collatz_global_alphabet_general_budget_weighted_quantization_law_20261210.md). The same screening proof needs only one label per testing job: use that best group and include the deterministic rate compensator in its Poisson log likelihood. Its active-time KL is \(\rho_b d_m(1+o(1))\), its jumps tend to zero, and its likelihood martingale is exact. Reserve a vanishing fraction of the \(k\) labels for promotions, giving each promoted candidate its whole finite amplitude alphabet. The per-report reverse-KL bound per candidate averaged across \(m\) starts is \((1+o(1))\rho_b d_m/m\), by the one-group energy argument; sum it across \(k\) labels and the adaptive prefix. Consequently the sharp screening time is \(u m/(k\rho_b d_m)\), with the same coverage \(1-e^{-u}\) for an \(O(k)\) list. In the Gaussian boundary \(k\sim\kappa m/\sqrt{\log m}\), replace \(\sqrt2/\kappa\) in the lower curve by \(\alpha=1/(\sqrt2\kappa\rho_b)\); the hybrid upper bound becomes \(\mathrm{kl}(\Phi(c-s)\|P)\le\sqrt2\,\kappa\rho_b s\).
+
+The queue permits a further exact optimization of this **lower-bound family**. Give the candidate at normalized queue rank \(t\) a possibly different rejection level \(u(t)\). Initially take \(u\) piecewise constant with finitely many positive levels (zero means skip). The same work concentration now uses independent, not necessarily identical, null job lengths and gives the lower curve
+\[
+ \int_0^1 (1-e^{-u(t)})
+         \Phi\!\left(c-\alpha\int_0^t u(v)\,dv\right)\,dt .
+\]
+Put \(z=\int_0^t u(v)\,dv\) and \(\rho(z)=dt/dz\); the spent candidate mass is \(\int\rho(z)\,dz\le1\). The expression becomes
+\[
+ \int_0^\infty \Phi(c-\alpha z)
+       \rho(z)(1-e^{-1/\rho(z)})\,dz .
+\]
+Define the integrand at \(\rho=0\) by continuity. The function \(F(\rho)=\rho(1-e^{-1/\rho})\) is strictly increasing and strictly concave, with derivative \(1-(1+1/\rho)e^{-1/\rho}\). Thus the optimal queue density is characterized by a single multiplier \(\lambda>0\): set \(\rho=0\) where \(\Phi(c-\alpha z)\le\lambda\), and elsewhere choose the unique positive solution of
+\[
+ 1-(1+1/\rho)e^{-1/\rho}=\lambda/\Phi(c-\alpha z).
+\]
+Choose \(\lambda\) so the candidate mass is one; existence and uniqueness follow because that mass builds continuously from zero to infinity as the multiplier decreases from \(\Phi(c)\) to zero. The tangent-line inequality for the concave integrand proves global optimality within this family. Finite piecewise-constant threshold schedules approximate this density in value (truncate away the endpoint where \(\rho\) vanishes, then approximate the bounded positive density). This computes the best queue lower curve without an optimization over transcripts. It does not rule out genuinely different adaptive encoders.
