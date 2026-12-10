@@ -316,3 +316,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Full balanced four-block integral Smith lattice](tournament_balanced_four_block_full_integral_smith_lattice_20261210.md): unmixed reads cancel all root parity for odd blocks, but even blocks retain a vector of binary defects and one doubled boundary factor.
 
 - [Exact order-four carry for four disjoint swaps](tournament_disjoint_four_swap_integral_z4_smith_theorem_20261210.md): doubled wedges transport along substitutions, leaving precisely one Pfaffian mod-four reading.
+
+- [Exact six-swap Smith lattice with one order-eight mode](tournament_disjoint_six_swaps_exact_integral_carry_mod8_20261210.md): pair-deletion weights glue across base charts to verify every intermediate invariant factor.
