@@ -230,3 +230,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Compact rational quadratic-GRH signs also detect exceptional real zeros](quadratic_grh_compact_sign_gates_detect_real_and_nonreal_zeros_20261210.md): a movable rational multiplier reverses a real zero contribution, while two incommensurable dilations attenuate every noncentral critical-line phase.
 
 - [Dirichlet GRH including RH has exact rational tests on shrinking relative prime windows](dirichlet_grh_integer_sublinear_windows_growing_log_envelope_20261210.md): backward integer windows tile exactly, so subpolynomial concatenation costs preserve the critical exponent.
+
+- [Full Dirichlet GRH has prime-square budgets at square or prime knots](full_dirichlet_grh_square_and_prime_knots_exact_prime_square_budget_20261210.md): each knot lands backward on the same grid, and exact integer square counts calibrate the residue energy in its own window.
