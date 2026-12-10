@@ -45,3 +45,14 @@ The real parts are exactly the displayed parabolic scores. The map \(w\mapsto w+
 For the optional finite truncation, \(A(t)=O(e^t(1+t))\) by the trivial Mangoldt count on a fixed multiplicative band, including any subtracted principal term. At \(t\ge4(1+\eta)u\), completing the square in \(-(t-u)^2/(2\eta u)+t\) bounds the tail by \(O_\eta(e^{-c_\eta u})\).
 
 Finally, for any fixed \(\tau\), taking \(\eta\downarrow0\) recovers the global supremum \(\beta\): the scores are at most \(\beta+\eta/2\), and for each fixed zero its score tends to its real part. At positive \(\eta\), the statistic can instead expose whichever zeros maximize the ordinate-penalized score. It does not claim that every zero lies on an exposed parabola.
+
+## Finite exponential stripping recovers more than the maximal parabola
+
+For a fixed \((\eta,\tau)\), put \(z_\rho=(\rho-i\tau)+\frac{\eta}{2}(\rho-i\tau)^2\). Only finitely many zeros have \(\Re z_\rho>0\), and the absolutely summed contribution from all others is bounded. The proof above actually gives
+\[
+ \mathcal G_{\eta,\tau}(u)=
+     \sum_{\Re z_\rho>0}a_\rho e^{u z_\rho}+O(1).
+\]
+Hence its ordinary one-sided Laplace integral, initially for \(\Re s>\max(0,D_{\eta,\tau})\), extends meromorphically to \(\Re s>0\). The poles there are exactly the finitely many \(z_\rho\) with positive score, with residues \(a_\rho\): subtract the finite exponential sum, and the bounded remainder has a holomorphic Laplace integral in that entire half-plane. No cancellation of poles is possible by injectivity of the quadratic map and the nonzero gate. Equivalently one could recover the highest-growth block by normalized Bohr averaging, subtract it, and repeat finitely many times above score zero.
+
+In particular fixing \(\tau=0\) and using the predetermined sequence \(\eta=1,1/2,1/3,\ldots\) exposes **every** nontrivial zero eventually. Indeed for a fixed zero \(\Re z_\rho\to\sigma>0\). Inverting the quadratic map on the right half-plane and dividing the residue by \(-J(2-\rho)\) gives the ordinate, real part and multiplicity. This constructive spectral transform avoids the blind spot of repeatedly peeling global real-part suprema that might not be attained. Each stage is a finite-exponential dictionary extracted from an infinite asymptotic input, not a claim of a finite certified numerical zero computation.
