@@ -1,5 +1,7 @@
 # The original Lonely Runner phase gate decodes the nontrivial gcd stratum
 
+**Follow-through.** The [full decoder](riemann_lrc_raw_speed_one_optimal_full_decoder_20261210.md) now closes gcd one as well, proving optimal logarithmic query order for the entire dyadic family. This note still supplies the nontrivial-gcd step and the exact blind prefix.
+
 **Result.** In the [dyadic Lonely Runner census family](riemann_lrc_linear_size_grid_ambiguity_classes_20261210.md), the original **one-gate, speed-one** oracle determines every \(m<D\) with \(\gcd(m,2D+1)>1\) using \(O(\log D)\) selected phases. No promise on the hidden \(m\) is required: the procedure either returns the exact multiplier or correctly reports that \(\gcd(m,2D+1)=1\). The latter stratum is not decoded here. This extends the [earlier divisor-subfamily decoder](riemann_lrc_speed_one_uniform_phase_near_aliases_20261210.md) in a different direction; it is not a result about the existence assertion of the [Lonely Runner conjecture](https://www.sciencedirect.com/science/article/pii/S0095895697917706).
 
 There is also an exact locality obstruction. For \(D=2^s\), \(s\ge4\) and \(s\equiv0,4\pmod6\), \(m=3\) and \(m=9\) give identical responses for every phase start in an interval asymptotic to \(1/9\) of the whole phase circle. The first distinguishing phase can nevertheless be placed explicitly. This is different from the earlier uniform-random near aliases.
