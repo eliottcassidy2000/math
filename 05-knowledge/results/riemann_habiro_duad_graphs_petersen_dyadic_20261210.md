@@ -1,0 +1,42 @@
+# Five cubic frames constrain the ten duad Habiro comparisons
+
+**PROVED over \(\mathbb Q\), in the ordinary arithmetic comparison.** Take five points \(1,\ldots,5\). Fix the dependence pattern of the ten quadratic labels to be the ten duads of these points: choose four independent positive rational squareclasses \(x_1,\ldots,x_4\), set \(x_5=0\) in additive squareclass notation, and use \(x_i+x_j\). A repair graph has these ten labels as vertices and puts an edge on the pairs of exponent three. Assume that no triple of labels has exponent three. With the labels split at 2, there are exactly \(8^5\) labelled repair graphs. With arbitrary dyadic labels, the disjoint-duad edges are either absent or exactly two, realized as pairs of opposite edges of one square on four of the five points. They require at least four additional intersecting-duad edges. Hence the Petersen graph itself, and a lone Moore pentagon inside it, are impossible in this marked comparison. The six-edge lower bound for graphs with disjoint-duad edges is sharp.
+
+The question is different from [realizing arbitrary complexes with independent labels](gauss_habiro_quadratic_repair_any_simplicial_complex_20261210.md) or packing obstruction pairs on five **independent** labels. Here one fixes the rank-four dependence relations among the **ten** vertices. The odd-prime constraints recover the five cubic frames in the [dodecahedron-to-Petersen quotient](riemann_three_to_five_moore_platonic_hodge_frames_20261210.md) as five star blocks of the complementary graph; the dyadic square calculation below specifies where those blocks can be crossed. None of this identifies the degree-two and degree-three Moore objects categorically or constructs a shtuka.
+
+## 1. Exact odd-prime block law
+
+Use the [local exponent test in every arity](riemann_habiro_all_quadratic_repairs_affine_triangle_20261210.md). At an odd prime \(p\equiv3\bmod4\), the labels with nonzero self-cup are exactly the ramified ones. Each \(x_i\) has a valuation parity \(a_i\); thus the active duads cross the cut \(a_i\ne a_j\). A nontrivial cut of five points has 4 or 6 duads. There are only two ramified squareclasses, so if all equality fibers have size at most two, the cut must have size 4. It is the star \(S_i=\{\{i,j\}:j\ne i\}\) at a unique point. Each such prime contributes a perfect matching of the \(K_4\) on \(S_i\): the two edges are the two equality fibers. At odd primes \(1\bmod4\), all self-cups vanish. These odd squareclass and self-cup calculations use the usual [odd-place Hilbert formula](https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=257).
+
+The three perfect matchings of \(K_4\) are edge-disjoint. Each graph edge between intersecting duads belongs to one and only one of the five star blocks, and the disjoint-duad edges are precisely the Petersen edges. With no dyadic contribution one may independently select any subset of the three matchings in each block: \(8^5=32768\) distinct labelled graphs. Existence and exact prime counts follow below.
+
+## 2. At 2, a genuine square appears
+
+Use the squareclass basis \((-1,2,5)\) of \(\mathbb Q_2\), recording the last two coordinates as a color \(y_i\in\mathbb F_2^2\) and the first as \(a_i\). The self-cup is \(a_i\) in the invariant group with its two values identified with \(\mathbb F_2\), since \(2,5\) are sums of two squares and \((-1,-1)_2=-1\). For duads the sign and color are the corresponding differences, so the potentially obstructing duads form a cut; group them by their four possible colors. Every doubleton yields an edge; larger fibers are forbidden by the no-triple hypothesis.
+
+If the cut has size four, all its duads share a point. If it has size six, write the sides as \(\{i,j\}\) and \(\{k,l,m\}\). The two rows of the \(2\times3\) array of colors are translates by \(\delta=y_i+y_j\). For \(\delta=0\), any repeated color involving both rows is confined to one column (otherwise at least four cells have that color), so no disjoint duads are joined. For \(\delta\ne0\) a disjoint-duad edge requires two column colors differing by \(\delta\). Those columns have distinct colors and the remaining color cannot repeat either one without creating a triple. Thus these two columns give exactly the two crossed matches, and the third column gives no further cross-row match. The matches join opposite edges \(\{i,k\}\leftrightarrow\{j,l\}\) and \(\{i,l\}\leftrightarrow\{j,k\}\) of the square on \(i,k,j,l\). This is a literal incidence square, not a claim about Euclidean side lengths. It doubles the disjoint-duad edge instead of supplying one independently.
+
+## 3. Global realization and the exact cost of a marked schedule
+
+Normalize the four basis coordinates relative to point 5. For \(i\le4\) let \(v_i=e_i\), and \(v_5=e_1+\cdots+e_4\). Thus \(v_i\) describes valuations on basis labels at a star of center \(i\). Let \(\mathcal M_i\) be the chosen subset of the three odd-prime matchings of \(S_i\) and \(k_i=|\mathcal M_i|\). Fix the whole dyadic map on basis labels, with sign vector \(a=(a_1,\ldots,a_4)\) (relative to \(a_5=0\)) and a permitted coloring with no triple. There is a realization with this marked odd schedule and dyadic map if and only if
+\[
+ \sum_i n_i v_i=a,\quad
+ n_i\ge k_i,\qquad n_i=0\ \text{if }k_i=0
+\]
+for some nonnegative integers \(n_i\). Here \(n_i\) is the number of active odd primes at block \(i\); each selected matching must occur at least once. The minimum number of active odd primes is exactly
+\[
+ \sum_i k_i+
+ \min_{\substack{\epsilon\in\mathbb F_2^5\\
+                  \sum_i\epsilon_i v_i=a\\
+                  \epsilon_i=0\text{ if }k_i=0}}
+ \#\{i:\epsilon_i\ne k_i\bmod 2\}.
+\]
+There are at most two candidates for \(\epsilon\), since the star vectors have exactly the one relation \(\sum v_i=0\). The necessity is simply componentwise Hilbert reciprocity with \(-1\): the total sign at 2 equals the sum of the active odd valuation vectors (all labels are positive).
+
+For sufficiency, choose distinct odd primes \(p\equiv3\bmod4\) for the required occurrences and give each one valuation vector \(v_i\). Choose a four-bit sequence of local nonsquare-unit coordinates there giving the prescribed matching; on the four star duads it lifts any prescribed two-and-two split, because one may assign arbitrary bits to the points, up to simultaneously translating them. For each basis label \(x_j\), take its prescribed power of 2 modulo squares times the product of its prescribed odd primes. Multiply by a private prime \(q_j\equiv1\) or \(5\bmod8\). Independently choose its class modulo each active odd \(p\) to fix the desired unit symbol after dividing out the factor \(p\), if present. At 2 its choice \(1\) or \(5\bmod8\) fixes the remaining color bit, since the prescribed valuation and sign bits are already correct. CRT and Dirichlet provide distinct \(q_j\); these primes force basis independence and create no active places. Every other finite odd place has zero self-cups. This constructs exactly the chosen marked data, including the genuine disjoint-duad case, with the stated minimum. The minimum formula is for the marked schedule, not a minimization over different decompositions of the same unmarked combined graph.
+
+For the split dyadic case take even occurrences by doubling one chosen matching where needed. If disjoint-duad edges occur, the dyadic cut is \(2|3\), so sign \(a\) is not any single \(v_i\). Reciprocity requires active odd primes in at least two distinct blocks. Their edges are distinct and intersecting, giving at least four of them plus the two crossed matches. Equality follows by taking one matching in each of blocks 1 and 2, dyadic signs \(a_1=a_2=1,\ a_3=a_4=a_5=0\), and colors \(00,01,00,01,10\) (translated so point 5 is zero). This gives two odd primes and the crossed dyadic square with exactly six graph edges.
+
+## Exact finite replay
+
+The proof of the dyadic claim can be checked by enumerating all \(15\cdot16^2\) nonzero-sign maps, fixing point 5 as origin. This yields 1020 permitted maps over the five four-cut signs and 1680 over the ten six-cut signs; 720 have disjoint edges, and every one of those has exactly two. The mechanism is the \(2\times3\) translate above, not just the census. A useful next comparison is to impose another marked dependency pattern and ask when the local fiber arrays can still recover its true graph, rather than its independent-label relaxation.
