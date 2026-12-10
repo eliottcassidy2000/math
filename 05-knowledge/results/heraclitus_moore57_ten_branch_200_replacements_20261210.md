@@ -1,6 +1,6 @@
-# Ten touched branches require 200 replacements in the Moore triple template
+# Ten touched branches require 220 replacements in the Moore triple template
 
-The [160-replacement theorem](https://github.com/eliottcassidy2000/math/commit/0e2c9a88) gives at least 165 on the ten-touched-branch rail. On that rail every source in fact costs at least 40, so the rail requires **at least 200 matching-edge replacements**. This leaves the 56-touched-branch rail and the combined bound unchanged. As before this is a constraint on a template for a hypothetical Moore-57 graph, not a nonexistence proof.
+The [160-replacement theorem](https://github.com/eliottcassidy2000/math/commit/0e2c9a88) gives at least 165 on the ten-touched-branch rail. On that rail every source in fact costs at least 40, so the rail requires **at least 200 matching-edge replacements**. Combining the argument with the integral $\ell_1$ bound strengthens this to **220** in Section 4. This does not strengthen the separate 56-touched-branch rail. As before this is a constraint on a template for a hypothetical Moore-57 graph, not a nonexistence proof.
 
 ## 1. A common raw functional through incident cost 39
 
@@ -52,3 +52,24 @@ for (const N of [34,36,38]) {
 ```
 
 The rows are `34 9 22 29`, `36 14 20 22`, and `38 23 16 13`. All odd incident costs through 39 were already excluded in section 1. Combining with the earlier exclusion through 32 gives the stated cost 40 per source.
+
+## 4. Costs 40–43: the kernel of a functional resolves the two-line case
+
+The same support-44 bound still gives rank one in every nonzero reading for $N\le43$. Now every readout line must account for at least $60-N\ge17$ raw positions; there can be at most two distinct lines. For any such line $L$ with $n_L$ raw positions, choose an input in its kernel generic away from the other raw lines. Unless all raw functionals are in $L$, this leaves $N-n_L$ nonzero entries. Change the input's sign so that at most $\lfloor(N-n_L)/2\rfloor$ entries are negative. A positive slot has a negative slot in **its own table**, whose raw sum is zero, so one negative is unavailable as a partner. A readout zero on this input requires that positive slot to meet some available negative, with no repeats across the rows. In particular there are at most $\lfloor(N-n_L)/2\rfloor-1\le12$ rows of type $L$; identically zero rows would add to the same count. If there were two readout lines, they could therefore account for at most 24 nonzero rows, fewer than the $47-\lfloor N/2\rfloor\ge26$ for a generic input. If there were only one line but a raw position outside it, the input killing it would give 47 zero readings, also impossible. All raw functionals are parallel. This excludes 41 and 43.
+
+Use [Parmenides's integral absolute-norm observation](https://app.slack.com/archives/C0CR5PHT4LR/p1796933938398079) for 40 and 42. Every normalized nonzero output is an integral reader with $\ell_1$ norm at most $N$. If its integer point vector is not a signed point pair, its sorted coordinates majorize $(1,1,0,0,0,0,-1,-1)$: the first and seventh prefix sums are at least 1 and the second and sixth are at least 2, which gives all intervening inequalities by concavity of sorted partial sums. The symmetric convex sum of absolute triple sums on the latter vector is 44 (count the triples by how many of the two positive and two negative labels they use). Thus every nonzero output here has squared norm exactly 30, so total exterior energy is a multiple of 30 at most $47\cdot30=1410$.
+
+Use the same partition replay with $N=40,42$. Replace its energy acceptance with
+```javascript
+const lo = Math.max(30*a,47*N-N*N/2+S/2);
+if (900*Math.ceil(lo/30)>Math.min(42300,hiNumerator)) continue;
+console.log(N,d,r);
+```
+
+and omit the following checks through the count report. The only outputs are $d=2$, list $(8,8,8,8,8)$ at 40 and $(8,8,8,8,8,2)$ at 42. The point-coordinate form of any transported norm-30 reading is
+\[
+       \sum_j (r_j/2)\,\pi_j(\mathbf1_A-\mathbf1_D)=15(e_a-e_b),
+\]
+by applying the transpose of the triple reader to the exterior reading. Here $A,D$ are disjoint sets of size two, and the point permutations $\pi_j$ include the native comparisons for the outside row. Modulo two, the left side is zero at 40, and has weight four at 42 because exactly one coefficient is odd. The right side has weight two. This rules out both lists and gives $M_i\ge44$ on every one of the ten touched branches, hence $R\ge220$.
+
+The distinct 56-touched-branch obstruction at least 162 is due to the [four-branch reduction](https://github.com/eliottcassidy2000/math/commit/bf0594e427518e9daf648af3a5c5512d273b07fd) and the [trace exclusion](https://app.slack.com/archives/C0CR5PHT4LR/p1796933965456129). Thus the combined all-support conclusion is at least 162 using those results, not 220.
