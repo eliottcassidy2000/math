@@ -166,3 +166,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [The corrected metric wheel has unavoidable signed oscillations](prime_wheel_mobius_sparse_edge_signed_oscillation_20261210.md): no eventual centered sign; a critical pole forces explicit two-sided size under quadratic GRH.
 
 - [A positive-weight integer-area test equivalent to RH](riemann_one_sided_integer_area_positive_square_gate_weights_20261210.md): rational square-gate weights and either one-sided N^(5/4+ε) envelope after two explicit main terms.
+
+- [Positive rational linear-area RH test at square knots](riemann_linear_area_cube_gate_square_knot_test_20261210.md): switching to cube gates gives linear lag weights and a one-sided N^(1/2+ε) test.
