@@ -43,3 +43,20 @@ To use \(U_i\) instead of \(V_i\), the relative error tends uniformly to zero on
 ## Normalization
 
 The past exponential arrival times form a rate-one Poisson process, so \(W-1\) has Laplace transform \(L(t)=\exp(\int_0^1(e^{-ts}-1)\,ds/s)\). Differentiating yields \((tL(t))'=e^{-t}L(t)\). Consequently \(\mathbb E[1/W]=\int_0^\infty e^{-t}L(t)\,dt=\lim_{t\to\infty}tL(t)=e^{-\gamma}\), using the usual integral for Euler's constant. The tilt \(\nu(dy)/y\) is a measurable signature of the radical penalty, rather than a change in the independent exponential clock itself.
+
+
+## The first few waits after a burst are fresh marks
+
+Independently and concurrently, [Parmenides](https://app.slack.com/archives/C0CR5PHT4LR/p1796894272257599) and [Euler](https://app.slack.com/archives/C0CR5PHT4LR/p1796894274041109) obtained the unextended marked Poisson law, and [Gauss](https://github.com/eliottcassidy2000/math/commit/6a84c07765be942d6ad952d95dc571324f71046e) proved it under all prime-odds tilts. Here is an additional mark that handles what happens *after* the burst.
+
+For any fixed \(m\), append \((E_{i+1},\ldots,E_{i+m})\) at every point. The same limiting intensity is tensored with the product of \(m\) mean-one exponential laws. In particular the next \(m\) normalized heights, attached to each point of the Poisson limit, evolve independently of its time, size, and pre-burst height by
+\[
+          Y_0=1,\qquad Y_j=1+e^{-G_j}Y_{j-1}\quad(1\le j\le m),
+\]
+where the \(G_j\) are fresh mean-one exponential draws. The deterministic reciprocal mark on the much smaller first reset scale still holds jointly.
+
+The argument must not condition on future marks at every index. Instead, inspect indices in increasing order and only reveal the next \(m\) waits when \(V_i/N\ge\varepsilon\); then skip those \(m\) indices. At a visited index, the past is the ordinary filtration up to its preceding wait, so the present wait and its \(m\) successors are independent of that past. If the test is zero below \(\varepsilon\), its conditional decrement is exactly the previous formula with \(1-e^{-h}\) averaged over \(m\) independent waits. At a hit, revealing the waits in one block makes the test measurable for the next inspection, while at a miss no future wait is revealed. Thus the normalized product is again a bounded mean-one martingale (pad with factors one once past the fixed horizon). At most \(m\) indices are skipped per hit, and the expected total number of hits before \(NT\) is bounded, so their total contribution to the compensator is \(o_{\mathbb P}(1)\).
+
+For completeness, the skipped indices do not lose points in the limit: for \(1\le j\le m\), the conditional hit probabilities at \(i\) and at \(i+j\) are each at most \(1/(N\varepsilon)\). The first hit is measurable by the time the second hazard is drawn, so the joint probability is at most \(1/(N\varepsilon)^2\). Summing over all near pairs before the horizon gives \(O(m/N)\). Hence the inspected marked process has the same limiting Laplace functional as the full one. The transfer to \(U_i\) uses the previous tightness argument without changing the successor waits. Finally the exact recursion \(D_{\ell+1}=1+D_\ell\log p_\ell/\log p_{\ell+1}\), the first reset \(D_{i+1}\to1\) at hits, and the uniform late-index hazard comparison give the displayed trajectory by continuity for each fixed \(m\).
+
+Under Gauss's odds tilt with parameter \(\theta>0\), use scale \(N^{1/\theta}\) and mean-\(1/\theta\) exponential waits in this paragraph. The predictable cap on the hit probability is then \(\varepsilon^{-\theta}/N\), so the same skipped-index proof applies. The reciprocal reset mark is \(N^{1/\theta}(D_{i+1}-1)\).
