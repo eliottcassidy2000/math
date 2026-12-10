@@ -32,19 +32,19 @@ Without reweighting, the odds product has one powered inverse factor per arrow a
 
 ## Uniform budget when the witness can grow
 
-Write \(L=\log Y\). Ordered forests on at most \(2D\) vertices with at most \(D\) arrows and total depth at most \(D\) have at most \((C D)^D\) choices: choose the ordered vertex count, the upper-triangular edges, and a composition of the depth into positive parts. For the unweighted argument the remaining inverse powers are bounded by \(M^{-D-1}\) after summing the frozen leaf labels with an integer inverse-power bound; all these constants grow at most exponentially in \(D\). Thus when \(D/P=o(1)\),
+Write \(L=\log Y\). Use [the plane-forest encoding](https://github.com/eliottcassidy2000/math/commit/416ff5676c00a69750d21bd6917682b1f22f7a18): at most \(C^D\) plane-forest shapes and depth compositions; the designation of a smallest leaf costs at most \(2D\) and can be absorbed in this bound. A shape does not need to encode the total order of the labels: recursion from the leaves and the multipliers supplies all labels regardless of their order between incomparable vertices. For the unweighted argument the remaining inverse powers are bounded by \(M^{-D-1}\) after summing the frozen leaf labels with an integer inverse-power bound; all these constants grow at most exponentially in \(D\). Thus when \(D/P=o(1)\),
 \[
  \Pr(\mathcal A,W_P\ge D)
- \ll_{t,I} D(CDL)^D(P^{-D-2}+hP^{-D}).
+ \ll_{t,I} D(CL)^D(P^{-D-2}+hP^{-D}).
 \]
 For weighted witnesses of total depth at most \(D\), sum over the shapes as above and apply the height threshold \(Y^b\) by dividing by \(Y^b\). This bounds
 \[
  \Pr(\mathcal A,C_P>Y^b,\ W_P\le D)
  \ll_{t,I}
- D(CDL(1+\log L))^D Y^{-b}(P^{-2}+h(1+L)).
+ D(CL(1+\log L))^D Y^{-b}(P^{-2}+h(1+L)).
 \]
 Constants and the bound may be enlarged for small \(Y\). The prime reciprocal bound matters here: an integer reciprocal bound on all frozen leaves would lose another full power of \(L\) per leaf.
 
-For \(P=Y^\alpha\), choose fixed \(D>1/\alpha\) in the first inequality and then use fixed \(D\) in the second. After division by \(h\), the latter is \(o(1)\) for \(b>\max(0,1-2\alpha)\). For \(P=L^K\), take \(D=\lceil cL/\log L\rceil\) with \(c>1/(K-2)\); then the exceptional unweighted mass is \(o(h)\) since the leading exponent is \(-c(K-2)L\). The logarithm of the weighted prefactor is \((2c+o(1))L\), so \(b>1+2c\) suffices. Take, for example, \(c=\epsilon/4\) and any \(K>2+4/\epsilon\).
+For \(P=Y^\alpha\), choose fixed \(D>1/\alpha\) in the first inequality and then use fixed \(D\) in the second. After division by \(h\), the latter is \(o(1)\) for \(b>\max(0,1-2\alpha)\). For \(P=L^K\), take \(D=\lceil cL/\log L\rceil\) with \(c>1/(K-1)\); then the exceptional unweighted mass is \(o(h)\) since the leading exponent is \(-c(K-1)L\). The logarithm of the weighted prefactor is \((c+o(1))L\), so \(b>1+c\) suffices. Take, for example, \(c=\epsilon/2\) and any \(K>1+2/\epsilon\).
 
 This constrains how much of a proposed flat tangent can be hidden by denominator reduction even far below the known independently marked prime band. It does not control cancellations below the chosen cutoff or prove the required signed landing discrepancy. Erdős #50 is not solved.
