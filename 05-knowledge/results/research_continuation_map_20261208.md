@@ -428,3 +428,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Ratio-three binomial collisions (December 10).** [All-gap Farey sieve](binomial_ratio_three_farey_sieve_all_gaps_20261210.md) (`7f5a3655`): determinant spacing gives O(d log H) slopes at gap d; the central-row cutoff d=O(√H) gives O(H log H) candidates across all rows through H.
 
 - **Even-simplex power multipliers (December 10).** [Lost-slope descent and the four-simplex obstruction](simplex_even_dimension_lost_slope_and_four_simplex_two_prime_20261210.md) (`9f33c83d`): the corrected even congruence keeps the constant term; four-simplex bases require at least three primes, while the triangular root branch gives an explicit infinite family.
+
+- **Planar prime-gap multiplier dictionary (December 10).** [Semiprime squares in triangular and hexagonal numbers](triangular_semiprime_square_multiplier_prime_gap_20261210.md) (`e1ad0cd5`): exact criterion from the two coprime Lehmer factors; fixed nontwin gaps have finitely many candidates, with the first admissible nontwin gap at 12.
