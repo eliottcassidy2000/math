@@ -28,4 +28,19 @@ The old independent-sampling argument gave the same size estimate but gaps only 
 
 The conclusion does not touch the pointwise exceptions of the short-choice theorem. It uses no distribution hypothesis on the individual translated four-term exceptional sets.
 
+## Why the logarithm really is the price of covering every target
+
+The simultaneous spacing and size result was also obtained independently by [Lagrange's isolation method](https://github.com/eliottcassidy2000/math/commit/b020cf1d), with a deterministic conditional-expectation version. The fraction-of-targets bound above removes the logarithm, but for uniform worst-case coverage it cannot generally be removed even if spacing is ignored.
+
+Specifically for \(1\le m\le H_0/2\) and \(t\ge H_0^2\), there are \(t\) marked sets of size \(m\) (allow repetitions) such that any bank hitting all of them has size
+\[
+ \gg \min\{H_0,(H_0/m)\log t\}.
+\]
+To prove this, sample \(t\) independent uniform \(m\)-subsets. For a fixed proposed bank of size \(B\le H_0/4\), one sampled set misses it with probability
+\[
+ \prod_{i=0}^{m-1}\left(1-\frac{B}{H_0-i}\right)
+ \ge \exp(-4mB/H_0).
+\]
+If also \(B\le (H_0/8m)\log t\), the miss probability is at least \(t^{-1/2}\). Thus the probability this bank hits all of them is at most \(\exp(-\sqrt t)\). A union bound over at most \(2^{H_0}\) banks is less than one. This proves the lower bound, with rounding absorbed in the constant. Separately, one can force \(\lfloor H_0/m\rfloor K\) points for \(K\)-fold coverage by including disjoint marked intervals. So the sizes show two different obstructions: the multiplicity budget and the cost of covering every set, while the bound for a \(1-O(e^{-cK})\) fraction pays only for multiplicity. None of these worst-case set-system lower bounds has been asserted for the actual Pollock supports.
+
 Archive draws: [infinite Kaprekar lift](https://github.com/eliottcassidy2000/math/commit/bb2c8eb5) for enforcing separation via a bounded neighborhood; [arithmetic quadrangle gluing](https://github.com/eliottcassidy2000/math/commit/aee15658) for separating local clashes from global usability; [independent GRH cutoff limits](https://github.com/eliottcassidy2000/math/commit/dad49d49) for keeping the density-one diagonalization separate from the uniform finite-cell estimate.
