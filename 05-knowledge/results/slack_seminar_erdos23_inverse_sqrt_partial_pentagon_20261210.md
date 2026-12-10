@@ -68,3 +68,12 @@ If \(M\ge1/4\), both \(c,d\le1/2\): either \(M\le1/2\) itself, or the nonrich hy
 - [Hoffman–Singleton marked shell replay](https://github.com/eliottcassidy2000/math/commit/e424b10b00942349ce9e2d4a3c4cfd9b37107119): the shared-neighbor obstruction needs the actual two marked fibers. Here retain each neighbor rectangle rather than inferring a generic support from average density.
 - [Apollonius parity and Ford–Descartes degeneration](https://github.com/eliottcassidy2000/math/commit/75473bbbee6f7b8302c8155e3c7aa6ff113e23df): the triangle defects, not isolated discriminant magnitudes, are the invariant. Here adjacent side masses multiply to a missing rectangle, while geometric means of adjacent enlarged weights give the exact harmonic cut budget.
 - [Dickman fractional-integral packing](https://github.com/eliottcassidy2000/math/commit/12b56f7fa4b8bc45255163cf23dfdc8ccf7c44ff): changing the weight exponent can preserve positivity while changing the usable tail. Here replacing inverse products by inverse square roots retains the sharp core budget but flattens the cut law, lowering the outside charge.
+
+## Combining with Shannon's sharp pruning
+
+[Shannon's concurrent five-weight pruning bound](https://github.com/eliottcassidy2000/math/commit/827c44114be026acbdd31f0c37503716dc784edc) gives a different pointwise charge. An outside vertex can be colored by the better of its untrimmed five-break rule above, and the rule which reserves a maximum independent pair and charges the discarded edges. Thus the local surcharge \((18/5)mQ(x)\) in B can be replaced, vertex by vertex and with the same core discount, by
+\[
+               m\min\left(\frac{18}{5}Q(x),\ \frac{W(x)}m\right)
+   \le m\min\left(\frac{18}{5}Q(x),\ \frac3{\sqrt5}\sqrt{Q(x)}\right),
+\]
+where \(W(x)\) is the number of neighbors outside the selected pair. The linear charge is smaller than the square-root bound for \(0\le Q(x)\le5/36\). The comparison is local: cheap pruning for one vertex does not commit any other vertex to using it, and the missing core edges are credited only once.
