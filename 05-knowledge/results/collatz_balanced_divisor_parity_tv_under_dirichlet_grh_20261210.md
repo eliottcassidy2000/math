@@ -67,4 +67,25 @@ The error bound follows by the recurrence \(E_{j+1}\le(3/2)E_j+1/2\). Choosing \
 
 Conversely if \(2^{k-1}\) is much larger than \(|\mathcal S_X|\), the word law is supported on at most \(|\mathcal S_X|\) words and its total variation distance from uniform tends to \(1\). The near-full theorem does not claim a word law beyond the sample entropy ceiling, nor independence of successive blocks on the same deterministic trajectory.
 
-**Next test:** replace the power saving in the modulus by a logarithmic saving near the entropy ceiling, or isolate an unconditional range for the full-word law using the conductor structure rather than only a coarse deviation bound.
+## 4. Short intervals and independence from the two small-factor marks
+
+The method also gives a marked, short-interval version. Fix \(0<\rho<1/2\) and \(\varepsilon>0\). Replace \([X,2X]\) by any \([X,X+H]\) with \(X^{1/2+\rho}\le H\le X\), and allow \(2^k\le (H^2/X)X^{-\varepsilon}\). Under the same GRH, including RH for conductor 1, the **joint** law of the marked pair \((p,q)\) and the first \(k\) bits differs by \(O_{\rho,\varepsilon}(1/\log\log X)\) in total variation from the actual marginal law of \((p,q)\) times the uniform odd-first-word law. The original dyadic theorem is a special case that did not need to posit RH for the principal term separately.
+
+To prove this, take \(\delta=\min(\rho,\varepsilon/2,1/4)\) in the retained bank. For each retained \(p,q\), the long factor \(r\) has interval length \(H/(p^2q)\) and typical size \(X/(p^2q)\). Its prime count is comparable to \(H/(p^2q\log X)\) uniformly: the logarithmic-integral main term has that size, and the conductor-1 square-root error divided by this is
+\[
+ O\!\left(\frac{\sqrt X}{H}\,p\sqrt q\,(\log X)^3\right)=o(1).
+\]
+This also proves that the retained starts number \(\asymp H\log\log X/\log X\), using the reciprocal-prime sum (for the lower bound even the fixed repeated prime \(p=3\) suffices). For a nonprincipal character the same square-root bound, followed by Parseval at **this fixed pair**, gives conditional total variation
+\[
+ \ll \sqrt{2^k}\frac{\sqrt X}{H}\,p\sqrt q\,(\log X)^3
+       \ll X^{-\varepsilon/4}(\log X)^6 .
+\]
+Multiplication by the fixed odd number \(p^2q\) just permutes the units modulo \(2^k\). This bound is uniform in the retained marks, so averaging over their actual law does not change it.
+
+For completeness the rejected fraction remains small on such intervals. For \(p>(\log X)^3\), each possible smaller prime \(q\le\sqrt{2X}/p\) contributes at most \(H/(p^2q)+1\) choices even before asking for primality. The resulting total is
+\[
+ \ll H\log\log X/(\log X)^3+\sqrt X\log\log X .
+\]
+For \(p\le(\log X)^3\) but \(q>X^\delta\), the available interval for \(r\) has length at least \(H/(p\sqrt{2X})\gg X^\rho/(\log X)^3\), so [the Brun–Titchmarsh interval bound](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf) gives \(O_\rho(H/(p^2q\log X))\) choices. The bounded tail of the reciprocal-prime sum then gives \(O_{\rho,\delta}(H/\log X)\) rejected tuples. Both losses are negligible at the displayed relative rate. Replacing the retained marginal by the full marginal costs at most one additional discarded-fraction error. This permits arbitrary joint events involving the parity word and the two marked smaller roles, without asserting independence of successive time blocks.
+
+**Next test:** approach the entropy ceiling with a logarithmic rather than power gap in the modulus, or obtain an unconditional full-word range using the power-of-two conductor structure.
