@@ -72,3 +72,13 @@ console.log(hist.map(h=>h.flatMap((v,w)=>v?[[w,v]]:[])));
 ~~~
 
 The last increase is not another refinement of the same mark: the cube-graph residual has no weight-36 word at all. Changing from a graph of a permutation to a bilinear incidence chart is essential if one wants the sharp result at budget 15 while preserving a nonzero residual.
+
+## The one-residual-bit endpoint in every affine dimension
+
+For \(\mathrm{RM}(1,s)\otimes\mathrm{RM}(1,s)\), \(s\ge3\), use the trust budget \((s+1)^2-1\), just one below the code dimension. The exact optimal residual distance is
+\[
+2^{2s-1}+2^{2s-4}.
+\]
+The same Walsh count gives weight \(2^{2s-1}\) or \(2^{2s-1}\pm2^{2s-j-1}\) at bilinear rank \(j\). Every word strictly above the displayed target except the all-one word has \(j\le2\), positive excess and absorbed linear terms. As above it contains a product of two **affine hyperplanes**, one on each axis; the box itself supports a minimum word of weight \(2^{2s-2}\). Thus leaving a word above target cannot yield distance above target. The constant all-one word never survives a nonempty trust set.
+
+For the lower bound, let \(B=\sum_{i=1}^3x_i y_i\), using only three axes in each factor. The entire \(B=1\) incidence relation still cuts out just the span of \(1+B\). Indeed, projecting the incidences onto either factor gives all sites with nonzero first-three-coordinate projection, including every choice of their other coordinates. This spans the full affine factor. Varying any unused coordinate of one site therefore forces its affine coefficient on the other site to vanish identically. That reduces a vanishing word to the preceding three-dimensional calculation. Choose a basis of \((s+1)^2-1\) evaluations from this incidence relation. Its residual generator \(1+B\) has precisely the displayed weight. This construction uses effective rank three, not full rank \(s\), even in the larger charts.
