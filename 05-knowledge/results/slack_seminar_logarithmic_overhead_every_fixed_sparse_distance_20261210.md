@@ -66,3 +66,27 @@ For a macroscopic input vector let \(\mathbf s=(s_a:a\in\mathbb F_q)\) be its sy
 Indeed on the left the input count is \(\binom r s\binom{s}{(s_a)_{a\ne0}}\), and \(2^{nH(\mathbf s/n)}\) bounds the full multinomial \(\binom n s\binom{s}{(s_a)_{a\ne0}}\) from above. There are only \((n+1)^q\) types, so \(m=C_{D,q}\log(r+2)\) again works. Rank, exact distance, and fixed-field polynomial-time verification follow as before.
 
 For a finite bank of field sizes, choose \(m\) dominating the finitely many constants and take the union bound before conditioning on the shared positive-girth event. Thus one **unchanged integer 0–1 reading matrix** reaches distance \(D\) with logarithmic overhead in all those field realizations simultaneously. The small support certificate is literally the same marked neighborhood in all charts; only the entropy constants vary.
+
+## Binary sharpening: \((D-1)\log_2 r+O(\log\log r)\)
+
+One can use \(m=\lceil(D-1)\log_2 r+2\log_2\log_2(r+2)\rceil\) in the binary theorem. This is a bound for this random construction, not a claim of the optimal coefficient in the sparse-code problem.
+
+First apply the small-support union bound to **all** \(n\) left inputs, not just the active inputs; this changes no estimate. For supports with \(s\ge(1-\varepsilon)n\), if \(D\) is even, complementing every input preserves the output vector. The complement contains the \(m\) frozen slots and has size at most \(\varepsilon n\), so there is no offending input in this range with probability \(1-o(1)\). If \(D\) is odd, complementing complements every output. A complement on at most \(\varepsilon n\) inputs touches at most \(D\varepsilon n\) outputs, so the original output has weight at least \(n-D\varepsilon n\).
+
+In the interior, away from any fixed small neighborhood of \(p=s/n=1/2\), the earlier block entropy bound has a uniform positive gap per even block. To see this, use the uniform distribution on slot patterns in the counting argument. Slots of an even block have equal marginal \(p_e\), the same across all even blocks, by symmetry, and \(p_e=p+O_D(1/n)\) because only \(D-1\) blocks at most can be odd. If an exchangeable even-parity block reached entropy \((D-1)h(p_e)\), the first \(D-1\) positions would be independent Bernoulli-\(p_e\) variables. The last would then have mean \([1-(1-2p_e)^{D-1}]/2\), which equals \(p_e\) only when \(1-2p_e\) is \(0\) or an endpoint of \([-1,1]\). On any closed interior interval away from \(1/2\), compactness gives a uniform strictly positive gap. The exponential saving then makes the expected count \(o(1)\) in this region, even without freezing.
+
+It remains to treat \(|p-1/2|\le\delta\) for a sufficiently small fixed \(\delta>0\). Generate the right slots first as independent Bernoulli-\(p\) bits, then condition on their total being \(Ds\); this gives exactly the uniform slot pattern. The unconditioned probability of any specified block parity vector \(y\) is at most
+\[
+2^{-n}\exp\{n(2|p-1/2|)^D\}.
+\]
+Conditioning on the total multiplies this bound by at most a constant depending on \(D,\delta\). Indeed the unconditional total is binomial at its mean, so its point probability is bounded below by \(c_D/\sqrt n\). Given \(y\), the independent block weights each have two atoms two units apart with probabilities bounded below uniformly: use weights 0 and 2 on an even block, 1 and 3 on an odd block. Each block characteristic function then has magnitude at most \(\exp(-c'_D\sin^2 t)\); Fourier inversion bounds any point probability of the sum by \(O_D(n^{-1/2})\).
+
+Summing over all \(O_D(n^{D-1})\) prohibited \(y\) and active input subsets, the central expected count is bounded by
+\[
+O_D(n^{D-1}2^{-m})\,
+\mathbb E\!\left[\exp\{n(2|T/n-1/2|)^D\}\mathbf{1}_{|T/n-1/2|\le\delta}\right],
+\qquad T\sim\mathrm{Bin}(r,1/2).
+\]
+This expectation is bounded uniformly. On the indicated interval, \((2|p-1/2|)^D\le 2^D\delta^{D-2}|p-1/2|^2\). Use
+\(n|T/n-1/2|^2\le 2(T-r/2)^2/n+m^2/(2n)\)
+and take \(\delta\) so the coefficient of \((T-r/2)^2/n\) is less than \(1\). The binomial tail bound \(\Pr(|T-r/2|\ge x)\le 2e^{-2x^2/r}\) integrates to a constant, while \(m^2/n=o(1)\). Our choice makes \(n^{D-1}2^{-m}=o(1)\), completing the sharper proof with the same positive short-girth probability.
