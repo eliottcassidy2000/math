@@ -256,3 +256,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [The rotated Smith threshold has a simultaneous Gumbel regime](artin_rotated_smith_double_limit_gumbel_rank_threshold_20261210.md): the full Gaussian circuit is uniformly nondegenerate, allowing subexponential extension degree as dimension grows.
 
 - [Exponential extension degree produces a lattice Gumbel mark threshold](artin_rotated_smith_exponential_extension_discrete_gumbel_20261210.md): the leading rank solves a uniform-digit Cramér rate equation; Poisson blocks retain the unit rank spacing at the fluctuation scale.
+
+- [Marked Poisson backward carry at the near-full Smith endpoint](artin_smith_endpoint_marked_poisson_carry_echo_20261210.md): rare-site overshoot and extreme-coordinate marks give an exact backward multiplication run followed by a compound-Poisson carry.
