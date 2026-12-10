@@ -668,3 +668,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Two-frequency sidebands and critical-strip-safe rational-square knots](grh_two_frequency_odd_ratio_critical_strip_gap_20261210.md): just above odd ratios the shortest packet is globally unsafe, but its off-line zeros are confined to exponentially thin distant bands with exact positive count density. Six rational-square knots preserve exact moments and critical-strip safety at arbitrary width slack.
 
 - [Intrinsic four-harmonic collision clock](grh_four_harmonics_intrinsic_collision_clock_20261210.md): the shortest filter is safe exactly when opposite frequency sums agree. Otherwise its first off-line pair occurs at the exact first cell past a quadratic collision and at inverse complementary-sum defect height.
+
+- [Shorter conductor-five GRH prime-sign windows](quadratic_grh_mod5_asymmetric_shorter_prime_window_20261210.md): independent shifts for the three tail moments reduce 8X to 5.233224X; a common rational shift gives a four-term variant ending at 5.735339X. Integer certificates preserve the GRH equivalence, not an unconditional prime sign.
