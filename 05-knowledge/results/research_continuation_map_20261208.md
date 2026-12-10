@@ -228,3 +228,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [The beta-GRH rational sign gate fits in an eightfold prime band](beta_grh_eightfold_prime_band_three_moment_zero_budget_20261210.md): three real derivatives bound the whole GRH zero contribution without numerically locating zeros.
 
 - [Compact rational quadratic-GRH signs also detect exceptional real zeros](quadratic_grh_compact_sign_gates_detect_real_and_nonreal_zeros_20261210.md): a movable rational multiplier reverses a real zero contribution, while two incommensurable dilations attenuate every noncentral critical-line phase.
+
+- [Dirichlet GRH including RH has exact rational tests on shrinking relative prime windows](dirichlet_grh_integer_sublinear_windows_growing_log_envelope_20261210.md): backward integer windows tile exactly, so subpolynomial concatenation costs preserve the critical exponent.
