@@ -8,7 +8,7 @@ Pull back a \(q\)-form with the total differential and let \(\beta(\mathbf s)\) 
 \[
  [\mathbf s^{\mathbf n}]\beta\in p^{q+\sum_i n_i} C^{q-r}.
 \]
-Indeed each of the \(r\) independent parametric differentials comes from its own coordinate and supplies one factor of \(p\). Every remaining logarithmic differential supplies another: its coefficientwise spatial part is \(d\log a_i+s_i p\,d h_i/(1+s_i p h_i)\). Its coefficients of degree \(n\) are in \(p^{1+n}\) (for the second summand this is exact at the level of powers). The parametric coefficient is \(p h_i/(1+s_i p h_i)\), with the same estimate. The pulled-back scalar contributes a factor of \(p^n\) for each degree \(n\) in any free coordinate. Multiplying gives the claimed estimate.
+Indeed each of the \(r\) independent parametric differentials comes from its own coordinate and supplies one factor of \(p\). Every free coordinate has already supplied its unique logarithmic differential to the top parametric wedge, so all remaining logarithmic differentials come from frozen coordinates. They are constant in the parameters and also supply one factor of \(p\) each. The parametric coefficient is \(p h_i/(1+s_i p h_i)\), with the same estimate. The pulled-back scalar contributes a factor of \(p^n\) for each degree \(n\) in any free coordinate. Multiplying gives the claimed estimate.
 
 Integrate all variables from 0 to 1 by the coefficient formula
 \[
