@@ -60,3 +60,5 @@ function census(X,B){
 }
 console.log(census(1000000,1),census(1000000,17));
 ```
+
+Concurrent work: [the zero-work address entropy calculation](https://github.com/eliottcassidy2000/math/commit/5f2cbfa962065d5be9ce3fabacd923d565b1e8a4) independently obtains the wrap-weighted law and its Shannon constant. The full real-power family above also describes other fiber biases, the collision constant, and the one-guess success rate.
