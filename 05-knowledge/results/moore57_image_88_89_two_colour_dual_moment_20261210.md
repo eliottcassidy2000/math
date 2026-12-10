@@ -69,3 +69,19 @@ This is just regularity and the unique-common-neighbor count (adjacent pairs hav
 where \(q=(-228,228,116,-46,-4,-53)\). Bound each subtracted value by its minimum on \(a+b\le k-1\) and residue \(a+3b\equiv3\) (for colour 1) or \(2\) (for colour 3). The largest resulting upper bounds on the doubled exterior sum are respectively \(-159825,-116450,-51675\) for \(W=87,88,89\). They are strictly negative, a contradiction. No search over graphs or adjacency matrices is needed.
 
 **Next test.** At weight 90 the normalization splits: a weight-90 image word might have \(Lz=0\) or a nonzero constant readout. The bound here cannot discard the first alternative. The [kernel equality geometry](https://github.com/eliottcassidy2000/math/commit/8612a565e47342667ad23c3de969e4434a8d99ca) supplies the correct separate starting point for it.
+
+
+## 3. At weight 90, any image word must lie in the kernel
+
+Assume for contradiction that a weight-90 image word is not in the kernel, and normalize \(Lz=\mathbf1\) as before. The all-standard case, which was discarded in the finite reduction, must now be handled rather than ruled out by \(5\nmid W\). For \(z=-\mathbf1_S\), write support degrees \(3+5a_v\) and outside degrees \(1+5b_x\), with \(a_v,b_x\) nonnegative integers, \(H=\sum a_v,\ B=\sum b_x\). The [constant-support moment](moore57_mod5_image_gap_59_to_81_20261210.md), before dropping squares, gives
+\[
+ H+B=11W-650,\quad
+ 6(H+B)+5\sum_v a_v^2+5\sum_x b_x(b_x-1)=W(W-10)/5.
+\]
+At 90 this gives \(2040\le1440\), impossible.
+
+For nonstandard words, rerun the exact preceding restrictions at \(W=90\). Only colours 1 and 3 remain: \(k=5,6,7\) allow \(n=50,55,60\); \(k=8,9,10\) allow \(n=50,55\); \(k=11\) allows \(n=45,50,55\). Use the same exterior moment argument with the new polynomial
+\[
+ f_{90}(a,b)=-33+33a+b-6\binom a2+31\binom b2-8ab .
+\]
+It is nonnegative on the exterior types \(a+b\le11,\ a+3b\equiv1\bmod5\). On the allowed \((k,n)\) rows the maximum upper bound on the doubled exterior sum is \(-15125\), verified by the [extended integer replay](../../04-computation/experiments/moore57_image_87_89_colour_moments_20261210.js). Hence this branch is empty. If weight 90 occurs in the image, it is subject to the **kernel** equality geometry, including its \(45+45\) opposite coefficient classes; no such word is constructed or excluded by this addendum.
