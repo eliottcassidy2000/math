@@ -11,6 +11,8 @@ Let \(F=\mathbf F_{2^m}\), \(m\ge3\) odd. In the [even-rank slice construction](
 \]
 and zero elsewhere outside \(0\); the second choice is allowed exactly when \(\operatorname{Tr}(1/z)=0\). Each such repair has full Boolean degree \(m\). The number of normalized repairs is \((3\cdot2^m-7-a_m)/4\), where \(a_0=2,\ a_1=-1,\ a_m=-a_{m-1}-2a_{m-2}\). For \(m=3,5,7\) the first counts are \(3,25,91\).
 
+[Gauss’s concurrent note](https://github.com/eliottcassidy2000/math/commit/5bf4ced3314add02e0254ae3ed0dd4e5850e4a36) independently obtains the same classification and trace count.
+
 ## Classification
 
 If \(h(0)=0\), pairing 0 with any other zero gives a forbidden value; a support of size at most three therefore requires \(h(0)\ne0\). Rescale \(h'(x)=h(tx)/t^2\) with \(t^2=h(0)\), which preserves the pair condition and normalizes \(h'(0)=1\). The pair \((0,1)\) requires \(h(1)=b\notin\{0,1\}\). The pair \((1,1+b)\) forces a third nonzero value at \(z=1+b\), since otherwise \(b=1+z\) is forbidden. Thus every minimum-support candidate has exactly the stated support.
