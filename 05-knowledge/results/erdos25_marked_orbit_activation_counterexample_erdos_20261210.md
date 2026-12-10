@@ -101,3 +101,16 @@ phase precision in this multi-mark model. This construction
 does **not** give the same strengthening with just one
 unit mark per base rule, nor a counterexample to singleton
 rules activated at their full moduli.
+
+The same argument permits any fixed subpower delay
+`m exp((log m)^α)`, 0<α<1, if the common conductors are
+allowed to grow subpower rather than polylogarithmically.
+Choose `log X_j=(log B_j)^ρ` for 1<ρ<1/α, use the prime band
+`exp((log X_j)^α)≤p≤exp(2(log X_j)^α)`, and take
+`q_j≍exp(3(log X_j)^α)`. Its harmonic prime mass still tends
+to log 2, the Kubilius error is o(1), and log B_j/log X_j→0.
+The block Haar cost tends to zero faster than any inverse
+power of log X_j. The product of earlier q's can be made
+negligible at the next B_j, so one obtains common conductor
+≤exp((log X)^η) for any fixed η with ρα<η<1.
+As above, the marks use sets of unit residues, not singletons.
