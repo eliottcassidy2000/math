@@ -632,3 +632,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Odd-prime scalar probe complexity.** [Paley resolving invariant](odd_scalar_paley_resolving_exact_query_complexity_20261210.md) (`19e4edc0`): predetermined affine cost exactly p^(J−1) times the finite Paley resolving number, ternary adaptive J versus predetermined 3^(J−1), and a factor-p improvement with higher integral degree up to an additive resolving-set cost.
 
 - **Sharp odd-prime probe completions.** [Adaptive direct sum and exact predetermined polynomial cost](odd_scalar_paley_adaptive_direct_sum_and_exact_polynomial_20261210.md) (`44554ccf`): adaptive affine cost is J times the finite Paley decision depth, and predetermined ordinary polynomial cost is p^(J−2)r_p for J≥4 by a conductor-p³ companion tag.
+
+- **Proper toric Frobenius budget.** [Glued face defects and global sections](absolute_toric_face_frobenius_global_determinant_budget_20261210.md) (`fb57260d`): actual commuting Frobenius lifts over Z with two local determinant orders (n−1)(m−1)/2, and sharp twist n−1 whose sections cover the defect. A toric test, not an absolute shtuka.
