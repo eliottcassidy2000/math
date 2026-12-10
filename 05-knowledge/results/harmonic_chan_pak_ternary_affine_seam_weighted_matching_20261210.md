@@ -54,3 +54,11 @@ for(let m=0;m<=4;m++)
 ```
 
 The rank-two seam does not behave like two additive binary knobs: its intermediate term cancels, leaving a pure ternary child. The proof does not constrain the possible offsets for all nonstar seams or construct both ternary branches from arbitrary parents.
+
+## The opposite ternary digit also occurs
+
+Take B and A both of length four in transitive order, with seams
+    a₀→b₀, a₁→b₀, a₃→b₂, a₃→b₃.
+The two A endpoint choices contribute weights 4 and 6, and the two B choices contribute 6 and 4. Hence the leading coefficient is 2!·(4+6)·(6+4)=200. The direct counts at m=0,1,2,3 are 201,601,1801,5401. As before the first two positive-padding values force the other two coefficients: the base-two term vanishes and the constant is +1. Thus
+    H_m=200·3^m+1   for m≥0,
+giving the exact opposite child H↦3H−2. Both digit types occur on infinite fixed-cut chains; nothing in these two examples puts them at the same parent or supplies a full ternary tree.
