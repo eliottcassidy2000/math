@@ -452,3 +452,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Genuine triangle sublattice (December 10).** [Even signed-incidence kernel](path_genuine_triangle_lattice_even_signed_incidence_20261210.md) (`dc5115c0`): exact triangle relations present the even-sum comparison lattice, so the 96 genuine shortest triangles of the 105-clock generate a saturated rank-32 sublattice of determinant 34560².
 
 - **Dyadic grids and positive trace (December 10).** [Every power of two freezes centrally](power_two_grid_positive_trace_central_singleton_all_sizes_20261210.md) (`f1346c21`): a central singleton strictly beats a parity-first freeze for every power-of-two size ≥4, and the residual groups are the consecutive 2-adic valuation classes of the compressed rank.
+
+- **Occupied simplex logarithm (December 10).** [p-adic L-value coefficient limits](occupied_simplex_layers_padic_lvalue_log_limit_20261210.md) (`23ded4a9`): the j-th scaled log coefficient converges to −Lₚ(2j+1,ω^(−2j)); the first exceptional primes are exactly the Wolstenholme primes.
