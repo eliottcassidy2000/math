@@ -89,3 +89,29 @@ for(let i=0;i<S.length;i++) for(let j=i;j<S.length;j++){
 console.log({shapes:S.length,nonzero,tested,minimum});
 if(S.length!==11||nonzero!==29||minimum!==36) throw Error("certificate mismatch");
 ~~~
+
+
+## The exceptional prime 7 has an intermediate step
+
+For characteristic 7, let \(w_x,w_y\) be the allowed output widths (each at least 5). The exact distance is:
+
+- \(4\), if both widths are at least 7.
+- \(34\), if one width is 6 and the other is at least 7.
+- \(36\), otherwise.
+
+In particular the rational answer, independently obtained by Euler using modulus 101, does **not** extend to every prime \(p>5\). This is a third regime, not the four-corner Frobenius collapse. An explicit multiplier for the intermediate step is
+\[
+H=(6+5Y+6Y^2)+X(4+5Y+Y^2) \quad\text{over }\mathbf F_7.
+\]
+Direct multiplication gives weight 34 at widths \((6,7)\).
+
+For the lower bound, put the narrow axis first. The anisotropic staircase applies with exactly the same 11 possibilities for the other axis as before, because only narrow-axis valuation differences enter the Vandermonde argument. Do not impose a staircase on the narrow axis when the other width may be 7 or 8. In the replay above, change the modulus to 7 and replace the loop over pairs, and its first variable declaration, with the single loop and declaration below (run for both values of "narrow"):
+
+~~~js
+for(let j=0;j<S.length;j++){
+  const narrow=6; // replay again with 5
+  const a=Array.from({length:narrow+1},(_,i)=>i), b=S[j];
+  const u=narrow, v=b.at(-1), coords=[];
+~~~
+
+Record "keep.length-max" for each nonzero kernel (remove the old final assertion). For narrow width 6 the per-shape distances in replay order are 36,38,37,37,38,36,34,36,34,38,36. The two shapes reaching 34 each span 7. For width 5 the six nonzero kernels all give 36. For a smaller allowed long width, discard shapes that exceed it. Because these lists already assume a candidate of weight at most 35, reported values larger than 36 are only auxiliary distances on the indicated shape, not global lower bounds. Direct multiplication by the constant 1 always supplies 36.
