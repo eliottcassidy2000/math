@@ -192,3 +192,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [First adapted correction to every short-window parity eigenvalue](artin_parity_spectrum_first_shape_correction_20261210.md): the centered ODE and moment Gram chart combine into a difference of two squared moments at relative q^4.
 
 - [Exact bridge ranges and the parity long-window determinant seam](artin_parity_long_window_bridge_boundary_determinant_20261210.md): all fixed trace boundary constants and the explicit determinant correction with exponential error.
+
+- [The critical parity Fredholm determinant has a Dirichlet crossover](artin_parity_critical_fredholm_dirichlet_crossover_20261210.md): a Robin comparison controls the relative product, and uniform bridge tails fix the absolute normalization.
