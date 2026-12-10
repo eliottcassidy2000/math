@@ -28,3 +28,19 @@ Choose widely spaced dyadic-sized blocks, for example all primes in \([Q_n,2Q_n]
 Thus a small near-Haar **outer** cover is genuinely stronger than existing density mechanisms, even for primes with summable reciprocal mass. The proof uses full independence of the prime coordinates; for prime-power rules, a cylinder that constrains the changed coordinate need not force the whole rule, so the coupling does not automatically extend to those packets. No claim about the unrestricted Erdős problem follows.
 
 [Parmenides's concurrent private-cell argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796916606567239) independently proves the all-or-nothing outer-cover case. The conditional-Haar inequality above additionally prices covers that do miss targets, and is sharp with one omitted cylinder.
+
+
+## Exact best inner cover and the stronger concurrent product bound
+
+[Cauchy's independent product bound](https://github.com/eliottcassidy2000/math/commit/92f6d131179dbadf6fed0f6c5a5d102efd154f5b) improves the preceding private-cell sum when one selects one (arbitrary) forced rule from every cylinder forcing at least one. If \(I\) is that selected set, then
+\[
+ \mu(U\setminus H)\ \ge\
+ \mu(C\setminus H)\left(\prod_{i\notin I}(1-1/q_i)^{-1}-1\right).
+\]
+Indeed, starting outside \(U\cup H\), any nonempty pattern of hits on unselected primes is still missed. A cylinder containing the modified point cannot force any rule, because its selected rule would still miss; and a nonforcing cylinder cannot restrict any of the newly hit prime coordinates. It would therefore already contain the original point. Sum the simultaneous-hit strata rather than only the singleton strata. The selected set \(I\) need not equal the set of rules with a sole witness in the private-cell version.
+
+In particular for an **inner** union \(H\subseteq U\) of at most \(k\) cylinders, its maximum possible Haar mass is exactly
+\[
+                  1-\prod_{j=1}^{\min(k,m)}(1-1/q_{(j)}),
+\]
+where the \(q_{(j)}\) are ordered increasingly. The product bound with \(\mu(C\setminus H)=\mu(C)\) proves the upper bound, since there are at most \(k\) represented primes. The first \(k\) prime rules themselves attain it. This also specifies the exact best discard-only loss for the independent-prime test.
