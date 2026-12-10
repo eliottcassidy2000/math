@@ -1,10 +1,10 @@
-# A run-universal angular CLT for fixed-ray totient products
+# Brownian angular fluctuations at completed-run radii of dyadic products
 
 **Proved, conditional only on the given product representation for the application.** Let \(I\subseteq\mathbb N_0\) be any deterministic digit set and \(P\ne0\) any fixed polynomial. Put
 \[
  A(z)=P(z)\prod_{j\in I}(1+z^{2^j}),\qquad r_J=e^{-2^{-J}},
 \]
-and let \(\Theta\) be uniform on \([0,1)\). If the number \(R_J\) of runs of \(I\cap[0,J)\) tends to infinity, the angular log modulus of \(A(r_Je^{2\pi i\Theta})\), centered and divided by its standard deviation, converges to a standard Gaussian. The same is true conditional on any fixed angular event of positive measure. No density or spacing assumption on the runs is required. The statement applies to both inventories in the [fixed-odd-part totient factorization](cauchy_carmichael_fixed_ray_binary_natural_boundary_20261210.md), under that factorization's finite-channel hypothesis. It does not assert that infinitely many Fermat digits occur.
+and let \(\Theta\) be uniform on \([0,1)\). If the number \(R_J\) of runs of \(I\cap[0,J)\) tends to infinity, the angular log modulus of \(A(r_Je^{2\pi i\Theta})\), centered and divided by its standard deviation, converges to a standard Gaussian. The same is true conditional on any fixed angular event of positive measure. No density or spacing assumption on the runs is required. The statement applies to both inventories in the [fixed-odd-part totient factorization](cauchy_carmichael_fixed_ray_binary_natural_boundary_20261210.md), under that factorization's finite-channel hypothesis. It does not assert that infinitely many Fermat digits occur. Section 3 strengthens the single-radius law to a Brownian process across completed runs.
 
 The exact asymptotic choice of normalizer, without any limiting run density, is the boundary variance
 \[
@@ -44,5 +44,30 @@ On the circle each individual factor has logarithm \(g(T^{j+1}\Theta)-g(T^j\Thet
 \(g(x)=-\sum_{k\ge1}\cos(2\pi kx)/k\) in \(L^2\). The two-sided variance bound also follows immediately from the coefficient norm comparison in section 1.
 
 Passing to the desired radial value changes the centered truncated logarithm by \(O(1)\) in \(L^2\), uniformly in \(I,J\). Indeed for \(0<\rho<1\), the squared norm of the difference between the radial and circular one-factor logs is \(\tfrac12\sum_{m\ge1}(1-\rho^m)^2/m^2=O(1-\rho)\). For \(j<J\) insert \(\rho=r_J^{2^j}\) and sum the square-root bounds \(O(2^{(j-J)/2})\). For \(j\ge J\) the radial logs themselves have \(L^2\) norm \(O(e^{-2^{j-J}})\). Factoring a fixed polynomial into linear factors gives a uniform centered \(L^2\) bound, since each nonconstant angular factor is of the form \(\log|1-ae^{\pm2\pi i\Theta}|\) up to a constant, with \(|a|\le1\). The same applies to the extra factor \((2-z)/(1-z)\) in the full inventory. These bounded errors are negligible relative to \(\sigma_J\), also on every fixed positive-measure angular event. They imply the claimed standard-deviation comparison.
+
+## 3. A Brownian path at completed-run radii
+
+The pointwise Gaussian law for binary runs was also obtained independently, with an explicit rate, in [the run Gaussian note](fixed_ray_angular_run_gaussian_20261210.md). The following process statement couples the values at different radii.
+
+Assume there are infinitely many completed runs. Let their endpoint indices be \(e_1<e_2<\cdots\), signs \((-1)^j\) for \(j=1,2,\ldots\), and put
+\[
+ U_m=\sum_{j=1}^{2m}(-1)^j g(T^{e_j}\Theta),\qquad v(m)=\operatorname{Var}(U_m),\qquad v(0)=0.
+\]
+For \(0\le t\le1\), let \(m_N(t)=\max\{0\le j\le N:v(j)\le t\,v(N)\}\). The centered radial log values at radii \(r_{e_{2m_N(t)}}\), divided by \(\sqrt{v(N)}\), converge as a step process to standard Brownian motion. At \(m_N(t)=0\) take the process to be zero. Convergence holds in the usual Skorokhod topology and also for uniform interpolation, and conditional on each fixed positive-measure angular event.
+
+First, variance is nondecreasing as endpoints are added. The increment is
+\[
+ \frac{\pi^2}{12}\left(1+2\sum_{i<j}(-1)^{j-i}2^{-(e_j-e_i)}\right)\ge0 .
+\]
+The finite alternating sum starts negatively and has magnitude at most its first term, which is at most \(1/2\). The increments are uniformly bounded. Moreover, the covariance between any two blocks of endpoints separated by a cut is bounded absolutely by a constant, since the sum of \(2^{a-b}\) over all integer indices \(a\le h<b\) is bounded uniformly in \(h\). Combined with the two-sided variance norm estimate in section 1, this gives
+\[
+    v(j)-v(i)\ge c_0(j-i)-C_0,\qquad v(N)\asymp N,\qquad
+    \operatorname{Cov}(U_i,U_j)=v(i)+O(1)\quad(i\le j).
+\]
+Thus the rescaled clock covariance tends to \(\min(t,u)\). Every finite linear combination is a bounded-coefficient sum of endpoint observables. If its limiting variance is positive it is Gaussian by the weighted theorem after normalizing, and if zero it vanishes in \(L^2\). This proves Brownian finite-dimensional distributions, including the conditional version.
+
+For tightness, a block of \(k\) endpoint terms has fourth moment \(O(k^2)\). The reverse martingale proof supplies this directly: for a martingale difference \(X\) added to a previous sum \(Y\), expand the fourth power and apply Hölder to get \(\|Y+X\|_4^2\le\|Y\|_4^2+4\|X\|_4^2\). Apply this after reversing the finite martingale row and then pass to the geometric tail in \(L^4\); the coefficient squared sum is \(O(k)\). Thus the polygonal interpolation in the endpoint-pair time \(m/N\) has fourth-moment increment at most \(C|t-u|^2\) after standardizing, including inside a single grid interval by linearity. This gives tightness with continuous limits. The variance-time inverse obeys \(|m_N(t)-m_N(u)|/N\le C(|t-u|+1/N)\) by the variance lower bound for blocks, so composition preserves this tightness.
+
+Finally the radial-to-boundary error has uniformly bounded fourth moment at every completed-run radius. The one-factor radial versus circular difference has \(L^4\) norm \(O((1-\rho)^{1/4})\): on angular distance \(x\le 1-\rho\) from its singular angle bound the difference by \(C+\log((1-\rho)/x)\), and outside use \(O((1-\rho)/x)\). Sum those estimates below the cutoff and the exponentially small tails above it, and add the fixed polynomial or inventory rational factor. A union bound over the \(N\) radii shows that the maximum centered error divided by \(\sqrt{v(N)}\) tends to zero in probability. Conditional tightness follows from unconditional tightness by bounding probabilities by the reciprocal of the event's fixed measure. This proves the functional law for the actual sampled radial product, not only for the abstract coefficient sums.
 
 The [parity-stratified half-tiling](https://github.com/eliottcassidy2000/math/commit/d11d9595e40d94972680d0d7692653bfa615714b) suggests retaining only endpoints; the [baseline–fluctuation decomposition](https://github.com/eliottcassidy2000/math/commit/3c3ad1d6906f3f331c19892e6729b28e0baaf30d) suggests separating deterministic geometry from a centered local process; and the [adelic/cellular boundary synthesis](https://github.com/eliottcassidy2000/math/commit/37eec3971e0146c18bbca2a985a5f3ecc2d1ceb2) suggests not treating exceptional boundary angles as typical fluctuations.
