@@ -666,3 +666,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact projection interval of spurious Mellin zeros](grh_symmetric_filter_exact_mellin_zero_strip_20261210.md): a two-ellipse phase repair fills the interval up to outer-axis dominance. The generic single-filter width penalty remains even if only off-line zeros in the GRH critical strip are forbidden.
 
 - [Two-frequency sidebands and critical-strip-safe rational-square knots](grh_two_frequency_odd_ratio_critical_strip_gap_20261210.md): just above odd ratios the shortest packet is globally unsafe, but its off-line zeros are confined to exponentially thin distant bands with exact positive count density. Six rational-square knots preserve exact moments and critical-strip safety at arbitrary width slack.
+
+- [Intrinsic four-harmonic collision clock](grh_four_harmonics_intrinsic_collision_clock_20261210.md): the shortest filter is safe exactly when opposite frequency sums agree. Otherwise its first off-line pair occurs at the exact first cell past a quadratic collision and at inverse complementary-sum defect height.
