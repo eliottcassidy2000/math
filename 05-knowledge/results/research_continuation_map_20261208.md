@@ -272,3 +272,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Optimal base identification from repeated Gaussian Smith scans](affine_smith_rank_scan_optimal_base_identification_20261210.md): the first Hermite mode attains the sharp large-base testing limit, with exact tail control.
 
 - [Exact finite binary Smith repair optimizer](affine_smith_binary_balanced_word_exact_defect_optimizer_20261210.md): the balanced orbit minimizes the finite grid expectation of the whole exponent by convex order, simultaneously throughout the upper rank range.
+
+- [Pointwise Farey precision and irrationality exponent](affine_smith_farey_ceiling_irrationality_local_precision_20261210.md): the ceiling measure’s lower logarithmic local dimension is exactly one plus the reciprocal of the shifted irrationality exponent.
