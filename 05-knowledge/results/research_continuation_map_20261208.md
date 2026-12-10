@@ -204,3 +204,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [The stable critical reflection crossover retains the one-jump coefficient](stable_reflection_crossover_first_large_parameter_correction_20261210.md): a continuous Poisson split yields the first relative inverse-parameter correction, matching the fixed-subcritical seam.
 
 - [The Gaussian bridge and reflected transforms have exact theta and Mellin formulas](gaussian_bridge_reflected_range_theta_mellin_20261210.md): integer versus half-integer image distances give a noncommuting large-parameter Gaussian endpoint.
+
+- [Stable spectral zeta continues past both rare-jump endpoints](stable_spectral_zeta_across_two_jump_endpoint_20261210.md): a quantitative cutoff upgrades the one-sided values at −2 and −1 to holomorphic special values.
