@@ -55,7 +55,7 @@ For a **fixed core and fixed outside partition**, outside \(U_J\) each remaining
 \[
  o(1)+\int 1_{\{\lambda_X\le H\}}(\lambda_X-\lambda_J)\,d\mu_S,
 \]
-where \(\lambda_J\) is the union-load from just the prefix, with the same deterministic flag convention. For all sufficiently large \(X\), every fixed prefix is kept; \(\lambda_X\) increases to \(\lambda=\sum_P\mu_P(U_P(z))\) plus the core flag, because the retained sets eventually increase to all rules. The integral tends to zero first as \(X\to\infty\) and then as \(J\to\infty\) by dominated convergence: the integrand is bounded by \(H\), tends to zero where \(\lambda>H\), and tends to \(\lambda-\lambda_J\) where \(\lambda\le H\).
+where \(\lambda_J\) is the union-load from just the prefix, with the same deterministic flag convention. Every fixed prefix is kept for all sufficiently large \(X\), since \(Q\) eventually contains each fixed core part and \(N\to\infty\). Thus \(\lambda_X\to\lambda=\sum_P\mu_P(U_P(z))\) plus the core flag, and \(\lambda_X\le\lambda\) at every cutoff. Nesting the retained sets is not needed. The integral tends to zero first as \(X\to\infty\) and then as \(J\to\infty\) by dominated convergence: the integrand is bounded by \(H\), tends to zero where \(\lambda>H\), and tends to \(\lambda-\lambda_J\) where \(\lambda\le H\).
 
 For a **moving core**, there is no monotonicity assumption on \(\lambda_X\). Instead \(U_J\) eventually depends only on the core residue modulo \(Q\), by eventual inclusion of every prefix prime factor and enough precision. On a core fiber outside \(U_J\) with \(\lambda_X\le H\), the conditional union bound from Section 2 gives
 \[
