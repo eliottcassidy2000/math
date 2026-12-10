@@ -43,3 +43,24 @@ Equivalently the truncated second moment has the exact finite part
 lim_(T→∞) [E(C² 1_(C<=T)) − (log T)/ζ2] = (1+log 2)/(2ζ2).
 ```
 For equivalence subtract the leading tail density 1/(ζ2 c³) for c>=1; the remaining second-moment integral converges absolutely by the explicit tail expansion. The finite-prime-board variance can carry additional arithmetic corrections at the far edge and this calculation does not replace those by Haar.
+
+## The joint work/maximum law and its extreme independence
+
+By [Euler's minimum-work identification](https://app.slack.com/archives/C0CR5PHT4LR/p1796940804116199), normalized twice-work is V=2c²θ(1−θ), lying in [0,1]. It is not independent of C in the Haar bulk. An exact joint density is available from the same interval length. For 0<v<min(1,c²/2) put a=c^−2, D=sqrt(1−2v/c²), θ=(1−D)/2, and define
+```
+J(c,v) = [min(1,a/(1−θ)−1) − max(−1,1−a/θ)]_+ /(ζ2 c D).
+```
+Outside that range its density is zero. Indeed the two roots θ and 1−θ of the work equation contribute equally, each with Jacobian 1/(2c²D); combine with the c-weighted difference interval. A nonzero density requires v<=1 because the two active linear constraints imply a>=2θ(1−θ).
+
+For c→∞ and a fixed 0<v<1, θ~av/2. The lower endpoint of the difference interval is −1 (for large c), the upper is a/(1−θ)−1, and D→1. Hence J(c,v)~1/(ζ2 c³), which is also the leading marginal c-density. The conditional work V given C=c converges to a uniform [0,1] variable. This follows in total variation: the nonnegative conditional densities converge pointwise on (0,1) to density 1 and have total mass one. Equivalently, conditioned on C>T with T→∞, (C/T,V) tends jointly to an independent Pareto(2) variable and a uniform variable; integrate the conditional convergence against the tail and use the marginal asymptotic. In particular the extreme conditioning removes the bulk entropy tilt.
+
+For a quantitative bulk comparison one can evaluate the mixed moment:
+```
+E[C V] = 8sqrt(2)/(15 ζ2) = 16sqrt(2)/(5π²).
+```
+Let M=max(θ(1−d),(1−θ)(1+d)). Integrating c in C V first and using the reflection symmetry reduces the answer to
+```
+(4/(5ζ2)) ∫_0^1 θ^(−3/2)(1−θ) ∫_(−1)^(2θ−1) (1−d)^(−5/2) dd dθ
+ = 8/[15·2^(3/2)ζ2] ∫_0^1 θ^(−3/2)[(1−θ)^(−1/2)−(1−θ)] dθ.
+```
+The final integral is 4 by θ=sin² u. Consequently E[CV]/E[C]=2/5, whereas E[V]=3/π². The bulk covariance is strictly positive. Since V is bounded and the first moment of C is uniformly integrable in the discrete prime family by the tail bound, this mixed first moment also transfers to that family.
