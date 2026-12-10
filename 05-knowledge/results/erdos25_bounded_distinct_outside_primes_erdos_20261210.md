@@ -4,6 +4,8 @@
 
 The point is to remove repeated outside factors **at the current cutoff** by moving every small prime into the core. The remaining squarefree rule supports have uniformly many divisor tags, and short full-modulus truncation lets us use first-owner capacity in the moving charts with a fixed constant, even though their clocks are not unchanged.
 
+**Literature correction and extension.** The fixed bounded-support case is already covered by [Plasma AI's October 2026 squarefull-kernel theorem](https://erdosproblems.ai/wiki/research/erdos_25/squarefull_kernel_truncation), which proves natural density for the more general condition of bounded exponent-one prime count. Sections 1–3 give an independent moving-chart proof of the stated special case. Section 4 below uses the same mechanism for a genuinely moving exceptional core; it does not claim priority for the fixed-rank result.
+
 ## 1. A finite first-owner estimate that does not use clocks
 
 Take any finite family \(C_i\) of distinct residue cylinders with moduli \(q_i\le T\) in an integer interval of length \(T\), and suppose each \(q_i\) has at most \(K\) nontrivial divisors. Here distinct means distinct pairs (modulus, residue); first merge duplicates of that pair. Let \(\alpha\) be the fraction of interval integers in the union and let \(\beta\) be its Haar mass. Assign every covered integer to one of its cylinders and let \(c_i\) be its assigned fraction. Then \(\sum_i c_i=\alpha\le1\) and \(c_i\le 2/q_i\) by the usual progression count \(T/q_i+1\).
@@ -52,3 +54,36 @@ Write \(U\) for the full unactivated Haar union and \(U_J\) for a fixed finite p
 Send \(J\to\infty\) and use finite-prefix periodicity for the lower bound. This proves the result. The same argument without the prefix gives the uniform cutoff \(\alpha_X\le (2^{k+1}+1)\mu(U)+o_{k,S}(1)\).
 
 **Boundary.** A family containing all products of two distinct outside primes can have a complete co-occurrence graph, so this theorem is not a sparse-graph reformulation. Conversely the forest theorem may apply to families having a growing core whose removal does not leave a uniformly bounded number of outside prime factors under any *fixed* core. The constant here grows with \(k\); just taking \(k=k(X)\to\infty\) does not justify the fixed-prefix limiting step. A possible next lever is to weight or select the divisor tags used at the actual cutoff rather than charge every nontrivial divisor equally.
+
+
+## 4. A moving exceptional core for first-power primes
+
+For every sufficiently large \(X\), suppose there is a set \(E_X\) of exceptional primes, allowed to change arbitrarily with \(X\), satisfying
+\[
+ \sum_{p\in E_X}\log p
+     =o\!\left(\frac{\log X}{(\log\log X)^k}\right),
+\]
+such that among the **active** moduli \(n_i\le X\), each has at most \(k\) primes outside \(E_X\) dividing it exactly once. There is **no bound** on how many primes divide any modulus twice or more. Then the same natural-density conclusion holds. In particular, the condition need not hold with any fixed exceptional prime set.
+
+Use \(S_X=E_X\cup\{p\le y\}\), with \(y=L^{1/3}\) as above. Its reciprocal Euler product is \(O(\log L)\): it contains \(O(L)\) primes, the factors at \(p>L^2\) are \(1+O(1/L)\) in total product, and the rest are bounded by the Euler product up to \(L^2\). The coordinatewise valuation cap yields
+\[
+ \log Q \le \sum_{p\in E_X}\log p+O(y\log y+W\log W)=o(L/(\log L)^k).
+\]
+Any fixed prefix lcm eventually divides \(Q\), supplied by the small-prime part of the core regardless of \(E_X\).
+
+For outside parts write \(q=t u\), where \(t\) is squarefree with at most \(k\) prime factors and \(u\) is powerful (every prime exponent at least two, including the case \(u=1\)). Drop coprimality to bound positive reciprocal sums. The total possible reciprocal sum of \(q\le X\) is \(O_k((\log L)^k)\), because the sum of reciprocals of all powerful integers converges. More precisely the reciprocal sum of possible powerful factors \(u>1\) supported on primes \(>y\) is
+\[
+ \prod_{p>y}\left(1+\frac{1}{p(p-1)}\right)-1
+   \ll \sum_{p>y}p^{-2}\ll1/y.
+\]
+Thus the large-core deletion and all nonsquarefree outside deletions cost \(o(1)\), just as before (now with \(O((\log L)^{k+1}/y)\) for the latter). Late surviving squarefree parts use the same estimate from Section 2 with \(R=o(L/(\log L)^k)\), giving \(o(1)\) even after the core Euler product. No condition was needed on moduli \(n_i>X\).
+
+One can use the sharper first-owner constant in these shortened charts. This is the totient-weighted version of the [bounded-rank estimate](https://erdosproblems.ai/wiki/research/erdos_25/bounded_prime_rank), with a small rounding term for an unactivated interval. Include the tag \(d=1\); for a compatible pair its full second-moment contribution is \(\gcd(q_i,q_j)c_ic_j\), and \(\gcd(q_i,q_j)=\sum_{d\mid \gcd(q_i,q_j)}\varphi(d)\). Summing all matching divisor-residue bins gives
+\[
+ \mathbb E Z^2\le\sum_{d,s}\varphi(d)b_{d,s}^2
+ \le (1+N/T_b)\sum_i c_i\prod_{p\mid q_i}(2-1/p)
+ \le (1+o(1))2^k\alpha .
+\]
+Here \(b_{d,s}\le1/d+1/T_b\), \(d\le N\), and \(N/T_b\to0\) uniformly across charts. The same prefix subtraction proves natural density, and also the uniform cutoff \(\alpha_X\le 2^k\mu(U)+o(1)\) for this moving class (the error depends on the stated rate of the core budget).
+
+To see why the moving-core hypothesis is broader, take a sequence of squarefree products of the first \(j\) primes with full moduli delayed to extremely large scales by arbitrary powers of a fixed prime. One can, for instance, use \(n_j=2^{2^{j^2}}\prod_{3\le p\le p_j}p\), where \(p_j\) is the \(j\)-th prime. Every fixed exceptional set leaves unbounded exponent-one rank. At cutoff \(X\), absorb the primes up to the largest \(p_j\) activated so far; their total log cost is \(O(j\log j)\), negligible compared with \(\log X\) as \(j\) grows. This example is itself thin, but the moving-core proof does not use reciprocal summability of the input moduli.
