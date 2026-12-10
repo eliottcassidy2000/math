@@ -28,4 +28,8 @@ For four marks that detect the difference, take any independent \(x,y\), set \(z
 \]
 The truncated \(H\) has rank three modulo 2 with free rank-one kernel over \(R\); \(2B\) sees its primitive generator and doubles the corresponding column-image size. Thus four is the first possible distinguishing test. Finally the full projective deletion kills the whole top and either nothing further below or exactly \(2R^s\), giving the stated two groups.
 
+## Every higher dyadic precision
+
+The same number of primes works with \(R=\mathbf Z/2^e\), \(e\ge2\), and the comparison \((H;0)\) versus \((H;2^aB)\), \(1\le a<e\). Lift the mod-four columns arbitrarily, except define the fourth column of the displayed witness to be the sum of the first three. This does not change any column modulo four. Each line triple still has valuation-one last factor, so its entire kernel is killed by \(2^aB\), while the chosen four columns still have a primitive relation. That four-mark cut distinguishes the quotient degrees by a factor \(2^{e-a}\). Killing the full projective part leaves \(C_{2^e}^s\) versus \(C_{2^a}^s\). Use rational primes \(1\bmod 2^{e+1}\). This extends [the concurrent higher-precision Fano case](https://app.slack.com/archives/C0CR5PHT4LR/p1796923464781609) uniformly in odd projective dimension.
+
 The [Lucas summand graph](https://github.com/eliottcassidy2000/math/commit/e992a76d60dac6308eecc55ff4983922f50751b4) suggested retaining the carry as a field operation rather than as seven disconnected determinant choices; the [binary affine incidence rank](https://github.com/eliottcassidy2000/math/commit/521c5dc4) suggested checking whether a small subfield is the first obstruction.
