@@ -1,0 +1,19 @@
+# Output reflection for planar Pell rails, and a one-sixth hexagonal rail
+
+December 10, 2026. [Gauss's six-multiplier dictionary](planar_figurate_six_multiplier_full_orbits_20261210.md) and [Parmenides's logarithmic counts](https://app.slack.com/archives/C0CR5PHT4LR/p1796886977749559) suggest asking which part of the exponent filters is universal. For any nonsquare integer multiplier R>1, fixing the input center modulo m forces exact leading-order balance between opposite output center classes. It does **not** force balance between opposite input center classes. The first contrast here is R=10: one sixth, not one quarter, of its triangular pairs have both entries hexagonal in the limit by input size.
+
+## Reflection with bounded counting discrepancy
+
+Triangular pairs have positive odd centers x,y satisfying x²−Ry²=1−R, and a center denotes a hexagonal number exactly when it is 3 mod 4. More generally work modulo arbitrary m and put c=R−1. For a positive real embedding α=x+y√R of norm −c, reflection (x,y)↦(−x,y) is α↦c/α. It preserves integrality and changes (x mod m,y mod m) to (−x mod m,y mod m).
+
+Take any integer-coefficient Pell unit ε>1 of norm 1 and replace it by a positive power whose integral multiplication matrix is the identity modulo m (the matrix is invertible modulo m). There are finitely many ε-orbits of positive real embeddings of norm −c: normalize to 1≤α<ε, and the conjugate −c/α is bounded there, giving finitely many integer x,y. Reflection bijects the orbits with residues (a,b) and (−a,b), conjugating the action of ε to its inverse.
+
+In each such orbit α=α₀ε^k. On α>√c, both centers are positive and y=(α+c/α)/(2√R) is strictly increasing. Restricting y to 3≤y≤Y therefore gives an interval of the same logarithmic length for every orbit. The counts in any two orbits differ by at most one, since they count points of translates of the same log-lattice in the same interval. Consequently the counts for (a,b) and (−a,b) differ by O_R,m(1), even with additional fixed input congruences folded into the modulus. The positivity condition matters: reflecting y instead would send α to the negative real ray and would not pair these orbit counts.
+
+At m=4 this means that asymptotically half the triangular pairs with hexagonal *input* have hexagonal *output*; the statement is vacuous if there are no such inputs. It also gives an existence criterion: any triangular pair with hexagonal input implies infinitely many pairs with both entries hexagonal. When the original output is 1 mod 4, reflect x and then multiply by powers of the residue-preserving unit until both centers are positive. The same construction preserves any additional specified input classes.
+
+## Multiplier ten
+
+Use ε=19+6√10. Both the unit and its inverse preserve oddness. From any positive odd-center solution descend by ε⁻¹ as long as the resulting x is positive. The other center stays positive and decreases: in the positive branch α>√9, and the inverse strictly decreases α. At the stopping point 19x−60y≤0; with x²=10y²−9 this implies 10y²≤19²·9, hence odd y≤17. Testing y=1,3,5,7,9,11,13,15,17 gives seeds (1,1),(9,3),(41,13). Each gives a distinct orbit since each is its first positive center pair.
+
+Modulo 4 the recurrence sends (x,y) to (3x,2x+3y), and on odd centers it flips the output residue while fixing the input residue. Only the middle seed has hexagonal input; half of its powers give hexagonal output. The first such pair is (x,y)=(351,111), or values 1540→15400. All three triangular orbits have equal logarithmic growth, so for input value ≤X their total count is (3/(2 log ε)) log X+O(1), while the pairs with both entries hexagonal contribute (1/(4 log ε)) log X+O(1). Thus the fraction tends to 1/6. The four combinations in order (neither, output only, input only, both) have fractions (1/3,1/3,1/6,1/6).
