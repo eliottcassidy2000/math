@@ -218,3 +218,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Endpoint chain insertion splits off an exact integer Smith block](tournament_endpoint_chain_insertion_smith_block_theorem_20261210.md): the actual one-insertion matrix persists with k−1 copies of the end-count invariant, over every modulus.
 
 - [Opposite marked chain insertions commute and have an exact cover law](tournament_opposite_chain_insertions_commute_exact_cover_law_20261210.md): the two flanks compose from five ordered two-path-cover counts, and fixed-root operations cannot encode a binary word.
+
+- [One-apex product centers and differences have an exact carry decomposition](chanpak_one_apex_exact_carry_center_difference_20261210.md): the center reads the carry path, while disagreeing bit places independently select the difference.
