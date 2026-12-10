@@ -718,3 +718,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Stable Pollock B₃ residual obstruction and sharp first gap](pollock_b3_residual_stability_and_first_gap_20261210.md): relative to km−binom(m,2), small defect forces a dominant negative translate, and for 64≤m≤k the first positive excess is exactly m−2 in the additive model.
 
 - [Cyclotomic polynomial mark for arbitrary finite prime-grid survival](absolute_cyclotomic_carry_arbitrary_prime_grid_survival_20261210.md): one transverse coordinate and private cyclotomic indices realize every upward Boolean nonzero pattern at arbitrary finite prime depths on a proper integral chart, stable under field base change. This escapes monomial rules by changing the mark, not by adding dimensions.
+
+- [One-coordinate integral Čech retract for arbitrary finite prime grids](absolute_cyclotomic_one_coordinate_integral_cech_retract_20261210.md): all present faces transport to one primitive cyclotomic comparison vector. One integral functional retracts the full marked Čech diagram and all its powers, with no auxiliary primes outside the grid.
