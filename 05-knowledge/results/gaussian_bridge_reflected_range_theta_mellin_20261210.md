@@ -20,7 +20,7 @@ Poisson summation gives the exact remainders
  =\frac1{\sqrt{\pi u}}\sum_{k\ge1}e^{-k^2/u},\qquad
  \frac12-H(u)=\frac1{\sqrt{\pi u}}\sum_{k\ge0}e^{-(k+1/2)^2/u}.
 \]
-The right-endpoint power \(1/2\) in the first subtraction also follows from \(p_1(0)\mathbb E R=1/2\). To see it without an independent bridge formula, use \(K(u)=p_1(0)\mathbb E[(u^{-1/2}-R)_+]\), then the displayed theta identity and integrability of the range (for a Gaussian bridge, bounded by the sum of a Brownian maximal absolute value and its terminal absolute value). The reflected identity is \(1/2-H(u)=\tfrac12\Pr(V>u^{-1/2})\); the reflected endpoint fixes the initial location with Jacobian \(1/2\). Thus for every \(x>0\)
+The constant \(1/2\) in the first subtraction also follows from \(p_1(0)\mathbb E R=1/2\). To see it without an independent bridge formula, use \(K(u)=p_1(0)\mathbb E[(u^{-1/2}-R)_+]\), then the displayed theta identity and integrability of the range (for a Gaussian bridge, bounded by the sum of a Brownian maximal absolute value and its terminal absolute value). The reflected identity is \(1/2-H(u)=\tfrac12\Pr(V>u^{-1/2})\); the reflected endpoint fixes the initial location with Jacobian \(1/2\). Thus for every \(x>0\)
 \[
  \mathbb E[(R-x)_+]=2x\sum_{k\ge1} e^{-k^2x^2},\qquad
  \Pr(V>x)=\frac{2x}{\sqrt\pi}\sum_{k\ge0}e^{-(k+1/2)^2 x^2}.
