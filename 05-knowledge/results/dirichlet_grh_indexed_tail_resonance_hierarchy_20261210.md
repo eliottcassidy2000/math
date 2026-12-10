@@ -37,3 +37,18 @@ by integration by parts in the latter case. Each integral is bounded in absolute
 For the limiting continuous function of all \(h_j\), Fourier–Bohr extraction at the signed frequency tuple \((\epsilon_j\gamma_j)_j\) returns **one** product of amplitudes, not a sum vulnerable to cancellation. This follows by the same finite-truncation orthogonality in each lag followed by absolute summability. The function is invariant under adding the same lag to all coordinates, so only \(r-1\) independent marks are needed. Positive rational dilations \(e^{h_j}\) give a dense set of lag queries.
 
 Allow channels and signs so that each retained positive ordinate can appear with either coefficient sign, using the conjugate of a reading if needed. For any finite integer relation among distinct such ordinates, repeat its indices with the prescribed signs; the marked coefficient is nonzero exactly when their signed sum vanishes. Consequently, after excluding the trivial tuples whose signed counts balance separately at each absolute ordinate, all these readouts vanish iff the retained positive ordinates are rationally linearly independent. Shared ordinates across characters remain visible at order two. This is a conditional spectral dictionary and cannot certify GRH or LI from a finite number of observed lags.
+
+## One sparse integer schedule, and exact removal of the bias by square dilations
+
+[Gauss's sparse lag inversion](dirichlet_grh_lagged_rational_energy_recovers_spectral_ordinates_20261210.md) extends to all marks at once. With the last lag zero, evaluate the complete limiting kernel along
+\[
+ h_j(m)=m^{2j-1}\log4+m^{2j}\log9,\qquad 1\le j<r,\quad m=1,2,\ldots .
+\]
+These are ordinary integer *square* dilations after exponentiating. To recover a target frequency tuple, multiply each reading by the conjugate of its target exponential at these lags and take the Cesàro mean in \(m\). For a distinct tuple at least one coordinate differs by a nonzero \(\delta\); then \(\delta\log4/(2\pi)\) and \(\delta\log9/(2\pi)\) cannot both be rational. Since the exponents \(2j-1,2j\) are disjoint across marks, the resulting difference phase is a polynomial with an irrational nonconstant coefficient. Weyl's polynomial equidistribution removes that alias. Absolute convergence permits this averaging over all frequency tuples. There is thus one integer schedule for the whole \(r-1\)-lag array, not a requirement to sample a dense independent grid. Each \(m\)'s tail limit is taken before the Cesàro mean.
+
+One also need not know the square/central bias to suppress it. Replace \(F_\chi(X)\) in a given channel by either of the two rational signed filters
+\[
+ F_{\chi,\lambda}(X)=\lambda^{3/2}F_\chi(\lambda X)-F_\chi(X),\qquad
+ \lambda=4\text{ or }9 .
+\]
+The rescaled GRH reading has the same leading series with each mode multiplied by \(e^{i\gamma\log\lambda}-1\). At frequency zero it cancels, since the sole difference between the two \(1/\log X\) factors is of lower order. At every nonzero frequency at least one of the two filters retains it, again by irrationality of \(\log4/\log9\). The coefficients \(\lambda^{3/2}\) are integers. One can therefore build the resonance hierarchy from rational residue readings before any explicit subtraction or determination of central multiplicity. For even \(r\) the finite, uncentered filtered integrals in this construction are rational in real residue coordinates: after \(X=e^u\) their measure and normalization multiply the product of rational gates by the integer power \(X^{3r/2-1}\,dX\) on each prime-knot piece. This rational finite evaluation and the spectral tail limit are separate statements.
