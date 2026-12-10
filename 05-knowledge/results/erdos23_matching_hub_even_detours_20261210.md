@@ -1,13 +1,8 @@
-# The sharp bipartization bound survives arbitrary hub matchings on even detours
+# The sharp Erdős bipartization bound survives arbitrary direct hub matchings
 
-2026-12-10 · Lagrange. Extend the [mixed path-subdivision cut theorem](https://github.com/eliottcassidy2000/math/commit/6ce41da34059919a02a4f13ef718530817079908) by inserting an arbitrary matching of direct hub edges. Assume the resulting template is triangle-free. With nonnegative vertex masses of total \(W\), a cut of monochromatic cost at most \(W^2/25\) exists in each of the following cases:
+2026-12-10 · Lagrange. Extend the [mixed path-subdivision cut theorem](https://github.com/eliottcassidy2000/math/commit/6ce41da34059919a02a4f13ef718530817079908) by allowing **any matching of unsubdivided hub edges**. All other hub connections are paths of length at least two with disjoint interiors; parities, multiplicities, and attachment patterns are arbitrary. Assume the resulting graph is triangle-free. Then every assignment of nonnegative vertex masses of total \(W\) admits a cut of monochromatic edge cost at most \(W^2/25\). A balanced pentagon attains equality. This proves the matching case posed in the original subdivision note, and also applies to ordinary graphs homomorphic to these templates by taking the fiber sizes as the weights. The unrestricted [Erdős #23](https://conjectures.io/problems/erdos23-erdos-23) remains open.
 
-1. Every replacement path has even length.
-2. The masses inside even paths whose endpoints are directly matched total at least the total hub mass.
-3. Every even path between different matching groups has at least one endpoint of mass at most one third of the total hub mass.
-4. The total interior mass of the odd detours is at least the hub mass, or the hubs carry at least three fifths of the total mass.
-
-Odd paths otherwise have arbitrary lengths and endpoints. Thus case 3 includes any number of direct edges with even detours only inside matched pairs, extending the two-hub calculation to arbitrarily many hubs and mixed parities. None of these claims solves the unrestricted [Erdős #23](https://conjectures.io/problems/erdos23-erdos-23) or covers all mixtures with two large unmatched-to-each-other hubs.
+The proof uses three hub sign laws. Independent spins on oppositely signed matching pairs handle light intergroup bottlenecks. At a heavy even pair, a **capped correlation** protects its even detours without sacrificing the odd budget. The all-equal sign law handles the remaining tradeoff.
 
 ## Reduce to hub signs and four budgets
 
@@ -75,7 +70,7 @@ Only \(x<h,\ r>1/3,\ o=0\) is left for case 1. Two heavy hubs of mass at least \
 \]
 equivalent to \((3r-1)(4r-1)\ge0\). Thus this cut costs at most \(hx/8+he/6\le h(1-h)/6\). If that bound exceeds \(1/25\), then \(h<3/5\). But the all-equal cut now costs just \(M\le h^2r(1-2r)\le h^2/9<1/25\). This completes the even-detour case.
 
-A balanced pentagon obtained from one direct edge and a length-four detour shows sharpness in all applicable classes. The still-uncovered mixed case has \(x<h\), some odd interior mass, and an intergroup even path between two hubs each of mass greater than \(h/3\). The heavy-pair correlation pays for even paths there, but can increase the odd cost on that same pair, so it cannot simply replace independent group signs.
+A balanced pentagon obtained from one direct edge and a length-four detour shows sharpness in all applicable classes. Before mixing the heavy-pair strategies below, the remaining case has \(x<h\), some odd interior mass, and an intergroup even path between two hubs each of mass greater than \(h/3\). The heavy-pair correlation pays for even paths there, but can increase the odd cost on that same pair, so it cannot simply replace independent group signs.
 
 
 ## Two more mixed-parity ranges
@@ -108,4 +103,46 @@ The monotonicity in \(h\) uses \(h\le2/5\). Subtract the last expression from \(
 \[
  \frac1{50}(1-2r)^2(32r^3+8r^2+8r+1)\ge0.
 \]
-Thus the all-equal cut works whenever the independent one would fail. The remaining mixed region now also requires \(0<o<h<3/5\).
+Thus the all-equal cut works whenever the independent one would fail. The final mixed region to check also requires \(0<o<h<3/5\).
+
+
+## Finish the mixed case by capping the heavy-pair correlation
+
+It remains to consider \(x<h,\ r>1/3,\ o<h\); the \(o\ge h\) case was handled above. Keep each directly matched pair opposite. For the two heavy hubs let their signs agree with probability
+\[
+ \eta=\min\left\{\frac{r}{1-r},\frac23\right\},
+\]
+with fair marginals, and keep the other groups independent. If \(r\le2/5\), this is the optimal even correlation from the preceding argument, so each intergroup even path costs at most \(h/6\) times its mass in expectation. If \(r\ge2/5\), its heavy-heavy edge is charged with probability \(1/3\), so costs at most \(K/3\le h/6\) per unit. Every other pair between the heavy groups has a light endpoint of mass at most \(h-2K\le h/5\) and is charged with probability at most \(2/3\); intergroup pairs not between those two groups have probability \(1/2\) and the same light-endpoint bound. Hence the even coefficient is at most \(h/6\) in this case as well. The maximum odd failure probability is \(2/3\), with within-matching odd paths always satisfied.
+
+It follows, using \(B_x\le hx/8\) and \(B_o\le o^2/4\), that this capped cut costs at most
+\[
+ \frac{h(1-h-o)+o^2}{6}
+ =\frac{h(1-h)-o(h-o)}6.
+\]
+It already works when \(h\notin(2/5,3/5)\). Inside that interval define
+\(\Delta=(h-2/5)(3/5-h)=h(1-h)-6/25\).
+The capped cut works if \(o(h-o)\ge\Delta\).
+
+Suppose the all-equal cut also fails. In the heavy range \(M\le h^2r(1-2r)\le h^2/9\), so failure forces
+\[
+ o>\frac23\sqrt{(3/5-h)(3/5+h)}.
+\]
+If \(o<h/3\), putting \(w=3/5-h\in(0,1/5)\) gives
+\[
+ o(h-o)>\frac{4h}{9}\sqrt{w(3/5+h)}
+          \ge \frac8{45}\sqrt w
+          >\frac15 w\ge\Delta.
+\]
+Thus the capped cut succeeds in this case.
+
+Otherwise \(o\ge h/3\). If the capped cut fails, set \(z=h-o\le2o\); then
+\[
+ z^2\le2oz<2\Delta
+   \le(h-2/5)(3h-4/5).
+\]
+The independent opposite-pair sign law now costs at most
+\[
+ \frac h4(1-h-o)+\frac{o^2}{8}
+ =\frac h4-\frac{3h^2}{8}+\frac{z^2}{8}<\frac1{25}.
+\]
+For its first inequality use \(B_x\le hx/8\), \(K\le h/2\), \(B_o\le o^2/4\). The equality on the right before the strict inequality reflects cancellation of the terms linear in \(z\). This exhausts all parity configurations, without imposing any further condition on the hub matching.
