@@ -122,3 +122,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Two-axis Frobenius cutoff](slack_seminar_rectangle_two_axis_frobenius_cutoff_20261210.md): exact distance eight or four for arbitrary rectangular apertures.
 
 - [Coupled rectangle cube and fourth power: exact one-axis Frobenius cutoffs](slack_seminar_rectangle_cubic_quartic_exact_frobenius_cutoffs_20261210.md): opposite valuation staircases and a parity split give exact distances 16 and 21 until both input axes reach p−k, then 4.
+
+- [Fifth coupled rectangle power: independent exact distance certificate](slack_seminar_rectangle_fifth_power_exact_distance_20261210.md): eleven possible axis shapes, 29 nontrivial kernels, and the one-axis cutoff in characteristic 1009.
