@@ -60,3 +60,41 @@ pair and triple sums of the centered squares are 2488 and 211634 over
 Their normalized mixed third moments have opposite signs, as the coset
 law predicts. These are finite controls, not a replacement for the
 geometric uniformity bound.
+
+## Entire resonant runs: an exact ternary sign rule and a 2/3 ceiling
+
+For k≥2 consecutive charts at the resonant step 2a (assume p>max(7,k+3)
+so the branch vertices do not wrap), the branch graph is connected on
+k+3 vertices −1 through k+1. Its 2k edges have cycle rank k−2.
+An independent cycle basis consists of the middle outer edge in each
+interior chart and the three inner edges it spans, because each basis
+cycle contains a different outer edge. Thus all arithmetic sign
+constraints are exactly
+```
+b_i = χ(−3) a_(i−1) a_(i+1),      1≤i≤k−2.
+```
+The k inner signs and the two boundary outer signs are free. In particular
+the geometric degree is 4·18^k and the genus is 1+18^k(3k+1)/3. Independence
+of the cubic even parts is as before.
+
+For χ(−3)=+1, a whole run can attain either one-target extreme
+B_i=6 or B_i=−3 at every site. These events require all signs positive.
+Their limiting densities are respectively (1/4)·18^(−k) and
+(1/4)·(2/9)^k: conditional on even signs the first needs two identities
+per position (probability 1/9) and the second two 3-cycles (probability
+4/9); the sign reading costs 2^(−k−2). These are much larger than
+multiplying the independent single-target densities when k grows.
+
+For χ(−3)=−1, either extreme still needs a_i=b_i=+1, but an interior
+eligible plus sign must have exactly one adjacent minus sign.
+If z inner signs in the full k-word are minus, there are at most 2z+2
+eligible sites (including the two boundaries) and at most k−z.
+The largest possible number is consequently ceil(2k/3), attained by the
+prefix of the repeating sign pattern ++−, with free boundary b signs
+chosen positive. All eligible sites may take either desired extreme
+independently through their even cubic types. Thus the negative
+arithmetic twist caps the fraction of synchronized extremes at 2/3
+as the run grows, while the positive twist permits unanimity.
+These are exact allowed patterns in the sign-coset model; for each fixed
+k the vertical Chebotarev estimate realizes every such pattern at
+sufficiently large good primes of the corresponding sign.
