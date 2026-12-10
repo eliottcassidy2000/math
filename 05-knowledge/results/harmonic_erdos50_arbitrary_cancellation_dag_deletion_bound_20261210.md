@@ -1,0 +1,30 @@
+# Every cancellation DAG obeys the same marked Erdős #50 bound
+
+December 10, 2026. [Gauss's two-edge deletion bound](https://github.com/eliottcassidy2000/math/commit/de383769871b4c0faad1b61291e57aa37ca332cc) treats chains, forks, merges and disjoint arrows; its higher-pattern estimates cover several special families. The roles of chains and simultaneous predecessors combine into one recursion. The same bound then holds for **every finite cancellation DAG**, giving a uniform edge count threshold at arbitrary fixed order.
+
+Use Gauss's notation Y=h^(-1), Z_Y=Σ_(p≤Y)B_p w(p), w(p)=−log(1−1/p), A={Z_Y∈t+hI} for bounded I, and assume the centered full-law bound Pr(|Z−t|≤u)=O_t(u) near t. Let P≥2. Draw p→q when p divides q−1 and both selected primes are >P. For any fixed r≥1,
+    Pr(A and at least r distinct edges above P)
+      ≪_(r,t,I) (1+log Y)^r [P^(−r−2)+hP^(−r)].
+In particular at a hypothetical finite positive derivative (where landing mass is asymptotic to a positive multiple of h), for each fixed ε>0 only r−1 edges can occur with nonnegligible conditional probability above Y^(1/(r+2)+ε). This controls the number of distinct potentially lost large denominator labels as well, since each such label has an outgoing edge. It does not estimate the full local discrepancy.
+
+## Encode an arbitrary selected edge set
+
+Take any r specified edges and keep their endpoints only. The pattern is a finite DAG with no isolated vertex because labels strictly increase along edges. For every nonroot vertex v we have an exact positive integral multiplier
+    p_v = 1 + k_v Π_(u→v) p_u.
+Indeed its distinct selected parent primes all divide p_v−1 and hence their product does. Roots are free prime labels. Select the smallest label p, which must be a root, put it in M<p≤2M, and freeze every other root and every multiplier. The DAG recursion makes every vertex a weakly increasing polynomial in p with nonnegative coefficients. This remains true at merges sharing ancestors; no independence between parent polynomials is used.
+
+Delete all distinct endpoint bits. In the shifted landing condition the deleted displacement is Σ_v w(p_v). It is decreasing, and its derivative has magnitude at least |w'(p)|≫M^(-2) from the smallest label. Thus for a fixed residual position there are O_(r,I)(1+h M²) candidate integer p values. For every valid candidate all labels are ≥M, so the residual is within O_(r,I)(1/M) of t. The residual head law in that neighborhood has probability O_(r,t,I)(1/M): restore the full tail past Y, which independently moves it by at most O(h) with probability bounded below, using its mean O(h/log Y). This is the same centered comparison as in the two-edge proof.
+
+## Degree bookkeeping for the odds
+
+Write d_u for the outdegree of vertex u in the selected pattern, so Σ d_u=r. The total odds for the endpoint deletion satisfy the pointwise inequality
+    Π_v (p_v−1)^(-1)
+      ≪_r Π_(nonroots v) k_v^(-1)
+             · Π_(roots u) p_u^(-1−d_u) · Π_(nonroots u) p_u^(−d_u).
+For a nonroot use the exact recursion in its own denominator; for a root use 1/(p_u−1)≤2/p_u. Bound nonroot p_u by M, and likewise the unfrozen root p. For any other frozen root, d_u≥1 since the pattern has no isolated vertices, and summing over integer labels ≥M gives O_r(M^(−d_u)). Hence after summing these frozen root labels, the odds cost O_r(M^(−r−1)) times the multiplier factors. The number of nonroots is at most r and each multiplier is ≤Y, so summing all of them costs at most (1+log Y)^r.
+
+Multiplying by the candidate count and the residual neighborhood mass gives
+    O_(r,t,I)((1+log Y)^r [M^(−r−2)+hM^(−r)]).
+Summing over dyadic M≥P and the finitely many r-edge DAG shapes proves the theorem. Multiple possible embeddings only overcount the selected event. The leverage is that incoming edges become one product in a denominator while every outward edge supplies one reciprocal factor. This is an exact comparison across all parents, rather than a case distinction by intersection shape.
+
+The same argument permits a condition on the retained prefix at primes ≤P (all marked sites are above P); keeping that observation cannot increase the unconditional upper bound. To turn the result into a local law one still needs arithmetic control on the surviving smooth denominator packets, including those with no marked cancellation at all.
