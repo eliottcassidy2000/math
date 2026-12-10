@@ -6,7 +6,7 @@
 \[
  (m-d)(q^d-1)
 \]
-queries in the worst case. This geometric lower bound can be combined with a separate projective-blocking bound. For the **line promise** \(d=1\) the exact worst-case cost is
+queries in the worst case, and at most that many plus \((q^d-1)/(q-1)\) suffice. The lower bound can be combined with a separate projective-blocking bound. For the **line promise** \(d=1\) the exact worst-case cost is
 \[
  1+(m-1)(q-1),
 \]
@@ -36,5 +36,17 @@ For the matching lower bound, keep the projective points outside the affine char
  1\le r\le q-1,\quad r\equiv s\pmod{q-1}.
 \]
 It has degree at least \(1+(m-1)(q-1)\), so the homogeneous product, and hence the number of negative queries, must be at least that large.
+
+## Near-matching upper bound by building a transverse subspace
+
+In fact hyperplane queries suffice with at most
+\[
+ (m-d)(q^d-1)+\frac{q^d-1}{q-1}
+\]
+tests, so the uncertainty is additive rather than a factor on each recovered direction. In the dual ask for projective point membership in the hidden \(U=W^\perp\), of dimension \(h=m-d\).
+
+Process a fixed basis of the ambient dual space. Maintain a transverse space \(T\) with \(T\cap U=0\), and an already found span \(R\subseteq U\), with their direct sum equal to the span of the basis vectors processed so far. For the next basis vector \(v\), and \(j=\dim T\), test the \(q^j\) candidates \(v+t\) for \(t\in T\). They are distinct projective points (because \(v\) is outside the span previously processed), and at most one is in \(U\). A hit adds \(v+t\) to \(R\); all misses add \(v\) to \(T\), preserving the invariant. Once \(j=d\), \(T\) is complementary to \(U\), so there must be one hit and the final candidate can be inferred after \(q^d-1\) tests. Also stop once \(R=U\).
+
+Each increase of \(j\) costs at most \(q^j\), totaling at most \((q^d-1)/(q-1)\). Each of the at most \(h\) recovered directions costs at most \(q^d-1\): before the transverse space is full it costs at most \(q^{d-1}\), and after it is full the last-candidate inference applies. This gives the claimed total. At \(h=1\) it is exactly the number of projective points minus one, which is necessary for identifying a hidden point by equality tests against individual points; a query about a larger dual subspace then always returns no. At \(d=1\) it matches the homogeneous lower bound above.
 
 **Typed connection:** a query about a \(d\)-plane is a simultaneous \(d\)-digit test over the prime field but becomes one hyperplane over the extension field on the graph chart. For \(d=1\) the projective points omitted by that chart explain the extra query exactly.
