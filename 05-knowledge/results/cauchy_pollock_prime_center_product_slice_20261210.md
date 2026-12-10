@@ -40,9 +40,35 @@ For an arbitrary center \(M\bmod p\), the same ordered triples carry two marked 
  \sum_{m,n\bmod p}\big(\#\{(a,u,v):432m q+864g=n\}-L/p\big)^2
  =p E-\sum_{q\bmod p}\#\{(a,u,v):a^2+u^2+v^2=q\}^2 .
 \]
-Indeed two lines of different slope meet once, equal lines meet \(p\) times, and distinct parallel lines do not meet. A bound \(E=o(p^2)\) would already make the exceptional *pair* fraction \(o(1)\), since \(L\asymp p^{3/2}\). This is a specific collision problem not supplied by the one-coordinate Burgess estimate, and even it would not establish a pointwise representation.
+Indeed two lines of different slope meet once, equal lines meet \(p\) times, and distinct parallel lines do not meet. A bound \(E=o(p^2)\) would already make the exceptional *pair* fraction \(o(1)\), since \(L\asymp p^{3/2}\). The one-coordinate Burgess estimate cannot establish this. The next section resolves the collision problem in a different box, without giving a pointwise representation.
 
 Direct finite diagnostics: at \(p=10007,100003,1000003\), the side lengths \(H\) are \(12,39,125\), and direct triple multiplication hits respectively \(1219,31489,669858\) nonzero residues. Separate exact expansion checks use the actual five offsets. These modest-prime counts need not be close to complete, since the mean is only asymptotic to \(\sqrt p/512\).
+
+## Smaller diagonal box: coverage for almost every center–target pair
+
+The collision problem above has an \(o(p^2)\) solution if one uses a more tightly correlated parameter box, still at index radius \(O(\sqrt p)\). Fix \(0<\delta<1/20\), put \(W=\lfloor p^{1/4+\delta}\rfloor\), and take the mean parameter \(s\) in \([\sqrt p/40,\sqrt p/30]\). Write
+\[
+(a,u,v)=(s+d_1,s+d_2,s-d_1-d_2)
+\]
+with \(2W<d_1\le3W\), \(W<d_2\le2W\). All three are positive and distinct for large \(p\). In the same offset formula, the three negative offsets are distinct precisely because \(a,u,v\) are distinct, the other two offsets are respectively zero and positive, and every offset is \(O(\sqrt p)\). The quadratic invariant \(q\) always lies in \((0,p)\).
+
+Write \(D_2=\sum d_i^2\), \(D_3=d_1d_2d_3\), where \(d_3=-d_1-d_2\). The exact invariants are
+\[
+ q=3s^2+D_2,\qquad g=\tfrac52s^3-\tfrac12qs+D_3 .
+\]
+If two triples have the same \(q\bmod p\), their integer \(q\)'s agree. Their means then differ by an integer \(k\) with \(|k|\le K=C W^2/\sqrt p\) for an absolute constant \(C\). At fixed \(q\) the corresponding product difference is
+\[
+ g'-g=6s^2 k+O(W^3),
+\]
+uniformly: expanding at \(s\) leaves terms \(O(W^2|k|+\sqrt p\,k^2+|k|^3+W^3)=O(W^3)\).
+
+Keep only means \(s\) such that, for every \(1\le k\le K\), the distance from \(6s^2 k/p\) to the nearest integer exceeds \(C'W^3/p\), with \(C'\) larger than the preceding error constant. Almost every mean in the given interval survives. Indeed for each fixed \(k\) the function \(6s^2 k/p\) has derivative \(\asymp k/\sqrt p\) and traverses \(O(k)\) integers, so at most \(O(\sqrt p\, W^3/p+k+1)\) integer means are excluded. Sum over \(k\): this excludes
+\[
+ O(\sqrt p\,K W^3/p+K^2+K)=o(\sqrt p),
+\]
+since \(K W^3/p\ll p^{-1/4+5\delta}\) and \(K^2\ll p^{4\delta}\).
+
+For surviving triples, equal \((q,g)\bmod p\) now forces equal \(s\). Consequently \(g'-g=D'_3-D_3=O(W^3)<p\), so the integer products agree too. The sum \(3s\), the sum of squares \(q\), and the product \(g\) determine the triple as roots of the same monic cubic. Our boxes order \(a>u>v\), so the triples themselves agree. Thus \(E=L\) for \(L\asymp\sqrt p\,W^2\asymp p^{1+2\delta}\). The displayed line variance in the previous section is at most \(pL\). Except for \(O(p^3/L)=O_\delta(p^{2-2\delta})\) pairs \((M\bmod p,N\bmod p)\), the count is therefore at least \(L/(2p)\gg_\delta p^{2\delta}\). The shift by \(5F(M)\) is a bijection in each row of pairs. A center representative \(M\gg\sqrt p\) makes the five indices positive. Taking \(\delta\) arbitrarily close to \(1/20\) gives misses \(O_\epsilon(p^{19/10+\epsilon})\) of \(p^2\) pairs. This is an average over center classes: it does not assert nearly complete coverage at every preassigned center, and remains a congruence theorem.
 
 ## Historical transfers
 
