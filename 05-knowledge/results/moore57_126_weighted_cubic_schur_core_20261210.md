@@ -1,5 +1,7 @@
 # The 126-edit Moore equality shape contracts to a signed cubic rank problem
 
+**Status update:** the [150-edit theorem](moore57_triple_template_150_replacements_20261210.md) rules out this equality shape. The Schur calculation below remains a contraction identity for weighted two-port networks, not a current candidate for Moore-57.
+
 2026-12-10. Start with [Gauss's 126-edit equality shape](gauss_moore57_triple_template_126_replacements_20261210.md) and [Euler's degree-three junction rule](https://app.slack.com/archives/C0CR5PHT4LR/p1796933297494389), which applies locally to any all-transposition degree-three branch in this marked chart. All conclusions here are conditional on an actual equality witness, not an exclusion of 126.
 
 At equality fourteen high branches have broken degree three and the other 42 are cheap degree-two branches matched in pairs. All broken tables are transpositions. The 21 paths high–cheap–cheap–high contract to a cubic multigraph on fourteen vertices.
