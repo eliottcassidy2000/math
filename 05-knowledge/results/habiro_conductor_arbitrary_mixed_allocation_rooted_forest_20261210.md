@@ -29,3 +29,19 @@ Here is a six-prime arithmetic witness with three odd singleton axes:
  (-7),\quad(-23),\quad(-31),\quad(41,113,449).
 \]
 Writing the Legendre bit as 1 for nonsquare, the ordered matrix (p_i/p_j) among 7,23,31 has 1 precisely at (7,23),(23,31),(31,7). The three-by-three cross matrix from those primes to 41,113,449 is the identity, by modular exponentiation. Thus the odd colors are singleton pins at three different rows and the remaining three colors are distinct site edges to the fourth bundle. The six selected columns are independent, and no auxiliary root prime is used.
+
+## Only the smallest tight prefix needs sign repair
+
+The formula above can be evaluated even more simply when the bundle sizes are fixed and signs may be changed. Write
+\[
+ f(S)=\sum_{i\in S}m_i-\binom{|S|}{2},\qquad h=-\min_{S\subseteq[r]} f(S)\ge0.
+\]
+Any two minimizers S,T are comparable by inclusion. Indeed
+\[
+ f(S)+f(T)-f(S\cap T)-f(S\cup T)=|S\setminus T|\,|T\setminus S|.
+\]
+For two minimizers the left side is nonpositive, so the product is zero. In particular all nonempty worst cliques form a chain, with a unique smallest one S_* if any exists. It is found by sorting the bundle sizes and taking the smallest nonempty minimizing prefix. A proper minimizing prefix has no tie across its boundary, since a tied exchange would yield two incomparable minimizers.
+
+If there is no nonempty minimizing set, the attainable coefficient kernel is zero for every sign allocation. Otherwise it is **h** if S_* contains two odd-parity bundles and **h+1** if it does not. To see this, only maximizing cliques of the unmarked deficiency −f(S) can add one to h: any nonmaximizing integer deficit is at most h−1. Because the maximizers are a chain, marking S_* with two odd bundles marks every larger maximizer. Thus allowing signs improves the unsigned optimum by at most one, and the minimum number of individual site flips to obtain that improvement is max(0,2−|O∩S_*|). The same criterion characterizes all sign allocations achieving full detection when h=0.
+
+For the sizes (1,1,1,3), the three small bundles are S_*. This is why the example above uses odd singleton axes, and why putting odd mass only on a larger bundle together with a single small one leaves an invisible direction despite having the correct total prime count.
