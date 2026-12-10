@@ -115,3 +115,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Fano-normal defects of tight blocker sections](slack_seminar_tight_sections_fano_affine_defect_20261210.md): each seven-tight-plane axis needs at least three nonstandard 22-site sections.
 - [Coefficient-uniform sparse supports](slack_seminar_sparse_support_forced_pivots_across_fields_20261210.md): singleton-neighbor characterization and an explicit cyclic failure of universality.
 - [Affine-flat integral gluing](slack_seminar_affine_flat_subset_gluing_optimal_arity_distance_20261210.md): optimal leading port budget with full distance at prime-power fan-in.
+- [Affine-port minimum-word geometry](slack_seminar_affine_port_minimum_words_hyperovals_20261210.md): characteristic-two hyperovals are precisely the extra shortest relations.
+- [Weighted cap-five affine ranks](slack_seminar_walsh_cap_five_weighted_affine_rank_20261210.md): rank at most four and five at energies twelve and fourteen.
