@@ -307,3 +307,6 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Sharp blind arity for adjustable few-level seed probes](harmonic_few_level_seed_blind_arity_sharp_20261210.md): pair-identification charts give exact thresholds for every type count and every number of available levels.
 
 - [First blind palette layer is a Vandermonde exterior space](harmonic_minimal_palette_blind_space_vandermonde_exterior_20261210.md): anchored minors form a basis and oriented simplex boundaries give all relations.
+
+- [Full integral balanced ternary cut lattice](tournament_balanced_ternary_cut_integral_smith_lattice_20261210.md): the unreduced edge readout has vertex-potential torsion plus one parity defect for even blocks.
+- [Exact realized tournament fibers modulo odd primes](tournament_balanced_modular_cut_exact_tournament_fibers_20261210.md): finite signs collapse the modular kernel to component rotations, except for genuine cyclic blow-up reversals at prime three.
