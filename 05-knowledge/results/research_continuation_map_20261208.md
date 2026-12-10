@@ -891,3 +891,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Trivalent Moore triple-reader junctions](moore57_trivalent_junction_146_triple_replacements_20261210.md): two local junction arguments give a 146-edit bound; [Hadamard’s raw moved-support test](moore57_triple_template_150_replacements_20261210.md) supersedes the total with 150.
 
 - [Universal codimension-two tame Plücker realization](habiro_plucker_codimension_two_all_ranks_20261210.md): patch four-dimensional tests around one inertia anchor; codimension three can fail and large realizable charts need no extra zero-test sites.
+
+- [No two-hub Moore-57 spectral defect](shannon_moore57_no_two_hub_defect_20261210.md): the 6/7 table forces integral split projectors, ruled out by A₇ and parity. Independent of edit budget.
