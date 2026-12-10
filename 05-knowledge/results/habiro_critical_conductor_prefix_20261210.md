@@ -1,6 +1,6 @@
-# One critical conductor prefix controls the benefit of negative signs
+# Exact sign-sampling laws for the critical conductor prefix
 
-**Proved for the binary Habiro coefficient allocation problem.** The mixed-sign rooted-forest theorem gives a two-prefix calculation for arbitrary fixed signs. In fact the entire sign effect is controlled by **one** prefix of the bundles ordered by size. This is a statement about the best attainable rank once the signs are fixed, not about the rank of a generic reciprocity board or a geometric repair square.
+**Proved for the binary Habiro coefficient allocation problem.** The entire sign effect is controlled by one critical prefix of the bundles ordered by size, as [Weil independently showed in a parallel update](https://github.com/eliottcassidy2000/math/commit/b0b27881f4ad2315214ba2d11395447da1dcc3ec). Here an alternate prefix proof yields exact laws for a fixed negative-site budget or for independent, possibly nonuniform site signs. This is a statement about the best attainable rank once the signs are fixed, not about the rank of a generic reciprocity board or a geometric repair square.
 
 Fix \(r\ge2\), counts \(m_i\ge1\) on the axes, and let \(o_i\) be the parity of the number of negative sites in bundle \(i\). In the order \(m_{(1)}\le\cdots\le m_{(r)}\), put
 \[
