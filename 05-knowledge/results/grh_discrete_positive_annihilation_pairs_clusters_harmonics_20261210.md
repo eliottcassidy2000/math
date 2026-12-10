@@ -25,7 +25,7 @@ If the span is shorter than \(2h\), simultaneous vanishing of the two cosines in
  \pi/\alpha+\pi/\beta-L_{\rm pair}
        =\frac{\pi(\beta-\alpha)^2}{\alpha\beta(\alpha+\beta)} .
 \]
-At \(\beta=3\alpha\) the one-frequency span already works for both. If \(\beta>3\alpha\), the sign argument still supplies a necessary span \(2h\) but the stipulated three-point packet would have negative central mass; no general two-frequency formula outside the given range is claimed.
+At \(\beta=3\alpha\) the one-frequency span already works for both. If \(\beta>3\alpha\), the sign argument still supplies a necessary span \(2h\) but the stipulated three-point packet would have negative central mass; the general unrestricted formula and its safety limitation are given in Section 5.
 
 This factor's causally shifted polynomial is \((z^2-2cz+1)/(2(1-c))\). Its coefficients are nonnegative and its roots lie on the unit circle for \(-1\le c\le0\). It can be approximated as closely as desired at the two target ordinates by taking rational \(c\) in that interval and \(h=\log b\) with rational-square \(b>1\). Both choices preserve the root property exactly, not just to numerical precision.
 
@@ -90,3 +90,38 @@ All rationalized factors are positive on the real Mellin axis and have no off-li
 [S120's gcd-fibre packet](session120_major_frontier_interfaces_20261030/README.md) retains boundary points in compression; here the equality case of the pair dual collapses precisely to the endpoints and center, rather than bounding only their number. [S124's compatible operators](session124_mixed_radix_square_rays_20261031/README.md) highlight the reusable composition constraint: each filter block must preserve positivity and the root locus so that it can be convolved without revisiting the other blocks. [S126's retained-symmetry packet](session126_primegame_symmetry_20261031/README.md) motivates checking whether an apparently adequate reflection quotient loses a witness; the imaginary derivative system restores the original nonsymmetrized probability in the confluent optimum. These are provenance links, not transfers of conjectural conclusions.
 
 Next cheapest tests: find the two-frequency optimum beyond ratio 3; compare clustered span corrections with the mean frequency (the pair formula is exact in the mean); and implement rational low-factor grouping on certified zero intervals of a fixed small conductor. Arbitrary finite spectra and the minimum positive span for the actual Dirichlet zero set remain open.
+
+
+## 5. Arbitrary two-frequency ratios, and a strict safety gap just above 3
+
+One can solve the unrestricted positive two-frequency problem at **every** ratio by a one-dimensional extremum and a first crossing. The answer need not be realizable by a filter with only real Fourier zeros. In fact this safety constraint makes the optimal span strictly larger at some ratios arbitrarily close to \(3\) from above.
+
+Normalize the frequencies to \(1,r\), \(r>1\), and put \(a_0=\pi/2\). If \(\cos(r a_0)=0\), the first-frequency endpoint measure already works and has minimum span \(\pi\). Otherwise write \(\varepsilon=\operatorname{sgn}\cos(r a_0)\) and define
+\[
+ A=\min_{0\le x<a_0}\frac{\varepsilon\cos(rx)}{\cos x},\qquad
+ t_*=\text{first }t>a_0\text{ with }\frac{\varepsilon\cos(rt)}{\cos t}=A .
+\]
+The minimum exists because the ratio tends to \(+\infty\) at the left-hand boundary. The first crossing exists by \(a_0+\pi/(2r)\). Indeed to its right-side start the ratio tends to \(-\infty\); before its first crossing, the test
+\(\varepsilon\cos(rx)-A\cos x\) is nonnegative on the left and strictly positive on the right and at \(a_0\). A positive packet satisfying both vanishing constraints would then be supported strictly to the left of \(a_0\), where \(\cos x>0\). But the product of two endpoint filters is a feasible packet on the centered interval of radius \(a_0+\pi/(2r)<\pi\); this forces a crossing by then. The same test proves the exact half-span \(t_*\): at that boundary take an inner minimizer \(s<a_0\) and the outer radius \(t_*\), with masses on the two radii in ratio
+\[
+                        w_s/w_t=-\cos t_*/\cos s .
+\]
+Both cosine expectations vanish; reflecting the masses equally on the two signs makes the full Fourier zeros. Every centered optimum has these allowed inner radii and the same single outer radius, by the equality condition in the sign test. Scale the answer by \(1/\alpha\) for actual frequencies \(\alpha,\beta=r\alpha\).
+
+Here is the safety obstruction. Set \(r=3+\kappa\) with \(\kappa>0\) small, \(b=\cos(r a_0)>0\), \(c_1=\sin(r a_0)\), and \(K=c_1r(1-r^2)/6\to4\). For \(z>0\) small the two ratio expansions are
+\[
+ \frac{\cos(r(a_0\mp z))}{\cos(a_0\mp z)}
+ =c_1r+K z^2\ \pm b/z+O(bz+z^4),
+\]
+where the left side at \(a_0-z\) uses the plus \(b/z\). Put \(d=(b/(2K))^{1/3}\). The unique inner minimizing radius has \(a_0-s\sim d\), and the first crossing has \(t_*-a_0\sim2d\). For detail, at \(r=3\) the left ratio is \(4\cos^2 x-3\), with its infimum only at \(a_0\). Thus the minimizing radii approach \(a_0\). Comparison with \(z=d\), using the two positive leading terms \(b/z+Kz^2\), then puts \(z/d\) in a fixed compact subinterval of \((0,\infty)\). The rescaled objective is \(u^2+2/u+o(1)\), uniquely minimized at \(u=1\). Differentiating the convergent local expansions gives second derivative \(2K+2b/z^3+O(bz+z^2)>0\) there, proving uniqueness and regular dependence. On the right the rescaled ratio is \(u^2-2/u+o(1)\), strictly increasing near the first crossing, which must tend to the unique solution \(u=2\) of \(u^2-2/u=3\); smaller \(u\) remain below the minimum, including \(u\to0\) where the negative pole dominates. The regular derivatives and this crossing likewise give continuity for \(t_*\).
+
+There is also uniqueness of the original nonsymmetric probability in this regime. At the two radii, the two sine constraints on the differences of opposite masses are independent: setting \(x=a_0\pm z\), the expansion
+\[
+ \frac{\sin(rx)}{\sin x}
+  =c_1+\tfrac12c_1(1-r^2)z^2\ \pm br z+O(z^4+bz^3)
+\]
+gives different ratios at \(s,t_*\), since their distances are asymptotic to \(d,2d\), respectively, and the limiting quadratic coefficient is 4. Thus both differences vanish. The exact optimizer's inner radius now has *larger* weight, \(w_s/w_t\to2\).
+
+For some of these arbitrarily small positive \(\kappa\), \(s/t_*\) is irrational, since it is continuous, tends to 1 and is strictly less than 1. For such parameters take real shifts \(x_n\) with \(t_*x_n\in2\pi\mathbb Z\) and \(s x_n\bmod2\pi\to\pi\). The translated transforms of the optimizer converge locally uniformly to \(w_t\cos(t_* z)-w_s\cos(s z)\). On the imaginary axis this limit is negative at zero and positive for sufficiently large imaginary argument because \(t_*>s\); it has a nonreal zero. Hurwitz shows the optimizer itself has a nonreal zero. If a sequence of real-zero-only positive filters had spans tending to the unrestricted optimum, centering and weak compactness would give a locally uniform limit equal to the unique optimizer, contradicting Hurwitz once more. This proves a strict span separation for those ratios. It does not impair the safe pair construction for \(r\le3\); it explains why unrestricted convex-hull optimization alone does not automatically improve an off-line-safe GRH gate.
+
+Numerical smoke controls (not used in the proof): at \(r=3.001\) the two displacements from \(\pi/2\) are about \(0.05843,0.11529\), and the inner-to-outer mass ratio is about \(1.970\); at \(r=4\) that weight ratio is below 1. The exact ratio-four inner solution follows directly from \(\cos(4s)/\cos s=8v^3-8v+1/v\) at \(v=\cos s\), giving \(v^2=(2+\sqrt{10})/12\).
