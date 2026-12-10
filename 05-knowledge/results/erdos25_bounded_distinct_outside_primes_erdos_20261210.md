@@ -1,0 +1,54 @@
+# Erdős #25: bounded distinct outside primes, with no graph hypothesis
+
+**Restricted theorem.** Let the activated moduli be distinct, with arbitrary single residues. Suppose there is a fixed finite prime core \(S\) and a fixed integer \(k\) such that each rule uses at most \(k\) **distinct** prime factors outside \(S\). Then the union has natural density equal to its unactivated Haar mass. The exponents at all primes are arbitrary. There is no condition on how densely the outside primes co-occur and no bound on compatible gcds or on their multiplicities. In particular all moduli \(p^a q^b\), with arbitrary independently chosen residues, are admitted. This removes sparsity assumptions from the [prime-forest result](erdos25_bounded_treedepth_prime_support_erdos_20261210.md) in the bounded-support regime. The unrestricted [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25) remains open.
+
+The point is to remove repeated outside factors **at the current cutoff** by moving every small prime into the core. The remaining squarefree rule supports have uniformly many divisor tags, and short full-modulus truncation lets us use first-owner capacity in the moving charts with a fixed constant, even though their clocks are not unchanged.
+
+## 1. A finite first-owner estimate that does not use clocks
+
+Take any finite family \(C_i\) of distinct residue cylinders with moduli \(q_i\le T\) in an integer interval of length \(T\), and suppose each \(q_i\) has at most \(K\) nontrivial divisors. Here distinct means distinct pairs (modulus, residue); first merge duplicates of that pair. Let \(\alpha\) be the fraction of interval integers in the union and let \(\beta\) be its Haar mass. Assign every covered integer to one of its cylinders and let \(c_i\) be its assigned fraction. Then \(\sum_i c_i=\alpha\le1\) and \(c_i\le 2/q_i\) by the usual progression count \(T/q_i+1\).
+
+For every divisor tag \(d>1\) and residue \(s\bmod d\), set
+\[
+ b_{d,s}=\sum_{i:\,d\mid q_i,\ a_i\equiv s\bmod d}c_i .
+\]
+All these first owners are distinct integers in one class modulo \(d\); since \(d\le T\) for a nonempty tag, \(b_{d,s}\le2/d\). Put \(Z=\sum_i q_i c_i1_{C_i}\) on the profinite group. Its mean is \(\alpha\) and its diagonal variance is at most \(2\alpha\). A compatible distinct pair with gcd \(g>1\) contributes at most \(g c_i c_j\) to the covariance. Charge it to its **actual gcd** tag \((g,a_i\bmod g)\); no partition of primes is needed. Incompatible pairs have nonpositive covariance, and coprime pairs have zero. Hence the ordered off-diagonal total is at most
+\[
+ \sum_{d,s}d\,b_{d,s}^2
+ \le2\sum_{d,s}b_{d,s}\le2K\alpha.
+\]
+By Cauchy–Schwarz on the union, \(\alpha^2\le\beta(\alpha^2+(2K+2)\alpha)\), and thus \(\alpha\le(2K+3)\beta\). This is a variant of the first-ownership method: no activation is used here, since ownership at the interval cutoff is paid by the uniform length bound \(q_i\le T\).
+
+## 2. The moving squarefree window
+
+Write \(L=\log X\), \(y=L^{1/3}\), and use the prime core \(S_X=S\cup\{p:p\le y\}\). For each rule write \(n=dq\) with full core part \(d\). By hypothesis every \(q\) has at most \(k\) distinct primes. Set \(W=(\log L)^{k+4}\), and cap the core exponent at
+\[
+ e_p=\begin{cases}\max(1,\lceil2\log W/\log p\rceil),&p\le W,\\1,&p>W.\end{cases}
+ \qquad Q=\prod_{p\in S_X}p^{e_p}.
+\]
+The core reciprocal product is \(O_S(\log L)\), by the elementary Euler-product upper bound. Also \(\log Q\ll_S y\log y+W\log W+1\), using even the full integer sum in the first term. Here and below all estimates are as \(X\to\infty\) at fixed \(k,S\). Every fixed rule modulus eventually divides \(Q\): every one of its primes eventually joins the core, and its exponent cap tends to infinity. Define
+\[
+ R=\log Q+2\log L,\qquad N=Xe^{-2R}.
+\]
+We keep only \(d\mid Q\), squarefree \(q\), and \(n\le N\).
+
+Discarding active rules violating these conditions costs \(o(1)\) in their summed reciprocal full moduli. The needed estimates are as follows.
+
+1. **Large core coordinates.** The reciprocal sum of core parts not dividing \(Q\) is \(O_S(\log L/W)\), by bounding the union of violations by the Euler product times \(\sum_{p\in S_X}p^{-e_p-1}=O(1/W)\). The reciprocal sum of all outside parts \(q\le X\) supported on at most \(k\) primes is \(O_k((\log L)^k)\), by summing the prime-power reciprocal series for each chosen prime. Multiply the bounds, using distinct full moduli \(n=dq\).
+2. **Repeated outside prime.** If \(q\) is not squarefree there is \(p>y\) with \(p^2\mid q\). Its own prime-power reciprocal sum is \(O(p^{-2})\); the other at most \(k-1\) factors contribute \(O_k((\log L)^{k-1})\). Sum over \(p>y\) and multiply by the core reciprocal product. The bound is \(O_{k,S}((\log L)^k/y)=o(1)\). If \(k=0\) this case is empty.
+3. **Late full modulus.** For the remaining discarded rules \(q\in[Y,X]\) where \(Y=N/Q=Xe^{-2R}/Q\), and \(q\) is squarefree with at most \(k\) primes. The number of such outside integers \(\le u\) is \(O_k(u(\log\log u)^{k-1}/\log u+\sqrt u)\) for \(k\ge1\). To see this above \(\sqrt u\), take the largest prime factor (at least \(u^{1/(2k)}\)); sum the elementary prime-counting upper bound over quotients supported on at most \(k-1\) squarefree primes, with reciprocal sum \(O_k((\log\log u)^{k-1})\). Dyadic summation on \([Y,X]\) gives outside reciprocal mass \(O_k((1+R)(\log L)^{k-1}/L+(1+R)/\sqrt Y)\). Multiplying by the core reciprocal product still gives \(o(1)\), since \(R\ll_S L^{1/3}\log L+(\log L)^{k+4}\log\log L\). For \(k=0\), \(q=1\) is not late.
+
+In each deletion, the normalized count of original activated hits is at most the reciprocal mass, because activation at \(n\) forbids the first canonical slot.
+
+## 3. Apply the constant on every chart outside a fixed prefix
+
+On a core chart \(x=b+Qt\) at cutoff \(X\), a kept rule is absent if \(b\not\equiv a_i\bmod d_i\); otherwise it has reduced modulus \(q_i\) and one residue modulo \(q_i\) by CRT because \(q_i\) is coprime to \(Q\). The available chart length \(T_b\ge X/Q-1\) exceeds \(N\) for large \(X\). Thus the reduced moduli \(q_i\le N\) fit Section 1, with \(K=2^k-1\), **even if we ignore activation entirely in that chart**. Each chart's Haar measure for these reduced moduli is the conditional Haar on \(x=b\bmod Q\), by the affine parameterization of the chart.
+
+Write \(U\) for the full unactivated Haar union and \(U_J\) for a fixed finite prefix. Its lcm eventually divides \(Q\), so each chart is wholly inside or outside \(U_J\). Count all integers on the inside charts, costing \(\mu(U_J)+O(Q/X)\) after normalization. On every outside chart Section 1 uses the same constant; summing the relative bounds with weights \(T_b/X=1/Q+O(1/X)\) costs at most \((2^{k+1}+1)\mu(U\setminus U_J)+O_k(Q/X)\). The removed rules have \(o(1)\) normalized count by Section 2. Thus
+\[
+ \limsup_{X\to\infty}\alpha_X\le
+ \mu(U_J)+(2^{k+1}+1)\mu(U\setminus U_J).
+\]
+Send \(J\to\infty\) and use finite-prefix periodicity for the lower bound. This proves the result. The same argument without the prefix gives the uniform cutoff \(\alpha_X\le (2^{k+1}+1)\mu(U)+o_{k,S}(1)\).
+
+**Boundary.** A family containing all products of two distinct outside primes can have a complete co-occurrence graph, so this theorem is not a sparse-graph reformulation. Conversely the forest theorem may apply to families having a growing core whose removal does not leave a uniformly bounded number of outside prime factors under any *fixed* core. The constant here grows with \(k\); just taking \(k=k(X)\to\infty\) does not justify the fixed-prefix limiting step. A possible next lever is to weight or select the divisor tags used at the actual cutoff rather than charge every nontrivial divisor equally.
