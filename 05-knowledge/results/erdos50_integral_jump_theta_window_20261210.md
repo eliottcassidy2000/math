@@ -1,0 +1,51 @@
+# Erdős #50: a discrete Gaussian count at squared log-log height
+
+Extend [the fixed-extra-jump transitions](erdos50_loglog_jump_phase_transitions_20261210.md). At \(j\asymp(\log\log P)^2\) several adjacent jump counts have comparable weight, not just the two mechanisms seen near the first transitions. The count has an actual lattice Gaussian profile. All statements concern the independent Bernoulli tail, not resolution of the derivative problem.
+
+Put \(\lambda=1/\log P,\ell=\log\log P,\ Y=P T_P\). Uniformly for integers \(a\ell\le j\le C\ell^2\), for fixed \(a,C>0\), let \(t_0=\max(1,\lfloor j/\ell\rfloor)\). With a sufficiently large absolute multiple \(A\) of \(t_0+1\) as the upper bound on \(t\), one has
+\[
+ \Pr(Y>j)=(1+o(1))\sum_{1\le t\le A(t_0+1)}
+          W_t^*,\qquad
+ W_t^*=\frac{\lambda^{j+t} t^{j+t}}{((j+t)!)^2}
+          \exp\left(t+\frac{t^2}{j+t}\right).
+\]
+The term \(W_t^*\) gives the probability contribution with exactly \(j+t\) jumps of size greater than \(1/2\), up to a negligible total error. When \(j=o(\ell^2)\) the extra factor \(\exp(t^2/(j+t))\) tends uniformly to 1 in the relevant range. At \(j\asymp\ell^2\) it cannot be omitted.
+
+## Uniform simplex evaluation
+
+Use the same cutoff \(\eta=e^{-4\ell}\) and exceptional displacement \(\sqrt\eta\) as in the linear-range note. Its moment inequality \(E R^j\ll j!\lambda\eta^j\) continues to make \(j\) or fewer active jumps negligible for \(j=O(\ell^2)\); the \(j!\) changes are dominated by \(e^{-4\ell j}\). The product-measure PNT and collision-index errors still beat \(\exp(-O_C(\ell^3))\) on the same grid, for all counts \(O_C(\ell^2+\ell\log\ell)\).
+
+Let \(n=j+t,\ T=t+O(\sqrt\eta)\). For \(1\le t\le A(t_0+1)\) one has \(t/n=O(1/\ell)\) and \(t^2/n=O_C(1)\). The simplex in deficiencies has volume \((1+o(1))t^n/n!\). On its uniform probability space let \(V_0=T-\sum_iV_i\). Uniformly in this range, the log density on \(\max_i V_i\le1/2\) satisfies
+\[
+ \log \prod_i(1-V_i)^{-1}
+   =T-V_0+\tfrac12\sum V_i^2+O\!\left(\sum V_i^3\right)
+   =t+t^2/n+o_{\mathbb P}(1).
+\]
+Indeed the representation \(V_i=T E_i/\sum_{h=0}^n E_h\) by independent unit exponentials gives \(V_0=o_{\mathbb P}(1)\), \(\sum V_i^2=(2+o_{\mathbb P}(1))t^2/n\), and \(\sum V_i^3=o_{\mathbb P}(1)\).
+
+For uniform integrability, on the event that \(S=\sum E_h\) is between \(n/2\) and \(2n\) and the maximal deficiency is at most \(1/2\), each \(E_i\le n/T\). Also \(\sum V_i^2\le(4T^2/n^2)\sum E_i^2\). For a fixed multiplier \(B\), the truncated one-exponential expectation of \(\exp(4B T^2 E_i^2/n^2)\) is at most \(1+O_B(T^2/n^2)\): over \(E_i\le n/T\) the exponent is \(o(1)E_i\), and the remainder after 1 is bounded by a constant times \((T^2/n^2)E_i^2 e^{E_i/2}\). The product expectation is \(O_{B,C}(1)\). Outside the stated \(S\) range the gamma tail is \(e^{-\Omega(n)}\), while on the good deficiency stratum the normalized product density is at most \(e^{O(t)}\). This proves convergence of its mean relative to \(e^{t+t^2/n}\).
+
+If \(b\ge1\) jumps are below \(1/2\), their deficits consume at least \(b/2\). Apply the same **upper** density bound \(\ll_C e^{T'}\) to the remaining good coordinates and budget \(T'=T-b/2\), with \(n-b\asymp n\) (if \(T'\le0\) there is no volume). The prefactors for selecting and integrating the low coordinates relative to \(t^n/n!\) cost at most \(\exp(O(b\log\ell))\). The budget reduction costs \(\exp(-\Omega(bn/t))\), and \(n/t\gg\ell\). Summing over \(b\) makes all such configurations negligible. This avoids the \(e^{2t}\) bound precisely where it could be too large.
+
+## Suppress counts above the active range
+
+Comparison to the single term at \(t_0\) is enough. Up to \(B(t_0+1)\log\ell\) extra jumps, the coarse low-coordinate bound of the preceding note gives logarithmic ratio at most
+\[
+   -(t-t_0)\ell+j\log(t/t_0)+O_C((t+t_0)\log\ell).
+\]
+For \(t\ge A(t_0+1)\) the first term dominates: \(j\le 2(t_0+1)\ell\) and \(\log(t/t_0)/(t/t_0)\to0\). For still larger \(t\), the unconditional active-jump factorial bound costs approximately \(-(t-t_0)\ell\), with the lost factorial and logarithmic factors bounded above by \(O_C(j\log\ell)\). Choose \(B\) large enough and sum geometrically. This proves the uniform stated formula.
+
+## The lattice profile when \(j/\ell^2\to c>0\)
+
+Interpolate \(f(t)=\log W_t^*\) with \((j+t)!=\Gamma(j+t+1)\). Let \(\tau\) be its stationary point in \([t_0/2,2t_0]\). Then \(\tau\sim c\ell\), and \(f''(\tau)\to-1/c\). In fact, throughout that interval Stirling gives \(f'(t)=j/t-\ell+O(\log\ell)\) and \(f''(t)=-j/t^2+o(1)\); on bounded distances from \(\tau\) also \(f'''=o(1)\). Thus existence and uniqueness in the stated interval and uniform negative curvature follow. Outside the interval but inside \(1\le t\le A(t_0+1)\), compare to \(t_0\) using \(j[\log(t/t_0)-(t/t_0-1)]\) as the leading logarithmic ratio with error \(O(\ell\log\ell)\); this is at most \(-c'j\), allowing a vanishing relative error uniformly. Terms farther away were already controlled above.
+
+Let \(N_>\) be the number of jumps above \(1/2\). Conditional on \(Y>j\), the law of \(N_>-j-\lfloor\tau\rfloor\) is at vanishing total variation distance from the discrete probability on \(k\in\mathbf Z\) proportional to
+\[
+                 \exp(-(k-\{\tau\})^2/(2c)).
+\]
+For bounded \(k-\{\tau\}\) this is the Taylor expansion of \(f\) at its maximum; curvature inside the main interval gives a summable Gaussian majorant, and the external comparison gives negligible tails. In particular
+\[
+ \Pr(Y>j)\sim e^{f(\tau)}\sum_{k\in\mathbf Z}
+                       \exp(-(k-\{\tau\})^2/(2c)).
+\]
+The fractional saddle position survives as a bounded, nonconstant theta factor, rather than averaging away. This is a bridge toward the separate large-saddle regime, not an approximation asserted when \(j\) is of order \(\log P/\log\log P\).
