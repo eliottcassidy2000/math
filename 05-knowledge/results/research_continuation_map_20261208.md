@@ -875,3 +875,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Fractional monitoring of the Petersen Borsuk footprint](borsuk_fractional_petersen_footprint_rotation_20261210.md): failure requires two flagged marks; fractional cover improves the shell bound to five charges, pushing the 4D squared-radius increment to 1.5·10⁻⁵.
 
 - [BCH codes with conductor support at general erasure depths](habiro_fixed_erasure_bch_supported_conductors_20261210.md): fixed-depth redundancy matches the Hamming leading bound up to O(1), and construction works to growing depth of order √(r/log r).
+
+- [Primitive permutation banks in the marked Moore grid](moore_marked_grid_primitive_permutation_bank_20261210.md): trace of an equitable column quotient forces b≡1 mod 5, excluding all nontrivial blocks for n=56 or 6 and all solvable banks.
