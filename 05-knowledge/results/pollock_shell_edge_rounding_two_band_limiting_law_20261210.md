@@ -61,7 +61,7 @@ The seminar's [mode-dependent Smith gate counts](https://github.com/eliottcassid
 
 ## Joint upper and lower drops
 
-The two edge defects are not independent. Take \(0\le r\le4\), let \(\theta=\{R+r/5\}\), and write \(d=k_+-k_-=\lceil 2r/5-\theta\rceil\) away from endpoints, where \(k_\pm=\lfloor R\pm r/5\rfloor\). Sample \(\theta\) uniformly. The limit joint pair of normalized losses is
+The two edge defects are not independent. The coincidence probabilities below were derived concurrently with [Cauchy's joint-defect note](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/cauchy_pollock_joint_upper_lower_edge_defect_law_20261210.md), which also constructs a primitive all-prime gap on the largest-defect branch. Take \(0\le r\le4\), let \(\theta=\{R+r/5\}\), and write \(d=k_+-k_-=\lceil 2r/5-\theta\rceil\) away from endpoints, where \(k_\pm=\lfloor R\pm r/5\rfloor\). Sample \(\theta\) uniformly. The limit joint pair of normalized losses is
 \[
 (\theta+E_+,\,\{\theta-2r/5\}+E_-).
 \]
