@@ -234,3 +234,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Full Dirichlet GRH has prime-square budgets at square or prime knots](full_dirichlet_grh_square_and_prime_knots_exact_prime_square_budget_20261210.md): each knot lands backward on the same grid, and exact integer square counts calibrate the residue energy in its own window.
 
 - [Critical cumulative GRH energy has a sharp logarithmic threshold](dirichlet_grh_cumulative_energy_critical_log_threshold_20261210.md): the exact positive Cesàro power of the zero frequencies gives the tail on the critical line without linear independence.
+
+- [Higher indexed tail energies detect additive relations among zero ordinates](dirichlet_grh_indexed_tail_resonance_hierarchy_20261210.md): each additional marked probe exposes higher-frequency resonances without an independence assumption.
