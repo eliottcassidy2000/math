@@ -49,3 +49,24 @@ In any embedding, \(\sum_{d\le N}\chi(d)/d^2=L(2,\chi)+O(N^{-1})\) and \(\sum_{n
 V_N=-L(2,\chi) S_\chi(N)+O(N^{-1}).
 \]
 The nonvanishing factor \(L(2,\chi)\) is now only in the proof, not the comparator. Under all field embeddings these equalities test every conjugate character. The vector of embeddings and the vector of fixed rational-basis coordinates determine each other by an invertible constant matrix. Therefore simultaneous bounds of size \(m^{-3+\epsilon}\) are equivalent to the stated squared-norm bound, after rescaling \(\epsilon\). A one-dimensional real character reduces to the ordinary scalar rational comparator, while the higher-dimensional test retains all arithmetic perspectives rather than hiding potential cancellations in a trace.
+
+
+## Any fixed power gate, with only \(O(m^2)\) rational summands
+
+The same cyclotomic norm test works for every fixed integer \(\ell\ge2\). Replace \(w_\chi(n)\) by
+\[
+w_{\ell,\chi}(n)=n^{-\ell}\prod_{p^\ell\mid n}(1-\chi(p)p^{\ell^2-\ell}),
+\]
+replace the exponent two by \(\ell\) in the two normalizing sums, and use knots \(N=m^{2\ell}\). The Dirichlet quotient in the tail becomes \(\zeta(\ell-z)/L(\ell-\ell z,\chi)\), with uncanceled right-hand zeros at \(z=1-\rho/\ell\). Under GRH, the same convolution and twisted-Mertens proof bounds the tail by \(X^{-1+1/(2\ell)+\epsilon}\). In an interval \((X,X+H]\), at fixed \(k\) there are \(O(1+HX^{1/\ell-1}k^{-1/\ell})\) possibilities for \(d\) in \(d^\ell k\), each of weight at most \(1/(Xk^{\ell-1})\). Summing gives \(O(X^{-1}\log(2X)+HX^{1/\ell-2})\), enough for these knots. The squared rational norm threshold is therefore \(O_\epsilon(m^{-4\ell+2+\epsilon})\).
+
+Moreover the huge marked knot does not require proportionally huge sums. Let \(M=m^2\) and precompute \(H_j^{(\ell)}=\sum_{k\le j}k^{-\ell}\) up to \(j=M\). The grouped gate count is
+\[
+\sum_{n\le N}w_{\ell,\chi}(n)
+=\sum_{d\le M}\frac{\mu(d)\chi(d)}{d^\ell}\,
+H_{\lfloor N/d^\ell\rfloor}^{(\ell)}.
+\]
+Whenever \(J>M\), replace \(H_J^{(\ell)}\) by the rational value
+\[
+H_M^{(\ell)}+\frac{M^{1-\ell}-J^{1-\ell}}{\ell-1}.
+\]
+Integral comparison gives a uniform \(O(M^{-\ell})\) error; absolute summability of the outside \(d^{-\ell}\) weights makes the total error of the same order. Use \(H_M^{(\ell)}+M^{1-\ell}/(\ell-1)\) for \(\zeta(\ell)\). For a nonprincipal character, truncate the periodic zero-mean series for \(L(\ell,\chi)\) at \(M\), with \(O(M^{-\ell})\) tail by summation by parts. For the trivial conductor use the same rational zeta approximation. These replacements change \(V_N\) by \(O(m^{-2\ell})\) in each embedding, below the individual error threshold \(m^{-(2\ell-1)}\), and hence preserve the norm criterion. This gives a finite exact rational arithmetic test with \(O(m^2)\) summands for any fixed gate power and character, without a claim about the bit lengths of its denominators.
