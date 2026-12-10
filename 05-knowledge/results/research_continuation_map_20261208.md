@@ -448,3 +448,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Six/seven chart positivity (December 10).** [Exact eventual grid laws](six_seven_equal_chart_positive_trace_exact_eventual_20261210.md) (`8d3e48c8`): six charts cost order s¹¹ for s≥400; seven cost order s¹⁴ for s≥2000 by forcing all four positive readings to be one.
 
 - **Small-predecessor path complements (December 10).** [Exact kissing and triangle counts](path_single_factor_predecessors_exact_kissing_number_20261210.md) (`a7ac79ef`): norm-three vectors have a closed count; after four predecessors, three free positions can be a genuine triangle or a two-edge path, with separate exact counts.
+
+- **Genuine triangle sublattice (December 10).** [Even signed-incidence kernel](path_genuine_triangle_lattice_even_signed_incidence_20261210.md) (`dc5115c0`): exact triangle relations present the even-sum comparison lattice, so the 96 genuine shortest triangles of the 105-clock generate a saturated rank-32 sublattice of determinant 34560².
