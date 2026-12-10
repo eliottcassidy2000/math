@@ -24,7 +24,7 @@ at every finite branch point tame inertia has order two, and at infinity it has 
 
 ## Pairs versus a resonant triple
 
-Normalize branch positions so one chart's two edges are (0,1) and (−1,2), in units of 2a. For any two distinct translates the four edges form a forest. If there is an intersection, the displacement in these units is one of ±1,±2,±3; the three positive displacements give a tree, a pair of paths, or a pair of paths respectively (exclude characteristic ≤7 so sites do not wrap together). Otherwise the edges are disjoint. Hence the four signs are independent even when two branch sets meet, and so are the two density coefficients in the limiting law.
+Normalize branch positions so one chart's two edges are (0,1) and (−1,2), in units of 2a. For any two distinct translates the four edges form a forest. If there is an intersection, the displacement in these units is one of ±1,±2,±3; the three positive displacements give a tree, two path components, or three path components respectively (exclude characteristic ≤7 so sites do not wrap together). Otherwise the edges are disjoint. Hence the four signs are independent even when two branch sets meet, and so are the two density coefficients in the limiting law.
 
 For the three successive charts at steps 0,1,2 the six edges occupy the six positions −1,0,1,2,3,4. The unique cycle consists of the three inner edges and the middle outer edge:
 ```
@@ -50,3 +50,13 @@ E[(B_0²−5)(B_1²−5)(B_2²−5)]
  = 16χ(−3) + O(p^−1/2).
 ```
 Only the product a_0 b_1 a_2 survives the uniform affine sign average. This exhibits a genuine three-target dependence that every one-target and two-target statistic misses to the same asymptotic accuracy. The shifts here are chosen from the prime's branch spacing; this does not contradict independence for fixed integer shifts.
+
+## Finite controls
+
+[Replay](replay.js) counts both cubic root functions across four primes and
+checks the signed relation at **every** unbranched target. For p=10009 the
+pair and triple sums of the centered squares are 2488 and 211634 over
+10003 targets. For p=10007 they are −3146 and −164783 over 10001 targets.
+Their normalized mixed third moments have opposite signs, as the coset
+law predicts. These are finite controls, not a replacement for the
+geometric uniformity bound.
