@@ -1,0 +1,35 @@
+#!/usr/bin/env node
+'use strict';
+const assert=require('node:assert/strict');
+const R=(a,b=1)=>[BigInt(a),BigInt(b)];
+const add=([a,b],[c,d])=>[a*d+b*c,b*d], neg=([a,b])=>[-a,b],sub=(a,b)=>add(a,neg(b));
+const mul=([a,b],[c,d])=>[a*c,b*d],div=([a,b],[c,d])=>[a*d,b*c],sq=a=>mul(a,a);
+const cmp=([a,b],[c,d])=>a*d-b*c;
+const ge=(a,b)=>cmp(a,b)>=0n,gt=(a,b)=>cmp(a,b)>0n,eq=(a,b)=>cmp(a,b)===0n;
+const L=s=>div(sub(sub(R(5),mul(R(2),s)),mul(R(3),sq(s))),R(8));
+const U=s=>div(sub(sub(R(5),mul(R(2),s)),sq(s)),R(8));
+const A=R(9,20),b=R(9,10),T=R(29,20),R0=R(5,6),rho=R(199,200), target=R(1,5000);
+const capRhs=sub(mul(A,b),div(mul(sub(R(1),A),sub(R(1),b)),R(4)));
+assert(eq(capRhs,R(313,800)));
+assert(gt(mul(R(4),mul(L(A),L(b))),sq(capRhs)));
+assert(gt(mul(sq(R0),L(A)),U(b)));
+assert(gt(div(b,R(2)),mul(R0,A)));
+const slope=div(sub(mul(R0,add(A,R(1))),R(1)),R(4));
+assert(gt(slope,R(0)));
+const upper=add(mul(div(mul(A,R0),R(2)),T),
+  mul(div(sub(mul(R0,sub(R(1),A)),R(1)),R(4)),sub(T,R(1))));
+assert(eq(upper,R(27,128)));
+assert(gt(sub(div(b,R(4)),upper),target));
+assert(gt(sq(add(R(1),T)),R(6)));
+assert(gt(U(A),sq(R(2,3))));assert(gt(sq(R(3,4)),U(A)));
+const hLower=div(mul(rho,R(1,5)),R(6));
+const hUpper=div(R(1,5),R(16,3));
+assert(gt(hLower,R(1,32)));
+assert(gt(L(R(3,4)),sq(hUpper)));
+assert(gt(mul(sub(R(1),rho),R(1,20)),target));
+assert(gt(div(mul(R(8,5),sq(R(1,32))),R(1)),target));
+assert(ge(R(1,2),div(sub(T,R(1)),sub(add(A,T),R(1)))));
+const high=mul(sq(A),sub(div(sq(rho),mul(R(32),U(A))),R(1,16)));
+assert(eq(high,R(50706,249440000)));
+assert(gt(high,target));
+console.log(JSON.stringify({lowGap:'9/640',highCapGap:'50706/249440000',uniformGap:'1/5000'}));
