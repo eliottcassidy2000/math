@@ -52,3 +52,20 @@ The odd-primary part of the quotient is therefore the odd part of \(g\) on each 
 Indeed use the ordered ambient skew form with entries 1 above the diagonal. All pairings of disjoint even block indicators are even. Thus every read passes the ambient divided-contraction congruences, as does every summand of its boundary divided by \(g\). The latter is in the root lattice, so its divided congruences give membership in \(D_{r-1}\). For \(v\in gD_{r-1}\), the pure lift \(e_*\wedge v\) passes the ambient congruences: terms pairing the anchor use a contraction one order lower on \(v\) and gain the missing factor of 2 from \(g\); terms not pairing the anchor use its full contraction. Its difference from an actual lift is then a root wedge satisfying the root congruences, hence lies in \(D_r\), which is already generated. This proves the splitting exactly as in the balanced case, now with \(g\) in place of \(k\).
 
 For general mixed parity the reduced 2-adic problem is the explicit nested sum of the \(W_{r,j}\)'s with coefficients given by the sorted monitored depths. This isolates the remaining geometry from the arithmetic of choosing block sizes. In particular replacing a whole collection of unequal sizes by their gcd alone is valid at odd primes, but can miss the extra mod-two bit even when that gcd is 1.
+
+
+## A dummy-anchor projection computes every remaining mixed Smith form
+
+For \(j\ge1\), adjoin \(j\) dummy vertices and let
+\[
+ \pi:K_{n+j}\longrightarrow \mathbb Z^n
+\]
+discard their coordinates. It is onto (a named vertex minus a dummy maps to the named singleton). Then
+\[
+                 W_{r,j}=(\Lambda^r\pi)(D_r(n+j)).
+\]
+A disjoint swap wedge using a dummy–dummy pair maps to zero. Otherwise, each dummy–real pair becomes one named singleton and the real–real pairs remain swap differences; at most \(j\) singletons occur, so the image lies in \(W_{r,j}\) by nesting. Conversely each generator using exactly \(j\) singletons lifts by pairing them with different dummies. The \(j=0\) term of the block formula is simply the natural embedding of \(D_r(n)\).
+
+Use the [explicit scaled named Smith basis](tournament_disjoint_swap_named_cube_smith_basis_all_arities_20261210.md) for each \(D_r(n+j)\). Project its columns, multiply them by \(d_j\), and take one ordinary integer Smith form of the joined matrices, together with the \(j=0\) part. This computes the remaining mixed cases **exactly** using \(O_r(n^r)\) columns of polynomial bit size for fixed \(r\); there is no need to enumerate actual block partitions or all disjoint matchings. This is not yet a binomial closed form for the mixed 2-primary case. It gives an explicit independent route to compute it, with all local depths and overlaps preserved in the same finite matrix.
+
+The dummy projection also bounds the exponent of every \(E_r/W_{r,j}\), \(j\ge1\), by \(2^{\lfloor r/2\rfloor}\), since it is a quotient of the full disjoint-swap quotient on the enlarged board. This is a bound on the underlying mixed geometric sector, prior to inserting the block-size gcds.
