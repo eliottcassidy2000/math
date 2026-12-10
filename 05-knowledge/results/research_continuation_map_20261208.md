@@ -590,3 +590,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Four tetrahedra, sharp Euler tail (December 10).** [Pair geometry, maximal order, and double-log rarity](pollock_four_tetrahedra_sharp_euler_tail_and_maximal_order_20261210.md) (`993edf20`): two separate (1/p) bonuses at p dividing N; maximum asymptotic C(log log X)² and matching double-log tail for the limiting singular series. No representation theorem claimed.
 
 - **Four-solid elliptic record factors (December 10).** [Exact tetrahedral and octahedral local maxima](pollock_four_solid_records_exact_elliptic_trace_20261210.md) (`49c7440e`): same leading prime bonus, opposite trace of y²=x(x²+x+1) at inert primes; tetrahedral sharp record constant provably exceeds octahedral.
+
+- **Balanced four-solid genus-two record (December 10).** [Exact local correction for two tetrahedra and two octahedra](pollock_balanced_tetra_octa_exact_genus_two_factor_20261210.md) (`d17c9e42`): one prime bonus, genus-two trace, exact record constant and linear double-log tail.
