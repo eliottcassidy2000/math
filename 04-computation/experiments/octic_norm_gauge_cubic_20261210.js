@@ -51,15 +51,23 @@ for(const p of [3,5,7,11,13]){
      if(tr(a)===0&&a.find(v=>v!==0)===1)reciprocal.push(power(a,q-2,F));
  }
  if(goodSquareRoots!==(p-1)**2*(p*p-1))throw Error('square-root decomposition');
- let badGauges=0;
+ let badGauges=0,nodeLow=0,nodeHigh=0;
  for(let k=1;k<q;k++){
      const a=digits(k);if(a.find(v=>v!==0)!==1)continue;
      if(singular[k])badGauges++;
-     else if(p<=7){
+     if(p<=7){
          const z=reciprocal.filter(x=>tr(mul(a,x,F))===0).length;
-         if((z-p-1)**2>4*p)throw Error('smooth cubic count');
+         if(!singular[k]){
+             if((z-p-1)**2>4*p)throw Error('smooth cubic count');
+         }else if(pack(power(a,p*p,F))===k){
+             const target=k===1?p+2:pack(power(a,(p*p-1)/2,F))===1?2*p+2:2*p;
+             if(z!==target)throw Error('singular subfield trace');
+         }else if(z===p)nodeLow++;
+         else if(z===p+2)nodeHigh++;
+         else throw Error('nodal count');
      }
  }
+ if(p<=7&&(nodeLow!==(p*p-1)/2||nodeHigh!==nodeLow))throw Error('nodal classes');
  if(badGauges!==p*(p+1))throw Error('singular gauge census');
  let joint=0,classes=[0,0];
  const census=Array(p).fill(0);
@@ -81,5 +89,5 @@ for(const p of [3,5,7,11,13]){
  if(joint!==(p*p-1)+(p-1)||classes[0]!==p*p-1||classes[1]!==p-1||
     census[0]!==(p-1)*(p**3-p+1)||census.slice(1).some(v=>v!==p**4-p**3+p))
     throw Error('trace census');
- console.log(JSON.stringify({p,F,joint,classes,badGauges,zero:census[0],eachNonzero:census[1]}));
+ console.log(JSON.stringify({p,F,joint,classes,badGauges,nodeLow,nodeHigh,zero:census[0],eachNonzero:census[1]}));
 }
