@@ -8,7 +8,7 @@ Then the entire \(p\)-primary defect in that criterion is killed by
 \[
  p^{\,\left\lceil \sum_{i>c_p}a_i/c_p\right\rceil}.
 \]
-In codimension \(k\) one can sharpen the sum's upper endpoint to \(\min(k,r)\). In particular the \(p\)-local defect is zero in codimension at most \(c_p\), regardless of how many higher-order Brauer generators the product has. These are sufficient bounds, not equalities for a general product and not a claim about the unrestricted Hodge conjecture.
+In codimension \(k\) one can sharpen the sum's upper endpoint to \(\min(k,r)\). In particular the \(p\)-local defect is zero in codimension at most \(c_p\), regardless of how many higher-order Brauer generators the product has. The [concurrent linkage schedule](https://github.com/eliottcassidy2000/math/commit/c2584baa5ca3786dcc266236e98a9c416f6650f4) independently gives the global bound. The codimension refinement below instead uses the fact that a degree-\(k\) monomial reads at most \(k\) Smith generators. These are sufficient bounds, not equalities for a general product and not a claim about the unrestricted Hodge conjecture.
 
 ## Why two or three classes can share one step
 
