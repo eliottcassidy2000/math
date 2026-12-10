@@ -69,3 +69,44 @@ Use each protected indicator and label word as an **integer** lift with zero tri
 The labels for different site-color sources are independent by the template rank certificate and intersite disjointness. Now halve the source indicators and the kernel of the label-to-detector-bottom map, exactly as in the general construction above. Use its quotient to embed the entire detector, and outer-glue. All outer images have zero old-row coordinates, so the same diagonal trace excludes a residual global frame. The center moves all 64 glued detector directions independently.
 
 Thus the mod-four obstruction for **disjoint** colors is real but is not a no-go result for this Artin lattice construction. It can be bypassed by an overlapping presentation with independent readings and consistent integral lifts. The case \(n=4\) is still not covered here.
+
+## The \(n=4\) case: retain the off-diagonal integer differences
+
+There is also a full-displacement template at \(n=4\), so the global optimum is the entire rational detector dimension for all minus types \(n\ge4\). The earlier 4-divisibility obstruction for a full spanning support in five bits included second-order counts **modulo four**. Those stronger counts are unnecessary. For the inner half-relations, only the total old diagonal charge must vanish; other old-row differences can remain nonzero.
+
+### Five-bit template
+
+Each site has active coordinates \(x_1,x_2,x_3,q_1,q_2\), the last two quaternion axes. Choose two supports
+\[
+             f_1=x_1x_2+x_3,\qquad
+             f_2=x_1q_1+x_1+x_2
+\]
+equal to one. Both vanish on the collision plane \(x_1=x_2=x_3=0\). Each selector is of shape \(ab+c\) on three independent linear coordinates. The support has 16 points. Its counts against any affine-linear test are divisible by four: either the test uses one of the two free coordinates, in which case it selects half the support, or each choice of the three selector coordinates contributes a multiple of four. Counts against a product of two affine factors are **even**: branch on the first quadratic variable, and the support splits into two affine 3-flats; a degree-two product has even sum on each.
+
+The 12 squarefree indicator/linear label words are independent even though the supports overlap. With the five active bits indexed from the least significant digit, use the bitset words
+\[
+\begin{split}
+ &(2021161080,673720360,1212696648,1886417008,2013296640,2021130240),\\
+ &(3429289062,2283964450,3427060804,3227566176,3422604288,3429236736).
+\end{split}
+\]
+These are \(f_1,f_1x_1,\ldots,f_1q_2\) and then the analogous \(f_2\) words on masks \(0,\ldots,31\). Binary elimination gives rank 12.
+
+For the cyclic inactive assignment, use
+\[
+             F_i(S)=S_{i+1}+S_i+\epsilon_i,\qquad \sum_i\epsilon_i=1
+\]
+in binary arithmetic. As in the [overlap construction](https://app.slack.com/archives/C0CR5PHT4LR/p1796901131851569), this guarantees an inactive one at each site and does not affect the distinguishing test at any coordinate where two sites agree. Thus noncomplementary sites are disjoint and each site can mark its entire support in one fixed row. At each site translate its three active square variables so that its complementary intersection is the collision plane above. Both supports avoid it, and affine translation preserves all the counting and independence properties.
+
+### Retain the differences that do not use the diagonal
+
+For each source \(a\) and each outgoing label \(a\chi(g)\), choose its binary indicator as an **integer** sign-coordinate lift with zero trivial coordinates. Both have weight divisible by four in their marked row, and both are protected (their counts against one further character are even). Take integer linear combinations for lifts of relations, so overlaps between colors cause no correction to those divisibilities.
+
+In the inner enlargement, all relations have zero old \(v\)-coordinates mod 2. For an inner half-vector with sign coordinates \(x_\chi/2\) before applying a difference, its **diagonal trace** of differences is
+\[
+ \sum_j \frac12\sum_{\chi\ {\rm marked}\ j}\chi(g_j)x_\chi
+      =\frac12\sum_\chi x_\chi\equiv0\bmod2 .
+\]
+This holds because the marked character has \(\chi(g_j)=1\) and the total lifted weight is divisible by four. There is no need for every off-diagonal entry to vanish. For the source-indicator halves specifically, the old-row differences do vanish in all rows, using their affine-linear counts divisible by four. Hence the source halves and their bottom labels still give an equivariant embedding of the quaternion-uniformizer detector with **zero old-row coordinates**, by the same quotient of their independent label space. The inner relation halves, even with off-diagonal differences, have zero diagonal trace.
+
+Apply the outer glue. All fixed-frame differences would have to lie in the outer graph and therefore have zero old-row coordinates. Taking their diagonal trace excludes augmentation one just as before. The center moves all 32 detector directions at sharp total rank. Combined with the earlier constructions and the seminar's \(n=6\) splice, the entire minus-type rational budget is now attained for every \(n\ge4\).
