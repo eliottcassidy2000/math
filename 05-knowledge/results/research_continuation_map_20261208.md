@@ -940,3 +940,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact first blue-metagraph shortcut census](shannon_metagraph_first_shortcut_exact_census_20261210.md): two-mask orbit coefficient, mod-four quadratic multiplicity jump with independent fair mark, and the first vertex-collision count.
 
 - [Fixed-mask rotation depth and circular queues](shannon_domino_rotation_fixed_mask_depth_and_queue_20261210.md): exact crossing-poset height, finite reflected-walk and bridge strip counts, and logarithmic versus Brownian random depth overhead.
+
+- [Saturated-outer cycle density and Gaussian gap mixture](shannon_saturated_outer_cycle_spectrum_and_gap_mixture_20261210.md): exact all-cycle formula for even offsets, two positive transfers, and uniform macroscopic density with conditional Gaussian noise.
