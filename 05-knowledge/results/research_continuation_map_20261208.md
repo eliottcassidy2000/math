@@ -470,3 +470,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Shifted wild-power construction (December 10).** [Exact minimum-support digit inverse](shifted_power_haar_exact_sparse_digit_constructor_20261210.md) (`144f908a`): before the first editable tail each discrepancy forces one slot; equal orders give a binomial sparsity law. Shifted ternary cubes always need at most two nonzero variables.
 
 - **Local versus global cube packing (December 10).** [Uniform positive integer density gap](shifted_cubes_everywhere_local_global_density_gap_20261210.md) (`ff69c376`): shifted ternary cubes pass every modulus and are Haar at 3, yet nonnegative integer triples miss at least 76.26% in every fixed 3-adic class, uniformly for moduli o(X^(1/3)).
+
+- **Relational information at all orders (December 10).** [Haar power boards with arbitrary interaction degree](haar_power_information_arbitrary_high_order_mobius_20261210.md) (`370780f6`): exact subset-averaged information and strictly positive total Möbius mass at every proper subset degree, although the output remains exactly Haar.
