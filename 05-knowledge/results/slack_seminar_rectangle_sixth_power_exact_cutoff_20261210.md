@@ -1,0 +1,11 @@
+# The sixth coupled rectangle power has exact distance 44
+
+Let $G=1+X+Y-XY$. The tied free convolution distance of $G^6$ over characteristic zero is **44**, with a short proof that needs no finite-aperture certificate. In characteristic $p>6$, the same distance holds if either output width is below $p$, even if the other is unrestricted. For a rectangular input box it drops straight to four when both input widths reach $p-6$.
+
+Use the [opposite valuation staircases](slack_seminar_rectangle_cubic_quartic_exact_frobenius_cutoffs_20261210.md). With the $X$ direction narrow in positive characteristic, list the occupied $Y$ exponent levels after translation as $0=n_0<\cdots<n_{L-1}=N$. There are at least seven. Each row has at least $\max(1,7-i,8-L+i)$ terms. If $L\ge8$, summing these bounds gives at least 44: the successive values for $L=8,\ldots,13$ are $44,47,50,52,54,55$, and thereafter the bound is $L+42$.
+
+Otherwise there are exactly seven rows. All seven tie at each valuation minimum, so a row at level $n_i$ has at least $1+\max(n_i,N-n_i)$ terms. If $N\ge8$, the two extreme rows alone add at least four terms above the index-only seven-row bound 40, giving 44. If $N=7$, the seven levels omit one interior integer from $0,\ldots,7$. All eight together would cost $8+7+6+5+5+6+7+8=52$, and the omitted interior level costs at most seven. This already gives at least 45.
+
+Thus an output with fewer than 44 terms would force seven consecutive $Y$ levels and width six. In characteristic $p>6$ this is now narrow itself, so applying the same argument after swapping the axes forces $X$ width six too. The same argument works without restrictions in characteristic zero. Width adds under multiplication in each coordinate, so the multiplier must be a scalar times a monomial. But $G^6$ has row weights $(7,6,7,4,7,6,7)$, summing to 44, and its nonzero integer coefficients have only prime factors $2,3,5$. Thus every prime $p>6$ retains all 44 terms.
+
+When both widths can reach $p$, the Frobenius word $G^p$ gives just the four corners and the Newton-polygon vertex lower bound is four. This closes the sixth-power window without assuming that the first bounding box found by a search was sufficient.
