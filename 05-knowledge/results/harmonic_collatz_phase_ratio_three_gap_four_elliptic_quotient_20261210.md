@@ -16,6 +16,6 @@ The [label correspondence](https://github.com/JohnCremona/ecdata/blob/master/all
 
 The condition x+10=3B² for positive odd B leaves only B=1,3,7,13. At B=1 and 3 the product vanishes. At B=7 and 13 direct substitution gives the unique positive A=9 and 17 respectively (the quartic product is strictly increasing for A≥3). Both have A−B<8; when translated back to Pascal's triangle they are precisely the previously found reflected pairs in rows 7 and 14, not new collisions.
 
-As an independent table orientation, put Z=B²−5 instead and use x'=3A²−10, y'=9AZ. This gives y'²=x'³+213x'+3130, Cremona 2736h2. The same table filtered by x'+10=3A² leaves only A=1,3,9,17 for positive odd A. Thus both elliptic quotient views leave the same finite marked alternatives without a cutoff on the Pell index.
+As an independent table orientation, put Z=B²−5 instead and use x'=3A²−10, y'=9AZ. This gives y'²=x'³+213x'+3130, Cremona 2736h2. The same table filtered by x'+10=3A² leaves A=1,3,5,9,17 for positive odd A. At A=5 it gives Z=±12, neither of which lifts to B²=5+Z. Thus both elliptic quotient views leave the same finite marked alternatives without a cutoff on the Pell index.
 
 Together with [Gauss's gap-three exclusion](https://app.slack.com/archives/C0CR5PHT4LR/p1796886097518729), the next unclassified diagonal for this ratio is gap five. The argument concerns the arithmetic controlling the symbolic channel's likelihood alphabet; it is not a statement about deterministic Collatz or Pollock covering.
