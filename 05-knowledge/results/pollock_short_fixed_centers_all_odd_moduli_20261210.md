@@ -48,3 +48,35 @@ Choose the pair center a to be a power of two exceeding the uniform radius bound
     T(a−u)+T(a+u)+T(a−v)+T(a+v)+T(c) ≡ N mod M,
 
 with all centered indices at least two. This proves the theorem.
+
+## Direct replay and historical controls
+
+The first check counts actual primitive-depth circle points by integer enumeration and checks the Fourier bound numerically for several frequencies. The second checks first-digit avoidance directly, not through the inclusion–exclusion formula.
+
+~~~js
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+for(const [p,j] of [[3,2],[3,3],[3,4],[5,2],[5,3],[7,2]]){
+  const q=p**j, chi=p%4===1?1:-1;
+  for(const t of [1,2,q-1].filter(t=>t%p)){
+    const pairs=[];
+    for(let u=0;u<q;u++)for(let v=0;v<q;v++)if((u*u+v*v-t)%q===0)pairs.push([u,v]);
+    if(pairs.length!==(q/p)*(p-chi))throw Error([p,j,t,"count"]);
+    for(const [A,B] of [[1,0],[1,1],[p,1],[2,3],[p,p]]){
+      let x=0,y=0;
+      for(const [u,v] of pairs){const s=2*Math.PI*((A*u+B*v)%q)/q;x+=Math.cos(s);y+=Math.sin(s);}
+      if(Math.hypot(x,y)>2*Math.sqrt(q*gcd(gcd(A,B),q))+1e-8)
+        throw Error([p,j,t,A,B,"Fourier"]);
+    }
+  }
+}
+const T=c=>(c**3-c)/6;
+for(const M of [27,45,175,243,525,675,2025]){
+  for(let Z=0;Z<M;Z++)
+    if(!Array.from({length:120},(_,i)=>i+2).some(c=>gcd(Z-T(c),M)===1))
+      throw Error([M,Z,"no unit singleton"]);
+}
+~~~
+
+- The [prime-power convolution/diagonal obstruction](../../01-canon/theorems/THM-2870-prime-power-convolution-versus-physical-diagonal-intertwiner-obstruction.md) warns against identifying Fourier behavior with a pointwise mask. Here actual smooth lifts supply the extra p^h at a nonprimitive frequency.
+- The [log-free ramified Pisano tournament estimates](session110_overnight_20261030/LOGFREE_PRIME_TOURNAMENTS.md) separate uniform prime-power cancellation from a subsequent summation loss. Here the tent's exact transform mass likewise avoids an artificial interval logarithm.
+- The [quadratic reversed-peel inclusion–exclusion ledger](../../01-canon/theorems/THM-2209-sharp-quadratic-reversed-peel-and-joint-fourier-ledger.md) retains exact signed overlap terms. Here keeping them across all distinct primes gives the short singleton without a full-size CRT search.
