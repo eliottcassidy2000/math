@@ -14,7 +14,7 @@ Allow p=2τ q^(a−2k), with c_s≤τ≤c_s+2(1−q^(−s)); the endpoints are a
 
     q^a [2k−a − 1/(q−1) − 2q^(1−s)/(q−1) + c_s−τ] + o(1). (1)
 
-More generally, for p comparable to q^(a−2k) the exact asymptotic loss is the following greedy layer allocation. The layer of value q^d has endpoint mass
+More generally, for p comparable to q^(a−2k) the exact asymptotic loss is the following greedy layer allocation. Use the following surrogate endpoint masses for the layer of value q^d (only diverging depths are used by the greedy allocation, so the missing constant-depth slots when a>0 are immaterial)
 
     w_d = 2q^(a−2d)(1−q^(−(m−d))),     1≤d≤m−1.
 
