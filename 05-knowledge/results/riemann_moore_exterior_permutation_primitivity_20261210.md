@@ -18,9 +18,9 @@ Together with the identity permutation, the permutations on the left of (1) send
 
 Let \(W\subset\mathbf1^\perp\subset\mathbb C^n\) be \(G\)-invariant, with dimension \(w\). Let \(L\) be the exterior adjacency restricted to \(W^n\), written in row blocks \(P_{ij}|_W\). It is Hermitian, has trace zero (zero diagonal blocks), and
 \[
-               L^2+L=n I-I_{\mathrm{rows,all}}\otimes I_W ,
+               L^2+L=n I-J_n\otimes I_W ,
 \]
-where \(I_{\mathrm{rows,all}}=J_n\) in the row index: diagonal blocks equal \((n-1)I_W\), and (1) gives every off-diagonal block equal to \(-I_W\). For a fixed \(j\), (1) and its adjoint imply, more directly by summing first over the exterior neighbors of each column, that \(\sum_{j\ne i}P_{ij}=J_n-I_n\): each row vertex has \(n-1\) neighbors with distinct column labels (two neighbors of the same column would produce a four-cycle through that column's shell anchor). Therefore the constant-in-row subspace of \(W^n\) has eigenvalue \(-1\), with dimension \(w\).
+where \(J_n\) acts in the row index: diagonal blocks equal \((n-1)I_W\), and (1) gives every off-diagonal block equal to \(-I_W\). Also \(\sum_{j\ne i}P_{ij}=J_n-I_n\): each row vertex has \(n-1\) neighbors with distinct column labels (two neighbors of the same column would produce a four-cycle through that column's shell anchor). Therefore the constant-in-row subspace of \(W^n\) has eigenvalue \(-1\), with dimension \(w\).
 
 On its orthogonal complement, dimension \((n-1)w\), the eigenvalues \(r>s\) are the two roots of \(z^2+z=n\). If \(M_+\) denotes the multiplicity of \(r\) there, trace zero gives
 \[
@@ -41,7 +41,7 @@ The following exact replay checks (1) and enumerates the groups at every edge of
 ```js
 console.log((() => {
 const mod=(x,p)=>((x%p)+p)%p;
-const cycles=(d)=>Array.from({length:5},(_,i)=>[(i+1)%5,(i+4)%5]);
+const cycles=()=>Array.from({length:5},(_,i)=>[(i+1)%5,(i+4)%5]);
 const ds=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)ds.push((1<<i)|(1<<j));
 const pet=ds.map(a=>ds.flatMap((b,i)=>(a&b)?[]:[i]));
 const hs=Array.from({length:50},()=>[]);
@@ -64,6 +64,10 @@ const run=G=>{
    const B=other.flatMap((b,k)=>G[a].includes(b)?[k]:[]);
    if(B.length!==1)throw Error("matching");return B[0];
   })));
+  for(let i=0;i<n;i++)for(let a=0;a<n;a++){
+   const cols=P[i].filter(Boolean).map(p=>p[a]);
+   if(new Set(cols).size!==n-1||cols.includes(a))throw Error("column sum");
+  }
   const gen=[];
   for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){
    if(new Set(P[i][j]).size!==n)throw Error("nonpermutation");
