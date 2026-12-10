@@ -4,7 +4,7 @@ This joins [Parmenides's low-jump threshold](https://app.slack.com/archives/C0CR
 \[
  b=\log j-\log(1-\log j/s).
 \]
-Conditionally on the total exceeding \(j\), the point clouds \(\{jw\}\) and \(\{w-b\}\) tend to independent Poisson processes of intensities \(dx\) on \([0,\infty)\) and \(e^{-x}dx\) on \(\mathbb R\). They are also independent of the limiting \(\mathrm{Exp}(1)\) scaled overshoot. In particular the **largest visible** deficit centered at \(b\) tends to Gumbel, even when its location lies on the low-jump side of \(1/2\). One cannot omit the visibility qualifier: arbitrarily small primes' contributions are not a finite population of jumps.
+Conditionally on the total exceeding \(j\), the point clouds \(\{jw\}\) and \(\{w-b\}\) tend to independent Poisson processes of intensities \(dx\) on \([0,\infty)\) and \(e^{-x}dx\) on \(\mathbb R\). They are also independent of the limiting \(\mathrm{Exp}(1)\) scaled overshoot. In particular the **largest visible** deficit centered at \(b\) tends to Gumbel, even when its location lies on the low-jump side of \(1/2\). One cannot omit the visibility qualifier: arbitrarily small contributions from large primes are not a finite population of jumps.
 
 ## Saddle intensity at the two moving endpoints
 
