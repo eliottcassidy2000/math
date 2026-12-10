@@ -29,6 +29,14 @@ Use edge primes (5,13,29,37), and optional primes in cycle order:
 
 These optionals and all listed prime factors are checked by trial division. No optional divides another minus one: they are odd and all lie in one interval of ratio less than two. The edge primes are an antichain for predecessor divisibility. Pin the nonedge predecessor primes; their total cost is 20. Define the odd target by the valuation rows of the guard construction. The two cheapest admissible supports on this face have costs 22 and 23 and use respectively optionals (2,4) and (1,3), using one-based labels. As a compact independent replay, enumerate all sixteen optional masks and sixteen guard masks, reject adjacent optional vertices or a missing unhit guard, and charge (2,1,1,1) for optionals and 2 each for guards. The counts at total costs 22 through 31 are (1,1,4,7,7,12,7,7,2,1).
 
+## Radius and the next cost can be varied separately
+
+Give every edge guard any prescribed cost H>=2 instead of 2, by using residue 1+2^H modulo 2^(H+1); keep the optional costs 1 except for the same distinguished cost-2 vertex. Nothing changes on the odd rows. The new profit is (2H-1)|I|-1_(v in I). The two alternating supports still have grades 0 and 1 and distance 2m, but all smaller independent sets start at grade 2H-1 or later.
+
+Both alternating supports hit every edge. Their entire contribution to the relative-cost polynomial is
+`(1+z)(1+z^H)^(2m)`,
+since each of the 2m guards can be reinserted independently at cost H. This is the whole polynomial modulo z^(2H-1). In particular the first occupied grade after 1 is exactly H, at which there are 2m supports, each a single guard reinsertion from the unique minimum. One can therefore prescribe the long one-unit exchange and delay the first short alternative independently, still on a fixed roster. The finite replay above uses H=2.
+
 ## The pins can be made intrinsic to the roster
 
 Keep the allowed roster but remove its lower inclusion requirement. For every nonedge prime p in Q minus Q_E, raise its odd valuation target B_p + sum_i v_p(p_i-1) by an arbitrary positive integer s_p. The unraised number is the total debit available at that row with the entire roster selected. Every admissible support in the roster therefore leaves strictly positive residual there, and the absorber rule forces p into the support. Conversely, once those primes are selected, the extra residual only raises their exponents; no odd edge row or cost changes.
