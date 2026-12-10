@@ -303,3 +303,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Sparse finite contact tomography at logarithmic precision](harmonic_finite_seed_sparse_contact_tomography_20261210.md): one low thinning level and adaptive containment probes reconstruct only the contacts actually present.
 
 - [Six-contact Vandermonde blind to Boolean seeds and lower marginals](harmonic_boolean_seed_blind_space_all_types_vandermonde_20261210.md): a squared Vandermonde hides a full interaction from both deterministic probing and every lower marginal.
+
+- [Sharp blind arity for adjustable few-level seed probes](harmonic_few_level_seed_blind_arity_sharp_20261210.md): pair-identification charts give exact thresholds for every type count and every number of available levels.
