@@ -87,3 +87,34 @@ One can use the sharper first-owner constant in these shortened charts. This is 
 Here \(b_{d,s}\le1/d+1/T_b\), \(d\le N\), and \(N/T_b\to0\) uniformly across charts. The same prefix subtraction proves natural density, and also the uniform cutoff \(\alpha_X\le 2^k\mu(U)+o(1)\) for this moving class (the error depends on the stated rate of the core budget).
 
 To see why the moving-core hypothesis is broader **even with divergent reciprocal sum**, let \(D_j\) be the product of the first \(j\) primes, and use the full moduli \(D_j q\) for all primes \(q\) in a finite interval \([A_j,B_j]\). Choose the intervals successively, each \(A_j>p_j\) so large that the new block is strictly beyond the old one and \(\log A_j\ge e^{j^2}\). Then choose finite \(B_j\) with \(\sum_{A_j\le q\le B_j}1/q\ge D_j\), possible by divergence of the prime reciprocal sum. Each block contributes at least one to the summed full reciprocals. The actual moduli are squarefree, so every fixed exceptional set leaves unbounded first-power rank. At cutoff \(X\) use as exceptional core the primes of \(D_j\) for the newest block with an active rule. All earlier \(D_i\) divide it, and at worst one terminal prime per modulus is outside. For \(k=1\) the log cost \(O(j\log j)\) is negligible against \(\log X/\log\log X\). Residues can still be chosen independently at all the moduli.
+
+
+## 5. Cofactor-weighted moving conductors, including powers
+
+The previous theorem admits a formulation that keeps the **actual** cofactor reciprocal budget rather than pricing every divisor of the moving period. Fix \(k\ge1\). At each \(X\), first allow omissions of total reciprocal modulus mass \(o(1)\) from the active rules. Suppose every remaining modulus has an assigned decomposition \(n=dq\), with \(d\mid Q_X\) and at most \(k\) primes dividing \(q\) exactly once. Put
+\[
+ H_X=\sum_{\text{distinct assigned }d}\frac1d.
+\]
+It is enough that \(\log Q_X=o(\log X)\) and
+\[
+ (1+\log Q_X)H_X(\log\log X)^{k-1}=o(\log X).
+ \tag{*}
+\]
+In particular \(q\) need not be squarefree or coprime to \(Q_X\); the assigned \(d\) does not need to be the whole \(Q_X\)-part of \(n\). The resulting natural density is again \(\mu(U)\). For \(k=0\), \(\log Q_X=o(\log X)\) suffices by the same proof without a late squarefree part.
+
+Here is how to promote the powerful parts without paying the larger reciprocal budget of the enlarged core. Write \(q=ut\), powerful part times squarefree exponent-one part as in Section 4. The standard powerful number count \(O(\sqrt z)\) follows by representing each powerful integer as \(a^2b^3\) with \(b\) squarefree and summing \(\sqrt{z/b^3}\). Consequently \(\sum_{u>M,\text{ powerful}}1/u=O(M^{-1/2})\), and the log of the lcm of the powerful integers \(\le M\) is \(O(\sqrt M\log(2M))\).
+
+Set \(L=\log X\), \(M=(\log L)^{2k+6}\), and discard rules with \(u>M\). Summing first over the actual \(d\)'s pays at most \(O_k(H_X(\log L)^k/\sqrt M)=o(1)\). Here \(H_X\le\prod_{p\mid Q_X}(1-1/p)^{-1}=O(\log L)\) as before. Define the enlarged chart period by the **product**
+\[
+ P_X=Q_X\cdot\operatorname{lcm}\{u\le M:u\text{ powerful}\}
+            \cdot\operatorname{lcm}\{1,\ldots,\lfloor\log L\rfloor\}.
+\]
+This ensures \(du\mid P_X\) even when factors overlap. The last factor contains every fixed original prefix period eventually, without requiring the assigned \(Q_X\)'s to exhaust it. The added cost in \(\log P_X\) is only a power of \(\log L\) times \(\log\log L\). Keep \(n\le X/(P_X^2 L^2)\). For any other retained-type rule, \(t\) lies above \(X/(P_X^2 L^2 Q_X M)=X^{1-o(1)}\). Sum its reciprocal weight using the short almost-prime bound, then sum \(1/u\) over powerful parts and \(1/d\) over the **original assigned cofactors**. This pays
+\[
+ O_k\left(H_X(\log L)^{k-1}
+          \frac{1+\log P_X+\log Q_X+\log L+\log M}{L}\right)+o(1)
+ =o(1)
+\]
+by (*) and the small added cost. We never multiply by the reciprocal product of all the new primes for this step.
+
+On a chart modulo \(P_X\) the residual modulus is \(n/\gcd(n,P_X)\), a divisor of \(t\), and the exact congruence is obtained by dividing \(P_Xt'+b-a_i\equiv0\bmod n\) by \(\gcd(n,P_X)\) before inverting. The residual modulus is at most \(X/(P_X^2L^2)\), much shorter than the chart interval. Thus the squarefree \(2^k+o(1)\) first-owner bound and periodic prefix subtraction apply unchanged. This makes the weighted conductor argument work even with unbounded powerful outside support, without a new prime-power covariance lemma.
