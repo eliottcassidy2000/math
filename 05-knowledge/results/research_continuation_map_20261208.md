@@ -764,3 +764,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Absolute irreducibility of cross-plane Pollock sextics](pollock_cross_mean_sextics_absolute_irreducibility_20261210.md): the first marked corrections at infinity rule out factors of degrees one and two and force any cubic split into sign triples; the residual 5w² then forbids that split too.
 
 - [Pauli Klein grading and the scalar square-class invariant](absolute_rank_two_pauli_klein_graded_support_20261210.md): the three pure nonisotropic lines occupy the nonzero Klein cosets; scalar squares have classes (a,b,−ab), distinguishing dihedral and quaternion lifts with identical bracket support.
+
+- [Erdős 25 with finitely many deep hubs and sparse petals](erdos25_finite_deep_hubs_sparse_petals_20261210.md): hub-only local tag finiteness and sparse residual supports imply natural density equal to Haar, even with divergent reciprocal sums and arbitrarily wide crossing at the hubs.
