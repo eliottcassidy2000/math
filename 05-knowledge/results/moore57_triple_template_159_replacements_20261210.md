@@ -9,7 +9,7 @@ H=C²+C−56I on the 399-dimensional centered reader. In the preceding
 proof, the diagonal blocks and the reference row of H vanish, its
 support graph has minimum nonzero degree two, and every support edge
 ij has x_i+x_j≥14, where x_i=(M_i−8)_+. If R≤158, the same excess
-bound gives Σx_i≤24: there are h≥17 noncheap vertices since
+bound gives Σx_i≤25: there are h≥17 noncheap vertices since
 c≤floor(R/4), and Σx_i≤4(2R−280−h)/3.
 
 Hence no support cycle of length at least four exists (sum its edge
