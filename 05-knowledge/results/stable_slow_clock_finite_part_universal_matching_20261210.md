@@ -50,3 +50,23 @@ J_\alpha=\int_0^\infty
     [(1-e^{-u})D^*_\alpha(u)-e^{-u}d^*_\alpha(u)]\,du/u.
 \]
 For small \(u=n/N\), \(D_n\le C\), \(d_n\le C u^{2\alpha/(\alpha+\delta)}\); for large \(u\), \(D_n\le C u^{-1/(\alpha+\delta)}\) and \(d_n\le C\). They give integrable majorants for the step-function Riemann sums. The same estimates and limits hold in the pure-stable model. Hence both kernels share \(I_\alpha+J_\alpha\), and their constants differ exactly by their Fourier finite parts. This isolates the entire dependence on the slowly varying clock and symbol from the stable window geometry.
+
+
+## Corollary: the calibration works across the critical crossover
+
+For each model use its own \(N=1/\psi(1/T)\); put \(w_\lambda=1-\lambda/N\), \(a(w)=(2\pi)^{-1}\int_{\mathbb R}\log(1-we^{-\psi})\), and \(C_T(w)=\log\det(I-wP_T)-Ta(w)\) with the series branch. Then
+\[
+C_T(w_\lambda)-C_T(1)\longrightarrow
+Y_\alpha(\lambda)=\int_0^\infty(e^{-\lambda u}-1)D^*_\alpha(u)\,du/u .
+\]
+The convergence is locally uniform for \(\Re\lambda>0\), and also uniform on compact intervals of real \(\lambda\ge0\). This follows from the exact difference \(\sum_{n\ge1}(w_\lambda^n-1)D_n/n\), which retains a factor \(O(n/N)\) at the lower edge and the integrable \(D_n\) decay at the upper edge. Thus after removing each model's *moving* bulk, the calibrated mixture-to-pure determinant ratio tends to the same fixed Fourier finite part for **every** parameter in the crossover, not only at its critical endpoint. Neither an eigenvalue regularization order nor a polynomial in \(\lambda\) appears in this bulk-subtracted comparison.
+
+There is an extra structural distinction at large positive \(\lambda\). From the [two-jump range formula](stable_closed_path_crossover_bridge_mellin_20261210.md),
+\(D_\alpha^*(u)=\alpha/4-k_\alpha u^2+o(u^2)\) with \(k_\alpha=c_\alpha^2/[2\alpha(1+2\alpha)]\). Differentiation of the universal integral gives
+\[
+Y_\alpha'(\lambda)=-\frac{\alpha}{4\lambda}+\frac{2k_\alpha}{\lambda^3}+o(\lambda^{-3}),
+\quad
+Y_\alpha(\lambda)=-\frac{\alpha}{4}\log\lambda+C'_\alpha
+                -k_\alpha/\lambda^2+o(\lambda^{-2}).
+\]
+In particular there is no \(1/\lambda\) term. This absence is invariant under changing the distributed-stable clock once its bulk is subtracted; the reflection seam retains a \(1/\lambda\) term because it has no endpoint return constraint.
