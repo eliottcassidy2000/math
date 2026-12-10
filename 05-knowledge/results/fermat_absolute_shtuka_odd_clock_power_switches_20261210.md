@@ -33,3 +33,13 @@ At ℓ=3, r=2, small directly checked conductor pairs are:
 For each row the two cubic-power checks in the opposite residue fields both equal 1, namely p^((q−1)/3) mod q and q^((p−1)/3) mod p. The rows have the same elementary abelian quotient rank and the same full mixed commutator freedom; the isolated power switches cause the factor-of-three degree jumps. The previously recorded 7,181 pair is another a=1 example.
 
 **Scope:** the carrier is finite Galois/Artin descent. The classification tells a proposed F₁–Habiro comparison which odd-primary power data must be independent of its mixed holonomy layer; it does not supply the analytic comparison functor itself.
+
+## Appendix: distinct readout laws for odd commutators and powers
+
+At odd ℓ, a repeated winding alone only reads the linear power map L:V→F_ℓ and cannot recover the alternating commutator form B, because the commutator terms cancel in the ℓ-th power. The chosen-query budget is exactly d if one can request both kinds of scalar readings: use basis powers on the a allowed axes and pairwise commutators on the binom(r,2) basis pairs; fewer than d scalar queries cannot separate ℓ^d classes.
+
+Here is a sharp random analogue of [Parmenides's binary winding prefactor](https://app.slack.com/archives/C0CR5PHT4LR/p1796898548669779). Independently sample uniform pairs (v,w)∈V² and for each read (L(v),B(v,w)) in a fixed central frame. For r≥2 let Q=1/ℓ+(1−1/ℓ)/ℓ². In the space of classes in §1 the probability that k such packets fail to determine the class is
+
+    [r choose 2]_ℓ · Q^k + O_(ℓ,r)(q^k)     for some q<Q.
+
+A nonzero form B of rank 2s vanishes on a random pair with probability 1/ℓ+(1−1/ℓ)ℓ^(−2s), by conditioning on whether v lies in its radical. If L≠0 as well, requiring L(v)=0 strictly decreases that probability (take any v where L≠0 and w=0). If B=0 and L≠0 the failure probability is 1/ℓ. Thus the extremizers are rank-two alternating forms with L=0. Up to nonzero multiples there is exactly one for each codimension-two radical, and the events for different radicals have strictly smaller intersection probability: take v in one radical and not the other, then choose w distinguishing them. Bonferroni on this fixed finite family gives the prefactor. Uniform quotient marks may be implemented in a fixed marked finite quotient by Chebotarev sampling in the limit; no finite-window effective rate is asserted.
