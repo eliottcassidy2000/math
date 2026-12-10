@@ -444,3 +444,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Positive intrinsic cyclotomic lattice (December 10).** [Path reversal and the scale quotient](cyclotomic_intrinsic_path_lattice_positive_self_dual_20261210.md) (`1580f224`): paired prime charts are path orders, with a reversing unit converting the comparison trace to the positive dot product. At steps 3,5,7 retain six intrinsic bits and record 66 additional scale bits without changing transport.
 
 - **Four-chart positivity (December 10).** [Exact determinant law for every integer spacing](four_equally_spaced_charts_exact_positive_trace_cost_20261210.md) (`107d9c3c`): D(1)=4 and D(s)=(s−1)(2s+1)(2s³−s−1) for s≥2, with unique optimizer up to reflection.
+
+- **Six/seven chart positivity (December 10).** [Exact eventual grid laws](six_seven_equal_chart_positive_trace_exact_eventual_20261210.md) (`8d3e48c8`): six charts cost order s¹¹ for s≥400; seven cost order s¹⁴ for s≥2000 by forcing all four positive readings to be one.
