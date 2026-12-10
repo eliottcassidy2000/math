@@ -50,3 +50,30 @@ This exactly rational comparison, at all sufficiently large integer \(X\), is al
 eventually. To prove the margin write \(G_0(X)=\int_0^\infty G_u(X)\,du\), where \(G_u\) uses \((\log p)p^{-(2+u)}\) instead of \((\log p)p^{-2}\), and the same band kernel. This is exact because \(\int_0^\infty p^{-u}\,du=1/\log p\). The part \(u\ge1\) is \(O(X^{-2})\) by absolute summation. For \(0\le u\le1\), shift the squared-gate Mellin contour to \(7/4+u\), so the \(L'/L\) argument is still on \(1/4\), and use the prime-square computation uniformly in that compact exponent range. It gives the main coefficient \(-\frac12 B(3/2+u,3)\prod_{j=0}^2(1-R^{-3/2-u-j})\) and oscillatory coefficients bounded absolutely using the factors \(B(2+u-\rho,3)\prod_{j=0}^2(1-R^{\rho-2-u-j})\), all times \(X^{-3/2-u}\). The absolute zero bounds are summable uniformly in that range. After integration, \((\log X)X^{-u}\,du\) selects \(u=0\) for both the continuous main coefficient and the summed upper bound on oscillations. The uniform prime-square and prime-power remainders are smaller after integration. Thus exactly the same \(>0.0026\) coefficient budget gives the asserted log-free margin.
 
 For the converse, the Mellin transform has the same multiplier but the prime series is \(\sum_p\chi(p)p^{-(2-s)}=\log L(2-s,\chi)-\) a prime-power series holomorphic when \(\Re s<3/2\). An off-line zero now causes a nonremovable logarithmic singularity, and the multiplier is nonzero there. On the real axis near a putative convergence boundary the continuation of \(\log L\) is holomorphic since \(L>0\). Finally \(G_0'(X)=O(X^{-2})\) by differentiating the fixed dilation combination of log-free squared tails (the endpoint derivative is zero). Thus an eventual nonpositive sign at integer \(X\) gives the real \(O(X^{-2})\) upper envelope needed for the same Landau argument.
+
+
+## Shorter exact band: \(X<p<26X\)
+
+Combining the seminar's sharper zero budget with non-geometric knots shrinks the rational gate to \(26X\). Use
+\[
+ (\lambda_i)=(1,9,21,26),\qquad
+ (a_i)=(1,-125/51,10/3,-32/17),\qquad
+ k_{26}(t)=\sum_{i=0}^3 a_i (1-\lambda_i/t)_+^2 .
+\]
+The three identities \(\sum_i a_i\lambda_i^j=0\) for \(j=0,1,2\) follow by integer arithmetic. The negative divided difference proves that \(k_{26}\) is positive exactly on \(1<t<26\). For \(M(s)=\sum_i a_i\lambda_i^{-s}\), the non-leading terms have total modulus at most
+\[
+ \frac{125}{51\cdot9}+\frac{10}{3\cdot21}+\frac{32}{17\cdot26}<0.504
+ \qquad(\Re s\ge1).
+\]
+Thus the shortened multiplier cannot discard any off-line zero, even though its knots do not form a geometric progression.
+
+For the refined zero budget write \(x=(3/2)^2+\gamma^2>12\) from the bound \(\mathfrak S<1/6\). Then
+\[
+ |B(2-\rho,3)|=\frac2{x}\sqrt{\frac{x}{(x+4)(x+10)}}.
+\]
+The square root decreases for \(x\ge12\) (its squared derivative has sign \(40-x^2\)), so the sum of all weights is \(<\sqrt{3/88}/3\). Consequently the conditional margin coefficient for \(k_{26}\) is at least
+\[
+ \frac8{105}M(3/2)-\frac{\sqrt{3/88}}3\sum_i |a_i|\lambda_i^{-3/2}
+   > 0.00069 .
+\]
+For exact arithmetic checks one can bracket \(M(3/2)\) in \((0.92966225,0.92966226)\) and the absolute sum in \((1.13961326,1.13961327)\) by squaring rational square-root brackets. The preceding log-removal proof applies unchanged, giving eventual negativity with margin \(0.0006\,X^{-3/2}/\log X\) under GRH. Thus the exact rational criterion only needs primes in \((X,26X)\), while the Mellin converse remains valid.
