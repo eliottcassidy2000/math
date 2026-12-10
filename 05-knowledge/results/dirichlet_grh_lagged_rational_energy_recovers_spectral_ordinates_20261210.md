@@ -31,3 +31,22 @@ This is a discrete positive matrix measure, not just a list of unordered scalar 
 To prove the identity, put \(y=\log X\). The normalized residue vector \(e^{3y/2}y\,Ur(e^y)\) is \(\sum_\gamma v_\gamma e^{i\gamma y}+o(1)\) uniformly for large \(y\), by the compact GRH explicit formula and log removal. The series is absolutely summable. The lagged integral then uses \(dy/[y(y+u)]\) with the factor \(e^{3u/2}\) already accounted for by the normalization. For every fixed \(u\), this can be replaced by \(dy/y^2\) with \(o(1/\log T)\) error. The Cesàro mean of the product of the two almost periodic vectors keeps just equal frequencies, and gives \(e^{-i\gamma u}\) on the corresponding matrix coefficient. Integration by parts in the primitive of the Cesàro error converts the ordinary mean into the claimed weighted tail limit. No randomization is needed.
 
 Values at positive rational \(\lambda\) determine the continuous function of \(u\) by density; the series also converges uniformly. For each \(\omega\in\mathbb R\), the Cesàro Fourier coefficient of \(UC(e^u)U^*\) at \(e^{-i\omega u}\) gives \(v_\omega v_\omega^*\). Thus the diagonal at a nonzero ordinate gives \(|M(3/2-i\omega)|^2m_\chi(\omega)^2/d\). The multiplier is never zero there and the multiplicity is a nonnegative integer, so take its positive square root. At zero, the known square bias is subtracted from the modulus of the diagonal amplitude to obtain the central multiplicity. Negative ordinates cause no extra ambiguity: they are separate when using both directions of the lag, and conjugation of characters accounts for the real residue-space matrix. In particular \(C(1)\) alone measures total mass, but the lagged Gram matrices determine the complete marked ordinate data.
+
+
+## A single non-dense integer dilation sequence suffices
+
+One need not read a dense set of lags to reconstruct the atoms. Use just
+\[
+ \lambda_m=2^m3^{m^2},\qquad m=1,2,\ldots .
+\]
+For any real trial ordinate \(\omega\),
+\[
+ v_\omega v_\omega^*
+  =\lim_{N\to\infty}\frac1N\sum_{m=1}^{N}
+        e^{i\omega\log\lambda_m}\,U C(\lambda_m)U^* .
+\]
+Indeed for two distinct frequencies their difference \(\delta\ne0\) gives the phase polynomial
+\[
+ \frac{\delta\log 3}{2\pi}m^2+\frac{\delta\log 2}{2\pi}m.
+\]
+The two coefficients cannot both be rational by the irrationality of \(\log 2/\log 3\); Weyl's polynomial equidistribution criterion therefore makes its exponential average zero. Matching frequencies give average one. Absolute convergence of the matrix series permits the interchange with the averages, uniformly even though the selected lags go to infinity. Each individual \(C(\lambda_m)\) is defined by the fixed-lag tail limit first; no uniform-in-lag tail estimate is assumed. This avoids the aliasing of a geometric lag sequence while using only a single increasing, predetermined integer list.
