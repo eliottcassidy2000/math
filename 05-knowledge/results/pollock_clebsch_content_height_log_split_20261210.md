@@ -25,6 +25,8 @@ Moreover, conditional on \(H>T\),
 \]
 In joint convergence, \(H/T\) has survival \(1/y\), \(y\ge1\), independently of this uniform variable. Neither statement needs a new geometric angular estimate: all box geometry enters in the limiting joint content law. This height is the product of the two coprime contents, not the ratio; it has an extra logarithm compared with the one-sided ratio tail. In particular the conditional limit of \(\log(U/V)/\log H\) is uniform on \([-1,1]\), and the two-sided product moment of order \(s\ge0\) exists exactly when \(s<1\).
 
+The leading tail and the marginal uniform limit were also obtained independently in [Gauss's concurrent analysis](gauss_clebsch_relative_content_uniform_log_split_20261210.md). The new parts here are the second tail coefficient with its power error, the joint Pareto limit, and the nonzero-product lower bound below.
+
 ## Proof
 
 Define \(a(n)=\sum_{d\mid n}\chi(d)\ge0\). Dirichlet's hyperbola decomposition at \(\sqrt x\), using \(\sum_{n\le y}\chi(n)=O(1)\), gives \(\sum_{n\le x}a(n)=cx+O(\sqrt x)\). In the short \(\chi\)-variable part complete \(\sum_{d\le\sqrt x}\chi(d)/d\) with error \(O(x^{-1/2})\); in the other part and overlap use bounded \(\chi\)-sums. Partial summation gives \(\sum_{n\le x}a(n)/n=c\log x+c_0+O(x^{-1/2})\), with constant equal to the finite term of \(\zeta(s)L(s,\chi)\) at 1 by Abel integration. A second hyperbola decomposition at \(\sqrt x\) gives
@@ -67,3 +69,11 @@ Indeed the rational secant of slope \(m/n\) through \((A/B,C/B)=(1/2,3/2)\) give
 Choose a small fixed open slope interval about the tangent \(-1/9\) so the coordinates are positive and two absolute-coordinate multisets remain different; this holds at the tangent by the explicit original witness. Each dyadic denominator band \([N,2N)\) contributes \(\gg N^2\) coprime parameter pairs, by Möbius inversion in a fixed planar sector (main area times \(1/\zeta(2)\), error \(O(N\log N)\)). Distinct slopes give distinct projective conic points. Representatives have size \(O(N^2)\), so each gives \(\gg U_0/N^2\) dilates when \(N^2\le c U_0\). Summing dyadically gives \(\gg U_0\log U_0\); passage to unordered Hadamard clusters has bounded multiplicity, since a given ordered quartet determines its three Hadamard coordinates and only 24 orders are possible.
 
 Use any outlier in \([0.9R,R]\) divisible by 4. Multiply the Hadamard coordinates by 4 before dividing by 4 in the quartet formula, and translate the quartet center to minus one quarter of the outlier. Each centered quintet has square norm \(5M^2/4+O(U_0^2)\) in \([R^2,2R^2]\) for large \(R\); its normalized cubic deficit is \(O(U_0^2/R^2)\) by Taylor expansion at the extreme, and lies in the forced-outlier band by taking \(c_*\) small. The outlier is unambiguously the unique large positive entry. This upgrades the single nonzero-product example to a growing family while leaving the unrestricted nonzero-product count open.
+
+### Exact dictionary with the Gaussian rotation coordinates
+
+In the [square-box second-term parametrization](OPEN-QUESTIONS.md) let \(z=\beta w,\ z'=\alpha w\), with \(\alpha,\beta\) coprime Gaussian integers of equal norm \(D\); \(\beta\) is associated to \(\overline{\alpha}\). Decompose \(w=g_0 w_0\) by ordinary integer content. Then \(g=g_0\) and
+\[
+                   H=\gcd(D,N(w_0)).
+\]
+At a split prime, orient the Gaussian factor so \(\alpha\) has exponent \(k\ge0\) at \(\pi\) and zero at \(\bar\pi\); \(\beta\) has the opposite exponents. Write the exponents of \(w\) as \(i,j\). The two contents have exponents \(\min(i,j+k)\) and \(\min(i+k,j)\), so their common exponent is \(\min(i,j)\), and their absolute difference is \(\min(k,|i-j|)\). The signed difference of the first minus the second is the clipped value of \(i-j\) in \([-k,k]\). At inert and ramified primes the coprime equal-norm factors have zero exponent and both contents are those of \(w\). This proves the dictionary. In particular \(H\le\min(D,N(w_0))\le\sqrt{N(z)}/g\); the finite-height mismatch uses overlap of the two multiplicative factors in Shannon's hyperbola cut, not a new independent mark.
