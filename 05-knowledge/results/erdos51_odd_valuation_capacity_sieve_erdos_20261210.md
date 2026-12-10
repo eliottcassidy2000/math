@@ -53,3 +53,32 @@ Partial summation now bounds \(\sum_{p\mid n}1/p\) uniformly, since the correspo
  \log(n/a)=\sum_{p\mid n}-\log(1-1/p)\le \sum_{p\mid n}2/p .
 \]
 Squarefree or uniformly power-free odd parts satisfy (1) with \(E=\varnothing\). To obtain (2), if the indicated reciprocal mass stayed bounded along a subsequence, put just those primes in \(E\) along the subsequence. The pointwise bound on the other exponents gives (1) with a modified \(C\), because there are at most \(y\) terms and \(A\ge1\). The uniform conclusion contradicts an unbounded least-inverse ratio along that subsequence. The obstruction does not produce a suitable totient sequence.
+
+## A scale-sensitive strengthening without a fixed envelope
+
+One can replace (1) by a uniform bound on the **valuation integral**
+\[
+ I_a(E)=\int_1^\infty
+   \frac{\log\log(e^e+V_a(e^u;E))}{u^2}\,du .
+\]
+Quantitatively the same proof gives
+\[
+ \log(n/a)\ll 1+e^{2D}\bigl(1+I_a(E)\bigr)
+ \tag{4}
+\]
+with an absolute implicit constant. This uses the actual cumulative budgets of each totient, not a single envelope imposed in advance.
+
+To check the cutoff, put \(t=\log x\) and \(u_j=2^j\) for \(j\ge1\). Choose the largest \(u_j\) for which
+\[
+ t\ \ge\ t_j:=\max\!\left(t_0,\ \delta^{-1}u_j,\ 4\log(1+V_a(e^{u_j};E))\right)
+\]
+with \(t_0\) an absolute constant. If there is none, take \(u(t)=1\); in this case \(y=e\) gives zero nonexceptional odd-prime capacity. Otherwise take \(u(t)=u_j\) at the selected cutoff. In either case \(y=e^{u(t)}\), and the sieve plus capacity count is \(O(x^{1/4}+e^{2D}x/(t u(t)))\). Thus the required reciprocal estimate only needs \(\int_{t_0}^\infty dt/[t u(t)]\).
+
+Writing \(u(t)=2^{J(t)}\), the exact identity \(2^{-J}=\sum_{m\ge J}2^{-m-1}\) bounds that integral by
+\[
+ \sum_{m\ge0}2^{-m-1}\log_+(t_{m+1}/t_0)
+ \ll 1+I_a(E).
+\]
+For the first bound, \(J(t)\le m\) implies \(t<t_{m+1}\); for the second, the nonconstant budget term in \(\log t_{m+1}\) is at most \(\log\log(e^e+V_a(e^{u_{m+1}};E))\) plus an absolute constant. This increasing function is paid for by its integral on \([u_{m+1},2u_{m+1}]\), whose \(u^{-2}\) weight is \(1/(2u_{m+1})\). The remaining terms grow only linearly in \(m\). This proves (4).
+
+For example it suffices to have, for some fixed \(\varepsilon>0\) and all sufficiently large \(u\), the uniform bound \(V_a(e^u;E)\le \exp(\exp(Cu/(\log u)^{1+\varepsilon}))\). This still allows much larger exponents than any fixed envelope in (1). Along a sequence with unbounded least-inverse ratios tending to infinity, the valuation integral must tend to infinity even after omitting any prime sets of uniformly bounded reciprocal mass.
