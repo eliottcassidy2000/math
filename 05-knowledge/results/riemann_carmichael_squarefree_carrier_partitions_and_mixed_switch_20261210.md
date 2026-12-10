@@ -39,4 +39,47 @@ for(const [t,L] of [[4,[27553,55106]],[8,[54289,82659,108578,110212,165318]]])
  if(!L.every(v=>phi(v)===t*D))throw Error("fiber audit");
 ~~~
 
-This gives an actual, fully counted mixed carrier switch while separating it from the automatic empty-row insertion and from [parity reconstruction of candidate flags](https://github.com/eliottcassidy2000/math/commit/5d0c6297be3a34e8c50ff1598c2cfd0a79ade841). The minimality statement fixes the cost-two starting grade and the two separate odd rows; it is not a minimum over all higher-cost supports.
+This gives an actual, fully counted mixed carrier switch while separating it from the automatic empty-row insertion and from [parity reconstruction of candidate flags](https://github.com/eliottcassidy2000/math/commit/5d0c6297be3a34e8c50ff1598c2cfd0a79ade841). The minimality statement above fixes the cost-two starting grade and the two separate odd rows. The following additional check removes the starting-grade restriction within the two-row squarefree scope.
+
+
+## Minimal odd part even without fixing the starting grade
+
+Still keep \(p,q>3\), with a unique minimum using the two separate carriers. The same \(D=6757\) is the smallest squarefree two-row odd part with an essential mixed successor costing one extra and no alternative one-row carrier at that grade. Here the essential comparison excludes empty factors such as 3.
+
+To see why the check is bounded, write \(a,b\) for the grades of the cheapest singleton carriers. When both carriers are mirrors \(1+2^j p\) and \(1+2^k q\), primality gives \((-1)^j p\equiv(-1)^k q\equiv1\bmod3\) because neither prime is 3. Consequently the grade-\(a+b+1\) **joint mirror** is divisible by 3. Thus a joint mirror at that grade requires a Fermat square as one of the cheapest singleton carriers. For \(D\le6757\) and \(5\le p<q\), the only possible Fermat rows are 5, 17 and 257: a prime of the form \(2^j+1\) must have \(j\) a power of two, and \(q\le1351\). The mirrors 11 and 137 are strictly cheaper than squares on 5 and 17, respectively. Thus only \(q=257\) requires a joint-mirror check. There are seven remaining primes \(p\), and both their first grades and the tested successor grade occur by grade fifteen, as checked below.
+
+The other case is a joint square \(q^2\), which requires \(q=1+2^j p\), where \(j=a+b+1\ge3\). This bounds \(j\) by \(p(1+2^jp)\le6757\), independently of how late the pure mirror primes might first occur. If either singleton has no carrier at grades at most \(j\), or their first grades do not sum to \(j-1\), this joint square cannot be a unit successor. Otherwise inspect both singleton spectra through their next grade (this is at most \(j\)), and reject if an earlier joint carrier exists. Eight prime pairs meet the shape and product bound; the only surviving pair is \(29,233\).
+
+The replay below appends to the preceding primality helper. A second singleton carrier tied at its minimum or one grade higher rules out the stated property, as does a joint carrier at or below the proposed minimum.
+~~~js
+function carriers(p,W){
+ const out=[];
+ for(let j=1;j<=W;j++){
+  if(prime(1+2**j*p))out.push(j);
+  if(p===1+2**j)out.push(j);
+ }
+ return out.sort((a,b)=>a-b);
+}
+let squareTests=0,squareCandidates=[];
+for(let p=5;p*p<6757;p+=2)if(prime(p))for(let j=3;;j++){
+ const q=1+2**j*p,D=p*q;if(D>6757)break;if(!prime(q))continue;
+ squareTests++;
+ const a=carriers(p,j),b=carriers(q,j);
+ if(a[0]+b[0]!==j-1||a[1]<=a[0]+1||b[1]<=b[0]+1)continue;
+ let earlier=false;for(let k=1;k<j;k++)if(prime(1+2**k*D))earlier=true;
+ if(!earlier)squareCandidates.push([p,q,j]);
+}
+if(JSON.stringify(squareCandidates)!=="[[29,233,3]]")throw Error("square minimality");
+let mirrorTests=0;
+for(let p=5;p*257<=6757;p+=2)if(prime(p)){
+ const a=carriers(p,15),b=carriers(257,15);
+ if(a[0]+b[0]+1>15||a[0]===undefined||b[0]===undefined)throw Error("missing bound");
+ mirrorTests++;
+ const k=a[0]+b[0]+1;
+ if(a[1]<=a[0]+1||b[1]<=b[0]+1||!prime(1+2**k*p*257))continue;
+ let earlier=false;
+ for(let j=1;j<k;j++)if(prime(1+2**j*p*257)||257===1+2**j*p)earlier=true;
+ if(!earlier)throw Error("smaller mixed mirror");
+}
+if(squareTests!==8||mirrorTests!==7)throw Error('wrong search size');
+~~~
