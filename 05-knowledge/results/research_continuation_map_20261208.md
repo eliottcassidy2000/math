@@ -895,3 +895,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [No two-hub Moore-57 spectral defect](shannon_moore57_no_two_hub_defect_20261210.md): the 6/7 table forces integral split projectors, ruled out by A₇ and parity. Independent of edit budget.
 
 - [Mixed Pollock nodes at every depth](shannon_pollock_mixed_node_all_depth_20261210.md): exact finite and stable density, including the even-valuation-only nonsplit contribution, and 252 exact replays.
+
+- [Joint Frobenius law of three mixed Pollock pairs](shannon_pollock_three_pair_frobenius_20261210.md): 64-state Galois group, forced tangent-sign parity, exact joint rational and quartic densities.
