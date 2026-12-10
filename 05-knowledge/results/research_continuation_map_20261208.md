@@ -260,3 +260,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Marked Poisson backward carry at the near-full Smith endpoint](artin_smith_endpoint_marked_poisson_carry_echo_20261210.md): rare-site overshoot and extreme-coordinate marks give an exact backward multiplication run followed by a compound-Poisson carry.
 
 - [Inhomogeneous conditional Smith Poisson law](affine_smith_full_residue_inhomogeneous_poisson_20261210.md): fixing the full residue deletes one coordinate and replaces the homogeneous intensity with a deterministic rotated simplex profile.
+
+- [Binary duty rigidity for pinned Smith clocks](affine_smith_full_residue_binary_duty_clock_capacity_20261210.md): every fixed rank offset sees the same normalized on/off profile, with uniform logarithmic error and exact efficient-clock capacity.
