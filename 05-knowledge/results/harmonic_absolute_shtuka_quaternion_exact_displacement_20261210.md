@@ -1,0 +1,33 @@
+# The order-eight Artin twins have exact displacement maxima 2 and 3
+
+December 10, 2026. The [sharp first-layer ranks](fermat_absolute_shtuka_extraspecial_mixed_rank_all_types_20261210.md) are 7 for D₈ and 9 for Q₈. Within those ranks the center has exact displacement maxima 2 and 3 respectively, when equivariant (not necessarily pointwise invariant) integral glue is allowed. For Q₈ the upper bound is independent of the choice of detector lattice.
+
+For an essential integral augmentation extension E, define the central displacement to be rank over F₂ of z−1 on E/2E. The comparison still requires integral splitting on every proper subgroup and global nonsplitting modulo 2. To produce displacement from a glue graph between the rational plus and minus lattices, choose a stable subspace in each reduction and an equivariant isomorphism, and adjoin the corresponding half-vectors. When the plus residues all have even augmentation, the extension remains integral; they need not have augmentation exactly zero. The central displacement on the half-vectors is the entire minus slot, injectively, since the new binary relations are graph relations.
+
+## The quaternion upper bound at total rank nine
+
+Let F=E^z. It has rank five at the sharp total rank, and is saturated. As a lattice for the quotient V₄, it has the three nontrivial character lines rationally: if a nontrivial character were absent, the proper-subgroup frame on its kernel would be rationally G-fixed and hence integrally G-fixed. Thus the fixed lattice F^G has rank at most two.
+
+For each nonzero binary character χ of V₄, choose an integral augmentation-one frame e_χ fixed by ker χ. If q is outside the kernel, put y_χ=e_χ+q e_χ∈F^G; it has augmentation two. Its reduction is nonzero, or else the frame e_χ would itself be globally fixed modulo 2. In F/2F the difference by any quotient element q is
+    (q−1)e_χ = χ(q) y_χ.
+Write Y for the mod-2 image of F^G. If its dimension were at most one, all three y_χ would have the same reduction and the sum of the three e_χ would be a forbidden residual global frame, since each q outside the identity evaluates nontrivially on exactly two characters. So Y has dimension two. The augmentation of the actual fixed lattice has image exactly 2Z₂: it contains a norm of augmentation 2 and contains no odd vector. Half-augmentation therefore defines a nonzero linear functional on Y taking value 1 at all three y_χ. Hence at least two of these residues agree.
+
+The three e_χ are independent modulo Y: a relation there must use an even number of them by augmentation, so could only identify two, but an element q separating their characters would then fix a vector with nonzero difference y_χ. Thus they and Y span F/2F. Pick the nonidentity quotient element q where the two characters with equal y_χ both take value 1. Its operator q−1 on F/2F has rank one, since it gives that same y_χ on both frames and zero on the third and on Y.
+
+Now lift q to Q₈. On E/2E let N=q−1. Then N⁴=0 and N²=z−1. If central displacement were four, in dimension nine the only possible Jordan type of N is 4+4+1: a block of size at most four contributes max(size−2,0) to rank N², so no other choice contributes four in dimension nine. The saturated image F/2F then equals ker N², of dimension five. But in that Jordan type N has rank two on ker N², contrary to the rank-one quotient element just proved. Since the central difference has rational rank four, it cannot have residual rank greater than four. Therefore displacement is at most three.
+
+## An equivariant graph with three quaternion directions
+
+Use the [Hurwitz negative lattice](fermat_absolute_shtuka_extraspecial_mixed_rank_all_types_20261210.md) W. Modulo 2, set A=i−1, B=j−1. They have the same two-dimensional image and kernel, as does A+B. Thus for every w the pair (Aw,Bw) is either zero or linearly independent. Choose a vector v outside their common kernel. The three-dimensional space ⟨v,Av,Bv⟩ is stable.
+
+Take the rank-five elementary coarse lattice in parity coordinates u₁,u₂,x₁,x₁₂,x₂ with u₁≡x₁+x₁₂ and u₂≡x₂ mod 2. Denote the invariant residues (2e₁,0),(2e₂,0) by y₁,y₂. Match Av and Bv to y₁ and y₂. Match v to the reduction of the vector u₁=u₂=x₁=x₂=1 and x₁₂=0. Its two differences are exactly y₁,y₂. All three anchors have even augmentation, and this is an injective equivariant graph. It supplies displacement three. A residual global frame must be unglued, since the center reads all three graph coefficients. But for any coarse vector of augmentation one, its two differences
+    (x₁+x₁₂)y₁,     x₁₂ y₁+x₂ y₂
+are linearly dependent: the determinant is (x₁+x₁₂)x₂, zero because their sum of diagonal bits is the augmentation. They cannot match the independent pair of nonzero detector differences required outside the common kernel. Matching two zero differences would already give a coarse fixed frame, also impossible. The local frames are inherited and the displacement bound is attained.
+
+## Dihedral and higher minus-type comparisons
+
+In the [plus parity construction](harmonic_absolute_shtuka_plus_detector_half_cube_invariants_20261210.md), the one-odd-vertex construction also works for n=1: the single neighbor takes the inactive block, and there are no other even slots requiring protection. This gives displacement two for D₈, all of its rational detector dimension, so is optimal.
+
+For minus-type extraspecial groups with n≥2, tensor the plus parity square lattice for n−1 pairs with the Hurwitz lattice. The common fixed space has dimension 2^n, the product of the two factor dimensions (the factors act independently before their central product). Use all these invariant residues plus one odd square vertex tensored with a nonzero Hurwitz-invariant vector. It is fixed by the quaternion generators, and each nonzero square-generator difference is an even neighbor tensored with the same invariant vector. The same inactive-block construction as for plus type supplies their n−1 anchor links; all remaining invariants go into protected coarse character residues. The proof excluding a false frame is unchanged: each inactive generator misses the neighbor assigned to its own block, and the quaternion generators have no anchors on their blocks. This gives displacement at least 2^n+1 at sharp total rank for minus type, with n=1 now also supplied by the exact quaternion construction. No maximality claim is made for n≥2.
+
+These rank and displacement distinctions occur in the finite Artin comparison, including the previously constructed arithmetic D₈/Q₈ twins. They do not construct an analytic absolute shtuka.
