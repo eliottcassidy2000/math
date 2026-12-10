@@ -130,3 +130,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Split-prime theorem for all edge-root signs](slack_seminar_rectangle_edge_general_independent_signs_20261210.md): if 2n−1 is prime, one split place separates every sign; rung nine gives full 4-cube symmetry and exact sign bias.
 
 - [Nonsplit sign isolation through odd edge rung 29](slack_seminar_rectangle_edge_signed_groups_through_29_20261210.md): eight full signed groups, with one local factorization criterion and exact modular replay.
+
+- [Shared diffusive-scale phase on both real edge ladders](slack_seminar_rectangle_edge_root_diffusive_phase_20261210.md): growing addresses i∼a√N have exact limiting shift arctan(erfi(a))/π.
