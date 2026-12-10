@@ -22,3 +22,17 @@ Here is a general way to find the hypergraph. Whenever \(k\le\binom m3\), choose
 If a binary distance-four encoder of length \(n\) and rank \(k\) has maximum reading arity four, the total count of incidences is at least \(4k\): the word made by turning on just one input has weight at least four. Every reading of arity one consumes three units of the total slack \(4(n-k)\). Thus at most \(\lfloor 4(n-k)/3\rfloor\) readings can report a single bit, including repetitions. In a length-optimal encoder only \(O(\log k)\) individual bits can be exposed this way. The balancing of old comparisons is mathematically necessary even when the user requests only a partially systematic chart.
 
 The complete systematic construction changes the geometric question: instead of folding a two-layer simplex stencil without increasing locality, it distributes 3-element check labels almost regularly. Distance-four testing needs neither a random placement nor an enumeration of possible error triples: distinctness handles pairs, and parity handles triples.
+
+## Any fixed distance and reading arity, for sufficiently large rank
+
+The same systematic question has an exact eventual answer even when neither distance nor locality is four. Fix target distance \(D\ge2\) and locality \(L\ge1\). For all sufficiently large \(k\), the least redundancy is exactly
+\[
+m=\left\lceil (D-1)k/L\right\rceil .
+\]
+The counting lower bound is unchanged. To get equality, use a simple bipartite incidence graph with row degree \(h=D-1\), column degree at most \(L\), and no four-cycle. Begin with the columns assigned cyclically to the \(hk\) row incidences, using \(h\) consecutive distinct columns per row (once \(m\ge h\)). This gives the degree bounds. Among graphs with the same degrees, take one with the fewest four-cycles. If an edge \(a-x\) belongs to one, choose an edge \(b-y\) with both endpoints outside distance three of either \(a\) or \(x\). Such an edge exists once \(hk\) is larger than the maximum number of edges incident to these two radius-three balls, a constant depending only on \(D,L\). Swap \(a-x,b-y\) for \(a-y,b-x\). No new four-cycle can use just one new edge, since no old length-three path joins its ends. A four-cycle using both new edges would need both removed edges. So the switch strictly decreases the number of four-cycles, proving existence and supplying an algorithm.
+
+Two parity rows of this graph intersect in at most one check. For \(\ell<D\) active data slots, write \(c_j\) for their counts at check \(j\). Since \(c_j\bmod2\ge c_j-2\binom{c_j}{2}\), the parity weight is at least
+\[
+h\ell-2\sum_j\binom{c_j}{2}\ \ge\ h\ell-\ell(\ell-1)=\ell(D-\ell)\ \ge\ D-\ell.
+\]
+Thus the systematic and check parts together have weight at least \(D\). In the four-by-four case the more economical regular 3-set construction above avoids the large-rank threshold entirely, because parity alone suffices for three active rows.
