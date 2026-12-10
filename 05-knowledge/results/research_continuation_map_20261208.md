@@ -156,3 +156,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact three-stage parity transition in affine weight classes](slack_seminar_affine_weight_class_parity_phase_transition_20261210.md): compact valid dependency codes realize zero readout, direction recovery, then affine offset recovery at successive depths.
 
 - [Nine-site chiral blocks give unbounded linked-deletion blindness](slack_seminar_linked_deletion_nine_site_chiral_blocks_20261210.md): inequivalent 9r-site codes have identical linked readings until r marks.
+
+- [Wider exact mark-density stability with spanning full sectors](slack_seminar_stability_near_sharp_mark_density_20261210.md): even depths tolerate mean deficit below 5/8 when the full labels affinely span.
