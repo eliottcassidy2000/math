@@ -73,3 +73,34 @@ Here \(\sum_{q\le 4H}\tau(q)\ll H\log(2H)\),
 - [October first actual owner collision](https://github.com/eliottcassidy2000/math/commit/3379f905b3c3b6e3e9ceabe30bde6554407d3739): keep the precise collision owner rather than treating distinct labels as interchangeable. Here the grouped \(h\)-shell owns the log loss; bounding each original Fourier numerator alone would erase the saving.
 
 The contemporaneous filter discussion also distinguished a continuous phase region from the permitted sampling lattice. The useful arithmetic analogue here is the Poisson majorant on the actual denominator sublattice, not any transfer of a GRH filter result.
+
+
+## 4. Retaining the archimedean shell saves a second logarithm
+
+**Sharper unconditional off-diagonal result:** \(E_{\rm off}\ll R^6(\log(2R))^2\). This supersedes the bound at the start of this note, without changing the homogeneous limitation. If the homogeneous fiber were \(O(R^4)\) per center, the corresponding conditional distinct-target bound would now be \(\gg X/(\log X)^2\).
+
+In each dyadic shell keep \(|\Delta C|\ll R^2 H\), which holds in the original collision and remains true after the common translation. Introduce a nonnegative band-limited majorant \(B(\Delta C/(R^2 H))\) of 1 on that fixed interval: take a suitably scaled squared sinc, whose Fourier transform is a nonnegative triangle supported on \([-\delta,\delta]\). Choose the fixed \(\delta>0\) sufficiently small. The identity of section 1 now has one extra integral against \(\widehat B(\xi)\); its cubic phase is \(a/q+\xi/(R^2H)\), and the same \(K_{H,q}\) is retained. The six-factor bound of section 2 is uniform in this perturbed cubic phase, since it was derived by bounding the absolute Fourier coefficients by the unweighted quadratic counts.
+
+We use the following averaged replacement for the rational fourth-power bound:
+\[
+ \int_{-\delta}^{\delta}|\widehat B(\xi)|
+ \|f(\cdot,\cdot,a/q+\xi/(R^2H))\|_\infty^4\,d\xi
+ \ \ll\ R^4 (H/R)^{1/2}\frac{\tau(q)}q+R^3\log(2R).
+\]
+Indeed double differencing gives the same sums with phase
+\[
+       6ars/q+6\xi rs/(R^2H).
+\]
+For \(q\le4H\), small fixed \(\delta\) makes the perturbation smaller than half the distance of any nonzero rational residue from the nearest integer (uniformly for \(|r|,|s|\ll R\)). Thus the nonzero residues contribute \(O(R^3\log(2R))\) as before, and the \(rs=0\) rows contribute \(O(R^3)\). On the remaining zero residues \(q\mid 6rs\), with \(rs\ne0\), the new geometric sum is bounded by
+\[
+ \min\!\left(R,\frac{C R^2 H}{|\xi rs|}\right)
+ \ \le\ C R^{1/2}\left(\frac{R^2H}{|\xi rs|}\right)^{1/2}.
+\]
+The \(|\xi|^{-1/2}\) integral is finite. Further,
+\[
+ \sum_{\substack{0<|r|,|s|\ll R\\q\mid6rs}}|rs|^{-1/2}
+       \ll R\,\tau(q)/q.
+\]
+For each \(r\), sum over multiples of \(q/\gcd(6r,q)\) for \(s\), giving \(O(\sqrt R\,\gcd(6r,q)/q)\). Then expand \(\gcd(r,q)=\sum_{d\mid(r,q)}\varphi(d)\), use \(\gcd(6r,q)\le6\gcd(r,q)\), and sum over the multiples of \(d\) for \(r\), which gives \(O(\sqrt R\,\tau(q))\). Putting the factors together proves the averaged fourth-power bound.
+
+Consequently the first term of the dyadic estimate in section 3 acquires a factor \((H/R)^{1/2}\), whereas the \(R^5H\ell^2\) term is unchanged. Both now sum geometrically (the logarithms are always \(O(\ell)\)), proving the unconditional \(R^6\ell^2\) estimate. The saving comes from keeping the true scale of the cubic difference while summing coherently over reduced rational phases, not from assuming those phases are uniformly distributed.
