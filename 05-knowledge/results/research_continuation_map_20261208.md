@@ -922,3 +922,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - [Random quadratic detector nullity law](shannon_hodge_random_quadratic_detector_rank_law_20261210.md): fixed-overhead iid rank distribution, via kernel moments and quadratic Fourier bounds.
 - [Random chart universality in fixed higher degree](shannon_hodge_random_all_prime_detector_nullity_20261210.md): the same exact limiting law for affine or projective puncturing via a partition-rank bound.
+
+- [Critical puncturing window for random polynomial charts](shannon_random_chart_critical_puncturing_transition_20261210.md): unique exceptional hyperplane product, exact one-line nullity mixture, and worst-case recovery at excess density c/D.
