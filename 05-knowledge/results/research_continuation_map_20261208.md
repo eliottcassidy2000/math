@@ -342,3 +342,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Ferrers extremality for every Hall–Smith loss layer](tournament_hall_smith_ferrers_compression_extremal_loss_20261210.md): union/intersection column compression maximizes all lost carry counts at fixed marked degrees.
 
 - [Flagged ballot determinant for arbitrary Ferrers profiles](tournament_ferrers_hall_arbitrary_profile_ballot_determinant_20261210.md): nonintersecting paths count every Hall address size and every Smith layer, with no ramp assumption.
+
+- [Cubic Moore alphabet bound from five-path gain fibers](harmonic_moore_five_path_gain_fibers_cubic_alphabet_bound_20261210.md): middle-edge geometry allows at most two five-paths per gain, strengthening the quadratic cover bound in higher degree.
