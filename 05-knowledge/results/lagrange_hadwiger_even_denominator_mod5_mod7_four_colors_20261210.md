@@ -64,4 +64,4 @@ If \(11\nmid\prod n_j\) and every trace reduces to \(0,\pm1,\pm2,\pm5\), the sam
 31412342132
 23034130241
 ~~~
-All 1,452 ordered unit moves pass directly. This gives a five-color upper bound for the full induced graph when the 11-test holds, even if the 5- and 7-tests both fail, e.g. trace \(1/30\). It does not imply that such a bank needs a fifth color.
+All 1,452 ordered unit moves pass directly. This gives a five-color upper bound for the full induced graph when the 11-test holds, even if the 5- and 7-tests both fail, e.g. trace \(7/30\). It does not imply that such a bank needs a fifth color.
