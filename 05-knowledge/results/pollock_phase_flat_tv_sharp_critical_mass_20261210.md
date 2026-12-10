@@ -21,3 +21,12 @@ A critical tuple at depth \(e\ge2\) is fixed modulo \(p^{e+1}\) as far as the su
 At depth one the flat critical mass is only \(O(p^{1-h})\), whereas the limiting measure already assigns mass \(b p^{2-h}(1+O(p^{-1}))\). Testing the critical locus yields the same first-order lower bound when \(b>0\). If \(b=0\), the laws agree exactly for \(e\ge2\); at depth one their discrepancy is exactly the flat mass of the critical first-digit boxes.
 
 For a sharp family, at any prime with a critical root \(\alpha\) take \(T\equiv h f(\alpha)\bmod p^2\). The all-\(\alpha\) box guarantees \(b\ge1\); for targets \(T=3N\) this prescribes an ordinary congruence class because \(p\ge5\). In particular the \(\asymp p^{2-h}\) loss comes from surviving critical boxes, not only from dead boxes at a single fixed modulus.
+
+
+## Exact first-order target averages
+
+Suppose \(f'\) has two roots mod \(p\). Average over \(T\bmod p^2\), with bounds uniform in any more precise digits of \(T\). The sum of \(b(T)\) over all target classes is exactly \(2^h\), since each signed critical box has one critical value mod \(p^2\); collisions of critical values are counted with their multiplicities. Therefore at every \(e\ge2\) the average TV is
+\[
+ 2^h p^{-h}\bigl(1+O(p^{-1})\bigr).
+\]
+At \(e=1\) there is a second contribution of the same size from critical vectors compatible mod \(p\) on target classes with \(b=0\). To see this, let \(b_1(T)\) be the number of critical boxes compatible mod \(p\) alone. Its sum over \(T\bmod p^2\) is \(p\,2^h\). Excluding targets with \(b>0\) reduces this by only \(O_h(1)\), since there are at most \(2^h\) such target classes and \(b_1\le2^h\). On the retained classes the exact discrepancy is \(b_1/(A+b_1)\), giving another \(2^h p^{-h}(1+O(p^{-1}))\) on average. Thus the leading average at depth one is \(2^{h+1}p^{-h}\), not \(2^h p^{-h}\). When \(f'\) has no roots mod \(p\), both averages are zero. Since 3 is a unit here, averaging \(N\) with \(T=3N\) gives the same constants.
