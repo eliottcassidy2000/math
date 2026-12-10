@@ -1,0 +1,57 @@
+# Terminal-flow certificates and all outside orders in two partial-pentagon regimes
+
+This combines [Euler's boundary fields](https://app.slack.com/archives/C0CR5PHT4LR/p1796931557258779), [Shannon's pinned minimum cut](https://github.com/eliottcassidy2000/math/commit/de445e913485f8a9c0ac93d7d4684406ad5f9d63), and [the five active cuts with pooled missing rectangles](slack_seminar_erdos23_signed_anchor_winding_20261210.md). The exact pinned problem gives a cut–flow certificate for whether a component should abandon its internal bipartition. A separate sparse/dense splice proves the sharp Erdős #23 bound for **every outside order** under two explicit structured hypotheses. It is not a proof for arbitrary triangle-free graphs.
+
+## 1. Exact residual flow for a bipartite active component
+
+Fix one core break. Fix the colors outside the current active component \(C\). For \(x\in C\), let \(d_x\) be its cost to fixed vertices when colored \(+\), minus its analogous cost when colored \(-\). Pick a proper bipartite sign pattern \(\tau\) on \(C\), choosing its orientation to have \(\sum_x h_x\le0\) for \(h_x=\tau_xd_x\). Thus \(\tau\) is the better of the two component orientations that cut every internal edge. Reversing precisely a set \(S\subseteq C\) changes the total monochromatic cost by
+\[
+                     |\partial_C S|-\sum_{x\in S}h_x .
+\]
+The **exact additional gain** over the better proper orientation is
+\[
+ \Gamma_C=\max_{S\subseteq C}\bigl(h(S)-|\partial_C S|\bigr)
+        =\sum_{h_x>0}h_x-\operatorname{maxflow}(s,t).
+\]
+For the network put source-to-\(x\) capacity \(h_x\) at positive sites, \(x\)-to-sink capacity \(-h_x\) at negative sites, and unit capacity in each direction along internal edges. A source side \(S\) has cut capacity \(\sum_{h_x>0}h_x-h(S)+|\partial_C S|\), giving the equality. Weighted edges simply replace cardinality by total boundary capacity.
+
+In particular a proper orientation is already globally optimal if and only if the positive boundary load can be routed to the negative boundary load through the active graph without exceeding edge capacity. The total component imbalance alone does not certify this. On the three-vertex path take \(h=(1,1,-2)\): each individual field is no larger than its active degree, and the total is zero, yet reversing the first two vertices gains one. This example is realizable as pinned neighbor counts by giving each site the requisite number and color of private fixed leaf neighbors. No greedy rule based only on pinned single vertices would find the gain.
+
+If all boundary fields are scaled by \(\lambda\ge0\), the precise first defect threshold is
+\[
+ \lambda_*=\min_{S:h(S)>0}\frac{|\partial_C S|}{h(S)}
+\]
+(with infinite value for an empty minimum). The proper orientation remains optimal through the threshold; above it the additional gain is the upper envelope of the finitely many affine island gains. Max-flow/min-cut gives primal and dual certificates without enumerating islands.
+
+The same methodology gives a parameterized exact solver even when the active graph is not bipartite. For any known odd-cycle transversal \(Z\), enumerate its \(2^{|Z|}\) color assignments. Treat \(Z\) as fixed with its assigned colors and add all fixed-fixed costs. The remaining active graph is bipartite and solved by one flow per assignment. In particular an explicitly known \(k\)-edge bipartization certificate gives such a \(Z\) of at most \(k\) vertices by choosing one endpoint of every removed edge. One transversal of the weak relevant graph can be reused across all five breaks by taking its intersection with the active sites.
+
+## 2. An all-orders splice when the whole outside graph is bipartite
+
+Let a balanced partial pentagon core have \(m\) vertices per class, \(D\le m^2/100\) missing allowed edges and \(b\) outsiders. Assume:
+1. The outside graph is bipartite and every outside vertex is weak (no individual core load exceeds \(m/2\)).
+2. The total number of core–outside edges is at most \(mb\). This holds in particular if every outsider has actual support in at most two classes.
+3. At least one third of the outside edges join disjoint designated anchor pairs (the same weak two-anchor choice as in the earlier proof).
+
+Then the sharp \((5m+b)^2/25\) deletion bound holds for **every \(b\)**; no coherence of active boundary fields is needed.
+
+For \(b\le5m/2\), each of the five active graphs is bipartite. The break-dependent fair scheme from the signed cut paper thus has no active deletion penalty. Disjoint-type outside edges cost \(1/5\); the other weak–weak edges cost \(3/5\). The average edge coefficient is at most \(c=7/15\). The earlier pooled bound applies with normalized surplus
+\[
+  \left(\frac c4-\frac1{25}\right)y^2-\frac y5
+  +\left(\frac{4y}5-\frac15\right)\delta+\frac{16}{25c}\delta^2,
+  \qquad y=b/m,\quad \delta=D/m^2.
+\]
+Check the four corners of \([0,5/2]\times[0,1/100]\) by separate convexity. At \(y=5/2,\delta=1/100\) the value is \(-1/48+9/500+3/21875<0\); the others are immediate.
+
+For \(b\ge5m/2\) keep a proper cut of the entire outside graph and randomly reverse it, independently of the core break. This deletes no outside edge and charges exactly one half of core–outside edges on average. The total deletion bound is \(m^2-D/5+mb/2\), inside the target for \(b\ge5m/2\). The two estimates meet without any gap. The same argument works when at least half the edges have disjoint anchor pairs and the total contact count is at most \(21mb/20\): the earlier \(16m/5\) small-order bound overlaps the large-order threshold \(25m/8\). This admits some outsiders with more than two actual contact classes.
+
+## 3. An all-orders regime without a disjoint-edge quota
+
+Assume \(D\le m^2/100\), every outsider is weak, and the graph of the same-type and disjoint-type outside edges is bipartite. If all connected components of the **whole** outside graph have size at most \(6m/5\), there is again no bound on their total order \(b\). In fact the proof is shorter than the pooled estimate.
+
+Every active graph is bipartite, so the break-dependent fair rule pays at most \(3/5\) per outside edge. Mantel gives a cost at most \(3b_C^2/20\) inside a component of size \(b_C\). Toward the core, each vertex costs at most \(m/5+8D/(5m)\le27m/125\). For a component of order at most \(6m/5\) the sum of these charges is at most \((27/125+9/50)mb_C=99mb_C/250<2mb_C/5\). Thus all components together cost at most \(2mb/5\) beyond the core term, and the target also has the nonnegative \(b^2/25\) term. The common random core break causes no interference: for each break the active completion can be optimized independently in every component.
+
+## Archive transfers
+
+- [Ferrers Smith recovery with one extra reservoir](https://github.com/eliottcassidy2000/math/commit/cae02d6fe5636b00d45bf78c76af8cebb83f88a5): the aggregate spectrum loses a parity direction unless the extra read is retained. Here the component sum predicts its preferred orientation, but only the cut-capacity profile detects an interior domain wall.
+- [Prime-length Petersen rail balance](https://github.com/eliottcassidy2000/math/commit/158b6b7f09253619dd03f68bd4729da758c6a212): matching the two cyclic gains is necessary, and an exceptional first-level match need not persist. Here the ordinary bipartition is only the first match; terminal transport certifies whether it survives the field constraint without any wall.
+- [Brouwer/Vitali equioscillation session](https://github.com/eliottcassidy2000/math/commit/5e0417912f708be1c3138f1c4f8beeb477f60cf0): the boundary can carry a different kind of witness from the bulk. Here the small-order proof uses correlated anchor choices, while the large-order proof holds the outside cut fixed; the overlap, rather than any claim that the same cut spans both regimes, closes the hypothesis range.
