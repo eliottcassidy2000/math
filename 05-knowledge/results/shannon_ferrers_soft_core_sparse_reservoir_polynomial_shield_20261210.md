@@ -33,3 +33,19 @@ Finally add s=ceil(log n/|log v|) matching edges on disjoint rows and columns ou
     O_Q(H² Q^-H v^s + (H+M+s)H² Q^-H/n + n Q^-n)
 
 in normalized covariance. The chosen slack makes this o(n^-α), and the extra matching costs only O(log n) entries. This is a prechosen design, since the random construction is only used to prove existence of a fixed erased set.
+
+## Strict improvement: recycle the reservoir demands back into the core
+
+Euler independently gave the same zero-step soft profile in the [seminar](https://app.slack.com/archives/C0CR5PHT4LR/p1796943509457299). There is a strictly improving algebraic operation on such profiles. Use distance from the *end of the depth interval*, x=1−s, so profiles are nondecreasing in x and y. Let γ(x,y) be a symmetric profile in [0,3/4], increasing in each variable, with residual b(x)=x−∫γ(x,y)dy nonnegative and nondecreasing. Write B=∫b. If B>0 replace the profile by
+
+    γ_new(x,y) = min(3/4, γ(x,y)+b(x)b(y)/B).
+
+The new profile remains symmetric and increasing; its row increment is at most b(x), so the residual stays nonnegative. More importantly it remains nondecreasing. For x_2>x_1 the change in the new row sum is at most the change in the old row sum plus b(x_2)−b(x_1), since the input to the clip is increasing and clipping is 1-Lipschitz. This bound equals x_2−x_1. Thus every iterate is feasible for the same two-axis construction. The cost strictly improves whenever the old profile is below 3/4 on a set of positive measure where both deficits are positive, since γ−1+sqrt(1−γ) is strictly increasing up to 3/4. This is true for the displayed zero-step profile. Its first iterate lowers the explicit coefficient to approximately **0.347968**. The integral formula with this new γ is the exact coefficient; the decimal is numerical.
+
+The iterates increase to a feasible limit by monotone convergence; fixed finite iterates suffice for the construction and hence their limiting cost is an attainable asymptotic upper coefficient by diagonalization. If the limiting total deficit is positive, its positive-support square is saturated at 3/4 almost everywhere: otherwise a positive gap at such a pair would still receive an increment bounded away from zero. This gives a constructive certificate of where the residual cannot be recycled by this particular operation, not a proof of the global optimum.
+
+For comparison there is a universal lower cost within this *continuum shared-core plus priced-exterior ansatz*. Concavity and monotonicity of g(u)=u−1+sqrt(1−u) on [0,3/4] give
+     
+    ∫ g(γ(x,y)) dy ≤ g(min(x,3/4)).
+
+Hence the ansatz coefficient is at least 1/2−∫_0^1 g(min(x,3/4))dx=31/96. This is not a lower bound on arbitrary deterministic refresh designs.
