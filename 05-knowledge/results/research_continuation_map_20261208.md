@@ -907,3 +907,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Rank-three cubic Frobenius probe diameter](shannon_dickson_rank_three_probe_diameter_20261210.md): exact admissible width 144, conditional Dickson infinity, explicit prime bank at 180 and sieve through 20 million.
 
 - [Conductor Pareto fronts for width-96 cubic probes](shannon_cubic_probe_conductor_pareto_20261210.md): three complete maximum-prime versus product/discriminant frontiers and all four minimal wheel patterns.
+
+- [Exact affine voltage law on minimum Hamilton domino covers](shannon_cayley_domino_exact_affine_voltage_law_20261210.md): exact signed Fourier factors, full support from three links, alternating ordered nonabelian law, and 9,856 checks.
