@@ -18,7 +18,7 @@ This is related to the usual [Jacobsthal covering problem](https://www.mscand.dk
 
 To decide coverage of \([1,N]\), it suffices to enumerate \(2\le d\le\max(3,N+1)\). All \(d>N\) forbid no entry. Process the primes up through \(N\), branching over no residue or one of the \(p-1\) nonzero residues. Primes above \(N\) each cover at most one address, and any needed singleton can actually be covered by a fresh such prime. A small prime that covers at most one still-uncovered address can therefore be omitted in favor of this tail budget. The replay is an exact recursion, not a sampled search over prime lists. A cover at \(H-1\) and nonexistence at \(H\) suffice.
 
-Here each triple is \((m,a,d)\); use \(n=H\) in the respective column. Direct substitution gives \(\gcd(1+ka,m)>1\) or \(d\mid k\) for every \(1\le k<n\), and neither for \(k=n\). The underlying graph and the lift are genuinely vertex-transitive Cayley digraphs: on \(\mathbb Z/(mn)\times\mathbb Z/d\), take steps \((1,0)\) and \((1+na,1)\). They generate the group, so the digraph is strongly connected. Project to the first cyclic coordinate, place a switch at each of the \(n\) residue classes, and record the second-coordinate voltage. The large bounds thus cannot be removed merely by requiring vertex-transitivity in the constant-step model.
+Here each triple is \((m,a,d)\); use \(n=H\) in the respective column. Direct substitution gives \(\gcd(1+ka,m)>1\) or \(d\mid k\) for every \(1\le k<n\), and neither for \(k=n\). The underlying graph and the lift are genuinely vertex-transitive Cayley digraphs: on \(\mathbb Z/(mn)\times\mathbb Z/(md)\), take steps \((1,0)\) and \((1+na,1)\). They generate the group, so the digraph is strongly connected. Project to the first cyclic coordinate and place a switch at each of the \(n\) residue classes. A switched orbit replaces **\(m\)** arcs, giving voltage \(m\) in \(\mathbb Z/(md)\), of exact order \(d\). Thus the drift for \(k\) switches is \(km\), zero precisely when \(d\mid k\). The original version's deck \(\mathbb Z/d\) did not realize all table entries; the abstract covering argument and the constants are unchanged. The large bounds thus cannot be removed merely by requiring vertex-transitivity in the constant-step model.
 
 | \(r\) | \(H\), odd \(m\) | \(H\), unrestricted \(m\) | Unrestricted example | Odd-order example |
 |---:|---:|---:|---|---|
@@ -76,11 +76,25 @@ for(let r=0;r<expected.length;r++){
 }
 ~~~
 
+Cross-check of the corrected Cayley realizations (three numbers following (n) are (m,a,d)):
+
+~~~js
+const rows=[[3,5,4,2],[3,5,4,2],[6,14,3,4],[5,77,62,2],[10,66,19,3],[9,429,161,2],[18,2622,2017,4],[11,12597,12029,2],[22,124062,10321,3],[19,70035,9673,2],[38,370230,216149,4],[23,3492615,1235684,2],[46,30863490,20637667,4],[33,22777755,2679239,2]];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+for (const [n,m,a,d] of rows) {
+ const hits=Array.from({length:n},(_,i)=>i+1)
+   .filter(k=>gcd(1+k*a,m)===1 && (k*m)%(m*d)!==0);
+ if (hits.length!==1 || hits[0]!==n) throw Error(JSON.stringify([n,m,a,d,hits]));
+}
+~~~
+
 ## Archive transfer and next question
 
 - The [March tournament path/cycle calculation](https://github.com/eliottcassidy2000/math/commit/ce9dc5be442b69bf8cbac35382aa2cd5ce8c0e70) uses an exact count on path or cycle coordinates. Its Jacobsthal *sequence* is not the Jacobsthal *function* here; testing the name match exposed a false shortcut. The useful transfer is to retain a marked path of sizes and solve the exact interval-cover problem rather than inheriting the recurrence.
 - The [August two-address versus length-two resultant seam](https://github.com/eliottcassidy2000/math/commit/ca721956d08b9e475c32c35f30180537590b0390) distinguishes a total collision count from its addresses. Here it separates all small-prime multiple hits from the exact singleton budget for all unbounded primes.
 - The [October inverse-order Paley tournament calculation](https://github.com/eliottcassidy2000/math/commit/b9f059b3a705c02e8a6fbeabea915837f41d33c0) suggested retaining inversion in each prime clock. The forbidden residue is \(-a^{-1}\), not zero, and inversion plus CRT recovers an actual Cayley step from a covering certificate.
 - The [November arithmetic-graph paired-parent session](https://github.com/eliottcassidy2000/math/commit/ba5816cc830697ee9e4826655e17fc18fd63d4f8) distinguished joint events from their one-coordinate shadows. For the nonconstant marks, comparing two subsets with a shared \((k-1)\)-set is the joint test; marginal return tests alone would not force equal marks.
+
+For heterogeneous exponents when the rotation order has radical \(2p\), see [Gauss's sharp six-versus-four theorem](gauss_lovasz_even_two_prime_exact_switch_radius_20261210.md): the distinction is an element of order four in the effective voltage group, not just an involution.
 
 Next: find a graph-structural condition producing an array of commuting orbit switches in the first place, or handle heterogeneous exponents by tracking both count and weighted count rather than collapsing them to one clock.
