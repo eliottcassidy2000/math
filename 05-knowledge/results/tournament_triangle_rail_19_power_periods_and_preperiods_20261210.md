@@ -9,7 +9,7 @@
 | 19⁴ | 19³P | 3 | 2 |
 | 19⁵ | 19⁴P | 4 | 3 |
 
-No pattern for all powers is asserted by this finite certificate.
+The finite certificate is extended to exact preperiods at every power in the addendum below.
 
 ## A small matrix rather than a periodic orbit search
 
@@ -37,3 +37,19 @@ Pseudocode for reproducing all residues using exact integers:
         w = (M*w) mod 19^a
 
 These clocks differ from a straightforward lift of the two mod-19 periods: a sector invisible to the even rail modulo 19 becomes visible modulo 19², and the odd rail acquires a genuine initial transient.
+
+## All-depth exact transients from the zero-cell operator
+
+[Shannon's value-grid proof](tournament_triangle_rail_mod19_all_power_exact_eventual_periods_20261210.md) establishes the eventual period at every depth and reduces all first-digit nilpotent information to the sites m=19t. The remaining transient bounds are **exact at every depth**: the singleton preperiod modulo 19^a is a−1, and the pair preperiod is max(0,a−2). Here is the effective first-digit operator that proves it.
+
+Write p=19 and J for the value-grid operator. Use its canonical nilpotent projector Q and the integral isomorphism that restricts the nilpotent summand to the values on zero sites. On that summand J is divisible by p. If g(t) gives zero-site coordinates modulo p, the reduction of the corresponding nilpotent vector solves the Dirichlet recurrence between adjacent zero sites:
+    f(pt+r+1) + r f(pt+r) − f(pt+r−1)=0  (1≤r≤18),
+with endpoints g(t),g(t+1). Write f(pt+r)=u_r g(t)+v_r g(t+1). Reflection r↦19−r preserves this recurrence and interchanges its endpoint conditions; hence u_1=v_18 and u_18=v_1. The recurrence with f(0)=0,f(1)=1 reaches f(19)=8 modulo 19, so v_1=8^(-1)=12. At a zero site, restriction of J divided by p therefore gives the operator
+    (Zg)(t)=12t[g(t+1)−g(t−1)]   (mod 19).
+Indeed the middle term inside J vanishes modulo p, and substitution of the two neighboring cell formulas cancels the g(t) terms. In particular the coordinate function t is an eigenvector with eigenvalue 5 and t² is one with eigenvalue 10.
+
+For the rail started with m^d, d=1 or 2, applying Q amounts to applying a polynomial in J. Its value profile is consequently represented by an integer polynomial of parity d with zero constant term (choose integer coefficients for the polynomial in J). Its zero-site values are divisible by p^d, and after division by p^d and reduction modulo p the resulting profile is C_d t^d, since all higher powers of m vanish in this reduction. The scalar C_d is independent of depth as soon as a≥d+1, because the canonical nilpotent projectors commute with reduction on the profiles that factor through a smaller grid. Evaluation at m=1 on the zero summand modulo p reads u_1 g(0)+v_1 g(1)=12 C_d on this profile.
+
+The finite replay supplies its initial amplitude: at depth two the singleton period discrepancy at k=0 is 133=7p, and at depth three the pair discrepancy at k=0 is 3971=11p². In both cases the stable component cancels at the certified period, and the nilpotent component at that lag is zero. Thus 12C_1=−7=12 and 12C_2=−11=8 modulo 19; both are nonzero. Consequently at any depth a≥d+k+1,
+    (J^k Q m^d)(1)/p^(d+k) ≡ 12·5^k for d=1, or 8·10^k for d=2 (mod 19).
+The division is legitimate from the zero-site isomorphism and the p-divisibility of J on the nilpotent summand. The residue is never zero. At depth a>d the component is therefore nonzero at k=a−d−1, and zero at every k≥a−d. Any eventual period agrees with the stable periodic component on a tail, and cannot already hold at that last nonzero transient step: a sufficiently large multiple of the period lies in the tail. Together with the known eventual periods this proves the exact preperiod formulas.
