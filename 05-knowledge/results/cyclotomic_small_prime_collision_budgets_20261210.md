@@ -34,4 +34,24 @@ For \(p=2\), the six affine lines are exactly the six unordered pairs among four
 
 Parallel classes partition the \(n\) marks into \(p\) lines, so the maximum line load is at least \(n/p\). Equality forces every line to carry \(n/p\). For a point \(x\) of multiplicity \(b_x\), the sum of the loads of the \(p+1\) lines through it equals \(n+p b_x\), since each other point is counted just once. At equality this gives \(b_x=n/p^2\), so \(p^2\mid n\); conversely uniform multiplicities attain equality. This proves both claims about distances divisible by \(p-1\) in the statement.
 
-Set \(P=p(p-1)\) and write \(N_p(d)\) for the balanced budget. Adding one copy of every affine point increases the length by \(p^2\), every line load by \(p\), and the distance by \(P\), so \(N_p(d+P)\le N_p(d)+p^2\). For any fixed residue class of \(d\bmod P\), the nonnegative integer excess over \(\lceil pd/(p-1)\rceil\) is therefore nonincreasing. It stabilizes, proving that eventually \(N_p(d+P)=N_p(d)+p^2\). The periodic offsets for odd \(p\) are not evaluated here.
+Set \(P=p(p-1)\) and write \(N_p(d)\) for the balanced budget. Adding one copy of every affine point increases the length by \(p^2\), every line load by \(p\), and the distance by \(P\), so \(N_p(d+P)\le N_p(d)+p^2\). For any fixed residue class of \(d\bmod P\), the nonnegative integer excess over \(\lceil pd/(p-1)\rceil\) is therefore nonincreasing. It stabilizes, proving that eventually \(N_p(d+P)=N_p(d)+p^2\). The ternary offsets are computed below.
+
+## Ternary closed law and a finite residue test for any prime
+
+For \(p=3\), the exact balanced length for every \(d\ge2\) is
+\[
+ N_3(d)=\lceil 3d/2\rceil+
+ \begin{cases}
+ 0&d\equiv 0,5\pmod 6,\\
+ 1&d\equiv 1,2,3,4\pmod 6.
+ \end{cases}
+\]
+Here is also the general load-deficit test behind the calculation. Set \(r=n-d\), \(\sigma=pr-n\), and for each line \(L\) prescribe its load deficit \(\delta_L\ge0\) relative to \(r\). The deficits in each parallel class sum to \(\sigma\), and the reconstructed point weights are
+\[
+ b_x=\frac{r+\sigma-\sum_{L\ni x}\delta_L}{p}.
+\]
+Conversely, if the deficits have the right class totals and the above weights are nonnegative integers, they solve the load problem. For a fixed line \(L\), summing the pencils through its points counts \(L\) exactly \(p\) times, the other lines in its direction zero times, and every line in another direction once. Thus the sum of \(b_x\) on \(L\) equals \(r-\delta_L\). Summing one parallel class then gives total \(n\). This is a finite search over bounded deficits for each candidate excess over \(\lceil pd/(p-1)\rceil\); at large \(d\) the positivity check becomes automatic, so only \(r\bmod p\) and \(\sigma\) matter. For fixed \(p\) this also gives a finite algorithm for all eventual offsets, since the uniform-copy construction bounds the necessary excess by \(p^2\).
+
+To apply it at \(p=3\) and \(n=\lceil3d/2\rceil\), for even \(d\) the test is the uniformity condition already proved. For odd \(d\), \(\sigma=1\), so there is exactly one marked deficit line in each of the four directions. Let \(j_x\) count these lines through \(x\). Their total incidence count is 12, and \(j_x\equiv r+1\pmod3\). When \(d\equiv1\pmod6\), this forces \(j_x=2\) at all nine points, giving 18 incidences, impossible. When \(d\equiv3\pmod6\), four points would need \(j_x=3\) and the others \(j_x=0\); the four triple points would use 12 intersecting pairs of lines, but there are only six pairs. When \(d\equiv5\pmod6\), concurrent deficit lines work (one point has \(j_x=4\), the others \(j_x=1\)).
+
+For attainment at the listed lengths, append the uniform nine-point block as many times as needed; it increases distance by six. The small witnesses for distances \(1,2,3,4,5,6\) have sizes \(3,4,6,7,8,9\): use a noncollinear triple, the four-point square \(\{0,1\}^2\), and then arbitrary subsets of the given sizes of the nine-point plane. The distance-one block is only being used to construct larger instances with \(d\equiv1\).
