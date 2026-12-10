@@ -700,3 +700,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Repeated-bias Hankel normal form](chan_pak_repeated_bias_hankel_normal_form_20261210.md): independently variable integer multiplicities for q bias values separate packet counts and sums. Width-one index packets give a basis, Hankel minors generate the kernel, and the first alias has weight (q+1)(2q+3) and nullity one.
 
 - [Nonunit transfer twists and growing homological degree](absolute_habiro_twisted_transfer_derived_axis_20261210.md): factor T−λ=T(1−λS), compute the nonunit cyclic right module, and place the finite-prime joint eigenfamily in homological degree |F|. The direct-limit Koszul complex is acyclic even when all-prime joint eigenfamilies exist.
+
+- [Sharp geometric alias threshold and the five-cycle weight-39 boundary](chan_pak_two_excess_geometric_threshold_and_39_20261210.md): minimal visible grouped specializations have double collision zeros even with unequal block sizes, giving the exact geometric threshold 3k+2q(q+1). With three biases and five cycles weight 39 has one geometric alias and one pure cancellation alias.
