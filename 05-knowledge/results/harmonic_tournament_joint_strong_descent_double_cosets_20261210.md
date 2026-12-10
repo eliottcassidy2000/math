@@ -1,6 +1,6 @@
 # Strong tournament descent under several returns: a two-orbit obstruction
 
-2026-12-10. **Proved.** Combines [Euler's strong-flow gate](https://app.slack.com/archives/C0CR5PHT4LR/p1796880357802809) with [Kaczynski's simultaneous-return test](harmonic_tournament_mark_joint_descent_and_odd_cycle_density_20261210.md). Work on the actual joint permutation image on the marked set, not the abstract group upstairs.
+2026-12-10. **Proved.** Combines [Euler's strong-flow gate](https://app.slack.com/archives/C0CR5PHT4LR/p1796880357802809) with [Kaczynski's simultaneous-return test](harmonic_tournament_mark_joint_descent_and_odd_cycle_density_20261210.md). Euler independently found the same double-coset gate and six-mark witness [in the live thread](https://app.slack.com/archives/C0CR5PHT4LR/p1796880418336789). The classification below goes beyond that witness. Work on the actual joint permutation image on the marked set, not the abstract group upstairs.
 
 **Theorem.** Let G act faithfully on a nonempty finite set X. A G-invariant strongly connected tournament exists precisely when G has odd order and either (i) it has one orbit, (ii) it has at least three orbits, or (iii) it has two orbits A and B and its diagonal action on A × B has more than one orbit. A singleton is regarded as strong.
 
@@ -17,3 +17,14 @@ Put two triples A and B under independent rotations by G = C₃ × C₃. The gro
 Six marks are minimal for this phenomenon. A joint weak-but-not-strong action must have two odd-sized orbits, so below six the only possibilities are 1+1 and 1+3 (the empty set is excluded). On 1+1, the identity already fails strong descent. On 1+3, the image on the triple is transitive and of odd order, hence contains a 3-cycle; that element fixes the other mark and fails the cyclic strong test.
 
 This is a statement about joint permutation actions. It does not assert that the independent two-triple action occurs for a particular harmonic chart. Single Frobenius alone always has cyclic image and cannot realize it.
+
+## Classifying the entire independent-product family
+
+Let transitive odd-order permutation groups P ≤ Sym(A) and Q ≤ Sym(B) act independently on two nonempty blocks, of sizes a and b. Their product is always joint weak-but-not-strong. **Every individual element admits a strong invariant tournament if and only if at least one of the following holds:**
+- gcd(a,b) > 1;
+- P contains no a-cycle;
+- Q contains no b-cycle.
+
+Indeed any element has only odd cycles. It has at least one cycle in each block, so the only way to fail the cyclic strong test is to be a full cycle on both blocks and have coprime lengths. Independence lets us choose those two full cycles simultaneously whenever they exist. In particular, coprime block sizes can still give counterexamples to all individual tests: let C₃ × C₃ act regularly on nine points and C₅ regularly on five. Their product has a single joint seam, but every element has at least three cycles in the nine-point block.
+
+This classifies all abelian joint weak-but-not-strong actions, not just those presented as products. If faithful abelian G has exactly two orbits, point stabilizers H and K are kernels on the respective orbits. Their intersection is trivial and joint failure says HK=G. The map G → G/H × G/K is therefore an isomorphism, and the quotient actions on their respective blocks are regular. A regular group has a full cycle precisely when it is cyclic. Thus in the abelian case every individual return passes exactly when the two quotient orders share a prime or one quotient is noncyclic. On six marks the only all-individual-pass joint counterexample, up to permutation isomorphism, is C₃ × C₃ on the two triples: type 1+5 fails individually by a 5-cycle, and on type 3+3 the odd image lies in C₃ × C₃ and has to act transitively on the nine seams.
