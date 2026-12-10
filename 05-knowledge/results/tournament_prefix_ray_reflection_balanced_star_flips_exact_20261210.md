@@ -21,3 +21,13 @@ Here r is odd and k=(r−1)/2. The same q_* is feasible and stationary (the line
 Let w=q−q_* for any feasible q, and write w=t v+z with z orthogonal to v. For t nonzero choose the one of the two binding normals whose dot product with t v is negative. Feasibility gives n·w≥0, so by Cauchy–Schwarz
     ||z|| ≥ |t|√((k+1)/(k−1)).
 Then wᵀ(rI−2L)w ≥ −t²+(r−2)||z||² is positive for any nonzero w (also when t=0). Since q_* is stationary, it is the unique constrained minimum in spite of the negative eigenvalue. If the extreme leaves are absent, all the population inequalities at q_* are strict, and a sufficiently short move along v strictly lowers the loss. For example at r=9 the maximal balanced leaves {1,2,7,8} give the exact prefix coefficient 184/63 with two zero populations.
+
+## An exact integer clock at the stationary nonconvex boundary
+
+The same cone estimate extends [Parmenides's nearest-lattice argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796883194749839) to this nonconvex case with zero first derivative. In fact the displayed bound on t²/||z||² gives the uniform bound
+    wᵀ(rI−2L)w ≥ k||w||²
+on the feasible difference cone (use r=2k+1). So rounding is controlled even though the Hessian on the entire mean-zero space is indefinite.
+
+For total population n, measure centered cumulative count errors w relative to n x*. Relax only the nonnegativity constraints on coordinates where x* is positive. The admissible affine lattice, with the constraints retained at the two zero populations, repeats when n is increased by the common denominator D of x*. Rounding every cumulative ideal count down gives a feasible comparator even at zero-population edges: coinciding ideal cumulative counts have the same floor. Its centered cumulative error has range at most one and squared norm at most r/4. Since the largest Hessian eigenvalue is at most r, its rounding loss is at most r²/8. Every relaxed minimizer then has ||w||²≤r²/(4k), so each adjacent difference of errors is in absolute value at most r/√(2k). Therefore the dropped constraints are automatic once n·min_(x_i*>0)x_i* ≥ r/√(2k).
+
+This proves an exact O(1) correction periodic in n from that threshold onward. Its least period is D: coercivity makes its only zero residue 0 modulo D, and there is zero loss precisely when all ideal counts are integers. For r=9 and leaves {1,2,7,8}, the optimal population vector is (0,9,12,7,7,7,12,9,0)/63. The correction to (184/63)n² consequently has least period 63 for n≥29 (in particular on the odd orders used for regular tournaments, with residues taken modulo 63). This is not the 378-denominator clock of the central maximal star, whose first derivative in the outward direction is nonzero.
