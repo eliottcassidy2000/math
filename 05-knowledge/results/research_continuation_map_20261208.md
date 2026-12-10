@@ -158,3 +158,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Nine-site chiral blocks give unbounded linked-deletion blindness](slack_seminar_linked_deletion_nine_site_chiral_blocks_20261210.md): inequivalent 9r-site codes have identical linked readings until r marks.
 
 - [Wider exact mark-density stability with spanning full sectors](slack_seminar_stability_near_sharp_mark_density_20261210.md): even depths tolerate mean deficit below 5/8 when the full labels affinely span.
+
+- [Seven-eighths stability with two outer center directions](slack_seminar_mark_stability_seven_eighths_two_outer_directions_20261210.md): for d≥6, exact scalar circuit completion holds at mean deficit below 7/8, without a span assumption.
