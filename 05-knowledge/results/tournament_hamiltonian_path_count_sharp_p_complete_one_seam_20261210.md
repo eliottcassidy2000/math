@@ -20,3 +20,14 @@ No assumption of a perfect matching is needed for this estimate.
 By [Valiant's zero-one permanent theorem](https://www.sciencedirect.com/science/article/pii/0304397579900446), this gives #P-hardness under polynomial-time metric reductions. For membership in #P, a witness is a permutation of the vertices; accept exactly if every consecutive pair is an arc. Use fixed-length binary vertex names and reject out-of-range or repeated names to get one accepting witness per path.
 
 The distinction is structural: finding a maximum return matching is easy, but counting the maximum-return words records an arbitrary permanent. The polynomial padding reads that count despite the requirement that every ordinary tournament path total is odd. No claim about realizing any prescribed odd total follows from this reduction.
+
+
+## Bounded local reversal degree and the threshold problem
+
+The hardness already holds when each outer vertex is incident to at most three reversed arcs. To see this without an extra counting theorem, replace each vertex of degree \(d\ge1\) in a bipartite input graph by \(d\) ports in its own bank and \(d-1\) internal vertices in the opposite bank. Together these form the alternating path
+\[
+ P_1-Q_1-P_2-\cdots-Q_{d-1}-P_d.
+\]
+Give each port exactly one of the old incident edges, linking the corresponding ports of neighboring gadgets. In a perfect matching, exactly one port per gadget is matched externally, because all \(d-1\) internal vertices must use distinct ports. Removing any prescribed port leaves two even paths, each with its unique perfect matching. Thus perfect matchings correspond bijectively to those of the original graph. Every new vertex has degree at most three, no new vertex is isolated, and the graph is still balanced (the side imbalance of each gadget is the side imbalance of its original vertex). Apply the same tournament encoding to this sparse graph. In particular, hardness does not require a large number of reversed arcs incident to any one vertex.
+
+Also, deciding \(H(T)\ge K'\) for a binary integer threshold \(K'\) is in PP, and admits a many-one reduction from binary-permanent threshold on this restricted family. For a binary permanent threshold \(k\), use the same one-query construction and compare \(H(T)\) with \(\lceil (n!k-1/2)(n+1)^m\rceil\). The \(1/4\) error proves both directions. Membership in PP is immediate by comparison of a #P function with an explicitly given integer. The actual many-one reduction above does not use any assumption on which hardness notion is already known for binary-permanent threshold.
