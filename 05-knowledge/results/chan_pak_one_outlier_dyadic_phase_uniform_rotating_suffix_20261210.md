@@ -80,3 +80,23 @@ Neither the forward and reversed readings nor the coefficient phases of an inter
 For \(r\le L/12\), the preceding triangular-pair bound already gives an exponentially small sum of the **absolute** Fourier coefficients over that effective order: \(2^{r-1-(L-r-1)/8}\ll e^{-cL}\). For \(r>L/12\) and \(r\le(1/2-\epsilon)L\), take \(b=2\) and \(s=\min(r-1,L-2h-2)\gg_\epsilon L\). The sum of squares across the \(D\) frequencies of that order is at most \(1/K\). Sum over effective orders and use Parseval. For the pointwise assertion take \(b=3\) and \(s=\min(r-1,L-3h-2)\gg_\epsilon L\) when \(r\le(1/3-\epsilon)L\); the sum of absolute coefficients over that effective order is at most \(K^{-1/2}\). Fourier inversion gives the claimed relative probability bound.
 
 Allowing the last Fourier block to be short is what improves both proportions: it need only pay down the remaining error after the preceding blocks, not enumerate an entire additional \(D\)-state word. This still does not solve the integer-address problem at full \(k\) comparable to the whole backbone length.
+
+## Short-interval joint counts and a distinct-value bound
+
+Use [Euler's short-interval argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796898063167899) with the stronger pointwise threshold. If \(0<\lambda<1/2\), \(Y^{1-\lambda}\le\Delta\le Y\), and
+\[
+ k\le ((1-2\lambda)/3-\epsilon)\log_2Y,
+\]
+then every odd residue class modulo \(2^k\) has \((2\log 2+o(1))\Delta/2^k\) normalized one-outlier **presentations** in \([Y,Y+\Delta]\), uniformly in the class and interval.
+
+For clarity, only \(O(1)\) word lengths \(a=\log_2Y+O(1)\) contribute, since a normalized length-\(a\) word has \(2^{a-2}\le H\le 2^a\). Pin the first and last \(t=\lceil\lambda\log_2Y+2\log_2\log Y\rceil\) bits; the reversal-product estimate confines the whole resulting bin to an interval of length \(O(Y2^{-t}+a)=o(\Delta)\). Inside bins use the pointwise phase theorem on \(L=a-2t\) free bits. The bins crossing either endpoint lie in two bands of total length \(o(\Delta)\); the known presentation counting law \((\log 2)\,\mathrm{length}+O(\sqrt Y)\) makes their total contribution \(o(\Delta)\), and its contribution to any one residue is \(o(\Delta/2^k)\) by the same uniform conditional phase bound. The counting law on the whole interval now gives the stated constant.
+
+A distinct-value lower bound follows without an injectivity assumption. For a given length \(a\), fix the first \(m=\lceil a/2\rceil\) bits. They fix \(N\bmod 2^m\), where \(N=\sum_i b_i2^{i-1}\), and fix \(R\) up to \(O(2^{-m})\), where \(R=\sum_i b_i2^{-i}\le1/2\) is the reversed fraction. On this fiber
+\[
+ H=N(1-R_0)+O(2^{a-m}+a),\qquad 1-R_0\ge1/2,
+\]
+where \(R_0\) is the fixed prefix fraction. Distinct choices of remaining bits give values of \(N\) at mutual distance at least \(2^m\). Thus any exact H has \(O(1)\) representatives per prefix and \(O(2^{a/2})\) overall at that length. Summing the \(O(1)\) lengths gives \(O(\sqrt Y)\) multiplicity in the score interval. In particular every tested odd class contains at least
+\[
+ c\,\Delta/(2^k\sqrt Y)
+\]
+**distinct** scores, as well as at least one regardless of this lower bound. This separates occupancy of each phase from the unresolved exact coverage within it.
