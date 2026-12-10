@@ -734,3 +734,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [General rational ghost orbit-array solver](absolute_ghost_general_orbit_array_trace_solver_20261210.md): arbitrary missing indices and observed exponent reduce to one affine return, its residue array, and the intermediate trace to the subfield spanned by r-th powers. Exact-degree twists need no sieve; the finite stopping budget is explicit.
 
 - [Cyclotomic remainder ghost solver](absolute_ghost_cyclotomic_remainder_solver_20261210.md): compute the exact intermediate trace using one polynomial remainder, without constructing finite-field extensions; six small exact budget replays include the translated six-root packet over F₄.
+
+- [Extension-degree divisor law for rational ghost budgets](absolute_ghost_extension_degree_divisor_law_20261210.md): for p^a≥r the budget depends only on gcd(a,ord_D(p)), monotone on its divisor lattice. In characteristic two with {3,7}, budgets across gcd classes 1,2,3,6 are 8,6,4,4.
