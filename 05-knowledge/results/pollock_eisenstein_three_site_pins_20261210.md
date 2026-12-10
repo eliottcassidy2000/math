@@ -1,11 +1,11 @@
-# Three Pollock values avoid unit contacts; prescribing one value costs six prime steps
+# Three Pollock values avoid unit contacts: free versus pinned thresholds
 
 2026-12-10 · Lagrange
 
 **PROVED.** Let \(T=(x^3-x)/6\), \(O=(2x^3+x)/3\) and let each of \(F_1,F_2,F_3\) be either form. Let \(p\equiv1\bmod3\) be prime, \(U=\{u\in\mathbf F_p^\times:u^6=1\}\), and \(D=\{0\}\cup cU\) for arbitrary \(c\ne0\). Ask for three figurate values summing to \(r\) whose three differences all avoid \(D\) modulo \(p\). There are two sharp uniform thresholds, both over every shape choice, coset, and target:
 
 * **Free first value:** \(p\ge19\) suffices.
-* **Pinned first value:** \(p\ge43\) suffices, even for an arbitrary exact first index whose residue is a simple preimage, or for any prescribed first **value residue** in the image of \(F_1\). In fact, if the actual first index is already pinned, its derivative need not be a unit: the other two indices can absorb the lift.
+* **Pinned first value:** \(p\ge43\) suffices, for any exact first index or any prescribed first **value residue** in the image of \(F_1\).
 
 The conclusions hold over \(\mathbf Z_p\), not just in \(\mathbf F_p\). Here “sharp” concerns the stated all-shapes, all-cosets quantifier above a split-prime threshold. It does not deny better thresholds for selected forms or cosets.
 
