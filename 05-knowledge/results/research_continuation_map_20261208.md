@@ -436,3 +436,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Integral gluing model (December 10).** [Multi-chart cyclotomic Smith defects](real_cyclotomic_multichart_gluing_exact_smith_20261210.md) (`ce5f8ad1`): pair defects are elementary, but p-chains retain p^(s−i) per earlier chart rank; the tuple on indices 3, 6, 12 passes all pairwise tests and fails global gluing.
 
 - **Integral cyclotomic gluing conductor (December 10).** [Exact chartwise support budget](real_cyclotomic_gluing_conductor_local_valuation_20261210.md) (`0e99c96f`): a later chart costs one unit of normalized valuation on an earlier chart; the reverse costs the degree ratio. The 3,9,27 conductor uniformizer exponents are (2,4,4).
+
+- **Scaled cyclotomic trace positivity (December 10).** [Sharp two-chart determinant obstruction](scaled_cyclotomic_positive_balanced_trace_determinant_gap_20261210.md) (`65121aa5`): every positive integral balanced form on an even board containing ±s has determinant at least 2s−1; at scale 2 no such form is unimodular.
