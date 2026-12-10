@@ -869,3 +869,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Residual 2-SAT certificates for the pentagon roof cut](erdos23_roof_residual_2sat_gap_certificates_20261210.md): exact attainability, weighted residual objective and additive obstruction witnesses, sharp on an active C5.
 
 - [MRB zero transport: digamma and geometric shifts](mrb_euler_zero_transport_digamma_geometric_shift_20261210.md): paired saddle errors resolve a starting-index ratio exp(ψ(c)−ψ(b)); geometric Euler tails move actual interpolation roots by −2+o(1).
+
+- [Conductor sign repair needs only the smallest tight prefix](habiro_conductor_arbitrary_mixed_allocation_rooted_forest_20261210.md): rooted forest solves mixed allocations; strict clique uncrossing yields a single minimal prefix determining all useful sign flips.
