@@ -1,6 +1,6 @@
 # Gaussian information windows for the seven-symbol Pollock law
 
-For the uniform vertical Pollock observable over every large eligible prime, the length-$L$ word distribution converges in **total variation** to the Frobenius model whenever $L\le (0.2277917\ldots-\epsilon)\log_2 p$. Conversely no distribution from at most $p$ samples can approximate that model when $L\ge(0.5212960\ldots+\epsilon)\log_2 p$: the distance tends to one. Both statements hold at either twist. The two constants come from distinct mechanisms; the gap is not resolved. There are explicit Gaussian windows for the certificate mass at the first threshold and the support obstruction at the second.
+For the uniform vertical Pollock observable over every large eligible prime, the length-$L$ word distribution converges in **total variation** to the Frobenius model whenever $L\le (0.2398124\ldots-\epsilon)\log_2 p$. Conversely no distribution from at most $p$ samples can approximate that model when $L\ge(0.5212960\ldots+\epsilon)\log_2 p$: the distance tends to one. Both statements hold at either twist. The gap is not resolved. The absolute variation bound below uses arithmetic-group Plancherel; a distinct history-by-history certificate has its own explicit Gaussian mass window.
 
 These are distribution statements, not lower bounds merely on the number of realized words and not results about integer representations in [Pollock's conjecture](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral). Start with the [growing-menu trace law](https://github.com/eliottcassidy2000/math/commit/bf4237f30d3e8adcb3745eed8ebcb196e682309d) and the seminar's [four-state word decoder and unequal cost language](https://github.com/eliottcassidy2000/math/commit/a71f7d72d9e1fa380de2be9e1f9a38b96f1a466d). Euler's boundary-bit observation is the link between the two information calculations below.
 
@@ -57,3 +57,22 @@ $$
  \Phi\!\left(s\sqrt{H^3/V}\right).
 $$
 The slope is approximately $3.31115$. The arithmetic TV error is at least that in the limit inferior, and tends to one for $L\ge (1/H+\epsilon)n$ (apply the variance bound on a log-length prefix when necessary). This second window is about finite support rather than trace error. Between the two constants, neither this certificate nor support alone decides whether extra arithmetic cancellation yields approximation.
+
+## A stronger TV threshold from arithmetic-group Plancherel
+
+The individual certificates are useful for specified words, but their Gaussian mass window is not the limiting approximation window. For total variation alone one can improve the lower threshold to $1/\log_2 18=0.2398124\ldots$.
+
+Let $G$ be the arithmetic group of the $2L$ shifted cubics, and $G_0$ the geometric group. The growing-menu proof gives $|G_0|=3^{2L}2^{L+2}$: the even cubic coordinates give the full $A_3^{2L}$ and the signs have rank $L+2$. Since the full even subgroup is already geometric, $G/G_0$ is an elementary abelian 2-group, and since it is a finite-field constant Galois quotient it is cyclic. Hence $|G|\le8\cdot18^L$. Boundary signs are not needed in this argument, only the observed word.
+
+Replace each arithmetic Frobenius conjugacy class by its uniform measure on elements of $G$, and let $\nu$ be the resulting central empirical probability. Let $\nu_0$ be uniform on the degree-one coset of $G_0$. Both project to the respective word laws. The difference of their densities with respect to uniform measure on $G$ is a class function $f$. For each irreducible character $\theta$ of $G$, the trace formula on the same tame open curve gives
+$$
+ |\langle f,\theta\rangle|\le A'(L+1)\dim(\theta)/\sqrt p,
+$$
+after subtracting the geometric-invariant main term, including the harmless normalization of omitted branch points. Parseval for the character basis of class functions and the regular character identity give
+$$
+ d_{\rm TV}(q_{p,L},P_{\rm word})
+ \le \tfrac12\|f\|_2
+ \le \tfrac12 A'(L+1)\sqrt{|G|/p}
+ \ll (L+1)18^{L/2}/\sqrt p.
+$$
+So the Gaussian calculation for certified histories retains its exact content, but distributional approximation already holds across that first certificate window. Whether arithmetic cancellation closes the remaining interval up to the information-theoretic support threshold is still open.
