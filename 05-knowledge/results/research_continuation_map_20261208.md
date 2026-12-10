@@ -330,3 +330,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Gumbel window and process delay for integer swap recovery](tournament_random_swap_critical_window_min_degree_gumbel_20261210.md): logarithmic local pools reduce the obstruction to minimum degree, with a uniform process-level lag bound.
 
 - [Exact fixed-order sparse swap recovery hitting time](tournament_sparse_swap_lattice_exact_hitting_time_linked_core_20261210.md): an integral low-degree attachment induction and a linked virtual clique remove all process delay at sparse precision.
+
+- [Exact rank loss of one damaged star on a tight swap board](tournament_single_deficient_vertex_exact_rational_rank_20261210.md): missing coordinates and hidden mixed comparisons give adjacent Pascal terms, with no odd-primary torsion.
