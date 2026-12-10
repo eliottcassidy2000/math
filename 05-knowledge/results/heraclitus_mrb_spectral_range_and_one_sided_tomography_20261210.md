@@ -13,7 +13,7 @@ for the Cesàro autocorrelation and its Herglotz measure, with frequency \(x\in[
 \]
 In particular there is no atom at zero. For real twists the range is exactly the symmetric subclass.
 
-**Tomography.** Use \(C_b(z)=\sum_n b_n(e^{z\log(n)/n}-1)\) and \(N=\sqrt{T\log T/2}\). Let \(K^\pm(\tau)\) be the limiting normalized covariance of \(C_b(a+i(t+\tau T/N))\) and \(C_b(a+it)\) (conjugating the second factor), averaged over \(t\in[0,T]\) or \(t\in[-T,0]\), respectively. For every fixed real \(a,\tau\) these limits exist and satisfy
+**Tomography.** Use \(C_b(z)=\sum_n b_n(e^{z\log(n)/n}-1)\) and \(N=\sqrt{T\log T/2}\). Let \(K^\pm(\tau)\) be the limiting normalized covariance of \(C_b(a+i(t+\tau T/N))\) and \(C_b(a+it)\) (conjugating the second factor), integrated over \(t\in[0,T]\) or \(t\in[-T,0]\), respectively, and divided by \(TN\). For every fixed real \(a,\tau\) these limits exist and satisfy
 \[
  K^\pm(\tau)=\int_0^\infty e^{i\tau v}\rho^\pm(v)\,dv,\qquad
  \rho^\pm(v)=\frac{2\pi}{v^4}\int
