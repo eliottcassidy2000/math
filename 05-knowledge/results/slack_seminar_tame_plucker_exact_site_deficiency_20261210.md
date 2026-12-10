@@ -35,3 +35,11 @@ For n≥4 write V=U⊕W with dim U=2 and W=F_(p^(n−2)), and identify U with a 
 use pairs (u_i,u_i b) in U⊕W; their mixed components u_1⊗u_2 b−u_2⊗u_1 b fill ker μ, since the map from b is injective and ker μ has dimension n−2. Their pure components can be subtracted using decomposable rows already available in Λ²U and Λ²W. This spans all of L.
 
 Take an inertia hyperplane containing U and a prescribed basis whose first two marks are u_1,u_2. A row with either of those marks lies in Λ²U: the mixed component is u_i⊗w and μ(u_i⊗w)=u_i w, which vanishes only for w=0. Thus their two rows cannot be independent. A bank of exactly dim L sites is impossible for this specified basis, even though the flexible-basis theorem gives exactly dim L sites for the same obstruction space and hyperplane.
+
+## Sharp prescribed-basis threshold: codimension n−3
+
+In fact the fixed-basis square-root estimate can also be replaced, by **codim L ≤ n−3**, which is sharp for n≥4 by the multiplication example. This time the proof uses literal wedge coordinate incidence, not projective coverage.
+
+Extend the prescribed inertia basis to a basis of V and use its exterior basis as coordinates. For any subset I of prescribed directions let A=Σ_(i∈I)(U_i∩L). Choose a pivot coordinate set P of size dim A, so restriction to P is injective on A. For each i∈I, U_i∩L consists of vectors supported on exterior coordinates incident to i and has dimension at least n−1−codim L. Restricted to P it is still injective, so at least n−1−codim L pivot coordinates are incident to i. A pivot wedge coordinate is incident to at most two of the selected directions. Therefore
+    2 dim A ≥ |I| (n−1−codim L).
+When codim L≤n−3 this is the full Rado condition for the prescribed basis. Extend the independent marked rows to a decomposable basis as above. At n−2 the preceding example fails for a prescribed basis but not for a flexible one. Thus the one-codimension gap between the prescribed and flexible marking thresholds is exact.
