@@ -616,3 +616,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Erdős #7, lone 11-square branch eliminated (December 10).** [Exact bank-113 shallow certificate](erdos7_lone_eleven_unrestricted_excluded_131_20261210.md) (`8b1c9a26`): v₃≤2 and v₅≤1 force 49 or two squared primes through 113, with unrestricted 11-depth and later primes.
 
 - **Discriminant −23 GRH Type I cancellation (December 10).** [Matched norm lattices and exact remaining bilinear term](grh_s3_cubic_theta_type_i_exact_cancellation_20261210.md) (`1cc177e9`): all residue classes, including the ramified modulus, cancel smoothly at arbitrary power below the square-root lattice scale. Type II remains unproved.
+
+- **S₃ Type I beyond lattice scale (December 10).** [Unit packets via Kloosterman transforms](grh_s3_cubic_theta_type_i_exact_cancellation_20261210.md#unit-packets-extend-past-the-square-root-lattice-scale) (`fb7b0887`): O(τ(Q)√Q) for nonramified composite unit progressions, power saving to Q≤X^(2/3−ε); the long-long term remains open.
