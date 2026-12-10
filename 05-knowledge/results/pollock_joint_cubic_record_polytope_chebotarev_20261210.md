@@ -25,3 +25,13 @@ Use the coefficient lists \((1,1,1,1)\) and \((1,1,1,2)\), both at center 0. In 
  (0,0),\quad (2,-1),\quad (4,1),\quad (5/3,5/3).
 \]
 At the usual four-cube optimal exponent 4 the second form has exponent exactly 1, not its individual maximum \(5/3\). Maximizing the second form forces the first down to \(5/3\); minimizing the second to \(-1\) forces the first to 2. These are properties of the exponent frontier; they do not fix the leading constants along it.
+
+## Depth-budget frontier, including the cube-free endpoint
+
+For forms with common center 0, let \(\mathcal P\) be the boxed polytope and \(\mathcal P_{\rm cf}\) the same formula with the \(v_{0,g}+w_0\) action removed. Under a common constraint \(\log\prod_{p^3\mid N}p\le B\), if \(B\to\infty\), \(B\le\log X\), and \(\log\log B/\log\log\log X\to\alpha\in[0,1]\), the limiting set is exactly
+\[
+ \alpha\,\mathcal P+(1-\alpha)\,\mathcal P_{\rm cf}.
+\]
+For the upper inclusion, the aggregate effect of depth-three choices at \(p>B\) is at most \(O(1/\log B)\), so one can downgrade them to the depth-one action without changing the limit. The reciprocal masses before and after \(B\) then give the stated weights. For the lower inclusion use \(b=B/12\), \(y=(\log X)/12\), assign any deep actions below \(b\), and only shallow or absent actions from \(b\) to \(y\). Their two blocks have the same limiting reciprocal masses. Impose residues mod \(p^3\), ensuring that \(v_p(N)\le2\) wherever no deep action was assigned. Remove \(p^3\mid N\) for \(p>y\) by the bound \(O(X/(q y^2)+X^{1/3})=o(X/q)\) on the resulting progression of modulus \(q\le X^{1/3}\). This realizes the prescribed weights. The same argument with no deep action gives exactly \(\mathcal P_{\rm cf}\) on cube-free targets.
+
+For the two-form example, \(\mathcal P_{\rm cf}\) has vertices \((0,0),(2,-1),(3,0),(1,1)\). Thus the sharp joint region is not obtained by reducing each coordinate independently: a cutoff on shared valuation depth interpolates whole polygons.
