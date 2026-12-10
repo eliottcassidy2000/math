@@ -698,3 +698,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact first recoloring aliases at 29 and 43](chan_pak_odd_moment_first_alias_29_43_20261210.md): the first four color thresholds are 9, 18, 29, 43, with kernel dimensions 1, 2, 1, 2. The last two are certified by finite-field rank lower bounds and exact integer kernel relations.
 
 - [Repeated-bias Hankel normal form](chan_pak_repeated_bias_hankel_normal_form_20261210.md): independently variable integer multiplicities for q bias values separate packet counts and sums. Width-one index packets give a basis, Hankel minors generate the kernel, and the first alias has weight (q+1)(2q+3) and nullity one.
+
+- [Nonunit transfer twists and growing homological degree](absolute_habiro_twisted_transfer_derived_axis_20261210.md): factor T−λ=T(1−λS), compute the nonunit cyclic right module, and place the finite-prime joint eigenfamily in homological degree |F|. The direct-limit Koszul complex is acyclic even when all-prime joint eigenfamilies exist.
