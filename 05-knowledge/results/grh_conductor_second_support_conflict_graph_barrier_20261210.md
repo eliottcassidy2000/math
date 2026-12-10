@@ -1,0 +1,23 @@
+# The second conductor-support layer can repair only a star of conflicts
+
+Call two final-kernel orders *conflicting* if an exact no-cancellation rectangle on those two axes needs six rather than four taps, as in the [translated classification](https://github.com/eliottcassidy2000/math/commit/563165874c3a70c8f90c5034c2eacdf379d918d0). Put one vertex per conductor axis and one edge per conflicting pair. The [minimum cube criterion](https://github.com/eliottcassidy2000/math/commit/e14121c0bc42311c13220d7b878a330253a3c33a) decides when \(2^d\) taps suffice. The next layer \(3\cdot2^{d-1}\) has a further obstruction:
+
+**If no single axis meets every conflicting pair, a complete no-cancellation probe must have at least \(7\cdot2^{d-2}\) taps.** In particular two disjoint conflicts already rule out the second layer. “Complete” here means against all nonnegative integer shared-zero multiplicity vectors, not an assertion that actual Dirichlet zeros realize those vectors.
+
+## Identity restriction preserves the no-cancellation requirement
+
+The probe has zero sums in every final reduction fiber. Fix primitive characters on all but one axis. Sum the multiplier over all characters on that axis; orthogonality keeps exactly the slice at its identity. Since imprimitive terms vanish, this is also the sum over its primitive characters. If any nonnegative combination of the remaining characters vanished for the identity slice, lifting that combination by summing all primitive extensions would give a forbidden nonnegative cancellation for the full probe. Thus **every identity slice is again a nonzero complete probe**, with the induced smaller conflict graph. This argument uses an exact group average, not a bound on phases.
+
+## The only arrays at the second layer
+
+For any number \(d\) of zero-fiber-sum axes, a nonzero array has support \(2^d\), or \(3\cdot2^{d-1}\), or at least \(7\cdot2^{d-2}\) (the last bound is for \(d\ge2\)). A minimum array is a product of two-tap words. A second-layer array is one of:
+1. a three-tap word on one axis times minimum words on all others;
+2. a six-tap three-by-three signed cycle on two axes times minimum words on all others.
+
+Proof by induction on slices. Two nonzero slices must be negatives, giving twice the lower-dimensional count. Four or more slices already pay \(4\cdot2^{d-1}\). With three slices the minimum of each slice is \(2^{d-1}\); if any is larger, the induction gap makes the total at least \(7\cdot2^{d-2}\). For equality at the second layer all three slices are pure minimum tensors whose sum is zero. If they are all proportional, only the sliced axis has expanded. Otherwise two nonproportional pure tensors have a pure sum, so their factors agree up to scalar on every axis except one. Indeed flatten along a factor where they differ: rank one of their sum forces the complementary tensors to be proportional. In the exceptional dimension each slice has just two taps, so the two nonproportional slices must overlap in one of three positions and cancel there to give a third two-tap slice. The resulting \(3\times3\) block has two marks per row and column and is a six-cycle with alternating common weights. The zero-fiber condition puts the three addresses in a single fiber on each expanded axis. This also covers the two-dimensional base; for one axis the minimum and second sizes are two and three.
+
+## Why the conflict graph cannot be wider than a star
+
+In case 1, restrict to the identity of the expanded axis. The slice must be nonzero and complete, but has minimum support on the remaining axes. There can therefore be no conflicting pair remaining, so all original conflicts meet that expanded axis. In case 2, restricting either expanded axis to the identity leaves a two-tap word on the other expanded axis, hence again a minimum-support probe. All conflicting pairs must meet **both** expanded axes, so the only allowed conflict is the pair between them. If the graph has no common vertex for all edges, neither case applies. Together with the support gap this gives the claim.
+
+For instance \(q=5\cdot7\cdot17\cdot19=11305\) has final orders \(4,6,16,18\), with two disjoint conflicts: \(4\leftrightarrow16\) and \(6\leftrightarrow18\). The old lower bound 24 improves to 28. Tensoring a six-tap repair for each pair gives an upper bound 36 because the effective fields of the two pairs, of conductors 16 and 9, are disjoint and their positive traces factor. The exact optimum between 28 and 36 is not established here. The new obstruction is not just that there are two bad pairs; it is that no one-axis identity restriction can erase both.
