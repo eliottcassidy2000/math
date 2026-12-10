@@ -30,4 +30,16 @@ The integral homology universal coefficient sequence splits noncanonically:
 \]
 For elementary abelian \(G\), the multiplier is its exterior square. Equivalently one can see the coordinates by central extensions: lift the \(d\) generators, record their \(p\)-th powers modulo \(pL\) and each pairwise commutator in \(L[p]\), with independent coordinates from cyclic and Heisenberg extensions. Thus both summands have exponent \(p\) even as \(m\) grows. With continuous \(\mathbf Z_p\) coefficients, the same restriction defect is \(H^2(G,\mathbf Z_p)\cong\operatorname{Hom}(G,\mathbf Q_p/\mathbf Z_p)\): the order-\(p^m\) Schur-multiplier coordinates do not persist through coefficient reduction. Here finite-level cohomology groups are finite, so there is no derived-limit term in passing the defect to the limit. Every such finite \(p\)-group occurs as a quotient of the free pro-\(p\) group; no claim is made that each can be realized by a one-variable triangular substitution or over the actual analytic chart.
 
+## Exact lifetime of the finite-precision defect
+
+There is a canonical Bockstein sequence at each precision:
+\[
+ 0\longrightarrow H^2(G,\mathbf Z_p)/p^m
+ \longrightarrow H^2(G,\mathbf Z/p^m)
+ \longrightarrow H^3(G,\mathbf Z_p)[p^m]\longrightarrow0 .
+\]
+Here \(H^3(G,\mathbf Z_p)\cong\operatorname{Hom}(H_2(G,\mathbf Z),\mathbf Q_p/\mathbf Z_p)\), by the rational coefficient sequence (averaging kills higher rational cohomology) and the divisible-coefficient universal coefficient theorem. Under a drop from precision \(m+j\) to \(m\), the right-hand map is **multiplication by \(p^j\)**, not simple inclusion. This follows by mapping the two multiplication sequences on \(\mathbf Z_p\), using identity on the middle term and multiplication by \(p^j\) on the left term.
+
+Consequently the image after \(j\) drops has the persistent subgroup \(H^2(G,\mathbf Z_p)/p^m\), and its quotient by that subgroup is exactly \(p^j H^3(G,\mathbf Z_p)[p^{m+j}]\). If the \(p\)-part of the Schur multiplier has exponent \(p^s\), after precisely \(s\) successive drops all finite-only information is gone, for **every** target precision \(m\ge1\): if \(j<s\), a cyclic summand of order \(p^s\) yields a nonzero image since \(\min(s,m+j)>j\). In particular elementary abelian deck groups lose that component after one drop; the general lifetime is governed by the multiplier exponent, not just the deck degree or its abelianization.
+
 Archive draws: [guarded Moore seam charts](https://github.com/eliottcassidy2000/math/commit/aef055dc) for distinguishing relation modules from free coordinates; [affine Moore chart controls](https://github.com/eliottcassidy2000/math/commit/b7518a28) for computing on a finite projected model first; [odd additive clock components](https://github.com/eliottcassidy2000/math/commit/8db9a075) for isolating exceptional cycles before taking sums over regular orbits.
