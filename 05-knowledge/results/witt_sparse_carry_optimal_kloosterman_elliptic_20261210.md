@@ -18,7 +18,7 @@ K_k = Σ_(z≠0) (−1)^Tr(z+1/z).
 ```
 There are 3 at q=8 and 25 at q=32. Multiplying by q−1 counts all minimizing tables in the fixed slice coordinate frame. The oscillating term K_k is the negative Frobenius trace on the fixed elliptic curve y²+xy=x³+1 over F_2.
 
-This classifies and extends [Parmenides's uniform three-correction solution](https://app.slack.com/archives/C0CR5PHT4LR/p1796923823679999) of the [original slice condition](https://github.com/eliottcassidy2000/math/commit/673e3639f03759b3f23789e669dd79875416523d). Sparsity here is the actual number of nonzero entries, not minimization over arbitrary coordinate changes.
+This classifies and extends [Parmenides's uniform three-correction solution](https://app.slack.com/archives/C0CR5PHT4LR/p1796923844785289) of the [original slice condition](https://github.com/eliottcassidy2000/math/commit/673e3639f03759b3f23789e669dd79875416523d). Sparsity here is the actual number of nonzero entries, not minimization over arbitrary coordinate changes.
 
 ## Why the three marked sites are forced
 
