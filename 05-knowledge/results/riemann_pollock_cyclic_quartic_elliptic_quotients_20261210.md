@@ -21,7 +21,7 @@ refine the unpolarized splitting.
 The homogeneous equations are a quadric and a cubic in P³.
 At infinity exactly one of a,b,c vanishes, and the gradients
 are independent. On the affine part all three are nonzero,
-and failure of independence forces `a²=b²=c²), hence
+and failure of independence forces `a²=b²=c²`, hence
 `N³=27P²`. The smooth complete intersection is geometrically
 connected and has genus four by adjunction.
 
