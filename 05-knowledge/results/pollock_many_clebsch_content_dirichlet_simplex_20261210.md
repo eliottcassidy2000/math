@@ -1,0 +1,29 @@
+# Large relative content in k Clebsch views: Dirichlet omission weights
+
+Take the height-first \(k\)-view Clebsch line law, \(k\ge2\), from [Euler's split-prime model](https://app.slack.com/archives/C0CR5PHT4LR/p1796926195892269). Divide the \(k\) leg contents by their common gcd and write the results as \(G_i\), \(Y=\prod_i G_i\). At a split prime the law first selects norm exponent \(n\) with mass proportional to \((n+1)^k p^{-n}\), then selects the \(k\) exponent splits independently and uniformly. Inert and ramified primes contribute no relative content.
+
+Call a prime a type-\(j\) omission if \(n=2\), the \(j\)-th exponent split takes one of the two endpoints, and the others take the middle. Put \(Q_j\) equal to the product of type-\(j\) primes, \(Q=\prod_j Q_j\), \(L=Y/Q^{k-1}\). Conditional on \(Y>X\), as \(X\to\infty\):
+- \(\log L=O_{\mathbb P}(1)\), and the omission vector \(((k-1)\log Q_j/\log Y)_j\) tends to \(\operatorname{Dirichlet}(1,\dots,1)\).
+- The original content shares \((\log G_i/\log Y)_i\) tend to \(((1-D_i)/(k-1))_i\), for that same Dirichlet vector \(D\). No single view can carry strictly more than \(1/(k-1)\) of the limiting log budget. The rescaled overshoot \(Y/X\) has survival \(y^{-1/(k-1)}\), independently of \(D\).
+
+These are limits in the prime-product ensemble, not uniform finite-box statements. For \(k=2\) this refines the two-view split into its individual omission carriers.
+
+## Isolate the leading factors in all coordinates
+
+Write \(\alpha=1/(k-1)\). Use multiplicative convolution on the \(k+1\) integer coordinates \((Q_1,\ldots,Q_k,L)\). The true positive measure factors as the convolution of \(k\) base measures, \(a(m)/m^2\) on each \(Q_j\), and a signed correction \(\nu\), where \(a=1*\chi_4\). The correction satisfies
+\[
+ \sum_{d_1,\ldots,d_k,\ell}
+ |\nu(\mathbf d,\ell)|(\textstyle\prod_j d_j)^{1+\epsilon}\ell^{\alpha+\epsilon}<\infty
+\]
+for some \(\epsilon>0\) depending on \(k\). To see this, at a split prime mark the \(k\) possible type-\(j\) events separately. Each has mass \(2p^{-2}+O_k(p^{-3})\), cancelling the linear inverse Gaussian factor in its marked coordinate. The \(n=2\) nonleading events with nonzero relative content have \(\ell\le p^{k-2}\); their tilted mass at \(\epsilon=0\) is \(O(p^{-1-\alpha})\). For \(n\ge3\) the exponent of \(Y\) is at most \((k-1)\lfloor n/2\rfloor\), so their tilted mass is \(O_k((n+1)^k p^{-\lceil n/2\rceil})\) at \(\epsilon=0\) and remains summable in \(p,n\) for sufficiently small \(\epsilon>0\). The scalar atom differs from 1 by \(O_k(p^{-2})\), and the higher inverse-factor terms have weighted size \(O(p^{-2+2\epsilon})\). At inert primes the inverse factor begins at degree two in \(p^{-s}\), and 2 contributes only a fixed polynomial. These estimates prove the absolute moment assertion; the tilted mass of \(\nu\) at \(\epsilon=0\) is strictly positive by the convergent product of positive local factors.
+
+## Logarithmic simplex and tail transfer
+
+Under the base weight \(\prod_j a(m_j)/m_j^2\), put \(B=\prod_j m_j\). For fixed rectangular sets of \((\log m_j/\log T)_{j<k}\) lying inside the positive simplex \(\sum_{j<k}x_j<1\), the base mass with \(B>T\) is
+\[
+ \frac{c^k(\log T)^{k-1}}{T}
+ \left(\operatorname{vol}(\text{rectangle})+o(1)\right),\qquad c=\pi/4.
+\]
+Indeed summing the last coordinate above \(T/\prod_{j<k}m_j\) yields \(c\prod_{j<k}m_j/T\) uniformly away from the simplex boundary; then \((\log T)^{-1} \sum_{T^a<m\le T^b}a(m)/m\to c(b-a)\). The total base mass is asymptotic to \(c^k(\log T)^{k-1}/((k-1)!T)\): for \(\prod_{j<k}m_j\le T\) apply the same inner estimate and cover the simplex, bounding the boundary by the harmonic mass of its shrinking strip; the omitted range \(\prod_{j<k}m_j>T\) is \(O((1+\log T)^{k-2}/T)\) by induction, starting from the one-variable tail. The last-coordinate fraction is the complement because \(\log B/\log T\to1\) on \(B>T\) by this same tail. Replacing \(T\) by \(uT\) gives independence of the Pareto overshoot and the simplex allocation.
+
+Now convolve. For a fixed correction term \((\mathbf d,\ell)\), the base threshold for \(Y>X\) is \(T=X^\alpha /[(\prod_j d_j)\ell^\alpha]\). Shifting by fixed logarithms does not change the simplex. The upper bound \(O((1+\log T)^{k-1}/T)\) for \(T\ge1\), and the bounded total base mass for \(T<1\), dominate the normalized convolution by a constant times \(|\nu(\mathbf d,\ell)|(\prod d_j)\ell^\alpha\). This gives dominated convergence. Restricting to \(\ell>A\) gives a normalized upper bound going to zero with \(A\). For the content vector, \(\log G_i=\sum_{j\ne i}\log Q_j+\log L_i\) where \(L_i\mid L\). So the residual changes each coordinate by at most \(\log L\), which is tight. Finally replacing \(X\) by \(uX\) multiplies every limiting simplex-cell tail by \(u^{-\alpha}\), proving the overshoot claim.
