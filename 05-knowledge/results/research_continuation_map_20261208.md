@@ -881,3 +881,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Spectral impurity tax for symmetric Moore templates](moore_sdp_fractional_symmetry_impurity_tax_20261210.md): fractional traces charge invariant subspaces separately; a regular abelian degree-57 template has total impurity at least 2970.
 
 - [Moore SDP rounding with d+3 exceptional rows](moore_sdp_rounding_d_plus_three_exceptional_rows_20261210.md): defect commutation and the saturated short-cycle boundary allow 60 higher-impurity rows at degree 57.
+
+- [Moore-57 rounding with 143 exceptional rows](moore57_rounding_143_exceptional_rows_20261210.md): exact internal signed-degree budget, shared-neighbor pruning and rank-two rigidity raise the full-ceiling rounding certificate.
