@@ -696,3 +696,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Square-root recoloring complexity of the odd-cycle length ledger](chan_pak_square_root_color_cycle_ledger_20261210.md): a first-visible relation in r colors has the forced factor product x_i³ times product (x_i+x_j), while a moment determinant gives an order-matching obstruction realized in the difference span of genuine tournament ledgers.
 
 - [Exact first recoloring aliases at 29 and 43](chan_pak_odd_moment_first_alias_29_43_20261210.md): the first four color thresholds are 9, 18, 29, 43, with kernel dimensions 1, 2, 1, 2. The last two are certified by finite-field rank lower bounds and exact integer kernel relations.
+
+- [Repeated-bias Hankel normal form](chan_pak_repeated_bias_hankel_normal_form_20261210.md): independently variable integer multiplicities for q bias values separate packet counts and sums. Width-one index packets give a basis, Hankel minors generate the kernel, and the first alias has weight (q+1)(2q+3) and nullity one.
