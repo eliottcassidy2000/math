@@ -53,3 +53,16 @@ To make this a Las Vegas algorithm, sample and check girth, check rank, and use 
 * Hamming packing gives \(n-r\ge \lfloor(D-1)/2\rfloor\log_2 r-O_D(1)\). Thus the nonsystematic logarithmic order is sharp for **every** fixed \(D\ge3\), including high distances where the finite BCH witnesses and tetrahedral tensor were previously the useful constructions.
 * The full matching contributes no dedicated systematic register. In the [systematic chart](slack_seminar_systematic_four_sparse_distance_four_exact_20261210.md), the exact eventual cost is \(r+\lceil(D-1)r/D\rceil\). With \(s\) named individual readings, separating the two blocks gives \(r+(D-1)s/D+O_D(\log(r-s+2))\), including bounded-size exceptional blocks. Incidence counting supplies the matching linear term.
 * The shape distinction is exact: local forest growth handles the genuinely small patterns, entropy cancellation handles all macroscopic ones, and the \(O(\log r)\) fixed sites provide the uniform margin the square regular model alone does not supply. This general theorem does not give optimal constants or a fixed cyclic stencil.
+
+## The same graph works over any fixed finite field or finite bank of fields
+
+No random coefficients are needed. Let \(q=|\mathbb F_q|\) be fixed. Give every edge coefficient \(1\), and freeze the last \(m\) left sites as above. Support estimates are unchanged: any occupied output with exactly one incoming nonzero slot contributes a nonzero reading, so a low-weight word must still have at most \(B\) occupied outputs. In the union bound for small supports, multiply the displayed bound by \((q-1)^s\), which only changes \(C_D\) and the choice of \(\varepsilon\). The forest estimate likewise uses only the outputs of degree one.
+
+For a macroscopic input vector let \(\mathbf s=(s_a:a\in\mathbb F_q)\) be its symbol counts after padding, with \(s_0=n-s\). Right incidence slots are uniform over all patterns with counts \(D\mathbf s\). In a fixed sum block the omitted value is determined by the other \(D-1\) values, so exactly the same entropy proof gives at most \(2^{(D-1)nH(\mathbf s/n)}\) compatible patterns for a fixed output vector. The multinomial denominator is at least \(2^{DnH(\mathbf s/n)}/(Dn+1)^q\) by the method-of-types bound. The number of prohibited output vectors is \(O_{D,q}(n^{D-1})\), and
+\[
+\#\{\text{inputs of padded type }\mathbf s\}\,2^{-nH(\mathbf s/n)}
+\ \le\ \frac{\binom{r}{s}}{\binom ns}.
+\]
+Indeed on the left the input count is \(\binom r s\binom{s}{(s_a)_{a\ne0}}\), and \(2^{nH(\mathbf s/n)}\) bounds the full multinomial \(\binom n s\binom{s}{(s_a)_{a\ne0}}\) from above. There are only \((n+1)^q\) types, so \(m=C_{D,q}\log(r+2)\) again works. Rank, exact distance, and fixed-field polynomial-time verification follow as before.
+
+For a finite bank of field sizes, choose \(m\) dominating the finitely many constants and take the union bound before conditioning on the shared positive-girth event. Thus one **unchanged integer 0–1 reading matrix** reaches distance \(D\) with logarithmic overhead in all those field realizations simultaneously. The small support certificate is literally the same marked neighborhood in all charts; only the entropy constants vary.
