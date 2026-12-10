@@ -18,3 +18,13 @@ Set h=A(log P)^2/P² for a sufficiently large constant A. For each choice of sid
 Finally, log P=τ log Q_i+(log Q_i)^γ+O(1) and log(1/h)=2 log P−O(log log P). The logarithm of the common slope lower bound is at least
     ((1−1/τ)/2) log(1/h) + (log Q_i)^γ/τ − O(log log P).
 This proves the claimed bound without any unproved pointwise prime-gap hypothesis. It is not a proof that a finite positive derivative never occurs; it excludes it on the explicit exact-exponent strata carrying these bursts.
+
+## Full centered-scale exponent on both sides by summing disjoint replacements
+
+The previous packet works at the smaller local-neighbor radius, but loses a factor 1/2 in the power exponent. To recover the full power, choose the deterministic prime p only from the middle band [1.4P,1.6P]. This leaves ≍P/log P choices. On the right, allow the replacement q to range over [P,1.2P]; on the left, use [1.8P,2P]. The labels are swapped in the original ratio coordinate. Every replacement shifts from the address by a distance between c/P and C/P, on the correct side, including its o(P^-2) deterministic future tail. Take the common radius h=A/P.
+
+For each q, force exactly the basic prefix and q up to h^-2. This lands on the intended side and within radius h with probability ≫1/(Q_i P log P), including the independent tail event by Markov as before. **These events for distinct q are disjoint**, by their forced prime patterns. Summing over ≍P/log P replacements on each side gives masses ≫1/(Q_i(log P)^2). The smaller of the two slopes is consequently ≫P/(Q_i(log P)^2), recovering
+    h^(-(1−1/τ)) exp(c_(τ,γ) (log(1/h))^γ)
+at the same radius on both sides. No information about individual gaps is needed for this stronger bound at the coarser radius.
+
+This aggregation is compatible with [Euler's frozen-prefix imbalance](https://app.slack.com/archives/C0CR5PHT4LR/p1796894323726469): the frozen section can contribute larger mass on the left, while the disjoint replacements supply enough mass to make the right slope diverge too. We have not asserted that the two slopes are equal.
