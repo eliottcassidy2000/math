@@ -38,3 +38,13 @@ C=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},\qquad
 N=\operatorname{diag}\left(1,\begin{pmatrix}2&1\\1&2\end{pmatrix}\right).
 $$
 Then $G^3=I$ and $GNG^T=N$. The top-right block of the ambient map $T-1$ is row multiplication by $C^{-T}-I$, which has determinant 3 and a unit entry. Thus $s=1$ (the general bound gives the reverse inequality). This demonstrates the distinction between finite order, the exact integral descent lattice, and the Smith loss of its fixed-space projection. It is not a claim that this example needs the full extra digit for recovery of its unit-label orbit.
+
+## Signed permutation descent: the entire Smith form is explicit
+
+[Parmenides independently obtained the same general horizon](https://app.slack.com/archives/C0CR5PHT4LR/p1796941782342379). To refine the loss on signed permutation actions, list the cycles of $G$ by their lengths $\ell_i$ and their total signs $\epsilon_i\in\{\pm1\}$. For each **ordered** pair of cycles $(i,j)$, put $L=\operatorname{lcm}(\ell_i,\ell_j)$. The corresponding matrix entries break into $\gcd(\ell_i,\ell_j)$ coordinate orbits, each of length $L$ and sign product
+$$
+\eta_{ij}=\epsilon_i^{L/\ell_i}\epsilon_j^{L/\ell_j}.
+$$
+Indeed each coordinate traverses its two cycles synchronously; over $L$ steps it accumulates exactly the displayed sign. On each orbit the integer difference operator $T-1$ has $L-1$ unit Smith factors and one factor equal to $0$ if $\eta_{ij}=1$, or $2$ if $\eta_{ij}=-1$. This follows by eliminating all but one generator using the signed successive-coordinate relations; the last relation is $(\eta_{ij}-1)$ times that generator.
+
+Consequently **every signed permutation descent has $s=0$ at odd $p$**, even if its order has arbitrarily large $p$-valuation. At 2 the extra Smith loss is either zero or one and occurs exactly when one ordered pair of cycles has negative synchronous sign. The multiplicity of the factor $2$ is the sum of $\gcd(\ell_i,\ell_j)$ over all those pairs. For example a positive singleton and a negative singleton give two factors $2$, while two negative singletons give none. This is a census of the linear projection losses, not a sharpness theorem for the full nonlinear matcher.
