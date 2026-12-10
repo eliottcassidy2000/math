@@ -4,7 +4,7 @@
 \[
                   50\cdot3^{a+b-2}.
 \]
-Every length-\(n\) word, even with arbitrary inventory, has \(v_3(H)=n-2\) for \(n\ge3\). This also gives an unconditional logarithmic readout barrier for bounded shortcut Collatz words. These are facts about the literal S264 shared-root grammar, not obstructions for other tournament constructions.
+Every length-\(n\) word, even with arbitrary inventory, has \(v_3(H)=n-2\) for \(n\ge3\). This also gives an unconditional exponential horizon for literal shortcut Collatz readout (and a logarithmic barrier even for arbitrarily many starts in the same residue class). These are facts about the literal S264 shared-root grammar, not obstructions for other tournament constructions.
 
 ## 1. An exact two-body spectrum
 
@@ -60,6 +60,13 @@ Every length-\(n\) seed count is zero modulo \(3^{n-2}\), regardless of the inve
 \[
                        H_0\ \ge\ (n-2)\log_2 3-O(1).
 \]
+For **actual** trajectories there is a stronger, independent information bound. A length-\(n\) seed bank has at most \(2^n\) integers. A fixed integer has at most \(H_0+1\) outputs up to depth \(H_0\), not \(2^{H_0+1}-1\). Hence complete unit coverage requires
+\[
+        H_0+1\ \ge\ \frac{\varphi(3^{n-2})}{2^n}
+        = \frac{2}{27}(3/2)^n.
+\]
+With fixed inventory one may replace \(2^n\) by \(\binom n a\), which improves this bound by at least a constant times \(\sqrt n\). Conversely, allowing *more actual words* does not help at a fixed seed: only one itinerary is valid. More generally an order band with at most \(B\) seeds, all with at least \(r+2\) factors, needs \(B(H_0+1)\ge\varphi(3^r)\). If the largest allowed number of factors is \(m\), then \(B<2^{m+1}\) even before any count collisions. Thus every band \(r+2\le n\le ( \log_2 3-\epsilon)r\) has an exponential readout horizon in \(r\).
+
 With one fixed inventory and \(a,b\ge2\) the same argument works modulo \(25\cdot3^{n-2}\). This is a fixed-order obstruction, not a statement about allowing the starting order to vary. It complements the earlier [Chebotarev clock obstruction](chan_pak_graft_chebotarev_period_obstruction_20261210.md): here letters may switch freely, and the short clock comes from a common nonunit diagonal and a maximal-distance path, not simultaneously small periods at split primes. It does not apply to S264's separate movable-root modular controllers.
 
 The [exact replay](../../04-computation/experiments/shared_root_radix_lattice_20261210.js) compares the pair formula to direct triangular multiplication over all 32,760 words of lengths 3 through 14; checks 66 nontrivial inventory gcds; and checks strict lexicographic readout for 16,382 suffix-coded prefixes through length 13. Matrix controls are not independent literal graph enumerations; physical realization is inherited from S264.
