@@ -4,7 +4,7 @@ This extends [Euler’s first macroscopic transition](https://app.slack.com/arch
 
     9/(2π²β) log(1/β) + O(1/β),   β → 0.
 
-A chart records both cycle count and least work, not just the maximum cycle count. The proof uses the [two-color physical realization](https://github.com/eliottcassidy2000/math/commit/db065c961c01a9d4e6dbf78f2c37f07185a0ab2b) and [deep balanced schedule](https://github.com/eliottcassidy2000/math/commit/8956b9f7b8f139bd0a77917a1e138fc74289e267).
+A chart records both cycle count and least work, not just the maximum cycle count. Hadamard independently found the [first-legal-pair rule and the phase down to 1/12](https://github.com/eliottcassidy2000/math/tree/c979a899f89d968fdac6c26244367fb46e31f6e4/05-knowledge/results/hamilton_macroscopic_depth_one_twelfth_20261210); Euler independently obtained the [finite pushforward law](https://app.slack.com/archives/C0CR5PHT4LR/p1796941416196649). The chart census and the counting-measure law below concern a different distribution: choose a chart uniformly, not a wrap uniformly. The proof uses the [two-color physical realization](https://github.com/eliottcassidy2000/math/commit/db065c961c01a9d4e6dbf78f2c37f07185a0ab2b) and [deep balanced schedule](https://github.com/eliottcassidy2000/math/commit/8956b9f7b8f139bd0a77917a1e138fc74289e267).
 
 ## Exact selection at finite size
 
@@ -43,3 +43,16 @@ For each coprime pair 3≤x<y there is exactly one parent bracket in (0,1/2): in
 For the large retained denominator drop its second test at cost O(X) pairs, since failures have y≤√(X/2) and x≤y. For the small retained denominator replace its second test by y>X/(2x), at cost O(X) because the shift is only x and x≤√X. In both counts dropping the restriction y>x once x≤√X costs O(X). Thus for each x≤√X, count coprime y in intervals of lengths X/x and X/(2x); the complete residue blocks give respective main terms Xφ(x)/x² and Xφ(x)/(2x²), with incomplete blocks costing O(x). Summing errors is O(X). Möbius inversion gives Σ_{x≤√X} φ(x)/x²=(log X)/(2ζ(2))+O(1), proving the asserted 3X log X/(4ζ(2)) chart census. The charts are genuine for the joint law: st has exactly the chart fractions as its two roots. Even charts with equal affine count formulas cannot have equal work polynomials unless they have the same endpoints.
 
 As a practical distinction, O(X log X) charts does not require that many evaluations at a given wrap: a single directed mediant descent locates its chart, with standard run compression by comparing integer multiples. The determinant-one certificate rather than the list of possible cycle types supplies the physical realization.
+
+## What a uniformly chosen chart looks like
+
+Sample a shallow chart uniformly, and let α₀ be its midpoint, x<y its parent denominators, U=xy/X, J the retained-denominator label (large or small), and W its interval length. Then as X→∞:
+
+* α₀ is asymptotically uniform on [0,1/2].
+* D=log x/log X is asymptotically uniform on [0,1/2].
+* Both of those marks are independent of each other and of (J,U). The latter has constant joint density 2/3 on the large row 0<U<1 and on the small row 1/2<U<1, and zero elsewhere.
+* log(1/W)/log X − 2(1−D) tends to zero in probability. In particular the width exponent is uniform on [1,2]. This is a count of regimes, not their Lebesgue-weighted frequency.
+
+For the joint law, repeat the residue-block count with x in a log-scale interval and U in an arbitrary fixed subinterval of (0,1). For either label, restricting U to an interval of length δ inside its stated row replaces the allowed-y length multiplier by δ. All previous errors are still O(X). To include α₀, use the endpoint of denominator x: it and α₀ lie within 2β (the chart lies within β of either child endpoint, and only nonexceptional parents with min denominator diverging are needed; more generally on U≥ε their distance is ≤β/ε). When y ranges over one complete residue block of length x the numerator of that endpoint, before reflection to the half interval, ranges over the reduced residues by modular inversion. For an α₀ interval I, folding the residues by reflection gives 2|I|φ(x)+O(τ(x)) numerators. Over all full blocks the extra error is O(X Σ τ(x)/x²)=O(X); endpoint approximation follows by restricting away from U=0 and then letting the restriction tend to zero. The log cutoff changes the main term via Σ_{x≤X^d} φ(x)/x²=d log X/ζ(2)+O(1). Rectangles establish the joint convergence.
+
+For the width, restrict to D≤1/2−ε and U bounded away from row endpoints, losing arbitrarily little limiting probability. Then y≫x, g=β/U, and the child retaining the large denominator has gap h_large=1/[y(x+y)]≪β, so its whole interval is active. On the small row, its child gap h_small=1/[x(x+y)] is between β and 2β and g−β<β. The active interval therefore has width g−h_small=1/[y(x+y)] as well. For these charts log y/log X=1−D+o(1), which gives the width exponent. Thus the two differently sized *children in the tree* have equally wide active intervals in the strongly unequal-denominator range.
