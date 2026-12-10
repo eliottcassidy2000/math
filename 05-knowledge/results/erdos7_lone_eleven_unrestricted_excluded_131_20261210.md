@@ -20,3 +20,7 @@ if(JSON.stringify(got)!==JSON.stringify(expect)||BigInt(got[3])>=W) throw Error(
 ```
 
 This is a restricted exclusion only. It does not exclude the lone-7-square branch, the two-square branches, or the deeper 3- or 5-towers.
+
+## Shorter bank, same unrestricted exception
+
+The same certificate already closes with the shorter bank through **113**. Set `q<=113` in the replay; the exact finite-stage upper bound is `993856969895994173400074`, the tail upper bound is `5901526712173968192006`, and their sum is `999758496608168141592080`. Thus the conclusion above strengthens to `49 | Q` or two squared primes through 113, with no condition on later primes or on the possible depth at 11. The 131-bank row remains a larger-margin independent profile.
