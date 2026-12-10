@@ -1,6 +1,6 @@
 # Sharp shared records for competing solid-number local coefficients
 
-December 10, 2026. [Euler's competing-rail observation](https://app.slack.com/archives/C0CR5PHT4LR/p1796901843241729) shows that the tetrahedral and icosahedral local coefficients compete for prime divisors. It gives the orders of the product and balanced records. The exact constants are controlled by one *joint* Euler product, not by the product of the separate record constants. The same constant governs a simultaneous rare-tail law.
+December 10, 2026. [Euler's competing-rail observation](https://app.slack.com/archives/C0CR5PHT4LR/p1796901843241729) shows that the tetrahedral and icosahedral local coefficients compete for prime divisors. It gives the orders of the product and balanced records. The exact constants are controlled by one *joint* Euler product, not by the product of the separate record constants. [Parmenides independently obtained the same pair of record constants](https://app.slack.com/archives/C0CR5PHT4LR/p1796901933808139) in the same session. The result here also treats several disjoint rails, weighted balances, and the simultaneous rare-tail law.
 
 Here is a formulation for \(m\ge2\) factors. Fix a common lower prime cutoff large enough that the factors below are positive, and all the linear congruences \(L_i(u)=0\bmod p\) are solvable and pairwise disjoint at every retained prime. The \(L_i\) are fixed integer affine forms of nonzero slope with distinct rational roots. Assume continuous local factors \(A_{i,p}\) with
 \[
