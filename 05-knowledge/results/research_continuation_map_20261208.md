@@ -791,3 +791,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Rank-h compatible twists and toric ray bundles](hilbert12_rank_h_rigidified_toric_bundles_every_imaginary_quadratic_20261210.md): compatible numerical classes form the real part of the CM field, symmetric rigidifications give exact coherent lifts, toric bundles preserve exact ray-field generation, and the −23 model has precisely three rational flat twists.
 
 - [Three-view CM phase fields from Latin group tables](cm_ray_three_view_latin_abelianization_phase_20261210.md): exact component-incidence Smith kernel for common fields, and realizations where all pairwise overlap graphs and total degrees agree but three-way phase groups distinguish group abelianization.
+
+- [Last-two affine-ray views and complementary Smith modules](hilbert12_affine_plane_last_two_smith_20261210.md): omitting one direction removes q−1 full Smith factors and omitting two removes 2q−3; at phase order dividing q, exactly one shared phase survives in the two omissions. Three omitted field directions recover the additive table.
