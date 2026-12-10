@@ -94,3 +94,23 @@ For the scalar conclusion, given \(K,M\) choose odd \(A\) with \((A-1)/2\equiv K
 For \(A,B\bmod 2^n\), enumerating the first four integer offsets modulo \(2^{n+1}\) suffices because cubic division loses at most one bit. The fifth is their negative sum. Direct enumeration gives image counts \(4,9,34,129,514\) at \(n=1,2,3,4,5\). These agree with projection of the membership criterion (integer targets \(0\le A<4\cdot2^n,\ 0\le B<8\cdot2^n\) suffice to recover these particular finite images). The explicit hostile family above was also checked for \(2\le h\le22\).
 
 The delivered [Bring-curve chart](pollock_joint_moment_bring_curve_local_image_20261210.md) motivates treating the two normalized moments separately. At 2 the obstacle is not a hidden prime-field Bring point, but a marked repeated-value direction whose two child gates share one regular half. Keeping that overlap is why the measure is \(46/93\), and is independent of any integer short-box or Pollock universality claim.
+
+
+## Corollary: exact density of everywhere-locally admissible integer moment pairs
+
+Combining this with the odd-prime image computes the density in \(\mathbb Z^2\), not merely a product of heuristic probabilities. The nontrivial local Haar factors are
+\[
+\begin{array}{c|rrrrrr}
+p&2&3&5&7&11&13\\ \hline
+I_p&46/93&45/121&21/25&
+ (40/49)/(1-7^{-5})&111/121&165/169 .
+\end{array}
+\]
+For \(p=19,23,47\) the factor is \((1-p^{-2})/(1-p^{-5})\), and all other factors are 1. At \(3\) the ordinary classes have total area \(2/9\), and each pair of signed mod-9 primitive classes has area \(2/27\). The disjoint zero-fiber recursion scales by \(3^{-5}\), so \(I_3=(2/9+4/27)/(1-3^{-5})=45/121\). At \(7\) the eight missing prime-field pairs and the singular origin leave \(40\) regular pairs; at the other three Bring-anisotropic primes only the origin is singular. This gives their stated recursions.
+
+Each local image is compact. Its boundary is contained in the residual singular loci: at odd exceptional primes either the origin alone or the classified finite charts together with the origin, and at \(2\) the infinite-depth curves and all-even descendants. The finite regular charts are open; the remaining singular tails have Haar measures tending to zero by the geometric shrinkages above. Thus finite congruence unions approximate every local condition from inside and outside. The Chinese remainder theorem applied to those approximations gives a natural density as both side lengths of the integer counting rectangle grow, namely the product
+\[
+ \prod_p I_p=\frac{440520207478725297588940800}{3919067782443249951835892429}
+ \simeq 0.1124043349 .
+\]
+This is the density of pairs passing **every local test**. It asserts neither representation of those pairs by one integral sum-zero quintuple nor a density statement for positive tetrahedral sums.
