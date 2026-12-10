@@ -21,6 +21,8 @@ $$
 $$
 For the transitive vertex this is exactly the minimum feedback arc count. Even the same-backbone distance out of that vertex equals the minimum feedback arc count: a minimum-backward linear ordering of the other tournament has no backwards adjacent edge, because swapping such a pair improves the score, so that order already is its directed Hamilton path.
 
+There is also an exact labeled-lift count. Fix a labeled starting tournament $A$, let $d=d_{G_n}([A],[B])$, and let $m_A([B])$ count the labeled orientations in the merged orbit of $B$ at edit distance $d$ from $A$. The number of labeled one-arc paths above the quotient's shortest paths, starting at that fixed representative, is exactly $d!\,m_A([B])$. For each nearest labeled endpoint, the mismatch set can be flipped in any order. Their projections must all be shortest paths, as a loop or repeat would contradict $d$. Conversely any length-$d$ labeled lift of a quotient geodesic ends at a nearest representative and has to flip each mismatch exactly once. This counts arc lifts, not Hamilton witnesses or distinct projected vertex paths.
+
 ## 2. A short unsigned discrepancy certificate from two matchings
 
 Let $m=\lfloor n/2\rfloor$, and split the pair indices into sets $I,J$ of sizes $\lfloor m/2\rfloor,\lceil m/2\rceil$. List the vertices of each tournament in $m$ ordered pairs (and one unused singleton if necessary). A pair of pair-indices gives an alternating square
@@ -54,3 +56,39 @@ Consequently the typical graph distance lies below the diameter by a factor-scal
 ## Replay and scope
 
 An independent exact quotient BFS and multi-source orientation-cube distance replay on the Hamilton tilings at $n=5,6,7$ gave graph diameters $(3,4,7)$ on $(10,34,272)$ merged classes. All pairs at those orders also agreed with direct same-backbone distances. That finite comparison neither identifies the two definitions at general order nor constrains the separately weighted blue walk.
+
+```js
+function run(n){
+ const ed=Array.from({length:n},()=>Array(n).fill(-1)), e=[];
+ for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){ed[i][j]=e.length;e.push([i,j])}
+ const d=e.length,N=1<<d, cls=new Uint32Array(N), members=[], keys=new Map();
+ const G=new Uint8Array(n*n);
+ function canon(scores,op){
+  const groups=Array.from({length:n},()=>[]);for(let i=0;i<n;i++)groups[op?n-1-scores[i]:scores[i]].push(i);
+  const L=groups.flat(), ends=[];for(const group of groups)for(const _ of group)ends.push(ends.length+(group.length-group.indexOf(_)));
+  let best=2**(n*(n-1)/2);
+  function rec(k){if(k===n){let x=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)x=2*x+(G[n*L[i]+L[j]]^op);if(x<best)best=x;return}
+    const lim=ends[k];for(let v=k;v<lim;v++){[L[v],L[k]]=[L[k],L[v]];rec(k+1);[L[v],L[k]]=[L[k],L[v]]}
+  }
+  rec(0);return best;
+ }
+ for(let m=0;m<N;m++){
+  const s=Array(n).fill(0);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const b=j===i+1?1:m>>ed[i][j]&1;G[n*i+j]=b;G[n*j+i]=1-b;s[i]+=b;s[j]+=1-b;}
+  const key=Math.min(canon(s,0),canon(s,1));if(!keys.has(key)){keys.set(key,members.length);members.push([])}let c=keys.get(key);cls[m]=c;members[c].push(m);
+ }
+ const M=members.length,adj=Array.from({length:M},()=>new Set());
+ for(let m=0;m<N;m++)for(let l=0;l<d;l++)adj[cls[m]].add(cls[m^(1<<l)]);
+ const F=new Int8Array(N),Q=new Int32Array(N),R=new Int16Array(M),S=new Int8Array(M),deg=new Int8Array(M);
+ let bad=0,dia=0,dib=0,watch=[];
+ for(let c=0;c<M;c++){
+   let q=0,end=0;F.fill(-1);for(const s of members[c]){Q[end++]=s;F[s]=0}
+   S.fill(-1);S[c]=0;
+   while(q<end){let u=Q[q++],v=F[u]+1;for(let l=0;l<d;l++){let z=u^(1<<l);if(F[z]<0){F[z]=v;Q[end++]=z;if(S[cls[z]]<0)S[cls[z]]=v}}}
+   q=0;end=1;R[0]=c;deg.fill(-1);deg[c]=0;
+   while(q<end){let u=R[q++],v=deg[u]+1;for(const z of adj[u])if(deg[z]<0){deg[z]=v;R[end++]=z}}
+   for(let h=c+1;h<M;h++){dia=Math.max(dia,deg[h]);dib=Math.max(dib,S[h]);if(deg[h]!==S[h]){bad++;if(watch.length<4)watch.push({x:members[c][0],y:members[h][0],graph:deg[h],backbone:S[h]})}}
+ }
+ return {n,M,dia,dib,bad,watch}
+}
+console.log([run(5),run(6),run(7)]);
+```
