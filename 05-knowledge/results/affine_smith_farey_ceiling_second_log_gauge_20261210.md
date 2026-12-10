@@ -12,10 +12,9 @@ Adding the countable plateau endpoints does not affect the results. For small \(
 \]
 Then
 \[
- \mathcal H^{h_\alpha}(E)=0 \quad(\alpha<1),\qquad
+ \mathcal H^{h_\alpha}(E)=0 \quad(\alpha\le1),\qquad
  \mathcal H^{h_\alpha}(E)=\infty \quad(\alpha>1).
 \]
-The critical gauge \(\alpha=1\) is not decided here.
 
 ## The two Farey costs
 
@@ -43,6 +42,21 @@ To cover *all* slopes rather than only the almost-everywhere hit set, impose a c
 \]
 Those not already covered have \(\log q_M\le KM\), so their total image cost is at most a constant times \((KM)^\alpha\) times this stretched exponential, tending to zero with \(M\). All covers used have diameters tending to zero uniformly as \(J\to\infty\), since convergent denominators grow at least at the Fibonacci rate. Finally let \(A\to\infty\). This proves zero measure without assuming a Lebesgue-null remainder has zero gauge cost.
 
+## The critical gauge also vanishes
+
+The terminal-cylinder estimate at \(\alpha=1\) initially gives only a bound proportional to **slope length**, but that is enough to remove the remainder at criticality.
+
+**Absolute continuity.** Let \(I_0\) be any continued-fraction cylinder of fixed depth. Start at \(J\) at least two levels past it. Repeat the preceding cover for \(\alpha=1\), stopping at \(a_j\ge A_0 j\) with \(A_0>0\) now a *small* fixed constant. In this cylinder all intervals between the successive convergents used at such stops are contained in the closure of \(I_0\). The good-hit cover costs \(O(K/A_0)|I_0|\) after selecting disjoint maximal nodes. Large-denominator exceptional cylinders have total cost \(O(e^{-cJ})\), as before (even their global estimate suffices). Conditional on \(I_0\), the length proportion still nonstopped through \(M\) is at most
+\[
+ \exp\!\left(-\frac c{A_0}\sum_{j=J}^{M}\frac1j\right)
+ \ll_{J,A_0} M^{-c/A_0}.
+\]
+Outside the large-denominator cover their terminal image cost is bounded by a constant times \(M\) times this proportion times \(|I_0|\). Choosing \(c/A_0>2\), it tends to zero. Now let \(J\to\infty\). This proves \(\mathcal H^{h_1}(C_p(I_0\setminus\mathbb Q))\ll |I_0|\) with a uniform constant. Any open slope set is covered up to rational endpoints by disjoint maximal continued-fraction cylinders contained in it, since their lengths shrink at every irrational. Applying the bound to open neighborhoods of arbitrarily small length shows that **every Lebesgue-null slope set has \(h_1\)-null image**.
+
+**Arbitrarily cheap cover on a full-measure set.** Now take an arbitrarily *large* fixed \(A\). The same conditional digit lower bound and harmonic divergence imply that almost every slope meets \(a_j\ge A j\) infinitely often: for every starting \(J\), the conditional survival bound tends to zero with \(M\). Also almost every slope eventually has \(\log q_j\le Kj\) by the exponential moment bound. Thus almost every slope can be covered by a good-hit interval arbitrarily deep, at cost \(O(K/A)\) times its length. Pick disjoint maximal Farey nodes as above. The uncovered null set has null \(h_1\)-image by the first step. Taking \(A\to\infty\) proves zero critical measure.
+
+The distinction between the two thresholds matters: a small stopping threshold eliminates all remainders at bounded cost, and a large stopping threshold makes that cost arbitrarily small once those remainders are known to be harmless.
+
 ## Infinite measure for \(\alpha>1\)
 
 Fix \(1<\beta<\alpha\). The uniform upper digit tail and the union bound give a set \(U\subset(0,1)\) of positive Lebesgue measure on which \(a_j\le A j^\beta\) for every \(j\), by taking \(A\) sufficiently large. Push forward Lebesgue measure restricted to \(U\) by \(C_p\).
@@ -52,4 +66,4 @@ For a slope in \(U\), its Farey neighbors at order \(N\) have denominators \(b,d
 
 By the converse Farey cost, the pushed measure of any image interval of length \(r\) is therefore \(O_A(h_\beta(r))=o(h_\alpha(r))\), uniformly. Since the pushed measure has positive total mass, summing this inequality over arbitrarily fine covers proves that the \(h_\alpha\)-Hausdorff measure is infinite.
 
-The second logarithm thus measures the largest continued-fraction digit available to make a cheap adaptive cover. A threshold below linear in continued-fraction depth leaves stretched-exponentially few uncovered cylinders; a threshold above linear allows a positive-mass set whose image cannot be covered cheaply.
+The second logarithm thus measures the largest continued-fraction digit available to make a cheap adaptive cover. Below linear growth the nonstopping cylinders have stretched-exponentially small mass. At linear growth a two-stage cover makes the critical measure zero, and an above-linear bound on digits supplies positive-mass sets that force infinite measure.
