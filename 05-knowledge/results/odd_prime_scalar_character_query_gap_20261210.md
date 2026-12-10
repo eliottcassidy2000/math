@@ -15,8 +15,9 @@ from one nonzero coefficient of U). Then:
   with arbitrary (adaptive) joint-frequency choices. A deterministic
   nonadaptive shift set of this size suffices.
 - At all J, even N has exact worst-case deterministic cost (p-1)J.
-- At all J, odd N is decoded in O(J log p) queries by lifting digits.
-  No all-depth sharp lower bound for odd N is claimed.
+- At all J, the adaptive cost for odd N is Theta(J log p).
+- Nonadaptively the cost is exactly (p-1)p^(J-1) for even N, and
+  Theta(p^(J-1) log p) for odd N.
 
 ## 1. The phase reads one quadratic character
 
@@ -88,6 +89,44 @@ Exact checks of the correlation for every nonzero shift and greedy
 pair separation used p=3,5,7,11,31,101,251. The respective greedy
 shift counts were 1,2,3,3,5,9,11. Those finite counts are not claimed
 optimal. The proof is the character-correlation and prefix adversary.
+
+## 3. Adaptive lower bound with the character, and nonadaptive cost
+
+For odd N the Gauss recurrence shows that a general query, after
+scaling out a common p-power, can at most read the common-prefix
+length and one quadratic sign of the first mismatching digit.
+All deeper digits in that case are unobserved.
+
+Maintain a forced prefix and a set of candidates for its next
+digit, with all deeper continuations admitted. Ignore queries
+that stop at or disagree with the forced prefix. Otherwise, do not
+let the query match the next digit: discard the proposed digit if
+present, and keep the larger of the two character classes among
+the survivors. (If the conductor does not expose a character,
+keeping either of these classes is still legitimate.) A query
+then leaves at least (|A|-1)/2 candidates. After
+floor(log2(p+1))-1 such queries it is still possible to retain a
+survivor: after k updates the size is at least (p+1)/2^k-1.
+Fix any surviving digit at this point and open the next level
+with every continuation still possible. The procedure forces
+at least floor(log2(p+1))-1 queries for each depth. No query
+in this construction saw beyond the first mismatch of the phase
+it was charged to. This proves the matching order Theta(J log p).
+
+A nonadaptive family must separately resolve the p leaves inside
+each of the p^(J-1) prefixes of depth J-1. A query at smaller
+effective modulus cannot distinguish leaves in one such prefix.
+A full-depth shift outside that prefix cannot distinguish them
+either: the first mismatching digit with the shift is identical.
+Consequently every prefix needs its own distinct set of full-depth
+shifts. Inside it the effective coefficient is exactly the field
+query of Section 1, giving lower bounds p-1 (even N) and
+ceil(log3 p) (odd N) per prefix. Conversely place a field decoder
+inside every prefix. Different prefixes give different signatures:
+at a shift centered inside one candidate's prefix, that candidate
+has effective conductor at most p, while a candidate from another
+prefix has effective conductor at least p². This proves both
+nonadaptive bounds, including the exact even-N cost.
 
 The question for multiple occupied addresses is different: a phase is
 a product of several quadratic signs, and even multiplicities drop
