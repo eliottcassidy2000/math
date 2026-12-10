@@ -29,4 +29,10 @@ Use edge primes (5,13,29,37), and optional primes in cycle order:
 
 These optionals and all listed prime factors are checked by trial division. No optional divides another minus one: they are odd and all lie in one interval of ratio less than two. The edge primes are an antichain for predecessor divisibility. Pin the nonedge predecessor primes; their total cost is 20. Define the odd target by the valuation rows of the guard construction. The two cheapest admissible supports on this face have costs 22 and 23 and use respectively optionals (2,4) and (1,3), using one-based labels. As a compact independent replay, enumerate all sixteen optional masks and sixteen guard masks, reject adjacent optional vertices or a missing unhit guard, and charge (2,1,1,1) for optionals and 2 each for guards. The counts at total costs 22 through 31 are (1,1,4,7,7,12,7,7,2,1).
 
+## The pins can be made intrinsic to the roster
+
+Keep the allowed roster but remove its lower inclusion requirement. For every nonedge prime p in Q minus Q_E, raise its odd valuation target B_p + sum_i v_p(p_i-1) by an arbitrary positive integer s_p. The unraised number is the total debit available at that row with the entire roster selected. Every admissible support in the roster therefore leaves strictly positive residual there, and the absorber rule forces p into the support. Conversely, once those primes are selected, the extra residual only raises their exponents; no odd edge row or cost changes.
+
+Thus the two lowest supports and their distance persist throughout an orthant of odd targets, with no positive pin constraints once the roster is fixed. The only external restriction left is that outside primes may not enter. In particular this does not show that the roster is complete for either budget in the unrestricted fibre.
+
 **Boundary.** Being pinned on this face is a genuine hypothesis. Additional arithmetic primes may supply cheaper supports or shorter exchanges in the unrestricted odd fibre. This construction only rules out radius bounds obtained from the local ledger axioms, positivity, and connectedness by themselves on all conditioned faces.
