@@ -652,3 +652,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Full shallow ternary allocation (#7).** [Exact two-slab relaxation replay](erdos7_shallow_ternary_full_slab_allocation_20261210.md) (`3e8c428e`) supersedes the previous simple ledger: live leaves 5,6,8,9 require at least 11,12,17,20 distinct repeating cofactors, respectively.
 
 - **Unequal shallow ternary survival products (#7).** [Weighted macroblock ledger](erdos7_shallow_ternary_unequal_slab_products_20261210.md) (`d11e2beb`): live leaves 5,6,8,9 require 14,18,40,52 repeats, or 20,26,57,76 without repeated 5. Supersedes weaker cofactor-count-only lower bounds; necessary conditions, not a solution.
+
+- **Formal planar mixed-characteristic boundary ladder.** [Exact radial Smith factors](planar_mixed_characteristic_radial_smith_ladder_20261210.md) (`58754bd1`): nested Frobenius-compressed interpolation spaces give every p-adic factor; one three-branch boundary can first fail at any prescribed higher digit, unlike freely chosen high-order crossings of two branches. Not a polynomial Jacobian claim.
