@@ -550,3 +550,7 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Dickman first pole matches stationary escape mass (December 10).** [Pole correction and tail conversion](dickman_packing_first_pole_matches_stationary_escape_20261210.md) (`1fe5d825`): z₁−1∼e^(−γ)aρ(a)∼P(W>a) at original tilt; the finite transfer and stationary risk share the same escape scale.
 
 - **High-cutoff Dickman escape process (December 10).** [Poisson hits and bilateral Gamma window](dickman_high_cutoff_exceedances_poisson_and_record_window_gamma_20261210.md) (`02a8d9a2`): at every fixed θ, the rare exceedances do not cluster. Scaling by stationary exceedance risk gives independent forward/backward exponentials from a record, with Gamma(2,1) sum.
+
+- **Algebraic many-view time-arrow clocks (December 10).** [Companion determinant hierarchy](dickman_many_view_algebraic_clocks_arrow_hierarchy_20261210.md) (`3ff10bb6`): degree m+1 clocks give exponent 2−1/(m+1), including the plastic cubic x³−x−1 at four views; independent collaborator proofs agree.
+
+- **Totient records seen across adjacent arrow scales (December 10).** [Two-gap irrationality envelopes and crossover](dickman_two_gap_arrow_exact_irrationality_exponent_oscillations_20261210.md) (`fdb4dd4a`): slopes are 1+1/μ and 2−1/μ; a constant-factor scale shift across an extreme totient convergent recovers its normalized partial-quotient jump and hence the same Fréchet records.
