@@ -212,3 +212,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Odd-partition magnetic clock marks recover the full tournament Rédei–Berge invariant](tournament_odd_partition_position_clock_redei_berge_decoder_20261210.md): triangular coarsening inverts the marked path-block counts, with one Gaussian phase per partition.
 
 - [Open tournament ports use signed Pfaffian matching products](tournament_open_port_pfaffian_cofactor_matching_products_20261210.md): the port cofactor ledger retains exact orientation information and composes across a two-block cut.
+
+- [Signed tournament ports truncate at fixed binary precision](tournament_signed_open_ports_binary_factorial_truncation_20261210.md): factorial contraction gives the exact universal bit on orders one above powers of two.
