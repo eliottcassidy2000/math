@@ -1,0 +1,28 @@
+# A minimal integer reader for exact Dirichlet conductor, with sharp denominators
+
+2026-12-10. This extends [Euler's orthogonal contrast reader](https://app.slack.com/archives/C0CR5PHT4LR/p1796892142566069) and his [streaming dyadic-log suggestion](https://app.slack.com/archives/C0CR5PHT4LR/p1796892211215379) for the [sparse GRH grid](grh_polylog_exact_grid_growing_riesz_order_20261210.md). The earlier [primitive window-moment identity](grh_short_prime_window_primitive_moment_alias_20261209.md) gives pairwise differences on a single prime-power fiber. Here a pivot on each axis gives a *surjective* integer readout with exactly the primitive rank, and separates the least denominator for the projection from the least denominator for its scalar energy. These are exact finite identities, not GRH cancellation bounds.
+
+## The integer coordinates
+
+For each prime-power factor \(p^a\) of \(q\), partition its units into reduction fibers modulo \(p^{a-1}\) (one fiber if \(a=1\)). Write \(b_p=p-1\) for \(a=1\), and \(b_p=p\) otherwise. If a fiber has size 1, there are no primitive characters, and the projection is zero. Below assume all sizes exceed 1, and put \(B=\prod_{p\mid q} b_p\). The case \(q=1\) follows by the empty tensor convention.
+
+Order each fiber, with last point the pivot. Its difference map \(L_b:\mathbb Z^b\to\mathbb Z^{b-1}\) has rows \(e_i-e_b\). CRT identifies the whole residue table with a direct sum of product-fiber blocks. On each block define \(d=Lz\), where \(L=\bigotimes_p L_{b_p}\), and \(z\) denotes the integer class readings. This map is surjective over the integers: to obtain any \(d\), place its entries at the tuples with no pivot coordinate and set the other entries to zero. In particular there are no hidden congruences on these readouts. Summed over the blocks, the number of integer coordinates is the number of primitive characters.
+
+Indeed averaging over the kernel of each local reduction fixes precisely the characters induced from the next lower prime power; its orthogonal complement is the exact local conductor part. Taking every local complement selects exactly the primitive characters modulo \(q\). On a block the Euclidean projector is \(P=L^\mathsf{T}(LL^\mathsf{T})^{-1}L\). The Gram matrix is \(\bigotimes_p(I+J)\), where each \(J\) is the all-ones matrix of size \(b_p-1\). Thus
+\[
+ \|Pz\|_2^2 = \frac{d^\mathsf{T} M d}{B},
+ \qquad
+ M=\bigotimes_{p\mid q}(b_p I-J).
+\]
+Sum over the fiber blocks. Here the normalization is Euclidean on the unweighted unit table; with unnormalized character sums this is \(\varphi(q)^{-1}\) times the sum of squared primitive readings. Any linear rational encoding preserving this energy on all integer tables needs at least this many coordinates: a rational null vector outside the primitive kernel can be cleared to an integer vector, contradicting positive energy. This is a statement about linear encodings, not nonlinear ways of packing integers.
+
+## Sharp arithmetic costs
+
+* **Projection:** the least common denominator of all entries of \(P\) is exactly \(B\). On each fiber its factor is \(I_b-J_b/b\); choosing two coordinates different on every axis gives an entry of magnitude \(1/B\).
+* **Quadratic energy:** the least positive integer \(D\) such that all integer tables have \(D\|Pz\|_2^2\in\mathbb Z\) is \(B/2\) if \(B\) is even and at least one fiber size is odd, and \(B\) otherwise. To see this, the gcd of all entries of \(M\) is 1 (find an entry of magnitude 1 in each factor, including \(b=2\)). The gcd of the values of \(d^\mathsf{T} M d\) is the gcd of its diagonal coefficients and its doubled off-diagonal coefficients, by testing \(e_i\) and \(e_i+e_j\) and subtracting. This gcd divides 2. It equals 2 exactly when the diagonals are all even, since each diagonal is \(\prod_p(b_p-1)\). Surjectivity makes this a sharp statement on raw integer class tables. More than one fiber block does not improve the universal denominator, as one can activate only a single block.
+
+Examples: \(q=15,21,35,23\) have ranks \(3,5,15,21\) and energy denominators \(8,12,24,22\), respectively. For \(q=36\) the local sizes are 2 and 3; the projection needs denominator 6 but the energy needs only 3. In each of its two product-fiber blocks the energy is \((d_1^2-d_1d_2+d_2^2)/3\), so 3 cannot be removed. Exact integer checks on tensor blocks of sizes \((2,4),(2,6),(4,6),(22),(2,3),(3,4),(3,5),(2,3,4)\) compared the two quadratic forms and recovered the stated coefficient gcd rule.
+
+## Inserting it into a prime pass
+
+For a dyadic log numerator \(a_\ell\) at a prime \(\ell\) coprime to \(q\), the class-table update \(a_\ell\ell^j e_{[\ell]}\) becomes \(a_\ell\ell^j L e_{[\ell]}\). Every entry of the update direction is \(0,\pm1\), and only one product-fiber block is touched. Thus one can keep the two streamed moment vectors directly at primitive rank, doing the same integer combinations at the knots. This is a memory reduction, not a guarantee of fewer operations per prime: pivots may touch multiple contrast coordinates. Evaluate the score without a dense matrix by applying \(bI-J\) axis by axis, using one coordinate sum on each slice; this takes at most the number of contrast entries times the number of axes in integer operations. If the normalized class mark is \(z/(C\sqrt x)\) for a common integer scale \(C\), the primitive score is the corresponding integer quadratic numerator divided by \(BC^2x\), with the above exact factor-of-two improvement when applicable. Rounding error can still be controlled in the original class norm: \(P\) has operator norm at most one. None of this removes the need to establish small primitive scores for the actual primes.
