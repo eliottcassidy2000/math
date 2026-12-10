@@ -318,3 +318,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact order-four carry for four disjoint swaps](tournament_disjoint_four_swap_integral_z4_smith_theorem_20261210.md): doubled wedges transport along substitutions, leaving precisely one Pfaffian mod-four reading.
 
 - [Exact six-swap Smith lattice with one order-eight mode](tournament_disjoint_six_swaps_exact_integral_carry_mod8_20261210.md): pair-deletion weights glue across base charts to verify every intermediate invariant factor.
+
+- [All-order Wick hierarchy of random tournament Hamilton paths](tournament_random_hamilton_path_all_order_wick_forest_expansion_20261210.md): exact orthogonal forest subtractions isolate one fresh Gaussian mode at every odd half-order.
