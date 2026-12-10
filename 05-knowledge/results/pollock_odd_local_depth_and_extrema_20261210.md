@@ -79,3 +79,16 @@ for(const [s,p,A,B,D,k,num,den,digits] of [
 ## Where this helps the proof search
 
 Four-slot positivity from autocorrelation does not extend to the odd arities. Instead, any attempt to use a singular-box repair can explicitly identify viable depths from the small norm polynomials and optimize the local weights without searching unbounded p-adic lifts. The hard step is still arranging positive integer representatives for a specified target simultaneously with these local conditions. For the octahedral companion the [effective large-target theorem](https://doi.org/10.1112%2Fjlms%2Fjdv061) leaves a very large finite interval; a local maximizing class does not shorten it.
+
+## Bounded singular-series records, in contrast to four terms
+
+The [four-term primorial record law](https://github.com/eliottcassidy2000/math/commit/993edf20f2acab56097151b65f3205b95c422bc3) prompts a different conclusion here: for s=5 or 7, define the two **finite positive constants**
+
+    U_s = product_p max_(u in Z_p) σ_p(u),
+    L_s = product_p min_(u in Z_p) σ_p(u).
+
+For any interval of positive integers of length H (location unrestricted), its largest singular series is U_s+O_s((log H)^(2−s/2)); its smallest is L_s+O_s((log H)^(2−s/2)). In particular, the odd Pollock arities have no growing record scale of the four-slot kind.
+
+Indeed the prime-field Weil bound for the cubic gives |C_1(N)/p^(s−1)−1|≤2^s p^(1−s/2), uniformly in N, by additive orthogonality. Removing the singular first-digit tuples and then adding the quadratic contribution changes this by O_s(p^(2−s)). Hence all local factors are 1+O_s(p^(1−s/2)) uniformly at large primes, making the products absolutely convergent. For positivity at small p≥5, fix one noncritical coordinate; the other s−1≥4 cubic images have size at least ceil(p/3), and their sum is the entire field by Cauchy–Davenport. That gives a smooth tuple for every target and hence uniformly positive local minima at each such p. The explicit factors at 2 and 3 are positive as well.
+
+Choose y=c log H with a sufficiently small absolute c and choose one maximizing (or minimizing) residue class mod p³ for each 5≤p≤y, and the appropriate residue at 2. By the depth-three theorem these are exact local extrema for every integer in the chosen classes. The Chinese remainder theorem gives one progression of modulus at most 4 exp(3Σ_(p≤y) log p), below H for sufficiently small c by Chebyshev’s bound; thus it hits every such interval. At larger primes the uniform log-product discrepancy is O_s(Σ_(n>y) n^(1−s/2))=O_s(y^(2−s/2)). The reverse bounds follow directly from the definitions. This quantifies attainable local-record weights without proving representability at any designated exceptional target.
