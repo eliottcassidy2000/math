@@ -11,7 +11,7 @@ K_*(m,s) = 4ms+s²−2sn_*/3.
 Near the lower edge, use the positive remainder h and integer
 quotient k below, excluding the known zero-remainder family.
 Then for every fixed s there is a constant c_s>0 such that
-any competitor with `K−K_*<c_s m^(1/4)` must have
+any competitor with `|K−K_*|<c_s m^(1/4)` must have
 **nonsquare k**. This gives an effective quarter-power
 exclusion for every square quotient, including growing k;
 it is not a quarter-power gap for all competitors.
@@ -48,10 +48,8 @@ test
 16s²k z² = (3h²+k)² + 8s²h³ + 24s² k h + 16s⁴k = F(h,k).
 ```
 This also gives the necessary residue constraint
-`k≡h² mod 4`. For even h the right side is k² mod 16
-after imposing `h²≡0 mod 4` in the square (equivalently
-it is a square congruent to (k+3h²)² with all other terms
-zero). For odd h and even s the mod-16 condition is
+`k≡h² mod 4`. For even h the right side is congruent to `(k+3h²)²`
+mod 16 with all other terms zero, so k≡0 mod 4. For odd h and even s the mod-16 condition is
 `(k+3h²)²≡0` and hence k≡1 mod 4. For odd h and odd s
 the right side is `(k−1)² mod 16` by direct expansion,
 which gives the same conclusion.
