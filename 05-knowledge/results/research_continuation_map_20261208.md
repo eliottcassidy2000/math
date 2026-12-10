@@ -100,3 +100,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Three-sparse Hamming witnesses](slack_seminar_three_sparse_hamming_witnesses_through_20_20261209.md): explicit optimal encoders and exact replay for degrees 2–20.
 - [Complete degree-twelve three-sparse Hamming shortening](slack_seminar_three_sparse_hamming_shortening_beyond_8_20261209.md): 2,047 certificates and optimal binary three-sparse probes at every rank through 4083.
 - [Simplex bootstrap and exact shadows](slack_seminar_simplex_bootstrap_facet_rank_20261209.md): inverse dynamic and static budgets, with the exact facet seed threshold.
+- [Five- and six-sparse BCH witnesses](slack_seminar_five_six_sparse_bch_4_to_20_20261210.md): verified every degree 4–20 using a trace-quadratic tap construction.
+- [Three-sparse Hamming doubling barrier](slack_seminar_three_sparse_hamming_doubling_kernel_barrier_20261210.md): at most 3s+6 pure kernel rows in any sparse basis.
