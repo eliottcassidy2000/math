@@ -36,7 +36,7 @@ For \(k=0\) the signed deviation reduces to \(\chi(-(\prod_i z_i)e_3(z))/p\). Fi
 \[
          e_3(z)=U-ST-S\,t(S+t).
 \]
-Outside \(abc\,S(U-ST)=0\), the polynomial \(-abc\,t(-S-t)(U-ST-S\,t(S+t))\) has simple roots at \(0,-S\); it is not a square times a constant. The [Weil character-sum bound](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079061/) gives \(O(\sqrt p)\) uniformly for the sum over \(t\). The excluded triples number \(O(p^2)\), by the elementary finite-field zero bound for the fixed nonzero polynomial. The terms with \(t=0,-S\) have character zero already. Summing gives \(O(p^{7/2})\) for the complete character sum, hence \(O(p^{-3/2})\) for the mean deviation.
+Outside \(abc\,S(U-ST)=0\), the polynomial \(-abc\,t(-S-t)(U-ST-S\,t(S+t))\) has simple roots at \(0,-S\); it is not a square times a constant. The [Weil character-sum bound](https://pubmed.ncbi.nlm.nih.gov/16578290/) gives \(O(\sqrt p)\) uniformly for the sum over \(t\). The excluded triples number \(O(p^2)\), by the elementary finite-field zero bound for the fixed nonzero polynomial. The terms with \(t=0,-S\) have character zero already. Summing gives \(O(p^{7/2})\) for the complete character sum, hence \(O(p^{-3/2})\) for the mean deviation.
 
 For \(Q=\prod_{5<p\le Y}p=o(R)\), the mean of \(\prod_{5<p\le Y}L_p(z)\) over the four-dimensional integral polytope \(\sum z_i=0,\ |z_i|\le R\) equals
 \[
