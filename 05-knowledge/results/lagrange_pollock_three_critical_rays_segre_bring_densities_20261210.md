@@ -87,3 +87,5 @@ function trace(p) {
 }
 for(const r of check())if(r[6]!==r[0]+1-4*trace(r[0]))throw Error(r);
 ```
+
+Concurrent work: [Cauchy's singular-fiber note](https://github.com/eliottcassidy2000/math/commit/0f094c40da57ecfe28a0c9e903d20138d9513166) independently finds the same projection geometry and proves a sharp varying-target off-ray product bound. The formulas here identify all exact-ray lifted densities, including the elliptic trace and the nonsplit corrections.
