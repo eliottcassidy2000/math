@@ -29,4 +29,13 @@ For the soft tilt let \(L_X=C(\log\log X)^2\). Uniformly on this interval, \(S_4
 \]
 If \(s_X\le A\log X\), take the limsup after dividing logarithms by \(\log X\), and then send the fixed \(\delta\) to zero. The resulting density bound is \(X^{o(1)}\), so the same phase transfer applies.
 
-**Boundary.** Without further uniformity one cannot condition on individual record targets, or replace the two-stage sample by sampling all presentations globally with an unbounded target weight. The useful invariant is that the target selection changes mass by only a subpower factor while the phase theorem has a power-saving average error.
+## Sampling presentations directly also works at these weights
+
+One may instead sample a presentation globally, with weight equal to its smooth tuple weight times the same target factor \(w_N\) (indicator for the hard selection, or \(S_4(N)^{s_X}\) for the soft tilt). On \((N,c)\) the resulting unnormalized mass is \(w_N A_c(N)\). Compare it to \(w_N B_N\) for each compatible phase. Their \(L^1\) difference is bounded by
+\[
+ \sum_N w_N R^4 B_N
+  \left(\frac1{R^4}\sum_{c\in C_N}|A_c(N)/B_N-1|^2\right)^{1/2}.
+\]
+The ideal total mass is \(\sum_N w_N R^4 B_N\), and \(R^4 B_N\asymp X^{2/3}\) uniformly. Therefore the ratio is \(o(1)\) by the same subpower density bound and power-saving squared error. Normalizing transfers this comparison in total variation. The ideal law is uniform on phases conditional on each target, so its target marginal may differ from that of the two-stage experiment without affecting the Gaussian limit.
+
+**Boundary.** Without further uniformity one cannot condition on individual record targets, or allow arbitrarily strong target weights. The useful invariant is that target selection changes relative mass by only a subpower factor while the phase theorem has a power-saving average error.
