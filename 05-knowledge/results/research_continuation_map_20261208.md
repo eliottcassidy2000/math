@@ -276,3 +276,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Pointwise Farey precision and irrationality exponent](affine_smith_farey_ceiling_irrationality_local_precision_20261210.md): the ceiling measure’s lower logarithmic local dimension is exactly one plus the reciprocal of the shifted irrationality exponent.
 
 - [Critical second-log ceiling gauge is zero](affine_smith_farey_ceiling_critical_second_log_zero_20261210.md): two stopping thresholds make the cover cheap while bounding the entire terminal remainder.
+
+- [Full exceptional ceiling gauge series test](affine_smith_farey_ceiling_full_integral_test_20261210.md): zero or infinite measure is decided by the reciprocal series of the doubling gauge factor; a variable stopping schedule handles every divergent boundary.
