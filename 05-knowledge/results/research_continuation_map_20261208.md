@@ -164,3 +164,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Infinite metric wheel and its sparse edge](prime_wheel_metric_current_dilation_euler_product_20261210.md): a twisted convolution gives commuting iterated limits, with O(t^α) error for α<1/2.
 
 - [The corrected metric wheel has unavoidable signed oscillations](prime_wheel_mobius_sparse_edge_signed_oscillation_20261210.md): no eventual centered sign; a critical pole forces explicit two-sided size under quadratic GRH.
+
+- [A positive-weight integer-area test equivalent to RH](riemann_one_sided_integer_area_positive_square_gate_weights_20261210.md): rational square-gate weights and either one-sided N^(5/4+ε) envelope after two explicit main terms.
