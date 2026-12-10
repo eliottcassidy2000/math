@@ -34,3 +34,29 @@ Let \(w=4s(3j^2+2)\), and \(K_j\) be the order of the Pell unit \(3+2\sqrt2\) mo
 Here \((n-1)\log q=(\eta\theta+o(1))\log J\), and the Euler product is at most \(1+\log(3j^2+2)\) by expanding into squarefree divisors.
 
 Given \(\gamma<2\), choose \(a>1\) with \(2/a>\gamma\), then pick \(\eta,\theta<1\) sufficiently close to 1 that \(2-\eta\theta<a\). Use the first multiple \(k\) of \(K_j\) at least \(J^a\), so \(J^a\le k\le2J^a\). The [calibrated moving Pell construction](https://github.com/eliottcassidy2000/math/commit/26a77b5185ded65fbca0d70b5d8c70d81119846a) gives \(\log m\asymp_{s,a}J^a\) and \(0<L-E(m,s)\asymp_s\sqrt m/j^2\). This proves the gain and, by setting \(J\) a sufficiently small fixed multiple of \((\log X)^{1/a}\), the abundance statement. A common prime divisor of the legs divides \(m\), and hence \(s\) by their sum. Thus \(s=1\) ensures primitivity.
+
+## A quantitative approach to the squared-log endpoint
+
+For every fixed \(\varepsilon>0\) the same construction in fact gives
+\[
+ L-E(m,s)\ll_{s,\varepsilon}
+ \frac{\sqrt m}{(\log m)^2}
+ \exp\!\left((4+\varepsilon)
+       \sqrt{\log\log m\ \log\log\log m}\right)
+\]
+with the same primitive \(s=1\) conclusion and the same \(m\in[X^c,X]\) abundance. Here and below take the arguments of the iterated logarithms sufficiently large.
+
+To avoid committing to a fixed power loss from \(\eta,\theta<1\), let \(T=\log J\), \(U=\sqrt{T\log T}\), and prescribe the number of primes first:
+\[
+ n=\left\lfloor\sqrt{T/\log T}\right\rfloor,\qquad
+ Y=\tfrac15\exp((T-\log 2)/n),\qquad Z=C T,\qquad Q=Y/Z.
+\]
+Here \(C\) is a sufficiently large absolute constant. The divisor-switch argument still applies verbatim: \(Z=Y^{o(1)}\) lies well within the Bombieri–Vinogradov range, and \(ZQ=Y\). It gives a \(q\in[Q,2Q]\), divisible by 24, with \(\gg Z/\log Y\) distinct primes below \(5Y\) in the progression. The implied lower-bound constant is absolute (the main term used only \(\varphi(24d)\le24d\)); choosing \(C\) large makes this at least \(n\). Their CRT product is at most \((5Y)^n=J/2\), so once again there is a slope \(j\in[J,2J)\).
+
+The period saving now satisfies
+\[
+ (n-1)\log q
+ \ \ge\ n\log(5Y)-\log(5Y)-(n-1)\log(5Z)
+ \ =\ T-(2+o(1))U.
+\]
+In the last step both \(\log(5Y)\) and \(n\log(5Z)\) are \((1+o(1))U\). The full order is therefore at most \(J\exp((2+o(1))U)\); the Euler-product factor contributes just \(O(\log T)=o(U)\) to its logarithm. Take \(k\) the first multiple of this order at least \(J\exp((2+\varepsilon/4)U)\). As before \(\log m\asymp_s k\), and the norm excess is \(\asymp_s\sqrt m/j^2\). Since \(\log\log m=T+O_\varepsilon(U)\), the conversion to \(\log m\) gives the stated coefficient \(4+\varepsilon\) after absorbing the lower-order terms. The increasing calibration \(J\exp((2+\varepsilon/4)\sqrt{\log J\log\log J})\) ranges through all sufficiently large scales, so choosing it a small fixed multiple of \(\log X\) gives the advertised abundance.
