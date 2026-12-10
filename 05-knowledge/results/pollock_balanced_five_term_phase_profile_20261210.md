@@ -31,4 +31,16 @@ For the one-sided claim let \(f=\{5b\}\), assume \(4c^2\ge1\), and fix a suffici
 
 The fractional parts of \(5b(N)\) become uniform for integers \(N\in[X,2X]\). On each full unit interval of \(y=5b\), the inverse \(N=5F(y/5)\) has derivative varying by relative \(O(X^{-1/3})\). Thus any fixed fractional interval gets its length times that period's target count, up to relative \(O(X^{-1/3})\) and endpoint rounding \(O(1)\). Summing the \(O(X^{1/3})\) periods and discarding two partial periods gives uniformity. The periodic distance profile is zero on a fraction \(\min(1,4c^2)\) of phases; for any small fixed \(\eta>0\) it is at most \(\eta\) on a fraction \(\min(1,4c^2+2\eta)\). The stated density and the obstruction for any \(o(b^2)\) windows follow by squeezing.
 
+## The exact-width endpoint has a sharp worst-case gap
+
+At \(c=1/2\), the \(O(b^{3/2})\) pointwise from-below error is **optimal in order**, even though an \(o(\sqrt b)\) slack in the width can permit a smaller error. Take \(b=4B^2\) with \(B\) a large integer and \(N=5F(b)\). Now the offsets are distinct integers in \([-B,B]\). A sum at or below \(N\) must have \(M<5b\) by strict convexity and distinctness. For \(M=5b-1\) the offset vector
+\[
+ (B,\ B-1,\ -1,\ -B+1,\ -B)
+\]
+in decreasing order majorizes every admissible vector: the top one and two sums are maximal by distinctness, and the top three and four sums are maximal by the bottom two and one bounds, using the total \(-1\). Consequently this vector maximizes the sum of \(F(b+u_i)\) at that center by convexity. Its square and cube sums are \(4B^2-4B+3\) and \(-1\), so its exact gap is
+\[
+ 432 b B-324 b+35 \sim 216b^{3/2}.
+\]
+A center \(M\le5b-2\) cannot improve it: an improvement would be an \(O(b^{3/2})\)-error candidate, hence have \(M-5b=O(1)\) and variance at most \(b+O(\sqrt b)\) by the original bound. The expansion would then put it at least \(108b^2-O(b^{3/2})\) below \(N\). This separates the **literal** width \(b^{1/2}/2\) from a critical asymptotic width with extra lower-order room.
+
 **Hostile boundary.** The cap \(4c^2\) is not \(5c^2\): using all five boundary magnitudes violates the shared integer center at leading order. The proof separates the absolute-error profile from the from-below assertion. For example, at exact phase zero and \(c<1/2\), the absolute error is small, but the least from-below error is \(108b^2(1-4c^2+O_c(b^{-1/2}))\): with \(M=5b\), strict convexity and distinctness give a sum above \(N\); with \(M>5b\), convexity and monotonicity do so as well. The preceding center attains the stated error up to rounding by using the largest feasible quadratic variance, staying below \(N\) because of the positive phase gap. The phase profile is an approximation theorem, not an exact representation theorem.
