@@ -1,6 +1,6 @@
 # The exact weighted product-collision phase transition
 
-2026-12-10. This gives a sharp bounded-box energy estimate for an ingredient of the [pinned Pollock residue problem](https://github.com/eliottcassidy2000/math/commit/6939d4a2). The transition is between diagonal pairs of factorizations and pairs whose factors share primes in all positions. At the critical weight there is exactly **one** factor of \(\log\log R\), not an unspecified power. This is an integer product result, not an every-residue or prime-sieve estimate.
+2026-12-10. This sharpens the bounded-box transport estimate by Euler used in the concurrent [pinned Pollock Gaussian residue transition](https://github.com/eliottcassidy2000/math/commit/fef3f625483578370774d0ba33f4432e5170cf12). The latter closes the log-power gap for the cubic case by a separate prime-denominator sieve. The transition is between diagonal pairs of factorizations and pairs whose factors share primes in all positions. At the critical weight there is exactly **one** factor of \(\log\log R\), not an unspecified power. This is an integer product result, not an every-residue or prime-sieve estimate.
 
 Fix \(r\ge2\), \(0<z\le1\), and let \(a_m=\#\{(x_1,\ldots,x_r)\in[1,R]^r\cap\mathbf Z^r:\prod_i x_i=m\}\). With \(\Omega\) counting primes with multiplicity,
 \[
