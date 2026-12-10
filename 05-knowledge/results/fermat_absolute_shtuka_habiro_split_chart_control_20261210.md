@@ -35,6 +35,10 @@ Use the framed extension obtained by pulling P→F₃ back along Z₃→F₃; ch
 
 Indeed π²=−3ζ₃, so π²e_i ≡ −k and π³e_i ≡ 0 mod 3M. It is important that k remains a basis coordinate: simply reducing P mod 3 makes k disappear and is the wrong coefficient module. For the marked pair c(g₁)=f₀ and c(g₂)=0. Vanishing of the second edge alone does not give a common adjustment. In fact if c(g)+(g−1)m vanished for both generators, the f-coefficients of the g₁ equation force the d₂ and d₃ coefficients of m to be zero; the g₂ equation then forces the d₁ coefficient zero. The f₀ coefficient on g₁ would still be 1. Separate frame choices do exist, by the hyperplane criterion. This is a concrete two-matrix input for testing the joint comparison on any proposed refinement of the analytic cover.
 
+**Finite-exact replay:** enumerating all 3⁸ possible kernel adjustments, each one-generator fixed-frame set has 81 elements, and their intersection is empty.
+
+**Actual common refinement.** [Parmenides's concurrent observation](https://app.slack.com/archives/C0CR5PHT4LR/p1796894814563269) specifies where to place these matrices: refine the mod-3 Habiro cover by its fibre product with the finite Galois cover L/Q over the generic coefficient Gestalt. The double overlap of the refinement projects to the L/Q overlap; pull back the two labelled deck coordinates along that projection, then use the displayed matrices there. This gives the transition maps on the common refinement, not a presentation of the original Habiro self-overlap or a determination of whether its unrefined augmentation splits.
+
 ## 3. An exact ordinary Habiro shadow, not the analytic realization
 
 For the ordinary scalar ring H_alg=lim Z[q±1]/((q;q)_n), the underlying reduction is
