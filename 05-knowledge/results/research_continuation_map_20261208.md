@@ -478,3 +478,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Positive power-sum collisions (December 10).** [First differing slot and dominant real exponents](positive_power_sum_distinct_hits_dominant_slot_bound_20261210.md) (`c69d20e5`): a divisor bound gives the exact two-slot distinct-hit exponent; sparse shifted cubes have exponent 2/3 in every fixed ternary residue class.
 
 - **Irredundant dyadic Haar cover (December 10).** [Prescribed positive hit exponents through 2/3](irredundant_dyadic_haar_cover_distinct_hit_exponents_to_two_thirds_20261210.md) (`d97b6ede`): the orders 3,6 start a disjoint native cover for the new interval (1/2,2/3], with no redundant square, local universality, and exact exponent in each fixed congruence class.
+
+- **Real scaling versus profinite Haar (December 10).** [Unbounded doubling bursts](haar_forest_unbounded_real_doubling_bursts_20261210.md) (`df93274a`): growing binary activation batches force limsup N(2X)/N(X)=∞ in every fixed residue class although the exact logarithmic hit exponent and all local Haar limits stay fixed.
