@@ -40,3 +40,7 @@ Indeed d=−b with b_χ=λ(χ)^B. The exact half-fill coefficients are zero at o
 up to the fixed coset sign. Vandermonde gives binom(h/2,j)²≤binom(h,2j). Summing the resulting powers (geometric up to weight h/4, exponentially small farther) gives Σ_(χ≠1)|λ(χ)|^B=O(h^(2−B)), sup |λ|=O(h^−1), and ||b||²∼(1/2)h^(2−2B) from weight two. The same column estimate for the Gram off-diagonal is now O(h^(2−B))=o(h^−2). The diagonal entries are (1−λ(χ)²)^B. Expanding the inverse gives
     b^T T^−1 b = ||b||² + (B+o(1))h^−2 ||b||².
 All modes except weight two are negligible in the diagonal correction, and T−I has norm O(h^−2). The baseline output's sup perturbation and the optimal coupling's sup correction are both O(h^(2−B))=o(h^−2). Consequently the entropy-vs-quadratic errors on both sides are o(h^(−2B)). Dividing the quadratic difference by two proves the stated surcharge. This extra cost separates the invisible repair from unconstrained exact output uniformity even though their leading costs agree.
+
+## Small exact check
+
+At h=6, B=3, fixed half filling and uniform target, the representative degree-two block has 15 characters. Undo the common coset signs. In each row the diagonal, eight overlapping-pair entries, and six disjoint-pair entries sum to (24³+8(−6)³+6·4³)/25³=12480/15625. The right hand side is constant with absolute value 1/125, so the exact minimum chi-square cost is 15/12480=1/832. A direct tuple replay confirms positivity in this example; across (h,B)=(6,3),(6,4),(8,3) it checked 511,000 tuples.
