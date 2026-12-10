@@ -47,6 +47,22 @@ Degree zero has no cokernel. The connecting map adds one degree; the resulting s
 
 The normalized bar-chain ranks on actual orbit tuples independently give the displayed dimensions through degree seven. The calculation uses no assumption that invariant cochains compute cohomology when the Frobenius order is divisible by two.
 
+## The multiplicative extension splits
+
+The [concurrent all-degree calculation](https://github.com/eliottcassidy2000/math/commit/ddd47a28ccaa2deab446a2f249cc05b8392bcc82) obtains the same Betti series. There is also an exact multiplication law, not just Betti numbers. Let \(J\) denote the square-zero connecting ideal above. Then as a graded algebra,
+\[
+H^*(X;\mathbf F_2)\cong
+\big(\mathbf F_2\oplus z\,\mathbf F_2[v,z]\big)\ltimes J,\qquad
+|v|=2,\ |z|=3,\qquad J\cdot H^{>0}(X)=0.
+\]
+Here \(J\) has Hilbert series \(t^4/((1-t)(1-t^2))\); the first factor is the indicated unital subalgebra of \(\mathbf F_2[v,z]\), so \(v\) alone is not included.
+
+To split the multiplication, identify \(H^*(X,A)\) with the relative group \(H^*(BS_4,BK)\) with \(K\) the two-transposition subgroup. This is excision for the homotopy pushout and the mod-two Borel comparison of pairs. Choose a relative lift \(\widetilde z\) of \(w_3\), which exists because \(w_3|_{BK}=0\). For each monomial \(v^b z^c\) with \(c\ge1\), use the image in absolute cohomology of the relative class
+\[
+\widetilde z\cup w_2^b w_3^{c-1}.
+\]
+The classes act by the ordinary absolute cohomology of \(BS_4\) on its relative group. Their restrictions to the Borel corner are the independent monomials \(w_2^b w_3^c\), so they give a section of the restriction image. They multiply with the claimed monomial rule because relative cup product with a second relative class is also the module action by its absolute image. Together with the earlier vanishing of products involving \(J\), this splits the algebra extension.
+
 ~~~js
 
 function nerve(e,pol,max){
