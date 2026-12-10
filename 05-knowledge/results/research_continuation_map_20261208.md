@@ -626,3 +626,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Fixed-modulus binomial decoder (December 10).** [Exact one-mark extension](dyadic_scalar_integer_valued_quadratic_decoder_20261210.md) (`10d81c00`): one integer-valued quadratic and two opposite-parity anchors eliminate all quartet and octet aliases without enlarging the register; (Q+1) nonzero magnitude probes suffice.
 
 - **Dyadic scalar query complexity.** [Exact adaptive/nonadaptive gap](dyadic_scalar_exact_adaptive_nonadaptive_probe_cost_20261210.md) (`a3966d77`): one unknown weight costs exactly ceil(log2(Q)/3) adaptive affine probes, Q/8 predetermined affine probes, or Q/16 predetermined quadratic probes for Q≥32. A Newton-basis adversary bounds all fixed degrees.
+
+- **Dyadic scalar denominator cap.** [Half-integral quartet and degree-independent lower bound](dyadic_scalar_denominator_cap_nonadaptive_sharp_half_20261210.md) (`88ac2ceb`): a cap of t denominator bits entails at least Q/2^(t+4) predetermined probes; at t=1 the Q/32 bound is attained by paired falling-factorial probes for Q≥128.
