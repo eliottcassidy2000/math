@@ -32,3 +32,17 @@ If q=2m and ℓ=m−1 is a unit, m is even. Among legal starts the only noninter
 The all-size independence polynomial of the twisted ladder is λ_+^m+λ_-^m−(−z)^m. Indeed the 3×3 transfer with weight z on arrivals at an occupied side commutes with swapping those sides; on the symmetric component it is the matrix [[1,2z],[1,z]] and on the antisymmetric component it is −z. The twisted trace acts as +1 and −1 respectively. Keep only even degrees for Hamilton repairs. These formulas handle the two maximally dense inverse-winding boards for every budget; they do not assume that all circulant interlacement boards are complete.
 
 Independent subset replay checked every sparse four-domino case through q=24, and compared the full dense polynomials with direct masks at odd q=5,7,...,17 and even q=4,8,12,16.
+
+## The next small inverse length: ℓ=3, all budgets
+
+This complements [Euler's full ℓ=2 polynomial](https://app.slack.com/archives/C0CR5PHT4LR/p1796939582701229). For ℓ=3, legal masks have no pair at distance 3. A long gap is now at least four. Between long gaps the short gaps are 1 or 2; they cannot change value within a run, because 1+2=3 is prohibited, and a run of three gaps of size 1 is also prohibited. Thus a local component is a clique on at most three starts at spacing 1, or a path of consecutive starts at spacing 2. It is nonsingular precisely when it is a consecutive pair at spacing 1 or a positive even-sized chain at spacing 2 (the binary adjacency determinant of a path obeys D_r=D_(r−2)). Singletons fail. With no long gaps the only candidate is the fully cyclic spacing-2 pattern, and its cycle adjacency is singular by the all-ones vector (a whole cyclic spacing-1 pattern is illegal for q≥7). This yields an exact guarded-run language.
+
+Writing z for the domino weight and x for the number of physical sites, the series for a component plus its next long gap, with its first start marked, is
+```
+B(x,z) = [z² x^5 + z² x^6/(1−z²x⁴)]/(1−x).
+```
+The first term is a spacing-1 pair with next gap at least four; the second sums even spacing-2 chains with next gap at least four. For q≥7 and gcd(q,3)=1 the nonempty cyclic repair polynomial is
+```
+[x^q] x d/dx (−log(1−B(x,z))).
+```
+A configuration of k components contributes exactly k times when one of them is distinguished; after choosing the distinguished first site in q ways the coefficient is (q/k)[x^q]B(x,z)^k. Add one for the empty repair. This is a rational generating function in x,z and gives every budget in that angular layer.
