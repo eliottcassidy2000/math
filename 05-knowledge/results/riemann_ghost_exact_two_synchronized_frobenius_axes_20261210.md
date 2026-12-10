@@ -36,3 +36,22 @@ On each remaining split axis tensor with the difference of two distinct rational
 More generally, let the two nonsplit orders be \(f_1,f_2>1\). The lower bound above applied to the longer clock is \(\max(f_1,f_2)H\). If \(\gcd(f_1,f_2)>1\), the same two matchings can be indexed by \(0\le i<L=\operatorname{lcm}(f_1,f_2)\), giving an upper bound \(LH\). Each matching has \(L\) distinct cells. A cell in one matching cannot occur in the other: it would require an index difference congruent to zero modulo \(f_1\) and to one modulo \(f_2\), impossible when their gcd is greater than one. Row and column sums still cancel, since each matching has the same multiplicity at every level in each coordinate. The character-independence argument is unchanged: coprimality of \(r\) makes the exponent pairs exactly as distinct as the cells. This proves the upper bound with no cancellation or additional clock assumption.
 
 Consequently whenever **one nonsplit order divides the other**, the exact budget is \(\max(f_1,f_2)H\), including unequal orders. For incomparable orders with common factor this gives bounds, not an exact minimum. If the orders are coprime, these particular two matchings coincide and give no witness.
+
+## Coprime orders at arbitrary characteristic: exact budget inside a rational coset
+
+For exactly two missing axes and coprime nonsplit orders \(f,g>1\), restrict to a **single rationally anchored coset**, meaning \(z\mu_{q_1q_2}\) with \(z\in\mathbf F_Q^\times\). In this sector the exact budget, for any characteristic, is
+\[
+\min_{1\le c<p}
+\left(fgc+f[-gc]_p+g[-fc]_p+[fgc]_p\right)
+=
+p\min_{1\le c<p}
+\left(g\left\lceil \frac{fc}{p}\right\rceil+
+      \left\lceil \frac{f[-gc]_p}{p}\right\rceil\right),
+\]
+where \([x]_p\) is the least nonnegative residue modulo \(p\). This complements the large-characteristic coprime result, without assuming one coset is optimal among arbitrary conjugate coset configurations.
+
+Indeed each nonfixed first-axis orbit has size \(f\), each nonfixed second-axis orbit has size \(g\), and their product is one simultaneous orbit because the orders are coprime. A Frobenius-invariant array is therefore constant on that block. A nonzero array satisfying both line-sum constraints must have a nonzero entry at the crossing of two nonfixed orbits: otherwise each nonfixed row has at most the unique fixed column available and is zero by its row sum, and the columns give the reverse statement. Keep a crossing block with value \(c\ne0\). Collapse every other level of the first axis to the fixed row and every other level of the second to the fixed column. The pushforward still has zero line sums and Frobenius invariance, and taking least nonnegative residues cannot increase the integer mass. Its crossing block is unchanged. Consequently its adjacent blocks are forced to have values \([-gc]_p\) on the fixed column and \([-fc]_p\) on the fixed row, and the corner is \([fgc]_p\). Their sum is the first expression above. The ceiling expression just groups the mass by columns.
+
+Conversely the displayed four blocks give a valid invariant array for each \(c\). To ensure a nonzero observed ghost for this array, one may choose the two orbit generators in their respective root-of-unity groups. The character polynomial in those generators has a nonzero coefficient on every crossing monomial and those monomials cannot be supplied by the fixed row or column. Thus the polynomial is not the zero function. It vanishes if either generator is 1 by the line sums, so some nonidentity choices give a nonzero witness with exactly the desired mass.
+
+If \(f<g\) and \(p>fg\), taking \(c=\lfloor p/g\rfloor\) gives the known value \(p(g+1)\). The formula also sees small characteristic: over \(\mathbf F_3\), the two missing primes 5 and 11 have orders 4 and 5; this sector costs 36 roots, not \(p(g+1)=18\). The formula does not exclude a cheaper configuration on several mutually conjugate cosets in this small-characteristic example.
