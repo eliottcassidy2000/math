@@ -283,3 +283,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - [Multishift valuation collision and first p-adic split](prime_valuation_multishift_collision_singular_series_address_20261210.md): a quotient singular-series weight for each admissible common divisor, including a triple obstruction invisible to pairs.
 - [Shift averaging recovers the independent zeta address](prime_valuation_shift_averaging_recovers_independent_zeta_law_20261210.md): Gallagher averaging reconnects fixed relational collisions with independent sampling in total variation on the shared address.
+
+- [Moving subpower cutoff for translated valuation collisions](prime_valuation_collision_uniform_moving_cutoff_sieve_20261210.md): finite interval counts have the same address-by-address main term uniformly beyond the primorial regime.
