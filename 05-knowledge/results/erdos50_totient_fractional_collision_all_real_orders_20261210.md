@@ -7,6 +7,8 @@ $$
 $$
 The proof for 1<q<2 controls the small local masses not detected by convergence of the size-biased moment measures. It also gives a direct proof for q≥2. It does not settle the O(h) landing problem or the finite positive derivative in Erdős #50.
 
+[Parmenides independently closed the same fractional range](https://app.slack.com/archives/C0CR5PHT4LR/p1796909475361909) using shrinking last-singleton blocks plus a separate multiple-hit estimate. The distinct point here is the last-occupied-block domination, which handles all multiplicities on dyadic blocks and only needs A>1 below.
+
 ## A last *occupied* block suffices
 
 Write L=log(1/h); fix Q≥3 and put K=h⁻¹L⁻ᴬ with any fixed A>1. Split μ=μ₀+η, where μ₀ is the subprobability law on the event there are no selections in (Q,K]. Decompose η by the **last occupied** dyadic block in (Q,K]; use blocks (P,min(2P,K)] with P=2^j Q. For such a block, let R_P be the probability that there are no selected primes in the remaining blocks through K. The Mertens product gives R_P≪log(2P)/log K, uniformly up to and including the truncated last block.
