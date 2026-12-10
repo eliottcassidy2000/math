@@ -72,7 +72,7 @@ Use any outlier in \([0.9R,R]\) divisible by 4. Multiply the Hadamard coordinate
 
 ### Exact dictionary with the Gaussian rotation coordinates
 
-In the [square-box second-term parametrization](OPEN-QUESTIONS.md) let \(z=\beta w,\ z'=\alpha w\), with \(\alpha,\beta\) coprime Gaussian integers of equal norm \(D\); \(\beta\) is associated to \(\overline{\alpha}\). Decompose \(w=g_0 w_0\) by ordinary integer content. Then \(g=g_0\) and
+In the [square-box second-term parametrization](https://github.com/eliottcassidy2000/math/commit/bb1cf4f8f6ce412591f708bd94e0f6db94bc91ba) let \(z=\beta w,\ z'=\alpha w\), with \(\alpha,\beta\) coprime Gaussian integers of equal norm \(D\); \(\beta\) is associated to \(\overline{\alpha}\). Decompose \(w=g_0 w_0\) by ordinary integer content. Then \(g=g_0\) and
 \[
                    H=\gcd(D,N(w_0)).
 \]
