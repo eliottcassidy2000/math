@@ -724,3 +724,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [First rational unordered ghost packet: exact Frobenius order test](absolute_ghost_first_rational_packet_order_test_20261210.md): for p≤M<2p and several absent indices the product supplies a rational coset origin; one admissible extension degree d≤p is necessary and sufficient. Over F₃ an explicit degree-three packet comes from squaring a root of x³−x−1.
 
 - [Signed hitting sets for rational ghost packets](absolute_ghost_signed_hitting_set_minimal_rational_20261210.md): with coprime observed character, arbitrary overlapping missing indices admit a geometric-minimum rational packet iff a minimum hitting set has compatible signs of even parity (no parity condition at 2). If all available minimum sets are odd, the exact budget jumps by 3/2.
+
+- [Hidden dyadic carry in a three-axis rational ghost cube](absolute_ghost_hidden_dyadic_carry_three_axis_20261210.md): a mixed x-y lift meets the 4p geometric minimum despite a critical 2-power clock with neither sign. At Q=29, missing {8,6,5}, r=4, the exact threshold is 116.
