@@ -887,3 +887,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Local commutator energy forces 32 broken Moore tables](moore57_32_broken_tables_local_energy_20261210.md): positive directional energy excludes low-to-low breaks at 15 or 20 touched branches, leaving 16 or 21 at the new threshold.
 
 - [Sparse outside cancellation forces 72 triple-reader replacements](moore57_triple_reader_72_replacements_sparse_cancellation_20261210.md): the complement identifies an exact swapped pair, and a minimum-degree branch cannot use only transpositions.
+
+- [Trivalent Moore triple-reader junctions](moore57_trivalent_junction_146_triple_replacements_20261210.md): two local junction arguments give a 146-edit bound; [Hadamard’s raw moved-support test](moore57_triple_template_150_replacements_20261210.md) supersedes the total with 150.
