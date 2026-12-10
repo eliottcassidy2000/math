@@ -446,3 +446,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Four-chart positivity (December 10).** [Exact determinant law for every integer spacing](four_equally_spaced_charts_exact_positive_trace_cost_20261210.md) (`107d9c3c`): D(1)=4 and D(s)=(s−1)(2s+1)(2s³−s−1) for s≥2, with unique optimizer up to reflection.
 
 - **Six/seven chart positivity (December 10).** [Exact eventual grid laws](six_seven_equal_chart_positive_trace_exact_eventual_20261210.md) (`8d3e48c8`): six charts cost order s¹¹ for s≥400; seven cost order s¹⁴ for s≥2000 by forcing all four positive readings to be one.
+
+- **Small-predecessor path complements (December 10).** [Exact kissing and triangle counts](path_single_factor_predecessors_exact_kissing_number_20261210.md) (`a7ac79ef`): norm-three vectors have a closed count; after four predecessors, three free positions can be a genuine triangle or a two-edge path, with separate exact counts.
