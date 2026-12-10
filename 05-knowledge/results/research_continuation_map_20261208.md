@@ -924,3 +924,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Random chart universality in fixed higher degree](shannon_hodge_random_all_prime_detector_nullity_20261210.md): the same exact limiting law for affine or projective puncturing via a partition-rank bound.
 
 - [Critical puncturing window for random polynomial charts](shannon_random_chart_critical_puncturing_transition_20261210.md): unique exceptional hyperplane product, exact one-line nullity mixture, and worst-case recovery at excess density c/D.
+
+- [Two parity chains for Pollock word pressures](shannon_pollock_two_parity_pressure_20261210.md): exact finite spectral factorization, full Rényi pressure, shared Gaussian term, and cubic twist asymmetry.
