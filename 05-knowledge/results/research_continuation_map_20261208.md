@@ -672,3 +672,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Shorter conductor-five GRH prime-sign windows](quadratic_grh_mod5_asymmetric_shorter_prime_window_20261210.md): independent shifts for the three tail moments reduce 8X to 5.233224X; a common rational shift gives a four-term variant ending at 5.735339X. Integer certificates preserve the GRH equivalence, not an unconditional prime sign.
 
 - [Marked totient all-copy collision law](erdos50_marked_totient_replica_collision_law_20261210.md): small-ball probabilities for k independent copies scale as log(1/h)^(-k) with an explicit Euler product, and the angular mass splits over first-mismatch copy and residue labels. Does not settle the smaller O(h) slope question in Erdős #50.
+
+- [Three finite-integer totient collision scales](erdos50_integer_totient_collision_three_scales_20261210.md): Kubilius transfers the random coefficient at controlled shrinking scales; one-large-prime families force strict disagreement at certain polynomial scales; ultra-fine collisions reduce exactly to common radicals and have an explicit convergent constant.
