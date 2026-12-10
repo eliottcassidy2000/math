@@ -74,3 +74,30 @@ function marks(a,w){
 if(S.length!==67||marks(a,A)!==6||marks(b,B)!==0)throw Error("wrong nested read");
 console.log("all 43 flat decks agree; nested marks distinguish");
 ```
+
+## Stronger: all chains of marks agree, only branching separates them
+
+The two codes have the same labeled-weight histogram of **all strict subspace flags** $U_1<\cdots<U_j$ in their four-dimensional parameter spaces, for each $j=1,\ldots,5$. Here the label of a subspace is the full weight ledger of its codewords. The counts of distinct flag signatures for lengths 1 through 5 are $36,234,550,537,186$ in both, with matching multiplicities, not just matching supports.
+
+This means that even keeping every intermediate result along a **single ordered deletion history** does not suffice if one then forgets which histories share a prefix. To see this, for a generator-label span $V$ all previously deleted sites are in $V$. The number of allowable coordinates on the next step is $M(V)-(i-1)$ if the span stays fixed at step $i$. If it increases to a specified one-dimensional extension $V'$, the number is $M(V')-M(V)$, since no earlier coordinate was outside $V$. The multiplicity $M(V)$ is determined by the ledger on $V^\perp$: if that dual subspace has dimension $s\ge1$, then the sum of its word weights is $2^{s-1}(42-M(V))$. Thus for every strict flag and every schedule of stays and increases, the number of deletion histories and their full ledger sequences are functions only of the flag's labels. Orthogonal complement reverses the flag. The matching flag histograms therefore give matching aggregate histories of *every length*. The two-mark discriminator above branches from the first mark: it keeps the set of alternative continuations *together*. That is information not present in the multiset of independent histories.
+
+To verify the flag equality, append this to the preceding replay:
+
+```js
+function flags(v,k){
+ const keys=S.map(({U})=>U.map(x=>v[x]).sort((a,b)=>a-b).join(","));
+ const H={};
+ function add(last,left,K){
+  if(!left){const z=K.join("/");H[z]=(H[z]??0)+1;return;}
+  for(let i=last+1;i<S.length;i++)if(last<0||(S[last].m&S[i].m)===S[last].m)
+    add(i,left-1,K.concat(keys[i]));
+ }
+ add(-1,k,[]);return H;
+}
+for(let k=1;k<=5;k++){
+ const a0=flags(a,k), b0=flags(b,k);
+ for(const z of new Set([...Object.keys(a0),...Object.keys(b0)]))
+  if(a0[z]!==b0[z])throw Error("flag mismatch");
+ console.log(k,Object.keys(a0).length);
+}
+```
