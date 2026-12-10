@@ -27,3 +27,11 @@ Indeed for every nonzero v∈E, the star v∧V has dimension n−1. Under this c
 for every odd p. This contradicts the covering, so a≥r−1. Whenever F is nonzero and proper this already gives a≥r−dim F; F=E is automatic. At F=0, D_out(0)=L by realizability and dim L≥r under the codimension bound (n≥3, with n=2 trivial). The exact criterion therefore gives no overhead.
 
 The hyperplane example in the preceding section shows sharpness at codimension n−1. Thus the earlier square-root bound is useful only for prescribing the inertia basis in advance: if the marking is allowed to adapt to L, the full uniform range stops exactly one step before a whole star can disappear.
+
+### Why a prescribed basis really is different
+
+For n≥4 write V=U⊕W with dim U=2 and W=F_(p^(n−2)), and identify U with a two-dimensional F_p-subspace of W. Define L by killing the multiplication map μ:U⊗W→W on the mixed-wedge component, leaving both pure wedge components free. This has codimension n−2. It is realizable: with u_1,u_2 a basis of U, the decomposable rows
+    (u_1+u_1 b) ∧ (u_2+u_2 b),     b∈W
+use pairs (u_i,u_i b) in U⊕W; their mixed components u_1⊗u_2 b−u_2⊗u_1 b fill ker μ, since the map from b is injective and ker μ has dimension n−2. Their pure components can be subtracted using decomposable rows already available in Λ²U and Λ²W. This spans all of L.
+
+Take an inertia hyperplane containing U and a prescribed basis whose first two marks are u_1,u_2. A row with either of those marks lies in Λ²U: the mixed component is u_i⊗w and μ(u_i⊗w)=u_i w, which vanishes only for w=0. Thus their two rows cannot be independent. A bank of exactly dim L sites is impossible for this specified basis, even though the flexible-basis theorem gives exactly dim L sites for the same obstruction space and hyperplane.
