@@ -756,3 +756,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Transcendental odd/odd upper-approximation obstruction](grh_odd_odd_upper_approximation_obstruction_family_20261210.md): alternating even≥6 and unit partial quotients force upper odd/odd norm above 533/378; periodic [0;overline{6,1}] has exact 11/√60, and explicit rapidly growing cases are transcendental.
 
 - [Actual Pollock height census on growing quarter-pair mean planes](pollock_quarter_pair_height_census_growing_means_20261210.md): uniform sextic inversion and cross-branch separation turn the linear CRT phase moment into an asymptotic for marked pairs (h,M) up to h≤X^η, η<1/11.
+
+- [Natural-scale quarter-pair height census via CRT collisions](pollock_crt_collision_pruning_natural_scale_20261210.md): same-plane collisions restrict their summed parameters to O(R(h)^2) CRT classes, and the second phase moment extends the marked asymptotic to η<1/5, including 3-adic layers.
