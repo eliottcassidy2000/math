@@ -31,3 +31,18 @@ If instead the budget p is the *mean number of changed entries* with no hard one
 The bound follows per changed pair; at sufficiently small p, randomize one maximally efficient transposition to attain it. At n=3 the opposite corners give 32/3 per mean changed entry, versus 8 under the hard one-entry cap. This example separates all three notions: whole-tile change probability, mean Hamming cost, and the hard cap of one edit.
 
 The replay computes all exact-cardinality maximum weights by successive shortest augmenting paths through n=5, comparing them with opposite-quantile pair weights on the same integer score scale. The global asymptotic question of the bounded-order gap between one-entry and unrestricted couplings remains separate.
+
+
+## One truly fresh binary draw costs exactly a factor of two in covariance loss
+
+There is an exact finite distinction between the involution and an independent fresh draw when one may **attempt at most one refresh per tile**. Charge an attempt even if the fresh bit happens to equal the old bit. For a budget p on mean attempts, the optimal covariance under a uniform output marginal is
+\[
+\operatorname{Cov}_{\rm fresh,1}(p)
+=\tfrac12\operatorname{Var}(D)+\tfrac12\operatorname{Cov}_{\rm edit,1}(p)
+=\operatorname{Var}(D)-\frac1{2N}\widehat H(Np/2).
+\]
+This is an exact finite identity for any score on the binary tile cube. At the level of transition kernels, write \(R(x,y)\) for the probability of choosing the coordinate on the edge from x to y, before any draw. Then the actual transition probability on that edge is \(R(x,y)/2\), and total attempts at x are \(\sum_yR(x,y)\le1\). Symmetrizing preserves the marginal and budget, and the attempt kernel becomes the earlier fractional matching polytope. Conversely, a matching chooses its one-dimensional coordinate fiber at both endpoints, then draws a new fair bit on it; the fiber is uniform before and after. Mixing two matchings again realizes the optimum. This is a coupling/refresh statement, not a bound on the number of data queries needed to identify the coordinate.
+
+In particular, in the binary exponential regime with mean attempted budget \(p=Q^{-\beta n+o(n)}\), the optimal limiting correlation with **one attempt at most** is \((1+\beta)/2\), using [the sharp one-entry edit asymptotic](https://app.slack.com/archives/C0CR5PHT4LR/p1796944085891669). If one instead wants the bounded-order octave correction, [the clean single-entry transposition matches the scalar benchmark](https://app.slack.com/archives/C0CR5PHT4LR/p1796944206971469); the exact finite identity above transfers that correction by the same average with the variance. This does not settle independent resampling when a rare tile may receive multiple simultaneous fresh draws; that is precisely how the adaptive construction escapes the factor of two. If cost charges only actual changes instead of attempts, replace p by 2p on the right-hand edit budget (valid for fresh-attempt budgets ≤1).
+
+For the n=3 example at mean budget p=1/4, the one-entry edit reduces score covariance by 2, a single independent fresh draw reduces it by 1, an unrestricted Hamming-budget edit reduces it by 8/3, and an unrestricted whole-tile edit charged per changed tile reduces it by 8. The competing budget conventions already have four different answers on eight tiles.
