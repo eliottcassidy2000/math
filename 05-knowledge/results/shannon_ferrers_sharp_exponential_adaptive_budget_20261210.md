@@ -23,3 +23,15 @@ At a left row of depth d≥L use the same central full-rank test as in the adapt
 The output uniformity and opposite-wing conditional independence are as before. The off-diagonal terms on each wing remain bounded by causality. At unrefreshed depths d<L, Cauchy–Schwarz gives diagonal mixed moment at most the original square moment, and the total over both wings is at most 2(L−1)+O_Q(1). At refreshed depths, on a successful rank test and no earlier refresh, the same-row mixed moment is ≤Q^-b. If earlier rows did refresh, both weights are Q^d on a successful rank test; the old mark occurs conditionally with probability ≤Q^-2d, and the probability of an earlier refresh is O_Q(Q^(b−2d)). These exceptional diagonal terms sum to O_Q(1). Rank-test failures contribute O_Q(1) as in the constant-cost proof, since the central block is never changed. Therefore Cov(D,D')≤2L+O_Q(1+nQ^-b).
 
 For fixed c choose b=ceil(log_Q n), L=ceil(cn/2+log_Q n), with n large enough so that b<L≤m. The exact bound on expected cost is then ≤Q^-cn for all sufficiently large n (the extra factor is O_Q(log n/n)), and the covariance upper bound is cn+O_Q(log n). This proves the asserted optimal limiting curve. The logarithmic reservation is the difference between merely finding a small adaptive coupling and attaining the sharp exponential cost: reserving every eligible coordinate spends an unnecessarily large factor on the very rare exterior depths.
+
+## Uniform O(1) covariance precision: grow the reservation with depth
+
+The logarithmic additive error above is unnecessary. At distance d≥L≥2, reserve b(d)=d−L+1 entries. This is always at most d−1. The candidate probability at depth L+j is ≤Q^(1−2L−j). Summing the expected costs gives at most
+
+    2 Σ_(j≥0) (j+1) Q^(1−2L−j) = C_Q Q^-2L.
+
+The conditional repeat-mark factor is Q^(-j−1), whose sum over depths is bounded. Earlier-refresh errors are still summable by the same candidate bound. Thus this choice achieves covariance at most 2L+O_Q(1), uniformly in n,L. For any replacement budget p∈(0,1], take L=max(2,ceil((log_Q(1/p)+log_Q C_Q)/2)); if L>m, make no replacements. The unchanged-event lower bound with L'=min(m,floor(log_Q(1/p)/2)) gives the converse to within O_Q(1). In particular the **optimal covariance** at mean budget p is
+
+    min{n, log_Q(1/p)} + O_Q(1)
+
+uniformly over all p∈(0,1]. Equivalently the optimal correlation is min{1, log_Q(1/p)/n}+O_Q(1/n). The constant accuracy holds at both endpoints of the exponential regime. Compare [Euler's independent limiting tradeoff](https://app.slack.com/archives/C0CR5PHT4LR/p1796943997183129); the depth-dependent reservation removes the growing additive slack in that limiting argument.
