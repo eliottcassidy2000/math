@@ -44,3 +44,16 @@ Let the two block sizes be odd \(u=p^\alpha,\ v=p^\beta\) with \(\alpha,\beta\ge
  \sum_y a_y^2+\sum_x b_x^2\equiv0\pmod P.
 \]
 Indeed for \(n=u+v\), the \((E_{r-1})\) coefficient in the same basis is divisible by P, since \(n-1\) is a unit and \(P\mid n\). Therefore the coefficient of \(k^{n-2}\) must match \(-n(n-1)(n-2)/24\) modulo P. The two within-block contributions are \([u(u^2-1)+v(v^2-1)]/12\) for twice the triangle count. Their sum with \(n(n-1)(n-2)/24\) is exactly \(n(u^2+v^2-n)/8\), which vanishes modulo P even at p=3. The cross-block contribution to twice the triangle count is \(\sum_y a_y(u-a_y)+\sum_x b_x(v-b_x)\), by regularity as before. The linear terms are divisible by P and leave the asserted quadratic condition. It constrains both sets of cross degrees simultaneously; it is not a sufficient strongness or divisibility criterion.
+
+
+In fact the two-block test admits internal irregularity. Let
+\[
+ r_x=d_{A}(x)-(u-1)/2,\qquad s_y=d_{B}(y)-(v-1)/2
+\]
+be within-block score deviations, and write \(c_x=v-b_x\), the number of reversed cross arcs at x relative to the ordered join \(A\to B\). Under the same full divisibility assumption,
+\[
+ \sum_x(r_x-c_x)^2+\sum_y(s_y+a_y)^2\equiv0\pmod P.
+\]
+To see this, internal nonregularity subtracts \(\sum r_x^2+\sum s_y^2\) from twice the baseline triangle count. The signed cut for the outneighbors of a fixed opposite vertex adds twice the sum of the deviations on that cut. Summed over all opposite vertices those terms are \(-2\sum_x r_xb_x-2\sum_y s_y a_y\), since the deviations sum to zero in each block. Together with the regular cross quadratic terms, this completes the squares; replace \(b_x\) by \(-c_x\bmod P\). This is a two-block version of the one-apex score constraint.
+
+In particular, if both blocks are regular and t cross arcs are reversed relative to a one-way join, the sum of the two degree-square sequences is \(2t\) plus twice the number of unordered pairs of reversed arcs sharing an endpoint. This is at most \(t(t+1)\), and positive for \(t>0\). Therefore a strong full-factorial repair of that join needs at least the smallest integer t with \(t(t+1)\ge P\) reversed arcs. The same lower bound applies in the opposite orientation. A star attains the stated maximum of the degree-square expression, so the sparsity cutoff does not arise from a loose factor of two in Cauchy–Schwarz.
