@@ -21,3 +21,7 @@ A triple, double and unit, or three doubles and two units, fails the odd-site XO
 Finally, one double and ten units require surplus 13. At rank≥6, n=11 implies dim K≤4. If the double coordinate is nonzero as a functional on K, both halves have size at most eight. In the one half, U pairs weight four with weight eight, so at most four planes contribute, weight 2 each. In the zero half, U pairs weight four with weight six and already pairs 0 with U, so at most three planes contribute, weight 1 each. This pays at most 11. If the double coordinate is identically zero, the same involution pairs weight four with weight six throughout K, so at most seven planes contribute weight 1. Both cases contradict the required surplus 13.
 
 Thus only an all-unit correction can attain the top possible ranks five at energy twelve and six at energy fourteen. The extra binary state needed in the weighted profiles is exactly whether a plane uses the double site; complementing the odd sites preserves that state.
+
+## Subsequent energy-gap result
+
+[Hadamard's sharp Walsh gap](https://app.slack.com/archives/C0CR5PHT4LR/p1796863027734149?thread_ts=1796855245.499679) shows that energy fourteen cannot occur at amplitude four, weighted or otherwise. The energy-twelve bound above remains; the energy-fourteen section is a separate fourth-moment constraint superseded there by nonexistence.
