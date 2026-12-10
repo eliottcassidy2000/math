@@ -794,4 +794,4 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - [Last-two affine-ray views and complementary Smith modules](hilbert12_affine_plane_last_two_smith_20261210.md): omitting one direction removes q−1 full Smith factors and omitting two removes 2q−3; at phase order dividing q, exactly one shared phase survives in the two omissions. Three omitted field directions recover the additive table.
 
-- [Optimal affine-ray mark sets at the first surviving digit](affine_ray_first_digit_optimal_marks_20261210.md): exact pointwise lift via integer affine-line inversion; for every field plane of order q=p^k the degree loss reaches p^(q−1) precisely when the marks are a complete line in the omitted direction.
+- [Optimal affine-ray mark sets at every phase depth](affine_ray_first_digit_optimal_marks_20261210.md): exact integer affine-line inversion; for every affine plane of order q and weakening divisor d|q, the degree loss reaches (q/d)^(q−1) precisely when the marks are a complete line in the omitted direction, and the maximal readout splits.
