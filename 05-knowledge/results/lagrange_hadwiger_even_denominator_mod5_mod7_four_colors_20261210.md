@@ -47,3 +47,21 @@ for(const rows of [
      if(at(a,b)===at(a+d,b+e))throw Error([p,a,b,d,e]);
 }
 ~~~
+
+### A five-color fallback at 11
+
+If \(11\nmid\prod n_j\) and every trace reduces to \(0,\pm1,\pm2,\pm5\), the same nonsplit-prime argument applies over \(\mathbb F_{121}\): the trace quadratics are irreducible or have a repeated root \(\pm1\), and the residue map intertwines conjugation with Frobenius. The image unit moves are now all 12 solutions of \(a^2+ab+b^2=1\bmod11\). This explicit table gives five colors:
+~~~
+01203014034
+20124203121
+12301424303
+30142301240
+42010120312
+01243034243
+24314213124
+02401302413
+10320410304
+31412342132
+23034130241
+~~~
+All 1,452 ordered unit moves pass directly. This gives a five-color upper bound for the full induced graph when the 11-test holds, even if the 5- and 7-tests both fail, e.g. trace \(1/30\). It does not imply that such a bank needs a fifth color.
