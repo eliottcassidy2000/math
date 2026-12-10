@@ -670,3 +670,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Intrinsic four-harmonic collision clock](grh_four_harmonics_intrinsic_collision_clock_20261210.md): the shortest filter is safe exactly when opposite frequency sums agree. Otherwise its first off-line pair occurs at the exact first cell past a quadratic collision and at inverse complementary-sum defect height.
 
 - [Shorter conductor-five GRH prime-sign windows](quadratic_grh_mod5_asymmetric_shorter_prime_window_20261210.md): independent shifts for the three tail moments reduce 8X to 5.233224X; a common rational shift gives a four-term variant ending at 5.735339X. Integer certificates preserve the GRH equivalence, not an unconditional prime sign.
+
+- [Marked totient all-copy collision law](erdos50_marked_totient_replica_collision_law_20261210.md): small-ball probabilities for k independent copies scale as log(1/h)^(-k) with an explicit Euler product, and the angular mass splits over first-mismatch copy and residue labels. Does not settle the smaller O(h) slope question in Erdős #50.
