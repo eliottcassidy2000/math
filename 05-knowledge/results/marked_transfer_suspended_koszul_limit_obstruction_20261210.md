@@ -18,3 +18,19 @@ The finite Euler-product formula identifies \(E_r\) with c_0 families on the ind
 For each r choose \(a_r\in E_r\) whose reduction is \(e_{q_{r+1}}\); this is possible by extending the base function on the q-free indices. The countable-tower difference map for lim¹ is \(x\mapsto(x_r-x_{r+1})_r\) with the indicated inclusions. If \(a\) were in its image, reduce a putative solution modulo p. For any \(i\ge1\), telescope from level 0 to level i: the coefficient of \(e_{q_i}\) in \(x_0\) must equal 1, since \(x_i\) vanishes at \(q_i\), and among \(a_0,\ldots,a_{i-1}\) just \(a_{i-1}\) contributes there. Thus \(x_0\bmod p\) would have infinitely many nonzero entries, contradicting c_0. This gives a concrete nonzero lim¹ class with no spectral decay assumption. The two-term product model for derived inverse limit gives the cohomology assertions directly.
 
 The difference from the finite-support direct limit is structural. These inverse transitions remember the top exterior mark before forgetting a prime, rather than inclusively adding a prime in the old degree. There is no claim that this is a canonical analytic Habiro comparison; it is a precise alternative test on the explicit axis.
+
+## Exact shape of the inverse-limit obstruction
+
+Let \(\rho_i\) on C restrict to \(q_i\)-free indices and extend along the q_i-powers using \(\lambda_i^j\). These are commuting norm-at-most-one projections (use the p-adic supremum norm), with \(E_r=\rho_1\cdots\rho_r C\). Put \(F_r=E_r\cap\ker\rho_{r+1}\) for r≥0. Then \(E_r=F_r\oplus E_{r+1}\), so \(C/E_r=\bigoplus_{j<r}F_j\), compatibly with truncation. The exact sequence of towers \(0\to E_r\to C\to C/E_r\to0\) gives
+\[
+ \varprojlim{}^1 E_r=\left(\prod_r F_r\right)/\delta(C),
+ \qquad
+ \delta_r(f)=(1-\rho_{r+1})\rho_1\cdots\rho_r f.
+\]
+The product uses no uniform convergence assumption. Its submodule \(c_0(F_r)=\{(z_r):\|z_r\|\to0\}\) is contained in \(\delta(C)\): the sum of the z_r in C converges and has precisely these projected components by the nested direct decompositions.
+
+Let B be the submodule of C supported on indices free of every q_i, and put \(J=\delta|_B\). Every function supported away from these blocked indices has \(\delta_r(f)\to0\): finite-support functions there are killed by finitely many of the projections \(\rho_i\), and approximate the whole submodule in supremum norm. Thus
+\[
+                    \delta(C)=c_0(F_r)+J(B).
+\]
+For b∈B, the norm of \(J_r(b)\) is exactly \(|\lambda_{r+1}|_p\|b\|\). Indeed before applying \(1-\rho_{r+1}\) the function is supported on q_(r+1)-free indices; the output is its negative eigen-extension on the positive q_(r+1)-powers. The first such power already attains the bound, while earlier prime factors multiply the values by quantities of norm ≤1. Therefore when \(\lambda_i\to0\), the full answer simplifies to \((\prod F_r)/c_0(F_r)\). When the rates do not tend to zero, \(J(B)\) injects into this quotient and exactly that submodule must be divided out. This identifies the moving transition solution and not just one obstruction witness.
