@@ -41,4 +41,17 @@ For a primitive nonprincipal character of order \(d\), the same argument gives a
 \]
 eventually. The trace is a nonnegative integer: it is the sum of the squared magnitudes of the conjugate discrepancies. Under the joint GRH each is bounded as above, with a finite orbit, so the same logarithmic slack suffices. Conversely each conjugate term is bounded by the integer trace; the backward argument applies to each. To compute the trace without approximate complex numbers, put the prime values into bins \(c_r\) for \(\chi(p)=\zeta_d^r\), ignore ramified primes, and use \(\sum_{r,s}c_rc_s\,\operatorname{Tr}(\zeta_d^{r-s})\); the traces are Ramanujan sums.
 
+## Include the principal character and RH on the same windows
+
+For the principal slot use the rational discrepancy
+\[
+ S_0(X)=\#\{p:X-h(X)<p\le X\}-J_X,
+ \qquad \left|J_X-\int_{X-h(X)}^X\frac{dt}{\log t}\right|\le1.
+\]
+One entirely rational construction is the unit-mesh right Riemann sum, approximating each \(1/\log j\) within \(X^{-2}\) using the positive atanh log series and rational interval inversion. Monotonicity bounds the difference of left and right sums by \(1/\log(X-h(X))\), and rounding costs at most \(h(X)X^{-2}\). Thus the approximation error is less than 1 eventually. The principal arithmetic pole requires this subtraction; a raw residue contrast alone cannot see it.
+
+RH gives \(\pi(X)-\operatorname{li}(X)=O(\sqrt X\log X)\) and hence the stated per-window budget for \(S_0\) by a difference. Conversely the same backward partition gives \(\pi(x)-\operatorname{li}(x)=O_\epsilon(x^{1/2+\epsilon})\): the bounded rounding error in each window is absorbed, and the integrals of \(1/\log t\) tile without a gap. Partial summation gives \(\vartheta(x)=x+O_\epsilon(x^{1/2+\epsilon})\); add the prime powers to get the same estimate for \(\psi(x)\). The Mellin integral for \(-\zeta'/\zeta\), after subtracting \(s/(s-1)\), is then holomorphic throughout \(\Re s>1/2\). Thus \(\zeta\) has no zero there, and symmetry gives RH.
+
+For all Dirichlet characters of any one modulus, one may sum the nonprincipal orbit trace energies and \(S_0^2\) into a single rational left side with the same \(Xk(X)^4\) budget. There are finitely many terms; the extra log still absorbs their constants on the joint conjecture, and conversely every term is nonnegative. Imprimitive characters only change finitely many Euler factors or finitely many ramified primes, with no effect on the detection half-plane. Taking every modulus gives a full Dirichlet-GRH family of rational tests whose relative prime windows all shrink.
+
 In fact any prescribed positive integer width \(h(n)=n^{1-o(1)}\) with \(h(n)\le n-1\) works in this argument: its per-dyadic-range cost is \(Y^{o(1)}\). The displayed binary length and integer square root are just one explicit rational-free implementation. No claim is made that the tested comparisons already have the favorable sign, or that substantially smaller power-law windows can be used with the same budget.
