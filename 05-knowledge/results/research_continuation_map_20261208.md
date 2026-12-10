@@ -482,3 +482,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Real scaling versus profinite Haar (December 10).** [Unbounded doubling bursts](haar_forest_unbounded_real_doubling_bursts_20261210.md) (`df93274a`): growing binary activation batches force limsup N(2X)/N(X)=∞ in every fixed residue class although the exact logarithmic hit exponent and all local Haar limits stay fixed.
 
 - **Fixed cube supports and Petersen geometry (December 10).** [Exactly five locally universal triples](petersen_five_universal_fixed_cube_supports_20261210.md) (`fbdc79bb`): coefficient bank 1,2,3,6,18 gives an induced five-vertex Petersen path, with three Haar triples at 3; exchanging 1 for 36 leaves two nonadjacent survivors.
+
+- **Wild prime-power phases and sharp density regularity (December 10).** [The full p-phase clock](wild_prime_power_density_sharp_phase_regularity_20261210.md) (`a2823b18`): exact Fourier zero bands, finite-table and Haar tests, sharp Sobolev/integrability/Hölder endpoints, and primitive renewal at the critical slot count. Extends the ternary Petersen density beyond cubes.
