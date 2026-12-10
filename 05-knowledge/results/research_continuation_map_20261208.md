@@ -682,3 +682,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Polygon rotation and simultaneous figurate balances](pollock_hexagonal_rotation_all_moments_and_figurate_balances_20261210.md): two rational hexagon orbits have identical polynomial readouts through degree five and differ at six. The triangle, square and hexagon share the rational norm-plane construction.
 
 - [Log-curvature symbols and exact rational-slice index](absolute_habiro_curved_log_curvature_azumaya_and_rational_index_20261210.md): the curved model has an explicit two-symbol Azumaya register. On rational Laurent curvature slices, Artin–Schreier rank gives the exact index, so even one parameter can require two independent splitting layers. No comparison to Scholze's chart is claimed.
+
+- [Mixed-characteristic curved Habiro lift and Frobenius-fixed invisible de Rham class](absolute_habiro_curved_mixed_characteristic_lift_phantom_derham_20261210.md): both full nullsequences survive all fixed integral precisions. The inverse-limit log complex has a nontorsion Frobenius-fixed class exact at every level, but not exact integrally (and zero in the separated quotient).
