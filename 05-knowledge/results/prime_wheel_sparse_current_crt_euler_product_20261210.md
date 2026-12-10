@@ -101,7 +101,7 @@ for(const [P,ans] of check){
  if(c.join()!==ans.join()||c.join()!==area(M).join())throw Error('area formula small control');
 }
 for(const P of [[3,7,13,23,43,53,73,83],[3,7,11,13,17,19,23,29,31]]) {
- const z=product(P);text([P,z.map(String)]);
+ const z=product(P);console.log([P,z.map(String)]);
 }
 
 ```
