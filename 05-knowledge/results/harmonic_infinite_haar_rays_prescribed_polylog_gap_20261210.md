@@ -32,3 +32,11 @@ Finite critical-budget boards have Σ1/e=1. An infinite board can be Haar with a
 For a tuple of total value at most X, only shifts b_j≤log_p X can contribute. There are at most floor(log_p X)+1, and for each of their enclosing-box sides B_j=(X/p^(b_j))^(1/e_j)≥1 one has floor(B_j)+1≤2B_j. It follows that the full finite-support, nonnegative tuple count is
     O_p(X^(log_p 2 + ε)).
 In particular for any prescribed δ>0, choosing p sufficiently large and then ε sufficiently small gives a single fixed series with exact p-adic Haar law, full congruence coverage, and only O(X^δ) positive integer hits (even counting tuples). The reserve in the tree lies in a closed profinite set avoiding every nonnegative address; unlike the finitely many negative escape rays in the first theorem, this reserve may have positive Haar measure. There is no contradiction with the finite-board budget bound: for countably many progressions, covering every integer does not force the sum of their natural densities to be one.
+
+### The thin-forest tuple exponent is exact
+
+Write σ=Σ_j 1/e_j and N(T)=#{j:b_j≤T}. The disjoint cover gives
+    floor(T)+1 = N(T) + Σ_(b_j≤T) floor((T−b_j)/e_j).
+After division by T, the summands are dominated by 1/e_j and converge termwise to 1/e_j. Thus N(T)/T→1−σ. Using 2^N(T) instead of 2^(T+1) in the upper bound gives exponent σ+(1−σ)log_p 2.
+
+For the matching lower exponent, fix J_0 initial slots and allot each at most X/(2J_0), giving ≫_(J_0) X^(Σ_(j≤J_0)1/e_j) choices. For all later shifts b≤floor(log_p(X/4)), allow independent inputs 0 or 1. Their total value is ≤Σ_(b≤floor(log_p(X/4)))p^b≤X/2. Those binary choices contribute X^((1−σ)log_p 2+o(1)). Let J_0 grow after taking the lower exponent. The exact tuple growth is therefore X^[σ+(1−σ)log_p 2+o(1)]. Binary choices alone give distinct targets by radix-p uniqueness, yielding a lower exponent of (1−σ)log_p 2 for hits, but not equality with the tuple exponent.
