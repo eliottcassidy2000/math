@@ -328,3 +328,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Full unequal block Smith law via mixed cubes](tournament_mixed_cube_smith_and_full_unequal_block_law_20261210.md): a one-singleton core pays each local Smith scale; the mixed binary factors have exact binomial multiplicities.
 
 - [Gumbel window and process delay for integer swap recovery](tournament_random_swap_critical_window_min_degree_gumbel_20261210.md): logarithmic local pools reduce the obstruction to minimum degree, with a uniform process-level lag bound.
+
+- [Exact fixed-order sparse swap recovery hitting time](tournament_sparse_swap_lattice_exact_hitting_time_linked_core_20261210.md): an integral low-degree attachment induction and a linked virtual clique remove all process delay at sparse precision.
