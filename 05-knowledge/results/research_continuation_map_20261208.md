@@ -301,3 +301,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [High-density arithmetic giant boundary deficit](harmonic_giant_high_density_boundary_deficit_pair_surrogate_20261210.md): finite arithmetic eligibility localizes nonmembers in a Weibull-shaped boundary layer and fixes the error of independent pair projection.
 
 - [Sparse finite contact tomography at logarithmic precision](harmonic_finite_seed_sparse_contact_tomography_20261210.md): one low thinning level and adaptive containment probes reconstruct only the contacts actually present.
+
+- [Six-contact Vandermonde blind to Boolean seeds and lower marginals](harmonic_boolean_seed_blind_space_all_types_vandermonde_20261210.md): a squared Vandermonde hides a full interaction from both deterministic probing and every lower marginal.
