@@ -1,0 +1,14 @@
+# Every concurrent binary-flat blocker is a field-line star in suitable charts
+
+This is a converse to [Euler's binary-affine orbit computation](https://app.slack.com/archives/C0CR5PHT4LR/p1796862306227859?thread_ts=1796855245.499679). Suppose a 22-site blocker on three eight-label axes is the union of three *binary affine 3-flats* meeting at a common point. Then independent binary affine changes of coordinates make it a union of three F₈-lines. Thus the binary-affine orbit already cataloged includes **all** concurrent binary-flat optima; it is not merely an orbit of examples. We do not classify nonconcurrent binary flats or other 22-site sets.
+
+Translate the center to zero. The 22-site count forces any two flats to meet only at zero. Every flat projects invertibly to every axis. Indeed, if a nonzero normal on one axis annihilates a flat, its complementary plane not through zero sees none of that flat and at most four sites from each of the other two. It must see eight by the two-axis lower bound. The two-axis projection is then a minimum eight-point blocker, hence a permutation carrying planes to nonplanes. Each of the two four-point pieces is an affine plane in the pair of axes. In a permutation graph its two coordinate projections are injective, so both are affine planes, contradicting the equality condition.
+
+Gauge one flat to the diagonal. The other flats are now graphs (x,Ax,Bx) and (x,Cx,Dx), with all four maps in GL₃(2). In any coordinate pair, the two projection maps from two distinct flats have invertible difference. Otherwise some nonzero normal is pulled back to the same linear form by both maps, forcing both flats' trace-bit images into the same plane (first bit equals second). On the remaining flat choose the third-axis normal making its first and third bits equal; this is possible because the projection on that axis is invertible. The union of two proper planes cannot cover all eight trace triples, contradicting blocking.
+
+In particular A−I is invertible. In dimension three over F₂ this means A has irreducible characteristic polynomial of degree three and order seven. Up to simultaneous conjugacy A is multiplication by α or α+1 for α³+α+1=0. Require B,C,D also to have no fixed nonzero vector, and retain the necessary differences B−A, C−A, D−B, and DC⁻¹−BA⁻¹. (Omitting any other necessary differences only enlarges the search.) The [exact replay](../../04-computation/slack_seminar_binary_flat_stars_force_f8_lines_20261210.cjs) visits 616 surviving triples (B,C,D) per chosen A. It checks all 343 trace-normal triples with all eight offsets and finds only two blockers for each A:
+- A=α: scalar triples (B,C,D)=(3,7,2),(7,3,2).
+- A=α+1: scalar triples (B,C,D)=(2,2,7),(4,4,5).
+
+In every case B,C,D commute with A. The centralizer of an irreducible degree-three element in GL₃(2) is precisely F₈^×, so they are field multiplications. This supplies the claimed rigid converse using only 1,232 leaf tests.
+
