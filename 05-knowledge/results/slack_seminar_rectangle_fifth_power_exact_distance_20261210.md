@@ -115,3 +115,20 @@ for(let j=0;j<S.length;j++){
 ~~~
 
 Record "keep.length-max" for each nonzero kernel (remove the old final assertion). For narrow width 6 the per-shape distances in replay order are 36,38,37,37,38,36,34,36,34,38,36. The two shapes reaching 34 each span 7. For width 5 the six nonzero kernels all give 36. For a smaller allowed long width, discard shapes that exceed it. Because these lists already assume a candidate of weight at most 35, reported values larger than 36 are only auxiliary distances on the indicated shape, not global lower bounds. Direct multiplication by the constant 1 always supplies 36.
+
+
+## What makes the exceptional word: an edge identity and two orbits
+
+The 34-term word has a simple structural origin. Put \(A=1+X,\ B=1-X\). Over any odd prime \(p\ge5\), the multipliers of widths at most \((1,2)\) that give an output of \(Y\)-width \(p\) with its \(Y^{p-1}\) row absent are exactly
+\[
+H=h_0+2cAY+cBY^2,\qquad \deg h_0\le1,\quad c\ne0,
+\]
+assuming the normalized output begins at \(Y^0\). Indeed, writing \(h_1,h_2\) for the upper multiplier rows, the missing row gives \(Bh_1=2Ah_2\); the width cap and coprime linear factors force the displayed form. Then
+\[
+B\,G^{p-2}H=cG^p+(Bh_0-cA^2)G^{p-2}.
+\]
+The \(p-2\) middle rows are the rows of \(G^{p-3}\) multiplied by \(D=Bh_0-cA^2\), apart from the nonzero row scalars \((-1)^i(i+1)/\binom{p-3}{i-1}\) for \(1\le i\le p-2\). This follows from \(\binom{p-2}{i}=(-1)^i(i+1)\) in \(\mathbf F_p\). The two edge rows are \(A^{p-2}h_0\) and \(cB^{p-1}\).
+
+Normalize \(c=1\). Taking \(h_0=1+3X,\ 1-X,\) or \(-3-X\) makes \(D\) respectively \(-4X^2,-4X,-4\), so there is no additional cost on the middle rows. The edge row \(A^{p-2}h_0\) has exactly \(p-1\) terms in each case: its coefficients are \((-1)^i(a+(a-b)i)\) when \(h_0=a+bX\), with precisely one zero. This produces the general upper bound \(\operatorname{wt}_{p}(G^{p-3})+2p-1\) at widths \((p-1,p)\).
+
+In characteristic 7 these are *all* optimal words up to scalar, translation, reflection and swapping the width axes. For the exact unreflected count, the earlier certificate left only two long-axis shapes, with absent row 6 or 1. In the first shape, take \(h_0=a+bX\) and enumerate the 49 choices. Using the two edge row weights plus the five row weights of \(D G^4\) gives exactly the three displayed minimizers. The second shape is its reflection, since \(Y G(-X,1/Y)=G(X,Y)\). There are six projective minimizers at fixed widths \((6,7)\), in two reflection orbits of sizes four and two. The other reflection \(X G(1/X,-Y)=G(X,Y)\) acts on \((a,b)\) after scalar normalization by \((a,b)\mapsto(-b,-a)\), interchanging the outer two choices and fixing \((1,-1)\).
