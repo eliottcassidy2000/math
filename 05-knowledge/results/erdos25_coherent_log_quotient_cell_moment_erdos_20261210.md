@@ -65,3 +65,29 @@ A window of normalized count \(\rho\) has harmonic mass at most \(\rho\). For th
 The inner sum is at most \(C''\ell(q)\log(2+\ell(q))\). For each fixed \(q\) it vanishes eventually as \(J\to\infty\). The assumed summability and dominated convergence kill this bound. Taking \(X\to\infty\) first at fixed \(J\), then \(J\to\infty\), rules out normalized harmonic excess in the entire near-boundary layer.
 
 The remaining open issue is to remove the weighted first-cell condition, or to construct a coherent family with divergent weighted budget **and** genuine positive harmonic excess. Divergence or a large finite natural spike alone does not establish that.
+
+
+## 4. Refinement: charge the actual cell compression
+
+For each \(q\) with \(e_q>0\) write
+\[
+ h_q=\log\frac1{q e_q}\ge0 .
+\]
+One may weaken the theorem's moment condition to
+\[
+ \sum_{q:e_q>0} e_q\,\log(2+\ell(q))
+      \bigl(1+\min\{\ell(q),h_q\}\bigr)<\infty .
+ \tag{3}
+\]
+The quantity \(h_q\) measures how much of the original \(1/q\) cylinder survives previous moduli. In particular the logarithmic cost need not grow like \(\ell(q)\) for cells with modest compression.
+
+Indeed the good-point argument in Section 2 can also bound each \(q\)'s smooth sum trivially by \(Z_y/q\ll(\log y)/q\), keeping its selected-cell estimate in parallel. Thus, before summing over \(q\) in that argument, take the smaller bound \(C\min(\log(2H)e_q/(\delta_j 2^j),1/q)\). After reversing the dyadic-window sum this prices each \(q,j\), divided by \(\log X\), by
+\[
+ O\!\left(\min\left\{\frac{\log(2q)}{\log X}\frac{e_q}{\delta_j},
+                       \frac{2^j}{q\log X}\right\}\right).
+\]
+Set \(J_q=\lfloor\log_2(C'\log(2q))\rfloor\) with the cutoff constant from Section 3, and \(A_q=e_q\log(J_q+2)\). Since \(j\le J_q\), the last display is at most \(O((\log(2q)/\log X)\min(A_q,2^{j-J_q}/q))\). The log ratio is bounded on contributing cells. Summing over \(j\le J_q\) gives the cheaper of \(O(A_q(1+J_q))\) and
+\[
+ O\big(A_q(1+\log_+(1/(qA_q)))\big).
+\]
+For the second bound, sum the geometric tail on indices where \(2^{j-J_q}/q<A_q\); it costs \(O(A_q)\), and the remaining number of indices is \(O(1+\log_+(1/(qA_q)))\). These bounds give the summand in (3), up to absolute constants. For fixed \(q\) the contribution from \(j\ge J\) again vanishes eventually as \(J\to\infty\). The same dominated convergence argument therefore proves the refinement. This still requires a weighted tail condition; it does not assume that the total first-cell entropy is bounded for arbitrary systems.
