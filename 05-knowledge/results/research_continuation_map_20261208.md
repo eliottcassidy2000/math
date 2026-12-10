@@ -610,3 +610,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Growing torsion trace charts (December 10).** [Uniform Legendre traces conditioned on a growing detector](paley_legendre_growing_torsion_trace_independence_20261210.md) (`81abc557`): rank-weighted character expansion cancels constant-field size; all compatible conditions up to (1/(6r)−epsilon) log₂p.
 
 - **Full nonscalar torsion classes (December 10).** [Conjugacy-volume bound and independent deep congruence charts](paley_legendre_full_nonscalar_torsion_classes_20261210.md) (`ee796a65`): quarter-log depth for all nonscalar factors even without dropping full matrix classes.
+
+- **Actual geometric torsion class split (December 10).** [Fixed coarse double-coset table](paley_legendre_geometric_class_coarse_double_cosets_20261210.md) (`a176c00a`): mod-4 geometric class table with one extra norm digit for even trace; one ambient class splits into six in a single Legendre chart.
