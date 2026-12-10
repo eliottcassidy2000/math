@@ -66,3 +66,38 @@ using a large-conductor marked model must keep track of the
 relation between the phase precision and the activation
 modulus. Simply solving arbitrary marked orbits at the
 base valuation activation date is impossible.
+
+## Addendum: even a polylogarithmic activation margin can fail
+
+Allow each marked rule to specify a finite *set* of unit residues
+rather than one. For any fixed κ>0, the extended model still has
+an oscillating system if the valuation activation m is replaced
+by `m(log m)^κ`. Its common active mark conductor remains a
+fixed power of log X (depending on κ).
+
+Use the same separated base blocks [B_j,X_j]. Within block j,
+let P_j be the primes between (log X_j)^κ and (log X_j)^(2κ).
+Choose q_j prime of order (log X_j)^(2κ+2) and at each base m
+accept the unit marks `{u_{q_j}(p m):p∈P_j}`, still requiring
+m|n. Every n in `[B_j (log X_j)^(2κ), X_j]` divisible by
+some p∈P_j then hits with base m=n/p: m is in the block and
+p≥(log m)^κ, so it passes the new activation margin.
+The discarded small initial interval has normalized harmonic
+mass o(1). Under the harmonic law, the divisibility flags for
+this polylogarithmic prime set are approximated in total
+variation by independent Bernoulli(1/p) flags (Kubilius and
+partial summation, as in the valuation-orbit proof).
+Mertens gives `Σ_{p∈P_j}1/p→log 2` and `Σ_{p∈P_j}1/p²→0`.
+Thus the block hit proportion at X_j is at least 1/2−o(1).
+
+The block Haar mass is at most
+`H_{X_j}|P_j|/(q_j−1)=O(1/log X_j)`, summable with rapid
+separation. Quiet cutoffs as before give liminf W<1/10.
+Requiring the product of past q_i to be at most log B_j
+keeps the current common conductor ≤(log X)^(4κ+6) for
+large stages. Hence even a prescribed fixed power of log m
+as activation delay cannot replace a delay tied to the full
+phase precision in this multi-mark model. This construction
+does **not** give the same strengthening with just one
+unit mark per base rule, nor a counterexample to singleton
+rules activated at their full moduli.
