@@ -1,6 +1,6 @@
 # A sharp angular Petersen footprint gives a larger five-cone radius
 
-**Result.** Let \(X\subset\mathbb R^4\) have diameter at most one and be contained in a ball of squared radius \(3/10+41/10^6\). A Haar rotation of the five regular-simplex cones gives five pieces, each of squared diameter at most \(1-10^{-7}\), with probability more than \(1\%\). This raises the increment in the [six-mark shell argument](https://github.com/eliottcassidy2000/math/commit/d607a0cbc655af4bbae42146e4911dee1f31288e) from \(10^{-5}\) to \(4.1\cdot10^{-5}\). This is a small-enclosing-ball theorem, not the full five-piece assertion; compare the six-piece regime of [the four-dimensional Borsuk preprint](https://arxiv.org/abs/2611.17375).
+**Result.** Let \(X\subset\mathbb R^4\) have diameter at most one and be contained in a ball of squared radius \(3/10+6/10^5\). A Haar rotation of the five regular-simplex cones gives five pieces, each of squared diameter at most \(1-10^{-7}\), with probability more than \(1\%\). This raises the increment in the [fractional-cover shell argument](https://github.com/eliottcassidy2000/math/commit/9e173dbe6f37db2e131a176ef0b9e237f50b1185) from \(1.5\cdot10^{-5}\) to \(6\cdot10^{-5}\). This is a small-enclosing-ball theorem, not the full five-piece assertion; compare the six-piece regime of [the four-dimensional Borsuk preprint](https://arxiv.org/abs/2611.17375).
 
 The new step is to keep only the part of each endpoint error **perpendicular to its marked ray**. Its sharp leading constant is \(\sqrt5\), and the dominant errors of the two endpoints are in orthogonal one-dimensional directions. The shell uses the local derivative of cosine, not its global Lipschitz constant.
 
@@ -8,16 +8,16 @@ The new step is to keep only the part of each endpoint error **perpendicular to 
 
 Center the enclosing ball at zero. Use unit-edge regular-simplex vertices \(v_i\), \(i=1,\ldots,5\), with \(\|v_i\|^2=2/5\), \(v_i\cdot v_j=-1/10\) for \(i\ne j\), \(\sum_i v_i=0\) and \(\sum_i v_iv_i^{\mathsf T}=I/2\). Cone \(i\) is defined by \((v_i-v_j)\cdot x\ge0\) for all \(j\). It has positive rays \(-v_j\), \(j\ne i\), and coefficient \(t_j=2(v_i-v_j)\cdot x\) there.
 
-First take a unit pair \(x,y\) in cone \(i\) with squared norms at most \(3/10+h\), \(0\le h\le H=0.0000411\). Put \(m=(x+y)/2,\ k=(x-y)/2,\ a=\|m_\perp\|\) relative to \(v_i\), and \(c=v_i\cdot k\). Write \(g_j=(v_i-v_j)\cdot m,\ b_j=(v_i-v_j)\cdot k\). As in the [squared-gap calculation](https://github.com/eliottcassidy2000/math/commit/d975c15fca75b3894b3bd79a79768469c1be17bc), the frame gives
+First take a unit pair \(x,y\) in cone \(i\) with squared norms at most \(3/10+h\), \(0\le h\le H=0.0000601\). Put \(m=(x+y)/2,\ k=(x-y)/2,\ a=\|m_\perp\|\) relative to \(v_i\), and \(c=v_i\cdot k\). Write \(g_j=(v_i-v_j)\cdot m,\ b_j=(v_i-v_j)\cdot k\). As in the [squared-gap calculation](https://github.com/eliottcassidy2000/math/commit/d975c15fca75b3894b3bd79a79768469c1be17bc), the frame gives
 \[
  g_j\ge |b_j|,\qquad
  \tfrac15\sum_j(g_j^2-b_j^2)=\tfrac12\|m\|^2-\tfrac1{40}-\tfrac25 a^2-c^2.
 \]
 Thus \(1/20\le\|m\|^2\le1/20+h\), \((2/5)a^2+c^2\le h/2\), each endpoint has squared norm \(\ge3/10-h\), and \(\sum_j(g_j^2-b_j^2)\le5h/2\). The \(v_i\)-component of \(m\) points toward \(v_i\) because \(m\) is in cone \(i\) and the five \(v_j\cdot m\) sum to zero. Its squared length differs from \(1/20\) by at most \(5h/4\); hence its distance along that ray from \(v_i/\sqrt8\) is at most \(6h\). For \(j\ne i\),
 \[
- |g_j-1/(4\sqrt2)|\le a+6h,\qquad g_j>.169 .
+ |g_j-1/(4\sqrt2)|\le a+6h,\qquad g_j>.1677 .
 \]
-Write \(d_j=g_j-|b_j|\ge0\). Dividing first by \(g_j>.169\) gives \(\sum d_j\le15h\). Since \(\sum_j b_j=5c\), the four nonzero \(b_j\) must split two and two: a different split requires \(2/(4\sqrt2)\le4(\sqrt{5H/4}+21H)+5\sqrt{H/2}\), but the right side is below \(0.055\). Now \(g_j+|b_j|\ge2g_j-15h>1/3\) for \(j\ne i\), so
+Write \(d_j=g_j-|b_j|\ge0\). Dividing first by \(g_j>.1677\) gives \(\sum d_j\le15h\). Since \(\sum_j b_j=5c\), the four nonzero \(b_j\) must split two and two: a different split requires \(2/(4\sqrt2)\le4(\sqrt{5H/4}+21H)+5\sqrt{H/2}\), but the right side is below \(0.068\). Now \(g_j+|b_j|\ge2g_j-15h>1/3\) for \(j\ne i\), so
 \[
  \sum d_j\le 7.5h. \tag{1}
 \]
@@ -28,7 +28,7 @@ Let \(A=\{j,k\}\) be the positive positions of \(b\), and let \(B=\{l,n\}\) be t
        + |d_j-d_k|+2\sqrt{2/5}\sum_{u\in B} d_u
  \le 2|(v_j-v_k)\cdot m_\perp|+9.5h. \tag{2}
 \]
-Here \(L_A\) is the full line. The projection is positive: the numerator of the inner product with \(-(v_j+v_k)\) is \(0.3\sum_{A}t-0.2\sum_{B}t>0\), using \(g_u>.169\) and (1). The same argument with \(B\) holds for \(y\). The two unit difference vectors are orthogonal, so the two leading errors in (2), before adding \(9.5h\) to each, have squared sum at most \(4a^2\le5h\). In particular the sine of either angular error is at most
+Here \(L_A\) is the full line. The projection is positive: the numerator of the inner product with \(-(v_j+v_k)\) is \(0.3\sum_{A}t-0.2\sum_{B}t>0\), using \(g_u>.1677\) and (1). The same argument with \(B\) holds for \(y\). The two unit difference vectors are orthogonal, so the two leading errors in (2), before adding \(9.5h\) to each, have squared sum at most \(4a^2\le5h\). In particular the sine of either angular error is at most
 \[
              \frac{\sqrt{5h}+9.5h}{\sqrt{3/10-h}}.
 \]
@@ -36,19 +36,19 @@ In the marked two-dimensional perturbation plane the two sign changes act on per
 
 The coefficient \(\sqrt5\) in physical transverse distance is asymptotically sharp. Let \(\widehat p_A,\widehat p_B\) be the unit mark directions of a disjoint pair, and rotate just \(\widehat p_A\) toward \(v_j-v_k\) through a small angle \(\theta\), staying within its two-ray face. The direction \(v_j-v_k\) is perpendicular to \(\widehat p_B\). Give both endpoints squared norm \(s(\theta)=[2(1+(2/3)\cos\theta)]^{-1}\) so the distance is one. Then \(s(\theta)-3/10=(3/50)\theta^2+O(\theta^4)\) and transverse distance is \(\sqrt{s(\theta)}|\sin\theta|\). Their ratio to leading square-root scale is \(\sqrt5\). The example concerns the mark error, not sharpness of the five-cone radius.
 
-## 2. A cosine-scale shell with six tests
+## 2. A cosine-scale shell with five marks' worth of probability
 
-Close \(X\), set \(e=41/10^6,\ \eta=10^{-7}\), and let \(E\) consist of endpoints of pairs of squared distance at least \(1-\eta\) for which both squared norms are in \(3/10\pm H\). If a near-unit pair lies in one cone, scale both endpoints by \(1/\sqrt D\), where \(D\) is their squared distance. The new squared radius excess is at most \((e+.3\eta)/(1-\eta)<H\). The squared-gap bound also gives sum of squared scaled norms at least \(.6\); in the original scale either squared norm is thus at least \(.3-e-.6\eta>.3-H\). Both original endpoints belong to \(E\) and their directions are unchanged by scaling.
+Close \(X\), set \(e=6/10^5,\ \eta=10^{-7}\), and let \(E\) consist of endpoints of pairs of squared distance at least \(1-\eta\) for which both squared norms are in \(3/10\pm H\). If a near-unit pair lies in one cone, scale both endpoints by \(1/\sqrt D\), where \(D\) is their squared distance. The new squared radius excess is at most \((e+.3\eta)/(1-\eta)<H\). The squared-gap bound also gives sum of squared scaled norms at least \(.6\); in the original scale either squared norm is thus at least \(.3-e-.6\eta>.3-H\). Both original endpoints belong to \(E\) and their directions are unchanged by scaling.
 
 If \(E\ne\varnothing\), put \(C=\{-y/\|y\|:y\in E\}\) and \(f(u)=\max_{c'\in C}u\cdot c'=\cos(\operatorname{dist}_{S^3}(u,C))\). At any \(u=x/\|x\|\) from \(E\) we have \(|f(u)-2/3|<7H\): use the diameter bound for the upper inequality, and the actual near-unit partner for the lower. In the cosine rule the numerator differs from \(2/5\) by at most \(2H+\eta\), and the positive denominator differs from \(3/5\) by at most \(2H\).
 
-For a near-unit same-cone pair a corresponding normalized mark is within an acute angle \(\theta\) with \(\sin\theta<.02689\) of the direction of each eligible endpoint. Since spherical distance to \(C\) is 1-Lipschitz in the spherical metric and stays away from \(0,\pi\) here, the cosine difference is at most \(.667(1-\cos\theta)+.746\sin\theta\); these coefficients bound \(f(u)\) and \(\sqrt{1-f(u)^2}\) on \(2/3\pm7H\). With \(1-\cos\theta<.000362\), this puts the mark inside the band \(2/3\pm .0206\).
+For a near-unit same-cone pair both corresponding normalized marks are within acute angles \(\theta\) with \(\sin\theta<.03270\) of their eligible endpoint directions. Since spherical distance to \(C\) is 1-Lipschitz in the spherical metric and stays away from \(0,\pi\) here, the cosine difference is at most \(.668(1-\cos\theta)+.746\sin\theta\); these coefficients bound \(f(u)\) and \(\sqrt{1-f(u)^2}\) on \(2/3\pm7H\). With \(1-\cos\theta<.000535\), this puts both marks inside the band \(2/3\pm .0252\).
 
-Take the six duads omitting label 5. A disjoint pair of duads, namely an edge of the Petersen graph, always meets these six. This is the same disjointness geometry as in the [dodecahedral frame quotient](https://github.com/eliottcassidy2000/math/commit/5a5688901b59ea1744bd3f92e1c5637da07ed480), not a claim that the four-dimensional cones themselves form a dodecahedron. With \(a_*=2/3-.0206,\ b_*=2/3+.0206\), the [normalized Voronoi shell estimate](https://github.com/eliottcassidy2000/math/commit/d607a0cbc655af4bbae42146e4911dee1f31288e) bounds a uniform mark's band probability by \((F(a_*)-F(b_*))/F(a_*)\), for \(F(t)=\int_t^1\sqrt{1-z^2}\,dz\). The concavity of \(\sqrt{1-z^2}\) and symmetry of the band give a numerator \(<.0412\cdot.746\). For the denominator, the chord bound \(\sqrt{1+z}\ge1.283+.130(z-a_*)/(1-a_*)\) gives
+The disjoint duads of such a pair form an edge of the Petersen graph. This is the same disjointness geometry as in the [dodecahedral frame quotient](https://github.com/eliottcassidy2000/math/commit/5a5688901b59ea1744bd3f92e1c5637da07ed480), not a claim that the four-dimensional cones themselves form a dodecahedron. Use the [fractional Petersen cover](https://github.com/eliottcassidy2000/math/commit/9e173dbe6f37db2e131a176ef0b9e237f50b1185): assign weight \(1/2\) to each mark. A failed rotation has flagged weight at least one; its probability is bounded by the expected flagged weight, at most five times the one-mark band probability. In contrast a deterministic cover needs six marks. With \(a_*=2/3-.0252,\ b_*=2/3+.0252\), the [normalized Voronoi shell estimate](https://github.com/eliottcassidy2000/math/commit/d607a0cbc655af4bbae42146e4911dee1f31288e) bounds a uniform mark's band probability by \((F(a_*)-F(b_*))/F(a_*)\), for \(F(t)=\int_t^1\sqrt{1-z^2}\,dz\). The concavity of \(\sqrt{1-z^2}\) and symmetry of the band give a numerator \(<.0504\cdot.746\). For the denominator, the chord bound \(\sqrt{1+z}\ge1.281+.132(z-a_*)/(1-a_*)\) gives
 \[
- F(a_*)\ge \tfrac23(1-a_*)^{3/2}(1.283+.4\cdot.130)>.187.
+ F(a_*)\ge \tfrac23(1-a_*)^{3/2}(1.281+.4\cdot.132)>.1908.
 \]
-The bound follows by multiplying the chord by \(\sqrt{1-z}\) and integrating. Thus six times the band probability is less than \(6(.0412)(.746)/.187<.987\). All six normalized marks have the uniform law; independence is not used. Avoiding their bands excludes all near-unit same-cone pairs. Compactness and arbitrary tie-breaking in the closed cones give the stated partition.
+The bound follows by multiplying the chord by \(\sqrt{1-z}\) and integrating. Thus five times the band probability is less than \(5(.0504)(.746)/.1908<.99\). Every normalized mark has the uniform law; independence is not used. With probability more than \(1\%\) there is no same-cone near-unit pair. Compactness and arbitrary tie-breaking in the closed cones give the stated partition.
 
 ## 3. If a mark reading is erased
 
