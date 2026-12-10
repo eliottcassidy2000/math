@@ -4,7 +4,7 @@ December 10, 2026. [Euler's unsigned triangle reading](https://app.slack.com/arc
 
 In the strong-module tree of a tournament, each internal node has a quotient on its maximal strong children. A node is linear if that quotient is a total order, and prime if its quotient is indecomposable. Let m_v be the number of children of a linear node and let p be the number of prime nodes. The labeled fiber of the unsigned triangle board is exactly
     2^p · product_(v linear) m_v!.
-Each linear quotient order is freely permutable, each prime quotient has just an independent dual bit, and the underlying nested blocks are unchanged. In particular the largest unsigned fiber of a strongly connected n-vertex tournament is **2(n−2)!**, achieved by substituting a transitive (n−2)-vertex block into one vertex of a directed triangle.
+Each linear quotient order is freely permutable, each prime quotient has just an independent dual bit, and the underlying nested blocks are unchanged. In particular the largest unsigned fiber of a strongly connected n-vertex tournament with n≥3 is **2(n−2)!**, achieved by substituting a transitive (n−2)-vertex block into one vertex of a directed triangle.
 
 ## Why interval inversion changes the options but not the tree
 
