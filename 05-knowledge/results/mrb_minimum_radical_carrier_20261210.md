@@ -44,3 +44,58 @@ Retaining a generating subset need not reproduce the same alternating partial su
 - The [intrinsic tournament hierarchy](session56_rmq_lca_connections_20261025/tournament-hierarchy/REPORT.md) distinguishes two kinds of prime/irreducible components before composition. Here disjointness of **column supports** for p>√N, not mere structural similarity between the fields, permits adding separate rank lower bounds.
 - The [guard support counterexample](session73_paid_root_exception_budgets_20261027/session73-guard-support/REPORT.md) shows that hitting all support labels need not span the required space. The explicit F_p matrices above preserve the coefficients, and a nonempty row is not a full rank certificate.
 - The [switched apex tapes](session246_unifying_principles_20261110/periodic/PROOF.md) separate simultaneous upper bounds from attaining them in compatible marked sectors. Here the lower bound sums only the sectors with disjoint supports, and the field staircase supplies an actual globally compatible carrier rather than assuming all blockwise optimizers can be merged.
+
+## Finite carrier census
+
+For N=2 through 13 the exact minima are 1, 2, 2, 3, 4, 5, 5, 5, 6, 7, 7, 8. The replay searches all subsets at those sizes and uses the primary matrix tests, not the degree-growth law. In particular a full field carrier can be smaller than the set of every historical jump.
+
+~~~js
+
+const prime=n=>n>=2&&Array.from({length:Math.floor(Math.sqrt(n))-1},(_,i)=>i+2).every(p=>n%p);
+const v=(n,p)=>{let j=0;while(n%p===0){n/=p;j++;}return j;};
+const depth=(N,p)=>{let a=0;while(p**(a+1)<=N)a++;return a;};
+function blocks(N){
+  const ps=Array.from({length:N},(_,i)=>i+1).filter(prime);
+  return ps.map(p=>{
+    const mod=x=>(x%p+p)%p, inv=x=>Array.from({length:p-1},(_,i)=>i+1).find(i=>mod(i*x)===1), a=depth(N,p);
+    let M=[];
+    for(const q of ps){
+      let e=q===p?a-(a%p===0?1:0):depth(Math.floor(N/q),p);
+      if(e===0)continue;
+      M.push(Array.from({length:N-1},(_,i)=>{
+        const n=i+2,j=v(n,p),u=n/p**j,w=v(n,q);
+        return mod((e>=j?w*p**(e-j):w/p**(j-e))*inv(u));
+      }));
+    }
+    return [M,p,mod,inv];
+  });
+}
+function spans(blocks,A){
+  for(const [M,p,mod,inv] of blocks){
+    const R=M.map(r=>A.map(n=>r[n-2]));let row=0;
+    for(let i=0;i<A.length && row<R.length;i++){
+      const j=R.findIndex((r,j)=>j>=row&&r[i]!==0);
+      if(j<0)continue;
+      [R[row],R[j]]=[R[j],R[row]];
+      const u=inv(R[row][i]);
+      for(let k=row+1;k<R.length;k++){
+        const f=mod(u*R[k][i]);
+        for(let l=i;l<A.length;l++)R[k][l]=mod(R[k][l]-f*R[row][l]);
+      }
+      row++;
+    }
+    if(row!==R.length)return false;
+  }
+  return true;
+}
+const mins=[];
+for(let N=2;N<=13;N++){
+  const B=blocks(N);let best=N;
+  for(let mask=0;mask<(1<<(N-1));mask++){
+    const A=Array.from({length:N-1},(_,i)=>i+2).filter(n=>(mask>>(n-2))&1);
+    if(A.length<best&&spans(B,A))best=A.length;
+  }
+  mins.push(best);
+}
+if(mins.join(",")!=="1,2,2,3,4,5,5,5,6,7,7,8")throw Error("unexpected carrier counts");
+~~~
