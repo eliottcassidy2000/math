@@ -44,3 +44,38 @@ All prime targets (X,2X] are larger than the sieving primes. It follows that a f
 such radius pairs, hence no more distinct primes. In the last step use the uniform elementary estimate M/φ(M)≪log log(M+3): primes up to log M cost O(log log M) by Mertens, and the sum of reciprocals of the remaining prime divisors is O(1/log log M) since their product divides M. Bounded M can be included by changing constants. Sum over the at most four tuples for a ratio, then over the palette. The prime number theorem gives ≍X/log X target primes, proving the lower bound.
 
 The exact quantitative step is the uniform denominator estimate. Using a fixed-discriminant Bernays constant as if it were uniform over the growing palette would not justify the bound.
+
+## Weighted refinement for narrow rectangles
+
+The contemporaneous [unsieved counting argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796905747274549) also asks whether one center is small. To retain that feature in the sieve, set m=min(a,b), and choose z=m^(1/10) when m is large. The remainder bound now uses a+b in place of P, from the rectangular count. It is negligible compared with ab/log m because z^(2+ε) is a small power of m. For bounded m use the trivial rectangle bound. The prime count for one tuple is therefore
+
+    O(ab (M/φ(M))/log(2+m)).
+
+In particular any palette covering a fixed positive proportion of primes in (X,2X] satisfies the weighted necessity
+
+    Σ_(usable ratios)  AB/log(2+min(A,B)) ≫ X/(log X · log log X).
+
+Since g takes only the four bounded values, this passes from tuples to primitive ratios with absolute constants (and the proportional coverage fraction). If min(A,B)≤H always, while the other center is O(P), then monotonicity of H/log(2+H) forces at least
+
+    ≫ X^(2/3) log(2+H) / (H log X log log X)
+
+ratios. For H≥X^ε this is a log/log-log improvement over the unsieved bound in that range. When H is very small, one may take the stronger of this bound and the trivial rectangle-count version.
+
+The local formula can be replayed without prime-value estimates:
+
+~~~js
+for(const p of [5,7,11,13,17,19]){
+  const mod=x=>(x%p+p)%p, sq=new Set(Array.from({length:p-1},(_,i)=>mod((i+1)**2)));
+  const chi=x=>mod(x)===0?0:sq.has(mod(x))?1:-1;
+  for(const [a,b,K] of [[1,1,1],[2,3,4],[4,3,2],[1,4,3],[2,2,1]]){
+    let c=0;
+    for(let u=0;u<p;u++)for(let v=0;v<p;v++)c+=(mod(K+a*u*u+b*v*v)===0);
+    if(c!==p-chi(-a*b))throw Error([p,a,b,K,c]);
+  }
+}
+~~~
+
+Three older controls informed the distinction between marks and counts:
+- The [June analytic sieve packet atlas](../hypotheses/HYP-2982-lrc14-analytic-sieve-packet-weights.md) explicitly does not export a finite packet count as a prime theorem. Here the uniform Selberg denominator supplies the analytic input.
+- The [March large-sieve and cluster computation](../../04-computation/large_sieve_cluster.py) is an example of testing the weighted extremal quantity rather than just its support. The palette must pay the whole weighted rectangle sum, not merely reach a sufficiently large center.
+- The [address-coordinate derivative repair](../../04-computation/address_coordinate_derivative_repair_s665.py) preserves a missing marked coordinate when scalars collide. Here the discarded bad-prime set M must be carried along with the total radius-pair count.
