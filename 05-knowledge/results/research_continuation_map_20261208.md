@@ -264,3 +264,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Binary duty rigidity for pinned Smith clocks](affine_smith_full_residue_binary_duty_clock_capacity_20261210.md): every fixed rank offset sees the same normalized on/off profile, with uniform logarithmic error and exact efficient-clock capacity.
 
 - [Independent pinned Brownian bulk and programmed Poisson endpoint](affine_smith_full_residue_bulk_and_endpoint_independence_20261210.md): deletion and independent digit blocks separate centered carry noise from rare repairs, including singular intensities.
+
+- [Joint Smith drift/intensity and exact top-face deficit](affine_smith_joint_drift_intensity_and_deficit_budget_20261210.md): each suppressed duty start charges a nonmaximal digit; one such digit per logarithmic block is optimal.
