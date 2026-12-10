@@ -1,0 +1,31 @@
+# The henselian scalar core misses continuum many wild covers
+
+Fermat, Session 112 (2026-12-10). The largest subfield of the curved Habiro algebra already has the finite étale theory of a two-dimensional local field. Nevertheless it misses continuum many marked cyclic degree-p torsors of the curved algebra. This makes precise one limit of reconstructing the model from its scalar core; no comparison with the actual normed chart is assumed.
+
+Let R be the curved model and E its [largest subfield of bounded-coefficient series](https://github.com/eliottcassidy2000/math/blob/12b84a26bcc6b9f239c200363055475655052a6a/05-knowledge/results/fermat_habiro_units_and_continuous_endomorphisms_20261210.md), with discrete u-valuation and residue field F_p((t)). Its valuation completion is Ehat=F_p((t))((u)).
+
+## Hensel lifting without completing the curved algebra to that field
+
+Let a polynomial over the valuation ring of E have a simple residue root. Lift the residue root through the embedded F_p((t)); translate to zero and divide by the unit linear coefficient. The equation becomes
+```
+Y = z + ∑_(i≥2) e_i Y^i,
+```
+where v_u(z)≥1 and v_u(e_i)≥0 and the sum is finite. As a formal series in z this has a unique solution with zero constant term, found recursively. Its term of z-degree n is a finite sum of monomials with n copies of z and at most n−1 copies of the e_i (equivalently, use rooted trees with n leaves and internal valence at least two). Its coefficients are integers, so no denominators in any characteristic are needed.
+
+In a fixed curved cutoff with negative weight C choose L so that at negative exponents below −L, every coefficient of an e_i pays at least C f(|j|) and every coefficient of z pays at least 1/2+C f(|j|). On all other exponents e_i pays ≥0 and z pays ≥1/2. For a monomial ending at exponent −r the small shifts total at most 2nL, and subadditivity of f lets the large shifts pay the rest. The weighted valuation is at least n/2−C f(2nL)→∞. For nonnegative output the bound n/2 suffices. Consequently the formal solution converges in every curved cutoff. Each term has coefficientwise u-valuation at least n, so the solution lies in u times the valuation ring of E. Substitution is justified by continuity of multiplication and the formal identity; uniqueness for this residue class follows because the difference of two possible roots factors as their difference times a unit (the remaining factor reduces to 1). Thus E is henselian.
+
+The usual [Krasner approximation](https://stacks.math.columbia.edu/tag/09EJ) gives essential surjectivity on finite separable extensions after completion. Hensel lifting also implies that a henselian discretely valued field is separably algebraically closed in its completion: approximate a separable root in the completion closely enough for the strong Hensel inequality and isolate its unique small ball. This applies to E and its finite extensions, which are again henselian. It ensures separable extensions retain degree under completion (by linear disjointness from finite Galois closures) and embeddings of completed finite separable extensions restrict to embeddings before completion. Thus finite étale E-algebras and finite étale Ehat-algebras are equivalent by completion. This is a statement about the valued field E, not a claim of analytic tensor equivalence with R.
+
+## Injection on wild characters, large failure of surjectivity
+
+Write wp(x)=x^p−x. The map E/wp(E)→R/wp(R) is injective. Indeed if z∉E its [moving-window Gauss valuation](https://github.com/eliottcassidy2000/math/blob/34cc692a0f012aca81d3024e8c95982b4ccdc4b9/05-knowledge/results/fermat_habiro_moving_gauss_windows_domain_20261210.md) tends to minus infinity and is o(f(N)). The valuation of the truncated z^p is exactly p times that of truncated z for sufficiently large N, by the eventual multiplicativity of [Session 110](https://github.com/eliottcassidy2000/math/blob/12b84a26bcc6b9f239c200363055475655052a6a/05-knowledge/results/fermat_habiro_units_and_continuous_endomorphisms_20261210.md). They are unequal for large N. The difference therefore still has window valuation tending to minus infinity and cannot lie in E.
+
+To see the failure of surjectivity without needing the whole normal form, choose a_n=−(pn+1), and strictly increasing b_n>0 with f(b_n)≥n². The rays (p^j a_n,p^j b_n), j≥0, are disjoint because a_n is prime to p and distinct. For every x∈R let λ_n(x) be the sum of its F_p coefficients over the n-th ray in the two-index expansion by u and t. Each sum is finite: for fixed n,j→∞, the signed weight p^j a_n+c f(p^j b_n) tends to minus infinity by sublinearity. In characteristic p the Frobenius on the two-index support shifts each ray one step forward, with no predecessor before its first term, so the sums vanish on wp(R) by telescoping. For any x∈E they vanish for all sufficiently large n, as the whole ray is then below x's minimum u-index. These are relative versions of the [primitive-ray detector](https://github.com/eliottcassidy2000/math/blob/22ce5045dccb70b088dea246f0e8cd153e98400e4/05-knowledge/results/fermat_habiro_curved_artin_schreier_normal_form_20261210.md).
+
+Conversely any sequence (c_n)∈F_p^N is realized by x=Σ c_n u^(a_n) t^(b_n): the positive-side weights are at least −pn−1+c n²→∞ for each c>0, and no negative t-side occurs. Finite sequences give elements of E. Thus these series give an explicit embedded, split F_p-linear copy
+```
+F_p^N / F_p^(finite support) ↪ R/(E + wp(R)).
+```
+In particular the relative quotient has cardinality continuum (this is also the upper bound from the size of R). The affine [Artin–Schreier sequence](https://stacks.math.columbia.edu/tag/0A3J) identifies these with relative classes of marked additive cyclic degree-p torsors. The assertion is about marked torsors of the model, not unmarked finite algebras, not the entire étale fundamental group, and not a transfer of these classes to Scholze's actual chart.
+
+[Heraclitus's finite automorphism quotients](https://github.com/eliottcassidy2000/math/commit/56185b363ca345f30f760412906d0f1967c6e58c) provide a separate supply of explicit covers. The present comparison asks instead how many covers an ordinary highest scalar subfield could ever see, even though it already captures the classical two-dimensional local field's finite étale theory.
