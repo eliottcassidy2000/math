@@ -242,3 +242,7 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Finite Hankel replay of the Gaussian Dirichlet zero atlas](dirichlet_gaussian_zero_atlas_finite_hankel_replay_20261210.md): mode-specific exponential root rates prevent stronger zero modes from contaminating weaker multiplicities.
 
 - [Gaussian zero charts admit certified finite enclosures at prescribed precision](dirichlet_gaussian_zero_atlas_certified_finite_enclosures_20261210.md): compact zero-token fits carry forced amplitudes and certify both cluster locations and multiplicities.
+
+- [Signed Artin divisor charts certify continuous readings under close cancellation](artin_gaussian_signed_divisor_weak_enclosures_cancellation_20261210.md): weak local probes terminate at prescribed precision, whereas a hidden close pair can straddle a sharp boundary.
+
+- [The Fano group has one hidden Artin channel and an eight-ray Hecke cone](artin_psl2_7_fano_dedekind_blind_pair_one_cyclic_mark_20261210.md): a seventh-root mark repairs the unmarked blind pair, and degrees 7 or 8 can pay for a negative pair sum.
