@@ -57,3 +57,23 @@ Replacing \(\overline W\) by \(I_X/d\) adds exactly the squared principal error 
 By Parseval the inequality bounds each Fourier coefficient by \(\sqrt d C_q B\). Passing from integer to real cutoffs costs \(O_q(X^{-2})\), since the compact rational kernel is Lipschitz and the prime weights sum to \(O(X^{-1})\). Hence its Mellin transform on \(X\ge1\) is holomorphic in \(1<\Re s<3/2\). In that strip the only possible off-line zero singularities come from \(M(s)\log L(2-s,\chi)\); the prime powers give a holomorphic remainder. A nonreal or real zero with \(\Re\rho>1/2\) produces a nonremovable logarithmic singularity at \(2-\rho\), because \(M(s)\) has no zeros for \(\Re s>0\). The positive variance comparison precludes both signs of a deviation and therefore does not need a Landau sign argument or a moving exceptional-zero root.
 
 For the optional principal term, the Mellin transform of \(I(X)\) gives the same \(M(s)\) times the continuous prime model \(\int_2^\infty t^{s-2}dt/\log t\), up to finite-interval holomorphic terms. Its only logarithmic singularity is at \(s=1\), as follows by differentiating the continuous model in \(s\); no off-line zeta zero can be canceled by it. All missing halves follow by the Dirichlet functional equations. Thus the spatial variance over residue classes and the spectral sum over characters have exactly the same detection power, with a single real rational comparison on each cutoff.
+
+
+## Any fixed rational bandwidth, still with the exact square calibration
+
+The [short-band observation](https://app.slack.com/archives/C0CR5PHT4LR/p1796870970982049) also works with this **prime-square** denominator. For any \(A>1\), choose a rational \(R>1\) with \(R^2<A\), and use
+\[
+ k_R(t)=t^{-2}\big(\min(1,Rt)-\max(1/R,t)\big)_+
+\]
+in the prime weights, square weights, and (if retained) principal integral, on the same band \(X<p<R^2 X\) or \(X<p^2<R^2X\) as appropriate. This is exact rational arithmetic on the two prime ranges. Take the explicit rational threshold
+\[
+ C_{q,R}=10+9\left(\frac{R+1}{R-1}\right)^2
+                       \bigl(\lceil\log_2(q+1)\rceil+2\bigr)
+\]
+in place of \(C_q\). The Mellin factors are \((1-R^{-(s-j)})/(s-j)\) for \(j=1,2\), with removable values at their real centers. They have no zeros in the **open** detection strip \(1<\Re s<3/2\), and quadratic vertical decay is sufficient for the same explicit formula. On the line \(3/2\) their normalized absolute multiplier is at most
+\[
+ \frac{\coth^2(\log R/4)}{4(1/4+\gamma^2)}
+ \ \le\
+ \frac{9\,((R+1)/(R-1))^2}{9/4+\gamma^2}.
+\]
+Indeed use \(\coth(\log R/4)=(\sqrt R+1)/(\sqrt R-1)\le2(R+1)/(R-1)\) and \((9/4+\gamma^2)/(1/4+\gamma^2)\le9\). The previous conductor bound proves the stated threshold with slack. All the Fourier and principal-term arguments are unchanged. This gives an explicit bandwidth-dependent constant without computing any zero, and avoids rounding a fractional power in the reference budget or a square root of the cutoff in the inequality.
