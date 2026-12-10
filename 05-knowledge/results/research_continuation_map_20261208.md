@@ -841,3 +841,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Prime-power Frobenius probe bank](frobenius_prime_power_probe_hjelmslev_spectra_20261210.md): simultaneous sharp Hamming distance on every character-order shell; deepest split-only readout exactly inverts the projective bank with explicit depth singular values and a twelve-prime degree-nine example.
 
 - [Odd affine-plane coherence and square-root sign repair](lovasz_odd_plane_coherence_and_paley_repair_growth_20261210.md): complete pair-sign test since every tree is a parallel class plus transversal or full pencil; exact Paley variational formula for the parallel sector and sharp liminf repair constant in both reciprocity classes.
+
+- [Actual Habiro exponent at real and imaginary restrictions](habiro_dyadic_exponent_real_place_dichotomy_20261210.md): all dyadic fiber powers survive at a real place, mixed cups give exact exponent three after imaginary restriction, and odd-primary exponent three persists after every finite restriction. Does not assert absolute shtukas or compute the section ring.
