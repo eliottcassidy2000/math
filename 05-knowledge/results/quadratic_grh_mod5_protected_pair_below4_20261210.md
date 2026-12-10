@@ -1,6 +1,6 @@
 # A protected pair of mod-five GRH signs below 4X
 
-2026-12-10. The earlier [one-sign four-knot window below 4.133X](quadratic_grh_mod5_four_knot_window_4_133_20261210.md) forces every extra Mellin zero outside the detection strip. If two signs are allowed, it is enough that the multipliers have no **common** zero there. A small rational correction achieves that while all outgoing knots lie below \(4X\). This is a sign criterion equivalent to GRH for \(L(s,\chi_5)\), not an unconditional proof of the inequalities.
+2026-12-10. The earlier [one-sign four-knot window below 4.133X](quadratic_grh_mod5_sparse_four_knot_window_4_133_20261210.md) forces every extra Mellin zero outside the detection strip. If two signs are allowed, it is enough that the multipliers have no **common** zero there. A small rational correction achieves that while all outgoing knots lie below \(4X\). This is a sign criterion equivalent to GRH for \(L(s,\chi_5)\), not an unconditional proof of the inequalities.
 
 Let \(F(X)=\sum_{p>X}\chi_5(p)p^{-2}(1-X/p)^2\), set \(\sigma=3/2\), and take the rational squares
 \[
