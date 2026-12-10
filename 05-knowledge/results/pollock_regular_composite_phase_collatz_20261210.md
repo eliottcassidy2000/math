@@ -24,3 +24,29 @@ Nothing in the shifted-cutoff Poisson estimate or the per-factor Weyl and eighth
 Write \(R=2^k M\) with \(M\) odd. At the level of the uniform regular reference measure the binary and odd fibers are independent by the Chinese remainder theorem. In particular, conditioning on any nonempty event defined only on the odd fiber leaves exactly the same binary Collatz phase law. For the weighted representation measure, if its total variation error before conditioning is \(e_N\) and the odd event has uniform probability \(p_N>e_N\), the binary conditional law differs from the uniform binary law in total variation by at most \(2 e_N/(p_N-e_N)\). This follows by comparing the two event numerators and denominators, then projecting to the binary component. Hence odd filters whose probabilities dominate the approximation error preserve the [five-branch Gaussian limit](pollock_collatz_five_branch_count_gaussian_20261210.md) whenever \(k\to\infty\).
 
 **Boundary.** This proves a regular-fiber result, not a law for singular vectors, and only transfers conditioning when its probability exceeds the approximation error. At primes dividing \(R\) with no unit slot, the transformed local factor need not be one; that is precisely the missing normalization.
+
+
+## The excluded singular strata have an exact local normal form
+
+The regular law above does not require this computation. It identifies the local factor that a weighted law including singular vectors would need to retain.
+
+Fix \(p\mid R\), \(p\ge5\), put \(a=v_p(R)\), \(u=R/p^a\), and define
+\[
+ d=\min\big(a,\min_i v_p(f'(c_i))\big).
+\]
+If \(d<a\), the polynomials \(H_i=G_i/p^d\) are integral; their quadratic and cubic coefficients vanish mod \(p\), and one linear coefficient is a unit. Hence the local factor is exactly \(p^d\) when \(M\in p^d\mathbb Z_p\), and zero otherwise. This comes from the factor \(p^d\) in the normalization of a congruence whose precision falls by \(d\).
+
+If \(d=a\), all five \(c_i\) are critical mod \(p^a\). Each is congruent mod \(p^a\) to a unique \(p\)-adic critical point \(\alpha_i\), since \(f''(\alpha_i)=24\alpha_i\) is a unit. The translates \(y_i^*=(\alpha_i-c_i)/R\) are in \(\mathbb Z_p\). After dividing by \(p^a\) and translating to \(y_i^*\), the equation becomes
+\[
+  \sum_i \big(12u\alpha_i z_i^2+4p^a u^2 z_i^3\big)
+          = T,\qquad
+ T=\frac{M-\sum_i G_i(y_i^*)}{p^a}.
+\]
+If \(M\notin p^a\mathbb Z_p\), the original density is zero. Otherwise \(T\in\mathbb Z_p\). The substitution \(w_i=z_i(1+p^a u z_i/(3\alpha_i))^{1/2}\) uses the unique square root congruent to one mod \(p\). It is a bijection at every finite level: it reduces to \(z_i\) mod \(p\) and has unit derivative, so each successive digit lifts uniquely. It converts the equation exactly into the unimodular diagonal quadratic \(\mathcal Q(w)=\sum_i12u\alpha_i w_i^2=T\).
+
+Thus the local factor equals \(p^a D_{\mathcal Q}(T)\), where \(D_{\mathcal Q}\) is the normalized quadratic density. An exact recursion uses \(C_p(T)=|\{w\bmod p:\mathcal Q(w)=T\bmod p\}|\):
+\[
+ D_{\mathcal Q}(T)=p^{-4}(C_p(T)-\mathbf1_{p\mid T})+
+      \mathbf1_{p^2\mid T}\,p^{-3}D_{\mathcal Q}(T/p^2).
+\]
+Indeed every nonzero solution mod \(p\) lifts nonsingularly. The zero vector contributes only when \(p^2\mid T\); writing \(w=pz\) costs \(p^{-5}\) in volume and gains \(p^2\) in the density normalization. At \(T=0\) the recursion gives a geometric series. The regular case is \(d=0\); the new sidecar in deeper strata is the distance to the critical points, followed at maximal depth by the quadratic target. No global asymptotic for the singular strata is claimed.
