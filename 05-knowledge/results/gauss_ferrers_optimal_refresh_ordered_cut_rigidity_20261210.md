@@ -37,3 +37,22 @@ The minimum of F on [0,1]-valued profiles is C_*: over-cap trimming and clipping
 and P_*<=1/2 give ||P−P_*||_2<=2||gamma−gamma_*||_2. By the construction of the split partitions, integral_(A×B)M=integral_(A×B)P exactly. Cauchy–Schwarz gives the claimed cut estimate using m about sqrt(H). Finally P_* is coordinatewise monotone by the resolvent formula; averaging a bounded monotone profile over the H-grid costs O(1/H) in L1 by telescoping in each axis. This justifies the claim for measurable cuts.
 
 This does not imply small binary edit distance between optimal designs. It does imply every bounded fixed bipartite pattern density in the scaled corner converges to its value in the single profile P_* (expand the usual edge telescoping, condition on all other vertices and use the cut bound on the two resulting bounded one-variable factors). In particular all rectangular cycle densities, not just the mean mass, are forced by near-optimality.
+
+## Exterior anti-concentration: a second-moment rigidity theorem
+
+The exterior strips cannot satisfy their prescribed row/column charges by collecting a positive fraction of their erasures on densely reused outer coordinates. In the early-row exterior strip write d_c for the number of refreshed entries of column c among the H early rows (c outside the late columns). In the late-column exterior strip define d'_r by transpose. In the same notation,
+```
+ (sum_c d_c² + sum_r (d'_r)²)/H³
+     <= 2(K/H² − C_*) + O_Q(H^(−1/2)).
+```
+In particular the typical refreshed entry in either exterior strip lies on an outer coordinate whose erased degree is o(H); even a weighted average degree is o(H). Unlike the L1 marginal-charge law, this distinguishes spreading across many exterior coordinates from reusing one dense exterior reservoir.
+
+Proof: take balanced consecutive blocks D of l rows, without the arbitrary-cut split. Let J_D denote mean exterior neighborhood intersection of a distinct pair in D; let D_out be mean exterior degree. The upper bound for the exterior union is now its exact value 2 D_out−J_D, rather than 2 D_out. With A the inner predicted gamma marginal, the union test gives, for every u in the block,
+```
+ 2 D_out/H >= (u−A)_+ + J_D/H − O_Q(1/m+m/H).
+```
+For u>=A this is the retained-intersection test directly. For u<A use D_out>=J_D. Sum weighted by block measure l/H and reflect; the two strips are disjoint. Since the inner cost plus the two usual deficit charges is F(gamma)>=C_*, the weighted sum of J_D/H and its transpose is at most 2(K/H²−C_*)+O_Q(1/m+m/H).
+
+For each outer column let p_D be its erased fraction on row block D. Its contribution to J_D is (l p_D²−p_D)/(l−1)>=p_D²−p_D/(l−1). The squared global fraction (d_c/H)² is no more than the l/H-weighted mean of p_D², by Jensen. Summing columns, dividing by H, the total finite-pair error is at most O(m/H)K/H² because min l is of order H/m and the weighted sum of p_D is the true exterior degree divided by H. Repeat by transpose and set m about sqrt(H). For any fixed eta>0 the fraction of the H² scale contributed by entries in outer coordinates of degree at least eta H is at most eta^(-1) times the displayed second moment.
+
+The two rigidity statements use different consequences of the same pair test. Splitting by adversarial membership controls arbitrary inner cuts, while not rounding the outer union to a degree sum detects collision waste on exterior coordinates. Euler independently reported the arbitrary-cut refinement during this pass; the exterior second-moment conclusion additionally keeps the term suppressed by the degree sum.
