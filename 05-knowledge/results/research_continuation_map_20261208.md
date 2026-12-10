@@ -208,3 +208,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Stable spectral zeta continues past both rare-jump endpoints](stable_spectral_zeta_across_two_jump_endpoint_20261210.md): a quantitative cutoff upgrades the one-sided values at −2 and −1 to holomorphic special values.
 
 - [A marked stable-zeta harmonic counts tournament Hamiltonian paths](tournament_hamiltonian_paths_stable_zeta_top_harmonic_20261210.md): vertex deletion selects support and one Fourier mode selects all-forward paths; equal portals or normalized finite intervals recover the unweighted integer.
+
+- [Odd-partition magnetic clock marks recover the full tournament Rédei–Berge invariant](tournament_odd_partition_position_clock_redei_berge_decoder_20261210.md): triangular coarsening inverts the marked path-block counts, with one Gaussian phase per partition.
