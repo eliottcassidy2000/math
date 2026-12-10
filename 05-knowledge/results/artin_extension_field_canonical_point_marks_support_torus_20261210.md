@@ -28,3 +28,7 @@ Single-coordinate modes have both grades active and cost order 4; pair supports 
   (\mathbb Z/4)^{2d}\oplus(\mathbb Z/2)^{2\binom d2}.
 \]
 Choose \(\omega\in\mathbb F_4\setminus\{0,1\}\). The \(2d\) axis marks are \(e_i,\omega e_i\); the \(2\binom d2\) pair marks are \(e_i+e_j,\omega e_i+e_j\) for \(i<j\). Every successive diagonal block is just evaluation of \(z,z^2\) at \(z=1,\omega\), with determinant \(\omega^2-\omega\ne0\). At the 64-address chart \(d=3\) this gives the conjecturally useful-looking six axis marks plus six pair marks, now as a literal minimum integer decoder. It is a result about the affine mark lattice, not evidence by itself for a global Artin or shtuka construction.
+
+## Direct minimum point repair from any rank
+
+The same support-torus decoder works from any initial mark rank \(1\le r\le d-1\): replace \(\mathcal B\) by all noninvariant exponent tuples with \(E_r(b)>0\), with \(E_r\) from the rotated Smith formula. This is precisely the mod-\(p\) annihilator in the common monomial basis. The support-triangular evaluation proof uses neither the actual positive valuation nor the special shape of the last-step degree set. Thus the direct repair can jump across several carry levels with one point for each surviving mode; the same point rows generate the whole \(p\)-primary quotient, not only its mod-\(p\) image. This is a canonical pivot algorithm for arbitrary \(q,r\), complementing the explicit search-free simplex choices in small fields.
