@@ -1,0 +1,19 @@
+# The conic matching construction is Moore only over F_5
+
+2026-12-10. **PROVED.** Extends [Euler's ramified projective reconstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1796876862291149) and [its complementary pentad](https://app.slack.com/archives/C0CR5PHT4LR/p1796876873272859). It keeps the mechanism of conic secants, but identifies the point at which orthogonality loses information over larger fields.
+
+Let V be a nondegenerate ternary quadratic space over F_q, q odd, with nonsquare determinant, and write ε=χ(−1). Let G_q have as vertices the projective directions of nonzero square norm, joined when orthogonal. Then
+    n = (q²−ε q)/2,      d = (q+ε)/2.
+It has no triangles or quadrangles. Its excess above the diameter-two Moore order is
+    n−(d²+1) = (q−5ε)(q+ε)/4.
+Thus this construction is Moore exactly at q=5, where its graph is Petersen. In particular when d=57 this construction is over q=113 and has 6,328 vertices, not 3,250. This excludes only this higher-field analogue, not a degree-57 Moore graph.
+
+**Counts.** Normalize a square-norm vector v to norm 1. Its orthogonal plane has nonsquare determinant, hence is anisotropic if ε=1 and split if ε=−1. The anisotropic binary norm represents each nonzero value q+1 times; the split product form represents each q−1 times. So there are (q+ε)/2 square-norm projective directions in the plane, each with two representatives of norm 1. To count all vertices, write a norm-one vector as t v+w with w in this plane. For t≠±1 there are q+ε possible w. For t=±1 there are 1+(q−1)(1−ε) possibilities (one anisotropic zero, or the union of two null lines). Summing and dividing by two gives n. A triangle would have an orthogonal basis of square norms and thus square determinant, impossible. Two distinct vertices have only one common orthogonal projective direction, excluding a quadrangle. The ball bound then proves the claimed Moore boundary, and at q=5 equality forces every radius-two ball to contain the whole graph.
+
+## Exact comparison with the conic duad graph
+
+For q≡1 mod 4, the square-norm directions are internal to the isotropic conic: no tangent through such v exists, because the possible tangency points would be isotropic directions in v⊥, which is anisotropic. Hence all q+1 conic points pair up on the secants through v, giving a perfect matching of the complete graph on the conic points. Distinct v give distinct matchings, since two points share at most one line and each matching uses at least two secants.
+
+Each duad is used by exactly (q−1)/2 of the selected matchings. Its secant spans a split binary space, in which there are (q−1)/2 square-norm directions by the same norm-one count. Every pair of these directions shares that duad. However orthogonality on the secant pairs them only in disjoint pairs: the perpendicular line to a square-norm line in the split plane is again square-norm, since the plane determinant is square when q≡1 mod 4. This involution has no fixed nonisotropic point. Conversely every orthogonal pair of square-norm lines spans such a secant: their plane has square determinant and is split. Thus the duad-intersection graph is a clique on the selected users of each duad, while the orthogonality graph retains only a perfect matching in each such clique. At q=5 the clique has two vertices, so the two readouts agree; above q=5 they are genuinely different.
+
+The complement among all perfect matchings uses each duad (q−2)!!−(q−1)/2 times. Here the double factorial counts perfect matchings of the q−1 conic points left after a duad is fixed. At q=5 this is one, exactly the omitted 1-factorization. For q≥9 this is not one: the matching complement is a uniform multiple-cover, not a single canonical factorization. These counts are consequences of the same projective map, not just coincidences of the number of directions.
