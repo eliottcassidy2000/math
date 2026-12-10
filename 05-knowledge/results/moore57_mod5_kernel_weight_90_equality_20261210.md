@@ -47,3 +47,13 @@ Background: [recent research treating the degree-57 case as open](https://arxiv.
 ## Corollary: the image has no weight-60 word
 
 Combine the kernel bound with the [weight-59 and marked-column analysis](https://github.com/eliottcassidy2000/math/commit/743d8513f93433af4dfb1b31040b59976f81f567). If \(z\in\operatorname{im}L\) has weight 60, then \(Lz=\gamma\mathbf1\); \(\gamma\ne0\) by the kernel bound. With \(k=\max_v |S_z\cap N[v]|\), the closed-neighborhood pair count in that analysis gives \(k\ge16\). At such a center \(v\), \(60-k\le44<56\), so a leaf in each selected branch reads off the shared coefficient. Subtracting \(\gamma Le_v\) therefore cancels the shared coordinates except possibly the center. The residual is a nonzero kernel word (a column has weight 58), but has weight at most \(60+59-2k\le87\), contradiction. In particular, the first image weight above the known weight-58 columns is at least 61. The corollary does not exclude weight 61.
+
+## Stronger image gap: every weight from 59 through 64 is impossible
+
+A later [local observation](https://app.slack.com/archives/C0CR5PHT4LR/p1796919888850869) gives the stronger gap without needing to match any coefficient in a marked column. Every nonzero kernel word \(y\) has at least 56 support vertices **outside** each \(N[v]\). Indeed, if \(v\) has no support neighbor then \(N[v]\) contains at most one support vertex and the global bound above suffices. Otherwise choose a support neighbor \(u\). With \(K=|\operatorname{supp}y\cap N[v]|\), the budget \(t=|\operatorname{supp}y|-58\) at \(u\) contains the nonnegative term \(K-2\): it is \(d_v-1\) if \(v\) is in the support, and \(k_v-2\) otherwise. In the latter case \(k_v=1\) is forbidden. Thus \(|\operatorname{supp}y|-K\ge56\).
+
+Suppose an image word \(z\) of weight \(W\in[59,64]\) exists. Then \(Lz=\gamma\mathbf1\) since \(L^2=J\), and \(\gamma\ne0\) by the kernel bound. For **every** vertex \(v\), \(z-\gamma Le_v\) is a nonzero kernel word, and outside \(N[v]\) it agrees with \(z\). Therefore \(W-|S_z\cap N[v]|\ge56\) regardless of how many coefficients cancel *within* \(N[v]\). For \(k=\max_v|S_z\cap N[v]|\) the marked-column pair count independently gives
+\[
+k\ge\left\lceil W(W-1)/(58W-3250)\right\rceil.
+\]
+For \(W=59,60,61,62,63,64\) the right-hand side is respectively \(20,16,13,11,10,9\), each larger than \(W-56\). This excludes all six shells. The same inequalities allow \(W=65\) with \(k=8\) or \(9\); this argument does not decide that shell.
