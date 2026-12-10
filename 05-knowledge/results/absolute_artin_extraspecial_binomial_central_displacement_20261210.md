@@ -47,3 +47,21 @@ The kernel of the ordinary-coordinate map \(L/2L\to I\) is the doubled sector \(
 One can also **classify all optimal ideals**. In the socle Gröbner argument use *lowest degree first* as leading, and a lexicographic tie-break preserved by multiplication. This works in the finite squarefree ring: multiplying a leading monomial by a missing variable preserves its position against all surviving terms, and distinct surviving terms cannot merge. Hence standard monomials still form a down-set and distinct leading socle monomials form an antichain. If the central binomial bound is attained, the leading socle monomials must comprise a whole largest layer. By LYM equality they lie only on largest levels; for odd \(n\) a mixed subset of the two middle levels cannot be largest, because their incidence graph is regular and connected, and any nonempty proper lower-level subset has strictly more neighbors than its own size. The maximal standards therefore constitute a whole layer of degree \(d\); the standard down-set consists of every monomial of degree at most \(d\). With this local leading convention **every** element of \(I\) has all terms of degree at least \(d+1\), so \(I\subseteq J^{d+1}\), and equality of dimensions gives \(I=J^{d+1}\).
 
 For even \(n\ge4\), the unique maximizing ideal is \(J^{n/2+1}\); for odd \(n\ge5\), the two choices are \(J^{(n+1)/2}\) and \(J^{(n+3)/2}\). At \(n=3\), only \(J^2\) retains the ordinary line. At \(n=2\) the two optimal ideals are \(J,J^2\), the former using the ordinary line and the latter not. This classifies the one-step chart only, not arbitrary integral detector lattices.
+
+## Outside the one-step chart: the exact invariant-glue optimum is half the detector
+
+Allow arbitrary stable lattices in the same minimal rational plus detector. The maximum possible common invariant dimension in their mod-2 reduction is **\(2^{n-1}\)**. This exceeds the one-step optimum once \(n\ge4\). With protected glue it gives \(2^{n-1}\) independent central displacements at the same sharp total rank. The upper bound here is for **invariant** gluing; it does not bound arbitrary nontrivial glue modules.
+
+For the upper bound take a translation and its paired sign generator. Their product \(h\) squares to the central element, hence acts on the rational detector with \(h^2=-1\). Any stable detector lattice is therefore a torsion-free module over the DVR \(\mathbb Z_2[i]\), with \(i\) acting by \(h\). It is free of rank \(2^{n-1}\). On each copy of this ring modulo 2, multiplication by \(i\) has one fixed direction (one Jordan block of length two). Common invariants are contained in this fixed space, giving the bound.
+
+Here is a matching lattice, requiring several binary depths rather than one. Write the integral translation group ring in the basis \(y_S=\prod_{i\in S}(1+g_i)\), so \(y_i^2=2y_i\). A sign generator sends its \(y_i\) to \(2-y_i\) and leaves other variables fixed. For \(d=|S|\) put \(a(d)=\lfloor(n-d)/2\rfloor\), and define the lattice with basis
+\[
+ e_S=2^{a(|S|)}y_S .
+\]
+The adjacent values of \(a\) decrease by either zero or one, so the lattice is stable under both translations and signs. More explicitly, a translation difference in direction \(i\notin S\), mod 2, sends \(e_S\) to \(e_{S\cup\{i\}}\) exactly when \(a(d)=a(d+1)\); for \(i\in S\) it is zero. A sign difference in direction \(i\in S\) sends \(e_S\) to \(e_{S\setminus\{i\}}\) exactly when \(a(d-1)=a(d)+1\); when \(i\notin S\) it is zero. For each generator these nonzero arrows have distinct targets. Both kinds vanish on \(e_S\) precisely for
+\[
+                         |S|\equiv n\pmod 2 .
+\]
+There are \(2^{n-1}\) such basis vectors. The central scalar still acts by \(-1\); glue this full invariant space into the protected coarse subspace, which has dimension at least \(2^{n-1}\) for \(n\ge2\). At \(n=1\) the known rank-seven \(D_8\) model supplies the single direction.
+
+Thus one-step detector geometry reads the width of a Boolean antichain plus the ordinary line; multi-step integral depths can instead read an entire parity class. Neither conclusion makes any claim about analytical absolute-shtuka coefficients.
