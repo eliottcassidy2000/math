@@ -1,6 +1,6 @@
 # Erdős #50: the sharp prime-tail cutoff in the critical window
 
-**Proved.** The discarded totient tail has an all-orders logarithmic saddle expansion, which decides the old unresolved leading cutoff \(A=1/2\) and its first three correction scales. Conditioned on exceeding the threshold, it gets its mass from a prime band of relative width \(1/(2\log\log P)\), with an exponential location profile at that scale. These statements refine [the first-order cutoff](erdos50_sharp_tail_cutoff_erdos_20261210.md); they do not resolve the derivative question in [Erdős #50](https://conjectures.io/problems/erdos50-erdos-50).
+**Proved.** The discarded totient tail has an all-orders logarithmic saddle expansion, which decides the old unresolved leading cutoff \(A=1/2\) and its first three correction scales. Conditioned on exceeding the threshold, it gets its mass from a prime band of relative width \(1/(2\log\log P)\), with an exponential location profile at that scale. These statements refine [the first-order cutoff](erdos50_sharp_tail_cutoff_erdos_20261210.md); an exact saddlepoint prefactor and conditional overshoot law are also obtained. They do not resolve the derivative question in [Erdős #50](https://conjectures.io/problems/erdos50-erdos-50).
 
 Let \(B_p\) be independent Bernoulli variables of parameter \(1/p\), \(a_p=-\log(1-1/p)\), and \(R_P=\sum_{p>P}a_pB_p\). Put \(L=\log P\), \(\ell=\log L\), \(m=C L/\ell\), and \(X_P=PR_P\), where \(C\) can vary in a fixed compact subset of \((0,\infty)\). Define \(u_0>1\) by
 \[
@@ -66,3 +66,36 @@ In the finite-prime derivative test, take \(H=\log(1/h)\), \(J=\log H\), \(y=h/\
 | \(1/2+1/(4J)+1/(8J^2)+f/J^3\) | \(f>3/32\) | \(f<3/32\) |
 
 In particular \(A=1/2\) fails: the ratio grows as \(\exp((1/2+o(1))H/J)\). These are thresholds for discarding the entire upper-tail event in the coupling, not lower bounds on errors of every possible approximation. Above the cutoff the same four weighted finite-subset tests from the first-order note apply. Proving they converge to a positive finite number at some individual \(x\) is still the open step.
+
+## 4. Exact prefactor and conditional overshoot
+
+With the **exact** \(u_*\) and \(\sigma^2=K''(u_*)\sim m\), a local approximation improves the logarithmic saddle calculation:
+\[
+ \Pr(X_P\ge m)\sim \frac{\exp(K(u_*)-u_*m)}{u_*\sigma\sqrt{2\pi}} .
+ \tag{2}
+\]
+Conditioned on \(X_P\ge m\), the variable \(u_*(X_P-m)\) converges in law to an exponential variable of mean one. The same prefactor holds for strict exceedance. It is important to keep the exact cumulant in the exponential of (2): fixed-order truncations in (1) do not in general have \(o(1)\) logarithmic error.
+
+Let \(q_p=e^{u_*b_p}/(p-1+e^{u_*b_p})\) be the tilted success probability and \(\chi(t)\) the characteristic function of \(X_P-m\) under the tilt. Independence gives
+\[
+ |\chi(t)|\le
+ \exp\left(-\sum_{p>P}q_p(1-q_p)(1-\cos(t b_p))\right).
+\]
+Use just the primes where \(0\le v=u_0(1-P/p)\le1\). In this band \(b_p=1-v/u_0+O(P^{-1})\) and \(q_p(1-q_p)\asymp e^{u_*}/P\). For raw frequencies \(|t|\le1/2\), this bounds \(|\chi(t)|\le e^{-c m t^2}\). For \(1/2\le |t|\le m/\sigma\), the same effective prime number theorem, now on the endpoint band, gives a lower bound for the damping sum of
+\[
+ c m\int_0^1 (1-\cos(t-tv/u_0))\,dv-o(m/u_0^2).
+\]
+To check the uniformity, replace \(b_p\) by \(P/p\) in the cosine at cost \(O(m|t|/P)\). Partial summation on the band costs at most \(O(e^{-c'\sqrt L}e^{u_*}(1+|t|))\) when replacing the unweighted prime count with the integral and multiplying by its lower weight bound \(c e^{u_*}/P\); these errors are negligible here. The integral is bounded below by \(1-\left|\sin(t/(2u_0))/(t/(2u_0))\right|\), which is at least a constant times \(\min(1,t^2/u_0^2)\). Hence the high raw frequency range has bound \(e^{-c m/u_0^2}\). The varying prime weights kill the possible near-integer harmonics; using a lattice count of selections alone would not suffice.
+
+Here is the needed small-interval estimate. Put \(Z=(X_P-m)/\sigma\) under the tilted law, let \(\kappa_3=K'''(u_*)\), and let \(\Phi,\phi\) be the standard normal CDF and density. For raw frequencies \(|t|\le1/2\), the centered tilted log characteristic function is
+\[
+ -\tfrac12\sigma^2t^2+\kappa_3(it)^3/6+O(m t^4).
+\]
+Indeed \(\sup q_p=o(1)\), \(b_p\le2\) and \(\sum q_p b_p^j=O(m)\) for \(j=2,3,4\) by the variance estimate. Each fourth derivative of a Bernoulli log characteristic factor is \(O(q_p b_p^4)\) in that range. Thus on normalized frequencies \(|\xi|\le m^{1/12}\) the characteristic function differs from \(e^{-\xi^2/2}(1+\kappa_3(i\xi)^3/(6\sigma^3))\) by \(O(e^{-c\xi^2}(\xi^4+\xi^6)/m)\). On \(m^{1/12}\le|\xi|\le m\) the two frequency bounds above make the smoothing integral negligible. [Esseen's smoothing inequality](https://archive.ymsc.tsinghua.edu.cn/pacm_paperurl/20170108203120822391654), with normalized cutoff \(m\) and the differentiable signed Edgeworth comparison, yields
+\[
+ \sup_z\left|\Pr_*(Z\le z)-\Phi(z)
+   -\frac{\kappa_3}{6\sigma^3}(1-z^2)\phi(z)\right|=O(1/m).
+\]
+The comparison has uniformly bounded derivative and the correct limits 0 and 1. The error is \(o(1/(u_*\sigma))\), unlike a plain order-\(m^{-1/2}\) normal approximation.
+
+For fixed \(a\ge0\), integrate \(e^{-u_*\sigma z}{\bf1}_{\{u_*\sigma z>a\}}\) against this CDF. Its total variation is at most two, so the CDF error contributes \(O(1/m)\). The Gaussian contribution is asymptotic to \(e^{-a}/(u_*\sigma\sqrt{2\pi})\); the Edgeworth derivative contributes \(O(1/(\sqrt m\,u_*\sigma))\). Undoing the tilt gives (2) at \(a=0\) and a factor \(e^{-a}\) for the threshold \(m+a/u_*\). The CDF error also bounds any atom by \(O(1/m)\) under the tilt, so either threshold convention gives the same leading term.
