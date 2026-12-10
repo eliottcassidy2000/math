@@ -12,7 +12,7 @@ In the mixed radix product, a sum value determines one unordered pair of labels 
 
 There can be at most k components and at most floor(r/2), since each nonloop component has at least two vertices. The bound is attained: for r≥2k use k disjoint simple edges. Otherwise start with floor(r/2) edges on disjoint label pairs and double as many as necessary. If k=r is odd, doubling all pairs falls one short, so put a loop on the unused label. All configurations respect the edge labels, so this proves the exact cap.
 
-For marked cubes, each palette duad uses the endpoint difference in its axis. Mixed radix separation and uniqueness of Sidon differences force a cube with those steps to use exactly those two labels per coordinate. Its corners all belong to the set exactly when no label occurs in two chosen duads. Thus the marked hyperedges are exactly the cap-saturating sums when r≥2k, and their number is (r)_(2k)/2^k.
+For marked cubes, each palette duad uses the endpoint difference in its axis. Mixed radix separation and uniqueness of Sidon differences force a cube with those steps to use exactly those two labels per coordinate. Its corners all belong to the set exactly when no label occurs in two chosen duads. Thus the marked hyperedges are exactly the cap-saturating sums when k≥2 and r≥2k, and their number is (r)_(2k)/2^k.
 
 ## Exact histogram by a bivariate series
 
