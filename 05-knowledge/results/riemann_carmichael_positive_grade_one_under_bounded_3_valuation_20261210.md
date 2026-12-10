@@ -64,3 +64,21 @@ for(const [seeds,high,expected] of [[[7n,13n],false,4096],[[7n,19n],true,6138]])
 }
 
 ~~~
+
+## The same lists obstruct uniqueness of the minimum at the marked cusp
+
+The preceding theorem needs no uniqueness. If uniqueness is assumed, a stronger conclusion is available in three marked cases, **even if grade-one moves are present**. For a uniquely minimizing odd preimage \(m\) the following are necessary:
+
+| Marked minimum | Necessary \(v_3(D)\) |
+|---|---:|
+| \(v_3(m)=2,\ 13\mid m\) | at least 4099 |
+| \(v_3(m)=3,\ 7\mid m\) | at least 13 |
+| \(v_3(m)=3,\ 7\cdot13\mid m\) | at least 8198 |
+
+In particular the marked \(7,13\) cusp of small 3-valuation is ruled out as a **unique minimum**, not just repaired by an insertion.
+
+Here replace a grade-one insertion by a grade-zero exchange. If \(3^{t+1}\parallel m\), with \(t=1\) or 2, and \(\ell=1+2\cdot3^t\prod_{q\in B}q\) is absent, remove the **entire** \(3^{t+1}\), divide by one copy of each squared parent \(q\), and insert \(\ell\). The denominator of the totient ratio is \(\phi(3^{t+1})\prod q=2\cdot3^t\prod q\), exactly \(\phi(\ell)\). Thus absence contradicts uniqueness. If \(\ell\) is already present, a lone copy is still impossible by cheaper deletion, just as above.
+
+For \(t=1\) the empty parent list forces 7, and 13 is assumed selected; its exponent is at least two by cheaper deletion. The original low branch applies unchanged, now by neutral exchanges. For \(t=2\) the empty parent list forces 19; 7 is assumed selected. Both are squared. Four further exact primes using only the 18-multiplier are 127, 2287, 304039 and 4865232079, with parent sets \(\{7\},\{127\},\{7,19,127\},\{7,127,304039\}\) respectively. These add eight to the seed valuation 5. With 13 also selected and squared, the same deterministic search certifies 4096 children using only 18, adding 8192 to the seed valuation 6.
+
+**Replay modification.** Within the exact generator above replace its multiplier array `high?[6n,18n]:[6n]` with `high?[18n]:[6n]`. The original low branch still gives 4096 children. Calling `force([7n,19n],3,4,true)` gives the four listed primes, and `force([7n,19n,13n],3,4096,true)` gives 4096 children. All parents and factors are verified exactly as before. The marked case with \(13\mid D\) but \(13\nmid m\) is not covered by the first or last row merely from that divisibility of \(D\).
