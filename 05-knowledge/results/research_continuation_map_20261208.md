@@ -184,3 +184,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Reciprocal budget forces a Pick witness for any Artin failure](artin_pick_reciprocal_budget_linear_witness_all_failures_20261210.md): arbitrary spacing and an absorbed anchor bound give the matching linear block order.
 
 - [The lowest remote Pick energy converges to a finite Weil-window minimum](artin_remote_pick_budget_weil_time_window_limit_20261210.md): the archimedean log enforces frequency compactness; strict window positivity and negativity both transfer.
+
+- [The short Artin window has an exact rank-one parity correction](artin_short_time_window_archimedean_parity_rank_one_20261210.md): the universal log-Fourier form precedes the first prime delay, with a first correction proportional to the squared mean.
