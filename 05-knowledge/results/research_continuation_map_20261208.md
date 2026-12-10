@@ -809,3 +809,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Six-term MRB edge law and time-mixing split](mrb_zero_edge_six_terms_mixture_split_20261210.md): the moving Laplace transition gives explicit L log L and L coefficients; fixed-time and mixed negative log intensity first differ by L.
 
 - [Exact odd blue-sampling information lost by scores](metagraph_odd_score_information_loss_20261210.md): even the complete signed score profile and occupancy pattern loses 1/[2m(m−1)] at second order; a binomial posterior proves this at the exact lattice level, and a synthetic triangle readout restores the bias.
+
+- [Centered Pollock collisions with a common pair sum](pollock_centered_collision_equal_pair_sum_paucity_20261210.md): a shifted triple-product identity and gap factorization bound the entire marked integer sector by Oε(R^(3+ε)), including cases with no shared entries.
