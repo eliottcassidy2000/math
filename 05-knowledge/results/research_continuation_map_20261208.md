@@ -612,3 +612,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Full nonscalar torsion classes (December 10).** [Conjugacy-volume bound and independent deep congruence charts](paley_legendre_full_nonscalar_torsion_classes_20261210.md) (`ee796a65`): quarter-log depth for all nonscalar factors even without dropping full matrix classes.
 
 - **Actual geometric torsion class split (December 10).** [Fixed coarse double-coset table](paley_legendre_geometric_class_coarse_double_cosets_20261210.md) (`a176c00a`): mod-4 geometric class table with one extra norm digit for even trace; one ambient class splits into six in a single Legendre chart.
+
+- **Erdős #7, lone 11-square branch eliminated (December 10).** [Exact bank-113 shallow certificate](erdos7_lone_eleven_unrestricted_excluded_131_20261210.md) (`8b1c9a26`): v₃≤2 and v₅≤1 force 49 or two squared primes through 113, with unrestricted 11-depth and later primes.
