@@ -1,4 +1,4 @@
-# Twenty-two is optimal among three-field-line blockers of the 8-cube
+# Twenty-two is optimal among whole-field-line blockers of the 8-cube
 
 Euler's three-line trusted set has 22 points and meets every plane box on $\mathbb F_8^3$. Here is a structural lower bound in exactly that design class; it does not settle the unrestricted 19–22 gap.
 
@@ -6,4 +6,4 @@ Euler's three-line trusted set has 22 points and meets every plane box on $\math
 
 **Three lines.** Two distinct $\mathbb F_q$-lines intersect in at most one point. If three distinct lines have a union smaller than $3q-2$, each pair must intersect and the three pairwise intersections must be distinct. They are the vertices of a triangle and their three lines lie in its affine plane. The affine-span condition rules this out. Using at most two distinct lines cannot cover either: their binary affine span has dimension at most $2s+1<3s$ for $s\ge2$. Thus every successful blocker formed by three whole field lines has at least $3q-2$ sites, and Euler's example attains this exactly at $q=8$.
 
-The 19–22 unrestricted gap is therefore not a matter of choosing better directions or offsets for the three rails. To improve 22 one must leave the whole-three-line model, or use an essentially different higher-line union or partial-line marking.
+Four distinct whole lines already give at least $4q-6=26$ sites at $q=8$, by subtracting at most one per pair. A union of more lines contains such a four-line subunion. Thus 22 is the minimum among **all unions of whole field lines** at $q=8$. The unrestricted 19–22 gap needs partial-line marking or another change of geometry.
