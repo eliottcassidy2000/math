@@ -214,3 +214,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Open tournament ports use signed Pfaffian matching products](tournament_open_port_pfaffian_cofactor_matching_products_20261210.md): the port cofactor ledger retains exact orientation information and composes across a two-block cut.
 
 - [Signed tournament ports truncate at fixed binary precision](tournament_signed_open_ports_binary_factorial_truncation_20261210.md): factorial contraction gives the exact universal bit on orders one above powers of two.
+
+- [Endpoint chain insertion splits off an exact integer Smith block](tournament_endpoint_chain_insertion_smith_block_theorem_20261210.md): the old endpoint matrix persists with k new copies of the end-count invariant, over every modulus.
