@@ -21,7 +21,7 @@ For \(F(x)=c x^3+e x\), with nonzero integer \(c,e\), write \(F(A)=tF(B)\), \(A=
 \[
 cRg^2=e(u-tv),\qquad R\mid e(t^3-t).
 \]
-Indeed \(R\mid e(u-tv)\); cube that congruence in the form \(eu\equiv etv\), or use \((u-tv)(u^2+utv+t^2v^2)=u^3-t^3v^3\) to derive \(R\mid e(t^3-t)v^3\), then \(\gcd(R,v)=1\). For \(t>1\) a positive solution has \(R\ne0\), since \(R=0\) would force both \(u/v=t^{1/3}\) and \(u/v=t\). The two solid families use \(c=1,e=-1\) (tetrahedral, using centered indices) and \(c=2,e=1\) (octahedral).
+Indeed \(R\mid e(u-tv)\); use \((u-tv)(u^2+utv+t^2v^2)=u^3-t^3v^3\) to derive \(R\mid e(t^3-t)v^3\), then \(\gcd(R,v)=1\). For \(t>1\) a positive solution has \(R\ne0\), since \(R=0\) would force both \(u/v=t^{1/3}\) and \(u/v=t\). The two solid families use \(c=1,e=-1\) (tetrahedral, using centered indices) and \(c=2,e=1\) (octahedral).
 
 For \(O_A=tO_B\), monotonicity and \(O_{tB}>tO_B\) give \(B<A<tB\), so \(R<0\). Check \(t=q\) directly by taking \((x,y)=(-u,v)\) in the coefficient-\(q\) table. For \(t=q^2\) take
 \[
