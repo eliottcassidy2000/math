@@ -57,3 +57,23 @@ Suppose an image word \(z\) of weight \(W\in[59,64]\) exists. Then \(Lz=\gamma\m
 k\ge\left\lceil W(W-1)/(58W-3250)\right\rceil.
 \]
 For \(W=59,60,61,62,63,64\) the right-hand side is respectively \(20,16,13,11,10,9\), each larger than \(W-56\). This excludes all six shells. The same inequalities allow \(W=65\) with \(k=8\) or \(9\); this argument does not decide that shell.
+
+## The weight-65 shell is also empty: saturation would give an 8-Moore subgraph
+
+Suppose \(W=65\) and scale \(Lz=\mathbf1\). The previous inequalities give \(8\le k\le9\). If \(k=8\), the pair inequality is equality because \(E=520\) and \(\binom{65}{2}=4E\). This would force \(e_S=0\) and every closed-neighborhood size to be 1 or 8. Then \(7\mid E\), false. Hence fix a center \(v\) with \(k_v=9\). The set \(T=S\setminus N[v]\) has exactly 56 points.
+
+Root the graph at \(v\); its 57 branches each consist of one neighbor \(u\) and its 56 leaves at distance two from \(v\). A vertex of \(T\) covers exactly one leaf (in its closed neighborhood) in **each** fixed branch: in its own branch it covers itself, and in every other branch the unique length-two path to that branch's parent gives its one neighbor there. A leaf has no neighbor in \(N[v]\) other than its parent.
+
+For any branch whose parent \(u\notin S\), the residual \(y=z-Le_v\) has value \(1\) at \(u\). Each of the 56 leaves must be covered by \(T\): an uncovered leaf has \(y=0\), and its only support neighbor would be \(u\), impossible. The 56 covers are therefore bijective. If a point of \(T\) is in this branch, its equation \(Lz=\mathbf1\) gives \(2z_x=1\); if it is outside this branch, the leaf it covers gives \(-z_x=1\). There are at least 48 such branches. Comparing two of them shows that **no** point of \(T\) lies in any of those branches, and all points of \(T\) have value \(-1\).
+
+The points of \(T\) cannot all lie in one branch. Otherwise they comprise all 56 leaves of that branch, and their covers in any other branch are bijective: no leaf in another branch can have two neighbors from a common branch, by the absence of a four-cycle. At an occupied parent in another branch (there are at least eight occupied parents altogether), a leaf equation would then force its parent value to be zero. Thus \(T\) meets at least two branches. Now take any occupied parent \(u\) and its leaves. If the covers in this branch are bijective, at least one outside point of \(T\) covers a leaf, again forcing \(z_u=0\) since that point has value \(-1\). The covers cannot be bijective, so some leaf is uncovered, forcing \(z_u=-1\).
+
+If \(v\notin S\), its nine neighbors in \(S\) all have value \(-1\), and \(Lz(v)=9\ne1\) mod 5. Thus \(v\in S\); its eight neighbors in \(S\) give \(2z_v+8=1\), i.e. \(z_v=-1\) too. The entire word is now \(-\mathbf1_S\).
+
+For this constant-valued word, the support degrees are 3 or 8, while outside closed-neighborhood sizes are 1 or 6, by \(Lz=\mathbf1\) and \(k=9\). Let \(a\) count support degrees 8 and \(b\) count outside sizes 6. The incidence excess is \(520=195+5a+5b\), so \(b=65-a\). The closed-neighborhood pair count gives
+\[
+2080+(195+5a)/2=6(65-a)+36a+15b,
+\]
+whence \(a=65\). Thus the induced subgraph on \(S\) is 8-regular with girth at least five on \(65=8^2+1\) vertices. Its disjoint two-step branches exhaust all vertices, forcing diameter two. Its adjacency eigenvalues off the constants must then solve \(x^2+x-7=0\); their equal multiplicities (by irrational conjugacy) sum to 64, but the trace would be \(8-32\ne0\). Contradiction.
+
+**The next possible image weight after 58 is at least 66.** This holds conditionally on existence of the Moore graph and supplies no conclusion about weight 66.
