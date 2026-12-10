@@ -36,3 +36,11 @@ An independent labeled census gives the following fixed divisors on the **strong
 - order 6: fixed divisors \(1,3,9\), on \(17280,4080,960\) boards respectively. Thus the full \(3^2\) is possible at the two-orbit order \(6=3+3\), but the full 5 is not at \(6=5+1\). The masks \([32,9,3,5,15,30]\) give a strong gcd-9 witness with \(H=27,P_2=288\).
 
 The census counts induced paths by endpoint subset DP, obtains \(P_k\) by repeated ordered subset convolution, and checks only \(k\le n\): the polynomial has degree n and value zero at k=0, so finite differences determine all later evaluations integrally. These are finite cases, not a classification of all two-orbit orders.
+
+## Two regular blocks: a quadratic interface condition
+
+Let the two block sizes be odd \(u=p^\alpha,\ v=p^\beta\) with \(\alpha,\beta\ge1\), put \(P=p^{\min(\alpha,\beta)}\), and assume both induced blocks are regular. For each vertex y in the second block let \(a_y\) count its wins against the first; for each vertex x in the first block let \(b_x\) count its wins against the second. If the full \(p^{v_p((u+v)!)}\) fixed divisor survives the joining, then
+\[
+ \sum_y a_y^2+\sum_x b_x^2\equiv0\pmod P.
+\]
+Indeed for \(n=u+v\), the \((E_{r-1})\) coefficient in the same basis is divisible by P, since \(n-1\) is a unit and \(P\mid n\). Therefore the coefficient of \(k^{n-2}\) must match \(-n(n-1)(n-2)/24\) modulo P. The two within-block contributions are \([u(u^2-1)+v(v^2-1)]/12\) for twice the triangle count. Their sum with \(n(n-1)(n-2)/24\) is exactly \(n(u^2+v^2-n)/8\), which vanishes modulo P even at p=3. The cross-block contribution to twice the triangle count is \(\sum_y a_y(u-a_y)+\sum_x b_x(v-b_x)\), by regularity as before. The linear terms are divisible by P and leave the asserted quadratic condition. It constrains both sets of cross degrees simultaneously; it is not a sufficient strongness or divisibility criterion.
