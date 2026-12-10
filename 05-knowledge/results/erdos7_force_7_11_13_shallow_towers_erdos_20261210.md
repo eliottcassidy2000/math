@@ -60,9 +60,9 @@ from stage J+1 to stage j is at most (log m/log b)^15 by
 integral comparison of Σ1/(m log m). Sum the resulting bound
 on m^(−3)(log m)^12 using the integral from b to infinity,
 and use (log b+u)^12≤(log b)^12 exp(12u/log b) after substituting
-m=b exp(u). This yields the stated tail estimate, which decreases
-when log b is replaced in the denominator by its lower bound ℓ
-in the sense that the resulting bound is weaker but still valid.
+m=b exp(u). This yields the stated tail estimate. Replacing log b by its
+lower bound ℓ makes the denominator smaller and gives the valid
+weaker upper bound used in the certificate.
 The integer sieve gives b=9591 and e^9<(11/4)^9<b.
 
 ## Exact reproduction
