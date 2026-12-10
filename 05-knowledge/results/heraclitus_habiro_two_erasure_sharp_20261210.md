@@ -32,4 +32,4 @@ In the positive case the choices span $\ker H$ and are even because of the first
 
 ## 3. Sharpness
 
-Two erasures force the check labels for the image of the coefficient matrix to be nonzero and pairwise distinct. Thus $N\le2^s-1$ for check dimension $s=N-D$. In the positive case the all-one check is available, restricting all labels to one affine hyperplane and giving $N\le2^{s-1}$. These are the corresponding lower bounds. The argument above does not settle the smaller-axis cases or protection against three or more erasures.
+Two erasures force the check labels for the image of the coefficient matrix to be nonzero and pairwise distinct. Thus $N\le2^s-1$ for check dimension $s=N-D$. In the positive case the all-one check is available, restricting all labels to one affine hyperplane and giving $N\le2^{s-1}$. These are the corresponding lower bounds. The positive construction also protects against **three** erasures at that same optimal budget: an even code without weight 2 has no weight below 4. The argument does not settle the smaller-axis cases, three erasures with odd columns, or four or more erasures.
