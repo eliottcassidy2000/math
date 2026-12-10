@@ -17,3 +17,24 @@ For the shifted charts there is also a direct local explanation. In characterist
 Let \(g=\begin{pmatrix}a&b_0\\c&d_0\end{pmatrix}\bmod2^m\) be nonscalar mod \(2^d\), and use any lift to \(\mathrm{GL}_2(\mathbb Z_2)\). On the four-dimensional matrix space the commutator map \(Y\mapsto gY-Yg\) has rank two over \(\mathbb Q_2\). Its two nonzero elementary divisors have total valuation at most \(2(d-1)\): according to which of \(b_0,c,a-d_0\) has valuation \(<d\), an appropriate \(2\times2\) minor has determinant \(b_0^2,\ \pm c^2\), or \(\pm(a-d_0)^2\). Consequently the number of matrices \(I+2^bY\bmod2^m\) commuting with \(g\) is at most \(2^{2(m-b)+2(d-1)}\). This is a group, and its determinant image contains all squares of scalars in \(1+2^b\mathbb Z_2\), at least \(2^{m-b-1}\) units for \(m>b\). Its determinant-one part therefore has size \(O_d(2^{m-b})\). The full determinant-one congruence group has size \(2^{3(m-b)}\), so the class orbit under it has at least \(\gg_d 2^{2(m-b)}\) elements.
 
 In the product, conjugation independently in the \(k\) nonscalar factors gives \(|A|\gg_{b,d,r}2^{2km}\) detector outputs, with no change to the fixed marks. The geometric image has \(|H|\ll_r2^{3rm}\). In the [rank-weighted character bound](paley_legendre_growing_torsion_trace_independence_20261210.md), the normalized error before box smoothing is controlled by \(|H|/\sqrt{|A|p}\ll 2^{(3r-k)m}/\sqrt p\). The claimed threshold follows. Keeping the valuation bound \(d\) explicit gives an additional factor at most \(2^{kd}\) in this last bound when visible nonscalarity itself is allowed to drift with \(p\).
+
+## Exact orbit size, including near-scalar depth
+
+Let \(t\le m\) be the largest scalar depth, and \(n=m-t\). If \(n\le b\), the orbit under \(\Gamma(2^b)\) is a singleton. Otherwise write \(g=aI+2^t B\), so \(B\bmod2\) is nonscalar. Then the exact orbit size under \(\Gamma(2^b)\) is
+\[
+ \boxed{\quad 2^{\,2(n-b)-\mathbf1_{\operatorname{tr}B\equiv0\bmod2}}.\quad}
+\]
+This computes the additional parity bit in the conjugacy cost, not merely a valuation bound.
+
+To prove it, reduce to conjugating \(B\) mod \(2^n\). A nonscalar two-by-two matrix over \(\mathbb F_2\) admits a cyclic vector: otherwise all three lines would be invariant and the matrix would be scalar. Lift that vector; together with its image under \(B\) it forms a basis. The full commuting algebra at any lifted modulus is therefore exactly the rank-two bank \(\langle I,B\rangle\). Within level \(b\), a commuting matrix is \(I+2^b(uI+vB)\), with \(u,v\bmod 2^{n-b}\). Its determinant-one equation is
+\[
+ 2u+T v+2^b(u^2+Tuv+\Delta v^2)=0
+          \pmod {2^{n-b}},\qquad T=\operatorname{tr}B,\ \Delta=\det B.
+\]
+If \(T\) is odd there is exactly one \(v\) for each \(u\), because the derivative in \(v\) is odd and the equation is linear mod 2. If \(T\) is even, divide by 2: there is now exactly one \(u\bmod 2^{n-b-1}\) for each \(v\), with two lifts in the original modulus. Thus the stabilizer has size \(2^{n-b+\mathbf1_{2\mid T}}\). Dividing \(2^{3(n-b)}\) by this stabilizer proves the formula. The parity of \(T\) is independent of the choice of \(a\), since changing its lift changes \(B\) by a scalar. Direct enumeration verified 18 cases at congruence levels \(n=3,4,5\) with \(b=2\).
+
+For fixed \(r,b\), this identifies the actual size of a full joint geometric conjugacy class up to bounded factors: the deep product congruence group has bounded index. If \(t_i\) are the scalar depths, the character error on the full class before smoothing is bounded by
+\[
+ \ll_{r,b}\frac{2^{\,2rm+\sum_i t_i}}{\sqrt p}.
+\]
+This may be written \(2^{rm+\sum_i(m+t_i)}/\sqrt p\), an explicit cost in terms of the [trace digits \(m+t_i\) forced by a full class](https://app.slack.com/archives/C0CR5PHT4LR/p1796903301391939). The forced digit bound is arithmetic; the extra \(rm\) here is the character-estimate budget, not a further congruence on the trace.
