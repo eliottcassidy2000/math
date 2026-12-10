@@ -30,3 +30,12 @@ For the lower census choose Y=(log X)^(θ+ε), with θ+ε<1. The product from th
 To hit a particular positive limiting pair with xy<C_×, instead use Y=(log X)^θ, split to target xℓ^(2a) and yℓ^(2(1−a)), and impose that neither rail occurs for Y<p≤c log X. This is possible since two residue classes leave other choices at each such prime. For xy=C_× use all primes up to c log X and split directly. In either case the completed modulus is X^(c+o(1)); take fixed c<1/120. Each progression has many more representatives in the dyadic interval than the analytic error set. Beyond c log X all further bonuses are o(1) uniformly, as above. The finite bank errors and the greedy splitting error can be made arbitrarily small before taking X large. This proves the limiting-pair assertion in each dyadic interval and yields the sharp balanced maximum by the product bound.
 
 This describes actual weighted representations on the controlled set. It neither bounds the exceptional targets' counts nor establishes pointwise four-summand universality.
+
+
+## Stability on the frontier
+
+For any fixed c>0, a sequence of controlled targets reaches product ratio C_× if and only if both:
+1. at every fixed prime its joint local product tends to that prime's joint maximum;
+2. among primes p≤c log X, those assigned to neither rail have total reciprocal weight o(1).
+
+Indeed logarithmic local deficits Δ_p=log M_p−log(σ_(T,p)σ_(I,p)) are nonnegative. The product-to-record logarithmic deficit equals Σ_(p≤c log X) Δ_p+o(1), by the tail bound. On a sufficiently large prime missed by both rails, Δ_p=2/p+O(p^(−3/2)); on an assigned prime it is O(p^(−3/2)). Necessity follows by nonnegativity and the lower bound ≫1/p for each missed large prime. Sufficiency follows by splitting off a fixed finite bank, using its convergence, and taking the absolutely summable error beyond it to zero. On a sequence attaining the individual powers with positive finite constants, the two rail reciprocal sums through c log X also have respective leading shares a log log log X and (1−a) log log log X. Thus near-optimality does not require the exact same primorial at every height, but it cannot leave a positive reciprocal-prime mass unassigned.
