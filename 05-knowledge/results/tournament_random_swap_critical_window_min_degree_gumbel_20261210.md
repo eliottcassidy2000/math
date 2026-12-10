@@ -37,3 +37,11 @@ In the displayed window one has \(p_n-1/2=\Theta(\sqrt{\log n/n})\). Here are th
 Let \(Z_n\) count vertices of degree at most \(r-1\). For any fixed \(\ell\) selected vertices, condition on all edges inside that set. Their remaining degrees are independent binomials with \(n-\ell\) trials; the internal conditions move the cutoffs by at most \(\ell-1\). Thus the joint probability of \(\ell\) low degrees is \((1+o(1))(\lambda/n)^\ell\) uniformly over those internal edges. The factorial moments give \(Z_n\Rightarrow\operatorname{Poisson}(\lambda)\). Finally the expected number of vertices with degree between \(r\) and \(r+10m-1\) is \(o(1)\), by the relative tail comparison for the logarithmic shift. The two events in the stencil sandwich therefore differ with probability \(o(1)\), and both have limiting probability \(e^{-\lambda}\).
 
 This transfers the entire min-degree window to the integer lattice. The local Smith certificates are used unchanged; what disappears is the artificial cost of a union bound over large partitions.
+
+## 3. A process-level bound after the last deficient vertex
+
+Give every possible edge an independent uniform arrival time in \([0,1]\), and write \(\tau_r\) for the hitting time of minimum degree \(r\) and \(\tau_{\rm lat}\) for recovery of the integer lattice. With high probability
+\[
+ 0\le \tau_{\rm lat}-\tau_r=O(\log n/n),
+\]
+and only \(O(n\log n)\) new edges arrive between those two events. Indeed the uniform logarithmic-pool event already holds at fixed time \(0.49\) and is increasing. The fixed-probability degree bounds put \(\tau_r\) between \(0.49\) and \(0.51\) with high probability. For \(h=K'\log n/n\), a grid of spacing \(h/3\) ensures that every interval of length \(h\) in that region contains a whole grid cell. On each cell and each vertex, a binomial Chernoff bound gives at least \(10m\) incident arrivals for sufficiently large \(K'\), uniformly by a union bound over vertices and \(O(n)\) cells. Therefore minimum degree at least \(r+10m\) holds by time \(\tau_r+h\). The stencil then applies. The same grid and an upper Chernoff bound over all edges show that any such interval has at most \(O(n\log n)\) arrivals. The deterministic coordinate obstruction gives the lower bound. This does not claim equality of the two hitting times, but the possible lag is negligible on the Gumbel scale.
