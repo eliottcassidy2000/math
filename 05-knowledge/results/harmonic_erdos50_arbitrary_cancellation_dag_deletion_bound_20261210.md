@@ -28,3 +28,18 @@ Multiplying by the candidate count and the residual neighborhood mass gives
 Summing over dyadic M≥P and the finitely many r-edge DAG shapes proves the theorem. Multiple possible embeddings only overcount the selected event. The leverage is that incoming edges become one product in a denominator while every outward edge supplies one reciprocal factor. This is an exact comparison across all parents, rather than a case distinction by intersection shape.
 
 The same argument permits a condition on the retained prefix at primes ≤P (all marked sites are above P); keeping that observation cannot increase the unconditional upper bound. To turn the result into a local law one still needs arithmetic control on the surviving smooth denominator packets, including those with no marked cancellation at all.
+
+## Track lost labels rather than all arrows: a sharper polylogarithmic cutoff
+
+[Euler's uniform graph count](https://app.slack.com/archives/C0CR5PHT4LR/p1796890912504579) allows r to grow and bounds the full arrow count above powers of log Y. If the observable is the reduced denominator, select just one outgoing edge for each of r distinct cancelled prime labels. The witness graph now has outdegree at most one and no cycle; it is a forest of trees oriented to their sinks. The number of unlabelled such shapes with ≤2r vertices is at most C^r, not (Cr)^r: reverse the arrows, adjoin a superroot, order the children in any way, and bound by the number of plane rooted trees on ≤2r+1 vertices. Distinguish the smallest prime by at most a further factor 2r. No ordering of the other labels is needed in the deletion proof.
+
+The centered residual bound costs O_(t,I)(r/M), valid whenever r≪_t P (so the centered neighborhood is within the assumed slope range). The odds estimate costs at most C^r with geometric dyadic summation, and there are still ≤r multiplier harmonic sums. Thus, with a change in the absolute exponential constant, the mass of landings with at least r **lost labels** above P is
+    O_(t,I)(r (C log Y)^r [P^(-r-2)+hP^(-r)]).
+In particular this goes to o(h) for P=(log Y)^K with any K>1 and r=ceil(c log Y/log log Y) whenever c>1/(K−1). This improves the cutoff for denominator labels, not the arrow count.
+
+## A weighted restriction on the denominator factor actually removed
+
+For a forest witness with r cancelled labels, the product D_selected of those r source primes appears explicitly as the outgoing-edge factor in the odds ledger. If we require D_selected≥D, bound it by D^(-1) without symmetrizing it to M^(-r). Only the root factors p_u^(-1) and the multiplier factors remain. For each frozen root pay a harmonic sum and keep the smallest prime's factor M^(-1). There are altogether at most 2r−1 frozen roots and multipliers. The candidate and residual factors then give
+    Pr(A, some r cancelled labels above P have product ≥D)
+      ≪_(r,t,I) (1+log Y)^(2r−1) D^(-1) [P^(-2)+h].
+This is an independent upper bound to be intersected with the unweighted r-edge bound. For fixed r and P=Y^α with 0<α<1/2, a product ≥Y^(1−2α+ε) occurs on o(h) landing mass. It constrains highly uneven losses of denominator size, a case the threshold on the number of lost labels alone does not distinguish. No claim that all removed factors together satisfy the bound for r growing arbitrarily fast is needed.
