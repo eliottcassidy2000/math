@@ -20,13 +20,13 @@ To prove this, write \(\binom{|u|}{s}\) as the number of unordered \(s\)-subsets
 
 ## 2. Exact weighted test from two marks onward
 
-Assume each rail has more than half its addresses present; in particular this holds in the full comparison stability windows. For \(2\le b\le k-1\), the following are equivalent:
+Assume any two rail supports have sizes adding to more than |K|. It is enough that the **total** number of holes across all rails is less than |K|; no individual half-density requirement is needed. For \(2\le b\le k-1\), the following are equivalent:
 
 1. Some named \(b\)-mark weight ledger distinguishes the charts.
 2. Some character with \(\chi(h)=-1\) has at most \(b\) zero coefficients \(A_i(\chi)\).
 3. Some \(b\)-mark moment of order \(k-b\) distinguishes the charts.
 
-For sufficiency select \(b\) distinct marked rails covering all zero coefficients of such a character. The Fourier transform of \(F(x)-F(x+h)\) is \((1-\chi(h))\prod_{i\ \mathrm{unmarked}} A_i(\chi)\), so it is nonzero somewhere. Two chosen marked rails can supply any desired sum of addresses, since both supports exceed a half; fix arbitrary addresses in the other marked rails first. This realizes a nonzero moment in the formula above. For necessity, fix a character \(\chi\) in the linear functional defining a word. If \(\chi(h)=1\), nothing changes. Otherwise the shear changes the product constraint on the \(k\) signs for the \(k\) rail representatives. If there are more than \(b\) zero coefficients then some unmarked rail has zero coefficient; flipping its sign pairs the two constraints without changing the weight or the marks. This is true even with holes and even if a mark budget was spent on the base subspace or on repeat rail types.
+For sufficiency select \(b\) distinct marked rails covering all zero coefficients of such a character. The Fourier transform of \(F(x)-F(x+h)\) is \((1-\chi(h))\prod_{i\ \mathrm{unmarked}} A_i(\chi)\), so it is nonzero somewhere. Two chosen marked rails can supply any desired sum of addresses, since their support sizes add to more than \(|K|\); fix arbitrary addresses in the other marked rails first. This realizes a nonzero moment in the formula above. For necessity, fix a character \(\chi\) in the linear functional defining a word. If \(\chi(h)=1\), nothing changes. Otherwise the shear changes the product constraint on the \(k\) signs for the \(k\) rail representatives. If there are more than \(b\) zero coefficients then some unmarked rail has zero coefficient; flipping its sign pairs the two constraints without changing the weight or the marks. This is true even with holes and even if a mark budget was spent on the base subspace or on repeat rail types.
 
 In particular, at depth \(k-1\), the **first moment alone** reads any \(h\)-asymmetry of any rail, including in partially observed supports. Mark all other rails so their addresses sum to a point of asymmetry on the unmarked rail. This reads the difference of just two multiplicities, with the explicit factor \(-2^{r-k}\). If this never distinguishes, every rail is \(h\)-invariant and the shear can be implemented by a coordinate permutation.
 
