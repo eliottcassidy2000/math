@@ -41,3 +41,21 @@ for(const [depth,p,upper] of cases){
   if(actual!==upper||BigInt(actual)>=W)throw Error(JSON.stringify([depth,p,actual,upper]));
 }
 ```
+
+
+## Individually selected early distortion parameters
+
+The same certificate allows any fixed choice between zero and one-half for each distortion parameter. Using the following fixed early choices, with the old schedule everywhere else and the infinite tail unchanged, strengthens the result: in the lone-seven branch **31 is also compulsory with no cap on 7**, and **every prime through 43 is compulsory when v₇(Q)=2**. The two tighter bounds, for omissions of 31 in the uncapped case and 43 in the capped case, are 0.990310205 and 0.999813440 rounded upward. The selected schedule was found numerically but the values below are exactly replayed integers.
+
+```js
+const override={7:330,11:280,13:310,17:310,19:310,23:350,29:290,31:330,37:330,43:370,47:330};
+const fixed=p=>override[p]??schedule(p);
+const optimized=[[2,41,"995324087222185564135286"],[2,43,"999813439022723640322362"],[0,31,"990310204841332495403449"]];
+for(const [depth,p,upper] of optimized){
+  const caps={};
+  for(const q of primes)if(q>=11&&q<=131)caps[q]=1;
+  if(depth)caps[7]=depth;
+  const actual=run(p,caps,fixed)[3];
+  if(actual!==upper||BigInt(actual)>=W)throw Error(JSON.stringify([depth,p,actual,upper]));
+}
+```
