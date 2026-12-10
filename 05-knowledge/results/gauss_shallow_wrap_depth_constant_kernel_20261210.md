@@ -11,7 +11,7 @@ It converges absolutely. The exact residual variance when q→∞ through primes
     Var(C_max)/(Bq) − log(q/B)/(2Z) → C_* + D(B),
     C_* = γ/Z − ζ'(2)/Z² + (3 log 2−1)/(2Z) − 128/π⁴.
 
-In particular D(1)=−3/4+(1−log 2)/Z. Including zero wrap instead adds 1/B to the residual variance, while restricting to r>B subtracts 2B Σ_{n=B+1}^{2B} n^(-2). These boundary contributions survive the second moment but not the weak law.
+In particular D(1)=−3/4+(1−log 2)/Z. Sampling all q residues modulo q (including zero) instead adds 1/B; adding zero as one extra option to the shorter-wrap list adds 2/B. Restricting to r>B subtracts 2B Σ_{n=B+1}^{2B} n^(-2). These boundary contributions survive the second moment but not the weak law.
 
 ## Kernel and full depth expansion
 
