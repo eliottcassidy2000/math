@@ -15,7 +15,7 @@ The **exact additional gain** over the better proper orientation is
 \]
 For the network put source-to-\(x\) capacity \(h_x\) at positive sites, \(x\)-to-sink capacity \(-h_x\) at negative sites, and unit capacity in each direction along internal edges. A source side \(S\) has cut capacity \(\sum_{h_x>0}h_x-h(S)+|\partial_C S|\), giving the equality. Weighted edges simply replace cardinality by total boundary capacity.
 
-In particular a proper orientation is already globally optimal if and only if the positive boundary load can be routed to the negative boundary load through the active graph without exceeding edge capacity. The total component imbalance alone does not certify this. On the three-vertex path take \(h=(1,1,-2)\): each individual field is no larger than its active degree, and the total is zero, yet reversing the first two vertices gains one. This example is realizable as pinned neighbor counts by giving each site the requisite number and color of private fixed leaf neighbors. No greedy rule based only on pinned single vertices would find the gain.
+In particular a proper orientation is already globally optimal if and only if the positive boundary load can be routed to the negative boundary load through the active graph without exceeding edge capacity. The total component imbalance alone does not certify this. On the four-vertex path take \(h=(1,1,-1,-1)\): each individual field is no larger than its active degree, and the total is zero, yet reversing the first two vertices gains one. This example is realizable as pinned neighbor counts by giving each site the requisite number and color of private fixed leaf neighbors. No greedy rule based only on pinned single vertices would find the gain.
 
 If all boundary fields are scaled by \(\lambda\ge0\), the precise first defect threshold is
 \[
@@ -80,6 +80,13 @@ For disjoint supports of sizes \(a,b\), the unnormalized inner product is minus 
             -\sqrt{\frac{ab}{(d+1-a)(d+1-b)}}.
 \]
 Using all \(d\) rays only helps the ratio. At \(a+b=d\) the squared ratio is \(ab/(ab+d+1)\), maximized by the balanced split \(a=k,b=\ell\). The exact diameter follows by putting both extremal rays on the radius-\(R\) sphere. Their connecting segment has all generator coefficients positive at each interior point, hence those points have a unique nearest center. At the cutoff the open segment already has diameter one as a supremum, independent of tie-breaking.
+
+## 6. Reading odd-cycle packing in the double-cover residual
+
+In the field-free case of [Shannon's residual implication certificate](https://github.com/eliottcassidy2000/math/commit/6821290e6d2b95012b2007bd5cedd86c7d1d7f0c), an original odd cycle has a double-cover cycle of twice its length. Fix a vertex of the original cycle. Its two clone vertices split the lifted cycle into two edge-disjoint paths; each forces equality of the clone sides and thus contradicts their required inequality. Consequently any fractional odd-cycle edge packing \((\lambda_C)\), with \(\sum_{C\ni e}\lambda_C\le w_e\), gives two copies of its lower bound in the doubled residual objective. For each odd cycle use its two simultaneous witnesses with weight \(\lambda_C\); together they occupy each lifted edge of that cycle once, so capacity budgets remain valid even when original cycles share edges.
+
+In particular on an arbitrary edge-weighted **cactus** (each edge belongs to at most one simple cycle), the residual obstruction certificate is exact: charge each odd cycle its minimum edge weight, using the two witnesses for that cycle. Their doubled bound matches deleting a cheapest edge on every odd cycle, leaving a bipartite graph. This result is limited to the field-free certificate (boundary pins can change the residual capacities and require the terminal construction). It is complementary to the odd-cycle-transversal algorithm above: when the active graph is cactus-shaped, the certificate can close the gap directly without branching.
+
 ## Archive transfers
 
 - [Ferrers Smith recovery with one extra reservoir](https://github.com/eliottcassidy2000/math/commit/cae02d6fe5636b00d45bf78c76af8cebb83f88a5): the aggregate spectrum loses a parity direction unless the extra read is retained. Here the component sum predicts its preferred orientation, but only the cut-capacity profile detects an interior domain wall.
