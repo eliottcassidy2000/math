@@ -793,3 +793,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Three-view CM phase fields from Latin group tables](cm_ray_three_view_latin_abelianization_phase_20261210.md): exact component-incidence Smith kernel for common fields, and realizations where all pairwise overlap graphs and total degrees agree but three-way phase groups distinguish group abelianization.
 
 - [Last-two affine-ray views and complementary Smith modules](hilbert12_affine_plane_last_two_smith_20261210.md): omitting one direction removes q−1 full Smith factors and omitting two removes 2q−3; at phase order dividing q, exactly one shared phase survives in the two omissions. Three omitted field directions recover the additive table.
+
+- [Optimal affine-ray mark sets at the first surviving digit](affine_ray_first_digit_optimal_marks_20261210.md): exact pointwise lift via integer affine-line inversion; for every field plane of order q=p^k the degree loss reaches p^(q−1) precisely when the marks are a complete line in the omitted direction.
