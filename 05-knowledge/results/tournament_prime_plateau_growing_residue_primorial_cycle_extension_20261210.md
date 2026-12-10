@@ -44,3 +44,14 @@ For any minimizing profile with this \(h\), sort its actual nonrational degrees 
 Let \(A\) be the lcm of the chosen minority degrees. The lower inclusion gives all odd prime powers up to \((1-\delta)t\) except for the bounded initial range; the upper inclusion bounds \(A\) by the lcm through \((1+\delta)t\) times \(t^{O(1/\delta)}\). The prime number theorem in the Chebyshev form \(\log\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)\sim x\) now gives \(\log A\sim t\); the powers of two omitted from the lower inclusion cost only \(O(\log t)\). The comparison is uniform over all minimizers (first take \(\rho\to\infty\), then \(\delta\to0\)).
 
 Since a nonrational minority is present and all its degrees are \(<D\), the gcd of the whole mark degree list is one. The [exact minimum extension theorem](tournament_frobenius_hamilton_cycle_exact_minimum_extension_20261210.md) therefore makes the cycle extension the entire lcm, \(DA\). This proves the formula. The main structural feature is that the optimal completion does not use one large odd orbit: it buys as many distinct small closed points as the residue permits, with only an \(O(\log\rho)\) total slack after the cheapest such purchase.
+
+## Sharper form: a Chebyshev clock with a sublinear deterministic error
+
+In fact, if \(\psi(x)=\log\operatorname{lcm}(1,\ldots,\lfloor x\rfloor)\), then on the same high-probability event,
+\[
+ \log E_{\rm cyc}
+ =\log D+\psi(t)+O_q(\sqrt t\log(2t)),\qquad t=\log_q\rho.
+\]
+To see this, put \(e=e_k\). The mass of points in all odd degrees below \(e\) is \(\asymp_q q^{e-2}\) for large \(e\), and the inclusive mass is \(O_q(q^e)\). Since \(S_k\) lies between those bounds and \(w=S_k+O(t)\), it follows that \(e=t+O_q(1)\). Any degree \(d<e\) with \(I(d)>R\) must occur: losing all of its points would force \(I(d)\) replacements of degree at least \(e\), costing more than \(R\). This gives all odd degrees from \(O_q(\log(2t))\) to \(e-2\). Their lcm already gives \(\psi(e)-O_q(\log(2t))\), using the elementary Chebyshev bound on the omitted initial range and removing powers of two.
+
+For the upper bound, if \(j\) distinct selected degrees exceed \(e\), their excess above \(e\) alone costs at least \(2+4+\cdots+2j\), because all degrees are odd and every baseline degree is at most \(e\). Thus \(j=O(\sqrt t)\), and every such degree is \(O(t)\). Their total possible extra logarithmic lcm beyond \(\psi(e)\) is \(O(\sqrt t\log(2t))\). Finally the bounded shift from \(e\) to \(t\) changes \(\psi\) by \(O_q(\log(2t))\).
