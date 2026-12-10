@@ -168,3 +168,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [A positive-weight integer-area test equivalent to RH](riemann_one_sided_integer_area_positive_square_gate_weights_20261210.md): rational square-gate weights and either one-sided N^(5/4+ε) envelope after two explicit main terms.
 
 - [Positive rational linear-area RH test at square knots](riemann_linear_area_cube_gate_square_knot_test_20261210.md): switching to cube gates gives linear lag weights and a one-sided N^(1/2+ε) test.
+
+- [Rational power-knot test for a full Dirichlet character orbit](dirichlet_galois_orbit_rational_fourth_knot_norm_test_20261210.md): coordinate norms avoid trace cancellation, with O(m²) rational summands at m^(2ℓ) knots.
