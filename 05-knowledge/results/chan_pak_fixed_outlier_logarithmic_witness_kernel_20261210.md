@@ -8,6 +8,8 @@ More precisely, with \(L=\lfloor\log_2 H\rfloor\), retain at most
 \]
 vertices. This makes the fixed-k realizability question decidable by a finite search polynomial in the **numeric** target H; it does not claim polynomial time in the binary input length, or any coverage of all odd targets.
 
+> Follow-up: [the Busch-bound corollary](chan_pak_two_outlier_exact_capped_spectrum_1023_20261210.md#the-strongest-general-size-cap-here-follows-from-busch) improves the size cap to (k+\max(1,\lfloor3\log_3 H\rfloor)) when only H and the marked vertices must be kept. The direct word/window argument below explains the active-window structure without Busch's bound.
+
 ## Every exceptional view has only a short active window
 
 Order the backbone \(v_1\to v_2\to\cdots\). For each marked vertex b, write one bit per backbone vertex, with bit 1 when that vertex beats b. Its induced one-outlier board is the [binary register model](harmonic_chan_pak_one_outlier_binary_register_20261210.md). Strip initial ones, which are sources in this induced board, and terminal zeros, which are sinks. If a nonempty active interval remains, it runs from the first 0 to the last 1. Its length a is at most \(L+2\): its path count is at least \(2^{a-2}\) by the gain of its final 1 in the normalized register, and no induced board has more Hamilton paths than the full board. The latter monotonicity follows by fixing one path on the complementary induced tournament and deterministically merging the two paths without changing either subsequence, as in the [return-packing argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796896035798889); restriction to the induced board recovers the original path.
