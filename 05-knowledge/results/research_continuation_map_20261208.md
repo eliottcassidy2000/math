@@ -299,3 +299,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact capped arity rank and all signed modes](harmonic_capped_arity_exact_rank_and_signed_modes_20261210.md): strict interlacing characterizes each compound support, giving rank (r-1) before the hyperbolic crossing and simple alternating modes throughout.
 
 - [High-density arithmetic giant boundary deficit](harmonic_giant_high_density_boundary_deficit_pair_surrogate_20261210.md): finite arithmetic eligibility localizes nonmembers in a Weibull-shaped boundary layer and fixes the error of independent pair projection.
+
+- [Sparse finite contact tomography at logarithmic precision](harmonic_finite_seed_sparse_contact_tomography_20261210.md): one low thinning level and adaptive containment probes reconstruct only the contacts actually present.
