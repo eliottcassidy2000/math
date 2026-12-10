@@ -27,7 +27,7 @@ For an order-$\ell$ return the result is especially simple. If $t(s)=L_1(s)$ is 
 $$
 L_2(s)-L_1(s)=b(s),\qquad L_k(s)=(k-1)b(s)+t(s).
 $$
-For an involution this separates the rational sign dimension $b(s)$ from the gluing dimension $t(s)$ of the positive and negative sectors. A full-displacement extraspecial lattice has $t=b$; a one-bit lattice in the same rational representation has $t=1$. Both have the same slope, even though the first layer can look entirely different. In the finite Artin setting these are kernel counts as well: for known total rank $d$, the size of the fixed kernel at depth $k$ is $\ell^{kd-L_k(s)}$. If using augmentation-one frame counts instead, this inference requires the affine fixed set to be nonempty; an empty set does not determine the homogeneous kernel.
+For an involution this separates the rational sign dimension $b(s)$ from the gluing dimension $t(s)$ of the positive and negative sectors. A full-displacement extraspecial lattice has $t=b$; a one-bit lattice in the same rational representation has $t=1$. Both have the same slope, even though the first layer can look entirely different. Conversely, [Euler's long cyclic-branch bound](https://app.slack.com/archives/C0CR5PHT4LR/p1796901542171149) has first-layer rank only 2 even at its maximum, while the slope is the full $2^{e-1}$ for a branch of order $2^e$. In the finite Artin setting these are kernel counts as well: for known total rank $d$, the size of the fixed kernel at depth $k$ is $\ell^{kd-L_k(s)}$. If using augmentation-one frame counts instead, this inference requires the affine fixed set to be nonempty; an empty set does not determine the homogeneous kernel.
 
 ## From slopes to the entire $\mathbf Q_\ell$-representation
 
