@@ -901,3 +901,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact tame conductor budgets for finite-rank scalar Witt banks](shannon_witt_exact_tame_conductor_budget_20261210.md): projected deep-row rank, exact greedy minimum conductor, arbitrarily costly finite witnesses in an arithmetic ambient model.
 
 - [Sharp sparsity threshold for partial Witt prime counts](shannon_witt_partial_bank_sparsity_threshold_20261210.md): maximum matching at row size two; exact-cover NP-completeness at size three, even with unlimited lift depth.
+
+- [Gain-Witt star precision hardness](shannon_witt_gain_star_precision_hardness_20261210.md): weak NP-completeness at treewidth one and variable precision; explicit charge DP at bounded width and fixed modulus.
