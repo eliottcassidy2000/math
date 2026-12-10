@@ -45,6 +45,19 @@ valuation 2. A low-rank shortcut that needs much less than half rank,
 or a criterion using only these Smith valuations, cannot separate
 this obstruction from successful examples.
 
+## Same 59-adic Smith form, different residue
+
+For a controlled comparison at this exact size, exchange the two
+circulant symbols A and B in M, and double as before. This is an
+integer comparison matrix, not claimed to be a Paley lift. Its
+norm law and 59-adic Smith valuations are unchanged. Under the
+residual cyclic rotation of order 59, both doubled matrices
+compress further modulo 59 to their four-row augmentation.
+For the original, (a,b)=(-20,81) gives residue 0. For the
+exchanged model, (a,b)=(81,-20) gives residue 49 using
+8a²b²−16a²+8b². Thus equal 59-primary Smith data do not determine
+even the first permanent residue in the same-size norm-law class.
+
 ## One-symbol reconstruction at a blind cross-block
 
 Write the symmetric circulants as Laurent symbols a(X),b(X) in
