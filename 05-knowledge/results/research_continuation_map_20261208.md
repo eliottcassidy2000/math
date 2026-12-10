@@ -658,3 +658,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Pinned planar lifts beyond Cartier.** [Exact relative radial test](planar_pinned_mixed_characteristic_relative_radial_obstruction_20261210.md) (`c39bf864`): choose an absolute lift, divide its branch radial error by p, and read the lower Smith ladder. Exact forms have one potential test deciding all later digits, including arbitrarily late Cartier-zero failures on sufficiently many directions.
 
 - **Pinned planar lift census.** [Exact ranks at every precision](planar_pinned_mixed_characteristic_exact_rank_census_20261210.md) (`b3ff3b52`): relative loss is zero through depth v_p(N) and then has exact codimension s−min(s,1+N/p^v); explicit F9 five-branch control. Formal local only.
+
+- **Curved-bank parameter gap.** [Equivalent formal banks that cannot preserve the individual parameters](planar_multibranch_reparameterization_genuine_gap_20261210.md) (`a2b039d0`): an explicit determinant-one reparameterization over F_p changes the marked radial report in a way no fixed-x comparison can. Formal local; does not contradict straightening to a common straight bank.
