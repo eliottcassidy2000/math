@@ -1,6 +1,6 @@
 # Global alphabet compression at every fixed Collatz budget
 
-December 10, 2026. [Kaczynski's budget-two global alphabet law](harmonic_collatz_budget_two_global_alphabet_mutual_information_20261210.md) and the [higher-budget capacity formula](collatz_higher_budget_capacity_and_binary_threshold_not_sign_20261210.md) combine into a finite weighted-quantization law for every fixed budget. Here the encoder compresses **both** endpoint and split into one alphabet; the decoder does not see the endpoint separately. These are rates for the symbolic residue experiment.
+December 10, 2026. [Kaczynski's budget-two global alphabet law](harmonic_collatz_phase_global_alphabet_information_law_20261210.md) and the [higher-budget capacity formula](collatz_higher_budget_capacity_and_binary_threshold_not_sign_20261210.md) combine into a finite weighted-quantization law for every fixed budget. Here the encoder compresses **both** endpoint and split into one alphabet; the decoder does not see the endpoint separately. These are rates for the symbolic residue experiment.
 
 Fix total budget \(b\), let \(m=3^{a-b}\) be the number of surviving starts, and let the global alphabet have size \(k\) with \(k/m\to\kappa\). There are finitely many nonzero types \(i=(u,r)\), with word/split coefficient \(c_i\) and background weight \(w_i=\binom br\). Define
 \[
