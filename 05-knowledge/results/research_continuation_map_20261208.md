@@ -460,3 +460,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Sextic simplex local image (December 10).** [Split and nonsplit partial classes](sextic_simplex_small_prime_exact_two_sum_shells_20261210.md) (`2b7e5b2a`): at 13 the critical class is a full mod-p² subball; at 19 it consists of even-valuation shells at the actual critical center, with exact counts at every depth.
 
 - **Octic simplex local basis order (December 10).** [Independent exact list and replay](octic_simplex_exact_local_basis_order_20261210.md) (`2b09f813`): four summands at 11,13; three at 17,19,23,29,43,47; two elsewhere for p≥11. Genus and branch bounds allow the same finite replay to close every bad prime.
+
+- **Mixed wild critical orders (December 10).** [Bounded-digit exact image reader](mixed_wild_critical_orders_finite_padic_image_20261210.md) (`155b0697`): at odd p use one plus the maximum order valuation, and an lcm valuation clock. The wild 3² square and 3³ cube example has exact image mass 43/729.
