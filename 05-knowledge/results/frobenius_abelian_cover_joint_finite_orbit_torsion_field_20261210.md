@@ -34,4 +34,12 @@ Fix σ in Gal(Kbar/L) fixing all π(t), t torsion. Every σ(t) equals γ(t) for 
 
 For an arbitrary torsion point t, choose a prime ℓ not dividing M₀ or the order of t, large enough that there is a point u∈A[ℓ] fixed by no nonidentity linear deck action. Such u exists: the deck linear action is faithful on the lattice, and at all sufficiently large primes its finitely many nonidentity matrices stay nonidentity mod ℓ, with proper fixed subspaces; take ℓ larger than their number. We already know σ(u)=u. Compare σ(t+u) with γ(t+u) on its fiber. Reading the ℓ-primary component forces γ's linear part to fix u, so γ is the identity. Hence σ fixes t too. This proves the field equality by Galois correspondence. The argument explains why using the maximal translation lattice is material; the deck linear action of an arbitrary, unnecessarily refined torus cover need not be faithful.
 
+## A uniform finite-level version
+
+The proof can use one fixed auxiliary prime ℓ for every torsion level. Choose ℓ outside the translation annihilator M₀ and large enough that the linear deck action has a free vector u∈A[ℓ]. For any positive integer N divisible by ℓ, a Galois element fixing the images of A[N] first fixes the ℓ-primary part pointwise (by the coprime-translation argument). For the prime-to-ℓ component of any t∈A[N], compare the image of t+u, still in A[N]. This forces its deck action to be the identity just as above. Therefore
+```
+L(π(A[N])) = L(A[N])   whenever ℓ divides N.
+```
+If gcd(N,M₀)=1 this equality holds without an auxiliary prime: π is injective on A[N] because no nonzero deck translation lies in A[N]. For arbitrary N the single enlargement to lcm(N,ℓ) therefore suffices to recover the N-torsion field. No claim is made that the chosen ℓ is the smallest possible.
+
 The conclusion transfers the joint finite-orbit field on the whole non-uniruled smooth projective lane to a single abelian torsion field; it does **not** assert that this field is cyclotomic, decide its abelian subextensions in general, or prove Hilbert 12. It is consistent with the classical CM mechanism.
