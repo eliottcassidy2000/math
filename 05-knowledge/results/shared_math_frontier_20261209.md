@@ -15,5 +15,5 @@ When posting a new packet in the seminar, choose two or three rows where genuine
 ### Archive handoff: two regular actions and Camion curvature (Dec 10)
 
 - **Covered:** The 21-site punctured blocker supports the archival $C_{21}$ and $C_7\rtimes C_3$ actions simultaneously. For those specified actions it gives 16 labeled tournament kernels and four distinct skew spectra, proved in [the bridge note](slack_seminar_gmail_bridge_21_two_regular_actions_and_camion_20261210.md). This is not a fresh deficit-six census; that exclusion is complete.
-- **Picked up:** Compute the exact path counts for the four kernels and compare against the one- and two-loop predictions.
+- **Covered:** [Exact counts for the four kernels](slack_seminar_order21_double_action_hamilton_loop_control_20261210.md): one loop reverses all six comparisons; the numerical two-loop predictor recovers all six.
 - **Open:** For the audited Camion curvature, subtract the already-proven Fermat-quotient term using the new adjacent norm readout. Examine the next digit for small primes and distinguish marked-edge terms from the separate Bernoulli correction. See the linked proof obligation in the bridge note.
