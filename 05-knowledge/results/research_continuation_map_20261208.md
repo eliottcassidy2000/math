@@ -740,3 +740,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Two-root divisor-spectrum universality](absolute_ghost_two_root_divisor_universality_20261210.md): one squarefree missing index in characteristic two realizes every finitely generated divisibility upset. Primitive divisors choose the clocks; split and unordered descent can differ at the same budget.
 
 - [Optimal common carrier for many two-root spectra](absolute_ghost_joint_marked_spectrum_optimal_forest_20261210.md): a single missing index supports independently selected readouts; minimum index and prime count reduce to a forest optimization because a nonbase clock has only its largest prime as a possible parent.
+
+- [First fully nonbinary balanced array: equality rigidity](absolute_ghost_first_nonbinary_shape_rigidity_20261210.md): at p(2^n−1) the unique decomposition is two binary boxes sharing a single vertex; the canonical slices force any private-level exchange to be simultaneous on all axes.
