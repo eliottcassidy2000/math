@@ -332,3 +332,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact fixed-order sparse swap recovery hitting time](tournament_sparse_swap_lattice_exact_hitting_time_linked_core_20261210.md): an integral low-degree attachment induction and a linked virtual clique remove all process delay at sparse precision.
 
 - [Exact rank loss of one damaged star on a tight swap board](tournament_single_deficient_vertex_exact_rational_rank_20261210.md): missing coordinates and hidden mixed comparisons give adjacent Pascal terms, with no odd-primary torsion.
+
+- [Exact sparse critical swap rank defect](tournament_sparse_swap_full_rank_loss_poisson_not_just_hitting_20261210.md): the linked clique core makes the defect exactly one independently named mode per deficient vertex, with no odd torsion.
