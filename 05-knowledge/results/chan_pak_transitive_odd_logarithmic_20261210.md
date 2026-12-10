@@ -35,3 +35,7 @@ If \(D=\varnothing\) or \(D=X\), already \(|B|=O(\epsilon)\). Otherwise a positi
                    \le |C_iB\setminus B|+2|B\triangle D|=O(\epsilon).
 \]
 Thus the original positive walk has a uniform forward expansion on every set up to half the graph; the same argument with reversed letters yields backward expansion. Meeting the forward and backward reached sets as in the earlier proof gives \(O(\log |X|)=O(\log M)\) positive letters. For scalar \(t\) take the primitive pair \((t-2,1)\) and the fixed strong completion. Matrix row sums bound growth by a fixed factor per letter, hence the claimed polynomial height. The hard ternary part is the uniformly finite interface, not a higher-power proliferation of return-loop digits.
+
+## 4. The dyadic restriction is literal, not a gap in the expansion proof
+
+At the first letter \(D\) becomes 9. Every nonempty word has \(16\mid U\) and \(D\) odd, so all later updates \(D\mapsto D+2U\) preserve \(D\equiv9\bmod32\). The two-singleton scalar \(D+2U\) is therefore always 9 modulo 32, also on the empty word. The one-singleton scalar \(D+U\) of a nonempty word instead reads 25 or 9 modulo 32 according to whether the last suffix has size 3 or 4; the empty word gives 5. This both exposes a genuine limitation and provides a free last-letter dyadic sidecar. To cover arbitrary odd targets at 2 one needs a different physical completion or a genuinely new letter, not a stronger expansion theorem for the same two operations.
