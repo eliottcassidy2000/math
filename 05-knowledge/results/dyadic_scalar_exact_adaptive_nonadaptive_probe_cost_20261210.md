@@ -9,7 +9,7 @@ For integer-valued polynomials of degree at most \(d\ge1\), the adaptive lower b
 \[
  \left\lceil\frac{J}{3+\lfloor\log_2 d\rfloor}\right\rceil.
 \]
-Moreover, even with the [binomial quadratic repair](dyadic_scalar_integer_valued_quadratic_decoder_20261210.md), nonadaptive degree-two queries still need at least \(Q/32\) probes for \(J\ge6\). So the mark repairs identifiability without collapsing the distinction between choosing a probe before or after knowing the low digits.
+Moreover, nonadaptive integer-valued quadratic complexity is **exactly \(Q/16\) for \(J\ge5\)** (twice as efficient as affine but still exponential in the bit length). No denominator is needed to attain this optimum. So the mark repairs identifiability without collapsing the distinction between choosing a probe before or after knowing the low digits.
 
 ## Scalar phase lemma
 
@@ -25,4 +25,14 @@ For the affine upper bound, if \(a\bmod2^r\) is already known, use \(\phi_{2^{\m
 
 An affine query \(P(w)=aw+b\) cannot distinguish an antipodal pair \(w,w+Q/2\bmod Q\) if \(a\) is even. If \(a\) is odd, it can separate such a pair only in the unique coset \(aw+b\equiv0\bmod Q/8\): otherwise the arguments have the same valuation and stripped unit mod 8. There are eight weights and four antipodal pairs in that coset, so at least \(Q/8\) queries are necessary. To attain that bound query \(P(w)=w-u\) for each \(u\bmod Q/8\). Exactly one probe has conductor at most 8, identifiable from its magnitude (including the conductor-two zero); it then gives the remaining three bits via its complex value.
 
-For the degree-two lower bound, write \(P=A+B w+C\binom w2\). If \(C\) is even, \(P\) is an ordinary quadratic. Only an odd linear coefficient can separate antipodes, because the square term differences are divisible by \(Q\); the near-root set \(P(w)\equiv0\bmod Q/8\) then contains at most 16 sites by unique lifting on each of the two parity classes (the derivative is odd). If \(C\) is odd, the difference at antipodes is divisible by \(Q/4\), using the true representatives. By the phase lemma a separating pair must lie in \(P(w)\equiv0\bmod Q/32\). This is \(2P(w)\equiv0\bmod Q/16\); the linear coefficient of \(2P\) is \(2B-C\), odd, so again each root lifts uniquely on one of the two parity classes. The set has at most \(2\cdot16=32\) sites and contains both ends of every pair this probe separates. Covering all \(Q/2\) antipodal pairs takes at least \(Q/32\) queries. The claim is a worst-case limitation for *exact linear-in-S Fourier readings*, not an information bound for arbitrary observations of the latent input variables.
+## Exact quadratic cost
+
+For the lower bound, write \(P=A+B w+C\binom w2\). If \(C\) is even, \(P\) is an ordinary quadratic. Only an odd linear coefficient can separate antipodes, because the square term differences are divisible by \(Q\). The near-root set \(P(w)\equiv0\bmod Q/8\) contains at most 16 sites by unique lifting on each parity class (the derivative is odd). If \(C\) is odd, the difference at antipodes has valuation \(J-2\), regardless of the true representatives. At valuation \(v\le J-5\) of the argument, the stripped change is divisible by 8; at valuation \(J-4\) the stripped change is divisible by 4, which still leaves the conductor-16 phase unchanged (even conductor exponent). Thus separation still requires \(P(w)\equiv0\bmod Q/8\). The equivalent condition \(2P(w)\equiv0\bmod Q/4\) has at most eight sites, again by unique lifting on each parity class. In all cases at most eight antipodal pairs can be separated by one probe.
+
+To attain \(Q/16\), put \(R=Q/8\) and query \(P_u(w)=(w-u)(w-u-1)\) for the even residues \(u=0,2,\ldots,R-2\). Exactly one such probe has conductor \(\le8\): its roots mod \(R\) are \(u,u+1\). Its output fixes \(P_u(w)/R\bmod8\). On each of those two root classes the odd derivative makes this quotient a bijection of the eight lifts, so two candidates remain. They are paired by reflection \(w'=2u+1-w\bmod Q\). There is another index \(v=u\pm R/2\) in the chosen list when \(J\ge5\); take the sign bringing it into range. On both candidates,
+\[
+ P_v(w)=P_u(w)+(v-u)(2u+1-2w)+(v-u)^2
+\]
+has valuation \(J-4\): the middle multiplier is odd, and \(P_u(w)\) and \((v-u)^2\) are divisible by \(R\). Moreover \(P_v(w')-P_v(w)=-2(v-u)(w'-w)\) has valuation \(J-3\), since \(w'-w\) is odd. Their normalized units therefore differ by 2 mod 4, yielding distinct conductor-16 phases. Both candidates are separated using only the predetermined queries. At \(Q=16\) one coefficient can take at most ten distinct scalar complex values, so the affine two-query construction is optimal there too.
+
+The claim is a worst-case limitation for exact linear-in-\(S\) Fourier readings, not an information bound for arbitrary observations of the latent input variables.
