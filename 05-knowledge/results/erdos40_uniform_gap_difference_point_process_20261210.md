@@ -4,7 +4,7 @@
 
     c(A) ≤ 2 sqrt((R₀−1)/π) − δ_R₀.
 
-The proof is compactness and gives no numerical value of δ. It does not show c(A)=0, let alone settle the general scale question in #40. It strengthens the seminar's central/high-frequency bound by ruling out even a sequence of candidates approaching it. Background: https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/infinit2%20B2%5Bg%5D%20sequences.pdf. The specific starting point is Euler's fourth-moment split (Slack 1796924190.228919) and Parmenides's saturation analysis (1796924256.159339).
+The difference-fiber proof below is compactness. The final section provides a separate explicit absolute correction to the squared ceiling. It does not show c(A)=0, let alone settle the general scale question in #40. It strengthens the seminar's central/high-frequency bound by ruling out even a sequence of candidates approaching it. Background: https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/infinit2%20B2%5Bg%5D%20sequences.pdf. The specific starting point is Euler's fourth-moment split (Slack 1796924190.228919) and Parmenides's saturation analysis (1796924256.159339).
 
 ## A sequence that would saturate
 
@@ -48,3 +48,34 @@ Their k-th moments, k≥0, are exp((k+1)t_j) D_(j,k+1)(h_j). All converge to the
 But the weight of an individual atom of λ_j at z is an integer multiple of z. Take a closed interior interval [u,v]⊂(0,1) so small that the limit mass there lies strictly between zero and u. Its boundary has zero limiting mass; the observed masses in that interval converge to the limiting mass. Each is either zero or at least u, an impossibility. This proves the uniform gap.
 
 The key distinction is between separate scalar moment equations and all weights on the **same** difference fiber. A nonatomic solution to the continuum equalities cannot be lifted to those integer atoms. The compactness proof can be converted into a finite list of temperature tests and tolerances for each R₀, but no explicit constants are asserted here.
+
+## Explicit absolute correction by a finite analytic test
+
+Quantifying [Kaczynski's holomorphic obstruction](https://github.com/eliottcassidy2000/math/commit/9419f4410f7c7145158273c766061d053848e473) gives the following cap-independent number:
+
+    (π/4)c(A)^2 ≤ R₀−1−2^(−100).
+
+The constant is deliberately conservative. Fix one candidate A and cap, put L=R₀−1, and suppose η=L−πc(A)^2/4 is between zero and 2^(−100). Along any vaguely convergent sequence of normalized measures μ_X=(XL)^(-1/2)∑δ_(a/X), let B(u)=∫e^(−2ux)dμ. Define the random holomorphic function of z (θ uniform on the circle)
+
+    G_X(z,θ) = (XL)^(-1/4)∑_(a∈A) exp(−az/X+2πiaθ),
+    b(u)=(2u)^(-1/2).
+
+All cutoffs below may be chosen for this fixed cap before sending X to infinity; all numerical bounds in the resulting test are independent of the cap. Pair counting gives A(t)≤3sqrt(Lt) for t≥1 (R≤L+2≤3L, 2 floor(t)+1≤3t), and no positive integers for t<1. The normalized counting measure therefore has CDF at most 3sqrt(t). By integrating against the exponential, for u≥1/4 we have E|G_X(u+iv)|²≤3sqrt(π)/(2sqrt(2u))<4. The lower liminf envelope and the central/outer split give
+
+    1−η/L ≤ 2u B(u)^2 ≤ 1.
+
+Here the central fourth-moment bill in the new normalization is at least 2u L B(u)^4 and the total bill is at most (L+1)B(u)^2. On the complement of the arc of radius M/X, the mean squared modulus tends to B(u) for fixed M. Expanding the squared deviation about B(u), then taking X→∞ and M→∞, bounds the outer mean squared deviation of |G_X(u)|² by L B(u)^2(1−2u B(u)^2)≤η B(u)^2. The removed probability vanishes, and imaginary shifts preserve the distribution. On 3/4≤u≤5/4 we have |B(u)−b(u)|≤η and B(u)^2≤1. Thus with τ=2^(−12), at each fixed z on that strip
+
+    limsup Pr( | |G_X(z)|² − b(Re z) | > τ/2 ) ≤ 16 η / τ².
+
+This statement follows by Chebyshev on the outer arc with threshold τ/4 and then letting M→∞; it does not bound the fourth moment on the central arc.
+
+On the disk D of radius 1/2 about 1, the sub-mean inequality for |G|² over radius-1/4 disks gives
+
+    E sup_D |G_X|² ≤ (16/π) ∫_(|z−1|≤3/4) E|G_X(z)|² darea ≤ 36.
+
+Hence sup_D |G_X|≤16 with probability at least 1−36/256. Call this the bounded event. There the derivative is at most 64 on the disk of radius 1/4 about 1 by the Cauchy estimate. On that smaller disk the Lipschitz constant of |G_X|²−b(Re z) is less than 4096: use 2·16·64 for the first term and less than 1 for the second.
+
+Cover this smaller disk by squares of side 2^(−26), and select one point of intersection in every square that meets it. A partition of the enclosing side-1/2 square gives fewer than 2^52 sample points, including boundary conventions. Each disk point is at distance at most sqrt(2)·2^(−26) from one sample. By the union bound the limiting probability that at least one sample misses the τ/2 tolerance is at most 2^52·16η/τ²≤2^(−20). This and the bounded event have positive intersection for arbitrarily large X. On that intersection the Lipschitz estimate makes the tolerance τ valid **everywhere** on the closed smaller disk, since 4096·sqrt(2)·2^(−26)<τ/2.
+
+In particular G_X is zero-free there and log|G_X|² is harmonic. On the disk its distance from f(Re z)=−(1/2)log(2 Re z) is at most 2τ (use b≥sqrt(2/5) and the mean-value theorem for log). However f''(u)≥8/25 on [3/4,5/4]. On the radius-1/4 circle centered at 1, the coordinate increment has mean zero and second moment 1/32, so the circle average of f exceeds f(1) by at least (4/25)/32=1/200. Harmonic mean value and the uniform 2τ approximation would make this gap at most 4τ<1/200. This is a contradiction. No effective control of how far out the counting liminf begins was needed for the numerical constant.
