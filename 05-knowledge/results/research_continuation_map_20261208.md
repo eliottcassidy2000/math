@@ -438,3 +438,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Integral cyclotomic gluing conductor (December 10).** [Exact chartwise support budget](real_cyclotomic_gluing_conductor_local_valuation_20261210.md) (`0e99c96f`): a later chart costs one unit of normalized valuation on an earlier chart; the reverse costs the degree ratio. The 3,9,27 conductor uniformizer exponents are (2,4,4).
 
 - **Scaled cyclotomic trace positivity (December 10).** [Sharp two-chart determinant obstruction](scaled_cyclotomic_positive_balanced_trace_determinant_gap_20261210.md) (`65121aa5`): every positive integral balanced form on an even board containing ±s has determinant at least 2s−1; at scale 2 no such form is unimodular.
+
+- **Scaled finite étale chart bank (December 10).** [Exact Frobenius criterion](scaled_etale_cyclotomic_frobenius_exact_degree_threshold_20261210.md) (`9f5d399e`): all lifts are constant projections; they exist exactly when total degree is at most p and the unscaled residue polynomial has an Fp root.
