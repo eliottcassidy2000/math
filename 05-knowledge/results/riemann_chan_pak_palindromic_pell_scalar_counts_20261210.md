@@ -75,7 +75,7 @@ for(const [par,res,out,d0,u0,T] of seeds){
  for(const w of perm(V)){if(path(w))d++;const i=w.indexOf(0);if(path(w.slice(0,i))&&path(w.slice(i)))u++;}
  if(d!==d0||u!==u0)throw Error("state");
  const g=gcd(d,u),D=d/g,U=u/g;let a=1,b=1;
- for(const s of T){const c=2**(s+1);[a,b]=[a+c*b,2*a+c*b];}
+ for(const s of [...T].reverse()){const c=2**(s+1);[a,b]=[a+c*b,2*a+c*b];}
  if(a!==D+2*U||b!==2*D+2*U||g*(D+2*U)**2%16!==res||(n+1+T.reduce((z,s)=>z+s+2,0))%2!==par)throw Error("closure");
 }
 console.log(seeds.length);
