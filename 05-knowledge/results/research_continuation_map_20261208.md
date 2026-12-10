@@ -849,3 +849,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Quadratic Artin branches and the marked Habiro square](habiro_quadratic_branches_local_square_and_poitou_tate_20261210.md): invariant bilinear forms give an exact local criterion for any number of quadratics; two positive comparisons have a complete local–global test, including √3 and √77 with all scalar cups nonzero but joint exponent two.
 
 - [Dependent Habiro repairs: rectangle obstruction](habiro_dependent_quadratic_sha_rectangle_anchor_20261210.md): exact cyclic/cohomological obstruction presentation and a clean-anchor vanishing theorem, including a dependent five-circuit whose local decomposition wedges all vanish.
+
+- [Arbitrary-graph Habiro prime-budget compression](habiro_graph_prime_budget_parity_trail_compression_20261210.md): normalize surplus faces slotwise by parity trails, then pair disjoint occurrences; dense range reduces to one matching per dyadic family. C5 stays 3; Petersen goes 10 to 9.
