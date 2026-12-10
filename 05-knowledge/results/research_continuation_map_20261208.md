@@ -289,3 +289,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Buchstab refinement genealogy and all fixed prime-factor marks](harmonic_address_collision_genealogy_buchstab_marks_20261210.md): finer valuation prefixes peel off vertices one at a time, with power-scale and terminal linear clocks.
 
 - [Poisson contacts at the square-root precision transition](harmonic_joint_contact_poisson_square_root_transition_20261210.md): contacts and actual simultaneous exits have different explicitly clipped intensities in the finite prime shell.
+
+- [Exact giant threshold at the arithmetic square-root seam](harmonic_prime_contact_giant_square_root_spectral_threshold_20261210.md): semiprime eligibility gives a hyperbolic-domain operator with explicit boundary-value spectrum and a new sample scale.
