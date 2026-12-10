@@ -64,3 +64,8 @@ A_2(N)=\frac12\sum_{d\le\sqrt N}b_d
   \sum_{j=1}^{\lfloor N/d^2\rfloor}(N-jd^2)^2 ,
 \]
 and the inner sum evaluates by the usual first- and second-power formulas. So the target is an exact finite positive-weight analogue of an integrated prime-area inequality. It does not require any assertion about consecutive primes.
+
+
+## The same one-sided test needs only square knots
+
+One can test the area at \(N=m^2\), \(m\) a positive integer, without loss. More generally any increasing knots with consecutive gap \(O(X^{5/8})\) suffice (for example \(\lfloor m^{8/3}\rfloor\) after discarding any repetitions). In fact \(D''(X)=E(X)+B=O(1)\) almost everywhere, and \(D'\) is absolutely continuous. On an interval of length \(h\), the error of linear interpolation between endpoints is therefore \(O(h^2)\). The interpolated value uses nonnegative coefficients, so it preserves one-sided bounds. At square knots \(h=O(\sqrt X)\), giving an unconditional interpolation cost \(O(X)\), strictly smaller than the RH target \(X^{5/4}\). At the larger stated gaps the cost \(O(X^{5/4})\) is still admissible. Thus this is a sparse discrete one-sided test, stated purely in terms of positive finite weights at marked knots.
