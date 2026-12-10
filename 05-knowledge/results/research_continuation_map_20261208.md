@@ -223,4 +223,4 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - [Alternating block orthogonality gives a linear dyadic local law for one-apex counts](tournament_one_apex_linear_dyadic_local_law_block_orthogonality_20261210.md): full blocks peel by Fourier orthogonality, reaching total variation below k/4 and pointwise relative errors below k/6.
 
-- [Dyadic residues and sub-square-root one-apex gaps coexist in one word](chanpak_one_apex_joint_subsquare_root_gap_and_dyadic_residue_20261210.md): folding the center-preserving palindrome leaves a Fourier law for every higher bit after one mod-4 choice.
+- [Dyadic residues and sub-square-root one-apex gaps coexist in one word](chanpak_one_apex_joint_subsquare_root_gap_and_dyadic_residue_20261210.md): the innermost mirrored pair chooses the mod-4 class and the deeper palindrome mixes every higher bit.
