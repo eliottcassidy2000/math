@@ -49,3 +49,14 @@ L(x)=sum_j (sigma^d(c_j)−c_j) sigma^d(u_j).
 The sigma^d(u_j) are independent over F_(q²), so x is in the actual kernel precisely when its coefficients are F_q-fixed. Thus the actual kernel is still at most two-dimensional over F_q. This converts the apparent extra degree of the coefficient field into a descent condition on the original relation.
 
 Consequently the full histogram for any s is the line/plane calculation above with p replaced by q and d by D, and nullities then multiplied by g. If S is even, subtract (q^(2D)−1)/(q²−1) from the plane incidence count, because exactly those planes are F_(q²) lines and the original first column is not F_(q²)-linear on them. For D≥3 retain the q^D+1 separate large kernels and otherwise use the same formulas. For D=2 there is no separate large bin: the binomial kernels already have nullity two, so N_2 is the entire plane incidence count, N_1=q^(2D)[2D choose 1]_q−(q+1)N_2, and N_0=q^(4D)−N_1−N_2. This now gives every half-period trinomial histogram, including the centered case and every composite coefficient field.
+
+An independent binary replay enumerating all pairs and every field element through degrees four, six and eight gives the following nonzero histogram bins (index entries are original F_2 nullities):
+```
+(2,1): 0:86, 1:135, 2:35
+(3,1): 0:1294, 1:2205, 2:588, 3:9
+(3,2): 0:1252, 1:2268, 2:567, 3:9
+(4,1): 0:20894, 1:34425, 2:10200, 4:17
+(4,2): 0:45204, 2:19975, 4:357
+(4,3): 0:20894, 1:34425, 2:10200, 4:17
+```
+For (d,s)=(4,2) the base field is F_4, and the third bin is a two-dimensional kernel over that field; it is not just the binomial count.
