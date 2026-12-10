@@ -9,6 +9,8 @@ Use [Euler’s prime-tail jump law](https://app.slack.com/archives/C0CR5PHT4LR/p
 \]
 The asymptotic is in absolute error \(o(\lambda^{j+1})\), uniformly for \(c\) in any fixed compact set. Thus immediately below an integer, the old \(j\)-jump mechanism reappears at the precise scale \((\log P)^{-1/j}\) and competes with the usual \(j+1\) jumps. This is a conditioned tail theorem, not a solution of #50.
 
+The crossover was also obtained independently in [Euler’s concurrent note](https://app.slack.com/archives/C0CR5PHT4LR/p1796927573149189). The independent additions below are the exact weighted prefix tangent and the next coefficient of the diffuse constant.
+
 ## Count both mechanisms on the same scale
 
 Fix a small positive cutoff \(\eta\). Call jumps larger than \(\eta\) big and let \(R\) be the sum of smaller jumps. They involve disjoint primes and are independent. The big-jump intensity \(\mu_P\) has total \(O_\eta(\lambda)\), and \(\mu_P/\lambda\) on a fixed interval above \(\eta\) converges weakly to \(du/u\). Near 1, the quantitative PNT (for example [Platt–Trudgian](https://arxiv.org/abs/1809.03134), then partial summation) gives two refinements. With \(\delta=\lambda^{1/j}\), the image of \(\mu_P/(\lambda\delta)\) under the map \(u\mapsto(1-u)/\delta\) converges on bounded nonnegative intervals to Lebesgue measure. Also \(\mu_P([1-t,\infty))\ll \lambda(t+\epsilon_P)\) for \(0\le t\le1/2\), with \(\epsilon_P\) decaying faster than every fixed power of \(\lambda\). The \(O(1/P)\) excess of the largest possible jump over 1 does not change either statement. Both follow by transforming the interval into a prime interval near \(P\), where the strong PNT has an error negligible even at fixed log-power shrinkage.
@@ -31,3 +33,31 @@ For the full log-Bernoulli law \(\mu\), write \(\nu_P\) for the law of the sum o
 In fact for every compactly supported Lipschitz \(f\) the difference of its integrals against \(P\,\nu_P(x+\cdot/P)\) and \(P\,\mu(x+\cdot/P)\) is \(O_{x,f}(1/\log P)\).
 
 To see this, put \(M_P=P\,\nu_P(x+\cdot/P)\), so the full rescaled measure is \(M_P*\mathcal L(Y_P)\). With the derivative finite, the full rescaled mass of an interval with endpoints in the derivative neighborhood is at most a constant times the sum of the endpoints' absolute scaled distances from zero. The small-tail event \(Y_P\in[0,1]\) has probability at least \(1/2\), since \(EY_P=O(\lambda)\). Therefore \(M_P(I-t)\ll_{x,I}1+|t|\) for any fixed compact interval \(I\) and \(|t|\le \delta_x P/2\): the full law assigns at least half this mass to \(I-t+[0,1]\). For \(0\le t\le1\), the translation error in the \(f\)-integral is \(O(t)\) by Lipschitzness and the compact prefix mass bound. For \(1<t<\delta_x P/2\) it is \(O(1+t)=O(t)\) by the same interval estimate. For still larger \(t\) bound by \(2P\|f\|_\infty\); their probability is exponentially small by \(Ee^{Y_P}=1+O(\lambda)\), which follows by the bounded size of one jump and the first-moment sum. Averaging gives the stated \(O(\lambda)\) bound. Vague convergence of the full rescaled law follows directly from the derivative assumption, and transfers to the prefix law. In particular a positive derivative would force a diffuse aggregate local law for the entire set of weighted prefix addresses, not merely the absence of a single dominant one.
+
+
+## One more diffuse coefficient, and an all-order expansion rule
+
+Write \(n=j+1\), and let \(A_j\) denote the diffuse integral including its factorial. On the uniform \(n\)-dimensional simplex in the deficiencies \(V_i=1-u_i\), let \(W=1-\sum_i V_i\) and \(Y=-\sum_i\log(1-V_i)\). Then \(A_j=E e^Y/(n!)^2\). Extending Euler's expansion gives
+\[
+ A_j=\frac{e}{(n!)^2}
+ \left(1+\frac1{2n^2}+\frac1{6n^3}+\frac7{8n^4}+O(n^{-5})\right).
+\]
+More generally the factor after \(e/(n!)^2\) has a rational-coefficient expansion to every fixed inverse power of \(n\).
+
+For a replay put \(S_r=\sum V_i^r\), \(Z=Y-1\), and use the exact moment formula
+\[
+ E\!\left[W^a\prod_{i=1}^\ell S_{r_i}\right]
+ =\frac{a!}{(n+1)(n+2)\cdots(n+a+\sum_i r_i)}
+    \sum_{\pi}(n)_{|\pi|}
+             \prod_{B\in\pi}\left(\sum_{i\in B}r_i\right)! .
+\]
+Here \(\pi\) runs over set partitions of \(\{1,\ldots,\ell\}\) and \((n)_b\) falls with step one; the blocks group coincident coordinates. Count \(W\) as order \(1/n\), \(S_r\) as order \(n^{1-r}\); retain terms through order four in \((-W+S_2/2+S_3/3+S_4/4)^j\). The formula gives
+\[
+ E Z=0,\quad
+ E Z^2=n^{-2}+n^{-3}-n^{-4}+O(n^{-5}),\quad
+ E Z^3=-2n^{-3}+6n^{-4}+O(n^{-5}),\quad
+ E Z^4=9n^{-4}+O(n^{-5}).
+\]
+The first identity is exact since the marginal \(1-V_i\) has density \(n u^{n-1}\) on \([0,1]\). In the exponential expansion the three contributions at order four are \(-1/2,\ 1,\ 9/24\), giving \(7/8\).
+
+Here truncation is rigorous at every order. On \(\max V_i\le1/2\) the omitted log terms after \(S_r\) are \(O(S_{r+1})\), and \(S_a\) has each fixed \(L^q\)-norm \(O_{a,q}(n^{1-a})\) by Minkowski and the marginal moments. The centered quantity \(Z\) has \(L^q\)-norm \(O_q(1/n)\) there because \(|Z|\le W+S_2\), and is bounded. Outside that event, \(Ee^Y\) restricted to the event is \(O(n2^{-n})\): at most one coordinate exceeds \(1/2\), its reciprocal remaining gap is the only unbounded factor, and the product from all other coordinates is at most \(e^2\). Integrate \(1/(1-V_i)\) against the marginal density and use a union bound. The same estimate, up to constants of fixed order, controls polynomial moments of \(Z\). Thus Taylor expansion and the finite exact partition formula give every fixed entry in the inverse-power expansion, without a uniform-in-order claim.
