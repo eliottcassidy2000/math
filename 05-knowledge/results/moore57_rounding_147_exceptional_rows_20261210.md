@@ -66,3 +66,56 @@ for(let s=136;s<=147;s++){
 }
 console.log({checks});
 ```
+
+## Addendum: three disjoint charges reach 156
+
+[Shannon's sign-half energy filter](https://github.com/eliottcassidy2000/math/commit/0d2039813ce126928b69a123bbd3be8723831428)
+and the opposite-row budget can be imposed simultaneously. First require
+2F(x+y,k)≤s(s−58) in the individual test. This applies to the sign half
+with the smaller actual degree energy; both satisfy the ordinary occupancy
+tests. Second, the 2k signed sites of the chosen column are completely
+outside its opposite-row class. Each has internal degree at least 57−k.
+So replace the cost by three disjoint budgets:
+```
+a·cost(A)+b·cost(B)
+ + 2k·cost(max(hFloor,57−k))
+ + (s−2k−a−b)·cost(hFloor).
+```
+This is not double counting: the class lies on the zero coordinates of its
+own row. The strengthened replay below eliminates every support size from
+148 through 156. Thus the full `p_i<1/2` rounding certificate now allows
+**156 exceptional rows**. At 157 this particular numerical screen leaves
+patterns, not actual counterexamples.
+
+```js
+const F=(a,n)=>n? n*Math.floor(a/n)*(Math.floor(a/n)-1)+2*Math.floor(a/n)*(a%n):a?Infinity:0;
+const cost=h=>h*(h-1);
+let checks=0;
+for(let s=148;s<=156;s++){
+ const K=[];
+ for(let k=2;2*k<s;k++){
+  const z=s-2*k-1;
+  if(F(2*k*Math.max(0,58-2*k),z)>4*k*(2*k-1))continue;
+  for(let x=0;x<=k*(k-1);x+=2){
+   const y=Math.max(0,k*(57-k)-x);
+   if(y<=k*z&&F(x,k)+2*x+F(y,z)<=2*k*(k-1)&&2*F(x+y,k)<=s*(s-58)){K.push(k);break;}
+  }
+ }
+ function oneRow(hCap,hFloor){
+  for(const k of K){
+   const L=115-s+2*k,C=s-2*k;
+   for(let b=Math.max(0,L-2*hCap);b<C;b++)for(let a=1;a+b<=C;a++){
+    const A=Math.max(hFloor,58-s+2*k,Math.ceil((L-b)/2));
+    const B=Math.max(hFloor,58-s+2*k,Math.ceil((L-a)/2));
+    if(A>hCap)continue;
+    checks++;
+    if(a*cost(A)+b*cost(B)+(C-a-b)*cost(hFloor)+2*k*cost(Math.max(hFloor,57-k))<=s*(s-58))
+      throw Error(JSON.stringify({s,k,hCap,hFloor,a,b}));
+   }
+  }
+ }
+ for(let h=0;cost(h)<=s-58;h++)oneRow(h,h);
+ oneRow(Math.floor((s-1)/54),0);
+}
+console.log({checks});
+```
