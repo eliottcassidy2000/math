@@ -732,3 +732,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Odd swaps lock the full dyadic clock](absolute_ghost_odd_swaps_lock_dyadic_clock_20261210.md): an odd-mass raw block forces Q≡−1 mod 2^k below 3/2 of the geometric budget, even with shared hidden kernels; the 3/2 jump is attained if a shared kernel can carry a fixed visible pair.
 
 - [General rational ghost orbit-array solver](absolute_ghost_general_orbit_array_trace_solver_20261210.md): arbitrary missing indices and observed exponent reduce to one affine return, its residue array, and the intermediate trace to the subfield spanned by r-th powers. Exact-degree twists need no sieve; the finite stopping budget is explicit.
+
+- [Cyclotomic remainder ghost solver](absolute_ghost_cyclotomic_remainder_solver_20261210.md): compute the exact intermediate trace using one polynomial remainder, without constructing finite-field extensions; six small exact budget replays include the translated six-root packet over F₄.
