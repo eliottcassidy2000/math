@@ -31,3 +31,20 @@ Now split the two values to \(y+(b/s)\epsilon\) and \(y-(a/s)\epsilon\). The gro
 Indeed the sum of all displacements within the block is zero, and their squares sum to \(ab\,\epsilon^2/s\). In the specialized polynomial \(c_m\Delta(y)^2\) the coefficient at \(\epsilon^2\) is \(c_m\) times a nonzero product depending on the other group values and y, not on a,b. Thus \(c_m/(ab)\) is unchanged when redistributing the fixed sum s across that pair; equivalently \(c_m/\prod_i m_i\) is unchanged. Positive compositions of k of length r are connected by such redistributions. Therefore all c_m are one common scalar times \(\prod_i m_i\).
 
 Subtract that scalar times D_r from f. The difference vanishes on every configuration with at most r distinct values. If nonzero its first nonzero specialization would use ≥r+1, contradicting the double-zero degree bound just proved. This gives uniqueness globally, rather than just on one occupancy face.
+
+## The next layer has exactly two channels (one if all groups are singletons)
+
+In slot degree \(q(q+1)+1=r(r-1)+1\), the geometric kernel has dimension **one** if k=r, and **two** if k>r. The spanning forms are
+\[
+   D_r(z)\sum_{i=1}^k z_i,\qquad
+   \sum_{|J|=r}\Delta(z_J)^2\sum_{i\in J}z_i.
+\]
+For k=r these coincide. The two forms respectively read the average weighted by occupancy and the average across distinct values.
+
+For r≥3, every r-value restriction has the form
+\[
+              \Delta(y)^2\Bigl(\prod_i m_i\Bigr)\sum_i a_i(m)y_i,
+\]
+because its remaining factor is now linear. The same merged-group Hessian comparison as above says that the linear factors for two different splits \(a+b=s\) agree on the merging diagonal, after the common multiplicity product has been extracted. Therefore all coefficients outside the pair agree, and the sum of the two inside coefficients agrees. Holding m_i fixed, the other r−1 occupancies are connected by pair redistributions, so \(a_i(m)\) depends only on m_i. Relabeling groups shows this is one function A shared by all slots. Pair redistributions give \(A(a)+A(b)\) constant at fixed a+b. Comparing \((j,1)\) with \((j-1,2)\) for every \(3\le j\le k-r+1\) makes A affine on its whole allowed domain (with one or two inputs the assertion is automatic). Thus the linear specialization factors are spanned by \(\sum_i m_i y_i\) and \(\sum_i y_i\). The two displayed forms realize precisely these; they are independent once k>r by a nonconstant occupancy vector. As above these restrictions determine the whole polynomial, since vanishing for r values would force degree at least \(r(r+1)\).
+
+For r=2, this is a direct degree-three symmetric-polynomial calculation. With k≥3 the degree-three symmetric space has dimension three, and vanishing on the all-equal diagonal imposes one nonzero equation; the two displayed generators are independent by their unequal-occupancy restrictions. With k=2 the symmetric space has dimension two and one condition. This proves the stated next-layer dimension and keeps it distinct from unmarked trace cancellations.
