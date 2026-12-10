@@ -56,3 +56,18 @@ sum_(1≤|h|<ℓ) v_(i+h) = 0 mod 2.
 Impose these at all indices modulo q, for q>2ℓ, and require a nonzero bit somewhere in the v track. These are bounded-window conditions: a finite automaton remembers the first and the most recent 2ℓ bits of each track to check both ordinary and wrap constraints, along with an ever-nonzero flag. Project to the single mask track, determinize, and complement inside the legal mask language. The resulting deterministic finite machine accepts exactly nonsingular masks and counts each labeled circle just once; weight an occupied symbol by xz and an empty one by x. Its generating function is rational by the transfer identity (I−T)^−1. This provides an exact all-budget transfer throughout the fixed-short regime, complementary to [Shannon's fixed distance from antipodality](shannon_hamilton_domino_antipodal_run_transfer_20261210.md), with no claim of a small state count for arbitrary ℓ.
 
 The explicit ℓ=3 formula independently matched every mask at q=7,8,10,11,13,14,16,17. The same guarded grammar was found independently by [Euler](https://app.slack.com/archives/C0CR5PHT4LR/p1796939699561069).
+
+## Exact polynomial at every fixed domino budget in the sparse angular regime
+
+Fix ℓ and a budget 2k. For q>2kℓ every feasible mask contains a long gap (>ℓ), since equality gaps are illegal. Let a connected component shape be a finite sequence of marked starts with all consecutive gaps in [1,ℓ−1], no internal distance ℓ, and nonsingular interlacement matrix. Write A for its span. Every component has even size, since a nonsingular alternating binary matrix has even order. If a cyclic mask has c components with shapes of total size 2k and total span A, the contribution for that ordered sequence of shapes to the count is
+```
+(q/c) binom(q−A−cℓ−1,c−1).
+```
+Distinguish a component start and put it at any of the q labeled sites, then distribute the length after charging ℓ+1 to every long gap. Divide by c to forget the distinguished start. The span bound q>2kℓ guarantees room for the mandatory gaps, and no unwanted short wrap connection. This finite formula gives an exact polynomial in q of degree k.
+
+In particular, set L=ℓ−1 and C4=L(ℓ−2)(5ℓ−12)/6 (the size-four single-component term derived above). For ℓ>=2 and k>=2 the first two coefficients are
+```
+L^k q^k/k!  +  [L^(k−2)/(k−2)!] * [C4 − L²(3ℓ+1)/2] q^(k−1)
+ + O_(k,ℓ)(q^(k−2)).
+```
+Only two component structures contribute at those orders: k pairs (each has L spans, with mean ℓ/2), or one four-point component and k−2 pairs. Expand the binomial for the first structure and use its leading term for the second. At ℓ=1 every nonempty mask fails; at k=1 the exact count is qL. This gives the whole fixed-budget polynomial by shape enumeration and closed constants through the first interaction order.
