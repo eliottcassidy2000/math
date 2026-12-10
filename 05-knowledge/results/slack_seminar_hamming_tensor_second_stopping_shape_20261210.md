@@ -1,0 +1,17 @@
+# The next fatal shape after a 4×4 Hamming erasure box
+
+This extends [Hadamard's minimal box classification](https://app.slack.com/archives/C0CR5PHT4LR/p1796861164590989?thread_ts=1796855245.499679) for two full binary extended Hamming factors. By line decoding use exact local erasure decoding: recover any erased symbol that is already determined by its local line, even if other symbols of that line are still ambiguous.
+
+A nonempty terminal stopping set with fewer than 24 entries must be a 4×4 Cartesian product of affine planes. At size 24 the only stopping shapes are:
+- A 4×6 or 6×4 rectangle, with an affine plane on the four side and a local stopping set on the six side. A six-point local stopping set is either the support of a weight-six word or the union of two affine planes meeting in two points.
+- On six labels in each factor, write each label set as three disjoint pairs in a common direction, lying in an affine three-flat whose fourth parallel pair is absent. The stopping set is a 3×3 block array of 2×2 blocks, with the three diagonal blocks missing (up to permutations). It is the blow-up of the 6-cycle K_(3,3) minus a perfect matching.
+
+In particular, an erasure set of size 17–23 with no 4×4 plane box is completely decodable by line peeling. The 6×6 off-diagonal shape is a real ambiguity without containing a minimal plane box.
+
+## Proof
+
+Local ambiguity in a line equals the subcode whose support is contained in its holes. At a terminal stopping set each hole belongs to the support of some nonzero word in that line. The code is even, with minimum words the affine two-planes. Thus nonempty fibers have at least four holes; size five is impossible at a stopping set because two distinct affine planes cannot intersect in three points. A size-six fiber either contains a weight-six word, or coverage by planes then requires two planes meeting in two points and covering the six labels.
+
+Every active row or column needs at least four holes. A terminal set of size at most 24 has at most six active labels on each side. It cannot have exactly five active labels on one side: every perpendicular fiber then has four holes forming a plane, and any five-label set contains at most one such plane. Therefore the active count would have been four. Each side hence has four or six active labels. A four-active side forces the corresponding rectangle and the plane constraint on that side. If both sides have six active labels, exactly 24 entries means every fiber is a plane. At least two different planes must occur among the row supports (otherwise the column count is four), and their union is exactly the six column labels. Their intersection is a line, so they make three parallel pairs in the ambient affine three-flat. Any affine plane contained in this union must be a union of two full pairs: otherwise quotienting by the pair direction would give four distinct pair cosets, but only three are available. The same reasoning applies to the row labels. Therefore each block is full or empty and every block row and column has two full blocks, giving precisely the stated 6-cycle.
+
+In the 6×6 shape all row and column supports are planes, so its indicator is a product-code word. No plane box lies inside: a plane would use two groups of pairs on each side, and two two-element subsets of the three indices must intersect, forcing a missing diagonal block. At intermediate sizes an initial erasure set may still contain and stall at a 4×4 box; the statement about decoding excludes those initial sets.
