@@ -1,6 +1,6 @@
 # Projection constraints for nonconcurrent binary-flat blockers
 
-The [concurrent classification](slack_seminar_binary_flat_stars_force_f8_lines_20261210.md) does not assume every optimum is concurrent. Here are constraints on the remaining case. Let a 22-site blocker on three eight-label axes be the union of three arbitrary affine binary 3-flats.
+The [concurrent classification](slack_seminar_binary_flat_stars_force_f8_lines_20261210.md) does not assume every optimum is concurrent. The local constraints below are retained as a short argument. [Hadamard’s complete census](slack_seminar_concurrent_binary_flat_blockers_complete_20261210.md) also rules out the remaining nonconcurrent cases. Let a 22-site blocker on three eight-label axes be the union of three arbitrary affine binary 3-flats.
 
 1. If the three share no point, their pairwise intersection sizes are either (1,1,0) or (2,0,0), up to ordering. If they share a point, they form the already classified star.
 2. On each axis, either all three projections are invertible, or two flats project onto *complementary affine planes* on that axis and the third projects invertibly. In particular projection ranks zero and one cannot occur.
