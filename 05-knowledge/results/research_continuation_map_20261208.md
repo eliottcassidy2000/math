@@ -434,3 +434,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Prime-step Pell sandwich (December 10).** [Cyclotomic norms, exact dyadic overlap, and local sieve](pell_prime_sandwich_cyclotomic_norms_and_dyadic_overlap_20261210.md) (`fb55249c`): the integral comparison has exactly r order-two coordinates, with Frobenius determined by 2 mod ℓ; both planar prime pairs are locally admissible.
 
 - **Integral gluing model (December 10).** [Multi-chart cyclotomic Smith defects](real_cyclotomic_multichart_gluing_exact_smith_20261210.md) (`ce5f8ad1`): pair defects are elementary, but p-chains retain p^(s−i) per earlier chart rank; the tuple on indices 3, 6, 12 passes all pairwise tests and fails global gluing.
+
+- **Integral cyclotomic gluing conductor (December 10).** [Exact chartwise support budget](real_cyclotomic_gluing_conductor_local_valuation_20261210.md) (`0e99c96f`): a later chart costs one unit of normalized valuation on an earlier chart; the reverse costs the degree ratio. The 3,9,27 conductor uniformizer exponents are (2,4,4).
