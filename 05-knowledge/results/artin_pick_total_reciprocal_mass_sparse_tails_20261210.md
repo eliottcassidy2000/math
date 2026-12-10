@@ -56,3 +56,16 @@ If the divisor is all on the line and has a negative atom, [the boundary reprodu
  \sum_j\frac{2x_j}{x_j^2+\gamma_0^2}
 \]
 for real nodes and an atom at ordinate \(\gamma_0\). For nodes sufficiently far right this is comparable to \(S\), independently of their spacing. Therefore any such real block with \(S\) larger than a suitable representation- and atom-dependent constant detects the pole. Together the two statements identify the relevant scale as harmonic mass, not the raw count of sampled integers or their mutual gaps. No claim is made that this supplies uniform constants in the conductor.
+
+
+## Large mass detects every failure, even off-line
+
+[Euler's converse for consecutive blocks](https://app.slack.com/archives/C0CR5PHT4LR/p1796867750458809) extends to arbitrarily placed nodes. If the joint Artin statement fails, every finite block of sufficiently far-right real nodes with reciprocal mass above a fixed constant fails. For complex nodes an analogous sufficient quantity is their **actual Blaschke mass** in a fixed far-right half-plane.
+
+Choose \(R\) far enough that the Cayley value \(w(s)=(D_\Lambda(s)-1)/(D_\Lambda(s)+1)\) is bounded by one on \(\Re s>R\), which follows from the uniform archimedean growth and absolute Euler convergence. By the divergent integer Pick criterion there is a fixed failing finite witness using only real arguments \(s>R\). If a candidate block passes, it has a positive-real interpolant on \(\Re s>1/2\) with a Schur Cayley value \(v\). On \(\Re s>R\), their difference is analytic, bounded by two, with zeros at the sampled points. Successive deletion of these zeros by Blaschke factors gives, at each fixed witness point \(s\),
+\[
+ |v(s)-w(s)|\le 2\prod_j\left|\frac{s-s_j}{s+\bar s_j-2R}\right|.
+\]
+Writing \(x=s-R>0\) and \(z_j=s_j-R\), the squared \(j\)-th factor is \(1-4x\Re z_j/|x+\bar z_j|^2\), at most \(\exp[-c_x\Re z_j/(1+|z_j|^2)]\). Thus the witness value errors are exponentially small in \(\sum_j \Re z_j/(1+|z_j|^2)\). A large enough mass makes the witness Pick matrix of the interpolant still fail by continuity at its strictly negative eigenvalue, a contradiction. For far-right real nodes this mass is comparable to \(\sum_j1/(s_j-1/2)\). The true Blaschke mass used for this upper criterion need not be comparable to the stronger mass in the unconditional lower bound for complex nodes.
+
+Consequently in real sampling there are representation-dependent **constant** small-mass and large-mass thresholds, with no spacing or comparability hypothesis, and the large-mass result detects interior zeros and poles as well as boundary poles.
