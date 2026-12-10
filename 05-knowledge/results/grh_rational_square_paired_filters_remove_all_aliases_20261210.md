@@ -5,20 +5,20 @@ This strengthens [the rational-square guard](https://github.com/eliottcassidy200
 ## Two signed directions, no joint aliases
 
 Let B={0, ±ω_1,…,±ω_m}. Choose h>0 with exp(h) a rational square, so small that exp(iαh) for α∈B are distinct. The guard occupies 0,h,…,(2m+1)h. Its first 2m+1 columns are invertible for normalization and the m sine/cosine pairs (change to complex rows and use the Vandermonde). The real signed guard
-[
+$$
 G(z)=\prod_{\alpha\in B}(e^{hz}-e^{ih\alpha})
-]
+$$
 has simple zeros exactly at i(α+2πn/h), α∈B, n∈Z.
 
 Suppose a positive exact base packet P uses all guard knots and a knot x with x/h irrational. Subtract from exp(xz) its moment interpolation on the first 2m+1 guard knots: there are unique real c_j with
-[
+$$
 E(z)=e^{xz}-\sum_{j=0}^{2m}c_j e^{jhz},\qquad E(i\alpha)=0\quad(\alpha\in B).
-]
+$$
 At each guard alias ζ=i(α+2πn/h), the interpolation sum repeats its value at iα. Consequently
-[
+$$
 E(\zeta)=e^{ix\alpha}\big(e^{2\pi i n x/h}-1\big).
-]
-The expression is nonzero exactly when n≠0. Thus G and E have common zero divisor consisting of the simple points iB only, with no imprecision from a Diophantine approximation. In particular they need not individually be free of all unwanted roots.
+$$
+The expression is nonzero exactly when n≠0. Thus G and E have common zero divisor consisting of the simple points iB only, without quantitative Diophantine estimates. In particular they need not individually be free of all unwanted roots.
 
 At each unprescribed zero of P, except 0 which is not a zero, at most one real parameter λ makes (G+λE) vanish. At each prescribed zero, G′≠0 and at most one λ makes (G+λE)′ vanish. The zero set of P is countable because P(0)=1. Choose λ outside the countable exceptional set. For small enough nonzero real ε, Q=P+ε(G+λE) retains positivity at every knot and all its moments, since both directions annihilate normalization and the marked moments. The common zero set of P and Q is exactly {±iω_j}, and the minimum of their two orders at each is one. One can also make **each** reading simple there by taking two different sufficiently small nonzero ε outside the finite derivative exceptions, instead of using P itself. The common zero divisor is unchanged by this invertible two-reading change of basis.
 
