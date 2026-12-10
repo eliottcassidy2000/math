@@ -172,3 +172,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Rational power-knot test for a full Dirichlet character orbit](dirichlet_galois_orbit_rational_fourth_knot_norm_test_20261210.md): coordinate norms avoid trace cancellation, with O(m²) rational summands at m^(2ℓ) knots.
 
 - [One subquadratic rational replay serves every Dirichlet character of a modulus](dirichlet_all_characters_group_ring_subquadratic_knot_replay_20261210.md): a contracted residue-vector recurrence, with an all-power two-aggregate exponent approaching 4/3 in m.
+
+- [Separate Artin holomorphy and GRH with finite rational tests](artin_holomorphy_grh_finite_rational_dual_power_tests_20261210.md): direct Euler coefficients detect poles, reciprocal coefficients detect zeros, and orbit norms preserve every embedding.
