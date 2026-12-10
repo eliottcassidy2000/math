@@ -10,8 +10,9 @@ has the degree-three Moore Petersen graph as its
 skeleton. On the same p=5 pair-sector trees, the exact
 coefficientwise repair cost is **25/9** with arbitrary
 line orientations, versus **3** if signs are constrained
-to be constant over each direction. This is not a
-repair cost for all 5-ary plane trees.
+to be constant over each direction. For the **full p=5
+plane**, including the pencil sector, the sharp cost is
+**14/5** instead.
 
 ## 1. Obtain the pair signs from whole affine lines
 
@@ -164,3 +165,72 @@ quotient switches fixed, because the determinant
 expands as an overall sign times the product of the
 fiber coefficients. No full-plane unsigned Pfaffian
 formula is asserted.
+
+## 4. Exact full-plane cost: 14/5
+
+The [concurrent general analysis](https://github.com/eliottcassidy2000/math/commit/f4d05a9be21338a5a236e906b28649faa9d8bfd4)
+independently obtains the pair-coherence classification and
+the Paley variational maximum 54 at p=5. The next facet
+determines the full-plane cost at this prime, and not just
+its parallel-sector lower bound.
+
+The two allowed tree types exhaust the plane. If a tree
+uses two parallel lines, two different transversals would
+give two distinct incidence paths between those two line
+vertices, a cycle. Therefore it must be the p parallel
+lines and one transversal. With no parallel pair, any
+three nonconcurrent lines form an incidence cycle, so the
+p+1 lines must be a whole pencil. At p=5 there are
+therefore 150 parallel-tree terms and 25 pencil terms.
+
+Let T and Z be the signed sums on these two orbits for a
+single signing. In the representatives of §2 every pencil
+has positive base coefficient. Translation has even sign,
+so it suffices to check the origin. With row index x+5y
+for the finite points, omitting 0, the pencil columns
+at 0 give the nonzero points in order t=0,…,4,
+each with i=1,…,4, via (i,it); then add the four
+points (0,i). The order has exactly 100 inversions,
+so the pencil sign is +1. In particular the all-positive
+line assignment has (T,Z)=(50,25).
+
+The table in §3 implies that T is always 2 modulo 4:
+each Q is 1 modulo 4 and `Σ d_u∈{−10,−6,6,10}`.
+Thus either |T|≤50 or |T|=54. In the latter case,
+to attain the maximum a signing must have three
+directions constant and three with a single minority
+line. In detail, at T=54 the d-vector consists of
+three +3 and three −1 entries (up to relabeling);
+its maximizing Q is 5 on the former and −3 on the
+latter. For T=−54 reverse the aggregate signs and
+make the analogous choices. The pencil coefficient is
+therefore a constant sign times `(−1)^r`, where r
+counts how many of the three minority lines pass
+through the pencil point. The lines have distinct
+directions, so inclusion–exclusion on the 25 points
+gives sum
+```
+25 − 2·15 + 4·3 − 8·1_(concurrent) = 7 or −1.
+```
+Hence |Z|≤7 at |T|=54, and a signing attaining
+(T,Z)=(54,7) is available: use the example P from §3,
+with the three minority lines chosen nonconcurrent.
+Its majority-sign product is +1, since three
+directions have Q=−3 and the product of the P signs
+is −1.
+
+Now every signing obeys `|9T+2Z|≤500`.
+For |T|≤50 use the trivial |Z|≤25, and for |T|=54
+use |Z|≤7. The all-positive target has functional
+value 1400. Thus every coefficientwise repair has
+cost at least 1400/500=14/5. To achieve it, average
+each of the two displayed extremal signings over the
+square-determinant affine group as in §3, which is
+transitive separately on the parallel trees and pencils.
+Give the averaged (54,7) vector coefficient 5/2 and
+the averaged (50,25) vector coefficient 3/10:
+their totals are exactly (150,25), hence the coefficient
+on every tree is one. The sum of the two positive
+weights is 14/5. In independent saturated plane
+fibers with fixed quotient switches, the same
+functional and construction tensor to cost (14/5)^k.
