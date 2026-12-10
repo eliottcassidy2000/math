@@ -736,3 +736,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Cyclotomic remainder ghost solver](absolute_ghost_cyclotomic_remainder_solver_20261210.md): compute the exact intermediate trace using one polynomial remainder, without constructing finite-field extensions; six small exact budget replays include the translated six-root packet over F₄.
 
 - [Extension-degree divisor law for rational ghost budgets](absolute_ghost_extension_degree_divisor_law_20261210.md): for p^a≥r the budget depends only on gcd(a,ord_D(p)), monotone on its divisor lattice. In characteristic two with {3,7}, budgets across gcd classes 1,2,3,6 are 8,6,4,4.
+
+- [Two-root divisor-spectrum universality](absolute_ghost_two_root_divisor_universality_20261210.md): one squarefree missing index in characteristic two realizes every finitely generated divisibility upset. Primitive divisors choose the clocks; split and unordered descent can differ at the same budget.
