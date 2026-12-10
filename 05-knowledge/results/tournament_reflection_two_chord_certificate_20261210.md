@@ -2,7 +2,7 @@
 
 Continuation of [64 → 20 → 10](radix9_64_two_twenty_reports_aliquot_metagraph_20261209.md). Fix the ordered Hamilton path on n vertices. A mask records which free chords (nonconsecutive pairs) point backwards relative to the transitive tournament. Let ρ reverse the order of the path and take converse, which reflects the chord coordinates. The initial color is tournament isomorphism modulo converse. The dynamical equivalence is the coarsest equitable partition refining those colors for uniform single free-chord flips.
 
-**Results.** A full order-eight census stabilizes at the 1,050,624 reflection orbits. More generally, an exact reduction to the two-backward-chord layer certifies the reflection quotient for every order 5 through 24 without a full cube census above order eight. The reduction works at every order. A stronger all-order sparse certificate is expressible in first-order logic on folded finite paths and therefore decidable in principle; its general truth has not been established.
+**Results.** A full order-eight census stabilizes at the 1,050,624 reflection orbits. More generally, an exact reduction to the two-backward-chord layer and an independent omitted-path-edge signature certify the reflection quotient for every order 5 through 30 without a full cube census above eight. The stronger free-neighbor-set test was checked consecutively through order 24. The reduction works at every order. A stronger all-order sparse certificate is expressible in first-order logic on folded finite paths and therefore decidable in principle; its general truth has not been established.
 
 ## Why two chords determine the whole quotient
 
@@ -54,6 +54,17 @@ For the two-chord test this means only states carrying a chord of length at most
 ## A cheaper exact first-profile readout: inspect the forbidden flips
 
 For each marked path through a tournament, the free-chord neighbor multiset plus the multiset of labels obtained by flipping a *path edge* is the all-edge flip multiset. The latter is a function of the initial unmarked isomorphism/converse color alone. Therefore inside any one initial color the free-chord first profiles are equal if and only if the omitted path-edge first profiles are equal. It is enough to test n−1 forbidden flips rather than all binom(n−1,2) free ones. Combined with the short-chord lemma, at most O(n⁴) candidate masks need be canonized in this signed-subtraction method. The counts in the table above use the independent neighbor-set test (free flips, with no multiplicities); the omitted-edge identity is for **multisets** and does not claim equality of the corresponding set signatures.
+
+Run `node 04-computation/tournament_reflection_sparse_shell_20261210.js --path 30` to reproduce the omitted-edge test. It separates each two-chord orbit consecutively through order 30. The endpoint rows beyond the free-set replay are:
+
+| n | two-chord orbits | initial colors | distinct omitted-edge multiset profiles |
+|---:|---:|---:|---:|
+| 25 | 19,074 | 18,580 | 19,074 |
+| 26 | 22,530 | 21,990 | 22,530 |
+| 27 | 26,442 | 25,855 | 26,442 |
+| 28 | 30,836 | 30,199 | 30,836 |
+| 29 | 35,763 | 35,075 | 35,763 |
+| 30 | 41,251 | 40,509 | 41,251 |
 
 ## An all-orders route that keeps the exact reflection
 
