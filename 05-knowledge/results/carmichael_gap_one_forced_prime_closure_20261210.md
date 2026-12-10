@@ -30,7 +30,7 @@ The weakest branch already forces these thirteen squares: 3,7,13,43,79,547,3319,
 
 ## Reproduction
 
-In the second coordinate of the script, a value of 3 or 5 in a lower-bound branch means at least that value. All sieve indices and multiplication cutoffs are exact small integers; mandatory divisor lengths use BigInt.
+In the script, the v₃=3 and v₇=5 branch labels denote lower bounds, not exact valuations. All sieve indices and multiplication cutoffs are exact small integers; mandatory divisor lengths use BigInt.
 
 ~~~js
 const B=1000000;
