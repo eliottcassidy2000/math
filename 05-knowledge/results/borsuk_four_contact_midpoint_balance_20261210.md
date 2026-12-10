@@ -58,6 +58,14 @@ The function \(B_r(2r-1/2)\) increases: \(\partial_z B_r(z)>0\) as above, and \(
 \]
 This contradicts the supposed unit pair. Each closed contact cell is compact, so its diameter is strictly less than one; any tie rule partitions into at most five such pieces.
 
+## The unmodified contact rule can fail in the middle
+
+There is a seven-point example at \(r=8/25=0.32\) in which every tie rule for the five nearest-contact cells fails. Work in \(\mathbf1^\perp\subset\mathbb R^5\) with the five regular contacts \(p_j=\sqrt{5r/4}(e_j-\mathbf1/5)\). Put \(b=28/125=0.224\), \(n=b p_1/\sqrt r\), \(d=(0,1,1,-1,-1)/4\), and take \(x=n+d,\ y=n-d\). The five contacts already force circumradius \(\sqrt r\) by their zero centroid. Both additional points have squared norm \(b^2+1/4=0.300176<r\). The contacts have squared pairwise distance \(5r/2=0.8\), and \(|x-y|=1\). The worst contact-to-extra-point squared distance equals
+\[
+ r+b^2+\tfrac14+\sqrt r\left(\tfrac b2+\tfrac{\sqrt5}4\right)<1
+\]
+by \(\sqrt r<0.5657,\ \sqrt5<2.2361\). Hence the diameter really is one. The unique nearest contact for both \(x,y\) is \(p_1\): their scalar product with \(p_1\) is \(b\sqrt r\) and that with every other contact is at most \(\sqrt r(-b/4+\sqrt5/8)\), strictly smaller since \(5b/4=0.28>\sqrt5/8\). The actual contact set has exactly these five points, so a different contact choice cannot fix the problem. This does not refute the conjecture or weighted/rotated rules; indeed one can put the two extra points into two different contact classes because all the other distances are strictly smaller.
+
 ## Further use
 
 The proof borrows the residual-trace viewpoint from [the project’s near-Moore spectral constraint](https://app.slack.com/archives/C0CR5PHT4LR/p1796924128519239) and the shared-region idea from the [Pollock overlap slices](https://github.com/eliottcassidy2000/math/blob/15f145e5ae466fdddeed8d364bac44886a7f2433/05-knowledge/results/pollock_uniform_overlap_slice_norm_two_order_cells_20261210.md). Here the residual is positive semidefinite, which lets the unit pair charge it through the half-chord rather than its two endpoint norms. A sharper inequality must retain more than its trace: the bound used here separately extremizes the contact covariance in the chord direction and the overlap in the common contact, without requiring those scenarios to be compatible. No part of this argument presupposes that the five nearest-contact cells always work.
