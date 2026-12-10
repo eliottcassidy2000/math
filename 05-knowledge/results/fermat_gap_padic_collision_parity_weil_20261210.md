@@ -30,3 +30,20 @@ If D is odd, success now needs both w and w+d to have positive, odd valuation, i
 At p=17 take a=39927 modulo 17^4 (so a²=2 there). Enumerating square residues and x mod 17^4 gives losses approximately 0.0016403 for D=1,d=1, and 0.0008261 or 0.0010057 for D=2 with d=1 or d=3. The Haar predictions are respectively 0.0016340, 0.0008198, and 0.0010121. Every disagreement between a finite-depth test and Haar acceptance lies in a simple-root class mod 17^4 of at least one factor, so the error in a difference is at most 8/17^4. In particular finite-depth equality should not be assumed.
 
 Next test: if several common-root pairs split at separately prescribed valuations, can the loss be added across disjoint p-adic residue charts, and what happens when three probes share one chart? The exact split here depends on the square class of the simple-root derivative and on both unit tests, not on just the mod-p overlap.
+
+## The first finite-depth discrepancy reads the separation exactly
+
+Let L_K(h) be the fraction of x mod p^K for which both probes are squares mod p^K, allowing the zero residue. Define s_K=p/[2(p+1)] if K is even and s_K=1/[2(p+1)] if K is odd. For K≤D, L_K(h)=L_K(h₀) simply because the shifts are congruent. For K>D put I=1 if D is even and ε=1, and I=0 otherwise. Then
+~~~
+L_K(h₀)−L_K(h) =
+  L(h₀)−L(h) + (1−2I)p^(−K)(1−s_K).
+~~~
+Indeed, the only differences from the Haar tests arise in unresolved root balls, where the corresponding factor vanishes mod p^K. At the exact collision there are three unresolved accepted balls. In the perturbed case with K>D, the two unshared balls remain accepted, and the two former shared roots now give two different unresolved balls, each accepted at finite depth precisely when the *other* factor has even order D and correct unit character. Within any such ball, replacing the finite-depth automatic pass by the actual local test retains the fraction s_K; at the exact collision the two local tests agree. Subtract the two corrections.
+
+In particular the first difference is at K=D+1. Measured in numbers of residues mod p^(D+1), it is exactly
+~~~
+1          for odd D,
+(p+3)/4    for even D with ε=−1,
+(p−1)/4    for even D with ε=+1.
+~~~
+This is an exact depth-and-leading-unit observer for a known collision chart, not a claim that arbitrary unmarked p-adic statistics reconstruct the roots. The [first-conductor versus stationary-tail distinction in the mixed-cube discussion](https://app.slack.com/archives/C0CR5PHT4LR/p1796902457394149) motivates keeping these finite and limiting counts separate.
