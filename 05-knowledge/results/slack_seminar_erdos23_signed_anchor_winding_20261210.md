@@ -48,6 +48,25 @@ Indeed \(\sum Q(x)\le D\alpha\) for the outside independence number \(\alpha\), 
 \]
 Separate convexity reduces each rectangular range to its corners. For \(D\le m^2/100\), this yields the sharp conjectured bound through **\(b\le16m/5\)** in the balanced signed case and through **\(b\le59m/20\)** in the bipartite \(U\) case. The support and winding hypotheses are essential to these particular estimates; this is not unrestricted Erdős #23.
 
+
+## 4. Allowing the signs to see the break removes the winding obstruction
+
+The exact signed problem above requires the choice of signs to be independent of the core break. There is a strictly more flexible rule which still leaves every one-vertex anchor coin fair **conditional on each break**. For a given break, call a weak type active if its two anchor classes have opposite colors. The five breaks activate respectively the five consecutive pairs of weak types; this is a direct check on the alternating five-site coloring. Inactive vertices have their final color forced by the break. Active vertices can realize either final color. Choose an ordinary maximum cut of the active induced graph and flip a fair common coin for those active vertices, so that every active vertex still chooses each anchor with probability one half. Inactive weak vertices may choose a fair anchor coin without affecting their color. The core and strong–weak expectations remain exactly the same. Edges between active and inactive weak vertices cost one half conditionally, whatever maximum cut was selected.
+
+The resulting weak–weak charge, which is **the exact minimum** in the break-dependent class with conditional fair marginals, is
+\[
+  \frac35|E_=|+\frac15|E_d|+\frac35|E_i|
+       +\frac15\sum_{j=0}^4\beta\bigl(G[W_j\cup W_{j+1}]\bigr).
+\]
+Indeed equal types are inactive together on three breaks and then coincide; their two active breaks cost only the unsplit edges. Disjoint types are jointly active on exactly one break, singly active on two, and on the last two have opposite forced colors. Intersecting types are singly active on four breaks and have the same forced color on the fifth. No active-active expectation can be less than the minimum cut deletion on that active graph, and the common-coin reversal of a maximum cut attains it without disturbing any marginal. This explains directly why the two stages of correlation do not need the same constraint.
+
+In particular if \(U\) is bipartite then each active induced graph is bipartite, so all five terms vanish. The bipartite six-cycle obstruction from section 2 costs zero above the edge-wise minima under this more flexible rule. Consequently **the full \(b\le16m/5\) range also holds whenever \(U\) is bipartite**, rather than only when its signed marking balances. More generally the typed active order profile gives
+\[
+ \sum_j\beta(G[W_j\cup W_{j+1}])
+      \le \frac2{47}\sum_j (|W_j|+|W_{j+1}|)^2
+\]
+by the same finite blow-up transfer of [Balogh–Clemen–Lidický](https://arxiv.org/abs/2103.14179); the exact induced cut numbers can be used instead. This overlap-weighted term preserves which parts of the outside graph are simultaneously switchable, and is at most \(4w^2/47\).
+
 ## Archive transfers
 
 - [Gaussian Fermat link suspensions](https://github.com/eliottcassidy2000/math/commit/fa43088aeb83ddab3f0589027e6bd65c4ba38e15): collapsing the common marked links preserves the residual loops, not only their individual sizes. Here contracting the disjoint-edge components leaves precisely the opposite-sign constraints that can obstruct gluing.
