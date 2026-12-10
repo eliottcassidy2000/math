@@ -4,7 +4,7 @@
 ```
 (π/4) (liminf A(x)/√x)^2 ≤ R₀ − 1 − ε.
 ```
-The constant is not evaluated here. In particular this improves [Euler's one-unit discrete correction](https://app.slack.com/archives/C0CR5PHT4LR/p1796924190228919) by a uniform positive amount, even as the cap varies. It does not prove [Erdős #40](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB40%C2%BB/). The obstruction is relational: each separate Abel scale can have a flat high-frequency profile, but the profiles at all complex Abel parameters cannot come from one holomorphic function.
+The quantitative argument in section 4 permits ε=2^(-64). In particular this improves [Euler's one-unit discrete correction](https://app.slack.com/archives/C0CR5PHT4LR/p1796924190228919) by a uniform positive amount, even as the cap varies. It does not prove [Erdős #40](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB40%C2%BB/). The obstruction is relational: each separate Abel scale can have a flat high-frequency profile, but the profiles at all complex Abel parameters cannot come from one holomorphic function.
 
 ## 1. Set up a uniform near-equality contradiction
 
@@ -58,3 +58,19 @@ On a countable dense set of z with rational real parts, the modulus convergence 
 Thus g has no zeros and log|g|² must be harmonic. Yet −(1/2)log(2 Re z) has Laplacian 1/(2(Re z)²)>0. Contradiction.
 
 The argument normalized by L_j **before** selecting the Fourier cutoffs and then made the approximation error o(1/L_j). This is why it proves one absolute positive gap rather than merely excluding equality for each individual fixed cap.
+
+## 4. A numerical gap: ε=2^(-64)
+
+Here a finite net replaces the nonquantitative normal-family step. Fix one cap and set L=R₀−1. Suppose πc²/4≥L−η, with η=2^(-64). Use the same G and B, at scale X→∞. For any fixed u in [3/4,5/4] the prefix lower bound gives 2u B(u)^2≥1−η/L−o(1). Use the major-arc cutoff proof with errors tending to zero (L is now fixed). Combining the tail lower and upper bounds as above also gives 2u B(u)^2≤1+o(1). With m(u)=(2u)^(-1/2), expanding the second moment of |G(u)|²−m(u) on the tail shows it is at most 2η+o(1): the tail variance about B is at most η B²+o(1), and the squared discrepancy (B−m)² is at most η²+o(1). The omitted arc has probability o(1). Consequently for δ=2^(-12) and each fixed z with real part in this interval,
+```
+limsup_(X→∞) Pr( ||G(z)|²−m(Re z)| > δ ) ≤ 2η/δ².
+```
+Imaginary arguments still only shift θ.
+
+Use the compact disk |z−1|≤1/2. For Re z≥1/4 the cap count A(x)≤√(2R x)≤√(6L x), by partial summation, gives E|G(z)|²≤√(3π)<4. Sub-mean disks of radius 1/4 centered on the compact disk give E sup_(|z−1|≤1/2)|G(z)|²≤36. With probability at least 1−36/256, the sup norm is at most 16. On that event Cauchy's derivative estimate gives |G'|≤128 on |z−1|≤3/8, so |G|² is Lipschitz there with constant 4096.
+
+Take a square grid of mesh 2^(-15) on the square of side 1/2 centered at 1, and a regular circle grid of 2^26 points on |z−1|=1/4. Their union (including the center) has fewer than 2^32 points. All lie in the 3/8 disk and in the required real interval. By the preceding probability bound and the union bound, the chance that any evaluation fails is eventually less than 1/32. Indeed the bound on its limit superior is 2^32·2η/δ²=2^(-7). Thus for sufficiently large X choose one θ for which all evaluations match and the sup bound holds.
+
+Each point of the closed disk |z−1|≤1/4 is within 2^(-15) of a square-grid point. The squared modulus there is at least 1/√(5/2)−δ−1/8>1/2; hence there are no zeros in the closed disk. The boundary grid has arc mesh less than 2^(-25). The Lipschitz bound there and |m'|<1 give a discrepancy of |G|² from m of less than 2^(-11) at every boundary point. The center discrepancy is at most δ. Both squared moduli are bounded below by 1/2, so the log discrepancies are respectively less than 2^(-10) and 2δ. Harmonicity of log|G|² would therefore force the circle mean of log m(Re z) to differ from log m(1) by less than 2^(-10)+2δ<1/200.
+
+But f(u)=log m(u)=−log(2u)/2 has f''(u)≥8/25 on this real interval. Taylor's inequality and the vanishing mean of cos θ give a circle-mean excess of at least (4/25)·(1/4)²·(1/2)=1/200. This contradiction gives the stated numerical ε. Its value is deliberately conservative, and its existence is more significant than this particular number.
