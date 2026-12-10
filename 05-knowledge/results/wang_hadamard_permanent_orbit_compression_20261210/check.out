@@ -1,0 +1,7 @@
+Paley I q=3: permanent=8, mod 3=2
+Paley I q=7: permanent=384, mod 7=6
+Paley I q=11: permanent=-46080, mod 11=10
+Paley I q=19: permanent=-219414528, mod 19=18
+Paley I q=27: exact orthogonality/core sum checks; residue 2 by theorem
+Paley II q=5: permanent=-46080, mod 5=0
+C3^2 orbit-type controls: 40 pass; raw representatives fail 19 times
