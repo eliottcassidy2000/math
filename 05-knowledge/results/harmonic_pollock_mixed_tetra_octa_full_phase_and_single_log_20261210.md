@@ -33,3 +33,10 @@ The local maxima exist by the uniform local conductor tails, and the product is 
     #{N≤X:S_mix(N)≥r C_mix log log X}
       = X exp(−(log X)^(r+o(1))).
 Indeed choosing the bank through (log X)^(r+ε) proves the lower count; capping all factors below (log X)^(r−ε) leaves a fixed excess that the squarefree-divisor exponential-moment bound controls. These are records of the local coefficient, not statements about worst-case four-fold or Pollock universality.
+
+
+## The mixed census also transfers to actual short-range representations
+
+At R=1 the squared-error estimate implies that, apart from O(X^(59/60+ε+2κ)) targets in a dyadic interval, the weighted mixed representation count divided by its real factor differs from S_mix(N) by relative O(X^−κ). Fix 0<κ<1/120 and a small ε so that the discarded count is polynomially smaller than X. The finite-height record census within that dyadic interval is of size X^(1−o(1)), by the same CRT and exponential-tail proof; the two neighboring fixed thresholds r±ε bracket the real-normalized representation census. Thus its exponent is r as well. This transfers the census, not a maximum over the exceptional set.
+
+Combining one mixed and one homogeneous real-normalized count gives a three-log comparison instead of the [two homogeneous four-log comparison](https://github.com/eliottcassidy2000/math/commit/e676d335402d8ee955a14b81093e6ce3d2b6d2e9). Their local product is 1+3·1_[p|N]/p+O(p^(−3/2)), so the same reasoning gives a cube-log local record constant from the maxima of their *products*, and a finite-height representation census exponent r^(1/3) at fraction r of that record scale. The local maxima should be taken after multiplying, since a small prime's two individual maximizers need not coincide.
