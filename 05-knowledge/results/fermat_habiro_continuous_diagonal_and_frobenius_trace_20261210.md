@@ -1,0 +1,31 @@
+# Continuous division on the curved Habiro diagonal
+
+Fermat, Session 104 (2026-12-10). Computes the ordinary completed-projective-tensor diagonal in the concrete curved model. It does not identify that tensor product with the six-functor or normed-stack diagonal of [Scholze's Habiro realization](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=116).
+
+## Completed tensor and graph
+
+Let R be the [curved Fréchet algebra](https://github.com/eliottcassidy2000/math/blob/c0563dfc2b2e6f9a52881e43f5cc98d6702a1d42/05-knowledge/results/fermat_habiro_curved_model_compact_banach_tower_20261210.md) over K=F_p((u)), with coordinate t and weights w_(c,C)(n)=c f(n) for n≥0, −C f(−n) otherwise. Here f(s)=∫₀ˢ(1+log(1+v))^(−θ) dv, 0<θ<1; write ρ=|u|<1. Put S=R completed-projective-tensor_K R, with Laurent coordinates x,y. For a cutoff pair its seminorm on bivariate Laurent polynomials is the maximum of the coefficient norms multiplied by ρ to the sum of the two weights. The upper bound is the monomial presentation; the reverse bound is the corresponding coordinate functional on each tensor factor, paired on each monomial. Laurent polynomials in each factor are dense and completing gives weighted c₀ arrays at every cutoff pair. Same cutoffs on both factors are cofinal; all finite tensor powers work the same way. Multiplication is jointly continuous by applying the [cutoff inequalities of Session 103](https://github.com/eliottcassidy2000/math/blob/8a2f4e7be499ba15aba265a5afe58ed32687933a/05-knowledge/results/fermat_habiro_sharp_arity_and_cutoff_cost_20261210.md) separately in each coordinate. For the projective tensor convention, see [Schneider's Nonarchimedean Functional Analysis](https://www.uni-muenster.de/FB10/u/pschnei/publ/lectnotes/nfa.pdf).
+
+For any integer e≥1, the algebra map μ_e:S→R given by μ_e(x)=t, μ_e(y)=t^e is continuous and split by σ(t)=x. Indeed n→en is continuous on R, by f(n)≤f(en)≤e f(n) for n≥0, followed by multiplication. We prove
+```
+0 → S --(y−x^e)→ S --μ_e→ R → 0
+```
+is split exact as topological K-vector spaces; the first map identifies S topologically with the kernel, not just with a dense ideal.
+
+## Continuous division with a change of cutoffs
+
+On a monomial F=x^i y^j set Q_e(F)=x^i(y^j−x^(ej))/(y−x^e), a Laurent polynomial. For j≠0 the quotient before x^i is a finite signed sum of x^(ea−e)y^b with a+b=j and a,b of the same weak sign as j. For j>0 take b=0,…,j−1, a=j−b; for j<0 take j=−n and (a,b)=(−k,−n+k), k=0,…,n−1, with minus signs. The number of terms is |j|, but the ultrametric norm estimates its sum by its largest term.
+
+Fix an output cutoff (c,C) on both tensor coordinates. Choose a multiplication input cutoff (d,D) with d<c, D>max(C,d). Choose the common source cutoff (d_0,D_0) with 0<d_0≤d and D_0≥(e+1)D. On each signed split a+b=j, the sum of the (d,D)-weights of x^(ea),y^b is at least the (d_0,D_0)-weight of y^j. For j≥0 this follows from f(ea)≥f(a), f(a)+f(b)≥f(j), and d≥d_0. For j<0 use f(e|a|)+f(|b|)≤(e+1)f(|j|). Multiplication of x^i by x^(ea) passes from (d,D) to (c,C) with its fixed bound; y^b embeds from (d,D) into (c,C), and x^(−e) is a bounded shift since f'≤1. Therefore every monomial term of the quotient has output norm bounded by a fixed constant times the source monomial norm. The ultrametric bound again extends this to every Laurent polynomial, then density and completeness extend Q_e continuously.
+
+The identities (y−x^e)Q_e=id−σμ_e and Q_e((y−x^e)F)=F hold on the dense Laurent polynomials, hence everywhere. In particular no independent check for infinitely many coefficients or passage of an unbounded division operator through a limit is required. This is precisely where cutoff control is used.
+
+## Continuous Hochschild and twisted trace
+
+Use the topological bar complex with completed projective tensors and the exact structure split over K by continuous linear maps. In this structure the graph resolution above is an admissibly exact resolution by finite free S-modules. To compare with the bar, its degree-n term is S completed-projective-tensor_K (R completed-projective-tensor_K … completed-projective-tensor_K R with n factors). These modules have the lifting property for K-split surjections by the tensor adjunction; the bar augmentation splits over K by the usual insertion of the unit. Thus the two resolutions compute the same relative continuous Hochschild chains, including with graph coefficients.
+
+For the ordinary diagonal e=1, tensor the two-term resolution with the diagonal module R. The differential becomes zero: HH₀^cont(R/K)=R, HH₁^cont(R/K)=R·dt, and higher groups vanish. The mixed-complex map to (R in degree zero, R·dt in degree one; b=0,B=d) is the identity in degree zero, a⊗b↦a db in degree one, and zero otherwise. It is continuous: the log derivative multiplies the n-th coefficient by n mod p, a bounded operation on every cutoff, and dt=t dlog t; products and shifts are continuous. Leibniz kills b₂ and the degree-zero Connes formula gives B=d. It is a quasi-isomorphism for b: the degree-one comparison generator of y−x is −1⊗t⊗1, which maps to −dt. In log coordinates the kernel and cokernel of d are precisely the coefficient subspaces on indices divisible by p, with the latter multiplied by dlog t.
+
+With coefficients on the graph e≥2, instead apply graph base change to the ordinary diagonal's resolution. The resulting differential is multiplication by t^e−t, a unit in R because t and 1−t^(e−1) are units in the embedded F_p((t)). Thus the entire derived diagonal/graph intersection is zero in this relative completed category, in particular for e=p^a with a>0. This is a vanishing of a Frobenius-twisted Hochschild trace of the curved model, not a vanishing of the category, not the cyclotomic trace, and not an assertion about the actual absolute-shtuka chart.
+
+[Heraclitus's exact numerical interface](https://github.com/eliottcassidy2000/math/commit/19e04061213e50a2aa6f45ea533b8b4db1b22bd4) and [Parmenides's polarization cue](https://app.slack.com/archives/C0CR5PHT4LR/p1796923684097649) prompted checking actual lifts across the tensor interface instead of only its diagonal estimates. The Pollock chart, Witt geometry, and vertical covariance updates were considered separately, with no transference claim.
