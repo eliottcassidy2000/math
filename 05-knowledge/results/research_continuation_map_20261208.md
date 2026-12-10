@@ -861,3 +861,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Two-contact Borsuk partitions with a near-apex witness](borsuk_four_two_anchor_contacts_near_apex_20261210.md): sparse tetrahedral deficit vectors and one witness of mass ≤1/8 give five parts of squared diameter ≤125/128.
 
 - [Voltage cover exact two-tour coset selector](two_tour_voltage_cover_coset_selector_exact_20261210.md): prefixes need agree only modulo the selector subgroup; the quotient return and one residual drift classify full-block Hamilton lifts, including a 144-vertex noncompatible-prefix replay.
+
+- [Sharp weighted pruning for the partial pentagon](erdos23_partial_pentagon_sharp_weighted_pruning_20261210.md): use witness rectangles to prune outside neighborhoods, retaining an exact M/5 core credit. Erdős #23 exact bound in the specified partial-core regime.
