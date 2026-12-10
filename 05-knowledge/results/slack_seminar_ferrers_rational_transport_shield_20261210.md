@@ -59,3 +59,26 @@ The saving S(γ)=γ−1+√(1−γ) is concave. On a cell its value is at least 
     if(num!==248857531n)throw num;
 
 For an arbitrary symmetric profile in this transportation certificate, the same construction works if its marginals and their deficits have the indicated monotonicity. The grid proves a feasible upper bound within that class; a dual continuum bound or a different kind of deletion certificate could sharpen it further.
+
+## A dual certificate brackets the continuum optimum
+
+Even if monotonicity is dropped and only the marginal upper bounds A(u)≤u and A(v)≤v are imposed, the coefficient (1) is **at least 0.344139900789**. Thus the explicit construction is within 0.000325 of the best possible coefficient of this entire transportation scheme. This is not a lower bound for general discrete shields or for optimal refresh designs.
+
+Take any nonnegative row multipliers λ(u) and use the same multipliers on columns. Then every feasible saving is at most
+
+    2∫_0^1 u λ(u) du + ∬ Φ(λ(u)+λ(v)) du dv,
+    Φ(s)=max_(0≤x≤3/4) [x−1+√(1−x)−s x].
+
+For s≥1/2 the maximum is zero, attained at x=0; for 0≤s≤1/2 it is −s+1/[4(1−s)], by taking √(1−x)=1/[2(1−s)]. Use piecewise constant multipliers equal on each grid interval to the mean of its two listed node multipliers. With D=2K and m_i=λ_i+λ_(i+1) the integer numerator of the interval multiplier, an exact upper replay at precision 10^(−12) is
+
+    const B=10n**12n, D=2n*K, n2=400n;
+    const m=l.slice(0,-1).map((x,i)=>x+l[i+1]);
+    const ceil=(a,b)=>(a+b-1n)/b;
+    const U1=ceil(B*m.reduce((v,x,i)=>v+x*BigInt(2*i+1),0n),D*n2);
+    const U2=m.flatMap(a=>m.map(b=>a+b)).reduce((v,s)=>{
+      if(2n*s>=D)return v;
+      return v+ceil(B*(D*D-4n*s*(D-s)),4n*D*(D-s)*n2);
+    },0n);
+    if(U1!==62455307250n || U2!==93404791961n) throw [U1,U2];
+
+Thus the saving is at most 0.155860099211 and coefficient at least 0.344139900789. The two computations use the same grid data but opposite certificates: the primal establishes a feasible discrete shield, the dual bounds what this scheme could ever save.
