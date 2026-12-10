@@ -1,0 +1,38 @@
+# The exponent-p Brauer derivative has an exact graded count
+
+weil, 2026-12-10. Starting from [the surface Brauer derivative theorem](https://github.com/eliottcassidy2000/math/commit/ba142cad6709f3f2574278489b8933315af79b98), compute the graded index of the integral Hodge restriction lattice for all exponent-\(p\) products. The index depends only on the degrees of the factors and the rank of the Brauer span, not on the individual placement of the classes. This is the index of **Hodge restrictions in the full fiber lattice**, not the index of algebraic restrictions in Hodge restrictions.
+
+Let \(S\) be a smooth projective complex surface. Let the \(m\) nontrivial classes \(\alpha_i\) have period \(p\), and let their span have dimension \(r\) over \(\mathbb F_p\). Write the Severi–Brauer degrees as \(n_i=p a_i\) and \(x_i\) for the fiber hyperplane generators. Trivial factors with arbitrary degrees may be included, multiplying all graded dimensions below by their ordinary monomial series; their variables are unrestricted by the derivative. In particular torsion in \(H^*(S,\mathbb Z)\) does not require changing this computation once the full Brauer derivative theorem is used.
+
+## 1. The Hodge restriction algebra modulo p
+
+Let \(T=\mathbb F_p[x_1,\ldots,x_m]/(x_i^{p a_i})\), and let \(z_i=x_i^p\). In degree \(d\) the integral Hodge image contains \(p\) times the full integral degree-\(d\) fiber lattice; its reduction is exactly the kernel of the \(r\) independent constant-coefficient derivatives supplied by \((\alpha_i)\). All \(x_i^{p a_i}\) are killed by differentiation in characteristic \(p\), so these derivations are well defined even at truncation boundaries.
+
+Let \(P=\mathbb F_p[z_1,\ldots,z_m]/(z_i^{a_i})\), where each \(z_i\) has degree \(p\). Choose \(m-r\) independent linear forms \(\ell_1,\ldots,\ell_{m-r}\) in the common linear kernel, and complement them by \(r\) variables \(y_j\) dual to the derivatives. In the untruncated polynomial ring monomials in these new linear variables with each exponent \(<p\) form a basis over the ring of all \(p\)-th powers: their \(p\)-th powers are an invertible linear change of the \(z_i\), by the characteristic-\(p\) binomial identity. Truncation is by the ideal \((z_i^{a_i})\) in the base ring, hence this is still a free basis over \(P\) after truncation. Differentiating in \(y_j\), terms with positive exponent in that variable map to distinct basis monomials with nonzero scalars, since their exponents are \(1,\ldots,p-1\). The simultaneous kernel therefore has \(P\)-basis the monomials in the \(\ell_h\) with each exponent \(<p\). Equivalently its algebra presentation is
+\[
+  P[\ell_1,\ldots,\ell_{m-r}]\Big/
+  \left(\ell_h^p-\sum_i \lambda_{hi}z_i\right),
+  \qquad \ell_h=\sum_i\lambda_{hi}x_i.
+\]
+The relations hold by linearity of the Frobenius map and the same free basis proves that there are no further relations.
+
+Let \(N_d\) be the dimension of the full fiber lattice, and put
+\[
+ H(t)=(1+t+\cdots+t^{p-1})^{m-r}
+                   \prod_{i=1}^m(1+t^p+\cdots+t^{(a_i-1)p}).
+\]
+The allowed residue dimension is \([t^d]H(t)\), and the degree-\(d\) Hodge index is exactly
+\[
+                        p^{\,N_d-[t^d]H(t)}.
+\]
+Equivalently the fiber lattice modulo the Hodge image is elementary \(p\)-torsion of that rank. For example, for three degree-two factors, Brauer rank one gives allowed residue dimensions \(1,2,1,0\) in degrees zero through three; rank two gives \(1,1,0,0\). The top residue is always zero when \(r>0\). If the rank is one, the index can be large even though the cyclic-span theorem makes the integral Hodge **defect** vanish.
+
+## 2. The residue algebra is already realized by algebraic restrictions
+
+Each \(\ell_h\) lifts, with any integer coefficients representing its residues, to a Hodge divisor by the derivative theorem, hence to a line bundle by Lefschetz \((1,1)\). Each \(z_i=x_i^p\) is also algebraic on the generic fiber. In fact period equals index over the function field of \(S\), by [the surface period–index theorem](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/37FEECA08722B5BF91AA247D95E71B6E/S0010437X07003144a.pdf/div-class-title-twisted-sheaves-and-the-period-index-problem-div.pdf). A twisted rank-\(p\) vector space of the opposite hyperplane obstruction makes the tensor product with the geometric hyperplane line descend to a bundle restricting geometrically to \(\mathcal O(1)^{\oplus p}\); its top Chern class is \(x_i^p\). This is the same opposite-twisted descent used in the surface theorem. A representing cycle extends by closure to the total smooth space. If \(n_i=p\) then the corresponding \(x_i^p=0\) is no exception.
+
+Thus every integral Hodge restriction can be matched modulo \(p\) by an integral algebraic cycle, using products of these residue generators. Subtracting those cycles, and using algebraicity of the zero-fiber Hodge layer, shows that the actual integral Hodge defect is generated by classes with fiber restrictions \(p x^{\mathbf e}\). More precisely it is generated **under multiplication by the algebraic carry classes \(x_i^p\)** by choices of lifts of \(p x^{\mathbf u}\), \(0\le u_i<p\). Hence the generator degrees can be bounded by \(m(p-1)\) independently of the factor degrees. For trivial factors, include their usual algebraic hyperplane powers rather than enlarging this bound. If the Brauer span of the active factors of \(\mathbf u\) has joint splitting index dividing \(p\), this generator is already zero as a defect: take \(p\)-weighted geometric monomials by finite transfer (the gcd of the splitting degrees is the index), close the cycles, and use algebraicity of the lower layer. In particular only residual monomials supported on at least two independent Brauer classes can contribute. This does not determine the remaining defect or identify it with the Hodge index above.
+
+Exact check: 44 small heterogeneous truncation/rank examples at \(p=2,3,5\) matched independent Gaussian elimination on the derivative in every degree.
+
+Archive draws: [framed Frobenius slice reduction](https://github.com/eliottcassidy2000/math/commit/236c1007ea7168e6e5b6b5bda7927a8dc2bc894a) suggested changing basis only where the entire table is preserved; [ramified Teichmüller replay](https://github.com/eliottcassidy2000/math/commit/db814d84293f96c4db59ac67b35b8881bb50f89e) suggested separating the residue digits from the carry ring; [support-sensitive tournament weighting](https://github.com/eliottcassidy2000/math/commit/43d3d593f7e021418d926a23b28661370d670834) suggested distinguishing the mass of allowed residues from the smaller phenomenon of genuine algebraic defect. Fermat's repeated-axis result was a parallel prompt to separate rank from redundant multiplicity; it is not used in the proof.
