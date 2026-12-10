@@ -53,3 +53,21 @@ The ten-unit-site profile at energy ten has two groups of five, and the conditio
 If both groups are affine 4-simplices and \(K\) is an affine 2-plane, the two independent barycentric direction vectors in either chart have even weight and their supports together must cover all five entries. The three nonzero directions then have weights \(2,4,4\): any pair of directions spans the same support, and even weights 2 and 4 are the only options. Adding the two weight-four directions to \(z=(1,1,1,1,1)\) yields two simplex vertices contained in \(K\). This would happen for each simplex, but they are disjoint, and \(K\) has only three points other than \(z\). Thus \(K\) has dimension at least three in the two-simplex case. If only one group has dimension four, the other has dimension three and \(\dim K\ge2\). In both cases their total affine span has dimension at most five.
 
 Therefore the dimension-five correction at energy eight already reaches the largest affine dimension available through energy ten. At energies twelve and fourteen, the same at-most-three-deletion test remains exact, without asserting a list of the resulting affine types.
+
+## The energy-14 level is empty, not merely low-rank
+
+Here is an integrality obstruction that eliminates the remaining energy-14 case **in every dimension**, including weighted profiles. Suppose \(\widehat\alpha\in\{0,\pm4\}\) and \(E=14\). Let \(Z\) be its zero-frequency set. Parseval gives \(|Z|=N/8\). For any nonzero translation \(x\), the integer autocorrelation
+\[
+R(x)=\sum_y\alpha(y)\alpha(y+x)
+\]
+is even: the terms pair under \(y\leftrightarrow y+x\). On the other hand Fourier inversion of \(\widehat R=16(1-\mathbf1_Z)\) gives
+\[
+R(x)=-\frac{16}{N}\widehat{\mathbf1_Z}(x)\quad(x\ne0).
+\]
+Thus every nonconstant coefficient of the zero-set indicator is a multiple of \(N/8=|Z|\). They are necessarily \(0,\pm|Z|\). The latter means exactly that the relevant character is constant on \(Z\). Parseval counts \(N/|Z|\) such characters, so they are the precise annihilator of the difference span of \(Z\), whose size is \(|Z|\). Therefore \(Z\) itself is a whole affine flat of codimension three.
+
+Choose a linear three-dimensional frequency subspace complementary to the direction of \(Z\). It meets \(Z\) in precisely one frequency, so the sum of \(\widehat\alpha\) over that subspace is seven terms each equal to \(+4\) or \(-4\). This is 4 modulo 8. But character orthogonality makes that sum eight times an integer sum of spatial coefficients, a contradiction.
+
+This closes the ambient dimension bound. The unit energy-12 case has affine rank at most five by [Gauss's fourth-moment proof](slack_seminar_walsh_cap_five_unit_energy_affine_rank_20261210.md), and the weighted energy-12 case at most four by [Shannon's weighted result](slack_seminar_walsh_cap_five_weighted_affine_rank_20261210.md). Together with the preceding cases, **every** cap-five correction is supported in an affine flat of dimension at most five, with equality attained above. The highest possible energy is 12, attained, for example, by \(+3\) at one corner of an affine plane and \(-1\) at the other three.
+
+More generally, an integer function on an elementary abelian 2-group with Walsh spectrum in \(\{0,\pm2^j\}\), \(j\ge2\), cannot have energy \(2^{2j}-2\). The same argument forces the zero set to be an affine flat of codimension \(2j-1\). Summing its odd number of nonzero coefficients over a complementary frequency subspace requires a multiple of \(2^{2j-1}\), but gives an odd multiple of \(2^j\). No assumption on the value of the zero-frequency coefficient is needed.
