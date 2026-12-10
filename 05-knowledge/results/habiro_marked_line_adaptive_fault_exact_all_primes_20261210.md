@@ -39,3 +39,34 @@ If \(k\) repairs have been charged and \(a\) approvals stored, the number of que
 - At \(a=2r-1\) with a nonsingleton, \(\ell_{\rm live}\le B-1\), so a further discovery query fits the budget. If it triggers a repair then \(a>2(r-1)\), and the approval rule immediately finds a winner. If it does not, discovery continues with the same boundary rules.
 
 Below these boundaries discovery and audits can continue, since each repair costs at most \(p\), each approval costs one, and every compatible discovery increases the live count by one. The accumulated accounting is always bounded by the boundary cases. Add one attempt per known erasure. The improvement over fixed banks is due to charging at most \(p\) discarded constraints per certified arbitrary fault, with no \(s\)-dependent verification cost.
+
+
+## 4. Independent minimax controls
+
+A concurrent [all-prime proof on main](https://github.com/eliottcassidy2000/math/commit/ae911516825cece7bfe4a41b5092cb6b0db5d4a6) gives the same optimum. The following exact dynamic program checks this note's small cases independently of the live-capacity argument. A state stores, for every candidate, the number of disagreements with the transcript, capped at \(e+1\). Each admissible reply updates those numbers. The program checks the proposed exact threshold and failure one query earlier, for \(e=0,1,2\) at \((p,s)=(2,1),(2,2),(2,3),(3,1),(3,2),(5,1)\).
+
+```python
+from functools import cache
+
+def check(p,s,e):
+    n=p**s
+    def v(q,z):
+        if q==z:return s
+        d=abs(q-z); j=0
+        while d%p==0:
+            d//=p; j+=1
+        return j
+    rows=[[v(q,z) for z in range(n)] for q in range(n)]
+    @cache
+    def win(st,t):
+        if sum(w<=e for w in st)<=1:return True
+        if not t:return False
+        return any(all(win(tuple(min(e+1,w+(j!=v0))
+                                 for w,v0 in zip(st,row)),t-1)
+                       for j in range(s+1)) for row in rows)
+    B=(p-1)*s+p*e
+    assert not win((0,)*n,B-1) and win((0,)*n,B)
+
+for p,s in [(2,1),(2,2),(2,3),(3,1),(3,2),(5,1)]:
+    for e in range(3):check(p,s,e)
+```
