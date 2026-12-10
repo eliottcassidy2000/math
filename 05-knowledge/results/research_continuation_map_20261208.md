@@ -432,3 +432,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Planar prime-gap multiplier dictionary (December 10).** [Semiprime squares in triangular and hexagonal numbers](triangular_semiprime_square_multiplier_prime_gap_20261210.md) (`e1ad0cd5`): exact criterion from the two coprime Lehmer factors; fixed nontwin gaps have finitely many candidates, with the first admissible nontwin gap at 12.
 
 - **Prime-step Pell sandwich (December 10).** [Cyclotomic norms, exact dyadic overlap, and local sieve](pell_prime_sandwich_cyclotomic_norms_and_dyadic_overlap_20261210.md) (`fb55249c`): the integral comparison has exactly r order-two coordinates, with Frobenius determined by 2 mod ℓ; both planar prime pairs are locally admissible.
+
+- **Integral gluing model (December 10).** [Multi-chart cyclotomic Smith defects](real_cyclotomic_multichart_gluing_exact_smith_20261210.md) (`ce5f8ad1`): pair defects are elementary, but p-chains retain p^(s−i) per earlier chart rank; the tuple on indices 3, 6, 12 passes all pairwise tests and fails global gluing.
