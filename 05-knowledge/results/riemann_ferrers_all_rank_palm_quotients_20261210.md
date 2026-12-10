@@ -4,6 +4,8 @@ A far Ferrers seam does not just bias the middle nullity by the number of lines.
 
 This extends the [planted odd seam](shannon_ferrers_critical_tail_atoms_and_planted_odd_seam_20261210.md), the [two-form recursion](shannon_ferrers_atom_sign_exact_two_form_recursion_20261210.md), and the [critical moment window](slack_seminar_ferrers_critical_moment_window_20261210.md). Throughout, the tile is uniform **marked**, with diagonal 1. No unmarked quotient or arithmetic Frobenius law is asserted.
 
+The concurrent [rank-one Palm transform](https://github.com/eliottcassidy2000/math/commit/9577c9c641c40c935c74cd9dcb9ec1cdf1b2deb3) keeps the rank and side separate at the ordinary atom. The concurrent [rank-one orientation and critical-window law](https://github.com/eliottcassidy2000/math/commit/198c7132d3553de1d9b1e9feb9ac87122182f97a) keeps the rank marks. Here the remote formulas include arbitrary d, quantitative convergence, the full post-mark split, and the marked window's unscaled residual.
+
 ## One kernel, two forms, an exact mass
 
 Write q for the field order. For a cut of size (m−a)×m, with a≥0 fixed, let h be the larger-side nullity in the limit m→∞. Let L(h,d) be the number of d-planes in an h-space, and B_d=∏_(i=1)^d (1−q^−i). Conditional on h, the right and reflected left wings start with dimensions h and h−a; their successive scales are q^j and q^(j+a), j≥1. Their sum, minus (q^h−1)/(q−1), is C_a. Thus C_0=D and C_1=Z in the earlier notation.
@@ -53,6 +55,16 @@ This is also C_(a+d). Here is the cut identity that proves the equality: on any 
 Moving the reference e to e+1 multiplies this by q and subtracts 1. On a board of length 2m−a−2, compare the cuts with imbalance a and a+2 and use this affine relation before taking limits. It gives C_(a+2) =_law q C_a−1, and hence the equality required on the right. The limiting two-form model for any fixed a follows by the same finite-window coupling as for a=0,1: the surplus changes the two initial dimensions and the scale of the reflected wing, but not the conditional forms. The omitted windows tend to zero in probability by summing the expected mark weights.
 
 For d=1 the removed variable is exactly q^k, and the parity alternation of the earlier boundary law follows: D leaves Z, and Z leaves qD−1. The proof here does not use a one-big-jump approximation for the **conditional** law at a designated marked seam. For d=2 both rank-one and rank-two terminal marks occur; their immediate rewards before any future marks are q and 1. The second component deliberately keeps these distinct. We do not claim higher-rank events dominate the unconditioned error to the rank-one tail asymptotic.
+
+## The optimal side decoder for any surviving rank
+
+At a remote d-mark, give the two sides equal prior weight, or sample according to their mark intensities (which are equal). Only the heading-side label and central nullity h are at issue; no residual is used by the decoder. For a≥1 the optimal rule in the limiting law is **guess right exactly when h<a+d**. Its accuracy is
+
+    (1 + Pr(U_|a−d| < min(a,d)))/2,
+
+where U_c is the smaller-side nullity of the limiting c-surplus matrix. For a=0, rank gives no advantage over chance.
+
+Indeed the ratio of right to left likelihoods, when both are possible, is q^(-2ad)L(h,d)/L(h−a,d). The ratio decreases in h since each factor (q^x−1)/(q^(x−a)−1) does. At the first possible left case h=a+d it is q^(-2ad)L(a+d,d)<1: for d≥2 use L(a+d,d)≤q^(ad)/B_d and B_d>1/4, and for d=1 sum 1+q+…+q^a<q^(2a). Below that threshold the left is impossible. Under the right likelihood, quotient out the planted d-plane; the original h is d plus the right nullity of the new rectangle. If a≥d that right nullity is U_(a−d)+(a−d), and if a<d it is U_(d−a). This gives the stated accuracy and specializes to the ordinary odd decoder when a=d=1.
 
 ## Sampling at the critical moment, with the residual retained
 
