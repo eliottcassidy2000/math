@@ -238,3 +238,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Higher indexed tail energies detect additive relations among zero ordinates](dirichlet_grh_indexed_tail_resonance_hierarchy_20261210.md): each additional marked probe exposes higher-frequency resonances without an independence assumption.
 
 - [A Gaussian log window localizes the unconditional Dirichlet zero abscissa](dirichlet_zero_abscissa_gaussian_parabola_ordinate_readout_20261210.md): the exact growth rate is an ordinate-penalized parabolic extremum over the zeros.
+
+- [Finite Hankel replay of the Gaussian Dirichlet zero atlas](dirichlet_gaussian_zero_atlas_finite_hankel_replay_20261210.md): mode-specific exponential root rates prevent stronger zero modes from contaminating weaker multiplicities.
