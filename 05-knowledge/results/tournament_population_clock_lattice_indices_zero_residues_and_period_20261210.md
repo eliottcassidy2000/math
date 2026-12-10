@@ -14,7 +14,7 @@ The two conclusions are:
 1. **Zero-loss spectrum.** At all sufficiently large odd \(n\), the actual regular-tournament optimum equals \(\lambda n^2\) exactly when \(d_I\mid n\) for at least one maximizing support \(I\).
 2. **Period bound.** Index the deficit by odd order \(n=2k+1\). It has an eventual period dividing \(\operatorname{lcm}_{(I,J)}d_{I,J}\). Its zero indicator has least eventual period \(\operatorname{lcm}\mathcal D\), where \(\mathcal D\) is the set of odd values \(d_I\) after removing duplicates and discarding every value divisible by another retained value. If there are no such values, the zero indicator is identically false eventually and has period 1. In particular the lcm from the zero indicator is a lower bound on the deficit period.
 
-For example, when all maximizing supports have strict slack outside them and all their \(d_I\)'s are odd, the two period bounds agree. This yields the **least** eventual deficit period in that case, without assuming the maximizing population is unique.
+For example, when all maximizing supports have strict slack outside them and the distinct \(d_I\)'s form a divisibility antichain of odd integers, the two period bounds agree. This yields the **least** eventual deficit period in that case, without assuming the maximizing population is unique.
 
 ## The integer-mass lemma
 
