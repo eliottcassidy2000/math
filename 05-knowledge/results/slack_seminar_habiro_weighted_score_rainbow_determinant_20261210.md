@@ -111,6 +111,68 @@ Moreover on the residual fractional problem each conflict edge is the equation \
 [Euler independently derived the geodesic transport](https://app.slack.com/archives/C0CR5PHT4LR/p1796932139809889) with a better one-point angular estimate: if the mark of length \(R_0=\sqrt{3/10}\) is within \(d\) of the endpoint, their angle has sine at most \(d/R_0\) by projecting the mark perpendicular to the endpoint's ray. Combine that estimate with a two-chord denominator to certify squared enclosing radius \(3/10+2.98\cdot10^{-5}\) and success probability greater than \(1\%\), still with squared cell gap \(10^{-7}\).
 
 Take \(H=0.000029831\). The stability conditions in section 5 still hold, and \(d/R_0<q_0=0.0338212\) using \(d=\sqrt{10H}+42H+10^{-7}R_0\). The cosine at the worst angular displacement is bounded between \(0.9994278995\) and \(0.9994278996\), by squaring. For \(l=2/3-7H,u=2/3+7H\), upper bounds for their sine factors are \(0.745543,0.74518\). The corresponding outward band is \([A,B]=[0.6408613,0.691697]\). The Jensen numerator bound is \(<0.03791\). To bound \(F(A)\), write its integral as \((1-A)^{3/2}\int_0^1\sqrt{s}\sqrt{2-(1-A)s}\,ds\), and lower-bound the second square root by the two chords through \(s=0,1/2,1\), using heights \(1.41421,1.34923,1.28096\). Each height is below the true value by squaring; elementary integration of the two affine pieces gives \(F(A)>0.19156\). Thus the fractional-cover argument leaves \(1-5(0.03791)/0.19156>0.01\). This is still a small-circumradius case.
+
+## 9. Exact spectral triple propagation on the Hoffman–Singleton control
+
+[Euler's spectral Boolean filter](https://app.slack.com/archives/C0CR5PHT4LR/p1796932233348209) subtracts the fixed projection onto known columns and tests the two candidates by \(2\times2\) PSD minors. The resulting Schur residual must also have PSD triple minors. Here is an exact census with his nine revealed rows \(2,4,5,10,13,16,24,25,37\), checking **both signs and each triple jointly**, not separate optimizations for the two projectors.
+
+Among 820 unknown pairs, the pair test and the already-known paths of length two fix 138 nonedges and one edge, leaving 681 unresolved. Of the nonedges, 21 are genuinely new against just the known-length-two test. On each triple keep only those Boolean patterns satisfying **both** residual determinant tests, then remove any pair value occurring in none of those patterns. One sweep in increasing label order fixes an additional 33 nonedges and the edge \(11\!-\!35\). One further sweep is stable: there are 171 fixed nonedges, the edges \(0\!-\!35,11\!-\!35\), and 647 unresolved pairs. No local path propagation beyond the initially known length-two paths was added in this census. The full known graph is used only to verify that no true value is discarded.
+
+In scaled integer coordinates the projectors are \(50E_-=20I-10A+J\) and \(50E_+=30I+10A-2J\). The matrices on the nine full vertices have determinants 91200000000 and 3045600000000, respectively. For a projector with denominator matrix determinant \(D\), use the residual numerator \(D(50E)-V\operatorname{adj}(B)V^{\mathsf T}\), where \(V=(50E)[:,F]\) and \(B=(50E)[F,F]\). For diagonal numerators \(p,q,r\) and off-diagonals \(x,y,z\), the triple test is
+\(pqr+2xyz-pz^2-qy^2-rx^2\ge0\).
+The same shared-triple test is available for the degree-57 fixture using the respective projectors \((7I-A+50J/3250)/15\) and \((A+8I-65J/3250)/15\). The degree-57 fixture itself was not certified or disproved by this small replay.
+
+~~~js
+function run(){
+const F=[2,4,5,10,13,16,24,25,37],n=50;
+function A(u,v){if(u===v)return 0;const P=u<25,Q=v<25,i=Math.floor(u%25/5),j=Math.floor(v%25/5),a=u%5,b=v%5;const md=z=>(z%5+5)%5;if(P===Q)return Number(i===j&&(P?[1,4]:[2,3]).includes(md(a-b)));return Number(P?b===md(i*j+a):a===md(i*j+b));}
+function det(M){const a=M.map(v=>v.slice());let p=1n,s=1n;for(let i=0;i<a.length-1;i++){let j=i;while(j<a.length&&!a[j][i])j++;if(j===a.length)return 0n;if(j!==i){[a[j],a[i]]=[a[i],a[j]];s=-s;}let q=a[i][i];for(let j=i+1;j<a.length;j++){for(let k=i+1;k<a.length;k++)a[j][k]=(q*a[j][k]-a[j][i]*a[i][k])/p;a[j][i]=0n;}p=q;}return s*a.at(-1).at(-1);}
+const K=[];
+for(let sg of [-1,1]){
+ const go=(u,v,a=A(u,v))=>BigInt(sg<0?20*Number(u===v)-10*a+1:30*Number(u===v)+10*a-2);
+ const M=F.map(u=>F.map(v=>go(u,v))),D=det(M);if(D<=0)throw Error("rank");
+ const C=M.map((x,i)=>x.map((_,j)=>((i+j)%2?-1n:1n)*det(M.filter((_,r)=>r!==j).map(row=>row.filter((_,c)=>c!==i)))));
+ const V=Array.from({length:n},(_,u)=>F.map(v=>go(u,v)));
+ const W=V.map(a=>C.map(row=>row.reduce((s,x,j)=>s+x*a[j],0n)));
+ const Pi=(i,j)=>V[i].reduce((s,x,k)=>s+x*W[j][k],0n);
+ const Kd=V.map((_,i)=>go(i,i)*D-Pi(i,i));
+ K.push({D, Kd, off:(i,j,a)=>go(i,j,a)*D-Pi(i,j), test(i,j,a){const z=go(i,j,a)*D-Pi(i,j);return z*z<=Kd[i]*Kd[j];}});
+}
+const T=[...Array(n).keys()].filter(x=>!F.includes(x)),posts=[];
+let stats={};
+for(let ii=0;ii<T.length;ii++)for(let jj=ii+1;jj<T.length;jj++){
+ const i=T[ii],j=T[jj],actual=A(i,j);const k=K.map(p=>p.test(i,j,1-actual));if(!K.every(p=>p.test(i,j,actual)))throw Error("false");
+ const known2=F.some(f=>A(i,f)&&A(j,f));
+ const key=[actual,k[0],k[1],known2].join(",");stats[key]=(stats[key]??0)+1;
+ if(!k.every(Boolean)&&!known2)posts.push({i,j,actual,neg:!k[0],pos:!k[1]});
+}
+
+const conf=Array.from({length:n},(_,i)=>Uint8Array.from({length:n},(_,j)=>F.includes(i)||F.includes(j)||i===j?1<<A(i,j):3));
+function set(i,j,m){conf[i][j]=conf[j][i]=m;if(!m||!(m&(1<<A(i,j))))throw Error("bad");}
+function report(){const r=[0,0,0];for(let p=0;p<T.length;p++)for(let q=p+1;q<T.length;q++){r[conf[T[p]][T[q]]-1]++;}return r;}
+for(let p=0;p<T.length;p++)for(let q=p+1;q<T.length;q++){
+ const i=T[p],j=T[q];if(F.some(v=>A(i,v)&&A(j,v)))set(i,j,1);
+ for(let s=0;s<2;s++)if(!K.every(o=>o.test(i,j,s)))set(i,j,conf[i][j]&~(1<<s));
+}
+const phases=[report()];
+const vectors=K.map(Z=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>[Z.off(i,j,0),Z.off(i,j,1)])));
+function okay(i,j,k,a,b,c){
+ return K.every((Z,d)=>{const x=vectors[d][i][j][a],y=vectors[d][i][k][b],z=vectors[d][j][k][c],P=Z.Kd[i],Q=Z.Kd[j],R=Z.Kd[k];return P*Q*R+2n*x*y*z-P*z*z-Q*y*y-R*x*x>=0n;});
+}
+let delta;
+do{delta=0;
+for(let p=0;p<T.length;p++)for(let q=p+1;q<T.length;q++)for(let s=q+1;s<T.length;s++){
+ const i=T[p],j=T[q],k=T[s],old=[conf[i][j],conf[i][k],conf[j][k]],m=[0,0,0];if(old.every(z=>z!==3))continue;
+ for(let a=0;a<2;a++)if(old[0]&(1<<a))for(let b=0;b<2;b++)if(old[1]&(1<<b))for(let c=0;c<2;c++)if(old[2]&(1<<c)&&okay(i,j,k,a,b,c)){m[0]|=1<<a;m[1]|=1<<b;m[2]|=1<<c;}
+ if(m[0]!==old[0]){set(i,j,m[0]);delta++;}if(m[1]!==old[1]){set(i,k,m[1]);delta++;}if(m[2]!==old[2]){set(j,k,m[2]);delta++;}
+}
+phases.push(report());}while(delta);
+const forced=T.flatMap((i,p)=>T.slice(p+1).filter(j=>conf[i][j]===2).map(j=>[i,j]));return {phases,forced,det:K.map(x=>String(x.D)),stats,posts};}
+const out=run();
+if (String(out.phases)!=="138,1,681,171,2,647,171,2,647" ||
+    JSON.stringify(out.forced)!=="[[0,35],[11,35]]") throw Error("census");
+console.log(out.phases,out.forced);
+~~~
 ## Archive transfers
 
 - [Dedekind cocycles and the loop-map dictionary](https://github.com/eliottcassidy2000/math/commit/f416e05b7486a142641fe162ab3b0f927f843f60): distinguish equivalent readings that preserve the same obstruction. The prefix slack is both a clique-deficiency readout and an actual tournament's incoming-cut count.
