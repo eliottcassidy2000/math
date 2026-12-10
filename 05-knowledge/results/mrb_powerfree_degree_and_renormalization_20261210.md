@@ -45,3 +45,37 @@ It follows that the log degree loss is
 The error accounts for the p-coordinate changes and exclusion of q=p; each is bounded by a sum of log p over the prime powers with j≥r, plus a possible one-step adjustment at each such p. For p^j≤√N, normalize by N/log N. The summand is dominated by a constant times log p/p^j, and the prime number theorem gives the limit log p/p^j for each fixed p^j. The dominating series is summable. For p^j>√N, switch the order of counting: q≤√N, and for fixed q the number of perfect powers ≤N/q of exponent ≥2 is O(√(N/q)log N). Including the log p weight and summing even over all integers q≤√N gives O(N^(3/4)(log N)²)=o(N/log N). The limiting constant is therefore Σ_p Σ_(j≥r) log p/p^j, equal to the displayed expression.
 
 The contrast with the [odd Pollock power-free image](pollock_odd_powerfree_record_image_20261210.md) is literal: one power-free filter leaves certain local record weights unchanged; here even a very sparse deleted set at large r changes the convergence of a signed infinite sum. The degree depends on which prime-power marks have representatives, while the real sum depends on cancellation between the odd and even rails.
+
+## Finite check and historical controls
+
+The replay checks the exact signed count by two independent finite calculations. It is not an asymptotic fit.
+
+~~~js
+const N=2048,ps=[];
+for(let n=2;n<=N;n++)if(!ps.some(p=>p*p<=n&&n%p===0))ps.push(n);
+const mu=new Int8Array(N+1);mu.fill(1);
+for(const p of ps){
+  for(let t=p;t<=N;t+=p)mu[t]*=-1;
+  for(let t=p*p;t<=N;t+=p*p)mu[t]=0;
+}
+for(let r=2;r<=10;r++){
+  const f=new Uint8Array(N+1);f.fill(1);
+  for(const p of ps){
+    const d=p**r;if(d>N)break;
+    for(let n=d;n<=N;n+=d)f[n]=0;
+  }
+  let a=0;
+  for(let x=1;x<=N;x++){
+    a+=(x%2?-1:1)*f[x];let b=0;
+    for(let d=1;d**r<=x;d++){
+      const k=Math.floor(x/d**r);
+      b+=mu[d]*(d%2?-(k%2):k);
+    }
+    if(a!==b)throw Error([r,x,a,b]);
+  }
+}
+~~~
+
+- [Mixed-parity empty-core ceiling](lrc14_parity_empty_core_sep06.md): deleting the parity guard broke a uniform bound there; here the first missing even rail drives divergence.
+- [Petersen triality and prime budgets](petersen_f4_triality_ogg_torsion_simple_group_alphabets_20261208.md): keep marks separate from where they occur; numerator q and denominator p are both needed in the depth condition.
+- [The sparse prime-wheel current](prime_wheel_sparse_current_crt_euler_product_20261210.md): an exact signed correction can have an Euler product despite a more complicated raw count; here use the even-divisor product rather than the total r-free density.
