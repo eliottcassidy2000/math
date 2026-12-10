@@ -95,7 +95,7 @@ When \(\eta(k-1)<1\), first make \(\lambda\eta\) small, then make \(\sqrt{G(\mat
 
 ## Projected rational marks: mixed signs still give a logarithmic extension
 
-The scalar range (2) was also obtained by a [concurrent assigned-minimum counting argument](https://github.com/eliottcassidy2000/math/commit/da4a568b6d4654e1771acad207239ee4a6abf103); the simultaneous-label scalar range (2) was independently recovered by an assigned-minimum spacing method in the same discussion. The low-endpoint proof here extends directly to vector readings with fixed rational residue marks, even with opposite signs in the projected reading.
+The scalar range (2) was recovered concurrently by an [assigned-minimum spacing method](erdos50_fine_integer_collision_multivaluation_erdos_20261210.md). The low-endpoint proof here extends directly to vector readings with fixed rational residue marks, even with opposite signs in the projected reading.
 
 Choose a rational linear functional and scale it so that its value \(w_a\) on each residue mark is a **nonzero integer**, also so for the finitely many exceptional-prime marks. Such a choice exists by avoiding finitely many rational hyperplanes. Put \(B=\max_a|w_a|\), including exceptions, and let \(\delta\) be the larger of the two sign proportions among the reduced classes. For the vector log-totient readings of the earlier integer collision note, the exact-radical asymptotic holds uniformly for
 \[
