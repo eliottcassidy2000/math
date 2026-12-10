@@ -152,3 +152,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [The marked deck exactly retains the additive color-sum span](slack_seminar_one_mark_parity_span_exact_reconstruction_20261210.md): parity cancellation yields a computable sufficient reconstruction test even without singleton weights.
 
 - [Logarithmic linked-mark recovery via parity spans](slack_seminar_marked_deletion_parity_hierarchy_logarithmic_recovery_20261210.md): linked depth 1+floor(log₂ M) reconstructs the span of a weight class containing M words.
+
+- [Exact three-stage parity transition in affine weight classes](slack_seminar_affine_weight_class_parity_phase_transition_20261210.md): compact valid dependency codes realize zero readout, direction recovery, then affine offset recovery at successive depths.
