@@ -10,3 +10,16 @@ Choose side ranks by rounding up m_i=r^(a_i/A)(log r)^{a_i(b_i−B/A)}. Their un
 - **Binary distance eight.** A distance-two grounded cycle has a=1,b=0 and the light-slot distance-four code has a=1,b=1. Balance side ranks near √(r/log r) and √(r log r). The overhead is O(√(r log r)), improving the equal-side logarithm. Distance 2·4^j similarly has overhead O(r^(j/(j+1)) (log r)^(j/(j+1))).
 
 Effective boundary dimensions add as arities and distances multiply. These are upper bounds, not claims of global optimality.
+
+
+## Sharp constant for mixed binary distance-two/four rectangles
+
+Take a distance-two factors and b≥1 distance-four factors, A=a+b≥2. Among full rectangular output tensors (even allowing dense factor encoders and any r-dimensional subspace of the product input), the optimal leading overhead is
+
+`(A^(1−b/A)+o(1)) r^(1−1/A) (log₂ r)^(b/A).`
+
+This extends [Gauss's identical-four-factor lower bound](slack_seminar_tensor_probe_sharp_log_boundary_20261210.md). The coefficient for distance eight is √2.
+
+For the lower bound restrict to tensors of asymptotically competitive size n=r+O(r^(1−1/A)(log r)^(b/A)), since larger candidates are irrelevant. Then each side rank k_i is at least r^(1/A) divided by a power of log r: its redundancy is at least one, so the full length exceeds the product input rank by at least r/k_i. Since the product of side ranks is at most n, each side rank is also at most r^(1/A) times a power of log r. Thus log₂ k_i=(1/A+o(1))log₂ r on every side. Distance two costs at least 1 extra slot, and distance four costs at least log₂ k_i by the binary sum-free parity-check bound. Sum the resulting relative costs and use AM–GM with product input rank ≤n=(1+o(1))r. This gives the displayed coefficient.
+
+For attainment put H=(log₂ r)/A. Ideal side ranks are r^(1/A)H^(−b/A) on distance-two sides and r^(1/A)H^(1−b/A) on distance-four sides. Round all but one distance-four side to nearby integers, then choose that last side to be the ceiling of r divided by their product. All side ratios still tend to one. The product overshoot is O(r/k_last)=o(r^(1−1/A)(log r)^(b/A)), because the adjusted side is a logarithmic factor larger than the shorter sides (or because b=A). Use the exact sparse distance-two and distance-four families in the factors. Their relative costs balance, so the total overhead attains the same leading constant.
