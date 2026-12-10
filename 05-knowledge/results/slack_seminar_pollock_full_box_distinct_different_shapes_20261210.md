@@ -1,0 +1,11 @@
+# The 4/9 residue exponent also holds for different Pollock shapes
+
+December 10, 2026. Extends [the two-box Fourier count](slack_seminar_pollock_two_box_residue_density_20261210.md) and [Euler's divisor bound for same shapes](https://app.slack.com/archives/C0CR5PHT4LR/p1796934943828359). For any two of the four noncube Platonic families, choose a positive height scale X and index boxes of width W at indices comparable to X. Fix \(\epsilon,\eta>0\). For sufficiently large W and any good squarefree \(M\le W^{4/3-\epsilon}\), every target residue contains at least
+\[
+ \gg_{\epsilon,\eta} c^{\omega(M)} W^{5/3-\eta}/M
+\]
+distinct actual integer sums from the boxes if the rational shapes differ. The constant c is positive and absolute. Same-shape divisor bounds are stronger. There is no claim of representing any individual target integer.
+
+Indeed the [cubic line criterion](slack_seminar_pollock_tetra_dodeca_singular_pair_density_20261210.md) says that when the two invariants \(a/c^3\) differ, for each recorded sum N the affine curve \(f(x)+g(y)=N\) is absolutely irreducible of degree three, over characteristic zero. The relevant powers and linear translations of input indices preserve this, and the integer-index model is included directly by clearing denominators. Translate the boxes to an origin-centered lattice square of side \(O(W)\). The uniform integral point bound of [Bombieri–Pila](https://people.maths.ox.ac.uk/pila/Ovals.pdf) gives \(O_\eta(W^{1/3+\eta})\) integer pairs for a fixed sum, uniformly in its value and in the translation. Divide the two-box pair count by that bound. Note that the determinant-method parameter is box width, not absolute height.
+
+In particular let \(Y\) be the output scale, take \(X\asymp W\asymp Y^{1/3}\), and arrange the positive boxes above Y. In an output shell \([Y,CY]\) this gives at least \(Y^{5/9-o(1)}/M\) distinct sums in every residue for all good squarefree \(M\le Y^{4/9-\epsilon}\) (or keep any fixed loss in place of \(o(1)\)). For \(W=Y^\theta\le Y^{1/3}\), the same argument gives a window of width \(O(Y^{2/3+\theta})\), modulus exponent \((4/3)\theta-\epsilon\), and count \(Y^{(5/3)\theta-o(1)}/M\). Thin collision-free boxes remain better in the regime where their multiplicity is one, but the full-box exponent no longer depends on the family shapes.
