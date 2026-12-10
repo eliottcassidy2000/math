@@ -119,3 +119,22 @@ triples and add the stated infinity points. The prime 7
 already shows E and F are not Q-isogenous in this example.
 This gives local counts, not a uniform bound for the global
 nonzero-product collision sector.
+
+## 4. A shared 2-division field, despite non-isogeny
+
+The two elliptic factors are canonically 2-congruent in this
+presentation. Let t run over the three roots of
+`2t³−Nt²+P²=0`. They give the three nonzero 2-torsion points
+`(X,Y)=(-t²,t³)` on E, since the condition for elliptic negation
+to fix the point is `2Y+NX+P²=0`. Conversely one recovers
+t as `−Y/X`: at a 2-torsion point the equation gives
+`−Y²=X³`, and X is nonzero. On F the same t give the
+three nonzero 2-torsion points `(X,Z)=(N−2t,0)`, because
+`(N−2t)(2t)²=4P²`. The roots are distinct under the
+nondegeneracy hypothesis. This bijection, taking origin to
+origin, is an isomorphism of Galois 2-torsion modules: on
+an elliptic 2-torsion group any permutation of the three
+nonzero elements is additive. Consequently the E and F
+2-division fields coincide, even in the explicitly
+non-isogenous example above. The common cubic is exactly the
+locus where two of the three coordinate squares coincide.
