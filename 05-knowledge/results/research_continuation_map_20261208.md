@@ -248,3 +248,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [The Fano group has one hidden Artin channel and an eight-ray Hecke cone](artin_psl2_7_fano_dedekind_blind_pair_one_cyclic_mark_20261210.md): a seventh-root mark repairs the unmarked blind pair, and degrees 7 or 8 can pay for a negative pair sum.
 
 - [Extension-field Artin charts have rotated digit Smith grades](artin_extension_field_marks_rotated_digit_smith_layers_20261210.md): all noninvariant Smith depths are given by cyclic base-p rotations, with each extra marked field direction removing the active grades only.
+
+- [Canonical minimum point marks over extension fields split by support and finite tori](artin_extension_field_canonical_point_marks_support_torus_20261210.md): support-triangular evaluation repairs all final rotated-digit carries; over F₄ it reduces to axes and coordinate pairs.
