@@ -956,3 +956,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact Ferrers atom signs](shannon_ferrers_atom_sign_exact_two_form_recursion_20261210.md): two independent linear forms per wing step give rational sign recursion and certified boundary constants.
 
 - [Rank-conditioned Ferrers tail transform](shannon_ferrers_rank_conditioned_atom_palm_transform_20261210.md): a far terminal jump reduces the entire wing record by one dimension and distinguishes the odd wings at a common rank.
+
+- [Exact Ferrers variance and seam covariance](shannon_ferrers_exact_variance_and_seam_agreement_covariance_20261210.md): two kernel witnesses give the finite variance and the location-dependent diagonal agreement kernel.
