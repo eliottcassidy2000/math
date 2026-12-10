@@ -68,3 +68,31 @@ In particular the optimizer has endpoint atoms of mass \(1/(2\cosh(ga))\) each. 
 Indeed the conditional probability of \(2m\) switches is \((ga)^{2m}/((2m)!\cosh(ga))\). For \(m\ge1\) the \(2m+1\) spacings of the uniform ordered switch times are uniform on their simplex. Averaging the two initial directions gives the \({\rm Beta}(m,m)\) law for \((Z+a)/(2a)\) (average the \({\rm Beta}(m+1,m)\) and \({\rm Beta}(m,m+1)\) densities). The stated density follows by summing those terms. The atom contribution is the no-switch path. In this representation positivity is literal, and the frequency gap \(g\) is the flip rate rather than an imposed sign cancellation.
 
 For a finite continuum band \([g,T]\), the optimal maximum is monotone in \(T\) and tends to the all-frequency value above: take weak limits of minimizing packets along \(T\to\infty\) and test each fixed \(y\). This is separate from the sparser zero-ordinate minimax problem.
+
+
+## 5. Sampling dual: uniqueness, stability at crests, and a finite-band lower bound
+
+The continuum optimizer is unique on the fixed interval \([0,L]\). One can prove this and sharpen the finite-band comparison using a direct contour dual, independently of the smoothing argument.
+
+Center any packet on \([-a,a]\), \(a=L/2\), and let \(\phi_c\) denote its transform. Let \(C(y)\) be its cosine transform, the even entire function equal to \(\Re\phi_c(y)\) for real \(y\), and put \(F(z)=C(\sqrt{z^2+g^2})\). This is entire by evenness. It satisfies \(F(ig)=1\) and \(|F(z)|\le e^{a|\Im z|}\): adding a positive real constant under the square root cannot increase the absolute imaginary part of a square root, since \(|z^2+g^2|\le|z^2|+g^2\). Define \(x_j=j\pi/a\), \(y_j=\sqrt{x_j^2+g^2}\). Then
+\[
+ 1=\sum_{j\in\mathbb Z} A_j(-1)^j C(y_j),\qquad
+ A_j=\frac{g\sinh(ag)}{a(x_j^2+g^2)}>0,\qquad
+ \sum_j A_j=\cosh(ag).
+\]
+For the first identity integrate \(F(z)/[(z^2+g^2)\sin(az)]\) on rectangles with vertical sides at half-integer grid positions and horizontal sides of comparable height. On these sides \(|\sin(az)|\) bounds \(e^{a|\Im z|}\) below up to a constant, so the integral is \(O(1/\text{width})\). The real poles give the sample terms; the two poles at \(\pm ig\) have combined residue \(-1/(g\sinh(ag))\). The same calculation with \(F(z)=\cos(az)\) gives the sum of the positive weights. Thus the lower bound follows immediately from these discrete stopband crests, even though each optimal grid has its own aliasing endpoint.
+
+For equality at \(\epsilon_*=\operatorname{sech}(ag)\), the positive weights force \(F(x_j)=(-1)^j\epsilon_*\) at every \(j\). Since \(|\phi_c(y_j)|\le\epsilon_*\), its sine transform \(S(y)\) vanishes at every \(y_j\) as well. Both even entire functions \(F(z)-\epsilon_*\cos(az)\) and \(S(\sqrt{z^2+g^2})/\sqrt{z^2+g^2}\) therefore vanish at all \(x_j\). The latter is entire by oddness of \(S\) and has the same exponential bound up to a constant: for square-root argument of modulus at least 1 divide directly, and otherwise use boundedness of the analytic quotient in the unit disk. In either case division by \(\sin(az)\) gives an odd entire function bounded off fixed small disks about the zeros (by the exponential bounds) and hence inside by the maximum principle. Liouville makes it zero. This identifies both the even and odd parts, proving uniqueness by uniqueness of the Fourier transform of a finite measure.
+
+More generally, if \(|\phi_c|\le\epsilon\) throughout the stopband, the crest deficit is exactly
+\[
+ \sum_j A_j\big(\epsilon-(-1)^j\Re\phi_c(y_j)\big)
+ =\epsilon\cosh(ag)-1 .
+\]
+Each term is nonnegative and controls the squared distance to the corresponding complex crest: \(|\phi_c(y_j)-(-1)^j\epsilon|^2\le2\epsilon(\epsilon-(-1)^j\Re\phi_c(y_j))\). This gives a quantitative stability statement at the marked frequencies.
+
+If suppression is only required for \(g\le |y|\le T\), define \(\tau(T)=\sum_{y_j>T} A_j\). Using the trivial probability bound 1 for the omitted samples gives the lower bound
+\[
+ \max\!\left(0,\ \frac{1-\tau(T)}{\cosh(ag)-\tau(T)}\right)
+\]
+for the finite-band optimum. For fixed \(g,L\), now \(\tau(T)=O_{g,L}(1/T)\) by the explicit weights. In particular the finite-band optimum approaches the all-frequency value from below with gap \(O_{g,L}(1/T)\). This remains a statement about a whole continuous band, not the cost of cancelling a sparse finite set of zeros.
