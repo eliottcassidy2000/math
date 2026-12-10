@@ -1,0 +1,23 @@
+# A rectangular Gram draw authenticates and extracts its own basis
+
+December 10, 2026. [Euler's square-sample certificate](https://app.slack.com/archives/C0CR5PHT4LR/p1796891103884879) recognizes a basis from Gram Smith data. It extends to rectangular frames: one can authenticate a single oversampled board and extract a Haar-distributed basis without ever seeing the frame itself. If columns arrive successively, the exact mean overhead above the dimension is less than two, uniformly in the prime.
+
+Let A be a nondegenerate symmetric d×d integral matrix over Z_p, with Smith exponents a_1,…,a_d and maximum w. For X a Haar d×(d+r) frame keep only G=X^t A X, to the [sharp Gram depth](https://github.com/eliottcassidy2000/math/commit/9396092c4dc6f9c2df3ab41d39c2b1793fd3d553) w+1 at odd p and w+3 at 2. Accept iff the list mod p^(w+1) has exactly the d old exponents below the cutoff (the remaining r positions are zero invariant factors in the finite ring).
+
+## Authentication and radical extraction
+
+If X has rational rank less than d, G cannot have d finite Smith factors. Otherwise an integral Smith presentation writes X=U(D,0)V, with U,V unimodular and D a d×d diagonal matrix with entries powers of p. The nonzero block of G up to integral congruence is D U^t A U D. Its invariant exponents dominate those of A coordinatewise, by the square comparison, and its determinant valuation exceeds that of A by twice the sum of the exponents of D. If the truncated lists agree, all d actual exponents agree and hence D is unimodular. Conversely if X is onto, D is unimodular and G visibly has the required list. Thus acceptance is exactly surjectivity of X mod p.
+
+On acceptance, the reduction modulo p of ker(G mod p^(w+1)) is precisely ker(X mod p). In one direction X^t is split injective at every finite depth; hence Gz=0 mod p^(w+1) implies AXz=0 at that depth, and the w bound forces Xz≡0 mod p. Conversely any residue relation in ker(X mod p) lifts to an actual element of ker X: choose a lift z, then use surjectivity to cancel Xz with a correction divisible by p. This recovers the residue relation space from the Gram board alone.
+
+Select the lexicographically first set of d coordinate vectors whose residues project to a basis modulo this relation space. Their principal Gram minor is the required integral basis minor, kept at the original sharp depth. This choice depends only on ker(X mod p). For every U∈GL_d(Z_p), replacing X by UX preserves the conditional frame law and this relation space, while multiplying the selected basis by U. The extracted basis is therefore Haar on GL_d(Z_p), not a biased selection from the isometry orbit. This invariance concerns the underlying basis distribution; the procedure observes only its Gram minor.
+
+## One draw, or stop online
+
+For a fixed oversampling parameter r≥0 the exact acceptance probability is
+    Π_(j=r+1)^(r+d)(1−p^(−j)),
+by counting independent rows over F_p. Its failure lies between p^(−r−1) and p^(−r)/(p−1). Thus logarithmic overhead in the inverse failure tolerance suffices for a single draw, and the scale is necessary within this sampling model.
+
+For an online draw, keep exposing the new Gram row and column until the list authenticates. Below d columns never accept. At rank i mod p the next uniform column improves rank with probability 1−p^(i−d). The waiting times are geometric, and these rank-by-rank success probabilities are fixed, so the expected number of columns is
+    d + Σ_(j=1)^d 1/(p^j−1).
+The excess is bounded above by 2 even at p=2 (for j≥2, 1/(2^j−1)<2^(1−j)). The probability of needing more than d+r columns is exactly the fixed-draw failure just computed. Left-GL invariance remains valid at the stopping time because both the stopping rule and the chosen relation-space basis are invariant. In either mode the acceptance resolution is w+1 and only the final isometry readout pays the dyadic w+3 precision.
