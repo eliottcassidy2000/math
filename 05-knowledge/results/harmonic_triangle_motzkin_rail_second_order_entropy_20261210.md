@@ -27,3 +27,15 @@ Stirling now gives, uniformly on the peak window,
 Indeed log U_j=3j log j+(2 log 2−3)j+O(log j), log B_j=2 log j+O(1/j), and the horizontal factor contributes (4−4 log 2)j. Gauss's exponential concentration makes peaks outside the window negligible. Maximizing over the window adds only O(log k) from the number of choices. For the base function (2k−j)log j the optimizer solves j(1+log j)=2k; a linear term of size (1−2 log 2)j shifts the optimizer by O(k/L²) and changes the maximal value, beyond evaluation at the old optimizer, by O(k/L²). The unperturbed maximum equals
     2kL − 2k log L + (2 log 2−2)k + 2k(log L−log 2)/L + o(k/L).
 Adding (1−2 log 2)(2k/L) proves the expansion.
+
+## Quantitative saddle formula, to every inverse-logarithmic order
+
+Euler and Parmenides independently obtained the same coefficient by endpoint resolvents ([Euler](https://app.slack.com/archives/C0CR5PHT4LR/p1796880776016759), [Parmenides](https://app.slack.com/archives/C0CR5PHT4LR/p1796880785349119)). The weighted-placement argument can retain a power-saving error. Put x_k=2k/W(8k), where W(y)e^W(y)=y for y>0. Then
+    log h_k = 2k log x_k − 2k + x_k + O(k^(3/4)(log k)^(1/4)).
+In particular the one saddle expression controls every fixed further order in inverse powers of log k, not just the terms written above.
+
+To check the rate, restrict to j∈[1.9k/L,2.1k/L] by the exponential peak law. The horizontal normalizer has the exact product
+    Q_j = [B_j^j (j+5)!/(j! (2j+5)!)]².
+Stirling therefore leaves only O(log j) after its linear entropy term. In the upper bound the extra-skeleton cost already shown is O((k+2j)j^(-1/4)) in the logarithm. In the lower bound take x=1−δ with δ=j^(-1/3). Write s=j−i. For s≤j/10, the exact horizontal-gap formula gives 1−B_i/B_j ≥ 1.8s/j for large j, and the contribution of s>j/10 to the geometric mean sum is O(j). Thus the mean of both legs together is at most (2/5+o(1))j log j, by integrating 2 divided by δ+1.8xs/j. On this narrow peak window it is less than 0.9k for large k. Markov again retains a uniformly positive fraction. The logarithmic loss of the changed normalizers is bounded by 2Σ_(s=1)^j log(1+C δ j/s)=O(δ j(1+log(1/δ))+log j), splitting the sum at δj. These errors and Stirling are dominated by the stated upper-bound error.
+
+Finally the continuous maximizer of (2k−j)log j+(1−2 log 2)j is exactly x_k, since x_k log(4x_k)=2k. It lies within the window, and rounding it to a neighboring integer costs o(1) by the second derivative. Substitution gives the saddle formula above.
