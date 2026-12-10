@@ -1,0 +1,25 @@
+# Three ray-field views realize any marked modular linear code
+
+Let \(R=\mathbf Z/w\), \(w\ge2\), and let \(A\) be any matrix over \(R\) with \(n\) columns. There are three partition fields in one [tame ray-field realization](https://github.com/eliottcassidy2000/math/commit/4493cd2fa4bcbdda58c9ac44f012557da8ec42e4) whose intersection over the Hilbert class field has character module canonically \(\ker A\), read on \(n\) distinguished primes. On the same primes and partitions, the order-\(b\) character readout for every \(b\mid w\) is \(\ker(A\bmod b)\). Three is the minimum universal number of views, even if two views get arbitrary auxiliary coordinates.
+
+## Three balanced views
+
+Write each nonzero coefficient of \(A\) as a signed sum of copies of \(1\). For each variable, create a labeled slot for every occurrence plus one distinguished slot not used in the row equations. Each slot \(j\) comes with two vertices \(j^+,j^-\). The distinguished readout vertex is the plus vertex of the distinguished slot. Use these partitions:
+
+1. **Balance:** one block \(\{j^+,j^-\}\) per slot. The pair reads \((u_j,-u_j)\), and the sum across the board is zero.
+2. **Copies:** order the slots within each variable once. Put consecutive links in blocks \(\{j^+,(j+1)^-\}\), only inside that variable. These blocks are disjoint because an interior slot uses its minus vertex in one link and its plus vertex in the other. Put all leftover vertices in one residual block. Its equation is redundant by total balance. Each link forces equality of its two slot values.
+3. **Rows:** one block per nonzero row, using the occurrence's plus vertex or minus vertex according to its sign. Distinct rows use distinct slots. Put all leftover vertices in one residual block, again redundant.
+
+Every solution of these zero-sum block equations is determined by the distinguished slot values, and each vector in \(\ker A\) gives exactly one solution. This argument works over every \(\mathbf Z/b\) without changing the combinatorics. Apply Shannon's theorem to the **same** vertices for the three partitions; projection onto the distinguished coordinates is precisely the reading of the characters on their local inertia generators. On characters killed by \(b\), multiplication by \(w/b\) identifies the corresponding order-\(b\) construction with the code modulo \(b\). For example, the one-row matrix \((d)\) for a proper divisor \(d>1\) of \(w\) yields an intersection of degree \(d\) over the Hilbert class field, with its character parameter on one marked prime.
+
+## Why two views are not universal
+
+For two partitions the vertices of the board become edges of a bipartite multigraph on the blocks of the two partitions. Changing signs at all blocks in one part turns the two sets of block equations into the oriented incidence equations. Thus their character space is a graph flow module. Even after projecting to any subset of marked edges it is still a graph flow module: contract each connected component of the graph of unmarked edges, retaining the marked edges (possibly as loops or parallel edges). The incidence sums on these components are necessary, and sufficient because any zero-sum demand on a connected component can be solved on a spanning tree over \(R\). This also shows, without using the projection, that a two-view intersection group has free character module over \(R\).
+
+To separate the **marked** case for every phase order, take a prime \(p\mid w\), and prescribe an integer matrix whose mod-\(p\) column matroid is one of the following:
+* for \(p>2\), use the four distinct lines in the two-dimensional space represented by \((1,0),(0,1),(1,1),(1,-1)\);
+* for \(p=2\), use the seven nonzero vectors of \(\mathbf F_2^3\).
+
+The resulting \(\ker(A\bmod p)\) cannot be a graph flow space on those marked coordinates. Indeed the minimal supports of nonzero kernel vectors recover the column matroid, so a graph representation would have to be simple (no zero or proportional columns) of rank respectively two or three. A simple graph of rank two has at most three edges; a simple graph of rank three has at most six, because its rank is the sum of vertex counts minus one over nontrivial connected components. The prescribed four or seven edges are impossible. Finally, the elements killed by \(p\) in a graph flow module over \(R\) identify coordinatewise with the graph flow module over \(\mathbf F_p\). Thus projecting a two-view construction over composite \(w\) cannot evade the same obstruction. A single view is a special case of two identical views.
+
+The construction does not claim that three fixed partitions, independent of \(A\), work for every code. The archive [digit-ideal observers](https://github.com/eliottcassidy2000/math/commit/50f61fb4bc3e9431a3c98aaf3c83002f5cf5078f) suggested distinguishing the marked readout from auxiliary state, and the [cut-cycle symplectic audit](https://github.com/eliottcassidy2000/math/commit/ffecbdc7f88ae19111e8cf8f399b0c11022ce207) suggested using the graphical restriction to prove the lower bound.
