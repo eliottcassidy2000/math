@@ -873,3 +873,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Conductor sign repair needs only the smallest tight prefix](habiro_conductor_arbitrary_mixed_allocation_rooted_forest_20261210.md): rooted forest solves mixed allocations; strict clique uncrossing yields a single minimal prefix determining all useful sign flips.
 
 - [Fractional monitoring of the Petersen Borsuk footprint](borsuk_fractional_petersen_footprint_rotation_20261210.md): failure requires two flagged marks; fractional cover improves the shell bound to five charges, pushing the 4D squared-radius increment to 1.5·10⁻⁵.
+
+- [BCH codes with conductor support at general erasure depths](habiro_fixed_erasure_bch_supported_conductors_20261210.md): fixed-depth redundancy matches the Hamming leading bound up to O(1), and construction works to growing depth of order √(r/log r).
