@@ -37,3 +37,19 @@ B(\gamma)=\tfrac18\left(\int d^2+\int(d')^2\right).
 The remainder follows from the Taylor series of P on 0≤d/L≤1/L. Deficits are bounded by one and depend Lipschitz-continuously in L² on γ via the marginal maps, so B is Lipschitz as a scalar function of γ in L². The [strong dual inequality](RIGIDITY.md) yields \(J_\infty(\gamma)\ge C_*+\|\gamma-\gamma_*\|_2^2/8\). Therefore \(J_L(\gamma)\ge C_*+B(\gamma_*)/L+\|\gamma-\gamma_*\|_2^2/8-O(\|\gamma-\gamma_*\|_2/L)-O(L^{-2})\). Completing the square supplies the matching lower expansion; evaluating J_L at γ_* supplies the upper one. The same estimate shows that any O(L^(-2))-minimizer of the finite-width variational problem lies O(L^(-1)) from γ_* in L².
 
 The exact marginal of γ_* is \(G_*(u)=\min(u,1-a)\) and symmetrically on the other axis, so \(B(\gamma_*)=\tfrac14\int_{1-a}^1(u-1+a)^2du=a^3/12\). The finite-width penalty therefore reads only the squared deficit of the optimal marginal, not a new unknown interaction in its inner overlap.
+
+
+## Exact finite-width resolvent for L≥3
+
+The finite-width minimizer itself has a one-dimensional linear resolvent with a scalar endpoint to select. Set \(g(s)=0\) for \(s\le1/2\) and \(g(s)=1-(2s)^{-2}\) for \(s>1/2\), and write \(k=g'\) almost everywhere. In the constrained version with both inner and external supply, give each marginal a nonnegative price λ(u). The pointwise minimizing inner and exterior rates are respectively \(g(\lambda(u)+\lambda(v))\) and \(g(\lambda(u))\), since \(P'(x)=1/(2\sqrt{1-x})\).
+
+Let \(M_{\rm cap}=1/[2\sqrt{1-1/L}]\), so \(L g(M_{\rm cap})=1\). For M between 1/2 and M_cap, define on [0,M]
+\[
+(T_M f)(s)=\int_0^M k(s+t)f(t)\,dt+k(s)\int_0^M g(t)f(t)\,dt,
+\quad f_M=L(I-T_M)^{-1}k.
+\]
+Choose the unique M with \(A(M)=\int_0^M(1+g(t))f_M(t)dt=1\). Set \(a_L=\int_0^M g(t)f_M(t)dt\), and let λ be the increasing quantile of \(a_L\delta_0+f_M(t)dt\). Then the exact optimal inner and exterior profiles are \(g(\lambda(u)+\lambda(v))\) and \(g(\lambda(u))\). Substitute them in the original cost \(\int P(\gamma)+2L\int P(e)\).
+
+Indeed \(M_{\rm cap}<5/8\) for L≥3. The first part of T_M has L∞ norm at most \(g(M+1/2)\le65/81\), maximizing \(g(s+M)-g(s)\) at \(s=1/2\); the rank-one part has norm at most \(4\int_{1/2}^{5/8}g(t)dt=1/10\). Thus the positive Neumann series converges uniformly in operator norm. A(M) is continuous by termwise bounded integration and the uniform geometric remainder, and strictly increasing above 1/2 because all terms are nonnegative and the source grows. At 1/2 it is zero; at M_cap the source integral is one and its added g weight is positive. There is a unique root.
+
+The supplied marginal at price s is \(D(s)=L g(s)+a_L g(s)+\int_0^M g(s+t)f_M(t)dt\). It satisfies D(0)=a_L and D'=f_M almost everywhere, precisely the CDF whose quantile selects s. Therefore a positive price means that its actual marginal meets the demand exactly; the zero-price rows with u<a_L are oversupplied, but pay no exterior charge and obey slackness. The pointwise minimizing rules now give global optimality by the dual inequality and strict convexity gives uniqueness. In particular the finite-width optimizer **does** overload its lowest inner rows, and its inner rate is **strictly above 3/4** on a positive region where both prices exceed 1/2. These effects disappear in the dilute limit, and would be suppressed by simply reusing the old marginal and entry caps.
