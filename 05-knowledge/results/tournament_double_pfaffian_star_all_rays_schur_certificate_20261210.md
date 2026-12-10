@@ -1,4 +1,4 @@
-# Two disjoint Pfaffian stars: the prefix bound is globally sharp through fourteen masks
+# Two disjoint Pfaffian stars: the prefix bound is globally sharp through sixteen masks
 
 2026-12-10. **Certified**, for the double-star signed sector only. This upgrades the [exact prefix coefficient](https://app.slack.com/archives/C0CR5PHT4LR/p1796883605138019) to an upper bound on **all** antipodal rays. In particular it disposes of the six-star deletion extremizer at order fourteen, without any relaxation to the larger anchored bound.
 
@@ -14,7 +14,7 @@ The outside/support coefficient remains w_y·p. If both are ≤λ for every outs
 
 ## Exact certificate
 
-For each gap and each r=7,…,14 the computed maxima of r(w_y·p) and of 6r times the corrected outside-pair coefficient are:
+For each gap and each r=7,…,16 the computed maxima of r(w_y·p) and of 6r times the corrected outside-pair coefficient are:
 
 | r | r × outside/support maximum | 6r × corrected outside/outside maximum |
 |---:|---:|---:|
@@ -26,6 +26,8 @@ For each gap and each r=7,…,14 the computed maxima of r(w_y·p) and of 6r time
 | 12 | 278 | 1668 |
 | 13 | 356 | 2136 |
 | 14 | 447 | 2682 |
+| 15 | 552 | 3312 |
+| 16 | 672 | 4032 |
 
 All these maxima equal their target values rλ and 6rλ. At fourteen masks the double-star signed objective therefore has exact continuous ceiling 447/56 in score units. Its gap 1/7 below C₁₄ alone beats the entire integer cyclic correction at all odd n≥9. This is not a bound for fourteen-mask objectives outside the double-star sector.
 
@@ -79,7 +81,7 @@ pair<int,int> cert(int r,int b){
  return {maxmean,mx};
 }
 int main(){
- for(int r=7;r<=14;r++)for(int b=3;b<=3+(r-6)/2;b++){
+ for(int r=7;r<=16;r++)for(int b=3;b<=3+(r-6)/2;b++){
   auto [u,v]=cert(r,b); int cap=(r*(r*r-1)-48)/6;
   cout<<r<<" "<<b<<" "<<u<<" "<<v<<endl;
   assert(u<=cap && v<=6*cap);
