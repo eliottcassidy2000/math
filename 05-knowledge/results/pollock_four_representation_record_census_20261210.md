@@ -34,3 +34,18 @@ Both sides of the local count, for fixed \(r\) strictly below one, are \(X^{1-o(
  Z_X(N)\ge (1-o(1)) C_{\rm even}(\log\log X)^2
 \]
 in every sufficiently large dyadic range, by taking \(r\) toward one slowly.
+
+## Shared-rail records with octahedra
+
+Use also the [four-octahedron theorem](pollock_octahedral_four_density_one_20261210.md), with its own smooth real factor and one shorter range, and denote its normalized ordered count by \(Z_X^{\mathrm{oct}}(N)\). The same minor estimates give \(Z_X^{\mathrm{oct}}(N)=\mathfrak S_{\mathrm{oct}}(N)+O(X^{-1/240})\) off another \(O_\epsilon(X^{119/120+\epsilon})\) set. The seminar's shared-rail local calculation gives for the product, outside the fixed bank,
+\[
+ \sigma_{{\rm even},p}(N)\sigma_{{\rm oct},p}(N)
+ =1+\frac{4\mathbf1_{p\mid N}}p+O(p^{-3/2}).
+\]
+Let \(M_p^\times\) be the supremum of this product over \(N\in\mathbf Z_p\) and put \(C_\times=e^{4\gamma}\prod_p(1-1/p)^4 M_p^\times\). The fixed bank must optimize the *product*, not the two factors separately. With that change the same CRT and exponential arguments (now use \(4/p\)) prove
+\[
+ \#\{X<N\le2X: Z_X(N)Z_X^{\mathrm{oct}}(N)
+   \ge r C_\times(\log\log X)^4\}
+ =X\exp\big(-(\log X)^{r^{1/4}+o(1)}\big).
+\]
+The analytic exceptions again do not affect the census: on the good set each normalized count is \(O((\log\log X)^2)\) by the local record bound, so multiplying introduces \(o(1)\) error. Thus synchronizing the large-prime records of tetrahedra and octahedra gives simultaneous richness of actual representations, not just of Euler products.
