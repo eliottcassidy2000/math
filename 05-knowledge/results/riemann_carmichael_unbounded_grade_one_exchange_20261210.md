@@ -1,0 +1,32 @@
+# One unit of Carmichael cost can require arbitrarily many prime changes
+
+**Status: PROVED** on a partially conditioned odd-totient face. It is not a statement about the global minimum of the unrestricted fibre and does not resolve Carmichael's conjecture.
+
+The [connected-exchange identity](riemann_carmichael_connected_exchange_gas_20261210.md) says a grade-one witness around a unique minimum uses one connected component. It does not bound how many prime labels are in that component. The [unpinned edge-guard construction](riemann_carmichael_unpinned_graph_guards_20261210.md) gives an exact arithmetic obstruction to such a bound based only on connectedness and cost.
+
+**Theorem.** For every m>=2 there is a partially conditioned odd fibre with a unique minimum and exactly one support of cost one above it. Their symmetric difference changes 2m primes, all in one footprint component. Hence even radius 2m-1 detects no low-cost alternative.
+
+## Realization and the cost gap
+
+Use an even cycle on 2m vertices. In the edge-guard construction, arrange every edge prime to be 5 mod 8, thus of cost 2. Arrange all optional primes but one distinguished vertex v to be 3 mod 8, thus of cost 1, and arrange v to be 5 mod 8, thus of cost 2. All those prescriptions are independent of the odd-row CRT conditions and can be imposed with [Dirichlet's theorem](https://arxiv.org/abs/0808.1408). In particular choose edge primes in increasing order using residue 2 at previous edge primes, pin their odd predecessor primes, then choose optionals respecting the incidence residues modulo each edge prime squared and the same predecessor pins. The changed two-adic conditions do not change the valuation-row feasibility proof.
+
+An independent vertex set I is still the optional support. An unhit edge guard is required and a hit edge guard can remain or leave. At fixed I it is cheapest to remove every hit guard. The profit relative to the empty optional support is now
+`sum_(i in I)(sum_(e incident to i) cost(q_e)-cost(p_i)) = 3|I|-1_(v in I).`
+This follows since an independent set hits an edge at most once. Keeping an unnecessary guard pays two extra units.
+
+The only independent sets of size m on the 2m-cycle are its two alternating classes: successive selected vertices must leave at least one unselected vertex between them, and at size m every gap equals one. The class avoiding v has profit 3m and is the unique cheapest support. The one containing v has profit 3m-1 and is the unique support one above. Every smaller independent set has profit at most 3m-3, and the guard surcharge cannot improve one. Both alternating classes hit all edges, so neither support has any edge guards; their symmetric difference is all 2m optional primes. Adjacent changed primes share the corresponding edge row, so the difference is one connected component. This contrasts a low grade with a large number of labels, not with many disconnected flips.
+
+## Four-vertex arithmetic replay
+
+Use edge primes (5,13,29,37), and optional primes in cycle order:
+
+```
+105632468835181 - 1 = 2^2 * 3 * 5 * 7 * 37 * 4013 * 1693859
+104136097340731 - 1 = 2 * 3 * 5 * 7 * 13 * 2837 * 13445573
+100594269529027 - 1 = 2 * 3 * 7 * 13 * 29 * 331 * 439 * 43721
+110875684258627 - 1 = 2 * 3 * 7 * 29 * 37 * 157 * 15670673
+```
+
+These optionals and all listed prime factors are checked by trial division. No optional divides another minus one: they are odd and all lie in one interval of ratio less than two. The edge primes are an antichain for predecessor divisibility. Pin the nonedge predecessor primes; their total cost is 20. Define the odd target by the valuation rows of the guard construction. The two cheapest admissible supports on this face have costs 22 and 23 and use respectively optionals (2,4) and (1,3), using one-based labels. As a compact independent replay, enumerate all sixteen optional masks and sixteen guard masks, reject adjacent optional vertices or a missing unhit guard, and charge (2,1,1,1) for optionals and 2 each for guards. The counts at total costs 22 through 31 are (1,1,4,7,7,12,7,7,2,1).
+
+**Boundary.** Being pinned on this face is a genuine hypothesis. Additional arithmetic primes may supply cheaper supports or shorter exchanges in the unrestricted odd fibre. This construction only rules out radius bounds obtained from the local ledger axioms, positivity, and connectedness by themselves on all conditioned faces.
