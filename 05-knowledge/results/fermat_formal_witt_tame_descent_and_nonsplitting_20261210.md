@@ -1,0 +1,27 @@
+# Tame transfer on formal Witt blocks, and a noncanonical splitting
+
+Let $R$ be any characteristic-$p$ scalar ring, including the ordinary scalar ring of the Habiro test, and write $K=R^{\mathrm{perf}}$. The variables are auxiliary formal parameters, not coordinates on the analytic chart. Let $M_n(u)$ be $H^1(R((u)),\mathbf Z/p^n)$ modulo classes pulled back from $R$. By the [formal block calculation](fermat_actual_habiro_formal_witt_blocks_and_pole_filtration_20261210.md), it identifies with the direct sum of $W_n(K)$ over indices $m>0$ prime to $p$, via the classes of $c_m[u^{-1}]^m$ after coefficient perfection. Use the pole filtration computed after that base change: a nonzero block has cost $mp^{n-1-v_p(c_m)}$, and the cost of a nonzero class is the maximum of its block costs. The zero class has cost zero. Over a perfect field this is the Swan filtration.
+
+## 1. Exact restriction and transfer
+
+Take $e\ge1$ prime to $p$, $a\in R^\times$, and the cover $f:s=a u^e$. This is finite free and étale on punctured disks: the upper ring is $R((s))[U]/(U^e-a^{-1}s)$ with basis $1,u,\ldots,u^{e-1}$; the derivative is a unit. Then:
+- Restriction sends $c[s^{-1}]^j$ to $c[a^{-1}]^j[u^{-1}]^{ej}$.
+- Corestriction sends $d[u^{-1}]^m$ to zero unless $e\mid m$. For $m=ej$ it gives $e d[a]^j[s^{-1}]^j$.
+
+For the second formula, adjoin the $e$-th roots of unity by a finite field extension of $\mathbf F_p$. On perfected coefficients the extension is faithfully flat and hence injective, so on the relative block modules the induced map is injective as well. The extension degree need not be prime to $p$. After this base change, restriction after corestriction is the sum over deck actions $u\mapsto\zeta u$ by the [étale trace](https://stacks.math.columbia.edu/tag/03SH). The Artin–Schreier–Witt sequence is compatible with this sum since $F-1$ is additive and natural. On the $m$-block it multiplies the representative by $\sum_{\zeta^e=1}[\zeta^{-1}]^m$. This sum is $e$ if $e\mid m$. Otherwise multiplication by $1-[\zeta^{-1}]^m$ for a primitive root $\zeta$ kills the sum, and that difference is a unit by reduction to the coefficient field, so the sum is zero. Restriction is injective by its block formula, and the proposed trace maps lift the computed sum; this proves both formulas before adjoining roots. Restriction and trace preserve constant classes, with the latter multiplying them by $e$. The block formulas commute with truncation and pass to the stable completed direct sum.
+
+A tame substitution $s=u^e A(u)$ with $A(0)=a\in R^\times$ reduces to this form in the parameter $w=u(A(u)/a)^{1/e}$. The root with constant term one is obtained uniquely by recursion, because $e$ is a unit; $w=u+\cdots$ is invertible as a formal change of coordinate. Such changes preserve the pole filtration: substitution preserves each bound on the Laurent poles of Witt representatives over $K((u))$, and the inverse does the same. Thus restriction multiplies every nonzero cost by $e$. In the normalized upstairs coordinate the trace divides the largest cost of a surviving block by $e$, or is zero when no block survives. In particular $\mathrm{cor}(\mathrm{Fil}_D)\subseteq\mathrm{Fil}_{\lfloor D/e\rfloor}$; a class with larger cost can have smaller trace if its highest blocks are deleted.
+
+## 2. The graded projector is independent of the cover; the filtered projector is not
+
+On the upstairs module let $P_f=e^{-1}f^*f_*$ be normalized restriction after trace. It is idempotent and keeps the blocks with $e\mid m$ in an adapted coordinate. In one fixed coordinate, the projectors for monomial covers multiply by the least-common-multiple rule since they intersect the index conditions.
+
+For a positive integer $D$, on $\mathrm{gr}_D$ any block contributing at cost $D$ has index $D/p^{v_p(D)}$. Since $e$ is prime to $p$, the graded projector is the scalar $1$ if $e\mid D$ and $0$ otherwise. This statement survives every change of formal coordinate: the change preserves the filtration, and conjugation leaves scalar operators alone. The filtered projectors can still differ and fail to commute.
+
+Take $R=\mathbf F_p$, $n=1$, and $p$ odd. Write $v=u^{-1}$, and compare the quadratic covers with downstairs inverse parameters $(v+b)^2$ for $b\in\mathbf F_p$. They are genuine tame covers because $(v+b)^{-1}=u/(1+bu)$ is a parameter. Their involutions are $v\mapsto -v-2b$. On $\mathrm{Fil}_2$, averaging and discarding constants gives
+$$
+P_b([v])=0,\qquad P_b([v^2])=[v^2]+2b[v].
+$$
+The two displayed classes are independent by the Artin–Schreier block basis. Thus $P_bP_c=P_b$ on that space, and distinct $b,c$ yield noncommuting projectors despite identical actions on both graded pieces. More strongly, the short exact sequence of the first two filtered pieces has no splitting equivariant under translations $v\mapsto v+b$. Each lift of the generator of $\mathrm{gr}_2$ is $[v^2]+d[v]$, and translation adds $2b[v]$ independently of $d$, while acting trivially on $\mathrm{gr}_2$.
+
+**Consequence.** Tame divisor selection is canonical on the conductor-graded formal test, but cannot be lifted to coordinate-free block projectors, already at length one and pole two. A descent theory that needs individual block lifts must retain coordinate choices or work with the filtration and graded transitions. This proves no identification of the scalar ring or of the formal variable with a genuine Habiro puncture.
