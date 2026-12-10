@@ -196,3 +196,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [The critical parity Fredholm determinant has a Dirichlet crossover](artin_parity_critical_fredholm_dirichlet_crossover_20261210.md): a Robin comparison controls the relative product, and uniform bridge tails fix the absolute normalization.
 
 - [Two explicit parity moments bound the nonpositive Artin window index](artin_root_conductor_finite_negative_index_parity_moments_20261210.md): at root conductor 23, every possible nonpositive subspace has dimension at most two at the certified window length.
+
+- [The ramified 2–3 Artin window passes the 7-shift](artin_ramified_23_even_two_prime_744_window_20261210.md): exact integer Schur rows prove a gap above 0.006 at log(186/25) for discriminant 24 and the corresponding root-conductor class.
