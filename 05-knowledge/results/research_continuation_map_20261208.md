@@ -202,3 +202,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Subcritical stable seams have exact one- and two-big-jump constants](stable_jump_subcritical_one_two_jump_seams_20261210.md): reflection costs one rare jump while closure costs a pair, for every regularly varying symmetric density in the theorem.
 
 - [The stable critical reflection crossover retains the one-jump coefficient](stable_reflection_crossover_first_large_parameter_correction_20261210.md): a continuous Poisson split yields the first relative inverse-parameter correction, matching the fixed-subcritical seam.
+
+- [The Gaussian bridge and reflected transforms have exact theta and Mellin formulas](gaussian_bridge_reflected_range_theta_mellin_20261210.md): integer versus half-integer image distances give a noncommuting large-parameter Gaussian endpoint.
