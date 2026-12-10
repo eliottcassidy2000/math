@@ -1,10 +1,10 @@
-# Carmichael: six-prime minima cannot be insertion-isolated
+# Carmichael: seven-prime minima cannot be insertion-isolated
 
 **PROVED**, in the fixed odd-part support problem. This extends the
 [four-prime obstruction](https://github.com/eliottcassidy2000/math/commit/8c84199ee1ca937d054c3e2537cf6ffa62b14e0d).
-A unique global minimum odd support with at most six primes has a
+A unique global minimum odd support with at most seven primes has a
 cost-one insertion. If insertion is impossible at a unique global
-minimum, the support has at least seven distinct odd primes.
+minimum, the support has at least eight distinct odd primes.
 Neither uniqueness nor nonuniqueness for general larger supports
 is resolved.
 
@@ -59,7 +59,7 @@ factors entirely in {3,7,43}. If its exponent were one, deleting
 it and refunding those factors would lower the cost. Thus both
 additional primes in every row have exponent at least two.
 
-## 2. Forces six and seven
+## 2. Force six and seven
 
 Using only the minimum residual exponents just obtained, the following
 cost-one insertions must already be present. A dash marks the column
@@ -77,16 +77,40 @@ Each displayed demand divides the reservoir of its row and does
 not require any residual factor at the sixth prime. All displayed
 primes are distinct within the applicable row.
 
-For row 5, suppose the support has at most six primes. It must
-then equal {3,7,43,5419,77659,420828703}. If e3>=3, insert 19
-with demand 3², contradicting the hypothesis. Thus e3=e7=2.
-Remove {3,7} and add 10837, a cost-two prime absent from this support.
-Its odd demand is 3²·7·43. The removed residual powers are 3·7,
-and the refund f(7)=3 raises their combined contribution to 3²·7.
-The single extra factor 43 is available. The resulting reservoir
-contains neither 3 nor 7, and every other prime factor is retained.
-This valid cost-neutral exchange contradicts uniqueness.
-The six cases now exclude every support of size at most six.
+For row 5, split on e3. If e3>=3, the available demand 3²
+forces 19. If e3=2 then e3=e7=2. Remove {3,7} and add 10837
+if absent. That prime has cost two and odd demand 3²·7·43.
+The removed residual powers are 3·7, and the refund f(7)=3 raises
+their combined contribution to 3²·7. The single extra factor 43
+is available. The resulting reservoir contains neither 3 nor 7,
+and every other prime factor is retained. Thus 10837 is forced
+on this subbranch. This gives seven distinct primes in all cases.
+
+## 3. Force an eighth prime
+
+Every sixth or seventh prime just forced has odd Euler factors
+among the earlier primes of its row (for 19 and 10837, among
+the original three). All have exponent at least two: otherwise
+delete that exponent-one prime and refund its odd Euler factors
+to retained primes, strictly lowering the cost.
+
+The rows now have an eighth forcing witness:
+```text
+row / additional condition    eighth prime   odd demand if inserted
+1, e3>=3                      19             3²
+1, e3=2                       10837          cost-neutral exchange
+2                             11563427       7·825959
+3                             20141059219    3·7·43·11152303
+4                             479548987      3·7³·43·5419
+5, e3>=3                      127            3²·7
+5, e3=2                       19571623       3·7·43·10837
+6                             981754243      3·7·43·543607
+```
+In row 1 with e3=2, the same exchange {3,7} → {10837}
+works as in row 5: it requires only e7=2 and one residual 43.
+If the eighth prime were absent, its insertion or the stated
+exchange would contradict the hypothesis. Every listed prime is
+distinct from its seven predecessors. This completes the proof.
 
 ## Exact arithmetic replay
 
@@ -103,6 +127,9 @@ pairs = [
     (4235659, 2*3*7**2*14407),
     (420828703, 2*3*7*43**2*5419), (10837, 4*3**2*7*43),
     (22831747, 2*3*7**2*77659), (159820459, 2*3*7**2*543607),
+    (19, 2*3**2), (11563427, 2*7*825959),
+    (20141059219, 2*3*7*43*11152303), (127, 2*3**2*7),
+    (19571623, 2*3*7*43*10837), (981754243, 2*3*7*43*543607),
 ]
 for q, demand_with_two_part in pairs:
     assert q == 1 + demand_with_two_part
