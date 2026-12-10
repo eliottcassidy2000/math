@@ -28,3 +28,20 @@ Examples with \(q=4\): at \(d=2,r=1\) the cokernel is \((\mathbb Z/2)^2\oplus(\m
  \oplus(\mathbb Z/8)^6\oplus(\mathbb Z/16)^6 .
 \]
 At \(d=3,r=2\) it drops to \((\mathbb Z/2)^6\oplus(\mathbb Z/4)^6\). Direct integer pivot elimination modulo successive powers of two reproduces the first two cases (including units, the multiplicities were \(10,2,4\) and \(28,6,18,6,6\)). The rotated grades explain why an extra field direction can erase either one or two binary levels on different modes of the same \(q=4\) chart.
+
+## Exact inclusion between successive mark lattices
+
+The same comparison yields more than the two standalone Smith spectra. The affine monomial basis used in the cited Smith proof is the **same domain basis for each flat dimension**; only its weights change. The row lattice is therefore diagonal in the corresponding dual monomial basis, over the unramified coefficient ring, for every rank \(r\) at once. On noninvariant modes it has entries \(p^{E_r(b)}\); on invariant modes the unmarked rays already make it the full lattice. Consequently
+\[
+ L_{r+1}/L_r \cong
+ \bigoplus_{b\ \mathrm{noninvariant}}
+       \mathbb Z/p^{A_r(b)}\mathbb Z,\qquad
+ A_r(b)=\#\{j:s_j\le d-r\}.
+\]
+All groups are \(p\)-primary, so this local calculation determines the integral quotient. The same diagonal form gives actual integral containments
+\[
+ (L_r:p)\ \subseteq\ L_{r+1}\ \subseteq\ (L_r:p^t).
+\]
+The first follows because every mode of positive depth loses at least one unit; the second because at most \(t\) grades are active. In the extension-field examples both bounds can be strict (and in the prime field they coincide).
+
+For \(q=4,d=3\), the first-rank upgrade has quotient \((\mathbb Z/2)^6\oplus(\mathbb Z/4)^{30}\): thirty modes lose both digits and six lose just one. The next upgrade has quotient \((\mathbb Z/2)^6\oplus(\mathbb Z/4)^6\). Thus 36 selected rank-two marks suffice and are necessary for the first upgrade, and 12 rank-three marks suffice and are necessary for the second. Indeed the allowed marks generate the quotient, so choose a subset giving a basis after reduction modulo \(p\); it generates the whole finite \(p\)-group by Nakayama, and no smaller subset can generate that many first digits.
