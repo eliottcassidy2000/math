@@ -746,3 +746,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Sharp simultaneous dyadic normalized-gauge repair](absolute_habiro_simultaneous_normalized_gauge_degree_20261210.md): if the marked displacement classes span rank ρ modulo Artin–Schreier and constants, a connected repair of degree 2^ρ exists and all normalized repair degrees are divisible by it.
 
 - [Eight-unit Pollock near-optimal census](pollock_eight_unit_near_optimal_exact_count_20261210.md): exact residue classes z≡3,5 mod 6, two sign branches, and positive next correction 409/(360t) give sharp X^(1/6) height counts and settle both additive cuts.
+
+- [Integral odd double-root locus of the Pollock sextic](pollock_integral_double_root_locus_dyadic_sextic_20261210.md): for A≥0 exactly the odd-integer family A=(15u²+1)/4, B=−u(5u²+3)/8 has critical odd roots. The other branch is arithmetically impossible; double-root pairs in the box have X^(1/3) growth.
