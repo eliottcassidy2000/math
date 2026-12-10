@@ -909,3 +909,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Conductor Pareto fronts for width-96 cubic probes](shannon_cubic_probe_conductor_pareto_20261210.md): three complete maximum-prime versus product/discriminant frontiers and all four minimal wheel patterns.
 
 - [Exact affine voltage law on minimum Hamilton domino covers](shannon_cayley_domino_exact_affine_voltage_law_20261210.md): exact signed Fourier factors, full support from three links, alternating ordered nonabelian law, and 9,856 checks.
+
+- [Pinned three-link physical domino voltage programming](shannon_cayley_domino_outward_programming_weld_20261210.md): arbitrary bijective local group labels, full support with both exterior states fixed, and direct S₃ traversal replay.
