@@ -31,6 +31,6 @@ For equality choose \(\tau=0\) and all odd witness primes \(3\bmod8\). Use a ran
 ## Exact small examples
 
 * Split at 2: the labels \((47377,177,2409)=(11\cdot59\cdot73,3\cdot59,3\cdot11\cdot73)\) have exactly the relation of the three-circuit. The active witnesses \(3,11,59\) miss their successive labels; the common ramified unit bits are \(1,1,0\), respectively. The only neutral prime is 73.
-* Dyadic witness: take \((33,51,187)=(3\cdot11,3\cdot17,11\cdot17)\). At \(2\) the first label is square, while the last two are \(3\bmod8\). At \(3\) the first two have common ramified nonsquare unit bit, and the third is a square unit. At \(11\) the first and last have common ramified square unit bit, and the middle is a square unit. Prime 17 is neutral.
+* Dyadic witness: take \((33,267,979)=(3\cdot11,3\cdot89,11\cdot89)\). At \(2\) the first label is square, while the last two are \(3\bmod8\). At \(3\) the first two have common ramified nonsquare unit bit, and the third is a square unit. At \(11\) the first and last have common ramified square unit bit, and the middle is a square unit. Prime 89 is neutral.
 
 The key separation from a geometric counting argument is that a minimal witness schedule specifies only which faces occur; the reciprocity form and its dyadic radical still measure how much *ramification* is needed to build it.
