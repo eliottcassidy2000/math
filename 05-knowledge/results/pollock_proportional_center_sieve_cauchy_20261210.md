@@ -24,7 +24,7 @@ Fix positive integers A,B,C and set (a,b,c)=g(A,B,C). The baseline is ≫g³ for
 
 For the all-equal case, a simple lower bound is Ω(X/(log X)^(3/2)). Pick primes a in [Y,2Y] for large Y. Every sum of two squares s≤Y²/4 is admissible as u²+v², and gives a distinct N=5T(a)+as for this a. All resulting values are ≤8Y³. By the prime number theorem and the lower half of the sum-of-two-squares asymptotic there are ≫Y³/(log Y)^(3/2) such incidences. Each N occurs for at most three of these prime centers when Y is large: four distinct primes ≥Y dividing 6N would have product at least Y⁴>48Y³. Put Y=floor((X/8)^(1/3)).
 
-Thus the fixed-ratio two-pair quadratic reduction produces a sparse family, not an alternative universal construction. A pointwise proof using pairing must let the two center scales change independently, or abandon the common symmetry ansatz.
+Thus the fixed-ratio two-pair quadratic reduction produces a sparse family, not an alternative universal construction. A pointwise proof using pairing must allow an unbounded palette of center ratios, or leave this symmetry ansatz.
 
 ## Finite prime check
 
