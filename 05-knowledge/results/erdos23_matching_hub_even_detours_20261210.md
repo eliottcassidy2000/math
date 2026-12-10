@@ -5,8 +5,9 @@
 1. Every replacement path has even length.
 2. The masses inside even paths whose endpoints are directly matched total at least the total hub mass.
 3. Every even path between different matching groups has at least one endpoint of mass at most one third of the total hub mass.
+4. The total interior mass of the odd detours is at least the hub mass, or the hubs carry at least three fifths of the total mass.
 
-Odd paths are unrestricted in cases 2 and 3. Thus case 3 includes any number of direct edges with even detours only inside matched pairs, extending the two-hub calculation to arbitrarily many hubs and mixed parities. None of these claims solves the unrestricted [Erdős #23](https://conjectures.io/problems/erdos23-erdos-23) or covers all mixtures with two large unmatched-to-each-other hubs.
+Odd paths otherwise have arbitrary lengths and endpoints. Thus case 3 includes any number of direct edges with even detours only inside matched pairs, extending the two-hub calculation to arbitrarily many hubs and mixed parities. None of these claims solves the unrestricted [Erdős #23](https://conjectures.io/problems/erdos23-erdos-23) or covers all mixtures with two large unmatched-to-each-other hubs.
 
 ## Reduce to hub signs and four budgets
 
@@ -75,3 +76,36 @@ Only \(x<h,\ r>1/3,\ o=0\) is left for case 1. Two heavy hubs of mass at least \
 equivalent to \((3r-1)(4r-1)\ge0\). Thus this cut costs at most \(hx/8+he/6\le h(1-h)/6\). If that bound exceeds \(1/25\), then \(h<3/5\). But the all-equal cut now costs just \(M\le h^2r(1-2r)\le h^2/9<1/25\). This completes the even-detour case.
 
 A balanced pentagon obtained from one direct edge and a length-four detour shows sharpness in all applicable classes. The still-uncovered mixed case has \(x<h\), some odd interior mass, and an intergroup even path between two hubs each of mass greater than \(h/3\). The heavy-pair correlation pays for even paths there, but can increase the odd cost on that same pair, so it cannot simply replace independent group signs.
+
+
+## Two more mixed-parity ranges
+
+Assume the previous small-bottleneck and large-matched-interior ranges do not apply, so \(x<h\) and \(r=K/h>1/3\), and put \(z_0=r(1-2r)\). The independent opposite-pair signing, with \(B_x\le hx/8\), has cost at most
+\[
+ I=\frac{rh}{2}(1-h-o)+\frac{B_o}{2}.
+\]
+The correlated signing used for pure even detours also has the mixed bound
+\[
+ C=h\max\{1/8,r(1-2r)/(1-r)\}(1-h-o)
+    +\frac{r}{1-r}B_o.
+\]
+Indeed every intergroup odd path has failure probability at most \(r/(1-r)\) under that coupling (independent groups give probability \(1/2\)); inside matched groups it is satisfied. Its even estimate was independent of whether odd paths were present.
+
+If \(h\ge3/5\), then \(o\le1-h\le h\), so substitute \(B_o\le o^2/4\) in \(C\). The resulting expression is convex in \(o\). At \(o=0\) it is at most \(h(1-h)/6\le1/25\), and at \(o=1-h\) it is at most \((1-h)^2/4\le1/25\). Thus it suffices throughout that interval.
+
+If \(o\ge h\), then \(h\le1/2\) and \(B_o\le ho/4\), so
+\[
+ I\le rh(1-h)/2-(r/2-1/8)ho
+    \le rh/2-(r-1/8)h^2 .
+\]
+For \(r\le7/16\) the last expression is maximized in \(r\) at \(7/16\) (as \(h\le1/2\)), and then its maximum in \(h\) is \(49/1280<1/25\). For \(r>7/16\), the parabola is nonincreasing after \(h=4r/5\), and its value there is \((4/25)r^2(3-4r)\le1/25\). Hence failure of the independent cut requires \(h<4r/5\le2/5\). The first bound on \(I\) then gives
+\[
+ M+B_o
+ < z_0h^2+\frac{(r/2)h(1-h)-1/25}{2r-1/2}
+ \le z_0(4r/5)^2+\frac{(r/2)(4r/5)(1-4r/5)-1/25}{2r-1/2}.
+\]
+The monotonicity in \(h\) uses \(h\le2/5\). Subtract the last expression from \(1/25\); the difference times \(2r-1/2\) is exactly
+\[
+ \frac1{50}(1-2r)^2(32r^3+8r^2+8r+1)\ge0.
+\]
+Thus the all-equal cut works whenever the independent one would fail. The remaining mixed region now also requires \(0<o<h<3/5\).
