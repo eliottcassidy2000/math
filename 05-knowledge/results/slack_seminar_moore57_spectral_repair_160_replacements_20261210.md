@@ -43,7 +43,7 @@ for(const t of ["345","034","013"]){
 }
 ~~~
 
-The outputs are respectively (24098,12), (24245,12), (23900,12). Here the raw entries are −1,0,1, and reduction reads them modulo p; the modular normalization in add also covers the first insertion. Thus two independent codewords cannot be supported on as few as 32 slots.
+The outputs are respectively (24034,12), (24228,12), (23776,12). Here the raw entries are −1,0,1, and reduction reads them modulo p; the modular normalization in add also covers the first insertion. Thus two independent codewords cannot be supported on as few as 32 slots.
 
 ## 2. The ten-touched rail requires 165 edits
 
