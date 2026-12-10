@@ -422,3 +422,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Solid-number multiplier comparison (December 10).** [Tetrahedral, octahedral, dodecahedral, and cube ratios](platonic_multiplier_dictionary_octahedral_dodecahedral_20261210.md) (`ef83b73a`): complete classification at 2, 3, 4, 8, 9, 27 by signed primitive remainder and a centered residue slice; all octahedral and dodecahedral entries are empty.
 
 - **Fixed binomial gaps (December 10).** [Finiteness and a power-ratio cutoff](binomial_fixed_gap_finiteness_and_power_ratio_cutoff_20261210.md) (`16008053`): published factorial-curve theorem makes every fixed gap ≥3 integrally finite (≥5 rationally finite); rational leading slopes also admit an explicit elementary bound.
+
+- **Tetrahedral and dodecahedral cube multipliers (December 10).** [Three-slot CRT descent](tetrahedral_cube_multipliers_three_slot_crt_20261210.md) (`91529b6b`): all prime-power roots excluded, and a scan up to q=10⁶ leaves just 41 joint CRT candidates, none a multiplier.
