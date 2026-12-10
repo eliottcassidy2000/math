@@ -210,3 +210,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [A marked stable-zeta harmonic counts tournament Hamiltonian paths](tournament_hamiltonian_paths_stable_zeta_top_harmonic_20261210.md): vertex deletion selects support and one Fourier mode selects all-forward paths; equal portals or normalized finite intervals recover the unweighted integer.
 
 - [Odd-partition magnetic clock marks recover the full tournament Rédei–Berge invariant](tournament_odd_partition_position_clock_redei_berge_decoder_20261210.md): triangular coarsening inverts the marked path-block counts, with one Gaussian phase per partition.
+
+- [Open tournament ports use signed Pfaffian matching products](tournament_open_port_pfaffian_cofactor_matching_products_20261210.md): the port cofactor ledger retains exact orientation information and composes across a two-block cut.
