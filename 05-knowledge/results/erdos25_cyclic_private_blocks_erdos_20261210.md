@@ -28,7 +28,7 @@ For one laminar family merge repeats of a core C and give it weight Σ_{B:C_B=C}
 
 Take d_B=2 and core residue 0 for each odd prime p, with one block for p. Use private moduli p^k, k≥1, with residue p^(k−1) modulo p^k. These cylinders are disjoint (their p-adic valuations differ), of total mass w_p=1/(p−1). Thus Σ_p w_p diverges and the survivor density is exactly 1/2: all odds survive and finite block products tend to zero in the even slice. The original private rows within any block share p. Moving every private prime to the core instead produces arbitrarily many pairwise crossing cylinders (choose k=1 and different primes), and the all-coordinate projected cost diverges. This illustrates an extension of the earlier *hypotheses*, not a claim that this particular example cannot be solved directly.
 
-Contrast two delayed rules m=6 and 18 with core 0 mod 2 and private residues 0 mod 3 and 0 mod 9. The private root already covers the child, so the ordinary survivor density is 5/6, not the independent-row prediction 22/27. Over one full period of length 18 there are 15 undelayed survivors; the delayed rules differ on a finite initial segment. In Python 3: `assert sum(n % 6 != 0 and n % 18 != 0 for n in range(18)) == 15`.
+Contrast two delayed rules m=6 and 18 with core 0 mod 2 and private residues 0 mod 3 and 0 mod 9. The private root already covers the child, so the ordinary survivor density is 5/6, not the prediction 43/54 obtained by multiplying the two conditional survival factors in the even slice. Over one full period of length 18 there are 15 undelayed survivors; the delayed rules differ on a finite initial segment. In Python 3: `assert sum(n % 6 != 0 and n % 18 != 0 for n in range(18)) == 15`.
 
 ## Mechanism and next boundary
 
