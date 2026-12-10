@@ -34,3 +34,51 @@ Suppose some label λ_0 is not in the span of any at most three other labels (eq
 In particular the rectangle on rows and columns {i,j} says ε_ii+ε_ij+ε_ji+ε_jj=0. Subtract diagonal row terms to make the diagonal zero and the residual symmetric. The rectangle with row pair (i,j) and column pair (j,k) gives ε_ij+ε_ik+ε_jk=0. Thus the symmetric residual is v_i+v_j and can be removed by row and column constants. Any induced entries in row or column 0 can be removed through their allowed λ_0 cell terms (one can leave the anchor entry itself unchanged). Therefore H¹_cyc(E,D)=0 and the actual square has no possible hidden global Sha² bit. The exact finite-local criterion from the [marked square computation](habiro_quadratic_branches_local_square_and_poitou_tate_20261210.md) is globally exact for these rational comparisons.
 
 Example over Q: use 17,89,257,769 and their product as the five positive labels. The first four primes are all 1 mod 8 and pairwise quadratic residues (check Euler's criterion in the six forward directions, then reciprocity gives the reverse). They are independent squareclasses. The sole circuit has length five, so every label is clean. At each ramified finite prime, the other three prime labels split; at 2 and infinity they all split; at other finite primes the image is cyclic by unramifiedness. Adding the product label does not alter that quotient or these images. Thus decomposition wedges give no information at all, but the actual Sha¹ still vanishes in this genuinely dependent family.
+
+## Complete rank-three replay
+
+For the six spanning configurations of distinct nonzero binary labels in rank three, up to change of basis, the cyclic kernel dimensions are:
+
+- three independent labels: 0;
+- four labels, a triangle plus a coloop: 0;
+- four labels forming a four-circuit: 1;
+- five, six, and seven labels: 1, 2, and 3 respectively.
+
+For the last three cases there is only one configuration up to change of basis: the omitted two, one, or zero points of the Fano plane form a unique orbit. The following bit-rank replay computes the rectangle quotient directly, without enumerating cochains on the group.
+
+~~~python
+from itertools import combinations
+
+def rank(xs):
+    piv = {}
+    for x in xs:
+        while x:
+            h = x.bit_length() - 1
+            if h not in piv:
+                piv[h] = x
+                break
+            x ^= piv[h]
+    return len(piv)
+
+def obstruction(L, r):
+    n = len(L)
+    def put(i,j,x): return x << (r*(i*n+j))
+    eq=[]; cob=[]
+    for g in range(1,1<<r):
+        I=[i for i,a in enumerate(L) if (a&g).bit_count()%2==0]
+        for i,k in combinations(I,2):
+            for j,l in combinations(I,2):
+                eq.append(put(i,j,g)^put(i,l,g)^put(k,j,g)^put(k,l,g))
+    for i in range(n):
+        for s in range(r):
+            cob += [sum(put(i,j,1<<s) for j in range(n)),
+                    sum(put(j,i,1<<s) for j in range(n))]
+        for j in range(n): cob += [put(i,j,L[i]),put(i,j,L[j])]
+    return r*n*n-rank(eq)-rank(cob)
+
+panels=[[1,2,4],[1,2,3,4],[1,2,4,7],[1,2,3,4,5],
+        [1,2,3,4,5,6],[1,2,3,4,5,6,7]]
+assert [obstruction(x,3) for x in panels]==[0,0,1,1,2,3]
+assert obstruction([1,2,4,8,15],4)==0
+~~~
+These are possible obstruction dimensions before imposing noncyclic decomposition images, not claims about the values taken by the actual unit-fiber square.
