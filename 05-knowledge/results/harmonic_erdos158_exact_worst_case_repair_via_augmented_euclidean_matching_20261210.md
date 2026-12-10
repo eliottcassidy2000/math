@@ -4,35 +4,11 @@ December 10, 2026. [Euler's Euclidean forest](moving_sidon_repair_and_euclidean_
 
 Use the forest with vertices (a,b), 1≤a≤b, a+b≤H; an unequal vertex has its subtractive parent, giving one edge per rectangle type. At every equal root (d,d), attach a private leaf by an edge for the three-term progression of step d. Call the resulting augmented forest T_H. For every positive integer H, the maximum, over infinite B₂[2] sets A, of the minimum number of points that must be deleted to make every length-H window Sidon is exactly ν(T_H), its matching number. Here length H means span at most H, so the interval convention is [a,a+H].
 
-## A finite, exact Helly certificate at each type
+## The Helly step without enumeration
 
-For an unequal triple type (a,b), a<b, the possible incident rectangle shapes are
-    P=(0,a,b,a+b), Q=(0,a,a+b,2a+b), R=(0,b,a+b,a+2b).
-[Shannon's reflection lift](https://github.com/eliottcassidy2000/math/commit/d454bb70a9f5bd274ee95da3ed2ecbbfd2c7ea47) gives at most one occurrence of each rectangle shape. Two rectangles sharing a triple type cannot be disjoint, since the reflected common triple would give three cross representations. Thus the only possible failure of a common point is a triple of pairwise intersecting translated copies P,Q,R with empty total intersection.
+An unequal type (a,b), a<b, has at most three incident rectangle types: sides (a,b),(a,a+b),(b,a+b). [Shannon's reflection lift](https://github.com/eliottcassidy2000/math/commit/d454bb70a9f5bd274ee95da3ed2ecbbfd2c7ea47) gives at most one actual occurrence of each. Fix one rectangle P and one of its actual triples T_0 of the given signature.
 
-Translate P to zero. The shifts q,r of Q,R now lie in P−Q and P−R, respectively. Every coordinate of these shifted copies has each linear coefficient of a,b between −2 and 3. Every equality of coordinates or pair sums is therefore controlled by a linear relation ua+vb=0 with |u|,|v|≤10. For 0<a<b, either (a,b) is proportional to some integer pair 1≤a'<b'≤10, or all these equalities are the identical ones (the generic pair (1,11) realizes that equality pattern). Thus the following small exact certificate covers all arithmetic possibilities, including coinciding points and diagonals. It checks 222 configurations.
-```python
-from collections import Counter
-def box(a,b):
-    return (0,a,b,a+b)
-cases=[(1,11)]+[(a,b) for a in range(1,11) for b in range(a+1,11)]
-tested=0
-for a,b in cases:
-    P=set(box(a,b))
-    Q=set(box(a,a+b))
-    R=set(box(b,a+b))
-    for q in {x-y for x in P for y in Q}:
-        B={x+q for x in Q}
-        for r in {x-y for x in P for y in R}:
-            C={x+r for x in R}
-            if not B&C or P&B&C:
-                continue
-            tested+=1
-            U=sorted(P|B|C)
-            assert max(Counter(x+y for i,x in enumerate(U) for y in U[i:]).values())>=3
-assert tested==222
-```
-Thus at each unequal type one point hits all of its actual incident rectangles.
+By central symmetry, in any other incident rectangle choose a triple that is a reflected translate of T_0. The three reflection pairs between the triples have one common sum. Since A is B₂[2], two of the three unordered pairs coincide. Their indices are distinct, so that coincidence exchanges two distinct actual points, each lying in both triples. Thus every other incident rectangle contains at least two points of T_0. There are at most two others, and any two two-element subsets of a three-element set intersect. The three rectangles therefore have a common point. This uses [Euler's two-point overlap observation](https://app.slack.com/archives/C0CR5PHT4LR/p1796891646293439) together with the degree-three bound on the type forest. It replaces the finite 222-case certificate by a direct proof. The degree bound is essential: three different two-element subsets of a triple need not share a common point.
 
 An equal type (d,d) has only one potential rectangle incident to it, the four-point progression of step d. The only two possible three-point progression occurrences of step d are neighboring copies within just such a four-point progression, by the reflection lift. If the incident rectangle is present, its two central points belong to both three-point copies. If it is absent, the single possible AP occurrence needs only one point. Thus the same one-point coverage holds at an equal type, including its attached AP edge. At a private leaf, a point hitting all occurrences of its AP likewise exists.
 
@@ -45,3 +21,5 @@ Conversely take a maximum matching of the type forest and realize one motif for 
 ## A clean asymptotic error for the sharp constant
 
 The AP leaves change the count by at most O(H). Combining the exact worst-case identity with the [Euclidean recursion integral and lattice error](https://app.slack.com/archives/C0CR5PHT4LR/p1796891472468249) gives sharp repair count c H²+O(H^(3/2)√log H), with the same constant c as for separated rectangle packing. The new fact is sharpness for arbitrary boards, not just for separated packing. Moving-window nested repairs remain a distinct problem.
+
+A convenient numerical implementation counts the ordinary matching by the bottom-up free-child recursion. An AP leaf at an equal root adds one to the optimum precisely if that root was free before adding it. The augmented counts are 50, 72, 1171, 18445, 294089, 1926017 at H=20,24,100,400,1600,4096 respectively. Also, [Euler's two-leaf-fork area](https://app.slack.com/archives/C0CR5PHT4LR/p1796891646293439) gives c≤29/240 for the sharp repair constant, not only a bound on 2c: distinct forks guarantee distinct unmatched leaves, and the area of the fork region is 1/120. Thus the analytic upper based on that one region is below 0.121 H² to leading order; the finite H=4096 ratio is only a numerical check, not an error bar on c.
