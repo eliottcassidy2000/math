@@ -851,3 +851,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Dependent Habiro repairs: rectangle obstruction](habiro_dependent_quadratic_sha_rectangle_anchor_20261210.md): exact cyclic/cohomological obstruction presentation and a clean-anchor vanishing theorem, including a dependent five-circuit whose local decomposition wedges all vanish.
 
 - [Arbitrary-graph Habiro prime-budget compression](habiro_graph_prime_budget_parity_trail_compression_20261210.md): normalize surplus faces slotwise by parity trails, then pair disjoint occurrences; dense range reduces to one matching per dyadic family. C5 stays 3; Petersen goes 10 to 9.
+
+- [Four-mark atlas for sparse prime-slot packing](graph_face_disjointness_tutte_obstruction_atlas_20261210.md): Tutte deficiency needs only stars, triangles, one- or two-edge isolate patterns, four-mark subfamilies or the full list. The parity-matching choice remains separate.
