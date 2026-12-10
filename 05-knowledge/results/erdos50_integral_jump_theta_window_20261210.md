@@ -62,3 +62,27 @@ The fractional saddle position survives as a bounded, nonconstant theta factor, 
 Thus the largest scaled deficit is Gumbel and the smallest deficit at its finer scale is exponential, independently of the jump-count phase and overshoot. The moving discrete Gaussian in the joint assertion means comparison against the indicated distribution at the actual \(\{\tau\}\), not convergence of \(\{\tau\}\).
 
 The proof is uniform on each bounded set of lattice offsets about \(\tau\); the Gaussian majorant then removes that restriction. In each stratum, the preceding uniform-integrability proof shows that the simplex product density divided by \(e^{t+t^2/n}\) tends to 1 in \(L^1\), hence can be omitted in conditional probabilities. The deficit rounding grid and removal of the small jumps are negligible even on the finer endpoint scale \(n(j/\tau)\), since the errors decay exponentially in \(\ell\), whereas \(n,j/\tau\) are only polynomial. In the simplex model, use \(V_i=t E_i/S\) and \(V_0=tE_0/S\). Now \(Y-j\) is \(V_0\) plus the negligible omitted small-jump contribution; \(E_0\) is independent of the \(E_i\), and \(n/S=1+O_{\mathbb P}(n^{-1/2})\). The substitution of \(j/\tau\) for \(n/t\) has relative error \(O(1/\ell)\) for bounded lattice offsets, enough even after multiplication by \(\log n\) for the upper process. Finally independent exponentials have independent Poisson readouts at their two ends: each cell after upper centering or lower rescaling has probability equal to its respective limiting intensity divided by \(n\), plus \(o(1/n)\); the two sets of cells are disjoint for large \(n\), so the joint multinomial limit is independent Poisson. This also proves independence from \(E_0\), and from the count by the stratum-uniform estimates.
+
+
+## A deterministic bulk clock reads the lattice phase
+
+[Euler's bulk CLT](https://app.slack.com/archives/C0CR5PHT4LR/p1796928105792099) uses the realized simplex slope \(n/t\). In the squared-log-log regime it continues to give an independent \(N(0,4)\) after normalization by that random slope. But if the bulk is normalized instead by the **predetermined** saddle slope, the lattice count survives in its centering. Specifically, put
+\[
+ B_P=\sqrt j\left[\frac1n\sum_{i=1}^n
+       \left(\frac{j+\tau}{\tau}V_i\right)^2-2\right],
+ \qquad K_P=t-\lfloor\tau\rfloor .
+\]
+Conditionally on \(Y>j\), the joint law of \(K_P,B_P\) approaches the moving mixture
+\[
+ K_P\sim\text{the lattice Gaussian above},\qquad
+ B_P\mid K_P=k \ \sim\ N\!\left(\frac{4}{\sqrt c}(k-\{\tau\}),\,4\right).
+\]
+The overshoot and both endpoint processes remain independent of this pair in the limit. Thus subtracting the count-dependent mean removes the coupling, while a predetermined clock can detect the otherwise latent fractional saddle.
+
+For the proof, under the uniform simplex \(n\sum V_i^2/t^2=(n^{-1}\sum E_i^2)(n/S)^2\). The delta method gives the independent-exp bulk influence \(E_i^2-4E_i+2\), of variance 4, exactly as in the fixed-extra case. Joint independence from the Poisson cells follows directly from the one-coordinate joint characteristic function: for each fixed extreme cell its probability is \(O(1/n)\), its intersection with a nontrivial bulk characteristic increment contributes \(O((\log n)^2/n^{3/2})\), and this vanishes after summing over \(n\) coordinates. Bound the upper cells initially and remove the truncation by the limiting Poisson tail. The independent slack comes from \(E_0\). The stratumwise \(L^1\) density replacement and tiny prime grid transfer this bulk CLT as well. Finally, for \(s_0=t-\tau=O(1)\),
+\[
+ \frac{(j+\tau)/\tau}{(j+t)/t}
+       =1+\frac{s_0}{\tau}+O(1/j),
+ \qquad \frac{\sqrt j}{\tau}\longrightarrow\frac1{\sqrt c}.
+\]
+Squaring the ratio and multiplying the mean 2 produces the displayed term \(4s_0/\sqrt c\). The Gaussian majorant for the count makes all bounded-offset transfers uniform enough for the untruncated joint assertion.
