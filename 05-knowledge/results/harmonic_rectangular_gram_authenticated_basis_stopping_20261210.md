@@ -21,3 +21,15 @@ by counting independent rows over F_p. Its failure lies between p^(−r−1) and
 For an online draw, keep exposing the new Gram row and column until the list authenticates. Below d columns never accept. At rank i mod p the next uniform column improves rank with probability 1−p^(i−d). The waiting times are geometric, and these rank-by-rank success probabilities are fixed, so the expected number of columns is
     d + Σ_(j=1)^d 1/(p^j−1).
 The excess is bounded above by 2 even at p=2 (for j≥2, 1/(2^j−1)<2^(1−j)). The probability of needing more than d+r columns is exactly the fixed-draw failure just computed. Left-GL invariance remains valid at the stopping time because both the stopping rule and the chosen relation-space basis are invariant. In either mode the acceptance resolution is w+1 and only the final isometry readout pays the dyadic w+3 precision.
+
+## One spare column gives an all-prime basis certificate
+
+For a frame sampled from Haar on the profinite integers, acceptance at all primes has probability
+    Π_p Π_(j=r+1)^(r+d)(1−p^(-j)) = Π_(j=r+1)^(r+d) ζ(j)^(-1).
+For r≥1 this has a strictly positive lower bound uniform in d, since Σ_(j≥2)(ζ(j)−1) converges. At r=0 the factor indexed by 1 makes the probability zero. The accepted local extraction gives a single **profinite** basis, not automatically an integer subset of the columns: even the rank-one row (2,3) is onto over the profinite integers although neither of its two columns is a global basis.
+
+If the frame X and fixed A are integer matrices and the **exact integer** Gram board G is retained, there is a global extraction that uses linear combinations rather than one fixed subset of columns. Denote by Δ_d the positive gcd of the d×d minors (zero if rank is below d). The same integer Smith presentation gives
+    Δ_d(G) = |det A| Δ_d(X)^2.
+Thus Δ_d(G)=|det A| authenticates that X maps Z^(d+r) onto Z^d, using only the exact Gram board and the known determinant. On acceptance the saturated integer kernel of G equals the kernel of X: over Q, X is onto, X^t injective, and A nonsingular. Complete a basis of this saturated kernel to an integer unimodular basis, and take the Gram block on the complement. Since X is onto, its restriction to that integer complement is a Z-basis of Z^d, so this block is integrally congruent to A. The operation supplies a joint integer frame from the full comparison, not merely separate local representatives. It does not bound the height of that frame by the local cutoff w.
+
+For integer X sampled uniformly from increasing boxes the acceptance density is the same zeta product, by the [Wang–Stanley integer Smith distribution theorem](https://arxiv.org/abs/1506.00160) in its all-unit-invariant-factor case. This ingredient concerns the integer sampling density; the authentication identity and kernel completion are deterministic. A local finite sample at only finitely many primes certifies joint status there, but cannot by itself exclude an extra divisor outside those primes.
