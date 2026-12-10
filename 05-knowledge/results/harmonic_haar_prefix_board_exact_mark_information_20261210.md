@@ -77,3 +77,42 @@ for board,expected in [
 ]:
     assert [information(board[:i]+board[i+1:]) for i in range(len(board))] == expected
 ```
+
+## Pairwise versus joint relational information
+
+Euler [independently obtained the same five weights and the joint parent result](https://app.slack.com/archives/C0CR5PHT4LR/p1796889170808899). The same finite algorithm also reads all 30 proper nonempty collections of marks, not just the singletons; their higher-order parts do not vanish. Number the five leaves 0 through 4 in shift order. For J write I(J)=I(Y';X_J) in trits and define its Möbius coefficient as Δ(J)=Σ_(K⊆J)(−1)^(|J|−|K|) I(K). Then:
+
+| Revealed leaves | I | Δ |
+|---|---:|---:|
+| 0 | 11/8 | 11/8 |
+| 1 | 11/8 | 11/8 |
+| 01 | 5/1 | 9/4 |
+| 2 | 2187/6560 | 2187/6560 |
+| 02 | 298/121 | 598833/793760 |
+| 12 | 217/121 | 67473/793760 |
+| 012 | 67/8 | 1748007/793760 |
+| 3 | 81/6560 | 81/6560 |
+| 03 | 181/121 | 86139/793760 |
+| 13 | 172/121 | 27099/793760 |
+| 013 | 49/8 | 769941/793760 |
+| 23 | 405/1093 | 44469/1792520 |
+| 023 | 227/80 | 99344043/433789840 |
+| 123 | 31/16 | 31586787/433789840 |
+| 0123 | 14/1 | 113147622/27111865 |
+| 4 | 3/6560 | 3/6560 |
+| 04 | 168/121 | 10297/793760 |
+| 14 | 167/121 | 3737/793760 |
+| 014 | 43/8 | 283263/793760 |
+| 24 | 366/1093 | 729/717008 |
+| 024 | 201/80 | 7644159/216894920 |
+| 124 | 29/16 | 560871/43378984 |
+| 0124 | 11/1 | 954689067/433789840 |
+| 34 | 15/1093 | 1647/1792520 |
+| 034 | 123/80 | 2367075/86757968 |
+| 134 | 23/16 | 4306791/433789840 |
+| 0134 | 8/1 | 31707201/21689492 |
+| 234 | 3/8 | 14823/7170080 |
+| 0234 | 3/1 | 71610111/867579680 |
+| 1234 | 2/1 | 26438607/867579680 |
+
+The rows with two leaves are conditional mutual informations between those leaves given the output: independence of inputs gives Δ({i,j})=I(X_i;X_j | Y'). More generally each second difference at any other revealed set is nonnegative by the same conditional independence argument. There is no corresponding general sign guarantee for third and fourth differences from that argument, but all twenty are strictly positive here. In particular the refined subgroup 234 has collective information 3/8 exactly, pairwise terms explain all but 14823/7170080 of its joint surplus, and that strictly positive remainder is a genuine third-order term. Thus even a complete pairwise comparison matrix is insufficient to represent this marked board. For all five inputs revealed, the mutual information is infinite since the Haar output is nonatomic and the conditional output is a point mass; the table intentionally omits that row.
