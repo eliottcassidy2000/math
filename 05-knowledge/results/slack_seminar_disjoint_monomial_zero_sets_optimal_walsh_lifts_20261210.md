@@ -15,3 +15,7 @@ If a signing $S$ of the complementary level has integral spatial inverse at ampl
 For the upper bound, partition the blocks into two sets and write $Q=Q_1+Q_2$. Use the signing $\bigl((-1)^{Q_1}\pm(-1)^{Q_2}\bigr)/2$. The phase denominators are precisely the products of their block denominators, and the extra division by two costs one bit. Choose the sign for the desired level and the partition minimizing the larger denominator exponent. This gives the displayed result, including a closed construction in every tight case.
 
 The first gap in this argument is not an unspecified high-degree coding problem: it is whether three independent cubic monomials have an amplitude-16 lift. A sign that simply assigns whole cubic blocks to the two phases pays amplitude 32.
+
+## Resolution
+
+The three-block question is closed by [the contraction proof for both cubic levels](slack_seminar_three_cubic_odd_level_amplitude_32_20261210.md). Concurrently, Kaczynski proved that the upper partition bound in this note is exact for arbitrary disjoint blocks, via odd-orbit averaging and the outcome-cube divisibility test; see [the general theorem](slack_seminar_disjoint_monomials_exact_integral_walsh_amplitude_20261210.md).
