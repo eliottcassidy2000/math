@@ -630,3 +630,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Dyadic scalar denominator cap.** [Half-integral quartet and degree-independent lower bound](dyadic_scalar_denominator_cap_nonadaptive_sharp_half_20261210.md) (`88ac2ceb`): a cap of t denominator bits entails at least Q/2^(t+4) predetermined probes; at t=1 the Q/32 bound is attained by paired falling-factorial probes for Q≥128.
 
 - **Odd-prime scalar probe complexity.** [Paley resolving invariant](odd_scalar_paley_resolving_exact_query_complexity_20261210.md) (`19e4edc0`): predetermined affine cost exactly p^(J−1) times the finite Paley resolving number, ternary adaptive J versus predetermined 3^(J−1), and a factor-p improvement with higher integral degree up to an additive resolving-set cost.
+
+- **Sharp odd-prime probe completions.** [Adaptive direct sum and exact predetermined polynomial cost](odd_scalar_paley_adaptive_direct_sum_and_exact_polynomial_20261210.md) (`44554ccf`): adaptive affine cost is J times the finite Paley decision depth, and predetermined ordinary polynomial cost is p^(J−2)r_p for J≥4 by a conductor-p³ companion tag.
