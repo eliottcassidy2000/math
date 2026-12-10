@@ -606,3 +606,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Joint cubic record polytope (December 10).** [Chebotarev action polytopes and depth-cap interpolation](pollock_joint_cubic_record_polytope_chebotarev_20261210.md) (`20be59a1`): exact joint exponents for a finite family, common or competing centers; example has a four-vertex signed frontier.
 
 - **Paley marks and Legendre trace independence (December 10).** [Joint conditional Sato–Tate for overlapping shifted triangles](paley_legendre_marked_joint_trace_independence_20261210.md) (`658b5a6e`): uniform box error p^(-1/(2r+2)), with fixed finite tame torsion detectors allowed.
+
+- **Growing torsion trace charts (December 10).** [Uniform Legendre traces conditioned on a growing detector](paley_legendre_growing_torsion_trace_independence_20261210.md) (`81abc557`): rank-weighted character expansion cancels constant-field size; all compatible conditions up to (1/(6r)−epsilon) log₂p.
