@@ -899,3 +899,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Joint Frobenius law of three mixed Pollock pairs](shannon_pollock_three_pair_frobenius_20261210.md): 64-state Galois group, forced tangent-sign parity, exact joint rational and quartic densities.
 
 - [Exact tame conductor budgets for finite-rank scalar Witt banks](shannon_witt_exact_tame_conductor_budget_20261210.md): projected deep-row rank, exact greedy minimum conductor, arbitrarily costly finite witnesses in an arithmetic ambient model.
+
+- [Sharp sparsity threshold for partial Witt prime counts](shannon_witt_partial_bank_sparsity_threshold_20261210.md): maximum matching at row size two; exact-cover NP-completeness at size three, even with unlimited lift depth.
