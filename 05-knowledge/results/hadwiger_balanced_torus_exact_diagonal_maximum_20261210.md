@@ -4,7 +4,7 @@
 \[
 2\big((n-1)^2+1\big)=\frac{(m-2)^2}{2}+2.
 \]
-The unrestricted even optimization is not addressed. In the unbalanced odd case, an explicit quadratic-field construction below retains at least \((m-1)^2/2+1\) along \(m\equiv1\bmod4\), so keeping only the total length and assuming its diagonal correction is the balanced one would lose real examples.
+The unrestricted even optimization is not addressed. In the unbalanced odd case, an explicit quadratic-field construction below retains at least \((m-1)^2/2+1\) for every odd \(m\ge5\), so keeping only the total length and assuming its diagonal correction is the balanced one would lose real examples.
 
 ## 1. Every active direction orbit needs escape steps
 
@@ -35,7 +35,19 @@ Set \(m=2k+1\), \(k\ge2\), and use complex unit vectors
 \[
 u=\frac{1+i\sqrt{4k^2-1}}{2k},\qquad z=\overline u,\qquad -1.
 \]
-The walk with \(k\) steps \(u\), \(k\) steps \(z\), and one step \(-1\) is a simple triangle with subdivided sides and closes since \(k(u+z)=1\). Rotate a copy by \(\omega=e^{i\pi/3}\) for the other walk. The first set of vertex differences lies in \(F=\mathbb Q(i\sqrt{4k^2-1})\); the second lies in \(\omega F\). If \(4k^2-1\) is not three times a square, then \(\omega\notin F\), so the intersection is zero and the product is injective. This holds for every even \(k\), since \(4k^2-1\equiv15\bmod16\) then. Corresponding step types contact their rotated copies, giving at least \(2k^2+1\) diagonals.
+The walk with \(k\) steps \(u\), \(k\) steps \(z\), and one step \(-1\) is a simple triangle with subdivided sides and closes since \(k(u+z)=1\). Rotate a copy by \(\omega=e^{i\pi/3}\) for the other walk. The first set of vertex differences lies in \(F=\mathbb Q(i\sqrt{4k^2-1})\); the second lies in \(\omega F\). If \(4k^2-1\) is not three times a square, then \(\omega\notin F\), so the intersection is zero and the product is injective. This holds for every even \(k\), since \(4k^2-1\equiv15\bmod16\) then. Corresponding step types contact their rotated copies, giving \(2k^2+1\) diagonals. All three types are in distinct orbits for \(k\ge2\): the real parts of \(u,z\) have magnitude at most \(1/4\), and \(\operatorname{Re}(u\overline z)=1/(2k^2)-1\) lies strictly between \(-1\) and \(-1/2\).
+
+### Completion in the Pell cases
+
+Suppose \(4k^2-1=3b^2\). For any order of the \(k\) copies of \(u\) and \(k\) copies of \(z\) followed by the closing step \(-1\), the walk remains simple: the first \(2k\) steps give a coordinatewise increasing path in the basis \(u,z\), and the closing step accounts for the return to the start. Every nonzero vertex difference has the form \((s+i b\sqrt3\,t)/(2k)\), with integers \(s,t\) and \(0<|s|\le2k\). For \(s>0\), \(s\) is the length of a contiguous interval in the step word and \(t\) its excess of \(u\) over \(z\).
+
+If a nonzero difference agrees with \(\omega\) times one from the unrotated second word, equality of real and imaginary parts gives
+\[
+s=b(t-2t'),\qquad s'=b(2t-t').
+\]
+Since \(k<b<2k\), both \(|s|\) and \(|s'|\) must equal \(b\). Choose the orientation \(s=b\). The only integer solution of \(t-2t'=1,\ 2t-t'=\pm1\) is \(t=t'=-1\). Thus a collision requires a length-\(b\) interval with excess \(-1\) in the first word. This criterion is load-bearing: the two-run order \(u^kz^k\) on both sides does contain the required opposite excesses on the \(\pm b\) differences.
+
+Replace the first word by \(z^{\lfloor k/2\rfloor}u^kz^{\lceil k/2\rceil}\); leave the second word unchanged before rotation. In a length-\(b\) interval containing the full \(u\)-run, the excess is \(2k-b>0\). Otherwise it meets at most one \(z\)-run and has excess at least \(b-2\lceil k/2\rceil>0\): both \(b\) and \(k\) are odd (reduce the Pell equation modulo \(4\) and modulo \(16\)), so \(b\ge k+2\). The marked difference cannot occur, product injectivity follows, and the step counts and diagonal count are unchanged.
 
 More generally the exact orbit identity without balance is
 \[
