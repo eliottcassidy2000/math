@@ -4,7 +4,7 @@
 \[
  \log_2 F(n)=\Theta(n\sqrt{\log_2 n}).
 \]
-The same growth order holds if all the boards are required to be **strongly connected**. In fact the leading constant is exact: \(\log_2 F(n)=n\sqrt{\tfrac12\log_2 n}+O(n\log_2\log_2 n)\), also under the strongness requirement. Section 4 sharpens the simpler cutoff argument in Section 2.
+The same growth order holds if all the boards are required to be **strongly connected**. In fact the leading constant is exact: \(\log_2 F(n)=n\sqrt{\tfrac12\log_2 n}+O(n\log_2\log_2 n)\), also under the strongness requirement. Section 4 proves the leading constant and Section 5 identifies the signed second term \(-\tfrac n4\log_2\log_2 n\).
 
 The [cyclic-triple readout](chan_pak_triangle_hypergraph_log_factorial_copy_bound_20261210.md) identifies each full fiber with the tournament isomorphism classes above one cyclic-triple hypergraph isomorphism type. So it suffices to count the freedom in orientations after that hypergraph has been fixed.
 
@@ -59,3 +59,25 @@ Including the size and quotient overhead, this bounds the log count by \(n\sqrt{
 \[
  \log_2 F(n)=n\sqrt{\tfrac12\log_2 n}+O\!\left(n\log_2\log_2 n\right).
 \]
+
+
+## 5. A second term from the cost of forgetting labels
+
+The logarithmic error above has a signed leading term. In base 2, for both unrestricted and strong boards the answer is
+\[
+ \boxed{\quad
+ n\sqrt{\tfrac12\log_2 n}
+ -\frac n4\log_2\log_2 n
+ +O\!\left(n\sqrt{\log_2\log_2 n}\right).
+ \quad}
+\]
+
+First, the number of unlabeled \(s\)-vertex tournament types, and hence the number of available child hypergraph types, is at most \(O(2^{\binom{s}{2}}/s!)\), uniformly for \(s\ge1\). To check this without an enumeration theorem, use Burnside. Any permutation admitting a fixed tournament has no 2-cycle, since that reverses an arc. A surviving permutation moving \(t\) vertices fixes no unordered edge touching its moved set (an invariant two-set with a moved vertex would be a 2-cycle). There are \(t(s-t)+\binom t2\ge t(s-1)/2\) touched edges, each in an orbit of length at least two, so there are at most \(2^{\binom{s}{2}-t(s-1)/4}\) fixed orientations. At most \(s^t\) permutations move \(t\) vertices. Summing this bound over all nonidentity permutations gives \(o(2^{\binom{s}{2}})\) as \(s\to\infty\). Dividing by \(s!\) proves the claim. Thus the per-leaf cost of a type group can be bounded by
+\[
+ \min\!\left(\frac{\log_2 r_s}{s},\ \frac{s}{2}-\log_2 s+O(1)\right)
+\]
+instead of the bound used above.
+
+Let \(s_0=\sqrt{2L}\) and \(b=\log_2 s_0\), with \(L=\log_2 n\). The final charge in the band \(1\le s\le L\) is at most \(s_0/2-b/2+O(1)\). For \(s\ge s_0+b\), bound by \(L/s\le L/(s_0+b)=s_0/2-b/2+o(1)\). For \(s\le s_0+b\), the second term of the minimum gives the same upper bound by monotonicity of \(s/2-\log_2 s\) for \(s\ge3\); the bounded small sizes do not affect the bound. Charges above the band still cost \(O(1)\). All earlier in-band charges have \(\log_2 r_s\le\log_2 L\). Along the geometrically increasing sizes, the sum of \(\min((\log_2 L)/s,s/2)\) is \(O(\sqrt{\log_2 L})\) by splitting at \(s=\sqrt{\log_2 L}\) and summing both sides geometrically. The per-leaf result is \(s_0/2-b/2+O(\sqrt{\log_2 L})\). Since \(b=\frac12\log_2 L+O(1)\), this proves the claimed upper bound.
+
+For the lower bound reuse the strong construction with \(k=\lceil s_0+b+C\rceil\) for an absolute sufficiently large \(C\). The labeled strong fraction still tends to one. Using \(k!\le k^k\), the count of strong unlabeled \(k\)-vertex types has logarithm at least \(k(k-1)/2-k\log_2 k-O(1)\). With this choice of \(k\), it exceeds \(L\) for all sufficiently large \(L\): the \(s_0b\) contributions cancel, leaving at least \((C-\tfrac12)s_0-O(b^2)\) above \(L\). This supplies all \(r\) blocks. The resulting log fiber size \(\log_2(r!)\) is \(n L/k+O(n\log_2 k/k+L)\), hence at least \(n(s_0/2-b/2)-O(n)\). This gives the same signed second term even under strongness.
