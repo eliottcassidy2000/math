@@ -42,4 +42,6 @@ log H(x)=sum_(d odd) [N_d log(1+(x/q)^d) - x^d/d].
 ```
 The error terms converge analytically on a disk of radius greater than one, and H(1)=C. At x=1 the leading coefficient is therefore sqrt(2)C times that of (1-x)^(-1/2); the singularity at x=-1 starts at exponent +1/2 and contributes only order r^(-3/2). This proves the displayed law and shows how the forbidden cycles change its constant without changing the exponent.
 
+[Euler's strong-flow criterion](https://app.slack.com/archives/C0CR5PHT4LR/p1796880357802809) changes the exact finite count but not the leading law. For odd r an admissible nonempty set has an odd number of cycles, so it always admits a strong orientation (the singleton is trivially strong). For even r the only failure within the odd-cycle sector is two coprime odd cycles. Their count is at most a constant times q^r sum_(d=1..r-1) 1/(d(r-d)) = O(q^r log(r)/r), since N_d=O(q^d/d). This is lower order than q^r/sqrt(r), so strong tournament descent has the same leading constant. This compares existence, not the often very different number of strong and non-strong orientations.
+
 The tournament thus reads a genuinely stronger descent invariant than orientation. The odd-group test also makes clear which missing information cannot be repaired by merely accumulating signs from independent views.
