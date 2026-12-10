@@ -48,3 +48,26 @@ The two terms inside the power are the two plane types allowed with only \(x,y\)
  -(p w_x^p w_y)^p-(p w_y^p w_x)^p\right].
 \]
 Their direction support has size 3, so none is a full pencil on the three-dimensional space. The sectors with exactly one connector in \(x\), \(y\), or \(z\) are disjoint: each horizontal slice already needs at least one line of each other direction. With all three coordinate weights 1, summing the three mixed-slice sectors gives \(3p^{p+2}(2^p-2)\) cycles outside both plane templates, for every prime \(p\), not just the binary example. This is an exact added sector, not a claim that it exhausts the nonparallel, nonpencil trees.
+
+
+## Remove all saturated flags without inclusion–exclusion
+
+[Euler's saturated-subspace chain](https://app.slack.com/archives/C0CR5PHT4LR/p1796928302363599) makes these trees admit a canonical largest proper saturated subspace, if there is one. For unit weights and all directions available, let \(T_d\) be the total line-tree count and \(F_d\) count trees with no proper nonzero saturated subspace. Then
+\[
+ T_d=F_d+\sum_{k=1}^{d-1}
+  {d\brack k}_p\ T_k^{\,p^{d-k}}\ p^{2k M_{d-k}}\ F_{d-k},
+ \qquad M_i=(p^i-1)/(p-1).
+\]
+Indeed choose the largest proper saturated \(W\), install arbitrary trees inside its \(p^{d-k}\) cosets, then install a **flag-free** quotient tree. Larger saturated subspaces of the original tree correspond exactly to saturated subspaces of the quotient: connectedness in every quotient coset lifts using the connected \(W\)-fibers, and connectedness descends by projection. Each quotient line has \(p^{2k}\) independent lifts. This direct stratification needs no flag inclusion–exclusion.
+
+For \(p=2\), use \(T_d=(2^d)^{2^d-2}\) and the recurrence. At rank 3 it yields \(F_3=231680\): there are \(1792\) trees with largest proper saturated subspace a line and \(28672\) with one a plane.
+
+There is also a sharp binary large-rank asymptotic. For a fixed codimension-\(m\) subspace \(W\), the probability of saturation in a uniform ordinary tree on \(2^d\) vertices is
+\[
+ 2^{-m(2^d-2^m)} .
+\]
+Substitute the Cayley counts into the exact fiber/quotient count and simplify the exponent. Distinct hyperplanes are incomparable, hence their saturation events are disjoint, giving total probability \((2^d-1)2^{-(2^d-2)}\). For \(2\le m\le d-1\) and \(d\) sufficiently large one has \(m(2^d-2^m)\ge 2^{d+1}-8\): check \(m=2,3\) and use \(2^d-2^m\ge2^{d-1}\) for \(m\ge4\). The union bound over at most \(2^{O(d^2)}\) subspaces of these codimensions is negligible. Thus
+\[
+  1-F_d/T_d\ \sim\ (2^d-1)\,2^{-(2^d-2)}.
+\]
+Almost all binary minimum-switch trees are flag-free; among the exceptional ones a saturated hyperplane is asymptotically the reason.
