@@ -297,3 +297,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Full signed spectrum of the arithmetic contact seam](harmonic_uniform_arity_signed_spectrum_exterior_balance_20261210.md): reflection and compound positivity restore all signs and prove simplicity of every mode after squaring.
 
 - [Exact capped arity rank and all signed modes](harmonic_capped_arity_exact_rank_and_signed_modes_20261210.md): strict interlacing characterizes each compound support, giving rank (r-1) before the hyperbolic crossing and simple alternating modes throughout.
+
+- [High-density arithmetic giant boundary deficit](harmonic_giant_high_density_boundary_deficit_pair_surrogate_20261210.md): finite arithmetic eligibility localizes nonmembers in a Weibull-shaped boundary layer and fixes the error of independent pair projection.
