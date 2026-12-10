@@ -45,3 +45,26 @@ at the cutoffs under consideration. For every fixed finite subset of rules, dela
 For an example with unbounded labels, allow e=2^j for arbitrary j but require first activation log log m≥j^4 at level j. Then log E_X≤(log 2)(log log X)^(1/4), with no restrictions on the private factors at a level. If the supports outside 2 are uniformly thin in reciprocal prime mass, the spectator conclusion instead accommodates levels as large as a small constant times log log X.
 
 The mechanism is conservation of chart mass, not a subperiod estimate for the original moduli. It is analogous to separating a shared scale from the intrinsic [ramified trace distance](https://github.com/eliottcassidy2000/math/commit/9f5d399e0b139c984336536c654ecbddafbf3fc0) rather than multiplying the worst coordinate cost by the degree. The distant [tournament path Fourier block decomposition](https://github.com/eliottcassidy2000/math/commit/f8ec56e47d3d92487ce20832788d592d2fc5132e) was another prompt to compute exact chart weights before aggregating. Neither analogy is a proof dependency. This argument does not control arbitrarily fast growth of the reduced lcm.
+
+## Addendum: relative finite-cutoff bounds without discarding any charts
+
+Write W=ν(A_X), L=log log X, and H for the normalized delayed harmonic mass up to X. The following two bounds keep the actual active union measure:
+
+- Under the thin-support hypotheses above, with sufficiently small absolute δ,ε, one has **H≤(1+O(log(E+L)/L²))W**, with no additive error and no rarity constraint.
+- For arbitrary support and E≤exp(sqrt(L)/2), one has **H≤(1+o(1)) W exp(O(K sqrt(log(2/W)/L)+K²/L))+exp(−cL)** for K=log(E+L) and W>0. More generally, whenever log²(2E) log(2/W)=o(L), this implies H≤(1+o(1))W by the variable-accuracy choice of reservoir detailed below. No individual lower bound on the conditional masses w_{d,r} is needed.
+
+The common observation is that small dressed cutoffs Y=X/d do not need any phase mixing. If 1≤Y≤exp(sqrt(log X)), drop the phase restriction in the numerator but keep coprimality to E. By the coefficient-one coprime harmonic inequality, the resulting normalized numerator E/log X times the coprime U_{d,r} harmonic mass is at most
+
+    (E/log X) w_{d,r}(1+log Y) ≤ w_{d,r}
+
+for X large in either modulus range. The saving in log Y/log X pays the entire lost phase factor. Charts with d>X make no contribution. For larger Y we have log log Y≥L/2, so all phase parameters remain uniform.
+
+In the thin-support case use Parmenides's thinner spectator bracket: on good flags take just one good k-subset selected from the flags independently of the fair bits, with k=ceil(C log(E+L)). The same separated-character sampling test supplies such a subset for sufficiently small δ, and its phase error is O((E+L)^(−2)). The length of the cutoff enlargement in log scale is now k/(log log Y)² instead of O(1/log log Y). Bad flags are still independent of membership and cost O(w_{d,r} exp(−cL)); the coprime normalization has negligible relative error. At all large Y this is a per-chart upper bound (1+O(log(E+L)/L²)) w_{d,r} after multiplication by log Y/log X≤1. Combining with the small-Y bound, the exact weights give the first assertion. This removes the Rankin remainder present if the deep d charts are simply dropped.
+
+For arbitrary support use the penultimate, *unoptimized* Hölder inequality in the [relative hard-cutoff proof](erdos25_relative_hard_phase_erdos_20261210.md). With the same exponent p≥2 on all large-Y charts, their normalized contributions before weighting are bounded by
+
+    (1+o(1)) exp(O(1/p + p K²/L)) w_{d,r}^(1−1/p) + exp(−cL).
+
+This also majorizes the small-Y bound. The formula follows from the forced-cube likelihood ratio with reservoir size O(K), cutoff expansion, and unforced mean ≤(1+o(1)) w_{d,r}. The errors are uniform in Y in this range; chart weights still sum to 1. Jensen on those weights gives Σ w_{d,r}^(1−1/p)/(dE)≤W^(1−1/p). Optimize p only *after* averaging, taking p=max(2,sqrt(L log(2/W))/K). Optimizing separately on each chart is unnecessary and can impose a spurious individual rarity condition. For the improved qualitative statement, take k=ceil(C(log(2E)+v)) where v→∞ slowly and k² log(2/W)=o(L). Character and selection errors are then O(exp(−v)), and the same averaged Hölder bound has K replaced by log(2E)+v. The exceptional-flag error exp(−cL) is o(W), since log(2/W)=o(L). If W=0 the active union is empty.
+
+The two endpoint treatments have different mechanisms: the bulk uses character mixing while the last range uses the length of its harmonic clock. This matches the distinction between bulk transport and separately treated boundary charts in the recent cyclotomic board discussion.
