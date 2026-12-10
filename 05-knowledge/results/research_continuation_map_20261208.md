@@ -728,3 +728,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Hidden dyadic carry in a three-axis rational ghost cube](absolute_ghost_hidden_dyadic_carry_three_axis_20261210.md): a mixed x-y lift meets the 4p geometric minimum despite a critical 2-power clock with neither sign. At Q=29, missing {8,6,5}, r=4, the exact threshold is 116.
 
 - [Exact shared dyadic kernel depth](absolute_ghost_dyadic_shared_kernel_exact_depth_20261210.md): for {2^k,2^sℓ,m} with two odd swaps and Q²=1 mod 2^k, quotient by the shared kernel; the exact threshold is 4p if Q=1 mod 2^(k−s), 6p otherwise.
+
+- [Odd swaps lock the full dyadic clock](absolute_ghost_odd_swaps_lock_dyadic_clock_20261210.md): an odd-mass raw block forces Q≡−1 mod 2^k below 3/2 of the geometric budget, even with shared hidden kernels; the 3/2 jump is attained if a shared kernel can carry a fixed visible pair.
