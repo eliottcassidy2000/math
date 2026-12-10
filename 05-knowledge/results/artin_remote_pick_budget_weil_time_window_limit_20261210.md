@@ -44,3 +44,28 @@ This makes the prime sum summable because \(b+1/2>1\), even without using any ca
 Finally, finite sums of \(e^{-a t}\) with \(a>b\) approximate any smooth function on \([0,2\beta]\) in \(C^1\): take \(e^{-a_0t}\) times polynomials in \(e^{-t}\) and approximate the transformed function and its derivative on a compact interval (approximate the derivative, integrate, and match one value). After zero extension, the Fourier error is \(O((1+|y|)^{-1})\) times the \(C^1\) error by one integration by parts, including endpoint contributions. This controls both terms as above. Positivity on the finite kernel spans therefore passes to the stated full set of window tests.
 
 This is a one-way finite-budget limit statement. It does not claim that positivity of one limiting window automatically makes every sufficiently remote finite Pick block positive: potential witnesses could depend on the block and escape the fixed dense set used here.
+
+
+## Two-way limit for the bottom of the Pick spectrum
+
+The strong convergence of model spaces alone does not transfer the unbounded forms. Here the **archimedean logarithm supplies the missing compactness**, so the bottom energy does converge. Normalize finite Pick energies in the continuous \(L^2\) norm (equivalently, precondition each matrix by its positive unweighted Cauchy Gram). Then the minimum unit-vector energies converge to
+\[
+\lambda_\beta=\inf_{\|h\|_2=1,\ \operatorname{supp}h\subset [0,2\beta]}\mathcal W(h),
+\]
+using the natural log-Fourier form domain. In particular, if this finite-window form has a strictly positive lower bound then every sufficiently remote block in the given budget regime passes; if the bottom is negative they fail. The zero case is not decided by the limit.
+
+Here are the extra ingredients beyond the fixed-kernel calculation. If \(F\) is the Laplace transform of a vector in the finite model span, then
+\[
+\widetilde F(z)=B_S(z)\overline{F(-\bar z)}
+\]
+is again in the span and has the same Hardy norm: the Blaschke zero cancels every apparent right-half-plane pole and on the imaginary axis the modulus is unchanged. For any fixed \(b>1/2\), reflect across the imaginary line and use the bound for \(B_S\) at \(-b\). Since moving a Laplace transform to \(+b\) cannot increase its Hardy norm, this gives
+\[
+\|e^{bt}h\|_2\le C_{b,\beta}\|h\|_2
+\]
+**uniformly over all vectors** of each sufficiently late finite span. Therefore time tails are uniformly tight, and the prime part of the form is uniformly bounded on their unit spheres.
+
+For the normalized near-minimizers of the finite forms, the archimedean asymptotic \(2\Re D_{\rm arch}(1/2+iy)=D\log(2+|y|)+O_\rho(1)\), with \(D>0\), now bounds the log-weighted Fourier energy. The eigenvalues are bounded above by testing one fixed convergent kernel vector, and below by the uniform prime bound and the archimedean lower bound. Both time and frequency tails of the unit near-minimizers are uniformly tight: the latter follow from the log-weighted bound. This gives precompactness in \(L^2\), for example by approximating with the compact operator that cuts off frequency and then time.
+
+The Hardy projections onto these spans converge strongly to the time-window projection. Indeed \(B_S\to e^{-2\beta z}\) locally; the inner multipliers converge weakly on kernel evaluations and preserve norms, hence strongly. Their adjoints converge on the dense set of reproducing kernels, and \(I-M_{B_S}M_{B_S}^*\) converges strongly. Its limit is time restriction to \([0,2\beta]\). Consequently any strong limit \(h\) of normalized near-minimizers has unit norm and lies in that time interval. The prime form converges along this subsequence: strong unweighted convergence and a uniform stronger exponential bound yield strong convergence in the weaker weighted \(L^2\) norm of exponent \(b>1/2\). The archimedean form is lower semicontinuous after adding a bounded multiple of the \(L^2\) norm, by its nonnegative Fourier weight. This gives the lower limit of the minimum energies.
+
+For the upper limit, smooth tests compactly supported in the interior of the window are dense in its form domain. First contract the support slightly toward the center by a dilation and translation, then mollify; both operations converge in the log-weighted Fourier norm. The prime part is continuous there on the fixed bounded window. The preceding truncated-exponential approximation and finite-kernel limit then recover the energy of each smooth test. Taking the infimum gives the upper limit and proves the stated convergence.
