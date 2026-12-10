@@ -1,0 +1,27 @@
+# A finite cut certificate for actual marked near-ceiling populations
+
+[Gauss's semilinear population theorem](https://github.com/eliottcassidy2000/math/commit/13b77e77b6bfc6ebd409855d7c7b5a72b16b3bac) proves eventual arithmetic structure without enumerating boards. The older [four-corner circulation lift](https://github.com/eliottcassidy2000/math/commit/7f7d142533ac7de6d26562d40fb9c57db356e7c1) suggests a complementary effective result: at a proposed population and bounded deficit, **actual marked completion has finitely many cut tests, with a number of tests independent of the tournament order**. It works even when some rays have small populations, the optimizing face is flat, or the usual large-population antipodal lift cannot be used.
+
+Fix the binary masks, a finite bank of rational signed comparison objectives, and a finite induced marked pattern with mask labels. A full color denotes an actual mask vector, before identifying antipodes. The enumeration of skeletons below depends only on this data and on a fixed bound B on the deficit for each objective. For any proposed odd population vector, decide exact realizability at any particular deficit vector in that box, and construct a completing regular tournament if one exists.
+
+## Freeze only the paid comparisons
+
+For an unordered vertex pair and a given objective, its two orientations have scores of opposite sign in a fixed labeled convention. Their maximum is the absolute value of the corresponding coefficient; call an orientation paid if it loses a positive amount compared with that maximum. The sum of these maxima is the ray ceiling. In particular the number of paid arcs is bounded by B/delta for an objective, where delta is its smallest strictly positive cost; an identically zero objective needs no bound. This uses the actual deficit relative to the continuous ceiling, which is the sum of the nonnegative population loss and the nonnegative paid-arc loss.
+
+Freeze the marked vertices and every endpoint of a paid arc in any objective. Enumerate all labeled skeletons of this bounded size, including their colors and all internal arcs, requiring the prescribed marked induced pattern. For a given total population of every full color, subtract the skeleton to get ordinary class sizes. Every pair with at least one ordinary endpoint and nonzero coefficient in an objective must point in that objective's favored direction. If two objectives demand opposite directions, that skeleton and population are infeasible as soon as such a pair exists. Pairs with all coefficients zero may be left free. Paid arcs occur entirely inside the skeleton; consequently the score vector is already determined by the proposed ray ceiling minus the skeleton's exact paid loss. Discard it if the specified deficit vector does not match.
+
+There are finitely many possible skeletons independent of the total order. If only antipodal ray totals are given, enumerate their splits into the two full colors (at most the product of ray totals plus one, a polynomial in the order for fixed masks). This does not enumerate any tournament of the large order.
+
+## Completion is a finite system of endpoint cuts
+
+For an ordinary vertex of full color i, let d_i be its remaining required outdegree in the free graph: (n-1)/2 minus the already forced outdegree. This is constant within the class and is an explicit affine function of the class sizes. Treat each skeleton vertex as its own class. The free graph has either all edges or none between each different class pair; within any ordinary class it has all edges because equal mask vectors have zero alternating comparison. A skeleton singleton contributes no internal edges.
+
+An undirected graph has an orientation of prescribed outdegrees precisely when the demands sum to the number of free edges and, for every vertex subset S,
+```
+sum_(v in S) d_v >= number of free edges with both endpoints in S.
+```
+For a direct proof, build a bipartite matching between free edges and demanded tail slots at their endpoints. Nonnegative demands and the total are required. A deficient collection of edge vertices has its endpoints in some S and contains at most the number of edges induced by S, so precisely the displayed inequalities imply Hall. Conversely each induced edge must take a tail slot inside S.
+
+Only a constant number of those subsets need to be tested. For a class-size profile s_i with 0<=s_i<=n_i, the deficit in the cut inequality is a linear term sum_i d_i s_i minus the internal terms binom(s_i,2) and minus cross terms s_i s_j for those class pairs that are free. This function is concave or affine in **each coordinate separately** with all the others fixed. Its minimum over the integer box is attained at a corner: move one coordinate to a no-worse endpoint, then repeat. Therefore it is enough to test the unions of full classes. There are at most 2^(number of full colors + skeleton size) cuts. The total-demand check and checks d_i>=0 are immediate. A matching constructs the remaining arcs after the finite test passes.
+
+Conversely any actual near-ceiling board produces a skeleton in the enumeration and passes these cuts in the same fixed comparison frame. Thus the certificate is exact in both directions. It offers an effective complement to the semilinearity theorem: one can decide each proposed order and marked population without waiting for stabilization, and see which cut is obstructing a small occupied ray. It is not yet an effective bound on the first witness of every eventual residue class.
