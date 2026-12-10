@@ -3,7 +3,7 @@
 [Hadamard’s primitive classification](https://github.com/eliottcassidy2000/math/tree/728adb7ffca143737970a946d4f717a4ea3f1166/05-knowledge/results/pollock_primitive_sharp_edge_fourth_powers_20261210) identifies which fixed offset sums have primitive rigid-edge triples. Summing those layers is a different problem because the offset sum grows with height. The resulting census of **unordered primitive positive triples on the rigid family with \(m\le X\)** is
 \[
  \boxed{\quad
- \#=\frac{(1+\sqrt3)K(1/3)}{4\sqrt3\,\zeta(2)}\,\sqrt X+o(\sqrt X),
+ \#=\frac{(1+\sqrt3)K(1/3)}{4\sqrt3\,\zeta(2)}\,\sqrt X+O\big(X^{1/3}(\log X)^{2/3}\big),
  \quad K(k)=\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-k^2\sin^2\theta}} .
  \quad}
 \]
@@ -40,3 +40,24 @@ The change \((D,W)=(c^{1/4}d,c^{-3/4}w)\) sends the height and domain to type 1,
  =\frac{2}{3\sqrt3}K(1/3).
 \]
 The last equality uses \(t^{-1}=\sin\theta\). Multiplying by the two area factors and the common arithmetic density gives the constant.
+
+
+## Effective remainder
+
+Truncate at \(d\le D\), where \(R=X^{1/4}\le D\). The lattice domain sits below the graph \(w(d)=\sqrt{c^2d^2+Q(d)}\), where \(Q(d)\) is the positive solution to \(27Q^2/(16c^3)+3d^2Q/(2c)=X\). Since \(Q(d)\) decreases, the total variation of \(w(d)\) is at most the summed variations of \(cd\) and \(\sqrt{Q(d)}\) (the Euclidean norm is 1-Lipschitz in each coordinate). Thus its perimeter is \(O(D+R)\). Möbius inversion for the odd-prime coprimality above 3, followed by counting the fixed mod-12 residue classes on the \(q\)-dilated grid, has total error \(O((D+R)\log(2D))\): for each \(q\le D\) coprime to 6 the unit-square boundary estimate is \(O(1+(D+R)/q)\). Extending the Möbius main coefficient past \(D\) costs \(O(R^2/D)\). Both the continuous and discrete cusp tails cost \(O(X/D^2)\). Take \(D\asymp(X/\log X)^{1/3}\) to obtain the error in the boxed formula.
+
+For example \(X=10^{11}\) gives 44,292 triples of type 1 and 77,458 of type 3 by enumeration in the exact \(d,w\) coordinates. Their sum divided by \(\sqrt X\) is 0.3850073, compared with the limiting constant 0.3877337.
+
+## Separate singular (nonrigid) carrier across the sum layers
+
+[Euler's finite decoder](https://app.slack.com/archives/C0CR5PHT4LR/p1796927393005039) for the residual \(k=s^4\) becomes a rational family if \(s\) varies. Put \(H=h/s^2\), \(W=Y/s^2\) in its conic \(W^2=9H^2-10H+17\). Lines of slope \(v\) through \((1,4)\) give
+\[
+ H=1+\frac{8(v-1)}{9-v^2},\qquad W=4+v(H-1).
+\]
+The normalized quantities are
+\[
+ \frac us=\frac{H(3H^2+1)}4,\qquad
+ \frac{m-u}s=\frac{(3H^2+1)^3}{64},\qquad
+ \frac zs=\frac{(H+1)W}{4}.
+\]
+These follow by substituting \(d=h^3/s^4=s^2H^3\), \(u=(3d+h)/(4s)\) and the factored quartic. For rational \(v>1\) close to 1 all legs are positive, distinct, and the two larger offsets are positive: at \(v=1\) the smaller of those offsets vanishes, and as \(H\) increases from 1 the derivatives of \(u/s\) and \(z/s\) are \(5/2\) and \(3/2\), respectively. Clear denominators in the normalized legs by the least positive integer \(s\). This makes \(m\) integral too, since its rational cube is the product of the integer legs. Their gcd is one, since it must divide \(m\) by the product equation and then divides their offset sum \(s\), so any common divisor would contradict the least choice of scaling. Distinct such \(H\) give distinct primitive triples (the triple recovers its marked \(H\)). Thus the singular residual indeed has infinitely many primitive triples across sum layers while each fixed layer has the finite divisor decoder; they are not included in the rigid census.
