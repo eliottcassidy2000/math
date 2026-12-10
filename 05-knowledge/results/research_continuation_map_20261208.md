@@ -710,3 +710,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Two alphabets exhaust all geometric recoloring layers](chan_pak_geometric_recoloring_layers_exact_two_alphabet_20261210.md): the rank gain from r−1 to r colors equals greedy exactly-r packet count, with Hilbert series z^(r(r−1)) [k−1 choose r−1]_z/(z;z)_r. This equals the two-alphabet submodule before localization, closing all collision-supported gaps.
 
 - [Full Schur lifetime range over one abelian cover](absolute_habiro_full_schur_lifetime_spectrum_same_abelian_cover_20261210.md): two lift-power marks give a two-variable Hopf/Smith matrix, hence every finite-only lifetime 0 through s at fixed degree p^(3s) and the same marked maximal abelian subcover. The dyadic carry distinguishes the top two profiles.
+
+- [Inverse profile of primitive wild-cover lines](absolute_habiro_wild_marked_line_inverse_profile_20261210.md): two coordinate stabilizers read the full multiplier budget, all marked lines recover lift powers up to common unit, and one named commutator comparison restores that scalar. Exact line histograms include the quadratic dyadic carry.
