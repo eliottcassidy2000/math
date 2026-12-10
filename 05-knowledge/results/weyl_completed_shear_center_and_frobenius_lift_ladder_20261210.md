@@ -50,4 +50,15 @@ If G=0, write D_i=∂_i+f_i acting on the coefficient ring; all D_i commute and 
 
 satisfy D_i P_i=0 by telescoping, and P_i commutes with D_j for j≠i. Thus u=P_1⋯P_n(1) is a simultaneous horizontal solution with constant term 1. Conjugation by the unit u sends ∂_i to ∂_i−(∂_i u)/u=∂_i+f_i. The other direction is immediate because inner automorphisms fix the center. Unlike the polynomial one-variable readout, formal completion really permits nonzero center-blind shears, but within this subgroup they have an exact gauge interpretation.
 
-**Next independent check:** compare the primitive multidegree ladder to overlap gluing of formal planar branch prescriptions. Does the branch interpolation see all of these primitive directions, or only the mod-p Cartier image? A separating test should match the first center form while forcing different later lift depths, not just compare leading determinants.
+## Exact across the center: one whole digit, not just a first test
+
+The inner-kernel result rules out a tempting counterexample: two shears with the same center translation **cannot** have different lift depths. Their quotient is conjugation by a unit u(y), and a lift of that unit conjugates at every modulus p^r. Thus liftability depends only on G, and can be tested on the explicit section above.
+
+In fact, for every r≥2:
+
+    The shear f lifts closed modulo p^r
+    ⇔ the center form Σ_i G_i dY_i lifts closed modulo p^(r−1).
+
+To see this, write G(α) and b(α) for one-form coefficient vectors by multidegree as before. On these vectors the operator Φ=(Φ_i) shifts weight α to pα, with unchanged coefficients over F_p. Hence b(α)=−G(α)+b(α/p), where the second term is zero if α is not divisible by p. The section f lifts the weight α of b to weight pα; its allowable direction α/p^v is unchanged but its divisibility depth grows by one. The shear therefore lifts mod p^r iff b(α) lies in that line for every α of depth v<r−1. Along each chain α_0,pα_0,… the line is constant, so the triangular recursion makes this equivalent to the same conditions on G(α). Apply the full weight test to G at modulus p^(r−1).
+
+The original next target can now be stated more sharply: do arbitrary determinant-one formal branch extensions admit a comparable complete shift by one digit under an appropriate center map, or is the equivalence particular to the gradient-shear subgroup? A useful control is to compare the above explicit later-failure families against the planar mixed-coordinate extension on two crossed branches.
