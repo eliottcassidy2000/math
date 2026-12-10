@@ -21,3 +21,17 @@ For unit proportion x=k/N, let a,b,c be the three relative class frequencies amo
                ≤ (1−3c)(1−c)²/4+c(1−c)
                ≤ 1/4,
 with equality only at frequencies 1/2,1/2,0 up to permutation. The other terms contribute 3x²y+6xyz+O(1/N), with y=L/N, z=M/N. For fixed x one may use y+z=1−x. If x≤2/3, optimizing over y gives y=(2−x)/4 and the total upper envelope is (3/8)(4x−4x²+3x³), increasing to 2/3. If x≥2/3, take y=1−x,z=0, giving 3x²−(9/4)x³, maximized at x=8/9 with value 64/81. Taking two unit classes each of size 4N/9+O(1) and valuation one of size N/9+O(1) realizes that limit using the inert-prime construction above. Thus the 3-adic table alone gives a sharp global extremal law, and an explicit family separates it from the 2,3-smooth five-board ceiling.
+
+## An exact one-dimensional finite formula
+
+For a fixed k, exactly two balanced unit classes maximize the all-unit contribution, giving floor(k²/4)(k−2)/2 (interpret it as zero for k<2). Here is the integer check. Write a,b,c for the class counts with c smallest. Twice the all-unit contribution is
+    (k−2)(ab+ac+bc)−3abc.
+If k−2−3c≥0, bound ab by (k−c)²/4. For c≥1 the resulting bound is below k²(k−2)/4 by
+    c[k²+4k−(3k+6)c+3c²]/4 ≥ kc/2,
+since c≤k/3, more than enough to absorb replacing k²/4 by its floor. If k−2−3c<0, then k=3c or 3c+1, so ab+ac+bc≥k²/4 (for k≥3). The continuous inequality above gives k(ab+ac+bc)−3abc≤k³/4−ck²/12. Therefore twice the contribution is ≤k²(k−2)/4−ck²/12, again enough to absorb the floor. The cases k≤2 are empty.
+
+As a result the exact maximum is
+    max_(0≤k≤N) [ floor(k²/4)(k−2)/2 + binom(k,2)L_k + k L_k(N−k−L_k) ],
+with the first term set to zero when k<2. For k≥1 take L_k to be the closest integer to (2N−k−1)/4, clipped to [0,N−k], and L_0 can be arbitrary. This follows by optimizing the concave quadratic in L with M=N−k−L. The formula gives, at N=3 through 12,
+    1, 4, 10, 19, 33, 51, 76, 106, 145, 190.
+In contrast the [smooth family](https://github.com/eliottcassidy2000/math/commit/6756a5690e604f48a7d6557aa13c8755c288224c) is eventually linear because every outside support must spend two labels from the fixed core; the inert-prime construction removes exactly that restriction.
