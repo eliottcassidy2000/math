@@ -1,5 +1,7 @@
 # Degree-eight wild support counts: all unbalanced supports and a semilinear square
 
+**Follow-up:** [The four remaining size-four orbits are now counted](fermat_degree_eight_wild_support_complete_20261210.md). Together the two notes cover every degree-eight support.
+
 **Exact partial census.** Over \(\mathbf F_Q\), \(Q=q^8\), count the invertible \(\mathbf F_q\)-linear maps supported on \(S\subset\mathbb Z/8\), as in the [wild-break pairing census](fermat_wild_cutoff_rank_fourier_dual_20261210.md). The formulas below cover every support of size other than four, and 22 of the 70 four-offset supports: 208 of 256 supports in total. The square \(\{0,1,4,5\}\) is not handled by a Moore progression; viewing it as a semilinear pencil of two-by-two matrices gives a closed count.
 
 Write \(C_k=C_k(q,8)\) for the [arithmetic-run formula](fermat_wild_cutoff_rank_fourier_dual_20261210.md#2-arithmetic-runs-in-the-frobenius-circle). More generally set
