@@ -748,3 +748,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Eight-unit Pollock near-optimal census](pollock_eight_unit_near_optimal_exact_count_20261210.md): exact residue classes z≡3,5 mod 6, two sign branches, and positive next correction 409/(360t) give sharp X^(1/6) height counts and settle both additive cuts.
 
 - [Integral odd double-root locus of the Pollock sextic](pollock_integral_double_root_locus_dyadic_sextic_20261210.md): for A≥0 exactly the odd-integer family A=(15u²+1)/4, B=−u(5u²+3)/8 has critical odd roots. The other branch is arithmetically impossible; double-root pairs in the box have X^(1/3) growth.
+
+- [Complete odd/odd Chebyshev collision ladder](grh_chebyshev_complete_collision_ladder_20261210.md): every interior odd winding removes four real roots, with a possible terminal triple removing two. A uniform leakage curve counts off-line filter roots to within four; it does not prove a prime-side inequality.
