@@ -53,3 +53,11 @@ for p in P:
 ```
 
 The next prime, 59, has four shells and needs a different short-shape calculation. This example places no restriction on composite denominators or continuous witnesses.
+
+### Why no finite bank of large primes can suffice, even at maximal loneliness
+
+The bare fact that a prime bank can miss is already visible in the tight set V_0={1,...,13}. If all its distances at t are at least 1/14, the fourteen points 0,t,...,13t have pairwise circular distances at least 1/14. Their successive gaps therefore all equal 1/14, so t has reduced denominator 14. In particular no prime denominator is good.
+
+The obstruction also holds with a **strict** real-time witness, without using any zero speed residues. For *any* finite bank B of primes larger than 13, let P be their product and take the thirteen speeds v_i=1+i(P+1), i=0,...,12. These are distinct and primitive, and modulo each p in B they agree with 1,...,13, all nonzero. Thus none of the bank's tests can succeed. But every v_i is odd, so all distances at t=1/2 are exactly 1/2, the maximum possible. The argument also works for any finite denominator bank coprime to 2 whose denominators are not divisible by 14, dropping the nonzero-residue condition where necessary.
+
+The explicit CRT vector printed above realizes independently chosen blocking patterns; it too has a strict witness (at 1/8 its minimum distance is 1/8). The actual new role of the short-shape transfer is to **classify and count** all blocking projective class-sets at these primes, not to establish for the first time that a finite prime bank can miss.
