@@ -43,3 +43,17 @@ hence \(D_\alpha(\eta_n/2)\gg q_{n+1}\). The upper endpoint is therefore
    =1-\frac1{\mu(\alpha)}.
 \]
 The last equality uses \(\mu(\alpha)=1+\limsup_n\log q_{n+1}/\log q_n\), from the convergent errors and Legendre's criterion (all sufficiently good approximants beyond exponent two must be convergents). Adding the common factor \(1/d\) to both costs gives the theorem. For almost every irrational \(\mu=2\) by the elementary summable interval bound at every exponent \(2+\varepsilon\) and Dirichlet's lower bound. The conclusion thus distinguishes a rigid badly approximable clock, a typical real clock, and a totient-generated Liouville clock without changing the observed stationary process.
+
+## Totient clocks: large jumps between cutoffs a constant factor apart
+
+There is a more local crossover at any convergent \(p/q\) with next denominator \(q'\) and \(q'/q\to\infty\). Write \(\eta=|\alpha-p/q|\). With \(c,C\) the fixed denominator-budget constants, set \(d_+=2\eta/c\) and \(d_-=\eta/(2C)\); these differ by a **fixed factor**. At \(\eta\) times any fixed positive constant, a rational different from \(p/q\) in the window has denominator \(\gg q'\) by spacing. Hence \(D_\alpha(c d_+)\) and \(D_\alpha(Cd_+)\) both equal \(q\) eventually (enlarge \(C\) so \(C\ge c\)). At the lower cutoff \(D_\alpha(Cd_-)\gg q'\); the next convergent itself gives \(D_\alpha(cd_-)\le q'\) eventually because its error divided by \(\eta\) is \(O(q/q')\). Therefore
+\[
+ -\log e_\alpha(d_+)\asymp (q/\eta)\log(q/\eta),\qquad
+ -\log e_\alpha(d_-)\asymp (q'/\eta)\log(q'/\eta).
+\]
+Since \(\eta\asymp1/(qq')\), the ratio of the two logarithmic factors is bounded between fixed positive constants, and
+\[
+ \frac{\log\!\bigl(\log(1/e_\alpha(d_-))/\log(1/e_\alpha(d_+))\bigr)}{\log q}
+ =\frac{\log(1/\eta)}{\log q}-2+O_\alpha(1/\log q).
+\]
+For a totient-generated \(\alpha\), use its extreme canonical convergents. On those records the right-hand side is the canonical record size up to a relative \(1+o(1)\), by the rigorous reduced-denominator comparison. At \(N^{1/\theta}\) normalization this inherits the same marked Poisson extreme process and Fréchet maximum. In this application the randomness comes from the totient ratio used as the fixed clock; the Bayes error is the deterministic error function for that clock. A constant-factor change of observation scale thus recovers the large continued-fraction jump, not just the two global envelope exponents.
