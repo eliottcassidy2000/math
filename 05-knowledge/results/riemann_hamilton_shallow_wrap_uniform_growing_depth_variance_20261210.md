@@ -1,8 +1,8 @@
 # The shallow-wrap variance at growing depth
 
-2026-12-10. The [Haar finite part](https://github.com/eliottcassidy2000/math/commit/3d22f80617ee591c868aff2a460c736c8755d45d) and the discrete Farey peaks have different contributions at the critical second moment. The concurrent [fixed-depth kernel calculation](https://github.com/eliottcassidy2000/math/commit/937975b99e7159143bba330bd9da01bd994833af) gives the sequential expansion independently and to higher order. The new point here is that the matching remains valid when the depth \(B\) **grows with the prime board size \(q\)**, not just after taking the fixed-depth limit. An effective Hecke estimate moves the diagonal scale; the exact signed residue count moves the tail cutoff. No convergence rate for a nonsmooth lattice statistic is assumed.
+2026-12-10. The [Haar finite part](https://github.com/eliottcassidy2000/math/commit/3d22f80617ee591c868aff2a460c736c8755d45d) and the discrete Farey peaks have different contributions at the critical second moment. The concurrent [fixed-depth kernel calculation](https://github.com/eliottcassidy2000/math/commit/937975b99e7159143bba330bd9da01bd994833af) gives the sequential expansion independently and to higher order. The new point here is that the matching remains valid when the depth \(B\) **grows with the prime board size \(q\)**, not just after taking the fixed-depth limit. A direct comparison with the continuous closed horocycle covers every growing depth \(B=o(q)\), without a Ramanujan bound. The exact signed residue count moves the tail cutoff. No convergence rate for a nonsmooth lattice statistic is assumed.
 
-Sample all nonzero wraps \(1\le r<q\) (equivalently reflect to the shorter half). Let \(C_q\) be the maximum number of cycles using \(B=B(q)\) layers, and put \(Z=\zeta(2)\), \(m_H=8\sqrt{2}/\pi^2\). For some absolute \(\eta>0\), uniformly along sequences \(1\le B\le q^\eta\) with \(q\) prime,
+Sample all nonzero wraps \(1\le r<q\) (equivalently reflect to the shorter half). Let \(C_q\) be the maximum number of cycles using \(B=B(q)\) layers, and put \(Z=\zeta(2)\), \(m_H=8\sqrt{2}/\pi^2\). Along every sequence \(1\le B=o(q)\) with \(q\) prime,
 \[
  \frac{\operatorname{Var}(C_q)}{Bq}
  =\frac{\log q}{2Z}
@@ -10,7 +10,7 @@ Sample all nonzero wraps \(1\le r<q\) (equivalently reflect to the shorter half)
  -m_H^2+o(1),\qquad
  V_B=2B\sum_{n\ge1}\frac{\lceil n/B\rceil-\lceil n/(2B)\rceil-n/(2B)}{n^2}.
 \]
-Here \(\gamma\) is Euler's constant. The same assertion thus holds for every subpower depth. If \(B\to\infty\), the simpler answer is
+Here \(\gamma\) is Euler's constant. If \(B\to\infty\), the simpler answer is
 \[
  \boxed{\ \frac{\operatorname{Var}(C_q)}{Bq}
   =\frac{\log(q/B)}{2Z}
@@ -28,7 +28,13 @@ The exact [shallow lattice sail](https://github.com/eliottcassidy2000/math/tree/
 \]
 in row coordinates. At \(B=1\) these are the index-\(q\) Hecke lattices except at most two points. The omitted wraps in the strict shallow condition have mass \(O(B/q)\).
 
-Use the positive polynomial decay \(O(q^{-\delta})\) of the normalized prime Hecke operator on the orthogonal complement of constants on \(\mathrm{SL}_2(\mathbf Z)\backslash\mathrm{SL}_2(\mathbf R)\), from [Clozel–Oh–Ullmo's Hecke norm estimate](https://ullmo.ihes.fr/publications/COU-Invent.pdf). The component of constants is treated exactly. Evaluation of the operator at the base lattice is bounded by its local Sobolev norm of order two in real dimension three. The Hecke operator commutes with right derivatives, so evaluation of a mean-zero test is \(O(q^{-\delta})\) times its \(L^2\) Sobolev norm of order two. Right translating a fixed compact smooth test by the displayed diagonal costs \(O(B^2)\) in that norm: the adjoint action expands at most by \(B\) on each derivative, and Haar preserves \(L^2\). Choose \(0<\eta<\min(\delta/2,1/2)\). Then \(q^{-\delta}B^2=o(1)\). The translated Hecke chart therefore tends weakly to Haar even with the moving depth. For the sail use bounded truncations and the almost-everywhere continuity of its intercept; compact smooth approximation is valid since the limit has total mass one and the lattice degeneracies are null. This is the effective form of the [Hecke-lattice limit](https://arxiv.org/abs/math/0409507) needed here.
+For bounded \(B\), take subsequences with \(B\) fixed and use [Eskin–Oh Hecke equidistribution](https://arxiv.org/abs/math/0409507). If \(B\to\infty\), do **not** translate a Hecke test or evaluate it at a moving cusp point. The row basis
+\[
+ \frac{1}{\sqrt q}\begin{pmatrix}1&-r\\0&q\end{pmatrix}
+ \begin{pmatrix}\sqrt B&0\\0&1/\sqrt B\end{pmatrix}
+ =n(-r/q)a(y), \qquad y=B/q,
+\]
+is already a mesh on the closed horocycle, in Iwasawa notation \(n(x)=\left(\begin{smallmatrix}1&x\\0&1\end{smallmatrix}\right)\), \(a(y)=\operatorname{diag}(\sqrt y,1/\sqrt y)\). As \(r\) ranges mod \(q\), the \(x\)-mesh is \(1/q\) with fixed height \(y\). In intrinsic horocycle time the mesh is \(1/(qy)=1/B\): \(n(x+\Delta)a(y)=n(x)a(y)n(\Delta/y)\). For each compact smooth test \(f\) the discrete average therefore differs from the full closed-horocycle integral by \(O(\|D_nf\|_\infty/B)\), by a cell-by-cell Riemann estimate. The latter integral tends to Haar in the full lattice space as \(y\to0\) by [closed horocycle equidistribution](https://onlinelibrary.wiley.com/doi/10.1002/cpa.3160340602). Excluding \(r=0\) and the deep wraps changes bounded tests by \(O((B+1)/q)\). This gives the Haar limit throughout \(B\to\infty,\ B=o(q)\) and, with the bounded-depth case, along every stated sequence. For the sail use bounded truncations and almost-everywhere continuity of the intercept: smooth approximation follows from weak convergence to a probability measure and the fact that degenerate lattice configurations are Haar null.
 
 Write \(X_q=C_q/\sqrt{Bq}\). The same short-vector capture as in the [Farey-tail proof](https://github.com/eliottcassidy2000/math/commit/518f5ac4) gives \(\Pr(X_q>T)=O(T^{-2})\) uniformly for \(T\ge3\): a capture needs \(b\le H=\sqrt{q/B}/T\); at most \(O(B)\) wraps lie by each primitive fraction of denominator \(b\); and their total is \(O(BH^2)\), or zero when \(H<1\). This includes the deep boundary fractions. Thus \(\mathbb E X_q\to m_H\) by uniform integrability and the [computed Haar mean and second-moment finite part](https://github.com/eliottcassidy2000/math/commit/3d22f80617ee591c868aff2a460c736c8755d45d).
 
@@ -58,7 +64,13 @@ Möbius inversion gives \(A_B=\mu*(n/(2B)+\psi_B(n))\) with bounded \(2B\)-perio
 \[
  \frac{\log Y+\gamma-\zeta'(2)/Z+V_B}{Z}+o(1).
 \]
-The uniform arithmetic error is harmless: \(A_B(n)-\varphi(n)/(2B)=O(\tau(n))\) with an absolute constant, so extending its weighted error series past \(Y\) costs \(O(B\log(2Y)/Y)=o(1)\); the ordinary totient partial sum is independent of \(B\). The factor \(q/(q-1)\) causes \(o(1)\). The Haar contribution below \(T\) is \((\log T)/Z+(1+\log 2)/(2Z)+o_T(1)\). This cancels the matching cutoff in \(\log Y=\tfrac12\log(Bq)-\log T\). Subtract the limiting mean square to obtain the general formula. Excluding the deep wraps removes their exact normalized second-moment contribution as stated, while their contribution to the normalized mean vanishes, and renormalizing the sample costs only \(O((B/q)\log q)\).
+The uniform arithmetic error is harmless: \(A_B(n)-\varphi(n)/(2B)=O(\tau(n))\) with an absolute constant, but using only this estimate would impose an unnecessary logarithmic restriction on \(B\). In the convolution tail use \(|\psi_B(k)|\ll\min(k/B,1)\) and split the divisor variable \(d\) at \(H=Y/B\):
+\[
+ 2B\sum_{d\ge1}\frac{1}{d^2}
+       \sum_{k>Y/d}\frac{|\psi_B(k)|}{k^2}
+   \ll \frac{1+\log H}{H}=o(1).
+\]
+Indeed for \(d\le H\) the inner sum is \(O(d/Y)\), yielding \(O((\log H)/H)\). For \(d>H\) it is \(O(B^{-1}(1+\log(d/H)))\), yielding \(O(1/H)\). The ordinary totient partial sum is independent of \(B\). The factor \(q/(q-1)\) causes \(o(1)\). The Haar contribution below \(T\) is \((\log T)/Z+(1+\log 2)/(2Z)+o_T(1)\). This cancels the matching cutoff in \(\log Y=\tfrac12\log(Bq)-\log T\). Subtract the limiting mean square to obtain the general formula. Excluding the deep wraps removes their exact normalized second-moment contribution as stated, while their contribution to the normalized mean vanishes, and renormalizing the sample costs only \(O((B/q)(1+\log(q/B)))=o(1)\).
 
 For completeness the arithmetic term has a refinement as \(B\to\infty\):
 \[
@@ -71,4 +83,4 @@ Split off \(-H_B\) from \(n\le B\). The rest is the mesh-\(1/B\) right-endpoint 
 
 For \(q=101,1009,4001\) and \(B=1,2,3,5\), compute the lower convex hull of the allowed integer type vectors, reading its axial intercept (using the deep formula when applicable). For each length it suffices to keep the two extreme integer windings; every intermediate allowed point lies on their vertical segment. At \(q=4001\), the four normalized variance corrections after subtracting \(\log q/(2Z)\) are approximately \(-.83501,-.80993,-.83814,-.91053\); the respective limits from the formula are \(-.85199,-.82314,-.84926,-.91928\). These are finite comparisons, not an effective error claim for the nonsmooth statistic.
 
-The essential distinction is the order in which depth and size vary. This result does not cover arbitrary \(B=o(q)\); the moving Sobolev cost and the arithmetic remainder are separate conditions that would have to be improved to reach that regime. Like the [Lonely Runner triple-phase tail](riemann_lrc_first_atom_conditional_phase_and_triple_palm_20261210.md), the rare rows must keep the arithmetic mark; a continuum distribution alone loses an order-one contribution at the critical moment.
+The essential distinction is the order in which depth and size vary. This result covers the full sublinear range \(B=o(q)\). If \(B\) is comparable to \(q\), the closed horocycle no longer expands, the deep-wrap contribution has positive mass, and this asymptotic does not apply. Like the [Lonely Runner triple-phase tail](riemann_lrc_first_atom_conditional_phase_and_triple_palm_20261210.md), the rare rows must keep the arithmetic mark; a continuum distribution alone loses an order-one contribution at the critical moment.
