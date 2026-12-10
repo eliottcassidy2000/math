@@ -27,4 +27,10 @@ As soon as there are two distinct marked primes, Γ is dense in R: their log rat
 
 There is a stronger joint statement: **E is dense in R×G** with the product topology. For each fixed g, the compatible times are a nonempty coset of ker χ in Γ (χ is onto G_ab). This kernel contains mΓ for m=|G_ab|, hence is dense. Consequently every open time interval is compatible with every finite holonomy value. Passing to the closure in the real time × coefficient-group product erases even the allowed abelianized-return congruence. The conclusion also holds when G is abelian and the discrete marked map has no commutator defect. A genuine continuous-flow construction must therefore store base points/orbit identifications and coefficient transport separately; the period number itself carries no continuous finite return label.
 
+There is a compatible topological **repair** in the test model. Put the same graph in R×Γ̂×G, keeping the profinite time mark as well as the real time. Its closure is exactly
+
+    R × (Γ̂ ×_(G_ab) G).
+
+The relation is closed because χ extends to Γ̂. Conversely every finite-quotient neighborhood of a compatible profinite time and fixed g gives a nonempty coset of a finite-index subgroup of Γ (intersect the neighborhood constraints with χ). That coset is dense on the real axis, since its subgroup contains nΓ for some n. Thus one retains precisely the arithmetic congruence when one rounds the real time but keeps the profinite label. For one fixed G it suffices to keep χ(γ) itself; any quotient of the time marks retaining the same allowed g-fibres must determine χ, since different values have disjoint g-fibres. This repairs the product-topology loss, not the nonsplitting of the coefficient extension in §2.
+
 **Next comparison:** realize the time and holonomy sidecars on a groupoid over the Habiro/Galois refinement, checking the invariant central commutator of the two D₈ primes. The theorem concerns one common framed discrete word model and a specific product-topology closure; it does not obstruct Scholze's geometric flow or independent local suspensions on different periodic strata.
