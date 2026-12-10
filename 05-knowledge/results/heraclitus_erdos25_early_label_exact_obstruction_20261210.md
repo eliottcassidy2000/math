@@ -4,21 +4,21 @@ This extends [Hadamard's sparse prime-divisibility carrier theorem](https://gith
 
 ## 1. The total-variation defect is exactly the early-label set
 
-Let $q_j\ge2$ be pairwise coprime moduli and $A_j\subset\{0,\ldots,q_j-1\}$, with $\sum_j\lambda_j<\infty$ for $\lambda_j=|A_j|/q_j$. Let $\beta$ be the product bit law with activation probabilities $\lambda_j$. For a positive integer $n$, the **raw** bit tests $n\bmod q_j\in A_j$; the **activated** bit requires in addition $n\ge q_j$. Let $X$ be a positive integer, $P_k=\prod_{j\le k}q_j$ and $\tau_k=\sum_{j>k}\lambda_j$. An activated tail bit occurs with probability at most its $\lambda_j$ for uniform $n\le X$: every positive residue starts counting at its second nonnegative representative, while 0 starts at $q_j$, so there are at most $\lfloor X/q_j\rfloor$ occurrences per residue. Finite CRT and truncation now give total-variation error at most
+Let $q_j\ge2$ be pairwise coprime moduli and $A_j\subset\{0,\ldots,q_j-1\}$, with $\sum_j\lambda_j<\infty$ for $\lambda_j=|A_j|/q_j$. Let $\beta$ be the product bit law with activation probabilities $\lambda_j$. For a positive integer $n$, the **raw** bit tests $n\bmod q_j\in A_j$; the **activated** bit requires in addition $n\ge q_j$. Let $X$ be a positive integer, $P_k=\prod_{j\le k}q_j$ and $\tau_k=\sum_{j>k}\lambda_j$. An activated tail bit occurs with probability at most its $\lambda_j$ for uniform $n\le X$: every positive residue starts counting at its second nonnegative representative, while 0 starts at $q_j$, so there are at most $\lfloor X/q_j\rfloor$ occurrences per residue. For the first $k$ bits there is also a finite activation error of at most $\sum_{j\le k}|A_j|/X$ compared with their raw finite CRT law. Together with CRT and truncation this gives total-variation error at most
 \[
-                     P_k/X+2\tau_k
+                     (P_k+\sum_{j\le k}|A_j|)/X+2\tau_k
 \]
 for the activated bit law, uniformly over all selectors on the full product. In particular the error tends to zero for arbitrary sparse residue classes, not just divisibility.
 
 Let $E=\bigcup_j(A_j\setminus\{0\})$ be the positive early-label set and write $e_X=|E\cap[1,X]|/X$. For the raw bit law $\mu_X$, coupling it with the activated one on the same integer gives the upper bound
 \[
- d_{\rm TV}(\mu_X,\beta)\le e_X+P_k/X+2\tau_k.
+ d_{\rm TV}(\mu_X,\beta)\le e_X+(P_k+\sum_{j\le k}|A_j|)/X+2\tau_k.
 \]
 They can differ only if $n$ itself is a positive listed label. For the lower bound use the event “some bit beyond $k$ is one.” Its $\beta$ probability is at most $\tau_k$, whereas its raw probability is at least $e_X-\sum_{j\le k}|A_j|/X$. Hence
 \[
  d_{\rm TV}(\mu_X,\beta)=e_X+o(1).
 \]
-This identifies both upper and lower limiting errors, even if $E$ has no density. The obstruction is sharp in range as well: one can choose any $E\subset\mathbb N$ and assign each $n\in E$ a distinct prime $q_n>2^{n+2}$, with sole residue $n$. Then $\sum_n1/q_n$ converges, but the early set is exactly $E$.
+This identifies both upper and lower limiting errors, even if $E$ has no density. It agrees with [Parmenides’s concurrent first-representative convention](https://app.slack.com/archives/C0CR5PHT4LR/p1796934524630419): including or excluding the first occurrence $q_j$ of residue zero changes the early set by a zero-density set, since the reciprocals of those $q_j$ are summable. The obstruction is sharp in range as well: one can choose any $E\subset\mathbb N$ and assign each $n\in E$ a distinct prime $q_n>2^{n+2}$, with sole residue $n$. Then $\sum_n1/q_n$ converges, but the early set is exactly $E$.
 
 ## 2. The largest density of a saturated activated subunion
 
