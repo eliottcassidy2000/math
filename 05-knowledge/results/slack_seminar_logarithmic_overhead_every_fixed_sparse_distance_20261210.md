@@ -67,9 +67,9 @@ Indeed on the left the input count is \(\binom r s\binom{s}{(s_a)_{a\ne0}}\), an
 
 For a finite bank of field sizes, choose \(m\) dominating the finitely many constants and take the union bound before conditioning on the shared positive-girth event. Thus one **unchanged integer 0–1 reading matrix** reaches distance \(D\) with logarithmic overhead in all those field realizations simultaneously. The small support certificate is literally the same marked neighborhood in all charts; only the entropy constants vary.
 
-## Binary sharpening: \((D-1)\log_2 r+O(\log\log r)\)
+## Binary sharpening: \((D-1)\log_2 r+O_D(1)\)
 
-One can use \(m=\lceil(D-1)\log_2 r+2\log_2\log_2(r+2)\rceil\) in the binary theorem. This is a bound for this random construction, not a claim of the optimal coefficient in the sparse-code problem.
+One can use \(m=\lceil(D-1)\log_2 r+C_D\rceil\) in the binary theorem. This is a bound for this random construction, not a claim of the optimal coefficient in the sparse-code problem.
 
 First apply the small-support union bound to **all** \(n\) left inputs, not just the active inputs; this changes no estimate. For supports with \(s\ge(1-\varepsilon)n\), if \(D\) is even, complementing every input preserves the output vector. The complement contains the \(m\) frozen slots and has size at most \(\varepsilon n\), so there is no offending input in this range with probability \(1-o(1)\). If \(D\) is odd, complementing complements every output. A complement on at most \(\varepsilon n\) inputs touches at most \(D\varepsilon n\) outputs, so the original output has weight at least \(n-D\varepsilon n\).
 
@@ -89,4 +89,4 @@ O_D(n^{D-1}2^{-m})\,
 \]
 This expectation is bounded uniformly. On the indicated interval, \((2|p-1/2|)^D\le 2^D\delta^{D-2}|p-1/2|^2\). Use
 \(n|T/n-1/2|^2\le 2(T-r/2)^2/n+m^2/(2n)\)
-and take \(\delta\) so the coefficient of \((T-r/2)^2/n\) is less than \(1\). The binomial tail bound \(\Pr(|T-r/2|\ge x)\le 2e^{-2x^2/r}\) integrates to a constant, while \(m^2/n=o(1)\). Our choice makes \(n^{D-1}2^{-m}=o(1)\), completing the sharper proof with the same positive short-girth probability.
+and take \(\delta\) so the coefficient of \((T-r/2)^2/n\) is less than \(1\). The binomial tail bound \(\Pr(|T-r/2|\ge x)\le 2e^{-2x^2/r}\) integrates to a constant, while \(m^2/n=o(1)\). Choose the additive constant \(C_D\) so this final expected count is smaller than half the limiting short-girth probability. The other ranges have expected count \(o(1)\), leaving positive acceptance probability and completing the sharper proof.
