@@ -686,3 +686,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Mixed-characteristic curved Habiro lift and Frobenius-fixed invisible de Rham class](absolute_habiro_curved_mixed_characteristic_lift_phantom_derham_20261210.md): both full nullsequences survive all fixed integral precisions. The inverse-limit log complex has a nontorsion Frobenius-fixed class exact at every level, but not exact integrally (and zero in the separated quotient).
 
 - [Invisible de Rham Frobenius resolvent and nonsplit separated quotient](absolute_habiro_mixed_global_ghost_frobenius_spectrum_20261210.md): exact kernels/cokernels of all integral Frobenius iterates minus scalars, and a surjective torsion connecting map proving the ordinary-to-separated quotient does not split integrally.
+
+- [Nonabelian unmarked gauge descent of mixed Habiro connections](absolute_habiro_mixed_nonabelian_gauge_liminus1_20261210.md): finite-precision-trivial unipotent connections form a horizontal-transition groupoid. Rank three has exact hidden fiber K/(Z_p x+Z_p y); Frobenius-fixed classes lift through all higher superdiagonals.
