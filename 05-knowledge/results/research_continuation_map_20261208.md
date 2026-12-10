@@ -702,3 +702,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Nonunit transfer twists and growing homological degree](absolute_habiro_twisted_transfer_derived_axis_20261210.md): factor T−λ=T(1−λS), compute the nonunit cyclic right module, and place the finite-prime joint eigenfamily in homological degree |F|. The direct-limit Koszul complex is acyclic even when all-prime joint eigenfamilies exist.
 
 - [Sharp geometric alias threshold and the five-cycle weight-39 boundary](chan_pak_two_excess_geometric_threshold_and_39_20261210.md): minimal visible grouped specializations have double collision zeros even with unequal block sizes, giving the exact geometric threshold 3k+2q(q+1). With three biases and five cycles weight 39 has one geometric alias and one pure cancellation alias.
+
+- [Completed type of the suspended transfer obstruction](absolute_habiro_transfer_inverse_limit_topological_type_20261210.md): a normalized isometric embedding splits the bounded torsion by the tail liminf valuation. The remaining completed free Z_p register has continuum rank at every valuation profile.
