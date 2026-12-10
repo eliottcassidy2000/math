@@ -34,3 +34,32 @@ The total number of counted tuples over all centers is \(\gg R^6\). Because the 
 The unidentified step toward density-one at critical balance is quantitative divisibility of the **off-fiber** differences. For nonzero \(h=Q(y)-Q(z)\), the exact pair must satisfy \(3h\mid C(z)-C(y)\), and its quotient must be in the center interval. The bound above used only size and the uniqueness of that quotient, and paid no savings for the divisibility. A combined off-fiber energy \(O(R^6)\) would already give a positive proportion of genuinely different targets (up to controlling any loss in the common-fiber bound). Mere equidistribution of a single residue coordinate is not enough to deduce that estimate.
 
 Three fresh draws: [shift-averaged valuation collisions](https://github.com/eliottcassidy2000/math/commit/019a51496ecbaf7dd6261f1b719b96f397108e8c) suggested averaging a collision over its actual shift before estimating it; [the translation-blind additive-energy audit](https://github.com/eliottcassidy2000/math/commit/326b4004cbdeffe32a9574eaf7bf39199e8fbabd) highlighted the much smaller subfamily that stays equal under all translations; [the quadratic root-shell lift](https://github.com/eliottcassidy2000/math/commit/21cf29066d8debc9d0c20cdf019764a3e538bfdc) suggested charging a shell collectively and keeping its level. The seminar's one-ray repair and power-sum mark results helped distinguish genuine integer equality from a relaxed local condition. No theorem about those other models is used here.
+
+## Uniform inhomogeneous moment improvement: \(X^{8/9-\epsilon}\)
+
+[Wooley's quantitative inhomogeneous cubic Vinogradov bound, Theorem 1.3](https://academic.oup.com/qjmath/article/74/1/389/6678539) gives \(J_{5,3}(U;(0,h,c))\ll_\epsilon U^{14/3+\epsilon}\) uniformly in \(h\ne0,c\). The first nonzero shift is at degree two, so its saving parameter is \(1/3\). The moments of an off-fiber colliding pair differ by \((0,h,-3Mh)\), where \(h=Q(y)-Q(z)\). Translate both tuples by every integer \(v\in[R,2R]\). Their cubic difference becomes \(-3(M-v)h\), their own first sums \(5v\) recover \(v\), and the differences recover \(M-v\). Thus the map is injective and has \(\gg R\) images per collision. There are \(O(R^3)\) pairs \((h,M-v)\), so the uniform bound gives off-fiber energy \(O_\epsilon(R^{20/3+\epsilon})\) after division by \(R\). The common-fiber term is smaller. Cauchy–Schwarz gives \(\gg_\epsilon X^{8/9-\epsilon}\) distinct targets.
+
+## Exact divisibility improvement: \(X^{1-\epsilon}\)
+
+In fact it suffices to keep only the *necessary modular condition* \(\Delta C\equiv0\pmod{|h|}\) at each nonzero \(\Delta Q=h\), once one has used that a pair collides at most once as \(M\) varies. This gives the stronger bound **\(\gg_\epsilon X^{1-\epsilon}\)** for the same exact integer targets. Here is a log-explicit estimate for the off-fiber part.
+
+Let \(E_h\) count all fixed-zero-first-sum pairs satisfying the modular condition. Translate by every \(v\in[R,2R]\) as before. The congruence survives because the cubic shift changes by \(3vh\), and the common first sums recover \(v\). Drop the separate first-sum constraints but keep their equality. With \(U\asymp R\) and \(m=|h|\), orthogonality in the first two frequencies and in the cubic residue gives
+\[
+ E_h \ll \frac1{Rm}\sum_{j\bmod m} \int_{[0,1)^2}
+  |f(\alpha,\beta,j/m)|^{10}\,d\alpha\,d\beta,\qquad
+ f(\alpha,\beta,\gamma)=\sum_{1\le x\le U}e(\alpha x+\beta x^2+\gamma x^3).
+\]
+The exact quadratic shift inserts \(e(-h\beta)\), discarded by absolute value. For any fixed \(\gamma\), the sixth moment in \(\alpha,\beta\) is bounded by \(J_{3,2}(U)\ll U^3\log(2U)\). To verify this last bound, write a nonzero difference vector of two equal-sum triples as \(d(a,b,-a-b)\), with \(a,b\) coprime and \(B=\max(|a|,|b|)\). For a fixed third variable of the second triple, equality of squares is a linear equation in its two relative coordinates. The primitive solution step gives \(O(1+U/B)\) choices. There are \(O(B)\) directions, \(O(U/B)\) common factors, and \(O(U)\) choices for that third variable. Summing over \(B\ll U\) gives \(O(U^3\log(2U))\); identical triples cost \(O(U^3)\).
+
+For reduced \(c/q\) with \(q\ll U\), twice Weyl differencing gives
+\[
+ \sup_{\alpha,\beta}|f(\alpha,\beta,c/q)|^4\ll U^4\tau(q)/q+U^3\log(2U).
+\]
+Indeed the differenced sum is at most \(O(U)\) times
+\(\sum_{|i|,|j|<U}\min(U,\|6cij/q\|^{-1})\), with a zero denominator capped at \(U\). For the reduced modulus \(q'=q/\gcd(6,q)\), each residue has multiplicity \(O(U/q')\) on each axis. For fixed \(i\bmod q'\), let \(d=\gcd(i,q')\); summing over \(j\bmod q'\) gives \(O(dU+q'\log(2q'))\), by the spacing of the multiples of \(d\) and their multiplicity \(d\). Summing \(i\) with \(\sum_i\gcd(i,q')\le q'\tau(q')\), and using \(q/q'\le6\), proves the estimate including \(q=1\).
+
+Spending four factors on this bound and six on the quadratic moment gives
+\[
+ E_h\ll R^6\log(2R)\frac{d_3(m)}{m}+R^5(\log(2R))^2
+\]
+after grouping denominators, since \(\sum_{q\mid m}\varphi(q)\tau(q)/q\le d_3(m)\). Sum \(m\ll R\) using \(\sum_{m\le CR}d_3(m)/m\ll(\log(2R))^3\). The **off-fiber** energy is \(O(R^6(\log R)^4)\). The earlier common-fiber bound is \(O_\epsilon(R^{6+\epsilon})\) across centers, so total energy is \(O_\epsilon(R^{6+\epsilon})\). Cauchy–Schwarz gives the announced \(X^{1-\epsilon}\) lower bound, with all representations actual and distinct-index at the critical width. A log-sharp common-fiber count of \(O(R^6(\log R)^4)\) would imply \(X/(\log X)^4\), but is not asserted here. Neither lower bound is positive density at critical balance, let alone a pointwise result.
