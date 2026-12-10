@@ -12,7 +12,7 @@ Then \(G\equiv F\pmod{p^2}\) coefficientwise by the occupied-branch reduction, i
 |---|---|---|
 | 11 | \(4,5,9,10\) | none |
 | 13 | \(1,2,10\) | class \(5\): exactly \(2C+p^2\mathbb Z_{13}\) |
-| 19 | \(1,15,17\) | class \(6\): exactly \(2C+\{0\}\cup\{2C+w:v_{19}(w)\in 2\mathbb Z_{\ge1}\}\), with the union interpreted as the translated shell and its center |
+| 19 | \(1,15,17\) | class \(6\): exactly \(2C+(\{0\}\cup\{w:v_{19}(w)\in2\mathbb Z_{\ge1}\})\) |
 | 31 | \(17\) | none |
 
 Every other class is full, including every class at every other \(p\ge11\). At \(13\) the partial class has relative Haar measure \(1/13\) inside its parent; at \(19\) its relative measure is \(1/20\).
