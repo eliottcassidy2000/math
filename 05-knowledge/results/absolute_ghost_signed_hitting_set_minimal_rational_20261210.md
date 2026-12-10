@@ -6,7 +6,7 @@ Let Q=p^a, B a nonempty finite set of missing indices, and L the prime-to-p part
 
 A signed hitting set of size τ is such an H with an attached sign ε_q to each q∈H, satisfying Q≡ε_q mod q. In odd characteristic call it even if the product of the signs is +1; at q=2 either sign is allowed when Q is odd.
 
-1. At the geometric minimum M₀=p·2^(τ−1), a rational witness exists exactly when there is a signed hitting set of size τ, even if p is odd. No parity restriction is imposed when p=2.
+1. At the geometric minimum M₀=p·2^(τ−1), a rational witness exists exactly when there is a signed hitting set of size τ, required to be even when p is odd. No parity restriction is imposed when p=2.
 2. For odd p, if at least one signed hitting set of size τ exists but none is even, the exact rational minimum is (3/2)M₀. If no signed hitting set of size τ exists, M≥(3/2)M₀ is still necessary; no matching upper bound is asserted in that case.
 
 ## Proof of necessity in the whole range M < (3/2)M₀
