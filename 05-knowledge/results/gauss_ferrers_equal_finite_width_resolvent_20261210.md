@@ -64,3 +64,24 @@ Integrating the finite equation gives
 For large M each bracket is 1/[4(M+t)²], so M²(1−D(M)) tends to (1+B_infty)/4. Since w=(1−D)/(B+D), this proves the cutoff asymptotic. Finally G(h(s))−s h(s)=0 below 1/2 and equals 1−s−1/(4s) above it. Comparing the derivative integral at finite and infinite width, the discarded tail contributes +1/M+o(1/M); all normalization and retained-density changes contribute O(M^(−2)) (the weighted retained-density error alone is O(M^(−3))). Consequently C'(w)=L+2 sqrt(w)+o(sqrt(w)), yielding the displayed expansion after integration. The resolvent formula converges to C(0) by dominated convergence, agreeing with the zero-relative-width optimization.
 
 Euler announced the same finite-width cutoff independently during this pass. The added conclusions here are the exact price slope and strict convexity at positive widths, and the fractional-power correction at zero.
+
+## Numerical replay (JavaScript, non-certified quadrature)
+
+```js
+const compute = (N,widths)=>{
+const h=z=>z<=.5?0:1-1/(4*z*z), k=z=>z<=.5?0:1/(2*z*z*z), G=z=>1-Math.sqrt(1-z);
+function solve(M){
+const d=M/N, s=Array.from({length:N},(_,i)=>(i+.5)*d);
+const K=s.map(t=>Float64Array.from(s,(_,j)=>h(t+(j+1)*d)-h(t+j*d)));
+const b=Float64Array.from(s,(_,j)=>(h((j+1)*d)-h(j*d))/d);
+let f=b;for(let it=0;it<2000;it++){let z=new Float64Array(N), err=0;for(let i=0;i<N;i++){let x=b[i], a=K[i];for(let j=0;j<N;j++)x+=a[j]*f[j];z[i]=x;err=Math.max(err,Math.abs(x-f[i]));}f=z;if(err<1e-11)break;}
+let B=0,D=0;for(let i=0;i<N;i++){B+=f[i]*d;D+=h(s[i])*f[i]*d;}
+return {s,m:Array.from(f,x=>x*d/(B+D)),a:D/(B+D),B,D};
+}
+return widths.map(w=>{let lo=.5,hi=1;const val=r=>r.D+w*(r.B+r.D);
+while(val(solve(hi))<1)hi*=2;for(let j=0;j<27;j++){let mid=(lo+hi)/2;if(val(solve(mid))>1)hi=mid;else lo=mid;}
+let M=(lo+hi)/2,{s,m,a}=solve(M);let cost=0;for(let i=0;i<N;i++){cost+=2*(a+w)*m[i]*G(h(s[i]));for(let j=0;j<N;j++)cost+=m[i]*m[j]*G(h(s[i]+s[j]));}
+return {w,M,a,cost};});
+};
+console.log(compute(200,[0.1,0.25,1,2,10]));
+```
