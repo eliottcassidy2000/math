@@ -94,7 +94,51 @@ The product cutoff is used to bound the number of large matched
 primes, while the auxiliary random choice of k banks avoids a
 binomial loss when exploiting that information. No cheap
 divisor-face cover is used. Marks may alternate between 0 and 1
-without affecting the argument. This proof does not apply to
-arbitrarily large reciprocal mass in the banks: a higher order
-Bonferroni bound and a different choice of k would be needed.
-Nor does it alone handle simultaneous matching constraints.
+without affecting the argument. The next section replaces the numerical upper limit by any fixed bound
+and includes the matching subfamilies.
+
+## 3. Any bounded bank mass, including matching constraints
+
+The uniform bound exp(−c_B n) holds whenever every bank has
+reciprocal mass at most a fixed B. It holds also for **any
+subfamily** of the transversal rules, keeping their respective
+product activations. No lower bound on bank mass is needed for
+the integer estimate; lower bounds were used only for the cover
+hostile.
+
+Choose an odd fixed d such that B^(d+1)/(d+1)! ≤ exp(−2B)/2.
+Replace U_i by the degree-d alternating binomial sum
+sum_(j=1)^d (−1)^(j+1) C(R_i,j). It bounds the hit indicator
+from above, and differs from it by at most C(R_i,d+1).
+Haar avoidance for one bank is at least exp(−2B),
+because each reciprocal probability is at most 1/2 and
+log(1−u)≥−2u on that range. The Haar mean of the upper
+polynomial is thus at most ρ=1−exp(−2B)/2<1.
+
+Choose a constant δ>0 small enough that
+β=1−(2d+1)δ>ρ and δ log(d/β)<(log 2)/4.
+Use k=floor(δ n), Y=X^(1/(2dk)).
+Every activated witness has fewer than 2dk primes exceeding Y.
+The probability a random k-set of banks lies among the
+small-prime hits is at least β^k. Expanding the degree-d
+products gives integer mean at most ρ^k+d^kX^(-1/2),
+because each bank supplies at most dY^d terms. Divide by β^k
+and use X>=2^n as before. Both terms are exponentially small
+in n, uniformly in X; the finitely many n with k=0 may
+simply be kept as a finite prefix.
+
+For the actual mixed matching construction, regard all cell
+pools in one left row as one bank. If the reciprocal sum
+of every cell pool is in [4/n,5/n], then the row bank mass
+is at most 5 and every matching packet uses exactly one prime
+in each row bank. The same bounded-mass property holds for
+the [first-activation pool construction](erdos25_unbounded_prime_packets_matching_counterexample_20261210.md):
+each cell has hit probability <=5/n, so its reciprocal sum
+is at most −log(1−5/n), which is at most 8/n for n>=16.
+Thus its matching rules form a transversal subfamily with
+B<=8. No new combinatorial estimate on actual perfect matchings
+is needed for the upper tail. Taking the exponentially increasing
+blocks from that construction now proves natural density for
+the **mixed matching hostile itself**, despite the impossibility
+of cheap mixed subpacket covers. This remains a restricted
+family result, not unrestricted Erdős #25.
