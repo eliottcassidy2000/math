@@ -644,3 +644,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Ternary hybrid central quotient.** [Exact scalar cost via class-three Jacobi](absolute_heisenberg_ternary_hybrid_quotient_exact_detector_20261210.md) (`c0258a4d`): square-zero detector uses 1+s0+2s1 rows; only individually retained central axes receive the characteristic-three saving.
 
 - **Artin zeta twins.** [Cyclic-blind descent exponents](absolute_artin_zeta_identical_cyclic_blind_exponent_twins_20261210.md) (`d02b365b`): a rational permutation identity gives two degree-12 étale algebras with all cyclic marked restrictions identical, and arithmetic exponent one versus two. General elementary-abelian construction; no analytic survival claim.
+
+- **Unequal projective flag tolerances.** [Exact asymmetric weighted nesting threshold](projective_flag_exact_asymmetric_nesting_tolerance_20261210.md) (`995f0863`): the least support forcing failure with point and line allowances x,y over F_q is 2x+y+3+3ceil((x+y+2)/(q−1)).
