@@ -22,3 +22,15 @@ follows by counting the preimages of t under squaring. The two sums on the right
 For the full acceptance count, first use `(1+χ(f_j))/2`, which assigns half credit at a root. The three one-probe character sums are −1, and the three two-probe sums are B_h−1 twice and B_{2h}−1 once. The triple sum is D₁+D₂−1. Each of the T admissible roots needs an extra 1/2 exactly, yielding 4T after multiplication by eight. There are no double roots under the stated exclusions. At p=73 and h=1, direct enumeration gives B_h=−10, B_{2h}=6, D₁=6, D₂=14, T=0, and N₃=9.
 
 The typed connection is that both problems produce genus-two point counts from correlations of cubic or quadratic input signals, but only this symmetric shift family supplies x↦−x for free. The count identity preserves the exact fluctuation and exposes the two elliptic factors. It does not imply the same split for arbitrary shifts or for the mixed Pollock curve. Next test: classify nonsymmetric shift triples with another rational involution, and compare their local overlap with the symmetric family while retaining the root corrections.
+
+## A nonsymmetric triple that is genuinely genus two
+
+The symmetric split is not universal. Over Q take shifts 0,2,3, namely
+~~~
+C: y²=(x²−2)((x+2)²−2)((x+3)²−2).
+~~~
+It has good reduction at 17: 2 is a square there and none of the squared differences of the shifts is 8, so the six branch roots are distinct. Direct enumeration gives #C(F₁₇)=22 and #C(F₂₈₉)=286, including two infinities each. Newton's identities give the Weil polynomial T⁴+4T³+6T²+68T+289 for its Jacobian. It is ordinary since 17 does not divide 6. It has no real Weil roots: substituting T²=17 leaves 680+136T, nonzero at ±√17. A rational quadratic factor would thus be a complex-conjugate pair with product 17 and integer sum, but the two pair sums are the roots of u²+4u−28, whose discriminant is 128. There are no linear factors either, so the polynomial is irreducible and the Jacobian is simple over F₁₇.
+
+The four exceptional equations in [Howe–Zhu, Theorem 6](https://arxiv.org/pdf/math/0002205) all fail for (a,b,q)=(4,6,17), hence the reduction is absolutely simple. Good reduction specializes rational geometric endomorphisms injectively (so a nontrivial geometric splitting idempotent would survive); this proves that the characteristic-zero Jacobian is absolutely simple as well. This is the same good-reduction strategy used for the separate mixed Pollock genus-two curve in the [Slack simplicity check](https://app.slack.com/archives/C0CR5PHT4LR/p1796902173501149), not an identification of the two curves.
+
+Finite replay: represent F₂₈₉ by pairs (a,b) with θ²=3, multiply by (ac+3bd, ad+bc) mod 17, and detect a square via the norm a²−3b² in F₁₇. A nonzero element of F₂₈₉ is a square exactly when its norm is a square in F₁₇ (norm takes a multiplicative generator to a generator). Summing 1+χ over all 17 or 289 inputs and adding two infinities yields the quoted counts.
