@@ -336,3 +336,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exact sparse critical swap rank defect](tournament_sparse_swap_full_rank_loss_poisson_not_just_hitting_20261210.md): the linked clique core makes the defect exactly one independently named mode per deficient vertex, with no odd torsion.
 
 - [Full sparse critical Smith quotient by partner substitutions](tournament_sparse_swap_full_integral_poisson_free_defect_20261210.md): disjoint deficient stars contribute free modes only, with a direct integer certificate via the virtual linked core.
+
+- [Integral Hall–Smith basis for overlapping damaged stars](tournament_multistar_virtual_core_integral_hall_smith_basis_20261210.md): ambient Smith blocks indexed by Hall feasibility, with an explicit inclusion–exclusion count for disjoint stars.
