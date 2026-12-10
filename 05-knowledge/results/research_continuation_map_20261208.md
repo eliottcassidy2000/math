@@ -258,3 +258,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Exponential extension degree produces a lattice Gumbel mark threshold](artin_rotated_smith_exponential_extension_discrete_gumbel_20261210.md): the leading rank solves a uniform-digit Cramér rate equation; Poisson blocks retain the unit rank spacing at the fluctuation scale.
 
 - [Marked Poisson backward carry at the near-full Smith endpoint](artin_smith_endpoint_marked_poisson_carry_echo_20261210.md): rare-site overshoot and extreme-coordinate marks give an exact backward multiplication run followed by a compound-Poisson carry.
+
+- [Inhomogeneous conditional Smith Poisson law](affine_smith_full_residue_inhomogeneous_poisson_20261210.md): fixing the full residue deletes one coordinate and replaces the homogeneous intensity with a deterministic rotated simplex profile.
