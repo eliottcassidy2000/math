@@ -84,3 +84,12 @@ console.log([12,24,40,64].map(census));
 - The seminar's contemporaneous central-lift thread emphasized that checking each local character, even all finite characters, can miss a separate obstruction. Here the contact-free census plays the analogous falsification role: the two marked mechanisms are real but do not exhaust the global collision set.
 
 The remaining pairs admit the quintic pencil \(P_x-P_y=\lambda T+\mu\), where \(P_x(T)=\prod_i(T-x_i)\), and its five factorizations \(\prod_j(x_i-y_j)=-\lambda x_i-\mu\) have 25 distinct nonzero integer factors across the five rows. Next test: combine these with the two-sum exclusions to bound the simultaneous divisor assignments, rather than applying unrelated one-row bounds to each factorization.
+
+
+### The slope carries every common factor from disjoint edges
+
+Write \(e_{ij}=x_i-y_j\), and suppose all 25 are nonzero. The signed products on row \(i\) and column \(j\) are \(-\lambda x_i-\mu\) and \(-\lambda y_j-\mu\), respectively, by evaluating the pencil at the two ends. Their difference is \(-\lambda e_{ij}\). Cancelling \(e_{ij}\) gives the exact identity
+\[
+\prod_{\ell\ne j}e_{i\ell}-\prod_{k\ne i}e_{kj}=-\lambda .
+\]
+In particular \(\gcd(e_{ij},e_{k\ell})\mid\lambda\) whenever \(i\ne k\) and \(j\ne\ell\): use the identity at the crossing \((i,\ell)\). More strongly the gcd of the two entire complementary products at any crossing divides \(\lambda\); their lcm over crossings still divides \(\lambda\). For \(\lambda\ne0\), at depth \(a+1\) above \(a=v_p(\lambda)\), the bipartite graph of edges divisible by \(p^{a+1}\) consequently has matching number at most one, i.e. all edges lie in a single row or a single column. An equivalent stronger weighted test is that for every crossing \(i,j\), at least one of its two off-crossing sums of edge valuations is \(\le a\). Thus prime powers can be assigned simultaneously, and not as 25 independent divisors. If the slope vanishes, the fourth moments also agree; translating each centered solution in \(\gg R\) ways and applying the [Vaughan–Wooley \(J_{5,4}\) paucity bound](https://www.math.purdue.edu/~twooley/publ/20230303svmvt2.pdf#page=1) gives \(O(R^{\sqrt{21}-1})\) non-diagonal centered solutions. This removes the zero slope but does not count the nonzero slopes.
