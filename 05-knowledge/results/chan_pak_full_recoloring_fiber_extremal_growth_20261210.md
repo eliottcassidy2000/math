@@ -4,7 +4,7 @@
 \[
  \log_2 F(n)=\Theta(n\sqrt{\log_2 n}).
 \]
-The same growth order holds if all the boards are required to be **strongly connected**. More explicitly, the lower and upper bounds on the logarithm have leading constants \(1/\sqrt2-o(1)\) and \(\sqrt2+o(1)\), respectively, in these units. The leading constant is not determined.
+The same growth order holds if all the boards are required to be **strongly connected**. In fact the leading constant is exact: \(\log_2 F(n)=(1/\sqrt2+o(1))n\sqrt{\log_2 n}\), also under the strongness requirement. Section 4 sharpens the simpler cutoff argument in Section 2.
 
 The [cyclic-triple readout](chan_pak_triangle_hypergraph_log_factorial_copy_bound_20261210.md) identifies each full fiber with the tournament isomorphism classes above one cyclic-triple hypergraph isomorphism type. So it suffices to count the freedom in orientations after that hypergraph has been fixed.
 
@@ -38,3 +38,21 @@ After dividing the number of labeled strong tournaments by \(k!\), the base-2 lo
 Use \(r\) distinct such blocks, and append the remaining \(n-2-rk\) singleton vertices in a fixed order. Let \(X\) be their ordered sum in any of the \(r!\) permutations of the distinct strong blocks. Add two new singleton vertices and use a directed 3-cycle as quotient on \(X\) and those two vertices. Every resulting tournament is strong, since the quotient cycle gives a route around any internal obstruction. The three quotient parts are exactly the maximal strong modules, by Lemma 9 of the same inversion paper (their quotient is indecomposable). The large part \(X\) must therefore be respected by any isomorphism, and its intrinsic ordered strong components recover the entire permutation. Hence the \(r!\) resulting tournaments are pairwise nonisomorphic.
 
 Their labeled cyclic-triple hypergraphs agree: inside \(X\), a triangle lies in one block and is independent of the block order; outside \(X\), the only cyclic triples are one vertex of \(X\) together with both new vertices. Thus all \(r!\) lie in one full fiber. Since \(k\sim\sqrt{2\log_2 n}\), the bound \(\log_2(r!)=(1/\sqrt2+o(1))n\sqrt{\log_2 n}\) gives the claimed lower bound.
+
+
+## 4. Sharp upper constant from the entropy budget on a leaf path
+
+Write \(L=\log_2 n\). Count on the common tree recursively. At a linear node first give the **sequence of sizes** of its children. Within each size class of size \(s\), give the sequence of child cyclic-triple hypergraph types, counted up to unlabeled hypergraph isomorphism. A group of \(r_s\) children of size \(s\) costs at most
+\[
+ \min(\log_2(r_s!),\ r_s\binom{s}{2})
+ \ \le\ r_s\min(\log_2 r_s,\ s^2/2)
+\]
+bits in log-count: choose a permutation of the given multiset, or use at most \(2^{\binom{s}{2}}\) possible types in each position. After that order is specified, choose each child orientation recursively, according to its hypergraph type. This multiplication is valid even for repeated child types: each occurrence has the same set of unlabeled choices, so no extra permutations of named but identical hypergraphs are needed. At a prime node use the named reference slots and one quotient bit, with the same recursive choices.
+
+The size sequences cost only \(O(n)\) bits in all, not \(O(n\log n)\). If a node has a child of size greater than half its own size, that child is unique and known from the tree; encode only its position, at cost \(O(r)\) for \(r\) children. Encode the other sizes with an integer prefix code of length \(O(\log(s+1))\) per size \(s\), e.g. a unary length followed by the binary digits. Each such child has size at most half its parent's. Charge its code length equally to its \(s\) leaves. Along any leaf path the sizes of these charged children at least double from one to the next, so \(\sum \log(s+1)/s=O(1)\) per leaf. The quotient and heavy-child position bits likewise total \(O(n)\).
+
+Now charge the type ordering cost of a size-\(s\) group equally to its \(r_s s\) leaves. A charge on a particular leaf is at most \(\min(\log_2(r_s)/s,s/2)\), and we can omit the zero charges where \(r_s=1\). Along a leaf path the remaining charged sizes \(s_1,s_2,\ldots\), from bottom to top, satisfy \(s_{i+1}\ge r_{s_i}s_i\ge2s_i\), since the previous parent's size is at least the total size of that previous group. Fix \(0<\varepsilon<1\). The sum of charges with \(s_i<\varepsilon\sqrt L\) is at most \(\varepsilon\sqrt L\) by geometric summation of \(s_i/2\). The charges with \(s_i>\sqrt L/\varepsilon\) total at most \(2\varepsilon\sqrt L\) by geometric summation of \(L/s_i\). For each remaining charge except the last in its intervening size band, the next charged size stays in that band, so \(r_{s_i}\le1/\varepsilon^2\). There are only \(O_\varepsilon(1)\) such charges, totaling \(O_\varepsilon(1/\sqrt L)\). The last intervening charge is at most
+\[
+ \max_{s>0}\min(L/s,\ s/2)=\sqrt{L/2}.
+\]
+Thus the log count per leaf, including the global overhead after summation, is at most \(\sqrt{L/2}+3\varepsilon\sqrt L+O_\varepsilon(1)\). First let \(n\) grow and then \(\varepsilon\) decrease to zero. This matches the strong wrapped lower construction and proves the leading constant.
