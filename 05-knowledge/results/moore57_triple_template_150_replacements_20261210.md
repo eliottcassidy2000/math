@@ -29,3 +29,74 @@ Let c be the number of cheap branches. There are 2c cheap-to-noncheap incidences
 The total excess above cost six on the noncheap side is 2R−4c−6(56−c)=2R−336+2c. A branch of cost six or seven supplies zero cheap incidences. A branch of cost M≥8 supplies at most floor(M/2)≤2(M−6) of them. Therefore 2c≤2(2R−336+2c), or R≥168−c/2. The maximum of the two affine lower bounds is at least 448/3 for real c. Since R is integral, R≥150.
 
 The cost-eight condition still leaves equality shapes. It is a local support theorem, not a claim that 150 is sharp.
+
+## Addendum: only one 150-edit support profile survives
+
+**Ten touched branches are impossible at 150.** By the signed incident
+bound every branch then costs exactly 30. Fix a touched source j. If each
+outside transport has some colliding mismatch position, all the raw sums
+are supported on at most 29 slots and vanish. But a given nonzero spike
+has at most 28 potential mates across the other tables, each usable
+in at most one outside branch, against 47 outside branches. Therefore
+some outside transport is collision-free.
+
+The map into the reader on that fixed 30-set has rank one (any two
+independent words could cancel a coordinate and contradict distance 30).
+Thus all of its position functionals have the same signed point difference,
+up to reversal. In the source, a moved triple with that prescribed
+difference has exactly one possible partner. Each discrepancy permutation
+is therefore a product of disjoint swaps using one common signed point
+difference, with r points on either side. Each table has at most
+2·binom(8−2r,3−r) changed positions. Because there are at most nine
+incident tables and their costs sum to 30, r=3 is impossible.
+
+Choose a reader input so the literal signed differences are ±1, and call
+the resulting vectors z_i at the receiving branches. Put m_i=|supp z_i|
+and U=Σ_i m_i². Each preserving comparison acts by a symbol permutation,
+so in a given table the projected signed pair differences are all aligned.
+A single pair has squared projected norm 2r/15. Therefore
+```
+||Π z||² = rU/30.
+```
+In each outside branch the raw sum either has 30 distinct positions or
+vanishes. To vanish, each of the 15 positive spikes needs a negative
+mate. Across all outside branches at most 225−Σ_i(m_i/2)² allowable
+positive-negative pairs can collide: same-table pairs cannot meet,
+and a specific pair of source slots cannot meet twice. Thus at least
+32+U/60 outside branches are collision-free, giving ||Cz||²≥960+U/2.
+On the other hand Cz=CΠz, and
+C*C=56I−D0²−D0≤(225/4)I for the internal adjacency D0, yielding
+```
+960 ≤ (15r/8−1/2) U.
+```
+The minimum broken degree is seven. For r=1 the maximal U with at least
+seven even parts summing to 30 is 18²+6·2²=348, already insufficient.
+For r=2 every part is at most eight, so U≤8·30=240, also insufficient.
+This excludes the ten-branch equality case without assuming any particular
+arrangement of the 47 untouched transports.
+
+**Fifty-six touched branches.** At R=150, the two affine bounds force
+c=36 or 37. Put E=Σ_noncheap(M−6)=2c−36. The cheap incidence count is
+2c; its slack below 2E is zero or two. A cost above eight has slack at
+least three since its cheap degree is at most floor(M/2), while cost
+seven has no cheap neighbors and costs slack two. A cost-eight branch
+supplies all four cheap neighbors only when its tables are four
+transpositions.
+
+If c=36, equality in the incidence budget forces eighteen cost-eight
+branches with all their edges to cheap vertices and two cost-six
+branches. The latter have no cheap contacts and cannot meet the
+saturated cost-eight branches, so cannot each have broken degree at
+least two. Thus c=37. The nineteen noncheap branches all have cost eight:
+higher costs are excluded by slack, and their total excess is 38.
+Any such branch of broken degree below four can have at most two cheap
+contacts (three two-position edits do not sum to eight). If it has
+exactly two, it uses all the slack but its remaining broken table has
+to meet another noncheap branch, costing further slack. Hence all
+nineteen are degree four with transposition tables. Exactly one table
+joins two noncheap branches; the other 74 incidences from that side
+meet the 37 cheap vertices.
+
+For s≤55 the signed bound equals 150 only at s=10. Consequently the only
+remaining 150-edit profile is the 56-branch one just described. This is
+a reduction of the equality search, not an increase of the lower bound.
