@@ -1,0 +1,33 @@
+# All integer collision moments for the residue-marked totient law
+
+December 10, 2026. This follows [Euler's angular totient law](https://app.slack.com/archives/C0CR5PHT4LR/p1796909111285029) and the [classical scalar local problem of Tenenbaum–Toulmonde](https://tenenb.perso.math.cnrs.fr/PPP/EulerLocal.pdf). The result describes multi-copy small balls and angular mass. It does not resolve the finite-positive-derivative question in Erdős #50.
+
+Let v_a be any fixed nonzero rational vectors indexed by the reduced residues a modulo a fixed M. Assign any nonzero rational vectors to the finitely many primes dividing M. Define W=Σ_p w_p B_p v_(p mod M), where w_p=−log(1−1/p) and the independent B_p are Bernoulli with parameter 1/p. The series is absolutely convergent almost surely by expectation. Let W₁,…,W_k be k independent copies, k≥2. Then, for any fixed norm,
+    lim_(h↓0) (log(1/h))^k Pr(max_i ||W_i−W₁||≤h)
+      = e^(−kγ) ∏_p (1+(p−1)^(−k)).
+One can replace the maximum distance to W₁ by the maximum of all pairwise distances, by comparing h and h/2. In particular the law's scalar correlation integral is asymptotic to the k=2 constant divided by log²(1/h), not to a positive power of h.
+
+More generally form the marked difference vector Z=(W₂−W₁,…,W_k−W₁). At each p its coefficient C_p=(B_(2,p)−B_(1,p),…,B_(k,p)−B_(1,p)) lies in a fixed finite set of integer vectors. Let q_p=Pr(C_p=0)=(1−1/p)^k+p^(−k). At any fixed finite address z, the limiting scaled ball mass is the displayed constant times ∏_(p in address) Pr(C_p=c_p)/q_p. At points without a finite address the limiting scaled mass is 0. The angular mass of a finite-address spike is split equally among the k·φ(M) labels (coincident rays can be grouped): for each reduced residue, the k directions are the slot vectors +v_a in a single coordinate and −(v_a,…,v_a) when the reference copy alone is selected. Cones may be tested if their boundaries miss these rays.
+
+## Finite addresses are injective
+
+If two finite difference addresses give the same vector, clear a common denominator in the directions and take an ambient coordinate where the largest differing prime has nonzero integer coefficient. Exponentiating gives an equality of finite products of rational numbers (p/(p−1)) to integer powers. The valuation at that largest differing prime is nonzero, because no smaller prime or its predecessor can contribute it. This contradicts the equality. In particular the only address of zero has no active primes. This argument applies also to one-copy marked finite addresses.
+
+## Bound all late landings, including multiple hits
+
+Write an active prime for C_p≠0; its probability a_p=1−q_p is k/p+O_k(1/p²). Fix a large Q, set ℓ=log(1/h), K=h⁻¹ℓ^(−C) with C>2k+2, and partition (Q,K] into successive blocks starting near P of additive length P/(log P)^(k+1), truncating the last if needed. Prime counting in all subintervals is not necessary. Counting integers gives each block hazard s_P=Σ a_p ≪ (log P)^(−k−1). Summing s_P² over blocks with P≥Q gives O((log Q)^(−k−1)), by comparison with Σ_(p>Q) 1/[p(log p)^(k+1)] and the ordinary prime counting bound or Mertens plus partial summation.
+
+If a block has a singleton active prime, consider the *last* such block. Conditional on all variables outside this block, the event of landing in an h ball permits only O(1+hP²) prime indices per possible direction and coefficient type: the weights w_p are separated on the integer grid at scale 1/P² in that block. A specific active prime in the block has probability O(1/P). The independent requirement of no later singleton block has probability O((log P/log K)^k). Indeed the probability of no singleton differs from the empty-block probability by the multi-hit probability O(s_P²), so the product is bounded by the prime-by-prime empty product times exp(O(Σ s_P²)). Mertens gives the stated product bound. Thus all last-singleton landings together, after multiplication by ℓ^k, have probability bounded by a constant times
+    Σ_blocks [(1+hP²)/P](log P)^k
+    ≪ (log Q)^(2k+1)/Q + hK(log K)^(2k+1).
+The elementary sum estimate follows by comparing successive block endpoints with mesh P/(log P)^(k+1); a last truncated block is harmless. The bound is uniform in the target vector and includes any behavior in outside blocks.
+
+If there is no singleton block but the middle range is nonempty, replace every block event by no singleton and take a union bound over a designated multiple-hit block. Independence of disjoint blocks bounds its probability by the product of no-singleton probabilities times O(Σ s_P²). Its scaled mass is O((log Q)^k (log Q)^(−k−1))=O(1/log Q). These shrinking blocks, rather than a fixed multiplicative mesh, make the same argument work for all k. So all nonempty middle-range contributions vanish after first h→0 and then Q→∞.
+
+## The empty middle range gives the constant and the angles
+
+On an empty (Q,K], the prefix through Q has a finite list of values. For a wrong prefix the conditional tail norm has expectation O(1/K); its chance of correcting a fixed positive gap is o(1). If the prefix equals the target, extend the empty range to L=h⁻¹ℓ^C. The probability cost after conditioning on the empty middle interval is O_k(log ℓ/ℓ)=o(1) by Mertens, and the tail beyond L has mean norm O(1/L)=o(h), so it lies in the ball with probability 1−o(1). Thus the leading term is the correct-prefix probability times ∏_(Q<p≤K)q_p. For a finite address and Q large, the prefix probability is ∏_(p≤Q)q_p times the finite product of ratios stated above. Mertens's product applies because
+    q_p=(1−1/p)^k(1+(p−1)^(-k)),
+and the correction product is convergent. For a non-address every fixed Q has no matching prefix and the previous bounds tend to zero as Q→∞.
+
+For angles, condition on the first active prime beyond L. Given this prime p, the later expected norm is O_k(1/(p log p)), by the prime number theorem and partial summation, while the first displacement is ≍1/p. Hence the first direction determines cone membership with error o(1). A first-active prime has a single selected copy with conditional probability 1−O_k(1/p), and all k choices have the same probability, exactly p⁻¹(1−1/p)^(k−1) per specified copy before conditioning. Uniformly for p≥L, the probability of no active primes strictly between L and p is (log L/log p)^k(1+o(1)) by the same Mertens product. Partial summation of the prime number theorem in the fixed residue progression therefore yields 1/(kφ(M)) for each specified copy and residue. This proves the angular claim independently of any putative O(h) local derivative bound.
