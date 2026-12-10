@@ -14,13 +14,13 @@ The image is the union of the following branches. Branch 1 may be tested recursi
 2. **Two odd:** \(A\) odd and \(B\equiv(A-1)/2\pmod2\).
 3. **Four odd, regular subcharts:** \(A\) even. Put \(U=(A-2)/2\). If \(U\) is odd, \(B\) may be any odd value; if \(U\) is even, the regular subchart is exactly \(B-U\equiv0\pmod4\).
 4. **Four odd, singular subchart, \(A\equiv6\pmod8\):** put \(W=A/2\). Set \(\eta=(W-3)/4\bmod2\). The condition is \(B\equiv4(\eta+1)\pmod8\).
-5. **Four odd, singular subchart, \(A\equiv2\pmod8\):** require \(B\equiv2\pmod4\), put \(W=A/2\), \(H=B/2\), and solve the unique \(u_0\in\mathbb Z_2\) with \(Wu_0-10u_0^3=H\). Set
+5. **Four odd, singular subchart, \(A\equiv2\pmod8\):** require \(B\equiv2\pmod4\), put \(W=A/2\), \(H=B/2\), and form the ordinary integer invariant
    \[
-   S_0=(W-5u_0^2)/4.
+      J=\frac{W^3-5H^2}{4}.
    \]
-   Then accept iff \(S_0\) is a sum of three squares over \(\mathbb Z_2\): zero is allowed, and for nonzero \(S_0\) strip maximal powers of 4 and reject precisely if the remaining value is \(7\bmod8\).
+   Accept if \(J=0\). Otherwise strip maximal powers of 4 from \(J\) and reject precisely if the remaining value is \(3\bmod8\).
 
-The recursion in branch 1 gives a finite decision for any nonzero pair of integer moments (and for any nonzero pair of 2-adic values supplied to the needed precision, except when testing the exact boundary \(S_0=0\)). In branch 5 the coefficient polynomial for \(u_0\) is an isometric bijection of \(\mathbb Z_2\), so checking progressive binary digits suffices. For instance \(A=2,B=2\) passes mod 8 for the union of branches, but fails over \(\mathbb Z_2\) (as does its negation in \(B\)); \(A=6,B=0\) fails already modulo 16 for the joint pair. This does not obstruct the scalar projection: branch 2 alone gives any \(3MA+B\) by choosing one of the two odd residues for \(A\bmod4\) according to the parity required of \(B\).
+This is a finite decision for every integer pair. For instance \(A=2,B=14\) is attained modulo 16 (offsets \((3,3,3,27,-36)\)), but fails over \(\mathbb Z_2\) because \(J=-61\equiv3\bmod8\). Likewise \(A=6,B=0\) fails the exact test. (7,483 sorted integer tuples in \([-16,16]^5\) with sum zero passed this test; this finite check is only a diagnostic.) This does not obstruct the scalar projection: branch 2 alone gives any \(3MA+B\) by choosing one of the two odd residues for \(A\bmod4\) according to the parity required of \(B\).
 
 ## Parity reduction and regular branches
 
@@ -67,6 +67,10 @@ The function \(L\) is 1-Lipschitz because \(u(\xi)\) varies by multiples of \(16
  (v,w,t)\ \longmapsto\
  (v+4wt L,\quad w\sqrt{1-16t^2L^2},\quad t),
 \]
-with the square root chosen \(1\bmod4\). Its output has squared norm exactly the left side. The change is identity plus a map whose distance is contracted by at least a factor of 4: the first correction is visibly divisible by 4 times a 1-Lipschitz function; differences of the roots are divisible by 8 times differences of inputs by the difference-of-squares identity, and each root differs from 1 by a multiple of 8. Thus contraction gives a unique inverse for every triple. The local test is exactly the three-square test: when the sum is \(0\bmod4\) every square is even, so divide by 4; for the remaining residues \(1,2,3,5,6\bmod8\) subtract two small squares to get \(1\bmod8\), whereas 7 is impossible. This proves branch 5 and completes the classification.
+with the square root chosen \(1\bmod4\). Its output has squared norm exactly the left side. The change is identity plus a map whose distance is contracted by at least a factor of 4: the first correction is visibly divisible by 4 times a 1-Lipschitz function; differences of the roots are divisible by 8 times differences of inputs by the difference-of-squares identity, and each root differs from 1 by a multiple of 8. Thus contraction gives a unique inverse for every triple. The local test is exactly the three-square test: when the sum is \(0\bmod4\) every square is even, so divide by 4; for the remaining residues \(1,2,3,5,6\bmod8\) subtract two small squares to get \(1\bmod8\), whereas 7 is impossible. Finally
+\[
+ W^3-5H^2=(W-5u_0^2)(W^2+100u_0^4).
+\]
+The second factor is \(5\bmod8\), because \(W,u_0\) are odd. Thus \(J=(W^2+100u_0^4)S_0\) has the same valuation as \(S_0\); the forbidden reduced residue \(7\) becomes \(5\cdot7\equiv3\bmod8\). This proves the explicit branch 5 test and completes the classification.
 
 The construction addresses the correlation between the two Pollock moments, not the exact integral collision question. The deformation of the square norm is integral and bijective here; a formal or mod-2 change alone would not suffice.
