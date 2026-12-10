@@ -43,3 +43,16 @@ For a forest witness with r cancelled labels, the product D_selected of those r 
     Pr(A, some r cancelled labels above P have product ≥D)
       ≪_(r,t,I) (1+log Y)^(2r−1) D^(-1) [P^(-2)+h].
 This is an independent upper bound to be intersected with the unweighted r-edge bound. For fixed r and P=Y^α with 0<α<1/2, a product ≥Y^(1−2α+ε) occurs on o(h) landing mass. It constrains highly uneven losses of denominator size, a case the threshold on the number of lost labels alone does not distinguish. No claim that all removed factors together satisfy the bound for r growing arbitrarily fast is needed.
+
+## The entire removed product above a cutoff
+
+[Euler's marked-product expansion](https://app.slack.com/archives/C0CR5PHT4LR/p1796890999581559) gives control of the whole erased product. The forest enumeration lets us retain the centered landing factor and sum all relevant orders with an explicit cutoff-versus-height tradeoff.
+
+Let C be the product of all cancelled primes above P, and retain only landings with at most R such labels, where R≪_t P. For fixed 0<λ<1 expand C^λ−1 by nonempty subsets of those labels. Witness each subset by one outgoing edge per member. For a marked source, the p^λ factor changes its odds contribution from p^(-1) to p^(-1+λ). Each frozen root still has another p^(-1) from its selection, so summing that root gives O_λ(M^(-1+λ)). A nonroot marked source pays the same scale without summation; the smallest root also pays M^(-1). With the forest shape count, the centered neighborhood, and the divisor multipliers exactly as above, the sum over r selected marks is bounded by
+    O_(t,I,λ)(r (C_λ log Y)^r P^(-(1−λ)r) · [P^(-2)+h]).
+Hence if A_P=C_λ log Y/P^(1−λ)≤1/2, summing all r≤R gives
+    E[1_A 1_(lost-label count ≤R) (C^λ−1)]
+        ≪_(t,I,λ) A_P [P^(-2)+h].
+This is a centered marked-moment estimate, not just a bound by one. The retained indicator is essential to keep the slope estimate within its neighborhood; it may be removed at cost o(h) in tail probabilities using the unweighted forest bound.
+
+For P=(log Y)^K, K>1, take λ<1−1/K and R of order log Y/log log Y as above. Then for any β>K/(K−1), choose such a λ with βλ>1; Markov shows C≤Y^β on all but o(h) of the landing mass. At a polynomial cutoff P=Y^α, 0<α<1/2, take R a sufficiently large **fixed** integer from the unweighted bound. Let λ approach one. The same estimate shows that the product of **all** cancelled primes above that scale is at most Y^(1−2α+ε) outside o(h) of the landing mass. This latter bound could also be obtained by summing the fixed-order product bounds over the finitely many possible lost counts; the marked-moment formulation makes the polylogarithmic tradeoff available as well.
