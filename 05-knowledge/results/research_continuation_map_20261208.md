@@ -546,3 +546,7 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Critical tagged erasure clocks (December 10).** [Independent prime-power Poisson clocks](erdos50_tagged_prime_erasure_clocks_poisson_depth_20261210.md) (`20b43a1c`): externally marked source p gets its first p^ℓ-depth target at unit exponential scale p^ℓ in selected-prime index; finite source/depth families converge to independent processes. Does not condition on individual exceptional totient centers.
 
 - **Continuous Dickman packing at nonunit fugacity (December 10).** [Exact fractional integral](dickman_continuous_packing_fugacity_fractional_tail_20261210.md) (`12b56f7f`): subcritical 0<z<1 gives a positive survival law with tail e^(γz)a^(−z)/Γ(1−z), z=1 is Dickman, and z>1 cannot remain nonnegative. Follows by exact Laplace inversion.
+
+- **Dickman first pole matches stationary escape mass (December 10).** [Pole correction and tail conversion](dickman_packing_first_pole_matches_stationary_escape_20261210.md) (`1fe5d825`): z₁−1∼e^(−γ)aρ(a)∼P(W>a) at original tilt; the finite transfer and stationary risk share the same escape scale.
+
+- **High-cutoff Dickman escape process (December 10).** [Poisson hits and bilateral Gamma window](dickman_high_cutoff_exceedances_poisson_and_record_window_gamma_20261210.md) (`02a8d9a2`): at every fixed θ, the rare exceedances do not cluster. Scaling by stationary exceedance risk gives independent forward/backward exponentials from a record, with Gamma(2,1) sum.
