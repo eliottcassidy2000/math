@@ -40,7 +40,7 @@ Fix the k distinct multipliers 2^j, j=0,...,k−1, and choose a large power-of-t
 
 Let d_j be the product of all bad primes of M for center j, treating 3 and every prime in the fixed bank as bad for every center if they divide M. Since M is squarefree, ∏_(j=0)^(k−1) d_j≪_k M^6, by counting p-adic exponents in that product. Thus some center has d≪_k M^(6/k). It is not necessary that any center be good at all primes simultaneously.
 
-At each p|d with p≥5 choose a local solution crudely by taking one c and solving the conic (possible for any right side). If 3|d, impose u=v=0 mod 3 and choose c mod 9 so T(c) has the desired residue mod 3; for example T(1),T(2),T(4) take residues 0,1,2 mod 3. Work with step D=3d if 3|d and D=d otherwise. The CRT gives representatives u₀,v₀,c₀ of the prescribed values, each bounded by D, and the substitutions
+At each p|d with p≥5 choose a local solution crudely by taking one c and solving the conic (possible for any right side). If 3|d, impose u=v=0 mod 3 and choose c mod 9 so T(c) has the desired residue mod 3; for example T(1),T(2),T(5) take residues 0,1,2 mod 3. Work with step D=3d if 3|d and D=d otherwise. The CRT gives representatives u₀,v₀,c₀ of the prescribed values, each bounded by D, and the substitutions
 
     u=u₀+D U,  v=v₀+D V,  c=c₀+D W
 
