@@ -34,3 +34,25 @@ In \(E_0\oplus L\) adjoin the half-vectors lifting the graph of \(f\), with augm
 For its representative \((e,l)\), the residual difference at each generator must be a graph relation. The coarse difference is in \(V\), so only the \(n\) neighbor relations can be spent. At generator \(B_i\), the detector coefficient of \(v_i\) is zero by the opposite-arrow property; consequently the coarse row \(i\) of its difference is zero. At \(A_i\), any allowed relation is in the first \(n\) rows, so the coarse diagonal row \(n+i\) is zero. In the first-nonzero block extension, the sum of exactly these diagonal entries is the augmentation modulo 2: at generator index \(j\), row \(j\) is the sum of its block's sign coordinates, equal to \(u_j\). Hence \(e\) cannot have augmentation one.
 
 The added source can move under the residue action, but its arrows land in rows that the opposite generators cannot use. This replaces the common-fixed upper bound by a genuinely mixed comparison and explains why that bound is not an intrinsic rank obstruction.
+
+## Two moving sources: two diagonal changes cancel
+
+For every \(n\ge2\) the result can be strengthened to \(2^{n-1}+2\) displacement directions. At \(n=2\) this is the entire four-dimensional detector, hence absolute optimality at sharp rank (the image of \(z-1\) lies in the rational negative sector). At \(n=1\) the previous two-dimensional construction already attains the whole detector.
+
+Use relative cube labels based at the first source \(S=\varnothing\), and take the second source \(T=\{1,2\}\). Denote the generators whose arrows add or remove a relative bit by \(a_i,b_i\) respectively; for each coordinate this just chooses between its translation and sign generators. In the parity lattice the sinks adjacent to these sources are the shared \(\{1\},\{2\}\), and the two separate sets
+\[
+ S_i=\{i\},\qquad T_i=\{1,2,i\},\qquad 3\le i\le n .
+\]
+As before keep the entire fixed sink space in the glue, with protected slots for any sink not among these marked neighbors. The moving glue module also contains the two chosen source residues.
+
+Order the coarse axes as
+\[
+  a_1,a_2,\ b_1,b_2,\ b_3,\ldots,b_n,\ a_3,\ldots,a_n .
+\]
+Assign the two shared sinks to the discrepancy rows indexed by \(a_1,a_2\), respectively. Assign \(S_i\) to row \(b_i\), and assign \(T_3\) to row \(b_1\) if it is present, \(T_i\) to row \(a_{i-1}\) for \(i\ge4\). These are all distinct. Every marked arrow among our two sources lands in a row no later than the arrow's generator: the two arrows out of \(S\) toward the shared sinks are diagonal, and all other assignments are strictly earlier. Every strictly earlier assigned row is matched with a sink outside that row-generator's detector image, for the same add/remove membership rule.
+
+To see that the coarse source lifts exist, recall that any upper-triangular binary matrix of differences \(D\) can be realized in \(E_0\): row \(j\) is the span of the block's characters, which span exactly the generator-coordinate subspace supported at \(j\) and later. The augmentation parity is \(\operatorname{tr}D\); if this is zero, change a trivial coordinate by an even integer to make the augmentation exactly zero. The required row matrices for \(S,T\) have traces \(1+1=0\) and \(0\), respectively. Choose these two lifts. Their combinations are independent modulo the coarse invariant subspace, since the two sources can be distinguished by the \(a_1\)- and \(b_1\)-arrows. The remaining invariant sink lifts are independent using protected directions off \(V\). Hence the map of the moving module into \(E_0/2E_0\) is injective and equivariant.
+
+Adjoin halves along the graph as before. A fixed frame is unglued, and its coarse action differences may spend only marked sink relations in \(V\). The diagonals at all rows assigned to strictly earlier sinks vanish by the opposite-generator property; unassigned rows are zero. At the two special rows, the coefficient of \(\{1\}\) in the \(a_1\)-difference of *any* detector vector equals its coefficient of source \(S\), and so does the coefficient of \(\{2\}\) in its \(a_2\)-difference. The two diagonal contributions cancel, so augmentation is again zero for every residual fixed vector. The center sees each new relation independently, giving the claimed rank.
+
+This is a genuinely different way to keep both comparisons: making every diagonal silent is unnecessary if two readings of the same source cancel in the augmentation.
