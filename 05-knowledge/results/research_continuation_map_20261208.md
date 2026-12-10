@@ -905,3 +905,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Gain-Witt star precision hardness](shannon_witt_gain_star_precision_hardness_20261210.md): weak NP-completeness at treewidth one and variable precision; explicit charge DP at bounded width and fixed modulus.
 
 - [Rank-three cubic Frobenius probe diameter](shannon_dickson_rank_three_probe_diameter_20261210.md): exact admissible width 144, conditional Dickson infinity, explicit prime bank at 180 and sieve through 20 million.
+
+- [Conductor Pareto fronts for width-96 cubic probes](shannon_cubic_probe_conductor_pareto_20261210.md): three complete maximum-prime versus product/discriminant frontiers and all four minimal wheel patterns.
