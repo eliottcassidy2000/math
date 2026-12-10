@@ -47,4 +47,20 @@ Finally Gauss's mod-2 series simplifies in positive degrees to
 ```
 M(t)=t³(1+t²)/[(1−t)(1−t³)].
 ```
-Since every positive integral group is elementary 2-torsion, the coefficient exact sequence gives m_n=t_n+t_(n+1), with t_1=0. Thus the integral positive series is t M(t)/(1+t), yielding the stated formula. This proof determines the groups and the coefficient pairing; it does not claim a full integral cup-product presentation.
+Since every positive integral group is elementary 2-torsion, the coefficient exact sequence gives m_n=t_n+t_(n+1), with t_1=0. Thus the integral positive series is t M(t)/(1+t), yielding the stated formula. The same pairing determines the full integral ring, as follows.
+
+## 4. Integral products
+
+In positive degrees reduction injects integral cohomology into mod-2 cohomology and identifies its image with im β, since every positive integral group is elementary 2-torsion. Take Gauss's multiplicative lift S(y^i z^j) of monomials in K, j≥1. Projection of im β to K is exactly z² F₂[y²,z], by the formula for β on K.
+
+This ideal splits multiplicatively inside β's image. For j=2, lift y^(2i)z² to β S(y^(2i+1)z). For j≥3, lift y^(2i)z^j to S(y^(2i)z^j) itself: apply β to S(y^(2i+1) z^(j−1)), express the latter as the product S(z)^(j−2) S(y^(2i+1)z), and use that every term in J annihilates positive cohomology. In particular β S(z) lies in J, and all possible J corrections disappear on multiplication by S(z). For products of two chosen image lifts, any J correction again disappears and the resulting z power is at least four, where the lift was the original multiplicative one.
+
+Thus the full integral ring consists of Z in degree zero with positive part a direct sum of two nonunital ideals:
+```
+z² F₂[y²,z] ⊕ J_Z,     |y|=2, |z|=3.
+```
+The first uses polynomial multiplication. Every product of a member of J_Z with any positive class is zero, since J_Z lies inside J after reduction. Its rank series is the difference between the full positive integral series and t⁶/[(1−t⁴)(1−t³)], namely
+```
+Σ dim_F2 J_Z^n t^n = t⁴(1+t³)/[(1−t²)(1−t⁴)].
+```
+In particular the degree-three characteristic class itself is not an integral lift; the even square starts the integral polynomial ideal, while its Bockstein starts the square-zero degree-four sector.
