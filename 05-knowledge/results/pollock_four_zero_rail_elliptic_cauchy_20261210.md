@@ -6,7 +6,7 @@ For an odd prime p≥5 let χ be the quadratic character extended by zero, and p
      
     σ_p(0)=1+2/p−(1+a_p+3χ(−3))/p².
 
-Furthermore this equals the maximum local density for all sufficiently large p, using Euler's uniform first-order estimate. No assertion for the location of the maximum at the remaining finite primes is needed. The archimedean and minor-arc arguments are separate; this does not extend [Gauss's density-one four-term result](https://github.com/eliottcassidy2000/math/commit/098855f026a13128acd9c15abf6ea865fc8dfd71) to every target.
+Furthermore this equals the maximum local density at every p≥5. The autocorrelation argument below removes the finite-prime qualification. The archimedean and minor-arc arguments are separate; this does not extend [Gauss's density-one four-term result](https://github.com/eliottcassidy2000/math/commit/098855f026a13128acd9c15abf6ea865fc8dfd71) to every target.
 
 ## Finite field calculation on the zero rail
 
@@ -24,7 +24,13 @@ Set r=6 if χ(3)=1, and r=0 otherwise. Exactly r mod-p solutions on the zero rai
 
     σ_p(N)=(A−r)/p³ + r·1[p²|N] ρ_Q(3N/p²)/p².
 
-For units u, ρ_Q(u)=1−p^−2. For p|u the nonzero residue vectors contribute b=1+1/p−1/p²−1/p³; add p^−2 ρ_Q(u/p²) when p²|u. Hence ρ_Q has maximum ρ_Q(0)=b/(1−p^−2)=1+1/p, by iterating this bounded recurrence. Substitution yields σ_p(0)=A/p³+r/p², exactly the stated formula. Among N with p|N, the maximum is at N=0 in Z_p (and on the entire rail if r=0). For sufficiently large p, the uniform O(p^−3/2) remainder in Euler's first-order estimate makes every value off the zero rail smaller than this. Consequently the infinite tail of Euler's record constant can be expressed by the displayed fixed elliptic trace, leaving only a finite local bank to maximize directly. Direct convolutions modulo p³ also checked N=p,p²,2p² at p=5,11,13.
+For units u, ρ_Q(u)=1−p^−2. For p|u the nonzero residue vectors contribute b=1+1/p−1/p²−1/p³; add p^−2 ρ_Q(u/p²) when p²|u. Hence ρ_Q has maximum ρ_Q(0)=b/(1−p^−2)=1+1/p, by iterating this bounded recurrence. Substitution yields σ_p(0)=A/p³+r/p², exactly the stated formula. Among N with p|N, the maximum is at N=0 in Z_p (and on the entire rail if r=0). A Fourier argument now rules out every off-rail maximum, without an asymptotic estimate. Direct convolutions modulo p³ also checked N=p,p²,2p² at p=5,11,13.
+
+## The maximum is exact at every odd p≥5
+
+At any finite modulus q=p^k, put B_q(u)=#{(x,y) mod q : g(x)+g(y)=u}, with g(x)=x³−x. Oddness makes B_q even, so the four-slot count at a target T is the autocorrelation Σ_u B_q(u)B_q(u−T). It is largest at T=0 by Cauchy–Schwarz. Passing to normalized limits gives M_p=σ_p(0) at every p≥5, not just large primes.
+
+There is strict inequality off p|N. The difference of the normalized counts at 0 and T has nonnegative contributions at each primitive conductor, since the complete sums of odd g are real and their fourth powers are nonnegative, paired with 1−cos(2πaT/q). At conductor p some nonzero frequency has nonzero complete sum: g is not a permutation. Indeed the conic x²+xy+y²=1 has p−χ(−3) points by the binary quadratic count and at most two diagonal points, giving distinct x,y with g(x)=g(y). If p does not divide T, the conductor-p gap is strictly positive and survives all later depths. On the zero rail when χ(3)=1, the split rank-four recurrence above has a strict maximum only at N=0 in Z_p: every finite valuation terminates at either a strictly smaller seed or the disallowed depth-one case. When χ(3)=−1, every multiple of p gives the same maximum because there are no critical boxes. Thus the fixed elliptic formula evaluates the maximum for every p≥5, with only the fixed factors at 2 and 3 left in Euler's constant.
 
 ## Companion consequence for fully critical five-slot tubes
 
