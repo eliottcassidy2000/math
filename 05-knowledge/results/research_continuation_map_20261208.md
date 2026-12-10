@@ -766,3 +766,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Pauli Klein grading and the scalar square-class invariant](absolute_rank_two_pauli_klein_graded_support_20261210.md): the three pure nonisotropic lines occupy the nonzero Klein cosets; scalar squares have classes (a,b,−ab), distinguishing dihedral and quaternion lifts with identical bracket support.
 
 - [Erdős 25 with finitely many deep hubs and sparse petals](erdos25_finite_deep_hubs_sparse_petals_20261210.md): hub-only local tag finiteness and sparse residual supports imply natural density equal to Haar, even with divergent reciprocal sums and arbitrarily wide crossing at the hubs.
+
+- [Localized hub stopping with bounded-read composite residuals](erdos25_local_hub_filtration_activated_stopping_20261210.md): retain original activation under local hub refinement, then apply coordinate-wise Hölder. Natural density holds under the stated condition even with unbounded residual conflict cliques; the stopped upper cover has exponential Haar error. Erdős #25 remains open in general.
