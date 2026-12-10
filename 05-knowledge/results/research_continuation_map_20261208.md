@@ -176,3 +176,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Separate Artin holomorphy and GRH with finite rational tests](artin_holomorphy_grh_finite_rational_dual_power_tests_20261210.md): direct Euler coefficients detect poles, reciprocal coefficients detect zeros, and orbit norms preserve every embedding.
 
 - [Artin Gram finite witnesses and exact gap-only localization](artin_gram_finite_witness_localized_boundary_poles_20261210.md): Vandermonde blocks stop off-line cancellation; a minimax Chebyshev polynomial isolates negative critical-line mass.
+
+- [Artin Fejér positivity on N+1-site clocks](artin_gram_fejer_minimal_length_clocks_20261210.md): structured aliases bound consecutive high coefficients and rule out every off-line pole.
