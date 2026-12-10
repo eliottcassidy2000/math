@@ -50,3 +50,26 @@ Even the single pool \(\{2\}\) can defeat every bounded exact-tag list in the [s
 With a \(K\)-tag budget, take levels \(L,\ldots,L+K+1\). Each rule in the top level lacks the exact tag from at least one earlier level, and that level has reciprocal mass at least one. The unpaid charge between the top and earlier levels is consequently at least \(2^L\), while the whole test family has bounded mass \(2(K+2)\). This also defeats a version that only asks for subquadratic behavior along growing masses: take \(L,\ldots,2L\), where each top rule misses at least \(L-K\) earlier levels. These families themselves are well within the older one-pool independent-laminar result; the example separates the new capacity criterion from the exact-tag test, not from that earlier theorem.
 
 What is still missing for unrestricted #25 is a way to pay a crossing projection at arithmetic cutoffs without simply replacing it by its Haar intersection. If a compatible pair needs two different marked pools, the one-pool covariance identity no longer pays its intersection. If projections within a pool cross, disjoint maximal stops no longer follow.
+
+
+## Follow-through: the pool cutoff price is linear
+
+Apply [first ownership and the weighted unpaid-pair norm](https://github.com/eliottcassidy2000/math/commit/d6e2395d93affee6f9e535a813bf150d7d070ba5) to whole laminar pools. At any finite cutoff the proportion \(\alpha\) of actual hits, in either counting measure or normalized harmonic measure, is at most
+\[
+ (2K+2)\beta,\qquad \beta=\mu(\bigcup_i C_i).
+\]
+This replaces the quadratic price from section 4. A version with untracked overlaps gives \((2K+2+L)\beta\), if their matrix with entries \((\gcd(n_i,n_j)-1)/\sqrt{n_i n_j}\) has upper quadratic bound \(L\) on nonnegative vectors in every finite restriction. Here a compatible noncoprime pair is tracked precisely when all of its common prime factors lie in one common marked pool. The additional norm statement is a cutoff estimate; no density assertion with untracked pairs is needed for this conclusion.
+
+Assign each actual hit to any one active rule that hits it; write \(c_i\) for the owned fraction or harmonic mass. Then \(\sum c_i=\alpha\), and \(n_i c_i\le1\) by the delayed single-progression bound. In a fixed pool let \(c_B\) be the sum of the \(c_i\) at its projected cylinder \(B\). For every marked cylinder \(B\),
+\[
+ \sum_{D\subseteq B}c_D\le\mu(B).
+\]
+All the owned integers in the sum are distinct and belong to the delayed progression for \(B\): each original modulus is divisible by the modulus of its own projected cylinder, which in turn is divisible by the modulus of \(B\). The inequality for harmonic weights uses \(1/(a+td)\le1/(td)\) with \(t\ge1\).
+
+Put \(F=\sum_B(c_B/\mu(B))1_B\) in that pool. If two projected cylinders intersect, one contains the other, and their product integrated is \(c_B c_D/\mu(B)\) in the order \(D\subseteq B\). Consequently
+\[
+ \int F^2\le 2\sum_B \frac{c_B}{\mu(B)}\sum_{D\subseteq B}c_D\le2\sum_B c_B.
+\]
+Equal cylinders are merged before this inequality; counting their diagonal twice only enlarges the bound. On full Haar space set \(Z=\sum_i n_i c_i\,1_{C_i}\), with mean \(\alpha\). Each positive tracked off-diagonal contribution is bounded by the corresponding pool term, using conditional independence outside the pool. Summing pool energies gives \(\operatorname{Var}(Z)\le(1+2K)\alpha\); the diagonal is at most \(\sum_i n_i c_i^2\le\alpha\). If an unpaid matrix as above is allowed, using the vector with entries \(\sqrt{n_i}c_i\) adds at most \(L\alpha\). Since \(Z\) is supported on Haar mass at most \(\beta\), Cauchy–Schwarz yields \(\alpha\le(1+2K+L)\beta/(1-\beta)\) for \(\beta<1\). Taking the minimum with \(\alpha\le1\) proves the claimed linear bound.
+
+In the theorem's original zero-untracked setting, its natural-density result therefore glues countably many groups under the weaker condition \(\sum_j(K_j+1)\beta_j<\infty\). This uses one ownership budget per projection subtree, not a bound at each exact gcd depth.
