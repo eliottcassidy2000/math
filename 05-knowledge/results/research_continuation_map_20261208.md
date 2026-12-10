@@ -462,3 +462,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - **Octic simplex local basis order (December 10).** [Independent exact list and replay](octic_simplex_exact_local_basis_order_20261210.md) (`2b09f813`): four summands at 11,13; three at 17,19,23,29,43,47; two elsewhere for p≥11. Genus and branch bounds allow the same finite replay to close every bad prime.
 
 - **Mixed wild critical orders (December 10).** [Bounded-digit exact image reader](mixed_wild_critical_orders_finite_padic_image_20261210.md) (`155b0697`): at odd p use one plus the maximum order valuation, and an lcm valuation clock. The wild 3² square and 3³ cube example has exact image mass 43/729.
+
+- **Wild local frequency windows (December 10).** [Exact signed conductor energy](mixed_wild_critical_frequency_window_exact_20261210.md) (`726ef511`): finite width 1+max vₚ(e) controls wild interference, with exact separation of centers and a sharp L² criterion; pure p-power orders have a completely blind conductor-one band.
