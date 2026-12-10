@@ -10,7 +10,7 @@ Their ordered path-cover polynomials are respectively
 \[
  k^2(k^2+2)(k^2+8),\qquad k^2(k^2+2)(k^2+14).
 \]
-Both boards are strong (spanning directed cycles are \(0,5,4,2,1,3\) and \(0,2,1,4,3,5\), respectively). Equivalently their profile triples \((H,P_2,\#C_3)\) are \((27,288,5)\) and \((45,432,8)\); the coefficient of \(k^4\) is twice the triangle count. At order six the Ramanujan-style factorization is exact, not an evaluation fit: the remaining coefficient of \(k^2\) follows from \(P_1\). A replay below checks these data directly.
+Both boards are strong (spanning directed cycles are \(0,5,2,4,3,1\) and \(0,2,3,5,1,4\), respectively). Equivalently their profile triples \((H,P_2,\#C_3)\) are \((27,288,5)\) and \((45,432,8)\); the coefficient of \(k^4\) is twice the triangle count. At order six the Ramanujan-style factorization is exact, not an evaluation fit: the remaining coefficient of \(k^2\) follows from \(P_1\). A replay below checks these data directly.
 
 ## Exact family
 
