@@ -96,4 +96,24 @@ for(const [A,B,p,h] of [[1,2,2,2],[2,1,2,2],[2,3,2,2],[3,4,2,2],[1,2,2,4],[2,1,2
   }
  }
 }
-console.log(JSON.stringify({boards,valid,largeConstructions:checks,exact,arbitraryDirections,optimalDirections}));
+
+// The m=6 pure spectrum: four runs force exactly two residues on both axes.
+let pureSixBoards=0,pureSixHits=0;
+for(const aa of compositions(12,4))for(const bb of compositions(12,4)){
+ pureSixBoards++;let x=0,y=0,mask=0,good=true;const S=new Map();
+ function pt(s){
+  const kx=Math.floor(x/2),ky=Math.floor(y/2),z=[x%2,y%2,kx-ky].join(",");
+  if(!S.has(z))S.set(z,new Int8Array(6));S.get(z)[kx%6]+=s;
+ }
+ for(let i=0;i<4;i++){pt(1);x+=aa[i];pt(-1);y+=bb[i];}
+ for(const v of S.values()){
+  const u=v[0]-v[3],w=v[1]-v[4],t=v[2]-v[5];
+  if(u!==t||w!==-t){good=false;break;} // T^2-T+1
+  if(u-w+t!==0)mask|=1; // T+1
+  const j0=v[0]+v[3],j1=v[1]+v[4],j2=v[2]+v[5];
+  if(j0!==j1||j0!==j2)mask|=2; // T^2+T+1
+ }
+ if(good&&mask===3)pureSixHits++;
+}
+need(pureSixHits===0,"a four-run pure m=6 word");
+console.log(JSON.stringify({boards,valid,largeConstructions:checks,exact,arbitraryDirections,optimalDirections,pureSixBoards,pureSixHits}));
