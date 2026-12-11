@@ -18,7 +18,7 @@ removing digit powers. Compare
 [Kaczynski's deep stripped-matrix result](kaczynski_erdos885_dyadic_laguerre_smith_20261211.md)
 and [Nemenyi's shallow full-determinant result](https://github.com/eliottcassidy2000/math/commit/c411ee8a9bce5bfbfe66df44e5d0aa995cc1b466).
 The unstripped exponents do not follow simply by adding digit powers
-to the stripped list.
+to the stripped list. A [parallel shallow stripped calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797011148590119) gives (0,1,3,4); the diagonal stripping is not unimodular.
 
 ## The determinantal ideals
 
@@ -51,7 +51,7 @@ and (1,2,4). These selected indices have digit weight one, and equality
 in the term bound forces the coefficient orders to be exactly the
 chosen ones; an order increase charges at least one additional bit.
 The corresponding moment minors have valuations 0,1,4. For the
-last one the integer determinant is 30096. Thus the first three
+last one the integer determinant is 347760. Thus the first three
 determinantal valuations are 2,5,10.
 
 For the full block, its determinant is the anchored determinant
