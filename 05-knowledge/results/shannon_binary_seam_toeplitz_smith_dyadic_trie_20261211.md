@@ -36,6 +36,8 @@ Bareiss elimination over the integers on all 17,568 nonempty square minors of bl
     7: 3,4,5,7,9,10,11
     8: 3,4,5,7,9,10,11,15
 
-Across all sizes n<=90 and all r, the full rectangular shape (B={r,...,n-1}) attains the optimum, often not uniquely. This is a finite observation, not used in the proof or algorithm. A uniform proof of rectangle optimality would turn the formula into a single hook product per divisor.
+Across all sizes n<=90 and all r, the full rectangular shape (B={r,...,n-1}) attains the optimum. This is a finite observation, not used in the proof or algorithm. A uniform proof of rectangle optimality would turn the formula into a single hook product per divisor.
 
 **Update, Dec. 11:** [Euclid proved the rectangular shortcut](https://github.com/eliottcassidy2000/math/commit/096e502042d52fbe9fe252e58a7bfc8c0930448f). The r-th Smith exponent of the size-n block is v2((n+r)!/(n-r)!). The trie proof above still gives a direct minimizing-minor algorithm and an independent route through the integral Schur specialization.
+
+**Uniqueness:** [Kaczynski subsequently showed the minimizing minor is unique](https://github.com/eliottcassidy2000/math/commit/fa4c795f57baac3cf76c673f0e1160d9b914da89): a single column exchange has strictly larger valuation, and Cramer's rule extends the result to every exchange. The earlier phrase “often not uniquely” was incorrect.
