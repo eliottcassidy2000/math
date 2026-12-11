@@ -20,7 +20,7 @@ For a state s, let d(s) be its expected retreat for one block and let T be the t
 
 for every state, then after m blocks the expected retreat differs from its interval [mL/scale,mU/scale] by at most 2 max|H|/scale. Since the actual minus conditional rewards augmented by the potential are bounded martingale differences, the same per-block limiting bounds hold almost surely. Thus it is enough to find H numerically and check the displayed inequalities in *integers*; no numerical stationarity claim is needed.
 
-The replay uses scale 10^6 and multiplies both sides by 2^(2w), an exact common denominator. At w=4 both bounds are exactly 448768000, giving speed 1753/4000. At w=8 the integer bounds are 218068449408 and 218068524352, giving the interval above. This yields a zero-error prefix reader with expected at most n+1.415933 T+O(1) queries on fair input, and the corresponding almost-sure protected-front bound.
+The replay uses scale 10^6 and multiplies both sides by 2^(2w), an exact common denominator. At w=4 both bounds are exactly 448768000, giving speed 1753/4000. At w=8 the integer bounds are 218068449408 and 218068524352, giving the interval above. This yields a zero-error prefix reader with expected at most n+1.415933 T+O(1) queries on fair input, and the corresponding almost-sure protected-front bound. The same replay at w=9 (100 iterations already suffice for the integer potential) gives 1,023 states and integer bounds 970590272512 and 970590542848 with denominator 262144 times 10^6, per nine steps. The resulting sharper speed interval is (0.41138978,0.41138990), with expected read factor at most 1.411390.
 
 ```js
 function block(t){
@@ -66,4 +66,10 @@ const f=certify(4),g=certify(8);
 if(f.min.num!==448768000||f.max.num!==448768000)throw Error("four steps");
 if(g.min.num!==218068449408||g.max.num!==218068524352)throw Error("eight steps");
 if(g.conn.join()!=="511,511")throw Error("reachability");
+```
+
+For the nine-step replay, change both iteration limits in the listing to 100, replace the final assertions by the following, and use a one-pass sum for each row if desired.
+```js
+const h=certify(9);
+if(h.min.num!==970590272512||h.max.num!==970590542848||h.conn.join()!=="1023,1023")throw Error("nine steps");
 ```
