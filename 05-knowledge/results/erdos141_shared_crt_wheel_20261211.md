@@ -4,7 +4,7 @@ Continue the [protected-offset result](https://github.com/eliottcassidy2000/math
 
 ## Exact reduction
 
-Write \(d=2310s\), \(e=\operatorname{rad}_{>11}(s)\), \(c=s/e\). Use a wheel containing primes up to \(B\) and all prime factors of \(d\); require no mark \(n+jd\), \(j=0,\dots,10\), to be divisible by a wheel prime. Those factors of \(d\) already remove every interior offset except \(h=2310e\,t\). The candidate set is therefore
+Write \(d=2310s\), \(e=\operatorname{rad}_{>11}(s)\), \(c=s/e\). Use a wheel containing primes up to \(B\) and all prime factors of \(d\); require no mark \(n+jd\), \(j=0,\dots,10\), to be divisible by a wheel prime. The offsets that those factors of \(d\) cannot remove in *any* admissible base chart are precisely \(h=2310e\,t\). This is the protection core, not the full survivor set of a single chart: for example \(n\equiv1\pmod{2310}\) leaves \(h=12\) untouched by all five base primes at \(d=2310\). Restricting the calculation to the protection core, the candidate set is
 \[
  U_c=\{1\le t<10c:t\not\equiv0\pmod c\}.
 \]
