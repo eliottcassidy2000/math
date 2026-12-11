@@ -51,3 +51,24 @@ It gives the sharp lower bound $I\ge\log_2 p-\log_2(\min(k,b))$ in the limit. In
 | 15 | 4.169925 | 4.247927 |
 
 Run `python3 -B 05-knowledge/results/snaky19_prime_late_area_20261207/phase_debt_example.py` to check the primes and quadratic characters, sum all integer cell masses and reproduce the decimal information values.
+
+## Information in a marked homology class, a tensor product, or separate readings
+
+**PROVED.** The rank-18 rotation $U$ on the 19-fixed locus of the standard $61$-sphere gives one finite information experiment for each auxiliary prime $\ell\nmid36\cdot19$. Use the genuine middle homology $V=H_{29}(B_\ell;\mathbb Z)$ as a vector space over $\mathbb F_\ell$. Select $v$ uniformly, independently of time. Compare the marked observation $(v,U^nv)$ with the ordinary Collatz word $Q_h(n)$. Under uniform time their mutual information in bits is exactly
+$$
+                 1-\ell^{-84}.
+$$
+On the rectangular report quotient the answer is $1-\ell^{-24}$. If only the final state $U^nv$ is revealed, the mutual information is **zero** for every time distribution, including the actual prime debt. Uniform randomization of the starting state erases every trace of the time from the terminal marginal. [Construction and full character multiplicities](../prime_cycle_surfaces_20261207/BRANCHED-CLOCKS.md)
+
+For a marked $v$, let $a$ be its orbit length, a divisor of 18. Observing $U^nv$ determines exactly $n\bmod a$. Uniform time gives $\log_2\gcd(a,2^h)$ shared bits with $Q_h(n)$, hence one or zero according as $a$ is even or odd. The odd-period subspace is $\ker(U^9-I)$, of dimension 78 upstairs and 18 downstairs (the full dimensions are 162 and 42). Averaging over the marked uniform state proves both exponents. This uses the integral classes of order $\ell$, with no splitting field or choice of eigenbasis.
+
+A different observation selects a uniformly random labelled eigenmode after passing to a splitting field. Its eigenphase $e^{2\pi i k n/18}$ here records the cyclic character as a complex phase, marking the chosen embedding of the roots of unity. Keep the selected label. Of the 162 modes, 84 have odd $k$; of the 42 surviving modes, 24 have odd $k$. Select $r\ge1$ modes independently with replacement, and compare two readings, both conditioned on all their labels:
+
+| Observation | Full fixed-set homology | Rectangular quotient |
+|---|---:|---:|
+| All $r$ eigenphases separately | $1-(13/27)^r$ | $1-(3/7)^r$ |
+| One phase on their tensor product | $(1-(-1/27)^r)/2$ | $(1-(-1/7)^r)/2$ |
+
+The separate orbit has even period when at least one of the $r$ labels is odd. In the tensor product the character index is their sum modulo 18; the shared bit survives exactly when their parity XOR is one. Independent sampling yields the two formulas. This is the usual one-bit Nim sum acting on actual character observations. Removing 120 modes increases the chance of detecting the bit in a single named mode from $14/27$ to $4/7$, even though it lowers the detection probability on a uniform marked vector.
+
+All four uniform-time tensor values and both marked-vector values hold up to $o(1)$ for times sampled by the actual prime bill when $2^h=o(Z)$ and $D(Z)\ge cZ^{3/2}$, including the full-eventual-wait booking. For fixed marks, every observed orbit label list is a deterministic quotient of the same 18-phase mark. Its conditional alphabet has at most 18 values. The total variation and conditional-entropy bounds above therefore apply uniformly in the marks and in $r$. Average over the marks, which are independent of the original time selection. These are information statements for the actual positive bill under the cited spectral input.

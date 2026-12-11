@@ -25,6 +25,8 @@ On the Milnor lattice put $1\le k_d<d$. A simultaneous rotation has phase $s=\su
 
 The five-sheet lower bound is attained on standard $61$-spheres for $\ell=37$. Write $F$ for all summands except the 19-power and use as source $F(z)+u^{95}=0$. The map $(z,u)\mapsto(\bar z,\bar u^5)$, with weighted radial normalization, maps to $F(z)+u^{19}=0$. Off the branch it is five-to-one. Its normal winding is $-5=14\bmod19$. The source is standard by the same coprime-axis and smooth criteria, and both actions have the same fixed locus $F=0$. The marking of the independent 37-generator is inverted.
 
+On the 37-fixed locus the map has degree of absolute value five. The integral middle groups are $(\mathbb Z/95)^{162}$ and $(\mathbb Z/19)^{162}$ by the coprime-axis lemma. Poincaré duality gives $f_* f^!=\deg(f)I$, invertible on the target. Thus the map preserves all 19-primary homology and its kernel is precisely $(\mathbb Z/5)^{162}$.
+
 ## The sharp 18-dimensional normal representation on a standard 61-sphere
 
 **PROVED using the classical smooth invariants.** The full affine group $\mathbb F_{19}\rtimes\mathbb F_{19}^\times$ acts smoothly on a standard $61$-sphere so that its translation subgroup fixes an **exotic homotopy $43$-sphere**. Conjugation by a generator of the multiplicative group acts on translations by the actual Snaky and balanced inverse-Collatz multiplier $14=4/3\pmod{19}$. The fixed set has the least possible positive codimension, 18, for a connected invariant fixed component with this normalizer action.
