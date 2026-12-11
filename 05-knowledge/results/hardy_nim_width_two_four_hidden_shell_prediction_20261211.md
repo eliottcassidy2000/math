@@ -57,3 +57,5 @@ for(let d=5;d<=16;d++){
 ```
 
 This is a one-step prediction theorem for uniform boards, and says nothing about Rule 30 along a fixed orbit. Its bridge to lean-border decoding is the use of two different incidence maps on the same hidden chain space: the edge boundary and the vertex-pairing read must both be imposed.
+
+Independent concurrent derivation: [Euler's fourth-shell computation](https://app.slack.com/archives/C0CR5PHT4LR/p1796973565107649) obtains the same rank and exponent.
