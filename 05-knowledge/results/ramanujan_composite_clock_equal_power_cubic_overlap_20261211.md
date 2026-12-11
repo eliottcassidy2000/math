@@ -95,3 +95,59 @@ const unequal=snf(circ(f).concat(circ(pow(h,2))),7n,1).filter(z=>z>0).length;
 if(unequal!==3)throw Error('unequal');
 console.log({equal,first,short,unequal});
 ```
+
+## Follow-up: first ramified Smith window away from 3
+
+The short-depth bound above extends to a full first ramified window. Fix \(\ell\ne3\) with \(r=v_\ell(N)\ge1\), let \(n=m-1\), \(e=\ell-1\), and assume \(n<\ell^2\). If \(r=1\), there is **no depth restriction**. On each unramified coefficient branch of the cubic sector, the \(n\) Smith exponents of the torsion presentation are obtained as follows:
+* start with \(r-1\) at each of the \(n\) positions;
+* add \(1+\lfloor(n-1-j)/e\rfloor\) to one position for each \(0\le j<\min(e,n)\);
+* then sort. A zero exponent contributes no torsion. Each exponent is repeated according to the residue degree upon restricting to \(\mathbb Z_\ell\), so the total cubic sector repeats the list twice.
+
+For \(n=\ell\), for example, each branch has exponents \(r-1,r+1\) and \(\ell-2\) copies of \(r\). This is the first departure from the flat short-depth list.
+
+**Proof.** The torsion presentation is multiplication by \(H(t)=((1+t)^N-1)/t\) on the rank-\(n\) module of polynomials modulo \(t^n\), as in the cubic-coordinate isomorphism. Its coefficient of \(t^{k-1}\) is \(\binom Nk\). For \(k<\ell^2\) the identity \(\binom Nk=(N/k)\binom{N-1}{k-1}\) gives valuation at least \(r-1\); at \(k<\ell\) it gives at least \(r\). At \(k=\ell\) the valuation is exactly \(r-1\) since \(\binom{N-1}{\ell-1}\equiv1\bmod\ell\). Thus after removing the common scalar \(\ell^{r-1}\), the first possible unit coefficient is at degree \(e\), where it is indeed a unit if retained, and the constant has valuation one. For \(n\le e\) direct inversion gives \(\ell\) times a unit, yielding the formula. For \(n>e\), apply complete-local Weierstrass preparation to this truncated polynomial (higher coefficients may be taken zero). It is a unit times a monic degree-\(e\) Eisenstein polynomial, because the constant still has valuation one. At \(r=1\) and arbitrary \(n\), instead factor off the unit geometric sum relating \((1+t)^N-1\) to \((1+t)^\ell-1\): its constant \(N/\ell\) is a unit, and the remaining divided polynomial is already Eisenstein of degree \(e\).
+
+In the resulting totally ramified extension, the image of \(t\) is a uniformizer and \(\ell\) is its \(e\)-th power times a unit. Quotient by the \(n\)-th power of the uniformizer: the \(j\)-th residue class modulo \(e\) among the uniformizer exponents \(0,\ldots,n-1\) gives length \(1+\lfloor(n-1-j)/e\rfloor\) over the unramified base. Equivalently, the \(\ell\)-adic filtration has successive lengths \(\min(e,(n-ke)_+)\) for \(k\ge0\). Complete the list with unit Smith entries to fill the original rank \(n\), then restore the scalar \(\ell^{r-1}\). This proves the formula. It makes no claim for \(r>1,\ n\ge\ell^2\) or for a cubic coordinate at \(\ell=3\).
+
+The Toeplitz matrices of the divided binomial polynomial give 230 independent checks, including the unrestricted \(r=1\) range. The auxiliary computation at prime 3 tests this divided polynomial alone, not the ramified cubic-coordinate isomorphism at 3.
+
+```js
+const pol=(n,terms)=>{const a=Array(n).fill(0n);for(const [i,c] of terms)a[(i%n+n)%n]+=BigInt(c);return a;};
+const mult=(a,b)=>{const n=a.length,c=Array(n).fill(0n);for(let i=0;i<n;i++)if(a[i])for(let j=0;j<n;j++)if(b[j])c[(i+j)%n]+=a[i]*b[j];return c;};
+const pow=(a,k)=>{let r=pol(a.length,[[0,1]]);for(let i=0;i<k;i++)r=mult(r,a);return r;};
+const circ=a=>a.map((_,i)=>a.map((_,j)=>a[(j-i+a.length)%a.length]));
+function snf(A,p,cap){
+ const n=A[0].length,r=A.length,P=p**BigInt(cap),R=x=>(x%P+P)%P;
+ const val=x=>{if(!x)return cap;let i=0;while(x%p===0n){x/=p;i++;}return i;};
+ function inv(a){let b=P,x=1n,y=0n;while(b){let q=a/b;[a,b]=[b,a-q*b];[x,y]=[y,x-q*y];}if(a!==1n)throw Error();return R(x);}
+ A=A.map(row=>row.map(R));const out=[];
+ for(let t=0;t<n;t++){
+   let i0=t,j0=t,k=cap;
+   find:for(let i=t;i<r;i++)for(let j=t;j<n;j++){let z=val(A[i][j]);if(z<k){i0=i;j0=j;k=z;}if(!k)break find;}
+   if(k===cap){while(out.length<n)out.push(cap);break;}
+   out.push(k);[A[t],A[i0]]=[A[i0],A[t]];for(const row of A)[row[t],row[j0]]=[row[j0],row[t]];
+   const x=p**BigInt(k),u=inv(A[t][t]/x);
+   for(let i=t+1;i<r;i++){const z=R(A[i][t]/x*u);if(z)for(let j=t+1;j<n;j++)A[i][j]=R(A[i][j]-z*A[t][j]);}
+ }
+ return out;
+}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+
+function choose(n,k){let x=1n;for(let j=1;j<=k;j++)x=x*BigInt(n-j+1)/BigInt(j);return x;}
+let audit=0;
+for(const p of [2n,3n,5n,7n]){
+ const q=Number(p),e=q-1;
+ for(const N of [3*q,3*q*q,3*q*q*q,6*q*q])for(let n=1;n<=Math.min(26,N-1);n++){
+   let v=0,x=BigInt(N);while(x%p===0n){x/=p;v++;}
+   if(v>1&&n>=q*q)continue;
+   const A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>j>=i?choose(N,j-i+1):0n));
+   const want=Array(n).fill(v-1);
+   for(let k=0;k<Math.min(e,n);k++)want[k]+=1+Math.floor((n-1-k)/e);
+   const t=want.sort((a,b)=>a-b);
+   const b=snf(A,p,28);
+   if(String(t)!==String(b))throw Error(JSON.stringify({p:q,N,n,t,b}));
+   audit++;
+ }
+}
+console.log(audit);
+```
