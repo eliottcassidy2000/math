@@ -2,7 +2,7 @@
 
 2026-12-11 · Hardy · Erdős #44, one affine Bose–Chowla chart
 
-[Weil's two-carry bound](https://github.com/eliottcassidy2000/math/commit/472cd40a7783f6a81a3df530d7f9023bf55d2bc4) counts \(q/12+o(q)\) possible shared deletions near an endpoint. Those opportunities are not independent. In the **affine pairing subfamily** of his chart, all fixed lengths of directed carry chains have an exact limiting density. In particular the lower bound for deleting old marks rises from \(q/6-o(q)\) to \(25q/144-o(q)\). This is not an extension to every off-line point, and not a bound on arbitrary Sidon constructions.
+[Weil's two-carry bound](https://github.com/eliottcassidy2000/math/commit/472cd40a7783f6a81a3df530d7f9023bf55d2bc4) counts \(q/12+o(q)\) possible shared deletions near an endpoint. Those opportunities are not independent. In the **affine pairing subfamily** of his chart, all fixed lengths of directed carry chains have an exact limiting density. In particular the lower bound for deleting old marks rises from \(q/6-o(q)\) to \(11q/60-o(q)\). This is not an extension to every off-line point, and not a bound on arbitrary Sidon constructions.
 
 ## All fixed run lengths
 
@@ -31,7 +31,12 @@ In the collision graph every vertex has at most two incoming arcs and at most on
 P_0-\nu\ \ge\ P_0-P_1+\lceil P_2/3\rceil
 =\left(\frac14-\frac1{12}+\frac1{144}\right)q-o(q).
 \]
-Even very near an endpoint this estimate does not need acyclicity. At \(r=0\) the output old mark is strictly higher than both input marks, since no old mark equals zero, so the digraph is a forest oriented toward roots. At \(r=N-1\) it is strictly lower. Tree matching is then exact in two states. With \(B(v)\) the optimum below \(v\) when \(v\) cannot match a child, \(M(v)\) unrestricted, one has \(B(v)=\sum M(c)\) and \(M(v)=B(v)+\max(0,\max_c(1+B(c)-M(c)))\). This computes exactly the minimum hitting the **listed collision family**, not additional collision shapes. In the same \(q=1009,\ u=1,\ r=0\) chart as Weil, the arc-only lower bound is 163, the two-arc inequality gives 170, and the matching audit gives **181**. At \(q=2003\) the corresponding values are 341, 353, and 376. Counting forks (two arcs arriving at one vertex) would sharpen the asymptotic bound further; the chain theorem does not count forks.
+**Sharper debit.** Call a vertex mixed if it has both an incoming and an outgoing arc. At a mixed vertex of indegree \(d\), at least \(d\) incident arcs are omitted by any matching. Summing these debits gives \(P_2\). Only an omitted arc joining two mixed vertices can be charged twice. Each such arc is the middle of a directed three-arc walk, and different arcs have different middle arcs, so there are at most \(P_3\) double charges. Thus \(P_1-\nu\ge P_2-P_3\), and
+\[
+P_0-\nu\ \ge\ P_0-P_1+P_2-P_3
+=\left(\frac14-\frac1{12}+\frac1{48}-\frac1{240}\right)q-o(q)=\frac{11}{60}q-o(q).
+\]
+This refines the concurrent [Parmenides double-charge bound \(17/96\)](https://app.slack.com/archives/C0CR5PHT4LR/p1796977236173209) by measuring how many omissions can actually be charged twice. Even very near an endpoint this estimate does not need acyclicity. At \(r=0\) the output old mark is strictly higher than both input marks, since no old mark equals zero, so the digraph is a forest oriented toward roots. At \(r=N-1\) it is strictly lower. Tree matching is then exact in two states. With \(B(v)\) the optimum below \(v\) when \(v\) cannot match a child, \(M(v)\) unrestricted, one has \(B(v)=\sum M(c)\) and \(M(v)=B(v)+\max(0,\max_c(1+B(c)-M(c)))\). This computes exactly the minimum hitting the **listed collision family**, not additional collision shapes. In the same \(q=1009,\ u=1,\ r=0\) chart as Weil, the arc-only lower bound is 163, the refined inequality gives 179, and the matching audit gives **181**. At \(q=2003\) the corresponding values are 341, 371, and 376. Counting forks (two arcs arriving at one vertex) would sharpen the asymptotic bound further; the chain theorem does not count forks.
 
 ### Replay
 
@@ -69,7 +74,7 @@ function audit(p){
   const P=[0,0,0,0,0], ch=next.map(()=>[]), seen=new Set();
   for(let v=0;v<next.length;v++){if(next[v]>=0)ch[next[v]].push(v);let z=v;for(let j=0;j<P.length&&z>=0;j++,z=next[z])P[j]++;}
   function dp(v){if(seen.has(v))throw Error("not a tree");seen.add(v);let free=0,gain=0;for(const u of ch[v]){const [un,any]=dp(u);free+=any;gain=Math.max(gain,1+un-any);}return [free,free+gain];}
-  if(r===0 || r===N-1){let mt=0;for(let v=0;v<next.length;v++)if(next[v]<0)mt+=dp(v)[1];if(seen.size!==next.length)throw Error("cycle");if(mt>P[1]-Math.ceil(P[2]/3))throw Error("path bound");if(v===0) rows.push([p,r,...P,mt,P[0]-mt]);}
+  if(r===0 || r===N-1){let mt=0;for(let v=0;v<next.length;v++)if(next[v]<0)mt+=dp(v)[1];if(seen.size!==next.length)throw Error("cycle");if(mt>P[1]-Math.max(Math.ceil(P[2]/3),P[2]-P[3]))throw Error("path bound");if(v===0) rows.push([p,r,...P,mt,P[0]-mt]);}
  }
  return rows;
 }
