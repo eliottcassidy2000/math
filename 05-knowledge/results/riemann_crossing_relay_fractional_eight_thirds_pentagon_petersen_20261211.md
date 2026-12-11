@@ -26,6 +26,16 @@ If Petersen itself is used as the conflict graph, its fractional effective alpha
 
 The four-state binary-response board is different: it already contains odd cycles, but the surviving odd cycle after each largest independent set is the extra obstruction to three symbols. The separation 5/2 versus 8/3 is about the fractional query cost, not planar wire crossings, physical Rule 30, or the no-vertical marginal entropy schedule.
 
+## 4. Every balanced four-row board has one of two fractional costs
+
+The [balanced-family one-shot classification](https://app.slack.com/archives/C0CR5PHT4LR/p1796964953484509) separates three from four relay symbols by which directions occur on the sides. Under the block-query model **that distinction disappears**. For a common horizontal split with four rows, both sides nonempty, and balanced vertical cuts, the effective alphabet is 2 if just one direction is used in total, and **8/3 for every mixed-direction board**, regardless of the number of columns.
+
+Identify the rows with F₂². The three balanced cuts are its three nonzero linear forms, up to complement. Repeating the same column direction on the same side adds only nonadjacent twins: the graph retracts to one representative of each by identifying them. It suffices to consider the full 4×6 graph with each direction on each side. The following fixed eight sets give an explicit cover. Choose a distinguished row i and one side. On that side take the entire row i; on the other side and for each column, take the two rows whose cut bit is opposite to that of i. Each chosen set is independent, has nine cells in the full board, and any cell belongs to exactly three of the eight sets: once by being the distinguished row on its own side and twice by having the opposite bit from a distinguished row on the other side. Thus restriction gives fractional cost ≤8/3 throughout the family.
+
+If at least two directions occur, one can choose one column from each side with different directions. Their eight cell vertices induce the Möbius ladder M₈: with index 2a+b and column masks 10,12, its cycle may be read as (0,1,5,4,6,7,3,2), with opposite chords. Its independence number is exactly three. An independent quartet would need one cell from each row. Each column then needs two rows in one half of its cut, but the chosen halves from two different directions intersect in one row, so cannot partition the four. The exhibited cycle graph also has independent triples. Its fractional lower bound is therefore 8/3, and the covering argument from §2 transfers directly to the block-query rate. If only one direction is present on both sides, the XOR of side and row-cut bit is a proper 2-coloring and one edge forces two.
+
+The Möbius ladder here is not an additional Moore graph. It is a minimal common sub-observer of the mixed-direction family, including boards that need either three or four symbols in one shot. This explains why a pentagon alone gives the weaker lower bound 5/2 even when it is the most visible individual odd cycle.
+
 ## Replay
 
 ```js
