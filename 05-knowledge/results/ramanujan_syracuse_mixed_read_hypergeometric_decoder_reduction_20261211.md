@@ -41,6 +41,8 @@ The typical number of empty binary slots at the original density is about \(3b/4
 
 ## Dense budgets: the conditional height threshold does not fluctuate with the binary pattern
 
+The leading line below was also obtained in [Hadamard's parallel dense guard pass](hadamard_syracuse_typical_mixed_guard_exact_binary_tape_20261211.md), alongside a concurrent seminar derivation of the sparse rate. The exact conditional capacity identity below also gives the constant-offset height statement.
+
 Suppose \(d/k\to1\), \(b/k\to\zeta<2\), and \(s/k\to\gamma\ge0\). The leading mixed threshold is exactly
 \[
  \gamma\log3+\zeta\log2=\log(4/3).
