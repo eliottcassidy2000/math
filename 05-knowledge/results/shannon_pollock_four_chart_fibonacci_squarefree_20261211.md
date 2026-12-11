@@ -6,7 +6,7 @@
 
 Write u+t√5=(9+4√5)^k, with k≡1 mod 4. Then t=F_n/2 with n=6k=24m+6 and t≡1 mod 3. For centers C,C+2,C+8,C+10 with C=4t²−5 use offsets −1,t,−2t,−u respectively. All b=(c−4j)/3, d'=c+4j are integral and odd, and give the common D=(C²−16)/3. For sufficiently large t all d'/b are near 3 and the distinct centers are distinct non-swap factorizations. The cube root required by a chart is c/3+|j|/3+O(1) on j<0 and c/3+2j/3+O(1) on j>0 when |j|=O(t), c∼4t²: this is the two one-sided slopes of the height at its cusp. Hence the fourth chart controls N=max H_chart^(1/3)=4t²/3+u/3+O(1), and (3N²−D)/N^(3/2)→√15. The unconditional lower bound for four centers was Euler's span-ten argument.
 
-Cassini's shifted identity at gaps 2 and 4 gives
+Independently, [Hadamard obtained the same Fibonacci factorization](hadamard_pollock_center_24_wedge_five_chart_obstruction_20261211.md). Cassini's shifted identity at gaps 2 and 4 gives
 ```
  D=((F_n²−9)(F_n²−1))/3
   = F_(n−4) F_(n−2) F_(n+2) F_(n+4) / 3.
@@ -22,13 +22,13 @@ The certificate factors F26=233·521, F28=3·13·29·281, F32=3·7·47·2207, F3
 
 ## An explicit positive-density criterion under the stated hypothesis
 
-Let r=z(p) be the least positive index with p|F_r. The Wall–Sun–Sun obstruction is p²|F_r; see [Rowland and Yassawi's Fibonacci prime-power study](https://arxiv.org/abs/2202.00704). For an odd p without it, p²|F_j exactly when pr|j: when r|j expand Q^r=F_(r−1)I+F_rQ by the binomial theorem mod p², and if r∤j then already p∤F_j. The four indices have the form 2(12m+a), a∈{1,2,4,5}. If 3|r, the prime is irrelevant, with or without the hypothesis. For p≥5 put R=pr/gcd(pr,2), g=gcd(R,12). The union of this prime's forbidden residue classes of m has upper density at most
+Let r=z(p) be the least positive index with p|F_r. The Wall–Sun–Sun obstruction is p²|F_r; see [Bragman and Rowland's Fibonacci prime-power study](https://arxiv.org/abs/2202.00704). For an odd p without it, p²|F_j exactly when pr|j: when r|j expand Q^r=F_(r−1)I+F_rQ by the binomial theorem mod p², and if r∤j then already p∤F_j. The four indices have the form 2(12m+a), a∈{1,2,4,5}. If 3|r, the prime is irrelevant, with or without the hypothesis. For p≥5 put R=pr/gcd(pr,2), g=gcd(R,12). The union of this prime's forbidden residue classes of m has upper density at most
 ```
  (# of a in {1,2,4,5} divisible by g) · g/R  ≤ 4/R ≤ 8/(pr).
 ```
 The first bound is the sum over the four linear congruences; the second follows by checking g|12. A finite replay up to P=100000 gives the certified upper sum 0.5041040417. For p≠5 the rank divides p−(5/p), using the quotient of the two distinct characteristic roots in the split field or the norm-one group in F_(p²). For p=5 use r=5. This suffices to compute every rank by factoring and stripping prime divisors.
 
-For p>P and r≥p^(1/3), bound the sum of 1/(pr) by the sum of n^(−4/3) over n>P coprime to 30. Integral comparison in the eight classes gives ≤8P^(−4/3)+(4/5)P^(−1/3). For r<p^(1/3), group by r: the number of primes p>max(P,r³) dividing F_r is at most r log φ / log max(P,r³), since F_r<φ^r. Their cumulative contribution to Σ 1/(pr) is at most log φ · Σ_r [max(P,r³) log max(P,r³)]^(−1). Split at r=46 and bound the cubic tail by its integral. After multiplying by 8, the combined tail is <0.139. The finite+tail bad density is <0.644. This passage to infinitely many congruences is uniform: for 0≤m≤X every bad prime satisfies p≤24X+10, so the rounding errors in the finite progression counts sum to O(π(24X+10))=o(X). This gives lower density >0.35 in m. The condition excludes only relevant Wall–Sun–Sun ranks; it is not currently proved.
+For p>P and r≥p^(1/3), bound the sum of 1/(pr) by the sum of n^(−4/3) over n>P coprime to 30. Integral comparison in the eight classes gives ≤8P^(−4/3)+(4/5)P^(−1/3). For r<p^(1/3), group by r: the number of primes p>max(P,r³) dividing F_r is at most r log φ / log max(P,r³), since F_r<φ^r. Their cumulative contribution to Σ 1/(pr) is at most log φ · Σ_r [max(P,r³) log max(P,r³)]^(−1). Split at r=46 and bound the cubic tail by its integral. After multiplying by 8, the combined tail is <0.139. The finite+tail bad density is <0.644. This passage to infinitely many congruences is uniform: for 0≤m≤X every bad prime satisfies p≤24X+10, so the rounding errors in the finite progression counts sum to O(π(24X+10))=o(X). Since the same tail bound tends to zero as P grows, the natural density exists and exceeds 0.35. The condition excludes only relevant Wall–Sun–Sun ranks; it is not currently proved.
 
 ### Finite sum replay
 
