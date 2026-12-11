@@ -30,4 +30,4 @@ provided it is a positive integer and is not already one of the three. If it is 
 \]
 The integrality of \(z\) follows from its rationality and the integral expression for its square. This is a necessary equation; it must still satisfy the sign, integrality and squarefree tests of the chart.
 
-For the sharp packet \((\kappa,a_1,a_2,a_3)=(1,1,2,8)\), \(S_1=69,S_2=324,P=16\), and \(\ell_*=69-(81/8)^2=-2121/64<0\). Hence there is no extra half-gap, and Hadamard's positive-density squarefree progression supplies infinitely many isolated four-center packets in every fixed sufficiently wide band.
+For the sharp packet \((\kappa,a_1,a_2,a_3)=(1,1,2,8)\), \(S_1=69,S_2=324,P=16\), and \(\ell_*=69-(81/8)^2=-2145/64<0\). Hence there is no extra half-gap, and Hadamard's positive-density squarefree progression supplies infinitely many isolated four-center packets in every fixed sufficiently wide band.
