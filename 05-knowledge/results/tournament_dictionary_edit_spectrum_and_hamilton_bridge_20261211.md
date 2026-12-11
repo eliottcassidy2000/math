@@ -179,3 +179,7 @@ for(let n=1;n<=5;n++){
 
 - [Exact mod-64 collision](tournament_dictionary_self_converse_hamilton_mod64_witness_20261211.md): palindromic ordinal doubling maps an ordinary packing polynomial to a square and keeps the original polynomial as the mirror-packet read. Two resulting order-24 nodes agree on all seven exact mod-32 counts but differ in the parity of the nonfixed four-collection count. This is a whole-count collision, not merely a marked subdeck.
 - [One-arc strongly connected wrap](tournament_dictionary_one_arc_strong_hamilton_residue_wrap_20261211.md): two anchors and a single reversal turn an ordinal block stack into a strong node. The extra Hamilton paths are an exact product of complementary two-path counts. Padding preserves any fixed dyadic residue without preserving the exact mirror ledger or the component geometry.
+
+### Determinant decks and integral lattice lifts
+
+- [Lift fibers and prime-cover probes](tournament_dictionary_determinant_deck_full_lift_fiber_and_prime_probes_20261211.md): all signed rank-two determinant marks recover the rational configuration and the subgroup index but can lose an entire cyclic integral-lift residue. A Bezout combination reads it in one probe; restricting to individual marked coordinates gives the exact set cover of active primes, with no adaptive savings. Unmarked transitive tournaments retain neither the marks nor the lattice data.
