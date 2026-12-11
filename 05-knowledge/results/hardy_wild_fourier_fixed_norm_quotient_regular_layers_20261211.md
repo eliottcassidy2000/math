@@ -28,3 +28,11 @@ An index downstairs of exact p-adic valuation t<a−1 has stabilizer order p^min
 For each t=0,...,b−1, the downstairs orbits are parametrized by the unit part of the index mod p^c. Indeed V acts on unit parts through the full kernel of reduction to mod p^c at that level. Consequently those φ(p^c) copies of O/p form one **regular** G/V-permutation layer. Summing the layers proves the formula and accounts for all fixed classes missing from the norm. In the short case c≥b it agrees with the monomial-block computation using X^r times simultaneous lower-conductor polynomials; the orbit proof also covers c<b.
 
 The orbit and stabilizer calculation was checked on 24 triples (p,a,b) for p=3,5,7,11, a=2,3,4 and every intermediate b. This reads an action on the quotient, not just totals of Smith factors.
+
+## The other Tate parity
+
+With the same conventions the odd Tate group of the full seam is also explicit:
+
+    Ĥ¹(V,C) ≅ (O/p^b O)[Y]/Φ_(p^c)(Y),
+
+where G/V acts by substitution on Y. The connecting homomorphism through the free lattice B identifies it with Ĥ²(V,A)=A^V/N_V A by cyclic periodicity. The invariant sublattice A^V is exactly the lower-conductor subring on Y=X^(p^b), by Heraclitus's saturated monomial basis. The orbit norm of X^j is zero for p^b∤j: evaluating at any primitive branch gives a geometric sum of a nontrivial p^b-th root of unity. If p^b|j the monomial is invariant and its norm is p^b X^j. Thus N_V A=p^b A^V. Both Tate parities have the same length, but in general their O-module structures differ: the even group is killed by p, the odd one is free over O/p^b of rank φ(p^c). This is another distinction that length alone does not recover.
