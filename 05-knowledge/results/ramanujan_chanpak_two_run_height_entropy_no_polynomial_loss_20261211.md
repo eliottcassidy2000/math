@@ -113,7 +113,10 @@ With d≈(1−eta)n/2, the attainable exponent is
 ## Archive and checks
 
 Euler's variable-run continuation provided the 3/15 A choices and the
-initial phase guard. [March S89c](https://github.com/eliottcassidy2000/math/commit/6285d2044893da2698ee4589a97a1818c4df524a)
+initial phase guard. Parmenides independently obtained the same full
+two-run alphabet and exponential rate by fixing the number of letters.
+The periodic generating function here keeps the entire allowed count
+class, recovering the constant factor instead of a square-root loss. [March S89c](https://github.com/eliottcassidy2000/math/commit/6285d2044893da2698ee4589a97a1818c4df524a)
 distinguished supercritical composition from finite count factors;
 here the exact periodic language is used before taking its growth rate.
 [Flajolet–Sedgewick, V.2.2 and Theorem V.1](https://algo.inria.fr/flajolet/Publications/book.pdf#page=310)
