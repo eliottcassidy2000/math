@@ -25,3 +25,24 @@ Use the [affine section reduction](kaczynski_erdos25_affine_fiber_denominator_an
     (b/β_b(S)) · (δ/Q) · H_(b²(X/Q+1))
 
 through X, where S is the set of c modulo b. Activation at the full original row modulus again ensures δ/Q≥1/X whenever the group contributes; hence the normalized harmonic time is uniformly O(log X) for groups with bill below one. Summable grouped bills can therefore be combined with shared prefix cuts for the remaining rows. This is a larger sufficient class, not a proof of unrestricted Erdős #25.
+
+## Exact numerator-aware optimum on unit-subgroup cosets
+
+[Shannon's witness-specific allocation](https://github.com/eliottcassidy2000/math/commit/f44b3f566f44c23468307cff48d0910c8a8b951c) extends to composite v by charging a **maximum per multiplier**, not a sum over its colliding numerators. Give a source numerator u and multiplier r weight w_(r,u). For every target residue z impose
+
+    Σ_r max_(u∈S : −ru≡z mod v) w_(r,u) ≤ 1,
+
+with empty maxima zero. This is a linear program using one auxiliary upper bound for each (r,z). Its objective is to maximize min_u Σ_r w_(r,u)/r. For a particular integer product and multiplier, the integer quotient and hence its numerator residue are unique, even if that multiplier is a zero divisor mod v. Thus these maximum capacities, followed by the same harmonic transport, are valid. They contain the common-weight scheme for all composite v and agree with the prime witness allocation. The optimum is at most H_v, so the summable-bill argument remains valid.
+
+When S is a coset of any subgroup G of the unit group, no witness-aware improvement is possible. Average the weights over multiplying all numerators and target residues by each member of G; the capacities are convex and invariant, and the minimum harmonic return does not decrease. After averaging w_(r,u) is independent of u. The sets r(−S) are exactly the multiplicative G-orbits of target residues, up to their indexing permutation. Thus multipliers in different orbits have disjoint capacity and in each orbit the best weight is one on its least positive representative. In particular the exact optimum, common or aware, is
+
+    Σ_(G-orbits O in Z/v) 1/min_+(O),
+
+where min_+({0})=v. This specializes to H_v for a singleton coset; for the all-unit coset at a prime p the optimum is 1+1/p. In particular the zero multiplier gives full weight per numerator, not capacity divided by the size of the coset.
+
+For v=p^m and G the units equal to 1 mod p^k, 1≤k≤m, the formula simplifies to
+
+    β = p^(−m) + Σ_(j=0)^(m−1) p^(−j) H*_(p^min(k,m−j)),
+    H*_Y = Σ_(1≤n≤Y, p∤n) 1/n.
+
+Indeed at valuation j the orbit minima are p^j times the reduced residues modulo p^min(k,m−j). In particular β=k log p+O_p(1) uniformly for k≤m. This follows from H*_(p^k)=(1−1/p)k log p+O_p(1) and a geometric summation; the contribution changing the cutoff k to m−j is O_p(1). It gives logarithmic sharing even for p^(m−k) numerators, e.g. v^(3/4) numerators when k is close to m/4. Hence a large grouped discount is not limited to sets of size about √φ(v).
