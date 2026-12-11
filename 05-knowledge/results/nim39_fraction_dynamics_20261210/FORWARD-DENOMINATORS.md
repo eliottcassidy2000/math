@@ -44,3 +44,21 @@ $$
 In particular both are finite almost surely and have infinite mean. The distinction between this pointwise coupling and a finite four-input energy comparison is visible in the same maximizing section. [Complete finite census](SECTION-SEARCH.md) · [Quantitative affine merge time](AFFINE-MERGE-TIME.md)
 
 For the proof the remaining affine slope exponent after $k$ steps is $j+g'_k-g_k$, where $g'_k,g_k$ count the two odd steps along their respective histories. It is zero when the orbits meet. Unequal slopes producing equality at a single point over some fixed cylinders have total probability zero. Thus $g'-g=2$ at merging, and the two words agree thereafter. Their parity bits immediately before their first meeting must differ because $T$ is injective on each parity class. Hence $L$ is the absorption time whose upper and lower tails were proved for this canonical starting offset. In particular $H\le L$ gives the upper tail of $H$. Before the exponent first reaches zero, every mismatched bit is one jump of its absolute value, and every such jump corresponds to a mismatched bit. The embedded jump chain is the ordinary symmetric walk from two up to its first visit to zero. Its first-passage tail is of order $m^{-1/2}$ by the reflection principle. The full edit count dominates that many jumps, giving the lower bound for $H$.
+
+## An adding machine that moves a fixed net number of ones to arbitrarily high bits
+
+**PROVED.** Set $D(x)=(x-2)/9$ and $W=QDQ^{-1}$ on binary parity words. On every width $h\ge1$, $W$ has precisely two cycles of length $2^{h-1}$, one at each first bit. On the inverse limit each is a binary adding machine. On a common full-measure set, every positive iterate $W^n$ changes finitely many bits, introducing exactly $2n$ more ones than it removes. Write $H_n$ for the total number of bits changed. For all $n,m\ge1$,
+$$
+                 \Pr(H_n\le m)\le 2\exp(-2n^2/m).
+$$
+Consequently $\liminf_{n\to\infty} H_n\log n/n^2\ge2$ almost surely. Along $n=2^k$ one has the stronger $\liminf_{k\to\infty} H_{2^k}\log k/4^k\ge2$ almost surely. The returns $W^{2^k}$ nevertheless fix the first $k+1$ bits at **every** input and change the following bit. Here logarithms are natural.
+
+Indeed $4D(x)+1=(4x+1)/9$, so
+$$
+              v_2(D^n(x)-x)=v_2(9^n-1)-2=1+v_2(n).
+$$
+The valuation identity follows by factoring out successive differences of squares, starting at $9-1=8$ and using $9^{2^j}+1=2\bmod 8$. Odd powers preserve this first valuation. The parity map preserves dyadic distance, giving the same exact return law for $W$. At width $h$ this gives full cycles on the two parity classes. Choosing a base word on each class identifies its successive finite rotations compatibly with addition of one on $\mathbb Z_2$.
+
+For each $n$, the associated affine relation has slope $3^{-2n}$ and offset $-(9^n-1)/(4\cdot9^n)$ meeting the canonical denominator condition. At merging the signed excess in the parity words is therefore $2n$. Before first reaching slope zero, the number of disagreed bits is a symmetric-walk first-passage time from $2n$ as above. The reflection principle and the exponential bound on a length-$m$ Rademacher sum give $\Pr(H_n\le m)\le 2e^{-(2n)^2/(2m)}$. For any $c<2$ put $m=\lfloor cn^2/\log n\rfloor$ or, on the powers of two, $m=\lfloor c4^k/\log k\rfloor$. Summability and Borel–Cantelli prove the two assertions. They use one input word throughout; independence between different iterates is unnecessary.
+
+The deterministic net excess already explains why the single-step number of edits cannot be integrable. For every finite width the expected change in the number of ones is zero, by invariance of Haar measure under $W$. Almost surely this difference converges to two. An integrable number of changed bits would permit dominated convergence and give zero instead. The first-passage calculation above quantifies the failure of that bound. This construction supplies an infinite, invertible machine on the same parity words whose finite reductions and finite-edit costs can both be computed.
