@@ -15,6 +15,15 @@ Write v=x+y in the J-positive and J-negative sheets. If two attachments have the
 
 For independent fair orbit signs, U and V are independent weighted sign sums. On a binary attachment at odd order the fixed center always belongs to exactly one of a,b, with coefficient of magnitude 1. Every other orbit has magnitude 2 in the observer dot product. The sum containing the center is always odd and cannot vanish. Condition on that sum. The remaining nonempty sign sum has probability at most 1/2 of any prescribed value (condition on all but one of its signs), including when C=0. So all same-y pairs have at most 1/2 collision, without assuming the status or value of any attachment bit. This uses the odd physical orbit size, not a generic choice of real coefficients.
 
+## The odd transitive two-scalar threshold is sharp
+
+Use odd transitive order 2m+1 and let e_c denote the single fixed center in symmetric-sheet coordinates. Pick i<j among paired orbit indices of the same parity, with k=(i+j)/2. Take a=e_i−e_j and b=e_k−e_c. The attachments with symmetric parts b+a and b−a have the same center and can use an identical antisymmetric part on all unused pairs. They are different modulo common sign. Their constant C vanishes: on paired coordinates the off-diagonal K entries are c_min(i,j) as below, and the center coupling is ℓ_i=2i−1 (the sum of column i of B). Thus the cross term is proportional to
+
+    (K_(i,k)−K_(j,k)) − (ℓ_i−ℓ_j)
+        = 4(i−k) − 2(i−j) = 0.
+
+Equivalently, the first m coordinates of A x on this sheet are B x_pairs+x_c·1, with the second half their signed reflections. For any symmetric observer the b sum is odd, so the two-scalar collision holds exactly when w_i=w_j. For a uniform unordered same-parity pair of a parity block of size s, the equality probability is at least 1/2−O(1/s), uniformly in the observer. Hence any fixed bank has an actual midpoint witness colliding on that fraction of its rows. Discarding the O(m) pairs for which i,j or k hits any additionally prescribed orbit leaves the estimate unchanged; a prescribed center can be respected by a common sign of b. Thus the two-scalar correction ceiling is 1/4+O(1/n) on odd transitive parents, even allowing one known physical bit. The midpoint identity was also checked exactly on 2,135 triples through m=30.
+
 ## Even transitive order: the last obstructing two-by-two supports separate
 
 Every orbit has weight 2. If C≠0, condition on a nonzero U and again the collision probability is at most 1/2. If C=0, a sum on an odd number of orbits never vanishes, a two-orbit sum vanishes with probability 1/2, and one on four or more even orbits at most 3/8. Unless both supports have size two, the probability of U=0 or V=0 is at most 1/2+(3/8)/2=11/16. It is only the two-by-two case, with vanishing cross term, that reaches 3/4 for the quadratic read.
