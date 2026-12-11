@@ -61,7 +61,7 @@ function petals(n,j){
 }
 const small=new Map([4,6,8,10,12].map(n=>[n,dim(n)[1]]));const allowedMiss=[3,7,11,53,57,135,245];
 const done={small:0,petal:0,asym:0,special:0,exceptions:[],next:[]};let maxTrial=0;
-for(let t=0;t<=1347;t++){
+for(let t=0;t<=1911;t++){
  const n=n0(t),j=edges(n,t);if(n<=12){done.small++;if(!small.get(n)[j])done.exceptions.push(t);continue;}
  if(t===135||t===245){if(j!==n-1||n%4!==2)throw Error("wrong polygon exclusion");done.exceptions.push(t);continue;}
  if(t===131||t===375){done.special++;continue;}
