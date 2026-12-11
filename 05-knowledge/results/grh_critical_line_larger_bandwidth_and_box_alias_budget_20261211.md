@@ -38,7 +38,7 @@ Take the [near-linear grid](grh_safe_window_near_linear_mesh_20261211.md), \(P=\
          \int_{-Q/2}^{Q/2}
              (|A_P(y-i\epsilon)|+|A_P'(y-i\epsilon)|)\,dy\ll1.
 \]
-Indeed before rounding, it is the periodization of the shrunken continuum transform on that same line, by the exact alias formula and analytic continuation. The series converges uniformly on a fixed short strip: the inverse-linear weighted tail and the reproducing kernel give \(O((1+|y|)^{-2})\) there, also for the first derivative. Its period \(L^1\) bounds follow by unfolding. Rounding and normalization change these bounds by \(O(P^{-3})\), since the constant coefficient sum error before normalizing is \(O(P^{-4})\), also after one derivative; the mass normalizer itself is \(1+O(P^{-2})\).
+Indeed before rounding, it is the periodization of the shrunken continuum transform on that same line, by the exact alias formula and analytic continuation. The series converges uniformly on a fixed short strip: the inverse-linear weighted tail and the reproducing kernel give \(O((1+|y|)^{-2})\) there, also for the first derivative. Its period \(L^1\) bounds follow by unfolding. Before mass normalization the rounding changes these integrals by \(O(P^{-3})\), since the constant coefficient sum error before normalizing is \(O(P^{-4})\), also after one derivative; the mass normalizer itself is \(1+O(P^{-2})\).
 
 The pointwise quadratic tilted-box comparison and inward reflection bound the excess over the physical raw ordinary-box comparison by a constant times
 \[
