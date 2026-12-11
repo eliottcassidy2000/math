@@ -213,3 +213,7 @@ for(let n=1;n<=5;n++){
 ## Mixed triangle–tetrahedron substitution and address carry
 
 [Exact motif carry and fractal density law](ramanujan_triangle_tetrahedron_fractal_carry_signature_20261211.md): ordinary A000568 outputs of equal-child substitutions by a directed triangle or the strong order-four seed retain their complete level word in either cyclic triangles per n³ or strong four-sets corrected by 3/2 cyclic triangles per n⁴. The correction charges the collided macro triangle, and the two independent address reads have sharp relative exponent 3/2. This is a typed f-splice / g-address realization linked to the archived Pythagorean cut, not an assignment of new meanings to f and g, nor reconstruction from motif counts for arbitrary tournament classes.
+
+## Operation triangle: the trace as a prime-power order read
+
+[Odd prime-power index law](ramanujan_operation_clock_odd_prime_power_index_law_20261211.md): in the (2,2) Gaussian operation chart the norm fixes the length, while the trace loses inversion but retains every specified odd prime-power order loss via a Dickson preimage count. The split and nonsplit carriers give the same finite-dimensional law after one keeps the carrier and 2-part sign. The Kummer lift group supplies independent prime coordinates, unlike the joint residue board of a single marked clone. This is an arithmetic comparison entry, not a statement about ordinary A000568 nodes or a proof of an Artin density.
