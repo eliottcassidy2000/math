@@ -50,6 +50,25 @@ A port relabeling preserves the alternating-cycle signature on two matching laye
 2. [September THM-4446 primitive LRC ten-pack descent](https://github.com/eliottcassidy2000/math/commit/32a2afb93c3038aaca2a23ba7c91a06e9089b9fb): separate families disposed of by a general inequality from truly small exceptional carriers; here the spectral envelope leaves a finite window dominated by pair/triple overlaps.
 3. [October knight torus Hall law and point-stripping](https://github.com/eliottcassidy2000/math/commit/c76dac97681b4ec10300978fff056ac21f246f31): separate cardinality extrema from actual obstruction shapes, retaining orbit multiplicities. Nothing about the torus graph is imported into the matching graph.
 
+
+## Addendum: random failure *after* singleton screening
+
+Combine [Heraclitus's Pareto census](hajos_eight_terminal_hall_pareto_rms_20261211.md) with the [unconditional rare-failure analysis](lagrange_hajos_packet_primitive_hall_and_random_failure_20261211.md). For two independent uniform eight-port inventories of size \(k\), **conditional on all singleton cuts passing**, the remaining failure probability is
+\[
+ \frac{28}{5\sqrt{\pi k}}\left(\frac{24}{49}\right)^k(1+o(1)).
+\]
+The dominant witnesses are the 28 common-edge squares of size \(15\times15\), not the largest nonsingleton cuts by cardinality, \(3\times33\).
+
+For a rectangle of sizes \(s,t\), the two counts are independent \(\operatorname{Bin}(k,s/105)\) and \(\operatorname{Bin}(k,t/105)\). The Chernoff bound for their sum above \(k\) has base
+\[
+ \rho(p,q)=(\sqrt{p(1-q)}+\sqrt{q(1-p)})^2,\qquad p=s/105,\quad q=t/105.
+\]
+It is strictly increasing in each fraction where \(p+q<1\) (write \(p=\sin^2\alpha,q=\sin^2\beta\)). By the exact Pareto list, a nonsingleton cut is dominated by one of \((3,33),(7,21),(15,15)\) or their reverses. The bases at \((3,33)\) and \((7,21)\) are strictly below \(24/49\): their numerators over \(105^2\) are \(3582+2\sqrt{727056}\) and \(2646+2\sqrt{1210104}\), respectively, each less than 5400. Thus all rectangles other than the 28 full \(15\times15\) ones have smaller exponential base, or are singleton tests already excluded.
+
+A fixed common-edge square has both fractions \(1/7\), so the total is \(\operatorname{Bin}(2k,1/7)\). Its central mass at \(k\) is asymptotic to \((24/49)^k/\sqrt{\pi k}\). The successive ratios above the center tend to \(1/6\) at each fixed excess and are bounded by \(1/6\); strictly positive excess sums to another factor \(1/5\).
+
+To justify keeping the full prefactor after screening and summing over 28 stars, the unique relative-entropy minimizer on the closed star-cut violation is uniform within each side and complement, with mass \(1/2\) on the marked family in each inventory. This follows by the chain rule for relative entropy and strict convexity of the binary divergence, or by the explicit binomial tilt with multiplier 6. Every coordinate there is at most \(1/30\), while every Hamilton-neighborhood mass is at least \(33/180\), so **every singleton test has strict slack at that minimizer**. Also the 28 different stars have different entropy minimizers; more explicitly, at the optimizer of one star any other star has mass strictly below \(1/2\) on each inventory. A simultaneous singleton failure or a second star violation therefore has strictly larger minimum relative entropy by compactness. The finite-alphabet method of types makes both effects exponentially smaller. All singleton tests pass with probability tending to one under the original uniform model (the uniform pair has strict slack); conditioning changes no leading factor. This result models the two inventories, not random production of graphs satisfying the Hajós hypotheses.
+
 ## Exact replay
 
 ~~~js
