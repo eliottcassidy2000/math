@@ -3,9 +3,7 @@
 2026-12-11 · Hardy. [The McKay pair](hardy_tournament_star_table_nonisomorphic_collision_20261211.md) agrees on every labeled one-star response. [Kaczynski's two-apex contrast](slack_seminar_chanpak_two_apex_repairs_cayley_star_blindness_20261211.md) also separates this catalog pair, independently of the explicit Cayley-board witness in that note.
 
 Give the first added vertex only old in-neighbor 0 and the second only old in-neighbor 1. Compare the two choices of orientation of their mutual arc. By vertex transitivity, the signed change (first-to-second count minus second-to-first count) is (P(1,0)-P(0,1)), where (P(a,b)) counts ordered two-path covers with first path ending at (a) and second beginning at (b). Exact subset DP modulo 251 gives
-[
-   P(0,1)=58,quad P(1,0)=33,quad H=250 pmod{251}.
-]
+**Modulo 251:** `P(0,1) = 58`, `P(1,0) = 33`, and `H = 250`.
 The contrast is therefore (-25) for the McKay board and (+25) for its converse. The labels and incident star choices are held fixed. This is an explicit two-apex separation, not a claim that the two-apex table always identifies a graph.
 
 ```js
