@@ -15,7 +15,7 @@ void set_deck(int turns, set<Shape> cores) {
   decks[turns].idx = index_cores(cores);
   decks[turns].cores = std::move(cores);
 }
-bool covered(const Shape &a, int turns) {
+bool compute_covered(const Shape &a, int turns) {
   if (decks[turns].cores.empty())
     return false;
   auto &idx = decks[turns].idx;
@@ -29,6 +29,19 @@ bool covered(const Shape &a, int turns) {
       return true;
   }
   return false;
+}
+array<unordered_map<Key, bool, Hash>, 11> cover_cache;
+bool covered(const Shape &a, int turns) {
+  Key k = relative_key(a);
+  auto &cache = cover_cache[turns];
+  auto it = cache.find(k);
+  if (it != cache.end())
+    return it->second;
+  if (cache.size() > 160000)
+    cache.clear();
+  bool result = compute_covered(a, turns);
+  cache.emplace(k, result);
+  return result;
 }
 const array<Shape, 4> urgent = {Shape{0, 1, 2}, Shape{0, 1, 3},
                                 Shape{0, 1, 126}, Shape{0, 1, 127}};
@@ -60,6 +73,81 @@ bool separated_win4(const Shape &a) {
 bool optimistic(const Shape &a, int t) {
   return covered(a, t) || (t == 4 && separated_win4(a));
 }
+// At five turns every live target meets an initial Maker cell. Two such
+// target neighborhoods meet exactly when the old displacement lies in N-N.
+set<int> support_differences;
+void init_support_differences() {
+  set<int> neighborhood;
+  for (const auto &e : offsets)
+    neighborhood.insert(e.begin(), e.end());
+  for (int x : neighborhood)
+    for (int y : neighborhood)
+      support_differences.insert(x - y);
+  assert(neighborhood.size() == 41 && support_differences.size() == 173);
+}
+int detachable_fourth(const Shape &a) {
+  if (a.size() != 4)
+    return unused;
+  for (int z : a) {
+    Shape main;
+    bool close = false;
+    for (int y : a)
+      if (y != z) {
+        main.push_back(y);
+        close |= abs(row(z) - row(y)) <= 6 && abs(col(z) - col(y)) <= 6;
+      }
+    if (close)
+      continue;
+    // No five-turn core containing z can fit. Every promising next cell
+    // must complete a four-cell core on the other three stones.
+    bool joins = any_of(main.begin(), main.end(), [&](int y) {
+      return support_differences.contains(y - z);
+    });
+    if (!joins) {
+      auto choices = move_sites(main, decks[5].idx, 1);
+      joins = any_of(choices.begin(), choices.end(), [&](int x) {
+        return support_differences.contains(x - z);
+      });
+    }
+    if (!joins)
+      return z;
+  }
+  return unused;
+}
+// At seven turns a remote spare can be dropped if every possible winning
+// response finishes the straight core on the other two and leaves the spare
+// removable at six turns. Those two stones cannot win seven turns (deadline
+// nine).
+bool redundant_third(const Shape &a) {
+  if (a.size() != 3 || covered(a, 6))
+    return false;
+  const auto choices = move_sites(a, decks[6].idx, 1, 1);
+  for (int z : a) {
+    Shape pair;
+    for (int y : a)
+      if (y != z)
+        pair.push_back(y);
+    if (any_of(pair.begin(), pair.end(), [&](int y) {
+          return abs(row(z) - row(y)) <= 6 && abs(col(z) - col(y)) <= 6;
+        }))
+      continue;
+    bool removable = true;
+    for (int x : choices) {
+      Shape core = pair;
+      core.push_back(x);
+      Shape child = a;
+      child.push_back(x);
+      sort(child.begin(), child.end());
+      if (canonical(core) != Shape{0, 1, 2} || detachable_fourth(child) != z) {
+        removable = false;
+        break;
+      }
+    }
+    if (removable)
+      return true;
+  }
+  return false;
+}
 vector<Shape> components(const Shape &a) {
   vector<Shape> groups;
   unsigned pending = (1u << a.size()) - 1;
@@ -70,8 +158,8 @@ vector<Shape> components(const Shape &a) {
       for (int i = 0; i < int(a.size()); i++)
         if (s & (1u << i))
           for (int j = 0; j < int(a.size()); j++)
-            if ((pending & (1u << j)) && abs(row(a[i]) - row(a[j])) <= 8 &&
-                abs(col(a[i]) - col(a[j])) <= 8)
+            if ((pending & (1u << j)) &&
+                support_differences.contains(a[i] - a[j]))
               s |= 1u << j;
       if (s == old)
         break;
@@ -113,7 +201,22 @@ const vector<Transition> &transitions(const Shape &a, int t) {
   Shape X;
   if (t >= 6 && covered(a, t - 1)) {
     assert(t == 6 || t == 7);
-    X = far_neighborhood(a, t == 6 ? 8 : 11);
+    if (t == 6) {
+      set<int> interactive;
+      for (int y : a)
+        for (int d : support_differences)
+          if (!has(a, y + d))
+            interactive.insert(y + d);
+      X.assign(interactive.begin(), interactive.end());
+    } else {
+      for (int x : far_neighborhood(a, 11)) {
+        Shape q = a;
+        q.push_back(x);
+        sort(q.begin(), q.end());
+        if (detachable_fourth(q) != x)
+          X.push_back(x);
+      }
+    }
     X.push_back(PASS);
   } else {
     X = move_sites(a, decks[t - 1].idx, max(1, 6 - t), 1);
@@ -161,6 +264,51 @@ struct AHash {
     return h;
   }
 };
+// Canonicalize both colors under the same lattice isometry. Several
+// orientations of a symmetric Maker set can give different Breaker words.
+struct Frames {
+  Key shape;
+  vector<pair<int, int>> choices;
+};
+unordered_map<Key, Frames, Hash> frame_cache;
+AK marked_key(const Shape &a, const Shape &b, int t) {
+  auto raw = relative_key(a);
+  auto it = frame_cache.find(raw);
+  if (it == frame_cache.end()) {
+    if (frame_cache.size() > 180000)
+      frame_cache.clear();
+    Frames f;
+    for (int s = 0; s < 8; s++) {
+      Shape q;
+      for (int x : a)
+        q.push_back(transform(x - a[0], s));
+      sort(q.begin(), q.end());
+      int origin = q[0];
+      Key k = relative_key(q);
+      if (f.choices.empty() || k < f.shape) {
+        f.shape = k;
+        f.choices.clear();
+      }
+      if (k == f.shape)
+        f.choices.push_back({s, origin});
+    }
+    it = frame_cache.emplace(raw, std::move(f)).first;
+  }
+  AK k;
+  k.t = t;
+  k.a = it->second.shape;
+  k.b.fill(unused);
+  for (auto [s, origin] : it->second.choices) {
+    Key marks;
+    marks.fill(unused);
+    for (size_t j = 0; j < b.size(); j++)
+      marks[j] = transform(b[j] - a[0], s) - origin;
+    sort(marks.begin(), marks.begin() + b.size());
+    if (marks < k.b)
+      k.b = marks;
+  }
+  return k;
+}
 unordered_map<AK, bool, AHash> memo;
 long long queries[11]{};
 int top_t = 0;
@@ -171,6 +319,14 @@ bool core_solve(const Shape &a, int t, const Shape &B) {
     return false;
   if (t < top_t && B.empty())
     return true;
+  if (t == 6 && !B.empty()) {
+    int z = detachable_fourth(a);
+    if (z != unused) {
+      Shape local = a;
+      local.erase(find(local.begin(), local.end(), z));
+      return solve(local, t, B);
+    }
+  }
   if (t >= 5 && optimistic(a, t - 1) && (B.empty() || solve(a, t - 1, B)))
     return true;
   if (t == 4) {
@@ -196,11 +352,14 @@ bool core_solve(const Shape &a, int t, const Shape &B) {
     auto E = residuals(a);
     return wins3_edges(E, B);
   }
-  if (t == 5 && !connected8(a)) {
-    for (auto &part : components(a))
-      if (part.size() >= 4 && solve(part, t, B))
-        return true;
-    return false;
+  if (t == 5) {
+    auto parts = components(a);
+    if (parts.size() > 1) {
+      for (const auto &part : parts)
+        if (part.size() >= 4 && solve(part, t, B))
+          return true;
+      return false;
+    }
   }
   if (t <= 4 && completed(a))
     return true;
@@ -262,7 +421,8 @@ bool solve(const Shape &a, int t, const Shape &input) {
     return false;
   if (t < top_t && input.empty())
     return true;
-  // Earlier blocks outside every surviving continuation are equivalent to passes.
+  // Earlier blocks outside every surviving continuation are equivalent to
+  // passes.
   Shape b;
   if (!input.empty()) {
     const auto &u = future(a, t);
@@ -272,16 +432,22 @@ bool solve(const Shape &a, int t, const Shape &input) {
   }
   sort(b.begin(), b.end());
   b.erase(unique(b.begin(), b.end()), b.end());
-  AK k;
-  k.t = t;
-  k.a = relative_key(a);
-  k.b.fill(unused);
-  for (int i = 0; i < int(b.size()); i++)
-    k.b[i] = b[i] - a[0];
+  AK k = marked_key(a, b, t);
   if (t < top_t || !b.empty()) {
     auto it = memo.find(k);
     if (it != memo.end())
       return it->second;
+    // An actual defense with fewer earlier blocks remains a defense here.
+    if (b.size() >= 2)
+      for (size_t lost = 0; lost < b.size(); ++lost) {
+        AK subset = k;
+        for (size_t j = lost; j + 1 < b.size(); ++j)
+          subset.b[j] = subset.b[j + 1];
+        subset.b[b.size() - 1] = unused;
+        auto prior = memo.find(subset);
+        if (prior != memo.end() && !prior->second)
+          return false;
+      }
   }
   bool f = core_solve(a, t, b);
   if (memo.size() > 1200000)
@@ -289,8 +455,46 @@ bool solve(const Shape &a, int t, const Shape &input) {
   memo.emplace(k, f);
   return f;
 }
+// Extract an explicit opening denial from a losing two- or one-stone root.
+// The first viable child bounds all physical first blocks that can kill it.
+int first_defender(const Shape &a, int t) {
+  const auto &children = transitions(a, t);
+  Shape possible;
+  for (const auto &e : children)
+    if (solve(e.q, t - 1, {})) {
+      possible = future(e.q, t - 1);
+      if (e.x != PASS)
+        possible.push_back(e.x);
+      break;
+    }
+  if (possible.empty()) {
+    int v = 0;
+    while (has(a, v))
+      ++v;
+    return v;
+  }
+  sort(possible.begin(), possible.end(), [&](int b, int c) {
+    auto radius = [&](int x) {
+      return max(abs(row(x) - row(a[0])), abs(col(x) - col(a[0])));
+    };
+    return radius(b) != radius(c) ? radius(b) < radius(c) : b < c;
+  });
+  for (int b : possible)
+    if (!has(a, b)) {
+      bool survives = false;
+      for (const auto &e : children)
+        if (e.x != b && solve(e.q, t - 1, {b})) {
+          survives = true;
+          break;
+        }
+      if (!survives)
+        return b;
+    }
+  throw runtime_error("losing opening has no physical defender");
+}
 int opening_run(int argc, char **argv) {
   init();
+  init_support_differences();
   if (argc < 6)
     return 2;
   top_t = atoi(argv[1]);
@@ -301,14 +505,16 @@ int opening_run(int argc, char **argv) {
   const map<int, map<int, int>> known = {
       {3, {{4, 2}, {5, 28}, {6, 297}, {7, 3614}}},
       {4, {{4, 7}, {5, 152}, {6, 13145}}},
-      {5, {{4, 28}, {5, 687}}}};
+      {5, {{4, 28}, {5, 687}}},
+      {6, {{3, 1}, {4, 159}}}};
   for (auto &[t, wanted] : known) {
+    if (t >= top_t)
+      continue;
     map<int, int> counts;
     for (const auto &c : decks[t].cores)
       counts[c.size()]++;
     if (counts != wanted)
-      throw runtime_error(
-          "complete three-, four- and five-turn catalogues required");
+      throw runtime_error("incomplete Snaky opening catalogue");
   }
   int pos = top_t - 1;
   int max_sites = 10 - top_t;
@@ -362,18 +568,11 @@ int opening_run(int argc, char **argv) {
       }
       if (a.size() <= 3)
         continue;
-      bool isolated = false;
-      for (auto x : a) {
-        bool near = false;
-        for (auto y : a)
-          if (x != y && abs(row(x) - row(y)) <= 11 &&
-              abs(col(x) - col(y)) <= 11)
-            near = true;
-        isolated |= !near;
-      }
-      if (isolated)
+      if (detachable_fourth(a) != unused)
         continue;
     }
+    if (top_t == 7 && redundant_third(a))
+      continue;
     if ((top_t == 7 && a.size() <= 2) || (top_t == 8 && a.size() <= 1))
       continue;
     // At six turns the only smaller core is the straight triple already
@@ -381,6 +580,13 @@ int opening_run(int argc, char **argv) {
     // proper subset at each remaining opening charge.
     if (solve(a, top_t, {}))
       wins.insert(a);
+    else if (top_t >= 8 && (top_t == 9 || argc > pos + 2)) {
+      int b = first_defender(a, top_t);
+      cout << "defend";
+      for (int x : a)
+        cout << " " << x;
+      cout << " block row " << row(b) << " column " << col(b) << "\n";
+    }
   }
   map<int, int> nc, nw;
   for (auto &a : pool)

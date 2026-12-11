@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 
 from check_snaky_eight import OFFSETS, residual_board, touching_one, win_three, win_two
+from check_snaky_nine import forks
 
 
 def masks(edges):
@@ -254,7 +255,7 @@ def diagonal_profile():
     print('Bare and full diagonal have identical first-move blocker profiles')
 
 
-def six_from_four(path):
+def oblique_deletions(path):
     patterns = set()
     for line in Path(path).read_text().splitlines():
         if not line.startswith('W '):
@@ -271,8 +272,29 @@ def six_from_four(path):
             q = tuple((x - axis[0]) // (abs(dx) // g) for x in axis)
             q = min(q, tuple(q[-1] - x for x in reversed(q)))
             patterns.add((tuple(sorted((abs(dx) // g, abs(dy) // g))), q))
+    return patterns
+
+
+def six_from_four(path):
+    patterns = oblique_deletions(path)
     assert patterns == {((1, 1), (0, 1, 2, 3)), ((1, 1), (0, 1, 3, 4))}
     print('Four oblique old stones, six moves', sorted(patterns))
+
+
+def diagonal_words():
+    for n, wanted in [(6, (56, 8, 0)), (7, (108, 19, 1)), (8, (208, 45, 3))]:
+        counts = [0, 0, 0]
+        for word in range(1 << n):
+            runs = [i for i in range(n - 3) if (word >> i) & 15 == 15]
+            score = 0 if not runs else 1 + (runs[-1] - runs[0] >= 3)
+            counts[score] += 1
+        assert tuple(counts) == wanted
+        print(n, 'diagonal bits, scores', counts)
+    six_forks = [q for q in forks() if len(q) == 6]
+    spans = Counter(max(max(Counter(x + s*y for x, y in q).values()) for s in (-1, 1))
+                    for q in six_forks)
+    assert spans == {2: 19}
+    print('Maximum diagonal incidence among six-stone forks', dict(spans))
 
 
 if __name__ == '__main__':
@@ -280,7 +302,12 @@ if __name__ == '__main__':
     line_five()
     diagonal_holes()
     diagonal_profile()
+    diagonal_words()
     if len(sys.argv) >= 2:
         horizontal_lines(sys.argv[1])
     if len(sys.argv) >= 3:
         six_from_four(sys.argv[2])
+    if len(sys.argv) >= 4:
+        patterns = oblique_deletions(sys.argv[3])
+        assert patterns == {((1, 1), (0, 1, 2)), ((1, 1), (0, 1, 3)), ((1, 2), (0, 1, 2))}
+        print('Three oblique old stones, seven moves', sorted(patterns))
