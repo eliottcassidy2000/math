@@ -4,7 +4,7 @@ Let p≡3 mod 4 be prime and d=(p−1)/2. Contract any codimension-two additive 
     r=s(d+2−s),        1≤s≤(d+1)/2,
     (multiplicity of 1,p,p²,p³,0) =
     (r, (p²−1−2r)/2, (p²+3−2r)/2, r−2, 1).
-Every listed profile is realized by actual Paley quotients whenever p^(h/2)>p·2^p. For smaller h this classifies the possible profiles, not necessarily which subspaces realize every one. In the original unnormalized matrix, multiply each nonzero entry of its Smith diagonal by p^((h−3)/2). This extends [Fermat's conference converse](fermat_paley_elliptic_conference_quotient_20261211.md) and [Ramanujan's cubic quotient Smith calculation](tournament_dictionary_paley_elliptic_trace_quotient_smith_powers_20261211.md).
+Every listed profile is realized by actual Paley quotients whenever p^(h/2)>p·2^p. For smaller h this classifies the possible profiles, not necessarily which subspaces realize every one. In the original unnormalized matrix, multiply each nonzero entry of its Smith diagonal by p^((h−3)/2). This extends [Fermat's conference converse](fermat_paley_elliptic_conference_quotient_20261211.md) and [Ramanujan's cubic quotient Smith calculation](tournament_dictionary_paley_elliptic_trace_quotient_smith_powers_20261211.md). Fermat independently obtained the [flat-profile rank-to-Smith rule](fermat_conference_integral_smith_and_nonfield_impostor_20261211.md); the new steps are the rank classification, exact common content, and field realization.
 
 ## 1. The quotient's entire common power of p
 
@@ -37,6 +37,15 @@ The quotient BZ_p^(p²)/BH is cyclic of order p² because the kernel of B is the
 ## 4. Every profile occurs on actual field planes for large odd h
 
 Choose a dual 2-plane spanned by 1 and a∉F_p, with ray representatives 1 and a−t for t∈F_p. Up to the common sign from the Gauss-sum ratio, ε is the quadratic sign pattern on these rays. Given any desired p-bit pattern on a−t, expand its indicator as 2^(−p)∏_t(1+ε_tχ_(p^h)(a−t)). For a outside the prime field this is the exact indicator. Summed over the whole field, the empty term gives q/2^p for q=p^h; the nonempty character sums for a subset S have absolute value at most (|S|−1)√q by the Weil character-sum bound for its squarefree product of distinct linear factors. Removing the p excluded a costs at most p. Thus the number of realizing a is at least q/2^p−(p/2)√q−p, strictly positive under √q>p·2^p. The ray at 1 has positive sign. If necessary multiply the entire dual plane by a nonsquare to flip every sign, which also handles the harmless common Gauss-sum sign and either value at that ray. This realizes every projective conference sign profile in sufficiently large odd extension degree. It does not claim every exact profile occurs for cubic fields.
+
+
+## 5. Exact frequency of the minimum Smith profile
+
+The minimal rank r=d+1 occurs exactly when s=1, equivalently the nonzero form F is a single d-th power of a linear form times a scalar, since one linear differential operator annihilates it. Such a form vanishes on one projective ray j, and on the p others its values have the same absolute residue up to quadratic sign. The odd ray weights in [−p,p] are the unique odd lifts of each nonzero residue. Thus the weight at j is ±p and all p other weights have the same odd absolute value b. The exact norm Σ t_i²=p(p+1) gives b=1. Conversely, for each ray j the four vectors
+    t = ± C^T e_j ± p e_j
+(with signs independent) all occur: take ε=±e_j±C e_j, a sign vector. Hence exactly 4(p+1) sign profiles at any p attain the minimum, even without identifying converse. For p≥7, their unique weight of absolute value p exceeds 2√p, giving a direct exclusion from the cubic Hasse range. For p=3,7,11 an independent enumeration gives 16,32,48 such profiles.
+
+For a fixed p and uniformly chosen a∉F_p in the large-odd-extension construction (with the ray at 1 held fixed), the section-4 character-sum estimate gives uniform sign frequencies in the limit h→∞. Global reversal pairs the two signs on the held ray, so the minimum-profile proportion tends to 4(p+1)/2^(p+1). This describes the marked plane construction, not a distribution assertion under any a priori unmarked-isomorphism quotient.
 
 Replay: all 36 extremal-generator-degree profiles for p=3,7,11,19,23,31,43 by direct derivatives; six full modular Smith checks. Separately recovering the cubic quotient directly as a finite-field signed sum checks the previously reported cubic special case, not the classification of actual small-degree planes.
 
