@@ -63,3 +63,39 @@ If \(s\) is the absolute offset of the smaller-center chart, the center gap two 
  t^2-s^2=(3b-4t-1)/4.
 \]
 The lower bound on \(b\) and \(s^2\ge0\) imply \(t^2\ge3N/4-t/4-O(1)\). Taking the positive root gives \(t\ge(\sqrt3/2)\sqrt N-1/8-O(N^{-1/2})\). Substitute in the deficit: its \(N\)-coefficient is \(-1/4-7(3/4)=-11/2\). In the explicit family \(s=1\), and the second chart sets the height exactly. All three bounds are then equalities to the indicated error. This refines the leading constant also independently obtained in [Euler's parallel calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796950412570949).
+
+## The entire sharp envelope is algebraic
+
+[Euler's third-term argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796950578825269) can be made an exact comparison, with no need to subtract a new asymptotic term at each iteration. For real \(t\) sufficiently large set
+\[
+ b_*(t)=(4t^2+4t-3)/3,\quad
+ N_*(t)=\bigl[b_*^3-3b_*^2t-3b_*t^2+10t^3\bigr]^{1/3},
+ \quad D_*(t)=(16t^4-40t^2+9)/3.
+\]
+For each sufficiently large \(N\) let \(t_*(N)\) be the inverse of the increasing function \(N_*(t)\). Then *every* non-twin coincidence at height at most \(N^3\) satisfies the exact envelope
+\[
+ D\le D_*(t_*(N)).
+\]
+Our squarefree family achieves equality at its heights. Thus this is not merely a formal expansion of the attainable examples.
+
+Indeed outside the competitive band used in the second-term proof, the bound is automatic by its already established leading terms. Inside that band, the large offset is \(-t\), the center gap is two, and \(b\le b_*(t)\), since the other nonzero offset has square at least one. Also \(b\le b_H(N,t)\), the positive cusp solution of \(C(b,-t)=N^3\). The radicand \(D(b,t)=3b^2-8bt\) increases with \(b\) there. For \(t\le t_*(N)\), use \(b\le b_*(t)\) and the increase of \(D_*(t)\). For \(t\ge t_*(N)\), use \(b\le b_H\) and the decrease in \(t\) of \(D(b_H(N,t),t)\): implicit differentiation gives
+\[
+ \partial_t b_H=\frac{b_H^2+2b_Ht-10t^2}{b_H^2-2b_Ht-t^2}
+               =1+O(t/b_H),
+ \qquad
+ \partial_tD(b_H,t)=-2b_H+O(t)<0 .
+\]
+Here all competitors have \(t=(\sqrt3/2)\sqrt N+O(1)\) and \(b_H\asymp N\). The two bounds meet exactly at \(t_*(N)\).
+
+For example, the sharp deficit through the first four orders is
+\[
+ 3N^2-D_*(t_*(N))
+ =\sqrt3\,N^{3/2}-\frac{11}{2}N+
+   \frac{709\sqrt3}{96}\sqrt N-\frac{871}{32}+O(N^{-1/2}).
+\]
+For a reproducible constant-term computation put \(z=1/t\). The cube of \(N_*(t)\) divided by \(64t^6/27\) is
+\[
+ B(z)=1+\tfrac34z-\tfrac{87}{16}z^2+\tfrac5{32}z^3+
+       \tfrac{261}{64}z^4+\tfrac{27}{64}z^5-\tfrac{27}{64}z^6.
+\]
+The constant residual comes from \((16/3)[z^4]B^{2/3}-(8/3)[z^3]B^{1/2}+(22/3)[z^2]B^{1/3}-(709/48)[z]B^{1/6}-3\). The coefficient terms are respectively \(-45/8,-1151/384,-55/4,-709/384\), yielding \(-871/32\). Higher terms follow from the same convergent algebraic expansion near \(z=0\).
