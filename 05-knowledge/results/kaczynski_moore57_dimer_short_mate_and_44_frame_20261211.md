@@ -67,3 +67,14 @@ Each of the two full completers that is low has at least five distinct defect co
 
 For ledger enumeration, apart from the two parents and the four highs, the 50 vertices split as eight common parent neighbors, two full completers, sixteen one-of-each neutrals and twenty-four with no cycle neighbors. A common parent neighbor has no edges to another such neighbor or to the cycle (triangles with a parent are forbidden). The nonedge common-neighbor count with the positive parent forces a full completer, one-of-each neutral, and zero neutral respectively to have \(0,1,2\) neighbors in the parent-common eight-set. These are exact type constraints, not merely spectral tests.
 
+### The eight common neighbors finish the weight-two exclusion
+
+In fact **there is no isolated weight-two dimer at all at or below 289 switches**. Use the above incidence list. At a vertex \(x\) in the common eight-set \(N_*\), and for any high \(p\) on the mate cycle, the common neighbors of the nonedge \(xp\) are one parent and precisely those single-pair neutrals adjacent to \(x\) that also see \(p\). The count is \(2+3Z_{xp}\), so each \(p\) needs at least one such neutral at \(x\). One single-pair neutral meets two of the four highs. Thus every \(x\) needs at least two single-pair neighbors, and there are exactly sixteen such incidences in total. Each \(x\) has exactly two, of complementary types, and exactly six zero-neutrals as its other neighbors besides the two parents.
+
+For two distinct \(x,y\) in \(N_*\), their common neighbors are the two parents and just their shared zero-neutrals: \(N_*\) is independent, neither sees the cycle or the full completers, and singles have only one neighbor in \(N_*\). Every zero-neutral has two distinct neighbors in \(N_*\). Therefore the number of shared zero-neutrals is \(3Z_{xy}\), and summing over \(y\ne x\) gives
+\[
+           \sum_{y\in N_*\setminus\{x\}}Z_{xy}=6/3=2.
+\]
+In graph terms the zero-neutrals would realize a triple cover of a 2-regular weighted graph on the common eight sites. In particular their total defect requirement is at least 16. But all eight sites are low, do not see the four marked highs, and the remaining high weight is at most two. Each additional high can see at most two of these sites by the type rule. Thus \(\sum_{x\in N_*}(Ba)_x\le4\), contradicting \(Z\mathbf 1=12a+Ba\).
+
+So the budget at or below 289 permits only unit isolated dimers, and their surviving interaction components in the present test have size at most three (singletons, edges, and negative triangles).
