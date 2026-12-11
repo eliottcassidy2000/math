@@ -40,3 +40,21 @@ If the minimizing cut is unique, say T, then lambda_u is proportional to 1/u on 
         + (1/(L S)) sum_(r uncovered mod L) log((j_T(r)+1)/j_T(r)).
 
 For U={2,3} the unique cut is U, alpha_*=4/5, and the uncovered residues 1,5 mod 6 both have minimum wrap 1 after reindexing. The constant simplifies to (4 gamma−log 3)/5 = 0.2420500741... . Direct dual minimization at p=101,1009,10007,100003,1000033 gives corrections 0.2500096, 0.2426451, 0.2421300, 0.2420561, 0.2420507, with both prime classes mod 6 represented. Residue dependence can still enter at orders below the constant.
+
+
+### The first residue effect for {2,3}
+
+When the unique minimizing cut is all of U, the finite dual minimizer is exactly lambda_u=(1/u)/S for all sufficiently large p. Near that point all a_u are positive and within a ratio strictly below 2. On any covered residue a direct edge then dominates every wrapped edge, since x<=1 and x+j>=x+1. Thus in that neighborhood the wrapping correction is uniformly Lipschitz in lambda: it is zero on covered residues and a finite maximum of uniformly Lipschitz terms on uncovered residues. The sharp linear gap of alpha times log p now dominates the bounded Lipschitz cost all the way down to distance zero. Outside the neighborhood, the uniform positive gap in alpha already excludes minimizers.
+
+For U={2,3}, the exact eventual minimizer is therefore lambda=(3/5,2/5). Let delta_r in {1,...,6} be the positive representative of p−r mod 6. The direct classes r=2,3,4,6 contribute ordinary sums of 1/z, and the wrapped classes r=1,5 contribute sums of 1/(p+z). An expansion of these progression sums by the harmonic integral with its endpoint correction gives their respective coefficients of 1/p:
+
+    direct r:  (3−delta_r)/6,
+    wrapped r: (3−delta_r)/12 − (r−3)/6.
+
+For example a direct class with m terms has upper digamma argument m+r/6=(p+6−delta_r)/6, and psi(x)=log x−1/(2x)+O(1/x²); in a wrapped class the analogous upper and lower arguments are (2p+6−delta_r)/6 and (p+r)/6. Multiply the coefficients by 6/5 and add the separate zero-target term. This yields the sharper expansion
+
+    beta_p = (4/5) log p + (4 gamma−log 3)/5
+           + [3/5 if p≡1 mod 6; 4/5 if p≡5 mod 6]/p
+           + O(p^(−2)).
+
+Thus the prime residue really can matter, but here the distinction is one order smaller than the constant term.
