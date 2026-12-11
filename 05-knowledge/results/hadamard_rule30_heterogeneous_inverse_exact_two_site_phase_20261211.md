@@ -17,7 +17,7 @@ Opposite parity gives the first branch by the telescoping sign rule. The same-pa
 ```
 r > max(1−x/2, 3−x−1/x).
 ```
-This condition already implies r>1−x. The boundary has its kink at x=2−sqrt(2). For example x=1/5,r=9/10 gives strict same-parity victory even though both free-zero probabilities are ≤1/2 if a=1.
+This condition already implies r>1−x. The boundary has its kink at x=2−sqrt(2). For example x=1/5,r=19/20 gives strict same-parity victory even though both free-zero probabilities are ≤1/2 if a=1.
 
 ## The effect survives at every width, exactly
 
