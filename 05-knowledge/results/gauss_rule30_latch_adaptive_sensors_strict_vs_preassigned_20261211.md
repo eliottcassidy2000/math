@@ -20,7 +20,7 @@ Start each tick with the set of rows consistent with the transcript. On an unrea
 
 The seven-tick exclusion enumerates all 6^7=279,936 complete read-site lists; any list with skipped ticks is dominated by one of these complete lists, because the controller can disregard the extra reads. At tick eight, the five-read exclusion enumerates all binomial(8,5)·6^5=435,456 lists. The same padding argument covers lists with fewer reads. Every successful or excluded pulse decision inside these lists is evaluated adaptively; no pulse sequence is fixed in advance. The implementation uses safe single-row states under full information only as an optional prune, never as a positive certificate for the partial-information game except when all future left bits are forced zero.
 
-At widths 4, 5, and 6, the adaptive recurrence instead lets the next site depend on the current belief. A chosen winning policy is independently executed with the physical cell rule on every distinct allowed successor. This checks 188, 458, and 813 terminal histories respectively (collapsing right inputs that cause identical updates). The width-five policy starts at site 3 and uses only sites 3 and 4: after the first read, its path can choose which to read next. The only minimum panel at that budget is {3,4}.
+At widths 4, 5, and 6, the adaptive recurrence instead lets the next site depend on the current belief. A chosen winning policy is independently executed with the physical cell rule on every distinct allowed successor. This checks 188, 458, and 813 terminal histories respectively (collapsing right inputs that cause identical updates). A separate width-five policy uses only sites 3 and 4, and this is the only minimum available-site panel at that budget.
 
 ~~~js
 function setup(w, fixed=-1){
@@ -47,7 +47,7 @@ function setup(w, fixed=-1){
    const act=(A,reads)=>win(nxt(A,0),h-1,p,reads)||win(nxt(A,1),h-1,p-1,reads);
    let possible=!!act(S,r);
    if(!possible&&r)for(let i=0;i<w&&!possible;i++){
-      if(fixed>=0&&i!==fixed)continue;
+      if(fixed>=0&&!(fixed>>i&1))continue;
       const S1=S&one[i],S0=S&~one[i];
       if(S1&&S0)possible=!!(act(S0,r-1)&&act(S1,r-1));
    }
@@ -58,6 +58,7 @@ function setup(w, fixed=-1){
   const a=(B,k)=>[0,1].find(L=>L<=p&&win(nxt(B,L),h-1,p-L,k));
   const L=a(S,r);if(L!==undefined)return ["wait",L,policy(nxt(S,L),h-1,p-L,r)];
   for(let i=0;i<w;i++){
+    if(fixed>=0&&!(fixed>>i&1))continue;
     const S1=S&one[i],S0=S&~one[i];if(!S1||!S0)continue;
     const a0=a(S0,r-1),a1=a(S1,r-1);
     if(a0!==undefined&&a1!==undefined)return ["read",i+1,a0,policy(nxt(S0,a0),h-1,p-a0,r-1),a1,policy(nxt(S1,a1),h-1,p-a1,r-1)];
@@ -114,5 +115,10 @@ for(const [g,w,T,R,C,n] of [[a,6,7,5,2,813],[b,5,8,4,2,458],[c,4,8,5,2,188]]){
 }
 const at8=a.staticFind(8,2,5);
 check(at8.tries===435456&&at8.found===null,"no preassigned five-tap word at eight");
+for(let panel=1;panel<32;panel++){
+ const size=panel.toString(2).replace(/0/g,"").length;
+ if(size<=2)check(setup(5,panel).get(8,2,4)===(panel===12?1:0),"width-five panel");
+}
+verify(setup(5,12).policy(8,2,4),5,8,4,2);
 console.log({s,at8});
 ~~~
