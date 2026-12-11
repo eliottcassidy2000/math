@@ -145,3 +145,74 @@ if(String(runs.map(r=>r[2].exists))!=="true,true,true,false")throw Error("short 
 }
 
 ```
+
+## Complete finite prefix (independent extension)
+
+[Shannon independently obtained the sharp onset (N=43)](rule30_middle_four_cover_exact_sharp_onset_43_20261211.md). The exact optimum for *every* shorter positive length is now below, so together the prefix and periodic tail decide every clock:
+
+```text
+ 1–14: 1 1 1 2 2 2 3 4 3 4 4 4 5 5
+15–28: 5 5 6 6 5 7 7 6 8 8 7 9 9 8
+29–42: 9 10 9 10 11 10 10 11 11 10 12 12 11 13
+```
+
+Exactly 16 positive lengths are exceptional against the period-19 formula: 1, 2, 4, 5, 7, 10, 11, 14, 17, 20, 23, 26, 29, 36, 39, 42. The full prefix search starts at the certified density lower bound `ceil(5*N/19)`. It uses Shannon’s exact set-cover branching, fixes a selected start at zero by translation, emits one cover at each minimum, and exhausts every smaller tested size. Across the 42 lengths, all feasible and infeasible tests combined used 7,987 counted nonterminal nodes.
+
+The second-cycle certificate above also identifies the full second critical graph: it has just the one 57-cycle after iteratively deleting tight sources and sinks. The printed word is not merely an example of the optimal mean.
+
+```js
+function solve(n,k){
+ const f=(x)=>(x%n+n)%n, B=Array.from({length:n},(_,i)=>1n<<BigInt(i)),U=(1n<<BigInt(n))-1n;
+ const K=[0,7,11,15], T=B.map((_,i)=>K.reduce((a,j)=>a|B[f(i+j)],0n)), A=B.map((_,i)=>K.reduce((a,j)=>a|B[f(i-j)],0n));
+ const loc=new Map(B.map((x,i)=>[x,i]));
+ function ct(x){let r=0;for(;x;x&=x-1n)r++;return r;}
+ let calls=0;const cache=new Map();
+ function go(un,avail,left,S){
+  if(!un)return S;
+  calls++;
+  const total=ct(un);if(!left||total>4*left)return false;
+  let z0=0n,n0=10,m0=-1, pool=[];
+  for(let s=un;s;s&=s-1n){
+   const i=loc.get(s&-s),z=A[i]&avail,t=ct(z);
+   if(!t)return false;
+   pool.push([t,z]);
+   if(t<=n0){
+    let gain=0,m=0;
+    for(let r=z;r;r&=r-1n){const x=ct(T[loc.get(r&-r)]&un);gain+=x;m=Math.max(m,x);}
+    if(t<n0||gain<m0){n0=t;z0=z;m0=gain;}
+   }
+  }
+  if(n0===1){const i=loc.get(z0);return go(un&~T[i],avail&~z0,left-1,S|z0);}
+  pool.sort((a,b)=>a[0]-b[0]);let used=0n,c=0;
+  for(const [,z] of pool)if(!(z&used)){used|=z;if(++c>left)return false;}
+  let q=0;const counts=[0,0,0,0,0];
+  for(let s=avail;s;s&=s-1n){
+    const i=loc.get(s&-s),g=ct(T[i]&un);if(g)counts[g]++;else avail&=~B[i];
+  }
+  for(let j=4,i=left;j&&i;j--){const a=Math.min(i,counts[j]);q+=a*j;i-=a;}
+  if(q<total)return false;
+  const key=(un<<BigInt(n))|avail;
+  if((cache.get(key)??-1)>=left)return false;
+  let order=[];for(let s=z0;s;s&=s-1n){const i=loc.get(s&-s);order.push([i,ct(T[i]&un)]);}
+  order.sort((a,b)=>b[1]-a[1]);
+  for(const [i,_] of order){
+   const x=go(un&~T[i],avail&~B[i],left-1,S|B[i]); if(x!==false)return x;
+   avail&=~B[i];
+  }
+  cache.set(key,left);return false;
+ }
+ const r=go(U&~T[0],U^1n,k-1,1n);return {n,k,calls,result:typeof r==="bigint"?B.map((e,i)=>r&e?i:-1).filter(x=>x>=0):r};
+}
+
+
+const expected=[1,1,1,2,2,2,3,4,3,4,4,4,5,5,5,5,6,6,5,7,7,6,8,8,7,9,9,8,9,10,9,10,11,10,10,11,11,10,12,12,11,13];
+let nodes=0;
+for(let n=1;n<=42;n++){
+ for(let k=Math.ceil(5*n/19);k<=expected[n-1];k++){
+  const a=solve(n,k);nodes+=a.calls;
+  if((a.result!==false)!==(k===expected[n-1]))throw Error("finite prefix");
+ }
+}
+if(nodes!==7987)throw Error("node count");
+console.log({nodes,expected});
+```
