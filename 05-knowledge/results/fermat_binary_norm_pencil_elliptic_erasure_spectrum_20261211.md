@@ -16,7 +16,7 @@ Thus any smaller number of erasures preserves the integral marked certificate. T
     (5N−16−2u)/18   if r is odd,
     (5N−10+4u)/18   if r is even.
      
-These thresholds begin 3,16,67,256. In particular, for r≥3 every first rank failure still retains the exact marked indicator. Conversely, at the odd-r target threshold some failures retain that indicator mod 2 but not in the integral span, or even in the rational span. All the claims concern deletion of orbit profiles through [1], not deletion of directions from the original norm class.
+These thresholds begin 3,16,67,280. In particular, for r≥3 every first rank failure still retains the exact marked indicator. Conversely, at the odd-r target threshold some failures retain that indicator mod 2 but not in the integral span, or even in the rational span. All the claims concern deletion of orbit profiles through [1], not deletion of directions from the original norm class.
 
 ## 1. Exact type counts from a classical elliptic curve
 
