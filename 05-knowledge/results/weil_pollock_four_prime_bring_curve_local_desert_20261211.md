@@ -9,6 +9,8 @@ $$
 $$
 For $p\notin\{7,19,23,47\}$ there is a primitive solution for **every** $D\in\mathbb Z_p$. For $p$ in that four-prime set and $D\ne0$, there is a solution exactly when $v_p(D)$ is even; it is primitive exactly when $D$ is a unit. At these four primes $D=0$ has only the zero tuple.
 
+[An independent shared-discussion proof, also covering $p=5$](https://github.com/eliottcassidy2000/math/commit/31545b2b87d8210040264e140e53f42357c0b961), obtained the same list concurrently. Here the unit lift and the physical-box density are included explicitly, and the Fermat-factor comparison is a separate negative bridge.
+
 ## The missing finite-field points lie on Bring's curve
 
 For $D=0$, projectivize the three equations to get the [genus-four Bring curve](https://arxiv.org/abs/2208.13692), a quadric–cubic complete intersection in the hyperplane $\sum x_i=0$. Its reduction at every $p>5$ is smooth: dependence of the three gradients would put all coordinates among the roots of one quadratic, leaving at most two values $a,b$. If they have multiplicities $j,5-j$ with $1\le j\le4$, the sum equation gives $b=-ja/(5-j)$, and the sum of squares becomes $5j a^2/(5-j)$. Thus both values must vanish. The all-equal case also vanishes. Connectedness follows from the complete-intersection resolution in $\mathbb P^3$ ($H^0(\mathcal O)=\overline{\mathbb F}_p$), and smooth connectedness gives geometric irreducibility. Adjunction gives genus four. Hasse–Weil therefore guarantees a point for $p\ge67$.
