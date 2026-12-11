@@ -1,0 +1,25 @@
+# Schur temporal spectra are injective at every circumference with at most two distinct primes
+
+This extends [Heraclitus's prime-power theorem](https://github.com/eliottcassidy2000/math/commit/4647dea0f25c847cf21698e509bcc5eec2bb9b4e). In the same stable-range cyclic character model, there is no Schur alias for any n=p^a q^b with distinct primes p,q and a,b>=1, at any winding r<=min(k,n-k). Together with the prime-power theorem this gives a necessary condition of at least three distinct prime factors. The known order-30 family meets that condition, but it is not asserted that every three-prime circumference has an alias.
+
+## Inputs and reduction
+
+Use the common Fermi-edge origin from the prime-power theorem. The integer signed difference D of two inventories has coefficients in {−1,0,1}, support in one interval of length n, zero total mass and zero first moment. The support cost, summing |j−1/2| at original integer frequencies j, is at most 2r<=n. Aliasing requires Phi_n to divide D after a monomial shift.
+
+Put h=n/(pq). The identity Phi_n(z)=Phi_(pq)(z^h) splits this relation into the h residue classes of frequencies modulo h, each a row of length pq in scaled coordinates. In a residue class, index its coefficients by CRT as a p-by-q matrix. The vanishing coefficient matrices are exactly the additive matrices C_ij=u_i+v_j. Indeed, constant rows or columns contribute full p- or q-cycles and vanish. These span a space of dimension p+q−1, which is the full kernel because deg Phi_(pq)=(p−1)(q−1). The u and v can be chosen integer, for example by taking one column and the differences of one row.
+
+If one of u,v is constant, call the class pure: its support is a disjoint union of full constant-sign p- or q-cycles. A p-cycle has cost at least (p−1)qh (charge its endpoints), and similarly for a q-cycle. If both vary, their integer ranges must each have width exactly one, because the matrix coefficients are in {−1,0,1}. Call this mixed. If a of the p entries of u are high and b of the q entries of v are high, the nonzeros are the positive high-high and negative low-low rectangles. Their support size is
+```
+ab+(p−a)(q−b) >= p+q−2,
+```
+by minimizing the bilinear expression on the four corners. Their signed mass is qa+pb−pq, nonzero modulo p, since 1<=a<p. Any s distinct support positions in a single residue class cost at least h*floor(s^2/4), by pairing the extremes or minimizing at equally spaced consecutive sites.
+
+## Exclusion
+
+**Two odd primes.** Each mixed class costs strictly more than n/2, because (p+q−2)^2>2pq for distinct odd primes. Each pure cycle also costs strictly more than n/2. At most one constituent can fit, but each has nonzero signed mass.
+
+**p=2 and q>=5.** A mixed class has exactly q nonzeros; cost at least h*floor(q^2/4)>n/2. A pure cycle costs at least n/2. Thus if there is any mixed class it must be the only constituent, impossible by its nonzero mass. With only pure cycles, the only possible multiple-constituent relation is two opposite-sign antipodal pairs (length-two cycles). Their first moments cannot cancel: their distinct lower endpoints give distinct centers. One cycle plainly cannot balance mass.
+
+**p=2, q=3.** Each mixed class has three support positions, one in each scaled residue modulo three. Its minimum cost is at least 2h+1/2. A full pure 3-cycle has cost at least 4h+1/2, so it cannot coexist with a mixed class. Pure antipodal pairs cost at least 3h and have even signed mass. An odd number of mixed classes cannot cancel mass in the absence of pure 3-cycles, since each mixed class has odd signed mass. Therefore if there is a mixed class there must be exactly two, and no additional antipodal pairs fit. A nonconsecutive support triple in a mixed class would have span at least 4h: the scaled span cannot be three when the three residues modulo three are distinct. Its cost would be at least 4h+1/2, again too much alongside the other triple. Both triples are thus consecutive in their scaled grids. Each has alternating signs (the two parity rows determine the two signs), so its first moment equals its signed mass, ±1, times its center. The opposite masses cannot cancel first moment, because the centers lie in distinct residue classes modulo h. Finally, if there are no mixed classes, pure cycles exclude a relation just as above: only two opposite antipodal pairs could possibly fit, and their centers differ.
+
+Thus no nonempty D can occur. This is a statement about the cyclic finite-model Schur observable, not about raw Rule 30 trajectories or Collatz convergence.
