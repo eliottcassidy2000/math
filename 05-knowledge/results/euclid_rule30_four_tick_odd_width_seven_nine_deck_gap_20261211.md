@@ -8,7 +8,7 @@ December 11, 2026. This extends [Hardy's four-tick winding test](https://github.
 
 In particular the time-shift-by-four invariant minimum is **16 at 7×8 and 20 at 9×8**; unrestricted minima are **15 and 19**, by [Littlewood's contractible eight-tick patch](https://github.com/eliottcassidy2000/math/blob/8614093717da0624889ffb3c6c011d632a710ed0/05-knowledge/results/littlewood_rule30_five_column_quadrangulation_odd_wrap_20261211.md). No general width exclusion is asserted.
 
-**Also at period 12**, no seven-consecutive-column patch suffices with the specified checkerboard retained on at least eight consecutive untouched columns. The two parity phases of 15×12 took 584,597 and 19,324 exhaustive nodes. Together with Hardy's smaller cases this requires at least eight repair columns in that model. This is not an unrestricted genus bound.
+**Also at period 12**, neither a seven- nor an eight-consecutive-column patch suffices with the specified checkerboard retained on at least eight consecutive untouched columns. The two parity phases of 15×12 took 584,597 and 19,324 exhaustive nodes. The width-eight phases on 17×12 took 531,144 and 560,550 exhaustive nodes. Together with Hardy's smaller cases this requires at least nine repair columns in that model. This is not an unrestricted genus bound.
 
 ## Proof and finite certificate
 
@@ -16,7 +16,7 @@ The base has girth four, 4w vertices and 12w edges, and minimum genus 1+w from H
 
 Deck-invariant rotations descend under the free translation action. A base face with voltage of order j has D/j face lifts. On a genus-minimal base at least two faces have j=r, forcing at least 2(D−D/r) lost faces relative to a no-winding lift. Hardy's one-column rotation has exactly those two and attains the bound. A base with larger genus already starts at least one handle higher, which contributes at least D more handles upstairs even without winding, and cannot beat it. This establishes the formula.
 
-For the restricted twelve-tick test, a lattice square stays within spatial spread two, and a four-step closure trace sees only bounded neighboring columns. When at least eight consecutive checkerboard columns remain, any candidate larger board obtained by adding ordinary column pairs has exactly the same local closure test at the patch as width fifteen (and unchanged bulk faces elsewhere). The two parity origins are exhausted below. This is the same finite-to-stripe argument as Hardy's width-six bound.
+For the restricted twelve-tick test, a lattice square stays within spatial spread two, and a four-step closure trace sees only bounded neighboring columns. When at least eight consecutive checkerboard columns remain, any candidate larger board obtained by adding ordinary column pairs has exactly the same local closure test at the patch as width fifteen for seven changed columns, or seventeen for eight changed columns (and unchanged bulk faces elsewhere). The two parity origins are exhausted below. This is the same finite-to-stripe argument as Hardy's width-six bound.
 
 ## Replay
 
@@ -74,6 +74,8 @@ for(const [w,h,lock,phase,count,nodes] of [
  [9,4,0,0,432,850349],
  [15,12,8,0,1032,584597],
  [15,12,8,1,1020,19324],
+ [17,12,9,0,1188,531144],
+ [17,12,9,1,1188,560550],
 ]){
  const r=solve(w,h,{cap:1000000,lock,phase});
  if(r.rot||r.count!==count||r.nodes!==nodes)throw Error(JSON.stringify(r));
