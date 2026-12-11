@@ -4,7 +4,7 @@ Extends [Lagrange's exact onset staircase](https://github.com/eliottcassidy2000/
 
 Let ε be the smallest inverse parameter and (k\ge1) the forward power. Set (c=1-1/p), (L(n)=\sum_{j=1}^n p^{v_p(j)}), and let (N_*) be the unrestricted optimal onset from Lagrange. If (N_*=1), put μ=1. Otherwise write (N_*=aB) with (B=p^J), (1\le a<p), and put
 ```
-mu = c J + a B / ((a+1)B-1).
+mu = c J + (a B + c J) / ((a+1)B-1).
 ```
 The **minimum ramification index** is the smallest positive denominator of a reduced rational in the open interval
 ```
@@ -26,4 +26,4 @@ Let ε decrease toward a breakpoint ε_c=(k/\mu=A/Q) from above, with (A/Q) redu
 ```
 For sufficiently small Δ (e.g. Δ<1/Q²), the determinant-one construction is itself exactly optimal, since determinant at least two requires a strictly larger denominator.
 
-Example: (p=2,k=1,\varepsilon=6/7+1/1000) gives (N_*=2) and μ=7/6. The optimum requires index **148**, realized with (s=127), since (E>1000/7) and the first determinant-one denominator is (E\equiv1\pmod7). Determinant at least two would require (E>2000/7). This is a sharp cost of finite approximation, not a classical analytic point for the complete convergence conditions or a decision about the Tate line.
+Example: (p=2,k=1,\varepsilon=3/4+1/1000) gives (N_*=2) and μ=4/3. The optimum requires index **251**, realized with (s=188), since (E>250) and the first determinant-one denominator is (E\equiv1\pmod4). Determinant at least two would require (E>500). This is a sharp cost of finite approximation, not a classical analytic point for the complete convergence conditions or a decision about the Tate line.
