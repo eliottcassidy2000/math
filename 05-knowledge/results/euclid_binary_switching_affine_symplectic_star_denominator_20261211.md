@@ -32,6 +32,10 @@ For completeness, refinement orbits on a nondegenerate symplectic space are dist
 
 Sharpness holds already among representatives **fixed by every translation**, namely the quadratic refinements of B on the whole V. Their two G-orbits have sizes 2^(n−1)(2^n−1) and 2^(n−1)(2^n+1), whose gcd is exactly 2^(n−1). Signed Bézout weights attain it. This argument is about natural marked insertion, not torsion in the unmarked deletion Smith map.
 
+## The smallest orbit is exactly the smaller refinement orbit
+
+The smallest star orbit has size (2^{n-1}(2^n-1)), attained only by translation-invariant refinements of the smaller Arf class. If Q is zero then the translation orbit alone has size (2^{2n}). If Q is nonzero and proper with nonzero radical, of dimension r, its symplectic orbit maps onto the isotropic r-subspaces. Their number is at least (2^{2n}-1): count incidences with lines, using that each line extends to at least (prod_{i=1}^{r-1}(2^i+1)ge 2^r-1) such subspaces by fixing a symplectic quotient of rank (2(r-1)) and taking its Lagrangians. If Q is nondegenerate of dimension 2s strictly between 0 and 2n, its orbit size is (2^{2s(n-s)}{n\brack s}_4ge 2^{4s(n-s)}ge 2^{2n}), by the symplectic order formula and the Gaussian product. Thus every nontranslation-invariant orbit is strictly larger than the smaller refinement orbit (n=1 included). This distinguishes the minimal orbit size from the signed augmentation gcd.
+
 ## Replay
 
 ```js
