@@ -644,7 +644,11 @@ int four_run(int argc, char **argv) {
   return 0;
 }
 
+#include "snaky_ten_marked.hpp"
+
 int main(int argc, char **argv) {
+  if (argc > 1 && std::string(argv[1]) == "--five")
+    return snaky_marked::five_run(argc - 1, argv + 1);
   if (argc > 1 && std::string(argv[1]) == "--four")
     return four_run(argc - 1, argv + 1);
   return three_run(argc, argv);
