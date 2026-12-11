@@ -65,3 +65,49 @@ for(const T of [2,3]){
 if(coeff.join(",")!=="4,4")throw Error("top");
 console.log({checked,coeff});
 ```
+
+## Sharp first-tick contrast modulo three
+
+There is a **strong nine-vertex** one-apex mod-three gate for one tick. Use the block-mask conventions of [Euclid](https://github.com/eliottcassidy2000/math/blob/a14842e600a7582e32dfc7b7bf3e6ae8e8aab29a/05-knowledge/results/euclid_rule30_marked_hamilton_residue_gates_20261211.md): block sizes (2,2,4), local masks 0→1 in each block, apex ports (1,1,10), and cyclic quotient mask 2. In each block the switch is a consecutive transitive swap, preserving all path-cover counts. The directed three-cycle between nonempty blocks is strong, and the apex has a neighbor in both directions. With X as the low index bit, the exact counts are
+```
+2073, 2131, 2131, 2205, 1811, 1863, 1855, 1923
+``
+The residue test H≠0 mod 3 reads X XOR (Y OR Z). The witness is minimal in this single-flip, three-block, one-apex model, by [Heraclitus's full exclusion through eight vertices](heraclitus_rule30_hamilton_residue_minimal_seven_eight_gate_20261211.md), which allows any residue decoder. The depth obstruction above then separates one tick from every T≥2 even if arbitrarily many ordinary vertices are allowed, as long as there remains only one exceptional apex and one mod-three read.
+
+```js
+
+function count(n,r){
+ const N=1<<n,dp=new Float64Array(N*n);for(let i=0;i<n;i++)dp[(1<<i)*n+i]=1;
+ for(let s=1;s<N;s++)for(let i=0;i<n;i++)if(s>>i&1){let d=dp[s*n+i];if(!d)continue;for(let u=r[i]&~s;u;u&=u-1){let a=u&-u,j=31-Math.clz32(a);dp[(s|a)*n+j]+=d;}}
+ let a=0;for(let i=0;i<n;i++)a+=dp[(N-1)*n+i];return a;
+}
+function board(sizes,masks,ports,quo){
+ const N=sizes.reduce((a,b)=>a+b,0)+1,r=Array(N).fill(0),st=[0,sizes[0],sizes[0]+sizes[1]];
+ function arc(a,b,f){if(f)r[a]|=1<<b;else r[b]|=1<<a;}
+ for(let h=0;h<3;h++)for(let i=0,k=0;i<sizes[h];i++){
+  arc(N-1,st[h]+i,ports[h]>>i&1);
+  for(let j=i+1;j<sizes[h];j++,k++)arc(st[h]+i,st[h]+j,masks[h]>>k&1);
+ }
+ for(let a=0,u=0;a<3;a++)for(let b=a+1;b<3;b++,u++)for(let i=0;i<sizes[a];i++)for(let j=0;j<sizes[b];j++)arc(st[a]+i,st[b]+j,quo>>u&1);
+ return {N,r};
+}
+function trial(sizes,ps,ports,quo){
+ return Array.from({length:8},(_,x)=>{
+  const z=board(sizes,ps.map((v,i)=>v[x>>i&1]),ports,quo);
+  return count(z.N,z.r);
+ });
+}
+const target=(x,p)=>(x>>p&1)^Number(Boolean(x&(7^(1<<p))));
+const good=(T,p)=>T.every((v,x)=>
+ ((((v-1)>>>1)^((T[0]-1)>>>1))&1)===target(x,p));
+
+const clean=(T,p,M)=>{
+ const seen=Array(M).fill(-1);
+ return T.every((h,x)=>{const r=h%M,y=target(x,p),ok=seen[r]<0||seen[r]===y;seen[r]=y;return ok;});
+};
+
+const exact=trial([2,2,4],[[0,1],[0,1],[0,1]],[1,1,10],2);
+if(exact.join()!=="2073,2131,2131,2205,1811,1863,1855,1923" ||
+   !exact.every((h,i)=>Number(h%3!==0)===target(i,0)))throw Error("mod-three gate");
+console.log(exact);
+```
