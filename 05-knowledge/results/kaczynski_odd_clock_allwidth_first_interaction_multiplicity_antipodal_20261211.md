@@ -1,0 +1,23 @@
+# The short interacting odd-clock return has multiplicity \(2^q-3\) at every width
+
+2026-12-11. Resolve the all-width multiplicity at the interaction length isolated by [Euler's five-width census](https://app.slack.com/archives/C0CR5PHT4LR/p1796991598065309). Put \(m=2q+1\ge5,\ D=2q-1,\ H=D+1=2q\). At the critical root \(a\,b\,c_1c_1\ldots c_{q-1}c_{q-1}\,a\), the number of cyclic return words of length \(2D+2=2H\) and defect \(D+1=H\) is exactly
+\[
+ 2^q-3 .
+\]
+**Every one is a first return.** The proof does not yet exclude shorter-cost interacting first returns at arbitrary width, or other lengths at cost \(D+1\). Those exclusions are needed to promote the full crossover statement beyond the checked widths.
+
+## Antipodal splitting is forced
+
+Represent a periodic tape by its successor gap at each labeled time, as in the [two-defect census](kaczynski_odd_sliding_clock_two_defect_exact_pressure_20261211.md). Long means gap \(H\), short means smaller. Since \(q(2H)-(H-1)M=H\), there are \(M=H\) long starts and \(H\) short starts. The mean outgoing gap counts the \(q+1\) infinite paths crossing a cut. Thus the sum of the short gaps is exactly \(2H\), or their sum of extras (each gap minus one) is \(H\).
+
+Long sources jump to their antipodes modulo \(2H\). Thus the set of short destinations is exactly the antipodal translate of the set of short sources. In a double-short antipodal pair both members would have a short predecessor too, producing at least two successive-short adjacencies on the directed paths. Any such adjacency consumes at least \(H-1\) extras (two consecutive gaps sum to at least \(m=H+1\)); two disjoint adjacencies cannot both occur since \(H\ge4\). If the two share a middle gap, that middle extra is at most \(H-2\), and the two inequalities plus total extra \(H\) force precisely the run of gaps \((2,H-1,2)\). The two short destinations inside that run must be the double-short sites: these are the unique two possible short-short adjacencies, since any further would yield disjoint ones. But their difference \(H-1\) is not antipodal. Contradiction. Therefore every antipodal pair has exactly one short and one long start, and every short edge goes from a short to a long start.
+
+## The root leaves one height-two excursion
+
+At time zero the root prescribes a long pair \(0\to H\) and the unit short pairs \(2\to3,4\to5,\ldots,H-2\to H-1\). Its singleton at slot 1 must be a long start: if it were short, its positive gap is at most \(H-1\), so its endpoint would lie inside the root window. Thus the signs in the first half are long at 0 and at every odd slot, short at every other even slot. The antipodal complement gives the other half.
+
+Consider the number of short edges crossing each cut of the periodically lifted line. It increases by one at a short start and decreases by one at a long start. Because antipodal signs are opposite, the sum of the two antipodal cut heights is constant. The mean cut height is one by the total short length \(2H\). Hence the constant is two, and all cut heights are among \(0,1,2\). The two successive long starts at 0,1 force the heights before them to be 2 and 1 respectively. The unit short pairs in the first half are consequently forced by the height-zero separations. There is one remaining big excursion, on the lifted interval \([H,2H+1]\): its short starts are \(H,H+1,H+3,\ldots,2H-1\); its long destinations are \(H+2,H+4,\ldots,2H,2H+1\).
+
+At each of the first \(q\) destinations in the big excursion there are exactly two available unmatched short starts, and at the last destination there is one. This gives \(2^q\) choices before imposing gap \(<H\). The only forbidden jumps are \(H\to2H\), \(H\to2H+1\), and \(H+1\to2H+1\). In the first two cases the initial start survives the first \(q-1\) destinations, forcing all those choices to take the newer start, and the final decision distinguishes the two cases. For the third case the first destination must choose \(H\), then every subsequent choice must take the newer start; again this is one word. These are disjoint, giving exactly \(2^q-3\).
+
+Conversely every remaining choice gives a bijective successor map with short gaps in \([1,H-1]\) and long gaps of length \(H\); the two kinds alternate, so no three vertices of a path fit in one window of \(H+1\) sites. The gap sum gives exactly \(q+1\) paths, yielding the required canonical states. The first window contains precisely the root pairs, with slot 1 remaining singleton. Finally every occurrence of the root would have to start at two consecutive long starts, by the same argument that slot 1 is long. There is only one such start on the period, so all the legal words are first returns.
