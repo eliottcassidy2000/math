@@ -1,0 +1,3 @@
+function gate(K,L){let bnum=L>=0?L:L*(1-2*K), bden=4, cert=null;for(let j=0;j<=K-3;j++)for(let x=1;j+x<=K-2;x++)for(let y=1;j+x+y<=K-1;y++)for(let z=1;j+x+y+z<=K;z++){const d=x+y+z,b=x+z,num=L*L*d*x*y*z+2*L*b-4*L*j*b-4*L*d*x,den=8*b;if(num*bden>bnum*den){bnum=num;bden=den;cert=[j,j+x,j+x+y,j+d];}}return [bnum,bden,cert];}
+const res=[];for(const L of [-6,-2,-1,1,2,6]){let last=0;for(let K=3;K<=53;K++){const [a,b,cert]=gate(K,L), r=Math.min(K%4,4-K%4);const n=L*L*(K*K*K-r*r*K)-32*L*K+32*L+(r===2?64*Math.abs(L):0),d=128;if(a*d!==b*n)last=K;else if(K===53)res.push({L,K,last,cert});}}
+console.log(res);
