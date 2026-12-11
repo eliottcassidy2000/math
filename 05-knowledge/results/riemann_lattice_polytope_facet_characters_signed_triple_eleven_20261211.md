@@ -51,3 +51,9 @@ for(let R=0;R<=160;R++){
   if(R%11===0 && actual[0]-actual[1]!==4*R/11+1)throw Error("amplitude");
 }
 ```
+
+## One erosion destroys every exact leading cancellation phase
+
+For the same board, erode by 0, ±(1,0), ±(0,1). Its exact half-widths in (u,v) are U=R−3 and V=R−7. The order-11 coefficient at scale R is again the sum of the two interval transforms, now D_U(ζ)+D_V(ζ^9), times 2/11. Unlike the original coefficient, it never vanishes in any of the eleven phases, for any primitive ζ.
+
+Indeed, write the two residue count vectors as a constant plus their excess vectors, and pull the second excess vector back by j↦5j. The polynomial whose coefficients are the sum of these two excess vectors vanishes at a primitive eleventh root exactly when the coefficients are all equal: the minimal polynomial is 1+z+…+z^10. Its total coefficient sum modulo 11 is (2U+1)+(2V+1)=4R−18. Hence vanishing could occur only at R≡10 (mod 11). There, U≡7 and V≡3, so the first excess set is {4,5,6,7}, and the second pulled-back excess set is {0,2,4,5,6,7,9}. The coefficient at 4 is two, while at 1 it is zero. Thus there is no cancellation even in the only candidate phase. In particular every primitive order-11 character on the shared normal line has magnitude comparable to R after the first erosion, uniformly in integer R→∞. Without erosion it had an infinite exact zero progression.
