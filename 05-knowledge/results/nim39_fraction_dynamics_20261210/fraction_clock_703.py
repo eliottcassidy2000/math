@@ -1,6 +1,6 @@
 """Sharp ordered fraction clocks for the physical 19-, 37- and 61-markings."""
 from collections import Counter
-from math import lcm
+from math import gcd, lcm
 
 
 def multiplier(i, j, p):
@@ -45,6 +45,14 @@ def main():
                 if height(i,j) <= bound and
                 all(multiplier(i,j,p)==multiplier(2,-1,p) for p in (19,37,61))}
     assert possible == set(triple)
+    assert gcd(3**36 - 2**36, sum(3**(18*j) for j in range(5))) == 61*181
+    assert all(pow(3,18,p) != 1 for p in (61,181))
+    assert pow(2,7,25) == 3 and order(2,25) == 20
+    assert multiplier(38,-37,25) != multiplier(2,-1,25)
+    full_moduli = (19,37,5,13,25,61,181)
+    full_rules = [(-178,-1),(-178,179),(2,-1)]
+    assert run(full_rules,(0,179),full_moduli) == (1,1,178)
+    assert max(height(*v) for v in full_rules) == 3**179
     print('19 and 37: period 18, sharp height', 2**34)
     print('19, 37 and 61: period 90, sharp height', bound, 'firings', (1,33,30,26))
 

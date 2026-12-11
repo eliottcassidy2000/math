@@ -56,3 +56,26 @@ $$
 The first is attained from $3^{17}$ with $(-70,-19),(38,-37),(-34,35),(2,-1)$ in that order. The second is attained from the same start by $(-106,17),(2,-1),(-34,35)$, used once, 87 times and twice, respectively. In particular the previous four-rule height optimum and the absolute peak-register optimum require different choices. Three rules suffice to attain the lower peak.
 
 To bound the peak independently of scheduling, assign a register $(x,y)$ its class $(x\bmod36,y\bmod18,x+y\bmod90)$. Every step adds $(2,-1,1)$, so the 90 successive signatures are necessary on any cycle. Among smooth registers below $2^{106}$ there are **zero** complete signature orbits. At $2^{106}$ there is precisely one. These statements need only enumerate the nonnegative $x,y$ with $2^x3^y$ below the cap. For the remaining tradeoff, the only legal instructions of height strictly below $2^{106}$ are the four from the short program and $(74,17)$. The negative total step and the native rule must both occur. At each ordering of each such subset, follow the first-enabled map on all smooth registers up to $2^{70}3^{36}$, stopping at the first escape, halt, previously processed state or repetition. Across these graphs, every cycle using the native rule has peak at least the displayed cap. The explicit short program reaches it. This exhaustive upper sublevel and the independent lower sublevel certify the entire frontier. [Exact finite replay](fraction_clock_resources.py)
+
+## Exactly two primes can read the missing order-five part of total valuation
+
+**PROVED.** Among all extra prime moduli, exactly **61 and 181** impose precisely the condition $i+j=1\pmod{90}$ on the instructions already marking $4/3$ at 19 and 37. These are the actual hypotenuses of the two upper prime polygons in the tree: $(11,60,61)$ and $(19,180,181)$. The two primes give identical legal fraction sets and therefore the identical sharp resource frontier above. On their own the native multiplier has different orders, 15 and 10. [Prime-leg ray and the solids](../prime_cycle_surfaces_20261207/SHAPE-CLOCK.md#where-the-five-polygons-occur-on-the-actual-primitive-pythagorean-tree)
+
+Indeed on the previously marked coset let the residual extra character be $(a,b)\mapsto (2^{36})^a(3^{18})^b\bmod p$. Its kernel is exactly $2a+b=0\bmod5$ if and only if $3^{18}$ has exact order five and $2^{36}=(3^{18})^2\bmod p$. Necessity follows by testing $(0,1)$ and $(1,-2)$, and these conditions suffice. Euclidean division gives
+$$
+ \gcd\big(3^{36}-2^{36},\,1+3^{18}+3^{36}+3^{54}+3^{72}\big)
+      =11041=61\cdot181 .
+$$
+Both primes pass the order test. The 19/37 marking initially supplied the lattice; neither of the two hypotenuses was imposed in this selection.
+
+### What the five Platonic hypotenuses together measure
+
+**PROVED.** Keep the 19/37 pair and mark all five actual hypotenuses $5,13,25,61,181$ of the prime-leg triangles. The entire seven-modulus requirement reduces to
+$$
+                        i=2\pmod{180},\qquad j=-1\pmod{180}.
+$$
+At 13 both residual generators are one. At 5 the condition is already supplied by 25. The two upper hypotenuses read the same total. At 25, $2$ has order 20 and $3=2^7$; hence $36a+126b=0\pmod{20}$, equivalently $6a+b=0\pmod{10}$. Together with $2a+b=0\pmod5$ this says exactly $5\mid a$ and $10\mid b$, giving the claim. Among the five, the cube's composite hypotenuse is the sole one whose residual read fails to factor through the total $2a+b$: $(i,j)=(2,-1)$ and $(38,-37)$ have the same total but different residues at 25.
+
+The exact least instruction height is $3^{179}$ and the exact least peak register is $2^{178}3^{90}$, attained simultaneously with three priority instructions. Some positive ternary increment is necessary and is at least 179, proving the height lower bound. For the register bound take the 90 consecutive phases whose ternary valuation residues modulo 180 descend from 179 to 90. Their binary valuation residues run through every residue of one parity, including 178 or 179. At that phase the register is at least $2^{178}3^{90}$.
+
+Start from $3^{179}$ and use $(-178,-1),(-178,179),(2,-1)$ in that order. The native step fires 89 times to reach $(178,90)$. The first reset sends it to $(0,89)$; 89 native steps reach $(178,0)$ and the second reset returns it to $(0,179)$. The two native runs increase the register monotonically. This attains both lower bounds and realizes exact native period 180. The five polygon choices therefore determine two independent valuation counters on a positive priority machine, with a different mathematical role for the cube. [Exact integer replay including the gcd](fraction_clock_703.py)
