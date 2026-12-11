@@ -2,6 +2,8 @@
 
 **PROVED, arbitrary residues in a restricted modulus class.** Factor each selected physical modulus as \(m_i=d_iq_i\). The distinct values of \(q_i\) are pairwise coprime, and each is coprime to every \(d_i\); a value \(q\) can repeat across arbitrarily many rows. Suppose the marked cylinders \(C_i=\{x:x\equiv a_i\bmod d_i\}\) in the shared profinite core are laminar (comparable by inclusion or disjoint). Then the activated union has natural density equal to the Haar measure of the unactivated union, for arbitrary singleton residues \(a_i\bmod m_i\) and arbitrary finite thresholds \(T_i\ge m_i\). In particular, the conclusion holds for **any subset of moduli \(\ell^a p\)** with \(\ell\) fixed prime, \(p\ne\ell\) prime, and arbitrary phase per row. This extends the [independent-row stopping cut](erdos25_laminar_core_erdos_20261210.md) and is not a solution of unrestricted [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25).
 
+**Prior scope.** The natural-density corollary for \(\ell^a p\) itself was already covered by the published [bounded-distinct-rank / squarefull-kernel theorem](https://erdosproblems.ai/wiki/research/erdos_25/squarefull_kernel_truncation). The contribution here is the stopping proof for reused private coordinates with no bound on the number of prime factors in a laminar core, and its conditional set-product description.
+
 ## The conditional state
 
 At a shared-core point \(x\), let \(F_q(x)\) be the **set** of residues \(a_i\bmod q\) for the rows with \(q_i=q\) and \(x\in C_i\). By CRT, distinct \(q\)'s still act independently conditional on \(x\). Thus the unactivated survivor measure is
