@@ -1,6 +1,6 @@
 # Sorted scores recover the strong metagraph's boundary distance
 
-**PROVED.** On the ordinary one-arc A000568 edit graph, define \(\kappa(T)\) as the distance to a nonstrong node, with zero allowed. If \(d_1\le\cdots\le d_n\) are the outdegrees, then
+**PROVED.** On the ordinary one-arc A000568 edit graph, for \(n\ge2\) define \(\kappa(T)\) as the distance to a nonstrong node, with zero allowed. If \(d_1\le\cdots\le d_n\) are the outdegrees, then
 \[
  \kappa(T)=\min_{1\le s<n}\left(\sum_{i=1}^s d_i-\binom{s}{2}\right).
 \]
@@ -24,7 +24,7 @@ The circulation weights are a marked continuous lift with an edge-sign projectio
 
 ## A check on the projected Gaussian ensemble
 
-In the projected Gaussian zero-divergence model, all outward oriented currents at a fixed vertex have common pair correlation \(-1/(n-2)\). This follows by projection with the complete-graph Laplacian; their joint Gaussian law, after a common standardization, is exactly the law of iid Gaussians centered by their sample mean and rescaled to unit variance. Thus the one-star score variance is
+In the projected Gaussian zero-divergence model (see also [Cauchy's independent score law](cauchy_stationary_current_permutehedron_and_gaussian_score_20261211.md)), all outward oriented currents at a fixed vertex have common pair correlation \(-1/(n-2)\). This follows by projection with the complete-graph Laplacian; their joint Gaussian law, after a common standardization, is exactly the law of iid Gaussians centered by their sample mean and rescaled to unit variance. Thus the one-star score variance is
 \[
  \frac{n-1}{4}-\frac{(n-1)(n-2)}{2\pi}\arcsin\frac1{n-2},
 \]
