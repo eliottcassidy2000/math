@@ -88,3 +88,19 @@ const want=[5260,6300,7980],got=[17,19,23].map(r=>decodeUnits(210,r).min);
 if(JSON.stringify(got)!==JSON.stringify(want))throw Error(got);
 console.log({local:best,unit:got});
 ```
+
+## Exact doublet and optimal repair consequences at every scale
+
+No alias class has three members. For the signed vector of P on the 30-cycle, the squared norm is 8 and the circular autocorrelations at shifts 0 through 15 are
+```
+8, 0, -3, -2, 0, -2, 3, 2, -1, -2, 1, 0, 0, 0, 0, 0.
+```
+The rest follow by reflection. If two differences from one member of a triple both had shape P up to shift/sign, then their difference having squared norm 8 would require their inner product to be 4. That never occurs: at the same shift the inner product is ±8, at a nontrivial rescaled shift it is at most 3 in magnitude, and at a shift not divisible by n/30 the supports are disjoint. Thus the full classes are singletons or doublets.
+
+Harmonic k separates a doublet exactly when z=exp(2*pi*i*k/30) has order 2,3,5,6,10 or 15: P(z)=(1−z)^2 Phi_30(z). The magnitude is independent of the scale and monomial shift. The largest possible gap over a single repair harmonic is **5**, attained exactly for order 6, including harmonic 5.
+
+Here is a direct check of optimality. Orders 2,3,6 give gaps 4,3,5. Orders 5 and 10 respectively give the two gap magnitudes (5±sqrt(5))/2 and (3/2)(sqrt(5)±1), all below 5. These follow from
+```
+Phi_30(z) = ((1+z^15)(1+z))/((1+z^3)(1+z^5)),
+```
+interpreting ratios at removable zeros (the factor is 3 at primitive order 10 and 5 at primitive order 6). For order 15, write theta=pi*j/15; up to reflection take j=1,2,4,7. Since |cos(5 theta)|=1/2, the gap is 8(1−cos²(theta))/|4 cos²(theta)−3|. For j=1,2, cos²(theta)>23/28 by cos²(theta)>=1−theta² and pi<22/7. For j=4,7, cos²(theta)<1/2<7/12. Each inequality gives a gap strictly below 5 in its respective denominator sign. Thus no other harmonic matches order 6.
