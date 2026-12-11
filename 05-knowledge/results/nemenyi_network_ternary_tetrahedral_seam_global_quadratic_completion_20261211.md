@@ -27,6 +27,16 @@ This is the mod-3 comparison ring, since each V_i is square-zero mod 3 and the e
 
 This recipe accounts for arbitrary seam ranks and cycles, including degenerate restrictions.
 
+## The obstruction can occur without collapsing any marked direction
+
+Use three pieces and identify coordinate planes 12 on edge (1,2), 23 on edge (2,3), and 13 on edge (3,1), matching the corresponding axes. Then W is itself a three-space and every j_i is an isomorphism. Choose ordered bases in the local reference-port coordinates as follows:
+
+    piece 1: e₁, e₂, e₃
+    piece 2: e₁, e₂, e₁−e₃
+    piece 3: e₁, −e₁+e₂, e₃.
+
+For B_i=I+J in the original coordinates, these bases all have diagonal Gram entries 2. Their off-diagonal triples (12,13,23) are respectively (1,1,1), (1,1,0), (2,1,0). The three matched planes pass their local tests. But after all gluing, the first and third chart require different values on the same pair of global directions (1,2). There is no global completion and no factor of nine. Since j_i(V_i)=W, the mod-3 ring is the scalar plus a square-zero three-space, so the exact group is (Z/3)^4. This obstruction is not the collapse mechanism of the signed line cycle.
+
 ## A signed cycle and a many-piece shared seam
 
 Take three pieces in a cycle, one common marked line in each piece, and identify the generators by +1,+1,−1 around the cycle. All paired restrictions agree since either sign preserves the norm. But W identifies a generator with its negative, killing it, so no global completion exists. The remaining two directions per piece have zero internal products mod 3 and commute across pieces, giving D=3³=27; the group is (Z/3)^27. With all signs positive the common line survives and a form does extend. The shared line annihilates all log generators mod 3, while the other directions contribute dimension 3³ by tensoring. This gives D=28 and group Z/9 + (Z/3)^27. Both cycles pass every isolated edge test; the difference is the return sign.
