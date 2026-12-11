@@ -54,7 +54,7 @@ For the bank put \(K=49\cdot121\cdot19\cdot23\cdot47\), \(L=192K\). The followin
  k&56&0&21&73&8&1&38
  \end{array}
 \]
-At modulus 64 only the first eight residues of \(m\) are required; all other \(m\)-checks use the full column modulus. The table is direct polynomial substitution using \(\lfloor n\rfloor=16a^2+16a+4-2ak\) to evaluate the integral \(W\). CRT gives the pair \((5445397252,19614774648)\bmod L\).
+At modulus 64 only \(m\) modulo \(8\) is required; all other \(m\)-checks use the full column modulus. The table is direct polynomial substitution using \(\lfloor n\rfloor=16a^2+16a+4-2ak\) to evaluate the integral \(W\). CRT gives the pair \((5445397252,19614774648)\bmod L\).
 
 Take \(3.2a^{2/3}\le k\le3.8a^{2/3}\). Uniformly \(n\sim16a^2,\ m\sim n^2,\ D\sim8a^2k\), and \(D/m^{2/3}\) lies in a fixed compact subinterval of \((1/2,1)\). The radius is exactly \(R=(n+j)/2=n/2+a+3/4\). Since \(n-\sqrt m=O(a^{2/3})=o(a)\) and \(m^{1/4}\sim4a\), this gives
 \[
@@ -62,7 +62,29 @@ Take \(3.2a^{2/3}\le k\le3.8a^{2/3}\). Uniformly \(n\sim16a^2,\ m\sim n^2,\ D\si
 \]
 For a target interval choose a fixed relative-width band of \(a\asymp X^{1/12}\) such that \((5/6)16^6a^{12}\) stays strictly inside \([X,2X]\). The displayed \(k\) window gives \(\gg X^{1/18}\) choices for each of \(\gg X^{1/12}\) allowed \(a\). These do not collide: center shells are disjoint for large \(m\), so \(N\) determines \(m,D,W\). Uniformly \(W-n^2\sim(7/4)n\) and \(n\) is half-integral, hence \(n=\lfloor\sqrt W\rfloor-1/2\). Then \(W-n^2\) determines \(a>0\) by strict increase, and the formula for \(n\) determines \(k\).
 
-## 3. A small fixed-center consequence and the marked read
+## 3. The next radius term is also sharp
+
+In the original window \(D\asymp m^{2/3}\) with \(D>0\), every nonzero-mismatch witness in the sum-minus-one branch has
+\[
+ R\ \ge\ \frac{\sqrt m}{2}+\frac{m^{1/4}}4+\frac{3D}{8\sqrt m}-O(m^{1/12}),
+\]
+and the construction above attains the right side with \(O(m^{1/12})\) error of either sign.
+
+Here \(R\) is the actual radius; it is enough to work under \(R\le H/2+L_1/4+s\), where \(L_1=\sqrt H\) and \(s=D/H\asymp H^{1/3}\), since otherwise the stated lower bound is automatic. The preceding geometry and the quarter lattice give \(|v|=1/4\). Write the two large positive offsets as \(n/2+h\pm A\) and the two large negatives as \(-n/2+h\pm B\), with \(A,B\ge0\) the physical deviations. Then \(bj=B^2-A^2\), \(b^2+j^2=2(A^2+B^2)\), and \(W-n^2=O(H)\). It follows that
+\[
+ n-H=s/2+O(1),\qquad
+ r:=R-n/2\ \ge \max(h+A,-h+B).
+\]
+If \(v=-1/4\), the exact mismatch identity gives
+\[
+ B^2-A^2=\frac{(m+h)/4+h(D-F(h))}{n}
+         = H/4+O(L_1s).
+\]
+Thus \(B\ge L_1/2-O(s)\). The assumed upper bound on \(r\), together with \(r\ge -h+B\) and \(r\ge h\), forces \(h=L_1/4+O(s)\). Substituting this back gives \(B^2-A^2=H/4+L_1s/4+O(s^2+L_1)\). Hence \(B\ge L_1/2+s/4-O(H^{1/6})\). If \(v=+1/4\), instead \(A^2-B^2=((m+h)/4-h(D-F(h)))/n\); the same argument gives \(h=-L_1/4+O(s)\) and \(A\ge L_1/2+s/4-O(H^{1/6})\). In both cases \(r\ge(A+B)/2\). Combining with \((n-H)/2=s/4+O(1)\) proves the claimed lower bound.
+
+For the explicit family, \(n-H=s/2+O(1)\), and \(s=k/2+O(a^{1/3})\) by the polynomial formulas. Expanding the square root of \(n=16a^2+16a+9/2-2ak\) gives \(L_1/4=a-k/16+O(a^{1/3})\) (the difference between \(\sqrt H\) and \(\sqrt n\) is smaller). Since \(R=n/2+a+3/4\), this is the matching \(3s/8\) term with \(O(a^{1/3})=O(m^{1/12})\) error.
+
+## 4. A small fixed-center consequence and the marked read
 
 If the additive radius allowance is \(O(m^\gamma)\) for \(1/6\le\gamma\le1/4\), with constant \(<1/4\) at the endpoint, the same convex argument puts \(|h|,|b|,|j|=O(m^\gamma)\); below the endpoint mismatch is zero. In the nondegenerate chart \(hbj\ne0\), use \(h=qt,\ b=pt\) and \(q\mid nj\) as in the [all-denominator count](https://github.com/eliottcassidy2000/math/commit/9eece3855d9360949fafc40d6deeeb48e07e76b0). With \(M\le m\le2M\), the possibilities for \(p,q\) are now \(O(M^\gamma/|t|)\), and \(nj/q\) lies in an interval of length \(O(M^{2/3}/|p|)\). The nonzero divisor-product sum bounds the number of center-defect pairs by \(O_\epsilon(M^{2/3+\gamma+\epsilon})\), sharper in this radius range than the unconstrained signed-chart bound. For a fixed center, \(h\ne0,\ bj=0\) gives only \(D=F(h)\); \(h=0\) forces \(bj=0\), so \(W\) is a large square plus one small square. There are only \(O(M^{1/6+\gamma})\) such defects per center in an \(M^{2/3}\) window (count the \(O(M^{1/6})\) nearby large squares, then the small index). The sum-zero branch is not part of this statement.
 
