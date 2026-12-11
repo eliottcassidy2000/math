@@ -45,6 +45,18 @@ The global proof is uniform over the compact allowed parameter intervals; only t
 \]
 This is a power saving for \(\delta<1/16\); at \(\nu=0,\kappa=2\delta\) the incidence hypotheses still hold throughout that range. Here \(I=4/3\) and the fractional saving exponent is \(\min(1/3-4\delta,1/2-8\delta)\). At \(\nu=0,\kappa=5/36\), choose \(\delta\) just below \(1/16\), so clipping gives \(\gamma=2\delta,\ \nu'=5/36-2\delta\). The annulus inequality is \(2\delta+5/24<1/3\), exactly strict for \(\delta<1/16\). This gives \(I\) arbitrarily close to \(95/72\) with a fixed positive exceptional saving. The same argument works for a disjoint translated packing of uniformly comparable cardinality; it does not assert a result for every translate at the finer scale.
 
+## Fixed-count frontier in the unclipped chart
+
+At count exponent \(4/3-2\nu\), take \(\kappa=2\delta+\nu\). The typical-window construction approaches
+\[
+ \kappa_{\rm typ}(\nu)=
+ \begin{cases}
+ 1/8+\nu,&0\le \nu\le1/72,\\
+ 2/15+2\nu/5,&1/72\le\nu<2/9 .
+ \end{cases}
+\]
+Indeed the only active bounds on \(\delta\) are \(1/16\) and \(1/15-3\nu/10\); equate them at \(1/72\). In the every-window range, completion improves the previous [unclipped frontier](kaczynski_pollock_local_bank_exact_parameter_frontier_20261211.md) for \(0\le\nu<1/24\), where one can approach \(1/10+3\nu/5\). Beyond \(1/24\), the older monic-cubic criterion or the annulus constraint is at least as good. These are frontiers of the sufficient inequalities, not upper bounds on the true bank.
+
 **Concurrent completion.** [Cauchy's full prime-power calculation](cauchy_pollock_local_collisions_full_prime_power_completion_20261211.md) independently reaches the same every-window exponent at full defect width and proves a stronger local exponential-sum input. The typical-window bound here uses the shared global collision budget and does not require that additional input.
 
 ## Scope of the checks
