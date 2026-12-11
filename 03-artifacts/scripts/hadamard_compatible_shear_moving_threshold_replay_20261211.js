@@ -1,0 +1,6 @@
+function solve(A,b){let d=1;A=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<4;i++){let j=i;for(let k=i+1;k<4;k++)if(Math.abs(A[k][i])>Math.abs(A[j][i]))j=k;if(j!==i){[A[j],A[i]]=[A[i],A[j]];d=-d;}const u=A[i][i];d*=u;for(let k=i;k<5;k++)A[i][k]/=u;for(let j=0;j<4;j++)if(i!==j){let u=A[j][i];for(let k=i;k<5;k++)A[j][k]-=u*A[i][k];}}return {s:A.map(r=>r[4]),det:d};}
+function fixture(D,lambda,I){const M=I.map((i,k)=>{const s=(-1)**k,r=lambda*i*(i-1);return [1+s*r,i/D+s*(i*(i-1)+r*i/D),s*(1-i),s*i];});const {s:h,det}=solve(M,[1,1,1,1]);const F=([a,z,b,c])=>a*a+(a*z+(a+z/D)*b-a*c)/D;
+const t=1/Math.sqrt(F(h)), [x,z,b,c]=h.map(y=>y*t), grad=[2*x+(z+b-c)/D,x/D+b/(D*D),(x+z/D)/D,-x/D];const dots=M.map((_,i)=>solve(M,M.map((_,j)=>+(i===j))).s.reduce((r,q,j)=>r+q*grad[j],0));
+const mu=I.map(a=>1/I.filter(b=>a!==b).reduce((p,b)=>p*(a-b),1)),S=mu.reduce((s,m)=>s+Math.abs(m),0),delta=I.reduce((p,a,i)=>p*I.slice(i+1).reduce((q,b)=>q*(b-a),1),1);const limit=S**3*delta/12, coefficient=(2/t)**3/(6*Math.abs(det)*dots.reduce((p,a)=>p*a,1));return {D,lambda,I,c:D*(t-1),coefficientWithoutZeta:coefficient,limitWithoutZeta:limit};}
+const checks=[];for(const [lambda,I] of [[3,[0,1,2,3]], [1,[0,2,6,8]], [-1,[0,2,6,8]], [1,[0,2,7,10]],[-1,[0,3,8,10]]])for(const D of [100,1000,10000])checks.push(fixture(D,lambda,I));
+console.log(checks);

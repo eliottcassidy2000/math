@@ -165,3 +165,26 @@ for(let n=1;n<=5;n++){
 - [Rigid Rule 30 row encoder](tournament_dictionary_rule30_rigid_encoder_sixteen_module_ports_20261211.md): 16 vertices are optimal only for the causal strong-module-port template; the quotient order names four identical guards. The separate [single-guard port-fixture threshold](tournament_dictionary_rule30_port_fixture_sharp_error_fraction_20261211.md) allows, asymptotically, exactly a 1/11 fixture-error fraction on top of row payload errors while retaining diameter three. The port role and uncorrupted chronology are load-bearing sidecars.
 
 - [Randomly thinned Rule 30 wiring](tournament_dictionary_rule30_thinned_genus_poisson_gaussian_20261211.md): Poisson first handles and Gaussian sparse genus follow from the eight-site minimal shape and a resampling variance bound. This is topology of an independently retained causal graph, not the tournament edit graph or the dependent live-site process.
+
+### Honeycomb branch switches, chip-firing, and character digits
+
+- [Switch Pfaffian and small-prime critical groups](ramanujan_honeycomb_torus_pfaffian_and_small_prime_critical_groups_20261211.md): on the cubic translation skeleton, one-sided star incidence pairs become the unflipped Laplacian's Schur complement in characteristic two. At odd index all 2-primary factors are elementary, and trivial 2-torsion is equivalent to a nonzero rooted signed census. At 3 the invariant is the affine line section of the character torus (with multiplicities at bad index); a Frobenius digit proves elementary factors at prime-to-3 index. Same-budget nine- and 64-face covers give different groups.
+- [Progression covers at bad primes](ramanujan_honeycomb_progression_wild_smith_clocks_20261211.md): tiny companion clocks recover the higher Smith factors for all widths in the cyclic three-progression cover. The signed two-root Pfaffian does not recover them; uniform subdivision shifts every flow Smith valuation, while unequal chains need a separate weighted read. These are undirected skeleton and marked-switch observables, not A000568 node invariants or an identification with the Hamilton walk.
+
+### Marked blue circuits: topology hidden from the joint law
+
+- [Sharp nonplanar minimal-moment boards](tournament_dictionary_blue_nonplanar_minimal_moment_circuits_20261211.md): the same single parity relation among (m) independent-on-proper-subsets marked triangle-orbit readings fits both planar and nonplanar cubic overlap graphs on (2m-4) nodes. Nonplanarity costs exactly two extra edge traversals in the summed circuit lengths; at that excess a single fourfold edge unfolds into a planar square, giving a projective-plane embedding of the original. The relation law forgets lattice topology and unmarked tournament cycles alike.
+
+### Mirror packing ledgers and the strong-residue lift
+
+- [Exact mod-64 collision](tournament_dictionary_self_converse_hamilton_mod64_witness_20261211.md): palindromic ordinal doubling maps an ordinary packing polynomial to a square and keeps the original polynomial as the mirror-packet read. Two resulting order-24 nodes agree on all seven exact mod-32 counts but differ in the parity of the nonfixed four-collection count. This is a whole-count collision, not merely a marked subdeck.
+- [One-arc strongly connected wrap](tournament_dictionary_one_arc_strong_hamilton_residue_wrap_20261211.md): two anchors and a single reversal turn an ordinal block stack into a strong node. The extra Hamilton paths are an exact product of complementary two-path counts. Padding preserves any fixed dyadic residue without preserving the exact mirror ledger or the component geometry.
+
+### Determinant decks and integral lattice lifts
+
+- [Lift fibers and prime-cover probes](tournament_dictionary_determinant_deck_full_lift_fiber_and_prime_probes_20261211.md): all signed rank-two determinant marks recover the rational configuration and the subgroup index but can lose an entire cyclic integral-lift residue. A Bezout combination reads it in one probe; restricting to individual marked coordinates gives the exact set cover of active primes, with no adaptive savings. Unmarked transitive tournaments retain neither the marks nor the lattice data.
+
+### Strong chambers and score distance to the boundary
+
+- [Sorted scores and vertex-deletion exit cards](tournament_dictionary_strong_edit_boundary_score_and_deletion_cards_20261211.md): the distance to a nonstrong node is the minimum sorted-score prefix deficit. Regular and near-regular nodes maximize it; their nearest nonstrong neighbors are source/sink extensions of specified strong deletion cards. The circulation chamber lift separately gives shortest strong-only routes, not a reconstruction from scores.
+- [Gaussian boundary and its extreme-score subdeck](tournament_dictionary_gaussian_circulation_boundary_gumbel_20261211.md): the absolute maximum score deviation gives the Gumbel distance to a nonstrong node. A fixed number of extremal marked vertices nevertheless carry asymptotically independent fair arcs, independently of their two-tail Poisson heights. This is a property of the Gaussian circulation ensemble, not of uniform strong tournaments or arbitrary marked subsets.
