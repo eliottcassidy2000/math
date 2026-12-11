@@ -7,7 +7,7 @@ There are \(M\) independent equal gamma bins of intensity \(\alpha e^{-z}\,dz/z\
                  \boxed{\quad W_{\rm hyb}
                    =W_{\rm pool}+W_{\rm cap}+o_{\mathbb P}(W_{\rm pool}).\quad}
 \]
-The error is on the **pooled scale**, even if the cap loss is exponentially larger and has stable fluctuations. This sharpens the [hybrid exponent sandwich](kaczynski_golden_storage_hybrid_budget_threshold_20261211.md), and complements the pre-freezing additive tie argument from the seminar.
+The error is on the **pooled scale**, even if the cap loss is exponentially larger and has stable fluctuations. This sharpens the [hybrid exponent sandwich](kaczynski_golden_partial_pooling_sharp_buffer_threshold_20261211.md), and complements the pre-freezing additive tie argument from the seminar.
 
 In the frozen cap regime, write \(a\) for the lower quantile \(M\Pr(\mathrm{Gamma}(n+1,\alpha)\le a)=1\), with rate convention for Gamma. Suppose \(n/\log M\to c_n\), let \(b=\lim a/n\), and suppose \(\kappa=1/b-\alpha\in(0,1)\). If the two scales are calibrated along a sequence of integer caps so that
 \[
@@ -53,3 +53,36 @@ The residual after one such clock \(a+t\) is its first jump and independent late
                     \alpha M e^{a+\gamma} W_{\rm cap}\Rightarrow Z_\kappa .
 \]
 Combining with the pooled law and the additive estimate proves the frozen tie assertion. No independence of the two losses is used: the pooled loss converges to a deterministic scale before this comparison.
+
+## 4. The thinner buffer where additivity starts: a double-exponential crossover
+
+There is a different crossover when the local cap is only slightly larger than \(L\). Suppose \(n-L\gg\sqrt L\) and put
+\[
+             r_L=\mathbb E[(\operatorname{Pois}(L)-n)_+].
+\]
+If \(r_L\to r\in[0,\infty]\), then
+\[
+         \boxed{\qquad
+          \frac{W_{\rm hyb}-W_{\rm cap}}{W_{\rm pool}}
+               \ \xrightarrow{\mathbb P}\ e^{-r/\alpha}.
+         \qquad}
+\]
+Thus the additive statement corresponds to vanishing *mean overflow per bin*, not merely to the probability that one bin overflows tending to zero.
+
+Indeed at the deterministic time \(u_0\) the number of ineligible pooled slots, divided by \(M\), differs from \(r_L\) by \(o_{\mathbb P}(1)\). The independent overflow counts have variances \(O(L^2)\); replacing \(u_0\) by \(U=u_0+o_{\mathbb P}(1)\) changes their sum by at most the number of all arrivals in a vanishing-width window. In any fixed-width window around \(u_0\), the fraction of arrivals that are ineligible tends to zero, since the corresponding Poisson means are \(L+O(1)\) while \(n-L\gg\sqrt L\). Therefore filling the vacated slots takes an additional clock time tending to \(r/\alpha\) when \(r<\infty\), and tending to infinity when \(r=\infty\).
+
+Only eligible mass after that new cutoff contributes to \(W_{\rm hyb}-W_{\rm cap}\). For every fixed shift \(s\), the total mass after \(u_0+s\) is asymptotic in probability to \(\alpha M e^{-\gamma-u_0-s}\) before normalization. Its ineligible part is negligible on this scale: on any fixed further interval this follows from Campbell with \(\Pr(\mathrm{Pois}(L+O(1))\ge n)=o(1)\), and the tail past that interval is bounded by all mass there, then let the interval grow. Squeezing by deterministic cutoffs on both sides of \(u_0+r/\alpha\) proves the formula for finite \(r\), and an upper bound at arbitrarily large fixed shifts proves it for \(r=\infty\).
+
+For an explicit window take \(z_L=(n-L)/\sqrt L\) and assume
+\[
+             z_L^2=\log L-2\log\log L+s+o(1)
+\]
+with fixed \(s\), and \(n>L\). The cap may be rounded to an integer, changing \(z_L^2\) by \(o(1)\). Stirling gives
+\(\Pr(\mathrm{Pois}(L)=n)\sim(2\pi L)^{-1/2}e^{-z_L^2/2}\). For \(j\) of order \(\sqrt L/z_L\), the successive Poisson mass ratios give
+\(\Pr(\mathrm{Pois}(L)=n+j)/\Pr(\mathrm{Pois}(L)=n)\sim e^{-j z_L/\sqrt L}\) uniformly on compact scaled intervals. The ratios are bounded above by a geometric decay at the same rate, since \(L/(n+j)\le L/n\). Summing with weight \(j\) yields
+\[
+ r_L\sim\frac{\sqrt L}{\sqrt{2\pi}\,z_L^2}e^{-z_L^2/2}
+           \longrightarrow \frac{e^{-s/2}}{\sqrt{2\pi}}.
+\]
+Consequently the pooled contribution still left after refilling is the fraction
+\(\exp\{-e^{-s/2}/(\alpha\sqrt{2\pi})\}\). In this window the cap loss itself may dominate the total; the result measures the remaining correction on the exponentially smaller pooled-loss scale. It is not a formula for the fluctuations of the larger cap bill.
