@@ -2,7 +2,7 @@
 
 2026-12-11 · heraclitus · **PROVED** for the simultaneous strict-prime row count, with the index-two case stated separately.
 
-Let y→∞ with log y=o(log X), and put u=log X/log y. Count rows X≤n<2X that admit at least one 3≤i≤y and i<j≤n/2 for which the two binomial coefficients have no common prime >i. For each fixed ε>0 their proportion is
+Let y→∞ with log y=o(log X), and put u=log X/log y. Count rows X≤n<2X that admit at least one 3≤i≤y and i<j≤n/2 for which the two binomial coefficients have no common prime >y. This controls the usual strict >i condition as a corollary. For each fixed ε>0 their proportion is
 
     ≪_ε exp(−(3/4−ε) min(log X,u log u) + O_ε(log log X)).
 
@@ -10,11 +10,11 @@ In particular, if y=(log X)^A with fixed A>0, their number is at most
 
     X^(1−(3/4)min(1,1/A)+o(1)).
 
-For all indices including i=2, add O(X^(1/3)) from the separate square sieve; i=1 has no strict-prime failures. This improves the [three-shift 2/3 estimate](ramanujan_erdos699_three_shift_truncated_smooth_moment_20261211.md) where the logarithmic overhead is negligible. It concerns the strict-prime variant discussed in [Erdős–Szekeres's original paper](https://users.renyi.hu/~p_erdos/1978-46.pdf), not a solution of the general pointwise problem.
+For the usual strict >i problem including i=2, add O(X^(1/3)) from the separate square sieve; i=1 has no strict-prime failures. The square-sieve addition does not claim a >y prime at i=2. This improves the [three-shift 2/3 estimate](ramanujan_erdos699_three_shift_truncated_smooth_moment_20261211.md) where the logarithmic overhead is negligible. It concerns the strict-prime variant discussed in [Erdős–Szekeres's original paper](https://users.renyi.hu/~p_erdos/1978-46.pdf), not a solution of the general pointwise problem.
 
 ## Retain the cubic's quotient and its reduced denominator
 
-For any offending pair, write n−a=u_a v_a with u_a the i-smooth part, and j/n=b/c reduced. Use the [whole-power and modular-root calculation](ramanujan_erdos699_small_smooth_denominator_modular_root_sieve_20261211.md). It gives c|u_0 and, for c>2, a positive integer d with U=u_1u_2 such that
+For any offending pair, write n−a=u_a v_a with u_a the y-smooth part, and j/n=b/c reduced. The digit argument below uses only p>y, so it applies with this stronger missing-prime condition. Use the [whole-power and modular-root calculation](ramanujan_erdos699_small_smooth_denominator_modular_root_sieve_20261211.md). It gives c|u_0 and, for c>2, a positive integer d with U=u_1u_2 such that
 
     d(n−1)(n−2)=U b(c−b)(c−2b),    2d≡2U b³ (mod c),
     d≪c³U/X².
@@ -44,6 +44,20 @@ If cU>X, then u_0u_1u_2>X. Stop the joint product of smooth prime-power factors 
 Finally log F_k(s)≪_(k,δ) log log(3y)+t e^t. Indeed split p^(−s)=p^−1 + p^−1(p^β−1), use p^β−1≤β e^t log p, and sum log p/p≪log y. Set β=min(1−δ,(log u−2log log u)/log y). Then t e^t=O(u/log u) and β log X approaches min(log X,u log u) to within the desired fixed relative error after choosing δ small. The Rankin factors and shell count give the claimed O_ε(log log X) overhead. For fixed A in the polylogarithmic cutoff, that overhead is o(log X).
 
 This bound does not claim that the 3/4 coefficient is optimal. It uses two related ingredients from the preceding notes: stopping the CRT product only when necessary, and otherwise paying for the reduced denominator with its actual modular root count.
+
+## Second-order logarithms and edge columns
+
+The [second-order stopped-moment calculation](https://github.com/eliottcassidy2000/math/commit/b8b3543d17d20d8fb9a87f0926194e29b9354542) also upgrades the weighted shell bound. By Chebyshev's prime bound on multiplicative intervals and comparison with the integral of (exp(v)−1)/v on [0,t],
+
+    Σ_(p≤y) (p^β−1)/p ≪ 1 + exp(t)/(1+t).
+
+For example, group primes with k≤log p<k+1. Their reciprocal sum is O(1/(k+1)), and the resulting positive sum of (exp(β(k+1))−1)/(k+1) is bounded by a constant times that integral up to an O(1) endpoint term. Thus log F_k(s)≪_(k,δ) log log(3y)+exp(t)/(1+t); the normalized H_y moment obeys the same bound. If log y≥(1+η)log u for a fixed η>0, take t=log u+log log u and β=t/log y; β stays bounded away from one. The exceptional proportion is then at most
+
+    exp[−(3/4)u(log u+log log u)+O_η(u+log log X)].
+
+The last O(log log X) includes the shell count and unnormalized smooth parameter series; no smaller error is asserted when it dominates u.
+
+If the missed column is at an edge, specifically j≤n^(1−κ) or n−2j≤n^(1−κ) for fixed 0<κ<1, one of b and c−2b is O(c X^(−κ)). The bound for d is then O(c³U/X^(2+κ)), so the shell-balance point becomes B=X^((3+κ)/4). All other estimates are unchanged, including the separate c=2 case. Both the first- and second-order savings therefore hold in these restricted row sets with 3/4 replaced by **(3+κ)/4**.
 
 ## Finite checks
 
