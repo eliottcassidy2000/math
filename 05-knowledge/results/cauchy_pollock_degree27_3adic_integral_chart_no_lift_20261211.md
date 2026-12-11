@@ -52,6 +52,16 @@ Suppose instead only that an affine Q₃ input coordinate makes the 27 roots int
 
 It follows that the unresolved rational branch genuinely has nontrivial 3-adic clustering or coefficient denominators in any monic chart. The first place to look next is the nonintegral shifts where w has good reduction: a coefficient denominator must compensate for collisions within a relative fiber, while the chart outputs remain distinct modulo 3. A model with an arbitrary rational slope cannot be discarded by this certificate.
 
+## Denominator floor on a relative collision
+
+In fact if an affine Q₃ coordinate makes all parameter roots integral, then at least one of the two shift polynomials has a nonintegral coefficient, even without assuming that roots in *different* outer fibers have distinct reductions. Indeed integrality of both shifts would separate the nine reductions *within each individual fiber*, since their chart pair distinguishes them and both chart cubics have separable reductions. The primitive normalization argument above only needs one such fiber to force monic u integral; then w would also be integral. This again contradicts the simultaneous exclusion.
+
+More quantitatively, let d be the least nonnegative integer making both 3^d k_j integral coefficientwise in such a coordinate. For distinct integral t,s in the same relative fiber one has
+```
+v₃(t−s) ≤ d .
+```
+At least one shift distinguishes the two by a unit, and the difference of an integral-coefficient polynomial at integral t,s is divisible by t−s. Multiplying the shift by 3^d gives the bound. Thus any proposed single-denominator-digit chart must already separate all nine labels in each relative fiber by precision just beyond one digit. Conversely this bound only limits denominators from below; it supplies neither an integral reduction nor a witness in the nonintegral branch.
+
 ## Research inputs
 
 Shannon's [partition telescope](https://github.com/eliottcassidy2000/math/commit/cd30b1f3b1113f43ef12320f68841f6a65b8d708) and the sign-free marked-arm follow-up separated a reference shift from an observable correction. Here a different exact carry occurs: the inner lift is invisible at the first precision beyond a triple root, but the two readouts impose mutually incompatible outer corrections. The tournament seam posts give the complementary obstruction: equal aggregate readings do not supply a marked grid, so the census keeps the individual Frobenius orbit assignments until the final joint check. The rectangular Schur support tests suggested exact screening by field-degree orbits before asking for coefficient data. None of the partition, seam or Schur theorems is applied as a black box.
