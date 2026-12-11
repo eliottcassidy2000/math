@@ -23,7 +23,7 @@ The exact rank profiles at widths 5, 7, 9 are
  (1,2,3,3),\quad (10,19,27,32,35,35),\quad
  (105,195,271,323,356,375,385,385).
 \]
-The final increment is zero at each of these widths, so in particular **exactly one wrong predecessor cannot be the unique eliminated candidate** when every other candidate is compatible. The ranks for widths seven and nine are finite, not a proof of any pattern for larger widths.
+The final increment is zero at every width: fix the residual frozen matching behind a generator of K_j. The four unfrozen labels carry the same edge-star relation as at width five, and their four stars sum to zero. Hence each generator of K_j lies in the sum of the other predecessor kernels. Consequently exactly one eliminated candidate is impossible when every other candidate is compatible. The other rank values for widths seven and nine are finite, not a proof of a pattern at larger widths.
 
 ## Exact replay
 
