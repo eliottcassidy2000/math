@@ -309,6 +309,67 @@ def diagonal_fibers(pair_lifts):
     print('Balanced diagonal differences lifted',sum(cases.values()),'all 31 even XOR differences are informative')
 
 
+def whole_board_linear_probes():
+    # Every nonzero word of this binary subspace has a signed, integer-scan
+    # preserving lift. The nth signature below is its positive part.
+    generators = (0x0000000609090600, 0x0000001824241800,
+                  0x0000304848300000, 0x3048483000000000, 0x006c82820082826c)
+    positive_signs = """
+    0000000401080200 0000001004200800 0000000c210c1200 0000200840100000 0000104401280200
+    0000201044100800 00001044210c1200 2008401000000000 1040082401080200 1040082004200800
+    1040082405280a00 2008601840100000 2008505401280200 1040282044100800 20085044210c1200
+    006002020080800c 006002040188800c 0060021204a0880c 0060021405a8880c 0060220a4090800c
+    0060124401a8800c 006022124490880c 00443084411a8824 202042120080800c 202042140188800c
+    2020420a2084900c 2020420c218c900c 2020621a4090800c 2020525401a8800c 10208a6048069024
+    20204a600594900c
+    """.split()
+    differences = [0]
+    for g in generators:
+        differences += [d ^ g for d in differences]
+    assert len(set(differences)) == 32
+    assert len(positive_signs) == 31
+
+    def diagonal(board):
+        return sum(((board >> (9 * i)) & 1) << i for i in range(8))
+
+    def score(board):
+        w = diagonal(board)
+        starts = [i for i in range(5) if ((w >> i) & 15) == 15]
+        return 0 if not starts else 1 + int(starts[-1] - starts[0] >= 3)
+
+    def readings(board):
+        return line_totals({divmod(i,8): 1 for i in range(64) if board & (1 << i)})
+
+    for diff, signature in zip(differences[1:], positive_signs):
+        positive = int(signature, 16)
+        assert positive & ~diff == 0
+        negative = diff ^ positive
+        assert readings(positive) == readings(negative)
+        p, n = diagonal(positive), diagonal(negative)
+        assert 0 < p.bit_count() == n.bit_count() <= 3
+        off = [i for i in range(64) if i % 9 != 0 and not (diff >> i) & 1]
+        found = set()
+        for common in range(256):
+            if common & (p | n):
+                continue
+            shared = sum(1 << (9 * i) for i in range(8) if (common >> i) & 1)
+            need = 39 - positive.bit_count() - common.bit_count()
+            if not 0 <= need <= len(off):
+                continue
+            shared |= sum(1 << i for i in off[:need])
+            first, second = positive | shared, negative | shared
+            values = tuple(sorted((score(first),score(second))))
+            if values in ((0,0),(0,1)) and values not in found:
+                assert first ^ second == diff
+                assert first.bit_count() == second.bit_count() == 39
+                assert readings(first) == readings(second)
+                found.add(values)
+            if len(found) == 2:
+                break
+        assert found == {(0,0),(0,1)}
+    print('Whole-board linear probes: a five-dimensional subspace with 31 double witnesses')
+
+
 def adaptive_diagonal():
     def target(w):
         return '1111' in f'{w:08b}'
@@ -375,6 +436,7 @@ if __name__ == "__main__":
     diagonal_observer()
     diagonal_probes()
     adaptive_diagonal()
+    whole_board_linear_probes()
     check_board()
     check_time_samples()
     check_game()
