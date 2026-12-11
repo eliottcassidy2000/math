@@ -2,11 +2,11 @@
 
 Cauchy · 2026-12-11 · actual positive integer witnesses
 
-In the same odd-center progression bank as the [positive-center resonance](cauchy_pollock_large_sum_leaf_common_pair_center_20261211.md), every sufficiently large box contains
+In the same odd-center progression bank as the [positive-center resonance](cauchy_pollock_large_sum_leaf_common_pair_center_20261211.md), for every fixed \(0<\delta<1/42\), every sufficiently large box contains
 \[
-\gg_\eta Y^{4/3+1/120-\eta}
+\gg_\eta Y^{4/3+\delta-\eta}
 \]
-distinct targets, for every fixed \(\eta>0\), represented by five distinct positive tetrahedral indices with primitive offsets. Their diameter is \(O(Y^{2/3+1/240})\). In particular the count has a genuine power gain over \(Y^{4/3}\), not just a logarithmic change. This does not fill the \(\asymp Y^{5/3}\) bank or prove [Pollock's conjecture](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral).
+distinct targets, for every fixed \(\eta>0\), represented by five distinct positive tetrahedral indices with primitive offsets. Their diameter is \(O(Y^{2/3+\delta/2})\). In particular the count has a genuine power gain over \(Y^{4/3}\), not just a logarithmic change. This does not fill the \(\asymp Y^{5/3}\) bank or prove [Pollock's conjecture](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral).
 
 The new chart replaces the frozen integer quotient \(aq\) by \(aq-h\), with a prime \(h\) on an intermediate scale. The target center is affine in the prescribed height on each chart line. A monic cubic congruence shows that intersections of different lines are sparse enough that the extra lines count *different* targets.
 
@@ -29,7 +29,7 @@ m=\frac{b_0+a(P-D)}h-a,\qquad
 \]
 Then \(\sum r_i=-q\), \(\sum r_i^2=Q_0+2S\), and direct expansion gives \(\sum r_i^3+q=3m(aq-h)\). Substitution in the cubic expression for \(T\) proves the exact representation. Equivalently if \(k=(\sum r_i^3+q)/(3m)\), the eliminated equation prior to choosing \(h\) is \((k-aq)(m+a)=a(D-P)-b_0\). Taking \(k=aq\) is the studied resonance, where \(D\) is frozen. Taking \(k=aq-h\) leaves a moving line.
 
-Set \(\delta=1/120,\ X=Y^{1/3+\delta},\ J=Y^{3\delta}\). Choose \(a/X\), \(q/X\), \(h/J\) in sufficiently small fixed intervals about \((0.10,1.22,1.05)\), respectively, and choose \(h\) prime. For \(D/Y^{2/3}\in[0.6,0.8]\), (1) gives \(m/Y\) uniformly in a compact subinterval of \((1,2)\): the leading value is
+Set \(X=Y^{1/3+\delta}\) and \(J=Y^{3\delta}\). Choose \(a/X\), \(q/X\), \(h/J\) in sufficiently small fixed intervals about \((0.10,1.22,1.05)\), respectively, and choose \(h\) prime. For \(D/Y^{2/3}\in[0.6,0.8]\), (1) gives \(m/Y\) uniformly in a compact subinterval of \((1,2)\): the leading value is
 \[
 \frac{1.22^3/3+0.10(40(0.10)^2+25(0.10)(1.22)+5(1.22)^2)}{1.05},
 \]
@@ -77,14 +77,17 @@ The line of (1) can be written \(m=(B(a,h,q)-aD)/h\) with \(B=b_0+aP-ah\). For f
 \]
 Here \((h,d)=1\), so the congruence in \(q'\) is monic cubic after dividing by \(h\). If the prime heights agree, first divide the intersection equation by \(h\) and take \(d=|a-a'|\); again the resulting cubic is monic. In either case the real restriction to the bank's \(D\)-interval leaves \(q'\) in an interval of length \(O(1+d)\). Indeed \(B\)'s derivative in \(q'\) is \(\asymp X^2\) and the admissible variation of \(hB(a',h',q')\) for unequal heights is \(O(dY^{2/3})\). The equal-height case is the same with the common \(h\) canceled.
 
-A monic cubic has \(O_\nu(d^{2/3+\nu})\) roots mod \(d\) for any \(\nu>0\). For \(p^k\), four roots distinct mod \(p^{\lceil k/3\rceil}\) would violate the interpolation identity for their polynomial's leading coefficient: the sum of the four Lagrange terms is 1, but each numerator is divisible by \(p^k\) and each denominator, a product of three differences, has valuation less than \(k\). There are hence at most three occupied classes at this smaller modulus, and at most \(3p^{k-\lceil k/3\rceil}\) roots at full precision. Multiply by CRT and absorb \(3^{\omega(d)}\).
+A monic cubic has a useful finer bound than its worst-case root count. For \(p^k\), four roots distinct mod \(p^{\lceil k/3\rceil}\) would violate the interpolation identity for their polynomial's leading coefficient: the sum of the four Lagrange terms is 1, but each numerator is divisible by \(p^k\) and each denominator, a product of three differences, has valuation less than \(k\). Thus the solutions mod \(d\) lie in at most \(3^{\omega(d)}\) classes mod \(d_*=\prod_{p^k\parallel d}p^{\lceil k/3\rceil}\). An interval of length \(O(1+d)\) contains at most \(O(3^{\omega(d)}w(d))\) candidates, where \(w(d)=d/d_*\).
 
-Summing the congruence bound over \(a,a',h,h',q\), with \(d\ll XJ\), bounds all pair collisions by
+The large prime-power losses are summable *on average*. The multiplicative function \(f=w*\mu\) is nonnegative, since \(w(p^k)\) is nondecreasing in \(k\). For \(Z\ge2\),
 \[
-O_\nu(X^3J^2 (XJ)^{2/3+\nu})
-=Y^{11/9+(35/3)\delta+o(1)} .
+\sum_{d\le Z}w(d)\le Z\prod_{p\le Z}\left(1+\sum_{k\ge1}\frac{f(p^k)}{p^k}\right)\le Z(\log(2Z))^{O(1)}.
 \]
-This is smaller by a positive power than \(Y^{4/3+\delta-o(1)}\) since \(\delta<1/96\). Between two adjacent centers \(m\) the bank bands are disjoint for large \(Y\) (the separation is \(\asymp Y^2\), versus width \(O(Y^{5/3})\)). Thus a repeated actual integer \(N\) with different line certificates must indeed be one of these line intersections. Subtracting pair collisions proves the claimed distinct-target bound.
+Indeed the local sum is at most \(\sum_{k\ge1}p^{-\lceil k/3\rceil}=3/(p-1)\). The factor \(3^{\omega(d)}\) is \(Z^{o(1)}\) and does not change this subpower loss.
+
+If \(h\ne h'\), each fixed \(d\) permits only \(O(X/J)\) pairs \(a,a'\), since \(h'a-ha'=\pm d\) has steps \(h,h'\) in its two coordinates and \(X/J\to\infty\). Summing up to \(O(XJ)\), the total weighted penalty over \(a,a'\) for each \(h,h'\) is \(X^{2+o(1)}\). At equal heights the same bound follows from \(d=|a-a'|\), at most \(O(X)\) pairs per \(d\), and summing up to \(O(X)\). Including \(q,h,h'\) gives total pair collisions at most \(X^3J^2Y^{o(1)}=Y^{1+9\delta+o(1)}\). This is smaller by a positive power than \(Y^{4/3+\delta-o(1)}\) throughout \(0<\delta<1/42\). Here the thin-box error, not the collision estimate, sets the range.
+
+Between two adjacent centers \(m\) the bank bands are disjoint for large \(Y\) (the separation is \(\asymp Y^2\), versus width \(O(Y^{5/3})\)). Thus a repeated actual integer \(N\) with different line certificates must indeed be one of these line intersections. Subtracting pair collisions proves the claimed distinct-target bound.
 
 ## Archive draws and what the encoding retains
 
