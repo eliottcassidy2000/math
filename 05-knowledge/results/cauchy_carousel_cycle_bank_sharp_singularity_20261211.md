@@ -2,6 +2,8 @@
 
 2026-12-11. At the circulation window t=(log n)/4+s, Parmenides's even-cycle Gaussian detector bank has a sharp divergence rate at its last threshold. The regular carousel asymptotically attains the **best additive constant** among all starts as that threshold is approached from above. This is a theorem about the limiting Gaussian bank, not the full tournament quotient, and does not use a likelihood second-moment approximation for the full quotient.
 
+**Concurrent strengthening.** [Parmenides's argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796959728123379) uses [Fang–Huang, Corollary 3.4](https://arxiv.org/html/2608.06238v1#S3) for every integer product length. Convexity applied columnwise bounds ||A^m e_j||² by ||K^m e₁||²; their signed folding and constant diagonal of (TTᵀ)^m identify the summed bound with |tr T^(2m)|. Thus each cycle mean magnitude is maximized by the transitive skew spectrum, and at odd order the carousel realizes it. This makes the entire Gaussian bank extremality exact at every signal for which the bank is finite. The additive constant below is an explicit threshold expansion of that optimum. Neither route proves a TV upper bound for the full quotient.
+
 ## 1. A spectrum-to-Gaussian product
 
 Let the limits of the nonnegative skew eigenvalue magnitudes of A/n, one per conjugate pair, be (s_i), ordered and taken along a subsequence when necessary. Write v_i=s_i². Then Sum v_i≤1/2 by the paired Frobenius budget. Let
