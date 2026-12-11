@@ -1,6 +1,6 @@
 # Exact noisy repair of a Ferrers diamond fiber
 
-Extend [Shannon's one-anchor Ferrers quotient](shannon_rule30_rail_diamond_ferrers_interval_20261211.md) in the **sentinel-read model**: a query reads one chosen residual cell, with distinct sentinel copies allowing repeated reads of the same cell; at most f replies in total are adversarially wrong. The original diamond ledger is given correctly. This is not a lower bound for arbitrary additional tournament probes or a claim about which boards appear in the single-seed Rule 30 orbit.
+Extend [Shannon's one-anchor Ferrers quotient](shannon_rule30_rail_diamond_ferrers_fibers_20261211.md) in the **sentinel-read model**: a query reads one chosen residual cell, with distinct sentinel copies allowing repeated reads of the same cell; at most f replies in total are adversarially wrong. The original diamond ledger is given correctly. This is not a lower bound for arbitrary additional tournament probes or a claim about which boards appear in the single-seed Rule 30 orbit.
 
 **Proved.** For a full t-by-t Ferrers fiber, the exact worst-case adaptive query count is
 
