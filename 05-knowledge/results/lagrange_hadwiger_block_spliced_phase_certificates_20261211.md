@@ -89,7 +89,7 @@ general phase certificates, where a test can touch many slices.
     const B=[51,25,22,58,13,23,61,35], counts=B.map(()=>0);
     const W=B.map(h=>Array.from({length:8},(_,v)=>
       prod([0,1,2].map(j=>mul(2,add(1,
-        mul(mu[(h>>(2*j))&3],(v>>j&1)?2:1))))));
+        mul(mu[(h>>(2*j))&3],(v>>j&1)?2:1)))))));
     let characters=0;
     const omitted=B.map(()=>0);
     for(let k=0;k<4**7;k++){
