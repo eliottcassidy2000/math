@@ -42,6 +42,10 @@ There are \((3^d-1)/2\) projective normal lines. Subtract the maximum surviving 
 
 At first failure the banks are exactly the full critical sets of the indicated extremizers. For example in \(d=3\), any five distinct normals work, and so do any four that span. In \(d=4\) a full hyperplane leaves 13 possible surviving normals, whereas the largest spanning failure has only 10. These are worst-case erasure counts from the complete projective bank; they do not replace the smaller minimum number of well-chosen cuffs.
 
+### Geometric prime-power corollary
+
+The gradient-zero calculation also works over \(\mathbb F_q\) for \(q=3^a\), \(a\ge1\). The all-zero right-hand side of the three-product system gives \(3q-2\) vectors (three axes), while any nonzero right-hand side gives at most \(q-1\). Thus the two extremal affine counts are \(q^{d-1}\) and \((3q-2)q^{d-3}\), with the same equality configurations. In the abstract projective gradient-sampling problem the first erasures are \(q^{d-1}\) and \((q-1)(q+2)q^{d-3}\), respectively. This does not identify a Fourier cuff criterion over a new coefficient ring.
+
 ## 4. Finite replay
 
 Enumerate every nonzero cubic class for \(d=3\) and all nonzero squarefree cubics for \(d=4,5\). The latter are a spanning normalization, not counts of all labeled cubic classes. Output is \((d,\text{squarefree only},\text{largest critical count},\text{multiplicity},\text{largest spanning critical count},\text{multiplicity})\).
