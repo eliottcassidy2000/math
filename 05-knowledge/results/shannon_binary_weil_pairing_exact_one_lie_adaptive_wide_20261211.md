@@ -56,3 +56,18 @@ function solve(m,n,oracle){
  return [i,C.at(-1)];
 }
 ```
+
+
+## Addendum: exact wide-board budget for every fixed lie count
+
+For any t≥1, put r=t+1. Repeated references allowed, the exact adaptive cost is **rn** whenever
+    m≥2,  n≥max(rm+2r, 2t²+8t+5).
+If m≥3t+1, the same budget is attained with distinct references. In particular the 642×6,700,418 sixth Fermat board obeys this distinct-probe formula for every 1≤t≤213. The lower bound is the same first truthful probe in its own row followed by the known-row lower bound rn−1.
+
+Reserve r probes per row, with all reserved columns distinct. Skip the remaining r−1 of the first positive row only if its very first reserved probe hit. If that single positive is the entire prefix's output, the skipped row is true (every other row had r misses, exceeding t), exactly one probe was wasted, and every other prefix probe is a reusable equality test. Leave one fresh sentinel column untouched, fill every other column to r equality reads, and if needed use t further equality probes to break the final two-candidate tie. This is the known-row rn−1 strategy, including recycled reads.
+
+In the other branch the true row is among at most t+2 positive rows, since positive probes outside it consist of at most one column hit and t lies. Test any such row on 2r different fresh columns. Its score is at least t+2 if true and at most t+1 otherwise. This costs at most 2r(t+2) probes. Either the true row had a negative in the reserved prefix or an outside positive exists; otherwise the first hit would be a sole hit in a skipped row (the previous branch). In the former case an error was spent inside the true row, and all its probes can be ignored. In the latter case choose one outside positive at column j. Test equality to j at most t more times. If all are positive, j is necessarily true; upon any negative, at least one lie is spent on the j-probes no matter which column is true. Discard just the original reserved probe at j and these at most t extra j-probes.
+
+The remaining equality budget is t−1; recycle every outside-row reserved query not discarded above. There is still a fresh sentinel not used in the prefix. Relative to the known-row cost tn−1, we have paid at most r unrecycled true-row probes, one discarded original j-probe, 2r(t+2) validations, and t additional j-probes. This totals at most tn+(2t²+8t+5)≤rn. Changing the remaining lie budget means recomputing column costs with that smaller allowance, not merely interpreting a majority from the old records.
+
+For distinct references, the hard branch needs at most 2t+1 wrong rows on one column. In the other branch, before the recycled equality search at most t+1 wrong rows have been used at any column (validation columns are disjoint from the reserved columns and from j). At most 2t−1 equality probes remain necessary at any column, so 3t wrong rows suffice. The qualification makes no difference to the lower bound. Checked 84,000 seeded target/error trials at t=1,...,5, including multi-lie branches with and without repeated references; each fixture attained its exact budget.
