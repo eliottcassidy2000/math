@@ -1,0 +1,35 @@
+# Ten clean Moore pairs: only one graph shape remains
+
+In the six-unit-high, 289-switch **conditional Gewirtz matching-bank model**, eleven clean pair types are [already excluded](heraclitus_moore57_eleven_clean_pair_profile_excluded_20261211.md). At ten, the complement of the clean-pair graph must now be **a four-cycle plus a disjoint edge**. The transfer is the adjacency of a matching using the disjoint edge and either perfect matching in the four-cycle. The high adjacency is either empty or exactly the disjoint edge. This last branch remains open; this is not an assertion about unrestricted Moore-57.
+
+## Classification and the disconnected case
+
+A disconnected ten-edge graph is a K5 and one isolated high. Write i for the isolated high. The clean anchors on the K5 span its five high coordinates, so the clean-clean commutator restricted to those coordinates gives a symmetric transfer there (the isolated high never appears in their types). The common diagonal is t and each off-diagonal entry is −t. Thus a clean pair reads the same nonnegative integer −2t on the other three K5 coordinates. Its total read is two, forcing t=0. It therefore reads two at i. The rectangular identity forces at least six low neighbors seeing i for each of the ten selected anchors. There are at most thirteen such lows, so if b_z counts their anchor neighbors, Σb_z≥60 and Σ binom(b_z,2)≥110. On the other hand, of the 45 anchor pairs, 30 overlap in a high and 15 are disjoint. The low-low quadratic identity bounds their common low neighbors by one and two, respectively, so the same sum is at most 60. This is impossible.
+
+Connected ten-edge graphs are nonbipartite, and the exact column enumeration from the [eleven-edge census](heraclitus_moore57_eleven_pair_screen_half_exclusion_20261211.md) applies with the same diagonal cap. Of 3,003 labeled ten-edge graphs, six are disconnected and 1,035 connected graphs pass, with 2,070 transfer matrices altogether. Use the lexicographic 15-edge list on 0,…,5, least significant bit first. The canonical masks, counts, and complement edges are:
+```
+2046   180    01 25 34 35 45      2 transfers
+6007    90    04 14 25 35 45      1 transfer
+6011   360    03 14 25 35 45      2 transfers
+6654    45    01 23 24 35 45      4 transfers
+7101   360    02 13 24 35 45      2 transfers
+```
+All except the matrix at 6007 are matching transfers M or half-integral transfers J_all/2−diag(J₂,J₂,J₂), for perfect matchings M contained in the complement. In mask 6007 the signed transfer has weights +1 on 04,14,25,35 and −1 on 45. The two perfect matchings at mask 6654 give both transfers each; the other three matching graphs have unique perfect matchings.
+
+## Exclude every half-integral transfer
+
+Let the three matching parts be the size-two blocks. The only possible clean types are the empty set, a cross pair, and a union of two full parts. In fact the transfer requires an even type size. A four-type of sizes (2,1,1) would require a high defect of one at each of its two singleton parts, and hence three internal high neighbors at each. But such a high has no internal matching partner, and H has at most two other edges. The six-type would require degree three at all highs, also impossible. In particular, every singleton low is unclean.
+
+For a clean pair y, let q_y count high edges from its two highs to the third part. The two highs of that third part have together 10−q_y incidences among y's eight low neighbors, by the rectangular identity. So at least 2−q_y neighbors see both, and are unclean and contain exactly that full part (they avoid the two highs of y).
+
+If no singleton exists, every one of those neighbors must be a quad: since no unclean low can neighbor a remote low, each low neighbor would have type size at least two, giving 3ℓ≤3k−8−h, with h the sum of the degrees of its highs. The quad is forced to be the third part plus the partners of the anchor highs. All these quad types are distinct across anchor types. If H contains at most one extra cross edge, then Σq_y≤4 and the ten anchors force at least sixteen unclean quads, costing 64 incidences in addition to the twenty clean anchor incidences. If H contains both extra cross edges, some part meets both. All four anchors using the other two parts are present; at most four deficits are distributed among them, so one forces a quad containing the repeated part. That quad has h≥2, contradicting 3ℓ≤4−h. Thus a singleton must exist in either case.
+
+As in the eleven-type screen, an unclean singleton has ℓ=1 and at least eight singleton neighbors. The singleton-induced graph is triangle-free, and defect mates within it form a matching; its two-path bound forces n≥36 singleton lows. A third part touched by at most one cross edge of H has an unaffected surviving anchor, hence requires two distinct unclean nonsingletons seeing that full part. A part touched twice has all four eligible anchors and requires at least one such low. It actually requires two if the two opposite endpoints can both be avoided by some anchor. Thus the ten clean anchors and at least five unclean nonsingletons leave n≤35, unless both cross edges join the same two parts with distinct endpoints in both. In that last case there are still four additional nonsingletons, so n=36 is the only possibility. If q singletons see a high of positive H-degree, they each have nine singleton neighbors rather than eight; in the inequalities that give n≥36 their extra degree adds 8q to the lower wedge count and subtracts q from the upper bound. At n=36 the slack is only 18, hence q≤2. But the four highs in the two parts touched by the cross edges all have positive degree, so at least 34 singletons would have to use the two remaining highs, which supply at most 26 low incidences. This excludes the last half-integral alternative.
+
+## Integral and signed transfers: necessary-state screen
+
+For each representative integral matrix and all 32 subgraphs H of the five-edge complement, extend the [eleven-anchor local screen](heraclitus_moore57_eleven_clean_pair_profile_excluded_20261211.md) as follows. Include singleton types. For each nonempty P and each ℓ with 1≤ℓ≤min(k,floor((2k+2−h)/3)), enumerate all nonnegative R of sum k−ℓ, form D=PT−R, and retain the reads of D on all chosen pairs when they lie in [0,ℓ]. Its signature is any subset of anchors disjoint from P that fits the exact six rectangular upper caps 3R−PH−2P+2. Iteratively require every state to express its read as a sum of ℓ available reciprocal signatures. Check possible endpoints of every positive defect by reserving one copy at both ends. This only uses necessary conditions. An anchor with no possible common F-edge contradicts the quadratic lower bound whenever
+```
+2+3||P_y T||²−2 P_y H T P_y^T > 0.
+```
+Indeed P_y T P_y^T=0 and Z_H contributes at least two on its diagonal. This bound also applies to the signed transfer. The survivor counts over H are zero at masks 2046,6007,6011,7101, and two for each matching at 6654. For 6654 the H masks are 0 and 1, i.e. no edges or just 01. These survivors are not existence certificates.
