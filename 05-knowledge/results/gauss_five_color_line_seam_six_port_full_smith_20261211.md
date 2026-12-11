@@ -25,6 +25,25 @@ At characteristic ℓ≠5 (including characteristic zero), extend to a field wit
 
 Eliminate the reduced matrix modulo 625 by unit pivots, using them in insertion order so every new pivot row has zero in the previous pivot columns. A row with no remaining unit is saved until all new pivots have been used. Then clear their columns, divide the remaining all-5-divisible rows by 5, and repeat over the smaller modulus. Clearing the pivot columns produces the residual presentation after splitting off unit factors. Each division removes one power of 5 from every residual elementary divisor. For n=5 the reduced ranks at successive levels are 812, 176, 35, 1 and the remaining dimension is zero. In particular the replay detects the absence of any factor divisible by 625 directly, without the separate upper-bound theorem. I also checked the same lower three ranks with the opposite translation order and modulus 125. At n=6 the four reduced ranks are 3,613, 434, 48, 1, again with zero remaining dimension.
 
+
+## A quadratic-in-width lower bound at depth 25
+
+Let m≥6, n=m−1, V={sum x_i=0} in F₅^m, and Q(x)=Σ x_i². For arbitrary width, the number of Smith factors divisible by 25 is at least
+
+    1 + 2n + n(n+1)/2.
+
+Here the reduction of the mod-25 kernel to F₅ has precisely that factor-count interpretation: in a Smith coordinate, the reduction is free iff its exponent is at least two. The proof gives an explicit subspace in this reduction, not a heuristic extrapolation from widths six and seven.
+
+Write W(x) for the integer numerator modulo 125 of Fermat's universal witness. Its convolution argument gives zero line sums modulo 125 on *every* affine sum fibre, so arbitrary ambient translations preserve the condition when restricted back to V. Reducing Fermat's cubic-algebra calculation mod 25 gives
+
+    W(x) = 1 + 20 Q(x)^2   (mod 25).
+
+Indeed put s_i=x_i² over F₅ and let N be the count of nonzero x_i. In Fermat's notation the constant parts of the nonzero c_{x_i} are 16, so the product constant is 1+15N mod 25. The b² coefficient mod 5 is 3N+9Σ_{i<j}s_i s_j, because c_{x_i} mod 5 is 1+3s_i b+3s_i²b², and b³=0 mod 5. The scalar trace multiplies this coefficient by 10. Dividing the departure from 1 by 5 and using Σ s_i²=N in F₅ gives 4(Σ s_i)^2.
+
+For any ambient shift a, W(x+a)−W(x) is divisible by 5 pointwise, since W is constant mod 5. It therefore gives a mod-25 kernel vector after division by 5, whose reduction is 4 times the translate difference of Q². Also W itself, reduced modulo 25, reduces to the constant 1. The polynomial span of translate differences contains the restrictions of the positive ordinary partial derivatives of Q²: interpolate in each translation parameter, as each has degree at most four in characteristic five. Third and fourth derivatives give the linear polynomials and constants. First derivatives give all Q times linear forms on V, a space of dimension n since Q|_V is nonzero and the products have total degree three.
+
+Second derivatives span every quadratic on V. Off diagonal, they are nonzero multiples of x_i x_j. On the ambient diagonal the coefficient map is 8I+4J, which is invertible unless m≡3 mod 5. In that case its image is the trace-zero diagonals. This still restricts onto every quadratic on V: the quadratic x₁(Σx_i) vanishes on V and has diagonal trace 1, so it can remove any ambient trace without changing the restriction. Finally polynomials of total degree at most three in independent hyperplane coordinates inject into functions on F₅^n, so the dimensions just found add by degree. For m=6 and 7 the bound gives 26 and 34, compared with the exact 36 and 49: the extra spaces have dimensions 10 and 15 respectively.
+
 ## Exact replay
 
 Run with Node. The returned entries count 1, 5, 25, 125, and factors still not seen mod 625.
