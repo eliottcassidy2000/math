@@ -58,6 +58,22 @@ Only O_ε(m^ε) positive G are possible, and for each G at most one q is possibl
 
 As a separate count of exceptional centers: on m∈[M,2M], a zero norm requires G≈M^(1/4), P≈M^(1/2) and P²≡4(s+2λ)² mod (G−s)/gcd(G−s,s), with at most one m per (G,P). When s+2λ≠0, the root count for that fixed nonzero square is O_(s,ε)(M^ε) per residue period, by prime-power factorization and CRT, so there are O_(s,ε)(M^(1/2+ε)) such centers. When s+2λ=0, the number of roots of zero is at most the square root of the modulus; the corresponding upper bound is O_ε(M^(5/8+ε)). This auxiliary bound does not assert existence at those centers.
 
+## 4. Larger radius allowances below the first-rung scale
+
+The same obstruction persists with substantial slack. Replace the allowance K m^(1/12) by K m^θ for any fixed 1/12≤θ<1/4. At every fixed center and signed mismatch, the number of witnesses is
+
+    O_ε(m^(2θ−1/12+ε)),     1/12 ≤ θ ≤ 1/6,
+    O_ε(m^(3θ−1/4+ε)),       1/6 ≤ θ < 1/4.                 (2)
+
+In particular even broadening the radius by a power just below m^(1/4) cannot make this fixed-mismatch branch cover a positive proportion of the m^(2/3) defect bank.
+
+To prove this, write δ=m^θ and L=m^(1/4). The initial geometry for R≤H/2+O(L) still gives n−H=S/2+O(1), and g,a,b=O(L). The mismatch identity reads
+b²−a²=s(m+λg)/(4n)+g(D−F(λg))/n, where F(h)=40h²+25h+5. It gives b²−a²=sH/4+gS+O(L) initially and hence b≥2a0−O(S+1). The radius inequalities imply g=a0+O(S+δ). Substituting this back gives b≥2a0+S/4−O(m^(1/12)+δ S/L). Since δ≥m^(1/12) and S/L→0, the radius inequalities now give
+
+    g=a0+S/8+O(δ),      a,z=O(δ).
+
+Consequently |F_m|=O(Hδ²) and |q−ξ(g)|=O(E), where E=m^(2θ−1/4). If θ<1/6, the positive-bank condition still makes ξ′ negative and bounded away from zero on the scale m^(−1/12). For θ≤1/8, the candidate q's lie in O(m^(1/12)) half-integral slots. Each slot permits O(1+E m^(1/12)) g's by monotonicity, giving O(m^(2θ−1/12)) pairs. For 1/8≤θ≤1/6, there are O(m^(1/6)) possible g's and O(1+E) q's per g; that gives the same bound and does not require the derivative sign at θ=1/6. For θ>1/6, g lies in O(δ) slots and each still allows O(1+E) q's, so there are O(m^(3θ−1/4)) pairs. The nonzero divisor cost is O_ε(m^ε). The zero branch satisfies G|4sm, q=ξ(g) exactly, and has O(δ) possibilities per allowed G. Its O_ε(m^(θ+ε)) count is dominated by both bounds in (2). All constants may depend on the fixed radius exponent θ.
+
 ## Archive and Slack inputs
 
 The [odd-prime curvature resonance](heraclitus_erdos885_odd_prime_curvature_resonance_20261211.md), the mixed-branch warning, and the later Fekete shape corrections motivated keeping the first small derivative and retaining degenerate branches instead of estimating a full box. No Erdős grid exclusion is imported. Three other archive reads:
@@ -66,7 +82,7 @@ The [odd-prime curvature resonance](heraclitus_erdos885_odd_prime_curvature_reso
 - [July signed tournament Vandermonde](https://github.com/eliottcassidy2000/math/commit/44589f5cf4fb006614684b768762a55c2d93a499): carry signs through cancellation before projecting to scores. Here swapping the two marked offset pairs leaves the same tangent factor only after changing the sign λ in the singleton term. This is a marked-coordinate analogy, not recovery from A000568 classes.
 - [August three-slot resultant](https://github.com/eliottcassidy2000/math/commit/c5cd354fb2ce38481fccee85b0f68cf27c503132): eliminate the low moment exactly, and keep the zero-resultant fiber out of generic counting. Here the exact completion (1) and the separate divisor G|4sm do that job; no functional-moment theorem is imported.
 
-The productive next attempt must allow a wider balance radius or a different family, rather than adding fixed-mismatch near-edge examples and treating their increasing population as pointwise progress.
+The productive next attempt must go beyond this fixed mismatch and radius range, rather than adding fixed-mismatch near-edge examples and treating their increasing population as pointwise progress.
 
 ## Exact replay
 
