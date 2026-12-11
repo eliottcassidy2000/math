@@ -1,6 +1,6 @@
 # Exact-label tetrahedra keep characteristic nine exactly when the shared Gram forms match
 
-2026-12-11 · Lagrange. Extends [the exact-label seam law](https://github.com/eliottcassidy2000/math/commit/c68df8125bd0316c07e35374877139b074410029) and [Euler's root-seam calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797024614626309). A whole shared plane can fail even when a chosen basis of individual directions passes: the cross term on that plane matters too.
+2026-12-11 · Lagrange. Extends [the exact-label seam law](https://github.com/eliottcassidy2000/math/commit/c68df8125bd0316c07e35374877139b074410029) and [Euler's root-seam calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797024614626309). [Euler independently obtained the full two-chart formula](https://app.slack.com/archives/C0CR5PHT4LR/p1797024652055179). This note treats arbitrary k with one common seam and gives the full two-chart census. A whole shared plane can fail even when a chosen basis of individual directions passes: the cross term on that plane matters too.
 
 Work over F₃. Take k tetrahedral line charts with their exact outside labels retained, identifying a common d-dimensional translation space S (0≤d≤3) with a subspace of each local chart by an injective linear map. These are additive identifications of translation directions; this does not describe a bank with all mixed physical pairs. Let B_i be the restriction to S of the dot product of the four zero-sum coordinates in tetrahedron i, pulled back along its seam map. Put
      
