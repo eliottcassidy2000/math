@@ -13,6 +13,16 @@ To see this, use p+q=J−j, d=q−p, 0≤a≤j from the chart. The deficit condi
 `d²≤4HT−2Jj+j²+(J mod 2)−4a.`
 It forces j=O(T), since 2Jj−j²≥Jj for 0≤j≤J. The bound d≤p+q−2 is redundant for large H because d=O(√(HT))=o(H) while p+q=H−O(T). For each (j,a), d has one parity and so its count is half the square root of the positive part of the right side, with O(1) rounding error. Replace the radicand by 4H(T−j/2); the pointwise error on the square root is O(T), including near the turning point. There are O(T²) labels, so the total error is O(T³). The main term is √H times Σ_(j≥0)(j+1)√((T−j/2)_+). Comparison of this unimodal weighted sum to its integral gives error O(T^(3/2)); the leading integral is (16/15)T^(5/2).
 
+## Two lattice corrections at critical depth
+
+When T is an integer and T=o(√H), refine the estimate to
+`W = √H[(16/15)T^(5/2)+(4/3)T^(3/2)+√2 κ T] + O(√(HT)+T²+T^(7/2)/√H),`
+where κ is the limit of Σ_(k=1)^n √k − (2/3)n^(3/2) − (1/2)√n. (It is the usual power-sum constant ζ(−1/2).) At T of order H^(1/3), the successive terms are of orders H^(4/3), H, H^(5/6), and the remaining error is O(H^(2/3)).
+
+For j<2T, the square-root replacement error is O(T²/√(H(2T−j))) rather than the uniform O(T) above. Summing with weight j+1 gives O(T^(7/2)/√H). The j=2T slice costs O(T²), including the exact parity count, and j>2T is impossible for large H when T=o(√H). For the remaining sum put n=2T and use the exact expression
+`[(n+1) Σ_(k=1)^n √k − Σ_(k=1)^n k^(3/2)]/√2.`
+The trapezoidal error for √k has a convergent series of interval errors, with tail O(n^(−1/2)) by the second derivative bound. The trapezoidal error for k^(3/2) is O(√n) by the same argument. Inserting the integrals, endpoints and constant gives the stated terms. This counts total loss, not occupancy probabilities.
+
 ## Distinct translations and interference
 
 Let D be the count of N with C(N)>0, and P=Σ_N binom(C(N),2). For every ε>0,
