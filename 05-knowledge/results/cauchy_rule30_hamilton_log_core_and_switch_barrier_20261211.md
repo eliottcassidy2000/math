@@ -21,9 +21,7 @@ Use Hadamard’s [nonnegative fixed-wing transfer](hadamard_rule30_two_transitiv
  \left(\sum_iP_i\right)^r
  =\sum_{\varnothing\ne S}|S|!\,{r\brace |S|}\,\prod_{i\in S}P_i ,
 \]
-where the coefficient counts surjections from the $r$ occurrences to the set of used fragments. All contributions in the surrounding physical word and in all visit orders are nonnegative. If a product with $|S|\ge2$ is accepted, so is any two-element subproduct with positive contribution **when the accepted support itself has size two**; more generally for any accepted $|S|=k\ge2$ and $r\ge k$, fixing $k-2$ occurrence positions to use the other fragments leaves $2^{r-k+2}-2$ assignments. A sharper bound, sufficient uniformly in $m$, follows by using both ends of a full support: for $r\ge \max(2,k)$, the number of onto words $(r)_k$ in this formula is the number of surjections, and it is at least $2^{r-k+2}-2$. For $k=2$ the exact threshold is $2^r-2$.
-
-There is also a uniform threshold without an $m$ loss beyond a fixed small additive constant: for $2\le k\le r$, the number of $k$-surjections is at least $2^{r-1}$. Indeed reserve $k-2$ specified occurrences, fill the others with the last two symbols onto, and vary the order of the first $k-2$ using their distinct symbols. For $k\ge4$ this rough bound is not needed: the general sharp inequality below gives the bound used in (1).
+where the coefficient counts surjections from the $r$ occurrences to the set of used fragments. All contributions in the surrounding physical word and in all visit orders are nonnegative.
 
 **Surjection bound.** For every $r\ge2$ and $2\le k\le r$, the surjection count is at least $2^r-2$. For $k=2$ it is $2^r-2$. For $k\ge3$, fix the positions where the last $k-2$ letters first appear, require each of those letters to occur just once, and use the first two letters onto elsewhere. This gives
 \[
