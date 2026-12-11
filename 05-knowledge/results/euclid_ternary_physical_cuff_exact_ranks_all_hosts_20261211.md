@@ -41,6 +41,55 @@ infinity, 0, -1, 1, -2, 2, ..., -(k-1), k-1, -k, infinity
 ```
 by i=0,...,k-1. In the path for shift i the finite edges with sums 2i−1 and 2i exhaust those sums: there are k possible unordered pairs with odd sum, k−1 with even sum, and the path supplies exactly those counts. The infinity endpoints i and i−k exhaust the 2k finite vertices. Thus every edge belongs to a unique cycle.
 
-For even n the same construction without infinity partitions K_n into n/2 Hamilton paths and gives a valid bank of size M(M−n+1)/2 by within-path omission. The forest lower bound is ceil(M(M−n)/2), leaving at most M/2 pairs. Whether that last gap can always be eliminated is not proved here.
+For even n the same construction without infinity partitions K_n into n/2 Hamilton paths and gives a valid bank of size M(M−n+1)/2 by within-path omission. The forest lower bound is ceil(M(M−n)/2), leaving at most M/2 pairs. The last gap is always eliminated by the reciprocal matching construction below.
 
 The two span formulas were also independently obtained in [Euler’s graph calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797029222576019). The selection criterion and odd-host optimum are the extra consequences here.
+
+## Exact smallest physical span bank on even hosts as well
+
+For every n>=6 the exact minimum number of physical pair cuffs spanning their attainable span is
+```
+ceil(M(M-n)/2).
+```
+For n=2k even, initialize by omitting pairs in each of the k Hamilton paths above. Each edge a then has an omitted-neighbor forest consisting of its path with a removed: two components. To complete this to a spanning tree, add one omitted partner b crossing the cut of those components, provided a crosses b's analogous cut. A matching on the physical edge set using only these reciprocal pairs is therefore enough, perfect if M is even and missing just one edge-node otherwise.
+
+Number vertices and edges along each path from zero, and write L=2k−1 for its number of edges. Between consecutive paths, pair equal edge indices except exchange indices 0 and 1, and exchange L−2 and L−1. This is a reciprocal matching across the two paths. If k is even, pair the paths consecutively and finish. If k is odd, pair all except the last three consecutive paths, named A,B,C.
+
+For these last three paths and k>=5 use the left-cap pairs
+```
+A0-B1, C0-A3, B0-A1, C1-A2, B2-C2, B3-C3.
+```
+Mirror them at the right cap by mapping s to L−1−s. In the interior, on two consecutive indices s,s+1, pair A_s with C_s, A_(s+1) with B_s, and B_(s+1) with C_(s+1). The interior has an odd number of indices; at the last index r pair A_r with C_r and leave B_r unmatched. When k=3 instead use the finite cap
+```
+A0-B1, C0-A3, B4-C3, A4-B3, C4-A1, B0-C1, A2-B2,
+```
+leaving C2 unmatched.
+
+Here is the reciprocal-cut check for the recipes. Path i lists vertex i+r at position 2r (0<=r<k) and i−r at position 2r−1 (1<=r<=k), modulo 2k. In path zero, position of signed label z in [−k,k−1] is 2z if z>=0 and −2z−1 otherwise. For edge s of path zero and edge t of path h, test that the positions of the two t endpoints in path zero lie on opposite sides of s, and vice versa using positions in path h. Substitution gives the entries needed above:
+- h=1: (0,1),(1,0), and when both indices are in [1,L−2], all |s−t|<=1.
+- h=2, L>=9: (3,0),(2,1), and equal indices in [2,L−3].
+- Simultaneous reversal of both positions preserves compatibility (translation by k reverses each path). The displayed k=3 cap checks directly by the same position rule.
+
+Every extra omitted pair is used at most once at each edge-node, and this covers all nodes except exactly one when k is odd. The omitted neighborhood is therefore a spanning tree at every covered node and a two-component forest at the leftover node. The joint floor bound is attained.
+
+Exact construction and independent reciprocal-cut replay (checked k=3,...,80):
+```js
+function walecki(k,i){let a=[i];for(let j=1;j<k;j++)a.push((i-j+2*k)%(2*k),(i+j)%(2*k));a.push((i+k)%(2*k));return a;}
+function evenExtras(k){
+ const L=2*k-1, out=[], pair=(a,s,b,t)=>out.push([a,s,b,t]), stop=k%2?k-3:k;
+ for(let a=0;a<stop;a+=2)for(let s=0;s<L;s++){let t=s;if(s<=1)t=1-s;if(s>=L-2)t=2*L-3-s;pair(a,s,a+1,t);}
+ if(!(k%2))return out;
+ const o=k-3,triple=(rows,rev)=>{for(let [a,s,b,t] of rows)pair(a+o,rev?L-1-s:s,b+o,rev?L-1-t:t);};
+ if(k===3){triple([[0,0,1,1],[2,0,0,3],[1,4,2,3],[0,4,1,3],[2,4,0,1],[1,0,2,1],[0,2,1,2]],false);return out;}
+ const cap=[[0,0,1,1],[2,0,0,3],[1,0,0,1],[2,1,0,2],[1,2,2,2],[1,3,2,3]];triple(cap,false);triple(cap,true);
+ for(let s=4;s<L-4;s+=2){
+ pair(o,s,o+2,s);
+ if(s+1<L-4){pair(o,s+1,o+1,s);pair(o+1,s+1,o+2,s+1);}
+ }
+ return out;
+}
+function check(k){const L=2*k-1,paths=Array.from({length:k},(_,i)=>walecki(k,i));let p=paths.map(a=>{let q=[];a.forEach((x,j)=>q[x]=j);return q;});let x=evenExtras(k), seen=new Set();for(let [a,s,b,t]of x){if(seen.has(a*L+s)||seen.has(b*L+t))throw [k,"dup",a,s,b,t];seen.add(a*L+s);seen.add(b*L+t);
+if((p[a][paths[b][t]]<=s)===(p[a][paths[b][t+1]]<=s)||(p[b][paths[a][s]]<=t)===(p[b][paths[a][s+1]]<=t))throw [k,"bad",a,s,b,t];}
+if(seen.size!==k*L-(k%2))throw [k,"size",seen.size];return x.length;}
+for(let k=3;k<=80;k++)check(k);
+```
