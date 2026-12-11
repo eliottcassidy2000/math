@@ -1,5 +1,7 @@
 # The unrestricted-exponent Collatz lookahead game has exact slope \(17/8\) at fourteen digits
 
+> **Continuation:** [The periodic-potential certificate](collatz_exact_rates_13_15_visible_20261211.md) resolves the thirteen-visible-digit gap as (223/104) and gives exact (192/91) at fifteen visible digits. The fourteen-visible-digit (17/8) rate below is unchanged.
+
 **Proved with a finite exact certificate.** With thirteen retained ternary digits and one newly revealed digit per inverse strip, the optimal worst-case asymptotic cost is **exactly** \(17/8\) shortcut steps per stripped digit, even allowing every positive inverse gap. In fact the worst cost of \(n\) strips is at most \(\lfloor(17n+34)/8\rfloor\). The earlier [twelve-visible-digit slope \(13/6\)](collatz_ternary_lookahead_potential_20261210.md) is optimal at that precision, not merely a consequence of its exponent cap. These are inverse readout results, not a proof of the Collatz conjecture.
 
 ## 1. The full game, with no cutoff on the inverse gaps
