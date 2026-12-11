@@ -38,7 +38,13 @@ The stable multiplicity by both edge degree j and support is [z^j](Q_k−Q_(k−
 ```
     z⁴+4z⁵+7z⁶+8z⁷+11z⁸+6z⁹+4z¹⁰+2z¹¹+z¹².
 ```
-The ordinary unweighted simple metagraph does not measure these multiplicities: it forgets how often an edit or deletion leads to the same orbit.
+The ordinary unweighted simple metagraph does not measure these multiplicities: it forgets how often an edit or deletion leads to the same orbit. The actual metric can also be constructed from pointed extension fibers: re-mark at zero cost and charge one to edit a single attachment color. Any single global arc edit lifts by marking either endpoint, and changing which vertex is marked changes no unmarked object. Hence the post-collapse distance is exactly the minimum Hamming distance over all vertex relabelings.
+
+For n≤m, U_(n,m) averages over n-subsets and D_(n,m) integrates the new independent colors. The same calculation gives eigenvalue (n)_k/(m)_k on support k, where (x)_k is the falling factorial. Counting nested subsets proves exact composition through intermediate sizes. Edgewise color kernels preserving the uniform law and commuting with reversal also commute with U and D, because integrating a newly introduced edge color commutes with applying its kernel. The kernel counts linear information invisible to averaged deletion; it does not imply that two individual children have identical deletion decks.
+
+An independent converse grading splits the mean-zero color space into reversal-even dimension (p+f)/2−1 and reversal-odd dimension (p−f)/2. Replace each pair-orbit factor by 1+((p+f)/2−1)x^ℓ+ε((p−f)/2)y^ℓ, with ε the twist sign. At (x,y)=(1,−1) the result counts self-converse classes, by the trace of simultaneous reversal on the invariant functions. This separates information lost by converse-merging from information lost by deletion.
+
+For fixed p, the first asymptotic deficit of marked perspectives is also sensitive to reversal. Write M=binom(n,2). If f>0, nA_n−P_n is asymptotic to (p^M/n!)·2 binom(n,2)(f/p)p^(−(n−2)), from a single transposition. If f=0 it is asymptotic to (p^M/n!)·6 binom(n,3)p^(−(2n−4)), from a single 3-cycle. For the remainder at support size s, at most binom(n−s,2)+s/2 pairs can be fixed individually, and all other pair orbits have length ≥2, for a pair-orbit loss at least s(2n−s−2)/4. For s≤n/5 the stronger crossing loss is ≥s(n−s)/2, or ≥2s(n−s)/3 when f=0 and only odd vertex cycles contribute. The smallest nonleading s is 3 (f>0), or 5 (f=0). Sum over at most n^s permutations times s; these bounds give a vanishing relative remainder. Thus adding even one fixed color changes the symmetry responsible for the first deficit.
 
 ## Exact census replay
 
