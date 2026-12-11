@@ -36,3 +36,7 @@ Symmetry gives I=B(1/3,1/3)/2. Finally partial summation turns B_0(Y)~c Y^(2/3) 
  Σ_(F≤X, gcd=1) F^(−2/3) C(κ) ~ (2c/3) log X.
 ```
 Multiplying by X^(2/3) and adding the earlier error proves the stated count. If desired one can quotient by reflection as well; then divide the asymptotic by two, since reflection-fixed stencils have u=y and contribute O(X^(2/3)).
+
+### A power-saving counting input gives an O(X^(2/3)) remainder
+
+One can strengthen the main asymptotic to its stated main term plus O(X^(2/3)). For the unrestricted weighted lattice count, split to a≤b, paying O(Y^(1/3)) for the diagonal. For each a, monotonicity of C(b/a) in b gives O(1) error versus the b-integral. Write that integral as J(a)=a∫_1^{r(a)} C(r)dr, where a³r(a)(1+r(a))=2Y and J is set to zero beyond Y^(1/3). Since C(r)≪r^(−1/3), J(a)≪Y^(1/3), and implicit differentiation gives |r'(a)|≤3r(a)/a, hence |J'(a)|≪Y^(1/3)/a. Comparing the a-sum with its integral for a≥1, and adding the portion 0<a<1, costs O(Y^(1/3)log(2Y)). Thus the unrestricted count has this error about its area. Möbius summation over d≤Y^(1/3) multiplies this error by at most an extra logarithm, and the tail of the area factors is O(Y^(1/3)). Consequently B_0(Y)=cY^(2/3)+O(Y^(1/3)log²(2Y)), and the error integral in the final partial summation is bounded. As a finite sanity check, direct integer counting gives S(10^k)=202,1638,11409,72577,435508,2505284 for k=3,...,8.
