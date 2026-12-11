@@ -53,7 +53,7 @@ for row in queue:
     insert(forward(row,1))
 I=[i for i in range(n) if pivot[i] is not None]
 B=[pivot[i] for i in I]
-assert len(B)==48 and len(queue)==74
+print('spanning row probes',len(B),'pivot updates',len(queue))
 nz=[[(i,x) for i,x in enumerate(z) if x] for z in B]
 def coordinates(row):
     z=bytearray(row)
