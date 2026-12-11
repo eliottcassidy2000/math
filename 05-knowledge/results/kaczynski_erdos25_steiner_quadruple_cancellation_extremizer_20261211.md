@@ -25,3 +25,16 @@ This increases with v and for r>=10 its endpoint at v=r is strictly less than th
 For r=8, refine f>=g using the tetrahedron-triangle incidences alone. Any two distinct tetrahedra share at most one triangle, so if g>0 and m_T denotes the number of tetrahedra covering a triangle, sum m_T=4g and sum m_T^2<=g(g+3). Cauchy gives f>=ceil(16g/(g+3))>=g for 1<=g<=14. Thus E<=1-v+C(v,2)<=21. Equality here would force v=8,e=28,f=g. If g=0, no triangles are present and e<=14, impossible. If g>0, at least e-3(M-g) edges belong to tetrahedra, because any remaining facet contributes at most three edges. For v=8 and f=g, the Cauchy bound already forces g>=13. Then at least 25 of the 28 edges are in tetrahedra. Every edge in a tetrahedron lies in two triangles, implying 3f>=50, impossible for f<=14. This rules out positive equality.
 
 Finally for r=8 each three points of F_2^3 are affinely independent and span exactly one affine plane with four points. There are 14 such planes; the face counts are v=8,e=28,f=56,g=14, giving E=-21. The former positive Fano example and this negative quadruple example are incidence extremizers for different facet sizes rather than evidence of an unrestricted cutoff.
+
+## Linear stability in the number of missing triples
+
+Write B_r=r-1-C(r,2)+3M and let Delta=B_r+E be the deficit from the negative extremum. Counting triangles per edge with the ambient bound r-2 gives the exact budget identity
+
+    Delta = (r-v) + (3-12/(r-2))(M-g)
+            + (1-3/(r-2))(4g-f) + (e-3f/(r-2)).
+
+Each term is nonnegative. The overcount of distinct triples when summing over tetrahedra is at most 4g-f plus the number of triangle facets not covered by any tetrahedron. To isolate an approximate Steiner design from just the tetrahedra, let f_4 be their triangle shadow. Since f-f_4<=M-g, the number of missing triples in that shadow satisfies
+
+    4M-f_4 <= 4(M-g)+(4g-f)+(M-g) <= 5 Delta     (r>=8).
+
+The total repeated-triple multiplicity among tetrahedra is likewise at most (4g-f)+(M-g)<=2 Delta. The first inequality for missing triples is often tighter at larger r. This stability counts actual triples lost or repeated, not merely disagreement between support threshold functions.
