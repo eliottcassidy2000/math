@@ -37,3 +37,18 @@ For the rectangular \(m\times n\) honeycomb torus with \(m,n\ge2\) and \(F=mn\) 
 In particular at that optimum the new graph is cellular with exactly two disk faces and cycle rank three. To prove this, write the two cubic parts as \(A_{i,j}\), \(B_{i,j}\), modulo the two periods, with \(A_{i,j}\) adjacent to \(B_{i,j},B_{i-1,j},B_{i,j-1}\). Swap the two axes if necessary so \(n\) is even; all \(B\)'s will stay unflipped. In each even row \(j\), retain all \(A_{i,j}\) except \(A_{0,j}\). Their links to the \(B\)'s in row \(j\) are an alternating cycle cut at \(A_{0,j}\), hence a path. The \(B\)'s in row \(j-1\) are pendant on that path, except \(B_{0,j-1}\), which is isolated. These \(n/2\) strip trees and \(n/2\) isolated vertices exhaust the retained skeleton at this stage.
 
 For \(j=0,2,\ldots,n-4\), retain one more junction \(A_{0,j+1}\). Its three endpoints lie in the tree for strip \(j\), the tree for strip \(j+2\), and the isolated vertex \(B_{0,j+1}\) of that next strip. Thus each new three-edge star merges three previously distinct tree components without a cycle. The bridges run along a path of strips, not around the torus wrap. The remaining two components are the merged tree and the original isolated \(B_{0,n-1}\). The number retained in the \(A\) class is \(n(m-1)/2+n/2-1=F/2-1\); flipping all other \(A\)'s costs \(F/2+1\), exactly the lower bound. This proof counts the cubic skeleton; retaining the physical subdivided arms merely adds degree-two vertices and dangling paths without changing forestness. No corresponding optimal formula for odd-by-odd covers is needed for the even result.
+
+## Odd-by-odd tori: carry one isolated port through the row pairs
+
+The odd case also attains the counting bound. Consequently for **every** rectangular \(m\times n\) torus with \(m,n\ge2\),
+\[
+       \min |X|=\left\lceil\frac{mn+1}{2}\right\rceil.
+\]
+If \(mn\) is odd, the optimum residual graph is a single tree and the new cellular graph has one face.
+
+Let \(m,n\) both be odd, with indices starting at zero. Again retain every \(B\). In row 0 retain all \(A\)'s except index \(m-1\), forming a main tree on row-0 \(B\)'s and row-\((n-1)\) pendants, with \(B_{m-1,n-1}\) isolated. For the successive row pairs \((j,j+1)=(1,2),(3,4),\ldots,(n-4,n-3)\), proceed as follows:
+
+1. In odd row \(j\), retain the \(A\)'s at indices \(0,2,\ldots,m-3\). Their two same-row neighbors are disjoint pairs \(\{B_{i-1,j},B_{i,j}\}\) (indices cyclic). Each joins the main tree via \(B_{i,j-1}\). Only \(B_{m-2,j}\) remains isolated in that row.
+2. At even row \(j+1\), retain the same even indices, attaching all but \(B_{m-2,j+1}\) to the main tree. Also retain \(A_{m-2,j+1}\), whose neighbors are the two isolated ports \(B_{m-2,j}\), \(B_{m-2,j+1}\) and the already attached \(B_{m-3,j+1}\). This absorbs both ports without a cycle, resetting the invariant for the next pair.
+
+In the final odd row \(n-2\), retain the odd indices \(1,3,\ldots,m-2\), which attach disjoint same-row pairs to the main tree and leave only \(B_{m-1,n-2}\) isolated. In the last row \(n-1\), retain just \(A_{m-1,n-1}\): it connects this last isolated port, the initial isolated \(B_{m-1,n-1}\), and the already attached \(B_{m-2,n-1}\). Thus the torus closes with a tree rather than a cycle. The retained stars each add three edges, so the tree's edge equation \(3R=F+R-1\) gives \(R=(F-1)/2\) retained \(A\)'s and \(F-R=(F+1)/2\) flips. This explicitly shows where odd parity spends the last two isolated ports that the even construction leaves in separate components.
