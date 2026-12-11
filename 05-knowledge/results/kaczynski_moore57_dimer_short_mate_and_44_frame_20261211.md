@@ -54,3 +54,16 @@ For a high on a hot cycle the contribution is at most one own low neighbor, two 
 
 Thus for at most 289 switches, the only surviving necessary interaction components for isolated unit dimers are singletons, edges, and negative triangles.
 
+## Weight two forces a unique four-high block and a short incidence list
+
+The same budget \(\sum a\le6\) permits **at most one isolated weight-two dimer**, and its four-cycle must consist entirely of unit highs. To see this, let \(d\) be the total high weight among the dimer's eight common neighbors \(N_*\). Each parent has defect row sum two, so each sign class of its mate \(C_4\) has total high weight \(2-d\). A cycle vertex sees no element of \(N_*\) and no vertex of its own sign. Hence its high-neighbor weight is at most \(2-d\) from the opposite sign and at most \(6-(4-d)=2+d\) from outside the cycle and \(N_*\). A low cycle vertex would have defect row sum at most four, contrary to Hadamard's five-distinct-contact cut. All four are therefore high, giving \(d=0\) and one unit at each. Disjointness of the weight-two mate cycles then gives the claimed uniqueness.
+
+Every unmarked vertex has equal neighbor counts in the two signs. Let \(R\) be the number seeing all four, and \(n_{ij}\) the number seeing precisely one positive \(i\) and one negative \(j\). The common-neighbor formula for the two same-sign highs gives \(3+R=2+3Z_{p_1p_2}\), so \(R\equiv2\bmod3\). Each cross edge has \(R+n_{ij}\) common neighbors, giving \(n_{ij}\equiv1\bmod3\). Degree 13 gives both row and column sums \(10-R\) for \((n_{ij})\), so \(R\) is initially \(2,5,\) or \(8\). If \(R\ge5\), there is a low vertex seeing all four highs. Its four contacts with the highs are positive by triangles, and its contacts to every other vertex seeing all four are positive because they share four neighbors even on a nonedge. Its defect row would have at least \(R+3\ge8\) distinct contacts, more than its possible high-neighbor weight six. Thus \(R=2\), and up to swapping labels within signs the only matrices are
+\[
+ \begin{pmatrix}1&7\\7&1\end{pmatrix},\qquad
+ \begin{pmatrix}4&4\\4&4\end{pmatrix}.
+\]
+Each of the two full completers that is low has at least five distinct defect contacts (including the other completer), so it must see a high outside the marked cycle. In particular a weight-two dimer requires at least five highs overall.
+
+For ledger enumeration, apart from the two parents and the four highs, the 50 vertices split as eight common parent neighbors, two full completers, sixteen one-of-each neutrals and twenty-four with no cycle neighbors. A common parent neighbor has no edges to another such neighbor or to the cycle (triangles with a parent are forbidden). The nonedge common-neighbor count with the positive parent forces a full completer, one-of-each neutral, and zero neutral respectively to have \(0,1,2\) neighbors in the parent-common eight-set. These are exact type constraints, not merely spectral tests.
+
