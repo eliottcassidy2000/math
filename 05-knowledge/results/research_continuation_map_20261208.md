@@ -1004,3 +1004,8 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Four-killer cyclic cover sharp onset 43](rule30_middle_four_cover_exact_sharp_onset_43_20261211.md) (`2e78491c`).
 - [Bose endpoint parity and all-depth carries](erdos44_bose_all_depth_carry_parity_endpoint_20261211.md) (`6614cfe5`).
 - [Nonaffine Bose isolated forks](erdos44_nonaffine_bose_forks_branch_separation_20261211.md) (`2d809cd8`).
+
+### Seminar continuation, Dec 11 08:40–08:50 UTC
+- [Third parity-switch distortion level](shannon_rule30_parity_switch_third_level_20261211.md) (`048621cc`): exact levels and exceptional partial-wing cuts at (5,1) and (7,3).
+- [Every admissible affine Bose stride is a first clock](shannon_bose_every_admissible_first_affine_clock_20261211.md) (`866d96e6`): a generating center, displacement, or direction coefficient forces the first return.
+- [Periodic Rule 30 two-probe obstructions](shannon_rule30_periodic_rim_obstructions_7_15_25_31_20261211.md) (`b45f6a4e`): all positive multiples of 7, 15, 25, or 31; no rim-independent reset horizon.
