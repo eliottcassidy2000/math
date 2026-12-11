@@ -21,7 +21,7 @@ For attainability, once the two right exteriors have been chosen, the left exter
 \{-15,-11,-9,-8,-5,-4,-3,-1,4,6,7,9\},\qquad
 \{-16,-15,-13,-12,-11,-10,-9,-7,-6,-5,-4,-2,1,4,5,7,8,10,14\}.
 \]
-The rims are \(-15,-16\), so the common lower bound is \(-16\) and \(D=17\). Direct forward replay checks all five strip columns for 18 rows. In contrast Hardy uses \(A=110\) rather than \(010\) in temporal notation, which changes the branch and avoids this obstruction.
+The rims are \(-15,-16\), so the common lower bound is \(-16\) and \(D=17\). Direct forward replay checks all five strip columns for 18 rows. In contrast Hardy uses \(A=011\) rather than \(010\) in temporal notation, which changes the branch and avoids this obstruction.
 
 ## Scope and corrections
 
