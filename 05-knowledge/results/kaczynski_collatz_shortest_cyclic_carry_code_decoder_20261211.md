@@ -43,3 +43,23 @@ where an out-of-range binomial is zero. Indeed the positions of each clock site 
 
 At the optimum length \(c_i=A-1\), every binary corner \(d\in\{0,A-1\}^n\) containing both extremes is a separate singleton physical bucket: it is outside the upper box, it cannot shift up, and its binomial product is 1. For \(n\ge2\) there are \(2^n-2\) such buckets. Therefore **any one-exception restriction at the optimum length with nonzero background has background exactly 1**. Choosing multiple physical versions of non-corner digits cannot buy a larger uniform background at that length.
 
+## The exact mixing exponent at first full coverage
+
+At \((A-1)n\) blocks, the physical digit law is \(p_j=2^{-(A-1)}\binom{A-1}{j}\), \(0\le j<A\), independently at each clock site. Let \(U_j=1/A\), and let \(\mu_n\) be the resulting physical endpoint law (before restricting words). Strengthening [Euler's exponential separation](https://app.slack.com/archives/C0CR5PHT4LR/p1796958176665189), for each fixed \(A\ge3\), \(A\ge2B\),
+\[
+ 1-d_{\mathrm{TV}}(\mu_n,\mathrm{Unif}(Q_n))
+   =\Theta_{A,B}\!\left(n^{-1/2}e^{-nC_A}\right),\qquad
+ C_A=-\min_{0\le s\le1}\log\left(A^{s-1}\sum_{j=0}^{A-1}p_j^s\right)>0 .
+\]
+This gives the rate and the polynomial prefactor up to constant factors. In particular the square-root term is not an artifact of a chosen typical-set cutoff.
+
+To see that the carry quotient cannot change this rate, write overlap as \(\sum_x\min(\mu(x),\nu(x))=1-d_{\mathrm{TV}}\). Each endpoint has at most two stable addresses. The uniform endpoint mass \(1/Q_n\) is between one and a bounded number of times the uniform digit-word mass \(A^{-n}\). On a fiber of size at most two, its overlap lies between \(1/2\) and a constant times the sum of the individual address overlaps \(\min(\prod p_j,A^{-n})\): compare \(\min(s+t,a)\) with \(\min(s,a)+\min(t,a)\), then adjust the uniform mass. Thus it suffices to find the product-measure overlap.
+
+Put \(Z(s)=\sum_jp_j^s U_j^{1-s}\), \(s_*\) its interior minimizer, and \(r_j=p_j^{s_*}U_j^{1-s_*}/Z(s_*)\). The log derivative of \(Z\) is strictly increasing, negative at 0 and positive at 1, because \(p\ne U\) and both have full support. For iid digits of law \(r\), the sum \(L_n=\sum_{i=1}^n\log(p_{J_i}/U_{J_i})\) is centered with nonzero variance proportional to \(n\). The product overlap is exactly
+\[
+ e^{-nC_A}\,
+ \mathbb E_r\!\left[e^{-s_*L_n}\mathbf1_{L_n\ge0}
+                + e^{(1-s_*)L_n}\mathbf1_{L_n<0}\right].
+\]
+The expectation is of order \(n^{-1/2}\), including if the log-likelihood increments happen to lie in a lattice. Here is a direct binomial proof. Choose two symbols of positive \(r\)-mass with different log-likelihoods. Condition on their locations and on all other digits; the unobserved sum runs in an arithmetic progression obtained from a binomial of size \(K\), with \(K\) at least a fixed fraction of \(n\) except with probability \(O(1/n)\). Every fixed-width interval then has probability \(O(n^{-1/2})\), using the binomial maximum mass bound. Summing unit intervals against the two exponentially decreasing weights gives the upper estimate. For the lower estimate the conditional mean has variance \(O(n)\) by total variance, so with probability bounded below it is within \(O(\sqrt n)\) of zero and \(K\) is at least a fixed fraction of \(n\). A binomial value within a fixed progression step of zero lies within \(O(\sqrt n)\) of the conditional mean and has conditional mass at least a constant times \(n^{-1/2}\), by Stirling's central estimate. The exponential weight is bounded below on this fixed window. This proves the claimed order without assuming a nonlattice law or independent endpoint buckets.
+
