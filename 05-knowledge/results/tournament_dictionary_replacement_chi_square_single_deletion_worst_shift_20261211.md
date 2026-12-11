@@ -39,6 +39,16 @@ Use the iterated lexicographic product \(S_a=C_3[S_{a-1},S_{a-1},S_{a-1}]\) with
 
 Attach a new vertex \(v\) with arrows to the decorated card prescribed by one rigid binary decoration. An automorphism fixing \(v\) must preserve the decoration and is trivial, so \(A_T\le n\) even if \(v\) is not intrinsically unique. Deleting \(v\) restores the whole automorphism group of \(S_a\); its extensions fixing \(v\) give at least \(3^{(n-2)/2}/A_T\) distinct orbit points agreeing on the card. Thus \(D(T)\) is at least that large, whereas \(M^{1/n}\le n\). This gives \(\log B/n\to\frac12\log(3/2)\), realizing the maximal additional delay.
 
+## Absolute worst start: the largest automorphism group wins
+
+Let \(A_{\max}(n)\) be the largest automorphism order of an \(n\)-vertex tournament. At
+\[
+ t_{\rm worst}(c)=\frac{\binom n2\log2-\log n!+\log A_{\max}(n)}{2n}+\frac cn
+\]
+the maximum chi-square distance over all starts tends to \(e^{-2c}\). In particular exceptional cards can delay their own orbit-centered profile sharply, but they do **not** delay this absolute worst window beyond the largest-automorphism center.
+
+Indeed the no-refresh term here is \((A_T/A_{\max})e^{-2c}\). Multiply the one-deletion coefficient by this same ratio. The bound used above gives \(A_TD(T)\le n^2\,3^{(n-2)/2}\). Also \(A_{\max}\ge 3^{(n-O(\log n))/2}\) by taking an ordered sum of the iterated three-cycle tournaments according to the base-three digits of \(n\), with independent automorphisms inside each block. Thus \((A_T/A_{\max})B=2^{-(n-1)/2}\exp(O(\log n))=o(1)\) as an upper bound. The remaining time-offset factor is bounded, because \(\log A_{\max}=O(n)\). The previously uniform multi-deletion estimate applies at these bounded offsets. A starting chart attaining \(A_{\max}\) gives the matching lower bound through the no-refresh term. At leading plus constant order, this center is \((n-1)\log2/4-\tfrac12\log n+\tfrac12+\tfrac14\log3+o(1)\); the exact formula with \(A_{\max}\), not this coarser expansion, locates the width-\(1/n\) profile.
+
 ## Replay
 
 Node; 1,098 labeled small tournaments independently verify the single-card incidence sum via counting distinct orbit configurations and via counting permutations modulo the stabilizer.
