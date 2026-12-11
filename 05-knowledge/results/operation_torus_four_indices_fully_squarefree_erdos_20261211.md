@@ -23,7 +23,7 @@ Write \(\eta=(4+3i)/5\), so \(\rho=\eta^2\), and \(T\) is divisible by four in e
 \]
 Otherwise \(v_2(I_T)\ge2\), so the torus index is not squarefree. On the negative sign class \(I_{10}\) is odd, and exactly one of 2 and 5 is square modulo \(p\).
 
-When \(\varepsilon=-1\) we have \(v_2(p-1)=1\) and neither \(I_2\) nor \(I_5\) can have a square factor at 2. When \(\varepsilon=+1\), the square of the two rational bases must not be a fourth power. That is a genuine extra condition of conditional probability \(1/2\), not a consequence of the sign \((10\mid p)\). The joint result has to retain this bit alongside the odd-prime sieve.
+When \(\varepsilon=-1\) we have \(v_2(p-1)=1\) and neither \(I_2\) nor \(I_5\) can have a square factor at 2. When \(\varepsilon=+1\), whichever of the two rational bases is a square must not be a fourth power. That is a genuine extra condition of conditional probability \(1/2\), not a consequence of the sign \((10\mid p)\). The joint result has to retain this bit alongside the odd-prime sieve.
 
 ## 2. Independence from the odd radicals, after fixing the base class
 
