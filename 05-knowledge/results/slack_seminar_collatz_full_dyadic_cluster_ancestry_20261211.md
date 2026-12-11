@@ -58,3 +58,16 @@ modulo \(A+B\), where \(A/B=-1\) and \(U_h=\sum_{i<h}(A/B)^i\) reads the parity 
 Thus a necessary condition for close cross-length hits, at every fixed repair precision, is \(h\equiv h'\bmod 2(A-B)\), not just modulo \(A-B\). This is a necessary condition, not a construction of a resonance.
 
 The marked-process argument now works jointly across any fixed menu of diameter less than \(2(A-B)\). At each length the same exact recurrence and dyadic staircase hold, with its own binary starting depth and normalized threshold. Revealing all lengths and their fixed truncated marks costs only a fixed number of extra phase digits compared to revealing one. In the common blocks, cross-length close hits are excluded by the doubled congruence, and long-range conditional mesh errors are \(O_{\rm menu,h}(a^{-s})\) at gap \(s\), just as for minima. The block Laplace transform therefore multiplies to that of *independent marked Poisson cluster processes*, with the list law above at each length. For the common ratio threshold and the first \(H=2(A-B)\) lengths, the error bound for adding the remaining lengths is consequently of order \(A^{-2(A-B)}\) rather than \(A^{-(A-B)}\), using Hadamard's same one-point tail bound.
+
+## The first real resonance transmits a fixed number of bits
+
+[Euler's first-resonance calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796952243649599) constructs same-position joint rare hits for lengths \(1\) and \(1+d\), \(d=2(A-B)\). For these hits \(e_1=Pw,\ e_{1+d}=Qw\) with the odd integers \(P=B^d,\ Q=(A^{1+d}-B^{1+d})/(A-B)\). Write their complete ancestry marks \(Z_1,Z_{1+d}\) (called \(Q_j\) above for a fixed length) on the same phase. The underlying binary endpoint equations, lifted through every power of 2, give the equality
+\[
+  e_1+M_1Z_1=\frac{P}{Q}\big(e_{1+d}+M_{1+d}Z_{1+d}\big)
+  \quad\text{in }\mathbb Z_2.
+\]
+Indeed the exact \(2\)-adic binary readings differ by the ratio \(P/Q\) of the geometric-sum factors, with the same \(B^{2k}\) term at a common position. Subtract the equality between the ordinary coefficients and use \(M_{1+d}/M_1=A^d\) to get
+\[
+                      Z_1=(P/Q) A^d Z_{1+d}.
+\]
+This is stronger than independence failing: the long block's mark determines the one-short mark and shifts its valuation by exactly \(90d\). Given a deep same-position shared event, \(Z_{1+d}\) is Haar, since the event uses only digits through the ordinary deepest coefficient. Thus the short block automatically passes its first \(90d\) ancestry bits, with an independent geometric valuation tail thereafter. Equivalently its hit continues for the next \(d/2\) insertion positions with certainty even if the long block exits immediately. The further continuation count is exactly the long block's further continuation count, by repeatedly applying \(bZ=D+aZ_{\rm next}\). So the first resonance locks the two *remaining* cluster lifetimes with a deterministic delay \(d/2\), on the ordinary thresholds at that simultaneous hit. This does not classify higher resonances or the joint entrance law of the two processes.
