@@ -6,7 +6,7 @@ Let n≥2 be a power of two, K_n the degree-n binary Nim field, and d≥2 the nu
 
 ## Exact nested suffix law
 
-For every power of two m dividing n, let j_m=(n−m)/2. In the cyclic ring F₂[z]/z^n, z=ρ+1, the operator C is ρ^(-1)z². Thus im(C^j_m)=im(z^(n−m))=ker(z^m); both sides have dimension m and the first is contained in the second. Since z^m=1+ρ^m, this is exactly the repeated-block subspace of words of raw period dividing m, and C restricted to it is Rule 90 at width m.
+For every power of two m≥2 dividing n, let j_m=(n−m)/2. In the cyclic ring F₂[z]/z^n, z=ρ+1, the operator C is ρ^(-1)z². Thus im(C^j_m)=im(z^(n−m))=ker(z^m); both sides have dimension m and the first is contained in the second. Since z^m=1+ρ^m, this is exactly the repeated-block subspace of words of raw period dividing m, and C restricted to it is Rule 90 at width m.
 
 The raw embedding repeating the block equals multiplication by a fixed nonzero c_(n,m) in the Nim field, on the subfield K_m. For a doubling of width it is a↦a+αa, where α is the high-half generator in the binary Nim basis and a lies in the lower field; repeat these embeddings. Therefore
 ```
