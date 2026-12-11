@@ -57,3 +57,30 @@ polarization, not in the unpolarized characteristic polynomial. This
 only concerns the indicated finite-field realizations away from the
 characteristic; it neither constructs absolute shtuka descent nor
 asserts indistinguishability at the characteristic.
+
+## The missing dyadic bit disappears over either of two quadratic coefficient frames
+
+The witness at 13 has exactly one nonzero rational 2-torsion point:
+the character-sum table has exactly one zero (at \(x=10\)).
+Thus \(F\) on \(E[2]\) is nonidentity with an invariant line and
+characteristic polynomial \((X+1)^2\). It is cyclic over
+\(\mathbb F_2\): lift a vector on which \(F-1\) is nonzero, then
+that vector and its \(F\)-image form a basis over \(\mathbb Z_2\).
+Consequently the integral \(\mathbb Z_2[F]\)-module is the order
+\(\mathbb Z_2[X]/(X^2+13)\) itself. In any coefficient frame in
+which integral \(x,y\) solve \(x^2+13y^2=-1\), \(x+yF\) is a unit
+of this order, and multiplying the integral involution by that
+unit gives the polarized conjugator.
+
+This happens in the ramified coefficient extension
+\(\mathbb Z_2[\sqrt2]\): take \(x=\sqrt2\) and
+\(y^2=-3/13\equiv1\bmod8\), so \(y\in\mathbb Z_2^\times\).
+It happens in the unramified quadratic coefficient extension as
+well: there one has both a primitive cube root \(\omega\) and
+\(\sqrt{13}\) (the polynomial of \((1+\sqrt{13})/2\) is irreducible
+mod 2 with distinct roots). Set \(x=\omega\) and
+\(y=\omega^2/\sqrt{13}\); then \(x^2+13y^2=-1\).
+No field change on the elliptic curve is being made here:
+these are coefficient extensions of its marked Tate comparison.
+Both integral repairs reinforce that the original bit is an
+obstruction of the **specified** integral frame.
