@@ -40,3 +40,10 @@ Uniformly for \(|s|\le S\), the log integral \(H_s\) is at least \(J_+-O_S(J)\).
 For algebraic profiles, use the same near-linear raw grid with symmetric ordinary boxes. The weighted Fourier difference between its modulus and the optimal modulus tends to zero in \(J_+\); on each fixed interval it tends uniformly to zero, including near the logarithmic pole. Therefore the error in \(H_s\) is \(o(1)\) uniformly on \([-S,S]\). The pointwise quadratic exponential-box correction is sampled with the same local bin estimate (or partial summation over the symmetric real envelope), and root reflection keeps the circle modulus. This retains the \(L^2\Lambda=o(1)\) budget condition.
 
 As an independent limit of the second-term function, \(H_s(F_*)-J_*\log|s|=O(\log(2+|s|)/|s|)\) as \(|s|\to\infty\). On \(y\le |s|/2\) expand \(\log(1-y^2/s^2)\) and use the truncated second moment implied by \(T(R)\ll1/R\). On the tail away from distance one of the singularity use that tail bound and the logarithmic tail estimate. Within distance one use the reproducing-kernel bound \(|F_*(y)|\ll(1+|y|)^{-2}\). The bounded-center uniform theorem does not itself optimize a family whose scaled centers diverge; this limit identifies the analytic-conductor term such a further theorem would need.
+
+There is also a definite local gain from a small nonzero scaled center:
+\[
+        H_s(F_*)=H_0(F_*)-\frac{s^2}{2}\log(1/|s|)+O(s^2)
+                                           \qquad(s\to0).
+\]
+To see it, subtract \(H_0\) and integrate \(y|F_*(y)|\log|1-s^2/y^2|/2\). On \(0<y<2|s|\) use \(y/|s|\) as variable; the integrable singularity costs \(O(s^2)\). On \(2|s|<y<1\), use \(|F_*(y)|=1+O(y^2)\) near zero and \(\log(1-s^2/y^2)=-s^2/y^2+O(s^4/y^4)\), giving the displayed logarithm. The rest is \(O(s^2)\). Consequently \(H_s(F_*)\) attains a minimum at some finite \(s\ne0\), since it is continuous and tends to infinity for large \(|s|\). This is about choosing the center in the absolute-ordinate model, not permission to move a pole-centered sign criterion without rederiving it.
