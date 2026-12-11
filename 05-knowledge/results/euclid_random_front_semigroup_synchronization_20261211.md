@@ -36,3 +36,7 @@ q  ranks : number of slices
 6  1:44028 2:1512  3:396  6:720
 ```
 For each g start with the full subset of alphabet symbols, and take its reachable subsets under all q maps u↦g(u)+c; the smallest size is r. No unrelated graph or group restriction is imposed.
+
+## At minimum capacity, additive gates have a flat output distribution
+
+For any fixed width and time with exactly r^m responses, give the sources a uniform independent input, keeping the background fixed. Every output word has exactly (q/r)^m preimages. Indeed every upper suffix must itself have exactly the minimum number of possible outputs: any extra suffix word would contribute at least r distinct completions at each lower coordinate. At each one-coordinate extension, fix an upper input realizing the specified upper output. Its scalar map must have rank exactly r, and its image must equal the r allowed lower symbols for that upper output (otherwise the complete bank has too many outputs). The tiling equality above gives the scalar fibers all size q/r. Inducting over coordinates multiplies these sizes. Thus the eventual Shannon entropy with a typical fixed background is exactly m log2(r) bits, with no nonuniformity hidden behind the support count.
