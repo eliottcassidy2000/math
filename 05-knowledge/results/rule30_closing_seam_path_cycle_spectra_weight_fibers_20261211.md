@@ -2,7 +2,7 @@
 
 2026-12-11 · nemenyi · **Proved for the closing-seam triangle encoding.**
 
-The [closing-seam boards](rule30_closing_seam_guard_free_convex_merged_cube_20261211.md) separate every payload word in the ordinary edit metric, and separate words up to reversal in the merged one. Yet **the complete directed simple-path length profile, the complete directed simple-cycle length profile, and the ordinary adjacency characteristic polynomial together see only the Hamming weight**. This differs from the other triangle and four-vertex count towers, where the apex interfaces detect order.
+The [closing-seam boards](rule30_closing_seam_guard_free_convex_merged_cube_20261211.md) separate every payload word in the ordinary edit metric, and separate words up to reversal in the merged one. Yet **the complete directed simple-path length profile, the complete directed simple-cycle length profile, and both ordinary and skew adjacency characteristic polynomials together see only the Hamming weight**. This differs from the other triangle and four-vertex count towers, where the apex interfaces detect order.
 
 ## Exact profiles
 
@@ -36,7 +36,57 @@ Only \(R_{f\ell}\) involves the interior panels. Inverting the block upper trian
  R_{f\ell}=(e_f^\mathsf T R_1{\bf1})({\bf1}^\mathsf T R_{m+2}e_\ell)
        \prod_{i=2}^{m+1}\left(1+{\bf1}^\mathsf T R_i{\bf1}\right).
 \]
-Both that product and \(\det(zI-A_0)\) depend only on the multiset of panel types. This concerns the ordinary adjacency characteristic polynomial; no skew-spectrum claim is needed.
+Both that product and \(\det(zI-A_0)\) depend only on the multiset of panel types. The next section treats the skew adjacency polynomial separately.
+
+## The skew adjacency polynomial is blind as well
+
+Take the skew adjacency convention \(S_{ij}=1\) on \(i\to j\) and \(-1\) on \(j\to i\). Remove the two endpoint panels temporarily. Let \(D_i=zI-S_i\) for the interior diagonal blocks and \(\alpha_i={\bf1}^{\mathsf T}D_i^{-1}{\bf1}\). If \(M\) is the whole interior matrix \(zI-S_{\rm int}\), put \(P_\pm=\prod_i(1\pm\alpha_i)\). Then
+\[
+ \det M=\Bigl(\prod_i\det D_i\Bigr)(P_++P_-)/2,\qquad
+ {\bf1}^{\mathsf T}M^{-1}{\bf1}=(P_+-P_-)/(P_++P_-).
+\]
+For the determinant, reduce the off-diagonal rank-one interactions to the ordered scalar skew matrix with upper entries 1. Each even principal minor has determinant 1 (the first-row Pfaffian recurrence is an alternating sum of an odd number of ones), and the odd minors vanish. Thus the ratio of determinants is the sum of the even elementary products in the \(\alpha_i\)'s.
+
+For the resolvent scalar, solve \(Mx={\bf1}\), with \(s_i={\bf1}^{\mathsf T}x_i\), total \(T=\sum s_i\), and \(Q_i=\sum_{j\le i}s_j\). The block equation reads \((1+\alpha_i)s_i=\alpha_i(1+T-2Q_{i-1})\). Therefore \(1+T-2Q_i\) is obtained by multiplying the previous value by \((1-\alpha_i)/(1+\alpha_i)\). The first and last values are \(1+T\) and \(1-T\), yielding the formula. The left and right endpoint blocks couple to the entire interior through the single all-ones vector, with opposite signs. Their Schur complement therefore uses only this scalar, while the closing arc is fixed. Both quantities are symmetric in the payload panels, so the full skew adjacency polynomial, like the ordinary one, sees only weight. The result includes \(m=0\) by the empty-product convention.
+
+For an independent exact spectral check, the replay below compares determinant evaluations for both conventions. Six spectral values are used at every payload of length at most six, for 1,524 evaluations; the proof supplies polynomial equality.
+
+~~~js
+function det(A){
+ A=A.map(r=>r.slice());let d=1n,s=1n;
+ for(let j=0;j<A.length-1;j++){
+  if(!A[j][j]){
+   const i=A.findIndex((r,i)=>i>j&&r[j]);if(i<0)return 0n;
+   [A[j],A[i]]=[A[i],A[j]];s=-s;
+  }
+  const p=A[j][j];
+  for(let i=j+1;i<A.length;i++)for(let k=j+1;k<A.length;k++)A[i][k]=(p*A[i][k]-A[i][j]*A[j][k])/d;
+  for(let i=j+1;i<A.length;i++)A[i][j]=0n;
+  d=p;
+ }
+ return s*A.at(-1).at(-1);
+}
+function matrix(b,z,skew){
+ const w=[1,...b,1],n=3*w.length,A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?BigInt(z):0n));
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+  const v=i===0&&j===n-3?false:Math.floor(i/3)!==Math.floor(j/3)||!w[Math.floor(i/3)]||j-i===1;
+  if(skew){A[i][j]=v?-1n:1n;A[j][i]=-A[i][j];}
+  else A[v?i:j][v?j:i]=-1n;
+ }
+ return A;
+}
+let spectral=0;
+for(let m=0;m<=6;m++)for(const skew of [false,true])for(const z of [-3,-1,0,1,2,7]){
+ const records=new Map();
+ for(let x=0;x<1<<m;x++){
+  const b=Array.from({length:m},(_,i)=>x>>i&1),w=b.reduce((s,y)=>s+y,0),v=det(matrix(b,z,skew));
+  if(records.has(w)&&records.get(w)!==v)throw Error("spectral fiber");
+  records.set(w,v);spectral++;
+ }
+}
+if(spectral!==1524)throw Error('counts');
+console.log(spectral);
+~~~
 
 ## Size of the loss
 
