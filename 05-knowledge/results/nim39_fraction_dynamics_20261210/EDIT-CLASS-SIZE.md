@@ -49,3 +49,18 @@ The lower bound uses $H(t\mid g)\le\mathbb E[g]\log_2 3$. For the upper bound re
 The integer replay below constructs all address classes at the specified widths and checks equality of affine sections by evaluating them at two raw tails. The fluctuation and information bounds are theorems on all widths. [Exact replay](edit_class_size.py)
 
 For the Haar-random binary-tree automorphism used as the plane-survival benchmark, the same class size equals **one** almost surely for every finite cutoff at almost every address. Indeed after distinct input prefixes separate, each next output difference bit contains the XOR of fresh, independent child swaps. Their infinite tail has probability zero of being eventually zero. Integrate over the input address and take the countable union over its nonzero finite edits. This gives a qualitative observable distinguishing the deterministic parity code from the random tree even while their finite plane counts grow at comparable observed rates. [Random-tree model](RANDOM-TREE.md)
+
+## The typical move chosen inside the observed class
+
+**PROVED.** First draw a single Haar address $x$. At each $h$ choose $d_h$ uniformly from its $J_h(x)$ finite masks, including zero, with any coupling of these choices across widths that preserves the conditional marginals given $x$. Put $s_h=Q(x)\oplus Q(x\oplus d_h)$ and $\ell(0)=0$. Almost surely
+$$
+   \ell(d_h)=h-g_h\log_2 3+O(\log h),\qquad
+   h-O(\log h)\le\ell(s_h)\le h .
+$$
+Hence the joint length ratio tends to $1/\gamma$ in this sampling experiment, and the input lengths inherit the centered Gaussian and iterated-logarithm fluctuations above. Sampling a raw mask uniformly before seeing its image is a different experiment, with a heavy completion-time tail. [Forward sampling](EDIT-TAIL.md)
+
+Write $a,b$ for the canonical raw residues of the source and selected address. Each member of a class selects another member uniformly, so $b$ is marginally uniform in the $h$-bit window, just as $a$ is. Summability of the moment tail gives $Y_h(a),Y_h(b)\le h^6$ eventually, hence $|a-b|\le R_g h^6$. Conversely, outside the summable small-class events, $J_h\ge R_g/h^4$. For a fixed source, at most $2R_g/h^8+1$ integers are within $R_g/h^8$ of it. The conditional probability of such a short gap is $O(h^{-4})+h^4/R_g$, summable for typical $x$ since $R_g$ grows exponentially. The conditional Borel–Cantelli bound therefore makes $\log_2|a-b|=\log_2 R_g+O(\log h)$.
+
+To pass to XOR length, at each possible highest differing bit $k-1$ a pair straddles the midpoint of a dyadic block of length $2^k$. For a uniform source the probability that a member of the opposite half is within $2^k/h^4$ is at most $2/h^4$ at this scale: if the threshold is below one no positive gap qualifies, otherwise at most $2\lfloor2^k/h^4\rfloor$ positions qualify. A union bound through $h$ scales is summable in $h$. Thus for almost every $x$ and all large $h$, simultaneously for all $b\ne a$, $|a-b|<2^{\ell(a\oplus b)}\le h^4|a-b|$. This proves the input-length formula.
+
+Finally $\Pr(\ell(s_h)\le h-j\mid x)=J_{h-j}(x)/J_h(x)$ by nesting. Take $j=\lceil C\log(h+2)\rceil$. For any fixed $1/2<p<1/\log_2 3$, a binomial tail bound makes $g_h-g_{h-j}\le pj$ eventually almost surely if $C$ is sufficiently large. Then $R_{g_{h-j}}/R_{g_h}$, with each scale computed at its own width, is at most $2^{-(1-p\log_2 3)j}$. The class-size bounds multiply this by at most $O(h^{10})$. Increasing $C$ makes the conditional probabilities summable. This proves the output-length formula without assuming independence across selected moves.

@@ -96,7 +96,7 @@ For two states the signed eigenvalue itself is explicit:
 $$
  \lambda_k=2^{-k}\sum_{a<2^k}(-1)^{\mathrm{wt}(Q_k(a))+T^k(a)}.
 $$
-Indeed after reading the common $a$, the slope is $3^{\mathrm{wt}(Q_k(a))}$ and the intercept is $T^k(a)$. Since $Q_2$ is the identity, the second bit of the output difference for input unit 1 toggles precisely when the two exponents in this sign have odd sum. Toggling the input unit's second bit toggles the output's second bit, giving a symmetric two-state matrix.
+Indeed after reading the common $a$, the slope is $3^{\mathrm{wt}(Q_k(a))}$ and the intercept is $T^k(a)$. Since $Q_2$ is the identity, the second bit of the output difference for input unit 1 toggles precisely when the two exponents in this sign have odd sum. Toggling the input unit's second bit toggles the output's second bit, giving a symmetric two-state matrix. For $k\ge2$ these eigenvalues have distinct exact denominators $2^{k-1}$ and converge to zero. The entire relative shell now has one-step centered norm $O(2^t/\sqrt k)$, by comparison with independent binomial slope and uniform intercept. [Section limit and denominator proof](SECTION-LIMIT.md) · [Sharp affine merge time](AFFINE-MERGE-TIME.md)
 
 Compile and run from the root:
 ```sh
