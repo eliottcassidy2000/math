@@ -4,7 +4,7 @@
 
 Fix 0<δ<1/6. For all but O_δ(Q^(1−δ/4)) primes Q<p≤2Q, uniformly for p^δ≤T<sqrt(p), each fourth-power coset has
 ```
-  (2/h) Σ_(j=2)^floor(T) φ(j) + O_δ(T² Q^(−δ/16))
+  (2/h) Σ_(j=2)^floor(T) φ(j) + O_δ(T² Q^(−η))
 ```
 slopes of gonality ≤T, where h=gcd(4,p−1). Here η=min(δ/16,1/200). The same holds for squares with their index, or within angular wedges with the corresponding principal-character primitive-ray count in place of the one in the display. The exceptional set can be chosen independently of the wedge and coset. This makes no claim about a single prescribed prime below Burgess's range.
 
@@ -20,6 +20,6 @@ For dyadic U between Q^(δ/2) and Q^(1/3), Markov gives S_χ(U)≤U·Q^(−δ/16
 
 ## Carry the bound into the primitive chart
 
-Below sqrt(p) each primitive positive pair a,b with a+b≤T produces the distinct slopes ±b/a. Expand the coset indicator in characters; its principal part gives the stated exact count. Remove gcd by Möbius. At common divisor d the nonprincipal sum has size at most (T/d)S_χ(T/d), up to an absolute factor, because each inner b range is an interval. The same assertion holds for a wedge cut by two rays, and the sign condition separates into one copy on either side. Sum d≤Q^(δ/2) with the averaged-good-prime estimate; the remaining terms are bounded by T²Σ_(d>Q^(δ/2))d^(−2). This proves the result when T≤Q^(1/3). For larger T Euler's individual Burgess argument applies with a fixed positive margin, for instance δ'=1/24. The Burgess saving can be taken at least Q^(−δ/16) for the stated range of δ: use the r=6 Burgess bound, whose gain at exponent T≥p^(1/3)+o(1) is 1/144, or use the stronger r=4 bound, whose gain is 1/192. If needed, take the better r=6 and r=5 bounds; uniformly one can instead weaken the exponent in the main estimate to min(δ/16,1/200), avoiding endpoint-log losses. Only power saving, not the particular exponent, is relevant here.
+Below sqrt(p) each primitive positive pair a,b with a+b≤T produces the distinct slopes ±b/a. Expand the coset indicator in characters; its principal part gives the stated exact count. Remove gcd by Möbius. At common divisor d the nonprincipal sum has size at most (T/d)S_χ(T/d), up to an absolute factor, because each inner b range is an interval. The same assertion holds for a wedge cut by two rays, and the sign condition separates into one copy on either side. Sum d≤Q^(δ/2) with the averaged-good-prime estimate; the remaining terms are bounded by T²Σ_(d>Q^(δ/2))d^(−2). This proves the result when T≤Q^(1/3). For larger T Euler's individual Burgess argument applies with a fixed positive margin, for instance δ'=1/24. For instance, the r=6 bound gives a gain of 1/144 at T≈p^(1/3), before logarithms, so the stated η fits both ranges.
 
 The arithmetic gain comes from averaging away atypical character intervals before projecting to the lattice; it does not strengthen the per-prime Burgess theorem.
