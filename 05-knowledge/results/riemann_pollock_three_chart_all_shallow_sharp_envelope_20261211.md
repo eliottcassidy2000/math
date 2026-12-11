@@ -40,7 +40,7 @@ At \(s=1\) use \(b=(u^2+4u+3)/3\) and \(D=(u^4-10u^2+9)/3\). Expansion of the sh
 \]
 Substitution gives
 \[
-       3n^2-D-2\sqrt3 n^{3/2}+22n=\frac{649}{12}u-\frac{607}{2}
+       3n^2-D-2\sqrt3 n^{3/2}+22n=\frac{649}{12}u-\frac{7283}{24}
                                       +O(u^{-1}).
 \]
 Since \(\sqrt n=(u+1/2)/\sqrt3+O(u^{-1})\), subtracting the third growing term leaves \(-661/2+O(u^{-1})\). For direct constant-term checks, the contributions of \(3n^2-D,\ -2\sqrt3 n^{3/2},\ 22n,\ -(649\sqrt3/12)\sqrt n\) are respectively \(-138,\ -1331/24,\ -110,\ -649/24\). This proves (1).
