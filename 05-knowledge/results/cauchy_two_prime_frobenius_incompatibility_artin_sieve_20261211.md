@@ -95,3 +95,31 @@ for(let g=0;g<64;g++){
 }
 return {prime:p,curves:13,graphs:64,assignments};
 ```
+
+## Extension: any simplicial nerve via parity twists, without an OR of prime classes
+
+[Kaczynski's grouped CRT construction](https://github.com/eliottcassidy2000/math/commit/a54cf4152ed639a0786792edbf82850fd76e0d15/05-knowledge/results/kaczynski_erdos25_affine_packet_nerve_and_erdos40_simultaneous_sidon_20261211.md) realizes higher-order obstructions. There is a signed Frobenius variant with **one conjunction per vertex**, not a union of alternative prime classes.
+
+For a minimal missing face S={v₁,…,v_m}, m≥2, use m−1 fresh base primes and their independent bits x₁,…,x_(m−1) (0 means positive sign). At v_j for j<m impose x_j=0, and at v_m impose Σx_j=1 over F₂. The last relation is itself one actual quadratic twist, by the product of this block's primes, because its quadratic character is the parity character. All m demands together are impossible. Every proper subcollection has full row rank: if the parity row is present, at least one of its coordinates is not pinned, and otherwise the system is standard basis rows.
+
+Use disjoint blocks for distinct minimal missing faces, and pad each vertex with private positive-sign tests until all have D demands. Any face then imposes D·|S| independent affine equations, giving exact density 2^(−D·|S|) on the split stratum; a nonface has density 0. Thus E[(1+t)^X]=Σ_(faces S)(2^(−D)t)^|S| for arbitrary finite simplicial complexes containing their singletons. In particular the boundary of one (m−1)-simplex has exactly independent intersections through order m−1 and fails at order m. The m−1 underlying independent bits are minimal for a one-linear-condition-per-vertex block if its proper intersections are required to have the full product weights (any m−1 of its rows have rank m−1).
+
+The Artin-side correction also has an exact form. Bit x_i has independent probability π_i of 0, as in the prime-by-prime formula above. If a block includes standard pins x_i=0 for i in I, multiply Π_(i∈I) π_i. If it also includes the parity vertex, multiply further by (1−Π_(i∉I)(2π_i−1))/2, including the empty-product convention. Distinct blocks and private padding still multiply. This formula retains genuine higher-order incompatibility after the Artin sieve, but compatible marginal products no longer follow automatically from linear independence with biased bits. Physically an underlying one-arc change updates any derived parity that uses that arc; those derived outputs are not separate independent metagraph coordinates.
+
+### Exact parity replay (JavaScript function body)
+
+```js
+let faces=0;
+for(let d=1;d<=10;d++){
+ const full=(1<<d)-1;
+ for(let S=0;S<(1<<(d+1));S++){
+  const pins=S&full, parity=Boolean(S>>d), degree=pins.toString(2).replace(/0/g,"").length;
+  let count=0;
+  for(let x=0;x<=full;x++)if(!(x&pins)&&(!parity||x.toString(2).replace(/0/g,"").length%2))count++;
+  const expected=parity&&pins===full?0:2**(d-degree-Number(parity));
+  if(count!==expected)throw Error("missing-face block");
+  faces++;
+ }
+}
+return {faces};
+```
