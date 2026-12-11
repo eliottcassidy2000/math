@@ -57,3 +57,19 @@ for(let R=0;R<=160;R++){
 For the same board, erode by 0, ±(1,0), ±(0,1). Its exact half-widths in (u,v) are U=R−3 and V=R−7. The order-11 coefficient at scale R is again the sum of the two interval transforms, now D_U(ζ)+D_V(ζ^9), times 2/11. Unlike the original coefficient, it never vanishes in any of the eleven phases, for any primitive ζ.
 
 Indeed, write the two residue count vectors as a constant plus their excess vectors, and pull the second excess vector back by j↦5j. The polynomial whose coefficients are the sum of these two excess vectors vanishes at a primitive eleventh root exactly when the coefficients are all equal: the minimal polynomial is 1+z+…+z^10. Its total coefficient sum modulo 11 is (2U+1)+(2V+1)=4R−18. Hence vanishing could occur only at R≡10 (mod 11). There, U≡7 and V≡3, so the first excess set is {4,5,6,7}, and the second pulled-back excess set is {0,2,4,5,6,7,9}. The coefficient at 4 is two, while at 1 it is zero. Thus there is no cancellation even in the only candidate phase. In particular every primitive order-11 character on the shared normal line has magnitude comparable to R after the first erosion, uniformly in integer R→∞. Without erosion it had an infinite exact zero progression.
+
+## Full Manhattan erosion clock: eleven depth classes, three bounded phases
+
+After k Manhattan erosions the exact half-widths are U=R−3k and V=R−7k. Suppose R≥7k. For fixed k and R→∞ the table below lists *all* residue classes in which the coefficient of R vanishes, for any primitive eleventh root on the common normal line. It also gives the exact surviving sum there, independent of the root.
+
+| Depth | Radius phase | Exact sum on that phase |
+| --- | --- | --- |
+| k=11m | R≡5 (mod 11) | 0 |
+| k=11m+3 | R≡9 (mod 11) | −8m−3 |
+| k=11m+8 | R≡1 (mod 11) | 8m+5 |
+
+All other pairs of depth and radius residues have a nonzero leading coefficient (at fixed depth). A linear cancellation can therefore be restored at depth three, but return to an exact zero first occurs at depth eleven.
+
+Proof. For S≥0, let E_S be the set of residues that have one extra representative in [−S,S], above the common floor of (2S+1)/11. This set is invariant under negation and depends only on S mod 11. As before, a leading cancellation requires that 1_(E_U)+1_(5^−1 E_V) have all eleven entries equal, so 4R−20k+2≡0, or R≡5k+5. At this phase, the residues u=U mod 11 and v=V mod 11 sum to ten. If u=v=5 both excess sets are empty. Otherwise E_u and E_v are complementary: for u<5, E_u consists of −u,…,u, and the residues occurring twice in [−(10−u),10−u] are precisely those outside E_u. Thus it remains to ask whether E_u is invariant under multiplication by five. Since E_u is also invariant under negation, and −1 and 5 generate the full multiplicative group modulo 11, the only possible E_u are empty, {0}, or all nonzero residues (the whole set is too large to be an excess set). These occur at u=5,0,10. Substituting u≡2k+5 gives k≡0,3,8 respectively.
+
+For the exact sum, write n^(U)_j=A+1_(E_U)(j) and n^(V)_j=B+1_(E_V)(j). If both excess sets are empty the product is constant. If the first set is {0} and the second is its complement, the product at 0 exceeds the product elsewhere by B−A=−(8k+9)/11. When the sets reverse, the product difference is A−B=(8k−9)/11. Summing against any primitive character gives exactly those differences, which yields the table. The congruences and exact sums were independently replayed for all radius phases at depths 0 through 32.
