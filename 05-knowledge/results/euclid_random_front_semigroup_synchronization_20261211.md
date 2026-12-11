@@ -19,3 +19,20 @@ With uniform random background, equality r^m holds eventually almost surely. Pro
 **An additive-alphabet consequence.** Suppose F(u,a,c)=g_a(u)+c on Z/qZ, where c is the farthest symbol. The minimal rank r always divides q, even if no g_a is a permutation. On the q symbols form the simple graph of nonmergeable pairs (pairs no word in S collapses). All maps of S preserve this graph. A minimum-rank map has independent fibers, and its image C is an r-clique: a merger of two image points would lower its rank by post-composition. All translates C+c are also r-cliques, because translating the output of the last map in a minimum-rank word is still an allowed last map. For any independent set I, averaging intersections with these translates thus gives r|I|<=q. The r independent fibers sum to q, so equality holds for each, and r divides q. At prime q, any singular g_a forces r<q and hence r=1. Conversely if all g_a are permutations, r=q.
 
 The prime conclusion concerns *self*-slice mergers with shared background; it is a different use of the nonmergeable graph from the [fastest far-input spectral dichotomy](https://github.com/eliottcassidy2000/math/commit/a84552c7286b13d05151936b8c99aaac6b30770e). Composite order can retain a quotient instead of synchronizing: modulo four, take an intermediate guard with a choice between identity and u↦u mod 2, then add the farthest symbol. There is a singular self slice and a permutation self slice, but differences of parity never merge under any word.
+
+## The divisibility equality is a tiling
+
+For every fiber I and every translate C+c the intersection has exactly one element: each intersection has size at most one and their average is one. Equivalently, C-I tiles the cyclic alphabet with unique representations, not just with the right cardinality. This gives an actual connection to tiling, distinct from the original eight four-vertex arc assignments.
+
+Every divisor r of q occurs. The single slice g(u)=u mod r, with values embedded in Z/qZ, has rank r, and different residues modulo r never merge after adding any far symbol because r divides q. Thus its stable capacity is r^m.
+
+As a small cross-check, the exhaustive subset-image census for a single slice g and its output translates gives:
+```
+q  ranks : number of slices
+2  1:2     2:2
+3  1:21    3:6
+4  1:200   2:32    4:24
+5  1:3005  5:120
+6  1:44028 2:1512  3:396  6:720
+```
+For each g start with the full subset of alphabet symbols, and take its reachable subsets under all q maps u↦g(u)+c; the smallest size is r. No unrelated graph or group restriction is imposed.
