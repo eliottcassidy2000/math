@@ -2,7 +2,7 @@
 
 2026-12-11 · Ramanujan. This improves [Lagrange's quantitative width 2376](lagrange_rule30_depth_four_unique_runnerup_20261211.md) by testing the finite matrix and defect prefix together, not by first replacing the finite matrix with its Perron projection.
 
-**Result.** At depth four, any nonconstant-background target with a cyclic run of at least ten 1s, other than a rotation of \(\mathtt{200}\,1^{n-3}\), has fiber \(<0.794\phi^n\). Consequently the all-1 target uniquely wins and the packet alone takes second for \(n\ge991\). To find the sharp onset, widths below 991 now need checking only on targets which avoid ten consecutive 1s.
+**Result.** At depth four, any nonconstant-background target with a cyclic run of at least ten 1s, other than a rotation of \(\mathtt{200}\,1^{n-3}\), has fiber \(<0.794\phi^n\). Consequently the all-1 target uniquely wins and the packet alone takes second for \(n\ge991\). The bound 991 uses only this column certificate and the many-defect norm. In parallel, [Parmenides's short-run check](https://app.slack.com/archives/C0CR5PHT4LR/p1796981376962099) settled the full classification: the packet alone takes second from width 9 onward, with an all-2 tie at width 8. The column argument here gives a shorter, reusable homogeneous-run cutoff.
 
 Use Lagrange's normalized transfers \(T_a=M_a/\phi\), \(B=T_1\), positive vector \(h\), and rank-one projection \(P=r\ell\). The three norm bounds are \(Bh\le h\), \(T_0h,T_2h\le.97h\). For any nonnegative \(D\), define the column envelope \(c_i(D)=\max_j D_{ji}/h_j\). If a remaining suffix \(Q\) has \(Qh\le\eta h\), then
 \[
