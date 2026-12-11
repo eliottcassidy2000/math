@@ -37,6 +37,10 @@ For a fixed-boundary strip with at least 25 cells, apply the 25-cell result at i
 
 For fixed left boundary 0 with either fixed right bit, there is also the bound \(n+(97/22)(n-1)\) for \(n\ge1\). Except for the zero fixed row with right boundary 0, an initial leftmost one, or the one introduced on the right of an initially zero row, propagates to site one within \(n\) ticks: immediately to its left the local stencil is \(001\), and every earlier site remains zero on that tick. Site one then stays one, since its left boundary is 0, and the frozen bit supplies left boundary 1 to the suffix. Width zero costs no ticks.
 
+## Addendum: a seven-cell buffer gives coefficient 79/18
+
+Following [the eight-cell-lookahead estimate](https://github.com/eliottcassidy2000/math/blob/3500c8eb59a1fc86b4e5f07bd1e8136a9fa785c9/05-knowledge/results/kaczynski_rule30_fixed_strip_adversarial_ten_cell_front_20261211.md), the same 25-cell rank check finds an exact 79 ticks to freeze just the first 18 cells. The seven buffer cells are not the minimum needed for eventual freezing, but improve the amortized coefficient again. Remove 18 cells per block until fewer than 25 remain; the same residual estimate \(9r/2-7\le79r/18\) for \(3\le r\le24\) gives the stronger uniform bound \((79/18)n\). The left-zero bound correspondingly improves to \(n+(79/18)(n-1)\). The 22-in-97 and sharp three-cell results are unchanged.
+
 ## Replay
 
 The longest recursion uses a signed short rank array of length \(2^{25}\). Array values –1 and –2 distinguish unseen states and active recursion states. The finite tail test uses orbit entry, not first occurrence of an alternating row.
@@ -59,7 +63,7 @@ function latch(n,f){
  return [mx,x0,D];
 }
 const chk=x=>{if(!x)throw Error("strip certificate failed");};
-for(const [n,f,t] of [[5,2,9],[19,16,71],[21,18,80],[23,20,89],[25,22,97]]){
+for(const [n,f,t] of [[5,2,9],[19,16,71],[21,18,80],[23,20,89],[25,22,97],[25,18,79]]){
  const a=latch(n,f);chk(a&&a[0]===t);
 }
 const step=(n,L,R,x)=>(((x<<1)|L)^(x|(x>>1)|(R<<(n-1))))&((1<<n)-1);
