@@ -26,7 +26,7 @@ width    labeled zero basin   max first-hit time   earliest full period
  12                  242                 17                 10
  24                5,378                147                 18
  48           10,056,002             40,141                 66
- 96            not counted       at least 2,129          2,129
+ 96            not counted       at least 40,141         2,129
 ```
 
 Width 48 was exhaustively replayed using both 12-bit and 8-bit chunks, and the forward recurrence independently verifies the depth-40,141 witness `111001111100111011111111100000000001110001110111`. The modular layer checksum Σ depth·layer_size modulo 1,000,000,007 is 646333842. Width 96 has exactly 96 full-period words first hitting zero at its earliest full-period time, including `011111110010010100000011111001111111111001100110100000000100100011110100000010000000000010001000`. The direct forward replay confirms its first-hit time 2129. This does not assert a bound on the complete width-96 basin or a growth law past these depths.
