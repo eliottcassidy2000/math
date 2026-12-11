@@ -47,4 +47,14 @@ sum_{m=1}^M beta_m X^m [1/L(m+1,chi)-sum_{n<=N} mu(n)chi(n)/n^(m+1)].
 ```
 The error is O_q((qX/(2N))^(M+1)): use a Cauchy circle of radius 2/q, then sum the absolutely bounded Taylor remainder over n>N. Thus a cutoff proportional to qX plus O(log X) moment corrections gives any fixed power precision unconditionally. The open step is uniform cancellation of this arithmetic read to the critical rate.
 
+## Sparse exact tests: squares, prime powers, and any polynomial clock
+
+For every fixed integer j>=1, ordinary differentiation of the absolutely convergent arithmetic sum gives
+```
+F_chi^(j)(X) = O_(q,j)(X^-j)   (X>=1).
+```
+Indeed B^(j)(u) is bounded on 0<=u<=1 and decays exponentially times a polynomial on u>=1, and the differentiated weight is n^(-1-j). Split at n=X and use dyadic subintervals below X. Therefore the same GRH bound is equivalent to its restriction to any fixed positive integral power sequence X=n^d: interpolate at k consecutive nodes near X with k>d/2. Their spacings are comparable to X^(1-1/d), so the fixed-degree interpolation coefficients are uniformly bounded, and the remainder is O(X^-k/d). Squares even work by nearest sample and the first derivative; no higher-order machinery is needed there.
+
+It is also equivalent on every fixed prime-power clock X=p^d. The classical [Baker–Harman–Pintz prime-gap bound](https://www.cambridge.org/core/journals/proceedings-of-the-london-mathematical-society/article/abs/difference-between-consecutive-primes-ii/2EF13261B3B25458A25F41ED74AA2FC2) supplies k well-separated prime arguments in disjoint proportional boxes at distance O_k(p^theta) around the corresponding p, theta=.525. This gives k powered nodes with mutual gaps comparable to X^(1-(1-theta)/d) and bounded interpolation coefficients. The error is O(X^-k(1-theta)/d), so any fixed k>d/[2(1-theta)] suffices. In particular ordinary primes require only the two nearest bracketing primes and linear interpolation; its product remainder is O(X^(-2(1-theta))). These are exact sparse sampling reductions, not cancellation estimates at the selected knots.
+
 Archive prompts: the Bernoulli B4 residue-six corner sum (f2cb7d77), the 1/42 formal-group Bernoulli mark (b7c7bb4e), and smooth averaging of good periods (a1e944f2). They suggested retaining the finite residue regulator, then replacing the outer tail by exact Taylor moments rather than dropping it.
