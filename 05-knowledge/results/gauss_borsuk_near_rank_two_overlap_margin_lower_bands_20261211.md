@@ -3,7 +3,7 @@
 December 11, 2026 · Gauss. Combine [Riemann's midpoint and overlap lower bounds](riemann_borsuk_rank_two_midpoint_overlap_cutoff_20261211.md), the [length-corrected certificate](gauss_borsuk_rank_two_margin_at_38995_20261211.md), and [Hadamard's refit transfer](hadamard_borsuk_dual_chord_uniform_error_improved_margin_20261211.md).
 
 The five nearest-contact cells have strictly smaller diameters when either of these holds (diameter normalized to one):
-- squared circumradius ≥.38990 and the two smallest contact-defect eigenvalues sum to at most 3.8×10^−7;
+- squared circumradius ≥.38990 and the two smallest contact-defect eigenvalues sum to at most 1.9×10^−6;
 - squared circumradius ≥.38995 and that sum is at most 7.5×10^−6.
 
 This is still a restricted-rank neighborhood, not a general cutoff below .390055.
@@ -24,11 +24,11 @@ where u=1−r−s/2 and λ is the actual contact weight. Since D−2U<0, H_ℓ�
 
 It also decreases in ℓ at fixed s; it decreases in s throughout this range (u≥2U, u≤.361, s≥.499, m≥.0596 give positive derivative of the term inside the square). Thus one outward-rounded substitution at ℓ_0 is valid through length one. No pointwise approximation or exchange of optimizations is needed.
 
-The exact triple / pair incident / isolated checks on [.38990,.39010] at ℓ_0=.9999 use 881019 / 1037 / 1 boxes; on [.38995,.39010] at ℓ_0=.998 the counts are 747307 / 1075 / 1. Both certificates have no unresolved boxes.
+The exact triple / pair incident / isolated checks on [.38990,.39010] at ℓ_0=.9995 use 1130389 / 1341 / 1 boxes; on [.38995,.39010] at ℓ_0=.998 the counts are 747307 / 1075 / 1. Both certificates have no unresolved boxes.
 
 ## Transfer
 
-For r≥.3899 in this range the contact weight bound gives .1619<λ_i≤.2202, hence m/.2202>.27 and Hadamard's constants .243 for squared-radius movement and 6 for chord loss in norm a remain valid. With the volume-sampling slack removal bound, a≤3(.1619+.2202)ε/(2×.1619²)<21.9ε, where ε is the spectral tail. A unit chord would therefore transfer to length at least 1−131.4ε, at a squared radius within .243×21.9ε above the original. At 3.8×10^−7 its squared length exceeds .9999; at 7.5×10^−6 it exceeds .998. If original r≤.390055, even the larger radius displacement keeps the refit below .39010; above .390055 use the general certificate. This closes the transfer on both bands.
+For r≥.3899 in this range the contact weight bound gives .1619<λ_i≤.2202, hence m/.2202>.27 and Hadamard's constants .243 for squared-radius movement and 6 for chord loss in norm a remain valid. With the volume-sampling slack removal bound, a≤3(.1619+.2202)ε/(2×.1619²)<21.9ε, where ε is the spectral tail. A unit chord would therefore transfer to length at least 1−131.4ε, at a squared radius within .243×21.9ε above the original. At 1.9×10^−6 its squared length exceeds .9995; at 7.5×10^−6 it exceeds .998. If original r≤.390055, even the larger radius displacement keeps the refit below .39010; above .390055 use the general certificate. This closes the transfer on both bands.
 
 ## Exact integer replay
 
@@ -175,7 +175,7 @@ return {nodes,good,prune,max:String(max),unresolved};
 
 
 for(const [beg,ell,expected] of [
- [389900000n,999900000n,[881019,1037,1]],
+ [389900000n,999500000n,[1130389,1341,1]],
  [389950000n,998000000n,[747307,1075,1]]
 ]){
  const out=[certify(beg,ell),certifyPairs(beg,ell),certifyPairs(beg,ell,true)];
