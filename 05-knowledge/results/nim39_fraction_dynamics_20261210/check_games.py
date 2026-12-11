@@ -370,6 +370,33 @@ def whole_board_linear_probes():
     print('Whole-board linear probes: a five-dimensional subspace with 31 double witnesses')
 
 
+def adaptive_linear_cube():
+    # Each pair is a switch with equal integer scans in both orientations.
+    switches = ((0x0000080100100200, 0x0000021000010800),
+                (0x02121000410c2000, 0x0409200012421000),
+                (0x2004004008000000, 0x0840000420000000))
+    used = 0
+    for positive, negative in switches:
+        assert positive & negative == 0 and not (positive | negative) & used
+        used |= positive | negative
+    charge = sum(positive.bit_count() for positive, _ in switches)
+    off = [i for i in range(64) if i % 9 and not used & (1 << i)]
+    shared = 1 | sum(1 << i for i in off[:38-charge])
+    reference = None
+    for bits in range(8):
+        board = shared
+        for z, (positive, negative) in enumerate(switches):
+            board |= positive if bits & (1 << z) else negative
+        reading = line_totals({divmod(i,8): 1 for i in range(64) if board & (1 << i)})
+        if reference is None:
+            reference = reading
+        assert board.bit_count() == 39 and reading == reference
+        word = sum(((board >> (9 * i)) & 1) << i for i in range(8))
+        starts = [j for j in range(5) if ((word >> j) & 15) == 15]
+        assert starts == ([0] if bits == 7 else [])
+    print('Common-scan affine three-cube at weight 39: the score is AND of the hidden bits')
+
+
 def adaptive_diagonal():
     def target(w):
         return '1111' in f'{w:08b}'
@@ -437,6 +464,7 @@ if __name__ == "__main__":
     diagonal_probes()
     adaptive_diagonal()
     whole_board_linear_probes()
+    adaptive_linear_cube()
     check_board()
     check_time_samples()
     check_game()

@@ -159,3 +159,25 @@ Here is a five-dimensional binary space $V$ of full-board differences. In row-ma
 Each of its 31 nonzero words $d$ can be realized in **both** of the following ways. There are weight-39 boards $P,Q$ with $P\oplus Q=d$ and identical integer scans whose diagonal scores are 0 and 1. There are also $P',Q'$ with the same XOR difference, identical integer scans within that pair, and scores 0 and 0. The common scan may depend on the difference and on the requested scores. For an explicit finite certificate, the replay gives the positive signed support for every $d$ in increasing binary generator-mask order; its complement inside $d$ is the negative support. These two parts have identical line totals and carry at most three diagonal ones each. Leaving all shared diagonal sites empty gives the two zero scores. The replay finds shared diagonal sites changing exactly one score to 1, then fills the same unused off-diagonal cells to reach 39 and verifies every physical board and every line sum. The signs need not vary linearly with $d$. [31 signed lifts and their weight-39 board realizations](check_games.py)
 
 The restrictions of fewer than $5k$ fixed parity readings have a nontrivial joint kernel on $V^k$. Choose a nonzero vector in this kernel. In one nonzero coordinate realize the two different scores, and in every other nonzero coordinate realize two zero scores. In each zero coordinate choose the same board on both inputs. All reported parities and each board's full scans coincide, yet the scores have different XOR. For sufficiency, five fixed interior diagonal cells per board determine the sixth using its scanned weight. This proves the result even when a query can use all $64k$ input bits.
+
+### Mixed adaptive parities cost $2k+1$ for the XOR and $3k$ for the vector
+
+**PROVED at weight 39.** When every additional parity query may depend on the separate scans and all previously returned bits, the minimum number to recover the bitwise XOR of the $k$ diagonal scores is exactly **$2k+1$** for $k\ge1$. Recovering the ordered score vector requires **$3k$**. Each query may now mix cells from any number of boards.
+
+The lower bounds come from an affine three-dimensional family in a *single* scan fiber. Use the following three pairs of row-major masks as positive and negative supports for independent switches.
+
+| Hidden bit | Positive support | Negative support |
+|---|---|---|
+| 1 | `0000080100100200` | `0000021000010800` |
+| 2 | `02121000410c2000` | `0409200012421000` |
+| 3 | `2004004008000000` | `0840000420000000` |
+
+All six supports are pairwise disjoint. Within each pair the two line scans agree in all four directions. Occupy the positive support for bit 1 and the negative support for bit 0. Include diagonal endpoint 0 and fill the same unused off-diagonal cells to charge 39. Each board cell now depends affinely on three independent bits. The first three interior diagonal positions read the three bits, and the next three read their respective complements. The last endpoint is empty. A four-run is possible only when all three bits are 1, in which case there is exactly one. Thus the diagonal score is the AND of the three hidden bits. [Eight complete boards checked against a single scan](check_games.py)
+
+Use $k$ independent copies of this cube with uniformly random hidden bits. Conditional on any transcript, the allowed hidden inputs form an affine subspace, since the initial scans are fixed and each answered parity restricts the inputs by one linear equation. A binary tree of depth $d$ therefore gives each output probability an integer multiple of $2^{-d}$. The probability of XOR outcome 1 on the product cube is
+$$
+ \frac{1-(1-2/8)^k}{2}=\frac{4^k-3^k}{2^{2k+1}} .
+$$
+The numerator is odd, forcing $d\ge2k+1$. To recover the ordered vector, consider the transcript on which all $k$ outcomes are 1. Only one hidden input gives this vector; its leaf must impose $3k$ independent conditions.
+
+For the upper bounds, use the earlier three-cell adaptive decision tree separately on each board. The scans already identify a strong score 2. On all remaining inputs the low bit of the score equals the four-run predicate. After at most two queries per board, this low bit is either fixed or equals one last cell bit or its complement. The identity of every such cell and any complement is known from the transcript. One parity of all these last cells suffices for the XOR; the high bit was determined by the initial scans. For the full vector, use at most three queries separately on each board. Thus allowing global parity measurements saves exactly $k-1$ queries for the XOR compared with the locally named single-cell model.
