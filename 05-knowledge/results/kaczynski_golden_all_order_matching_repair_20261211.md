@@ -1,0 +1,15 @@
+# All-order polynomial repair of an unread marked Walsh coefficient
+
+Extend the [first useful polynomial degree and quadratic repair](https://app.slack.com/archives/C0CR5PHT4LR/p1796970415675119) to its exact all-order optimum. Let the cut weights have equal Dirichlet parameters of total θ; a Walsh read is the weighted sign against its character. Let H be the coefficient on 2r specified marks, r≥2. Write Y_M=∏_(e∈M)S_e for the product of pair reads over a perfect matching of the marks.
+
+The optimal degree ≤r least-squares predictor is β_r Σ_M Y_M, with
+ c_r=r!θ/(θ)_(r+1),
+ D_r=1/(θ)_(2r) Σ_(π partition of [r]) θ^|π| ∏_(B∈π)[(2|B|−1)!(2|B|−1)!!],
+ β_r=c_r/D_r.
+The fraction of prior variance removed is (2r−1)!! (θ+1)c_r²/D_r. Equivalently the numerator of D_r is r! times the formal coefficient [z^r] exp(θΣ_(l≥1)(2l−1)!(2l−1)!! z^l/l!). This is a formal finite coefficient formula, not a convergent series assertion.
+
+Proof. Flipping an arbitrary one of the phase labels preserves the probability law and multiplies a monomial by the parity of its incident degree. To share H's character, among degree ≤r pair-read monomials one must use all 2r marks, which forces exactly the matching products. Every other character sector is orthogonal to H and to those products. The action of permuting the 2r marks on the matching basis is transitive, so orthogonal projection may be computed from the invariant sum, even without any rank assumption on the Gram matrix. The Dirichlet mixed moment of characters is a sum over partitions of the character indices, with factor θ(|block|−1)! for a block whose character product is trivial, and zero otherwise, divided by the rising factorial of total order. This follows from the Dirichlet moment formula or normalized gamma cumulants. A union of the disjoint r matching edges is collectively trivial with H only if all r edges are included, so E[H Y_M]=c_r and E[H²]=1/(θ+1).
+
+For the Gram row indexed by a fixed first matching M₀, sum over all second matchings and all trivial-character partitions of the total 2r edge occurrences. In a trivial block each marked vertex has even degree there. Since the two perfect matchings give one first and one second edge at every vertex, a block contains either both incident edge occurrences or neither. Thus the block partitions the first matching edges into some B of size l. The second matching on the same 2l vertices is arbitrary, giving (2l−1)!! choices, and the block moment contributes θ(2l−1)!. Multiplying by block and summing partitions gives precisely D_r, the constant row sum. Since the invariant sum has covariance N c_r with H and variance N D_r, where N=(2r−1)!!, the predictor and variance follow.
+
+Checks: r=2 gives the row numerator θ²+18θ, hence the previously reported coefficient. At r=3 the numerator is θ³+54θ²+1800θ. For fixed r≥2 as θ→∞ the exact explainable fraction is asymptotic to (2r−1)!!(r!)² θ^(1−r). This isolates the cost of using a low-degree relational circuit rather than retaining a genuine higher Walsh read. It does not determine the fully nonlinear optimum for k>4.
