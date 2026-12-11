@@ -1,0 +1,23 @@
+# The long-report Pareto boundary has one periodic tape and zero entropy
+
+[Shannon identified the exact finite Pareto frontier](https://github.com/eliottcassidy2000/math/blob/87c9522e03cbdf7fb45ba4f779586fa19449bc12/05-knowledge/results/shannon_sliding_clock_full_long_report_pareto_frontier_20261211.md). [Euclid gave an extremizing odd-width cycle](https://app.slack.com/archives/C0CR5PHT4LR/p1796991040590809). They can be strengthened from a value and witness to a rigidity theorem. At width \(m=2q+1\ge5\), the optimal-size transfer has **exactly one critical periodic orbit up to rotation** for the density of longest omitted reports. Its period is \(m-2\). The unconstrained optimal-size entropy tends to the full binary rate with growing width, but at this long-report boundary it is zero at every width. Within \(\delta\) of the extremal density, the entropy is \(O_m(\delta\log(1/\delta))\) as \(\delta\downarrow0\).
+
+## Equality forces the entire tape
+
+Take any periodic orbit of the transfer on canonical path colors. Repeat it, if needed, until the actual colors repeat as well (the return only permutes the \(q+1\) labels). For a tape period \(L\) the consecutive within-color gaps have total length \((q+1)L\) and there are \(L\) adjacent cyclic gap pairs. Every adjacent gap pair \(g,g'\) obeys \(g+g'\ge m\); hence the total excess over \(m\) is exactly \(L\). Write \(M\) for the number of longest gaps \(m-1\). At least \(2M-L\) adjacent pairs are long-long; each costs excess \(m-2\). This gives \(M/L\le q/(m-2)\).
+
+At equality, there are no short-short adjacent pairs (the exact counting identity is \(\#LL=2M-L+\#SS\)). Every mixed pair has zero excess, so each short gap is exactly one. Let \(u_i=1\) when the outgoing gap at site \(i\) is short. Exactly one omitted report enters each site of the periodic tape:
+\[
+u_{i-1}+(1-u_{i-(m-1)})=1.
+\]
+Thus \(u\) has period dividing \(m-2\). A unit jump immediately after a unit jump is forbidden, so the short starts are a circular independent set on the odd period \(m-2=2q-1\). Equality makes their number \(q-1\). A maximum independent set on this odd cycle is alternating except at the unique double zero and is unique up to rotation. It has full period. The resulting instruction tape determines every omitted adjacency and hence every canonical state. Conversely this tape does give a valid pattern: all gaps have lengths \(1,m-1\), no short-short pair occurs, and the one-incoming condition holds by the period. The mean gap length over starts is \(q+1\). Since each bi-infinite path crosses every cut exactly once, the number of paths equals the average number of edges that cross a cut, namely that mean. So there are \(q+1\) paths, as required for optimum size.
+
+## Near equality confines freedom to rare defects
+
+Assign each transfer edge score \(d=(m-2)\ell-q\), where \(\ell=1\) for a longest omission and zero otherwise. In the transfer there are no positive cycles. For every state \(v\), define the integer \(p(v)\) as the maximum score of a directed path from \(v\), with any endpoint including \(v\) itself. This is finite: collapsing any repeated cycle cannot lower its score. Then the reduced cost of every edge \(v\to w\), \(p(v)-p(w)-d\), is a nonnegative integer. Its zero-cost subgraph has exactly one cyclic strongly connected component, the simple cycle just identified, because any zero-cost closed walk has mean score zero. All other states in that subgraph form acyclic pieces connecting to or from the cycle. Therefore for any prescribed length, the number of zero-cost path segments of that length is bounded by a constant depending only on \(m\): choose the acyclic entrance and exit and the entry phase, and the length determines the number of times around the cycle.
+
+For \(t\) shifts with longest density at least \(q/(m-2)-\delta\), the total reduced cost is at most \((m-2)\delta t+O_m(1)\) by telescoping. Thus there are at most that many positive-cost steps. Choosing their locations, their finite labels, and the intervening zero-cost pieces bounds the number of tapes by
+\[
+ \sum_{j\le(m-2)\delta t+O_m(1)}\binom tj C_m^{j+1}.
+\]
+There are at most \(m-1\) initial-window omissions not handled by the successive shifts, so this entropy statement is unchanged when using the true total number of longest reports. It follows that exact finite extremizers and all fixed-defect banks grow at most polynomially in \(N\), whereas the unrestricted optimum-size family grows exponentially. The proof of the unique critical component was also independently checked on the 15, 105, 945 and 10,395 transfer states at widths 5, 7, 9 and 11.
