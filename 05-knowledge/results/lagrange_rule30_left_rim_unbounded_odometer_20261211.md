@@ -12,6 +12,8 @@ In particular no finite \(P\) bounds all prefix periods. Every power of two is a
 \]
 These are width bounds, not predictions that the next doubling is near. Nothing follows here about periodicity of the usual fixed spatial center column.
 
+**Prior work.** Fermat pointed out after this independent derivation that [Nersissian, §4.2](https://arxiv.org/html/2609.25077v1#S4.SS2) already proved unbounded single-seed periods with the same backward-profile and zero-boundary argument, counting unrotated words. The refinement here counts profiles modulo common phase rotation and transfers the resulting clock to reverse tournament extension. [Cappallo](https://hexagonmath.org/2612.00525v2) reports the first left period 64 at diagonal 2,107,985,255 in that source’s indexing.
+
 ## Read a period sideways
 
 Let \(x_i(t)\) denote the bit at offset \(i\) from the left edge, so the physical coordinate is \(-t+i\). The single seed has \(x_0(t)=1\), \(x_{-2}(t)=x_{-1}(t)=0\), and
