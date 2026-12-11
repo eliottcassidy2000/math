@@ -44,3 +44,16 @@ Reusing the same directory resumes at the next unprocessed pair. An optional fin
 **FINITE-EXACT.** Depth 9 covered all 8,192 representatives, or 131,072 raw parameter pairs. The maximum numerator was 7,567,808 with unique representative (57,14), the classical numerator was 6,081,728 and the denominator was 134,217,728. In particular a certified block exponent at this depth is −log₂(M₉)/9 > 0.4609. Partial results at higher levels cannot replace that exponent. For a completed level the output reports the exact numerator, first maximizing representative, count of winning representatives, ordinary Q_h numerator (`raw`), and coverage. Multiply the winning-representative count by 16 to count all maximizing parameter pairs.
 
 On the session host h=9 took 0.24 s and a partial h=10 run processed about 8,600 representatives per second. Each increment of depth multiplies the number of inner operations by about 16. Extrapolating this short benchmark gives roughly one minute for h=11, 16 minutes for h=12 and four to five hours for h=13; those estimates vary with competing work.
+
+## Completed larger blocks
+
+**FINITE-EXACT.** All orbits were visited at each of these widths. The denominator for the probability in a row is $2^{3h}$. Each maximum is attained by one representative and hence by 16 raw affine parameter pairs.
+
+| $h$ | Representatives visited | Maximum numerator | Representative $(a,b)$ | Native numerator |
+|---:|---:|---:|---:|---:|
+| 9 | 8,192 | 7,567,808 | (57,14) | 6,081,728 |
+| 10 | 32,768 | 36,334,528 | (57,142) | 27,898,048 |
+| 11 | 131,072 | 170,877,632 | (455,341) | 126,018,752 |
+| 12 | 524,288 | 788,499,904 | (455,341) | 563,961,280 |
+
+The last block gives $M_{12}=12,320,311/1,073,741,824$ and $-\log_2(M_{12})/12=0.537122055\ldots$. The mixed-section inequality converts each completed block into an all-depth bound. Only a completely enumerated next row can improve the reported maximum certificate.

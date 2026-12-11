@@ -175,8 +175,10 @@ int main(int argc, char** argv) {
         if (argc == 4 && (mode == "--ordinary" || mode == "--strata")) {
             const int first = std::stoi(argv[2]);
             const int last = std::stoi(argv[3]);
-            if (first < 1 || first > last || last > 21)
-                throw std::runtime_error("ordinary mode requires 1 <= first <= last <= 21");
+            // Each surviving triple has at most eight lifts. The native 21-bit
+            // count 291563760471488 times 8^5 still fits in uint64_t.
+            if (first < 1 || first > last || last > 26)
+                throw std::runtime_error("ordinary mode requires 1 <= first <= last <= 26");
             for (int h = first; h <= last; ++h) {
                 const auto code = parity_table(h);
                 std::vector<int> section(code.size()/2), counts(code.size()/2);
