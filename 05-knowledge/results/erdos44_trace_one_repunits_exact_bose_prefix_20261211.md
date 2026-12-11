@@ -33,6 +33,16 @@ The marked condition on X=h,Y=h^q is C: X^d₀+Y^d₀=1, a smooth absolutely irr
 
 For every nonidentity test with |m|≤q^ρ, clearing denominators when n<0 gives a curve of degree O_d(|m|+1) with no common component with C. Bézout excludes only O_d(|m|+1) points of C, and hence at most that many primitive h. Summing over the signed window excludes O_d(q^(2ρ)) points. The primitive-compatible set above is larger, so one h avoids them all. The positive forced exponents are exactly m=d₀p^j−d, and restricting to m≥0 gives j≥v and the claimed ordinary prefix. Taking a representative window with the negative residues at the far end preserves the ordinary extension conclusion. For smaller finite marked subsets simply delete unwanted initial entries, at finite cost.
 
+## Affine readout and odd-characteristic higher-base prefixes
+
+The same proof allows `Tr(h^(A m+d))=1` for any fixed positive integer A whenever gcd(A,q²−1)=1: h^A is primitive so the result is still a size-q Sidon chart on the *ordinary m clock*. The exact signed prefix consists of the integer solutions of A m+d=d₀p^j. In Bézout the new per-test degree is still O_(A,d)(|m|+1). There are arbitrarily large q=p^k with the required coprimality if and only if gcd(A,p²−1)=1: necessity follows from p²−1 | q²−1, and for sufficiency choose k≡1 modulo the least common multiple of the multiplicative orders of p modulo the primes dividing A other than p.
+
+For example, let r>1 be odd and coprime to p−1 and take A=(p^r−1)/(p−1), d=1. Then A≡r mod (p−1) and A≡1 mod (p+1), so the coprimality is available, and the order of p mod A is exactly r (A>p^(r−1)−1). The ordinary prefix is exactly
+```
+             { (p−1)(p^(rj)−1)/(p^r−1) : j≥0 }.
+```
+Thus the method includes the [concurrent base-2^r repunits](https://app.slack.com/archives/C0CR5PHT4LR/p1796949007396569) for odd r, and in odd characteristic gives repunits at higher prime-power bases scaled by p−1, subject to the stated coprimality. For p=3,r=3 it yields 0,2,56,1514,… with an exact growing prefix.
+
 ## Replay
 
 Binomial identity checks across six characteristics, all dilations 1≤d≤24 (including inseparable powers before removing p^v), and 0≤m≤100. The irreducibility, negative-pole, character-count and Bézout steps are proved above, not inferred from this replay.
