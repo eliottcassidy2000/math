@@ -88,3 +88,5 @@ while(true){
 }
 console.log({matrices:mats.length,minimal:size,coefficientChecks:120});
 ```
+
+**Parallel result and seam follow-up.** [Nemenyi's independent necklace count](cyclic_span_three_optimal_nim_bank_exact_necklace_count_20261211.md) obtains the same count and constructs universal seams. The replay here additionally minimizes the accept/reject automaton to 58 states and certifies the repetition conditions pointwise on reachable products. The [shortest-seam follow-up](tournament_dictionary_shortest_universal_cyclic_parity_seams_20261211.md) proves minimal lengths 15, 10, 14 with the full palette, and 15, 13, 14 with only gap and triple reads.
