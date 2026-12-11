@@ -65,7 +65,7 @@ For a tournament encoding sort the five slots by (offset, slot label), orient ar
 - [July boxeph S34, THM-899's relation lattice](https://github.com/eliottcassidy2000/math/commit/29832f94c3f38a92544411b392c6dad6f580214c): a four-slot equality (1,1,−1,−1) is precisely the equal-mark test for two disjoint edges. The analytic lattice Bernoulli constant does not transfer; retaining the integral common mark does, and distinguishes the entire paired model from one chosen pairing.
 - [July klein S326, the failed component-bound recurrence](https://github.com/eliottcassidy2000/math/commit/0fba71eab515994b6cd7720a180928474a1f6616): counting only the union of projected center windows would charge overlaps in the wrong space. Count in (m,d) instead; two different Q in the same center window have disjoint target fibers.
 
-The next integer obstacle is to target preassigned d, not merely to grow a constructed bank. The norm identity gives sparse fibers for Q, and does not show those fibers hit a given m+2d−1.
+The next integer obstacle is to target preassigned d, not merely to grow a constructed bank. The norm identity gives sparse fibers for Q, and does not show that the prescribed value Q=(m+2d−1)/2 belongs to the norm image.
 
 ## Exact replay (run as a JavaScript function body)
 
