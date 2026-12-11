@@ -57,3 +57,15 @@ for(let i=0;i<todo.length;i++){
 }
 if(todo.length!==164)throw Error("product census");
 ```
+
+## Executed necklace traversal
+
+Enumerate lexicographically minimal trit rotations by the usual periodic-prefix recursion: inherit the trit one prefix-period back, or increase it and declare the current prefix length the new candidate period. At length t keep the branch exactly when its candidate period divides t and its Boolean relation has a diagonal. Suffix-completion counts from the relation automaton prune branches that cannot be admitted. Apply the backward map just to the representatives, canonicalizing each successor by rotating to its recorded necklace, then lift every discovered quotient cycle to actual phases.
+
+| Temporal length | Necklace states scanned | Quotient spatial circles | Lifted spatial cycles | Largest lifted spatial length |
+| --- | ---: | ---: | ---: | ---: |
+| 18 | 563,500 | 13 | 20 | 8,370 |
+| 19 | 1,307,615 | 12 | 12 | 2,831 |
+| 20 | 3,044,279 | 15 | 41 | 25,000 |
+
+This independently agrees with Euclid’s through-21 traversal at the common periods, while the time-20 necklace method visits only about one eighth as many candidate states as the unquotiented fifth-image scan. The fifth image and the time-rotation quotient are independent reductions and can be composed.
