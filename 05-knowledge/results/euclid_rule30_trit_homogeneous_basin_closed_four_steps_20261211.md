@@ -25,7 +25,7 @@ The target 1^n has the sole predecessor 2^n. For 2^n, choose any cyclic independ
 
 For each alternating 02 target, each 02 cell pair has preimage block 01 or 12, independently. Two adjacent 01 blocks give 10, and two adjacent 12 blocks give 121. Alternating the two kinds gives neither pattern. Thus onward branches exist only if 4 divides n, and their extendible words are the four rotations of repeated 0112. Each has one predecessor, the corresponding rotation of repeated 1222. Each of those has one predecessor, repeated 2210 in the same rotation. The forced bits follow directly from the local relations. That last word contains 10 and is a leaf. This proves the full table and the formula, including exact saturation by depth four (earlier for n not divisible by four).
 
-In particular the stronger of the two homogeneous phases is capped by L_n+4 for every n≥3, even at unbounded depth.
+In particular the stronger of the two homogeneous phases is capped by L_n+4 for every n≥5, even at unbounded depth (widths two and four have the explicitly listed larger 2-phase).
 
 ## Exact separate census of *global* eventual maxima
 
