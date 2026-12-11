@@ -121,3 +121,37 @@ for(const n of [5,7,9,11,15])for(let d=1;d<=n;d++)if(n%d===0){
 }
 console.log({inequivalentTags,pairChecks});
 ```
+
+## Run counts under the unweighted rotation quotient
+
+For balanced gap sizes a and a+1, the recent [indexed run law](https://github.com/eliottcassidy2000/math/commit/b48ba69ac27b10ea8a1138eb939a986f1b4e4efe) and the hypergeometric reformulation count indexed orders, not ordinary classes with unit weights. The unweighted analogue on binary necklaces is exact. For r cyclic gaps, m minority gaps with 0<m≤r/2, and q minority runs, the number of necklaces at that loss level is
+```
+N(r,m,q) = (1/q) Σ_(d|gcd(r,m,q)) φ(d)
+                           binom(m/d−1,q/d−1) binom((r−m)/d−1,q/d−1).
+```
+Use Burnside. A rotation of order d fixes exactly d repetitions of an indexed pattern of length r/d. Both populations and the run count divide by d. The indexed count is r/q times the two composition counts, so averaging over r rotations gives the formula. This is an ordinary-class read in the necklace sector for odd length r; the binary necklace count itself holds also for even r without asserting the tournament embedding.
+
+The indexed and unweighted-necklace distributions are not identical. For example r=8,m=4 the optimal alternating cases are one unweighted necklace out of ten, versus two indexed words out of 70. Uniformly for 1≤m≤r/2, however, the difference in probabilities of any rotation-invariant event tends to zero as r→∞. The proportion of repeated words is at most m/binom(r,m)^(1/2): for a nontrivial divisor d|gcd(r,m), fixed words number binom(r/d,m/d), whose d-th power is bounded by binom(r,m) by splitting r positions into d labeled blocks. The same bound, up to an absolute constant, applies to the proportion of non-free necklaces: count (word,nonidentity fixing rotation) pairs, and note an orbit of size r/s with stabilizer s≥2 contributes r(1−1/s)≥r/2 such pairs. The sum of φ(d) over the possible nontrivial d is at most m. On the free orbits the two laws agree. For m≥2 the bound m/binom(r,m)^(1/2) tends to zero uniformly (m=2 is explicit and for m≥3 use binom(r,m)≥binom(r,3) and m≤r/2); m=1 has only free words. Thus the indexed sqrt-threshold exp(−c²) for being optimal also holds when sampling these necklaces uniformly. It is still a run-level law, not a later survival comparison.
+
+```js
+const choose=(n,k)=>{if(k<0||k>n)return 0;k=Math.min(k,n-k);let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
+const gcd=(a,b)=>b?gcd(b,a%b):a,phi=d=>Array.from({length:d},(_,i)=>i+1).filter(i=>gcd(i,d)===1).length;
+let cells=0;
+for(let r=2;r<=14;r++)for(let m=1;m<=r/2;m++){
+ const hist=Array(m+1).fill(0), lim=(1<<r)-1;
+ for(let w=0;w<=lim;w++){
+  let count=0,runs=0,canonical=true;
+  for(let i=0;i<r;i++){
+   if(w>>i&1){count++;if(!(w>>((i+1)%r)&1))runs++;}
+   if((((w<<i)|(w>>(r-i)))&lim)<w)canonical=false;
+  }
+  if(canonical&&count===m)hist[runs]++;
+ }
+ for(let q=1;q<=m;q++){
+  let n=0;
+  for(let d=1;d<=q;d++)if(r%d===0&&m%d===0&&q%d===0)n+=phi(d)*choose(m/d-1,q/d-1)*choose((r-m)/d-1,q/d-1);
+  if(n!==q*hist[q])throw Error("necklace run law");cells++;
+ }
+}
+console.log({runCells:cells});
+```
