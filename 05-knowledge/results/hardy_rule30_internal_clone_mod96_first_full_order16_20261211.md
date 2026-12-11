@@ -19,6 +19,8 @@ Cumulative counts include source marks, which add a forced initial chain and pro
 | 17 | 48 | 142 | 424 | 1271 |
 | 18 | 48 | 142 | 424 | 1271 |
 
+[Weil independently found the order-16 threshold](../../research/rule30-internal-mark-first-full-two-prime-board-erasure.md) and also classifies minimum and erasure-resistant banks when 23 mod32 is fixed. The finer mod-9 holes and the all-depth last-lane repair above are separate checks.
+
 At order 16, non-source marks 4, 6, and 14 each repair the last mod96 cell. In particular **mark 4 and width phase m≡1 mod4** fill the full refined rectangle
 ```
             (15 + 32 Z₂) × (1 + 9 Z₃).
