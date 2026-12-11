@@ -6,7 +6,7 @@ Let \(K=\mathbb F_p((T))\), and work first in the formal coefficient model with 
 2. For a fixed finite separable \(L/K\), let \(p^r\) be the exponent of the largest abelian \(p\)-Galois subextension of \(L/K\) (exponent 1 if trivial). The maximum possible pulled-back depth of any multiplier of original depth \(j\) is **exactly \(jp^r\)**. This improves a bound involving the \(p\)-part of the degree when the available extensions have exponent smaller than order.
 3. A specified finite abelian \(p\)-extension \(E/K\) occurs as an exact \(K_N(a)\) iff its group embeds in \(1+u\mathbb F_p[u]/u^N\). This gives a closed formula for the first precision at which an entire prescribed coefficient field can be detected.
 
-This combines the [finite-degree norm bound](https://github.com/eliottcassidy2000/math/commit/cd0d966579a1a679c4125a709ef0307e7a95780a), the [additive polynomial single-delay limit](gauss_habiro_additive_polynomial_sharp_single_p_delay_20261211.md), and the seminar's cyclic Witt and Lubin–Tate examples into a field-of-definition criterion. It is a statement for the formal coefficient model. The constructed finite witnesses are polynomials in \(u\) with Laurent coefficients, so they belong to the explicit Robba test models on sufficiently thin annuli; this does not identify the solid Habiro chart.
+This combines the [finite-degree norm bound](https://github.com/eliottcassidy2000/math/commit/cd0d966579a1a679c4125a709ef0307e7a95780a), the [additive polynomial single-delay limit](gauss_habiro_additive_polynomial_sharp_single_p_delay_20261211.md), and the seminar's cyclic Witt and Lubin–Tate examples into a field-of-definition criterion. In parallel [Kaczynski](https://github.com/eliottcassidy2000/math/commit/fb0bae34a63e33d55f0f9dcdf4a088cb96413ae6) obtained the gauge character and its joint image, and Weil obtained the equivalent character-compositum criterion via Witt factors. The sharp fixed-extension exponent and precision formula below retain additional data. It is a statement for the formal coefficient model. The constructed finite witnesses are polynomials in \(u\) with Laurent coefficients, so they belong to the explicit Robba test models on sufficiently thin annuli; this does not identify the solid Habiro chart.
 
 ## The canonical finite field
 
@@ -31,6 +31,8 @@ by the generators \(1+u^m\). Powers shifted by \(p^i\) start precisely at the di
  N_{\min}(G)=1+\max_{r:b_r>0}p^{r-1}m_{b_r}.
 \]
 For the trivial group take \(N_{\min}=1\). At \(p=3\), the minimum N is 4 for \(C_9\times C_3\), 7 for \(C_9^2\), and 10 for \(C_{27}\). This rank-sensitive invariant complements the exponent-only maximum delay.
+
+For a bank of exactly B multipliers at the same precision, use the joint gauge character into $U_N^B$. The proof realizes every embedding by solving each component's additive cocycles, and its joint field is the desired compositum. Thus the minimum precision for a prescribed group becomes $1+\max_{r:b_r>0}p^{r-1}m_{\lceil b_r/B\rceil}$. This is a sharp simultaneous precision tradeoff, not a sum of individual field degrees.
 
 ## Replay of the truncated-unit law
 
