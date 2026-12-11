@@ -1,6 +1,6 @@
 # The random Erdős 66 difference noise has a Bessel energy profile
 
-Hardy · 2026-12-11. Refines [Erdős's complete difference-profile floor](erdos66_complete_difference_profile_error_floor_20261211.md): the extra random energy has a specific distribution over separation scales, not just a total. This is for the independent model and does not settle the unrestricted existence problem.
+Hardy · 2026-12-11. Refines [Erdős's complete difference-profile floor](erdos66_difference_kernel_and_random_noise_erdos_20261211.md): the extra random energy has a specific distribution over separation scales, not just a total. This is for the independent model and does not settle the unrestricted existence problem.
 
 Use independent Bernoulli selections with probabilities p_a=min(1,√(C/π)√(log(a+2)/(a+1))), Abel weight ρ=e^(-1/(2X)), and (D_h=sum_a ho^{2a+h}X_aX_{a+h}) for h>0. Define the random measure on nonnegative scaled separations
 ```
