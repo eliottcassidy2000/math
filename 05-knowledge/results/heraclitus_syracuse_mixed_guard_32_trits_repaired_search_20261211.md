@@ -46,3 +46,32 @@ function num(C){
 }
 if(num(A)-num(B)!==2n*3n**57n)throw Error("terminal witness");
 ```
+
+## 33-trit extension
+
+The next activation is **57**, with minimum binary guard zero through 56 and d−56 thereafter. A directly verified width-16 witness at d=57 is
+```
+A: 0,0,0,0,0,0,0,0,2,0,0,0,10,41,1,3
+B: 10,7,1,11,1,0,1,2,5,1,1,10,4,2,1,0
+```
+and has carry 2·3^33. The numerical height bound and the repaired reverse predicate exclude valuations 33 and 34 at 56, so monotonicity rules out activation before 57. The same strict comparison with q≤56 permits only j=57,58,59 for a better guard. Their required valuations are at least 34,35,36 respectively. These are the maximum allowed by the height bound at their budgets, and the candidate counts are 2,1,1, all excluded. Thus G(56)=32 and G(57)=33.
+
+Append this in the same replay (or create a fresh predicate with a larger budget):
+```js
+const has=make(59);
+for(const [d,s,N] of [[56,33,3],[56,34,1],[57,34,2],[58,35,1],[59,36,1]]){
+  const g=3n**BigInt(s),lim=(1n<<BigInt(d))-1n;let count=0;
+  for(let a=1n;3n*a*g<lim;a++)if(a%3n){
+    count++;if(has(d,d,2n*a*g))throw Error([d,s,String(a)]);
+  }
+  if(count!==N)throw Error([d,s,count]);
+}
+const A57=[0,0,0,0,0,0,0,0,2,0,0,0,10,41,1,3],B57=[10,7,1,11,1,0,1,2,5,1,1,10,4,2,1,0];
+function num57(C){
+ let a=0n,i=0,k=C.length;
+ for(let j=0;j<k;j++)for(let u=0;u<C[j];u++){i++;a+=3n**BigInt(j)*2n**BigInt(57-i+k-j);}
+ if(i!==57)throw Error("count57");
+ return a;
+}
+if(num57(A57)-num57(B57)!==2n*3n**BigInt(33+A57.length))throw Error("terminal witness57");
+```
