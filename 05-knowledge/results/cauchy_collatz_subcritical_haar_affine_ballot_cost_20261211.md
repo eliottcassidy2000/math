@@ -59,6 +59,30 @@ Only lengths 2 and 3 continue, each with original weight 1/3. At y>1 replace the
 
 This exceptional endpoint is not captured by the positive-opening argument and need not share the saddle's polynomial scale.
 
+
+## Addendum: the critical fixed-start probability itself has sharp order
+
+At x=x_* and every fixed y>0, with z the ordinary survival pole,
+
+    P_t(y) ≍_y z^(−t) t^(−1/2).
+
+This sharpens the vanishing fixed-start statement from the Brownian crossover. Here use the pole tilt, which is centered and has A=1. Its word weight on first crossing is z^(−(t+O_t)), not dependent on the final multiplier. The upper bound follows because positivity forces the tilted walk above a fixed floor; except for an exponentially small event, the first crossing takes at least a t letters for a small fixed a>0. The one-sided survival bound through floor(at) then costs O_y(t^(−1/2)).
+
+For the lower bound, after a fixed opening letter use a residual clock n and N=floor(n/2)+1, so the first crossing occurs by N. Let E_N be the event that the centered partial sums up to N stay nonnegative. The standard centered survival estimate gives P(E_N)≍N^(−1/2). The same occupation proof as above, but using a one-sided survival estimate for the suffix rather than a local landing estimate, gives
+
+    E[Σ_(i≤N)e^(−S_i);E_N]
+        ≪ Σ_(i≤N) (i+1)^(−3/2) (N−i+1)^(−1/2)
+        ≪ N^(−1/2).
+
+Therefore a bounded occupation retains a fixed fraction of P(E_N). For undoing the tilt one must also bound the overshoot on this rare event; unconditional tightness alone would not suffice.
+
+Write U_+(s)=Σ_j P(C_j=s, min_(i≤j) S_i≥0). The summands are disjoint in j because the clock is strictly increasing. Contributions with j<as, for a small fixed a>0, are exponentially small by a large-deviation bound on C_floor(as). For the others, first expose floor(as) letters; the path must have survived, costing O(s^(−1/2)), and conditional on that prefix the chance of ever hitting the prescribed remaining clock value exactly is at most 1. Hence U_+(s)≪(1+s)^(−1/2). On E_N, an overshoot greater than u must come from a surviving prefix at some s<n followed by a jump of length >n−s+u. The tilted exponential step tail gives
+
+    P(E_N, O_n>u) ≪ Σ_(s<n) U_+(s) e^(−c(n−s+u))
+                    ≪ e^(−cu)(1+n)^(−1/2).
+
+Taking a fixed sufficiently large u leaves a further fixed fraction of the good bridges with both bounded occupation and bounded overshoot. Taking the opening letter long enough fits the occupation under the fixed y, exactly as in §3. On these words z^(−O_n) is bounded below, proving the matching lower bound. This is for unconditional reach-and-positivity; after conditioning on long-clock survival the order is t^(−1/2).
+
 ## Three archival transfers
 
 - [August's strict-prefix ballot transport](https://github.com/eliottcassidy2000/math/commit/9697e2becf04809390191661bae7e446a3126636) prompted keeping the exact first-crossing guard separate from the prefix positivity test; here the fixed final letter ensures the guard with no additional approximation.
