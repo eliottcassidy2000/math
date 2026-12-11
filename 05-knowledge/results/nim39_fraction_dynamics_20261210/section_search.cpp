@@ -164,10 +164,24 @@ int run(int first, int last, const fs::path& directory, double allowed_seconds) 
 
 int main(int argc, char** argv) {
     if (argc != 4 && argc != 5) {
-        std::cerr << "usage: section_search FIRST_DEPTH LAST_DEPTH CHECKPOINT_DIRECTORY [WALL_SECONDS]\n";
+        std::cerr << "usage: section_search FIRST_DEPTH LAST_DEPTH CHECKPOINT_DIRECTORY [WALL_SECONDS]\n"
+                     "       section_search --ordinary FIRST_DEPTH LAST_DEPTH\n";
         return 2;
     }
     try {
+        if (argc == 4 && std::string(argv[1]) == "--ordinary") {
+            const int first = std::stoi(argv[2]);
+            const int last = std::stoi(argv[3]);
+            if (first < 1 || first > last || last > 21)
+                throw std::runtime_error("ordinary mode requires 1 <= first <= last <= 21");
+            for (int h = first; h <= last; ++h) {
+                const auto code = parity_table(h);
+                std::vector<int> section(code.size()/2), counts(code.size()/2);
+                const Count raw = energy(code, 1, 0, section, counts);
+                std::cout << "ordinary h=" << h << " raw=" << raw << std::endl;
+            }
+            return 0;
+        }
         return run(std::stoi(argv[1]), std::stoi(argv[2]), argv[3], argc == 5 ? std::stod(argv[4]) : 0);
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';

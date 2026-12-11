@@ -1,0 +1,23 @@
+# Two rounds on a Fermat number distinguish split collisions from a global symmetry
+
+Take the locally folded Berggren cutting game on the projective line over $\mathbb Z/N$, represented by primitive columns modulo units. Each fork merges children only if their *whole* projective addresses agree. For $N=F_j=2^{2^j}+1$, $j\ge2$, let $r=\omega(N)$. The following number of parents lose at **both** depths 1 and 2:
+$$
+                       3\cdot2^r-4 .
+$$
+Exactly $2^r$ of them are roots of $x^2=-1$ and have a leg-swap winning reply for the second player at **every** depth. Thus a Fermat number on these rungs is prime iff precisely two parents lose the first two games. At $F_5=641\cdot6700417$ there are eight simultaneous losses, only four accounted for by the square-root-of-minus-one strategy. These are finite game criteria on the Fermat numbers supplied as input. [Inherited determinant count and perfect-power exclusion](../prime_cycle_surfaces_20261207/OCTAHEDRAL-FORKS.md) · [Game definition and prime-level pairing proof](BERGGREN-GAME.md)
+
+**PROVED.** More generally the count holds for every odd $N>1$ whose prime divisors exceed 5 and are $1\bmod4$. Use CRT over the $r$ primary factors, allowing arbitrary positive exponents. At each primary factor all six collision roots are simple and fall into the same three disjoint pairs. Using the names $A,B,C$ of the actual children, the three lifts giving a *whole-modulus* collision are
+
+| Equal children | Local choices for the parent | Two retained children in a local coordinate |
+|---|---|---|
+| $A=B$ | $0,\infty$ | $\infty,2$, with the roles of the merged and other child reversed at the two parents |
+| $B=C$ | $1,-1$ | $1,3$, with roles reversed |
+| $A=C$ | $i,-i$ | $2+x,2-x$ |
+
+There are $2^r$ addresses for each row. These are exactly the depth-one losers, since two distinct unit branches cancel, whereas three do not. In the first row a constant CRT choice gives one child of depth-one value zero ($\infty$) and one of value one (2). Their two stems therefore give $1\mathbin\oplus 2=3$ at depth two. A genuinely mixed CRT choice gives **each** child a coordinate equal to 2. At this coordinate the three children are distinct, so its entire tuple has three distinct children. Both stem values at the parent are 2, giving zero. The second row works identically with 1 and 3: for primes greater than 5, 2 and 3 are both outside the collision locus. Thus each real row contributes $2^r-2$ common losses. In the last row the single global projective involution $J(x)=(x+1)/(x-1)$ swaps the two retained children componentwise and permutes the generators $A\leftrightarrow C$, fixing $B$. The two subtrees are isomorphic, so their equal values cancel at every depth. Summing gives the formula. For Fermat inputs all prime factors are $1\bmod8$ at $j\ge2$, and the inherited elementary argument excludes prime powers with exponent greater than one.
+
+**A second protected family.** On these Fermat rungs $x^2-2x-1=0$ also has $2^r$ solutions, since 2 is a square at every local factor and the roots lift simply. For each, $J$ fixes the parent, the middle child is the parent again, and the side branches are interchanged. Its game value is exactly the depth $h$ at every horizon. These two families carry opposite strategic information, with the same CRT multiplicity.
+
+**PROVED finite-depth obstruction to recognizing the involution by repeated play.** If every prime factor of $N$ exceeds $2\cdot9^t$, all the mixed real choices in the first two rows lose at every depth from 1 through $t+1$. Over the reals, the three descendants of a rational slope strictly above 1 remain strictly above 1. Starting at 2 or 3, after $d$ steps their positive column entries are at most $3^{d+1}$. The nonzero integers $mn$, $m^2+n^2$, $m^2-n^2$ at each node with $d<t$ then have absolute value at most $2\cdot9^t$. No factor of $N$ can create a collision on those local trees. Each of the two global children of a mixed parent has at least one such ordinary coordinate, so all its descendants form a full ternary tree through the required depth. Both branches again give the same value. This identifies why two rounds suffice for the primality count, yet a long string of individual zero values need not certify a leg-swap pairing. The argument gives a guaranteed horizon and leaves arbitrary larger depths at a mixed composite address undecided.
+
+Run `python3 composite_forks.py` to evaluate the actual labeled child tuples at $17,17^2,17\cdot41,17\cdot41\cdot73$ and the two factors of $F_5$. The universe in this check is all CRT roots of the three aligned collision pairs; the determinant argument proves that every other parent wins at depth one.
