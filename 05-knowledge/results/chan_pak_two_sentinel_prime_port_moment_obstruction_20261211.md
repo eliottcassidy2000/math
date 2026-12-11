@@ -36,6 +36,37 @@ m_(n+1) = −Σ_{j=0}^n binom(n,j) (1−(−1)^(n−j)) m_j,   m_0=1
 ```
 gives the annihilation directly. The exponential generating function follows by differentiating: M'(t)=−2 sinh(t) M(t). This is a signed formal moment series, not an assertion about a probability measure. Since Λ(1)=1 and the dimensions agree, Λ's kernel is exactly the image. Consequently a μ+(1−a)=0. If μ=1 this is impossible; otherwise a=(1−μ)^−1, and triangular inversion yields the unique F with that nonzero leading coefficient. Conversely that F does solve the singleton *function* equation W(F)(x)=x, as the x=0 equation is automatic before division. At a prime square, evaluating at the integer p recovers the missing equation modulo p; equivalently it requires L(F)(0)=1, so a=0, incompatible with the nonzero coefficient. This recovers the prior prime-square obstruction from the same hyperplane.
 
+## The first mod-5 wrapper really needs nine vertices
+
+At p=5 the unique reduced report is F(z)=z³−z: L(F)=z⁴+5z². An odd polynomial function on F₅ is determined by its values at 1 and 2, so an inner tournament works precisely when H=P(1)≡0 and P(2)≡1 mod 5. A seven-vertex inner board with out-row masks [78,4,8,18,39,79,30] gives exact values H=35 and P(2)=676, and hence yields a nine-vertex strong wrapper. The wrapper is strong automatically (the added two sentinels can connect any pair of inner vertices). The inner board happens to be strong as well, but this is not needed.
+
+The ordinary factorial bound excludes wrapper order below 5; parity excludes even wrapper order. The replay below excludes all inner boards of orders 1,3,5 and checks the witness. Thus **9 is the minimum in the two-sentinel class mod 5**, not the unrestricted minimum modulus-5 replacement order.
+
+~~~js
+function values(A) {
+ const n=A.length,N=1<<n,H=[1];
+ for(let s=1;s<N;s++){
+  const verts=A.flatMap((_,i)=>s>>i&1?[i]:[]);
+  function paths(remaining,end) {
+   if(!remaining.length)return 1;
+   return remaining.reduce((v,i,j)=>v+((end<0||A[end]>>i&1)?paths(remaining.filter((_,k)=>k!==j),i):0),0);
+  }
+  H[s]=paths(verts,-1);
+ }
+ return [H[N-1],H.reduce((c,h,s)=>c+h*H[(N-1)^s],0)];
+}
+for(const n of [1,3,5]){
+ const E=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);
+ for(let m=0;m<2**E.length;m++){
+  const A=Array(n).fill(0);
+  E.forEach(([i,j],k)=>{if(m>>k&1)A[i]|=1<<j;else A[j]|=1<<i;});
+  const [h,q]=values(A);
+  if(h%5===0&&q%5===1)throw Error("smaller inner board");
+ }
+}
+if(String(values([78,4,8,18,39,79,30]))!=="35,676")throw Error("witness");
+~~~
+
 ## Exact replay
 
 ~~~js
