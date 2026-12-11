@@ -96,3 +96,13 @@ const det=(ex[0]-ex[4])*(ex[1]-ex[4])*(ex[0]-ex[1]);
 if(det%4||det%8===0)throw Error("2-adic Hensel");
 return {counts,witness,images,det};
 ```
+
+## Consequence without prescribing the index sum: a barrier to tighter pointwise balance
+
+The fixed-sum missing targets also rule out extremely balanced **unrestricted five-slot** witnesses. Fix 0<ρ<1/2 and consider S=5T(m)+md in the short shell above. For all sufficiently large m, if a positive witness has |u_i−m|≤R=ρ√m at each index, its index sum must automatically be 5m. To see this, now put s=Σr_i without assuming it zero. Taylor expansion gives
+```
+ S−5T(m) = ((3m²−1)/6)s + (m/2)Σr_i² + (1/6)Σr_i³.
+```
+The last two terms combined are nonnegative (each is r_i²(3m+r_i)/6). If s≥1, the linear term exceeds the target residual md=O(m^(5/3)). If s≤−2, the bound Σr_i²≤5R² gives an expression at most −m²+(5/2)ρ²m²+O(m^(3/2)), hence negative. If s=−1, the stronger bound Σr_i²≤4R²+1 holds for R>1: a convex quadratic reaches a maximum in the cube slice at an extreme point, where at least four coordinates are endpoints. Their sum is an even multiple of R, and the last coordinate can lie in [−R,R] only when that multiple is zero. Thus the expression is at most (−1/2+2ρ²)m²+O(m^(3/2)), again negative. This proves the automatic sum constraint. The coefficient 1/2 is sharp for this implication: with v≥2, m=4v²−1, and offsets (v,−v,v,−v,−1), one gets residual md with d=1, sum of offsets −1, and radius v∼√m/2.
+
+Consequently for every fixed c<(6/5)^(5/6)/4, every sufficiently large dyadic interval [X,2X] contains ≫_c X^(5/9) distinct targets for which no five positive tetrahedra all lie within c N^(5/6) of N/5. Indeed `N=5T(m)+md∼5m³/6`; the value window implies |u_i−m|≤ρ√m for some ρ<1/2 by the local derivative T′(m)∼m²/2, since the offset md/5 is only O(m^(5/3)). Apply the missing progression for d≤m^(2/3)/2, producing ≫m^(2/3) choices per eligible m. The shells have width O(m^(5/3)) and spacing ≍m², and there are ≍X^(1/3) eligible centers with their shells inside [X,2X]. These targets pass the stronger fixed-sum local tests. This is a pointwise obstruction to **sub-N^(5/6) balancing**, not an obstruction to a five-term representation with uneven shares.
