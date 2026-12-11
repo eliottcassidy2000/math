@@ -25,3 +25,19 @@ This conditional bound is O(t⁻²p⁻ᵃ), uniform over the omitted deeper digi
 A quick ramification check: at depth a+1 the presence of any primitive kernel vector modulo p^(a+1) is already sufficient for the t≥1/√2 witness. Reduce both its coordinates to centered residues and divide by p^(a+1). The change by integer vectors preserves membership.
 
 Replay: `03-artifacts/scripts/hadamard_conditioned_short_configuration_tv_replay_20261211.js` checks 191,629 finite symmetric matrices for the exact late tail, including direct shallow vector-visibility checks.
+
+## The resolution scale is sharp, off its transition window
+
+For each fixed p, almost none of the late digits are visible when t·p^(a/2)→0, while the theorem above shows almost all are visible when t·p^(a/2)→∞. Thus exponent a/2 is a genuine threshold for the whole short configuration.
+
+In detail, condition on late truncation and let (j,b) be the two exponents of Γ, in increasing order. From successive divisions by p of the entire 2×2 matrix, followed by a rank-one reduction, one obtains for j≤a and B≥0
+
+    P(j=j₀, b≥a+1+B | b>a) = (1−p⁻²)p^(−2j₀) p^(−B).
+
+Indeed j₀ all-zero reductions have probability p^(−3j₀), the next rank-one reduction has probability p⁻¹−p⁻³, and the remaining scalar Schur complement has conditional valuation tail p^(-(m−1)) for m≥1. Divide by the exact late probability p^(−a−1). The total exceptional probability j>a is p^(−2(a+1)). On j≤a, the overshoot b−a−1 is geometric and independent of j (within that range).
+
+For fixed exponents j≤a<b, a primitive numerator v modulo p^c at any depth a<c≤b belongs to Γ with probability at most p^(j−c): by GL₂ invariance it has the ratio of the number p^(j+c)(1−p⁻¹) of order-p^c elements in the profile (j,c) to the p^(2c)(1−p⁻²) primitive vectors. There are O(t²p^(2c)) nonzero numerator vectors in the real ball of radius tp^c, using zero if tp^c<1. Sum over c to bound the visibility probability for fixed j,b by min(1,Ct²p^(j+b)), with an absolute C. For Z=t²p^(a+1), averaging the geometric overshoot gives
+
+    P(visible | late) ≪ Z(1+log⁺(1/Z)) + p^(−2(a+1)).
+
+To see the average, for z>0 sum p^(−B)min(1,z p^B) at B below and above log_p(1/z), and then average p^j against the geometric p^(−2j) law. This upper bound tends to zero below the stated scale. Computing the nontrivial crossover at t comparable to p^(−a/2) would require the real shape and the new coset together, rather than just the largest exponent.
