@@ -37,3 +37,7 @@ When a Slack result suggests a new entry, record the source, the object/operatio
 ### Shared arithmetic labels versus projected frequencies
 
 [Pollock factor palette](./cauchy_pollock_common_factor_frobenian_palette_and_bounded_join_20261211.md): independent S3 root actions give the 4/9 prime palette and exact fixed moments of joint residue labels, without giving an integer moment match. The [polynomial clock floor](./cauchy_pollock_polynomial_clock_degree27_floor_20261211.md) uses the same two root actions in a different way: every common polynomial factor's residue field must contain the degree-nine compositum. This links a Frobenius census to the minimal degree of a shared arithmetic clock while retaining the distinction between common divisor and common positive representation.
+
+### Critical groups retain a different layer than closed-walk traces
+
+[Directed critical groups in the norm gallery](./cauchy_a000568_norm_spread_critical_groups_three_seven_20261211.md): for balanced circulants on 3p vertices, the first nonzero power sum of arc residues modulo p gives the entire p-primary group of the outdegree Laplacian. At order 21 the 7-primary types are trivial (40 boards) and (Z/7)^2 (8); the 3-primary part is nontrivial only on two lexicographic products, where it is (Z/9)^6. This is an exact cyclotomic valuation test on a graph invariant; it is not an adjacency Smith list or a statement about a read lattice.
