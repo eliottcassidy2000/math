@@ -7,7 +7,7 @@ holds at every fixed **c<1.086**, where c=n exp(−4t). The proof is a
 two-sided refinement of the [rare-order comparison](tournament_switching_profile_past_unity_rare_order_control_20261211.md)
 and the concurrent rank-bin upper-tail argument at 1.08.
 The range up to the [spectral separation threshold](hadamard_tournament_switching_cycle_spectral_separation_20261211.md)
-π²/4 is not closed.
+π²/4 is not closed. The [parallel four-cycle band proof](hadamard_tournament_switching_profile_four_cycle_rare_orders_3_over_2_20261211.md) goes further, to 3/2; the merit of this lower threshold is the independent rank-grid comparison.
 
 ## 1. Why both tails of the occupancy matter
 
