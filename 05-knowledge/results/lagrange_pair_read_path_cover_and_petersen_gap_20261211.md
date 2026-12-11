@@ -8,7 +8,7 @@ The [tree read budget](https://app.slack.com/archives/C0CR5PHT4LR/p1796984500382
 * The distance-two path-cover law **does not scale linearly**. For an explicit G with 27 vertices, P(G)=2, L_G(2)=29, but **L_G(D)=14D for every D≥3**, the universal degree lower bound. In particular two copies of a distance-two optimum cost 58, while distance four takes only 56.
 * On each fixed G the optimal read budget does become exactly linear-periodic in D after a finite transient. Its slope is the fractional cut-budget optimum.
 
-Distance two detects one erasure, not one arbitrary error. The argument concerns fixed reads, not adaptation or realizability of any particular cellular-automaton row.
+Distance two corrects one erasure or detects one arbitrary error; it does not correct one arbitrary error. The argument concerns fixed reads, not adaptation or realizability of any particular cellular-automaton row.
 
 ## Ear decomposition gives the exact distance-two formula
 
@@ -19,6 +19,8 @@ Choose a vertex-disjoint path cover of G. For each path use its pair edges and t
 Conversely take any distance-two multigraph with m reads. Start with only the root marked. As long as some vertex is unmarked, a graph edge crosses from the marked set to its complement; it lies on a cycle because the multigraph has no bridges. The segment of that cycle outside the marked set is an ear whose endpoints are marked and whose internal vertices are new. The endpoints can coincide and the cycle can have two parallel edges. Mark the internal vertices and repeat. The internal vertices of the ears give disjoint paths in G covering all n sensors. If there are e ears, they collectively use n+e distinct reads, so P(G)≤e≤m−n. Thus distance two already contains the Hamilton-path decision problem: the degree lower bound n+1 is attained exactly for traceable G.
 
 ## A 27-sensor separation
+
+[Euclid independently found a smaller 12-sensor Petersen panel](https://app.slack.com/archives/C0CR5PHT4LR/p1796985026931349) that is tight at every even distance ≥4. The construction here also covers **every odd distance ≥3**, including distance five, and illustrates the general distance-two theorem.
 
 Start from K4 on base vertices 0,1,2,3 (these are construction labels, not the earlier root label). Replace each of the first three base vertices by a copy of the Petersen graph with outer vertex 0 removed. Attach the three old incident edges, in neighbor order, to its three ports 1,4,5. The fourth base vertex becomes the read root, labelled 30. In a gadget at base i, label its vertices 10i+j for 1≤j≤9. Call the resulting 28-vertex cubic graph H and take G=H−30.
 
