@@ -197,3 +197,7 @@ for(let n=1;n<=5;n++){
 ### Anchored scalar reads and integral Frobenius depth
 
 - [Optimal coefficient depth for rank-two scalar probes](tournament_dictionary_anchored_frobenius_optimal_scalar_probe_depth_20261211.md): the marked unit summand reads exact scalar kernels without choosing a sign. Removing the last scalar layer first reduces the sharp coefficient depth to m with known determinant, or 2m−1 in general. A half-integral perturbation separates close roots; one less layer loses actual conjugacy data. These are coefficient-ring probes on the same operator, not Frobenius powers or an unmarked scalar-orbit read.
+
+### Additive-color Hamilton charges and the integral parity defect
+
+- [Integral Hamilton charge readout](tournament_dictionary_integral_hamilton_charge_readout_20261211.md): keeping each labelled signed closed-word charge gives the whole additive gauge class at odd order. At even order the integer cycle lattice loses exactly one index-two direction; all palette two-torsion on that direction is recovered by a single triangle. This is not a result for directed cycles of a fixed ordinary tournament or unmarked histograms. Reopens S67k's length-factorization question: the first mixed log coefficient counts intersecting odd cycles with a minus sign.
