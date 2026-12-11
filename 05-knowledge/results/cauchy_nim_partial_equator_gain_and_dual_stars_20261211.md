@@ -33,6 +33,19 @@ If the mask touches at most t pairs, the two ranks in g(P) are full, and g(P)=0.
 
 This is a *visibility* threshold. The matching minimum for surviving *hidden* ambiguity has size 2^t and is a primal-code statement. The arbitrary-mask endpoint obstruction is different again: here the origin is always shown. The distinction between the rank formula and geometry of actual sensor locations is shared with the Heisenberg thread, but no optimal placement for the modular Heisenberg clock is implied.
 
+
+## Addendum: the first fourfold gain takes 2t+2 physical sites
+
+For t≥4 use [Parmenides's sharp second dual support theorem](https://app.slack.com/archives/C0CR5PHT4LR/p1796974538725639?thread_ts=1796972607.833399&cid=C0CR5PHT4LR), which says that two independent dual words need 2t touched antipodal pairs. At equality there are exactly two dimensions of relations, spanned by the stars of two disjoint (t−1)-sets. This is a theorem about *pair support*, not about physical sites.
+
+For a gain exponent ≥2, our formula requires at least two independent relations on the touched pairs and at least two complete pairs. Consequently at least 2t+2 physical sites are needed. At equality there are exactly 2t touched pairs and exactly two complete ones. The two star supports overlap in two pairs; the three types of relation coefficients on the union have populations t−1, t−1, and 2, all nonzero vectors in F₂². The evaluations at the two complete pairs must be independent on the relation space (otherwise a nonzero relation survives on single pairs only). Equivalently choose the two complete pairs from two distinct types. There are (t−1)²+4(t−1)=(t−1)(t+3) choices; show one of the two mates of each of the remaining 2t−2 pairs independently. This both attains the lower bound and classifies every optimal physical mask.
+
+Thus the count is
+
+    [binom(2t,t−1) · binom(t+1,t−1)/2] · (t−1)(t+3) · 2^(2t−2).
+
+At eight lanes this is 376,320 physical masks of size 10, above the lower hemisphere; at ten lanes it is 12,902,400 masks of size 12. The advantage is multiplied by four. This invokes the general pair-support theorem just cited; no new assumption about the two-dimensional subspace or the higher dual weights is made.
+
 ### A cross-cutoff control
 
 For arbitrary upper cutoff s, a global blind word z supported on levels ≤s is fixed by D=CZ, so as a Boolean function z(x)=Σ_T z(T)∏_{i∈T}(1+x_i). It lies in RM(s,d), with minimum possible nonzero weight 2^(d−s) by the [Reed–Muller minimum-word theorem](https://doi.org/10.1016/j.ffa.2011.12.003). Equality is possible only for d=2s. Here is a proof of the strict off-middle assertion. Equality makes z the indicator of an affine flat Hx=b of codimension s. For each size-s column basis S of H, the coefficient of monomial x_S in that indicator is det H_S=1, and by the displayed z formula the coefficient is also z(S). Hence every column basis sums to b. Swapping any nonzero nonbasis column into a fixed basis shows it equals the column replaced. Thus nonzero columns fall into s independent types and the flat is described by odd parity in each type, with any zero columns free. D is a tensor power of [[1,1],[1,0]]. The transform of the odd-parity indicator on a type of size l is the coatom layer on that type, which equals odd parity only for l=2. A free coordinate's all-one vector is not fixed either. Equality of the nonzero pure tensors forces all types to have size 2 and no free coordinates. This recovers the middle perfect matchings but also rules out Reed–Muller equality at every other cutoff. It does not determine the exact off-middle distance or the optimal endpoint-containing mask.
