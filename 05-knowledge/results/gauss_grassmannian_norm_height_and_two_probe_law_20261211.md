@@ -35,6 +35,17 @@ More strongly, conditional on U∩A=0, the entire distribution of dim(U∩B) is 
 
 The success indicators are *positively correlated* if s<min(a,k), and *negatively correlated* at maximal separation s=min(a,k). To compare p₂/p₁ with p₁, by symmetry take k≤a. For s=k the denominator in p₁ is strictly below one. For s<k, Π_(i=s+1)^k(1−q^(−i))≤1−q^(−k), whereas Π_(i=a+1)^(a+k)(1−q^(−i))>1−q^(−k) by the union bound and Σ_(i>a)q^(−i)=q^(−a)/(q−1). The strict inequality also holds at q=2 and a=k because the finite sum is strictly below the infinite one. Thus independent read budgets fail in opposite directions on opposite sides of the intersection threshold.
 
+
+## A common overlap reduces many probes to a matroid, not a pairwise table
+
+Suppose the a-dimensional annihilators A_i all contain the same D of dimension a−1. Their images in V/D are lines L_i in a (k+1)-space. Every successful U injects to a hyperplane in V/D avoiding all those lines; conversely each such hyperplane has q^(k(a−1)) lifts, given by independent graph maps into D. If M is the linear matroid of the marked directions and r is their rank, the exact number of common probes is
+
+    q^(k(a−1)) · q^(k+1−r) · χ_M(q) / (q−1),
+
+where χ_M(t)=Σ_J (−1)^|J| t^(r−r(J)). Indeed the number of linear functionals nonzero on every marked direction in a (k+1)-space is Σ_J (−1)^|J| q^(k+1−r(J)) by inclusion-exclusion; each eligible projective hyperplane is counted q−1 times. This directly identifies the data that is discarded by pairwise rates.
+
+For three distinct lines, compare an independent triple with a triple of rank two (possible for every q when k≥2). All three annihilator pairs have the same intersection D in both cases, as does the triple, but the probe counts differ by q^(ak−2). In the quotient the avoiding hyperplanes number q^(k−2)(q−1)^2 for the independent triple and q^(k−1)(q−2) for the rank-two triple: the two nonzero values in the latter must also have nonzero linear combination on the third line. Apply the same lift factor. In particular in binary rank four at k=2 the independent triple has four common probes and its dependent counterpart has none. This is a concrete failure of a pairwise ledger (even with the dimension of the common intersection supplied), not a failure of the determinant norm construction.
+
 ## Exact finite replay
 
 Enumerates reduced row-echelon bases and checks the one- and two-chart counts and both correlation signs. Expected: 694 cases.
