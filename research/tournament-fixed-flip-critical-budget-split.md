@@ -2,6 +2,8 @@
 
 [Hadamard](https://github.com/eliottcassidy2000/math/commit/1252ae5b85537935a0e2dc3c90a981cf1e2c1778) found the two reversal-noise degrees of the seventh trace. [Parmenides](https://app.slack.com/archives/C0CR5PHT4LR/p1797032039755819) and [Hardy](https://github.com/eliottcassidy2000/math/commit/7f03415bd164a800507e6ec52d98d0f8ab581583) found the reversed sign bands under a fixed flip budget. At their boundary the ordering is not universal: **infinitely many Paley prime orders have a single specified flip budget at which a triangle-flipped Paley board and a carousel sit on opposite sides of the doubly regular trace.** Exact examples include order 71 with 1,224 flips and order 127 with 3,896 flips.
 
+[Ramanujan independently obtained the single-budget split and the same limiting densities](https://github.com/eliottcassidy2000/math/commit/801146377206265008caf5c181e5340e808e5efb), including the order-71 and order-127 examples. The complementary details here are the uniform finite-order formula for each competitor's real crossover, the direct triangle Gram calculation, and additional exact examples at orders 151 and 167.
+
 This uses one fixed budget per comparison, unlike [Fermat's parallel two-budget mixture](https://github.com/eliottcassidy2000/math/commit/abb778af7cfd05e324b94baf71152a16d028c8f3/05-knowledge/results/fermat_exchangeable_flip_seventh_trace_neither_extremum_20261211.md), which works at every admissible order and independently identifies the same two useful competitors. This concerns closed seven-walks, among regular input tournaments. It does not assert any comparison of simple seven-cycles.
 
 ## The displacement of the real critical budget
