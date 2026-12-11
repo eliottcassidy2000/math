@@ -34,6 +34,14 @@ Once \(C\) has been found, impose the gauge in which every outside vertex beats 
 
 The normalized \(H\) has respectively \(1,3,7,6,13,9,9,1\) balanced two-colorings up to color exchange at sides 1 through 8, so seven is not a generally valid onset for the unique-balanced-partition criterion. This does not claim a sharp smallest side for every possible decoder. The proof is for the actual single seed, not arbitrary rim histories. In particular the isolated stage now also canonically supplies the matrix whose parity is read by the [odd-order quotient Nim statistic](tournament_switching_nim_four_values_and_fast_mixing_20261211.md); the game statistic itself still discards all but one bit.
 
+## The two rim depths distinguish each snapshot from its converse
+
+The isolated switching class is **not self-converse for every side \(q\ge3\)**, a sharp onset (sides 0, 1, 2 are self-converse). For \(q\ge8\), any isomorphism to the converse preserves the two roles because transitive two-colorings, their balance, and their enlargements are unaffected by reversal. It must reverse both internal chain indices. The core gauge of the converse is obtained by switching all outsiders, leaving their induced tournament equal to \(H^{\rm op}\). Hence a self-converse class would require
+\[
+                M_{ij}=1-M_{q+1-i,q+1-j}.
+\]
+But \(M_{q-1,q},M_{q-2,q}\) are right depths one and two on the same Rule 30 row, and always equal. In the right-depth update \(x'_d=x_d\oplus(x_{d-1}\lor x_{d-2})\), the two bits both toggle every step since \(x_0=1\), and start equal. The corresponding entries across the antidiagonal reflection are \(M_{2,1}=1\) and \(M_{3,1}=0\), a contradiction. For sides 1 through 7 the replay locates the unique core directly and checks whether \(H\) is isomorphic to its converse by degree-pruned exact enumeration. The side-zero triangle is self-converse directly.
+
 ## Replay
 
 The seed replay runs on literal arcs, the rim check verifies the finite state cycle, and the independent core finder checks every trial triple after switching and relabeling stages 8 through 24.
@@ -84,4 +92,22 @@ for(let q=8;q<=24;q++){
  if(X.length!==1||X[0].some(x=>O[x]>2))throw Error('core');
 }
 console.log(pred,start,W.slice(start).map(x=>x.join('')));
+
+function anti(H){
+ const n=H.length,d=H.map(r=>r.reduce((a,b)=>a+b,0));
+ const cand=d.map(s=>Array.from({length:n},(_,i)=>i).filter(j=>d[j]===n-1-s));
+ const order=H.map((_,i)=>i).sort((i,j)=>cand[i].length-cand[j].length),p=Array(n).fill(-1),taken=Array(n).fill(false);
+ function walk(k){
+  if(k===n)return true;const i=order[k];
+  for(const j of cand[i])if(!taken[j]&&p.every((y,x)=>y<0||H[i][x]===H[y][j])){
+   p[i]=j;taken[j]=true;if(walk(k+1))return true;p[i]=-1;taken[j]=false;
+  }return false;
+ }return walk(0);
+}
+const small=[];
+for(let q=1;q<=8;q++){
+ const M=matrix(q),G=normalized(M),hs=G.slice(3).map(r=>r.slice(3));small.push([q,cores(G).length,anti(hs)]);
+}
+console.log(small);
+for(let q=8;q<=39;q++){const M=matrix(q);if(M[1][0]===M[2][0]||M[q-3][q-1]!==M[q-2][q-1])throw Error('anti witness');}
 ```
