@@ -24,6 +24,20 @@ On the all-honest record for I, each such cell must be queried at least f+1 time
 
 For the nonadaptive bound, any undecided cell z in an ideal interval [I_0,I_1] occurs as the only difference between two permitted ideals: use I_0 together with all strict predecessors of z and then add z. If the fixed bank reads z at most 2f times, those two words have overlapping radius-f answer balls. Thus each needs at least 2f+1 reads; majority everywhere attains the sum.
 
+
+## Elongated residual rectangles: fixed noise has no leading multiplier
+
+For an m-by-n full Ferrers rectangle, m≤n, put L=ceil(log₂(1+n/m)). With fixed f, let Q be the exact worst adaptive query budget. Then
+
+    log₂ binom(m+n,m) + f log₂(1+log₂ binom(m+n,m)) − O_f(1)
+       ≤ Q ≤ mL + O_f(m+√(mL)).
+
+In particular if n/m→∞, Q∼m log₂(n/m), even with f adversarial errors. This contrasts with the exact square budget's factor f+1.
+
+For the upper bound divide the columns into at most m consecutive groups of width at most ceil(n/m). Use the known staircase method on the up to m group end columns, with reliable majority reads, at cost O_f(m). This brackets each row's last one within its one undetermined group, leaving at most L+O(1) ordinary binary-search queries per row. Make tentative blocks of at most ℓ binary-search comparisons. At the end of a block, verify its resulting bracket by reliable sentinel comparisons at its two boundaries (missing physical boundaries are already known). If bracket verification fails, undo the block and replay it with reliable majority. Each failed block used at least one distinct lie, since its starting bracket was correct and reliable boundary tests never err. Therefore the total budget is mL+O_f(m+mL/ℓ+ℓ). Choose ℓ=min(L,ceil(√(mL))), counting short rows directly, to obtain the stated bound. At most 2f+1 distinct copies per cell suffice even when a noisy comparison is revisited: keep every recorded reply at each cell and extend that cell's record to 2f+1 only when a reliable majority is requested. Reuse the resulting certified bit thereafter; this cannot increase the query tally.
+
+For the lower bound pad any adaptive tree to its worst depth Q with dummy decisions (answers can be ignored). For each staircase, its transcripts arising from distinct subsets of at most f lying positions are distinct: look at the first answer index at which the chosen subsets differ, with the adaptive path identical until then. Transcript sets for different staircases are disjoint by correct decoding. Therefore binom(m+n,m) Σ_(j=0)^f binom(Q,j) ≤ 2^Q. This gives the stated logarithmic penalty after the noiseless information bound, with the harmless O_f(1) term covering small Q. The estimates log₂ binom(m+n,m)=m log₂(n/m)+O(m) and L∼log₂(n/m) prove the asymptotic.
+
 ## Fresh archive lenses
 
 * [Two triangles, one staircase lattice](../../07-reflections/the-god-tridiagonalized-two-triangles-one-lattice.md): the boundary rather than the area is the operational geometry. Here the two adjacent antidiagonals supply every independent flip.
