@@ -29,11 +29,11 @@ Consequently $3(K_3(n)+w_i+w_{i+1})\ge4(n+2)-8=4n$ for every cyclic starting pha
 ## All mean-optimal periodic layouts before wrapping
 
 Give each surviving edge reduced cost $3w-4-h(j)+h(i)$. The only strongly connected component of the zero-reduced-cost graph containing a directed cycle consists of states $21,25,41,42$. Its edges, with the read labels **T** (triple), **G** (gap-two) and **B** (both), are
-$
+$$
 25\xrightarrow{\mathrm{T,G}}21\xrightarrow{\mathrm B}41\xrightarrow{\mathrm T}25,
 \qquad
 25\xrightarrow{\mathrm B}42\xrightarrow{\mathrm{T,G}}41.
-$
+$$
 Hence each return to 25 is one of **TBT, GBT, BTT, BGT**, independently of previous choices.
 
 On the line, a periodic stream is called safe if every nonempty finite-support difference has cost at least 3. For any safe periodic stream, scanning from state 63 gives a surviving path; the pair of state and input phase eventually repeats. If its mean cost is $4/3$, the total reduced cost around that repeated cycle is zero, so each step on it is tight. Thus, up to phase, every safe periodic stream of mean cost $4/3$ is a concatenation of these blocks. Conversely a repetition of any such block-word follows the safe core path; starting state 63 dominates its core starting state coordinate by coordinate. Updates preserve that ordering, and a dominated run surviving implies the dominating run survives. Starting arbitrarily far to the left of any finite-support test therefore certifies safety. At a marked block boundary this gives exactly $4^m$ length-$3m$ block-words, irrespective of whether their least period is $3m$. Line safety does not imply cyclic distance three.
