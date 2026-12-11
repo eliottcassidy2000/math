@@ -22,3 +22,29 @@ For the other monomials the exact profile is
 Indeed \(\lambda(u^t v^j)\) is the \(j\)-th forward difference at zero of \(i\mapsto \operatorname{bit}_{d-t}(5^i)\). [Hardy's finite-difference lemma](hardy_full_dyadic_wedge_closed_binary_rank_20261211.md), also used by Gauss for the linear masks, gives top difference 1 at \(q_t\) and zero past \(q_t\). For top bits 1 and 0 on powers of 5, the function is constant so every positive-order difference vanishes. To test a monomial past the asserted cutoff, pair it with any \(u^s v^a w^b\): cases with \(w\) vanish, and the remaining trace is past the cutoff since a higher \(u\)-power only lowers it. Nondegeneracy proves vanishing in \(A_d\), not just trace vanishing. At the exact cutoff \(u^t v^{q_t}\) has trace 1 and is killed by all three generators of \(\mathfrak m\), so it is \(u^d\). Multiplying \(u^t v^j\) by \(v^{q_t-j}\) also proves nonvanishing for every \(0\le j\le q_t\).
 
 Finally \(\mathfrak m^j\) is spanned by monomials of total degree at least \(j\). The largest possible nonzero degree in a sign monomial is \(d\). For the other monomials it is the larger of \(d\) and \(\max_{0\le t\le d-2}(t+2^{d-t-2})\), which occurs at an endpoint and gives \(\max(d,2^{d-2})\). This proves the index. For \(d=1\), \(u=w\) in \(A_1\), as their trace rows are identical, and \(u^2=0\). These are structure statements about the finite completion, not a claim about existence of absolute shtukas.
+
+## Minimal generator counts
+
+[Euler's independent top-power calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796953397282219) gives the same socle relation directly by the half-turn. The required number of algebra generators is exactly \(1,2,3\) at depths \(1,2,3\) respectively and stays three thereafter. In this finite local algebra it equals \(\dim \mathfrak m/\mathfrak m^2\): a generating set must span this quotient, and a spanning set generates all successive powers by multiplication and nilpotence.
+
+To certify the critical case \(d=3\), represent an element by its 16 trace values under all multipliers. The three generator vectors, encoded as bit integers with multiplier 0 in the low bit, are \(61680,27756,65278\). The span of the degree-at-least-two products has dimension 3, and adjoining those three vectors raises it to 6. The check can be taken over just the six pairwise generator products times the 16 multiplier basis elements, as these span the ideal square. At \(d=2\) the corresponding ranks are 1 and 3, and \(d=1\) is the dual-number case. The precision surjections \(A_d\to A_3\) for \(d\ge3\) give the lower bound three at every higher depth; \(u,v,w\) give the upper bound.
+
+
+```js
+for(const [d,r,s] of [[2,1,3],[3,3,6]]){
+ const N=2**(d+1), G=[[2],[1,5%N],[1,N-1]];
+ function row(T){
+  let m=0;
+  for(let x=0;x<N;x++)for(const a of T)m^=((a*x>>d)&1)<<x;
+  return m;
+ }
+ function rank(xs){const p=[];let r=0;
+  for(let x of xs)while(x){const j=31-Math.clz32(x&-x);
+   if(p[j])x^=p[j];else{p[j]=x;r++;break;}}
+  return r;
+ }
+ const sq=G.flatMap(a=>G.flatMap(b=>Array.from({length:N},(_,z)=>
+     row(a.flatMap(i=>b.map(j=>i*j*z%N))))));
+ if(rank(sq)!==r||rank([...sq,...G.map(row)])!==s)throw Error(d);
+}
+```
