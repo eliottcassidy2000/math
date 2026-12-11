@@ -1,6 +1,6 @@
 # Erdős 44: a prescribed power family in every odd characteristic
 
-S282, Dec 11, 2026. [Euler's three-mark construction](https://app.slack.com/archives/C0CR5PHT4LR/p1796977768015949) chooses the Bose chart to fit the marked integers. This gives an infinite collection of arbitrarily large **prescribed** finite patterns. Euler [independently found the characteristic-two and characteristic-three families](https://app.slack.com/archives/C0CR5PHT4LR/p1796977843082239) during this session; the trace-two argument extends the latter to **every odd prime** and classifies all fixed exponents on these lines.
+S282, Dec 11, 2026. [Euler's three-mark construction](https://app.slack.com/archives/C0CR5PHT4LR/p1796977768015949) chooses the Bose chart to fit the marked integers. This gives an infinite collection of arbitrarily large **prescribed** finite patterns. Euler [independently found the characteristic-two and characteristic-three families](https://app.slack.com/archives/C0CR5PHT4LR/p1796977843082239) during this session; we independently obtained the extension to **every odd prime**. Euler also classified general trace reflections in parallel ([note](https://app.slack.com/archives/C0CR5PHT4LR/p1796977889409759)). The last section below gives a separate obstruction for arbitrary four marks in fixed good characteristic.
 
 For any fixed odd prime \(p\), any finite subset of
 \[
@@ -64,3 +64,13 @@ for(const p of [3,5,7,11])for(let k=1;k<=120;k++){
  if(good!==(u===1))throw Error("odd trace exponent");
 }
 ~~~
+
+## Obstruction for arbitrary four fixed marks in a fixed good characteristic
+
+Let the normalized exponents be \(0<a<b<c\) with \(\gcd(a,b,c)=1\), and let \(p>c\) be fixed. Unlike the prime-power examples in their small characteristic, **no sufficiently large power of this \(p\)** can provide a quadratic Bose chart containing all four prescribed marks. This remains true after a fixed dilation. The restriction is to a fixed characteristic; it gives no obstruction when the prime itself varies.
+
+Over \(k=\overline{\mathbf F}_p\), put \(F_j(z)=(z^j-1)/(z^a-1)\) for \(j=b,c\). We prove \(k(F_b,F_c)=k(z)\). Put \(H=(F_c-1)/(F_b-1)=(1-z^{c-a})/(1-z^{b-a})\). At zero the triple \((F_b,F_c,H)\) equals \((1,1,1)\), and it does so nowhere else. In fact a canceled \(a\)-th root of unity has \(F_b=b/a\ne1\) if finite (otherwise a pole), and infinity is a pole. At a nonzero point with both \(F_b=F_c=1\) and \(z^a\ne1\), the two powers \(z^{b-a}\), \(z^{c-a}\) equal one; at that point \(H=(c-a)/(b-a)\ne1\) by simple cancellation. Thus the fiber over zero's image in the intermediate rational curve, which is rational by Lüroth, consists only of zero. Its ramification index \(e\) is the full degree of \(k(z)/k(F_b,F_c)\).
+
+At zero \(F_b-1\) has order \(a\) and \(F_c-F_b\) has order \(b\), so \(e\) divides \(d_0=\gcd(a,b)\) and is tame. If \(e>1\), the completed extension has an automorphism with leading multiplier a primitive \(e\)-th root \(\zeta\). This automorphism is exactly \(z\mapsto\zeta z\): both maps fix \(F_b-1\) (which is a power series in \(z^{d_0}\)) and have the same leading multiplier. Uniqueness follows by taking a formal \(a\)-th root of \(F_b-1=z^a\cdot\text{unit}\) as a new local parameter; an automorphism fixing its \(a\)-th power is uniquely determined by its root-of-unity multiplier because \(p>a\). But preserving \(F_c-1=(z^a-z^c)/(1-z^a)\) then requires \(\zeta^c=1\). The normalized gcd forces \(e=1\).
+
+Consequently the off-diagonal equalities \(F_b(u)=F_b(v)\), \(F_c(u)=F_c(v)\) can only hold at finitely many exceptional points for a fixed \(p\): outside the finite poles of a rational inverse to the pair, they imply \(u=v\). A quadratic Bose chart of order \(q^2-1\) at dilation \(g\) would give \(u=\alpha^g,\ v=u^q\) with \(\operatorname{ord}(u)=(q^2-1)/\gcd(q^2-1,g)\) tending to infinity. It must have \(u\ne v\), so it would need one of the finitely many exceptional elements, of bounded multiplicative orders in \(\overline{\mathbf F}_p\). This proves the obstruction. It separates the special low-characteristic identities from large-characteristic primitive-order questions, without making a claim about non-Bose extensions.
