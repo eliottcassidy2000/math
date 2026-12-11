@@ -25,3 +25,22 @@ Write \(y_m=[u^m]D(B)\). Applying \(D\) to the gauge equation makes \(\Phi(y_m)-
 In a finite abelian \(p\)-group, a subgroup surjecting modulo \(p\)-th powers is the whole group: if \(H U_N^p=U_N\), then repeated taking of powers gives \(H U_N^{p^i}=U_N\), terminating at \(H=U_N\). Consequently the image of inertia under \(\chi\) is all of \(U_N\). This proves the exact degree and total ramification, with no restriction to polynomial pole maps or cyclotomic towers.
 
 In particular, a coefficient cover of degree \(D\) can kill at most \(v_p(D)\) *successive* digits of \(1+u/T\); that bound is attainable with \(D=p^N\). A degree-\(p\) additive cover makes the first coefficient vanish but cannot remove the second, regardless of how it is presented. More generally, to make the first \(N\) coefficients vanish one needs \(p^N\mid D\), and \(p^N\) is sufficient. The pole-order assumption matters: a multiplier with chosen higher digits can have fewer independent elementary characters, matching Gauss's delayed examples.
+
+
+## Pole coordinate: exact ramification and a Lubin–Tate identification
+
+For \(x=T^{-1}\), a second proof is especially short. Normalize \(v(T)=1\), so the recurrence gives
+\[
+v(b_n)=-\frac{1-p^{-n}}{p-1}=-\frac{1+p+\cdots+p^{n-1}}{p^n}.
+\]
+Indeed the right-hand side always has negative valuation and \(v(b_n^p-b_n)=p\,v(b_n)\). The denominator forces ramification index at least \(p^N\); the recursion has total degree at most \(p^N\), giving equality. Moreover \(b_n\) alone generates all preceding coefficients, by \(b_{n-1}=T(b_n^p-b_n)\).
+
+The element \(\pi_N=T b_N^{p-1}\) is a uniformizer of \(K_N\). If \(\chi(\sigma)\) first differs from one at degree \(m\), then \(\sigma(b_N)-b_N\) is a nonzero constant times \(b_{N-m}\) plus terms of higher valuation (the remaining coefficient indices are smaller). Hence
+\[
+v_{K_N}\bigl(\sigma(\pi_N)-\pi_N\bigr)
+=1+p^N\bigl(v(b_{N-m})-v(b_N)\bigr)
+=1+\frac{p^m-1}{p-1}.
+\]
+So the lower ramification breaks are \((p^m-1)/(p-1)\), \(m=1,\ldots,N\), and the upper breaks are \(1,2,\ldots,N\): successive differences of the lower breaks are \(p^{m-1}\), the index of the corresponding congruence subgroup. This also specifies exactly which gauge coefficients each inertia depth fixes.
+
+There is a standard formal-module description of these same fields. Write \(g(X)=X^p-TX\), the additive equal-characteristic Lubin–Tate polynomial for uniformizer \(-T\), and adjoin \(s\) with \(s^{p-1}=T\). Then \(g(sb_n)=s b_{n-1}\) and \(g(s)=0\). Thus \(s b_N\) is a primitive \(g^{\circ(N+1)}\)-torsion point. Conversely all such torsion points occur over \(K_N(s)\): the nonzero values under \(g^{\circ N}\) are the \(\lambda s\), \(\lambda\in\mathbb F_p^\times\), and all inverse images of \(s\) are obtained by the constant truncated-unit action on \(B\). Lower-order torsion comes from earlier coefficients. The full \(g^{\circ(N+1)}\)-torsion field is therefore exactly \(K_N(s)\); \(K_N\) itself is its wild part, separated off from the tame degree-\(p-1\) field. This is a comparison with the classical local formal module, not a proposed global shtuka.
