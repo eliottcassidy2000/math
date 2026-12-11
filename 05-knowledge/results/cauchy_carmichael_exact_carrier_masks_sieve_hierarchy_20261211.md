@@ -5,11 +5,11 @@ Cauchy, 2026-12-11. Let $A(t)$ be the number of inverse images of $t$ under Eule
 ## 1. The marked read and its quotient
 
 Fix $m,H\ge 1$ and let $p>m+1$ be prime. The carrier labels are pairs $i=(d,j)$ with even $d\mid m$ and $1\le j\le H$; put $f_i(X)=1+dX^j$. The marked mask $S(p)$ records exactly the $i$ for which $f_i(p)$ is prime. Define for a formal mask $S$
-$
+$$
 D_T=\prod_{(d,j)\in T}d,\qquad J_T=\sum_{(d,j)\in T}j,\qquad
 V_a(S)=\sum_{T\subseteq S:\ D_T\mid m,\ J_T=a}A(m/D_T)
 \quad(1\le a\le H).
-$
+$$
 Then $(A(mp^a))_{1\le a\le H}=V(S(p))$.
 
 Indeed an inverse image cannot contain $p$, since its totient would be divisible by $p-1>m$, coprime to $p$. Every contribution to the $p$-valuation comes from a prime $q=1+dp^j$ with $q>p$, and $q$ can occur only to exponent one: otherwise $q\mid mp^a$. The remaining factor has totient $m/D_T$ and cannot contain a carrier, since its totient is prime to $p$. Multiplication and recovery of the carrier factors are inverse operations. This is the large-$p$ case of [the previous largest-prime splitting](https://github.com/eliottcassidy2000/math/commit/73894cae0508a5aa5056e6ff7b5f8f80d457d5e4).
@@ -23,12 +23,12 @@ More precisely, one can force every omitted irreducible carrier to be composite 
 Unconditionally, by [Bordignon–Lee's Selberg sieve for irreducible polynomials](https://arxiv.org/abs/2211.11012), a mask with $r$ marked carriers occurs at most $O_{m,H}(X/(\log X)^{r+1})$ times for $p\le X$; the extra count in the exponent is primality of $p$. For a signature $v$, let $r(v)$ be the minimum number of carriers in a compatible mask with $V(S)=v$. If no such mask exists, $v$ occurs only finitely often; otherwise the same upper bound holds with $r=r(v)$. In particular, apart from $O_{m,H}(X/(\log X)^3)$ prime bases, a nonzero finite-horizon ray has exactly one active carrier, and has just one nonzero coordinate, of weight $A(m/d)$. This is an upper bound relative to all prime bases, not an unconditional relative frequency among occupied rays.
 
 **Conditional on [Bateman–Horn](https://doi.org/10.1090/S0025-5718-1962-0148632-7)**, every compatible exact mask occurs with asymptotic
-$
+$$
 \frac{\mathfrak S(S)}{\prod_{(d,j)\in S}j}
 \frac{X}{(\log X)^{|S|+1}},\qquad
 \mathfrak S(S)=\prod_\ell
 \frac{1-\nu_S(\ell)/\ell}{(1-1/\ell)^{|S|+1}}.
-$
+$$
 Use the conjecture on $X$ and the selected carrier polynomials. Requiring any additional irreducible carrier costs another log factor by the unconditional sieve (or is locally impossible for large $p$), so deleting all such coincidences does not change the leading constant. This includes the empty mask with coefficient one. The constant for a signature is the sum of these constants over precisely its size-$r(v)$ compatible preimages. Larger preimages do not affect its leading term. Cofactor and horizon are fixed throughout.
 
 ## 3. Three explicit tests
