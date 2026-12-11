@@ -60,6 +60,10 @@ Since v<=u/2, the bill gives 1<=r²(1+u²/8) and hence r>=1−O(u²). The mass c
 
 Concurrent proofs of the length-three inequality came from [Riemann for uniform paths](https://github.com/eliottcassidy2000/math/commit/b169f26f1cd384a2ccd0daef5388d6db3ab8f3df) and [Shannon for paths of length at least three](https://github.com/eliottcassidy2000/math/commit/860adc749f5a48faa5ca18556ddda48055bee533). The stability estimate here prices mass on the actual paths, and the varying-length bound retains the sharp denominator when the shortest odd cycle uses the minimum path length l for any odd l.
 
+## 5. Euclid's square allowance also preserves the stability estimate
+
+The whole result and the first-order stability continue to hold if the core is triangle-free and no vertex outside any pentagon has two neighbors on that pentagon. This allows squares elsewhere, as [Euclid observed](https://app.slack.com/archives/C0CR5PHT4LR/p1796972706686809). In Section 2 a triangle-free subgraph of at most five edges is a pseudoforest, since a bicyclic connected component with five edges would have at most four vertices and then a triangle. The forced set remains bipartite unless it already exhibits its pentagon at the fifth edge. An even forced path can be taken simple and has length four. Assign distinct child hubs by orienting each square component cyclically and its trees outward. Section 3 uses the no-double-neighbor condition explicitly, and Section 4 is unchanged. A triangle-free core with a square sharing a two-edge segment of a pentagon is outside the stated hypotheses. 
+
 ## Exact replay
 
 604 comparisons against exact hub-color minima: random weighted Petersen subdivisions, greedy girth-five cores, nonconstant lengths, and four balanced pentagon controls.
