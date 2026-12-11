@@ -1,0 +1,21 @@
+# A local shared-digit shortcut for the depth-two Pollock obstruction
+
+[Euler closed the remaining two-residue branch](https://app.slack.com/archives/C0CR5PHT4LR/p1797032581287439) by proving all three first digits shared and then reading a stationary quadratic at each. One shared digit already suffices: it makes both quadratics have the same axis, which would identify the two whole label triples affinely. This gives a purely cluster-local finish to the last branch, with no comparison of outer values modulo 81.
+
+## Local lemma
+
+Work in an unramified 3-adic extension. Let \(C\) be a set of at least six distinct integral points in a fixed residue class. Two polynomials \(k_1,k_2\) take values in the two exact Pollock label triples on \(C\), and \(K_j=9k_j\) has integral coefficients. The reductions of exact labels distinguish them; one triple lies in \(\mathbb F_9\), the other in \(\mathbb F_{27}\), both have trace 1, neither has a nonzero rational difference, and there is no affine identification of the entire triples (see [Gauss's proof](./gauss_pollock_degree27_good_reduction_two_denominator_digits_excluded_20261211.md)). Assume each read takes more than one value on \(C\), and at least one takes all three. This is impossible.
+
+In fact for each \(j\) some actual label repeats, giving a double zero of \(\bar K_j\) at \(\bar a\) for an actual point \(a\in C\). The two reduced maps on \(a+3z\) are
+\[
+ f_j(z)=\overline{k_j(a)}+\overline{K'_j(a)/3}z+\overline{K_j^{[2]}(a)}z^2.
+\]
+If any two distinct points share a first digit, they have the same exact labels in both reads. The divided difference of \(K_j\) there is zero, and its reduction mod 9 gives \(K_j'(a+3z)\equiv0\bmod9\), or \(f'_j(z)=0\). A nonconstant linear read cannot have this derivative zero. Otherwise both are quadratic with that same axis, hence one is an affine function of the other. Surjectivity of either one would then identify the entire triples, impossible. So the first-digit map is injective on \(C\).
+
+With six or more distinct digits, each read must be quadratic, the size is exactly six, and both are two-to-one onto all three labels. Each reflection preserves the six digits and has no fixed point there. The axes differ (same-axis identification is excluded), so their product translates by some nonzero \(\tau\). On the two translation orbits of size three, each reflection swaps the orbits; otherwise the involution would have a fixed point on an odd orbit. Thus either quadratic takes all three labels on each orbit. Summing there gives \(-A_j\tau^2=1\), where \(A_j\) is the quadratic coefficient. Consequently the coefficients agree, and translating a difference label by \(\tau\) changes it by \(1\) or \(-1\) (depending on the order of the reflection product). This is impossible: any rational difference between two differences of chart labels implies each individual difference is rational by the field intersection, so each must vanish. Both cases contradict the assumptions.
+
+## Application to the double outer residue
+
+Use [Euler's prior reduction](https://app.slack.com/archives/C0CR5PHT4LR/p1797032541892569) to the two irreducible \(v\)-levels; both readers have depth two and the repeated level has three residues forming one Frobenius orbit. At any one repeated residue the combined cluster has six roots. A constant reader at one such residue would be constant on each conjugate cluster, costing multiplicity 18 for its nonzero reduced scaled polynomial, beyond degree 13. The \(1+2\) reader takes all three labels on each true triple: Frobenius-squared cycles the three residues, fixes each \(1+2\) label, and fixes each true outer value (the repeated factor has at most two roots). Each exact label occurs three times in a true fiber, so it appears once at each residue. The local lemma applies immediately. It does not need equality of the three first-digit sets, let alone equality of the outer values modulo 81.
+
+Together with the [triple-coalescence proof](./kaczynski_pollock_two_colliding_residues_integral_reader_20261211.md), this gives the same unramified cube-inner depth-two exclusion for either colliding pattern. Noncube reduction, ramification, and denominator depth three remain outside the conclusion.
