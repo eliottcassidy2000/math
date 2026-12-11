@@ -28,7 +28,7 @@ Indeed the coefficients are binomial(m,i)*theta^(m−i) for 0<=i<=d. Their denom
 
 Example: p=7, h=1, u=2, e=7 stabilizes at v=9 instead of the generic v=10, as Shannon observed. More generally for h=1 and e=p^k the early stabilization saves exactly min(k,u−1) reverse layers from the ordinary threshold.
 
-## Full four-coordinate and five-coordinate cases; regular bands
+## Explicit two-deep and three-deep cases; regular bands
 
 For u=3 and v>3, set m=v−3. There are two ordinary exponent-e factors. In the translated 3-square matrix the diagonal is theta^m, the first subdiagonal m theta^(m−1), and the second binomial(m,2) theta^(m−2). Let
 ```
