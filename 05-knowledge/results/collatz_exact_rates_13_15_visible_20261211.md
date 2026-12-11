@@ -1,5 +1,7 @@
 # The ordinary Collatz online digit game has exact rates \(223/104\) and \(192/91\)
 
+> **Continuation:** Section 5 gives the exact rate (90/43) with sixteen visible digits.
+
 **Proved with full-state integer certificates.** For ordinary \(+1\) inverse readout with \(d\) retained ternary digits and one newly revealed digit, the exact asymptotic rates at \(d=12,14\) are respectively
 \[
                \ell_{12}=\frac{223}{104},\qquad
@@ -49,3 +51,11 @@ The [general native band scanner](../../04-computation/experiments/collatz_15_vi
                  209\le V_{230}-V_{130}\le210
 \]
 pointwise, hence \(209/100\le\ell_{15}\le241/115<2.1\). These are bands, not a period identity. To get an all-horizon upper bound, the same scan gives \(A_{15}(120)=255\). For \(n=115+115j+t\), \(0\le t<115\), the first band and subadditivity give \(A_{15}(n)\le241j+255+A_{14}(t)\); more lookahead cannot hurt. Inserting the exact-rate upper bound for \(A_{14}\) above yields \(A_{15}(n)\le\lfloor241 n/115+20\rfloor\), which also holds directly for \(n<115\) by the same \(d=14\) bound. The shorter additive bound at \(d=14\) can still be preferable at small horizons.
+
+## 5. Exact rate at sixteen visible digits
+
+The full rate for \(d=15\) is
+\[
+                                     \ell_{15}=\frac{90}{43}=2.093023\ldots .
+\]
+Set \(T=F_{10}-21\) and \(U=\min_{141\le j\le240}(10 V_j-21(j-141))\). The [extended native certificate](../../04-computation/experiments/collatz_exact_rates_13_16_visible_20261211.cpp) checks \(T^{133}U=T^{90}U-3\) at every state. In particular the exact translation starts **after** ninety normalized iterates of the envelope; it does not hold as an untested property of \(U\) itself. Taking \(\Phi=T^{90}U\) gives \(F_{10}^{43}\Phi=\Phi+21\cdot43-3=\Phi+900\). Comparison by constant shifts of \(\Phi\) proves the rate from zero, and the stationary min/max phase construction applies as before. This closes the gap in Section 4 rather than inferring a slope from the scalar maxima.
