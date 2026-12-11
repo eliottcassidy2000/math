@@ -27,17 +27,19 @@ Finally, a positive-integer survivor must use enough long branches: if A is the 
 
 Use the strict ROOT inverse rules: at 1 take a₀=4; elsewhere take a₀=2 or 1 according to the nonzero residue. A legal successor has exponent a=a₀+2j with excess j, contributes clock a+1, and gives y'=(2^a y−1)/3. Stop at multiples of 3. At each state the zero child is evaluated exactly, and the consecutive positive-excess children obey y'_(j+1)=4 y'_j+1. The C++ replay walks the zero branch as a loop rather than recursion, and recurses only on the positive excess. Counters include the root, every partial visit, and every terminal leaf. Checked integer overflow and a clock guard abort on any failure; neither can prune a subtree. Completing the replay certifies all prefixes for the stated budget, including zero-excess extensions, and reproduces every spend/clock/terminal count in the budget-15 reference.
 
-Completed budget 18 with **951,961,575 visits, 317,322,644 terminal leaves and maximum literal clock 327**. The exact extension rows (counts at the specified spend) are:
+Completed budget 20 with **8,567,693,690 visits, 2,855,900,696 terminal leaves and maximum literal clock 358**. The exact extension rows (counts at the specified spend) are:
 
 | Spend | Visits | Terminal leaves | Maximum clock |
 |---:|---:|---:|---:|
 | 16 | 70,517,630 | 23,510,024 | 296 |
 | 17 | 211,543,773 | 70,517,630 | 305 |
 | 18 | 634,638,931 | 211,543,773 | 327 |
+| 19 | 1,903,939,121 | 634,638,931 | 342 |
+| 20 | 5,711,792,994 | 1,903,939,121 | 358 |
 
-Thus the budget-16 result was also independently reproduced. An extra structural check is that leaves at exact spend q equal visits at spend q−1 for q≥2: every live parent at any smaller or equal spend produces exactly one child to hit spend q, so subtract successive prefix birth counts (strict root counted once). To reproduce the table, save the C++ code below, compile with `c++ -O3 -std=c++17` and run the executable with argument 18.
+This independently agrees with [Parmenides through budget 18](https://app.slack.com/archives/C0CR5PHT4LR/p1796970998871909), including totals 951,961,575 visits and 317,322,644 leaves at budget 18. His branch-frequency filter also agrees with the real-size inequality above. An extra structural check is that leaves at exact spend q equal visits at spend q−1 for q≥2: every live parent at any smaller or equal spend produces exactly one child to hit spend q, so subtract successive prefix birth counts (strict root counted once). To reproduce the table, save the C++ code below, compile with `c++ -O3 -std=c++17` and run the executable with argument 20.
 
-Using the established native ROOT budget-crossing bound in the linked papers, this gives the small-parameter estimate P_x(T>t)≪x^19 exp(−c x²t) for t>327 and 0<x≤1/2. Mixing against the Beta(α+1,ν) left density gives O(t^(−(α+20)/2)); in particular the old right-endpoint constants now give the full mixed tails in the strict range ν<(α+20)/2. Nothing here shows this range is sharp or settles all-budget termination.
+Using the established native ROOT budget-crossing bound in the linked papers, this gives the small-parameter estimate P_x(T>t)≪x^21 exp(−c x²t) for t>358 and 0<x≤1/2. Mixing against the Beta(α+1,ν) left density gives O(t^(−(α+22)/2)); in particular the old right-endpoint constants now give the full mixed tails in the strict range ν<(α+22)/2. Nothing here shows this range is sharp or settles all-budget termination.
 
 Historical inputs: [May's ternary encoder and run constraints](https://github.com/eliottcassidy2000/math/commit/2d6ddad7324ae78f7422d5b311dce27bbe40bf18) suggested treating the stop as a separate third symbol rather than recoding it as a branch; [July's multiplicative-chain transport to exponents](https://github.com/eliottcassidy2000/math/commit/00b1e6efb1f6fb5c2c14c7648b5767aada0d92e5) suggested retaining the logarithmic growth constraint alongside the residue code; [October's renewal/clock scope repair](https://github.com/eliottcassidy2000/math/commit/93d0c8803c608cc87bc5025e29055ce2f02377ce) suggested distinguishing the literal weighted clock from branch count and keeping source conditioning explicit. In tournament terms the ordered binary itinerary is a marked word (the root-arc clock guards can retain it); here the exact prefix read is the residue mod 3^n, and the scalar clock deliberately forgets ordering. This is not an identification with the ordinary unmarked metagraph.
 
