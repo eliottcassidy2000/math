@@ -8,7 +8,7 @@ For any fixed positive integer ratios A:B:C, the integer two-pair ansatz with ce
                          c_(A,B,C) X / (log X)^(3/4)
 ```
 
-different targets up to X, for all large X. This includes the fixed all-equal case, without a free singleton. The earlier [proportional-center obstruction](pollock_proportional_center_sieve_cauchy_20261210.md) gave an upper bound of order X/√log X and a lower bound of order X/(log X)^(3/2) in the all-equal case using prime centers. The count here is of genuine integer **values**, not local candidates or representations with multiplicity. It neither gives positive density in the fixed-ratio family nor proves [Pollock](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral). It does not improve the separate [positive-density result with a free singleton](pollock_small_prime_center_scale_sharp_cauchy_20261210.md).
+different targets in [X,2X], for all large X. This includes the fixed all-equal case, without a free singleton. The earlier [proportional-center obstruction](pollock_proportional_center_sieve_cauchy_20261210.md) gave an upper bound of order X/√log X and a lower bound of order X/(log X)^(3/2) in the all-equal case using prime centers. The count here is of genuine integer **values**, not local candidates or representations with multiplicity. It neither gives positive density in the fixed-ratio family nor proves [Pollock](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral). It does not improve the separate [positive-density result with a free singleton](pollock_small_prime_center_scale_sharp_cauchy_20261210.md).
 
 ## 1. Choose a dense enough rough bank
 
@@ -85,7 +85,7 @@ One may get the requisite uniform upper bound for the rough count up to each hor
 ```
      sum_{m≠n}|E_m ∩ E_n| ≪ Y³/(log y)³ ≍ I
 ```
-at the chosen y. Cauchy–Schwarz now gives |∪_m E_m|≳I≍Y³/(log Y)^(3/4). Choosing Y a fixed scale times X^(1/3) proves the assertion.
+at the chosen y. Cauchy–Schwarz now gives |∪_m E_m|≳I≍Y³/(log Y)^(3/4). For the stated dyadic count take Y=(7X/K₀)^(1/3), restrict m to [Y,1.05Y], and also choose κ≤K₀/100. The same first-moment bound applies on this fixed shorter interval. The baseline is between (7/6+o(1))X and (1.05³·7/6+o(1))X, and the offset is at most 1.05·7X/100. Thus all constructed targets lie in [X,2X]; the collision upper bounds need not change.
 
 The balance is meaningful: prime centers lose a full log in the first moment, while unrestricted centers pay too much in shared-divisor energy for this estimate. Here the average inflation costs no extra log log. With log y/(log Y)^(1/4)→∞ and still log y=o(log Y), the same bounds show that the off-diagonal count is o(I), so all but o(I) incidences have distinct values among the chosen centers. No upper bound of exponent 3/4 is asserted.
 
