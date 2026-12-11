@@ -175,6 +175,57 @@ def nonlinear_phase_ranks():
     print("all compatible permutations at size 8: 96 ranks four and 32 ranks six")
 
 
+def nonlinear_sixteen_census():
+    # The second half of every lift repeats the lower order with the high bit
+    # toggled. Only a two-transition top-bit word can keep the primitive layer.
+    def shifted_xors(size):
+        return {tuple(((x+s)%size)^c for x in range(size))
+                for s,c in product(range(size),repeat=2)}
+
+    lower_maps = [(0,)]
+    for n in (2,4,8):
+        m = n//2
+        lower_maps = [tuple(low[i]+m*(b^swaps[i])
+                            for b in (0,1) for i in range(m))
+                      for low in lower_maps for swaps in product((0,1),repeat=m)]
+    words = [[(-1)**((a & x).bit_count()) for x in range(16)] for a in range(8,16)]
+    def primitive_pairs(order):
+        return {(i,j):sum(words[i][order[t]] *
+                          (words[j][order[(t-1)%16]]+words[j][order[(t+1)%16]])
+                          for t in range(16))
+                for i in range(8) for j in range(i+1)}
+
+    old = primitive_pairs(range(16))
+    max8,max16 = shifted_xors(8),shifted_xors(16)
+    counts = Counter()
+    for low in lower_maps:
+        low_rank = 6 if low in max8 else 4
+        for swaps in range(256):
+            signs = [((swaps>>i)&1) for i in range(8)]
+            signs += [1-x for x in signs]
+            turns = sum(signs[i-1] != signs[i] for i in range(16))
+            if turns != 2:
+                counts[low_rank] += 1
+                continue
+            order = tuple(low[i%8]+8*signs[i] for i in range(16))
+            changed = primitive_pairs(order)
+            equations = []
+            for (i,j),a in old.items():
+                b = changed[i,j]
+                if i==j and a==b:
+                    continue
+                for x,y in ((i,j),(j,i)):
+                    row = [0]*8
+                    row[x] += a
+                    row[y] -= b
+                    equations.append(row)
+            primitive_rank = 8-rank(equations)
+            assert primitive_rank == (2 if order in max16 else 0)
+            counts[low_rank+primitive_rank] += 1
+    assert counts == {4:24576,6:8064,8:128}
+    print("all 32768 compatible maps at size 16:",sorted(counts.items()))
+
+
 def walsh_odd_correlations():
     for depth in range(3,8):
         size = 1 << depth
@@ -616,5 +667,6 @@ if __name__ == "__main__":
     affine_eight_lattice()
     walsh_odd_correlations()
     nonlinear_phase_ranks()
+    nonlinear_sixteen_census()
     check_time_samples()
     check_game()

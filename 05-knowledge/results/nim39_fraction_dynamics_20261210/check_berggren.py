@@ -196,6 +196,98 @@ def ordered_registers():
     assert [((j+1)%8)^j for j in range(8)] == [1,3,1,7,1,3,1,7]
 
 
+def fermat_register_clock():
+    factors = (3,5,17,257,65537,641,6700417)
+    assert all(all(p % k for k in range(2,isqrt(p)+1)) for p in factors)
+    assert prod(factors[:5]) == 2**32-1
+    assert prod(factors[5:]) == 2**32+1
+    for j,p in enumerate(factors[:5],1):
+        assert pow(2,2**(j-1),p) == p-1 and pow(2,32,p*p) != 1
+    for p in (3,5,7,11,13,17,19,23,31,37):
+        for exponent in (1,2,4,8,16,32,64):
+            scale = pow(2,exponent,p)
+            act = lambda x: p if x==p else (x*scale)%p
+            covariant = all({act(x) for x in children(y,p)} == children(act(y),p)
+                            for y in range(p+1))
+            assert covariant == (scale == 1)
+
+    from itertools import product
+    for p in (3,5,7):
+        autos = []
+        size = 0
+        for a,b,c,d in product(range(p),repeat=4):
+            if (a*d-b*c)%p == 0 or next(v for v in (a,b,c,d) if v) != 1:
+                continue
+            size += 1
+            def image(x):
+                num,den = (a,c) if x == p else ((a*x+b)%p,(c*x+d)%p)
+                return (num*pow(den,-1,p))%p if den else p
+            if all({image(y) for y in children(x,p)} == children(image(x),p)
+                   for x in range(p+1)):
+                autos.append((a,b,c,d))
+        assert size == p*(p*p-1)
+        assert set(autos) == {(1,0,0,1),(1,1,1,p-1)}
+
+    def digit_add(x,y,p):
+        result,power = 0,1
+        while x or y:
+            result += ((x%p+y%p)%p)*power
+            x,y,power = x//p,y//p,power*p
+        return result
+
+    for p,level in ((3,3),(5,2),(7,2)):
+        for depth in range(1,level+1):
+            m = p**depth
+            for slope in (1,p+1,2,p-1):
+                fixed = []
+                for start in range(m):
+                    g = start
+                    for j in range(1,m+1):
+                        phase = (2*j+p*j*j)%m
+                        g = digit_add((slope*g+1)%m,phase,p)
+                    fixed.append(g == start)
+                if slope%p == 1:
+                    assert all(fixed)
+                elif depth == 1:
+                    assert not all(fixed)
+    print("five singleton dyadic births; prime-square separation and odd-prime register cycles")
+
+
+def prime_label_cubes():
+    from itertools import combinations, product
+
+    # Ring elements are a+b*phi, with phi^2=phi+1.
+    def times(x,y):
+        a,b=x; c,d=y
+        return a*c+b*d, a*d+b*c+b*d
+
+    def opposite(v):
+        return tuple((-a,-b) for a,b in v)
+
+    def dot(v,w):
+        products = [times(a,b) for a,b in zip(v,w)]
+        return tuple(map(sum,zip(*products)))
+
+    vertices = {tuple((a,0) for a in v) for v in product((-1,1),repeat=3)}
+    for a,b in product((-1,1),repeat=2):
+        v = ((0,0),(-a,a),(0,b))
+        for j in range(3):
+            vertices.add(v[j:]+v[:j])
+    assert len(vertices)==20
+    assert sum(dot(v,w)==(-1,2) for v,w in combinations(vertices,2))==30
+    axes=sorted({min(v,opposite(v)) for v in vertices})
+    pairs=list(combinations(range(10),2))
+    distances = {ab: times(dot(axes[ab[0]],axes[ab[1]]),dot(axes[ab[0]],axes[ab[1]]))
+                 for ab in pairs}
+    assert Counter(distances.values())=={(5,0):15,(1,0):30}
+    cubes=[c for c in combinations(range(10),4)
+           if all(distances[e]==(1,0) for e in combinations(c,2))]
+    labels=[frozenset(i for i,c in enumerate(cubes) if v in c) for v in range(10)]
+    assert len(cubes)==5 and len(set(labels))==10 and all(len(w)==2 for w in labels)
+    assert all((distances[a,b]==(5,0))==(not labels[a]&labels[b]) for a,b in pairs)
+    print("ten dodecahedral axes, five maximal independent cubes, Petersen by label disjointness")
+
+
 def collision_clock():
     # H(n) is computed from its binary digits, independently of the game clock.
     def tally(n):
@@ -222,6 +314,8 @@ def collision_clock():
 if __name__ == "__main__":
     collision_clock()
     ordered_registers()
+    fermat_register_clock()
+    prime_label_cubes()
     arithmetic()
     stable_spectrum()
     primes = [p for p in range(3, 312, 2) if all(p % q for q in range(2, isqrt(p) + 1))]

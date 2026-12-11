@@ -166,6 +166,8 @@ There is a finite directed graph interpretation using **actual ordered pairs**. 
 
 Under the Berggren choice, an arc phase is $(a+1)\oplus b$ modulo $m$. Its lowest $r$ bits are all zero precisely on $b-a\equiv1\pmod{2^r}$, and all one precisely on $a+b\equiv-2\pmod{2^r}$. Thus actual sum- and difference-diagonal scans of the original board recover all these phase counts by taking unions of parallel lines; successive differences give the trailing-bit classes. A loop $a\to a$ has phase $(a+1)\oplus a$, which records the carry length in $a+1$ up to the top-bit cutoff. At eight the loop phases in increasing row order are $1,3,1,7,1,3,1,7$. This connects the ternary game's unit increment with the binary board observer through a specified phase function and a direct readout. [Two-register cycle checks](check_berggren.py)
 
+At odd prime levels, following the supplied doubling map through successive dyadic clock lengths gives five consecutive singleton births on the actual folded child relation. The fifth return survives on every register lift and fails the matching projective test modulo each prime square. [Fermat clock and its prime-power boundary](FERMAT-CLOCK.md)
+
 **FINITE-EXACT boundary at 23.** The following partition has a constant multiset of child classes on each row, directly from the three branch formulas.
 
 | Class | Addresses | Child classes with repetition after local address folding |
