@@ -22,3 +22,5 @@ f_j(Z) = K_j(a)/9 + [K_j'(a)/3] Z + K_j^[2](a) Z²  (mod 3)
 vanishes at all three distinct digits. A quadratic in characteristic 3 with three derivative zeros is constant. Both reads would therefore be constant within each true triple, contradicting the marked grid.
 
 The distinction is essential: at the first permitted gap the quadratic reflection identity sees six distinct digits; at larger gaps equality of the exact labels forces a derivative zero on the paired discs. No enumeration of candidate cubics or assumption that the distinct true outer values all have different reductions is used.
+
+**Concurrent proof.** [Euler's closing argument](https://app.slack.com/archives/C0CR5PHT4LR/p1797032581287439) independently obtains the same exclusion using Frobenius to force the irreducible additive normal form. Both proofs use the paired-disc derivative in the coincident-digit case. The degree-30 multiplicity budget above replaces the Frobenius classification and the ensuing casework when the digit sets are disjoint.
