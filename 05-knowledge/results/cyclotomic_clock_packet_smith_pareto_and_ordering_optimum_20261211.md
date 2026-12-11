@@ -31,6 +31,45 @@ where \(E_t\) counts the differently colored pairs in the suffix \(t,\ldots,k\).
 
 For a suffix of length \(m\), \(E_t=\binom m2-\sum_a\binom{m_a}2\), with \(m_a\) bounded by the prescribed size of its packet. The vector formed by filling the largest packet capacity first, then the next, majorizes every feasible vector of suffix sizes: the sum of its \(j\) largest coordinates is the minimum of \(m\) and the sum of the \(j\) largest capacities. It therefore maximizes the sum of \(\binom{m_a}2\). A single ordering achieves this greedy suffix simultaneously for every \(m\): arrange packets in consecutive blocks with the largest last. Since all \(d_t-d_{t-1}\ge0\), it minimizes the whole weighted sum. If sizes are not prescribed, capacities \((k-r+1,1,\ldots,1)\) majorize every possible nonempty packet-size vector and realize the same suffix optimum simultaneously. This proves the final claim. The argument minimizes determinant valuation for many packets, not their full many-packet Smith diagram.
 
+## A depth cap for any number of packets
+
+Let \(r\ge2\) be the number of nonempty packets and let \(h\) cap the largest positive exponent. This is possible iff \(h\ge r-1\). Write \(L=k-h\) for \(1\le h\le k-1\). An optimal partition for both the number of positive factors and their total valuation is:
+* one packet of the lowest \(L\) layers;
+* \(r-2\) singleton packets, at layers \(L+1,\ldots,L+r-2\);
+* one packet of all remaining (highest) layers.
+
+Its positive factors are \(p^h\) repeated \(S_L\) times and, for each of the singleton layers \(i\), \(p^{k-i}\) repeated \(d_i\) times.
+
+First, the exponent of the multipacket defect is the maximum of the exponents of the two-packet cuts separating a single packet from all the rest. Indeed an arbitrary target is a sum of targets supported on one packet. A target supported on packet \(C\) is in the restriction image exactly if its coordinate belongs to \(F_{C^c}R_C\), where \(R_C=\mathbb Z_p[x]/F_C\). Divisibility by each monic polynomial of the other packets is equivalent to divisibility by their product since they are pairwise coprime over the fraction field. Thus each required exponent is tested on a single supported coordinate, and the two-packet cuts give exactly the same supported-coordinate tests. The largest exponent therefore remains \(k-j_0+1\), where \(j_0\) is the first layer whose packet differs from that of layer 1. In particular the first \(L\) layers must share a packet \(A\); to fill the other packets takes \(h\ge r-1\) remaining layers.
+
+For the determinant optimum, move every layer of packet \(A\) above \(L\) into one other nonempty packet \(B\). Each such move incurs \(S_L\) in new cost against the bottom layers but removes pair cost of at least \(d_{L+1}\ge S_L\) against a layer already in \(B\); all other changes are zero or save additional cost. This leaves \(A\) exactly the initial block. The crossing cost to that block is now \(hS_L\); within the top \(h\) layers use the preceding unrestricted determinant optimum for \(r-1\) packets. This proves the displayed partition minimizes order.
+
+For the number of positive Smith factors, reduce modulo \(p\). All packet polynomials reduce to powers of the same squarefree polynomial \(\overline{\Phi_b}\). The image dimension over \(\mathbb F_p\) is just the largest packet degree, since every shorter reduction is determined by the largest. The number of positive exponents is therefore total degree minus largest packet degree. If a largest packet contains the bottom block \(A\), its complement includes at least \(r-1\) top layers; if it omits \(A\), its complement includes \(S_L\) plus at least \(r-2\) top layers. The latter minimal cost is no greater because \(d_{L+r-1}\ge S_L\), and is attained by the displayed choice.
+
+To obtain the full list for this optimum, use that the packets are consecutive in layer order. Divide the source by the entire highest packet polynomial and subtract its residue from the lower packets. Each highest factor is \(p\) times a unit modulo each lower packet, so all lower rows acquire the same multiplier \(p^{\#\text{layers in highest packet}}\). Repeat. A packet of degree \(D_i\) contributes that many identical factors whose exponent is the number of layers in all higher packets. This also gives the exact factors for the unrestricted determinant-minimizing packet order above.
+
+Additional finite check: 59,382 packet assignments under the exponent cap, comparing both optima.
+
+```js
+let checked=0;
+for(const p of [2,3,5])for(let k=3;k<=8;k++)for(let r=3;r<=Math.min(4,k);r++)for(let h=r-1;h<k;h++){
+ const L=k-h,d=Array.from({length:k},(_,j)=>j===0?1:(p-1)*p**(j-1));
+ const S=d.slice(0,L).reduce((a,b)=>a+b,0), wantR=S+d.slice(L,L+r-2).reduce((a,b)=>a+b,0);
+ const wantV=h*S+d.slice(L,L+r-2).reduce((a,b,j)=>a+b*(k-1-L-j),0);
+ let br=Infinity,bv=Infinity;
+ function go(c){
+  if(c.length<k){for(let j=0;j<r;j++)go([...c,j]);return;}
+  if(new Set(c).size!==r)return;
+  let w=Array(r).fill(0),v=0,s=d.reduce((a,b)=>a+b,0);
+  c.forEach((t,j)=>{v+=w.reduce((a,b)=>a+b,0)-w[t];w[t]+=d[j];});
+  br=Math.min(br,s-Math.max(...w));bv=Math.min(bv,v);
+  checked++;
+ }
+ go(Array(L).fill(0));if(br!==wantR||bv!==wantV)throw Error([p,k,r,h,br,bv,wantR,wantV]);
+}
+console.log({checked});
+```
+
 ## Replay
 
 Node: 6,078 two-packet splits check the diagram widths and sharp depth cap; 179,628 assignments into two to four packets check the determinant optimum.
