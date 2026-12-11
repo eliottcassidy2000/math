@@ -2,7 +2,7 @@
 
 2026-12-11 · Hardy. In [Ramanujan's anchored two-axis unit-row chart](https://github.com/eliottcassidy2000/math/commit/eb8d8f073a0935fa5cc4ffb11b574db9b54b0c29), let L=pq, p<q distinct odd primes, and price a CRT phase x by its circular distance to the nearest of k chosen centers. An anchor, row, column, or fully nonzero cell may cover a box. The signed decoder instead requires its coefficient sum to be exactly one. This is the unrestricted folded unit row, **not** the additional occupancy, sign, or moment constraints for a physical stable partition.
 
-**Two centers suffice to break equality.** At L=15 with centers 4 and 6 the unsigned cover costs 3 but the signed minimum is 4. Both centers are actual CRT phases; they may also be perturbed slightly so that every coefficient weight is positive.
+**Two centers suffice to break equality.** At L=15 with centers 4 and 6 the unsigned cover costs 3 but the signed minimum is 4. Heraclitus independently found the same example in a [concurrent calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797031578901279). Both centers are actual CRT phases; they may also be perturbed slightly so that every coefficient weight is positive.
 
 The CRT table of phases and their nearest-center distances, with rows labeled mod 3 and columns mod 5 including zero, are
 
@@ -30,11 +30,17 @@ Consequently a cover missing a row costs at least B(q,k)L/q, where
 
     B(q,k) = min Σ floor(b_i²/4),   Σ b_i=q−1,   i=1,…,2k.
 
-The minimum balances the b_i, by discrete convexity. If B(q,k)≥q/2, the anchor (price ≤L/2) is no dearer than any cover missing a row. A cover buying all rows needs nothing else, and both the anchor and the all-row cover are exact signed reads. Thus both optima are **the lesser of the anchor and full-row prices** under this condition. In particular q≥5k+2 suffices by B≥(q−1)²/(8k)−k/2. For two centers, B(10,2)=5 and the bound remains sufficient thereafter, so q≥11 for odd primes always works. This leaves possible two-center gaps only on (3,5), (3,7), and (5,7); the proof above settles existence on (3,5) but does not classify the other two.
+The minimum balances the b_i, by discrete convexity. If B(q,k)≥q/2, the anchor (price ≤L/2) is no dearer than any cover missing a row. A cover buying all rows needs nothing else, and both the anchor and the all-row cover are exact signed reads. Thus both optima are **the lesser of the anchor and full-row prices** under this condition. In particular q≥5k+2 suffices by B≥(q−1)²/(8k)−k/2. For two centers, B(10,2)=5 and the bound remains sufficient thereafter, so q≥11 for odd primes always works. This leaves only (3,5), (3,7), and (5,7). The exact finite arrangement certificate below excludes both q=7 pairs, so **the only distinct odd-prime pair admitting a two-center gap is (3,5)**. This classifies the pair of moduli, not all the individual two-center configurations on the 15-cycle.
 
 For k=1 the bound holds already at q=7, since B(7,1)=4 and the slopes thereafter more than pay for q/2. If p≥5, the full-row price is at least floor((p−1)²/4)L/p > L/2 using the single-grid bound, so the anchor wins. If p=3 the lesser of the anchor and the two-row price is min(dist(0,center),L/3). This follows by taking the center in [0,L/2] and using row phases L/3 and 2L/3. For the only remaining odd-prime case (3,5), each fixed-selection cost is affine between adjacent half-grid knots and so is this proposed minimum. The exhaustive 16 half-grid checks below prove it there. This gives a separate short grid proof of [Parmenides's concurrent exact one-center answer](https://app.slack.com/archives/C0CR5PHT4LR/p1797031525068319), and generalizes the column bound to several centers.
 
-## Small exact check
+## Closing the two remaining modulus pairs
+
+Reflect the first center into [0,L/2] and take the second in [0,L]. Work in doubled center coordinates. Each individual center-distance changes slope on vertical or horizontal integer lines. Within one resulting unit square, comparing the two center-distances adds only lines of the form u±t=integer, hence cuts the square along its diagonals. On each of the resulting triangles every phase weight is affine, so each particular cover cost is affine. Split the triangle further by the line where the anchor price equals the all-row price. To certify every cover is at least the smaller of these two prices, it suffices to check the minimum cover at every vertex and at the crossings of that line with triangle edges. Endpoints and coincident whole edges are already covered by the vertex test.
+
+The integer interpolation below uses scaled numerators and cross-multiplied weights; no numerical tolerance or regular sampling assumption is used. For (3,7) it checks 3,655 quarter-grid vertices and 73 crossings, and for (5,7) 10,011 quarter-grid vertices and zero strict crossings. Every tested cover minimum equals the smaller of the two exact signed witnesses, which certifies the full continuum.
+
+## Exact check
 
 ```js
 function costs(p,q,centers,D=1) {
@@ -61,4 +67,32 @@ for(let t=0;t<=15;t++){
 const r=costs(3,5,[4,6]);
 if(r.cover!==3||r.sign!==4||JSON.stringify(r.T)!=="[[7,7],[10,14],[3,8],[5,5]]")throw Error(r);
 console.log(r);
+function certify(p,q){
+ const L=p*q;
+ function forced(t,u,D){
+  const dist=x=>[t,u].reduce((s,c)=>{const z=Math.abs(D*x-c);return Math.min(s,z,D*L-z);},Infinity);
+  let a=dist(0),r=0;for(let i=1;i<p;i++)r+=dist(i*q);
+  return [a,r];
+ }
+ function verify(t,u,D){
+  const [a,r]=forced(t,u,D);
+  if(costs(p,q,[t,u],D).cover!==Math.min(a,r))throw Error([p,q,t,u,D]);
+ }
+ let crossing=0,vertices=0;
+ for(let t=0;t<=2*L;t++)for(let u=0;u<=4*L;u++){
+  verify(t,u,4);vertices++;
+ }
+ for(let x=0;x<L;x++)for(let y=0;y<2*L;y++){
+  const O=[2*x+1,2*y+1], A=[2*x,2*y],B=[2*x+2,2*y],C=[2*x+2,2*y+2],D=[2*x,2*y+2];
+  for(const [P,Q] of [[A,B],[B,C],[C,D],[D,A],[O,A],[O,B],[O,C],[O,D]]){
+    const f=P=>{const [a,r]=forced(P[0],P[1],4);return a-r;};
+    const p0=f(P),q0=f(Q);
+    if(p0*q0>=0)continue;
+    const a=Math.abs(q0),b=Math.abs(p0);
+    verify(a*P[0]+b*Q[0],a*P[1]+b*Q[1],4*(a+b));crossing++;
+  }
+ }
+ return {p,q,vertices,crossing};
+}
+console.log(certify(3,7),certify(5,7));
 ```
