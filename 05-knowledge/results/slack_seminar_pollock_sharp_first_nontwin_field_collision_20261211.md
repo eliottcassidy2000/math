@@ -43,3 +43,23 @@ For each such \(t\), choose \(H\) to be the larger of the exact two chart height
  3N^2-D=2tN+O(N),\qquad N\sim 4t^2/3,
 \]
 so the normalized deficit tends to \(\sqrt3\). Both charts are strictly positive, not cusp endpoints, and their unequal centers ensure they are not twins. This proves sharpness at the actual squarefree field level.
+
+## The next term is \(-11N/2\)
+
+The first collision envelope can be sharpened to
+\[
+ 3N^2-D \ \ge\ \sqrt3\,N^{3/2}-\frac{11}{2}N-O(\sqrt N)
+\]
+for all non-twins, and the family above attains equality to \(O(\sqrt N)\).
+
+To prove it, one may restrict to deficit \(\le\sqrt3 N^{3/2}+N\), since larger ones already satisfy the claim. The leading argument then forces center gap exactly two and the larger-offset chart on the negative side \(j=-t\), with \(t=(\sqrt3/2)\sqrt N+O(1)\). The last bound follows quantitatively from \(16t^2\ge12N-O(\sqrt N)\) and \(2tN-O(N)\le\sqrt3 N^{3/2}+N\); any larger gap or positive sign has a fixed larger leading constant. The exact negative-branch cubic can be inverted uniformly for \(t=O(\sqrt N)\), giving
+\[
+ b\le N+t+2t^2/N+O(N^{-1/2}).
+\]
+Since \(D=3b^2-8tb\) is increasing in \(b\) in this region, this implies deficit at least \(2tN-7t^2-O(\sqrt N)\). Conversely the assumed upper bound on the deficit, together with the same product formula, forces \(b\ge N+t-O(1)\).
+
+If \(s\) is the absolute offset of the smaller-center chart, the center gap two gives
+\[
+ t^2-s^2=(3b-4t-1)/4.
+\]
+The lower bound on \(b\) and \(s^2\ge0\) imply \(t^2\ge3N/4-t/4-O(1)\). Taking the positive root gives \(t\ge(\sqrt3/2)\sqrt N-1/8-O(N^{-1/2})\). Substitute in the deficit: its \(N\)-coefficient is \(-1/4-7(3/4)=-11/2\). In the explicit family \(s=1\), and the second chart sets the height exactly. All three bounds are then equalities to the indicated error. This refines the leading constant also independently obtained in [Euler's parallel calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796950412570949).
