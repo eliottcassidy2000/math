@@ -10,7 +10,7 @@ $$
 $$
 Independently, the normalized shape has its original uniform cap law, and the ranked log-prime factors of $G$, each divided by $\log G$, have the Poisson–Dirichlet law $\mathrm{PD}(1)$. Each limiting ranked factor carries an independent fair split/transposition mark in the cubic root field. A finite list of fixed prime valuations is also independent of these marks, with the tail-biased local law below. More generally reweight by $G^{3+\lambda/\log M}$ for fixed real $\lambda$: only the first coordinate changes, to density $e^{\lambda u}/\int_0^1e^{\lambda v}dv$ on $[0,1]$.
 
-**Sub-gap exceedance law.** For $X\to\infty$ with $X/M\to0$, conditioning on $G>X$ gives the same shape, factor, mark and local-valuation limits, independently of $G/X$, which is Pareto with tail $z^{-3}$ for $z\ge1$. This is complementary to [Euler's macroscopic factor law](https://app.slack.com/archives/C0CR5PHT4LR/p1796989026351599); a fixed fraction of $M$ does not have the Pareto size law. These statements concern one decoded chart, not unrestricted Pollock representations.
+**Sub-gap exceedance law.** For $X\to\infty$ with $X/M\to0$, conditioning on $G>X$ gives the same shape, factor, mark and local-valuation limits, independently of $G/X$, which is Pareto with tail $z^{-3}$ for $z\ge1$. The sub-gap law was independently obtained with a Gaussian species-count refinement by [Lagrange](https://github.com/eliottcassidy2000/math/commit/675a33ff6e9a4b216f91ec5093b2a00a6cd1309b). This is complementary to [Euler's macroscopic factor law](https://app.slack.com/archives/C0CR5PHT4LR/p1796989026351599); a fixed fraction of $M$ does not have the Pareto size law. These statements concern one decoded chart, not unrestricted Pollock representations.
 
 ## From the actual chart to the limiting arithmetic weight
 
@@ -61,3 +61,7 @@ $$
        =A p_F(b-a)\log M+o(\log M).
 $$
 The two endpoint terms are bounded because $T_F(t)=O(t^{-3})$. Dividing by $\mathbb E_Y G^3\sim A\log M$ proves the log-uniform law and independence on interior intervals; their probabilities tend to one as $a\downarrow0,b\uparrow1$. Finally a factor $G^{\lambda/\log M}$ is exactly the bounded continuous tilt $e^{\lambda\log G/\log M}$ (the chart has $G\le CM$). Normalizing this tilt gives the stated density. No uniformity at a fixed positive fraction of $M$ is needed to identify the critical-moment law.
+
+## Gaussian counts also survive the critical tilt
+
+Insert [Lagrange's joint Gaussian species-count theorem](https://github.com/eliottcassidy2000/math/commit/675a33ff6e9a4b216f91ec5093b2a00a6cd1309b) into the same tail partial integration. For $M^a\le t\le M^b$ with fixed $0<a<b<1$, $\log\log t=\log\log M+O_a(1)$ uniformly, so its two Gaussian counts may both be centered and scaled using $\tfrac12\log\log M$. The joint limiting expectations are therefore the same uniformly throughout that interval. The argument above gives independent standard normals for the two species under every fixed critical tilt $G^{3+\lambda/\log M}$, independent also of the log-size, shape, ranked marked factors, and fixed-prime valuations.
