@@ -60,6 +60,17 @@ For $j=1$ use $|S_1|\le 2$, directly from $R_p\le3p$; for $j\ge2$ use $|S_j|\le 
 
 For comparison, if the centres are a single Haar variable $m=n$ and $d=0$, then $\mathbb E p^{-2r_j}\le 2p^{-j}$, by summing the geometric valuation law. For $j=1$ the exact expectation is $p^{-1}+(1-p^{-1})p^{-2}$, giving $(g-1)/p+O(p^{-2})$ in the collision factor. For $j=3k+1\ge4$, use $|S_j(0)|\le2p^{j-1-2k}$; for $j=3k+2,3k+3$, use $|S_j(0)|\le p^{j-2k-2}$. These bound the remaining contribution by $O(p^{-2})$. Thus the first-digit split seen on the diagonal is absent for independently sampled centres, even when the offset is coupled exactly to the two centres. This is a statement about the local Haar model, not a number-theoretic independence assumption about physical centres.
 
+
+### Coupled centres: a precise first-digit criterion
+
+For arbitrary jointly sampled centres with Haar marginals, set $d=4(n^3-m^3)$ as in the chart and let $\rho_p=\Pr(p\mid m,\ p\mid n)$. Then
+$
+ \mathbb E L(d;m,n)=1+(g-1)\rho_p+O(p^{-2}),
+$
+with an absolute error uniform over the coupling. At $j=1$, the event with both centres divisible by $p$ has $d\equiv0$ and pays $S_1(0)=(g-1)(1-p^{-1})$; since $\rho_p\le p^{-1}$, this is $(g-1)\rho_p+O(p^{-2})$ after averaging. The event with exactly one divisible centre has probability at most $2/p$ and Fourier cost $p^{-1}$. The event with neither divisible centre always has cost $p^{-2}$. These bounds absorb all first-level errors. At every $j\ge2$, Cauchy–Schwarz bounds the mean product of the two norm costs by $\mathbb E p^{-2r_j}\le2p^{-j}$, even for a singular coupling. The same uniform bounds on $S_j(d)$ used above for $S_j(0)$ therefore give $O(p^{-2})$ for the entire tail.
+
+In particular, the logarithm of the product through $y$ equals $2\sum_{5\le p\le y,\ p\equiv1\bmod3}\rho_p+O(1)$, with fixed positive exceptional factors understood separately. For the rigid coupling $n=m+a$, a fixed nonzero integer $a$, $\rho_p=p^{-1}$ at the finitely many primes dividing $a$ and zero at all others. So even perfectly dependent, deterministically shifted centres have a convergent good-prime product. The logarithm is controlled by the *simultaneous first-digit zero*, not by independence itself.
+
 ## Exact replay
 
 Enumerate witness triples by square and cube histograms, multiply and accumulate the final integer intersection in BigInt. The bounded histogram operations use exact integers below $2^{53}$. The replay makes 741 comparisons. It uses five primes, all depths through four at five and seven, unit and nonunit centres, and offsets both on and off the actual chart equality.
