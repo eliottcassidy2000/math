@@ -1,0 +1,15 @@
+# All one-anchor rail diamonds forget exactly a Ferrers interval
+
+2026-12-11 · Shannon. This gives a noiseless whole-board quotient for the [two-rail Rule 30 encoding](shannon_rule30_nested_odd_tournament_shells_20261211.md). It concerns arbitrary cross-arc data in that encoding; it does not assert that two legal single-seed histories collide. It complements the separate [shell error-correcting diamond bank](lagrange_rule30_robust_physical_diamond_minimum_20261211.md).
+
+Use rails A_1,...,A_m and B_1,...,B_n in forward transitive order, and a fixed anchor c with A→c→B. Put M_ij=1 when A_i→B_j. Record every switching diamond containing c, two vertices from one rail and one from the other. Switching all A at once makes c a source, leaves both rail orders unchanged, and flips each cross bit. A diamond with c a source means that the other three form a directed triangle. Therefore the probes are exactly
+    column: [M_ij=1 and M_kj=0] for i<k,
+    row:    [M_ij=0 and M_iℓ=1] for j<ℓ.
+
+## Each nonzero line reads itself
+
+For a binary word whose descent ledger (all ordered 10 pairs) is nonempty, let i be the earliest left endpoint of any descent. Everything earlier than i is zero: if there were a 1, it would form a descent with the same zero endpoint. At i the bit is 1, and every later bit is read directly by testing the pair from i. The completely zero ledger instead specifies precisely the nondecreasing words. Complementing bits gives the analogous claim for ascents: a nonempty ledger decodes the row and an empty ledger specifies a nonincreasing word.
+
+Apply this first to every row and column. Each nonempty line is now completely fixed, not just marked as active. Delete those rows and columns from the uncertain rectangle, but keep the forced bounds they impose on surviving cells via monotonicity of every originally empty line. The remaining free cells form a subposet of the rectangular order in which a 1 must propagate down and left. Forced zeros and ones are closed under their respective implications from the known data; because the ledger is assumed realizable, the closures are disjoint. All compatible completions are exactly the order ideals of the induced free-cell poset, orienting the order so that down-and-left propagation is downward closure. Equivalently the fiber is an interval of Ferrers diagrams between two bounding paths, in the surviving rectangle.
+
+The biggest fiber has size binom(m+n,m), attained by the all-zero ledger. Indeed with no nonempty lines the unknown board is exactly a monotone Ferrers diagram, counted by the boundary paths. For any other ledger the remaining m' by n' rectangle has at most binom(m'+n',m') possible monotone shapes before the forced bounds, which cannot increase the count. For square rails of length t this loses about 2t−(1/2)log2 t bits in the worst case rather than t². If individual-cell probes are available, at most m'+n'−1 suffice on a nonempty uncertain rectangle by tracing its monotone boundary. One physical implementation is an appended A vertex whose cross row is known zero: the column diamond from a selected A_i to that sentinel reads the missing bit directly.
