@@ -1,0 +1,27 @@
+# A phase-support certificate for two-wing Rule 30 rigidity
+
+This extends the [asymptotic phase permutation argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796967754737299) to right maps that need not approach any phase map in density or pointwise. It applies to the two-wing tournament with cross arcs from the right-edge register. The finite-level condition is on the **support** of the right map, not its empirical probabilities.
+
+## Statement
+
+For an induced self-embedding, write b↦g(b) for the right-tail map. At depth j, let E_j be the pairs (b mod 2^j,g(b) mod 2^j) that occur at arbitrarily large b. If for every j the relation E_j contains the graph of *some* automorphism of the binary residue tree of depth j, the self-embedding is the identity. No compatibility between the chosen finite automorphisms is assumed. An automorphism of this tree is a bijection at each lower level that commutes with reduction.
+
+Consequently any proper embedding has a finite depth at which every tree permutation hits a forbidden residue pair. In particular, for each sufficiently large j, at least 2^j residue pairs are missing: the graphs of the 2^j translations modulo 2^j are disjoint. On the other hand, the condition can hold even with a very sparse compatible set of residues. No lower frequency bound for the pairs is imposed.
+
+One directly testable sufficient condition: for arbitrarily large j there is a block of 2^j consecutive right source indices on which all the right-map increments are congruent to the same odd number modulo 2^j. The odd number, starting phase and actual increments may vary from block to block. In particular a right map with arbitrarily long runs of constant odd steps cannot be part of a proper self-embedding. A gate that independently takes positive integer steps with positive probability of at least one fixed odd step almost surely has this property, by independence on disjoint blocks. This probabilistic example describes possible right maps, not a probabilistic premise about Rule 30.
+
+## Proof
+
+Opposite wing order types put both source tails into their respective target wings: an infinite increasing sequence in one chain cannot sit inside the opposite order type. Write f for the increasing left-tail map in magnitude coordinates. Preservation of arcs gives B_a(b)=B_f(a)(g(b)) for all sufficiently large a and b, with B_a the trace at right-edge register position a.
+
+The register updates by x'_a=x_a XOR (x_(a−1) OR x_(a−2)), with negative indices zero. Truncation is a triangular binary permutation, so the period of every trace is a power of two. To see this, fixing the lower register after 2^k ticks leaves the remaining mark unchanged or toggled, giving a doubling induction. Define the least level of a trace to be the least j for which it factors through residues modulo 2^j. Every bounded-level set of positions is finite. Indeed the seed's first one at position a occurs at ceil(a/2): the highest nonzero position is exactly 2b at time b, and the adjacent position 2b−1 is one at its first possible time, since the previous highest position was one. A nonzero periodic binary trace of period at most 2^j has its first one before time 2^j.
+
+If (x,y) belongs to E_j and both traces in the arc equality factor at level j, that equality holds at phases x and y by taking sufficiently late occurrences. Restricting any permitted tree permutation at depth j to a lower depth yields another permitted permutation there. The finite tree of such permutations therefore has a compatible infinite branch, by Kőnig's lemma. Its inverse is compatible too. Denote the resulting residue-tree permutation by π. For each left-tail position a, apply the arc equality at a common quotient of the two traces to obtain B_a=B_f(a)∘π. Precomposition by π and its inverse preserves the least level, hence f preserves those levels. For any j the finite set of tail positions of level at most j is carried into itself by f, so increasing injectivity fixes it pointwise. Thus f fixes the left tail.
+
+Now the two right columns at b and g(b) coincide along that entire fixed tail. Both have finite support and highest occupied position 2b and 2g(b). Once these positions lie inside the fixed tail the indices are equal. The embedding therefore fixes both tails, making it cofinite, and [root-free cofinite rigidity for the two-wing tower](https://app.slack.com/archives/C0CR5PHT4LR/p1796967730674749) gives the identity.
+
+For the block criterion, fix a lower level j. Each sufficiently large affine block covers all its phases and realizes a tree permutation b↦u b+c mod 2^j with u odd. There are only finitely many such maps. Some map recurs in arbitrarily large blocks, and every phase pair of that map then occurs at arbitrarily late indices, so its graph lies in E_j. This justifies the use of **arbitrarily late** support even when the long blocks start early or overlap.
+
+## Finite tree test
+
+Given a complete table of E_j, mark its leaf pairs. For a pair (x,y) at the next coarser quotient, mark it iff both straight child pairs are marked or both crossed child pairs are marked. Iterate to the unique depth-zero pair. This root mark is equivalent to the existence of a rotor-compatible permutation, because independently choosing the two subtrees after the straight or crossed decision exactly describes an isomorphism of the descendant binary trees. Failing some level does not, by itself, establish that an embedding exists.
