@@ -95,3 +95,44 @@ if(!tables.some(([i,j,f])=>H[i]===17&&H[j]===27&&f.every(z=>z.length)))throw Err
 console.log({pairs:tables.length,nodes});
 
 ```
+
+## Six-time obstruction
+
+Independently, [Kaczynski obtained the same three-schedule optimum](https://github.com/eliottcassidy2000/math/blob/0dfe05ad9a143ecf636c808d132a0d70dceb5e12/05-knowledge/results/kaczynski_rule30_nim_three_rotation_schedules_for_24_late_reads_20261211.md) with an eight-time obstruction. A smaller inclusion-minimal obstruction is **{18,19,20,28,29,39}**. All pairs are individually compatible, but their two-schedule requirements conflict after only five exhaustive branch nodes. Every one-vertex deletion restores two-schedule feasibility. This does not claim no other five-time obstruction exists elsewhere. Append the following to the preceding replay; it restricts the same exact constraint tables to the six labels.
+
+```js
+let N=0;const cache=new Map();
+function solve(S){
+ const key=S.join(",");if(cache.has(key))return cache.get(key);
+ let nodes=0;
+ function prop(D,Q){for(let q=0;q<Q.length;q++){const i=Q[q];
+   for(const [j,C] of adj[i])if(S.includes(j)){
+     let u=0n;
+     for(let s=D[i];s&&((u&D[j])!==D[j]);s&=s-1n)u|=C[pos.get(s&-s)];
+     const v=u&D[j];if(!v)return false;
+     if(v!==D[j]){D[j]=v;Q.push(j);}
+   }
+ }return true;}
+ function go(D){
+   ++nodes;
+   let i=-1,m=65;
+   for(const j of S){let c=0,s=D[j];while(s){s&=s-1n;c++;}
+     if(c>1&&c<m){m=c;i=j;}}
+   if(i===-1)return 1;
+   for(let s=D[i];s;s&=s-1n){
+      const Q=D.slice();Q[i]=s&-s;
+      if(prop(Q,[i])){const o=go(Q);if(o)return o;}
+   }
+   return 0;
+ }
+ const D=Array(n).fill(all);D[S[0]]=1n;const r={status:prop(D,[S[0]])?go(D):0,nodes};
+ N++;cache.set(key,r);return r;
+}
+
+const S=[18,19,20,28,29,39].map(h=>H.indexOf(h));
+const cert=solve(S);
+if(cert.status!==0||cert.nodes!==5||S.some(i=>solve(S.filter(j=>j!==i)).status!==1))
+ throw Error("six-time certificate");
+console.log(cert);
+
+```
