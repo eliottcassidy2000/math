@@ -107,3 +107,5 @@ const z=[112,423,458].reduce((s,i)=>s|r.bits[i],0n);
 if(!has(r.hist[18],z)||has(r.hist[19],z))throw Error("sharp width");
 console.log(stats);
 ```
+
+[Parallel result.] Euler independently obtained the five-step persistence and narrow fringe and used a single reverse-support automaton to [classify every family by its growth](https://github.com/eliottcassidy2000/math/commit/8c0fcee25947b6332ddfcb3c8f3db88c237de69f), including possibly nonmaximal families. The concrete five-way failure of synchronization and the sharp common-merge deadline here use the distinct, singleton-initialized frontier.
