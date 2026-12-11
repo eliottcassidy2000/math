@@ -37,3 +37,14 @@ In a general G above, the same u acts separately on each left coset of this p³ 
 Pair one length-2p chain A_0,…,A_(2p−1) with p−2 length-p chains B^i, using a convention in which temporal index t raises the read index by t. Use observers A_0 and B^i_0 + A_(i+2) for i=0,…,p−3. The first p+2 reads of A_0 yield A_0,…,A_(p+1). At time p the short chains vanish in the auxiliary observers, giving exactly A_(p+2),…,A_(2p−1). Now their earlier reads recover the short chains by subtraction. Passing to 1+u rather than u changes the time row spans by triangular binomial operations. The information lower bound is ceil(p²/(p−1))=p+2. Thus both minima are attained together.
 
 Replay: `03-artifacts/scripts/hadamard_nim_modular_heisenberg_all_primes_replay_20261211.js` computes the unit-producing coefficients for p=3,5,7,11,13 and verifies all successive matrix ranks at p=3 and p=5.
+
+## At least half the taps work; a Wieferich prime defeats only the symmetric tap
+
+The unit polynomial is the finite logarithm
+
+    F(β)=Σ_(j=1..p−1) (-1)^(j−1)β^j/j
+        = [(1+β)^p−1−β^p]/p mod p
+
+for integral representatives. Its roots at 0 and −1 are simple: F(0)=F(−1)=0, and F'(0)=1, F'(−1)=−1. At every other nonzero residue its derivative (1−β^(p−1))/(1+β) vanishes. Thus there are at most (p−3)/2 other bad residues, by the degree p−1. At least (p−1)/2 nonzero choices supply the requisite unit. In particular searching for a working tap is robust.
+
+At β=1 the test is F(1)=(2^p−2)/p modulo p, so the symmetric tap fails **exactly at the base-2 Wieferich primes**. Direct modular exponentiation at 1093 and 3511 shows that β=2 repairs it in both cases; the counts of valid β are 1074 and 3504 respectively. The central digit is thus an actual arithmetic reading of the familiar power-of-two defect, while the possibility of changing a single coefficient preserves the optimal observer law across the exception.
