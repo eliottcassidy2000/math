@@ -40,7 +40,7 @@ std::vector<int> parity_table(int depth) {
 }
 
 Count energy(const std::vector<int>& code, int a, int b, std::vector<int>& section,
-             std::vector<int>& counts) {
+             std::vector<int>& counts, std::vector<Count>* by_valuation = nullptr) {
     const int n = int(code.size());
     const int half = n / 2;
     // Every section commutes with top-bit toggling. Only its lower half is needed.
@@ -51,6 +51,7 @@ Count energy(const std::vector<int>& code, int a, int b, std::vector<int>& secti
     }
 
     Count result = 2 * Count(n) * n;  // Differences 0 and the top bit.
+    if (by_valuation) by_valuation->back() = Count(n) * n;
     for (int d = 1; d < half; ++d) {
         const int bit = d & -d;
         const int shift = __builtin_ctz(static_cast<unsigned>(d)) + 1;
@@ -67,6 +68,7 @@ Count energy(const std::vector<int>& code, int a, int b, std::vector<int>& secti
             }
         }
         result += 32 * sum_squares;
+        if (by_valuation) (*by_valuation)[shift-1] += 32 * sum_squares;
     }
     return result;
 }
@@ -165,11 +167,12 @@ int run(int first, int last, const fs::path& directory, double allowed_seconds) 
 int main(int argc, char** argv) {
     if (argc != 4 && argc != 5) {
         std::cerr << "usage: section_search FIRST_DEPTH LAST_DEPTH CHECKPOINT_DIRECTORY [WALL_SECONDS]\n"
-                     "       section_search --ordinary FIRST_DEPTH LAST_DEPTH\n";
+                     "       section_search --ordinary|--strata FIRST_DEPTH LAST_DEPTH\n";
         return 2;
     }
     try {
-        if (argc == 4 && std::string(argv[1]) == "--ordinary") {
+        const std::string mode = argv[1];
+        if (argc == 4 && (mode == "--ordinary" || mode == "--strata")) {
             const int first = std::stoi(argv[2]);
             const int last = std::stoi(argv[3]);
             if (first < 1 || first > last || last > 21)
@@ -177,8 +180,20 @@ int main(int argc, char** argv) {
             for (int h = first; h <= last; ++h) {
                 const auto code = parity_table(h);
                 std::vector<int> section(code.size()/2), counts(code.size()/2);
-                const Count raw = energy(code, 1, 0, section, counts);
-                std::cout << "ordinary h=" << h << " raw=" << raw << std::endl;
+                std::vector<Count> parts(h, 0);
+                const bool strata = mode == "--strata";
+                const Count raw = energy(code, 1, 0, section, counts, strata ? &parts : nullptr);
+                std::cout << "ordinary h=" << h << " raw=" << raw;
+                if (strata) {
+                    Count check = Count(code.size())*code.size();
+                    std::cout << " strata=";
+                    for (Count part : parts) {
+                        check += part;
+                        std::cout << ' ' << part;
+                    }
+                    if (check != raw) throw std::runtime_error("stratum sum");
+                }
+                std::cout << std::endl;
             }
             return 0;
         }

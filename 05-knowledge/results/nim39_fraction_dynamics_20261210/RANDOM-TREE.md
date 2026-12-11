@@ -46,3 +46,39 @@ Reproduce the arithmetic counts with `section_search --ordinary 1 21` after comp
 * I predict the 13-bit section maximum will lie between $3.49$ and $3.70$ billion, with exactly one maximizing equivalence class. I also predict that at least one maximizing ordinary-affine input section will reduce to a 12-bit maximizer. The complete orbit search can decide all three assertions.
 * I predict the next ordinary centered increment will lie in $(0.64,0.70)$. The stronger proposed asymptotic $2^hp_h/h\to11/3$ extrapolates the late observed slope. A persistent nonzero centered increment would separate the native clock from the random-tree coefficient 3; one more tick cannot decide the limit.
 * A mechanism worth testing is whether the excess comes from one bounded collection of low-bit difference classes or accumulates across valuations. For a fixed depth the derivative histogram can be stratified by $v_2(d)$ without changing the observable. Long-term constants need estimates on these strata that are uniform in the depth.
+
+## A section upper bound forces more planes to survive on larger boards
+
+**PROVED.** For the classical code let $M_l$ be the maximum raw survival probability over the width-$l$ ordinary-affine input sections in the search. If $M_l\le C2^{-\delta l}$ for $0\le\delta<1$, then
+$$
+     2^h p_h\ \ge\ \frac{3}{2-\delta}h-O_{C,\delta}(1).
+$$
+In particular the completed 12-bit section bound gives a coefficient greater than $2.05$. The trivial section bound $M_l\le1$ already gives $3h/2-O(1)$ for *any* dyadic isometry, by using its own induced sections. These lower bounds concern raw probabilities; conditioning on nondegenerate planes changes the numerator $2^hp_h$ by only $O(1)$.
+
+For a nonzero high direction $d$ of valuation $k$, count all ordered basepoints $x,y$ with equal derivatives $F(x)\oplus F(x\oplus d)=F(y)\oplus F(y\oplus d)$. Sum these counts over $d$ at level $k$, calling the result $T_k$. Define $W_k$ by further requiring $x\equiv y\bmod2^k$. Cauchy–Schwarz over the $N/2^{k+1}$ allowable output differences gives $T_k\ge N^2$, as in the first bound. In $T_k-W_k$, the other two directions $x\oplus y$ and $x\oplus y\oplus d$ both have valuation strictly smaller than $k$. Every nondegenerate binary plane has exactly one direction of strictly largest valuation; the other two have equal smaller valuation. Thus each successful nondegenerate plane occurs eight times in $\sum_k(T_k-W_k)$ instead of the usual 24. In particular
+$$
+    Np_h=Ne_h+\frac3{N^2}\sum_{k=0}^{h-1}(T_k-W_k).
+$$
+
+Within a fixed low-$k$ prefix there are at most $(N/2^k)^3 M_{h-k}$ successful triples, even after removing the requirement that the rescaled direction be odd. The section of a Collatz itinerary on such a prefix is $Q_{h-k}(ax+b)$ with an odd $a$, as follows by composing its fixed branches. There are $2^k$ prefixes. Hence $W_k/N^2\le C\,2^{(1-\delta)h-(2-\delta)k}$. Sum over the integer levels $k\ge (1-\delta)h/(2-\delta)$; the subtracted terms form a bounded geometric sum and there are $h/(2-\delta)+O(1)$ levels. Discarding the other nonnegative terms proves the result.
+
+For comparison the exact random-tree mean at a single valuation is
+$$
+          \mathbb E[T_k/N^2]=1+(h-1-k)/2^k.
+$$
+For each fixed $d$ of valuation $k$, write the other direction as $e=x\oplus y$. The two degenerate choices are automatic. The $N(1-2^{-k})$ choices at a smaller valuation survive with probability $2^{k+1}/N$. Each larger valuation $j$ can be the valuation of either $e$ or $e\oplus d$, with $N/2^{j+1}$ choices in each case and survival probability $2^{j+1}/N$. Summing and then counting the choices of $d$ gives the formula. For native data, `section_search --strata 10 16` reports the exact integers $T_k$ in ascending order, excluding the zero direction. This yields a test of the proposed source of excess without assuming the direction outputs are independent.
+
+## Score of the ordinary 21-bit forecast
+
+**FINITE-EXACT.** At 21 bits the native count is $291,563,760,471,488$ out of $2^{63}$ ordered triples. Write $A_h=2^hp_h-3(h-1)-4/2^h$. The measured increment $A_{21}-A_{20}=0.65928125\ldots$ falls inside the frozen interval $(0.64,0.70)$. The formula $2^hp_h/h\to11/3$ remains open.
+
+| $h$ | Successful ordered triples | $2^hp_h$ | $A_h$ |
+|---:|---:|---:|---:|
+| 16 | 206,311,185,856 | 48.035566 | 3.035505 |
+| 17 | 887,583,009,728 | 51.664131 | 3.664100 |
+| 18 | 3,801,103,840,192 | 55.313341 | 4.313326 |
+| 19 | 16,210,209,530,816 | 58.972399 | 4.972391 |
+| 20 | 68,867,519,932,864 | 62.634645 | 5.634641 |
+| 21 | 291,563,760,471,488 | 66.293924 | 6.293922 |
+
+The ordinary difference-valuation census through 16 bits also gives a first answer about the source of excess. At $h=16$, odd differences contribute $1.39377$ above the Haar expectation, out of a total excess of $3.03551$. Valuations $k=3,4,5,6$ contribute $0.4110,0.3579,0.2705,0.1890$, respectively. Between depths 10 and 16 the odd-difference contribution rises from $-0.1670$ to $1.3938$. Thus the observed drift already involves several scales. This finite decomposition leaves open which scales contribute to a limiting slope.
