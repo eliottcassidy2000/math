@@ -30,6 +30,10 @@ N=32, b=3, u=5:       (Z/2)^5 + Z/4 + Z/8.
 ```
 In the last example the Z/4 comes from the first growing orbit; the Z/8 comes from the stationary second tier after it. The ordinary odd-prime “one factor of the residue prime on growth” is false at the dyadic seam.
 
+## From Smith factors to the nonlinear unit map
+
+For k≥2 the 2-adic logarithm and exponential are inverse on 1+2^k O and 2^k O in the completed cyclotomic ring, even at a ramified place. With the valuation normalized by v_2(2)=1, the exponential convergence requirement v_2(x)>1 holds; the power series also preserve each congruence filtration at these depths. Log conjugates x↦x^u σ_b(x) to u+σ_b exactly. If the Smith valuations in the formula are h_i (using h_i=∞ for a free direction), then modulo 2^(k+t) the deep-unit kernel has size 2^(Σ_i min(t,h_i)). Each finite coordinate gives an exact residues-only obstruction; a free coordinate must vanish exactly and cannot be certified by any fixed finite residue depth for unrestricted targets. This does not apply to the shallow unit layers or to their roots of unity.
+
 ## Exact signed-orbit replay
 
 The script checks the collapsed formula against signed cycles in the actual monomial coordinates, including mixed moduli, free summands, and both signs of u.
