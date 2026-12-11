@@ -1,0 +1,16 @@
+# One paired label per axis repairs the dyadic wedge
+
+December 11, 2026. [Gauss's reciprocal vector](gauss_dyadic_wedge_all_linear_masks_reciprocal_carry_20261211.md) and [Euler's full-ring kernel](https://app.slack.com/archives/C0CR5PHT4LR/p1796953332138419) identify the doubled board. The doubled board is not necessary: **one** complementary label on each side of the original half board achieves the full rank, irrespective of which complements are chosen. The identity survives arbitrary deletions of label pairs and arbitrary choices of the retained representative in every pair.
+
+Let \(L=2^h,\ h\ge1\), and let \(F\) be a linear mask of bits \(0,\ldots,h\), retaining bit \(h\). For each row or column label in the full ring write it as \(x+L\sigma\) or \(y+L\tau\) with \(0\le x,y<L\). If \(p\) denotes parity, the entry is
+\[
+      F((x+L\sigma)(y+L\tau))
+       =F(xy)+\sigma p(y)+p(x)\tau.
+\]
+This follows directly because addition of a multiple of \(L\) only toggles bit \(h\), and \(L^2=0\bmod 2L\). It gives a sparse normal form for *any* sampled rectangle. Write \(R,C\) for the projections of its row and column sets to \([0,L)\), \(W=(F(xy))_{R,C}\), and choose one representative in each pair, recording their high bits \(\boldsymbol{\sigma},\boldsymbol{\tau}\). Subtract the chosen representative from its partner in each duplicated row or column. All duplicate-row differences are the same parity row, all duplicate-column differences the same parity column, and their mutual entries are zero. Thus delete all but one row and one column difference when present. This leaves the core \(W+\boldsymbol{\sigma}p_C^\mathsf T+p_R\boldsymbol{\tau}^\mathsf T\), with the parity border on an axis precisely when that axis had a duplicate. If both axes have one, their border eliminates both high-bit choices and leaves exactly
+\[
+                     \begin{pmatrix} W&p_R\\p_C^\mathsf T&0\end{pmatrix}.
+\]
+This remains true with arbitrary missing labels in \(R,C\). If only columns have a duplicate the \(\boldsymbol{\tau}\) term drops; if only rows have one the \(\boldsymbol{\sigma}\) term drops.
+
+For the original full half-by-half board take all low representatives and let \(R_h=\lfloor2^h/3\rfloor+\lceil3h/2\rceil-2\). Its rank is \(R_h+\epsilon\), with \(\epsilon\) the reciprocal bit. Adding any single complementary label on just one axis gives rank \(R_h+1\): for \(\epsilon=0\), \(p\) is not in the half-board image by Gauss's kernel vector with \(p^\mathsf TV=1\); for \(\epsilon=1\) it already lies in the image. Adding any one on each axis gives rank \(R_h+2\): in the first case both dimensions are added, and in the second the Schur scalar is \(p^\mathsf TV=1\). Thus the sparse repair reaches the same rank as observing every high label, and the intermediate rectangular snapshot has a mask-independent rank too. Neither axis alone can achieve the full-ring rank. No assertion that the resulting rank is independent of the mask for arbitrary deleted projections is needed for the sparse normal form.
