@@ -34,6 +34,9 @@ At weight \(j+3/2\ge9/2\), there is no unary theta obstruction. The fixed-weight
 
 Divide by \(K^{j/2}\) to evaluate the harmonic on the unit sphere, and by \(r_3(K)\gg_\epsilon K^{1/2-\epsilon}\) for \(K\equiv3\bmod8\). The normalized twisted average tends to zero. The constant harmonic has exactly zero twisted average by reflection. Together with the usual [untwisted sphere equidistribution on these same integers](https://www.numdam.org/item/10.5802/aif.3068.pdf#page=21), the indicator \((1+\chi_4(L)\chi_4(W_1W_2W_3))/2\) gives full angular equidistribution in each class. This use of a character is necessary: untwisted equidistribution alone would not justify a prescribed mod-4 class approaching a given positive octant.
 
+
+As a concrete check, the first nonzero possible harmonic is \(P(w)=w_1w_2w_3\). Its twisted theta series is exactly \(8\eta(8z)^9\): each unary sum \(\sum_{n\in\mathbb Z}\chi_4(n)n\,e^{2\pi i n^2z}\) is \(2\eta(8z)^3\) by the Jacobi identity. Thus the first possible angular sign bias is governed by an explicit weight-\(9/2\) cusp form, not a second local density. The same scalar modularity in higher degree can be seen from products of derivatives of this unary sum, with harmonicity cancelling the lower-weight transformation terms.
+
 ## Convert the angular statement to the shell edge
 
 Both classes have representations arbitrarily close to the positive diagonal at large \(K\). By AM–GM the largest signed product in either class is therefore
