@@ -51,6 +51,8 @@ For the old +2 Pell family the outer matrix cycles through (4,3),(4,2),(2,0) mod
 
 At e=39, X=11334,d=291 satisfies X²−1517d²=−1521 and yields Q≡0 mod5 after the inner step. The outer unit 29601+760√1517 has norm one and acts as the identity mod5. It preserves d odd and X even, so there is an infinite retuned +4 family in the old clock's mod-5 class. This removes precisely the displayed obstruction, not the other local requirements or the equality of integer Q. The attainable radius coefficient for this retuning is √41/2.
 
+In fact the retuned e=39 orbit still cannot align, now modulo 13. The old outer states are (4,3),(12,11),(8,8),(9,10),(1,2),(5,5) mod13 and each decodes Q≡4. The retuned states are (11,5),(10,1),(2,8),(3,12) and each decodes Q≡10. Both lists are closed cycles. Thus changing the step to fit one prime can simply move the obstruction to another.
+
 ## 4. No constant cubic family with two opposite affine pairs
 
 There is also a qualitative reason to use a varying norm. Suppose offsets were affine in one integer parameter, with fixed singleton s and linear parts arranged as two opposite pairs. A single varying pair would have center zero for the total cubic to be constant. Such a pair is impossible in the j=4 residue pattern: opposite offsets give either a +1 residue or two zero residues. If both pairs vary, keep doubled centers r,u and put δ=s+1. Their nonzero slopes cancel the quadratic coefficient only when ru<0 and −ru is a rational square. The linear coefficient then shows their doubled radii can simultaneously be made zero at one rational parameter value (the ratios of intercept to slope agree). Evaluate the cubic polynomial identity there, obtaining
@@ -67,7 +69,7 @@ The marked singleton must be exceptional, because otherwise δ is divisible by 3
 - [July S221: affine rungs in exact count coordinates](https://github.com/eliottcassidy2000/math/commit/1cd4616f8d255d9c5829ba44a39f43d0210cb77c) isolates a short integer relation instead of extrapolating a count. The exact divisor difference here is 32; the alignment question survives after only one tested local obstruction is removed.
 - The companion [rank-two affine cancellation classification](https://github.com/eliottcassidy2000/math/commit/4853a663d541cf9a14d5759a46bee4e223c15db7) motivates examining paired directions, but is about cancelling the leading cubic, not imposing the specific constant +4 residual.
 
-Next: hit a common integer Q with two genuinely different partitions, using the simultaneously admissible marked divisor equations, or let the second witness change the exact Q quotient. Agreement mod5 is only a filter.
+Next: hit a common integer Q with two genuinely different partitions, using the simultaneously admissible marked divisor equations, or let the second witness change the exact Q quotient. Simultaneous agreement modulo 5 and 13 is a useful next filter, not a sufficient condition.
 
 ## Exact replay
 
@@ -116,6 +118,16 @@ for(let k=0;k<64;k++){
     checks++;
   }
 }
+for(const [X,Y] of [[4n,3n],[12n,11n],[8n,8n],[9n,10n],[1n,2n],[5n,5n]]){
+  const c=7n*(Y-1n),b=2n*c+7n*X,a=b+2n;
+  const A=(2n*c+1n)*a+2n*(c+1n)*b,B=2n*c*a+(2n*c+1n)*b;
+  ck((2n*(A*A+B*B)+Y*Y+2n)%13n===4n,"old mod 13");
+}
+for(const [X,d] of [[11n,5n],[10n,1n],[2n,8n],[3n,12n]]){
+  const b=7n*((d-1n)*39n+X),a=b+39n,A=d*a+(d+1n)*b,B=(d-1n)*a+d*b;
+  ck((2n*(A*A+B*B)+4n*d*d+13n)%13n===10n,"retuned mod 13");
+}
+
 let X39=11334n,d39=291n;
 for(let k=0;k<10;k++){
   const {Q}=construct(39n,X39,d39);
