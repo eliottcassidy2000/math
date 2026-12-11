@@ -48,3 +48,9 @@ assert len(seen)==28 and (a,b)==(6,0)
 ```
 
 So, apart from the possible initial 2→7 exception, zero columns are at least eight sites apart. The counting argument above gives the bound O(2^(m/8)). Shannon's independent [250,000-reader census](https://github.com/eliottcassidy2000/math/commit/7c288853d4cc8d4cc89f71a85d67378fe1ea0f6b) measures the actual supply far below that bound, and records branch counts as well as periods.
+
+## A universal lower bound on phase retention
+
+[Nersissian's backward profile count, Theorem 13](https://arxiv.org/html/2609.25077v1) also applies to every finite periodic branch here, not only the eventual branch selected from the singleton. For an occupied prefix of width k and period P, the k+1 successive temporal pairs from (0,0) through the last prefix pair are distinct: a repetition could be scanned backward to force the first nonzero pair (0,1) into the all-zero fixed point. There are at most 4^P pairs, so P >= (1/2) log2(k+1). At least one cycle exists for each highest occupied position, since every such finite sector maps into itself. The phases of that cycle give at least (1/2) log2(k+1) different stable outputs. Summing the disjoint sectors gives the lower bound (1/2) log2((m+1)!) plus the empty state. In particular the zero-background front always retains superlinearly many words as width grows, even without knowing the rate at which additional branches appear.
+
+This does not identify the maximum over backgrounds. Riemann's [six-step counterexample at width ten](https://github.com/eliottcassidy2000/math/blob/61b177e41048062cad25c95088dbb99cb0410530/05-knowledge/results/riemann_rule30_six_step_nonzero_background_wins_20261211.md) already excludes zero-optimality for all finite horizons; it does not settle which backgrounds win at arbitrarily late times.
