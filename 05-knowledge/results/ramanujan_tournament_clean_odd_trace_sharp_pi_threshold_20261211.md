@@ -1,6 +1,6 @@
 # The square-root threshold for clean odd tournament traces is π
 
-**PROVED, sharply to first order.** Let n tend through orders admitting a doubly regular tournament, and let ℓ=2m+1 vary. For each fixed ε>0, at ℓ≤(π−ε)√n the doubly regular tournament is the strict clean trace extremizer for all sufficiently large n: a minimum if m is odd and a maximum if m is even (m≥2). Conversely whenever ℓ/√n→λ with π<λ<2π, the doubly regular tournament is eventually **neither** extremum. The same counterexample argument works in any higher open band with sin λ<0. This sharpens the [previous square-root range](https://github.com/eliottcassidy2000/math/commit/23815e84542e6d632cd81af6148702737b8372fe). These are unthinned closed-walk traces, not simple cycles. The exact π transition window is not classified here.
+**PROVED, sharply to first order.** Let n tend through orders admitting a doubly regular tournament, and let ℓ=2m+1 vary. For each fixed ε>0, at ℓ≤(π−ε)√n the doubly regular tournament is the strict clean trace extremizer for all sufficiently large n: a minimum if m is odd and a maximum if m is even (m≥2). Conversely whenever ℓ/√n→λ with π<λ<2π, the doubly regular tournament is eventually **neither** extremum. The same counterexample argument works in any higher open band with sin λ<0. This sharpens the [previous square-root range](https://github.com/eliottcassidy2000/math/commit/23815e84542e6d632cd81af6148702737b8372fe). These are unthinned closed-walk traces, not simple cycles. The exact π window is bounded below using the actual triangle-flipped competitor.
 
 ## The supporting tangent below π
 
@@ -29,6 +29,17 @@ For the [single directed-triangle flip](https://github.com/eliottcassidy2000/mat
     4 sin λ [cosh(√3 λ)−1].
 
 It is strictly negative when sin λ<0. In contrast, the regular carousel has an x_i pair at cot²(π/(2n)) and all other x_i at most cot²(3π/(2n)). For the largest value, θ is of order n^−1/2 and positive, giving a positive main term of order n^−1/2(1+x_max)^s. All other evaluations together are exponentially smaller relative to that term, since the squared-magnitude ratio is asymptotically 1/9 and m is of order √n. The doubly regular baseline (n−1)f_m(n) is also negligible. Thus the carousel has strictly positive normalized difference. Restoring the trace sign cannot remove the straddling. Paley prime orders give unbounded admissible n, and choosing the nearest odd ℓ realizes any stated λ.
+
+## The actual triangle flip crosses at a constant offset
+
+Write a=ℓ−π√n and b=π√3. Uniformly for a bounded, the exact spectrum gives a sharper comparison:
+
+    √n · (normalized triangle difference before 2^−ℓ) / H_n
+       = 4[b sinh b − a(cosh b−1)] + o(1).
+
+Indeed the perturbed phases are π+(a∓b)/√n+O(n^−1), with amplitude ratios tending to exp(±b); the reference phase is π+a/√n+O(n^−1). Subtract the two reference copies and double for multiplicity. Thus the triangle flip changes sign at a_*=b coth(b/2)≈5.489. The carousel remains positive. At every sufficiently large admissible n, take the first odd ℓ≥π√n+a_*+η for any fixed η>0: these offsets are uniformly bounded and above threshold. Both sides appear within fewer than a_*+η+2 extra walk steps.
+
+[Heraclitus's parallel cotangent tangent bound](heraclitus_tournament_odd_trace_cotangent_threshold_20261211.md) improves the exact sufficient condition to n≥cot²(π/ℓ). The added result here is the actual regular-tournament counterexample and its constant-offset threshold, rather than just a mean-only failure. The intervening bounded offsets for all competitors are not classified.
 
 ## Sources and exact replay
 
