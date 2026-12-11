@@ -72,3 +72,9 @@ assert(e%2n**27n===0n && e%2n**28n!==0n);
 ```
 
 Only ordinary modular exponentiation is needed; the shape of T can be discovered by factoring A−B and A+B, but the certificate does not rely on proved primality of those factors.
+
+## Simultaneous lift: no constant-factor approximation by consecutive longs
+
+The same construction puts the sole short at any prescribed positive position j between long j and long j+1 in forward order. Set k=r−j and keep k≡0 mod T. The backward word L^k S L^j at Z=A^(2k)e is legal exactly when B^(2k+1)e+S≡0 mod A^(2j+1), together with e≡Z0 mod G. Keep *the same* e as above for every j. After removing 2^27, the solutions lift one binary digit at a time because the power B^(2T) generates the same open subgroup at every higher modulus. Thus the earlier exact residue for n=k/T is the truncation of a single 2-adic solution for all j.
+
+For r≡j mod T the consecutive minimum is A^(2r)m_j with m_j the least positive residue of A^(−2j)Z0 mod G. The ratio of centered endpoints is e/(A^(2j)m_j) ≤ e/A^(2j). It tends to zero as j→∞. For each fixed j we can take k arbitrarily large in its congruence class, so the affine shift between Z and x does not change this conclusion: **the ratio of the optimal ending integer to the consecutive-long ending integer has liminf zero as r→∞**. This uses only one inserted short for every comparison.
