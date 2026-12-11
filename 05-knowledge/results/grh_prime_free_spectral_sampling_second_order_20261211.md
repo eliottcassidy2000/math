@@ -1,5 +1,7 @@
 # Prime-free sampling extends the unshifted GRH budget to \(L^2\Lambda=o(1)\)
 
+> **Shifted continuation:** [One-sided reflection and angular averaging](grh_shifted_budget_quadratic_log_error_20261211.md) handle the previously separate unweighting supremum under (L^2log(1/L),Lambda=o(1)). The unshifted range below is unchanged.
+
 **Proved, without assuming the zeros lie on the critical line, for the unshifted ordinate budget.** For the varying positive primitive-character mixture of [the growing-conductor note](grh_growing_conductor_two_term_uniform_20261211.md), let \(\Lambda=\log(1/L)+\sum_\chi w_\chi\log(q_\chi/(2\pi))\). Then
 \[
                       \inf_g \frac{\pi L^2}{W}E_L(g)
