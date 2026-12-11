@@ -34,7 +34,7 @@ The local four-leaf charge can be combined with, rather than merely maximized se
 \[
  F_1(D,R)-Dc/2\ge \tfrac D2\max\{|d|-1,\,3-d\}.
 \]
-For example this is at least D on every integer radius \(R\ge2\); when the leaf color is in the minority, the combined bound gains D over the color-only charge. The adjustment is bounded in R for fixed D, so it preserves the checkerboard limit.
+For example this is at least D on every integer radius \(R\ge2\); when the leaf color is in the minority, the combined bound gains 2D over the color-only charge. The adjustment is bounded in R for fixed D, so it preserves the checkerboard limit.
 
 ## Numerical diagnostic
 
