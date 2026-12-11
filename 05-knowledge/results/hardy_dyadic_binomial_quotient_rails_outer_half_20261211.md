@@ -18,6 +18,8 @@ For s>1 apply the inverse lemma to these sorted sides: let y in {1,…,s−1} so
 
 Because s+t>D/2 and s≤t, one has t>D/4. Any surviving y is at most three. If y=2, the negative number 2t−D is an even multiple of odd s (zero would force t=D/2, even). Thus 2t−D≤−2s, so Δ≥s+t, contradicted by Δ<D/2. If y=3, the number 3t−D is negative and is a multiple of s; equality is impossible because D is a power of two. Thus 3t−D≤−s, so Δ≥2t>D/2, also impossible. This leaves y=1, which means s|D−t=s+Δ. Conversely if s|Δ, y=1 and t<D, so the candidate survives.
 
+**Semigroup interpretation.** The independent positive-coefficient formulation of [Kaczynski](https://github.com/eliottcassidy2000/math/commit/b28521e0ba143eb6e5bfcb3e3d927767b57af077) and [Hadamard](https://github.com/eliottcassidy2000/math/commit/ca337ba2bd15e4a4207489ffb6f66179a1caab5b) gives a second, shorter argument. Write D=s u+t v with u,v>0. The coefficients have the same parity because s,t are odd. Both even would require D≥2(s+t)>D. Thus both are odd, and Δ=s(u−1)+t(v−1) with even nonnegative coefficients. Since t>D/4, the larger-side coefficient must be zero if Δ<D/2. This leaves exactly s|Δ; the converse sets v=1 and u=1+Δ/s, which is odd. Thus the general semigroup collapses to one generator in the whole band.
+
 ## Every shell in the band, and the first exception
 
 At shell Δ>0 the smaller sides are precisely the odd divisors s of Δ with 2s≤D−Δ. The larger side is D−Δ−s. At Δ=0 this recovers all odd pairs on the diagonal. At Δ=2 or 4 the smaller side can only be one. At Δ=6 it can also be three when that pair fits. This makes the near-corner rails an ordinary divisor table, even though the full selection is a modular lattice problem.
