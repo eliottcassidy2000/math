@@ -34,6 +34,8 @@ u(a+3z) = u(a) + 27 [(u'(a)/9) z + u^[3](a) z³] mod 81.
 ```
 Reduction of the cubic coefficient gives `u^[3](a) = v'(a_bar)³ mod 3`, nonzero. The three z residues therefore lie on a single **depressed** cubic with these cubic and linear coefficients and a constant determined by the common output. They are distinct and exhaust its roots; their sum is zero. By the affine chart read in §2, the three corresponding values on the injective chart also sum to zero in characteristic three. But the two actual reduced chart cubics are `−X³+X²+1` and `−X³+X²+2`, each with root sum **1**. Contradiction.
 
+[Lagrange's parallel residue census](https://github.com/eliottcassidy2000/math/commit/0eebf5fc0f032ccb3c0fd42755b848cedf915e3c) independently obtains the three-residue cube reduction and investigates the separate two-residue noncube case. The new conclusion here is the obstruction to a single denominator digit on the three-residue branch.
+
 No degree-11 aligned-gap condition, radial-product condition, or finite coefficient search is needed for this exclusion. Next questions: what replaces the cubic Taylor read when a cluster has two levels (d=2), and what remains when the outer cubic itself has colliding reductions and the 27−13 count cannot be charged to distinct outer levels?
 
 ## Source bridges and exact Taylor replay
