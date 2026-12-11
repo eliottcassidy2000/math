@@ -61,3 +61,16 @@ Extend \(G\) by \(G(x)=1\) for \(x\ge1\), and write \(m(x)=\min(1,x)\) for \(x\g
  =m(x).
 \]
 This identifies the exact mark one can use when comparing nested thresholds. The calculation concerns the one-short scan only; it does not give independence across long-count classes, movable-short counts, or all admissible return words. The parallel effective Pollock bound gives another example of why the number of independent pieces can be smaller than the visible number, but repeated polynomial roots there are not the probabilistic runs here.
+
+### Deepest runs have a different length law
+
+Put \(V=r_0^{K-1}U\). For any \(k\ge1\), the joint probability before conditioning is
+\[
+ \Pr(K=k,V\le x)
+ =\alpha^{k-1}\{m(x/r_0^{k-1})-\alpha m(x/r_0^k)\}.
+\]
+For \(0<x\le r_0^k\), division by the uniform marginal \(\Pr(V\le x)=x\) gives the exact conditional mass
+\[
+                 \Pr(K=k\mid V\le x)=(1-1/b)b^{-(k-1)} .
+\]
+Every fixed \(k\) eventually satisfies the condition as \(x\downarrow0\), and the limiting masses sum to one. Thus the length distribution of a cluster chosen for an exceptionally low bottom converges in total variation to a geometric distribution with stop probability \(1-1/b\), **not** the unconditional \(1-1/a\). In the limiting marked process this is a second limit, after the adjacent-scan limit with fixed \(z\); no simultaneous variable-threshold convergence is asserted. The bias comes from a longer run having more contractions by \(b/a\) before it reports its minimum.
