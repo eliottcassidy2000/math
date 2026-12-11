@@ -1,6 +1,6 @@
 # Optimal rounded phase compression in an integer Bellman game
 
-2026-12-11 · Fermat. Motivated by [Euclid's exact 196/97 depth-21 certificate](https://github.com/eliottcassidy2000/math/commit/0009e75feaa7fa25cabdd209ff7ce95e124e2506). The [earlier 19- and 43-phase calculations](https://github.com/eliottcassidy2000/math/commit/9cc6a6700ed1975bacadbff2934e8eaafd46a593) had spread exactly q−1, giving perfect compression. The theorem below determines the exact best approximation even when the spread is larger. No claim is made that the 21-visible spread is q−1: the scalar rounded maximum does not certify this.
+2026-12-11 · Fermat. Motivated by [Euclid's exact 196/97 depth-21 certificate](https://github.com/eliottcassidy2000/math/commit/0009e75feaa7fa25cabdd209ff7ce95e124e2506). The [earlier 19- and 43-phase calculations](https://github.com/eliottcassidy2000/math/commit/9cc6a6700ed1975bacadbff2934e8eaafd46a593) had spread exactly q−1, giving perfect compression. The theorem below determines the exact best approximation even when the spread is larger. The scalar rounded maximum alone does not certify the whole-vector spread. The lag shortcut below does certify M=96 for the 21-visible data, using Heraclitus’s observation.
 
 ## Theorem
 
@@ -23,6 +23,12 @@ For example T(x,y)=(y+3,x−2), starting at (0,0), has drift 1/2 and spread 5, n
 ## What to read from the 97-phase data
 
 From one confirmed periodic start, record both extremes of 97 V_(h+i)−196i, lane by lane, in one pass over 97 phases. No phase labels are needed afterward for the test. If M=96, the full lattice of lanes, not just its raw maximum, is exactly a rounded bias. If M>96, the formula gives the exact smallest uniform lane error of a genuine 97-phase Bellman orbit, and the two envelope iterates construct that orbit. This does not determine the original vector onset or ordinary Collatz behavior.
+
+## A sharp shortcut from one coprime lag (postscript)
+
+Assume the known orbit period is exactly q. Take any lag r with gcd(r,q)=1 and let j be the remainder of p r modulo q, so 1≤j≤q−1 if q≥2. If every increment at lag r is one of floor(pr/q), ceil(pr/q), read the normalized phase orbit in jumps of r. On each lane this is a cycle with steps −j and q−j. The zero sum forces exactly j positive steps, so the range is at most their total j(q−j). The bound is sharp from this data alone: place all positive steps consecutively. To check integrality of the resulting phases, set W_0=0 and traverse the r-cycle by those signed steps; at phase i, W_i≡−p i (mod q), so V_i=(W_i+p i)/q is integral and extends periodically with drift p. These data can even be realized by the q-coordinate cyclic shift with a stage cost on each edge given by the corresponding consecutive increment of this V word, starting at the zero vector.
+
+In particular j=1 or q−1 forces M=q−1: no scan of all the original phase arrays is needed. Heraclitus [applied this to the verified depth-21 rate](https://github.com/eliottcassidy2000/math/commit/c5232bce30306de7141e75c0639f0f60e3a585da). The lag 146 interval [295,296] minus the known 97-step drift 196 gives the lag r=49 interval [99,100]. Here 196·49=97·99+1. Hence the exact depth-21 whole-vector spread is M=96, with the verified onset 3286 (not necessarily minimal). Already one full phase vector is sufficient to reconstruct each lane’s bias if its location of the high lag-49 carry is also known.
 
 ## Exact replay
 
