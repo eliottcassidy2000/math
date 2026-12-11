@@ -48,7 +48,20 @@ Two concrete resonances:
 
 This fixed-target limit and the Haar \(L^2\) limit concern different orders of quantifiers. Nothing here says that the prime-cutoff product is uniformly controlled as the target ranges up to \(T\), or that a divergent model product at one fixed target proves an integer representation. The next problem is to control moving-cutoff averages over targets (at least after detecting reducible singleton polynomials) and to make a conditioned two-square correlation uniform in the actual tilted probes.
 
-## 3. Finite check and three archive transfers
+## 3. At a logarithmic moving cutoff, all fixed moments transfer to actual integers
+
+Write \(S_Y(n)=\prod_{\ell\le Y,\ \ell\ {\rm in\ scope}}f_\ell(n)\). For any \(Y=Y(T)\to\infty\) with \(Y\le (\log T)/20\), and each fixed real \(a\), the *truncated* product satisfies
+\[
+      \frac1T\sum_{1\le n\le T} S_Y(n)^a
+          \longrightarrow \prod_{\ell\ {\rm in\ scope}} E_{\mathbf Z_\ell}f_\ell^a .      \tag{4}
+\]
+In particular the mean at \(a=1\) tends to one on the integer diagonal with this growing cutoff. This extends the finite-prime CRT comparison to all the local factors simultaneously but not to untruncated factors or actual representation counts.
+
+For each \(\ell\le Y\) use depth \(j_\ell=\max(4,\lceil\log Y/\log\ell\rceil)\) and project \(f_\ell\) onto its first \(j_\ell\) digits. The uniform local approximation from [the full two-sector model](cauchy_pollock_squarefree_centre_local_normalization_20261211.md) has error at most \(6\ell^{-\lceil j_\ell/3\rceil}\). Summing over \(\ell\le Y\) gives \(o(1)\) by dominance by \(6\ell^{-2}\) and \(j_\ell\to\infty\) at each fixed prime. The projected and actual factors are both bounded below by \(1-3/\ell\), so replacing them in \(S_Y(n)^a\) changes it by a uniform relative factor \(1+o(1)\).
+
+The replacement is periodic with modulus \(M=\prod_{\ell\le Y}\ell^{j_\ell}\), using only the primes in scope. Since \(j_\ell\log\ell\le5\log\ell+\log Y\), the prime number theorem gives \(\log M\le(6+o(1))Y\) and thus \(M\le T^{1/2}\) in the stated range for large \(T\). Complete periods give exactly the product of local projected moments by CRT. The last incomplete period costs at most \(O(M/T)(\log(2Y))^{O_a(1)}=o(1)\) in the average, by the product bound from \(1\pm3/\ell\) and Mertens. Each projected factor has mean one and differs from one by \(O(1/\ell)\), so its \(a\)-moment is \(1+O_a(\ell^{-2})\) uniformly by Taylor expansion. The product converges to the claimed Euler product by dominance and convergence at each fixed prime. This explains why the thin fixed-target resonances in (1) do not prevent (4).
+
+## 4. Finite check and three archive transfers
 
 This replay checks the coset average in the four cubic factorization/field cases, including the case where the quadratic component is exactly the test field. It is independent of the analytic limit.
 
