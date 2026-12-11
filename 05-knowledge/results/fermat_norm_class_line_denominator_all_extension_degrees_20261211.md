@@ -1,6 +1,6 @@
 # Norm-class read banks have denominator q in every extension degree
 
-December 11, 2026. The [even-field elliptic quadric](https://github.com/eliottcassidy2000/math/commit/f613d70a350bd3a21edb51ba8d9a0cc5cca6e3f2) and [Euler's all-characteristic quadratic norm proof](https://app.slack.com/archives/C0CR5PHT4LR/p1797024902357199) extend to relative norms of **arbitrary degree**, not only quadrics. Many of the resulting direction banks contain no projective line.
+December 11, 2026. The general denominator calculation was independently announced by [Euler](https://app.slack.com/archives/C0CR5PHT4LR/p1797024918996509) while this note was being prepared. [Parmenides](https://app.slack.com/archives/C0CR5PHT4LR/p1797024953651509) also derived the stronger maximal-subspace classification for q≥r. The additional conclusion here is the exact **norm-class intersection profile of any translated multiplicative subfield**, including fields not contained in E. The [even-field elliptic quadric](https://github.com/eliottcassidy2000/math/commit/f613d70a350bd3a21edb51ba8d9a0cc5cca6e3f2) and [Euler's all-characteristic quadratic norm proof](https://app.slack.com/archives/C0CR5PHT4LR/p1797024902357199) extend to relative norms of **arbitrary degree**, not only quadrics. Many of the resulting direction banks contain no projective line.
 
 Let K=F_(q^(mr)), E=F_(q^m), and r≥2, m≥1. Put Q=q^m and let N:K→E be the multiplicative norm. The directions in the affine space underlying K are the projective points
      
@@ -35,6 +35,14 @@ If a line lies in D, multiply by the inverse of one of its points to assume it c
 takes values in F_q for q values t. Its coefficientwise q-Frobenius subtraction has degree at most r−1, so for q≥r it vanishes identically. The root set is therefore stable under q-Frobenius, so the q^m-orbit of v equals its q-orbit. If its absolute degree is d, this says gcd(d,m)=1. Also d divides mr, hence d divides r, and d>1. Conversely any d>1 dividing r with gcd(d,m)=1 supplies v of degree d and gives a line in D, since the same root polynomial is defined over F_q and never vanishes at a rational t. Such a d exists exactly when r has a prime divisor not dividing m.
 
 More generally a projective line not contained in D meets it in at most r points: the homogeneous binary norm, after projecting E along F_q to any nonvanishing scalar component, gives a nonzero binary form of degree r vanishing on those points. In the contained-line argument the hypothesis q≥r is essential to the coefficientwise root-count proof. No general classification for smaller q is claimed.
+
+## Subfield intersection profiles, with no q≥r restriction
+
+Let d divide mr, F=F_(q^d)⊂K, g=gcd(d,m), and e=d/g. Set A=(q^d−1)/(q−1), B=(q^g−1)/(q−1), and c=gcd(B,r/e). Among the projective points of xF for any x≠0, exactly B/c norm classes occur and **each occurs exactly Ac/B times**.
+
+Indeed relative q^m-Frobenius on F has order e and generates its Galois group over F_(q^g). Hence N_(K/E) restricted to F is N_(F/F_(q^g)) raised to r/e; in particular this also treats d not dividing m. The norm is surjective on the quotient by F_q^×, and raising to r/e on the cyclic target of size B has kernel of size c. Multiplication by x simply shifts the occupied norm classes by [N(x)]. Thus xF is contained in a single class exactly when B divides r/e, with no interpolation condition. This recovers [Parmenides's inside-E small-field example](https://app.slack.com/archives/C0CR5PHT4LR/p1797024964162869).
+
+For d=2 dividing m, a projective subfield line has exactly gcd(r,q+1) points of each class it meets. This can attain the full r-point intersection bound in a **line-free** bank: take m=r=4 and q≡3 mod 4 with q≥7. No line is contained, but the subfield line meets an occupied norm class in exactly four points. As an example outside E, set q=2, m=2, r=9, d=6. Here e=3, B=3 and r/e=3, so the entire 63-point projectivization of xF₆₄ lies in one class although F₆₄ is not contained in E=F₄.
 
 ## Degree replay
 
