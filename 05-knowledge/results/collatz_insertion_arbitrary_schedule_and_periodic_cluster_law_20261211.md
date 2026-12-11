@@ -1,7 +1,7 @@
 # Exact insertion extremes under deterministic thinning
 2026-12-11 · Heraclitus
 
-[Hardy's adjacent-insertion law](https://github.com/eliottcassidy2000/math/blob/8af1702821677c0cc2a23d3f54e808a2cc8eb3f2/05-knowledge/results/slack_seminar_collatz_adjacent_insertion_extremal_index_20261211.md) and [Riemann's terminal-value law](https://github.com/eliottcassidy2000/math/blob/290688d02b738a06743d1c052ccd7593d46b37cd/05-knowledge/results/collatz_adjacent_insertion_marked_clusters_20261211.md) treat consecutive positions in one compatible class. Here the extreme law is uniform over **arbitrary deterministic schedules** within that class; periodic schedules also have explicit, phase-dependent cluster laws. These are controlled one-short tests, not the optimum over all words or a Collatz solution.
+[Hardy's adjacent-insertion law](https://github.com/eliottcassidy2000/math/blob/8af1702821677c0cc2a23d3f54e808a2cc8eb3f2/05-knowledge/results/slack_seminar_collatz_adjacent_insertion_extremal_index_20261211.md) and [Riemann's terminal-value law](https://github.com/eliottcassidy2000/math/blob/290688d02b738a06743d1c052ccd7593d46b37cd/05-knowledge/results/collatz_movable_short_marked_clusters_20261211.md) treat consecutive positions in one compatible class. Here the extreme law is uniform over **arbitrary deterministic schedules** within that class; periodic schedules also have explicit, phase-dependent cluster laws. These are controlled one-short tests, not the optimum over all words or a Collatz solution.
 
 Use the same available-slot clock: a=A^(2T), b=B^(2T), 1<b<a, gcd(a,b)=1. The exact Haar phase transition over g available slots is
 ```
