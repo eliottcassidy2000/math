@@ -42,6 +42,10 @@ In all three cases the upper and lower TV bounds squeeze between survivor thresh
 
 The transfer goes from vertex-time refresh to a planted induced pattern, then from an overlap in the observed graph to two overlaps (source and target) once labels are forgotten. The stationary class counts and spectrum from the readout note do not by themselves establish this worst-versus-typical separation.
 
+## Gauge quotient: switching does not move either profile
+
+For an additive palette of fixed size \(p\), also quotient by changing the color origin independently at each vertex (an arc color changes by the difference of the origins of its endpoints). In the binary orientation case this is ordinary switching, so the quotient is by switching and relabelling rather than ordinary A000568. Replacement is equivariant for this action: preserved edges retain their gauge change and each replaced comparison is still uniform after a gauge shift. The upper bounds pass to the quotient by TV contraction. For the lower tests, allow additionally all gauge changes on the \(\ell\) detected vertices when matching an induced template or catalogue card. There are at most \(p^\ell\) such changes, regardless of the original chart. This changes the logarithm of the null first moment by at most \(\ell\log p\), negligible compared with the existing negative margin of order \(\ell(\log\log n)^2\). Thus both worst and typical unlabelled profiles are unchanged on the switching quotient, also if converse is merged. This does not identify the ordinary and switching nodes, stationary weights, or spectral multiplicities. It only identifies their time scales for this walk. Compare [the pointed gauge normalization](littlewood_p_color_tournament_pants_frobenius_20261211.md) for a different exact observable in the same palette setting.
+
 ## Replay
 
 Node: 29,376 exact two-embedding constraints on four binary vertices check that the doubly averaged likelihood factor is bounded by the smaller overlap, with the reversal of a read tracked as a bit flip.
