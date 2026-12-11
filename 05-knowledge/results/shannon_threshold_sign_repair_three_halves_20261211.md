@@ -23,6 +23,23 @@ Choose a uniformly random removal order. Each vertex sees a uniformly random lat
 
 Write b_(m,k) for that balanced expectation with m=n-1. This gives the finite bound max_pi G_A(pi) >= sum_(k=0)^m b_(m,k). For k/m -> x in (0,1), the balanced hypergeometric law gives b_(m,k)/sqrt(m) -> sqrt(2/pi)*sqrt(x(1-x)). For completeness, the CLT here follows by inserting Stirling in binom(floor(m/2),j) binom(ceil(m/2),k-j)/binom(m,k) for bounded standardized j; its exact variance gives uniformly bounded second moments after dividing the sum of signs by sqrt(m). This also gives convergence of absolute first moments. The bound b_(m,k)<=sqrt(m+1) from the second moment gives a dominated Riemann sum (the CLT converges along every sequence with a fixed interior limit). Integrating sqrt(x(1-x)) gives pi/8. Hence the denominator-two Hamming saving is at least (sqrt(2*pi)/16+o(1))n^(3/2). The finite expectation formula is constructive: condition successively on the next removal and choose one not decreasing the conditional expected final gain, computing each remaining vertex's expectation by the same hypergeometric law with its actual signs.
 
+## Exact finite gain: a marked walk bridge
+
+Riemann independently obtained the asymptotic and the small-shell census in [this parallel proof](riemann_threshold_chamber_covering_radius_second_order_20261211.md). Here the random-order certificate can be summed *exactly*, not just by a CLT. Put m=n-1. For a balanced vertex population, expose its incident signs in random order and write S_k for their partial sums. This is a uniformly sampled nearest-neighbor walk of length m from 0 to d=m mod 2 (up to global sign). Its total absolute height across k is precisely the sum of the balanced expectations above. The resulting universal gain bound is
+
+    max_pi G_A(pi) >= 2 r 4^(r-1) / binom(2r,r)             if m=2r;
+    max_pi G_A(pi) >= (r+1) 4^r / binom(2r+1,r)           if m=2r+1.
+
+Use zero when r=0 in the first case. Round this gain up to an integer of parity M before converting it to edits.
+
+Here is also an exact *degree-sensitive* certificate. The contribution from a vertex with absolute incident imbalance d=|2 deg(v)-m| to the average total gain is
+
+    [z^m] (a^d/s^2) [ d^2/2 + d/(2s) + 2 z^2/s^2 ]
+    -------------------------------------------------- ,
+                      n binom(m,(m+d)/2)
+
+where s=sqrt(1-4z^2) and a=(1-s)/(2z). Sum this over vertices. To prove it, the ordinary walk transfer from 0 to h is a^|h|/s, by the two-term nearest-neighbor resolvent. Decompose every bridge at a marked time with position h; its generating function is a^(|h|+|d-h|)/s^2, and we weight by |h|. The heights on the segment 0,...,d contribute a^d d(d+1)/2 before division by s^2; the heights -t and d+t contribute a^(d+2t)(d+2t) for t>=1. Sum geometrically, using (1+a^2)/(1-a^2)=1/s and a/(1-a^2)=z/s. Divide by the number of bridges and by n, since the marked time for a random removal is uniform in 0,...,m. For d=0 and 1 the two generating functions of total absolute height simplify to 2z^2/(1-4z^2)^2 and z/(1-4z^2)^2, respectively. This recovers the two displayed finite formulas and their common Stirling constant without an asymptotic walk theorem.
+
 ## Some boards admit no larger order of saving
 
 Pick the edge signs independently fair. Split a proposed order into two almost equal consecutive blocks, then split each child, until singletons. Every pair is charged exactly at its first split. Its proposed chamber sign uses the earlier vertex's sign. At depth l the cross-block contribution is a signed sum of at most n^2/2^l independent fair signs: pad the order to a power of two N<2n (or N=n) and note the exact padded count N^2/2^(l+2). There are at most (2^(l+1))^n ways of assigning vertices to the depth-(l+1) blocks and 2^n assignments of removal signs. For any particular assignment, a one-sided Rademacher tail bounds the chance its contribution exceeds
