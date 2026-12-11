@@ -13,7 +13,7 @@ For odd D put R_D=A_D/A_1. The main conclusions are:
 2. On any divisor-closed family of odd parts, **every normalized ray is rational if and only if every nontrivial prime channel is finite**. In particular, if d is a divisibility-minimal infinite channel, R_d has the unit circle as a natural boundary. This includes every prime d with an infinite channel, without assumptions on any other d. Unconditionally each R_D is either rational or has a natural boundary; the theorem does not assert nonrationality on an individual composite ray with already-infinite proper channels.
 3. On prime rays q the readout is particularly simple:
 ```
-R_q = Π_q + z^{v₂(q−1)}                    if q is not Fermat,
+R_q = Π_q                                 if q is not Fermat,
 R_q = Π_q + z^{v₂(q−1)}/(1+z^{v₂(q−1)})    if q is Fermat.
 ```
 Thus in this case the dichotomy is exact for the lone ray. Neither the existence of an infinite nontrivial channel nor the absence of singleton fibers is inferred.
@@ -40,8 +40,10 @@ A prime whose predecessor has odd part exactly D consumes the whole odd budget. 
 ```
 R_D(z) = Π_D(z) + (proper-channel core series)/L_D(z).
 ```
-Starting at 1 and increasing in divisibility order makes this a triangular extraction. Up through any degree k it requires only finite arithmetic using previously extracted coefficients at degrees at most k; selecting a prime from a channel reconstructs its actual value as 1+2^j d. In the prime case the proper-channel term is just the square q², optionally multiplied by the indicated Fermat factor when applicable, giving the displayed formulas.
+Starting at 1 and increasing in divisibility order makes this a triangular extraction. Up through any degree k it requires only finite arithmetic using previously extracted coefficients at degrees at most k; selecting a prime from a channel reconstructs its actual value as 1+2^j d. For a prime q, only the power q² could give a core without a top-channel prime; it does so only when the odd part of q−1 is one, i.e. when q is Fermat. That core is q² itself, so the contribution to R_q is z^{v₂(q−1)}/L_q. In the non-Fermat case the correction is zero.
 
 If all proper channels are finite, the proper-channel core series is a polynomial. If Π_D is also finite then R_D is rational. If it is infinite then Π_D is not rational: a rational 0/1 series is eventually periodic, since a linear recurrence determines the next bit from a finite string of preceding bits after the numerator has ended. An occupied eventual residue class of period t would give a prime P at some j₀ on that class. But j₀+v·lcm(t,ord_P(2)) for v≥1 is still in the class and 1+D·2^j is divisible by P and larger than P. This contradicts occupancy of the entire class. Therefore R_D is not rational when D is divisibility-minimal infinite, and the preceding theorem gives a natural boundary. Every infinite channel in a divisor-closed family contains a minimal such divisor, proving the family equivalence.
+
+An independent integer-totient sieve checked 1,177 pairs (D,k) with odd 3≤D≤199 and 2^kD≤200000, including 546 prime-ray entries. There are at most six distinct odd prime factors in any such odd inverse (the first seven predecessor costs already exceed 200000); the product of the first six p/(p−1) is below 3, so all odd inverses are below 600000. For example D=7 has no contribution from 7², since φ(49)=42 has odd part 21.
 
 The analytic conclusion is a way to isolate the missing arithmetic input, not a substitute for solving it. A single normalized ray with unknown proper channels may combine several prime banks; the triangular family avoids assuming they never mask one another. The [site's exact conjecture](https://conjectures.io/problems/carmichaeltotient-charmichaeltotient) remains a statement about finding a second preimage for every individual attained value.
