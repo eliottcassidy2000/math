@@ -18,3 +18,18 @@ Contracting every offset-zero A–C edge gives the square lattice: the remaining
 ## A general cycle count
 
 The live-output triples in Rule 30 are 001,010,011,100. Thus every noninitial live vertex has one live parent except at an 011 update, when it has two. In a finite complete forward cone from a single seed, each live vertex reaches that seed backwards; the graph is connected. Keeping only the leftmost live parent of each noninitial vertex produces a rooted spanning tree. Consequently the cycle rank is exactly the number of 011 births in that cone. In the planar straight-line drawing this is also the number of bounded faces, by Euler's formula. For a finite set of initial live cells, with every descendant kept through the chosen time, the same parent selection is a spanning forest with one root per initial live cell; if the full graph has s initial live cells and c components, its cycle rank is the number of 011 births minus s plus c.
+
+## Uniqueness among single-block traveling waves
+
+Suppose a repeating word 1^a0^b with a,b≥1 evolves in one tick to a spatial rotation of itself. For a,b≥2 the new ones are precisely the first one of the live run, the first zero following the run, and the last zero before the next run. Preservation of live number in a period forces a=3. The isolated first zero following the run can be adjacent to the other two new ones across the seam exactly when b=2. If b=1 and a≥2, just the first one of the run survives. If a=1 and b≥2, the isolated one and its two immediate neighbors become ones. The only remaining a=b=1 case is the stationary alternating tape. Therefore the only nonconstant solutions among single blocks are 10 and the honeycomb motif 11100, each up to rotation.
+
+## Finite spatial automaton for faster traveling waves
+
+For given p≥1 and s>p, the equation F^p(a)(x)=a(x+s) says the tape translates s sites left after p ticks. Use a spatial state of p+s consecutive bits starting at x−p. Compute the p-step center output from its first 2p+1 bits, append that output and shift the state window right by one. The appended bit is precisely the unknown at x+s. This gives a deterministic graph on 2^(p+s) states. Any bi-infinite spatial tape satisfying the traveling law gives a bi-infinite path in the graph, necessarily a directed cycle: an arbitrarily long predecessor chain in a finite functional graph can exist only at vertices on cycles. Conversely every cycle supplies such a tape. For a right shift use the reflected local rule first, then reflect the resulting spatial words.
+
+For the honeycomb speed p=1,s=2 the eight-state transition, with state written as a binary triple, is:
+```
+000→000   001→011   010→101   011→111
+100→001   101→010   110→100   111→110
+```
+The complete cycle census is by spatial words 0, 01, 00111, up to cyclic rotation. In particular no nonperiodic tape can sustain this exact fast translation law. This is phase motion of a periodic waveform; it does not exceed the causal speed of the update.
