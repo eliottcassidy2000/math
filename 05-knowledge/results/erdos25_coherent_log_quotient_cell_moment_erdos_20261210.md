@@ -91,3 +91,25 @@ Set \(J_q=\lfloor\log_2(C'\log(2q))\rfloor\) with the cutoff constant from Secti
  O\big(A_q(1+\log_+(1/(qA_q)))\big).
 \]
 For the second bound, sum the geometric tail on indices where \(2^{j-J_q}/q<A_q\); it costs \(O(A_q)\), and the remaining number of indices is \(O(1+\log_+(1/(qA_q)))\). These bounds give the summand in (3), up to absolute constants. For fixed \(q\) the contribution from \(j\ge J\) again vanishes eventually as \(J\to\infty\). The same dominated convergence argument therefore proves the refinement. This still requires a weighted tail condition; it does not assume that the total first-cell entropy is bounded for arbitrary systems.
+
+
+## 5. The entropy moment is not automatic, even with small footprint
+
+There is a single primitive, squarefree coherent modulus set \(D\) with arbitrarily small positive Haar union mass but
+\[
+ \sum_q e_q \log\frac1{q e_q}=\infty.
+\]
+This concerns **Haar first-cell compression**, not the relative entropy between activated integer counts and Haar cells. It does not give logarithmic excess. The prime-pool idea is related to the [public prime-block atom obstructions](https://erdosproblems.ai/wiki/research/erdos_25/prime_block_obstructions); here it is applied directly to the full first-cell masses.
+
+Take target \(\lambda_j=2^j\). At stage \(j\), choose a finite pool of primes all larger than \(\lambda_j^{10}\) and all moduli of previous stages, with reciprocal sum \(\lambda_j+O(\lambda_j^{-10})\): stop adding primes when the target is first attained. Let \(r_j=\lceil \lambda_j+\sqrt{\lambda_j\log\lambda_j}\rceil\). Use all products of \(r_j\) distinct pool primes as this stage's generators. Different pools have disjoint support and occur in increasing modulus blocks; equal rank within a pool and disjointness between pools make the whole set primitive.
+
+Under Haar the number of pool primes that divide the sample is a sum of independent Bernoulli variables. Its law differs from Poisson with the same mean by \(O(\lambda_j^{-10})\): couple each Bernoulli with a Poisson of its parameter, at error \(O(p^{-2})\), and sum over the pool. For \(\lambda=\lambda_j\) the probability of exactly \(r_j\) hits is \(\asymp 1/\lambda\) by Stirling, since the moderate-deviation exponent is \((r_j-\lambda)^2/(2\lambda)=\tfrac12\log\lambda+o(1)\). The probability of at least \(r_j\) hits is \(O(\lambda^{-1/3})\) by the Poisson Chernoff bound. Let \(\beta_j\) be that stage's footprint. The \(\beta_j\) are summable, and starting arbitrarily far out makes their sum arbitrarily small.
+
+Split the ordered pool after its first half of reciprocal mass. With probability \(\gg1/\lambda_j\) there are exactly \(r_j\) hits and at least one lies in the second half: otherwise already the first half would contain \(r_j\) hits, an exponentially rare Chernoff event. On this event the stage's first divisor \(q\) is the unique product of the chosen \(r_j\) primes, with largest prime \(R\) in the second half. For any such first-divisor cell the exact stage-local mass is
+\[
+ e_q^{(j)}=\frac1q
+        \prod_{\substack{p\text{ in pool}\\p<R,\ p\nmid q}}(1-1/p).
+\]
+This is because among the pool primes at most \(R\), precisely those in \(q\) must be present for it to be the product of the \(r_j\) smallest divisors from the pool. The excluded reciprocal mass in the first half is at least \(\lambda_j/2-o(1)\), since the \(r_j\) selected primes have total reciprocal at most \(r_j/\lambda_j^{10}\). Thus \(\log(1/(q e_q^{(j)}))\gg\lambda_j\) on cells of combined mass \(\gg1/\lambda_j\). Disjointness of the prime pools gives the exact global factor \(e_q=e_q^{(j)}\prod_{i<j}(1-\beta_i)\). It is bounded below relative to \(e_q^{(j)}\) and can only increase the compression logarithm. Therefore each stage contributes a positive absolute amount to the entropy sum, proving divergence.
+
+In particular the weighted condition (3) cannot be inferred just from small Haar mass and primitivity. The example's zero-center union still has logarithmic density by Davenport–Erdős.
