@@ -10,7 +10,7 @@ Both A and B are odd. Put L=A+B=2(d−c). The sum P(z)=F(z)+G(z)=1+...+z^(N−1)
     (1−z^L)F(z)=(1−z^A)P(z).
 At a primitive L-th root, 1−z^A is nonzero because 0<A<L; hence P vanishes there, forcing L|N. Write k=N/L. Then
     F(z)=(1+z+...+z^(A−1))·(1+z^L+...+z^((k−1)L)).
-The other petal takes the last B sites in each period. This is both necessity and construction. In particular a=kA,b=kB with A,B odd, as claimed. Conversely choose any common divisor k with a/k,b/k odd; the resulting two centers are distinct integers inside the interval. For labeled petals with the first containing zero, the number of placements is the number of divisors of the odd part of gcd(a,b). Example: sizes two and eight have matching parity of a/2+b/2? Their half-sum is five, so the elementary parity test already fails; sizes four and eight have even half-sum, but still fail the new valuation test. Sizes two and six or four and twelve do work, with genuinely unequal members.
+The other petal takes the last B sites in each period. This is both necessity and construction. In particular a=kA,b=kB with A,B odd, as claimed. Conversely choose any common divisor k with a/k,b/k odd; the resulting two centers are distinct integers inside the interval. For labeled petals with the first containing zero, the number of placements is the number of divisors of the odd part of gcd(a,b). For example, sizes four and eight have even half-sum, but still fail the new valuation test. Sizes two and six or four and twelve do work, with genuinely unequal members.
 
 ## Use the gadget in the complete one-center template
 
