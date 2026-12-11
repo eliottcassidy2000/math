@@ -136,3 +136,16 @@ int main(int argc,char**argv){
 }
 
 ```
+
+
+## All slopes in a bounded interval, without a numerator restriction
+
+Let alpha=p/q>1 be reduced, v=v₂(p), and suppose q is odd. Let J(v) be the first coordinate of the left rim whose eventual temporal period does not divide 2^v; J(v)=infinity if none. **No eventual Beatty embedding can have 5 alpha≤J(v)**, regardless of its numerator and intercept.
+
+Indeed virtual time t=−1 gives floor(beta)≤0 as above, so beta<1. Use physical source offset s=3 at times t and t+q; it alternates because q is odd. The target offset h=2F(t+1)−2−F(2t−3) does not change under this step, and the target time changes by p. Writing e_x=alpha x+beta−F(x) in [0,1), one gets
+
+    h = 5 alpha + beta − 2 − 2 e_(t+1) + e_(2t−3) < 5 alpha.
+
+If h<0, both target bits vanish; otherwise h<J(v), so the eventual period of its target column divides 2^v and therefore p. The two target bits are equal in either case, contrary to the source. For the fixed residue of t modulo q we can make both times arbitrarily late while leaving h fixed. This justifies using the eventual target period.
+
+For the explicit corollary 1<alpha≤2341, the verified 12,289-column left prefix has eventual period 16. Thus v≥4 is excluded unconditionally by h<5·2341=11,705, even when p is arbitrarily large. If v≤3, the earlier parity obstruction forces q≤2^v with q odd, so q≤7. This gives p≤2341·7=16,387. For q≤5 it already gives p≤11,705; if q=7 then v=3, so p is a multiple of 8, giving p≤16,384. The packed numerator certificate excludes all these cases. Irrational slopes were already excluded by the alternating address-1 test. Consequently **there is no Beatty self-embedding of any real slope in (1,2341]**, at any intercept. This does not require that a numerator be bounded in advance.
