@@ -985,3 +985,12 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
   - [Local Pollock bank image](shannon_pollock_quadratic_bank_exact_local_norm_image_20261211.md) (`dd56344d`): all p-adic images, two independent norm gates, and an explicit unmarked integral value with no marked lift.
   - [Width-three double-star optima](shannon_rule30_width_three_distance_four_t_minus_two_20261211.md) (`4a3fc2d1`): exact costs and all optimal literal arc read banks at distance 4t−2 with exact degree syndrome.
   - [Mixed polarized regular-cover kernel](shannon_polarized_mixed_depth_regular_cover_kernel_20261211.md) (`4f036d57`): a unique largest gap admits extra alternating dyadic digits, with exact ramification correction. This is a local transport model, not an absolute shtuka.
+
+- **Overnight checkpoint 6, critical coefficient transition (December 11).** [All-moduli profile and primorial Dickman crossover](grh_s3_critical_dickman_conductor_crossover_20261211.md) (`c8044773`): the divisor mark is exactly a uniform class gcd. At fixed square-root scale primorials lose the linear variance retained by sufficiently large prime charts; polylogarithmic widening restores the Dickman fraction. The fixed prime Type II term remains unproved.
+
+### Seminar continuation, Dec 11 07:43–07:56 UTC
+- [Erdős #25 fractional first-hit transport](erdos25_fractional_localized_first_hit_transport_20261211.md) (`c3000260`).
+- [Sharp Haar Collatz positive-slope prefactor](collatz_haar_growing_start_sharp_phase_prefactor_20261211.md) (`43242816`).
+- [Repeated width-eight Rule 30 rotation repairs](rule30_nim_width8_relative_rotations_all_horizons_20261211.md) (`e65beec3`).
+- [Four-time Rule 30–Nim joint uniformity](rule30_nim_four_time_joint_independence_and_width4_repair_20261211.md) (`c9e2ffa6`).
+- [Late Rule 30 phase incompatibility matching](rule30_nim_late_phase_incompatibility_matching_20261211.md) (`0fdd7fa3`).
