@@ -313,6 +313,7 @@ unordered_map<AK, bool, AHash> memo;
 long long queries[11]{};
 int top_t = 0;
 int root_hint = unused;
+bool literal_three = false;
 bool solve(const Shape &, int, const Shape &);
 bool core_solve(const Shape &a, int t, const Shape &B) {
   queries[t]++;
@@ -341,6 +342,8 @@ bool core_solve(const Shape &a, int t, const Shape &B) {
       return true;
   }
   if (t == 3) {
+    if (literal_three)
+      return wins3_edges(residuals(a), B);
     auto k = marked_key(a, B, 3);
     const Pre3 &p = pre_by_key(k.a);
     if (B.size() <= 2)
@@ -550,6 +553,17 @@ int opening_run(int argc, char **argv) {
     stop = roots.size();
   if (start < 0 || start > stop || stop > int(roots.size()))
     return 2;
+  const bool verify_block = argc > pos + 2 && string(argv[pos + 2]) == "verify";
+  int supplied_block = unused;
+  if (verify_block) {
+    if (top_t != 8 || stop != start + 1 || argc != pos + 5)
+      return 2;
+    supplied_block = atoi(argv[pos + 3]) * stride + atoi(argv[pos + 4]);
+    // Cross-check the discovered geometric defense against every continuation,
+    // using the coordinate version of marked four and direct three-turn tactics.
+    snaky_marked::use_compact_supports = false;
+    literal_three = true;
+  }
   set<Shape> pool;
   auto enter = [&](Shape q) { pool.insert(canonical(q)); };
   for (int j = start; j < stop; j++) {
@@ -592,6 +606,21 @@ int opening_run(int argc, char **argv) {
       continue;
     if ((top_t == 7 && a.size() <= 2) || (top_t == 8 && a.size() <= 1))
       continue;
+    if (verify_block) {
+      if (has(a, supplied_block))
+        throw runtime_error("opening denial is on an occupied cell");
+      int replies = 0;
+      for (const auto &option : transitions(a, top_t)) {
+        if (option.x == supplied_block)
+          continue;
+        ++replies;
+        if (solve(option.q, top_t - 1, {supplied_block}))
+          throw runtime_error("a Maker reply defeats the supplied opening block");
+      }
+      cout << "verified block " << row(supplied_block) << " " << col(supplied_block)
+           << " against " << replies << " live Maker replies\n";
+      continue;
+    }
     // At six turns the only smaller core is the straight triple already
     // handled above. The nine-deadline lower bound excludes every other
     // proper subset at each remaining opening charge.

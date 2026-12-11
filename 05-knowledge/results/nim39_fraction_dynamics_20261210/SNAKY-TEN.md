@@ -1,8 +1,10 @@
-# At the tenth Snaky deadline, distant threats can both be essential
+# Breaker can prevent Snaky through Maker’s tenth placement
 
 **CORRECTION — connected six-stone census, 2026-12-11.** The four-turn generator missed the horizontal six-set $\{0,1,2,10,11,12\}$. The graph joining stones at distance at most eight is connected, yet the two triples have disjoint tactic supports. Each can extend to a winning four-set if Breaker opens at the other end. Every proper subset loses. The count 7,454 is **REFUTED**. Adding all nearby urgent-triple pairs gives 13,145 six-stone winners, with 5,691 newly recovered. The old five-turn deletion-seed count and early applications are **SUPERSEDED**. Rechecking every five-stone position whose options could change recovers the 687 five-sets and restores the diameter-based radii 11 and 13. The older five-turn 28 four-sets have independent support from the ninth-deadline proof. The disjoint-region theorem, first unbounded-diameter deadline, three-turn census, four-turn lists through five stones and general radius-16 reduction retain their proofs. The eighth- and ninth-deadline lower bounds were obtained independently. The replay now explicitly enumerates all in-range unions of two urgent triples, including cases whose old-stone graph is connected.
 
-**PROVED.** Give Maker at most six initial stones, with Breaker to move and four Maker turns remaining, on the ordinary infinite Snaky board. Suppose the old stones fall into at least two components when cells of Chebyshev distance at most eight are joined. Every inclusion-minimal winning position of this kind is exactly **two separated triples**, each congruent to one of the four triples below. Every such pair wins. In particular two horizontal consecutive triples can be separated by an arbitrarily large distance and still form a minimal six-stone win. The result describes gifted positions at total deadline ten; the opening game has already been bounded through [move nine](SNAKY-NINE.md).
+**PROVED by finite exhaustion on the infinite board.** From the empty square lattice, Breaker can prevent all eight orientations of Snaky through Maker’s tenth placement. In fact Breaker may put the first stone anywhere legal. After the second Maker stone, every pair is defended for eight more Maker turns, even if the earlier Breaker stone is discarded. Five pair displacements require a specific first defense. The other pairs already lose with Maker to move. [Five physical defenses and the replay](#five-physical-defenses-close-the-ten-move-opening)
+
+**PROVED.** Give Maker at most six initial stones, with Breaker to move and four Maker turns remaining, on the ordinary infinite Snaky board. Suppose the old stones fall into at least two components when cells of Chebyshev distance at most eight are joined. Every inclusion-minimal winning position of this kind is exactly **two separated triples**, each congruent to one of the four triples below. Every such pair wins. In particular two horizontal consecutive triples can be separated by an arbitrarily large distance and still form a minimal six-stone win. These gifted positions describe a different allocation of the same total of ten Maker stones. [Previous move-nine lower bound](SNAKY-NINE.md)
 
 ## Why two components can demand the first reply
 
@@ -147,10 +149,40 @@ The opening implementation packs a row and column at stride 128. Initial six- an
 (0,0) (0,1) (2,0)       (0,0) (0,1) (2,2)       (0,0) (1,2) (2,1)
 ```
 
-The two seed pairs generate respectively 360 and 379 candidate triples before merging; the other 70 seeds are direct triple deletions. A pair of old stones permits a **Maker-first** eight-move win exactly when its displacement, up to square symmetry, is $(0,1),(0,2),(1,1),(1,2)$ or $(2,2)$, because one placement must reach a three-stone core. Only the first two axial pairs could already extend to the straight six-turn core at seven moves. For a **Breaker-first** eight-move census one must still carry the new first block. The five displacements are its entire candidate domain.
+The two seed pairs generate respectively 360 and 379 candidate triples before merging; the other 70 seeds are direct triple deletions. A pair of old stones permits a **Maker-first** eight-move win exactly when its displacement, up to square symmetry, is $(0,1),(0,2),(1,1),(1,2)$ or $(2,2)$, because one placement must reach a three-stone core. Only the first two axial pairs could already extend to the straight six-turn core at seven moves. The five displacements are the entire domain that must still be tested with Breaker to move first.
 
 ```sh
 /tmp/math-snaky-ten --opening 7 /tmp/math-snaky-three-turn.txt /tmp/math-snaky-four-turn.txt /tmp/math-snaky-five-turn.txt /tmp/math-snaky-six-turn.txt 0 -1 > /tmp/math-snaky-seven-turn.txt
+```
+
+## Five physical defenses close the ten-move opening
+
+**PROVED by finite exhaustion.** With two initial Maker stones, Breaker to move, eight remaining Maker placements, and no previous Breaker stones, no pair is Maker winning. Fix one stone at the origin. The following representatives use row, column coordinates. The last two columns count third Maker placements reaching one of the six seven-turn cores, before and after excluding the displayed Breaker stone.
+
+| Second stone | First Breaker stone | Geometric replies | Unoccupied replies |
+|---|---|---:|---:|
+| $(0,1)$ | $(0,-1)$ | 18 | 17 |
+| $(0,2)$ | $(0,1)$ | 5 | 4 |
+| $(1,1)$ | $(1,0)$ | 8 | 7 |
+| $(1,2)$ | $(0,1)$ | 8 | 7 |
+| $(2,2)$ | $(0,1)$ | 4 | 3 |
+
+For any pair outside the table, the third Maker stone cannot reach an unmarked seven-turn winner, even if Breaker passes. For each listed pair, the ordinary marked-game recursion finds the displayed first block. Each of the 38 remaining geometric replies then gives Breaker a defense for seven further Maker placements with the displayed mark already occupied. Every other Maker reply loses even if that mark is discarded. The row–column isometry used to orient the pair is also applied to its defender. In an ordinary play from empty, Breaker can therefore make any legal reply to Maker’s first placement. If that earlier reply happens to occupy the displayed defending cell, Breaker uses an arbitrary free cell on the second turn and retains the existing defender. Adding Breaker stones preserves a defense. Thus any finite guaranteed completion on the ordinary plane would take at least eleven Maker moves.
+
+**CITED upper bound.** Alex Lipkinz’s strategy forces a copy on the infinite square board by Maker move 17. The verifier checked the plane theorem at source commit `71da1e95`. With the lower bound above, the optimal deadline $H$ for an empty board satisfies $11\le H\le17$. The earlier 19-move certificate and the geometric count of 19 forks measure different quantities. [Verification report](https://github.com/bigospeedrun/verifier/issues/329) · [Strategy records](https://bigospeedrun.com/other/snaky)
+
+There is a single geometric rule for the second Breaker placement. Let the first Maker stone be $a$ and the second be $a+d$. If $d$ is a unit axial step, choose $a-d$. In every other case, step one unit from $a$ toward $a+d$ along a coordinate of largest absolute displacement, breaking ties either way. For $(1,1)$ and $(2,2)$ the two tie choices are related by the reflection fixing both Maker stones. The five rows give exactly this rule up to square symmetry, and all other displacements permit any free reply. If the selected neighbor is already Breaker's, choose another free neighbor of $a$. Thus Breaker can spend both opening replies among the four axial neighbors of the very first Maker stone.
+
+The full discovery replay searches for a block at each pair. A separate verification option accepts the supplied block, tests every remaining geometric reply and bypasses the opening’s search for a good first move. This path uses the coordinate version of the four-turn transversal tests and direct residual tactics at marked three-turn nodes; the optimized discovery pass also supports one-word transversal masks. With the three- through seven-turn catalogue files obtained above, run both commands from the same shell.
+
+```sh
+set -- /tmp/math-snaky-three-turn.txt /tmp/math-snaky-four-turn.txt /tmp/math-snaky-five-turn.txt /tmp/math-snaky-six-turn.txt /tmp/math-snaky-seven-turn.txt
+/tmp/math-snaky-ten --opening 8 "$@" 0 -1 defenses
+/tmp/math-snaky-ten --opening 8 "$@" 0 1 verify 0 -1
+/tmp/math-snaky-ten --opening 8 "$@" 1 2 verify 0 1
+/tmp/math-snaky-ten --opening 8 "$@" 2 3 verify 1 0
+/tmp/math-snaky-ten --opening 8 "$@" 3 4 verify 0 1
+/tmp/math-snaky-ten --opening 8 "$@" 4 5 verify 0 1
 ```
 
 ## A line side test: four more placements

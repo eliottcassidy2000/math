@@ -9,17 +9,24 @@ struct Hyp {
   array<Point, 4> p = {};
 };
 struct MoveHyp {
-  int x;
+  int x = 0;
   vector<Hyp> transversals;
+};
+struct MaskMove {
+  uint64_t cell;
+  vector<uint64_t> transversals;
 };
 struct Earlier {
   bool dead = false;
   Shape further;
 };
+bool use_compact_supports = true;
 struct Pre3 {
+  bool compact = false;
   bool finished = false;
   Shape support;
   vector<MoveHyp> moves;
+  vector<MaskMove> mask_moves;
   mutable unordered_map<int, Earlier> earlier;
 };
 bool subset(const Hyp &a, const Hyp &b) {
@@ -62,6 +69,47 @@ void transversals(const vector<Residual> &targets, Hyp &picked, vector<Hyp> &out
     picked.n--;
   }
 }
+// The local labels of a short tactic support fit into one machine word in
+// typical positions. Larger supports use the coordinate implementation above.
+uint64_t support_bit(const Shape &support, int x) {
+  auto it = lower_bound(support.begin(), support.end(), x);
+  return it == support.end() || *it != x ? 0 : uint64_t{1} << (it - support.begin());
+}
+void mask_transversals(const vector<uint64_t> &edges, uint64_t chosen,
+                       vector<uint64_t> &out) {
+  for (uint64_t prior : out)
+    if ((prior & chosen) == prior)
+      return;
+  for (uint64_t missing : edges)
+    if (!(missing & chosen)) {
+      if (popcount(chosen) < 4)
+        for (uint64_t options = missing; options; options &= options - 1)
+          mask_transversals(edges, chosen | (options & -options), out);
+      return;
+    }
+  erase_if(out, [&](uint64_t prior) { return (prior & chosen) == chosen; });
+  out.push_back(chosen);
+}
+MaskMove mask_move(const Shape &support, int x, const vector<Residual> &tactics) {
+  vector<uint64_t> edges;
+  for (const auto &t : tactics) {
+    uint64_t mask = 0;
+    for (int j = 0; j < t.n; j++)
+      mask |= support_bit(support, t.v[j]);
+    edges.push_back(mask);
+  }
+  sort(edges.begin(), edges.end(), [](uint64_t l, uint64_t r) {
+    return popcount(l) != popcount(r) ? popcount(l) < popcount(r) : l < r;
+  });
+  // A hit on a subedge already hits every containing edge.
+  vector<uint64_t> minimal;
+  for (uint64_t e : edges)
+    if (none_of(minimal.begin(), minimal.end(), [&](uint64_t f) { return (f & e) == f; }))
+      minimal.push_back(e);
+  MaskMove result{support_bit(support, x), {}};
+  mask_transversals(minimal, 0, result.transversals);
+  return result;
+}
 Pre3 prepare3(const Shape &a) {
   Pre3 p;
   auto all = residuals(a);
@@ -74,6 +122,8 @@ Pre3 prepare3(const Shape &a) {
       if (!has(p.support, e.v[i]))
         p.support.push_back(e.v[i]);
   }
+  sort(p.support.begin(), p.support.end());
+  p.compact = use_compact_supports && p.support.size() <= 64;
   for (auto x : p.support) {
     vector<Residual> pairs, tac;
     for (auto &e : all) {
@@ -101,11 +151,18 @@ Pre3 prepare3(const Shape &a) {
           tac.push_back(q);
         }
       }
-    MoveHyp mh{x, {}};
-    Hyp chosen;
-    transversals(tac, chosen, mh.transversals);
-    if (none_of(mh.transversals.begin(), mh.transversals.end(), [](auto &h) { return h.n < 2; }))
-      p.moves.push_back(std::move(mh));
+    if (p.compact) {
+      auto m = mask_move(p.support, x, tac);
+      if (none_of(m.transversals.begin(), m.transversals.end(),
+                  [](uint64_t h) { return popcount(h) < 2; }))
+        p.mask_moves.push_back(std::move(m));
+    } else {
+      MoveHyp mh{x, {}};
+      Hyp chosen;
+      transversals(tac, chosen, mh.transversals);
+      if (none_of(mh.transversals.begin(), mh.transversals.end(), [](auto &h) { return h.n < 2; }))
+        p.moves.push_back(std::move(mh));
+    }
   }
   return p;
 }
@@ -116,6 +173,29 @@ unordered_map<Key, Pre3, Hash> pre_cache;
 bool pre_win3(const Pre3 &p, int block, int other = unused) {
   if (p.finished)
     return true;
+  if (p.compact) {
+    uint64_t marked = support_bit(p.support, block) | support_bit(p.support, other);
+    uint64_t failures = ~uint64_t{};
+    for (const auto &m : p.mask_moves) {
+      if (m.cell & marked)
+        continue;
+      uint64_t bad = m.cell;
+      bool dead = false;
+      for (uint64_t tactic : m.transversals) {
+        uint64_t remaining = tactic & ~marked;
+        int size = popcount(remaining);
+        if (size < 2) {
+          dead = true;
+          break;
+        }
+        if (size == 2)
+          bad |= remaining;
+      }
+      if (!dead && !(failures &= bad))
+        return true;
+    }
+    return false;
+  }
   Shape fails;
   bool first = true;
   for (auto &m : p.moves) {
