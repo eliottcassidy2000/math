@@ -31,3 +31,16 @@ This gives an exact finite recursion at every order. At n=6 the two block events
 ## Even-order asymptotic
 
 For even n, the share of imprimitive types is asymptotic to **4π n·4^(−n)**. The dominant event is preserving the two-block chart (blocks of size n/2). By Stirling, its normalized frequency is A_2 L(2,n/2)/A_n ~ 4π n·4^(−n). All m≥3 events are smaller: allowing all block-preserving pairs bounds the numerator by (m!(ℓ!)^m)^2, and A_n has order (n!)²/n³. When m≤sqrt(n), Stirling gives log(m!(ℓ!)^m/n!)≤−n log m+O(sqrt(n) log n); when m>sqrt(n) its leading negative term is at most −(n−m)log m+O(n), with m≤n/2. The sum over divisors is exponentially negligible against the two-block share. Passing from normalized pairs to unweighted types does not change the asymptotic because the deck-symmetric type share is superexponentially small by Gauss's deck ledger. In particular **almost every imprimitive cover still has trivial deck group** along even degrees. The intermediate quotient is a genuinely different layer of structure from global symmetry.
+
+## Any fixed number r of totally ramified sphere faces
+
+The same argument works with [Euler's r-face extension](https://app.slack.com/archives/C0CR5PHT4LR/p1796997750617899). The intermediate punctured surface has genus (r−2)(m−1)/2 and r boundary loops, so the lift factor is
+```
+ L_r(m,ℓ) = (ℓ!)^((r−2)m)/ℓ^(r−1)
+             · Σ_(j=0)^(ℓ−1) (−1)^(rj) binomial(ℓ−1,j)^(−(r−2)m).
+```
+Only use this formula when the intermediate genus is integral; the impossible quotient has count zero. The same coprime inclusion–exclusion gives all primitive counts. For fixed even r and even n, the two-block event again dominates, with imprimitive normalized frequency asymptotic to
+```
+       2 (2π)^((r−2)/2) n^(r/2−1) · 2^(−(r−2)n).
+```
+Stirling gives this from the displayed L_r and A_2^(r)=1. For all m≥3 the previous block-preserving bound simply has exponent r−2 in place of 2, and yields the same strict exponential separation. The face-count parity constraint remains exactly the one in the total census.
