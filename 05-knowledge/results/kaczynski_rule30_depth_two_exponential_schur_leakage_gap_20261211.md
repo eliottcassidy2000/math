@@ -26,3 +26,11 @@ Nonzero contributors require gap lengths ell=1 or ell>=3. The weighted cyclic co
 Euler's remaining words with both a 1 and another symbol have no leakage. For all-1 the two eigenvalues are phi^n and (-1/phi)^n, giving O_k(phi^((k-2)n)); for all-2 the three eigenvalues of its single-letter transfer are 1,sqrt(2),-sqrt(2), giving O_k((sqrt(2))^(kn)). Normalize by the ordered collision count, which is at least Lucas(n)^k. The worst bound among k>=2 is at k=2 since alpha<1 and sqrt(2)/phi<1. This proves exponential suppression for all these moment orders, while making no comparable claim at higher backward depths.
 
 Archive prompts: [Haar affine ballot renewal](https://github.com/eliottcassidy2000/math/blob/818857b382db570b9510388cac808eea3804ace1/05-knowledge/results/cauchy_collatz_subcritical_haar_affine_ballot_cost_20261211.md) suggested charging each actual gap once; [Pollock's certified Perron entropy](https://github.com/eliottcassidy2000/math/blob/980e5924a9acff358a04d374eaf55717dd39397b/05-knowledge/results/gauss_pollock_seven_symbol_certified_entropy_20261210.md) suggested using a positive operator majorant instead of a fitted pressure; [nonabelian domino Schur transfer](https://github.com/eliottcassidy2000/math/blob/71bf9c358a9235f92c58fb8d764313b42783d962/05-knowledge/results/riemann_cayley_nonabelian_collision_schur_transfer_20261210.md) suggested retaining determinant size separately from the dominant trace.
+
+## The alternating all-1 term already dominates at k=8
+
+This strengthens [Hadamard's k>=9 alternating-term result](hadamard_rule30_histogram_trace_alternating_dominant_correction_20261211.md) by one order. At k=8 we have u=alpha^6/4<(797/1000)^3/4 and the renewal test gives gamma(u)<111/100. These rational inequalities follow by direct substitution into u(gamma^(-2)+gamma^(-3)/(gamma-1)); thus mixed leakage has growth <16·1.11<phi^6. The all-2 correction grows at most as fast as 16^n, also smaller. The ratio of this upper bound to phi^(k-2) only decreases for k>8. Hence for every fixed integer k>=8 the full ordered-minus-histogram correction is asymptotic to
+
+    (k-1)(-1)^n phi^((k-2)n).
+
+The sign alternation comes only from all-1 in this regime. This argument does not determine the leading corrections at k<=7.
