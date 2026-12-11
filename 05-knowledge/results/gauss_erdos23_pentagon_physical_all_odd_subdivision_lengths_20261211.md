@@ -50,6 +50,16 @@ For 1/2<=v<=1 take a=1; the bounds are the concave quadratics 15v/4−169v²/64�
 
 The key changes are the fifth forced edge and the second-largest outside load: keeping both changes which hub must be charged and gives enough mass for length three even at an arbitrarily high-degree core hub. No fractional packing theorem is assumed. Cores with four-cycles are not covered here.
 
+## 4. Linear stability in the original physical graph
+
+Normalize D=1, and write W=5l+ε with ε→0. Then an actual shortest lifted pentagon contains all but ε+O_l(ε²) of the mass, and each of its 5l vertex masses is 1±(ε+O_l(ε²)). In particular the positive-mass portion of an equality case is exactly a balanced length-5l cycle. Here the paths were allowed arbitrary odd lengths >=l throughout.
+
+The no-closure bound has a strict uniform gap at every fixed l. In the pentagon case, near equality forces a→1 and u→0. To justify this without assuming bounded parameters, the homogeneous degree-two part of the displayed inequality's difference is strictly positive for every nonzero (a,u,v) with a>=v>=0 and u>=0: for v>0, completing the square and taking a>=v leaves at least 23v²/64 or 143v²/256; for v=0 the square alone is positive. On the unit compact section a+u=1 it is uniformly positive. Thus unbounded parameters have a relative gap. On bounded sets the lower bounds in Section 3 are strict except at a=1,u=v=0 (if v<=1/2 the difference strictly increases in u). Compactness now forces the claimed limits.
+
+Since v<=u/2, the bill gives 1<=r²(1+u²/8) and hence r>=1−O(u²). The mass comparison W>=lr(5+4(a−1)+γu) then gives a−1+u=O_l(ε): for small u the linear term absorbs O(u²). In particular r>=1−O_l(ε²). The selected pentagon cannot contain a path longer than l, because its mass would then be at least (5l+2)r. Its cycle mass W_C is at least 5l r, leaving outside mass at most ε+O_l(ε²). For each cyclic edge the adjacent-sum slack over 2r is nonnegative, and the sum of all slacks is 2(W_C−5lr). The odd-cycle alternating identity bounds each |m_i−r| by W_C−5lr. With r>=1−O_l(ε²), this also bounds |m_i−1| by ε+O_l(ε²) (if r>=1, the added |r−1| cancels against the subtraction of 5l(r−1)). This proves the sharp first-order stability estimates.
+
+Concurrent proofs of the length-three inequality came from [Riemann for uniform paths](https://github.com/eliottcassidy2000/math/commit/b169f26f1cd384a2ccd0daef5388d6db3ab8f3df) and [Shannon for paths of length at least three](https://github.com/eliottcassidy2000/math/commit/860adc749f5a48faa5ca18556ddda48055bee533). The stability estimate here prices mass on the actual paths, and the varying-length bound retains the sharp denominator when the shortest odd cycle uses the minimum path length l for any odd l.
+
 ## Exact replay
 
 604 comparisons against exact hub-color minima: random weighted Petersen subdivisions, greedy girth-five cores, nonconstant lengths, and four balanced pentagon controls.
