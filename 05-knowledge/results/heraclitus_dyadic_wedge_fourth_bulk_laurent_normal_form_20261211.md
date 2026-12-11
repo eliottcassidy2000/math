@@ -91,3 +91,12 @@ const expected=[
 ];
 if(JSON.stringify(out)!==JSON.stringify(expected))throw Error("pivot certificate");
 ~~~
+
+
+## Fixed open caps of the nonunit stencil also have no period
+
+The same Laurent form controls more than a cyclic closure. Consider a length-\(N\) interval of the nonunit stencil, with any fixed homogeneous linear constraints on bounded neighborhoods of the two ends and any bounded number of additional cap variables. The constraints can couple the two ends. For every precision \(2^j\), \(j=1,2,3\), the log-kernel count for such a stationary capped system is eventually affine with **period one**. All coefficients of the caps must be constant in their respective end coordinates as \(N\) varies.
+
+For proof write the Laurent equivalence as \(UBV=(z-1)D\). Extend the input \(x\) by zero outside its finite interval and introduce the residual sequence \(w=Bx\); the interior equations say exactly that \(w\) is supported in bounded neighborhoods of the two ends. If equations or variables are modified in bounded cap regions, keep the residual values there as auxiliary coordinates and impose the cap equations directly. Set \(x=Vy\). The support bounds for \(V^{-1}\) give a finite allowed interval for \(y\) widened by a fixed amount, and \(x=0\) outside its interval is now a fixed collection of boundary conditions on \(y\). The equivalent equation is \((z-1)Dy=Uw\), whose right side vanishes away from a fixed number of sites at the two ends. In the middle, each coordinate \(a y_i\) for a diagonal entry \(a\) of \(D\) must be constant. Thus the only condition linking the two middle endpoints is equality of these projected values, not an \(N\)-dependent automorphism. With the projected value fixed, each additional middle site has exactly \(|\ker a|\) preimages in that coordinate; for \(a=0\) this is the whole coefficient ring. All variables in the bounded neighborhoods and projected values can be counted once by fixed equations independent of \(N\). The substitutions preserve cardinalities since \(w\) is determined by \(x\) and \(V\) is invertible. This proves the affine count, and taking fixed second differences gives period one for the digit multiplicities where the precision-specific caps are reductions of one fixed capped matrix.
+
+This does not silently remove the wedge's separate unit flag: to apply the statement to the actual finite wedge one must replace the flag by exact fixed boundary data, or carry whatever residual constraints and \(N\)-dependence it induces.
