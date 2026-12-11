@@ -1,0 +1,71 @@
+# At the tenth Snaky deadline, distant threats can both be essential
+
+**PROVED.** Give Maker at most six initial stones, with Breaker to move and four Maker turns remaining, on the ordinary infinite Snaky board. Suppose the old stones fall into at least two components when cells of Chebyshev distance at most eight are joined. Every inclusion-minimal winning position of this kind is exactly **two separated triples**, each congruent to one of the four triples below. Every such pair wins. In particular two horizontal consecutive triples can be separated by an arbitrarily large distance and still form a minimal six-stone win. The result describes gifted positions at total deadline ten; the opening game has already been bounded through [move nine](SNAKY-NINE.md).
+
+## Why two components can demand the first reply
+
+Consider any finite remaining turn budget $t$ for a positional game, keeping only target copies which can still be completed in that budget and which avoid existing Breaker stones. Suppose the free cells on these live target copies split into disjoint regions, with each target's remaining cells entirely in one region. Write $M_i(t)$ for a Maker win in region $i$ in at most $t$ placements with Maker to move, and $B_i(t)$ for a Maker win with Breaker to move first.
+
+**PROVED.** With Maker to move, the union is winning exactly when some $M_i(t)$ holds. With Breaker to move first, the union is winning exactly when some $B_i(t)$ holds or at least two different $M_i(t)$ hold. An already completed target counts as a win under either convention.
+
+For the first claim, Maker can concentrate on a winning region. A Breaker move elsewhere is a pass there. If every region loses with Maker to move, Breaker responds in the region of Maker's latest placement using its individual defense. Even when Maker switches regions, each local history alternates correctly and receives at most $t$ Maker placements. A move completely outside all live targets is a pass. For the second claim, the first Breaker move can change the Maker-first outcome in only one region. If just one region is Maker-first winning and it is Breaker-first losing, open there with its refuting block and then use the response defense. When none is Maker-first winning, any fresh first block suffices. Adding further blockers never creates a Maker win.
+
+For Snaky, a copy has Chebyshev diameter four. At $t≤5$, every live copy contains at least one old Maker stone. Collect the old stones into components at distance threshold eight. The union of copies touching one component is disjoint from the corresponding union for every other component: a point in both unions would give a pair of old stones at distance at most eight. This proves the required region hypothesis on the infinite lattice. Within a region with $s$ original stones the coordinate span is at most $8(s-1)$ along each axis, and every live target lies within four more cells. Thus for these late turns the component shapes up to translation, their separate earlier blocks and their two side-to-move outcomes give a finite representation. The absolute separation of independent regions can be discarded.
+
+## Four urgent triples, ten unordered type pairs
+
+In Cartesian coordinates the four triples are
+
+```text
+(0,0) (1,0) (2,0)
+(0,0) (1,0) (3,0)
+(0,0) (1,0) (-2,1)
+(0,0) (1,0) (-1,1)
+```
+
+A region with at most two old stones cannot win with Maker to move and four turns remaining. Before the last placement it has at most five Maker stones, hence at most one completion cell since two distinct Snakies share at most four cells. Breaker always takes the lone completion. A three-stone region is Maker-first winning exactly when its first move reaches one of the two four-stone positions which win with Breaker first and three turns remaining. These two four-stone cores are the straight tetromino and the staggered pair of dominoes
+$$
+            (0,0),(1,0),(-2,1),(-1,1).
+$$
+Their deletion shadow consists precisely of the four triples displayed above. None of these triples wins with **Breaker** to move and four turns remaining. Both statements follow from the exact charged-four and charged-five rows of the [eight-deadline replay](SNAKY-EIGHT.md).
+
+If a disconnected position is minimal, none of its regions can already be Breaker-first winning, since all exterior stones could then be omitted. The region theorem requires two Maker-first winning regions. With at most six stones available and at least three needed in each urgent region, this forces exactly two triples of the stated types. Conversely, on a pair of such triples Breaker's opening affects at most one. Maker extends the other to a four-stone winning core. Deleting any single stone leaves just one urgent triple, and Breaker can open there. This proves both necessity and minimality and gives ten unordered choices of triple types before physical orientations and offsets are chosen. At earlier deadlines the analogous late layers had finite lists up to translations and square symmetries. Here minimality itself no longer bounds the diameter.
+
+## The seven-stone, three-turn search remains local
+
+At charge seven, three Maker turns remain and every live target needs at least three old cells. A nonterminal win must lead to a simultaneous fork of singleton completions under lone-threat defense. There are at most nine Maker stones immediately before that decisive Breaker reply. The two underlying Snakies must therefore intersect in at least one cell. Enumerating all pairs meeting a fixed copy gives 19, 52, 419 and 1,217 possible unions of their two five-cell partial copies at sizes 6, 7, 8 and 9. After deleting two possible future Maker placements, their canonical seed counts are 81, 333, 2,294 and 8,410 at sizes 4 through 7. Add the already completed target as a separate case.
+
+For a seed $K$ let $s=7-|K|≤3$. If $s<3$, every live target contains at least $3-s$ cells of $K$, bounding all effective spare cells by the union of those copies. When $s=3$, take $D$ to be the union of all targets touching $K$. Besides triples inside $D$, include every triple contained in a copy meeting $D$. Indeed any effective cell outside $D$ needs a target containing *all three* spare stones. If every such target is disjoint from $D$, the spare triple lies in a disjoint region and cannot be Maker-first winning in three placements: it needs all three and can present at most one completion on its fifth stone. The disjoint-region theorem shows it is redundant. This gives a finite three-turn enumeration in spite of the unbounded four-turn family.
+
+**FINITE-EXACT census.** The replay enumerates these geometric candidates, tests the occupied residuals against every meaningful first Breaker reply using the three-turn intersection test, and deletes each stone in turn to test inclusion-minimality. The four-, five- and six-stone winners agree individually with the independently generated ninth-deadline three-turn list.
+
+| Old Maker stones | Distinct candidate shapes | Minimal winning shapes |
+|---:|---:|---:|
+| 4 | 81 | 2 |
+| 5 | 3,940 | 28 |
+| 6 | 126,578 | 297 |
+| 7 | 3,233,984 | 3,614 |
+
+The candidate counts may increase when a larger budget of spare cells is used, even at the same actual number of stones. Only the minimal winning sets are intrinsic. The full run uses one process. For a deterministic partial replay, pass a half-open interval of sorted seed indices, for example `0 10`, and add `emit` to print canonical winning shapes. The union over intervals covering `0…11117` recovers every minimal winner.
+
+```sh
+c++ -O3 -std=c++20 05-knowledge/results/nim39_fraction_dynamics_20261210/check_snaky_ten.cpp -o /tmp/math-snaky-ten
+/tmp/math-snaky-ten
+```
+
+## A finite search for the remaining four-turn cases
+
+Deleting one cell from every three-turn winning core gives 4, 69, 832 and 12,634 distinct seeds of sizes 3, 4, 5 and 6. Fix such a seed $K$ and up to $s=6-|K|$ spare stones. A live target needs two old stones. Put $D$ equal to the union of all targets touching $K$. When all effective spares lie in $D$ the search is already finite.
+
+If some effective spare lies outside $D$, a target supporting it contains a pair of spare stones and no member of $K$. Suppose at least one such spare-supported target intersects $D$. Put its two spare stones in $P$. Both lie in a single copy touching $D$. The possible third spare either lies in $D$ or, if effective, shares a copy with another spare and therefore lies in a copy touching $P$. Enumerating these choices bounds the interacting cases. If every spare-supported target containing an exterior spare avoids $D$, then those targets form a disjoint region unless they can reach an interior spare by another spare-supported target. With at most three spares, such a connection uses two intersecting pairs and its first pair again lies in a copy touching $D$. In the genuinely disjoint case the response theorem discards any region which cannot alter the outcome, and the minimal nonlocal exceptions are exactly the two urgent triples classified above. This is a reduction to finitely many interacting configurations plus a prescribed family at arbitrary separation.
+
+**FINITE-EXACT four-turn census.** Keeping only positions connected at the distance-eight threshold, the 13,539 seed shapes give exactly **7 four-stone, 152 five-stone, and 7,454 six-stone** inclusion-minimal winners. For a candidate position, the replay obtains every potentially winning first Maker cell from deletions of the three-turn cores. If a core is already contained it allows each live cell. It carries the actual first Breaker cell through the three-turn test and checks all one-stone deletions at the unchanged four-turn budget. Combining these connected counts with the distant triple-pair theorem gives the full four-turn classification for at most six stones.
+
+For an independent full four-turn run, first emit the three-turn list used as its successor index. The optional pair of integer arguments to the second command selects a half-open interval of the 13,539 seed indices; append `emit` to print canonical winning shapes.
+
+```sh
+/tmp/math-snaky-ten 0 11118 emit > /tmp/math-snaky-three-turn.txt
+/tmp/math-snaky-ten --four /tmp/math-snaky-three-turn.txt
+```
+
+In the next layer, four- or five-stone positions with five further Maker turns have **no disconnected minimal winners**. A Maker-first winning region would need at least three starting stones, because its first move must reach a Breaker-first four-turn win and there are no such wins with three stones. Two urgent regions would therefore need at least six stones. For a connected five-stone position, one extra Maker stone cannot create a pair of mutually distant urgent triples: its five old stones are already connected and the added site either joins their component or stays alone. Its optimistic six-stone winning successors are consequently covered by the finite connected catalogue. Given a one-cell deletion of a catalogue core, the at most two additional old stones can be enumerated by adding points at distance at most eight from the growing set in some order, then checking connectivity. This is a finite reduction for the five-turn layer.

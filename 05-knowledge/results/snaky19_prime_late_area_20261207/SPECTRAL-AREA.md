@@ -55,3 +55,25 @@ Indeed these ranks run from $\mu(t)$ up to $(t-h)/\varphi(q)$ when this interval
 **PROVED.** Replacing receipts by prime-only receipts preserves the normalized profile. At $p\ne d$, even powers vanish because the quadratic symbol is 1. The entire possible ramified contribution has size $O(\log(2t))$. For odd powers of degree at least three the base is at most $t^{1/3}$ and the total log-weight per base is at most $2\log t$. Thus the change to $D(Z)$ is $O(Z^{4/3}\log(2Z))$. This is the reason a constant square bias does not enter this profile.
 
 For a finite vector of fixed clocks the same argument works componentwise with a column $c_\gamma$ over the clocks for each common ordinate. In particular the logarithmic mean of $G(y)G(y)^*$ is the positive-semidefinite matrix $\sum_\gamma c_\gamma c_\gamma^*$, interpreted through the uniform local-square estimates above. Finite truncations prove the formula by orthogonality under long translation averages; tails pass by Cauchy–Schwarz. The shared-frequency columns record genuine dependencies. A tensor product of independent sign labels cannot determine the temporal deficit in the constant-label coordinate. [What averaging prime conductors proves](INFORMATION.md) · [An explicit Snaky–Collatz tensor at 19](SNAKY.md)
+
+## A stretched-exponential age tail and the price of selecting observation times
+
+**PROVED with the same cited fixed-clock input.** Let $m_Z$ be uniform probability on $[Z,2Z]$, and put $Y(t)=|F(t)|/\sqrt Z$. There are positive constants $C,c$ depending on the fixed clock such that, simultaneously for every $Z\ge2$ and $A\ge0$,
+$$
+ m_Z\{Y>A\}\le C e^{-c\sqrt A},\qquad
+ \int_Z^{2Z}\big(F(t)-A\sqrt Z/\varphi(q)\big)_+\,dt
+     \le C Z^{3/2}e^{-c\sqrt A}.
+$$
+The second bound counts only mass whose elapsed lateness is already at least $A\sqrt Z$. In particular every fixed power of scaled age has a uniform time-integrated bound.
+
+The sum of the absolute zero coefficients up to height $T$ is $O_{q,d}((1+\log T)^2)$ by the unit-interval count above. All remaining frequencies together have local mean square $O_{q,d}(\log^2(2T)/T)$, uniformly in the location of the band. The change between uniform time and uniform log time has bounded density ratio on a dyadic band; $\sqrt{t/Z}\le\sqrt2$ and the normalized explicit-formula remainder is bounded. For large $A$ take $T=\exp(\eta\sqrt A)$, with $\eta>0$ small enough to bound the low frequencies and the remainder by $A/2$. Chebyshev's inequality on the tail gives the first display after adjusting constants. For bounded $A$ enlarge $C$. Integrating the probability bound over levels above $A/\varphi(q)$ proves the second inequality, absorbing the polynomial factor into a smaller positive $c$.
+
+This yields an information estimate on *time* even when the choice of times depends on other tensors or on the full receipts. If $E$ is any measurable fraction $0<\alpha\le1$ of the band, then
+$$
+ \int_E |F(t)|\,dt \le C Z^{3/2}\alpha(1+\log(1/\alpha))^2 .
+$$
+Indeed integrate the lesser of $\alpha$ and the tail bound for $Y$. Equivalently the decreasing rearrangement satisfies $Y^*(s)\le C(1+\log(1/s))^2$. For a general reweighting density $r\ge0$ with $\int r\,dm_Z=1$, one has
+$$
+ \int rY\,dm_Z\le C\left(1+\int r(\log_+r)^2\,dm_Z\right).
+$$
+To see this, first integrate the tail to get $\int e^{c'\sqrt Y}\,dm_Z\le C$ at a smaller $c'>0$. Split the band according to $\log_+r\ge c'\sqrt Y/2$. On that set use $rY\le4r(\log_+r)^2/(c')^2$; on its complement $rY\le Y e^{c'\sqrt Y/2}\ll e^{c'\sqrt Y}$. This displays the precise density penalty supplied by the spectral regularity. For a joint law on time and extra labels one applies the bound to its time marginal, so dependence of the event on Collatz, a board position or a second clock is unrestricted. A conditional selection at joint probability $\alpha$ has time marginal density at most $1/\alpha$, giving the same squared-log penalty. These are upper bounds; their optimal tail exponent for the prime clock is open.
