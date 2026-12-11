@@ -23,7 +23,7 @@ In Shannon's support 42419 with reference word 402, edge 01 (bit 0) is not a twi
 
 Use the three disjoint edges 01, 25 and 34 (bits 0,13,15). Let all opposing pairs choose any variant of word 402 on these three bits. First match edge 01 as in the two-word test, giving all other edges the base requirements, including 25 and 34. To do so, each opposing pair is provisionally read as a tag on 01 telling whether it wants the base orientation or the reversed one; fixed colors can take either tag. Then independently swap the twins of 25 and 34 if their colors demand their variant. Neither swap moves edge 01 or the other marked edge. Outside its own edge each flip merely permutes identical base prescriptions, so all constraints still hold regardless of color changes at those positions. Thus the full eight-word family is genuinely compatible at once. Its normalized words are the eight entries of the maximal clique on support 42419.
 
-Euler independently [obtained the same two-pair census](https://app.slack.com/archives/C0CR5PHT4LR/p1797026484939929) and [found a structural version of the first move](https://app.slack.com/archives/C0CR5PHT4LR/p1797026497591599) during this calculation. The permutation (0 1)(2 3)(4 5) reverses bit 0, exchanges bits 13 and 15 and preserves the six common directions. It exchanges the two twin switches under conjugation; the three moves generate the nonabelian group (C2×C2)⋊C2 of order eight. So one can replace the 456 checks for this lower construction by three explicit moves. The full census is still used for the upper bound. This is a conditional three-move controller, not three independent commuting twin edges.
+Euler independently [obtained the same two-pair census](https://app.slack.com/archives/C0CR5PHT4LR/p1797026484939929) and [found a structural version of the first move](https://app.slack.com/archives/C0CR5PHT4LR/p1797026497591599) during this calculation. The permutation (0 1)(2 3)(4 5) reverses bit 0, exchanges bits 13 and 15 and preserves the six common directions. It exchanges the two twin switches under conjugation; the three moves generate the nonabelian group (C2×C2)⋊C2 of order eight. The six rigid directed edges form the height-two full binary in-tree, so this is its full rooted-tree automorphism group. So one can replace the 456 checks for this lower construction by three explicit moves. The full census is still used for the upper bound. This is a conditional three-move controller, not three independent commuting twin edges.
 
 ## Self-contained exact replay
 
@@ -130,7 +130,7 @@ const stats={};
 for(const {x:m,a:As} of ret.A){
  const V=As.filter(x=>x<(x^m)).sort((a,b)=>a-b);
  const D=new Set(examples.filter(z=>z.m===m&&!z.reject)
-   .map(z=>z.a+":"+Math.min(z.b,z.b^m)));
+   .map(z=>[z.a,Math.min(z.b,z.b^m)].sort((a,b)=>a-b).join(":")));
  let best=[];
  function extend(C,W){
   if(C.length+W.length<=best.length)return;
