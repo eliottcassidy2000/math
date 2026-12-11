@@ -31,3 +31,15 @@ Here B1 follows by maximizing t(U−t)/2+x²/2, and B2 by averaging before maxim
 The edge-only upper bound follows by choosing the conditional coloring with no greater bill than expectation. Equal loads on a single pentagon, zero elsewhere, attain T²/25. The physical conclusion follows from the same inequalities and the preserved path costs. Shorter paths with repeated square contacts would need extra hub mass, which has not been charged here.
 
 Replay: `03-artifacts/scripts/hadamard_erdos23_square_core_paid_seam_replay_20261211.js` checks half a million scalar budget points and 400 exact minimum cuts with genuine square contacts. The proof uses the analytic inequalities, not the numerical grid.
+
+## Charging four hubs improves the length requirement from nine to five
+
+This extension allows arbitrary overlapping squares and any minimum odd path length ℓ≥5, provided the target denominator is 5ℓ. In the no-closure case the four forced edges form a pseudoforest, with any cycle necessarily a single square. Assign one distinct hub to each forced edge, by orienting its components as rooted trees or as one directed cycle with outward trees. For a path of odd length L=2k+1 and load x, its 2k private vertices plus its assigned hub cost at least √(L²−1)x. To see this, alternate the vertices of this odd-vertex chain into classes of size k+1 and k; weight consecutive edge inequalities alternately by (k−i+1)/(k(k+1)) and i/(k(k+1)), i=1,…,k. The incident totals are constant on each class. Their geometric means α,β satisfy αβ≥x², so their total mass is at least (k+1)α+kβ≥2√(k(k+1))x. This is the same hub-charge device as in the no-square proof, now applied to the bipartite square component when present. Charge only interiors of unselected edges. With t the fifth load and R all mass in exterior loads (those other than the four forced edges), W≥4√(ℓ²−1)t+(ℓ−1)R and the bill is at most tR/2. The resulting coefficient is 1/[32(ℓ−1)√(ℓ²−1)]≤1/(5ℓ)² for ℓ≥5.
+
+In the forced-pentagon case the same two bills B1,B2 suffice with b≥4/5. For clarity, here are the different endpoints at b=4/5:
+
+* When a≥3/2, use B1. On u≤2a the concave difference is nonnegative at u=0 and u=2a, the latter by an increasing polynomial in a already positive at 3/2. For u≥2a, the unrestricted minimum in u is (15/256)a²+(5/8)a−1, positive at 3/2 and increasing.
+* For 1≤a≤3/2 and u≤4/3, the bound B1≤1+u²/4 suffices even with a replaced by 1 in the target. Check the concave difference's endpoints. For 4/3≤u≤2a≤3, use B2 with its u²/8 term. The difference is separately concave in a and u. All four corners of [1,3/2]×[4/3,3] are positive, so it holds throughout the rectangle.
+* For 1≤a≤3/2 and u≥2a, the unrestricted minimum of target minus B2 is (143/256−8/9)a²+(5/8+4/9)a−5/9, concave in a and positive at both endpoints.
+
+In particular this proves the sharp weighted actual-girth bound for all uniform odd subdivisions of length at least five of triangle-free cores of odd girth five, with no restriction on where their squares overlap. Length three under the same hypotheses is not established by this argument.
