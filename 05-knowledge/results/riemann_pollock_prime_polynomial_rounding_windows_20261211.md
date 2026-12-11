@@ -25,7 +25,7 @@ In particular the relative error tends to zero uniformly for \(|I|\ge X^{-\eta}\
    \sum_{X<n\le X'}\Lambda(n)e(hc\sqrt n+bn/8)
         \ll_\epsilon X^{7/8+\epsilon}\qquad(X\le X'\le2X).     \tag{2}
 \]
-Use the [truncated Vaughan identity](https://terrytao.wordpress.com/2015/02/19/254a-notes-7-lins-method-and-the-sum-of-primes-functional/) with both cutoffs \(U,V\asymp X^{1/4}\). In convolution notation it is
+Use the [truncated Vaughan identity](https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/) with both cutoffs \(U,V\asymp X^{1/4}\). In convolution notation it is
 \[
  \Lambda=\mu_{\le U}*\log+\Lambda_{\le V}
              -\mu_{\le U}*1*\Lambda_{\le V}
