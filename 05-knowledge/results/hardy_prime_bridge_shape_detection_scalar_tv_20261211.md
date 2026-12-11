@@ -75,3 +75,37 @@ for(const range of [[0,2],[-1,1]]){
 }
 console.log(out);
 ```
+
+## Exact observability, but exponentially weak high-frequency signal
+
+The scalar detector is injective on fixed continuous nonnegative boundaries **up to a vertical translation**: if w_g₁=w_g₂ under the centered scalar Gaussian, continuity gives equality on all real l. Subtract their normalized exp(−g) functions. Convolution with the N(0,σ²−d) density is then zero. In Fourier space the difference is a tempered distribution multiplied by exp(−(σ²−d)ω²/2), which is locally invertible everywhere. Testing against compactly supported smooth functions and dividing by this multiplier proves that difference is zero. Thus the boundaries differ only by a constant. This is exact identifiability in the limiting block experiment, not stable recovery from noisy empirical measures.
+
+Indeed fix 0<ε<1 and consider bounded boundaries defined by exp(−g_±(u))=(1±ε cos(ωu))/2. Put δ=exp(−σ²ω²/2) and a=exp(−(σ²−d)ω²/2). Their exact limiting block TV at fixed ω is
+```
+ ε/(1−ε²δ²) · E|a cos(ωL₀)−δ|.
+```
+The corresponding TV between the limiting full tangent laws is the same formula with a=1 and L₀ replaced by G. Thus as ω→∞ **after** the prime limit, the tangent retains TV→2ε/π while the full mark block has TV asymptotic to (2ε/π)exp(−(σ²−d)ω²/2). The normalizations are included: the cosine means for the tangent and the blurred block are both δ. The Gaussian Fourier formula and the averaging of |cos| (e.g. via its absolutely convergent Fourier series) give the two limits. This is a concrete difference between an identifiable observation and a practically stable reconstruction. It makes no claim for frequencies growing with z or X.
+
+Replay for the merged [0,2] band below: ε=0.65 gives tangent TV about 0.41380 at ω=8, but block TV about 9.15×10^(−9), despite formal injectivity.
+
+```js
+const sigma2=2*(4*Math.PI/(9*Math.sqrt(3))-1/3);
+const d=.3947630139337598,eps=.65;
+const N=160000,R=10;
+function integral(variance,omega,delta){
+ let s=0;
+ for(let i=0;i<N;i++){
+  const u=-R+(i+.5)*2*R/N;
+  s+=Math.exp(-u*u/2)/Math.sqrt(2*Math.PI)*Math.abs(Math.cos(omega*Math.sqrt(variance)*u)-delta);
+ }
+ return s*2*R/N;
+}
+const out=[];
+for(const w of [1,2,4,8,16]){
+ const a=Math.exp(-(sigma2-d)*w*w/2),delta=Math.exp(-sigma2*w*w/2),factor=eps/(1-eps*eps*delta*delta);
+ const block=factor*integral(d,w,delta/a),tangent=factor*integral(sigma2,w,delta);
+ out.push({w,blockTV:a*block,scaledBlockTV:block,tangentTV:tangent});
+ if(w>=8&&Math.abs(block-2*eps/Math.PI)>1e-6)throw Error('wrong oscillatory limit');
+}
+console.log(out);
+```
