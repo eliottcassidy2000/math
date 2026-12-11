@@ -9,7 +9,7 @@ Let r>=2 be the number of HJ indices, and number the horizontal gaps in *increas
 
 Both repeated central terms count twice if k=R-k. All these vectors occur, and there are no others.
 
-Proof: write w=Q H_R+v with 0<=v<H_R. If v<=a, the complement is (b-Q)H_R+(a-v), and the low remainders are both carried by units. This gives P_*. If v>a, write v=1+a k+s with 1<=k<=R-1 and 0<=s<a. The complement is (b-Q-1)H_R+(1+a r-a-v), equivalently its low remainder is 1+a(R-k)+(a-1-s). The two low remainders each use one indicated larger gap followed by unit gaps. Thus their combined unit count is a-1 and the claimed formula follows. Take w=H_k to realize each second row. The reflection-pair sums have disjoint coordinate supports, so they and the baseline have the claimed span.
+Proof: write w=Q H_R+v with 0<=v<H_R. If v<=a, the complement is (b-Q)H_R+(a-v), and the low remainders are both carried by units. This gives P_*. If v>a, write v=1+a k+s with 1<=k<=R-1 and 0<=s<a. The complement is (b-Q-1)H_R+(1+a r-v), equivalently its low remainder is 1+a(R-k)+(a-1-s). The two low remainders each use one indicated larger gap followed by unit gaps. Thus their combined unit count is a-1 and the claimed formula follows. Take w=H_k to realize each second row. The reflection-pair sums have disjoint coordinate supports, so they and the baseline have the claimed span.
 
 ## Repair just the antisymmetric coordinates
 
