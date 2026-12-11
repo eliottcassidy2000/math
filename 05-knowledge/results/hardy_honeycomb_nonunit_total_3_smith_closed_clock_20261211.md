@@ -84,3 +84,7 @@ for(const N of [4,5,6,7,9,12,18,27])for(let j=0n;j<25n;j++){
 }
 console.log({grounded,wider,maxB});
 ```
+
+## Concurrent wider table
+
+[Lagrange's complete 3-unit-length classification](lagrange_honeycomb_complete_ternary_unit_length_smith_20261211.md) independently gives the same base triple via the integral cycle-flow Gram matrix, and also treats the unit-total case. His length-sum valuation equals b here, because Q/(uvw)=1/u+1/v+1/w and uvw is a unit. The proof above instead uses the rank-one remainder of the transfer operator and verifies the result directly on grounded Laplacians.
