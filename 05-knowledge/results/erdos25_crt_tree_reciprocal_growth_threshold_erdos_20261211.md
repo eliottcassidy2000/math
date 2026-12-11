@@ -2,7 +2,7 @@
 
 **PROVED, restricted natural-density criterion and sharp survival order.** The [critical CRT-tree theorem](ramanujan_erdos25_unbounded_critical_crt_tree_density_20261211.md) allows summable supercritical deviations. A sharper criterion depends on the cumulative product of generation budgets, not their additive excess. This settles the tree subcase below, not unrestricted [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25).
 
-The reciprocal-growth expression is familiar from varying-environment branching processes (see [Kersting, J. Appl. Prob. 57 (2020)](https://arxiv.org/abs/1703.01960)). Here offspring distributions can vary even among vertices of one depth. The result gives a uniform bound using *only upper bounds* on the outgoing reciprocal mass, together with explicit sharpness by genuine CRT prime trees. No branching-process theorem is needed for the proof.
+The reciprocal-growth expression is familiar from varying-environment branching processes (see [Kersting, J. Appl. Prob. 57 (2020)](https://arxiv.org/abs/1703.01960)). Here offspring distributions can vary even among vertices of one depth. The result gives a uniform bound using *only upper bounds* on the outgoing reciprocal mass, together with explicit sharpness by genuine CRT prime trees. No branching-process theorem is needed for the proof. Independently and concurrently, [Ramanujan’s reciprocal-growth note](ramanujan_erdos25_crt_tree_varying_environment_threshold_20261211.md) proved the same extinction threshold with a stronger explicit upper-bound constant. The quantitative addition here is a matching-order prime-tree lower bound **at every depth for every profile**, including the profiles with extinction, using the second factorial moment.
 
 ## Model and claims
 
