@@ -1,0 +1,28 @@
+# Eight four-vertex tilings as a chart of right-rim gates
+
+11 December 2026. This is an alternate use of Eliott's eight fixed-Hamilton-path T4 tilings, complementary to the physical four-vertex Rule 30 gate. It labels *rules*, not the eight input states of one rule.
+
+Fix a directed Hamiltonian path on four labeled vertices. The three remaining arc signs encode the truth table entries g(0,1), g(1,0), g(1,1), with g(0,0)=0. Use the quiescent elementary local rule l XOR g(c,r). On the moving right rim this induces, with zero bits at negative indices,
+
+    s_i(t+1)=s_i(t) XOR g(s_(i−1)(t),s_(i−2)(t)).
+
+Let v_m be the first bit whose value differs between the singleton seed and time 2^m (infinity if there is no difference). This gives the exact classification of the eight labeled charts:
+
+| g(x,y) | Singleton clock |
+|---|---|
+| 0 | fixed, v_m=infinity |
+| x | Pascal, v_m=2^m |
+| y | spaced Pascal, v_m=2^(m+1) |
+| x XOR y | v_m=2^m |
+| x AND y | fixed, v_m=infinity |
+| x AND NOT y | two-cycle 1↔3; v_0=1 then infinity |
+| y AND NOT x | spaced Pascal, v_m=2^(m+1) |
+| x OR y | non-Pascal physical Rule 30, v_0=1,v_1=3, finite at every m |
+
+The linear cases follow by Frobenius: (I+aL+bL²)^(2^m)=I+aL^(2^m)+bL^(2^(m+1)). The AND rule leaves an isolated one alone. For x AND NOT y direct evaluation gives 1→3→1. For y AND NOT x the odd sites stay zero, then every even site follows the spaced Pascal update. The OR rule creates a new highest one exactly two positions beyond the old maximum at every tick, proving finite v_m; its first two pivots are literal checks and already separate it from the Pascal cases. No density, speed asymptotic or center-column statement follows.
+
+## Shared nonlinear structural rule
+
+All four nonlinear truth tables have g(x,y)=a x+b y+xy in F_2. For a seed with finite pivot k at horizon P=2^m, the difference on site k is constantly one and all lower differences are zero along the paired trajectories. The difference derivative at k+1 is therefore a+s_(k−1), instead of 1+s_(k−1) for OR. The constant vanishes when summing over even P. The same forced skipped site and [Pascal echo derivation](https://github.com/eliottcassidy2000/math/blob/e0baa8d18b8bb8c4a6d19c4ab5ae6f6b963b19e6/05-knowledge/results/euclid_rule30_right_rim_consecutive_pivot_obstruction_20261211.md) extend whenever the necessary pivots exist: during the descents, each weighted sum of a constant vanishes by the same period condition. Thus the nonlinear term, not the particular choice of linear terms, supplies the echo obstruction. It is the **singleton realization** of the tilt that distinguishes the four nonlinear gates here.
+
+The labels use one fixed Hamiltonian path; this is not a claim that the eight labeled choices form eight distinct unmarked isomorphism classes. It also does not identify the smaller n+2 tower with the two-wing instantaneous encoding.
