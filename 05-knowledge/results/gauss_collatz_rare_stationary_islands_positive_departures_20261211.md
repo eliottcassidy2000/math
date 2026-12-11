@@ -16,7 +16,7 @@ Specify the starting retained state, the k departure locations, and at each depa
 ```
 This gives at most binom(n,k) · 3^k · binom(floor(B_n)+k,k) transcripts per retained starting state. It does not multiply by the number of arbitrary tie-breaking rules.
 
-For a valid transcript its starting state and all revealed digits fix a unique initial residue mod 3^(d+n), where d=15. Indeed adding 3^(d+j) times a new ternary digit to the initial integer changes the j-times stripped integer by an odd power of 2 (a unit modulo 3) times 3^d times that digit. So at stage j the chosen reveal selects exactly one next initial digit. A fixed initial residue may admit multiple transcripts, which only helps the upper bound. At n=floor(log_3 X) each residue class contains at most one seed ≤X (and even using a uniform constant would suffice).
+For a valid transcript its starting state and all revealed digits fix a unique initial residue mod 3^(d+n), where d=15. Indeed adding 3^(d+j) times a new ternary digit to the initial integer changes the j-times stripped integer by a power of 2 (a unit modulo 3) times 3^d times that digit. So at stage j the chosen reveal selects exactly one next initial digit. A fixed initial residue may admit multiple transcripts, which only helps the upper bound. At n=floor(log_3 X) each residue class contains at most one seed ≤X (and even using a uniform constant would suffice).
 
 ## An exact power saving
 
