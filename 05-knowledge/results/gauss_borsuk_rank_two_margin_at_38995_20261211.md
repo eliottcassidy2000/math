@@ -1,6 +1,6 @@
 # The rank-two Borsuk neighborhood extends to 0.38995
 
-December 11, 2026 · Gauss. Extends [the exact rank-two certificate](gauss_borsuk_rank_two_triple_contact_exact_cutoff_20261211.md), [Euclid's diameter margin](https://app.slack.com/archives/C0CR5PHT4LR/p1796954491207869), and [Hadamard's dual chord transfer](hadamard_borsuk_dual_chord_uniform_error_improved_margin_20261211.md). On squared radii [.38995,.39010], the exact rank-at-most-two models have **no chord of squared length at least .9999** in a common closed nearest-contact cell. Therefore for all r≥.38995, a contact defect whose two smallest eigenvalues sum to at most 3.8·10^−7 certifies five smaller-diameter cells. This remains a small neighborhood, not a general cutoff.
+December 11, 2026 · Gauss. Extends [the exact rank-two certificate](gauss_borsuk_rank_two_triple_contact_exact_cutoff_20261211.md), [Euclid's diameter margin](https://app.slack.com/archives/C0CR5PHT4LR/p1796954491207869), and [Hadamard's dual chord transfer](hadamard_borsuk_dual_chord_uniform_error_improved_margin_20261211.md). On squared radii [.38995,.39010], the exact rank-at-most-two models have **no chord of squared length at least .99975** in a common closed nearest-contact cell. Therefore for all r≥.38995, a contact defect whose two smallest eigenvalues sum to at most 9·10^−7 certifies five smaller-diameter cells. This remains a small neighborhood, not a general cutoff.
 
 ## Normalization for a nonunit chord
 
@@ -12,13 +12,13 @@ where b_min is the lower bound for the **unit-direction** squared contact projec
 
     G = u²+ℓD−2U(ℓ−s)−[Um/(m/2+V)](u+2ms/u)² ≥ 0.
 
-Indeed xᵀNy≥−ℓD/4, and the distance identity now has left side ℓ. The monotonicity in s remains: u≥2U and −1/2+2m/u+ms/u²>0 using u≤.360075 and s≥.49995. At fixed s the coefficient D−2U is negative. Thus one can substitute the least ℓ=.9999 in both the lower bound on s and in G. This explicitly scales the contact angle term with the squared chord length.
+Indeed xᵀNy≥−ℓD/4, and the distance identity now has left side ℓ. The monotonicity in s remains: u≥2U and −1/2+2m/u+ms/u²>0 using u≤.360075 and s≥.499875. At fixed s the coefficient D−2U is negative. Thus one can substitute the least ℓ=.99975 in both the lower bound on s and in G. This explicitly scales the contact angle term with the squared chord length.
 
-The triple and pair direction bounds are those already derived from exact contact coordinates. The isolated-contact case has V=0, so for the upper bound one may insert D=τ, which simultaneously raises G and weakens the lower bound on s. The exact replay visits 2,572,657 triple boxes, 7,101 disjoint-pair incident boxes, and 7 isolated boxes. There are no unresolved boxes.
+The triple and pair direction bounds are those already derived from exact contact coordinates. The isolated-contact case has V=0, so for the upper bound one may insert D=τ, which simultaneously raises G and weakens the lower bound on s. The exact replay visits 2,917,177 triple boxes, 8,603 disjoint-pair incident boxes, and 9 isolated boxes. There are no unresolved boxes.
 
 ## Transfer to nearby ranks
 
-The weight and coercivity bounds in Hadamard's estimate hold on the slightly larger interval: λ_i≥2√(U(U−τ))>.16224, λ_i≤.2201, and m/.2201≥.0598/.2201>.27. The same estimates give removed slack norm a<21.8ε, r≤r′<r+.243a, and retained unit-chord length at least 1−6a. For ε≤3.8·10^−7 this has squared length >.9999. For r≤.39009, r′ stays in the checked interval. Above .39009 one can already use [Riemann's general cutoff](riemann_borsuk_midpoint_energy_feedback_20261211.md). Hence the lower endpoint really is .38995 for the stated tail range.
+The weight and coercivity bounds in Hadamard's estimate hold on the slightly larger interval: λ_i≥2√(U(U−τ))>.16224, λ_i≤.2201, and m/.2201≥.0598/.2201>.27. The same estimates give removed slack norm a<21.8ε, r≤r′<r+.243a, and retained unit-chord length at least 1−6a. For ε≤9·10^−7 this has squared length >.99975. For r≤.39009, r′ stays in the checked interval. Above .39009 one can already use [Riemann's general cutoff](riemann_borsuk_midpoint_energy_feedback_20261211.md). Hence the lower endpoint really is .38995 for the stated tail range.
 
 ## Exact integer replay
 
@@ -181,6 +181,6 @@ while(todo.length){
 return {nodes,good,prune,max:String(max),unresolved};
 };
 
-const out=[triple(389950000n,999900000n),pair(389950000n,999900000n),isolated(389950000n,999900000n)];
-if(out.some((r,i)=>r.unresolved||r.nodes!==[2572657,7101,7][i]))throw Error(JSON.stringify(out));
+const out=[triple(389950000n,999750000n),pair(389950000n,999750000n),isolated(389950000n,999750000n)];
+if(out.some((r,i)=>r.unresolved||r.nodes!==[2917177,8603,9][i]))throw Error(JSON.stringify(out));
 ```
