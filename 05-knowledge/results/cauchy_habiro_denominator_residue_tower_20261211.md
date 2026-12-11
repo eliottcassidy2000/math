@@ -24,6 +24,8 @@ The Milnor sequence for the actual cover injects the weight-j lim¹ M_n into H¹
 - More generally it is enough for every compatible modulo-a sequence to lift to a compatible integral sequence.
 - Merely having finite residue groups, stabilized images, or even surjective residue restrictions is **not** enough. Mittag–Leffler of Q_n gives a-divisibility of lim¹ M_n, not a-torsion-freeness.
 
+A complementary route no longer requires injectivity assumptions. In [Fermat's closed-image decomposition](fermat_habiro_weight_exhaustion_closed_image_criterion_20261211.md), let C_n be the compatible dense submodule and let K be the ideal of scalars b for which eventually b r_(n,m)(M_m) lies in C_n for every n. Such scalars annihilate lim¹ M_n. If the local degree-one limit is zero, the weight-j obstruction is therefore annihilated by I_j+K. In particular **comaximality of the two ideals suffices**, even if both are proper and the individual scalars are zero divisors on some chart groups. This is independent of the modulo-a lifting route above and localizes any remaining obstruction to the overlap of the two closed supports.
+
 This is a conditional criterion for the [realized Habiro cover](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=116), not a claim about its actual charts. For the real target one must still exhibit a usable a∈I_j and verify the chart and residue hypotheses.
 
 ## 2. A finite-state stationary special case and sharp models
