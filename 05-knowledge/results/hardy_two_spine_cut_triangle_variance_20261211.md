@@ -1,0 +1,22 @@
+# Two raw spine cuts retain 9/16 of the triangle fluctuation
+
+The [completion-rank histogram](hardy_unmarked_full_rank_histogram_self_averaging_20261211.md) loses the node signal. The raw central rectangles do not. Read the central cut bits of one or two uniform Hamilton spines of a uniform unmarked tournament, keeping the vertex labels aligned across cuts. Let X=√N Q, where Q is the [score-wedge readout](hardy_triangle_readout_after_tiling_self_averaging_20261211.md), the quadratic approximation to the normalized Hamilton count. Let Y sum only its wedge monomials whose **both edges** occur in the union of the observed central rectangles, with the same normalization.
+
+For one cut set α=1/4; for two set α=9/16. Then (X,Y) tends in law to a centered Gaussian pair with variances 2 and 2α and covariance 2α, so the residual X−Y is asymptotically independent of Y and takes the remaining 2(1−α) variance. The same holds replacing X by √N(H/μ−1). For fixed exogenous cuts in an independent-edge model, Y is the exact orthogonal projection onto all observed bits, not just the best linear combination of wedges. For the marked directed-spine experiment the projection of X differs from Y only by pinned-edge terms negligible in L². The removal of the size tilt here gives a joint law, not a uniform mean-square optimality theorem for arbitrary unbounded estimators under the unweighted law.
+
+## Counting visible wedges
+
+An edge across a cut is observed. For one cut, a vertex sees N/2+O(1) potential neighbors. For two cuts, classify each vertex by its two sides. Edges are unseen exactly within one of the four joint cells, so a vertex in a cell of size s sees N−s potential neighbors. Under independent permutation orders the four sizes are N/4+o(N) with probability tending to one. The bounded second moment of the overlap weight from the [two-spine nullity proof](hardy_spine_free_central_nullity_self_averaging_20261210.md) transfers this to two directed spine orders. Thus
+```
+sum_v binom(observed_degree(v),2) / [N·binom(N−1,2)]
+  → (1/2)² or (3/4)².
+```
+Distinct wedge monomials are orthogonal in the independent fair-edge law: each is a product of a distinct pair of unordered edge variables. Conditioning on raw observed bits kills exactly the unobserved wedge monomials. In particular the two-cut information is larger than the sum of the two individually visible fractions: cross terms between edges supplied by different cuts matter.
+
+## Gaussian comparison and pinned edges
+
+Fix balanced orders and work with independent edge bits except for the fixed directed path arcs. Removing the pinned-edge terms from either sum costs o(1) in L², uniformly in orders. The graph of pinned edges has maximum degree at most four. There are O(N) wedges with two pinned edges, and their total contribution at coefficient O(N^−3/2) is O(N^−1/2). Terms with one pin become linear in the unpinned edges; each edge receives only a bounded number of such terms, so their squared norm is O(N²·N^−3)=O(1/N). If desired, the same bound compares these reduced sums to the unpinned version by adding independent fair bits at the pinned positions.
+
+For any fixed linear combination of the two normalized statistics, the matrix of its multilinear quadratic form (in the independent-edge model) has row absolute sum O(N^−1/2): each edge is in O(N) wedges. The sum of squares of its entries is O(1). A single-variable Lindeberg comparison using the moment estimate of the triangle note replaces all signs by independent Gaussians with characteristic-function error O(N^−1). The Gaussian form diagonalizes as a sum of independent centered chi-square variables weighted by eigenvalues. The spectral norm is O(N^−1/2) by the row bound; the variance converges by the exact visible-wedge count. If the limiting variance is positive, Lyapunov follows from Σ|λ|³≤max|λ| Σλ²; otherwise the form vanishes in L². The joint normal limit follows by taking all linear combinations.
+
+Finally, switch from the one- or two-spine marked laws back to a uniform unmarked tournament with one or two independent uniform spines using the H or H² size-bias bounds. Variance constants above describe the limiting law. The Hamilton-count replacement also transfers in probability. This construction uses aligned raw rectangles, not just their ranks, and reads a fraction of the adjacencies rather than claiming a subquadratic recovery algorithm.
