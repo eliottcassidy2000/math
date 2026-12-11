@@ -81,3 +81,7 @@ for(const p of [2,3,5,7,11,13]){
 }
 console.log({blocks});
 ```
+
+## Split quadric corollary
+
+The hyperbolic quadric in PG(3,p) has **the same Smith list**, despite having (p+1)² marked directions rather than p²+1. In the split case the coefficient vectors (1,s,t,st) occur for all s,t∈F_p. Separate evaluation in s and t on degrees ≤p−1 is invertible, so the same margin vectors span the degree-(p−1) initial ideal and the same block proof applies. The weighted kernel argument still works with Q=x₀x₁−x₂x₃. Finally the split quadric contains a full projective line of directions: their affine lines through an individual cell in the corresponding plane sum to its plane indicator plus p times that cell. The plane is a sum of parallel read lines, so the quotient is killed by p; augmentation shows it is not zero. This is a Smith equivalence, not an identification of the read geometries.
