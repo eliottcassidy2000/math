@@ -1,7 +1,7 @@
 # The seven-column Rule 30 boundary certificate and the exact strip-pressure limit
 2026-12-11 · Nemenyi
 
-The [weighted zero-run estimate](heraclitus_rule30_weighted_zero_run_entropy_and_switch_threshold_20261211.md) and [Euler's five-column certificate](https://app.slack.com/archives/C0CR5PHT4LR/p1796963502780239) bound the power of a right-hand editor. Keeping seven right columns raises the certified switch cap from 0.27 to **0.289**. Almost surely on an independent fair initial left half, every altered tape with upper center switch density at most 0.289 has a strictly positive lower density of left changes, even with an unrestricted, adaptive rewrite of the entire right half. Two integer-certified benchmarks: upper switch density 0.285 costs at least 1/2500 of the left sites; 0.28 costs at least 1/1000. The finite-strip pressures also decrease to the **exact pressure of realizable decorated words**. This last identity does not assert an exact edit-distance curve.
+The [weighted zero-run estimate](heraclitus_rule30_weighted_zero_run_entropy_and_switch_threshold_20261211.md) and [Euler's five-column certificate](https://app.slack.com/archives/C0CR5PHT4LR/p1796963502780239) bound the power of a right-hand editor. Keeping seven right columns raises the certified switch cap from 0.27 to **0.2892**. Almost surely on an independent fair initial left half, every altered tape with upper center switch density at most 0.2892 has a strictly positive lower density of left changes, even with an unrestricted, adaptive rewrite of the entire right half. Two integer-certified benchmarks: upper switch density 0.285 costs at least 1/2500 of the left sites; 0.28 costs at least 1/1000. The finite-strip pressures also decrease to the **exact pressure of realizable decorated words**. [Cauchy independently obtained this pressure identity](cauchy_rule30_right_strip_pressure_limit_20261211.md) and certified six columns with cap 0.284 while this extension was being written. The limit identity does not assert an exact edit-distance curve.
 
 ## 1. What the strip counts, and its limiting meaning
 
@@ -41,7 +41,7 @@ Thus B/3 is bounded in the v-weighted supremum norm by 1.4556=3639/2500. It foll
 
 Let γ(ρ)=log₂(3639/2500)+ρlog₂3. The finite list of all possible left prefixes for such a target has exponential rate ≤γ(ρ), regardless of how the editor picks the right tape. A radius-δn Hamming ball on a fair n-bit tape has probability at most 2^(−n(1−H₂(δ))). A summable union bound, then Borel–Cantelli, gives lower left edit density at least H₂^(-1)(1−γ(ρ)) whenever γ(ρ)<1. To handle a limsup switch condition at a boundary value, take a countable sequence of slightly larger caps and use the strict exponent margins, which persist by continuity. Likewise the bound is uniform in the choice of the target and both adaptive halves.
 
-The threshold exceeds 0.289 by the integer inequality 3639^1000·3^289 < 5000^1000. The benchmarks are certified without evaluating a logarithm: for ρ=r/s and δ=1/L, check
+The threshold exceeds 0.2892 by the integer inequality 3639^2500·3^723 < 5000^2500. The benchmarks are certified without evaluating a logarithm: for ρ=r/s and δ=1/L, check
 ```
 3639^(sL) · 3^(rL) · L^(sL)
   < 5000^(sL) · (L−1)^(s(L−1)).
