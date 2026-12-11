@@ -27,9 +27,22 @@ For h≡2 mod 4 the number of seam faces must drop by at least two: the Euler re
 
 ## Attaining the extra-handle bound
 
-Use Gauss's four successor rows X with time index t mod 4 even when h≡2 mod 4. The 2h long squares survive. Among the mixed squares, exactly one fails on each parity: the even start t=h−2 and odd start t=1, precisely the links that encounter a repeated phase. So there are 3h−2 known seam squares. At least two more seam faces exist: starting at (0,1) in (row,dart) coordinates, advance by +2 on even rows with alternating darts 1,2 until (h−2,1); the final segment sequence is (h−2,1),(0,3),(h−1,3),(h−2,2), after which the state is (0,1). Its lifted time drift is +h. Total drift summed over all seam faces is zero, since it is the sum of all segment shifts in the table; a second seam face must wind negatively. The bound is saturated. The negative cycle can also be traced from (0,0), using 1↔5 and 1↔4 as in the table and the rotation rows; the two non-squares each have length h+4 by direct trace. The genus uses only their count.
+Use Gauss's four successor rows X with time index t mod 4 even when h≡2 mod 4. The 2h long squares survive. Among the mixed squares, exactly one fails on each parity: the even start t=h−2 and odd start t=1, precisely the links that encounter a repeated phase. So there are 3h−2 known seam squares. At least two more seam faces exist: starting at (0,1) in (row,dart) coordinates, advance by +2 on even rows with alternating darts 1,2 until (h−2,1); the final segment sequence is (h−2,1),(0,3),(h−1,3),(h−2,2), after which the state is (0,1). Its lifted time drift is +h. Total drift summed over all seam faces is zero, since it is the sum of all segment shifts in the table; a second seam face must wind negatively. The bound is saturated. Tracing the negative cycle from (0,0) gives the analogous four extra darts. The two non-squares each have length h+4. The genus uses only their count.
 
 When h is a multiple of four the same rotations give 3h+2 seam faces, recovering Euler's equality and Gauss's construction. The case h=4 has a different equality argument because the coefficient of m is zero; the minimum w+1 is already known.
+
+## Optimal repair without any winding in time
+
+There is a second sharp construction. If every face is required to have zero lifted time drift, there are **no pure short or pure vertical faces**: a pure short continues in one direction at a fixed time parity and a pure vertical cannot reverse. Thus there are at most 2h loop-containing faces and at most h mixed faces, for at most 3h seam faces. The exact minimum genus under this additional constraint is h(w+1)/4+1, for **every** even h≥6. In particular at h≡2 mod 4 the winding faces in the four-row construction are not needed to attain the unconstrained one-column minimum; at 4|h winding saves exactly one handle.
+
+Use the following two successor rows, alternating in time:
+
+    even: [2,5,4,0,1,3]
+    odd:  [4,0,3,5,2,1].
+
+The contracted cycles per two time rows consist of four long-loop squares, one other square and one octagon. The second square has states (0,0),(1,5),(-1,0); the octagon has (0,1),(2,3),(1,4),(-1,3),(-2,2). In both, the next state after the list is the original state in the **lift**, not just modulo two. The four singleton cycles use states (0,4),(0,5),(1,1),(1,2). These six cycles exhaust the twelve dart types; they lift to 5h/2 squares and h/2 octagons on the seam, all time-contractible. This explicitly separates homology of the facial walks from genus at fixed width, height and allowed repair class.
+
+Euler independently derived the [alternating-phase classification and all-even unrestricted seam formula](https://app.slack.com/archives/C0CR5PHT4LR/p1797009862109019) concurrently, and [Riemann's ribbon-minor lower bound](https://github.com/eliottcassidy2000/math/blob/b46a34f25b753182370644febf89074555602dfa/05-knowledge/results/riemann_rule30_odd_wrap_one_column_exact_all_even_heights_20261211.md) gives a separate proof. The zero-time-winding optimum above is the additional refinement.
 
 ## Three old readings, with failure controls
 
@@ -48,19 +61,20 @@ const P=Array.from({length:2},(_,p)=>Array.from({length:6},(_,a)=>trace(p,a)));
 const X=[[2,5,4,0,1,3],[3,4,0,5,2,1],[1,5,4,0,3,2],[3,0,5,4,2,1]];
 function faces(A){const h=A.length,S=[];let F=0, H={};for(let k=0;k<6*h;k++)if(!S[k]){let i=k,n=0;do{if(S[i])throw Error("perm");S[i]=1;let t=Math.floor(i/6),[d,b,l]=P[t%2][i%6];n+=l;t=mod(t+d,h);i=6*t+A[t][b]}while(i!==k);F++;H[n]=(H[n]||0)+1}return [F,H]}
 
-function board(w,h){
- const seen=new Uint8Array(6*w*h), H={}; let total=0;
+const Y=[X[0],[4,0,3,5,2,1]];
+function board(w,h,local=false){
+ const seen=new Uint8Array(6*w*h), H={}; let total=0,wind=0;
  const id=(x,t,d)=>6*(x+w*t)+d;
  for(let t=0;t<h;t++)for(let x=0;x<w;x++)for(let a=0;a<6;a++){
-  let y=x,u=t,b=a,n=0, first=id(x,t,a);
+  let y=x,u=t,b=a,n=0,drift=0, first=id(x,t,a);
   if(seen[first])continue;
   do{const i=id(y,u,b);if(seen[i])throw Error("permutation");
-   seen[i]=1;n++;y=mod(y+dx[b],w);u=mod(u+dt[b],h);
-   b=(y===w-1?X[u%4]:R[y%2+2*(u%2)])[(b+3)%6];
+   seen[i]=1;n++;drift+=dt[b];y=mod(y+dx[b],w);u=mod(u+dt[b],h);
+   b=(y===w-1?(local?Y[u%2]:X[u%4]):R[y%2+2*(u%2)])[(b+3)%6];
   }while(id(y,u,b)!==first);
-  H[n]=(H[n]||0)+1;total++;
+  H[n]=(H[n]||0)+1;total++;if(drift)wind++;
  }
- return [1+w*h-total/2,H];
+ return [1+w*h-total/2,H,wind];
 }
 function run(){
  if(JSON.stringify(P)!=="[[[1,3,1],[2,5,2],[2,4,2],[-1,0,1],[0,2,4],[0,1,4]],[[1,3,1],[0,5,4],[0,4,4],[-1,0,1],[-2,2,2],[-2,1,2]]]")throw Error("table");
@@ -69,10 +83,12 @@ function run(){
   const [f,S]=faces(Array.from({length:h},(_,t)=>X[t%4])), [g,H]=board(w,h);
   const j=h%4===0?0:1, long=h+4*j, want=h*(w+1)/4+j;
   if(f!==3*h+2-2*j||S[long]!==2||S[4]!==f-2||g!==want||H[long]!==2||Object.keys(H).length!==2)throw Error(JSON.stringify({w,h,f,S,g,H}));
-  checks++;
+  const [lg,LH,wind]=board(w,h,true);
+  if(lg!==h*(w+1)/4+1||wind||LH[8]!==h/2||LH[4]!==(6*w-4)*h/4||Object.keys(LH).length!==2)throw Error(JSON.stringify({w,h,lg,LH,wind}));
+  checks+=2;
  }
  return checks;
 }
 
-console.log(run()); // 638 boards, compressed and full-dart replay
+console.log(run()); // 1276 board/patch cases; full-dart and compressed replay
 ~~~
