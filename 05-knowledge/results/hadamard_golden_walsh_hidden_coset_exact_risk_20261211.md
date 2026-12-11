@@ -1,0 +1,21 @@
+# An exact conditional uncertainty law for hidden Walsh cosets
+
+This concerns the limiting uniform cut simplex of golden phase allocations, not exact finite divisor comparisons. Write M for the number of cut bins and identify their labels with a finite binary group G. Let W be uniform on the simplex on G. Every nonconstant Walsh coefficient is T_χ=Σ W_z χ(z).
+
+**Theorem.** Reveal every Walsh reading except a nontrivial affine coset aH of the character group, where H is a subgroup of size g and a is not in H. The conditional law of the missing g coefficients becomes a product of uniform intervals after a g-dimensional Walsh transform. The interval widths, divided by 2g, have Dirichlet distribution with g parameters 2 and one residual parameter M−2g (omit the residual when it is zero). The expected conditional covariance in the original missing coefficient frame is exactly
+
+    2g / [M(M+1)] · Id_g.
+
+In particular, for four phases there are eight bins, six pair reads, and one hidden four-way parity. The Bayes mean-square error is **1/36**. In the direct two-minima calculation, survival (1−u−v)^7 gives a sum distributed as Beta(2,6), not Beta(2,7). The interval computation itself is unchanged.
+
+**Proof.** The group of labels can be partitioned into 2g classes indexed by a sign ε=a(z) and by the restrictions z|H, denoted b. All classes have size M/(2g) by character orthogonality, because a is independent of H. Vary only the hidden coefficients by ΔT_(aχ), χ∈H. In the inverse Walsh formula the effect on each cell in class (b,ε) is
+
+    M ΔW_z = ε X_b,    X_b = Σ_(χ∈H) ΔT_(aχ) χ(b).
+
+All positivity constraints in a class reduce to its minimal W value m_(b,ε). Thus in the X frame the fiber is a box: X_b ranges independently from −M m_(b,+) to M m_(b,−), when centered at the original sample. This is a linear change of coordinates and the starting simplex has constant density, so the conditional law is uniform in that box. Translating the fiber origin has no effect on its widths or covariance.
+
+Now define B_(b,ε)=(M/(2g))m_(b,ε). The joint survival event B_j≥u_j translates the original simplex by a known mass Σu_j, leaving a smaller simplex of volume proportional to (1−Σu_j)^(M−1). This is exactly the survival law of the first 2g coordinates of Dirichlet(1,…,1,M−2g). Add each pair of minima to get the claimed Dirichlet(2,…,2,M−2g) law for the normalized widths. A single unscaled width therefore has mean square (2g)²·6/[M(M+1)]. Conditional variance of its uniform coordinate is width²/12. Applying the inverse Walsh transform on H averages these variances with squared coefficients 1/g²; the averaged off-diagonal terms cancel by orthogonality. This yields 2g/[M(M+1)] on each missing coordinate. For g=1 and M=8 that gives 2/(8·9)=1/36.
+
+**Interpretation.** Any two distinct unread nonconstant Walsh characters form such a coset of size two. With M cells their individual loss is 4/[M(M+1)], exactly double the one-missing-character loss. When g=M/2, observing all other characters does not improve the mean-square prediction of any missing character: the conditional risk equals its unconditional variance 1/(M+1), although the widths themselves remain observed-dependent. The result exposes a quantitative geometry of coarse reads; it does not replace the `gcd` divisor atoms that recover exact finite arithmetic phases.
+
+Replay: `03-artifacts/scripts/hadamard_golden_walsh_hidden_coset_replay_20261211.js`. Deterministic-seed volume simulation is a sanity check, not used by the proof.
