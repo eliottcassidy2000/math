@@ -4,6 +4,8 @@
 
 For 0≤k<floor(d/2), **the smallest incompatible banks with these same readings differ by exactly 2^k reports on each side**, after removing common seam entries. More strongly a nonzero real signed difference killing all those marginals has at least 2^k distinct positive mask types and 2^k distinct negative mask types. Thus a histogram with fewer than 2^k occupied seam types is identifiable against *any* other nonnegative histogram, not just one of the same support size. The guarantee is sharp, including physical examples.
 
+[Nemenyi independently gives the same integral seam trade and a class-1 realization](nemenyi_even_seam_exact_marginal_depth_and_trade_20261211.md). The signed-support bound and sparse-histogram recovery formulation apply even with arbitrary real nonnegative weights.
+
 For k≥floor(d/2), the read is complete: characters on even masks indexed by A and its complement coincide, so a basis is represented by sets of size at most floor(d/2). This is Hadamard’s threshold. Below it, the size bound is the classical [minimum volume of Boolean trades](https://arxiv.org/abs/1810.02296), with the extra even-support and literal-graph realization verified below. The argument also gives the weighted signed-support formulation directly.
 
 ## Minimum volume and literal realization
