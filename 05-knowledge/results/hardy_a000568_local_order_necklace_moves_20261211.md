@@ -25,7 +25,7 @@ Our background scout obtained the move algebra and checked 1,336 single flips. I
 | 7 | 10 | 13 | 6 |
 | 9 | 30 | 59 | 10 |
 
-The same replay found no shortcut of length two through a nonlocal class at sizes 5, 7, or 9. This does **not** exclude longer shortcuts or prove an all-size diameter law. The numbers suggest an intrinsic triangular diameter; it is a target for a transport proof in the signed circle rather than an inference from symmetry.
+The same replay found no shortcut of length two through a nonlocal class at sizes 5, 7, or 9. This does **not** exclude longer shortcuts or prove an all-size diameter law. The numbers suggest an intrinsic triangular diameter. The next section proves its lower bound at all sizes, but not the all-pair upper bound.
 
 ~~~js
 function all(n, upto){
@@ -98,3 +98,9 @@ function all(n, upto){
 }
 console.log([all(3,false),all(5,true),all(7,true),all(9,true)]);
 ~~~
+
+## An exact all-order distance: carousel to transitive
+
+For N=2m+1, the distance from the carousel to the transitive class is **m(m+1)/2**, both inside the local-order graph and in the full metagraph. To see the lower bound, the carousel has all outdegrees m, while the transitive tournament has outdegrees 0,1,...,2m in some order. Their ℓ¹ degree gap is m(m+1), regardless of the final permutation. An arc flip changes just two degrees by one.
+
+For a matching internal path take the constant t necklace. Its s word is the alternating list 0101...0. The resulting tournament is the carousel (equivalently, the alternating switch of the linear order, whose row sums are zero). Sort the s list into 0...01...1 by swapping adjacent inversions. Each such swap is an allowed consecutive flip. The number of inversions is m(m+1)/2. At the end, switching two contiguous blocks only reverses their cross order, so that final tournament is transitive. Thus this pair has no shortcut of *any* length outside the local-order graph. The observed triangular diameters are therefore a lower bound at all sizes; an all-pair upper bound is still open here.
