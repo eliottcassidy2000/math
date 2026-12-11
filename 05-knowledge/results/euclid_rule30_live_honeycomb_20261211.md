@@ -136,3 +136,13 @@ dfs("0",[[0,0],U[0]]);return {L,total,valid};}
 console.log(check(4));
 console.log(check(5));
 ```
+
+## Integral cycle arithmetic after the torus double switch
+
+In the marked symmetric double-switch situation, a subdivided K₃,₃ appears with row lengths a,b,c. Each edge incident to left vertex i has the same subdivision length, respectively a,b,c. Let D=ab+ac+bc and d=gcd(a,b,c). The critical group of the finite undirected graph is
+`Z/d ⊕ Z/(3d) ⊕ Z/(D/d) ⊕ Z/(3D/d),`
+with the convention that Z/1 is trivial. These direct factors are not claimed to be ordered invariant factors. In particular the spanning-tree count is 9D². For row lengths (3,1,4) and (4,1,7), the counts are 3249 and 13689, respectively.
+
+Every integer flow on the subdivision is constant along each edge chain, so it is a 3-by-3 integer matrix with zero row and column sums. Its upper left 2-by-2 entries are free, giving an integral basis (e_i−e₃)⊗(e_j−e₃). Its physical squared norm weights the three left rows by a,b,c; hence the Gram matrix is U⊗V with U=[[a+c,c],[c,b+c]] and V=[[2,1],[1,2]]. Smith reduction of U gives d,D/d, and for V gives 1,3. Tensoring the unimodular transformations is still unimodular. The [integral-flow lattice theorem](https://www.numdam.org/item/BSMF_1997__125_2_167_0/) identifies its discriminant group with the graph critical group, whose cardinality is the number of spanning trees. The original theta quotient with three path lengths r,s,t has just the U factor with those lengths substituted.
+
+The same proof handles any complete bipartite template with row-controlled lengths. For K_{m,n}, let the left row lengths be a_1,…,a_m, and set U=diag(a_1,…,a_(m−1))+a_m J, V=I_(n−1)+J. The Gram is U⊗V; if U has Smith entries s_i, the critical group has n−2 copies of each Z/s_i and one Z/(n s_i). For 1≤j≤m−2 the jth determinantal divisor of U is the gcd of all products of j different a_i. An off-principal nonzero minor with j−1 common indices gives a_m times the product on the intersection (up to sign); each such product occurs because two distinct indices remain. Principal minors are the product of those j diagonal lengths plus a_m times the sum of products omitting one. Subtracting the off-principal minors generates the products not containing a_m. The final divisor is det U=Σ_i ∏_(l≠i) a_l. This calculation is for undirected flow arithmetic, not a Hamiltonian-path count.
