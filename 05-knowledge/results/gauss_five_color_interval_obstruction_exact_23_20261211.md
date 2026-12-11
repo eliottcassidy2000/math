@@ -138,3 +138,5 @@ if out=='sat':
     print(ev(ctx,b'(get-model)').decode())
 
 ```
+
+[Hadamard independently obtained the same threshold](https://github.com/eliottcassidy2000/math/commit/7a3ad02869a769b56c59d36e93b2365b9c73b6d1) with a different symmetry reduction: orbit representatives of the six-vertex core, rather than anchoring a specific unbalanced triangle as here. Their uncovered-row count is taken in that different normalization.
