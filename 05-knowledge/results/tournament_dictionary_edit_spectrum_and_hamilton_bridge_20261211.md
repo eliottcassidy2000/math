@@ -233,3 +233,7 @@ for(let n=1;n<=5;n++){
 ### Physical cuff fault budget after switching
 
 [Pair/triple erasure theorem](ramanujan_physical_switching_cuff_erasure_pairs_and_triples_20261211.md). In the labelled cographic switching cube, a physical cuff spanned by two or three raw edges gives a Plücker test, and an erased span is detected by an alternating form supported on cycles. All marked edge-pairs need eight erasures to fail (a diamond); all marked edge-triples need sixteen (a K4). At K5 deduplicating equal triple spans reduces the threshold to fourteen (two stars). The operation is deletion of observed cuffs, not deleting tournament vertices or arcs. The distinction between physical labels and equal projected spans matters to robustness; neither bank is the full Grassmannian bank or an ordinary A000568 edit neighborhood.
+
+### Exact directed seam thresholds for equal-order 3/4 fractal children
+
+[Two secant bands and exact motif thresholds](ramanujan_equal_order_fractal_triangle_seam_exact_observer_thresholds_20261211.md). With three distinct equal-order children from the uniform C3/S4 recursive family, reversing only the outer directed triangle first changes a directed induced motif at seven vertices and a strong one at eight. Both differences read the same nonzero child determinant. Equal order converts the corrected-density two-band proof into a statement about ordinary unlabelled motif counts. Repeated children make reversal an isomorphism; merging a motif with its converse loses the direction; arbitrary child families can delay detection further.
