@@ -3,6 +3,8 @@
 
 [Heraclitus's one-flip theorem](https://github.com/eliottcassidy2000/math/commit/10770b74de806e0fa32eaf5382eb78ef13b72ae6) guarantees an improving bridge on every nonstrong tournament. In fact **every** arc from its first strong component to its last is strictly improving after reversal. The whole labeled table of Hamilton-path gains has rank at most two and is rank at most one if there are at least three components. All gains below also hold for their projected blue edges in the merged metagraph; different labeled flips need not yield different quotient neighbors.
 
+[Hardy’s concurrent unmarked factorization](https://github.com/eliottcassidy2000/math/commit/d24f556dcf997832da5b44652d49642f240c2e92) independently obtained the average. The endpoint-marked factorization below refines it into the exact table, gives the cycle table, and gives lower bounds for **every** entry instead of the best entry.
+
 ## Color the two pieces of a path
 
 Let C₁,…,Cₖ be the strong components in forward order, k≥2, and n≥3. Write H_i for the number of Hamilton paths in C_i, and H=∏H_i for the original count. Write S_U(x), F_U(x) for numbers of Hamilton paths in U starting or finishing at x. Take the unmarked empty path count to be one. Let
@@ -30,7 +32,7 @@ k≥3:                      H_after/H ≥ 1 + ∏_{1<i<k} (|C_i|+1)
 k=2, neither singleton:   H_after/H ≥ 7/4
 k=2, one singleton:       H_after/H ≥ 3/2
 ```
-The two-component factors are lower bounds, not claimed sharp. If the input is transitive, every component is a singleton; the exact response to reversing its outer arc is 1+2^(n−2) Hamilton paths and one Hamilton cycle. The two-component average gain also has a closed form: [ (P(C₁)−H₁)(P(C₂)−H₂)−H ]/(n₁n₂), because each nonempty marked subpath has just one starting or finishing endpoint. For larger k multiply the numerator's endpoint product by B and omit the loss.
+In particular the ratio is at least 3 for every outer flip when k≥3. The two-component factors are lower bounds, not claimed sharp. If the input is transitive, every component is a singleton; the exact response to reversing its outer arc is 1+2^(n−2) Hamilton paths and one Hamilton cycle. The two-component average gain also has a closed form: [ (P(C₁)−H₁)(P(C₂)−H₂)−H ]/(n₁n₂), because each nonempty marked subpath has just one starting or finishing endpoint. For larger k multiply the numerator's endpoint product by B and omit the loss.
 
 The component split comes from the archive's [five-term two-path-cover formula for vertex gluing](https://github.com/eliottcassidy2000/math/commit/88b91f2f86576317d45b79dc26cf1e9cf1ddfa2a) and [opposite chain insertions](https://github.com/eliottcassidy2000/math/commit/4a8b6d81eae44e182a86f8cd7e9a3a8b53bd455d). Here the backward arc forces two monotone pieces, so retaining both gives products instead of only an average. The rank formula concerns a local labeled response, not the rank of the adjacency or transition matrix of the metagraph; no exact Chan–Pak address or convergence of the Collatz map follows.
 
