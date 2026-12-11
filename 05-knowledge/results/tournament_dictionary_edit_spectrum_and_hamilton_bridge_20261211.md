@@ -201,3 +201,7 @@ for(let n=1;n<=5;n++){
 ### Additive-color Hamilton charges and the integral parity defect
 
 - [Integral Hamilton charge readout](tournament_dictionary_integral_hamilton_charge_readout_20261211.md): keeping each labelled signed closed-word charge gives the whole additive gauge class at odd order. At even order the integer cycle lattice loses exactly one index-two direction; all palette two-torsion on that direction is recovered by a single triangle. This is not a result for directed cycles of a fixed ordinary tournament or unmarked histograms. Reopens S67k's length-factorization question: the first mixed log coefficient counts intersecting odd cycles with a minus sign.
+
+### Reversed cyclic overlap and the cubic thickening
+
+- [Equal-power cubic overlap on a composite clock](ramanujan_composite_clock_equal_power_cubic_overlap_20261211.md): opposite shifts modulo three give exactly the m-fold cubic thickening at equal read depth; the underlying additive splitting hides a nonsplit ring extension. Unequal depths can distinguish the two residue branches. Away from three, the first ramified Smith window is priced by an Eisenstein uniformizer of degree ℓ−1. This uses the same marked labels for both reads, not two unmarked Paley classes.
