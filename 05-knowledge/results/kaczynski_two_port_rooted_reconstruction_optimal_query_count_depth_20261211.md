@@ -1,0 +1,17 @@
+# Rooted two-port reconstruction has exact query count and depth
+
+2026-12-11. Sharpens [Euler's one-anchor reconstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1797000495203819) for the [two-port imbalance cumulants](https://github.com/eliottcassidy2000/math/commit/2e82aa40e8d5083a2464c234360da8c959773d2d). It uses only zero/nonzero answers, not magnitudes.
+
+In a connected simple labeled graph on n vertices with specified root r, a query gives the yes/no of a Hamilton path from r to v in the subgraph induced by a chosen vertex set S containing r,v. Then adaptive reconstruction takes at most binom(n,2) queries. This is exactly optimal in the worst case for all sufficiently large n. If the graph has root eccentricity d, all queries use at most d+2 vertices (or n, whichever is smaller). For each d≥1, some pair of connected graphs of root eccentricity d cannot be distinguished at depth d+1, even with arbitrarily many adaptive queries at that depth or with their exact cumulant values. Here depth counts vertices, not edges.
+
+## One pass along breadth-first layers
+
+Initialize r with path P_r consisting of r alone and distance zero. Process discovered vertices in nondecreasing distance, as in breadth-first search. For each processed vertex u and each v not yet processed (v≠u), query P_u∪{v} with endpoint v, skipping any already queried unordered pair. Whenever a positive read discovers v for the first time, store the appended path P_v=P_u followed by v.
+
+Inductively, at the start of processing distance j all vertices at distance at most j have been found, and every undiscovered vertex has distance at least j+1. If v is not yet processed, the path P_u therefore does not already contain v, and its vertices preceding u have distances 0,...,j−1. The only possible neighbor of u among that earlier path is its predecessor: an edge skipping a level contradicts the known shortest distance. In the queried path, u is internal unless u=r, so its second neighbor must be v. A positive query is exactly the edge uv; conversely that edge appends v to P_u. At u=r the direct pair test is immediate. This verifies the BFS discovery invariant and all edge decisions in the same pass. Every unordered pair is queried exactly once when its first endpoint is processed, and no query is deeper than j+2.
+
+## Sharpness
+
+There are (1−o(1))2^binom(n,2) connected labeled graphs. For example, under uniform independent edges the probability of any empty nontrivial cut is at most sum_(1≤k≤n/2) binom(n,k) 2^(−k(n−k))=o(1). A binary adaptive decision tree of worst depth q has at most 2^q leaves, so q≥binom(n,2) once more than half the labeled graphs are connected. This lower bound applies to the yes/no interface; exact-value queries may carry more information.
+
+For the depth bound, attach two leaves u,v to the end of a path of d−1 edges starting at r, and compare no edge uv with that single additional edge. Both root eccentricities are d. Any simple path starting at r and using uv has at least d+1 edges, hence d+2 vertices. An induced Hamilton path query of smaller depth has exactly the same set of admissible paths, so even its full count cannot distinguish the graphs. The ordinary two-port cumulant has the same fixed multiplier at that query size, so its exact read cannot distinguish them either. Thus the extra level above the farthest root reach is sometimes essential to read a same-layer adjacency.
