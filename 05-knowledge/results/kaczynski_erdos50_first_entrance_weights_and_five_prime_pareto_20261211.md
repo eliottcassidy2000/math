@@ -44,13 +44,12 @@ In each row the reciprocal selected weight is A=M/4, where M=4A. For each admiss
 | 65551 | 286392317 | −45 | 410102799047065615 |
 | 929 (prefix 5,17,353) | 83623937 | +1 | 2330987557377365 |
 
-The raw sum Σ 4/M over all 285 is about 6.55699219164154e−16; the single unit-detour entrance carries about 87.2% of it. Raw means before any vacancy factors; the local-law formula uses the distinct exit thresholds, which can change weight order. The detour lands on the upper boundary and has positive slack, not on the zero-slack lower boundary.
+The raw sum Σ 4/M over all 285 is about 6.55698991881948e−16; the single unit-detour entrance carries about 87.2% of it. Raw means before any vacancy factors; the local-law formula uses the distinct exit thresholds, which can change weight order. The detour lands on the upper boundary and has positive slack, not on the zero-slack lower boundary.
 
 For the finite search, p=2 or 3 would already land below the band. At a prefix with D=M−3B, D> B/B0, and r slots remaining, union-bounding the remaining multiplicative loss by r/p gives p≤r M B0/(D B0−B). A below-band prefix can never return. For the last prime the exact interval is M B0/(D B0+B) ≤ p ≤ M B0/(D B0−B), since its signed gap is (Dp−M)/(4Bp). Search successively at depths 1 through 5, so the condition "no shorter prefix inside" is checked, not assumed. All candidate primes are below 4294969934 and exactly certified by trial division. All comparisons and moment coordinates use BigInt.
 
 ~~~js
 const A0=6992962672132096n, B0=(A0-1n)/3n; // 4 eps = 1/B0
-const smPrimes=[2,3];
 function isPrime(n){if(n<2n)return false;if(n%2n===0n)return n===2n;const v=Number(n);if(!Number.isSafeInteger(v))throw Error("bound not safe "+n);
 for(let p=3;p*p<=v;p+=2)if(v%p===0)return v===p;return true;}
 const stats=[]; const landing=[];let depth=0, maxPrime=0n;
