@@ -113,3 +113,24 @@ Split the ordered pool after its first half of reciprocal mass. With probability
 This is because among the pool primes at most \(R\), precisely those in \(q\) must be present for it to be the product of the \(r_j\) smallest divisors from the pool. The excluded reciprocal mass in the first half is at least \(\lambda_j/2-o(1)\), since the \(r_j\) selected primes have total reciprocal at most \(r_j/\lambda_j^{10}\). Thus \(\log(1/(q e_q^{(j)}))\gg\lambda_j\) on cells of combined mass \(\gg1/\lambda_j\). Disjointness of the prime pools gives the exact global factor \(e_q=e_q^{(j)}\prod_{i<j}(1-\beta_i)\). It is bounded below relative to \(e_q^{(j)}\) and can only increase the compression logarithm. Therefore each stage contributes a positive absolute amount to the entropy sum, proving divergence.
 
 In particular the weighted condition (3) cannot be inferred just from small Haar mass and primitivity. The example's zero-center union still has logarithmic density by Davenport–Erdős.
+
+
+## 6. The entropy-divergent example is regular at every shift
+
+In fact the example in Section 5 has **natural** density equal to Haar uniformly in its coherent center. This remains true with independent centers in different stages and arbitrary subsets of the stage generators (using the corresponding Haar union). Thus the entropy condition is not necessary even for uniform natural convergence. The extra structure here is the rank threshold within a pool.
+
+At cutoff \(X\), a hit from stage \(j\) requires \(r=r_j\) specified distinct pool primes whose product is \(\le X\). Put \(\lambda=\lambda_j\), \(s=\sqrt{\lambda\log\lambda}\), \(L=\lfloor s/4\rfloor\), and \(y=X^{1/L}\), taking \(j\) large enough that \(L\ge4\). At most \(L\) primes in any such product can exceed \(y\). Hence at least \(R=r-L\) of the marked congruences at pool primes \(\le y\) hold at the hit. Let \(T_X(x)\) count how many hold and take \(h=\lfloor L/4\rfloor\). Exact CRT modulo each subset product gives
+\[
+ \frac1X\sum_{x\le X}\binom{T_X(x)}h
+ \le \frac{(\lambda+O(\lambda^{-10}))^h}{h!}
+       +\frac{y^h}{X}.
+\]
+The error is uniform over the specified prime residues: each subset has one congruence and there are at most \(y^h\) subsets. On a stage hit the left summand is at least \(\binom Rh\). Dividing gives a normalized stage count of at most
+\[
+ \frac{(\lambda+O(\lambda^{-10}))^h}{(R)_h}
+       +X^{-3/4}
+ \ll \lambda^{-c}+X^{-3/4}
+\]
+for an absolute \(c>0\), since \(R-h+1\ge\lambda+s/2\) for all large stages and \(h\asymp s\). This bound also covers any chosen subfamily. No independence between actual different stages is required. At most \(O(\log\log(3X))\) stages are active: already every stage-\(j\) modulus exceeds \((\lambda_j^{10})^{r_j}\). Summing the stage count over all sufficiently late \(j\), using geometric \(\lambda_j\), bounds the upper natural tail uniformly by a quantity tending to zero. Finite-prefix periodicity and the summable Haar footprints from Section 5 prove the uniform equality.
+
+Thus a proof beyond the moment criterion can sometimes use rare **finite-rank occupancy** instead of controlling compression of individual first cells. The argument only bounds stages made from a designated pool and a sufficiently high required rank; no such structure is shown for arbitrary coherent sieves.
