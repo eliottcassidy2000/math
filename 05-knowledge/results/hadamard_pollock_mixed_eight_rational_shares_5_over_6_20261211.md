@@ -1,0 +1,19 @@
+# Rational limiting tangent: mixed Platonic eights at the 5/6 scale for density one
+
+December 11, 2026. In the [rational-tangent line method](hadamard_pollock_mixed_eight_rational_tangent_13_over_15_20261211.md), let \(G_3,H_3\) denote the positive leading coefficients of the two singleton cubics. If
+\[
+                 G_3^{1/3}\beta^{2/3}/(H_3^{1/3}\gamma^{2/3})\in\mathbb Q ,
+\]
+then exact eight-term mixed representations for a density-one set of targets have deviations \(O(N^{5/6}(\log N)^{1/2+\eta})\) from the prescribed shares, for every \(\eta>0\). This includes equal singleton shares from the same family, and suitably chosen singleton shares for every pair of different families. The pointwise certificate is unchanged. The generic-irrational result remains \(13/15\).
+
+## Fixed rational direction, not pointwise rational tangency
+
+Take \(h=X^{1/2}(\log X)^{1/2+\eta}\), \(j=h^2/X\), and use the same moving real singleton centres as in the preceding proof. The exact real slope at each biased centre is its limiting slope plus \(O(h/X)\): the two cubic derivatives have relative perturbations \(O(h/X)\) as their arguments vary by \(O(h)\) near the real share roots, and the lower-degree terms contribute \(O(1/X)\). Along a line in the fixed rational limiting direction a tangential displacement \(O(h)\) therefore contributes normal error \(O(h^2/X)=O(j)\). Taking a sufficiently small fixed segment and the same two parallel starting points avoids constant cubic reduction modulo \(p\). The residue image per prime now has \(\gg h\) elements, rather than \(\gg\sqrt{hj}\). In particular if \(\beta/\gamma=(H_3/G_3)^{1/2}\), the limiting slope is simply \(-1\), regardless of whether the singleton families agree.
+
+## Read the prime theorem only in the needed blocks
+
+Let the dyadic range be \(N\asymp X^3\), use the same \(X,h,j\) throughout it, and divide it into blocks of length \(\asymp Xh^2\). Across block starts the pair share root \(U\) moves monotonically in steps \(\asymp (Xh^2)/X^2=j\). A fixed local choice of prime progression puts the prime centres in an interval of length \(c h\) with left endpoint affine in \(U\) and derivative bounded away from zero. There are finitely many classes and at most three affine changes (\(p=m,3m+1,m/3\)).
+
+Apply [Koukoulopoulos, Primes in short arithmetic progressions, Theorem 1.1](https://dms.umontreal.ca/~koukoulo/documents/publications/shortaps.pdf), with a fixed modulus cap containing all these choices and the available zero-density exponent \(12/5+\varepsilon\). For each such affine change, a thinner interval of fixed length \(c'h\), \(0<c'<c\), contains \(\gg h/\log X\) primes in every fixed reduced class for all but \(o(X)\) real starting positions at size \(X\). This follows by Markov's inequality from the integrated \(L^1\) bound; the half-power length is far above the required \(X^{1/6+\varepsilon'}\). To avoid sampling an exceptional set at a discontinuous discrete set of centres, allow the left endpoint of the thinner interval to vary over a disjoint interval of length \(\gg j\) near the left endpoint associated with each block, while keeping it contained in that block's original prime window. This is possible since \(j=o(h)\) and the affine endpoints are spaced \(\asymp j\). A block with too few primes in the larger window then consumes a disjoint piece of size \(\gg j\) of the continuous exceptional set. Therefore only \(o(X/j)\) blocks fail, discarding \(o(X^3)\) targets in the dyadic range.
+
+For every remaining block the mean modular hit count is \(\mu\gg h^2/(X\log X)\gg(\log X)^{2\eta}\); the large sieve leaves \(O((L+X^2)/\mu)=o(L)\) failures since \(L\asymp Xh^2\gg X^2\). Thus the whole density-one argument works unchanged. Substituting \(X=N^{1/3}\) gives \(X^2h=O(N^{5/6}(\log N)^{1/2+\eta})\). The use of short intervals is an averaged prime statement, not a claimed pointwise theorem at square-root length.
