@@ -1,6 +1,6 @@
 # Erdős #11: preserve the compatible ordinary rows before multiplying the CRT survivors
 
-December 11, 2026. [Shannon's independent-prime-family certificate](shannon_erdos11_independent_prime_order_families_20261211.md) bounds the density of exceptional odd integers by \(10^{-3825}\). Keeping the ordinary rows inside their actual core phases, and retaining prime powers in the outside-prime families, lowers the bound to **\(10^{-4006}\)** with the same external number-theoretic inputs. This does not exclude individual exceptions.
+December 11, 2026. [Shannon's independent-prime-family certificate](shannon_erdos11_independent_prime_order_families_20261211.md) bounds the density of exceptional odd integers by \(10^{-3825}\). Keeping the ordinary rows inside their actual core phases, and retaining prime powers in the outside-prime families, lowers the fixed-bank bound to \(10^{-4006}\) (and the adaptive variant below to **\(10^{-4104}\)**) with the same external number-theoretic inputs. This does not exclude individual exceptions.
 
 ## Separate ordinary rows that do and do not touch the outside prime clocks
 
@@ -33,3 +33,9 @@ The first ordinary family therefore receives the overlap discount \(c C_0\); pay
 All multipliers are at most one in the replay, so the expectations in Shannon's independent distinct-row moment remain bounded by \(\rho/p^2\). The lowered individual special caps and the new threshold enter the same slot product. The tail check compares the last used cap to \(1/1001\), which bounds every omitted order above 1000 without requiring it to be special. The final integer inequalities cover all 2,392 profiles, using 245–258 factors per profile and 162 exterior prime groups; the floating logs select product lengths but are not used in the proof.
 
 [Complete integer replay](../../04-computation/experiments/slack_seminar_erdos11_core_conditioned_prime_power_density_20261211.js).
+
+## Adaptive prime-power banks: \(10^{-4104}\)
+
+[Gauss's concurrent \(10^{-4037}\) method](https://github.com/eliottcassidy2000/math/commit/f756b1e24c26961416ac332a0b775fb6051898af) selects a different bank for each \(q\), rather than one fixed list of core divisors. It combines with the conditioning above. For each \(q>13\) prime, scan **all** orders \(t=gq^j\le1000\), where \(g=\gcd(t,L)\) and \(\varphi(t)+1\ge105\), in increasing order. Keep an order if the sum of \(s_t/q^j\) in the bank remains at most \(1/5\). Since \(q^3>1000\), the capacity test uses exact integers with denominator \(q^2\). This is the only change to group selection, and the ordinary-row split uses the set of primes actually selected.
+
+The [combined exact replay](../../04-computation/experiments/slack_seminar_erdos11_adaptive_conditioned_density_20261211.js) certifies **upper density below \(10^{-4104}\)** on the same arithmetic inputs. All 2,392 profiles pass, with lengths from 251 to 264 and 162 independent coordinates. The worst diagnostic floating exponent is about 4104.5012; the proof uses no floating comparison in the final inequality. This supersedes the fixed-bank numerical bound above.
