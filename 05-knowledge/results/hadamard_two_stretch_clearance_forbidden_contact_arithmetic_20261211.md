@@ -37,3 +37,24 @@ for(let n=3;n<=240;n++)for(let r=1;r<n;r++){
 }
 console.log(checks);
 ~~~
+
+## The largest surcharge at fixed total width
+
+The exact worst surcharge over \(r+s=n\), for \(n\ge4\), is
+\[
+ \max_{1\le r<n}\operatorname{dist}(-1,r)=
+ \begin{cases}
+ n/2+1, & n\ \text{even},\\
+ (n+1)/2, & n\ \text{odd and }3\nmid n,\text{ or }n=9,\\
+ (n-1)/2, & 3\mid n,\ n\ \text{odd},\ n\ge15 .
+ \end{cases}
+\]
+Thus Euler's unbounded surcharge is actually at most about half the total width, and this cannot be improved uniformly.
+
+If \(d=\gcd(M,n)>1\), \(M<n\), take \(b=d\); the congruence has an \(a\in[0,n/d-1]\), and there is no staircase restriction. This costs at most \(d+n/d-1\le n/2+1\). If \(n\) is odd with \(n\ge15\), both nontrivial factors are at least 3; their product condition gives \(d+n/d-1\le(n-1)/2\) since \((d-2)(n/d-2)\ge3\).
+
+Otherwise multiply residues by \(M^{-1}\); the retained steps are \(+1\) and \(-c\), the deleted arc is \(0\to1\), and \(c=1-M^{-1}\bmod n\). Apart from the coincident-step case, \(2\le c\le n-2\). The staircase congruence is exactly \(bc-a=jn-1\) with \(j\ge1\); the latter automatically implies the staircase bound. For \(c\le\lfloor n/2\rfloor\), choose \(b=\lceil(n-1)/c\rceil,\ a=bc-n+1\), giving \(L\le(n-1)/c+c\). For \(c>\lfloor n/2\rfloor\), set \(s'=n-c\), choose \(b=\lfloor(n+1)/s'\rfloor,\ a=n+1-bs'\); this gives \(j=b-1\ge1\) and \(L\le(n+1)/s'+s'-1\).
+
+For even \(n=2h\), the first bound on \(2\le c\le h-1\) and second on \(2\le s'\le h\) are both strictly below \(h+2\) by convexity and their endpoint values (the center \(c=h\) has \(L=3\)). For odd \(n=2h+1\ge15\), the first bound is strictly below \(h+1\) on \(3\le c\le h-2\); the remaining \(c=2,h-1,h\) cost respectively \(h,h,2\). The second bound is strictly below \(h+1\) on \(3\le s'\le h-1\), and \(s'=h\) gives 4. The one remaining case \(s'=2\) costs \(h+1\) and can occur only when \(3\nmid n\), because \(M^{-1}\equiv3\bmod n\). Applying the displayed exact distance test to \(4\le n\le13\) gives maxima \(3,3,4,4,5,5,6,6,7,7\).
+
+For attainments, the family \(r=n-2\) above gives \(n/2+1\) at even \(n\) and \((n-1)/2\) at odd \(n\). At odd \(n\) coprime to three, take \(M=3^{-1}\bmod n\). In the normalized coordinates both moves are positive, 1 or 2, and the first move cannot be 1. The first reachable representative of the target is therefore \(n+1\), attained by \((n+1)/2\) moves of size 2. The exceptional \(n=9\) attains 5 at \(r=5\).
