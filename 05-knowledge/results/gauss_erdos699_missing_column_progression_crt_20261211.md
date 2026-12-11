@@ -27,7 +27,7 @@ where rough_y keeps all prime powers of primes >y. The first bound uses the narr
 
 ## A uniform local obstruction from the smooth gap theorem
 
-Take y between 2i and cY(n), where Y(n)=log_2(n)log_3(n)/log_4(n) and c is sufficiently small as in the [rational-strip proof](https://github.com/eliottcassidy2000/math/commit/d125e3a2e2d9aebee11bb1d77a6f913fa6f5587b). At most one of the first i numerator terms is y-smooth for all sufficiently large n: the [Stewart gap bound](https://arxiv.org/abs/2308.02444) used there gives a gap of order at least n^(1/2), not merely a gap greater than three. Hence if h≥3 there is a rail at offset zero or one. It excludes the degeneracy d≤B: such d has least representative d at that rail, and (h−1)d≥2. Also at least min(i,h−1)−1 of the first min(i,h−1) terms have a prime >y. The whole-rough-divisor condition implies
+Assume i≥2 and take y between 2i and cY(n), where Y(n)=log_2(n)log_3(n)/log_4(n) and c is sufficiently small as in the [rational-strip proof](https://github.com/eliottcassidy2000/math/commit/d125e3a2e2d9aebee11bb1d77a6f913fa6f5587b). At most one of the first i numerator terms is y-smooth for all sufficiently large n: the [Stewart gap bound](https://arxiv.org/abs/2308.02444) used there gives a gap of order at least n^(1/2), not merely a gap greater than three. Hence if h≥3 there is a rail at offset zero or one. It excludes the degeneracy d≤B: such d has least representative d at that rail, and (h−1)d≥2. Also at least min(i,h−1)−1 of the first min(i,h−1) terms have a prime >y. The whole-rough-divisor condition implies
 
     d > y^(min(i,h−1)−1).
 
