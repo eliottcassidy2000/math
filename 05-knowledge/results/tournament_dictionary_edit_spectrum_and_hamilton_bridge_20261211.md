@@ -205,3 +205,7 @@ for(let n=1;n<=5;n++){
 ### Reversed cyclic overlap and the cubic thickening
 
 - [Equal-power cubic overlap on a composite clock](ramanujan_composite_clock_equal_power_cubic_overlap_20261211.md): opposite shifts modulo three give exactly the m-fold cubic thickening at equal read depth; the underlying additive splitting hides a nonsplit ring extension. Unequal depths can distinguish the two residue branches. Away from three, the first ramified Smith window is priced by an Eisenstein uniformizer of degree ℓ−1. This uses the same marked labels for both reads, not two unmarked Paley classes.
+
+### A height channel and an exact score channel on the same +2 edit
+
+- [Unlabelled score decoder for reserved contacts](ramanujan_chanpak_reserved_tape_unlabelled_score_decoder_20261211.md): the ordinary outdegree multiset reads the whole d-contact word with a B-tail of length d−1, sharply; either endpoint of the same single-arc +2 edit gives the same score polynomial. Reserving alternate contacts leaves the prior common normalized Hamilton-count interval intact. Distinct words then give distinct A000568 classes, but equal scores across a mate conceal the edited side, Hamilton count mod 4, and the parity of nontrivial odd cycles. Score-derived modular data are a different channel from residues of the Hamilton count.
