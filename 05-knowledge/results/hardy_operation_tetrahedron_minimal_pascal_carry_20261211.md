@@ -41,6 +41,17 @@ Write R=Z/M and work in 1+zR[z]/(z⁴). Its three nonconstant slots are a finite
 
 Indeed the first coefficient forces x to be a multiple of M; subtract the corresponding multiple of the first relation, then the other two coefficients force y,w to be multiples of M. The first determinantal divisor is g=gcd(M,C(M,2),C(M,3))=M/gcd(M,6); the second is M g, and the determinant is M³. Consequently the group has invariant factors **g, M, P**, and 1+z itself has order P because its first M-th power has the two upper coefficient charges. In particular no homomorphic selector of packets from x mod M exists when 2 or 3 divides M: every packet above residue 1 has the same nonidentity M-th power as 1+z, since the other two generators are killed by M. When gcd(M,6)=1 the cyclic packet map is a section. This is an exact splitting obstruction, not an analogy about the Platonic count.
 
+## The two different f laws have different memory costs
+
+The [shifted semiring](arithmetic_seams_20260921_operations.md) also uses the pointed product F(A,B)=(A+1)(B+1)−1. With sizes x=A+1,y=B+1 this is a *grid*, not a disjoint union, and the packet is U(xy)=U(x)^y. The triangle and tetrahedral slots now have the literal row decompositions
+
+    C(xy,2)=y C(x,2)+x² C(y,2);
+    C(xy,3)=y C(x,3)+2x C(x,2)C(y,2)+x³ C(y,3).
+
+For the cubic the three terms use one, two, or three distinct grid rows respectively. These identities obey transpose because the left sides just count choices in the whole grid. The same modulus P is both sufficient and necessary for a deterministic gluable state for **all** expressions in shifted sum and pointed product: the residue ring mod P closes under both, and the sum-only contexts already force P. A named integer power also descends.
+
+The absorption interpretation f=max behaves differently. If both arbitrary max comparisons and ordinary gluing are allowed, **no finite residue state suffices even just to predict the cubic reading**. Indeed x≠y are either already separable by an additive context, or x≡y mod P. In the latter case assume x<y. For an arbitrary threshold t between them, max(x,t)=t and max(y,t)=y. The interval contains a full period of the nonconstant cubic read (which equals 0 at x=0 and 1 at x=3). Some threshold therefore separates them. This proves why two seemingly compatible f-models cannot be silently substituted for one another in a recursive proof.
+
 ## What timed g changes
 
 Repair the proposed feedback by naming the step: G₀=1, G_(t+1)=u G_t with u=AB. Then G_t=u^t; setting t=AB gives the originally suggested power, not the factorial claims. When gcd(u,M)=1, the plain modular output has period ord_M(u). The **gluable cubic packet** has exactly ord_P(u), because the packet remembers the class mod P. Equivalently one extra binary and/or ternary order lift can appear, but no other prime appears at this simplex degree. At M=6 and u=7 the bare residue is constant, whereas the packet has period six (ord_36(7)=6). This is a real interaction between the two roles: feedback advances a multiplicative clock, while the g-remainder plus its retained digits is what lets the simplex recursion compose.
