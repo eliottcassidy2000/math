@@ -24,19 +24,34 @@ Two different positive fractions in this set cannot give the same residue: their
 
 At a fixed positive coordinate sum u=a+t there are φ(u) primitive pairs, and exactly one has a=1. Summing the positive count and adding the L negative fractions gives the stated expression. The limiting formula follows from the elementary totient sum ∑_(u≤L) φ(u)=3L²/π²+O(L log L), obtained by Möbius inversion from the count of coprime positive lattice points in a square. All calculations are at prime n, so none asserts an identical count for split widths with nonunit marked steps.
 
+## If both registry orders are available
+
+Let D_* be the better of the (r,s) and (s,r) detours. The swap acts on c by the fractional-linear involution c↦c/(2c−1). In the same two fraction charts it has a simple action: t/a maps to t/(2t−a), and −1/j maps to 1/(j+2). If L≥4 and 3L²<n, cross determinants with the transformed fractions are strictly less than n in magnitude (numerators have magnitude at most L and denominators at most 2L; the elementary bound 3L² suffices). Thus each intersection between the two events must already be a rational equality.
+
+Besides 2(L−4) mixed positive-negative fractions from j≤L−4, the intersection consists of positive coprime (t,a) satisfying
+```
+a≥2,  2t−a≥2,  t+a≤L−1,  3t−a≤L−1.
+```
+Neither fraction has both orders negative. The excluded pole 1/2 is not in the intersection. The positive region in coordinates (t,a−t) has area L²/6+O(L), from |a−t|≤t and 2t+|a−t|≤L with bounded endpoint changes. Möbius inversion on this fixed polygon gives L²/π²+O(L log L) primitive points. In particular
+```
+# {ordered r : D_*≤L} = 5L²/π² + O(L log L),
+Pr(D_* ≤ x sqrt(n)) → 5x²/π² for 0<x≤1/√3.
+```
+Thus the marked chart and the better of both charts see coefficients 3 and 5 rather than 3 and 6: the overlap survives at the quadratic scale. This complements [Riemann's sharp square-root worst bound when the registry can be chosen](https://github.com/eliottcassidy2000/math/commit/9f615b57d63d5b5c11af517f716398fb1d5d3e78).
+
 ## Exact replay by graph search
 
 ```js
-let checks=0, registries=0;
+let checks=0, registries=0, swapChecks=0;
 function gcd(a,b){return b?gcd(b,a%b):a}
 for(let n=7;n<=401;n++)if(Array.from({length:Math.floor(Math.sqrt(n))-1},(_,i)=>i+2).every(p=>n%p)){
- let hist=Array(n).fill(0);for(let r=2;r<=n-2;r++){
+ let hist=Array(n).fill(0), lengths={};for(let r=2;r<=n-2;r++){
   const q=[0],d=Array(n).fill(-1);d[0]=0;
   for(const u of q)for(const k of u===0?[-r]:[-r,r+1]){
    const v=(u+k+n)%n;
    if(d[v]<0){d[v]=d[u]+1;q.push(v);}
   }
-  hist[d[r+1]]++;registries++;
+  hist[d[r+1]]++;lengths[r]=d[r+1];registries++;
  }
  for(let L=2;(L-1)*(L-2)<n&&L<n-2;L++){
   let expected=2-Number(L>=4);
@@ -44,7 +59,15 @@ for(let n=7;n<=401;n++)if(Array.from({length:Math.floor(Math.sqrt(n))-1},(_,i)=>
   const count=hist.slice(0,L+1).reduce((a,b)=>a+b,0);
   if(count!==expected)throw Error([n,L,count,expected].join());
   checks++;
+  if(L>=4&&3*L*L<n){
+   let inter=2*(L-4);
+   for(let t=1;t<=L;t++)for(let a=2;t+a<=L-1;a++)
+    if(2*t-a>=2&&3*t-a<=L-1&&gcd(t,a)===1)inter++;
+   const got=Object.keys(lengths).filter(r=>Math.min(lengths[r], lengths[n-r])<=L).length;
+   if(got!==2*expected-inter)throw Error([n,L,got,inter].join());
+   swapChecks++;
+  }
  }
 }
-console.log({checks,registries});
+console.log({checks,registries,swapChecks});
 ```
