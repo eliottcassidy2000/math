@@ -32,3 +32,13 @@ The [adjacent-test block proof](slack_seminar_collatz_adjacent_insertion_extrema
 P(J·c_r·min_j ratio_j > z) → exp(−(1−A^(−2))z).
 ```
 Equivalently the hit count has the compound Poisson law with cluster rate (1−A^(−2))z and geometric cluster size of stop probability 1−A^(−2), as in the stride-T argument but now without skipping positions. Since there are finitely many congruence classes, normalization by c_r also gives the same limit without conditioning on the class. Without that normalization the limit is a finite mixture, not generally one exponential. Passing back to ordinary ending integers changes a ratio by at most a term exponentially small in r and does not affect these limits on the retained sample.
+
+## The physical odd-start version costs exactly one more bit
+
+The preceding least-positive model follows the original unbounded-spacing search convention: it allows the earliest integer to be even. All later genuine readings are odd. To require a genuinely odd earliest seed, observe that x is odd exactly when its long-centered coordinate Z is even, since G,d,M are odd. After the backward word L^(r−j) S L^j, the earliest centered value is
+```
+B^(2j) (B^(2(r−j)+1)e_j+S) / A^(2j+1).
+```
+It is even iff the numerator is divisible by 2A^(2j+1). Thus just double the binary modulus, and use the odd consecutive baseline `2 A^(2r) m_r^odd`, where `m_r^odd` is the least positive residue of `(2A^(2r))^(-1)Z0 mod G`. An odd start and the literal integer return compositions force oddness throughout the physical strips. The denominator-doubling argument requires no extra search and changes neither the power (A^2) per refinement nor the law after normalization by (c_r^odd=m_r^odd/(GA)). In particular the extremal index remains (1-A^{-2}).
+
+In the undoubled scan the bit saying whether the least positive coefficient already has odd ancestry is the *next* binary phase digit, not recoverable from the current coefficient alone. Under Haar phase in a frozen class this bit is fair conditional on all phase bits used through the current coefficient. The bits exposed at successive positions are independent, because successive coefficient moduli consume 180 additional phase digits. This independence is for the missing parity bits at their exposure, not independence of the endpoint values or of threshold hits. The one-short counterexample progression likewise lifts to odd ancestry by supplying one more 2-adic digit; the same fixed e works.
