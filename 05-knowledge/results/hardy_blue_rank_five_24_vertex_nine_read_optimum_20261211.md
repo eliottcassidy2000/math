@@ -47,3 +47,7 @@ for(const {E,I,words,nPhysical,d} of instances){
  console.log({nPhysical,reads:words.length,d,weights});
 }
 ```
+
+## Full eight-junction scan
+
+[Standalone exhaustive replay](../../03-artifacts/scripts/hardy_blue_eight_cubic_fault_tolerance_replay_20261211.js), using an adjacency key from the guard census, certifies the restricted two-error order 32 and the 29 nine-read selections over one representative of each eight-junction cubic class. The best of those 29 has six weight-three words. The 29 count does not identify subsets under automorphisms of the individual core.
