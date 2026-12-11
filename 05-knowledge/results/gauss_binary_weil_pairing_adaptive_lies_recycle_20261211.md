@@ -4,9 +4,9 @@
 
 On an \(m\times n\) residue-symbol board, querying \((i,j)\) reports whether the hidden line agrees in row **or** column (equivalently, negate the primitive-pairing bit). Up to t full answers can be false. If \(m\ge2\) and \(n>(t+1)m\), the worst-case optimal adaptive cost lies between
 \[
-             (t+1)n-1 \quad\text{and}\quad (t+1)n+t .
+             (t+1)n \quad\text{and}\quad (t+1)n+t .
 \]
-The gap is t+1 regardless of the number of rows. When \(m\ge2t+2\), the upper bound can be attained by a strategy with no repeated reference. For the sixth Fermat board with one lie this is **13,400,835 to 13,400,837** adaptive answers, compared to the fixed exact count **20,100,933**. This is address recovery given the board, not a factoring algorithm.
+The gap is t regardless of the number of rows. When \(m\ge2t+2\), the upper bound can be attained by a strategy with no repeated reference. For the sixth Fermat board with one lie this is the argument brackets the answer between **13,400,836 and 13,400,837**, compared to the fixed exact count **20,100,933**. [Shannon's subsequent exact one-lie strategy](https://github.com/eliottcassidy2000/math/commit/0ccff781d81d12ab6b3632f983fd4256c4727308) attains the lower endpoint in the wide regime. This is address recovery given the board, not a factoring algorithm.
 
 ## Row recovery with reusable answers
 
@@ -24,7 +24,7 @@ Let H be the total number of positive answers in those equality tests and let h_
 \]
 Use at most t more equality queries of that column. The two hypotheses' permitted answer ranges are disjoint, so this identifies the target. In the unique-row branch the total is \(r(n-1)+r+t=rn+t\). If \(m\ge2t+2\), implement each column's first r and final t equality tests on different wrong rows; there are \(m-1\ge2t+1\) of them. In the tie branch use a third row for the final equality queries so they do not repeat the row that provided the list (with t=0 there are no such final queries).
 
-For the lower bound give away the row, which leaves point-equality tests on n choices (testing the true row gives a constant instead). Follow an all-negative equality transcript until exactly two columns are still possible. Each of the discarded n−2 columns must have received at least t+1 tests. If the two surviving columns have received u and v tests, they have remaining lie budgets t−u and t−v. Distinguishing two candidates with those allowances requires at least \(2t-u-v+1\) further bits in the worst case: whenever a query separates them the adversary can consume one unit of a remaining allowance while keeping both, until the next separating query. Adding gives \((n-2)(t+1)+2t+1=(t+1)n-1\). Thus the lower bound is the exact known-row cost, not just a count on one transcript.
+For the lower bound give away the row, which leaves point-equality tests on n choices (testing the true row gives a constant instead). Follow an all-negative equality transcript until exactly two columns are still possible. Each of the discarded n−2 columns must have received at least t+1 tests. If the two surviving columns have received u and v tests, they have remaining lie budgets t−u and t−v. Distinguishing two candidates with those allowances requires at least \(2t-u-v+1\) further bits in the worst case: whenever a query separates them the adversary can consume one unit of a remaining allowance while keeping both, until the next separating query. Adding gives \((n-2)(t+1)+2t+1=(t+1)n-1\). This is the exact known-row cost, not just a count on one transcript. On the unknown-row board, answer the first probe truthfully by choosing its reference row as the actual row. The response is constant across all n columns, all t lies remain, and a continuation restricted to that row must still solve the known-row problem. This adds one to the lower bound for every t.
 
 ## Many axes: the same adaptive slope
 
