@@ -1,8 +1,8 @@
 """Check the line-ghost histograms and enumerate the green flag game by mex."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import cache
-from itertools import product
+from itertools import combinations, product
 from math import gcd
 
 
@@ -200,8 +200,78 @@ def diagonal_observer():
     print('Diagonal exchange graph; 39-stone matched scans', sorted(exchanges), masks)
 
 
+
+def diagonal_probes():
+    # A directed edge carries one of the two available signed ghost translates.
+    exchange = defaultdict(list)
+    for r in range(5):
+        for c in range(5):
+            g = {8*i+j: v for (i,j),v in translate(r,c).items()}
+            diag = [(p//8, v) for p,v in g.items() if p//8 == p%8]
+            if diag:
+                a = next(i for i,v in diag if v == 1)
+                b = next(i for i,v in diag if v == -1)
+                exchange[a,b].append(g)
+                exchange[b,a].append({p: -v for p,v in g.items()})
+
+    supports = set()
+    size_counts = Counter()
+    for a,b in combinations(range(1,7), 2):
+        witnesses = [w for w in range(256) if ((w>>a)^(w>>b)) & 1 and
+                     '1111' in f'{w:08b}' and '1111' not in f'{w^(1<<a)^(1<<b):08b}']
+        assert witnesses
+        common_diag = {9*i for i in range(8) if i not in (a,b) and witnesses[0] & (1<<i)}
+
+        def extend(vertex, path, signed):
+            if vertex == b:
+                if any(abs(v)>1 for v in signed.values()):
+                    return
+                positive = {p for p,v in signed.items() if v == 1}
+                negative = {p for p,v in signed.items() if v == -1}
+                assert {p for p in positive if p%9 == 0} == {9*a}
+                assert {p for p in negative if p%9 == 0} == {9*b}
+                assert len(positive)==len(negative)
+                support = positive | negative
+                mask = sum(1<<v for v in support)
+                assert mask not in supports
+                supports.add(mask)
+                size_counts[len(support)] += 1
+                off = [p for p in range(64) if p%9 != 0 and p not in support]
+                common = common_diag | set(off[:39-len(positive)-len(common_diag)])
+                boards = [{divmod(p,8):1 for p in side | common} for side in (positive, negative)]
+                assert all(len(w)==39 for w in boards) and line_totals(boards[0])==line_totals(boards[1])
+                return
+            for end in range(1,7):
+                if end in path:
+                    continue
+                for move in exchange.get((vertex,end), ()):
+                    after = signed.copy()
+                    after.update(move)
+                    extend(end, path | {end}, after)
+
+        extend(a, {a}, Counter())
+    assert size_counts == {8:14, 12:62, 14:8, 16:78, 18:28, 20:24, 22:8}
+
+    def transversals(remaining, fuel, chosen=0):
+        if not remaining:
+            return {chosen}
+        if not fuel:
+            return set()
+        target = min(remaining, key=int.bit_count)
+        found = set()
+        while target:
+            bit = target & -target
+            target ^= bit
+            found |= transversals([w for w in remaining if not w & bit], fuel-1, chosen | bit)
+        return found
+
+    optimal = {sum(1<<(9*i) for i in range(1,7) if i != omit) for omit in range(1,7)}
+    assert not transversals(supports,4) and transversals(supports,5) == optimal
+    print('Five fixed probes for diagonal Snaky', len(supports), 'obstructions,',len(optimal),'optimal sets')
+
 if __name__ == "__main__":
     diagonal_observer()
+    diagonal_probes()
     check_board()
     check_time_samples()
     check_game()

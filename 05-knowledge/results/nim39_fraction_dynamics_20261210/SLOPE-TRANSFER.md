@@ -29,5 +29,6 @@ The row file is a reproducible intermediate and grows with the chosen width. An 
 | 9 | 64 | 1,510,226,296,999 / 30,369,080,410,112 | 0.481085175 |
 | 10 | 128 | 161,121,801,080,319 / 5,723,601,999,233,024 | 0.515069973 |
 | 11 | 256 | 358,959,068,092,403 / 22,797,325,898,350,592 | 0.544445587 |
+| 12 | 512 | 490,434,879,042,123 / 56,284,867,809,247,232 | 0.570211809 |
 
 Already the 11-bit transfer exponent exceeds the scalar 12-bit exponent $0.537122055\ldots$. Thus extra precision and retaining the slope give measurably different gains. These certificates bound all sections, including the four different sections that occur above a single successful plane.

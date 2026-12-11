@@ -27,3 +27,14 @@ Here is why distinct projective pieces cannot contribute the same quotient edge.
 | 128 | 8,127 | 903 | 16,254 | 5,418 |
 
 Run `python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/kuratowski_shells.py` from the repository root. This construction explains which edge predicate each Kuratowski graph contributes. The passage from polygonal to simplex number sequences uses a different map. [Shape and dimension axes](../prime_cycle_surfaces_20261207/DIMENSIONS.md)
+
+## A missing grid adjacency is an arithmetic progression with its center deleted
+
+**PROVED using a FINITE-EXACT seed.** At the first mixed level $q=32$, choose a generator of the 33-circle and label its eleven quaternary directions by exponents modulo 11. Two disjoint grid labels are adjacent in the contracted graph exactly when their four directions **do not** form a five-term arithmetic progression with its center deleted. More precisely all five-circuits and all four-sets outside any five-circuit are respectively
+$$
+    \{c,c\pm d,c\pm4d\},\qquad \{c\pm d,c\pm2d\},
+      \qquad c\in\mathbb F_{11},\ d\in\mathbb F_{11}^\times/\{\pm1\}.
+$$
+The same parameters index the grids via $\{c-d,c+d\}$. Thus the two 55s in the table have an explicit rotation- and Frobenius-equivariant bijection.
+
+Multiplying units translates the cyclic addresses and Frobenius doubles them. Since 2 has multiplicative order ten modulo 11, these operations induce the entire affine group. In the field replay one circuit has directions $\{0,1,2,3,7\}$, an affine copy of $\{0,\pm1,\pm4\}$. The latter set has only the two scalar stabilizers $\pm1$: its center is recovered from the sum of its elements, and multiplication by $\pm4$ does not stabilize it. It therefore has 55 affine copies, exhausting the 55 circuits. Their four-subsets are distinct across circuits by the span argument above, so $\binom{11}{4}-5\cdot55=55$ four-sets remain. One, $\{0,1,3,4\}$, avoids all five-circuits in the replay and is an affine image of $\{\pm1,\pm2\}$. The latter has the same stabilizer count, giving every missing four-set. Equivalently the contracted shell is $KG(11,2)$ with a six-regular graph deleted: each missing four-set removes its three disjoint matchings, and affine symmetry makes the 165 removed edges regular on 55 vertices. Each of the 825 retained edges lifts to three legal Nim moves between physical grids.

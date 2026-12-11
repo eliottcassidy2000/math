@@ -49,3 +49,34 @@ def partition(m, modulus):
 if __name__ == '__main__':
     for m, modulus in ((1, 7), (3, 0x43), (5, 0x409), (7, 0x402b)):
         print(m, *partition(m, modulus))
+
+
+def first_mixed_level():
+    """Read the eleven projective directions cyclically and classify all quadruples."""
+    modulus = 0x409
+    generator = next(g for x in range(1, 1024)
+                     if power(g := power(x, 31, modulus), 11, modulus) != 1
+                     and power(g, 3, modulus) != 1)
+    unit = [power(generator, i, modulus) for i in range(33)]
+    address = {u: i % 11 for i, u in enumerate(unit)}
+    pairs = {u ^ v: (u, v) for u, v in combinations(unit, 2) if address[u] != address[v]}
+    supports = set()
+    for s, pair in pairs.items():
+        for u in unit:
+            if s ^ u not in pairs:
+                continue
+            block = {u, *pair, *pairs[s ^ u]}
+            if len(block) == 5:
+                supports.add(frozenset(address[v] for v in block))
+    missing = {frozenset(a) for a in combinations(range(11), 4)
+               if not any(set(a) <= b for b in supports)}
+    def shapes(offsets):
+        return {frozenset((center + d*t) % 11 for t in offsets)
+                for center in range(11) for d in range(1, 6)}
+    assert supports == shapes((0, -1, 1, -4, 4))
+    assert missing == shapes((-1, 1, -2, 2))
+    return len(supports), len(missing)
+
+
+if __name__ == '__main__':
+    print('cyclic pentads and missing tetrads', *first_mixed_level())
