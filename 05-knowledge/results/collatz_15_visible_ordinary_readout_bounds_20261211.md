@@ -33,3 +33,14 @@ For a target unit modulo \(3^r\), combine the new worst-case \(r-1\)-strip cost 
              \left\lfloor\frac{254(r-1)+516}{120}\right\rfloor+2 .
 \]
 The inherited dyadic cylinder/CRT argument makes it literal on positive integers, and the [exact-order mixed tournament compiler](collatz_exact_order_mixed_tournament_readout_20261210.md) can use it after a prescribed prefix. It does not identify the least absolute starting height or prove global Collatz convergence. The next choice is between a longer finite band comparison and a matching pair of sharp potentials for the \(19/9\) candidate; visual periodicity alone is not a substitute for either.
+
+## Sharper continuation: the \(19/9\) upper potential is certified
+
+A subsequent [native replay](../../04-computation/experiments/collatz_15_visible_nineteen_ninths_upper_20261211.cpp) certifies the stronger upper bound
+\[
+                              A_{14}(n)\le\left\lfloor\frac{19n+39}{9}\right\rfloor
+                                     \quad\text{for every }n\ge0.
+\]
+For \(U=\min_{151\le j\le330}(9V_j-19(j-151))\) pointwise, let \(F_9\) be the same Bellman map with cost \(9e\). Direct verification on all states gives \(F_9(U)\le U+19\). If \(b=\max_y(9V_{151}(y)-U(y))\), then \(9V_n\le U+b+19(n-151)\) for \(n\ge151\); the maximum intercept on this and the earlier finite range is 39. The same replay gives \(951\le V_{566}-V_{115}\le952\) pointwise, so the certified asymptotic lower rises to \(951/451\). A simple downward closure of a candidate lower potential has not certified a matching lower at \(19/9\); the direct upper inequality is exact, but the optimum may be lower.
+
+Consequently the ordinary positive-sign erasing suffix can instead use \(\lfloor(19(r-1)+39)/9\rfloor+2\) steps. The original shorter band remains an independent finite comparison.
