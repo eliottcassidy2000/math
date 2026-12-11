@@ -111,3 +111,38 @@ for(let n=1;n<=N;n++){
 }
 console.log({N,k,orders:[2,k+1,k+2],entries,duplicates});
 ```
+
+## Fixed low orders: a computational question
+
+Orders 2 and 3 already separate all moduli through **1,000,000** in exact arithmetic. The local prime-power moment formulas were cross-checked against the literal tables for all 540 pairs (n,m) with n≤180 and m∈{2,3,4}. This is not an all-moduli theorem: the three-read proof uses bounded-denominator recovery at high order, which does not supply an argument for two fixed low orders.
+
+```js
+const N=1000000;const spf=new Uint32Array(N+1);for(let p=2;p<=N;p++)if(!spf[p])for(let i=p;i<=N;i+=p)if(!spf[i])spf[i]=p;
+const cache=new Map();
+function norm(a,b){let x=a,y=b;while(y)[x,y]=[y,x%y];return [a/x,b/x];}
+function local(p,a,m){
+ const id=[p,a,m].join();if(cache.has(id))return cache.get(id);
+ p=BigInt(p);const q=p**BigInt(a);let D=q**BigInt(m),S=q*p**BigInt(m*Math.floor(a/2));
+ for(let j=0;j<a;j++){
+  D+=(p-1n)*p**BigInt(2*(a-j)-1+m*j);
+  if(2*j<a){
+    const L=a-2*j;
+    const c=p===2n?(L===1?1n:L===2?2n:4n):2n;
+    S+=q*((p-1n)*p**BigInt(L-1)/c)*(c*p**BigInt(j))**BigInt(m);
+  }
+ }
+ const t=norm(D,S);cache.set(id,t);return t;
+}
+const v=[new Map(),new Map()];let hits=[0,0],witness=[[],[]];
+for(let n=1;n<=N;n++){
+ let d=n, P=[];while(d>1){let p=spf[d],a=0;while(d%p===0){a++;d/=p;}P.push([p,a]);}
+ let key="";
+ for(let m=2;m<=3;m++){
+   let a=1n,b=1n;for(const [p,e] of P){const [u,v]=local(p,e,m);a*=u;b*=v;}
+   key+=":"+norm(a,b).join("/");
+   if(m>2){const map=v[m-3];if(map.has(key)){hits[m-3]++;if(witness[m-3].length<12)witness[m-3].push([map.get(key),n]);}else map.set(key,n);}
+ }
+}
+if(hits[0]!==0)throw Error(JSON.stringify(witness[0]));
+console.log({N,distinct:v[0].size});
+```
