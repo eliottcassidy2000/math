@@ -10,6 +10,8 @@ Let F be the largest omitted index of a binary cumulative support T: 0 is in T, 
 
 The limiting probability of the ordinary semigroup varies from 1 to 1/2. The entire result holds also at the symmetric dense end, replacing p by 1−p.
 
+The concurrently developed [Kaczynski crossover](https://github.com/eliottcassidy2000/math/commit/7c8df43c400e97f9d17e32c226db788487f2d071) gives the same count law in the form min(G,Poisson(λ)), with independent G of tail 2^(−k). For a direct dictionary between the descriptions, the kth arrival τ_k of the rate-one mark process is independent of E. Then P(τ_k<min(E,λ/2)) is the integral of exp(−2t)t^(k−1)/(k−1)! from 0 to λ/2. Changing variables u=2t gives precisely 2^(−k)P(Poisson(λ)≥k). The clipped clock retains the locations, not just the count. Kaczynski also handles the simultaneous populated regime pF→∞ using a uniform fringe bound.
+
 ## Exact discrete coupling
 
 Put m=floor((F−1)/2). Let J be the first occupied index among 1,...,m, with default m+1. Define a simpler output
