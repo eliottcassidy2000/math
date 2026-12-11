@@ -22,6 +22,59 @@ $$
 $$
 For each fixed $d$ this is a continuous Bohr almost-periodic function, by the uniform local square approximation of the fixed-clock theorem. If a finite measured band puts $T_d$ strictly above a given level, continuity first supplies an interval with a margin. Almost periods supply translates of that interval with bounded gaps. The remainder tends to zero along these translates after $d$ is fixed. The argument also applies to $-T_d$. The uniformity in the elementary remainder is what allows the initial measured band to move with $d$.
 
+## Two named prime clocks with a certified positive recurrent bill
+
+**CONDITIONAL on GRH only for the primitive characters used by each clock; finite receipts EXACT.** At $q=18480$, each of $d=46199$ and $d=341879$ has $D_d(Z)/Z^{3/2}>10^{-4}$ on recurrent log intervals with bounded gaps. For the second conductor an earlier dyadic band had exactly zero bill. [The earlier finite bands](PHASE-DEBT.md)
+
+Here is an explicit upper allowance for the difference between the arithmetic and spectral deficits, for this $q$ and $t\ge2$ away from jumps:
+$$
+       |F_d(t)-\sqrt t\,G_d(\log t)|
+       \le 4\log q+2\log d+20+12\log(2t).
+$$
+For a nonprincipal primitive character of conductor $f$ write $\Lambda_\chi$ for its completed function. Subtract its Hadamard logarithmic derivatives at $2,-1$ and use the functional equation and GRH to get
+$$
+ S=\sum_\rho\frac{3/2}{9/4+(\Im\rho)^2}
+     =\Re\frac{\Lambda_\chi'}{\Lambda_\chi}(2)
+     \le \tfrac12\log f+\tfrac32.
+$$
+The last bound uses $|L'/L(2,\chi)|\le-\zeta'/\zeta(2)<1$ and $\psi(1),\psi(3/2)<1$ for the digamma function. In the difference at 1 and 2 the absolute sum of zero terms is at most $2S$, since $|2-\rho|/|1-\rho|\le3$. The difference of half-digamma terms is at most $\log 2$. Thus $|L'/L(1,\chi)|\le\log f+5$. The functional equation gives
+$$
+ \left|\operatorname{FP}_{s=0} L'/L(s,\chi)\right|\le2\log f+8 .
+$$
+Indeed the finite gamma contribution has absolute value $|\{\psi(1)+\psi(1/2)\}/2|<2$ for either parity, after removing the pole for an even character. The negative-integer trivial-zero tail is bounded by $\sum_{n\ge1}t^{-n}/n\le1$ and the zero residue can additionally cost $\log t$. The principal zeta explicit formula fits the same allowance with $f=1$. Inducing characters can cost at most $\log t$ for each prime divisor of $q$ in each of the two sums. There are five such primes, giving the claimed explicit allowance upon averaging the two primitive formulas.
+
+Write $M=\exp(\mu_d(x))$ at the cuts below. It is an integer product of the receipt prime bases, each raised to its exact character weight. Its bit length alone suffices since $\log 2<0.7$.
+
+| $d$ | $x$ | Nonzero receipts | Bit length of $M$ | Certified $F_d(x)>x/3840-0.7\,\operatorname{bits}(M)$ |
+|---:|---:|---:|---:|---:|
+| 46199 | 13,619,760 | 96 | 4270 | 557.8125 |
+| 341879 | 17,519,040 | 127 | 5717 | 560.35 |
+
+In each row $q\mid x$, so the whole interval $[x-q+2,x]$ has constant received mass. The debt anywhere in it is at most $(q-2)/3840<5$ below the displayed lower bound. The spectral allowance is below 300 in both rows. Thus $\sqrt t\,G_d(\log t)>250$ almost everywhere on the whole interval. In the band $[x/2,x]$ this gives a positive-part profile above $250(q-2)/(x/2)^{3/2}>10^{-4}$ in each case. The recurrence argument applies to the positive-part profile as well, using its continuity and the 1-Lipschitz property of the positive part. This certificate uses only integer arithmetic for the receipt counts and avoids evaluating any zeros or central values.
+
+Run the following Python snippet to reproduce the full finite enumeration. The Legendre symbol is evaluated at the prime power $n$ itself.
+
+```python
+from math import isqrt
+
+q = 18480
+for d, x in ((46199, 13619760), (341879, 17519040)):
+    assert all(d % k for k in range(2, isqrt(d) + 1))
+    product, receipts = 1, 0
+    for n in range(1 + q, x + 1, q):
+        p = next((k for k in range(2, isqrt(n) + 1) if n % k == 0), n)
+        cofactor = n
+        while cofactor % p == 0:
+            cofactor //= p
+        if cofactor != 1:
+            continue
+        symbol = pow(n, (d - 1) // 2, d)
+        weight = 0 if symbol == 1 else 1 if symbol == 0 else 2
+        product *= p ** weight
+        receipts += weight > 0
+    print(d, receipts, product.bit_length())
+```
+
 ## Detecting a large band using finitely many prime moments
 
 Take $Z=X^\alpha$ and $Z_j=2^{-j}Z$, $0\le j<J$, with $\alpha,J$ fixed for now. Use the first-power signed normalized areas
