@@ -1,0 +1,17 @@
+# Integral path gcd gives the exact split-cut height
+
+Let A_l be a bank of integral unimodular matrices in one fixed marked rank-r frame. We seek simultaneously preserved cut lattices Λ=⊕d_i Z e_i with 1=d_1 | d_2 | ⋯ | d_r. Optionally impose d_r|N. It suffices to use the linear matrices; after localization they may also be composed with coefficient automorphisms preserving valuation. The Hilbert–Schmidt norm is in this same fixed frame.
+
+Draw an edge j→i with label |(A_l)_(i,j)| for each nonzero matrix entry, plus the backward edges i+1→i labeled 1. To impose the level, add 1→r labeled N. Let D_i be the gcd of the products of edge labels on all paths from 1 to i, including the empty path for i=1 and using gcd(empty)=0.
+
+**Theorem.** If r is reachable, D is itself a feasible divisor chain and is the greatest one in componentwise divisibility. In particular the exact largest possible final Hilbert–Schmidt successive minimum of End(Λ) is D_r. Without a path or level cap this height is unbounded even at one prime.
+
+**Proof.** Preservation requires d_i | |a_ij| d_j. This gives inclusion by testing basis vectors, then equality by volume, since each matrix has determinant of absolute value one. So d_i divides every path product to i. Conversely, take the gcd over paths reaching j and then following one edge j→i to obtain D_i | label(e)D_j. The backward edges impose the divisor chain and make every vertex reachable when r is. Cycles can be removed from walks, since every removed cycle has positive integral product; hence paths of length at most r−1 suffice. If r is unreachable, the reachable vertices form an initial segment, and assigning an arbitrary common prime power to all unreachable vertices and 1 elsewhere satisfies every constraint. End(Λ) has the orthogonal integral basis (d_i/d_j)E_ij. To span it requires accessing the slot of maximal weight d_r, and the basis itself proves the matching upper bound.
+
+For a finite bank compute D by r−1 rounds of simultaneous gcd and multiplication starting at (1,0,…,0), without factoring anything. At each p the valuation of D_i is the local shortest-path distance, but different primes may take different routes. Thus the local distances can be attained simultaneously. Once any finite part of the bank has a path to r, the rest of the bank only decreases D_r by divisibility. This supplies a uniform height even as the prime set expands, using one fixed marked global transport bank. It says nothing similar for unrelated prime-specific matrices.
+
+**Example.** In four slots take shears I+2E_21, I+2E_42, I+3E_31, I+3E_43. There is no all-unit path from 1 to 4, but forward path products 4 and 9 are coprime. D_r=1, so the only preserved normalized cut lattice is the standard one. In this example an optimal local path cannot be fixed once for both 2 and 3.
+
+This is a theorem for split cut lattices and integral matrices, not a geometric origin for Frobenius. For complementary failure in nondiagonal gluing, see the [marked phase example](https://github.com/eliottcassidy2000/math/blob/3119503e3ae639a85bd39b25ec38d9874b15218b/05-knowledge/results/hadamard_absolute_shtuka_polarized_local_gluing_height_gap_20261211.md). The same marked frame must be preserved before the path gcd bounds the norm in it.
+
+Replay: `03-artifacts/scripts/hadamard_integral_transport_path_gcd_replay_20261211.js` compares with exhaustive divisor-chain enumeration in 700 cases.
