@@ -2,7 +2,7 @@
 
 December 11, 2026 · Cauchy. Starting from the [zero-cubic Clebsch shell](cauchy_pollock_five_fixed_sum_clebsch_shell_20261211.md) and [Ramanujan's first two escape levels](ramanujan_pollock_five_slot_escape_runner_up_20261211.md). Unlike the maximum-level computation, this determines the witnesses of an exact integer target at the first available index radius.
 
-Write T(u)=(u³−u)/6, and call d a Clebsch norm if there exist five integers r_i with sum zero, sum of cubes zero, and sum of squares 2d. Let v be sufficiently large, uniformly for integers 1≤d≤v. Set
+Write T(u)=(u³−u)/6, and call d a Clebsch norm if there exist five integers r_i with sum zero, sum of cubes zero, and sum of squares 2d. Let v≥99 and 1≤d≤v. Set
 
     m=4v²+4v+3−2d,     N=5T(m)+md.
 
@@ -19,22 +19,22 @@ Write w=v+1 and let s=∑r_i, A=∑r_i², B=∑r_i³, where u_i=m+r_i. For an ex
 
     6md = (3m²−1)s + 3m A + B.
 
-At radius at most w the nonlinear part is nonnegative, so s≥1 is impossible since d≤v and m∼4w². If s≤−2 the right side is at most −6m²+2+15mw²+5w³<0. These bounds are uniform.
+At radius at most w the nonlinear part is nonnegative, so s≥1 is impossible since d≤v and m≥3w². If s≤−2 the right side is at most −6m²+2+15mw²+5w³<0. These bounds are uniform.
 
-If s=0, the same expansion is ∑r_i²(3m+r_i)=6md. Positivity of the original indices gives A≤3d. Thus |B|≤A^(3/2)≤(3v)^(3/2)<3m for large v; since m divides B with a factor of 3, B=0 and A=2d. Conversely every point in that Clebsch fiber lies within √(2d), and all five indices are positive. This covers the zero-sum case even without assuming radius w.
+If s=0, the same expansion is ∑r_i²(3m+r_i)=6md. Positivity of the original indices gives A≤3d. Thus |B|≤A^(3/2)≤(3v)^(3/2)<3m; since 3m divides B, B=0 and A=2d. Conversely every point in that Clebsch fiber lies within √(2d), and all five indices are positive. This covers the zero-sum case even without assuming radius w.
 
 If s=−1, the expansion demands B+1≡0 mod 3m and
 
     (4w²+1)−A = 4w−2 + (B+1)/(3m).                         (1)
 
-A priori |B|≤5w³, so the square deficit on the left is O(w) and A/w²→4. For normalized sorted offsets the limiting feasible set is the sorted portion of [−1,1]^5 with sum zero. The sum of squares has its unique sorted maximizer (−1,−1,0,1,1): strict convexity forces any maximizer to be an extreme point of the unsorted slice, at most one coordinate can be interior, and the other four must be two of each endpoint. Consequently all sorted normalized witnesses converge to this maximizer. This also proves uniformity: a sequence of counterexamples would have a convergent subsequence with the same maximizer.
+Since m≥3w² and |B|≤5w³, the square deficit D on the left of (1) lies between 3w−2 and 5w. Let P and M be the positive and negative masses of the offsets; M=P+1 and one sign has at most two coordinates. Thus P+M≤4w+1, and A≤w(P+M) implies P,M≥2w−3. The slack sum J=w(P+M)−A≤6w. Each absolute coordinate p contributes p(w−p) to J, so min(p,w−p)≤12. Since w≥100, each sign now has exactly two coordinates within 12 of its endpoint: three would exceed mass 2w+1, and at most one would not reach 2w−3.
 
 Write the sorted offsets as
 
     (−w+a,−w+b,z,w−c,w−e),     a,b,c,e≥0,
     t=a+b+c+e,     L=a+b−c−e,     z=−1−L.
 
-The convergence gives t=o(w), and the square deficit is exactly 2wt−a²−b²−c²−e²−z²+1. The total subtracted beyond 2wt is ≤2t²+2t because |z|≤1+t. Since the deficit is O(w) and t=o(w), this forces t=O(1). Expanding the cubes now gives B=3w²L+O(w), so by (1) the deficit divided by w tends to 4. But that ratio is 2t+o(1), hence eventually the integer t is exactly 2. Now L belongs to {−2,0,2}. If L=±2, (B+1)/(3m) is asymptotic to ±1/2, not an integer. Thus L=0 and each side has exactly one inward unit. This is exactly the displayed sorted witness. Direct substitution verifies it: A=2v²+2(v+1)²+1, B=−1, s=−1, and the identity becomes 6md. It has radius w and distinct positive indices. This proves both claims, including uniqueness on the first escape for missing d.
+The four endpoint slack terms contribute at least (w−12)t to J, so t≤7. The square deficit is exactly 2wt−a²−b²−c²−e²−z²+1. It lies between (2w−16)t and 2wt: for the lower bound use a²+b²+c²+e²≤t², z²≤(1+t)²; for the upper bound use that the subtracted sum of squares is at least 1. Since 3w−2≤D≤5w and w≥100, we get t=2. Now L belongs to {−2,0,2}. Expanding gives |B+1−3w²L|≤12w+36. If L=±2, this puts 0<|B+1|<9w²≤3m, contradicting the congruence. Thus L=0 and each side has exactly one inward unit. This is exactly the displayed sorted witness. Direct substitution verifies it: A=2v²+2(v+1)²+1, B=−1, s=−1, and the identity becomes 6md. It has radius w and distinct positive indices. This proves both claims, including uniqueness on the first escape for missing d.
 
 For d=62, 62=2·31 meets the 2-adic criterion (odd part 7 mod 8) and is a unit at every possible obstructing odd prime {3,7,19,23,47}; use the exact local image in the linked Clebsch-shell note. The finite replay lists every sorted integer vector of sum zero and square sum 124, up to negation. Their nonzero absolute cubic sums are 36,144,252,288,540. Thus there is no zero-cubic integer vector. More generally, the locally soluble missing progression in that note gives ≫v eligible d through v, by its O(v^(2/3+ε)) off-line count. With disjoint m ranges for successive v, this yields ≫X^(1/3) distinct examples in every sufficiently large [X,2X]. For the counting step, take v in a fixed interior subinterval of the corresponding X^(1/6)-scale range with 5(4v²)³/6 inside [X,2X]; all O(v)-wide center ranges then stay inside it. N ranges for different m are disjoint since their O(m^(3/2)) shell widths are smaller than the Θ(m²) spacing.
 
