@@ -92,3 +92,5 @@ for(const x of [.025,.05,.1,.2,.5,.9]){
 }
 console.log({cases:18,table});
 ```
+
+**Follow-through.** The [universal cubic sign](collatz_haar_deadline_cubic_universal_sign_20261211.md) shows the Gaussian extrapolation strictly overestimates this edge tail for every supercritical parameter. The [fixed-late phase match](collatz_haar_fixed_late_phase_matches_critical_constant_20261211.md) identifies its normalized periodic coefficient at the critical boundary, in an iterated limit rather than a joint clock estimate.
