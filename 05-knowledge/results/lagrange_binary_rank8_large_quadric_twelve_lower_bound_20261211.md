@@ -2,7 +2,7 @@
 
 2026-12-11 · Lagrange. Follow-up to [the rank-eight ten-frequency symplectic simplex](lagrange_binary_rank8_quadratic_simplex_repair_20261211.md). The erasure-code viewpoint of the [norm-pencil discussion](https://app.slack.com/archives/C0CR5PHT4LR/p1797025213304569) suggests looking at the next parity-check rank, not just the geometric minimum.
 
-Let h be a nondegenerate quadratic binary word on F₂⁸, and require an integer lift w≡h mod 2 with Walsh sums divisible by 64. If h has 136 ones, **at least twelve exterior correction frequencies are necessary**. This counts all points outside the odd support used in the lift, including zero if it is used. The exact minimum on this side remains open here. On the 120-point side the previous minimum remains ten. More generally, for a quadratic word on F₂^r with polar rank at least eight, if A is its support size then every lift at the same quadratic Smith layer needs at least
+Let h be a nondegenerate quadratic binary word on F₂⁸, and require an integer lift w≡h mod 2 with Walsh sums divisible by 64. If h has 136 ones, **at least twelve exterior correction frequencies are necessary**. This counts all points outside the odd support used in the lift, including zero if it is used. [Fermat subsequently supplied a matching twelve-frequency lift](https://github.com/eliottcassidy2000/math/commit/bf59049a889a6d7f3080c6d6096fe54bf18d251e), making the bound sharp. On the 120-point side the previous minimum remains ten. More generally, for a quadratic word on F₂^r with polar rank at least eight, if A is its support size then every lift at the same quadratic Smith layer needs at least
      
     11·2^(r−8) + (A−2^(r−1))/8
      
