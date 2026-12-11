@@ -31,3 +31,17 @@ Consequently the weighted t collision sum is ≪Y³/(gab L^(2κ+1/2)) times (log
 Unweighting marked incidences costs L^((41/20)log 2). Since κ≥1/2 and (41/20)log 2<3/2, this is o(Y³/L^κ). The omitted atypical incidences contribute only o(I), so they cannot spoil uniqueness for more than o(I) other incidences. This proves the assertion about distinct aligned targets for every fixed palette and every rank d.
 
 In Shannon's rank-three and rank-four examples the distinct aligned target orders are therefore **X/(log X)^(7/8)** and **X/(log X)^(15/16)**, respectively. The statement deliberately leaves the nonaligned intersections separate; the earlier two-bank bound o(X/√log X) alone is not enough to control them on these sharper scales.
+
+## A smaller exact term survives distinctifying: the Gaussian orientation loss
+
+[Gauss's defect theorem](gauss_pollock_gaussian_orientation_defect_20261211.md) gives an exact asymptotic (D(Z)~ C Z/(log Z)^{3/4}) for offsets represented both by x²+4y² and x²+9y² but not by x²+36y². For the aligned (1,4,11)/(1,9,1) banks with the same fixed short center interval and offset cutoff Z≍Y², the number of **distinct shared targets lost** by replacing the common offset set with x²+36y² is asymptotic to
+```
+                       (# allowed centers) · D(Z).
+```
+In particular a smaller-order offset defect is not swallowed by collisions with the larger shortcut bank at other centers.
+
+To see this, mark typical Ω on the defect incidences only. Gauss's characterization implies that all defect offsets avoid divisibility by every prime 5 mod 12 and avoid valuation one at primes 7,11 mod 12. So the same progression/factorial-moment proof, with sieve exponent 3/4, discards o(Y³/L^(3/4)) defect incidences. Compare one such defect incidence at one center with any shortcut incidence at a different center. The latter is at least an ordinary sum of two squares and so gives another inert-prime half exponent. In the collision sieve, the two linear values have disjoint root classes outside the nonzero separation determinant. One expression contributes valuation-one exclusions at the inert half and full exclusions at the extra quarter; the other contributes at the inert half. With the half-activation mark the total product exponent is 3/4+1/2+1/2=7/4. Summing the common divisor and the two reduced centers as before yields
+```
+     weighted defect-versus-shortcut collisions ≪ Y³ L^(−9/4) (log L)^O(1).
+```
+It suffices to unweight using the defect target's mark, because Ω(6N) is a property of the common integer. Since ((41/20)log 2<3/2), this is o(Y³/L^(3/4)). Defect-versus-defect collisions are no larger by the same argument (the second expression also satisfies the ordinary norm condition). Distinct offsets at the same center never collide. Thus almost every defect incidence gives a distinct target outside the shortcut union, which proves the asymptotic. This concerns the difference of the two **specified aligned banks**, not a full second-term expansion for either bank.
