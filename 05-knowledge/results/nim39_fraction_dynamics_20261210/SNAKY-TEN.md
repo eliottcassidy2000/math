@@ -138,6 +138,8 @@ The opening replay uses the exact version of the same neighborhood test. Let $N$
 /tmp/math-snaky-ten --opening 6 /tmp/math-snaky-three-turn.txt /tmp/math-snaky-four-turn.txt /tmp/math-snaky-five-turn.txt 0 -1 > /tmp/math-snaky-six-turn.txt
 ```
 
+The opening implementation packs a row and column at stride 128. Initial six- and seven-turn candidate spans are at most 19 and 20. At eight or nine turns the first completed three-stone successor uses all old stones and has span at most 20, including the starting coordinate. Subsequent extension bounds at seven, six, five and four turns are respectively 11, 8, 8 and 8. The first two are the singleton reductions; at five turns a newly used cell in a connected four-turn core has an adjacent old cell at the distance-eight threshold, and the three-turn catalogue has diameter at most eight. If a smaller core is already present, its live target cells at these late steps lie within four of an old cell. Final residuals extend at most four more. Thus the column span of each continuation through the three-turn test is at most $20+11+8+8+8+4=59$, below the signed half-stride 64. Each carried block is retained only if it belongs to a continuation of the current node.
+
 ## A line side test: four more placements
 
 **PROVED.** Give Maker every lattice point of any oblique straight line in advance, let Maker move first, and allow four more placements. Breaker prevents Snaky. This holds for infinitely many original stones and every real line distinct from a horizontal or vertical line. An oblique line intersects each of Snaky's two parallel rows or columns at most once. Thus a completing copy must contain two old line points and all four new stones. Its two old points force its line direction, up to square symmetry, to be $(m,1)$ with $m=1,2,3,4$. Lines containing fewer than two lattice points are already excluded by the same condition.
@@ -201,3 +203,40 @@ Represent an initial subset of $n$ consecutive lattice-diagonal sites by its bin
 For the generating functions including the empty word, put $D=1-x-x^2-x^3-x^4$. The score-zero function is $A=(1+x+x^2+x^3)/D$, by separating an initial short ones-run with a zero. On either side of the unique long run of a score-one word is an empty context or a short-run word separated by one zero. Each context has series $1+xA=1/D$. Thus the score-one function is $(x^4+x^5+x^6)/D^2$ and the score-two function is $1/(1-2x)-A-(x^4+x^5+x^6)/D^2$. The eight-site row applies directly to the occupancy bits on one diagonal of an $8\times8$ binary matrix used as the initial position. The nineteen urgent seven-bit masks have a run-based definition; the nineteen six-stone one-turn forks have a target-overlap definition. There is a direct obstruction to identifying them by containment: on each of the nineteen forks, the maximum number of occupied points on any lattice diagonal is exactly two. Each urgent diagonal mask contains four consecutive diagonal points. Thus no translation or square symmetry embeds even one of the full urgent masks into a six-stone fork.
 
 At seven further placements and with at most **three** oblique old stones, the corrected six-turn cores admit exactly three collinear deletion patterns. On a lattice diagonal they have indices $012$ or $013$ up to reversal. The new direction is a **knight move**: take three consecutive points along primitive vector $(1,2)$ or its square symmetries. For $(0,0),(1,2),(2,4)$ the six winning first cells are $(0,1),(0,2),(1,1),(1,3),(2,2),(2,3)$. No pair on an oblique line can complete the smaller straight six-turn core in one move. Combined with the five-turn-catalogue deletion result, all three configurations first win at seven further placements. The optional third catalogue path checks these patterns.
+
+### The reflection quotient gives 61 defended positions
+
+Mark the two endpoints of the $n$-site observation window and let its reversal act on the binary mask. Translation of a pattern *inside* the marked window can give a different word. Write $A_n=[x^n]A$ for the number of defended words and $P_n$ for the number fixed by reversal. For $m\ge2$,
+$$
+ P_{2m}=A_{m-1}+A_{m-2},\qquad P_{2m+1}=A_m+A_{m-1}+A_{m-2}.
+$$
+An even palindrome doubles the terminal ones-run of its left half, so this run must have length zero or one. For an odd palindrome, a central zero admits any avoiding left half; a central one permits terminal run zero or one. Burnside gives $(A_n+P_n)/2$ defended masks modulo reversal. All mask orbits, without reference to the outcome, number $(2^n+2^{\lceil n/2\rceil})/2$.
+
+| Window | All mask orbits | Defended words | Defended palindromes | Defended orbits | Urgent orbits | Breaker-first winning orbits |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 2 | 2 | 2 | 0 | 0 |
+| 2 | 3 | 4 | 2 | 3 | 0 | 0 |
+| 3 | 6 | 8 | 4 | 6 | 0 | 0 |
+| 4 | 10 | 15 | 3 | 9 | 1 | 0 |
+| 5 | 20 | 29 | 7 | **18** | 2 | 0 |
+| 6 | **36** | **56** | 6 | 31 | **5** | 0 |
+| 7 | 72 | 108 | 14 | **61** | 10 | **1** |
+| 8 | 136 | 208 | **12** | 110 | 24 | 2 |
+
+At seven sites only two of the 16 palindromes contain a four-run. They are the urgent $0111110$ and the Breaker-first winning $1111111$. This gives $61=(108+14)/2$ for the defended reversal quotient, while the oriented urgent column has 19 words. The entries give native meanings to $2,3,6,18,36$ and $1,2,3,5,6,12,56,61$ using the stated window, outcome and symmetry. The counting functions also produce other values. A correspondence with an external prime or divisor selection would require additional structure. [Word and reversal replay](check_snaky_lines.py)
+
+### Extending an odd cycle along the diagonal
+
+A periodic binary word gives an actual infinite-board Snaky position by putting stones at $(j,j)$ according to the bit at $j\bmod p$. Every four-run now repeats at arbitrarily many separated starts. Thus the only scores are 0 and 2: the periodic word is defended through five exactly when it avoids $1111$ cyclically. A change of period origin translates the lattice; a reversal reflects it. These symmetries allow necklaces and bracelets to count the position up to the corresponding actions.
+
+Let $T$ have states $0,1,2,3$ recording the current trailing ones-run, one zero-labelled arrow from every state to 0, and a one-labelled arrow $j\to j+1$ for $j<3$. Every admissible cyclic word contains a zero and specifies a unique closed walk with a marked origin. Thus $L_p=\operatorname{tr}(T^p)$ counts its defended labelled words. The trace satisfies the same fourth-order recurrence, starting $L_0=4,L_1=1,L_2=3,L_3=7$. For odd prime $p$, a nonidentity rotation fixes only the constant zero among defended words, giving $(L_p+p-1)/p$ defended necklaces.
+
+For $p=2m+1$ each reflection fixes words of the form $b\,u\,u^{\mathrm{rev}}$, with $|u|=m$. At the opposite edge, the final ones-run of $u$ must have length at most one. At the fixed vertex, $b=0$ imposes no further constraint, while $b=1$ also requires an initial ones-run of length at most one. For $m\ge4$ the number fixed is $F_p=A_{m-1}+A_{m-2}+A_{m-2}+2A_{m-3}+A_{m-4}$, by pinning the required zero or zero-and-one at each constrained end. Burnside gives $(L_p+p-1+pF_p)/(2p)$ defended bracelets. At **period 19** the counts are $L_{19}=260111$, $F_{19}=565$, **13691** defended necklaces and **7128** defended bracelets. The replay independently obtains $L_p$ by rooting the word at one of its $k$ zeros and summing $\frac pk [z^{p-k}](1+z+z^2+z^3)^k$. The cyclic predicate applies to every period; its construction does not single out Fermat primes. [Cyclic run calculation](check_snaky_lines.py)
+
+### A one-bit Nim edit decomposes the nineteen as $12+5+2$
+
+View an occupancy mask as a binary Nim word; toggling bit $i$ is XOR with $2^i$. Write $J_n$ for the number of edges of the $n$-dimensional Boolean cube with score 0 at one end and score 2 at the other. A score-zero word has every ones-run of length at most three. Inserting one stone can only merge the two adjacent runs. To reach score 2 the new run must have length seven, so the edited substring must be $1110111$ with the middle zero toggled. The outer contexts must be empty or separated by a zero. Conversely each such marked hole gives a jump, hence $J(x)=x^7/D^2$.
+
+Given any urgent word, replace its unique long run of length $\ell=4,5,6$ by $1110111$, marking the middle toggle. This is a bijection preserving the two outer contexts. If $U_n$ counts urgent $n$-bit words, it gives $U_n=J_{n+1}+J_{n+2}+J_{n+3}$. In particular the 19 urgent seven-bit words split as **12** with a four-run, **5** with a five-run, and **2** with a six-run. This is a decomposition by an actual game predicate and a reversible one-bit move.
+
+On the eight-site diagonal exactly **18** cube edges join score 1 to score 2. Each of the three winning words (a seven-run at either end, or the eight-run) has exactly six urgent one-cell deletions. A seven-run also has one score-zero deletion at its center; the eight-run has two endpoint deletions retaining score 2. This accounts for the two score-zero-to-two edit edges $J_8=2$ as well. [Single-bit edge replay](check_snaky_lines.py)

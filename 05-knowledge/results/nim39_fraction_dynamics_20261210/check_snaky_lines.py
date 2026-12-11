@@ -282,19 +282,85 @@ def six_from_four(path):
 
 
 def diagonal_words():
-    for n, wanted in [(6, (56, 8, 0)), (7, (108, 19, 1)), (8, (208, 45, 3))]:
-        counts = [0, 0, 0]
+    avoiding = []
+    rows = []
+    for n in range(9):
+        counts, fixed = [0]*3, [0]*3
         for word in range(1 << n):
             runs = [i for i in range(n - 3) if (word >> i) & 15 == 15]
             score = 0 if not runs else 1 + (runs[-1] - runs[0] >= 3)
             counts[score] += 1
-        assert tuple(counts) == wanted
-        print(n, 'diagonal bits, scores', counts)
+            bits = [(word >> i) & 1 for i in range(n)]
+            fixed[score] += bits == bits[::-1]
+        avoiding.append(counts[0])
+        m = n//2
+        if m >= 2:
+            assert fixed[0] == avoiding[m-1] + avoiding[m-2] + (avoiding[m] if n%2 else 0)
+        orbits = [(v+w)//2 for v, w in zip(counts, fixed)]
+        rows.append((counts, fixed, orbits))
+    assert [rows[n][0] for n in (6,7,8)] == [[56,8,0],[108,19,1],[208,45,3]]
+    assert [sum(rows[n][2]) for n in (1,2,3,6)] == [2,3,6,36]
+    assert rows[5][2][0] == 18 and rows[7][2][0] == 61 and rows[8][1][0] == 12
+    for n in (5,6,7,8):
+        print(n, 'diagonal bits: score counts / palindrome counts / reflection orbits', rows[n])
     six_forks = [q for q in forks() if len(q) == 6]
     spans = Counter(max(max(Counter(x + s*y for x, y in q).values()) for s in (-1, 1))
                     for q in six_forks)
     assert spans == {2: 19}
     print('Maximum diagonal incidence among six-stone forks', dict(spans))
+
+
+def odd_cycles():
+    trace = [4, 1, 3, 7]
+    for n in range(4, 20):
+        trace.append(sum(trace[-4:]))
+    results = {}
+    for p in [5, 7, 11, 13, 17, 19]:
+        # Independently root a cyclic word at one of its k zero sites.
+        coeff = [1] + [0]*p
+        labelled = 0
+        for k in range(1, p+1):
+            coeff = [sum(coeff[max(0,i-3):i+1]) for i in range(p+1)]
+            num = p*coeff[p-k]
+            assert num % k == 0
+            labelled += num//k
+        assert labelled == trace[p]
+        m = p//2
+        fixed = 0
+        for mask in range(1 << (m+1)):
+            half = f'{mask:0{m+1}b}'
+            word = half + half[:0:-1]
+            fixed += '1111' not in (word + word[:3])
+        necklaces = (labelled + p - 1)//p
+        bracelets = (labelled + p - 1 + p*fixed)//(2*p)
+        results[p] = (labelled, fixed, necklaces, bracelets)
+    assert results[19] == (260111, 565, 13691, 7128)
+    print('Period 19 labelled, reflection-fixed, necklaces, bracelets', results[19])
+
+
+def bit_edits():
+    def score(w, n):
+        starts = [i for i in range(n - 3) if (w >> i) & 15 == 15]
+        return 0 if not starts else 1 + (starts[-1] - starts[0] >= 3)
+
+    urgent, jumps = [], []
+    for n in range(14):
+        urgent.append(sum(score(w,n) == 1 for w in range(1 << n)))
+        pairs = Counter()
+        for w in range(1 << n):
+            before = score(w,n)
+            for i in range(n):
+                if not w & (1 << i):
+                    after = score(w | (1 << i), n)
+                    pairs[before, after] += 1
+                    if before == 0 and after == 2:
+                        assert i >= 3 and ((w >> (i-3)) & 127) == 119  # 1110111
+        jumps.append(pairs[0,2])
+        if n == 8:
+            assert pairs[1,2] == 18
+    assert all(urgent[n] == sum(jumps[n+1:n+4]) for n in range(11))
+    assert jumps[8:11] == [2,5,12]
+    print('Urgent length seven by run length six, five, four', jumps[8:11])
 
 
 if __name__ == '__main__':
@@ -303,6 +369,8 @@ if __name__ == '__main__':
     diagonal_holes()
     diagonal_profile()
     diagonal_words()
+    odd_cycles()
+    bit_edits()
     if len(sys.argv) >= 2:
         horizontal_lines(sys.argv[1])
     if len(sys.argv) >= 3:

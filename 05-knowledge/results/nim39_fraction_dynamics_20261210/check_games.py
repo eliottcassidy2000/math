@@ -174,7 +174,34 @@ def check_game():
           f"{grundy.cache_info().currsize} labeled reachable positions")
 
 
+def diagonal_observer():
+    exchanges = set()
+    for r in range(5):
+        for c in range(5):
+            ghost = translate(r, c)
+            projected = sorted(i for (i, j) in ghost if i == j)
+            if projected:
+                assert len(projected) == 2
+                assert sum(ghost[i,i] for i in projected) == 0
+                exchanges.add(tuple(projected))
+    assert exchanges == {(1,3),(2,3),(2,4),(3,4),(3,5),(4,5),(4,6)}
+    ghost = translate(0,1)
+    shared = {(j,j) for j in (4,5,6)}
+    candidates = [(i,j) for i in range(8) for j in range(8) if i != j and (i,j) not in ghost]
+    shared.update(candidates[:32])
+    boards = [{p:1 for p in shared | {q for q, value in ghost.items() if value == sign}}
+              for sign in (1,-1)]
+    assert all(len(b) == 39 for b in boards) and line_totals(boards[0]) == line_totals(boards[1])
+    masks = [{i for i in range(8) if (i,i) in b} for b in boards]
+    assert masks == [{3,4,5,6},{1,4,5,6}]
+    for w in range(256):
+        runs = [j for j in range(5) if (w >> j) & 15 == 15]
+        assert bool(runs and runs[-1]-runs[0] >= 3) == ((w & 126) == 126 and bool(w & 129))
+    print('Diagonal exchange graph; 39-stone matched scans', sorted(exchanges), masks)
+
+
 if __name__ == "__main__":
+    diagonal_observer()
     check_board()
     check_time_samples()
     check_game()
