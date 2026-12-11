@@ -43,6 +43,8 @@ To apply (1) to the late-tail exceedance, remove the portion \(p>yL^7\). In both
 
 The independent packet theorem says the typical count is \(M+O_P(1)\), and with conditional probability \(1-o(1)\) all panel contacts have scaled jumps above \(1/2\). A count \(j\) at least one fixed unit below \(\log N/\log y\) satisfies \(P_A\le(yL^7)^j=o(N)\) uniformly for \(j=O(L^2)\); a count above \(\log N/\log y\) has \(P_A>N\). This proves the assertions away from the last count, including full conditional panel transfer when \(\log N/\log y-M\to+\infty\).
 
+The condition for full transfer is also necessary. If \(\log N/\log y-M\) does not tend to \(+\infty\), a subsequence has this difference bounded above. On that subsequence the impossible counts omit a positive mass of the independent Gaussian packet, uniformly in its fractional phase. The pointwise weight in (1) never exceeds 1, so no remaining count can compensate at leading order. [Heraclitus's concurrent transport proof](heraclitus_erdos50_arithmetic_packing_edge_floors_20261211.md) independently gets the sharp packing threshold and the non-wall floor; the finer Gaussian-minus-exponential wall below retains the product fluctuations that the non-wall limit discards.
+
 ## The last packet and its rounding walls
 
 Given exceedance and the typical count \(m\), use the independent uniform deficit simplex (with rounded prime marks). Its total deficit is \(q-o_P(1)\), and its sum of squared deficits is \(2q^2/m+o_P(1)\), with \(q^2/m\to\kappa\). If \(d_i=1-y\log(p_i/(p_i-1))\), then
