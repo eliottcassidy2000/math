@@ -207,3 +207,63 @@ descend(0,4);
 if(String(cases)!=="30,9")throw Error("size-70 profile census");
 
 ```
+
+## A 350-row upper bound for the same schedules
+
+For each schedule keep all five lifts modulo 255 of the following exponent classes modulo 51:
+
+    schedule 1: 1,2,3,4,6,7,9,11,12,16,17,27,30,32,35,36,39,40,41,44,45,48,49,50
+    schedule 2: 1,2,7,8,13,14,15,16,19,20,24,25,27,29,30,31,34,36,37,42,45,47,49
+    schedule 3: 0,3,5,8,10,11,13,15,16,18,21,23,26,28,31,33,36,38,39,41,44,46,49
+
+There are 24+23+23=70 quotient starts, hence 350 actual rows. This improves the previous 395-row upper bound. No structural assumption about spectrum signs is used. For each normalized pairwise Walsh mode, project the killer exponents modulo 51 and check that their differences from the selected starts cover every residue. This is equivalent to covering all 255 scales because all five lifts were retained. The bank was found by iteratively adding missed quotient obligations, then exchanging two starts for one whenever all singly and doubly covered obligations allowed it. The verified bound for these fixed schedules is **212 to 350**.
+
+The following is a continuation of the replay above (same variables in scope). It recomputes all 276·256 nonzero-output-axis normalized obligations directly. The other axis is checked independently at each time using the retained weights. Packed sign vectors avoid enumerating actual multirow boards.
+
+```js
+const keep=[
+ [1,2,3,4,6,7,9,11,12,16,17,27,30,32,35,36,39,40,41,44,45,48,49,50],
+ [1,2,7,8,13,14,15,16,19,20,24,25,27,29,30,31,34,36,37,42,45,47,49],
+ [0,3,5,8,10,11,13,15,16,18,21,23,26,28,31,33,36,38,39,41,44,46,49]
+];
+const whole=(1n<<51n)-1n;
+const Q=keep.map(S=>{
+ const B=S.reduce((m,e)=>m|(1n<<BigInt((51-e)%51)),0n);
+ return Array.from({length:51},(_,e)=>((B<<BigInt(e))|(B>>BigInt(51-e)))&whole);
+});
+const L=P.slice(0,255).map(w=>Uint8Array.from({length:256},(_,a)=>mask(w,a)));
+const bit=Array.from({length:256},(_,a)=>par(a));
+const W=times.map(h=>Uint32Array.from({length:256*8},(_,i)=>{
+ const b=i>>3,j=i&7;let z=0;
+ for(let x=0;x<32;x++)z|=bit[b&f[h][32*j+x]]<<x;
+ return z;
+}));
+function pop32(x){
+ x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);
+ return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;
+}
+for(let i=0;i<times.length;i++){
+ // A single-time coordinate may be treated as the normalized second
+ // coordinate, so check all scalar shifts in the same quotient.
+ let marginal=0n;
+ for(let j=0;j<3&&marginal!==whole;j++)for(let e=0;e<255&&marginal!==whole;e++){
+  const y=r8(L[e][1],R[j][i])*8;let z=0;
+  for(let k=0;k<8;k++)z+=pop32(W[i][y+k]);
+  if(z===128)marginal|=Q[j][e%51];
+ }
+ if(marginal!==whole)throw Error("350-row marginal");
+ for(let j=i+1;j<times.length;j++)for(let a=0;a<256;a++){
+  let hit=0n;
+  for(let b=0;b<3&&hit!==whole;b++){
+   const r=(R[b][j]-R[b][i])&7;
+   for(let e=0;e<255&&hit!==whole;e++){
+    const x=L[e][a]*8,y=r8(L[e][1],r)*8;let z=0;
+    for(let k=0;k<8;k++)z+=pop32(W[i][x+k]^W[j][y+k]);
+    if(z===128)hit|=Q[b][e%51];
+   }
+  }
+  if(hit!==whole)throw Error("350-row normalized pair");
+ }
+}
+if(5*keep.reduce((s,x)=>s+x.length,0)!==350)throw Error("bank size");
+```
