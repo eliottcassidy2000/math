@@ -65,3 +65,20 @@ for(let K=0;K<=70;K++){
 console.log({blocks:71,checked});
 
 ```
+
+
+## Why the same corner rule fails at every odd prime
+
+This is a *formal* p-weighted analogue: replace each 2^(K+1−e) in P_K by p^(K+1−e), keeping the binomial coefficients. It is not being identified with an actual p-color seam. Its reversed and scalar-normalized Hankel entries are 2 p^(a+b) (x)_(a+b)/(a+b+2)!. The two rank-specialization strings still apply. What fails is the sharpness of the corner.
+
+Let Delta_m be the leading m-square determinant of this polynomial Hankel matrix. Replace its last column m−1 by column m, calling the new determinant Delta'_m. Exactly,
+
+    Delta'_m(x) / Delta_m(x) = [p m/(2m+1)] · (x−m+1).
+
+Both determinants are divisible by the same D_m. The old determinant has degree m(m−1), the new one at most one more. At x=m−1 the new last column is identically zero and D_m is nonzero, so the linear quotient has root m−1. For the leading coefficient ratio, remove the entrywise 2 and the p powers, and use the reciprocal-factorial determinants. Multiply column b by (b+m+1)!, making the rows polynomials in b of degrees m−1,…,0. Replacing b=m−1 by b=m multiplies the evaluation Vandermonde by m and the column normalization by 1/(2m+1). The p powers contribute one extra factor p. This gives the stated exact ratio.
+
+For every odd prime p take m=(p²−1)/2 and K=m. Both minors exist in the (K+1)-square. The ratio has valuation −1, since K−m+1=1, p∤m, and 2m+1=p². Thus a single adjacent column exchange beats the leading corner by one p-adic digit. For example at p=3, K=4, m=4, the corner valuation is 18 and the exchanged minor has valuation 17. This counterexample for every odd p explains why the binary unit argument cannot be transplanted by simply changing the base.
+
+## An explicit local polynomial diagonalization in the binary case
+
+The same divisibility also gives a constructive elimination over Z_(2)[x], rather than only after substituting x=K. After m leading eliminations, each Schur-complement entry is a bordered (m+1)-minor divided by the leading m-minor. It is divisible by D_(m+1)/D_m; the next leading pivot is exactly this polynomial times a unit. Clear that row and column within the local polynomial ring and proceed. Thus a complete binary diagonalization can use the consecutive corner pivots.
