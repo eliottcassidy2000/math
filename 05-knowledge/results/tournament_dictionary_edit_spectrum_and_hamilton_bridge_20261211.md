@@ -6,7 +6,7 @@
 
 This opens a cumulative dictionary: state the objects, the operation, the preserved data, and a test for what is lost. Here A000568 counts **ordinary unlabeled tournaments**; in the merged space a tournament and its converse also represent one point. The **edit quotient** (one arc flip) is not the **Hamilton metagraph** (reverse the arcs of a directed Hamilton path). The two have different operators even when they use the same nodes.
 
-**Marked spectral attachment entry:** [Physical sign-observer banks](tournament_dictionary_spectral_arc_sign_observer_banks_20261211.md) use a reversed new arc to recover each nonzero frequency block; a possible antipodal kernel pair needs one named bit. These marked extensions are not the unmarked edit quotient below.
+**Marked spectral attachment entry:** [Physical sign-observer banks](tournament_dictionary_spectral_arc_sign_observer_banks_20261211.md) use a reversed new arc to recover each nonzero frequency block; a possible antipodal kernel pair needs one named bit. For a specified converse involution, compare [the ternary fibers of spectral differences](tournament_dictionary_converse_symmetric_observer_fibers_20261211.md) with [the exact antipodal fibers of full spectral pairs](tournament_dictionary_converse_full_spectral_fibers_20261211.md). These marked extensions are not the unmarked edit quotient below.
 
 ## Exact spectrum of the edit quotient
 
