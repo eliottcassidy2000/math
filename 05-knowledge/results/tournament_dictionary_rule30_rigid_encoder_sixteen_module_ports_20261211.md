@@ -9,8 +9,9 @@ same rigid 4-tournament**, ordered transitively between the copies.
 This gives overhead 16, which is optimal within the following template:
 the anchor is a fixed disjoint union of strongly connected modules,
 each supplying one uniform orientation bit per added row vertex; the row
-vertices form a transitive chronological spine, and the entire tournament
-must be rigid. This is not a lower bound for arbitrary Rule 30 encodings.
+vertices form a transitive chronological spine, the tower through time t
+is determined by the observed rows through t (no lookahead in unused bits),
+and the entire tournament must be rigid. This is not a lower bound for arbitrary Rule 30 encodings.
 
 ## Canonical names without size tags
 
@@ -71,7 +72,7 @@ uniform external arcs extend every internal automorphism to the whole
 graph. Below order four the only nontrivial strongly connected tournament
 is the directed triangle, which is not rigid. Thus four such ports cost
 at least sixteen vertices. Allowing singleton anchors, nonmodular
-guards, or data arcs within the chronological spine changes the template,
+guards, lookahead, or data arcs within the chronological spine changes the template,
 and the lower bound does not cover those variants.
 
 For the exact replay, the nine initial sites determine the three finite
