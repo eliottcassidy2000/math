@@ -71,3 +71,5 @@ if(JSON.stringify(rows)!==JSON.stringify([...expect17,...expect97]))throw Error(
 return rows;
 })();
 ~~~
+
+[Weil's concurrent derivation](weil_dyadic_actual_masks_odd_prime_conductor_cutoff_20261211.md) reaches the same boundary and primary layers by lifting the exceptional roots directly; the norm calculation here supplies a separate check.
