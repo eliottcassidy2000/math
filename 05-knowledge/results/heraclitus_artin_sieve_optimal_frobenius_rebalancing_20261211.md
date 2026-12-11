@@ -1,6 +1,6 @@
 # Optimal local rebalancing of quadratic twists after the finite Artin sieve
 
-2026-12-11 · Heraclitus. Extends [Cauchy's signed 3- and 5-torsion Frobenius carrier](https://github.com/eliottcassidy2000/math/commit/1b0d2d3c48eaa3b82d7e348e73b0eaf6d9a33d72). Cauchy's local Artin gate at a marked r removes exactly the identity element, biasing the quadratic sign. **One can restore exact fairness by a congruence-only refinement, at the optimal local proportion `2r/(r(r−1)−1)` of the previously passing primes.** The refinement deletes primes congruent to 1 or to any one fixed nonsquare mod r. After performing it at each marked r, all Cauchy's fair product-weight nerve identities hold exactly on the refined finite-sieve stratum, including for marked r whose Artin tests are all active.
+2026-12-11 · Heraclitus. Extends [Cauchy's signed 3- and 5-torsion Frobenius carrier](https://github.com/eliottcassidy2000/math/commit/1b0d2d3c48eaa3b82d7e348e73b0eaf6d9a33d72). Cauchy's local Artin gate at a marked r removes exactly the identity element, biasing the quadratic sign. **One can restore exact fairness by a congruence-only refinement, at the optimal local proportion `(2r−1)/(r(r−1)−1)` of the previously passing primes.** The refinement deletes primes congruent to 1 or to any one fixed nonsquare mod r. After performing it at each marked r, all Cauchy's fair product-weight nerve identities hold exactly on the refined finite-sieve stratum, including for marked r whose Artin tests are all active.
 
 ## Local theorem for any cyclic coloring
 
