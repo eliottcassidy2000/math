@@ -45,3 +45,60 @@ Every even q is already impossible for any coprime p: p is odd, and the alternat
 For d=1 and odd q≥7, the fixed-gap criterion uses only columns through 5, which have eventual period two, and p is even. For q=5 the corridor and distinctness force b_4=5, b_3=4 and b_2∈{2,3}. Compare the alternating source offset 3 at j=5n+2; the target offset is 2b_2−1=3 or 5. For q=3 the same comparison has offset b_2+2=4 or 5. Each has period two and p even. For q=1, doubling was excluded by the four-column argument in the previous note. This completes d=1 without assuming that the offsets are Beatty or ordered.
 
 The eight-column packed left prefix, with transition X↦(X<<2) XOR ((X<<1) OR X) masked to eight bits, enters a 2-cycle. The 29-column prefix enters a 4-cycle. Thus, for example, with d=3 and q>15, all slopes with 4|p are excluded; the same holds for d=5 and q>25. These are arithmetic classes of unbounded numerators rather than a slope-by-slope finite scout. General unbounded self-embeddings and the remaining fixed-gap classes are open.
+
+
+## Using the next temporal jump: every gap up to ten, and an unbounded-numerator family
+
+In the same argument choose source column s≥3 instead of 3. The small occupied offset b_r≤d+1 still supplies a source residue r∈[1,d+1]. When q>(s+2)d, the address 2r−2−s either stays in the base residue block or wraps exactly once on the negative side. In the first case H≤2d as before. In the second, k=s+2−2r≤s and the top-end corridor gives b_(q−k)≥p−k, so H≤2d+s. Consequently:
+
+**If column s has exact eventual period P and the entire prefix through s+2d has period dividing P, then for odd q>(s+2)d and even p no schedule can embed.** Advancing by q preserves the source period P (it is dyadic and q is odd); advancing the target by p reduces its period to at most P/2. Negative target offsets are constant zero and cannot match either.
+
+The verified left prefix below yields these instances:
+
+| source s | exact period P | allowed prefix through | gaps excluded for q>(s+2)d |
+|---:|---:|---:|---:|
+| 8 | 4 | 28 | d≤10 |
+| 29 | 8 | 399 | d≤185 |
+| 400 | 16 | 87,866 | d≤43,733 |
+
+For the first two rows one can also check that the prefix through 28 returns in four steps and that through 399 returns in eight; the following replay checks all those widths by comparison on the common final cycle. The third threshold uses the exact 87,867-column period-16 replay, not the longer preprint-level jump.
+
+This leaves only odd d≤9, odd q≤10d for the first row's range: even q or odd p were already excluded. For these **95 reduced (p,q)**, begin with the integer corridor for every b_r, then filter pairwise candidate values with the exact left identity for source s=−2,…,10 and one full time cycle. One full pass wipes out a domain in every case (86,703 candidate values deleted overall). Hence **every reduced eventually periodic affine self-embedding schedule with 1≤p−q≤10 is impossible**, without any monotonicity assumption.
+
+```js
+const W=87867,T=2*W,M=(1n<<BigInt(W))-1n,F=x=>((x<<2n)^((x<<1n)|x))&M;let x=1n;for(let i=0;i<T;i++)x=F(x);
+let y=F(x),P=1;while(y!==x&&P<64){y=F(y);P++;}if(y!==x)throw Error('cycle');
+const S=[3,8,29,400],C=S.map(()=>[]);for(let t=0;t<P;t++,x=F(x))for(let j=0;j<S.length;j++)C[j].push(Number((x>>BigInt(S[j]))&1n));
+const least=(w)=>w.findIndex((_,i)=>i>0&&w.every((v,j)=>v===w[(i+j)%w.length]))<0?w.length:w.findIndex((_,i)=>i>0&&w.every((v,j)=>v===w[(i+j)%w.length]));
+for(const [w,g] of [[29,4],[400,8]]){const mask=(1n<<BigInt(w))-1n;let y=x;for(let i=0;i<g;i++)y=F(y);if((y&mask)!==(x&mask))throw Error('prefix period');}
+console.log({W,T,P,columns:S.map((v,i)=>[v,least(C[i])])});
+
+```
+
+```js
+const W=256,mask=(1n<<BigInt(W))-1n,states=[],seen=new Map();let x=1n;
+while(!seen.has(x)){seen.set(x,states.length);states.push(x);x=((x<<2n)^((x<<1n)|x))&mask}
+const a=seen.get(x),P=states.length-a;
+function L(t,h){if(h<0)return 0;if(h>=W)throw Error('reach');return Number((states[a+((t-a)%P+P)%P]>>BigInt(h))&1n);}
+const covered=[];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+for(let d=1;d<=9;d+=2)for(let q=1;q<=10*d;q+=2)if(gcd(d,q)===1){
+ const p=q+d,B=Array.from({length:q},(_,r)=>{const b=[];for(let v=Math.ceil((2*q+p*(r-2))/q);v<=(r?p:0);v++)b.push(v);return b});
+ function verify(r,s,v,w,j){for(let n=0;n<P;n++)if(L(q*n+r-1,s)!==L(p*n+v-1,2*v-2-p*j-w))return false;return true}
+ let erased=0,passes=0;
+ for(;;){let cnt=B.reduce((a,r)=>a+r.length,0);
+  for(let r=0;r<q;r++)for(let s=-2;s<=10;s++){
+   const l=2*r-2-s,j=Math.floor(l/q),t=l-j*q;
+   const ok=(v,w)=>(r===t?v===w:(v-w)%p!==0)&&verify(r,s,v,w,j);
+   B[r]=B[r].filter(v=>B[t].some(w=>ok(v,w)));
+   B[t]=B[t].filter(w=>B[r].some(v=>ok(v,w)));
+  }
+  passes++;
+  let remain=B.reduce((a,r)=>a+r.length,0);erased+=cnt-remain;
+  if(B.some(b=>!b.length)||remain===cnt)break;
+ }
+ covered.push({p,q,erased,passes,remain:B.map(b=>b.length)});
+}
+console.log({a,P,cases:covered.length,erased:covered.reduce((n,x)=>n+x.erased,0),remaining:covered.filter(x=>x.remain.every(x=>x>0)).slice(0,10),passCounts:[...new Set(covered.map(x=>x.passes))]});
+
+```
