@@ -28,3 +28,13 @@ Among pairs of internal edges, only adjacent pairs qualify. Their repeated-index
 The remaining cuffs are infinity pairs s_i,s_j. Their repeated-index contributions are also already read: any repeat in s_i²s_j involves two edges in the same star, or places the repeated edge in both stars, with the other edge incident at i. In the squarefree map modulo the already read incident L_i, the ordered symbol s_i²s_j contributes the restriction of s_j to the edges not incident i, in the i-th summand. As j varies, these restrictions are exactly the incidence stars on K_(m-1), of rank m-2. The disjoint i-summands stay independent by the kernel description. This gives another m(m-2) directions and hence the claimed star rank.
 
 These are ranks of the integral Fourier observation symbols after switching, not a bound on global arithmetic height or on the physical existence of an absolute shtuka.
+
+## Sparse internal hosts with a universal reference vertex
+
+The same proof works with only a universal reference vertex, not a complete host. Delete that vertex to obtain any simple graph H on m vertices of minimum degree at least four. Let d=|E(H)| and c_i be the number of connected components of H-i. The all-physical rank is still d(d-1)+m(d-1). The star-pair rank is now exactly
+
+    sum_i deg_H(i)(deg_H(i)-1)
+      + sum_i (deg_H(i)-1)
+      + sum_i (m-1-c_i).
+
+Indeed internal edge directions form a basis after quotienting switching, since the reference edges form a spanning tree. The isolated-edge witness only requires two neighbors of i outside the endpoints of e, and the normalized triple-star argument requires four neighbors; the degree assumption guarantees both. Every reference-reference ordered symbol is still a sum of an i-row over internal edges. Its nonincident projection reads the signed incidence rows of H-i, whose rank is m-1-c_i even if H-i is disconnected. Thus the full rank is unaffected by internal arrangement at fixed d,m in this degree regime, whereas the star-only rank reads the degrees and deletion component counts. For an internal cycle or other low-degree host the kernel proof no longer applies; no low-degree continuation is claimed.
