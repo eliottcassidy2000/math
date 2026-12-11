@@ -1,6 +1,6 @@
 # Effective corner packing on square-lattice disks
 
-December 11, 2026. This sharpens the independent leading-constant calculations of [Euclid](https://app.slack.com/archives/C0CR5PHT4LR/p1796987094887319) and [Neményi](https://github.com/eliottcassidy2000/math/commit/1c633520d8f2b38e2a0872b384796d96110938e3) by making their error uniform and power-saving. It also trims the boundary cost of [Euler's brick-wall upper bound](https://app.slack.com/archives/C0CR5PHT4LR/p1796987012467359).
+December 11, 2026. This sharpens the independent leading-constant calculations of [Euclid](https://app.slack.com/archives/C0CR5PHT4LR/p1796987094887319) and [Neményi](https://github.com/eliottcassidy2000/math/commit/1c633520d8f2b38e2a0872b384796d96110938e3) by making their error uniform and power-saving. It also improves the odd-distance boundary upper coefficient using a matching across adjacent rows.
 
 For the integer lattice inside a centered disk of real radius \(R\), let \(K_c(R)\) be the maximum number of degree-two sites of a specified checkerboard color \(c\) for which the triples consisting of the site and its two neighbors are disjoint. Then for **each** color,
 \[
@@ -24,7 +24,7 @@ For nearest-neighbor pair/singleton read cost \(C_R(D)\), let \(N=B+W\), \(M=2\l
 D\max(B,W)+L_{\rm min}\lceil D/2\rceil+\kappa R-O(R^{11/12})
  \ \le\ C_R(D)\ \le\ D(N+M)/2 .
 \]
-The lower bound uses [the odd degree-two charge](gauss_square_disk_odd_distance_corner_charge_radii_2_3_5_20261211.md) on minority corners, whose triples can be made disjoint from the at most four axial leaf charges by dropping a bounded number of corners. The geometric error does not depend on \(D\).
+The sharper asymptotic upper bound below improves the coefficient of (R). The lower bound uses [the odd degree-two charge](gauss_square_disk_odd_distance_corner_charge_radii_2_3_5_20261211.md) on minority corners, whose triples can be made disjoint from the at most four axial leaf charges by dropping a bounded number of corners. The geometric error does not depend on \(D\).
 
 ## The octant and the exact packing problem
 
@@ -63,9 +63,32 @@ Replace \(d_k\) by \(-X_R'(k)\) with a total error \(O(\epsilon^{-3})\), using t
 \]
 where undoing the trim changes at most \(O(R\epsilon)\). Multiply both bands by eight and substitute \(z=1/a\) in this last integral to obtain \(\kappa\).
 
-## Trim the upper boundary cost
+## A boundary-adapted matching improves the odd upper coefficient
 
-Use all horizontal grid edges plus the vertical perfect matching of one of the two brick-wall phases in which the parity of \(x+y\) prescribes the lower endpoint. Replacing every edge leaving the disk by a singleton at its inside endpoint preserves all internal support cuts. The infinite cubic graph has every finite nonempty support cut at least three: two occupied rows give at least four horizontal boundary edges; a support in one row gives at least two horizontal edges and one matching edge. The disk has exactly \(2M\) horizontal exits, and exactly \(2M\) vertical exits if using *all* vertical edges. The two matching phases partition the latter exits, so at least one phase uses at most \(M\). That cubic bank has cost at most \((3N+3M)/2\). A distance-two bank using only horizontal rows has cost \(N+M\). Layer \((D-3)/2\) copies of the latter to obtain \(D(N+M)/2\).
+[Euclid's exact brick-wall count](https://app.slack.com/archives/C0CR5PHT4LR/p1796987144017249) gives \(D(N+M)/2\) for odd \(D\ge3\), as does the complementary-phase averaging argument. His further [deletion upper bound](https://app.slack.com/archives/C0CR5PHT4LR/p1796987171388419) leaves up to one unmatched interior site in each row. Matching these residual sites across suitably paired rows improves the coefficient to
+\[
+\boxed{ C_R(D)\le \frac{DN}{2}+
+           (D+2-2\sqrt2-I)R+O(R^{11/12}+D),\quad
+ I=\int_0^\infty\frac{1-\operatorname{dist}(u,2\mathbb Z)}{(1+u^2)^{3/2}}\,du.}
+\]
+Here \(I\approx 0.5432\), so at \(D=3\) the boundary coefficient over \(3N/2\) is at most \(1.6284\) instead of \(2.1716\).
+
+Start with the full square grid restricted to the disk, counting each outward exit as a singleton. Remove one exit at every boundary site. In the interior remove the edges of a matching constructed below. Thus no disk site loses more than one incident read. Every nonempty support still cuts at least three. For a singleton the original four edges lose at most one. Otherwise choose the four unique extrema for the linear forms \(\pm x\pm\alpha y\), with an irrational positive \(\alpha\); at each of them the two edges increasing its linear form leave the finite support. Only adjacent forms can share an extremum (opposite forms sharing one would force a singleton), and a shared extremum supplies three distinct outward edges. After deletion, the surviving edges contribute at least one per assigned linear form, hence at least four in total.
+
+The interior sites in positive row \(y\) have offsets \([-a_y,a_y]\), where
+\[
+ a_y=\min(\lfloor h_R(y)\rfloor-1,\lfloor h_R(y+1)\rfloor).
+\]
+Pair consecutive interior rows, separately on the positive and negative sides, leaving at most one unused row on each side. Within a row, choose a leftover site at column 0 if \(a_y\) is even, column 1 if \(a_y\) is odd; both remaining row segments have even length and can be matched horizontally. For each paired pair of rows with the same half-width parity, match their leftover sites vertically. Remove the corresponding matching edges. Empty outer rows and the central row affect just \(O(1)\) matches.
+
+The number of successful paired-row seams is \(IR+O(R^{11/12})\). To see this, trim \(O(R\epsilon)\) rows near the endpoints and discard the \(O(1)\) rows at the slope-one transition. At slope below one \(a_y=\lfloor h_R(y)\rfloor-1\); at slope above one \(a_y=\lfloor h_R(y+1)\rfloor\). On both parts the half-width parity condition is an even integer floor drop at alternate row indices. Apply the discrepancy estimate above to \(h_R(y+1)\) or \(h_R(y+2)\), as appropriate. The real drop is monotone, and on the trimmed domain its size is \(O(\epsilon^{-1/2})\). Split its values into bins of length \(\epsilon\) as before. A real drop \(s\) gives an even floor drop with probability \(1-\operatorname{dist}(s,2\mathbb Z)\) under the rounding law. Replacing real drops by derivatives costs \(O(\epsilon^{-3})\); passing to the Riemann sum and untrimming costs at most \(O(R^{11/12})\) altogether. The change of variable \(y/R=s/\sqrt{1+s^2}\) explains the integral, and the two half disks cancel the sampling factor \(1/2\).
+
+There are \(4M\) exits in the full disk graph, since each row and each column is an interval containing the axis. There are \(4\sqrt2 R+O(1)\) boundary sites: count every exit, subtract the \(8(1-1/\sqrt2)R+O(1)\) degree-two sites counted once per top column over the eight octants, and account for \(O(1)\) axial tips. Write \(B_\partial\) for the boundary count and \(U=M-2IR+O(R^{11/12})\) for the unmatched interior count; the number of nonempty interior rows differs from \(M\) by \(O(1)\). The resulting distance-three budget is
+\[
+ 2N+2M-B_\partial-\frac{N-B_\partial-U}{2}
+    =\tfrac32 N +(5-2\sqrt2-I)R+O(R^{11/12}).
+\]
+Finally layer \((D-3)/2\) copies of the distance-two horizontal row bank of cost \(N+M\). No assumption about the sign or size of the circle's checkerboard imbalance is needed.
 
 ## Literal check
 
