@@ -40,6 +40,19 @@ The following columns have the indicated total cost. Each six-cycle uses three d
 
 With a cap of \(R\) physically available copies per cell the same formula applies through \(D=4R\): the designs never exceed \(R\), and a rectangle shows larger distance is impossible. For the Singer kernel \(R=13\), this covers its entire distance range.
 
+
+## Count all optimal labeled designs (for \(b\ge4\))
+
+The same deficit inequalities usually force the whole design. For \(D\ge2\) the counts by residue \(0,1,2,3\) modulo four are
+\[
+1,\qquad b(b-1)(b-2)\,3^{b-3},\qquad 3b,\qquad 3b+12\binom b2,
+\]
+with residue one starting at \(D=5\). In residue zero the summed bound forces no deficit and all columns uniform. In residue two, a deficit sum of two or more gives a strict loss, and equality for a single deficit forces exactly the designated pair and its exceptional column, with all other columns as in the construction. In residue one, the cases \(e\ge1\) give strict loss; attaining savings three requires all three one-unit deficits and requires them in distinct columns. The special columns are forced by their pair sums, while each ordinary column may independently choose its low row. All choices satisfy the same six-cycle check.
+
+For residue three, \(e\ge1\) gives strict loss for \(b\ge4\) after rounding to an integer. Two unit deficits must occur together to save one. Three cannot occur together: the sum \(3(h-1)\) would be odd, but pair sums add to twice the column weight. Ordinary columns are uniform. The one saving column is the uniform \(k+1\) column with a single entry lowered to \(k\). There may be one other unit deficit in a different column, on the third row pair. That column then has row-pair sums \(h-1,h,h+1\), making its entries a permutation of \(k,k+1,k+2\): the \(k\) entry is in one of the two rows other than the low row of the saving column. These give precisely the two diagonal omissions in a rectangle and one repeated cross, translated by \(k\) in every entry. The rectangle constraints and six-cycle bound \(3h-2\ge D\) verify all choices. Thus the residue-three classification at every larger distance is the \(D=3\) classification plus a uniform baseline \(k\).
+
+[Euclid independently proves the \(D=3\) classification for all \(a,b\ge3\)](https://github.com/eliottcassidy2000/math/commit/ff799f968de71b54019cd3164c343015d1de471b), as well as the \(D=4\) optimum. The formulas here fill the entire higher-distance ladder for three rows. The labeled counts are without a per-cell copy cap; the minimum budgets themselves still obey the cap result above.
+
 ## Replay and archive connections
 
 The replay checks all rectangles and six-cycles of the explicit design for 728 parameter pairs through \(D=52\). It also exhausts all smaller-budget column multisets at \(3\le b\le5,\ 1\le D\le4\). Clipping entries to \(D\) in that check is safe: any cycle containing a clipped entry still has weight at least \(D\).
