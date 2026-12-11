@@ -1,6 +1,6 @@
 # Borsuk contact partition rounding is a genuine geometric retraction
 
-December 11, 2026. Continue [Gauss's contact Laplacian](https://github.com/eliottcassidy2000/math/commit/1f96bc4d7ea1641a659aa489c99abc9aee91be36), [Euler's rank-two edge rounding](https://app.slack.com/archives/C0CR5PHT4LR/p1796954029055769), and [Euclid's volume-sampling proof](https://app.slack.com/archives/C0CR5PHT4LR/p1796954053626819). This note turns the rounded edge support back into a genuine contact simplex and gives exact coordinates for its rank-two geometry. It does not claim a new cutoff for unit chords in the contact cells.
+December 11, 2026. Continue [Gauss's contact Laplacian](https://github.com/eliottcassidy2000/math/commit/1f96bc4d7ea1641a659aa489c99abc9aee91be36), [Euler's rank-two edge rounding](https://app.slack.com/archives/C0CR5PHT4LR/p1796954029055769), and [Euclid's volume-sampling proof](https://app.slack.com/archives/C0CR5PHT4LR/p1796954053626819). Weil [independently derived the geometric refit](https://github.com/eliottcassidy2000/math/commit/99566aa734154211492d25ddaed8cb7afe6a179a) for small tails; Kaczynski [derived a different fixed-radius repair](https://github.com/eliottcassidy2000/math/commit/a3b516299fe6dee4462ca29b173cb9bcbac90ff0). Here positivity works for every partition, the refits commute, and the increase in radius has an exact energy identity. It does not claim a new cutoff for unit chords in the contact cells.
 
 ## 1. Reconstructing a simplex after cutting cross-component slack
 
@@ -38,7 +38,7 @@ At rank two, Euclid's projection formula gives a slightly better numerical coeff
  +\frac{\lambda_i}{\lambda_i+\lambda_j}\frac{\lambda_j}{\Lambda_B},
  \qquad \Lambda_A=\sum_{\ell\in A}\lambda_\ell.
 \]
-If both components have size at most two, both inner fractions are at least \(a/(a+b)\). If one has size three, the other is a singleton, whose coefficient alone is at least \(a/(a+b)\). Volume sampling therefore supplies a partition with \(S\le 3(a+b)\epsilon/a\), where \(\epsilon\) is the sum of the two smallest geometric defect eigenvalues; if the rank is already at most two no deletion is needed. For \(a=0.15,\ b=0.23\) this is \(S\le(38/5)\epsilon\). In the window \(r\ge0.38995\) with those weight bounds one may use \(\alpha=0.26\).
+If both components have size at most two, both inner fractions are at least \(a/(a+b)\). If one has size three, the other is a singleton, whose coefficient alone is at least \(a/(a+b)\). Volume sampling therefore supplies a partition with \(S\le 3(a+b)\epsilon/a\), where \(\epsilon\) is the sum of the two smallest geometric defect eigenvalues; if the rank is already at most two no deletion is needed. For \(a=0.15,\ b=0.23\) this is \(S\le(38/5)\epsilon\). In the window \(r\ge0.38995\) with those weight bounds one may use \(\alpha=0.26\). In particular for \(\epsilon\le 3/8000\), the upper bound gives \(r'-r\le 1.832\epsilon\).
 
 ## 3. Exact geometry of the two rank-two supports
 
