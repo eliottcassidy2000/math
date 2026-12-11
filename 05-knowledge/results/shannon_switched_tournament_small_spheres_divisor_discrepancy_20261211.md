@@ -13,7 +13,7 @@ using the syndrome bit b and length m from Riemann's table. If n>=2, k is the nu
 ~~~
  Pr(D=j) = 2^(n-k-1) sum_S [z^j] F_S(z).
 ~~~
-Indeed two distinct cuts differ as edge vectors on a nonempty proper cut, with size at least n-1. Thus no two cut representatives modulo the global sign can yield at most j failures on the same tournament. Within this radius, finding a gauge at distance j also certifies the minimum is j. Sum the ordinary fixed-gauge orbit product over all gauge representatives, grouping gauges by S, where each group has 2^(n-k-1) representatives. This is an exact extension of the zero count to a growing range of positive defects; it is not valid by this argument once the cut balls meet.
+Indeed two distinct cuts differ as edge vectors on a nonempty proper cut, with size at least n-1. Thus no two cut representatives modulo the global sign can yield at most j failures on the same tournament. Within this radius, finding a gauge at distance j also certifies the minimum is j. Sum the ordinary fixed-gauge orbit product over all actual gauges and divide by two: each successful cut has two actual gauges differing by a global sign, even if their cycle-product assignments differ. Each S has 2^(n-k) actual gauges. This is an exact extension of the zero count to a growing range of positive defects; it is not valid by this argument once the cut balls meet.
 
 On four labels for the signed Artin sectors, the switched laws, in order of defects 0,1,2, are
 ~~~
