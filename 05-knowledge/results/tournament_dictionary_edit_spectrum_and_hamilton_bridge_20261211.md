@@ -60,6 +60,8 @@ Next decisive test: insert the invariant wedge and Pfaffian modes into the actua
 
 ## Later dictionary entries
 
+- [The optimal marked repair of the Rule 30 quotient gate](tournament_dictionary_rule30_quotient_fibre_optimal_sidecar_20261211.md): four hidden states and one adaptively chosen read after the raw chord.
+
 - [Periodic strips of the Rule 30 tournament](tournament_dictionary_rule30_periodic_strip_edit_law_20261211.md): exact leading edit and diamond coefficients from fixed-width phase densities.
 - [Fair transverse Rule 30 strips](tournament_dictionary_rule30_fair_transverse_strip_20261211.md): the independent-table motif limit coexists with a forbidden Paley-7 subtournament.
 - [Paired even petals in the reflection bank](ramanujan_erdos19_paired_even_petal_bank_20261211.md): a marked cyclic-round transfer to one-center EFL.
