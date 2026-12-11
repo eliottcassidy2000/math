@@ -67,3 +67,25 @@ with any rational-coefficient polynomials f,g,F_0,G_0. This excludes, for exampl
 Indeed, if u(τ)=η with rational cubic u, the three roots over E of u(T)−η have the same sum and sum of squares under every embedding of E: both follow from its rational two leading normalized coefficients below the monic term except the constant. Work with the three **even** matchings, so δ has one fixed real sign throughout. For their three embeddings, the relative root arrays of τ are A_i+B_{σ(i)} with A_i=f(α_i)+δF_0(α_i) and B_i=g(β_i)+δG_0(β_i); constant shifts can be removed from both. Constant sums of squares then force all three correlations between the centered A and the three cyclic rotations of centered B to be equal. Their sum is zero, so each correlation is zero. A nonzero centered B and its one-step rotation are independent over R (rotation by 120 degrees on the two-dimensional zero-sum plane); hence centered A must vanish unless centered B vanishes. If centered A vanishes, its one-rail term is in Q(δ), since all three embeddings over Q(δ) agree. Then τ lies in Q(β,δ), of degree at most six, contradictory to the degree-18 factor. The case of centered B is identical.
 
 The restriction concerns the parameter in the diagonal construction, not arbitrary primitive elements for a degree-nine compositum. It is a joint quadratic-read obstruction: the first traces can coincide on each individual rail, but the mixed correlation across relative matchings still rules out the additive split. The next search should allow actual mixed terms in C+δC and impose rationality of both relative trace and relative square trace before any moment match.
+
+## Even genuinely mixed terms need a parity-dependent marginal
+
+Refine the search over C+δC in the preceding section. In each of the two signs of δ, express the nine real values of τ as a 3×3 matrix. Subtract the grand mean and decompose into a row marginal, a column marginal, and a centered mixed remainder whose row and column sums vanish. If the marginal vectors are the **same for both signs** (the δ-weighted term has no nonconstant one-rail part), the cubic construction is still impossible, even when the mixed remainder is arbitrary. In particular a candidate must change at least one marginal across matching parity, not just add an arbitrary mixed term.
+
+Here is a Fourier test. Write indices modulo 3 and let ω=exp(2πi/3). Remove the common rational relative trace from τ by translation. The even matchings are j=i+c and the odd ones j=c−i. The common trace condition removes each mean and the centered mixed mode that is constant along its parity's matchings. For example in the even matrix, a centered mixed remainder is a real combination of the modes i+j and i−j in the exponents of ω; the latter is constant along each j=i+c, and vanishing of the three diagonal sums forces it to vanish. Thus, along the three even matchings, the τ arrays have Fourier amplitudes
+```
+p+qω^c+rω^(−c)       (c=0,1,2)
+```
+in the ω^i mode, with complex row and column amplitudes p,q and a mixed amplitude r. With the same marginals on the odd side, the amplitudes after reindexing c have the same form with q replaced by its complex conjugate and with a possibly different mixed amplitude. This uses only the real 3×3 Fourier decomposition.
+
+If either marginal is zero, constant squared norm across the even matchings forces at most one nonzero amplitude among the remaining two: the cross term of two distinct characters cannot have constant real part on all three indices unless it is zero. A single amplitude times ω^c or ω^(−c) only permutes the three relative roots, so u(τ) is constant across the three even embeddings. That cannot be a primitive sextic value.
+
+Now assume p,q are both nonzero. They come from one-rail centered triples, whose entries must be distinct: a nonconstant element of a cubic field remains of degree three over the quadratic discriminant-product field. Thus Im(p³) and Im(q³) are nonzero (on a real mean-zero triple, either imaginary part vanishes exactly at a repeated entry). Constant squared norm across the even matchings is precisely
+```
+p conjugate(r) + conjugate(q) r = −q conjugate(p).
+```
+If |p|≠|q| this forces
+```
+r = (p² conjugate(q)−q² conjugate(p))/(|q|²−|p|²).
+```
+The constant relative square trace is proportional to |p|²+|q|²+|r|². But |r|² contains the cross term −2 Re(p³ conjugate(q³))/(|q|²−|p|²)². Replacing q by its conjugate changes that term because Im(p³)Im(q³)≠0. The even and odd square traces cannot be equal, contradicting their rationality. If |p|=|q|, solvability forces p³=q³ on the even side and p³=conjugate(q³) on the odd side, again impossible. This rules out parity-independent marginals while leaving the genuinely parity-twisted search open.
