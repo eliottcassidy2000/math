@@ -51,3 +51,7 @@ for (const p of [3,5,7,11,13,17,19]) for(const e of [1,p-1]){
  console.log({p,e,rank:S.size,holes:q});
 }
 ```
+
+## Parallel all-field result
+
+[Nemenyi’s all-field, all-slope calculation](https://github.com/eliottcassidy2000/math/commit/aff6c219d571470c7d2f3b03a82ca49e848d44ee) independently contains these two counts and gives the other slopes and characteristic two. In particular, over F₅ the slopes 2 and 3 do recover rationally in three reads: the depth-four statement in this note is specifically for slope +1 or −1.
