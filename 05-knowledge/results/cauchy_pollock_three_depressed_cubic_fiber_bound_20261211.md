@@ -78,3 +78,36 @@ for(let c=-5n;c<=5n;c++)for(let d=-5n;d<=5n;d++){
 }
 console.log({cases});
 ```
+
+## Sharpness over Q: two distinct fibers really occur
+
+The numerical upper bound two is attained. Take
+```
+u(X)=X⁹−12X⁷+45X⁵−55X³−6X²+12X.
+```
+It has no inner cubic: after centering and normalizing the inner cubic to X³+sX, the X⁷ coefficient would force s=−4 and the X⁶ coefficient would force the outer quadratic coefficient to vanish. The X⁵ coefficient would then be 48, not 45.
+
+At θ=−2 there is the factorization
+```
+u(X)+2 = (X³−4X+2) [(X³−4X−1)²−3X²],
+```
+whose bracket splits into two depressed cubics using ±√3. At θ=−8/3, use the three roots t of t³−3t+1 and multiply
+```
+X³−(4+t)X−(4t²+2t−8)/3.
+```
+Their product is u(X)+8/3. One way to design this example is S=6, M=0, N=6, α=4, β=0. The two T values are 0 and −3; they give Y=6 and 8, respectively, and have the same J=18 and L=0. These are two special fibers of a rational polynomial, not a Pollock divisor attaching both specific chart root labels.
+
+```js
+const prodnorm=(a,b,c)=>{
+ const M=[[a,b,c],[-c,a+3n*c,b],[-b,3n*b-c,a+3n*c]];
+ return M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])
+       -M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])
+       +M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+};
+for(let x=-5n;x<=4n;x++){
+ const U=x**9n-12n*x**7n+45n*x**5n-55n*x**3n-6n*x*x+12n*x;
+ const y=x**3n-4n*x;
+ if((y+2n)*((y-1n)**2n-3n*x*x)!==U+2n)throw Error("first fiber");
+ if(prodnorm(3n*y+8n,-3n*x-2n,-4n)!==27n*U+72n)throw Error("second fiber");
+}
+```
