@@ -9,6 +9,8 @@
 ```
 L/2 − 1 ≥ Σ_(j=2)^w ceil( 2^(j−1) / ((p_j−1)/2) ).
 ```
+The concurrent [Hardy overlap bound at L=2](https://github.com/eliottcassidy2000/math/commit/c45698b609a4fc9414925b90349a2dab25a3376c) also rules out full fibers there and gives stronger partial-fiber bounds in that special width. The class-count obstruction below applies at arbitrary L.
+
 At these widths the proven adaptive guard upper bound is exact: τ(m) bits after the spectra, τ(m)−1 more after the center. Excluding a full fiber at a smaller width does not provide an improved adaptive upper bound there.
 
 ## 1. Why a full fiber needs at least one separate class block per prime
