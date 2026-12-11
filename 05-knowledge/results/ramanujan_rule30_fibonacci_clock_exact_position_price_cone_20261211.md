@@ -77,3 +77,41 @@ for(let w=3;w<=11;w++)for(let j=0;j<100;j++){
 }
 console.log({exact,random});
 ```
+
+## Follow-up: exact position prices with upward bias
+
+For independently Bernoulli-\(p\) free outputs, with \(1/2\le p<1\), put \(H=H_2(p)\), \(b=-\log_2(1-p)\), \(G_s=H+\lambda_s\) and \(B_s=b+\lambda_s\). The same conclusion for the canonical Gibbs prior holds with the precise inequalities
+\[
+ pB_1\le G_0,\qquad
+ p(1-p)B_2\le G_0+(1-p)G_1,\qquad
+ p B_{s+1}\le G_s\quad(2\le s\le w-3),
+\]
+again omitting absent positions. This joins the earlier uniform-price biased thresholds of [Heraclitus](heraclitus_rule30_lag_two_channel_biased_capacity_threshold_20261211.md) and [Lagrange](lagrange_rule30_lag_two_biased_fibonacci_capacity_threshold_20261211.md) to the position-price cone. At \(p=1/2\) it recovers the fair result exactly. For a uniform price the first inequality is the tight one and gives \(p(b+\lambda)\le H+\lambda\).
+
+**Proof.** Use the conditional likelihoods of the biased canonical rows in \(Q_\lambda\). The same divergence/first-variation argument holds with the expected *row score*: on a site of type \(A=(V_s,C_s)=(0,1)\), subtract \(G_s\); on a site of type \(B=(1,0)\) add \(\lambda_s-\log_2 P_p(U_s)\). On equal sites no score appears. Every \(B\) is entered from an \(A\) one tick earlier on a fresh one, with probability \(p\) conditional on \(A\) and a next original one. Because \(p\ge1/2\), a forced zero has the larger log reward, at most \(B_s\) in this notation. Assign the \(B\) reward back to the preceding \(A\). At and beyond position 2 the bulk inequality suffices. If the sole initial zero is at position 0 it is an \(A\) surely, and if the sole zero at positions 0 and 1 is at position 1 it is aligned. If both initial bits are zero, position 0 is an \(A\) and cannot produce a \(B\) at 1, while position 1 is an \(A\) with probability \(1-p\) and can produce \(B\) at 2 with probability at most \(p(1-p)\). This proves sufficiency. The same one- and two-zero witnesses as for fair bits attain each inequality exactly (the \(B\) in those witnesses reads a forced zero). For downward bias a forced one gives the larger reward, and these witnesses no longer certify this cone.
+
+Direct mismatch-recurrence check over 2,880 price profiles through width 11 (floating evaluations of the entropy constants):
+
+```js
+function check(p,lam){
+ const w=lam.length+1,H=-p*Math.log2(p)-(1-p)*Math.log2(1-p),a=-Math.log2(p),b=-Math.log2(1-p);
+ const G=lam.map(x=>H+x),B=lam.map(x=>b+x);
+ const crit=(w<3||p*B[1]<=G[0]+1e-10)&&(w<4||p*(1-p)*B[2]<=G[0]+(1-p)*G[1]+1e-10)&&B.slice(3).every((x,j)=>p*x<=G[j+2]+1e-10);
+ let ok=true;
+ for(let V=0;V<(1<<w);V++){
+   let r=0,d=0;
+   for(let t=0;t<w-1;t++){
+      const z=V>>t&1,u=1-(V>>(t+1)&1);
+      d+= z ? r*(lam[t]+(u?a:b)) : -(1-r)*G[t];
+      r=(1-r)*(z?u:p);
+   }
+   if(d>1e-9)ok=false;
+ }
+ if(ok!==crit)throw Error(JSON.stringify({p,lam,crit,ok}));
+}
+let checks=0,seed=19684;const rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)|0)>>>16)%n;
+for(let w=2;w<=11;w++)for(const p of [.5,.54,.63987,.7,.85,.96])for(let z=0;z<48;z++){
+ check(p,Array.from({length:w-1},()=>rnd(2+z%12)*.31));checks++;
+}
+console.log(checks);
+```
