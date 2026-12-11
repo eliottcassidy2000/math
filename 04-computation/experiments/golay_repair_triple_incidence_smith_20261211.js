@@ -61,3 +61,36 @@ const [u,Z]=schur(A,3,2),[n3]=schur(Z,3,1);
 const ranks=[rank(A,2),u,rank(A,5)];
 if(ranks.join()!=="209,175,193"||n3!==34)throw Error(['local factors',ranks,n3]);
 console.log({hexads:hex.size,partitions:P.length,trace,spectrum:lam.map((x,i)=>[x,mult[i]]),ranks,exactThreeValuationOne:n3,smith:[[1,175],[3,18],[15,16],[0,11]]});
+
+function swap(C) {
+ const S=[],base=C.map(i=>tt[i]);
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(let a=0;a<12;a++)if(base[i]>>a&1)for(let b=0;b<12;b++)if(base[j]>>b&1){
+ let N=base.slice();N[i]^=(1<<a)|(1<<b);N[j]^=(1<<a)|(1<<b);S.push(N.map(t=>tt.indexOf(t)));
+ }
+ return S;
+}
+const pack=[...P,...swap(P[0])];
+function makeSwapBasis(S) {
+ const basis=Array(tt.length);
+ function red(v,put=false) {
+  for(let i=0;i<v.length;i++)if(v[i]){
+   if(basis[i]){const z=v[i];for(let j=i;j<v.length;j++)v[j]=(v[j]+9-z*basis[i][j])%3;}
+   else if(put){if(v[i]===2)for(let j=i;j<v.length;j++)v[j]=v[j]*2%3;basis[i]=v;return;}
+  }
+  return v;
+ }
+ for(let t of S)red(tt.map((_,i)=>+t.includes(i)),true);
+ return {red,basis};
+}
+const {red,basis}=makeSwapBasis(pack),free=tt.map((_,i)=>i).filter(i=>!basis[i]);
+const columns=tt.map((_,j)=>{const x=red(tt.map((_,i)=>+(i===j)));return free.map(q=>x[q]);});
+const stat={},max={},row=[];
+for(let i=0;i<P.length;i++){
+ const sw=swap(P[i]); const q=rank(sw.map(u=>free.map((_,j)=>u.reduce((sum,x)=>sum+columns[x][j],0)%3)),3); const common=P[i].filter(x=>P[0].includes(x)).length;
+ stat[q]=(stat[q]??0)+1;const k=[common,q].join();max[k]=(max[k]??0)+1;if(q===7&&row.length===0)row.push(i,P[0],P[i]);
+}
+
+const first=swap(P[0]),p5=rank(A.map((row,i)=>row.concat(first.map(S=>+S.includes(i)))),5);
+if(first.length!==54||free.length!==18||p5!==209||JSON.stringify(stat)!==JSON.stringify({0:1,4:12,7:207})||max['1,4']!==12||max['0,7']!==207)throw Error('repair census');
+console.log({firstBank:{newColumns:first.length,rankAt3:220-free.length,rankAt5:p5},secondBank:stat,bySharedTriple:max,sample:row.slice(1).map(C=>C.map(i=>tt[i]))});
+
