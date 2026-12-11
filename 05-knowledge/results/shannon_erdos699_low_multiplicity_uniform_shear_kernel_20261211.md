@@ -44,3 +44,12 @@ function prob(H,k){
 }
 return [8,12,20,40].map(H=>[H,...[1,2,3,5].map(k=>{const p=prob(H,k),first=k===1?1:0,b=k===1?1/6:1/3; return (p*z*H**4-first*H**2-b)*H**2;})]);
 ```
+
+## Synthesis with Weil: a single dilogarithm generates the cumulative law
+
+Let e=H⁻² and F(x)=ζ(2) P_1(2/√x), with F(0)=0. Here P_1 uses the budget λ, not the square half-side. The exact single-address shear calculation, with r=t/x, gives F(x)=x+4∫_0^x(x−t)J(t)dt for 0<x<1. Thus F''(t)=4J(t). Taking a second finite difference of this identity gives
+```
+ ζ(2) Pr(N_H=k) = F(ke)−2F((k−1)e)+F((k−2)e)   (2≤k≤floor(H)),
+ ζ(2) Pr(N_H≤k) = F(ke)−F((k−1)e)              (1≤k≤floor(H)).
+```
+The cumulative identity telescopes from the k=1 case, as N_H≥1. [Weil's sum for the one-address law](https://github.com/eliottcassidy2000/math/commit/f35d4ac7e8618028dadfd2f20faf3e8b101431f1) now evaluates this entire count bank at once: F(x)=2∑_(j≥1) x^j/[j²(j+1)]. The probabilities are finite differences of the same dilogarithmic function, not separate integrals for each multiplicity.
