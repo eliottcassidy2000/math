@@ -82,3 +82,12 @@ function probe(a,b){
 const vals=[probe(0,1),probe(1,0),probe(0,2),probe(2,0)];
 if(String(vals)!=="194,24,130,59")throw Error(vals);
 ```
+
+
+## Gauss's mod-37 cancellation gives one probe with the same single sentinel
+
+[Gauss's independent replay](https://github.com/eliottcassidy2000/math/commit/b962356eddba22d0988384c27be2eb603930020a) gives \(J(B)=0\bmod37,\ H(B)=32\bmod37\), and signed pair \(P(1,0)-P(0,1)=-11\bmod37\). These also work in the single-sentinel quotient above for **every \(k\ge3\)**. In particular, one can have both the minimum overhead of this construction and the one-probe readout.
+
+Fix a marked fiber \(i\). In any wrap, it is compulsory to move from \(z\) to \(C_1\); this means \(C_1\) cannot always be used as the zero factor (one of its two slots is mandatory). But *every* exterior fiber \(C_j\) with \(j\ge2\) has two unrestricted slots. If the wrap is in the first path, these slots are in its pre-wrap and post-wrap segments for \(j<i\), and in its pre-wrap segment and the second path for \(j>i\). If the wrap is in the second path, they are in the first path and its post-wrap segment for \(j<i\), and in its pre-wrap and post-wrap segments for \(j>i\). In each case either slot can be empty; all these choices preserve the ascending quotient runs and the compulsory \(z\to C_1\). Both cannot be empty at once because their union is the whole fiber. Therefore such a fiber contributes exactly \(J(B)=0\bmod37\) to the wrapped count. For \(k\ge3\) there is always at least one \(j\ge2\) different from \(i\).
+
+Only the direct, nonwrapped cover remains, giving the signed value \(-11\cdot32^{k-1}\bmod37\) or its negative according to orientation. This reads the block with a single two-apex comparison. For \(k=2\) in the second slot one can still use the two-pair determinant above. For \(k\ge3\) the \(2^k\) choices are distinct *even modulo global converse*: the singleton is the unique vertex with outdegree divisible by 21, and its outdegree is 21 on every chosen board, but \(21(k-1)\) on every converse. No isomorphism can match those degrees.
