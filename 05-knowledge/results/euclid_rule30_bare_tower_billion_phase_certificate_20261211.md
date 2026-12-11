@@ -1,6 +1,6 @@
-# A billion chronological phases of the bare Rule 30 tournament
+# Four billion chronological phases of the bare Rule 30 tournament
 
-All vertices **0 through 71** are intrinsic in the infinite one-vertex Rule 30 tournament, and so is the chronological clock modulo **2^30 = 1,073,741,824**. This follows the [mod-131,072 certificate](euclid_rule30_bare_tower_mod131072_20261211.md). [Shannon's independent positive-hit equivalence method](https://github.com/eliottcassidy2000/math/commit/dd1ee4c89ef338fa852ecb752ac2e5cc77acc303) also exploits the seeded support boundary. Here finite in-degree against jointly marked classes allows a sparse replay rather than a stored full orbit.
+All vertices **0 through 76** are intrinsic in the infinite one-vertex Rule 30 tournament, and so is the chronological clock modulo **2^32 = 4,294,967,296**. This follows the [mod-131,072 certificate](euclid_rule30_bare_tower_mod131072_20261211.md). [Shannon's independent positive-hit equivalence method](https://github.com/eliottcassidy2000/math/commit/dd1ee4c89ef338fa852ecb752ac2e5cc77acc303) also exploits the seeded support boundary. Here finite in-degree against jointly marked classes allows a sparse replay rather than a stored full orbit.
 
 ## Early-window finite in-degree rule
 
@@ -16,11 +16,13 @@ To decide the all-ones condition, iterate the finite right register through one 
 2. Starting at P=1048576, scan through address 63. The full right bank searched has period 67108864. The first pass recovers 52,53,56,57 at times 28,29,88,375. The next recovers 51,54,55,59,61,62 at 26,29,28,39,49,39; the third recovers 58 and 60 at 29 and 30. This identifies **all** vertices through 62. Its smaller prefix (addresses 0–62) returns at period 33554432; rerun at width 63 rather than 64 to check that independently.
 3. Starting at P=33554432, the first pass recovers 65,67,68 at times 33,135,310. The next recovers 63,64,66,71 at 33,34,33,73. The third recovers 69,70 at 37,35. The complete bank through 71 has first return 1073741824.
 
+4. Starting at P=1073741824, the first pass recovers 73,75,76 at times 39,42,46. The second recovers 72,74 at times 36,37. The complete bank through 76 has first return 4294967296. This uses only 4,096 retained 128-bit rows: 1,024 early representatives in each of four coarse blocks.
+
 This does not prove an unbounded bootstrap or rigidity. It isolates the remaining obligation: either certify arbitrarily large clocks with this type of early in-degree witness, or find and bypass a true obstruction to the refinement.
 
 ## Sparse replay (C++17)
 
-Compile with `g++ -O3`. Arguments are coarse P, iteration cap, first and last target address, and early-window size. Example runs: `131072 1048576 43 50 1024`, `1048576 67108864 51 63 1024`, `1048576 33554432 51 62 1024`, and `33554432 1073741824 63 71 1024`. The early window is below P and before any competitor can appear.
+Compile with `g++ -O3`. Arguments are coarse P, iteration cap, first and last target address, and early-window size. Example runs: `131072 1048576 43 50 1024`, `1048576 67108864 51 63 1024`, `1048576 33554432 51 62 1024`, `33554432 1073741824 63 71 1024`, and `1073741824 4294967296 72 76 1024`. The early window is below P and before any competitor can appear.
 
 ```cpp
 #include <cstdio>
