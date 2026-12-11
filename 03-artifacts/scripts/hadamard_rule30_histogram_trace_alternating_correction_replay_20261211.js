@@ -1,0 +1,16 @@
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const f=(a,b=1n)=>{const d=gcd(a,b);return [a/d,b/d];};
+const add=([a,b],[c,d])=>f(a*d+c*b,b*d);
+const mul=([a,b],[c,d])=>f(a*c,b*d);
+const pow=([a,b],k)=>f(a**BigInt(k),b**BigInt(k));
+const norm=(l)=>{const m=l>>1,p=1n<<BigInt(m);return l%2?f(7n*p-3n,3n):f(7n*p,4n);};
+const det=l=>{const p=1n<<BigInt(l>>1);return l%2?p*p:p*(p/2n-1n);};
+const ph=f(1618n,1000n),ga=f(201n,200n),z=mul(ga,pow([ph[1],ph[0]],7));
+const R=mul([2n**9n,1n],pow(z,2)),geo=mul(pow(R,14),f(R[1],R[1]-R[0]));
+let S=[0n,1n];for(let l=1;l<=27;l++)S=add(S,mul([det(l),1n],mul(pow(norm(l),7),pow(z,l+1))));
+S=add(S,mul(geo,mul([7n**7n,3n**7n],pow(z,2))));
+S=add(S,mul(geo,mul([7n**7n,2n*4n**7n],z)));
+if(S[0]>=S[1])throw Error('renewal');
+if(2n**9n*ga[0]**2n*ph[1]**14n>=ga[1]**2n*ph[0]**14n)throw Error('pure 2');
+if(ga[0]*ph[1]**2n>=ga[1]*ph[0]**2n)throw Error('pure 1');
+console.log({scaledUpper:Number(S[0]*1000000n/S[1]+1n)/1e6});
