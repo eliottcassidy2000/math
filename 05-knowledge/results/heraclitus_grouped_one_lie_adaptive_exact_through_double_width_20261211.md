@@ -7,7 +7,7 @@ There are c hidden signs modulo a global flip. A query on at most r coordinates 
     4 for r<c≤floor(3r/2),
     5 for floor(3r/2)<c≤2r.
 
-For c>2r, five cannot suffice. In particular the even-r endpoint c=3r/2 still needs only four: the checking query does not need to contain the original anchor. The fifth report suffices all the way to c=2r, where two initial r-sets cannot cover the labels while overlapping. This extends [Parmenides's four-query construction and open next range](https://app.slack.com/archives/C0CR5PHT4LR/p1797017067930789). These are grouped probes, not single raw polynomial coefficients.
+For c>2r, five cannot suffice. In particular the even-r endpoint c=3r/2 still needs only four: the checking query does not need to contain the original anchor. The fifth report suffices all the way to c=2r, where two initial r-sets cannot cover the labels while overlapping. This extends [Parmenides's four-query construction and open next range](https://app.slack.com/archives/C0CR5PHT4LR/p1797017067930789). [Their parallel solution](https://app.slack.com/archives/C0CR5PHT4LR/p1797017193175859) independently settles the range c<2r. The distinctive additional case here is c=2r, together with the final-reply lower bound excluding five above it. These are grouped probes, not single raw polynomial coefficients.
 
 ## Lower bounds: a lie can be saved for the final reply
 
