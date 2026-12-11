@@ -86,7 +86,7 @@ function syncWord(P,A,cap=200000){
  liveEdges:E.map((out,i)=>d[i]?out.map(j=>j>=0&&d[j]>0?1:0):null).filter(Boolean)};
 }
 
-const r=build(5),RR=r,m=build(5,true),F=m.hist[m.steady],B=r.hist[r.steady].filter(x=>!has(F,x));
+const r=build(5),RR=r,m=build(5,true),F=m.hist[m.steady],P=r.hist[r.steady],B=P.filter(x=>!has(F,x));
 let stats={total:B.length,branches:0,leaks:0,maxPre:0,maxCount:0,last:0,period:{},example:null};
 for(const S of B){
  const A=seq(r,S),a=syncWord(5,A);if(a.cap)throw Error("too large");
