@@ -87,3 +87,9 @@ Replay compares the formula with 126,180 eligible input phases and checks maximu
  return {diag,attempts,highPrimes,lowSplitPrimes,small};
 })()
 ```
+
+## Gaussian elliptic read and concurrent refinement
+
+Under \(U=2X+1,\ V=2Y\) the cubic becomes \(V^2=U^3-U\), the Gaussian CM curve. For \(p\equiv3\bmod4\), pairing \(U\) with \(-U\) cancels its cubic character sum, so \(a_p=0\) without needing a point count. Thus the signed count is exactly \((p-3)/4\) at \(p\equiv3\bmod8\) and \((p+1)/4\) at \(p\equiv7\bmod8\). The Gaussian curve, not a free sign product, controls the remaining two residue classes.
+
+[Gauss independently identified the same sign lock](https://github.com/eliottcassidy2000/math/commit/b3a2d0009ebe7be0d0ca71201495febad8edfdcc) and proved stronger simultaneous full primitive order for sufficiently large moving inputs in the eligible carriers. The exact finite-\(p\) elliptic formula and the split involution at every attained phase order are separate parts of the present calculation.
