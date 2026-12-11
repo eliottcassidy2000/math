@@ -1,0 +1,15 @@
+# Balanced excursion packets can require arbitrarily many distinct types
+
+Extend [Euler's signed excursion ledger and two-packet optimum](https://app.slack.com/archives/C0CR5PHT4LR/p1797028439110779) to a finite bank of return packets on the same marked lane. A packet i has integral displacement d_i and internal extrema u_i <= min(0,d_i) and v_i >= max(0,d_i), as measured from its starting height. The fixed-lane hypothesis means that concatenation is legal whenever the heights fit; if there is a further lane state, use that state in the graph too.
+
+## Exact finite decoder
+
+On vertices 0,...,W, put the labeled arc i from h to h+d_i precisely when -u_i <= h <= W-v_i. Then optimum width is the least W for which this graph has a directed cycle (loops count). Each zero-drift word of width at most W translates into a cycle walk in this graph; a directed cycle can in turn repeat indefinitely. A simple optimal period uses at most W+1 packets, or at most (W+1) times the number of lane states in the state-expanded graph. Width is monotone, so after using any known feasible upper bound one can binary search and recover a witness by strongly connected components. In the linear 97-phase ledger the number of starting phases for a particular indefinite period of width W is max(0,97-W); optimization over packet words therefore uses this exact decoder, not just the displacement gcd.
+
+## Many-way gluing cannot be reduced to pairs
+
+Take all positive packets to stay between their endpoints, and one negative packet of displacement -B to do the same. Every nonempty balanced word then needs width at least B. At width B the negative packet can only go B to 0; thus the lower bound is attained if and only if the positive displacements generate B as a nonnegative integral combination. With additional positive intermediate excursions it is instead the positive-arc reachability test from 0 to B. Overhangs are therefore tested by the same decoder, without discarding the coin relation.
+
+For an arbitrarily large number m>=2 of positive types, put q=m+1, choose M>sum_(i=0)^(m-1) q^i, and set d_i=M+q^i and B=sum d_i. A list using m+1 or more positive packets has total >B, because B<(m+1)M. If it uses at most m-1, its displacement is at most (m-1)M+(m-1)q^(m-1); to exclude this possibility choose, more specifically, M>m q^(m-1). It must therefore use exactly m positive packets. After subtracting mM the coefficients in base q are at most m<q; their digit values must all be one. Consequently the optimal width B is attained by every ordering of all m positive types once, followed by the negative packet, but **cannot be attained by any proper sub-bank**. Every optimal period is a concatenation of those m! possible blocks, up to cyclic rotation. For three packet types even small examples work: +2,+3,-5 reach width 5, while the best pair needs width 6. Multiplying all displacements makes the absolute pairwise gap arbitrarily large.
+
+This turns the two-packet theorem into a genuinely many-way exact gluing test for legal return banks. It does not supply new legal Collatz packets or imply integer Collatz descent.
