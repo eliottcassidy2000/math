@@ -60,6 +60,8 @@ Next decisive test: insert the invariant wedge and Pfaffian modes into the actua
 
 ## Later dictionary entries
 
+- [The eventual gap of switch-refreshed Hamilton reversal](tournament_dictionary_refreshed_hamilton_eventual_gap_20261211.md): even–odd split and a tied pair of sparse and macroscopic odd-order supports.
+
 - [Switch-refreshed Hamilton reversal](tournament_dictionary_switch_refreshed_hamilton_20261211.md): the Eulerian spectrum, exact four-vertex hidden memory, and both marked elliptic noise frequencies.
 
 - [Switching edit spectra](tournament_dictionary_switching_edit_extremal_spectrum_20261211.md): Eulerian support, the first cycle mode, and the exact bottom.
