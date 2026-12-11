@@ -1,0 +1,53 @@
+# A facet filter for lattice characters, and an exact eleven-clock from two signed triples
+
+2026-12-11. The checkerboard correction on rational boards is one member of a finite-character boundary law. The proof below works in any dimension and distinguishes a signed residue count from the matching defect it can only bound. For the two archived triples, keeping their first and third slots gives a concrete test in which two different sides can share a Fourier mode at 11 but cannot share one at 5.
+
+## Facet filter
+
+Let K be a bounded, full-dimensional polytope in R^d, d≥2, with primitive integral outward facet normals a_F, support intercepts h_F, and normalized facet volumes V_F (Euclidean facet volume divided by covolume of ker(a_F)∩Z^d). Let χ:Z^d→C* be a nontrivial finite character, and write Δχ(S)=Σ_(x∈S∩Z^d) χ(x). Say F is resonant when χ is trivial on ker(a_F)∩Z^d. For a resonant F there is a unique ζ_F≠1 with χ(x)=ζ_F^(a_F·x), by primitivity. Then for R≥1, and any bounded translation s,
+
+    Δχ(RK+s) =
+      R^(d−1) Σ_(F resonant) V_F ζ_F^(L_F+1)/(ζ_F−1)
+      + O_(K,χ)(R^(d−2)),
+    L_F = floor(R h_F+a_F·s).
+
+The same law holds for a board eroded by a fixed finite step set A containing 0. Use L_F=floor(Rh_F+a_F·s)−max_(v∈A) a_F·v; keep the original V_F. The erosion is the board of points x such that x+v belongs for every v∈A. Rational *normals* suffice; the h_F need not be rational.
+
+Proof. Choose e∈Z^d with χ(e)≠1, and multiply the sum by 1−χ(e) to get Σ_x χ(x)(1_P(x)−1_P(x−e)), where P denotes the board. The contributing points lie in bounded-width strips at facets. Intersections of strips at distinct facets contain O(R^(d−2)) lattice points (opposite parallel strips are disjoint for large R). Up to that error the strip of F with k=a_F·e>0 consists, with negative sign, of slices a_F·x=L_F+1,…,L_F+k; with k<0 it consists with positive sign of L_F+k+1,…,L_F. A slice within O(1) of RF contains R^(d−1)V_F+O(R^(d−2)) lattice points, by counting tangent-lattice fundamental cells: only boundary cells are ambiguous, and their total volume is O(R^(d−2)). Bounded displacements of its edge planes change the slice by the same order. This also handles erosion, since all its intercepts move by O(1) at fixed R.
+
+In a nonresonant slice, translate by a fixed tangent lattice vector t with χ(t)≠1. The symmetric difference is confined to its boundary cells, so its χ-sum is O(R^(d−2)). In a resonant slice of level j, χ=ζ_F^j. Here ζ_F^k=χ(e)≠1, and the signed geometric sum over the slices, divided by 1−χ(e), is ζ_F^(L_F+1)/(ζ_F−1), for either sign of k. This proves the formula.
+
+For a prime p and χ(x)=exp(2πi b·x/p), a facet survives exactly when [a_F]=[b] in projective space over F_p. For the checkerboard in dimension two, this is exactly the two-odd-components condition, and the coefficient reduces to (V_F/2)(−1)^L_F. This extends the signed-count ingredient in the [symmetric polygon calculation](https://github.com/eliottcassidy2000/math/commit/79e1640e0a1cbc24024cef9c584c3aaf9472ec73) and the [general polygon matching bounds](https://github.com/eliottcassidy2000/math/commit/03ccee37b9c4bc6c98b1ef565caf49e97a089a39), not the matching theorem. For broader lattice-sum context see [Berline–Vergne's local Euler–Maclaurin formula](https://arxiv.org/abs/math/0507256); the strip argument gives this specific character coefficient directly.
+
+## The marked pair (2,−5,3), (−1,5,−7)
+
+Delete the marked middle slot (the entries −5 and +5). On the remaining square chart take a=(2,3), b=(−1,−7) as normals. The determinant is −11. Therefore modulo every prime except 11 their normal lines are distinct, including at both 3 and 5. Modulo 11, b=5a. This is a projective identification at 11, not an identification of the two characters themselves or a level-11 elliptic correspondence.
+
+On the parallelogram |a·x|≤R, |b·x|≤R, with integral R, take χ(x)=ζ^(a·x), ζ=exp(2πi/11). Set u=a·x, v=b·x. The map Z²→Z² has image exactly v≡5u (mod 11), since the image is contained in, and has the same index as, this congruence lattice. If n_j counts integers in [−R,R] of residue j mod 11, the χ-weighted sum is exactly
+
+    Σ_(j mod 11) ζ^j n_j n_(5j).
+
+For R≡5 (mod 11) the n_j are all equal, so the sum is zero exactly, despite all four facets being resonant. For R=11s, n_0=2s+1 and all other n_j=2s, so the sum is exactly 4s+1. The two infinite progressions demonstrate that resonance selects eligible facets but does not guarantee a surviving boundary term. Each of the four edges of K has normalized length 2/11. For a general R the facet formula thus predicts (2R/11)[D_R(ζ)+D_R(ζ^9)]+O(1), with D_R(z)=Σ_(j=−R)^R z^j; both progressions give the expected linear term. At 3 or 5 any nontrivial character sees at most one opposite facet pair.
+
+A checkerboard analogue with identical continuum widths is the standard integral-radius diamond and its translate by (1/2,0). The first has signed count (−1)^R(2R+1); in the translate the two x-support phases oppose, and reflection x↦1−x pairs the entire lattice board into opposite colors, giving zero exactly. Thus removing phase loses information even after all facet normals, widths and edge lengths are fixed. This is the same reason to retain a mark and its image separately in the projective dictionary; it does not provide global Frobenius glue.
+
+Replay (JavaScript; integer congruences, no complex tolerances). The inverse has numerators 7u+3v and −u−2v over 11.
+
+```js
+const mod=(x,n)=>(x%n+n)%n;
+for(let R=0;R<=160;R++){
+  const actual=Array(11).fill(0), deck=Array(11).fill(0);
+  for(let u=-R;u<=R;u++){
+    ++deck[mod(u,11)];
+    for(let v=-R;v<=R;v++){
+      if(mod(7*u+3*v,11)||mod(u+2*v,11))continue;
+      ++actual[mod(u,11)];
+    }
+  }
+  for(let r=0;r<11;r++){
+    if(actual[r]!==deck[r]*deck[mod(5*r,11)])throw Error("fiber");
+    if(R%11===5&&actual[r]!==actual[0])throw Error("zero");
+  }
+  if(R%11===0 && actual[0]-actual[1]!==4*R/11+1)throw Error("amplitude");
+}
+```
