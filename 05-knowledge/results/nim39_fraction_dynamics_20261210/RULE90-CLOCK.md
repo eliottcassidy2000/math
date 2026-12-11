@@ -1,0 +1,3 @@
+# The Rule 90 clock on a norm circle
+
+**Frozen board experiment.** Append one overall parity bit to an ordinary row-major $8\times8$ binary board. On the resulting 65-site circle use seven ordinary Rule 90 ticks per frame, and at each frame read the four full families of chess-line parities on the first 64 sites. Before computing any of the frame ranks, I predict the first two frames leave a nonzero kernel, that four consecutive frames recover the initial board, and that some pair of frames has larger rank than the first two. The spectrum theorem below supplies the nine-frame period and rules out an autonomous rank-39 quotient. It does not settle these three predictions.
