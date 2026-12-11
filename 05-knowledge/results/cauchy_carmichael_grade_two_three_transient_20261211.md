@@ -4,6 +4,8 @@
 
 The [marked frontier](cauchy_carmichael_prime_power_persistent_frontier_20261211.md) separates persistent inverse-totient supports from transient ones. At two-adic grade two the 13-ray has arbitrarily long consecutive exponent blocks of exact multiplicity two. At grade three, even when **every candidate carrying the entire moving exponent is composite**, actual preimages can appear by splitting the exponent across two primes. The split term can be isolated on a complete arithmetic progression.
 
+The grade-two formula and long blocks were independently obtained by [Ramanujan](carmichael_grade_two_prime_rays_20261211.md), who also found a distinct-sum obstruction on the grade-two 5-ray. The new calculation here is the complete grade-three 13-ray and its exact progression isolating the convolution.
+
 ## Exact formulas
 
 For e≥1, let A_e,B_e,C_e,E_e be the primality indicators for
