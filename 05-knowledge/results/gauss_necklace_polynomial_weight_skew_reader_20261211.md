@@ -30,7 +30,7 @@ Indeed the eigenvalue product of the base unit-cycle Laplacian on the nonconstan
 
 Now set b=1,c=2M,a=M for any prime M>3n. Then ((τ/n−1)/M) mod M reads f mod M **exactly**, since the determinant is evaluated at I+M·B. For two positive residues the difference factors as in the real dominant-rail proof, with both factors nonzero and of absolute value <3n; for r>0 the wrap comparison factors as f(r)−f(0)=(n−r)(3r−2), again with both factors <3n. So f mod M is injective on all r. Choosing one prime 3P<M<6P for all n≤P now gives linear chain lengths even when the chosen periods are composite. This modular design trades (1,b,2) with high-order readout for (M,1,2M) with low-order readout. If adjusting only the base conductance is allowed, the first theorem still applies without any prime choice.
 
-In fact, dropping the gcd requirement on the probes does not permit sub-logarithmic query count at P=O(log D): a bank with k readings only sees d modulo lcm(n_1,…,n_k)≤P^k.
+In fact, dropping the gcd requirement on the probes does not beat the Ω(log D/log log D) query order at P=O(log D): a bank with k readings only sees d modulo lcm(n_1,…,n_k)≤P^k.
 
 ## Exact replay
 
