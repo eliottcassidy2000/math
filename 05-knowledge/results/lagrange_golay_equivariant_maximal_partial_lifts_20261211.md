@@ -105,3 +105,72 @@ if(census!==11011 || stable!==49 || cnt["12/8"]!==27 || cnt["13/no"]!==9 ||
    cnt["17/no"]!==1 || cnt["no/no"]!==12) throw Error(JSON.stringify(cnt));
 console.log({results,census,stable,cnt,ex});
 ```
+
+## The full \(A_5\) action changes the orthogonal answer
+
+Adjoin the order-five coordinate permutation \([5,0,6,4,2,9,7,3,1,8,10,11]\) from the same seminar. Together with \(g\) these generate the displayed \(A_5\). Use one systematic basis and impose *both* stability equations at once. Across all nonzero subspaces of \(W\), there is one invariant line, no invariant two- or three-space, one invariant four-space, four invariant hyperplanes, and \(W\).
+
+- The only liftable \(A_5\)-stable hyperplane has normal \(111112\). It has \(3^3=27\) free \(A_5\)-stable lifts, none self-orthogonal.
+- The only invariant four-space has normals \(111110,000001\). It has exactly one free \(A_5\)-stable lift and that lift is not self-orthogonal.
+- The invariant line has nine stable lifts, of which three are self-orthogonal. Thus the maximum self-orthogonal rank *for \(A_5\)* drops all the way to one, despite being four for the single order-three action.
+
+These counts distinguish deleting dimensions to retain freeness from Euler's separate one-torsion-direction repair that retains the full reduction. Neither implies the other. The two-generator replay below enumerates RREF normal spaces in every rank and concatenates the constraints before row reduction.
+
+```js
+const G = [0,7,9,8,3,1,2,5,4,6,10,11];
+const masks=[7,11,44,28,50,21,26,38,41,49];
+const W=Array.from({length:5},(_,i)=>masks.map(m=>(m>>i)&1?1:2).concat(1,1));
+W.push([2,0,2,1,1,1,0,0,0,0,1,0]);
+const mod=x=>(x%3+3)%3;
+function reduce(M){
+ const a=M.map(row=>row.map(mod)), piv=[];if(!a.length)return {a,piv};
+ for(let j=0,d=0;j<a[0].length&&d<a.length;j++){
+  const i=a.findIndex((row,i)=>i>=d&&row[j]);if(i<0)continue;
+  [a[d],a[i]]=[a[i],a[d]];a[d]=a[d].map(x=>mod(x*a[d][j]));
+  for(let h=0;h<a.length;h++)if(h!==d){const q=a[h][j];a[h]=a[h].map((x,k)=>mod(x-q*a[d][k]));}
+  piv.push(j);d++;
+ }
+ return {a:a.slice(0,piv.length),piv};
+}
+function test(U,g,gram=false){
+ const {a:H,piv:P}=reduce(U),d=P.length,n=g[0].length;
+ const Q=[...Array(n).keys()].filter(j=>!P.includes(j)), invs=g.map(t=>t.map((_,j)=>t.indexOf(j)));
+ function f(A){
+  const cov=invs.flatMap(inv=>A.map(row=>inv.map(j=>row[j])).flatMap(row=>Q.map(j=>row[j]-P.reduce((s,p,h)=>s+row[p]*A[h][j],0)))); if(!gram)return cov; return cov.concat(A.flatMap((u,i)=>A.slice(i).map(v=>u.reduce((s,x,j)=>s+x*v[j],0))));
+ }
+ const F=f(H);
+ if(F.some(t=>mod(t)))return null;
+ const C=Array.from({length:d*Q.length},(_,h)=>{
+  const X=H.map(row=>row.slice());
+  X[Math.floor(h/Q.length)][Q[h%Q.length]]+=3;
+  return f(X).map((t,i)=>mod((t-F[i])/3));
+ });
+ const M=F.map((t,i)=>C.map(c=>c[i]).concat(mod(-t/3)));
+ const R=reduce(M).piv;
+ if(R.includes(C.length))return {lift:false};
+ return {lift:true,dim:C.length-R.length};
+}
+
+const G5=[5,0,6,4,2,9,7,3,1,8,10,11];
+const D=[0,1,2,3,4,5],modes={};
+function walk(front,k,p){
+ if(!k){check(front);return}
+ for(let i=p;i<=6-k;i++)walk(front.concat(i),k-1,i+1);
+}
+function check(P){
+ const Q=D.filter(i=>!P.includes(i));
+ const slots=P.flatMap((i,h)=>Q.filter(j=>j>i).map(j=>[h,j]));
+ for(let code=0;code<3**slots.length;code++){
+  const C=P.map(i=>D.map(j=>i===j?1:0));
+  slots.forEach(([h,j],a)=>C[h][j]=Math.floor(code/3**a)%3);
+  const U=Q.map(i=>W[i].map((x,j)=>mod(x-P.reduce((s,p,h)=>s+C[h][i]*W[p][j],0))));
+  const v=test(U,[G,G5]);if(!v)continue;
+  const h=test(U,[G,G5],true),key=(v.lift?v.dim:"no")+"/"+(h?.lift?h.dim:"no");
+  modes[Q.length].push([key,C.map(r=>r.join(""))]);
+ }
+}
+for(let d=1;d<=6;d++){modes[d]=[];walk([],6-d,0);}
+const expected={"1":[["2/1",["100001","010000","001002","000101","000011"]]],"2":[],"3":[],"4":[["0/no",["111110","000001"]]],"5":[["no/no",["111110"]],["no/no",["111111"]],["3/no",["111112"]],["no/no",["000001"]]],"6":[["no/no",[]]]};
+if(JSON.stringify(modes)!==JSON.stringify(expected))throw Error(JSON.stringify(modes));
+console.log(modes);
+```
