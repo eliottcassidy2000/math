@@ -1,0 +1,27 @@
+# Frankl at 161: two projected witnesses cannot share a triple or a four-set
+
+This is a rank cut for the small-deficit branch left open by the [sixteen large-deficit exclusions](https://github.com/eliottcassidy2000/math/blob/60b9543a1d76121f8555538c17399bacc8ea6e7d/05-knowledge/results/frankl161_sixteen_exact_three_cube_exclusions_erdos_20261211.md). Under the upstream draft's size bound and the usual stabilized minimum reduction, take a hypothetical 161-member family with exactly three degree-80 points. Suppose one tight direction x has seven complete edges. If the projection has exactly two maximum columns, its two degree-79 preimage witnesses **cannot appear together in any original member of rank 3 or 4**. This cut permits both triples and non-antichain column orders. It is not an exclusion of the seven-edge branch.
+
+## Input from the smaller-cap projection
+
+Write P_x for the seven lower endpoints of complete x-edges, and j_w for the number of its members containing w. By the [second-witness argument at seven edges](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/frankl161_second_projection_witness_erdos_20261211.md), the projection G deleting x has 154 members at cap 77. Its two maximum columns w₁,w₂ had degree 79 originally, with j_w₁=j_w₂=2. In that argument a tight maximizer with j=3 prevents a second minimizer by the equality case of the one-mark count, so the two minima can indeed be chosen of this exterior type. We use only that the two projected degrees are 77 and that *every* projected degree is at most 77.
+
+In any 154-member family with cap 77, the assumed cap inequality B(76)≤152 implies that **the set of all maxima cannot be covered by a single basis member**, but does not by itself exclude a basis containing a particular pair when there are three or more maxima. The rank cut proved here is for the explicitly tagged branch in which w₁,w₂ are the **only** degree-77 columns of G, or more generally are any designated pair that no projected basis member contains together. In the exactly-two case deleting one such basis would immediately leave 153 members at cap 76, contradicting B(76)≤152. We do not assume this for the branch with three or more projected maxima.
+
+## Lifting a two-witness obstruction
+
+In a union-closed family every nonempty row is a union of basis members below it. Hence, if no G basis contains both w₁,w₂, every G row U containing both is a union of a row containing w₁ but not w₂ and a row containing w₂ but not w₁. Group its basis constituents into those two classes, putting constituents containing neither in either class. Both chosen rows are proper subsets of U. This representation also gives an exact cross-union rule on the projected trace classes:
+
+    G_11 = {A∪B : A∈G_10, B∈G_01}.
+
+If U has a *unique* original lift F, lift the two proper partners in any way. Their union is a lift of U and must equal F. Both partner lifts are proper in F, so F is not an original basis member. If U has two lifts, at least one is reducible by the same argument. Thus every original basis member containing both witnesses lies in a full x-fiber. In particular an original basis member omitting x and containing both lies in P_x.
+
+## The five-base count
+
+The normalized original family has no sets of size one or two. Its triples are pairwise disjoint by the [upstream overlap result](https://github.com/long-mathematics/frankl-union-closed-sets/blob/main/entropy/finite/fourteen/context/frankl_restrictions.md) at these parameters. Therefore every triple or four-set is a basis member: two proper nonempty subsets of a four-set would have to be distinct triples, and hence cannot both occur.
+
+Suppose first that such a row contains x,w₁,w₂. Its projection U has rank two or three. The rank-two case cannot decompose into proper nonempty projected rows (no projected singleton exists). In rank three, its two projected partners must be the two distinct rank-two rows obtained by omitting one witness at a time. Because original two-sets do not exist, both partners lift to original triples containing x. They are distinct and overlap, impossible.
+
+Now suppose such a row U contains both witnesses but omits x. It is an original basis member, so U∈P_x. The largest x-omission M_x is the top element of P_x: join any complete edge in direction x with the union of all x-omitting rows. It contains both witnesses since each occurs on P_x. Every lower endpoint B in P_x omitting both cannot be contained in U, because |U∖{w₁,w₂}|≤2 and B is nonempty (an empty x-edge base would give a forbidden singleton). Therefore B∪U is strictly larger than U and lies in P_x containing both witnesses. Since j_w₁=j_w₂=2, it must be the other common endpoint M_x. In particular U and M_x are distinct, and those are the only two endpoints containing either witness. The other five endpoints all omit both, contain M_x∖U, and can differ only on U∖{w₁,w₂}. There are at most four such endpoints. Contradiction.
+
+The same argument gives a usable conditional cut at a higher rank: if a joint basis member U omits x, there must be at least five distinct edge bases between M_x∖U and M_x∖{w₁,w₂}. The split uses the actual exterior mask, not just its rank. The rank-three/four forbidden incidence and the exact projected cross-union rule can be added to the tagged rank model without charging an additional independent entropy term. The branch with more projected maxima still needs a separate analysis of which pairs can cooccur in their irreducible generators.
