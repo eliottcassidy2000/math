@@ -3,13 +3,15 @@
 from collections import Counter, defaultdict
 from itertools import combinations
 from math import gcd
+from functools import cache
 from pathlib import Path
 import sys
 
-from check_snaky_eight import OFFSETS, residual_board, win_three, win_two
+from check_snaky_eight import OFFSETS, residual_board, touching_one, win_three, win_two
 
 
 def masks(edges):
+    edges = tuple(edges)
     cells = sorted(set().union(*edges))
     idx = {v: 1 << i for i, v in enumerate(cells)}
     return {sum(idx[v] for v in e) for e in edges}
@@ -168,8 +170,117 @@ def line_five():
     print('Oblique five-turn classes', classifications, 'winning heights', outcomes)
 
 
+def diagonal_holes():
+    origin = (0, 0)
+    for missing in (-1, 0, 1, 2):
+        blocker = (1, 1) if missing <= 0 else (-1, -1)
+
+        def old(v):
+            return v[1] - v[0] == 1 and v[1] != missing
+
+        def live(new):
+            stones = {origin, new}
+            copies = touching_one(origin) if new is None else touching_one(origin) | touching_one(new)
+            residuals = {frozenset(v for v in e if v not in stones and not old(v)) for e in copies}
+            return {e for e in residuals if len(e) <= 3}
+
+        # A distant second stone cannot help once the first region is unthreatening.
+        assert not first_player_three(live(None), blocker)
+        for z in ((r, c) for r in range(-8, 9) for c in range(-8, 9)):
+            if z not in (origin, blocker) and not old(z):
+                assert not win_three(masks(e for e in live(z) if blocker not in e))
+    print('Single-hole diagonal defenses passed')
+
+
+def diagonal_blockers(full):
+    """Preliminary blocks defeating the fixed first Maker move at the origin."""
+    origin = (0, 0)
+
+    def old(v):
+        return v[1] - v[0] == 1 and (full or -1 <= v[1] <= 2)
+
+    def live(new):
+        copies = touching_one(origin) if new is None else touching_one(origin) | touching_one(new)
+        stones = {origin, new}
+        residuals = {frozenset(v for v in e if v not in stones and not old(v)) for e in copies}
+        return {e for e in residuals if len(e) <= 3}
+
+    single = live(None)
+    probes = set().union(*single)
+    children = []
+    for z in ((r, c) for r in range(-8, 9) for c in range(-8, 9)):
+        if z == origin or old(z):
+            continue
+        edges = live(z)
+        idx = {v: 1 << i for i, v in enumerate(sorted(set().union(*edges)))}
+        raw = frozenset(sum(idx[v] for v in e) for e in edges)
+        if win_three(raw):
+            children.append((z, idx, raw))
+            probes.add(z)
+            probes.update(idx)
+
+    @cache
+    def survives(raw, marked):
+        return win_three({e for e in raw if not e & marked})
+
+    lost = {origin}
+    for prior in probes:
+        if old(prior):
+            continue
+        failed = None
+        residual = {e for e in single if prior not in e}
+        if full and first_player_three(residual):
+            failed = {b for b in set().union(*residual) if not first_player_three(residual, b)}
+        for z, idx, raw in children:
+            base = idx.get(prior, 0)
+            if z == prior or not survives(raw, base):
+                continue
+            check = (set(idx) | {z}) if failed is None else failed
+            failed = {b for b in check if b == z or not survives(raw, base | idx.get(b, 0))}
+            if not failed:
+                break
+        if failed is None or failed:
+            lost.add(prior)
+    return lost
+
+
+def diagonal_profile():
+    expected = {(-3, -1), (-2, 0), (-1, -1), (-1, 1), (0, -1),
+                (0, 0), (0, 2), (1, 0), (1, 1), (1, 3)}
+    assert diagonal_blockers(full=False) == diagonal_blockers(full=True) == expected
+    cartesian = {(c + 1, r + 2) for r, c in expected}
+    assert cartesian & {(y, x) for x, y in cartesian} == {
+        (0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2)}
+    print('Bare and full diagonal have identical first-move blocker profiles')
+
+
+def six_from_four(path):
+    patterns = set()
+    for line in Path(path).read_text().splitlines():
+        if not line.startswith('W '):
+            continue
+        cells = [(v % 128, v // 128) for v in map(int, line.split()[1:])]
+        for removed in cells:
+            rest = [p for p in cells if p != removed]
+            (a, b), (c, d) = rest[:2]
+            dx, dy = c - a, d - b
+            if not dx * dy or any((x - a)*dy != (y - b)*dx for x, y in rest):
+                continue
+            g = gcd(abs(dx), abs(dy))
+            axis = sorted(x for x, _ in rest)
+            q = tuple((x - axis[0]) // (abs(dx) // g) for x in axis)
+            q = min(q, tuple(q[-1] - x for x in reversed(q)))
+            patterns.add((tuple(sorted((abs(dx) // g, abs(dy) // g))), q))
+    assert patterns == {((1, 1), (0, 1, 2, 3)), ((1, 1), (0, 1, 3, 4))}
+    print('Four oblique old stones, six moves', sorted(patterns))
+
+
 if __name__ == '__main__':
     oblique_lines()
     line_five()
-    if len(sys.argv) == 2:
+    diagonal_holes()
+    diagonal_profile()
+    if len(sys.argv) >= 2:
         horizontal_lines(sys.argv[1])
+    if len(sys.argv) >= 3:
+        six_from_four(sys.argv[2])

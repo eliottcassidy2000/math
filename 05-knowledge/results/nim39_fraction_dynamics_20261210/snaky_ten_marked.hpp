@@ -406,6 +406,8 @@ int five_run(int argc, char **argv) {
     cout << "candidates " << j << " " << v << "\n";
   for (auto [j, v] : wins)
     cout << "minimal " << j << " " << v << "\n";
+  if (start == 0 && stop == int(roots.size()))
+    assert((wins == map<int, int>{{4, 28}, {5, 687}}));
   if (argc > 5)
     for (auto &k : minimal) {
       cout << "W";

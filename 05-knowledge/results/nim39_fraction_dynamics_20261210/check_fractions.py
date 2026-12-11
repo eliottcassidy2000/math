@@ -216,8 +216,45 @@ def check_cyclic(size, seeds):
     print(f"Cyclic {size}x{size}: checked {grundy.cache_info().currsize - 1} nonzero physical boards.")
 
 
+def check_carry_packets():
+    from functools import reduce
+    from operator import xor
+
+    for coeff in product(range(8), repeat=3):
+        if not any(coeff):
+            continue
+        least = min(c & -c for c in coeff if c)
+        predicted_neutral = sum((c & -c) == least for c in coeff) % 2 == 0
+        for run in range(1, 4):
+            increments = [run*c for c in coeff]
+            limit = 1 << (max(increments).bit_length()+1)
+            masks = {0}
+            for delta in increments:
+                variants = {x ^ (x+delta) for x in range(limit)}
+                masks = {a ^ b for a in masks for b in variants}
+            assert (0 in masks) == predicted_neutral
+
+    for coeff in [(1,1), (1,1,1), (2,2,4), (2,4,4)]:
+        @cache
+        def game(passive, active):
+            options = {game(passive-k,tuple(a+k*c for a,c in zip(active,coeff)))
+                       for k in range(1,passive+1)}
+            for i, amount in enumerate(active):
+                for new in range(amount):
+                    options.add(game(passive,active[:i]+(new,)+active[i+1:]))
+            return mex(options)
+        if coeff == (1,1):
+            assert game(1,(0,0)) == 1
+        least = min(c & -c for c in coeff)
+        if sum((c & -c) == least for c in coeff) % 2:
+            for active in product(range(3),repeat=len(coeff)):
+                assert game(2,active) == reduce(xor,active,0)
+    print("Verified the least-valuation carry test for 511 feed vectors and three run lengths.")
+
+
 if __name__ == "__main__":
     check_fraction_heaps()
+    check_carry_packets()
     check_priority()
     check_signed_cycles()
     check_cube(8)

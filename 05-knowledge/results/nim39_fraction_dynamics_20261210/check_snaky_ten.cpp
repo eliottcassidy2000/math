@@ -440,10 +440,10 @@ set<Point> live_sites(const Shape &a, int need) {
   }
   return out;
 }
-Shape move_sites(const Shape &a, const Index &idx, int need) {
+Shape move_sites(const Shape &a, const Index &idx, int need, int minimum_shadow = 3) {
   Shape out;
   for (unsigned mask = 1; mask < (1u << a.size()); mask++) {
-    if (popcount(mask) < 3)
+    if (popcount(mask) < minimum_shadow)
       continue;
     Key k;
     k.fill(unused);
@@ -723,8 +723,11 @@ int horizontal_four_run(int argc, char **argv) {
 }
 
 #include "snaky_ten_marked.hpp"
+#include "snaky_ten_opening.hpp"
 
 int main(int argc, char **argv) {
+  if (argc > 1 && std::string(argv[1]) == "--opening")
+    return snaky_opening::opening_run(argc - 1, argv + 1);
   if (argc > 1 && std::string(argv[1]) == "--line-four")
     return horizontal_four_run(argc - 1, argv + 1);
   if (argc > 1 && std::string(argv[1]) == "--five")
