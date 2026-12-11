@@ -70,3 +70,11 @@ For these rectangles the scan rank is $ab-(a-3)(b-3)=3(a+b)-9$. Hence rank 39 me
 | $8\times8$ | 25 | 61 | Standard |
 
 Thus 61 is forced by maximizing the genuine joint kernel at fixed scan rank. Its occurrence is independent of any choice of a basis for that kernel.
+
+### The companion sphere of real dimension 56
+
+There is an independent linear construction on the *same marked clock data*. Take the real register spaces on the 19 and 37 sites. Their direct sum $W$ has dimension 56 by the two sharp clock minima. Its one-point compactification is the standard representation sphere $S^W=S^{56}$. Add one real coordinate for each of the original five simplex ranks. One-point compactification sends this direct sum to the smash product $S^{56}\wedge S^5=S^{61}$. This gives a linear model for the two dimensions 56 and 61 alongside the nonlinear link construction.
+
+Mark site zero and the frequency-one Fourier two-plane in each register. Rotate that plane through $2\pi/19$ or $2\pi/37$ and fix its complement. The resulting linear $C_{19}\times C_{37}$ action on $S^{61}$ has a fixed $S^{59}$ for each cyclic factor and a common $S^{57}$. Its local normal rotation weights and the dimensions of its fixed loci coincide with those in the link construction. Nevertheless the two actions cannot be topologically conjugate: the nonlinear order-19 fixed locus carries $(\mathbb Z/37)^{162}$ in degree 29, and the linear one carries none. This constructs representatives of both dimensions without inferring the general smooth-sphere classification from the ranks.
+
+In fact the common nonlinear fixed locus has $H_{28}=\mathbb Z^{162}\oplus(\mathbb Z/2)^8$. Fixing both rotations drops the two added prime axes. In the remaining Milnor representation the original quadratic and the 25 chess quadratics contribute an even number of sign factors; discard them to compute coinvariants using $I_3\otimes I_6\otimes I_{18}\otimes I_{36}$. The successive fixed ranks are $0,2,8,162$. For $I_3\otimes I_6$ the coinvariants are torsion-free, since the norm on $I_3$ is zero. The next tensor therefore has full norm image in its rank-eight fixed lattice by the augmentation-sequence identity. The last degree 36 doubles that norm and introduces exactly eight copies of $\mathbb Z/2$. [Integral norm and coinvariant identities](HOMOLOGY.md)
