@@ -1,0 +1,17 @@
+# Global quadratic gluing forces the locally invisible norm marks
+
+2026-12-11. A concrete local-to-global refinement of the odd-prime one-bit and dyadic sixfold point-tree obstructions. For a quadratic order over Z, the individually missing integral marks cannot be chosen independently: two unramified root reads recover them all after the valuation data are fixed. This is a small exact model for keeping one comparison object and its arithmetic size in the same frame, not an absolute shtuka or a bound for elliptic heights.
+
+Let A be a commutative unital finite free Z-algebra of rank two with generically étale fiber. Its discriminant D is a nonzero integer, D≡0 or 1 mod 4. The generator beside 1 has trace that can be shifted to 0 or 1, according to its parity; in that basis its quadratic relation is fixed by D. Thus the signed discriminant determines A up to integral isomorphism. The unit extends to a Z-basis because 1 is primitive (it is nonzero mod every prime).
+
+At each odd prime let the observed data first be only the **valuation** extracted from its integral point tree, as in [the odd-prime local result](kaczynski_integral_gluing_quadratic_point_trees_one_ramified_bit_20261211.md). These fix the positive odd part M=∏_(p odd) p^v_p(D). Observe also the abstract dyadic lift tree. By [the dyadic classification](kaczynski_integral_gluing_dyadic_quadratic_point_tree_six_orders_20261211.md), it fixes v₂(D) exactly unless the last nonempty depth is odd. In the latter case it leaves neighboring depths v₂(D)=d+1 or d+2: they correspond to m=d−1 even or m=d odd in the trace-zero presentation, and D=4Δ there. Thus prior to the sign reads, the possible absolute heights |D| lie in one point or in the pair {2^e M, 2^(e+1) M}; in particular the multiplicative uncertainty is at most two.
+
+Pick odd primes ℓ₃≡3 mod 8 and ℓ₅≡5 mod 8 not dividing M (they exist by Dirichlet, and could alternatively use Jacobi-symbol aggregates on numbers coprime to M). For each prime take just the mod-ℓ point test. Since ℓ∤D, two points mean (D|ℓ)=+1 and no points mean (D|ℓ)=−1. Divide out the known (M|ℓ) to obtain characters of the unknown sign and of 2^e. The two elementary local rows are
+
+    ℓ mod 8      (−1|ℓ)    (2|ℓ)
+       3           −1        −1
+       5           +1        −1
+
+Thus the row at 5 mod 8 determines the parity of e; the two neighboring candidate depths have opposite parity. Then the row at 3 mod 8 recovers the sign. This reconstructs D, the global integral order, and all missing localized norm-unit signs, in the original frame. If an infinity test already distinguishes the real and imaginary quadratic algebra (or if D's sign is given), only the 5 mod 8 prime is necessary for the possible dyadic ambiguity.
+
+Two binary reads are necessary in the worst case if only the stated valuation data, the dyadic tree and no infinity data are initially kept. The three discriminants 8, −8 and −4 all have M=1, and their dyadic point trees have last nonempty depth one and are isomorphic. Thus one binary extra read cannot identify all three. This does not contradict the local sixfold obstruction: over Z₂ there really are six branches of that abstract tree, but fixing the odd valuations globally allows at most three of those discriminants for a fixed M. In the even-m dyadic branch the unit condition u≡3 mod 4 fixes one sign; in the odd-m branch both signs remain available. The global repair exploits two ordinary unramified root reads, not a new higher-point operation at the ramified place.
