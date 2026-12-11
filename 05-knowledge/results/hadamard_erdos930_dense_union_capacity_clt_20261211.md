@@ -35,4 +35,4 @@ Fix lengths l_1,...,l_s and let L be their least common multiple. A single geome
     Sigma_ij = (1−q) [L²(1/l_i−c_i)(1/l_j−c_j) q^L/(1−q^L)²
                       + Cov_R(V_i(R),V_j(R))].
 
-This follows by applying the same renewal CLT to arbitrary linear combinations of the rewards. It gives the simultaneous probability that each of several requested interval sizes is certified, via the corresponding multivariate Gaussian orthant. For lengths 1 and 2 and q=1/2, the separate variances are 1/4 and 17/108, and the covariance is 7/36. Thus these two capacity gates are strongly correlated, but neither is determined by the other.
+This follows by applying the same renewal CLT to arbitrary linear combinations of the rewards. It gives the simultaneous probability that each of several requested interval sizes is certified, via the corresponding multivariate Gaussian orthant. For lengths 1 and 2 and q=1/2, the separate variances are 1/4 and 11/108, and the covariance is 5/36. Thus these two capacity gates are strongly correlated, but neither is determined by the other.
