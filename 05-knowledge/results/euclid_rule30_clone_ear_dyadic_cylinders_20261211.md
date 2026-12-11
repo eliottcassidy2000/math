@@ -73,3 +73,59 @@ for n in range(1,10):
  a.append([not b for b in bits]+[False])
  x^=(x<<1)|(x<<2)
 ```
+
+
+## Extension: through the 15th actual ear, 9/16 of odd classes plus two
+
+For the odd-base part G(m)=sum_(j odd) A_j j^m, set f_r(u)=G(r+2u) for r=0,1, and let
+L_r=sum A_j j^r(j²−1), w=min_(j>1 odd) v₂(A_j j^r(j²−1)).
+For nonnegative u≠v, the divided difference of f_r is L_r modulo 2^(w+2). Indeed q=j²=1 mod 8; after factoring q^min(u,v), the kth term for k≥2 in the binomial expansion divided by |u−v| has a denominator of valuation at most v₂(k), using binomial(d,k)/d=binomial(d−1,k−1)/k. Its precision relative to q−1 is at least 3(k−1)−v₂(k)≥2. The initial factor differs from 1 modulo 8. If v₂(L_r)=e≤w+1, the divided difference has valuation e for every pair. Hence (f_r(u)−f_r(0))/2^e permutes every modulus 2^a by injectivity, and does so with arbitrarily large u by congruence preservation. It follows that at precision b and m≥b, that parity subsequence fills precisely f_r(0) modulo 2^e.
+
+Subset DP suffices to compute A_j modulo 2^32. A state is (visited set, final vertex, occupied gap count); an ordinary forward arc and an eligible inserted gap are two separate transitions, both available if both tests pass. Start and terminal gaps are optional subject to incidence. Expand k!S(m,k) by inclusion-exclusion to obtain A_j. The 32-bit computation certifies the displayed finite valuations far below the precision limit:
+
+| n | even m class | odd m class | modulus |
+|---|---:|---:|---:|
+| 8 | 1 | 5 | 16 |
+| 9 | 19 | 3 | 64 |
+| 10 | 21 | 13 | 32 |
+| 11 | 11 | 3 | 32 |
+| 12 | 107 | 43 | 128 |
+| 13 | 27 | 3 | 32 |
+| 14 | 11 | 19 | 32 |
+| 15 | 5 | 1 | 16 |
+
+The union is 36 residues modulo 128. At n≤7 the tail images are single residues: 1 (n≤4), −5, −7, −3. The first two belong to the 36 classes; the last two do not. Thus for each b≥7 the **exact** union for the first fifteen ears and m≥b is 36·2^(b−7)+2 odd residues modulo 2^b. This does not extend the underlying Rule 30 tower with the extra clones: the same single marked incidence is used for each chosen row.
+
+Independent coefficient DP and lift selector (Node.js):
+
+```js
+const choose=(a,b)=>b<0||b>a?0:b===0?1:choose(a-1,b-1)+choose(a-1,b);
+const val=x=>x===0?32:31-Math.clz32(x&-x);
+const pow=(a,e)=>{let s=1;while(e--)s=Math.imul(s,a);return s};
+let X=1, A=[];
+for(let n=1;n<=15;n++){
+const B=(1<<n)-1,O=(~X)&B,I=X&B,K=1+Math.min(n-O.toString(2).replaceAll("0","").length,O.toString(2).replaceAll("0","").length),L=K+1,Z=new Uint32Array((1<<n)*n*L);
+for(let i=0;i<n;i++){let p=((1<<i)*n+i)*L;Z[p]=1;if(O>>i&1) Z[p+1]=1;}
+for(let s=1;s<B;s++) for(let u=s;u;u&=u-1){
+ const i=31-Math.clz32(u&-u),p=(s*n+i)*L;
+ for(let v=B^s;v;v&=v-1){
+  const j=31-Math.clz32(v&-v),t=(((s|(1<<j))*n+j)*L),normal=A[i]>>j&1,ear=(I>>i&1)&&(O>>j&1);
+  if(normal)for(let k=0;k<L;k++)Z[t+k]+=Z[p+k];
+  if(ear)for(let k=1;k<L;k++)Z[t+k]+=Z[p+k-1];
+ }
+}
+const c=new Uint32Array(L);
+for(let i=0;i<n;i++)for(let k=0;k<L;k++){c[k]+=Z[(B*n+i)*L+k];if(k&&(I>>i&1))c[k]+=Z[(B*n+i)*L+k-1];}
+const C=new Uint32Array(L);
+for(let k=1;k<L;k++)for(let j=1;j<=k;j++) C[j]+=Math.imul(c[k],((k-j)%2?-1:1)*choose(k,j));
+for(let r=0;r<2;r++){
+ let S=0,U=0,rmin=32;
+ for(let j=1;j<L;j+=2){const v=Math.imul(C[j],pow(j,r)),w=Math.imul(v,j*j-1); U=(U+v)|0; S=(S+w)|0; if(j>1)rmin=Math.min(rmin,val(w));}
+ const v=val(S);
+ if(v<=rmin+1&&v<32)console.log({n,r,U:U&(2**v-1),v,c:[...c].slice(1),C:[...C].slice(1)});
+}
+for(let i=0;i<n;i++) A[i]|=((X>>i)&1)<<n;
+A.push(O);X^=(X<<1)|(X<<2);
+}
+
+```
