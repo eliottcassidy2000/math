@@ -1,0 +1,25 @@
+# A linear bank of norm-identical probes recovers paired seams
+
+Let n be even, and promise that the only nonzero effective depths of a split congruence order form an unknown perfect matching M, all of the same known depth a>0. There are constants such that Θ(n) nonadaptive lattice-length reads are necessary and sufficient. The upper bound uses **only half-set omissions**. In particular every experiment, across every possible hidden matching, has the very same full scalar norm polynomial after consistently relabeling the observed spikes.
+
+Indeed W=na/2, and the [subset seam law](https://github.com/eliottcassidy2000/math/commit/378562cdc55df2fb49c7ceaf50c15fa3f9f2870b) says the length, after subtracting its constant half-set background, is a times the number of M-edges induced by the omitted set. This is an additive hidden-graph query restricted to half-sets. Unrestricted additive queries are classical; see [Bshouty–Mazzawi, Optimal Query Complexity for Reconstructing Hypergraphs](https://arxiv.org/abs/1001.0405). The restriction here is what keeps the complete scalar norm unchanged across all reads.
+
+## Balanced anticoncentration
+
+Consider two different matchings. Cancel their common edges. Their difference is a disjoint union of alternating cycles on s≥4 vertices. For a half-set indicator x the difference of answers is D(x)=sum_red x_i x_j−sum_blue x_i x_j. Choose a set of at least s/5 vertices at mutual graph distance at least three, by deleting at most five vertices per step in the degree-two difference graph. Pair those chosen vertices in disjoint pairs, ignoring one leftover. Each pair together with its four neighbors is a disjoint block. Entries in the chosen vertex set are nonadjacent, so after revealing all other indicators, D is linear in their indicators. A chosen vertex has coefficient x_red-neighbor−x_blue-neighbor.
+
+Call a pair good when exactly one of its two vertices is selected and their coefficients differ. Condition on the indicators outside the paired vertices and on the number selected in each pair. Under the uniform half-set, the orientations of all one-selected pairs are independent fair coins; this is exact because every flip preserves the total size. Each good pair contributes a nonzero signed coefficient of absolute value 1 or 2 to D. Keep the more common absolute value and condition on the other orientations. With B good pairs the maximum atom is O(1/sqrt(B+1)), by the maximum binomial mass.
+
+Under independent fair indicators the good-block events are independent and have a fixed positive probability: one-selected has probability 1/2 and the two coefficients are independent with distributions (1/4,1/2,1/4). Thus failure to obtain Ω(s) good blocks has probability exp(−Ω(s)). Conditioning on exactly n/2 selected points costs at most O(sqrt n), the reciprocal central binomial mass. For s≥C log n (large fixed C) this gives uniform balanced collision probability O(1/sqrt s). For all s≥4 one also has a uniform bound strictly below one: take one nonisolated vertex and pair it with a vertex at graph distance at least three, possibly outside the difference support. For all sufficiently large n a prescribed assignment to the at most six sites makes the occupancies differ and the coefficients differ, with probability bounded below independently of n in a uniform half-set. Conditioning as above leaves a fair orientation, at most half of whose outcomes can collide.
+
+## Query bound
+
+Signed differences on exactly s active labels number at most n^(3s): choose the active labels and the two local matchings. Draw An independent uniform half-sets. For s≤n/(log n)^2 the fixed collision bound gives total failure tending to zero, as the logarithm of the number of differences in this range is O(n/log n). For larger s, the collision probability per query is O((log n)/sqrt n); the count of all differences is at most n^(3n+1), so for sufficiently large constant A the total also tends to zero. Therefore some fixed linear-sized bank separates all hidden matchings. This is an existence proof; exhaustive decoding is permitted, and no efficient decoding claim is made.
+
+Conversely there are (n−1)!! labeled matchings, while each answer can take at most n/2+1 possible values, even for unrestricted subset sizes. An exact adaptive decision tree needs log((n−1)!!)/log(n/2+1)=Ω(n) queries. Thus the fixed-cardinality norm-identical requirement does not increase the order of this information budget.
+
+## Archive draws
+
+- [Tournament matching-cycle duality](https://github.com/eliottcassidy2000/math/commit/ecbc1e1bf0b1a9a0e7f5d4c46f9289951ade671d): cancel common edges before reading the alternating cycle signature.
+- [Nonadaptive numeric apex complexity](https://github.com/eliottcassidy2000/math/commit/76f7b23fe51dee0795607e2699e3e729877cec8b): a numeric read can carry logarithmically many bits, so compare to a branching lower bound rather than a binary one.
+- [Induced-edge disjointness geometry](https://github.com/eliottcassidy2000/math/commit/8ce4b5531f729f6c5db0ed3eb16ed1b466c63908): pack disjoint exposure neighborhoods before conditioning on the shared total.
