@@ -8,7 +8,7 @@ For odd p and a≥2, use the fully split primitive conductor p^a over O=Z_p[ζ],
 
     f_0=0,              f_ℓ=max(ℓ,T−p+1) for ℓ>0 in I_k.
 
-In particular the gain over extending the fixed-image formula is exactly (T−p)(T−p+1)/2 in total, across the tame characters. At T=2p−1 all nontrivial weight slots have norm length p, even though the first extra Newton interpolation column has appeared. The other image lengths are
+In particular the gain over extending the fixed-image formula is (T−p)(T−p+1)/2 in total for T<2p−1; at T=2p−1 it is smaller by one because the initial positive weights stop at p−2. At T=2p−1 all nontrivial weight slots have norm length p, even though the first extra Newton interpolation column has appeared. The other image lengths are
 
     length(x^j C_{T,k}) = m(h−j)T − Σ_{ℓ∈I_k}(T−ℓ) − ε
             for 0≤j≤h−2,
@@ -84,7 +84,7 @@ for(const [p,a] of [[3,2],[3,3],[5,2],[7,2]])for(let T=p;T<=2*p-1;T++){
    sectors++;
   }
  }
- if(T===2*p-1)checks.push([p,a,T,p*(p-1)]);
+ if(T===2*p-1)checks.push([p,a,T,p*(p-2)]);
 }
 console.log({sectors,endpointUnmarkedNormLengths:checks});
 ```
