@@ -89,3 +89,46 @@ const emax=Math.max(7,...rows.map(x=>x[3]));
 const missing=Array.from({length:2**(emax-1)},(_,i)=>2*i+1).filter(i=>!rows.some(x=>x[3]>=0&&i%(2**x[3])===x[4]));
 console.log({extra:rows.filter(x=>x[0]>=16),emax,missingCount:missing.length,missing:missing.slice(0,24)});
 ```
+
+
+## Row 24 check: both parity images coincide
+
+A tighter array stores only states whose endpoint belongs to their subset, deleting the endpoint's known 1 bit from the physical index. Sixteen-bit count slots suffice for this replay and cost 1.98 GiB at n=24. All calculations in the following output are read modulo 2^16; high digits outside that precision are immaterial. Its divided-difference certificate gives e=W=6 in **both** exponent parities, both at residue 27 modulo 64. It does not repair either missing class. The exact union above thus holds through 24 genuine ears.
+
+```text
+24 C 1267705 1218935 1042440 1004082 1027960 1161480 1191616 1223248 1210112 508032 A 477763 4294750419 4292933648 11419890 4269998472 32108424 4268973120 13193680 4291097088 508032
+```
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using U=uint32_t;
+int main(int argc,char **argv){
+ int last=argc>1?atoi(argv[1]):20;
+ U X=1; vector<U>A(1,0);
+ for(int n=1;n<=last;n++){
+  if(n>=24){
+   int N=n-1,all=(1<<N)-1;
+   U I=(X>>1)&all,O=all^I;
+   int L=2+min(__builtin_popcount(I),__builtin_popcount(O));
+   vector<U>a(N);for(int i=0;i<N;i++)a[i]=(A[i+1]>>1)&all;
+   size_t stride=N*L;
+   vector<uint16_t>Z(size_t(all+1)*stride/2,0); vector<U>c(L),coeff(L);
+   auto cell=[&](U s,int i){const U t=(s&((1u<<i)-1))|((s>>(i+1))<<i);return Z.data()+size_t(t)*stride+i*L;};
+   for(int i=0;i<N;i++){auto p=cell(1u<<i,i);p[0]=1;if(O>>i&1)p[1]=1;}
+   for(U s=1;s<U(all);s++)for(U u=s;u;u&=u-1){int i=__builtin_ctz(u);const auto *p=cell(s,i);
+    U good=a[i], gap=((I>>i)&1)?O:0;
+    for(U v=(all^s)&(good|gap);v;v&=v-1){int j=__builtin_ctz(v);auto*t=cell(s|(1u<<j),j);
+     if((good>>j)&1)for(int k=0;k<L;k++)t[k]+=p[k];
+     if((gap>>j)&1)for(int k=1;k<L;k++)t[k]+=p[k-1];
+    }
+   }
+   for(int i=0;i<N;i++){auto p=cell(all,i);for(int k=1;k<L;k++){c[k]+=p[k];if((I>>i)&1)c[k]+=p[k-1];}}
+   for(int k=1;k<L;k++){U cn=1;for(int j=1;j<=k;j++){cn=cn*(k-j+1)/j;coeff[j]+=c[k]*cn*((k-j)%2?-1:1);}}
+   cout<<n<<" C";for(int k=1;k<L;k++)cout<<' '<<c[k];cout<<" A";for(int k=1;k<L;k++)cout<<' '<<coeff[k];cout<<endl;
+  }
+  for(int i=0;i<n;i++)A[i]|=((X>>i)&1)<<n;
+  A.push_back(~X&((1u<<n)-1));X^=(X<<1)|(X<<2);
+ }
+}
+
+```
