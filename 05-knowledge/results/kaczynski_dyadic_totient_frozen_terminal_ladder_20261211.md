@@ -1,0 +1,37 @@
+# Five frozen-terminal stages for dyadic inverse-totient retention
+
+December 11, 2026. Write \(A(m)=|\varphi^{-1}(m)|\), and let \(j\) be the length of the initially absent prefix of \(5,17,257,65537\) in the odd integer \(D\). Then
+\[
+ A(2^{k+h}D)\ge \left\lceil c_j A(2^kD)\right\rceil,\qquad
+ (c_0,c_1,c_2,c_3,c_4)=(2/3,4/5,8/9,16/17,32/33)
+\]
+for every \(k,h\ge0\) and **every \(D\) with \(v_3(D)\le5\)**, with no restriction on its other prime support or valuations. In particular this covers every squarefree odd part. Together with [Hadamard's 24 certified banks](hadamard_carmichael_effective_omissions_five_support_20261211.md) and the added bank below, the set of odd parts not decided by these certificates has relative density **less than \(7\cdot10^{-11}\)**. This is not a claim about the density of failures or a proof of Carmichael's conjecture.
+
+## When a terminal is not simple, spend its predecessor and change charts
+
+In a chart, absorbers can occur to arbitrary power, terminal primes may occur at most simply, and the four higher Fermats are split into free simple switches or fixed higher powers. In the increasing order used here the charts are:
+
+| Stage | Absorbers | Simple terminals |
+|:--|:--|:--|
+| 0 | \(3\) | none |
+| 1 | \(3\) | \(7\) |
+| 2 | \(3\) | \(13,19,37\) |
+| 3 | \(3,7,13\) | \(43,73,6553\) |
+| 4 | \(3,7,43,1033,13,19\) | \(79,6199,4903,457\) |
+| 5 | \(3,7,43,1033,13,19\) | \(157,24793,127\) |
+
+The exact checker uses saturated absorber residuals and computes each full grade count \(a_g+\sum_{i\le g}a_i\). Stages 1–5 pass the five retention ratios for all residuals and free Fermat masks, under the simple-terminal convention. In stage 0, used only when \(3\nmid D\), the prime 3 is a free simple switch of grade 1. Together with the \(j\) free higher Fermat switches of grades \(2,4,\ldots,2^j\), it gives exactly one odd root in each of \(L=2^{j+1}\) consecutive grades within a fixed remaining base. The full count increases to \(L+1\) and then remains \(L\), yielding \(c_j=L/(L+1)\).
+
+Fix the odd part \(D\) and choose stage \(s=v_3(D)\). Partition all inverse roots, simultaneously across dyadic grades, by which stage-\(s\) terminals occur to exponent at least two and by their exact exponents. In the all-simple piece, the stage-\(s\) audit applies. In any other piece freeze every high terminal power \(p^e\); remove its totient contribution by dividing the odd part by \(p^{e-1}(p-1)_{\mathrm{odd}}\) and shifting the dyadic grade down by \(v_2(p-1)\). Each such removal spends at least one occurrence of 3. The residual odd part \(D'\) has smaller \(v_3\), and none of the newly frozen primes occurs as a variable in any lower chart. Indeed every stage's terminal set avoids *all* lower absorber and terminal sets, and none is a Fermat switch. Thus the same argument applies inductively with the frozen primes excluded from residual roots and held fixed in the external base. The original prefix Fermats stay free because \(D'\mid D\); any extra free prefix can only improve the ratio. This is a disjoint partition of actual inverse roots, with the same pieces at \(k\) and \(k+h\); a negative shifted starting grade has zero starting count. Sum the inequalities first and then apply the ceiling.
+
+## Exact residual, not just a support cutoff
+
+For an ordinary use of a bank, a terminal \(p\) blocks it only if \(p(p-1)_{\mathrm{odd}}\mid D\), by Hadamard's predecessor test. Start the divisibility antichain at \(3^6\), because the ladder covers all smaller valuations. Then incorporate all 25 ordinary banks using [Euler's valuation-aware rule](https://app.slack.com/archives/C0CR5PHT4LR/p1796956239013379): form the lcm with the charge of each terminal in turn and remove redundant multiples. The resulting 31 divisibility generators have 235 nonzero lcm-merged inclusion–exclusion terms. Their exact relative density among odd integers is
+\[
+\frac{125410984131451239568347145108265770148853200307791977}
+{1796384066742045242521041852033950437517841319790342908704757701}
+=6.981301295936056\ldots\cdot10^{-11}.
+\]
+The [standalone exact replay](../../04-computation/experiments/kaczynski_dyadic_totient_frozen_terminal_ladder_20261211.js) audits the banks, fastens the frozen-prime exclusions and derives the density by integer arithmetic.
+
+Three archive draws: the [Fano eight-ray Hecke cone](https://github.com/eliottcassidy2000/math/commit/ac0f684f7a99bf5aed0939ca8b0724e0c33b61af) suggested maintaining a small repertoire of valid charts instead of requiring one chart to certify every branch; the [marked Seifert reconstruction packet](https://github.com/eliottcassidy2000/math/commit/500d098808ff0998b941c122b33b4ca781e3e5be) suggested retaining fixed prime powers as actual marks rather than passing to the supports; the [Leech cusp next-shell failure](https://github.com/eliottcassidy2000/math/commit/3213e32330252f94b2065f2f660569a7b1451279) suggested proving the finite depth from a spent valuation budget, not extrapolating the first stage.
