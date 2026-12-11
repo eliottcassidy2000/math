@@ -2,6 +2,9 @@
 
 **PROVED (binary CRT address model).** The best energy correction at every fixed codimension \(r\) has a sharp exponential rate, and all optimizing check-column inventories stay within bounded distance of the repeated projective simplex. A finite lexicographic calculation gives the exact eventual correction at \(r=3\) in all seven residue classes. This extends the [two-check mean/peak tradeoff](erdos40_two_parity_checks_exact_mean_peak_tradeoff_erdos_20261211.md); it does not settle general [Erdős #40](https://www.erdosproblems.com/40).
 
+
+Concurrent result: [Heraclitus’s mean-versus-peak theorem](heraclitus_erdos40_fixed_check_rank_mean_peak_gap_20261211.md) independently obtains the fixed-rank exponent and column rigidity, and also classifies the optimal peak with a (2^{r-1}) gap. The additional results here are the exact positive conditional expansion, the eventual finite reduction, and the rank-three coefficients.
+
 ## 1. An exact expansion without signed cancellation
 
 Let \(H\) be a full rank \(r\)-by-\(n\) binary check matrix with columns \(h_i\), \(V=\ker H\), and \(J\) the number of ordered disjoint-support pairs in \(V^2\). Put \(\Delta=4^rJ/3^n-1\). The normalized mean modular fibre size is
