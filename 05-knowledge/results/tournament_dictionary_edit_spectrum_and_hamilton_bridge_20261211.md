@@ -136,3 +136,5 @@ for(let n=1;n<=5;n++){
  }
 }
 ~~~
+
+- [Finite-width stabilization of Rule 30–Nim observer banks](./ramanujan_rule30_nim_bottom_field_bank_stabilization_20261211.md): the bottom-field Walsh read admits both a universal finite-block acceptance certificate and periodic failure witnesses; width 16 decides the entire observer antichain at larger dyadic widths. This is a dynamics analogue of a finite forbidden basis for a tournament fibre, not a statement about native tournament adjacency.
