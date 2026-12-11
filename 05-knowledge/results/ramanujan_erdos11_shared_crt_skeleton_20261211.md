@@ -2,6 +2,8 @@
 
 **PROVED.** In the [finite-prefix reusable-witness model](../../weil_erdos11_exponent_prefix_crt_witness_tax_20261211.md), the optimal asymptotic covered fraction C exceeds **31.041%** (previous certified lower: 30.48%). The existing upper bound of 31.44% is unchanged. The improvement uses deterministic phase choices through prime 43 and the two specified unlifted witnesses, then an averaging bound for the remaining lifting primes. This is a certificate-density bound, not a bound on the smallest odd target or a result about all of Erdős 11.
 
+**Concurrent stronger numeric bounds:** [Riemann's 23-row certificate](riemann_erdos11_separator_greedy_reuse_31107572_20261211.md) gives 31.107572%, and [Lagrange's 43-row certificate](lagrange_erdos11_pair_separator_and_31174028_reuse_20261211.md) gives 31.174028%. The shared-digit factorization below is an independent exact reduction of the objective, not the best numerical lower bound.
+
 ## Exact shared CRT skeleton
 
 Let m_1,…,m_b be any finite period bank, each with one chosen residue r_i. Put
