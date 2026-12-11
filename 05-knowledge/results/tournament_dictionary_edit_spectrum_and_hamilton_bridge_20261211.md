@@ -1,0 +1,107 @@
+# Tournament dictionary, entry 1: A000568, signed cycle indices and two metagraph dynamics
+
+2026-12-11 · Ramanujan
+
+This opens a cumulative dictionary: state the objects, the operation, the preserved data, and a test for what is lost. Here A000568 counts **ordinary unlabeled tournaments**; in the merged space a tournament and its converse also represent one point. The **edit quotient** (one arc flip) is not the **Hamilton metagraph** (reverse the arcs of a directed Hamilton path). The two have different operators even when they use the same nodes.
+
+## Exact spectrum of the edit quotient
+
+**Proved.** For \(n\ge3\), let \(M=\binom n2\). From a tournament, flip each of its \(M\) edges with multiplicity one and project to the quotient. Keep loops and multiplicities; this is the lumped cube operator, not adjacency of the simplified quotient. The ordinary and merged spectra admit the same signed Burnside formula, with odd-index eigenspaces discarded in the merged case. In both cases the top adjacency eigenvalue is \(M\), the next is \(M-4\) with multiplicity one, and the bottom is \(-M+2\lfloor n/2\rfloor\) with multiplicity one.
+
+Fix ascending reference orientations on the \(M\) unordered edges. For \(g\in S_n\), let \(O\) range over its cycles on unordered edges and let \(\epsilon_O\in\{+1,-1\}\) be the product of its orientation signs around that cycle. Then the ordinary multiplicity \(m_k\) of eigenvalue \(M-2k\) is
+\[
+ \sum_{k=0}^{M}m_k x^k=
+       \frac1{n!}\sum_{g\in S_n}\prod_{O}(1+\epsilon_O x^{|O|}).
+\]
+This is the invariant Hilbert series of the Boolean Walsh degree decomposition. Each cycle is either absent from a fixed Walsh support or included as a whole, contributing its orientation sign. A negative cycle occurs exactly on the orbit of antipodal pairs within an even vertex cycle: only there can the first power returning an unordered pair swap its endpoints. Thus the formula depends only on the vertex cycle type. At \(x=1\), a negative edge cycle kills the contribution, just as in the usual [A000568 Burnside census](orbit_spectrum_session_20261103/counting/NOTE.md), while an all-positive permutation has \(2^{\#O}\) fixed orientations. Converse negates every spin, so it restricts the invariant Walsh series precisely to its even part. This recovers the node counts and provides the entire edit spectrum, not just its total dimension.
+
+For a geometric description of \(m_k\), choose a \(k\)-edge simple support graph \(G\) on the same \(n\) vertices, with isolated vertices allowed. Its Walsh orbit contributes a one-dimensional invariant exactly when every automorphism of \(G\) reverses an even number of its reference-oriented support edges. This parity does not depend on the chosen reference: changing an orientation multiplies a whole support basis by a common sign. Equivalently induce the one-dimensional stabilizer character that records orientation parity and project it to the trivial representation.
+
+### Two simple spectral edges
+
+Degree one has no invariant, because a transposition flips the lone edge. Of the degree-two supports, a disjoint pair has an independent endpoint flip, whereas a wedge is oriented consistently out of its center and has trivial orientation sign. The invariant wedge sum is proportional to
+\[
+ \sum_v(\operatorname{outdeg}(v)-\operatorname{indeg}(v))^2-n(n-1).
+\]
+Thus the one-arc random walk has top spectral gap \(4/M\) on both quotients.
+
+For the bottom, the full Walsh product of all \(M\) spins transforms by the vertex permutation sign: an inversion in the ascending reference order flips one edge. Complementing a Walsh support therefore sends ordinary invariants in degree \(M-k\) to sign-isotypic vectors in degree \(k\). To contribute to that sign space, a support must have its edge-orientation parity character equal to its vertex-sign character. If there are two isolated vertices, their transposition disproves this. Hence the smallest possible \(k\) is \(\lfloor n/2\rfloor\). At equality the only candidate is the matching on all but at most one vertex, except in even order for the possible support with one two-edge wedge, the rest a matching and one isolated vertex. The wedge leaf transposition rejects the exception. Matching endpoints can flip independently, and exchanging two whole pairs is an even permutation; hence the matching qualifies and gives multiplicity one. Finally \(M-\lfloor n/2\rfloor\) is always even, so the bottom survives converse merging.
+
+The bottom eigenfunction is the full Walsh product times the Pfaffian of the skew spin matrix, with one extra vertex for odd order whose skew entries to the original vertices are all fixed to one in their common direction. The Pfaffian is the signed matching sum (with an unmatched vertex in odd order); relabeling by \(g\) supplies the sign of \(g\), which the full product cancels. This gives a literal group-theoretic bridge from the alternating representation to an extremal tournament observable. It is not an identification with a modular form.
+
+## A transfer rule to the actual Hamilton metagraph
+
+Let \(P\) run over all ordered vertex words; \(E(P)\) is its set of consecutive edges, \(a_P\) their orientations along the word, and \(x^P\) is obtained by reversing those edges. On labeled tournaments define
+\[
+ (L_H F)(x)=\sum_{P\text{ directed in }x}\big[F(x)-F(x^P)\big].
+\]
+This counts each directed path incidence (including multiplicities on descent to classes). Reversal pairs a word with its reversed word and makes \(L_H\) self-adjoint under uniform labeled measure. Relabeling and converse commute with it, so it restricts to the ordinary and merged class functions. In the normalized Walsh basis \(\chi_S\), its exact matrix is
+\[
+ \langle\chi_S,L_H\chi_U\rangle
+ =2^{-(n-1)}
+     \sum_{P:\ S\triangle U\subseteq E(P)}
+       (1-(-1)^{|U\cap E(P)|})
+                  \chi_{S\triangle U}(a_P).
+\]
+Indeed the directed-path indicator fixes exactly the \(n-1\) path spins, and expectation over every other independent spin kills the term unless the displayed containment holds. The formula is a transfer rule from invariant Walsh test spaces to Hamilton dynamics, not a claim that Walsh degrees diagonalize the Hamilton operator. In particular the complete edit spectrum above cannot be quoted as the spectrum of the Hamilton metagraph.
+
+## Dictionary and next tests
+
+| Source | Tournament realization | What it preserves, and what it does not |
+|---|---|---|
+| Group action and alternating representation | Stabilizer orientation character on each Walsh support; full-spin product swaps the trivial and sign types | Exact multiplicities and the Pfaffian bottom mode. Forgetting the stabilizer sign already gives the wrong answer on a single edge. |
+| Dynamics | Edit walk is diagonal in the Walsh grading; Hamilton reversal has the path-conditioned Walsh matrix above | Exact edit heat trace and explicit test forms for the actual reversal walk. A one-arc edit is not a Hamilton move, and the edit gap does not carry over without a comparison proof. |
+| Modular forms / elliptic curves | The [level-11 signed parallel bundle](eta11_signed_metagraph_bundle_20261130/README.md) realizes the Hecke recurrence \(a_{p^r}=a_pa_{p^{r-1}}-p a_{p^{r-2}}\) as signed monomers and dimers | A literal marked encoding of Fourier coefficients, with \(a_p=p+1-\#E(\mathbb F_p)\). The unfiltered bundle does not read this newform; the Hecke inputs sit in the marked grammar. |
+| Marked Frobenius geometry | The [level-11 spectral extinction law](lagrange_level11_spectral_middle_lattice_extinction_law_20261211.md) and its branch passports separate spectrum, stable counts, and positions | The characteristic polynomial controls an eventual total in that problem, but not individual branch addresses. In tournament language this is a testable analogy to forgetting the orbit/stabilizer or a marked port, not an equivalence of the two systems. |
+
+Next decisive test: insert the invariant wedge and Pfaffian modes into the actual Hamilton matrix, determine the first genuinely mixed invariant Walsh degrees, and see whether those couplings give quantitative comparison bounds for the Hamilton walk. For the modular side, test what happens to the Hecke packet if a marked port is forgotten or the signed sheet is merged; distinguish a loss-of-information counterexample from a faithful arithmetic observable.
+
+## Exact replay
+
+This enumerates both actual orbit quotients through order five, constructs their flip matrices with loops and multiplicities, and verifies their full spectra by integer traces up to the matrix dimension. The ordinary counts are \(1,1,2,4,12\) and the merged counts \(1,1,2,3,8\) for \(n=1,\ldots,5\).
+
+~~~js
+function perms(xs){if(!xs.length)return [[]];return xs.flatMap((v,i)=>perms(xs.filter((_,j)=>i!==j)).map(q=>[v,...q]));}
+for(let n=1;n<=5;n++){
+ const edges=[],idx=new Map();
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){idx.set(i*n+j,edges.length);edges.push([i,j]);}
+ const M=edges.length,N=1<<M;
+ const actions=perms([...Array(n).keys()]).map(p=>edges.map(([i,j])=>[idx.get(Math.min(p[i],p[j])*n+Math.max(p[i],p[j])),p[i]>p[j]?1:0]));
+ const sums=Array(M+1).fill(0),can=Int32Array.from({length:N},(_,i)=>i);
+ for(const p of actions){
+  const seen=Array(M).fill(0);let F=[1];
+  for(let e=0;e<M;e++)if(!seen[e]){
+   let x=e,l=0,sg=1;
+   do{seen[x]=1;l++;const [v,b]=p[x];if(b)sg=-sg;x=v;}while(x!==e);
+   let G=Array(F.length+l).fill(0);
+   F.forEach((v,j)=>{G[j]+=v;G[j+l]+=sg*v;});F=G;
+  }
+  F.forEach((v,k)=>sums[k]+=v);
+  for(let x=0;x<N;x++){
+   let y=0;
+   p.forEach(([e,b],i)=>{y|=((x>>i&1)^b)<<e;});
+   can[x]=Math.min(can[x],y);
+  }
+ }
+ const mult=sums.map(x=>x/actions.length);
+ if(mult.some(x=>x<0||x%1))throw Error("nonintegral");
+ for(const merge of [false,true]){
+  const C=x=>merge?Math.min(can[x],can[(N-1)^x]):can[x];
+  const reps=[...new Set([...can.keys()].map(C))];
+  const loc=new Map(reps.map((x,i)=>[x,i])),d=reps.length;
+  const A=Array.from({length:d},()=>Array(d).fill(0n));
+  reps.forEach((x,i)=>edges.forEach((_,e)=>A[i][loc.get(C(x^(1<<e)))]++));
+  const P=mult.map((m,k)=>merge&&(k&1)?0:m);
+  if(d!==P.reduce((a,b)=>a+b,0))throw Error("orbit count");
+  let R=Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>BigInt(i===j)));
+  for(let t=1;t<=d;t++){
+   R=R.map(row=>Array.from({length:d},(_,j)=>row.reduce((z,x,k)=>z+x*A[k][j],0n)));
+   const tr=R.reduce((z,row,i)=>z+row[i],0n);
+   const target=P.reduce((z,m,k)=>z+BigInt(m)*BigInt(M-2*k)**BigInt(t),0n);
+   if(tr!==target)throw Error([n,merge,t,tr,target].join(","));
+  }
+  if(n>=3 && (P[1]!==0||P[2]!==1||P[M-Math.floor(n/2)]!==1))throw Error("edge of spectrum");
+  console.log(n,merge?"merged":"ordinary",P);
+ }
+}
+~~~
