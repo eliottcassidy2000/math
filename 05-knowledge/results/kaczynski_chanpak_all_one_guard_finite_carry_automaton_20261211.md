@@ -1,6 +1,6 @@
 # Exact carry automaton for all-length one-count guards
 
-The [fixed-suffix collision equation](kaczynski_chanpak_all_one_guard_saves_nine_triangles_20261211.md) and [Euler's extensions through r=13](https://app.slack.com/archives/C0CR5PHT4LR/p1796971269701669) can be decided without a chosen 4-adic depth, a range cutoff, or an odd-modulus period search. A one-state carry with eventual periodicity classifies every guard length for any fixed suffix pair. For **r=14** it gives only L=1,2,3 as failures, so **k−15 all-one guard triangles suffice for each k≥19**, saving 42 vertices relative to the zero guard. This is a uniform fixed-guard theorem, not a solution of the adaptive one-triangle problem.
+The [fixed-suffix collision equation](kaczynski_chanpak_all_one_guard_saves_nine_triangles_20261211.md) and [Euler's extensions through r=13](https://app.slack.com/archives/C0CR5PHT4LR/p1796971269701669) can be decided without a chosen 4-adic depth, a range cutoff, or an odd-modulus period search. A one-state carry with eventual periodicity classifies every guard length for any fixed suffix pair. For **r=14** it gives only L=1,2,3 as failures, so **k−15 all-one guard triangles suffice for each k≥19**, saving 42 vertices relative to the zero guard. For **r=15**, the exact short-failure set is again {1,2,3}; thus **k−16 guards suffice for k≥20**, saving 45 vertices. This is a uniform fixed-guard theorem, not a solution of the adaptive one-triangle problem.
 
 With r=k−L−1, a collision forces the same prefix by the earlier interval proof. Let its address be P, least significant digit e, and let B,C,ΔR,ΔA be the differences of suffix address, reversed address, quadratic sum, and seam adjacency respectively. Ignore pairs with ΔA≠0 mod9. Put
   D=3C,   Z=B−3ΔR−ΔA/3.
@@ -10,7 +10,7 @@ Write D=2^v d with d odd, and u=ceil(v/2). Test 1≤L≤u directly. For L>u the 
   p_i ≡ d·c_i (mod4), p_i∈{0,1};  c_(i+1)=(c_i−d p_i)/4.
 The equality d^−1≡d mod4 for odd d justifies the first rule. Reject a run if its first digit differs from e or any produced digit is 2 or 3. At each m≥1 the remaining top u+1 digits have unique candidate (c_m+K)/d; accept that length precisely when it is a nonnegative integer with an allowed top word. Since |c_(i+1)|≤(|c_i|+|d|)/4, the carry stays in a finite interval. The run therefore either dies or cycles. The accepted lengths for each suffix pair form an explicitly finite set plus a finite union of arithmetic progressions; a cycle need only remember those accepting steps that occurred on the repeated orbit. This works without an asymptotic test at a preselected digit count.
 
-At r=14 the replay checks 36,404,461 pairs across the two last-prefix bits, no accepted cycles, and the only bad L are 1,2,3. The latest possible transient/cycle-detection visit is at most 48 steps in this replay. At r=13 it independently confirms Euler's short-failure set {1,2,3}. Listing an exact periodic failure set for every r is not a claim that some uniform r-independent depth works.
+At r=14 the replay checks 36,404,461 pairs across the two last-prefix bits, no accepted cycles, and the only bad L are 1,2,3. The latest possible transient/cycle-detection visit is at most 48 steps in this replay. At r=15 there are 142,024,344 tested pairs, at most 48 carry steps and no accepted cycles. At r=13 it independently confirms Euler's short-failure set {1,2,3}. Listing an exact periodic failure set for every r is not a claim that some uniform r-independent depth works.
 
 ~~~js
 const u4=n=>((n%4)+4)%4;
@@ -62,5 +62,8 @@ function analyze(r){
 const ans=analyze(14);
 if(ans.pairs!==36404461||ans.bad.map(e=>e[0]).join(",")!=="1,2,3"||ans.cycles.length)
  throw Error("unexpected guard result");
+const ans15=analyze(15);
+if(ans15.pairs!==142024344||ans15.bad.map(e=>e[0]).join(",")!=="1,2,3"||ans15.cycles.length)
+ throw Error("unexpected fifteen-bit guard result");
 ~~~
 Number arithmetic is exact in the recurrence for these ranges: c,d and K fit in the word bounds and the product modulo 4 reduces its operands first. The few large direct short numerators are recomputed with BigInt.
