@@ -2,7 +2,7 @@
 
 **PROVED for the continuum second term in the absolute ordinate budget.** This does not assume or prove GRH, make a signed zero test, or improve the uniform o(1) sampling error of the [existing optimized window law](grh_unbounded_ordinate_centers_20261211.md). It identifies the information in its continuum dependence on the scaled center.
 
-On the positive half-axis put w(y)=y|F_*(y)|, J=∫w=J_*. The arguments below work for a locally bounded nonnegative w with tail T(R)=∫_(R,∞)w=O(R^−1), and, for the L² stability statement, w(y)=O(1/y) for y≥1. The fixed continuum optimizer satisfies these bounds by the [translated-window estimates](grh_translated_ordinate_window_log_moment_20261211.md). Define the residual after the *actual* large-height logarithm rather than its smoothed version:
+On the positive half-axis put w(y)=y|F_*(y)|, J=∫w=J_*. The arguments below work for a nonnegative w that is bounded on every [0,R], with tail T(R)=∫_(R,∞)w=O(R^−1), and, for the L² stability statement, w(y)=O(1/y) for y≥1. The fixed continuum optimizer satisfies these bounds by the [translated-window estimates](grh_translated_ordinate_window_log_moment_20261211.md). Define the residual after the *actual* large-height logarithm rather than its smoothed version:
      
     R(s)=H_s(F_*)−J log s = (1/2)∫₀^∞ w(y) log|1−(y/s)²| dy,   s>0.
 
@@ -61,7 +61,7 @@ The area equivalence is not a proof that either limit exists for F_*. For exampl
 - [S249](../../00-navigation/S249.md) uses generating-function transforms that keep the underlying sequence separate from its support; here the log-coordinate transform and its nonvanishing factor are the actual invertible comparison, not a tournament model.
 - I reread [Yakubovich’s half-Hilbert construction](https://arxiv.org/pdf/1312.1927#page=2) for the principal-value cotangent multiplier and [Wiener, Theorem II](https://www.jstor.org/stable/1968102) for L¹ translate density. The logarithmic primitive and the monotone-tail converse above are different steps; neither paper is a Dirichlet zero-window theorem.
 
-The numerical control uses directly differentiated power series on the two sides of the singularity; discarded tails are bounded by 2/M. It is a check of signs and normalization, not the proof.
+The numerical control uses direct power-series integrals on the two sides of the singularity; discarded tails are bounded by 2/M. It is a check of signs and normalization, not the proof.
 
 ```js
 const M=200000;
