@@ -1,0 +1,9 @@
+# Thirteen optimal affine reads on fourteen subcubic marks
+
+The [16-mark lower bound](https://github.com/eliottcassidy2000/math/commit/d75f1470a239c3c8d5695fe84df15174cce16b39) for a full affine bank fails if only its thirteen selected reads must be induced. The new witness is subcubic, not cubic, and does not contradict the cubic census.
+
+Take the twelve ordered edges `01 02 03 16 17 26 27 34 35 45 47 56` on vertices 0 through 7. Subdivide edges with zero-based indices `0 1 3 4 5 6` once, giving 14 vertices and 18 edges. Binary cycle basis in edge masks: `43 83 896 1173 2317`. The full chart consists of coefficient-vector indices indicated by the hexadecimal bitset `f00f0ff0`. Omit indices 5, 6, and 7 (zero-based), leaving `f00f0f10`. The sixteen-point coefficient chart is a rank-five affine bank, but only its thirteen indicated vectors need be physically induced.
+
+Independently expanding the selected core circuits gave thirteen connected induced cycles in the subdivided simple graph. The 31 nonzero characters have weight histogram `{5:3, 6:12, 7:12, 8:3, 13:1}`, exactly the optimal weight-five multiplicity. Every mark is used. The six degree-two marks are pairwise nonadjacent, and every pair co-occurs in some retained circuit, so no direct spare link between them can be added without creating a chord in this layout. In the earlier all-equality mirror ledger this specific host costs 48 physical tournament vertices.
+
+The [replay](https://github.com/eliottcassidy2000/math/commit/5d4bf115c4e5765969acded2cc111109c88f19a2) exhausted all 5,638 rooted-labeled cubic multigraph candidates of order eight and tested all three omissions from every rank-five chart with thirteen eligible connected circuits. It found 1,552,596 passing core/chart/puncture triples before pricing, and minimum subdivision count 6. Thus the witness is optimal among cores with eight degree-three marks. The exact global punctured optimum remains open.
