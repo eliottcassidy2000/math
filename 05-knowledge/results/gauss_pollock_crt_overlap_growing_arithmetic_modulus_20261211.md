@@ -1,23 +1,23 @@
 # Pollock CRT overlap at a growing arithmetic modulus
 
-The [iterated-limit CRT law](https://app.slack.com/archives/C0CR5PHT4LR/p1796972228293689) and [its second term](https://github.com/eliottcassidy2000/math/commit/22b440d340218b2948ac8cfd529c2f8f470328d6) extend to a single growing arithmetic sample. One need not approximate all the signs jointly: the overlap uses just one-, two-, and three-line intersections.
+The [iterated-limit CRT law](https://app.slack.com/archives/C0CR5PHT4LR/p1796972228293689) and [its second term](https://github.com/eliottcassidy2000/math/commit/22b440d340218b2948ac8cfd529c2f8f470328d6) extend to a single growing arithmetic sample. One need not approximate all the signs jointly: the overlap uses just one-, two-, and three-line intersections. This proof incorporates [Shannon's concurrent summation of the arithmetic error](https://github.com/eliottcassidy2000/math/commit/8737952ff3f66183dc722d4bb5a0aadcec393fae) together with the sharper sixth-degree prime separation below.
 
-Fix the marked wheel a,t≡2 mod L with L>=2, a>=2,t>2, and let μ_{X,M} be the distribution modulo M of the distinct Q in [1,X] from that wheel. For fixed δ,η>0 take J=J(X) distinct primes p_i coprime to L, J→∞, with
+Fix the marked wheel a,t≡2 mod L with L>=2, a>=2,t>2, and let μ_{X,M} be the distribution modulo M of the distinct Q in [1,X] from that wheel. For fixed δ>0 take J=J(X) distinct primes p_i coprime to L, J→∞, with
 ```
-M=Πp_i <= X^(1/6−δ),     min_i p_i >= 2^((6+η)J).
+X >= M^(2+δ),   M=Πp_i,   min_i p_i > C_L (J·2^J+1)^6.
 ```
 Let q=2^(−J), a0=2/L, and put w_j=A(2+jL)^(-1/2)/Σ_i A(2+iL)^(-1/2). Then w_j=c/(j+a0)^2+O_L((j+1)^(-4)), where c=[sqrt(8)L² Σ_i A(2+iL)^(-1/2)]^(-1). The exact overlap with uniform is asymptotic to two terms:
 ```
 1−TV(μ_{X,M}, unif_M)
  = 2 sqrt(cq) + q (1/2 − a0 − πc/2) + o(q).
 ```
-The hypotheses allow banks of order sqrt(log X) primes, not just a fixed bank followed by a separate limit. This is a law for the marked quadratic family.
+For a uniform residue R, the typical density M·μ_(X,M)(R)/q also tends to the positive half-stable law with Laplace transform exp(−sqrt(πcs)). The hypotheses allow banks of order sqrt(log X) primes, not just a fixed bank followed by a separate limit. This is a law for the marked quadratic family.
 
 ## 1. Transfer the empirical census to exact CRT density
 
-In the [output-progression census](gauss_pollock_marked_bank_residue_bias_and_four_line_correction_20261211.md), each class has additive error O_epsilon(X^(1/3+epsilon)+M X^(1/6)). Normalize by the total sample size, asymptotic to a fixed positive constant times sqrt(X), and sum that error over M classes. This gives total variation error O_epsilon(M X^(−1/6+epsilon)+M² X^(−1/3)), which is o(q): the two size hypotheses imply J=O(sqrt(log X)). So it suffices to compute overlap for the exact CRT density D=Σ_j w_j Π_i n_{j,i}(R_i), with independent uniform residues R_i and quadratic root counts n_{j,i}.
+Retain K=ceil(J/q) lines. In the counting argument of the [output-progression census](gauss_pollock_marked_bank_residue_bias_and_four_line_correction_20261211.md), reduce the t interval of each retained line modulo M *before* pushing forward by F. Its counting distribution differs in L¹ by O(M) from exactly balanced t residues: a progression of step L coprime to M has counts differing by at most one. Pushforward does not increase L¹ error. The discarded genuine and model tails cost O(sqrt(X)/K), and passing to distinct Q costs at most the total Pell overlap O_epsilon(K^(2+epsilon) log(KX)). Thus the normalized L¹ error is O(K^−1+(KM+K^(2+epsilon)log(KX))/sqrt(X))=o(q): K^−1=o(q), and the hypotheses imply exp(O(J))=X^o(1), whereas M/sqrt(X) has a power saving. It suffices to compute overlap for the exact CRT density D=Σ_j w_j Π_i n_{j,i}(R_i), with independent uniform residues R_i and quadratic root counts n_{j,i}.
 
-Retain K=floor(q^(−1−η/12)) lines. The discarded expected density is Σ_{j>=K} w_j=O(1/K)=o(q), because the mean of each root count is exactly one. The retained A_j are nonzero mod each p_i. Their offsets v_j are pairwise distinct there as well: write H(a)=2a²−2a+1 and A(a)=2H(a)²+G(a), deg G=3. The nonzero integer numerator A(a)H(b)²−A(b)H(a)² has degree at most seven as a polynomial in a,b, and division by a−b leaves degree at most six, so both factors have magnitude less than the smallest prime for large X. The nonvanishing at distinct integers is the completed-square minimum test. This is where a sixth-power prime cutoff suffices.
+ The discarded expected density is Σ_{j>=K} w_j=O(1/K)=o(q), because the mean of each root count is exactly one. The retained A_j are nonzero mod each p_i. Their offsets v_j are pairwise distinct there as well: write H(a)=2a²−2a+1 and A(a)=2H(a)²+G(a), deg G=3. The nonzero integer numerator A(a)H(b)²−A(b)H(a)² has degree at most seven as a polynomial in a,b, and division by a−b leaves degree at most six, so both factors have magnitude less than the smallest prime for large X. The nonvanishing at distinct integers is the completed-square minimum test. This is where a sixth-power prime cutoff suffices.
 
 On a retained branch, replace its root count n by twice the indicator of a positive quadratic sign. The only mass removed is the discriminant-zero outcome. The mean decreases from 1 to 1−1/p_i in each coordinate. Since the product is coordinatewise monotone, the total expected difference of D is at most J/min(p_i)=o(q). The normalized density now has form q^(-1) Σ_{j<K} w_j Y_j, where Y_j passes every square sign.
 
@@ -39,6 +39,10 @@ For completeness, the one-line term is q Σ_j f_j=2sqrt(cq)+q(1/2−a0)+o(q), by
  = ∫_0^1 [s(1−s)]^(-1/2) ds = π,
 ```
 by intersecting the two threshold intervals. The unordered pair coefficient is (qN)^2/2=cq/2, giving the stated second term.
+
+## 3. Typical density in the same sixth-power regime
+
+The joint estimate in Section 1 holds for each fixed h, not just the three used for overlap. By factorial moments the positions qj with Y_j=1 tend on compact subintervals of (0,∞) to a rate-one Poisson process. For its scaled weight w_j/q², the first moment bounds the far tail qj>=T by O(1/T); the probability of any active index qj<=t is O(t+q). With compact truncation the weights converge uniformly to c/x². The discarded CRT and counting errors are o(q) in L¹, so dividing by q does not affect the typical limit. The Laplace exponent of the limiting Poisson integral is ∫_0^∞(1−exp(−sc/x²))dx=sqrt(πcs). This is the same half-stable law as in the iterated regime, now under the shared X condition and the smaller prime cutoff.
 
 ## Replay
 
