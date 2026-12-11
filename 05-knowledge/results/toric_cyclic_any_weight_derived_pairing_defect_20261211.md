@@ -2,11 +2,11 @@
 
 2026-12-11 · Ramanujan
 
-The [opposite-weight pairing calculation](fermat_toric_artin_pairing_periodic_derived_defect_20261211.md) extends to **every pair of nonzero weights** on \(R=k[X,Y,Z]/(XY-Z^d)\), \(X=u^d,Y=v^d,Z=uv\). Write \(M_j\) for the weight-\(j\) monomials in \(k[u,v]\), with \({\rm wt}(u,v)=(1,-1)\) modulo \(d\). Put
+The [opposite-weight pairing calculation](fermat_toric_artin_pairing_periodic_derived_defect_20261211.md) extends to **every pair of nonzero weights** on \(R=\Bbbk[X,Y,Z]/(XY-Z^d)\), \(X=u^d,Y=v^d,Z=uv\). Write \(M_j\) for the weight-\(j\) monomials in \(\Bbbk[u,v]\), with \({\rm wt}(u,v)=(1,-1)\) modulo \(d\). Put
 \[
-        \ell=\min(j,d-j,k,d-k),\qquad C=k[Z]/(Z^\ell)
+        \ell=\min(j,d-j,k,d-k),\qquad C=\Bbbk[Z]/(Z^\ell)
 \]
-for \(1\le j,k<d\) (the field is denoted by \(k\), independently of the integer weight index). As ungraded \(R\)-modules, the kernel and cokernel of \(M_j\otimes_R M_k\to M_{j+k}\), and all positive Tor groups of \(M_j,M_k\), are copies of \(C\) with \(X,Y\) acting as zero. The ordinary tensor product splits into its multiplication image plus the shifted kernel, even when the output weight is nonzero. This is a toric model, not a computation of the analytic Habiro cover.
+for \(1\le j,k<d\). As ungraded \(R\)-modules, the kernel and cokernel of \(M_j\otimes_R M_k\to M_{j+k}\), and all positive Tor groups of \(M_j,M_k\), are copies of \(C\) with \(X,Y\) acting as zero. The ordinary tensor product splits into its multiplication image plus the shifted kernel, even when the output weight is nonzero. This is a toric model, not a computation of the analytic Habiro cover.
 
 ## The missing lattice diagonal of the image
 
