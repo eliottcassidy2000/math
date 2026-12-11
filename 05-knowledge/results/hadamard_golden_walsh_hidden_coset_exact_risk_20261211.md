@@ -19,3 +19,13 @@ Now define B_(b,ε)=(M/(2g))m_(b,ε). The joint survival event B_j≥u_j transla
 **Interpretation.** Any two distinct unread nonconstant Walsh characters form such a coset of size two. With M cells their individual loss is 4/[M(M+1)], exactly double the one-missing-character loss. When g=M/2, observing all other characters does not improve the mean-square prediction of any missing character: the conditional risk equals its unconditional variance 1/(M+1), although the widths themselves remain observed-dependent. The result exposes a quantitative geometry of coarse reads; it does not replace the `gcd` divisor atoms that recover exact finite arithmetic phases.
 
 Replay: `03-artifacts/scripts/hadamard_golden_walsh_hidden_coset_replay_20261211.js`. Deterministic-seed volume simulation is a sanity check, not used by the proof.
+
+## Pair reads miss a quarter of every higher-order coefficient's variance
+
+Let there be k≥4 phase labels, so M=2^(k−1) and the character group is the even-weight subspace of F₂^k. Pair reads correspond to weight-two characters. Every even character c of weight at least four belongs to an affine coset of size M/8 that avoids the trivial character and all pair characters, and no larger affine coset can do so.
+
+For the upper bound, let the quotient by the coset's direction subspace have dimension t and let a≠0 be the image of the coset. Write the images of pair characters as l_i+l_j by marking one reference label with l_k=0. The labels l_i affinely span the quotient because the pair elements generate the even-weight subspace. Avoiding a means the set of distinct labels contains at most one from each antipodal pair {x,x+a}. Thus it has at most 2^(t−1) elements, but affine spanning requires t+1. This forces t≥3.
+
+For the construction, choose four sites in the support of c. Give them the transport labels 0,e_1,e_2,e_3 in F₂³, and label every other site 0. The induced quotient map on even vectors sends c to e_1+e_2+e_3, whereas every pair read maps to a vector of weight at most two. Thus its fiber over the triple sum is the desired coset of size M/8. The constant single-parity case at k=4 is the first member of this construction.
+
+Reveal all characters outside that coset, which is a strictly finer readout than the pair reads alone except in the four-phase case. The coset theorem gives risk 1/[4(M+1)] for c. Removing extra readings cannot reduce Bayes risk, so **for every higher-order Walsh coefficient, all pair reads leave at least a quarter of its unconditional variance**. This says more than a count of lost coordinates: it is a uniform obstruction to prediction of each one separately.
