@@ -71,6 +71,15 @@ For \(\varepsilon=T-\sqrt2\ge0\) the *extra* limiting mass above the original ar
 \]
 Each of the two asymmetric frames has two narrow slabs. Put \(h=T-1/\sqrt2\) and call the normalized ordinates \(R_q\). In the first asymmetric frame use \((R_0,R_1,R_3)\), whose absolute Jacobian from \((z_0,z_1,B)\) is \(6\). The \(R_2\) inequality is automatic on their box since \(R_2=(R_3+3R_1-2R_0)/6\) and \(\varepsilon\le h\). This gives \(V=4h\varepsilon^2/3\). In the second asymmetric frame use \((R_0,R_1,R_2)\) with Jacobian \(4\). At fixed \(R_0,R_2\), the \(R_3\) restriction gives a whole \(R_1\)-interval of length \(2h/3\) within its own slab, since \(R_3=3R_2/2-3R_1+R_0/2\). This gives \(V=2h\varepsilon^2/3\). Each contributes \(\sqrt2 h\varepsilon^2/(3\zeta(2))\) after coarea. The index-two frame has the same normalized geometry as the regular arithmetic frame but with \(h\) replaced by \(\varepsilon\) and coarea multiplied by \(1/(2\sqrt2)\); its contribution is \(8\varepsilon^3/(27\sqrt2\,\zeta(2))\). Thus three frames sharing a wall need not share its opening exponent. This is distinct from the compatible \(D^{-6}\) and tied \(D^{-9}\) walls and from the below-\(\sqrt2\) missing-address example.
 
+## A linear opening just above the earlier cutoff
+
+Fermat's exclusion of a linear opening *below* \(\sqrt2\) is sharp as a budget-range statement. On the regular sparse bank \(\{0,1,2,4\}\), the row \((1,1,1,0)\) has mask \((2,1,2,2)\), so only mark 1 has cost \(\sqrt2\). Set \(h=T-1/\sqrt2\) and \(\varepsilon=T-\sqrt2\). The divided-difference identity for these ordinates is \(R_4=6R_2-4R_1+3R_0\). Use coordinates \((R_0,R_1,R_4)\), whose Jacobian is 6. In the box with half-widths \(h,\varepsilon,h\), the recovered \(R_2\) has magnitude at most \((4h+4\varepsilon)/6\), so its own constraint is automatic when \(\varepsilon\le h/2\). In this range the frame's exact added Haar coefficient is
+\[
+ \frac{2h^2\varepsilon}{3\sqrt2\,\zeta(2)}
+   =\frac{\varepsilon}{3\sqrt2\,\zeta(2)}+O(\varepsilon^2).
+\]
+This is the contribution of the new frame, not the total probability (the arithmetic frame already has positive mass). For the four consecutive marks, the extra mark 3 would have the same horizontal cost as mark 1, changing this very frame from linear to quadratic.
+
 ## Tournament dictionary and archive draws
 
 Use one vertex per ordered address, orient the edge by the sign of its ordered physical determinant, and mark it with the positive determinant value. The unmarked tournament is transitive and forgets everything except the bank size. Even **all** edge marks can lose the integral orbit: take \(d=b=4,c=8\) with \(r=1\) and \(r=3\). On every integer address both have \(g_q=8\); their primitive columns are \((1,4q)\) and \((2q+1,4q)\), respectively, and all determinants coincide. They are not conjugate as marked frames: fixing the first column leaves only integer shears, which cannot change the \(r\) residue modulo four. The additional residue is a genuine group-orbit invariant, not another statistic of the edge-weighted tournament.
