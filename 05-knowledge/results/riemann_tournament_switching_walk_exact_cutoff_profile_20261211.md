@@ -54,6 +54,23 @@ For \(c>0\) use the second-moment limit to see that the same finite tests asympt
 \]
 Indeed the cross term becomes the mean of \(\varphi\) in the shifted Gaussian law by the second cycle limit. By Cauchy–Schwarz this also bounds the error in the total-variation calculation \(\tfrac12\mathbb E_{Q_n}|L_n-1|\). First remove the bounded approximation and then let \(D\to\infty\). The finite Gaussian likelihood test has total variation \(2\Phi(\sqrt{V_D}/2)-1\), giving the stated profile.
 
+## 4. Exactly one flip per step, with no laziness
+
+[Fermat independently obtained the profile for the lazy discrete walk](https://github.com/eliottcassidy2000/math/commit/d2bf45ef0ff47b05fd12fd33dadba317294c575c). A deterministic count of **actual** flips also has the displayed profile at \(k=\lfloor(m/4)(\log n+c)\rfloor\), but the reference law depends on n. For even n it is the uniform quotient law. For odd n the chain is bipartite, and the comparison is with uniformity on the parity half appropriate to k, not on the whole quotient.
+
+The Fourier coefficients are \((1-2|F|/m)^k\). All fixed-size cycle moments have the same limits, because \((1-2o/m)^k\sim b^o n^{-o/2}\) for each fixed number o of odd-multiplicity edges. Under uniformity on a parity half, products using a fixed number of edges have the same moments as full uniformity once n is large. For \(|F|\le m/2\), the squared eigenvalue is bounded by \(x^{|F|}\) with \(x=e^{-4k/m}\). Thus the positive part of the second moment has the same limit as before when \(c>0\): use the even-graph bound for domination and fixed, disjoint cycles for the lower bound.
+
+If n is odd then all cuts have even weight. On the selected parity half, complementary characters agree up to the fixed parity sign, so choose the smaller of each complementary pair. This eliminates the negative spectral edge; at \(|F|=m/2\) the eigenvalue is zero for \(k>0\).
+
+If n is even, complementary characters need not be even-subgraph characters. In fact the complement of an even graph has odd degree at every vertex. The contribution from \(|F|>m/2\) is therefore bounded by the all-odd enumerator \(Z_{\mathrm{odd}}(x)=\sum_{\partial H=[n]}x^{|H|}\). This vanishes in the window \(nx\to e^{-c}<1\), including arbitrarily close to the positive side of criticality. Here is a useful parity argument: for \(\eta=\operatorname{atanh}x\), average the generating product against the product of independent uniform vertex signs and then linearize the square with a standard normal G. This gives
+\[
+ Z_{\mathrm{odd}}(x)
+  =(1-x^2)^{m/2}e^{-\eta n/2}\,
+       \mathbb E\!\left[\sinh(\sqrt\eta\,G)^n\right].
+\]
+Indeed \(\prod_{i<j}(1+x\sigma_i\sigma_j)
+=(1-x^2)^{m/2}\exp(\eta[(\sum_i\sigma_i)^2-n]/2)\), and the signed spin average after linearization is \(\sinh(\sqrt\eta\,G)^n\). Because n is even, the integrand is nonnegative and equals \(\cosh(\sqrt\eta\,G)^n|\tanh(\sqrt\eta\,G)|^n\). The first factor is bounded by \(e^{n\eta G^2/2}\), which is uniformly integrable against the Gaussian for \(n\eta\to e^{-c}<1\), while the second tends pointwise to zero. Hence no negative modes survive in the second-moment limit. The same Gaussian comparison now proves the exact profile for deterministic flip counts. This removes the Poisson clock without assuming aperiodicity on odd orders.
+
 ## Finite integer check of the second moment
 
 At \(\theta=1/2\), a full-sign density has numerator \(3^{\#\text{positive signs}}\) over \(2^m\). Group these numerators by anchor-normalized switching representative. The following checks their squared sum against the direct even-graph weight enumerator for \(3\le n\le6\).
