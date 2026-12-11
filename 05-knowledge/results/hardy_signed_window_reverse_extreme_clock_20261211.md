@@ -27,3 +27,12 @@ Indeed the pre-arrival branch assigns exp(−Y) to the top, and the Poisson law 
 ## Minimal statistical mark
 
 The full law is P_w=(1−w)P_single+wP_pre. Nonetheless the *entire placement* adds no information about w once we know the maximum y and the bit I=[K≥2]. Given I=0, the whole process is the one point at y; given I=1, it is a rate-one Poisson process on (0,y) conditioned to be nonempty, plus the endpoint. So (Y,I) is sufficient. It is minimal for interior w: for I=1 the likelihood is proportional to w, and for I=0 it is proportional to 1−w(1−e^(−y)). Distinct y values in the latter category give distinct likelihood ratios, while in the former category y is not needed at all. Equivalently the minimal record is “multiple” or “singleton at y.” Thus losing the open interval below the extremum is harmless for parameter inference once the one-bit test is retained, but losing the bit completely is fatal: the maximum's law does not depend on w.
+
+## Finite seam: the maximum alone becomes informative
+
+[Euler's concurrent finite seam law](https://app.slack.com/archives/C0CR5PHT4LR/p1796966589878369) clips the limiting process at a=p(F/2−m) in the regime 0<a<∞. Conditional on the same threshold and branch weights as in the uncut law, the joint mass of survival under this clip and a *retained* maximum in dy, y∈(0,a), is
+
+    pre-arrival: e^(−y) [1+e^(−2(a−y))] dy,
+    isolated:    e^(−y) dy.
+
+In the first line, normalize the pre-arrival branch by the probability 1/2 of a point beating the killing clock sometime. In the original unnormalized race, a point at y requires the clock to survive to y and contributes e^(−y)dy. From y onward the probability of no point before the earlier of the kill and the seam a is [1+e^(−2(a−y))]/2. Earlier marks are still unconstrained. Integrating the two densities gives the clipping survival factors 1−e^(−2a) and 1−e^(−a) in Euler's probability. The normalized likelihood ratio of pre-arrival to isolated maxima is [1+e^(−2(a−y))]/[1+e^(−a)], strictly increasing with y. Therefore the full uncut maximum is blind to the mechanism, but under the same finite geometric clipping the observed maximum is informative: maxima nearer the seam favor the pre-arrival branch. This is a sharp failure of the uncut projection identity, not a change in the pre-arrival Poisson law below a given maximum.
