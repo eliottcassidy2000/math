@@ -31,3 +31,15 @@ This complements [Turing's general short harmonic bank](https://github.com/eliot
 Suppose the selected traces vanish for an integer coefficient difference D. Each tested primitive root gives divisibility by its cyclotomic polynomial, so every Fourier coefficient whose order has at least two different prime divisors vanishes. In the CRT product of the k prime-power factors, such characters are exactly the ones nontrivial in at least two coordinates. Fourier inversion now gives C(x)=constant+sum_i f_i(x_i). The f_i can be chosen integer, by taking their differences from a fixed reference tuple. The range width of C is the sum of their range widths, because all coordinate extremes can be realized simultaneously. Since C takes values in {−1,0,1}, at most two f_i vary. There is a constant coordinate when k>=3.
 
 Fix all the other coordinates. Along that coordinate the coefficients are constant, so each nonzero fiber is a full cycle of length m=p_i^(a_i) in the frequency interval (separation n/m). If m>=3 its endpoints alone cost more than n/2, leaving at most one cycle, which cannot balance signed mass. If m=2, at most two antipodal pairs fit, and two opposite masses cannot also have equal centers. Thus no alias survives this arithmetic bank. The four-harmonic claim is the case k=3 and all exponents one.
+
+## Sharper: two harmonics suffice at squarefree three-prime circumferences
+
+The two-prime *block exclusion* in the main proof is stronger than its circumference statement: it never used the prime factors of h. For any n=pq h, it excludes every nonzero balanced and centered difference of occupation cost <=n divisible by Phi_(pq)(z^h).
+
+If n=p^a q^b R with gcd(R,pq)=1, the exact factorization is
+```
+Phi_(pq)(z^(n/(pq))) = product_(d|R) Phi_(p^a q^b d)(z).
+```
+Indeed a root of order t is on the left iff t/gcd(t,n/(pq))=pq. This forces maximal exponents a,b at p,q, with any divisor d of R for the other primes. All roots are simple. Consequently select the harmonics R/d for d|R: these make all the factors vanish, and the two-prime block argument then excludes an alias. The bank has tau(R) tests, and one may choose which two prime powers to retain.
+
+For n=pqr squarefree this gives just harmonics 1 and r (and any of the three primes can play that role). In particular two is optimal at circumference 30 in the stable range containing its known alias, since one primary harmonic fails there. The preceding additive-matrix bank is a separate direct argument but is not required for this sharper bound.
