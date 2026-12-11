@@ -33,3 +33,20 @@ with \(E_i\) independent unit exponentials. (All fixed Gaussian exponential mome
 D_m(t)=\frac t2\mathbb E\left[\left(\sum_i (v_i/m)G_i-1\right)_+\right]+O(t^{3/2}).
 \]
 For the reflected pair from the 49-clock calculation the first and second symmetric functions of the three masses coincide. The product difference is a nonzero constant times the Vandermonde of the three correlations in cyclic order \(1,2,4\), so it is nonzero whenever they are distinct. The lifted simplex has strictly positive masses, including its vertices. The theorem above therefore proves, at each fixed depth and each such pair, **strictly smaller TV at sufficiently small positive signal for the larger mass product**. No near-balance hypothesis or large-depth limit is needed. The signal threshold here can depend on both the pair and the depth.
+
+
+## 3. An endpoint identity: pairwise comparisons beyond the reflected slice
+
+Independently of the convolution-mode argument in [this concurrent Slack derivation](https://app.slack.com/archives/C0CR5PHT4LR/p1796959125114479), the score method gives a finite difference identity. No real-rooted interpolation is needed, and the variances do not have to agree.
+
+Let the two scale lists \(A,B\) have the same length \(d\ge3\), positive scales, the same \(e_1\), and identical \(e_r\) for \(r\ge4\). Write \(\Delta e_r=e_r(B)-e_r(A)\) and \(Q_A(s)=\prod_{a\in A}(1+as)\) and similarly for \(B\). For \(0\le j<m\) let \(h_j\) be the density with transform \(Q_A^{-(j+1)}Q_B^{-(m-j)}\); its independent gamma summands have shapes \(j+1\) on \(A\) and \(m-j\) on \(B\). The difference-of-powers identity gives exactly
+\[
+L_B(t)-L_A(t)
+=-\Delta e_2\sum_{j=0}^{m-1}h_j(t)
+ -\Delta e_3\sum_{j=0}^{m-1}h'_j(t).
+\]
+This follows by multiplication of the Laplace transform by \(s^{-2}\) as above, with no boundary term because \(h_j(0)=0\).
+
+For all these mixed convolutions the score proof uses only summands with shape greater than one, since shape-one summands receive zero averaging weight. The sum \(\sum_i(\alpha_i-1)x_i\) on that active set is \(j e_1+(m-j-1)e_1=(m-1)e_1\), not \(me_1\). To reach \(me_1\), use instead the following separate mode estimate. If \(h\) is a gamma convolution of mean \(\mu\) and \(h_i=h*\mathrm{Exp}(x_i)\), the Laplace transform gives \(th=\sum_i\alpha_i x_i h_i\) and differentiating gives \(h+th'=\sum_i\alpha_i(h-h_i)\). At the mode \(t_0\) all \(h_i(t_0)\le h(t_0)\), so \((\mu-t_0)h(t_0)=\sum_i\alpha_i x_i(h-h_i)(t_0)\le(\max_i x_i)h(t_0)\). All the shapes here are integers at least one, so log-concavity holds under convolution, and the density is analytic on the positive half-line. A zero derivative strictly before the mode would force a plateau, impossible by analyticity. Here \(\mu=(m+1)e_1\) and \(\max_i x_i<e_1\), so \(h'_j(t)>0\) for \(0<t\le me_1\). Indeed the conclusion extends to all \(0<t<(m+1)e_1-\max(A\cup B)\).
+
+It follows that **increasing \(e_2\) and \(e_3\) together, with at least one strict increase, strictly decreases the weak-signal coefficient**. For triples this compares unequal variances as well as reflected pairs. When the two differences have opposite signs, the same formula gives the exact tradeoff in terms of the positive density ratio \(\sum h'_j(t)/\sum h_j(t)\) on the displayed threshold range. This is a statement about gamma stop losses and weak-signal coefficients, not an all-signal order.
