@@ -204,3 +204,5 @@ function residual(T){
 for(let T=2;T<=100;T++)residual(T);
 
 ~~~
+
+[Two-vertex stability](tournament_dictionary_rule30_cone_two_vertex_rotation_stability_20261211.md) shows that arbitrary simultaneous changes of two vertex rotations cannot lower this embedding's genus. This is distinct from a global minimum bound.
