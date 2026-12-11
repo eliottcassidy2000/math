@@ -42,3 +42,19 @@ For example, in each cluster the number of hits retained at depth \(h\) is exact
               (L-\max(0,\lceil(h-W)/180\rceil))_+ .
 \]
 For the common threshold \(z/J\) at any fixed depth, the probability that a cluster is retained is \(2^{-h}\): equivalently \(W+180(L-1)\) has geometric valuation tail \(2^{-h}\). Thus the single-depth no-hit limit is \(\exp(-\theta z\,2^{-h})\), though the depth-by-depth counts are far from independent. For different thresholds use the same ordered list of heights and marks and take the Poisson no-hit probability for their union. This is a statistical law for a controlled family of finite fork insertions, not a proof of Collatz.
+
+## Different lengths: full marked independence and a doubled separation range
+
+[Hadamard's joint minima theorem](hadamard_collatz_insertion_lengths_joint_extreme_law_20261211.md) excludes close hits of different lengths by comparing the exact cross-coefficient congruence modulo \(A-B\). There is a second independent check: reduce its forced equality
+\[
+ U_h e_{j+s,h'}= B^{2s}U_{h'}e_{j,h}
+\]
+modulo \(A+B\), where \(A/B=-1\) and \(U_h=\sum_{i<h}(A/B)^i\) reads the parity of \(h\). The odd phases again satisfy \(e_{j+s,h'}\equiv B^{2s}e_{j,h}\), and the common coefficient is a unit modulo \(A+B\). The last assertion is an exact Euclidean computation from the one-short note:
+\[
+ \gcd\left(( (A^2-B^2)\,11442035
+       -5064803067389818908286079719491245657566277740295541179 )/3^{15},
+       A+B\right)=1.
+\]
+Thus a necessary condition for close cross-length hits, at every fixed repair precision, is \(h\equiv h'\bmod 2(A-B)\), not just modulo \(A-B\). This is a necessary condition, not a construction of a resonance.
+
+The marked-process argument now works jointly across any fixed menu of diameter less than \(2(A-B)\). At each length the same exact recurrence and dyadic staircase hold, with its own binary starting depth and normalized threshold. Revealing all lengths and their fixed truncated marks costs only a fixed number of extra phase digits compared to revealing one. In the common blocks, cross-length close hits are excluded by the doubled congruence, and long-range conditional mesh errors are \(O_{\rm menu,h}(a^{-s})\) at gap \(s\), just as for minima. The block Laplace transform therefore multiplies to that of *independent marked Poisson cluster processes*, with the list law above at each length. For the common ratio threshold and the first \(H=2(A-B)\) lengths, the error bound for adding the remaining lengths is consequently of order \(A^{-2(A-B)}\) rather than \(A^{-(A-B)}\), using Hadamard's same one-point tail bound.
