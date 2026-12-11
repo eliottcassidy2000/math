@@ -16,11 +16,11 @@ The retained module is represented by a reduced list of rows over Z/1024. To ret
 | 39 | 3186 | 4408 | no |
 | 40 | 3873 | 4408 | yes |
 
-The equality is coordinate by coordinate in all 4,408 rows, not a hash or rank test. From step 40 the same deterministic update repeats with image-log increment 687, and the same final cap acts. The final capped elimination gives **I₁₀(76)=46626**. Since the last step at order k is k−27, we obtain I₁₀(k)=687k−5586 for k≥67. The preceding weights are I₉(k)=345k−2491 and I₈(k)=174k−1108, so the valuation-one count in the inverse, equivalently the multiplicity at k−10 in G_k, is I₁₀−2I₉+I₈=171k−1712. The [all-depth slope theorem](https://github.com/eliottcassidy2000/math/commit/7c388450c48cbf1a09060d2cef78be74465f5931) is independent of this finite-cap certificate.
+The equality is coordinate by coordinate in all 4,408 rows, not a hash or rank test. From step 40 the same deterministic update repeats with image-log increment 687, and the same final cap acts. The final capped elimination gives **I₁₀(76)=46626**. Since the last step at order k is k−27, we obtain I₁₀(k)=687k−5586 for k≥67. The preceding weights are I₉(k)=345k−2491 and I₈(k)=174k−1108, so the valuation-nine count in the scaled inverse, equivalently the multiplicity at k−10 in G_k, is I₁₀−2I₉+I₈=171k−1712. The [all-depth slope theorem](https://github.com/eliottcassidy2000/math/commit/7c388450c48cbf1a09060d2cef78be74465f5931) is independent of this finite-cap certificate.
 
 ## Replay
 
-Save the following blocks as templates.cjs, replay.cpp, and census.cpp. On a little-endian machine, use Node and g++ with about 3 GB free disk space and RAM. The pipeline compares all payload bytes and explicitly checks the sole expected header difference.
+Save the following blocks as templates.cjs, replay.cpp, and census.cpp. On a little-endian machine, use Node and g++ with about 3 GB free disk space and RAM. The pipeline compares all payload bytes and prints the two headers to exhibit the sole expected difference.
 
 ~~~sh
 g++ -O3 -march=native replay.cpp -o replay
