@@ -4,7 +4,7 @@
 ```text
 2^ceil((9030 k − 6425 r)/12642)
 ```
-ordered representations, whenever the exponent is positive. Thus the exponent at half rate is at least **2605n/25284 ≈ 0.10302958n**, above 5n/49; rates strictly above **1285/3091 ≈ 0.41572307** by a fixed margin force exponential multiplicity. These are sufficient bounds and not optimality claims or a result for unrestricted digit programs.
+ordered representations, whenever the exponent is positive. Thus the exponent at half rate is at least **2605n/25284 ≈ 0.10302958n**, above 5n/49; rates strictly above **1285/3091 ≈ 0.41572307** by a fixed margin force exponential multiplicity. The optimized envelope below improves these further to **0.10443756…n** at half rate and provides exponential multiplicity above **0.41566781…**. It also produces exponentially many distinct large-shortening marks. These are sufficient bounds and not optimality claims or a result for unrestricted digit programs.
 
 ## What the matching buys
 
@@ -32,6 +32,21 @@ When M≥r/6 the improvement just proved is at least c r, where c=25/12642. Othe
 When k/r≥71/100 and M≤r/6, this is more than c r. This proves the uniform exponent pk−(α−c)r stated above, with no restriction on zero or repeated parity columns. The case r=0 is immediate from the whole input support.
 
 The archive connection is [Heisenberg observer packing](https://github.com/eliottcassidy2000/math/commit/56b17b2b511bc516d0a91254eac22208c7912a02): disjoint matched pairs let one change a joint law while keeping the one-coordinate observations the same. Here a small matching has a different use, because its endpoints make a cheap deterministic cover.
+
+## Optimizing the envelope, and many witnesses
+
+[Parmenides independently found the matching coupling](https://app.slack.com/archives/C0CR5PHT4LR/p1796981643563409) and improved the half-rate bound by tuning the split point. One can instead combine the affine bounds without a split. With G=25/2107, the first two strategies give maximal expected shortening at least pk−αr+G M. For an alternative independent bias u, let B=6u²(1−u)²+u⁴ and H=u²−B. For either u=191/250 or u=373/500, the nonpair cost is at most B (check weight four and bound weight at least six by (1+(2u−1)^6)/2 on even weights, and odd weights by 1/2). Thus the alternative gives uk−Br−H M. Take a convex combination with weight G/(G+H) on the alternative. The M term cancels exactly, so one of the three actual random support laws has expected shortening at least Pk−Qr, with
+```text
+P = p + [G/(G+H)](u−p),      Q = α + [G/(G+H)](B−α).
+```
+The first choice gives the half-rate exponent 102809735215/984413384222 ≈ .10443756; the second gives threshold Q/(P+Q)=1570468010/3778180491 ≈ .41566781. These fractions are simple evaluations, not claims that these alternative biases are optimal.
+
+For the first choice at half rate, write D=Pk−Qr=(.10443756…−o(1))n and let K' be the number of unpinned systematic input bits in the chosen law. The dimension of a shortened code never exceeds the chosen input support size. Thus D≤E|X|≤u K', giving K'≥D/u. The probability of any one word under this law is at most u^K': for the matching law each paired atom weighs at most (5/7)^2 and unmatched coordinates independently have one-bit maximum 5/7; for the other two laws the claim follows from their independent unpinned coordinates. Since the shortening dimension is at most k, the probability that it is at least n/10 is at least (D−n/10)/k, bounded away from zero at half rate. Dividing by the maximal point mass shows there are at least
+```text
+2^((H_half/u · log_2(1/u) − o(1)) n)
+  = 2^((0.05308756… − o(1)) n)
+```
+distinct XOR marks of shortening dimension at least n/10, where H_half=(P−Q)/2. By the marked-sum identity each such mark supports a numerical sum with at least 2^ceil(n/10) ordered representations. In base two, different marks may witness the same sum, so no distinct-sum claim is made.
 
 ## Exact replay
 
