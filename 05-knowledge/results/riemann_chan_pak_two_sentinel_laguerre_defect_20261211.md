@@ -42,7 +42,7 @@ Indeed Fermat's theorem makes all terms' powers equal to 1 except the single coi
 \]
 The middle identity uses \(n=-1/2\) in \(\mathbf F_p\). This is also a weighted central-binomial transform of the signed moment, so no trigonometric or analytic evaluation is needed.
 
-Modulo \(p\), \(AF\) must equal 1 away from zero. Its possible degree-\(<p\) form is \(1+\alpha(x^{p-1}-1)\). Applying \(\phi\) gives \(1-\alpha T=0\). This gives the existence and uniqueness claim at the level of odd residue functions. At zero, \(AF(0)=1-1/T\), independent of the integral lift. For \(x=pj\), \(A P(pj)\equiv AF(0)\bmod p\), proving the exact next-digit defect. For instance at \(p=5\), \(T=2\) and the normalized error at \(x=p\) is 3 modulo 5.
+Modulo \(p\), \(AF\) must equal 1 away from zero. Its possible degree-\(<p\) form is \(1+\alpha(x^{p-1}-1)\). Applying \(\phi\) gives \(1-\alpha T=0\). This gives the existence and uniqueness claim at the level of odd residue functions. At zero, \(AF(0)=1-1/T\), independent of the integral lift. For \(x=pj\), \(A P(pj)\equiv AF(0)\bmod p\), proving the exact next-digit defect. For instance at \(p=5\), \(L_2(4)=1\), so the normalized error at \(x=p\) is 1 modulo 5.
 
 For variation in the formal parameter \(c/b\), the obstruction polynomial has only simple roots over the algebraic closure. It has constant term 1 and satisfies \(zL_n''+(1-z)L_n'+nL_n=0\) (from the coefficients, or [the Laguerre differential equation](https://dlmf.nist.gov/18.8)). If a nonzero root has multiplicity \(d\ge2\), the term of order \(d-2\) from \(zL_n''\) cannot be canceled: \(d\le n<p\). This is a property of the parameter test, not a density statement for primes at the fixed value 4.
 
@@ -70,3 +70,5 @@ return zeros;
 })();
 if(String(zeros)!=="3,7,151,307,569,4649")throw Error(String(zeros));
 ~~~
+
+[Weil's concurrent derivation](weil_two_sentinel_laguerre_obstruction_and_missing_digit_20261211.md) independently obtains the ordinary-wrapper sum and digit error, and proves minimality of a mod-5 tournament wrapper.
