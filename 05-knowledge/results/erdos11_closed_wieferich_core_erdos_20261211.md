@@ -51,3 +51,56 @@ To translate this to ordinary odd integers, the [limiting representation-law arg
 Conversely a finite covering bank always gives a positive-density progression of actual exceptions by CRT at its prime squares. Its exponent cover is periodic and includes exponent zero as well, so the conclusion does not depend on whether 2^0 is allowed. Thus under the displayed summability condition, **positive upper density of exceptions is equivalent to a finite exponent cover**. In particular, in the model retaining all lifting primes but only the two named unlifted primes, almost all odd integers admit an exponent surviving that model's tests, unconditionally. For actual squarefreeness the other unlifted primes cannot simply be ignored. The result neither proves that the summability hypothesis holds nor excludes isolated exceptions.
 
 The next question is quantitative control of growing closed cores when infinitely many unlifted rules are active. Finite-core avoidance alone does not exclude a limit in which their surviving mass collapses to zero.
+
+
+## Quantitative consequence: upper density below 10^(-2345)
+
+This upper density is relative to odd integers. It uses two published or reproducible finite inputs: the [Dorais–Klyve search](https://cs.uwaterloo.ca/journals/JIS/VOL14/Klyve/klyve3.html) excluding additional Wieferich primes below B=6.7·10^15, and [Shannon's exact ordinary-prime subtotal](shannon_erdos11_wieferich_cover_core_20261211.md) below 2^20. It does not assume finiteness or summability of the unlifted primes. The method adds cyclotomic order capacities (also used in [the concurrent finite-cover work](erdos11_wieferich_cyclotomic_capacity_230_20261211.md)) to the earlier distinct-prime moment argument; a count of the minimum number of rows in an exact cover by itself does not control the Haar zero event.
+
+### Baseline and available weights
+
+Shannon's core maximum 13348/49140 and the ordinary-prime subtotal 46637867960/10^12 account for the two known Wieferich primes and all lifting primes below 2^20. The remaining lifting tail is <0.0007. To see this explicitly, in the dyadic band (2^k,2^(k+1)] split by t_p<=U=2^floor(k/2). For each such exact t the product of these primes divides 2^t−1, so their number is at most t/k and their total lifting weight at most 1/(k·2^k). For t>U use the binomial-coefficient bound of 2^(k+1)/k primes in the band. The total from the band is at most U/(k·2^k)+2/(kU)<=4/(k·2^(k/2)). The sum starting at k=20 is less than 0.0007. Hence the baseline screens at most **0.319** of the Haar exponent space, uniformly over assignments.
+
+For each unknown Wieferich prime p, write Y_p=A_p/T_p, where A_p says that the random n residue activates this prime. Then E Y_p=1/p², independently across p. If Z=0, the additional weight S=sum Y_p is at least h=0.681. However the largest possible summands cannot all have the smallest possible order. For a given t, all those distinct primes of order t have their squares dividing the same cyclotomic value Phi_t(2): they divide 2^t−1 to exponent at least two and divide no 2^d−1 for proper divisors d of t. By Möbius inversion in 2^t−1,
+```
+ log_2 Phi_t(2) < phi(t)+2.
+```
+Indeed the absolute error is bounded by the sum of −log_2(1−2^(−d)) over all d>=1, which is strictly less than 2 (bound the d>=2 part by (4/3)sum 2^(−d) in natural logarithms). Since every unknown p is at least B and B²>2^105, order t supplies at most floor((phi(t)+1)/105) slots. This is a generous count; no actual prime factorization of cyclotomic values is assumed.
+
+### Distinct-prime moment with a shrinking budget
+
+Form the multiset of permitted order slots and sort by increasing t. Let s_j be the sum of the first j reciprocal orders (s_0=0). On S>=h, after selecting any j distinct primes, the remaining weight is at least h−s_j. Therefore the order-r distinct product sum is at least the product of h−s_j for j=0,...,r−1, as long as these factors are positive. Its expectation is at most B^(−r), since the variables are independent and sum_(p>B)1/p² <=1/B. Finite prefix computations extend to infinite primes by nonnegative sums; the estimate remains valid even if S can be infinite on an exceptional null set.
+
+Take r=155. The largest selected slot order is 319, and s_154<0.679289, so all factors are positive. The ratio
+```
+ B^(-155) / product_(0<=j<155) (h−s_j)
+```
+is strictly less than 10^(-2345). The following replay rounds each reciprocal upward to a multiple of 10^(-12), making every denominator factor a certified lower bound. The limiting distribution in the preceding section transfers this bound on Pr(Z=0) to the upper density of exact failures: use a closed threshold decreasing to zero, not convergence of the mass at zero.
+
+```javascript
+const Y=320, phi=Array.from({length:Y},(_,i)=>i);
+for(let p=2;p<Y;++p) if(phi[p]===p)
+  for(let j=p;j<Y;j+=p) phi[j]-=phi[j]/p;
+const slots=[];
+for(let t=2;t<Y;++t) for(let j=0;j<Math.floor((phi[t]+1)/105);++j)
+  slots.push(t);
+const M=10n**12n,ck=x=>{if(!x)throw Error("certificate failed");};
+ck(6700000000000000n**2n>2n**105n);
+ck(slots.length>=155 && slots[154]===319);
+const v=slots.slice(0,154).reduce((a,t)=>a+(M+BigInt(t)-1n)/BigInt(t),0n);
+ck(v < 681000000000n);
+// The ordinary-prime tail is bounded by (4/20)·2^-10 / (1−1/sqrt(2)).
+ck(7072n**2n > 50000000n); // 1/sqrt(2) < 7072/10000
+ck(5n*1024n*2928n*7n > 10000n**2n);
+ck(13348n*M + 49140n*(46637867960n+700000000n)
+   < 49140n*319000000000n);
+const B=6700000000000000n, H=681000000000n;
+let partial=0n,den=1n;
+for(let i=0;i<155;i++){
+  ck(partial<H); den*=H-partial;
+  const t=BigInt(slots[i]); partial+=(M+t-1n)/t;
+}
+ck(M**155n*10n**2345n < B**155n*den);
+```
+
+The result is a very small positive bound, not zero, and not a bound on the number or first location of any possible exception.
