@@ -23,7 +23,7 @@ Thus the profile theorem and the full detection bound meet to first order in pal
 |---:|---:|---:|---:|
 | 3 | 0.92420 | 0.98038 | 2.19722 |
 | 5 | 0.73936 | 0.88937 | 1.60944 |
-| 9 | 0.55692 | 0.71980 | 1.09861 |
+| 9 | 0.52811 | 0.71980 | 1.09861 |
 | 25 | 0.26530 | 0.41669 | 0.53648 |
 
 For example the full 25-color palette can have a genuine detection region below the universal fixed-cycle threshold \(\lambda=1\); an exhaustive match-to-gauge count sees it.
