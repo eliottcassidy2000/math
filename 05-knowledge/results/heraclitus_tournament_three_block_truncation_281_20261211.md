@@ -4,7 +4,7 @@ For the [hidden balanced three-cycle with fair interiors](lagrange_tournament_th
 \[
 \frac{\exp(-c^2/9)}{1-c^2/9}
 \]
-throughout that range, even at and beyond the [four-saddle boundary](lagrange_tournament_three_block_potts_critical_window_20261211.md). This does not give an exact TV profile, prove mutual contiguity, or apply to deterministic Paley interiors. The noise-conditioning approach is related to the method of [Perry, Wein, Bandeira and Moitra](https://arxiv.org/abs/1807.00891); the score test and entropy estimates below use the signed determinant of this tournament model.
+throughout that range, even at and beyond the [four-saddle boundary](lagrange_tournament_three_block_potts_critical_window_20261211.md). The finite-cycle projection in Section 4 then gives the **exact TV profile** and mutual contiguity in that range. These conclusions do not apply to deterministic Paley interiors. The noise-conditioning approach is related to the method of [Perry, Wein, Bandeira and Moitra](https://arxiv.org/abs/1807.00891); the score test and entropy estimates below use the signed determinant of this tournament model.
 
 ## 1. Truncate on a score typical under the planted partition
 
@@ -47,3 +47,32 @@ For any events \(E_n\) with null probability tending to zero,
 +\sqrt{\mathbb E_0\widetilde L^2\,\mathbb P_0(E_n)}\ \longrightarrow 0.
 \]
 All formulas are invariant under vertex relabeling, and contiguity therefore also holds for the ordinary isomorphism-class observations with orbit weights. This particular truncation reduces the signed positive-overlap exponent from \(c\rho/3\) to \(c\rho/[3(1+\rho)]\). The sharp entropy competition for that new exponent, and the effect of finer score constraints for sub-blocks, remain open here.
+
+
+## 4. Closing the exact TV profile with the cycle bank
+
+For \(k\ge2\), let \(T_{n,k}\) be the signed sum over undirected simple cycles of length \(2k\), divided by the square root of their number. Either orientation gives the same product because the length is even. For every fixed \(K\), the vector of lengths \(4,6,\ldots,2K\) tends to a vector of independent standard normals under fair, and to the same vector shifted by
+\[
+\mu_k=\frac{(-1)^k(c/3)^k}{\sqrt{k}}
+\]
+under the planted law. Here is a direct verification, extending the [circulation bank calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796959366173409) to the randomized model. Conditional on a partition, center every edge by its actual mean, which is \(bA_e\). The joint moments of the all-centered cycle sums retain only terms with every edge used at least twice. Each union of simple cycles has minimum degree at least two, so its vertex count is at most its edge count, and the edge count is at most half the sum of the lengths. Equality in both requires disjoint cycle components each used exactly twice, giving the Gaussian Wick moments; their squared edges have expected value \(1+O(1/n)\) uniformly under the conditional law. All lower vertex counts give \(o(1)\) after normalization. For the intermediate terms of the centered expansion, a proper nonempty \(h\)-edge support of a \(2k\)-cycle is a union of \(j\ge1\) paths, having \(h+j\) vertices. Orthogonality of distinct centered-edge supports bounds its contribution to the variance after normalization by
+\[
+O\!\left(n^{2k-h-j} b^{\,2(2k-h)}\right)=O(n^{-j}),
+\]
+using the number of completions of this support and the bound \(b\) on the uncentered edge means. These are only finitely many support types at fixed \(k\). The fully deterministic term has mean \(b^{2k}\) times the template cycle sum. The normalized template matrix has only two nonzero eigenvalues \(\pm i/\sqrt3\) (on the balanced three-block plane), and repeated-vertex terms contribute \(O(n^{2k-1})\) to the trace before normalization. Dividing the distinct trace term by \(2(2k)\) for cyclic rotations and orientations, then dividing by the square root of the cycle count, gives the displayed shift. The estimates are uniform in the chosen partition.
+
+Write \(r=c/3\) and
+\[
+V=\sum_{k\ge2}\mu_k^2=-\log(1-r^2)-r^2.
+\]
+The truncated second moment is exactly \(e^V\), which is the limit of the finite Gaussian likelihood second moments. To see that the TV profile follows, let \(G_K\) be the standard Gaussian vector for the first \(K-1\) lengths, \(V_K=\sum_{k=2}^K\mu_k^2\), and \(g_{K,R}(x)=\min\{R,\exp(\mu\cdot x-V_K/2)\}\). This is bounded and continuous. With \(T_n\) the finite observation vector, normalized by the fair cycle counts, the two CLTs and \(\mathbb E_0|L-\widetilde L|=o(1)\) give
+\[
+\lim_n\mathbb E_0|\widetilde L-g_{K,R}(T_n)|^2
+=e^V-e^{V_K}+
+\mathbb E\big|\exp(\mu\cdot G_K-V_K/2)-g_{K,R}(G_K)\big|^2 .
+\]
+Indeed the cross term is the expectation of \(g_{K,R}\) under the planted Gaussian shift, which has likelihood \(\exp(\mu\cdot G_K-V_K/2)\) against \(G_K\). First increase \(R\), then \(K\). The right-hand side tends to zero. The same approximation in \(L^1\), with the fair CLT for the bounded continuous approximants, proves convergence in distribution of \(L\) to \(\exp(\sqrt V\,Z-V/2)\) under fair and convergence of the first absolute moment about one. That limit is positive almost surely, giving the reverse contiguity as well: \(\mathbb P_0(E)\le\mathbb P_0(L\le\epsilon)+\mathbb P_{\rm plant}(E)/\epsilon\). In particular the exact TV limit in the stated parameter range is
+\[
+2\Phi(\sqrt V/2)-1 .
+\]
+This finishes the randomized-model profile beyond the ordinary second-moment barrier, without interpreting its extra saddles as a separate detection transition.
