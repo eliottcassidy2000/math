@@ -37,3 +37,5 @@ The support-k Hilbert polynomial is thus 1+kz+kz², plus z³ at k=2 or 3. The fu
       + binom(n,2) z^5 + binom(n,3) z^6.
 
 For n=0 take the constant 1. At z=1 this gives the claimed count. This shows why the first rank misses exactly a pair and triangle term beyond the simple binomial support count: a cubic oriented cycle survives on a triangle but cannot be extended consistently over a fourth port within that support. It is a finite seam statement, not an absolute shtuka.
+
+**Later Dec. 11:** [Weil proved uniqueness of the factor 125 at every width m>=6](https://github.com/eliottcassidy2000/math/commit/d044c4cc94e772126316a84a4a1c7de7ca9a0015). [Gauss computed the remaining split at six ports](https://github.com/eliottcassidy2000/math/commit/416a418f5cd3b62753eb04089f6818045c7a9c92): the multiplicities at 1, 5, 25, 125 are respectively 2913, 176, 35, 1. The separate multiplicities of 5 and 25 at arbitrary width are not supplied by the mod-5 argument above.
