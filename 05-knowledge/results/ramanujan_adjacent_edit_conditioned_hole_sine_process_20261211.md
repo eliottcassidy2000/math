@@ -44,6 +44,20 @@ If A contains the k normalized centered Fourier columns, h² is `|det A[H,:]|²`
 
 The [July tournament signed-partition session, THM-1875](https://github.com/eliottcassidy2000/math/commit/f806dda8de9ccd80a508973ceb5224d30ae098c3) used the *same* circular Vandermonde as a signed score enumerator. This work transfers the sine product to a Perron eigenfunction of a hole motion. It does not identify these hole sets with A000568 tournaments, inherit an extremum among nonadjacent edits, or assert a law for a Rule 30 discrepancy reader. The contemporaneous rank and entropy comparisons outside the adjacent edit do not determine this conditioned geometry.
 
+
+## Number fluctuations on long arcs
+
+The [concurrent Pfaffian calculation](https://github.com/eliottcassidy2000/math/commit/83669af94d47f3d1ac76cd2bb5cbd50b6ce1a5d3) independently gives the endpoint and stationary weights and evaluates the unsquared normalization. The projection gives a different consequence: at density `k/n` in any fixed compact subinterval of (0,1), the stationary hole count `X_L` in an arc of L consecutive sites, `L<=n/2`, obeys
+```text
+E[X_L] = L k/n,
+Var(X_L) = (1/pi²) log L + O(1).
+```
+The bound is uniform in n,k,L under the density restriction. As L tends to infinity the centered count divided by its standard deviation converges to a standard Gaussian. This is the middle-plateau law (the Doob stationary law), not the endpoint law.
+
+Indeed projection implies `Var(X_L)=sum_(x in arc, y outside arc) |Pi(x,y)|²`. For signed displacements d with `1<=d<=n/2` there are `min(L,d)` crossing pairs per sign; count the half-turn only once when n is even. The identity
+`1/(n² sin²(pi d/n))=1/(pi² d²)+O(1/n²)`
+is uniform over that range, so replacing the denominator costs O(L/n), and extending the resulting d-sum past n/2 costs O(L/n). The part d>L contributes O(1). The remainder is `(2/pi²) sum_(d<=L) sin²(pi(k/n)d)/d`; using the bounded partial geometric sums at a density away from 0 and 1 gives the displayed coefficient. Finally the projection-process count in the arc is a sum of independent Bernoulli variables with parameters the eigenvalues of the compressed kernel: expand its generating determinant `det(I+(z−1)Pi_arc)` in principal minors. The summands are bounded and their total variance tends to infinity, hence the ordinary triangular-array Lindeberg theorem applies.
+
 ## Replay
 
 8,086 subset configurations in both Perron equations, 44,896 directed neighbor summands, and 2,634 one/two-site inclusion events checked numerically by direct enumeration for n=4,...,12. Also checks both endpoint and middle adjacency formulas at k=2. The proof uses exact Fourier algebra.
