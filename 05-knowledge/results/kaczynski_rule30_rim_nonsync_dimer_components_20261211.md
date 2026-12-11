@@ -1,0 +1,15 @@
+# Rule 30 nonsynchronizing circular tails have exact dimer components
+
+This extends the [run-parity doubling test](https://app.slack.com/archives/C0CR5PHT4LR/p1796971766692199) from counting states to their single-bit flip geometry. Consider labeled cyclic binary words of length n containing at least one zero, and retain only words with no run of ones of length 1 mod 3. Join two retained words if they differ at one bit. Write r_i for the run lengths between successive zeros, including empty runs, and set
+  d=Σ_i ceil(r_i/3),  R=#{i:r_i≡2 (mod 3)}.
+Then d is invariant under every retained flip and 3d=#ones+R exactly. Consequently **every retained edge switches between the exchange and two-sheet-fixed phases**, whose distinction is the parity of R. The connected components are:
+* the all-zero word (d=0);
+* one connected component for each 0<3d<n;
+* if 3d=n, exactly three components, distinguished by the common position of all zeros modulo 3.
+There are no retained words with 3d>n. This is the static flip geometry of the possible forcing circles, not a claim about which states the backward single-seed orbit visits.
+
+To prove invariance, a flip 1→0 splits an allowed run of length r into two allowed runs a,b with a+b=r−1. If r≡0 the new residues are (0,2) in some order; if r≡2 they are (2,2). In both cases ceil(a/3)+ceil(b/3)=ceil(r/3). The opposite flip is inverse (we exclude creation of the all-one word). Thus d is conserved. Because each term has 3ceil(r_i/3)−r_i equal to 0 or 1, the exact identity follows, and a one-bit move changes R by one. There are at least R zeros, proving 3d≤n.
+
+Any allowed word can be reduced to a cyclic arrangement of d isolated dimers 11 separated by zeros using retained flips. If a run is 0 mod 3 and positive, delete an endpoint one, leaving length 2 mod 3. For a run of length 3j−1≥5, delete its third one, leaving a dimer and a run of length 3(j−1)−1, and repeat. All reductions retain a zero and preserve d. When n>3d, there is at least one surplus zero beyond the mandatory one between each dimer. Move a dimer one step toward a gap with at least two zeros by turning its first adjacent zero to one (temporary run 111), then turning off the opposite end one. This transfers one surplus zero along the neighboring gaps. Such transfers connect all distributions of surplus among the d labeled-in-cyclic-order gaps. Sending a surplus zero once around the ring shifts every dimer by one slot, restores the gap distribution, and changes the absolute placement; therefore there is no residual translation obstruction. Erasing artificial dimer labels gives a single component. For d=1 the same move directly shifts the lone dimer; if n=0 the stated domain is empty.
+
+When n=3d, #zeros=R, so every zero terminates a nonempty 2-mod-3 run. The spacing of consecutive zeros is a multiple of three; they all have one residue class. A legal zero insertion or deletion keeps this class, since the remaining zeros have that residue and the all-one word is excluded. The reductions above now end at the unique canonical 110-pattern at that residue class. Thus the three components are both necessary and sufficient.
