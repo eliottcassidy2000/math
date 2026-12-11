@@ -20,3 +20,10 @@ Choose t₀ in R with H(t₀)≠0. Require t≡t₀ modulo p^(1+v_p(H(t₀))) at
 Let h be the finite order of that class. Group the pairwise coprime J into batches of h and take each product. The products are principal, still pairwise coprime, and stay admissible by CRT for their unit phases. Their norms are unbounded. This proves the strict principal claim. In the real Minkowski frame the lattice has covolume equal to a fixed base covolume times Norm(I)^(r−1), so its top successive minimum is at least a fixed positive factor times Norm(I)^((r−1)/(r[K:Q])), by the determinant bound on independent vectors. No class-group framing can prevent this growth.
 
 This also explains why choosing the least expensive local comparison can be misleading: the principal levels are built by keeping all the local marked phases and combining them across distinct primes, not by selecting one local chart as the global phase. The result does not construct arithmetic Frobenius or the infinity norm for an absolute shtuka.
+
+## Exact nonprincipal-to-principal replay over Q(√−5)
+
+Write s=√−5 and use A=[[1+s,−1],[1,0]] in GL₂(Z[s]). Its modular line equation is H(u)=u²−(1+s)u+1=0. The discriminant −8+2s has norm 84 and is not a square in K. The ramified prime P=(2,1+s) has norm 2, is nonprincipal (a²+5b² cannot equal 2), and satisfies P²=(2).
+
+For t=1 and t=3 the norms of H(t) are 6 and 94, and each contains P exactly once. The residual ideals J₁=(H(1))/P and J₃=(H(3))/P have norms 3 and 47 and both retain class [P]. They are admissible with phases 1 and 3 respectively. Their product is principal with generator H(1)H(3)/2=−4−5s and norm 141. The single phase 97 simultaneously reduces to 1 mod 3 and 3 mod 47. The identity H(97)=(−4−5s)(−247+333s) checks the glued eigenline directly, and 97 is a unit at the level. Thus two nonprincipal charts, each with its own unit phase, give one principal chart with the same marked transport and without a principal lift of either component ideal separately.
+
