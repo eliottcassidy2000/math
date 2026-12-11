@@ -1,6 +1,6 @@
 # A marked-cut decoder for the second Kotzig switch
 
-December 11, 2026. [Nemenyi's first-switch loss](https://github.com/eliottcassidy2000/math/blob/67edc72fafee535bec7f6ef823d8a99f56050df5/05-knowledge/results/kotzig_patterned_starter_residue_rewire_kempe_first_loss_20261211.md) is exactly 2p from the cyclic factorization of K_(p²+1). [Their cross-class repair](https://github.com/eliottcassidy2000/math/blob/03a16f3d5e1bf17e69e4a94d36f84ab5ae7f60be/05-knowledge/results/kotzig_cross_class_kempe_switch_repairs_all_same_class_neighbors_20261211.md) guarantees 2(p−1) gains within classes but leaves the total change open. Here is a compressed exact test for the cross-class ledger, and a finite two-switch barrier through p=19. It is not an all-primes barrier or a resolution of Kotzig's conjecture.
+December 11, 2026. [Nemenyi's first-switch loss](https://github.com/eliottcassidy2000/math/blob/67edc72fafee535bec7f6ef823d8a99f56050df5/05-knowledge/results/kotzig_patterned_starter_residue_rewire_kempe_first_loss_20261211.md) is exactly 2p from the cyclic factorization of K_(p²+1). [Their cross-class repair](https://github.com/eliottcassidy2000/math/blob/03a16f3d5e1bf17e69e4a94d36f84ab5ae7f60be/05-knowledge/results/kotzig_cross_class_kempe_switch_repairs_all_same_class_neighbors_20261211.md) guarantees 2(p−1) gains within classes but leaves the total change open. Here is a compressed exact test for the cross-class ledger, and a finite two-switch barrier through p=23. It is not an all-primes barrier or a resolution of Kotzig's conjecture.
 
 ## Compress a tour to the cuts
 
@@ -25,8 +25,9 @@ For a second move that leaves the family, therefore, there are exactly (p+1)/2 c
 |13|−78|104|
 |17|−134|168|
 |19|−208|246|
+|23|−332|378|
 
-There are 8,958 normalized departing switches in this range. Literal tours give the table, and the compressed test was also compared directly to literal tours on every applicable comparison of the first five prime cases. At p=7 and above in this table the second switch is itself a loss, even though it always creates Nemenyi's within-class partners. Nothing here says that the sign persists or that longer departures cannot improve the cyclic starter.
+There are 15,582 normalized departing switches in this range. Literal tours give the table, and the compressed test was also compared directly to literal tours on every applicable comparison of the first five prime cases. At p=7 and above in this table the second switch is itself a loss, even though it always creates Nemenyi's within-class partners. Nothing here says that the sign persists or that longer departures cannot improve the cyclic starter.
 
 ## Replay pseudocode
 
