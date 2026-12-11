@@ -4,6 +4,8 @@
 
 [Granville and Soundararajan](https://dms.umontreal.ca/~andrew/PDF/wieferich.pdf#page=5) reduce a progression of counterexamples to a covering system on the exponent. For each odd prime p, put t_p=ord_p(2) and T_p=ord_(p²)(2). A fixed residue n modulo p² either does not screen any exponent, or screens one class modulo T_p. Call p **unlifted** if T_p=t_p (the base-two Wieferich condition), and **lifting** otherwise. A lifting prime has T_p=p t_p; the other prime factors of its screen period are strictly smaller than p, because t_p divides p−1.
 
+[Shannon's concurrent analysis](shannon_erdos11_wieferich_cover_core_20261211.md) independently gives the same finite reduction and the sharp six-row coverage 13348/49140. The [concurrent cyclotomic-capacity and CRT bound](erdos11_wieferich_cyclotomic_capacity_230_20261211.md) gives a stronger numerical obstacle: at least 230 additional Wieferich primes in any finite cover. The distinct addition here is the positive-measure extension from a noncovering core and the conditional equivalence with zero density of actual failures.
+
 ## Exact finite quotient
 
 Start with the unlifted primes W present in a given finite bank. Mark every prime divisor of their periods T_w. If a marked prime p is a lifting prime of the bank, mark every prime divisor of T_p as well. Repeat to closure S. The rule at p itself is added to the **core** exactly when p is lifting and p lies in S; retain all the unlifted rules W whether or not their prime indices are marked. One can ignore rules with no selected exponent class if desired. This closure only adds finitely many primes: outside W each added smaller factor is strictly below its lifting parent.
