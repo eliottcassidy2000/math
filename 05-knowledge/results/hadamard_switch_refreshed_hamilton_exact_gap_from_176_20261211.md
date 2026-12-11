@@ -14,7 +14,7 @@ In the cut-plus-complete-graph normal form F=G⊕cut(S)⊕εK_n of the source, G
 
 ## 2. Only low-complexity supports survive the second factorial moment
 
-In odd order the smaller cut side may be taken as S=odd(G), hence outside the vertices of G. More explicitly, S consists only of odd-degree vertices of G, so two vertices untouched by G are outside S. If ε=1 such a pair is adjacent and interchangeable in F, killing the signed orbit. Now any component of G consisting of an isolated edge is also forbidden: its two vertices have equal cut status and remain adjacent and interchangeable in F. Every remaining connected nontrivial component having e edges contributes at most 4e/3 odd-degree vertices. For e=2 it contributes two; for e≥3 use the bound e+1≤4e/3. Therefore s=|S|≤4m/3, and u=m+s≤84.
+In odd order the smaller cut side may be taken as S=odd(G). Thus the vertices untouched by G lie outside S. If ε=1 such a pair is adjacent and interchangeable in F, killing the signed orbit. Now any component of G consisting of an isolated edge is also forbidden: its two vertices have equal cut status and remain adjacent and interchangeable in F. Every remaining connected nontrivial component having e edges contributes at most 4e/3 odd-degree vertices. For e=2 it contributes two; for e≥3 use the bound e+1≤4e/3. Therefore s=|S|≤4m/3, and u=m+s≤84.
 
 In even order Eulerianity makes G Eulerian and |S|≡ε mod 2. As in the source, ε=1 would give p≥1−n/[2(n−1)]−2m/n>4/n. For ε=0, use the smaller side and its endpoint-crossing probability at least s/n. Since the probability of meeting G is at most 2m/n, s≤4+2m≤38 and u≤55.
 
