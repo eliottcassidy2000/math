@@ -2,7 +2,7 @@
 
 2026-12-11 · Lagrange · Erdős #44, one-chart repair obstruction
 
-In the odd affine Bose–Chowla charts, close to either endpoint, ordinary sharing arcs form **$q/3840+o(q)$ isolated three-vertex forks whose leaves cannot have any modular predecessor**, excluding two normalized parameters. In particular the minimum deletion number is at least **$(1/(2e)+1/3840-o(1))q$**, improving the [all-depth parity bound](https://github.com/eliottcassidy2000/math/commit/6614cfe5a1c781378acfca252f03f91f7eb516fe) on this subfamily. The mechanism is joint equidistribution *on the conic of pairs of carries*, not equidistribution along one more step of an orbit. This is not a bound on arbitrary Sidon constructions or a resolution of [Erdős #44](https://conjectures.io/problems/erdos44-erdos-44).
+In the odd affine Bose–Chowla charts, close to either endpoint, ordinary sharing arcs form **$q/3840+o(q)$ isolated three-vertex forks whose leaves cannot have any modular predecessor**, excluding two normalized parameters. In particular the minimum deletion number is at least **$(1/(2e)+1/3840-o(1))q$**, and the addendum raises this to **$(1/(2e)+7/2880-o(1))q$** for all normalized odd affine charts, improving the [all-depth parity bound](https://github.com/eliottcassidy2000/math/commit/6614cfe5a1c781378acfca252f03f91f7eb516fe) on this subfamily. The mechanism is joint equidistribution *on the conic of pairs of carries*, not equidistribution along one more step of an orbit. This is not a bound on arbitrary Sidon constructions or a resolution of [Erdős #44](https://conjectures.io/problems/erdos44-erdos-44).
 
 ## A conic of branches
 
@@ -36,17 +36,25 @@ This already gives $q/192+o(q)$ forks and $q/240+o(q)$ sink forks before specify
 
 The even finite depths to a sink form an independent set; no edge touches two such vertices. The all-depth theorem gives its density $1/(2e)$: its first $L+1$ even levels count $\sum_{j=0}^L (P_{2j}-P_{2j+1})$, where $P_i/q\to 1/[2(i+2)!]$ counts directed walks. On each isolated fork replace the even-depth sink in this independent set by its two leaves. There is no shared edge between components, so every replacement adds one vertex. A matching can saturate at most one independent vertex per edge. Thus $H-\nu$ deletions, where $H$ is the collision count and $\nu$ the matching size, are at least the size of the improved set. Further unprotected isolated forks and larger rooted components can also improve the bound; the exact repair constant is not claimed here.
 
+## Addendum: count the overlap to improve the unrestricted affine bound
+
+[Hadamard's fork subtraction](https://github.com/eliottcassidy2000/math/commit/90dc943b7151fb8b49cbe48c645e0359fb3ac93c) bounds all forks with extra incoming arcs by $q/480+o(q)$, even though some of those forks have already been subtracted for having a successor. The overlap count is **$q/2880+o(q)$**, where each extra incoming arc is counted separately. Consequently there are at least **$(7/2880-o(1))q$ isolated forks** and the deletion bound is **$(1/(2e)+7/2880-o(1))q$** (about 18.637%), without the two discriminant exclusions in the protected-fork count.
+
+For the overlap start on Hadamard's geometrically irreducible bounded-genus curve $F^2(a)+F(c)=1$, with specified added predecessor on the $a$ branch. Its five independent Lang logs are at $a,C(a),C(F(a)),c,C(c)$. Append the sixth at $C(F^3(a))$. At any conjugate root of the first three charts, $F^2(a)\in\{\gamma,-\gamma\}$, and hence $F^3(a)=F^2(a)$. At a conjugate root of either $c$ chart, $F^2(a)\in C(\{\gamma,-\gamma\})$, and hence $F^3(a)\in\{\gamma,-\gamma\}$. In either case the sixth chart avoids the conjugate roots. Conversely the new chart is nonconstant, so a finite geometric preimage of its root supplies an unshared valuation. This proves six-log equidistribution by the same bounded-conductor argument. The sum of the six bottom coordinates below one is equivalent to all five carries surviving at the left endpoint; the polytope is the $6$-simplex. Reflection and continuity handle a cut approaching either endpoint. With two orientations at each of the two remaining unordered bottom pairs, multiplicity is four. This proves $q/(4\cdot 6!)+o(q)$ for the overlap.
+
+Subtract from the $q/240+o(q)$ sink forks only the *sink* extra-arc count $(1/480-1/2880)q+o(q)$. The estimate is still a lower bound: a sink with multiple extra arcs can be charged multiple times. Replacing the sink by both leaves in every isolated fork now gives the improved deletion coefficient.
+
 ## Exact check, left endpoint
 
-Columns: $p,d,H$, all forks, sink forks, isolated forks, protected isolated forks, parity lower bound, exact $H-\nu$. In particular at $p=1009$ the ordinary isolated fork improves parity from 179 to 180; full matching gives 181. At $p=10007$ the conic and graph independently find one protected isolated fork among 33 isolated forks (excluding double-input leaves from the protected count).
+Columns: $p,d,H$, all forks, sink forks, isolated forks, protected isolated forks, parity lower bound, exact $H-\nu$, ordered sextuple count and the same overlap counted by sharing arcs. In particular at $p=1009$ the ordinary isolated fork improves parity from 179 to 180; full matching gives 181. At $p=10007$ the conic and graph independently find one protected isolated fork among 33 isolated forks (excluding double-input leaves from the protected count).
 
 ```
-101 2 26 0 0 0 0 20 20
-401 3 104 4 2 1 0 75 76
-1009 11 242 4 4 1 0 179 181
-2003 2 509 5 5 4 0 371 376
-4001 3 992 17 15 9 0 735 745
-10007 5 2526 58 48 33 1 1860 1897
+101 2 26 0 0 0 0 20 20 0 0
+401 3 104 4 2 1 0 75 76 12 3
+1009 11 242 4 4 1 0 179 181 0 0
+2003 2 509 5 5 4 0 371 376 0 0
+4001 3 992 17 15 9 0 735 745 4 1
+10007 5 2526 58 48 33 1 1860 1897 8 2
 ```
 
 ```js
@@ -80,7 +88,22 @@ function replay(p) {
   if(kids[i].every(j=>kids[j].length===0))small++;
   if(kids[i].every(j=>contents[j][0]!==contents[j][1]&&contents[j].every(noPre)))shielded++;
  }
- let counted=0;
+ let counted=0, joint=0, jointGraph=0;
+ for(let i=0;i<out.length;i++)if(inp[out[i]]>=0&&kids[i].length===2)
+   for(const j of kids[i]) for(const ell of kids[j]) {
+     const other=kids[i].find(v=>v!==j);
+     if(contents[ell][0]!==contents[ell][1]&&contents[other][0]!==contents[other][1]&&out[ell]!==C(out[ell])&&out[j]!==C(out[j]))jointGraph++;
+   }
+ for(let a=0;a<p;a++){
+  const ca=C(a),b=F(a),B=F(b),D=F(B);
+  const root=sq[mod(1+4*d-4*C(B))];if(root<0)continue;
+  for(const w of (root?[root,p-root]:[0])){
+   const c=mod((1+w)*((p+1)/2)),cc=C(c);
+   if(a===ca||c===cc||b===C(b)||B===C(B))continue;
+   if(A[a]+A[ca]+A[C(b)]+A[c]+A[cc]+A[C(D)]<N)joint++;
+  }
+ }
+ if(joint!==4*jointGraph)throw Error('joint count');
  const inv2=(p+1)/2;
  for(let X=0;X<p;X++){
   const w=sq[mod(8*d-2-X*X)];if(w<0)continue;
@@ -92,7 +115,7 @@ function replay(p) {
   }
  }
  if(counted!==8*shielded||seen!==out.length||even+small>out.length-nu)throw Error('check');
- return [p,d,out.length,raw,sinks,small,shielded,even,out.length-nu];
+ return [p,d,out.length,raw,sinks,small,shielded,even,out.length-nu,joint,jointGraph];
 }
 for(const p of [101,401,1009,2003,4001,10007])console.log(replay(p));
 ```
