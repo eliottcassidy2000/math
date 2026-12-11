@@ -79,3 +79,36 @@ not three independent order-three digits.
 This is a specific repeated-clock comparison beyond
 the squarefree Gaussian-binomial formula, not a
 claim for the remaining trivial component at arbitrary height.
+
+## Arbitrary clock depth in a larger repeat window
+
+The first-layer result in fact gives **all** clock depths
+when \(r\le p(p-1)\), not only \(c=1\). For the trivial
+Teichmüller component switch the quotient order, putting
+\(A_0=S_{p^a}(1+T)\) and
+\(Y=(1+T)^{p^a}-1=T A_0\). Work first in
+\(\mathbb Z_p[T]/(A_0^r)\), a free module of rank
+\(r(p^a-1)\). Its nilpotent \(Y\) satisfies \(Y^r=0\).
+The clock matrix is multiplication by
+\[
+ T\prod_{j=1}^c\Phi_{p^j}(1+Y).
+\]
+Whenever \((p-1)p^{j-1}\ge r\), the leading monomial of
+\(\Phi_{p^j}(1+Y)\) vanishes. Its remaining coefficients
+are divisible by \(p\), and its constant term is \(p\).
+So it is **exactly \(p\) times a unit inside this order**,
+since the other normalized terms are multiples of \(Y\).
+No integral character splitting is needed.
+
+For general \(r\), if \(s\) counts the levels with
+\((p-1)p^{j-1}<r\), only \(\min(c,s)\) actual clock
+levels remain. The others translate each exponent by
+\(c-\min(c,s)\), including the unit factors padded to rank
+\(r(p^a-1)\). In particular for \(r\le p(p-1)\) there is
+at most one early level. If none remains, use the scalar
+\(T\)-only list; otherwise use the one-layer seam formula
+above and add \(c-1\) to every padded exponent.
+For example at \(p=3,a=1,r=4,c=3\) the exponents of
+this component are \(2,3,3,3,3,3,4,7\).
+The high clock tail is scalar even though the early layer
+is genuinely nonsplit.
