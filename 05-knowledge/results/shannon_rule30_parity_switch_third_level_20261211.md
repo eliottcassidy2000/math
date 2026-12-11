@@ -7,15 +7,15 @@ Use [Hardy's marked two-chain metric](hardy_lean_matrix_cut_switch_distortion_20
 ## Exact third distinct value
 
 For even q≥6 and 1≤r<q, the corrected second value is max(1,(q²−4)/(qr+4)). If that value is 1 there is no third value. Otherwise the third is
-[
+$
 \max(1,(q^2-6)/(qr+6)).
-]
+$
 If it exceeds 1, its masks are exactly full boards minus a simple bipartite 6-cycle, giving 6 binom(q,3)² labeled masks.
 
 For odd q≥5 and 1≤r<q−2, the third value is
-[
+$
 \max(1,(q(q-1)-4)/(q(r+1)+4))
-]
+$
 except at (q,r)=(5,1) and (7,3), where it is 4/3 and 6/5 respectively. At an exceptional pair the masks are exactly, up to transposition, those with one empty row, all other rows of degree q−1, and an even multiplicity for each column of the missing entry among those nonempty rows. In particular the full (q−1)×(q−1) square works. In the ordinary odd case with third value above 1, precisely the masks of weight q(q−1)−4 attain it. If the third value is 1, all masks below the first two attaining weights realize it.
 
 ## Proof
@@ -31,3 +31,5 @@ For odd q, every switched vertex has changed degree at most q−1. Thus for s<q 
 For completeness, the same competing-cut bounds are strictly below the second whole-wing candidate whenever it exceeds 1: in the even comparison with q/(r+2) the cross-product difference is 2q²−4q−4r−8>0, and in the odd one it is q(q−1)−2(r+q+1)>0. The pure even denominator bound and mixed s=q bounds are also strict there. In the even floor cases q=6,r=5 or q=8,r=7 these bounds rule out all nonmaximal shrinking cuts. The maximum also cannot occur at a smaller weight by the same bounds. This justifies removing the two heaviest weight layers when locating the third distinct value.
 
 The q=7,r=3 crossover is relevant to the intrinsic triangle core: a six-row switch beats the whole-wing six-cycle analogue. It is a change of the optimal cut, not a change of labeling or a failure of the degree-parity reader.
+
+Exact witness replay: scanning every normalized cut on the two displayed square blocks reduces 16 edits to 12 at (5,1), and 36 to 30 at (7,3).
