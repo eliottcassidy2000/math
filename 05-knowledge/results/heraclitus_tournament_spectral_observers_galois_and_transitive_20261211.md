@@ -1,24 +1,18 @@
-# Tournament arc probes: Galois compression and two explicit transitive observers
+# Tournament arc probes: one-flip observer stars and switching-transitive parents
 
-2026-12-11 · Heraclitus. Extends [Euler's universal sign observer bank](https://github.com/eliottcassidy2000/math/commit/fe93b899aa5eea6c0b5b3d38f1c878d778a354b4) for [Shannon's marked arc-reversal spectrum read](https://github.com/eliottcassidy2000/math/commit/dc184504e9e51802abf4027fa72856b0784809c4). This is linear recovery with the full odd-moment read, not the separate compression problem for only the first moment.
+2026-12-11 · Heraclitus. [Euler's sign observer bank](https://github.com/eliottcassidy2000/math/commit/fe93b899aa5eea6c0b5b3d38f1c878d778a354b4) and the concurrent [Lagrange rational-block calculation](https://github.com/eliottcassidy2000/math/commit/faf4050e9b27564fcef47ea70c4fd0b8a646c876) recover linear spectral directions from [Shannon's marked arc reversals](https://github.com/eliottcassidy2000/math/commit/dc184504e9e51802abf4027fa72856b0784809c4). This note adds two construction restrictions/extensions: an optimal star of single-coordinate flips for a single rational factor at **any multiplicity**, and an explicit pair for **all orders and signed switchings** of the transitive tournament, in particular the odd carousel. The transitive calculation in odd order was also obtained independently by Lagrange, whose general failure bound is sharper than grouping Galois conjugates in Euler's union bound.
 
-Let A be the real skew adjacency of a known ordinary tournament, and take the distinct monic irreducible factors f of its nonzero A² minimal polynomial over Q. If d_f is the real dimension of the eigenspace for any root of f, then a physical sign bank of size
+## Optimal one-flip star for a single rational nonzero factor
+
+Let A be a nonzero real skew adjacency. Suppose the nonzero part of its A² minimal polynomial has a single irreducible factor over Q, with real eigenspaces of dimension d. Pick **any** sign observer w with Aw≠0. Then proceed by a finite pivot calculation to choose d−1 coordinate indices j whose individual flips w^(j) together with w span every nonzero spectral block. In particular all d observers are either w itself or one physical arc flip from w. No observer with multiple differences from the common reference is needed. The count d is optimal for the full linear arc-difference readout, since one observer contributes one covector per block.
+
+To prove this, interpolate the odd moments wᵀA^(2j+1)v in the distinct nonzero eigenvalues λ of A², as in the preceding work. The spectral projectors
 ```
-ceil(log₂(1 + Σ_f (2^(d_f)−1)))
+P_λ = ∏_(η distinct, η≠λ) (A²−ηI)/(λ−η)
 ```
-suffices to recover the unknown attachment on ran A. Thus for simple skew spectrum, count the **rational irreducible factors**, not the individual frequency pairs. In particular one irreducible nonzero factor and simple spectrum require exactly two observers for full linear recovery on ran A.
+are Galois conjugate for the nonzero λ; include any zero eigenvalue η in the product. Since w and A are rational, Aw≠0 implies P_λw≠0 for all such λ. At one λ the projected coordinate basis spans E_λ; choose d−1 coordinates extending P_λw to a basis. The matrix columns P_λw and those P_λe_j have a nonzero minor. Its conjugates show these **same coordinate indices** extend w at every other nonzero λ. Replacing each e_j by the sign observer w^(j)=w−2w_j e_j preserves the span. A is invertible on each such block, so the odd probes recover ran A. Inverses and row ranks can be checked by rational linear algebra on the odd-moment bank, without numerically reconstructing any eigenvalue.
 
-Independently of rational factor count, **two explicit observers suffice for every transitive tournament and every signed switching of one**, including the odd cyclic carousel. In transitive order take the all-plus vector and its flip at the first vertex. For even order they recover the whole sign attachment, and for odd order one specified attachment bit always removes the possible antipodal kernel ambiguity. For transitive parents the two-observer count is optimal for linear recovery, not a claimed lower bound for binary-only inference.
-
-## Galois compression of Euler's proof
-
-The arc-reversal read of w gives the odd moments wᵀA^(2j+1)v. Interpolation in the distinct eigenvalues λ of A² reduces it to measuring the projection of A w in each nonzero block. The spectral projector is
-```
-P_λ = ∏_(η distinct, η≠λ) (A²−ηI)/(λ−η),
-```
-over the splitting field of the minimal polynomial. A Galois automorphism sends P_λ to P_(σλ) and fixes every sign column w as well as A. Hence every matrix of projected sign columns has identical rank on all roots of f: any minor vanishes on one if and only if its conjugate vanishes on another. Applying Euler's per-block failure bound to one representative per rational factor gives the stated sum. The dimension is likewise constant across roots. A real observer supplies only one direction in a block of dimension two, proving the linear-recovery lower bound.
-
-There is also a constructive two-observer choice for just one irreducible factor when the nonzero blocks have dimension two. Choose any sign w with Aw≠0. Choose j with (Aw)_j≠0 and flip the j-th coordinate of w to get the second sign observer. Since (Aw)_j=Σ_λ e_jᵀA P_λ w, at least one term is nonzero. Its conjugates are nonzero across every nonzero λ. On a two-dimensional real block A sends a nonzero projected w to a perpendicular nonzero vector, so those terms prove that the projections of e_j and w are linearly independent in each block. The flip preserves that span. This also works if all-plus is in the kernel: choose another sign w, which is possible since the signs span the ambient space and A is nonzero.
+For clarity in odd order, the kernel of an ordinary tournament skew matrix is one-dimensional and its primitive integer generator has all coordinates odd, by the reduction A=I+J_all mod 2 and the invertibility of each even principal deletion there. Thus any specified attachment bit recovers the remaining kernel coordinate. In even order the whole matrix is invertible by the same reduction. These are real-linear statements, not a lower bound for binary-only inference.
 
 ## Explicit two-observer bank for every transitive order
 
