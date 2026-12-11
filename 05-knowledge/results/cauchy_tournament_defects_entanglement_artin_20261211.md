@@ -22,7 +22,7 @@ For a sieve pass/fail event use its indicator as F₂; divide by its mean for th
 
 Let L be any finite set of distinct odd primes. Suppose each projective image is all of PGL₂(F_ℓ) for ℓ in L. The compositum K of the projective fields has Galois group the full product. For ℓ≥5 the only nontrivial proper quotient of PGL₂(F_ℓ) is C₂: PSL₂(F_ℓ) is nonabelian simple and its centralizer in PGL₂ is trivial. For the latter fact, commuting projectively with unit upper and lower unipotents is the same as commuting with their standard matrix representatives (compare their nonzero trace); simultaneous centralizers are scalar. At ℓ=3 the projective image is S₄, whose proper nontrivial quotients are S₃ and C₂. Start induction with 3 if present and adjoin primes at least 5. The new simple composition factor PSL₂(F_ℓ) (order ℓ(ℓ²−1)/2) does not appear in the product already adjoined. Thus a nontrivial common quotient would be C₂. But the determinant square signs for all these factors are independent on Gal(Qbar/Q) by the Weil pairing and CRT: they are the square characters of distinct prime components of the cyclotomic character. Therefore no relation, even one involving more than two primes, is possible. This is a distribution of all the marked polynomials, not just of the zero-sector sizes.
 
-Now take any finite bank M of fields Q(zeta_q,a^(1/q)) with q prime and a a nonzero rational base (several bases at any q are fine). They are splitting fields and their compositum is solvable. Thus K∩M is contained in the maximal solvable subextension of K, which has elementary abelian 2-group, including when 3 is present: the factor PGL₂(F₃)=S₄ itself is solvable, so first **exclude 3 from this assertion**. For the rest of §2 take **L ⊂ {primes ≥5}**. Then
+For the Artin-bank assertion take **L ⊂ {primes ≥5}**. Let M be any compositum of finitely many fields Q(zeta_q,a^(1/q)) with q prime and a a nonzero rational base (several bases at any q are fine). It is solvable. Thus K∩M lies in the maximal solvable subextension of K, which is elementary abelian of exponent 2 by the preceding product and the simplicity of the PSL₂ factors. We make no such assertion for a factor at 3. Precisely,
 \[
  K\cap M=\mathbf Q(\sqrt d : [d]\in U\cap V),\quad
  U=\langle[\ell^*]:\ell\in L\rangle,\quad
@@ -34,13 +34,13 @@ In particular with disjoint spans every finite Artin gate is independent of all 
 
 ## 3. An actual nonabelian counterexample to the quadratic shortcut
 
-Use the t=1 specialization of the [Brau–Jones X'(6) family](https://arxiv.org/pdf/1406.1262), scaled to E: y²=x³−144x−2016. The projective 3-field is the splitting field of
+Use E: y²=x³−144x+672. This is the 2–3 phenomenon studied by [Brau and Jones](https://arxiv.org/pdf/1406.1262); here is an independent field certificate. The projective 3-field is the splitting field of
 \[
-       3x^4+6Ax^2+12Bx-A^2,\qquad A=-144,\ B=-2016
+       3x^4+6Ax^2+12Bx-A^2,\qquad A=-144,\ B=672
 \]
-because at 3 each nonzero x-coordinate represents one projective line. Its group is S₄: the polynomial is irreducible modulo 11 (no linear or quadratic divisor), and its reduction modulo 13 has one root, 5, and an irreducible cubic, giving a 3-cycle as well as a 4-cycle at 11. The reductions are squarefree (these factor degrees, with the simple mod-13 root, or good reduction away from 2,3). A subgroup of S₄ carrying both cycles has order divisible by 12, and the only index-two subgroup A₄ has no 4-cycle.
+because at 3 each nonzero x-coordinate represents one projective line. Its group is S₄: the polynomial is irreducible modulo 11 (no linear or quadratic divisor), and its reduction modulo 13 has one root, 1, and an irreducible cubic, giving a 3-cycle as well as a 4-cycle at 11. The reductions are squarefree (these factor degrees, with the simple mod-13 root, or good reduction away from 2,3). A subgroup of S₄ carrying both cycles has order divisible by 12, and the only index-two subgroup A₄ has no 4-cycle.
 
-The 2-division cubic is irreducible modulo 5, with nonsquare discriminant over Q, so its group is S₃. Brau–Jones put this splitting field in Q(zeta₃, cube-root discriminant), hence in Q(E[3]); moreover it is already projective. Indeed in GL₂(F₃) the central scalars map to the center of the surjective S₃ quotient and thus to the identity. Consequently the projected pair is the graph of S₄→S₃, the action on the three two-pair partitions, up to a relabeling (every automorphism of S₃ is inner). Its kernel is the four-group. For comparison the parity-only synthetic image uses sign equality, so it retains the same two marginals and the same common quadratic character but forgets the three-part.
+The 2-division cubic is irreducible modulo 13. In Cardano's formula the two radicands are −288 and −384 with product 48³; one radical is −2·cube-root(36), and the other equals 48 divided by it. All three roots therefore lie in Q(zeta₃,cube-root(6)), and the nonsquare discriminant forces the splitting field to have group S₃ and so to be the entire radical splitting field. On the projective 3-side, write the monic quartic as x⁴+bx²+cx+d. The three pair-partition values rᵢrⱼ+rₖrₗ satisfy R(s)=s³−bs²−4ds+(4bd−c²). Substituting b=2A,c=4B,d=−A²/3 and shifting s=v+2A/3 gives v³+Delta/27. Here Delta=−16(4A³+27B²)=−2¹⁴3⁵, so the new polynomial is v³−16³·36. Its splitting field is exactly Q(zeta₃,cube-root(6)). Thus the projected pair is the graph of S₄→S₃, the action on the three two-pair partitions, up to relabeling. Its kernel is the four-group. For comparison the parity-only synthetic image uses sign equality, so it retains the same two marginals and the same common quadratic character but forgets the three-part.
 
 The five rows below are the actual conditional probability polynomials (x for the 3-vertex 2-board; y for the 4-vertex signed 3-board). Average their products with the listed multiplicities divided by 24. They follow from the edge-orbit factor in §1, and the table is verified directly by the replay.
 
@@ -54,6 +54,14 @@ The five rows below are the actual conditional probability polynomials (x for th
 
 The constant term on the actual graph is (1+8/(4·16))/24=3/64. The parity-only law has constant 1/32: only the even fiber contributes, with weight 1/2 and respective zero averages 1/2 and 1/8 inside it. Full independence gives 1/64. Even the coarser observable, existence of any zero-defect board on both sides, has actual joint density 3/8 versus 1/4 under full independence. But merely recording existence would not distinguish the true graph from the parity-only model here: on the 2-board both even cycle types permit preservation. **It is the defect coefficient itself that detects the nonabelian quotient.**
 
+## 4. The same nonabelian quotient is an actual Artin gate
+
+For base 6, the q=3 Artin gate rejects exactly primes splitting completely in Q(zeta₃,cube-root(6)), i.e. those with q(h)=identity in the preceding table. (If p≡2 mod 3 the gate is vacuous.) It has density 5/6. Write Z for zero defect on a uniform 4-vertex board, signed by the 3-adic projective determinant character. Only the 3-cycle row among the passing primes contributes to Z, with conditional board probability 1/16. Thus
+\[
+  \Pr(Z\mid {\rm pass}\ q=3)=1/40 .
+\]
+Replacing the shared S₃ quotient by shared parity erroneously gives 1/20: on its even branch the gate rejects one third independently of the S₄ lift, whereas in reality it rejects the identity and double-transposition rows and retains the 3-cycle row. Full independence would give 1/16. The q=2 gate for base 6 requires nontrivial Frobenius in Q(sqrt(6)). This extension is independent of the projective S₄ field (its unique quadratic subfield is Q(sqrt(−3))). Hence the joint q=2,3 gate has density 5/12 and leaves the conditional 1/40 unchanged. Among p≡1 mod 3 the gate q=3 actually forces the projective type to be a 3-cycle, not just an even permutation. These finite statements are unconditional.
+
 ## Archive transfers and next step
 
 - [March Fano/Fibonacci/matroid session](https://github.com/eliottcassidy2000/math/commit/86829f7d4168e7e56ef492bfd87c0093e182f640): separating a permutation model (points) from a second action on blocks gives the three pair partitions, rather than another scalar invariant.
@@ -61,7 +69,7 @@ The constant term on the actual graph is (1+8/(4·16))/24=3/64. The parity-only 
 - [November two-port seam transfer](https://github.com/eliottcassidy2000/math/commit/4b0b0c740be0d958e92ea294a367481d6dafac02): keep a boundary state until after multiplication. Here the boundary is the common quotient class; a parity compression is valid only when the fiber means descend.
 - [November GF(2) similarity collisions](https://github.com/eliottcassidy2000/math/commit/4a7eca73c06dc35b76512405f6cc08d6bbc6b5c0): smaller invariants can identify inequivalent states. Here matching signs and matching marginal defects still do not identify the joint law.
 
-Next: for the low projective factors, find a gate whose **class function** witnesses nonabelian coupling to an actual solvable radical field, rather than to another board alone. Start with the cubic radical field in §3 and its even order-three class. Determine whether any such weighting supplies new uniform information on the missing large-index Artin tail; keep the local density calculation separate from that analytic obligation.
+Next: determine whether a nonnegative combination of the small-prime defect coefficients improves any explicit finite-to-infinite large-index estimate for base 6. A change in conditional finite density alone supplies no such improvement.
 
 ## Replay (Node JS)
 
@@ -118,9 +126,9 @@ for(const [pred,den,num] of [
   const [a,b]=count(pred);ok(a*den===num*b,"joint zero");console.log(a,b);
 }
 const mod=(a,p)=>(a%p+p)%p;
-const f=[-(144**2),12*(-2016),6*(-144),0,3];
+const f=[-(144**2),12*672,6*(-144),0,3];
 const roots=p=>A(p).filter(x=>!f.reduceRight((s,c)=>mod(s*x+c,p),0));
-ok(!roots(11).length && roots(13).join()==="5","root counts");
+ok(!roots(11).length && roots(13).join()==="1","root counts");
 for(const b of A(11))for(const c of A(11)){
   const r=f.map(x=>mod(x,11));for(let k=4;k>=2;k--){
     r[k-1]=mod(r[k-1]-c*r[k],11);
@@ -128,5 +136,12 @@ for(const b of A(11))for(const c of A(11)){
   }
   ok(r[0]||r[1],"quadratic factor mod 11");
 }
-console.log("24 cycle rows + 3 joint laws + 121 quadratic checks passed");
+const a=-144,b=672;
+ok(A(13).every(x=>mod(x*x*x+a*x+b,13)), "irreducible cubic mod 13");
+ok(-16*(4*a**3+27*b*b)===-(2**14)*3**5,"discriminant");
+ok(48**3===(-288)*(-384) && -288-384===-b,"Cardano");
+ok((16**3)*36===2**14*3**5/27,"resolvent");
+const pass=s4.filter(h=>key(q(h))!=="012");
+ok(pass.length===20&&pass.reduce((s,h)=>s+profile(h,sign(h))[0],0)===32,"Artin base 6 3-gate");
+console.log("Cycle rows, joint laws, field witness and base-6 Artin gate passed");
 ```
