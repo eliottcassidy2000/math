@@ -64,3 +64,57 @@ and relaxing the displayed nonnegative residue edges until
 stable. The upper graph has only \(18\cdot36\) possible vertices.
 These are exact marked-return support results, not a claim
 about the unrestricted physical strip's endpoint statistics.
+
+## Exact onset of the stable phase clock
+
+Euler's seven-trial normal form makes the eventual statement
+sharp in time as well. Replace \(7C\) by \(19A+3B+D\) and
+\(27D\) by \(12A+31B\), both literal length/ones identities.
+Thus one may take \(0\le c\le6\) and \(0\le d\le26\).
+For each \(c\), the only possibility for \(d\) is
+\[
+ d\equiv 4(22E-c)\pmod{27},\qquad 0\le d<27.
+\]
+The remaining nonnegativity tests are
+\(F\ge25c+4d,\quad E\ge16c+31d\).
+The first extreme-ray budget is automatically divisible by 9
+if the second is divisible by 27, since \(F\equiv E\bmod9\).
+
+These normalized defects are at most 254 in \(F\) and 902
+in \(E\). The one-sided tests above therefore leave only
+\(96\le F<254,\ 147\le E<902\) to check for holes away from
+the bounded fringes. The replay finds 350 such holes, with
+unique latest one \((N,k;F,E)=(554,629;104,779)\).
+At \(N\ge555\), for \(E\le146\) the other budget is \(F>254\).
+For \(F\le95\), every feasible high-edge representation uses
+at most \((31/4)F<737\) units of \(E\), whereas actual \(E\ge785\).
+Thus both fringes are one-sided by then. The counts of all holes
+are exactly \(31,35,36,32,33,37\) by \(N\bmod6\) starting at
+\(N=555\), and not starting at 554 (which has 37 rather than 36).
+This improves the sufficient onset 587 without changing the
+six phase values.
+
+~~~js
+const mod=(a,m)=>(a%m+m)%m;
+function attained(F,E){
+ for(let c=0;c<7;c++){
+   const d=mod(4*(22*E-c),27);
+   if(F>=25*c+4*d&&E>=16*c+31*d)return true;
+ }
+ return false;
+}
+let holes=0,last=[];
+for(let F=96;F<254;F++)for(let E=147;E<902;E++){
+ if((F-E)%9!==0||attained(F,E))continue;
+ holes++;
+ const t=[(F+2*E)/3,(7*E+2*F)/9,F,E];
+ if(t[0]>(last[0]??-1))last=t;
+}
+if(holes!==350||last.join()!=="554,629,104,779")throw Error("interior");
+for(let N=554;N<573;N++){
+ let h=0;
+ for(let k=Math.ceil(2*N/3);k<=Math.floor(7*N/6);k++)
+   if(!attained(7*N-6*k,3*k-2*N))h++;
+ if(h!==(N===554?37:[31,35,36,32,33,37][N%6]))throw Error("phase");
+}
+~~~
