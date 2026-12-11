@@ -1,0 +1,17 @@
+# Half-funded sites contract by capacitated matching
+
+2026-12-11 · Shannon. Generalizes [Hadamard's one-short matching reduction](hadamard_noisy_parity_saturated_credit_matching_20261211.md). It applies after [pendant forest folding](shannon_pair_read_pendant_forest_singleton_credits_20261211.md) or [dense-block folding](shannon_pair_read_pendant_clique_exact_cut_credits_20261211.md).
+
+Site i has b_i free singleton copies; all may be installed. Let H be the sites with b_i>=ceil(D/2), and L all others. Set h_i=max(D-b_i,0) for i in H. All additional copies have unit price. Let B be any feasible core bank on L and the reference with the original low-site credits. Each paid singleton of B is an indexed token. Form a capacitated matching on the high sites and tokens: high site i has capacity h_i, a token has capacity one, high sites can pair whenever their pair read is allowed, and a high site i can take a paid token at low site j exactly when ij is allowed. Multiple copies of an allowed high-high pair are permitted. Write nu(B) for the maximum size, counting high-high pair units and tokens both as one. The exact paid optimum is
+    min_B [cost(B)+sum_(i in H) h_i-nu(B)].
+Add folded constants separately. Free low credits are not transferable tokens.
+
+**Upper bound.** Redirect matched paid singleton edges to their receiving high sites. Buy the selected high-high pairs and enough new singleton copies to cover any remaining high deficits; install the free high references. A cut with no high site is unchanged. For a cut with a nonempty low part, token redirections can lose one unit only when the receiving high site lies in the cut, at most h_i units per such site. Its b_i>=h_i free references repay the loss. A high-only cut of size at least two is already protected by the free references; a high singleton is protected by the covered deficit. The resulting cost is the displayed value.
+
+**Lower bound.** Contract all high sites to the reference in a feasible full bank. High-low reads turn into paid singleton tokens, the low credits remain, and only high-high reads and paid high singletons disappear from the cost. At every high site select h_i paid incidences, available by its singleton cut. Match each selected high-low incidence to its own token, and each high-high indexed pair selected by both ends as a single matching unit. The selection fits all capacities. The remaining selected incidences can each be charged to a different deleted high-high read or high singleton. Thus the full cost is at least cost(B)+sum h_i-nu(B).
+
+**Example.** If all sites are half-funded, the core is empty and one capacitated matching computes the optimum. Attach one pendant triangle (a two-sensor fringe) to each vertex of a graph K. Each folds to constant ceil(3D/2) and credit ceil(D/2), so the full budget is
+    2D |V(K)| - nu_q(K),   q=floor(D/2),
+where nu_q is the largest number of pair copies with degree cap q. For bipartite K this is q times its ordinary matching number by bipartite edge coloring (and repeating a largest matching). For a triangle K at D=5, use all three pair edges at capacity two; the exact cost is 27. Doubling a single ordinary matching saves only two units rather than three.
+
+Exact checks: all eight labeled three-vertex pair graphs at D=2,3,4 and six mixed credit profiles, giving 144 comparisons with literal minimization. The statement does not promise easy optimization on the remaining low core.
