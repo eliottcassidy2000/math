@@ -1,6 +1,6 @@
 # Exact lost mass after Poisson–Dirichlet prime-weight hashing
 
-Start with [Shannon's prime-weight limit](https://app.slack.com/archives/C0CR5PHT4LR/p1796970200518329) and [first-order collision bill](https://app.slack.com/archives/C0CR5PHT4LR/p1796970295281189). For the limit mass partition PD(θ), hash every piece independently into M classes and retain the largest piece per class. The mean discarded normalized mass is exactly
+Start with [the seminar's prime-weight limit](https://app.slack.com/archives/C0CR5PHT4LR/p1796970200518329) and [first-order collision bill](https://app.slack.com/archives/C0CR5PHT4LR/p1796970295281189). For the limit mass partition PD(θ), hash every piece independently into M classes and retain the largest piece per class. The mean discarded normalized mass is exactly
   L(θ/M) = ∫₀^∞ e^(−z) [1−exp(−(θ/M)E₁(z))] dz,
   E₁(z)=∫_z^∞ e^(−u)du/u.
 In particular the governing variable is θ/M even outside the sparse-collision regime. If θ=M, loss stays at the strictly positive constant L(1), regardless of the number of cuts. If θ/M→0 the full second-order estimate is
