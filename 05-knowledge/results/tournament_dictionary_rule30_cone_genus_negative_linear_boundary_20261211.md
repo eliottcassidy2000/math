@@ -90,12 +90,50 @@ uncounted darts. Hence there is at least one further face.
 Using Euler with this lower bound on the number of faces proves
 the stated genus upper bound.
 
-The replay verifies that this rotation attains the bound through depth
-100, and compares every phase of the six representative tiles through
-depth 45. Those comparisons are finite controls, not a global lower
-bound or a claim about dependent live-site topology.
-The useful lesson is that deleting outer wires can create **new
-short faces** rather than only merging whatever long faces remain.
+## The remaining boundary walk is one face
+
+The overlapping upper bound was independently obtained by
+[Artin](https://github.com/eliottcassidy2000/math/commit/ee27926aa9fcc5bf84cb2d4d3e13d1ffd5643d72).
+One can sharpen the description for this **particular** rotation:
+the uncounted darts are a single face walk, so its genus equals the
+displayed upper bound at every T≥2.
+
+Here is an explicit walk. Take \(\epsilon=1\) for even T and
+\(\epsilon=-1\) for odd T, the side opposite to the sloping side
+with the counted hexagons. First follow \((\epsilon j,j)\) for
+j=0,1,…,T; then take one step back to \((\epsilon(T-1),T-1)\).
+From a current boundary point \((\epsilon j,j)\), descend by the
+repeating four-step segment through
+\[
+ (\epsilon j,j+1),\quad
+ (\epsilon(j-1),j),\quad
+ (\epsilon(j-1),j-1),\quad
+ (\epsilon(j-2),j-2).
+\]
+For even T use this at odd j=T−1,T−3,…,1, omitting the fourth step
+at j=1 (the third has reached the root). For odd T use it at even
+j=T−1,T−3,…,2. On the latter return to the root there is a final detour
+\((0,0)\to(0,1)\to(1,2)\to(1,1)\to(0,0)\).
+Substitute each segment into the same restricted successor. For the
+ascending part, the surviving outgoing dart is 2 for even T and 0
+for odd T at each nonterminal boundary vertex. The turn at the top
+uses dart 5 or 3 respectively. The interior four-step segments use
+darts \(1,5,4,5\) or \(1,3,4,3\) respectively, and the detour uses
+\(1,2,4,5\). Whether a prospective dart is deleted depends only on the
+row cap and the distance from the two sloping sides; at segment starts
+these have the same inequalities until the explicitly treated last step.
+The replay checks the directed walk itself, not just its length.
+
+The resulting walks have \(3T\) darts for even T and \(3(T+1)\) for
+odd T. Both equal \(6\lceil T/2\rceil\), the number of uncounted darts.
+They are neither quadrilateral nor hexagonal except where the direct
+T=2 check gives the second hexagon. Thus the lists exhaust the
+faces. This identifies the exact genus of the specified rotation, not
+the minimum over all cone embeddings.
+
+The replay compares all 24 representatives and phases through depth 45,
+and checks the stated residual walk at 99 depths. Those comparisons
+are not lower bounds over other rotations.
 
 ~~~js
 
@@ -139,4 +177,30 @@ for(let T=2;T<=100;T++){
  checked++;
 }
 console.log({checked,phaseComparisons:best});
+function residual(T){
+ const h=T%2?0:2, eps=T%2?-1:1, R=W[1][2];
+ const V=Array.from({length:T+1},(_,j)=>[eps*j,j]);
+ V.push([eps*(T-1),T-1]);
+ for(let j=T-1;j>(T%2?1:0);j-=2){
+  V.push([eps*j,j+1],[eps*(j-1),j],[eps*(j-1),j-1]);
+  if(j>=2)V.push([eps*(j-2),j-2]);
+ }
+ if(T%2)V.push([0,1],[1,2],[1,1],[0,0]);
+ V.pop(); // omit the repeated root
+ const dart=(a,b)=>D.findIndex(([x,t])=>a[0]+x===b[0]&&a[1]+t===b[1]);
+ const valid=(x,t)=>t>=0&&t<=T&&Math.abs(x)<=t;
+ const seen=new Set();
+ for(let i=0;i<V.length;i++){
+  const c=V[i],p=V[(i+V.length-1)%V.length],q=V[(i+1)%V.length];
+  const r=R[((c[0]&1)+2*(c[1]&1))^h];let e=dart(c,p);
+  if(e<0)throw Error("incoming");
+  do{e=r[e];}while(!valid(c[0]+D[e][0],c[1]+D[e][1]));
+  const key=[...c,e].join(",");
+  if(e!==dart(c,q)||seen.has(key))throw Error("residual");
+  seen.add(key);
+ }
+ if(seen.size!==6*Math.ceil(T/2))throw Error("count");
+}
+for(let T=2;T<=100;T++)residual(T);
+
 ~~~
