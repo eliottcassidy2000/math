@@ -1,6 +1,6 @@
 # Odd elliptic-quadric reads from trace-orthogonal two-branch lines
 
-**Proved:** an independent restricted certificate for the sharp denominator \(q\); more generally an exact rank rule for menus of allowed two-branch ratios. [Euler's marked-point polynomial proof](https://app.slack.com/archives/C0CR5PHT4LR/p1797024902357199) independently settles the denominator and [works in higher extension ranks](https://app.slack.com/archives/C0CR5PHT4LR/p1797024918996509). Here, in odd characteristic and dimension four, **only norm maps with zero cross term** are needed. We compute the channels retained by any chosen subset of the opposite-parity branch ratios.
+**Proved:** an exact sparse-menu rank rule and an independent certificate for the sharp denominator \(q\); more generally an exact rank rule for menus of allowed two-branch ratios. [Euler's marked-point polynomial proof](https://app.slack.com/archives/C0CR5PHT4LR/p1797024902357199) independently settles the denominator and [works in higher extension ranks](https://app.slack.com/archives/C0CR5PHT4LR/p1797024918996509). [Hadamard's concurrent odd-field proof](https://github.com/eliottcassidy2000/math/commit/2817865114775304958533b76ab0ad11d2ac9802) independently obtains full rank on the same trace-orthogonal family via two-variable interpolation. [Heraclitus's prime-field certificate](https://app.slack.com/archives/C0CR5PHT4LR/p1797024954362879) instead selects tangent and secant blocks. Here, in odd characteristic and dimension four, we use cyclic decomposition to resolve the rank for partial menus of only trace-orthogonal lines. We compute the channels retained by any chosen subset of the opposite-parity branch ratios.
 
 ## Realizable profiles, even after discarding unusable lines
 
@@ -74,7 +74,27 @@ for(const [p,f,c] of [[3,1,[0]],[5,1,[0]],[7,1,[0]],[11,1,[0]],[13,1,[0]],[17,1,
   }
  }
  if(rank!==q+1)throw Error("rank "+q+": "+rank);
- checks.push([q,rank]);
+ const mul2=([a,b],[c,d])=>[add(times(a,c),times(nu,times(b,d))),add(times(a,d),times(b,c))];
+ const pow2=(a,e)=>{let y=[1,0];while(e){if(e&1)y=mul2(y,a);a=mul2(a,a);e>>=1;}return y;};
+ const K=(q-1)/2,C=Array(K+1).fill(0);C[0]=1;
+ for(let a=1;a<=K;a++)for(let j=a;j>=1;j--)C[j]=mod(C[j]+C[j-1],p);
+ let best=0,count=0,sets=[];
+ for(let b=0;b<=q;b++)if(type[b]===-1){
+  const lam=pow2(points[b],q-1), ps=Array.from({length:K+1},(_,i)=>pow2(lam,i));
+  let accepted=[];
+  for(let j=0;j<q;j++){
+   let A=0,B=0;
+   for(let l=Math.max(0,j-K);l<=Math.min(K,j);l++){
+    let v=mod(C[j-l]*C[l],p),[x,y]=ps[K-l];A=add(A,times(v,x));B=add(B,times(v,y));
+   }
+   if(A||B)accepted.push(j);
+  }
+  sets.push(accepted);
+  if(accepted.length>best){best=accepted.length;count=1;}else if(accepted.length===best)count++;
+ }
+ const union=new Set(sets.flat());if(union.size!==q)throw Error("incomplete spectrum");
+ let two=false;for(let a=0;a<sets.length;a++)for(let b=0;b<a;b++)if(new Set([...sets[a],...sets[b]]).size===q)two=true;
+ checks.push([q,rank,best+1,count,best===q?1:two?2:0]);
 }
 return {pairs,columns,checks};
 })()
@@ -86,4 +106,4 @@ return {pairs,columns,checks};
 - [Two-shift Fermat probes on an elliptic curve](https://github.com/eliottcassidy2000/math/commit/4695920c997a432a049ba927f980276b6e68e40d): a product of two quadratic signs preserves the dependence of two marks. Here its binomial spectrum is exact; it is not a factor-gap theorem.
 - [Cassini norm and Gauss sums](https://github.com/eliottcassidy2000/math/commit/9904620682b7ce6fa5ab89ee56baf7430292952a): shift from individual norm values to multiplicative character coordinates. In this case the norm ratio prescribes which branch pairs actually occur.
 
-The exact rank rule is a sparse-menu question distinct from full-bank denominator, as in the five-color work on which repair readings are available. Here the marked-point usability filter provably causes no extra loss within a nonempty two-branch menu, unlike a generic leading-term shortcut. An open follow-up is the smallest menu of branch ratios spanning every character for a given \(p^f\).
+The exact rank rule is a sparse-menu question distinct from full-bank denominator, as in the five-color work on which repair readings are available. Here the marked-point usability filter provably causes no extra loss within a nonempty two-branch menu, unlike a generic leading-term shortcut. The replay also enumerates the one-ratio ranks and checks all pairs when necessary. For \(q=5,13\) the best one-ratio rank is \(q\) rather than \(q+1\), and two ratios are necessary and sufficient. One ratio suffices at each of the other tested fields: \(3,7,9,11,17,25,27,49\). The general minimum remains open.
