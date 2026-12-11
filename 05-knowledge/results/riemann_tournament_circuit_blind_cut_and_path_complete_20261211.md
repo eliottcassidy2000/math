@@ -88,3 +88,56 @@ as an instantaneous move.
     assert (len(paths),len(tris)) == (60,10)
     assert [(eigen(tris,x),eigen(paths,x)) for x in (29,54,126,221)] == [
         (2,-4),(2,-20),(10,-12),(2,4)]
+
+
+## The first separating circuit for a family of all-level matching aliases
+
+Take even r≥4, n=2r−1, and the two support graphs X=P_(2r−1) and
+Y=C_r disjoint union P_(r−1), where the subscript is the vertex count.
+They have the same spectrum at **every** matching level, but the sum of
+all simple r-cycle translations has Y eigenvalue minus X eigenvalue
+exactly 2^r. Every shorter simple-cycle sum (length at least 3) gives
+equal eigenvalues. For r=4 the first circuit eigenvalues are -7 and 9,
+on seven vertices. The order-five cut example above explains why a
+circuit repair cannot work for all pairs.
+
+Here is a seam calculation proving both claims. Mark each selected support
+edge by x and each run of selected consecutive edges by y. In a cyclic
+word only, assign the all-selected word zero runs; it will represent a
+whole cycle rather than a forest. With previous state 0 or 1, set
+
+    M = [[1,xy],[1,x]],     e = [1,0],    u = [1,1]^t.
+
+The polynomial for a path with h edges is e M^h u, and that of a cycle
+with r edges is tr(M^r). Cayley–Hamilton applied to M^r yields
+
+    tr(M^r) e M^(r−2) u − e M^(2r−2) u
+        = det(M)^r e M^(−2) u
+        = x^r (1−y)^(r−1).
+
+The last identity follows from det M=x(1−y) and
+e adj(M)^2 u=x²(1−y); the equality is polynomial after clearing
+denominators. This is the trace-versus-endpoint distinction of
+[the strip boundary calculation](https://github.com/eliottcassidy2000/math/commit/7b66aa3794d3a5fc98a0611716cd3b349ed7d4f6)
+in a different, two-state setting; no p-adic kernel identification is used.
+The difference counts no forests below m=r selected edges. Extracting
+the coefficient of x^m y^m counts matchings *in the support*, so all
+matching numbers agree, even at m=r. Consequently the matching-flip
+spectra agree as well: expand (-1)^|F∩X| as a sum of (-2)^|H| over
+H⊆F∩X; the number of matchings F containing a fixed matching H depends
+only on |H|. Both support types are automorphism-even, since path and
+cycle reflections reverse even edge counts in coherent orientations.
+
+For a fixed simple ℓ-cycle packet F use the same expansion and sum
+over F. A forest H of m edges and a nonempty path components can be
+completed to an ℓ-cycle in a number depending only on (m,a).
+Indeed contract each of the a paths to an oriented block, add
+ℓ−m−a singleton vertices from outside H, and count cyclic orders, up
+to common reversal. The cases with zero available completions and
+the empty H are also determined by (m,a). Thus the matching counts
+are not the only data that agree: *all* completing forest terms with
+m<r cancel between X and Y. At ℓ=r the full C_r is contained once in
+Y and not at all in X; the difference is (-2)^r=2^r. At ℓ<r neither
+support can contribute a whole cycle. The use of the seam identity
+keeps the order at which a cycle sensor first distinguishes the two,
+rather than just producing some nonzero weighted signature.
