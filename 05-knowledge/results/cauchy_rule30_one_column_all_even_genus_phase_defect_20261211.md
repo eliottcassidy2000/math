@@ -44,6 +44,16 @@ The contracted cycles per two time rows consist of four long-loop squares, one o
 
 Euler independently derived the [alternating-phase classification and all-even unrestricted seam formula](https://app.slack.com/archives/C0CR5PHT4LR/p1797009862109019) concurrently, and [Riemann's ribbon-minor lower bound](https://github.com/eliottcassidy2000/math/blob/b46a34f25b753182370644febf89074555602dfa/05-knowledge/results/riemann_rule30_odd_wrap_one_column_exact_all_even_heights_20261211.md) gives a separate proof. The zero-time-winding optimum above is the additional refinement.
 
+## Sheared covers with a budget of winding faces
+
+In [Kaczynski's sheared-cover setup](https://github.com/eliottcassidy2000/math/blob/5bc8e061cf32365046eaeb69efe0bd26a7077850/05-knowledge/results/kaczynski_rule30_sheared_seam_optimal_genus_phases_20261211.md), let d be the cover index and r the order of the base time generator. The d/r independent seam rings have length 4r. Contracted excursions have zero lifted spatial displacement. Within each ring the sum of all lifted time shifts is zero, so a ring with any winding must have at least two winding faces. The no-winding argument and the alternating two-row patch apply also to ring length four: the listed lifted cycles use distinct dart types modulo two, so they still lift closed and disjoint. Outside-only squares are unchanged and nonwinding.
+
+Consequently, with a budget of at most B winding faces, the exact lifted-seam genus is
+
+    g(B) = 1 + wd + d − min(d/r, floor(B/2)).
+
+Choose that many rings for the optimal winding patch (two windings each), and use the alternating two-row patch on the others. Conversely, each ring with zero windings has at most 3h seam faces, while a ring with winding has at most 3h+2. Thus the finite optimization is an exact one-handle exchange for every two allowed winding faces. Here winding means nonzero displacement in the covering lattice; for these seam orbits it is necessarily in the lifted temporal direction. No conclusion is made for changes outside the lifted seam.
+
 ## Three old readings, with failure controls
 
 - [June HN/Heegner rotation-field obstruction](https://github.com/eliottcassidy2000/math/commit/0d4702c46b6f80cdf30f4360305d99b078a0c566): detect an obstruction from the actual rotation closing condition. Here the invariant is a two-state translation on each time parity, not a field or a class-number transfer.
