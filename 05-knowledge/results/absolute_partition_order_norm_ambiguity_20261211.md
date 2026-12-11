@@ -1,0 +1,39 @@
+# Exact ambiguity of a norm polynomial on split partition orders
+
+Let \(A\) be a DVR with uniformizer \(\pi\), and partition \(d\) generic branches into blocks \(\mathcal B=\{B_i\}\). The associated order is
+\[
+ \mathcal O_{\mathcal B,s}=
+ \{z\in A^d:z_u\equiv z_v\pmod{\pi^s}\text{ whenever }u,v\in B_i\},\qquad s\ge1.
+\]
+For a finite marked tuple \(F\) generating an ideal of finite colength, its norm polynomial is the product of the \(d\) generic row linear forms. Branch permutations preserve that polynomial, but may change the true marked ideal length. The [connected rank-three example](https://app.slack.com/archives/C0CR5PHT4LR/p1797023128550519?thread_ts=1796855245.499679&cid=C0CR5PHT4LR) is the smallest case. Here is a sharp quantitative extension for all uniform-depth partition orders.
+
+Fix a branch permutation, so \(\mathcal C=\{C_j\}\) denotes the permuted partition in the common row frame. Set \(n_{ij}=|B_i\cap C_j|\). Across all equal-norm tuples matched by this branch permutation, the largest possible **signed** difference (length in the \(C\) frame minus length in the \(B\) frame) is
+\[
+ \boxed{s\left(d-\sum_j\max_i n_{ij}\right).}
+\]
+In the reverse direction transpose the overlap matrix. No lower bound on the residue field size is required. The largest ambiguity over all branch permu­tations is the maximum of this expression; symmetry by inverse permutations covers both signs.
+
+## Integral calculation
+
+Equality of nonzero norm polynomials identifies row factors up to permutation and row rescaling, with product of rescalings 1, by unique factorization over the fraction field. Row rescaling carries the generated fractional lattice to the corresponding rescaled lattice in the matched frame: multiplication commutes coordinatewise, and the product constraint preserves covolume. Thus one may compute both lengths using the same row data and the two orders.
+
+Normalize every row separately by its minimum coefficient valuation. Such normalization contributes the same total valuation in the two length calculations. Each resulting row has a unit entry, so the ideal generated over either order contains \(\pi^s A^d\): multiply that entry by a suitably scaled \(\pi^s\) times its coordinate idempotent. In \(S=A/\pi^s\), write \(L_D\subseteq S^D\) for the column image of the primitive marked row matrix restricted to a block \(D\). The reduction of the generated ideal is \(\bigoplus_i L_{B_i}\) or \(\bigoplus_j L_{C_j}\), respectively, since the order multiplies by an independent scalar on each block. The two orders have the same index in \(A^d\). Thus the signed colength difference is exactly
+\[
+ \sum_i \operatorname{len}_A L_{B_i}-\sum_j \operatorname{len}_A L_{C_j}.
+\]
+Each \(L_{B_i}\) injects into the direct sum of the images on its subblocks \(B_i\cap C_j\). For each \(j\), choose \(i_*\) attaining its largest intersection. The length of \(L_{B_{i_*}\cap C_j}\) is at most that of \(L_{C_j}\) by projection, and the rest of its intersection lengths are bounded by \(s n_{ij}\). Summation proves the stated bound.
+
+## Physical attainment
+
+Give column block \(C_j\) its own disjoint bank of \(\max_i n_{ij}\) standard row vectors. In each intersection \(B_i\cap C_j\), assign distinct vectors from that bank, reusing them between intersections inside the same \(C_j\). Each \(B_i\) then consists of distinct standard rows, so has length \(s|B_i|\). Each \(C_j\) has exactly \(\max_i n_{ij}\) distinct standard rows, so has length \(s\max_i n_{ij}\). Multiply all entries by \(\pi^s\) to put both the tuple and the permuted tuple inside the original order. They have the same polynomial, exactly, and attain the difference. This is a finite marked comparison construction, not a statement about global integral sections.
+
+## Choose the branch permutation from the target
+
+If the original block sizes are \(b_1,\dots,b_g\), possible overlap matrices are exactly the nonnegative integer matrices with these row and column margins. To maximize ambiguity, minimize \(\sum_j t_j\) where \(n_{ij}\le t_j\). The integral transportation criterion for these caps is
+\[
+ \sum_{i=1}^{\ell} b_i^\downarrow
+ \le \sum_j \min(b_j,\ell t_j)\qquad (1\le\ell\le g).
+\]
+To see it, send flow from source to row vertices (capacity \(b_i\)), from rows to columns (capacity \(t_j\)), then to sink (capacity \(b_j\)). For any set of \(\ell\) rows, each column contributes the smaller of its demand and the sum of edge caps from those rows. The largest row demand at size \(\ell\) comes from the \(\ell\) largest rows. Integral max-flow gives an actual overlap matrix, which lifts to a permutation by matching the designated chunks.
+
+For \(g\) equal blocks of size \(b\), each cap must be at least \(\lceil b/g\rceil\), and a circulant matrix with each entry \(\lfloor b/g\rfloor\) or \(\lceil b/g\rceil\) attains it. The exact maximum is \(s g(b-\lceil b/g\rceil)\). For two blocks of size four the maximum is \(4s\), even though the algebra generated by the two depth-\(s\) partition orders has only \(2s\) extra lattice length relative to either order. The integral seam loss therefore cannot be inferred just from the index of the common refinement.
