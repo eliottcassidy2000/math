@@ -23,3 +23,5 @@ The V half is identical with the roles exchanged (the unrestricted products majo
 ## Joint angular and field law
 
 The same estimate holds with s in any interval I, and the main coefficients are all multiplied by the fixed-field angular probability μ(I), whose density on the sector is proportional to M(s)^−1/3/√(4−s²). Therefore for 0<t≤1, when drawing uniformly among ratios with D≤Y in the stated range, the limiting joint probability of D/Y≤t and s∈I is √t·μ(I). The field label and angle are asymptotically independent, and the angular distribution is the fixed-field one, not the unfiltered all-field one. This counts ratios, not distinct fields or represented integers; the theorem does not reach all the way up to Y of order H^(2/3).
+
+[Weil's parallel anisotropic calculation](https://github.com/eliottcassidy2000/math/commit/4f41be7e12e4e4a7f30a7e5867b3956676d6e2f5) independently bridges the limits in a smaller growing range. Here summation of the reciprocal side lengths and truncation of the Möbius sum on the shorter side give the wider range and uniform angle law.
