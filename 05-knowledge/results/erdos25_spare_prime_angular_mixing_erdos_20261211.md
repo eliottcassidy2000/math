@@ -82,4 +82,25 @@ For a particularly simple sufficient condition, suppose the relevant guard types
 
 **Scale check:** take prime \(Q=q\), one distinct prime modulus \(p\in(q,2q)\) in \(D\), and a single unit residue for \(R\), with \(\log Y=q^2\). The covered measure in \(R\) is \(1/(pq)\). Formula (5) uses \(\lambda=1/(q-1)\) with relative error \(O(1/q)\), so (6) has the correct order \(O(\log Y/(pq))\). The short-packing bound alone has order \(\log Y/(p\log q)\): with one angle it packs about \(\log q\) reciprocal weight, not \(q\). The scale of the new bound is real, since harmonic summation on the single progression of step \(pq\) gives \(\log Y/(pq)+O(1/p)\). Conversely for a lone residue 1 mod \(q>Y\), an initial hit at 1 shows why angular mixing cannot be asserted uniformly on arbitrarily large unit moduli.
 
-**Next obligation.** Find enough spare directions in a moving angular guard, or replace free-prime independence by controlled influence when the current multiples test also uses those primes. Formula (2) identifies the character-specific obstruction.
+## 4. Used primes can mix too, at a conditional influence cost
+
+Select any \(\mathcal L\) with \(p\nmid q\), now allowing used primes. In the same conditional product law on \(O_d\), write \(Z\) for all nonselected lower/excess coordinates and \(U\) for the selected coordinates. Put \(f=1_M\), \(g=1_{\{N/d\bmod q\in S_d\}}\), and
+\[
+\alpha_d=\mathbb E_s[f\mid O_d],\qquad
+\Delta_d=\mathbb E_s[\operatorname{Var}_U(f\mid Z,O_d)\mid O_d].
+\]
+Even though \(f\) can depend on \(U\), for every fixed \(Z\) the conditional angular probability \(p_Z=\mathbb E_U g\) is at most the same \(\sigma=\sigma_s(S_d,\nu)\) from (1). Writing \(a_Z=\mathbb E_U f\), the positive covariance is bounded by \(a_Z(1-a_Z)\) from \(\mathbb E[(f-a_Z)g]\le(1-a_Z)\mathbb E f\). It is also at most \(\sqrt{a_Z(1-a_Z)p_Z(1-p_Z)}\). Averaging gives the unconditional-on-\(Z\) inequality
+\[
+ \mathbb P_s(M\cap R\mid O_d)
+ \le \sigma\alpha_d+\min\{\Delta_d,\sqrt{\sigma\Delta_d}\}. \tag{7}
+\]
+Free-prime independence is the special case \(\Delta_d=0\).
+
+There is an activation-independent witness bound on \(\Delta_d\). At a hit on \(O_d\), call a chosen prime \(p\) *indispensable* if removing **all excess** \(p\)-valuation above the type floor eliminates every witnessing modulus. Equivalently, every divisor from \(D\) witnessing the hit uses some of this excess. No cost is paid if one witness survives that removal. Tensorize the Bernoulli variance over the independent \(U\)-coordinates. With all other coordinates fixed, \(f\) is a monotone threshold on the excess exponent; its variance is at most its mean on the nonconstant thresholds. This mean is exactly the conditional probability of \(p\) being indispensable on a hit. Consequently
+\[
+\Delta_d\le \alpha_d\,\mathbb E_s[
+  \#\{p\in\mathcal L:p\text{ indispensable}\}\mid M,O_d].
+\]
+The tensorization for an infinite set follows by finite-coordinate approximation. If the conditional expected indispensable count is at most \(\epsilon_d\), one may use \(\min(1,\sigma+\epsilon_d)\) in place of \(\sigma_d\) in (6). This can exploit overlapping witnesses even if the union of their prime supports contains all candidate mixing primes. It does not assume independence between unit angles and modulus membership at any used prime.
+
+**Next obligation.** Bound the indispensable-prime cost relative to actual late first-hit width while retaining enough character directions for (2) to mix at a moving guard. Neither merely using or merely missing many primes suffices.
