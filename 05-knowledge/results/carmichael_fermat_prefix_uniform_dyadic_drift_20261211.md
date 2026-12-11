@@ -42,3 +42,22 @@ Consequently if \(a\) is the first occupied grade for this \(D\), the full multi
 A separate integer totient sieve matched the core formula at every target \(\le100000\), including 20,254 occupied targets and 35,153 normalized cores, and checked 22,323 positive dyadic comparisons within that range. For completeness of the replay, an odd preimage in this range has at most six distinct odd primes: the first seven already have product of predecessors exceeding 100,000. Hence its ratio \(x/\varphi(x)\) is at most the product of the first six odd factors \(p/(p-1)<3\), and allowing the factor 2 makes each entire preimage \(<600000\). No one-step falls appeared below that target cutoff; the analytic sharp example is much larger.
 
 The distinction between **growth by a power of two** and [Cauchy's odd prime-power persistent frontier](https://github.com/eliottcassidy2000/math/commit/603e6b760bcea7919191f6fa6ba569d77777c5be) matters: in the latter, omitted-row equality slices can disappear altogether, while in this dyadic comparison the ordinary cumulative response persists and only one exact-grade completion can drop within each core. The theorem provides no comparable ratio for odd multipliers. For \(j\ge1\), starting from the first occupied grade (which has an odd preimage and its double), this ratio rules out singleton fibers on that dyadic tower. This implication is not offered as a new necessary condition for a counterexample: the classical [forced-square method as used by Ford](https://www.ford126.web.illinois.edu/wwwpapers/recurs.pdf) already gives much stronger restrictions. The new claim is a quantitative bound on the loss of **arbitrary** multiplicities, not a counterexample size bound.
+
+## Extending the ratio when small Fermat primes occur in the odd target
+
+There is a separate extension in the setting of the cited Cauchy normalization: assume \(v_3(D),v_5(D),v_{17}(D)\le1\), with no restriction on the remaining odd part. Then **\(A(2^h m)\ge(8/9)A(m)\)** for every \(h\ge0\), even if all of \(3,5,17\) divide \(D\). If also \(257\nmid D\) and \(65537\nmid D\), the uniform factor improves to **\(10/11\)**. Combine these with the omitted-prefix theorem by taking whichever is stronger.
+
+To see this use Cauchy's disjoint normalization that replaces a squared \(3,5,17\) by its partner \(7,11,137\), respectively, and deletes first powers of the three Fermat primes. In the class of one normalized core, a partner present to exactly the first power gives one extra local option of grade increment \(0,1,1\), respectively. The other two options have increments \(0\) and \(1,2,4\), respectively. The three bits indicating the extra options are fixed for the core. When \(257,65537\) are absent from \(D\), they are independent ordinary switches of weights 8 and 16 after deleting their possible first powers. Use the same response \(C(t)+b_t\) with \(b_t\) now a nonnegative **coefficient**, not necessarily just an indicator. For each bit-pattern the response is constant after the polynomial degree, so all shift ratios reduce to a finite exact table:
+
+| Optional square substitutions | Three-switch minimum | Five-switch minimum |
+|---|---:|---:|
+| None | \(8/9\) | \(32/33\) |
+| \(3\) only | \(12/13\) | \(48/49\) |
+| \(5\) only | \(12/13\) | \(48/49\) |
+| \(3,5\) | \(9/10\) | \(10/11\) |
+| \(17\) only | \(12/13\) | \(48/49\) |
+| \(3,17\) | \(16/17\) | \(16/17\) |
+| \(5,17\) | \(18/19\) | \(72/73\) |
+| \(3,5,17\) | \(27/29\) | \(28/29\) |
+
+For replay, multiply the three factors \(1+z^{2^i}+\epsilon_i z^{d_i}\) with \(d=(0,1,1)\) and optionally \((1+z^8)(1+z^{16})\). Compute each cumulative coefficient plus the current coefficient, append the final constant, and minimize the later/earlier ratio by cross multiplication over all pairs of indices. Taking the worst core minimum proves each claimed uniform factor; this does not assert that an actual fiber realizes every table entry as equality. The normalization was separately compared to the direct sieve through target \(10^5\) on 15,931 and 15,884 occupied targets in the respective domains, with 17,711 and 17,665 ordered dyadic comparisons.
