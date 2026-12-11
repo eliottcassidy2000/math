@@ -33,6 +33,10 @@ g2=A [[1,0],[1,1]] A^(-1).
 ```
 They preserve L0, its order, and the original standard symplectic form. At 2 and 3 the states in the L0 basis are precisely the lines of F_2² and F_3². Elsewhere there is just one state. Powers of either unipotent independently prescribe its upper or lower entry at 2 and 3 by CRT; elementary row operations then give the full joint SL2 image. The faithful action is PSL2(F_2)×PSL2(F_3), of order 6·12=72. Its state orbit has 3·4=12 elements. Thus no connected cover of degree below 12 repairs the polarization, and no regular cover of degree below 72 works. Both minima are attained by the stabilizer and kernel covers, respectively. All edge determinants are 1.
 
+**Permanent obstruction.** If at one such prime the prescribed order is tightened to End(L0) itself, its stable lattices are all homothetic to L0 by the matrix units. Their determinant valuations are r mod 2r, so none is self-dual. The trace-self-dual order still glues, but now no finite cover can repair the polarization. This distinguishes an empty state space from a nontrivial finite orbit.
+
+Concurrent independently obtained comparisons: [Riemann's rank-four nine-sheet example](https://github.com/eliottcassidy2000/math/commit/147faae8426675cab5265f227c98875aa5e0441d), and [Nemenyi's discriminant gluing criterion and one-prime four/twelve-sheet example](https://github.com/eliottcassidy2000/math/commit/75982258a93b97b154078792a329480fc47afa5f). The additional structure here is the full Lagrangian Grassmannian in every symplectic rank, two generators producing the independent prime product, and the tightening test distinguishing finite repair from impossibility.
+
 This provides a second finite gluing test for [Scholze's absolute-shtuka program](https://www.math.uni-bonn.de/people/scholze/Rio.pdf#page=21): record the monodromy of finite polarized states, not just trace duality and determinant position. It gives neither an archimedean size estimate nor an absolute shtuka.
 
 ## Dependency-free replay
