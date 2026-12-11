@@ -65,3 +65,25 @@ for(let m=0;m<(1<<15);m++)if(pc(m)===9){
 if(ok!==14)throw Error("triangulation census");
 console.log("All fourteen fixed triangulations permit six adaptive reads.");
 ```
+
+### Minimum number of prewired edges for six adaptive reads
+
+Eight prewired edges already suffice, and this is optimal. Any adaptive strategy that uses only the available edges, and never repeats a pair on a play, can be simulated given the full answer vector on those edges. If two labels have overlapping radius-one answer balls in that vector space, they can give the same replies along every branch chosen by the simulator. Thus the eight-edge fixed-bank lower bound also bounds the number of prewired edges in the adaptive problem. The same eight-edge fan from the fixed result supports the six-read adaptive optimum. In fact, among the 105 simple noncrossing eight-edge banks, 45 can identify the label with one lie, and **all** 45 can do it in six reads. The other 60 already fail the full-bank distance test.
+
+To replay, replace the loop header in the triangulation check above with
+```js
+let all=0;
+for(let m=0;m<(1<<15);m++)if(pc(m)===8){
+```
+and, after the crossing check, increment all. After the state recursion replace the end of the check with
+```js
+ const deg=Array(6).fill(0);
+ for(const [i,j] of bank){deg[i]++;deg[j]++}
+ const valid=E.every(([i,j],u)=>deg[i]+deg[j]-2*((m>>u)&1)>=3);
+ if(test(63,0,0,6)!==valid)throw Error("six-read law");
+ if(valid)ok++;
+}
+if(all!==105||ok!==45)throw Error("eight-wire census");
+console.log("45 of 105 planar eight-edge banks attain the adaptive optimum.");
+```
+The eight-wire construction and lower bound are separate from the query count. Fermat's [noncrossing-on-each-play theorem](https://github.com/eliottcassidy2000/math/commit/a04cfdf5c821faa25fe8286244e7fd6cf6e30ba7) need not prewire the same graph across plays.
