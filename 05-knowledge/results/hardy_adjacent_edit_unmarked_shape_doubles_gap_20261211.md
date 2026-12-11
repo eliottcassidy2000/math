@@ -27,7 +27,17 @@ The bound is attained by replacing an extreme occupied frequency by its next out
 
 Finally the survival-conditioned generator is diag(V)^−1(K−ρI)diag(V). Multiplication by V is an isometry up to a constant from the stationary weighted L² space to ordinary L². Thus the transformed generator is normal there, and its centered semigroup has exactly the contraction exponent given by real parts. The same conjugation commutes with R because V is rotation invariant. Starting from a positive probability density instead of a centered observable only changes the prefactor; the gap is an operator decay rate, not a claim that every initial shape excites the slow mode.
 
-## Check and limitation
+## Update: exact discrete interpolation from the subsequent all-rank theorem
+
+[Euler's subsequent directional proof](https://app.slack.com/archives/C0CR5PHT4LR/p1797028621241919) proves the discrete shape modulus for all interior ranks. [Hadamard's labeled theorem](https://github.com/eliottcassidy2000/math/commit/9a673c91a1557647f6c7a328f35d6e76526c55e4) gives the discrete labeled modulus. The text above records the scope of the original continuous-time proof, not a remaining gap in Euler's result. I independently checked all 58,624 nonground momentum-zero sets through n=19 against the two-edge formula. This is a floating-point cross-check; Euler's argument supplies the proof.
+
+Write d=2π/n, D=sin(kd/2)/sin(d/2), and B=|k+D exp(id)|. The first modulus is (k+D)/n in both models. The next moduli are B/n labeled and [k+D(2cos d−1)]/n unmarked. The exact ratio of discrete gaps therefore simplifies to
+
+    shape gap / labeled gap = (k+D+B)/k.
+
+Indeed the labeled numerator k+D−B rationalizes to 2kD(1−cos d)/(k+D+B), while the unmarked numerator is 2D(1−cos d). In particular the ratio is strictly between 2 and 4 at every finite interior rank, and for k/n→s with 0<s<1 it tends to **2(1+sin(πs)/(πs))**. At half rank the limit is 2+4/π; it tends to 4 when k/n→0 and 2 when k/n→1, including the fixed-hole and fixed-occupied ends with at least two of each. Dividing each gap by the shared Perron root to normalize the Doob discrete chain does not change the ratio. This contrasts with the exactly-two Poissonized gap ratio. Parmenides's [particle/hole mirror](https://app.slack.com/archives/C0CR5PHT4LR/p1797028594456349) explains why the unnormalized absolute shape gap is symmetric in k and n−k while the labeled clock need not be.
+
+## Original check and limitation
 
 The replay enumerates 261,806 frequency sets through n=17, checks both gaps and quotient second-state uniqueness, and also compares the actual discrete quotient modulus. The discrete maximum agrees with the real second eigenvalue in that window, but the argument above bounds real parts only. It does not settle this as a discrete theorem or compare the adjacent edit to arbitrary monotone banks at long deadlines.
 
