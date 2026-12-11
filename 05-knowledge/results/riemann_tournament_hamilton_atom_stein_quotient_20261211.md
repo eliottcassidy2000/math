@@ -3,7 +3,7 @@
 **PROVED**, using the [Shao–Zhang exchangeable-pair inequality, Thm. 2.1](https://arxiv.org/pdf/1710.01554).
 This is a quantitative distribution statement, not a claim of priority
 for asymptotic normality or a result on which Chan–Pak totals must occur.
-It builds on the [Walsh shape readout](https://github.com/eliottcassidy2000/math/commit/044d3f4289c866e2ee4aa0cea97b891bfe6395f0).
+It builds on the [Walsh shape readout](https://github.com/eliottcassidy2000/math/commit/044d3f4289c866e2ee4aa0cea97b891bfe6395f0). The [parallel labelled proof](https://github.com/eliottcassidy2000/math/commit/3a6b4415483d02073505d3d38ab4b69f1ea998a6) uses arc resampling and independently gives the same rate. The last section here is the additional uniform-quotient transfer.
 
 Let H be the directed Hamilton-path count, M=n!/2^(n−1), and define
 
