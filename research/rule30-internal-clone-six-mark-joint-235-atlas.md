@@ -53,7 +53,7 @@ At 5 use [Hardy’s earlier newest-ear phase method](https://github.com/eliottca
 (\xi_1,\xi_2,\xi_3,\xi_4)\equiv(0,4,1,2)\bmod5,\quad
 (C_1,C_2,C_3,C_4)\equiv(122,15,66,60)\bmod125.
 \]
-Each has Haar measure \(1/60\) in \(\mathbb Z_5\). The triadic fold has measure \(1/108\): squares in \(\mathbb Z_3\) have measure \(1/4\), and scaling by 27 multiplies it by \(1/27\). In particular, finer precision does not remove the holes.
+Each has Haar measure \(1/60\) in \(\mathbb Z_5\). The triadic fold has measure \(1/72\): squares in \(\mathbb Z_3\) have measure \((1/3)\sum_{j\ge0}3^{-2j}=3/8\), and scaling by 27 multiplies it by \(1/27\). In particular, finer precision does not remove the holes.
 
 ## Three archive transfers
 
