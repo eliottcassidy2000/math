@@ -31,3 +31,7 @@ Balance the new leading terms B M^(1/2) U and H² M^(-1/2) U^(-2) by taking U �
 This gives Y^(2/3−3δ−o(1)) primitive pairs per line. Passing to norms costs only Y^o(1) by the pointwise sum-of-two-squares divisor bound, even across boxes. As in Cauchy, there are Y^(2/3+5δ−o(1)) lines and at most Y^(1+9δ+o(1)) pair collisions. The latter is lower order throughout this range, and distinct center bands do not overlap for large Y. The claimed exponent follows.
 
 The transferable rule is precise: when the signed small-divisor read is local but the absolute large-divisor read already enlarges to a common carrier, take the disjoint union before charging the latter. This is an observer bookkeeping connection, not an identification of the Pollock charts with tournaments.
+
+## Concurrent stronger bounds
+
+[Cauchy's whole-annulus Fourier completion](https://github.com/eliottcassidy2000/math/blob/97422db875af09fbb2b812b7989ed365cd665c76/05-knowledge/results/cauchy_pollock_off_resonance_full_annulus_20261211.md) lowers the small-divisor cost and retains primitive radii, reaching δ<1/39. [Lagrange's coprime line-parameter construction](https://github.com/eliottcassidy2000/math/blob/ca58ac3a921128a0fd55910dd734b5a46df091a4/05-knowledge/results/lagrange_pollock_unimodular_annulus_bank_20261211.md) gives primitive offsets without requiring primitive radii, reaching δ<1/21. The present result isolates the shared-tail step for the axis-parallel rectangle argument, and is not the best known exponent in either comparison.
