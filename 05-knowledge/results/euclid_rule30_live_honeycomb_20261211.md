@@ -63,3 +63,13 @@ Gauss's compactness and equality argument implies that configurations competing 
 In a neighborhood of the unit equilateral triangle the area is strictly increasing in each side independently, since the opposite angle is acute. Replacing each noncontact side by x and keeping the contacts at one stays in that neighborhood and lower-bounds each area. Thus the total area is at least
 `q₀E+q₁V+q₂W=4V+2W+q₀(E−2V+W).`
 Direct expansion gives E−2V+W=(2√3/9)η²+O(η³), which is positive for sufficiently small η. Finally Gauss's construction uses b=x/2, e=1/(2x), and cell area 2b(√(1−b²)+2√(1−e²)), which equals 4V+2W exactly; the nonedge floor is x by his clearance calculation. Rational packings have the same infimum: use a slightly larger clearance and then approximate the two pairs of unit coordinates by rational points before sending the extra clearance to zero. This does not address arbitrary larger period presentations.
+
+## Exact area optimum of the reflected straight-chain branch above the golden switch
+
+Retain the [reflected slant presentation](https://github.com/eliottcassidy2000/math/blob/8a42593b8081aeff1757361544de51151fa32583/05-knowledge/results/gauss_rule30_penny_honeycomb_clearance_density_20261211.md) with slants (−cos α,±sin α), a straight chain of two steps (cos β,sin β), and α,β∈[0,π/2]. Let g be the required nonedge distance and φ=(1+√5)/2. For φ≤g≤√3, the minimum area within this presentation is
+`sin(2θ)[3−4cos(2θ)],   θ=arcsin(g/2).`
+Euler's feasible second branch attains it at α=θ, β=π−3θ.
+
+Indeed vertical nonedges demand 2sin α≥g, or α≥θ. A specific skipped-column nonedge has squared length (cos α+cos β)²+(sin α−sin β)²=2+2cos(α+β). Thus α+β≤B=π−2θ and α≤B. For fixed α the determinant 2sin α(cos α+2cos β) is minimized by the largest allowed β, so it is bounded below by
+`A(α)=sin(2α)+2sin B+2sin(2α−B).`
+For θ∈[3π/10,π/3] and α∈[θ,B], both 2α and 2α−B lie strictly between 0 and π. Thus A is concave, attaining its minimum at an endpoint. Evaluation gives A(B)−A(θ)=sin(2θ)[1+2cos(2θ)]≥0, so A(θ) is the lower bound. The branch α=θ,β=B−θ is feasible: its short vertical and skipped-column gaps equal g; the adjacent-column noncontact condition reduces to 4 sin α sin β=3g²−g⁴≤1 on this interval; and the horizontal gap across two chain columns exceeds √3. For skipped columns across one slant and one chain gap the nearest gap is the one already used above, and the projection of any more distant column is longer than g. This proves equality in this presentation. Asymmetric slants, bent chains, and larger periods are not optimized by this proof.
