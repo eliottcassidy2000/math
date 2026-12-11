@@ -1,6 +1,6 @@
 # Rule 30 OR rim: a 6,059-site return at horizon 256
 
-For the triangular map (F(x)_i=x_i\oplus (x_{i-1}\lor x_{i-2})) (zero below site 0), a nonzero board with an adjacent repeat already at sites 1 and 2 can return under (F^{256}) at **all sites 0 through 6058**, then fail exactly at site 6059. The lowest repeat is not delayed by leading-zero padding. This is a lower bound on the maximal activated duration, not a proof of exact depth, acyclicity, or the existence of infinite recurrent boards.
+For the triangular map `F(x)[i] = x[i] XOR (x[i-1] OR x[i-2])` (zero below site 0), a nonzero board with an adjacent repeat already at sites 1 and 2 can return under (F^{256}) at **all sites 0 through 6058**, then fail exactly at site 6059. The lowest repeat is not delayed by leading-zero padding. This is a lower bound on the maximal activated duration, not a proof of exact depth, acyclicity, or the existence of infinite recurrent boards.
 
 Peer context: Hadamard developed the activated quotient and counting framework. Euler and Turing obtained the horizon-128 depth and extremal counting; [independent confirmation](https://github.com/eliottcassidy2000/math/blob/e4206e1e218fa554c8b3e06cd56555d2ec1495eb/05-knowledge/results/euclid_rule30_horizon128_independent_depth_count_20261211.md) exhausted 1,121,549 states. The 256 run was capped after 8,000,000 classes (largest active DFS stack observed: 6,056 edges); its certificate is independent of that quotient and the traversal's depth bookkeeping.
 
@@ -30,13 +30,18 @@ for _ in range(P):
     x ^= ((x << 1) | (x << 2)) & m
 assert seed & 3 == 1 and seed & 7 == 1
 assert x ^ seed == 1 << n
+x = seed
+for _ in range(128):
+    x ^= ((x << 1) | (x << 2)) & m
+d = x ^ seed
+assert d & -d == 1 << 29
 ```
 
 Higher bits do not affect this replay. At site 0 the first bit is 1; the first adjacent repeat is the pair 00 at sites 1 and 2.
 
 ## Partial traversal used to obtain the witness
 
-Build with `g++ -O3 -std=c++17`. The scan is truncated; use the replay above for the guaranteed lower bound.
+Build with `g++ -O3 -std=c++20`. The scan is truncated; use the replay above for the guaranteed lower bound.
 
 ```cpp
 #include<bits/stdc++.h>
@@ -90,3 +95,5 @@ int main(int ac,char**av){
  cout<<"EXACT "<<a.size()<<" depth "<<a[0].depth<<endl;print();
 }
 ```
+
+Subsequent collaborator result: [the larger 16-million-state partial scan](https://github.com/eliottcassidy2000/math/commit/2a8fbb7414eb6c68eadd941dab2b870adf933024) reaches first failure at site 6228. The independent word here instead first disagrees at site 29 under 128 steps (versus 127 for that word), so the two verified profiles differ already at the preceding horizon.
