@@ -24,3 +24,30 @@ A bounded test of a periodic label minus its uniform mean has primitive $O(L)$, 
 For the proof, approximate $F(t)/\sqrt t$ by its symmetric height-$T$ zero sum $G_T(\log t)$. On the scaled interval $1\le v=t/Z\le2$ the existing Gram bound gives a uniform $L^2$ approximation error $O_{q,d}(\log(2T)/\sqrt T+(1+\log Z)/\sqrt Z)$. The same Gram inequality applied to the derivative coefficients $i\gamma c_\gamma$ gives $\|G'_T\|_{L^2([u,u+\log2])}\ll_{q,d}\sqrt T\log(2T)$ for every translate $u$: each unit frequency block has absolute coefficient sum $O_{q,d}(\log(2+|j|))$ up to $T$. Hence the total variation of $(\sqrt v G_T(\log Z+\log v)-A)_+$ on $[1,2]$ is $O_{q,d}(\sqrt T\log(2T))$. Its endpoint is bounded by the same quantity from its $L^1$ norm and variation, uniformly for $A\ge0$. Integrate the finite sum's positive part against $b(Zv)$ by parts, paying $O_{q,d}(\delta\sqrt T\log(2T))$. Its substitution error costs at most the displayed $L^2$ error because positive part is 1-Lipschitz. Take $T=\max(2,1/\delta)$.
 
 There is a second bound with no critical-line input, $O(Z\sup|B|)$ for the unnormalized integral. The total variation of $F$ on the band is at most $Z/\varphi(q)+\mu_d(2Z)\ll Z$ by the elementary Chebyshev bound on the unrestricted sum of von Mangoldt weights. The endpoint magnitude of $(F-A\sqrt Z)_+$ is also $O(Z)$. Integration by parts proves the bound. In particular a fixed physical phase period $L$ gives $O(LZ)$ even for the actual prime ledger. As a boundary case, all eligible receipts arrive at time $1\bmod q$, whereas time-integrated accrual spreads among the $q$ unit residue intervals according to the theorem. Receipt-indexed and time-indexed advice can therefore have sharply different information.
+
+## The entropy transition when a parity word spans the band
+
+**PROVED.** At $Z=2^J$ set $h=J-j$ and $k=2^j$ with $j\ge0$ fixed. Each parity word in the band now has just $k$ possible integer lifts. Let the observed cyclic phase have period $p=18$ or 19 and put $b=p/\gcd(p,2^h)$ (9 or 19 for these choices). Along any sequence on which the normalized density $F(Z(1+v))_+/\sqrt Z$ converges in $L^1(0,1)$ to a nonzero profile $A(v)$, the mutual information of the true $Q_h$ word and the phase converges in bits to
+$$
+ \log_2 p-
+ \frac{\int_0^1 s(v) H_2(\pi(v))\,dv}{k\int_0^1 A(v)dv},\quad
+ a_l(v)=A((l+v)/k),\quad s(v)=\sum_{l=0}^{k-1}a_l(v),\quad
+ \pi_e(v)=\frac{\sum_{l\equiv e\ (b)} a_l(v)}{s(v)} .
+$$
+Take a zero integrand at $s=0$. Here $H_2$ is Shannon entropy in bits. Such convergent subsequences exist whenever the normalized bill stays bounded below: the truncated zero sums have compact translation orbits and converge uniformly in the local $L^2$ translation norm. The same limits hold if each due lot is weighted by its full eventual waiting bill, by the quantile comparison. [Deadline booking theorem](DEADLINE-QUANTILES.md)
+
+For the proof relabel each observed parity word by its unique residue $x\bmod N$, $N=2^h$. Its possible times are $Z+x+lN$, $0\le l<k$. Two of these have equal phase precisely when $l$ agrees modulo $b$. Relabeling the phase bins for a fixed $x$ leaves conditional entropy unchanged. In the coordinate $v=x/N$, the bin masses are exactly integrals of the scaled densities $a_l$ over grid cells of width $1/N$, with the common Jacobian $1/k$. After rescaling these are the finite-mesh conditional expectations of an $L^1$-convergent density vector; cell averaging converges in $L^1$ by approximation by continuous functions. Conditional entropy of the finite $b$-valued label is continuous in total variation uniformly in the auxiliary coordinate, as above. The fixed-period estimate makes the marginal phase uniform in the limit. This yields the formula.
+
+It gives the sharp lower bound $I\ge\log_2 p-\log_2(\min(k,b))$ in the limit. In particular at full width $h=J$ the phase is a deterministic function of the word and the limit is $\log_2 p$, even for the order-19 clock that becomes independent at sublinear resolution. The critical formula retains the actual profile $A$; treating the $k$ integer lifts as equiprobable without measuring their overdue weights can change the answer.
+
+**Actual finite band.** At $q=18480$ and $Z=32768$, the only eligible prime powers through $2Z$ are the primes $18481,55441$; the other candidate $36961=23\cdot1607$ has zero von Mangoldt weight. For $d=46199$ both primes split, so the whole band has $F(t)=t/3840$. The probability mass of $n=\lfloor t\rfloor$ is exactly $(2n+1)/(3Z^2)$. For $d=341879$ the first prime instead supplies $2\log18481>65536/3840$ and the whole band has zero positive bill. The following values in bits are computed from the exact rational cell weights of the first clock. No conditioning is defined on the empty bill of the second.
+
+| Parity bits $h$ | Information with 18-phase Snaky reading | Information with true 19-period state |
+|---:|---:|---:|
+| 8 | 1.000670 | 0.003412 |
+| 12 | 1.196531 | 1.274533 |
+| 13 | 2.195277 | 2.273280 |
+| 14 | 3.190250 | 3.268253 |
+| 15 | 4.169925 | 4.247927 |
+
+Run `python3 -B 05-knowledge/results/snaky19_prime_late_area_20261207/phase_debt_example.py` to check the primes and quadratic characters, sum all integer cell masses and reproduce the decimal information values.
