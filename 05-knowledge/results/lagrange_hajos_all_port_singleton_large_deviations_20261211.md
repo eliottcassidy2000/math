@@ -14,7 +14,7 @@ The 2n full singleton cuts are the only leading events. At fixed r all nonsingle
 
 ## Four forbidden edges give enough codegree separation
 
-Put q=2r−2. Use [Kaczynski's common-edge contraction](hajos_common_port_contraction_overlap_20261211.md): when a pair differs on only two or three edges of either matching, its two neighbor sets unite to 3d/2. If the pair differs on at least four edges, select four edges of the second matching not in the first. In a uniform Hamilton mate of the first matching each selected edge has inclusion probability 1/q. Each pair of selected edges has joint inclusion probability at most 1/[q(q−2)].
+Put q=2r−2. Use [Kaczynski's common-edge contraction](kaczynski_hajos_common_port_contraction_overlap_20261211.md): when a pair differs on only two or three edges of either matching, its two neighbor sets unite to 3d/2. If the pair differs on at least four edges, select four edges of the second matching not in the first. In a uniform Hamilton mate of the first matching each selected edge has inclusion probability 1/q. Each pair of selected edges has joint inclusion probability at most 1/[q(q−2)].
 
 Indeed, forcing one or two such edges into the mate joins some first-matching pairs into alternating paths. If a short alternating cycle closes, no Hamilton mate is possible; otherwise contract those paths, with their two endpoints retained as a matching pair. The Hamilton-mate count is the degree at r−1 or r−2, with a unique lift. This is the same forced-edge mechanism as [Hadamard's two-edge bound](hadamard_hajos_nonsingleton_hall_codegree_20261211.md), now taking the first two inclusion-exclusion levels for four forced-edge events.
 
