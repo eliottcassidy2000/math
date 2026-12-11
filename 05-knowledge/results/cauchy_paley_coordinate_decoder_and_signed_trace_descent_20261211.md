@@ -84,3 +84,47 @@ for(const [p,f,want] of [[3,[2,2,0],-3],[7,[1,1,0],-7],[3,[1,2,0,0,0],9]]){
 }
 console.log({words,constants});
 ```
+
+## 3. Elementary Smith duality and the entire cubic-extension ledger
+
+For q=p^h≡3 (mod 4), write e_i for the multiplicity of p^i among the q−1 nonzero Smith entries of A_q. Put M=((p+1)/2)^h. Then
+
+    e_0 = M,    e_h = M−2,    e_i=e_(h−i) for 0<i<h.
+
+In particular for h=3 the entire ledger is
+
+    1: M,    p: (q+1−2M)/2,    p²: (q+1−2M)/2,    p³: M−2,    0: 1.
+
+The general transfer-matrix ledger is covered in the [Eriksson preprint](https://airr.science/papers/ARR-2026-24AJCN7QTT81ER12/versions/v2/). The argument here is a self-contained shorter route to duality and the h=3 case, not a priority claim for the general Smith form.
+
+First extend the coefficient field of A reduced modulo p to F_q. The columns are the evaluations of (y−X)^k, k=(q−1)/2. Each base-p digit of k equals (p−1)/2. In characteristic p the factorization (1+X)^k=∏_j(1+X^(p^j))^((p−1)/2) shows that exactly M monomial positions have nonzero coefficients. The translate coefficient rows are proportional to distinct evaluations y^(k−i), which are linearly independent since their degrees are below q; evaluation in the X coordinate is also injective. Hence the rank modulo p is exactly M.
+
+Next let V=Z^q, K=ker(sum:V→Z), and U=V/Z·1. The map A factors as B:U→K with full rational rank; the natural I:K→U has cyclic cokernel Z/q (the sum descends modulo q). On K the restricted square is −q, so the nonzero Smith exponents of A|K lie between zero and h and pair as i↔h−i: q(A|K)⁻¹=−A|K. The full-rank image lattices A K⊆A V⊆K give a cyclic subgroup A V/A K of order q in K/A K, by the identification U/I K. In a finite abelian p-group killed by q=p^h, an element of order q has a unit in some cyclic factor of order q. A triangular change of generators makes it the generator of that factor. Quotienting by A V/A K therefore removes one top exponent h; restoring the number of nonzero Smith entries to q−1 adds one bottom exponent 0. The free summand of V/A V is the sum coordinate, and K/A V is its torsion subgroup. It follows that e_0=e_h+2 and the interior exponents retain the pairing. This argument distinguishes the saturated augmentation lattice from the lattice obtained by simply deleting one row and column.
+
+To replay, add the following code after the word decoder and before the two finite-field loop closures in the preceding block, or use the standalone reduction below with any supplied integer A. It eliminates over Z/(p^h), dividing the residual block by p only after no unit pivot remains; the last residual dimension contains the one rational zero.
+
+```js
+function exponentsByReduction(A,p,h){
+ const q=A.length,e=Array(h+1).fill(0);let mod0=p**h,lo=0;
+ A=A.map(row=>row.map(x=>mod(x,mod0)));
+ for(let j=0;j<h;j++) {
+  for(;;){
+   let u=-1,v=-1;
+   outer: for(let a=lo;a<q;a++)for(let b=lo;b<q;b++)if(A[a][b]%p){u=a;v=b;break outer}
+   if(u<0)break;
+   [A[lo],A[u]]=[A[u],A[lo]];for(let a=lo;a<q;a++)[A[a][lo],A[a][v]]=[A[a][v],A[a][lo]];
+   let z=1;while(A[lo][lo]*z%mod0!==1)z++;
+   for(let a=lo+1;a<q;a++)if(A[a][lo]){
+    const c=A[a][lo]*z%mod0;
+    for(let b=lo+1;b<q;b++)A[a][b]=mod(A[a][b]-c*A[lo][b],mod0);
+    A[a][lo]=0;
+   }
+   e[j]++;lo++;
+  }
+  for(let a=lo;a<q;a++)for(let b=lo;b<q;b++)A[a][b]/=p;mod0/=p;
+ }
+ e[h]=q-1-lo;return e;
+}
+```
+
+For the preceding field construction, make A[x][y]=chi(enc(d(y).map((z,j)=>z−d(x)[j]))), using ordinary ASCII minus in executable code, and call the reduction with (A,p,n). The cubic-extension ledgers at q=27 and q=343 are (8,6,6,6) and (64,108,108,62). Unlike the trace-layer blindness example, this count concerns the full integer matrix and all attachment directions.
