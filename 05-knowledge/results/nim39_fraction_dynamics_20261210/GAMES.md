@@ -49,6 +49,8 @@ For a ghost whose four rows lie within the intact row block, let their effective
 
 To force $2c=0$, choose a physical row high-bit transition $b$ with $1\le b\le2m-3$ and a column transition $e$ with $2\le e\le2m-2$. Each axis has two cyclic transition indices differing by $m\ge4$; neither forbidden three-element set contains such a pair. Start the ghost at row $b-1$ and column $e-2$. In local coordinates the high bits are $R=[u\ge1]$ and $C=[v\ge2]$, independently allowing a complement of either. Row and column cancellation kills the $R+C$ part of the high XOR bit, and the sum against $RC$ is $1$ or $-1$. Thus $R+C-2RC$ or its complement forces $2c=0$. A complemented high-bit weight then differs from an ordinary one only by a constant readable weight. This proves necessity across both physical seams. The class and high-bit coefficients are unique as in the original classification. [Shifted ghost dimensions](check_games.py)
 
+For a general odd multiplier $u$, the exact integer rank drops to $2\min(h,\max(v_2(u-1),v_2(u+1)))$. The proof uses the two physical seam patches and the neighbor correlations of Walsh characters. [Odd affine phase observers](AFFINE-PHASE-OBSERVERS.md)
+
 ## When time recovers the missing histogram
 
 **PROVED.** At time $t$ take the integer population total in each of the $2h$ trailing-bit classes. Evolve each nimber address by the same permutation of the residues modulo $n=2^h$. With the unhalved affine update $F_+(k)=3k+1$, exactly $2^{h-2}$ successive readings, including time zero, determine every initial histogram. With $F_-(k)=3k-1$ and $h≥3$, even the infinite sequence of readings can miss a distinction between two single-site populations.

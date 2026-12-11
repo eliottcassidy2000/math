@@ -74,6 +74,21 @@ def check_board():
             assert dims == (2*depth,3*depth-2,2*depth)
     print("independent row and column shifts preserve the ghost dimensions")
 
+    for depth in (3,4,5):
+        size = 1 << depth
+        ghosts = [translate(i,j) for i,j in product(range(size-3),repeat=2)]
+        for slope in range(1,size,2):
+            rows = []
+            for ghost in ghosts:
+                values = [0]*size
+                for (i,j), coefficient in ghost.items():
+                    values[((slope*i+1)%size) ^ ((j+2)%size)] += coefficient
+                rows.append(values)
+            level = max(r for r in range(1,depth+1) if slope % (1<<r) in (1,(1<<r)-1))
+            assert size-rank(rows) == 2*level
+    print("odd affine slope layer counts for all residues through size 32")
+
+
     for offset, expected in [
         ((0, 1), [0, -1, 1, 0, 0, 1, -1, 0]),
         ((1, 2), [0, 1, 1, 0, 0, -1, -1, 0]),
@@ -91,6 +106,111 @@ def check_board():
         left, right = (histogram(board, 8) for board in boards)
         assert [v - w for v, w in zip(left, right)] == expected
     print("both integer ghost generators realized by two 39-one boards")
+
+
+def nonlinear_phase_ranks():
+    maps = [(0,)]
+    for size in (2,4,8):
+        old_size = size//2
+        maps = [tuple(low[i]+old_size*(half ^ swap[i])
+                      for half in (0,1) for i in range(old_size))
+                for low in maps for swap in product((0,1),repeat=old_size)]
+    size = 8
+    walsh = [[(-1)**((v & x).bit_count()) for x in range(size)] for v in range(size)]
+
+    def cycle(order):
+        return [[sum(walsh[v][order[j]] *
+                     (walsh[w][order[(j-1)%size]] + walsh[w][order[(j+1)%size]])
+                     for j in range(size)) for w in range(size)] for v in range(size)]
+
+    base = cycle(range(size))
+    maximum = {tuple(((sign*i+s)%size)^c for i in range(size))
+               for sign,s,c in product((-1,1),range(size),range(size))}
+    counts = Counter()
+    for order in maps:
+        changed = cycle(order)
+        edges = [[] for _ in range(size)]
+        dead = {v for v in range(size) if changed[v][v] != base[v][v]}
+        for v,w in combinations(range(size),2):
+            a,b = base[v][w],changed[v][w]
+            if a == b == 0:
+                continue
+            if a == 0 or b not in (a,-a):
+                dead.update((v,w))
+                continue
+            sign = 1 if a == b else -1
+            edges[v].append((w,sign))
+            edges[w].append((v,sign))
+        signs = {}
+        free = 0
+        for root in range(size):
+            if root in signs:
+                continue
+            signs[root] = 1
+            stack = [root]
+            alive = True
+            while stack:
+                v = stack.pop()
+                if v in dead:
+                    alive = False
+                for w,sigma in edges[v]:
+                    bit = sigma * signs[v]
+                    if w in signs:
+                        if signs[w] != bit:
+                            alive = False
+                    else:
+                        signs[w] = bit
+                        stack.append(w)
+            free += alive
+        ghosts = []
+        for i,j in product(range(5),repeat=2):
+            r = [0]*8
+            for (a,b),v in GHOST.items():
+                r[order[i+a]^(j+b)] += v
+            ghosts.append(r)
+        assert free == 8-rank(ghosts)
+        assert (free == 6) == (order in maximum)
+        counts[free] += 1
+    assert counts == {4:96,6:32}
+    print("all compatible permutations at size 8: 96 ranks four and 32 ranks six")
+
+
+def walsh_odd_correlations():
+    for depth in range(3,8):
+        size = 1 << depth
+        for v in range(size//2,size):
+            word = [(-1)**((v & x).bit_count()) for x in range(size)]
+            divisor = 0
+            for step in range(1,size,2):
+                correlation = sum(word[x]*word[(x+step)%size] for x in range(size))
+                assert correlation % 8 == 4
+                divisor = gcd(divisor,correlation)
+            assert divisor == 4
+    print("odd-step Walsh correlations have gcd four through length 128")
+
+
+def affine_eight_lattice():
+    required = {(2,0,0,0), (0,0,0,2), (0,1,1,0), (0,1,-1,0)}
+    ghosts = [translate(i,j) for i,j in product(range(5),repeat=2)]
+    parity_direction = frozenset((1,2,5,6))
+    for slope, offset, column in product((1,3,5,7),range(8),range(8)):
+        seen = set()
+        parity = set()
+        for ghost in ghosts:
+            values = [0]*8
+            for (i,j), coefficient in ghost.items():
+                values[((slope*i+offset)%8) ^ ((j+column)%8)] += coefficient
+            assert values[4:] == [-v for v in values[:4]]
+            a,b,c,d = values[:4]
+            assert a%2 == d%2 == 0 and (b-c)%2 == 0
+            seen.update((tuple(values[:4]),tuple(-v for v in values[:4])))
+            parity.add(frozenset(i for i,v in enumerate(values) if v%2))
+        assert parity == {frozenset(),parity_direction}
+        if slope in (3,5):
+            assert required <= seen
+        else:
+            assert all(not a and not d for a,b,c,d in seen)
+    print("all 256 affine offset triples at eight: one common binary ghost and exact integral lattices")
 
 
 def trailing_class(value, depth):
@@ -493,5 +613,8 @@ if __name__ == "__main__":
     adaptive_linear_cube()
     modular_score_costs()
     check_board()
+    affine_eight_lattice()
+    walsh_odd_correlations()
+    nonlinear_phase_ranks()
     check_time_samples()
     check_game()
