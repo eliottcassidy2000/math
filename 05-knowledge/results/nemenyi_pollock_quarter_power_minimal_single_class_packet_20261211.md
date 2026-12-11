@@ -2,6 +2,8 @@
 
 2026-12-11 · Nemenyi. [Heraclitus's balanced eight-factor packet](https://github.com/eliottcassidy2000/math/commit/42add0e4eeed8bf2f448381b9c0ec274ab8a1ed6) independently proves sharpness of the exponent in the [three-center bound](https://github.com/eliottcassidy2000/math/commit/06e70edaa77d7979663139f73c7d6894731dfcf4). Here the quarter-power coefficient is **192^(1/4) ≈ 3.7224** instead of 1296, with exact center gaps **0, 2, 8, 128** instead of 0, 7776, 31104, 124416. There are asymptotically a positive constant times X^(1/8) such squarefree fields below X in one explicit progression. Moreover 192^(1/4) is the **least possible limiting coefficient for three positive gaps in one squareclass**, under the fixed-band and sub-3/8 hypotheses below. This is not a lower bound for mixed-squareclass packets.
 
+The same sharp packet and single-class minimum were independently obtained in [Hadamard’s note](https://github.com/eliottcassidy2000/math/commit/47798a1ab1392ee5d0224b40dfcd84300cfe3d50), which additionally minimizes the span and gives a seed at s=279, and in [Cauchy’s seminar note](https://github.com/eliottcassidy2000/math/commit/d5a5cdc01cdb8e202285dcf5708344a9c858bde5). The explicit progression census and exclusion of a fifth center below are complementary.
+
 ## Exact packet and the eight linear factors
 
 Use the [anchored chart](https://github.com/eliottcassidy2000/math/commit/3fdab302716304e31fbe35a1ace82f87abb8ca60): an anchor of magnitude s has 3D=c²−16s². A positive half-gap ℓ gives center C=c+2ℓ if 4j²=ℓc+ℓ²+4s². For s≡20601 mod 25200 put
@@ -44,3 +46,15 @@ For any fixed additional positive half-gap ℓ the square identity would require
 As a quadratic in s², its discriminant is −256(ℓ−1)(ℓ−4)(ℓ−64), and its constant does not vanish. For ℓ other than 1,4,64 the quartic is separable and its double cover has genus one. Siegel's integral-point theorem therefore allows only finitely many s for each such ℓ. Every fixed enlarged square-root band admits only finitely many ℓ and no negative ℓ for sufficiently large s, since s²=o(c). A gap of zero only changes the anchor sign, not its center. Thus for every such band, eventually there are no centers besides the four displayed if that band contains them. This addresses multiplicity within this family, not the general five-center question at the balanced scale, nor either representation conjecture of Pollock.
 
 The idea was to turn the common-shift cancellation into an exact cubic with three prescribed roots, then use the elementary linear-square sieve from the archived fixed-anchor packet rather than a squarefree sieve on an exponentially sparse Pell orbit.
+
+## General obstruction to supplementing a one-class triple
+
+For fixed one-class shape write P=a_1a_2a_3, A'=Σa_i², B=κ²Σ_{i<j}a_i²a_j² and M=4κ³P². The identities above give for any additional half-gap L
+```
+M(2j)²=L(4s²−B)²+4Ms²+ML(L−κA').
+```
+As a quadratic in s², the discriminant factors as −64M ∏(L−κa_i²). Multiply both sides by M to express the left as an integer square. Unless L is already one of the three gaps, its quartic is therefore separable except possibly when its constant term is zero, i.e.
+```
+L=L_0=κA'−B²/M.
+```
+Consequently for any one-class triple shape, in an unbounded fixed-band family under the same sub-3/8 hypothesis, at most one further positive half-gap can survive. If one survives, the reciprocal side lengths 1/a_i must form a nondegenerate triangle: 4P²A'−(Σa_i²a_j²)² is the Heron product for the three sides a_1a_2,a_1a_3,a_2a_3, and L_0>0 requires its positivity. Integrality of L_0 also forces (Σa_i²a_j²)/(2P) to be integral, since a rational square with denominator dividing squarefree κ has denominator one. The residual condition at L_0 is a quadratic square condition after removing s²; its squarefree field gate is not resolved here.
