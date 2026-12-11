@@ -138,3 +138,5 @@ for(let n=1;n<=5;n++){
 ~~~
 
 - [Finite-width stabilization of Rule 30–Nim observer banks](./ramanujan_rule30_nim_bottom_field_bank_stabilization_20261211.md): the bottom-field Walsh read admits both a universal finite-block acceptance certificate and periodic failure witnesses; width 16 decides the entire observer antichain at larger dyadic widths. This is a dynamics analogue of a finite forbidden basis for a tournament fibre, not a statement about native tournament adjacency.
+
+- [Isolated automorphism cycle migration and erasure](./tournament_dictionary_isolated_cycle_edit_migration_20261211.md): a pure odd cycle fixes its complement and gives a regular module. At least p−1 incident ordinary edits are required to move it to another overlapping p-support; erasing every one of a disjoint p-supports requires exactly ⌈a/2⌉. A transitive quotient cannot have two blocks, contrasting the Orevkov inertia argument.

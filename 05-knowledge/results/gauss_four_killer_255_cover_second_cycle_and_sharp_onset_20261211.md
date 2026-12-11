@@ -145,3 +145,135 @@ if(String(runs.map(r=>r[2].exists))!=="true,true,true,false")throw Error("short 
 }
 
 ```
+
+## Complete finite prefix (independent extension)
+
+[Shannon independently obtained the sharp onset (N=43)](rule30_middle_four_cover_exact_sharp_onset_43_20261211.md). The exact optimum for *every* shorter positive length is now below, so together the prefix and periodic tail decide every clock:
+
+```text
+ 1–14: 1 1 1 2 2 2 3 4 3 4 4 4 5 5
+15–28: 5 5 6 6 5 7 7 6 8 8 7 9 9 8
+29–42: 9 10 9 10 11 10 10 11 11 10 12 12 11 13
+```
+
+Exactly 16 positive lengths are exceptional against the period-19 formula: 1, 2, 4, 5, 7, 10, 11, 14, 17, 20, 23, 26, 29, 36, 39, 42. The full prefix search starts at the certified density lower bound `ceil(5*N/19)`. It uses Shannon’s exact set-cover branching, fixes a selected start at zero by translation, emits one cover at each minimum, and exhausts every smaller tested size. Across the 42 lengths, all feasible and infeasible tests combined used 7,987 counted nonterminal nodes.
+
+The second-cycle certificate above also identifies the full second critical graph: it has just the one 57-cycle after iteratively deleting tight sources and sinks. The printed word is not merely an example of the optimal mean.
+
+```js
+function solve(n,k){
+ const f=(x)=>(x%n+n)%n, B=Array.from({length:n},(_,i)=>1n<<BigInt(i)),U=(1n<<BigInt(n))-1n;
+ const K=[0,7,11,15], T=B.map((_,i)=>K.reduce((a,j)=>a|B[f(i+j)],0n)), A=B.map((_,i)=>K.reduce((a,j)=>a|B[f(i-j)],0n));
+ const loc=new Map(B.map((x,i)=>[x,i]));
+ function ct(x){let r=0;for(;x;x&=x-1n)r++;return r;}
+ let calls=0;const cache=new Map();
+ function go(un,avail,left,S){
+  if(!un)return S;
+  calls++;
+  const total=ct(un);if(!left||total>4*left)return false;
+  let z0=0n,n0=10,m0=-1, pool=[];
+  for(let s=un;s;s&=s-1n){
+   const i=loc.get(s&-s),z=A[i]&avail,t=ct(z);
+   if(!t)return false;
+   pool.push([t,z]);
+   if(t<=n0){
+    let gain=0,m=0;
+    for(let r=z;r;r&=r-1n){const x=ct(T[loc.get(r&-r)]&un);gain+=x;m=Math.max(m,x);}
+    if(t<n0||gain<m0){n0=t;z0=z;m0=gain;}
+   }
+  }
+  if(n0===1){const i=loc.get(z0);return go(un&~T[i],avail&~z0,left-1,S|z0);}
+  pool.sort((a,b)=>a[0]-b[0]);let used=0n,c=0;
+  for(const [,z] of pool)if(!(z&used)){used|=z;if(++c>left)return false;}
+  let q=0;const counts=[0,0,0,0,0];
+  for(let s=avail;s;s&=s-1n){
+    const i=loc.get(s&-s),g=ct(T[i]&un);if(g)counts[g]++;else avail&=~B[i];
+  }
+  for(let j=4,i=left;j&&i;j--){const a=Math.min(i,counts[j]);q+=a*j;i-=a;}
+  if(q<total)return false;
+  const key=(un<<BigInt(n))|avail;
+  if((cache.get(key)??-1)>=left)return false;
+  let order=[];for(let s=z0;s;s&=s-1n){const i=loc.get(s&-s);order.push([i,ct(T[i]&un)]);}
+  order.sort((a,b)=>b[1]-a[1]);
+  for(const [i,_] of order){
+   const x=go(un&~T[i],avail&~B[i],left-1,S|B[i]); if(x!==false)return x;
+   avail&=~B[i];
+  }
+  cache.set(key,left);return false;
+ }
+ const r=go(U&~T[0],U^1n,k-1,1n);return {n,k,calls,result:typeof r==="bigint"?B.map((e,i)=>r&e?i:-1).filter(x=>x>=0):r};
+}
+
+
+const expected=[1,1,1,2,2,2,3,4,3,4,4,4,5,5,5,5,6,6,5,7,7,6,8,8,7,9,9,8,9,10,9,10,11,10,10,11,11,10,12,12,11,13];
+let nodes=0;
+for(let n=1;n<=42;n++){
+ for(let k=Math.ceil(5*n/19);k<=expected[n-1];k++){
+  const a=solve(n,k);nodes+=a.calls;
+  if((a.result!==false)!==(k===expected[n-1]))throw Error("finite prefix");
+ }
+}
+if(nodes!==7987)throw Error("node count");
+console.log({nodes,expected});
+```
+
+## Third mean: branching replaces the single optimal clock
+
+Delete the 57 second-critical states as well as the initial 19. The exact new minimum mean is \(11/36\), certified by the feasible potential for edge cost \(36b-11\). Unlike the first and second optimal layers, its tight directed graph has a **branching** recurrent component: one strongly connected component on 76 vertices with four branching vertices. Suppress deterministic chains. The reduced component is a complete directed bipartite graph with shores \(\{1744,5840\}\) and \(\{6720,23104\}\). Each left-to-right chain has length 19 and each right-to-left chain has length 17. Thus all equality words have length divisible by 36. At length \(36m\), there are exactly \(36\cdot4^m\) equality words with a labeled initial site, so the entropy of this third optimum is \(\log 2/18\), unlike the zero-entropy first two optima.
+
+Indeed, at a labeled initial time constrained to a left branch vertex there are \(4^m\) closed optimal walks of length \(36m\). Each word has exactly \(m\) left-branch visits among its \(36m\) possible initial sites. Double-counting the choice of labeled visit gives the factor 36. A directed cycle at this mean must use only zero reduced cost edges, so it cannot live outside that component. This is a *deleted-state* energy hierarchy, not a statement about the second or third best cover cardinality without deleting states.
+
+### Third-component replay (standalone)
+
+
+```js
+
+const N=1<<15,M=N-1,mask=(1<<6)|(1<<10)|(1<<14);
+const word="0000001001001001001", ban=new Uint8Array(N), seq=[];
+for(let i=0;i<19;i++){const x=parseInt(Array.from({length:15},(_,j)=>word[(i+j)%19]).join(""),2);ban[x]=1;seq.push(x);}
+if(!ban[4681]||new Set(seq).size!==19)throw Error("critical labels");
+function relax(p,q,rounds=400){
+ let h=new Int32Array(N),z=new Int32Array(N),mn=0;
+ for(let l=1;l<=rounds;l++){
+  z.set(h);let change=0;
+  for(let s=0;s<N;s++)if(!ban[s]){
+   const a=(s<<1)&M,b=a+1;
+   if(!ban[b]&&h[s]+q-p<z[b]){z[b]=h[s]+q-p;change++;}
+   if((s&mask)&&!ban[a]&&h[s]-p<z[a]){z[a]=h[s]-p;change++;}
+  }
+  const t=h;h=z;z=t;
+  if(!change)return {ok:true,l,h};
+ }
+ return {ok:false,mn:h.reduce((a,b)=>Math.min(a,b),0),h};
+}
+
+const w2="100100000000011011010010000011000001001011000000000110100";
+for(let i=0;i<57;i++)ban[parseInt(Array.from({length:15},(_,j)=>w2[(i+j)%57]).join(""),2)]=1;
+const out=relax(11,36),h=out.h;
+if(!out.ok)throw Error("third potential");
+const E=Array.from({length:N},()=>[]),I=Array.from({length:N},()=>[]);
+for(let x=0;x<N;x++)if(!ban[x])for(const b of [0,1])if(b||x&mask){
+ const y=(x<<1&M)+b;if(!ban[y]){const c=36*b-11+h[x]-h[y];if(c<0)throw Error("third edge");if(!c){E[x].push([y,b]);I[y].push(x);}}}
+const seen=new Uint8Array(N),order=[];
+for(let s=0;s<N;s++)if(!ban[s]&&!seen[s]){const P=[[s,0]];seen[s]=1;
+ while(P.length){const a=P.at(-1),[v,j]=a;if(j===E[v].length){order.push(v);P.pop();continue;}a[1]++;const u=E[v][j][0];if(!seen[u]){seen[u]=1;P.push([u,0]);}}}
+seen.fill(0);const cycles=[];
+for(let i=order.length-1;i>=0;i--){const x=order[i];if(seen[x])continue;
+ const Q=[x];seen[x]=1;for(let j=0;j<Q.length;j++)for(const v of I[Q[j]])if(!seen[v]){seen[v]=1;Q.push(v);}
+ if(Q.length===1&&!E[x].some(q=>q[0]===x))continue;
+
+ const F=new Set(Q), B=Q.filter(v=>E[v].filter(([u])=>F.has(u)).length!==1).sort((a,b)=>a-b);
+ if(Q.length!==76||String(B)!=="1744,5840,6720,23104")throw Error("third component");
+ for(const v of B)for(const e of E[v].filter(([u])=>F.has(u))){
+  let [u,b]=e,l=1;while(!B.includes(u)){
+   const z=E[u].filter(([x])=>F.has(x));if(z.length!==1)throw Error("nonbranch");
+   u=z[0][0];l++;
+  }
+  cycles.push([v,u,l]);
+ }
+}
+const exp=[[1744,23104,19],[1744,6720,19],[5840,23104,19],[5840,6720,19],[6720,5840,17],[6720,1744,17],[23104,5840,17],[23104,1744,17]];
+if(JSON.stringify(cycles)!==JSON.stringify(exp))throw Error("third transfer");
+console.log({rounds:out.l,cycles});
+
+```
