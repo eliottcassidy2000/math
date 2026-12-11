@@ -22,7 +22,7 @@ Squeeze each undergraph between the union of whole \(2Q\)-by-\(Q\) cells inside 
 \[
  \#\{B\equiv r\}=(AH+O_c(Qb^2))\,\pi_Q(r)
 \]
-uniformly in \(r\), where the error may depend on \(r\). The estimate for the chart size is \(AH+O_c(b^2)\): expanding the square center gives a uniform \(O(1)\) error in radicands measured in physical units, and the pronic correction and integer rounding change the row height by \(O(1)\); the Riemann-sum error of the monotone square-root profile is \(O_c(b^2)\). More directly, the center bias beyond the term \(Hj/2\) is \(O_c(b^2)\) in the unscaled radicand, which gives a uniform \(O_c(b)\) row error by the square-root inequality and \(O_c(b^2)\) total. This relative count is stronger than an additive total-variation bound for rare residues.
+uniformly in \(r\), where the error may depend on \(r\). The estimate for the chart size is \(AH+O_c(b^2)\): beyond the linear term \(Hj/2\), the unscaled radicand has error \(O_c(b^2)\), giving \(O_c(b)\) row error by the square-root inequality. The pronic shift costs at most one per row, and the Riemann-sum error of the monotone square-root profile is \(O_c(b^2)\).
 
 ## Off the echo, the dot-product error is an operator error
 
