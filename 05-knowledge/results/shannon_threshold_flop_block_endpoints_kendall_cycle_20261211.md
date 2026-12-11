@@ -17,9 +17,9 @@ Proof of upper bound: first change both within-row orders to R, without interlea
 
 ## The first genuine cyclic obstruction
 
-Take P=0123, Q=1230, S=2301, T=3012. The strict majority contains the cycle 0<1<2<3<0; the opposite pairs tie. The local bound is 24 and H=26. The true distance is 26; here is a four-word lower-bound certificate. Encode U as 0,1,2,3 and V as 4,5,6,7. The target is 74562301. A length-24 path would use only adjacent swaps decreasing ordinary inversion distance to the target. Starting at 01235674, the only legal improving moves form the chain
-    01235674 -> 01235647 -> 01235467 -> 01234567.
-At the last word the only inversion-decreasing swap would interchange U_3 and V_0, which opens columns of both types and is illegal. So 24 is impossible. Distances have the same parity as the inversion number, hence 26 is optimal. R=0123 realizes the upper bound.
+Take P=0123, Q=1230, S=2301, T=3012. The strict majority contains the cycle 0<1<2<3<0; the opposite pairs tie. The local bound is 24 and H=26. The true distance is 26. Encode U as 0,1,2,3 and V as 4,5,6,7. The start is 01235674, the target 74562301. An inversion-minimal route may swap adjacent x,y only when the target lists x after y. Reject the result if a prefix has both U-only and V-only columns. A search under these two rules gives the exact reachable layer counts
+    1, 3, 9, 12, 12, 8, 7, 5, 5, 3, 2, 1.
+For a replay, start S as the singleton start word; repeatedly take the union, for each word in S, of all valid swaps meeting those two criteria, until the next layer is empty. Only 68 words are visited, and the target would be at layer 24. Distances have the same parity as the inversion number, hence 26 is optimal. R=0123 realizes the upper bound.
 
 Independent full legal-word searches for b=3,4 give 264 and 7392 states. With P fixed to the identity by relabeling, all 216 and 13824 triples Q,S,T attain H. At b=3 all attain L as well. At b=4 exactly six fail L: Q,S,T in any order are the three nonidentity cyclic rotations. This is a finite observation, not a claim that H always holds when majority comparisons cycle.
 
