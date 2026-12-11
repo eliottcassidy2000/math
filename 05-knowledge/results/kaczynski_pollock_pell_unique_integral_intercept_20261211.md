@@ -5,7 +5,7 @@ The [second sharp slope branch](kaczynski_pollock_segre_second_gap_pell_20261211
 The equal-sum/equal-cube identity for the two triples forces the three nonzero linear pair-sum factors to match in one of six possible permutations. Their positive slope lists, before pairing, are
  (x,y,z) = (B²−1,((A+1)/2)²,((A−1)/2)²),
  (P,Q,R) = (B²,B(B+1)/2,B(B−1)/2).
-Write a_i,b_i for paired slopes, g_i=gcd(a_i,b_i), and ε_i=−1 for b_i=P, +1 otherwise. For an integral lift the affine pair-sum intercepts must take the form (a_i/g_i)z_i,(b_i/g_i)z_i with integral z_i. Equality of the two triple sums and the fixed right-hand entry 1 force the two rows
+Write a_i,b_i for paired slopes, g_i=gcd(a_i,b_i), and ε_i=−1 for b_i=P, +1 otherwise. For an integral lift the affine pair-sum intercepts must take the form (a_i/g_i)z_i,(b_i/g_i)z_i with integral z_i. Equality of the two triple sums and the fixed right-hand entry −1 force the two rows
  U_i=(a_i−b_i)/g_i, V_i=ε_i b_i/g_i
 to read U·z=0 and V·z=−2. This gives the necessary D|2 where D=gcd of the 2×2 row minors divided by h=gcd(U_i), as in the seminar note (or extend the primitive row U/h to a unimodular basis).
 
