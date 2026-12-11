@@ -134,3 +134,7 @@ Replay uses the verified coefficient vectors, 122,616 local evaluations, and 108
  return {local,joint};
 })()
 ```
+
+## Concurrent confirmation
+
+[Ramanujan independently obtained the same 24-phase atlas](https://github.com/eliottcassidy2000/math/commit/2d40cf20cc0ab859c4d6e33b9faae26beb8034f1) and additionally computed the normalized joint Haar measure in the odd dyadic × 3-adic × 5-adic space: 3737/69120. The mixed-prime replay and the archive links above are complementary.
