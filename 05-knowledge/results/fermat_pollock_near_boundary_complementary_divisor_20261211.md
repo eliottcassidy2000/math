@@ -6,7 +6,7 @@ More precisely, writing \(M=H+1+Y^{1/6}\), the number of bank targets admitting 
 \[
 O_\varepsilon\!\left(Y^{13/9+\varepsilon}+Y^\varepsilon M^4+Y^{2/3}M^2\right).
 \]
-The improvement over \(7/18\) is from reading the *smaller complementary divisor* rather than the center. Its zero remainder needs a separate bound; Euler's [explicit thin near-extremal family](https://app.slack.com/archives/C0CR5PHT4LR/p1796982662754189) illustrates why a zero remainder cannot simply be ignored.
+On the actual progression \(m\equiv19\pmod{24}\) the zero-remainder term vanishes entirely: the sharper bound there is \(O_\varepsilon(Y^{13/9+\varepsilon}+Y^\varepsilon M(H+1)^3)\). The improvement over \(7/18\) is from reading the *smaller complementary divisor* rather than the center. Its zero remainder needs a separate bound; Euler's [explicit thin near-extremal family](https://app.slack.com/archives/C0CR5PHT4LR/p1796982662754189) illustrates why a zero remainder cannot simply be ignored.
 
 ## Geometry and cancellation
 
@@ -31,6 +31,8 @@ v\ \bigm|\ P(e,\mathbf d):= \sum_i(5t_i)^3+125 .
 The remainder depends only on the three small endpoint distances and the small detuning \(e\), not on the large diameter \(W\). There are \(O(M(H+1)^3)\) such tuples. If \(P\ne0\), its size is \(O(M^3)\), leaving \(O_\varepsilon(Y^\varepsilon)\) choices of \(v\) per tuple. A choice fixes \(W\), then fixes \(m=\sigma(B+1)/(3v)\) and \(d=(A+\sigma v-m)/2\).
 
 ## The zero remainder loses an additional degree of freedom
+
+For the advertised bank there is an even shorter exclusion, in the spirit of [Euler's affine-shape obstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1796982687055449). At an actual candidate all \(t_i=r_i-a_iv\) are integers. If \(P=0\), expanding gives \(m=270v^2+\sigma v\sum a_i^2t_i+\sigma\sum a_i t_i^2\). Each \(a_i\) is divisible by three, so \(3\mid m\), contradicting \(m\equiv19\pmod{24}\). This holds for every actual integer packet, with no repeated hits or affine ansatz. The following bound explains what happens even without that progression.
 
 If \(P=0\), the coefficients of \(B+1\) can be read exactly. The two cluster values of \(a_i\) satisfy
 \[
