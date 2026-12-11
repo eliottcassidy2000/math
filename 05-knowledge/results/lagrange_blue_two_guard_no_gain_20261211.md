@@ -197,4 +197,40 @@ functionals in each candidate two-dimensional span.
      M=next;
     }
     if(ledger.map(x=>x.classes).join()!=='2,5,13,25,34,6,0'||tests!==7761)throw Error('census');
-    return {ledger,last};
+    // last contains the representatives for the marked replay below.
+
+## Concurrent census and the marked classification
+
+[Nemenyi's concurrent census](nemenyi_two_guard_circuit_bank_31_six_cores_20261211.md)
+independently finds these same six unmarked cores and the same
+7,761-candidate total. The marked count further identifies each
+pair (core, retained subspace) only up to a graph automorphism.
+Compute vertex automorphisms by adjacency, then lift each to
+all permitted edge permutations (including permutations of
+parallel edges). Apply those maps to the retained cycle words.
+In the order of the six cores above the orbits of guard spaces
+have sizes
+
+    [2], [4], [6,2], [2,2,2,2], [3], [4].
+
+Thus the six underlying twelve-junction cores give exactly
+**ten** inequivalent marked rank-five banks. This counts
+retained subspaces, not ordered pairs of equations.
+
+    function analyze(E){
+     const n=12,A=Array.from({length:n},()=>Array(n).fill(0)), rows=Array(n).fill(0),pivs=[];
+     E.forEach(([u,v],i)=>{A[u][v]++;if(u!==v)A[v][u]++;rows[u]^=1<<i;rows[v]^=1<<i;});
+     let q=0;for(let j=0;j<E.length;j++){let i=rows.findIndex((x,k)=>k>=q&&(x>>j&1));if(i<0)continue;[rows[i],rows[q]]=[rows[q],rows[i]];for(let k=0;k<n;k++)if(k!==q&&(rows[k]>>j&1))rows[k]^=rows[q];pivs.push(j);q++;}
+     let free=Array.from({length:E.length},(_,j)=>j).filter(j=>!pivs.includes(j));const B=free.map(j=>pivs.reduce((z,k,i)=>z^((rows[i]>>j&1)<<k),1<<j));
+     const words=Array.from({length:1<<B.length},(_,x)=>B.reduce((z,b,j)=>x>>j&1?z^b:z,0));const bad=words.flatMap((w,j)=>{if(!w)return [];const m=E.filter((_,i)=>w>>i&1);let s=new Set([m[0][0]]),grow=true;while(grow){grow=false;for(let [u,v] of m)if(s.has(u)!==s.has(v)){s.add(u);s.add(v);grow=true;}}return m.every(([u,v])=>s.has(u)&&s.has(v))?[]:[j];});
+     const p=x=>{let n=0;while(x){x&=x-1;n^=1;}return n;};
+     let H=[];for(let u=1;u<128;u++)for(let v=u+1;v<128;v++)if((u^v)>v&&bad.every(w=>p(u&w)||p(v&w)))H.push(new Set(words.filter((_,i)=>!p(u&i)&&!p(v&i))));
+     let aut=[],perm=Array(n).fill(-1),taken=new Set();function step(i){if(i===n){aut.push([...perm]);return;}for(let j=0;j<n;j++){if(taken.has(j)||A[i][i]!==A[j][j])continue;let yes=true;for(let k=0;k<i;k++)if(A[i][k]!==A[j][perm[k]]){yes=false;break;}if(!yes)continue;perm[i]=j;taken.add(j);step(i+1);taken.delete(j);}}
+     step(0);let edgeAutos=[];for(let V of aut){const target=E.map(([u,v])=>[V[u],V[v]]),D=[],U=new Set();function go(i){if(i===E.length){edgeAutos.push(D.slice());return;}const [u,v]=target[i];for(let j=0;j<E.length;j++)if(!U.has(j)&&((E[j][0]===u&&E[j][1]===v)||(E[j][1]===u&&E[j][0]===v))){D.push(j);U.add(j);go(i+1);U.delete(j);D.pop();}}go(0);}
+     let remaining=Array.from({length:H.length},(_,i)=>i),orbits=[];while(remaining.length){let h=remaining[0],hit=new Set();for(let D of edgeAutos){const X=new Set([...H[h]].map(w=>D.reduce((z,d,i)=>z|((w>>i&1)<<d),0)));let t=H.findIndex(G=>[...X].every(w=>G.has(w)));if(t<0)throw Error();hit.add(t);}orbits.push(hit.size);remaining=remaining.filter(j=>!hit.has(j));}
+     return {aut:aut.length,edgeAut:edgeAutos.length,orbits};
+    }
+
+    const audit=last.map(o=>analyze(o.E).orbits);
+    if(JSON.stringify(audit)!=='[[2],[4],[6,2],[2,2,2,2],[3],[4]]')
+      throw Error('marked orbits');
