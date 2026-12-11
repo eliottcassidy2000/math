@@ -43,7 +43,14 @@ For the independent geometric benchmark, after a record of height h the first va
 ```
 R_N^iid = Σ_(l≤M_N^iid+1) B_l.
 ```
-Using the IID max envelope, changing the random upper limit to floor(log₂ N) costs at most O(log log N) almost surely. Thus the actual record count is coupled to the partial sums of the fair Bernoulli level sequence up to this deterministic upper limit, with error O((log N)^ε) for every fixed small ε. The strong law, binomial CLT, LIL and Donsker invariance principle then give the claims. The comparison is uniform for all N up to floor(2^J), and floor(log₂ N) takes all integer levels, which also handles the exponential-time path and both LIL signs. A tight error theorem for the record-count mean is not asserted: the almost-sure estimate does not by itself control its expectation at subleading order.
+Using the IID max envelope, changing the random upper limit to floor(log₂ N) costs at most O(log log N) almost surely. Thus the actual record count is coupled to the partial sums of the fair Bernoulli level sequence up to this deterministic upper limit, with error O((log N)^ε) for every fixed small ε. The strong law, binomial CLT, LIL and Donsker invariance principle then give the claims. The comparison is uniform for all N up to floor(2^J), and floor(log₂ N) takes all integer levels, which also handles the exponential-time path and both LIL signs. The moment comparison can also be made quantitative. For every ε>0,
+```
+E R_N = (1/2) log₂ N + O_ε((log N)^ε),
+Var R_N = (1/4) log₂ N + O_ε((log N)^(1/2+ε)).
+```
+Here is the required L² control. Interior disagreements are independent across the epoch couplings. Their count through J has L² norm O(1+J^a) by the expectation and variance bounds for independent indicators. The guard/cap bad-event counts have bounded L² norms, by summing the square roots of their probabilities; we may choose C>8. On the envelope events used in §2, the deterministic loss per contaminated epoch is O(log j), and at most O(log J) epochs can be contaminated by one bad epoch. Thus the contribution of controlled epochs has L² norm O((1+J^a)log²J).
+
+The exceptional envelopes add only bounded L² norm. Put U_j equal to the larger of the two maxima up to 2^(j+1). A lower-prefix failure has probability O(exp(−c j^a)); an upper-prefix failure has probability O(j^−C); and a failure of the old cutoff M_(2^(j−L_j)−1)<k_j costs O(j^(a−D)) by a union bound. Choose D>C+a. The absolute loss in any such epoch is bounded by 2(U_j+1). On U_j≤j+C log₂j, use the deterministic bound O(j) times the bad indicator; above it the excess has L² norm O(j^(−C/2)) by the tail bound P(U_j>j+C log₂j+x)≪j^−C 2^−x. Summing the resulting L² norms over j is finite. This puts the full discrepancy in L² at O_ε(J^ε), taking a<ε. Finally the independent maximum differs from floor(log₂ N) by a uniformly L²-bounded amount by its geometric right tail and double-exponential left tail. The mean follows by Cauchy–Schwarz, and the variance comparison uses |Var(X+Y)−Var(X)|≤2√Var(X)‖Y‖₂+‖Y‖₂² with X binomial. No constant second-order mean term is claimed.
 
 ## 4. Counting ties
 
