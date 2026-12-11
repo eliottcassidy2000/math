@@ -36,9 +36,29 @@ In |k|≤8 the 2–3 gate leaves −8,−6,0, and the 5 gate removes −8. More 
 
 At k=−6, the cubic mod9 and square sum mod3 force four −1 residues and a single zero residue. Write the latter offset as s=3h, and the others as −1+3z with Σz=1−h. Then C≡5−9h mod27. Our target C=23+18m with m≡2 mod3 forces h≡0 mod3, i.e. **s≡0 mod9**. Substituting into Q modulo 9 gives Q≡7, hence Q⋆≡4 mod9. But the 5-gate inventory 1,3,3,3,4 forbids s≡0 mod5; the exceptional offset must be 1,3 or 4 mod5. In particular s=0 is impossible on the old clock even though the 3-adic channel admits it.
 
-The old Q⋆ mod9 phase list is (1,1,4,4,7,4,7,4,4). At 7 the same clock alternates Q⋆=3,5. The even phase allows precisely the two multisets (0,0,1,1,4) and (2,4,4,4,6) at the shifted target moments; the odd phase permits none. Therefore k=−6 requires **n even and n mod9 in {2,3,5,7,8}**, five possible phases out of eighteen. The replay checks these finite gates. It does not assert a joint all-prime lift or actual representations on those five phases.
+The old Q⋆ mod9 phase list is (1,1,4,4,7,4,7,4,4). At 7 the same clock alternates Q⋆=3,5. The even phase allows precisely the two multisets (0,0,1,1,4) and (2,4,4,4,6) at the shifted target moments; the odd phase permits none. Therefore k=−6 requires **n even and n mod9 in {2,3,5,7,8}**, five possible phases out of eighteen. The replay checks these finite gates. The next section lifts them through the five stated primes, not through all primes or to positive integer witnesses.
 
-## 3. An infinite exact shifted family, and why it is off-clock
+## 3. Exact local lifting through five primes
+
+For k=−6 the five phase classes above are actually sufficient for the moment system over each of Z₂, Z₃, Z₅, Z₇, Z₁₃, separately and hence jointly at arbitrary finite depths by CRT. This is not an integral or positive-index witness. The Jacobian of the original moment map is singular at 2 and 3, so the normalized maps below matter.
+
+**At 2.** Choose one odd offset w=−1−2τ, with the other four equal to 2xᵢ and τ=Σxᵢ. Set U=(Q−1)/4 and V=(C+1)/2. The required equations for the xᵢ are F=U and G=V, where
+
+    F = τ+τ²+Σxᵢ²,
+    G = −3τ−6τ²−4τ³+4Σxᵢ³.
+
+Use F and H=(G+3F)/2 instead, since H=−3Σ_(i<j)xᵢxⱼ+2(Σxᵢ³−τ³) is integral. The old clock has Q⋆≡3 mod16, so U≡3 mod4 and V≡3 mod4. The targets (U,(V+3U)/2) are (1,0) mod2, hit by (1,0,0,0). The gradient of F modulo 2 is all ones and the gradient of H is (τ−xᵢ)ᵢ, giving rank two at this point. Therefore it lifts for every old phase.
+
+**At 3.** Write the singleton as 9t and the other offsets as −1+3zᵢ, with Σzᵢ=1−3t. On the allowed Q⋆≡4 mod9 phase, U=(Q−7)/9 and V=(C−5)/27 are 3-adic integers. The two equations become F=U, G=V with
+
+    F = Σzᵢ²+2t+9t²−1,
+    G = Σzᵢ³−Σzᵢ²+27t³−t.
+
+Now G+F≡t mod3, so choose t≡U+V. For each possible required square sum mod3 at Σzᵢ≡1, a nonconstant choice is available: respectively (1,1,2,0), (1,0,0,0), (2,2,0,0) for square sum 0,1,2. Eliminate z₄ using the fixed sum. The derivative of G+F modulo 3 is 1 in t and 0 in each other coordinate. The derivative of F in zᵢ is 2(zᵢ−z₄), nonzero for at least one i. Thus these are genuine nonsingular points of the normalized map. Both this argument and the dyadic argument lift by the usual simple-root version of Hensel's lemma in two selected coordinates, keeping the others fixed.
+
+**At 5,7,13.** Use the residue tuples (1,3,3,3,4), (0,0,1,1,4), and (0,0,1,1,10), respectively. The 7 tuple applies exactly at the even phases; at 13 the old clock always has Q⋆≡4. Each tuple has three distinct residues, giving an invertible three-column Vandermonde minor for the S,Q,C Jacobian at that prime. The 3-adic exceptional slot is marked, and the other primes can be ordered to use any available residue in that slot; CRT then combines these local solutions without removing their marks.
+
+## 4. An infinite exact shifted family, and why it is off-clock
 
 Set s=0, centers 20 and −41/2, and radii A and B/2 with B odd. The offsets are
 
@@ -80,6 +100,7 @@ const row=Array.from({length:5},(_,k)=>residues(5,k,md(23-3*k,5)).join());
 ck(row.join("|")==="00013|00112||00144|13334","five-phase inventory");
 ck(residues(7,4,3).sort().join()==="00114,24446","even phase");
 ck(residues(7,6,4).length===0,"odd phase");
+ck(residues(13,11,1).includes("001110"),"thirteen witness");
 function clock(M){
  let p=2*M,X=4%p,Y=3%p, seen=new Set, seq=[];
  while(!seen.has(X+p*Y)){
@@ -90,7 +111,7 @@ function clock(M){
  }
  return seq;
 }
-for(const [M,s] of [[3,"1,1,1"],[5,"0,0,0"],[7,"3,5,3,5"],[8,"3,3,3,3"],[9,"1,1,4,4,7,4,7,4,4"]])
+for(const [M,s] of [[3,"1,1,1"],[5,"0,0,0"],[7,"3,5,3,5"],[8,"3,3,3,3"],[13,"4,4,4,4,4,4"],[16,"3,3,3,3,3,3,3,3"],[9,"1,1,4,4,7,4,7,4,4"]])
  ck(clock(M).join()===s,"clock");
 const fixed=[[-1n,[-127n,-2n,1n,1n,127n]],[0n,[-114n,-56n,0n,56n,114n]],
  [1n,[-127n,-1n,-1n,2n,127n]],[3n,[-117n,-51n,5n,45n,118n]]];
