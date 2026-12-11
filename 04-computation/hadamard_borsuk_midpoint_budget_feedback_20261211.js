@@ -63,4 +63,9 @@ return {nodes,good,prune,max:String(max),unresolved};
 const small=certify(390000000n,[[[389999000n,390001000n],[47325000n,47335000n],[19745000n,19755000n]]]);
 if(small.unresolved||small.nodes!==1||small.prune!==1)throw Error(JSON.stringify(small));
 console.log({small});
-if(typeof process!=="undefined"&&process.argv.includes("--wide"))console.log(certify());
+if(typeof process!=="undefined"&&process.argv.includes("--wide")){
+ const out=certify();
+ if(out.nodes!==1644655||out.good!==73||out.prune!==822255||
+    out.max!=="-1"||out.unresolved!==0)throw Error(JSON.stringify(out));
+ console.log(out);
+}
