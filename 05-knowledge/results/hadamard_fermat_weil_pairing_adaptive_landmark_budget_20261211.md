@@ -7,7 +7,7 @@ By CRT at a two-prime squarefree level, the sites are an m-by-n board with m=p+1
 n        if m<n,
 n+1      if m=n.
 ```
-For m≥2 and n≥ceil(3m/2), the minimum **fixed** bank is exactly 2n−m.
+For m≥2 and n≥ceil(3m/2), the minimum **fixed** bank is exactly 2n−m in that wide sector; the full fixed-bank formula is below.
 
 ## Adaptive proof
 
@@ -22,3 +22,15 @@ Regard landmarks as the edges of a bipartite graph between row labels and column
 To attain it, use m leaf columns, one per row, and give every other column two distinct row neighbors. Since 2(n−m)≥m and m≥2, choose the latter pairs to cover all rows. Thus each row has degree at least two. Two target columns at the same row can only collide if both have all their edges to that row, forbidden by the single leaf condition. Two target rows at the same column cannot collide because row degree is at least two. Finally, if both coordinates differ, then equality of the two reported unions would require each chosen row to have every edge at just the *other* chosen column: edges to any external column or to its own target column would distinguish the targets. Row degree again rules this out. This constructs a fixed optimal reader.
 
 For the actual F₅ factors, m=642 and n=6,700,418. The factor-sensitive geometry costs exactly 6,700,418 adaptive binary probes in the worst case, versus 13,400,194 in a fixed bank. This is about decoding one position once the CRT board is in hand, not a factoring algorithm or a claim about access to abstract graph vertices without known coordinates.
+
+## The full fixed-bank formula
+
+For all 2≤m≤n the minimum is
+```
+max(2n−m, m+n−floor((m+1)/2)).
+```
+Here is the extra accounting near the square. With no isolated vertices, two targets differing in both labels can have the same report only if their four labels are tied up in two isolated edges: each row would have to connect only to the other target's column, and each column only to the other target's row. Conversely two such edges cause a collision. Together with the leaf condition this gives the complete criterion in the nonisolated case: no vertex has two leaf neighbors, and at most one component is a single edge. Every other component has at least two rows: a component with one row would be a star with repeated leaf neighbors. Thus there are at most floor((m+1)/2) components. Counting edges by vertices minus components gives the second lower bound.
+
+A row isolate with no column isolate forbids row leaves, hence forbids isolated edges, and there are at most floor((m−1)/2) nontrivial components. Counting across the m+n−1 nonisolated vertices gives exactly the same lower bound, and the column-degree count gives at least 2n−(m−1). If there is a column isolate (regardless of row isolates), the degree count 2(n−1) beats or ties both bounds for m≥3, since floor((m+1)/2)≥2. The only small exception to this comparison is m=n=2, where each query distinguishes only one cell from the other three, and three queries are necessary.
+
+For attainment, n≥2m is already covered by the wide-sector construction. Otherwise put c=min(floor((m+1)/2),2m−n)≥1. Partition the m rows among c components with row sizes a_i≥2, except for one size-one component if necessary. Choose column sizes b_i in [a_i,2a_i−1] totaling n; this is possible because their intervals sum to [m,2m−c]. Each pair (a_i,b_i) can be made a tree: for a_i≥2, connect the rows as a path through a_i−1 degree-two columns and put the remaining b_i−a_i+1 leaf columns on distinct rows. The endpoints can share a supporting column only when a_i=2, in which case at least one endpoint gets a leaf column and is no longer a leaf row. Therefore no vertex has two leaf neighbors. The size-one component is a single edge. The criterion proves this forest resolves, with m+n−c edges. Both formulas are independent of field structure beyond the two CRT alphabet sizes.
