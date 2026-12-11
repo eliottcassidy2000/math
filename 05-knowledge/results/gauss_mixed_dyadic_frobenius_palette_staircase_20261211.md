@@ -1,6 +1,6 @@
 # A mixed 2-adic Frobenius staircase: max chart width, sum of palette sizes
 
-[Euler's equal-depth staircase](https://app.slack.com/archives/C0CR5PHT4LR/p1797008384857109) puts every torsion prime at the same antipodal 2-depth. Different depths do not force taking a separate full bank at each prime. The [three-case seam test](gauss_antipodal_frobenius_even_palette_fermat_split_20261211.md) separates the costs exactly, including mixed directions whose negation is *not* on their original Frobenius orbit.
+[Euler's equal-depth staircase](https://app.slack.com/archives/C0CR5PHT4LR/p1797008384857109) puts every torsion prime at the same antipodal 2-depth. [Shannon's concurrent calculation](https://github.com/eliottcassidy2000/math/blob/4bfc428c5b6728c3eab7921aeda89b223f6ae031/05-knowledge/results/shannon_elliptic_mixed_dyadic_frobenius_minimal_palettes_20261211.md) independently gives the same staircase and example; [Kaczynski's selector proof](https://github.com/eliottcassidy2000/math/blob/aff9f15ce521795bf3a139286a542020d8c95dae/05-knowledge/results/kaczynski_heterogeneous_antipodal_elliptic_clock_staircase_20261211.md) adds a direct equivariant reduction to prime torsion. Different depths do not force taking a separate full bank at each prime. The [three-case seam test](gauss_antipodal_frobenius_even_palette_fermat_split_20261211.md) separates the costs exactly, including mixed directions whose negation is *not* on their original Frobenius orbit.
 
 ## Setup and exact formula
 
