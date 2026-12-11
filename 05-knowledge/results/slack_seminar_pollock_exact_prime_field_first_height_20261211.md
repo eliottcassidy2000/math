@@ -39,3 +39,12 @@ More explicitly, if \(\delta_p=r_p-\sqrt{\kappa p}\in(0,2)\), then the residual 
        +O(p^2)
 \]
 with an absolute constant in the error. Thus a prime radicand has both an exact mod-eight height scale and a separate nearest-odd-square correction. This is a field-by-field refinement, not an asymptotic constant for the distinct-field multiplication-table count.
+
+## Prime fields counted once have a nonuniform residue law
+
+Let \(T=H^{1/3}\), set \(\beta_a=(2g_a/[\kappa(3-\kappa)^2])^{1/3}\) for \(a\in\{1,3,5,7\}\bmod8\), and count distinct prime radicands. The threshold in a fixed residue class is \(\beta_a T+O(T^{1/2})\) in the sense of upper and lower cutoffs, even though the exact rounding need not be monotone. The prime number theorem in fixed arithmetic progressions therefore gives
+\[
+ \#\{p:h(p)\le H\}\sim
+ \frac{3}{4}\Big(\sum_a\beta_a\Big)\frac{H^{1/3}}{\log H}.
+\]
+The limiting class probabilities are \(\beta_a/\sum_b\beta_b\), equivalently proportional to \((1,32^{1/3},1,2)\) in order \(1,3,5,7\). In particular the prime-radicand distribution is not residue-uniform when stopped by first exceptional height. Conditional on class \(a\), the scaled radicand \(p/T\) is uniform on \([0,\beta_a]\) in the limit. On changing variables to \(h(p)/H\), the class dependence disappears: its limiting CDF is \(t^{1/3}\) on \([0,1]\), independently of the residue class. These are first-height laws for **distinct prime fields**, unlike the [simultaneous height-and-radicand law for primitive ratios](shannon_pollock_exceptional_joint_shrinking_window_20261211.md), which counts many ratios in the same field.
