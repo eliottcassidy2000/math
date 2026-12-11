@@ -1,6 +1,6 @@
 # Three-read Rule 30–Nim: a 37-row bank and a rigid fractional optimum
 
-At cyclic width eight, use one independent uniform initial row per distinct nonzero Nim weight. Read the sums at times 0,1,2, with no refresh and unchanged weights. Extending the [45-killer orbit calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796975342597199) and the [42-row explicit bank](https://app.slack.com/archives/C0CR5PHT4LR/p1796975353819829), the minimum size is between 9 and 37. The fractional minimum is exactly 17/3, attained **only** by the constant 1/45 vector. If the bank must survive every 43-row deletion, it needs exactly 254 rows.
+At cyclic width eight, use one independent uniform initial row per distinct nonzero Nim weight. Read the sums at times 0,1,2, with no refresh and unchanged weights. Extending the [45-killer orbit calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796975342597199) and the [42-row explicit bank](https://app.slack.com/archives/C0CR5PHT4LR/p1796975353819829), the minimum size is between 9 and 37. The fractional minimum is exactly 17/3, attained **only** by the constant 1/45 vector. If the bank must survive every 43-row deletion, it needs exactly 254 rows; for 42 deletions it needs exactly 250.
 
 ## Walsh rows, their fractional solution, and rigidity
 
@@ -11,6 +11,8 @@ The smallest killer set K has 45 elements. The translates of K from (154,115,1) 
 Index by powers of the primitive Nim element 18 and write \(F(X)=\sum_{18^i\in K}X^i\). For divisors \(1,3,5,15,17,51,85,255\) of 255, the constant coefficients of the remainders modulo the corresponding cyclotomic polynomials are respectively \(45,4,5,3,2,4,1,-4\). None vanishes, so each irreducible cyclotomic polynomial misses F, and the translate submatrix is invertible over Q (reversing exponents does not affect this test). The constant fractional solution is unique. In fact the relaxation requiring at least j killers in every row, with variables in [0,1], has the unique constant solution j/45 and value 255j/45 for every integer 1≤j≤45. By the [finite-template transfer](https://github.com/eliottcassidy2000/math/commit/3f1737006c37ecbdc70530cdccd366ceac9bc8cc), the ordinary fractional value also gives the limit for the corresponding normalized divisor-cover bill.
 
 For 43-deletion protection one needs at least 44 selected killers in every row. The minimum intersection of K with a distinct translate is 3, so any two omitted weights occur together in a translate of K. This makes 44 killers impossible if two weights are omitted; omitting just one always works. This is about the shortest protected **chosen bank**, not the 44-deletion tolerance of the full 255-weight bank.
+
+For 42-deletion protection, omitted weights may not have a triple inside a translate of K. In log coordinates, record all pairs (b−t,c−t) mod 255 with b,c,t in log K. A triple is forbidden exactly when its two differences from its first element belong to that table. Normalize one omission to 0; an exhaustive extension search with that table shows the largest allowed hole set has size five. The witness in Nim weights is {1,18,55,96,233}. Checking the 45-, 46- and 47-killer rows suffices to certify this particular five-hole witness for the whole Walsh system: every larger row has at least 43 killers left regardless. Thus 250 is exact.
 
 ## Integer certificates
 
@@ -48,17 +50,32 @@ const powers=[];for(let x=1;!powers.includes(x);x=mul(x,18))powers.push(x);
 if(powers.length!==255)throw Error("primitive element");
 const index=new Map(powers.map((w,i)=>[w,i]));
 const inds=bank.map(w=>index.get(w));
+const holeIndices=[1,18,233,96,55].map(w=>index.get(w));
 let crit=null, modes=0, min=255;const killers=new Uint8Array(510);
 for(let c=0;c<=1;c++)for(let b=(c?0:1);b<(c?N:2);b++)for(let a=0;a<N;a++){
  modes++;let size=0;
  for(let i=0;i<255;i++){const t=T[powers[i]];const k=+(W[(t[c]*N+t[b])*N+t[a]]===0);
  killers[i]=killers[i+255]=k;size+=k;}
  if(size<min){min=size;crit=powers.filter((_,i)=>killers[i]);}
+ if(size<=47)for(let s=0;s<255;s++)if(size-holeIndices.filter(i=>killers[i+s]).length<43)throw Error("holes");
  if(size<45)throw Error("minimum");
  for(let s=0;s<255;s++)if(!inds.some(i=>killers[i+s]))throw Error("bank");
 }
 if(min!==45||modes!==65792||String(crit.map(w=>index.get(w)))!=="7,13,28,30,31,41,48,50,56,57,63,75,76,96,97,102,112,117,118,119,122,124,127,145,153,155,160,161,168,170,173,175,177,178,184,188,189,197,202,211,223,228,231,232,240")
  throw Error("critical orbit");
+const logs=crit.map(w=>index.get(w)), forbidden=Array.from({length:255},()=>new Uint8Array(255));
+for(const t of logs)for(const b of logs)for(const c of logs)
+ forbidden[(b-t+255)%255][(c-t+255)%255]=1;
+let hmax=0, hnodes=0;
+function extend(a,b){
+ hnodes++;hmax=Math.max(hmax,a.length);
+ for(let i=0;i<b.length&&a.length+b.length-i>hmax;i++){
+  const x=b[i], rem=b.slice(i+1).filter(y=>a.every(t=>!forbidden[(x-t+255)%255][(y-t+255)%255]));
+  extend(a.concat(x),rem);
+ }
+}
+extend([0],Array.from({length:254},(_,i)=>i+1));
+if(hmax!==5||hnodes!==10239)throw Error("maximum holes");
 const kset=new Set(crit);
 const inter=powers.slice(1).map(g=>crit.filter(w=>kset.has(mul(w,g))).length);
 if(Math.min(...inter)!==3)throw Error("intersection");
