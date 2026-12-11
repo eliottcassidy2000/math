@@ -70,3 +70,5 @@ for(const H of [[[4,0],[6,0],[1,3],[3,2]],[[6,0],[15,0],[1,5],[4,1]],[[8,0],[12,
 }
 console.log({cases});
 ```
+
+**Concurrent refinement.** [Lagrange's overload-repair argument](lagrange_pair_read_rounding_half_sensor_bound_20261211.md) gives the stronger general numerical rounding guarantee of fewer than (n) reads, and at even distances at most (lfloor(n-1)/2floor) above the rounded fractional optimum. The sparse-support bound above is an independent proof via a single fractional vertex. The [leaf-corona example](tournament_dictionary_odd_cycle_leaf_pair_panel_period_four_20261211.md) resolves the first pair-only period question with exact period four.
