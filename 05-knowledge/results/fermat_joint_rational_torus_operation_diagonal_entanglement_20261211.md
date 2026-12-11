@@ -1,6 +1,6 @@
 # Joint fixed Artin gates on the operation diagonal: independent roots, entangled triggers
 
-**Proved** on the entire family v_5(x²+1)=1 for any fixed list of odd prime-power depths. Includes rational full two-primary order and the distinction between the signed and actual torus two-primary tests. No control of growing exclusions and no assertion about the infinite Artin conjecture or an analytic shtuka chart.
+**Proved** on the entire family v_5(x²+1)=1 for any fixed list of odd prime-power depths. Includes rational full two-primary order and the distinction between the signed and actual torus two-primary tests. Also a natural density for squarefree odd indices. No control of growing first-power exclusions and no analytic shtuka assertion.
 
 This combines [the diagonal torus character correction](fermat_diagonal_operation_torus_quadratic_entanglement_20261211.md) with the two-root mechanism in [Nemenyi's joint (2,2) sieve with rational 10](https://github.com/eliottcassidy2000/math/commit/1ca130c9130ecc217e5e742a2831db61f4864ef9). The rational base here is instead M=x²+1. Its quadratic character can switch off the trigger altogether. This is a finite instance of the character-sum approach of [Lenstra, Moree and Stevenhagen](https://arxiv.org/abs/1112.4816).
 
@@ -49,6 +49,14 @@ Finally multiply by (1−H)/2 for the rational full two-primary gate and average
     actual torus: [3(U(1)−U(H))−U(J)+U(JH)]/8.
 
 No limit over the list of odd depths is taken. The prime-5 examples distinguish independence of the radical translations from independence of the residue-class conditions: the former holds exactly, even when the latter fails maximally.
+
+## Squarefree odd parts: this infinite tail closes
+
+Set q_l=l² for every odd l. The two joint densities above converge and give natural densities for both indices to have squarefree odd parts. This transfers [Erdős's square-loss argument for x=2 and rational 10](https://github.com/eliottcassidy2000/math/blob/e0744612092c32c637af06ebc8d6e26b0be617e6), retaining the quadratic corrections for rational M and variable x.
+
+For p<=X and l>Y, a missing exclusion implies p=+1 or −1 mod l² with l<=sqrt(X+1). For l<=X^(1/4), [Brun–Titchmarsh](https://ora.ox.ac.uk/objects/uuid%3Af34a2af4-c36d-4f9b-bad7-016a7a989203/files/m22685a8edf2e5142a452f7a8fd0f6ea3#page=2) gives O(X/(phi(l²)log X)) per progression, hence O(X/(Y log X)) in total. Above X^(1/4), integer counts suffice and give O(X^(3/4)+sqrt X). Divide by pi(X) and send Y to infinity. For the limiting formula use the same factors B for any odd conductor (all its odd divisors are eventually included); even conductors still give zero. The products converge absolutely, with tails O(sum_{l>Y}l^(-4)).
+
+The limiting density is positive: conditional odd survival exceeds the positive product of (1−1/l²)^2, and H=delta=−1 independently has density 1/4. For x=2 the signed and actual limits are both about 0.240697; for x=3 they are about 0.239741 and 0.360089 respectively (primes through 7000 suffice for the shown decimals). The argument says nothing about the first-power Artin sieve.
 
 ## Replay
 
