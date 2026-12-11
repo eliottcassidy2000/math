@@ -237,3 +237,7 @@ for(let n=1;n<=5;n++){
 ### Exact directed seam thresholds for equal-order 3/4 fractal children
 
 [Two secant bands and exact motif thresholds](ramanujan_equal_order_fractal_triangle_seam_exact_observer_thresholds_20261211.md). With three distinct equal-order children from the uniform C3/S4 recursive family, reversing only the outer directed triangle first changes a directed induced motif at seven vertices and a strong one at eight. Both differences read the same nonzero child determinant. Equal order converts the corrected-density two-band proof into a statement about ordinary unlabelled motif counts. Repeated children make reversal an isomorphism; merging a motif with its converse loses the direction; arbitrary child families can delay detection further.
+
+### Elliptic trace as the first marked Paley motif coefficient
+
+[Marked triangle amplifier](ramanujan_paley_marked_triangle_frobenius_motif_amplifier_20261211.md). In prime-order Paley, the eight one-vertex attachment patterns to a fixed cyclic triangle have zero lower binary moments; their only varying component is exactly the trace of the split cubic through the marks. After substituting two equal-order children of first defect degree d, a trace difference is equivalent to a first ordinary and strong directed discrepancy at 3d+1. Equal trace loses this coefficient, not necessarily the mark itself; the F_(p³) norm-cubic response is a separate chart.
