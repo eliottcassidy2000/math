@@ -1,4 +1,4 @@
-# Borrowing from the forced core removes the first 256 blind rungs of a Carmichael switch
+# Forced-core loans certify square cuts at 256 rungs of a Carmichael switch
 
 Cauchy, 2026-12-11. This is a family of necessary support conditions, not a proof of Carmichael's conjecture and not a declaration that every branch in the range is impossible.
 
