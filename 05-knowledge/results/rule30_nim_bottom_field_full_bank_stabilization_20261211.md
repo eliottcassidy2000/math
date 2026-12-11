@@ -159,3 +159,42 @@ if(JSON.stringify(result.hist)!==JSON.stringify({7:[0,165],8:[0,615],9:[0,15]}) 
  throw Error("stabilization replay");
 console.log(result);
 ```
+
+## Addendum: the width-four end of the tower
+
+The direct Walsh theorem also gives the exact deletion frontier on independent four-bit rows, where the local good family is strictly larger. The entire width-four monotone family has 150,345,45 inclusion-minimal banks on 6,7,8 weights. With 0,1,2,3 fixed deletions, the minimum physical row counts are **6,9,13,15**, with 150,35,45,1 optimal banks respectively. Four deletions fail even if all fifteen weights are installed. This is a rectangular multirow model and need not fit a four-by-four square.
+
+The standalone check below makes the distinction explicit. For each nonconstant joint Walsh mode mark the set of weights retaining it and all its subbanks; then compute deletion distance by shortest paths up this monotone family. It uses the exact width-four Nim basis, no extrapolation from width eight. For example the nine weights {1,2,3,4,6,7,9,11,14} handle any one deletion at width four, though no nine weights handle one deletion at width eight. The two smallest erasure thresholds strictly increase as widths grow; the thresholds at two and three deletions do not.
+
+```js
+const a=(function(){
+function nim(a,b,n=4){if(n===1)return a&b;let h=n>>1,m=(1<<h)-1,A=a&m,B=a>>h,C=b&m,D=b>>h;
+let bd=nim(B,D,h);return (nim(A,C,h)^nim(1<<(h-1),bd,h))|((nim(A,D,h)^nim(B,C,h)^bd)<<h);}
+const N4=16,N=N4, by=Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>nim(i,j)));
+const parity=x=>{x^=x>>4;x^=x>>2;x^=x>>1;return x&1;};
+const R=x=>(((x<<1)|(x>>3))&15)^(x|((x>>1)|((x&1)<<3)));
+const bad=Array.from({length:N},(_,b)=>{let v=Int16Array.from({length:N},(_,x)=>parity(b&R(x))?-1:1);
+ for(let j=1;j<N;j*=2)for(let i=0;i<N;i+=2*j)for(let k=i;k<i+j;k++){let x=v[k],y=v[k+j];v[k]=x+y;v[k+j]=x-y;}
+ return v;});
+const pairs=[];for(let b=1;b<N;b++)for(let a=0;a<N;a++)pairs.push([a,b]);
+const trans=by.map(v=>Array.from({length:N},(_,x)=>{let t=0;for(let k=0;k<4;k++)t|=parity(x&v[1<<k])<<k;return t;}));
+
+
+const badSets=new Uint8Array(32768);
+function mark(s){if(badSets[s])return;badSets[s]=1;for(let q=s;q;q&=q-1)mark(s^(q&-q));}
+for(const [a,b] of pairs){let s=0;for(let w=1;w<=15;w++)if(bad[trans[w][b]][trans[w][a]])s|=1<<(w-1);mark(s);}
+const H={},all={};for(let s=1;s<32768;s++)if(!badSets[s]){const z=s.toString(2).replaceAll("0","").length;all[z]=(all[z]??0)+1;
+let min=true;for(let q=s;q;q&=q-1)if(!badSets[s^(q&-q)]){min=false;break;}if(min)H[z]=(H[z]??0)+1;}
+const d=new Uint8Array(32768), frontier=[];
+for(let s=1;s<32768;s++)if(!badSets[s]){
+ let r=16;for(let q=s;q;q&=q-1)r=Math.min(r,1+d[s^(q&-q)]);d[s]=r;
+ const k=s.toString(2).replaceAll("0","").length,W=Array.from({length:15},(_,i)=>i+1).filter(i=>s>>(i-1)&1);
+ for(let e=0;e<r;e++){const t=frontier[e];if(!t||t.k>k)frontier[e]={k,count:1,W};else if(t.k===k)t.count++;}
+}
+return {H,all,frontier};
+})();
+if(JSON.stringify(a.H)!==JSON.stringify({6:150,7:345,8:45}) ||
+ a.frontier.map(t=>t.k).join()!=="6,9,13,15" ||
+ a.frontier.map(t=>t.count).join()!=="150,35,45,1")throw Error("width four");
+console.log(a);
+```
