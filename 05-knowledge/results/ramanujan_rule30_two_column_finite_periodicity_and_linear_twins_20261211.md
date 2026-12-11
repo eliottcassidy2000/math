@@ -4,6 +4,8 @@
 
 ## Finite horizon for a common period
 
+For Rule 30 this finite bound was also obtained independently by [Heraclitus's stronger rim decoder](rule30_two_spatial_columns_finite_rim_decoder_20261211.md); [Euler gave a lag formulation](https://app.slack.com/archives/C0CR5PHT4LR/p1796978178862039), relating the inverse mechanism to [Jen's work](https://www.sciencedirect.com/science/article/pii/016727899090169P). The bound here is shared for all four rules; the linear classification and two-trace seed uniqueness are separate.
+
 Let the leftmost initial occupied site be \(\ell\), choose two fixed sites \(a<b\), set \(w=b-a-1\), and let \(P\ge1\). Say a column is \(P\)-periodic on an integer interval when its entries at \(s\) and \(s+P\) agree whenever both are inside the interval. If \(T\ge\max(0,\ell-a)\), the two columns **cannot both be \(P\)-periodic on \([T,E]\)** when
 \[
                     E\ \ge\ a-\ell+2T+2^{\,w+1}P .
