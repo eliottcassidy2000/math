@@ -43,3 +43,30 @@ $$
  \frac{2(2^{3/2}-1)}{3\sqrt{2\pi\varphi(q)}}\,Z^{3/2}\sqrt{\log Z}.
 $$
 The extra square-root logarithm in the moving-conductor ensemble and the fixed-pair bound $O_{q,d}(Z^{3/2})$ describe different quantifiers. It is impossible to assign a single constant depending just on $q$ to the latter uniformly over all $d$. [Fixed-pair profile and its constants](SPECTRAL-AREA.md)
+
+## One exceptional character and three ranges of averaging
+
+**PROVED unconditionally.** The Brownian theorem for the centered cost holds throughout $\log Z=o(\sqrt{\log X})$. The one possible exceptional real character has too little influence on any fixed moment of this diffuse prime sum to affect the limit.
+
+Fix a moment order $k$. The products $D_S$ of at most $k$ active primes satisfy $qD_S\le q(2Z)^k=\exp(o(\sqrt{\log X}))$. The classical uniform prime number theorem with one possible exceptional primitive character gives $|\widehat P(S)|\ll_q\exp(-c\sqrt{\log X})$ for all but at most one *nonempty* subset $S$ among these products (shrinking $c>0$ absorbs logarithms). Indeed the character expansion for a fixed progression uses the factors of conductor dividing $q$, disjoint from all active prime factors. The ramified part outside $q$ of the sole exceptional primitive conductor determines $S$ uniquely. An exceptional primitive character of conductor dividing $q$ contributes to no nonempty $S$. This follows equally by the progression form of the uniform theorem: summing over up to $q D_S=\exp(o(\sqrt{\log X}))$ classes absorbs this factor in the exponential saving. [Landau–Page theorem and the uniform PNT, §3](https://w3.impa.br/~goncalves/NotesDavenport.pdf)
+
+For $Y=\sum a_p\varepsilon_p$ with bounded squared norm, the absolute coefficient of a specified nonempty sign monomial $S$ in $Y^k$ is
+$$
+ \left|\mathbb E_U[Y^k\prod_{p\in S}\varepsilon_p]\right|
+ \ll_k \max_p|a_p|\,\Big(\sum_p a_p^2\Big)^{(k-1)/2}.
+$$
+Condition on all signs except one $p\in S$. The difference of the two $k$th powers is at most $2k|a_p|(|Y-a_p\varepsilon_p|+|a_p|)^{k-1}$. Independent Rademacher moments, or expansion and pairing at the next even order, give the stated bound. This one exceptional term hence vanishes in the finite-dimensional limits because the largest jump tends to zero. The sum of errors from the other monomials is at most $\exp(-c\sqrt{\log X})(\sum|a_p|)^k=o(1)$. For tightness on a variance interval of length $u$, the exceptional fourth coefficient is also bounded simply by $\mathbb E_U Y^4\le3u^2$; the ordinary errors total $o(u^2)$. This gives precisely the fourth-increment bound needed above. Under cited Dirichlet GRH the identical argument without an exceptional term works for all $\log Z=o(\log X)$, since every fixed-order product then has conductor $X^{o(1)}$ and the bias per nontrivial monomial is $X^{-1/2+o(1)}$.
+
+**PROVED unconditionally for the centered part on polynomial bands.** Fix $\delta>0$ and $C<\infty$. If $X^\delta\le Z\le CX$, then
+$$
+ \mathbb E_d\int_Z^{2Z}|B_q(t)-\mu_d(t)|\,dt
+ \ll_{\delta,C,q,\epsilon} Z^{3/2+\epsilon}.
+$$
+For first powers the quadratic large sieve, extended to all odd squarefree conductors $d\le 2X$ by positivity, bounds the sum over $d$ of the squared prefix by
+$$
+ \ll_\eta (XZ)^\eta(X+Z)
+              \sum_{\substack{p\le t\\p\equiv1(q)}}(\log p)^2.
+$$
+The estimate here uses $(p/d)$ directly. Divide by the $\asymp_q X/\log X$ sampled conductors, use the fixed-modulus prime number theorem, Cauchy–Schwarz, and integrate over a band of length $Z$. Absorb logarithms and $(XZ)^\eta$ by choosing $\eta$ small compared with $\delta\epsilon$. Higher powers cost $O(Z^{1/3}\log(2Z))$ per prefix as before. When $d\le2Z$ the possible ramified even powers add at most $O(\log(2Z))$ per prefix, harmless in this estimate; the first-power character is already zero at $p=d$. By Markov's inequality, using the mean estimate with a smaller epsilon, the corresponding bound with any fixed $\epsilon>0$ holds for all but an $O(Z^{-\epsilon/2})$ fraction of these prime conductors. Adding the deterministic base-clock debt gives the same statement for the actual excess over that debt. [Heath-Brown, *A mean value estimate for real character sums*](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/72/3/108575/a-mean-value-estimate-for-real-character-sums)
+
+This last theorem asks for a cost bound and does not assert the Brownian law on a polynomial band. The diffuse one-character argument above proves the law on the indicated smaller range.
