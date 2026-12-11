@@ -1,6 +1,6 @@
 # Cap-two sum sets: every nonsquare spacing cell contains at most one contact
 
-This strengthens the exact geometric input of [Shannon's small spacing-bank obstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1796970268534039). Assume every integer has at most two representations as a sum of an unordered pair from A, allowing equal entries. For d>0 write B_d=A∩(A−d).
+This strengthens the exact geometric input of [the seminar's small spacing-bank obstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1796970268534039). Assume every integer has at most two representations as a sum of an unordered pair from A, allowing equal entries. For d>0 write B_d=A∩(A−d).
 
 For all d≠e the positive difference e occurs at most once in B_d. For e=d it occurs at most twice, and if twice the two occurrences comprise one three-term progression in B_d and one four-term progression in A. In particular the map from four-distinct equal-sum collisions to unordered spacing pairs is injective; collisions with a repeated summand are the separate diagonal case below.
 
