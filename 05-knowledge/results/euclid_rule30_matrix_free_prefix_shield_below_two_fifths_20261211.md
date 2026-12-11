@@ -1,8 +1,8 @@
 # A matrix-free Rule 30 prefix shield below two-fifths
 
-2026-12-11. Builds on [Littlewood’s forward prefix reader](https://github.com/eliottcassidy2000/math/commit/8ad27ebbbe4abb46274a1441df54629403221a6d) and independently meets [Shannon’s finite-suffix block construction](https://github.com/eliottcassidy2000/math/commit/065c826774f5453004f62bd3234ad1a9756d18c7). The new computation replaces both repeated suffix enumeration and an explicit transition matrix. It certifies a speed at most **0.399855** with twelve-layer blocks, compared with the previous eight-layer 0.415933 certificate.
+2026-12-11. Builds on [Littlewood’s forward prefix reader](https://github.com/eliottcassidy2000/math/commit/8ad27ebbbe4abb46274a1441df54629403221a6d) and independently meets [Shannon’s finite-suffix block construction](https://github.com/eliottcassidy2000/math/commit/065c826774f5453004f62bd3234ad1a9756d18c7). The new computation replaces both repeated suffix enumeration and an explicit transition matrix. It certifies a speed at most **0.396641** with thirteen-layer blocks (and 0.399855 with twelve), compared with the previous eight-layer 0.415933 certificate.
 
-For a fixed cut in an i.i.d. fair input, the guaranteed boundary retreats leftward at asymptotic limsup speed at most 0.399855 almost surely, simultaneously against every replacement of the right suffix. Consequently the zero-error forward prefix reader computes n consecutive bits at time T, for n>=2T, in at most **n+1.399855 T+O(1)** expected queries. This is a certified upper bound, not the actual propagation speed, an optimal query lower bound, or a claim about the single-seed center.
+For a fixed cut in an i.i.d. fair input, the guaranteed boundary retreats leftward at asymptotic limsup speed at most 0.396641 almost surely, simultaneously against every replacement of the right suffix. Consequently the zero-error forward prefix reader computes n consecutive bits at time T, for n>=2T, in at most **n+1.396641 T+O(1)** expected queries. This is a certified upper bound, not the actual propagation speed, an optimal query lower bound, or a claim about the single-seed center.
 
 ## Capped exact block map and small state
 
@@ -17,7 +17,7 @@ The retained k bits can be computed from the old L packed bits by evolving with 
 1. Write the local q-step output as the XOR of its leftmost pivot with g of the remaining 2q ancestors. Build the truth table of g once. To test constancy when each successive rightmost bit is unread, fold the table in half along that coordinate: equal entries retain their common symbol, and unequal entries become the symbol 2 for ambiguity. After j folds the table entry at the known low prefix is exactly the answer to the j-unread-input constancy test. Use the q folded tables to compute the first unstable output and the retained suffix for each of the 2^L old words.
 2. For a bounded state potential H, tabulate D+H(next) for each full old word. All words compatible with a fixed old retained suffix form one aligned interval of integers (the suffix occupies high bits). Range sums of that single table give every expected reward-plus-potential, without constructing transition probabilities or repeating completions for each state. This costs O(q*4^q) simple operations for the truth-table and boundary construction, and O(4^q) per potential check.
 
-The certificate checks E[D+H(next)−H(current) | current] <= q*0.399855 on all 4095 states. The proposed H is four iterations of expected cumulative reward with centering and integer rounding, but only the final exact inequalities are used. Summing them telescopes the potential for the expectation. Subtracting conditional means gives bounded martingale differences, so the same bound holds almost surely in limsup (e.g. Azuma and Borel–Cantelli) for a fixed cut. A final block of fewer than q layers changes neither claim.
+The certificate checks E[D+H(next)−H(current) | current] <= q*0.396641 on all 8191 states of the q=13 bank. The proposed H is four iterations of expected cumulative reward with centering and integer rounding, but only the final exact inequalities are used. Summing them telescopes the potential for the expectation. Subtracting conditional means gives bounded martingale differences, so the same bound holds almost surely in limsup (e.g. Azuma and Borel–Cantelli) for a fixed cut. A final block of fewer than q layers changes neither claim.
 
 For the query bound start with input through R=n, and increase R one bit at a time until the composed boundary is beyond n. On one underlying input the same boundary map is monotone in R. Failure at R=n+j means the retreat from that cut is >j. Under the fair input law the retreat has identical distribution at each deterministic R. Thus the distribution of the number of extra queries matches the retreat's tails. The first prefix costs n+T queries and expected extra queries are bounded by the telescope. No query outside the causal input interval is made: at time s before a q-block the suffix floor in original coordinates is at least R+2−2(s+q), within the available input when n>=2T.
 
@@ -70,6 +70,6 @@ function fast(q,steps=4,SCALE=1000000){
  }
  return Number(bound);
 }
-for(const [q,want] of [[8,415933],[10,407207],[11,403339],[12,399855]])
+for(const [q,want] of [[8,415933],[10,407207],[11,403339],[12,399855],[13,396641]])
  if(fast(q)!==want)throw Error("certificate mismatch");
 ```
