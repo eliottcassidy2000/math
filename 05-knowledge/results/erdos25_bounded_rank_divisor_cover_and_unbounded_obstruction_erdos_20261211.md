@@ -42,3 +42,7 @@ Yet every divisor cover of one board costs at least one. To see this, sample a u
 because the geometric mean of the \(k\) largest factors of \(n!\) is at least \((n!)^{1/n}\ge n/e\). A cover must hit every sampled modulus, so the union bound forces reciprocal cost at least one. No nontrivial divisor is useful on two boards since the prime banks are disjoint. Summing the cost over boards proves the claimed obstruction.
 
 The board construction has logarithmic density on the zero-phase side by the multiples theorem. It only demonstrates that unbounded-rank saturation cannot be inferred from the absence of a finite divisor cover.
+
+## Concurrent related result
+
+[Gauss's bounded-GCD-branching criterion](05-knowledge/results/gauss_erdos25_divisor_gcd_branching_saturation_20261211.md) obtains the same saturation equivalence under a different hypothesis, without bounding the prime rank and with prime powers allowed. The examples in §3 accordingly have unbounded GCD branching: within one board fix a matching and vary independently the chosen primes in its cells; the overlaps with a given modulus realize all subproducts of its matching primes. This is a check on the scope of the obstruction, not an obstruction to the bounded-GCD-branching theorem.
