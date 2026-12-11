@@ -2,6 +2,8 @@
 
 [Euclid's mod-5 endpoint obstruction](https://github.com/eliottcassidy2000/math/commit/27f7cda3335cdec26ec179217134e09173a2ab3b) persists, but no new global obstruction appears at higher depth. For every d≥2, a≥1, b≥1, the lower count ranges over exactly the odd classes of Z/(2^d 3^a 5^b) except classes 5 or 19 modulo 20. The upper count misses precisely 7 or 1 modulo 20. Choosing either endpoint again gives every odd residue at arbitrarily large orders.
 
+Euclid independently obtained the same [all-depth dichotomy and square-fold census](https://github.com/eliottcassidy2000/math/commit/120dad6a2c5dd86ab5071a484d194b4c3f0f75b2) in the concurrent pass. The two computations use different certificates for the chart table.
+
 The more detailed local result is that **16 of the 20 charts lift regularly and four are square folds**. Every fold shares its mod-20 class with a regular chart. Thus the quadratic obstructions really occur within marked charts but disappear under endpoint/phase selection. This is a modular synthesis theorem for the fixed alternating family, not exact realization of every odd integer.
 
 ## Five-adic chart calculation
