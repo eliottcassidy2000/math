@@ -39,6 +39,24 @@ At \(p=1\) the bracket tends to \(1/2\). For the upper error take any fixed \(p<
 
 The typical number of empty binary slots at the original density is about \(3b/4\), which would suggest a different exponent if substituted naively. The error average instead tilts the occupancy toward half full; that tilt is what makes the binary contribution exactly \(b\log2\).
 
+## Dense budgets: the conditional height threshold does not fluctuate with the binary pattern
+
+Suppose \(d/k\to1\), \(b/k\to\zeta<2\), and \(s/k\to\gamma\ge0\). The leading mixed threshold is exactly
+\[
+ \gamma\log3+\zeta\log2=\log(4/3).
+\]
+Above it the minimum-address decoder succeeds with probability tending to one; below it every decoder succeeds with probability tending to zero. Hypergeometric concentration gives \(K/k\to 1-\zeta/2>0\) and \(D/K\to1\) in probability. For the lower side, there are \(\exp(K\log4+o(K))\) equiprobable residual histories and only \(3^{k+s}\) residues, so the optimal conditional success tends to zero. For the upper side use the uniform tightness of the [dense reverse normalized height](hadamard_syracuse_supercritical_reverse_perpetuity_20261211.md) of the residual history.
+
+More precisely define the available log capacity
+\[
+ \Delta=(k+s)\log3-(k+d-1-b)\log2 .
+\]
+For **every** binary pattern, one has the exact identity
+\[
+ (K+s+b-Q)\log3-(K+D-1)\log2=\Delta .
+\]
+Thus the height decoder in the residual problem compares its normalized address to \(e^\Delta\), with no random centering correction from the occupancy count. If \(\Delta\to u\) is bounded and \(e^u\) is a continuity point of the density-one reverse perpetuity, its distribution function at \(e^u\) is a limiting lower bound for mixed-read success. This says what the height-based decoder guarantees at a constant capacity offset; it does not identify the actual success there. The identity is an exact information-budget relation, distinct from approximating \(Q\) by its mean.
+
 ## Replay
 
 Node: 648 exact finite mixed-fiber calculations compare observed mixed-residue counts with the hypergeometric decomposition by binary patterns.
