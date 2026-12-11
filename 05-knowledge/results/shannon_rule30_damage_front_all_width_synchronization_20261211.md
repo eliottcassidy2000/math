@@ -26,4 +26,4 @@ Couple two different initial states of the *pair* process using the same random 
 
 One can also build a deterministic universal reset word for the pair by forcing the two copies in turn. At each stage the forcing search uses the common already synchronized lower prefix and not the unsynchronized higher bits. This gives an O(m²) upper bound for reset length. A table of short reset words is not needed for the asymptotic theorem.
 
-Finite corroboration: backward reachability on the complete diagonal state spaces through k=10 gives worst reaching times 1,2,2,3,2,3,3,4,3,4,4. These agree with 1+popcount(k) in that range. The theorem uses only k+1, not this possible improvement.
+Finite corroboration: backward reachability on the complete diagonal state spaces through k=10 gives worst reaching times 1,2,2,3,2,3,3,4,3,4,4. The values are smaller than the theoretical k+1 bound once k≥2 in this range. The theorem does not use the finite census.
