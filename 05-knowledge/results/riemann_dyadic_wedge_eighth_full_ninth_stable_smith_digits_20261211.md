@@ -1,9 +1,9 @@
-# Dyadic wedge: full eighth digit and a stationary ninth digit
+# Dyadic wedge: full eighth and ninth digits
 
 2026-12-11. For the trimmed raw sign wedge G_k at modulus 2^k, define m_r(k) to be the multiplicity of the Smith valuation k−r. The [earlier eighth-digit result](hardy_dyadic_wedge_seventh_full_and_eighth_stable_smith_digits_20261211.md) covered k≥56. The results here are:
 
 - **Eighth:** m₈(k)=43k−346 for every k≥10. At k=9 it is 42 rather than 41.
-- **Ninth:** m₉(k)=85k−767 for k≥62 and separately for 11≤k≤46 by finite elimination. The interval 47≤k≤61 is not covered by those two certificates yet. At k=10 the value is 84 rather than 83.
+- **Ninth:** m₉(k)=85k−767 for every k≥11: finite elimination covers 11≤k≤61 and the stationary proof covers the rest. At k=10 the value is 84 rather than 83.
 - **Tenth finite:** m₁₀(k)=171k−1712 for 12≤k≤17. At k=11 the value is 170 rather than 169. No eventual tenth formula is proved here.
 
 The two low endpoints for the eighth and ninth, and the tenth endpoint at k=11, were computed directly on the raw matrix, not inferred by extending inverse compression below its stated range.
@@ -24,7 +24,7 @@ Use the function engine(R) from the linked exact engine note, replacing all Uint
 const e8=engine(8),e9=engine(9),e10=engine(10);
 for(let k=10;k<=55;k++)
  if(e8.census(e8.build(k).A)[7]!==43*k-346)throw ['8',k];
-for(let k=11;k<=46;k++)
+for(let k=11;k<=61;k++)
  if(e9.census(e9.build(k).A)[8]!==85*k-767)throw ['9',k];
 for(let k=12;k<=17;k++)
  if(e10.census(e10.build(k).A)[9]!==171*k-1712)throw ['10',k];
@@ -47,7 +47,7 @@ For the raw endpoint tests use labels i,j=2,...,2^(k−1)−1 and entries ((i*j)
 182,84,84,61,42,23,16,5,6,7
 354,170,168,127,82,53,28,19,6,7,8
 ~~~
-The valuation-one column is the claimed first-order check. The modular pivot loop can keep just nonzero columns of the pivot row, since all omitted updates are literally zero. Nonunit strip pivots still generate their annihilator as in the earlier modulus, so the retained-state proof is different from a scalar rank replay.
+The valuation-one column is the claimed first-order check. An [optimized exact finite census](../../04-computation/experiments/riemann_wedge_smith_valuation_pivots_20261211.cpp) reads a square array as native-endian uint16 values and takes its dimension and 2-power modulus on the command line. Compile with g++ -O3 -march=native -std=c++20; a Node wrapper can send the Uint16Array rows from build(k).A as raw buffers. This keeps nonzero 64-column ranges of each pivot row, since omitted updates are literally zero. It verified all 46 eighth finite orders and 51 ninth finite orders; the final values at orders 55 and 61 are 2019 and 4418. Nonunit strip pivots still generate their annihilator as in the earlier modulus, so the retained-state proof is different from a scalar rank replay.
 
 ## A pattern, not an induction
 
