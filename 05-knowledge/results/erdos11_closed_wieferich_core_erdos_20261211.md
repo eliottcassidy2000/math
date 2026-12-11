@@ -30,7 +30,13 @@ For an elementary verification, split the primes in [Y,2Y) at t_p=sqrt(Y). For e
 
 The finite cover reduction alone would **not** imply this positive gap. It is important that the lifting tail is smaller than the quantitative cost of restoring the coordinates up to P.
 
+## An infinite unlifted bank with only finitely many order primes
+
+The same Haar statement holds when W is infinite but the union of the prime supports of all T_w is finite. Close that finite set S under the lifting periods as before. All the W rules and the finitely many lifting core rules are then measurable in the product of the p-adic coordinates for p in S, even if their periods have unbounded powers. Let rho be the Haar measure of the complement of the core there. If rho>0, conditioning on this measurable event leaves every outside prime coordinate Haar until it is assigned; the prefix product and tail proof work unchanged and give a positive gap depending on rho alone. If rho=0, the full bank also covers almost every profinite exponent. Thus this model reduces an infinite lifted bank to the core **without** requiring a finite critical period; zero core Haar measure need not mean a finite literal cover.
+
 ## Conditional equivalence with positive density of exceptions
+
+The [uniform covering gap of Granville–Soundararajan](https://dms.umontreal.ca/~andrew/PDF/wieferich.pdf#page=6) is a sufficient condition for almost-all representability. The conditional equivalence below only assumes absence of an exact finite cover, plus a separate summability hypothesis on active rules.
 
 Under the independent prime-residue law for odd n, the unlifted rule at w is active with probability t_w/w². Suppose
 ```
