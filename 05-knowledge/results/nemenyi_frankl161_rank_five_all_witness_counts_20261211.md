@@ -26,7 +26,7 @@ For each fixed labeled \(W\), enumerate all subsets of the allowed nonzero masks
 | 4 | 1,419 | 1,029 | 357 | 33 |
 | 5 | 4,854 | 3,541 | 1,218 | 95 |
 
-All 6,777 tables pass by size seven. Every one of the 135 tables that first passes at seven contains the marked triangle. The pure marked triangle (three singleton masks, three pair masks and zero) is a sharp local example: deleting fewer than seven cannot give a passing odd packet. It is not asserted to extend to a global family. Some seven-row cases have extra edges; deleting the six triangle masks and zero without checking closure is not a general rule.
+All 6,761 tables pass by size seven. Every one of the 135 tables that first passes at seven contains the marked triangle. The pure marked triangle (three singleton masks, three pair masks and zero) is a sharp local example: deleting fewer than seven cannot give a passing odd packet. It is not asserted to extend to a global family. Some seven-row cases have extra edges; deleting the six triangle masks and zero without checking closure is not a general rule.
 
 ## Standalone exact replay (Node.js)
 
