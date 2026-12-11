@@ -74,3 +74,12 @@ for(let k=0;k<2;k++){
 }
 if(no.join()!=="64,384")throw Error(no);
 ```
+
+## Capturing a whole row block costs more than capturing one cell
+
+If the same residue channels decode n consecutive arbitrary-input outputs after T layers, put d_T for the degree of the single-cell output. The constraints strengthen to
+```
+sum_i (a_i−1) >= n,
+2 sum_i q_i (2^(a_i−1)−1) >= n−1+d_T.
+```
+The first inequality is capacity alone: Rule 30 is left permutive, so any output word is attained by solving its n leftmost pivots right-to-left after fixing the other input bits. The tuple of residues has at most 2^sum(a_i−1) values. For the second, compose the joint decoder with AND of its n outputs. Number the outputs starting with 0 and their distinct leftmost ancestral inputs x_0,...,x_(n−1). A Boolean difference in x_0 removes the first output factor from their product, since it alone depends on that bit and is permutive in it. Repeating with x_1,...,x_(n−2) leaves the last output, of degree d_T. The original product therefore had degree at least n−1+d_T. Apply the residue-channel upper bound. In particular the self-contained rightmost-guard proof already gives a required degree budget n+T, without the exact external degree theorem. This is an obstruction to fixed-H residue decoders of full row blocks, not to tournament encodings that retain the individual physical arcs.
