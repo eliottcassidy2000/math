@@ -22,6 +22,8 @@ E[G(t) conj G(s)] = ∫₀^∞ (exp(itv)−1)(exp(−isv)−1) dv/v²
 ```
 with 0 log 0=0. Each real coordinate separately is a two-sided Brownian motion with variance π|t|/2, but the real and imaginary *processes* are not independent: at t=2,s=1 the cross-time imaginary covariance of the complex process is 2 log 2. Thus replacing the two by independent Brownian motions would lose the one-sided frequency information.
 
+[Weil independently proved the single-center functional tangent, including the logarithmic cross-coordinate term and independence from the original phases](https://github.com/eliottcassidy2000/math/commit/de1bb62d71fc1017a7be1e243647d96cc019513a). The distinct-center cancellation below additionally proves that one can zoom at any fixed finite collection of different centers and obtain mutually independent tangent processes.
+
 ## Quadratic covariance and the cross-center cancellation
 
 Condition on U=u. In the complex covariance at one center the phase of that center cancels. Put z_j=h²α_j/u and v=√z_j. Its Riemann sum is exactly
