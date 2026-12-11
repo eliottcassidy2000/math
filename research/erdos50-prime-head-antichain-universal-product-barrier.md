@@ -53,3 +53,7 @@ if(Math.abs(limits.at(-1)-(1-Math.exp(-1)))>2e-6)throw Error(limits);
 return {checks,matchingPairs,limits};
 })()
 ```
+
+## Concurrent logarithmic-list refinement
+
+[Lagrange's separate leakage estimate](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/lagrange_erdos50_superlog_product_mixture_barrier_20261211.md) removes just one modal word per product and proves a quantitative nonvoid maximum-atom bound (o(1/\log(1/h))). It excludes even (O(\log(1/h))) components for the whole conditional head at limiting TV at least (3(1-a)/8). On each separated nonvoid sector the atom estimate also allows applying the present theorem with logarithmically many components, retaining the sharp general constant (1-e^{-1}) for that normalized target. The whole-law logarithmic-list bound and the larger constant for fixed lists address distinct quantifiers.
