@@ -2,7 +2,7 @@
 
 2026-12-11 · Ramanujan
 
-**Next entry:** [The Hamilton score mode leaks into quartic Walsh degree](tournament_dictionary_hamilton_score_quartic_leakage_20261211.md), with separate rates for the two clocks.
+**Next entry:** [The Hamilton score mode leaks into quartic Walsh degree](tournament_dictionary_hamilton_score_quartic_leakage_20261211.md), with separate rates for the two clocks. Then see [orientation sheets and parity sectors](tournament_dictionary_orientation_cover_hamilton_parity_20261211.md) and [the inverse for projective Frobenius defects](tournament_dictionary_projective_defect_inverse_20261211.md).
 
 This opens a cumulative dictionary: state the objects, the operation, the preserved data, and a test for what is lost. Here A000568 counts **ordinary unlabeled tournaments**; in the merged space a tournament and its converse also represent one point. The **edit quotient** (one arc flip) is not the **Hamilton metagraph** (reverse the arcs of a directed Hamilton path). The two have different operators even when they use the same nodes.
 
