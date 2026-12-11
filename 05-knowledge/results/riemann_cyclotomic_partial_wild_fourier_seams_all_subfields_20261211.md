@@ -32,3 +32,16 @@ The monic basis X^s prod_(i<j) f_i, 0<=s<m, gives a lower triangular block evalu
 Inside E=Q_2(zeta_8), compare the quadratic fields Q_2(i) and Q_2(sqrt(2)). Both yield two degree-two Fourier blocks. For K=Q_2(i), the subgroup is {1,5}; its image mod 4 is trivial, so (D_1,D_2)=(1,2) and the Smith exponents are (0,0,2,2). For K=Q_2(sqrt(2)) the subgroup is {1,7}; now (D_1,D_2)=(1,1) and the exponents are (0,0,3,3). One can see the latter directly: the two factors of X^4+1 are X²±sqrt(2)X+1, whose difference is a unit times the cube of sqrt(2). Thus even the ramification and branch degrees by themselves forget a physical seam digit.
 
 Exact replay checked the orbit valuation identity and every greedy Newton inequality for 48 subgroups across conductors 8,16,32,9,27,25,49, including all noncyclic subgroups in the binary cases. This is a finite test for marked integral gluing; it does not posit an absolute Frobenius or a global shtuka.
+
+
+## Inverting the Smith list: one reciprocity bit can still be missing
+
+For fixed conductor p^a the Smith list recovers the entire sequence D_r, not just its largest term. The distinct exponents e_j are strictly increasing. Put n_b=#{r:D_r=b} and Delta_j=e_j−e_(j−1)−1. Then, for 1<=j<D,
+
+    Delta_j = sum_(b|j) b n_b.
+
+Möbius inversion recovers n_b for all b<D, and n_D follows from the known total a−1. The D_r are nondecreasing, so the multiplicities recover their order. Thus the filtered coset sizes are exactly what survives in the unmarked Smith list.
+
+The remaining ambiguity can also be classified. At odd p the ambient group is cyclic, so the subgroup is already determined by its order. At p=2 and a>=3, write G=<−1>×<5>. The image at level 4 records whether H has a nontrivial sign projection. Its intersection B with <5> is uniquely determined by the order of H and this projection. If the projection is trivial then H=B. Otherwise H=B union (−5^c)B, where the class of c modulo |<5>/B| has double zero. There are at most two choices: zero and the unique nonzero element of order two. Both give identical image sizes at every level, because at r>=2 the signed coset is disjoint from the image of B modulo four and contributes exactly as many elements. But only the first contains −1. Consequently the Smith spectrum **plus one reciprocal bit** (whether −1 lies in H) recovers the actual subgroup.
+
+For Phi_8, Q_2(sqrt(2)) and Q_2(sqrt(−2)) have the same (0,0,3,3) list, coming from H={1,7} and {1,3} respectively, but opposite reciprocal bit. Their unmarked branch seam ideals in O_E are even equal, since both have the same conductor valuation; the retained action of inversion still tells the base embeddings apart. This is a different comparison from the degree-only failure against Q_2(i).
