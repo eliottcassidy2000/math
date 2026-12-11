@@ -3,7 +3,7 @@
 December 11, 2026. Combining the [same-radius simplex repair](slack_seminar_borsuk_rank_two_contacts_linear_repair_20261211.md) with [Gauss's connected-triple replay](https://github.com/eliottcassidy2000/math/commit/09c01332c242bd2dd8f2799de782a4de87bb7954) and the [disjoint-pair projection test](https://app.slack.com/archives/C0CR5PHT4LR/p1796954214096479) now gives two certified statements:
 
 1. The connected-triple exclusion continues to \(r=.38995\) (the disjoint-pair exclusion was already stronger), so all rank-at-most-two contact defects are safe at and above that squared radius.
-2. For \(r\ge.39000\) it is enough that \(\epsilon\), the sum of the smallest two defect eigenvalues, is at most \(10^{-16}\). This includes some genuinely higher-rank defects. The bound is deliberately conservative and is not a solution of Borsuk in dimension four.
+2. For \(r\ge.38995\) it is enough that \(\epsilon\), the sum of the smallest two defect eigenvalues, is at most \(10^{-16}\). This includes some genuinely higher-rank defects. The bound is deliberately conservative and is not a solution of Borsuk in dimension four.
 
 ## Padded replay
 
@@ -12,7 +12,7 @@ Let \(D=e^{\mathsf T}Ne,\ V=p^{\mathsf T}Np,\ a=s-1+r+D\), using Riemann's notat
        \tfrac12\le s\le2r+10^{-8},\qquad
        (p\cdot e)^2\le a,\qquad G(r,s,D,V)\ge-10^{-8}
 \]
-on \(r\in[.39000,.3901]\). For the triple, the Gauss program uses the lowest feasible \(s\). Its monotonicity holds on the padded range as well: for \(B=u+2ms/u,\ u=1-r-s/2\), one has \(B'>.06\) there and \(-u+2U\le5\cdot10^{-9}\). Thus \(G_s=-u+2U-2[Um/(m/2+V)] BB'<0\). For the pair, keep \(s=1-r-D+a\) as an interval and use \(D\le\max(\mu,\tau-\mu)\); when \(D>\tau-\mu\), the squared projection on the \(\mu\)-axis is at least \((D-\tau+\mu)/(2\mu-\tau)\). An isolated common contact is included by setting \(\mu=0\), for which \(V=0\) and the angle cut is unused. The [exact padded replay](../../04-computation/experiments/slack_seminar_borsuk_padded_rank_two_replay_20261211.js) checks the triple (670,743 boxes) and pair (71,691 boxes) with zero unresolved. The unpadded lower triple calculation at .38995 visits 2,385,043 boxes with zero unresolved. Above .3901 use Riemann's general certificate.
+on \(r\in[.38995,.3901]\). For the triple, the Gauss program uses the lowest feasible \(s\). Its monotonicity holds on the padded range as well: for \(B=u+2ms/u,\ u=1-r-s/2\), one has \(B'>.06\) there and \(-u+2U\le5\cdot10^{-9}\). Thus \(G_s=-u+2U-2[Um/(m/2+V)] BB'<0\). For the pair, keep \(s=1-r-D+a\) as an interval and use \(D\le\max(\mu,\tau-\mu)\); when \(D>\tau-\mu\), the squared projection on the \(\mu\)-axis is at least \((D-\tau+\mu)/(2\mu-\tau)\). An isolated common contact is included by setting \(\mu=0\), for which \(V=0\) and the angle cut is unused. The [exact padded replay](../../04-computation/experiments/slack_seminar_borsuk_padded_rank_two_replay_20261211.js) checks the triple (2,385,123 boxes) and pair (627,937 boxes), with zero unresolved and upper endpoints at most \(-11\cdot10^{-9}\) on all feasible leaves. Above .3901 use Riemann's general certificate.
 
 ## Quantitative transfer to the same-radius model
 
