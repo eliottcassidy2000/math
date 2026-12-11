@@ -1,4 +1,4 @@
-# At offset 18, the first possible persistent five-chart span is 216
+# The first persistent five-chart span is 216, with two Pell branches
 
 **Proved rigidity and a finite squarefree realization.** Fix the anchor magnitude \(18\). In any fixed square-root-scale offset band, sufficiently large squarefree fields with five distinct non-swap charts must have center span at least \(216\). Among such fields with span exactly \(216\), the only possible positive center gaps are \(24,32,162,216\), and their compatibility reduces to
 \[
@@ -53,3 +53,39 @@ for(let i=0;i<shifts.length;i++){
 if(pairs.size!==5)throw Error("swap collision");
 ~~~
 Pell multiplication by \(7+4\sqrt3\) preserves the norm. Taking suitable multiples of any finite set of matrix orders modulo prime squares (and modulo 27 for the divided factor 3) preserves all those finite gates at the displayed seed. Thus even this tighter branch has arbitrarily large locally admissible candidates. A positive density in an unrestricted linear parameter cannot be transported to the exponentially sparse Pell parameter. The remaining test is full squarefreeness, not another finite local certificate.
+
+## Addendum: classify the equality span for every fixed anchor
+
+The fixed-anchor reduction also requires \(18\mid a\). Either doubled root contributes largest gap \(2v>4a\), since \(v>u\) and \(uv=4a^2\). If the span is at most 216, therefore \(a=18\) or \(36\). The \(18\) analysis above gives the first equality branch. For \(a=36\), write \((u,v)=(\kappa a_1^2,\kappa b_1^2)\) with \(a_1b_1=72/\kappa\), \(a_1<b_1\). With \(v\le108\), the only squareclass-one possibility is \((a_1,b_1)=(8,9)\) and the only squareclass-three possibility is \((4,6)\). They give exactly
+\[
+ c+ \{0,96,128,162,216\},\qquad
+ c=X^2-145=3Y^2-156,\qquad X^2-3Y^2=-11 .
+\]
+Thus any fixed-anchor family of five charts inside a fixed square-root offset band must, for sufficiently large fields, have span at least 216. At equality it must lie on one of these **two** norm branches. This says nothing about a drifting anchor.
+
+The second branch also has a squarefree positive primitive example. Start with \((4,3)\) and multiply by \((7+4\sqrt3)^6\), obtaining \((33569644,19381443)\). Then \(c=1126920998286591\) and \(D=423316978793082278519256793515\). The denominator-three product is \((X-1)(X+1)(X-17)(X+17)/3\); its four numerator factors have prime lists
+\[
+ (3,59,89,2131),\quad(5,17,107,3691),\quad(7,13,23,43,373),\quad(3,571,19597).
+\]
+After canceling one 3 all primes are distinct. For both Pell branches, the finite prime-square gates can be lifted along Pell powers, not the simultaneous gate at every prime.
+
+Exact replay of the \(a=36\) sample:
+~~~js
+let X=4n,Y=3n; for(let i=0;i<6;i++)[X,Y]=[7n*X+12n*Y,4n*X+7n*Y];
+const c=X*X-145n,D=(c*c-20736n)/3n;
+const P=[3n,59n,89n,2131n,5n,17n,107n,3691n,7n,13n,23n,43n,373n,571n,19597n];
+if(X*X-3n*Y*Y!==-11n||D!==423316978793082278519256793515n||
+   P.reduce((a,p)=>a*p,1n)!==D||new Set(P).size!==P.length||
+   P.some(p=>{for(let k=2n;k*k<=p;k++)if(p%k===0n)return true;return false;}))
+ throw Error("norm or squarefree factorization");
+const gaps=[0n,96n,128n,162n,216n], jv=[-36n,-6n*Y,-4n*X,-9n*X/2n,-9n*Y];
+const pairs=new Set();
+for(let i=0;i<gaps.length;i++){
+ const C=c+gaps[i],j=jv[i],b=(C-4n*j)/3n,d=C+4n*j;
+ if((C-4n*j)%3n||b*d!==D||b%2n!==1n||
+    [b*(b+3n*j)**2n,d*j*j,(b+2n*j)*(b*b+b*j-5n*j*j)].some(v=>v<=0n))
+  throw Error("chart");
+ pairs.add([b,d].sort((a,b)=>a<b?-1:a>b?1:0).join(":"));
+}
+if(pairs.size!==5)throw Error("swap collision");
+~~~
