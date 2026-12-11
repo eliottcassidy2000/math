@@ -2,7 +2,7 @@
 
 The one-vertex-per-row tournament has i→j for i<j iff B_(j−1)(i)=1. This is the **one-vertex** bare tower, not the different two-wing fold. Here every fixed address B_t(i) has a pure dyadic temporal period; B_t(0)=1 and B_t(1)=t mod 2. The [previous inverse-tail argument](euclid_rule30_bare_tower_odd_affine_embedding_obstruction_20261211.md) rules out every odd integer slope above one.
 
-**New all-order obstruction.** No induced self-embedding is eventually floor(alpha n+beta) if alpha>1 is irrational, or if alpha=p/q is reduced and q is even or q>2^v, where v=v₂(p). In particular all rational slopes with odd numerator are now excluded. Complementary range-two logic here comes from a Rule 30 temporal parity test, not a finite search.
+**New all-order obstruction.** No induced self-embedding is eventually floor(alpha n+beta) if alpha>1 is irrational, or if alpha=p/q is reduced and q is even or q>2^v, where v=v₂(p). In particular all rational slopes with odd numerator are now excluded. The obstruction comes from a Rule 30 temporal parity test, not a finite search.
 
 ## Address 1 forces image times for opposite parities to separate
 
@@ -53,5 +53,41 @@ for(let p=2;p<=256;p+=2){
  records.push([p,fails]);
 }
 console.log({a,P,escape,small:records.slice(0,3),maxS:Math.max(...records.flatMap(([p,fs])=>fs.map(q=>q[1])))});
+
+```
+
+
+## Exact finite completion through numerator 1024
+
+By the all-order theorem only even p and odd q<2^v₂(p) need testing. For each such reduced pair put u=qb+k (0≤k<q). At time t=−1, compare virtual large vertices in the residue class j=0 mod q: periodic time extension gives B_(-1)(i)=B_(b−1)(f(i)), so b≤0. For t+1 a large multiple of q, the far occupied rim i=2t must map to a supported address. Its target left offset is b−2−floor((k−2p)/q), hence b≥2+floor((k−2p)/q). This leaves a finite interval of intercepts with no assumptions about the first vertices.
+
+For arbitrary large t and fixed s, the same extension on the time class of j=t+1 gives
+L_t(s) = L_(F(t+1)−1)(2F(t+1)−2−F(2t−s)), where F(n)=floor((p n+u)/q). Shifting t by qP leaves the target address and both eventual phases unchanged, where P is the exact period of the left prefix. The following replay detects a recurring mismatch for every one of 2,663,783 slope/intercept cases on 2,495 remaining reduced slopes. The 12,289-column prefix enters a 16-cycle at time 16,388. Source offsets −2 through 8 suffice. Together with the all-order obstruction this excludes **every rational Beatty slope greater than one with reduced numerator at most 1024**, for every intercept.
+
+```js
+const M=1024,W=12289,mask=(1n<<BigInt(W))-1n;
+const rows=[],seen=new Map();let x=1n;
+while(!seen.has(x)){seen.set(x,rows.length);rows.push(x);x=((x<<2n)^((x<<1n)|x))&mask;}
+const a=seen.get(x),P=rows.length-a,cycle=rows.slice(a).map(x=>Uint8Array.from({length:W},(_,i)=>Number((x>>BigInt(i))&1n)));
+const L=(t,s)=>{if(s<0)return 0;if(s>=W)throw Error('range');return cycle[((t-a)%P+P)%P][s]};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+let covered=0,maxS=-1,maxTest=0,count=0;const escape=[];
+for(let p=2;p<=M;p+=2)for(let q=1;q<(p&-p)&&q<p;q+=2)if(gcd(p,q)===1){
+ count++;
+ for(let k=0;k<q;k++){
+  const low=2+Math.floor((k-2*p)/q);
+  for(let b=low;b<=0;b++){
+   const u=q*b+k;let witness=null;
+   OUT:for(let t=0;t<q*P;t++)for(let s=-2;s<=8;s++){
+    const tt=Math.floor((p*(t+1)+u)/q)-1;
+    const h=2*tt-Math.floor((p*(2*t-s)+u)/q);
+    if(L(t,s)!==L(tt,h)){witness=[s,t];break OUT;}
+   }
+   if(witness){covered++;maxS=Math.max(maxS,witness[0]);maxTest=Math.max(maxTest,witness[1]);}
+   else escape.push([p,q,b,k]);
+  }
+ }
+}
+console.log({a,P,count,covered,maxS,maxTest,missing:escape.length,first:escape.slice(0,25)});
 
 ```
