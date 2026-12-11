@@ -40,7 +40,8 @@ std::vector<int> parity_table(int depth) {
 }
 
 Count energy(const std::vector<int>& code, int a, int b, std::vector<int>& section,
-             std::vector<int>& counts, std::vector<Count>* by_valuation = nullptr) {
+             std::vector<int>& counts, std::vector<Count>* by_valuation = nullptr,
+             std::vector<Count>* point_degrees = nullptr) {
     const int n = int(code.size());
     const int half = n / 2;
     // Every section commutes with top-bit toggling. Only its lower half is needed.
@@ -51,6 +52,7 @@ Count energy(const std::vector<int>& code, int a, int b, std::vector<int>& secti
     }
 
     Count result = 2 * Count(n) * n;  // Differences 0 and the top bit.
+    if (point_degrees) std::fill(point_degrees->begin(), point_degrees->end(), 2 * Count(n));
     if (by_valuation) by_valuation->back() = Count(n) * n;
     for (int d = 1; d < half; ++d) {
         const int bit = d & -d;
@@ -65,6 +67,12 @@ Count energy(const std::vector<int>& code, int a, int b, std::vector<int>& secti
                 int& count = counts[y >> shift];
                 sum_squares += 2*count + 1;
                 ++count;
+            }
+        }
+        if (point_degrees) {
+            for (int x = 0; x < half; ++x) {
+                const int y = section[x] ^ section[x ^ d];
+                (*point_degrees)[x] += 8 * counts[y >> shift];
             }
         }
         result += 32 * sum_squares;
@@ -164,14 +172,49 @@ int run(int first, int last, const fs::path& directory, double allowed_seconds) 
     return 0;
 }
 
+// Counts successful triples by the odd-step count at a distinguished corner.
+int slope_rows(int h, const fs::path& output) {
+    if (h < 3 || h > 15) throw std::runtime_error("slope rows require depth 3 through 15");
+    std::ofstream file(output);
+    if (!file) throw std::runtime_error("cannot write slope rows");
+    const int n = 1 << h;
+    const auto code = parity_table(h);
+    std::vector<int> section(n/2), counts(n/2);
+    std::vector<Count> degrees(n/2), row(h+1);
+    for (int a = 1; a < n/4; a += 2) {
+        for (int b = 0; b < n/4; ++b) {
+            const Count total = energy(code, a, b, section, counts, nullptr, &degrees);
+            std::fill(row.begin(), row.end(), 0);
+            for (int x = 0; x < n/2; ++x) {
+                const int weight = __builtin_popcount(static_cast<unsigned>(section[x] & (n/2-1)));
+                row[weight] += degrees[x];
+                row[weight+1] += degrees[x];
+            }
+            Count check = 0;
+            file << a << ' ' << b;
+            for (Count v : row) {
+                check += v;
+                file << ' ' << v;
+            }
+            file << '\n';
+            if (check != total) throw std::runtime_error("point degrees do not sum to energy");
+        }
+    }
+    file.close();
+    if (!file) throw std::runtime_error("failed writing slope rows");
+    return 0;
+}
+
 int main(int argc, char** argv) {
     if (argc != 4 && argc != 5) {
         std::cerr << "usage: section_search FIRST_DEPTH LAST_DEPTH CHECKPOINT_DIRECTORY [WALL_SECONDS]\n"
-                     "       section_search --ordinary|--strata FIRST_DEPTH LAST_DEPTH\n";
+                     "       section_search --ordinary|--strata FIRST_DEPTH LAST_DEPTH\n"
+                     "       section_search --slope-rows DEPTH OUTPUT\n";
         return 2;
     }
     try {
         const std::string mode = argv[1];
+        if (argc == 4 && mode == "--slope-rows") return slope_rows(std::stoi(argv[2]), argv[3]);
         if (argc == 4 && (mode == "--ordinary" || mode == "--strata")) {
             const int first = std::stoi(argv[2]);
             const int last = std::stoi(argv[3]);

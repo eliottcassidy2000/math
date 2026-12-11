@@ -88,20 +88,6 @@ def board_check(m, units):
     print(f'{n} by {n} board: {len(by_cell)} allowed masks, all {n*n} columns match')
 
 
-if __name__ == '__main__':
-    for m in (1, 2, 4, 8, 16):
-        units = circle(m)
-        assert grundy_columns(2*m, units) == [projected(m, 1 << i) for i in range(2*m)]
-        if m >= 2:
-            k = 1 << (m//2)
-            assert {u for u in units if u >> (3*m//2) == 0} == {1}
-            images = {projected(m,u) for u in units}
-            assert images == set(range(1, 2*k))
-            print(f'circle {len(units)}: {2*k} Grundy values')
-        if m <= 4:
-            board_check(m, units)
-
-
 def check_chess_readings():
     n = 8
     columns = [nim_product(1 << i, 1 << j, n) for i in range(n) for j in range(n)]
@@ -143,10 +129,6 @@ def check_chess_readings():
     print('39 line parities, one visible full-value bit, eight outcomes in one integer fiber')
 
 
-if __name__ == '__main__':
-    check_chess_readings()
-
-
 def check_rotations():
     from collections import Counter
     from functools import reduce
@@ -185,4 +167,16 @@ def check_rotations():
 
 
 if __name__ == '__main__':
+    for m in (1, 2, 4, 8, 16):
+        units = circle(m)
+        assert grundy_columns(2*m, units) == [projected(m, 1 << i) for i in range(2*m)]
+        if m >= 2:
+            k = 1 << (m//2)
+            assert {u for u in units if u >> (3*m//2) == 0} == {1}
+            images = {projected(m,u) for u in units}
+            assert images == set(range(1, 2*k))
+            print(f'circle {len(units)}: {2*k} Grundy values')
+        if m <= 4:
+            board_check(m, units)
+    check_chess_readings()
     check_rotations()

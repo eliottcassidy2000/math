@@ -681,9 +681,52 @@ int four_run(int argc, char **argv) {
   return 0;
 }
 
+// Enumerate connected horizontal inputs directly, independently of the four-turn
+// geometric seed generator and its nearby-triple supplement.
+int horizontal_four_run(int argc, char **argv) {
+  if (argc != 3) return 2;
+  init();
+  const auto next = index_cores(loadcores(argv[1]));
+  set<Shape> expected;
+  for (const auto &core : loadcores(argv[2]))
+    if (all_of(core.begin(), core.end(), [](int x) { return row(x) == 0; })) expected.insert(core);
+  set<Shape> winners;
+  map<int, int> tested;
+  for (int n = 1; n <= 6; ++n) {
+    Shape p = {0};
+    auto visit = [&](auto &&self) -> void {
+      if (int(p.size()) < n) {
+        int end = p.back();
+        for (int gap = 1; gap <= 8; ++gap) {
+          p.push_back(end + gap);
+          self(self);
+          p.pop_back();
+        }
+        return;
+      }
+      if (canonical(p) != p) return;
+      ++tested[n];
+      for (const auto &w : winners) {
+        if (w.size() >= p.size()) continue;
+        for (int translation : p)
+          if (all_of(w.begin(), w.end(), [&](int x) { return has(p, x + translation); }) ||
+              all_of(w.begin(), w.end(), [&](int x) { return has(p, translation - x); })) return;
+      }
+      if (wins4(p, next)) winners.insert(p);
+    };
+    visit(visit);
+  }
+  if (winners != expected) throw runtime_error("direct line census differs from four-turn catalogue");
+  for (const auto &[n, total] : tested) cout << "connected horizontal " << n << " " << total << "\n";
+  cout << "minimal horizontal sets " << winners.size() << "\n";
+  return 0;
+}
+
 #include "snaky_ten_marked.hpp"
 
 int main(int argc, char **argv) {
+  if (argc > 1 && std::string(argv[1]) == "--line-four")
+    return horizontal_four_run(argc - 1, argv + 1);
   if (argc > 1 && std::string(argv[1]) == "--five")
     return snaky_marked::five_run(argc - 1, argv + 1);
   if (argc > 1 && std::string(argv[1]) == "--four")

@@ -104,3 +104,50 @@ Rows sum to at most one, and the two-bit obstruction gives column sums $O_\varep
 The denominator in the third column's conversion to the fourth is $4^r$. The data and the proved sparse-mask summability leave open whether the full matrix is Hilbert–Schmidt. The finite-horizon plane energy includes pairs whose sections still differ at the horizon and is a different statistic. [Exact replay](edit_mass.py) · [Finite-horizon energy and forecasts](RANDOM-TREE.md)
 
 Run `python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/edit_mass.py` from the repository root.
+
+## An inverse-tree bound sums an entire cone of input and output lengths
+
+**PROVED with a finite-exact block constant.** Put $\rho=628^{1/19}$. For all $k\ge1,j\ge0$,
+$$
+ \begin{aligned}
+ \sum_{\ell(d)=k,\ \ell(s)\le k+j} K(d,s)
+    &\ll 6^j (\rho^2/2)^k,\\
+ \sum_{\ell(d)=k,\ \ell(s)\le k+j} K(d,s)^2
+    &\ll 12^j (\rho^3/4)^k .
+ \end{aligned}
+$$
+Hence the first mass summed over *all* $d,s$ with $\ell(s)\le(1+\delta)\ell(d)$ is finite for every $0\le\delta<\log(2/\rho^2)/\log6=0.0083633\ldots$. Its squared mass is finite for $0\le\delta<\log(4/\rho^3)/\log12=0.1485171\ldots$. These cones include masks of every possible weight. The argument leaves open the squared mass at later output lengths.
+
+Write $P_n(z)$ for the number of integer preimages of the integer $z$ under $T^n$. A word of length $n$ and weight $g$ supplies one integer preimage precisely when $z\equiv 2^{-n}B_w\bmod3^g$. The resulting number is $(2^n z-B_w)/3^g$, whose low binary residue gives exactly that word. Thus the maximum of $P_n$ is the greatest cumulative multiplicity along a path through these nested ternary residue classes. For $n=19$ the exact maximum is 628, attained at $338,992,928$. The replay enumerates all $2^{19}$ words, accumulates each residue's multiplicity, and adds the cumulative total of the nearest occupied ancestor. Each possible $z$ follows a single path whose deepest occupied node is tested; a maximal total is attained in some integer class. As a second check the program uses $P_n(z)=P_{n-1}(2z)+[z\equiv2\bmod3]P_{n-1}((2z-1)/3)$ for every class through depth seven and directly counts the depth-19 witness. Composing blocks of 19 steps gives $P_n(z)\le C\rho^n$ uniformly in every integer root. [Inverse-tree and shell replay](edit_cone.py) · [THM-5259, the accelerated inverse tree and ternary residue laws](../../../01-canon/theorems/THM-5259-the-pruned-accelerated-collatz-tree-is-a-complete-binary-tree-with-edge-lengths-1-2-3-4-determined-modulo-27-and-the-mod-3-tower-laws.md)
+
+Set $r=k+j$, $H=2^{k-1}$, $h=j+1$. An unordered raw pair of difference of length $k$ in $[0,2^r)$ has members $cH+a,(c+1)H+b$, with even $c$ and $0\le a,b<H$. Write $t_a=T^{k-1}(a)$, $t_b=T^{k-1}(b)$, let $m_a,m_b$ be their initial odd counts, and let $v_a,v_b$ be their actual final $h$-bit words on the two full addresses, of weights $l_a,l_b$. For the output edit to have finished by $r$, both the overall odd counts and endpoints must agree. Divide the common affine endpoint by the common overall slope and multiply by $2^h$. This gives
+$$
+ c+(t_a+u_{v_a})/3^{m_a}
+  =c+1+(t_b+u_{v_b})/3^{m_b},\qquad
+ m_a+l_a=m_b+l_b .
+$$
+Since $t_b,u_{v_b}\ge0$ and $t_a<3^{m_a}$, it follows that
+$$
+  -2^h\le -u_{v_a}\le T^{k-1}(a-H)=t_a-3^{m_a}<0,
+ \qquad
+ 0\le t_b<3^{m_b-m_a}u_{v_a}=B_{v_a}/3^{l_b}<3^h .
+$$
+Here $u_v<2^{h-\mathrm{wt}(v)}$ from the scaled-offset bound, so $B_v<3^h$. Thus possible low residues $a$ belong to a set $A$ of size $O(2^h\rho^{k-1})$, by counting inverse images of the negative targets; $b$ belongs to a set $B$ of size $O(3^h\rho^{k-1})$ by the nonnegative target bound. This is where the integer endpoints and the separating midpoint enter.
+
+There are $2^j$ choices for $c$ and two orderings, so the full mass of the indicated pairs is at most $|A||B|/H$ after division by $2^r$. For a *specified* $d$ the choice of $a$ fixes $b$ at each $c$, giving a row sum at most $|A|/H$. The summed square mass is at most the maximum row sum times the full mass. Substitution proves both inequalities without any independence assumption on the low prefixes.
+
+## Actual iterations amplify an edit exponentially in bit length
+
+**PROVED using the cited almost-sure forward finiteness.** Given a Haar address $x$ and a nonzero finite mask $d$, set $k_n=\ell(Q^n(x)\oplus Q^n(x\oplus d))$. Almost surely, simultaneously for every such initial $d$,
+$$
+    \liminf_{n\to\infty} k_{n+1}/k_n\ge\gamma^{-1}
+       =4.8188416793\ldots,\qquad
+    \liminf_{n\to\infty}k_n^{1/n}\ge\gamma^{-1}.
+$$
+This concerns the same initial pair under every iteration; it does not multiply independent copies of $K$. The onset in this bound may depend on $d$.
+
+Fix $0<\lambda<\gamma^{-1}$. The single-endpoint proof above has an exponential exceptional-set estimate simultaneously over all upward edits. More precisely there are sets $E_K$ of Haar mass $O(e^{-cK})$ such that for $x\notin E_K$, all $y=x\oplus d$ with $y-x>0$, $\ell(d)=k\ge K$, and finite edit output satisfy $\ell(Q(y)\oplus Q(x))>\lfloor\lambda k\rfloor$. In constructing $E_K$, union over $k\ge K$ the midpoint neighborhood of width $2^{(1-\eta)k}$ and the event $u_{Q_r(x)}\ge2^{(1-\eta)k}$ with $r=\lfloor\lambda k\rfloor$. Both probabilities are exponentially small by the earlier moment proof. Include the null set where any finite edit at a finite horizon has unequal slopes despite equal tails. If an upward edit completed by $r$, it would have $0<y-x=u_{Q_r(x)}-u_{Q_r(y)}\le u_{Q_r(x)}$, contrary to those two exclusions.
+
+For fixed initial $d$ both $Q^n(x)$ and $Q^n(x\oplus d)$ have Haar marginals. By summability, almost surely neither belongs to $E_{2n}$ for all sufficiently large $n$. The strict two-bit delay gives $k_n\ge 2n+1$. Apply the upward estimate to the smaller of the two current endpoints, which are comparable since their difference is an ordinary nonzero integer. Intersect over the countably many initial $d$ and a sequence of $\lambda$ tending to $\gamma^{-1}$. The ratio bound and its root consequence follow.
+
+**A common onset for all masks.** For $0<\delta<\log(2/\rho^2)/\log6$, the first-mass cone gives an exceptional set of Haar measure $O(e^{-cK})$ outside which *all* finite edits of width $k\ge K$, in either direction, finish above $(1+\delta)k$. This follows by the union bound over all $d$ and all $k\ge K$ in that cone. Apply Borel–Cantelli only to the one address $Q^n(x)$ with $K=2n$. Almost surely there exists a single time $N(x,\delta)$ after which $k_{n+1}>(1+\delta)k_n$ **for every initial mask $d$ at once**. The larger factor $\gamma^{-1}$ proved above has separately quantified onset times.
