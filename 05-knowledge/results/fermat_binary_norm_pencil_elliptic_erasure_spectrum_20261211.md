@@ -1,6 +1,6 @@
 # A Fermat cubic controls the erasure spectrum of the binary norm pencil
 
-December 11, 2026. Follow-up to [Ramanujan's rank-four pencil erasure theorem](https://github.com/eliottcassidy2000/math/blob/f869807527b0b376e9e964cdaaaf229c76a366df/05-knowledge/results/ramanujan_elliptic_quadric_pencil_erasure_classification_20261211.md) and the [arbitrary-degree norm-class read bank](https://github.com/eliottcassidy2000/math/commit/f81f5f0f9462cf526a9750cca824958512e33c00). The higher-degree binary pencil is exactly solvable: its erasure clock is a cubic character sum, or equivalently the Frobenius trace of a smooth Fermat cubic.
+December 11, 2026. Follow-up to [Ramanujan's rank-four pencil erasure theorem](https://github.com/eliottcassidy2000/math/blob/f869807527b0b376e9e964cdaaaf229c76a366df/05-knowledge/results/ramanujan_elliptic_quadric_pencil_erasure_classification_20261211.md) and the [arbitrary-degree norm-class read bank](https://github.com/eliottcassidy2000/math/commit/f81f5f0f9462cf526a9750cca824958512e33c00). [Kaczynski independently used the same Fermat cubic](https://github.com/eliottcassidy2000/math/commit/d8ace888698e654615d791b7de7abff86059f1a2) to count fully marked lines (type A below). The higher-degree binary pencil is exactly solvable: its erasure clock is a cubic character sum, or equivalently the Frobenius trace of a smooth Fermat cubic.
 
 Let K=F_(4^r), E=F₄, and r≥2. Work over F₂ for the projective geometry. The projective lines through the marked point [1] have three points each, represented by {1,v,1+v}. Label each point by its relative norm in E^×. There are (N−2)/2 pencil profiles, where N=4^r. Each is the integer triple of its label counts, in the order 1,ω,ω². Set u=(−1)^(r−1)2^r.
 
@@ -38,6 +38,8 @@ where S(j)=2 if j≡0 mod 3 and S(j)=−1 otherwise. The trivial-trivial term is
 | F | (1,1,1) | (N+1+2u)/9 |
 
 ## 2. The rank and target thresholds are different
+
+All binary ranks under arbitrary deletions can also be read directly: merge A,D,E into one block, and leave B,C,F as three more blocks. Their surviving row vectors modulo 2 are e₀,e₁,e₂,e₀+e₁+e₂. Any three are independent, so the rank is the smaller of three and the number of nonempty blocks. The largest block has size (3N−12)/18, from A,D,E (tied at r=2). Consequently the least erasures to lose two ranks are (N−1)/3, and losing all three requires erasing every profile. Together with the first rank threshold these are all three generalized Hamming weights.
 
 The weight of a binary functional is the number of profiles on which it is nonzero. Its support must be erased to destroy the corresponding rank channel. Label a functional by its three-bit mask with bit 0 on the marked label. Multiplying weights by 18 gives
      
