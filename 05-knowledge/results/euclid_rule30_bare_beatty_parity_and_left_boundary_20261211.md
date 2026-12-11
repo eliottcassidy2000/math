@@ -91,3 +91,48 @@ for(let p=2;p<=M;p+=2)for(let q=1;q<(p&-p)&&q<p;q+=2)if(gcd(p,q)===1){
 console.log({a,P,count,covered,maxS,maxTest,missing:escape.length,first:escape.slice(0,25)});
 
 ```
+
+
+## Precisely where a generic dyadic parity argument stops
+
+For odd q≤2^v the floor values floor((2^v t+u)/q) for t=0,…,q−1 are pairwise distinct modulo 2^v: consecutive increments around the cycle are all at least one, and sum to 2^v. Since multiplication by h permutes these t-classes, the b_r=F(r) are distinct modulo 2^v. Therefore for *any* dyadic original period P, the image time modulo 2^v P recovers the original time modulo P. First recover r from the phase b_r mod 2^v. Then recover n mod P using (F(qn+r)−b_r)/2^v=h n and the invertibility of h. This proves that eventually periodic dyadic observations alone cannot eliminate the remaining slopes: if target traces are unconstrained, they can always be defined on the image phases to reproduce all original dyadic traces. That is why the actual Rule 30 left-rim values, not just their periodicity, matter.
+
+## Packed completion through numerator 16,384
+
+The same finite argument with a distinct packed 64-bit implementation excludes all **53,215** remaining reduced slopes, checking **899,935,077** slope/intercept cases. The 196,624-column left prefix returns after 32 steps at time 393,248. All mismatches use source s in −2…10. The highest phase witness tested is 8187. Combined with the analytic filters this excludes every rational Beatty slope greater than one with reduced numerator at most 16,384, for every intercept. It includes all integer slopes through 16,384. Arbitrary larger even numerators and non-Beatty schedules are not claimed.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using U=uint64_t;
+static int floorq(int64_t a,int q){return a>=0?a/q:-int((-a+q-1)/q);}
+int main(int argc,char**argv){
+ const int M=argc>1?atoi(argv[1]):8192,S=10,W=(S+2)*M+16,T=2*W,n=(W+63)/64;
+ vector<U>x(n),y(n);x[0]=1;const U lastmask=W%64?(U(1)<<(W%64))-1:~U(0);
+ auto step=[&](){U old=0;for(int i=0;i<n;i++){const U a=x[i];y[i]=((a<<2)|(old>>62))^(((a<<1)|(old>>63))|a);old=a;}y.back()&=lastmask;x.swap(y);};
+ for(int t=0;t<T;t++)step();const auto first=x;
+ vector<vector<uint8_t>>rows;do{vector<uint8_t>z(W);for(int i=0;i<W;i++)z[i]=(x[i/64]>>(i%64))&1;rows.push_back(move(z));step();if(rows.size()>128)abort();}while(x!=first);
+ const int P=rows.size();if((P&(P-1)))abort();rotate(rows.begin(),rows.begin()+((P-(T&(P-1)))&(P-1)),rows.end());
+ auto bit=[&](int t,int s)->int{if(s<0)return 0;if(s>=W)abort();return rows[t&(P-1)][s];};
+ cout<<"cycle "<<T<<" "<<W<<" "<<P<<endl;
+ uint64_t cases=0,slopes=0;int maxs=-2,maxt=0,escaped=0;
+ for(int p=2;p<=M;p+=2){
+  for(int q=1;q<(p&-p)&&q<p;q+=2)if(gcd(p,q)==1){
+   slopes++;
+   for(int k=0;k<q;k++)for(int b=2+floorq(k-2*p,q);b<=0;b++){
+    const int u=q*b+k;
+    bool good=false;int t=0,s=-2;
+    for(;t<q*P&&!good;t++){
+     const int tt=floorq(int64_t(p)*(t+1)+u,q)-1;
+     for(s=-2;s<=S;s++){const int h=2*tt-floorq(int64_t(p)*(2*t-s)+u,q);if(bit(t,s)!=bit(tt,h)){good=true;break;}}
+    }
+    if(!good){if(++escaped<=30)cout<<"escape "<<p<<" "<<q<<" "<<b<<" "<<k<<endl;}
+    else {cases++;maxs=max(maxs,s);maxt=max(maxt,t-1);}
+   }
+  }
+  if(p%1024==0)cout<<"through "<<p<<" slopes "<<slopes<<" cases "<<cases<<" escapes "<<escaped<<" max "<<maxs<<" "<<maxt<<endl;
+ }
+ if(escaped)return 1;
+}
+
+```
