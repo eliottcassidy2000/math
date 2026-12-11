@@ -45,6 +45,8 @@ The global proof is uniform over the compact allowed parameter intervals; only t
 \]
 This is a power saving for \(\delta<1/16\); at \(\nu=0,\kappa=2\delta\) the incidence hypotheses still hold throughout that range. Here \(I=4/3\) and the fractional saving exponent is \(\min(1/3-4\delta,1/2-8\delta)\). At \(\nu=0,\kappa=5/36\), choose \(\delta\) just below \(1/16\), so clipping gives \(\gamma=2\delta,\ \nu'=5/36-2\delta\). The annulus inequality is \(2\delta+5/24<1/3\), exactly strict for \(\delta<1/16\). This gives \(I\) arbitrarily close to \(95/72\) with a fixed positive exceptional saving. The same argument works for a disjoint translated packing of uniformly comparable cardinality; it does not assert a result for every translate at the finer scale.
 
+**Concurrent completion.** [Cauchy's full prime-power calculation](cauchy_pollock_local_collisions_full_prime_power_completion_20261211.md) independently reaches the same every-window exponent at full defect width and proves a stronger local exponential-sum input. The typical-window bound here uses the shared global collision budget and does not require that additional input.
+
 ## Scope of the checks
 
 The replay checks rational exponent inequalities, not prime distribution or the analytic completion input. Those inputs are the cited proofs. The distinction is between a collision bound charged independently to each prescribed box and one global budget charged only once across disjoint marked boxes; neither argument replaces the off-resonance identity or its CRT.
