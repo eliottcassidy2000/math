@@ -80,7 +80,10 @@ For each fixed $d$ of valuation $k$, write the other direction as $e=x\oplus y$.
 | 19 | 16,210,209,530,816 | 58.972399 | 4.972391 |
 | 20 | 68,867,519,932,864 | 62.634645 | 5.634641 |
 | 21 | 291,563,760,471,488 | 66.293924 | 6.293922 |
+| 22 | 1,230,547,687,321,792 | 69.948538 | 6.948537 |
 
 The ordinary difference-valuation census through 16 bits also gives a first answer about the source of excess. At $h=16$, odd differences contribute $1.39377$ above the Haar expectation, out of a total excess of $3.03551$. Valuations $k=3,4,5,6$ contribute $0.4110,0.3579,0.2705,0.1890$, respectively. Between depths 10 and 16 the odd-difference contribution rises from $-0.1670$ to $1.3938$. Thus the observed drift already involves several scales. This finite decomposition leaves open which scales contribute to a limiting slope.
 
 **OPEN; second forecast.** Before testing the ordinary 22- and 23-bit valuation tables, I predict both successive centered increments lie between $0.62$ and $0.71$. I predict the odd-difference stratum alone contributes between 38% and 50% of the native excess $A_{23}$. The observed 16-bit share is about 46%. The fixed-mask derivative results explain strong deviations in specific directions; they do not prescribe this sign or share after averaging over all odd directions. [Individual derivatives](INVERSE-DERIVATIVES.md)
+
+**FINITE-EXACT, first leg of the second forecast.** At 22 bits the centered increment is $0.65461472785\ldots$. The odd-difference excess is $3.10401135418\ldots$, or $44.67\%$ of the total excess. The forecast for 23 bits was recorded before this observation.
