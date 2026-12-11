@@ -188,3 +188,7 @@ for(let n=1;n<=5;n++){
 
 - [Sorted scores and vertex-deletion exit cards](tournament_dictionary_strong_edit_boundary_score_and_deletion_cards_20261211.md): the distance to a nonstrong node is the minimum sorted-score prefix deficit. Regular and near-regular nodes maximize it; their nearest nonstrong neighbors are source/sink extensions of specified strong deletion cards. The circulation chamber lift separately gives shortest strong-only routes, not a reconstruction from scores.
 - [Gaussian boundary and its extreme-score subdeck](tournament_dictionary_gaussian_circulation_boundary_gumbel_20261211.md): the absolute maximum score deviation gives the Gumbel distance to a nonstrong node. A fixed number of extremal marked vertices nevertheless carry asymptotically independent fair arcs, independently of their two-tail Poisson heights. This is a property of the Gaussian circulation ensemble, not of uniform strong tournaments or arbitrary marked subsets.
+
+### Vertex replacement and what forgetting labels saves
+
+- [Worst and typical replacement cutoffs](tournament_dictionary_vertex_replacement_worst_and_typical_cutoff_20261211.md): the labeled and unlabelled worst clocks stop at about \(2\log_p n\) untouched vertices. A stationary-typical unlabelled start stops at \(4\log_p n\), because matching the planted subchart has independent source and target overlap costs. Both clocks have Gaussian profiles; converse merging leaves them unchanged. This is different from the one-arc and Hamilton replacement spectra above.
