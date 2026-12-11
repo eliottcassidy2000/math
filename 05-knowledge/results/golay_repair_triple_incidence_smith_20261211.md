@@ -28,4 +28,10 @@ The full saturation \(L\) is the integer equal-degree lattice on triples, by [th
 \[
             C_3^{34}\oplus C_5^{16}\longrightarrow C_5^{16}
 \]
-is surjective, kills precisely the ternary summand and identifies the quintic one. It is therefore possible for pair co-attendance to see every rational pair direction and still miss a full prime-specific obstruction carried only by triples. The next repair test is to calculate how much of the \(C_3^{34}\) can be removed by single swaps from one actual partition, keeping the full triple sidecar.
+is surjective, kills precisely the ternary summand and identifies the quintic one. It is therefore possible for pair co-attendance to see every rational pair direction and still miss a full prime-specific obstruction carried only by triples. The next section tests single-swap repairs while retaining the full triple sidecar.
+
+## 4. One swap bank repairs the pair shadow but not the full triple lattice
+
+Number the twelve chart coordinates from 0. Encode a triple by its 12-bit mask. Fix the actual repair partition \((7,536,1120,2432)\). Adjoin every ordinary partition made by swapping one point between two of its four blocks (54 swaps). The replay gets rank \(202\) at 3 and full rank \(209\) at 5. Thus, although this bank repairs all 16 quintic directions in both the whole chart and its pair shadow, **seven** ternary defects remain in the whole chart. These are exact remaining factors of 3, since the enlarged image's saturation quotient is a quotient of the already elementary defect.
+
+For the same fixed first bank, the replay tests every one of the 220 Golay partitions as a second source. The original source adds nothing. Each of the 12 sharing one triple adds four independent ternary directions; each of the other 207 adds all seven. In the last case one can therefore choose seven swaps from the second bank to finish the integral repair, and seven are necessary once the first bank is fixed. For instance \((11,532,2144,1408)\) is a successful second source. The verification projects only onto the row quotient by the initial repaired span, retaining the seven residual directions rather than comparing saturated pair ranks. This is a finite statement for the displayed first source, not an unverified assertion about every first source.
