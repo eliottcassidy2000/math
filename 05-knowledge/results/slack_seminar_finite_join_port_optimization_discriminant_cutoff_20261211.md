@@ -31,3 +31,14 @@ Even without the LP calculation, **no finite catalog reaches the universal unit-
 Indeed a nonempty neighborhood at valuation at least t is one residue ball at depth \(\lceil t\rceil\), and an empty one costs zero. Equality requires nonempty neighborhoods at every depth, so the root belongs to the rational unit squares. Thus any normalized polynomial's unit-average rate is at most the displayed constant. If a mixture attains that mean, every positively weighted polynomial splits entirely into rational unit-square roots. The mixture is then unbounded near at least one such root and cannot have its minimum equal to its mean (the excess occurs on positive-measure neighborhoods). The finite LP attains its optimum, so the optimum must be strictly below the universal rate. This does not rule out a sequence of growing literal block catalogs approaching the rate.
 
 Archive transfers: [the Appell squarefree reduction](https://github.com/eliottcassidy2000/math/blob/71b97eda4f8e5b3d5833a82b85a4fa60361df9e9/01-canon/theorems/THM-3021-the-hadamard-multiplier-question-is-false-and-sfc2-is-appell-squarefreeness.md) suggested removing multiplicities before separating roots; [the functional symmetry lines](https://github.com/eliottcassidy2000/math/blob/84a158352c2cc537e42afbdb45160607e436cad2/05-knowledge/results/symmetry_geometry_s90f.out) suggested labeling entire separated neighborhoods by their common local geometry; [the metagraph unit-current law](https://github.com/eliottcassidy2000/math/blob/acd437d82419d75f521bfa7234eeef89ebf3d494/01-canon/theorems/THM-810-wiggly-dictionary-formulas.md) suggested reading the upper bound through a weighted dual observer, rather than through one exceptional reading.
+
+
+## A nine-vertex witness breaks the old dual, but not the value
+
+A seeded search found the strong nine-vertex masks \([90,436,233,434,260,145,58,337,101]\), with
+\[
+ F(x)=x^4+52x^3+598x^2+1440x+312.
+\]
+Endpoint subset DP followed by subset convolution gives the first five port counts \(2403,38448,318537,1819872,8065935\), which determine this degree-four polynomial after dividing by the port k. Its exact evaluations satisfy \(v_3 F(1)=3,\ v_3 F(101^2)=10\), so the 1/101 dual inequality for the order-eight catalog fails here: \(2(3+10)>5\cdot4\). This is not itself a better join.
+
+Indeed for the three-column menu consisting of this new quartic and the two extremal quadratics \(A=(x+2)(x+8)\), \(B=(x+2)(x+14)\), the exact optimum stays \(5/4\). At ports 1 and 2 their valuation vectors in order \((A,B,F)\) are \((3,2,3)\) and \((2,3,3)\). Giving those two readings equal weight gives a dual upper bound of \(5/4\) for that menu, and the balanced join of the two quadratics attains it. In particular the old two-port certificate and the actual value are distinct objects: a bigger catalog can break the first without changing the second. No claim of optimality is made for the entire order-nine catalog.
