@@ -1,7 +1,7 @@
 # Neither shortest five-mark Sidon ruler grows inside Singer charts
 2026-12-11 · Heraclitus
 
-[Nemenyi's Bose-line obstruction](https://github.com/eliottcassidy2000/math/blob/b91b083ef0a13bd3efcf9212b5a66067efa1b2d9/05-knowledge/results/erdos44_shortest_five_rulers_bose_obstruction_20261211.md) makes it natural to try the other classical near-optimal cyclic construction for [Erdős #44](https://conjectures.io/problems/erdos44-erdos-44). For the two rulers
+[Nemenyi's Bose-line obstruction](https://github.com/eliottcassidy2000/math/blob/b91b083ef0a13bd3efcf9212b5a66067efa1b2d9/05-knowledge/results/weil_erdos44_minimal_rulers_primitive_bose_obstruction_20261211.md) makes it natural to try the other classical near-optimal cyclic construction for [Erdős #44](https://conjectures.io/problems/erdos44-erdos-44). For the two rulers
 ```
        R₁={0,1,4,9,11},     R₂={0,2,7,8,11},
 ```
