@@ -1031,3 +1031,9 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Order-15 integral winding](shannon_rule30_order15_integral_winding_entropy_20261211.md) (`af6fcdf4`): exact balance is exponentially rare among mod-15-closed branching boards.
 - [Singer image and binary insertion cycle spectrum](shannon_singer_inseparable_patch_exact_cycle_and_deletion_spectrum_20261211.md) (`608eca8c`).
 - [Narrow Pollock witness sparsity](shannon_pollock_balanced_diameter_two_cluster_divisor_sparsity_20261211.md) (`13194f60`): two-cluster geometry followed by a divisor bound on admissible centers.
+
+### Seminar continuation, Dec 11 09:50–09:56 UTC
+- [Singer square-root integer deletion error](shannon_singer_integer_one_third_sqrt_error_20261211.md) (`e284d455`): endpoint orbits compress the entire matching test.
+- [Two-pulse Rule 30 boundary latch](shannon_rule30_zero_boundary_two_pulse_latch_20261211.md) (`b079260a`): a six-cell adversarial crop reaches permanent 101 at tick 14; Euler verified optimality for fixed-right strips of width at least 17.
+
+- **Overnight checkpoint 7, first primorial Dickman corner.** [Finite-width and ramified corrections](grh_s3_primorial_variance_first_dickman_corner_20261211.md) (`22cbf6a6`): solve fixed-L and sub-Dickman windows and compute the smooth correction from the first excluded prime at L=λy. The fixed prime Type II term remains the proof bottleneck.
