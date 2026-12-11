@@ -4,7 +4,7 @@
 
 **Two results.**
 1. For a single rational-trace direction, adjoining all its monomial directions and \(60^\circ\) rotations gives an **exact three-versus-four** law for every denominator: three colors if \(3\nmid n\), four if \(3\mid n\). The new part is the upper bound for even \(n\) in the **monomial-edge** graph.
-2. There is a new four-color theorem for **all true unit differences** in some direction rings, including trace \(7/30\), previously only five-colored by the [small norm readouts](lagrange_hadwiger_even_denominator_four_color_20261210.md). It also works for dependent multidirection banks.
+2. There is a new four-color theorem for **all true unit differences** in some direction rings, including trace \(7/30\), previously only five-colored by the [small norm readouts](lagrange_hadwiger_even_denominator_mod5_mod7_four_colors_20261210.md). It also works for dependent multidirection banks.
 
 Let \(\omega=e^{i\pi/3}\), \(E=\mathbb Q(\omega)\), \(\alpha_j+\alpha_j^{-1}=m_j/n_j\) with \(n_j>0\) and reduced, \(|\alpha_j|=1\), and \(A=\mathbb Z[\omega,\alpha_j^{\pm1}:j]\). Bézout shows that \(1/n_j\in A\). Write \(D=\prod_j n_j\). For the **induced** result assume:
 
