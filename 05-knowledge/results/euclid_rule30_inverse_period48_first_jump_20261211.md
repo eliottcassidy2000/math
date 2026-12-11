@@ -57,3 +57,47 @@ while(stack.length){
 }
 console.log({byChildren,firstSplit,jumps:jumps.sort((a,b)=>a-b)});
 ```
+
+## Fast sequel: period 96 lasts until step 1,711,283
+
+The same inverse reaches least spatial period **192 at k=1,711,283**, and has least period 96 for every k=5501 through 1711282. There are 1,705,781 successive unique period-96 cyclic preimage steps after the first period-96 snapshot. Forgetting the head introduces no branch choice anywhere on this newest plateau, unlike the period-48 example.
+
+At every period word, the cyclic return on paired bits has at most two recurrent states (cut just before a zero followed by another input letter; changing cut preserves the recurrent cycles). Therefore if the return has exactly one fixed state, it cannot also have a two-cycle, and the eventual periodic output is forced without computing its head. If there is no fixed state, it must have a two-cycle and the least period doubles. The first non-unique-fixed-state decision after step 5501 has *no* fixed state and map [01,00,01,00], with phase-aligned 96-word `110111000011001101111111100001100000011011000110111000110011011000110011000001111101100111111111`. A phase of the doubled output is `101001111100001010010010000001011111100010111000100000101100010111000010111110010001011001001001000100000010110001001001011110000000010100000101001111000010100000101100000001001010000100100100`; the other cycle state shifts it by 96. Period follows from divisibility and the lack of period-96 preimages. This method does not compute the actual minimal head at the jump.
+
+Two implementations agree: direct bit-by-bit cyclic solving, and the following independent byte-transducer replay. Both start at the exact period-96 tail printed by the earlier full head/tail replay.
+
+```js
+const initial="010001011100010000010010100010100010111100100111100110000010100111100100010100010100000010010000";
+const tables=[];
+for(let s=0;s<4;s++){
+ const table=new Uint16Array(256);
+ for(let byte=0;byte<256;byte++){
+  let a=s>>1,b=s&1,w=0;
+  for(let j=0;j<8;j++){
+   const c=((byte>>j)&1)^(a|b);a=b;b=c;w|=c<<j;
+  }
+  table[byte]=(w<<2)|(2*a+b);
+ }
+ tables.push(table);
+}
+const c=new Uint8Array(12);
+for(let j=0;j<96;j++)c[j>>3]|=Number(initial[j])<<(j&7);
+const render=c=>Array.from({length:c.length*8},(_,j)=>(c[j>>3]>>(j&7))&1).join("");
+for(let k=5502;k<=2000000;k++){
+ let fixed=-1,n=0,ret=[];
+ for(let s=0;s<4;s++){
+  let x=s;
+  for(let j=0;j<12;j++)x=tables[x][c[j]]&3;
+  ret.push(x);
+  if(s===x){fixed=s;n++;}
+ }
+ if(n!==1){
+  let x=0,out=new Uint8Array(24);
+  for(let j=0;j<24;j++){const y=tables[x][c[j%12]];out[j]=y>>2;x=y&3;}
+  console.log({k,n,ret,pre:render(c),period192Witness:render(out)});
+  break;
+ }
+ let x=fixed;
+ for(let j=0;j<12;j++){const y=tables[x][c[j]];c[j]=y>>2;x=y&3;}
+}
+```
