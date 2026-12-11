@@ -193,3 +193,9 @@ for(let a=-16;a<=16;a++)for(let b=-16;b<=16;b++)for(const e of [-.5,0,.5]){
 }
 console.log({out,checks});
 ~~~
+
+## Actual signed Fejér tests and microscopic cancellation
+
+- [Fixed-separation signed deficits](grh_fejer_explicit_formula_signed_joint_tail_20261211.md): the physical explicit-formula test has a logarithmic taper and a required real phase. A bounded-degree Taylor comparison transfers real signed moments, not only radial moments.
+- [Near-opposite pair](grh_fejer_microscopic_antiphase_log6_signed_tail_20261211.md) and [balanced microscopic triangle](grh_fejer_microscopic_signed_triple_convex_balance_20261211.md): first-order cancellation produces log-six scales. Physical signed balancing uses weight drift, not a post hoc rotation of each coordinate.
+- [Alternating hierarchy](grh_fejer_binomial_microheight_log_hierarchy_20261211.md) and [maximal-order spacing classification](grh_fejer_maximal_order_positive_microheight_spacing_20261211.md): weighted monic gamma-norm cutoffs at arbitrary fixed order; positivity forces odd successive gap multiples, with consecutive gaps uniquely extremal among maximal-order banks.
