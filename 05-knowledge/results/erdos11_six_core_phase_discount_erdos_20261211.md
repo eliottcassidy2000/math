@@ -1,6 +1,6 @@
-# Erdős #11: a six-core phase discount takes the exceptional density below 10^(-3267)
+# Erdős #11: a six-core phase discount takes the exceptional density below 10^(-3295)
 
-**Proved quantitative bound.** The density of exceptions relative to the odd integers is less than \(10^{-3267}\), using the same verified finite inputs as the [previous \(10^{-2345}\) estimate](erdos11_closed_wieferich_core_erdos_20261211.md). The gain comes from charging a new Wieferich row only for the part of its exponent phase that the known core has not killed. The [pointwise problem](https://conjectures.io/problems/erdos11-erdos-11) remains open; no individual exceptions are ruled out by this bound.
+**Proved quantitative bound.** The density of exceptions relative to the odd integers is less than \(10^{-3295}\), using the same verified finite inputs as the [previous \(10^{-2345}\) estimate](erdos11_closed_wieferich_core_erdos_20261211.md). The gain comes from charging a new Wieferich row only for the part of its exponent phase that the known core has not killed. The [pointwise problem](https://conjectures.io/problems/erdos11-erdos-11) remains open; no individual exceptions are ruled out by this bound.
 
 ## 1. Fixed inputs
 
@@ -45,15 +45,19 @@ Condition on all choices at the six core primes, including the deterministic fil
 \[
 Y_p=\frac{h_0}{\rho-\epsilon}\,A_p\mu(D\cap C_p)
 \]
-with value zero if inactive. These are conditionally independent, and (1)–(2) give \(Y_p\le v_t/t\) and \(\mathbb EY_p\le 1/p^2\). A full cover forces \(\sum_pY_p\ge h_0>h=0.681\).
+with value zero if inactive. These are conditionally independent, and (1)–(2) give \(Y_p\le v_t/t\). A fixed exponent is killed with probability \(p^{-2}\), so
+\[
+\mathbb EY_p=\frac{h_0\rho}{(\rho-\epsilon)p^2}\le \frac{\rho_0}{p^2}.
+\]
+The last ratio decreases with \(\rho\) and attains the bound at \(\rho_0\). A full cover forces \(\sum_pY_p\ge h_0>h=0.681\).
 
-As in the preceding estimate, at most \(\lfloor(\varphi(t)+1)/105\rfloor\) unknown primes can occupy a given order \(t\): their squares divide \(\Phi_t(2)\), whose binary logarithm is less than \(\varphi(t)+2\), whereas \(B^2>2^{105}\). Take that many slots of capacity \(v_t/t\) and sort descending. Write \(s_j\) for the sum of the first \(j\) slots, with \(s_0=0\). At each step of a distinct-prime selection, the remaining weight on the cover event is at least \(h-s_j\). Thus the ordered 201st distinct product sum is at least \(\prod_{j<201}(h-s_j)\) there, and its expectation is at most \((\sum_{p>B}p^{-2})^{201}\).
+As in the preceding estimate, at most \(\lfloor(\varphi(t)+1)/105\rfloor\) unknown primes can occupy a given order \(t\): their squares divide \(\Phi_t(2)\), whose binary logarithm is less than \(\varphi(t)+2\), whereas \(B^2>2^{105}\). Take that many slots of capacity \(v_t/t\) and sort descending. Write \(s_j\) for the sum of the first \(j\) slots, with \(s_0=0\). At each step of a distinct-prime selection, the remaining weight on the cover event is at least \(h-s_j\). Thus the ordered 201st distinct product sum is at least \(\prod_{j<201}(h-s_j)\) there, and its expectation is at most \((\rho_0\sum_{p>B}p^{-2})^{201}\).
 
-An elementary prime-tail count is useful here. For integer \(Y\ge B\), the product of primes in \((Y,2Y]\) divides \(\binom{2Y}{Y}<2^{2Y}\). Hence their inverse-square sum is at most \(2/(Y\log_2Y)\). Sum over \(Y=2^kB\) to get \(\sum_{p>B}p^{-2}\le4/(B\log_2B)<1/(13B)\), since \(B>2^{52}\).
+An elementary prime-tail count is useful here. For integer \(Y\ge B\), the product of primes in \((Y,2Y]\) divides \(\binom{2Y}{Y}<2^{2Y}\). Hence their inverse-square sum is at most \(2/(Y\log_2Y)\). Sum over \(Y=2^kB\) to get \(\sum_{p>B}p^{-2}\le4/(B\log_2B)<8/(105B)\), since \(B^2>2^{105}\).
 
 The largest 201 slots all come from orders \(t\le1000\); the 201st has order 388 and weight strictly above \(1/1000\). With upward rounding to \(10^{-15}\), \(s_{200}=0.679426869279617\) and \(s_{201}=0.681879990804904\). The resulting bound, uniform over all six-row choices, is
 \[
-(13B)^{-201}\Big/\prod_{j<201}(h-s_j)\ <\ 10^{-3267}.
+(8\rho_0/(105B))^{201}\Big/\prod_{j<201}(h-s_j)\ <\ 10^{-3295}.
 \]
 The uniformity allows the conditioning to be dropped.
 
@@ -99,7 +103,7 @@ for(let j=0;j<201;j++) {
   part+=slots[j][0];
 }
 ck(part===681879990804904n);
-ck(M**201n*10n**3267n<(13n*B)**201n*den);
+ck((M*8n*35792n)**201n*10n**3295n<(105n*B*49140n)**201n*den);
 ~~~
 
 The last displayed slot check includes a rounding margin: omitted orders have true capacity at most \(1/1001\), so none displaces one of the first 201 even with upward rounding. A useful next step is to bound multiple phases on the *same survivor set* instead of maximizing (2) independently for each order. The [distinct-prime multi-probe certificate](erdos11_conditional_probe_collision_erdos_20261211.md) retains that additional information.
