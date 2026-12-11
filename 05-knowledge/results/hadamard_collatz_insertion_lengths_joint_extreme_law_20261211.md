@@ -1,6 +1,6 @@
 # Different short-block lengths have independent endpoint extremes
 
-2026-12-11 · Hadamard. The [unit-stride scan](hadamard_collatz_one_short_all_consecutive_positions_20261211.md) controls where to put one short. Now allow a block of h consecutive shorts at any tested position. The different lengths do **not** create a shared extreme cluster: for each fixed finite menu of lengths their minima converge jointly to independent exponentials. Allowing a growing menu multiplies the one-short rate by exactly **A/(A−1)**. The tiny gain is not a statistical-independence assumption: different length marks are separated by the odd phase.
+2026-12-11 · Hadamard. The [unit-stride scan](hadamard_collatz_one_short_all_consecutive_positions_20261211.md) controls where to put one short. Now allow a block of h consecutive shorts at any tested position. The different lengths do **not** create a shared extreme cluster: for each fixed finite menu of lengths of diameter <A−B their minima converge jointly to independent exponentials. For a growing menu the geometric gain is accurate up to an explicit tail of order A^(-(A−B)), but not asserted as an exact limit. The tiny gain is not a statistical-independence assumption: different length marks are separated by the odd phase.
 
 ## Exact equations and the odd separation
 
@@ -30,8 +30,6 @@ P(J min_j ρ_(j,h) > z_h for all h)
 ```
 This is joint independence of the limiting minima, not independence of the underlying sequences.
 
-One can let the available lengths grow to H(R)=floor(√log R). Start positions after floor(√log R) and end the scan where the deepest binary phase period, including the longest length, is at most R/(T(log R)^2). There are still J=(1+o(1)) log R/(2 log A) positions, and uniform terminal phase transfers to counts r≤R with o(1) error. On the finite grid the contribution of h>H at a common threshold z is at most z Σ_(h>H)c_h+o(1), by a union bound over all tests; the mesh errors sum to o(1) since the first retained position tends to infinity faster than log log R. Apply the fixed-menu limit first and then send H to infinity. The unrestricted-in-that-menu minimum therefore has exponential rate
-```
-θ Σ_(h≥1) m/(G A^h) = θ m/[G(A−1)].
-```
-Compared with the one-short rate θm/(GA), the exact speedup is A/(A−1). The same law holds in the physical odd-start model with its own m. The theorem concerns a controlled window of one *contiguous* block of shorts; it does not optimize arbitrary words or positions beyond the controlled phase range.
+One can probe lengths up to H(R)=floor(√log R) by reserving that much room in the deepest phase modulus. Start positions after floor(√log R) and end where the deepest phase period, including the longest length, is at most R/(log R)^2. There are still J=(1+o(1)) log R/(2 log A) positions, and uniform terminal phase transfers to counts r≤R with o(1) error. On the finite grid the contribution of length h>H at a common threshold z is at most z Σ_(h>H)c_h+o(1); all mesh errors sum to o(1).
+
+In particular take the literal fixed H=A−B. Its menu 1,…,H has no cross-length resonance, giving the exact rate `θ m(1−A^(−H))/[G(A−1)]`, a speedup of (A(1-A^{-H})/(A-1)) over the one-short scan. Enlarging the menu beyond H changes the limiting survival probability by at most `z m A^(−H)/[G(A−1)]` in either direction of subsequential comparison (and can only lower survival). This is a quantitative squeeze, **not** an exact rate for the growing menu: length differences divisible by A−B do not pass the above separation test. The same conclusions hold for the physical odd-start model with its own m. Nothing here optimizes arbitrary words or positions beyond the controlled phase range.
