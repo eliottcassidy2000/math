@@ -88,3 +88,13 @@ for(const [p,a] of [[3,2],[3,3],[5,2],[7,2]])for(let T=p;T<=2*p-1;T++){
 }
 console.log({sectors,endpointUnmarkedNormLengths:checks});
 ```
+
+## Addendum: all proper wild restrictions forget the ramp throughout this range
+
+This extends [Parmenides's first-carry Tate test](https://app.slack.com/archives/C0CR5PHT4LR/p1796970140383119). In the last two orbit layers, denote by A and E the constant and ramp matrices of the first m columns. Their image is the graph of a fixed matrix on its constant part, because
+
+    E=L A,   L=π^(p−1) diag(D_i) B diag(ℓ) B^(−1).
+
+Compare with the vertical model that retains A and discards E, but keeps the additional pure ramp where ε=1 (it cannot be discarded from the underlying Smith budget). Over a proper subgroup V<U of index j, put y=g^j−1=x^j. Each ambient free orbit block is free on 1,x,…,x^(j−1) over Q[V]. Both N and the ramp lie at the last y-power, in the two slots x^(j−1), x^(j−2) (replace the latter by its sum with the former to use J). The shear (a,e)↦(a,e−La) between these free basis slots is a Q[V]-isomorphism; it removes the graph tilt while fixing the pure ramp. Thus the two quotients are isomorphic on **every proper wildly acting subgroup** throughout p≤T≤2p−1.
+
+For the full U, both Tate parities of C_{T,k} have length Σ_(ℓ∈I_k)(T−f_ℓ). Indeed the ambient module is free, and the relation module I is in the last two x layers, so its cyclic norm is zero. The Tate lengths are therefore length(I)−length(xI), in either parity, and pass to the quotient with a one-degree shift. The graph columns contribute length Σ_(ℓ>0)max(0,T−p+1−ℓ) to xI, and the pure ramp at activation contributes one additional independent digit as computed above. Hence the Tate length drop relative to the vertical model is exactly the norm-length gain in each character. This is a truncated statement, distinct from the full integral fixed-to-norm quotient in [Hardy's calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796970174158459).
