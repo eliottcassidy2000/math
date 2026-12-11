@@ -43,6 +43,19 @@ For a parabola g(u)=κu², κ≥0, the factor is (1+2κη²)^−1/2 and the cond
 ```
 No spherical symmetry is assumed: the normal and tangent are correlated before this conditioning, with limiting covariance aᵀCb=2 at λ=0. The factor changes with curvature even though the exponential rate stays at the same saddle.
 
+
+## Exact normal and tangent variance throughout the merged window
+
+[Lagrange independently obtains the flat-face law and its constant](lagrange_merged_prime_total_face_and_wedge_20261211.md). In fact the curvature factor can be made explicit for every finite λ. In the interface law put score a=(2,1,0) and contrast b=(2,−1,0) on the three categories. Differentiating mean score or contrast in the interface variable s gives minus its covariance with the score. Both means fall from 2 to 0 across the front. Integrating gives aᵀCa=2 and aᵀCb=2 in the two-coordinate notation of the first section. Thus C₁₂=−2J(λ), C₂₂=−C₁₂, and η²=8J(λ), where J(λ)=∫ p_F p_R ds.
+
+Let A=exp(λ/2) and I(A)=∫₀^∞dy/(1+Ay+y²). From x=exp(−s), y=x/A, and inversion y↦1/y within the resulting integral, 
+```
+ J(λ)= A ∫₀^∞ dy/(1+Ay+y²)²
+     = A(2I(A)−A)/(4−A²),   A≠2,
+ J(2 log 2)=2/3.
+```
+To see the second equality, write I as the integral of (1+Ay+y²)/(1+Ay+y²)², using equality of the constant and y² integrals by inversion and ∫ y/(1+Ay+y²)²=−I′. Completing the square gives I=2 acos(A/2)/sqrt(4−A²) below 2 and I=2 acosh(A/2)/sqrt(A²−4) above 2, and differentiation gives I′=(AI−2)/(4−A²). The A=2 value is the elementary (1+y)^−4 integral. Equivalently J=∫₀^∞du/(1+u+(u/A)²)². The latter immediately proves strict increase in λ and convergence to 1. Consequently v=2 is shape-independent along the aligned flat face, while the residual contrast variance is strictly sensitive to the front separation. The parabolic factor for every λ is 1/sqrt(1+16κJ(λ)). The closed form was checked by 18 million midpoint evaluations at nine A values, including the removable pole and both branches.
+
 ## Numerical control
 
 The following midpoint quadrature checks the limiting Gaussian mechanism at the flat and three curved boundaries, with 4,915,200 integrand evaluations. It uses the exact bivariate normal surrogate in the cited scaling; it is **not** an enumeration of interval primes or a substitute for their arithmetic comparison.
