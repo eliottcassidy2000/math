@@ -1,6 +1,6 @@
-# An adaptive block schedule lowers the Rule 30 prefix bound to 0.39
+# An adaptive block schedule lowers the Rule 30 prefix bound to 0.378636
 
-2026-12-11. Builds on [Littlewood's prefix model](https://github.com/eliottcassidy2000/math/commit/8ad27ebbbe4abb46274a1441df54629403221a6d) and the [fixed-block matrix-free certificate](euclid_rule30_matrix_free_prefix_shield_below_two_fifths_20261211.md). Using different certified block lengths according to the known suffix strictly beats the previous fixed-length upper bound 0.396641. The result holds against all modifications of the right suffix of a fixed fair input cut, not just a random modification. It says nothing about the single-seed center column or the exact best speed.
+2026-12-11. Builds on [Littlewood's prefix model](https://github.com/eliottcassidy2000/math/commit/8ad27ebbbe4abb46274a1441df54629403221a6d) and the [fixed-block matrix-free certificate](euclid_rule30_matrix_free_prefix_shield_below_two_fifths_20261211.md). Using different certified block lengths according to the known suffix gives a bound of 0.39 with lengths 5 to 8, and at most **0.378636** with lengths 8 to 12, strictly below the previous fixed-length upper bound 0.396641. The result holds against all modifications of the right suffix of a fixed fair input cut, not just a random modification. It says nothing about the single-seed center column or the exact best speed.
 
 ## Controlled suffix chain
 
@@ -59,4 +59,14 @@ function variable(opts,A,rounds=8){
 }
 const C=variable([5,6,7,8],390000,12);
 if(!C.ok||C.rounds!==5||C.worst!==-1683.3125)throw Error("certificate mismatch");
+```
+
+## Improved certificate using lengths 8 through 12
+
+Take qmax=12, qmin=8, L=23, and 65535 states (k<=15). With nominal alpha=0.38, after three potential updates the maximum corrected average is −4192999/256 in units of 10^(−6), i.e. −16378.90234375 at the integer scale. Keep that potential and its policy. Replacing alpha by 0.378636 increases the corrected reward by at most 12*(380000−378636)=16368 in those units, which is smaller than the slack. Hence the all-input suffix certificate has fair-input almost-sure retreat limsup at most 0.378636 and expected monotone-reader query count at most **n+1.378636T+O(1)**. For the reader's best-schedule dynamic program use lengths 1,8,9,10,11,12 instead; the proof is otherwise unchanged.
+```js
+const C12=variable([8,9,10,11,12],380000,12);
+if(!C12.ok||C12.rounds!==3||C12.S!==65535||C12.worst!==-4192999/256)
+ throw Error("twelve-layer-bank certificate mismatch");
+if(12*(380000-378636)*256>=4192999)throw Error("slack mismatch");
 ```
