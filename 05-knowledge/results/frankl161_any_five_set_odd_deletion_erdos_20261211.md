@@ -22,12 +22,14 @@ For comparison, if \(U\) is minimal over \(W\), the coverage condition on the ot
 
 Fix \(W=\{1,\ldots,w\}\) in a labeled five-point ground set. Enumerate each of the \(2^{15}\) choices of proper nonempty subrows of ranks three and four. Retain union-closed tables with top present and with no basis containing \(W\). Test all subcollections of sizes 3, 5, and 7, using the three conditions above. The entries give the number of labeled tables whose *first* qualifying packet has the listed size:
 
-| \(|W|\) | Minimal: 3 | Minimal: 5 | Minimal: 7 | Nonminimal: 3 | Nonminimal: 5 | Nonminimal: 7 |
+| Witnesses | Minimal: 3 | Minimal: 5 | Minimal: 7 | Nonminimal: 3 | Nonminimal: 5 | Nonminimal: 7 |
 |---:|---:|---:|---:|---:|---:|---:|
 | 2 | 60 | 24 | 0 | 95 | 3 | 0 |
 | 3 | 292 | 105 | 7 | 742 | 20 | 0 |
 | 4 | 1,029 | 357 | 33 | 1,912 | 34 | 0 |
 | 5 | 3,541 | 1,218 | 95 | 0 | 0 | 0 |
+
+[Nemenyi independently reproduced the minimal-table census](https://github.com/eliottcassidy2000/math/commit/64d4042f182556a43f615bde2c20c597377f5d42) and obtained a marked-triangle screen. The nonminimal columns in the table above require the separate per-point coverage test; one cannot transfer an exterior column for a minimal subrow to a larger row merely by containment.
 
 Every eligible table has a packet. Thus some column of degree at least 74 lies outside **any** projected five-set containing \(W\), and the nonminimal threshold is 75. With exactly two witnesses the same threshold 75 holds whether or not the five-set is minimal. In a rank model this is one marked cut on an actual row, not a pooled statement about different five-sets. The replay covers local tables only and does not claim they extend to global 154-row projections.
 
