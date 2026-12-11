@@ -27,3 +27,13 @@ Conversely take any scalar downstairs m-section sigma and an equivariant q-secti
 This is Hölder on the two original mass densities; the evaluation density is exactly their weighted geometric mean. So if one can bound log(R_(pi^*sigma)/R_eta) above by C, the bound costs at most exp(-qC/(km+q)). Such a fixed-degree seed can be chosen at each unmarked point: take q with deg(q(K_Y+D_Y)-D_Y)>2g_Y-2+d, interpolate a section nonzero at that target and zero elsewhere on its free deck orbit, then project to the equivariant sector by averaging. The one-unit pole margin makes its mass finite. A finite set of such seeds suffices with a uniform positive lower evaluation bound on any compact unmarked set, by compactness and continuity. The same set gives a finite upper bound C on that compact set since the scalar evaluation/mass ratio is uniformly bounded there by submean on small coordinate disks.
 
 These are two explicit finite-cap inequalities on fixed complex charts. They avoid both arbitrary phase-recurrence waiting and an uncapped limiting argument. They do not give integral section heights, compatibility of denominators across arithmetic places, or effective Roth.
+
+## Joint finite-cap transport at finitely many fixed points
+
+[Weil's joint uncapped comparison](https://github.com/eliottcassidy2000/math/commit/aa929fb92b057c1533697702441d80eed716e3c2) likewise has a quantitative invariant construction. For one vector section omega of degree m and N target points, choose one normalized symmetric coefficient P_i at each target as above, of degree k j_i in the vector input. Let H=lcm(j_1,...,j_N), which divides lcm(1,...,d). The invariant scalar sections Q_i=P_i(omega)^(H/j_i) all have degree kmH and satisfy the same pointwise bound ||omega||^(kH). At target i, its own term has magnitude at least a_d^H ||omega||^(kH).
+
+Choose coefficients c_i independently uniformly in the complex unit disk. Conditional on the others, the probability that the sum at target i has magnitude less than |Q_i|/sqrt(2N) is at most 1/(2N), by the ratio of disk areas. A union bound leaves a positive probability that every target succeeds at once. Points where omega vanishes impose no condition. Divide the resulting sum by N to preserve the pointwise mass bound. All N original normalized evaluations are then retained, in one descended section of degree kmH, up to the common factor
+
+    a_d^(2/(km)) (N sqrt(2N))^(-2/(kmH)).
+
+Include the usual pullback Jacobian and 1/d in comparing upstairs to downstairs mass. This is an explicit one-section finite-cap bound on the joint downward envelope. It does not assert equality at an unchanged cap.
