@@ -81,6 +81,7 @@ For each fixed $d$ of valuation $k$, write the other direction as $e=x\oplus y$.
 | 20 | 68,867,519,932,864 | 62.634645 | 5.634641 |
 | 21 | 291,563,760,471,488 | 66.293924 | 6.293922 |
 | 22 | 1,230,547,687,321,792 | 69.948538 | 6.948537 |
+| 23 | 5,179,280,452,511,936 | 73.602002 | 7.602002 |
 
 The ordinary difference-valuation census through 16 bits also gives a first answer about the source of excess. At $h=16$, odd differences contribute $1.39377$ above the Haar expectation, out of a total excess of $3.03551$. Valuations $k=3,4,5,6$ contribute $0.4110,0.3579,0.2705,0.1890$, respectively. Between depths 10 and 16 the odd-difference contribution rises from $-0.1670$ to $1.3938$. Thus the observed drift already involves several scales. This finite decomposition leaves open which scales contribute to a limiting slope.
 
@@ -109,3 +110,22 @@ $$
  \ll 2^{(3-\delta)t/2}/\sqrt{k}.
 $$
 Since $B$ has unit row sums, $\langle B-\Pi,\Pi\rangle=0$ and $\|\Pi\|_{\rm F}^2=1$. Squaring and summing the geometric series proves the claim. The random-tree mean on the same band is $L+O(L2^{L-h})$, so even the total difference from that random-tree mean tends to zero for the choice of $L$ above.
+
+## The complete native 23-bit holdout
+
+**FINITE-EXACT.** Among all $2^{69}$ ordered triples there were **5,179,280,452,511,936** successes. The centered increment $A_{23}-A_{22}$ was $0.6534648981$ with a frozen interval of $(0.62,0.71)$. The odd stratum contributed $3.3889143708$ above its random-tree mean of 23, or **44.5792%** of the total excess, with a frozen interval of 38–50%. Both clauses held. The six lowest valuation levels together accounted for 82.57% of the excess, compared with 82.68% at width 22. Within those six the contribution is nonmonotone. Valuation three alone contributed 0.75363, more than the 0.71108 at valuation one. The limit $E_h/h\to11/3$ remains open.
+
+Both integer implementations produced byte-identical output, SHA-256 `7b8c46d4dfd7ded0a980ed44ddd40d723dad751bfaeed2b3e89a21a2ed5a1e0f` for the full output line including its newline. The CPU implementation uses the derivative tables of the two width-22 children and their inner product. The Metal implementation directly enumerates native derivatives on the 23-bit parent. Both use the exact top-bit flip symmetry. The raw stratum counts below are in increasing order of input difference valuation, excluding the zero direction, which contributes $2^{46}$. The two coordinates immediately below the top also follow individually from the lower-cost [signed penultimate checksum](PENULTIMATE.md) and [three-square checksum](THIRD-SHELL.md).
+
+```text
+1856954764486656 859278511224576 441906865672960 290526758756096 194952305687296 142795987428864 112525162478080 96623677067776 86141361143040 80674600813824 77808153514240 76259196118016 75339250267648 74638029851136 73902022488576 73115908816896 72153077105664 71282851771904 70557916901120 70368979077376 70368831332224 70368752152640 70368744177664
+```
+
+From this directory, compile and reproduce either count with the following commands. Omit any sampling or chunk options to cover the full board.
+
+```sh
+c++ -O3 -std=c++17 -pthread sibling_strata.cpp -o /tmp/cc-sibling-strata
+/tmp/cc-sibling-strata 23 3 8
+xcrun clang++ -O3 -std=c++17 -fobjc-arc -framework Metal -framework Foundation metal_strata.mm -o /tmp/cc-metal-strata
+/tmp/cc-metal-strata 23 11
+```

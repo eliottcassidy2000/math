@@ -38,3 +38,12 @@ $$
 while $E_{21}(Q)=66.293924\ldots$. The squared sibling discrepancy is $5426231420531/68719476736=78.9620596410\ldots$. These are exact consequences of already counted native tuples rather than a new extrapolation. If limits $E_h(Q)/h\to a$, $O_h(Q)/h\to b$ exist, the companion section necessarily has slope $3a-6b$ and the squared discrepancy has slope $4a-8b$. [Native counts and held-out tests](RANDOM-TREE.md)
 
 Run `python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/sibling_energy.py` for an independent direct check on every prefix-tree permutation through three bits and on both native child branches.
+
+## The unmeasured width-22 companion
+
+**FINITE-EXACT.** Substituting the full width-23 native count and its odd stratum into the proved sibling identities gives
+$$
+ E_{22}(Q(3x+2))=\frac{1136035760215}{17179869184}\approx66.1259843162,\qquad
+ \|D_A-D_B\|_{\rm F}^2=\frac{22896420680291}{274877906944}\approx83.2966931932 .
+$$
+The two inputs measured on the 23-bit parent were $E_{23}=80926257070499/1099511627776$ and $O_{23}=906716193597/34359738368$, and its other child was the measured width-22 native map. [Full valuation census and independent replays](RANDOM-TREE.md#the-complete-native-23-bit-holdout)

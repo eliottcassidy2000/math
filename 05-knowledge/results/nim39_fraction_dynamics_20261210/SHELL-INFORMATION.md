@@ -10,7 +10,7 @@ Indeed the odd derivative matrix $B$ is doubly stochastic, so $P(u,v)=B(u,v)/m$,
 
 ## The exact testing threshold at the penultimate valuation
 
-For $t=2$ put $\lambda_k=2^{-k}S_k$, with the signed arithmetic checksum of the [penultimate theorem](PENULTIMATE.md). The two-label channel agrees with its input with probability $(1+\lambda_k)/2$ and disagrees otherwise. Under $U$ the agreement bit is fair. The first label remains an independent fair choice in both models. Thus the number of agreements is a sufficient statistic for any number $r$ of fresh samples. Its two exact laws are binomial with parameters $(r,(1+\lambda_k)/2)$ and $(r,1/2)$.
+For $t=2$ put $\lambda_k=2^{-k}S_k$, with the signed arithmetic checksum of the [penultimate theorem](PENULTIMATE.md). The two-label channel agrees with its input with probability $(1+\lambda_k)/2$ and disagrees otherwise. Under $U$ the agreement bit is fair. The first label remains an independent fair choice in both models. Thus the number of agreements is a sufficient statistic for any number $r$ of fresh samples. Its two exact laws are binomial with parameters $(r,(1+\lambda_k)/2)$ and $(r,1/2)$. This remains exact if an observer chooses each of the two input differences adaptively from all earlier observations, using independent private randomness and a fresh raw address at each trial. Given the chosen label and the past, the agreement probability is the same for both labels. The agreement bits are therefore independent and the rule for selecting labels cancels from the likelihood ratio.
 
 For $k\to\infty$ and $r=r_k$ with $r\lambda_k^2\to c\in[0,\infty]$, the full-record distance satisfies
 $$
