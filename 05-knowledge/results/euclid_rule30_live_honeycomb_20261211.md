@@ -103,3 +103,36 @@ Normalize the A-to-B direct unit contacts to u=(−1/2,√3/2), v=(−1/2,−√
 For any interior unit link (c,s), both displacements (c,s)±(0,√3) join nonneighbors in this standard presentation. Their smaller squared length is 4−2√3|s|, so |s|≤1/(2√3), and |c|≥√(11/12). In fact c cannot change sign along the chain: the endpoint span of two successive links with opposite horizontal signs would have horizontal component at most 1−√(11/12) and vertical magnitude at most 1/√3, giving a noncontact distance less than √3. Since the first link points right, every c is positive. The determinant of the two periods has magnitude √3(P_x+1/2), proving the lower bound.
 
 For equality, use the forced horizontal first and last link and choose each remaining link to have horizontal component √(11/12) and vertical magnitude 1/(2√3), with arbitrary signs. Modulo the vertical period, consecutive columns repeat the gaps 1,√(11/12),…,√(11/12),1,1/2. Across a chain gap the prescribed wire is unit and all its vertical translates have distance at least √3 by the preceding inequality. Across a slant gap of 1/2, the two nearest vertical offsets are ±√3/2 and give exactly the two direct contacts. Any pair skipping the slant gap plus one adjoining chain gap has horizontal offset 3/2 and nearest vertical offset √3/2, hence distance √3. All other pairs in nonadjacent columns have horizontal distance at least 2√(11/12)>√3, and within each column the spacing is √3. This proves feasibility and exactness. No larger translation cell is optimized here.
+
+## A universal four-link motif attains the lattice area bound
+
+In the basis (1,ω), ω=exp(iπ/3), label directions consecutively as 1,ω,ω−1,−1,−ω,1−ω. The normalized word 0012 has displacement 1+2ω, whose squared length is seven. Dilate the old lattice by this displacement, and replace each edge, directed from one old bipartition class to the other, by the rotated word. Every induced bipartite triangular-lattice graph then becomes exactly its fourfold subdivision, again realized as an induced lattice graph. A balanced honeycomb has 21 lattice points per period cell after the dilation; this is 6·4−3, so the elementary-triangle lower bound is met exactly.
+
+The certificate checks every pair of parent edges (0,u),(v,v+w) using the six possibilities for each of u,w. Exclude configurations with a same-color unit edge or a cross-color coincident endpoint, since those are incompatible with induced bipartiteness. For every remaining configuration compare all pairs of image vertices. The only intersections are shared parent endpoints, and the only cross-chain contacts are a shared endpoint with an incident first step. Also compare each individual original vertex with the nonendpoint sites of every possible nearby chain, excluding an impossible occupied unit triangle. One path is individually induced. A forbidden pair requires |v|≤(2L+1)/√(2L−1) in ordinary Euclidean norm by the triangle inequality; in triangular coordinates its coordinate magnitudes are each at most 2|v|/√3. Hence the following finite norm check is sufficient, using only integer comparisons. This is the same universal construction framework as the longer seven-link motif, with a smaller exact-density example.
+
+For L=4 all four individually induced words starting in direction zero and of displacement norm seven are universal: 0012, 0054, 0122, 0544. For L=5 the corresponding two words of norm nine both fail the universal pair test; this says nothing about non-universal five-link packings.
+
+```js
+const check = (L)=>{const U=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]],norm=([a,b])=>a*a+a*b+b*b,add=([a,b],[c,d])=>[a+c,b+d],sub=([a,b],[c,d])=>[a-c,b-d],mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c+b*d],dir=(i)=>U[i%6];let total=0,valid=[];
+function verify(P){const w=P.at(-1),T=norm(w),bound=Math.ceil(2*(2*L+1)/Math.sqrt(3*T));const paths=U.map(u=>P.map(p=>mul(u,p)));
+ for(let a=0;a<6;a++)for(let b=0;b<6;b++)for(let i=-bound;i<=bound;i++)for(let j=-bound;j<=bound;j++){
+ const v=[i,j],u=U[a],z=add(v,U[b]);if(norm(v)===0&&norm(sub(z,u))===0)continue;
+ if(norm(v)===1||norm(sub(z,u))===1||norm(z)===0||norm(sub(v,u))===0)continue;
+ const t=mul(w,v),same0=norm(v)===0,same1=norm(sub(z,u))===0;
+ for(let i=0;i<=L;i++)for(let j=0;j<=L;j++){const d=norm(sub(paths[a][i],add(t,paths[b][j])));
+ if(d===0){if(!(same0&&i===0&&j===0||same1&&i===L&&j===L))return false;}
+ if(d===1){if(!(same0&&(i===0&&j===1||i===1&&j===0)||same1&&(i===L&&j===L-1||i===L-1&&j===L)))return false;}
+ }}
+ for(const u of U)for(let i=-bound;i<=bound;i++)for(let j=-bound;j<=bound;j++){
+ const v=[i,j];if(norm(v)===0||norm(sub(v,u))===0)continue;
+ if(norm(v)===1&&norm(sub(v,u))===1)continue;
+ const t=mul(w,v);
+ for(let h=1;h<L;h++)if(norm(sub(t,mul(u,P[h])))<=1)return false;
+ }
+ return true;}
+function dfs(w,P){if(w.length===L){if(norm(P.at(-1))!==2*L-1)return;total++;if(verify(P))valid.push({w,net:P.at(-1)});return;}
+for(let d=0;d<6;d++){let x=add(P.at(-1),dir(d));if(P.slice(0,-1).some(y=>norm(sub(x,y))<=1))continue;dfs(w+d,[...P,x]);}}
+dfs("0",[[0,0],U[0]]);return {L,total,valid};}
+console.log(check(4));
+console.log(check(5));
+```
