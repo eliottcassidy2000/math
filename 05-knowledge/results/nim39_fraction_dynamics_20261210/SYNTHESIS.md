@@ -20,6 +20,8 @@ Among convex regular polytopes, matching the first and largest triangulation coe
 
 Each polygon is the odd leg of a unique primitive Pythagorean triple. All five occur on the same ternary-tree ray at depths $0,1,2,4,8$. At depth four the triple is $(11,60,61)$; at depth eight its odd leg is 19. Moreover, for an unknown pair of upper ranks $u,2u$, tying its first index-two term to the later leg and its shelf plus the root hypotenuse 5 to the earlier hypotenuse has the unique solution $u=18$, shelf 56, hypotenuse 61.
 
+The Collatz–Nim tensor now singles out $(x-2)/9$ on a specified fourth-order test at every width from nine. The same analysis identifies which configurations can supply the conjectured native $11/3$ slope, and gives a five-bit arithmetic quotient of the rank-39 scan. [Proofs, holdouts and counterexamples](SECOND-ROUND.md)
+
 ## Why 19, 37, 56 and 61 occur together
 
 There is an independent sharp meaning for the same shelf. To produce a temporal period divisible by 19, a translation-invariant binary linear cellular automaton needs at least 19 sites. If the rule must respect reflection, it needs at least 37. Rule 90 attains the second minimum and gives two copies of the even 19-site shift after 4,599 ticks. Thus 56 is the smallest total size of two independent circles satisfying these two requirements, with even sectors of dimensions 18 and 36. No binary circulant on a 61-site ring can carry this temporal prime. On the 37-circle spatial decimation by 17 induces the actual balanced Snaky–Collatz multiplier $4/3$ on the 19 phase. [Minimum clock lengths and proof](SHORTEST-19.md)

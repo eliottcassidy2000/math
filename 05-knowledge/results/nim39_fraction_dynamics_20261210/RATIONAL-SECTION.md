@@ -29,3 +29,27 @@ From the repository root:
 **Frozen single-section forecast.** For the rational section by itself write $e_h=E_h^{\rm count}/4^h$. The successive increments at widths 14–17 are $6.4802,6.6126,6.7336,6.8266$. Before running widths 18–21, I predict $6.95<e_{21}-e_{20}<7.26$ and a width-21 rational/native count ratio strictly between 1.60 and 1.66. A ratio on a specified rational section says nothing by itself about global maximality or the infinite limiting slope.
 
 **FINITE-EXACT, single-section holdout.** At widths 18–21 the rational counts are $5{,}973{,}453{,}711{,}040$, $25{,}796{,}415{,}855{,}296$, $110{,}829{,}796{,}780{,}480$ and $474{,}034{,}627{,}257{,}536$. The last increment is $6.98388251649\ldots$ and the last rational/native ratio is $1.62583520836\ldots$, both within their frozen intervals. For each width place the representative printed by `rational_section.rational(h)` in a two-integer request file and run the same evaluator with `--selected h requests.txt`; at width 21 the representative is `233017 58254`. These are single-section counts.
+
+## Optimizing the last increment and comparing a 27-denominator rival
+
+**FINITE-EXACT.** Let $C_h$ be the full raw count and $E_h=C_h/4^h$. Maximizing $E_h-E_{h-1}$ over *all* affine parameter orbits, with the parent of each candidate obtained by reduction, gives the rational orbit uniquely at every tested width from **8 through 12**. At eight its unrestricted cumulative count already loses to another orbit. Thus successive and cumulative maximization have different starting boundaries. The full cumulative census still ends at 13.
+
+| $h$ | All symmetry representatives | Winning representative $(a,b)$ | Maximum $4^h(E_h-E_{h-1})$ |
+|---:|---:|---:|---:|
+| 8 | 2,048 | (57,14) | 315,584 |
+| 9 | 8,192 | (57,14) | 1,391,296 |
+| 10 | 32,768 | (57,142) | 6,063,296 |
+| 11 | 131,072 | (455,341) | 25,539,520 |
+| 12 | 524,288 | (455,341) | 104,989,376 |
+
+From this directory, use the compiled section evaluator above with `--rise 8 12`. The orbit enumeration uses the same sixteen symmetries as the full census. A second parent-by-parent evaluation of selected sections checked the complete enumeration through eleven.
+
+The strongest fixed-block rival in this session is $G_3=(x-14)/27$. Its advantage on the $8191\times8191$ positive edit block persists at every width from sixteen. On the **unrestricted** same-width comparison, $G_2$ continues to beat it. The normalized lead narrows across these three widths. [Fixed-block proof](AFFINE-CHALLENGERS.md)
+
+| Width | Raw $Q\circ G_2$ | Raw $Q\circ G_3$ | Difference after dividing by $4^h$ |
+|---:|---:|---:|---:|
+| 21 | 474,034,627,257,536 | 456,543,201,187,328 | 3.97708983 |
+| 22 | 2,019,499,523,421,376 | 1,950,303,441,240,064 | 3.93334188 |
+| 23 | 8,572,926,828,966,080 | 8,299,901,175,776,768 | 3.87992789 |
+
+At width 23 the runner here actually wins valuation shells $1,6,7,\ldots,17,19,20,21$. The denominator-nine ratio to the native count is $1.6552351060\ldots$. These are two specified sections. To reproduce, compile `sibling_strata.cpp` as in [the native census](RANDOM-TREE.md). Run `/tmp/cc-sibling-strata H 3 8 --affine A B` for each row and section, with $A=s^{-1}\bmod2^H$ and $B=-Az\bmod2^H$ for $(s,z)=(9,2),(27,14)$. At width 23 these pairs $(A,B)$ are $(6524473,3728270)$ and $(4971027,5903094)$.
