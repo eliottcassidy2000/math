@@ -1,6 +1,6 @@
 # The first different square-sum lane for the sixth Pollock position
 
-**Proved within the S=−1 escaped chart:** at centers on the published +2 Pell clock, the only possible square-sum shifts with |k|≤8 for Nₘ+4 are 0 and −6. At −6, the same marked singleton must satisfy both a 3-adic and a 5-adic constraint, ruling out a natural zero-offset family. A new infinite exact +4 family exists in the shifted quotient, but not on the old +2 clock. The sixth consecutive target on one common center is still open.
+**Proved within the S=−1 escaped chart:** at centers on the published +2 Pell clock, the only possible square-sum shifts with |k|≤8 for Nₘ+4 are 0 and −6. At −6, the same marked singleton must satisfy both a 3-adic and a 5-adic constraint, ruling out a natural zero-offset family. A new infinite exact +4 family exists in the shifted quotient, but not on the old +2 clock. At k=−6 the full local spectrum is exactly 20 classes modulo 90 of the old Pell phase. The sixth consecutive target on one common center is still open.
 
 Use T(x)=(x³−x)/6, Q₀=32264 and Nₘ=5T(m)+16132m from the [five-target paper](cauchy_pollock_five_consecutive_two_moment_fibers_20261211.md). Write S,Q,C for the three offset moments. On the S=−1 lane, set Q⋆=m+Q₀ and k=Q−Q⋆. Then a witness to Nₘ+4 has
 
@@ -58,7 +58,29 @@ Now G+F≡t mod3, so choose t≡U+V. For each possible required square sum mod3 
 
 **At 5,7,13.** Use the residue tuples (1,3,3,3,4), (0,0,1,1,4), and (0,0,1,1,10), respectively. The 7 tuple applies exactly at the even phases; at 13 the old clock always has Q⋆≡4. Each tuple has three distinct residues, giving an invertible three-column Vandermonde minor for the S,Q,C Jacobian at that prime. The 3-adic exceptional slot is marked, and the other primes can be ordered to use any available residue in that slot; CRT then combines these local solutions without removing their marks.
 
-## 4. An infinite exact shifted family, and why it is off-clock
+## 4. The full local spectrum: exactly two ninths of the old clock
+
+There is one more small-prime gate and no large-prime gate. At 11 the successive values of Q⋆ are (10,3,5,9,3), period five. At Q⋆=10 the required (Q,C)=(4,9) has no solution even mod11. The other three distinct values have nonsingular witnesses (1,6,7,8,10), (0,3,3,7,8), (2,2,4,5,8), in the order 3,5,9. Consequently n≡0 mod5 is excluded.
+
+For the interval 17≤p≤61, the replay enumerates *all* (Q,C) fibers with a nonsingular point and finds no missing pair except (4,3) at p=19, (14,11) at p=23, and (19,15) at p=47. Each is the constant-offset cone pair (1/5,−1/25), which cannot occur here: when Q=1/5, the required C is respectively 15,13,30 at those primes. At 13 the witness in §3 suffices.
+
+**Uniform large-prime proof.** Over F_p for p>5, center the five offsets by subtracting S/5. Let q,c denote their centered square and cube sums. Projectivize in the hyperplane Σyᵢ=0, giving the degree-(2,3) complete intersection X in P⁴:
+
+    Σyᵢ² = q z²,   Σyᵢ³ = c z³.
+
+The hyperplane at infinity is a fixed smooth geometrically connected genus-four curve Y. Smoothness: a Jacobian failure on Σyᵢ=0 would give at most two distinct coordinate values a,b; their multiplicities r,5−r, together with zero sum and zero square sum, force both values zero in characteristic >5. Connectedness follows from the Koszul sequence of the quadric and cubic in P³, which gives H⁰(O_Y) equal to the base field over its algebraic closure. Adjunction gives genus four. Each surface component meets this hyperplane in dimension at least one, and X is smooth along Y (the y-coordinate Jacobian already has full rank). Thus geometric irreducibility of Y forces geometric integrality of X.
+
+If q=c=0, X is the cone on Y, and one point of Y(F_p) supplies a nonzero smooth affine solution. The bound p+1−8√p>0 ensures this for p≥67. Otherwise any singularity is affine and has exactly two distinct values. Writing their multiplicities as r,s with r+s=5 shows q≠0 and
+
+    c²/q³ = (s−r)²/(5rs),    r=1 or 2.
+
+The two possible ratios 9/20,1/30 are distinct for p>5. For each partition into multiplicities the two values are determined by q,c (their ratio is −r/s, and their square and cube are both prescribed). Thus there are at most ten geometric singular points. All are ordinary double points: on the tangent space of the quadric with Σyᵢ=0, the two groups of variables each have tangent coordinate sum zero; the quadratic term of the constrained cubic is a nonzero scalar times the difference of their square forms. Each restricted square form is nondegenerate since its group size is prime to p; this gives a nondegenerate quadratic form in three tangent coordinates.
+
+The smooth projective resolution, blowing up these nodes, is a K3 surface: adjunction gives trivial dualizing sheaf, the complete-intersection Koszul sequence gives H¹(O_X)=0, and resolving the ordinary double points is crepant and preserves H¹. Use the [K3 Weil bound with 22 middle eigenvalues](https://link.springer.com/article/10.1007/s40993-022-00378-x). The resolution has at least p²+1−22p points. Remove at most p+1+8√p at infinity and at most ten exceptional conics, each with at most p+1 points (a rational image must lie over an F_p-node). A smooth affine point remains for p≥67, since p²−33p−10−8√p>0. It lifts by the original full-rank moment Jacobian. This proves that for p≥67 every moment pair, not merely this lane, has a nonsingular residue witness.
+
+Together with §3, this proves an **if and only if for all finite primes**: n even, n mod9 in {2,3,5,7,8}, and n not 0 mod5. These are 20 residue classes mod90, density 2/9 in the phase parameter. The real equations are soluble for large m too: after centering, the radius-√q sphere in Σyᵢ=0 is connected and the odd cubic attains both signs of size a fixed positive constant times q^(3/2), for example along (1,1,−2,0,0). Here q∼m and c=O(m), so continuity gives the prescribed cubic, with all shifted indices m+v>0 for large m. None of this proves *integer* solubility, even for a single center in the specified old clock.
+
+## 5. An infinite exact shifted family, and why it is off-clock
 
 Set s=0, centers 20 and −41/2, and radii A and B/2 with B odd. The offsets are
 
@@ -113,6 +135,28 @@ function clock(M){
 }
 for(const [M,s] of [[3,"1,1,1"],[5,"0,0,0"],[7,"3,5,3,5"],[8,"3,3,3,3"],[13,"4,4,4,4,4,4"],[16,"3,3,3,3,3,3,3,3"],[9,"1,1,4,4,7,4,7,4,4"]])
  ck(clock(M).join()===s,"clock");
+function allMoments(P){
+ const T=new Set();
+ for(let a=0;a<P;a++)for(let b=a;b<P;b++)for(let c=b;c<P;c++)for(let d=c;d<P;d++){
+   const e=md(-1-a-b-c-d,P);if(e<d||+(a<b)+ +(b<c)+ +(c<d)+ +(d<e)<2)continue;
+   const v=[a,b,c,d,e],Q=md(v.reduce((t,x)=>t+x*x,0),P),C=md(v.reduce((t,x)=>t+x*x*x,0),P);
+   T.add(Q*P+C);
+ }
+ return T;
+}
+ck(clock(11).join()==="10,3,5,9,3","phase 11");
+ck(residues(11,4,9).length===0,"phase 11 exclusion");
+const F11=allMoments(11);
+for(const [Q,C] of [[8,4],[10,7],[3,2]])ck(F11.has(11*Q+C),"phase 11 lifts");
+const exc={19:[4,3],23:[14,11],47:[19,15]};
+for(const P of [17,19,23,29,31,37,41,43,47,53,59,61]){
+ const T=allMoments(P),r=exc[P];
+ if(!r){ck(T.size===P*P,"missing pairs");continue;}
+ const [q,c]=r;
+ ck(T.size===P*P-1&&!T.has(q*P+c),"cone only");
+ ck(md(23+18*(q+6-32264),P)!==c,"old clock misses cone");
+}
+
 const fixed=[[-1n,[-127n,-2n,1n,1n,127n]],[0n,[-114n,-56n,0n,56n,114n]],
  [1n,[-127n,-1n,-1n,2n,127n]],[3n,[-117n,-51n,5n,45n,118n]]];
 let y=2968n,b=159n,first=null,count=0;
