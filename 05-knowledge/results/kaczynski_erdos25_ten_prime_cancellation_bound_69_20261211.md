@@ -2,7 +2,7 @@
 
 2026-12-11. [Shannon's prime gate](shannon_erdos25_steiner_prime_gate_and_defect_tax_20261211.md) drops the formal ten-prime Steiner ceiling of 84 to 79. At most 42 omission facets of size at most five yield the stronger signed bounds
 
-    E <= 69,qquad -E <= 63.
+    E <= 69,    -E <= 63.
 
 An explicit 42-block certificate below realizes E=62. These are pointwise conductor-correction bounds; no full Erdős #25 or prefix assertion follows.
 
