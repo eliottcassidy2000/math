@@ -1,6 +1,7 @@
 // Exact native Collatz direction strata from the two sibling derivative tables.
 // c++ -O3 -std=c++17 -pthread sibling_strata.cpp -o /tmp/sibling-strata
 // sibling-strata WIDTH [THREADS [PREFIX_BITS [SAMPLES_PER_PREFIX]]]
+// To count Q_h(ax+b), append --affine a b to any of the forms above.
 // A positive sample count is for timing only. Omit it for an exhaustive count.
 // See SIBLING-ENERGY.md. With N=2^(WIDTH-1), the even parent derivatives add
 // the two child histograms and the odd parent energy is their inner product.
@@ -35,7 +36,7 @@ struct Board {
     std::vector<High> a, b;
     std::vector<std::vector<Bucket>> groups;
 
-    Board(int width, int prefix)
+    Board(int width, int prefix, Word slope, Word offset)
         : size(1u << (width - 1)), half(size / 2), low(1u << prefix),
           row(half / low), a(half), b(half), groups(low) {
         std::vector<Word> q{0};
@@ -47,19 +48,25 @@ struct Board {
             }
             q.swap(next);
         }
+        // The even preimage child has suffix Q(slope*x+even_offset).
+        // The odd one has suffix Q(3*(slope*x+odd_offset)+2).
+        const Word even_input = offset & 1;
+        const Word even_offset = (slope * even_input + offset) / 2;
+        const Word odd_offset = (slope * (1-even_input) + offset - 1) / 2;
+        auto even_word = [&](Word x) { return q[(slope*x + even_offset) & (size-1)]; };
+        auto odd_word = [&](Word x) { return q[(3*(slope*x + odd_offset) + 2) & (size-1)]; };
         for (Word x = 0; x < half; ++x) {
             const Word slot = (x % low) * row + x / low;
-            a[slot] = static_cast<High>(q[x] >> prefix);
-            b[slot] = static_cast<High>(q[(3*x+2) & (size-1)] >> prefix);
+            a[slot] = static_cast<High>(even_word(x) >> prefix);
+            b[slot] = static_cast<High>(odd_word(x) >> prefix);
         }
         for (Word d = 0; d < low; ++d) {
             std::vector<Bucket> bins(low);
             for (Word x = 0; x < low; ++x) {
                 if (x & (d & -d)) continue;
                 const Word y = x ^ d;
-                auto& ga = bins[(q[x] ^ q[y]) & (low-1)].a;
-                auto& gb = bins[(q[(3*x+2) & (size-1)] ^
-                                 q[(3*y+2) & (size-1)]) & (low-1)].b;
+                auto& ga = bins[(even_word(x) ^ even_word(y)) & (low-1)].a;
+                auto& gb = bins[(odd_word(x) ^ odd_word(y)) & (low-1)].b;
                 ga.push_back({&a[x*row], &a[y*row]});
                 gb.push_back({&b[x*row], &b[y*row]});
             }
@@ -121,8 +128,15 @@ struct Worker {
 
 int main(int argc, char** argv) {
     try {
+        const bool affine = argc >= 5 && std::string(argv[argc-3]) == "--affine";
+        std::int64_t supplied_slope = 1, supplied_offset = 0;
+        if (affine) {
+            supplied_slope = std::stoll(argv[argc-2]);
+            supplied_offset = std::stoll(argv[argc-1]);
+            argc -= 3;
+        }
         if (argc < 2 || argc > 5)
-            throw std::runtime_error("usage: sibling-strata WIDTH [THREADS [PREFIX_BITS [SAMPLES_PER_PREFIX]]]");
+            throw std::runtime_error("usage: sibling-strata WIDTH [THREADS [PREFIX_BITS [SAMPLES_PER_PREFIX]]] [--affine A B]");
         const int h = std::stoi(argv[1]);
         const int threads = argc > 2 ? std::stoi(argv[2]) : 1;
         const int prefix = argc > 3 ? std::stoi(argv[3]) : std::min(h-2, 8);
@@ -130,7 +144,10 @@ int main(int argc, char** argv) {
         if (h < 2 || h > 24 || threads < 1 || threads > 32 || prefix < 0 ||
             prefix > std::min(11,h-2) || h-1-prefix > 16 || sample < 0)
             throw std::runtime_error("require width 2..24, 1..32 threads, prefix 0..min(11,width-2), suffix at most 16 bits, nonnegative sample");
-        const Board board(h, prefix);
+        const Word mask = (Word(1) << h) - 1;
+        const Word slope = Word(supplied_slope) & mask, offset = Word(supplied_offset) & mask;
+        if (!(slope & 1)) throw std::runtime_error("affine slope must be odd");
+        const Board board(h, prefix, slope, offset);
         const Word per_prefix = sample ? std::min<Word>(sample,board.row) : board.row;
         const bool complete = per_prefix == board.row;
         const Word jobs = board.low * per_prefix;
@@ -176,7 +193,9 @@ int main(int argc, char** argv) {
         strata.back() += 4 * special;
         Count raw = 4*special; // Zero direction.
         for (Count x : strata) raw += x;
-        std::cout << (complete ? "ordinary" : "sample") << " h=" << h << " raw=" << raw << " strata=";
+        std::cout << (complete ? (affine ? "affine" : "ordinary") : "sample");
+        if (affine) std::cout << " a=" << slope << " b=" << offset;
+        std::cout << " h=" << h << " raw=" << raw << " strata=";
         for (Count x : strata) std::cout << ' ' << x;
         std::cout << std::endl;
         const double sec = std::chrono::duration<double>(Clock::now()-start).count();
