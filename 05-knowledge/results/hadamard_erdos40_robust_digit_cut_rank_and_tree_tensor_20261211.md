@@ -13,14 +13,14 @@ This includes binary approximations with at most \(\eta e\) changed membership b
 
 Four occupied corners of a nondegenerate rectangle would give four ordered representations of the same sum, by exchanging the second parts of the two diagonal pairs. This equality holds as integers even if carrying occurs. Thus \(M\) has no all-one 2-by-2 rectangle, and any two distinct rows have at most one common occupied column. Consequently
 \[
- \operatorname{tr}(MM^t)^2
+ \operatorname{tr}((MM^t)^2)
  =\sum_{\rm rows}\deg^2+\sum_{\rm cols}\deg^2-e
  \le (D_{\rm row}+D_{\rm col}-1)e .
 \]
 Project onto the real column space of \(W\), by an orthogonal projection \(P\). The condition implies \(\|PM\|_F^2\ge(1-\eta)e\), since \((I-P)W=0\). The Hilbert–Schmidt Cauchy–Schwarz bound
 \[
  \operatorname{tr}(P MM^t)\le
- \sqrt{\operatorname{rank}(W)\operatorname{tr}(MM^t)^2}
+ \sqrt{\operatorname{rank}(W)\operatorname{tr}((MM^t)^2)}
 \]
 proves the claim. Positivity or a combinatorial partition of \(W\) is not assumed.
 
