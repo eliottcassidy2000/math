@@ -65,3 +65,59 @@ console.log({k,rounds,lo,hi,max,verified:Number(lambda)/Number(lambdaDen)});
 ```
 
 The exploratory ratios decrease with k. Their convergence to one is not justified by this finite certificate or by ordinary stationarity alone.
+
+
+## Every cylinder, not just average collisions
+
+For supremum norms in each coarse class, replace the Euclidean source sum by the maximum of the three source entries and replace sqrt(3) by 3. Exactly the same monotone cyclic supersolution argument now gives ||f_h||∞≪(1.000180)^h, using the 1,062,882 unit classes modulo 3^13. Thus uniformly over all addresses r,
+
+    ν(r mod 3^h) ≪ (1.000180/3)^h ≪ 3^(−0.9998 h).
+
+This is a uniform Frostman inequality, not an almost-every-address statement. The verification below yields a maximum tested ratio about 1.00016633719 before applying the strict rational envelope. It still does not give a uniform bound on ||f_h||∞ itself.
+
+With lambda_2=1.000000040 and lambda_infty=1.000180, interpolation gives lower Rényi dimension at least 1−2 log₃(lambda_2) for 1<p≤2, and
+1−[2 log₃(lambda_2)+(p−2) log₃(lambda_infty)]/(p−1) for p≥2. This follows from ||f||₁=1, the L² certificate and the supremum certificate; no independent five-norm estimates are assumed.
+
+## Refining the sidecar cannot worsen the growth rate
+
+For any fixed p≥1 (including infinity), take the p-norm on fibers when projecting sidecar vectors from level k+1 to k; call this projection Q. The source embedding commutes exactly with Q: the nine subcells aggregate as two successive triples. The positive resolvent satisfies QK_(k+1)≤K_k Q by the triangle inequality on fibers, because rotation permutes the fibers. Therefore QF_(k+1)≤F_k Q. Iterating shows that the optimal exponential norm-growth upper estimate in this hierarchy cannot increase with k. This does not prove that its limit is one.
+
+```js
+const k=13,M=3**k,Q=M/3,D=(M+1)/2,L=2*Q;
+const den=10n**15n,AA=791287847477921n,AL=791287847477919n,BB=626136457566243n;
+const poly=x=>x*x+3n*x*den-3n*den*den;
+if(poly(AL)>=0n||poly(AA)<=0n||BB<3n*(den-AL))throw Error('coefficient guards');
+const a=(Math.sqrt(21)-3)/2,b=3*(1-a),cyc=new Uint32Array(L),par=new Int32Array(M);par.fill(-1);
+for(let x=1,i=0;i<L;i++,x=(x*D)%M)cyc[i]=x;
+for(let r=1;r<Q;r++)if(r%3)par[(3*r+1)*D%M]=r;
+let z=new Float64Array(M);for(const x of cyc)z[x]=1;
+const q=new Float64Array(M),out=new Float64Array(M);
+let hi=0,lo=0,rounds=0;
+for(let t=0;t<400;t++){
+ let c=0;for(const x of cyc){const r=par[x];q[x]=r<0?0:b*Math.max(z[r],z[r+Q],z[r+2*Q]);c=a*c+q[x];}
+ // Q is so large that a^L underflows; use the computed cyclic seed.
+ hi=0;lo=Infinity;
+ for(const x of cyc){c=a*c+q[x];out[x]=c;hi=Math.max(hi,c/z[x]);lo=Math.min(lo,c/z[x]);}
+ for(const x of cyc)z[x]=out[x]/hi;
+ rounds=t+1;if(hi/lo<1+1e-13)break;
+}
+const v=new BigUint64Array(M);for(const x of cyc){v[x]=BigInt(Math.round(1e12*z[x]));if(v[x]===0n)throw Error('empty vector');}
+const source=new BigUint64Array(M);let top=0n;
+for(const x of cyc){const r=par[x];if(r<0)continue;
+ const a=v[r],b=v[r+Q],c=v[r+2*Q];
+ const max=(a>b?(a>c?a:c):(b>c?b:c));
+ const s=(BB*max+den-1n)/den;
+ source[x]=s;if(s>top)top=s;
+}
+const ceil=(a,b)=>(a+b-1n)/b;
+const start=ceil(top*den,den-AA);
+let c=start;
+for(const x of cyc)c=ceil(AA*c,den)+source[x];
+if(c>start)throw Error('starting bound');
+const end=c,lambdaDen=1000000000n,lambda=1000180000n;
+let max=0;
+for(const x of cyc){c=ceil(AA*c,den)+source[x];if(c*lambdaDen>lambda*v[x])throw Error('subeigen at '+x+' '+Number(c)/Number(v[x]));max=Math.max(max,Number(c)/Number(v[x]));}
+if(c>end)throw Error('cyclic bound');
+console.log({k,rounds,lo,hi,max,verified:Number(lambda)/Number(lambdaDen)});
+
+```
