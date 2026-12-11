@@ -1,6 +1,6 @@
 # Equal cubic clocks: the complete Smith list in closed bands at every prime
 
-**PROVED.** Consider the common equal-depth reciprocal ring \(S=\mathbb Z[X]/(X^N-1,D^m)\), \(D=\Phi_3\), where \(3\mid N\), \(m\ge2\), and put \(n=m-1\). This is the opposed-residue branch of the [powered overlap](ramanujan_composite_clock_equal_power_cubic_overlap_20261211.md). The additive free rank is two; only the finite Smith list is below. Two-level bands, not a depth-by-depth matrix computation, give every primary list. At 3 this explicitly solves [Weil's index recurrence](weil_ramified_cubic_thickening_all_three_smith_20261211.md) using [Erdős's marked lattice shift](reciprocal_cubic_clock_ramified_smith_first_full_window_erdos_20261211.md). Away from 3 a different pullback index argument proves the full recurrence and closed list; this goes past the earlier first ramified window.
+**PROVED.** Consider the common equal-depth reciprocal ring \(S=\mathbb Z[X]/(X^N-1,D^m)\), \(D=\Phi_3\), where \(3\mid N\), \(m\ge2\), and put \(n=m-1\). This is the opposed-residue branch of the [powered overlap](ramanujan_composite_clock_equal_power_cubic_overlap_20261211.md). The additive free rank is two; only the finite Smith list is below. Two-level bands, not a depth-by-depth matrix computation, give every primary list. At 3 this explicitly solves [Weil's index recurrence](weil_ramified_cubic_thickening_all_three_smith_20261211.md) using [Erdős's marked lattice shift](reciprocal_cubic_clock_ramified_smith_first_full_window_erdos_20261211.md). Away from 3 the pullback index argument below independently proves the full recurrence, also obtained concurrently by [Cauchy](cauchy_cyclotomic_clock_full_smith_layer_recursions_20261211.md). The explicit nonrecursive bands at every prime and depth are the point of this note.
 
 ### The list at 3
 
@@ -27,7 +27,7 @@ A summand \((E s-C)_+\) in an index function with \(C=Eq+b\), \(0\le b<E\), is e
 \]
 on integer \(s\). Substituting \(s-c\) moves both Smith exponents up by \(c\). At the reduced clock \(K\) the terms of Weil's recurrence unroll to \((s-K-n)_+\) plus the \(K\) terms \((2\cdot3^j(s-K+j)-(2n+2-3^j))_+\). No initial cutoffs remain: the chosen reduced clock forces \(2n+2\ge3^j\), so these terms also vanish whenever their recursive argument is nonpositive. The same reasoning applies to the unramified recurrence below, with \(n\ge a_j\). This is why reducing the clock *before* differencing prevents negative boundary multiplicities. Erdős's exact relation-lattice shift supplies the final additions \(k-K\) and \(r-R\).
 
-As a check, at \(p=2,r=3,n=11\) the reduction does not shift. The three \(j\) bands are: one at 13; two at 6; two at 2 and two at 3. Padding to length eleven gives \(0,0,0,0,2,2,3,3,6,6,13\) in one coefficient copy. Their sum is 33, as required by the triangular determinant \(N^n\); doubling gives the cubic sector.
+As a check, at \(p=2,r=3,n=11\) the reduction does not shift. The three \(j\) bands are: one at 13; two at 6; four at 2. Padding to length eleven gives \(0,0,0,0,2,2,2,2,6,6,13\) in one coefficient copy. Their sum is 33, as required by the triangular determinant \(N^n\); doubling gives the cubic sector.
 
 ## Full unramified index recurrence
 
