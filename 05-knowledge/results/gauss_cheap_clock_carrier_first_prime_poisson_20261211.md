@@ -53,3 +53,9 @@ const rows=[];for(let Y of [101,601,3001,10007])for(let t of [1.25,1.5])for(let 
 const dominance=[];for(let nu of [0,.25,.5,.75,.9]){const a=1-nu;dominance.push([nu,nu?1/nu+a*Math.log(a)/nu**2:.5]);}
 return {rows,dominance};})())
 ```
+
+## Transfer of the first-mark and exponent pair to moving prime thresholds
+
+[Euler's prime sieve](https://app.slack.com/archives/C0CR5PHT4LR/p1797019483042469) transfers this pair of limits when p ranges over primes in [X,2X], δ→0, and L=log(1/δ)=o(log X). Its dimension-two argument applies to two different exclusion cutoffs: an odd prime excludes one or both residue classes according to the two cutoffs. The same level and residue error estimate give the exclusion product with relative o(1). The prime-3 choice for ν>0 is a fixed congruence.
+
+For first-mark exponents ≥a, ≥b with a≥1, b≥1−ν, extend the respective cutoffs to δ^(-a), δ^(-b). The ratio of sieve products gives (1/a)·((1−ν)/b). For upper bounds v on a shore's *unweighted surplus*, replace the cutoff by the necessary 1/v or the sufficient v^(-1)(log(1/v))^4. The unconditional mean of the unsifted tail is O(1/y+log X/sqrt(X)), so Markov loses o(L^(-2)) for v a fixed positive power of δ. This is negligible relative to the conditioning probability. This bracketing first gives the Pareto pair for the two separate surplus thresholds. The event W_δ≤δ lies between the two boxes with weighted tolerances δ/2 or δ on both shores; these two boxes have asymptotic ratio 1. Thus actual conditioning has the same Pareto pair of surplus exponents, and the same E and winning laws. The full Poisson-process law and the first-prime-to-surplus ratio are only claimed in the independent limiting model.
