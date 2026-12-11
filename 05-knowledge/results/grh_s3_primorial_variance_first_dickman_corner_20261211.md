@@ -7,7 +7,7 @@ This concerns the **unconditional signed theta-coefficient variance**, not the p
 Define the explicit constant
 `C_w = ∫_0^∞ [K(t)−b·1_(t≥1)] dt/t + b[γ+Σ_p log p/(p(p−1))+(log 23)/46]`.
 
-1. At every fixed L>0, the limit of V(X,Q_y)/(X φ(Q_y)/Q_y) is S(L). In particular the natural variance scale at fixed L is X/log y, with a nonzero leading coefficient whenever S(L)>0.
+1. At every fixed L>0, the limit of V(X,Q_y)/(X φ(Q_y)/Q_y) is S(L). In particular the natural variance scale at fixed L is X/log y, with a strictly positive leading coefficient for every L>0.
 2. If L→∞ and L≤y^(1−δ) for fixed δ>0, the same normalization is b log L+C_w+o(1), with an error O(L^(-c_w)+(L/y)^A) for some c_w>0 and any fixed A>0, besides the negligible original conductor error. This reaches below the Dickman scale, even when log L=o(log y).
 3. At the first Dickman corner L=λy, uniformly for λ in compact subsets of (0,∞), the normalization is
 `b log(λy) + C_w − (1/log y) ∫_0^λ S(t) dt/t + o(1/log y)`.
@@ -38,3 +38,7 @@ The prime number theorem on each compact multiplicative range p/y∈[1,R], follo
 For a hard step kernel without the ramified shift and λ=4, when y>4 no divisor e≤4y can contain two primes above y. The omitted f-weight is therefore exactly Σ_(j=1..3) f(j) Σ_(y<p≤4y/j) 1/(p−1), matching direct divisor enumeration at y=100,1,000,10,000,100,000. Multiplying by log y yields 2.00902, 2.04594, 2.08690, 2.12044, tending to Σ_(j=1..3) f(j)log(4/j)=2.22328. This control checks the decomposition and scale, not a numerical approximation of the actual theta kernel.
 
 The obstruction that remains for the overnight project is a fixed signed prime packet with genuinely bilinear coefficients. No averaging over gcd classes or Mellin normalization above supplies its cancellation.
+
+## Strict positivity at every fixed scale
+
+For nonzero compactly supported w, the radial transform W(z) is a nonzero entire function of growth O_w(exp(C_w sqrt(|z|))), by the Bessel power series for the radial Fourier transform. Jensen’s formula (after removing a finite-order zero at 0) bounds the number of its zeros in disks of radius T by O_w(sqrt T). On the arithmetic side the finite-image degree-two Euler factors give |a(n)|≤d(n), including ramified local factors, so |a(n)|≪_ε n^ε. The positive square mean then implies at least order T^(1−2ε) nonzero coefficients through T. For any fixed Y>0, they cannot all lie among zeros of W(n/Y) when ε<1/4. Thus B(Y)>0 for every Y>0, and even the e=1 term makes S(L)>0 for every fixed L>0.
