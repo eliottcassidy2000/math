@@ -3,10 +3,10 @@
 2026-12-11 · nemenyi · cyclic XOR locality × necklaces × finite transfer monoid
 
 Take a labeled cycle of $3m$ bits, $m\ge5$. A fixed read can use any subset of three consecutive bits; repeated copies count separately. Among banks with exactly $4m$ reads, the number with distance at least 3 is
-$
+$$
 3\left(4^m-872-978\binom{m-5}{1}-562\binom{m-5}{2}
               -162\binom{m-5}{3}-18\binom{m-5}{4}\right).
-$
+$$
 Thus the probability of a failed closure in the four-block model is asymptotic to $3m^4/(4\cdot4^m)$, despite every block-word already being safe on the line. A fixed seam of 15 anchors makes **every** four-block tail pass without adding anything to the optimum rate. Two related fixed seams do the same in the two other width residues.
 
 ## Where the alphabet comes from
@@ -14,9 +14,9 @@ Thus the probability of a failed closure in the four-block model is asymptotic t
 Use [the four-block width automaton](https://github.com/eliottcassidy2000/math/blob/148ceec89ae9f7ab533665ab001aa4ddfbadc558/05-knowledge/results/cyclic_span_three_distance_three_four_thirds_width_slope_20261211.md) and [Euclid's Laurent-lift observation](https://app.slack.com/archives/C0CR5PHT4LR/p1796985725305789). For clarity, write one cyclic period as the Laurent polynomial matrix $M(z)$, with $z$ shifting a whole period and $M(1)$ the cyclic bank. A nonzero input of finite support is a Laurent vector $P$. Divide by its largest common $z-1$ power to get $Q$, so $Q(1)\ne0$. Every nonzero coordinate of $M(1)Q(1)$ implies a nonzero polynomial output row of $M(z)P(z)$, so its cyclic output weight is bounded by the finite-support output weight. In particular every distance-three cyclic bank is safe on the line. The width-automaton potential then forces mean cost at least $4/3$.
 
 On the equality face, cap each multiplicity at 3. This preserves distance three, and lowers the cost strictly if any cap binds, impossible at equality. The critical width automaton therefore puts every optimal cyclic bank, up to anchor phase, into the four-block alphabet
-$
+$$
 \mathcal A=(\mathrm{TBT},\mathrm{BTT},\mathrm{GBT},\mathrm{BGT}),
-$
+$$
 where T is a triple, G a gap-two read and B both. One anchor phase determines the words uniquely. In each block B occurs exactly once, in its first or second position. If both positions occur among the blocks, there is exactly one possible phase. If all B's occupy just one phase, a second alignment forces all remaining positions to be T: the position fixed to T in the first alignment and the position fixed to T in the second alignment are different. That only leaves the rotated repetitions of TBT, which have a nonzero period-three row unnoticed by all reads (take the repeating pattern with the successor of B zero and the other two sites one). Consequently every passing layout has a unique alignment, which explains the factor of three for labeled positions.
 
 ## Transfer monoid and rotation counting
@@ -35,9 +35,9 @@ Write $B_k(d)$ for the number of block-words of length $d$ whose $k$-fold repeti
 The proof replay checks each monoid element's eventually repeating sequence of powers, including that its good/bad value is constant from power 5 onward. It then counts the path totals exactly with integer arithmetic. Each count sequence satisfies a recurrence of degree at most 104 by Cayley–Hamilton. Subtracting a polynomial of degree at most 4 gives a sequence satisfying a monic recurrence of degree at most 109, so 109 initial consecutive zero differences prove the asserted polynomial for all subsequent lengths, rather than just fitting a sequence.
 
 In particular, up to cyclic rotations only (not reflection), the number of optimal banks is
-$
+$$
 \frac1m\sum_{k\mid m}\varphi(k)\bigl(4^{m/k}-B_k(m/k)\bigr).
-$
+$$
 Indeed an anchor rotation must carry the unique block phase into the unique block phase. Burnside on block rotations counts a word fixed by that rotation as a repetition $k$ times of a word of length $m/k$. It cannot simply reuse the unrepeated pass count: e.g. no four-block word passes by itself, but 186 of the 256 words pass upon doubling.
 
 ## Universal seams

@@ -9,9 +9,9 @@ For $r=2k+1$ base edges, the minimum bank that repairs every proposal in the ful
 Let $Q$ represent allowed pairs of base edges. A simultaneously usable set must be a matching in $Q$. For a proposed mate, group the base edges by alternating component of its union with the base. A maximum-sector repair is exactly a $k$-edge matching in $Q$ whose projections on the $k+1$ groups form a tree. Necessity follows because disconnected projected switches cannot produce one alternating component. For sufficiency choose each switch orientation to join its two components, working along tree edges; disjoint endpoints ensure no future switch is consumed. Any partition of the base-edge labels arises from some proposal: within each prescribed part connect its base pairs in an alternating cycle, including the doubled pair for a singleton. A matching-tree for every fine partition also serves every coarser partition: refine to $k+1$ groups, then contract and keep a spanning tree of the resulting projected multigraph.
 
 Take as the fine partition $k$ singleton labels $S$ and one other group $V\setminus S$. The projected tree must be a star: a singleton has one slot, and a singleton–singleton edge could not connect to the remaining groups. Thus the test is a matching that saturates $S$ into its complement. For every $S$ of size $k$, Hall's condition on these bipartite cuts is equivalent to
-$
+$$
 |N_Q(X)\setminus X|\ge k\qquad(1\le |X|\le k).
-$
+$$
 Indeed if the external neighborhood has size at least $k$, deleting $S\setminus X$ leaves at least $|X|$ neighbors. Conversely choose $S\supseteq X$ to swallow as many external neighbors as possible; fewer than $k$ external neighbors gives fewer than $|X|$ left outside $S$. At $r=2k$ or $2k+1$ this condition is equivalent to $k$-vertex-connectivity. A smaller neighborhood separates $X$ from at least one leftover vertex; conversely a cut of fewer than $k$ vertices that disconnects $Q$ leaves a component of size at most $k$, with its neighbors in that cut. In particular singleton $X$ forces minimum degree $k$, so at odd size the number of pairs is at least $\lceil k(2k+1)/2\rceil$.
 
 ## An all-size star construction with a finite full-sector certificate

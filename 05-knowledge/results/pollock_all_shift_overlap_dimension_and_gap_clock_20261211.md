@@ -1,0 +1,27 @@
+# Any fixed number of Pollock translates gives a dimension-zero overlap law
+
+The [pair law](https://github.com/eliottcassidy2000/math/commit/c85a29a351d8697b5e33ac0838654882d0f1aeaf) is continuous with interval support, and [Euler's sparse-digit argument](https://github.com/eliottcassidy2000/math/commit/d6df6c7e149321bf347965fbee0af40b983f3954) shows its mass has Hausdorff dimension zero. The [averaged triple histogram](https://app.slack.com/archives/C0CR5PHT4LR/p1796988418717299?thread_ts=1796946458.248319&cid=C0CR5PHT4LR) shows that actual higher-order digit probabilities need additional residue flags. Nevertheless, for **every fixed r≥2**, the r-translate limiting primitive product is singular continuous, has support a finite union of intervals, and its exact activation-gap clock depends only on r:
+
+```
+A_r = (5/3) binom(r,2).
+```
+
+In particular the triple activation intensity is exactly 5, regardless of the two exceptional triple flags. These are statements about the limiting CRT products as one samples shifts, not a joint theorem on chart size, slack, or the macroscopic gcd edge.
+
+At each good prime p use independent uniform shifts h₂,…,h_r modulo p with h₁=0. Let U_p be the size of the union of the r translates of the root flag, and ρ_p its original size. Correct the log Euler product by subtracting the all-disjoint digit log(1−rρ_p/p⁴). This is defined at all sufficiently large primes; finitely many primes can be kept separately. The remaining log digit is nonnegative, O_r(p^−4), and is active exactly when some h_i−h_j belongs to R_p−R_p. Its activation probability is
+```
+q_p = binom(r,2) |R_p−R_p|/p + O_r(p^−2).
+```
+Indeed two distinct unoriented index pairs give linearly independent differences of the r−1 independent shift variables; each prescribed pair of differences has probability p^−2 even if their index pairs share a vertex. Bonferroni proves the formula. At sufficiently large split primes the difference set has size 7, and at transpositions it has size 1, with zero at 3-cycles. The O_r(p^−2) discrepancy is summable. Coupling with independent uniforms changes only finitely many activations almost surely if we replace q_p by its leading term. The [exact clock proof](pollock_overlap_tape_exact_iterated_log_gap_clock_20261211.md) therefore applies with A_r in place of 5/3, at all the same iterated-log thresholds. Finite prefixes of the digit law and its higher moments can still distinguish arithmetic exceptions.
+
+## Why the law is continuous and carried on dimension zero
+
+The product distribution is obtained as before by finite CRT and locally uniform absolute convergence of log tails. At inert sign-field primes there is a positive probability of no collision and probability asymptotic to binom(r,2)/p of exactly one collision. These give two distinct digits. Decompose the digit law by exposing whether it uses a fair coin between those two digits, with probability twice the smaller of their masses, and otherwise sampling the remaining law. Those fair-coin probabilities have divergent sum. Condition on this activation pattern, and on all other variables, except for m of the activated fair bits. Exact sums correspond to an antichain because the coin increments are positive. Sperner's bound tends to zero as m→∞. Hence the distribution has no atoms.
+
+For a sampled outcome let S(t)=sum_(log log p≤t) 1_active exp(log log p−t). The fixed-intensity bounds give sup_t E exp(S(t))<∞: apply the Bernoulli product, use exp(u)−1≤(e−1)u for 0≤u≤1, and sum over log-log intervals of length one backwards from t with exponentially decaying weights. Consequently S(t)=O(log t) almost surely on integer t by Markov and Borel–Cantelli; monotonicity of the unnormalized sum extends this to all t. Every nonzero-probability digit has probability at least p^(−(r−1)), because it is a union of distinct shift assignments on a uniform finite grid. The inactive digit costs only O_r(1/p) in inverse log probability at large p. Thus the inverse log probability of a prefix ending at Q=exp(exp(t+G)), whenever it is blank between t and t+G, is at most
+```
+O_r(exp(t) log t + t+G),
+```
+apart from a finite initial constant. One may take G of order log(t)/A_r along arbitrarily large t by the gap theorem, stopping slightly before the next active site. All sequences with this prefix lie within distance O_r(Q^−3) of the sampled log product, by the deterministic digit bound; the prefix gives the same lower bound for the measure of that ball. Dividing its negative log mass by the log inverse radius, of order exp(t+G), gives a ratio tending to zero. The lower local dimension is therefore zero almost surely, which gives a full-measure set of Hausdorff dimension zero. Exponentiation is bi-Lipschitz on the compact log support, so this passes to the product law.
+
+Finally the digit support has only finitely many values at each site. The current maximum gap between consecutive digits is O_r(p^−4); the summed diameters of the subsequent supports are ≫_r p^−3/log p because sign-field inert primes in [p,2p] suffice. Thus the support of a sufficiently late sum is an interval: adding the current digits to the remaining full interval produces overlapping translates, and greedy choice followed by a vanishing tail realizes every point. Finitely many earlier digit choices give a finite union of nondegenerate intervals. All finite digit cylinders have positive probability, so this is actual support, not merely an outer interval bound.

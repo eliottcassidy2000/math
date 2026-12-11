@@ -62,3 +62,22 @@ for(let j=2;j<=9;j++)for(const d of [2,3,4]){
 console.log({masks,gates});
 
 ~~~
+
+## Addendum: three bad bits via Golay shifts
+
+For $2^j$ facets with $9\le j\le12$, one can simultaneously minimize the stencil count at distance seven and the total number of active segments: use **$j+11$ stencils and $7r$ segments**. At distance eight the optima become **$j+12$ and $8r$**. Thus for 4,096 facets, 23 stencils suffice to correct three bad bits with no excess geometric transitions. The distance-eight version also corrects three bad bits plus an erased stencil.
+
+Use the first $j$ shifts of the binary polynomial $x^{11}+x^9+x^7+x^6+x^5+x+1$ as a basis in $j+11$ coordinates. They are independent by their distinct highest degrees and all have weight seven. The finite replay exhausts the full 12-shift Golay code and certifies minimum distance seven; taking a subset of its basis retains the bound. The same lifted Gray path used above makes each gap cost exactly seven. Append the parity coordinate to get distance eight and basis weight eight. For stencil minimality the radius-three Hamming bound excludes length $j+10$ already: $\sum_{i=0}^3\binom{j+10}{i}>2^{10}$ for $j\ge9$, and shorter lengths could be padded up to that length. Puncturing rules out $j+11$ at distance eight. The geometric lower bounds are $7r$ and $8r$ regardless of code.
+
+~~~js
+const gen=[11,9,7,6,5,1,0].reduce((x,i)=>x|(1<<i),0);
+const counts=Array(24).fill(0);
+for(let w=0;w<4096;w++){
+ let x=0;for(let i=0;i<12;i++)if(w>>i&1)x^=gen<<i;
+ let h=0;for(;x;x&=x-1)h++;
+ if(w&&h<7)throw Error(w);counts[h]++;
+}
+if([0,7,8,11,12,15,16,23].map(i=>counts[i]).join()!=="1,253,506,1288,1288,506,253,1")
+ throw Error("Golay census");
+console.log("Golay generator checked");
+~~~

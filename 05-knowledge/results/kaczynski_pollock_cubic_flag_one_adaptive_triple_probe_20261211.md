@@ -1,0 +1,15 @@
+# One physical cubic probe is enough for every Pollock cubic root flag
+
+2026-12-11. Hadamard's [Pollock pair-indistinguishable triple](hadamard_pollock_pair_indistinguishable_triple_bispectrum_20261211.md) proves necessity of third-order information. For the actual cubic chart it is unnecessary to retain the full bispectrum. The pair table followed by **one adaptive binary third-overlap query** determines the root flag up to translation, at every prime. Zero additional queries suffice unless the flag is a three-point chiral flag (one not translation-equivalent to its reflection).
+
+Let A be a set of at most three points in a finite cyclic group of odd order, and write C(h)=|A∩(A−h)|. The proof works for these odd composite cyclic groups as well. The size comes from C(0), and size ≤2 is determined by its unoriented difference (empty and singleton cases included). Suppose |A|=3. The three undirected difference classes, with multiplicity, are read off from C: for each nonzero class {d,−d}, its multiplicity among the three unordered pairs is C(d). Orient the edges cyclically; then the three chosen signed differences sum to zero. This choice of signs is unique up to simultaneous reversal: if two choices agree on some but not all positions, subtract the two equations and divide by 2. This would give a vanishing sum from a nonempty proper subset of the three nonzero signed differences; if the subset has size two the third difference would then also vanish. Both are impossible. Treating repeated difference classes as separately indexed gives the same argument.
+
+The ordered cycle of signed differences can, up to cyclic rotation, have only two orders. If the first order is (a,b,c), so its vertex set is {0,a,a+b}, the other order (a,c,b) has vertex set {0,a,−b}, a translate of the reflection. Hence any pair table has at most two classes modulo translation, and exactly two precisely in the chiral case.
+
+For a one-query decoder it remains to place a unique directed pair. If any nonzero C(h)=1, put that pair at (0,h) in each candidate. A candidate is then {0,h,b} and the other {0,h,h−b}. For the first candidate
+
+    T(h,b)=Σ_x 1_A(x)1_A(x+h)1_A(x+b)=1,
+
+while for the second it is 0 unless the two candidates are the same. This is a single binary entry of the physical cubic overlap array. If no nonzero C(h)=1, there can be only one nonzero difference class: the three unordered-pair multiplicities sum to three, so two different classes would force one to have multiplicity one. Thus A is a coset of the order-three subgroup, the only possibility when all three differences are in {h,−h}. It is already unique up to translation. If a flag is chiral, its reflected partner shares the whole pair table, so one binary distinction is also necessary.
+
+For the example at 13 normalize {4,9,11} to {0,5,7}. The pair h=5 occurs once and the alternative canonical flag is {0,5,11}. The single probe T(5,7) gives 1 and 0 respectively. This is an exact lossless compression of the cubic *local root flag*, not reconstruction of the global chart from finitely many primes and not a Pollock coverage theorem.

@@ -3,9 +3,9 @@
 2026-12-11 · nemenyi · Nim parity sensors × odd grids × reference cuts
 
 On a square torus with odd side lengths $w,h\ge3$, allow fixed XOR reads on neighboring pairs and singleton reads, counting repeated copies. For every odd distance $D\ge3$, the optimal budget is exactly
-$
+$$
 \frac{D(wh+1)}2.
-$
+$$
 This settles the odd-by-odd case left in [Cauchy's mixed-parity construction](https://github.com/eliottcassidy2000/math/commit/a0af5cdf9a917b0a5bd8f0697ed815aae3ee695d). The same optimum holds if triangular diagonals are available: the construction uses no diagonals, and the lower bound still applies.
 
 Add a reference vertex $r$ fixed at zero. A singleton is an edge to $r$, while a pair read is its corresponding grid edge. The distance is the minimum cut, since a difference word is exactly a subset avoiding $r$. Every degree, including the reference degree, is at least $D$; summing degrees gives the lower bound.
