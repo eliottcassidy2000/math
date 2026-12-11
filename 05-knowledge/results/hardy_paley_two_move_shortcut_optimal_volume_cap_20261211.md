@@ -103,3 +103,49 @@ assert(balanced===1680,"balanced choices");
 console.log({balanced,primitiveChecks:2*balanced});
 
 ~~~
+
+## Addendum: the optimal cap in every eligible nonprime Paley field
+
+Let $q=p^f\equiv7\pmod{12}$ with $f>1$ (necessarily odd), and choose a nontrivial cube root $r\in\mathbb F_p$. The same balanced six-coordinate shortcut attains the optimal cap **$3(p+1)$** in every such field. Keep exactly the same old and new directed triple lists, but use the following coordinates in place of their characteristic-seven specialization:
+$$
+(0,1,-r,1+r-rt,r+t,r^2+(1+r)t,t-1,t).
+$$
+The six old chiralities are $r^2,r^2,r^2,r,r,r$. The first differences belong in pairs to the orbits of $1$, $r+t$, and $(1+r)(t-1)$. The three directions are distinct as $\mathbb F_p$-lines when $t\notin\mathbb F_p$, since the two nonconstant directions have distinct roots, and their marked originating pairs lie in distinct cosets (the last two pairs differ by nonzero prime-field constants; the first by a non-prime-field element). The eight coordinates are distinct: in the same slope class the constants are distinct, and unequal slopes cannot coincide outside the prime field. All claims also follow by direct substitution into the two oriented triple lists.
+
+Here $1+r=-r^2$ is nonsquare. Set $s=t+r$, so $t-1=s+r^2$. The two square gates are therefore $\chi(s)=1$ and $\chi(s+r^2)=-1$. The shift $r^2$ is square and its negative is nonsquare. The same quadratic sum as in the characteristic-seven proof gives $(q+1)/4$ in the whole field; its restriction to the prime field has $(p+1)/4$ solutions since $f$ is odd. Thus there are $(q-p)/4$ admissible parameters outside the prime field.
+
+The opposite-tiling overlap in one coordinate is [Littlewood's connected three-offset bipartite circulant](https://github.com/eliottcassidy2000/math/commit/32ed2405eb42d0892de009b45479f176aab76bb4). It remains connected after deleting any single vertex, for any $p$ here: translations are transitive on each side and swapping sides while negating the coordinates preserves the adjacency rule $v-u\in S$, so the entire graph is vertex-transitive. A connected finite graph has a vertex that is not a cut vertex (take a leaf of a spanning tree), and transitivity then rules out every cut vertex. This substitutes for the Fano-plane argument. Choose the vacancy side on three blocks at each endpoint; the two move volumes are both $3p+3$, attaining the general lower bound. The small-volume **six** first exit is constructed as before, but its minimality is only asserted when the four-triangle obstruction rules out Pasch; the theorem here is the optimal **two-move cap** for changing six coordinates, not an absolute minimum primitive trade at other characteristics. The Fano rigidity subsection above is only a characteristic-seven statement.
+
+The auxiliary replay exhausts the admissible parameters in $\mathbb F_{7^3}$, $\mathbb F_{19^3}$, and $\mathbb F_{31^3}$: 84, 1,710, and 7,440, checking distinct labels, directed square differences, and all six block marks.
+~~~js
+
+const mod=(x,p)=>(x%p+p)%p,test=(x,m)=>{if(!x)throw Error(m)};
+function F(p){
+ const q=p**3,d=x=>[x%p,Math.floor(x/p)%p,Math.floor(x/p**2)];
+ const c=Array.from({length:p-1},(_,j)=>j+1).find(c=>!Array.from({length:p},(_,j)=>j).some(j=>j**3%p===c));
+ const pack=A=>A.reduceRight((a,b)=>p*a+mod(b,p),0);
+ return {q,c,add:(x,y)=>{const a=d(x),b=d(y);return pack(a.map((w,i)=>w+b[i]));},
+ mul:(x,y)=>{const a=d(x),b=d(y),o=[0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)o[(i+j)%3]+=a[i]*b[j]*(i+j>=3?c:1);return pack(o);}};
+}
+for(const p of [7,19,31]){
+ const {q,c,add,mul}=F(p),sq=new Set(Array.from({length:q-1},(_,j)=>mul(j+1,j+1)));
+ const sub=(x,y)=>add(x,mul(y,p-1));
+ const r=Array.from({length:p-2},(_,i)=>i+2).find(r=>mod(r*r+r+1,p)===0),a=mod(-r,p),b=mod(r+1,p),u=mod(r*r,p);
+ const V=[[0,0],[1,0],[a,0],[b,a],[r,1],[u,b],[p-1,1],[0,1]];
+ const O=[[0,1,2],[0,4,3],[0,5,6],[1,3,7],[2,7,5],[4,6,7]];
+ let ct=0;
+ for(let t=p;t<q;t++){
+  const x=add(t,r),y=add(mul(b,t),u);if(!sq.has(x)||!sq.has(y))continue;
+  const W=V.map(([i,j])=>add(i,mul(j,t))),seen=new Set();
+  test(new Set(W).size===8,"distinct vertices");
+  for(let i=0;i<6;i++){
+   const [z,w,v]=O[i].map(j=>W[j]),x=sub(w,z),rat=i<3?u:r;
+   test(sq.has(x)&&sub(v,w)===mul(rat,x),"directed chirality");
+   const orbit=Math.min(x,mul(r,x),mul(u,x)),coset=Math.min(...Array.from({length:p},(_,k)=>add(z,mul(x,k))));
+   const key=orbit+","+coset;test(!seen.has(key),"distinct blocks");seen.add(key);
+  }
+  ct++;
+ }
+ test(ct===(q-p)/4,"character count");console.log({p,q,c,ct});
+}
+~~~
