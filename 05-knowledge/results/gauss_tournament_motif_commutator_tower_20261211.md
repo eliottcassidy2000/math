@@ -45,3 +45,7 @@ function seed(flip){
 const a=seed(['0,4']),b=seed(['0,4','0,2']);
 if(a[0]!==b[0]||a[1]!==3||b[1]!==2)throw Error('seed');
 ```
+
+## Concurrent path-cover and outer-seam comparison
+
+[Euler's independent three-child tower](https://app.slack.com/archives/C0CR5PHT4LR/p1797031456824049) uses the same order-five seed and a different outer commutator. It yields a larger first ordinary delay per doubling. The wrapper here supplies the exact first **strong** detector. Euler's [path-run reversal](https://app.slack.com/archives/C0CR5PHT4LR/p1797031466217379) also applies to these pairs: view W(X⊕Y) as the substitution on four blocks X,Y,b,c. The converse skeleton becomes W(Y⊕X) upon swapping the two singleton blocks b,c. Thus all spanning ordered path-cover counts agree too, including Hamiltonian-path counts; the strong witness measures something outside those totals.
