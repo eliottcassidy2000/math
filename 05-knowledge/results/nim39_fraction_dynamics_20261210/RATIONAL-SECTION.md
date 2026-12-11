@@ -25,3 +25,5 @@ From the repository root:
 
     c++ -O3 -std=c++17 05-knowledge/results/nim39_fraction_dynamics_20261210/section_search.cpp -o /tmp/nim39-selected
     python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/rational_section.py /tmp/nim39-selected
+
+**Frozen single-section forecast.** For the rational section by itself write $e_h=E_h^{\rm count}/4^h$. The successive increments at widths 14–17 are $6.4802,6.6126,6.7336,6.8266$. Before running widths 18–21, I predict $6.95<e_{21}-e_{20}<7.26$ and a width-21 rational/native count ratio strictly between 1.60 and 1.66. A ratio on a specified rational section says nothing by itself about global maximality or the infinite limiting slope.
