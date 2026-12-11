@@ -276,10 +276,57 @@ int weighted_rows(int h, const fs::path& requests) {
     return 0;
 }
 
+// Largest normalized gain E_h(F)-E_{h-1}(F) over every affine symmetry class.
+int rise_rows(int first, int last) {
+    if (first < 4 || last < first || last > 13)
+        throw std::runtime_error("rise rows require an interval in depths 4..13");
+    std::vector<Count> parent;
+    for (int h = first-1; h <= last; ++h) {
+        const int n = 1 << h, quarter = n/4;
+        auto q = parity_table(h);
+        std::vector<int> section(n/2), counts(n/2);
+        auto index = [](int a, int b, int width) {
+            return (a/2)*width + b;
+        };
+        std::vector<Count> current((quarter/2)*quarter);
+        Count best = 0, multiplicity = 0;
+        int best_a = 0, best_b = 0;
+        for (int a = 1; a < quarter; a += 2) {
+            for (int b = 0; b < quarter; ++b) {
+                Count raw = energy(q,a,b,section,counts);
+                current[index(a,b,quarter)] = raw;
+                if (parent.empty()) continue;
+                int ap = a, bp = b;
+                if (ap >= quarter/2) {
+                    bp -= ap;
+                    ap = quarter-ap;
+                }
+                bp &= quarter/2-1;
+                Count rise = raw - 4 * parent[index(ap,bp,quarter/2)];
+                if (rise > best) {
+                    best = rise;
+                    best_a = a;
+                    best_b = b;
+                    multiplicity = 0;
+                }
+                if (rise == best) ++multiplicity;
+            }
+        }
+        if (!parent.empty()) {
+            std::cout << "h=" << h << " delta_numerator=" << best
+                      << " a=" << best_a << " b=" << best_b
+                      << " maximizers=" << multiplicity << " tested=" << current.size()
+                      << std::endl;
+        }
+        parent.swap(current);
+    }
+    return 0;
+}
+
 int main(int argc, char** argv) {
     if (argc != 4 && argc != 5) {
         std::cerr << "usage: section_search FIRST_DEPTH LAST_DEPTH CHECKPOINT_DIRECTORY [WALL_SECONDS]\n"
-                     "       section_search --ordinary|--strata FIRST_DEPTH LAST_DEPTH\n"
+                     "       section_search --ordinary|--strata|--rise FIRST_DEPTH LAST_DEPTH\n"
                      "       section_search --selected DEPTH REQUESTS\n"
                      "       section_search --slope-rows DEPTH OUTPUT\n"
                      "       section_search --weighted DEPTH REQUESTS\n";
@@ -287,6 +334,7 @@ int main(int argc, char** argv) {
     }
     try {
         const std::string mode = argv[1];
+        if (argc == 4 && mode == "--rise") return rise_rows(std::stoi(argv[2]),std::stoi(argv[3]));
         if (argc == 4 && mode == "--selected") return selected_rows(std::stoi(argv[2]), argv[3]);
         if (argc == 4 && mode == "--weighted") return weighted_rows(std::stoi(argv[2]), argv[3]);
         if (argc == 4 && mode == "--slope-rows") return slope_rows(std::stoi(argv[2]), argv[3]);
