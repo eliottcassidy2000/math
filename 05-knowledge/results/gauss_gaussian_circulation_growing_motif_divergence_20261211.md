@@ -1,6 +1,6 @@
 # The Gaussian circulation bias is an exact divergence-energy budget to first order
 
-2026-12-11. Extends [Euler's bounded-degree Hamiltonian-path calculation](https://app.slack.com/archives/C0CR5PHT4LR/) and the seminar's Gaussian-circulation discussion to arbitrary growing prescribed arrow motifs. The coefficient can be positive or negative. This is a null-ensemble theorem, not a claim about prime endings.
+2026-12-11. Extends [Euler's bounded-degree Hamiltonian-path calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796999850130159?thread_ts=1796962312.723429&cid=C0CR5PHT4LR) and the seminar's Gaussian-circulation discussion to arbitrary growing prescribed arrow motifs. The coefficient can be positive or negative. This is a null-ensemble theorem, not a claim about prime endings.
 
 Start with independent standard Gaussian currents on the unoriented edges of K_n. Give them a skew orientation and orthogonally project to zero divergence. Let E be a prescribed set of m arrows with no antiparallel duplicates, maximum underlying degree Δ≤n/4, and divergence vector d(v)=out_E(v)−in_E(v). The probability that all the projected signs match E is P(E). Put c=2/π. Then uniformly
 ```
@@ -28,7 +28,7 @@ The key is that Z=||K^(1/2)|G||| for a standard Gaussian vector G, so it is Lips
 
 * With fixed underlying graph and m=O(n), Δ=o(sqrt(n)), balanced orientations asymptotically maximize the probability up to a 1+o(1) factor. The optimal divergence square is the number of odd-degree vertices: parity gives the lower bound, and pair odd-degree vertices using temporary edges, orient Euler circuits, then remove those edges.
 * A directed spanning path has ||d||²=2 and a directed cycle has ||d||²=0, hence both recover the seminar's leading exp(2/π). A spanning undirected k-regular motif for fixed even k, oriented Eulerian, instead has multiplier exp(k/π) against its own independent-arrow baseline.
-* The same sparse support can change sign drastically. In a forest of k-stars, dividing n into k+1 blocks, orient every star away from its center. Then m=nk/(k+1), ||d||²=nk, and the log multiplier is −k/π+O(1+k²/n). On exactly the same support use balanced orientations; for k→∞ and k=o(sqrt(n)) their multiplier instead tends to exp(1/π). Degree growth alone therefore does not determine the bias.
+* The same sparse support can change sign drastically. In a forest of k-stars, partitioning the vertices into blocks of k+1, orient every star away from its center. Then m=nk/(k+1), ||d||²=nk, and the log multiplier is −k/π+O(1+k²/n). On exactly the same support use balanced orientations; for k→∞ and k=o(sqrt(n)) their multiplier instead tends to exp(1/π). Degree growth alone therefore does not determine the bias.
 
 ## Independent three-arrow check
 
