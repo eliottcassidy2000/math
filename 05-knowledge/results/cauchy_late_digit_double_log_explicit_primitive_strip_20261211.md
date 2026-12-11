@@ -48,6 +48,22 @@ Average over J using Euler's profile law Pr(J=j)=D_r p^(−2j)+O(p^(−(2+ε)j))
 
 At p=2,r=3, the nullity counts at rank 3 are (28,28,7,1) out of 64. The tilted generating function G_d(u) = p Σ_(k≥1)P_d(k)u^(k−1)G_k(u) has G₂=(3/4)/(1−u/4) and G₃(1)=35/31. Therefore D₃=lim_(u→4)(1−u/4)G₃(u)/G₃(1)=93/80. With c=6/7 the coefficient is as stated.
 
+
+## Addendum: the entire multiple-direction mark sum is geometric
+
+[Kaczynski's second logarithmic phase](https://github.com/eliottcassidy2000/math/commit/04e4e141a5d372d4eb619ecaa599696049e2f6eb) identifies the coefficient of x²L. In that notation a=b_r, b is the primitive-plane mean of (n_P−1)_+, and d_m is the marked primitive-plane mean for planes with at least two short directions. The primitive-lift lemma above evaluates the whole d_m sum, not just its order.
+
+In any primitive plane with at least two short directions, choose a short primitive v and project the planar lattice along v. The proof of §1 provides a short lift of the primitive quotient direction. The two short vectors generate the plane lattice, since the quotient by v in the plane is free of rank one. Thus **all** the plane's short directions are in the mark iff the entire primitive plane lattice is. The probability of this event is exactly
+
+    c₂ p^(−2m),     c₂=(1−p^(2−r))/(1−p^(−r)),
+
+by counting primitive covectors whose first two coordinates vanish. This is uniform and independent of plane shape. The unmarked plane-count mean is a−b because n_P 1_(n_P≥2)−(n_P−1)_+=1_(n_P≥2). Therefore
+
+    d_m=(a−b)c₂ p^(−2m),
+    (p−1) Σ_(m≥1) p^(−m)d_m = (p−1)c₂(a−b)/(p³−1).
+
+This substitutes a single explicit scalar for the infinite finite-mark sum in Kaczynski's P₂(δ). On configurations with three independent short directions the same primitive-pair bound applies, and every counted excess plane can still be charged to an independent triple. Hence H_m(t)=d_m t²+O_(p,r)(p^(−2m)t³) for small t in that notation. The fixed-profile multiple-direction replacement error is O(z³(1+log_p(1/z))); averaging over the J tail still costs O(x²). This simplification does not determine the bounded order-x² phase.
+
 ## Three archival transfers
 
 - [June S337 finite Siegel transform and metagraph moments](https://github.com/eliottcassidy2000/math/commit/158c12d70ee506da154181a0754a9fd8b1c0449d) suggested retaining an identified local root before the moment computation. Here the root gives an exact quotient and a strip, not a claimed equivalence with the unlabelled tournament spectrum.
