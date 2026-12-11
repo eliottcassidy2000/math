@@ -2,7 +2,7 @@
 
 [Euler's first largest-prime cutoff](https://app.slack.com/archives/C0CR5PHT4LR/p1797029790215179) uses only whether a residue chart is nonempty. A tensor contrast instead pins a nonempty chart to a **fixed short phase list**. In particular:
 
-**At every odd radical with three distinct prime factors and largest prime at least 17, all mixed charts vanish in stable winding.** A collision would have to be built from pure two-prime fibers.
+**At every odd radical with three distinct prime factors and largest prime at least 17, the primary harmonic is injective in stable winding.** This leaves only the ten triples from {3,5,7,11,13} in the odd three-prime case.
 
 More generally let R be a squarefree radical with k prime factors, let q be a prime not dividing R, and suppose q>4·2^k. On every circumference n=Rqt with rad(n)=Rq, every primary alias splits into relation fibers spaced qt, each a signed relation at circumference R. The reduction preserves the original common frequency origin and the individual fiber charges. 
 
@@ -14,6 +14,12 @@ Represent an R-phase coefficient array in the tensor of the prime-cycle arrays. 
 
 A chosen phase index i in Z/R, when read in residue r, is represented at the site j satisfying j=r mod q and j=qi mod R. As r varies these are a q-point grid of step R on the Rq circle, and switching i translates the grid by a fixed offset, independent of r. Thus the actual cost in that chart is bounded below by the sum of circular distances of one q-point grid to the nearest of at most L=2^k fixed centers. A Voronoi arc can be unwrapped about its center (it lies within the range of the circular distance). If b sample points are assigned to one center, their distances sum to at least R floor(b²/4), because their spacing is at least R. Hence the cost is at least R times the minimum of Σ floor(b_i²/4) over L bins with total q. The discrete increments of floor(b²/4) are nondecreasing, so a balanced allocation is a minimizer. At q=4L its value is 4L; each extra point costs at least two. For q>4L the cost is strictly larger than Rq, impossible under the stable budget. Thus A=0 in all blocks; the claimed fiber split follows.
 
-## Scope
+## Pure odd two-prime fibers cannot meet the remaining constraints
 
-For two-prime R this gives the threshold q>=17, independent of the two smaller primes, for a mixed chart. The common-frame classification of the remaining R-fibers is separate: individual base injectivity alone does not exclude cancellations across multiple residue classes. In particular a 3-cycle in a pure R=3b fiber may cost less than R/2. No odd-three-prime injectivity claim is made here.
+Let R=ab with odd primes a<b. For a zero-reading R-fiber its signed coefficient array in the a-by-b prime phase grid has the form u_i+v_j. This is exactly the row-plus-column kernel of the tensor quotient used above; the additive parameters can be chosen integral since they are differences of entries of the integer array.
+
+If either parameter is constant, the support is a union of signed full prime cycles. A full a-cycle costs b floor(a²/4)>ab/2 and a b-cycle costs a floor(b²/4)>ab/2, since a,b>=3. Thus even one such cycle consumes more than half the entire rescaled stable budget R. The fiber cannot contain a second, and a single one has nonzero signed mass.
+
+If neither parameter is constant, their two positive integer ranges add to at most two, so both ranges are exactly one. After subtracting constants, the array is -1,0,+1 on the two same-bit and the two opposite-bit rectangles. If r of the a row parameters and s of the b column parameters are high, the support size is rs+(a−r)(b−s)>=a+b−2 (minimize the bilinear expression at the allowed edge corners). Any that many distinct integer positions cost at least floor((a+b−2)²/4)>ab/2, since a>=3 and b>=5. Its signed mass is rs−(a−r)(b−s)=as+br−ab, which cannot be zero: modulo a this would force a to divide r, yet 1<=r<a. Thus this kind of pure fiber also consumes more than half the budget and cannot balance its own mass.
+
+All pure fibers cost more than R/2 in their rescaled coordinates, so the entire inventory difference can have at most one, and it cannot be balanced. Taking k=2 in the fixed-contrast cutoff, q>16, gives the stated odd three-prime result.
