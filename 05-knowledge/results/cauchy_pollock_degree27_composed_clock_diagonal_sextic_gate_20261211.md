@@ -49,3 +49,21 @@ const ext=d=>[1,2,3].filter(e=>d*e%9===0);
 if([1,2,3,4,5,6,7,8,9].filter(d=>ext(d).length).join()!=="3,6,9")throw Error("outer degrees");
 console.log({sizes,cubic:ext(3),sextic:ext(6),nonic:ext(9)});
 ```
+
+## A primitive sextic and a genuinely mixed parameter requirement
+
+Take the three real roots α_i and β_i of the two chart cubics in increasing order. The diagonal sextic has the explicit primitive element
+```
+η_σ = Σ_i α_i β_{σ(i)}
+```
+for σ∈S3. The rearrangement inequality gives a unique largest value, at the identity since both root sequences are strictly increasing. Because the Galois group acts transitively on the six matchings, any collision would have the same multiplicity as at the maximum. Thus the six values are all distinct. Any sextic irreducible factor admitted by the previous criterion may use a different generator of the same field; this supplies one checked carrier, not yet the parameter u.
+
+Let F be the degree-18 field of a root τ of the composed sextic factor, E its diagonal degree-six subfield, and C=Q(α,β) the degree-nine field of the aligned pair. Put δ=√(disc(P_2)disc(P_4)). The diagonal subgroup fixes δ (the two permutation signs multiply to +1); C has odd degree, so F=C(δ). **The inner parameter τ cannot have a separable expression**
+```
+τ = f(α)+g(β)+δ(F_0(α)+G_0(β))
+```
+with any rational-coefficient polynomials f,g,F_0,G_0. This excludes, for example, a merely additive primitive element even after the available quadratic twist.
+
+Indeed, if u(τ)=η with rational cubic u, the three roots over E of u(T)−η have the same sum and sum of squares under every embedding of E: both follow from its rational two leading normalized coefficients below the monic term except the constant. Work with the three **even** matchings, so δ has one fixed real sign throughout. For their three embeddings, the relative root arrays of τ are A_i+B_{σ(i)} with A_i=f(α_i)+δF_0(α_i) and B_i=g(β_i)+δG_0(β_i); constant shifts can be removed from both. Constant sums of squares then force all three correlations between the centered A and the three cyclic rotations of centered B to be equal. Their sum is zero, so each correlation is zero. A nonzero centered B and its one-step rotation are independent over R (rotation by 120 degrees on the two-dimensional zero-sum plane); hence centered A must vanish unless centered B vanishes. If centered A vanishes, its one-rail term is in Q(δ), since all three embeddings over Q(δ) agree. Then τ lies in Q(β,δ), of degree at most six, contradictory to the degree-18 factor. The case of centered B is identical.
+
+The restriction concerns the parameter in the diagonal construction, not arbitrary primitive elements for a degree-nine compositum. It is a joint quadratic-read obstruction: the first traces can coincide on each individual rail, but the mixed correlation across relative matchings still rules out the additive split. The next search should allow actual mixed terms in C+δC and impose rationality of both relative trace and relative square trace before any moment match.
