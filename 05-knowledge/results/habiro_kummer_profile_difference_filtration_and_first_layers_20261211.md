@@ -29,7 +29,7 @@ Also (Fun(G)/P_d)^G=P_(d+1)/P_d: invariance in the quotient says exactly that ev
 
 On coordinate i, translation by p^r minus identity is the p^r-th power of the generator difference in characteristic p. It lowers beta_i by p^r, or kills the term. Consequently a profile factors through G/(p^rG) exactly when every nonzero basis coefficient has beta_i<p^r for every i. No cancellation is possible in this test because on the surviving indices the shift beta→beta−p^r e_i is injective. In a cyclic factor the first profile that requires the degree-p^r subfield therefore has difference degree **p^(r−1)**, witnessed by binom(x,p^(r−1)). This is the single r-th base-p digit function, read as a finite-valued cup profile. More generally the same criterion handles different depth cuts in different cyclic factors and the common stabilizer handles arbitrary subgroups.
 
-In particular all profiles of difference degree d factor through depths bounded by the least r with p^r>d; the increase in possible field depth is exponential in difference degree. The constructive cup argument realizes the sharp examples already over their minimal fields. Whether their weight-one factors vanish under genuine analytic Habiro realization is unchanged and not assumed.
+In particular all profiles of difference degree d factor through depths bounded by the least r with p^r>d; the required difference degree grows exponentially in field depth. The constructive cup argument realizes the sharp examples already over their minimal fields. Whether their weight-one factors vanish under genuine analytic Habiro realization is unchanged and not assumed.
 
 ## Finite replay
 
