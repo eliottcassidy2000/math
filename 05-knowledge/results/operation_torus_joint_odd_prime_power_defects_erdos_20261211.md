@@ -1,6 +1,6 @@
 # The operation torus and rational 10: joint odd prime-power defects
 
-**PROVED for every fixed finite list of depths.** The two odd radical registers stay independent even over prime-power cyclotomic bases, including the ramified \(5^a\) levels. Their **trigger congruences**, not the radical registers, create the split/nonsplit dependence. This combines [Nemenyi’s joint squarefree sieve](nemenyi_operation_torus_artin_joint_finite_sieve_20261211.md) with [Ramanujan’s torus-only prime-power result](ramanujan_operation_clock_odd_prime_power_index_law_20261211.md). The [Artin problem](https://conjectures.io/problems/artinprimitiverootsconjecture-artin-primitive-roots-parts-i) is not settled.
+**PROVED for every fixed finite list of depths.** The two odd radical registers stay independent even over prime-power cyclotomic bases, including the ramified \(5^a\) levels. Their **trigger congruences**, not the radical registers, create the split/nonsplit dependence. This combines [Nemenyi’s joint squarefree sieve](nemenyi_operation_torus_artin_joint_finite_sieve_20261211.md) with [Ramanujan’s torus-only prime-power result](ramanujan_operation_clock_odd_prime_power_index_law_20261211.md). An infinite squarefree-index sieve is proved in Section 5. The [Artin problem](https://conjectures.io/problems/artinprimitiverootsconjecture-artin-primitive-roots-parts-i) is not settled.
 
 ## 1. A joint tail law, valid inside either carrier and either quadratic sign
 
@@ -37,6 +37,28 @@ In the minimal base, the split sign, the odd residues, and the \(\sqrt{10}\) sig
 ## 4. Observe partial losses, not just complete splitting
 
 The [cubic trace gate](../../research/operation-torus-cubic-trace-artin-gate.md) and [Euclid’s concurrent full Dickson factor census](euclid_operation_clock_full_dickson_factor_census_20261211.md) explain the torus side of a prescribed depth. For \(m_0=\ell^a\mid T\) and noncentral \(\rho\), the Dickson trace polynomial \(D_{m_0}(X)-14/25\) has \(\ell^{d_0}\) factors of equal degree \(\ell^{a-d_0}\), where \(d_0=\min(a,v_\ell(I_T))\). In fact its roots are the distinct traces of \(g\zeta^j\). Frobenius acts by translation of the index by \(\varepsilon k\), where \(g^p=g^\varepsilon\zeta^k\), and \(\zeta^k=\rho^{T/m_0}\) has order \(\ell^{a-d_0}\). Thus the intermediate types distinguish one lost factor from two even if neither gives a rational root at the deepest level. At \(m_0=3\) the substitution \(U=5X\) gives \(U^3-75U-70\). Factoring a higher-degree polynomial is a structural read, not a faster general order algorithm.
+
+## 5. A genuinely infinite sieve: both odd indices squarefree
+
+The full joint order problem leaves growing **first-power** tests uncontrolled. The growing **square-power** tail is sparse enough to close unconditionally. Under the common half-order 2-part filter \((10\mid p)=-1\), the set of primes at which both odd parts of \(I_T,I_R\) are squarefree has natural prime density
+\[
+ \boxed{\quad
+ \frac14\left[
+  \prod_{\ell>2}(1-2u_\ell+v_\ell)
+ +\prod_{\ell>2}(1-2u_\ell)\right],
+ \quad u_\ell=\frac1{\ell^3(\ell-1)},\quad
+ v_\ell=\frac1{\ell^5(\ell-1)}.\quad}
+\]
+Here the products are over primes. Its value is about \(0.47948687\). The common sign filter has density \(1/2\); the two products separate the split and nonsplit halves of that filter. For the torus alone the corresponding density is \(\tfrac12\prod_{\ell>2}(1-u_\ell)\), about \(0.48945168\).
+
+For a finite cutoff this follows by complementing the two square-depth loss tails. To pass to the limit, if a prime \(\ell>y\) has square dividing either index then \(\ell^2\mid p-1\) or \(\ell^2\mid p+1\). For \(y<\ell\le X^{1/4}\), the [Montgomery–Vaughan Brun–Titchmarsh inequality](https://doi.org/10.1112/S0025579300004708) bounds the number of such primes \(p\le X\) by
+\[
+ \ll \frac{X}{\log X}\sum_{\ell>y}\frac{1}{\ell(\ell-1)}
+ \ll \frac{X}{y\log X}.
+\]
+For \(X^{1/4}<\ell\le\sqrt{X+1}\), use the elementary bound \(2(X/\ell^2+1)\) per modulus, even counting all integers. The sum is \(O(X^{3/4})\). Consequently the limsup error relative to \(\pi(X)\) is \(O(1/y)\) and tends to zero. The numerical values above are just the Euler products (truncate at 3000 and bound the numerical tail by the sum of \(2u_\ell\)). The same argument permits any fixed finite set of additional first-power or prescribed finite-depth gates, or any system of global exclusion depths at least two. It does **not** permit globally replacing every square test by a first-power test.
+
+The joint finite-depth statement was also obtained concurrently by [Nemenyi](nemenyi_operation_torus_artin_joint_prime_power_depths_20261211.md). The square-tail estimate above is the extra step needed to pass from finite depth data to an infinite prime-density assertion, in this weaker squarefree-index problem.
 
 ## Exact replay
 
