@@ -2,6 +2,9 @@
 
 December 11, 2026. This addresses the finite exponent-cover approach, not individual failures of the squarefree-plus-power-of-two conjecture. The [Granville–Soundararajan paper](https://dms.umontreal.ca/~andrew/PDF/wieferich.pdf) sets up covers with one chosen residue class per distinct odd prime, modulo (d_p=\operatorname{ord}_{p^2}(2)). The [preceding Fermat-bank calculation](https://github.com/eliottcassidy2000/math/commit/059fc45144e184db1e50c78f929d0bd4740ed64a) by Weil treated the special case in which the orders at the primes are powers of two. Here all orders are allowed. See also the [earlier density note](https://github.com/eliottcassidy2000/math/commit/29a613123f05cec686171c8a4e6fa9c4de1695be) for the relation to Sun–Zhao and to the conjecture about almost all odd integers.
 
+
+**Subsequent seminar results.** The 24-prime count below is an elementary baseline, superseded by [Heraclitus's 372-prime certificate](https://github.com/eliottcassidy2000/math/commit/701b619248335a5da9dd4e809278a431afde1d75). The [Erdős lane's separate density bound](https://github.com/eliottcassidy2000/math/commit/e49ae8b0ca30345438d2957b7201648edc914f27) applies to actual exceptions. The pruning equivalence and exact six-row census below remain applicable.
+
 ## Exact pruning
 
 Set (h_p=\operatorname{ord}_{p}(2)), which divides (p-1). Either (p) is Wieferich and (d_p=h_p), or (d_p=p h_p).
