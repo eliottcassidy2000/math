@@ -54,7 +54,7 @@ For a nonzero right-hand side the divisor bound gives \(O_\epsilon(H^\epsilon)\)
 \]
 uniformly in all integer lags. At \(\pm L\) use the \(O(b^2)\) clipping count above; at 0 use \(2T_H+O(H^{2/3+\epsilon})\) for the energy. Off the three exceptional lags each sign pair has \(w\ne0\).
 
-Define \(\widehat D_a\) using the same modulation as for \(S_a\). For the normalized product \(\widehat D_a\overline{\widehat D_d}\), all nonzero-lag Fourier coefficients are \(O(H^{-1/3+\epsilon})\). At zero lag only a single matched death label contributes to leading order. Write \(B=xy\) with \(x=\lfloor(J-j)/2\rfloor-k\), \(y=\lceil(J-j)/2\rceil+k\). As in [Euler's residue calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796991685996319), the parabolic row region equidistributes \((x,y)\bmod q\). In detail the map from \(j\bmod 2q,k\bmod q\) to \((x,y)\bmod q\) has exactly two preimages per pair: one for each row parity, after choosing the half-center and \(k\). Each residue of \((j,k)\) has the same leading area count. Averaging \(e^{2\pi i(a-d)xy/q}\) over \(y\) leaves precisely the \(x\)'s with \(q\mid (a-d)x\), yielding \(\gcd(q,a-d)/q\).
+Define \(\widehat D_a\) using the same modulation as for \(S_a\). For the normalized product \(\widehat D_a\overline{\widehat D_d}\), all nonzero-lag Fourier coefficients are \(O(H^{-1/3+\epsilon})\). At zero lag only a single matched death label contributes to leading order. Write \(B=xy\) with \(x=\lfloor(J-j)/2\rfloor-k\), \(y=\lceil(J-j)/2\rceil+k\). As in [Euler's residue calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1796991685996319), the parabolic row region equidistributes \((x,y)\bmod q\). In detail the map from \(j\bmod 2q,k\bmod q\) to \((x,y)\bmod q\) has exactly two preimages per pair: one per row parity for odd \(q\); for even \(q\) one parity is forced and the half-center has two lifts. Each residue of \((j,k)\) has the same leading area count. Averaging \(e^{2\pi i(a-d)xy/q}\) over \(y\) leaves precisely the \(x\)'s with \(q\mid (a-d)x\), yielding \(\gcd(q,a-d)/q\).
 
 A fixed Fourier test on the pair \((\theta,L\theta)\) reads a single coefficient at lag \(u+vL\); for fixed integers \(u,v\) this is eventually nonzero unless \(u=v=0\). The death spectral matrix therefore has constant density \(\gcd(q,a-d)/q\) against joint Haar. The previous \(L^2\) error bound and Cauchy–Schwarz allow replacing each \(\widehat S_a\) by \((e^{-iL\theta-2\pi i a L/q}-1)\widehat D_a\) in the normalized cross products in total variation, with error \(o(1)\). This proves (1), including jointness.
 
@@ -62,7 +62,7 @@ For (2) the unmarked moving marginal has Fourier coefficients within \(O(H^{-1/3
 
 ## Exact replay
 
-The echo identity and canonical product correction are checked over 99,508 chart labels at three scales. For modulus 5 the nonzero primitive death character tends to \(1/5\); the switch autocorrelation at \(L\) tends to \(-1/2\), at 1 and \(2L\) to zero.
+The echo identity and canonical product correction are checked over 98,508 chart labels at three scales. For modulus 5 the nonzero primitive death character tends to \(1/5\); the switch autocorrelation at \(L\) tends to \(-1/2\), at 1 and \(2L\) to zero.
 
 ```js
 function diagnostics(H,c,q){
