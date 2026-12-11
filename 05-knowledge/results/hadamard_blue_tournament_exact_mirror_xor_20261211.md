@@ -47,3 +47,9 @@ For a chordless signed circuit of length \(m\), alter one sign. All proper induc
 ## Replay
 
 The companion replay compares the exact formula with a subset-endpoint Hamilton dynamic program for all 4,692 labeled presentations of orders 3–7 under the fixed reversal. Over those presentations it checks 112,134 occupied configurations and their predicted assignment counts. The realizability construction above applies at arbitrary order, independently of these finite checks.
+
+## Small concrete fixtures
+
+The first fully crossed marked triple occurs on eight vertices (none in the exhaustive orders 3–7). With reversal `i ↦ 7−i`, mask 56 of the replay's upper-triangle variable order has these three cycle pairs: `(0,4,3) ↔ (3,7,4)`, `(0,5,2) ↔ (2,7,5)`, `(0,6,1) ↔ (1,7,6)`. Each pair of orbits works with opposite choices, but all three together cannot. This is a compact general clique gadget: add a central mirror pair and one distinct mirror pair per orbit, using that pair with either central vertex. Two choices from different orbits are disjoint exactly when they use different centers.
+
+A separate additional replay of 26,323 presentations at orders 8 and 9 found masks 1058 and 1322 at order 9, with equal `(q,i,j,P,K)=(24,133,4,54,2)` and counts 1077 and 1093. This independently witnesses the added bit in the unmarked count. Order 9 is the first possible size for this particular failure: through eight vertices two disjoint cycles are the most one can pack, and the earlier data count those exactly.
