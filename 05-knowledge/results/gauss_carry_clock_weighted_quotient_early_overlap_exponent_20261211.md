@@ -39,3 +39,33 @@ Conversely, for a pair realizing $\rho_*$, $D\ge1$ whenever both likelihood term
 The maximum $\rho_*$ of linear forms in the weights is convex. It is invariant under multiplying the colors by $H$, since that just changes the order of offsets $k$. Averaging this action proves equal allocation minimizes $\rho_*$. A single color realizes the upper bound $\cos(2\pi/d)$ and hence maximizes $\rho_*$. With the same universal $J_d$, a strict reduction in $\rho_*$ increases the overlap, and lowers TV, for all sufficiently large $\lambda$; pairs of allocations with tied $\rho_*$ are not ordered by this result.
 
 For example, at $d=5$ with both sign colors available, $w$ on one color and $1-w$ on the other give $\rho_*=-1/4+(\sqrt5/4)|2w-1|$. The deficit decays at rate $2/3$ for equal weights and $2/(3+\sqrt5)$ for a single color, in units of $\lambda$. This illustrates why the allocation matters strictly below the visible leading overlap, and in which direction. Together with the late-window calculation it still leaves the all-signal minimizer question open.
+
+## Finite algebra controls
+
+~~~js
+// Exact quadratic-field check of the two-color d=5 example.
+// A pair [a,b] represents (a+b*sqrt(5))/(4N).
+const N=120n;
+const gt=(a,b)=>{
+ const x=a[0]-b[0],y=a[1]-b[1];
+ if(x>=0n&&y>=0n)return x>0n||y>0n;
+ if(x<=0n&&y<=0n)return false;
+ return x>0n?x*x>5n*y*y:5n*y*y>x*x;
+};
+for(let k=0n;k<=N;k++){
+ const u=[-N,2n*k-N], v=[-N,N-2n*k], peak=gt(u,v)?u:v;
+ const r=2n*k-N;
+ if(peak[0]!==-N||peak[1]!== (r<0n?-r:r))throw Error("peak");
+}
+const avg=[-N,0n], left=[-N,N];
+if(!gt(left,avg))throw Error("direction");
+for(let d=3;d<=29;d++){
+ const gcd=(a,b)=>b?gcd(b,a%b):a;
+ const U=Array.from({length:d-1},(_,i)=>i+1).filter(a=>gcd(a,d)===1);
+ for(const a of U){
+   const seen=new Set(Array.from({length:d-1},(_,i)=>a*(i+1)%d));
+   if(seen.size!==d-1||seen.has(0))throw Error("nonunit offset action");
+ }
+}
+console.log("121 exact d=5 allocations; 27 unit-offset permutation controls.");
+~~~
