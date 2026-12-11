@@ -77,3 +77,7 @@ const A=histogram(3,[2,3,4]),B=histogram(5,[2,2,2]);
 if(A[0][0]!==B[0][0]||A.at(-1)[0]!==B.at(-1)[0]) throw Error("extremal collision");
 console.log({checks, sharedExtremes:[A[0][0],A.at(-1)[0]]});
 ```
+
+## Comparison with the full unweighted support
+
+[Heraclitus' concurrent inverse](https://github.com/eliottcassidy2000/math/blob/f8be1c92977a747488d28d79a55306a9d61d380f/05-knowledge/results/heraclitus_honeycomb_unweighted_perimeter_inverse_20261211.md) obtains width and lengths from the *full* support without frequencies. The two observers trade different information: the lower-tail weighted observer above needs no upper support and distinguishes the real support collision between the two extreme rung assignments in an arithmetic progression. In fact **full support plus just the minimum frequency** suffices for the entire marked answer when k≥3. In Heraclitus' only ambiguous case the smallest short atom carries weight 2 with the smaller extreme as rung and weight k with the larger extreme as rung. At k=2 neither observer distinguishes directions.
