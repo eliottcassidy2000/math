@@ -75,3 +75,45 @@ function value(d,m){
 const [X,Y]=add(value(955n,aa),mul(value(955n,bb),value(955n,cc)));
 if(X*1000n<=Y*1001n)throw Error("moment");
 ~~~
+
+## Addendum: adapt the second window to the first landing (exponent 4.53)
+
+**The same published inputs in fact give \(\mu(I)\gg h/(\log(1/h))^{4.53}\).**
+Instead of a single rectangular two-step band, use a short fixed partition in \(u\). For a first-step cell \([a,b]\), let the second band end at \(v_{\max}\). The proof in §1 works in this cell as long as
+\[
+                  v_{\max}<28/15,\qquad b\,v_{\max}<2 .
+\]
+The first inequality is the almost-all short-window threshold. The second ensures \(2-2/b<2-v_{\max}\): the spacing exponent in the first sampled origins is strictly smaller than the exponent for the shortest count used in the second band. Choose the lower grid length exponent strictly between \(\max(2/15,2-2/b)\) and \(2-v_{\max}\). This replaces the fixed \(0.267\) used above. The largest grid length can be taken with exponent \(0.9895\), since the new second band starts at \(1.011\). The comparison argument on each dyadic shell is otherwise unchanged, and only finitely many cells are used. In particular the first and second coefficients can be any fixed \(<1\) on these cells, by making the geometric grid fine enough; use \(0.9999\) and \(0.999\) here.
+
+Partition \([1.001,1.298]\) into 99 cells of width \(0.003\). For each right endpoint \(b\) take \(v_{\max}\) as \(2/b\) rounded down to the nearest \(0.0001\), then reduced by \(0.001\) and capped at \(1.865\). These satisfy both strict inequalities. Use one-step intervals \([1.298,1.433]\) and \([1.434,1.474]\), with coefficients \(0.9999\) and \(0.0899\). At the shared endpoint of cells take half-open conventions (or discard a vanishingly thin neighborhood); the positive certificate has slack. For \(s=2.53\) the exact total weighted moment is greater than \(1.000820\), as checked below. All the adaptive products \(b v_{\max}\) are below 2, so the same \(T/4\) cutoff safely switches back to the uniform terminal construction. The result keeps both terminal logarithms; the improvement is entirely from using deeper second landings where the sampled spacing allows it.
+
+~~~js
+const D=10000n;
+const gcd=(a,b)=>b?gcd(b,a%b):(a<0n?-a:a);
+function Q(a,b=1n){let g=gcd(a,b);return [a/g,b/g];}
+const add=(x,y)=>Q(x[0]*y[1]+y[0]*x[1],x[1]*y[1]);
+const neg=x=>[-x[0],x[1]];
+const mul=(x,y)=>Q(x[0]*y[0],x[1]*y[1]);
+const pw=(x,k)=>Q(x[0]**k,x[1]**k);
+const cn=[1n,3n,3n,1n];
+function moment(a,b){
+ let lo=Q(a-D,D),hi=Q(b-D,D),v=Q(0n),coef=Q(1n);
+ for(let j=0n;j<=23n;j++){
+  for(let k=0n;k<=3n;k++){
+   const e=j+k+1n;
+   v=add(v,mul(mul(coef,Q(cn[Number(k)],e)),add(pw(hi,e),neg(pw(lo,e)))));
+  }
+  coef=mul(coef,Q(-(470n+1000n*j),1000n*(j+1n)));
+ }
+ return v;
+}
+let F=Q(0n);
+for(let a=10010n;a<12980n;a+=30n){
+ const b=a+30n,v0=(2n*D*D)/b-10n,v=v0<18650n?v0:18650n;
+ F=add(F,mul(moment(a,b),moment(10110n,v)));
+}
+F=mul(F,Q(9999n*999n,D*1000n));
+F=add(F,mul(Q(9999n,D),moment(12980n,14330n)));
+F=add(F,mul(Q(899n,D),moment(14340n,14740n)));
+if(F[0]*1000000n<=F[1]*1000820n)throw Error("moment");
+~~~
