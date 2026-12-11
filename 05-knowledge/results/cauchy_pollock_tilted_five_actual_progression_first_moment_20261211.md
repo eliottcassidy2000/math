@@ -14,7 +14,7 @@ Here \(\overline f_{\ell,e}\) is the projection of the local target density onto
 \]
 where \(\Pr_1\) means the Haar sector \(v_\ell(p(m))=1\). In particular it only uses the first target digit. The asymptotic (1) is uniform in \(X^{2/3}\le H\le X^{3/4}\) and the finitely many \(r\) for each fixed \(D\).
 
-**Consequence.** In each fixed progression \(r\bmod D\) with \((D,30)=1\), each Platonic family separately has **positive relative lower density** of actual five-distinct-term sums at balance \(O(N^{8/9}(\log N)^{1/6})\). This includes nonreduced classes. The earlier positive-density theorem without a progression does not by itself imply this.
+**Consequence.** In each fixed progression \(r\bmod D\) with \((D,30)=1\), each Platonic family separately has **positive relative lower density** of actual five-distinct-term sums at balance \(O(N^{8/9}(\log N)^{1/6})\). This includes nonreduced classes. Section 4 removes the restriction on \(D\) by calculating the small-prime controls. The earlier positive-density theorem without a progression does not by itself imply this.
 
 ## 1. Norms in a fixed odd modulus, including the zero classes
 
@@ -51,7 +51,36 @@ For this fixed \(D\) use a higher cutoff for the slope weight \(W(p)\) in the [c
 
 The distinction between these two arguments matters: the first moment is **asymptotic** after fixing any residue, while the second is still only an upper bound with a residue-dependent constant. This does not show density one or pointwise five-term coverage. The restriction \((D,30)=1\) avoids the small-prime modifications in this bank.
 
-## 4. Archive transfers
+## 4. The small primes: all fixed progressions, including multiples of 30
+
+The theorem and the density conclusion extend to **arbitrary fixed positive \(D\)**. To define the factors for \(2,3,5\), use the same local pushforward \(N=4F(m)+F(w)+Cp(m)K\), now with \(m\) Haar conditional on \(p(m)\) a unit, since the bank cofactors avoid 30 and \(P\) is large. If \(A=3\) at \(\ell=3\), the parameter \(m\) is simply Haar: the prime congruence \(P\equiv d^{-1}\bmod3\) gives equidistribution on \(p=1\bmod3\) at every fixed precision. At 3 and 5 the laws of \(K\) above are unchanged. At 2 the valuation of \(K\) is geometric with mass \(2^{-j-1}\) at \(j\ge0\), and its odd part is Haar conditional on \(1\bmod4\). This is the 2-adic two-square norm distribution. It follows from the same reduced-class theorem (the factor \((4,D')/(2,D')\) and the admissibility \(a=1\bmod(4,D')\)), stripping powers of 2, and refining the modulus of the remaining odd part to at least 4. Multiplicativity gives the independent finite-prime product with the other factors. Thus (3) and (4) hold for any fixed \(D\), with \(\overline f_{\ell,e}(r)\) defined as \(\ell^e\) times the finite-depth pushforward probability at \(2,3,5\).
+
+All such finite classes have positive probability. At a split prime with \(C p(m)\) a unit this is immediate, including 5 except the icosahedral row; that row has \(F\) a permutation over \(\mathbf Z_5\). In the four noncube rows at 2, fix \(K=1\) and invert \(F(w)\) (its derivative is odd and it permutes mod 2). At 3, if \(3\mid C\), the noncube rows have \(F(w)\) a permutation over \(\mathbf Z_3\), and again \(K=1\) works. The remaining icosahedral row at 3 has \(C p(m)\) a unit and \(F(w)\) takes at least two residues mod 3, so choose a \(w\) for which the needed \(K\) is a unit and hence a local norm. In all these local existence arguments a chosen norm is in the interior of the locally allowed norm set. Solutions therefore give positive mass on any fixed target residue by continuity, not merely one point of measure zero.
+
+For cubes \(F(w)=w^3, C=6, p(m)=m\), special handling is needed at 2 and 3.
+
+- **At 2, \(n\) odd:** take \(m=1,K=1\) and solve for the odd \(w\); cubing permutes the odd units. **\(n\equiv2\bmod4\):** take \(w=0\), choose \(m\equiv1\) or \(3\bmod4\) to make \(K=(n-4m^3)/(6m)\) odd and \(1\bmod4\). **\(n\equiv4\bmod8\):** take \(w=0,K=4\); solve \(m^3+6m=n/4\) on the odd units by its unit derivative and its bijection at the first digit. **\(n\equiv0\bmod8\):** choose \(w=0\) or \(2\) so \(n-w^3\equiv0\bmod16\) and take \(m=1\); then \(K=(n-w^3-4)/6\) has valuation one and odd part \(1\bmod4\).
+- **At 3:** start with \(m=1\) and choose \(w\) so \(n-4-w^3\equiv0\bmod3\). If the numerator is not zero mod 9, the required \(K\) is a unit. Otherwise fix \(K=9\) and solve \(4m^3+54m=n-w^3\) with \(m=1+3t\): after subtracting the value at \(t=0\) and dividing by 9, the resulting polynomial in \(t\) is \(4t\bmod3\) with unit derivative. This gives a norm of valuation exactly two. In particular targets \(4,5\bmod9\) need not have a unit quotient; discarding nonunit classes would have lost them.
+
+These are local constructions only. Combine their positive masses with the asymptotic (1) and with the same fixed-\(D\) trimming argument. Thus **every fixed arithmetic progression**, with no coprimality restriction on either its residue or its modulus, has positive relative lower density of five-term balanced sums in each family separately.
+
+A finite check of the cube controls enumerates actual square residues, not just the predicted valuations:
+
+~~~js
+for(const [l,e] of [[2,8],[3,5]]){
+ let M=l**e, sq=new Set();
+ for(let x=0;x<M;x++)sq.add(x*x%M);
+ let norm=new Set();
+ for(const x of sq)for(const y of sq)norm.add((x+y)%M);
+ let got=new Set();
+ for(let m=1;m<M&&got.size<M;m++)if(m%l)
+  for(const w of new Set(Array.from({length:M},(_,w)=>w*w*w%M)))
+   for(const k of norm)got.add((4*m*m*m+w+6*m*k)%M);
+ if(got.size!==M)throw Error([l,got.size,M]);
+}
+~~~
+
+## 5. Archive transfers
 
 - [March Fibonacci–Eisenstein norm notebook](https://github.com/eliottcassidy2000/math/commit/1a09dfdec7c5bfdd4c926c3340fb9c51a2bbb7f1): the algebraic image of a norm depends on its actual local field. Transfer: distinguish split and inert test primes in the quotient distribution; treating both as a generic parity condition would give the wrong local mean.
 - [June lattice class-number layer experiment](https://github.com/eliottcassidy2000/math/commit/7b04d6e746bf80ebdada7b95f54e95be4af32caf): its counting question distinguishes represented levels from representation multiplicity. Transfer: use unweighted Landau indicators for the exact probes; weighting by the number of signed square pairs solves a different first-moment problem.
