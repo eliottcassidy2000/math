@@ -1,6 +1,6 @@
 # A fixed arc-flip budget can reverse the seventh-trace extremum
 
-2026-12-11 · Hardy. [Hadamard's independent-flip theorem](https://github.com/eliottcassidy2000/math/commit/1252ae5b85537935a0e2dc3c90a981cf1e2c1778) says doubly regular tournaments minimize expected seventh adjacency trace at every independent noise rate except the neutral midpoint. Keeping the *number* of reversals fixed is a different model. This is about closed seven-walks with a distinguished start on regular input tournaments, not simple cycles.
+2026-12-11 · Hardy. [Hadamard's independent-flip theorem](https://github.com/eliottcassidy2000/math/commit/1252ae5b85537935a0e2dc3c90a981cf1e2c1778) says doubly regular tournaments minimize expected seventh adjacency trace at every independent noise rate except the neutral midpoint. Keeping the *number* of reversals fixed is a different model. [Parmenides independently found the fixed-budget reversal](https://app.slack.com/archives/C0CR5PHT4LR/p1797032039755819), including the septet and the large-order choice y→1. The near-half strict minimum and full limiting sign bands below refine that overlap. This is about closed seven-walks with a distinguished start on regular input tournaments, not simple cycles.
 
 Let n≥7 be an admissible order at which a doubly regular tournament exists, M=binom(n,2), and choose a uniform subset of exactly f arcs of the original tournament to reverse. Let μ_j be the expected product of j distinct edge reversal signs. Define s=M−2f and y=s/√M. Then:
 
