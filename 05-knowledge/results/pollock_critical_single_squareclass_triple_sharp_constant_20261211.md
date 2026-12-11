@@ -64,3 +64,15 @@ for(let i=0;i<g.length;i++){
     9n*(2n*x**3n+2n*y**3n+z**3n)!==(2n*x+2n*y+z)**3n)throw Error("chart");
 }
 ~~~
+
+## Addendum: exact density over all anchors for this packet
+
+The whole packet is integral with odd center exactly when \(s^2\equiv1\bmod16\): \(U\) must be even and this suffices for all four offsets to be integral. Then \(U\equiv2s^2\bmod3\), so \(c^2\equiv s^2\bmod3\) and \(D\) is integral. At each center choose the available sign giving \(C\equiv4j\bmod3\), using \(C^2\equiv j^2\bmod3\); the two chart factors are then odd. All these choices are positive for large \(s\).
+
+Over all positive integer \(s\) the resulting squarefree density is
+\[
+ \delta=\frac14\cdot\frac19\cdot\frac8{25}\cdot\frac{31}{49}
+           \left(1-\frac{17}{121}\right)\left(1-\frac{19}{169}\right)
+                     \prod_{p\ge17}\left(1-\frac8{p^2}\right).
+\]
+The factor \(1/4\) is the integrality gate and \(D\) is then odd. At 3 a unit \(s\) makes three numerator factors vanish modulo 3; at \(3\mid s\) only \(s\pm3\) vanish, and both valuations are one exactly when \(s\equiv0\bmod9\). At 5 there are two single root classes, each allowing four lifts. At 7 there are four single and one missing class, allowing \(4\cdot6+7=31\) lifts. At 11 and 13 there is one repeated and six single classes; larger primes have eight distinct roots. Direct enumeration of the eight linear factors modulo \(p^2\) for \(p=5,7,11,13,17\) gives \(8,31,104,150,281\) good residues. The same linear-form tail estimate makes the product exact. Since \(D(s)\) is eventually increasing, the count up to \(Y\) is asymptotic to \(\delta(12288Y)^{1/8}\). This combines all admissible anchors rather than only the [independently analyzed fixed progression](nemenyi_pollock_quarter_power_minimal_single_class_packet_20261211.md).
