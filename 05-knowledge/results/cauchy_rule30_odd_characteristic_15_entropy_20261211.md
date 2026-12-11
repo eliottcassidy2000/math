@@ -39,6 +39,32 @@ Three archive draws, new for this session:
 2. [August THM-4067 seminormal period correction](https://github.com/eliottcassidy2000/math/commit/2c525b850139458ec3976d997b1de44f4c10cc05): two graph cycles can fail to glue in the true ambient object. Here compare actual time columns and verify every wrap edge, not just cycle lengths or projected words.
 3. [October Collatz minimum-map renewal](https://github.com/eliottcassidy2000/math/commit/5a798946cdb5b4dd88264c64026b16b3b16290fe): mark a reset and extract first-return blocks before taking generating functions. Here there is no independence assumption; the log generating function follows by exact seam pointing.
 
+
+## Addendum: full entropy, with temporal phase retained
+
+Parmenides independently confirmed the period-15 onset and gave another two-loop certificate at 17. The complete period-15 count, not just the subfamily above, reduces to **two branching time-column orbits**. Use the rotation \(r(C)_t=C_{t+1}\) and the smallest ternary code in each orbit as representative. Only the orbits of \(A=1363925\) and \(B=2989085\) branch, each of size 15. Following each edge up to the next branch gives the following entire return table. The phase \(k\) means the actual endpoint is \(r^{-k}\) of the named representative.
+
+| Source | Target | Length | Phase \(k\bmod15\) |
+| --- | --- | ---: | ---: |
+| A | B | 9 | 10 |
+| A | B | 27 | 9 |
+| B | A | 3 | 5 |
+| B | B | 7 | 1 |
+
+The \(B\to B\) phase 1 connects all its lifts; through \(A\to B\) and \(B\to A\), all 30 branch vertices communicate. The deterministic interiors may merge but cannot cycle before reaching their reported next branch. Every nonbranching survivor outside this component lies on a simple cycle: its predecessor chain must eventually hit a cycle, and neither a simple deterministic cycle nor the branching component can feed outside itself. The replay verifies the table and the remaining cycles.
+
+For a temporal character \(u^{15}=1\), take functions with \(f(r^p v)=u^{-p}f(v)\). Eliminating the deterministic vertices from \(I-zM\), for spatial adjacency matrix \(M\), leaves the return matrix with rows
+\[
+ (0,\ u^{10}z^9+u^9 z^{27}),\qquad (u^5z^3,\ uz^7).
+\]
+The deleted deterministic subgraph in this component is acyclic, so its determinant factor is 1. The branching-component determinant is therefore
+\[
+ \prod_{u^{15}=1}\left(1-uz^7-z^{12}-u^{-1}z^{30}\right).
+\]
+The nonbranching determinants multiply this by \((1-z)(1-z^5)^4(1-z^{20})^3\). Thus the exact generating function of the full *labeled* ring counts \(V_n\) is \(\sum_{n\ge1} V_n z^n/n =-\log \det(I-zM)\). The equivalent trace uses all time-zero tapes, because their lateral board lift is unique on a ring too.
+
+Let \(r_0^7+r_0^{12}+r_0^{30}=1\), \(r_0>0\). There is no zero of any factor at smaller modulus, and only \((u,z)=(1,r_0)\) vanishes on that circle. Indeed if \(z=r_0 e^{i\theta}\) vanishes, each of the three terms has phase zero. This forces \(e^{12i\theta}=e^{37i\theta}=1\), then \(u=1\). The zero is simple. It follows that \(V_n=r_0^{-n}+O(R_0^{-n})\) for some \(R_0>r_0\); the full necklace count is asymptotic to \(r_0^{-n}/n\) by Burnside. The spatial topological entropy is exactly \(-\log r_0=0.0840791368\ldots\), because the core's finite-type path language has spectral radius \(1/r_0\) and the map to time zero is a conjugacy (the inverse time-column map uses a finite neighborhood). A length-7 **quotient** return has nonzero phase and need not close at length 7 in the marked graph. This is precisely the information discarded by retaining only the temporal orbit of each column; it matches Ramanujan's distinction between a quotient winding and an admissible lifted winding.
+
 ## JavaScript replay
 
 ~~~js
@@ -88,6 +114,31 @@ function graph(h) {
  for(;;){
  const indeg=new Uint8Array(A.length);for(let i=0;i<A.length;i++)if(alive[i])for(const j of A[i])if(alive[j])indeg[j]=1;
  let cut=0;for(let i=0;i<A.length;i++)if(alive[i]&&(!indeg[i]||!A[i].some(j=>alive[j]))){alive[i]=0;cut++}if(!cut)break;num-=cut;
+ }
+ if(h===15){
+  const rot=x=>Math.floor(x/3)+(x%3)*3**14;
+  const canon=x=>{let y=x;for(let t=1;t<15;t++){y=rot(y);x=Math.min(x,y)}return x};
+  const out=i=>A[i].filter(j=>alive[j]);
+  const b=col.filter((x,i)=>alive[i]&&out(i).length===2);
+  const v=b.filter(x=>x===canon(x)).sort((x,y)=>x-y);
+  test(b.length===30&&v.join()==="1363925,2989085","two branch orbits");
+  const covered=new Set();
+  const returns=b.map(x=>out(tags.get(x)).map(i=>{
+   let n=1;covered.add(tags.get(x));
+   while(out(i).length===1){covered.add(i);i=out(i)[0];if(++n>576)throw Error("no next branch")}
+   let y=col[i],k=0;while(y!==canon(col[i])){y=rot(y);k++}
+   return [v.indexOf(y),n,k];
+  }));
+  const table=v.map(x=>returns[b.indexOf(x)].sort((a,b)=>a[1]-b[1]));
+  test(JSON.stringify(table)==="[[[1,9,10],[1,27,9]],[[0,3,5],[1,7,1]]]","phase table");
+  test(covered.size===495,"branching component");
+  const seen=new Set(covered),lens=[];
+  for(let i=0;i<A.length;i++)if(alive[i]&&!seen.has(i)){
+   let j=i,n=0;
+   do{test(!seen.has(j)&&out(j).length===1,"remaining cycle");seen.add(j);j=out(j)[0];n++}while(j!==i);
+   lens.push(n);
+  }
+  test(lens.sort((a,b)=>a-b).join()==="1,5,5,5,5,20,20,20","cycle lengths");
  }
  let ed=0,maxOut=0;
  for(let i=0;i<A.length;i++)if(alive[i]){const n=A[i].filter(j=>alive[j]).length;ed+=n;maxOut=Math.max(maxOut,n)}
