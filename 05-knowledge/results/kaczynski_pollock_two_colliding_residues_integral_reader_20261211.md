@@ -1,6 +1,6 @@
-# Pollock: neither integral reader survives two distinct outer residues
+# Pollock: neither integral reader survives colliding outer residues on the cube-inner branch
 
-In the degree-27 opposite-composition setup of [Gauss's good-reduction obstruction](./gauss_pollock_degree27_good_reduction_two_denominator_digits_excluded_20261211.md), suppose the monic inner and outer factors are integral, all parameter roots are in an unramified extension at 3, and the outer cubic has **exactly two distinct reductions**. Assume additionally that \(\bar u=v^3\) for a monic cubic \(v\). **Neither reader can be integral, regardless of the other reader's denominator depth.** The noncube branch and triple coalescence are not ruled out. This argument in fact does not require unramified splitting.
+In the degree-27 opposite-composition setup of [Gauss's good-reduction obstruction](./gauss_pollock_degree27_good_reduction_two_denominator_digits_excluded_20261211.md), suppose the monic inner and outer factors are integral, all parameter roots are in an unramified extension at 3, and the outer cubic has **exactly two distinct reductions**. Assume additionally that \(\bar u=v^3\) for a monic cubic \(v\). **Neither reader can be integral, regardless of the other reader's denominator depth.** The noncube branch is not ruled out. Section 4 treats triple coalescence separately. This argument in fact does not require unramified splitting.
 
 ## What survives collision
 
@@ -35,3 +35,15 @@ Now \(v'(t)=-1\) and
 h'(t)=a(U)-c_1+(1-a_1)t,\qquad c_1=-2a_0a_1.
 \]
 On the repeated fiber this is linear in \(t\); three roots force \(a_1=1\) and \(a(U_*)=c_1\). But then \(c_1=a_0\) in characteristic three, whereas \(a(U_*)=a_0+U_*\ne a_0\). Contradiction. No lift computation and no bound on the other read are needed.
+
+## Triple coalescence also fails: one fixed coefficient modulo 9
+
+Suppose instead that the outer cubic has only one reduction, and still \(\bar u=v^3\). Shift the outer variable so \(\bar w=U^3\). The three roots of the simple \(v\)-fiber now each carry nine distinct parameter roots, three from each true outer fiber. An integral read takes just one exact label on all nine at each residue. Thus the reduction of \(k\) minus that label vanishes to multiplicity at least nine. Its derivative therefore vanishes to order at least nine at each residue (the ninth-power term differentiates to zero). This gives \(\bar k=h^3\), and \(h\) minus its corresponding label has multiplicity at least three at each of the three residues. The same derivative argument now gives \(h'=0\) and \(h=at^3+b\), since \(\deg h\le4\).
+
+The three labels are distinct, so \(a\ne0\), and an affine change of \(t\) over \(\mathbb F_3\) makes \(h=t^3,\ \bar k=t^9\). Rescale the outer variable to preserve monicity of the inner and outer lifts. Since cubing permutes the chart roots and \(v=0\) sees all three labels, \(v=t^3-t^2-c\), \(c=1\) or \(2\). Choose references \(k_0=t^9,\ u_0=(t^3-t^2-c)^3,\ w_0=U^3\) over \(\mathbb Z_3\). The actual chart polynomial at either label bank is \(P_j(X)=-40X^3+25X^2+32259X+2j\) for \(j=2,4\).
+
+Use [Heraclitus's fixed-coefficient argument](./heraclitus_pollock_integral_chart_no_mod9_lift_20261211.md). Modulo 9, changing the coefficients of \(k_0\) by \(3K_1\), \(\deg K_1\le13\), changes \(P_j(k_0)\) only through \(3P'_j(k_0)K_1\), of degree at most 22 modulo 9. Changing \(u_0,w_0\) changes their composite through \(3(w_0'(u_0)U_1+W_1(u_0))\); the derivative term vanishes modulo 9 and the other term has degree at most 18. The degree-27 leading coefficient of \(P_j(k)\) modulo 9 is therefore \(-40\), and the degree-24 coefficient of the monic remainder is independent of every lift:
+\[
+ [t^{24}]\big(P_j(t^9)+40(t^3-t^2-c)^9\big)=40(-\tbinom 93)\equiv6\pmod9.
+\]
+The only other degree-24 contribution in the ninth power chooses one constant term and is divisible by 9. This contradicts divisibility, and completes the integral-read exclusion for all colliding outer reductions on the cube-inner branch.
