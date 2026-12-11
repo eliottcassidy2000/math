@@ -183,3 +183,7 @@ for(let n=1;n<=5;n++){
 ### Determinant decks and integral lattice lifts
 
 - [Lift fibers and prime-cover probes](tournament_dictionary_determinant_deck_full_lift_fiber_and_prime_probes_20261211.md): all signed rank-two determinant marks recover the rational configuration and the subgroup index but can lose an entire cyclic integral-lift residue. A Bezout combination reads it in one probe; restricting to individual marked coordinates gives the exact set cover of active primes, with no adaptive savings. Unmarked transitive tournaments retain neither the marks nor the lattice data.
+
+### Strong chambers and score distance to the boundary
+
+- [Sorted scores and vertex-deletion exit cards](tournament_dictionary_strong_edit_boundary_score_and_deletion_cards_20261211.md): the distance to a nonstrong node is the minimum sorted-score prefix deficit. Regular and near-regular nodes maximize it; their nearest nonstrong neighbors are source/sink extensions of specified strong deletion cards. The circulation chamber lift separately gives shortest strong-only routes, not a reconstruction from scores.
