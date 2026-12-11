@@ -94,3 +94,50 @@ The resulting **norm lines** have these exact lengths:
 Indeed at weight 1 the original ramp has valuation p, so a coefficient on the first column can be cancelled by the new ramp iff it is divisible by π^(p−1); the constant has valuation 1. At weight 2 and T=2p+1 the original ramp has valuation p+1 and the extra ramp valuation 2p, so the same π^(p−1) condition applies. This also kills the original quadratic term of valuation 2p (p is odd). At all remaining positive weights the original ramp is the only nonconstant contribution, of valuation ℓ+p−1. These divisibility conditions give the displayed norm intersections. In particular at p=3 the unmarked norm stays of length 3 at depths 5, 6, and (in characteristic three) 7, agreeing with the start of [Lagrange's exact longer pause](lagrange_ternary_wild_norm_depth_staircase_20261211.md). This calculation concerns the truncated norm of the actual module, not the visibility of the socle of its integral image.
 
 A direct independent replay takes the arbitrary-exponent truncated evaluation code from the [linear-ramp note](cauchy_cyclotomic_wild_norm_full_linear_ramp_20261211.md) and computes the norm rank with all W-power columns, using the same characteristic condition. The changed expected lengths are the displayed formulas; no claim is made about the next surviving higher polynomial terms.
+
+The standalone replay gives 47 added sector checks, including ternary depths 6 and 7, and checks the full-tame W cancellation on every sampled orbit.
+
+```js
+let sectors=0,checks=[];
+for(const [p,a] of [[3,2],[3,3],[5,2],[7,2]])for(let T=2*p;T<=Math.min(2*p+1,p**(a-1)*(p-1));T++){
+ const q=p**a,h=q/p, mod=x=>(x%p+p)%p, inv=x=>{for(let y=1;y<p;y++)if(mod(x*y)===1)return y;throw Error("inverse")};
+ const z=()=>Array(T).fill(0), one=z();one[0]=1;
+ const unit=[1,1,...Array(T-2).fill(0)];
+ const mul=(u,v)=>{const b=z();for(let i=0;i<T;i++)if(u[i])for(let j=0;i+j<T;j++)b[i+j]=mod(b[i+j]+u[i]*v[j]);return b};
+ const pow=(u,k)=>{let b=one;for(;k;k>>=1,u=mul(u,u))if(k&1)b=mul(b,u);return b};
+ const orbit=(g,h,q)=>{const out=[];let x=1;for(let j=0;j<h;j++){out.push(x);x=x*g%q}return out};
+ const wild=orbit(p+1,h,q), zp=Array.from({length:q},(_,u)=>pow(unit,u));
+ for(let d=1;d<p;d++)if((p-1)%d===0){
+  let tm=null;
+  for(let g=1;g<q;g++)if(g%p){const A=orbit(g,d,q);if(new Set(A).size===d&&A[d-1]*g%q===1){tm=A;break}}
+  if(tm===null)throw Error("tame generator");
+  const seen=new Set(),reps=[];for(let u=1;u<p;u++)if(!seen.has(u)){reps.push(u);for(const b of tm)seen.add(mod(b*u))}
+  const W=reps.flatMap(r=>wild.map(s=>{
+    const w=z();for(const b of tm){const a=zp[r*s*b%q],v=inv(b%p)*inv(d);for(let j=1;j<T;j++)w[j]=mod(w[j]+v*a[j]);}
+    return w;
+  }));
+  const m=reps.length;
+  if(d===p-1)for(let i=0;i<m;i++)for(let s=0;s<h;s++)for(let j=0;j<T;j++)if(W[i*h+s][j]!==mod(W[i*h][j]+s*(W[i*h+1][j]-W[i*h][j])))throw Error("W ramp cancellation");
+ for(let k=0;k<d;k++){
+   const basis=Array(m*h*T);let rank=0;
+   function add(v){for(let j=0;j<v.length;j++)if(v[j]){
+    if(!basis[j]){const t=inv(v[j]);for(let i=j;i<v.length;i++)v[i]=mod(t*v[i]);basis[j]=v;rank++;return;}
+    const t=v[j];for(let i=j;i<v.length;i++)v[i]=mod(v[i]-t*basis[j][i]);
+   }}
+   let exp=0,want=0;for(let l=k;l<p-1;l+=d){exp+=T-l+Math.max(0,T-(2*p-2+l));want+=!l?0:l===1?p:l===2?p+1:T-p+1;}
+   
+   for(let l=k;l<T;l+=d){
+    const values=W.map(u=>pow(u,l));for(let v=0;v<T-l;v++)add(values.flatMap(u=>[...Array(v).fill(0),...u.slice(0,T-v)]));
+   }
+   if(rank!==exp)throw Error("relation length "+[p,a,T,d,k,rank,exp]);
+   for(let i=0;i<m;i++)for(let v=0;v<T;v++){
+    const vec=Array(m*h*T).fill(0);for(let j=0;j<h;j++)vec[(i*h+j)*T+v]=1;add(vec);
+   }
+   if(rank-exp!==want)throw Error("norm length "+[p,a,T,d,k,rank-exp,want]);
+   sectors++;
+  }
+ }
+ checks.push([p,a,T,T===2*p?p+(p-3)*(p+1):p===3?3:p+(p+1)+(p-4)*(p+2)]);
+}
+console.log({sectors,endpointUnmarkedNormLengths:checks});
+```
