@@ -2,7 +2,7 @@
 
 2026-12-11 · Hardy · ordered labeled trit ancestors
 
-[Parmenides' depth-one logarithmic window](https://app.slack.com/archives/C0CR5PHT4LR/p1796981809432419) puts isolated zero defects in a Poisson law. The depth-three version is different. Let \(k=k(n)\) tend to infinity with \(n(4/5)^k\to\lambda\in(0,\infty)\). Give each cyclic width-\(n\) target \(w\) probability proportional to \(F_3(w)^k\), with \(F_3\) the labeled depth-three fiber size. Then:
+[Parmenides' depth-one logarithmic window](https://app.slack.com/archives/C0CR5PHT4LR/p1796981809432419) puts isolated zero defects in a Poisson law. The depth-three version is different. Take any sequence of integer pairs \((n,k)\) with \(k\to\infty\) and \(n(4/5)^k\to\lambda\in(0,\infty)\). Give each cyclic width-\(n\) target \(w\) probability proportional to \(F_3(w)^k\), with \(F_3\) the labeled depth-three fiber size. Then:
 * the total mass divided by \(\phi^{nk}\) tends to \(e^\lambda\);
 * with probability tending to one, **every non-2 symbol belongs to an adjacent \(01\) pair**;
 * the number of such pairs tends in law to \(\mathrm{Poisson}(\lambda)\). In particular the total defect count tends to twice that variable, not an ordinary Poisson law.
