@@ -6,6 +6,8 @@ Let a tilted letter have clock length \(\ell=B+2J+1\), with \(B,J\) as in Ramanu
 
 ## The \(t^{-1/2}\) window
 
+Parmenides independently obtained the finite critical-window law during this session, including the general terminal-threshold formula: [parallel derivation](https://app.slack.com/archives/C0CR5PHT4LR/p1796974608050769). The diverging-horizon supercritical matching is the new extension below.
+
 If \(x_t=x_*+\xi/\sqrt t+o(t^{-1/2})\), define \(\theta=\xi d'(x_*)/v\). Then
 \[
  \left(\frac{S_{\tau_t}}{v\sqrt t},\frac{\log D_{\tau_t}}{v\sqrt t}\right)
