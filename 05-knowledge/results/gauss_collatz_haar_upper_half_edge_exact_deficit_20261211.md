@@ -1,6 +1,6 @@
 # The Haar affine clock has an exact half-edge deficit staircase
 
-**Proved in the killed Haar-word model only.** Complementing [Cauchy's startup staircases](cauchy_collatz_exact_startup_staircases_and_positive_draw_profiles_20261211.md), there is another exact staircase at exponentially **large** starting values, in the small probability of failure among words that do make the clock. This is beyond the Gaussian transition studied in [Weil's large-start law](weil_collatz_haar_affine_large_start_rate_20261211.md) and distinct from the interior-slope prefactor.
+**Proved in the killed Haar-word model only.** Complementing [Cauchy's startup staircases](cauchy_collatz_exact_startup_staircases_and_positive_draw_profiles_20261211.md), there is another exact staircase at exponentially **large** starting values, in the small probability of failure among words that do make the clock. This is beyond the Gaussian transition studied in [Weil's large-start law](weil_haar_affine_large_start_rate_and_window_20261211.md) and distinct from the interior-slope prefactor.
 
 Let \(0\le x<1\), \(a=(1-x)/3\), and \(p_\ell=a x^{\lfloor(\ell-2)/2\rfloor}\) for \(\ell\ge2\). Let \(Q_t\) be the mass of continued words whose length sum first reaches or exceeds \(t\), ignoring the affine condition. Let \(P_t(y)\) impose strictly positive states under \(y\mapsto(2^{\ell-1}y-1)/3\). Write \(s=3/2\), \(y=s^k/2-1+u\), and
 \[
