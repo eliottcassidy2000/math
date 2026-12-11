@@ -1,0 +1,30 @@
+# One cyclic palette can carry a whole Horn registry, with one extra prime
+
+Euler showed that direct sums of cyclotomic scalar blocks realize every closure system on a finite squarefree bank. There is a sharp distinction between compressing on the original bank and allowing one extra prime. No new assertion about realization by a single Gaussian binomial is made here.
+
+## 1. A single block can fail on three original primes
+
+For squarefree cyclotomic indices from a prime bank, identify the selected indices with subsets S. At a period whose support is M, primary torsion occurs precisely across a boundary A not in S, A union {p} in S, with A contained in M and p outside M. The multiplicity of that elementary p-torsion contribution is phi(product(A)). This is the missing-level rule at tame index product(A). Thus a selected edge of the indicated polarity encodes the Horn rule A -> p.
+
+Let the desired good supports be empty, ab, and abc. Since empty is good, no unconditional rule is present. Bad a therefore forces b or c from a alone. Good ab disallows c, so a must be unselected and ab selected. Likewise b must be unselected. Bad c requires c unselected and one of ac or bc selected, since there are no unconditional rules. Good ab would then require a or b, respectively, selected. This is a contradiction, independent of the status of the empty index.
+
+For a finite check, enumerate binary selections S of the 2^n subsets, and for each M reject if any A subset M and p outside M have the indicated polarity. At n=1,2,3,4, the numbers of distinct families are 2,7,52,1764 compared with 2,7,61,2480 intersection-closed families containing the full set. This counts labeled banks. In particular three primes is the first obstruction in the squarefree original-index model.
+
+## 2. Serialize the blocks at one new prime
+
+Let B >= 1 and let S_1,...,S_B be arbitrary finite lists of distinct cyclotomic indices, none divisible by a fresh prime r. Use the single squarefree *polynomial*
+\[
+ P_*(x)=\Phi_{r^{B+1}}(x)\prod_{j=1}^B\prod_{\ell\in S_j}\Phi_{r^j\ell}(x).
+\]
+The polynomial is squarefree as a product of distinct irreducibles; its indices need not be squarefree integers. Write the period as N=r^c m, with r not dividing m.
+
+- If c<B+1, this clock is never torsion-free: at tame index 1 for r the marked top level B+1 is selected, and level zero is missing. If c>=B+1, no level above the period remains anywhere at r, so r contributes no torsion for the unpowered product.
+- For c>=B+1 and every p different from r, the p-primary torsion at period N is the direct sum of the corresponding original block torsions at period m, with the j-th block copied phi(r^j) times. Thus torsion-free periods are exactly r^{B+1} times the original good periods (as a set of multiples, with their arbitrary additional r factors). Applied to Euler's clause blocks, this gives a single scalar realization of any finite Horn closure system on the slice v_r(N)>=B+1. The slice is enforced by the polynomial itself.
+
+**Proof of the full old-prime statement, including repeated reads.** Work in a finite unramified extension of Z_p splitting the prime-to-p part of N. The clock decomposes by its distinct tame roots z of x^N=1. In the z component, substitute x=z y; the clock is y^{p^{v_p(m)}}-1, up to units. A selected factor with index D p^a is a unit unless D is the order of z, in which case it is Phi_{p^a}(y) times a unit: over the splitting ring its matching roots are exactly z times the primitive p^a-th roots, and the other tame roots give units. One can see the unit without any splitting field for p-power roots by factoring into monic tame packets in the unramified ring. A primitive r^j tame root paired with an old tame root therefore sees exactly block j. There are phi(r^j) choices; all other components either see a unit or, for the extra top factor, a single level-zero factor at p, giving no torsion. The latter component is still torsion-free for the unpowered polynomial. For repeated reads, the extra top factor at p≠r is Phi_1(y)^u, so that component can contribute torsion when p divides m. To avoid this extra repeated-read remainder, report it separately: it is phi(r^{B+1}) copies of the known clock cokernel of (y-1)^u on y^{p^{v_p(m)}}=1. The block replication itself holds for every positive repeat u. Unramified base change leaves the Smith exponents unchanged, so this calculation over a splitting ring gives the claimed multiplicities over Z_p.
+
+## 3. The torsion itself decodes the separate tests
+
+For a fixed repeat u, let r be larger than u times the largest degree of an original block. At a fixed p≠r and exponent h>=1, subtract the exact extra top-factor contribution just described (zero for u=1) from the multiplicity of p^h in the Smith list. Divide by r-1. Its base-r digits in positions 0,...,B-1 are exactly the block multiplicities at exponent h: phi(r^j)=(r-1)r^{j-1}, and a cokernel modulo a monic polynomial of degree D is generated by at most D elements (first quotient by that polynomial, then by the clock). This bounds each digit uniformly over all periods. For the unpowered case the auxiliary torsion is a gate; the original-prime torsion is simultaneously a readable registry. A random finite replay of the missing-level formula compared 8,960 old-prime/auxiliary-zero checks on the gate with 6,706 under-gate rejection checks.
+
+The boundary obstruction and the serialized recovery concern finite integral comparison data. They are not an absolute shtuka construction or a height estimate.
