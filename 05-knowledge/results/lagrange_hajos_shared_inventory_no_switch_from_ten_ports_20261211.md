@@ -62,6 +62,10 @@ Indeed each tilted slot count is supported on {0,1,2} with span one, and the sad
 
 This proves dominance for each fixed α and r, not uniformity when the uncopied slot count is bounded as α approaches one.
 
+## Bernoulli copying has no switch either, from ten ports
+
+[Fermat's random-copy-count model](https://github.com/eliottcassidy2000/math/commit/7b348ede1693e0312a773902dca3bafc0e084b5c) replaces the weighted geometric mean by the weighted arithmetic mean of the independent and copied G factors. The copied-envelope comparisons are unchanged. At ten ports and α≥1/2 the arithmetic mean's minimized base is at least the geometric mean's, so the same singleton lower bound works. At α≤1/2 the one affected small-x calculation at z=3 becomes the arithmetic rather than geometric average, still below 0.584. Thus in both copy models the last even port count exhibiting the singleton/common-edge dominance switch is eight. At fixed α<1, the i.i.d. tilted-slot proof gives the same prefactor form with the variance of the mixed tilted count law; at α=1 the event multiplicity is again n.
+
 ## Replay
 
 ```js
