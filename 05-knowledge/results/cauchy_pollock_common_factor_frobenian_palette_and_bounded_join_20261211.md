@@ -60,3 +60,13 @@ for(const j of [2,4])for(let k=-H;k<=H;k++){
 }
 console.log({H,rows,Ws:M.size,groups,overlap,first});
 ```
+
+## Multiplicity of the common-root labels
+
+Let R(W) count ordered pairs of root classes (k,l) modulo W. For each fixed real t>0 there is C_t>0 with
+```
+Σ_{W≤X} R(W)^t ~ C_t X (log X)^[ ((3+3^t)/6)^2 − 1 ].
+```
+At a good prime the root counts are 0,1,3 with respective frequencies 2/6,3/6,1/6. The two distributions are independent in the product Galois image, so the Frobenian mean of R(p)^t is ((3+3^t)/6)^2. By CRT this moment is multiplicative. The contribution from bad prime powers is harmless but is not assumed to be 0/1: for each fixed bad prime, take an integer Bézout combination of P and P' equal to a nonzero integer with valuation d. For a root residue mod p^e with e>2d the derivative has valuation at most d, and strong Hensel places the residue within p^(−e+d) of an actual p-adic root. Hence there are at most 3p^d root residues at these depths, and the shallower depths are finite. Thus each bad prime has bounded root counts, and at good primes R(p^e)≤9 for every e. This gives the growth hypotheses of the same Frobenian mean-value theorem. Character twisting again works modulo any fixed 3^r.
+
+In particular t=1 has main term C_1 X, even though the number of nonempty W fibers is of order X/(log X)^(5/9). The average number of joint residue labels among nonempty W is therefore of order (log X)^(5/9). A typical-looking marginal count is not a count of distinct candidate factors or of positive integer witnesses. This is also why the bounded join indexes the full reduced-moment label instead of multiplying the two lane occupancies.
