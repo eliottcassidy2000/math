@@ -1,6 +1,6 @@
-# The shared CRT wheel for eleven equally spaced prime marks
+# The shared CRT wheel on the protection core
 
-Continue the [protected-offset result](https://github.com/eliottcassidy2000/math/commit/d521ad2c5d9d04c297e821a1bd0b303c08d52765) for Erdős #141. The difference between making each gap removable and making **all** gaps removable in one chart is already visible at \(d=4\cdot2310\). This is a modulo-wheel result, not a proof that any of the eleven marks are prime.
+Continue the [protected-offset result](https://github.com/eliottcassidy2000/math/commit/d521ad2c5d9d04c297e821a1bd0b303c08d52765) for Erdős #141. The difference between making each gap removable and making **all protection-core** gaps removable in one chart is already visible at \(d=4\cdot2310\). This is a modulo-wheel result, not a proof that any of the eleven marks are prime.
 
 ## Exact reduction
 
@@ -14,7 +14,7 @@ The exact search uses only the smaller primes as named choices. Take an uncovere
 
 ## Small sharp cutoffs
 
-| \(s\) | First bank with enough separate capacity | First bank with a shared complete assignment |
+| \(s\) | First bank with enough separate capacity | First bank covering the entire core |
 |---:|---:|---:|
 | 2 | 47 | 47 |
 | 3 | 73 | 73 |
@@ -33,4 +33,4 @@ Set \(X=10c\). For each active prime \(13\le p\le z\), greedily choose the allow
 
 Let \(P(z)=\prod_{13\le p\le z,\ p\nmid s}(1-1/p)\). Divide the recurrence by the partial product at each step. That product is at least a constant multiple of \(1/\log p\) by Mertens' product estimate (skipping primes only increases it). The resulting error sum is bounded by \(O(X\sum_{p}(\log p)/p^2+\sum_{p\le z}(\log p)/p)=O(X+\log^2 z)\); the latter estimate even follows by summing over all integers. In particular with \(z\le X\), the residual is \(O(XP(z))\). At \(z=X\) and \(11\)-smooth \(s\), this is \(O(X/\log X)\), and the prime number theorem supplies enough singleton primes in \((X,AX]\) for a fixed absolute \(A\). Assign them injectively to the survivors and use CRT. None can hit a marked coordinate.
 
-This gives a constructive finite sieve witness for every smooth difference, even at heights where pointwise tests are a poor guide. The output \(n\) is a congruence class in which unmarked offsets are composite for sufficiently large \(n\); it makes no unconditional assertion about finding a progression of eleven primes in that output class.
+This gives a constructive finite sieve witness for every smooth difference, even at heights where pointwise tests are a poor guide. The output \(n\) is a congruence class in which the unmarked offsets **inside the core** are composite for sufficiently large \(n\); it makes no unconditional assertion about finding a progression of eleven primes in that output class.
