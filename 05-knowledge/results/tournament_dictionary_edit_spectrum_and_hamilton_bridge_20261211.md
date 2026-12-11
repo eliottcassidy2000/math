@@ -58,6 +58,12 @@ Indeed the directed-path indicator fixes exactly the \(n-1\) path spins, and exp
 
 Next decisive test: insert the invariant wedge and Pfaffian modes into the actual Hamilton matrix, determine the first genuinely mixed invariant Walsh degrees, and see whether those couplings give quantitative comparison bounds for the Hamilton walk. For the modular side, test what happens to the Hecke packet if a marked port is forgotten or the signed sheet is merged; distinguish a loss-of-information counterexample from a faithful arithmetic observable.
 
+## Later dictionary entries
+
+- [Switching edit spectra](tournament_dictionary_switching_edit_extremal_spectrum_20261211.md): Eulerian support, the first cycle mode, and the exact bottom.
+- [Diamonds and cycle-bank stability](tournament_dictionary_diamond_weak_cycle_extremizer_20261211.md): the exact four-vertex deficit, a quantitative local comparison, and fractional skew spectral extrema.
+- [Optimal Frobenius trace gate](tournament_dictionary_optimal_frobenius_trace_gate_pencil_20261211.md): one marked residue test and its affine-pencil obstruction.
+
 ## Exact replay
 
 This enumerates both actual orbit quotients through order five, constructs their flip matrices with loops and multiplicities, and verifies their full spectra by integer traces up to the matrix dimension. The ordinary counts are \(1,1,2,4,12\) and the merged counts \(1,1,2,3,8\) for \(n=1,\ldots,5\).
