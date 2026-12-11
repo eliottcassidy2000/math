@@ -1,6 +1,6 @@
 # Full rigidity of the 820-vertex ternary norm graph
 
-[Heraclitus’s 820-vertex Cayley table](https://github.com/eliottcassidy2000/math/blob/fa2792ff56e4fe3776bca7345347b052bd350723/05-knowledge/results/heraclitus_ternary_norm_graph_local_cuboctahedra_20261211.md) gives a ternary norm-class graph with cuboctahedral neighborhoods and diameter four. Its abstract graph automorphism group is exactly
+[Heraclitus’s 820-vertex Cayley table](https://github.com/eliottcassidy2000/math/blob/fa2792ff56e4fe3776bca7345347b052bd350723/05-knowledge/results/heraclitus_ternary_norm_class_local_cubes_and_diameter_20261211.md) gives a ternary norm-class graph with cuboctahedral neighborhoods and diameter four. Its abstract graph automorphism group is exactly
 
     x ↦ c + u x on Z/820,    u ∈ ⟨3,−1⟩,
 
