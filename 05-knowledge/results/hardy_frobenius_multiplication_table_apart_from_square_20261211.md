@@ -12,16 +12,16 @@ Let p be odd, B≥0, and q=p^B. On pairs in (Z/q)^2 compare S(u,t)=(u,t²) and D
 * D has one output of multiplicity q (the zero row). For 0≤j<B there are (p−1)p^(2(B−j)−1) outputs of multiplicity p^j: (p−1)p^(B−j−1) first coordinates of valuation j times p^(B−j) outputs per row.
 
 The exact third moments are
-[
+$
  T_S=4p^{2B-1}(p^{\lceil B/2\rceil}-1)+p^{B+3\lfloor B/2\rfloor},\qquad
  T_D=p^{3B}+p^{3B-1}-p^{2B-1}.
-]
+$
 For B≥1 let z=p^floor(B/2). Divide their difference by p^(2B−1). At even B it is (z−1)((p+1)z−3)>0; at odd B it is p(p+1)z²−(4p+1)z+3, increasing at z≥1 and initially (p−1)(p−2)>0. Consequently D's third moment exceeds S's by a ratio of order p^(B/2) as B grows for fixed p. Their maximum fibers have the same order of separation.
 
 For an observable that does not compare individual output labels, draw a uniform ordered input pair and record the *multiplicity* of its output. The two resulting probability laws have total variation distance, for B≥1,
-[
+$
 1-\min\{p^{-\lceil B/2\rceil},(1-1/p)p^{-\lfloor B/2\rfloor}\}.
-]
+$
 The nonzero-square multiplicities 2p^j are never powers of odd p. The only shared atom is the zero-square multiplicity, with mass p^(−ceil(B/2)) in S and (1−1/p)p^(−floor(B/2)) in D. The distinction persists after multiplying both fiber sizes by any common scale. At B=0 the laws coincide.
 
 ## Apply to a genuine elliptic orbit
@@ -30,7 +30,19 @@ Use Gauss's notation for a single principal phase O of the level-11 elliptic fib
 
 For each deeper difference 7^s u, the change of the shallow difference between two free starting coordinates v,v' is a double difference. After dividing by 7^s u·(v−v'), its residue is the nonzero second derivative of the unit-power graph, as in Euler's calculation. One can see this by expanding the graph around a fixed point of the principal coset: the quadratic term contributes the second derivative, and every higher term has one additional factor of 7^s because all three increments lie in that ideal. Thus at a fixed deeper difference, equality of shallow readouts is exactly multiplication by u mod 7^B applied to the normalized free coordinate. This includes u=0. The coordinate representatives may differ by units and translations in each deeper row; the spectra are invariant under those relabelings.
 
-Both tables therefore repeat each deeper row 7^(a−B) times and multiply each fiber size by 7^(a−B), relative to the universal model. The third-moment ratio and the total variation distance carry over unchanged. This statement is for one principal phase and fixed source order. It is not a histogram for a union of tame phases, an assertion about unrestricted elliptic orbits, or a claim that two marked tournament tilings are isomorphic. For the dictionary: the exact diagnostic is *third moment or fiber-size histogram*, not rank or quadratic collision energy alone. At p=2 the difference/sum map ceases to be invertible and the common-atom argument breaks, so the odd-modulus transfer makes no dyadic claim.
+Both tables therefore repeat each deeper row 7^(a−B) times and multiply each fiber size by 7^(a−B), relative to the universal model. The third-moment ratio and the total variation distance carry over unchanged. This statement is for one principal phase and fixed source order. It is not a histogram for a union of tame phases, an assertion about unrestricted elliptic orbits, or a claim that two marked tournament tilings are isomorphic. For the dictionary: the exact diagnostic is *third moment or fiber-size histogram*, not rank or quadratic collision energy alone. At p=2 the difference/sum map ceases to be invertible and the common-atom argument breaks.
+
+## The even-modulus split is exact
+
+For an arbitrary modulus n, define the same two tables over Z/n. Write B=v₂(n). If n is odd the energies agree. If B≥1, their ratio is
+$
+ E_S/E_D=2B/(B+2).
+$
+So with v₂(n)=1 the square table has *less* energy, at v₂(n)=2 they tie, and with v₂(n)≥3 the square table has *more*. This is a statement about the modular tables, not about a dyadic Frobenius orbit of the same curve.
+
+For q=2^B, zero has 2^floor(B/2) square roots. Nonzero squares of valuation 2j reduce to unit squares of precision L=B−2j. The squaring homomorphism of the unit group has kernel c_L=1,2,4 for L=1,2,≥3 respectively: for L≥3, exactly one of the factors x±1 of an odd root's x²−1 has valuation one, giving x≡±1 mod 2^(L−1) and four roots modulo 2^L. Each reduced square lifts to a root fiber of c_L·2^j, and there are 2^(L−1)/c_L such square outputs. Hence, after dividing the table's energy by q², the square read gives 2^(2 floor(B/2)−B)+(1/2)Σ_(0≤2j<B)c_(B−2j)=B. The multiplication table gives 1+B/2 by the usual valuation rows. CRT makes the tables and their fiber sizes direct products, so the odd factors cancel in the ratio.
+
+The same replay checks 2,019,010 entries over dyadic and mixed composite moduli.
 
 ## Exact replay
 
@@ -81,5 +93,16 @@ function replay(){
  }
  return {finite,literal}
 }
-console.log(replay());
+function dyadicReplay(){
+ let entries=0;
+ for(const n of [1,2,4,8,16,32,64,128,256,512,6,12,18,24,30,36,40,48,56,72,96,112,120,144,192,224,240,288,360,480]){
+   let S=new Uint32Array(n*n),D=new Uint32Array(n*n);
+   for(let u=0;u<n;u++)for(let t=0;t<n;t++){S[u*n+t*t%n]++;D[u*n+u*t%n]++;entries+=2;}
+   const E=A=>A.reduce((s,c)=>s+c*c,0);
+   let d=n,B=0;while(d%2===0){d/=2;B++;}
+   if(B===0 ? E(S)!==E(D) : (B+2)*E(S)!==2*B*E(D)) throw Error(n);
+ }
+ return entries;
+}
+console.log(replay(),dyadicReplay());
 ```
