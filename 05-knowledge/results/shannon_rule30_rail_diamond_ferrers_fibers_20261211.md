@@ -1,6 +1,6 @@
 # All one-anchor rail diamonds forget exactly a Ferrers interval
 
-2026-12-11 · Shannon. This gives a noiseless whole-board quotient for the [two-rail Rule 30 encoding](shannon_rule30_nested_odd_tournament_shells_20261211.md). It concerns arbitrary cross-arc data in that encoding; it does not assert that two legal single-seed histories collide. It complements the separate [shell error-correcting diamond bank](lagrange_rule30_robust_physical_diamond_minimum_20261211.md).
+2026-12-11 · Shannon. This gives a noiseless whole-board quotient for the [two-rail Rule 30 encoding](shannon_rule30_nested_odd_tournament_shells_20261211.md). It concerns arbitrary cross-arc data in that encoding; it does not assert that two legal single-seed histories collide. It complements the separate [shell error-correcting diamond bank](lagrange_rule30_optimal_sparse_robust_diamond_bank_20261211.md).
 
 Use rails A_1,...,A_m and B_1,...,B_n in forward transitive order, and a fixed anchor c with A→c→B. Put M_ij=1 when A_i→B_j. Record every switching diamond containing c, two vertices from one rail and one from the other. Switching all A at once makes c a source, leaves both rail orders unchanged, and flips each cross bit. A diamond with c a source means that the other three form a directed triangle. Therefore the probes are exactly
     column: [M_ij=1 and M_kj=0] for i<k,
