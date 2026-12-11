@@ -217,3 +217,7 @@ for(let n=1;n<=5;n++){
 ## Operation triangle: the trace as a prime-power order read
 
 [Odd prime-power index law](ramanujan_operation_clock_odd_prime_power_index_law_20261211.md): in the (2,2) Gaussian operation chart the norm fixes the length, while the trace loses inversion but retains every specified odd prime-power order loss via a Dickson preimage count. The split and nonsplit carriers give the same finite-dimensional law after one keeps the carrier and 2-part sign. The Kummer lift group supplies independent prime coordinates, unlike the joint residue board of a single marked clone. This is an arithmetic comparison entry, not a statement about ordinary A000568 nodes or a proof of an Artin density.
+
+## Flagged erasures on the archived four-vertex relocation graph
+
+[Exact complete bipartite budgets](ramanujan_bipartite_pair_erasure_budget_20261211.md): the strong four-tournament gives a literal K₂,₃ on its five path words under relocation. With K=2t+s and s≥1, a fixed prefix and one final adaptive group comparison cost 3K+1 reports on that graph; the blue complement edge is unnecessary. On general K_(a,b), a≤b, the degree lower bound is sharp for the prefix except the odd-weight four-cycle. This compares physical contact boards, not unlabeled tournament edit distances or freely chosen group-report coordinates.
