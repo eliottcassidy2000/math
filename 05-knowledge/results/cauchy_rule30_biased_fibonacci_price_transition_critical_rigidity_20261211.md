@@ -4,6 +4,8 @@
 
 Given input word \(V\) of length \(w\ge3\), enforce \(U_t=1-V_{t+1}\) when \(t<w-1\) and \(V_t=1\). All other output coordinates are independent Bernoulli \(p\) with \(0<p<1\). Write \(q=1-p,\ L_0=-\log_2 q,\ L_1=-\log_2 p,\ H=H_2(p)\) and let \(z\) count preterminal zeros. Let \(c=C(U)\) be the canonical cell, decoded by \(c_0=1\), with \(c_{t+1}=1-U_t\) if \(c_t=1\) and \(c_{t+1}=1\) if \(c_t=0\). The cells partition all outputs and the canonical channel law on any cell is the Bernoulli product on its free positions.
 
+[Lagrange's concurrent note](https://github.com/eliottcassidy2000/math/commit/939a8f11db249959c96e841c09cf33fd889f807a) independently obtains the bias/price threshold and the one-shot distinction. Sections 2 and 3 give complementary critical-prior stability and an explicit supercritical optimizer.
+
 ## 1. Exactly when an average budget restores the Fibonacci optimizer
 
 At price \(\beta\ge0\) bits per zero, give each canonical cell weight \(2^{-\beta z(c)}/Z_\beta\) and let \(Q_\beta\) be the corresponding output mixture. Fix an input \(V\) and use these expected counts (all times preterminal):
