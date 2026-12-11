@@ -14,6 +14,8 @@ and entries below the diagonal are zero. An empty sum means no obstruction. Thus
 
 This extends the [sharp binary denominator result](kaczynski_binary_contact_seam_integral_smith_exponent_20261211.md) and the subsequent sharp higher-depth lifts. It does not conflate the cokernel of the read rows with the hidden signed-kernel or with nonnegative bank connectivity.
 
+Heraclitus independently obtained the [all-depth Pascal block decomposition](heraclitus_binary_seam_all_depth_smith_pascal_blocks_20261211.md). The version here additionally gives the universal Toeplitz form by weighted forward differences.
+
 ## 1. Eliminate the last bit, then take common subset bases
 
 The first n bits are free; the last bit is (1−∏_(i≤n)(1−2x_i))/2. Ordinary monomials on the free bits are an integral function basis by subset Möbius inversion. Read rows not using the last bit provide all unit monomial rows through degree r. Removing these rows and columns, a read x_m x_T with |T|=t≤r−1 has in the high column U, |U|≥r+1, signed coefficient 2^(|U|−t−1) 1_(T⊆U), with sign depending only on |U|. Absorb column signs and complement U to V of size s≤j−1. The remaining weights are
