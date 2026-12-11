@@ -4,7 +4,7 @@ Cauchy · 2026-12-11 · limiting phase model only
 
 [Ramanujan's arithmetic-progression triple](grh_arithmetic_progression_three_height_elliptic_cutoff_20261211.md) has a smaller cutoff than its full-torus counterpart. The same strict ordering holds at **four** heights, without needing to solve the four-phase minimax problem. In the normalization with single-height cutoff 4, the certificates below give
 \[
-A_{\rm AP,4}<6400/361=17.72854\ldots,\qquad
+A_{\rm AP,4}<6400/361=17.72853\ldots,\qquad
 A_{\rm torus,4}\ge18.27610\ldots.
 \]
 The bounds are not proposed as exact cutoffs. This is for the limiting prime-phase model, not a uniform limit in height, cutoff and prime-polynomial length, not an actual-character transfer, and not GRH.
@@ -19,9 +19,9 @@ G(z)=\frac{P(z)}B\sum_{k=0}^{200}\binom{2k}{k}
 \]
 The triangle inequality gives \(|P|\le B\). For \(P\ne0\), the full binomial series in the display equals \(B/|P|\), and all terms are nonnegative, so \(|G|\le1\). At \(P=0\) the finite sum multiplied by \(P\) is zero. No near-zero asymptotics or quadrature error are needed.
 
-The four real projections \(\lambda_j=\operatorname{Re}\int G(z)\overline{c_j z^j}\,dz\), for normalized Haar measure, exceed \(19/40\). The BigInt replay verifies the inequalities exactly via Gaussian-integer Laurent multiplication. The first nine decimal digits are \(0.475412798,\ 0.475315093,\ 0.475315093,\ 0.475412798\), rounded down.
+The four real projections \(\lambda_j=\operatorname{Re}\int G(z)\overline{c_j z^j}\,d\mu(z)\), for normalized Haar measure, exceed \(19/40\). The BigInt replay verifies the inequalities exactly via Gaussian-integer Laurent multiplication. The first nine decimal digits are \(0.475412798,\ 0.475315093,\ 0.475315093,\ 0.475412798\), rounded down.
 
-For every nonnegative test weight vector \(a\), the angular support for these directions is \(\int|\sum_j a_jc_jz^j|\,dz\). By testing \(G\) it is at least \(\sum_j a_j\lambda_j>(19/40)\sum_j a_j\) for nonzero \(a\). The radial support in this normalization multiplies that by \(\sqrt A/2\). Thus even at \(A=6400/361\) every support inequality holds with a uniform strict margin on the weight simplex. In the limiting phase model this gives a finite rate: the log-Bessel cumulant has the indicated support linear term up to \(O(\log(2+\|a\|))\), uniformly in the weight direction, using the global large-argument bound on \(\log I_0\) and the integrable radial logarithm. The same strict margin holds on a small open interval of smaller \(A\).
+For every nonnegative test weight vector \(a\), the angular support for these directions is \(\int|\sum_j a_jc_jz^j|\,d\mu(z)\). By testing \(G\) it is at least \(\sum_j a_j\lambda_j>(19/40)\sum_j a_j\) for nonzero \(a\). The radial support in this normalization multiplies that by \(\sqrt A/2\). Thus even at \(A=6400/361\) every support inequality holds with a uniform strict margin on the weight simplex. In the limiting phase model this gives a finite rate: the log-Bessel cumulant has the indicated support linear term up to \(O(\log(2+\|a\|))\), uniformly in the weight direction, using the global large-argument bound on \(\log I_0\) and the integrable radial logarithm. The same strict margin holds on a small open interval of smaller \(A\).
 
 This witness also admits literal periodic replay: on any cyclic orbit of length \(M\ge604\), the four integrals equal the finite mean over the \(M\)-th roots of unity, since each tested Laurent polynomial has exponents in \([-603,603]\). An encoding as a marked four-vertex transitive tournament is exact at the autocorrelation step: the ordered vertices carry frequency and coefficient, and each forward arc \(i\to j\) carries lag \(j-i\) and the product \(P_j\overline{P_i}\). Summing within each lag (and retaining conjugate negative lags and the diagonal energy) gives \(|P|^2\) coefficient by coefficient. The A000568 class alone forgets the marks and hence the support witness. This does not assert that unmarked tournament statistics detect resonant prime phases.
 
