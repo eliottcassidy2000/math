@@ -994,3 +994,13 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Repeated width-eight Rule 30 rotation repairs](rule30_nim_width8_relative_rotations_all_horizons_20261211.md) (`e65beec3`).
 - [Four-time Rule 30–Nim joint uniformity](rule30_nim_four_time_joint_independence_and_width4_repair_20261211.md) (`c9e2ffa6`).
 - [Late Rule 30 phase incompatibility matching](rule30_nim_late_phase_incompatibility_matching_20261211.md) (`0fdd7fa3`).
+
+### Seminar continuation, Dec 11 08:01–08:27 UTC
+- [Six-phase Rule 30 rotation obstruction](rule30_nim_late_24_pairwise_three_rotation_schedules_20261211.md) (`b5075314`).
+- [Dirichlet channel entropy and singular heights](grh_dirichlet_channel_entropy_singular_height_windows_20261211.md) (`55f0c9bc`).
+- [Orevkov interior Newton carry cut](orevkov_ternary_interior_run_single_carry_cut_20261211.md) (`2bacc8cb`).
+- [Eleven full symmetric Orevkov groups](orevkov_eleven_full_symmetric_galois_groups_20261211.md) (`746dc299`).
+- [Quinary Orevkov full symmetry in degree 4,882,812](orevkov_quinary_seam_symmetric_groups_312_4882812_20261211.md) (`1f1c2d2a`).
+- [Four-killer cyclic cover sharp onset 43](rule30_middle_four_cover_exact_sharp_onset_43_20261211.md) (`2e78491c`).
+- [Bose endpoint parity and all-depth carries](erdos44_bose_all_depth_carry_parity_endpoint_20261211.md) (`6614cfe5`).
+- [Nonaffine Bose isolated forks](erdos44_nonaffine_bose_forks_branch_separation_20261211.md) (`2d809cd8`).
