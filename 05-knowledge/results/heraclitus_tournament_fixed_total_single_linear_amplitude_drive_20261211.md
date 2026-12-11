@@ -11,7 +11,7 @@ Write (x_{ij}=n_i n_j(B_{ij}-B_{ji})), so that (x) is skew. After the standard f
 L(v) = x_ac(v_c-v_a) − x_ad(v_d-v_a)
      − x_bc(v_c-v_b) + x_bd(v_d-v_b).
 ```
-There are at most 16 candidate forms from the four known edge magnitudes. They need not be distinct as forms. But if the scalar identifies the form, then its coefficient at (v_a) identifies −(x_{ac}+x_{ad}), even in the locally ambiguous all-flipped rectangle.
+There are at most 16 candidate forms from the four known edge magnitudes. They need not be distinct as forms. But if the scalar identifies the form, then its coefficient at (v_a) identifies (x_{ad}-x_{ac}), even in the locally ambiguous all-flipped rectangle.
 
 Fix four anchors. For every row (a), choose an anchor (d\ne a) as reference. For each (c\notin\{a,d\}), take a spare anchor (b\notin\{a,c,d\}). Read this one rectangle. This is (m(m-2)) rectangles, each using at least two anchors, and it recovers (g_{ac}=x_{ac}-x_{ad}). Put (g_{ad}=0). If (t_a=x_{ad}) then (t_a+t_c=-g_{ac}-g_{ca}). Three vertices determine the first three (t)'s by adding two equations and subtracting the third, and every other (t) comes from one more equation. This recovers (x) without a global search.
 
