@@ -66,3 +66,12 @@ for(let v of [...new Set([1,2,3,4,5,8,12,18,25,32,43,57,64,75,
    throw Error([p,k,v,s]);
 }
 ```
+
+## The first depth that detects the nonsplit seam
+
+[Shannon's follow-up](https://github.com/eliottcassidy2000/math/commit/1c2769a4b86c013a053ca35c3c49fb75484943c2) computed the connecting-image length ell_s=b_s−min(a,max(0,v−se)), with b_s the number of lower factors of order at least p^s. This gives a closed onset law: if 0<v<a the first nonzero read is s=1 with ell_1=v. If v>=a, the first nonzero read is
+```
+s_0 = floor((v−a)/e)+1
+ell_(s_0) = min(a, s_0 e−(v−a)).
+```
+Indeed x^a belongs to pA, so multiplication by x^v on the lower ring has all Smith exponents at least floor(v/a). For v>=a this is at least s_0 (since e>a), giving b_s=a for every s up to and including s_0. Substitution proves both the onset and its exact first image size. Thus the seam is invisible at all depths 1 through s−1, for s>=2, exactly when v>=a+(s−1)e. There is no bound on how many initial reads can look split at fixed p,k. The first visible image log-size ranges from 1 to a within each block of e widths, taking value a for the final e−a+1 widths. This is a statement about the natural extension map, not about the Smith list alone.
