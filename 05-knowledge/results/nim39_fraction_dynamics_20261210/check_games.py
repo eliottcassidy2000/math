@@ -397,6 +397,21 @@ def adaptive_linear_cube():
     print('Common-scan affine three-cube at weight 39: the score is AND of the hidden bits')
 
 
+def modular_score_costs():
+    # Coefficients count common-cube inputs giving each score-sum residue.
+    for modulus in range(2,65):
+        counts = [1] + [0] * (modulus - 1)
+        for boards in range(1,81):
+            counts = [7 * value + counts[i-1] for i, value in enumerate(counts)]
+            assert sum(counts) == 8 ** boards
+            content = min((v & -v).bit_length() - 1 for v in counts if v)
+            expected = 0
+            if modulus & (modulus - 1) == 0:
+                expected = max(0, boards // (modulus // 2) - 1)
+            assert content == expected
+    print('Modular score sums: exact denominator law through modulus 64 and 80 boards')
+
+
 def adaptive_diagonal():
     def target(w):
         return '1111' in f'{w:08b}'
@@ -465,6 +480,7 @@ if __name__ == "__main__":
     adaptive_diagonal()
     whole_board_linear_probes()
     adaptive_linear_cube()
+    modular_score_costs()
     check_board()
     check_time_samples()
     check_game()

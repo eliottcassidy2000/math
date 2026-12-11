@@ -181,3 +181,26 @@ $$
 The numerator is odd, forcing $d\ge2k+1$. To recover the ordered vector, consider the transcript on which all $k$ outcomes are 1. Only one hidden input gives this vector; its leaf must impose $3k$ independent conditions.
 
 For the upper bounds, use the earlier three-cell adaptive decision tree separately on each board. The scans already identify a strong score 2. On all remaining inputs the low bit of the score equals the four-run predicate. After at most two queries per board, this low bit is either fixed or equals one last cell bit or its complement. The identity of every such cell and any complement is known from the transcript. One parity of all these last cells suffices for the XOR; the high bit was determined by the initial scans. For the full vector, use at most three queries separately on each board. Thus allowing global parity measurements saves exactly $k-1$ queries for the XOR compared with the locally named single-cell model.
+
+### The exact cost of every modular score sum
+
+**PROVED at weight 39.** Request the ordinary sum of the $k\ge1$ diagonal scores modulo an integer $m\ge2$. Permit adaptive parity queries mixing arbitrary cells on any boards, with separate integer scans initially given. The worst-case number required is
+$$
+ \begin{cases}
+ 3k, & m\text{ has an odd prime divisor},\\
+ 3k-\max(0,\lfloor k/2^{a-1}\rfloor-1),&m=2^a.
+ \end{cases}
+$$
+Modulus 1 costs zero. Thus the moduli $3,5,6,12,18,19,36,56,61$ all cost $3k$, whereas modulus 2 costs $2k+1$. This distinction concerns the requested aggregation of the same native three-valued game scores. Their individual high bits are scanned, so summing modulo 2 and asking the Nim XOR require the same additional information.
+
+For the upper bound, the first two adaptive queries per board again leave each unresolved value as a single unknown bit, possibly complemented; all known score contributions can be added at the end. There are at most $k$ such bits. For a power-of-two modulus, pair the bits of weight 1 and query the XOR in each pair. An unequal pair contributes the known value 1. An equal pair can be replaced by its first bit at weight 2. Read the single leftover bit when there is one. Continue by pairing bits of the same doubled weight. At weight $e=2^{a-1}$ a single parity returns the entire unresolved contribution modulo $2e$. With $j$ bits at a lower weight, at most $\lceil j/2\rceil$ probes leave at most $\lfloor j/2\rfloor$ bits at the next weight. These costs telescope, giving at most $k-\max(0,\lfloor k/e\rfloor-1)$ probes after the first $2k$. For any other modulus read every remaining bit.
+
+For the lower bound use the common three-cube on every board. Among its $8^k$ inputs, the counts by sum residue are the coefficients in the standard basis of
+$$
+                   (7+x)^k \quad\text{in }\mathbb Z[x]/(x^m-1).
+$$
+If one coefficient has 2-adic valuation $v$, the corresponding probability has denominator $2^{3k-v}$ in lowest terms. Every leaf in an adaptive parity decision tree of depth $d$ has probability a multiple of $2^{-d}$. We need the minimum valuation of all nonzero coefficients. When $m$ has odd part $u>1$, the reduction of $x^m-1$ modulo 2 contains an irreducible divisor different from $x+1$: the factor $1+x+\cdots+x^{u-1}$ takes value 1 at $x=1$. Hence $(7+x)^k$ is nonzero in the reduced quotient and some coefficient is odd.
+
+For $m=2^a=2e$ change basis to $1,X,\ldots,X^{m-1}$, where $X=x-1$. The integral triangular change of basis has diagonal 1 and preserves coefficient divisibility. Give a term $cX^j$ weight $e v_2(c)+j$. Reducing $X^m$ by $(1+X)^m-1=0$ replaces it by a unique term of the same weight, $-\binom{m}{e}X^e$, and terms of larger weight. Indeed $v_2\binom{2^a}{j}=a-v_2(j)$ for $0<j<2^a$, by $\binom{2^a}{j}=(2^a/j)\binom{2^a-1}{j-1}$ and the oddness of the latter binomial coefficient. Only $j=e$ has coefficient valuation 1. The other terms have $j\ge1$ and valuation at least 2.
+
+The unique term of weight $k$ in $(8+X)^k$ starts at $X^k$. Reduction keeps its weight, decreases the degree by $e$ each time, and multiplies its coefficient by twice an odd integer. It stops at degree $r<m$ after $q=\max(0,\lfloor k/e\rfloor-1)$ reductions. Every other term has weight greater than $k$ and its descendants retain that inequality. Among reduced terms of degree less than $m$, any weight at least $k$ has coefficient valuation at least $q$; at degree $r$ a strictly greater weight forces strictly greater valuation. The unique minimal-weight term therefore survives with valuation exactly $q$. This proves the denominator lower bound and the formula for every modulus and board count. [Independent cyclic coefficient recurrence](check_games.py)

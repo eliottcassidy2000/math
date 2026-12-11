@@ -70,3 +70,15 @@ $$
 For the lower comparison take $n=\lceil t/(3/2-2\epsilon)\rceil$ and use $N>n$. For the upper comparison take $n=\lfloor t/(4+2\epsilon)\rfloor$ and use $N\le n$. The discarded probability is $o(t^{-1/2})$ and the reflection tail for $N$ is explicit. Let $\epsilon\downarrow0$.
 
 Finally, split off all time at level zero, including the outgoing departures. Its total expectation is finite by the return-cost estimate in the companion proof, so its tail at $\epsilon t$ is $O_\epsilon(t^{-1})$. For the remaining positive-level passages use stochastic lower and upper envelopes. For example choose an upper constant $c>\sqrt{8/\pi}$; for sufficiently large integer $t_0$ the tail $c/\sqrt t$ at $t\ge t_0$ and the value 1 earlier dominate every passage tail from 1. For $c<\sqrt{3/\pi}$, use the lower envelope $c/\sqrt{\max(t,t_0)}$, with $t_0$ chosen sufficiently large. Initial passages from level $a$ use the same envelopes scaled in the tail by $a$. Conditional randomized ranks within atoms couple each actual cost to both envelope costs. Each envelope has its specified law given the whole previous history, while the number of active excursions remains the actual $J$. The stopped-sum limit therefore gives coefficient $c(a+\mathbb E J)$ for the corresponding dominating or dominated total. Sending the envelope constants to their respective endpoints and the clock-splitting fraction $\epsilon$ to zero gives the bounds for $\tau$.
+
+## An exact tail coefficient for the Hamming weight of a finite Nim edit
+
+**PROVED.** Fix a nonzero finite raw XOR mask $d$ of length $k$ and let $S=Q(X)\oplus Q(X\oplus d)$ for Haar $X$. Conditional on the low raw residue $a$ of $X$ modulo $2^k$, put $a'=a\oplus d$, $m=m_k(a)$, $m'=m_k(a')$, $b=T^k(a)$ and $b'=T^k(a')$. The two future arithmetic inputs are $3^m z+b$ and $3^{m'}z+b'$ with $z$ Haar. Taking the former as the new Haar base gives the admissible chain start $(j,e)=(m'-m,b'-3^{m'-m}b)$. Let
+$$
+       D_d=2^{-k}\sum_{a<2^k}\big(|m'-m|+\mathbb E_{j,e} J\big).
+$$
+Each mismatched future parity bit is exactly one embedded flip and the first $k$ bits contribute a bounded weight. The finite mixture of the flip-clock asymptotics yields
+$$
+       \lim_{n\to\infty}\sqrt n\,\Pr(\mathrm{wt}_2(S)>n)=\sqrt{2/\pi}\, D_d.
+$$
+In fact the initial affine sections cannot already be identical by the strict two-bit delay for finite edits. In particular $D_d>0$. The physical time to the identity also gives the index of the last changed bit, with the initial $k$-bit shift: the final entrance to $(0,0)$ is a flip from level 1 since nonzero translations at level zero keep a nonzero offset until departure. Thus the physical-clock liminf and limsup bounds transfer to $\ell(S)$ with the same $D_d$. A uniform bound $D_d\ll\sqrt k$ and the corresponding two-parameter length estimates follow from physical-time contraction. [Finite-edit scale and moments](EDIT-SCALE.md) · [Strict delay](EDIT-MASS.md)
