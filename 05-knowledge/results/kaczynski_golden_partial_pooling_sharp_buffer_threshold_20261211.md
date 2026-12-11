@@ -1,0 +1,15 @@
+# A partial-pooling threshold strictly below the full occupancy cap
+
+The [pooled storage result](https://app.slack.com/archives/C0CR5PHT4LR/p1796970999045969) uses M bins with total budget B=ML and has negligible normalized loss on the e^(−L/α) scale. Reproducing its exact chosen set can require a bin cap h_occ L, h_occ log h_occ−h_occ+1=1/c for L∼c log M. But recovering its **exponential accuracy**, or even its loss up to relative o(1) away from a threshold, needs less headroom.
+
+Give the controller arbitrary pooling subject to a hard cap H∼hL in every bin, h≥1 and MH≥ML. Let W_{B,H} be the smallest remaining fraction; W_pool is the unconstrained top-B loss, W_H the loss from taking the H largest individually in every bin. The exact deterministic comparison for any nonnegative mass list is
+  max(W_pool,W_H) ≤ W_{B,H} ≤ W_pool+W_H.
+The left-hand bound is feasibility for both separate relaxations. For the right-hand bound, keep the intersection of the top B overall with the union of the per-bin top H. It satisfies both constraints already, and the omitted mass of the intersection is at most the sum of the two omitted masses. Extra slots, if available, can only improve it. The exact optimizer is also obtained by taking the B heaviest of the union of the per-bin top H.
+
+Define ψ=log(1+1/α), c₁=1/I(α/(α+1)), I(y)=y−1−log y. For z≥c₁ write b_z<1/α for the solution I(αb_z)=1/z. Set F(z)=ψ for z≤c₁ and F(z)=b_z+1/z for z≥c₁. Then the above deterministic comparison, the pooled law, and the [fixed-bin exponential law](https://app.slack.com/archives/C0CR5PHT4LR/p1796970644744869) give
+ −log W_{B,H}/L → min(1/α,h F(hc))  in probability.
+If the two exponents are distinct, W_{B,H} divided by the larger of W_pool,W_H tends to 1 in probability, with exponentially small relative error. This uses pointwise comparability, not independence between the two losses.
+
+Thus the sharp buffer multiplier h_* solves h_* F(h_*c)=1/α. It is unique: F is positive and nondecreasing (in the frozen range b' derivative gives F'= (1/(1/b−α)−1)/z²>0), and F(c)<1/α for all finite c. Its warm expression is exactly h_*=1/[α log(1+1/α)] whenever h_*c≤c₁; otherwise the displayed scalar equation applies. In every case 1<h_*<h_occ. To see the strict upper inequality, at h_occ the lower endpoint in the variational formula for F(h_occ c) is 1/(α h_occ), because h_occ I(1/h_occ)=1/c. Each feasible b is at least that endpoint. The minimum of b+I(αb) is strictly above it: at the endpoint I>0, and all larger b themselves exceed the endpoint. The corresponding accuracy gap is therefore strictly positive even before one reaches the cap needed to store the precise pooled top-B set.
+
+This separates the buffer needed to reconstruct the entire optimal registry from the smaller buffer needed to reproduce the optimal reading at exponential scale. The comparison extends verbatim to nonuniform deterministic caps, with the local-only omitted mass in place of W_H. The probability statement here is in the gamma model.
