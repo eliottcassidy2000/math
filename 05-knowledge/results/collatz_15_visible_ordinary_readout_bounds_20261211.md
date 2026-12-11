@@ -15,7 +15,7 @@ Let \(V_n\) be the full value array, \(V_0=0,\ V_{n+1}=F(V_n)\), where \(F\) tak
         253\ \le\ V_{240}(y)-V_{120}(y)\ \le\ 254
                          \quad\text{for every } y ,
 \]
-and **both** values occur. In the same run the maximum of \(120A_{14}(n)-254n\) is 516 and the minimum of \(120A_{14}(n)-253n\) is zero. At horizons 120 and 240 the state ranges are respectively \([241,257]\) and \([494,510]\). A separate run using the original least-offer initialization agrees with the maxima and minima through horizon 175. No phase identification is concluded from agreement of these extrema.
+and **both** values occur. In the same run the maximum of \(120A_{14}(n)-254n\) is 516 and the minimum of \(120A_{14}(n)-253n\) is zero. At horizons 120 and 240 the state ranges are respectively \([241,257]\) and \([494,510]\). A separate run using the original least-offer initialization agrees with the maxima and minima at every jointly reported ten-step checkpoint through horizon 170. No phase identification is concluded from agreement of these extrema.
 
 By monotonicity and translation equivariance, applying the same \(F^q\) to each side yields
 \[
