@@ -1,0 +1,111 @@
+# When a fraction machine has Nim heaps
+
+**PROVED, elementary.** Three move systems admit exact game quotients. Prime valuations handle independently repeated integer fractions. Signed cycle lengths handle a difference automaton on odd residue functions. Subspace dimensions handle the binary cube's actual row and column translations. Each uses normal play with a specified choice of moves. The Snaky strip, the integer Collatz orbit and the chess material flag retain further state.
+
+The inherited signed-cycle calculation classifies the integer Smith forms of one difference. The new question is how many iterates survive at each coefficient precision and which iterates can be chosen independently. The hostile examples are a fraction that produces another denominator, a folded cycle whose sign was discarded, and a board whose two last surviving differences annihilate each other. The sidecars are respectively the labeled move, the cycle sign, and the mixed corner. [Odd-lattice classification, Theorems 1–2](../session119_odd_transport_classifications_20261030/odd_functions/ODD_LATTICE_CLASSIFICATION.md) · [THM-4852, corrected denominator selector](../../../01-canon/theorems/THM-4852-primegame-phase-law-both-published-lists-agree-selector-cellular-automaton-in-base-29-primorial.md) · [39-point cube flag](../simplex_tournament_mod18_20261205/CHESS39-TETRAHEDRAL-TRANSITION.md)
+
+## 1. A sharp independence criterion for integer fractions
+
+Let the rules be reduced positive fractions `a_i/b_i`, with `b_i>1`. A move on positive n chooses an index i and fires its rule any positive number of consecutive times with all intermediate states integral. Write
+
+    h_i(n) = min over primes p|b_i of floor(v_p(n)/v_p(b_i)).
+
+**Theorem 1.** These labeled moves project onto ordinary Nim on the heaps h_i, decreasing just the chosen heap by the number of firings, for every positive starting integer, if and only if
+
+    gcd(a_i b_i, b_j) = 1 for every i ≠ j.
+
+**Proof.** Since gcd(a_i,b_i)=1, legal run lengths of rule i are precisely 1 through h_i. A run of length s lowers h_i by s. Under the displayed criterion every valuation entering h_j stays fixed. The denominators are pairwise coprime, so every desired heap vector is realized by n equal to the product of the corresponding powers of b_i. Conversely, suppose the condition fails and pick p dividing b_j with nonzero change t=v_p(a_i)-v_p(b_i). Choose v_p(n) arbitrarily large with residue 0 modulo v_p(b_j) if t<0, or residue v_p(b_j)-1 if t>0. Choose the other denominator valuations sufficiently large that the firing is legal and p uniquely determines h_j before and after. One firing changes h_j. This proves necessity for the specified labeled heap map. Other encodings of a particular machine may still exist.
+
+In the example (3/2,1/3), starting at 2 gives the forced play 2 → 3 → 1. Its Grundy value is 0 although the putative initial heaps are (1,0). The defect is production of the other denominator. Conventional FRACTRAN has a further selector, the *first* enabled rule. Even (1/2,1/3) at 6 offers two first moves in the game and only one in the machine. Recording a prime-exponent vector alone cannot turn priority into free choice. [THM-4852 and its repaired selector precision](../../../01-canon/theorems/THM-4852-primegame-phase-law-both-published-lists-agree-selector-cellular-automaton-in-base-29-primorial.md)
+
+For any deterministic partial transition, turning one step into the only legal move gives Grundy value t mod 2 on a trajectory t steps from halting. Allowing any positive number of successive steps gives value t by mex. In either construction an infinite trajectory admits an infinite play of unit steps, so the well-foundedness hypothesis is exactly halting from that state. A step-for-step translation preserves both values; a macro simulation with positive, variable instruction costs need only preserve halting. This distinguishes the repository's radius-one TM simulation from its multi-instruction FRACTRAN compilation. [THM-4858, exact Goldbach machine translations](../../../01-canon/theorems/THM-4858-exact-translations-of-the-goldbach-machines-a-53-symbol-radius-one-cellular-automaton-and-a-568-fraction-fractran-program-from-lengs-25-state-turing-machine.md)
+
+### Ordered FRACTRAN with regeneration has a decidable halting boundary
+
+**Theorem 1B (PROVED, native first-enabled semantics).** Suppose only that the reduced denominators b_i>1 are pairwise coprime. Numerators may feed any other rule, including cycles of amplification. The positive inputs on which the **ordered** FRACTRAN program runs forever form an effectively computable finite union of sets of multiples. On every halting input the complete firing-count vector is independent of the priority order. It is an effectively Presburger-definable function of the initial denominator-prime valuations, as is its sum, the exact number of machine steps. The least-action argument specializes a mechanism from abelian networks to arithmetic rules with possibly composite guards. [Bond and Levine, least action in abelian networks](https://arxiv.org/abs/1309.3445)
+
+**Proof.** Let P contain all denominator primes. Each p in P has one owner i with p dividing b_i. Write d_p=v_p(b_i), x_p=v_p(n) and c_pj=v_p(a_j). In particular c_pi=0 by reduction. For a proposed nonnegative integer firing vector t, form the formal balance
+
+    z_p(x,t) = x_p + sum over j≠i of c_pj t_j − d_p t_i.
+
+Call t blocking if for each i, some p owned by i has z_p(x,t)<d_p. The test allows a formal negative balance. If t is blocking, **every** legal prefix has count vector at most t coordinatewise. At the first firing about to exceed t_i the count of i equals t_i, and every other count is at most its proposed bound. For the blocking p of this i the current balance is therefore at most z_p(x,t)<d_p. This contradicts the firing guard. Conversely a complete halting execution has a blocking count vector because each rule has a failed denominator valuation in its final state.
+
+Consequently existence of a blocking vector is necessary and sufficient for halting, for every priority order and even for arbitrary choices of enabled rules. If one exists, every run is bounded in length and two exhaustive count vectors are equal by applying the prefix bound in both directions. Their common value u is the coordinatewise least blocking vector. The relation “t is blocking” is a finite conjunction of finite disjunctions of integer linear inequalities. Integer addition, comparison and quantification thus define both existence and the graph of u. Presburger decision gives effective tests without running the possibly infinite orbit.
+
+Reducing x coordinatewise preserves any blocking witness t. The nonhalting valuation vectors consequently form an upward-closed set. By Dickson's lemma this set has finitely many minimal vectors. Their defining predicate is the Presburger nonhalting predicate together with the failure of nonhalting at each available one-coordinate predecessor. Its finite list can be computed by repeatedly finding a solution and excluding solutions already listed until the decision procedure reports exhaustion. A minimal vector v is covered exactly at inputs divisible by the product over p of p^v_p. The union has the lcm of the listed products as a period, taking period 1 when the list is empty. ∎
+
+**Corollary (time on the entire halting domain).** For each fixed such program there is a constant C so that *every halting input* takes at most C(1+log₂ n) machine firings, even if other inputs run forever. The bound is sharp in order for (1/2) on powers of two. Indeed the graph of the partial function x↦L is semilinear by Presburger definability. In each of its finitely many linear sets, a period vector (a,b) with a=0 must have b=0 by functionality. Hence b is bounded by a fixed constant times the sum of the coordinates of a, uniformly over the finitely many generators. Adding their translates gives L≤C(1+sum x_p), and sum x_p≤log₂ n. The bound counts fraction firings. [Ginsburg and Spanier, semilinear sets and Presburger formulas](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf)
+
+The concrete program (5/6,6/5) runs forever precisely on the multiples of 5 or 6. Every enabled move admits its reverse, and an input divisible by neither is already terminal. If a denominator prime is shared, even upward closure can fail. For (1/4,3/2,2/3), input 2 cycles through 3 while its multiple 4 reaches 1 in one step. Moving 3/2 to the front makes 4 instead enter the cycle 6 ↔ 9. This small guard collision marks the missing resource in any halting-universal FRACTRAN interpreter: it needs a prime shared by two reduced denominators. A denominator of 1, if present, makes the entire program unable to halt.
+
+For the associated game with each move **one** freely chosen enabled firing, the common total remaining count L decreases by one at every step. Its value on every halting state is therefore L mod 2. Allowing any nonempty legal firing sequence as one move gives value L. Free choice of an arbitrary run of **one label** is the different game in Theorem 1 and need not have either value on coupled programs.
+
+## 2. How the sign of a folded cycle changes its heap capacity
+
+Fix odd N and a fraction a/b with gcd(ab,N)=1. Put u=ab⁻¹ mod N. Reduce the normalized integral odd-function lattice modulo 2^k, k≥1. Thus f(0)=0 even in characteristic two. Write P f(x)=f(ux) and D=I−P. Locally on each orbit of the pairs {x,−x}, D subtracts the value of its one outgoing neighbor, with the sign determined by the representatives. It is a nearest-neighbor rule on those cycles. A signed cycle has length h and product of edge signs ε. A sign change in the choice of orbit representative conjugates the rule and preserves the product.
+
+On one cycle, declare its periodic D-states terminal and allow a move from a transient state to any strictly later iterate up to first entry into the periodic set. Let H be the number of steps to that set. The options have heights 0 through H−1, hence Grundy value H. A full move chooses one signed cycle to advance. The full value is the xor of its cycle heights; synchronous updates would instead give a single entry time equal to their maximum if arbitrary global advances were allowed. Thus a closed form for the largest transient height gives the largest heap supported by one actual orbit.
+
+**Theorem 2.** Put r=2^v₂(h). For every k≥1 the sharp largest height C on the signed cycle is
+
+| Cycle type | C |
+| --- | ---: |
+| ε=−1 | kr |
+| ε=+1 and r=1 | 1 |
+| ε=+1 and r≥2 | (k+1)r/2 |
+
+Every height from 0 through C occurs. In particular, at binary precision both signs have capacity r. At higher precision losing the sign can change the legal game.
+
+**Proof.** The signed shift on its coordinate module is a cyclic generator action, represented by multiplication by z in R[z]/(z^h−ε), R=Z/2^k. Write h=rm with m odd. The factor z^r−ε divides z^h−ε and its complementary factor takes value 1 at z=1 modulo 2. Modulo 2 the first factor is (z−1)^r, so the two factors are coprime. Their Bézout identity lifts over R since 1+2w is a unit. The Chinese remainder splitting leaves multiplication by t=1−z invertible on the complementary factor. On the first factor it is nilpotent, as the computations below also show. Entry into the periodic set is exactly the vanishing of this nilpotent component.
+
+For ε=−1, the equation (1−t)^r+1=0 gives t^r=2 times a unit. Indeed all interior binomial coefficients are even when r is a power of two, and the multiplier of 2 has constant coefficient ±1, hence is invertible modulo (2,t) and in the ring. The latter assertion follows also from t^r=0 modulo 2 and nilpotence of 2. Consequently t^(kr)=0 and t^(kr−1) is 2^(k−1)t^(r−1) times a unit, which is nonzero in the free basis 1,t,…,t^(r−1). For r=1 the same equation is t=2.
+
+For ε=+1, r=1 gives t=0 on the primary component. For r≥2 write e=r/2. In the free basis t^j, 0≤j<r, give 2^v t^j weight ev+j. The relation (1−t)^r=1 rewrites t^r using powers t^j, 1≤j<r. The coefficient of t^e is twice an odd unit. Its weight e+e=r. Every other coefficient is divisible by 4, so has weight strictly greater than r. For example this divisibility follows from v₂(binomial(r,j))=v₂(r)−v₂(j), by factoring (r/j) binomial(r−1,j−1), the latter binomial odd. Reduction never decreases weight. No nonzero reduced monomial has weight above W=e(k−1)+r−1. Thus t^(W+1)=0. Starting instead from t^W, each reduction has a unique term retaining weight W, lowering the exponent by e and adding exactly one factor of 2. After k−1 such reductions the surviving term is an odd multiple of 2^(k−1)t^(r−1). All higher-weight terms vanish. This proves sharpness also when k=1. In either sign the unit seed on the primary factor attains the stated height, and its successive iterates attain every lower height. ∎
+
+### Modulus 19 identifies an actual Snaky and Collatz slope pair
+
+In F₁₉ the accelerated odd Collatz branch (3x+1)/2 has slope 11, and its inverse has slope 7. The two marked Snaky transports have slopes 8 and 12. The identities
+
+    8 = −11 = −3/2,       12 = −7 = −2/3      (mod 19)
+
+identify each pair on the antipodal quotient. The multipliers 11 and 7 have ordinary order 3. Each acts on the nine antipodal pairs in three positive cycles of length 3. Their negatives have cube −1 and give three negative cycles of length 3. Thus the arithmetic slopes support three heaps of capacities (1,1,1) at every precision; the geometric slopes support (k,k,k). At k=2 a single geometric orbit allows a move of length two while its corresponding arithmetic orbit cannot. The even Collatz inverse slope 2 has one negative cycle of length 9, hence one capacity-k heap. This calculation uses the actual signed actions, not just the number of available residues. [Marked Snaky and inverse Collatz generators](../snaky19_prime_late_area_20261207/SNAKY.md)
+
+Translations can be removed from each individual affine map x↦ux+v by taking its own fixed point v/(1−u) as origin. The centers for the two geometric generators (8,11) and (12,7) in the linked source are 12 and 8. The inverse Collatz generators (2,0) and (7,6) have centers 0 and 18. Thus these identifications do not conjugate the two-generator affine walks simultaneously. Integer parity guards and the board occupancy in a Snaky game require additional state.
+
+### Modulus 39 gives one losing precision
+
+Take the particular fraction 2/1 on Z/39 and include all nonzero residue classes, also the zero divisors. Their additive orders are 3,13,39. On the first two layers 2^1=−1 mod 3 and 2^6=−1 mod 13, with ordinary orders 2 and 12 respectively. On the units mod 39 a negative return would require an exponent both odd and 6 mod 12. The first positive return is at 12. Dividing each layer size by 2h gives exactly one folded cycle per layer. Their signed types, binary capacities and precision-k capacities are therefore
+
+| Additive order | Signed cycle | k=1 | General k |
+| ---: | ---: | ---: | ---: |
+| 3 | (1,−) | 1 | k |
+| 13 | (6,−) | 2 | 2k |
+| 39 | (12,+) | 4 | 2(k+1) |
+
+The jointly maximal position is losing **exactly for k=2**. Its value is zero precisely when k=2(k xor (k+1)). The right side is even, forcing k even. For even k, k xor (k+1)=1, hence k=2. At that precision the heaps are (2,4,6). This is a decomposition of the 19 antipodal residue pairs as 1+6+12. The chess flag uses a different carrier of size 39. Section 3 works directly on its eight addresses.
+
+## 3. The 8×8 board with cube addresses
+
+Index rows and columns by V=F₂³ as in the 39-point flag. For a direction a in V, set D_a=I+T_a with T_a translation by a along **one** axis. The directions compose as permutations, and D_a²=0. A turn chooses one axis and applies a nonempty sequence of its differences. Zero is terminal. For a board equal to the indicator of a product of affine flats (x+U)×(y+W), a single row difference in direction a vanishes when a belongs to U, and otherwise replaces U by U+⟨a⟩. This follows by adding two equal or disjoint cosets. The column identity is identical. The original affine offsets do not affect future dimensions.
+
+**Theorem 3.** On every such nonzero board, if the row and column flats have codimensions i and j, the Grundy value is 1+(i xor j). The same formula holds over F₂^d×F₂^e for d,e≥1. Indeed a player can reach every smaller codimension on the chosen axis by extending a basis in any desired steps. They can also kill the board by repeating a direction. These are all the options. Ordinary two-heap Nim gives option xor values containing all numbers below i xor j and omitting i xor j. Adding 1 to these values and adjoining the shared zero option gives the stated mex. On a single-cell 8×8 seed this gives value 1. Restricting each move to **one** difference would change the option set.
+
+The actual leaf/line/plane/whole flag of size 1,2,4,8 in the 39-point construction is a maximal chain of these moves on one axis. Each nonempty proper inclusion comes from an explicit difference D_a with a in the larger flat outside the smaller. This gives a map preserving occurrence and rank in the flag; a product board also records the other player's available axis. The old material costs 1,3,5,9 are weights assigned to flats. This game uses their codimensions. [39-point flag, §§1–2](../simplex_tournament_mod18_20261205/CHESS39-TETRAHEDRAL-TRANSITION.md)
+
+### A corner test for other choices of row and column automata
+
+Let A and B be commuting nilpotent endomorphisms of a finite binary vector space. From a nonzero state x a move applies any positive power of A or any positive power of B; zero is terminal. Define i and j as the largest exponents with Aⁱx and Bʲx individually nonzero, allowing exponent 0.
+
+**Theorem 4.** The surviving exponent pairs (u,v) for AᵘBᵛx form a rectangle exactly when AⁱBʲx≠0. In this case the Grundy value of x is 1+(i xor j). Indeed the surviving pairs form a down-set in [0,i]×[0,j], so the upper corner is necessary and sufficient for the full box. A move within that box decreases one residual coordinate and can reach every smaller value of it. Going beyond either edge gives the shared zero option. The same mex argument applies. This criterion tests rectangular *move geometry*. Some nonrectangular positions may happen to have the same numerical value.
+
+For an 8×8 torus with a **chosen cyclic order** on each axis, take A,B to be binary nearest-neighbor differences. Then the state algebra is F₂[A,B]/(A⁸,B⁸), with a single cell represented by 1; this follows from (1+T)⁸=0 and the triangular basis of shifts through degree 7. The single cell has a surviving (7,7) corner and value 1. Choosing an order-eight shift is additional structure on cube addresses, whose nonidentity translations all have order two. The answer 1 for the single cell in both games does not identify their options.
+
+Already on the 2×2 cyclic torus, the state A+B has individual exponents (1,1) and dead corner AB(A+B)=0. Both first differences give the same nonzero state AB of value 1, and a larger power gives zero. Its true value is 2, whereas the rectangle formula gives 1. This is the minimal board with both cyclic directions nontrivial.
+
+## Replay
+
+**FINITE-EXACT.** From the repository root run
+
+    python3 05-knowledge/results/nim39_fraction_dynamics_20261210/check_fractions.py
+
+The replay obtains signed cycles from actual residue permutations, computes maximal difference transients from operator iteration, and independently computes small-game mex values. The proofs quantify over all precisions and dimensions indicated above. The integer Collatz stopping problem, unrestricted FRACTRAN halting, and optimal Snaky play do not reduce to these bounded games.

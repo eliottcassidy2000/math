@@ -1,0 +1,180 @@
+"""Check the line-ghost histograms and enumerate the green flag game by mex."""
+
+from collections import Counter
+from functools import cache
+from itertools import product
+from math import gcd
+
+
+GHOST = {
+    (3, 2): 1, (3, 1): -1, (2, 3): -1, (2, 0): 1,
+    (1, 3): 1, (1, 0): -1, (0, 2): -1, (0, 1): 1,
+}
+
+
+def histogram(board, size):
+    result = [0] * size
+    for (row, col), mass in board.items():
+        result[row ^ col] += mass
+    return result
+
+
+def translate(row, col):
+    return {(row + i, col + j): value for (i, j), value in GHOST.items()}
+
+
+def line_totals(board):
+    scans = Counter()
+    for (i, j), mass in board.items():
+        for direction, address in enumerate((i, j, i + j, i - j)):
+            scans[direction, address] += mass
+    return +scans
+
+
+def rank(rows, modulus=None):
+    """Exact incremental row rank over Q or F_p, with fixed pivot columns."""
+    pivots = {}
+    for values in rows:
+        row = list(values) if modulus is None else [v % modulus for v in values]
+        for column in range(len(row)):
+            if not row[column]:
+                continue
+            if column not in pivots:
+                pivots[column] = row
+                break
+            base = pivots[column]
+            a, b = base[column], row[column]
+            row = [a * v - b * w for v, w in zip(row, base)]
+            if modulus is None:
+                divisor = gcd(*row)
+                if divisor > 1:
+                    row = [v // divisor for v in row]
+            else:
+                row = [v % modulus for v in row]
+    return len(pivots)
+
+
+def check_board():
+    for depth in range(2, 6):
+        size = 1 << depth
+        rows = [histogram(translate(i, j), size)
+                for i, j in product(range(size - 3), repeat=2)]
+        dims = tuple(size - rank(rows, modulus) for modulus in (None, 2, 3))
+        assert dims == (2 * depth, 3 * depth - 2, 2 * depth)
+        print(f"size {size}: dimensions over Q, F2, F3 = {dims}")
+
+    for offset, expected in [
+        ((0, 1), [0, -1, 1, 0, 0, 1, -1, 0]),
+        ((1, 2), [0, 1, 1, 0, 0, -1, -1, 0]),
+    ]:
+        ghost = translate(*offset)
+        padding = [cell for cell in product(range(8), repeat=2)
+                   if cell not in ghost][:35]
+        boards = []
+        for sign in (1, -1):
+            cells = [cell for cell, value in ghost.items() if value == sign]
+            board = dict.fromkeys(cells + padding, 1)
+            assert len(board) == 39
+            boards.append(board)
+        assert line_totals(boards[0]) == line_totals(boards[1])
+        left, right = (histogram(board, 8) for board in boards)
+        assert [v - w for v, w in zip(left, right)] == expected
+    print("both integer ghost generators realized by two 39-one boards")
+
+
+def trailing_class(value, depth):
+    parity = value & 1
+    bits = value ^ (((1 << depth) - 1) if parity else 0)
+    length = (bits & -bits).bit_length() - 1 if bits else depth
+    return parity, length
+
+
+def check_time_samples():
+    for depth in range(2, 8):
+        size = 1 << depth
+        half = size // 2
+        classes = [trailing_class(k, depth) for k in range(size)]
+        counts = Counter(classes)
+        # Distinct, nonconstant integer masses test simultaneous linear recovery.
+        initial = [k * (k + 3) + 5 for k in range(size)]
+        positions = list(range(size))
+        recovered = {}
+        for time in range(half // 2):
+            reading = Counter()
+            for k, y in enumerate(positions):
+                reading[classes[y]] += initial[k]
+            for k, y in enumerate(positions):
+                if counts[classes[y]] == 1:
+                    recovered[k] = reading[classes[y]]
+            if time + 1 < half // 2:
+                assert len(recovered) < size
+            positions = [(3 * y + 1) % size for y in positions]
+        assert [recovered[k] for k in range(size)] == initial
+        if depth >= 3:
+            a, b = 1, 1 + half
+            for _ in range(size):
+                assert classes[a] == classes[b]
+                a, b = (3 * a - 1) % size, (3 * b - 1) % size
+        if depth <= 5:
+            for a in range(1, size, 2):
+                for b in range(size):
+                    images = {(classes[k], classes[(a * k + b) % size])
+                              for k in range(size)}
+                    preserves_classes = len(images) == len(counts)
+                    preserves_centers = {b % half, (b - a) % half} == {0, half - 1}
+                    assert preserves_classes == preserves_centers
+    print("affine readings recover integer populations at the sharp + horizon "
+          "through size 128; a hostile twin stays invisible under - at sizes 8..128")
+
+
+def check_game():
+    # Record the actual unit edges and the subtree mask each cut detaches.
+    subtrees = []
+    orbit_keys = []
+
+    def grow(height):
+        length = 1 if height == 0 else (1 << height) + 1
+        start = len(subtrees)
+        for offset in range(length):
+            subtrees.append(0)
+            orbit_keys.append((height, offset))
+        if height:
+            grow(height - 1)
+            grow(height - 1)
+        end = len(subtrees)
+        for edge in range(start, start + length):
+            subtrees[edge] = (1 << end) - (1 << edge)
+
+    grow(3)
+    full = (1 << len(subtrees)) - 1
+
+    @cache
+    def grundy(position):
+        options = {grundy(position & ~removed)
+                   for edge, removed in enumerate(subtrees)
+                   if position & (1 << edge)}
+        result = 0
+        while result in options:
+            result += 1
+        return result
+
+    assert grundy(full) == 9
+    orbit_values = {}
+    for edge, removed in enumerate(subtrees):
+        key = orbit_keys[edge]
+        value = grundy(full & ~removed)
+        assert orbit_values.setdefault(key, value) == value
+    expected = {3: list(range(9)), 2: [14, 13, 16, 15, 10],
+                1: [22, 11, 12], 0: [18]}
+    for height, values in expected.items():
+        assert [orbit_values[height, i] for i in range(len(values))] == values
+    assert len(subtrees) == 39
+    assert len(set(orbit_values.values()) | {grundy(full)}) == 19
+    print(f"full game nimber 9; 39 cuts, 18 option nimbers, "
+          f"{grundy.cache_info().currsize} labeled reachable positions")
+
+
+if __name__ == "__main__":
+    check_board()
+    check_time_samples()
+    check_game()
