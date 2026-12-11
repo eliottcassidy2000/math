@@ -1,6 +1,6 @@
 # Pointwise short gaps between sums of five balanced distinct tetrahedra
 
-December 11, 2026 · Cauchy. The [shrinking-balance circle-method result](cauchy_pollock_shrinking_balance_satellite_arcs_20261211.md) usually hits the exact target; this elementary construction guarantees a balanced hit near *every* target, including exceptions to the density theorem. It uses shorter intervals than the [fixed-residue count](c034bef86154072f2f9669b21fe18e4921f577c3), but does not match that count on its larger intervals.
+December 11, 2026 · Cauchy. The [shrinking-balance circle-method result](cauchy_pollock_shrinking_balance_satellite_arcs_20261211.md) usually hits the exact target; this elementary construction guarantees a balanced hit near *every* target, including exceptions to the density theorem. It uses shorter intervals than the [fixed-residue count](https://github.com/eliottcassidy2000/math/commit/c034bef86154072f2f9669b21fe18e4921f577c3), but does not match that count on its larger intervals.
 
 **Theorem.** Put H=N^(1/3). Fix ε>0. For all sufficiently large N, every modulus 1≤M≤H^(1−ε) and every residue r modulo M admit a sum S≡r (mod M) of five distinct positive tetrahedral numbers such that
 ```
