@@ -47,6 +47,14 @@ For \(|x|\le1/2\) the normalized squared modulus is uniformly smooth and even in
 
 The grid modulus is bounded by the variation of the unreflected near-optimal profile. Reflection of its roots changes none of it on the circle. Integrating (2) against \(y\) thus costs \(O((Lh)^2h^{-2})=O(L^2)\), and against \(y\log(2+y)\) costs \(O(L^2\log(2P))\). This sharpens the older linear estimate even though the signed coefficientwise error may still be linear. Nonzero exponential tilts are retained, with exactly the same algebraic root exclusion as before.
 
+
+There is also a useful one-sided refinement: \(B_\delta(x)\ge|\operatorname{sinc}x|\) for every real \(x,\delta\). Away from zeros and after squaring, the inequality is equivalent to
+\[
+         \frac1{\sin^2x}-\frac1{x^2}
+                \ \ge\ \frac1{\delta^2}-\frac1{\sinh^2\delta}.
+\]
+The left side is at least \(1/3\). For \(0<|x|<\sqrt{3/2}\), pair the terms \( (x\pm n\pi)^{-2}\) in the standard [partial fraction for \(\csc^2x\)](https://dlmf.nist.gov/4.22): each pair is at least \(2/(n\pi)^2\) by convexity. Beyond that interval use \(\csc^2x\ge1\). Applying the same fraction at \(i\delta\) bounds the right side by \(1/3\): its paired summands are \(2((n\pi)^2-\delta^2)/((n\pi)^2+\delta^2)^2\), each at most \(2/(n\pi)^2\). At zero and at the sinc zeros use continuity. Thus the quadratic error has a fixed **nonnegative** sign at each frequency. Within a fixed grid modulus, tilting the boxes cannot lower the absolute leading budget, even though it is indispensable for the safe realization.
+
 ## 3. Mesh choice and the actual tilted budget
 
 The [alias estimate for the near-linear grid](grh_safe_window_near_linear_mesh_20261211.md) has ordinary-box errors \(O(1/P)\) in \(J\) and \(O(\log(2P)/P)\) in the log moment, using the actual optimizer tail. Choose \(P=\lceil\Lambda\log(2+\Lambda)\rceil\) for the two-term regime. The sum of these errors, (2), and the sampling remainder is then
