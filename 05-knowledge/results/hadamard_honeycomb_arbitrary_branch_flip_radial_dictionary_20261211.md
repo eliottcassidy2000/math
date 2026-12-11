@@ -1,0 +1,29 @@
+# Arbitrary branch flips are a radial-graph construction on the same saturated board
+
+Extends [Gauss's one-branch complement](https://github.com/eliottcassidy2000/math/blob/74b50111a1b5e321d9d08081e6379f818bcfc028/05-knowledge/results/gauss_honeycomb_branch_complement_tree_switch_20261211.md) and [Euler's double switch](https://app.slack.com/archives/C0CR5PHT4LR/p1796994829745619) to arbitrary finite-period choices of branch orbits. A feedback-vertex condition on the original honeycomb exactly decides whether the switched network is cellular.
+
+Start with an area-saturated triangular-lattice honeycomb subdivision whose chains have length at least two. Work on any finite torus cover with \(F\) old honeycomb faces and \(2F\) old cubic junctions. The open faces are disks, and the empty full subcomplex in each face is a tree: the barycentric retraction of the complement of the occupied graph onto the empty full subcomplex preserves face components, and at saturation the empty complex is a graph. Choose any subset \(X\) of the \(2F\) cubic junctions and flip their occupancy simultaneously. They never share an elementary triangle, since no two are joined by a unit edge. Each junction has alternating filled and empty neighbors, so the local flip preserves the condition that every triangle is mixed. Thus there are \(2^{2F}\) distinct such saturated colorings of this fixed labelled board. No assertion that all are pairwise nonisomorphic is needed.
+
+## Two exact graph dictionaries
+
+On the old-empty, newly augmented sheet, each flipped cubic site is a degree-three star into the three old face trees incident to the junction. Indeed the three empty neighbors fall into its three distinct face sectors in the plane; on the torus their endpoints may represent the same face by a period, and the corresponding parallel incidences must be kept. Contract each face tree. The resulting ribbon multigraph \(R_X\) is exactly the radial subgraph on the \(F\) face vertices and the selected \(X\) junctions, with one report for each junction-face incidence. Keeping the facial translations gives the correct torus embedding, not just an abstract graph with the same rank. In particular this is a physical realization, up to expansion of tree vertices, of arbitrary finite-period selections of such stars.
+
+The old-occupied residual sheet is obtained by deleting the junctions \(X\) from the subdivided honeycomb. Its cycles are exactly those of the honeycomb skeleton induced by the unselected junctions: the extra portions of chains are just dangling arcs or isolated paths. If \(j=|X|\), then the first Betti numbers of the new and residual graphs are respectively
+\[
+ b_1(R_X)=2j-F+c_{\rm new},\qquad
+ b_1(G-X)=F-2j+c_{\rm old},
+\]
+where \(c\) counts components. The first is from \(F+j\) vertices and \(3j\) edges after contracting face trees. The second follows from decreasing the old occupied vertex count by \(j\) and edge count by \(3j\); those lost edge sets are disjoint. The sum of the cycle ranks is always \(c_{\rm new}+c_{\rm old}\), while the shapes of the actual cycles depend on which junctions were flipped.
+
+## Cellular iff a feedback-vertex set was chosen
+
+For any mixed two-coloring of the triangulated torus, split every triangle along the segment where the sum of its barycentric weights on one color is \(1/2\). The two closed regions are regular neighborhoods of their full color subcomplexes: linearly renormalizing one color's weights provides the retraction. Here each such subcomplex is a graph. If the old residual sheet is a forest, its regular neighborhood is a disjoint union of disks. The complement is connected and the new graph is then cellular with one disk face per residual tree. Conversely, if the new graph is cellular, the complementary regular neighborhoods are disks, so the old residual graph must be a forest. Thus the periodic choice yields a cellular switched graph **exactly when the selected junctions are a feedback vertex set of the unsubdivided honeycomb skeleton**.
+
+In that case the switched graph has \(2j-F\) disk faces and first Betti number \(2j-F+1\). A residual tree with \(u\) vertices contributes a face boundary walk of length \(2u+4\): there are \(6u\) corner incidences, and every one of the \(u-1\) residual edges belongs to two two-residual-corner triangles, consuming four of those incidences. The remaining mixed triangles with one residual corner correspond to boundary darts on new-graph edges. This recovers the exact three-face transform for flipping both junctions in one cell, without assuming a single original period. It also gives
+\[
+  \lceil(F+1)/2\rceil\ \le\
+  \text{minimum flips needed for cellularity}\ \le F .
+\]
+The lower bound is \(2j-F=c_{\rm old}\ge1\). For the upper bound use a color-preserving torus supercell and choose one junction bipartition class (size \(F\)); no skeleton edges survive between unflipped junctions. If the original period permutes the cubic bipartition, this last upper construction applies on its index-two color-preserving cover.
+
+Thus the topology-changing operation has a precise division of information: the flipped junction set records radial incidences on the new sheet, while any old cycle missed by that set is exactly what prevents disk faces. These statements require the original area-saturation hypothesis and do not claim saturation for arbitrary stretch lengths.
