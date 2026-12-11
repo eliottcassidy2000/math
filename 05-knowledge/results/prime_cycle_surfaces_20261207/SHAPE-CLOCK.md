@@ -96,3 +96,22 @@ $$
                  s_{2h}=19,\qquad (u+1)+(2u+1)=56,\qquad c_h=61.
 $$
 Indeed $u+1=s_{2h}=4h+3$ gives $u=4h+2$. Substitution in $c_h=3u+2+5$ gives $2(h-4)(h+1)=0$. Here $61=5^2+6^2$ along the actual tree, and $61=19+37+3+1+1$ in the actual five-rank figurate problem. These matching conditions identify precisely the ranks $18,36$ rather than postulating them after comparing counts. The independent facts that the first three-rank hole is 61 and that the binary Jordan length is 56 are established in the linked calculations. [Mixed-rank witnesses](DIMENSIONS.md) · [Nim/Jordan theorem](../nim39_fraction_dynamics_20261210/SOCLE.md)
+
+## Two marked figurate readings select the five types without assuming regularity
+
+**PROVED.** Start with *any* convex three-polytope. At every vertex read the second polygonal number of its link polygon. At every face read the third solid number of the polar polytope, pulled from the corresponding polar vertex. The following are equivalent:
+
+1. The first reading is independent of the vertex and the second reading is independent of the face.
+2. The face lattice is one of the five Platonic face lattices.
+
+This permits metric distortions of the solids. No geometric symmetry, uniform edge length or common face shape is an input. A regular polygon representative of the link gives the same figurate reading as its combinatorial size. The peak-clock table above consequently applies to every shape passing these two tests.
+
+**Proof.** A vertex of degree $r_v$ has an $r_v$-gon as its link and $p_{r_v}(2)=r_v$. Thus the first test gives a common valence $r\ge3$. Let $F$ be the number of primal faces and take one with $k$ sides. The other faces sharing any vertex with this face are exactly the cofacial vertices of its apex in the polar. There are $k(r-2)$ of them: the $k$ corners initially count $k(r-1)$ other face incidences, and precisely the $k$ edge-neighbors are counted twice. Distinct faces in a convex three-polytope intersect in a face, so there are no further duplicates. The dual interior chord count is therefore $b^*=F-1-k(r-2)$. At height three the cumulative $(F-1)$-gonal term is $4F-6$ and the coefficient of $b^*$ is one. Thus the actual dual read is
+$$
+                         P^*_f(3)=5F-7-(r-2)k .
+$$
+It determines the face degree individually. Its variance across marked faces is $(r-2)^2$ times the variance of the face degrees. It is constant precisely when the faces also have common degree $k$.
+
+Euler gives $1/k+1/r>1/2$, leaving $(k,r)=(3,3),(3,4),(4,3),(3,5),(5,3)$. To see uniqueness of the face lattice, glue copies of the regular *spherical* $k$-gon from the corresponding Platonic tessellation to the given combinatorial faces, matching their edges. Its angle is $2\pi/r$. The edge and vertex charts thus give a locally round closed, simply connected sphere. Its development to the unit sphere is a covering and therefore an isometry. The first polygon and its neighboring polygon across any edge determine the reflected next polygon uniquely, so the developed tessellation is the Platonic one. Conversely each of the five types has constant face and vertex degrees. This is the classical uniqueness of the equivelar sphere; the marked formula is what makes that classification a test on the two figurate axes. [Equivelar sphere classification](https://www.kssarkaria.org/docs/Equivelar.pdf) · [Semi-equivelar sphere classification](https://www.sciencedirect.com/science/article/pii/S0012365X21003654)
+
+**Sharp counterexample to using only the two peak clocks.** A decagonal prism has $(V,E,F)=(20,30,12)$ just as the dodecahedron does. Both it and its polar give exactly the same two vertex-count polygons, degrees 16 and 8, and primes 65,537 and 257 as the dodecahedron–icosahedron pair. Yet the prism has two decagonal and ten square faces. Its dual third read is 43 at the two former marks and 49 at the ten latter marks; for a dodecahedron every mark reads 48. On the primal side the interior chord counts are 7 for the prism and 10 for the dodecahedron. On the polar side height two only counts vertices for *every* apex, so three is the first height capable of this distinction. On vertex links the first height is always one, so two is the earliest informative height on that axis as well.
