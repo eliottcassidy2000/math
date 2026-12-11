@@ -1,5 +1,7 @@
 # Fifteen visible ternary digits improve the ordinary \(+1\) Collatz readout
 
+> **Later exact result:** [The periodic-potential certificate](collatz_exact_rates_13_15_visible_20261211.md) gives the ordinary rate (192/91) at fifteen visible digits. The finite bands below are preserved as valid bounds and as the route to the exact certificate.
+
 **Proved with a finite exact certificate.** Keep fourteen ternary digits, then reveal one further digit before each inverse strip in the [ordinary \(+1\) Collatz game](collatz_ternary_exact_lookahead_games_20261211.md). Its worst \(n\)-strip cost \(A_{14}(n)\), allowing every positive gap, satisfies
 \[
         \left\lceil \frac{253n}{120}\right\rceil
