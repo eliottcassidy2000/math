@@ -6,7 +6,9 @@
 uses four protected rigid anchors of distinct sizes 4,5,6,7, totaling
 23 vertices. The size tags are unnecessary: use **four copies of the
 same rigid 4-tournament**, ordered transitively between the copies.
-This gives overhead 16, which is optimal within the following template:
+[Euclid's parallel revision](https://github.com/eliottcassidy2000/math/commit/bfe327f09f65856539ad0bcb356d741f8d67a9a9)
+also obtains this 16-vertex construction. The contribution here is the
+optimality proof within the following template:
 the anchor is a fixed disjoint union of strongly connected modules,
 each supplying one uniform orientation bit per added row vertex; the row
 vertices form a transitive chronological spine, the tower through time t
