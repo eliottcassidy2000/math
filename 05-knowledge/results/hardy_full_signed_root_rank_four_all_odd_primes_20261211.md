@@ -16,7 +16,7 @@ with independent terms, where j=1 for 34,200 masks and j=2 for 1,800. Conditiona
 
 ## Why neither p≥5 nor 3 changes the rational rank-four classification
 
-Subtract the first row and column in the normalized matrix and isolate the four-by-four binary block. Every nonzero minor in that block has magnitude at most 3: bordering an h×h binary minor and converting to signs yields the bound 2^(−h)(h+1)^((h+1)/2). Thus rank and which coordinates occur in the one-dimensional left and right kernels are independent of p≥5 (use the same bounded minors after reanchoring the sign gauge to any chosen row and column). The complete mask replay below handles the only remaining prime, and confirms that all rational rank-four masks retain their classification at 3.
+Every sign minor of size h≤4 is divisible by 2^(h−1), by subtracting its first row from the others. The Hadamard bounds for h=1,2,3,4 are 1, 2, √27, 16. Thus all nonzero minors of these sizes are signed powers of two. They preserve every rational rank-four sign mask at every odd prime and preserve the supports of its kernel vectors (read nonzero four-minors from its adjugate). The same argument on the support restriction preserves its rank. The full size-five determinant is a multiple of 16 of magnitude at most 5^(5/2)<56. Only ±48 can lose rank at an odd prime, and only at 3. The complete mask replay below verifies the classifications and counts directly.
 
 In rank one, one kernel is supported on a repeated sign pair. Its offset difference x divides Q exactly. Q/x is a linear form mod p in the other axis with a unit coefficient, which is an isometric coordinate by the usual contraction for a unit affine map plus p times an integral restricted series. In rank two both supports have four entries. The two classes of projectively proportional profiles in each supported submatrix have two members apiece. If both within-pair differences on one axis vanish, both aligned row differences (or both column differences) are supported only at the single outside position. Thus Q vanishes in each of the two axis ideals, and factors as xᵀU(x,y,z)y with U mod p a constant invertible two-by-two matrix. With x and the free offsets z fixed, U(x,y,z)y is a Haar-preserving coordinate change. The mod-3 checks below test the leading-rank classification, and all the exact ideal mechanisms are independent of p.
 
@@ -24,7 +24,7 @@ For structurally rank-two jets there is also an elementary count. The support re
 
 ## The exceptional ternary layer
 
-The 120 other mod-3 rank-four masks have nonzero full sign determinant divisible by 3. The bounded binary determinant shows that determinant must be ±48. The normalized root determinant is congruent to det(S) mod 9, so no lifting or Haar averaging is needed: the valuation is forced to equal one. The replay checks all 65,536 masks and 3,240 literal root determinants modulo 27 on this exceptional layer. It is not a statement about the Hessian or anchored curvature determinant.
+The 120 other mod-3 rank-four masks have nonzero full sign determinant divisible by 3. The full sign determinant bound shows that determinant must be ±48. The normalized root determinant is congruent to det(S) mod 9, so no lifting or Haar averaging is needed: the valuation is forced to equal one. The replay checks all 65,536 masks and 3,240 literal root determinants modulo 27 on this exceptional layer. It is not a statement about the Hessian or anchored curvature determinant.
 
 ```js
 function reduce(P,M){
