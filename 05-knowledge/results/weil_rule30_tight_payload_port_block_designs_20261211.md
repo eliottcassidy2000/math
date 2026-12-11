@@ -11,7 +11,7 @@
 
 ## The equality argument
 
-The same-prefix test from [Parmenides's one-error obstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1796992321869679) and Fermat fixes the past crops to 0 and 000. The next crop has the twelve options ab0cd, where ab is arbitrary and cd is one of 00,01,11. The twelve rows of the codebook can be indexed by these options. At all stages there are at most twelve continuations after fixing the immediately previous crop, because the interior is determined, the left pair has at most four options, and the right pair has at most three by the local Rule 30 formula.
+The same-prefix test from Parmenides's one-error obstruction, [replayed by Fermat](https://github.com/eliottcassidy2000/math/commit/dafec44830496e59a536f6de7170579fe70bddef), fixes the past crops to 0 and 000. The next crop has the twelve options ab0cd, where ab is arbitrary and cd is one of 00,01,11. The twelve rows of the codebook can be indexed by these options. At all stages there are at most twelve continuations after fixing the immediately previous crop, because the interior is determined, the left pair has at most four options, and the right pair has at most three by the local Rule 30 formula.
 
 For distance 6r−1 append the parity bit, obtaining length 11r and distance at least 6r. For distance 6r no extension is needed. A column of twelve bits cuts at most 36 unordered pairs, while the 66 pairs require total distance at least 66·6r=36·11r. Equality holds on both sides. Therefore every column has exactly six ones and every pair has distance exactly 6r.
 
