@@ -28,6 +28,13 @@ Conversely suppose a balanced A,B,C exists. Fix any g≠1. Let truth x be identi
 
 One geometric way to read the result: minimum distance handles the edges between pairs of truths. A weighted quotient triangle is exactly when those three edges fail to separate three truths with one more scalar pair.
 
+
+## Flagged prefix erasures remove the triangle constraint for free
+
+[Hadamard independently found the group-valued cut criterion](https://github.com/eliottcassidy2000/math/commit/ee6cd5ece3376b34401e130cbc1dc9ac7ce39576). An immediate but useful extension separates false answers from flagged losses. Suppose in addition to t≥1 lies there may be **s≥1 flagged erasures in the fixed prefix**, with the final pair not subject to erasure. Then the exact criterion on the physical prefix is just minimum cut ≥2t+s. With unrestricted pairs the exact total cost including the final pair is ceil((2t+s)c/2)+1 for c≥2 vertices.
+
+Necessity: erase up to s reports from a minimum cut. If it began below 2t+s, the surviving cut has weight at most 2t−1 and the indistinguishability argument applies. For sufficiency, after erasing at most s edges the min cut is still ≥2t. A three-part crossing weight in the original bank is at least ceil(3(2t+s)/2), by adding the three cut boundaries and dividing by two. Its eroded crossing weight is at least 3t+ceil(s/2), which exceeds 3t. Therefore no balanced triangle can remain. Each prefix vertex needs degree 2t+s, giving the cost lower bound. For the matching upper bound, take the [cycle plus antipodal-chord construction](hardy_tetrahedral_raw_distance_edge_cover_law_20261211.md) with d=2t+s on the c labels. It has ceil(dc/2) edges and minimum cut d; for c=2 use d parallel edges. A strategy with no final pair needs full post-erasure distance 2t+1, so cannot do better. This is a guarantee for *prefix* erasures only, and does not invoke grouped or wider reports.
+
 ## Exact replay
 
 The script enumerates all 15,625 four-vertex multigraphs with edge multiplicity at most four. Among the 7,375 positive even minimum cuts it checks the balanced-three-part and minimum-cut-XOR conditions coincide. It also checks 9,360 literal hostile assignments over S₃, using every nonidentity shift, including elements of order three and checking unqueried pairs.
