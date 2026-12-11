@@ -56,7 +56,7 @@ The absolute envelope reaches a log-shorter window because same-class prime pair
 
 ## Exact finite replay
 
-In a finite wheel of period (M), every reduced residue modulo (qmid M) has the same number (phi(M)/phi(q)) of unit lifts. Thus the integer pair counts satisfy (phi(q)sum_{qmid h} #{a:a,a+h	ext{ units mod } M}=phi(M)^2) when summing one full wheel period. The following checks that cancellation directly by enumerating differences; it does not replace the sieve estimate on the true primes.
+In a finite wheel of period M, each reduced residue modulo q dividing M has the same number φ(M)/φ(q) of unit lifts. Sum the integer pair counts by differences h modulo M. The count over h divisible by q, multiplied by φ(q), must be φ(M)². The following checks all 160 cases directly. It does not replace the sieve estimate on true primes.
 
 ~~~js
 const gcd=(a,b)=>b?gcd(b,a%b):a;
