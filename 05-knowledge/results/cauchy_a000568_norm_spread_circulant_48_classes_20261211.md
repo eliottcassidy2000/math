@@ -62,3 +62,31 @@ const m=moments.map(h=>h.size);
 if([all,normalized,reps.size,...m].join()!=="560,280,48,18,43,48")throw Error("census");
 console.log({all,normalized,affine:reps.size,walkProfiles:m});
 ```
+
+## Sharp walk-read and erasure budgets for this gallery
+
+Following the norm-pencil erasure question, ask instead which *ordinary tournament walk lengths* can be erased from a separating set. With L_k=tr(A^k)/21, the numbers of single-read profiles at k=3,…,10 are respectively **1,18,18,43,41,47,48,48**. Thus k=9 is the first length separating by itself. At k=8 the only unresolved pair is represented by the masks
+```
+{1,2,3,6,9,10,13,14,16,17}
+{1,2,10,12,13,14,15,16,17,18}.
+```
+They both have L_8=4,776,328, while L_4 is 536 and 528. So (4,8) already separates. No collection restricted to lengths ≤7 separates: the full tuple through length 7 still has only 43 values.
+
+Consequently, with permitted lengths ≤8 the exact minimum is two reads and one erasure is impossible, even taking every length. With lengths ≤9, the exact minimum for one erasure is three reads, e.g. (4,8,9): without the 9 every separating bank needs at least two, while 9 by itself covers either other deletion. With lengths ≤10 the minimum drops to two, (9,10). These are erasures of chosen ordinary walk-length observations on this particular gallery, not deletions of geometric lines, graph arcs or marked phases.
+
+Append the following before the last console.log in the replay to check the entire budget:
+```js
+const profiles=[];
+for(const D of reps.values()){
+  let v=Array(n).fill(0n);v[0]=1n;const a=[];
+  for(let i=1;i<=10;i++){
+    const z=Array(n).fill(0n);
+    for(let j=0;j<n;j++)for(const d of D)z[(j+d)%n]+=v[j];
+    v=z;a.push(v[0].toString());
+  }
+  profiles.push(a);
+}
+const rank=idx=>new Set(profiles.map(a=>idx.map(i=>a[i-1]).join(","))).size;
+if([3,4,5,6,7,8,9,10].map(i=>rank([i])).join()!=="1,18,18,43,41,47,48,48")throw Error("single lengths");
+if(rank([1,2,3,4,5,6,7])!==43||rank([4,8])!==48)throw Error("erasure certificate");
+```
