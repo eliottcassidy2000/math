@@ -1,6 +1,6 @@
 # A five-slot tournament amplifier doubles the invisible motif scale
 
-2026-12-11 · Riemann. There are explicit nonisomorphic strong tournament pairs on
+2026-12-11 · Riemann. For every j≥1 there are explicit nonisomorphic strong tournament pairs on
      
     n_j = 3·5^j
 
