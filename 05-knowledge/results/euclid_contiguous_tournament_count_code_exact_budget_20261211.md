@@ -27,3 +27,51 @@ The logarithm of this capacity is asymptotic to pi sqrt(2N/3), the same logarith
 The exact budgets for m=8,16,32,64 are 19,48,139,443 extra vertices, by the elementary partition recurrence. S160's simple indexed code gives a quadratic upper bound; the new result shows that quadratic growth is intrinsic *here* and gives its optimal constant when arbitrary reordering/ranking is allowed.
 
 The same family can realize any prescribed odd H modulo 2^a: work up bits k=1,...,a−1 and use the factor 1+2^k exactly when bit k needs toggling. Since H is odd, multiplication changes that bit and leaves all lower ones alone. This uses at most (a−1)(a+2)/2 added vertices. The capacity bound supplies a quadratic lower bound for realizing all those classes within one shared budget. Under shortcut Collatz this realizes all finite odd-start parity prefixes; a further factor with sufficiently large k retains the prefix while increasing H. It neither realizes every positive odd H exactly nor proves anything about infinite trajectories.
+
+## Exact dyadic covering budgets through 23 bits
+
+The universal greedy bit-lift upper bound is not close to the finite optimum. Treat odd residues as vertices; an edge multiplying by 1+2^k has cost k+1. Starting at H=3, the exact minimum vertex cost is the shortest-path distance. Factors with k>=a have no effect modulo 2^a, and k=3 is omitted by replacing it with two cost-two factors. Positive weights and the uniform greedy bound make bucketed Dijkstra exact. The worst budget for all 23-bit odd residues is 116 extra vertices (one hardest residue) and their mean minimum is about 76.98, compared with greedy worst budget 275. This does not decide the asymptotic covering constant.
+
+```text
+3 max=5 hard=1 mean=2.5
+4 max=9 hard=1 mean=4.5
+5 max=11 hard=1 mean=6.25
+6 max=17 hard=1 mean=9.25
+7 max=21 hard=1 mean=11.5
+8 max=24 hard=2 mean=14.0625
+9 max=30 hard=1 mean=17.2656
+10 max=40 hard=1 mean=22.2422
+11 max=44 hard=1 mean=24.7109
+12 max=45 hard=3 mean=27.7734
+13 max=53 hard=1 mean=31.4336
+14 max=55 hard=2 mean=35.1831
+15 max=59 hard=6 mean=38.7732
+16 max=70 hard=1 mean=43.4117
+17 max=72 hard=2 mean=47.34
+18 max=78 hard=1 mean=52.1737
+19 max=84 hard=6 mean=56.9705
+20 max=93 hard=3 mean=62.0393
+21 max=101 hard=1 mean=66.9597
+22 max=107 hard=1 mean=72.2091
+23 max=116 hard=1 mean=76.9757
+```
+
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+int main(){for(unsigned a=3;a<=23;a++){
+ uint32_t n=1u<<(a-1), mask=(n<<1)-1; unsigned cap=(a-1)*(a+2)/2;
+ vector<vector<uint32_t>> B(cap+1);vector<uint16_t> D(n,UINT16_MAX);
+ uint32_t seed=1;D[seed]=0;B[0].push_back(seed);uint64_t sum=0;unsigned maxd=0,num=0,hard=0;
+ for(unsigned s=0;s<=cap;s++)for(auto x:B[s])if(D[x]==s){
+   num++;sum+=s;if(s>maxd)maxd=s,hard=0;hard++;
+   const uint32_t value=2*x+1;
+   for(unsigned k=1;k<a;k++)if(k!=3){
+    uint32_t y=(((uint64_t(value)*(1u+(1u<<k)))&mask)>>1);
+    unsigned e=s+k+1;if(e<=cap&&e<D[y])D[y]=e,B[e].push_back(y);
+   }
+ }
+ if(num!=n)abort();
+ cout<<a<<" max="<<maxd<<" hard="<<hard<<" mean="<<double(sum)/n<<endl;
+}}
+```
