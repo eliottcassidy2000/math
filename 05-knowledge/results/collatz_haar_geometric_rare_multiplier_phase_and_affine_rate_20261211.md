@@ -49,6 +49,17 @@ Indeed condition on the final step and apply the local limit to the first \(n-1\
 
 After taking out \(t^{-1/2}e^{-It}\), the remaining factor for the length label is \(A^{-\{\gamma(t+o)\}-d}\) or \(A^{1-\{\gamma(t+o)\}+d}\) according to the two cases. The factors decay geometrically with \(d\) and with \(o\). Where \(n\ge\gamma t/2\), the uniform local bound supplies a fixed dominating constant after multiplying by \(\sqrt t\). Where \(n<\gamma t/2\) in the expanding case, \(d\ge\gamma t/2-1\), so its contribution vanishes even under the trivial local bound 1. Summing gives the exact displayed phase, uniformly despite the changing fractional parts. Each \(o>0\) term is continuous at \(\theta=0\); their uniform tail bound therefore makes it impossible for them to cancel the \(o=0\) jump. At \(x=0\) the result refines the [zero-draw order estimate](fermat_collatz_zero_clock_tilt_and_real_positive_filter_20261211.md); for \(x>0\) it retains the unbounded overshoot.
 
+### Every Fourier harmonic is nonzero
+
+With the convention \(\widehat{\mathcal P}_x(j)=\int_0^1\mathcal P_x(\theta)e^{-2\pi i j\theta}\,d\theta\), put \(v_j=e^{-I+2\pi i j\gamma}\) and \(G_b(v)=\mathbb E_b[v^\ell]\). Direct integration of the two fractional-part kernels and the probability generating function of the last-length guard give
+\[
+   \widehat{\mathcal P}_x(j)
+       =\frac{\operatorname{sgn}(\log A)}{\log A+2\pi i j}\,
+                    \frac{1-G_b(v_j)}{1-v_j}
+                \qquad(j\in\mathbb Z).
+\]
+In fact \(\sum_{o\ge0}\mathbb P_b(\ell>o)v^o=(1-G_b(v))/(1-v)\); translating the periodic kernel by \(\gamma o\) produces \(e^{2\pi i j\gamma o}\). Since \(|v_j|<1\) and the step lengths are positive, \(|G_b(v_j)|<1\); no harmonic vanishes. This is an exact arithmetic phase rather than a periodicity imposed on the scalar survival tail.
+
 ## 2. Real affine survival has the same exponential rate
 
 For a sampled word set \(S_i=\sum_{j\le i}((\ell_j-1)\log2-\log3)\). Its affine trajectory through index \(n\) is positive iff
