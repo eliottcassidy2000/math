@@ -38,3 +38,11 @@ $\sum_{h\ge1}(72(h-2)/4^h+144/8^h)=32/7$. The $L^2$ martingale convergence theor
 **OPEN for classical Collatz.** For the deterministic code $c_h(x)=T^h(x)\bmod2$ on the low representatives. Proving that the cumulative signed-plane contributions $\sum_{j<h}(24/2^{2j})\sum_{P\in\mathcal S_j}(-1)^{\sum_{x\in P}c_j(x)}$ are $o(h)$ would give $p_h\sim3h/2^h$. The identity specifies both the cancellations required and the exact next parity bit on which to test them. The proven lower bound and the exponential upper bounds for the arithmetic map leave room between these rates. The random result supplies a baseline, without making an independence assumption about Collatz.
 
 Reproduce the arithmetic counts with `section_search --ordinary 1 21` after compiling the program as in [the exhaustive search note](SECTION-SEARCH.md). The ordinary mode evaluates the single native code at each depth; the all-section maximum is a separate, substantially larger computation.
+
+## Forecasts frozen with depths 12 and 20 available
+
+**OPEN; numerical forecasts.** Before reading the full 13-bit section census and the 21-bit ordinary count, the completed section maxima at 10, 11 and 12 are $36,334,528$, $170,877,632$ and $788,499,904$ in unnormalized units. The ordinary centered quantities $2^hp_h-3(h-1)-4/2^h$ at depths 16 through 20 are approximately $3.03551,3.66410,4.31333,4.97239,5.63464$. These are two different experiments.
+
+* I predict the 13-bit section maximum will lie between $3.49$ and $3.70$ billion, with exactly one maximizing equivalence class. I also predict that at least one maximizing ordinary-affine input section will reduce to a 12-bit maximizer. The complete orbit search can decide all three assertions.
+* I predict the next ordinary centered increment will lie in $(0.64,0.70)$. The stronger proposed asymptotic $2^hp_h/h\to11/3$ extrapolates the late observed slope. A persistent nonzero centered increment would separate the native clock from the random-tree coefficient 3; one more tick cannot decide the limit.
+* A mechanism worth testing is whether the excess comes from one bounded collection of low-bit difference classes or accumulates across valuations. For a fixed depth the derivative histogram can be stratified by $v_2(d)$ without changing the observable. Long-term constants need estimates on these strata that are uniform in the depth.
