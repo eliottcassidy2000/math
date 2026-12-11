@@ -68,6 +68,12 @@ $$
 $$
 Both primes pass the order test. The 19/37 marking initially supplied the lattice; neither of the two hypotenuses was imposed in this selection.
 
+There is a complete classification for **any** extra modulus $m$ coprime to six. Its residual phase factors through the total $2a+b$ precisely when $m\mid3^{36}-2^{36}$, by testing $(1,-2)$. The factorization is squarefree:
+$$
+ 3^{36}-2^{36}=5\cdot7\cdot13\cdot19\cdot37\cdot61\cdot73\cdot181\cdot577\cdot1009 .
+$$
+The remaining read is then exactly $i+j=1\pmod{18r}$ for $r=\operatorname{ord}_m(3^{18})$. The prime contributions to $r$ in this factor order are $2,1,1,1,1,5,2,5,8,28$; take the least common multiple over the primes dividing $m$. Thus precisely 48 moduli, including both primes, supply exactly $r=5$: choose a nonempty subset of $\{61,181\}$ and any subset of $\{7,13,19,37\}$. The largest possible total refinement is $r=280$. To obtain precisely $r=56$ one must include both 577 and 1009 and neither 61 nor 181; the least modulus doing this is 582,193. An extra modulus outside this divisor lattice measures information that the total valuation cannot supply.
+
 ### What the five Platonic hypotenuses together measure
 
 **PROVED.** Keep the 19/37 pair and mark all five actual hypotenuses $5,13,25,61,181$ of the prime-leg triangles. The entire seven-modulus requirement reduces to

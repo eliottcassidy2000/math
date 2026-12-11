@@ -1,6 +1,6 @@
 """Sharp ordered fraction clocks for the physical 19-, 37- and 61-markings."""
 from collections import Counter
-from math import gcd, lcm
+from math import gcd, isqrt, lcm, prod
 
 
 def multiplier(i, j, p):
@@ -45,6 +45,10 @@ def main():
                 if height(i,j) <= bound and
                 all(multiplier(i,j,p)==multiplier(2,-1,p) for p in (19,37,61))}
     assert possible == set(triple)
+    factors = (5,7,13,19,37,61,73,181,577,1009)
+    assert all(all(p % t for t in range(2,isqrt(p)+1)) for p in factors)
+    assert prod(factors) == 3**36 - 2**36
+    assert [order(pow(3,18,p),p) for p in factors] == [2,1,1,1,1,5,2,5,8,28]
     assert gcd(3**36 - 2**36, sum(3**(18*j) for j in range(5))) == 61*181
     assert all(pow(3,18,p) != 1 for p in (61,181))
     assert pow(2,7,25) == 3 and order(2,25) == 20
