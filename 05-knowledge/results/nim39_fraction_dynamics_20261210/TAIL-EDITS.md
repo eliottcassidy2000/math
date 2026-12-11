@@ -34,3 +34,19 @@ Within a single bucket these distinct scaled offsets differ by integers. Hence $
 **PROVED.** Almost every $\sim$-class of parity addresses contains infinitely many inequivalent decoded $\sim$-classes. For a Haar parity sequence flip its first $m$ zero digits to ones, for each $m=0,1,\ldots$. Any two of the resulting sequences agree above a finite level and have different low-prefix weights there. The converse test applies on every possible finite prefix witnessing the chosen zero locations, so their decoded addresses are inequivalent almost surely, simultaneously for the countably many pairs. Losing this information in the reverse direction is compatible with invertibility of $Q$ as a map of individual addresses.
 
 Run `python3 tail_edits.py` to reproduce all reverse-survival pair counts through sixteen bits and the two explicit permanent forward cylinders.
+
+## A reverse edit on positive integers needs a ternary coordinate
+
+**PROVED.** Fix two length-$r$ parity prefixes $w,v$ with weights $k,l$. There are infinitely many different *common positive integer tails in arithmetic coordinates* $z=T^r(x)=T^r(y)$ with both decoded inputs positive integers if and only if
+$$
+ B_w\equiv B_v\pmod{3^{\min(k,l)}} .
+$$
+When nonempty, the set of such $z$ has natural density $3^{-\max(k,l)}$. Indeed integrality requires $2^rz\equiv B_w\bmod3^k$ and the corresponding congruence for $v$. These nested moduli give exactly one class modulo $3^{\max(k,l)}$ when compatible. All sufficiently large members give positive inputs; the initial input residue modulo $2^r$ automatically supplies the prescribed branches. At unequal weights these positive examples sit inside the null set for the reverse Haar test. For example the single-bit edit has probability zero there, yet for every positive $z\equiv2\bmod3$ its two positive preimages $2z$ and $(2z-1)/3$ agree after one accelerated step. If $w$ ranges over all prefixes, the mean number of integral depth-$r$ preimages of a uniform large positive $z$ is $\sum_{k}\binom rk3^{-k}=(4/3)^r$; this averages over tails at fixed depth.
+
+There is a particularly small reverse calculation for the persistent directions 5 and 9. Flip bits $i$ and $i+j$ of a parity address. Equal weight requires one flipped bit of each kind. Let $a$ count the ones below $i$ and let the intervening $(j-1)$-bit word $v$ have weight $b$. Removing the common initial and trailing segments from the offset comparison leaves the exact condition
+$$
+ 3^{a+b+1}\ \mid\ 3^b-4B_v-2^j .
+$$
+To see this compare the local words $1v0$ and $0v1$ written in time order. Their offsets are $3^b+2B_v$ and $6B_v+2^j$. Appending any common suffix scales their difference and their power-of-three modulus by the same factor. Prepending the common low segment multiplies the difference by the unit $2^i$ and adds $a$ to the modulus exponent.
+
+For $j=1$ the difference is $-1$ and the success probability is zero. For $j=2$ only a zero middle bit and $a=0$ succeed; the difference is $-3$. For $j=3$ only the middle word with one at its first time and zero at its second and $a=0$ succeed; the difference is $-9$. Consequently the reverse probabilities for masks $2^i\cdot5$ and $2^i\cdot9$ are exactly $2^{-i-2}$ and $2^{-i-3}$. In the successful cases the decoded addresses differ by exactly $2^i$ as ordinary integers. At $i=0$ these two reverse edit laws recover the two persistent forward directions through their actual common-tail criterion.
