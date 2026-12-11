@@ -60,3 +60,32 @@ density is at most \(\sum_{p\in S}1/\varphi(p^J)\), tending to zero.
 The limiting finite-dimensional law is therefore the product
 of the displayed marginals. This places no condition on
 \(v_q((-2)^{\mathrm{ord}_q(-2)}-1)\) at the newly chosen prime.
+
+## Over a reciprocity tournament
+
+Euler notes that the additional sign \(\epsilon_p=(q/p)\) can be kept
+in the same density law: a positive weight forces \(\epsilon_p=+1\),
+and conditional on this sign the positive densities double. On the
+negative sheet the weight is zero. The pairs are independent by
+retaining the residue conditions before averaging in the proof.
+A zero weight is possible with either sign; even on the positive
+sheet, a nonidentity square residue works for \(p\ge5\), and for
+\(p=3\) one uses the identity translation in the Kummer fiber.
+All these statements continue to hold relative to \(q\equiv3\bmod4\):
+adjoin \(\zeta_4\) to the abelian base, with no effect on the odd
+Kummer degrees, and apply CRT to its cyclotomic coordinate.
+
+Consequently **any finite tournament with any prescribed acyclic
+subset of its edges carrying positive integer weights** is
+realized jointly. Choose all primes \(3\bmod4\) and orient \(q\to
+p\) when \((q/p)=1\); quadratic reciprocity gives exactly one
+orientation on each pair. Pick an order of the vertices with the
+prescribed acyclic arrows pointing down in that order. At each new
+prime use a positive weight with its required residue sign, or
+zero with whichever sign completes the specified tournament.
+Each set of choices has positive density by the joint law. The
+acyclic restriction on positive arrows is also necessary: each
+requires \(p\mid q-1\), hence points to a numerically smaller prime.
+This identifies exactly which weighted dependency patterns can
+sit inside the reciprocal tournament, without prescribing the
+separate within-prime Wieferich marks.
