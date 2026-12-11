@@ -67,7 +67,7 @@ function C(n,k){if(k<0||k>n)return 0n;let v=1n;for(let i=1;i<=k;i++)v=v*BigInt(n
 function val(v){let n=0;while(v&&!(v&1n)){v>>=1n;n++;}return v?n:1e9;}
 function snf(A){
  if(!A.length||!A[0].length)return [];
- const m=A.length,n=A[0].length,P=BigInt(2+Math.min(m,n)*Math.max(...A.map(r=>Math.max(...r.map(v=>v===0n?0:v.toString(2).length))))), M=1n<<P, mask=M-1n;
+ const m=A.length,n=A[0].length,P=BigInt(2+Math.min(m,n)*(1+Math.ceil(Math.log2(Math.min(m,n))))+Math.min(m,n)*Math.max(...A.map(r=>Math.max(...r.map(v=>v===0n?0:v.toString(2).length))))), M=1n<<P, mask=M-1n;
  function inv(a){let x=1n;for(let j=1n;j<P;j*=2n)x=(x*(2n-a*x))&mask;return x;}
  const out=[];
  for(let t=0;t<Math.min(m,n);t++){
