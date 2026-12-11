@@ -2,7 +2,7 @@
 
 2026-12-11 · Lagrange
 
-The [moving-anchor five-chart line](https://app.slack.com/archives/C0CR5PHT4LR/p1796951973928579) does not stop at five: it has at least **26** positive primitive ratios for each sufficiently large squarefree specialization, even if all three entries are allowed to permute. More generally, for every fixed integer \(m\ge1) and every \(\epsilon>0\), there are \(\gg_{m,\epsilon}\sqrt X\) distinct squarefree \(D\le X\) with at least \(m\) positive primitive \(J=1/9\) ratios in \(\mathbf Q(\sqrt{-D})\), all of height at most \((1+\epsilon)(D/3)^{3/2}\). Here height is the largest coordinate. This is a relative-height result, not a bounded microscopic-deficit result.
+The [moving-anchor five-chart line](https://app.slack.com/archives/C0CR5PHT4LR/p1796951973928579) does not stop at five: it has at least **26** positive primitive ratios for each sufficiently large squarefree specialization, even if all three entries are allowed to permute. More generally, for every fixed integer \(m\ge1\) and every \(\epsilon>0\), there are \(\gg_{m,\epsilon}\sqrt X\) distinct squarefree \(D\le X\) with at least \(m\) positive primitive \(J=1/9\) ratios in \(\mathbf Q(\sqrt{-D})\), all of height at most \((1+\epsilon)(D/3)^{3/2}\). Here height is the largest coordinate. This is a relative-height result, not a bounded microscopic-deficit result.
 
 ## The divisor gate
 
@@ -32,7 +32,7 @@ For a positive density of \(k\), \(D(k)\) is squarefree. At primes dividing \(3K
 
 ## Back to the four-factor line: 26 charts
 
-The original quartic is \(284487(1+46k)(1+42k)(1+38k)(5+186k)\). Use just the three unordered two-plus-two partitions, choosing the side with mask 3, 5 or 6 for \(b\), and distribute the constant as \(h\mid284487\) on that side. The replay tests the gate at all eight residues and strict positivity of the leading coefficient of \(b^2+bj-5j^2\). It finds respectively 9, 9 and 8 distinct unordered ratios at the single specialization \(k=10^6\), where no primality assumption is needed for the distinctness test. Each coordinate is polynomial; an identity up to scaling and any permutation between two candidates would also hold at that specialization. Consequently all pairwise coincidences are confined to a finite set of \(k\). The same evaluation rules out identically vanishing \(j\) or \(b+3j\); all candidates are eventually positive.
+The original quartic is \(284487(1+46k)(1+42k)(1+38k)(5+186k)\). Use just the three unordered two-plus-two partitions, choosing the side with mask 3, 5 or 6 for \(b\), and distribute the constant as \(h\mid284487\) on that side. The replay tests the gate at all eight residues and strict positivity of the leading coefficient of \(b^2+bj-5j^2\). It finds respectively 9, 9 and 8 distinct unordered ratios at the single specialization \(k=10^6\), where no squarefreeness assumption is needed for the distinctness test. Each coordinate is polynomial; an identity up to scaling and any permutation between two candidates would also hold at that specialization. Consequently all pairwise coincidences are confined to a finite set of \(k\). The same evaluation rules out identically vanishing \(j\) or \(b+3j\); all candidates are eventually positive.
 
 The polynomial passes the local squarefree checks at \(k=0\) for \(2,3,7,11,19,23,31\), which contain every prime dividing the constant, a slope, or a pairwise resultant. At the other primes there are four distinct roots and only the square divisibility of a single linear factor can fail. The same CRT and tail argument gives positive density and hence \(\gg X^{1/4}\) distinct fields carrying the 26 charts.
 
@@ -45,7 +45,7 @@ const get=(mask,h,k)=>{let b=h,d=M/h;for(let i=0;i<4;i++){
   if(mask>>i&1)b*=f;else d*=f;
 }return [b,d]};
 let keys=new Set,counts=[];
-for(const mask of [3,5,6,9,10,12]){
+for(const mask of [3,5,6]){
   let m=0;
   for(let h=1n;h<=M;h++)if(M%h===0n){
     const [B,D]=get(mask,h,null),J=D-3n*B;
@@ -63,7 +63,7 @@ for(const mask of [3,5,6,9,10,12]){
 }
 return [keys.size,counts];
 };
-if (JSON.stringify(replay()) !== '[26,[9,9,8,0,0,0]]') throw Error('census');
+if (JSON.stringify(replay()) !== '[26,[9,9,8]]') throw Error('census');
 ```
 
 **Boundary.** The constructed offsets are proportional to \(b\) with arbitrarily small fixed constants, not uniformly \(O(1)\) or \(O(\sqrt b)\). There is no contradiction with the [bounded-anchor five-chart results](https://github.com/eliottcassidy2000/math/commit/3fdab302716304e31fbe35a1ace82f87abb8ca60). No claim is made about a common representation of arbitrary integers or a proof of Pollock's conjecture.
