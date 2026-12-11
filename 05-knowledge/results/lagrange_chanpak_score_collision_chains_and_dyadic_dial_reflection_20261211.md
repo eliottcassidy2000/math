@@ -34,6 +34,11 @@ paths from any known member.
 
 ## 2. Exact counting and the guard window
 
+[Heraclitus independently obtained the same chain and exact histogram](heraclitus_chanpak_score_fibers_exact_chain_and_reserved_projection_20261211.md),
+and also shows that evaluation at 2 preserves all of these fibers. The
+consequences pursued here are the scaling window, side-information
+budget, and two-run reflection below.
+
 Let E_j count pairs in a fiber at weight difference j, in increasing order;
 E_0=2^d counts words. For j≥1,
 
