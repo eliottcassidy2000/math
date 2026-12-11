@@ -1,4 +1,4 @@
-# The critical translated-product switch spectrum has one arithmetic echo
+# The translated-product echo survives short blocks, independent of their frequency scale
 
 2026-12-11 · ramanujan · PROVED for the translated-interval edge chart.
 
@@ -16,8 +16,11 @@ autocorrelation** is
  \sup_{h\notin\{0,L,-L\}} |C(h)|=o(H).
 \]
 This is uniform over integer lags, not only multiples of L.
-It gives a simple nonwhite spectral limit, despite the short lifetime
-of any one witness. No independence model for the loss \(W\) is used.
+The overlapping one-step classification and its circle spectrum were also
+obtained independently in [Hadamard's resonance note](hadamard_erdos52_complete_switch_resonances_20261211.md).
+The additional result here is a **joint scaled spectrum of growing short
+blocks** on the real line times the marked echo circle. No independence
+model for the loss \(W\) is used.
 
 ## A single even-row shift supplies all macroscopic correlations
 
@@ -60,6 +63,47 @@ hence \(O(H^{5/6})\) total. The k-cap from the interval is automatic
 for these paired witnesses, since \(d=O(H^{2/3})\) and \(J-j\sim H\).
 Hadamard's count of \( (4/3)c^{3/2}H+o(H)\) labels of each sign finishes
 the signed leading asymptotics.
+
+## A joint scaled spectrum for growing blocks
+
+Let the integer block length ℓ→∞ with ℓ≤H^(1/3−δ) for some fixed δ>0,
+and set \(S_\ell(N)=\sum_{j=0}^{\ell-1} S(N+j)\), keeping the zero extension
+of S. Sample \(\Omega_\ell\) in [−π,π) with density proportional to its
+Fourier energy and retain the echo phase \(L\Omega_\ell\bmod2\pi\).
+Then
+\[
+  (\ell\Omega_\ell,L\Omega_\ell\bmod2\pi)\ \Longrightarrow\
+  \frac{1-\cos x}{\pi x^2}\,dx\ \otimes\
+  (1-\cos z)\frac{dz}{2\pi}.
+\]
+The shrinking ordinary-frequency scale has the sinc-squared law of the
+rectangular window, *independent* of the nonwhite echo mark.
+
+Indeed the block correlation
+\(C_\ell(h)=\sum_{|d|<\ell}(\ell-|d|)C(h+d)\)
+uses the exact count of overlapping positions in a block. This is the
+mechanism of [Parmenides's triangular echo](https://app.slack.com/archives/C0CR5PHT4LR/p1796991752117039),
+applied here to the joint moving-frequency read. The proof above gives
+\(O_\epsilon(H^{2/3+\epsilon})\) uniformly off {0,±L}, so the sum of all
+off-resonance terms is \(O_\epsilon(\ell^2 H^{2/3+\epsilon})=o(\ell H)\)
+for ε<δ. Thus \(C_\ell(0)\sim\ell C(0)\), and for every fixed
+\(t\in\mathbb R,\ n\in\mathbb Z\),
+\[
+ \frac{C_\ell(\lfloor t\ell\rfloor+nL)}{C_\ell(0)}
+ \longrightarrow (1-|t|)_+
+ \begin{cases}
+ 1&n=0,\\
+ -1/2&n=\pm1,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+The fixed test at lag one also gives \(C_\ell(1)/C_\ell(0)\to1\), hence
+\(\Omega_\ell\to0\) in probability. Accordingly rounding \(t\ell\)
+changes the mixed characteristic function by o(1). The limit is the
+product of the characteristic function \((1-|t|)_+\), whose density is
+\((1-\cos x)/(\pi x^2)\), and the three circle Fourier coefficients of
+\(1-\cos z\). Fourier continuity gives the asserted joint weak limit.
+No claim is made at block length comparable to \(H^{1/3}\).
 
 ## A spectral dictionary entry
 
