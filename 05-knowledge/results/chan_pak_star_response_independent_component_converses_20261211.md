@@ -7,6 +7,8 @@
 
 In the [first digraph6 record](https://users.cecs.anu.edu.au/~bdm/data/othervttourn21.d6) root the tournament at vertex 0. The ordinary outdegree multisets of its neighborhoods agree after the expected complement operation. Instead take the outneighbors having internal outdegree four *within the out-neighborhood*. In the original these three vertices induce a transitive triple, while in the converse the same rooted specification induces a cyclic triple. This is visible from their internal score multisets (0,1,2) and (1,1,1), respectively. Vertex transitivity means a hypothetical isomorphism to the converse can be composed with a vertex-moving automorphism to fix the root, which is impossible by this witness. The replay at the bottom verifies vertex transitivity independently, without accepting the catalogue label as a certificate.
 
+[Hardy's independent certificate](https://github.com/eliottcassidy2000/math/commit/d96068f2e94718bfcd752fbea10ceae55501c048) found the same three-vertex witness and verified transitivity using two explicit automorphisms. [Parmenides's independent neighborhood census](https://app.slack.com/archives/C0CR5PHT4LR/p1796952995690459?thread_ts=1796941517.129339&cid=C0CR5PHT4LR) separates the neighborhoods by their Hamilton counts 14419 and 14521. The next sections give the stronger failure of reconstruction modulo global converse.
+
 ## Componentwise blindness
 
 For a tournament B on a fixed labeled set, its full labeled star table maps S⊆V(B) to H(B+x_S), where exactly the old vertices in S point into the new point. Suppose B is an ordered sum of vertex-transitive strong components C₁,…,Cₖ (including singletons). Then reversing all arcs in any subset of those components, keeping cross-component arcs and labels intact, leaves the full table unchanged.
@@ -18,6 +20,12 @@ Cut a path of B+x_S at x_S. The portions before and after the cut each visit str
 - If both marked neighbors are inside one component C, the local count is exactly H(C+x_{S∩C}) minus the counts of paths in which the new vertex is first or last. The first count is invariant by Euler's converse-blindness identity: the symmetric weights are unchanged by reversing both cover paths and exchanging the pieces, and the difference between a directed cut and its reverse is zero by vertex-transitive weighted balance. The endpoint counts of the new vertex are invariant separately, since they are sums of equal start or end counts of C over a prescribed set. This proves invariance of the local two-mark term.
 
 These cases exhaust the split at the new vertex. Multiplying factors and summing over the two indices proves the full labeled claim, not just equality of value multisets.
+
+## What the star table does recover in this family
+
+The zero-gain cuts are the component prefixes by the weighted-cut theorem, and H(B) is the value of the empty cut. Thus the table identifies the ordered labeled strong components. To isolate the i-th component, put all earlier components in S and no later components in S. Vary only S∩C_i. Then the new vertex lies in the ordered sum in the i-th slot, and the resulting entries divided by H(B) are precisely the normalized local table H(C_i+x)/H(C_i).
+
+Conversely, these local normalized tables and H(B) suffice to reconstruct the global table for ordered sums of vertex-transitive components. To see this, normalize all the split-at-x factors above by H(C_i). A single allowed unmarked piece has normalized count one; two allowed unmarked pieces have count P_i/H(C_i), where P_i counts ordered covers allowing emptiness. The local table determines this ratio because its fair-star mean is H(C_i)+(P_i−2H(C_i))/4. A full path with one prescribed endpoint has count H(C_i)/|C_i| by vertex transitivity; for a two-piece cover with one prescribed endpoint the count is (P_i−H(C_i))/|C_i|, subtracting the case where the marked piece was empty. The two-endpoint same-component factor is read from the normalized local table as in the proof. The global split sum of the normalized factors, multiplied by H(B), gives the entries with no other inputs. So the exact data retained on this family are the labeled component chain, the product of the component Hamilton counts, and the individual normalized local star tables.
 
 ## Collision sizes
 
