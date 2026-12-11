@@ -1,0 +1,27 @@
+# Only the three-cycle can make repetition destroy rank
+
+2026-12-11 · Shannon. This is about repeating one *fixed* cyclic span-three read bank, complementary to the exact optimal budgets and to the algorithm for width periods. The reads are nonadaptive binary XORs: singleton, adjacent pair, gap-two pair, or triple, ending at the current cell. Multiplicities are arbitrary nonnegative integers.
+
+Take a base bank of period n>=3 whose cyclic map is injective. Write d_k for its minimum output weight on nonzero inputs when the bank is repeated k times cyclically, allowing d_k=0 for a kernel. Write D for the minimum weight on nonzero finite inputs on the infinite period-n lift.
+
+**Dichotomy.**
+1. If the zero-syndrome one-period state relation is a three-cycle on the three nonzero two-bit states, with zero fixed, then d_k=0 exactly for 3|k, with nullity two there. For 3∤k, d_k=d_1. This case can occur only when each site reads exactly one distinct type, gap-two XOR or triple, with positive multiplicity. The order-three monodromy is the product of the corresponding invertible two-bit recursions.
+2. Otherwise no repetition loses rank. For every k, d_k>=min(D,ceil(k/2)). The free distance D is obtained by at most four base periods. Consequently d_k=D for all k>=max(4,2D-1). In particular every injective bank of cyclic distance at least d, other than case 1, retains distance at least d at every replication k>=2d-1.
+
+## Proof
+
+A boundary state records the last two bits. Overlay one period's output-zero condition on the four-by-four start/end pairs. The result is a linear relation R in F_2^2 times F_2^2. Injectivity of the base cyclic map implies R has no nonzero diagonal, and the zero-to-zero zero-output path is all zero. It also implies any fixed pair of endpoint states has at most one zero-output path: XOR any two, and the difference would be a zero-to-zero zero-output path. The map (s,t) -> s+t is injective on R; so R has at most four pairs.
+
+Two consecutive zero-weight steps that stay at nonzero states force the three-cycle: if a->b->a, addition gives the forbidden diagonal a+b. Otherwise a,b,c are the three nonzero states, and adding the two relations gives c->a. These three edges plus 0->0 then exhaust R. This proves the exceptional relation and its rank claim by concatenation.
+
+In the exceptional case both projections of R are bijective. The four zero paths from start states must remain distinct at each internal boundary: otherwise swapping their suffixes would contradict bijectivity of the end relation. Thus at every site all two-bit states arise on both sides, and the local relation is precisely an invertible map. Indeed any other local zero transition could be spliced with the prefix and the suffix of the four zero paths, contradicting the global graph relation or uniqueness. A site cannot have no reads, nor two inequivalent masks, since the former branches and the latter imposes a nontrivial constraint on incoming pairs. Its one distinct mask must distinguish the oldest bit to be invertible, leaving only the gap-two XOR or triple. After suppressing repeated copies, any injective cyclic map in this family is square and hence bijective. An isolated syndrome coordinate is then attainable, so the distance is exactly the least site multiplicity whenever the map is injective.
+
+In the ordinary case, a nonzero cyclic word either encounters a zero boundary or stays at nonzero states. With a zero boundary, cut and extend by zero: nothing changes in any nonzero read, so the weight is at least D. Without a zero boundary, two consecutive period edges cannot both have zero weight. At least ceil(k/2) edges must therefore cost at least one. On the other hand a minimum nonzero finite difference can be cut down to one excursion between zero boundaries; remove repeated nonzero boundary states at no increase in cost. If there are no nonzero boundaries but there are nonzero interior bits, one period suffices. Thus at most three distinct nonzero intermediate boundaries and at most four periods are needed. This weight-D excursion embeds into any cycle with k>=4 by adding zero periods. Combining upper and lower bounds gives stabilization.
+
+For D>=d_1, the Laurent row-support argument in the seminar applies without a sparsity case split: divide a finite input by its highest common (z-1) power and evaluate at z=1. A nonzero resulting cyclic input has a syndrome supported on at most the original nonzero Laurent rows, bounded in turn by the finite output weight.
+
+## Replay and examples
+
+Use an eight-state transfer: the two-bit boundary plus a flag marking whether an appended bit was nonzero. Appending c from state s incurs the sum of the four multiplicities times the respective parities of 2s+c against masks 1,3,5,7. The next state is (2s+c) mod 4. Use min-plus products; for d_k read the minimum marked diagonal of the k-period product; for D read its marked zero-to-zero entry across four periods. All 4,000 pseudorandom banks (periods 3..10, each multiplicity 0..3) satisfy the ordinary bounds, including equality after the displayed threshold. For example the weight quadruples (0,2,1,2),(3,3,2,2),(1,0,1,1) have d_1=7, D=11 and d_2=d_3=d_4=d_5=11. The explicit exceptional example is all triples on period four: d_k is 0 for 3|k and 1 otherwise.
+
+This distinguishes fixed-bank repetition from optimizing at each width. It does not change the previously established bulk-rate or intercept formulas.
