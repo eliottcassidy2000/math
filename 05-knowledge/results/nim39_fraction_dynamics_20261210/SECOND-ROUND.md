@@ -28,7 +28,7 @@ All successful planes whose directions separate at some bit cut, on either side 
 
 | Predictions | Outcome |
 |---|---|
-| 1, native 24-bit forecast | See the [complete native holdout](RANDOM-TREE.md#the-complete-native-24-bit-holdout). |
+| 1, native 24-bit forecast | **FINITE-EXACT.** Centered increment 0.65717446, odd share 44.5009%. Both frozen clauses held. See the [complete native holdout](RANDOM-TREE.md#the-complete-native-24-bit-holdout). |
 | 2, finite-edit contribution below 3.5 | **OPEN.** The connected-correlation identity identifies exactly which extra term is needed. The present lower bound gives no upper tail. |
 | 3, joint largest valuations reveal extra information | **REFUTED** in the proposed coordinates. On a passing plane the isometry preserves all six named valuations, including their maximum. The joint law is diagonal and adds nothing to its marginal. |
 | 4 and 10, competing shell exceeds total margin | **FINITE-EXACT.** At width nine $z=2$ beats $z=3$ by 185,280 triples (7,567,808 to 7,382,528) but loses the valuation-one shell by 317,440 (1,244,416 to 1,561,856). Both use scale nine. |

@@ -162,3 +162,18 @@ $$
    \liminf_{h\to\infty} E_h(2^i+2^j)/h \ge 6\,2^{-i-j}>0 .
 $$
 Use the two orientations $v=1+2^i,1+2^j$ of the same pair of atoms. An error containing bit zero or one is impossible because $Q_2$ is the identity. This gives an exact qualitative boundary for all targets of Hamming weight one or two: each allowed single error has a bounded normalized count, while **every allowed double error** has a linearly growing lower bound. For the smallest double error, $s=12$, the explicit bound is $3/16$. [Exact adjacent two-flip law](TWO-FLIPS.md#what-19-and-61-do)
+
+### A renewal process inside the actual output XOR
+
+**PROVED.** On a Haar raw XOR-zero quartet for any one repeated Collatz affine section, the output XOR has infinitely many set bits almost surely. If $T_j$ is the one-based position of its $j$th set bit, the waiting times $T_{2j}-T_{2j-1}$ are independent, identically distributed geometric random variables with parameter $1/2$ on $1,2,\ldots$. Each is independent of the syndrome history up to $T_{2j-1}$.
+
+For the first assertion, each finite syndrome $s$ satisfies $\Pr(D_h=s)\le\Pr(D_h=0)$. Indeed, for every output Walsh character $\chi$ the characteristic function $\mathbb E\chi(D_h)$ is the sum of the fourth powers of the normalized Walsh coefficients of $\chi\circ F_h$, by the raw XOR relation. These values are nonnegative, so Fourier inversion is maximal at zero. Uniform affine survival decay then makes every specific eventually zero infinite word have probability zero. Their set is countable. The odd-weight fair-bit theorem now applies after every almost surely finite odd-numbered arrival, and remains in force through every further zero bit. Conditional on any such prefix the waiting time has law $\Pr(G=k)=2^{-k}$. Iterating at these stopping times proves independence.
+
+Consequently, for $2m\le h$,
+$$
+ \Pr(\operatorname{wt}(D_h)\ge2m)
+  \le \Pr[\mathrm{Bin}(h-m,1/2)\ge m] .
+$$
+Indeed $T_{2m}$ spends at least $m$ steps acquiring the odd-numbered arrivals, plus the sum of $m$ independent geometric waiting times. For the native map the first two output bits are always zero, so one may use $h-2$ as the available length. In particular the upper density of errors is almost surely at most $2/3$ by the strong law for the independent gaps. The even-weight portions of the process retain the unknown waiting law before the first error.
+
+**CONDITIONAL spatial prediction.** If $E_h/h\to c>0$, then, conditional on seeing exactly one output error by width $h$, its position divided by $h$ converges in law to the distribution on $[0,1]$ with cumulative function $t^2$. Indeed the exact conditional distribution through position $k$ is $\sum_{j\le k}M_j/\sum_{j\le h}M_j$. Both sums grow as $c$ times the square of their upper endpoint divided by two. This tests the *shape* of a proposed linear regime; the coefficient $11/3$ cancels from this conditional statistic.

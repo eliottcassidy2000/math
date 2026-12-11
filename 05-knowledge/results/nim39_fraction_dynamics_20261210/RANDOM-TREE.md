@@ -82,6 +82,7 @@ For each fixed $d$ of valuation $k$, write the other direction as $e=x\oplus y$.
 | 21 | 291,563,760,471,488 | 66.293924 | 6.293922 |
 | 22 | 1,230,547,687,321,792 | 69.948538 | 6.948537 |
 | 23 | 5,179,280,452,511,936 | 73.602002 | 7.602002 |
+| 24 | 21,746,524,840,156,864 | 77.259176 | 8.259176 |
 
 The ordinary difference-valuation census through 16 bits also gives a first answer about the source of excess. At $h=16$, odd differences contribute $1.39377$ above the Haar expectation, out of a total excess of $3.03551$. Valuations $k=3,4,5,6$ contribute $0.4110,0.3579,0.2705,0.1890$, respectively. Between depths 10 and 16 the odd-difference contribution rises from $-0.1670$ to $1.3938$. Thus the observed drift already involves several scales. This finite decomposition leaves open which scales contribute to a limiting slope.
 
@@ -129,3 +130,15 @@ c++ -O3 -std=c++17 -pthread sibling_strata.cpp -o /tmp/cc-sibling-strata
 xcrun clang++ -O3 -std=c++17 -fobjc-arc -framework Metal -framework Foundation metal_strata.mm -o /tmp/cc-metal-strata
 /tmp/cc-metal-strata 23 11
 ```
+
+## The complete native 24-bit holdout
+
+**FINITE-EXACT.** Among all $2^{72}$ ordered triples there were **21,746,524,840,156,864** successes. The normalized energy was 77.2591762660 and its last increment was 3.6571742261. The centered increment was **0.6571744645** against the frozen interval $(0.62,0.68)$. Odd input differences contributed 3.6754089810 of the total excess 8.2591760276, a share of **44.500916%** against $(43,46)$ percent. Both frozen clauses held. [Pre-pull prediction](SECOND-BLIND-PREDICTIONS.md)
+
+The previously predicted second and third strata from the top agree independently with the full census, at 281,475,005,183,552 and 281,475,192,849,280. The top stratum and zero direction each contribute $4^{24}$. Adding the zero direction to all strata gives the full total. The census used the Metal implementation, compiled as above and run as `/tmp/cc-metal-strata 24 12`. The SHA-256 of its complete output line including the newline is `943a513fd60b304fb62b5c71db11bd53ac3d478d9def4999427633a2fc43a066`. The strata below run from odd direction upwards.
+
+```text
+7789935098381312 3603892471051520 1847634285283072 1210898402808064 808803467288832 588863196201984 460465510721024 392712617397760 348464852278016 325259067633920 313286988027648 306706955267072 302897043295232 300826193000448 298192588356608 294955203014144 291511543821312 287582904829440 284313518275840 281947415854080 281475365915392 281475192849280 281475005183552 281474976710656
+```
+
+The exact normalized count of the fixed single output error $2^{23}$ is 307620605936541/4398046511104 at every width from 24 on. Summing the single-error identity gives $2^{24}\Pr[\operatorname{wt}(D_{24})=1]/24^2=1.2620233704$. Conditional on exactly one wrong bit, it lies in the first twelve positions with probability 0.1761281016. These values can be compared with the conjectured $11/6$ and the conditional limit $1/4$, respectively. Reproduce the low-width totals with `section_search --ordinary 1 15`, followed by the high-width totals in this table. The sibling identity gives $E_{23}(Q(3x+2))=69.3822491381$ using the complete odd stratum. [One-error identities](RATIONAL-DOMINANCE-TENSOR.md) · [Sibling identity](SIBLING-ENERGY.md)
