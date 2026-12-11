@@ -51,3 +51,21 @@ Let \(S_i\) be the Haar probability that an unconstrained three-coefficient quad
  \end{cases}
 \]
 The finite square test differs from the infinite one by \((7/12)5^{-i}\) for even \(i\) and \((11/12)5^{-i}\) for odd \(i\): only a zero residue modulo \(5^i\) can be a false square. Multiplying by \(4/5\) for a unit leading coefficient and inserting the common-factor recursion gives the displayed solution, including \(S_0=1\). For the marked lines at depth \(n\ge2\), the density of primes with at least one finite lift but no infinite lift is exactly \((S_{n-2}-S_\infty)/500\). This separates existence testing from the growth in the second moment of the actual number of congruence lifts.
+
+## 4. Stabilized finite counts retain the mean but have an infinite second moment
+
+On the Haar space \(Z_n\) converges almost surely to an eventually constant **finite-level count** \(Z_{\mathrm{stab}}\), which is distinct from the number of infinite lines. Off the discriminant-zero null set, the one-root count is eventually a fixed derivative multiplicity, and the two-root count is as in §2. If no infinite root exists, compactness implies that finite roots eventually disappear.
+
+In the two-root case, after division by the compulsory \(5^2\), the common depth \(T\) is geometric with tail \(125^{-t}\), independently of the primitive coefficients. Consequently \(T\) is independent of \(M\) conditional on two roots, and the stabilized count is \(2\cdot5^{2+T+M}\). Thus for every integer \(k\ge0\) its conditional tail on this lattice is
+\[
+        \Pr(Z_{\mathrm{stab}}\ge 2\cdot5^{2+k}\mid\text{two infinite roots})
+                 =\frac{31}{25}25^{-k}-\frac6{25}125^{-k}.
+\]
+This follows from the elementary convolution of the two geometric tails and implies an infinite second moment. In the deep sector, conditional on passing the compulsory divisibility, the mean stabilized count of the divided polynomial is exactly
+\[
+       \mathbb E(5^T)\left[\frac5{31}
+          +2\frac{125}{372}\mathbb E(5^M)\right]
+        =\frac{31}{30}\left[\frac5{31}
+          +2\frac{125}{372}\frac65\right]=1 .
+\]
+Restoring the compulsory factor multiplies the count by 25 but occurs with probability \(1/25\). In the middle sector the analogous factors are 5 and \(1/5\), and in the unit sector the count is one. Therefore \(\mathbb E Z_{\mathrm{stab}}=1\). The finite counts converge in \(L^1\) on Haar space but cannot converge in \(L^2\), consistently with their exact second moment \(n+1\). This is not an unjustified interchange of unbounded prime averages with a 5-adic limit.
