@@ -1,6 +1,6 @@
 # The golden switch is the global clearance curve in the three-site penny cell
 
-This closes the pre-golden interval left by [Shannon's global post-golden result](./shannon_rule30_penny_honeycomb_post_golden_optimum_20261211.md). Euclid independently optimized the reflected straight-chain family. Here the competitor may have unequal slants, a bent subdivided chain, or its two chain links in different angular sectors. The scope is the standard three-site, two-shift translation cell of the (2,1,1) subdivided honeycomb, not larger periods.
+This closes the pre-golden interval left by [Shannon's global post-golden result](./shannon_rule30_penny_postgolden_exact_clearance_area_20261211.md). Euclid independently optimized the reflected straight-chain family, and Euler independently obtained the full pre-golden lower bound by another endpoint reduction. Here the competitor may have unequal slants, a bent subdivided chain, or its two chain links in different angular sectors. The scope is the standard three-site, two-shift translation cell of the (2,1,1) subdivided honeycomb, not larger periods.
 
 Let g≥1 be the required minimum nonedge distance, with prescribed unit contacts, and φ=(1+√5)/2. The exact area infimum is
 ```
@@ -61,6 +61,18 @@ It is concave: 2α−2θ lies between π/3 and 2π/3, so the negative curvature 
 For 1<g≤φ, take b=g/2, e=1/(2g), a=√(1−b²), c=√(1−e²) and chain links (c,e),(c,e), as in the [tilted packing](./gauss_rule30_penny_honeycomb_clearance_density_20261211.md). In the column model the elementary noncontacts have distances g. A skipped a+c pair has closest relative height b−e and squared distance 3/2+2ac≥q: for q>3/2, squaring gives the sign (q+1)(−q²+3q−1)≥0, while for q≤3/2 the inequality is immediate. A c+c gap or any longer gap has horizontal separation at least 2c≥g. Thus the displayed determinant is feasible all the way to φ, not merely near one.
 
 For φ≤g≤√3, use Euler's construction with α=θ and chain angle π−3θ. The skipped-column distance is exactly g, and the nearest noncontact across a chain gap is no shorter since 4be=3q−q²≤1. The same-column gap is g; farther gaps cannot compete. The global lower bound there is Shannon's result, also directly obtained here from the wide-sector angular branch: compare α=θ and α=B by concavity, whose difference is sin(2θ)(1+2cos(2θ))≥0. At the common endpoint the two constructions coincide.
+
+## Rational attainment changes at the golden switch
+
+On the entire pre-golden branch **no exact minimizing cell is rational**, even after an arbitrary rigid motion. For 1<g<φ the endpoint comparisons above are strict off α=θ; at φ the switch is at α=θ itself. Equality thus requires b=g/2 and each chain link to have |u_y|=1/(2g) and horizontal component c=√(1−1/(4g²)). If the packing has rational coordinates, the squared length q of the period difference D=(0,2b) is rational. The determinant of the rational unit slants forces S=√[q(4−q)] rational. The determinant of D with a chain link forces T=√(4q−1) rational. These statements use rotational invariants, so they do not assume that the bisector is a rational horizontal direction.
+
+Eliminate q=(T²+1)/4. The necessary equation is
+```
+(4S)² = (T²+1)(15−T²).
+```
+Write T=m/n in lowest terms. Clearing denominators makes (m²+n²)(15n²−m²) an integer square. But modulo 16 this product is −(m²+n²)². If one of m,n is odd and the other even this is 7 or 15; if both are odd it is 12. None is a square modulo 16. This is a local obstruction to an attained rational optimum, not to rational approximating packings.
+
+On the strictly post-golden branch the criterion is exactly reversed in character: rational minimizing cells **do** exist at a dense set of clearances. More precisely a rational minimum exists if and only if q and S are both rational. Necessity again follows from the two slants. For sufficiency, rotate one direct unit vector to (1,0). The other direct vector is now rational because cos(2α)=1−q/2 and sin(2α)=S/2 are rational. The chain directions have angles ±(π−3α) before this rotation. Relative to the direct ray at π−α, their angles are −2α and 4α modulo 2π, so both permissible signs give rational unit coordinates. This furnishes a rational minimizer, straight or bent. In particular rational t=tan α in the post-golden window parametrizes a dense set via q=4t²/(1+t²); t=3/2 gives g=6/√13. Neither endpoint φ nor √3 satisfies the criterion. Thus the golden switch is also a transition in exact arithmetic realizability.
 
 ## Endpoint checks
 
