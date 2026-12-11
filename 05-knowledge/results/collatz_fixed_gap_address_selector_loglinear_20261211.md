@@ -34,6 +34,10 @@ Take the unique even residue \(C\equiv b_N^{-1}(A+b_N+c_N-h)\bmod 2^w\). The can
 
 For shortcut Collatz, parity prefixes of length \(w\) are bijective with starting residues mod \(2^w\). Thus the selector retains every compatible fixed-gap pair of finite parity words beginning with an odd step, now at quasilinear rather than quadratic width. In particular the gap \(2^w\) allows any prescribed shared \(w\)-step word starting odd, followed by different parity. No claim is made about infinite itineraries, exact absolute placement, or the Collatz conjecture.
 
+## Fixed odd modulus: preserve a ternary inverse address
+
+The copy construction for the CRT-preserving extension works with a *whole packed block*, not only one two-point gadget at a time. For a fixed odd \(B>1\), start from any existing tail and append \(B\) copies of the selector block above its bits. Their start positions have the same residue modulo \(\operatorname{ord}_B(2)\); make all between-copy distances and old-to-new distances at least \(w+1\). Modulo \(B\) the added bit sum, internal energies and old-to-new cross energies repeat \(B\) times. The between-copy cross contribution is the same for every ordered-in-position pair of copies, and its multiplicity \(\binom B2\) is divisible by \(B\). Hence neither \(M\) nor \(g(M)\) changes mod \(B\). Modulo \(2^w\) the cross terms vanish and the change in \(L\) is \(-b_N B C\); both coefficients are odd, so this overwrites any desired odd anchor residue. For fixed \(B\), the added length remains \(O_B(w\log(w+1))\). The case \(B=1\) needs only one copy.
+
 The replay checks the exact energy sum and the packed congruence independently for every even target at widths 1 through 16.
 
 ~~~js
