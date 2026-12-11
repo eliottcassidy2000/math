@@ -2,7 +2,7 @@
 
 [Nemenyi's seven-tick controller](rule30_sparse_adaptive_probe_latch_exact_frontier_20261211.md) latches the six-cell adversarial-right crop with two pulses and five moving one-bit reads. I independently matched that optimum, then separated *adaptive pulse decisions* from *adaptive choice of which site to read*.
 
-**A preassigned list of read sites cannot latch at tick 7 on the six-cell crop, even if it reads at all seven ticks.** The pulse controller in this lower bound has unrestricted feedback from those reads, up to two pulses. In fact no preassigned five-read schedule latches by tick 8 either. Where the information is read matters, not just how many bits arrive or whether subsequent pulses can use them.
+**A preassigned list of read sites cannot latch at tick 7 on the six-cell crop, even if it reads at all seven ticks.** The pulse controller in this lower bound has unrestricted feedback from those reads, up to two pulses. In fact no preassigned five-read schedule latches by tick 8 either. The feedback requirement already appears at the fifth sampling tick: the only preassigned four-tap prefix that can still win with fully adaptive later sites is 2,4,6,3, and it has no preassigned fifth tap that can still win. Where the information is read matters, not just how many bits arrive or whether subsequent pulses can use them.
 
 The computation also gives the smaller-crop frontier with at most two pulses and at most one read per tick:
 
@@ -83,7 +83,27 @@ function setup(w, fixed=-1){
  build(0,q,0);
  return {calls,tries,found:found===null?null:Array.from({length:h},(_,j)=>(found>>>(j*3))&7),memo:M.size};
 }
-return {get:(h,p,r)=>win(all,h,p,r),policy:(h,p,r)=>policy(all,h,p,r),staticFind};
+function prefixes(h,p,L){
+ let ok=[],r=[];
+ const memoP=new Map;
+ function go(S,t,P,C,d){
+  if(!S||!(S&~good))return 1;
+  if(!d)return win(S,t,P,t);
+  if(!t||(S&~full[t][P])!==0n)return 0;
+  if(!P)return 1;
+  const k=((((S<<4n|BigInt(t))<<2n|BigInt(P))<<4n|BigInt(d))<<21n)|BigInt(C);
+  if(memoP.has(k))return memoP.get(k);
+  const i=(C&7)-1,nc=C>>>3;
+  const act=A=>!A||go(nxt(A,0),t-1,P,nc,d-1)||go(nxt(A,1),t-1,P-1,nc,d-1);
+  const ans=act(S&one[i])&&act(S&~one[i]);memoP.set(k,ans);return ans;
+ }
+ function walk(d,C){
+   if(d===L){if(go(all,h,p,C,L))ok.push(Array.from({length:L},(_,j)=>C>>>(3*j)&7));return;}
+   for(let i=1;i<=w;i++)walk(d+1,C|(i<<(3*d)));
+ }
+ walk(0,0);return ok;
+}
+return {get:(h,p,r)=>win(all,h,p,r),policy:(h,p,r)=>policy(all,h,p,r),staticFind,prefixes};
 }
 // Independent cell-by-cell policy execution.
 function verify(P,w,T,R,C){
@@ -120,5 +140,9 @@ for(let panel=1;panel<32;panel++){
  if(size<=2)check(setup(5,panel).get(8,2,4)===(panel===12?1:0),"width-five panel");
 }
 verify(setup(5,12).policy(8,2,4),5,8,4,2);
-console.log({s,at8});
+const counts=[];
+for(let j=1;j<=5;j++)counts.push(a.prefixes(7,2,j).length);
+check(JSON.stringify(counts)==="[6,17,10,1,0]","fixed-prefix counts");
+check(JSON.stringify(a.prefixes(7,2,4))==="[[2,4,6,3]]","unique fixed prefix");
+console.log({s,at8,counts});
 ~~~
