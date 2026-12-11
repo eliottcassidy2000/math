@@ -26,3 +26,21 @@ $$
                  \frac1t+\frac{r(t-r)}{N^2t}.
 $$
 Average over the independent $h$-bit pair $(x,y=x\oplus u)$. Surviving pairs have $x=y\bmod t$ and the residue bins contain $\lfloor N/t\rfloor$ or one more point. Summing their squares gives the formula. For irrational slope the mean is $1/N$, coming from the identity row only. Thus the limiting row profile recovers the entire prime-to-three denominator even for a section whose translation and individual numerator are unknown. The exponent of three is invisible to this statistic.
+
+## The rational maximizing section edits only a finite part of a typical native history
+
+**PROVED using the qualitative and quantitative affine absorption theorems.** For two odd affine codings $F(x)=Q(ax+b)$ and $F'(x)=Q(a'x+b')$, fix an integer $n$. The output words $F(X)$ and $F'(X+n)$ differ in finitely many bits with probability either zero or one. It is one precisely when
+$$
+               a'/a=3^j\ (j\in\mathbb Z),\qquad
+               a'n+b'-3^j b\in\mathbb Z[1/3].
+$$
+For fixed sections the allowed integer shifts form the empty set or a coset of the subgroup in the preceding theorem for slope $a'$. Indeed after passing to the Haar variable $Y=aX+b$ the other start is $(a'/a)Y+e$. Equality at a common finite time forces the affine slopes to agree unless $Y$ is one of countably many exceptional points. This gives both displayed necessities. Conversely the full triadic-offset absorption theorem applies. This is the equal-time part of the repository's affine orbit relation. In terms of the parity code, the orbits of $Y\mapsto3^jY+e$ with triadic $e$ are precisely the finite binary-edit classes on a common conull set. The affine group is $\mathbb Z[1/3]\rtimes\mathbb Z=\mathrm{BS}(1,3)$. A fixed affine map outside that group gives an infinite output edit almost surely. [THM-4581, statements 3′ and 6(b)](../../../01-canon/theorems/THM-4581-haar-coalescence-affinely-related-collatz-orbits-merge-almost-surely.md)
+
+For the section $Q((x-2)/9)$ that wins the unrestricted finite energy at widths 9–13, put $j=-2,e=-2/9$. At almost every common raw input, its complete output and $Q(x)$ differ at a **finite even number of bits**. Exactly two more of those bits are ones in the rational output. If $H$ is the number of discrepant bits and $L$ is one plus the location of the last discrepancy, then
+$$
+                \Pr(H>m)\asymp m^{-1/2},
+                \qquad \Pr(L>m)\asymp m^{-1/2}.
+$$
+In particular both are finite almost surely and have infinite mean. The distinction between this pointwise coupling and a finite four-input energy comparison is visible in the same maximizing section. [Complete finite census](SECTION-SEARCH.md) · [Quantitative affine merge time](AFFINE-MERGE-TIME.md)
+
+For the proof the remaining affine slope exponent after $k$ steps is $j+g'_k-g_k$, where $g'_k,g_k$ count the two odd steps along their respective histories. It is zero when the orbits meet. Unequal slopes producing equality at a single point over some fixed cylinders have total probability zero. Thus $g'-g=2$ at merging, and the two words agree thereafter. Their parity bits immediately before their first meeting must differ because $T$ is injective on each parity class. Hence $L$ is the absorption time whose upper and lower tails were proved for this canonical starting offset. In particular $H\le L$ gives the upper tail of $H$. Before the exponent first reaches zero, every mismatched bit is one jump of its absolute value, and every such jump corresponds to a mismatched bit. The embedded jump chain is the ordinary symmetric walk from two up to its first visit to zero. Its first-passage tail is of order $m^{-1/2}$ by the reflection principle. The full edit count dominates that many jumps, giving the lower bound for $H$.
