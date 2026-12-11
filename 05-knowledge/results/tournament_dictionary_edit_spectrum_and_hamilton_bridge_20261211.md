@@ -6,6 +6,8 @@
 
 This opens a cumulative dictionary: state the objects, the operation, the preserved data, and a test for what is lost. Here A000568 counts **ordinary unlabeled tournaments**; in the merged space a tournament and its converse also represent one point. The **edit quotient** (one arc flip) is not the **Hamilton metagraph** (reverse the arcs of a directed Hamilton path). The two have different operators even when they use the same nodes.
 
+**Marked spectral attachment entry:** [Physical sign-observer banks](tournament_dictionary_spectral_arc_sign_observer_banks_20261211.md) use a reversed new arc to recover each nonzero frequency block; a possible antipodal kernel pair needs one named bit. These marked extensions are not the unmarked edit quotient below.
+
 ## Exact spectrum of the edit quotient
 
 **Proved.** For \(n\ge3\), let \(M=\binom n2\). From a tournament, flip each of its \(M\) edges with multiplicity one and project to the quotient. Keep loops and multiplicities; this is the lumped cube operator, not adjacency of the simplified quotient. The ordinary and merged spectra admit the same signed Burnside formula, with odd-index eigenspaces discarded in the merged case. In both cases the top adjacency eigenvalue is \(M\), the next is \(M-4\) with multiplicity one, and the bottom is \(-M+2\lfloor n/2\rfloor\) with multiplicity one.
