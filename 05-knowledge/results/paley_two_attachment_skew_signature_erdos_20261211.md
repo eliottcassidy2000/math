@@ -71,6 +71,10 @@ Requiring full ordered-root equality **after a cyclic alignment** leaves only 16
 
 For both pairs the same prime strong six-slot quotient (code 10 below) detects three outside vertices. At 163 the counts are 3291 versus 3299, or 5958 versus 5970 after folding with its converse. At 239 the counts are 8712 versus 8728, or 19050 versus 19098 folded. The prime quotient and mark-preserving block recognition give the same \(3d+3\) directed amplifier mechanism as the Paley(59) result, now on nonisomorphic elliptic curves in a single signed-trace class. The folded gap works for a self-converse strong input witness; no iteration with a self-converse output witness is claimed. This is a finite-field transport between marked tournament and elliptic observables, not an absolute shtuka or a Roth proof.
 
+## 5. A precise obstruction to reading a Roth progression
+
+At \(p=131\), the cyclic \(R=(0,1,2)\) is a three-term arithmetic progression. The cyclic \(R'=(0,1,10)\) is not: none of its points is the midpoint of the other two modulo 131. Nevertheless both have \(\tau=0\) and \(s=0\), with ordered vectors \((-96,192,-96)\) and \((-32,-32,64)\) and \(j=25,28\), respectively. Their entire unnamed directed two-attachment decks agree, and so do their converse folds. The replay verifies the two tables directly. Thus neither the elliptic zeta function nor even the full unnamed two-attachment read can identify a marked 3-term progression in the Paley encoding. The ordered-root block does distinguish this example. A Roth transfer needs more than those unnamed reads; this does not rule out methods retaining order or using richer data.
+
 ## Replay (Node.js)
 
 The character-sum census is independent of the direct orbit counts on the listed controls. The last part verifies the strong prime witness and its folded partner by the actual three-attachment deck.
@@ -145,10 +149,10 @@ function orbitDeck(p,l,fold){
  }
  return a.join(",");
 }
-for(const [p,l,k,eq] of [[31,6,17,false],[103,5,24,true],[127,10,45,true],[163,5,7,true],[239,13,114,true]]){
+for(const [p,l,k,eq] of [[31,6,17,false],[103,5,24,true],[127,10,45,true],[131,2,10,true],[163,5,7,true],[239,13,114,true]]){
  for(const f of [false,true])if((orbitDeck(p,l,f)===orbitDeck(p,k,f))!==eq)throw Error("direct orbit census");
 }
-console.log("10 direct orbit controls");
+console.log("12 direct orbit controls");
 function sig3(p,l){
  const existing=new Uint8Array(p);for(let i=1;i<p;i++)existing[i*i%p]=1;
  const X=Array.from({length:p},(_,i)=>i).filter(x=>x!==0&&x!==1&&x!==l);
