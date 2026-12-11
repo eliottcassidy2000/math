@@ -41,6 +41,10 @@ Write s<t for the swap positions and u<v for the same-sign pair. Equality is pre
 
 This reduces a short-cycle search to balanced addresses, and a minimal single-rail square to two nested reflected pairs and an explicit neighbor/occupancy test. None of these necessary tests asserts that a square passes the full count equalities, or rules out longer cycles.
 
+## Concurrent strengthening: minimum support five or six
+
+[Lagrange's two-flip exclusion](https://github.com/eliottcassidy2000/math/commit/879d5f6f58a0d193a3540fd99608a0f526381e2b) is independent of the graph argument and rules out Hamming distance two for every fixed guard. With it, each axis of a same-rail square has at least three flips, so that square needs at least six varying coordinates. In a mixed square the axis comparing words within their own rails has at least three flips, and the preceding same-suffix argument still requires at least two on the other axis. Thus every mixed square needs at least five varying coordinates. The four-coordinate reflection calculation isolates the algebraic condition even before importing the two-flip exclusion, which rules out that exact case entirely.
+
 ## Exact replay
 
 983,041 single-flip tests, 32,767 same-suffix cross-rail comparisons, and 491,400 signed-distance checks for reflection.
