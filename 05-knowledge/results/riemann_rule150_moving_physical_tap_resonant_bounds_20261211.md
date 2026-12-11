@@ -7,7 +7,7 @@ Write \(B=2^k\), \(T_0=3B/2\), the optimum for an arbitrary XOR mask. For the be
  T_0+\left\lceil\frac{B/2-1}{2k+1}\right\rceil
  \ \le\ T_{\rm mov}\ \le\ 2B-1.
 \]
-In particular at \(h=191\), a small exact valuation-cover check sharpens the bounds to **\(100\le T_{\rm mov}\le127\)**, against 96 for optimal parity and 189 for a stationary physical tap. The precise moving optimum is not established here.
+In particular at \(h=191\), a small exact valuation-cover check sharpens the bounds to **\(100\le T_{\rm mov}\le127\)**, against 96 for optimal parity and 189 for a stationary physical tap. The precise moving optimum is not established here. **Subsequent upper bound:** [Hadamard's dyadic schedule lift](hadamard_additive_physical_tap_dyadic_schedule_lift_20261211.md) lowers the published upper bound at width 191 to 119. The range is now **100–119**; 127 is the one-switch bound proved here.
 
 ## Lower bound: early readings have unavoidable independent components
 

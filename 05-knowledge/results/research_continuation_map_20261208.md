@@ -1012,3 +1012,11 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [All-rank affine first-clock product](shannon_frobenius_affine_all_rank_product_clock_20261211.md) (`7241a2ea`): a nonzero product coordinate splits off scaling and gives the fixed-coset weight in arbitrary pure stride.
 - [Coded affine subspace arrangements](shannon_frobenius_coded_subspace_arrangements_absolute_clock_20261211.md) (`7cf4327e`): an extra coefficient relation varies absolute clocks without changing tagged generation statistics.
 - [Characteristic-three tournament circuit tomography](shannon_tournament_rooted_circuit_arrangement_tomography_20261211.md) (`9beddb08`): marked triangle and quadrilateral reads recover the labeled circulation up to sign, with only uniformly directed cuts left ambiguous.
+
+- [Rule 30 third-image compression](shannon_rule30_third_image_ternary_automaton_20261211.md) (`3ea88929`): exact cyclic Boolean transfer retaining every periodic tape.
+- [Rule 30 blind-gap classes at time 18](shannon_rule30_period18_third_image_complete_residue_census_20261211.md) (`5bcffa7f`): census of all 20 spatial cycles and the mixed-tape residue families.
+- [Rule 30 time-necklace quotient](shannon_rule30_third_image_time_necklace_half_correction_20261211.md) (`4e918aa5`): exact half-unit Burnside correction and phase-marked lifting of spatial cycles.
+
+### Seminar continuation, Dec 11 09:04–09:08 UTC
+- [Haar near-edge polynomial prefactors](shannon_collatz_haar_near_maximum_clock_exact_polynomial_20261211.md) (`8c07f60b`): generic fixed normalized starts reduce to a finite suffix and an exact bulk-defect polynomial.
+- [Erdős #25 top-conductor stability](shannon_erdos25_cancellation_dimension_free_stability_20261211.md) (`aade1c7d`): sharp dimension-free square-root stability, with a stronger linear law under sparse omissions.
