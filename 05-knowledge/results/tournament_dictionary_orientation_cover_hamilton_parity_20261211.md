@@ -36,7 +36,7 @@ Multiplication by \(\Omega\) identifies the latter with ordinary class functions
 \[
         P_{\rm H}(\Omega h)=(-1)^m\,\Omega P_{\rm H}h .
 \]
-The entire deck-odd jump spectrum is therefore the ordinary converse-\((-1)^M\) jump spectrum multiplied by \((-1)^m\). The total spectrum of the lift is its union with the usual merged spectrum, with multiplicities. For the positive mean-rate continuous generator the corresponding extra sector is \(L_H\) when \(m\) is even and \(2\,\operatorname{diag}(H(T))-L_H\) when \(m\) is odd, up to the same global rate normalization; one cannot simply reflect a continuous-time spectrum with state-dependent degrees.
+The entire deck-odd jump spectrum is therefore the ordinary converse-\((-1)^M\) jump spectrum multiplied by \((-1)^m\). The total spectrum of the lift is its union with the usual merged spectrum, with multiplicities. For the positive continuous generator in the literal clock, put \(L_{\rm lit}=\operatorname{diag}(H(T))(I-P_{\rm H})\). The corresponding extra sector is \(L_{\rm lit}\) when \(m\) is even and \(2\,\operatorname{diag}(H(T))-L_{\rm lit}\) when \(m\) is odd, up to the same global rate normalization; one cannot simply reflect a continuous-time spectrum with state-dependent degrees. The path-only jump operator of entry 1 differs from the literal jump operator by the scalar converse parity on each ordinary converse eigenspace; the two agree on merged functions, but not on the converse-odd sector.
 
 | \(n\bmod4\) | Vertex/line orientation map | Extra jump sector |
 |---:|---|---|
