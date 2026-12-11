@@ -30,6 +30,12 @@ Arbitrary finite set-cover instances whose subsets cover the universe can occur 
 
 The ordinary unmarked object is only a transitive A000568 node. The extra determinant marks retain the oriented rational configuration and the index \(g\), but forget the allowed residue class selecting its integral lift. The synthetic sidecar and the restricted mark budget describe exactly how that loss is repaired; no dynamics or analytic zero inference is intended.
 
+## Erasures and false mark readings
+
+For a fixed bank of individual probes, including a repeated coordinate if repetitions are allowed, the minimum Hamming distance between distinct realizable response words is exactly the smallest coverage multiplicity of an active prime. This is a minimum over all distinct *lifts*, with distance zero allowed when different lifts have identical words. If there is no active prime the lift is already unique. For the lower bound, two distinct lifts differ at some active prime power and every mark with unit quotient at that prime sees the difference. For equality pick the least-covered prime and vary only that local residue. At exponent one choose two allowed classes; at higher exponent add the top digit, preserving primitivity. Every nonunit quotient then annihilates the difference; every unit quotient sees it.
+
+Consequently, a static bank recovers under any E erased readings and F arbitrary wrong readings exactly when every active prime has coverage at least E+2F+1. The lower bound follows by erasing and splitting the disagreeing coordinates of a minimum-distance pair; the upper bound follows from unique decoding. This is prime multicover, not the Gray-cycle construction for Hadwiger phases. It is the corresponding erasure test for this different marked invariant.
+
 ## Replay
 
 Node; 38,544 exact three-mark examples compare the prime-sieve count with enumeration and check the determinant collision identities.
