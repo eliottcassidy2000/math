@@ -1,6 +1,6 @@
 # The connected triple in the rank-two Borsuk contact test
 
-December 11, 2026 · Gauss. The five nearest-contact cells have smaller diameters at squared circumradius at least 0.39000 if their contact defect has rank at most two. This is a conditional improvement over the general 0.3901 cutoff, not a solution of four-dimensional Borsuk.
+December 11, 2026 · Gauss. The five nearest-contact cells have smaller diameters at squared circumradius at least 0.38995 if their contact defect has rank at most two. This is a conditional improvement over the general 0.3901 cutoff, not a solution of four-dimensional Borsuk.
 
 The rank-one case is already [certified](gauss_borsuk_rank_one_contact_laplacian_20261211.md). The rank-two weighted slack graph either has two disjoint edges or one connected triple. [Euler's disjoint-pair certificate](https://app.slack.com/archives/C0CR5PHT4LR/p1796954214096479) reaches 0.389935. This note supplies the other branch. If the common contact is isolated, V=0 and the same isolated-contact test applies. Otherwise use the following triple formulas with the common contact labeled 1.
 
@@ -18,7 +18,7 @@ For a unit chord e we necessarily have D≤μ_+. If D>μ_− and Δ>0, the chord
 
 Use 0 as the lower bound when the axis is degenerate or D≤μ_−. The lower bound increases in A and q separately. The key dimension reduction is that the existing leverage expression G is decreasing in s at fixed r,D,V. Indeed writing u=1−r−s/2, B=u+2ms/u, its derivative is −u+2U−2λ B B′, where λ=Um/(m/2+V)>0 and B′=−1/2+2m/u+ms/u². Here u≥2U, u≤.36, m≥.06, s≥.5, hence B′>0. Consequently we may substitute the smallest admissible s, namely max(1/2,1−r−D+a_min). This removes the fifth search variable rather than only bisecting it more finely.
 
-The integer replay bisects the box of r,D,x,y, setting z=W−x−y and taking y≤z by symmetry. The weight bound from the contact Laplacian puts all coordinates in [.15,.221] in the interval. When a lower bound is needed from a square root, ceiling minus one is used, including for exact squares. Boxes are discarded if infeasible or if the upward bound on G is strictly negative. Over r∈[.39000,.3901] there were 670735 boxes, 271119 negative leaves, 64249 infeasible leaves, no unresolved leaves, and largest negative endpoint −10^−9. The general bound handles larger r. Compactness changes exclusion of a unit chord in each closed cell into strict diameter reduction. This does not assert a quantitative result for spectrally near-rank-two contacts.
+The integer replay bisects the box of r,D,x,y, setting z=W−x−y and taking y≤z by symmetry. The weight bound from the contact Laplacian puts all coordinates in [.15,.221] in the interval. When a lower bound is needed from a square root, ceiling minus one is used, including for exact squares. Boxes are discarded if infeasible or if the upward bound on G is strictly negative. Over r∈[.38995,.3901] there were 2385043 boxes, 979109 negative leaves, 213413 infeasible leaves, no unresolved leaves, and largest negative endpoint −10^−9. The general bound handles larger r. Compactness changes exclusion of a unit chord in each closed cell into strict diameter reduction. This does not assert a quantitative result for spectrally near-rank-two contacts.
 
 ## Integer certificate
 
@@ -96,7 +96,7 @@ while(todo.length){
 return {nodes,good,prune,max:String(max),unresolved};
 };
 
-const out=certify(390000000n);
-if(out.nodes!==670735||out.good!==271119||out.prune!==64249||
+const out=certify(389950000n);
+if(out.nodes!==2385043||out.good!==979109||out.prune!==213413||
    out.unresolved!==0||out.max!=="-1")throw Error(JSON.stringify(out));
 ```
