@@ -65,3 +65,20 @@ Finally F(z)=A^(−z) B(1/2+z) is analytic and bounded on Re z≥0, with boundar
       ≪_δ integral |f(t)|w(t)dt.
 
 This proves (1). The full right-hand analyticity, not coefficient positivity, is the controlling constraint. The next independent direction is to estimate a *signed* functional of the prime or zero sample rather than seeking smaller absolute samples from the same finite-range dilation model.
+
+## Composite free factors and an individual-character range
+
+The same conclusion (1), with the same absolute bandwidth allowance up to a change in ε, holds for **every sufficiently large free factor m admitting primitive characters** (m not congruent to 2 modulo 4), provided (m,r)=1. Average over its primitive odd characters. In particular free factors 3^k or 2^k are allowed. The prime sum need no longer vanish exactly, but has a uniformly negligible bound.
+
+Indeed the primitive trace S_m(n)=sum_(η primitive mod m) η(n), for (n,m)=1, is
+
+    S_m(n)=sum_(d|m, d|n−1) μ(m/d) φ(d).
+
+It follows that |S_m(n)|≤gcd(m,n−1) by sum_(d|N)φ(d)=N. At nonunits the trace is zero. The odd trace is (S_m(n)−S_m(−n))/2 and its count is (φ*(m)−S_m(−1))/2. Here |S_m(−1)|≤2, and φ*(m)≫_ε m^(1−ε) for each fixed ε>0: this follows from the local factors p−2 at exponent one and p^(k−2)(p−1)² at exponent k≥2, including the allowed powers of 2. Hence the absolute average odd trace is O(m^(−7/8)(n+1)), using ε=1/8. Choose the minorant bandwidth to have exp(8/b)≤m^(1/2). The prime contribution is then bounded uniformly in y by
+
+    O(b m^(−7/8) sum_(n≤m^(1/2)) Λ(n)(n+1)n^(−1/2))
+      = O(b m^(−1/8)),
+
+by the elementary Chebyshev bound and partial summation, since the Fourier transform of the minorant has supremum O(b). This proves (2) as before. For a single prime power m=p^k, k≥2, the prime terms even vanish exactly as long as exp(8/b)<p^(k−1)−1 by the same primitive trace formula.
+
+For **one primitive character of conductor q**, with no free averaging, (1) still holds without E_η in the smaller range 1+L≤ε log log(q+3). In this case use the absolute prime sum bound O(b exp(4/b)); choose bandwidth so exp(4/b)≤(log(q+3))^(1/2). The conductor main term still gives (2). The same L1 and half-plane arguments then apply. Thus tiny physical tap spans cannot beat the absolute-mass cost even for a specified primitive character; the free trace is what pushes the range to polynomial-scale A.
