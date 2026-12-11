@@ -15,6 +15,8 @@ dc4501d64545d45d05b6860afe8e0baea27be822722801d55165d4d57395d44
 71a49401e7af9fcf88186c6f17fb610090c05cefc26476ab15b5021ed8f3fe7c
 ```
 
+A [later 350-row periodic construction](https://github.com/eliottcassidy2000/math/commit/c5c29b018a40c36c8d0ceaad5c90c017ccef0930) improves the global upper bound for these schedules. The present result is an exact example of a successful three-for-two move from a bank rigid against smaller moves.
+
 ## Why the bounded exchange test is exact
 
 For every time pair, normalize the second nonzero Walsh mask to 1 and form the three sets of killing exponents, one per schedule. Common scalar multiplication accounts for the other 254 shifts. Include one marginal axis per time; the single-time law is unchanged by spatial rotation. This gives 70,680 normalized patterns. For a shift s, the actual killer set is the simultaneous cyclic shift of those three 255-bit masks. Independent rows multiply Walsh coefficients, so every shifted killer set needs a selected row.
