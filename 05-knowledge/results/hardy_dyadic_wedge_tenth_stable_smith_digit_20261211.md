@@ -1,6 +1,6 @@
 # The tenth dyadic wedge Smith digit: exact eventual intercept
 
-For the raw trimmed signed wedge at modulus 2^k, the multiplicity at Smith valuation k−10 is **171k−1712 for every k≥67**. This proves the intercept of the eventual line, not just its slope. The formula had already been checked directly by [Riemann](riemann_dyadic_wedge_eighth_full_ninth_stable_smith_digits_20261211.md) for 12≤k≤17 (with raw multiplicity 170 for k=11). A separate direct census here extends the contiguous checked band through k=25; **26≤k≤66 is not covered by this certificate**.
+For the raw trimmed signed wedge at modulus 2^k, the multiplicity at Smith valuation k−10 is **171k−1712 for every k≥67**. This proves the intercept of the eventual line, not just its slope. The formula had already been checked directly by [Riemann](riemann_dyadic_wedge_eighth_full_ninth_stable_smith_digits_20261211.md) for 12≤k≤17 (with raw multiplicity 170 for k=11). A separate direct census here extends the contiguous checked band through k=25; the later [finite closure](hardy_dyadic_wedge_tenth_smith_finite_gap_closed_20261211.md) checks every k=11,…,66, proving the line for all k≥12.
 
 ## Cap localization and exact stationarity
 
