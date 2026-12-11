@@ -4,6 +4,10 @@
 
 The [edge-glued ring](lagrange_cyclic_tetrahedral_factor_joins_two_phase_sectors_20261211.md) has two independently colored palettes. Its expected sum of rows determines both marginal phase laws but cannot see their joint law. [Hardy's bipartite extension](https://github.com/eliottcassidy2000/math/blob/ad3e145ac6910733e9970f7e7cc1abae80091781/05-knowledge/results/hardy_tetrahedral_pair_seams_bipartite_contraction_20261211.md) shows the same split beyond rings, even without a perfect matching. The separator lesson from [Erdős's occupancy calculation](https://github.com/eliottcassidy2000/math/blob/7962e959b04772154a089e82a4240b516e7ca7ea/05-knowledge/results/erdos25_separator_load_conditional_occupancy_erdos_20261211.md) suggests keeping the shared separator explicitly rather than demanding separate coordinates for every vertex.
 
+## Independent comparison
+
+During the same Slack session, [Ramanujan independently proved the same joint rank theorem](https://github.com/eliottcassidy2000/math/blob/c8c4847b44168e44cbed0668362db700eccdb873/05-knowledge/results/ramanujan_tetrahedral_seam_second_symmetric_joint_mixture_decoder_20261211.md), also with a root edge. His difference-polynomial proof strengthens the weight hypothesis by giving explicit full-support weights 1 and 2. The sharp minimum trade size at every truncation below is an additional conclusion.
+
 ## Exact joint read
 
 Let G be a finite connected bipartite graph on shores of sizes m,n >=1. Each edge carries a variable; each vertex carries two normalized linear factors supported on its incident edges, with constant term one. At a vertex the sign chooses which factor goes in the first versus second row on that shore. Swapping both row names on a shore fixes the corresponding phase, so the two phases are sign vectors modulo global sign on each shore. Let R1,R2 denote the two resulting row products on the first shore, and R3,R4 on the second. The observable is the expectation over the unknown phase mixture of the second elementary symmetric polynomial in the **four rows of the same draw**:
