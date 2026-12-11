@@ -1,0 +1,30 @@
+# First-moment tournament observers: the critical gap from half errors
+
+This sharpens [Kaczynski's typical-parent theorem](kaczynski_tournament_random_parent_half_error_observers_20261211.md). Let \(A\) be the signed skew adjacency matrix of a uniformly random labeled even-order tournament. A bank of fixed sign observers \(w\in\{-1,1\}^n\) reports \(w^\top A x\) for a marked binary attachment \(x\in\{-1,1\}^n\). With high probability, the following hold simultaneously, with absolute constants \(0<c<C\).
+
+* No bank of any size, even allowing repetitions, corrects \(\lfloor(1/2-\epsilon)m\rfloor\) arbitrary corruptions if \(0\le\epsilon\le c/\sqrt n\).
+* For \(C/\sqrt n\le\epsilon\le1/2\), the optimal number of distinct observers is \(\Theta(n/(\epsilon\log n))\). In particular, \(\Theta(n^{3/2}/\log n)\) suffice at a sufficiently large constant times the critical gap.
+
+These statements locate the scale, not the optimal constant. The negative result is specific to first moments, not to full spectra, and the positive result is for random parents, not a claim about a particular deterministic Rule 30 cone.
+
+## Lower bound: two changed bits already force collisions
+
+In fact this part holds for any family with \(\|A\|_{2\to2}\le K\sqrt n\), fixed \(K\). For each observer write \(b=A^\top w\). Then \(\sum_i b_i^2\le K^2n^2\), so at least \(3n/4\) of its integer coefficients belong to \([-2K\sqrt n,2K\sqrt n]\). Distributing them among at most \(4K\sqrt n+1\) values gives \(\Omega_K(n^{3/2})\) unordered equal pairs, by Cauchy–Schwarz applied to their multiplicities. Each pair \(i,j\) where \(b_i=b_j\) is a collision on the binary difference \(d=e_i-e_j\) (take opposite signs at \(i,j\) in the two attachments and identical signs elsewhere). Average over all \(\binom n2\) directions to find one that collides on at least \(c_K m/\sqrt n\) reports of *any* bank.
+
+A code correcting \(t=\lfloor(1/2-\epsilon)m\rfloor\) errors needs each pair to differ on at least \(2t+1\) coordinates. Thus \(\epsilon\ge c_K/(2\sqrt n)-1/m\). The subtractive term is immaterial: injectivity alone forces \(m=\Omega(n/\log n)\), since each scalar has at most \(2n(n-1)+1\) integral values. More generally puncturing \(2t\) positions leaves an injection, so \((2\epsilon m+2)\log(2n(n-1)+1)\ge n\log 2\), giving the stated lower bound on the bank size.
+
+For a random parent, \(\|A\|\le 8\sqrt n\) with overwhelming probability. For unit \(u,v\), \(u^\top Av\) is a fair-sign sum whose squared coefficients total \(1-(u^\top v)^2\le1\). A \(1/4\)-net of size at most \(9^n\) on each sphere, the tail \(2e^{-s^2/2}\) at \(s=4\sqrt n\), and approximation loss factor 2 give the norm bound.
+
+## Upper bound: distinguish sparse and dense directions before the union bound
+
+For a direction \(d\in\{0,\pm1\}^n\), let \(k=|\operatorname{supp}d|\). For odd \(k\) every \(w^\top Ad\) is odd (the sum of every column is odd), hence never zero. For \(2\le k<n^{3/4}\) even, the entries of \(Ad\) outside the support are independent sums of \(k\) independent fair signs, each zero with probability at most \(1/2\). A binomial tail and a union over \(\exp(O(n^{3/4}\log n))\) directions show that every such image has at least \(n/4\) nonzeros with high probability. The antichain bound then gives a fair observer collision chance at most \(C_0 n^{-1/2}\), uniformly over these directions.
+
+For dense \(k\ge n^{3/4}\), we need distinct magnitudes, not just nonzero entries. Take a fixed subset \(J\subset\operatorname{supp}d\) of \(\lfloor k/2\rfloor\) columns; let \(I=[n]\setminus J\). Expose all arcs other than those between \(I\) and \(J\). Conditional on that exposure, the \((Ad)_i\) for \(i\in I\) are independent translates of a fair-sign sum of \(|J|\) terms, because the crossing arcs used by distinct rows are disjoint. Any particular absolute value has probability at most \(C_1/\sqrt{k}\), including after translation. If fewer than \(s=\lfloor\alpha\sqrt{k}\rfloor\) distinct positive magnitudes occur, all magnitudes in \(I\) lie in some set consisting of 0 and at most \(s\) positive integers from \([1,n]\). The probability of this is at most
+\[
+ (n+1)^{s+1}\big[C_1(s+1)/\sqrt{k}\big]^{|I|}.
+\]
+Choose a fixed \(\alpha>0\) small enough that, for all large \(n\), the bracket is at most \(1/100\). Then this estimate is \(\exp(-(\log 100)n/2+o(n))\), enough to union over all \(3^n\) directions. This also works when \(k=n\): no row is required to lie outside the support. Condition on the observer signs outside one representative of each distinct nonzero magnitude. The [Sárközy–Szemerédi distinct-coefficient bound](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/11/2/95839/uber-ein-problem-von-erdos-und-moser) bounds the largest atom of the remaining fair-sign sum by \(O(s^{-3/2})=O(k^{-3/4})=O(n^{-9/16})\); signs of the coefficients do not matter.
+
+Fix a parent with both properties. Sample \(m=\lceil Dn/(\epsilon\log n)\rceil\) independent fair observers. A direction is bad if it has at least \(r=m-2t\ge 2\epsilon m\) zero reports. For a chance \(q\) of a zero report the binomial bound is \((em q/r)^r\). For sparsities below \(n^{3/4}\), choose the lower constant \(C\) in \(\epsilon\ge C/\sqrt n\) so \(eC_0/(2C)\le1/2\); the failure bound \(2^{-r}\) easily beats the subexponential count because \(r\ge 2Dn/\log n\). For the dense directions the base is \(O(n^{-1/16})\); their failure probability beats the \(3^n\) union for a sufficiently large absolute \(D\). The sample has no repetitions with probability \(1-O(m^2/2^n)\). This supplies one distinct physical bank for every choice of \(\epsilon\) on the same parent event.
+
+The split separates two roles: small changes control the maximal relative distance (by integer crowding), while the exponentially numerous large changes control the needed bank size (by anti-concentration). For a specific growing Rule 30 tournament, the norm-based obstruction can transfer independently of the random-parent proof. To transfer the upper bound one must separately establish the two image-spread conditions; the parity argument alone does not do it.
