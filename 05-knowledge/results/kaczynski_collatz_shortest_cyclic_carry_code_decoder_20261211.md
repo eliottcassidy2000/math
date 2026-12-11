@@ -31,3 +31,15 @@ Round each coordinate of \(L^{-1}y\) down, and form \(d=y-L\lfloor L^{-1}y\rfloo
 The [exact replay](../../04-computation/experiments/kaczynski_collatz_optimal_cyclic_code_decoder_20261211.js) checks 152,716 canonical buckets in toy clocks, 14,520 rounded decoder cases, and the literal threshold inequality. On the literal fully reachable moduli, the Chinese remainder argument for legal finite words from the [same-length fork](gauss_collatz_same_length_fork_modular_transport_20261211.md) applies to the selected physical words without change.
 
 Fresh archive draws: the [sandpile cut-space notebook](https://github.com/eliottcassidy2000/math/commit/4b8fe93e55341be90177ea493cb9775e453e230b) suggested treating the wrap as a lattice relation; the [paired circulant tilings](https://github.com/eliottcassidy2000/math/commit/288f3a78a0f80b86d9fe3004618db61a862222ed) suggested counting the available multiplicities in the incomplete tour; the [Mahler prefix separation](https://github.com/eliottcassidy2000/math/commit/880cd668e900c84f0d9e7616d73f0364f60ba99e) suggested proving a literal digit-width bound before choosing a decoder.
+
+## Weighted bucket readout with unequal caps
+
+[Shannon's unequal-cap census](https://github.com/eliottcassidy2000/math/commit/871f8d50ad13a9bf8988552ed399a04257f46168) counts reachable buckets and multiplicities of *digit addresses*. The same decoder gives a per-residue test and a weighted count of *physical words*. If \(0\le c_i<A\) are the numbers of visits to the clock sites and \(d\) is the decoded lower representative (outside the upper box), the bucket is reachable precisely when \(d_i\le c_i\) for all \(i\). There can be at most one other stable representative, \(d+(A-B)\mathbf1\), because \(A\ge2B\) in the literal clock. It never repairs a violated upper cap. The actual physical count in the bucket is exactly
+\[
+       \prod_i {c_i\choose d_i}
+       +\prod_i {c_i\choose d_i+A-B},
+\]
+where an out-of-range binomial is zero. Indeed the positions of each clock site are distinct visits, and every choice is a legal finite concatenation; the carry describes the complete list of multiplicity vectors with that endpoint. This tests an individual endpoint without constructing the full histogram.
+
+At the optimum length \(c_i=A-1\), every binary corner \(d\in\{0,A-1\}^n\) containing both extremes is a separate singleton physical bucket: it is outside the upper box, it cannot shift up, and its binomial product is 1. For \(n\ge2\) there are \(2^n-2\) such buckets. Therefore **any one-exception restriction at the optimum length with nonzero background has background exactly 1**. Choosing multiple physical versions of non-corner digits cannot buy a larger uniform background at that length.
+
