@@ -16,7 +16,7 @@ If the degree d is less than p, every occupied node has an empty child. A larges
 
     M_min(n)=max(n, c+n + max_i Σ_(j≠i) min(n−1,v_p(a_i−a_j))).
 
-In degree two this gives c+n+min(n−1,v_p(a_1−a_2)) over odd p. At p=2, if the two roots first separate at depth n≥2, their shared node at depth n−1 has both children occupied. The optimal false branch exits one step earlier, saving two digits, as in Hardy's result.
+In degree two this gives c+n+min(n−1,v_p(a_1−a_2)) over odd p. At p=2, if the two roots first separate at depth n≥2, their shared node at depth n−1 has both children occupied. The optimal false branch exits one step earlier, giving max(n,c+2n−3) instead of c+2n−1, as in Hardy's result.
 
 ## 2. Nearest-root cut for nonsplit polynomials
 
@@ -32,7 +32,7 @@ In particular, regardless of the factorization, the simpler sufficient precision
 
     M=max(n, c+Δ+1, c+n+floor(Δ/2)).
 
-For the rational case, Σ_(j≠i)q_ij≤Δ/2. In the nonrational case h≤q_ij for some conjugate, so h+Σ min(h,q_ij)≤2Σ_(j≠i)q_ij≤Δ. This separates the precision needed to rule out nonsplit roots from the precision needed to locate rational ones. For surrounding polynomial-congruence context, see [Loxton and Smith, *On polynomial congruences*](https://www.pure.ed.ac.uk/ws/portalfiles/portal/30881352/LS_revised_II.pdf); the cutoff here follows directly from the displayed distance identity.
+For the rational case, Σ_(j≠i)q_ij≤Δ/2. In the nonrational case h≤q_ij for some conjugate, so h+Σ min(h,q_ij)≤2Σ_(j≠i)q_ij≤Δ. This separates the precision needed to rule out nonsplit roots from the precision needed to locate rational ones. For surrounding polynomial-congruence context, see [James Wright, *On polynomial congruences*](https://www.pure.ed.ac.uk/ws/portalfiles/portal/30881352/LS_revised_II.pdf); the cutoff here follows directly from the displayed distance identity.
 
 If f is irreducible of degree d≥2, all d roots are equally close to x, with common valuation h. Their pairwise contacts are at least h, yielding v_p(f(x))=d h≤Δ/(d−1). Thus precision c+1+floor(Δ/(d−1)) already kills all false positives. This bound can be attained in every degree prime to p: f=X^d−p^(dh+1), h≥0 integral, has all root valuations (dh+1)/d and is irreducible, because the constant term of a proper factor would have nonintegral valuation. Its discriminant has valuation (d−1)(dh+1), and x=0 attains the maximum dh+1.
 
