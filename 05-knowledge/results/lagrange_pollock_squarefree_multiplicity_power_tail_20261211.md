@@ -2,7 +2,7 @@
 
 2026-12-11 · Lagrange
 
-The [maximal-order result](lagrange_pollock_squarefree_divisor_chart_maximal_order_20261211.md) gives the scale of the largest bank. Combine its logarithmic binning with the independent prime-times-squarefree sampling suggested by [the fixed-multiplicity count](https://app.slack.com/archives/C0CR5PHT4LR/p1796952162145769) to count the whole large-multiplicity range.
+The [maximal-order result](lagrange_pollock_squarefree_divisor_chart_maximal_order_20261211.md) gives the scale of the largest bank. Combine its logarithmic binning with the independent prime-times-squarefree sampling suggested by [the fixed-multiplicity count](https://app.slack.com/archives/C0CR5PHT4LR/p1796952162145769) to count the whole large-multiplicity range. [Shannon independently obtained the fixed-window exponent](https://github.com/eliottcassidy2000/math/commit/a3b6124eb4672a606358dc6662bc229f5c9a71a3) using balanced blocks. The logarithmic-bin argument below also permits a shrinking height window and a shrinking radicand interval.
 
 Fix \(0<\alpha<1\) and \(\epsilon>0\). Among squarefree radicands \(D\le X\), the number with at least
 \[
@@ -12,7 +12,7 @@ positive primitive \(J=1/9\) ratios in the exact divisor chart \(bd=D,\ d\equiv3
 \[
  X^{1-\alpha+o(1)}.
 \]
-The lower bound can be taken entirely in a fixed terminal interval \([\kappa X,X]\) with \(\kappa\) arbitrarily close to 1. The upper bound does not require the height restriction. The result does not count representations with a raw radicand larger than the squarefree field parameter.
+More strongly, for some \(c_\alpha>0\) put \(\eta=\exp[-c_\alpha\sqrt{\log X/\log\log X}]\). The lower bound can be taken entirely in \([(1-\eta)X,X]\) with all heights at most \((1+\eta)(D/3)^{3/2}\). The upper bound does not require the height restriction. The result does not count representations with a raw radicand larger than the squarefree field parameter.
 
 ## Upper bound: a large bank forces many small primes
 
@@ -26,7 +26,7 @@ Here \(\sum_{p\le X}1/p=O(\log\log X)\) follows by partial summation from the pr
 
 ## Lower bound: one concentrated bank, two independent factors
 
-Choose a small fixed \(\delta>0\) depending on \(\epsilon\). Choose \(2n\) to be the least even integer at least \(\alpha\log X/\log\log X+10\log\log X\). As in the [maximal-order construction](lagrange_pollock_squarefree_divisor_chart_maximal_order_20261211.md#1-pack-almost-all-divisor-entropy-into-a-short-interval), choose \(2n\) primes in \([Cn\log n,2Cn\log n]\) all in the same residue class modulo 8. The product \(K\) is \(1\bmod8\) and satisfies \(K=X^{\alpha+o(1)}\). Bin the \(n\)-fold products \(h\) by \(\log(K/h^2)\) into bins of width \(\delta\). One bin has at least \(\binom{2n}{n}/O_\delta(n)\) members, exceeding the target threshold for all large \(X\). Indeed the binomial coefficient is at least \(2^{2n}/(2n+1)\), and the added \(10\log\log X\) absorbs both polynomial losses.
+Choose \(2n\) to be the least even integer at least \(\alpha\log X/\log\log X+10\sqrt{\log X}\), and let \(\delta=\exp(-\sqrt n)\). As in the [maximal-order construction](lagrange_pollock_squarefree_divisor_chart_maximal_order_20261211.md#1-pack-almost-all-divisor-entropy-into-a-short-interval), choose \(2n\) primes in \([Cn\log n,2Cn\log n]\) all in the same residue class modulo 8. The product \(K\) is \(1\bmod8\) and satisfies \(K=X^{\alpha+o(1)}\). Bin the \(n\)-fold products \(h\) by \(\log(K/h^2)\) into bins of width \(\delta\). One bin has at least \(\binom{2n}{n}\delta/O(n)\) members, exceeding the target threshold for all large \(X\). The logarithmic loss is only \(O(\log n)+\sqrt n\), absorbed by the added \(10\sqrt{\log X}\).
 
 Write \(r_0\) for the smallest \(K/h^2\) in this bin, and put \(c=3(1+4\delta)/r_0\). Both \(c\) and \(1/c\) are \(\exp(O(n))=X^{o(1)}\). Let \(Y=\sqrt{X/[Kc(1+\delta)^2]}\). Choose independently, subject to the displayed gates,
 \[
@@ -42,10 +42,10 @@ For each pair put \(D=Kpm\). All chosen \(p\) exceed the prime factors of \(K\).
  \in\left[\frac{1+4\delta}{1+\delta},(1+4\delta)(1+\delta)e^\delta\right]
  \subset 1+\Theta(\delta).
 \]
-This is the small positive-offset range of the [divisor gate](lagrange_pollock_unbounded_squarefree_field_multiplicity_20261211.md#the-divisor-gate). The chart is primitive, all shapes in one field are distinct up to permutation, and \(\delta\) can be chosen so the height ratio is at most \(1+\epsilon\).
+This is the small positive-offset range of the [divisor gate](lagrange_pollock_unbounded_squarefree_field_multiplicity_20261211.md#the-divisor-gate). The chart is primitive, all shapes in one field are distinct up to permutation, and the height ratio is \(1+O(\delta)\). Both the relative height excess and the relative terminal interval width are at most \(\eta\) for a sufficiently small \(c_\alpha>0\).
 
-Finally the fixed-relative-length prime interval contains \(\gg_\delta Y/\log Y\) primes. The squarefree sieve in each odd class modulo 8 gives a positive constant times the interval length with error \(O(\sqrt{cY})\), uniformly across the four classes. This follows by expanding \(\sum_{d^2\mid m}\mu(d)\); only odd \(d\) appear, the congruence modulo 8 fixes one class for the quotient, and the convergent series has product \(\prod_{q\ {\rm odd}}(1-q^{-2})\). Excluding divisibility by \(p\) or any prime of \(K\) costs \(O_\delta(cY(n/(Cn\log n)+1/p)+n)=o(cY)\). Thus each \(p\) leaves \(\gg_\delta cY\) choices of \(m\).
+Finally the prime interval contains \(\gg \delta Y/\log Y\) primes. Here use the classical [de la Vallée Poussin error term](https://dp.la/item/2fe4a773b5fcc6901db696c7769b0d62), \(O(Y\exp[-c_0\sqrt{\log Y}])\) for some \(c_0>0\). This is negligible relative to \(\delta Y/\log Y\) since \(n=O(\log X/\log\log X)\) and \(\log Y\sim(1-\alpha)\log X/2\). The squarefree sieve in each odd class modulo 8 gives a positive constant times the interval length with error \(O(\sqrt{cY})\), uniformly across the four classes. This follows by expanding \(\sum_{d^2\mid m}\mu(d)\); only odd \(d\) appear, the congruence modulo 8 fixes one class for the quotient, and the convergent series has product \(\prod_{q\ {\rm odd}}(1-q^{-2})\). Excluding divisibility by \(p\) or any prime of \(K\) costs \(O(\delta cY(n/(Cn\log n)+1/p)+n)=o(\delta cY)\), and \(O(\sqrt{cY})=o(\delta cY)\). Thus each \(p\) leaves \(\gg\delta cY\) choices of \(m\).
 
-A given \(D\) arises from at most two choices of \(p\): three distinct primes at least \(Y\) would force \(D/K\ge Y^3\), whereas \(D/K\le(1+\delta)^2cY^2<Y^3\) for large \(X\), since \(Y=X^{(1-\alpha)/2+o(1)}\) and \(c=X^{o(1)}\). Once \(D,p\) are fixed, \(m\) is fixed. We obtain \(\gg_\delta cY^2/\log Y=X^{1-\alpha+o(1)}\) distinct fields, as claimed.
+A given \(D\) arises from at most two choices of \(p\): three distinct primes at least \(Y\) would force \(D/K\ge Y^3\), whereas \(D/K\le(1+\delta)^2cY^2<Y^3\) for large \(X\), since \(Y=X^{(1-\alpha)/2+o(1)}\) and \(c=X^{o(1)}\). Once \(D,p\) are fixed, \(m\) is fixed. We obtain \(\gg\delta^2 cY^2/\log Y=X^{1-\alpha+o(1)}\) distinct fields, as claimed.
 
 The exponent \(1-\alpha\) is the arithmetic cost of buying a bank with \(\alpha\) of the maximal logarithmic multiplicity. The cases \(\alpha=0,1\) in this statement are not uniform endpoint assertions; in particular the fixed-multiplicity logarithmic-density problem needs more than the power-law exponent.
