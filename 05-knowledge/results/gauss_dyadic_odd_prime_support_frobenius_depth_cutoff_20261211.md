@@ -54,3 +54,34 @@ for(const h of [2,4,8,16]){
 }
 if(det(Array.from({length:16},(_,i)=>[2,4,5].includes(i)?-1:1))!==31490048n)throw Error(31);
 ```
+
+## Exact per-root counts for the first negative-side prime
+
+At ℓ=31, every primitive 32nd root sees exactly 96 of the 65536 sign strings vanish. Every primitive 64th root sees exactly 4,463,616 of the 2^32 base strings vanish. At level n≥6 the latter count is therefore exactly 4,463,616^(2^(n−6)) per primitive root. These are counts for a specified root, not counts of the union of all root events.
+
+Here is an independent finite-field replay. Encode x+y i as x+31y in F_31[i], i²=−1. Add or subtract the next power of the root in a 961-state dynamic program.
+
+```js
+const p=31;
+const add=(a,b)=>((a%p+b%p)%p)+p*((Math.floor(a/p)+Math.floor(b/p))%p);
+const neg=a=>((p-a%p)%p)+p*((p-Math.floor(a/p))%p);
+const mul=(x,y)=>{
+ let a=x%p,b=x/p|0,c=y%p,d=y/p|0;
+ return ((a*c-b*d)%p+p)%p+p*((a*d+b*c)%p);
+};
+const pow=(x,n)=>{let z=1;while(n){if(n&1)z=mul(z,x);x=mul(x,x);n>>=1}return z};
+for(const [h,u,target] of [[16,73,96],[32,137,4463616]]){
+ if(pow(u,h)!==30)throw Error("root order");
+ for(let j=1;j<2*h;j+=2){
+   let z=pow(u,j),w=1,r=new Float64Array(p*p);r[0]=1;
+   for(let i=0;i<h;i++){
+     let t=new Float64Array(p*p),v=neg(w);
+     for(let x=0;x<r.length;x++)if(r[x]){
+       t[add(x,w)]+=r[x];t[add(x,v)]+=r[x];
+     }
+     r=t;w=mul(w,z);
+   }
+   if(r[0]!==target)throw Error([h,j,r[0]]);
+ }
+}
+```
