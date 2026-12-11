@@ -29,4 +29,18 @@ For an infinity repeated edge s_i, its partners span the m−1 internal edges in
 
 ## A new exact reformulation of physical bank selection
 
-For n>=6, an incomplete bank spans the *entire attainable physical span* iff, for each physical edge a, its selected partner directions together with a span Q. The dual of Q is the space of circulations on K_n: a vector annihilating selected columns is exactly a circulation supported on the unselected edges. Thus for every repeated edge a, the graph of **omitted partner edges** (excluding a itself) must be a forest. This criterion is insensitive to edge orientations. Choosing the smallest physical bank has become a symmetric forest-neighborhood packing problem, not an ambient cubic rank calculation. In particular at most M(n−1)/2 unordered pairs may be omitted. Attainment of that joint bound is not proved here.
+For n>=6, an incomplete bank spans the *entire attainable physical span* iff, for each physical edge a, its selected partner directions together with a span Q. The dual of Q is the space of circulations on K_n: a vector annihilating selected columns is exactly a circulation supported on the unselected edges. Thus for every repeated edge a, the graph of **omitted partner edges** (excluding a itself) must be a forest. This criterion is insensitive to edge orientations. Choosing the smallest physical bank has become a symmetric forest-neighborhood packing problem, not an ambient cubic rank calculation. In particular at most M(n−1)/2 unordered pairs may be omitted. The joint bound is attained on every odd host, as follows.
+
+## Exact smallest physical span bank on odd hosts
+
+For odd n=2k+1, decompose K_n into k Hamilton cycles and omit a pair of physical edges exactly when they are in the same cycle. For every repeated edge a, the omitted partners are its Hamilton cycle with a removed, which is a spanning path. Thus the forest-neighborhood bound is saturated at every edge. For odd n>=7 the minimum size among banks spanning the attainable physical span is exactly M(M−n)/2 = half of its rank.
+
+For completeness, the needed cycle decomposition has an elementary construction. Use vertices infinity and Z_(2k). Translate the finite labels of
+```
+infinity, 0, -1, 1, -2, 2, ..., -(k-1), k-1, -k, infinity
+```
+by i=0,...,k-1. In the path for shift i the finite edges with sums 2i−1 and 2i exhaust those sums: there are k possible unordered pairs with odd sum, k−1 with even sum, and the path supplies exactly those counts. The infinity endpoints i and i−k exhaust the 2k finite vertices. Thus every edge belongs to a unique cycle.
+
+For even n the same construction without infinity partitions K_n into n/2 Hamilton paths and gives a valid bank of size M(M−n+1)/2 by within-path omission. The forest lower bound is ceil(M(M−n)/2), leaving at most M/2 pairs. Whether that last gap can always be eliminated is not proved here.
+
+The two span formulas were also independently obtained in [Euler’s graph calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797029222576019). The selection criterion and odd-host optimum are the extra consequences here.
