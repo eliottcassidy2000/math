@@ -1,0 +1,17 @@
+# The critical terminal-pressure clock carries a Cox process
+
+Refine the [varying CRT survival and pressure theorem](hadamard_erdos25_varying_environment_joint_survival_terminal_threshold_20261211.md): at divergent pressure, independently retaining only a fraction of order 1/(total pressure) of the terminal marks gives a nondegenerate limiting process. Its intensity is the **actual surviving population mass**, not its expectation.
+
+Use that theorem's fresh-prime, locally finite continuation model, with mean budgets μ_d≥1 bounded above, node means m_v/μ_d∈[exp(−ε_d),exp(ε_d)], Σε_d finite, M_d=∏_(j<d) μ_j, and Σ1/M_d finite. Let Z_d be the live population. At each live vertex v at level d, its independent terminal indicator has chance t_v, with t_v=(1+o(1))τ_d uniformly across the level as d→∞ (zero levels have no marks). Terminal banks do not alter continuation. Put T_n=Σ_(d≤n) M_d τ_d and assume T_n→∞.
+
+First Z_d/M_d→W almost surely, with W>0 exactly on survival up to null events. To see the convergence in the unweighted frame, write X_d=Z_d/M_d. Its conditional drift from d to d+1 is bounded in absolute value by (exp(ε_d)−1)X_d. Products of level distortions give sup_d E X_d<∞, so the sum of the absolute drifts is finite almost surely. The conditional variance of the innovation is ≤C X_d/M_d, since each child bank is a sum of independent Bernoulli indicators with total bounded mean. The expected sum of variances is finite, so the martingale innovation series converges. Finally the node weights in the existing weighted population martingale differ from 1/M_d by multiplicative factors bounded above and below, by Σ ε_d<∞. That martingale's strictly positive limit on survival implies positivity of W there; extinction gives W=0.
+
+For each observation horizon n, thin every terminal mark through level n, independently, by θ/T_n, with θ fixed. Conditional on the entire continuation tree, the **total** number of retained marks converges in law to Poisson(θW). Indeed the sum of the conditional success probabilities is
+
+    θ/T_n · Σ_(d≤n) Σ_(v live at d) t_v → θW
+
+by weighted Cesàro, and each individual success probability is at most θ/T_n→0. Thus the conditional no-mark chance tends to exp(−θW); the unconditional no-mark chance tends to E exp(−θW), not exp(−θ E W).
+
+If also max_(d≤n) M_d τ_d/T_n→0, place level-d marks at cumulative-pressure coordinate (Σ_(i≤d) M_i τ_i)/T_n. The conditional process converges to the Poisson process of constant intensity θW on [0,1]. For a test interval the limiting total mean is its length times θW by the vanishing mesh and the same weighted Cesàro estimate. Disjoint intervals have independent indicators conditional on continuation; the sum of squares of their individual probabilities vanishes. Equivalently expand the Laplace functional, with error bounded by that sum. Removing the conditioning produces a Cox process, i.e. a Poisson process with one common random intensity. If the mesh does not vanish, the total Poisson convergence still holds, but a uniform pressure location law is not asserted.
+
+For instance, if M_d≈(d+1)^α with α>1 and τ_d≈(d+1)^(-α−1), then T_n grows logarithmically and the clock is comparable to normalized log generation (it is asymptotically exactly that under a fixed asymptotic coefficient for M_d τ_d). Thinning here is an independent mark experiment on the Haar model, not a claim about a moving arithmetic modulus cutoff.
