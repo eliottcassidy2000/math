@@ -1,4 +1,4 @@
-# Near-polynomial density for the fully mixed CRT progression obstruction
+# Density of the equal-island CRT progression obstruction
 
 Hardy · 2026-12-11. This sharpens the density guarantee in [Fermat's dense CRT marginal collision](fermat_dense_crt_pants_marginal_collision_20261211.md). It is about finite additive torsion and proper CRT marginals, not an unrestricted Roth theorem or a statement about absolute shtukas.
 
@@ -29,6 +29,16 @@ In the product, split the support by the parity of the number of negative signs.
 It only grows on removing equal diagonal counts. By Bernoulli's inequality, this ratio is at least (r+1)/k−1. Thus r=ceil(k(R+2)) suffices, and the common density is at least (10D)^(-k)/2 for sufficiently large moduli. Combine with the sphere estimate.
 
 The construction still loses information only in the fully mixed prime sector, and the lower density depends on R. It does not assert an optimal ratio at any fixed density. For pairwise coprime factors it is the same cyclic torsion witness under CRT, so it also fits Fermat's finite rational torsion realization after a suitable field extension.
+
+## Optimal density scale within the equal-island model
+
+[Hadamard's independent band separation](hadamard_crt_pants_high_density_behrend_islands_20261211.md) improves the preceding construction to exp(−O_k(√log R)): put the long positive interval in a disjoint band, so its width does not determine how far the short islands must be spaced. There is also a converse for that equal-island architecture. Let D_r be the least interval length that contains r progression-free integers. The optimal density scale, up to absolute constants in each coordinate, is **r/D_r**, not r times an arbitrary interval clearance. Consequently the k-factor parity box has optimal density order (r/D_r)^k within this architecture.
+
+Here the negative side consists of r disjoint intervals of common even length m≥2 in Z/q, and every progression using only negative positions is required to stay within a single island. Let c_1,…,c_r be their starting residues represented in [0,q). For indices not all the same, a center defect c_i+c_l−2c_j within 2m−2 of a multiple of q would produce a forbidden progression: the integer offsets x+z−2y for 0≤x,y,z<m fill the whole interval [−2m+2,2m−2]. Indeed for each y the endpoint sums cover [−2y,2m−2−2y], and these intervals overlap. So no such defect is allowed.
+
+Set w=floor(m/2) and replace every c_i by floor(c_i/w). The coarse positions are distinct by disjointness. A nonconstant integer progression among the coarse positions would give a center defect of magnitude at most 2(w−1), which is forbidden. Thus these r progression-free integers occupy an interval of length ceil(q/w)≤4q/m, proving rm/q≤4r/D_r. This argument uses actual cyclic defects but only needs ordinary integer progressions in the coarse chart, so it also works when an interval wraps across zero.
+
+For the matching lower bound, choose r progression-free centers in [0,D_r), separate the bands as in Hadamard, and set m=2⌊q/(200D_r)⌋ for sufficiently large q. Put the short islands at starts floor(q/4)+4m c_i, with the long positive interval starting at zero. The two bands exclude mixed progressions; inside the negative band the factor 4m prevents any nonzero center defect being canceled. Thus rm/q is at least a constant times r/D_r. Combining k coordinates gives the claim, and the no-carry sphere shows D_r≤r exp(O(√log r)). This is an exact reduction to the progression-free extremal function inside a restricted construction, not an upper bound for arbitrary marginal collisions.
 
 ## Exact check
 
