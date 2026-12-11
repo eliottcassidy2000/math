@@ -13,3 +13,11 @@ A coloring can optimize independently in each biconnected block, since the block
 A general elementary bound complements the finite search. Force the h−1 highest x-weight edges to be bichromatic; their subgraph has no odd cycle. Randomly flip each connected component. Any additional edge forced monochromatic has an even path between its endpoints of length at least h−1 in the forced subgraph, so that path must use every forced edge. There is at most one such extra edge in a simple graph. With s the h-th largest x value, the expected bill is at most
  [s(1−(h−1)s)+s²]/2 = (s−(h−2)s²)/2.
 Maximize for 0≤s≤1/h: this gives C(G)≤1/9 if h=3, and C(G)≤1/[8(h−2)] if h≥5. The latter does not settle the desired sharp bound, but together with stationarity it narrows the h=5 target to biconnected cores of at most 24 edges. The previous triangle-subdivision proof is a separate sharp result on the physical vertex weights.
+
+## Local flips enforce a heavy edge cover
+
+The support bound sharpens using that each active coloring is globally optimal. Flipping one vertex v cannot reduce its bill; therefore its paid incident squared costs are at most half of all incident squared costs. Average this under the stationarity distribution:
+ C Σ_(e∋v)x_e = Σ_(e∋v)p_e x_e² ≤ (1/2)Σ_(e∋v)x_e².
+For every nonisolated v this forces some incident x_e≥2C. Thus the edges with x_e≥2C form an edge cover of the support on n vertices, requiring at least ceil(n/2) of them. Since every other supported edge already has weight at least C,
+ |E₊| + ceil(n/2) ≤ 1/C.
+In particular a pentagon-threshold counterexample is carried by an at-most-21-edge biconnected triangle-free core (and fewer edges as n increases). This improvement does not require solving any cut LP, just the local stability of the minimizing colorings.
