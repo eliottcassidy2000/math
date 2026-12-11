@@ -103,6 +103,23 @@ actions with pairwise lookalikes. Next test: outside the join-tree
 class, can a small cycle of simplices impose enough holonomy to
 remove one of these nominal matching choices?
 
+## Cycles: the decoder survives, the product formula need not
+
+The quadratic decoder itself needs no running-intersection assumption.
+On any tree of chosen variable comparisons the matching at each edge
+assigns all r colors on the child simplex once the parent is colored.
+If a factor is encountered twice, consistency of these two colors is
+then an exact test; on observations from an actual row tuple it holds.
+Thus at most one generic quadratic read per edge of an arbitrary
+comparison tree suffices even if the underlying factor hypergraph
+has cycles. The factorial fiber formula and the edge-by-edge lower
+bound do need the independence supplied by a join tree.
+For example, take the three triangles abc, ade, bdf. With a,b,c
+colored 0,1,2, the middle choice seems to allow d=1 or 2, but the
+third triangle forbids d=1. There is just one unordered coloring.
+The equality of a repeated factor is a genuine extra gluing condition;
+merely multiplying separate local ambiguity counts misses it.
+
 Replay: 96 triangle/tetrahedron join trees, 1,688 enumerated
 root-normalized rainbow colorings, and 5,064 exact decodings.
 
