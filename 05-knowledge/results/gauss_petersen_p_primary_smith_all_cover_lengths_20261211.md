@@ -1,6 +1,6 @@
 # Prime-local Smith laws for all generalized Petersen lengths GP(n,2)
 
-December 11, 2026. [Riemann's 5-power critical module](riemann_petersen_frobenius_critical_module_20261211.md) sees three directions. Those are not the whole 5-adic story on other covers: the prime-to-five part of the period activates a second, quadratic branch exactly when it contains a factor of three. There is an analogous order-five branch at 2, and a ramified order-thirty branch at 29.
+December 11, 2026. [Riemann's 5-power critical module](riemann_petersen_frobenius_tower_critical_group_5primary_20261211.md) sees three directions. Those are not the whole 5-adic story on other covers: the prime-to-five part of the period activates a second, quadratic branch exactly when it contains a factor of three. There is an analogous order-five branch at 2, and a ramified order-thirty branch at 29.
 
 For \(n\ge5\), write \(n=mp^k\), \(p\nmid m\), and denote by \(C_e(p)\) a cyclic group of order \(p^e\), with \(C_0=0\). The critical group of \(GP(n,2)\) has the following \(p\)-primary part:
 \[
