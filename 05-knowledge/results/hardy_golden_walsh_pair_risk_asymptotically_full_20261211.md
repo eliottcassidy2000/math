@@ -9,22 +9,21 @@ Let m=2^(k−1), b=binom(k,2), and d=b+2. For any nonconstant even character χ 
 ## An entropy estimate for a small Walsh projection of exponentials
 
 Use independent mean-one exponential variables E_i, i=1,...,m, and W_i=E_i/Σ E_i. Let v_i∈{−1,1}^d collect the i-th values of the constant character, all pair characters, and the target. The columns are orthogonal: Σ v_i v_iᵀ=m Id. Let
-[
- Z=m^{-1/2}sum_i(E_i-1)v_i,qquad M=m^{-1}sum_i E_i v_i v_i^T.
-]
+
+    Z = m^(−1/2) Σ_i (E_i−1)v_i,    M = m^(−1) Σ_i E_i v_i v_iᵀ.
+
 Here Z is isotropic and has a density by the full-rank linear map from the continuous E_i. Exponential integration by parts gives the Stein kernel τ(Z)=E[M|Z]. Consequently its squared Stein discrepancy from standard Gaussian is at most E||M−Id||_HS²=d²/m.
 
 Here is a polynomial bound on Fisher information, needed rather than assuming a dimension-free density theorem. Write λ for the least eigenvalue of M. Removing the r−1 smallest E_i, with r=1+floor(m/(2d)), removes at most half the deterministic frame in operator norm, since each v_i has squared norm d. Hence λ≥E_(r)/2. The r-th order statistic of 1−exp(−E_i) is Beta(r,m+1−r) and is at most E_(r). Its fixed inverse moments are O(d^j) at order j for r≥2j, by the beta integral. Thus E λ^(−j)=O(d^j) for each fixed j used below.
 
 To obtain a weak score, lift differentiation in each output direction e into the independent exponential coordinates by
-[
- a_i=m^{-1/2}E_i, v_i^T M^{-1}e.
-]
+
+    a_i = m^(−1/2) E_i v_iᵀ M^(−1)e.
+
 Indeed Σ a_i v_i/√m=e. Integration by parts against the product exponential densities gives the score, up to the standard minus sign, as the conditional expectation of the vector
-[
- b=M^{-1}Z+
- m^{-3/2}M^{-1}sum_i E_i v_i(v_i^T M^{-1}v_i).
-]
+
+    b = M^(−1)Z + m^(−3/2) M^(−1) Σ_i E_i v_i(v_iᵀ M^(−1)v_i).
+
 The field a_i vanishes on the face E_i=0: for fixed positive other E's the frame with that one vector removed remains full rank. Boundary terms at infinity vanish by exponential decay. The inverse-moment bounds justify integration and the differentiation of M^{-1}. For its L² cost, the first term is bounded by λ^(-1)||Z|| and the second by λ^(-2)d^(3/2) meanE/√m, where meanE=m^(-1)Σ E_i; this follows by the operator norm and ||v_i||=√d. Since E||Z||⁴=O(d²) by the bounded fourth moments of each standardized coordinate and E(meanE)^4=O(1), Cauchy–Schwarz gives E||b||²=O(d³+d⁷/m). Adding the Gaussian score term ||Z|| gives the same polynomial bound for relative Fisher information.
 
 Apply the [Gaussian HSI inequality of Ledoux–Nourdin–Peccati, Theorem 2.2](https://arxiv.org/abs/1403.5855): relative entropy is at most (S²/2) log(1+I/S²). For the weak density, apply it first to the Ornstein–Uhlenbeck regularization. Its Stein kernel is the conditional average of the old kernel contracted toward Id, and its relative score is the conditional average of the contracted old relative score by Gaussian integration by parts; neither bound increases. Lower semicontinuity of entropy then yields the bound for Z itself. Using S²≤d²/m and the polynomial I bound gives
