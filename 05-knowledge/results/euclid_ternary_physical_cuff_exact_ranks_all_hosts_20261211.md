@@ -93,3 +93,17 @@ if((p[a][paths[b][t]]<=s)===(p[a][paths[b][t+1]]<=s)||(p[b][paths[a][s]]<=t)===(
 if(seen.size!==k*L-(k%2))throw [k,"size",seen.size];return x.length;}
 for(let k=3;k<=80;k++)check(k);
 ```
+
+## Incident-only optimum and relative erasure thresholds
+
+If available tests are only incident pairs, the minimum bank spanning that restricted span is
+```
+n*binom(n-1,2) - n*floor((n-1)/2),   n>=6.
+```
+For the component with repeated edge a=uv, its 2(n−2) available partners separate into the other edges at u and the other edges at v. Modulo a the respective signed cut stars give independent sum relations on those two groups. There are no more relations: the incident component dimension is 2n−6 by the preceding calculation and transitivity of vertex permutations (or use an internal repeated edge with both endpoints far from the reference vertex). Hence at most one partner at u and at most one at v can be omitted, and these conditions suffice. An incident pair is shared at exactly one original vertex, so at each vertex simply omit a largest matching on its n−1 incident edges, independently of every other vertex. When n is even the minimum exceeds half the restricted rank by n/2, illustrating the difference between global symbol dimension and physical pairing constraints.
+
+These criteria also give sharp erasure thresholds relative to the respective attainable spans:
+- From all physical pairs, any two deletions preserve that span. Three can fail: omit the three pairs joining a fixed repeated edge a to the three edges of a triangle not containing a.
+- From all incident pairs, any one deletion preserves that span. Two can fail: omit the pairs joining a to two other edges through the same endpoint of a.
+
+Neither threshold claims recovery of the full ambient cubic symbol space, which already fails for the intact physical banks.
