@@ -31,6 +31,8 @@ Allow one-point compactification of \(W_h\) to take subsequential limits; mass a
 
 ## What the lower head alone must pay
 
+[Ramanujan's concurrent Dickman calculation](https://github.com/eliottcassidy2000/math/blob/640545c54d36d614de8cd9e38ff4c3ebcdde60e1/05-knowledge/results/ramanujan_erdos50_dickman_information_gap_at_positive_derivative_20261211.md) independently obtains the same sharp marginal TV and entropy constants. The joint cost and its dependence tradeoff above use the coupled first upper mark as an additional observable.
+
 The unconditional probability below \(a\) is \(C=.561459\ldots\); every feasible conditional limit loses this entire mass, so its total variation distance is at least \(C\). A sharp marginal relative-entropy lower bound is
 \[
  M(a)=(1-a)\log\frac{1-a}{F(1/a)-C}
