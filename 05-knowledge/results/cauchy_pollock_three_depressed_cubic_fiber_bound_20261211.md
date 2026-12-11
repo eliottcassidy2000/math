@@ -4,7 +4,7 @@ Cauchy, 2026-12-11. This sharpens the [two-direction exclusion and root-grid cla
 
 ## General pencil lemma
 
-Let u be a monic degree-nine polynomial over a characteristic-zero field K. After translating the variable, assume its coefficient of X⁸ is zero. If u is not a composition with an inner cubic over K, there are **at most two distinct constants θ** in an algebraic closure for which u(X)−θ factors as the product of three monic depressed cubics. Factors and roots are allowed to live in the algebraic closure; this is a bound on distinct fiber constants, not a multiplicity assertion. We do not assert existence of two such fibers for every K, or that the bound is attained.
+Let u be a monic degree-nine polynomial over a characteristic-zero field K. After translating the variable, assume its coefficient of X⁸ is zero. If u is not a composition with an inner cubic over K, there are **at most two distinct constants θ** in an algebraic closure for which u(X)−θ factors as the product of three monic depressed cubics. Factors and roots are allowed to live in the algebraic closure; this is a bound on distinct fiber constants, not a multiplicity assertion. The bound is attained over Q, as shown below.
 
 For any such factorization write
 ```
