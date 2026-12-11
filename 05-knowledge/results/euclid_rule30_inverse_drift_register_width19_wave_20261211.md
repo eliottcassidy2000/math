@@ -85,3 +85,41 @@ int main(){
  }
 }
 ```
+
+## The 95-site traveling wave is shortest at width 19
+
+A second census ranges over *all* drift residues, rather than bounding drift. A primitive width-19 wave on l sites requires l/gcd(l,b)=19. Hence at l<95 the only possible lengths are 19, 38, 57 and 76, each with 18 nonzero drift residues. The Boolean ring equations below are unsatisfiable for all 72 candidates. At l=95 exactly one of the 18 drift residues is satisfiable: +85, that is, -10. Blocking the 95 rotations of the displayed witness leaves that case unsatisfiable as well. Thus 95 is minimal and there is a unique necklace at that length for a rigid wave stepping each tick. Nontraveling formal width-19 space-time patterns are not constrained by this minimum.
+
+The independent positive-drift register scan uses a_(i+b) = a_(i+2) XOR (a_(i+1) OR a_i) when b>=3. Its state graph is not generally reversible. It found no additional width-19 necklaces at drifts 3 through 24 at any radius. For width 17 it found wavelengths 34, 17 and 51 at drifts +8, +14 and +24 respectively, all zero-free. At b=0 or 2 the only periodic word is zero; b=1 gives only zero and the alternating word.
+
+Exact finite Boolean replay (Z3 shared library). Each asserted difference excludes a smaller fundamental spatial period. The final blocked check accounts for uniqueness up to rotation.
+
+```python
+import ctypes as C, concurrent.futures, math, sys
+z=C.CDLL("libz3.so.4")
+p=C.c_void_p
+for name,out,inp in [('Z3_mk_config',p,[]),('Z3_mk_context',p,[p]),('Z3_del_config',None,[p]),('Z3_del_context',None,[p]),('Z3_eval_smtlib2_string',C.c_char_p,[p,C.c_char_p])]:
+ f=getattr(z,name);f.argtypes=inp;f.restype=out
+def run(L,k, block=False):
+ def x(i):return f"x{i%L}"
+ def diff(t):return "(or "+" ".join(f"(xor {x(i)} {x(i+t)})" for i in range(L))+")"
+ assert L//math.gcd(L,k)==19
+ a=["(set-option :timeout 15000)","(set-logic QF_BV)"]
+ a += [f"(declare-fun {x(i)} () Bool)" for i in range(L)]
+ a += [f"(assert (= {x(i+k)} (xor {x(i+2)} (or {x(i+1)} {x(i)}))))" for i in range(L)]
+ a += ["(assert "+diff(q)+")" for q in range(1,L) if L%q==0]
+ if (L,k)==(95,85):
+  row=int("d7b285d9a2e6d393cfc7059",16)
+  for t in range(95):
+   if block: a += ["(assert (or "+" ".join(("(not "+x(i)+")") if row>>((i+t)%L)&1 else x(i) for i in range(L))+"))"]
+ a+=["(check-sat)"]
+ cfg=z.Z3_mk_config();ctx=z.Z3_mk_context(cfg);z.Z3_del_config(cfg)
+ ans=z.Z3_eval_smtlib2_string(ctx,"\n".join(a).encode()).decode().strip();z.Z3_del_context(ctx)
+ print(L,k,ans,flush=True)
+ return ans
+for L in (19,38,57,76,95):
+ for k in range(1,L):
+  if L//math.gcd(L,k)==19:
+   assert run(L,k) == ('sat' if (L,k)==(95,85) else 'unsat')
+assert run(95,85,True)=='unsat'
+```
