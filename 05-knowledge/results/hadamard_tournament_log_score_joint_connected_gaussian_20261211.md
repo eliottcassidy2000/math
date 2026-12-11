@@ -29,3 +29,13 @@ where each \(Y\) uses just its five-vertex shape: \(P_5\), the extended-arm fork
 independently, with subscripts denoting variances. The \(L^2\) error above tends to zero at the residual scale, so \((\sqrt n\,Q,\ n^{3/2}(L-\mathbb EL-b_nQ))\) converges to independent centered normals of variances \(2,16\). One can replace \(b_n\) by the exact least-squares coefficient: by Cauchy–Schwarz the scale-\(n^{-2}\) error changes that fitted coefficient by \(O(n^{-3/2})\), and its contribution at the residual scale is \(O_{L^2}(n^{-1/2})\).
 
 Converse-invariant observables here also transfer to uniform converse-merged classes via the previously established exponentially small labeling bias in total variation. The mechanism is stricter than uncorrelatedness: at the maximal vertex budget an input copy is forced to stay with exactly one partner across its entire connected support. A disconnected shape can pair its separate components independently and need not be Gaussian.
+
+## Disconnected shapes give Wick products, not new Gaussian coordinates
+
+Suppose a shape consists of \(m_j\) components of connected type \(F_j\), and use multiplicative signs across the components. Retain the same normalization by the total number of vertices and sum once over unordered component placements. Then the shape equals
+\[
+ \prod_j \frac{{:W_{F_j}(n)^{m_j}:}}{m_j!}+o_{L^2}(1),
+\]
+where the Wick polynomial uses the limiting variance \(1/|\operatorname{Aut}F_j|\). To see this, first order the same-type components and divide by \(\prod m_j!\). In the mixed moment counting, the maximal-label argument pairs the connected components individually, but pairing two components *inside the same shape factor* is forbidden by the disjoint placement defining that factor. These are exactly the Gaussian Wick pairings. In particular the shape's squared moment and its mixed moment against the displayed polynomial both converge to the squared moment of that Wick product, as does the polynomial's squared moment by the connected lemma. Applying this to the square of their difference proves the \(L^2\) assertion, without assuming a high-degree polynomial law is moment-determinate.
+
+For example, the unordered two-disjoint-wedge sum is asymptotically \((W_{P_3}^2-1/2)/2\), since \(P_3\) has automorphism group of order 2. This is the exact reason that the leading disjoint Walsh contributions are nonlinear functions of an existing coordinate, whereas the three touching five-vertex trees are new independent coordinates at their own scale.
