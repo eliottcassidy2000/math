@@ -27,4 +27,4 @@ Q > Qcrit(d,g) := min_(m integer, m*g>d) m²/(m*g−d).
 ```
 For continuous m>d/g the objective decreases up to 2d/g and increases thereafter (differentiate). So test only floor(2d/g) and ceil(2d/g) that satisfy the domain condition. In total the full denominator family uses at most two prefixes and four integer evaluations.
 
-For the retained primes {2,3,5,7,11,17}, the only candidates are d=2 and d=6. The winning threshold is at d=6, m=23, namely 3462305/37113 = 93.236385...; therefore **97**, not just the previously demonstrated 101, is already stripped by this denominator family. This only certifies the mixed-chart cutoff; the observation classes of the remaining pure chart still depend on its retained base.
+For the retained primes {2,3,5,7,11,17}, the only candidates are d=2 and d=6. The winning threshold is at d=6, m=24, namely 628320/6739 = 93.236385...; therefore **97**, not just the previously demonstrated 101, is already stripped by this denominator family. This only certifies the mixed-chart cutoff; the observation classes of the remaining pure chart still depend on its retained base.
