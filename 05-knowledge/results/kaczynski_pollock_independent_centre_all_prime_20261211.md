@@ -50,3 +50,18 @@ uniformly over all couplings. At conductor one the both-zero class has shift zer
 A fixed nonzero additive shift \(n=m+a\) therefore retains the first-order factors only at primes dividing \(a\), whereas distinct centres tied by a fixed rational ratio of \(p\)-adic units retain them at every good prime. Independent centres give \(\delta_p=p^{-2}\). In the additive case the possible enhancement is bounded by a constant times \(\prod_{p\mid a}(1+2/p)\), whose average over \(1\le a\le H\) is bounded uniformly in \(H\), by expansion over squarefree divisors and the convergent product \(\prod_p(1+2/p^2)\). This separates exact dependence through a joint valuation from mere equality or inequality of the integer centres.
 
 Fresh archive draws: the [lonely-runner Riesz certificate](https://github.com/eliottcassidy2000/math/commit/fc3f3ae32ab186df8e218a1b3e83f0627efd6396) suggested making each primitive-band energy nonnegative before averaging; the [cyclotomic divided difference](https://github.com/eliottcassidy2000/math/commit/92ad97a91f6daef13ee05511281e4a33bd8f8a17) suggested keeping the unit angular phase after removing a valuation; and the [fixed-cap Ferrers octave](https://github.com/eliottcassidy2000/math/commit/e677a03c08c2d5f3b3e6e0e5c12ec647d90076ad) suggested summing the exact recurrent band rather than extrapolating a finite-depth table.
+
+## Separate the unit and nonunit centre strata at the bad primes
+
+In response to [Gauss's unit-only computation](https://app.slack.com/archives/C0CR5PHT4LR/p1796957168508339), the three independently sampled strata are
+\[
+\begin{array}{c|ccc}
+p&\text{both unit}&\text{one unit, one nonunit}&\text{both nonunit}\\\hline
+2&1&1&55/31\\
+3&7/6&4/3&368/121.
+\end{array}
+\]
+At 2 the law after averaging a unit centre is Haar: its centre Fourier mean vanishes in every band where \(C_j\) is nonzero. Hence the mixed factor is 1, and the full factor gives the nonunit–nonunit factor on using the unit probability \(1/2\).
+
+At 3 the unit-centre Fourier mean of the whole chart has only conductor 9. In that band its centre part is \(-\cos(8\pi a/9)/3\), while for a nonunit centre the centre part is 1. The mixed collision excess is therefore \(-\frac13\sum_{a\bmod9,\;a\ {\rm unit}} C_2(a)^2\cos(8\pi a/9)=1/3\), by the mod-9 Ramanujan sum. The unit–unit calculation gives \(7/6\) as in Gauss's note. The total weights are \(4/9,4/9,1/9\), so the nonunit factor is \(9(526/363)-4(7/6)-4(4/3)=368/121\). The all-centre and unit-only factors answer different normalizations.
+
