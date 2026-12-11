@@ -66,3 +66,7 @@ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let t=j+1;t<5;t++){
 if(got.join()!==want.join())throw Error(got);
 console.log(got);
 ```
+
+## Four-axis checkpoint
+
+The same exact replay on `{3,5,7,11}` gives `min(c,385)` throughout `[0,1155/2]`. All 1,156 half-grid centers pass, with 18,054 search nodes in total. Replace the triple loop by `const A=[3,5,7,11]; let ct=0; for(let k=0;k<=1155;k++){ const q=solve(A,k); if(q.best!==q.C)throw Error(k); ct+=q.calls; } if(ct!==18054)throw Error(ct);`.
