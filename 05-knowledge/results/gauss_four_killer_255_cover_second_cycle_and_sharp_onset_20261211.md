@@ -216,3 +216,64 @@ for(let n=1;n<=42;n++){
 if(nodes!==7987)throw Error("node count");
 console.log({nodes,expected});
 ```
+
+## Third mean: branching replaces the single optimal clock
+
+Delete the 57 second-critical states as well as the initial 19. The exact new minimum mean is \(11/36\), certified by the feasible potential for edge cost \(36b-11\). Unlike the first and second optimal layers, its tight directed graph has a **branching** recurrent component: one strongly connected component on 76 vertices with four branching vertices. Suppress deterministic chains. The reduced component is a complete directed bipartite graph with shores \(\{1744,5840\}\) and \(\{6720,23104\}\). Each left-to-right chain has length 19 and each right-to-left chain has length 17. Thus all equality words have length divisible by 36. At length \(36m\), there are exactly \(36\cdot4^m\) equality words with a labeled initial site, so the entropy of this third optimum is \(\log 2/18\), unlike the zero-entropy first two optima.
+
+Indeed, at a labeled initial time constrained to a left branch vertex there are \(4^m\) closed optimal walks of length \(36m\). Each word has exactly \(m\) left-branch visits among its \(36m\) possible initial sites. Double-counting the choice of labeled visit gives the factor 36. A directed cycle at this mean must use only zero reduced cost edges, so it cannot live outside that component. This is a *deleted-state* energy hierarchy, not a statement about the second or third best cover cardinality without deleting states.
+
+### Third-component replay (standalone)
+
+
+```js
+
+const N=1<<15,M=N-1,mask=(1<<6)|(1<<10)|(1<<14);
+const word="0000001001001001001", ban=new Uint8Array(N), seq=[];
+for(let i=0;i<19;i++){const x=parseInt(Array.from({length:15},(_,j)=>word[(i+j)%19]).join(""),2);ban[x]=1;seq.push(x);}
+if(!ban[4681]||new Set(seq).size!==19)throw Error("critical labels");
+function relax(p,q,rounds=400){
+ let h=new Int32Array(N),z=new Int32Array(N),mn=0;
+ for(let l=1;l<=rounds;l++){
+  z.set(h);let change=0;
+  for(let s=0;s<N;s++)if(!ban[s]){
+   const a=(s<<1)&M,b=a+1;
+   if(!ban[b]&&h[s]+q-p<z[b]){z[b]=h[s]+q-p;change++;}
+   if((s&mask)&&!ban[a]&&h[s]-p<z[a]){z[a]=h[s]-p;change++;}
+  }
+  const t=h;h=z;z=t;
+  if(!change)return {ok:true,l,h};
+ }
+ return {ok:false,mn:h.reduce((a,b)=>Math.min(a,b),0),h};
+}
+
+const w2="100100000000011011010010000011000001001011000000000110100";
+for(let i=0;i<57;i++)ban[parseInt(Array.from({length:15},(_,j)=>w2[(i+j)%57]).join(""),2)]=1;
+const out=relax(11,36),h=out.h;
+if(!out.ok)throw Error("third potential");
+const E=Array.from({length:N},()=>[]),I=Array.from({length:N},()=>[]);
+for(let x=0;x<N;x++)if(!ban[x])for(const b of [0,1])if(b||x&mask){
+ const y=(x<<1&M)+b;if(!ban[y]){const c=36*b-11+h[x]-h[y];if(c<0)throw Error("third edge");if(!c){E[x].push([y,b]);I[y].push(x);}}}
+const seen=new Uint8Array(N),order=[];
+for(let s=0;s<N;s++)if(!ban[s]&&!seen[s]){const P=[[s,0]];seen[s]=1;
+ while(P.length){const a=P.at(-1),[v,j]=a;if(j===E[v].length){order.push(v);P.pop();continue;}a[1]++;const u=E[v][j][0];if(!seen[u]){seen[u]=1;P.push([u,0]);}}}
+seen.fill(0);const cycles=[];
+for(let i=order.length-1;i>=0;i--){const x=order[i];if(seen[x])continue;
+ const Q=[x];seen[x]=1;for(let j=0;j<Q.length;j++)for(const v of I[Q[j]])if(!seen[v]){seen[v]=1;Q.push(v);}
+ if(Q.length===1&&!E[x].some(q=>q[0]===x))continue;
+
+ const F=new Set(Q), B=Q.filter(v=>E[v].filter(([u])=>F.has(u)).length!==1).sort((a,b)=>a-b);
+ if(Q.length!==76||String(B)!=="1744,5840,6720,23104")throw Error("third component");
+ for(const v of B)for(const e of E[v].filter(([u])=>F.has(u))){
+  let [u,b]=e,l=1;while(!B.includes(u)){
+   const z=E[u].filter(([x])=>F.has(x));if(z.length!==1)throw Error("nonbranch");
+   u=z[0][0];l++;
+  }
+  cycles.push([v,u,l]);
+ }
+}
+const exp=[[1744,23104,19],[1744,6720,19],[5840,23104,19],[5840,6720,19],[6720,5840,17],[6720,1744,17],[23104,5840,17],[23104,1744,17]];
+if(JSON.stringify(cycles)!==JSON.stringify(exp))throw Error("third transfer");
+console.log({rounds:out.l,cycles});
+
+```
