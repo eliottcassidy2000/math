@@ -14,6 +14,8 @@ In the balanced bipartite random graph with \(n\) vertices on **each** side,
 \]
 In particular, for \(0<p\le1/2\) its minimum CRT budget is \((1+o(1))n\). One star per vertex of one side is asymptotically optimal, even when powers and unrestricted CRT choices are allowed.
 
+**Related rectangle-cover work.** [Pourmoradnasseri and Theis (2017)](https://doi.org/10.37236/5576) study the same bipartite Boolean rectangle problem, including large rectangles and the (p=1/2) covering asymptotic referenced there. The bipartite paragraph here gives the fixed-(p) integer-sized calculation as a CRT corollary. The rooted-forest spine on general (G(n,p)) is a different capacity question; it allows more than one biclique in a single coordinate.
+
 ## Random common-neighbor bounds
 
 Put \(L=\lceil4\log n/|\log p|\rceil\). A union bound for the two sides of \(K_{L,L}\) shows that with high probability there is no such biclique. Also, simultaneously for every vertex set \(S\) with \(j=|S|\le L\), there are at most
