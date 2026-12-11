@@ -174,7 +174,8 @@ int run(int first, int last, const fs::path& directory, double allowed_seconds) 
 
 // Evaluate selected affine sections directly; completeness depends on the supplied list.
 int selected_rows(int h, const fs::path& source) {
-    if (h < 3 || h > 20) throw std::runtime_error("selected sections require depth 3 through 20");
+    // At width 21 the unrestricted upper bound on the count is still 2^63.
+    if (h < 3 || h > 21) throw std::runtime_error("selected sections require depth 3 through 21");
     std::ifstream file(source);
     if (!file) throw std::runtime_error("cannot read section list");
     const int n = 1 << h;

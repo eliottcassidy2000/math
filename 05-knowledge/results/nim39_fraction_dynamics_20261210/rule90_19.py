@@ -41,3 +41,46 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def cyclic_37_power(exponent, modulus):
+    def normalize(terms):
+        cyclic = [0]*37
+        for i, a in enumerate(terms):
+            cyclic[i % 37] += a
+        return [(a-cyclic[-1]) % modulus for a in cyclic[:-1]]
+
+    def multiply(left, right):
+        terms = [0]*71
+        for i, a in enumerate(left):
+            for j, b in enumerate(right):
+                terms[i+j] += a*b
+        return normalize(terms)
+
+    result = normalize([1])
+    base = normalize([0,1]+[0]*34+[1])
+    while exponent:
+        if exponent & 1:
+            result = multiply(result,base)
+        base = multiply(base,base)
+        exponent >>= 1
+    return result
+
+
+def precision_check():
+    phase = cyclic_37_power(87381,4)
+    error = [(a-int(i==0)) % 4 for i,a in enumerate(phase)]
+    assert all(a in (0,2) for a in error)
+    error_mask = sum((a//2) << i for i,a in enumerate(error))
+    assert error_mask == 0xccccccccc
+    for k in range(1,8):
+        modulus = 1 << k
+        t = (1 << (k-1))*pow(1 << (k-1),-1,19)
+        word = cyclic_37_power(4599*t,modulus)
+        assert [a % 2 for a in word] == cyclic_37_power(4599,2)
+        assert cyclic_37_power(4599*t*19,modulus)==[1]+[0]*35
+    print('mod-four carry',hex(error_mask),'precision clock checked through seven bits')
+
+
+if __name__ == '__main__':
+    precision_check()

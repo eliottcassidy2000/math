@@ -67,7 +67,7 @@ def carry_gram(first, second):
                for j in (second // 2, (second + 1) // 2)) / 4
 
 
-def inverse_square_sum(width, inverse_offset=2, marked=False):
+def inverse_square_sum(width, inverse_offset=2, marked=False, two_flip_only=False):
     size = 1 << width
     target_mask = 1 + size // 2
     groups = defaultdict(list)
@@ -83,7 +83,7 @@ def inverse_square_sum(width, inverse_offset=2, marked=False):
     for (weight, residue), members in groups.items():
         for (w, a, t), (v, b, u) in combinations(members, 2):
             output_xor = w ^ v
-            if marked and output_xor != target_mask:
+            if (marked or two_flip_only) and output_xor != target_mask:
                 continue
             first = (9 * a + inverse_offset) % size
             second = (9 * b + inverse_offset) % size
@@ -106,6 +106,12 @@ if __name__ == '__main__':
         gap = inverse_square_sum(h, 2, True) - inverse_square_sum(h, competitor, True)
         expected = Fraction(1, 24) if h == 3 else Fraction(8*(h-3), 3*4**h)
         assert gap == expected
+        full_true = inverse_square_sum(h, 2, two_flip_only=True)
+        full_other = inverse_square_sum(h, competitor, two_flip_only=True)
+        exact_count = {3: 1, 4: 1, 5: 3, 6: 7}.get(h, h**2//4 + h//2 - 6)
+        assert full_true - full_other == Fraction(8 * exact_count, 3 * 4**h)
+        if h == 3:
+            assert (full_true, full_other) == (Fraction(1, 12), Fraction(1, 24))
     for h in (2, 3, 4, 7, 11):
         value = inverse_square_sum(h)
         print(f'width={h} all-row squared mass={value} ({float(value):.9f})')
