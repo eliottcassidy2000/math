@@ -69,3 +69,10 @@ function control(A,B,N){
 control(8n,3n,180); // G=55: includes both first odd and even resonances
 control(16n,9n,240);
 ~~~
+
+**Either order of positions.** The same proportionality formulas hold for a signed fixed offset \(s\), after clearing the negative power of \(B\) if necessary. The test \(G\mid V_d/V_g\) is unchanged. Use whichever mesh is deeper for the single progression count. The symmetric intensity formula for either order is
+\[
+ \frac1J\,\frac{\min(xM_1/P_s,\ yM_2/Q_s)}{\max(M_1,M_2)}+o(J^{-1}),
+ \qquad M_2/M_1=A^{2s+d}.
+\]
+This also proves the odd exclusion in both directions needed for the finite-menu block argument.
