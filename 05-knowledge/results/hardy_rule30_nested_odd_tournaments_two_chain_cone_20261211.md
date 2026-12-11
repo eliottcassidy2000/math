@@ -61,6 +61,16 @@ The cross-arc array is a square raster grown one L-shaped border at a time. Spac
 
 A circular crop of the square raster gives a literal Gauss-circle sidecar: \((i,j)\in\mathbb Z_{>0}^2\) with \(i^2+j^2\le R^2\). The \(q\)-th border contributes \(2b-\mathbf1_{b=q}\) sampled arcs with \(b=\min(q,\lfloor\sqrt{R^2-q^2}\rfloor)\) for \(q\le R\), and zero beyond. Complete borders extend through \(\lfloor R/\sqrt2\rfloor\). Across all borders the number of sampled arcs is \((G(R)-1-4\lfloor R\rfloor)/4\), where \(G\) is the full lattice disk count. This is a count of tested coordinates, **not** an assertion that the live bits in the disk are equally distributed. A useful next experiment is to compare such annular bit statistics at equal area against equally large square or triangular cuts, after separating their deterministic boundary bias.
 
+## A permanent converse asymmetry appears at time four
+
+Taking the converse swaps the intrinsic types. A new \(a_i\) is the old \(b_i\), and a new \(b_j\) the old \(a_j\): their within-type orders reverse in exactly the required way. The cross matrix of the converse is therefore \(M^{\mathsf T}\). So a finite or infinite encoded board is self-converse **if and only if** its cross matrix is symmetric. Among all \(2^{q^2}\) independent rim histories to depth \(q\), exactly \(2^{q(q+1)/2}\) are self-converse. These counts concern the encoded family, not all tournaments of order \(2q+3\).
+
+For the actual Rule 30 seed, times two and three give the symmetric matrices \([0]\) and \(\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)\). At time four the row is \(\texttt{110010001}\) and the matrix is
+\[
+                  \begin{pmatrix}0&1&0\\1&1&0\\0&1&0\end{pmatrix}.
+\]
+The pair \(M_{23}=0,\ M_{32}=1\) stays unchanged forever. Every later finite prefix and the infinite union is therefore non-self-converse, while each still has the same three orientation-preserving core rotations. This is a persistent, unmarked symmetry consequence of a concrete early row, not a prediction about center-column frequency.
+
 ## Reproducible check
 
 The replay checks all 531 matrices of side 0–3 after relabeling, exactly reconstructs the first 129 rows of the single-seed run (times 0 through 128), and verifies the subdiagonal center readout. The module proof handles arbitrary depths.
