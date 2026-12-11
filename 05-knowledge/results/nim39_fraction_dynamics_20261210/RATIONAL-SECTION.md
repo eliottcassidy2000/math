@@ -1,10 +1,10 @@
 # A rational candidate for the ordinary Collatz section maximum
 
-The maximizing affine orbits at widths 9 through 12 all contain the restriction of **one rational 2-adic input map**,
+The maximizing affine orbits at widths 9 through 13 all contain the restriction of **one rational 2-adic input map**,
 $$
                      G(x)=(x-2)/9.
 $$
-Precomposing with binary complement gives the same section energy using $-(x+3)/9$. The positive representative has $9a=1$, $9b=-2$; the negative has $9a=-1$, $3b=-1$. Reduction by the proven sixteen affine symmetries gives exactly $(57,14),(57,142),(455,341),(455,341)$ at widths 9–12. At width 13 it gives $(455,1365)$, the known witness from the ongoing exhaustive run. Widths seven and eight had different optimizers. This identifies an actual rational input section beyond a coincidence of adjacent finite residues. [Search and orbit definition](SECTION-SEARCH.md)
+Precomposing with binary complement gives the same section energy using $-(x+3)/9$. The positive representative has $9a=1$, $9b=-2$; the negative has $9a=-1$, $3b=-1$. Reduction by the proven sixteen affine symmetries gives exactly $(57,14),(57,142),(455,341),(455,341)$ at widths 9–12. At width 13 it gives $(455,1365)$, the unique maximizing orbit in the completed census of all 2,097,152 representatives. Widths seven and eight had different optimizers. This identifies an actual rational input section beyond a coincidence of adjacent finite residues. [Search and orbit definition](SECTION-SEARCH.md)
 
 **Frozen forecast before testing its descendants.** Among the four lifts of this orbit at width 14 and the sixteen lifts at width 15, I predict the true rational continuation is the unique highest-energy orbit at each width. I predict its energy remains above 1.4 times ordinary $Q$ through widths 14–17 and exceeds 1.5 times ordinary $Q$ by width 17. Enumerating all descendants of this one width-13 orbit does not settle the globally maximizing orbit at any of these larger widths.
 

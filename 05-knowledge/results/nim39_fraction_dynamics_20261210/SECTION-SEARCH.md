@@ -55,5 +55,8 @@ On the session host h=9 took 0.24 s and a partial h=10 run processed about 8,600
 | 10 | 32,768 | 36,334,528 | (57,142) | 27,898,048 |
 | 11 | 131,072 | 170,877,632 | (455,341) | 126,018,752 |
 | 12 | 524,288 | 788,499,904 | (455,341) | 563,961,280 |
+| 13 | 2,097,152 | 3,582,703,040 | (455,1365) | 2,497,249,472 |
 
-The last block gives $M_{12}=12,320,311/1,073,741,824$ and $-\log_2(M_{12})/12=0.537122055\ldots$. The mixed-section inequality converts each completed block into an all-depth bound. Only a completely enumerated next row can improve the reported maximum certificate.
+The 12-bit block gives $M_{12}=12,320,311/1,073,741,824$ and $-\log_2(M_{12})/12=0.537122055\ldots$. The mixed-section inequality converts each completed block into an all-depth bound. Only a completely enumerated next row can improve the reported maximum certificate.
+
+**FINITE-EXACT, width 13.** The completed census covers all 33,554,432 parameter pairs. It gives $M_{13}=55979735/8589934592$ and $-\log_2(M_{13})/13=0.5585845137\ldots$. The 16 equivalent raw maximizers consist of one orbit. Its representative reduces at width twelve to the winning orbit $(455,341)$. The [slope-weighted twelve-bit transfer](SLOPE-TRANSFER.md) still supplies the stronger all-width decay exponent.

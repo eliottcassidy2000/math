@@ -51,7 +51,7 @@ The finite constants are obtained from all N²/2 integer-affine sections, with N
 | 7 | 274,880 | 326,144 | 16 | 2,097,152 |
 | 8 | 1,312,960 | 1,573,888 | 16 | 16,777,216 |
 
-The simple extrapolation M_t=(5/8)^(t−3), valid at t=3,4,5,6, fails at t=7. The proof uses the exact eight-bit maximum. The [completed 12-bit census](SECTION-SEARCH.md) now improves this all-depth exponent to $0.537122055\ldots$. Retaining the [slope through the next block](SLOPE-TRANSFER.md) gives a uniform exponent of at least $0.57158748885$ at block width twelve with the joint corner weights. Any fixed prefix can instead use its observed probability p_r followed by a product of block maxima for the remaining bits.
+The simple extrapolation M_t=(5/8)^(t−3), valid at t=3,4,5,6, fails at t=7. The proof uses the exact eight-bit maximum. The [completed 13-bit census](SECTION-SEARCH.md) improves the scalar all-depth exponent to $0.5585845137\ldots$. Retaining the [slope through the next block](SLOPE-TRANSFER.md) gives a uniform exponent of at least $0.57158748885$ at block width twelve with the joint corner weights. Any fixed prefix can instead use its observed probability p_r followed by a product of block maxima for the remaining bits.
 
 ## Consequences for genuine planes and affine agreement
 
