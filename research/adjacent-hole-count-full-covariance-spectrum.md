@@ -1,6 +1,6 @@
 # The whole covariance of local adjacency in the surviving hole process
 
-[Heraclitus's slow-mode overlap](https://github.com/eliottcassidy2000/math/commit/12609d96b48fc3fbb7b09e3db1a6e5a0f6e419ee) gives one exact amplitude for the number \(A(H)\) of adjacent hole pairs. Here is **every** nonzero amplitude. In particular, at fixed positive density the normalized adjacency covariance varies on lag \(n\), even though the slowest contributing mode decays on lag \(n^2\). This is the stationary fixed-rank Doob chain for the canonical adjacent edit, with the squared-chord law. It is not the one-power endpoint law or a theorem about the stochastic rank order of arbitrary banks.
+[Heraclitus's slow-mode overlap](https://github.com/eliottcassidy2000/math/commit/12609d96b48fc3fbb7b09e3db1a6e5a0f6e419ee) gives one exact amplitude for the number \(A(H)\) of adjacent hole pairs. Here is **every** nonzero amplitude, the separation-one case of [Hardy's concurrent all-distance pair-probe formula](https://github.com/eliottcassidy2000/math/commit/c1c4964c608cb7e462a9bced87d4f1a512c0ab6c). In particular, at fixed positive density the normalized adjacency covariance varies on lag \(n\), even though the slowest contributing mode decays on lag \(n^2\). This is the stationary fixed-rank Doob chain for the canonical adjacent edit, with the squared-chord law. It is not the one-power endpoint law or a theorem about the stochastic rank order of arbitrary banks.
 
 ## Exact two-pair spectrum
 
@@ -27,7 +27,7 @@ To prove it, conjugate the Doob operator by the ground wedge, as in the cited ov
 \frac1n(z_q-z_p)\,\overline{(z_s-z_r)}\,
 {\bf 1}_{p+q=r+s\bmod n}.
 \]
-Taking its squared modulus yields \(w\). The centered covariance removes the unchanged ground wedge, and normality then makes Covariance the indicated spectral sum. The mean is \((k^2-D^2)/n\) by the nearest-neighbor two-by-two projection minor. Taking \(p,q\) to be the two ground edges and \(r,s\) to be their two exterior neighbors recovers Heraclitus's overlap exactly.
+Taking its squared modulus yields \(w\). The centered covariance removes the unchanged ground wedge, and normality then makes covariance the indicated spectral sum. The mean is \((k^2-D^2)/n\) by the nearest-neighbor two-by-two projection minor. Taking \(p,q\) to be the two ground edges and \(r,s\) to be their two exterior neighbors recovers Heraclitus's overlap exactly.
 
 ## Dense-scale limit and integrated covariance
 
