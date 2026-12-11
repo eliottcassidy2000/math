@@ -48,6 +48,8 @@ There is also an exact Moore selector on the tree clocks. Use the returning prim
 
 In the degree-two Moore problem every odd cycle works as diameter varies. At degree three and diameter at least two only Petersen survives. Another route to the same graph takes the antipodal quotient of the dodecahedron. The quotient drops information relevant to play: remove one Petersen vertex and each remaining start loses at vertex geography, whereas removing both lifts on the dodecahedron makes every remaining start win. This is a direct test of which game the surface projection preserves. [Moore distinction](../prime_cycle_surfaces_20261207/README.md#why-petersen-appears-between-the-two-figurate-axes) · [Game on the cover](GEOGRAPHY.md)
 
+There is a second concrete comparison on the five rank clocks themselves. The full $K_5$ of pairwise phase reports sees all 162 full-support Milnor characters. Omitting only the upper $18$–$36$ report leaves 42. The $K_{3,3}$ with clock periods $2,3,12$ on one side and $6,18,36$ on the other sees exactly the same 42. Its one missing order-nine comparison restores the other 120. There are exactly 18 minimum four-report trees on the original five clocks, and exactly eleven reports are necessary and sufficient to correct one false report. [Phase axes and prime-layer cuts](../prime_cycle_surfaces_20261207/PHASE-AXES.md)
+
 ## Where the two number lists cross
 
 | Input and operation | Output | What the number measures |
