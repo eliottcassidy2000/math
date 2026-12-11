@@ -47,4 +47,26 @@ All three distances lie between \(t\) and \(3t\), and are ordered \(r_1<r_2<r_3\
 
 On any fixed bounded interval of positive distances, the rescaled distance measure divided by \(\delta_j^{1/3}\) converges to the measure with density \(A r^{-2/3}/3\), by the tangent assumption. The product limit applies to the displayed region, whose boundary has measure zero. Its three-dimensional volume is \(t^2/100\); the product density is at least \(A^3/[27(3t)^2]\). Therefore **each** fixed region contributes at least \(A^3/24300\) to the limiting probability divided by \(\delta_j\), independent of its scale. For any fixed \(K\), the union of the first \(K\) regions puts at least \(KA^3/24300\) into that liminf. Uniform output requires the ratio to equal 1. Choosing \(K>24300/A^3\) is a contradiction. This is a fixed-finite-family limit followed by choosing \(K\), not an exchange of an infinite sum with the limit.
 
-Thus every putative saturating limit must have an upper endpoint which stays irregular under magnification, even though the amount of mass is pinned to cube-root order. A remaining route is to show that the exact small-sum convolution in Section 2 forces a homogeneous upper tangent, or else to find a hostile irregular pair of positive endpoint measures satisfying that convolution without creating a midpoint pileup. The convolution alone has not been shown to force the tangent.
+Thus every putative saturating limit must have an upper endpoint which stays irregular under magnification, even though the amount of mass is pinned to cube-root order. The obstruction uses the midpoint as well as the upper endpoint. The next example shows why that distinction is needed.
+
+## 4. The positive convolution law alone has log-periodic examples
+
+Set \(\alpha=1/3\). On the positive half-line take the right-endpoint distance density
+\[
+ R(t)=\frac{t^{\alpha-1}}{\Gamma(\alpha)}(1+\eta\cos(\log t)),
+ \qquad 0<\eta\ll1 .
+\]
+For real Laplace variable \(s>0\), put \(z=s^{-i}\) and \(c=\eta\Gamma(\alpha+i)/(2\Gamma(\alpha))\); then its transform is \(s^{-\alpha}(1+cz+\overline c/z)\). Expand the analytic function \((1+cz+\overline c/z)^{-2}=\sum_{k\in\mathbb Z}g_k z^k\) on the fixed annulus \(e^{-(\pi/2+1)}\le |z|\le e^{\pi/2+1}\). For small \(\eta\) the denominator is bounded away from zero throughout a neighborhood of the closed annulus. Cauchy's coefficient bound gives \(g_k-\mathbf1_{k=0}=O(\eta e^{-(\pi/2+1)|k|})\). Define the left-endpoint density by
+\[
+ L(t)=\frac13\sum_{k\in\mathbb Z}
+           \frac{g_k\,t^{\alpha+ik-1}}{\Gamma(\alpha+ik)} .
+\]
+The reciprocal gamma bound from [vertical-strip Stirling](https://dlmf.nist.gov/5.11.E9) shows that the nonconstant contribution, divided by \(t^{\alpha-1}\), is uniformly \(O(\eta)\). Positive and negative indices are conjugate, so for small nonzero \(\eta\) the sum is real and strictly positive, with leading constant \(1/(3\Gamma(\alpha))\). Absolute convergence also justifies termwise Laplace integration. The transforms then satisfy
+\[
+ \widehat L(s)\widehat R(s)^2=\frac{1}{3s}.
+\]
+By uniqueness of the Laplace transform for these locally finite measures, \(L*R*R=1/3\) as a density on the positive half-line.
+
+Place \(L(t)\) near 0 and \(R(b-t)\) near \(b=1/2\), cutting each off sufficiently close to its endpoint, and fill the interior with a nonnegative density to make a probability law. Its endpoint equation in Section 2 holds exactly for all sufficiently small \(s\). The upper-endpoint mass is a positive cube-root power times a nonconstant continuous periodic function of \(\log s\); no choice of magnifying sequence turns that function into a constant on all test radii. This is an exact counterexample to obtaining a homogeneous tangent **from only the positive endpoint convolution condition**.
+
+However this example does not give uniform forward witnesses: \(R(t)\) is bounded below by a positive multiple of \(t^{-2/3}\). Each disjoint region from Section 3 still contributes a fixed positive multiple of \(\delta\) for \(3\delta4^i\) within the density range, giving a midpoint excess of order at least \(\delta\log(1/\delta)\). Thus the saturation problem now needs a joint constraint from the endpoint and midpoint laws, not just the local positive convolution.
