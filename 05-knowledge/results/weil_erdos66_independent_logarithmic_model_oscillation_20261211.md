@@ -10,7 +10,7 @@ W_n = sum over 1≤i<j, i+j=n of X_i X_j,
 mu = pi c²/2,
 I_mu(x) = x log(x/mu) − x + mu,   x>0.
 ```
-For any fixed 0<x_-<mu<x_+ with both I_mu(x_-) and I_mu(x_+) less than 1/4, almost surely **every sufficiently large dyadic block** [2^k,2^(k+1)) contains an n with W_n≤x_- log n and one with W_n≥x_+ log n. Thus the ordered count, 2W_n plus a possible diagonal summand of size at most one, has distinct normalized liminf and limsup. The 1/4 rate range is sufficient for this obstruction, not an assertion of the exact extremal constants. Unrestricted Erdős #66 remains open.
+For any fixed 0<x_-<mu<x_+ with both I_mu(x_-) and I_mu(x_+) less than 1/4, almost surely **every sufficiently large dyadic block** [2^k,2^(k+1)) contains an n with W_n≤x_- log n and one with W_n≥x_+ log n. Thus the ordered count, 2W_n plus a possible diagonal summand of size at most one, has distinct normalized liminf and limsup. The 1/4 rate range is sufficient for this obstruction, not an assertion of the exact extremal constants. Unrestricted Erdős #66 remains open. For the independent model, the subsequent [relative-tail theorem by Erdős](https://github.com/eliottcassidy2000/math/commit/77037bb5eace4367b27bb16955209dbf4a5e6109) identifies the exact extremal constants using a sharper generating-function estimate.
 
 ## A single matching and two superposed matchings
 
