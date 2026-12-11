@@ -47,3 +47,13 @@ for(const [p,q] of [[3,5],[3,7],[5,7],[5,11],[5,13],[5,17],[5,19]]){
 }
 if(cnt!==378)throw Error(cnt);
 ```
+
+## Two centers already break the theorem
+
+[Parmenides independently gave the all-prime one-center result](https://app.slack.com/archives/C0CR5PHT4LR/p1797031525068319), and suggested testing two centers. For the minimum of the distances to two centers, there is a strict gap even at p=3,q=5 with **integer** centers 4 and 6 on the circle of length 15. In ordinary residue units the CRT weight table is
+     
+    4  0  6  1  3
+    4  3  1  6  0
+    1  5  2  2  5
+     
+(the anchor row and column are first). With anchor excluded, the four row selections ∅,{1},{2},{1,2} give cover costs 7,10,3,5 and signed costs 7,14,8,5. For verification, fix the row set and for each column let B be the sum of its unselected-row cells and D the sum of its selected-row cells. The unsigned contribution is min(B,column cost), and the signed one is min(B,column cost+D). Adding the chosen rows gives the displayed numbers. Including the anchor of cost 4 produces **cover optimum 3, signed optimum 4**. The winning cover uses row 2, columns 1 and 3, and cells (1,2),(1,4); the first two columns are doubly hit on row 2. The signed optimum simply uses the anchor. The strict gap also persists under sufficiently small perturbations of both centers by continuity. This is a geometric two-center counterexample, not a one-center gap or an obstruction under further physical occupancy constraints.
