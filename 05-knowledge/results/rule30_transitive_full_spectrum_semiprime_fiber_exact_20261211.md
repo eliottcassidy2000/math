@@ -1,6 +1,6 @@
 # The maximal all-plus spectral fiber at multiplier two is eight for semiprimes
 
-Let N=n+1=2pq for distinct odd primes p,q, and consider the all-plus observer's two full flipped spectra over an odd transitive parent, with a freely chosen sign attachment. The maximum possible fiber contains **exactly eight** binary attachments, or **exactly four** after specifying the center. This sharpens [Hardy's low-width obstruction](https://github.com/eliottcassidy2000/math/commit/c45698b609a4fc9414925b90349a2dab25a3376c), which rules out realizing the full 16-point factor cube at multiplier two. It does not settle whether every fiber can be decoded in three adaptive physical reads, or two further reads after the center. The sharp fiber has a three-coordinate cube, so that many reads are necessary in the worst case.
+Let N=n+1=2pq for distinct odd primes p,q, and consider the all-plus observer's two full flipped spectra over an odd transitive parent, with a freely chosen sign attachment. The maximum possible fiber contains **exactly eight** binary attachments, or **exactly four** after specifying the center. This sharpens [Hardy's low-width obstruction](https://github.com/eliottcassidy2000/math/commit/c45698b609a4fc9414925b90349a2dab25a3376c), which rules out realizing the full 16-point factor cube at multiplier two. The optimal worst-case adaptive budget is three physical reads if the first coordinate can be chosen after the spectra. If the center is already specified, two further reads might not always suffice.
 
 ## Rails and legal sign assignments
 
@@ -26,6 +26,12 @@ Take p>=5 to be the larger prime. Use three star-odd directions: C equal to 1 on
     D(2,v)=r(v),    D(−2,v)=−r(−v),    D(0,v)=r(−v)−r(v).
        
 These are flat ±1/0, disjoint, and star-odd. D has zero sum over each row and each column, so is pure order pq; B is pure order p and C pure order one. Their pairwise products vanish in R. Fill the remaining reciprocal positions by a star-fixed sign assignment E. Then E±C±B±D gives eight distinct legal attachments sharing one norm and trace. Four share either center. This is a three-row alternative to [Lagrange's full-width flat filters](https://github.com/eliottcassidy2000/math/commit/213b360fdc3623aba0e9e29dd5a88e590c7b8325); it works even for the pair 3,5, where a naive product of disjoint odd and even local filters on one rail cannot provide these three directions.
+
+## Exact adaptive budget when the first bit can be chosen
+
+Every such record can be decoded with at most **three** physical bit probes, chosen after seeing the spectra, if the center is not a mandated first query. This uses only the global star symmetry and the eight-word theorem. Remove coordinates fixed by E and record just the active star-odd signs. The fiber is an antipodal binary code, since global star negates every active sign. Any active bit bisects it. If there are at most six words, this leaves at most three and at most two further probes suffice.
+
+For eight words, choose one word from each of the four antipodal pairs. View each physical coordinate as its column of four signs on those representatives, modulo complementation. There must be two coordinate columns differing in exactly two positions. If not, after normalizing one column to the all-plus word, every distinct other class can be taken to be a singleton change. Two distinct singleton changes would differ at exactly two positions, so there would be at most two column classes. But then only four whole words could be distinguished, not eight. Reading the two balanced columns leaves exactly two words for each pair of replies: among four representatives the product of the two columns is balanced, and within each antipodal pair the first answer chooses one word. A third, branch-dependent coordinate separates the final pair. The constructed eight-word record proves optimality. If the center has already been read, the availability of a balanced second column relative to that specific first column is a separate question; at most three more reads suffice by the four-word bound.
 
 ## Exact replay
 
