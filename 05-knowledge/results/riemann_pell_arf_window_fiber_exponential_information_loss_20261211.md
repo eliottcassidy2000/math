@@ -1,0 +1,24 @@
+# The Pell window semigroup forgets exponentially many itineraries
+
+The [exact Pell window law](https://github.com/eliottcassidy2000/math/blob/0762c6cc37df8ab53a67b77f35892dff6c025dc4/05-knowledge/results/riemann_pell_packets_exact_binary_windows_and_greedy_forcing_20261211.md) describes the common binary windows of all orientations of the signed factors. By the [window dictionary](https://github.com/eliottcassidy2000/math/blob/aeceb114c0e6458dc812b79121ead45e06b87aae/05-knowledge/results/hadamard_signed_interval_numerical_semigroup_window_dictionary_20261211.md), an itinerary T is a cofinite subset of the nonnegative integers containing zero, with signed polynomial (1−X) sum_(n in T) X^n. Its allowed windows are exactly the additive stabilizer Stab(T)={n : n+T⊆T}.
+
+**Result.** For the k-th common Pell window semigroup S_k, at least phi^(b_k−4k+3) distinct itineraries have stabilizer *exactly* S_k, where phi=(1+sqrt(5))/2 and k>=2. This is exponential in the signed polynomial degree L_k, not just in the number of Pell layers. It gives a much larger fiber of the window invariant, **not** a larger Ferrers response fiber: the autocorrelation can change even though every binary window test is identical.
+
+## Semigroup structure
+
+Put S_0=N_0, d=b_k, c=L_k, and S=S_k. The exact window law says S={0} union (d+S_(k−1)). It has conductor c, multiplicity d, and genus c−k, since there are k nongaps from 0 through c−1. As d>=L_(k−1) we have d in S_(k−1); this proves addition is closed. The same recursion makes S an **Arf semigroup**: for x>=y>=z in S, x+y−z stays in S. For z=0 this is closure; otherwise subtract d from all three and use induction. Its descending multiplicity sequence is the Pell sequence down to b_1, then constant 1. (For the standard terminology, see [On the Enumeration of Arf Numerical Semigroups](https://doi.org/10.1007/s00233-025-10503-8).)
+
+There are direct exact formulas. The pseudo-Frobenius gaps, those gaps g with g+s in S for all positive s in S, form precisely S_(k−1) minus S. Necessity follows by adding d; sufficiency follows because every positive s=d+u with u in S_(k−1). Hence the type is d−1 by the difference of the two genera. The minimal generators are d together with d+g for these gaps g. Indeed d+u with nonzero u in S_(k−1) is reducible precisely when u is already in S: a decomposition into two positives implies u=d+u_1+u_2 in S, and the reverse implication uses the split d+u. The embedding dimension is therefore exactly d.
+
+## Explicit large fiber, separated already from autocorrelation
+
+Start with B=S union (1+S), so that the bit at position 1 is present. For k>=2, neither 2 nor c−1 is in B. Every sub-conductor positive s in S is at most c−3, and these s's are separated by at least 3 (in fact the gaps between distinct such s's are at least b_2). In particular s+2 is absent from B.
+
+Let I=[c−d,c−2] intersect the integers. Remove the four positions s−1,s,s+1,s+2 for every sub-conductor positive s in S. The remaining allowed positions form disjoint runs, with total size m at least d−1−4(k−1)=d−4k+3. Choose any subset U of those positions with no consecutive pair, and put T=B union U.
+
+* Every positive element of S stabilizes T. It preserves B, and moving any optional u by a positive semigroup element lands at u+d or higher, at least c.
+* A stabilizing n must already belong to T, since 0 belongs to T. If n is 1, n+1=2 is missing. If n is a sub-conductor s+1 with positive s in S, n+1=s+2 is missing. If n is optional, n+1 is missing by the forbidden positions and independence. Thus every extra point of T fails the stabilizer test just by adding the marked element 1.
+
+Each run of r available positions contributes F_(r+2) distinct independent subsets (F_0=0, F_1=1), at least phi^r. Consequently there are at least phi^m different signed polynomials with exactly the same legal windows. The construction also certifies that the conductor of each T is c. These are genuinely more than reciprocal Pell orientations. For instance the exact total number of all itineraries realizing S_k starts 2, 22, 33,438 for k=1,2,3. The exhaustive count tests only S⊆T⊆{n>=0:c−1−n not in S}, from the reflection obstruction, then directly tests every translation below c. Separately 2,560 constructed examples through k=6 passed the same translation test.
+
+An individual optional insertion creates two new nonzero successive differences of the 0/1 itinerary because both neighbors are absent. Thus at least the constant coefficient of signed autocorrelation changes when the number of optional insertions changes. This gives a concrete strict hierarchy: the full legal-window invariant does not recover the autocorrelation that the Ferrers inverse uses. The marked bit that disproves illegal translations is the same bit for all extra positions, unlike the separate boundary obstruction in the Pell packet itself.
