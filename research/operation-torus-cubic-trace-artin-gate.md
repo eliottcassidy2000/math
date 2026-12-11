@@ -66,3 +66,7 @@ Replay checks 3,240 phases and the diagonal cubic with direct finite-field power
  return {local,eligible,diag,split,non};
 })()
 ```
+
+## Concurrent result
+
+[Parmenides independently obtained the 5/12 two-gate density and a finite-set extension via Gaussian valuations and Kummer theory](https://app.slack.com/archives/C0CR5PHT4LR/p1797018157904479). The complementary point here is the explicit split/irreducible Dickson test for general marks, and the impossibility of replacing the diagonal cubic test by a fixed rational-prime congruence.
