@@ -28,6 +28,20 @@ In particular this completes the deck-invariant genus formula highlighted by Sha
 
 Indeed at base genus 1+w all faces are quadrangles. At least two wind vertically by the parity certificate and total signed face voltage zero. Each four-tick winding square has voltage ±1 in the time-wrap generator, so its lifts replace D faces by D/r. The prior [one-column odd-wrap construction](https://github.com/eliottcassidy2000/math/commit/9ba104b4dd3e71adc17fcf74a84d54ff927926eb) has exactly two. A higher-genus base cannot do better: even with no face loss its lift incurs at least D more handles than 1+wD. For even widths a contractible quadrangulation gives the minimum 1+wD. This is a constraint on deck-invariant rotations; unrestricted covers can do better.
 
+## Exact number of labeled rotations at every width
+
+Shannon [independently completed](https://github.com/eliottcassidy2000/math/commit/d8a26a872e95c85a86edea73f4fc0c71a88ca3e8) the parity certificate in the concurrent pass using a 528-state graph from anchored face banks. Both graphs have exactly the same cyclic components by size and internal edge count. Our seam representation also makes the absolute count read immediate: the local search produces 866 panels and 866 distinct edges, so no two panels are merged into one transition. A labeled rotation is consequently one closed walk with its starting column fixed (not a class modulo cyclic shift). The number is the trace of the w-th adjacency power.
+
+In the large component the reciprocal characteristic polynomial det(1−xA) is
+
+    (1+x²)^4 (1−x²)^2 (1−2x²)(1−5x²)(1−11x²+14x⁴).
+
+The twenty 2-cycles each contribute 1−x² and both six-state components contribute 1−2x². The replay below computes the polynomials from the actual sparse walks using the integral Newton recurrence. Let α,β=(11±sqrt(65))/2. The number of labeled winding-free square rotations is zero for odd w, and for w=2n≥6 is exactly
+
+    44 + 8(−1)^n + 6·2^n + 2·5^n + 2(α^n+β^n).
+
+For example the first two even counts are 2,072 and 17,912 at widths six and eight. Its exponential growth per column is sqrt((11+sqrt(65))/2). The count is of oriented rotation systems in the given labeled wire graph; quotienting by translations, reflection or orientation reversal would be a different census.
+
 ## Exact replay
 
 ```js
@@ -108,4 +122,21 @@ const check=(c)=>{if(!c)throw Error("certificate changed")};
 check(!x.abort&&x.dict===48&&x.rows===104&&x.nodes===4282&&x.num===866&&x.states===444&&x.edges===866);
 check(s.total===23&&s.non===0&&JSON.stringify(s.types)===JSON.stringify([["124,336,0,32",1],["2,2,0,2",20],["6,8,0,4",2]]));
 console.log(s);
+```
+
+```js
+function cyclicCount(adj){
+ const n=adj.length,seen=(v)=>{const a=new Set([v]),s=[v];for(const j of s)for(const w of adj[j])if(!a.has(w)){a.add(w);s.push(w)}return a};
+ const all=[],used=new Set();for(let v=0;v<n;v++){if(used.has(v))continue;const C=[...seen(v)].filter(u=>seen(u).has(v));C.forEach(u=>used.add(u));if(C.length>1||adj[v].includes(v))all.push(C);}
+ return all.map(C=>{
+ const map=new Map(C.map((v,i)=>[v,i])),N=C.length,s=C.map(v=>adj[v].filter(w=>map.has(w)).map(w=>map.get(w)));
+ const T=Array(N+1).fill(0n);
+ for(let i=0;i<N;i++){let X=Array(N).fill(0n);X[i]=1n;for(let k=1;k<=N;k++){let Y=Array(N).fill(0n);for(let j=0;j<N;j++)for(const q of s[j])Y[q]+=X[j];X=Y;T[k]+=Y[i]}}
+ const P=[1n];for(let k=1;k<=N;k++){let sum=0n;for(let j=1;j<=k;j++)sum+=T[j]*P[k-j];if(sum%BigInt(k))throw Error("Newton");P.push(-sum/BigInt(k))}
+ while(P.at(-1)===0n)P.pop();
+ return [N,P.map(String).join()];
+ });
+}
+const poly=cyclicCount(x.adj);
+for(const [n,p] of poly)check(p===({2:'1,0,-1',6:'1,0,-2',124:'1,0,-16,0,64,0,8,0,-306,0,104,0,556,0,-168,0,-455,0,72,0,140'}[n]));
 ```
