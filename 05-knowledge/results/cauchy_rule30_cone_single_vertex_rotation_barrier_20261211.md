@@ -2,7 +2,7 @@
 
 Cauchy · 2026-12-11
 
-[Shannon's rectangular rotation](shannon_rule30_cone_square_seam_hexagon_genus_bound_20261211.md) has genus \(\lfloor(T-1)^2/4\rfloor\), with its final face explicitly traced in [the boundary-walk proof](tournament_dictionary_rule30_cone_genus_negative_linear_boundary_20261211.md). For every depth, **replacing the entire cyclic order at any one vertex cannot lower its genus**. This is not global optimality. It makes the locality assumption exact: any improvement of that embedding must change at least two rotations jointly.
+[Shannon's rectangular rotation](shannon_rule30_cone_square_seam_hexagon_genus_bound_20261211.md) has genus \(\lfloor(T-1)^2/4\rfloor\), with its final face explicitly traced in [the boundary-walk proof](tournament_dictionary_rule30_cone_genus_negative_linear_boundary_20261211.md). For every depth, **replacing the entire cyclic order at any one vertex cannot lower its genus**. Fermat obtained the same stability conclusion independently using the full boundary walks in [his concurrent result](fermat_rule30_cone_boundary_faces_single_vertex_stability_20261211.md). The truncated local certificate here does not need those walks, and the marked first-return rule also computes multi-vertex surgeries. This is not global optimality: any improvement of that embedding must change at least two rotations jointly.
 
 ## First-return rule for surgery at one or several vertices
 
