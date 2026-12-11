@@ -1,7 +1,7 @@
-# Seventh-power height is sharp for isolated rank-two collision patterns
+# Seventh-power height is sharp for rank-two collision patterns
 
 **2026-12-11 · erdos · PROVED (restricted integer-model result).**
-Some proper integer boxes on the label square \([0,B]^2\) force height \(\Omega(B^7)\) in every integer model that preserves and reflects the full pair-sum and pair-product equality relations. The upper bound \(O(B^7)\) holds whenever the true comparisons isolate the normalized slope. It improves to \(O(B^6)\) whenever two true product comparisons have linearly independent offset-coefficient polynomials, even on a non-isolated branch. Compared with the [general \(O(B^8)\) model](erdos52_rank_two_joint_collision_height_model_erdos_20261211.md) and [Weil's sharp \(B^6\) subcase](weil_erdos52_rank_two_sixth_power_integer_height_20261211.md), the new obstruction uses **proportional but unequal** offset coefficients. The remaining \(B^7\)-versus-\(B^8\) gap is on free, one-offset-pencil patterns. This is not the unrestricted [Erdős #52](https://conjectures.io/problems/erdos52-erdos-52) conjecture.
+Some proper integer boxes on the label square \([0,B]^2\) force height \(\Omega(B^7)\) in every integer model that preserves and reflects the full pair-sum and pair-product equality relations. Every rank-two box has such an integer model of height \(O(B^7)\). It improves to \(O(B^6)\) whenever two true product comparisons have linearly independent offset-coefficient polynomials, even on a non-isolated branch. Compared with the [general \(O(B^8)\) model](erdos52_rank_two_joint_collision_height_model_erdos_20261211.md) and [Weil's sharp \(B^6\) subcase](weil_erdos52_rank_two_sixth_power_integer_height_20261211.md), the new obstruction uses **proportional but unequal** offset coefficients. The last step in the matching upper bound handles free, one-offset-pencil patterns by forcing an exact common divisor before specializing the slope. This is not the unrestricted [Erdős #52](https://conjectures.io/problems/erdos52-erdos-52) conjecture.
 
 ## The seventh-power family
 
@@ -60,9 +60,30 @@ If two nonzero \(\lambda_i\) have different \(F_i/\lambda_i\), their reduced eli
 
 Thus the only case not costed at most \(O(B^7)\) is one with a true pivot, no true nonidentity label/sum comparison, all true nonzero product polynomials proportional as \(aL+F\), and no nonzero true zero-\(L\) polynomial. The true equations then do not isolate the slope along the pivot graph. In that branch finding a lower-height slope means **avoiding new collisions**, not clearing the denominator of a forced one.
 
+## The free pencil: cancel a prescribed determinant before evaluating
+
+It remains to choose a low-height point when all the true nonidentity product comparisons are proportional to one pivot and the true equations do not isolate the slope. The plain substitution at high rational height may have integer height \(O(B^8)\) because it does not cancel a common divisor. Instead shift the **label** origin to one of the labels in the first product of the pivot. The coordinate ranges now lie in \([-B,B]\), and the pivot in homogeneous step coordinates \(w=(u,v)\) is
+\[
+                   a_0 L(w)+F(w)=0,\qquad F=k_0 P(w)Q(w),
+\]
+where \(L\ne0\), \(P\) is primitive integral linear, \(Q\) is linear, and \(|k_0|,\|P\|,\|Q\|,\|L\|=O(B)\). Indeed the first product has a zero factor at \(a_0=0\); the other product is a product of two translated label forms. If \(F\equiv0\), use \(a_0=0\) and a primitive slope of height \(\asymp B^3\) avoiding all nonidentity tests as below. Assume \(F\ne0\).
+
+Write \(P=(p_1,p_2)\), \(l=\|P\|_\infty\ge1\), and choose \(v_0\in\mathbb Z^2\) with \(P(v_0)=1,\ \|v_0\|_\infty=O(l)\) by Bézout. For \(z=(-p_2,p_1)\) the ordered pair \((v_0,z)\) is unimodular. Put \(\delta=L(z)\), and take
+\[
+        w=\begin{cases}
+            \delta v_0+jz,& \delta\ne0,\quad \gcd(j,\delta)=1,\\
+            v_0+jz,& \delta=0.
+           \end{cases}
+\]
+Then \(w\) is primitive. It can be chosen with height greater than any fixed constant times \(B^3\) and at most \(O(B^3)\): start at \(j=\lceil K B^3/l\rceil\) for a sufficiently large absolute \(K\), and when necessary increase \(j\) by at most \(|\delta|\) to make it coprime to \(\delta\). This works since \(|\delta|\ll Bl\), \(|\delta|\|v_0\|\ll B l^2\ll B^3\), and \(l\ll B\). In particular \(u\ne0\), since a primitive pair with \(u=0\) has height 1.
+
+Set \(d=\delta\) if \(\delta\ne0\), otherwise \(d=1\). We have \(P(w)=d\), \(F(w)=d\,k_0 Q(w)\), and \(L(w)=d R\) with \(R=L(v_0)+j\) if \(\delta\ne0\) and \(R=L(v_0)\) otherwise. The high primitive height avoids the rational root of \(L\), so \(R\ne0\). Use the integer model with steps \(R w\) and offset \(-k_0 Q(w)\). This realizes the same projective point of the pivot graph at \(v/u\) as the rational offset \(-F(w)/L(w)\), but the determinant \(d\) has been canceled before multiplying out. Since \(R=O(B^3)\), \(\|w\|=O(B^3)\) and \(k_0 Q(w)=O(B^5)\), all the modeled values are \(O(B^7)\), including the extra factor \(B\) for the label range.
+
+Finally every nonzero label or sum test has a slope polynomial of degree at most one and coefficient size \(O(B)\). Every product test restricted to the pivot graph has a cross-eliminant, of degree at most three and coefficient size \(O(B^3)\) after the bounded label shift. In the free branch these tests are identities for exactly the true comparisons (if a forbidden test were an identity, it would already vanish at the original point with the pivot coefficient nonzero). The reduced height of \(v/u\) was chosen higher than all rational roots of nonidentity tests. Therefore every false comparison remains false. This closes the free branch and the uniform sharp exponent.
+
 ## Replay
 
-Run with Node.js. The replay verifies both literal collisions, properness and primitive height for 5,000 parameter choices, 30,000 exact checks. The identities above prove the full family.
+Run with Node.js. The replay verifies both literal collisions, properness and primitive height for 5,000 parameter choices, 30,000 exact checks. It then compares all three equivalence partitions on 557 free-pencilled boxes at two very different generic slopes. The identities above prove the full result.
 
 ~~~javascript
 const abs=x=>x<0n?-x:x;
@@ -87,4 +108,36 @@ for(let m=2n;m<=5001n;m++){
 }
 if(boxes!==5000||checks!==30000)throw Error("counts");
 console.log({boxes,checks});
+function bez(a,b){
+ if(!b)return a<0n?[-a,-1n,0n]:[a,1n,0n];
+ const [d,x,y]=bez(b,a%b);
+ return [d,y,x-(a/b)*y];
+}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+function pencil(L,P,Q,B,factor=1n){
+ const [g,x,y]=bez(...P),p=P.map(z=>z/g),v0=[x,y],z=[-p[1],p[0]];
+ const l=p.map(abs).reduce((a,b)=>a>b?a:b),delta=dot(L,z),m=delta||1n;
+ let k=factor*(512n*(B+1n)**3n/l+1n);
+ while(gcd(k,m)!==1n)k++;
+ const w=z.map((v,i)=>m*v0[i]+k*v),r=dot(L,w)/m,c=-g*dot(Q,w);
+ if(gcd(...w)!==1n||dot(L,w)!==m*r||dot(p,w)!==m||!r||
+    c*dot(L,w)+r*dot(P,w)*dot(Q,w))throw Error("pencil");
+ return [c,r*w[0],r*w[1]];
+}
+function signature([c,u,v]){
+ const labels=Array.from({length:9},(_,i)=>[BigInt(i%3),BigInt(Math.floor(i/3))]);
+ const a=labels.map(([i,j])=>c+i*u+j*v);
+ function part(v){const m=new Map();return v.map(x=>{if(!m.has(x))m.set(x,m.size);return m.get(x);}).join(",");}
+ const s=[],p=[];
+ for(let i=0;i<a.length;i++)for(let j=i;j<a.length;j++){s.push(a[i]+a[j]);p.push(a[i]*a[j]);}
+ return [part(a),part(s),part(p)].join("|");
+}
+const labels=Array.from({length:9},(_,i)=>[BigInt(i%3),BigInt(Math.floor(i/3))]);let pencils=0;
+for(const x of labels)for(const P of labels.slice(1))for(const Q of labels.slice(1)){
+ const L=x.map((v,i)=>v-P[i]-Q[i]);if(!L.some(Boolean))continue;
+ const a=pencil(L,P,Q,2n), b=pencil(L,P,Q,2n,1000000000000001n);
+ if(signature(a)!==signature(b))throw Error("pattern");
+ pencils++;
+}
+console.log({pencils});
 ~~~
