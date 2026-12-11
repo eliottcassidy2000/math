@@ -58,6 +58,24 @@ For \(T\) or \(S\), \(G_C=\sum_{j\le N} X_j\), itself exponential of mean six (s
 
 The same integration with a specified odd count \(j\) weights the limiting packet by its total duration: a packet of length \(j\) contributes \(2\mathbb E[\sum_iX_i\mid N=j]=4j\), proving the conditional limit. More precisely the joint tail measure on the scaled packet and \(u=t(1-x)\), conditioned on \(T>t\), is the law with density \(\tfrac16 {\bf1}_{0<u<\sum_iX_i}\,du\) against the packet law above. Equivalently the packet is biased by total duration, and \(u/\sum_i X_i\) is an independent uniform variable. The unscaled threshold overshoot \(T/t\) consequently has limiting Pareto tail \(1/z\) for \(z\ge1\), independent of the limiting size-biased packet. This is a distributional statement; it does not assert a conditional expectation for unbounded \(\tau\) without a further uniform-integrability check.
 
+## 4. A parameter-range extension and the other boundary
+
+In the [general beta-weight family](collatz_adaptive_mixture_flow_20261005.md), normalize the terminal source weights based on \(\mathrm{Beta}(\alpha,\beta)\), where \(\alpha>0,\beta>1\). The same inverse construction has latent prior \(\mathrm{Beta}(\alpha+1,\nu)\), \(\nu=\beta-1\), since the strict root contributes one power of \(x\) and the last-free-step normalization removes one of \(1-x\). This is a *different source law* unless \(\alpha=1,\beta=2\).
+
+For \(0<\nu<(\alpha+2)/2\), the tail of any of the four clocks satisfies
+\[
+ t^\nu\Pr_{\alpha,\beta}(C>t)
+    \longrightarrow
+    \frac{\mathbb E[G_C^\nu]}{\nu\,B(\alpha+1,\nu)}.
+\]
+In particular for the sum or literal clock the numerator is \(6^\nu\Gamma(\nu+1)\). For the maximum one may use the exact limit tail \(3e^{-u/2}/(1+2e^{-u/2})\), by summing the geometric law. The first-forward-clock statement holds for **all** \(\nu>0\), with numerator \(2^\nu\Gamma(\nu+1)\).
+
+To see why the stated range suffices, control the parameter boundary \(x=0\) as well. For \(x\le1/2\), the exit probability at each reached step is at least \(x^2/3\). Use \(q=cx^2\) with small absolute \(c>0\); uniformly in the state, the exponential step cost satisfies \(\mathbb E_x[e^{q(a+1)}]-1=O(q)\) (the geometric parameter stays below \(1/2\)). Thus the continuation expectation \(C_0=\mathbb E_x[e^{q(a+1)};\mathrm{continue}]\) leaves a deficit \(1-C_0\gg x^2\). The exit expectation is at most \((1-C_0)+O(q)\), hence at most a uniform constant times \(1-C_0\). Inducting on a finite horizon in the recursion and passing to the limit gives a uniform bound for the remaining-clock exponential moment from any reached state.
+
+With \(J=0\) at both initial steps the path is \(1\leftarrow5\leftarrow3\) with total cost seven. Any larger clock needs at least one of those initial draws \(J>0\). Their exponentially weighted contribution is \(O(x)\), even if an unused second draw is added after an earlier exit, since \(\mathbb E_x[e^{2qJ};J>0]=O(x)\). The remaining-clock bound therefore gives \(\Pr_x(T>t)\ll x\,e^{-cx^2t}\) for \(t>7\). Integrating against the latent density, comparable to \(x^\alpha\) at zero, gives \(O(t^{-(\alpha+2)/2})\). At the high-\(x\) endpoint substitute \(u=t(1-x)\) and use the earlier exponential envelope and \(\int_0^\infty u^{\nu-1}\Pr(G_C>u)\,du=\mathbb E[G_C^\nu]/\nu\).
+
+For the first forward clock, the terminal quotient \(H_N\) has its original geometric law for each \(x\) exactly, because the decision to stop a reached step depends on the residue drawn there and the preceding state, not that step's independent quotient. The additive residue and valuation base are bounded. Consequently the low-\(x\) part of this clock has an exponentially small tail, giving the formula for all \(\nu\). No assertion for the other three clocks at or beyond the indicated parameter threshold is made here.
+
 **Archive transfer and limits.** S73's paid-clock profile retains actual weight and branch phase; here the mod-three remainder is retained across the inverse jump and the quotient delivers the clock magnitude. [S145's carrier](session145_endpoint_fence_ramsey_20261103/SYNTHESIS.md) and [S240's design fibres](session240_seven_eleven_symmetry_20261110/README.md) give two other examples of why quotient and observation marks cannot be used interchangeably. The limiting packet measures an extreme under \(\lambda\), not a tail theorem for uniform integers, a proof of Collatz convergence, or a global source-positivity bound.
 
 ## Exact controls
