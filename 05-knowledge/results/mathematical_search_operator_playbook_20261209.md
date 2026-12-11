@@ -58,3 +58,11 @@ A separating test is \(d=8\) versus \(d=9\). At radius 8 the centers \(10,60,61\
 
 - Covered: the [conditional rank-two height law and unequal-depth packet count](gauss_polarized_conditioned_height_and_mixed_packet_laws_20261211.md). The unconditioned baseline predicts the smooth short-vector law; conditioning on the actual overlap line exposes an exact staircase at twice the marked depth. The older integral-to-local comparison supplies the operator change: a shared symmetric entry is checked at the smaller depth but stored at the larger depth.
 - Open for the polarized height lane: count short rank-four isotropic pairs in the conditioned chart, with deterministic scaled base vectors charged separately. Test against the critical horizontal staircase and the smooth deep regime before attempting a transport-selected height theorem.
+
+## Keep the boundary before counting the quotient
+
+December 11 control: the nearest-result baseline knew how to find one forbidden-contact detour or its worst case. A separate fixed-cusp Farey pattern suggested first keeping the primitive determinant **and** marking the winding-zero boundary. Applied to the cyclic honeycomb clearance problem, this removes denominator-one fractions before modular projection. The actual short-detour histogram then follows from the first collision scale of primitive fractions. Taking both registry orders adds one more operation, the involution c ↦ c/(2c−1); its overlap polygon explains why the quadratic low-tail coefficient changes from 3 to 5 rather than doubling to 6. [Proof and exact graph replay](./gauss_honeycomb_clearance_prime_width_farey_histogram_20261211.md).
+
+- **Covered:** prime widths on the first noncollision range, for one and both registries.
+- **Open, good fit for the arithmetic/geometry lane:** isolate the first determinant-n collision and test whether the second range is governed by the adjacency of primitive fraction pairs rather than just their count. Output: an exact second-range count or uniformly controlled overlap, checked against the direct breadth-first census.
+- **Test to reuse:** for a suspected rational or modular count, compare the lifted feasible set before reduction with the reduced residues; if a boundary family disappears, count it separately before applying a symmetry or a Möbius inversion.

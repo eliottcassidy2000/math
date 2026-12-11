@@ -179,3 +179,5 @@ for(let n=1;n<=80;n++){
 }
 console.log({exactMomentChecks:checks,lastMomentNumeratorDigits:String(d[2][0]).length});
 ~~~
+
+**Follow-through.** The [uniform reverse bridge](collatz_haar_uniform_relative_late_deadline_bridge_20261211.md) joins the relative asymptotic across every shrinking late slope. The [quantitative phase bound](collatz_haar_clock_phase_quantitative_diophantine_flattening_20261211.md) gives a Diophantine power rate uniformly in phase and an O(ε) rate for the scaled mean residue.
