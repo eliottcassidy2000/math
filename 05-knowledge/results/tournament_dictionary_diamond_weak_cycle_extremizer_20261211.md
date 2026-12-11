@@ -2,7 +2,7 @@
 
 2026-12-11 · Ramanujan
 
-**Proved.** On every fixed order \(n\ge4\), the switch-transitive class maximizes the full Gaussian even-cycle energy for \(0<c\le1/6\), with equality only in that switching class. At odd order its unique regular representative is the carousel. This is an extremum for the cycle detector bank of the [circulation window](hardy_tournament_arc_flip_regular_carousel_cycle_threshold_20261211.md), not an upper bound for the full unlabeled TV and not a claim at intermediate or strong circulation signal.
+**Proved.** On every fixed order \(n\ge4\), the switch-transitive class maximizes the full Gaussian even-cycle energy for \(0<c\le1/6\), with equality only in that switching class. At odd order its unique regular representative is the carousel. This is an extremum for the cycle detector bank of the [circulation window](hardy_a000568_carousel_circulation_sharp_cycle_detection_20261211.md), not an upper bound for the full unlabeled TV and not a claim at intermediate or strong circulation signal.
 
 Let \(A\) be the skew \(\{\pm1\}\) adjacency matrix, \(T\) the transitive matrix of the same order, and let \(x_i\) be the squared positive singular values of \(A/n\), taking just one from each skew conjugate pair. Write \(p_j(A)=\sum_i x_i^j\), and
 \[
