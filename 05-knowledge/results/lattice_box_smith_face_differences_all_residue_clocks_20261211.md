@@ -7,22 +7,22 @@ A centered-radius probe moves all four facets of a diamond together, so their mo
 ## Coordinate periods and the face formula
 
 Let $A$ be a nonsingular integer $d\times d$ matrix, $\Lambda=A\mathbb Z^d$, and $\delta=|\det A|$. Read the counts $C(c)$ of physical residues $x\equiv c\bmod m$ among the integer points of a box in strip coordinates:
-$
+$$
 \ell_i\le (Ax)_i\le h_i,\qquad i=1,\dots,d.
-$
+$$
 Use integer endpoints (ceil and floor handle any real translation). Let $e_i$ be the standard coordinate vector and $o_i$ its order in $\mathbb Z^d/\Lambda$. Put $L_i=mo_i$. The full residue field in strip coordinates is the indicator of $Ac+m\Lambda$; $L_i$ is its shortest positive period in the $i$-th coordinate. Indeed shifting that coset by $Le_i$ preserves it exactly if $Le_i\in m\Lambda$. For computation,
-$
+$$
 o_i=\delta/\gcd\bigl(\delta,\{\operatorname{adj}(A)_{ji}:1\le j\le d\}\bigr).
-$
+$$
 
 Write $\Delta_i C=C(h+L_i e_i)-C(h)$, keeping every lower bound fixed. For $J\subseteq\{1,\dots,d\}$, let $S=J^c$ and $B=A_S$, the matrix of the retained rows. Write $I_B=[\mathbb Z^S:B\mathbb Z^d]$, including $I_B=1$ for $S=\varnothing$. The exact answer is
-$
+$$
 \boxed{\quad
 (\prod_{i\in J}\Delta_i)C(c)
 =\frac{I_B}{\delta}\Bigl(\prod_{i\in J}o_i\Bigr)
 \#\{b\in\mathbb Z^S:\ell_S\le b\le h_S,\ b\in Bc+mB\mathbb Z^d\}.
 \quad}
-$
+$$
 It matters that the congruence is in the **image lattice** $B\mathbb Z^d$, not merely coordinatewise modulo $m$. Primitive rows need not form a jointly primitive matrix.
 
 **Proof.** A mixed difference is exactly the signed-count cancellation that leaves a full period box of side lengths $L_i$ in coordinates $J$, and the unchanged intervals in $S$. For fixed $b$ on the retained coordinates, compatible points of the physical residue class exist precisely when $b\in Bc+mB\mathbb Z^d$. If they exist, their $J$-coordinates form one coset of $m\Lambda_J$, where $\Lambda_J$ consists of the $J$-coordinates of elements of $\Lambda$ vanishing on $S$. The exact quotient sequence from $\mathbb Z^d/\Lambda$ to $\mathbb Z^S/B\mathbb Z^d$ gives $[\mathbb Z^J:\Lambda_J]=\delta/I_B$. The $J$-box is a complete set of residue representatives modulo $\bigoplus_{i\in J}L_i\mathbb Z e_i$, a sublattice of $m\Lambda_J$. The number of representatives in the specified coset is their index $\bigl(\prod L_i\bigr)/\bigl(m^{|J|}\delta/I_B\bigr)$, proving the formula. In particular the prefactor is integral.
@@ -32,9 +32,9 @@ For a multiplicative character $\chi$ of the physical residue group, Fourier-tra
 ## A one-unit endpoint difference reads one face
 
 For one retained row $B=b_0$ primitive, subtract successive upper-endpoint values of the mixed difference in all the *other* coordinates. The formula becomes a fixed positive multiple of
-$
+$$
 \mathbf 1_{\,b_0c\equiv h\pmod m}.
-$
+$$
 Move the lower endpoint instead to read the opposite face. This gives a complete primitive facet's discrete residue profile rather than an inseparable sum of two terms. For a resonant nontrivial character, the mixed-lag response is a geometric sum over that strip. It cancels when its integer length is a multiple of the character order; a one-unit change at just one endpoint cannot cancel too. In particular the checkerboard $m=2$ is read without trying to separate identical radius frequencies. If two overlapping normal directions resonate (e.g. the checkerboard of a diamond with both weights odd), use the independent long lag in the complementary direction to pick which normal is read. No change to the original Fourier character is needed.
 
 For the weighted diamond take the two rows $(p,q),(p,-q)$, since the maximum of the absolute values of the two strip forms is $p|x|+q|y|$. When $p,q$ are coprime, both periods in this universal coordinatewise readout are $2mpq$, and a full lag in one strip yields exactly one copy of each residue on every compatible line of the other strip. The centered odd-clock diagonal-radius lag can be shorter because it is not a period of the complete physical residue field. The distinction is useful: one probe keeps the original geometry, while the independent probe recovers each face exactly at composite and even moduli.
