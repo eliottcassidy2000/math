@@ -90,3 +90,15 @@ if(Math.min(...Array.from({length:n},(_,s)=>pop(h^rot(n,j,s))))!==2 ||
    Array.from({length:n},(_,s)=>canon(n,edit(n,h,s))).includes(canon(n,j)))throw Error("bare extra edge");
 console.log({transfers,rows,pairs,orderTests});
 ```
+
+## Partial rotation marks are also ordinary tournament data
+
+The construction realizes **any subgroup of the rotation group** at odd n, with exact distances. Fix a binary tag A⊆Z/n for the whole gallery, and use two block sizes: r=n+2 and r+2, using the larger size exactly on A. Keep a regular cyclic tournament inside each block, the same oriented quotient, and the original x,y reporters. This uses n(n+2)+2|A|+2 vertices.
+
+The proof of the isometry goes through with these constants. Within-block third-vertex disagreement is at most (r+2)−2=r. Across blocks it is at least 2r−1, by one full external block of size at least r and the two internal contributions from regularity. The gap r−1 is greater than n, so any optimal ≤n alignment identifies the blocks. The base outdegree lower bound (nr−1)/2+1 still separates the reporters. The induced rotation must preserve the block sizes, hence preserve A. Conversely each rotation preserving A can align corresponding blocks and their port labels. The resulting exact distance is
+```
+d_{c,A}(H,J)= min_(s: A+s=A) |H Δ (J+s)|.
+```
+In particular take A to be the subgroup D of order d dividing n (or its translate). The unmarked tournament isomorphism now forgets exactly that subgroup, not all rotations. Its transported finite adjacent-edit kernel is the D-invariant block of the labeled kernel. In Fourier language a character of total momentum m survives exactly when d divides m. So the [partial-quotient transition](https://github.com/eliottcassidy2000/math/commit/2e5128af54df52e628f2ad7bb6ae686998a15377) is realizable by changing only the static block tag, not the local edit rule. This statement covers its odd-cycle instances, not its eight-site example.
+
+For the same reason the decoded board can read cyclic gap arrangements, not just their multisets, so the quartic lifetime payment can use the sum of adjacent gap products. Higher Fourier pair probes, dead distances, and rotation-invariant cross-time reads keep exactly the marks the decoded successor supports. A raw unlabeled edge count cannot replace those observables.
