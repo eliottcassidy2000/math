@@ -3,11 +3,11 @@
 **PROVED**, using Ritt's theorem and the
 [finite-composite CM field obstruction](riemann_hilbert12_proper_genus_one_cm_caps_20261211.md).
 Let K be neither Q nor an imaginary quadratic field. No finite-type
-flat separated Λ-model over O_K whose geometric generic fiber is a
-finite disjoint union of smooth curves and points can generate all
+flat separated Λ-model over O_K whose geometric generic fiber has dimension
+at most one can generate all
 of K^ab by its ray-periodic points. This includes proper and affine
-components of all genera, and includes nonsplit original components.
-It does not cover singular curves or higher-dimensional components.
+components of all genera; section 3 also treats singular, nonreduced
+and nonsplit fibers. It does not cover higher-dimensional components.
 
 The new case is a proper genus-zero component. The
 [affine result](hilbert12_lambda_smooth_affine_curve_obstruction_20261211.md)
@@ -96,3 +96,54 @@ cannot solve the geometric Hilbert 12 problem over a higher-degree
 base or a real quadratic field. The obstruction is to this
 dimension-one smooth family; it is not an obstruction to arbitrary
 absolute shtukas or arbitrary higher-dimensional Λ-models.
+
+
+## 3. Removing the smoothness restriction by one normalization
+
+The same result holds for **any geometric generic fiber of dimension
+at most one**, including singular curves and nonreduced structure.
+Only the reduced underlying points enter the periodic fields.
+After a finite normal splitting extension and removal of finitely
+many primes, take the reduced model and normalize it. The normalization
+is finite (the model is finite type over a localization of a
+number-field integer ring, hence excellent). Its smooth geometric
+generic curves and isolated points spread to smooth components.
+There is a dense open in each curve component where the normalization
+is an isomorphism, both generically and on the good fibers, after
+shrinking once. The omitted horizontal locus in the generic fiber
+is finite, so all of its point fields fit in a finite extension.
+
+For a good rational prime completely split in the chosen extension,
+the Frobenius lift preserves each reduced curve component and is
+dominant there. Otherwise its generic image would lie in a different
+component, or in a point. In the first case the image of the original
+special-fiber curve would be confined to the finite intersection
+of two distinct components; in the second it would be confined to
+the special fiber of the closure of a horizontal point, again
+zero-dimensional. Both contradict dominance of the actual Frobenius
+on the reduced special-fiber curve. In this argument one can shrink
+so the distinct generic components retain dense disjoint opens on
+their special fibers. Isolated point components do not affect it.
+
+By the universal property of normalization the dominant maps lift
+uniquely to the normalized curves, so the lifts there still commute.
+Reduction of a lifted map agrees with the actual Frobenius: on
+the dense open where the normalization is an isomorphism this follows
+by commutation with the finite map, and equality extends on each
+reduced smooth special-fiber curve. It is enough here to have these
+maps at good completely split primes. All the preceding degree and
+commutation arguments, as well as those for affine curves, only
+used those primes. Thus no claim of a global integral Λ-structure
+on the whole normalization is needed.
+
+For a ray-periodic generic point away from the finite exceptional
+locus, choose a good completely split prime outside its conductor.
+The point has a unique normalization preimage, which is fixed by
+the relevant iterate by functoriality and uniqueness of that fiber.
+This is enough to put its coordinates in the same cap; its image
+under the finite normalization morphism is there too. The exceptional
+generic points only enlarge the finite field. Nilpotents do not
+change this argument: pass to the reduced generic fiber and its
+reduced spread, with the induced commuting morphisms, before
+normalizing. Localization allows standard spreading of the finite
+normalization, the disjoint opens and their morphisms.
