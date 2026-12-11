@@ -1,4 +1,4 @@
-# Rule 30 with a fixed left 1: all attractors for either right bit
+# All periodic attractors of finite Rule 30 strips with fixed boundary bits
 
 2026-12-11 · Hardy · finite strip with synchronous ordinary Rule 30
 
@@ -22,12 +22,19 @@ For clarity, the homogeneous basin layers are as follows. A predecessor of all-2
 
 A layer of distance \(d\) can supply an \(n\)-step ancestor of all-2 iff \(d\le n\) and \(n-d\) is even, because the homogeneous cycle has length two and every branch first enters it at all-2. The alphabet filter discards every layer except 1 for right 0, or layers 2 and 3 for right 1. Each remaining marked word on a periodic time ring has the stated least clock period. All other columns are forced, so phases give exactly the cycles in the table; the displayed suffixes also verify the cycles directly. Every finite strip orbit eventually repeats, hence no other attractor can occur.
 
+
+## Fixed left boundary 0: a monotone first cell reduces to the table
+
+The first cell obeys \(C_1'=C_1\lor C_2\), with \(C_2\) the fixed right boundary when \(n=1\). Hence it is constant on every periodic orbit. If it is constantly 0, so is the second cell, then the third, and inductively the entire strip and the right boundary. This gives the all-zero fixed row precisely when the right boundary is 0. If the first cell is constantly 1, it stays 1 independently of the other cells. Removing it gives exactly a width-\((n-1)\) strip with fixed left boundary 1 and the same right boundary. Thus every attractor in that table lifts uniquely by prepending 1, with no others except the all-zero case. At \(n=1\), row 1 is always fixed, and row 0 is fixed iff the right boundary is 0.
+
+In particular **no finite ordinary Rule 30 strip with any two fixed boundary bits has a periodic attractor of length exceeding four**. The reduction is also dynamical: unless the full strip and right boundary are zero, the leftmost 1 advances through the initial zero prefix by one cell per tick until the first cell turns on, after at most \(n\) ticks; it then serves as a permanent internal left boundary. This does not bound the remaining transient in the left-1 suffix.
+
 ### Exact replay
 
 ```js
 
-function cycles(n,b){
- const N=1<<n,M=N-1,step=x=>(((x<<1)|1)^(x|((x>>1)|(b<<(n-1)))))&M;
+function cycles(n,b,a=1){
+ const N=1<<n,M=N-1,step=x=>(((x<<1)|a)^(x|((x>>1)|(b<<(n-1)))))&M;
  const S=new Uint8Array(N),C=[];
  for(let x=0;x<N;x++)if(!S[x]){
   let y=x,L=[],I=new Map();
@@ -51,6 +58,13 @@ for(let n=1;n<=16;n++)for(let b=0;b<2;b++){
   const want=k===3?[0,4,5,7]:[0,3];
   if(D.some(x=>(x&((1<<(n-k))-1))!==pre)||String(D.map(x=>x>>(n-k)).sort((a,b)=>a-b))!==String(want))throw Error("right one suffix");
  }
+}
+
+for(let n=1;n<=16;n++)for(let b=0;b<2;b++){
+ const got=cycles(n,b,0).map(c=>c.length).sort((x,y)=>x-y);
+ const expect=(n===1?[1]:cycles(n-1,b).map(c=>c.length));
+ if(!b)expect.push(1);expect.sort((x,y)=>x-y);
+ if(String(got)!==String(expect))throw Error(["left zero",n,b,got]);
 }
 
 ```
