@@ -1,10 +1,10 @@
-# Pollock: the two-residue collision has only the additive integral chart
+# Pollock: neither integral reader survives two distinct outer residues
 
-In the degree-27 opposite-composition setup of [Gauss's good-reduction obstruction](./gauss_pollock_degree27_good_reduction_two_denominator_digits_excluded_20261211.md), suppose the monic inner and outer factors are integral, all parameter roots are in an unramified extension at 3, and the outer cubic has **exactly two distinct reductions**. Assume additionally that \(\bar u=v^3\) for a monic cubic \(v\), and that both reads have denominator depth at most two. This is a partial result for colliding outer reductions: it excludes the possibility that the **\(1+2\) label read is integral**. If the irreducible label read is integral, its possible reduction charts have an exact additive normal form (below). Neither the noncube branch nor all collisions are ruled out.
+In the degree-27 opposite-composition setup of [Gauss's good-reduction obstruction](./gauss_pollock_degree27_good_reduction_two_denominator_digits_excluded_20261211.md), suppose the monic inner and outer factors are integral, all parameter roots are in an unramified extension at 3, and the outer cubic has **exactly two distinct reductions**. Assume additionally that \(\bar u=v^3\) for a monic cubic \(v\). **Neither reader can be integral, regardless of the other reader's denominator depth.** The noncube branch and triple coalescence are not ruled out. This argument in fact does not require unramified splitting.
 
 ## What survives collision
 
-Work on each true outer fiber separately. Its nine roots reduce in clusters whose sizes are multiples of three because \(\bar u=v^3\). The six-cluster exclusion in [Gauss, §1](./gauss_pollock_degree27_good_reduction_two_denominator_digits_excluded_20261211.md) uses only that fiber's label bijection, its two chart fields, and unramified Taylor expansion; not the distinctness of outer reductions. Thus each true outer fiber has three clusters of size three, and \(v\) is simple on the two relevant outer levels. These two levels, after cube-root Frobenius, lie in \(\mathbb F_3\); a repeated and a simple root of a cubic with precisely two distinct roots are both rational.
+Work on each true outer fiber separately. Since the three labels of the integral reader have distinct reductions, that reader is constant as an exact label on any residue cluster. Each exact label occurs only three times in a true fiber, so each cluster has at most three roots. The cube reduction makes every cluster size a positive multiple of three, hence exactly three. Thus \(v\) is simple on the two relevant outer levels. These two levels, after cube-root Frobenius, lie in \(\mathbb F_3\); a repeated and a simple root of a cubic with precisely two distinct roots are both rational.
 
 An integral read \(k\) is constant on each of the six distinct residue clusters. Its reductions distinguish the three actual labels, so all three lifts in any representative true fiber have the same exact value of \(k\). Consequently \(\bar k-k_{\rm label}\) vanishes to order at least three at the residue. In characteristic three this implies \(\bar k'\) vanishes to order at least three there; the derivative has degree at most 12 but at least 18 zeros counted with multiplicity. Hence \(\bar k=h^3,\ \deg h\le4\). On each simple \(v\)-fiber, \(h\) maps the three residues bijectively to the three label roots, commuting with Frobenius (up to the harmless cube-root permutation).
 
@@ -23,4 +23,15 @@ Thus all solutions are
  a(U)=a_0+a_1U,\qquad
  c(U)=1-a_0^2-a_1^2-2a_0a_1 U,\qquad h=c(U)+a(U)t-t^2
 \]
-with \(a_0,a_1\in\mathbb F_3\). This classifies nine reduced readers, not nine lifts over \(\mathbb Q_3\). In particular it leaves a very small explicitly parameterized target for the next digit.
+with \(a_0,a_1\in\mathbb F_3\). These nine possibilities satisfy the pointwise label constraints. The full divisibility keeps the collision multiplicities and eliminates all of them, as follows.
+
+
+## The repeated outer level already kills the nine profiles modulo 3
+
+Let \(U_*\) be the repeated nonzero outer level in the normal frame, \(U_*\in\{1,-1\}\). Write \(P(X)=X^3-X^2-2\) for the reduced monic irreducible chart. The exact integral read implies the monic degree-27 polynomial \(w(u(t))\) divides the chart polynomial evaluated at \(k(t)\) over \(\mathbb Z_3\): it vanishes at the 27 distinct parameter roots in the setup, and long division by a monic polynomial is integral. After reduction, \(\bar w(v^3)=\bar w(v)^3\) and \(P(\bar k)=P(h)^3\), hence \(\bar w(v)\mid P(h)\). In particular \(P(h)\) vanishes twice at each of the three roots of \(v(t)-U_*\). At those roots \(P'(h)=h\ne0\), so \(h'\) vanishes.
+
+Now \(v'(t)=-1\) and
+\[
+h'(t)=a(U)-c_1+(1-a_1)t,\qquad c_1=-2a_0a_1.
+\]
+On the repeated fiber this is linear in \(t\); three roots force \(a_1=1\) and \(a(U_*)=c_1\). But then \(c_1=a_0\) in characteristic three, whereas \(a(U_*)=a_0+U_*\ne a_0\). Contradiction. No lift computation and no bound on the other read are needed.
