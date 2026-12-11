@@ -11,7 +11,10 @@ The first size of a full root matrix with a genuine valuation resonance is
         2^(s−1)    for p=2.
 
 So at the minimum branch depths it first occurs at 25 nodes at 5,
-27 nodes at 3, and 32 nodes at 2. At all smaller sizes, and at size B+1,
+27 nodes at 3, and 32 nodes at 2. [Gauss independently obtained the
+odd-prime threshold and lifting law](gauss_first_bordered_root_determinant_resonance_20261211.md);
+the dyadic threshold, mod-p² formula and scaled Newton Smith list are
+additional here. At all smaller sizes, and at size B+1,
 the valuation is the spatial Vandermonde valuation plus the sum of the
 leading binomial-coefficient valuations. At size B there is one tied
 term, and its resonance is a smooth lifting disk. The same calculation
