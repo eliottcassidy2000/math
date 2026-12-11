@@ -29,6 +29,12 @@ $$
 $$
 The half-phase is genuinely different, because the least periods are equal and no individual rotation by 30 preserves either necklace. This is a lower bound for relative phase of known necklaces, not a claim that these particular words occur physically as Rule 30 rim columns.
 
+## Equal-period obstructions on odd clocks too
+
+The selector is the lowest digit of the hidden prime's squared coordinate, not its evenness. For any three distinct primes $p,q,r$, take period $P=p^2qr$. On the active slices $x=pj\bmod p^2$, use $f=\mathbf1_{y=\phi(j)}$, $g=\mathbf1_{z=\phi(j)}$, where $\phi(0)=0$ and $\phi(j)=1$ for $j\ne0$ in the respective coordinates. On the other slices set $f=\mathbf1_{z=0}$, $g=\mathbf1_{y=0}$. Both words have least period $P$.
+
+At every unit $p$-primary frequency, the inactive slices vanish (they are constant across the top digit), and the active contribution has zero mean in its sole nonconstant auxiliary coordinate, because each active slice has one occupied residue there. So the full-$p^2$-order support of $f$ again lies on $v\ne0,w=0$, and that of $g$ on $v=0,w\ne0$. At all other $p$-frequencies, support on each side lies on $v=0$ or $w=0$. Two full-order frequencies on one side can now sum to another full-order frequency when $p$ is odd, but their inactive auxiliary frequency remains zero, so they still cannot hit the opposite support. A full-order plus a lower-order frequency fails by the same cancellation obstruction as before. Thus degree at most three cannot distinguish any of the $p$ shifts by multiples of $P/p$. For the entirely odd $P=315$ example, the adjacent-pair four-point counts at shifts $0,105,210$ are $2,1,1$; the general repair distinguishes all phases.
+
 ## One weighted trace suffices
 
 Here is a self-contained brief form of the general repair. For a real binary word $b$ of least period $P=p^e M$, $p\nmid M$, let its Fourier support be $S\subseteq\mathbb Z/p^e\times\mathbb Z/M$. Some supported first coordinate is a unit, or the period would divide $P/p$. The Galois action on the $p$-part alone fixes the second coordinate and gives the entire unit orbit in that fiber. Differences of two units yield every element of the $p$-part when $p$ is odd, and every even element when $p=2$. For a top odd frequency at $p=2$, if no fiber contained both parities, partial Fourier transform in the odd component would be multiplied by a sign when the physical $p$-coordinate is shifted by $2^{e-1}$. Reducing the partial transforms in the odd cyclotomic integer ring at a prime over 2 makes those signs 1; the odd Fourier matrix is invertible there. The physical bits would be unchanged mod 2, hence unchanged exactly, contrary to least period. So $S-S$ contains every pure $p$-primary frequency for every $p\mid P$.
@@ -41,7 +47,7 @@ $$
 $$
 on the first word, and the corresponding feature of the second word. At each target the coefficient is a nonzero polynomial in $s$ of degree at most $P-1$ or $Q-1$. Choose one positive integer $s\le1+\omega(d)(P+Q-2)$ avoiding the finitely many roots of all these polynomials. The circular cross-correlation trace of the two weighted features, on the lcm clock, has a nonzero coefficient at every selected target. Comparing its coefficients with those from the known individual necklaces reads the relative translation modulo each $p^{v_p(d)}$; CRT gives the whole shift modulo $d$. A single such weighted trace is a linear combination of four-point observations, not a claim that one fixed pair of unweighted lag offsets always works.
 
-## Exact 60-clock replay
+## Exact 60- and 315-clock replays
 
 ~~~js
 const f=Array.from({length:60},(_,t)=> t%4===0?+(t%3===0):t%4===2?+(t%3===1):+(t%5===0));
@@ -59,4 +65,22 @@ let witness=null;for(let a=1;a<60&&!witness;a++)for(let b=1;b<60&&!witness;b++)f
 }
 check(witness.join()==="1,1,0,1,0","adjacent-pair witness");
 console.log({period:60,threePointComparisons:7200,witness});
+function oddWitness(p,q,r){
+ const P=p*p*q*r,f=[],g=[];
+ for(let t=0;t<P;t++){
+  const x=t%(p*p),active=x%p===0,flag=+(x!==0);
+  f.push(active?+(t%q===flag):+(t%r===0));
+  g.push(active?+(t%r===flag):+(t%q===0));
+ }
+ const C=(a,b,d)=>{let v=0;for(let t=0;t<P;t++)if(f[t]&&f[(t+a)%P]&&g[(t+d)%P])v+=g[(t+d+b)%P];return v;};
+ const shift=P/p;
+ for(let a=0;a<P;a++)for(let d=0;d<P;d++){
+  check(C(a,0,d)===C(a,0,(d+shift)%P),"odd: two left");
+  check(C(0,a,d)===C(0,a,(d+shift)%P),"odd: two right");
+ }
+ return Array.from({length:p},(_,j)=>C(1,1,j*shift));
+}
+const odd=oddWitness(3,5,7);
+check(odd.join()==="2,1,1","odd-clock witness");
+console.log({period:315,threePointComparisons:198450,odd});
 ~~~
