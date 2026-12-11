@@ -25,14 +25,14 @@ function audit(term, lim, abs=[3,7,43,1033,13,19]) {
 
 
 const A=[3,7,43,1033,13,19,14197], C=[37,109,229,547,3613,883];
-const R=[7155289,46509373], Q=[163,487,379,264192517];
+const R=[7155289,46509373], Q=[163,487,379,264192517,20899,47629,95257];
 function prime(p){for(let d=2;d*d<=p;d++)if(p%d===0)return false;return true;}
 function valuation(n){let e=0;while(n%3===0){e++;n/=3;}return e;}
-if(!R.concat(Q).every(prime)||String(Q.map(p=>valuation(p-1)))!=="4,5,3,6")throw Error("donor arithmetic");
+if(!R.concat(Q).every(prime)||String(Q.map(p=>valuation(p-1)))!=="4,5,3,6,5,5,5")throw Error("donor arithmetic");
 const result=[];
 for(const p of R){
  const base=audit(C.concat(p),9,A);if(base[0]!==0)throw Error("cap-nine baseline");const row=[p,base[1]];
  for(const q of Q){const r=audit(C.concat(p,q),-1,A);if(r[0]!==0)throw Error("uncapped row");row.push(r[1]);}result.push(row);
 }
-if(String(result.flat())!=="7155289,32400,81000,84240,86400,160380,46509373,38880,97200,101088,103680,192456")throw Error("row census");
+if(String(result.flat())!=="7155289,32400,81000,84240,86400,160380,105300,102960,102960,46509373,38880,97200,101088,103680,192456,126360,123552,123552")throw Error("row census");
 console.log(result);
