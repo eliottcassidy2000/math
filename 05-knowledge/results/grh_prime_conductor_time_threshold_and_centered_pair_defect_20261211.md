@@ -53,3 +53,25 @@ For example, at aligned coefficients the smooth Hardy–Littlewood benchmark rep
 ## Hand-off for the fixed-character question
 
 The absolute envelope reaches a log-shorter window because same-class prime pairs are sparse. Below it the complete-bank obstruction is real even without twin-prime asymptotics. Removing only the principal character balances the exact local arithmetic model but does not make the real pair defect small. Future tests should measure centered shifts before absolute values and keep conductor and time-center marks. Neither this averaged result nor the prior signed coefficient theorem pays the fixed-character prime Type II bill.
+
+## Exact finite replay
+
+In a finite wheel of period (M), every reduced residue modulo (qmid M) has the same number (phi(M)/phi(q)) of unit lifts. Thus the integer pair counts satisfy (phi(q)sum_{qmid h} #{a:a,a+h	ext{ units mod } M}=phi(M)^2) when summing one full wheel period. The following checks that cancellation directly by enumerating differences; it does not replace the sieve estimate on the true primes.
+
+~~~js
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+let checks=0;
+for(const M of [1,4,8,12,30,60,180,210,420,2310,2772]){
+ const U=Array.from({length:M},(_,x)=>x).filter(x=>gcd(x,M)===1);
+ const C=Array(M).fill(0);
+ for(const a of U)for(const b of U)C[(b-a+M)%M]++;
+ for(let q=1;q<=M;q++)if(M%q===0){
+  let f=0,n=0;
+  for(let a=0;a<q;a++)f+=+(gcd(a,q)===1);
+  for(let h=0;h<M;h+=q)n+=C[h];
+  if(f*n!==U.length**2)throw Error("uncentered wheel");
+  checks++;
+ }
+}
+console.log({checks});
+~~~
