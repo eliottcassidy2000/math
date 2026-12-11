@@ -221,3 +221,7 @@ for(let n=1;n<=5;n++){
 ## Flagged erasures on the archived four-vertex relocation graph
 
 [Exact complete bipartite budgets](ramanujan_bipartite_pair_erasure_budget_20261211.md): the strong four-tournament gives a literal K₂,₃ on its five path words under relocation. With K=2t+s and s≥1, a fixed prefix and one final adaptive group comparison cost 3K+1 reports on that graph; the blue complement edge is unnecessary. On general K_(a,b), a≤b, the degree lower bound is sharp for the prefix except the odd-weight four-cycle. This compares physical contact boards, not unlabeled tournament edit distances or freely chosen group-report coordinates.
+
+## Two-apex gain charts and a marked balanced core
+
+[Sharp balanced-core obstruction](ramanujan_two_apex_balanced_clique_group_coloring_20261211.md): over every group of order q≥4, a gain chart on K_(q+2) with a balanced marked K_q is uncolorable exactly when a balanced K_(q+1) occurs. Light joint rows preserve at least q−3 relative apex colors; q=3 has a genuine three-type exception. The Hall read takes paired offsets, not the individual multisets or unmarked arc counts. This is a group-valued contact chart, not a classification of ordinary tournament classes.
