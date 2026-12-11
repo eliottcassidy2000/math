@@ -31,6 +31,16 @@ Let P,Q be permutation matrices of two disjoint switches consecutive in the word
 
 Turn the endpoint list into a tournament by directing all arcs from earlier to later in that list. This gives a bijection from permutations to labeled transitive tournaments. Two endpoint lists differ by exactly as many labeled arc flips as they have discordant pairs: each discordant pair must flip, and adjacent interchanges realize the inversion count while staying transitive. A swap across d positions changes 2d−1 arcs, not generally one. Forgetting labels in [A000568](https://oeis.org/A000568) collapses the whole transitive orbit to one vertex. The recovered information is a marked order, not a change in the unlabeled enumeration.
 
+## Endpoint mixture follow-on: a point certificate is an exact vertex cover
+
+The later second-symmetric reports from [Ramanujan](ramanujan_tetrahedral_seam_second_symmetric_joint_mixture_decoder_20261211.md) and [Fermat](fermat_tetrahedral_second_symmetric_mixture_tomography_20261211.md) suggest the right follow-on for this path: keep products of individual endpoint matrix entries before averaging, rather than just their means. These are entry moments, not the square of one fixed scalar quadratic.
+
+Fix a switch word on a full binary butterfly and form its token graph: the vertices are the original input tokens, and each switch creates an edge between the two tokens it encounters under that word. To isolate that word by a monomial in endpoint matrix entries, the selected token routes must form a vertex cover. Sufficiency: each route is known from its endpoints and sets the bit of every switch it visits, so meeting all edges fixes the word. Necessity: if a switch has neither token selected, toggling just that switch preserves the selected routes. The monomial consisting of one asserted endpoint entry per chosen token is therefore a pure-word indicator exactly when the chosen tokens form a vertex cover. In particular the sharp degree for such a point indicator is the *integer* vertex-cover number, not the fractional cover.
+
+For the four-wire, two-layer example, the token graph is a union of two perfect matchings, hence has a vertex cover of size two: choose an alternating color on each even cycle, including double edges. Therefore degree-two endpoint-entry moments recover all sixteen masses. Degree one does not, by the explicit two-against-two trade. This makes the degree threshold for full mixture recovery on this chart exactly two, and supplies a conceptual explanation for why a second read can restore the missing coupling.
+
+For the eight-wire, three-layer butterfly, the replay checks all 4,096 words: 2,048 require four tokens and 2,048 require five. With switches processed by increasing smaller endpoint in each layer, the word with integer mask 3624 has the odd token cycle 0–1–3–5–4–0. Every token graph is cubic, so its fractional vertex cover is four (the constant half weight gives four and summing all edge inequalities proves optimality). Thus the odd cycle forces a real integral gap for one monomial. This does **not** show that a linear combination of degree-four moments cannot isolate the state; the full degree-four span there remains to be checked.
+
 ## The relevant Pollock separator rules out the same singleton
 
 In the [five-consecutive Pollock construction](cauchy_pollock_five_consecutive_two_moment_fibers_20261211.md), the next unknown position is Nₘ+4. In the exact escaped quotient S=−1, Q=m+Q₀, it requires the cube sum C=23. Reduce cubes mod 9, where the representatives are −1,0,1. Their sum must be 5 or −4. In the former case all five offsets are 1 mod 3, so writing them as 1+3z gives Σz=−2 and C≡5−18≡14 mod 27, not 23. In the latter case four offsets are −1 mod 3 and the exceptional one is 3h. The sum condition gives Σz=1−h on the four offsets −1+3z, hence C≡5−9h mod 27. Thus h≡1 mod 3. In particular:
@@ -103,5 +113,17 @@ for(let a=0;a<9;a++)for(let b=0;b<9;b++)for(let c=0;c<9;c++)for(let d=0;d<9;d++)
 }
 ok(Q.size===1&&Q.has(4));
 ok(checks===4272);
+function wordcover(h,word){
+ const n=1<<h,E=[],p=Array.from({length:n},(_,i)=>i);let k=0;
+ for(let s=0;s<h;s++)for(let a=0;a<n;a++)if(!(a>>s&1)){
+   const b=a^(1<<s);E.push((1<<p[a])|(1<<p[b]));
+   if(word>>k&1)[p[a],p[b]]=[p[b],p[a]];k++;
+ }
+ let best=n;for(let x=0;x<1<<n;x++)if(E.every(e=>e&x)){let w=0;for(let y=x;y;y&=y-1)w++;best=Math.min(best,w);}
+ return best;
+}
+const coverCounts={};
+for(let word=0;word<4096;word++){const k=wordcover(3,word);coverCounts[k]=(coverCounts[k]??0)+1;}
+ok(coverCounts[4]===2048&&coverCounts[5]===2048);
 
 ```
