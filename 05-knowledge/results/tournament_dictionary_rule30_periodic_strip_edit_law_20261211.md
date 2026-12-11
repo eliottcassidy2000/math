@@ -17,6 +17,12 @@ Write \(w_i(j)\) for the bit pointing from the marked left vertex to the \(j\)-t
 
 If a row has transient length \(M\) and period \(P\), partition the periodic tail into consecutive full periods. Triples from distinct period blocks occur in their prescribed block order; the positions inside them range independently. The fraction alternating in these triples is \(p(1-p)^2+p^2(1-p)=p(1-p)\). Triples touching the transient or an incomplete period or using a block twice are \(O((M+P)b^2)\). Summing proves the diamond formula. No independence of the actual Rule 30 time series was assumed.
 
+**The two-left sector retains joint phase.** For two left vertices \(i<i'\), let \(q_{ii'}\) be the frequency that their bits disagree in a common period. For right positions \(j<k\), write their two-component signed columns as \((x,y)\) and \((X,Y)\). The Pfaffian is \(1-xY+Xy\), so a diamond requires \((X,Y)=(y,-x)\). This is a four-cycle of the sign columns. For two independently chosen phases, its probability is \((\Pr(++ )+\Pr(--))(\Pr(+-)+\Pr(-+))=q_{ii'}(1-q_{ii'})\). Counting pairs from distinct full period blocks, just as for the triples, yields
+\[
+ d_{2,2}(b)=\binom b2\sum_{i<i'}q_{ii'}(1-q_{ii'})+O(b)
+\]
+at fixed left width. With exactly \(k\) complete periods of length \(P\) and no transient, the individual pair count is exactly \(\binom{k}{2}P^2q_{ii'}(1-q_{ii'})+kJ\), with \(J\) the ordered count within a single period. For the first five Rule 30 left radii the sum is \(31/16\), checked from the same eight-state orbit. This is the coefficient of the *two-left sector*, not the full second coefficient of \(d_b\). Equal square-wave rows and the pair of rows \(0101,0011\) (repeated) have the same marginals, hence the same leading edit and one-left laws, but respectively zero and nonzero two-left coefficient.
+
 ## Why editing right-wing arcs cannot improve the linear coefficient
 
 For a binary word \(w\), let \(A\) count its alternating triples, and let \(h\) be its Hamming distance to the nearer of the two monotone word classes. Take a maximal vertex-disjoint family of \(k\) alternating triples. Deleting its at most \(3k\) positions leaves a word with at most one transition; it extends to a monotone word on the original positions. Thus \(h\le3k\). At least \(q\ge k/2\) disjoint triples have the same type. Sort these by their middle indices. The \(j\)-th middle index has at least \(j\) opposite symbols available to its left and \(q-j+1\) to its right, using the chosen triples' endpoints. These give distinct triples counted by \(A\), so
