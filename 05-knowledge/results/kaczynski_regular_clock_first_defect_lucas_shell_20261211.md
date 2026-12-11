@@ -21,3 +21,22 @@ Writing each ℓ=r−a, its cost is 2a+1. A directed k-cycle of total cost n the
 Set s=(n−k)/2. The coefficient becomes n/(n−s) binom(n−s,s), the count of s disjoint dimers on a labeled n-cycle: count a cycle matching with one unmatched-or-dimer block marked, or distinguish whether the opening edge is occupied. Summing over s=0,...,r gives the Lucas number L_n, by the standard split into path matchings (equivalently L_n=F_(n−1)+F_(n+1)). The excluded k=1 term s=r contributes n. Direct first shell sizes at n=3,5,7,9,11 are 1,6,22,67,188.
 
 At n=5 this decomposes into five triangle repairs and one full five-clock repair. This is a literal Fibonacci/Lucas count coming from the whole marked first-defect shell, not an identification with a conjectural Zeckendorf encoding of arbitrary score fibers.
+
+## Every repair has the same minimal extra height, and a golden typical length
+
+[Euler's height-two fan for the full step-r cycle](https://app.slack.com/archives/C0CR5PHT4LR/p1797001459708299) works for *every* cycle in this shell. Rotate its starting label to 0; this does not change the backward count of a regular tournament, since moving the first vertex to last exchanges its equal in- and outdegrees. Write k=2j+1, and let A_i be the sum of the first i gap deficits. The partial vertices modulo n are
+```
+v_(2h) = n−h−A_(2h)       (1≤h≤j),
+v_(2h+1) = r−h−A_(2h+1)   (0≤h<j).
+```
+The even positions all lie above r and the odd positions all lie in 1,...,r, since total deficit is r−j. Thus in the fan from 0, face i=(0,v_i,v_(i+1)) for 1≤i≤k−2 is initially a directed face if i is odd; even faces become directed after their odd neighbors reverse the two fan spokes. Odd faces change the backward defect by +1, even faces by −1. The schedule 1,3,2,5,4,... flips each exactly once and keeps the defect at most two, ending at the target defect one. Its reverse repairs the defect in k−2 triangle moves. Fewer triangle moves cannot repair a simple k-cycle: mod 2, the flipped triangles have that cycle as boundary. In the triangle complex, edge-adjacency components each have even graph boundary, so some component contains the entire simple cycle in its boundary; t edge-connected triangles span at most t+2 vertices. This gives the lower bound k−2. For k>3, any first step from E=1 must go up if it goes anywhere: a triangle reversal changes E by exactly ±1, and the unique E=0 tournament in the marked frame is the original clock, differing in k>3 edges. Thus the maximum defect along any repair is at least two. For k=3 the repair has one move and no extra height.
+
+Consequently the typical number of triangle repairs is asymptotic to n/sqrt(5) under the uniform first-shell law. Indeed the bivariate matching polynomial is
+```
+M_n(u)=((1+sqrt(1+4u))/2)^n+((1−sqrt(1+4u))/2)^n.
+```
+It is the trace of the two-state monomer/dimer transfer with transition matrix [[1,u],[1,0]]. The preceding coefficient equality identifies s=(n−k)/2 with the dimer count, after excluding the n maximum matchings corresponding to k=1. That omission has exponentially small probability. The first two derivatives of log of the dominant eigenvalue, with respect to log u at u=1, are (1−1/sqrt(5))/2 and 1/(5sqrt(5)). Evaluating the characteristic function at u=exp(it/sqrt(n)) gives
+```
+(k−n/sqrt(5))/sqrt(n)  →  N(0,4/(5sqrt(5))).
+```
+Subtracting two to turn cycle length into optimal repair time does not affect the limit. Thus a typical shell element has a linear triangle repair distance with a one-unit energy barrier, even though its exact winding defect is one.
