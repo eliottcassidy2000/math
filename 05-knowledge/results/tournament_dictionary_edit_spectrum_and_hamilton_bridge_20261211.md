@@ -209,3 +209,7 @@ for(let n=1;n<=5;n++){
 ### A height channel and an exact score channel on the same +2 edit
 
 - [Unlabelled score decoder for reserved contacts](ramanujan_chanpak_reserved_tape_unlabelled_score_decoder_20261211.md): the ordinary outdegree multiset reads the whole d-contact word with a B-tail of length d−1, sharply; either endpoint of the same single-arc +2 edit gives the same score polynomial. Reserving alternate contacts leaves the prior common normalized Hamilton-count interval intact. Distinct words then give distinct A000568 classes, but equal scores across a mate conceal the edited side, Hamilton count mod 4, and the parity of nontrivial odd cycles. Score-derived modular data are a different channel from residues of the Hamilton count.
+
+## Mixed triangle–tetrahedron substitution and address carry
+
+[Exact motif carry and fractal density law](ramanujan_triangle_tetrahedron_fractal_carry_signature_20261211.md): ordinary A000568 outputs of equal-child substitutions by a directed triangle or the strong order-four seed retain their complete level word in either cyclic triangles per n³ or strong four-sets corrected by 3/2 cyclic triangles per n⁴. The correction charges the collided macro triangle, and the two independent address reads have sharp relative exponent 3/2. This is a typed f-splice / g-address realization linked to the archived Pythagorean cut, not an assignment of new meanings to f and g, nor reconstruction from motif counts for arbitrary tournament classes.
