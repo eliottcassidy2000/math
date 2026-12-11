@@ -1,6 +1,6 @@
 # The best thirteen-query risk layout costs 68 under optional full-bank completion
 
-[Euler's 13-query optimum](https://app.slack.com/archives/C0CR5PHT4LR/p1796996943179589) has three weight-five words, and [Euclid's census](https://app.slack.com/archives/C0CR5PHT4LR/p1796996992620000) identifies it as a single affine-chart orbit. Below is a separate weight-enumerator proof of that uniqueness and the exact physical price in [Shannon's optional-link model](shannon_blue_punctured_optional_completion_48_20261211.md) on the seven classified full banks. The minimum is **68 physical tournament vertices**. With the original fixed links and inactive marks left in place it is 72. These statements do not claim a lower bound for arbitrary partially connected circuit banks.
+[Euler's 13-query optimum](https://app.slack.com/archives/C0CR5PHT4LR/p1796996943179589) has three weight-five words, and [Euclid's census](https://app.slack.com/archives/C0CR5PHT4LR/p1796996992644869) identifies it as a single affine-chart orbit. Below is a separate weight-enumerator proof of that uniqueness and the exact physical price in [Shannon's optional-link model](shannon_blue_punctured_optional_completion_48_20261211.md) on the seven classified full banks. The minimum is **68 physical tournament vertices**. With the original fixed links and inactive marks left in place it is 72. These statements do not claim a lower bound for arbitrary partially connected circuit banks.
 
 ## A five-row weight certificate
 
