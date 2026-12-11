@@ -17,7 +17,8 @@ using every edge of the girth-six host. The short type costs 90
 vertices in the clean induced marked-triangle model, the same
 as the Petersen optimum but on a different reduced core. The
 long type costs 126. This is an exact statement on Heawood,
-not by itself an all-orders three-guard ceiling.
+not by itself an all-orders three-guard ceiling. The [concurrent all-orders proof](heraclitus_blue_three_guard_no_gain_and_cut_compression_20261211.md)
+rules out retained rank six elsewhere as well.
 
 ## Why the two types arise
 
@@ -145,3 +146,21 @@ vertices; it finds 336 permutations and gives the two orbits.
     if(found.length!==44||aut.length!==336||sizes.join()!=="28,16"||
      JSON.stringify(hist)!=='[{"6":6,"8":3,"10":18,"12":4},{"10":21,"12":7,"14":3}]')throw Error("Heawood census");
     
+
+    const shift=E.map(([u,v])=>eMap.get(((u+1)%7)*n+7+((v-7+1)%7)));
+    const fixed=sub.filter(S=>{
+      const A=new Set(S);
+      return S.every(w=>A.has(shift.reduce((z,j,i)=>z|((w>>i&1)<<j),0)));
+    });
+    if(fixed.length!==2||fixed.some(S=>S.some(w=>w&&wt(w)<10)))
+      throw Error("translation invariant banks");
+    const phys=new Set(sub.map(S=>{
+      const active=S.reduce((a,b)=>a|b,0);
+      let cut=0;
+      E.forEach(([u,v],i)=>{
+        if(E.every(([a,b],j)=>j===i||![a,b].some(x=>x===u||x===v)||(active>>j&1)))
+          cut++;
+      });
+      return 3*n+4*cut;
+    }));
+    if(phys.size!==2||!phys.has(90)||!phys.has(126))throw Error("physical types");
