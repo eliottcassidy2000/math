@@ -81,6 +81,25 @@ This checks the exact grouping of the conic Fourier coefficients into integer ve
 
 ```js
 const gcd=(a,b)=>b?gcd(b,a%b):a, mod=(a,q)=>(a%q+q)%q;
+const memo=new Map([[1,[-1,1]]]);
+function divide(a,b){
+  a=a.slice();
+  const c=Array(Math.max(0,a.length-b.length+1)).fill(0);
+  for(let k=a.length-1;k>=b.length-1;k--){
+    const j=k-b.length+1;c[j]=a[k];
+    for(let i=0;i<b.length;i++)a[i+j]-=c[j]*b[i];
+  }
+  return [c,a];
+}
+function cyclo(q){
+ if(memo.has(q))return memo.get(q);
+ let a=Array(q+1).fill(0);a[0]=-1;a[q]=1;
+ for(let k=1;k<q;k++)if(q%k===0){
+   const [b,r]=divide(a,cyclo(k));if(r.some(Boolean))throw Error("cyclotomic");
+   a=b;
+ }
+ memo.set(q,a);return a;
+}
 let groupChecks=0, tangentChecks=0;
 for(const Q of [3,5,7,9,15,21,25,27])for(const [A,B,C] of [[1,1,1],[1,2,2],[2,4,1]]){
  for(let s=0;s<Q;s++)for(let t=0;t<Q;t++){
@@ -97,21 +116,14 @@ for(const Q of [3,5,7,9,15,21,25,27])for(const [A,B,C] of [[1,1,1],[1,2,2],[2,4,
   const reconstructed=Array(Q).fill(0);
   for(const [g,a] of grouped){
    if(s%g||t%g){
-    const d=Q/g;
-    for(let v=0;v<Q;v++)if(a[v]!==a[(v+d)%Q])throw Error("translation cancellation");
+    const stride=(Q/g)*gcd(g,gcd(s,t));
+    for(let v=0;v<Q;v++)if(a[v]!==a[(v+stride)%Q])throw Error("translation cancellation");
+    if(divide(a,cyclo(Q))[1].some(Boolean))throw Error("vanishing conductor");
    }
    for(let i=0;i<Q;i++)reconstructed[i]+=a[i];
   }
-  // For each F≠0 mod Q, its additive subgroup sum vanishes.
-  // Verify the exact identity in the cyclotomic quotient by divisors via evaluations.
-  for(let k=1;k<Q;k++)if(gcd(k,Q)===1){
-   let re=0,im=0;
-   for(let j=0;j<Q;j++){
-    const phase=2*Math.PI*j*k/Q,d=reconstructed[j]-direct[j];
-    re+=d*Math.cos(phase);im+=d*Math.sin(phase);
-   }
-   if(Math.hypot(re,im)>1e-7)throw Error("Fourier identity");
-  }
+  if(divide(reconstructed.map((x,i)=>x-direct[i]),cyclo(Q))[1].some(Boolean))
+    throw Error("Fourier identity");
   groupChecks++;
  }
 }
