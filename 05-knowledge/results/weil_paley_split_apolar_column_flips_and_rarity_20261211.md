@@ -32,7 +32,7 @@ Consequently for fixed γ<1/2, s≤γ p/log₂ p has uniform-sign probability at
 
 ## Finite exact census
 
-The Hankel matrix in the middle derivative order has rank exactly s by the apolar Hilbert function. Factorials are units because d<p: the factorial contraction between degrees j and d−j has entries proportional to F's coefficients divided by their corresponding binomial coefficient, hence a Hankel matrix. Enumerate signs with the last sign +1 (counts are half of the full counts). At p=19 the exact counts for s=1 through 5 are 40, 760, 6,840, 38,760, 477,888. In this case **every submaximal profile** is already accounted for by column flips. This is a finite observation, not an exclusion of all nonsplit/repeated-root low-degree profiles for arbitrary primes.
+The Hankel matrix in the middle derivative order has rank exactly s by the apolar Hilbert function. Factorials are units because d<p: the factorial contraction between degrees j and d−j has entries proportional to F's coefficients divided by their corresponding binomial coefficient, hence a Hankel matrix. Enumerate signs with the last sign +1 (counts are half of the full counts). At p=19 the exact counts for s=1 through 5 are 40, 760, 6,840, 38,760, 477,888. At p=23 the counts are 48, 1,104, 12,144, 85,008, 425,040, 7,865,264. **Every submaximal profile** in both cases is accounted for by column flips. This is a finite observation, not an exclusion of all nonsplit/repeated-root low-degree profiles for arbitrary primes.
 
 ```js
 function census(p){
@@ -65,7 +65,7 @@ function census(p){
  }
  return out;
 }
-for(const p of [3,7,11,19])console.log(p,census(p));
+for(const p of [3,7,11,19,23])console.log(p,census(p));
 ```
 
 ## Archive draws
