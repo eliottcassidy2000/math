@@ -42,6 +42,12 @@ Write $D=3+2q$. Add $q$ copies of the square torus Hamilton cycle. For completen
 
 Route $q+1$ arbitrary copies of grid edges through $r$, making sure at least one routed edge avoids $u$. Routing means replacing a pair read by the two corresponding singletons and never shrinks an old split cut. Add the singleton at $u$. If $r$ is opposite $u$ in the deficient split, this singleton repairs it. If $r$ is on the same side as $u$, the old routed edge avoiding $u$ has both old endpoints on the other side and supplies two additional crossings. The cut isolating $r$ costs $2(q+1)+1=D$. The final degree is exactly $D$ at every vertex, establishing the optimum.
 
+## The remaining three-column mixed-parity strip
+
+For width $3$ and even height $h\ge4$, retain the full vertical cycles in columns 0 and 1. At every row join the column-2 vertex to the two outer columns; pair the column-2 vertices along consecutive vertical bonds $(0,1),(2,3),\ldots$. This is a separate cubic square-grid layer. If both outer cycles are partial, at least four edges cross. If just one is partial, its two cut edges could only be the whole cut if both spokes agreed at every row, forcing the two outer cycles to be pointwise equal, a contradiction. If the outer cycles are both full with opposite colors, each row contributes a spoke crossing. If they are full with the same color, opposite-color middle vertices give two spokes each, with a third edge from the matching if just one is opposite. Thus every cut has at least three edges.
+
+Add $q=(D-3)/2$ square torus Hamilton cycles (the usual alternating row snake works because $h$ is even). Route $q+1$ edges through the reference and add one singleton anywhere. The old graph has no deficient split, and this gives the root degree $D$, using $\lceil D(3h+1)/2\rceil$ reads. Together with the mixed-parity and even-distance results linked above, the exact budget on **every** square or triangular rectangular torus with side lengths at least three and every $D\ge2$ is $\lceil D(wh+1)/2\rceil$.
+
 ~~~js
 function grid(w,h){
  const n=w*h,i=(x,y)=>y*w+x,E=[];
@@ -102,5 +108,17 @@ function validate(w,h,D){
 let count=0;
 for(const w of [3,5,7,9,11])for(const h of [3,5,7,9])if(w>=5||h===3)
  for(const D of [3,5,7,9]){validate(w,h,D);count++;}
+for(let h=4;h<=12;h+=2){
+ const E=[];
+ for(let y=0;y<h;y++){
+  const j=3*y;
+  for(let i=0;i<2;i++)E.push([j+i,3*((y+1)%h)+i],[j+i,j+2]);
+  if(y%2===0)E.push([j+2,j+5]);
+ }
+ if(h<=6)for(let s=1;s<(1<<(3*h))-1;s++){
+  const cut=E.filter(([a,b])=>((s>>a)^(s>>b))&1).length;
+  if(cut<3)throw Error("three-lane cut");
+ }
+}
 console.log("Verified the 3x3 witness and "+count+" read banks against exact reference min-cuts.");
 ~~~
