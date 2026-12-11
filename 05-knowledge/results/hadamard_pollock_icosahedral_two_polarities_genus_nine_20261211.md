@@ -14,13 +14,17 @@ On one sheet an antipodal pair is characterized by having zero common neighbors;
 
 Equivalently pi either preserves every triangle sign or negates every triangle sign. For fixed pi and eps there are exactly two choices, obtained by choosing a_0 and using the equations at axis 0. There are 60 sign-preserving permutations: the stabilizer of infinity is the dihedral group of the normalized pentagon, and the action is transitive since even relabelings of five clock labels act transitively on the six cyclic subgroups they generate. Doubling on the pentagon fixes infinity and negates every triangle sign, so there are also 60 sign-reversing permutations. The full unmarked graph therefore has 480 automorphisms, of which 240 preserve each sheet.
 
-A *loopless fold* is an involutory graph automorphism swapping the sheets and having no vertex adjacent to its partner. There are exactly two, namely swap sheets keeping the end, and swap sheets reversing every end. Here is a small exhaustive certificate, independent of the original graph enumeration. Loop over the 720 axis permutations, two eps values and two choices of a_0. Recover every a_i from the equation at 0, test the remaining pairs, and then require pi squared = 1 and eps a_i a_(pi(i))=1. A moved axis contributes one adjacent pair in the quotient exactly when a_i=S(i,pi(i)). The resulting counts by (eps, fixed axes, adjacent pairs in the quotient) are:
+A *loopless fold* is an involutory graph automorphism swapping the sheets and having no vertex adjacent to its partner. There are exactly two, namely swap sheets keeping the end, and swap sheets reversing every end. Here is a small exhaustive certificate, independent of the original graph enumeration. Loop over the 720 axis permutations, two eps values and two choices of a_0. Recover every a_i from the equation at 0, test the remaining pairs, and then require pi squared = 1 and eps a_i a_(pi(i))=1. A moved axis contributes two adjacent pairs in the quotient exactly when a_i=S(i,pi(i)). The resulting counts by (eps, fixed axes, adjacent pairs in the quotient) are:
 
     (+, 6, 0):  2
     (+, 2, 4): 30
     (-, 0, 6): 20
 
 The adjacent-pair tally uses the origin on the first sheet: each moved axis with a_i=S(i,pi(i)) contributes two, one per end. Both loopless folds yield an icosahedron; an eps=-1 automorphism conjugates one fold to the other because b_i=-a_i.
+
+## Exact spectral separation
+
+On end-even functions an icosahedral fold acts by J−I on the six axes; on end-odd functions it acts by S (or −S for the other fold). Directly S²=5I: two finite rows have one contribution +1 from infinity and three finite contributions summing to −1; a finite row has sum zero on the other finite sites. Thus the spectrum of the 24-clock graph is ±5 (multiplicity one each), ±1 (five each), and ±√5 (six each). The end-odd part really is invisible to the crown-graph quotient, not just blurred by it.
 
 ## The branched surface
 
