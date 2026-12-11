@@ -54,7 +54,7 @@ each stratum, this gives the exact laws
 
 The independent values come at δ=1/p², namely 37/31 and 526/363.
 Perfectly coupled marks, while still independently sampling the centres
-inside them, give respectively 43/31 and 645/363 (=215/121).
+inside them, give respectively 43/31 and 1951/1089.
 In particular, at 3 the same nonunit indicator can increase the factor
 even without any equality of centre values. Conversely the constant
 term at δ=0 is already >1, so eliminating joint nonunits is not the
