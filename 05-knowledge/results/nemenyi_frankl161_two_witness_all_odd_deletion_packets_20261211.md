@@ -23,7 +23,7 @@ In the no-triple original branch the projected minimum nonempty rank is at least
 s\le \sum_{j=0}^{r-4}\binom{\lfloor(r-2)/2\rfloor}{j}
 \qquad(r\ge4).
 \]
-A joint-witness four-set must omit a column of degree at least 76; a joint-witness five-set must omit a column of degree at least **75**; a joint-witness six-set must omit a column of degree at least **73**. To see that these statements hold for any such row, choose a minimal joint-witness subrow and apply the bound at its actual rank; the bound is nondecreasing in rank. A joint-witness triple cannot be a basis row, hence cannot occur when projected nonempty rank is at least three.
+A joint-witness four-set must omit a column of degree at least 76; a joint-witness five-set must omit a column of degree at least **75**; a joint-witness six-set must omit a column of degree at least **73**. These rank cuts apply to **inclusion-minimal** joint-witness rows. For a nonminimal row the cut applies to a minimal subrow, but the missing high-degree column could lie in the larger row. A joint-witness triple cannot be a basis row, hence cannot occur when projected nonempty rank is at least three.
 
 At rank five the local census is particularly small. With two labeled marked witnesses and all near-cap columns inside the top, 60 tables are eliminated by a three-row packet; all 24 other tables are eliminated by a five-row packet. This counts the local complement tables, not global candidates.
 
