@@ -46,7 +46,7 @@ This pays 82 of 496 exterior positions.
 \]
 This pays 436 of 2016 exterior positions.
 
-The active terms have exactly the joint weighted divisibilities. The direct checks below also compute each of the \(2^{10}\) and \(2^{12}\) Walsh coefficients. If nonnegative coefficients are desired, choose the same values modulo \(2^{n-2}\) in the standard nonnegative representatives; the support and divisibilities are unchanged. The other two optima follow from the [66-point simplex witness](https://github.com/eliottcassidy2000/math/commit/551412ba6f1f1e450e242918b3b5ae7aeb17fdff) (fully symmetric, hence valid for a three-block split) and the fully symmetric quadratic \( (k-5)(k-8)/2\) at rank twelve in the complementary phase, which pays 364 exterior positions. The restrictions on the lower bounds are important: none hold for arbitrary non-block-symmetric repairs.
+The active terms have exactly the joint weighted divisibilities. The direct checks below also compute each of the \(2^{10}\) and \(2^{12}\) Walsh coefficients. If nonnegative coefficients are desired, choose the same values modulo \(2^{n-2}\) in the standard nonnegative representatives; the support and divisibilities are unchanged. The other two optima follow from the [66-point simplex witness](https://github.com/eliottcassidy2000/math/commit/551412ba6f1f1e450e242918b3b5ae7aeb17fdff) (fully symmetric, hence valid for a three-block split) (equivalently the fully symmetric quadratic \((k-4)(k-5)/2\)) and the fully symmetric quadratic \((k-6)(k-7)/2\) at rank twelve in the complementary phase, which pays 364 exterior positions. The restrictions on the lower bounds are important: none hold for arbitrary non-block-symmetric repairs.
 
 ## Exact replay
 
