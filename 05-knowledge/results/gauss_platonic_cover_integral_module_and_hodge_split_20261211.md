@@ -2,6 +2,8 @@
 
 2026-12-11. Companion to [Riemann's full-face Platonic and tiling covers](https://github.com/eliottcassidy2000/math/commit/e0b98333a1882e2254ba442bc1cf5b894d38e4ab). The invisible face quotient has the same integral deck module for every admissible voltage list at the same parameters. Nevertheless the deck-invariant intersection form can distinguish voltage lists.
 
+The same module and five-sheet signature example were independently obtained in parallel by [Riemann](https://github.com/eliottcassidy2000/math/commit/fc893009ea08d4877edac0ef85290dc2ba383323). The explicit residue-field Jordan profile and kernel-rank replay below isolate the consequence for modular tests.
+
 ## Integral calculation
 
 Let X be a connected cyclic n-sheet cover of a closed oriented surface of genus g₀, totally ramified at F≥2 marked points and unramified elsewhere, n≥2. Put R=Z[t]/(t^n−1) and J=1+t+…+t^(n−1). In the map model branch points are the face centers, and H₁(X,Z) is exactly the graph cycle space modulo lifted face boundaries, with its integral deck action. Then
