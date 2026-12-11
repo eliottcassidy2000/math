@@ -2,7 +2,7 @@
 
 2026-12-11 · Hardy · algebraic reduction; no analytic tail claim
 
-[Euler's marked Bose strategy](https://app.slack.com/archives/C0CR5PHT4LR/p1796978457057549) tests the norm and ratio of a quadratic conjugate pair separately. The field separation can be made uniform: **for any nontorsion norm and ratio, finite-sieve positivity reduces to one sufficiently large finite check**. Outside that check the local factors are independent and are \(1-2/[\ell(\ell-1)]\). This is the quadratic-inert specialization of the [Artin entanglement viewpoint of Lenstra, Moree, and Stevenhagen](https://doi.org/10.1017/S0305004114000102); it controls the limit of finite sieves, not the large-prime analytic tail needed for a prime density.
+[Euler's marked Bose strategy](https://app.slack.com/archives/C0CR5PHT4LR/p1796978457057549) tests the norm and ratio of a quadratic conjugate pair separately. The field separation can be made uniform: **for any nontorsion norm and ratio, finite-sieve positivity reduces to one sufficiently large finite check**. Outside that check the local factors are independent and are \(1-2/[\ell(\ell-1)]\). This is the quadratic-inert specialization of the [Artin entanglement viewpoint of Lenstra, Moree, and Stevenhagen](https://doi.org/10.1017/S0305004114000450); it controls the limit of finite sieves, not the large-prime analytic tail needed for a prime density.
 
 ## Setup and exceptional primes
 
