@@ -21,6 +21,8 @@ Consequently D(V)=1 exactly when chi(x)=−1. This gives the marked dictionary
 \]
 There is no second 2-torsion direction to consider. Indeed the smaller invariant factor of the rational 2-primary subgroup is exactly 2 (a larger factor would force all 4-torsion rational, hence fourth roots of unity by the Weil pairing). Thus on this sector #E≡8D(V) mod 16, and a_q≡q+1−8D(V) mod 16. At good q for a rational Legendre curve this also specifies the corresponding modular coefficient modulo 16 on the same sector. **The fifth mark is a field-selected square-root mark**, not an unmarked extension read from A000568 or inferred from the four tournament arcs alone.
 
+[Lagrange independently obtained the one-extra-mark eight-torsion bit, its parameter count, and its twist-dependent descent to unordered four-sets](https://github.com/eliottcassidy2000/math/commit/e616e5a76c804606fdcef55c64b0268a0fd526c7). The additional comparisons here are the mod-four matrix obstruction in the other sector and the two exact dynamical frequencies of the glued Pfaffians.
+
 ## 2. Obstruction on the other sector and a signed-lift repair
 
 In the no-four-torsion sector, write F=I+2A for its 2-adic Frobenius in a chosen torsion basis. Then A mod 2 is invertible (otherwise F fixes a primitive 4-torsion vector), and its trace is one in F₂ since det F=q≡3 mod 4. Consequently its characteristic polynomial is X²+X+1 and there is just one mod-2 conjugacy type. Thus **even the entire matrix F modulo 4, up to basis conjugacy, cannot distinguish the two F₁₉ examples** lambda=2,12 in Littlewood's report, where the traces mod 16 differ. The level-eight scalar behavior over the quadratic extension is also constant in this sector:
