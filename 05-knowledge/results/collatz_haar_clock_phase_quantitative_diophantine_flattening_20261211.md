@@ -19,9 +19,10 @@ In particular one may use any \(\tau>4.1163051\), by the homogeneous
 case of [Wu–Wang's logarithmic-form bound, Theorem 1](https://doi.org/10.1016/j.jnt.2014.03.007).
 There is also a fully elementary \(O_x(1/\log(2/\epsilon))\) bound,
 using only integer separation of powers of two and six.
-The estimates compare to the **exact mean at the late tilt**; they do
-not quantify the separate rate at which the mean's Mellin residue
-approaches its Goldie constant, or enlarge any time-uniformity range.
+The first estimate compares to the **exact mean at the late tilt**.
+A second estimate below controls the mean's residue by O(ε), so the same
+power bound holds relative to the limiting critical constant. Neither
+estimate enlarges the time-uniformity range.
 
 ## The denominator is linear in the clock phase error
 
@@ -91,6 +92,75 @@ bounded away from zero, so the absolute discrepancy becomes exactly the
 relative-to-mean phase estimate in the theorem. The Wu–Wang exponent
 applies since \(j\log2-n\log6=(j-n)\log2-n\log3\), a nonzero homogeneous
 form with coefficient height \(O(j)\).
+
+## The mean's residue is Lipschitz to leading order
+
+Write \(f_\theta(s)=(1/3+s)^\theta-s^\theta\) and
+\(N_\theta=\mathbf E_b f_\theta(M_1R')\) as in the prefactor match.
+In fact \(N_\theta=N_\kappa+O_x(\epsilon)\), even though
+\(\mathbf E_b R^\theta\) itself diverges. Here is a coordinate-by-coordinate
+bound that avoids an unnecessary fractional loss from coupling the whole
+prefix as one event.
+
+Take fixed \(d\ge\max(\theta-1,0)\) for all tilts near \(\kappa\), with
+\(d<\kappa\). Choose \(0<\nu\le1\) so that \(\nu+d<\kappa\).
+On \(s,t\ge2/3\), the value and derivative bounds for \(f_\theta\) imply
+\[
+ |f_\theta(s)-f_\theta(t)|
+       \ll |s-t|^\nu(1+s+t)^d.
+\]
+Indeed first take the smaller of the value bound and the derivative
+bound times \(|s-t|\), then use \(\min(1,x)\le x^\nu\).
+The law of M is differentiable in b in weighted total variation with
+weight \(1+M^{\nu+d}\), by direct differentiation of its geometric
+length masses. Its difference from the boundary law is \(O(\epsilon)\)
+in that norm.
+
+Replace the iid tilted multipliers by their boundary-law versions one
+coordinate at a time (use independent coordinates throughout).
+Maximally couple the changed coordinate, with values M and \(\widetilde M\).
+On a mismatch their weighted expectation obeys
+\[
+ \mathbf E[{\bf1}_{M\ne\widetilde M}(1+M+\widetilde M)^{\nu+d}]
+       \ll\epsilon.
+\]
+The two affine values \(s,t\) in the first-step numerator can be written
+\(S+\Pi MR'\) and \(S+\Pi\widetilde M R'\), with S a partial sum of
+previous products, \(\Pi\) the product before the changed coordinate,
+and a common independent tail \(R'\). This is valid also for the first
+coordinate by taking \(S=0,\Pi=1\); both completed values are at least
+2/3. All mixed product laws near the boundary have uniformly bounded
+perpetuity moments of each fixed order \(p<\kappa\), by geometric
+summation of products. Also every such product moment of \(\Pi\)
+decays geometrically in the coordinate index. To apply the inequality,
+split \((1+s+t)^d\) into the contribution of \(1+S\) and that of
+\(\Pi(M+\widetilde M)R'\). The latter uses the \((\nu+d)\)-moment of
+the tail and the same-order moment of \(\Pi\). For the former, bound
+\(\mathbf E[\Pi^\nu(1+S)^d]\) by Hölder with exponents chosen so
+\(\nu p<\kappa\), \(d p/(p-1)<\kappa\), possible since \(\nu+d<\kappa\)
+(and d=0 is immediate). Thus the cost of changing coordinate k is
+\(O(\epsilon\rho^k)\) for some \(\rho<1\), after adjusting a constant
+for the first few coordinates. Summation gives \(O(\epsilon)\).
+Passing from finite changes to the boundary product law is justified
+by the uniform lower-moment tail truncation. Variation in the exponent
+\(\theta\) of \(f_\theta\) itself costs \(O(\epsilon)\), by differentiating
+\(\theta\int_0^{1/3}(s+w)^{\theta-1}dw\) and absorbing the logarithm
+in a moment of order strictly below \(\kappa\).
+
+Now \(\epsilon\mathbf E_bR^\theta=N_\kappa/(\mu_z a)+O(\epsilon)\)
+by the Mellin identity. The guarded leading multiplier is
+\(\sum_\ell p_\ell(b')^\ell\sum_{o<\ell}(b')^{-o}
+  =G_z+O(\epsilon)\), again by geometric summability and \(b'\to z>1\).
+Its lower-moment error is bounded. Dividing by \(\theta L\)
+proves
+\[
+ \epsilon\,\overline{\mathcal P}_\epsilon
+       =c_z K_x\mu_\kappa/L+O_x(\epsilon).
+\]
+Consequently the displayed Diophantine rate holds also for
+\(\epsilon\mathcal P_{x,a'}(\phi)-c_z K_x\mu_\kappa/L\), uniformly in
+\(\phi\). This is still a bound on the fixed-late phase coefficient,
+not on the error of a finite-clock bridge.
 
 The replay illustrates the linear imaginary term at decreasing phase
 displacements; the separation and discrepancy estimates are analytic.
