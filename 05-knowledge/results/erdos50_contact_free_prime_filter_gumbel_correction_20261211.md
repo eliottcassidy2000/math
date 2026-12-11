@@ -78,6 +78,32 @@ This is a filter under the unconditioned prime law, **not** the conditional mass
 
 Archive joins: [two-prime unit returns](kaczynski_erdos50_two_prime_unit_return_grammar_20261211.md) keep the integer defect distinct from the factored CRT certificate; [prime-support sieving](https://github.com/eliottcassidy2000/math/commit/a228853ff1217be9ef72e7a0d5176c22fc9963ca) motivates separating the least source; [the private-prime incompatibility graph](lagrange_erdos25_incompatibility_prime_dimension_20261211.md) supplies a comparison where a finite graph is realized exactly, but here prime contacts are actual congruences, not an arbitrary graph model.
 
+## 5. All orders: the shifted Gumbel moments, and prior art
+
+In the independent prime model the full asymptotic series is available. Let H=ln L and Z=ln δ−ln E for E exponential of mean one. For any fixed K≥1,
+```
+ln(F(X)/M(L))
+ = δ Σ_(k=1)^K (−1)^k E[Z^k]/(k H^k) + O_K(H^(−K−1)).
+```
+Here Pollack's [asymptotic series for cyclic numbers](https://arxiv.org/abs/2007.09734) is the relevant prior result for **uniformly sampled integers**: cyclicity is gcd(n,φ(n))=1, and the unrestricted series starts with coefficient −γ. Our δ=1 Bernoulli calculation recovers the same coefficients through the Gumbel normal form. The fixed-progression parameter δ, its shift ln δ, and the unit-gap filter above concern the separate independent-prime model; this note makes no new claim about uniform sampling of integers.
+
+For the proof take y=L/H^A and z=LH^A with A arbitrarily large, and restrict to the part with no selected source below y. The discarded contact-free small-source probability is O(M(L)e^(−cH^A)/H); the conditional probability of a contact with source above z is O(H^(−A−1)), by the exact same outer estimates. The middle set has mean O(log H/H); the probability it has more than B selected primes is O_B((log H/H)^(B+1)). For any fixed B, an internal middle contact costs at most O(H^(A+1)/L) in total by Brun–Titchmarsh and summing 1/p² over p>y. For each selected middle set S of size ≤B, apply inclusion–exclusion just to the **forbidden successor primes** q>z. Its single-source reciprocal sums are δ L/p with error smaller than every fixed power of 1/H, uniformly in p in this wider window, by splitting at exp(L²) as before. A double overlap satisfies
+```
+Σ_(q>z, q≡1 mod pp′, q≤X) 1/q ≪ (1+L)/(pp′) ≪ H^(2A)/L
+```
+by Brun–Titchmarsh with modulus pp′. Thus the union reciprocal mass is δ LΣ_(p∈S)1/p up to a negligible uniform error. Replacing log(1−1/q) by −1/q costs O(1/z). Summing over the independent middle choices consequently gives
+```
+F(X) = M(y) ∏_(y<p≤z,p∈P) [1−(1−e^(−δ L/p))/p]
+       + O_K(M(L) H^(−K−1)),
+```
+on taking A,B sufficiently large. The product is of the same order as M(L), also by the first-order theorem.
+
+Take the log relative to M(L). Squared reciprocal terms are negligible, and the fixed-progression prime number theorem with arbitrary logarithmic savings replaces the remaining reciprocal prime sum by its integral:
+```
+δ ∫_(-A ln H)^(A ln H) [e^(−δ e^(−s))−1_(s>0)]/(H+s) ds.
+```
+Expand the denominator through order K. The bracket decays exponentially at +∞ and faster at −∞, so taking A sufficiently large permits extending all coefficient integrals to the line. For an integer j≥0, that integral with weight s^j is −E[Z^(j+1)]/(j+1), obtained by integrating the two tails, or by subtracting the step function before integrating by parts. This gives the displayed series. It also identifies the coefficients without tuning a series of sharp prime-size cutoffs.
+
 ## Finite exact check
 
 On odd prime subsets through 47 the directed contact test equals the gcd test, and the small-unit conditions imply every part of the stated filter. The Euler-constant integral above is an analytic result; this finite check only checks the graph and arithmetic translation.
