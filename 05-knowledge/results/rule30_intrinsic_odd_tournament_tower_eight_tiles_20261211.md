@@ -33,6 +33,8 @@ The anchor A is the unique directed 3-cycle that is also a module: every outside
 
 Once A is found, the vertices beating it are precisely the clocks, totally ordered by recency. A reverse copy of the order of the natural numbers is rigid: the least old rank and each consecutive rank are intrinsic. The others are the data vertices, with d_t (t≥2) identified by the **latest** clock it beats, c_(t−1); d₁ beats none. Consequently every automorphism fixes both spines pointwise and is exactly a rotation of A. This holds at every finite stage and in the countable union. The infinite tournament is not self-converse either: reversing would interchange the clock and data sets because A is intrinsic; the clock set is transitive, while d₅→d₁→d₁₀→d₅ is a directed triangle, verified from the indicated rows.
 
+**Connectivity changes at the limit.** For t≥2 the core T_t−c_t is strongly connected, so T_t has exactly two strong components. Every retained clock reaches A directly; each d_j with j≥2 reaches A via c_(j−1); and d₁ reaches A via d₂ and c₁. Conversely any anchor reaches any data vertex directly and any retained clock c_j via d_(j+1). These paths remain present in the union, making the infinite tournament strongly connected with directed diameter at most five, even though every finite prefix has a universal source. In particular its rigidity is not an artifact of a global source order.
+
 The label k=t is the physical center x=0, so for every t≥3 the unlabelled graph's intrinsic ranks give
 ```
 center(t) = 1_(d_t → vertex with label t)
