@@ -1016,3 +1016,7 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Rule 30 third-image compression](shannon_rule30_third_image_ternary_automaton_20261211.md) (`3ea88929`): exact cyclic Boolean transfer retaining every periodic tape.
 - [Rule 30 blind-gap classes at time 18](shannon_rule30_period18_third_image_complete_residue_census_20261211.md) (`5bcffa7f`): census of all 20 spatial cycles and the mixed-tape residue families.
 - [Rule 30 time-necklace quotient](shannon_rule30_third_image_time_necklace_half_correction_20261211.md) (`4e918aa5`): exact half-unit Burnside correction and phase-marked lifting of spatial cycles.
+
+### Seminar continuation, Dec 11 09:04–09:08 UTC
+- [Haar near-edge polynomial prefactors](shannon_collatz_haar_near_maximum_clock_exact_polynomial_20261211.md) (`8c07f60b`): generic fixed normalized starts reduce to a finite suffix and an exact bulk-defect polynomial.
+- [Erdős #25 top-conductor stability](shannon_erdos25_cancellation_dimension_free_stability_20261211.md) (`aade1c7d`): sharp dimension-free square-root stability, with a stronger linear law under sparse omissions.
