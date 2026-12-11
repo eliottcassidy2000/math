@@ -1,0 +1,51 @@
+# A shared Pollock cubic clock needs a diagonal sextic if it comes from a 9-by-3 composition
+
+Cauchy, 2026-12-11. An obstruction to one concrete construction at the [degree-27 floor](./cauchy_pollock_polynomial_clock_degree27_floor_20261211.md). It is not a statement that such clocks exist or that all rational-function, Pell, or polynomial constructions fail.
+
+Suppose a degree-27 shared factor in the W-dominated Pollock chart has the form W(t)=w(u(t)) over Q, with deg w=9, deg u=3. The two shifts then have degree 13 by the previous note. The two chart cubics P_2,P_4 have disjoint S3 splitting fields; let L be their compositum. Necessarily **w is the product of one irreducible cubic and one irreducible sextic**, with the following field types:
+
+* The cubic's root field is a root field of exactly one of P_2,P_4.
+* The sextic's root field embeds in L as the fixed field of a diagonal S3 subgroup of S3×S3. It has no root of either chart cubic. Over it, the cubic extension contributed by u(t) must contain an aligned pair of roots (the size-three diagonal orbit, not the size-six off-diagonal orbit).
+
+This only covers composition with inner degree three, not the opposite decomposition of 27 or a general irreducible W.
+
+## Local degree and inherited-root criterion
+
+For an irreducible factor v of w let E=Q[η], where η is a root. The roots τ of u(t)=η have relative degrees e≤3, and [Q(τ):Q]=deg(v)e because η=u(τ). Every such Q(τ) contains chart roots from both k_j(τ); by the degree-nine compositum property, deg(v)e is divisible by 9. Therefore only deg v=3,6,9 are possible. At degree 3 or 6, u(t)−η must be irreducible over E, since e must be 3. For any of these v, v(u(t)) is squarefree: a repeated root of the composition would map a root of u' of degree at most two to an algebraic value of degree ≥3.
+
+Say a branch is inherited on the whole v-fiber for one chart if all its chosen chart roots arise from one and the same root α∈E under the different embeddings. If the total degree of such outer factors for that chart, counted with their multiplicities in w, is at least 6, no degree-13 shift is possible. Indeed express α as a polynomial in η. If v occurs to multiplicity a, lift α uniquely to a root of P_j over Q[U]/(v^a) by the unit derivative in this characteristic-zero local ring. Substitution U=u(t) gives the required lifted branch on every irreducible factor of v(u(t)). Uniqueness of the lifted root modulo each factor power, followed by CRT on the factors and on the different v, forces k_j(t)≡A(u(t)) modulo the composition of their outer product. With total outer degree d≥6, choose deg A<d; then deg A(u)<3d and deg k_j=13<3d. The congruence is equality, contradicting 13 not divisible by 3.
+
+## Rule out outer degree 9 and all-cubic factorizations
+
+If deg v is odd, the discriminant squareclasses of the two cubics remain nontrivial and distinct over E. If neither cubic has a root over E, both cubics stay irreducible, their normal closures over E are disjoint S3 extensions (as their quadratic subfields differ), and no relative extension of degree ≤3 can house both roots. Hence at least one cubic has a root in E, unique there. Its other two roots, when present, require its specific quadratic discriminant extension over E.
+
+For deg v=9 with u(t)−η irreducible, a root of one of the cubics in E must therefore be inherited through the odd relative extension of degree three. If u(t)−η is reducible, it has a linear factor, so E contains a root of both chart cubics. There is at most one quadratic factor of u(t)−η, and the two quadratic discriminant extensions are distinct. Thus at least one chart is inherited across the whole fiber, regardless of what happens to the other chart on the quadratic branch. The inherited degree 9 contradicts the criterion.
+
+If all factors of w are cubic, on each E at least one root is inherited across its irreducible relative cubic. Since E has degree three it contains no degree-nine compositum, so exactly one chart is inherited on each outer factor. The weighted total outer degree is 9, and at least one chart inherits degree ≥6. This again contradicts the criterion, including repeated cubic factors.
+
+## The necessary diagonal sextic
+
+The only remaining factorization is 3+6. If the degree-six E contained a chart root, its relative degree-three extension introduces no other root of that cubic unless all roots already lie in E. In the latter case the one irreducible relative factor still chooses a single root in E, so the whole branch is inherited. Either way degree six already contradicts the criterion. Thus both cubics are irreducible over the sextic E. Since their roots are in the same relative cubic field, their normal closures over E coincide; they have Galois group S3, because an irreducible cubic with cyclic group of order three would have a square discriminant over E, and distinct original quadratic classes cannot both become squares in a degree-six field. More explicitly, coincident cubic closures have the same Galois group, so if one were cyclic both discriminants would be squares, forcing the compositum of two independent quadratic fields (degree four) into E, impossible.
+
+It follows that [EL:E]=6, so [EL:Q]=36=[L:Q], i.e. E⊂L. The subgroup fixing E projects isomorphically to each S3 factor. It is the graph of an automorphism; every S3 automorphism is inner, so it is a diagonal after relabelling. On the nine ordered pairs of roots, this group has one orbit of size three (equal labels) and one of size six (distinct labels). Only the first is possible in the relative cubic. The cubic factor of w is a root field on exactly one chart by the odd-degree argument.
+
+## Archival transfers and scope
+
+[March tower crossings](https://github.com/eliottcassidy2000/math/commit/3ac069aa23c52352bcbe4b2ad13c943da312cd6f) suggest following the two towers to the same intermediate field. [July multiscale slicing](https://github.com/eliottcassidy2000/math/commit/9096f040c7fe20c574336cf4e06be809976efc01) suggests isolating the inherited branch before gluing it across all factors. [October field residue-coloring screen](https://github.com/eliottcassidy2000/math/commit/d884e66f39d7741e946e0efac822b36140846eb0) cautions that a projected local class is not a realization. The current no-carry coefficient factorization, exceptional prime ratios, difference between lost parity and lost rational marked orbit, and norm-neighborhood orbit classification all motivate keeping separate branch degrees and testing actual inherited labels. None proves this chart has a global rational point.
+
+A constructive next check is sharper: for a diagonal sextic and an inherited cubic, test whether any single inner cubic realizes the residue branches with both shifts of degree 13 and the forced constant radial divisor. Certifying compatible residue fields alone is not enough.
+
+```js
+const P=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const mk=(i,j)=>3*i+j;
+const seen=new Set(),sizes=[];
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(!seen.has(mk(i,j))){
+ const orbit=new Set(P.map(s=>mk(s[i],s[j])));
+ for(const x of orbit)seen.add(x);
+ sizes.push(orbit.size);
+}
+if(sizes.sort((a,b)=>a-b).join()!=="3,6")throw Error("diagonal orbit");
+const ext=d=>[1,2,3].filter(e=>d*e%9===0);
+if([1,2,3,4,5,6,7,8,9].filter(d=>ext(d).length).join()!=="3,6,9")throw Error("outer degrees");
+console.log({sizes,cubic:ext(3),sextic:ext(6),nonic:ext(9)});
+```
