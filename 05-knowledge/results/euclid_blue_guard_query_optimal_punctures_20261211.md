@@ -28,3 +28,9 @@ f(0,N,0);return {win,min,best};};
 ```
 
 The stated witness addresses are W entries, not indices of bits in J.
+
+## Uniqueness of the abstract three-minimum-word layout
+
+In the unrestricted distinct-query model, fix five independent columns to the standard basis by a GL(5,2) change of coordinates. Try every eight-subset from the other 26 nonzero columns. There are 107,060 distance-five passes. The counts of passes with 3,5,6,7,8 minimum-weight nonzero words are respectively 165,11005,30310,55500,10080. Every one of the 165 three-word cases lies in the chart x₁+⋯+x₅=1. This is exactly the census of choices of three deleted columns from the eleven chart points outside the chosen basis. All triples of distinct points in an affine binary four-space are affinely independent, so the affine group is transitive on them and extends to a linear group preserving this chart. Thus, up to linear equivalence, the optimum is uniquely the affine chart minus three points. This is the abstract tie-break, not an assertion that it fits the 64-vertex marked carrier.
+
+For reproducibility initialize each of the 31 weights to the Hamming weight of its nonzero character (the five fixed basis columns). Enumerate the 26-choose-8 subsets recursively, adding/subtracting one on the 16 characters pairing nontrivially with the newly chosen column. At leaves require every weight at least five and histogram the count equal to five. The affine-chart test is whether character 11111 has weight thirteen.
