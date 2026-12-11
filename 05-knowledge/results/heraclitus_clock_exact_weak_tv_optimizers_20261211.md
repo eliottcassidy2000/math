@@ -30,3 +30,20 @@ On a compact positive-weight neighborhood in the sum-one hyperplane, treat the G
 The full-simplex weak-signal minimum now follows. By uniform convergence on the closed simplex and strictness of the coefficient minimum, all exact minimizers lie in any prescribed neighborhood of equal for small enough \(t\). In a sufficiently small positive-weight ball centered there, the curvature just proved implies strict convexity. Unit multiplication permutes the cyclic rotations and transitively permutes the colors; the exact function is invariant under this action. Its tangent gradient at equal therefore vanishes, so it is the unique minimizer in the ball and hence globally. No regularity at singular boundary covariances is needed.
 
 For the prime-power early-rate simplex, every base mass is bounded below by a positive constant since each vertex's masses are \((2/p)(1-\cos(2\pi aj/p))>0\). Compactness and the same \(C^2\) convergence give strict convexity of exact TV throughout that simplex for sufficiently small \(t\). The unit group acts transitively on its vertices, so all vertex values coincide. At each nonvertex strict convexity gives strictly less than this common value, proving the exact maximum statement. This gives the weak-signal analogue at fixed depth of [the fixed-signal deep-prime-power result](hadamard_collatz_deep_prime_power_lift_all_signal_optimizers_20261211.md).
+
+
+## 3. Exact quadratic and cubic coefficients near balance
+
+The same conclusion about the weak minimum was reached independently [in the discussion](https://app.slack.com/archives/C0CR5PHT4LR/p1796959235265589), including the [lifted maximum argument](https://app.slack.com/archives/C0CR5PHT4LR/p1796959239196039). The Dirichlet representation gives the explicit scale of curvature, and of the first nonquadratic term.
+
+Let \(v_*=(1/b,\dots,1/b)\), \(n=bm\) and \(g=f_{\Gamma(n,1)}(n)\). For \(\sum_i h_i=0\), differentiation gives
+\[
+\begin{aligned}
+ C(v_*)&=g,\\
+ D^2C(v_*)[h,h]&=\frac{m b^2g}{n+1}\sum_i h_i^2,\\
+ D^3C(v_*)[h,h,h]&=-\frac{4m b^3g}{(n+1)(n+2)}\sum_i h_i^3 .
+\end{aligned}
+\]
+Indeed \(P\cdot v_*=1/b\) is constant. At that value \(\psi''=mb^3g\), \(\psi'''=-2mb^4g\) using \(f'(n)=-g/n\). The symmetric Dirichlet moments of \(P\cdot h\) are \(\sum h_i^2/[b(n+1)]\) and \(2\sum h_i^3/[b(n+1)(n+2)]\), respectively, by expanding the powers and using the usual rising-factorial moments (obtained by integrating the Dirichlet density). Also \(\mathbb E[(S/n-1)_+]=g\) by integrating \((s f(s))'=(n-s)f(s)\) over \(s>n\).
+
+Thus relative to the value at balance, the tangent quadratic coefficient in Taylor's formula is \(mb^2/(2(n+1))\), while the cubic coefficient is \(-2mb^3/(3(n+1)(n+2))\). At fixed \(b\) and growing fiber count the former tends to \(b/2\), but the latter is asymptotic to \(-2b/(3m)\). For three colors, when two perturbations have the same squared norm, \(\sum h_i^3=3h_1h_2h_3\) makes the cubic term the first that can see their different products. The derivative transfer argument extends to any fixed derivative order on compact positive-weight sets (it only differentiates a Gaussian density), so these are also the limits of the corresponding derivatives of the normalized exact TV at each fixed lift depth. They do not give a signal threshold uniform in depth.
