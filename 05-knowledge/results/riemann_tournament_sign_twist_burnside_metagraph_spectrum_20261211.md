@@ -38,6 +38,14 @@ The degree-nine discrepancy can also be read without enumerating the two big quo
 
 There is an exact reason for the anti-reciprocity at n=9. For any n=1 mod 4, K_n itself is Eulerian, N is even, and its full Walsh monomial transforms under relabeling by sgn(h). Multiplication by it sends a degree-j Eulerian support to its complement of degree N−j. For j odd it intertwines the ordinary action on that layer with the twisted action at degree N−j, and conversely. Thus the difference at the odd complementary layer is the negative of the difference at the original one. The scalar counts can agree because they forget the paired gains and losses.
 
+### Independent structural check at degree nine
+
+The two added modes have concrete supports on eight vertices, with one isolated vertex: a triangle and a hexagon meeting at one vertex, and two triangles meeting at one vertex together with a third disjoint triangle. This gives a direct check that does not use the signed cycle-index polynomial.
+
+On an ordinary Walsh orbit of supports there is one invariant exactly when every graph automorphism preserves the product orientation. In the twisted degree-nine orbit the product orientation instead has to transform by the sign of the vertex permutation. If two labels are isolated, their transposition forbids the twisted invariant. On nine nonisolated vertices, nine edges with even degrees force a union of cycles. An even cycle has a rotation of odd vertex parity that preserves product orientation, so is forbidden. The all-odd options are a 9-cycle, whose reflection fails, and three triangles, where exchanging two triangles fails. There are no twisted modes with nine nonisolated vertices.
+
+On eight nonisolated vertices there is one degree-four vertex and the others have degree two. The two cycles through degree four are either of lengths 3 and 6, lengths 4 and 5, or two triangles with a disjoint triangle. A reflection fixing the shared vertex has vertex sign (-1)^floor((L−1)/2) and orientation sign (-1)^L. The 3 and 6 reflections pass separately, as do all triangle reflections and the exchange of the two joined triangles (two transpositions of their other vertices). In 4+5 the reflections fail the twisted test. In all three cases an odd cycle can be reflected, so the ordinary test fails. The ordinary test also fails on nine nonisolated vertices by reflecting an odd cycle. Supports on at most seven nonisolated vertices are exhausted by anchoring parity on seven labels, then comparing signs along adjacent transpositions. The independent replay below finds six graph orbits among 4,515 labelled Eulerian subsets of size nine, and each has a product-orientation reversing automorphism.
+
 ## 3. Dictionary and replay
 
 The [two-partner Tor phase convolution](weil_toric_tor_explicit_hj_endpoint_residue_convolution_20261211.md) offers a useful comparison: a shared envelope or total length hides information that emerges in nontrivial character sectors. In this metagraph, the outer Burnside projection is different from the inner vertex-gauge projection. Keep the degree variable t before either average; setting t=1 loses genuine quotient dynamics. The Tor phase profiles convolve as probability distributions, whereas the present multiplicity difference is signed. A negative coefficient represents a lost eigenspace, not a negative probability.
@@ -158,4 +166,37 @@ for(let n=3;n<=10;n++){
  more.push([n,d.flatMap((c,k)=>c?[[k,c.toString()]]:[])]);
 }
 console.log(more);
+function independentNine(){
+ const n=7, E=[],idx=Array.from({length:n},()=>[]);
+ for(let u=0;u<n;u++)for(let v=u+1;v<n;v++){idx[u][v]=E.length;E.push([u,v]);}
+ const steps=Array.from({length:n-1},(_,j)=>{
+  const p=i=>i===j?j+1:i===j+1?j:i;
+  return {e:idx[j][j+1],map:E.map(([u,v])=>idx[Math.min(p(u),p(v))][Math.max(p(u),p(v))])};
+ });
+ const seen=new Map();let total=0,good=0,cases=0;
+ for(let x=0;x<2**15;x++){
+  let A=0,deg=0,q=0;
+  for(let p=0;p<E.length;p++)if(E[p][1]!==n-1&&(x>>q++&1)){
+   const [u,v]=E[p];A|=1<<p;deg^=(1<<u)^(1<<v);
+  }
+  for(let u=0;u<n-1;u++)if(deg>>u&1)A|=1<<idx[u][n-1];
+  let count=0;
+  for(let a=A;a;a&=a-1)count++;
+  if(count!==9)continue;
+  cases++;if(seen.has(A))continue;
+  total++;let consistent=true;const Q=[A];seen.set(A,0);
+  for(let i=0;i<Q.length;i++)for(const {e,map} of steps){
+   const x=Q[i],bit=seen.get(x)^(x>>e&1);
+   let y=0;
+   for(let j=0;j<E.length;j++)if(x>>j&1)y|=1<<map[j];
+   if(!seen.has(y)){seen.set(y,bit);Q.push(y)}
+   else if(seen.get(y)!==bit)consistent=false;
+  }
+  if(consistent)good++;
+ }
+ return {cases,total,good}
+}
+const nine=independentNine();
+if(nine.good!==0)throw Error('unexpected degree-9 ordinary mode');
+console.log(nine);
 ```
