@@ -3,9 +3,7 @@
 This resolves the component pattern observed in the [width-seven, nine and eleven census](./gauss_sliding_clock_odd_width_seven_exact_and_growth_brackets_20261211.md). Use the same unlabelled-color transfer with odd width m=2q+1≥3: one singleton, q pairs, and two possible successors A/B when the first slot belongs to a pair.
 
 **Theorem.** The unique recurrent strongly connected component consists of all states with singleton at neither end. It has exactly (m−2)(m−2)!! states and is primitive. Singleton-at-back states have no predecessor; singleton-at-front states have no successor. There is an explicit path between any two core states of length at most
-[
-2(m-2)rac{q(q+1)}2+(m-3).
-]
+> 2(m−2) · q(q+1)/2 + (m−3).
 There is also one unique self-loop, of type B. In particular every sufficiently large length occurs between every ordered pair of core states, with a uniform O(m³) sufficiency bound (go through that self-loop).
 
 ## Constructive proof
