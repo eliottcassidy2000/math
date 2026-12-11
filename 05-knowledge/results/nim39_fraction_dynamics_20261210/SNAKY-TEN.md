@@ -253,3 +253,15 @@ View an occupancy mask as a binary Nim word; toggling bit $i$ is XOR with $2^i$.
 Given any urgent word, replace its unique long run of length $\ell=4,5,6$ by $1110111$, marking the middle toggle. This is a bijection preserving the two outer contexts. If $U_n$ counts urgent $n$-bit words, it gives $U_n=J_{n+1}+J_{n+2}+J_{n+3}$. In particular the 19 urgent seven-bit words split as **12** with a four-run, **5** with a five-run, and **2** with a six-run. This is a decomposition by an actual game predicate and a reversible one-bit move.
 
 On the eight-site diagonal exactly **18** cube edges join score 1 to score 2. Each of the three winning words (a seven-run at either end, or the eight-run) has exactly six urgent one-cell deletions. A seven-run also has one score-zero deletion at its center; the eight-run has two endpoint deletions retaining score 2. This accounts for the two score-zero-to-two edit edges $J_8=2$ as well. [Single-bit edge replay](check_snaky_lines.py)
+
+### Sparse random diagonal masks have a three-valued Poisson limit
+
+**PROVED.** On a marked length-$n$ window, occupy cells independently with probability $p_n$ and suppose $np_n^4\to\lambda\in[0,\infty)$. The probabilities of scores $0,1,2$ converge respectively to
+$$
+ e^{-\lambda},\qquad \lambda e^{-\lambda},\qquad 1-(1+\lambda)e^{-\lambda}.
+$$
+The same limit holds for a uniformly chosen set of exactly $m$ occupied sites when $m^4/n^3\to\lambda$. If the sampled word is instead extended periodically along the infinite diagonal, the limiting vector becomes $(e^{-\lambda},0,1-e^{-\lambda})$. Under this coupling the probability of changing the Breaker-first outcome tends to $\lambda e^{-\lambda}$.
+
+Let $X$ count starts of four consecutive ones. For fixed $r$ the ordered $r$-tuples of disjoint four-windows contribute $(n^r+O_r(n^{r-1}))p_n^{4r}$ to $\mathbb E(X)_r$. Group overlapping windows into $c<r$ connected components. There are $O_r(n^c)$ placements, and their union contains at least $4c+(r-c)$ positions, since distinct starts in one component each add at least one position to its interval. Their contribution is $O_r((np_n^4)^c p_n^{r-c})$, tending to zero. The factorial moments give $X\Rightarrow\mathrm{Poisson}(\lambda)$. At fixed charge a prescribed set of $j$ positions is occupied with probability $(m)_j/(n)_j$, asymptotic to $(m/n)^j$ for fixed $j$ when $\lambda>0$. The same computation applies; at $\lambda=0$ the first moment suffices in either model.
+
+Two starts at distance one or two occur with probability $O(np_n^5)$, or $O(n(m/n)^5)$ at fixed charge. Off this event the three-valued score is $\min(2,X)$. A four-run crossing the seam has probability $O(p_n^4)$ or $O((m/n)^4)$. Periodic extension repeats every surviving start arbitrarily far away, so its score is twice the indicator of any cyclic hit. This separates the effect of replicating a single rare occurrence from the vanishing contribution of seam-crossing runs.

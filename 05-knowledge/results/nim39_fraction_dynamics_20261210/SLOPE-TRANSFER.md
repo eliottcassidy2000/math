@@ -49,3 +49,11 @@ To certify a width, choose the fourth roots of the weights to be positive intege
     python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/corner_bound.py 5 /tmp/nim39-corner-small.dat /tmp/nim39-corners --verify-small
     /tmp/nim39-corners --slope-rows 12 /tmp/nim39-corner-large.dat
     python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/corner_bound.py 12 /tmp/nim39-corner-large.dat /tmp/nim39-corners
+
+**FINITE-EXACT + PROVED all-depth consequence.** At width 12, 24,831 of the 524,288 affine-section rows were evaluated with joint corner weights; the other rows were certified by the arithmetic bound. The second chosen vector gives
+$$
+ \frac{6272085246238717162727751239}{728155421560567438196344881152}
+ \ \le\ \inf_{v>0}\max_a\frac{(Uv)(a)}{v(a)}\ \le\
+ \frac{6758294412586720151148119231}{784543192894027160864121946112}.
+$$
+Consequently the uniform survival exponent is at least $0.57158748885$ at all precisions. The largest exponent attainable using this particular twelve-bit slope transfer lies below $0.57159645352$. Changing the corner inequality, the state, or the block width changes the optimization problem.

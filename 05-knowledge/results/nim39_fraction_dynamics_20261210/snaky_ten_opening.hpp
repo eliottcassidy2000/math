@@ -331,27 +331,27 @@ bool core_solve(const Shape &a, int t, const Shape &B) {
   if (t >= 5 && optimistic(a, t - 1) && (B.empty() || solve(a, t - 1, B)))
     return true;
   if (t == 4) {
-    for (auto b : B)
-      if (!marked4(a, b, decks[3].idx))
+    for (int b : B) {
+      auto k = marked_key(a, {b}, 4);
+      Shape local(k.a.begin(), k.a.begin() + size_key(k.a));
+      if (!marked4(local, k.b[0], decks[3].idx))
         return false;
+    }
     if (B.size() == 1)
       return true;
   }
   if (t == 3) {
-    if (B.size() <= 2) {
-      const Pre3 &p = pre_by_key(relative_key(a));
-      int shift = a[0];
-      return pre_win3(p, B.empty() ? unused : B[0] - shift,
-                      B.size() < 2 ? unused : B[1] - shift);
-    }
-    const Pre3 &p = pre_by_key(relative_key(a));
-    int shift = a[0];
-    for (int i = 0; i < int(B.size()); i++)
-      for (int j = 0; j < i; j++)
-        if (!pre_win3(p, B[i] - shift, B[j] - shift))
+    auto k = marked_key(a, B, 3);
+    const Pre3 &p = pre_by_key(k.a);
+    if (B.size() <= 2)
+      return pre_win3(p, k.b[0], k.b[1]);
+    for (size_t i = 0; i < B.size(); i++)
+      for (size_t j = 0; j < i; j++)
+        if (!pre_win3(p, k.b[i], k.b[j]))
           return false;
-    auto E = residuals(a);
-    return wins3_edges(E, B);
+    Shape local(k.a.begin(), k.a.begin() + size_key(k.a));
+    Shape marks(k.b.begin(), k.b.begin() + B.size());
+    return wins3_edges(residuals(local), marks);
   }
   if (t == 5) {
     auto parts = components(a);

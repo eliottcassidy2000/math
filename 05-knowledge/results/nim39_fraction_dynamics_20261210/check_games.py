@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from functools import cache
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from math import gcd
 
 
@@ -215,6 +215,7 @@ def diagonal_probes():
                 exchange[b,a].append({p: -v for p,v in g.items()})
 
     supports = set()
+    pair_lifts = defaultdict(list)
     size_counts = Counter()
     for a,b in combinations(range(1,7), 2):
         witnesses = [w for w in range(256) if ((w>>a)^(w>>b)) & 1 and
@@ -231,6 +232,10 @@ def diagonal_probes():
                 assert {p for p in positive if p%9 == 0} == {9*a}
                 assert {p for p in negative if p%9 == 0} == {9*b}
                 assert len(positive)==len(negative)
+                p_mask = sum(1<<v for v in positive)
+                n_mask = sum(1<<v for v in negative)
+                pair_lifts[a,b].append((p_mask,n_mask))
+                pair_lifts[b,a].append((n_mask,p_mask))
                 support = positive | negative
                 mask = sum(1<<v for v in support)
                 assert mask not in supports
@@ -268,6 +273,41 @@ def diagonal_probes():
     optimal = {sum(1<<(9*i) for i in range(1,7) if i != omit) for omit in range(1,7)}
     assert not transversals(supports,4) and transversals(supports,5) == optimal
     print('Five fixed probes for diagonal Snaky', len(supports), 'obstructions,',len(optimal),'optimal sets')
+    diagonal_fibers(pair_lifts)
+
+def diagonal_fibers(pair_lifts):
+    def signed_sums(positives, negatives, index=0, p=0, n=0):
+        if index == len(positives):
+            yield p,n
+            return
+        for u,v in pair_lifts[positives[index], negatives[index]]:
+            if not (p&u or n&v):
+                yield from signed_sums(positives,negatives,index+1,(p&~v)|(u&~n),(n&~u)|(v&~p))
+
+    cases = Counter()
+    sign_size = []
+    for k in (1,2,3):
+        for pos in combinations(range(1,7),k):
+            for neg in combinations(sorted(set(range(1,7))-set(pos)),k):
+                if pos >= neg:
+                    continue
+                solutions = (q for order in permutations(neg) for q in signed_sums(pos,order))
+                p,n = min(solutions,key=lambda q:q[0].bit_count())
+                assert not p&n and p.bit_count()==n.bit_count()
+                for cells,expected in [(p,pos),(n,neg)]:
+                    assert tuple(i for i in range(8) if cells >> (9*i) & 1) == expected
+                def scans(cells):
+                    return line_totals({divmod(i,8):1 for i in range(64) if cells>>i & 1})
+                assert scans(p)==scans(n)
+                cases[k] += 1
+                sign_size.append(p.bit_count())
+    assert cases == {1:15, 2:45, 3:10} and max(sign_size) == 14
+    forbidden = {(w^v)>>1 for w in range(256) for v in range(w) if (w&129)==(v&129)
+                 and (w&126).bit_count()==(v&126).bit_count()
+                 and ('1111' in f'{w:08b}') != ('1111' in f'{v:08b}')}
+    assert forbidden == {x for x in range(1,64) if x.bit_count()%2==0}
+    print('Balanced diagonal differences lifted',sum(cases.values()),'all 31 even XOR differences are informative')
+
 
 def adaptive_diagonal():
     def target(w):
