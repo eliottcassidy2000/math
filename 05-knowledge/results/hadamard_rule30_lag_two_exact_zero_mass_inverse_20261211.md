@@ -1,0 +1,22 @@
+# Exact zero-mass inverse amplification in the lag-two Rule 30 chart
+
+This closes the gap between the full signed operator norm and the sensitivity to differences of two probability laws in the [lag-two inverse](https://github.com/eliottcassidy2000/math/commit/c5f949fa3f2af219a0d1d9b87a421ad78d5e5873). It complements [Cauchy's two-state signed-norm calculation](https://github.com/eliottcassidy2000/math/commit/bc6fc6c0b85410d156a9392f892791f9bcc62bbe) and [Hardy's prime Smith invariants](https://github.com/eliottcassidy2000/math/commit/fb99d5054325dab50f158967f375cc10c7aa3308). Neither rank nor Shannon capacity determines this stability.
+
+Let the right input word have d free bits and terminal bit a. The retained left word has length d. At site t, if right v_t=0 the left bit is independently 0 with probability q and 1 with probability p=1−q; if v_t=1 the left bit is forced to 1−v_(t+1). Suppose 0<q≤1/2, put q_0=q, q_1=p, and set M_d=q_a^(−1) q^(1−d). The inverse amplifies the L1 norm on signed vectors of total mass zero by exactly
+```
+M_1                                  (d=1),
+M_d + (M_(d−1)−1)/p                  (d≥2).
+```
+For fair bits this is 2^(d+1)−2 for all d≥1, versus 2^(d+1)−1 on the unrestricted space. Two left point masses with addresses differing only in their first bit attain the row diameter: the addresses are 00…0a and its first-bit flip. The direction is attainable with actual nearby probability laws by perturbing the output of a strictly positive right law by a sufficiently small multiple of the signed point-mass difference and applying the inverse. Scaling gives the same result for total variation.
+
+**The extra perspective is the parity of the full left word.** For inverse row u at column v, the local coefficient with b=v_(t+1) equals 1/q_b if v_t=0,u_t=b, zero if v_t=0,u_t≠b, and if v_t=1 it is 1 when u_t≠b and −q_(1−b)/q_b otherwise. This follows by solving the pair of local left emissions conditional on b and iterating. On the support, the local sign is (−1)^(u_t+b+v_t); telescoping gives sign (−1)^(sum(u)+a+v_0). Thus opposite parity rows never cancel at a common coordinate when subtracted. This sign identity holds even for independently position-varying free-bit probabilities.
+
+**Two largest row norms.** Scan the left word backwards. Let x be the unsigned weight ending at a current right zero, y that ending at a right one, and δ=x−y. With no bits read start at (1,0) for a=0, (0,1) for a=1. In (x,δ) coordinates the inverse update is
+```
+read 0: (x/q, δ);      read 1: ((x−δ)/p, −δ).
+```
+Here δ=±1 always and the row norm is 2x−δ. At depth d the best positive-δ word is the terminal match followed in the backwards scan by zeros and has x=M_d. The best negative-δ word at d≥2 has x=U_d=(M_(d−1)−1)/p: it is the best positive-δ word at depth d−1 followed by 1. In fact if the switch to negative occurs k positions earlier its x is ≤ (M_(d−1)−q^(−k))/p. A word that never left its initial negative state has x=0. Set U_1=0.
+
+For completeness, all other positive-δ words at depth d≥2 have x≤U_d+1. At depth 2, any non-designated positive word comes from a negative state with x=0, giving x=1/p≤U_2+1 (the case a=1 follows from (1/p−1)^2≥0, and a=0 has M_1≥1/p). Inductively a non-designated positive predecessor followed by 0 gives x≤(U_(d−1)+1)/q≤U_d+1, since (1/q−1)(1/p−1)≥0. A negative predecessor followed by 1 gives x≤(U_(d−1)+1)/p≤U_d+1: equivalently U_(d−1)≤M_(d−1)−2+p, which follows from q≤p and p+1/p≥2. This reasoning can be applied as simultaneous induction on the three bounds: the best negative update from a negative predecessor is U_(d−1)/q≤U_d, and from a positive predecessor it is (M_(d−1)−1)/p. Finally M_d>U_d+1 for d≥2, since M_(d−1)≥1/p and q≤p. At depth 1 the two rows have norms 2M_1−1 and 1. Thus at depth d≥2 the two largest distinct-row norms are 2M_d−1 and 2U_d+1. Their sum is an upper bound on the row diameter, and the parity sign identity attains it. Every zero-mass input vector is a positive mixture of point-mass differences after rescaling by half its norm, proving the claimed operator norm.
+
+The all-width exact replay uses independent integer clearing of the local inverse factors; 84 charts, both guards, six rational probability pairs, and 129,540 row pairs passed. For variable bias the parity-opposed diameter itself remains exactly computable in linear time by retaining the maximum x separately at each sign of δ. That last statement is a lower bound for the unrestricted row diameter in that more general case, not a claim of equality there.
