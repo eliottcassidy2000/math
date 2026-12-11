@@ -109,7 +109,7 @@ for(const [id,[rho]] of base){
  chosen.push([id,rho,H,slots.slice(0,bestk)]);
  if(best<worst){worst=best;idx=id;}
 }
-const E=4104, ten=10n**BigInt(E); text({worst,idx});
+const E=4104, ten=10n**BigInt(E); console.log({worst,idx});
 if(base.size!==2392)throw Error("profile count");
 for(const [id,rho,H,slots] of chosen){
  let s=0n,den=1n;for(const w of slots){if(s>=H)throw Error("cap");den*=H-s;s+=BigInt(w);}
@@ -117,4 +117,4 @@ for(const [id,rho,H,slots] of chosen){
  if((8n*BigInt(rho)*M)**k*ten>=(105n*B*BigInt(L))**k*den)throw Error([id,k.toString(),E]);
 }
 const stats={E,worst,idx,slots:[Math.min(...chosen.map(x=>x[3].length)),Math.max(...chosen.map(x=>x[3].length))],ordinary:ordinary.size,groups:isQ.size};
-text(stats);store("E11exactstat",stats);
+console.log(stats);
