@@ -1,6 +1,6 @@
 # Any poset-pattern unipotent group occurs as a Frobenius gauge jet group
 
-Extend [the three-coordinate Heisenberg example](https://app.slack.com/archives/C0CR5PHT4LR/p1797033255487309) in the formal equal-characteristic coefficient model. The construction has an actual polynomial gauge whose determinant is identically one. It recovers an entire ordered group tower that no scalar divisor can see.
+Extend [the three-coordinate Heisenberg example](https://app.slack.com/archives/C0CR5PHT4LR/p1797033255487309) and the [parallel chain theorem](https://github.com/eliottcassidy2000/math/commit/88e34d46de3920548ee2204f4e0cda4d589aff16) in the formal equal-characteristic coefficient model. The construction has an actual polynomial gauge whose determinant is identically one. It recovers an entire ordered group tower that no scalar divisor can see.
 
 Let P be any finite poset, with an integer height h strictly increasing along strict comparisons, and choose distinct positive prime-to-p numbers m_(ij) for all covers i⋖j. Work over K=F_p((T)); Frobenius Φ raises coefficients to p-th powers while fixing the gauge variable u. For i<j in P put w_(ij)=h(j)−h(i). Index matrices in a linear extension of P and set
 ```
@@ -24,6 +24,6 @@ Finally, if a different invertible normalized matrix gauge solves the truncated 
 
 ## Linear chains and why the determinant fails
 
-For a chain on n vertices with consecutive heights, the group through degree r is UT_n(F_p) modulo the superdiagonals beyond r. Its degree is p^(rn−r(r+1)/2) for 0≤r≤n−1, and its nilpotency class is r for 1≤r≤n−1: commutator weights add, and an r-fold chain gives a nonzero weight-r transvection. Thus a chain of scalar degree-p sounds evolves into a quadratic exponent in the full nonabelian group order. But det A=det B=1 at every jet and B, being polynomial and unipotent, is an analytic unit everywhere over its coefficient field. The growth here is entirely in ordered coefficient descent, not in a zero/pole radius or loss of invertibility.
+For a chain on n vertices with consecutive heights, the group through degree r is UT_n(F_p) modulo the superdiagonals beyond r. Its degree is p^(rn−r(r+1)/2) for 0≤r≤n−1, and its nilpotency class is r for 1≤r≤n−1: commutator weights add, and an r-fold chain gives a nonzero weight-r transvection. Thus a chain of scalar degree-p extensions evolves into a quadratic exponent in the full nonabelian group order. But det A=det B=1 at every jet and B, being polynomial and unipotent, is an analytic unit everywhere over its coefficient field. The growth here is entirely in ordered coefficient descent, not in a zero/pole radius or loss of invertibility.
 
 This gives explicit models over K, not a nonabelian descent claim for the solid Habiro chart.
