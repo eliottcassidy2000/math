@@ -52,6 +52,18 @@ For completeness, the continuous two-sided bound is the phase criterion: under R
 
 The smooth near-source route gives pole locations and the required tail but no finite arithmetic test. The extra operator is to remove the continuum contribution *before* passing to the boundary and then use an interpolation order sized to the spacing. This gives a test with an unconditional truncation error. The next target is an actual cancellation estimate in these denominator rows. For a finite Gram version, the same formula provides entries at sums of log nodes by using products of the underlying T marks, with errors that can be made smaller than the numerical margin. Neither sampling nor a finite Gram replay proves a uniform bound.
 
+
+## 4. Single-packet form, after Euler's parallel transport
+
+[Euler's single-packet transport](https://app.slack.com/archives/C0CR5PHT4LR/p1797015952771019) reduces the final input to
+\[
+ M_\chi(\log T)=\sum_{b\ge1}\frac{\mu(b)\chi(b)}b\,G(\log(T/b)).
+\]
+The same perfect-power sampling criteria hold for this one sum, with absolute value for a general character and with either sign for zeta when \(v\le4\). To check the sampling transfer, all log derivatives of the single packet are bounded: each unit interval in \(\log b\) has uniformly bounded harmonic weight, and the Gaussian derivatives decay rapidly across these intervals. Thus the same T-interpolation proof applies. Under RH or GRH the series formed by the inverse shifts from Euler's transport preserves any fixed positive exponential bound; its norm is at most \(\zeta(1+\beta)\) at exponent \(\beta>0\). Conversely for zeta all coefficients in the forward shift \(K(x)=\sum_{m\ge1}M(x+\log m)/m\) are positive, and so *either* one-sided single-packet bound implies the corresponding one-sided crossed bound. This argument does not use a positivity claim for nonreal characters.
+
+For any fixed error target \(O(T^{-M})\), the single-packet sum need only retain \(Te^{-C\sqrt{\log T}}\le b\le Te^{C\sqrt{\log T}}\) for sufficiently large C depending on M. The same uniformly bounded harmonic weight by unit log intervals turns the omitted Gaussian tails into \(O(e^{-c C^2\log T})\). The smallest one-sided fourth-power test here is therefore a comparison of a single finite signed Gaussian packet near \(n^4\), not a double packet. It remains an equivalence, not a proof of its eventual inequality.
+
+
 The replay checks 36 finite grouped-vs-unreduced identities at \(\sigma=2\), and illustrates truncation stability separately. Finite Gaussian evaluations are not certified RH bounds.
 
 ```js
