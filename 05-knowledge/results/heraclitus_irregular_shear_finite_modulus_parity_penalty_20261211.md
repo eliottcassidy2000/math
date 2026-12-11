@@ -50,7 +50,7 @@ Each listed admissible triple constructs an actual congruence lattice, so an opt
 
 The following checks the first-order constants in 76 explicit congruence-lattice fixtures. The proof above, not this numerical expansion check, excludes smaller constants.
 ```js
-for (let l=1;l<=19;l++) for (let D of [10000,10001,20000,20001]) {
+for (let l=1;l<=19;l++) for (let D of [4000,4001,8000,8001]) {
   const [t,a,b,M]=l*D%2?[1,-.5,-.5,1]:l===1?[0,0,0,0]:
                    l%2?[2,-1,-1,2]:[-1,0,0,3];
   const U=4*l*D-6*l+t, P=1.5*l*D+a, Q=-1.5*l*D+l+b;
