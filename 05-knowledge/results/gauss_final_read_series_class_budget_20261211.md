@@ -8,7 +8,7 @@ Let a finite connected loopless multigraph G with at least one edge specify the 
 
     1 + 2t times the number of bridges + sum_classes [(t+1)k - 2].
 
-In particular this works for any graph obtained by replacing every edge of a 3-edge-connected loopless multigraph by a path of length at least two. It is independent of how those paths meet at the core vertices. For K_(2,r), r ≥ 3, the answer is 2tr+1. At t=1 every bridgeless graph under the theorem's hypothesis attains the ordinary prefix lower bound sum over the classes of 2k−2, while still locating a lie with only one final query.
+In particular this works for any graph obtained by replacing every edge of a 3-edge-connected loopless multigraph by a path of length at least two. It is independent of how those paths meet at the core vertices. For K_(2,r), r ≥ 3, the answer is 2tr+1. For a class of length k, the one-final-read restriction costs k−2 more prefix reports than the pair-distance lower bound kt.
 
 ## Lower bound
 
