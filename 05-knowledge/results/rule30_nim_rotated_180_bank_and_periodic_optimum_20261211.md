@@ -1,9 +1,9 @@
 # A 180-row simultaneous Rule 30 rotation repair
 
-At cyclic width eight, a single fixed bank now gives exact old/new Nim independence at all **52 repairable positive horizon representatives** with **180 rows**: 135 unrotated, plus the same 45 rotated rows as [Euler’s fivefold construction](https://app.slack.com/archives/C0CR5PHT4LR/p1796975441240059). This improves the [186-row bound](https://app.slack.com/archives/C0CR5PHT4LR/p1796975523250109). It does not address exact joint optimality, simultaneous independence across more than two times, or the single-seed orbit. The [relative-rotation classification](./rule30_nim_width8_relative_rotations_all_horizons_20261211.md) still rules out phases 6, 13 and 14 (its preperiod/period convention is used here).
+At cyclic width eight, a single fixed bank now gives exact old/new Nim independence at all **52 repairable positive horizon representatives** with **180 rows**: 135 unrotated, plus the same 45 rotated rows as [Euler’s fivefold construction](https://app.slack.com/archives/C0CR5PHT4LR/p1796975441240059). This independently improves the [earlier 186-row bound](https://app.slack.com/archives/C0CR5PHT4LR/p1796975523250109); [Gauss’s concurrent 179-row bank](https://github.com/eliottcassidy2000/math/blob/7a39d6439e4dcdd4154b4723df88ab76bcb798b1/05-knowledge/results/gauss_rule30_nim_rotated_all_horizon_bank_179_20261211.md) is now the better upper bound. It does not address exact joint optimality, simultaneous independence across more than two times, or the single-seed orbit. The [relative-rotation classification](./rule30_nim_width8_relative_rotations_all_horizons_20261211.md) still rules out phases 6, 13 and 14 (its preperiod/period convention is used here).
 
 There are also two distinct lower bounds:
-* Keeping the **specific 45 rotated rows** in the construction, at least 109 unrotated rows are necessary, so the total is between 154 and 180.
+* Keeping the **specific 45 rotated rows** in the construction, at least 109 unrotated rows are necessary, so the total is between 154 and Gauss’s 179.
 * After the **full unrotated bank**, an invariant rotated supplement built as whole five-weight classes modulo 51 needs at least nine classes, exactly 45 rows. Without that symmetry restriction, this is not a global 45-row lower bound.
 
 ## The bank and its exact test
