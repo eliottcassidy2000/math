@@ -1,6 +1,6 @@
 # Every odd four-tick Rule 30 wire board needs a winding square at minimum genus
 
-December 11, 2026. This closes the parity question in [Shannon's all-width transfer](https://github.com/eliottcassidy2000/math/blob/0df9cb34e23cdb397e574f95946e06b07b699578/05-knowledge/results/shannon_rule30_four_tick_winding_transfer_criterion_20261211.md), extending the [individual width-seven and width-nine exclusions](https://github.com/eliottcassidy2000/math/blob/acd934ddda907ee7513d6a393b36774240501cf7/05-knowledge/results/euclid_rule30_four_tick_odd_width_seven_nine_deck_gap_20261211.md).
+December 11, 2026. This independently closes and cross-checks the parity question in [Shannon's all-width transfer](https://github.com/eliottcassidy2000/math/blob/0df9cb34e23cdb397e574f95946e06b07b699578/05-knowledge/results/shannon_rule30_four_tick_winding_transfer_criterion_20261211.md), extending the [individual width-seven and width-nine exclusions](https://github.com/eliottcassidy2000/math/blob/acd934ddda907ee7513d6a393b36774240501cf7/05-knowledge/results/euclid_rule30_four_tick_odd_width_seven_nine_deck_gap_20261211.md).
 
 **Theorem (finite-state exact).** For every odd spatial width w≥5, the direct Rule 30 w×4 graph has no minimum-genus orientable rotation with all face squares closing in the infinite lattice. Equivalently, every minimum-genus rotation winds around time on at least two square faces. At even widths the checkerboard provides such a no-winding rotation. In any index-D translation cover of an odd w×4 base, with r the order of the time wrap in the deck group, the exact minimum among deck-invariant rotations is
 
@@ -8,13 +8,15 @@ December 11, 2026. This closes the parity question in [Shannon's all-width trans
 
 In particular at **every odd w≥5**, the half-period symmetry on w×8 costs exactly one extra handle: unrestricted genus 1+2w, shift-invariant genus 2+2w. This is the direct wire graph, not the Rule 30 dynamics or a physical tournament.
 
+Shannon's [concurrent independent implementation](https://github.com/eliottcassidy2000/math/commit/d8a26a872e95c85a86edea73f4fc0c71a88ca3e8) agrees on the exact graph and its parity.
+
 ## Complete parity census
 
-The oriented contractible square dictionary has 40 span-one and eight span-two faces. Enumerating compatible anchor letters gives 23,435, with 81 distinct older span-two projections. The sparse frontier graph has **528 nonisolated states and 1,056 directed edges**, hence 375 strongly connected components (including singleton acyclic components). Exactly 22 components contain cycles:
+The oriented contractible square dictionary has 40 span-one and eight span-two faces. Enumerating compatible anchor letters gives 23,435, with 81 distinct older span-two projections. The sparse frontier graph has **528 nonisolated states and 1,056 directed edges**, hence 375 strongly connected components (including singleton acyclic components). Exactly 23 components contain cycles:
 
 | Vertices per component | Internal edges | Number of components | Period |
 |---:|---:|---:|---:|
-| 2 | 2 | 19 | 2 |
+| 2 | 2 | 20 | 2 |
 | 6 | 8 | 2 | 2 |
 | 124 | 336 | 1 | 2 |
 
@@ -116,8 +118,8 @@ return {letters:L,projections:ab.length,edges,states:all.size,comps:comps.length
 };
 if(dictionary.length!==48||dictionary.filter(x=>x.span===2).length!==8)throw Error("dictionary");
 const r=solve(dictionary);
-if(r.letters!==23435 || r.projections!==81 || r.edges!==1056 || r.states!==528 || r.comps!==375 || r.essential.length!==22 || r.essential.some(c=>c.g!==2))throw Error(JSON.stringify(r));
+if(r.letters!==23435 || r.projections!==81 || r.edges!==1056 || r.states!==528 || r.comps!==375 || r.essential.length!==23 || r.essential.some(c=>c.g!==2))throw Error(JSON.stringify(r));
 const sizes=r.essential.map(c=>c.size).sort((a,b)=>a-b);
-if(sizes.filter(x=>x===2).length!==19 || sizes.filter(x=>x===6).length!==2 || sizes.at(-1)!==124)throw Error("components");
+if(sizes.filter(x=>x===2).length!==20 || sizes.filter(x=>x===6).length!==2 || sizes.at(-1)!==124)throw Error("components");
 console.log(r);
 ```
