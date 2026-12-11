@@ -19,6 +19,8 @@ These are the only primitive synchronizations of an even integer with its immedi
 
 where the odd neighbor has ones at 0,d. If a<d, valuations give a=2 and b=d, a shared final one after the earlier synchronization (trailing common zeros can already be stripped). If d<a, valuations force d=2 and then 3·2^a+2^b=16 is impossible for a>2. If a=d, the equation is 2^(a+1)+2^b=12, giving (a,b,d)=(1,3,1). Zero ones are impossible because the neighbor is odd. This proves the two-word classification. The unrestricted first-meeting problem permits larger one-counts.
 
+At the actual integers, the accelerated paths are 18 → 9 → 14 → 7 → 11 and 19 → 29 → 44 → 22 → 11. Their parity words are 10 and 3 in least-significant-bit-first encoding, giving the shared XOR 9. Together with the pair 2 and 3, they furnish the four-coin plane.
+
 ## Mixed energies of four different sections
 
 **PROVED with FINITE-EXACT constant.** Choose X,Y,Z independently uniformly from V_h and set W=X xor Y xor Z. Write p_h for the probability that the four Q_h outputs have zero XOR. For every pair of nonnegative integers h,t,
