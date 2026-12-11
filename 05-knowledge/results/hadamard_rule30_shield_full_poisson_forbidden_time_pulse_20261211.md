@@ -30,3 +30,16 @@ Every fixed-shift conditional probability tends to zero. This is a uniform struc
 The inputs are disjoint at shifts at least 2w. Odd shifts are exactly independent. At an even shift s<2w the fresh-pivot bound is 2^(−s/2), since that many gate pivots lie to the right of r. Apply the [local-dependence Poisson bound of Arratia–Goldstein–Gordon](https://doi.org/10.1214/aop/1176991491) with radius 2w−1. Product means and odd shifts cost O(lambda w 2^(−w)). For even shifts up to M=floor(log_2 w−2log_2 log w−C), the pulse bound adds O(lambda M w^(−2)), choosing the absolute constant C sufficiently large. For the remaining shifts the fresh-pivot geometric sum adds O(lambda 2^(−M/2))=O(lambda log w/sqrt w). The usual factor min(1,1/lambda) gives the stated error.
 
 The proof concerns first-column ambiguity only. A full shield policy has multiple coupled outputs and a different retreat observable.
+
+
+## Shorter pulse and a near-linear error bound
+
+The dependency length of F_j(t) in the reverse formula is at most floor((j−1)/2) forward time steps for j>=1: the shifted term skips two columns and the unshifted terms skip one or two. Therefore the exact same witness forbids the shorter word 10^h, where h=floor((s−1)/2). At an even separation s=2j the forbidden word has length j, not 2j+1.
+
+There is no further factor j in the cost of avoiding this word in a fair time string. It is unbordered, so two occurrences at distance less than j are incompatible, whereas disjoint occurrences are independent. In a block of 3*2^j fair bits the expected number of occurrences is at least 2, and the variance is at most the mean; the second-moment inequality bounds the probability of any occurrence below by 2/3. Use independent blocks. Even with the same conservative loss of s driver bits in reconstruction, the conditional overlap is therefore at most C exp(−c w/2^j) for s=2j<=w−1, with absolute constants C,c>0.
+
+Take 2^j<=w/(C' log w) in this exponential bound, with C' large. The remaining fresh-pivot geometric sum is O(log w/w), not O(log w/sqrt w). Thus the initial total-variation bound improves to
+
+    O(min(1,lambda) [w 2^(−w) + log(w+2)/w]).
+
+This also explains why lag four has a polynomial instead of exponential resonance: its forbidden penultimate word is 10, so every surviving time word is monotone.
