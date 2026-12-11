@@ -36,3 +36,16 @@ Combining the finite maxima over \(j\) with direct horizons \(n<h\) yields the t
 In particular a prescribed unit modulo \(3^r\) can be reached by a ternary-erasing ordinary suffix of length at most \(\lfloor(192(r-1)+395)/91\rfloor+2\) using fifteen visible digits. The inherited dyadic parity cylinder makes the word literal on suitable positive integer starts. The exact-order tournament compiler may use the word just as before; nothing asserts arbitrary absolute height or ordinary Collatz convergence.
 
 The exact \(d=14\) rate is slightly **below** \(19/9\), while the exact \(d=12\) rate is slightly **above** \(15/7\). This makes both simple nominal-rate guesses false; it is an example where a translated **derived potential** detects a stable period that the raw finite-horizon array comparison did not expose.
+
+## 3. The periodic orbit gives stationary certificates
+
+Scale payoffs by \(b\) and use \(S=F_{qb}-(bp+c)\). Then \(S^b(bU)=bU\). The pointwise minimum and maximum of the \(b\) successive phase vectors are a supersolution and a subsolution, respectively, because \(S\) is order preserving and rotates the family. This gives stationary policies at the exact drift, with bounded endpoint error. It does not require averaging the nonlinear map. Moreover \((bp+c)/b\) is in lowest terms for both certificates, so \(b\) is the shortest possible integer additive period at that drift for \(F_q\).
+
+## 4. A first certificate with sixteen visible digits
+
+The [general native band scanner](../../04-computation/experiments/collatz_15_visible_cycle_scan_20261211.cpp), invoked with arguments `15 230 105 115 130`, also reaches \(9{,}565{,}938\) retained states at \(d=15\). It gives
+\[
+                 240\le V_{230}-V_{115}\le241,\qquad
+                 209\le V_{230}-V_{130}\le210
+\]
+pointwise, hence \(209/100\le\ell_{15}\le241/115<2.1\). These are bands, not a period identity. To get an all-horizon upper bound, the same scan gives \(A_{15}(120)=255\). For \(n=115+115j+t\), \(0\le t<115\), the first band and subadditivity give \(A_{15}(n)\le241j+255+A_{14}(t)\); more lookahead cannot hurt. Inserting the exact-rate upper bound for \(A_{14}\) above yields \(A_{15}(n)\le\lfloor241 n/115+20\rfloor\), which also holds directly for \(n<115\) by the same \(d=14\) bound. The shorter additive bound at \(d=14\) can still be preferable at small horizons.
