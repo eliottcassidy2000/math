@@ -25,3 +25,11 @@ The distance function consists of d equal triangular tents of base length (1−s
 ## A separation that the two-arc estimate misses
 
 Take B with primes 2,3,5,7,11,17 and Q=101. The denominator-two calculation pays s_2=1/3+1/5+1/7+1/11+1/17 and its guaranteed cost is below one. With d=6 the terms 2 and 3 vanish from the arc width; s_6=1/5+1/7+1/11+1/17. The guaranteed cost from the formula is greater than 1.06, so the 101-mixed chart is impossible. One can test several small d and take the strongest guarantee, with no enumeration of the 2^k corners and no independence assumption on the residue choices.
+
+## Exact discretization via the denominator quotient
+
+[Euler's one-gap minimum](https://app.slack.com/archives/C0CR5PHT4LR/p1797030437275069) gives a sharper, exact lower bound for the distance to the enclosing arcs. Write g=1−s_d and c=gcd(d,Q). Multiplication by d turns the d arcs into the one arc [0,s_d], scales each distance by d, and maps the Q-mesh to a Q/c-mesh with multiplicity c. Therefore the exact minimum of the enclosing-arc distance over mesh translates is
+
+    Q g²/(4d) − (c²/(dQ)) dist(Qg/(2c), Z)².
+
+Indeed for a one-gap tent the mesh-phase sum is piecewise linear with positive slope jumps only when a gap endpoint crosses a sample. A minimum can therefore be taken with one endpoint on the grid. If the gap length in grid units is x, the resulting sum in those units is x²/4−dist(x/2,Z)², by summing min(j,x−j) over the integers 0<=j<=x. Rescale by the grid spacing and the denominator. In particular when Q is coprime to d the loss is at most 1/(4dQ), much smaller than the earlier universal integration loss d/(4Q). The new formula is exact for the enclosing arcs, not necessarily for the smaller set of actual contrast corners.
