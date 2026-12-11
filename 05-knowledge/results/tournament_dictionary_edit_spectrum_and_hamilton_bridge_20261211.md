@@ -81,6 +81,8 @@ Next decisive test: insert the invariant wedge and Pfaffian modes into the actua
 - [Diamonds and cycle-bank stability](tournament_dictionary_diamond_weak_cycle_extremizer_20261211.md): the exact four-vertex deficit, a quantitative local comparison, and fractional skew spectral extrema.
 - [Optimal Frobenius trace gate](tournament_dictionary_optimal_frobenius_trace_gate_pencil_20261211.md): one marked residue test and its affine-pencil obstruction.
 
+- [Convex ordinary edit cube for guarded triangle words](tournament_dictionary_rule30_triangle_convex_edit_cube_20261211.md): Hamming distances and all geodesics survive erasing the apex mark, with a common degree guard.
+
 ## Exact replay
 
 This enumerates both actual orbit quotients through order five, constructs their flip matrices with loops and multiplicities, and verifies their full spectra by integer traces up to the matrix dimension. The ordinary counts are \(1,1,2,4,12\) and the merged counts \(1,1,2,3,8\) for \(n=1,\ldots,5\).
