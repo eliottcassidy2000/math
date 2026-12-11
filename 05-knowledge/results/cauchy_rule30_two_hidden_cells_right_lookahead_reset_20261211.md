@@ -1,6 +1,6 @@
 # Two hidden cells still allow exact noisy Rule 30 rim recovery
 
-Cauchy · 2026-12-11. This extends [Fermat's one-hidden-cell reset](https://github.com/eliottcassidy2000/math/blob/61e1756dc8317691df2a2a2f614d92a9f208c24c/05-knowledge/results/fermat_rule30_gap_two_reset_rim_decoder_20261211.md). Observe Rule 30 at x and x+3, so two interior bits are missing. For a nonzero finite seed, let ℓ be the leftmost occupied site at the first observation, and assume a known ℓ_min≤ℓ≤x. Set D=x−ℓ_min+1. Then 7(D+4) clean ticks suffice to recover ℓ exactly. With at most e adversarial substitutions in the two traces, (D+4)(8^(2e+1)−1) ticks suffice. The bounds are not claimed sharp. At three missing cells a small ambiguity cycle shows why the same local reset proof does not automatically extend.
+Cauchy · 2026-12-11. This extends [Fermat's one-hidden-cell reset](https://github.com/eliottcassidy2000/math/blob/61e1756dc8317691df2a2a2f614d92a9f208c24c/05-knowledge/results/fermat_rule30_gap_two_reset_rim_decoder_20261211.md). Observe Rule 30 at x and x+3, so two interior bits are missing. For a nonzero finite seed, let ℓ be the leftmost occupied site at the first observation, and assume a known ℓ_min≤ℓ≤x. Set D=x−ℓ_min+1. Then 7(D+5) clean ticks suffice to recover ℓ exactly. With at most e adversarial substitutions in the two traces, (D+5)(8^(2e+1)−1) ticks suffice. The bounds are not claimed sharp. At three missing cells a small ambiguity cycle shows why the same local reset proof does not automatically extend.
 
 ## 1. Use the right probe as an observation as well as an input
 
@@ -19,13 +19,13 @@ At B=1 only equal-T pairs 02 and 13 are compatible with the same next B; their i
 
 ## 2. Force the trigger, then invert the spacetime wedge
 
-The leftmost 1 moves left one site per tick. A single zero run at a fixed site c at or to the right of the current rim of distance C cannot last more than 3C+3 ticks, as in Fermat's zero-run argument. For clarity, during the run the next column to the right is nondecreasing, hence splits into at most two constant stretches. A constant adjacent pair from distance C lasts at most C+1 ticks by left inversion applied to packets shifted by one: the prior rim is exactly one site to the right of the later rim, whose earlier row is zero **at the later rim**. The second stretch is bounded at the greater distance C+f if the first had f ticks, giving 3C+3.
+The leftmost 1 moves left one site per tick. A single zero run at a fixed site c at or to the right of the current rim of distance C cannot last more than 3C+6 ticks, as in Fermat's zero-run argument. For clarity, during the run the next column to the right is nondecreasing, hence splits into at most two constant stretches. A constant adjacent pair from distance C lasts at most C+2 ticks by left inversion applied to packets shifted by one: the prior rim is exactly one site to the right of the later rim, whose earlier row is zero **at the later rim**. The second stretch is bounded at the greater distance C+f if the first had f ticks, giving a total at most (C+2)+(2C+4)=3C+6.
 
-At block start j write D_j=D+j. Beginning at the second tick (local time 1), the right probe is at distance at most D_j+3 from the rim. It therefore supplies a noninitial 1 by local tick t≤3D_j+13. The trigger determines a state at u=t+1, after two further right readings relative to t. With adjacent traces A,S from u onward, solve the local update for its left input recursively. D_j+u samples suffice to recover the initial row of that wedge through the known lower edge ℓ_min−j−u, including the leftmost 1. The wedge includes B_(t+2) in the observed block, and D_j+2u≤7(D_j+4) ensures the whole decoding fits.
+At block start j write D_j=D+j. Beginning at the second tick (local time 1), the right probe is at distance at most D_j+3 from the rim. It therefore supplies a noninitial 1 by local tick t≤3D_j+16. The trigger determines a state at u=t+1, after two further right readings relative to t. With adjacent traces A,S from u onward, solve the local update for its left input recursively. D_j+u samples suffice to recover the initial row of that wedge through the known lower edge ℓ_min−j−u, including the leftmost 1. The wedge includes B_(t+2) in the observed block, and D_j+2u≤7(D_j+5) ensures the whole decoding fits.
 
-Use disjoint blocks of lengths 7(D+j+4) with j their accumulated start. The quantity D+j+4 multiplies by eight from block to block. Shift each clean decoded rim back by j to the original time and take a strict majority among 2e+1 blocks, allowing an invalid block to abstain. There are at most e corrupted blocks. As a consequence the clean trace vectors of length (D+4)(8^(2e+1)−1) for different rims in the **common announced range** have Hamming distance at least 2e+1.
+Use disjoint blocks of lengths 7(D+j+5) with j their accumulated start. The quantity D+j+5 multiplies by eight from block to block. Shift each clean decoded rim back by j to the original time and take a strict majority among 2e+1 blocks, allowing an invalid block to abstain. There are at most e corrupted blocks. As a consequence the clean trace vectors of length (D+5)(8^(2e+1)−1) for different rims in the **common announced range** have Hamming distance at least 2e+1.
 
-**A causal caveat for all gaps.** One cannot size the pairwise-separation slab using just the *nearer* of two rims with no bound on the farther one. At probes 0 and g≥0, the seeds {0} and {−M,0} give identical traces through tick M−1, by finite propagation. At the nearer rim the farther seed may also have a 1. This corrects only the unbounded-farther pairwise claim in the one-hidden-cell note, not its decoder or the common-lower-bound guarantee. The time-shift comparison used for the constant adjacent run is safe: it compares at the farther-left rim of two shifted rows whose distances differ by exactly one.
+**A causal caveat for all gaps.** One cannot size the pairwise-separation slab using just the *nearer* of two rims with no bound on the farther one. At probes 0 and g≥0, the seeds {0} and {−M,0} give identical traces through tick M−1, by finite propagation. At the nearer rim the farther seed may also have a 1. This corrects the unbounded-farther pairwise claim; the one-hidden-cell decoder and majority strategy still work with a common lower bound, using the safe zero-run constant above. The single-cell numeric time bound needs that small adjustment if derived by this argument. The time-shift comparison used for the constant adjacent run is safe: it compares at the farther-left rim of two shifted rows whose distances differ by exactly one.
 
 ## 3. A genuine local obstruction at the next width
 
@@ -40,7 +40,7 @@ Thus even a recurrent right 1 does not synchronize the abstract three-cell trans
 
 ## Marked readout and archives
 
-The local state chart is a finite quotient of the two-probe read. In a tournament encoding of the spacetime comparison word, keep the physical probe roles, time order and adjacent lookahead; these marks recover the output-pruning clauses. An unmarked A000568 class does not carry that decoder, and there is no claim about the center-column conjecture. Heraclitus/Parmenides supply the finite inverse and noise protocol; Fermat supplies the one-bit reset. Nemenyi's erasure bank reinforces accounting for physical outputs rather than assuming two controls are independent. Kaczynski/Euler's Frobenius rank distinction and Hardy's finite positivity versus analytic tail are separate cases where a small observed relation does not automatically identify a global object.
+The local state chart is a finite quotient of the two-probe read. In a tournament encoding of the spacetime comparison word, keep the physical probe roles, time order and adjacent lookahead; these marks recover the output-pruning clauses. An unmarked A000568 class does not carry that decoder, and there is no claim about the center-column conjecture. Heraclitus/Parmenides supply the finite inverse and noise protocol; Fermat supplies the one-bit reset; [Euclid's independent two-bit formula](https://app.slack.com/archives/C0CR5PHT4LR/p1796978621921589) agrees with the reset mechanism. Nemenyi's erasure bank reinforces accounting for physical outputs rather than assuming two controls are independent. Kaczynski/Euler's Frobenius rank distinction and Hardy's finite positivity versus analytic tail are separate cases where a small observed relation does not automatically identify a global object.
 
 Fresh draws:
 - [LRC reset horizon](https://github.com/eliottcassidy2000/math/commit/92dbd53fb7f26ff09bf4924b0df882c754fa775b): a reset time and an ambient period are different signals. Here the reset is a finite observable clause, with no commensurability assumption.
@@ -106,7 +106,7 @@ for(let mask=1;mask<=63;mask++){
  const seed=Array.from({length:6},(_,i)=>i-3).filter((_,i)=>mask>>i&1);
  const tr=sim(seed,840);
  for(let t=2;t<=12;t++){
-  const rim=seed[0]-t,D=1-rim,L=7*(D+4);
+  const rim=seed[0]-t,D=1-rim,L=7*(D+5);
   if(decodeBlock(tr.slice(t,t+L),D)!==rim)throw Error("finite decoder");
   seedChecks++;
  }
@@ -115,7 +115,7 @@ for(let mask=1;mask<=63;mask++){
 for(let i=0;i<bank.length;i++)for(let j=0;j<i;j++){
  const {rim,p}=bank[i],{rim:q0,p:q}=bank[j];if(rim===q0)continue;
  let D=1-Math.min(rim,q0),t=0;
- for(let k=0;k<2;k++){const len=7*(D+t+4);
+ for(let k=0;k<2;k++){const len=7*(D+t+5);
   if(!p.slice(t,t+len).some((v,l)=>v[0]!==q[t+l][0]||v[1]!==q[t+l][1]))throw Error("distance");
   t+=len;distanceChecks++;
  }
@@ -126,11 +126,11 @@ for(let p=8;p<=64;p++){
  domainChecks++;
 }
 for(const rim of [-2,-1,0]){
- const D=1-rim,N=(D+4)*(8**3-1),tr=sim([rim,rim+2,rim+3],N);
- for(const idx of [0,6,7*(D+4)-1,7*(D+4),N-1])for(const sensor of [0,1]){
+ const D=1-rim,N=(D+5)*(8**3-1),tr=sim([rim,rim+2,rim+3],N);
+ for(const idx of [0,6,7*(D+5)-1,7*(D+5),N-1])for(const sensor of [0,1]){
   tr[idx][sensor]^=1;
   let t=0, votes=0;
-  for(let k=0;k<3;k++){const len=7*(D+t+4);
+  for(let k=0;k<3;k++){const len=7*(D+t+5);
    const out=decodeBlock(tr.slice(t,t+len),D+t);
    if(out!==null&&out+t===rim)votes++;
    t+=len;
