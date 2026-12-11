@@ -1,0 +1,11 @@
+# A rational candidate for the ordinary Collatz section maximum
+
+The maximizing affine orbits at widths 9 through 12 all contain the restriction of **one rational 2-adic input map**,
+$$
+                     G(x)=(x-2)/9.
+$$
+Precomposing with binary complement gives the same section energy using $-(x+3)/9$. The positive representative has $9a=1$, $9b=-2$; the negative has $9a=-1$, $3b=-1$. Reduction by the proven sixteen affine symmetries gives exactly $(57,14),(57,142),(455,341),(455,341)$ at widths 9–12. At width 13 it gives $(455,1365)$, the known witness from the ongoing exhaustive run. Widths seven and eight had different optimizers. This identifies an actual rational input section beyond a coincidence of adjacent finite residues. [Search and orbit definition](SECTION-SEARCH.md)
+
+**Frozen forecast before testing its descendants.** Among the four lifts of this orbit at width 14 and the sixteen lifts at width 15, I predict the true rational continuation is the unique highest-energy orbit at each width. I predict its energy remains above 1.4 times ordinary $Q$ through widths 14–17 and exceeds 1.5 times ordinary $Q$ by width 17. Enumerating all descendants of this one width-13 orbit does not settle the globally maximizing orbit at any of these larger widths.
+
+The denominator has a concrete stopping interpretation. For an input of the form $(x+b)/3^r$ write $x=2z+e$. Its next output parity is $e+b\bmod2$. An even step sends the remaining input to $(z+(e+b)/2)/3^r$; an odd step sends it to $(z+(e+b+3^{r-1})/2)/3^{r-1}$. Starting at $(r,b)=(2,-2)$, stop at the second odd output. For Haar input the waiting time is negative binomial with two successes, since odd-denominator input and the parity code are Haar preserving. At that time the unused raw tail $z$ supplies the ordinary section $Q(z+1)$ with probability $7/8$ and $Q(z+2)$ with probability $1/8$. Indeed the even/odd successors of $(2,-2)$ are $(2,-1),(1,1)$. The successors of $(2,-1)$ are $(2,0),(1,1)$ when listed by output parity. From $(2,0)$ the first odd reaches $(1,2)$, where the next bit has equal chances of entering $(1,1)$ or stopping at offset 2. State $(1,1)$ always stops at offset 1. Thus the offset-2 branch requires three independent half-probability choices. This exact single-corner bias alone gives no maximality proof for a four-corner statistic.
