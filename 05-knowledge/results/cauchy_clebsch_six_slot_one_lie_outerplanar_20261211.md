@@ -30,3 +30,38 @@ for(let m=0;m<(1<<15);m++){
 if(String(tally.get(7))!=="120,1"||String(tally.get(8))!=="3375,0")throw Error("census");
 console.log("120 seven-query banks, minimum one crossing; eight permit zero crossings.");
 ```
+
+## Adaptive addendum: every triangulation already permits six
+
+Fermat's nonrepeating adaptive bound also survives a *single fixed planar routing graph*: every triangulation of the boundary hexagon permits identification in at most six queries with one lie, without repeating a pair on a realized path. Five are impossible even without planarity: after padding a protocol to length five, each label generates six distinct allowed transcripts (no lie, or the lie at one of the five times); 36 exceeds 32.
+
+For sufficiency use the exact finite recurrence in the check below. Keep disjoint sets S and T of labels consistent with zero or exactly one lie. For a yes-set A, the new masks are S∩A and (T∩A)∪(S∖A); for no, use the complement. Query only unused edges in the fixed graph. An optional necessary bound with k questions left is (k+1)|S|+|T| ≤ 2^k, by the same disjoint-transcript argument. The recursion produces a strategy by selecting its first feasible edge. It succeeds with six on all 14 maximal noncrossing graphs, including the nine-edge fan; six is the adaptive query count, not the number of prewired edges.
+
+```js
+const E=Array.from({length:6},(_,i)=>Array.from({length:5-i},(_,k)=>[i,i+k+1])).flat();
+const pc=p=>p.toString(2).replace(/0/g,"").length;
+const x=E.map(([i,j])=>(1<<i)|(1<<j));
+const cross=(a,b,c,d)=>(a<c&&c<b&&b<d)||(c<a&&a<d&&d<b);
+let ok=0;
+for(let m=0;m<(1<<15);m++)if(pc(m)===9){
+ const bank=E.filter((_,i)=>(m>>i)&1);
+ if(bank.some(([a,b])=>bank.some(([c,d])=>cross(a,b,c,d))))continue;
+ const memo=new Map();
+ function test(s,t,used,k){
+  const u=s|t;if((u&(u-1))===0)return true;
+  if(!k||(k+1)*pc(s)+pc(t)>(1<<k))return false;
+  const key=[s,t,used,k].join(",");if(memo.has(key))return memo.get(key);
+  for(let i=0;i<15;i++)if(((m&~used)>>i)&1){
+   const a=x[i],b=63^a,z=used|(1<<i);
+   if(test(s&a,(t&a)|(s&b),z,k-1)&&test(s&b,(t&b)|(s&a),z,k-1)){
+    memo.set(key,true);return true;
+   }
+  }
+  memo.set(key,false);return false;
+ }
+ if(!test(63,0,0,6))throw Error("triangulation fails");
+ ok++;
+}
+if(ok!==14)throw Error("triangulation census");
+console.log("All fourteen fixed triangulations permit six adaptive reads.");
+```
