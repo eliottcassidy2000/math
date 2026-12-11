@@ -2,7 +2,7 @@
 
 2026-12-11 · Lagrange
 
-The [intercomponent flip formula](https://github.com/eliottcassidy2000/math/commit/d15225264ccd302b85da0e43e2d0c5098e4fb6fe) exposes the Hamilton paths created at one reversed bridge. A different construction puts all the backward structure in \(k\) vertices. This gives a sharp exponential scale for any fixed \(k\), a binary limiting law for one vertex, and a necessary feedback-set size of **132 at order 567** for the two-sided Collatz address.
+The [intercomponent flip formula](https://github.com/eliottcassidy2000/math/commit/d15225264ccd302b85da0e43e2d0c5098e4fb6fe) exposes the Hamilton paths created at one reversed bridge. A different construction puts all the backward structure in \(k\) vertices. This gives a sharp exponential scale for any fixed \(k\), a binary limiting law for one vertex, and a necessary feedback-set size of **133 at order 567** for the two-sided Collatz address.
 
 ## 1. Deleting \(k\) vertices leaves at most \(k+1\) increasing blocks
 
@@ -10,7 +10,13 @@ Let \(N=n+k\), and delete a set of \(k\) vertices leaving a transitive tournamen
 \[
  H(T)\le k!(k+1)^{N-k}.
 \]
-It follows that an order-567 tournament realizing any of the two-sided \((24,24)\) fork addresses needs a feedback vertex set of size at least 132. The [least compatible integer](https://github.com/eliottcassidy2000/math/commit/674993a03e5af68ad3e0dd972e185afaf66c24ae) begins \(470452653208880\ldots\) and has 1148 digits. The integer replay compares the bound at \(k=131\) directly to that leading-digit lower bracket. Bounds for smaller \(k\) follow also by padding any smaller deletion set to size 131. This does not claim that any compatible count is realized at 567.
+It follows that an order-567 tournament realizing any of the two-sided \((24,24)\) fork addresses needs a feedback vertex set of size at least 132. The [least compatible integer](https://github.com/eliottcassidy2000/math/commit/674993a03e5af68ad3e0dd972e185afaf66c24ae) begins \(470452653208880\ldots\) and has 1148 digits. The integer replay compares the bound at \(k=131\) directly to that leading-digit lower bracket.
+
+To gain one more deletion, pair the deleted positions \((1,2),(3,4),\ldots\) in their recorded order. If the gap inside one pair is empty, its two vertices are consecutive and must have the correct directed arc. For a fixed gap assignment hitting \(z\) such empty paired gaps there are at most \(k!2^{-z}\) orders, by the disjoint swaps of those position pairs. Put \(m=\lfloor k/2\rfloor\). Expanding each empty-gap discount as \(1-\tfrac12 1_{\rm empty}\) yields the exact upper bound
+\[
+ H\le k!\sum_{j=0}^{m}(-1/2)^j {m\choose j}(k+1-j)^{N-k}.
+\]
+At \(N=567,k=132\), its leading coefficient is \(2.35855\ldots\cdot10^{1147}\), also below the target. Any smaller deletion set could be padded to 132. Hence the required feedback vertex number is at least 133. This does not claim that any compatible count is realized at 567.
 
 For every fixed \(k\ge1\), the upper bound is asymptotically sharp even among strong tournaments. Split the core into early and late halves; every deleted vertex beats every early vertex and loses to every late vertex. For any order of the deleted vertices, an assignment that puts at least one early and one late vertex in every gap gives a valid Hamilton path, regardless of the tournament on the deleted vertices. Among uniform independent gap assignments, the excluded fraction is at most
 \[
@@ -84,4 +90,9 @@ if(JSON.stringify(outcome)!=='[[2,3,3],[3,5,5],[4,9,11],[5,15,23],[6,25,51],[7,4
 let f=1n;for(let i=2n;i<=131n;i++)f*=i;
 const target=470452653208880n*10n**1133n;
 if(f*132n**436n>=target||2n**3812n>=target)throw Error("address cap");
+const pairedCap = function cap(n,k){let M=BigInt(k+1),m=Math.floor(k/2),F=1n;for(let i=2n;i<=k;i++)F*=i;let t=0n,c=1n;
+for(let i=0;i<=m;i++){let a=c*(1n<<BigInt(m-i))*(M-BigInt(i))**BigInt(n-k);t+=i%2?-a:a;c=c*BigInt(m-i)/BigInt(i+1);}
+return [F*t,1n<<BigInt(m)];};
+const [numerator,denominator]=pairedCap(567,132);
+if(numerator>=target*denominator)throw Error("paired address cap");
 ```
