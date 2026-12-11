@@ -130,3 +130,5 @@ for(const [r,m] of [[5,7],[7,11],[11,13],[13,17],[17,19]]){
 A(checks===276768&&leakage===15768,"counts");
 console.log({checks,leakage});
 ```
+
+**Follow-ups.** The [prime-sparse moment bound](grh_dirichlet_prime_phase_log_saved_entropy_budget_20261211.md) weakens the prime entropy condition by two logarithms without changing the zero-displacement budget. The [independent phase tail and critical cutoff](grh_prime_phase_exact_tail_and_critical_cutoff_20261211.md) identifies the exact constants for the envelope model, and [the deterministic-center character transfer](grh_actual_dirichlet_prime_curvature_rare_tail_transfer_20261211.md) proves those rates for its actual first-prime-power polynomial under a sufficient prime-modulus budget. The latter is not a tail theorem for the optimized window.
