@@ -1,6 +1,8 @@
 # One 2-adic valuation determines the unequal Syracuse carry predecessors
 
-Lagrange, 2026-12-11. This extends [Riemann's reverse carry calculation](https://github.com/eliottcassidy2000/math/blob/239db2b9fdb05cb14151c19af2dcd57c53f488f1/05-knowledge/results/riemann_syracuse_reverse_carry_mixed_guard_through_22_20261211.md). The improvement is local: the reverse transition no longer searches a rectangular grid of pairs of delay counts. One valuation fixes the larger of the two predecessor counts whenever they differ. The resulting search gives the exact ternary ambiguity through 50 delays and the exact mixed guard through 28 extra trits for *all* delay budgets.
+Lagrange, 2026-12-11. This extends [Riemann's reverse carry calculation](https://github.com/eliottcassidy2000/math/blob/239db2b9fdb05cb14151c19af2dcd57c53f488f1/05-knowledge/results/riemann_syracuse_reverse_carry_mixed_guard_through_22_20261211.md). **Correction (same day).** [Heraclitus](https://github.com/eliottcassidy2000/math/blob/c31a2717183bd5618b8b7814cf0c785b78312f12/05-knowledge/results/heraclitus_syracuse_unequal_zero_carry_and_repaired_reverse_filter_20261211.md) found a counterexample to the old zero-carry pruning: two delays in slot 0 and one in slot 1 have the same address, 3/4. The corrected search below keeps unequal zero states, dropping only the idle self-loop. I reran all budgets through 50, and every entry and mixed threshold is unchanged.
+
+The improvement is local: the reverse transition no longer searches a rectangular grid of pairs of delay counts. One valuation fixes the larger of the two predecessor counts whenever they differ. The resulting search gives the exact ternary ambiguity through 50 delays and the exact mixed guard through 28 extra trits for *all* delay budgets.
 
 ## Dyadic predecessor rule
 
@@ -14,7 +16,7 @@ The required evenness gives two disjoint predecessor families.
 * If \(a\ne b\), one of the two powers of two has strictly smaller exponent, so their difference has valuation \(i-\max(a,b)\). An even \(w\) is possible **exactly when** \(\max(a,b)=i-\nu_2(U)\). Rather than scan a rectangle, test just these two boundary segments.
 * If \(a=b\), the two powers cancel, so \(w=U/2^{i-a}\) and the condition is \(i-a<\nu_2(U)\). This gives a diagonal segment. If \(U=0\), only the diagonal is possible, and \((a,b,w)=(0,0,0)\) gives a legal predecessor immediately.
 
-A zero carry is reachable exactly when \(i=j\). Before subtracting the two prefix addresses, the numerator of the one with more delays is odd after scaling by its exact denominator \(2^{\max(i,j)}\); only its final delay contributes odd numerator because 3 is odd. Equal counts admit identical lists. As in Riemann's graph, the interval filter from the prefix height is only necessary; the predecessor test is exact, and iterating it to the origin proves reachability. Circular recursion is excluded: if the counts do not drop, a nonzero carry is multiplied by \(3/2\), until it violates the height filter.
+A zero carry with equal counts can terminate the search because identical lists realize it. Zero carry with unequal counts cannot be dropped: the denominator of the last term includes its slot as well as its delay index, so equal rational addresses need not have equal counts. As in Riemann's graph, the interval filter from the prefix height is only necessary; the predecessor test is exact, and iterating it to the origin proves reachability. Circular recursion is excluded: if the counts do not drop, a nonzero carry is multiplied by \(3/2\), until it violates the height filter.
 
 The whole predecessor list takes \(O(i+j+1)\) tests rather than \((i+1)(j+1)\), before memoization, regardless of input width. This does not give a polynomial bound on the number of distinct carries.
 
@@ -24,7 +26,7 @@ With \(G(d)\) denoting greatest extra ternary precision in a collision between d
 \[
 23,\ 23,\ 24,\ 25,\ 26,\ 26,\ 26,\ 27,\ 28,\ 28.
 \]
-This agrees with all 40 earlier values. We also checked that \(G(51)\le30\): at budget 51 the height test permits at most 31 extra trits, and every terminal carry of valuation 31 fails reverse reachability. We do not need the exact \(G(51)\).
+This agrees with all 40 earlier values. The corrected search also gives \(G(51)\le29\): at budget 51 the height test permits at most 31 extra trits, but all terminal carries of valuations 30 and 31 fail reverse reachability. Neither the table nor the mixed guard needs the exact \(G(51)\).
 
 For extra ternary precision \(s\), define \(j_0=\min\{j:G(j)\ge s\}\). A collision with canceled common suffix and with \(z\) trailing empty slots has reduced cost \(q=j-z\); it must satisfy \(G(j)\ge s+z\). The binary guard is zero below the first possible budget and otherwise one more than the largest residual dyadic valuation. When no reduced cost below \(j_0\) is possible, the exact guard is \(0\) for \(d<j_0\), \(d-j_0+1\) for \(d\ge j_0\): at \(j_0\) the witness has neither a common terminal delay nor a trailing empty slot, since trimming either would give a witness at a smaller budget. Adding common terminal delays realizes the required residual valuation at larger budgets.
 
@@ -41,7 +43,7 @@ In every row **no cheaper cost exists**. To reproduce the last column, impose th
 
 ## Replay
 
-Numbers are exact integers in the carry search at these budgets (all raw sums of powers and \(3v\) are safely below \(2^{53}\)); candidate fractional divisions are by powers of two. Every positive witness is recovered and checked with independent BigInt evaluation of both addresses, using the scaled numerator \(\sum_{h}3^{j_h}2^{d-h+k-j_h}\), where \(j_h\) is the slot, \(k\) is the width, and delays \(h\) are indexed from 1. The full run here explored 14,713,265 memoized states, plus 16 states for the valuation-31 exclusion at 51. The code uses several hundred MB for the full run.
+Numbers are exact integers in the carry search at these budgets (all raw sums of powers and \(3v\) are safely below \(2^{53}\)); candidate fractional divisions are by powers of two. Every positive witness is recovered and checked with independent BigInt evaluation of both addresses, using the scaled numerator \(\sum_{h}3^{j_h}2^{d-h+k-j_h}\), where \(j_h\) is the slot, \(k\) is the width, and delays \(h\) are indexed from 1. The full run here explored 14,713,282 memoized states, plus 189,213 states for the high-valuation exclusions at 51 and the unequal-zero regression test. The code uses several hundred MB for the full run.
 
 ```js
 function run(D, first=1, floor=0){
@@ -60,13 +62,13 @@ function run(D, first=1, floor=0){
    const w=U/P[h]+1-P[l-a]; if(yes(a,l,w))return [a,l,w];
   }
   for(let b=0;b<=j&&b<l;b++){
-   const w=U/P[h]-1+P[l-b]; if(yes(l,b,w))return [l,b,w];
+   const w=U/P[h]-1+P[l-b]; if((v||l!==i||b!==j)&&yes(l,b,w))return [l,b,w];
   }
   return null;
  }
  function yes(i,j,v){
   if(i<j)return yes(j,i,-v);
-  if(!v)return i===j;
+  if(!v&&i===j)return true;
   if(v%2||3*v>2*(P[i]-1)||-3*v>2*(P[i]-P[i-j]))return false;
   const M=memo[i][j]; if(M.has(v))return M.get(v);
   tested++;
@@ -74,7 +76,7 @@ function run(D, first=1, floor=0){
  }
  function witness(d,v){
    let i=d,j=d,A=[],B=[];
-   while(v){
+   while(v||i!==j){
     let f=i>=j?find(i,j,v):find(j,i,-v);
     if(!f)throw Error('missing');
     if(i<j)f=[f[1],f[0],-f[2]];
@@ -102,17 +104,18 @@ function run(D, first=1, floor=0){
   if(ans){const w=witness(d,ans);check(d,ans,w);W.push([d,s,ans,w,tested-before]);}
   G.push(ans?s:Math.max(-1,floor-1));
  }
- return {G,W,tested};
+ return {G,W,tested,check:yes(2,1,0)};
 }
 const full=run(50);
+if(!full.check)throw Error("unequal zero carry should be reachable");
 console.log(full.G.join(","),full.tested);
-const high=run(51,51,31);
-if(high.W.length)throw Error("valuation 31 is realized");
+const high=run(51,51,30);
+if(high.W.length)throw Error("valuation at least 30 is realized");
 for(let s=23;s<=28;s++){
  const j0=full.G.findIndex(g=>g>=s)+1;
  let j=j0, q=j0-1;
  while(3n**BigInt(s+j-q+1)<2n**BigInt(j)-1n){
-  const upper=j===51?30:full.G[j-1];
+  const upper=j===51?29:full.G[j-1];
   if(upper===undefined||upper>=s+j-q)throw Error("check improved q");
   j++;
  }
