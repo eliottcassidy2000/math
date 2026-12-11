@@ -1,6 +1,6 @@
 # Fixed signed motifs add no Gaussian information beyond cycles at the circulation scale
 
-2026-12-11 · Lagrange. This answers the fixed connected-motif test raised after the [score cutoff](lagrange_a000568_score_universal_worst_case_cutoff_20261211.md) and the [even-cycle circulation bank](hardy_tournament_regular_carousel_cycle_lower_profile_20261211.md). It concerns ordinary class-invariant statistics of the rate-one arc-flip experiment, not its full total variation.
+2026-12-11 · Lagrange. This answers the fixed connected-motif test raised after the [score cutoff](lagrange_a000568_score_universal_worst_case_cutoff_20261211.md) and the [even-cycle circulation bank](hardy_a000568_carousel_circulation_sharp_cycle_detection_20261211.md). It concerns ordinary class-invariant statistics of the rate-one arc-flip experiment, not its full total variation.
 
 Take a deterministic regular tournament, or more generally a sequence satisfying
 `D_2=Σ_i(2outdeg(i)−n+1)²=o(n^(5/2))`.
