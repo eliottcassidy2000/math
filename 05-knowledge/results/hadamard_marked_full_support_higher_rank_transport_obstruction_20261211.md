@@ -27,4 +27,10 @@ With all the rows present the first r−1 force every phase coordinate to one, a
 
 The proof keeps joint marked incidence rather than attempting to deduce an integral intersection or height bound from separate spectra. It does not supply coherent prime-power Frobenius or imply a height conjecture for arithmetic geometry.
 
+## Commuting version: one neutral relay, with pure power transport
+
+For any m≥2 and C≥2, add a neutral coordinate to the m comparison coordinates. In Z^(m+1) use the same m rows w_i from the preceding formula (with r replaced by m), leaving the new coordinate unobserved by all rows. Put N_i=e_(m+1)w_i and A_i=I+N_i. Every product N_iN_j is zero, so the A_i commute and A_i^k=I+kN_i exactly. They can be used as commuting pure-power transport generators in this toy example.
+
+Normalize the neutral coordinate to 1. Since the first m unit coordinates stay fixed under each A_i, invariance of a modular line again forces its eigenvalue to be 1. Thus the full bank requires u_1=⋯=u_m=a, with a a unit, and Ca=0 mod d, exactly d|C. There are φ(d) marked phases at level d, one per unit a. Every proper subbank is still unbounded by the previous rational witnesses, with neutral coordinate 1. Thus even exact commutation and pure power coherence do not make all lower-order tests sufficient. Rank four (three comparisons and one relay) is the first four-slot instance of this explicit construction.
+
 Replay: `03-artifacts/scripts/hadamard_marked_higher_rank_transport_obstruction_replay_20261211.js` checks all phases in 270 finite instances and each proper-subbank witness.
