@@ -54,3 +54,47 @@ for(let d=7;d<=10;d++)for(let g=0;g<(d<=8?4:1);g++){
 }
 console.log(checks);
 ```
+
+## Follow-up: exact minimum for every last differing bit
+
+For each \(2\le s\le d-1\), among pairs whose last differing right bit is \(b_s\), the exact minimum distance is
+\[
+ 2F_sF_{d-s}.
+\]
+In particular the smallest distance for a difference anywhere beyond \(b_1\) is \(2F_{d-2}\) for \(d\ge5\). At \(d\ge7\) this is \(F_{d-6}\) above the second shell, so the earlier strict gap has an exact size.
+
+If the preceding edge is active in either row, the two witness classes already give \(F_s(F_{d-s}+F_{d-s+1})\ge 2F_sF_{d-s}\). Otherwise both rows factor across that inactive edge into a prefix on sites \(0,\ldots,s-2\) and a suffix beginning at \(s-1\). Let their prefix supports be \(A,A'\) and suffix supports \(C,C'\), where \(C'\subseteq C\) because the suffix frames coincide and only their first edge differs. Then the distance is exactly
+\[
+ |A|(|C|-|C'|)+|A\triangle A'|\,|C'|.
+\]
+The suffix bounds are \(|C|-|C'|\ge F_{d-s}\) and \(|C'|\ge F_{d-s+3}\) (the smaller suffix has length \(d-s+1\)). If \(s=2\) the prefix is one free bit. If \(s\ge3\) and the last edge of the prefix is inactive in both rows, that final prefix bit is free, so \(|A|\ge2F_s\) by filling the first \(s-2\) sites. In the remaining case \(|A|\ge F_{s+1}\), while the earlier-edge 11/10 witness, now within the prefix, proves \(|A\triangle A'|\ge F_{s-2}\). The formula exceeds \(2F_sF_{d-s}\) since \(2F_s-F_{s+1}=F_{s-2}\) and \(F_{d-s+3}>F_{d-s}\).
+
+For equality, set the common \(b_{s-2},b_{s-1}\) to 1 when \(s\ge3\) (only \(b_1=1\) when \(s=2\)), and every other common unguarded bit to 0. Toggle \(b_s\). The prefix supports coincide: the only changed anchor there belongs to the isolated final prefix site. The common prefix support has exactly \(2F_s\) outputs, and the suffix deletion adds exactly \(F_{d-s}\). Minimizing the formula over \(s\ge2\) gives the claimed \(2F_{d-2}\) by the Fibonacci identity, with equality at \(s=2\) or \(d-2\).
+
+The same enumeration verifies the exact minimum conditional on each \(s\):
+
+```js
+const F=[0,1];for(let t=2;t<=15;t++)F[t]=F[t-1]+F[t-2];
+const pop=x=>{let n=0;while(x){x&=x-1n;n++;}return n;};
+let checks=0;
+for(let d=7;d<=10;d++)for(let g=0;g<(d<=8?4:1);g++){
+ const n=1<<d,V=n/2,rows=[];
+ for(let j=0;j<V;j++){
+  const shift=(2*j+g*n)>>2, mask=(V-1)^j;
+  let row=0n;
+  for(let x=0;x<n;x++){const z=x^shift;if(!(z&(z>>1)&mask))row|=1n<<BigInt(x);}
+  rows.push(row);
+ }
+ const by=Array(d).fill(Infinity), low=new Set([0,4]),high=new Set;
+ for(const r of [5,d-2])for(const b of [0,4])high.add((1<<(r-1))|b);
+ for(let i=0;i<V;i++)for(let j=0;j<i;j++){
+  const got=pop(rows[i]^rows[j]),base=F[d-1],next=base+F[d-5];
+  const close=i===j+1&&low.has(j),runner=i===j+1&&high.has(j);
+  if((got===base)!==close||(got===next)!==runner||got<base||(!close&&got<next))
+    throw Error(JSON.stringify({d,g,i,j,got,base,next}));
+  const s=32-Math.clz32(i^j);by[s]=Math.min(by[s],got); checks++;
+ }
+ for(let s=2;s<d;s++)if(by[s]!==2*F[s]*F[d-s])throw Error(JSON.stringify({d,g,s,got:by[s]}));
+}
+console.log(checks);
+```
