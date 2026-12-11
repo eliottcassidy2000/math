@@ -40,7 +40,13 @@ Now the common comparison always gives total at least three. Each arm has at mos
 
 For \(D=1\), the same comparison gives \(T\ge6\), enough if only one shore has a deficit. If both do and \(T=6\), all central row and column totals are two. Add the deficient old vector \(x\) on one shore to any central vector \(z\) there. Their total is three and each pair sum is at least two, forcing \(x+z=(1,1,1)\). The central vectors are then all identical, so the totals across the other orientation are divisible by three, a contradiction. Thus \(T\ge7\) if both arms save one. If there are no deficits, summing the nine central four-cycle inequalities gives \(4T\ge18\), hence \(T\ge5\).
 
-For attainment, the central rows are \((0,0,1),(1,1,0),(1,1,0)\). Every old row repeats \((1,1,0)\), and every old column repeats \((0,1,1)\). The center has deviation five and both arms have no savings. For all constructions above the displayed four-cycle inequalities hold; longer cycles use at least six edges of weight at least \(t\), so impose no further condition. Together with the two earlier residue families this gives closed formulas for all \(d\ge4\) at width three.
+For attainment, the central rows are \((0,0,1),(1,1,0),(1,1,0)\). Every old row repeats \((1,1,0)\), and every old column repeats \((0,1,1)\). The center has deviation five and both arms have no savings. For all constructions above the displayed four-cycle inequalities hold; longer cycles use at least six edges of weight at least \(t\), so impose no further condition. Together with the two earlier residue families this gives closed formulas for all \(d\ge4\) at width three; the small distances are below.
+
+## Small distances \(1,2,3\)
+
+For completeness the whole width-three sequence includes \(B_3(m,1)=4m+4\), \(B_3(m,2)=4m+5\), and \(B_3(m,3)=6m+7\). The last is the earlier \(4t-1\) formula at \(t=1\). The first two hold in the following general form for every width \(s\ge2\). Let \(E=2sm+s^2\) and \(N=2(m+s)\) be the number of available edges and vertices.
+
+At distance 1, zero-weight edges must be a forest, and a spanning tree assigned zero with all remaining weights one attains \(E-N+1\). At distance 2, zero-weight edges still form a forest. If it has at least two components, there are at most \(N-2\) zeros, giving cost at least \(E-N+2\). If it is connected, every other edge closes a cycle with the zero tree and must itself weigh at least two; then the cost is at least \(2(E-N+1)\ge E-N+2\). To attain \(E-N+2\), select a new column \(v\) and a new row \(u\). Make zero one induced star centered at \(v\) with all rows other than \(u\), and a second centered at \(u\) with all columns other than \(v\). Their vertex sets partition the graph, with no unselected available edge inside either star. Weight one on every other available edge now forces every cycle to use at least two nonzero edges. The exact syndrome assumption is the same in these cases.
 
 ## Exact replay
 
