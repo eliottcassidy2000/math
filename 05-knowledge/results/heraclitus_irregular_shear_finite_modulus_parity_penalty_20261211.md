@@ -12,7 +12,7 @@ M = 0   if ℓ=1 and D is even,
     2   if ℓ>1 is odd and D is even,
     3   if ℓ is even.
 ```
-In all cases the constructions have n/D³ → 16ℓ². In the zero-penalty case the exact real optimum, not just its expansion, is realized at n = 16D³−32D²+19D/2+6 for all sufficiently large even D. No claim is made that these moduli are prime or that the slopes are units.
+In all cases the constructions have n/D³ → 16ℓ². In the zero-penalty case the exact real optimum, not just its expansion, is realized at n = 16D³−32D²+19D/2+6 for all sufficiently large even D. No claim is made that these moduli are prime. In the exact zero-penalty case the unit slopes can also be classified (below).
 
 ## Exact integer coordinates and localization
 
@@ -45,6 +45,17 @@ The error is O_ℓ(D⁻²) uniformly on any fixed bounded offset box. The four i
 * For even ℓ, (−1,0,0) gives m=3.
 
 Each listed admissible triple constructs an actual congruence lattice, so an optimizer needs only the O(1/D) band used in localization. This proves both bounds. For ℓ=1, even D, the chosen U,P,Q have the exact active ratios of the real optimum, yielding the displayed modulus and exact equality. The Haar result integrates all four signed slacks; here the same slacks sit in one residue class mod 8. The determinant-preserving congruence and Bézout condition are the extra data absent from the real law. This argument does not count prime moduli.
+
+## Exact zero-penalty moduli with all four slopes units
+
+Set ℓ=1 and D=2d. At a mark with offset s, gcd(n,m+s) equals the gcd of the two ordinates of the anchor basis after shear by s: both describe the image ideal of the vertical projection. For the four marks the ordered pairs of sheared anchor ordinates are
+```
+(3d,                  1+7d−16d²)
+(d(16d−9),            1−3d)
+(32d²−13d−6,          16d²−5d−4)
+(3d(16d−11),          32d²−23d+1).
+```
+The first pair is always coprime (test the second modulo d and 3). For the second the only possible common prime is 11, from eliminating 3d−1 and 16d−9, and it occurs exactly at d=4 mod 11. For the third, subtract twice the second entry from the first to get 2−3d; multiplying the second by 9 and reducing modulo 3d−2 gives −2. Thus the only common prime is 2 and it occurs exactly when d is even. For the last, the second entry is coprime to 3d, and 16 times that entry reduces to 5 modulo 16d−11, so failure occurs exactly at d=1 mod 5. Hence the exact real optimum is attained with all four slopes units precisely when d is odd, d≠4 mod 11 and d≠1 mod 5. These are 40 of the 110 classes modulo 110. This strengthens leading-order unit attainability at ℓ=1; it does not settle whether infinitely many of the exact onsets have prime n.
 
 ## Replay
 
