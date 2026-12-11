@@ -13,3 +13,37 @@ To guarantee that the un-switched multigraph is connected while padding both len
 ## Finite scout toward the optimal N
 
 At fixed k,N, enumerate binary necklaces, bucket by their (k−1)-histograms, and take within-bucket differences of the k-window counts for words 1u1. This is the full mixed-coordinate space of dimension 2^(k−2), since the three other endpoint choices within each u are determined in a difference by the shared row and column sums. In an exact finite-field rank scout modulo 101, the first N with full rank over that field was 4,6,8,10,13,15 for k=2,...,7. A full rank mod 101 certifies full rational rank; a deficient rank mod 101 alone does not certify rational deficiency. The reproducible all-N construction above does not rely on the scout. The optimal universal size remains open in this note.
+
+## Exact rational optimal thresholds at widths 2 through 9
+
+The exact minimum ring size, valid at that size and at every larger size, is now certified for widths 2 through 9:
+```
+width k:       2  3  4   5   6   7   8   9
+smallest N:    4  6  8  10  13  15  18  21
+```
+These are for *all* reduced local scores, not just the smaller family produced by pulling back a particular initial score via Rule 30. A rank deficiency yields a rational nonzero mixed-difference functional annihilating all observed histogram differences, so actually gives a counterexample, not merely a missing witness in a selected class. Conversely full rank means every reduced score is detected. For N<k its (k−1)-histogram already specifies the necklace, since every marked window contains a full rotation. For N>=3k−2 the theorem above applies. In the remaining finite range we exhaust necklaces and use fraction-free elimination over integers (primitive row rescaling only) rather than relying on rank modulo a prime.
+
+```js
+function exact(k,N){
+ const K=1<<k,V=K>>1,D=K>>2,seen=new Map(),base=[],fmask=(1<<N)-1;
+ const abs=x=>x<0n?-x:x;const gcd=(x,y)=>{x=abs(x);y=abs(y);while(y){const z=x%y;x=y;y=z;}return x;};let rank=0;
+ for(let word=0;word<1<<N&&rank<D;word++){
+  let w=word,good=true;for(let j=1;j<N;j++){w=((w<<1)&fmask)|(w>>(N-1));if(w<word){good=false;break}}if(!good)continue;
+  let v=new Uint8Array(V),q=new Uint8Array(D);w=word;
+  for(let j=0;j<N;j++){const x=w&(K-1);v[x&(V-1)]++;if((x&1)&&(x&V))q[(x>>1)&(D-1)]++;w=((w<<1)&fmask)|(w>>(N-1))}
+  const key=String.fromCharCode(...v),old=seen.get(key);if(!old){seen.set(key,q);continue}
+  let b=Array.from(q,(x,i)=>BigInt(x-old[i]));
+  for(let i=0;i<D;i++)if(b[i]){
+   if(base[i]){const mul=b[i],scale=base[i][i];for(let j=i;j<D;j++)b[j]=b[j]*scale-mul*base[i][j];}
+   let g=0n;for(let j=i;j<D;j++)g=gcd(g,b[j]);
+   if(g>1n)for(let j=i;j<D;j++)b[j]/=g;
+   if(!base[i]){base[i]=b;rank++;break}
+  }
+ }return rank;
+}
+const starts=[4,6,8,10,13,15,18,21];
+for(let k=2;k<=9;k++)for(let n=k;n<3*k-2;n++){
+ const r=exact(k,n);
+ if((r===(1<<(k-2))) !== (n>=starts[k-2]))throw Error([k,n,r]);
+}
+```
