@@ -1,0 +1,57 @@
+# The fixed-clock overdue area has a bounded almost-periodic profile
+
+Fix an admissible pair in the repo’s Dirichlet transport criterion, with $q=18480N$ and $d$ a prime congruent to $q/2-1\bmod q$. Put
+$$
+ \mu(t)=\sum_{\substack{n\le t\\n\equiv1\bmod q}}\Lambda(n)(1-(n/d)),
+ \quad F(t)=t/\varphi(q)-\mu(t),
+ \quad D(Z)=\int_Z^{2Z}F(t)_+\,dt .
+$$
+Write $x_+=\max(x,0)$. In the monotone mass matching this is precisely the sum of mass times overdue time *accruing inside the band*, with earlier and later bands retaining their portions of a long wait. [Existing transport equivalence](../grh_vitali_late_transport_atlas_20261208/README.md)
+
+**PROVED using CITED Dirichlet GRH.** For each fixed pair, $D(Z)\ll_{q,d} Z^{3/2}$ for $Z\ge2$. More precisely there is a bounded, nonnegative Bohr almost-periodic function $P_{q,d}$ on the real line such that
+$$
+ \frac{D(Z)}{Z^{3/2}}=P_{q,d}(\log Z)+O_{q,d}\big((1+\log Z)/\sqrt Z\big).
+$$
+Here almost periodic means a uniform limit of trigonometric polynomials. Both the cost bound and its profile keep their dependence on the fixed clocks. The arithmetic input is the critical-line location of the zeros of the finitely many Dirichlet functions below. The verification record for that input is external. The repository’s converse shows what a proof independent of the critical-line input of the bound for all admissible pairs would imply. [Sutherland’s verification record](https://math.mit.edu/~drew/shortgrh/) · [Related logarithmic limiting-distribution theorems, Akbary–Ng–Shahabi](https://www.cs.uleth.ca/~akbary/limitingdistributionFINALQJM.pdf)
+
+## A local Gram estimate for the zero frequencies
+
+Write $\psi_\chi(t)=\sum_{n\le t}\Lambda(n)\chi(n)$ and $\xi_d(n)=(n/d)$. Expanding the residue indicator gives the exact character sum
+$$
+ \mu(t)=\varphi(q)^{-1}\sum_{\chi\bmod q}
+             \big(\psi_\chi(t)-\psi_{\chi\xi_d}(t)\big).
+$$
+Since $d\nmid q$, every twist has a nontrivial component at $d$. The sole principal pole is the untwisted principal character, with precisely the coefficient of expected mass. Inducing each character from its primitive character changes its prime-power sum by $O_{q,d}(\log(2t))$, since only the finitely many conductor primes enter. In the primitive explicit formula the logarithmic and trivial-zero terms are $O_{q,d}(1+\log t)$ for $t\ge2$. Thus for almost every $u\ge\log2$,
+$$
+ e^{-u/2}F(e^u)=G(u)+O_{q,d}\big((1+u)e^{-u/2}\big),\qquad
+ G(u)=\sum_\gamma c_\gamma e^{i\gamma u}.
+$$
+Use symmetric height truncation; at jumps either half-weight or one-sided conventions give the same integrals. Each occurrence of $\rho=1/2+i\gamma$ contributes $\pm1/(\varphi(q)\rho)$ with multiplicity, positive in the untwisted sum and negative in the twist. Combine occurrences with the same ordinate, include central zeros, and pair conjugates. The locally square-integrable series is real. This uses the classical symmetric explicit formula and its unit-interval zero count, including multiplicity. [Montgomery–Vaughan, chapter 12](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/16.0_pp_397_418_Explicit_formulae.pdf) · [Notes on Davenport, explicit formula for Dirichlet characters](https://w3.impa.br/~goncalves/NotesDavenport.pdf)
+
+Here is the estimate that saves the logarithms of the pointwise triangle bound. Put $b_j=\sum_{\gamma\in[j,j+1)}|c_\gamma|$. The unit-interval zero count gives $b_j\ll_{q,d}\log(2+|j|)/(1+|j|)$. Set $L=\log2$ and choose a nonnegative smooth compactly supported $W$ majorizing 1 on $[0,L]$. For any finite union or selection of zero frequencies, expand the integral of the squared polynomial against $W(v)\,dv$ after translating by $y$. Integration by parts bounds each entry of the Gram matrix by $C_W(1+|j-k|)^{-2}$ for the two frequency blocks. Hence uniformly in $y$,
+$$
+ \int_0^L\Big|\sum_{\gamma}c_\gamma e^{i\gamma(y+v)}\Big|^2\,dv
+ \ \le\ C\sum_{j,k}\frac{b_j b_k}{(1+|j-k|)^2}
+ \ \ll\ \sum_j b_j^2 .
+$$
+The last step follows from $2b_j b_k\le b_j^2+b_k^2$. Applying the same inequality to tails gives local $L^2$ error, uniformly over all translations, of $O_{q,d}(\log(2T)/\sqrt T)$ for $|\gamma|>T$, $T\ge2$. This constructs the locally square-integrable limit and identifies it with the symmetric explicit formula by subsequential almost-everywhere convergence. It also yields $\int_Z^{2Z}|F(t)|^2dt\ll_{q,d}Z^2$. Cauchy–Schwarz now proves the area bound.
+
+Define
+$$
+ P(y)=\int_0^L e^{3v/2}\,G(y+v)_+\,dv .
+$$
+For the height-$T$ sum this is a continuous function on the finite torus of zero phases, evaluated along a one-parameter orbit; approximate it uniformly on the compact torus by trigonometric polynomials. The positive-part map is 1-Lipschitz, so the integral changes by $O_{q,d}(\log(2T)/\sqrt T)$ uniformly in $y$. The limit is therefore Bohr almost periodic. The substitution $t=Ze^v$ in $D(Z)$ proves the claimed error estimate. The normalized cost consequently has a limiting distribution under uniform averaging in $\log Z$, given by the pushforward of Haar probability on the closure of the phase orbit (or its almost-periodic compactification). No independence of zero phases is needed.
+
+## Which overdue mass carries the cost?
+
+**PROVED.** In the monotone matching assign rank $u$ deadline $a(u)=\varphi(q)u$ and receipt time $b(u)=\inf\{t:\mu(t)\ge u\}$. For any $h>0$, the total rank-time inside the band already at least $h$ overdue is
+$$
+ \int_Z^{2Z}\!\!\operatorname{mass}\{a(u)\le t-h,\ b(u)>t\}\,dt
+ =\int_Z^{2Z}\big(F(t)-h/\varphi(q)\big)_+\,dt
+ \ll_{q,d}\min\{Z^{3/2},\,\varphi(q) Z^2/h\}.
+$$
+Indeed these ranks run from $\mu(t)$ up to $(t-h)/\varphi(q)$ when this interval is nonempty. Apply $(x-b)_+\le x^2/(4b)$ to the local square estimate. For $h=A\sqrt Z$ the remaining old-debt cost is $O_{q,d}(Z^{3/2}/A)$.
+
+**PROVED.** Replacing receipts by prime-only receipts preserves the normalized profile. At $p\ne d$, even powers vanish because the quadratic symbol is 1. The entire possible ramified contribution has size $O(\log(2t))$. For odd powers of degree at least three the base is at most $t^{1/3}$ and the total log-weight per base is at most $2\log t$. Thus the change to $D(Z)$ is $O(Z^{4/3}\log(2Z))$. This is the reason a constant square bias does not enter this profile.
+
+For a finite vector of fixed clocks the same argument works componentwise with a column $c_\gamma$ over the clocks for each common ordinate. In particular the logarithmic mean of $G(y)G(y)^*$ is the positive-semidefinite matrix $\sum_\gamma c_\gamma c_\gamma^*$, interpreted through the uniform local-square estimates above. Finite truncations prove the formula by orthogonality under long translation averages; tails pass by Cauchy–Schwarz. The shared-frequency columns record genuine dependencies. A tensor product of independent sign labels cannot determine the temporal deficit in the constant-label coordinate. [What averaging prime conductors proves](INFORMATION.md) · [An explicit Snaky–Collatz tensor at 19](SNAKY.md)
