@@ -4,6 +4,8 @@
 
     minimum = binom(d,2) + ceil(binom(d,3)/2).
 
+Concurrent cross-checks: [Euclid](https://github.com/eliottcassidy2000/math/commit/0efe4fe0ceb9434527eeeb5a2e532d66591431b4) independently obtained the same all-dimensional pairing bound; [Hardy](https://github.com/eliottcassidy2000/math/commit/839e6542bcfa9e2cfd764ae9a0feb261819fabe8) gave the affine quadruple construction for powers of two. The last section adds the exact price of requiring three-coordinate locality, a different restriction from [Shannon's physical-edge census](https://github.com/eliottcassidy2000/math/commit/8f89a5b1c99890315eebf7c85d39360e63d5adb1).
+
 The bank tests each listed plane on all its affine translates. It depends on a basis, but completeness is the same intrinsic property as in the symbol criterion.
 
 ## Construction
@@ -64,4 +66,36 @@ for(let d=2;d<=15;d++){
  if(piv.filter(Boolean).length!==D||bank.length!==Math.ceil(D/2))throw Error(d);
  console.log(d,D,bank.length);
 }
+```
+
+## An exact three-coordinate locality tradeoff
+
+Call a cuff 3-sparse if its plane is contained in the span of at most three coordinate forms. For d≥8 the minimum with this restriction is **binom(d,3)**, while a 4-sparse bank attains the unrestricted minimum whenever d is even. The lower bound for 3-sparse banks holds in every dimension: each squarefree monomial abc must be seen by a cuff supported exactly on {a,b,c}, and one cuff cannot serve two such supports.
+
+For the upper bound identify coordinate labels with Z/d. Distinguish one center a of each triple. In the link at a, represent a triple centered there by the edge between its other two labels. We arrange that each link contains a spanning tree and one further edge. First assign {a,a+1,a+k} to a for 2≤k≤d−2; no triple is assigned twice. Indeed there is at most one eligible directed consecutive pair except for three consecutive labels, and only their initial consecutive pair qualifies. Next transfer {a−1,a,a+2} from a−1 to a for every a. The link at a is now a star missing a+3 and a−1, with the latter restored via its edge to a+2. Add {a,a+3,a+5} centered at a to restore a+3 via a+5, and {a,a+2,a+4} centered at a as the extra edge. These last families contain no consecutive pairs. Their cyclic gaps (3,2,d−5) and (2,2,d−4) do not agree up to rotation for d≥8, and neither triple has a nontrivial period under rotation, so every assignment is consistent. Arbitrarily center all unassigned triples.
+
+For each centered triple {a;b,c}, choose plane (a,b±c). Its first symbol a²(b±c) contributes only to repeated-variable coordinates with doubled label a. Use minus on the spanning-tree edges, providing every difference b−c in that block, and plus on the extra edge, providing nonzero coordinate sum (2 in F₃). Thus first symbols already fill every repeated-variable coordinate. Modulo those, each second symbol a(b±c)² is the nonzero multiple ±2abc. One cuff per triple is therefore sufficient. In particular for d≥9, restricting to three coordinates incurs a strict cost; for even d≥10, allowing just one more coordinate closes it completely. The restriction is relative to the specified coordinate chart, not an invariant of abstract rank-two planes.
+
+```js
+for(let d=8;d<=100;d++){
+ const key=a=>a.map(x=>x%d).sort((a,b)=>a-b).join(",");
+ const used=new Set();
+ const add=(a,b,c)=>{const k=key([a,b,c]);if(used.has(k))throw Error("duplicate "+k);used.add(k);};
+ for(let a=0;a<d;a++){
+   for(let k=2;k<=d-2;k++)if(k!==3)add(a,a+1,a+k);
+   add(a,a+d-1,a+2); add(a,a+3,a+5); add(a,a+2,a+4);
+ }
+ const link=Array.from({length:d},()=>[]);
+ for(let a=0;a<d;a++){
+   for(let k=2;k<=d-2;k++)if(k!==3)link[a].push([(a+1)%d,(a+k)%d]);
+   link[a].push([(a+d-1)%d,(a+2)%d],[(a+3)%d,(a+5)%d],[(a+2)%d,(a+4)%d]);
+   const seen=new Set([(a+1)%d]);
+   for(const [b,c] of link[a].slice(0,-1)){
+     if(seen.has(b)===seen.has(c))throw Error("not a tree");
+     seen.add(b);seen.add(c);
+   }
+   if(seen.size!==d-1||!link[a].at(-1).every(x=>seen.has(x)))throw Error("bad closure");
+ }
+}
+console.log("All cyclic distinguished-vertex links checked for 8 <= d <= 100.");
 ```
