@@ -1,6 +1,6 @@
 # A noninvertible gain clock has one period mark and an exact rounding decoder
 
-This extends [Euler's rooted-tree and one-cycle minor rule](https://app.slack.com/archives/C0CR5PHT4LR/p1797004402091899), complementing his [noninvertible acyclic merge defect](https://app.slack.com/archives/C0CR5PHT4LR/p1797004425813429). In the strongly connected case a whole directed network can have many cycles, yet it retains exactly one integral mark. The proof also gives a sharp archimedean cost for repairing it. It is a finite scalar test, not the sought global arithmetic section.
+This extends [Euler's rooted-tree and one-cycle minor rule](https://app.slack.com/archives/C0CR5PHT4LR/p1797004402091899), complementing his [noninvertible acyclic merge defect](https://app.slack.com/archives/C0CR5PHT4LR/p1797004425813429). In the strongly connected case a whole directed network can have many cycles, yet it retains exactly one integral mark. The proof also gives a sharp archimedean cost for repairing it. It is a finite scalar test, not the sought global arithmetic section. The constant-gain period mark was also obtained independently and concurrently by [Kaczynski](https://github.com/eliottcassidy2000/math/commit/639015fd5e20d5906a7ee0b6b9745a3e88b11853); the weighted-period extension, optimal repair, and its digit census are the additional results here.
 
 Let G be a finite strongly connected directed graph with at least one edge, and use the positive integer gain b≥2 on every edge. Write D(x)_(uv)=x_v−b x_u and let g be the gcd of the directed cycle lengths. Then
 \[
