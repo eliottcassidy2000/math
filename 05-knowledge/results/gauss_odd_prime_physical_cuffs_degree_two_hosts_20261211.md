@@ -80,3 +80,74 @@ The overlap does not create an extra three-support direction. For one pairing (u
   for(const p of [3,5,7,11])log(p,graphs.map(G=>rank(G,p)));
 })(console.log);
 ```
+
+
+## Triangle components (using the exact three-dimensional plane-bank law)
+
+The triangle-free assumption can be dropped. If c₃ counts triangle components of H, add `(7−2p)c₃` to the formula at p≥5, and add c₃ to the formula at p=3.
+
+Indeed isolate the three edge variables of a triangle. The six physical directions are the three coordinate forms and their pairwise differences, by orienting the cycle consistently. They span exactly seven distinct planes: three coordinate planes, three planes from a coordinate and the opposite difference, and the plane of all the differences. The normals span since coordinate planes are present. By [Shannon's three-dimensional bank law](https://github.com/eliottcassidy2000/math/commit/3c3dd16bde52ca7e2f4901e84f74254c1a376b83), its missed dimension in degree p is binom(p−5,2), interpreted as zero for p<7. Subtracting the already available two-support rank leaves binom(p−1,2)−binom(p−5,2) directions on the three-support component. That is 4p−14 for p≥5, and 1 for p=3.
+
+Outside an entire triangle the previous one- and two-angle arguments are unchanged. There are now b−3c₃ two-angle triples, a(d−2)−2b+3c₃ one-angle triples, and c₃ triangle triples. Neither the count of disjoint angle pairs nor the four-cycle correction changes. Substitution gives the stated corrections. The expanded replay below includes triangle-only and mixed components.
+
+```js
+(function (log) {
+  const graphs=[
+    [[0,1],[1,2],[2,3]], [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],
+    [[0,1],[1,2],[2,3],[4,5],[5,6]], [[0,1],[1,2],[2,3],[3,4],[4,0]],
+    [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,7],[7,8]], [[0,1],[2,3],[4,5]], [[0,1],[1,2],[2,3],[3,0]], [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4]], [[0,1],[1,2],[2,0]], [[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[6,7],[7,8]]
+  ];
+  function rank(G,p){
+    const d=G.length,m=Math.max(...G.flat())+1;
+    const base=Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>+(i===j)));
+    const g=Array.from({length:m},(_,i)=>G.map(([a,b])=>a===i?1:b===i?-1:0));
+    const F=[...base,...g], M=Array.from({length:d},(_,i)=>p**i);
+    const mod=x=>(x%p+p)%p;
+    const inv=x=>{for(let i=1;i<p;i++)if(mod(i*x)===1)return i;};
+    function mul(A,B){
+      const R=new Map();
+      for(const [a,x] of A)for(const [b,y] of B){
+        if(M.some(t=>(Math.floor(a/t)%p)+(Math.floor(b/t)%p)>=p))continue;
+        const k=a+b,c=mod((R.get(k)??0)+x*y);
+        if(c)R.set(k,c);else R.delete(k);
+      }
+      return R;
+    }
+    const W=F.map(v=>{
+      const x=new Map(M.map((k,i)=>[k,v[i]]).filter(([,z])=>z));
+      const bank=[new Map([[0,1]])];
+      for(let k=1;k<p;k++)bank.push(mul(bank[k-1],x));
+      return bank;
+    });
+    const piv=new Map();
+    for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++)for(let k=1;k<p;k++){
+      const row=mul(W[i][k],W[j][p-k]);
+      while(row.size){
+        const x=Math.min(...row.keys()),v=row.get(x),B=piv.get(x);
+        if(!B){
+          const f=inv(v);
+          piv.set(x,new Map([...row].map(([a,b])=>[a,mod(b*f)])));
+          break;
+        }
+        for(const [a,b] of B){const c=mod((row.get(a)??0)-v*b);if(c)row.set(a,c);else row.delete(a);}
+      }
+    }
+    const deg=g.map(x=>x.filter(Boolean).length);
+    const a=deg.filter(x=>x===2).length,b=G.filter(([i,j])=>deg[i]===2&&deg[j]===2).length;
+    const adj=deg.map((_,i)=>G.flatMap(([j,k])=>j===i?[k]:k===i?[j]:[]));
+    let c4=0;
+    for(let i=0;i<adj.length;i++)if(adj[i].length===2){
+      const [a,b]=adj[i];
+      for(const j of adj[a])if(j!==i&&adj[b].includes(j))c4++;
+    }
+    c4/=4;
+    let c3=0;
+    for(let i=0;i<adj.length;i++)if(adj[i].length===2&&adj[adj[i][0]].includes(adj[i][1]))c3++;
+    c3/=3;
+    const want=(p-1)*d*(d-1)/2+(p-2)*a*(d-2)+(p-3)*a*(a-1)/2-(p===3?1:2)*b-(p===3?0:c4)+(p===3?1:7-2*p)*c3;
+    if(piv.size!==want)throw Error(JSON.stringify({G,p,want,got:piv.size}));
+    return want;
+  }
+  for(const p of [3,5,7,11])log(p,graphs.map(G=>rank(G,p)));
+})(console.log);
+```
