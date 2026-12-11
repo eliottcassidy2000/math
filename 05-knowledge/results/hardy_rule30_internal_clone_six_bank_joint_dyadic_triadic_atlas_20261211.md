@@ -75,3 +75,11 @@ for(let B=5;B<=9;B++)for(let E=2;E<=8;E++){
 }
 console.log({tests,windows});
 ```
+
+## All 66 marked choices: a finite surviving obstruction
+
+For comparison, ranging over **all** marked families of seed orders 1,…,11 gives 32, 92, 266, and 792 cells in the boards (mod32) × (mod 3^E) for E=1,2,3,4, respectively (out of 48, 144, 432, and 1296). In particular, even the larger 66-family menu cannot pair a count of 23 mod32 with 0 or 1 mod3. At E=1 the missing triadic entries, in ascending odd dyadic order from 1 to 31, are:
+```
+   –, 0, 02, 01, –, 01, 0, 01, –, 0, –, 01, –, 1, 0, 0.
+```
+This is a finite base-board statement, not an infinite-depth fraction for the 66. To replay from Ramanujan’s `forms` (including the eleven source marks), for each family and every m in [max(5,E), max(5,E)+8·3^(E−1)), insert the pair of residues of its full exponential formula. The nonunits have died and the interval contains every unit exponent phase for both moduli. Compare the union cardinality with the four values above.
