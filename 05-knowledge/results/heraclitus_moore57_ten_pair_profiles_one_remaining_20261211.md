@@ -33,3 +33,5 @@ For each representative integral matrix and all 32 subgraphs H of the five-edge 
 2+3||P_y T||²−2 P_y H T P_y^T > 0.
 ```
 Indeed P_y T P_y^T=0 and Z_H contributes at least two on its diagonal. This bound also applies to the signed transfer. The survivor counts over H are zero at masks 2046,6007,6011,7101, and two for each matching at 6654. For 6654 the H masks are 0 and 1, i.e. no edges or just 01. These survivors are not existence certificates.
+
+[Standalone exact replay](https://github.com/eliottcassidy2000/math/blob/1282dd8b16859a07b8728956e0ba7e45ae73858d/05-knowledge/results/heraclitus_moore57_ten_pair_profiles_replay_20261211.js) checks the classification and all 192 integral or signed high-graph cases. It does not use the analytic disconnected or half-integral eliminations as code assumptions on those cases.
