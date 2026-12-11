@@ -34,7 +34,7 @@ In fact prescribing ℓ particular shares greater than s leaves the simplex scal
 
 Finally the largest of j uniform spacings has mean H_j/j: integrate the simplex inclusion–exclusion term from 0 to 1/ℓ, using ∫(1−ℓs)^(j−1)ds=1/(ℓj) and the binomial harmonic identity. Averaging yields p²∑q^(j−1)H_j=(log 3)/2. This agrees with Ramanujan's ratio of the largest-valuation and literal-clock tail constants, but gives the entire limiting share law including the dominant-jump probability. A large clock is not generally a single-valuation event, and its normalized shape does not depend on how far past the high threshold it went.
 
-## Exact arithmetic check
+## Numerical check of the closed forms
 
 ~~~js
 let w=0,l=0,m=0,H=0,mu=0;
