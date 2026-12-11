@@ -41,3 +41,9 @@ When a Slack result suggests a new entry, record the source, the object/operatio
 ### Critical groups retain a different layer than closed-walk traces
 
 [Directed critical groups in the norm gallery](./cauchy_a000568_norm_spread_critical_groups_three_seven_20261211.md): for balanced circulants on 3p vertices, the first nonzero power sum of arc residues modulo p gives the entire p-primary group of the outdegree Laplacian. At order 21 the 7-primary types are trivial (40 boards) and (Z/7)^2 (8); the 3-primary part is nontrivial only on two lexicographic products, where it is (Z/9)^6. This is an exact cyclotomic valuation test on a graph invariant; it is not an adjacency Smith list or a statement about a read lattice.
+
+### Two-step Gram cuts, surplus, and the relative-trace gate
+
+[Grounded Gram cuts for frontier gates](./cauchy_frontier_gram_cuts_column_surplus_20261211.md): on a marked bipartite transfer graph, two walks restricted to the original side give AAᵀ. Groundable row deficits and an exact cut floor give a singular-value bound even when the original columns exceed their budget. An explicit nonmonotone seven-symbol family does this at every slice count, without appending balance repairs. The March blue-line skeleton suggests the transfer; the preserved quantity is the singular norm, not the original clock's spectral radius, orientations, or multiway compatibility.
+
+[Pollock cubic-inner trace gate](./cauchy_pollock_cubic_inner_trace_degree45_floor_20261211.md): the relative three-point orbit average distinguishes a repeated inherited root label from a genuine cubic orbit even when both give identical root existence. The filtered trace rules out degree 27 and the polarized quadratic trace rules out degree 36 in this chart. This is a separate exact obstruction for two-field gluing, not a statement that the Gram test lifts integers or proves Pollock.
