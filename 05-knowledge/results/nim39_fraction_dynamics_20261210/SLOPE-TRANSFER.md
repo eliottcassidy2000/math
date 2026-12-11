@@ -32,3 +32,20 @@ The row file is a reproducible intermediate and grows with the chosen width. An 
 | 12 | 512 | 490,434,879,042,123 / 56,284,867,809,247,232 | 0.570211809 |
 
 Already the 11-bit transfer exponent exceeds the scalar 12-bit exponent $0.537122055\ldots$. Thus extra precision and retaining the slope give measurably different gains. These certificates bound all sections, including the four different sections that occur above a single successful plane.
+
+## A four-corner transfer retains exactly the Hölder weights
+
+**PROVED.** For positive slope weights $v$, put $w_m=v([a3^m])^{1/4}$. For each section $F(x)=Q_h(ax+b)$ define $w(x)=w_{\mathrm{wt}(F(x))}$ and
+$$
+   (Uv)(a)=\max_b\ N^{-3}\sum_{d,s}
+       \left(\sum_{x:F(x)\oplus F(x\oplus d)=s} w(x)w(x\oplus d)\right)^2 .
+$$
+Expanding each squared bucket sums the product of the four corner weights over exactly the successful ordered triples. Thus $U$ keeps the geometric mean in the four-section Hölder bound. It is monotone and positively homogeneous and $U(v)\le R(v)$ by arithmetic-geometric means. The argument above gives an all-precision bound $(\max v/\min v)\,\rho^{\lfloor H/h\rfloor}$ whenever $U(v)\le\rho v$. If $U(v)\ge\lambda v$ as well, then every positive-vector certificate at this width has factor at least $\lambda$. Indeed for a candidate $z>0$ with $U(z)\le\sigma z$, bound $v$ above by a multiple of $z$ and iterate, obtaining $\lambda^n v\le C\sigma^n z$. This lower bound concerns the transfer method; it is not a lower bound on native plane counts.
+
+To certify a width, choose the fourth roots of the weights to be positive integers. The earlier row counts give exact arithmetic-mean upper bounds for every intercept. Selected intercepts with high bounds are then evaluated using the squared-bucket formula. For each slope take the largest of the selected exact scores and the arithmetic upper bounds for **all** unselected intercepts. The largest resulting ratio across slopes is a rigorous upper certificate. The smallest of the per-slope largest *evaluated* ratios gives a lower certificate. Floating-point policy iteration selects weights and offsets; the two comparisons are exact integers, independent of that choice. The small replay compares the squared buckets with explicit enumeration of every ordered triple using nonconstant weights.
+
+    c++ -O3 -std=c++17 05-knowledge/results/nim39_fraction_dynamics_20261210/section_search.cpp -o /tmp/nim39-corners
+    /tmp/nim39-corners --slope-rows 5 /tmp/nim39-corner-small.dat
+    python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/corner_bound.py 5 /tmp/nim39-corner-small.dat /tmp/nim39-corners --verify-small
+    /tmp/nim39-corners --slope-rows 12 /tmp/nim39-corner-large.dat
+    python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/corner_bound.py 12 /tmp/nim39-corner-large.dat /tmp/nim39-corners

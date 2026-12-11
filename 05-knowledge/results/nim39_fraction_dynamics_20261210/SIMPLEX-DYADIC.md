@@ -55,6 +55,18 @@ $$
 $$
 The fifth rank 2 makes the full sum exactly uniform at every dyadic precision. Even the base ranks $2,3,6$ already have this property. The first integer hole 61 therefore has the same normalized dyadic count as every represented target. Five independent tetrahedral summands have law $(31U_0+U_2)/32$. The known dyadic laws of the dodecahedral and icosahedral atoms agree with the tetrahedral law, so any replacements by these two solids preserve the same five-term dyadic factor. The octahedral atom instead makes the result uniform. Integer size and diameter constraints carry additional information. [Four noncube Platonic families, §4](../lagrange_pollock_binary_platonic_node_densities_20261210.md) · [Center-free diameter bound for five tetrahedral indices](../cauchy_pollock_intrinsic_diameter_gap_five_elevenths_20261211.md)
 
+**PROVED for all five Platonic shapes.** For a sum containing $u\ge1$ atoms chosen from the tetrahedral, icosahedral and dodecahedral families and $c\ge1$ cubes, with all inputs independent, set $m=u+c$. At every precision $h\ge2$ its normalized density $2^h\Pr[\mathrm{sum}\equiv n\pmod{2^h}]$ is
+$$
+1+2^{1-m}\cos(\pi n/2).
+$$
+Indeed the first $u$ terms give $(1-2^{-u})U_0+2^{-u}U_2$. In the $U_2$ component only the sum of cubes modulo 4 matters. One cube has probabilities $(1/2,1/4,0,1/4)$ there, so the three nontrivial Fourier coefficients at frequencies $1,2,3$ are $1/2,0,1/2$. Taking the $c$th powers and inverting gives the formula. An independent octahedral summand makes every target uniform. With $c=0$ and $u\ge1$ the law is $(1-2^{-u})U_0+2^{-u}U_2$ at all depths.
+
+Pure sums of $c\ge1$ cubes have a different exact recursion. If $\nu_c$ denotes their law, $V$ is uniform on the odd coset and $[8]$ means multiplication by eight, then
+$$
+\nu_c=\tfrac12 V+(\tfrac12-2^{-c})U_1+2^{-c}[8]_*\nu_c.
+$$
+Cubing permutes the odd classes at all depths, since $x^3-y^3$ has the same valuation as $x-y$ for odd $x,y$. Conditional on any parity pattern containing an odd input, one uniform odd cube makes the sum uniform on its prescribed parity coset. The all-even input pattern gives the last summand. Thus two cubes cover every dyadic residue and one cube misses 2 modulo 4. The scaling recursion also determines every finite-precision count of pure cube sums.
+
 **FINITE-EXACT.** Under a common index $n$, $S_d(n)$ is odd exactly when $(n-1)\mathbin{\&}d=0$, by the binary factorial formula or Lucas' theorem. Since $18=16+2$ and $36=32+4$ have disjoint supports, their parities are independent even on one clock. The chance that their sum is odd is $3/8$ in both experiments. At modulus 4 the probability vectors, ordered by residue $0,1,2,3$, are
 $$
 \tfrac1{32}(13,6,7,6)\quad\text{(common index)},\qquad
@@ -78,4 +90,4 @@ F(\mathbf x)=\prod_i\Delta_i^2 f_{d_i}(x_i)=\prod_i f_{d_i-2}(x_i).
 $$
 The span of all coordinate differences of $F$ is the tensor product of the five single-coordinate chains. Sending $z_1^{e_1}\cdots z_5^{e_5}$ to $(\Delta_1^{e_1}\cdots\Delta_5^{e_5})F$ identifies multiplication by $\sum_i z_i$ in the monomial box with $L$ on this span. The caps $0,1,4,16,34$ have disjoint bits and sum to 55, so the top multinomial coefficient is odd. Hence $L^{55}F=1$ identically and $L^{56}F=0$. On the additive parity observable $A(\mathbf x)=\sum_i f_{d_i}(x_i)$ instead, every positive difference order acts one coordinate at a time. Here $L^{36}A=1$, the unique largest rank contributes, and $L^{37}A=0$. This gives two testable outputs on the actual simplex functions and specifies how to recover the full Jordan model. [Jordan decomposition and Nimbers](SOCLE.md)
 
-**Replay.** Run `python3 simplex_dyadic.py` in this directory. It compares (1) to complete-period integer counts, checks independent convolutions and the tied pair, and exhausts the polygonal budget test at specified finite depths.
+**Replay.** Run `python3 simplex_dyadic.py` in this directory. It compares (1) to complete-period integer counts, checks independent convolutions, all five Platonic shapes and the tied pair, and exhausts the polygonal budget test at specified finite depths.

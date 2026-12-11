@@ -312,6 +312,7 @@ AK marked_key(const Shape &a, const Shape &b, int t) {
 unordered_map<AK, bool, AHash> memo;
 long long queries[11]{};
 int top_t = 0;
+int root_hint = unused;
 bool solve(const Shape &, int, const Shape &);
 bool core_solve(const Shape &a, int t, const Shape &B) {
   queries[t]++;
@@ -373,10 +374,19 @@ bool core_solve(const Shape &a, int t, const Shape &B) {
   if (live_kids.size() <= 1 &&
       (live_kids.empty() || live_kids.front()->x != PASS))
     return false;
-  for (int j = 0; j < min(2, int(live_kids.size())); j++) {
-    int probe = live_kids[j]->x;
-    if (probe == PASS)
-      continue;
+  Shape probes;
+  for (int j = 0; j < min(2, int(live_kids.size())); j++)
+    if (live_kids[j]->x != PASS)
+      probes.push_back(live_kids[j]->x);
+  if (t == top_t && t >= 8 && B.empty()) {
+    set<Key> seen;
+    for (int v : probes)
+      seen.insert(marked_key(a, {v}, t).b);
+    for (int v : far_neighborhood(a, 1))
+      if (seen.insert(marked_key(a, {v}, t).b).second)
+        probes.push_back(v);
+  }
+  for (int probe : probes) {
     Shape more = B;
     more.push_back(probe);
     bool survives = false;
@@ -385,8 +395,11 @@ bool core_solve(const Shape &a, int t, const Shape &B) {
         survives = true;
         break;
       }
-    if (!survives)
+    if (!survives) {
+      if (t == top_t && B.empty())
+        root_hint = probe;
       return false;
+    }
   }
   // A preliminary Breaker cell works only if it defeats every viable Maker
   // response.
@@ -414,6 +427,8 @@ bool core_solve(const Shape &a, int t, const Shape &B) {
     if (fails.empty())
       return true;
   }
+  if (t == top_t && B.empty() && !fails.empty())
+    root_hint = fails[0];
   return false;
 }
 bool solve(const Shape &a, int t, const Shape &input) {
@@ -506,7 +521,8 @@ int opening_run(int argc, char **argv) {
       {3, {{4, 2}, {5, 28}, {6, 297}, {7, 3614}}},
       {4, {{4, 7}, {5, 152}, {6, 13145}}},
       {5, {{4, 28}, {5, 687}}},
-      {6, {{3, 1}, {4, 159}}}};
+      {6, {{3, 1}, {4, 159}}},
+      {7, {{3, 6}}}};
   for (auto &[t, wanted] : known) {
     if (t >= top_t)
       continue;
@@ -550,6 +566,7 @@ int opening_run(int argc, char **argv) {
   }
   set<Shape> wins;
   for (auto &a : pool) {
+    root_hint = unused;
     if (move_cache.size() + support_cache.size() > 160000) {
       move_cache.clear();
       support_cache.clear();
@@ -581,7 +598,7 @@ int opening_run(int argc, char **argv) {
     if (solve(a, top_t, {}))
       wins.insert(a);
     else if (top_t >= 8 && (top_t == 9 || argc > pos + 2)) {
-      int b = first_defender(a, top_t);
+      int b = root_hint == unused ? first_defender(a, top_t) : root_hint;
       cout << "defend";
       for (int x : a)
         cout << " " << x;

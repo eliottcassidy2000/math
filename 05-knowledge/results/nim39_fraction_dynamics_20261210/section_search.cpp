@@ -205,15 +205,69 @@ int slope_rows(int h, const fs::path& output) {
     return 0;
 }
 
+// Weighted four-corner energy for selected sections. Integer weights are fourth roots.
+int weighted_rows(int h, const fs::path& requests) {
+    if (h < 3 || h > 13) throw std::runtime_error("weighted rows require depth 3 through 13");
+    const int n = 1 << h;
+    const auto code = parity_table(h);
+    std::ifstream input(requests);
+    if (!input) throw std::runtime_error("cannot open weighted rows");
+    std::vector<int> section(n);
+    std::vector<Count> bucket(n), weight(n), by_popcount(h+1);
+    int a, b;
+    while (input >> a) {
+        if (!(input >> b) || a < 1 || a >= n/4 || !(a&1) || b < 0 || b >= n/4)
+            throw std::runtime_error("invalid weighted section");
+        for (auto& w : by_popcount)
+            if (!(input >> w) || w == 0 || w > 100000)
+                throw std::runtime_error("invalid fourth-root weight");
+        for (int x = 0; x < n; ++x) {
+            section[x] = code[(a*x+b) & (n-1)];
+            weight[x] = by_popcount[__builtin_popcount(static_cast<unsigned>(section[x]))];
+        }
+        unsigned __int128 total = 0;
+        for (int d = 0; d < n; ++d) {
+            // The difference has the same valuation as d. Compact the output buckets.
+            const int shift = d ? __builtin_ctz(static_cast<unsigned>(d))+1 : h;
+            std::fill_n(bucket.begin(), n >> shift, 0);
+            if (!d) {
+                for (Count w : weight) bucket[0] += w*w;
+            } else {
+                const int bit = d & -d;
+                for (int base = 0; base < n; base += 2*bit) {
+                    for (int x = base; x < base+bit; ++x) {
+                        const int y = x ^ d;
+                        bucket[(section[x]^section[y]) >> shift] += 2*weight[x]*weight[y];
+                    }
+                }
+            }
+            for (int j = 0; j < (n >> shift); ++j)
+                total += static_cast<unsigned __int128>(bucket[j])*bucket[j];
+        }
+        // At the accepted precisions, total <= n^3 * 100000^4 fits in 128 bits.
+        std::string decimal;
+        do {
+            decimal.push_back(static_cast<char>('0' + total%10));
+            total /= 10;
+        } while (total);
+        std::reverse(decimal.begin(), decimal.end());
+        std::cout << a << ' ' << b << ' ' << decimal << '\n';
+    }
+    if (!input.eof()) throw std::runtime_error("invalid weighted request file");
+    return 0;
+}
+
 int main(int argc, char** argv) {
     if (argc != 4 && argc != 5) {
         std::cerr << "usage: section_search FIRST_DEPTH LAST_DEPTH CHECKPOINT_DIRECTORY [WALL_SECONDS]\n"
                      "       section_search --ordinary|--strata FIRST_DEPTH LAST_DEPTH\n"
-                     "       section_search --slope-rows DEPTH OUTPUT\n";
+                     "       section_search --slope-rows DEPTH OUTPUT\n"
+                     "       section_search --weighted DEPTH REQUESTS\n";
         return 2;
     }
     try {
         const std::string mode = argv[1];
+        if (argc == 4 && mode == "--weighted") return weighted_rows(std::stoi(argv[2]), argv[3]);
         if (argc == 4 && mode == "--slope-rows") return slope_rows(std::stoi(argv[2]), argv[3]);
         if (argc == 4 && (mode == "--ordinary" || mode == "--strata")) {
             const int first = std::stoi(argv[2]);

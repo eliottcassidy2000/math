@@ -269,9 +269,72 @@ def diagonal_probes():
     assert not transversals(supports,4) and transversals(supports,5) == optimal
     print('Five fixed probes for diagonal Snaky', len(supports), 'obstructions,',len(optimal),'optimal sets')
 
+def adaptive_diagonal():
+    def target(w):
+        return '1111' in f'{w:08b}'
+
+    @cache
+    def depth(words):
+        if len({target(w) for w in words}) <= 1:
+            return 0
+        options = []
+        for i in range(1,7):
+            groups = [tuple(w for w in words if (w>>i)&1 == b) for b in (0,1)]
+            if all(groups):
+                options.append(1 + max(depth(g) for g in groups))
+        return min(options)
+
+    rows = []
+    for a,b in [(0,0),(0,1),(1,1)]:
+        rows.append([depth(tuple(w for w in range(256) if
+                    (w & 1, w >> 7, (w & 126).bit_count()) == (a,b,k))) for k in range(7)])
+    assert rows == [[0,0,0,0,3,2,0],[0,0,0,3,3,1,0],[0,0,0,3,3,0,0]]
+    center = 0x179cd96798a6fbef
+    differences = (0x00000a1d12030600,0x00000c12120c0000,0x000060a0c00c1418,
+                   0x0000304848300000,0x184484c028300000)
+    def scans(v):
+        return line_totals({divmod(i,8):1 for i in range(64) if v>>i & 1})
+    def read(v):
+        return sum(((v>>(9*i))&1)<<i for i in range(8))
+    assert read(center) == 15 and center.bit_count()==39
+    for d in differences:
+        q = center ^ d
+        assert q.bit_count()==39 and scans(q)==scans(center) and not target(read(q))
+    assert all(any(not (d & ((1<<i)|(1<<j))) for d in differences)
+               for i,j in combinations(range(64),2))
+    print('Adaptive diagonal Snaky cost', max(map(max, rows)), 'in one common scan fiber')
+
+    def least_batch(words):
+        yes = [w for w in words if target(w)]
+        no = [w for w in words if not target(w)]
+        for size in range(7):
+            for positions in combinations(range(1,7),size):
+                mask = sum(1<<i for i in positions)
+                if {w&mask for w in yes}.isdisjoint({w&mask for w in no}):
+                    return size
+        raise AssertionError('the complete interior distinguishes all words')
+    batch = [[least_batch(tuple(w for w in range(256) if
+              (w & 1, w >> 7, (w & 126).bit_count()) == (a,b,k))) for k in range(7)]
+             for a,b in [(0,0),(0,1),(1,1)]]
+    assert batch == [[0,0,0,0,4,2,0],[0,0,0,3,4,1,0],[0,0,0,3,4,0,0]]
+    fiber = [int(s,16) for s in (
+        '17d2da738ca5fdef','17d4d96798a6fbef','17d4d96b8ab4f7ef','17d4e92fd096fbef',
+        '17d4f12f8af0dfef','17d8abe51ce2dff7','17d8cb7986b4f7ef','1bcad97586b4f7ef',
+        '279af2d31cc5fdef','279af2d515ccfbef','279cf1cb1ad4f7ef','2b9ad5f10ed4f7ef')]
+    assert all(q.bit_count()==39 and scans(q)==scans(fiber[0]) for q in fiber)
+    yes = [w for w in fiber if target(read(w))]
+    no = [w for w in fiber if not target(read(w))]
+    assert (len(yes),len(no)) == (5,7)
+    for i,j,k in combinations(range(64),3):
+        mask = (1<<i)|(1<<j)|(1<<k)
+        assert {w&mask for w in yes} & {w&mask for w in no}
+    print('Scan-dependent one-batch cost',max(map(max,batch)),'on a twelve-board common fiber')
+
+
 if __name__ == "__main__":
     diagonal_observer()
     diagonal_probes()
+    adaptive_diagonal()
     check_board()
     check_time_samples()
     check_game()

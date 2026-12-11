@@ -140,6 +140,19 @@ The opening replay uses the exact version of the same neighborhood test. Let $N$
 
 The opening implementation packs a row and column at stride 128. Initial six- and seven-turn candidate spans are at most 19 and 20. At eight or nine turns the first completed three-stone successor uses all old stones and has span at most 20, including the starting coordinate. Subsequent extension bounds at seven, six, five and four turns are respectively 11, 8, 8 and 8. The first two are the singleton reductions; at five turns a newly used cell in a connected four-turn core has an adjacent old cell at the distance-eight threshold, and the three-turn catalogue has diameter at most eight. If a smaller core is already present, its live target cells at these late steps lie within four of an old cell. Final residuals extend at most four more. Thus the column span of each continuation through the three-turn test is at most $20+11+8+8+8+4=59$, below the signed half-stride 64. Each carried block is retained only if it belongs to a continuation of the current node.
 
+**FINITE-EXACT seven-turn census.** Checking all 72 corrected deletion seeds gives exactly six inclusion-minimal winners with at most three old stones, all triples. With coordinates in row, column order the six representatives are
+
+```text
+(0,0) (0,1) (0,2)       (0,0) (0,1) (1,0)       (0,0) (0,1) (1,2)
+(0,0) (0,1) (2,0)       (0,0) (0,1) (2,2)       (0,0) (1,2) (2,1)
+```
+
+The two seed pairs generate respectively 360 and 379 candidate triples before merging; the other 70 seeds are direct triple deletions. A pair of old stones permits a **Maker-first** eight-move win exactly when its displacement, up to square symmetry, is $(0,1),(0,2),(1,1),(1,2)$ or $(2,2)$, because one placement must reach a three-stone core. Only the first two axial pairs could already extend to the straight six-turn core at seven moves. For a **Breaker-first** eight-move census one must still carry the new first block. The five displacements are its entire candidate domain.
+
+```sh
+/tmp/math-snaky-ten --opening 7 /tmp/math-snaky-three-turn.txt /tmp/math-snaky-four-turn.txt /tmp/math-snaky-five-turn.txt /tmp/math-snaky-six-turn.txt 0 -1 > /tmp/math-snaky-seven-turn.txt
+```
+
 ## A line side test: four more placements
 
 **PROVED.** Give Maker every lattice point of any oblique straight line in advance, let Maker move first, and allow four more placements. Breaker prevents Snaky. This holds for infinitely many original stones and every real line distinct from a horizontal or vertical line. An oblique line intersects each of Snaky's two parallel rows or columns at most once. Thus a completing copy must contain two old line points and all four new stones. Its two old points force its line direction, up to square symmetry, to be $(m,1)$ with $m=1,2,3,4$. Lines containing fewer than two lattice points are already excluded by the same condition.

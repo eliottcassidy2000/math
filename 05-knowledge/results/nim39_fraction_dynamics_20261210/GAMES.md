@@ -101,3 +101,38 @@ There is a sharp size threshold for these two questions. Scans determine the dia
 For the lower bound direct the single-ghost exchanges from a positive diagonal entry to its negative one. Along a simple path from interior $a$ to $b$ choose any one of the signed translated ghosts realizing each edge and add them. The only diagonal entries of the sum are $+1$ at $a$ and $-1$ at $b$. Keep the sums with all entries in $\{-1,0,1\}$. For the 15 choices $a<b$ these give 222 support masks, distributed at sizes $8,12,14,16,18,20,22$ in counts $14,62,8,78,28,24,8$. For each of the 15 pairs one can choose an eight-bit word in which exchanging those two bits destroys its only four-run; the replay checks all 256 words. Put the other diagonal bits identically on the two signed supports and fill neutral off-diagonal positions to weight 39. Every one of the 222 supports therefore gives a pair of equal-scan boards with opposite outcomes, differing exactly on that support. The construction uses at most 11 occupied cells of either sign before padding.
 
 Any successful fixed probe set must intersect every one of those supports. The replay chooses a remaining support and branches on which of its cells a probe selects, removing all supports that cell hits. This exhausts all transversals up to the stated budget. There are none at budget four and exactly the six displayed sets at budget five. Thus even a weak binary question about the diagonal requires as many fixed cell probes as reconstructing its entire eight-bit pattern. The argument uses explicit board pairs rather than a dimension count for a nonlinear predicate. [Signed switch construction and exact transversal recursion](check_games.py)
+
+**PROVED adaptive optimum.** If a query may depend on the scans and on earlier answers, exactly **three** additional single-cell readings suffice in the worst case, even at fixed total weight 39. For the upper bound group the 256 diagonal masks by their endpoint values and interior weight, which the scans already give. On each group stop if the four-run answer is constant; otherwise try each still-varying interior coordinate, split on its two answers, and choose the coordinate minimizing the larger remaining depth. The depths in ascending interior weight $0,\ldots,6$ are
+
+| Endpoint bits up to reflection | Optimal depths using just those initial summaries |
+|---|---|
+| $00$ | $0,0,0,0,3,2,0$ |
+| $01$ | $0,0,0,3,3,1,0$ |
+| $11$ | $0,0,0,3,3,0,0$ |
+
+For a lower bound even with access to the *entire* four-line scan and to arbitrary off-diagonal probes, use row-major bit $8r+c$ and the weight-39 matrix `179cd96798a6fbef` in hexadecimal. Its diagonal has ones at $0,1,2,3$. XOR it separately with each of the following five masks:
+
+```text
+00000a1d12030600   00000c12120c0000   000060a0c00c1418
+0000304848300000   184484c028300000
+```
+
+All five resulting inputs have 39 ones and the same complete scan as the original. None has a four-run on its diagonal. For every pair of board cells at least one of the five masks is zero at both. On the original board a two-query adaptive strategy takes one branch, specifying at most two particular cells. One of the opposite boards gives the same initial scans and the same answer at both those cells, and therefore follows that same adaptive branch. This single common scan fiber proves the lower bound. [Decision tree and six explicit boards](check_games.py)
+
+**PROVED scan-dependent single-batch optimum.** If the scans are available before choosing the extra cells, but all those readings must be chosen together, the exact worst-case cost is **four**. For each endpoint/weight group as above enumerate subsets of interior positions and stop at the least size whose projected positive and negative words are disjoint. The three rows of batch sizes in the same order as the preceding table are $0,0,0,0,4,2,0$; $0,0,0,3,4,1,0$; and $0,0,0,3,4,0,0$. This supplies a four-query rule using only the three initial summaries.
+
+For necessity the following twelve row-major hexadecimal boards all have 39 ones and exactly the same complete four-direction scan:
+
+```text
+17d2da738ca5fdef  17d4d96798a6fbef  17d4d96b8ab4f7ef  17d4e92fd096fbef
+17d4f12f8af0dfef  17d8abe51ce2dff7  17d8cb7986b4f7ef  1bcad97586b4f7ef
+279af2d31cc5fdef  279af2d515ccfbef  279cf1cb1ad4f7ef  2b9ad5f10ed4f7ef
+```
+
+Five induce a diagonal four-run and seven do not. For each of the $\binom{64}{3}=41664$ three-cell masks the replay finds a common projected bit pattern between these two classes. The initial scan is shared, so whichever three-cell batch it selects fails on that fiber. The information orders consequently give costs **5, 4, 3** for probes fixed before the scan, a batch selected after the scan, and probes selected one at a time after the scan. Each lower bound permits all 64 board cells. [Three information orders and exact witnesses](check_games.py)
+
+### Product theorem for independent scans and their Nim XOR
+
+**PROVED.** Take $k$ independent weight-39 input boards, each with its own four line scans, and allow each additional query to name one cell of one board. To return the $k$ diagonal-preoccupancy outcomes, the exact costs in the three information orders above are $5k,4k,3k$. The same costs hold if only the **bitwise XOR** of the $k$ binary outcomes is requested. They also hold for the XOR of the full three-valued scores encoded as $0,1,2$, because each individual score-two predicate is already determined by that board's scans.
+
+For fixed probes every board must individually receive a resolving set, since keeping all other inputs fixed leaves that board's two possible answers distinguishable in the desired output. For a scan-dependent batch choose on each board the common scan of the twelve-board obstruction. Each factor then needs four probes in that batch. For sequential queries use $k$ copies of the common six-board adaptive obstruction. At any transcript the compatible inputs form a Cartesian product of local candidate sets. Associate to each local set its minimum remaining worst-case decision depth. When queried the adversary in that factor can give an answer lowering its local depth by at most one; all other local depths stay fixed. The sum starts at least $3k$ and must reach zero. For XOR, if one factor's outcome still varies, fixing all other factors makes the XOR vary, so even the aggregate requires this same stopping condition. Running the single-board upper rules independently proves matching upper bounds. This is a direct-product statement for locally probed boards with separately reported initial scans.

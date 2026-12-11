@@ -93,6 +93,49 @@ def check_tied_clock():
     print("tied and independent ranks 18, 36 first differ modulo 4")
 
 
+def check_platonic_counts():
+    for h in range(2, 7):
+        modulus = 2**h
+        period = 2 * modulus
+        functions = [
+            lambda n: comb(n + 2, 3),
+            lambda n: n * (5 * n * n - 5 * n + 2) // 2,
+            lambda n: n * (9 * n * n - 9 * n + 2) // 2,
+            lambda n: n * (2 * n * n + 1) // 3,
+            lambda n: n**3,
+        ]
+        shapes = []
+        for f in functions:
+            counts = Counter(f(n) % modulus for n in range(period))
+            shapes.append([Fraction(counts[t], period) for t in range(modulus)])
+        tetrahedral, icosahedral, dodecahedral, octahedral, cubes = shapes
+        assert tetrahedral == icosahedral == dodecahedral
+        assert set(octahedral) == {Fraction(1, modulus)}
+        for smooth_count in [1, 2, 3]:
+            law = residues(sum_profile((3,) * smooth_count), h)
+            for cube_count in [1, 2, 3]:
+                law = cyclic_convolution(law, cubes)
+                total = smooth_count + cube_count
+                expected = [(1 + Fraction([1, 0, -1, 0][r % 4], 2**(total - 1)))
+                            / modulus for r in range(modulus)]
+                assert law == expected
+
+        if h < 3:
+            continue
+        law = [Fraction(1)] + [Fraction(0)] * (modulus - 1)
+        scaled = law.copy()
+        scaled_cube_counts = Counter((8 * n**3) % modulus for n in range(modulus))
+        scaled_cube = [Fraction(scaled_cube_counts[r], modulus) for r in range(modulus)]
+        for count in range(1, 5):
+            law = cyclic_convolution(law, cubes)
+            scaled = cyclic_convolution(scaled, scaled_cube)
+            all_even = Fraction(1, 2**count)
+            expected = [(1 if r % 2 else 1 - 2 * all_even) / Fraction(modulus)
+                        + all_even * scaled[r] for r in range(modulus)]
+            assert law == expected
+    print("five Platonic shapes, nine mixed budgets and the pure-cube recursion")
+
+
 def check_polygonal_counts():
     for sides in range(3, 25):
         for precision in range(1, 8):
@@ -116,4 +159,5 @@ def check_polygonal_counts():
 if __name__ == "__main__":
     check_simplex_counts()
     check_tied_clock()
+    check_platonic_counts()
     check_polygonal_counts()
