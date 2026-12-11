@@ -31,7 +31,7 @@ The first possible zero at time \(m_0\) requires choosing exactly the same trans
 
 ## Which one-step optimizers are still best at two steps?
 
-Fix balanced sizes \(a,a+1\), with \(m\ge1\) copies of the rarer size and \(c=r-m\) common gaps. Restrict to the one-step optimizers, so no two rare gaps are adjacent. Let \(J\) count successive rare gaps with just **one** common gap between them in the cyclic order. Then the two-step expected gap product is strictly decreasing in \(J\), with all other terms fixed. In particular the best possible \(J\) is \(\max(0,3m-r)\).
+[Lagrange's concurrent two-step proof](https://github.com/eliottcassidy2000/math/commit/afcb1eb735a93d568d34906b3c641bd01d4a0623) gives a broader two-step ordering for balanced sizes. Here the matching expansion and boundary term give the full conditional distribution within the one-step optimum. Fix balanced sizes \(a,a+1\), with \(m\ge1\) copies of the rarer size and \(c=r-m\) common gaps. Restrict to the one-step optimizers, so no two rare gaps are adjacent. Let \(J\) count successive rare gaps with just **one** common gap between them in the cyclic order. Then the two-step expected gap product is strictly decreasing in \(J\), with all other terms fixed. In particular the best possible \(J\) is \(\max(0,3m-r)\).
 
 For \(a\ge2\) this is immediate from the matching expansion at \(t=2\). Its order-sensitive term normalized by \(F\) is
 \[
