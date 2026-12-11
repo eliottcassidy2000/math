@@ -2,7 +2,7 @@
 
 Given the product of two normalized positive linear-block rows, its factor graph leaves c active components, one sign per component modulo global reversal. A component-local sum probe chooses a set S of active components and applies one product of local linear functionals to the sum (all other components set to their constant term). Within each component a functional may use its constant and one marked coefficient of degree at most two. A probe supported on at most r>=2 components is a scalar assembled from coefficients of degree at most 2r.
 
-**Exact worst-case budget:** \(\lceil(c-1)/(r-1)\rceil\) such scalar probes recover the pair, and fewer cannot guarantee it even adaptively. The lower bound concerns probes confined to one group at a time; arbitrary radix-encoding of many different probes into one real number is not this model. A probe assembled from coefficients is likewise not necessarily one raw coefficient.
+**Exact worst-case budget (c>=1; c=0 needs no probes):** \(\lceil(c-1)/(r-1)\rceil\) such scalar probes recover the pair, and fewer cannot guarantee it even adaptively. The lower bound concerns probes confined to one group at a time; arbitrary radix-encoding of many different probes into one real number is not this model. A probe assembled from coefficients is likewise not necessarily one raw coefficient.
 
 ## A single group can recover all its relative signs
 
