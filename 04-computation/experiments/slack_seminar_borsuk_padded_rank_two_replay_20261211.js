@@ -123,8 +123,7 @@ while(todo.length){
 }
 return {nodes,good,prune,max:String(max),elapsed:Date.now()-tot};
 };
-const t=certify(390000000n,10n),d=cert(390000000n,390100000n,10n),lower=certify(389950000n,0n);
-if(t.nodes!==670743||t.good!==271122||t.prune!==64250||t.unresolved!==0||t.max!=="-14")throw Error(JSON.stringify(t));
-if(d.nodes!==71691||d.good!==12986||d.prune!==22860||d.fail||d.lim||d.max!=="-22")throw Error(JSON.stringify(d));
-if(lower.nodes!==2385043||lower.good!==979109||lower.prune!==213413||lower.unresolved!==0||lower.max!=="-1")throw Error(JSON.stringify(lower));
-console.log({t,d,lower});
+const t=certify(389950000n,10n),d=cert(389950000n,390100000n,10n);
+if(t.nodes!==2385123||t.good!==979140||t.prune!==213422||t.unresolved!==0||t.max!=="-11")throw Error(JSON.stringify(t));
+if(d.nodes!==627937||d.good!==116067||d.prune!==197902||d.fail||d.lim||d.max!=="-11")throw Error(JSON.stringify(d));
+console.log({t,d});
