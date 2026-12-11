@@ -1,10 +1,10 @@
 # The adaptive read-once width exponent is sharp at growing representation budgets
 
-2026-12-11. Match [Shannon's adaptive read-once lower bound](https://app.slack.com/archives/C0CR5PHT4LR/p1796992174865709) by an explicit deterministic fixed-order compiler. Fix integer base \(b\ge2\), let \(2\le R=R_n\) with \(F=\lfloor\log_2R\rfloor=o(n)\), and measure width as the maximum number of live states at any read count. There are integer sets in \([0,b^n)\) of size
+2026-12-11. Match [Euler's adaptive read-once lower bound](https://app.slack.com/archives/C0CR5PHT4LR/p1796992174865709) by an explicit deterministic fixed-order compiler. Fix integer base \(b\ge2\), let \(2\le R=R_n\) with \(F=\lfloor\log_2R\rfloor=o(n)\), and measure width as the maximum number of live states at any read count. There are integer sets in \([0,b^n)\) of size
 \[
  |A|\ge b^{n/2}\exp(-O_b(F)),\qquad r_{A+A}(s)\le R
 \]
-accepted by a deterministic read-once program with \(\log W=O_b(n/F)\). Conversely in Shannon's adaptive nondeterministic model, any program for \(|A|\ge b^{n/2-o(n)}\) and the same representation cap has \(\log W=\Omega_b(n/F)\). Thus adaptation does not improve the memory exponent even when the allowed number of representations grows, throughout the subexponential regime. This is a restricted compiler theorem, not Erdős #40.
+accepted by a deterministic read-once program with \(\log W=O_b(n/F)\). Conversely in Euler's adaptive nondeterministic model, any program for \(|A|\ge b^{n/2-o(n)}\) and the same representation cap has \(\log W=\Omega_b(n/F)\). Thus adaptation does not improve the memory exponent even when the allowed number of representations grows, throughout the subexponential regime. This is a restricted compiler theorem, not Erdős #40.
 
 ## A carry-free product of true Sidon blocks
 
@@ -18,7 +18,7 @@ Take all words whose block values are in the prescribed sets. The product has si
 
 ## Matching lower exponent
 
-Use Shannon's notation \(U=\lfloor\log_bR\rfloor=O_b(F+1)\). Choose \(K=\lceil C_b F\rceil\), where \(C_b>4\log(2b-1)/\log b\) is fixed. It is possible to cut at \(K-1\) balanced read depths since \(F=o(n)\) and \(U=o(n)\). His bound, using the common maximum width \(W\), gives
+Use Euler's notation \(U=\lfloor\log_bR\rfloor=O_b(F+1)\). Choose \(K=\lceil C_b F\rceil\), where \(C_b>4\log(2b-1)/\log b\) is fixed. It is possible to cut at \(K-1\) balanced read depths since \(F=o(n)\) and \(U=o(n)\). His bound, using the common maximum width \(W\), gives
 \[
  \log|A|\le (K-1)\log W+\tfrac12\log R
  +\tfrac12\log(2b-1)\,[F\lceil(n-U)/K\rceil+2U].
