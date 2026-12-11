@@ -37,6 +37,12 @@ For the Smith claim, retain 2,048 distinct singleton rows and the 2,046 size-two
 - [July THM-1936 signed Rédei order-join factorization](https://github.com/eliottcassidy2000/math/commit/22a79703856534bcfb53dcce8e428142f75f0059): separate sign from product before taking a quotient. Here the sign is a restricted switch-word character and the operation is a marked matrix moment, not a Hamilton-path count.
 - [November THM-5133 two-port kernel and signature](https://github.com/eliottcassidy2000/math/commit/bdb2f8edd8d7f82d42b9cefa2d0eed0e35b8c6b7): preserve the typed endpoints before contracting interior states. Here literal endpoint fibers are the matrix rows and the pair graph supplies a unit minor; no analytical determinant approximation is imported.
 
+## 4. Tensor amplification to every larger butterfly
+
+For h≥3, fix every switch in stages k≥3 to be off. The first three stages then act independently in B=2^(h−3) eight-wire blocks, distinguished by the high bits. On this subfamily place the signed tensor measure f_A^{⊗B}. Any endpoint-entry product specifying a cross-block match vanishes there. Every other product factors by block; if its total order is below 5B, at least one block receives at most four entries, and that factor has zero integral. The tensor trade therefore vanishes against every lower-order moment, while a product of order-five singleton indicators, one in each block, reads a nonzero coefficient at order 5B.
+
+Thus on the full 2^h-wire butterfly, complete mixture recovery requires order at least **5·2^(h−3)**, not just half the number of wires. For h=4 this already rules out orders eight and nine. Each trade has 1024^B atoms with exactly half of either sign, and its positive and negative parts can be normalized to probability measures. This is a lower bound for the full chart, not an upper bound: the high-layer switches were fixed only for the obstruction.
+
 Next: determine whether the exact two-component kernel structure has a clean generalization at four butterfly stages, where enumerating all 2³² configurations directly is infeasible. A useful route is to aggregate by middle-layer transfer before forming fibers, or to exhibit a larger signed trade by tensoring while retaining the output-coordinate marks.
 
 ## Integer replay
