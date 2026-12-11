@@ -1,6 +1,6 @@
 # The four-address law just beyond the critical rational-strip scale
 
-**Proved (address geometry, not prime witnesses).** For the reduced addresses of [Hardy's rational strips](https://github.com/eliottcassidy2000/math/commit/dd5c6c5cf28317ae573398ccee701f224add145a), use per-row budget λ√n. In the next band **2 ≤ λ < √6**, each sufficiently large column has one to four addresses. Four addresses occur exactly when there is a pair of absolute determinant two, and that pair is unique. There are five-address columns of positive limiting lower proportion for every λ>√6. This continues [Shannon's law below 2](https://github.com/eliottcassidy2000/math/commit/59aff357cce12bc01b641a7e769994a69fc49278).
+**Proved (address geometry, not prime witnesses).** For the reduced addresses of [Hardy's rational strips](https://github.com/eliottcassidy2000/math/commit/dd5c6c5cf28317ae573398ccee701f224add145a), use per-row budget λ√n. In the next band **2 ≤ λ < √6**, each sufficiently large column has one to four addresses. Four addresses occur exactly when there is a pair of absolute determinant two, and that pair is unique. Columns with at least five addresses occur with positive limiting lower proportion for every λ>√6. This continues [Shannon's law below 2](https://github.com/eliottcassidy2000/math/commit/59aff357cce12bc01b641a7e769994a69fc49278).
 
 Put S=λ²/4, Z=ζ(2), and denote by p_r the limiting column proportion with r addresses, over X≤n<2X and 1≤j≤n/2. Write
 
