@@ -43,6 +43,10 @@ Indeed the order stays constant through depth $w$, then multiplies by $p$ each s
 
 For each of the five known Fermat primes, $w=1$. For $p>3$ of Fermat form, $L_1=2\cdot 2^n$ and $M_1=(2^{2^n}-1)p$; $p=3$ is checked separately. Thus a hypothetical sixth Fermat prime would have the same elementary-primary behavior at all its powers. This is not a primality test. At $p=1093$, in contrast, $L_1=364$ and $w=2$: the deeper filtration retains order-$p^2$ factors. Compare [the dyadic marked-clock Smith test](https://github.com/eliottcassidy2000/math/commit/eed957ff3c94dde33acc5c89646b84591598d1fc), which also distinguishes a persisted mark from its integral return, and [the compatible Tate-line test](https://github.com/eliottcassidy2000/math/commit/69b59fd79492397816ac46e29046aedca139dc8c), where finite admissibility differs from persistence. These remain finite arithmetic gluing tests, not a global shtuka construction.
 
+## Norm-compatible defects collapse
+
+On $1+pO_a\otimes\mathbb Z_p$, the convergent $p$-adic log identifies the nonlinear cubic comparison $x\mapsto x^2\sigma_{-2}(x)$ with $D$, and the field norm with the trace. Thus the same transition acts on the unresolved **deep-unit** digits, not on the shallow root-of-unity part. The norm inverse limit of the $p$-primary defects is zero: a composite of $s$ descending maps is $p^s$ times the projection onto the old depth, and the primary exponents are uniformly bounded by $p^w$. By contrast, inclusion retains every old factor and adds nonzero new ones through growing depths. The compatibility direction, rather than just a collection of finite defect counts, is therefore essential.
+
 ## Exact replay
 
 The code checks the full determinant order and 40 modular Smith comparisons on literal cyclotomic matrices, totaling 2,408 diagonal entries, and verifies the Fermat valuations.
