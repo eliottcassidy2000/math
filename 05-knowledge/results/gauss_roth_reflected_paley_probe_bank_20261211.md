@@ -31,7 +31,14 @@ There is a matching order-of-growth lower bound for this erasure-robust interpre
 
 ## Keeping the midpoint through CRT
 
-Take distinct integer endpoints a,c and all three marks in [0,H]. Run the same marked test at each prime \(p\) in a bank with product \(P>2H\), accepting the integer triple at b only if **that same b** passes at every prime. Local acceptance is equivalent to \(p\mid(a-c)(a+c-2b)\). For unconditional recovery, either separately rule out primes dividing \(a-c\), requiring the product of the remaining primes to exceed \(2H\), or take \(P>2H^2\) and do not open a separate endpoint ledger. In the latter case, acceptance implies that the divisible integer has absolute value ≤2H² and hence is zero. Allowing the accepted midpoint to change with p does not give this proof. This is a local-to-global certificate for a specified triple, not a density estimate for finding one. It does not prove effective rational approximation or provide an absolute shtuka.
+At any center y a bank comparison tests the equation \((a-c)(a+c-2y)=0\). Thus at two centers b and b+1, acceptance at both is equivalent to a=c. Use these outcomes as follows:
+- If the original comparison at b rejects, the progression equation is false.
+- If that comparison accepts and the shifted comparison rejects, a≠c and b is the midpoint.
+- If both accept, a=c. Compare a and b at center b, i.e. compare \((a-b)^2\) with the zero address. The equation holds exactly if this comparison accepts.
+
+This resolves all collisions using the same offset bank at only two centers. No separate visibility of the field labels of a or c is needed beyond that required to perform marked transport. The zero-address comparison uses the same observations at b and a known reference column.
+
+For marks in [0,H], choose distinct primes p≥11 with product P>2H. At every prime use the collision-safe two-center test at the **same** proposed integer midpoint b. Local acceptance is exactly \(p\mid(a+c-2b)\), even at primes dividing \(a-c\). Consequently CRT gives exact integer acceptance. Allowing the accepted midpoint to change with p does not give this proof. This is a local-to-global certificate for a specified triple, not a density estimate for finding one. It does not prove effective rational approximation or provide an absolute shtuka.
 
 ## Exact replay (Node.js)
 
@@ -61,7 +68,15 @@ const marks=X=>X.filter((b,i)=>{
   const [a,c]=X.filter((_,j)=>j!==i);
   return !bank.some(t=>sep(t,[a-b,c-b]));
 });
-console.log({bank,sizes,progression:marks([0,1,2]),nonprogression:marks([0,1,10])});
+const match=(a,c,b)=>!bank.some(t=>sep(t,[a-b,c-b]));
+const exact=(a,b,c)=>match(a,c,b)&&(!match(a,c,b+1)||match(a,b,b));
+let tested=0;
+for(let a=0;a<p;a++)for(let c=0;c<p;c++){
+  const b=0; // translation covers every b
+  if(exact(a,b,c)!==(mod(a+c-2*b)===0))throw Error("collision-safe CRT");
+  tested++;
+}
+console.log({bank,sizes,progression:marks([0,1,2]),nonprogression:marks([0,1,10]),tested});
 if(String(bank)!=="1,2,7,21,62,49,53,22"
  || String(sizes)!=="2145,1089,545,265,122,51,18,5,0"
  || String(marks([0,1,2]))!=="1" || marks([0,1,10]).length)throw Error("replay");
