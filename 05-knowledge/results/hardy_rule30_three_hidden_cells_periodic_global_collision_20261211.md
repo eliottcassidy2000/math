@@ -14,7 +14,7 @@ Let \(S(b)=(b\mathbin{\gg}1)+4(b\bmod2)\) be the cyclic shift taking each tick t
 \[
 S(W_i)=W_{i-1}\mathbin{\mathsf{XOR}}(W_i\mathbin{\mathsf{OR}}W_{i+1}),
 \]
-exactly the Rule 30 update, with bitwise operations. Starting the tape at indices 0 and 3 gives the two probe words \((6,3)\) in either case. The hidden time words respectively are \((4,4,6)\) and \((3,2,2)\). Thus, encoding each hidden triple at a tick by its leftmost bit of weight one, the two triples through time are \((0,4,7)\) and \((1,7,0)\). These are always distinct, and lift the local ambiguity without any freely driven external boundary.
+exactly the Rule 30 update, with bitwise operations. Starting the tape at indices 0 and 3 gives the two probe words \((6,3)\) in either case. The hidden time words respectively are \((4,4,6)\) and \((3,2,2)\). In fact the two tapes have identical time words at exactly the spatial residues 0, 4, and 8 modulo 12. An observer can use arbitrarily many probes and still miss this alias if every site lies on the same 4-spaced sublattice. Adding any off-sublattice probe breaks this particular alias. Thus, encoding each hidden triple at a tick by its leftmost bit of weight one, the two triples through time are \((0,4,7)\) and \((1,7,0)\). These are always distinct, and lift the local ambiguity without any freely driven external boundary.
 
 ## Finite nonzero seeds for arbitrarily long collisions
 
