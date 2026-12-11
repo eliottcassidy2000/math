@@ -4,7 +4,7 @@
 
 ## 1. A square for each exact occupancy
 
-Take a finite bank \(B\) of distinct primes, one prescribed phase per prime, and \(b_p=1/p\). Let \(N\) count matched phases and \(\mu_B=\Pr_{\mathrm{Haar}}(N\ge j)\). Assume \(\max_p b_p\le j^{-3}\), as in the [adjacent-bracket construction](erdos25_signed_bonferroni_bank_startup_erdos_20261211.md). Write \(\lambda=\sum b_p\) and \(\Lambda=\sum b_p/(1-b_p)=\lambda+O(j^{-2})\).
+Take a finite bank \(B\) of distinct primes, one prescribed phase per prime, and \(b_p=1/p\). Let \(N\) count matched phases and \(\mu_B=\Pr_{\mathrm{Haar}}(N\ge j)\). Assume \(\max_p b_p\le j^{-3}\), as in the [adjacent-bracket construction](erdos25_signed_bank_sieve_cutoff_before_full_period_erdos_20261211.md). Write \(\lambda=\sum b_p\) and \(\Lambda=\sum b_p/(1-b_p)=\lambda+O(j^{-2})\).
 
 For \(Y\sim\mathrm{Poi}(\Lambda)\), let \(P_i(y)=i![z^i]e^{-\Lambda z}(1+z)^y\). These are the monic Charlier polynomials. Multiplying two generating functions and taking expectation gives \(e^{\Lambda zw}\), so \(\mathbb E P_i(Y)P_k(Y)=\mathbf1_{i=k}\Lambda^i i!\). Define
 \[
@@ -58,7 +58,7 @@ On Boolean match indicators, the coefficient on each residual \(t\)-subset in \(
 \]
 when \(|B|\ge1\). CRT counts each Boolean monomial through \(X\) with absolute error at most one, uniformly over all prescribed phases. Thus the occupancy count is bounded by \(X\,\mathbb E_{\rm Haar}{\cal U}+L_d\).
 
-With \(T_B=\lceil L_d/\mu_B\rceil\), any \(X\ge T_B\) gives at most \(3\mu_B X\) occupancy hits for sufficiently large banks using the relative-cost-one choice. The proof of the [earlier activated-bank criterion](erdos25_signed_bonferroni_bank_startup_erdos_20261211.md) uses only this upper estimate for the summable tail, and lower bounds from finite fine subunions. The improved degree supplies an earlier threshold within that same structured criterion. The subpower-period comparison remains valid because \(d=O(j)\) and \(|B|\gg j^4\). No assertion of an absolute sharp integer startup for arbitrary phases is made.
+With \(T_B=\lceil L_d/\mu_B\rceil\), any \(X\ge T_B\) gives at most \(3\mu_B X\) occupancy hits for sufficiently large banks using the relative-cost-one choice. The proof of the [earlier activated-bank criterion](erdos25_signed_bank_sieve_cutoff_before_full_period_erdos_20261211.md) uses only this upper estimate for the summable tail, and lower bounds from finite fine subunions. The improved degree supplies an earlier threshold within that same structured criterion. The subpower-period comparison remains valid because \(d=O(j)\) and \(|B|\gg j^4\). No assertion of an absolute sharp integer startup for arbitrary phases is made.
 
 ### Integer replay of the majorant and CRT error
 
