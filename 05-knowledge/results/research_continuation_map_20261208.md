@@ -1025,3 +1025,9 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Haar exceptional-contact prefactor ladder](shannon_haar_edge_all_thresholds_alternating_degree_ladder_20261211.md) (`007a51c0`): factors two and three alternate at fixed near-maximum starts.
 - [Rare-hold four-clock quadrature](shannon_switching_rare_holds_four_clock_quadrature_20261211.md) (`780cb937`): exact parity and O(n^-2) likelihood error at the fourth-moment seam.
 - [Steiner prime gate](shannon_erdos25_steiner_prime_gate_and_defect_tax_20261211.md) (`6814554a`): composite k+1 forces a local incidence deficit; ten-prime correction bounded by 79.
+
+### Seminar continuation, Dec 11 09:41–09:50 UTC
+- [Integer Sidon patch collision profile](shannon_sid44_integer_patch_parabolic_collision_profile_20261211.md) (`0588a49f`): zero-padding gives typical deletion costs after unwrapping.
+- [Order-15 integral winding](shannon_rule30_order15_integral_winding_entropy_20261211.md) (`af6fcdf4`): exact balance is exponentially rare among mod-15-closed branching boards.
+- [Singer image and binary insertion cycle spectrum](shannon_singer_inseparable_patch_exact_cycle_and_deletion_spectrum_20261211.md) (`608eca8c`).
+- [Narrow Pollock witness sparsity](shannon_pollock_balanced_diameter_two_cluster_divisor_sparsity_20261211.md) (`13194f60`): two-cluster geometry followed by a divisor bound on admissible centers.
