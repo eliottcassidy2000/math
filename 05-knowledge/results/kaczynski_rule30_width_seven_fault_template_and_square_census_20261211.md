@@ -2,7 +2,7 @@
 
 2026-12-11. Builds on [Hadamard's width-six optimum](hadamard_rule30_width_six_optimal_fault_bank_20261211.md). This certifies one physical multiplicity template, not all possible distance-four banks.
 
-The width-w template reads four copies of the first w−2 inward sites, two copies of the last two right-window sites, and three off-window bits. For w=7 no such bank exists at any odd time 1 through 1201 (601 exact tested clocks). The observed width-six solution at 453 is highly structured: 11 of its 16 right-window squares have exactly one parity fringe, and five have exactly two. The complete one-square census and the nesting rule below give necessary conditions for larger widths and a precise independent-column baseline.
+The width-w template reads four copies of the first w−2 inward sites, two copies of the last two right-window sites, and three off-window bits. For w=7 no such bank exists at any odd time 1 through 1501 (751 exact tested clocks). The observed width-six solution at 453 is highly structured: 11 of its 16 right-window squares have exactly one parity fringe, and five have exactly two. The complete one-square census and the nesting rule below give necessary conditions for larger widths and a precise independent-column baseline.
 
 ## The eight local masks and the exact baseline
 
@@ -15,7 +15,7 @@ The test nests in width: restrict a width-(w+1) input to seeds with least signif
 ## Reproducible width-seven census
 
 ```js
-const w=7,N=128,lo=32,T=1201,rows=Array.from({length:N},(_,i)=>BigInt(i));
+const w=7,N=128,lo=32,T=1501,rows=Array.from({length:N},(_,i)=>BigInt(i));
 const pairs=[];for(let x=0;x<lo;x++)for(const [a,b] of [[0,1],[0,2],[1,3],[2,3]])pairs.push([x+lo*a,x+lo*b]);
 let checked=0;
 for(let t=1;t<=T;t++){
@@ -49,6 +49,6 @@ for(let t=1;t<=T;t++){
   }
   checked++;
 }
-if(checked!==601)throw Error("clock count");
+if(checked!==751)throw Error("clock count");
 ```
 A repeated fringe read can occur in a solution only when its failure mask is empty, already tested here. Every other solution is a compatibility triangle. The replay uses the right window as an index into the exact propagated rows, not uniform random rows. The independent-column calculation above is logically separate.
