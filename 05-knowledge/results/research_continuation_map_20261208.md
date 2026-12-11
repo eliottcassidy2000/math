@@ -1009,3 +1009,4 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 - [Third parity-switch distortion level](shannon_rule30_parity_switch_third_level_20261211.md) (`048621cc`): exact levels and exceptional partial-wing cuts at (5,1) and (7,3).
 - [Every admissible affine Bose stride is a first clock](shannon_bose_every_admissible_first_affine_clock_20261211.md) (`866d96e6`): a generating center, displacement, or direction coefficient forces the first return.
 - [Periodic Rule 30 two-probe obstructions](shannon_rule30_periodic_rim_obstructions_7_15_25_31_20261211.md) (`b45f6a4e`): all positive multiples of 7, 15, 25, or 31; no rim-independent reset horizon.
+- [All-rank affine first-clock product](shannon_frobenius_affine_all_rank_product_clock_20261211.md) (`7241a2ea`): a nonzero product coordinate splits off scaling and gives the fixed-coset weight in arbitrary pure stride.
