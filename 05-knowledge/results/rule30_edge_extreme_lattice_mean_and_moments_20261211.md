@@ -45,6 +45,19 @@ The variable \(G\) has \(\mathbb E G=\gamma/\log 2\) and characteristic function
 \]
 The first harmonic has amplitude \(1.5731577\ldots\times10^{-6}\); the whole oscillation has absolute value below \(2\times10^{-6}\). Indeed \(|\Gamma(1+iy)|^2=\pi y/\sinh(\pi y)\) by the reflection formula, so the higher-harmonic tail is bounded by a geometric series with ratio \(e^{-\pi^2/\log 2}\). Near \(\theta=0\) the mean correction is approximately \(0.3327473824\), and near \(\theta=1/2\) approximately \(0.3327449721\). The lattice phase exists exactly, despite the offset being nearly constant.
 
+## 3. One analytic formula for the centered moments
+
+For complex \(z\) with \(\Re z<\log 2\), the proxy's centered moment generating function is
+\[
+ \mathbb E\!\left[e^{z(X_N-\log_2N)}\right]
+  =\sum_{\ell\in\mathbb Z}
+    \frac{1-e^{-z}}{z+2\pi i\ell}\,
+    \Gamma\!\left(1-\frac{z+2\pi i\ell}{\log 2}\right)e^{2\pi i\ell\theta}.
+\]
+Use the removable values at the apparent zeros of the denominator. Indeed the first fraction is the Fourier coefficient of \(u\mapsto e^{-z\{u\}}\), and \(X_N-\log_2N=G-\{\theta+G\}\). Fejér sums and the integrable envelope from \(\Re z<\log2\) justify averaging against \(e^{zG}\); the resulting sum is locally uniformly convergent by the vertical-strip Gamma bound. Differentiating at zero recovers all centered moments and the mean series above.
+
+The same formula differs from the actual centered moment generating function by \(O(1/\log N)\) uniformly on compact subsets of this half-plane: apply the threshold error sums to exponential finite differences instead of polynomial weights. The only new positive-tail factor is \(e^{(\Re z)j}\); the proxy error's \(2^{-j}\) tail remains summable uniformly below \(\log2\). The half-plane is genuine, since any single site's lifetime already has geometric tail \(2^{-k}\).
+
 **Dictionary scope.** The original object is the extreme of the overlapping lifetime process on one fair IID tape. The proxy is one discretized continuous Gumbel, not \(N\) independent primal trajectories. Its law controls expectations and centered moments here because the void error is summable over thresholds. The [native Collatz long-clock packet](collatz_native_root_literal_clock_exact_head_tail_20261211.md) instead produces a Pareto overshoot from source mixing; one cannot replace that clock with this maximum. Neither argument applies to the unedited single-1 Rule 30 seed.
 
 ## Numerical check of the exact proxy
