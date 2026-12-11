@@ -79,3 +79,7 @@ for(let n=2;n<=3;n++) for(let d=0;d<=3;d++)for(const same of [true,false]){
 }
 console.log({cases});
 ```
+
+## Parallel result and nilpotence
+
+[Lagrange independently obtained the many-bank count for tetrahedra](https://github.com/eliottcassidy2000/math/commit/4a9d5d202c716e564b1fd15e7f576993fca5e526), with a full two-chart census. The variable-width presentation here also reads the nilpotence of the maximal ideal. Let k be the number of pieces with dim W_i>0. The longest possible surviving nonconstant product uses k distinct complementary pieces, or contracts two directions to 3 in the matched case. Thus the maximal ideal has nilpotency index max(3,k+1) in the matched case and max(2,k+1) after a mismatch. Each local B_i has a nonzero product somewhere, so the order-three scalar in the matched case is actually reached by a product, even if no complement remains.
