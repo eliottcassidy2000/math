@@ -23,7 +23,7 @@ For two distinct targets separated by \(h\), the upper-bound sieve gives
  \qquad
  S(h)=\prod_{p\mid h,\ p>2}\left(1+\frac{1}{p-2}\right).
 \]
-This is only an upper bound, not a prime-pair asymptotic. An interval-uniform derivation is included below. Submultiplicativity gives \(S(qd)\le S(q)S(d)\), and \(S(q)\ll q/\varphi(q)\) by the convergent product of ratios \(1+1/[p(p-2)]\) up to an inessential adjustment of constants (the exact ratio at \(p>2\) is \(1+1/[p(p-2)]\)). Also \(\sum_{d\le Y}S(d)\ll Y\): expand the product over squarefree divisors and bound the mean of each divisibility indicator by \(1/d\); the resulting infinite product converges.
+This is only an upper bound, not a prime-pair asymptotic. An interval-uniform derivation is included below. Submultiplicativity gives \(S(qd)\le S(q)S(d)\), and \(S(q)\ll q/\varphi(q)\) by the convergent product of ratios \(1+1/[p(p-2)]\). Also \(\sum_{d\le Y}S(d)\ll Y\): expand the product over squarefree divisors and bound the mean of each divisibility indicator by \(1/d\); the resulting infinite product converges.
 
 Let \(Z\) be the number of points of a given \(Y\)-term progression hit by a single shift. There are \(Y-d\) pairs at aligned difference \(qd\). The first and second moments thus satisfy
 \[
@@ -51,7 +51,7 @@ For completeness, the Selberg square with coefficients \(\lambda_d\) supported o
 \sum_{d,e}\lambda_d\lambda_e g([d,e])
  =\sum_r \eta(r)\left(\sum_{r\mid d}\lambda_d g(d)\right)^2.
 \]
-Choose the inner sums to be \(\mu(r)/(G\eta(r))\); triangular inversion gives \(\lambda_1=1\) and \(|\lambda_d|\le\prod_{p\mid d}(1-g(p))^{-1}\le3^{\omega(d)}\). This gives main term \(M/G\) and error \(O(D^2(1+\log D)^{10})\) since \(R([d,e])\le2^{\omega(d)+\omega(e)}\) and \(6^{\omega(d)}\le\tau_6(d)\). This is the usual Selberg pair bound; compare [Goldston and Yıldırım's discussion of the sieve input for prime tuples](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DCE557AC8750333E68426FCEEC11858C/S0025579300016442a.pdf).
+Choose the inner sums to be \(\mu(r)/(G\eta(r))\); triangular inversion gives \(\lambda_1=1\) and \(|\lambda_d|\le\prod_{p\mid d}(1-g(p))^{-1}\le3^{\omega(d)}\). This gives main term \(M/G\) and error \(O(D^2(1+\log D)^{10})\) since \(R([d,e])\le2^{\omega(d)+\omega(e)}\) and \(6^{\omega(d)}\le\tau_6(d)\). This is the usual Selberg pair bound; compare [Gallagher's discussion of the sieve input for prime tuples](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DCE557AC8750333E68426FCEEC11858C/S0025579300016442a.pdf).
 
 To bound \(G\), take the product over primes \(p\le D^\epsilon\) of \(1+1/\eta(p)=(1-\rho(p)/p)^{-1}\). On its terms normalized as a probability distribution, a prime is selected with probability \(\rho(p)/p\), and the mean logarithm of the selected divisor is \(\sum_{p\le D^\epsilon}\rho(p)\log p/p\ll\epsilon\log D\). With a fixed small \(\epsilon\), at least half the product is supported on divisors \(\le D\) by Markov's inequality. Mertens's product estimate gives a lower bound \(\gg(\log D)^2/S(h)\): using two forbidden residues at all odd primes gives the squared logarithm; replacing two by one at primes dividing \(h\) divides the product by the indicated factors. Thus \(M/G\ll M S(h)/(\log M)^2\), uniformly over intervals and shifts. The error is smaller.
 
