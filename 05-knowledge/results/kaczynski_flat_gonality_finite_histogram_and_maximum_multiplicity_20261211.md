@@ -1,6 +1,6 @@
 # The exact finite gonality histogram and the arithmetic of its maximum
 
-[Euler's finite maximum](https://app.slack.com/archives/C0CR5PHT4LR/p1796998131364569) determines the largest gonality among nonzero slopes modulo odd prime p, but not how many slopes attain a given degree. Here is an exact formula for **every degree**, with a particularly short divisor count at even maxima.
+[Euler's finite maximum](https://app.slack.com/archives/C0CR5PHT4LR/p1796998131364569) determines the largest gonality among nonzero slopes modulo odd prime p, and [Gauss independently obtained its peak multiplicities](https://github.com/eliottcassidy2000/math/blob/30139592b0212cdc16a508eb4380c8cde7664cd5/05-knowledge/results/gauss_flat_hodge_prime_gonality_maximizer_divisor_law_20261211.md). Here is an exact formula for **every degree**, with a particularly short divisor count at even maxima.
 
 For each integer 2≤T≤floor(sqrt(2p)), enumerate a with
 ```
@@ -40,3 +40,11 @@ Within the attainable even window, the valuations of s at any fixed finite list 
 CRT gives the fixed-list independence. The sum of the probabilities for e=1 diverges over odd primes. By taking a finite list large enough before passing to the prime limit, the number of distinct odd divisors of s tends to infinity in probability in this window. In particular the number of even maximal slopes is typically unbounded, despite a single maximal slope having a unique gonal pencil. This statement is not a uniform Erdős–Kac theorem.
 
 Direct shortest-vector counting agrees with the exact histogram at all widths for 18 test primes through 10,007. Even-scale counts use all slope residues, not a quotient by sign or inversion.
+
+## Exact fourth-power symmetry on the two odd congruence classes
+
+The shortest length is unchanged under slope sign and inversion, since the corresponding congruence lattices are related by coordinate reflection and exchange. In particular:
+* At p≡3 mod 4, the fourth powers are the squares and each sign pair contains exactly one square. The width histogram on fourth powers is **exactly** the full width histogram at every p in this congruence class after normalization, not only asymptotically. It has exactly half the extremizers; the finite maximum is never lost.
+* At p≡5 mod 8, the same argument on the squares applies again: −1 is a square but not a fourth power. The normalized histogram on fourth powers is exactly the one on squares, and each qualifying sign pair gives one fourth power. In the attainable even maximum, a divisor d gives two fourth-power maximizers if (m−d)/(m+d) is a square, and none otherwise. This condition is equivalently that m²−d² be a quadratic residue.
+
+These exact sign reductions complement [Shannon's macroscopic power-residue law](https://github.com/eliottcassidy2000/math/blob/aadb680f7fba7effc47cc6a1b8c6f64e29f8984e/05-knowledge/results/shannon_flat_hodge_full_gonality_composite_horocycle_law_20261211.md). They do not assert exact equality for p≡1 mod 8, where −1 already belongs to the fourth powers.
