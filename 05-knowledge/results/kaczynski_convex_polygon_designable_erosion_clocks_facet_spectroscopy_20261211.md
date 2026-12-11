@@ -1,0 +1,26 @@
+# Finite-character facet spectroscopy and designed erosion clocks
+
+2026-12-11. Extends Hadamard's translated-diamond two-depth recovery and Riemann's eleven-clock phases to any convex polygon, any nontrivial finite character and designable lattice erosion. Opposite facets need not be paired, and no axis symmetry is used.
+
+Let K be a fixed convex polygon with interior, χ:Z²→C× a character of exact finite order m>1, and let P₁,…,P_s be fixed lattice polygons. For bounded integer depths k=(k₁,…,k_s)≥0, put K(R,k)=RK⊖(Σ_i k_iP_i). A facet j of K is *visible* if its outward normal is a positive multiple of a primitive integer normal n_j=(a_j,b_j), and χ is trivial on its primitive tangent (b_j,−a_j). Write this facet's inequality n_j·z≤c_j and its Euclidean length as ℓ_j. There is then a unique primitive mth root λ_j with χ(z)=λ_j^(n_j·z). Let h_i(n)=max_(v in P_i)n·v, an integer. Uniformly for k in any fixed bounded bank of depths,
+
+    Σ_(z in K(R,k)∩Z²) χ(z)
+      = R Σ_(j visible) A_j(R) ∏_i ω_(ij)^(k_i) + o(R),
+
+    A_j(R)= [ℓ_j/(|n_j|(1−λ_j^(−1)))] λ_j^floor(R c_j),
+    ω_(ij)=λ_j^(−h_i(n_j)).
+
+When all normals are rational the error is O(1). Constants may depend on the fixed character, polygon and bounded bank.
+
+## Why only the primitive tangent matters
+
+Vertical column sums have denominator 1−χ(0,1); swap the coordinates first if this equals zero. For a rational facet with b≠0, increasing the column x by |b| translates the facet endpoint by the primitive tangent or its negative and preserves the integral endpoint convention. Thus unless χ kills that tangent, the sum along the facet is O(1) by a geometric sum through the finite character period. Vertical facets are then necessarily invisible. If χ kills the tangent, write χ(z)=λ^(a x+b y), uniquely because n is primitive. Set M=floor(R c)−Σ_i k_i h_i(n). At the facet endpoint the residue r=M−a x−b y is between 0 and |b|−1, and runs through this interval once per |b| columns. The endpoint phase is λ^(M−r).
+
+For an upper facet b>0, the geometric column sum contributes minus that endpoint phase times χ(0,1)/(1−χ(0,1)); for a lower facet b<0 it contributes the phase times 1/(1−χ(0,1)). The residue sum Σ_(r=0)^(|b|−1) λ^(−r) reduces in both cases to the factor 1/(1−λ^(−1)) after including the numerator and denominator of the endpoint. Precisely the contribution over |b| full columns is λ^M/(1−λ^(−1)). The projected length of the facet is Rℓ|b|/|n|+O(1), which gives the coefficient. Constant-scale changes in the supporting lines move the vertices by O(1) and do not affect the leading lengths. For irrational-slope facets, split x by its residue modulo m and use equidistribution of the real endpoint modulo m on each progression; upper and lower integer endpoint weights have average zero because χ(0,1)≠1. This is uniform in the bounded shifts of intercept by the usual geometric sum for each fixed Fourier frequency. The finitely many corner columns do not enter the leading term. This proves the formula. The checkerboard case λ=−1 recovers the signed facet charges with factor 1/2.
+
+## Two direct consequences
+
+* **Fixed erosion.** With one P, group visible facets by their depth phase ω. A bank of as many consecutive depths as there are distinct phases recovers exactly the grouped leading coefficients by a Vandermonde inverse. A run of that many o(R) reads is possible only if every grouped coefficient is o(1) after normalization. Two facets with the same phase remain inseparable by increasing the depth of this same P; this is a real alias at leading order.
+* **Designed erosion.** Every desired table of phases in μ_m can be imposed independently on the visible facets, by one lattice P_i per row of that table. To see this, prescribe h_i(n_j) modulo m, possible because λ_j is primitive. For each j choose a lattice point v_j at bounded distance from a large multiple T n_j/|n_j| and adjust it by a bounded integer vector to give n_j·v_j the prescribed residue. The normals are primitive, so their linear forms are surjective modulo m. For T sufficiently large, self-support is strictly better than the support of any other chosen point in direction n_j; distinct normal directions have a fixed cosine gap. Include additional points well inside the enclosing radius if needed for P_i to have interior. The hull has the prescribed support residues.
+
+If f visible facets are present, ceil(log_m f) such designable clocks suffice, taking a distinct m-ary phase vector per facet. Read depths 0,…,m−1 in each clock and apply the finite Fourier inverse. Each facet's leading contribution is recovered individually to o(1) in the normalized count, even if un-eroded total cancels identically. This number of clocks is necessary for **universal linear separation of arbitrary facet amplitudes** by such m-phase depth readouts, since there are at most m^s phase vectors. One can instead take ceil(log₂ f) clocks with just two assigned phases per clock and read only depths 0,1, using tensor powers of the two-phase Vandermonde matrix. If f≤1 no additional clock is necessary. This is geometric marking at the same residue character, not a move to a new modulus or an assertion about the unrestricted read budget.
