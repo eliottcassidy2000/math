@@ -1,0 +1,34 @@
+# Higher-order relations in congruence banks and gap cores
+
+Two extensions of the [congruence-graph realization](https://app.slack.com/archives/C0CR5PHT4LR/p1796963790903229) and the [centered Sidon-core lemma](https://app.slack.com/archives/C0CR5PHT4LR/p1796963767181589). Both are finite and proved. Neither solves the infinite density or representation conjecture.
+
+## Erdős #25: every simplicial nerve, with exact product weights on its faces
+
+An individual congruence class per vertex can only yield a flag nerve by pairwise CRT. In contrast, let K be any finite simplicial complex on its vertex set. There are periodic **packets** E_i (finite unions of congruence classes) of positive densities w_i such that for every set S,
+
+    dens(∩_(i∈S) E_i) = ∏_(i∈S) w_i   if S∈K,
+                         0             otherwise.
+
+For each minimal nonface F of r≥2 vertices, choose its own prime p_F and cyclic modulus p_F^(r−1). Identify the uniform residue with its r−1 base-p digits x_1,...,x_(r−1). Give the first r−1 vertices the predicates x_j=0; give the final vertex sum x_j=1 in F_p. All r are inconsistent; any t<r of the predicates are independent affine linear constraints (the sum row includes a coordinate missing from the selected standard basis rows). Their simultaneous density is exactly p_F^(−t). Multiply these tests across independent CRT coordinates, putting w_i=∏_(F∋i)1/p_F. Each packet is the union of all satisfying residues over the product of its incident moduli, and disjointly split inside that modulus. Isolated vertices can be given an independent optional private residue restriction. Equalization to any desired smaller common rational density is possible at packet level by adding independent private conditions of appropriate rational density.
+
+This also produces **globally distinct-modulus** finite banks of classes with grouped events whose nerve is the same and whose normalized face masses approach product weights. On each individual residue leaf a mod m, append n=0 mod Q_leaf with Q_leaf a distinct new prime, all asymptotic to a common Q. Infinitely far along Q one can choose these in (Q,(1+ε)Q) for arbitrary ε>0 by the prime number theorem; alternatively choose a subsequence of blocks of finitely many consecutive primes with ratio→1, using that the sum of reciprocals of primes diverges (if all blocks had fixed positive relative growth eventually, the sum would converge). Each leaf is disjoint from other leaves in its own packet and all branches retain a private independent thinning coordinate. On a face S the intersection is a disjoint sum over compatible leaves, each weighted by an independent factor ∏ Q_leaf^(-1); hence Q^|S| times its density tends to ∏w_i. On a nonface it is identically zero, and no existing intersection is destroyed. This is not an exact distinct-modulus packet-weight claim for the finite approximants.
+
+Thus for every r≥3 one can force the first genuine discrepancy at r-fold grouped tests, not merely count independent sets in a graph with different triples. Take K to forbid one r-set and compare with the full simplex using independent events with the same marginals. The proper intersection tables coincide exactly before distinct-modulus thinning.
+
+## Erdős #40: one deletion set makes ALL gap cores Sidon
+
+Let A be finite in the integers with every sum having at most two unordered representations, allowing a diagonal. There is A'⊆A with |A'|≥2|A|/3 such that for **every** positive d the set B_d(A')={x:x,x+d∈A'} is a genuine Sidon set (including diagonals).
+
+For completeness, consider a fixed B_d sum s, center c=(s+d)/2. A distinct pair x<y, x+y=s, yields two representations of 2c in A, with radii (y−x+d)/2 and |y−x−d|/2. They are different. If two such B_d pairs existed, their larger radii would differ and two distinct unordered edges could not be supported on just the same two radii. Hence no distinct-pair collision. A diagonal contributes radius d/2 and collides with the pair exactly when y−x=2d. In A that is precisely a four-term progression of step d. For this claim it suffices to remove every four-term progression on A by one simultaneous vertex cover.
+
+Make the four-term progressions the edges of a 4-uniform hypergraph. Each has two interior points; an interior point occurs in at most one edge. In fact the point is a diagonal center, and under the cap at most one nontrivial symmetric pair around it can occur, fixing the step; both possible extensions would give a five-term progression, which violates the cap by its middle sum. Therefore the hypergraph has m≤n/2 edges.
+
+Here is a self-contained transversal bound τ≤(n+2m)/6 for any 4-uniform hypergraph. Greedily choose a vertex of degree ≥3 and delete it and all incident edges until residual degree≤2. Each choice drops n+2m by at least seven. In the residual, form a multigraph whose vertices are remaining hyperedges and whose arcs are physical points in two edges (use undirected arcs). Write b for its number of arcs; then n≥4m−b. Its maximum degree is at most four, and its arcs split into six matchings: take a disjoint mirror copy and join each degree deficit to its twin to obtain a loopless 4-regular multigraph. Orient Euler circuits so indegree and outdegree are two. Form the bipartite tail/head incidence graph of those arcs, which is 2-regular, and alternate its even cycles to split into two matchings there. Each induces max degree two in the undirected graph and is three-edge-colorable (paths and cycles, including parallel pairs). Restrict all six classes back to the original graph. A matching of size at least b/6 therefore lets one physical point hit each matched pair of hyperedges and one additional point hit each remaining hyperedge. The cost is at most m−b/6≤(n+2m)/6. Combining with the greedy decrement proves the bound, and the actual input m≤n/2 gives τ≤n/3.
+
+This is one literal restriction of the original integer set, not separately chosen restrictions to the various B_d. It leaves the infinite #40 density question open.
+
+## Fresh archive draws
+
+* [Additive energy as the spread axis](../../07-reflections/additive-energy-is-the-spread-axis-klein-S175.md): a scalar second moment locates duplicate pairs; the center-radius lift identifies which collision is still actionable.
+* [LRC14 owner-obligation nerve](../../07-reflections/lrc14-light-relation-owner-nerve-synthesis-codex-S66.md): minimal nonfaces, not just pair conflicts, are the actual forbidden inputs. The affine constraints make every proper face factorial.
+* [Affine chords and simultaneous geometry](../../07-reflections/lrc14-marginal-spectra-affine-chords-and-simultaneous-geometry-codex-20260725.md): independent per-gap choices need not be consistent. Use one hypergraph transversal on the source points, not independently optimized cores.
