@@ -62,6 +62,7 @@ Next decisive test: insert the invariant wedge and Pfaffian modes into the actua
 
 - [Periodic strips of the Rule 30 tournament](tournament_dictionary_rule30_periodic_strip_edit_law_20261211.md): exact leading edit and diamond coefficients from fixed-width phase densities.
 - [Paired even petals in the reflection bank](ramanujan_erdos19_paired_even_petal_bank_20261211.md): a marked cyclic-round transfer to one-center EFL.
+- [Disjoint two-hub petals](ramanujan_erdos19_two_hub_bye_reflection_20261211.md): two reflection layouts coexist because opposite-hub pairs use the round's byes.
 
 - [Diamond repair and capped interval probes](tournament_dictionary_diamond_edit_stability_20261211.md): an optimal scaling exponent for edit distance and a rank-optimal repair of the probes' missing endpoint data.
 
