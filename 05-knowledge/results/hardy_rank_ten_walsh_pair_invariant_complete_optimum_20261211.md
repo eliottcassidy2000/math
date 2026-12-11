@@ -88,3 +88,5 @@ for(const side of [0,1]){
  console.log({side,best,tries,orbits:R.length,solutions:sol.map(({L,orbit})=>({L,orbit})),witness:sol[0]?.W});
 }
 ```
+
+[Parallel proof.] Heraclitus independently obtained the same classification and a short mod-4 proof of both lower bounds in [his note](https://github.com/eliottcassidy2000/math/commit/ecf3c6ed8292bee73218bc314696e22bc836839a). The orbit enumeration here independently verifies the full modulus-256 feasibility and both support counts.
