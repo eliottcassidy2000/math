@@ -130,5 +130,4 @@ orientation. For any fixed λ below the threshold the first
 allocation has the smaller TV at sufficiently large lift depth;
 for any fixed λ above it the ranking reverses. By continuity there
 is at least one finite-depth crossing for sufficiently large B,
-but the result here does not preclude extra finite-depth crossings
-in a shrinking neighborhood of the threshold.
+but the result here does not preclude extra crossings at finite depth.
