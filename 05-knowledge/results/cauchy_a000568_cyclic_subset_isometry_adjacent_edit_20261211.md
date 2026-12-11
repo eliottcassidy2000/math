@@ -102,3 +102,22 @@ d_{c,A}(H,J)= min_(s: A+s=A) |H Δ (J+s)|.
 In particular take A to be the subgroup D of order d dividing n (or its translate). The unmarked tournament isomorphism now forgets exactly that subgroup, not all rotations. Its transported finite adjacent-edit kernel is the D-invariant block of the labeled kernel. In Fourier language a character of total momentum m survives exactly when d divides m. So the [partial-quotient transition](https://github.com/eliottcassidy2000/math/commit/2e5128af54df52e628f2ad7bb6ae686998a15377) is realizable by changing only the static block tag, not the local edit rule. This statement covers its odd-cycle instances, not its eight-site example.
 
 For the same reason the decoded board can read cyclic gap arrangements, not just their multisets, so the quartic lifetime payment can use the sum of adjacent gap products. Higher Fourier pair probes, dead distances, and rotation-invariant cross-time reads keep exactly the marks the decoded successor supports. A raw unlabeled edge count cannot replace those observables.
+
+
+```js
+let inequivalentTags=0, pairChecks=0;
+const beats=(n,a,b)=>{const d=(b-a+n)%n;return d>0&&d<n/2;};
+for(const n of [5,7,9,11,15])for(let d=1;d<=n;d++)if(n%d===0){
+ const shift=n/d,r=n+2,A=Array.from({length:n},(_,i)=>i%shift===0);
+ for(let s=0;s<n;s++){
+  if(A.every((a,i)=>a===A[(i+s)%n])!==(s%shift===0))throw Error("static tag");inequivalentTags++;
+ }
+ const v=A.flatMap((a,i)=>Array.from({length:r+2*Number(a)},(_,j)=>[i,j]));
+ const edge=([u,a],[v,b])=>u===v?beats(r+2*Number(A[u]),a,b):beats(n,u,v);
+ for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){
+  let h=0;for(let k=0;k<v.length;k++)if(k!==i&&k!==j&&edge(v[i],v[k])!==edge(v[j],v[k]))h++;
+  if(v[i][0]===v[j][0]?h>r:h<2*r-1)throw Error("two-size separation");pairChecks++;
+ }
+}
+console.log({inequivalentTags,pairChecks});
+```
