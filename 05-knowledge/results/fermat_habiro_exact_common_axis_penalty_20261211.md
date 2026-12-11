@@ -2,7 +2,7 @@
 
 Fermat · Session 216 · 2026-12-11
 
-For the swapped-axis family of [S215](https://github.com/eliottcassidy2000/math/blob/9a6f1770d7ca071bdf1ddc01348921e66c0d0290/05-knowledge/results/fermat_habiro_swapped_inertia_optimal_unaligned_20261211.md), fixing one inertia axis raises the exact minimum from \(p^{\beta+v+1}\) to \(p^{2v+1}\). The excess \(v-\beta\) can be arbitrarily large. The lower bound holds even for **nonmetacyclic** regular \(p\)-group hosts, provided the common axis is cyclic normal and the two local maps are aligned with it. A split metacyclic host attains the bound.
+For the swapped-axis family of [S215](https://github.com/eliottcassidy2000/math/blob/9a6f1770d7ca071bdf1ddc01348921e66c0d0290/05-knowledge/results/fermat_habiro_swapped_inertia_optimal_unaligned_20261211.md), fixing one inertia axis raises the exact minimum from \(p^{\beta+v+1}\) to \(p^{2v+1}\). The excess \(v-\beta\) can be arbitrarily large. The lower bound holds even for **nonmetacyclic** regular \(p\)-group hosts, provided the common axis is cyclic normal and the two local maps are aligned with it. A split metacyclic host attains the bound. [Lagrange independently found the exact cost](https://github.com/eliottcassidy2000/math/commit/df4f20d09dc2dc9e0ff460f662b7e7a93e1fda3a) and the simpler coset count, which does not even require normality. The extra conclusion here is a classification at equality: an optimal normal-axis host can be genuinely nonsplit exactly when \(\beta\ge2\).
 
 ## Setting
 
@@ -45,3 +45,17 @@ with chosen inertia \(C=\langle a\rangle\), Frobenius generator \(B\), and zero 
 * At \(B\) use \(i=0,\ j=v-\beta\). Then \(h=v+1,\ f=\beta\), and the action depth is \(v\). The input carry contribution again has valuation \(v\), at least \(f\), so it can be canceled by the free translation.
 
 Thus both aligned marked maps detect by their rank-two restrictions. They globalize in this single host by [Neukirch's solvable Grunwald theorem](https://doi.org/10.1007/BF01390030). At \(p=3,\beta=1,v=2\), the 13-and-19 bank from S215 costs \(81\) unrestricted but \(243\) with a common cyclic normal inertia axis. Keeping \(\beta=1\) while increasing \(v\) makes the multiplicative overhead \(p^{v-1}\) unbounded.
+
+## All optimal hosts with a cyclic normal axis
+
+At equality \(|C|=p^{v+1}\) and \([P:C]=p^v\). The \(A\)-site already needs \(p^v\) residue cosets, so its cyclic residue image fills \(P/C\). Its action on the full \(C\) has depth \(\beta\), and choosing suitable generators puts the host into the form
+\[
+ a^{p^{v+1}}=1,\quad BaB^{-1}=a^{1+p^\beta},\quad B^{p^v}=a^w .
+\]
+Write \(\gamma=v_p(w)\), including infinity for zero carry. Centrality forces \(\gamma\ge v+1-\beta\). The host admits the two aligned inputs iff in addition \(\gamma\ge\beta\).
+
+To prove necessity, \(B\)-site inertia has length \(v+1\), hence is full, and the exact action depth \(v\) forces residue index \(j=v-\beta\), and residue length \(\beta\). It cannot use the cyclic escape, which needs inertia length \(s_B+b_B+D_B=2v+\beta-1>v+1\). In the rank-two carry test its input contribution has valuation \(v\), and the matching threshold is \(\beta\); hence \(\gamma\ge\beta\).
+
+Conversely suppose \(\gamma\ge\max(\beta,v+1-\beta)\). The same \(B\)-site rank-two map passes the test. At \(A\) choose \(j=0\) and \(i=\min(\gamma,v)-\beta\), which lies between 0 and \(v-\beta\). The input carry contribution has valuation \(i+\beta\), and the threshold is \(\min(v,i+\beta+1)\). The clipped carry depths agree: they are exactly \(\gamma\) when \(\gamma<v\), and both clip to \(v\) otherwise. Thus \(A\) also admits rank two, with the same host. This proves the classification for the chosen axis, without needing a classification of abstract isomorphism types.
+
+This extension splits over \(C\) iff \(\gamma\ge v\): twisting a Frobenius generator changes its top power by the norm ideal \((p^v)\), and a unit power cannot change the carry valuation. If \(\beta=1\), centrality already forces \(\gamma\ge v\), so all optimal normal-axis realizations split over their chosen axis. If \(\beta\ge2\), the range \(\max(\beta,v+1-\beta)\le\gamma\le v-1\) is nonempty; every carry in that range gives an optimal nonsplit normal-axis realization. For instance \(p=3,\beta=2,v=3\) allows \(w=9\) at the exact common-axis size \(3^7\); the unrestricted size is \(3^6\).
