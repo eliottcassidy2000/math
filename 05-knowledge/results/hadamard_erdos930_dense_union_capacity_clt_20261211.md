@@ -26,3 +26,13 @@ A union is uncertified exactly when every chosen interval is mark-free. The larg
 The same CLT in fact holds for every 1<=a<b, including the full bank starting just above W. Couple total mark counts, rather than separately coupling each prime. Given the number N of active primes, their mark locations are exactly N iid uniform sites: positional randomness is independent of the vector of active-prime indicators. Now N is a sum of independent Bernoulli variables of means b_p, with mean W lambda_W and variance W lambda_W−sum b_p². At a=1 as well, sum b_p²=O(W/log W)=o(W), by dyadically summing the elementary prime counting bound pi(x)=O(x/log x). Thus both N and a Poisson(W lambda_W) count, centered by W lambda_W and rescaled by sqrt(W), converge to the same continuous Gaussian. Couple them by common uniform quantiles; their difference divided by sqrt(W) converges to zero in probability. Supply them both with the same iid sequence of uniform site addresses, stopping at their respective total counts. The site configurations differ at no more than |N−N'| sites. Lipschitz continuity of capacity now transfers the iid-site renewal CLT exactly as above, but at the original lower cutoff W. This coupling extends at once to any fixed vector of interval lengths, using the simultaneous renewal reward covariance.
 
 The one-dimensional quantile step is important: the earlier prime-by-prime expected number of differences can be of order W/log W and does not control a sqrt(W) fluctuation at a=1. The sites themselves need no stronger independence claim, and this refinement is still for uniform CRT starts.
+
+
+## Explicit joint Gaussian at several interval lengths
+
+Fix lengths l_1,...,l_s and let L be their least common multiple. A single geometric gap splits as G=LQ+R with independent Q and R, Q geometric of ratio q^L and R truncated on {0,...,L−1} with probabilities (1−q)q^j/(1−q^L). Let c_i=c_(l_i)(q) and V_i(r)=floor(r/l_i)−c_i(r+1). The joint covariance of the normalized capacities is
+
+    Sigma_ij = (1−q) [L²(1/l_i−c_i)(1/l_j−c_j) q^L/(1−q^L)²
+                      + Cov_R(V_i(R),V_j(R))].
+
+This follows by applying the same renewal CLT to arbitrary linear combinations of the rewards. It gives the simultaneous probability that each of several requested interval sizes is certified, via the corresponding multivariate Gaussian orthant. For lengths 1 and 2 and q=1/2, the separate variances are 1/4 and 17/108, and the covariance is 7/36. Thus these two capacity gates are strongly correlated, but neither is determined by the other.
