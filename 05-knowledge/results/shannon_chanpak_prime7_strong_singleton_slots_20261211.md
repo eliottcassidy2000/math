@@ -112,3 +112,13 @@ for M,out in [(3,[6,24,18,21,1]), (5,[66,8,3,5,15,31,62]),
               (27,[100,37,136,211,263,476,278,339,15])]:
     assert same_as_one(out,M)
 ~~~
+
+## The prime-plus-two pattern breaks immediately at 11
+
+Modulo 11 the strong order-11 board with masks
+\(898,1520,827,1283,873,1993,1165,1308,576,202,789\)
+already replaces a singleton. Its exact polynomial is
+\[
+ P(z)=z^{11}+88z^9+2046z^7+14146z^5+23628z^3+3982z.
+\]
+Every coefficient except the leading one is divisible by 11, so \(P(z)\equiv z^{11}\equiv z\pmod {11}\) for all integers \(z\). The lower bound \(11\mid n!\) makes order 11 minimal. Append this modulus and mask list to the replay's final loop. In particular there is no uniform rule saying every nontrivial strong replacement must exceed its prime modulus.
