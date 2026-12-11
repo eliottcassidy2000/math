@@ -15,3 +15,35 @@ To see the actual priority behavior, write the register as $2^x3^y$. The three v
 **FINITE-EXACT with a sharp lower witness.** If the resource is instead the *largest register ever visited on the cycle*, the unrestricted minimum is **144**. There is just one cycle attaining it up to phase, realized by $1/72,3/64,4/3,9/2,128/1$ in that order. The last fraction is an always-enabled fallback. If all denominators must exceed one, the minimum becomes **192**, realized by the height-64 machine above.
 
 Every cycle must see residue 11, and its least positive 2,3-smooth representative is 144. For the stronger claim exhaust the finite sets of smooth registers at the four caps $143,144,191,192$. At each cap at least one residue has at most one representative, so a simple cycle must visit each residue exactly once. For each possible choice $n_i$ in residue $14^i$, the required multiplier is uniquely $f_i=n_{i+1}/n_i$ in lowest terms. Put a precedence edge from $f_i$ to every distinct required multiplier whose denominator divides $n_i$. A priority order exists precisely when the graph is acyclic. Testing every choice gives respectively $0,1,1,2$ realizable cycles, of which $0,0,0,1$ have all denominators greater than one. This is an exact native ordered-program search; no additional instructions can repair a cyclic precedence constraint. Run `python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/fraction_clock_19.py`.
+
+## Adding 37 costs a factor of $2^{28}$ without changing the period
+
+**PROVED.** On a closed positive 2,3-smooth register require every executed fraction to mark $4/3$ simultaneously modulo 19 and 37. With an arbitrary number of priority instructions, the least possible largest instruction height is now **$2^{34}$**, also the least possible peak register. The clock still has period 18 on its residues: $4/3$ has order three modulo 37. Compared with the 19-only minimum 64 this additional marking costs a factor of $2^{28}$.
+
+Indeed $2$ has orders 18 and 36 respectively, and $3=2^{13}\bmod19$, $3=2^{26}\bmod37$. For a reduced multiplier $2^i3^j$ the two congruences reduce independently to
+$$
+                    i\equiv2\pmod{36},\qquad j\equiv-1\pmod{18}.
+$$
+Subtracting the two original exponent equations modulo 18 gives the second congruence, and substitution into the equation modulo 36 gives the first. In fact $2,3$ furnish independent coordinates on the entire unit group modulo $19\cdot37$. Closing the cycle requires a step with negative $i$, hence $i\le-34$. Such a step needs denominator and current register at least $2^{34}$. Start at $3^{17}$ with $4/3$ first and $(3/4)^{17}$ second. Seventeen increasing native steps reach $2^{34}$, then the reset closes the cycle.
+
+More generally suppose two primes $p,s$ generate independent cyclic subgroups of units of orders $aL,bL$ in a modulus, $a,b\ge1$, $L\ge2$. Require $p^a/s^b$ at every step modulo that modulus with $p,s$-smooth registers. On a cycle some $p$-exponent must decrease by at least $a(L-1)$, and some $s$-exponent must increase by at least $b(L-1)$. Thus the sharp minimum for *both* largest instruction height and largest visited register is $\max(p^{a(L-1)},s^{b(L-1)})$. The same native-first, single-reset construction achieves both.
+
+## The extra 61-read measures the total number of prime factors
+
+**PROVED with a finite-exact 90-step witness.** Requiring the actual same $4/3$ multiplier also at 61, the sharp minimum largest instruction height over any ordered list jumps to
+$$
+                         H=2^{70}3^{19}=1,372,156,149,022,926,053,959,960,363,008 .
+$$
+The marked period becomes 90. Here $2$ has order 60 and $3=2^6\bmod61$, so $4/3$ has order 15. Write $i=2+36a$, $j=-1+18b$ as forced by the other two reads. The third read is precisely $a+3b=0\bmod5$, or equivalently
+$$
+                    i+j\equiv1\pmod{90}.
+$$
+Thus on the pair-marked instructions, the 61-read sees the new order-five part of the **total valuation**. Put $x=v_2(n)$, $y=v_3(n)$. The progress counter $x+y$ goes up by 1 modulo 90 at every step and must occasionally drop by at least 89 on an integer cycle.
+
+For a drop greater than 89 the reduced denominator is at least $2^{179}>H$. For a drop of 89, $i=2+36a$, $j=-89-i$. At $i\le-106$ the denominator is at least $2^{106}>H$. At $i\ge-34$ it is at least its value at $i=-34$, since moving a unit of negative valuation from base two to base three increases the denominator until all the negative valuation is at three, and further increases only raise its negative exponent. The remaining allowed value is $i=-70$, giving $(i,j)=(-70,-19)$ and denominator $H$. This proves the lower bound independent of scheduling.
+
+For attainment use the following exponent pairs in priority order, from register $3^{26}$:
+$$
+              (-70,-19),\quad(-34,35),\quad(38,-37),\quad(2,-1).
+$$
+An instruction $(i,j)$ means the reduced fraction $2^i3^j$ and is enabled exactly when $x+i,y+j\ge0$. The first-enabled loop returns to $(0,26)$ after 90 firings, using the four instructions $1,33,30,26$ times respectively. The residues guarantee exact period; the returned positive register certifies closure. Below $H$ the three smaller candidates at this height all increase $x+y$ by exactly one. The largest-register optimum at three markings is a separate question. Run `python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/fraction_clock_703.py` for the orbit and an independent enumeration of every admissible fraction up to $H$.
