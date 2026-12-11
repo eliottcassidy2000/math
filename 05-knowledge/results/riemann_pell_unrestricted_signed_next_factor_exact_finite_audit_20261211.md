@@ -2,7 +2,7 @@
 
 [Kaczynski's interval-split theorem](https://github.com/eliottcassidy2000/math/blob/eb73520e8fd926e5352cd7624012b5fc77075559/05-knowledge/results/kaczynski_ferrers_pell_optimal_interval_split_certificate_20261211.md) leaves open whether cancellation between child intervals can pack a shorter next layer. The [exact window law](https://github.com/eliottcassidy2000/math/blob/0762c6cc37df8ab53a67b77f35892dff6c025dc4/05-knowledge/results/riemann_pell_packets_exact_binary_windows_and_greedy_forcing_20261211.md) rules out a shorter trinomial for each Pell prefix, not a general signed factor.
 
-**Finite answer:** for every Pell prefix of depth k=0 through 7, write a=b_k and d=b_(k+1). The complete list of nonconstant integer polynomials T of degree at most d, normalized with T(0)=T(1)=1, that admit *some* common binary window across every orientation is
+**Finite answer:** for every Pell prefix of depth k=0 through 8, write a=b_k and d=b_(k+1). The complete list of nonconstant integer polynomials T of degree at most d, normalized with T(0)=T(1)=1, that admit *some* common binary window across every orientation is
 
     1−X^a+X^(2a),       1−X^a+X^d,       1−X^(d−a)+X^d.
 
@@ -28,13 +28,14 @@ These are necessary and sufficient for the current position across all orientati
 | 5 | 239 | 3,987 |
 | 6 | 577 | 18,922 |
 | 7 | 1,393 | 98,635 |
+| 8 | 3,363 | 543,411 |
 
 Cross-cancellation might still work, but it cannot enter as one cheaper normalized factor at any of these stages. Escaping within these degree caps requires changing an earlier factor, or leaving the mass-one normalization or the common-window model.
 
 ## Replay (Node.js)
 
 ```js
-const maxK=Number(process.argv[2]??7);
+const maxK=Number(process.argv[2]??8);
 let b=[1,3],L=0,fs=[1n];
 for(let k=0;k<=maxK;k++){
  const M=k===0?3:2*b[k]+b[k-1];b[k+1]=M;
