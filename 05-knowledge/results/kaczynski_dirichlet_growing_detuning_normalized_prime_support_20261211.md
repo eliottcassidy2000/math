@@ -24,3 +24,13 @@ For fixed \(x\), split \(g_x(\alpha)=\overline g_x+F'_x(\alpha)\) with \(F_x\) t
    =\frac{F_x(\alpha)}{d Z_L}+O(d^{-2}+e^{-L/8}/d).
 \]
 Indeed the endpoint at \(s=0\) has \(w_L(0)=1\), and a second bounded periodic primitive of \(F_x\) handles the term with \(w'_L\). The \(L^1\) norm of \(w''_L\) and endpoint derivative are bounded independently of \(L\). Thus, uniformly, the only normalization change to the angular correction is relative \(O(1/L)\), not an additive \(O(1/L)\) in the support. Minimize over \(x\), using the strict mean minimum and positive curvature at \(x=1/3\), then maximize over phase: this gives precisely \(\kappa=\max_\alpha F_{1/3}(\alpha)\). No limit in \(d\) was taken before the prime limit.
+
+
+## Combine both improvements
+
+[Shannon's quadratic fast-phase estimate](https://github.com/eliottcassidy2000/math/commit/cabbf9dc41ee4629d9af1690fb8290f2b0b93d91) can be applied without replacing this exact radial weight. On the truncated interval use the positive decomposition
+\[
+ \frac{e^{-s}}{1-2s/L}
+   =\int_0^\infty e^{-v}e^{-(1-2v/L)s}\,dv .
+\]
+Omitting \(v>L/4\) contributes \(O(e^{-3L/16})\) to the integrated mass, since \(1-2s/L\ge3/4\). For the remaining \(v\), the rate \(1-2v/L\) is between \(1/2\) and 1; extending the \(s\) integration to infinity costs \(O(e^{-L/16})\). After rescaling \(s\), Shannon's bound \(O(1/h+(d/h)^2)\) holds with one uniform constant for all the retained exponential rates. Integrating that bound against \(e^{-v}dv\) and using \(Z_L\asymp1\) proves the same estimate for the exact normalized weight. Consequently the combined conditions are \(d^{3/2}=o(h)\) and the prime slack above, still **without** \(d=o(\log X)\). For example \(d=\exp((\log X)^{1/4})\) and \(h=d^{7/4}\) now suffice. Neither improvement has to be traded away to keep the other.
