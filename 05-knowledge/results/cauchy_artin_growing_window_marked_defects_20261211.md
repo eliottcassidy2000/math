@@ -55,7 +55,7 @@ Here g is supported on the relevant squarefree products. Extending the Euler pro
 
 ## 4. What remains for the conjecture
 
-For any fixed B≥2, gates \ell between sqrt(X)/(log X)^B and sqrt(X)(log X)^B contribute at most O(X log log X/(log X)²), even without the power condition: [Brun–Titchmarsh](https://doi.org/10.1016/0022-314X(73)90085-5) bounds progression p≡1 mod \ell by O(X/(\ell log X)), and prime reciprocal mass in this narrow logarithmic interval is O(log log X/log X). For larger \ell, p divides some 6^r−1 with r≤sqrt(X)/(log X)^B. The logarithm of the product of these integers is O(X/(log X)^(2B)), and each counted p≥\ell contributes ≫log X, so this part is smaller still.
+For any fixed B≥2, gates \ell between sqrt(X)/(log X)^B and sqrt(X)(log X)^B contribute at most O(X log log X/(log X)²), even without the power condition: [Brun–Titchmarsh](https://doi.org/10.1112/S0025579300004708) bounds progression p≡1 mod \ell by O(X/(\ell log X)), and prime reciprocal mass in this narrow logarithmic interval is O(log log X/log X). For larger \ell, p divides some 6^r−1 with r≤sqrt(X)/(log X)^B. The logarithm of the product of these integers is O(X/(log X)^(2B)), and each counted p≥\ell contributes ≫log X, so this part is smaller still.
 
 Thus the missing implication is an o(Li(X)) union bound on **surviving** primes with a failing \ell in
 \[
