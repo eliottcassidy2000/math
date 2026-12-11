@@ -47,6 +47,17 @@ The argument also covers [Hadamard's wider banks](hadamard_erdos930_tunable_prim
 
 To see the only changes, the Bonferroni replacement cost through \(D\log W\) primes is now \(X^{-1}\exp(O_D(\log W\log P_W))\). The total excluded mass is still \(O(\log W)\), because test lengths are \(O(\log W/\lambda)\) and \(\mu\) has logarithm asymptotic to \(\log W\). The quadratic log error stays negligible by \(\sum_p q_p^2\le O(\lambda/W)\) for the common primes, with the same estimate for additional types. For a fixed \(r\) named common starts conditional on avoidance, inclusion-exclusion in the \(r\) start sites replaces the previous sparse factor \(\lambda^r\) by \((1-e^{-\lambda})^r(1+o(1))\). In detail, the probability of no common mark in any prescribed \(h\) of these sites is \(e^{-h\lambda}+O_r((1+\max_p |U_p|)\sum_{\rm common}q_p^2)\). This error is \(o(m_0^r)\) for fixed \(r\), uniformly in the new range. The private-start expectation is now \(O((\lambda_i-\lambda)/m_0)=o(1)\), since the extra rates are \(O(\lambda/\log W)\) and \(\lambda=o(\log W)\). All remaining factors and the overlap formula are unchanged.
 
+## Several disjoint intervals in each bank
+
+One can keep the full joint count of qualifying runs instead of its void event. For each nonempty \(B\subseteq[m]\), count common starts whose set of passed tests is exactly \(B\). These counts converge jointly to independent Poisson variables of means
+\[
+ m_B=\sum_{J\supseteq B}(-1)^{|J\setminus B|}
+ \exp\left(-\max_{i\in J}x_i-\sum_{S:S\cap J\ne\varnothing}\tau_S\right).
+\]
+Indeed this is another finite inclusion-exclusion at each start in the same mixed factorial-moment calculation. Therefore each bank counts the sum of subtype variables whose \(B\) contains that bank.
+
+For the certificate question about every union of \(r_i\) disjoint intervals of length at least \(\ell_i\), each bank succeeds exactly when its unmarked-run capacity \(\sum_g\lfloor g/\ell_i\rfloor\) is below \(r_i\), where \(g\) ranges over unmarked-run lengths. At the present fixed critical lengths no bank has a \(2\ell_i\) run with high probability, by a union bound on starts and the same typed avoidance estimate (the bound is \(O(W/\mu^2)=o(1)\)). The capacity is then its qualifying-run count. Thus the joint certificate probability tends to the probability that the corresponding sums of the independent subtype variables are all below the respective \(r_i\), for any fixed \(r_i\). At two banks, if \(M_1,M_2\) are the two marginal run means and \(M_{12}\) the shared-start mean, the representation is \((U_1+U_{12},U_2+U_{12})\) for independent Poissons of means \(M_1-M_{12}, M_2-M_{12}, M_{12}\). This uses the disjoint-interval capacity observation from the simultaneous single-bank seminar work and adds the joint correction.
+
 ## Replay
 
 Node; 92 exact-dyadic switch examples compare the exponent by inclusion-exclusion with a direct enumeration of which types are present.
