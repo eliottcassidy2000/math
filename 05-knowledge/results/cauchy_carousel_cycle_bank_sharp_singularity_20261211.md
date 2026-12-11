@@ -30,7 +30,7 @@ In the odd regular carousel, direct diagonalization of the circulant gives one c
              =-\log(1-x)+C_{\rm car}+o(1),\quad
  C_{\rm car}=-1+\sum_{k\ge2}\frac{\big[(1-2^{-2k})\zeta(2k)\big]^2-1}{k}.
 \]
-The constant series converges geometrically.
+The constant series converges geometrically. [Hardy independently obtained the carousel trace series and order of the TV deficit](https://github.com/eliottcassidy2000/math/commit/7baaebb9a5297f12f1cc7a0a75d5b80e2c0f976b). The new comparison here is the supremum over all starts to additive o(1), and hence sharpness of the constant within this detector bank.
 
 ## 3. Why the additive constant is optimal
 
@@ -75,7 +75,7 @@ for(let k=2;k<30;k++){
  let h=0;for(let j=1;j<=1000;j++)h+=(2*j-1)**(-2*k);
  C+=(h*h-1)/k;
 }
-console.log({C,eta,lowerApprox:8-8*C});
+console.log({C,eta});
 for(const x of [0.1,0.8,0.98,0.999,0.99999]){
  let rem=0;
  for(let i=1;i<=150;i++)for(let j=1;j<=150;j++)if(i+j>2)
