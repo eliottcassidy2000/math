@@ -96,3 +96,29 @@ for(const o of bits){
 }
 if(count!==1750)throw Error("triple count");
 ~~~
+
+## A fixed pentagon sees a genuine pair packing
+
+Root a pentagon at \(o\). It specifies two branches and one
+matched leaf in each. In the HS graph every choice of a third
+branch determines exactly one Petersen seed on this pentagon,
+by taking the six-cycle through the specified leaf in the
+three-fiber restriction. Thus each HS pentagon lies in
+exactly five of its Petersen subgraphs. Equivalently, the
+105 rooted seeds give \(50\cdot105/10=525\) unrooted Petersen
+subgraphs in an HS graph.
+
+Now fix a pentagon in the hypothetical ambient Moore-57 graph.
+Its HS extensions give five-subsets of the 55 outside branches.
+Different extensions' subsets intersect in at most one
+element: two common outside branches would share a marked
+four-window, impossible by uniqueness. Hence these extensions
+are a packing of pairs. Each outside branch occurs at most
+\(\lfloor54/4\rfloor=13\) times, since it uses four other branches
+per extension without repeats. In particular at most
+\(55\cdot13/5=143\) HS graphs extend the pentagon.
+If equality holds, the leave graph on outside labels is
+2-regular: each branch has 54 possible partner labels and
+exactly \(13\cdot4\) covered partners. This is a sharp structural
+condition at the cap, not a claim that an ambient Moore graph
+or such a saturated packing is realizable.
