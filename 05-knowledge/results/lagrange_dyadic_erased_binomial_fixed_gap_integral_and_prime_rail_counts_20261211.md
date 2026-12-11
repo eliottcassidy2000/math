@@ -95,6 +95,40 @@ the large-prime fraction is asymptotic to 2pi² K(L)/log³ Q.
 This is a global count in the fixed-gap slice, distinct from the
 [fixed-prime-bank local densities](heraclitus_dyadic_rail_candidate_local_sieve_densities_20261211.md).
 
+## 4. A uniform growing-gap prime asymptotic
+
+The fixed-gap prime formula was also obtained independently by
+[Kaczynski](https://github.com/eliottcassidy2000/math/commit/7b75c38931165549ba1d1352e96eb3761cc67ad7).
+The interval description also reaches uniformly to a growing L:
+for any fixed eta>0 and 2≤L≤Q^(13/60−eta), the prime count is
+
+    (1+o_eta(1)) Q sum_(1≤a≤Q, a odd) 1/[a v_a log(M/a)].
+
+Indeed write delta=13/60−eta, choose theta>17/30 and lambda>delta
+so close to 17/30 and delta respectively that
+1−2lambda>theta(1+delta−lambda). For a≤Q^lambda, an interval
+starts at a location comparable to M/a and has length comparable
+to Q/(a v_a)≥Q/a². The chosen inequality implies a uniform
+short-interval margin: Q/a² ≫ (M/a)^theta, since
+Q^(1−theta) L^(−theta) a^(theta−2) is smallest at the upper
+limits for both a and L. Apply [Guth–Maynard, Corollary 1.3](https://arxiv.org/html/2405.20552#S1.Thmcor1)
+on each interval (partition intervals longer than x^0.99 into
+shorter intervals of comparable length, for instance about x^0.9).
+The logarithm throughout the interval is log(M/a)+O(1), and
+all its primes exceed sqrt(M). Replacing the exact interval
+length by Q/(a v_a) incurs total error O(Q^lambda), negligible.
+
+The number of integral corners with a>Q^lambda is
+O(QL/Q^lambda)+O_epsilon(M^(1/2+epsilon)): sum the elementary
+fixed-a bound up to sqrt M and then use the divisor bound.
+It is o(Q/log Q) since lambda>delta. The same elementary
+series bound extends the main sum from a≤Q^lambda to a≤Q.
+The first term of the weighted sum alone contributes Q/log M,
+so the errors are relative o(1). At fixed L the logarithm
+can be replaced by log Q in the leading coefficient, recovering
+the fixed-gap result. In the growing regime it remains inside
+the sum. No endpoint or optimality assertion is made for 13/60.
+
 ## Replay
 
 The replay counts integer and prime corners for L=2,4,8,16 through
