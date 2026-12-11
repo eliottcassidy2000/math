@@ -159,10 +159,69 @@ def stable_spectrum():
                 for d in range(h):
                     expected[d] += 2 * 3 ** d
             assert Counter(current.values()) == expected
+            if h >= 2:
+                assert sum(v > h for v in current.values()) == 3**(h-1)+1
+                below = 5*3**(h-1)-1 if split else 2*3**(h-1)
+                assert sum(v < h for v in current.values()) == below
             exceptional = current
 
 
+def ordered_registers():
+    from itertools import permutations
+
+    def check(hmap, kmap):
+        modulus = len(hmap)
+        arcs = set()
+        for u in range(modulus):
+            g = u
+            for j in range(1,modulus+1):
+                following = hmap[j % modulus] ^ kmap[g]
+                assert (g, following) not in arcs
+                arcs.add((g, following))
+                g = following
+            assert g == u
+        assert len(arcs) == modulus ** 2
+
+    perms = [f for f in permutations(range(4)) if all(f[x^2] == f[x]^2 for x in range(4))]
+    for hmap in perms:
+        for kmap in perms:
+            check(hmap, kmap)
+    for bits in range(3,9):
+        m = 1 << bits
+        maps = ([x for x in range(m)], [(x+1) % m for x in range(m)],
+                [((3*x-1)*pow(5,-1,m)) % m for x in range(m)],
+                [(x ^ ((x*x)<<1)) % m for x in range(m)])
+        for f,k in ((0,0),(0,1),(2,3),(3,2)):
+            check(maps[f],maps[k])
+    assert [((j+1)%8)^j for j in range(8)] == [1,3,1,7,1,3,1,7]
+
+
+def collision_clock():
+    # H(n) is computed from its binary digits, independently of the game clock.
+    def tally(n):
+        total = 0
+        prefix = 0
+        for bit in bin(n)[2:]:
+            digit = int(bit)
+            total, prefix = 2*total + prefix + digit, 2*prefix + digit
+        return total
+
+    raw = 0
+    for height in range(1,65536):
+        raw = height ^ (raw + 1)
+        if height % 16 == 15:
+            n = (height + 1) // 16
+            assert raw + 1 == 64 * tally(n)
+            if not ((height + 1) & height):
+                r = (height + 1).bit_length() - 1
+                assert raw == (2*r-4)*(height+1)-1
+    assert tally(15) + 7 == 39 and 64*tally(15)-1 == 2047
+    print("collision-parent valuation clock through height 65535; H(15)+7=39")
+
+
 if __name__ == "__main__":
+    collision_clock()
+    ordered_registers()
     arithmetic()
     stable_spectrum()
     primes = [p for p in range(3, 312, 2) if all(p % q for q in range(2, isqrt(p) + 1))]

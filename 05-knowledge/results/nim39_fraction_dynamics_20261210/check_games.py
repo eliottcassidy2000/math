@@ -12,10 +12,10 @@ GHOST = {
 }
 
 
-def histogram(board, size):
+def histogram(board, size, shift=0, column_shift=0):
     result = [0] * size
     for (row, col), mass in board.items():
-        result[row ^ col] += mass
+        result[((row + shift) % size) ^ ((col + column_shift) % size)] += mass
     return result
 
 
@@ -62,6 +62,17 @@ def check_board():
         dims = tuple(size - rank(rows, modulus) for modulus in (None, 2, 3))
         assert dims == (2 * depth, 3 * depth - 2, 2 * depth)
         print(f"size {size}: dimensions over Q, F2, F3 = {dims}")
+
+    for depth in (2,3,4):
+        size = 1 << depth
+        ghosts = [translate(i,j) for i,j in product(range(size-3),repeat=2)]
+        shifts = (product(range(size), repeat=2) if size <= 8 else
+                  ((i,j) for i in range(size) for j in (0,i,(i+size//2)%size)))
+        for shift, column_shift in shifts:
+            rows = [histogram(g,size,shift,column_shift) for g in ghosts]
+            dims = tuple(size-rank(rows,field) for field in (None,2,3))
+            assert dims == (2*depth,3*depth-2,2*depth)
+    print("independent row and column shifts preserve the ghost dimensions")
 
     for offset, expected in [
         ((0, 1), [0, -1, 1, 0, 0, 1, -1, 0]),
