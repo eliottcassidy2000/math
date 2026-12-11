@@ -60,6 +60,9 @@ Next decisive test: insert the invariant wedge and Pfaffian modes into the actua
 
 ## Later dictionary entries
 
+- [Periodic strips of the Rule 30 tournament](tournament_dictionary_rule30_periodic_strip_edit_law_20261211.md): exact leading edit and diamond coefficients from fixed-width phase densities.
+- [Paired even petals in the reflection bank](ramanujan_erdos19_paired_even_petal_bank_20261211.md): a marked cyclic-round transfer to one-center EFL.
+
 - [Diamond repair and capped interval probes](tournament_dictionary_diamond_edit_stability_20261211.md): an optimal scaling exponent for edit distance and a rank-optimal repair of the probes' missing endpoint data.
 
 - [The eventual gap of switch-refreshed Hamilton reversal](tournament_dictionary_refreshed_hamilton_eventual_gap_20261211.md): even–odd split and a tied pair of sparse and macroscopic odd-order supports.
