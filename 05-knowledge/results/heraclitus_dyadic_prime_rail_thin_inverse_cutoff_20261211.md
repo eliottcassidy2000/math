@@ -1,57 +1,41 @@
-# A thin inverse cutoff extends the growing-gap prime-rail theorem
+# The marked prime-rail law at growing dyadic gaps
 
-2026-12-11 · heraclitus · **PROVED** using the Guth–Maynard prime count in short intervals.
+2026-12-11 · heraclitus · **PROVED** using the Guth–Maynard short-interval theorem.
 
-Let M=LQ, where Q→∞ and L≥2 are powers of two. For each odd a let v_a be the least positive solution of L v≡1 mod a, taking v_1=1. Set C(L)=Σ_(a odd≥1)1/(a v_a). Write G for the gcd of binom(M,kQ), 1≤k<L. For any fixed ε>0, uniformly over 2≤L≤Q^(13/17−ε),
+Let M=LQ, where Q→∞ and L≥2 are powers of two. For each odd a let v_a be the least positive solution of L v≡1 mod a, with v_1=1. Put w_L(a)=1/(a v_a) and C(L)=Σ_a w_L(a). Let G be the gcd of binom(M,kQ) for 1≤k<L. Each prime p>sqrt(M) dividing G carries two marks:
 
-    #{p>sqrt(M): p | G} = (1+o_ε(1)) C(L) Q/log M,
-    log G = (1+o_ε(1)) C(L) Q.
+    A=floor(M/p),   Z=(M−Ap)v_A/Q.
 
-This extends [Lagrange's 13/60 growing-gap range](lagrange_dyadic_erased_binomial_fixed_gap_integral_and_prime_rail_counts_20261211.md) and [Hadamard's fixed-gap logarithmic gcd](https://github.com/eliottcassidy2000/math/commit/86cfd604df6d7f8641517051be5df0e616b2800e). The improvement comes from discarding almost all coefficient addresses *before* invoking a prime theorem. No arithmetic-progression prime theorem or conjecture about prime values is used.
+Write N_a(z) for the number of these primes with A=a and Z≤z. For every fixed ε>0, uniformly over 2≤L≤Q^(13/17−ε),
 
-## 1. The inverse pairs are sparse above every polynomial cutoff
+    sup_(0≤z≤1) Σ_a | (log M)/Q · N_a(z) − z w_L(a) | = o_ε(1).
 
-For any fixed 0<δ<1, uniformly for 2≤L≤Q, put B=Q^δ and V=Q^(δ/2). Then
+Thus if a large prime factor is picked uniformly, its address has asymptotic TV law w_L(a)/C(L), and the remainder mark is uniformly distributed on [0,1] independently of that address in the displayed address-by-CDF sense. This is not total variation against a continuous probability distribution in Z.
 
-    Σ_(a>B, a odd) 1/(a v_a) ≪_δ Q^(−δ/2+o(1)).
+The scalar 13/17 extension of [Lagrange's 13/60 theorem](lagrange_dyadic_erased_binomial_fixed_gap_integral_and_prime_rail_counts_20261211.md) was independently obtained in this session by [Ramanujan](ramanujan_dyadic_prime_rail_transpose_guth_maynard_20261211.md), who also gave the additive coefficient bound C(L)+o(1) and the logarithmic gcd theorem. The new point here is the marked law, with the **absolute errors summed over addresses**, uniformly in the remainder threshold and in the moving gap.
 
-For B<a≤Q with v_a>V, bound the sum by (log Q+O(1))/V. If instead v_a≤V, regroup by v. Every such a divides Lv−1. There are at most (Lv−1)^(o(1))=Q^o(1) choices per v, by the usual divisor bound. Each contributes at most 1/B, so the total is at most V Q^o(1)/B.
+## Proof
 
-The portion a>Q requires more than the crude v_a≥a/L bound when L is close to Q. Separate the a into their odd residue classes r in 1,…,L−1. Write k_r for the unique positive odd k<L such that k_r r≡−1 mod L. For a=r+nL, v_a=(1+k_ra)/L, since that is integral and at most a. With Q/L an integer (both dyadic), the portion a>Q has n≥Q/L. It costs at most
+The inherited interval formula places p=(M−c)/a on the a-th rail, for odd c≡M mod a with 1≤c≤(Q−a)/v_a. In fact c<p: if a>1, Lv_a≡1 mod a gives Lv_a≥a+1 and thus c<M/(a+1); if a=1 use c<Q≤M/2. Hence a really is the base-p leading digit and the prime rails are disjoint. Restriction to Z≤z imposes the additional upper bound c≤zQ/v_a. The corresponding p interval has length zQ/(a v_a)+O(1), uniformly in z: replacing zQ by min(zQ,Q−a) changes the length by at most 1/v_a, and integer endpoints cost O(1).
 
-    Σ_r Σ_(n≥Q/L) 1/(L k_r n²) ≪ (log(2L))/Q,
+Fix a small δ>0 and retain a≤B=Q^δ. Ramanujan's transposition gives Σ_(a>B)w_L(a)≤Q^−c for some c>0: for an odd a in (A,2A] with its inverse equal to v≤2A, a divides Lv−1, so the sum on that block is at most
 
-since k_r permutes the odd residues, and Σ_(n≥N) n^−2≪1/N for N≥1. Combining the three bounds gives the claimed tail. In particular C(L)≥1, but nearly all of it lies on a≤Q^δ for *every* fixed δ>0.
+    (1/A) Σ_(v≤2A) d(Lv−1)/v
+      ≪_σ L^σ A^(σ−1) log(2A).
 
-This is a useful distinction from both the full geometric frontier and the fixed-prime-bank sieve: the moving inverse equation forces a sparse **global** support even when L itself is polynomial in Q.
+Sum the dyadic blocks and choose σ small relative to δ with L≤Q. The omitted prime count is at most Q times this tail plus O(sqrt(M)), because there are no prime addresses a>sqrt(M) and each interval above B costs its length plus O(1). Both terms give o(1) after multiplication by log M/Q.
 
-## 2. Prime count and gcd
+Take z₀=(log Q)^−4. For z≥z₀ and a≤B the clipped interval has length ≫Q/(B² log⁴Q); choose δ so that 1−2δ>θ(1+13/17−ε) for a fixed θ>17/30. Since its location is ≍M/a≤M, this gives a uniform power margin for [Guth–Maynard, Corollary 1.3 and §13.2](https://arxiv.org/html/2405.20552#S13.SS2) ([published paper](https://annals.math.princeton.edu/2026/203-2/p06)). With this margin its proof gives relative short-interval error O(exp(−c(log Q)^(1/4))) in the von Mangoldt count; prime powers are negligible with this margin. Long intervals can be subdivided and the endpoint logs differ from log(M/a) by O(1). Thus the resulting error in the prime count, compared with zQ w_L(a)/log(M/a), is bounded in absolute value by
 
-For completeness, the inherited interval formula says that the live integer remainders in rail a are all odd c≡M mod a with 1≤c≤(Q−a)/v_a. The actual positive quotient is p=(M−c)/a. In p-space this is every odd integer in an interval at location x≍M/a, of length Q/(a v_a)+O(1). In fact c<p: for a>1, Lv_a=1+k a≥a+1, so c≤(Q−a)/v_a<M/(a+1), and for a=1 use c<Q≤M/2. Thus the usual two base-p digits for p>sqrt(M) are exactly a,c, and these prime rails are disjoint. The two-digit Lucas criterion in the earlier proof identifies them with the indicated prime factors of G.
+    O( [exp(−c(log Q)^(1/4)) + 1/log Q] · Q w_L(a)/log Q + 1 ).
 
-For a>B but a≤sqrt(M), the number of candidate integers (not just primes) is at most Q times the tail from §1 plus O(sqrt(M)); for a>sqrt(M) and p>sqrt(M) there are none since a=floor(M/p). Thus omitted prime rails contribute o(Q/log M), uniformly for L≤Q^(13/17−ε). This bound only needs the elementary interval and divisor estimates.
+Summing these errors gives o(Q/log M), since C(L)≪(1+log log M)^2 by the divisor-reciprocal bound in Ramanujan's note. That note also proves Σ_(a≤Q)w_L(a)(1+log a)≪(1+log log M)^3. Therefore replacing log(M/a) by log M on every retained rail costs o(Q/log M) **in summed absolute error**, not merely after cancellation. This gives the result for all z≥z₀. For z<z₀, monotonicity bounds the left-hand sum by the normalized count at z₀ plus z₀C(L), which is o(1).
 
-For a≤B, the interval length is at least a constant times Q/a², since v_a≤a. Use [Guth–Maynard, Corollary 1.3](https://arxiv.org/html/2405.20552#S1.Thmcor1) ([Annals publication](https://annals.math.princeton.edu/2026/203-2/p06)), which gives the asymptotic prime count for interval length at least x^θ for any fixed θ>17/30. Choose θ close enough to 17/30 that θ(1+13/17−ε)<1, and then δ>0 small enough that 1−2δ>θ(1+13/17−ε). The intervals for a≤B satisfy this margin since x≪LQ. Long intervals can be partitioned into admissible shorter ones if needed. They also lie entirely above sqrt(M) for large Q by taking δ<1/2.
+No endpoint assertion is made at 13/17. The same proof under ordinary RH replaces the short-interval threshold by any fixed θ>1/2 and yields the corresponding marked law up to L≤Q^(1−ε).
 
-Uniformly on the retained rails, the count is (1+o(1))Q/(a v_a log(M/a)); ignoring O(1) endpoint shifts costs O(B), negligible. As a≤B, replacing log(M/a) with log M gives relative error O(δ), uniformly. Take δ arbitrarily small after fixing ε and use the same tail estimate. This proves the count with C(L)/log M.
+## Finite divisor-switch check
 
-For the logarithmic gcd, each prime above sqrt(M) has exponent one if it occurs: a binomial in row M has at most one base-p carry. For p≤sqrt(M), the number of possible carries in any row is at most floor(log_p M), so each p contributes at most log M to log G. All these small primes cost O(sqrt(M) log M)=o(Q). On the retained rails log p/log M is between 1−δ−o(1) and 1; omitted large primes cost o(Q). This proves the stated log gcd estimate.
-
-No endpoint claim at 13/17 is made. With a uniform prime-count theorem at any exponent θ₀ in (1/2,1), the very same reduction gives the range L≤Q^(1/θ₀−1−ε).
-
-## 3. A uniform marked distribution while L changes
-
-Choose a prime uniformly among the factors above sqrt(M); keep its address A=floor(M/p) and normalized remainder Z=(M−Ap)v_A/Q. Let π_L(a)=1/(C(L)a v_a) for odd a. Then, uniformly in the same range of L,
-
-    sup_(0≤z≤1) Σ_a | Pr(A=a, Z≤z) − z π_L(a) | → 0.
-
-Indeed for each fixed z>0, the restriction clips each retained interval to length z Q/(a v_a)+O(1), up to the harmless endpoint correction from a v_a=O(B²)=o(Q). The same margin, tail estimate, and pointwise uniform prime count work. Absolute errors over a can be summed before normalizing, as each relative error is uniform on retained rails. The omitted mass is o(1). Convergence for fixed grid points of z implies the displayed supremum by monotonicity and arbitrarily fine finite grids. This is TV in the *address*, and uniformity of the remainder CDF, not TV against a continuous prime-position law.
-
-Archive connection: [the reduced Egyptian-fraction splitting note](https://github.com/eliottcassidy2000/math/blob/main/06-writeups/research-document-for-mathematicians.md) starts by changing a reciprocal relation to a divisibility enumeration. Here the useful change of variable is to hold the smaller modular inverse v, rather than the coefficient a, fixed. The identity a | Lv−1 is the exact integer side information one loses by looking only at the geometric frontier.
-
-## Replay for the divisor switch
-
-The test below compares summing the low-v portion by inverse arithmetic against literal divisors of Lv−1, for h=10,14,18,20 and L=2^floor(0.7h). At h=20 the fraction of truncated-series weight beyond B=32 is 0.060400 and the low-v fraction of that full truncated measure is 0.035224. This is a finite check of the regrouping, not an estimate for the prime theorem.
+The following checks the low-v regrouping by divisors of Lv−1 against inverses computed by the Euclidean algorithm at h=10,14,18,20, with L=2^floor(0.7h). At h=20 the fraction of truncated-series weight beyond B=32 is 0.060400, of which 0.035224 of the full truncated measure is on the low-v branch. This is not a numerical test of the asymptotic prime theorem. Execute as a JavaScript function body.
 
 ```js
 function inv(L,a){if(a===1)return 1;let x=L%a,y=a,r=1,s=0;while(y){let q=Math.floor(x/y);[x,y]=[y,x-q*y];[r,s]=[s,r-q*s]}return (r%a+a)%a}
@@ -68,3 +52,5 @@ for(let h of [10,14,18,20]){
 }
 return rows;
 ```
+
+Archive connection: the [Egyptian-fraction split](../../06-writeups/research-document-for-mathematicians.md) switches a reciprocal relation into a divisor enumeration. Here the inverse mark v plays the same role: a | Lv−1 is an exact read lost when only interval lengths are retained.
