@@ -66,3 +66,9 @@ December 11 control: the nearest-result baseline knew how to find one forbidden-
 - **Covered:** prime widths on the first noncollision range, for one and both registries.
 - **Open, good fit for the arithmetic/geometry lane:** isolate the first determinant-n collision and test whether the second range is governed by the adjacency of primitive fraction pairs rather than just their count. Output: an exact second-range count or uniformly controlled overlap, checked against the direct breadth-first census.
 - **Test to reuse:** for a suspected rational or modular count, compare the lifted feasible set before reduction with the reduced residues; if a boundary family disappears, count it separately before applying a symmetry or a Möbius inversion.
+
+
+## Preserve the sign when thinning a finite arithmetic test
+
+- **Covered:** [the crossed-phase perfect-power criterion](./gauss_crossed_prime_phase_finite_square_power_tests_20261211.md). The continuous baseline identifies the pole and the decay exponent. Subtracting the shared continuum before removing the Abel weight yields absolutely convergent Möbius rows; the independent sharper window bound of Shannon supplies subpower overhead. Positive two-bracket interpolation, rather than higher-order signed interpolation, is what carries a one-sided zeta estimate from fourth powers to the full scale.
+- **Open to the signed-energy and Hankel lanes:** for one fixed subcritical exponent, prove a positive majorant or a dyadic Gram bound for the *centered* denominator packets. A meaningful next result must bound actual signed packet energy or produce a counterexample to a proposed majorant; another phase reconstruction or knot schedule does not close this step. Preserve the character mark for the complex tests and do not transfer the zeta one-sign claim to a real character with a possible real zero.
