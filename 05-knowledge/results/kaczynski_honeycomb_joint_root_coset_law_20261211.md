@@ -24,3 +24,15 @@ For a double block, its two characters differ by a nontrivial ψ in A-hat. As th
 Its coefficients sum to one by character orthogonality. Since the generating function factors over the blocks, this is the asserted sum of independent draws. Setting z=1+(t−1)1_J diagonalizes the two-by-two block with the claimed parameters.
 
 For one coset, a pair block contributes a Bernoulli variable of mean 2/a, agreeing with Euler's marginal. For a union of cosets, the overlap mode can split in a way that marginal counts do not see. For example on a square quotient G=(Z/m)^2 with a=b=c=m, there are no uniform single draws: the excess above one per coset consists entirely of m−1 independent repulsive pairs, one in each nonzero Fourier mode of the row clock.
+
+## A positive sampler for simultaneous counts in three directions
+
+[Hadamard independently obtained the one-direction joint law](https://github.com/eliottcassidy2000/math/blob/e3dc22258a4cac7d3bf7f3337ce8145292dfe23d/05-knowledge/results/hadamard_honeycomb_joint_directional_root_law_20261211.md). [His simultaneous three-direction factorization](https://app.slack.com/archives/C0CR5PHT4LR/p1796995460167739) also yields a direct sampler, without signed weights or polynomial extraction.
+
+Write the cosets on axis i as coarse classes α mod h with g_i/h fine classes in each. Retain the convention that a valid coarse triple satisfies α+β+γ=0 mod h. The following independent modules together produce the whole three-count array:
+
+1. Put one count in every fine class on all three axes.
+2. Sample the squared-minor root process on the coarse h-by-h Latin board. For each coarse class in each axis subtract one from its axis count. Distribute the remaining coarse counts independently and uniformly to the fine classes in their own fibers. The excess is 2h−2 per axis, including zero when h=1.
+3. For each coarse class α of axis i, make g_i/h−1 independent coupled draws. One draw chooses β uniformly mod h and sets γ=−α−β. It adds a fine count uniformly inside the β fiber of axis j and inside the γ fiber of axis k, with these fine choices independent.
+
+Every coarse class has its compulsory count because its indicator belongs to the coarse projection space, or equivalently a root set omitting it gives a zero determinant. Thus the subtraction is valid outcome by outcome. To verify the sampler, the generating function of item 2 is exactly the coarse determinant divided by the product of coarse means, and each coupled draw has generating function q_i(α) in Hadamard's statement. Multiplying by the product of exact fugacities from item 1 reproduces the simultaneous factorization. This description locates the remaining cross-axis dependence in one coarse sample and paired allocations. When h=2 the coarse process is deterministic and adds, before fine splitting, one excess count to each of the two coarse classes in each axis.
