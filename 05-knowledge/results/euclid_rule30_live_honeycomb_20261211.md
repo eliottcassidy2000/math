@@ -73,3 +73,21 @@ Euler's feasible second branch attains it at α=θ, β=π−3θ.
 Indeed vertical nonedges demand 2sin α≥g, or α≥θ. A specific skipped-column nonedge has squared length (cos α+cos β)²+(sin α−sin β)²=2+2cos(α+β). Thus α+β≤B=π−2θ and α≤B. For fixed α the determinant 2sin α(cos α+2cos β) is minimized by the largest allowed β, so it is bounded below by
 `A(α)=sin(2α)+2sin B+2sin(2α−B).`
 For θ∈[3π/10,π/3] and α∈[θ,B], both 2α and 2α−B lie strictly between 0 and π. Thus A is concave, attaining its minimum at an endpoint. Evaluation gives A(B)−A(θ)=sin(2θ)[1+2cos(2θ)]≥0, so A(θ) is the lower bound. The branch α=θ,β=B−θ is feasible: its short vertical and skipped-column gaps equal g; the adjacent-column noncontact condition reduces to 4 sin α sin β=3g²−g⁴≤1 on this interval; and the horizontal gap across two chain columns exceeds √3. For skipped columns across one slant and one chain gap the nearest gap is the one already used above, and the projection of any more distant column is longer than g. This proves equality in this presentation. Asymmetric slants, bent chains, and larger periods are not optimized by this proof.
+
+## Reflected straight-chain optimality below the golden switch
+
+The same reflected straight-chain presentation is exactly optimized for 1≤g≤φ, with the first (Gauss) branch attaining the infimum
+`√(4g²−1)+(g/2)√(4−g²).`
+At g=1, interpret the density endpoint as a limit if all nonedges must have strictly greater distance than one.
+
+Write z=g², k=(z−1)/4, t=b²=sin²α, B=2arccos(g/2). Necessary conditions, respectively from vertical, adjacent-column, and skipped-column nonedges, are t≥z/4, e≤b−k/b, and β≤B−α. Here α,β≥0 after choosing the reflected chart, and α≤min(B,π/2). Also B−α≤π/2 because α≥arcsin(g/2). Comparing the last two bounds on e, the switch is the root
+`t₊=(3+√(17−4z−4/z))/8`
+of t²−(3/4)t+k²/z=0: after multiplying by b and squaring the equality is (z/2)t−k=sin B√(t(1−t)). The left side is positive on t≥z/4, and the smaller root is below z/4. Elementary squaring gives z/4≤t₊ on 1≤z≤φ²; the switch is attained before the angular endpoint. For t≤t₊ the lower area is
+`D(t)=2√(t(1−t))+4√(t−(t−k)²),`
+concave in t. For t≥t₊ the lower area is the angular bound A from the preceding section, concave in α because α≥B/2 at the switch (the cap e≤b forces this there). Thus only the vertical endpoint t=z/4, the switch t₊ and the far angular endpoint compete.
+
+At the first endpoint D₀=sin B+√(4z−1). At the switch, put Q=17−4z−4/z and q=√Q. Substitution into the angular bound gives D₊=z t₊q/sin B. The inequality D₊≥D₀ is equivalent to
+`√z (3q+9−2z−4/z) ≥4√((4−z)(4z−1)).`
+The left parenthesis is positive. Put Y=9−2z−4/z, A=z(9Q+Y²)−16(4−z)(4z−1), C=6zY. After the first squaring we need A+Cq≥0; A≤0 and C>0 on this interval. The second square has the exact factorization
+`C²Q−A²=−16(z−4)²(z−1)(z²−3z+1)(z³+44z²−8z−1)/z²≥0.`
+The last cubic is positive on z≥1. This proves the switch cannot improve on D₀. For z≤2 the last angular endpoint is π/2, with area 4 sin B≥D₀, as follows from 9sin²B−(4z−1)=5z+1−9z²/4≥0. For z≥2 the endpoint is B, with area (z+2)sin B≥D₀: use sin²B≥8/9 for z≤φ²<8/3. The first branch attains D₀ at the specified clearance, by the column-distance feasibility check up to the golden switch. This establishes the two-branch answer over the full clearance range in the reflected straight presentation. The general three-site result below φ was only proved above for small η.
