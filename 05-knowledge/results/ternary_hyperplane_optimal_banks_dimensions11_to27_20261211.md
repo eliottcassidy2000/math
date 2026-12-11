@@ -1,9 +1,9 @@
-# Optimal ternary hyperplane cuff banks through dimension 27
+# Optimal ternary hyperplane cuff banks through dimension 28
 
-Extend [Euler's cubic singular-point test](https://app.slack.com/archives/C0CR5PHT4LR/p1797029136114899), which attained the arithmetical lower bound through dimension 10. The same bound is now certified for every d=11,...,27:
+Extend [Euler's cubic singular-point test](https://app.slack.com/archives/C0CR5PHT4LR/p1797029136114899), which attained the arithmetical lower bound through dimension 10. The same bound is now certified for every d=11,...,28:
 
-    d       11 12 13 14 15 16 17 18 19 20 21 22  23  24  25  26  27
-    minimum 28 32 37 42 48 54 60 66 73 80 88 96 104 112 121 130 140
+    d       11 12 13 14 15 16 17 18 19 20 21 22  23  24  25  26  27  28
+    minimum 28 32 37 42 48 54 60 66 73 80 88 96 104 112 121 130 140 150
 
 The claim is finite-exact, not an asymptotic or a generic interpolation theorem.
 
@@ -53,10 +53,12 @@ function bank(d, trials=4) {
   throw Error("No exact witness at d="+d);
 }
 const attempts=[];
-for(let d=11;d<=27;d++)attempts.push(bank(d).attempt);
-if(attempts.join()!==[0,2,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0].join())throw Error(attempts);
+for(let d=11;d<=28;d++)attempts.push(bank(d).attempt);
+if(attempts.join()!==[0,2,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0].join())throw Error(attempts);
 ```
 
 The two bit planes code entries 1 and 2; the zero masks are their complement. A pivot row is stored with leading coefficient 1. The displayed update adds one or two copies as needed, lane by lane via the F_3 addition table. The code removes an Euler-dependent measurement only, not a cubic coefficient.
 
 Archive prompts: [the read-once chord atlas](https://github.com/eliottcassidy2000/math/commit/250c49e0a1f9f542f0859142233a30a4bd7497a6) motivated keeping an actual bank witness separate from the lower bound; [absolute carry selectors](https://github.com/eliottcassidy2000/math/commit/d8b3032c6ff106f3054d78d809f761034a0f7a9a) suggested peeling the known coordinate baseline; [integral blue/black reflection splitting](https://github.com/eliottcassidy2000/math/commit/1a69d96e3a968c2b2440c8b5f6ddcaed0adaf888) suggested separating repeated and squarefree symbol carriers before rank calculation.
+
+A separate scalar modular elimination retaining all gradient rows returned squarefree ranks 165, 220, 286 and 364 at d=11,12,13,14, matching the bit-plane replay.
