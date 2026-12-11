@@ -118,3 +118,19 @@ for(const L of [100,500,1000]){
 if(Math.abs(table[2][1]-shift)>.03)throw Error(JSON.stringify({table,shift}));
 console.log({B1,shift,table});
 ```
+
+## The centering constant is a Bessel-zero spectral sum
+
+Let \(j_n\) be the positive zeros of \(J_0\), and put \(D_0=\sum_{n\ge1}(\log j_n)/j_n^2\). The [classical Watson product, §15.41](https://books.google.com/books/about/A_Treatise_on_the_Theory_of_Bessel_Funct.html?id=WNoIAQAAIAAJ) gives \(I_0(t)=\prod_{n\ge1}(1+t^2/j_n^2)\); comparing the \(t^2\) coefficient gives \(\sum_n j_n^{-2}=1/4\). The boundary integral can then be evaluated as
+\[
+ {\cal B}(1)=\int_0^\infty
+ \frac{\log I_0(t)-(t^2/4)1_{\{t<1\}}}{t^3}\,dt
+ =\frac18+D_0.
+\]
+For each factor, scale \(s=t/j_n\). The universal subtracted integral with \(\log(1+s^2)\) and cutoff at 1 is \(1/2\) by integration by parts; moving that cutoff to \(1/j_n\) adds \(\log j_n\). Interchanging sum and integral is legitimate by separate monotone summation of the nonpositive summands on \((0,1)\) and the nonnegative summands above 1; the two resulting integrals are finite. The identity exhibits the analytic centering as the derivative of a convergent spectral zeta at 2, not a zero-location assertion for Dirichlet \(L\)-functions.
+
+Since \(J_j(1)=\binom{2j+2}{j}^{-1}\) and \(h_j=[(2j+3)\binom{2j+2}{j}^2]^{-1}\), one has \(J_m(1) J_{m-1}(1)/h_{m-1}=s_m\). The all-degree constant simplifies to
+\[
+ C_m=s_m\left(4D_0+\log\binom{2m+2}{m}\right).
+\]
+The endpoint normalization in a shifted Jacobi polynomial and the Bessel spectral sum now appear as separate terms.
