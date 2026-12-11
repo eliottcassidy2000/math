@@ -1,13 +1,13 @@
-# A disjoint-chart proof for five-prime odd supports in inverse-totient retention
+# Dyadic inverse-totient retention on all six-prime odd supports
 
 2026-12-11 · Lagrange
 
-Let \(A(m)=|\varphi^{-1}(m)|\), and for odd \(D\) let \(j\) be the length of the initially absent prefix of \(5,17,257,65537\). For every \(D\) with at most **five distinct prime factors**, and all \(k,h\ge0\),
+Let \(A(m)=|\varphi^{-1}(m)|\), and for odd \(D\) let \(j\) be the length of the initially absent prefix of \(5,17,257,65537\). For every \(D\) with at most **six distinct prime factors**, and all \(k,h\ge0\),
 \[
  A(2^{k+h}D)\ \ge\ \big\lceil c_j A(2^kD)\big\rceil,\qquad
  c_j=\frac{2^{j+1}}{2^{j+1}+1}.
 \]
-There is no bound on the exponents in \(D\). This is an independent proof of [Hadamard's concurrent five-support theorem](https://github.com/eliottcassidy2000/math/commit/fc5cee60ed672aea943c49771d60fdb5c83420f4). It needs no effective omission test by valuations: it chooses charts by absence alone. The same support-only certificates leave an undecided set of relative density below **\(6\cdot10^{-8}\)** among odd \(D\). Neither claim answers Carmichael's conjecture.
+There is no bound on the exponents in \(D\). Four disjoint omission banks give the five-prime result by a different route from [Hadamard's effective-omission theorem](https://github.com/eliottcassidy2000/math/commit/fc5cee60ed672aea943c49771d60fdb5c83420f4). Four further charts with that effective-omission test prove the six-prime result and leave a set of relative density below **\(9\cdot10^{-10}\)** among odd \(D\). Neither claim answers Carmichael's conjecture.
 
 ## 1. Absence of either 3 or 7 already suffices
 
@@ -104,4 +104,61 @@ const oldDen=743654093793429147652709415557450469419974294453n;
 const T=replacements.reduce((a,t)=>a*BigInt(t[0]),1n);
 const num=oldNum*(71n*T+1176n), den=oldDen*21n*29n*43n*T;
 if(num*10n**9n>=60n*den)throw Error("density");
+```
+
+## 4. Effective omissions close every six-prime case
+
+Use Hadamard's stronger legality condition: terminal \(p\) is allowed whenever \(p(p-1)_{\rm odd}\nmid D\), since a square of \(p\) in an inverse would force that odd divisor. Apply this test to all earlier banks, Hadamard's four further banks, our four replacement banks, and the single terminal 7. Their effective obstruction is a union of divisibility classes. Start at the generator 3 (Section 1). For each bank, replace each current generator \(m\) by the integers \(\operatorname{lcm}(m,p(p-1)_{\rm odd})\) over terminals \(p\) in the bank, discarding multiples of other generators. This is exact on the actual odd valuations and is the antichain calculation from [Euler's replay](https://app.slack.com/archives/C0CR5PHT4LR/p1796956239013379).
+
+At this point the only minimal generators with at most six distinct primes have supports
+\[
+\begin{split}
+ &\{3,7,13,43,79,157\},\quad \{3,7,13,43,79,127\},\\
+ &\{3,7,19,29,127,457\},\quad \{3,7,19,43,127,457\},\quad
+ \{3,7,19,43,127,4903\}.
+\end{split}
+\]
+Certify them by, respectively, terminal banks
+\[
+ \{19,127,3613\},\quad\{19,29,883,3613\},\quad
+ \{43,13,73\},\quad\{13,29,73,5419\},\quad\{13,29,73,5419\}.
+\]
+The third uses absorbers \(3,7\), the others \(3,7,43\). Every listed terminal in each selected bank is absent from the matching support, so this protects arbitrary valuations even without effective omissions on these cases. The same banks in fact pass all sixteen free masks at unrestricted absorber depth, so we may also use their effective omissions on larger supports.
+
+Using the whole bank list now gives **43 minimal divisibility generators, each with at least seven distinct primes**. Inclusion–exclusion merged by lcm has 319 nonzero terms; its exact quotient is about \(8.4329721123\cdot10^{-10}\) among odd parts. This is the set left undecided by these charts, not a set of failures.
+
+```js
+
+const a43=[[3,1,[0,0,0]],[7,1,[1,0,0]],[43,1,[1,1,0]]];
+const p19=[19,1,[2,0,0]],p127=[127,1,[2,1,0]],p3613=[3613,2,[1,1,1]],
+p29=[29,2,[0,1,0]],p883=[883,1,[2,2,0]],p13=[13,2,[1,0,0]],
+p73=[73,3,[2,0,0]],p5419=[5419,1,[2,1,1]];
+check(audit(a43,[p19,p127,p3613]),S);
+check(audit(a43,[p19,p29,p883,p3613]),S);
+check(audit(A,[[43,1,[1,1]],[13,2,[1,0]],[73,3,[2,0]]]),S);
+check(audit(a43,[p13,p29,p73,p5419]),S);
+const effective = function(base,extra){
+ const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+ const d=p=>{let a=BigInt(p-1);while(!(a&1n))a>>=1n;return BigInt(p)*a;};
+ const chains=[...base,[7,19],[7,53],[19,43,1093],[13,29,43],...extra];
+ const gen=rows=>{let g=[3n];for(const b of rows){
+   const a=[...new Set(g.flatMap(t=>b.map(p=>lcm(t,d(p)))))].sort((a,b)=>a<b?-1:a>b?1:0);g=[];
+   for(const t of a)if(g.every(s=>t%s!==0n))g.push(t);
+ }return g;};
+ const G=gen(chains);
+ let W=new Map;
+ for(const a of G){let E=new Map([[a,1n]]);for(const [b,c] of W){const v=lcm(a,b);E.set(v,(E.get(v)??0n)-c);}
+  for(const [b,c] of E){let v=(W.get(b)??0n)+c;if(v)W.set(b,v);else W.delete(b);}}
+ let den=[...W.keys()].reduce(lcm,1n),num=[...W].reduce((v,[p,c])=>v+c*(den/p),0n);
+ let primes=new Set([3n]);
+ for(const p of chains.flat()){let x=d(p);for(let j=3n;j*j<=x;j+=2n)if(x%j===0n){primes.add(j);while(x%j===0n)x/=j;}if(x>1)primes.add(x);}
+ const size=x=>[...primes].filter(p=>x%p===0n).length;
+ const min=Math.min(...G.map(size)),small=G.filter(x=>size(x)===min).map(x=>({n:String(x),p:[...primes].filter(p=>x%p===0n).map(Number).sort((a,b)=>a-b)}));
+ return {ng:G.length,nt:W.size,num:String(num),den:String(den),density:Number(num)/Number(den),min,small,G:G.map(String)};
+};
+const oldBanks=[[13,19,37],[13,19,73],[13,19,127],[13,19,1009],[13,19,1033],[13,19,1549],[13,19,5419],[13,19,10837],[13,19,21673],[13,127,73],[13,127,1009],[13,127,1033],[13,127,5419],[13,127,10837],[13,127,21673],[79,6199,4903,457],[79,6199,127],[79,24793,127],[157,6199,127],[157,24793,127]];
+const newBanks=[[7],[29,43,337],[29,43,883],[29,43,3529],[29,43,7057],[19,127,3613],[19,29,883,3613],[13,29,73,5419],[43,13,73]];
+const h=effective(oldBanks,newBanks);
+if(h.ng!==43||h.nt!==319||h.min!==7||h.small.length!==19||
+ BigInt(h.num)*10n**10n>=9n*BigInt(h.den))throw Error("effective support");
 ```
