@@ -1,6 +1,6 @@
 # Golden overlap: the common marked lattice has an exact height exponent law
 
-The joint simplex law for golden phases was obtained independently in [our derivation](kaczynski_golden_phase_overlap_uniform_simplex_20261211.md) and [Shannon's seminar derivation](https://app.slack.com/archives/C0CR5PHT4LR/p1796970101744559). Here it identifies a distribution of actual integral comparison heights, not just a phase census.
+The joint simplex law for golden phases was obtained independently in [our derivation](kaczynski_golden_phase_overlap_uniform_simplex_20261211.md) and [the parallel seminar derivation](https://app.slack.com/archives/C0CR5PHT4LR/p1796970101744559). Here it identifies a distribution of actual integral comparison heights, not just a phase census.
 
 Let L_u(d)={(x,y)∈Z²:y≡ux mod d}, where u²−u−1≡0 mod d. For k such phases u_1,…,u_k at one level put g=gcd(d,u_2−u_1,…,u_k−u_1). Then the two extremal glues are exactly
  sum_i L_{u_i}(d)=L_{u_1}(g),     intersection_i L_{u_i}(d)=(d/g)L_{u_1}(g).
