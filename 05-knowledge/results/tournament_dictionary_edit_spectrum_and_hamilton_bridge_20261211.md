@@ -174,3 +174,8 @@ for(let n=1;n<=5;n++){
 ### Marked blue circuits: topology hidden from the joint law
 
 - [Sharp nonplanar minimal-moment boards](tournament_dictionary_blue_nonplanar_minimal_moment_circuits_20261211.md): the same single parity relation among (m) independent-on-proper-subsets marked triangle-orbit readings fits both planar and nonplanar cubic overlap graphs on (2m-4) nodes. Nonplanarity costs exactly two extra edge traversals in the summed circuit lengths; at that excess a single fourfold edge unfolds into a planar square, giving a projective-plane embedding of the original. The relation law forgets lattice topology and unmarked tournament cycles alike.
+
+### Mirror packing ledgers and the strong-residue lift
+
+- [Exact mod-64 collision](tournament_dictionary_self_converse_hamilton_mod64_witness_20261211.md): palindromic ordinal doubling maps an ordinary packing polynomial to a square and keeps the original polynomial as the mirror-packet read. Two resulting order-24 nodes agree on all seven exact mod-32 counts but differ in the parity of the nonfixed four-collection count. This is a whole-count collision, not merely a marked subdeck.
+- [One-arc strongly connected wrap](tournament_dictionary_one_arc_strong_hamilton_residue_wrap_20261211.md): two anchors and a single reversal turn an ordinal block stack into a strong node. The extra Hamilton paths are an exact product of complementary two-path counts. Padding preserves any fixed dyadic residue without preserving the exact mirror ledger or the component geometry.
