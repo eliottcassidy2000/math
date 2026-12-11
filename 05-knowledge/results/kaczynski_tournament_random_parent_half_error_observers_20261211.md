@@ -1,0 +1,15 @@
+# Typical tournament parents approach the half-error observer barrier
+
+In the first-moment model of [marked observer compression](kaczynski_tournament_universal_marked_observer_first_moment_bank_20261211.md), let A be a uniformly random labeled even-order tournament parent. With probability 1−o(1) over A, for every fixed θ<1/2, O_θ(n/log n) fixed distinct physical observers correct a θ fraction of arbitrary scalar-report corruptions for **all** marked attachments. The half-error barrier is sharp in the limit: no code can distinguish two words if the adversary can reach a midpoint of their differing replies from both.
+
+The tournament property that makes this possible is a wide gap in the support of potentially vanishing direction images. Put d=(v−v')/2 and k=|supp d|. If k is odd, every report wᵀAd is odd, since mod 2 all sign entries are 1 and every column of A has odd sum. So this direction never collides. If k is even and nonzero, (Ad)_i is odd at every i in supp d, and outside this set the entries are independent under the random-parent law: each uses a disjoint collection of arcs from that outside vertex to supp d. Each is a sum of k fair independent signs and is zero with probability
+
+    p_k=2^(−k) binom(k,k/2).
+
+Thus the support size is exactly n−B_d in distribution, where B_d is Bin(n−k,p_k).
+
+For k=2, a Chernoff union bound over O(n²) sign patterns gives simultaneously B_d≤n/2+O(√(n log n)); taking one fixed such pattern gives the reverse bound for the largest B_d with high probability. For each fixed even 4≤k<K, p_k≤3/8, so P(B_d≥0.45n)≤e^(−c n); the O(n^K) union is harmless. Choose a fixed K so large that, for k≥K, 6 p_k^0.45<1. Then P(B_d≥0.45n)≤2^n p_k^(0.45n) uniformly, whose union over at most 3^n patterns vanishes. In particular, with high probability all even images have support ≥n/2−O(√(n log n)), and all k≥4 directions have support >0.55n. The closest support to n/2 is attained already at two changed attachment coordinates, but the resulting image itself is still dense.
+
+Fix any parent with this property. A fair sign observer has zero chance O(n^(−1/2)) for every even direction by the antichain bound, and zero chance for every odd one. With m iid observers the probability that any given direction has at least m−2⌊θm⌋ zero reports is ≤2^m(Cn^(−1/2))^(m−2⌊θm⌋). Union over 3^n directions and take m=C_θ n/log n. Repeated columns have probability O(m² 2^(−n)), so all observers can be physical and distinct. This proves uniform minimum distance >2⌊θm⌋ over the whole code, not merely typical transmitted attachments. The bound matches the Ω(n/log n) first-moment count for any fixed θ below the barrier.
+
+For a quantitative moving target θ_n=1/2−ε_n with ε_n≥n^(−1/2+δ) for any fixed 0<δ<1/2, the binomial upper-tail bound (e m q/r)^r with q≤C/√n and r=⌈2ε_n m⌉ gives m=O_δ(n/(ε_n log n)). In this regime it is still polynomial and hence compatible with distinct observers. This is an average-parent theorem with a worst-attachment guarantee once a typical parent is fixed; it does not improve the universal rate for exceptional structured parents.
