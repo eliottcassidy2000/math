@@ -41,6 +41,12 @@ Here the \(a\) term accounts for the initial left radii \(i<a\) where the transv
 \]
 This does not require a uniform bound on the periods or hidden-state ranks in the repeated-characteristic direction.
 
+## Robustness to adaptive sparse edits of the initial tape
+
+The leading formulas and every fixed-size marked ordered motif law remain true for \(a=o(b)\) if, after seeing the random initial tape, an editor flips bits on any density-zero set of initial coordinates. This is the physical-strip version of [the sparse-seed normality method](https://github.com/eliottcassidy2000/math/commit/1cc53ab7d78870b15cfb4b6a089d05cb96c166cb/05-knowledge/results/rule30_sparse_seed_edits_robust_normality_and_random_tournament_20261211.md); the other encoding's universality conclusion still does not transfer.
+
+For fixed \(b\) the influencing initial coordinates lie in \([-2b,b]\), which contains fewer than \(4b\) sites for \(b>1\). For any *fixed* edit mask the random fair negative bits have the same law, and the nonnegative bits again form an arbitrary fixed initial background. Thus on each marked transversal stream the probability of discrepancy \(>\varepsilon b\) is \(\le 2\exp[-c_s\varepsilon^2 b]\), even with the transformed background. Union over all masks supported on the influencing interval of size at most \(\eta b\), then over marked subsets and prefixes. The number of masks has logarithm \(O(\eta\log(1/\eta)b)\). Choose \(\eta>0\) sufficiently small for the given \(\varepsilon>0\) and \(s\), so the union failure probabilities are summable. Almost surely the resulting prefix discrepancies divided by \(b\) converge to zero uniformly over all density-zero modifications, including seed-dependent ones, by taking a countable sequence \(\varepsilon\downarrow0\). The same argument works for a new adaptive mask at each \(b\) as long as it changes \(o(b)\) sites of the influencing interval. Substitute these \(o(b)\) discrepancies into the ordered counts and the deterministic edit bound. The previous square-root error estimates are for the unmodified seed; the robust assertion here is only about leading terms.
+
 ## Finite exact check
 
 Vary only the indicated characteristic inputs while holding all other cone inputs fixed. The two disjoint-column examples have respectively 64 and 1024 outputs. Overlapping characteristic intervals reveal only 32 patterns in the six-output example. This finite witness checks the direction of the strip and why the spacing is needed.
