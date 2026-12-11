@@ -91,3 +91,33 @@ if(r.some((x,i)=>x!==2*weights[i])||weights.reduce((s,x)=>s+x)!==180)
   throw Error("balance");
 console.log(counts);
 ~~~
+
+## Growing front marks on the rare Poisson scale
+
+The mixing bound also permits growing exact front shapes.
+For \(k=k(w)\) with \(2^{k/2}=o(w)\), the conditional front
+law, in TV on the entire \(k+1\)-bit shape, approaches the
+stationary width-\(k\) law. In particular this holds throughout
+\(k\le(2-\varepsilon)\log_2 w\) for any fixed \(\varepsilon>0\).
+The ambiguity lifetime beyond \(w\) is independent of that
+shape at one site: its new leftmost pivots are outside the
+width-\(w\) gate prefix and outside the right inputs used by
+the shape. It need not be independent of the within-depth
+driver payload.
+
+At bounded rare-event intensity the location process can be
+marked by both the stationary growing shape and that geometric
+lifetime with TV error
+\[
+ O_\lambda\left(w^{-1}+k2^{-w}
+                  +\exp(-c w2^{-k/2})\right).
+\]
+Indeed carry the actual finite-depth shape through the
+[local-dependence halo estimate](kaczynski_rule30_poisson_payload_macro_halo_threshold_20261211.md)
+as a deterministic function of the known gate word and its
+\(k\) right bits; if retaining growing lifetime, truncate as
+in that proof. The number of possible marks is immaterial
+when summing pair costs. Then replace each one-site mark law
+by its stationary version using the coupling bound, at total
+cost at most the expected number of marks times its TV error.
+This limit is still for fair input and extremal survival.
