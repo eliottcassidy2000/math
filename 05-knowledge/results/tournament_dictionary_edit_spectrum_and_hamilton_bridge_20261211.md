@@ -83,6 +83,8 @@ Next decisive test: insert the invariant wedge and Pfaffian modes into the actua
 
 - [Convex ordinary edit cube for guarded triangle words](tournament_dictionary_rule30_triangle_convex_edit_cube_20261211.md): Hamming distances and all geodesics survive erasing the apex mark, with a common degree guard.
 
+- [Complete principal atlas and the two-step closing port](tournament_dictionary_closing_seam_full_principal_atlas_and_two_step_port_20261211.md): all induced-subset spectra and path/cycle profiles agree under one type-matching bijection, yet a marked off-diagonal row recovers order.
+
 ## Exact replay
 
 This enumerates both actual orbit quotients through order five, constructs their flip matrices with loops and multiplicities, and verifies their full spectra by integer traces up to the matrix dimension. The ordinary counts are \(1,1,2,4,12\) and the merged counts \(1,1,2,3,8\) for \(n=1,\ldots,5\).
