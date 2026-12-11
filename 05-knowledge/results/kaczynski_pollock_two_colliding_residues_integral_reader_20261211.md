@@ -47,3 +47,18 @@ Use [Heraclitus's fixed-coefficient argument](./heraclitus_pollock_integral_char
  [t^{24}]\big(P_j(t^9)+40(t^3-t^2-c)^9\big)=40(-\tbinom 93)\equiv6\pmod9.
 \]
 The only other degree-24 contribution in the ninth power chooses one constant term and is divisible by 9. This contradicts divisibility, and completes the integral-read exclusion for all colliding outer reductions on the cube-inner branch.
+
+
+## Triple coalescence with unramified splitting: at least one reader needs three digits
+
+Now assume the parameter roots are unramified. Euler's repeated-level depth-one obstruction applies unchanged, for either two or three coalescing outer fibers and without an assumption on the other reader: each residue over a repeated outer value has at least six roots across the coalescing fibers. Some exact label repeats, making the primitive \(K=3k\) have a double reduced root there. The reduced Taylor read at that residue is then constant for the entire combined cluster. All exact labels on it coincide, so the repeated outer level would spend at least 18 degrees of \(K\), impossible.
+
+In triple coalescence both reads of depth at most two would now have depth exactly two. Let \(K_j=9k_j\) be primitive. At any residue of the common level there are at least nine parameter roots: at least three from each true outer fiber. Thus some exact label occurs at least three times in that combined cluster, separately for each reader. Each \(\bar K_j\) has at least a triple zero. Fix an actual representative \(a\) and write the roots as \(a+3z\). Taylor expansion mod 27 gives the reduced reads as
+\[
+ k_j(a+3z)\equiv k_j(a)+(K'_j(a)/3)\bar z \pmod{3},
+\]
+since the reduced first and second Hasse derivatives vanish at the triple zero. In particular both label reads are affine in the **same** first digit.
+
+On a single true fiber, a residue cluster has at least three distinct ordered pairs of labels. The affine pair has at most three possible values (one nonconstant individual read is injective in its digit, and has only three labels). Thus every true fiber has exactly three clusters with three pairs apiece. If both slopes were nonzero at any cluster, that cluster would identify the two entire label triples by an affine map. This is impossible: ratios of differences would be in \(\mathbb F_9\cap\mathbb F_{27}=\mathbb F_3\), so the triples would be affine \(\mathbb F_3\)-lines, contrary to trace 1. Thus at every cluster exactly one reader is constant. Within a true fiber the three triples partition the \(3\times3\) label grid. A whole row and a whole column cannot both belong to this partition, since they intersect; the constant reader must be the same on all three clusters. These slope conditions are the conditions on the *combined* clusters. The same reader therefore has only one exact label per nine-point cluster (distinct label reductions), and its primitive polynomial \(\bar K_j\) vanishes to order nine at each of three residues. Degree at most 13 is impossible.
+
+Hence for unramified triple coalescence in the cube-inner branch both readers need at least two digits, and at least one needs three. The two-residue branch also needs both depths at least two under unramifiedness; the depth-(2,2) case there is not excluded by the argument above.
