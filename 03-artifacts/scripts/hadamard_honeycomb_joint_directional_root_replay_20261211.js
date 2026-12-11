@@ -1,0 +1,10 @@
+// Run with Node.js
+const abs=x=>x<0n?-x:x;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function *choose(n,k,start=0,L=[]){if(!k){yield L;return;}for(let i=start;i<=n-k;i++)yield *choose(n,k-1,i+1,[...L,i]);}
+function det(A){let n=A.length,F=1n,S=1n;if(!n)return 1n;A=A.map(r=>r.map(BigInt));for(let i=0;i<n-1;i++){let k=i;while(k<n&&A[k][i]===0n)k++;if(k===n)return 0n;if(k!==i){[A[k],A[i]]=[A[i],A[k]];S=-S;}const p=A[i][i];for(let j=i+1;j<n;j++)for(let k=i+1;k<n;k++)A[j][k]=(p*A[j][k]-A[j][i]*A[i][k])/F;F=p;}return S*A[n-1][n-1];}
+function replay(){let tests=0,overlaps=0;for(let m=2;m<=9;m++)for(let n=1;n<=8;n++)for(let s=0;s<m;s++){const N=m*n;if(N>44||(n===1&&s<2))continue;const index=(a,b)=>{while(b<0){b+=n;a+=s;}while(b>=n){b-=n;a-=s;}return b*m+((a%m+m)%m);};const Dirs=[[1,0],[0,1],[-1,1]];for(let pivot=0;pivot<3;pivot++){const quot=[0,1,2].map(t=>Dirs[(t+pivot)%3]).map(([u,v],j)=>{const q=Array(N).fill(-1);let L=0;if(j===0){const [x,y]=Dirs[(pivot+1)%3];let i=0;do{let g=i;do{q[g]=L;g=index(g%m+u,(g/m|0)+v);}while(g!==i);L++;i=index(i%m+x,(i/m|0)+y);}while(q[i]<0);}else for(let i=0;i<N;i++)if(q[i]<0){let j=i;do{q[j]=L;j=index(j%m+u,(j/m|0)+v)}while(j!==i);L++;}return [q,L]});const [[A,a],[B,b],[C,c]]=quot,d=a+b+c-2,h=gcd(b,c);if(a%h!==0)throw Error('divisibility');const idx=A.map((r,i)=>[r,...(B[i]?[a+B[i]-1]:[]),...(C[i]?[a+b+C[i]-2]:[])]);
+function gram(z){const M=Array.from({length:d},()=>Array(d).fill(0n));for(let i=0;i<N;i++)for(let j of idx[i])for(let k of idx[i])M[j][k]+=z[A[i]];return det(M);}
+const den=gram(Array(a).fill(1n));for(let r=0;r<5;r++){const z=Array.from({length:a},(_,i)=>BigInt(1+(m+2*n+3*s+7*i+i*i+11*r*i+13*r*r)%17));const sum=z.reduce((x,y)=>x+y);const fold=Array(h).fill(0n);z.forEach((v,i)=>fold[i%h]+=v);const L=Array.from({length:h-1},(_,i)=>Array.from({length:h-1},(_,j)=>(i===j?sum*sum:0n)-fold.reduce((v,z,k)=>v+z*fold[(k+j-i+h)%h],0n)));const num=z.reduce((x,y)=>x*y,1n)*sum**BigInt(b+c-2*h)*BigInt(h)*det(L);if(gram(z)*BigInt(a)**BigInt(b+c-2)!==num*den)throw Error(JSON.stringify({m,n,s,pivot,a,b,c,h}));tests++;overlaps+=h>1;}}
+}return {tests,overlaps};}
+console.log(replay()); // {"tests":3840,"overlaps":570}
