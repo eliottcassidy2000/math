@@ -29,7 +29,7 @@ Use the representative Y=π of the unique wild orbit in each full-tame eigenspac
 
 Substitute the two logarithm congruences; no coefficient of a degree-p logarithm is needed. Multiplying the normalized relation by x acts on its cyclic relation line by κ_ℓ at this precision, which is why valuations or abstract Tate lengths alone do not retain this information.
 
-For weight zero, the first column is the constant N. At T=2p−1 the next Newton column is a pure ramp with coefficient a unit times π^(2p−2), as evaluated in the linear-ramp note. Reducing modulo N gives the stated second relation. The next depth T=2p is not covered because the first quadratic orbit term of W^ℓ can survive.
+For weight zero, the first column is the constant N. At T=2p−1 the next Newton column is a pure ramp with coefficient a unit times π^(2p−2), as evaluated in the linear-ramp note. Reducing modulo N gives the stated second relation. At the next depths additional Newton columns must be kept. Their precise effect is described below.
 
 Archive inputs: [March formal-group logarithm ranking](https://github.com/eliottcassidy2000/math/commit/976210d2c9a433a49a494f59291ad67765a502fb) suggested finding an actual additive coordinate rather than a digit count. [July's Klein-four orbit census](https://github.com/eliottcassidy2000/math/commit/bcbaab0cc2c411d877a19d5b3425a25252781750) suggested first retaining the full subgroup character, then forgetting to a smaller marking rather than guessing raw orbit multiplicities. [September's low-digit endgame analysis](https://github.com/eliottcassidy2000/math/commit/6287d70e47fcad72994ade5b2a4216488df9d70e) suggested checking a coefficient one digit beyond the invariant threshold. None is used as a theorem about cyclotomic evaluation.
 
@@ -70,3 +70,27 @@ for(const [p,a] of [[3,2],[3,3],[5,2],[7,2],[11,2],[13,2]])for(let T=p;T<=2*p-1;
 }
 console.log({sectors,secondDigitChecks:second});
 ```
+
+## Two more depths: cancellation in W, activation in W²
+
+The next two depths expose separate mechanisms. At T=2p the orbit laws are still linear, but weight 1 acquires a second, pure-ramp Newton column. At T=2p+1 the candidate quadratic term cancels in W itself; it first appears in W². At the latter depth assume the base remains characteristic p, i.e. 2p+1≤φ(p^a) (this excludes only p=3,a=2 among a≥2).
+
+To see the cancellation directly, at T=2p+1 write
+
+    Y_s = π + s(1+π)π^p + binom(s,2)(1+π)π^(2p).
+    W(Y_s) = w + sδ + π^(2p)[binom(s,2)−s²/2]
+           = w + sΔ,       Δ=δ−π^(2p)/2.
+
+All terms after the displayed precision vanish; the coefficients in the last digit use W'(0)=1 and W''(0)=−1, the first two coefficients of the tame logarithm. Thus the marked orbit law of W is still linear, but W² has s²Δ² at valuation 2p. For W^ℓ with ℓ≥3 this term is invisible. The functions 1,s,s² are independent over F_p, including p=3 when the characteristic condition holds.
+
+The first extra Newton column at weight ℓ is W^ℓ(W^(p−1)−w^(p−1)). It survives at these depths exactly for ℓ≤T−2p+1, subject to ℓ≤p−2. At weights 1 and 2 its ramp coefficients are respectively −w^(p−1)Δ and −w^pΔ, of valuations 2p−1 and 2p; it has no quadratic term at either weight (use W(Y_s)^p=w^p at this precision). No third Newton column survives. At weight zero the norm has already been killed by the constant column, even if the second column itself carries a quadratic at p=3.
+
+The resulting **norm lines** have these exact lengths:
+
+    T=2p:     f_0=0, f_1=p, f_ℓ=p+1 for 2≤ℓ≤p−2;
+    T=2p+1:   f_0=0, f_1=p, f_2=p+1, f_ℓ=p+2 for 3≤ℓ≤p−2,
+                                       omitting weights outside 0,…,p−2.
+
+Indeed at weight 1 the original ramp has valuation p, so a coefficient on the first column can be cancelled by the new ramp iff it is divisible by π^(p−1); the constant has valuation 1. At weight 2 and T=2p+1 the original ramp has valuation p+1 and the extra ramp valuation 2p, so the same π^(p−1) condition applies. This also kills the original quadratic term of valuation 2p (p is odd). At all remaining positive weights the original ramp is the only nonconstant contribution, of valuation ℓ+p−1. These divisibility conditions give the displayed norm intersections. In particular at p=3 the unmarked norm stays of length 3 at depths 5, 6, and (in characteristic three) 7, agreeing with the start of [Lagrange's exact longer pause](lagrange_ternary_wild_norm_depth_staircase_20261211.md). This calculation concerns the truncated norm of the actual module, not the visibility of the socle of its integral image.
+
+A direct independent replay takes the arbitrary-exponent truncated evaluation code from the [linear-ramp note](cauchy_cyclotomic_wild_norm_full_linear_ramp_20261211.md) and computes the norm rank with all W-power columns, using the same characteristic condition. The changed expected lengths are the displayed formulas; no claim is made about the next surviving higher polynomial terms.
