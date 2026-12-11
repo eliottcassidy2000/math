@@ -43,7 +43,7 @@ Standalone JavaScript; no inputs or external libraries:
 
 ```js
 const F=[[0,0,0,0],[0,1,2,3],[0,2,3,1],[0,3,1,2]];
-function mul`a,b`{
+function mul(a,b){
   const x=a&3,y=a>>2,z=b&3,w=b>>2;
   const lo=F[x][z], hi=F[y][w], mix=F[x^y][z^w];
   return (lo^F[2][hi])|((mix^lo)<<2);
