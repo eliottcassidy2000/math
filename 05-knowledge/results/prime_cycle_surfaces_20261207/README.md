@@ -1,5 +1,7 @@
 # Which prime cycles close into solids?
 
+The [smooth 61-sphere construction](GHOST-SPHERE.md) uses the two shelf exponents 19 and 37 and the actual 25-dimensional kernel of the $8\times8$ chess-line scan. Its unstabilized link is an exotic 11-sphere of order 248.
+
 The ternary primitive Pythagorean tree produces several different objects at an odd prime $p$. Remembering a whole vector modulo sign gives a triangulated surface. Remembering just its slope gives a complete graph on $p+1$ points. Comparing those two objects detects Fermat primes. Comparing the three actual children of a parent produces an octahedron and singles out **3, 5, and 17**. A marked construction on the 18 slopes at 17 then receives the 257-path mirror and carries a tournament with 65537 paths. These operations give all five known primes a role without assuming they exhaust the Fermat primes.
 
 A subsequent construction gives an explicit correspondence between the five solids and the five primes. The polygons with the same linear triangulation coefficient as the solids have prime side counts $3,5,7,11,19$. The peaks of their common first two coefficients are $1,2,4,8,16$. These give norm-circle orders $3,5,17,257,65537$, exactly the first new prime returns on the folded tree at ticks $2,4,8,16,32$. The associated figurate numbers satisfy an exact discrete integration identity, and a single boundary diagonal realizes the length-19 cycle on the punctured dodecahedron. [Prime polygons, Platonic numbers and the tree clock](SHAPE-CLOCK.md)
