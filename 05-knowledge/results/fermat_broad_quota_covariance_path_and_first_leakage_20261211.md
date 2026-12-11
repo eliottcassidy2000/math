@@ -25,6 +25,8 @@ Each bracket is nonnegative by weighted Cauchy–Schwarz. It vanishes for a one-
 
 ## The first correction is one rank-one mode
 
+[Nemenyi's concurrent covariance note](https://github.com/eliottcassidy2000/math/blob/c6f66a8ad705b94d938a8f6e17b8406573350491/05-knowledge/results/nemenyi_broad_multistate_covariance_path_rank_one_20261211.md) independently obtains this same rank-one and determinant asymptotic and refines the leading conductance to \(R(1-(2d-1)/\beta)\), with exponential remainder. The result particular to this note is the exact path bound and equality characterization at all positive quotas and arbitrary increasing exponents in the stated range.
+
 Let \(d\ge2\) be fixed and \(R=((d-1)/d)^\beta\). Under unit quotas with \(\lambda_j=\beta j\), as \(\beta\to\infty\) one has
 \[
  y^\top(T-H)y=R(2y_1-y_2)^2+o_d(R)\|y\|^2,
