@@ -1,6 +1,6 @@
-# Below the square-root scale: anti-concentration of tournament Hamilton totals
+# An inverse-linear atom bound for tournament Hamilton totals
 
-2026-12-11, Gauss. For the uniform labeled tournament,
+2026-12-11, Gauss. The final section proves the sharper bound $O(n^{-1})$ by retaining the degree-four log residual in the reversible coupling. We first prove the simpler intermediate estimate for the uniform labeled tournament:
 $
  \sup_h\Pr(H=h)=O\!\left(\frac{(\log n)^3}{n}\right).
 $
@@ -50,6 +50,34 @@ $
   =Q+\frac{\sigma}{3}(Q^2-1)+ O\!\left(\frac{(\log n)^3}{n}\right).
 $
 Here $c=(\sigma/3)(n-4)/(n-2)$ differs from $\sigma/3$ by $O(n^{-3/2})$. Thus the transformed count has distribution-function distance $O((\log n)^3/n)$ to the standard Gaussian, using the bounded Gaussian density and the Kolmogorov estimate for $S(Q)$. The transformation is strictly increasing on the range of $H$, so exact atom probabilities are unchanged. A jump in the distribution function is at most twice its distance from a continuous CDF, giving the theorem.
+
+
+## Stronger result using the connected-wedge log residual: remove all three logarithms
+
+The exact-total atom bound is in fact $O(n^{-1})$. A strictly increasing skew correction of the **log count** has $O(n^{-1})$ Kolmogorov error. The two-thirds power estimate above remains valid as stated. The improvement uses [Hadamard's cubic log cancellation](https://github.com/eliottcassidy2000/math/commit/aab87d55e8c7bd6846ca5c0709f7dff341204ae1), and applies the skew-correcting exchangeable pair to the remaining degree-four signal instead of treating it as a smoothing error.
+
+Let $Q_0=\sigma Q$, and let $R_j$ denote the degree-$j$ part of $Y=H/M-1$. Put
+$
+ U=\frac{R_4-\frac12(Q_0^2-\sigma^2)}{\sigma}.
+$
+It is centered, has degrees two and four, and $\|U\|_2=O(n^{-1})$ from the disjoint-wedge expansion. As in Hadamard's calculation, the polynomial $C_3=R_6-Q_0R_4+Q_0^3/3$ has $L^2$ norm $O(n^{-2})$: the term from three disjoint wedges cancels and the leading contraction of two identical wedges back to $Q_0$ cancels as well. Its degree is at most six, so $\|C_3\|_p=O(p^3n^{-2})$. The whole Walsh tail of degree at least eight obeys $\|R_{\ge8}\|_p=O(p^4n^{-2})$ for $2\le p\le\log n$. The same degree bound and Markov give $O((\log n)^2/n)$, $O((\log n)^3/n^{3/2})$ high-probability bounds for $R_4,R_6$, respectively, with error probability $O(n^{-2})$; likewise $|Q|=O(\log n)$ and $|U|=O((\log n)^2/n)$. Taylor's formula on this event yields
+$
+ F=\frac{\log(H/M)+\sigma^2/2}{\sigma}=Q+U+O((\log n)^4/n^{3/2}).
+$
+Indeed substitute the high-probability bounds into the three Taylor brackets $Q_0$, $R_4-Q_0^2/2$, $C_3$; all other terms cost at most $O((\log n)^4/n^2)$ before dividing by $\sigma$.
+
+It remains to control $Z_*=S(Q)+U$ without smoothing. Run the preceding accepted resampling on the same signs, using $Q,Q'$ in the symmetric acceptance probability. Write $D_U=U-U'$. Its $L^2$ norm is $O(n^{-2})$, by the edge resampling energy of the two homogeneous terms; the unchanged wedge-corrected jump has $L^2$ norm $O(n^{-1})$. Thus adding the accepted $D_U$ changes both the conditional second and the signed second terms by $O(n^{-1})$ after their division by $\lambda_*$, using Cauchy–Schwarz and the squared-increment inequality. The regression needs one more distinction: replacing the random acceptance by its value at the current state costs only a *product of two edge changes*. Specifically let $a_0(X)=a(Q,Q)$ on $|cQ|\le1/8$, and set it to $1/2$ otherwise. If $|cQ|,|cQ'|\le1/8$, then $|a(Q,Q')-a_0(X)|\le C|cD|$, by differentiation of the denominator away from zero. The exceptional event is negligible by the same moment argument, including multiplication by $D_U$, which has bounded fixed moments by hypercontractivity. Hence
+$
+ E[a(Q,Q') D_U\mid X]
+   =a_0(X)E[D_U\mid X]+O_{L^1}(|c|\|D\|_2\|D_U\|_2)+O_{L^1}(n^{-4}).
+$
+The right side has $L^1$ norm $O(n^{-3})$: $a_0$ is bounded and $E[D_U\mid X]=(2U_2+4U_4)/N$. Subtracting $\lambda_* U$ costs the same. Thus the regression error divided by $\lambda_*$ is $O(n^{-1})$, and Shao–Zhang gives $d_K(Z_*,Z)=O(n^{-1})$.
+
+Now extend $S(x)=x+c(x^2-1)$ from $|cx|\le1/4$ by positive-slope tangents on both sides, calling the resulting strictly increasing function $\widetilde S$ (when $c=0$ take the identity). On the good event,
+$
+ \widetilde S(F)=S(Q)+U+O((\log n)^4/n^{3/2}).
+$
+The extra $2cQU+cU^2$ has that size as well. This error is $o(n^{-1})$, so the bounded normal density and the above distribution-function estimate give $d_K(\widetilde S(F),Z)=O(n^{-1})$. Both the logarithm and $\widetilde S$ are strictly increasing, so the largest exact $H$-atom is $O(n^{-1})$. Every fixed nonempty interval of the corrected normal coordinates therefore contains $\Omega(n)$ distinct Hamilton totals. The [exponentially small quotient bias](https://github.com/eliottcassidy2000/math/commit/47dd75f996957cb2e584ab2902b52c8faf86e5af) transfers these two conclusions to uniform unlabeled or converse-merged tournament classes. Nothing here gives a matching atom lower bound or specifies any individual attainable total.
 
 ## Exact algebra control
 
