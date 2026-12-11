@@ -103,3 +103,5 @@ for(let E=1;E<=4;E++){
 }
 console.log({marks:forms.length, first:[first.get(3*23),first.get(3*23+1),first.get(3*15+1)]});
 ```
+
+**Further finite check.** Neither surviving mod-32×9 hole is hit by any of the 39 new marks at seed orders 19 and 20, including source marks. The same modular DP with branch cap extended to 20 and the final check limited to E=2 verifies this (each mark has the same 24 stabilized exponent classes). Thus the exact 142/144 board still holds through order 20. Higher E was not checked at those two orders.
