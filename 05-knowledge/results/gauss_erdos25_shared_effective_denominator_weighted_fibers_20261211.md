@@ -33,6 +33,14 @@ Then the effective step is A_i in every chart, but the physical moduli differ by
 
 Separate reduced bills sum per group to order 1/H_(A_i), so their total diverges. But c_b≤1/A_i² and the single multiplier with w_1=A_i² already gives a group bill at most 1/A_i, summable. Thus the shared effective scale, rather than any further improvement of the individual denominator reduction, proves the existence of logarithmic density here. The reciprocal physical-modulus sum also diverges.
 
+
+## Sharper certificate: multipliers keyed by the normalized residue
+
+[Shannon's independently weighted unramified packing](https://github.com/eliottcassidy2000/math/commit/f44b3f566f44c23468307cff48d0910c8a8b951c) extends to the same ramified, unequal-Q model. Use numbers w_(b,k)≥0, maximize β, and impose
+    Σ_k w_(b,k)/k ≥ β c_b                  for every used residue b,
+    Σ_k max_(b:kb=a) w_(b,k) ≤ 1           for each target residue a.
+An empty maximum is zero. Taking w_(b,k)=c_b w_k recovers the previous bound. For a fixed product z′ and k there is only one possible weighted residue, that of z′/k, so the second condition is a valid total load bound even at ramified multipliers. The first condition covers the original preimage weight on every z individually. It gives the same harmonic inequality with the improved β. Finally all w_(b,k)≤1, so β c_b≤H_A and the activation argument is unchanged. When A is prime and k≠A there is a unique contributing b at each nonzero target, giving an ordinary capacity allocation. For k=A the contribution is a maximum at target zero, because an actual quotient z′/A still has only one residue, regardless of how many fibers meet modulo A.
+
 Replay: 144 mixed-Q groups and 11,486 exact weighted dilation placements. Residue loads and integer image weights are checked exactly; the harmonic inequality is also sanity-checked numerically.
 
 <details><summary>Node.js replay</summary>
