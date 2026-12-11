@@ -79,3 +79,24 @@ At 13 both residual generators are one. At 5 the condition is already supplied b
 The exact least instruction height is $3^{179}$ and the exact least peak register is $2^{178}3^{90}$, attained simultaneously with three priority instructions. Some positive ternary increment is necessary and is at least 179, proving the height lower bound. For the register bound take the 90 consecutive phases whose ternary valuation residues modulo 180 descend from 179 to 90. Their binary valuation residues run through every residue of one parity, including 178 or 179. At that phase the register is at least $2^{178}3^{90}$.
 
 Start from $3^{179}$ and use $(-178,-1),(-178,179),(2,-1)$ in that order. The native step fires 89 times to reach $(178,90)$. The first reset sends it to $(0,89)$; 89 native steps reach $(178,0)$ and the second reset returns it to $(0,179)$. The two native runs increase the register monotonically. This attains both lower bounds and realizes exact native period 180. The five polygon choices therefore determine two independent valuation counters on a positive priority machine, with a different mathematical role for the cube. [Exact integer replay including the gcd](fraction_clock_703.py)
+
+### An exact resource theorem for independent valuation counters
+
+**PROVED.** Let $P=p^a,Q=s^b$ for distinct primes $p,s$, positive $a,b$ and integer $L,M\ge2$. Suppose the permitted fractions are exactly the $p,s$-smooth multipliers whose valuation increments satisfy $i=a\pmod{aL}$ and $j=-b\pmod{bM}$. Require a closed orbit of a positive priority machine on which the native $P/Q$ actually fires. The smallest possible largest visited register is
+$$
+             \boxed{\displaystyle
+             \frac{P^{L-1}Q^{M-1}}{\min(P,Q)^{\gcd(L,M)-1}} .}
+$$
+At most four priority instructions attain it. This gives the two-clock and all-hypotenuse peak minima as substitutions $(P,Q,L,M)=(4,3,18,18)$ and $(4,3,90,180)$.
+
+For the lower bound write the raw valuations as $au+r, bv+s_0$ with $0\le r<a$, $0\le s_0<b$. The fixed residues contribute only a positive multiplicative factor. At each firing the reduced residues $(u\bmod L,v\bmod M)$ advance by $(1,-1)$. Write $g=\gcd(L,M)$. By the Chinese remainder theorem every orbit consists of all pairs with $u+v=c\pmod g$. In the canonical rectangle their maximum $P^uQ^v$ is
+$$
+ P^{L-1}Q^{M-1}/\min(P,Q)^t,\qquad t=(L+M-2-c)\bmod g,\quad 0\le t<g .
+$$
+Indeed the two deficits from the top corner must sum to $t$ modulo $g$. The smallest cost of those deficits is achieved by placing all $t$ steps on the less expensive axis, which fits because $t<L,M$. The best orbit has $t=g-1$, or $c=-1\bmod g$.
+
+For attainment take zero residues $r,s_0$, use the progress variables $u,v$ in this rectangle, and order the four instruction increments in *units of $a,b$* as
+$$
+              (1-L,-1),\quad(1-L,M-1),\quad(1,-1),\quad(1,M-1).
+$$
+The first two rules implement the wrap when $u=L-1$. The first and third use ordinary subtraction when $v\ge1$; the remaining choice wraps at $v=0$. The first enabled rule thus performs the exact pairwise modular update on the physical prime valuations. Start on the optimal orbit. It visits $(0,g-1)$ if $g\ge2$, and $(0,1)$ if $g=1$, so the native rule fires. This proves attainment under first-enabled semantics with the same peak forced by the residue orbit.
