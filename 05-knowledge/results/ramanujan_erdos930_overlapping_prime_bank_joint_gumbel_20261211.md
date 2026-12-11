@@ -41,6 +41,12 @@ A potentially qualifying gap preceded only by a mark from an added type for bank
 
 No hypothetical independence of primes on a short physical interval is used. The theorem gives a joint law for random translates with prescribed banks, not a statement for every translate or a resolution of Erdős #930.
 
+## Widened banks and the lattice version
+
+The argument also covers [Hadamard's wider banks](hadamard_erdos930_tunable_prime_bank_discrete_gap_law_20261211.md), with the correct lattice centering. Allow primes \(W<p\le P_W\), assume \(c/\log W\le\lambda=o(\log W)\) and \(\log X/[(\log W)\log P_W]\to\infty\). Put \(m_0=1-e^{-\lambda}\), now set \(\mu=Wm_0\), and take *integer* test lengths \(\ell_i\) with \(\lambda\ell_i-\log\mu\to x_i\). Along every such sequence the formula gives the limit for \(\Pr(L_i<\ell_i\text{ for all }i)\). The same private scaling \(\nu_S\log\mu/\lambda\to\tau_S\) applies. When \(\lambda\) does not vanish, the hypotheses on these integer lengths are necessary to specify the lattice phase; there is no claim of a continuous Gumbel on the whole sequence.
+
+To see the only changes, the Bonferroni replacement cost through \(D\log W\) primes is now \(X^{-1}\exp(O_D(\log W\log P_W))\). The total excluded mass is still \(O(\log W)\), because test lengths are \(O(\log W/\lambda)\) and \(\mu\) has logarithm asymptotic to \(\log W\). The quadratic log error stays negligible by \(\sum_p q_p^2\le O(\lambda/W)\) for the common primes, with the same estimate for additional types. For a fixed \(r\) named common starts conditional on avoidance, inclusion-exclusion in the \(r\) start sites replaces the previous sparse factor \(\lambda^r\) by \((1-e^{-\lambda})^r(1+o(1))\). In detail, the probability of no common mark in any prescribed \(h\) of these sites is \(e^{-h\lambda}+O_r((1+\max_p |U_p|)\sum_{\rm common}q_p^2)\). This error is \(o(m_0^r)\) for fixed \(r\), uniformly in the new range. The private-start expectation is now \(O((\lambda_i-\lambda)/m_0)=o(1)\), since the extra rates are \(O(\lambda/\log W)\) and \(\lambda=o(\log W)\). All remaining factors and the overlap formula are unchanged.
+
 ## Replay
 
 Node; 92 exact-dyadic switch examples compare the exponent by inclusion-exclusion with a direct enumeration of which types are present.
