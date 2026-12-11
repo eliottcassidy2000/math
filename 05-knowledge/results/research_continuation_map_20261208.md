@@ -973,3 +973,5 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 
 - [Adaptive Ferrers affine refresh](shannon_ferrers_adaptive_affine_refresh_constant_budget_20261210.md): constant expected replacement cost preserves uniform tiles and bounds the correction covariance.
 - [Sharp adaptive Ferrers budget](shannon_ferrers_sharp_exponential_adaptive_budget_20261210.md): uniform bounded-error covariance law under expected replacement budgets, via depth-dependent reservations.
+
+- **Overnight checkpoint 5, discriminant −23 all-moduli variance (December 11).** [Ramified dual lattice and full variance](grh_s3_all_moduli_ramified_dual_lattice_variance_20261211.md) (`f26770c1`): even moduli use integral polar completion; at 23, the shell shrinks by 23 and the Gauss-square prefactor rises by 23. All-class coefficient variance keeps the same leading constant and splits (1/23) versus (22/23) between nonunit and eligible unit rows at 23. A fixed prime Type II estimate remains open.
