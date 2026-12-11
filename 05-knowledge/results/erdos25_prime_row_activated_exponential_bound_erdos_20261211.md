@@ -53,3 +53,17 @@ The exact maximal-price proof for the centered boards persists at these sizes, i
 ## Exact checks of the discrete inequalities
 
 The odd Bonferroni majorant was checked on all success counts 0–128 at odd depths 1–15 (1,032 integer checks). The random-subset lower bound was checked by integer cross multiplication of binomial coefficients for all 2≤n≤120, 1≤i≤⌊n/4⌋ missing groups, and 1≤k≤⌊n/2⌋ (71,110 cases). The theorem uses the uniform symbolic arguments above, not these finite ranges.
+
+## 4. Bounded sharing: the prime groups may overlap
+
+The same conclusion holds with constants depending only on \(\delta,s\) if each prime may belong to at most a fixed \(s\) groups. One may even use different allowed residue sets for a prime in different groups, subject to the same miss-probability floor in each group. This makes the disjoint row geometry unnecessary; only bounded reuse matters.
+
+For the product budget, an activated rule picks at least \(\lceil n/s\rceil\) distinct prime witnesses, so it cannot hit before \(X\ge(\lceil n/s\rceil+1)!\). Take \(\epsilon=\delta/(16s)\) and \(Y=X^{s/(\epsilon n)}\). The witness product can include fewer than \(\epsilon n/s\) distinct primes above \(Y\), each serving at most \(s\) groups. Therefore at most \(\epsilon n\) groups may fail to have a small-prime hit, and the same sample factor \((1-2\epsilon)^k\) holds.
+
+To account for dependent groups use the product-coordinate Hölder inequality \(\mathbb E\prod_i P_i\le\prod_i(\mathbb E P_i^s)^{1/s}\). Its short proof here is to integrate one prime coordinate at a time: at most \(s\) functions depend on that prime. Apply Hölder with exponent \(s\) to each dependent function (add factors one if needed), replacing it by its conditional \(s\)-norm, then induct over the remaining coordinates. The occurrences per other prime do not increase.
+
+The truncation depth can be chosen so that \(\mathbb E P_i^s\le1-\delta/2\) for every group. If \(t\) primes are hit, the odd Bonferroni polynomial equals \(1+\binom{t-1}{D}\) for \(t>0\), and zero for \(t=0\). Consequently
+\[
+ 0\le P_i^s-\mathbf1_{\{t>0\}}\le 2^{s(t+1)}\mathbf1_{\{t>D\}}.
+\]
+The excess expectation is at most \(2^{s-D}\mathbb E 2^{(s+1)t}\le 2^{s-D}\exp(L_0(2^{s+1}-1))\) by the independent prime-coordinate moment generating function within this group. Pick fixed odd \(D\) so this is at most \(\delta/2\). In the product polynomial an overlapping prime's marks simply intersect; each monomial still uses at most \(Dk\) distinct primes and specifies at most \(Y^{Dk}\) CRT residues. Take \(k=\lfloor\epsilon n/(8Ds)\rfloor\) to retain the \(X^{-3/4}\) discrepancy term. The Haar term is \((1-\delta/2)^{k/s}\), and division by \((1-2\epsilon)^k\) still leaves exponential decay: \((1-\delta/2)^{1/s}\le1-\delta/(2s)<1-2\epsilon\). The factorial lower bound on \(X\) handles the discrepancy term as before.
