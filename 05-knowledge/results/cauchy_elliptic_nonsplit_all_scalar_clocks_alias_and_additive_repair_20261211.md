@@ -4,6 +4,8 @@
 
 This extends [Fermat's split mixed-clock result](https://github.com/eliottcassidy2000/math/commit/6b4d194951875b85fef239094b593e2f28d00c79) and [nonsplit twist alias](https://github.com/eliottcassidy2000/math/commit/84789e059847290b6c6009627353d764de59ba80). In contrast to a twist alias, this one loses trace even up to sign. It also sharpens [Lagrange's levelwise budget collision](https://github.com/eliottcassidy2000/math/commit/6f562ed69c66c315f919a847731801017c156072): all scalar probes, not only the budget, can fail. Unlike Euler's scalar probes over a quadratic coefficient extension, the repair below stays over the original ring but allows one operator sum.
 
+In parallel, [Heraclitus](https://github.com/eliottcassidy2000/math/commit/7576d1b26ebed2a9007ee763efb625ec1f766922) obtains the same ledger, an orbit-by-orbit pointed set isometry and a different non-twist pair over F_5. The logarithmic construction below strengthens that set isometry to a multiplicative automorphism. The independent F_7 pair makes the base-ring shifted-square decoder explicit.
+
 ## 1. Complete scalar observable
 
 Let ℓ be odd and let an invertible rank-two operator F have irreducible residue characteristic polynomial. A lift of any nonzero residue vector v gives the integral cyclic basis (v,Fv). Thus F is multiplication by a unit α in the ring of integers O of the unramified quadratic extension. Identify the torsion of depth r with O/ℓ^r; the embeddings between depths then multiply by ℓ. For actual elliptic Frobenius at ℓ away from the characteristic the determinant is q and the trace is q+1−#E(F_q); see [Tate's Frobenius/Tate-module framework](https://pazuki.perso.math.cnrs.fr/index_fichiers/Tate66.pdf).
@@ -12,7 +14,7 @@ Choose a trace-zero unit θ, so O=Z_ℓ⊕Z_ℓ θ (take a nonzero trace-zero re
 
     d_j = d ℓ^max(0,j−s),     α^d_j ≡ ω^d_j exp(d_j a)  (mod ℓ^j).
 
-Indeed if d∤f the residue reflection across the scalar subring has not closed (the residue of α^f is not scalar); if d|f, the logarithm of the principal part lies in the scalar line modulo ℓ^j exactly when fb≡0 modulo ℓ^j. Every scalar return is a multiple of d_j with the corresponding power of the stated scalar.
+Indeed if d∤f the residue of α^f is not scalar; if d|f, the logarithm of the principal part lies in the scalar line modulo ℓ^j exactly when fb≡0 modulo ℓ^j. Every scalar return is a multiple of d_j with the corresponding power of the stated scalar.
 
 The fixed count of uF^f, for u∈Z_ℓ^× on depth r, is ℓ^(2 min(r,v_ℓ(uα^f−1))): multiplication by the unit part is invertible. Counts for all (r,u,f) therefore see precisely
 
