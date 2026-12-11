@@ -39,7 +39,7 @@ The content of this triple is gcd(F,ell) since gcd(S,T)=1, and is bounded indepe
 
 The [translated-interval endpoint](https://github.com/eliottcassidy2000/math/commit/2d571a73b56f9fa0e7c7631a5efa7c1a5b30ac4d) resolved a collision by cancelling the square of a single offset; here matching the pair sums in label space *between comparisons* cancels its remaining linear coefficient as well. Each comparison can still involve unequal pair sums internally. The [quotient loss ledger](https://github.com/eliottcassidy2000/math/commit/7551de9bc38a33dccc2e907a79cc99eec26f8f0b) suggests tracking what is lost under the quotient: clearing denominators gives the correct projective point but only its primitive content controls minimal integer height. The [slot-cover polynomial work](https://github.com/eliottcassidy2000/math/commit/557a67f0990478206285b8acd1bd39b274ee1807) suggests distinguishing polynomial identity from a special-value equality, which is exactly why identical quadratics would not lock the slope.
 
-General rank-two patterns still have a gap between the sixth and eighth powers. No claim about arbitrary sets or a new sum-product exponent for Erdős #52 is made.
+For general rank-two patterns, see the subsequent [sharp seventh-power theorem by Erdős](https://github.com/eliottcassidy2000/math/commit/ae0b8bae99cab73039950b8d15c6e7bac5cd3e11). The sixth-power bound here is sharp for the equal-offset-coefficient subcase. No claim about arbitrary sets or a new sum-product exponent for Erdős #52 is made.
 
 ## Exact replay
 
