@@ -13,7 +13,9 @@ O(Y^(29/42)). This does not cover the bank or settle Pollock.
 Two changes matter: primitivity is enforced on the two *line*
 parameters, not on the radii, and a positive area fraction of the
 thin annulus is harvested with determinant-one skew boxes instead
-of just one near-axis rectangle.
+of just one near-axis rectangle. A [concurrent axis-parallel annulus count](https://app.slack.com/archives/C0CR5PHT4LR/p1796995360034629)
+also harvests the whole area while retaining the original radius sieve;
+its stated range is delta<1/51.
 
 ## 1. Coprime line parameters replace the radius sieve
 
@@ -152,3 +154,38 @@ These are local identity checks, not claims that the small example
 lies in the fixed asymptotic CRT bank. The packing argument uses
 rational-angle separation and exact unimodular basis changes,
 not a continuous-area estimate in place of the conic point count.
+
+    const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);
+      while(b)[a,b]=[b,a%b]; return a;};
+    const T=n=>{let k=BigInt(n);return (k*k*k-k)/6n;};
+    let checked=0, witnesses=0;
+    const off=(a,q,x,z)=>[a+x,a-x,a+z,a-z,-4*a-q];
+    for(let a=1;a<=12;a++)for(let q=3;q<32;q+=2)
+    for(let x=1;x<=24;x++)for(let z=1;z<=24;z++){
+      if((x^z)%2===0)continue;
+      if(off(a,q,x,z).reduce(gcd,0)!==gcd(gcd(a,q),gcd(x,z)))
+        throw Error("gcd");
+      checked++;
+    }
+    for(let h of [1,5,7,11,13])for(let a=1;a<18;a++)
+    for(let q=3;q<42;q+=2){
+      if(gcd(a,q)>1||gcd(a*q,h)>1||a*q<=h)continue;
+      const P=40*a*a+25*a*q+5*q*q,Q=20*a*a+8*a*q+q*q,b=(q*q*q-q)/3;
+      for(let D=2;D<=300;D+=2){
+        const m=(b+a*(P-D))/h-a;
+        if(!Number.isInteger(m)||m<=4*a+q)continue;
+        const S=(D+q*m-a*q+h-Q)/2;
+        if(S%2!==1||S>1000000)continue;
+        for(let z=3;2*z*z<S;z++){
+          const x=Math.sqrt(S-z*z);
+          if(!Number.isInteger(x)||gcd(x,z)<=1)continue;
+          const r=off(a,q,x,z);
+          if(new Set(r).size!==5||r.some(v=>m+v<=0))continue;
+          if(r.reduce(gcd,0)!==1||
+             r.reduce((s,v)=>s+T(m+v),0n)!==5n*T(m)+BigInt(m*D/2))
+            throw Error("tetrahedral witness");
+          witnesses++;break;
+        }
+      }
+    }
+    if(checked!==51840||witnesses!==990)throw Error("replay counts");
