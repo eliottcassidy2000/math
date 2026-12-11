@@ -53,7 +53,54 @@ The three requirements for e=15,16,17 all fail. This is an integral Fourier-and-
 
 The same floors can be summed on any family of parallel nondegenerate ten-flats in higher dimension, in the same quadratic Walsh layer. If there are M flats and the original odd-support count is A, the resulting lower bound is 63.5M+(A−512M)/32. This extension requires polar rank at least ten.
 
-## Exact arithmetic replay
+## Iterating the radical bound
+
+Let a and b be established floors in rank 2m−2 on the smaller and larger odd-support sides (they need not be ordered as numbers). In rank 2m put N=2^(2m), B=2^m, d=b−a, L₀=a+b, and t=d/B. Replace 1/16 by t in D=1_S+t g. The same antisymmetric-pair computation gives the lower bound E on the varying-radical excess, where E is the smallest nonnegative integer with
+
+    E² ≥ (1+4t)(L₀+E) + d².
+
+A constant-radical hyperplane has floor C=L₀−εd. The total floor before further improvement is L=2L₀−εd. For s=L+e and n=N−1 the general formulas are
+
+    −e≤b_y≤e−2E,     F = ε(Bs+dN)−(2L₀+e),
+    G = (N+2dB)s + d²N − (2L₀+e)²,
+    G ≤ −2E·F + n e(e−2E).
+
+The constant-slice excess δ lies in [0,u] where u=e−E. Take the largest integer k with k(k−2)≤C. When u≥k, the quadratic C(δ−k)(δ−u)/(ku) is below max(0,C+δ−δ²) at every integer δ in this range: below k it is at most C(1−δ/k), and at and above k it is nonpositive. The identical pair budget now gives
+
+    C [M₂−(k+u)M₁+ku n] ≤ ku s(s−1).
+
+The recurrence using just these tests gives 291 on both rank-twelve sides, and at rank 32 gives 342,692,854 and 342,689,942 respectively. Parallel nondegenerate rank-32 flats therefore imply a lower repair density above **7.9788%** for every larger polar rank, improving the prior [cubic-recursion density](https://github.com/eliottcassidy2000/math/commit/4823a5b2fa5ccb45b86258e6102db3c273c0c225). The recurrence tests necessary inequalities, not achievability. For a mixed radical, only the polar rank must be high enough to choose the slicing subspace.
+
+## BigInt recurrence replay
+
+```js
+const result = (() => {
+let a=10n,b=12n;
+const output=[];
+for(let m=5n;m<=16n;m++){
+ const B=1n<<m,N=B*B,n=N-1n,d=b-a,L0=a+b;
+ let E=0n;while(B*E*E<(B+4n*d)*(L0+E)+B*d*d)E++;
+ const row=[];
+ for(const eps of [1n,-1n]){
+  const C=L0-eps*d,L=2n*L0-eps*d;
+  let k=1n;while((k+1n)*(k-1n)<=C)k++;
+  for(let e=E;;e++){
+   const s=L+e,F=eps*(B*s+d*N)-(2n*L0+e);
+   const G=(N+2n*d*B)*s+d*d*N-(2n*L0+e)**2n;
+   if(F< -n*e||F>n*(e-2n*E)||G> -2n*E*F+n*e*(e-2n*E))continue;
+   const u=e-E,M1=(n*e+F)/2n,M2=(n*e*e+2n*e*F+G)/4n;
+   if(u>=k&&C*(M2-(k+u)*M1+k*u*n)>k*u*s*(s-1n))continue;
+   row.push(s);break;
+  }
+ }
+ [a,b]=row;output.push([2n*m,a,b].map(String));
+}
+return output;
+})();
+console.log(result);
+```
+
+## Exact rank-ten arithmetic replay
 
 ```js
 const assert=require("node:assert/strict");
