@@ -8,7 +8,7 @@ Fix any infinite set \(\mathcal P\) of primes with \(\sum_{p\in\mathcal P}1/p<\i
 
 In fact, let any finite-reciprocal-mass subfamily be deleted, fix any \(k\), and suppose \(D(X)\) is an integer such that every retained \(m\le X\) has at most \(k\) prime factors not dividing \(D(X)\). Then
 \[
- \limsup_{X\to\infty}\frac{\log D(X)}{\log X}\ \ge\ \frac12 .
+ \limsup_{X\to\infty}\frac{\log D(X)}{\log X}\ \ge\ 1 .
 \]
 In particular this cannot be deduced by trimming a summable family and applying the [subpower moving-rank criterion](https://github.com/eliottcassidy2000/math/commit/3f02e668edbe70e87b6c9a8176af26374931112b). This does not claim separation from every method using larger activated coarse faces. It uses those faces deliberately.
 
@@ -39,7 +39,7 @@ After any deletion of finite reciprocal mass, infinitely many stages still have 
 \[
  \log X\le \log d_u+2j\log Y\le (2j+1)\log Y .
 \]
-Therefore \(\log D(X)/\log X\ge(j-k)/(2j+1)\) along arbitrarily large \(j\), proving the robust obstruction.
+Therefore \(\log D(X)/\log X\ge(j-k)/(2j+1)\) along arbitrarily large \(j\), giving a robust obstruction with wide banks. For the stated sharp lower bound 1, make the stage-j banks narrower: ([Y,Y^{1+1/j}]) instead of ([Y,Y^2]). With j fixed while choosing Y, Mertens gives limiting bank load (log(1+1/j)>0). Replace (c_j) by ((log(1+1/j)/4)^j/j!) after taking Y so large that at least half of that limiting load remains, and ((j-1)/Ylelog(1+1/j)/4). The proof and choice of sufficiently many banks are unchanged. The logarithmic denominator is now ((j+2)log Y), and ((j-k)/(j+2)	o1).
 
 For a concrete variety of targets, the mixed-radix map on \(G\) with the primes of \(\mathcal P\) as radices is continuous and Haar-uniform on \([0,1]\): a finite prefix gives its interval of length \(1/d_u\). Thus every positive density at most one occurs. For \(0<\alpha<1\) one can even take a dense open target with measure \(\alpha\). First choose a tiny cylinder inside each element of a countable basis, with total mass \(<\alpha\). Add an open sublevel of the mixed-radix map until reaching \(\alpha\), using continuity of the added mass. The resulting boundary has measure \(1-\alpha\), so the example is not relying on a zero-measure profinite boundary. It is a realization theorem with a designed coarse envelope, not a general way of finding such an envelope in a given system.
 
