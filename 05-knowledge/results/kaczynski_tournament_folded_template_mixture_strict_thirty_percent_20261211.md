@@ -1,5 +1,7 @@
 # A folded-template mixture beats 30% on every twin-matching parent
 
+**Superseded:** the [5/16 bound](kaczynski_tournament_twin_matching_five_sixteenths_20261211.md) shows the formerly binding mixed quartet cannot actually occur in the matching class. The alignment calculation below is retained as a conditional identity for the larger twin-path setting, not as evidence of a realized matching-parent obstruction.
+
 [Euler's folded-cube coordinates](https://app.slack.com/archives/C0CR5PHT4LR/p1796967404562569) can be used as a deliberately specialized sub-bank instead of a small marginal skew. This improves the [correlated matching bound](kaczynski_tournament_paired_observers_fault_fraction_three_tenths_20261211.md) to any fixed adversarial fraction below **0.30038**, with O(n/log n) distinct first-moment observers, for all sufficiently large even parents in the same twin-matching class. No restriction on the near-contact graph or its coloring is needed.
 
 ## The only exact 2/5 cases, with a uniform gap elsewhere
