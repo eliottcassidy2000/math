@@ -60,6 +60,8 @@ Next decisive test: insert the invariant wedge and Pfaffian modes into the actua
 
 ## Later dictionary entries
 
+- [Switch-refreshed Hamilton reversal](tournament_dictionary_switch_refreshed_hamilton_20261211.md): the Eulerian spectrum, exact four-vertex hidden memory, and both marked elliptic noise frequencies.
+
 - [Switching edit spectra](tournament_dictionary_switching_edit_extremal_spectrum_20261211.md): Eulerian support, the first cycle mode, and the exact bottom.
 - [Diamonds and cycle-bank stability](tournament_dictionary_diamond_weak_cycle_extremizer_20261211.md): the exact four-vertex deficit, a quantitative local comparison, and fractional skew spectral extrema.
 - [Optimal Frobenius trace gate](tournament_dictionary_optimal_frobenius_trace_gate_pencil_20261211.md): one marked residue test and its affine-pencil obstruction.
