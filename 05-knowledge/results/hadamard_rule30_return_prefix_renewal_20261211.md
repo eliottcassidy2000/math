@@ -17,7 +17,7 @@ The initial zero string is independent padding, just as a transitive initial seg
     F(x)=[x+x²+2x³+4x⁴A(x)]/(1−x),
     T(x)=[1+F(x)]/(1−x).
 
-For P odd only the zero word and the word with a single 1 at the last site return, except the empty length. For v_2(P)=1 use f_1=1 and f_N=2 for N≥2: a repeat would force the first nonclosing column one site later. General P reduces to its 2-part by the triangular update.
+For P odd only the zero word and the word with a single 1 at the last site return, except the empty length. For v_2(P)=1 use f_1=1, f_2=2 and f_N=4 for N≥3: a repeat forces the first nonclosing column one site later, so the only allowed repeat occurs at the last site. General P reduces to its 2-part by the triangular update.
 
 ## Exact rates and a test for infinite clocks
 
