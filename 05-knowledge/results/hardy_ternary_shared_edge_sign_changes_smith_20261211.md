@@ -86,3 +86,11 @@ for(const b of [1,2])for(const d of [2,3]){
  console.log({b,d,rank:seen.size,count:cert.get([b,d].join(","))});
 }
 ```
+
+## Odd-prime pair rank
+
+The same two-read calculation works over every odd prime p for b=x+εy+w, and in fact for any second shared-edge coefficient vector with both entries nonzero. Call the coefficient vector aligned when it is proportional to (1,1). Each individual tetrahedron misses exactly (p−1)(p−2)(p−3) characters: the four augmented dual coordinates, with the fourth set to zero by translation, must be pairwise distinct. The overlap of the two within-tile frequency families is still the full p²-dimensional list of shared-edge frequencies. For nonzero k,l, a twisted chart has four distinct shared-edge points as before. Alignment has four except where the two nonzero increments agree or are negatives, when it has three. After normalizing proportional coefficients those are the distinct cases k=l and k=−l, for 2(p−1) collisions total. Thus the exact pair-read rank is
+
+    2[p³ − (p−1)(p−2)(p−3)] − p² + 4(p−1)² − 2(p−1)·1_aligned.
+
+In particular the twist opens exactly 2(p−1) extra rational characters. Direct frequency enumeration gives aligned/twisted ranks 233/241 at p=5, 529/541 at p=7, and 1481/1501 at p=11. The depth-three Smith table above is only the ternary result.
