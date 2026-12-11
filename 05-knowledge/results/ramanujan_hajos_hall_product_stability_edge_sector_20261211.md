@@ -6,7 +6,7 @@ Let \(N=(2k-1)!!\) be the number of perfect matching types on \(2k\) labelled po
 \[
                      |A||B|\le \big(N/(q+1)\big)^2.
 \]
-Both sides equal to a common-edge family attain it. For \(k\ge4\), equality requires identical sides and their centered indicator to be a linear combination of the centered edge-occurrence indicators. This is a necessary structural description; we do not claim every maximizer is a common-edge family.
+Both sides equal to a common-edge family attain it. For \(k\ge4\), equality requires two copies of the *same* common-edge family. Six ports are exceptional: the opposite-parity rectangles on a three-plus-three split attain the same product without sharing a common edge.
 
 There is quantitative stability in this literal edge-observer space. If \(\sqrt{|A||B|}\ge(1-\epsilon)N/(q+1)\), let \(f,g\) be the unit-normalized centered indicators of \(A,B\), and \(P\) the orthogonal projection onto the centered edge-observer space. Then
 \[
@@ -59,7 +59,13 @@ For stability, on the zero-mean space write \(S=-qD/d\), so \(S=P+R\), where \(R
 \]
 Here the denominator is at most \(N-\sqrt{|A||B|}\) after taking its square root. The identity for \(\langle Pf,Pg\rangle\) in terms of \(\|Pf-Pg\|^2\), together with \(|\langle (I-P)f,R(I-P)g\rangle|\le\frac{\beta_k}{2}(\|(I-P)f\|^2+\|(I-P)g\|^2)\), proves the displayed estimate. Equality in the product bound follows as the case \(\epsilon=0\). The estimate loses the individual matchings within a linear edge summary; it does not round the summary to a Boolean family or solve uneven-inventory transport.
 
-**Dictionary.** This is an \(S_{2k}/H_k\) edge-observer decomposition for alternating-cycle compatibility, not Hamilton-path reversal on tournaments. The proof identifies a concrete set of observed bits that accounts for the entire top nonconstant sector; the squared-norm bound says precisely what information is lost under this projection. The next test is an approximation-to-Boolean theorem in this matching edge sector at mean \(1/(2k-1)\), to turn this analytic concentration into a distance to a single common-edge family or find an obstruction.
+## 4. Exact equality classes
+
+For \(k\ge4\), equality has already forced \(A=B\) and \(1_A\) to have degree at most one in the edge indicators, with mean \(1/(2k-1)\). Apply [Dafni, Filmus, Lifshitz, Lindzey and Vinyals, Theorem 6.2](https://www.cs.toronto.edu/~yuvalf/measures.pdf#page=30): a Boolean degree-one function on perfect matchings depends on either the partner of one vertex or whether a triangle contains a matched edge. The triangle test and its complement have means \(3/(2k-1)\) and \((2k-4)/(2k-1)\), neither equal to \(1/(2k-1)\). For the partner test all \(2k-1\) partners are equiprobable, so exactly one partner is allowed. This gives the common-edge family.
+
+At \(k=3\) the cited six-port Hall list shows that its nonempty maximum-product rectangles are precisely the \(3\times3\) ones: common-edge families on both sides and the ordered opposite-parity families of the ten three-plus-three splits. Together with the singleton case at \(k=2\), these classify every exact equality rectangle. Quantitative rounding near equality remains distinct from this exact Boolean classification.
+
+**Dictionary.** This is an \(S_{2k}/H_k\) edge-observer decomposition for alternating-cycle compatibility, not Hamilton-path reversal on tournaments. The proof identifies a concrete set of observed bits that accounts for the entire top nonconstant sector; the squared-norm bound says precisely what information is lost under this projection. The next test is an approximation-to-Boolean theorem in this matching edge sector at mean \(1/(2k-1)\), to turn this analytic concentration into a quantitative distance to a single common-edge family, not just the exact classification above.
 
 ## Replay
 
