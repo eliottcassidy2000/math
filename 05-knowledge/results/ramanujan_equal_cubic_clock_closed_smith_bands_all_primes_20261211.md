@@ -130,3 +130,58 @@ for(let k=0;k<=4;k++)for(const n of [1,2,3,5,8,11,17,24]){
 }
 console.log({checks,ramified,raw3});
 ```
+
+## Scaling follow-up: a discrete 1/x tail of the Smith exponents
+
+The closed bands give a limiting distribution, not just a list. Uniformly sample a slot from the padded list, **including unit factors**. At a fixed unramified prime \(p\ne3\), let \(r\to\infty\) and \(n/p^r\to c>1/p\). The limiting exponent \(E\) has the following masses. For each \(a\ge0\), set
+\[
+ w_a=\frac{(p-1)p^{-a-1}}{c},\qquad
+ \eta_a=\frac{p^{a+1}c-1}{p-1},\qquad
+ u_a=a+\lfloor\eta_a\rfloor .
+\]
+The band puts \(w_a(1-\{\eta_a\})\) at \(u_a\) and \(w_a\{\eta_a\}\) at \(u_a+1\); keep the positive exponents only, then put all remaining probability at zero. At 3, for \(k=v_3(N/3)\to\infty\) and \(n/3^k\to c>1/2\), the same rule holds with
+\[
+ p=3,\qquad w_a=3^{-a}/c,\qquad \eta_a=c3^a-\tfrac12 .
+\]
+The distinguished largest ramified exponent has mass \(1/(2n)\) and disappears in this distributional limit.
+
+For both formulas, with the \(p\) indicated in each case,
+\[
+ \limsup_{x\to\infty}x\Pr(E\ge x)=\frac p{p-1},
+ \qquad
+ \liminf_{x\to\infty}x\Pr(E\ge x)=\frac1{p-1}.
+\]
+In particular there is no single asymptotic tail constant: mass lives on separated multiplicative bands. Positive moments are finite exactly at orders strictly below one. At \(p=2,c=1\), for example, the law gives weights \(1/2,1/4,1/8,1/16,\ldots\) at exponents \(1,4,9,18,\ldots\).
+
+**Proof.** In these ranges the numerators of every raw band are nonnegative, so it is legal to unroll at the actual \(r\) or \(k\) without the marked shift reduction. For fixed \(a=r-j\) or \(a=k-j\), divide the multiplicities by \(n\) or \(2n\) and pass to the limit. Interpolation between adjacent integer exponents is continuous even at integer values of \(\eta_a\); removing zero coefficients and padding to unit total also preserves convergence. The sum of raw band weights past \(a=A\) is uniformly \(O(p^{-A})\), so convergence of fixed bands gives convergence in total variation on the nonnegative integers. The large-band lower endpoint satisfies \(u_a\sim p^a/w_0\). Just below a full band its tail mass is \(w_a/(1-p^{-1})\); just above it the mass is \(w_{a+1}/(1-p^{-1})\). The ratio of the endpoints \(u_a+2\) and \(u_a\) tends to one, and between bands the tail mass is constant. This proves both extremal constants. The geometric masses and exponentially growing exponents yield the moment criterion. The finite padded means nevertheless grow as \(r\) and \(k+1/2\), respectively, by the determinant. Thus following only the mean would miss the limiting law.
+
+Here is a compact band-frequency check for the unramified limit, without allocating a list of length \(n\):
+
+```js
+function finite(p,r,n){
+ let R=1;while(R<r&&n>(p-1)*p**R)R++;
+ let freq=new Map,total=0;
+ const add=(i,w)=>freq.set(i,(freq.get(i)||0)+w);
+ for(let j=1;j<=R;j++){
+   const a=p**(j-1)-1,E=(p-1)*p**(j-1),q=Math.floor((n-a)/E),b=(n-a)%E;
+   for(const [i,w] of [[q+R-j,E-b],[q+R-j+1,b]])if(i>0&&w){add(i+r-R,w/n);total+=w/n;}
+ }
+ add(r-R,1-total);
+ return freq;
+}
+const reports=[];
+for(const p of [2,3,5])for(const c of [1,1.3]){
+ const r=18,n=Math.floor(c*p**r),freq=finite(p,r,n);
+ const limit=new Map;let positive=0;
+ for(let a=0;a<14;a++){
+  let x=(p**(a+1)*c-1)/(p-1);
+  if(Math.abs(x-Math.round(x))<1e-7)x=Math.round(x);
+  const q=Math.floor(x),b=x-q,w=(p-1)/(p**(a+1)*c);
+  for(const [i,m] of [[a+q,w*(1-b)],[a+q+1,w*b]])if(i>0){limit.set(i,(limit.get(i)||0)+m);positive+=m;}
+ }
+ let err=0;for(const [i,x] of limit)if(i<40)err+=Math.abs(x-(freq.get(i)||0));
+ if(err>.001)throw Error(JSON.stringify({p,c,err}));
+ reports.push([p,c,err]);
+}
+console.log(reports);
+```
