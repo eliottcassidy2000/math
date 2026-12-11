@@ -47,3 +47,26 @@ All other reduced integral homology below the top vanishes. Thus for distinct pr
 Indeed fixing the 19-rotation sets $u=0$. The 25 quadratics negate the old monodromy. The original monodromy has multiplicity 162 at *both* signs. To see this start at $(2,3)$, whose two eigenvalues are primitive sixth roots, giving zero at both signs. When the next exponent $m$ is divisible by the previous period, tensoring with $I_m$ changes the multiplicity of each $m$th root from $a$ to $\operatorname{rank}(M)-a$. The successive multiplicities of both signs are $2,8,162$. Now apply the one-coprime-axis theorem to $l$. The Milnor link connectivity and duality give the other asserted groups.
 
 **Which phase relabelings are geometrically available?** On these standard 61-spheres the only multipliers of the abstract 19-clock induced by a smooth normalizing diffeomorphism are $+1,-1$. At every fixed point the normal two-plane is the complex $u$-coordinate, with rotation weight one. A normalizing diffeomorphism inducing multiplier $a$ would identify the real rotation representations of weights 1 and $a$, forcing $a=\pm1\bmod19$ by their eigenvalues. Complex conjugation realizes inversion since all polynomial coefficients are real. Thus the balanced inverse-Collatz multiplier $14=4/3\bmod19$, which is realized on the 37-site frequency board, has a concrete local obstruction here. More generally, at a fixed point of the normalizer, or on a fixed component carried to itself with constant isotropy type, a faithful normal representation supporting this multiplier needs at least nine nontrivial real two-planes: 14 acts transitively on the nine nonzero weights modulo sign. The resulting lower bound of **18 real normal dimensions** is sharp in linear representation theory, as shown by the augmentation subspace of the real 19-site shift with its frequency decimations. [Actual cellular decimation](../nim39_fraction_dynamics_20261210/SHORTEST-19.md)
+
+## The shape of the chessboard decides whether the sphere is exotic
+
+**PROVED using the cited $bP$ invariants.** Replace the square by an $a\times b$ chessboard, $a,b\ge3$, keeping all four line families and any one of the three exponent pairs in the signature table. The resulting link is a homotopy sphere of dimension
+$$
+                  11+2(a-3)(b-3).
+$$
+It is standard **if and only if both board sides are even**.
+
+The same polynomial divisibility argument gives exactly $j=(a-3)(b-3)$ quadratic directions, including zero for a side of length three. For odd $j$ the preceding Arf-invariant argument gives the standard sphere. For even $j$ each quadratic contributes $1/2$ to every spectral sum, so the signature changes by just $(-1)^{j/2}$. The class now lies in $bP_{4m}$ with $m=3+j/2$. The Kervaire–Milnor order is divisible by $2^{2m-2}$ and hence by 16 here. The three base signatures divided by eight have 2-adic valuations $2,0,1$ in table order, so none of these classes can vanish at any even $j$. [Order formula for $bP_{4m}$](https://annals.math.princeton.edu/wp-content/uploads/annals-v162-n1-p11.pdf#page=12)
+
+For these rectangles the scan rank is $ab-(a-3)(b-3)=3(a+b)-9$. Hence rank 39 means $a+b=16$. Among **all rectangular boards of rank 39**, the 61-link is the maximum possible dimension and equality forces the $8\times8$ square. Up to exchanging sides the whole family is:
+
+| Board | Hidden dimensions | Link dimension | Smooth type for all three pairs |
+|---|---:|---:|---|
+| $3\times13$ | 0 | 11 | Exotic |
+| $4\times12$ | 9 | 29 | Standard |
+| $5\times11$ | 16 | 43 | Exotic |
+| $6\times10$ | 21 | 53 | Standard |
+| $7\times9$ | 24 | 59 | Exotic |
+| $8\times8$ | 25 | 61 | Standard |
+
+Thus 61 is forced by maximizing the genuine joint kernel at fixed scan rank. Its occurrence is independent of any choice of a basis for that kernel.
