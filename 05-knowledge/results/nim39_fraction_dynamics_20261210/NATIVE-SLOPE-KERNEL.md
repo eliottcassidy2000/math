@@ -66,3 +66,5 @@ $$
         +\sum_{u\ {\rm even},s}p_{u,0}(s)p_{u,1}(s).
 $$
 The zero edit contributes one. **FINITE-EXACT.** Positive output masks below $2^{17}$ already give, including the zero contribution, $644985427/536870912=1.2013789769\ldots$. Thus the odd excess over its Haar-tree mean has lower linear coefficient greater than $0.20137$. Run `python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/native_slope_kernel.py` to reproduce both bounds. The exact cells are obtained by grouping all width-$r$ raw addresses by their arithmetic section and separating the two starting parities. [Checker](native_slope_kernel.py) · [Haar-tree reference](RANDOM-TREE.md)
+
+**Frozen width-24 check.** Let $L_r$ be the total slope certificate using every output mask below $2^r$. The width-23 value is $3746571253719/1099511627776$. Before reading width 24, the prediction is $0.628<(L_{24}-L_{23})/(L_{23}-L_{22})<0.632$. This concerns one finite increment. A rate for the infinite tail still requires a uniform estimate.
