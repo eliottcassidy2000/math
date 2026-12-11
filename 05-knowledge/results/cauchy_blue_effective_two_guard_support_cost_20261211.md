@@ -47,10 +47,7 @@ function group(E) {
    if(ok){P[i]=x;vertex(i+1,used|(1<<x));}
   }
  }
- vertex(0,0);const r=out.map(x=>[x.j+1,x.banks,x.orbits.map(([n,m,v])=>[n,m-v+1])]);
-const full=r.flatMap(x=>x[2]).filter(j=>j[1]===7);
-if(full.length!==4||full.reduce((s,x)=>s+x[0],0)!==9)throw Error('active supports');
-console.log(r);
+ vertex(0,0);return out;
 }
 function orbitStats(E,Ws){
  const aut=group(E),name=W=>W.slice().sort((a,b)=>a-b).join(), M=new Map(Ws.map((r,i)=>[name(r.W),i])),seen=new Set(),o=[];
@@ -87,5 +84,8 @@ for(const [j,{E,B}] of cores.entries()){
  }
  out.push({j,banks,orbits:orbitStats(E,Ws),stats,witness});
 }
-return out;
+const r=out.map(x=>[x.j+1,x.banks,x.orbits.map(([n,m,v])=>[n,m-v+1])]);
+const full=r.flatMap(x=>x[2]).filter(j=>j[1]===7);
+if(full.length!==4||full.reduce((s,x)=>s+x[0],0)!==9)throw Error('active supports');
+console.log(r);
 ```
