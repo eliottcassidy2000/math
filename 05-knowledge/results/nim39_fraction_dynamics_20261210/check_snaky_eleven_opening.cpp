@@ -46,6 +46,11 @@ int main(int argc, char** argv) {
       for (int x : shape)
         for (int y : shape)
           assert(window.contains(x-y));
+  for (const Shape& shape : decks[4].cores)
+    if (shape.size() <= 5)
+      for (int x : shape)
+        for (int y : shape)
+          assert(support_differences.contains(x-y));
   set<int> sums{0};
   for (int i = 0; i < 5; ++i) {
     set<int> next;
@@ -58,14 +63,13 @@ int main(int argc, char** argv) {
   assert(count_if(sums.begin(),sums.end(),[](int x) {
     return row(x) >= col(x) && col(x) >= 0 && x != 0;
   }) == 1340);
-  constexpr int center=200, extent=401;  // Maximum displacement is 179 on either axis.
+  constexpr int center=160, extent=321;  // The largest coordinate in 39N is 156.
   array<bitset<extent>,extent> rows{};
-  for (int x : sums)
-    rows[center+row(x)].set(center+col(x));
+  rows[center].set(center);
   set<int> neighborhood;
   for (const auto& shape : offsets)
     neighborhood.insert(shape.begin(),shape.end());
-  for (int i=0;i<31;++i) {
+  for (int i=1;i<=39;++i) {
     array<bitset<extent>,extent> next{};
     for (int j=0;j<extent;++j) {
       if (rows[j].none())
@@ -76,14 +80,20 @@ int main(int argc, char** argv) {
       }
     }
     rows=next;
+    if (i != 8 && i != 39)
+      continue;
+    int sites=0, types=0;
+    for (int j=0;j<extent;++j) {
+      sites+=rows[j].count();
+      for (int c=center;c<=j;++c)
+        types+=rows[j][c];
+    }
+    if (i == 8)
+      assert(sites==2897 && types-1==388);
+    else
+      assert(sites==69733 && types-1==8842);
   }
-  int sites=0, types=0;
-  for (int j=0;j<extent;++j) {
-    sites+=rows[j].count();
-    for (int c=center;c<=j;++c)
-      types+=rows[j][c];
-  }
-  assert(sites==97885 && types-1==12383);
+  cout << "388 possible second Maker displacement types; 8842 first Breaker mark types\n";
 
   Shape core{0,1,2}, dead;
   for (int r = 0; r <= 12; ++r) {
