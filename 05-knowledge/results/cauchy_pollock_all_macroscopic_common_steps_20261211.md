@@ -22,7 +22,7 @@ This upgrades [Hadamard’s concurrent coprime-sector theorem](https://github.co
 - **5:** Equality is incompatible with sum $-1$.
 - **7, 11, 19, 23, 47:** Equal offsets would be $-1/5\bmod p$, so $a_{{\rm vec},i}\equiv-1/5-E_iv$ and $A\equiv1/5$. The bank requires $m\equiv89,D\equiv220\bmod p$; hence $v\equiv-4632/5\bmod p$. On the other hand substituting the affine offsets in the carry formula gives $m\equiv30v^2-18v+1$. Subtracting 89 and multiplying by 25 gives $644077400$, whose residues at these five primes are $(1,10,10,5,22)$. None is zero.
 
-Thus $G$ cannot have any prime factor of $5L$. In particular above $s>1/2$ only $(a,b)=(2,1)$ contributes: the equal pair is forbidden mod 8, and $(1,2)$ is forbidden for odd scalars mod 64. No extra positive-mass sector can be lurking among nonunit steps.
+[Lagrange independently found the same bank-prime exclusion](https://github.com/eliottcassidy2000/math/commit/b7cfe1b78b5abe31e81612f915926368dc7e51d6), with a larger exact replay and consequences for the fixed-additive staircase. Thus $G$ cannot have any prime factor of $5L$. In particular above $s>1/2$ only $(a,b)=(2,1)$ contributes: the equal pair is forbidden mod 8, and $(1,2)$ is forbidden for odd scalars mod 64. No extra positive-mass sector can be lurking among nonunit steps.
 
 ## 2. Exact gcd instead of divisibility
 
