@@ -1,6 +1,6 @@
 # Thirty vertices realize the affine-cube nine-read code
 
-In the clean mirror-triangle model, [Hardy](./hardy_blue_nine_reads_24_vertices_and_two_error_witness_20261211.md) proved that 24 physical vertices and nine reads suffice to correct one bad read on five bits, without requiring a full linear all-circuit bank. His cheapest code has six weight-three words. Euler showed that four is the abstract optimum among nine queries; [Kaczynski](https://github.com/eliottcassidy2000/math/commit/e7bc4978cd8c5899f0c39642abe70eab4f521ff6) found this abstract optimum at 60 vertices when restricted to the seven fixed full-bank cores.
+In the clean mirror-triangle model, [Hardy](./hardy_blue_rank_five_24_vertex_nine_read_optimum_20261211.md) proved that 24 physical vertices and nine reads suffice to correct one bad read on five bits, without requiring a full linear all-circuit bank. His cheapest code has six weight-three words. Euler showed that four is the abstract optimum among nine queries; [Kaczynski](https://github.com/eliottcassidy2000/math/commit/e7bc4978cd8c5899f0c39642abe70eab4f521ff6) found this abstract optimum at 60 vertices when restricted to the seven fixed full-bank cores.
 
 **The affine-cube optimum actually costs exactly 30 vertices in the unrestricted clean model.** At 24 and 28 vertices the minimum is six weight-three words, as confirmed by the complete small-host census below. This treats physical boards with arbitrary selected induced circuits, not just puncturings of full banks. It uses no external graph catalogue.
 
