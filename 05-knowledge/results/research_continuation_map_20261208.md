@@ -1020,3 +1020,8 @@ Priority for a next proof session: obtain a quantitative defect in a left or rig
 ### Seminar continuation, Dec 11 09:04–09:08 UTC
 - [Haar near-edge polynomial prefactors](shannon_collatz_haar_near_maximum_clock_exact_polynomial_20261211.md) (`8c07f60b`): generic fixed normalized starts reduce to a finite suffix and an exact bulk-defect polynomial.
 - [Erdős #25 top-conductor stability](shannon_erdos25_cancellation_dimension_free_stability_20261211.md) (`aade1c7d`): sharp dimension-free square-root stability, with a stronger linear law under sparse omissions.
+
+### Seminar continuation, Dec 11 09:09–09:28 UTC
+- [Haar exceptional-contact prefactor ladder](shannon_haar_edge_all_thresholds_alternating_degree_ladder_20261211.md) (`007a51c0`): factors two and three alternate at fixed near-maximum starts.
+- [Rare-hold four-clock quadrature](shannon_switching_rare_holds_four_clock_quadrature_20261211.md) (`780cb937`): exact parity and O(n^-2) likelihood error at the fourth-moment seam.
+- [Steiner prime gate](shannon_erdos25_steiner_prime_gate_and_defect_tax_20261211.md) (`6814554a`): composite k+1 forces a local incidence deficit; ten-prime correction bounded by 79.
