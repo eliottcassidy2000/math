@@ -1,0 +1,27 @@
+# Custom denominator contrasts improve higher-prime Schur stripping
+
+Extend [Hadamard's nearly-antipodal contrast](https://github.com/eliottcassidy2000/math/commit/a3954577a1ba96c0072c5d8bd4553da35b8be04a) and the [fixed tensor phase list](adjacent_edit_schur_radical_extension_tensor_contrast_cutoff_20261211.md). The two-arc test generalizes to **any denominator d>=2**, and primes dividing d make no contribution to the cluster width. This is useful when a few small prime reciprocals dominate the two-arc obstruction.
+
+Let B be the product of the retained primes and Q not divide B be the prime to strip. For an integer d>=2 put
+
+    s_d = sum_(p|B, p does not divide d) 1/p.
+
+If s_d<1 and
+
+    Q(1−s_d)²/(4d) − d/(4Q) > 1,
+
+then every mixed Q-chart vanishes under the stable Fermi budget, at every prime-power scale. The result strips into the usual stronger divisor Phi_B(z^H) in the original frequency frame; classifying surviving pure fibers still requires the prior base argument. It is not a classification of arbitrary higher radicals.
+
+## Position the contrast, then charge the actual gaps
+
+Choose the step in a retained p-direction as b/p. If p divides d, take b=1 so the step belongs to the 1/d-grid exactly. Otherwise choose the inverse b of d modulo p with 1<=b<p. Then
+
+    b/p = a/d + 1/(dp)
+
+for an integer a. All steps are nonzero, so the translates of the resulting fixed tensor contrast span the dual; a nonzero common chart reading has a translate with nonzero contrast. Its corner phases, after common translation, are contained in the d arcs [j/d, j/d+s_d/d] modulo one. Each of the Q chart residues must pay for one of those phases. In normalized positions their minimal possible costs are bounded below by the distances of a translated Q-point uniform mesh to the union of the d arcs. This retains the phase mark across all the residues.
+
+The distance function consists of d equal triangular tents of base length (1−s_d)/d, hence total integral (1−s_d)²/(4d). For any translate of the mesh, the sum of its sampled values is at least Q times this integral minus d/(4Q). Indeed the integral of the periodic linear interpolant is the sampled sum divided by Q. The only points where interpolation can underestimate are the peaks of the tents, with negative slope jump of size two. A peak in a cell of width h=1/Q loses at most h²/4 in integral: a slope jump of -2 at distance u from the left endpoint contributes exactly u(h−u) to the possible loss. The other slope jumps are convex and improve the bound. The argument is linear in the jumps and holds even when several lie in one mesh interval. This proves the displayed cutoff.
+
+## A separation that the two-arc estimate misses
+
+Take B with primes 2,3,5,7,11,17 and Q=101. The denominator-two calculation pays s_2=1/3+1/5+1/7+1/11+1/17 and its guaranteed cost is below one. With d=6 the terms 2 and 3 vanish from the arc width; s_6=1/5+1/7+1/11+1/17. The guaranteed cost from the formula is greater than 1.06, so the 101-mixed chart is impossible. One can test several small d and take the strongest guarantee, with no enumeration of the 2^k corners and no independence assumption on the residue choices.
