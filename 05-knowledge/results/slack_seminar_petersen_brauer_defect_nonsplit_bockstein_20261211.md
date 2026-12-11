@@ -24,3 +24,12 @@ One can also measure the scalar roundtrip constraint: \(3M^{-1}\) is integral by
 
 
 The nonsplit class is unique up to a scalar. Indeed \(k^5=\operatorname{Ind}_{A_4}^{A_5}k=k\oplus A\), and \(A\cong A^*\). Shapiro gives \(H^1(A_5;k^5)=H^1(A_4;k)\cong k\) via \(A_4^{\rm ab}=C_3\), while \(H^1(A_5;k)=0\). Hence \(\operatorname{Ext}^1_{k[A_5]}(A,k)=H^1(A_5;A^*)\) has dimension one. The observed extension is its nonzero projective class, not an arbitrary choice of five coordinates.
+
+
+## All cyclic readings miss the direction; an S_3 restriction detects it
+
+For every cyclic subgroup of \(A_5\), the two directional defects \(C,C^*\) are isomorphic on restriction. Every element of \(A_5\) is conjugate to its inverse: for a 3-cycle reverse it by a transposition and use the two unused labels for a second transposition; a reversed 5-cycle uses two transpositions; the involutions are self-inverse. Thus the matrix of g on C is similar to its inverse, and every matrix is similar to its transpose over its ground field. This gives the cyclic restriction claim even for the nonsemisimple order-3 generator.
+
+In contrast take the order-six subgroup \(S\cong S_3\) normalizing a 3-cycle. Its cube-label orbits have sizes 3 and 2, so \(A^S\) has dimension one: invariants are constant on each orbit and the sum-zero condition kills the size-two value. Also \(H^1(S;k)=\operatorname{Hom}(S^{\rm ab},k)=0\), since the abelianization has order two. The long exact sequence of \(0\to k\to C\to A\to0\) therefore gives \(\dim C^S=2\).
+
+On duads the S-orbits are the within-triple duads, the mixed duads, and the one outside duad, of sizes \(3,6,1\). An invariant vector in \(V\) is assigned values \(u,v,0\) on those three orbits. To lie in \(W^\perp\) its cube incidence sums must all be equal: each triple label gives \(2u+2v\), while each outside label gives \(3v=0\). Hence \(v=-u\), so \(\dim(C^*)^S=\dim(W^\perp)^S=1\). The two directions differ on this noncyclic subgroup. It is smallest by order: the only noncyclic subgroup of order less than six in \(A_5\) is a Klein four group, whose representations in odd characteristic split into self-dual sign lines. Thus a joint pair of group elements already reveals a comparison defect that **every single cyclic test misses**.
