@@ -36,3 +36,24 @@ Every legal mask therefore changes $\pi$. To reach a smaller projected value wit
 For the *full* eight-bit Tartan value, the unique nonzero binary linear functional readable from the line parities has dot mask $26$ (bits $1,3,4$), disjoint from the norm-game projection. The four sets of line parity masks have binary rank 39. Adding the eight full-value bit masks raises this to 46; mask 26 is in the old span. Adding the three restricted masks instead gives rank 42. The integer-fiber construction proves that all restricted values can be lost even when every line reading is supplied in full.
 
 Run `python3 -B 05-knowledge/results/nim39_fraction_dynamics_20261210/norm_game.py` from the root. The small-board replay forms all the legal masks and takes their pivot mex. The large-rung proof uses the curve estimate and needs no enumeration of its move list.
+
+## How many rotated games recover the original nimber?
+
+For a norm-one unit $t$, prepare a second board by applying the binary matrix of multiplication by $t$ on one full address axis. Multilinearity of the unrestricted Tartan value gives this board the value $tG$. Play the same norm-restricted game on it to read $\pi(tG)$. This is an actual change of the board's occupied cells. The legal decreasing moves on that prepared board supply the readout; simply relabeling the moves on the original position does not implement it.
+
+**PROVED.** The minimum number of chosen norm-one rotations needed to recover every old nimber is **one, two, three, four, four, …** along the quadratic Nim tower, including its composite Fermat rungs. From the 16-bit address field onward any four independent uniform rotations recover the full value with probability greater than one half. At every even-$m$ rung *every* set of $\sqrt q+1$ distinct rotations suffices.
+
+Use $k=\sqrt q$ and the kernel $W=\ker\pi$ of size $k^3/2$. For any nonzero old nimber $x$, the number of rotations hiding it is $|xU\cap W|$, the intersection of the fiber of its norm $v$ with $W$. Every such intersection has at most $k$ points. Indeed in $a+b\alpha$ one must have $b\in K$ and $\ell(a)=0$. For $b=0$ there is one candidate $a=\sqrt v$. For $b\in K^\times$ before imposing the low bit the trace test is
+$$
+    \operatorname{Tr}_{K/2}\big(\operatorname{Tr}_{M/K}(\sqrt v)/b\big)=1.
+$$
+If the numerator vanishes there are no such $b$. Otherwise exactly $k/2$ nonzero $b$ work, each with two $a$'s differing by $b$. Some eligible $b$ has low bit one because the entire low-bit-zero part of $K^\times$ has only $k/2-1$ elements. At least one of the $k+1$ candidate points is therefore discarded. This proves the intersection bound and the claim for arbitrary $k+1$ rotations.
+
+Write $m_x=|xU\cap W|$. Double counting gives $\sum_{x\ne0}m_x=(k^2+1)(k^3/2-1)$. After four independent rotations the expected number of invisible nonzero values is
+$$
+ \sum_{x\ne0}\left(\frac{m_x}{k^2+1}\right)^4
+ \le\frac{k^3(k^3/2-1)}{(k^2+1)^3}<\frac12 .
+$$
+With probability greater than one half the joint linear map has zero kernel. Counting output bits requires at least $\lceil 2m/(1+m/2)\rceil$ tests, which equals four for $m\ge8$. For $m=1$ the game already reads the complete value. For $m=2,4$ the lower bounds two and three are attained respectively by the Conway integer scalars $(1,8)$ and $(1,72,76)$. These controls are in the appropriate norm circles.
+
+**FINITE-EXACT at $8\times8$.** Of the 680 triples of distinct rotations, 476 recover the full eight-bit value; 204 have rank seven. Of the 2,380 four-element sets just 34 fail. Every five work. If the ordinary chess-line readings are also supplied, they provide the one old-value parity with mask 26, and 586 triples then suffice at the level of these joint linear observations. Those two counts of 34 (bad four-probe sets and the Petersen blocks at order 17) measure different sets: no bad four-probe set extends by one unit to a zero-sum five-label Petersen block. The replay tests this possible identification directly. [Petersen blocks](PETERSEN-CIRCLES.md)

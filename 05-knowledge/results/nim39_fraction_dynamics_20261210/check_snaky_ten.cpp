@@ -533,6 +533,39 @@ set<Shape> loadcores(const char *path) {
     }
   return w;
 }
+
+// A distance-eight edge is compatible with disjoint live target supports.
+// These are every in-range placement of two four-turn urgent triples.
+template <typename Test> void nearby_urgent_triples(const set<Shape> &three, Test test) {
+  set<Shape> triples, oriented;
+  for (const auto &q : three)
+    if (q.size() == 4)
+      subsets(q, 3, [&](const Shape &p) { triples.insert(canonical(p)); });
+  assert(triples.size() == 4);
+  for (const auto &q : triples)
+    for (int symmetry = 0; symmetry < 8; ++symmetry) {
+      Shape copy;
+      for (int x : q) copy.push_back(transform(x, symmetry));
+      align(copy);
+      oriented.insert(copy);
+    }
+  for (const auto &first : triples)
+    for (const auto &second : oriented) {
+      set<int> shifts;
+      for (int x : first)
+        for (int y : second)
+          for (int i = -8; i <= 8; ++i)
+            for (int j = -8; j <= 8; ++j)
+              shifts.insert(x - y + i * stride + j);
+      for (int shift : shifts) {
+        Shape p = first;
+        for (int y : second)
+          if (!has(p, y + shift)) p.push_back(y + shift);
+        if (p.size() == 6) test(p);
+      }
+    }
+}
+
 int four_run(int argc, char **argv) {
   init();
   if (argc < 2)
@@ -576,6 +609,10 @@ int four_run(int argc, char **argv) {
     }
     minimal.insert(pk);
   };
+  if (a == 0) {
+    nearby_urgent_triples(w, test);
+    assert(minimal.contains(key(Shape{0, 1, 2, 10, 11, 12})));
+  }
   for (int n = a; n < b; n++) {
     Shape k = roots[n];
     int spare = 6 - k.size();
@@ -633,7 +670,7 @@ int four_run(int argc, char **argv) {
   for (auto [j, v] : wins)
     cout << "minimal " << j << " " << v << "\n";
   if (a == 0 && b == int(roots.size()))
-    assert((wins == map<int, int>{{4, 7}, {5, 152}, {6, 7454}}));
+    assert((wins == map<int, int>{{4, 7}, {5, 152}, {6, 13145}}));
   if (argc > 4)
     for (auto &k : minimal) {
       cout << "W";

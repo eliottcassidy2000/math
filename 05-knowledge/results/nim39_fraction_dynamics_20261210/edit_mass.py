@@ -40,7 +40,22 @@ def census(r):
     return len(pairs), mass_numerator, square_numerator
 
 
+def transitions(r, d, s):
+    entries = [prefix(a, r) for a in range(1 << r)]
+    pairs = []
+    for a, (word, endpoint) in enumerate(entries):
+        b = a ^ d
+        other, target = entries[b]
+        if (a < b and endpoint == target and word.bit_count() == other.bit_count()
+                and word ^ other == s):
+            pairs.append((a, b))
+    return pairs
+
+
 if __name__ == '__main__':
+    assert transitions(3, 1, 5) == [(4, 5)]
+    assert {prefix(a, 3)[0] for a in (4, 5)} == {1, 4}
+    assert transitions(5, 5, 17) == [(16, 21)]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('depths', nargs='*', type=int, default=[4, 8, 12, 16, 17])
     for r in parser.parse_args().depths:

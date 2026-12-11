@@ -145,3 +145,44 @@ def check_chess_readings():
 
 if __name__ == '__main__':
     check_chess_readings()
+
+
+def check_rotations():
+    from collections import Counter
+    from functools import reduce
+    from itertools import combinations
+    from operator import xor
+
+    def rank(columns):
+        pivots = {}
+        for x in columns:
+            while x and x.bit_length() in pivots:
+                x ^= pivots[x.bit_length()]
+            if x:
+                pivots[x.bit_length()] = x
+        return len(pivots)
+
+    for m, seed in [(2,(1,8)), (4,(1,72,76))]:
+        units = sorted(circle(m))
+        rows = {}
+        for a in units:
+            cols = [projected(m, nim_product(a, 1 << j, 2*m)) for j in range(2*m)]
+            rows[a] = [sum(((x >> i) & 1) << j for j,x in enumerate(cols))
+                       for i in range(1+m//2)]
+        assert rank([v for a in seed for v in rows[a]]) == 2*m
+        if m == 4:
+            for size, good, joint in [(3,476,586), (4,2346,2366), (5,6188,6188)]:
+                counts = Counter()
+                for subset in combinations(units,size):
+                    probes = [v for a in subset for v in rows[a]]
+                    complete = rank(probes) == 2*m
+                    counts['good'] += complete
+                    counts['joint'] += rank(probes+[26]) == 2*m
+                    if size == 4 and not complete:
+                        assert reduce(xor,subset) not in rows
+                assert (counts['good'],counts['joint']) == (good,joint)
+                print(f'{size} unit rotations: {good} complete, {joint} with chess parity')
+
+
+if __name__ == '__main__':
+    check_rotations()

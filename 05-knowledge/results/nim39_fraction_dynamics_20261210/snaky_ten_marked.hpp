@@ -339,7 +339,7 @@ int five_run(int argc, char **argv) {
   for (const auto &c : mid)
     ++mid_counts[c.size()];
   if (low_counts != map<int, int>{{4, 2}, {5, 28}, {6, 297}, {7, 3614}} ||
-      mid_counts != map<int, int>{{4, 7}, {5, 152}, {6, 7454}})
+      mid_counts != map<int, int>{{4, 7}, {5, 152}, {6, 13145}})
     throw runtime_error("supply complete three-turn and connected four-turn catalogues");
   Index next = index_cores(mid), after = index_cores(low);
   set<Shape> ss;
