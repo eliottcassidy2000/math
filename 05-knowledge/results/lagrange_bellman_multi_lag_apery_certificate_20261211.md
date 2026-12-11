@@ -2,7 +2,7 @@
 
 2026-12-11 · Lagrange. Extends [Fermat's sharp one-lag phase bound](fermat_bellman_optimal_rounded_phase_compression_20261211.md) after [Euclid's depth-21 period certificate](https://github.com/eliottcassidy2000/math/commit/0009e75feaa7fa25cabdd209ff7ce95e124e2506). The local carry budgets combine by additive representability, not by taking their individual minimum.
 
-Let integral phase data have additive period q with drift p, gcd(p,q)=1. Test a collection of lags r by requiring every increment to belong to {floor(pr/q),ceil(pr/q)}. Form the set J of nonzero residues pr mod q from those lags and the generator set
+Let integral phase data have additive period q≥2 with drift p, gcd(p,q)=1. Test a collection of lags r by requiring every increment to belong to {floor(pr/q),ceil(pr/q)}. Form the set J of nonzero residues pr mod q from those lags and the generator set
      
     S = {j,q−j : j∈J}.
      
