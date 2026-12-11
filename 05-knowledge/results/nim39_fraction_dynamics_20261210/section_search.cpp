@@ -1,0 +1,176 @@
+// Progressive exact search for Collatz parity sections. One writer per directory.
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using Count = std::uint64_t;
+using Clock = std::chrono::steady_clock;
+namespace fs = std::filesystem;
+
+struct Progress {
+    Count next = 0;
+    Count best = 0;
+    Count winners = 0;
+    Count classical = 0;
+    int best_a = 0;
+    int best_b = 0;
+    double seconds = 0;
+};
+
+std::vector<int> parity_table(int depth) {
+    std::vector<int> table{0};
+    for (int h = 1; h <= depth; ++h) {
+        const int half = 1 << (h - 1);
+        std::vector<int> next(half * 2);
+        for (int x = 0; x < half; ++x) {
+            next[2*x] = 2 * table[x];
+            next[2*x + 1] = 1 + 2 * table[(3*x + 2) & (half - 1)];
+        }
+        table.swap(next);
+    }
+    return table;
+}
+
+Count energy(const std::vector<int>& code, int a, int b, std::vector<int>& section,
+             std::vector<int>& counts) {
+    const int n = int(code.size());
+    const int half = n / 2;
+    // Every section commutes with top-bit toggling. Only its lower half is needed.
+    int address = b;
+    for (int x = 0; x < half; ++x) {
+        section[x] = code[address];
+        address = (address + a) & (n - 1);
+    }
+
+    Count result = 2 * Count(n) * n;  // Differences 0 and the top bit.
+    for (int d = 1; d < half; ++d) {
+        const int bit = d & -d;
+        const int shift = __builtin_ctz(static_cast<unsigned>(d)) + 1;
+        std::fill_n(counts.begin(), n >> shift, 0);
+        Count sum_squares = 0;
+        // Each Klein-four orbit of x has one member in the low half with bit clear.
+        for (int base = 0; base < half; base += 2*bit) {
+            for (int x = base; x < base + bit; ++x) {
+                const int y = section[x] ^ section[x ^ d];
+                // v2(y)=v2(d), so these high bits index all possible y bijectively.
+                int& count = counts[y >> shift];
+                sum_squares += 2*count + 1;
+                ++count;
+            }
+        }
+        result += 32 * sum_squares;
+    }
+    return result;
+}
+
+Progress read_progress(const fs::path& file, int depth, Count total) {
+    Progress p;
+    if (!fs::exists(file)) return p;
+    std::ifstream input(file);
+    std::string format;
+    int stored_depth = 0;
+    if (!(input >> format >> stored_depth >> p.next >> p.best >> p.winners >>
+          p.classical >> p.best_a >> p.best_b >> p.seconds) ||
+        format != "nim39-section-v1" || stored_depth != depth || p.next > total ||
+        p.winners > p.next || (p.next && (!p.winners || !p.classical)) ||
+        p.seconds < 0)
+        throw std::runtime_error("invalid checkpoint " + file.string());
+    return p;
+}
+
+void save(const fs::path& file, int depth, const Progress& p) {
+    fs::path temp = file;
+    temp += ".tmp";
+    std::ofstream out(temp);
+    out << "nim39-section-v1 " << depth << ' ' << p.next << ' ' << p.best << ' '
+        << p.winners << ' ' << p.classical << ' ' << p.best_a << ' '
+        << p.best_b << ' ' << std::setprecision(12) << p.seconds << '\n';
+    out.close();
+    if (!out) throw std::runtime_error("cannot write " + temp.string());
+    fs::rename(temp, file);
+}
+
+void report(int h, Count total, const Progress& p) {
+    std::cout << (p.next == total ? "complete" : "partial") << " h=" << h
+              << " representatives=" << p.next << '/' << total
+              << " best=" << p.best << " witness=(" << p.best_a << ',' << p.best_b
+              << ") winning_representatives_so_far=" << p.winners
+              << " raw=" << p.classical << " seconds=" << std::fixed
+              << std::setprecision(3) << p.seconds << std::endl;
+}
+
+void check_receipt(int h, const Progress& p) {
+    constexpr std::array<Count, 9> maxima{0, 0, 0, 512, 2560, 12800, 64000, 326144, 1573888};
+    constexpr std::array<Count, 9> counts{0, 0, 0, 16, 64, 256, 528, 16, 16};
+    if (h <= 8 && (p.best != maxima[h] || p.winners*16 != counts[h]))
+        throw std::runtime_error("disagrees with unreduced exhaustive receipt");
+}
+
+int run(int first, int last, const fs::path& directory, double allowed_seconds) {
+    if (first < 3 || first > last || last > 19 || allowed_seconds < 0)
+        throw std::runtime_error("require 3 <= first <= last <= 19, and nonnegative seconds");
+    fs::create_directories(directory);
+    const auto launch = Clock::now();
+    for (int h = first; h <= last; ++h) {
+        const int quarter = 1 << (h-2);
+        const Count total = Count(quarter) * (quarter/2);
+        const auto file = directory / ("depth-" + std::to_string(h) + ".txt");
+        Progress p = read_progress(file, h, total);
+        if (p.next == total) {
+            check_receipt(h, p);
+            report(h, total, p);
+            continue;
+        }
+        const auto code = parity_table(h);
+        std::vector<int> section(code.size()/2), counts(code.size()/2);
+        auto since_save = Clock::now();
+        while (p.next < total) {
+            const int a = 2 * int(p.next / quarter) + 1;
+            const int b = int(p.next % quarter);
+            const Count value = energy(code, a, b, section, counts);
+            if (!p.next) p.classical = value;
+            if (value > p.best) {
+                p.best = value;
+                p.best_a = a;
+                p.best_b = b;
+                p.winners = 0;
+            }
+            if (value == p.best) ++p.winners;
+            ++p.next;
+            const auto now = Clock::now();
+            const double elapsed = std::chrono::duration<double>(now-since_save).count();
+            const bool expired = allowed_seconds > 0 &&
+                std::chrono::duration<double>(now-launch).count() >= allowed_seconds;
+            if (p.next == total || expired || elapsed >= 30) {
+                p.seconds += elapsed;
+                if (p.next == total) check_receipt(h, p);
+                save(file, h, p);
+                report(h, total, p);
+                since_save = now;
+            }
+            if (expired) return 0;
+        }
+    }
+    return 0;
+}
+
+int main(int argc, char** argv) {
+    if (argc != 4 && argc != 5) {
+        std::cerr << "usage: section_search FIRST_DEPTH LAST_DEPTH CHECKPOINT_DIRECTORY [WALL_SECONDS]\n";
+        return 2;
+    }
+    try {
+        return run(std::stoi(argv[1]), std::stoi(argv[2]), argv[3], argc == 5 ? std::stod(argv[4]) : 0);
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << '\n';
+        return 1;
+    }
+}
