@@ -15,7 +15,7 @@ They hold with the same terminal guard throughout and with no other assumption o
 \[
 m_0=s,\quad z_0=1,\qquad m_d=s m_{d-1}+z_{d-1},\quad z_d=m_{d-1}+z_{d-1}.
 \]
-Thus \(\mathrm{rank}_{\mathbb F_2}M_d=F_d\) with \(F_0=0,F_1=1\), while \(\mathrm{rank}_{\mathbb F_p}M_d=2^d\) for any odd prime \(p\). For \(d\ge1\), \(|\det M_d|=2^{(d+3)2^{d-2}}\). For example \(d=3\) gives the eight orders \(1,1,2,2,2,2,4,16\). This counts the weights, not the unweighted support matrix; it does not prove lossless single-output decoding or address a single-seed orbit.
+Thus \(\mathrm{rank}_{\mathbb F_2}M_d=F_d\) with \(F_0=0,F_1=1\), while \(\mathrm{rank}_{\mathbb F_p}M_d=2^d\) for any odd prime \(p\). For \(d\ge1\), \(|\det M_d|=2^{(d+3)2^{d-2}}\). For example \(d=3\) gives the eight orders \(1,1,2,2,4,4,4,16\). This counts the weights, not the unweighted support matrix; it does not prove lossless single-output decoding or address a single-seed orbit.
 
 ## Local rule
 
