@@ -26,3 +26,16 @@ The factor is -1 per unordered pair, because the primitive Ramanujan average is 
 The norm itself is asymptotic to sqrt(2)/k. The clustered words did not produce arbitrary noise of size O(1/k): they produce a precisely recorded negative correction to the independent collision energy.
 
 A residue replay through k=12 checked distinctness at full precision and exactly k-1 disjoint pair identifications at one digit less. This concerns the geometric Syracuse law, not convergence of integer trajectories.
+
+
+## A full-precision alias with four delays
+
+The exact same carry compiler identifies an obstruction to finite-conductor injectivity for unrestricted delays. Use zero-based positions, k>=3 and 0<=a<=k-3. Compare the sorted delay multisets
+
+    (a,a,k-2,k-2)   and   (a+1,k-2,k-2,k-1).
+
+Their normalized addresses (weights 8,4,2,1 in order) are
+
+    12t^a + 3t^(k-2)   and   8t^(a+1) + 6t^(k-2) + t^(k-1).
+
+The leading blocks coincide because 12t^a=8t^(a+1). The difference of the trailing blocks is 3t^(k-1), with valuation exactly k. So these genuinely distinct words agree at the full stated conductor 3^k, and the very next digit separates them. This is an all-height family and does not claim that four is the first excess with such an alias. The two-delay negative correction and four-delay positive collision are distinct phenomena of the same address rule.
