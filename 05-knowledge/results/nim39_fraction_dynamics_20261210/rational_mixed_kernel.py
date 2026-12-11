@@ -42,7 +42,7 @@ def gram(first, second, size):
         for c, multiplicity in left.items():
             for d, other in second.get(cell, {}).items():
                 coeff[min(c,d), max(c,d)] += multiplicity * other
-    return sum(n * carry_gram(c,d) for (c,d), n in coeff.items()) / size**2
+    return sum((n * carry_gram(c,d) for (c,d), n in coeff.items()), Fraction(0)) / size**2
 
 
 def check_walsh_involution():

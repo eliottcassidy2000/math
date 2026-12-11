@@ -118,3 +118,45 @@ The apparent signed $E(H,H,I,M)$ term in expanding the square vanishes exactly, 
 | $F_2$ and $F_3$ | $8358365507/3221225472$ | 2.594778161 |
 
 For the mixed kernel at output edit $s$, compare the two inverse arithmetic starts $3^j Q^{-1}(w)+k$ and $3^{j'}Q^{-1}(w\oplus s)+k'$. At fixed width $r$ with $s<2^r$, their raw upper slopes agree exactly when the two word weights satisfy $g-j=g'-j'=:l$. Unequal positive slopes have no finite raw edit almost surely by the affine non-atom calculation. If the slopes agree, the affine difference is integral precisely when the two canonical native endpoints $t,t'$ agree modulo $3^{\max(l,0)}$. Writing the two raw low representatives and their integer carries via $3^ja+k=2^r b+d$, $3^{j'}a'+k'=2^r b'+d'$, the remaining signed carry is $b'-b+(t-t')/3^l$. The low cell is $(d\oplus d',s)$, and the high part is ordinary addition by that carry on a Haar input. Contract the previously derived carry Gram on each cell, retaining its full law. Run `python3 -B rational_mixed_kernel.py 14` from this directory. [Mixed replay](rational_mixed_kernel.py) · [Carry Gram derivation](RATIONAL-CARRY.md)
+
+## Odd-weight output errors have a constant normalized count in the native problem
+
+**PROVED.** For an even tuple of affine sections let $D_h=\bigoplus_iF_{i,h}(X_i)$ be the output error on a uniform raw XOR-zero tuple. Put $E_h(s)=2^h\Pr(D_h=s\bmod2^h)$. Whenever a prescribed lower syndrome $s$ at width $h\ge1$ satisfies
+$$
+          \chi_4\Big(\prod a_i\Big)\,(-1)^{\operatorname{wt}(s)}=-1 ,
+$$
+the next error bit is a fair coin conditional on this lower syndrome. This remains true after conditioning on all the **pairwise** lower raw and output XOR differences at the named corners, whenever the conditioning event has positive probability. Indeed, translating every lower raw corner by its top bit preserves the raw constraint, all these pairwise differences and $s$. The single-corner formula above changes the sign of the next combined output bit by exactly the displayed product: the raw top bits XOR to zero, and the parity of the sum of the lower output weights is $\operatorname{wt}(s)\bmod2$. The free upper raw bits have zero combined XOR. The translation pairs the two possible next-bit verdicts.
+
+In particular for a single repeated code, including both native and rational diagonal energies, **every fixed finite odd-weight target has $E_h(s)$ exactly constant once all its nonzero bits are visible**. Following any syndrome history, the waiting time in further bits until the next set bit is geometric with success probability $1/2$ if the current syndrome has odd weight. This applies in particular immediately after the first error. It does not prescribe the waiting time before that first error, which is where the zero-syndrome slope lives.
+
+Write $E_h=E_h(0)$, $E_0=1$, and let $M_j$ be the single-error count normalized at any width $h\ge j$, for the target $2^{j-1}$. Then
+$$
+ M_j=2E_{j-1}-E_j,\qquad
+ 2^h\Pr[\operatorname{wt}(D_h)=1]=\sum_{j=1}^h M_j
+      =2+\sum_{j=1}^{h-1}E_j-E_h .
+$$
+The first equation splits the zero prefix at width $j-1$ into its two children, and the fair-bit theorem freezes the one-error child's normalized mass thereafter. For example the native target $4$ has $E_h(4)=3$ at all $h\ge3$. The target $2^{22}$ has normalized count **$72892203844725/1099511627776=66.2950731973\ldots$ at every width $h\ge23$**, from the two completed native totals. [Native finite census](RANDOM-TREE.md#the-complete-native-23-bit-holdout)
+
+For each affine section the uniform four-corner decay bound gives $E_h/2^h\to0$. Iterating the first relation towards infinity yields a positive representation of the zero-error count,
+$$
+                        E_h=\sum_{l\ge1}2^{-l}M_{h+l}.
+$$
+For every finite $c\ge0$ the following are **equivalent** for such a repeated section:
+$$
+ \frac{E_h}{h}\to c,\qquad \frac{M_h}{h}\to c,\qquad
+             \frac{2^h}{h^2}\Pr[\operatorname{wt}(D_h)=1]\to c/2 .
+$$
+The first implies the other two by the finite identities. From the second use the positive representation and dominated convergence. For the last implication write $L_h=\sum_{j\le h}M_j$. The last limit gives $M_h=L_h-L_{h-1}=o(h^2)$, with $M_h=O(h^2)$ uniformly. By the positive representation $E_h=o(h^2)$. The finite identity then yields $\sum_{j<h}E_j/h^2\to c/2$. The diagonal $E_h$ is nondecreasing, since it is a sum of nonnegative Walsh fourth powers and the preceding block is inherited. Its value divided by $h$ is squeezed between the normalized finite differences of the partial sums from $(1-\delta)h$ to $h$ and from $h$ to $(1+\delta)h$. Let $\delta\downarrow0$ to obtain $c$. In particular the native $11/3$ question is exactly equivalent to a single-output-error coefficient of $11/6$; proving that coefficient is still open. [All-width uniform decay input](SLOPE-TRANSFER.md)
+
+### Every admissible native two-bit error has positive lower slope
+
+For any repeated rational section covered above and any fixed finite syndrome $s$, translating the fourth output by XOR with $s$ changes only its first finitely many bits. Above a seed containing those bits its arithmetic sections are the same as before, so the translated-list proof gives
+$$
+ \liminf_{h\to\infty}\frac{E_h(s)}h\ \ge\
+    3\sum_{u,v\ge0} K_F(u,v) K_F(u,v\oplus s).
+$$
+All three pairings are identical here, and the sums include zero masks. For the native code the canonical adjacent-input result gives $K_Q(1,1+2^j)=2^{-j}$ for every $j\ge2$. Consequently for every $2\le i<j$,
+$$
+   \liminf_{h\to\infty} E_h(2^i+2^j)/h \ge 6\,2^{-i-j}>0 .
+$$
+Use the two orientations $v=1+2^i,1+2^j$ of the same pair of atoms. An error containing bit zero or one is impossible because $Q_2$ is the identity. This gives an exact qualitative boundary for all targets of Hamming weight one or two: each allowed single error has a bounded normalized count, while **every allowed double error** has a linearly growing lower bound. For the smallest double error, $s=12$, the explicit bound is $3/16$. [Exact adjacent two-flip law](TWO-FLIPS.md#what-19-and-61-do)

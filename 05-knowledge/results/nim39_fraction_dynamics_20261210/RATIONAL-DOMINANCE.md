@@ -67,3 +67,25 @@ Compile with `c++ -O3 -std=c++17 rational_dominance.cpp -o /tmp/rational-dominan
 **REFUTED, face prediction. FINITE-EXACT, full local comparison.** At $h=19$ the projected orientation whose three minors $uv,vw,uw$ all equal one acquires total signed weight **$-8{,}202{,}624$**. Its two parallel faces each have weight $-4{,}101{,}312$, in accordance with the arithmetic pairing. The true rational lift nevertheless wins all fifteen nonaffine local corrections. Its raw numerator is $25{,}796{,}415{,}855{,}296$, the largest other is $25{,}783{,}552{,}680{,}896$, and the normalized gap is $0.04679595586\ldots$.
 
 The reason a negative face does not produce a larger corrected energy is explicit. Any quadratic correction $q\ne0$ flips **four** of the seven orientation totals, namely the four nonzero minors vectors $r$ with $q\cdot r=1$. A cubic correction flips **one face from each of the seven parallel pairs**, since the cubic monomial has odd total parity on the cube. Thus the sum of the four smallest orientation totals being positive, together with positivity of the sum of the seven smaller face weights (one minimum per pair), is a weaker sufficient criterion for all fifteen comparisons. At width 19 these two lower margins are $1{,}607{,}896{,}800$ and $55{,}988{,}413{,}152$, respectively. The local arithmetic ordering remains open in unbounded width.
+
+## One scalar four-heap experiment with an all-horizon rational optimizer
+
+**PROVED.** There is an explicit distribution of output edits under which the total unmarked collision probability over **all** affine sections is uniquely maximized by $Q((x-2)/9)$ and its raw complement. The experiment keeps the original four-heap XOR verdict. It changes the sampling law for the output direction.
+
+Start at level $t=2$. Sample two independent uniform $t$-bit words. Advance to level $t+1$ only if both words are zero; otherwise select the output edit $s_t=1+2^{t-1}$. For a finite horizon $L\ge3$, always select $s_L$ upon reaching it. Having chosen the edit, sample two independent Haar parity words, edit both by $s_t$, and decode the resulting four corners. The event is equality of the two complete raw XOR differences. Its probability is one scalar, the weighted sum of the unmarked inverse collision probabilities $C_{s_t}$. At every finite horizon the exact maximizers have slope $1/9$ and inverse intercept $k=-b/a\equiv2\pmod{2^L}$, or are their precompositions by raw binary complement. At infinite horizon only the two stated maps remain.
+
+The [all-level inverse-collision comparison](RATIONAL-CARRY.md#the-unmarked-two-flip-collisions-select-the-entire-2-adic-map) gives gaps in the first differing coordinate of at least $1/6$ at $t=2$, $1/48$ at $t=3$, and $8/(3\cdot4^t)$ at $t\ge4$. These include competition from different slopes in the first two steps. Write $p_t=4^{-t}$ and $r_t=\prod_{j=2}^{t-1}p_j$. The total possible future advantage of any rival is at most $r_tp_t$, since a collision has probability at most one. For each of the three gap formulas $\Delta_t$, one has $(1-p_t)\Delta_t-p_t\ge p_t/4$. Thus a first mismatch at $t$ gives scalar advantage at least
+$$
+                        r_tp_t/4=2^{-t(t+1)} .
+$$
+The same lower bound holds at the forced terminal step. Convergence and almost-sure stopping are immediate. Giving every output direction equal weight poses the unrestricted energy problem; this sparse law supplies a scalar theorem for a different, fully specified observable.
+
+**A finite-board version at slope $1/9$.** Fix $L\ge3$ and run the finite-horizon experiment on ordinary $H$-bit parity words, comparing the entire $H$-bit raw XORs. For
+$$
+              H\ \ge\ L+(2L+5)\big[L(L+1)+8\big]
+$$
+every intercept $k\equiv2\pmod{2^L}$ beats every intercept outside that class. The exact comparison at complete-word precision has margin at least $2^{-L(L+1)}$. For each $t\le L$ the uniform finite-carry bound in the [finite-precision inverse comparison](RATIONAL-CARRY.md#a-finite-precision-certificate) bounds the excess of the finite collision probability over its limit by
+$$
+ 2\left(2^{-\lfloor(H-t)/4\rfloor}+2^{1-\lfloor(H-t)/(2t+5)\rfloor}\right)+18\cdot2^{-(H-t)}.
+$$
+The same derivation at $t=2$ has only the two unequal-weight slopes $9,1/9$ and the integral equal-weight branch. The displayed choice of $H$ makes this bound smaller than the margin simultaneously for all $t\le L$, hence also for their convex mixture. The finite comparison selects the stated intercept bits; it leaves the ordering of continuations within that cell undetermined.
