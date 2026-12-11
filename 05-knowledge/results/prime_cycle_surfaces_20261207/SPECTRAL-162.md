@@ -1,0 +1,19 @@
+# The rank tuple, the Segre lattice, and the Galois operation at 19
+
+For $D=(2,3,6,18,36)$ the middle Betti number of the Brieskorn link is 162. For the ten marked nodes of the Segre cubic the integral Petersen relation lattice has determinant 162 and discriminant group $A\simeq C_2\times\mathbb F_3^4$. Here the equality of the two numbers admits an exact dynamical test: can the arithmetic action on the 162 Fourier labels of the first problem be made affine on the 162 discriminant elements of the second? The obstruction is 21 fixed points in one sector. A quadratic ternary update attains exactly the correct action. [Link labels and homology](HOMOLOGY.md) · [Segre discriminant group](../segre_cubic_petersen_defect_lattice_and_projective_flop_radius_20261211.md#integral-petersen-eigenspace-and-its-shortest-relations)
+
+**PROVED.** Let $E$ consist of all tuples $0<k_j<d_j$ with $\sum_j k_j/d_j$ an integer. The cyclotomic Galois group acts on these Fourier labels by common multiplication modulo $d_j$. Its kernel is exactly $\{1,19\}\subset(\mathbb Z/36)^*$. The resulting cyclic group of order six has 21 orbits of length two and 20 orbits of length six. No relabeling of $E$ by $A$ makes this action affine for the group law on $A$. There is a relabeling, preserving the two sectors of the rank-three coordinate, with a polynomial update of degree two on the ternary coordinates. The minimum achievable degree there is exactly two.
+
+In fact the last coordinate is determined by
+$$
+                k_5\equiv -(18+12k_2+6k_3+2k_4)\pmod{36}.
+$$
+It is even. Thus 19 fixes the entire set, including the nominal 36th-root coordinate. With $k_2\in\{1,2\}$ fixed, $k_3$ ranges from 1 to 5 and $k_4$ from 1 to 17. Exactly four pairs give forbidden $k_5=0$: the forbidden $k_4$ is $-9-6k_2-3k_3\bmod18$, and in exactly one of the five rows this is zero itself. Hence each sector has $5\cdot17-4=81$ labels. The arithmetic action factors through $(\mathbb Z/18)^*=\langle5\rangle$. Its order-three subgroup fixes exactly the labels with $3\mid k_4$, since $k_5$ is then a multiple of 6 as required. The five candidate values $3,6,9,12,15$ again lose four pairs, leaving $5\cdot5-4=21$ fixed labels in each sector. The involution swaps sectors. This proves the kernel and orbit counts. It describes permutations of the Fourier labels; integral cycles involve additional lattice data.
+
+An affine permutation on the discriminant group preserves its primary components up to translation. An element of order three must fix each binary sector. Its fixed set within either ternary sector is empty or an affine subspace, and therefore cannot contain 21 elements. For the sharp positive construction write a ternary vector as $(a,b,c,d)$ and use
+$$
+        T(a,b,c,d)=(a,b,c+ab,\ d+(a+b)c)\pmod3 .
+$$
+Three iterations give the identity, since $3=\binom32=0$ in the field. Fixed vectors satisfy $ab=(a+b)c=0$. At $(a,b)=(0,0)$ there are three choices of $c$; on the other four points of the coordinate axes there is one each. The final coordinate is free, giving exactly 21 fixed vectors and twenty further 3-cycles. Therefore the update $(e,x)\mapsto(1-e,T(x))$ has 21 two-cycles and twenty six-cycles, exactly as multiplication by 5 on $E$. Pairing orbits and choosing a starting point in the same binary sector gives an equivariant bijection. These orbit choices are extra data; the degree obstruction rules out an affine identification independently of any choices.
+
+The same computation works for arbitrary rank tuples as a test: a Galois multiplier $u$ fixes precisely those labels that solve the same integral-sum problem on the smaller root orders $\gcd(d_j,u-1)$. Indeed its fixed fractions in one coordinate are exactly the nontrivial fractions with denominator dividing that gcd. This recovers a fixed-point profile before proposing a shared group operation for two spaces of the same size.

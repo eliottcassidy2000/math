@@ -47,6 +47,8 @@ def main():
         s = vertices-1
         d = max(1,vertices-4,b)
         order = 2**d+1
+        depth = (s-3)//2
+        assert (depth+2)**2-(depth+1)**2 == s and d == max(1,2*depth)
         assert prime(s) and prime(order) and pow(2,d,order)==order-1
         assert b==vertices-1-graph.degree[0]*(r-2)
         polygon_sum = 0

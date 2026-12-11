@@ -2,7 +2,7 @@
 
 from collections import Counter
 from functools import cache, reduce
-from math import isqrt, prod
+from math import gcd, isqrt, prod
 from operator import xor
 
 
@@ -253,6 +253,42 @@ def fermat_register_clock():
     print("five singleton dyadic births; prime-square separation and odd-prime register cycles")
 
 
+def signed_clock_levels():
+    def prime_divisors(n):
+        factors = []
+        d = 2
+        while d*d <= n:
+            if n%d == 0:
+                factors.append(d)
+                while n%d == 0:
+                    n //= d
+            d += 1
+        return factors + ([n] if n > 1 else [])
+
+    returns = {1:[], 2:[3], 3:[7], 5:[31], 6:[], 12:[13], 18:[19], 36:[37,109]}
+    for e,expected in returns.items():
+        first = [p for p in prime_divisors(2**e-1)
+                 if all(pow(2,e//r,p) != 1 for r in prime_divisors(e))]
+        assert first == expected
+    assert 3**3-2**3 == 19 and 2**6-3 == 61
+    assert gcd(2**9+1,3**9+1) == 19
+    for p,phase,dyadic_order,triple_order in ((19,13,18,18),(61,6,60,10)):
+        assert pow(2,phase,p) == 3
+        for m,k in ((2,dyadic_order),(3,triple_order)):
+            assert pow(m,k,p) == 1
+            assert all(pow(m,k//r,p) != 1 for r in prime_divisors(k))
+        for c in (-1,1):
+            assert all((2*(3*x+c)+c)%p == (3*(2*x+c))%p for x in range(p))
+    assert 3*19-1 == sum(len(children(x,61)) == 3 for x in range(62)) == 56
+    assert sum(len(children(x,59)) == 3 for x in range(60)) == 56
+    for b in range(2,50):
+        a = b+1
+        cubic, sixth = a**3-b**3, b**6-a
+        difference = sixth-5-(a*cubic-1)
+        assert difference == (b-2)*(b**5+2*b**4+4*b**3+5*b**2+4*b+3)
+    print("signed affine clocks at 19 and 61; 56 full forks; first dyadic returns through length 36")
+
+
 def prime_label_cubes():
     from itertools import combinations, product
 
@@ -315,6 +351,7 @@ if __name__ == "__main__":
     collision_clock()
     ordered_registers()
     fermat_register_clock()
+    signed_clock_levels()
     prime_label_cubes()
     arithmetic()
     stable_spectrum()

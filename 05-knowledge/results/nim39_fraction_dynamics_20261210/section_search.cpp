@@ -172,6 +172,24 @@ int run(int first, int last, const fs::path& directory, double allowed_seconds) 
     return 0;
 }
 
+// Evaluate selected affine sections directly; completeness depends on the supplied list.
+int selected_rows(int h, const fs::path& source) {
+    if (h < 3 || h > 20) throw std::runtime_error("selected sections require depth 3 through 20");
+    std::ifstream file(source);
+    if (!file) throw std::runtime_error("cannot read section list");
+    const int n = 1 << h;
+    const auto code = parity_table(h);
+    std::vector<int> section(n/2), counts(n/2);
+    int a, b;
+    while (file >> a) {
+        if (!(file >> b) || a < 1 || a >= n/4 || !(a&1) || b < 0 || b >= n/4)
+            throw std::runtime_error("invalid selected section");
+        std::cout << a << ' ' << b << ' ' << energy(code,a,b,section,counts) << std::endl;
+    }
+    if (!file.eof()) throw std::runtime_error("invalid selected section list");
+    return 0;
+}
+
 // Counts successful triples by the odd-step count at a distinguished corner.
 int slope_rows(int h, const fs::path& output) {
     if (h < 3 || h > 15) throw std::runtime_error("slope rows require depth 3 through 15");
@@ -261,12 +279,14 @@ int main(int argc, char** argv) {
     if (argc != 4 && argc != 5) {
         std::cerr << "usage: section_search FIRST_DEPTH LAST_DEPTH CHECKPOINT_DIRECTORY [WALL_SECONDS]\n"
                      "       section_search --ordinary|--strata FIRST_DEPTH LAST_DEPTH\n"
+                     "       section_search --selected DEPTH REQUESTS\n"
                      "       section_search --slope-rows DEPTH OUTPUT\n"
                      "       section_search --weighted DEPTH REQUESTS\n";
         return 2;
     }
     try {
         const std::string mode = argv[1];
+        if (argc == 4 && mode == "--selected") return selected_rows(std::stoi(argv[2]), argv[3]);
         if (argc == 4 && mode == "--weighted") return weighted_rows(std::stoi(argv[2]), argv[3]);
         if (argc == 4 && mode == "--slope-rows") return slope_rows(std::stoi(argv[2]), argv[3]);
         if (argc == 4 && (mode == "--ordinary" || mode == "--strata")) {

@@ -53,3 +53,46 @@ $$
        \simeq C_2\times C_8\times C_{128}\times C_{32768}.
 $$
 The five CRT factors have orders $2,4,16,256,65536$; in each, 2 has order $2,4,8,16,32$, respectively, since the corresponding halfway power is $-1$. Choosing cyclic generators gives coordinates $(1,1,2,16,2048)$ for the element 2. Adjoining that relation to the diagonal relation matrix gives Smith form $(1,2,8,128,32768)$. The multiplicity of available feedback polynomials therefore changes the marking while preserving the five quotient clocks.
+
+## A dimension classification for preserving both the shape and its clock
+
+**PROVED using the CITED classification of convex regular polytopes.** In each dimension $n\ge2$, take a convex regular polytope and a pulling triangulation using its vertices. Ask for an odd prime polygon whose fan triangulation agrees in **both** the linear $h$-coefficient and the largest $h$-coefficient. These observables prescribe the figurate shape and the binary clock degree used above. The complete answer is:
+
+| Dimension | Convex regular polytopes satisfying the two equalities |
+|---|---|
+| $2$ | All regular polygons with an odd prime number of sides |
+| $3$ | All five Platonic solids, with the prime polygons in the table |
+| Every $n\ge4$ | Exactly the regular $n$-simplex, paired with the triangle |
+
+The two tests are needed. In dimension five, the cube's first coefficient agrees with that of the prime 29-gon but its middle coefficient exceeds the polygon's peak. In dimension four, the 16-cell has the same linear coefficient and peak as the hexagon, whose number of sides fails the prime test. At dimension two the assertion addresses these two *geometric* equalities; whether a particular polygon's norm-circle order is also prime is a further arithmetic question. At dimensions three and above every pair in the table has prime norm-circle order. [Heckman, classification of regular polytopes](https://www.math.ru.nl/~heckman/CoxeterGroups.pdf#page=15)
+
+Indeed $h_1=V-(n+1)$ for any triangulation with these vertices. The polygon is uniquely determined by $s=V-n+2$. The simplex has $s=3$ and $h=1$ in every dimension. In dimension four, the six possible vertex counts are $5,8,16,24,120,600$. Apart from the simplex all corresponding side counts $V-2$ are even and exceed two.
+
+In dimensions $n\ge5$ the remaining possibilities are the cross-polytope and the cube. Pulling the cross-polytope from one pole joins the edge between opposite poles to the boundary of the $(n-1)$-dimensional cross-polytope. That boundary is the join of $n-1$ two-point sets, so the $h$-polynomial is $(1+z)^{n-1}$. Its quadratic coefficient exceeds its positive linear coefficient for $n\ge5$. A polygon with the same linear term peaks at the linear term.
+
+Every pulling triangulation of the unit $n$-cube is unimodular. Induct on $n$: from a vertex it cones the pulling triangulations of the opposite facets, each at lattice height one. Hence its $h$-polynomial is the numerator of $\sum_{k\ge0}(k+1)^n z^k$. This identity follows by counting the lattice points of the homogenized cube in the relative interiors of its unimodular simplex cones: positive integer barycentric coefficients on a face with $j$ vertices give $(z/(1-z))^j$. The numerator is the Eulerian polynomial $A_n(z)$. Its linear and quadratic coefficients are both 11 at $n=4$. The recurrence
+$$
+ A(n+1,2)=3A(n,2)+(n-1)A(n,1),\qquad A(n+1,1)=2A(n,1)+n
+$$
+shows $A(n,2)>A(n,1)$ at every $n\ge5$. This completes the classification for every pulling order. The infinite-to-five-to-one phenomenon follows from retaining dimension-sensitive data even where the linear figurate term alone would allow more odd primes.
+
+## Where the five polygons occur on the actual primitive Pythagorean tree
+
+There is a distinguished ray in the ternary tree on Euclid parameters, starting at $(2,1)$ and taking the child $(m,n)\mapsto(2m-n,m)$ repeatedly. At depth $h\ge0$ it has parameters $(h+2,h+1)$, odd leg $s_h=2h+3$ and hypotenuse $c_h=(h+2)^2+(h+1)^2=(s_h^2+1)/2$. For every odd prime $s$ this ray contains the **unique** primitive right triangle having $s$ as a leg: $(m-n)(m+n)=s$ forces $m-n=1$ and $m+n=s$. The choice of polygon therefore determines an actual tree vertex before taking residues.
+
+| Ray depth $h$ | Polygon leg | Primitive triple (odd leg, even leg, hypotenuse) | Solid |
+|---:|---:|---|---|
+| 0 | 3 | $(3,4,5)$ | Tetrahedron |
+| 1 | 5 | $(5,12,13)$ | Octahedron |
+| 2 | 7 | $(7,24,25)$ | Cube |
+| 4 | 11 | $(11,60,61)$ | Icosahedron |
+| 8 | 19 | $(19,180,181)$ | Dodecahedron |
+
+The clock degree is $d=\max(1,2h)$. Beyond the root the norm-circle order is $4^h+1$; for it to be prime, $h$ must be a power of two. The first four such positive depths succeed. The next depth 16 has leg 35 and composite circle order $4^{16}+1$; at depth 32 the leg 67 is again prime while its circle order is composite. The finite dimension-three selection and the open future of Fermat primality can therefore be checked separately on the same ray.
+
+**PROVED uniqueness for the rank-and-ray matching.** Keep the base simplex ranks $2,3,6$ (the unique strictly increasing reciprocal-sum-one triple) and try upper ranks $u,2u$. At their common index two the two new terms are $u+1$ and $2u+1$. Match the first term to the odd leg at doubled tree depth $2h$, and require their common-index sum plus the root hypotenuse 5 to equal the hypotenuse at depth $h$. For $h,u$ positive the *only* solution is
+$$
+                 h=4,\qquad u=18,\qquad
+                 s_{2h}=19,\qquad (u+1)+(2u+1)=56,\qquad c_h=61.
+$$
+Indeed $u+1=s_{2h}=4h+3$ gives $u=4h+2$. Substitution in $c_h=3u+2+5$ gives $2(h-4)(h+1)=0$. Here $61=5^2+6^2$ along the actual tree, and $61=19+37+3+1+1$ in the actual five-rank figurate problem. These matching conditions identify precisely the ranks $18,36$ rather than postulating them after comparing counts. The independent facts that the first three-rank hole is 61 and that the binary Jordan length is 56 are established in the linked calculations. [Mixed-rank witnesses](DIMENSIONS.md) · [Nim/Jordan theorem](../nim39_fraction_dynamics_20261210/SOCLE.md)

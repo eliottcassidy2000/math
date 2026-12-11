@@ -21,6 +21,33 @@ At clock length 64, $F_5=641\cdot6700417$ adds two distinct primes. Hence the ma
 
 The same child-at-infinity test on $\mathbf P^1(\mathbb Z/p^s)$ gives full covariance exactly when $p^s\mid2^e-1$; the positive $C$ branch still reaches zero and hence infinity. At $e=32$ the product of the five primes is squarefree, so every one of these five prime-level child-set returns fails on its first square lift.
 
+### Two signed Collatz clocks distinguish 19 and 61, with a common count of 56
+
+**PROVED.** On $\mathbb F_p$ for an odd prime, let $F_c(x)=3x+c$ for either $c\in\{-1,1\}$. The change of coordinate $y=2x+c$ sends each signed affine map to $M(y)=3y$. Compare it in this coordinate with $D(y)=2y$. The following two finite return tests each select a unique prime.
+
+| Equality of maps on the entire field | Unique prime | Action on nonzero coordinates |
+|---|---:|---|
+| $M^3=D^3$ | 19 | $D$ and $M=D^{13}$ are each one 18-cycle; their common cube has three 6-cycles |
+| $M=D^6$ | 61 | $D$ is one 60-cycle; $M$ has six 10-cycles |
+
+The equalities are exactly divisibility of $3^3-2^3=19$ and $2^6-3=61$, respectively. At 19, $2^9=-1$, $2^3=8\ne-1$, and $2^{13}=3$. Moreover $\gcd(2^9+1,3^9+1)=19$, so the *simultaneous* ninth-step sign change also singles out precisely this prime. At 61, $2^{30}=-1$, $2^{20},2^{12}\ne1$, and $3^5=-1$. These checks give the stated orders. This comparison concerns the unhalved affine branches on a finite field. In the negative signed integer branch the distinguished input 19 gives $3\cdot19-1=56$, and the accelerated odd output after three halvings is 7. [Inherited cubic difference](../natural_number_roles_20261004.md)
+
+At the selected projective level 61 the [folded ternary tree](BERGGREN-GAME.md) has 62 addresses; exactly $0,\infty,\pm1,\pm i$ have a repeated child. The remaining **56** have three distinct children. Level 59 gives the same count with only four collisions; it fails $M=D^6$, so the clock distinguishes the two. The native Snaky **19** counts inequivalent six-stone forks under translations and square symmetries. This finite-field construction does not furnish an action on those nineteen planar types. [Native Snaky fork count](../snaky19_prime_late_area_20261207/SNAKY.md)
+
+There is a uniqueness test for the common value 56. Replace 2 by $b\ge2$ and 3 by $a=b+1$, keeping both comparison horizons. Set $P=a^3-b^3$ and $Q=b^6-a$. Compare the signed step $aP-1$ with the six-collision count $Q+1-6$ (the latter is a tree count when $Q>5$ is a prime splitting $-1$). The difference factors as
+$$
+  (Q-5)-(aP-1)=(b-2)(b^5+2b^4+4b^3+5b^2+4b+3).
+$$
+Equality is possible only at $b=2$, even before imposing either primality condition. The cube, sixth iterate, and six excluded parents are explicit inputs to this statement.
+
+For the unrestricted clock length $e$, first returns mean primes having $\operatorname{ord}_p(2)=e$. Among the indicated lengths they are
+
+| $e$ | 1 | 2 | 3 | 5 | 6 | 12 | 18 | 36 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| First-return primes | none | 3 | 7 | 31 | none | 13 | 19 | 37, 109 |
+
+These follow by factoring $2^e-1$ and excluding prime factors already present at proper divisors of $e$. Thus 19 first appears at 18 and its double-minus-one, 37, first appears at 36 together with 109. Prime 61 first appears at length 60. [Arithmetic and physical child-set replay](check_berggren.py)
+
 ### The unique Moore stage and the two Kuratowski axes
 
 **PROVED.** At each dyadic stage take the actual two-site supports of $S_j$: unordered pairs of returning primes. Join two supports when disjoint. The resulting infinite family $KG(S_j,2)$ contains exactly one Moore graph of diameter two. It is the Petersen graph and it occurs exactly at clock length 32. Before then there are at most four labels, giving an empty, edgeless, or disconnected matching graph. On five labels there are ten vertices; each pair has three disjoint neighbors, and two distinct intersecting pairs have the unique common neighbor complementary to their three-element union. Thus there are no triangles or squares, every distance is at most two, and each radius-two ball has the Moore count $1+3+6=10$. With at least six labels three disjoint pairs already give a triangle, incompatible with the diameter-two Moore bound. Each later Fermat number supplies at least one new prime, since the Fermat numbers are pairwise coprime. This gives a unique stage by a graph predicate, independently of specifying the stopping clock in advance.
@@ -36,6 +63,8 @@ For each prime $p$ take the four pairs containing $p$. They form a maximum indep
 For a metric proof write $\phi=(1+\sqrt5)/2$. The twenty dodecahedral vertices have squared norm three and can be taken as $(\pm1,\pm1,\pm1)$ together with cyclic coordinate permutations of $(0,\pm\phi^{-1},\pm\phi)$. On two different axes the absolute dot product is $\sqrt5$ for neighbors in folded Petersen and 1 otherwise. This follows by direct multiplication; the positive $\sqrt5$ pairs are exactly the thirty shortest edges before folding. Four independent axes therefore have representatives of squared norm three and mutual dot products $\pm1$. Orient three of them to have dot product $-1$ with the first. In their $4\times4$ Gram matrix, according as the other three signs contain $0,1,2,3$ positive entries the determinant is $0,32,32,48$. Four vectors in three dimensions force the zero determinant, so all four oriented representatives are the vertices of one regular tetrahedron. They are congruent to the four alternating vertices of $(\pm1,\pm1,\pm1)$, and adjoining their negatives gives the regular cube. Conversely any cube inscribed on these vertices shares the dodecahedron's circumsphere and hence its center; its four axes must be independent. Thus the five stars exhaust the inscribed cubes. [Exact golden-ratio incidence check](check_berggren.py)
 
 The dodecahedron and its dual give two types. The five prime-labelled cubes and their dual octahedra give two more. The two alternating tetrahedra of each cube give the fifth type. They give ten distinct tetrahedra because two different cubes share only two vertices. This is a construction of **all five three-dimensional Platonic types from the unique Moore stage**. The natural per-prime objects are the five cubes; duality and tetrahedral vertex selection produce the different types. No choice of bounded additive representations in the Pollock conjectures follows from these incidences. [Independent figurate representation results](SIMPLEX-DYADIC.md)
+
+One explicit prime-to-type bijection uses the extra convention of increasing vertex count. Birth order then assigns $3,5,17,257,65537$ to the tetrahedron (4), octahedron (6), cube (8), icosahedron (12), and dodecahedron (20), respectively. Increasing face count instead gives their respective duals. The incidence construction provides precisely this test of which part of an assignment depends on a convention.
 
 ### Which projective symmetries actually preserve the ternary siblings?
 
