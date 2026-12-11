@@ -64,3 +64,23 @@ console.log(out);
 ```
 
 The field order test shows the element x has order 1023=3·11·31 in the 1024-element quotient; its powers exhaust the nonzero elements and certify that the quotient is a field. The twist orbit and all five complement equations are exact finite checks.
+
+
+## The pentagon's two golden Fourier branches really do glue at 5
+
+Take the recovered five classes, with their **actual** cyclic twist F. Their disjoint-pair graph is Petersen, without asserting that any small-degree isogenies themselves are its edges. On the five-label permutation lattice, the trace-zero sublattice is the augmentation ideal of Z_5[F]/(F^5−1). Multiplication by F−1 identifies it with
+
+    Z_5[X]/Phi_5(X),     Phi_5(X)=X^4+X³+X²+X+1.
+
+These are the four nonconstant Fourier coordinates from the [Clebsch pentagon](riemann_clebsch_petersen_pentagonal_contact_and_hodge_golden_defect_20261211.md), now kept integrally. Set K=Q_5(sqrt(5)), with uniformizer pi=sqrt(5), and put a=(−1+pi)/2, b=(−1−pi)/2. Over O_K one has
+
+    Phi_5 = f_a f_b,       f_t=X²−tX+1.
+
+These are precisely the two conjugate Fourier modes ±1 and ±2. After X=1+Y, each f_t is Eisenstein over O_K (2−t is a uniformizer), so each branch R_t=O_K[X]/f_t is the integer ring of the quadratic extension K(zeta_5). But the lattice before normalization is **not** their direct product. The integral Chinese-remainder exact sequence gives
+
+    O_K[X]/(f_a f_b) = R_a ×_(F_5[Y]/Y²) R_b,
+    [R_a × R_b : O_K[X]/(f_a f_b)] = 25.
+
+Indeed f_b−f_a=pi X, and X is a unit modulo either factor, so the simultaneous quotient is R_a/(pi)=F_5[Y]/Y². The two principal ideals intersect in their product: monic polynomial division proves this after observing that the factors are coprime over K. This computes the gluing itself, not just its index. The common quotient is the nonscalar unipotent two-dimensional layer.
+
+There is an exact obstruction to treating that layer as a free rank-two 5-adic clock of order five. Truncating the *full* permutation ring at (X−1)² gives Z_5[Y]/(Y²,5Y), with genuine torsion. Nor is there an alternative nontrivial order-five automorphism on a free rank-two Z_5 lattice: Phi_5(1+Y) is Eisenstein over Z_5 and its nontrivial rational representation has dimension four. Rank four does suffice, by the augmentation lattice above. Thus the formal Jordan shadow agrees with the [level-11 moving étale mod-five chart](riemann_level11_crystalline_golden_defect_etale_all_depth_pentagon_20261211.md), but the free rank-two all-depth chart cannot preserve the exact order-five relation. This is a specific integral obstruction to gluing the shadow as if it were already a Tate lattice; no absolute shtuka or characteristic-changing identification is asserted.
