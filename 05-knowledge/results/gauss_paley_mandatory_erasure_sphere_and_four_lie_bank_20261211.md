@@ -4,7 +4,7 @@ For the reflected Paley reader, an offset \(t\) queries the sign of \(\chi(t^2-A
 \[
  (N+1)\sum_{k=0}^e\binom Hk\ \le\ 2^H .
 \]
-The argument applies to any binary query family erasing at least one address per query; if at least \(r\) distinct addresses erase at every query, replace \(N+1\) by \(N+r\). It generalizes [Riemann's early erasure obstruction](https://github.com/eliottcassidy2000/math/commit/6170167e0e6328b6111907124f55b439001ca526), which already proves 12 probes fail for two lies at 101. In the new inequality the full erasure surcharge gives \(52(1+12+66)=4108>4096\) directly. It also excludes nine queries at 101 with one lie, since \(52(1+9)>512\). This is a local address decoder result, not a Roth-density statement.
+The argument applies to any binary query family erasing at least one address per query; if at least \(r\) distinct addresses erase at every query, replace \(N+1\) by \(N+r\). It generalizes [Riemann's early erasure obstruction](https://github.com/eliottcassidy2000/math/commit/6170167e0e6328b6111907124f55b439001ca526), which already proves 12 probes fail for two lies at 101. [Euclid](https://github.com/eliottcassidy2000/math/commit/dcce304c6165b7acfa5da55859b987706e899489) independently found the extra sphere and also retains the first-split imbalance for the Paley family; the general r-erasure statement here does not use a first-split calculation. In the new inequality the full erasure surcharge gives \(52(1+12+66)=4108>4096\) directly. It also excludes nine queries at 101 with one lie, since \(52(1+9)>512\). This is a local address decoder result, not a Roth-density statement.
 
 ## Proof
 
@@ -20,14 +20,15 @@ Indeed both interval endpoints \(e-d,e\) are at least \(e-d\) away from extremes
 \]
 The equality is coefficient extraction at \(x^e\) from the geometric sum \(\sum_{d\ge0}(2x)^d(1+x)^{H-d-1}=(1+x)^H/(1-x)\). All later charge is nonnegative. Pad shorter branches if needed. At depth \(H\) each leaf has weight at most 1, so the initial \(N S(H,e)\) plus this unavoidable charge cannot exceed \(2^H\). The \(r\)-erasure statement sums the same bound for each erased address.
 
-## Four lies at Paley(131)
+## Four lies at Paley(79), Paley(127) and Paley(131)
 
-For \(N=66\), the charged lower bound excludes 18. A genuine decision tree using **20** queries exists; this gives \(19\le H_{\mathrm{opt}}\le20\) for four lies. The verifier below uses disjoint masks of candidates by minimum lies spent; branches use every possible binary answer, including free fills. A two-candidate node can be finished in \(r_a+r_b+1\) queries by repeating any offset that has opposite nonzero signs on the pair, for remaining budgets \(r_a,r_b\). Such an offset exists for every pair, checked below. Counting only internal states with at least three live candidates gives 112,408; there was no backtracking at depth 20. This continues the seminar's exact 13/16 at two/three lies and uses the same basic arithmetic recurrence, not an assertion that a greedy rule works at every budget.
+For \(N=66\), the charged lower bound excludes 18. A genuine decision tree using **20** queries exists; this gives \(19\le H_{\mathrm{opt}}\le20\) for four lies. The verifier below uses disjoint masks of candidates by minimum lies spent; branches use every possible binary answer, including free fills. A two-candidate node can be finished in \(r_a+r_b+1\) queries by repeating any offset that has opposite nonzero signs on the pair, for remaining budgets \(r_a,r_b\). Such an offset exists for every pair, checked below. Counting only internal states with at least three live candidates gives 112,408; there was no backtracking at depth 20. At p=79 and 127, the extra sphere excludes 17 and 18 respectively, where the ordinary sphere would not. The verifier builds trees at 18 and 19 respectively, with 50,171 and 97,608 internal states with at least three candidates and no backtracking. Thus those two optima are exact. This continues the seminar's exact 13/16 at two/three lies and uses the same basic arithmetic recurrence, not an assertion that a greedy rule works at every budget.
 
 ## Exact replay (Node.js)
 
 ~~~js
-const p=131,N=66,Q=66,FULL=(1n<<66n)-1n;
+function board(p){
+const N=(p+1)/2,Q=N,FULL=(1n<<BigInt(N))-1n;
 const F=Array.from({length:N},(_,i)=>1n<<BigInt(i));
 const C=Array.from({length:120},()=>Array(35).fill(0));
 for(let n=0;n<C.length;n++){C[n][0]=1;for(let k=1;k<C[n].length&&k<=n;k++)C[n][k]=C[n-1][k-1]+C[n-1][k];}
@@ -45,7 +46,7 @@ for(let t=0;t<Q;t++){
 const PC=Uint8Array.from({length:65536},(_,i)=>{let c=0;for(let x=i;x;x&=x-1)c++;return c;});
 const pop=x=>PC[Number(x&65535n)]+PC[Number(x>>16n&65535n)]+PC[Number(x>>32n&65535n)]+PC[Number(x>>48n&65535n)]+Number(x>>64n&1n)+Number(x>>65n);
 function solve(e,extra=0,budget=1000000,backtracks=5000){
- let H=0;while(N*W(H,e)>2**H)H++;const lower=H;H+=extra;
+ let H=0;while((N+1)*W(H,e)>2**H)H++;const lower=H;H+=extra;
  const w=Array.from({length:H+1},(_,h)=>Array.from({length:e+1},(_,i)=>W(h,e-i)));
  let internal=0,leaves=0,pairs=0,back=0;
  const initial=[FULL,...Array(e).fill(0n)];
@@ -82,11 +83,17 @@ function solve(e,extra=0,budget=1000000,backtracks=5000){
  let won;try{won=go(H,initial,true)}catch(x){won=x.message}
  return {e,lower,H,won,internal,leaves,pairs,back};
 }
-for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
- if(!plus.some((a,t)=>((a&F[i])&&(minus[t]&F[j]))||((a&F[j])&&(minus[t]&F[i]))))
-    throw Error("no robust pair separator");
+
+return {solve,plus,minus,F,N};
 }
-const result=solve(4,1,1500000,55000);
-if(result.won!==true||result.H!==20||result.internal!==112408||result.back!==0)throw Error("certificate");
-console.log(result);
+for(const [p,H,extra,internal] of [[79,18,0,50171],[127,19,0,97608],[131,20,1,112408]]){
+ const {solve,plus,minus,F,N}=board(p);
+ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+   if(!plus.some((a,t)=>((a&F[i])&&(minus[t]&F[j]))||((a&F[j])&&(minus[t]&F[i]))))
+      throw Error("no robust pair separator");
+ }
+ const result=solve(4,extra,1500000,55000);
+ if(result.won!==true||result.H!==H||result.internal!==internal||result.back!==0)throw Error("certificate");
+ console.log({p,...result});
+}
 ~~~
