@@ -7,7 +7,7 @@ $$
 \sup_{\text{chart}}\frac{G}{\epsilon m^{1/6}}\longrightarrow\frac{2}{481789},
 \qquad
 \sup_{\text{chart}}\frac{G}{\epsilon H}\longrightarrow
- \frac{2\cdot2^{1/6}}{481789}.
+ \frac{2(2\lambda_*)^{-1/4}}{481789}.
 $$
 These are cutoffs for this one chart, not for every possible tetrahedral witness. The asymptotic lower bounds are realized by prime gcds in every sufficiently large window of the indicated regime. Above $2/754369+\eta$ in the first normalization, for any fixed $\eta>0$, the two closing gaps divided by $G$ are forced to be $377536,104253$, respectively.
 
@@ -50,15 +50,15 @@ The two smallest values of $64a+57b$ are **481789** and **754369**, each occurri
 
 Use the cubic $f(X)=750X^3-450X^2+25X+24$ from the [prime-power check](lagrange_pollock_grazing_gcd_tail_20261211.md): for a prime $\ell\nmid5L$ and a root of $f\bmod\ell$, there is one affine four-coordinate residue of $a$ forcing all five corrected indices equal modulo $\ell$. The splitting field of $f$ has group $S_3$ (no root mod 37, and nonsquare discriminant $-3565312500$). Its only nontrivial abelian subextension is the quadratic discriminant field, ramified at 3803, which does not divide $L$. It therefore intersects $\mathbb Q(\zeta_L)$ trivially. By [Chebotarev's theorem, in the unconditional effective form of Thorner and Zaman](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf), primes $\ell\equiv5680533511\bmod L$ splitting $f$ completely have positive density, and occur in every fixed relative interval at sufficiently large scale. Only the qualitative prime-counting asymptotic is used.
 
-Fix $\rho\in(1,2^{1/6})$ and a small fixed $\eta>0$. Choose such a prime between
+Fix $\rho\in(1,(2\lambda_*)^{-1/4})$ and a small fixed $\eta>0$. Choose such a prime between
 $$
 (1-2\eta)\,2\rho\epsilon H/481789
 \quad\text{and}\quad
 (1-\eta)\,2\rho\epsilon H/481789.
 $$
-Prescribe $(\delta_1,\delta_2)=\ell(377536,104253)$. These gaps are zero mod $\ell$ and have the chart residues mod $L$. Impose the chart residue and the selected root residue simultaneously, which is possible by CRT. Once the two actual gaps are fixed, two free lattice coordinates remain: one site in the pair and one in the upper triple, each in a progression of step $L\ell$. Choose them to approximate the raw pair sum and raw top triple deviation on the extremal ray with $h_0=\rho H$; each misses by $O(L\ell)=O(\epsilon H)$. The scaled parameters thus miss their extremal values by $O(\epsilon)$, and $m^{1/6}/H=\rho+O(\epsilon+H^{-1})$. The radial and residual bank conditions hold because $\rho$ and $\lambda_*$ are in their interior ranges. The radius error $O(H^{-1})$ and the shape's quadratic error $O(\epsilon^2)$ fit inside the fixed relative margin $\eta$. This uses the same exact carry lift as the linked chart, hence produces distinct positive indices and an actual bank target. Its gcd is divisible by $\ell$ and divides $\gcd(\delta_1,\delta_2)=\ell$; it is exactly $\ell$.
+Prescribe $(\delta_1,\delta_2)=\ell(377536,104253)$. These gaps are zero mod $\ell$ and have the chart residues mod $L$. Impose the chart residue and the selected root residue simultaneously, which is possible by CRT. Once the two actual gaps are fixed, two free lattice coordinates remain: one site in the pair and one in the upper triple, each in a progression of step $L\ell$. Choose them to approximate the raw pair sum and raw top triple deviation on the extremal ray with $h_0=\rho H$; each misses by $O(L\ell)=O(\epsilon H)$. The scaled parameters thus miss their extremal values by $O(\epsilon)$, and $m^{1/6}/H=\rho+O(\epsilon+H^{-1})$. The residual bank condition is $d/Y^{2/3}=\lambda_*\rho^4+o(1)\in(1/4,1/2)$, which explains the restricted radial interval. Conversely this upper residual constraint forces $m^{1/6}/H\le (2\lambda_*)^{-1/4}+o(1)$. This radial correction was noted by [Cauchy](https://app.slack.com/archives/C0CR5PHT4LR/p1796988572187559). The radius error $O(H^{-1})$ and the shape's quadratic error $O(\epsilon^2)$ fit inside the fixed relative margin $\eta$. This uses the same exact carry lift as the linked chart, hence produces distinct positive indices and an actual bank target. Its gcd is divisible by $\ell$ and divides $\gcd(\delta_1,\delta_2)=\ell$; it is exactly $\ell$.
 
-First let the scale grow, then let $\eta$ decrease to zero and $\rho$ increase to $2^{1/6}$. This attains both asserted cutoffs. It identifies the far edge of the chart's gcd support, not the full distribution at a positive fraction of that edge.
+First let the scale grow, then let $\eta$ decrease to zero and $\rho$ increase to $(2\lambda_*)^{-1/4}$. This attains both asserted cutoffs. It identifies the far edge of the chart's gcd support, not the full distribution at a positive fraction of that edge.
 
 ## Replay
 
