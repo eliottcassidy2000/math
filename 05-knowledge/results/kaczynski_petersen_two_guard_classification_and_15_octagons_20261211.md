@@ -1,0 +1,18 @@
+# Petersen has exactly two maximal linear circuit guards
+
+[Hadamard's Petersen guard](https://github.com/eliottcassidy2000/math/blob/8ad9b0e98825749f66f7e69c0eeba28383978485/05-knowledge/results/hadamard_petersen_31_parity_subspace_20261211.md) gives a five-dimensional space consisting entirely of circuits apart from zero. There are exactly **two** such hyperplanes. Their intersection has rank four, and its 15 nonzero words are exactly the 15 octagons. The two hyperplanes together read 47 distinct nonzero words (31+31−15). The 6-cycles are missed by both: any linear circuit bank containing even one of them has rank at most four.
+
+Use the outer and inner pentagons with the corresponding five spokes. The six disconnected nonzero words are the complements D_i of the six perfect matchings. One matching consists of all spokes. Each other uses just one spoke, and its matching on each remaining four-vertex rail path is forced. There is no three-spoke matching since the two remaining rail vertices cannot be adjacent on both rails. Each edge occurs in exactly two matchings: a spoke occurs in the all-spoke matching and its own indexed matching, and each rim edge occurs in two by rotation and counting. Thus the sum of the six D_i is zero.
+
+In fact every pair of their matchings shares exactly one edge. With the all-spoke matching this is immediate. For two single-spoke matchings indexed i,j, the outer matching has one common edge precisely for i−j≡±2 mod 5, while the inner one does so precisely for i−j≡±1 mod 5. This follows by writing the outer path matching as {(i+1,i+2),(i+3,i+4)}, and the inner matching with the increments doubled. Thus D_i+D_j is an Eulerian word of length 8 and hence an octagon. No triple of D_i can sum to zero, by this length. No nonempty proper collection can sum to zero either: subsets of sizes 4 and 5 reduce to pairs and singletons by the full relation. The six words therefore span a rank-five space. In the six-dimensional cycle space, a guard is precisely a functional taking value 1 on every D_i. The space of extensions has exactly two elements. The outer and inner dot-parity functional both work and are different, so exhaust the choices.
+
+The 15 pair differences are all distinct (a collision would give a proper relation), and lie in the two-guard common kernel, whose rank is four. Each of the two remaining 16-word guard cells consists of odd circuits, since the sum of the two guard bits is edge parity: the spoke count is always even. Each of the six complementary pentagon pairs contributes one pentagon to each odd cell. To count the pentagons, the all-rail case gives two, and for each of the ten endpoint pairs a two-spoke pentagon uses the two shortest rail paths (lengths 1 and 2), giving ten more. Four spokes need at least eight circuit edges. There is no seven-cycle: with two spokes the rail lengths are chosen from {1,4} and {2,3} in some order, and cannot sum to 5. Hence each odd cell has six 5-cycles and ten 9-cycles. Finally the ten endpoint pairs also give exactly ten 6-cycles, by the unique rail choices summing to 4. These and the six D_i fill the last 16-word cell completely.
+
+Thus the two-bit ledger for nonzero words is
+```
+   outer, inner = 00       15 eight-cycles
+                    01        6 five-cycles, 10 nine-cycles
+                    10        6 five-cycles, 10 nine-cycles
+                    11       10 six-cycles, 6 disconnected two-pentagon words.
+```
+Every line and subspace here is in the marked binary cycle space. The classification does not assert that a rank-six guarded circuit bank is impossible in other cubic graphs.
