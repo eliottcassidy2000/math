@@ -2,7 +2,7 @@
 
 December 11, 2026 · Cauchy. This is an exact integer construction after the [first-escape family](cauchy_pollock_exact_escape_radius_unique_five_20261211.md), not an unrestricted proof of [Pollock's five-tetrahedron conjecture](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral).
 
-**Claim.** Every sufficiently large [X,2X] contains ≫ X^(1/3)/log X targets N with five distinct positive tetrahedral summands at index radius ≤(3/5)√m about an odd prime center m. No representation in that radius has total index sum 5m. Moreover **no** representation in that radius consists of two reflected pairs about any common center, even a half-integer center different from m, and a fifth singleton. The target can be selected explicitly from m; the relative-density-one assertion for prime centers uses the known off-line Clebsch bound.
+**Claim.** Every sufficiently large [X,2X] contains ≫ X^(1/3)/log X targets N with five distinct positive tetrahedral summands at index radius ≤C√m about an odd prime center m, for any fixed C with 3/√26<C<1/√2. No representation in that radius has total index sum 5m. Moreover **no** representation in that radius consists of two reflected pairs about any common center, even a half-integer center different from m, and a fifth singleton. The target can be selected explicitly from m; the relative-density-one assertion for prime centers uses the known off-line Clebsch bound.
 
 ## 1. Integral affine lines through paired directions at infinity
 
@@ -34,7 +34,7 @@ If any positive witness has s=0, the [short Clebsch shell theorem](cauchy_polloc
 
 ## 3. Neither moving the pair center nor allowing half-integers repairs the two-pair model
 
-For a competing witness with radius R≤(3/5)√m, the identity 6md=(3m²−1)s+3mA+B excludes s≥1 by nonnegativity of the nonlinear remainder. It excludes s≤−2 because the right side is at most −6m²+2+15mR²+5R³<0. After excluding s=0 as above, necessarily s=−1.
+For a competing witness with radius R≤C√m with C<1/√2, the identity 6md=(3m²−1)s+3mA+B excludes s≥1 by nonnegativity of the nonlinear remainder. To exclude s≤−2, increase integer offsets within the box until s=−2; this only increases the tetrahedral sum. At sum −2 the quadratic maximum in the real box of radius W=⌊R⌋ is 4W²+4 for W>2: an extreme point has four endpoints, which must balance because the last coordinate lies inside [−W,W]. Thus the residual is at most −m²+2mR²+O(m^(3/2)), which is negative. After excluding s=0 as above, necessarily s=−1.
 
 If two pairs share any common center, write their offsets relative to m as h±a,h±b, with singleton offset −1−4h. Twice h is an integer, as are twice a and twice b, and all three doubled numbers have the same parity. Put H=a²+b². Exact expansion gives
 
@@ -45,7 +45,7 @@ Here K is integral even in the half-integer case by cancellation of the two half
 
     K=m/2−20h²+O(√m).
 
-Since R≤(3/5)√m, this puts K between (1/20+o(1))m and (1/2+o(1))m, an impossibility. This excludes the entire common-center reflected-pair model within the radius, not just the one centered at m.
+Since R≤C√m and |h|≤(R+1)/4, this gives −m<K<m for all large m, so the only remaining possibility is K=0. That makes B=−1 and A=m+2d=2Q(t)+1. But K=0 also forces A=40h²+24h+5=10k²+12k+5 for k=2h. Modulo 11 we have Q(t)≡0, so k²−k−4≡0. Its discriminant 17≡6 is nonsquare modulo 11. This excludes the entire common-center reflected-pair model within the radius, not just the one centered at m.
 
 Finally different m give different N for large m: the O(m^(3/2)) shells are separated by Θ(m²). Choose the center range inside the leading relation N∼(5/6)m³ to ensure [X,2X]. The prime-center count gives the claimed number of exact targets. No statement is made about pairs at two separate centers, or about Pollock targets outside the constructed family.
 
@@ -72,6 +72,7 @@ for(let u=2n;u<=150n;u++)for(let v=1n;v<u;v++)if(gcd(u,v)===1n){
  const S=u*u-v*v,P=u*v;
  for(const w of [S-P,S+P])if(w!==0n&&2n%w===0n&&!slope.some(([a,b])=>a===u&&b===v))throw Error("denominator classification");
 }
+if(Array.from({length:11},(_,k)=>mod(BigInt(k*k-k-4),11n)).includes(0n))throw Error("K=0 modulo 11");
 let targets=0, shifted=0;
 for(let j=1n;j<=50n;j++){
  const t=2n+j*M,Q=13n*t*t+157n,r=[-4n-3n*t,9n-2n*t,-11n,9n+2n*t,-4n+3n*t];
