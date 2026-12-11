@@ -22,11 +22,11 @@ def registers(cap):
     return cells
 
 
-def intact_orbits(cap):
-    signatures = {(x % 36, y % 18, (x+y) % 90) for x,y in registers(cap)}
+def intact_orbits(cap, ternary_modulus=18, period=90):
+    signatures = {(x % 36, y % ternary_modulus, (x+y) % period) for x,y in registers(cap)}
     roots = set()
     for a,b,c in signatures:
-        orbit = [((a+2*i)%36, (b-i)%18, (c+i)%90) for i in range(90)]
+        orbit = [((a+2*i)%36, (b-i)%ternary_modulus, (c+i)%period) for i in range(period)]
         if all(k in signatures for k in orbit):
             roots.add(min(orbit))
     return len(roots)
@@ -61,6 +61,9 @@ def least_peak(rules, cells):
 
 def main():
     assert (intact_orbits(LOW_PEAK-1), intact_orbits(LOW_PEAK)) == (0,1)
+    tetra_peak = 2**178 * 3**18
+    assert [intact_orbits(cap,36,180) for cap in (tetra_peak-1,tetra_peak)] == [0,1]
+    assert run([(-178,-1),NATIVE,(-34,35)],(0,17),MODULI+(5,)) == (1,174,5)
     long_rules = [(-106,17),NATIVE,(-34,35)]
     assert run(long_rules, (0,17), MODULI) == (1,87,2)
     cells = registers(SHORT_RULE_PEAK)
