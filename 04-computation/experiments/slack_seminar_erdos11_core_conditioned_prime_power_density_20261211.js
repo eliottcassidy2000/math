@@ -111,4 +111,4 @@ for(const [id,rho,H,slots] of chosen){
  if((8n*BigInt(rho)*M)**k*ten>=(105n*B*BigInt(L))**k*den)throw Error([id,k.toString(),E]);
 }
 const stats={E,worst,idx,slots:[Math.min(...chosen.map(x=>x[3].length)),Math.max(...chosen.map(x=>x[3].length))],ordinary:ordinary.size,groups:isQ.size};
-text(stats);store("E11exactstat",stats);
+console.log(stats);
