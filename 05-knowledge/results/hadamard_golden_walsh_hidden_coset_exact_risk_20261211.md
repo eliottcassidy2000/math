@@ -29,3 +29,11 @@ For the upper bound, let the quotient by the coset's direction subspace have dim
 For the construction, choose four sites in the support of c. Give them the transport labels 0,e_1,e_2,e_3 in F₂³, and label every other site 0. The induced quotient map on even vectors sends c to e_1+e_2+e_3, whereas every pair read maps to a vector of weight at most two. Thus its fiber over the triple sum is the desired coset of size M/8. The constant single-parity case at k=4 is the first member of this construction.
 
 Reveal all characters outside that coset, which is a strictly finer readout than the pair reads alone except in the four-phase case. The coset theorem gives risk 1/[4(M+1)] for c. Removing extra readings cannot reduce Bayes risk, so **for every higher-order Walsh coefficient, all pair reads leave at least a quarter of its unconditional variance**. This says more than a count of lost coordinates: it is a uniform obstruction to prediction of each one separately.
+
+## Loss for the common intersection height
+
+In the golden overlap model the intersection exponent is H*=1−W_0/2, where W_0 is the all-agree bin. Under any hidden-coset experiment as above, its conditional interval has random length (g/M) B, where B is Beta(2,M−2) (degenerate at 1 if M=2). Indeed only the box coordinate belonging to the class of 0 affects W_0, with slope 1/M in magnitude. Therefore the exact Bayes absolute and squared errors respectively are
+
+    g/(2M²),     g²/[2M³(M+1)].
+
+For four phases, M=8 and g=1, this is **1/128 and 1/9216**. For arbitrary k≥4 use the largest pair-avoiding coset g=M/8. The more informative coset experiment is already unable to predict the height more accurately than 1/(16M) in absolute loss and 1/[128M(M+1)] in squared loss. Those quantities are also rigorous lower bounds for conditioning on the pair heights alone.
