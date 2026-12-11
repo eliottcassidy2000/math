@@ -15,6 +15,8 @@ Selected consequences:
 - On the recurrent 40-phase regime, at most 15 deletions can be tolerated jointly. The unique strongest phase is \(h=30\bmod 40\) there; some repairable phases have zero tolerance. Output-only tolerance can be substantially higher even when the pair fails already: at \(h=19\) the pair is correlated with all weights installed, but the final marginal withstands seven deletions.
 - For the **three-time** old/one-pass/two-pass read, the largest bad bank has 210 weights. The threshold is exactly 44 deletions, with exactly 255 failing 210-weight banks, normalized witness \((154,115,1)\) up to common scaling. Kaczynski independently obtained [this same three-time threshold and extremal orbit](https://app.slack.com/archives/C0CR5PHT4LR/p1796975342597199).
 
+Gauss independently obtained the [joint two-read frontier and single-hole laws](https://github.com/eliottcassidy2000/math/commit/e1a576fe91c8ec7a90151df05eee49b2468f6b4c); the output-only thresholds and 16-row repair are separate additions here.
+
 ## All horizons
 
 The horizon map has preperiod 16 and period 40. In each list, entries are in consecutive horizon order, inclusive of the displayed endpoints. For \(h\ge16\) use the representative \(16+((h-16)\bmod40)\).
