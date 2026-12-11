@@ -33,9 +33,18 @@ Use (x,y) in that endpoint palette, and use zero between blocks and in the other
 
 These are the two affine Kummer root sets of q_i, so the construction is effective over the local field. It does not identify the two sets or forget the extra unramified Frobenius digit. The finite models also reduce coherently in r at the level of the affine sets and colors (including pairs that merge, whose y is zero). No claim about a globally glued object or a cohomology theory is used.
 
+
+## Exact tame root-stack order
+
+For the integral version put A=Z_11, π=11, q_i=π u_i. A finite étale vertex implementation over the e-th root stack of the special fiber, with e prime to 11, can retain primitive joint visibility only if n divides e. Indeed after strict henselization the atlas A^sh[s]/(s^e−π) is strictly henselian (it is a finite local Eisenstein extension with the same residue field). Its finite étale covers are disjoint unions of copies, by the [henselian finite étale equivalence](https://stacks.math.columbia.edu/tag/04GK). The atlas presentation as a μ_e quotient then makes the inertia action on any finite étale vertex object factor through the cyclic group of order e. If n does not divide e, the e-th power of a tame inertia generator still gives a nonzero shift on each primitive transverse charge, while being invisible on vertices. No gauge origin change can remove this shift on the triangle charges.
+
+At e=n the order is attained on the atlas s^n=π. For endpoint i the vertex object is the finite étale unit root set z_i^n=u_i with equivariance s↦εs, z_i↦ε⁻¹z_i. To see the full palette, take the disjoint union over y=0,…,n−1 of the unit-root components w^n=u_i^y. Their law multiplies the w entries and divides by u_i on wrapping y+y' past n. Let ε act by ε^(-y) on w. Generically the element represented by (y,w) is s^y w modulo q_i^Z in the Tate uniformization, so this palette is an integral model of the correct finite local system, not of its split rational surrogate. The y=1 component is the vertex object. In any trivialization, vertex and color coordinates change by the same affine Tate formulas, so the midpoint labels constructed above are equivariant on the atlas and descend. This also gives the model for any e divisible by n by pullback.
+
+In the special-fiber gerbe the ratio z_1/z_3 remains an n-th root of ζ=q_1/q_3 of exact order 5n. Its arithmetic Frobenius power therefore reads the same relative shift (11^f−1)/5 mod n. The tower maps from root order 5n to n, and the unit-root maps z↦z^5, match the coefficient reductions and preserve this comparison. These statements concern tame root stacks of this divisor, not a classification of all integral geometries.
+
 ## Exact finite verification of the affine rule
 
-The formula is checked for every pair in one block and every group element at r=1,2,3. Its algebraic proof above applies at all r.
+The formula is checked at every affine group element and every midpoint for the two nonzero difference signs at r=1,2,3. Differences of the same residue mod 5 are equivalent in this calculation. Its algebraic proof above applies at all r.
 ```js
 let checks=0;
 for(let r=1;r<=3;r++){
@@ -46,7 +55,7 @@ for(let r=1;r<=3;r++){
  for(let f=0;f<n;f++){
   const chi=F%n,delta=(F-1)/5;
   for(let b3=0;b3<n;b3++)for(const shift of [b3,mod(b3+delta)]){
-   for(let a=0;a<n;a++)for(let b=0;b<n;b++){
+   for(let a=0;a<n;a++)for(const d of [1,4]){const b=mod(a+d);
     const u=mod(chi*a+shift),v=mod(chi*b+shift);
     if(y(u,v)!==y(a,b)||x(u,v)!==mod(chi*x(a,b)+shift*y(a,b)))throw Error([r,f,shift,a,b]);
     checks++;
@@ -56,5 +65,5 @@ for(let r=1;r<=3;r++){
  }
  if(mod(y(0,1)+y(1,2)+y(2,0))!==2)throw Error("visibility");
 }
-if(checks!==489063750)throw Error(checks);
+if(checks!==7875500)throw Error(checks);
 ```
