@@ -5,7 +5,7 @@ This extends [Lagrange's cyclic Golay obstruction](https://app.slack.com/archive
 
 * The five normals with n₂=0 or n=(0,0,1), up to scaling, lift to actual primitive rank-six A₅-stable sublattices over Z₃. Each admits precisely 3² such marked free lifts modulo 9 (as submodules, not as generator bases).
 * The **eight** normals of minimum determinant price five, equivalently n₂≠0 and (n₀,n₁)≠(0,0), do not lift freely even over Z/9 under a single 3-cycle. This includes the four Golay planes but is not limited to them.
-* For each of these eight, there is a stable integral image lattice with six unit directions, one direction of elementary divisor 3 and four absent directions. Modulo 3^j it has additive type (Z/3^j)^6 ⊕ Z/3^(j−1) for every j≥2. At j=2 this is a minimum one-carry repair, and the only possible A₅-stable carry line in (X/3X)/C(n) is W⊥/C(n).
+* For each of these eight, there is a stable integral image lattice with six unit directions, one direction of elementary divisor 3 and four absent directions. Modulo 3^j it has additive type (Z/3^j)^6 ⊕ Z/3^(j−1) for every j≥2. This is minimal at every j, and the only possible A₅-stable carry line in (X/3X)/C(n) is W⊥/C(n).
 
 ## Free lifts and one-carry lifts over the integers
 
@@ -20,6 +20,8 @@ For uniqueness of the carry line, identify the order-three part of a one-carry l
 ## Exact failure test and lift count
 
 Put g=(012) on the five original cube labels, so its fixed target positions are the extra mark and the duad {3,4}. Write N=1+g+g². If a free g-stable lift exists and w∈C(n)∩ker N, apply the integral norm to a lifted row combination. The result is 3z modulo 9, so z mod 3 belongs to C(n) and is g-fixed. On the two fixed positions its values are those of w, where the integral norm is scalar 3. Therefore the projection of C(n)∩ker N to those two positions must be contained in the projection of C(n)^g.
+
+The same fixed-coordinate obstruction gives a lower bound at every depth, as in [Lagrange’s simultaneous all-depth Golay repair](https://app.slack.com/archives/C0CR5PHT4LR/p1796948543007619). In any stable submodule mod 3^j with reduction C(n), choose six lifts with independent reductions; their span D is a free direct summand of the ambient module. For an offending w, a lifted norm equals 3z with z mod 3 outside C(n). Consequently its image in the ambient quotient by D has order 3^(j−1), forcing at least that entire cyclic excess in the stable submodule. The seven-direction construction attains this bound for all eight planes.
 
 The replay checks that for all eight price-five planes these two projected spaces have cardinalities 9 and 3, respectively. The four other nonaxial planes give 3 and 3, and the axial plane gives 9 and 9. It also independently classifies *all* free mod-9 lifts by a first-order graph calculation. Put a mod-3 generator matrix B in systematic form by choosing pivot columns. A free lift has a unique systematic matrix B+3Z with pivot columns unchanged. For each generating permutation g, let A=(gB)_piv. Then the mod-9 stability equation, after dividing by 3, is linear in Z:
 ```
