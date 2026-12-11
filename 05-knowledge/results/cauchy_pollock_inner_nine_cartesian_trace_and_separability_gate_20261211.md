@@ -59,3 +59,33 @@ for(let i=-8n;i<=8n;i++)for(let j=-8n;j<=8n;j++){
 }
 console.log({cases,products});
 ```
+
+## A Fourier refinement: at least three line directions are necessary
+
+In fact the additive obstruction applies to **any** two of the four line directions on the marked grid F₃², not only the original chart axes. No Galois descent of the two new marginals is needed: the cumulant recovery above determines all moments from the first six even for arbitrary algebraic three-value marginals.
+
+Subtract the rational grand mean of the nine values of τ and label them t(i,j), choosing an order on each chart's three roots. For L in {i,j,i+j,i−j}, let f_L(s) be the average of t over the three points satisfying L=s. Then
+```
+t(i,j)=f_i(i)+f_j(j)+f_(i+j)(i+j)+f_(i−j)(i−j).
+```
+To see this, the four line directions through a point contain it four times and each of the other eight points exactly once; the grand mean is zero. The four summands have distinct Fourier supports, or equivalently are pairwise orthogonal for the uniform measure by independence of any two distinct L's. Any two line forms give a bijection F₃²→F₃², so if at most two summands are nonzero, the nine values again have the law of a sum of two independent three-value variables. A missing summand is just the zero triple. Thus this case also fixes the ninth trace from the first six and is impossible at a nonrational outer root. If all outer roots are rational, at most one distinct root can have an at-most-two-direction parameter. In particular no purely mixed, doubly centered array works at a nonrational outer root: it lives only on the two diagonal directions.
+
+For an irreducible cubic outer factor, the two diagonal components are simultaneously zero or simultaneously nonzero. In the two cases above the Galois group on the labeled grid over E is S₃×S₃ or C₂×S₃ (up to exchanging rails); it contains a transposition on just one chart. Every permutation of three indices is affine on F₃, and such an independent transposition exchanges the two diagonal directions. Vanishing of a component is preserved under the Galois action on the values. Thus in the irreducible outer cubic case there must be both diagonal components **and** at least one nonzero axis marginal. A full search should not spend time on centered bilinear parameters alone, even when the mixed coefficient matrix has rank two.
+
+```js
+const F=(i,j)=>[i,j,(i+j)%3,(i-j+3)%3];
+const points=Array.from({length:9},(_,n)=>[Math.floor(n/3),n%3]);
+for(let a=0;a<4;a++)for(let b=a+1;b<4;b++){
+ if(new Set(points.map(([i,j])=>{const q=F(i,j);return q[a]+3*q[b];})).size!==9)throw Error("not independent");
+}
+for(let marked=0;marked<9;marked++){
+ const t=points.map((_,i)=>i===marked?8:-1);
+ for(let n=0;n<9;n++){
+  const s=F(...points[n]);
+  const sum=points.reduce((z,[i,j],k)=>z+t[k]*F(i,j).filter((v,l)=>v===s[l]).length,0);
+  if(sum!==3*t[n])throw Error("line decomposition");
+ }
+}
+for(const [i,j] of points){const a=F(i,j),b=F((3-i)%3,j);if(b[2]!==((3-a[3])%3)||b[3]!==((3-a[2])%3))throw Error("diagonal swap");}
+console.log({independentPairs:6,lineChecks:81,swaps:9});
+```
