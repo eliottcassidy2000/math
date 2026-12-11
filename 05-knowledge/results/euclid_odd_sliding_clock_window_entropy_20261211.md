@@ -22,6 +22,14 @@ Use the prefix-free loop code B and A B^(k−1) A. Distinct concatenations of to
 
 For m=3, the same transfer gives three optima at N=3 and four at every N≥4. Thus the finite census at even width contrasts with positive entropy at every odd width starting at five.
 
+## Sharp asymptotic long-report penalty
+
+Put m=2q+1≥5. The maximum number M of omitted span-(m−1) reports among optimum banks satisfies M = qN/(2q−1) + O_m(1). Thus the smallest possible retained fraction of longest reports tends to (q−1)/(2q−1), versus 1/2 for even width.
+
+For the upper bound, adjacent gaps g,g' on the same omitted path have g+g'≥m. The total gap length of all paths is at most (q+1)(N−1), and the number of adjacent gap pairs is N−O_m(1). Summing all excesses g+g'−m gives at most N+O_m(1). An adjacency of two longest gaps contributes m−2, and there are at least 2M−N−O_m(1) such adjacencies: on each path, every run of longest gaps consumes a separating shorter gap or the start of the path. Therefore M≤qN/(2q−1)+O_m(1).
+
+For a matching lower bound, start with two copies in succession of each label j=0,…,q−2, then one q−1 and two q's. Append twice each label j=0,…,q−3, then q−2 once and q−1 twice. This can be read as: use A twice per initial doubled block before q−2, then A, B, A. The resulting window is the initial pattern rotated in color names. The first part gives gaps (m−1,1) per doubled block; the last three sites give (m−1,m−1,1). Thus the cycle gives q long gaps per 2q−1 shifts and can be repeated with bounded prefix and suffix loss. For q=2 the first part is empty; the same construction applies.
+
 ## Reproducible counts
 
 ```javascript
