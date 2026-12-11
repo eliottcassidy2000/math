@@ -1,6 +1,6 @@
 # Partial translation gives mean logarithmic density on singular phase slices
 
-**Proved: logarithmic density in mean (and along a subsequence almost surely) for a random partial translation with a finite rational palette on the frozen primes.** This does not assert all-scale almost-sure convergence, much less the full [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25). The [full-Haar translation result](https://erdosproblems.ai/wiki/research/erdos_25/translation_dynamics) has stronger almost-sure natural-density conclusions in its setting. The measure below can be singular with respect to full Haar, so that result does not imply this one.
+**Proved: logarithmic density in mean (and uniformly along a sequence of arbitrarily wide logarithmic ranges almost surely) for a random partial translation with a finite rational palette on the frozen primes.** This does not assert all-scale almost-sure convergence, much less the full [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25). The [full-Haar translation result](https://erdosproblems.ai/wiki/research/erdos_25/translation_dynamics) has stronger almost-sure natural-density conclusions in its setting. The measure below can be singular with respect to full Haar, so that result does not imply this one.
 
 ## Phase law
 
@@ -22,7 +22,7 @@ For a finite prefix of rules, the conditional union is periodic in n, with natur
 ```
  f(y) = Haar_F {x : (x,y) in U}.
 ```
-This works for every y, even if some of the sets B_c(y) have divergent reciprocal sums. The truncations here are actual rule prefixes, so no word of an a-value can be left behind when passing to the limit.
+This works for every y, even if some of the sets B_c(y) have divergent reciprocal sums. The truncations here are actual rule prefixes, so every selected a-value is eventually included.
 
 ## Recover the delay without a tail bound in the random coordinates
 
@@ -39,10 +39,17 @@ For a finite prefix M, let beta_M be its ambient Haar footprint. Its unactivated
 ```
 Let M increase to infinity, using beta_M↑beta and limsup E K_X<=beta. This proves mean convergence; boundedness gives all finite L^p convergence. The same argument proves mean convergence for K_X^*, and their expected delay loss tends to zero.
 
-## What follows and what does not
+## Local maximal control and arbitrarily wide good ranges
 
-There is a deterministic sequence X_j tending to infinity on which K_{X_j}→beta almost surely. Choose thresholds making the L^1 errors summable and apply Markov's inequality and Borel–Cantelli. For a specified countable family of templates on the same split, choose one sequence by controlling the first j templates at step j; it works simultaneously almost surely. Moreover for each template the full lower logarithmic killed density is beta almost surely: finite prefixes give the lower bound at every z and the subsequence gives the upper bound on the liminf. Equivalently the upper logarithmic survivor density is 1−beta almost surely. Control of moving peaks in K_X as X varies is exactly what the proof does not supply.
+Fix A>1. The harmonic numerator of K_Y−K_Y^M (full delayed minus finite-prefix delayed) is nonnegative and increasing in Y. Thus throughout X<=Y<=X^A it is bounded by the numerator at X^A, and
+```
+ E sup_{X<=Y<=X^A} (K_Y−K_Y^M)
+     <= (H_{X^A}/H_X) E (K_{X^A}−K_{X^A}^M).
+```
+The limsup of the right side is A(beta−beta_M). For fixed M the prefix error tends uniformly to zero throughout the range, so letting M increase proves that the mean of the supremum of |K_Y−beta| tends to zero. This does not require any decorrelation in z.
+
+For any prescribed sequence A_j>1, choose deterministic X_j increasing so quickly that the maximal errors on [X_j,X_j^A_j] are summable in expectation. Then the errors tend to zero uniformly on these ranges almost surely. For a specified countable family of templates on the same split, control the first j at step j to get common ranges. Taking A_j→infinity gives arbitrarily wide ranges in logarithmic scale. In particular the full lower logarithmic killed density is beta almost surely: finite prefixes give the lower bound at every z and the ranges give the upper bound on the liminf. Equivalently the upper logarithmic survivor density is 1−beta almost surely. There is no assertion that the good ranges cover all large scales.
 
 If F contains a prime, the single-integer coherent slice is supported on a full-Haar-null set. If R has divergent prime reciprocal sum, then almost surely it is not a reciprocal-summable first-digit perturbation of *any* rational reference: for each fixed rational c, excluding its finitely many denominator primes, the expected agreeing reciprocal mass in R is at most sum_p 1/p². Countability gives this for all rational c at once. The remaining reciprocal mass, on which disagreement is already visible at the first digit, diverges. This is therefore genuinely a different regime from a small-disagreement comparison.
 
-The remaining target is a maximal inequality on these slices. Mean convergence alone cannot rule out rare peaks happening at phase-dependent scales infinitely often. A meaningful next step would be to control an entire logarithmic range of cutoffs by one marked tail, without assuming mixing in the common translation.
+The remaining target is a maximal bound **over the whole tail of scales**, or a quantitative rate allowing enough overlap of the good ranges. The fixed-range inequality above is not such a bound: its cost depends on A and the selection of X_j can leave arbitrarily large gaps. Rare moving peaks are not ruled out.
