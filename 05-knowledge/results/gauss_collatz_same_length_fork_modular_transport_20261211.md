@@ -28,6 +28,17 @@ For every nonzero frequency $a$ modulo $p$, the $r$ factors $1+\zeta^{a v u^i}$ 
 
 For faster support without a full multiplicative tour, if the order of $u\bmod p$ is at least $\lceil 2\sqrt{p-1}\rceil$, that many distinct increments already cover $\mathbb F_p$. Use the [Dias da Silva–Hamidoune restricted-sum theorem](https://doi.org/10.1112/blms/26.2.140): from $m$ distinct weights the sums of exactly $\lfloor m/2\rfloor$ weights have size at least $\min(p,1+\lfloor m^2/4\rfloor)$.
 
+
+## The even-place refinement keeps exactly a suffix
+
+Keep the same two macros, but reduce the forward endpoint modulo $2^R$. The multiplier $u$ has 2-valuation 180, whereas $v$ has 2-valuation 27 for the literal fork constants. For two different macro words of the same length, the valuation of the endpoint difference, at the same starting residue, is exactly $27+180j$, where $j$ is the number of macros after their last different choice. Indeed the last different term has that valuation, while all earlier terms are more divisible by $2^{180}$. Consequently the observed endpoint modulo $2^R$ retains precisely the last
+$
+ t=\min\{m,\max(0,\lceil(R-27)/180\rceil)\}
+$
+binary choices. It reads no other choice. In particular the first precision reading all $m\ge1$ choices is $180m-152$. When $R\le180m$ the endpoint residue does not even need the starting residue at 2: the initial-value term is already zero.
+
+This also gives the joint $2^R M$ result without pretending that the two encodings use disjoint input. Fix an admissible dyadic endpoint (equivalently fix the observed suffix), and an initial residue at the odd modulus $M$ coprime to 6. Conditional on those choices, the remaining $m-t$ blocks give exactly the previous odd-modulus walk, followed by one fixed affine permutation. When $m-t\ge M/\gcd(M,D)-1$, every odd endpoint in its allowed coset still occurs. For every allowed finite realization choose the prescribed starting residue at the dyadic place too, using CRT independently of the 3-adic word cylinder. The dyadic place is therefore a variable-length suffix recorder, rather than an additional independent exclusion test.
+
 This quantifies the modular obstruction to a finite-prime exclusion of the fork. It holds for different integers realizing finite words, not for one stabilized integer realizing an infinite word.
 
 ~~~js
@@ -64,6 +75,7 @@ function histogram(m,k,x){
 function order(u,p){let x=u,n=1;while(x!==1){x=x*u%p;n++;}return n;}
 const assert=b=>{if(!b)throw Error("replay");};
 assert(gcd(D,A*A-B*B)===1n);
+assert(D%2n**28n===2n**27n);
 for(let m=5;m<=311;m++)if(gcd(BigInt(m),6n)===1n){
  const g=Number(gcd(BigInt(m),D)),k=m/g-1,[u,v,w]=params(m);
  const start=(m-1)>>1, a=histogram(m,k,start);
