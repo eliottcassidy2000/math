@@ -89,3 +89,23 @@ The ordinary difference-valuation census through 16 bits also gives a first answ
 **FINITE-EXACT, first leg of the second forecast.** At 22 bits the centered increment is $0.65461472785\ldots$. The odd-difference excess is $3.10401135418\ldots$, or $44.67\%$ of the total excess. The forecast for 23 bits was recorded before this observation.
 
 **FINITE-EXACT, blind affine forecast.** All 2,097,152 width-13 representatives gave one maximizing orbit, with numerator 3,582,703,040, and its reduction wins at width twelve. The magnitude, uniqueness and parent clauses of the frozen affine forecast all hold. This search varied the input affine map, independently of the ordinary 23-bit valuation experiment. [Complete census](SECTION-SEARCH.md)
+
+
+## A growing band of high differences contributes its minimum energy
+
+**PROVED.** Let $T_{h,k}$ be the raw native count at valuation $k$, put $N=2^h$, and let $1\le L<h$. If all odd-affine input sections have survival probability $O(2^{-\delta t})$ at every width $t$, then
+$$
+ 0\le\sum_{t=1}^L\left(\frac{T_{h,h-t}}{N^2}-1\right)
+    \ll \frac{2^{(3-\delta)L}}{h-L}.
+$$
+In particular the *total* excess over the minimum in the last $L=\lfloor0.41\log_2 h\rfloor$ valuation levels tends to zero. This uses the proved uniform exponent $\delta=0.57158748885$. More generally any fixed coefficient less than $1/(3-\delta)$ works. At a fixed distance $t$ from the top the rate is $O_t(1/h)$. For the penultimate level the error is exactly the square of a signed Walsh coefficient after normalization. [Exact penultimate count](PENULTIMATE.md) These conclusions concern a moving band at the high end of the input differences. They leave the asymptotic slope of the full energy open. [Uniform section exponent](SLOPE-TRANSFER.md)
+
+To see the gain from combining the two bounds, put $k=h-t$. At a uniform low prefix $a$ the high section is $F(z)=Q_t(Az+b)$ with $A=3^{m_k(a)}$ and $b=T^k(a)$. Write $D_F$ for its odd-input, odd-output derivative matrix, with each row normalized to a probability distribution. For the actual law $\mu$ of these section parameters the native matrix in this stratum is $B=\mathbb E_\mu D_F$, so $T_{h,k}/N^2=\|B\|_{\rm F}^2$. For the independent uniform law $\nu$ on $\langle3\rangle\times\mathbb Z/2^t$ the corresponding average is the matrix $\Pi$ with every entry $1/2^{t-1}$. The section mixing theorem gives $d_{\rm TV}(\mu,\nu)\ll 2^t/\sqrt{k}$. [Canonical section law and averaging identity](SECTION-LIMIT.md)
+
+The squared Frobenius norm of each $D_F$ is at most the full energy of its section, at most $C2^{(1-\delta)t}$ by hypothesis. The triangle inequality against the signed measure $\mu-\nu$ now gives
+$$
+ \|B-\Pi\|_{\rm F}
+ \le 2d_{\rm TV}(\mu,\nu)\sup_F\|D_F\|_{\rm F}
+ \ll 2^{(3-\delta)t/2}/\sqrt{k}.
+$$
+Since $B$ has unit row sums, $\langle B-\Pi,\Pi\rangle=0$ and $\|\Pi\|_{\rm F}^2=1$. Squaring and summing the geometric series proves the claim. The random-tree mean on the same band is $L+O(L2^{L-h})$, so even the total difference from that random-tree mean tends to zero for the choice of $L$ above.
