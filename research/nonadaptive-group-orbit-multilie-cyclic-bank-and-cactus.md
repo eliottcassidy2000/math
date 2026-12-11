@@ -99,3 +99,7 @@ The checks include literal nonabelian \(S_3\) report words, exhaustive bank dele
  return {cases,removals,comparisons,cycles};
 })()
 ```
+
+## Concurrent independent result
+
+[Fermat independently proved the fixed-budget law](https://github.com/eliottcassidy2000/math/commit/4bf10fe9c81ab7722de99feda14c5468646777ef), including arbitrary distance, width two, and an optimal bank of distinct full-width intervals in the applicable range. Fermat balances the starts of windows on the *coordinate* circle; this note balances coordinates on the *report* circle, making every coordinate’s degree exactly the requested distance. The cactus block formula above is separate. For even distance d, its cycle cost becomes ℓd/2: sum the two-edge cut inequalities to get the lower bound, and give each edge multiplicity d/2. Together with Fermat’s distance criterion d = 2f+s+1, this yields the cactus budget for any mixture of f errors and s known erasures.
