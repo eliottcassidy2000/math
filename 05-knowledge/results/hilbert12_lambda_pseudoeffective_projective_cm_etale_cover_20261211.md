@@ -9,11 +9,11 @@ This constrains candidate models; it does not rule out all higher-dimensional CM
 
 ## 1. Specialization makes every good lift numerically scalar
 
-Spread V as a smooth projective scheme at good primes. For a rational p splitting completely in a fixed normal number field containing K and the finite data so far, the Frobenius lift f_p satisfies
+Spread V as a smooth projective scheme at good primes. Enlarge the finite normal field F once so that a set of line bundles spanning the geometric numerical divisor space is defined over F, and spread those line bundles too. At a good rational p splitting completely in F, the Frobenius lift f_p satisfies
 ```
 f_p^*D ≡ pD
 ```
-for every geometric numerical divisor class D. To verify this, extend a representative line bundle of D over a suitable discrete valuation ring above the chosen good prime (on the regular proper model one can take closures of Cartier divisors). On the special fiber Frobenius pulls that line bundle back to its p-th tensor power. For any geometric curve, extend it after finite extension and take its flat closure over the valuation ring; the degree of the difference on that curve is zero by specialization. This argument works for arbitrarily extended residue fields as the specialized endomorphism is the base change of the stated F_p Frobenius.
+for every geometric numerical divisor class D. To verify this on the spanning line bundles, each is defined on the fiber over F_p itself, so its Frobenius pullback there is its p-th tensor power. For any geometric curve, extend it after finite extension and take its flat closure over the valuation ring; the degree of the line-bundle difference on that curve is zero by specialization. Over an extended residue field we only use the base change of the already established Frobenius identity; we do not assert scalar pullback on line bundles that were first defined over the extended residue field.
 
 For an ample H, f_p^*H≡pH is ample and no curve can be contracted; properness gives a finite surjective map of degree p^d. In characteristic zero its ramification divisor obeys R_p≡(1−p)K_V. Since K_V·H^(d−1)≥0 by pseudoeffectivity, effectiveness forces R_p·H^(d−1)=0, hence R_p=0 and K_V≡0. Thus f_p is étale. In dimensions at least two, étaleness gives f_p^*c_2(V)=c_2(V). Intersecting with f_p^*H^(d−2) gives
 ```
