@@ -273,3 +273,5 @@ for(let n=1;n<=5;n++){
 ## Two tilings, one matrix, and an intrinsic frame for products
 
 [Marked two-tiling chart and unmarked strong multiplication host](ramanujan_two_tiling_matrix_product_intrinsic_tournament_frame_20261212.md). A shared marked Hamiltonian spine identifies the two tilings with the independent off-diagonal halves of a gap-indexed matrix; actual complement lines occupy the complementary-half subfamily. Arbitrary binary products can be read by raw two-step walk counts in one strong tournament on three port banks and a common logarithmic rigid frame. The frame restores addresses, not arbitrary change of basis, Frobenius descent, or the true absolute shtuka.
+
+[Shared signed Fibonacci minor lift](ramanujan_matrix_tiling_shared_fibonacci_minor_lift_20261212.md). One common binary board of size (O(m\log(2+H))) carries every minor of an integer matrix of height H; the fixed unitriangular overlap adds only units to Smith form. The exact single-source signed DAG budget is Fibonacci, and signs remain integral before all reductions. This is a marked all-prime identity, not a cross-prime Frobenius comparison.
