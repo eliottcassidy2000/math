@@ -19,7 +19,7 @@ The first term carries the density; the last two are centered. With the earlier 
 hX^{-1/2}\exp\!\left(\frac{-2\log X\,z}{1-z}\right)
 \frac{2(1-z)}{1+3z}.
 \]
-Use its negative when assembling the completed logarithmic derivative instead of its negative. Every finite coefficient is elementary (a rational convolution of log-Laguerre coefficients). It uses no zero locations, and no prime after the cutoff.
+Insert this positive-density replacement with a minus sign when assembling the completed logarithmic derivative +Z′/Z (the coefficient series B uses −Z′/Z). Every finite coefficient is elementary (a rational convolution of log-Laguerre coefficients). It uses no zero locations, and no prime after the cutoff.
 
 ## Bound in operator norm
 
@@ -51,3 +51,32 @@ Use the completed entire product with its h zeta pole factors removed. Its conju
 - [Nyquist ladder and valuation lock](https://github.com/eliottcassidy2000/math/blob/5b208c3168f6754e6642da30d6f61933bbf3cf33/01-canon/theorems/THM-4690-first-arrival-ladder-port-and-integer-clock-decompositions-and-the-nineteen-adic-copy-obstruction.md): a macroscopic contribution and a fluctuation sector have different observables; here subtract the macroscopic contribution before reading the Toeplitz lags.
 - [Tournament-path KPZ experiment](https://github.com/eliottcassidy2000/math/blob/5b208c3168f6754e6642da30d6f61933bbf3cf33/04-computation/kpz_deep_dive.py): a trend subtraction changes the residual scale; no empirical KPZ exponent is imported into the proof.
 - [Schur triples and Lonely Runner](https://github.com/eliottcassidy2000/math/blob/62ef85284b471260e703cef71fa151d49b5bcc08/07-reflections/the-interval-is-the-shared-extremizer-schur-triples-and-lrc-loneliness-kps-S113.md): distinguish a common mathematical input from an implication between the problems, just as the Frobenius stream supplies two representations here.
+
+## The \(S_4\) extension of the small positive register
+
+[Euler's five-label \(S_3\) construction](https://github.com/eliottcassidy2000/translations/commit/c3a3aab696f644c0a24b28cbbda024c7599f9a79) uses a rational character span rather than containing a free orbit. For \(S_4\) this gives a **13-label** register that uses only proper nonregular transitive orbits. Take
+\[
+S_4/A_4\ \sqcup\ S_4/D_8\ \sqcup\ S_4/C_3 ,
+\]
+with D_8 a Sylow 2-subgroup. In class order \(1,(12),(123),(12)(34),(1234)\) the respective fixed-point vectors are \((2,0,2,2,0),(3,1,0,3,1),(8,0,2,0,0)\). Thus the five positive weights are **(13,1,4,5,1)** with baseline h=3. The regular-character identity is
+\[
+\chi_{\rm reg}=2\chi_{S_4/D_8}+3\chi_{S_4/C_3}-2\chi_{S_4/A_4}-2\cdot1.
+\]
+Accordingly \(\zeta_L=\zeta_{L^{D_8}}^2\zeta_{L^{C_3}}^3/(\zeta_{L^{A_4}}^2\zeta^2)\) (or discard bad Euler factors on both sides, harmless in Re s>0). The quadratic factor already tests the zeta denominator by Aramata–Brauer. The direct positive product for the 13-label register therefore detects RH for the \(S_4\) closure, both by Shannon's one-sided criterion and by the forest test here. This is not a lower bound on other analytic proof mechanisms.
+
+**Optimality for the rational-span register.** Allow the trivial character free in the span, but charge each chosen nontrivial proper orbit its cardinality. Repetitions can be dropped. Let \(V\) be the standard 3-dimensional representation, \(W=V\otimes\mathrm{sgn}\), \(U\) the 2-dimensional irreducible. The relevant nontrivial multiplicity vectors in the order \((\mathrm{sgn},U,V,W)\) are:
+\[
+\begin{array}{c|c|c}
+H&[S_4:H]&\text{multiplicities}\\ \hline
+A_4&2&(1,0,0,0)\\
+D_8&3&(0,1,0,0)\\
+S_3&4&(0,0,1,0)\\
+C_4&6&(0,1,0,1)\\
+\langle(12),(34)\rangle&6&(0,1,1,0)\\
+V_4^{\rm normal}&6&(1,2,0,0)\\
+C_3&8&(1,0,1,1)
+\end{array}
+\]
+These values are obtained by averaging each irreducible character over H (or the fixed-vector dimension). The list through index eight is exhaustive: for index three use Sylow conjugacy; an order-six subgroup has normal C3 and belongs to its S3 normalizer; an order-four subgroup is cyclic or Klein, with the Klein type distinguished by containing a transposition. The only remaining indices at most twelve are the two order-two subgroups at index twelve, whose permutation fixed-point profiles are \((12,2,0,0,0)\) or \((12,0,0,4,0)\); neither alone spans the regular vector modulo constants.
+
+The target modulo constants is \((1,2,3,3)\). A register costing at most twelve must use \(C_3\) (index eight) or \(C_4\) (index six) to access W, unless it uses a single index-twelve orbit already excluded. If it uses \(C_3\), its coefficient must be 3. The missing U-coordinate needs the index-three row; this leaves no budget for the index-two sign correction, and the sign coefficient is wrong. If it uses \(C_4\), its coefficient must again be 3. With the remaining budget either the index-four row and at most the index-two row supply V and sign but cannot correct U; or one index-six row remains, which cannot supply both V and sign. Smaller choices cannot supply V. This proves the 13-label minimum in the stated model.
