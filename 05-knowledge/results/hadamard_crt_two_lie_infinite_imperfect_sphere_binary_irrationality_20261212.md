@@ -30,3 +30,13 @@ The tolerance around n_* is 1/(2√2)+o(1). For .63≤θ≤.91 the fractional pa
 Suppose the binary tail of √2 avoids both intervals for all sufficiently late shifts. It cannot end in constant bits because √2 is irrational. It cannot contain two consecutive ones in that tail: at the end of any run of at least two ones, the shift starting at the penultimate one has prefix 110 and hence lies in [.75,.875), within the second forbidden interval. Consequently a shift starting with one is at most .101010…=2/3 and must lie in (.55,.63).
 
 A prefix 101 then forces the shift two steps later to lie in [.50,.52), in the first forbidden interval. So any one must be followed by at least two zeros. A prefix 1000, together with no adjacent ones, makes the starting value at most .100010101…=.541666…, below .55. Thus every one is followed by exactly two zeros before the next one. The tail would be periodic 100, impossible. This proves infinitely many hits, hence infinitely many strict gaps between sphere capacity and actual physical recovery. It gives no exact upper bound on the cost at those ranks.
+
+## Quantitative version without a normality conjecture
+
+The same argument gives Ω(log log R) distinct failing phase dimensions r≤R. The elementary observation is that a binary shift of √2 at position n cannot agree for more than n+O(1) digits with any of 0, 1, or the periodic word .100100…=4/7. In fact agreement for L digits gives |2^n√2−a/b|≤2^(-L) for b≤7, whereas
+```
+ |2^n√2−a/b| = |2^(2n+1)b²−a²|/[b²(2^n√2+a/b)] ≫ 2^(−n),
+```
+since the numerator is a nonzero integer.
+
+A finite block of avoiding shifts has, up to bounded endpoint digits, at most three runs: initial zeros, repetitions of 100, terminal ones. To justify the finite version, there is no internal 110 because its value is in [.75,.875); once adjacent ones appear they must therefore persist to the tested endpoint, giving the last run. Before that run there are no adjacent ones. An internal 101 is impossible since the shift two places later would be in [.5,.52). An internal 1000 with two more digits in this no-adjacent-one portion gives a value ≤.546875: for it to exceed .55 its fifth and sixth digits would both have to be one. These rules force every one in the interior of that middle portion to recur three places later, with only a bounded boundary loss. The preceding rational approximation inequality bounds each of the three run lengths by its starting position plus an absolute constant. Therefore an avoidance block starting at position m ends by at most 8m+O(1). Successive hits up to binary shift M consequently number Ω(log M). The corresponding phase ranks grow exponentially in M, giving the claimed Ω(log log R). This is a counting lower bound, not a positive-density claim.
