@@ -41,3 +41,19 @@ The size-12 witness is P=(42,270). This point has infinite order. For example, b
 An infinite subgroup of the compact real elliptic curve has nontrivial elements tending to the identity (take differences of nearby multiples). Their X-coordinates tend to positive infinity, since the real cubic has positive leading coefficient. Replace Y by |Y| and use t=X/6, x=|Y|/36. Then x grows asymptotically as t^(3/2)/sqrt(6), so eventually all seven bases are positive and distinct: the x-centered four lie above the t-centered two, both above the fixed 2. Clear denominators, then divide the common gcd. The resulting primitive identities are infinite up to scaling because the ratio (t+2)/2 is unbounded. This is an actual infinite family through the valid smallest example, not a rational approximation or the scaling of that one example.
 
 For general degree d the difference of two even mirror pairs has degree d−2 in x, while the difference of two odd mirror endpoints has degree d−1 in t. This gives a systematic next search space: degrees three and four yield a linear/cubic and a quadratic/cubic correction respectively. At degree five the same construction does not automatically give an elliptic curve or an infinite progression; the isolated quintic witness alone cannot close that case.
+
+
+## A fifth rung in the literature: an explicit primitive normalization
+
+The preceding elliptic shift does not itself handle degree five. But the fifth rung also has an infinite rational family, by a different shift that cancels the two lowest moments. This is an explicit positive/primitive normalization of [the published 5-vs-4 substitution, §4](https://docs.vijnanaparishadofindia.org/jnanabha/jnanabha_volume_53_v1_2023/jnanabha_volume_53_v1_2023.pdf#page=132), not a claim that the underlying identity is new.
+
+Choose coprime positive integers a,b with 1<a/b<2, and put D=a²−b². Take the fifth powers of the five bases
+    D,  2D,  2a²+b²,  3a²,  (2b−a)(2a+b),
+and on the other side the four bases
+    3D,  3b²,  a²+2b²,  (2a−b)(a+2b).
+Their sums agree. To see the underlying cancellation, set h=1, c=1, e=a/b, d=e²/c, b_*=c−d, and x=3/[2(e²−1)]. The shift comparison in the source, in this notation, is
+    h^5+(b_*x)^5+(cx+h)^5+(dx)^5+(ex−h)^5
+      =(b_*x+h)^5+(cx)^5+(dx−h)^5+(ex+h)^5.
+It can be verified by expanding: the x⁵ terms cancel from matching bases; the x and x² coefficients are killed by b_*=c−d and cd=e². The remaining cubic and quartic coefficients yield the displayed x. Since b_*x=−3/2, moving the two negative fifth powers to the opposite sides contributes the positive bases h/2 and 3h/2. Clearing the denominator 2D yields the polynomial lists. Equivalently direct fifth-power expansion of the two lists verifies the identity over Z[a,b].
+
+All bases are positive on the stated interval, including the two factorized ones. At (a,b)=(4,3) the lists are (7,14,41,48,22) and (21,27,34,50), all distinct. Distinctness and their relative order therefore persist on a nonempty open ratio interval around 4/3. The common gcd divides gcd(D,3b²), hence divides 3 by coprimality. Dividing by the gcd gives primitive identities. There are infinitely many reduced fractions in that interval, and the marked ratio 3b²/(3D) is strictly monotone there; the order of the labels persists, so these are infinitely many different solutions even up to scaling and permutation. The ladder of infinite primitive families is thus confirmed through degree five, by at least three distinct mechanisms, without inferring infinitude from the later finite sixth-to-eighth witnesses.
