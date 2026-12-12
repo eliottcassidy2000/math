@@ -1,0 +1,25 @@
+# Any finite degree schedule occurs in a smooth resolution fiber
+
+The [prime-transversal threshold for reading Frobenius powers](https://github.com/eliottcassidy2000/math/commit/8dcf2f9591f1387976f1d76ebe90ce920918661e) really is relevant to singular geometry. One cannot discard arbitrary degree schedules on the grounds that exceptional fibers should always supply consecutive degrees.
+
+**Theorem.** Given a nonempty finite list d₁,…,dₘ of positive integers and any characteristic p, there is a finite field k of that characteristic, a normal projective surface X/k, a rational singular point x, and a proper birational morphism Y→X from a smooth projective rational surface, isomorphic away from x, such that the geometric fiber at x is connected, and
+
+    (Y_x)(F_{q^n}) is nonempty  iff  some d_i divides n     (q=|k|).
+
+The reduced geometric exceptional fiber is a union of rational curves meeting nodally. In particular the schedules (2,3) and (6,10,15) occur with no rational point despite having gcd one, and each realizes the rank-two threshold at the level of the fiber's Frobenius reads.
+
+## First make the divisor, then contract it
+
+Work on P¹×P¹. Assign the d_i to two nonempty lists, duplicating d₁ if necessary. Choose distinct closed points of the required degrees on the first P¹ for the first list, and on the second P¹ for the second list. There are enough after choosing a sufficiently large finite field of the given characteristic. Take the union D of their vertical and horizontal fibers. Geometrically each component is P¹, Frobenius rotates the components in orbits of exactly the prescribed degrees, and the incidence graph is complete bipartite. Thus D is connected geometrically and has only ordinary double crossings.
+
+Blow up sufficiently many closed points on each component away from crossings, over k. Each geometric self-intersection becomes negative with absolute value greater than the number of intersecting components, and at least two. The strict transforms, still denoted D_i geometrically, remain P¹ with the same node pattern; the new exceptional curves are not included in D. The resulting smooth surface Y is projective and rational. The geometric matrix M=(D_i·D_j) is negative definite by strict diagonal dominance, with nonnegative off-diagonal entries.
+
+For an ample k-divisor H solve M a=−(H·D_i)_i. The inverse of −M is entrywise nonnegative: write −M=D₀−A with D₀ positive diagonal, A nonnegative, and spectral radius of D₀⁻¹A less than one by row sums. The rational solution a is positive and Frobenius invariant. Consequently a positive integral multiple L of H+Σa_iD_i is a k-line bundle which is nef and big, has degree zero on exactly the curves D_i, and is strictly positive on every other geometric curve. Big follows from ample plus effective.
+
+The restriction L|_D is torsion. After finite extension split the components and nodes; the normalized restrictions have degree zero on P¹ and are trivial. Their gluing scalars live in a finite multiplicative group, so a common power is trivial. Applying the norm for the finite field extension proves torsion over k too. Hence by [Keel's exceptional-locus criterion](https://annals.math.princeton.edu/articles/12449) L is semiample. The map given by its powers, followed by Stein factorization, contracts precisely the connected divisor D to one k-rational point. The target is normal and projective; the Stein factor is birational since L is big and the map is generically finite. The morphism is an isomorphism away from D, by proper quasi-finiteness there and target normality. The point is singular: a nontrivial proper birational map onto a smooth surface factors into point blowups, and would have a (−1)-curve in this fiber, contrary to construction ([surface factorization](https://stacks.math.columbia.edu/tag/0C5Q)).
+
+## Read the degrees without forgetting the Frobenius permutation
+
+A point not at a crossing belongs to one geometric component, which must be fixed by the relevant Frobenius power. A crossing belongs to one vertical and one horizontal component; Frobenius preserves these directions, so fixing the crossing fixes both components. In either case some d_i divides the extension degree. Conversely if d_i divides n, its corresponding component is P¹ over F_{q^n} and has a point. The strict transform does not change this reasoning. Passing from the reduced fiber to the scheme fiber never changes field-valued points.
+
+The parity-cube ambiguity can even be realized by finite-order diagonal arithmetic Frobenius matrices on constant semisimple local systems: their restrictions have identical closed-point polynomials on D, yet can disagree at the rational point to which D contracts. This is a limitation of **fiberwise data alone**, not two global companions: the two systems need not agree on Y away from D. In this rational-surface example the normal geometric kernel is trivial, so the point is to separate the descent and recovery questions, not to exhibit an obstruction to actual global descent.
