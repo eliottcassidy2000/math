@@ -1,6 +1,6 @@
 # A determinant deficit gives polynomial carousel rigidity
 
-2026-12-12. [Hadamard closes the determinant extremum](hadamard_carousel_hamilton_determinant_exact_20261212.md), and [Riemann proves entrywise stability from the norm](https://github.com/eliottcassidy2000/math/commit/9681b882f3a4a39b32cf032f35fcfe1c68f2a1a4). Together they yield a quantitative statement for the determinant itself: a small log-determinant loss forces polynomially small distance to a uniform carousel. There is also a separate direct proof of the extremum for abelian Cayley kernels, via circular convolution rearrangement.
+2026-12-12. [Hadamard closes the determinant extremum](hadamard_carousel_hamilton_determinant_exact_20261212.md), and [Riemann proves entrywise stability from the norm](https://github.com/eliottcassidy2000/math/commit/9681b882f3a4a39b32cf032f35fcfe1c68f2a1a4). Together they yield a quantitative statement for the determinant itself: a small log-determinant loss forces polynomially small distance to a uniform carousel. The power comes with a logarithmic gain. There is also a separate direct proof of the extremum for abelian Cayley kernels, via circular convolution rearrangement.
 
 ## From the log-determinant gap to edit distance
 
@@ -8,26 +8,31 @@ For fixed 0<|t|≤1, write
 ```
  Δ = log(cosh(t)/cos(t)) − log R_K(t),
  a₀ = 4/π²,     d = 1 − ||K||²/a₀,
- α_t = 1 + log(1/(t²a₀))/log 9.
+ β_t = log(1/(t²a₀))/log 9,    α_t = 1+β_t.
 ```
 For balanced K, on an atomless enlargement if needed, there is a uniform carousel pullback C with
 ```
- ||K−C||₁ ≤ const_t · [ Δ log(e/Δ) ]^(1/(2α_t))
+ ||K−C||₁ ≤ const_t · Δ^(1/(2α_t)) / log(e/Δ)^(β_t/(2α_t))
 ```
-for small positive Δ, with the zero-deficit case given by the equality theorem. At t=1 the power is about 0.354, up to the logarithm.
+for small positive Δ. At t=1 the power is about 0.354, with a logarithmic **gain**. At zero deficit use the equality theorem.
 
-To prove it, let S_m=Σ_j x_j^m for squared positive singular modes x_j of K, one per rotation plane. The carousel power is B_m=a₀^m(1+u_m), with u_m=Σ_(j≥1)(2j+1)^(−2m)≤4·9^(−m) for m≥1. Every S_m≤B_m by Hadamard's all-order moment inequality. For any odd m≥3 use one lower moment to remove the contribution of the unknown tail:
+The idea combines [Euler's top-versus-tail loss](https://app.slack.com/archives/C0CR5PHT4LR/p1797053148963449) with the precise 1/9 ratio from [Hadamard's independent stability estimate](hadamard_carousel_determinant_deficit_stability_20261212.md). Keep the linear-in-order loss of the **top** mode, and use a lower carousel moment only on the **remaining** modes. This avoids spending the high moment's full budget on every mode at once.
+
+Let S_m=Σ_j x_j^m for squared positive singular modes x_j of K, one per rotation plane. The carousel power is B_m=a₀^m(1+u_m), with u_m=Σ_(j≥1)(2j+1)^(−2m)≤4·9^(−m) for m≥1. Every S_m≤B_m by the all-order moment inequality. Let a=a₀(1−d) be the largest mode; all other modes are at most b=1/2−a by the total Hilbert–Schmidt budget. Then for odd m≥3,
 ```
- S_m ≤ ||K||² S_(m−1) ≤ a₀^m(1−d)(1+u_(m−1)).
+ S_m ≤ a^m + b (B_(m−1)−a^(m−1)).
 ```
-Choose the least odd m≥3 with 4·9^(−(m−1))≤d/2. Then B_m−S_m≥(d/2)a₀^m, and (mle 3+\log(8/d)/\log 9). The positive determinant series gives
+For small d, b/a₀≤1/3. Since 1−(1−d)^(m−1)≤1−(1−d)^m, subtraction gives
+```
+ (B_m−S_m)/a₀^m ≥ (2/3)[1−(1−d)^m]−u_(m−1)/3.
+```
+When md≤1 and u_(m−1)≤md/4, this is at least md/4. In the determinant series that factor m cancels its denominator. Put L=log(1/d). The least odd m above (1+(L-\log L+\log(32\log 9))/\log 9) satisfies both conditions for small d, and has (m=(L-\log L)/\log9+O(1)). The positive-series read thus yields
 ```
  Δ ≥ 2 t^(2m)(B_m−S_m)/m
-   ≥ const_t · d^α_t / (1+log(1/d)).
+   ≥ const_t · d (t²a₀)^m
+   ≥ const_t · d^α_t log(1/d)^β_t.
 ```
-All other terms have the same sign, so this read cannot be hidden by moving other modes. Invert the displayed monotone-scale bound to get (d ll_t [\Delta\log(e/\Delta)]^{1/\alpha_t}) and use the square-root norm stability. Also the first determinant term alone gives Δ≥t²(1−||K||²_HS), an independent linear bound on the lost edge saturation.
-
-This upgrade uses the geometric 1/9 ratio between the top two squared carousel modes. Using only the total Hilbert–Schmidt budget to estimate the tail would not give this polynomial power. The power above is not claimed sharp.
+The weaker bound without the last log first shows log(1/d)≳_t log(1/Δ). Feeding this back into the inequality and using square-root norm stability proves the claim. Also the first determinant term alone gives Δ≥t²(1−||K||²_HS), an independent linear bound on the lost edge saturation. The power above is not claimed sharp.
 
 ### A constraint on the sharp power
 
