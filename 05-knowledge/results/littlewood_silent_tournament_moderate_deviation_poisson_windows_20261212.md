@@ -41,6 +41,19 @@ The parity of the edit count is the parity of the relabeling: in the vector of u
 
 Uniformly for large supports s, at least M≥s(n−2)/2 edge coordinates belong to nontrivial unordered edge orbits: there are s(n−s)+binom(s,2) potentially moved edges and at most s/2 fixed within the moved set. On each orbit of length ℓ≥2 the edit vector is uniform on one parity class, of size 2^(ℓ−1). So the probability of at most k≤Cn edits is at most 2^(−M/2) Σ_{j≤k} binom(M,j), ignoring fixed arcs. Here M≤sn, and for sufficiently large constant s the sum is at most exp(O_C(n log(s+1))). Multiplying by n^s still gives an exponentially small bound summed over those s. The same estimates at k=0 show that a nonidentity automorphism exists with exponentially small probability (fixed supports have positive outside mean). Off these exceptions, distinct relabelings yield distinct masks. In the even regime both inverse 3-cycles of each hit triple survive, hence the doubled Poisson rather than a Poisson with doubled mean.
 
+## Several specified budgets
+
+In parallel, [Euler obtained the odd Poisson onset and its joint version](https://github.com/eliottcassidy2000/math/commit/4f8ebf0a3a6d8e01d632974a3dcdfa3a1db9d76a) by a cut-code argument. The incidence coupling also gives the joint version for even budgets, or any fixed mixture of odd and even budgets: at finitely many parity-correct critical targets, distinct within each parity, the counts at those targets have independent Poisson limits, with the even mask counts doubled.
+
+Indeed, condition on a hit at target j on A using the same coupling and test target l on B. Disjoint and single-vertex overlaps obey the same estimates with p_j p_l. A pair support contained in a triple has correlation 1/√3: the pair indicator has variance 1/4, the triple indicator variance 3/16, and their covariance is 1/8. The atom at (1,0) is missing but the atoms 00, 01, 11 span the full lattice, so the Fourier bound O(n^−1) still applies (use successive differences 00–01 and 01–11). At critical scales |x_j|²=3 log n+O(1), |x_l|²=5 log n+O(1), its exponent is at least
+```
+[ (3+5) − 2 sqrt(15)/sqrt(3) ] / [2 (1−1/3)] · log n + o(log n)
+= (6−3 sqrt(5)/2) log n + o(log n).
+```
+Thus even summing over O(n³) such pairs tends to zero after the local n^−1 prefactor. For two triangles sharing two vertices, opposite signs of the two target deviations only increase the exponent; same signs give the previous 3x²/4 exponent up to O(1). An identical support cannot hit distinct targets, so its off-target coupling cost is just p_l. These bounds give E||X+e_j−X^(s,j)||₁=o(1) for each j, where X is now the vector of support counts and X^(s,j) comes from a uniform support conditioned to hit target j.
+
+For an elementary multivariate conclusion let G(z)=E z^X on [0,1]^d. Size bias gives ∂_j G(z)=λ_j E z^(X^(s,j)−e_j)=λ_j G(z)+o(1), uniformly on the cube: deleting the forced unit leaves a nonnegative vector, and on the cube a monomial changes by at most the ℓ¹ change of its exponent. Integrating this approximate equation along the straight segment from 1 to z gives G(z)→exp(Σ_j Λ_j(z_j−1)). Bounded means provide tightness, so the discrete joint law converges (also in total variation).
+
 ## Finite replay
 
 Checks 33,864 labeled tournaments through n=6, 67,728 literal distances, all 136 small outsider-pattern cases, and 6,304 nested-subset coupling pairs. The enumeration checks the ingredients; the limiting statements use the proofs above.
