@@ -31,3 +31,36 @@ Since (1+b+c)/3 ≡ 1+w+2z ≡ 1+U/3 mod 3, this quotient is a unit square exact
             (T−9)/18 = u²+3v²,      u ≡ δ−1 (mod 3).
 ```
 Thus when δ≡2, a nonzero shift T−9 is attainable on this collision chart if and only if its valuation is 2 and its first nonzero ternary digit is 2. Indeed the right side is a unit congruent to 1, and a unit with that residue has a unique square root congruent to 1. When δ≡1, a nonzero shift is attainable if and only if its valuation is at least 3 and its first nonzero digit is 2; zero is attainable as well. For sufficiency, a 3-adic number of positive valuation and first digit 1 is represented as u² if the valuation is even, or as 3v² if odd, with u≡0 in both cases. Necessity follows because the valuations of the two nonzero terms have opposite parity and cannot tie, and the dominant term has leading digit 1. This supplies an all-depth local converse for the fixed smaller 3-adic divisor, not a global rational lift.
+
+## Exact fixed-d counts and the extra scale digit
+
+For k≥3, count the original ordered triples modulo 3^k with all three coordinates units congruent mod 3 and with the **two original equations** imposed modulo 3^k. The counts, with j the valuation of a nonzero T−9 residue, are:
+```
+ d/3≡2: 6·3^k if j=2 and leading digit 2; otherwise zero.
+ d/3≡1: 12·3^k if j≥3 and leading digit 2;
+         6·3^k at the zero residue; otherwise zero.
+```
+For k=2 only T−9≡0 is possible, and both cases have 18 triples. Threshold k=1 has the two constant unit residues.
+
+To see the normalization count, let m=k−2, so the norm u²+3v² is imposed mod 3^m and u,v themselves range mod 3^(k−1). The zero target requires v_3(u)≥ceil(m/2) and v_3(v)≥ceil((m−1)/2), giving 3^k pairs. For nonzero norm valuation 2s, write u=3^s a, v=3^s b; b is free and a has two roots after dividing by 3^(2s). For valuation 2s+1 write u=3^(s+1)a, v=3^s b and reverse the roles. In both cases the resulting product is 2·3^k when the unit digit is one. At valuation zero the u=1 mod 3 guard selects exactly half; at positive valuation the u=0 guard selects all. At k=2 there is no norm equation and the guard selects one third of the nine pairs.
+
+Finally the recovered scale r_1² is prescribed only modulo 3^(k−1) in the original equations: both d and 1+b+c have a factor 3. Each of the two square roots has three last-digit lifts modulo 3^k. All six scales give the same T because the second equation also carries d. This is the extra factor missed by imposing the divided equation at one digit too high. On exact nonzero p-adic fibers the norm-one action from [Kaczynski's ratio chart](https://app.slack.com/archives/C0CR5PHT4LR/p1797049211769519) preserves the guard after restricting to the norm-one units congruent to +1 at the ramified prime for δ≡2; for δ≡1 the whole norm-one group preserves it. The two exact signs of r_1 are still distinct.
+
+```js
+for(let k=2;k<=4;k++)for(const d of [3,6,12,15]){
+ const p=3**k,M=Array(p).fill(0),mod=x=>(x%p+p)%p;
+ for(let x=1;x<p;x++)if(x%3)for(let b=1;b<p;b+=3)for(let c=1;c<p;c+=3){
+  if(mod(x*(1+b+c)-d*x*x*x*b*c))continue;
+  M[mod(d*x*x*(b+c+b*c)-9)]++;
+ }
+ for(let t=0;t<p;t++){
+  let j=0,u=t;while(j<k&&u%3===0){u/=3;j++}
+  let want=0;if(k===2){if(t===0)want=18;}
+  else if(d%9===6){if(j===2&&u%3===2)want=6*p;}
+  else if(t===0)want=6*p;
+  else if(j>=3&&u%3===2)want=12*p;
+  if(M[t]!==want)throw Error([k,d,t,M[t],want]);
+ }
+}
+console.log("all fixed-d output slots modulo 9, 27 and 81 pass");
+```
