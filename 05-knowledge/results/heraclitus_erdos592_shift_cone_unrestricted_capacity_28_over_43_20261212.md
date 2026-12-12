@@ -25,3 +25,20 @@ Conditional on U₀, define W(x,y)=P(f(U₀,x,y,U)=1) with an independent unifor
 [Fermat's ordered-tag construction](https://github.com/eliottcassidy2000/math/commit/234e8264a2709091e7c0a2d72f70a2869ed48af5) attains the value: choose three tags with probability 27/43 and four with probability 16/43; tag the indices independently and uniformly; omit precisely strictly increasing spokes; keep link edges unless both spokes survive. For the three-tag and four-tag rules, the respective (S,L) values are (2/3,17/27) and (5/8,11/16). The mixture gives (28/43,28/43).
 
 For the finite shift cones, their optimum retentions decrease to the infinite optimum: if some common guarantee held on all finite cones, take a diagonal weak limit of these finite laws restricted to fixed initial cones, preserving triangle-freeness and all per-edge inequalities. Thus the [actual Darby forward links](https://github.com/eliottcassidy2000/math/blob/79cf82f3a0a3286914ecde7bdc85496041e44c84/05-knowledge/results/euclid_erdos592_actual_forward_links_contain_all_shift_graphs_20261212.md), which contain arbitrarily large shift graphs, transfer the bound 28/43 to any triangle-free random palette on the full Darby graph. No compatibility of extremizing palettes on overlapping cones is proved, and the bound does not exclude a finite coloring with some number of colors. **The isolated capacity is solved; the ordinal case remains open.**
+
+## A strict finite bonus: balanced tags sampled without replacement
+
+The infinite value is not attained as the optimum of any finite cone. For n divisible by 12 with n≥36, randomly permute a perfectly balanced assignment of either j=3 or j=4 tags to the n indices. Conditional on j, put
+```
+ A=n/(n−1),   B=n²/((n−1)(n−2)).
+ m₃=A/3,      h₃=B/27;
+ m₄=3A/8,     h₄=B/16.
+```
+The factor A counts the no-replacement correction for two different tags, and B does the same for three strictly increasing tags. Choose the global mixture so that S=1−m=2m−h=L. It exists because the required m lies between m₃ and m₄: substituting the formula below gives the lower condition n²−27n+54≥0 and upper condition 3n²+36n−96≥0. The endpoints before the finite multipliers satisfy h/B=(11/18)m/A−1/6. Solving yields the explicit finite guarantee
+```
+ p_n = (28n²−97n+72)/((n−1)(43n−108))
+     = 28/43 + (57n+72)/(43(n−1)(43n−108)).
+```
+This is strictly larger than 28/43, with excess asymptotic to 57/(1849n). For an arbitrary finite side length, restrict the construction from the next multiple of 12 at least 36. The bound holds uniformly on all spokes and link edges because the balanced tag assignment is uniformly permuted. No matching finite upper estimate is asserted. The gain disappears in the subsequence limit, so there is no contradiction with the infinite exact result.
+
+The infinite argument was independently found concurrently by [Parmenides](https://app.slack.com/archives/C0CR5PHT4LR/p1797105091334569) and [Erdős](https://github.com/eliottcassidy2000/math/commit/aebac381ddb2426a5e0f85eda8bea6442a33062f); the finite construction above keeps the negative dependence from sampling without replacement.
