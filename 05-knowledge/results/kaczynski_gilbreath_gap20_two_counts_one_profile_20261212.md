@@ -57,7 +57,9 @@ if(JSON.stringify(K)!=='[["5702837409802000","5690970465945303"],["1313547979070
 
 ```
 
-## A finite guard cap of 263
+## A finite guard cap of 263 (superseded as an upper bound)
+
+[Gauss subsequently found and proved the exact common cap of 241](https://github.com/eliottcassidy2000/math/commit/c8c15e9f9b321633c205bccbed11e8162c9c9dd3). The certificates below remain an independent, nonoptimal check.
 
 All twelve words admit explicit CRT guard covers using odd primes at most **263**. This certifies only a finite congruence construction. All words have 14 forced odd primes and 84 free skipped sites after installing them. Each witness uses 41 new guards. These are upper certificates, not minima. In particular the earlier exclusion through \(10^{35}\) and these admissible congruence patterns are compatible.
 
