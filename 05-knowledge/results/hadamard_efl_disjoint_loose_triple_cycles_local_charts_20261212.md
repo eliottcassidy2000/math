@@ -90,3 +90,15 @@ for(let k=1;k<=12;k++){verify(Array(k).fill(3),0);c++;}
 if(c!==3884)throw Error(c);
 console.log(c);
 ```
+
+## Larger edges: a general equal-load two-lane criterion
+
+The same localized construction applies to a loose cycle of arbitrary edge sizes when two nonconsecutive edges can serve as bridges and the two paths left after deleting those bridges have equal total step count
+
+    L = Σ_(edge in a path)(|edge|−1).
+
+In particular **every even-length uniform loose cycle**, of any uniformity at least three, admits a no-slack integer chart. Any disjoint family of such equal-load cycles can be packed at every ambient order.
+
+Use a contiguous first bridge of size p on [0,p−1], with its **last two** sites as the two path sockets. Run the two paths in separate lanes of step two: an edge of size s fills [x,x+2,…,x+2(s−1)] on its lane and the next starts at its last site. The equal-load condition means the two right sockets are again consecutive. Use them as the first two sites of a contiguous last bridge of size q. The chart has exactly (p−1)+(q−1)+2L sites, and every reflection is an integer reflection. Neighboring lane colors differ by twice the sum of their step counts, at most 2L and thus strictly less than the chart length. A bridge-to-lane gap is at most the bridge's own step count plus twice that lane edge's step count, again strictly less than the chart length because the opposite bridge has positive size. This establishes the ambient modular-color distinction without assuming the presence of any coset or extra vertex.
+
+The unrestricted unequal-load case is not covered by this criterion.
