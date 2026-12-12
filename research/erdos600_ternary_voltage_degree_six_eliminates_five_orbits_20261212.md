@@ -10,29 +10,29 @@ Use the same degree-adapted chart. At fixed quartic representative, let a_j(x,w)
 ```
 We keep the full expressions for these terms, so contributions of reduced degrees seven and eight need not be separated by hand. In particular this is a necessary filter regardless of the choice of high-degree representatives.
 
-Treat the 28 quadratic-layer coordinates, the 23 cubic-layer coordinates and their 276 unordered cubic-coordinate products as formal coordinates (plus a constant column). Include the degree-seven equations from the earlier chart and each of those equations multiplied by each of the 23 cubic coordinates. If the constant row reduces to zero-free coefficient and nonzero constant, the original polynomial system is impossible. This implication only uses linear combinations of equations and multiplication by free variables; it does not assume that a feasible linearized point is a genuine voltage.
+Treat the 28 quadratic-layer coordinates, the 23 cubic-layer coordinates and their 276 unordered cubic-coordinate products as formal coordinates (plus a constant column). Degree-seven equations and their products are not needed for these exclusions. If the constant row reduces to zero-free coefficient and nonzero constant, the original polynomial system is impossible. This implication only uses linear combinations of equations and multiplication by free variables; it does not assume that a feasible linearized point is a genuine voltage.
 
-The exact ranks below use base-three *least-significant coordinate first* representatives; these are alternative representatives of the same reflection orbits, not reordered coordinates. The quadratic-layer rank refers to the degree-six equations alone. "Augmented rank" includes the degree-seven equations and their stated multiples. Contradiction means that the constant column is a pivot.
+The exact ranks below use base-three *least-significant coordinate first* representatives; these are alternative representatives of the same reflection orbits, not reordered coordinates. The linearized rank is for the degree-six tests alone, including the constant column. Contradiction means that the constant column is a pivot.
 ```
-rep      orbit size   quadratic-layer rank  augmented rank   contradiction
+rep      orbit size   quadratic-layer rank  linearized rank   contradiction
 000000   1            0                     20               no
-100000   20           8                     109               no
-001000   40           13                    110               yes
-200100   80           18                    110               yes
-110100   40           13                    110               yes
+100000   20           8                                         24                no
+001000   40           13                                       25                yes
+200100   80           18                                       25                yes
+110100   40           13                                       25                yes
 002010   2            9                     21               yes
 110201   2            9                     21               yes
 112211   4            18                    20               no
 ```
-The two size-two orbits are already inconsistent without multiplying the preceding linear equations. The larger three exclusions require the combined calculation. The untested degrees at most five still contain quadratic and lower layers; the rank certificate says nothing about their eventual solvability.
+All five exclusions already follow from these degree-six tests alone. The untested degrees at most five still contain quadratic and lower layers; the rank certificate says nothing about their eventual solvability.
 
 ## Exact replay extension
 
 Append this block to the earlier replay, in the same JavaScript scope after its call to `console.log`. It reuses only `setup` and its ordered charts. Ranks, not floating-point solutions, certify the exclusions.
 ```js
+{
 const S4=setup(4),S3=setup(3),S2=setup(2);
 const ORB=[{"root":[0,0,0,0,0,0]},{"root":[1,0,0,0,0,0]},{"root":[0,0,1,0,0,0]},{"root":[2,0,0,1,0,0]},{"root":[1,1,0,1,0,0]},{"root":[0,0,2,0,1,0]},{"root":[1,1,0,2,0,1]},{"root":[1,1,2,2,1,1]}];
-
 const mod=x=>(x%3+3)%3, B=S4.tables,C=S3.tables,D=S2.tables;
 const els=Array.from({length:81},(_,i)=>Array.from({length:4},(_,j)=>Math.floor(i/3**j)%3));
 const ms=[[0,0]]; for(let i=0;i<4;i++)for(let j=i;j<4;j++)ms.push([i,j]);
@@ -51,7 +51,7 @@ for(let d=0;d<30;d++)for(let m=1;m<11;m++){
 }
 function encode(row,offset=0){let p=0n,q=0n;for(let j=0;j<row.length;j++){if(mod(row[j])===1)p|=place[j+offset];if(mod(row[j])===2)q|=place[j+offset];}return [p,q];}
 const output=choices.map(v=>{
- const R=pivot();let wr=0;const seven=pivot();
+ const R=pivot();let wr=0;
  for(let d=0;d<30;d++){
   for(let m=1;m<11;m++){
    const c=Array(28+23).fill(0);let h=0;
@@ -60,23 +60,10 @@ const output=choices.map(v=>{
    }}
    R.push(encode([...c,...symbolic[wr++],h]));
   }
-  for(let m=0;m<4;m++){
-   const c=Array(23).fill(0);let h=0;
-   for(let x=0;x<81;x++){const w=els[x][m];if(!w)continue;for(let j=0;j<6;j++){
-    const a=dot(v,B[d][x][j]);if(!a)continue;h+=w*a*a;const cc=C[d][x][j];for(let k=0;k<23;k++)c[k]+=2*w*a*cc[k];
-   }}
-   const row=[...Array(28).fill(0),...c,...Array(pairs.length).fill(0),h];
-   seven.push(encode(row));
-  }
  }
- const ann=place[28]-1n,stat={v:v.join(""),rank:R.p.size,cRank:[...R.p.keys()].filter(k=>k&ann).length,sevrank:seven.p.size};
- for(const key of seven.p.keys()){
-  const [p,q]=seven.p.get(key), lin=Array.from({length:23},(_,j)=>p&place[28+j]?1:q&place[28+j]?2:0),h=p&place.at(-1)?1:q&place.at(-1)?2:0;
-  R.push(seven.p.get(key));
-  for(let i=0;i<23;i++){const z=Array(place.length).fill(0);z[28+i]=h;for(let j=0;j<23;j++)z[51+pairs.findIndex(([a,b])=>a===Math.min(i,j)&&b===Math.max(i,j))]=lin[j];R.push(encode(z));}
- }
- return {...stat,plusRank:R.p.size,contradiction:R.p.has(place.at(-1))};
+ const ann=place[28]-1n;
+ return {v:v.join(""),rank:R.p.size,cRank:[...R.p.keys()].filter(k=>k&ann).length,contradiction:R.p.has(place.at(-1))};
 });
-
 console.log(output);
+}
 ```
