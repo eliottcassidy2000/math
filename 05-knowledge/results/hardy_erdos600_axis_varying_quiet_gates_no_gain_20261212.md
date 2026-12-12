@@ -19,3 +19,21 @@ There are 810 old edges. Put c=21/810, t=7/810 and q=69/810. At a product depth 
 If there is no thin effective mask, every factor is at most c, as in the all-clean choice. If a thin mask is first at position k≤d−1, compare the entire tail starting there after factoring out the common earlier product. Even permitting all 69 quiet edges at every subsequent factor, this tail is at most t/(1−q)=7/741. Using just the **first** term of the clean tail gives c=21/810, which is strictly larger. Thus no varying choice improves the finite-dimensional optimum. Its limit is (240/810)/(1−21/810)=80/263.
 
 **Exact check.** The strict comparison is 7·810 < 21·741, and the limiting ratio is 240/789=80/263. This argument does not assume the later quiet masks are themselves feasible: they were deliberately overcounted.
+
+## Stronger result: even nonquiet axis masks cannot improve it
+
+The same conclusion holds if an axis mask is any subset of old edges. It may now create triangles with two inserted edges, so the four-state count is used only as a **lower bound** on old-edge pages: all the triangles it counts have exactly one inserted edge and exist regardless of any other triangles.
+
+Before the first thin mask, all earlier masks offer two eligible legs of an old triangle. Suppose a nonquiet f occurs in the current effective mask, just before another repair axis. Choose a local triangle with f and one inserted edge at the current axis. At the next axis choose a local triangle with an inserted edge on the leg whose earlier contact was f. At each earlier axis choose an old triangle whose two appropriate legs pass that axis's mask; at later axes use old triangles. In the product this gives one triangle with two inserted edges. The earlier inserted edge already has its six original-only pages: exactly six at the insertion axis and the unique old page at all the other axes. The extra page is impossible. Hence until and including the first thin mask, the original quiet-only argument applies.
+
+Afterward, provided no earlier mask is empty, each single endpoint is still reachable: independently at each earlier axis, orient a target old edge whose contact at that endpoint belongs to its mask. A mask edge f=uw with old triangle uvw must satisfy
+```
+a(u,v)=a(w,v)=0.
+```
+Otherwise the eligible endpoint charges now, continues, and contributes five more pages at the next axis. If a mask is empty, all later gains are zero, so it cannot help.
+
+Call an old edge passing these two tests directionally safe. In a dirty old triangle, at most two edges are directionally safe: if all three passed, all six directional charges would vanish. If two edges uv and uw pass, then the opposite edge vw is quiet, because its two directional charges are among the tested zeros. Thus a dirty triangle containing two safe edges consumes one of the 69−21=48 quiet edges outside clean triangles, which are in disjoint old triangles. There are 270 old triangles, seven clean. The total pool of directionally safe edges is therefore at most
+```
+21 + (270−7) + (69−21) = 332.
+```
+Use q=332/810 in the tail comparison. Even this larger upper bound gives t/(1−q)=7/478<21/810. So allowing **arbitrary old-edge masks varying by axis** in this ordered prefix scheme cannot improve the clean gate. Adaptive masks depending on the earlier coordinates, or changing the insertion seed or order rule, are still separate.
