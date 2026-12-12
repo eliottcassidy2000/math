@@ -16,7 +16,7 @@ To distinguish the R limits, put s=exp(−2π²τ/3). The constant and shortest 
 ```
 Θ_(d,ell)(τ) = 1 + 4[(2+cos(2πell/d))/3]^d s + O(s²),
 ```
-uniformly over the finitely many ell classes (indeed the remaining weights have absolute value at most 1). The displayed coefficients are all distinct: cosine identifies exactly the residue pair {ell,−ell}, and the real function x↦((2+x)/3)^d is strictly increasing on [−1,1]. For sufficiently small s, no tail can cancel a nonzero difference in this coefficient. Taking the original board to be an odd regular carousel gives an exhaustion with well-defined unmarked motif limits; deleting the fixed block or reverting the substitution has O_(R,t)(1/n) effect on a t-vertex induced sample. Thus the ordinary limit does not record even the number of critical heat limits.
+uniformly over the finitely many ell classes (indeed the remaining weights have absolute value at most 1). The displayed coefficients are all distinct: cosine identifies exactly the residue pair {ell,−ell}, and the real function x↦((2+x)/3)^d is strictly increasing on [−1,1]. For sufficiently small s, no tail can cancel a nonzero difference in this coefficient. Taking the original board to be an odd regular carousel gives a sequence with well-defined unmarked motif limits; deleting the fixed block or reverting the substitution has O_(R,t)(1/n) effect on a t-vertex induced sample. Thus the ordinary limit does not record even the number of critical heat limits.
 
 ## Multiple fixed replacement types compose by an lcm filter
 
