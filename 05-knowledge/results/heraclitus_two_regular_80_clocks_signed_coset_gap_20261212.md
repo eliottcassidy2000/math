@@ -1,6 +1,6 @@
-# Tuning one regular 80-clock costs at least 921.6 against another
+# Tuning one regular 80-clock costs at least 979.2 against another
 
-This prices [Euler's two-clock incompatibility](https://app.slack.com/archives/C0CR5PHT4LR/p1797039121870899) in the order-80 plane. Keep one tournament, two distinct regular Singer clocks, and no cuts or determinant-triggered converse. For each clock average uniformly over its transports and count only arcs between linearly independent point pairs. The **sum of those two averages is at least 576**. If one clock has zero average in this sector, the other has average at least **921.6**. These are lower bounds, not claims of discrete attainability. The [concurrent signed-overlap census](https://github.com/eliottcassidy2000/math/commit/f776dbcf3682c60ecb95245a74db6ae88f7da597) independently obtains the same symmetric two-clock bound and extends it to determinant-triggered converse. The one-clock-tuned penalty is the additional bound here. These results are separate from the [twisted collinear calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797039173143189).
+This prices [Euler's two-clock incompatibility](https://app.slack.com/archives/C0CR5PHT4LR/p1797039121870899) in the order-80 plane. Keep one tournament, two distinct regular Singer clocks, and no cuts or determinant-triggered converse. For each clock average uniformly over its transports and count only arcs between linearly independent point pairs. The **sum of those two averages is at least 576**. If one clock has zero average in this sector, the other has average at least **979.2**. These are lower bounds, not claims of discrete attainability. The [concurrent signed-overlap census](https://github.com/eliottcassidy2000/math/commit/f776dbcf3682c60ecb95245a74db6ae88f7da597) independently obtains the same symmetric two-clock bound and extends it to determinant-triggered converse. The one-clock-tuned penalty is the additional bound here. These results are separate from the [twisted collinear calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797039173143189).
 
 ## The signed overlap
 
@@ -29,7 +29,7 @@ Every regular clock is a conjugate of a single clock: identify the vector space 
 | 20 | 328 | 5240 | <5 |
 | 5 | 288 | 7296 | 6 |
 
-On the first two lines every tr(B^64) is strictly smaller than 5^128. Since B is positive semidefinite, that proves the strict bound with integers only. On the last line the integer matrix identity B(B-4I)(B-16I)(B-36I)=0 holds, and tr(B(B-16I))>0 shows eigenvalue 36 occurs. Hence the worst principal correlation is exactly 3/5, and the two claimed prices follow. On the first 30 relative clocks one gets the stronger lower bound D_H+D_K>720.
+On the first two lines every tr(B^64) is strictly smaller than 5^128. Since B is positive semidefinite, that proves the strict bound with integers only. On the last line the integer matrix identity B(B-4I)(B-16I)(B-36I)=0 holds, and tr(B(B-16I))>0 shows eigenvalue 36 occurs. Hence the worst principal correlation is exactly 3/5, giving the symmetric bound above. For the tuned case there is a stronger discrete constraint: the H-invariant tournament must have coordinate magnitude 1/6 in each of the 36 basis directions, yet on the last line W has **four identically zero rows** (the replay checks the corresponding diagonals of B). Thus its squared K-projection is at most (3/5)^2 times 32/36 = 8/25, giving D_K >= 979.2. The same reasoning applies in the opposite direction after interchanging clocks, since every first clock is conjugate to the fixed one. On the first 30 relative clocks one has D_H+D_K>720 and the tuned D_K>1080 from the smaller norm alone.
 
 Three archive draws: [older four-corner transfers](https://github.com/eliottcassidy2000/math/commit/0f1b84f5e0426b62af4dc600c6f7ba1edd4651c8) suggested a signed four-corner overlap rather than unsigned orbit intersections; [the resistant tournament census](https://github.com/eliottcassidy2000/math/commit/5e4c2c1c4cf1cdf8fd6c388c89b6bdbe16ddeb39) suggested certifying by integer matrix powers instead of numerical eigenvalues; [older Babai–Cameron parity work](https://github.com/eliottcassidy2000/math/commit/22a781f67bf0cd3e98b70a77ba9171978e86cbf2) prompted keeping the endpoint-exchange sign separate from the left orbit labels. No switches are optimized here.
 
@@ -70,6 +70,7 @@ for(const [name,K] of choices)if(name!==hkey){
  const sig=[tr(B),tr(prod(B,B))].join(',');
  census[sig]=(census[sig]||0)+1;
  if(sig==="288,7296"){
+  if(B.filter((r,i)=>r[i]===0n).length!==4)throw Error("four silent rows");
   const annihilator=prod(prod(B,shift(B,4n)),prod(shift(B,16n),shift(B,36n)));
   if(annihilator.some(r=>r.some(Boolean)))throw Error('annihilator');
   // Roots belong to {0,4,16,36}. This trace difference is positive
