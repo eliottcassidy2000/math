@@ -16,9 +16,9 @@ This enumeration uses just 28 binary coordinates per bivector, no optimization s
 
 Order the edges by increasing two-bit coordinate mask, as in the code. The four new bivector masks are
 ```
-7608760, 79697968, 1246212, 80938036.
+11796920, 67108912, 136511488, 216203312.
 ```
-Together with the zero bivector and the first nonzero chart of the literal Singer octad their exponentials XOR to the sum of six-coordinate terms with masks 175, 235, 237, 238. This six-form is nonzero and decomposable, by the dual rank-two check. It has e_4 (coordinate mask 8) as a factor. Use e_4 as the shared nonzero first-degree mark for the twelve charts, via [Hadamard's physical lift](https://github.com/eliottcassidy2000/math/commit/665508c5df99daddeca0fb7bbaed4d3706c95f10): the odd correction vanishes on both six- and eight-volumes. The old eight bivectors are retained; if the first-degree mark of the literal columns must also be retained, conjugate the entire marked bank by an isometry of its coordinate frame or first use the allowed common-gauge lift. The retaining lower bound depends only on bivectors, so allowing varying first-degree marks does not evade it. The first six spokes can be chosen as a basis of the indicated six-plane, then extended to the full eight.
+Together with the zero bivector and the first nonzero chart of the literal Singer octad their exponentials XOR to the sum of six-coordinate terms with masks 235, 237. This six-form is nonzero and decomposable, by the dual rank-two check. It has e_1 (coordinate mask 1) as a factor. Use e_1, the mark already present in the eight literal charts, as the shared nonzero first-degree mark for the four added charts, via [Hadamard's physical lift](https://github.com/eliottcassidy2000/math/commit/665508c5df99daddeca0fb7bbaed4d3706c95f10): the odd correction vanishes on both six- and eight-volumes. The old eight literal columns, not just their bivectors, are retained. The retaining lower bound depends only on bivectors, so allowing varying first-degree marks does not evade it. The first six spokes can be chosen as a basis of the indicated six-plane, then extended to the full eight.
 
 ```js
 
@@ -100,9 +100,9 @@ for(let x=0;x<256;x++){
  for(const a of all)if(!T.includes(a)&&!T.includes(a^D)&&is6(sum[x]^p(a)^p(a^D)))throw Error("two extras");
 }
 if(pairs!==56||feasible!==56||tested||ways.length)throw Error("lower replay");
-const B=[7608760,79697968,1246212,80938036];
+const B=[11796920,67108912,136511488,216203312];
 const top6=[0,T[1],...B].map(p).reduce((a,b)=>a^b);
-if(!is6(top6)||[...Array(256).keys()].filter(m=>top6>>BigInt(m)&1n).join()!=="175,235,237,238")throw Error("upper witness");
-console.log({pairs,tripleSolutions:feasible,added:B,volume6:[175,235,237,238]});
+if(!is6(top6)||[...Array(256).keys()].filter(m=>top6>>BigInt(m)&1n).join()!=="235,237")throw Error("upper witness");
+console.log({pairs,tripleSolutions:feasible,added:B,volume6:[235,237]});
 
 ```
