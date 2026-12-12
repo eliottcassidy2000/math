@@ -34,3 +34,9 @@ The [odd-polynomial trace and local repair proof](https://github.com/eliottcassi
 The two-tap repair alters on the order of n^(11/12)(log n)²=o(n) fingerprint sites in total. Its linear reservoirs of 00 and 11 physical pairs persist, and the disjoint-use rule still changes at most one bit per fingerprint. Every tested even XOR of ≤2t terms thus loses at most 2t of its original weight. Whole-fan erasures remove at most f further active columns. This retains d as required in Section 1. In the lower bound the loss 2t log₂ t+t is o(t log n), completing the shared leading law.
 
 The construction is probabilistic existence with a local legality repair. It does not determine the next additive term, the case b comparable to or above (log n)², or efficient optimal decoding at a growing budget.
+
+## Distinct probes and a whole-fan lower bound
+
+If probes must be distinct, choose distinct nonzero parity forms in the outer code: the probability of duplicate forms (including collision with any systematic form) is negligible in 2^L, so this is compatible with the distance argument. Apply the same Weil and hypergeometric estimate to every pairwise XOR of these coordinate forms as well as each individual form; there are only O((log n)^4) checks. Thus raw columns are separated from one another and from their complements by n/2+o(n) positions. The globally sparse repairs preserve this separation. The old frame's own coordinate vectors are singletons modulo constants, also far away. The physical transform is invertible modulo constants, so the added fans can all be physically distinct.
+
+In the model with f entire added fans allowed to disappear, there is also the elementary lower bound r_(e,z,f)(n) ≥ r_(e,z,0)(n)+f whenever the no-loss count is positive: retain any r−f of the added fans and their surviving mutual comparisons; this must already be an admissible bank without whole-fan erasures.
