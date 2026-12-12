@@ -52,3 +52,17 @@ if(JSON.stringify(read(27*q))!==JSON.stringify([0,{},{},{1:-54*(q-1)}]))throw Er
 for(let d=1;d<27*q*s;d++)if(read(d)[0])throw Error("early rank");
 if(read(27*q*s)[0]!==-54*(q-1)*(s-1))throw Error("first rank");
 ```
+
+## A converse and optimality at any prescribed first rank depth
+
+Fix the prime bank {p,q,s} and allow q and s each only to exponent zero or one, while the p-exponents are unrestricted. Every pair hidden from all single-prime Smith probes is forced into the form C(X)(Y−1)(Z−1), with C(1)=0: the two-variable projections retaining p,q or p,s eliminate the Y=1 or Z=1 parts, and the q,s projection then imposes C(1)=0. Equal state mass imposes C(p)=0; no fixed sites imposes c_0=0, where C(X)=sum c_j X^j.
+
+For the p-precision i put W(i)=Σ_j c_j p^min(i,j). The exact discrete selector is
+```
+    (W(i)−W(i−1))/(p^(i−1)(p−1)) = Σ_(j≥i)c_j   for i≥1.
+```
+In particular any finite rank waveform W is realizable in this bank iff W(0)=W(1)=0 and each successive difference is divisible by p^(i−1)(p−1); read the right side as a tail, recover c_i by subtracting the next tail, and use W eventually zero for C(p)=0. The rank waveform here is the signed nullity divided by (q−1)(s−1), at probes with q and s present. Thus indirect smaller reads don't choose the missing ternary carry; the discrete derivative of a complete read does.
+
+For any prescribed *first nonzero* rank depth b≥2, our three-term pair is **smallest in this entire bank-restricted class**, not merely the smallest one-shell construction. In fact W is zero for every i<b, so the selector forces c_0=⋯=c_(b−2)=0 and c_(b−1)≠0. Factor C(X)=X^(b−1)R(X). The polynomial R has nonzero constant and vanishes at 1 and p. If deg R≥3 its top term alone costs at least p^(b+2) states in one of the two p-rail signs, strictly larger than p^b(p+1). If deg R≤2 it is a nonzero integral multiple of (X−1)(X−p)=X²−(p+1)X+p. Its least one-sided p-rail mass is exactly p^b(p+1). Multiplication by the two q,s brackets multiplies that mass by (q+1)(s+1), proving the exact physical optimum and uniqueness up to exchange.
+
+On this restricted class, 9 is the first possible genuine isolated ternary rank depth (b=2). The 27-depth pair (b=3) is the next exact extremizer, and its coefficient p^b(p+1)=108 is forced by the integral optimization, not merely recognizable from the discriminant analogy.
