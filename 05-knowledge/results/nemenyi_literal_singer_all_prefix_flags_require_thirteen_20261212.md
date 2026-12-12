@@ -26,6 +26,13 @@ For every candidate c,u the replay first checks a necessary screen. Since u is s
 
 There are 64 distinct quadratic parts of old even sums. Each has two representatives, differing by the pure top word; either gives the same quartic and sextic. There are 10,796 possibilities for u, including zero. Of their 690,944 combinations, 86,494 survive the wedge screen and 86,388 with d nonzero satisfy the full quartic solve. None gives a nonzero sextic. The omitted d=0 case has c=u=0 (the octad has no rank-two quadratic); the combined difference is then zero through grade six. This contradiction proves the all-flags claim.
 
+
+## A literal fourteen-chart extension
+
+The same retaining problem has a **14-chart upper bound**, with a flag that need not be the standard one. Start with [Kaczynski's literal twelve-chart six/eight bank](https://github.com/eliottcassidy2000/math/commit/77124d0237b89d47907771d27f57dbf5a29ebe57) whose six-volume has monomial masks 235 and 237. Append the chart with bivector u = e₁∧(e₂+e₃) and the u-translate of his second added chart. The zero chart and the u chart give u; the unshifted and shifted pair, plus those two, give the pure four-volume with monomial masks 163 and 165. The earlier six/eight selectors are untouched. In the nested basis with vector masks [1,6,32,128,8,64,2,16], these are precisely the required prefixes.
+
+The six new literal columns are in the replay below. Every old physical chart is retained, not merely its even word. A common mark e₁ is kept. This leaves a **13–14 bracket** for the retaining problem allowing a choice of flag, separate from the arbitrary-bank shared bracket. 
+
 ## Replay (Node.js)
 
 ```js
@@ -85,5 +92,19 @@ for(let m=0;m<256;m++)if(pc(m)%2===0){
 }
 if(seen.size!==64||U.size!==10796||String(counts)!=='690944,86494,86388,0,0')throw Error(JSON.stringify({counts,hit}));
 console.log({classes:seen.size, U:U.size, counts});
+
+const literal=[[1,0,0,0,0,0,0,0],[137,58,162,200,36,224,32,60],[107,53,148,54,39,146,99,43],[243,189,60,190,167,58,227,179],[77,179,171,176,41,173,109,13],[129,174,184,194,202,254,142,238],[177,63,135,60,172,193,168,241],[9,186,108,10,84,46,16,190],[137,186,162,200,36,224,32,188],[167,15,135,39,9,0,0,0],[7,193,128,71,0,0,0,0],[230,40,96,46,129,0,0,0],[14,168,136,40,7,0,0,0],[7,6,0,0,0,0,0,0]];
+const flag=[1,6,32,128,8,64,2,16];
+function physical(L){
+ let w=1n;for(const v of L){let z=w;for(let i=0;i<256;i++)if(w&B(i))
+  for(let a=v&~i;a;a&=a-1)z^=B(i|(a&-a));w=z;}
+ return w;
+}
+const goal=[[0,13],[0,9,12,13],[0,1,8,9,10,11],[0,1,2,3,4,5,6,7]];
+for(let i=0;i<4;i++){
+ const p=goal[i].reduce((a,j)=>a^physical(literal[j]),0n),q=physical(flag.slice(0,2*i+2));
+ if(p!==grade(q,2*i+2))throw Error('literal physical prefix '+i);
+}
+console.log({literal:literal.length,selectors:goal,flag});
 
 ```
