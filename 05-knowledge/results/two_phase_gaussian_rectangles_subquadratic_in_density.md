@@ -1,6 +1,6 @@
 # Two-phase Gaussian heat costs are subquadratic in prime density
 
-For prime p≡1 mod 4, let M_p be the minimum visible fixed mass of the real heat phase field with exactly two signed stabilizer phases. By [the Gaussian rectangle reduction](cyclotomic_heat_conductor_compression_exact_visible_cost.md#two-signed-phases-a-gaussian-rectangle-problem-with-no-reflected-gain) it is 2p times the smallest odd primitive rectangle AB with 0<A,B<p and A²+B²≡0 mod p. Then
+For prime p≥13 with p≡1 mod 4, let M_p be the minimum visible fixed mass of the real heat phase field with exactly two signed stabilizer phases. By [the Gaussian rectangle reduction](cyclotomic_heat_conductor_compression_exact_visible_cost.md#two-signed-phases-a-gaussian-rectangle-problem-with-no-reflected-gain) it is 2p times the smallest odd primitive rectangle AB with 0<A,B<p and A²+B²≡0 mod p. Then
 
 * for every ε>0, the relative density among primes p≡1 mod 4 with M_p>ε p² is zero;
 * the first Gaussian norm shell A²+B²=2p fails to minimize the rectangle, and therefore the heat price, for a relative-density-one set of such primes.
