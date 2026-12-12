@@ -37,3 +37,5 @@ Apply this to the [dyadic reciprocity screen](kaczynski_cyclic_palette_transfer_
                    7/16 + 17/432 = 103/216.
 ```
 As usual the density of the infinite unions follows by truncating the valuations, with geometrically small tails. This complements [Hadamard's separate mod-9 pure-3-power exclusion](hadamard_sunrise_no_pure_three_power_mod9_guard_20261212.md), and is not an exact global density or a sufficiency theorem.
+
+**Prime-multiple consequence.** In [Euler's T=9p screen](https://app.slack.com/archives/C0CR5PHT4LR/p1797049156026889), one can allow every odd prime p with leading ternary digit of p−1 equal to 1, not just p≡4 mod9. In that case p≡1 mod3. A 3-free orientation in the branch 3|L would have d=1 or p, both inert at 3, contradicting 3|Y. In the equal-unit branch, 9(p−1) has forbidden leading digit 1. The excluded set of such primes has relative natural density 1/4: for each j≥1 use the single primitive progression p≡1+3^j mod 3^(j+1), contributing 1/(2·3^j) by the prime number theorem in fixed arithmetic progressions, and bound the truncation tail by p≡1 mod 3^J. This is a subfamily exclusion, not a classification of T=9p.
