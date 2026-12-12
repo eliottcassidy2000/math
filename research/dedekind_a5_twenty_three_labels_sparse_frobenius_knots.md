@@ -1,0 +1,53 @@
+# A5 Frobenius knots: twenty-three labels and a sparse virtual read
+
+This extends [Euler's small-orbit rational span](https://github.com/eliottcassidy2000/translations/commit/c3a3aab696f644c0a24b28cbbda024c7599f9a79), [Shannon's S4 budget](https://github.com/eliottcassidy2000/math/commit/d30adf2257a8ea2677d571b0184e49388ff3664d), and [Gauss's affine sparse shift](https://github.com/eliottcassidy2000/math/commit/07dc60fffafa42a35fe8d827e2d1183b850571d5) to the simple icosahedral group. For an \(A_5\) extension the smallest proper coset-register budget for the rational-span criterion is **23**. Subtracting two from each fixed-label count then permits a sparse one-sided prime-knot criterion that ignores the order-three class, of density one third, without Artin holomorphy.
+
+## The exact positive register
+
+Let L/Q be Galois with \(G=A_5\). The two 5-cycle classes have identical fixed-label counts in permutation representations, since taking a power coprime to the cycle order preserves fixed labels. Use the class order \(1,2,3,5\); the latter means either order-five class. The nontrivial proper coset options are
+\[
+\begin{array}{c|c}
+H & \big(\chi_{G/H}(1),\chi_{G/H}(2),\chi_{G/H}(3),\chi_{G/H}(5)\big)\\ \hline
+A_4&(5,1,2,0)\\
+D_{10}&(6,2,0,1)\\
+S_3&(10,2,1,0)\\
+C_5&(12,0,0,2)\\
+V_4&(15,3,0,0)\\
+C_3&(20,0,2,0)\\
+C_2&(30,2,0,0).
+\end{array}
+\]
+The class sizes are 1,15,20,12,12, and fixed counts are \(|C_G(g)|\cdot|g^G\cap H|/|H|\). For exhaustiveness, A5 has no index 2,3,4 subgroup by simplicity, since the coset action would be an injection into a symmetric group of order less than 60. Its index-five subgroups are abstractly A4 by embedding into S5 and taking a point stabilizer in the unique index-two image A5. The subgroups of order 6 and 10 normalize a C3 or C5 respectively by Sylow, and those normalizers have exactly orders 6 and 10. There are no order-four elements, so the subgroups of order four are Klein. The other proper orders are prime or trivial.
+
+The register \(Y=G/A_4\sqcup G/D_{10}\sqcup G/C_5\) costs 23, has weights \((23,3,2,3)\) and pole baseline \(3P\). Directly from the table,
+\[
+\operatorname{reg}=4\chi_{G/A_4}+2\chi_{G/D_{10}}+3\chi_{G/C_5}-8\cdot1.
+\]
+Put \(A=\zeta_{L^{A_4}}\), \(D=\zeta_{L^{D_{10}}}\), \(C=\zeta_{L^{C_5}}\). The resulting identity is
+\[
+\zeta_L\,\zeta^8=A^4D^2C^3.
+\]
+In particular if the tested positive product ADC has no zeros in Re s>1/2, neither can \(\zeta_L\): the extra \(\zeta^8\) on the left has no pole there except at 1, so no separate RH assumption about ζ is needed. This observation applies to any similarly oriented denominator identity. The reverse direction follows by Aramata–Brauer.
+
+For minimality allow the trivial character free. Subtract a row's fourth coordinate from its first three, so the target is \((60,0,0)\). The rows of cost 5,6,10,15 all satisfy q_0=5q_1. The row of cost 20 can only be used alone under cost 23 and has q_2=2; cost 30 is out. The row of cost 12 has last pair \((-2,-2)\) and can be joined by at most one of the rows of cost 5,6,10. Their last pairs \((1,2),(1,-1),(2,1)\) are not proportional to it, so none of these pairs can produce the target. Repeated rows add nothing. This proves the 23-label minimum for this character-span criterion, not for arbitrary analytic tests.
+
+## Safe sparsification without asserting quotient holomorphy
+
+Subtract two trivial labels virtually. The reduced weights are
+\[
+(21,1,0,1)
+\]
+and the new baseline is \(P\). The exact one-sided criterion is the eventual bound, at good positive-weight primes P,
+\[
+\sum_{p\le P,\ {\rm good}} w(\operatorname{Frob}_p)\log p
+\ge P-O_L(\sqrt P\log^2(2P)).
+\]
+Chebotarev gives density 2/3 for the retained primes. Their weights are already determined by the factorization of the degree-five polynomial: the good cycle types are \(1^5,\,2^21,\,31^2,\,5\).
+
+The zeta quotient is \(Q=ADC/\zeta^2\). We do **not** need to know this quotient is entire. The same next-knot interpolation as in Shannon's one-sided criterion extends the lower bound to all large X. The smoothed Mellin integral of the centered raw Chebyshev sum (here using one factor \(1/s\), not the triangular \(1/(s(s+1))\) filter) is \(-Q'/sQ-1/(s-1)\) up to a function holomorphic on Re s>1/2 from prime powers, bad primes, and any finite starting interval. Add \(O_L(\sqrt X\log^2(2X))\) with a positive constant to make the integrand nonnegative eventually. Its Mellin transform is holomorphic on Re s>1/2. At a real point in this region other than 1, any pole of \(-Q'/sQ\) has negative residue because ζ has no real zero there and the numerator has no poles. At 1 the pole for the single net mean cancels. Thus the abscissa of nonnegative-integrand convergence cannot exceed 1/2 by Landau's lemma: a real pole at that abscissa would have to have nonnegative residue (indeed the integral is nonnegative to its right). Therefore Q has neither zeros nor poles in the open right half-strip.
+
+At any candidate zero \(\rho\) there, let \(m_A,m_D,m_C,m_\zeta,m_L\) be the respective zero multiplicities, with zero allowed. Nonvanishing of Q implies \(m_A+m_D+m_C=2m_\zeta\). But the exact relation gives
+\[
+m_L+8m_\zeta=4m_A+2m_D+3m_C\le4(m_A+m_D+m_C)=8m_\zeta.
+\]
+So \(m_L=0\). Reflection gives RH. Conversely, RH for L passes to the intermediate fields and ζ by Aramata–Brauer, and their fixed-field explicit formulas give the sparse lower bound. The small polynomial factor at 1 is treated by the stated baseline. Thus the virtual subtraction is licensed by a signed Mellin argument plus a multiplicity inequality, not by assuming an unproved Artin holomorphy statement. More generally a relation \(\zeta_L^d\zeta^t=\prod_i Z_i^{c_i}\) with \(c_i\ge0\) and an observed quotient \(\prod_i Z_i/\zeta^k\) can rule out an off-line ζ zero whenever \(k\max c_i<d+t\), since \(m_L\ge m_\zeta\) by Aramata–Brauer.
