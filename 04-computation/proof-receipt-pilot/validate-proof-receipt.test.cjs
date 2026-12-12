@@ -4,8 +4,8 @@ const fs=require('node:fs');
 const path=require('node:path');
 const { validate,run }=require('./validate-proof-receipt.cjs');
 const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,name),'utf8'));
-const cone=read('erdos-592-isolated-shift-cone.json');
-const pending=read('erdos-584-external-pending.json');
+const cone=read('examples/erdos-592-isolated-shift-cone.json');
+const pending=read('examples/erdos-584-external-pending.json');
 assert.deepEqual(validate(cone),[]);
 assert.deepEqual(validate(pending),[]);
 const reject=(mutate,pattern)=>{
