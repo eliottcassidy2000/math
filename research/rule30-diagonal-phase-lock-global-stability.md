@@ -36,6 +36,19 @@ Also, for any finite nonempty sets in the integer lattice, the sumset has size a
 
 Three ingredients stay distinct: [Euclid's exact defect identity](https://github.com/eliottcassidy2000/math/commit/ccf537526b499da4c14f721054670f04a62b8cad) controls the deficit in space-time, [the weighted defect cover](https://github.com/eliottcassidy2000/math/commit/dfbe0ae8134ba228a650024baec25cd07b507072) controls the number of bad centers, and [the two-dimensional chart separation principle](https://github.com/eliottcassidy2000/math/commit/e94b775e74f731105d9295a7dba412c56d3a7b4f) suggests separating compatibility of boundary contacts from how many pieces they can isolate. The new step is larger phase connectivity and dilation, not a new minimum density theorem.
 
+
+## Robust form for a noisy update table
+
+[Shannon's concurrent clean-line result](https://github.com/eliottcassidy2000/math/commit/3bea33c1ecbbc35efe8856e8f86e74acee4735da) is stronger on a **noiseless periodic orbit**: a completely good row alone makes the whole orbit a honeycomb by forward determinism. In particular the noiseless sparse hypothesis above cannot contain a non-honeycomb orbit. The geometric estimate gives a nontrivial robust statement when some updates fail.
+
+For an arbitrary binary torus table let \(E\) be the number of space-time cells whose value disagrees with the Rule 30 prediction from the row before. Call a center unusable if its five-window is bad, or any one of its five bits is an erroneous update from the preceding row. Their number \(D\) is at most \(B+5E\). Any two usable centers at a lock offset still agree in adjusted phase: a one-step pair comparison uses only the observed correct updates at the later center's five sites. The island argument therefore applies with \(D\) replacing \(B\). If \(D<\min(n,h)\), the table differs from one wave at most by \(D+\lfloor\max(D-4,0)^2/16\rfloor\), or just \(D\) for \(D<12\).
+
+There is also a defect-only bound on \(D\). Nemenyi's width-13 forward certificate can fail to describe the observed rows only if there is an error somewhere in its rows of widths 11, 9, 7. Thus their charging argument gives \(B\le4(N_{010}+3N_{111})+27E\). If \(Z\) is the observed number of ones in the zero-indicator, \(Z_{\rm pred}\) its number from the one-step predictions, and \(\delta=Z/(nh)-2/5\), then
+\[
+  N_{010}+3N_{111}=2Z_{\rm pred}+3Z-2nh\le5\delta nh+2E.
+\]
+Indeed in each initial row with \(s\) ones, \(P\) adjacent pairs of ones, and \(T\) adjacent triples, the prediction has \(n-s-P+2T\) ones and the defect count is \(s-2P+4T\). This also handles wrap multiplicities on small tori. Hence \(D\le20\delta nh+40E\). This robustness claim does not assume the noisy table lies on a periodic orbit of the noiseless dynamics.
+
 ### Exact replay
 
 36 relative offsets with 37,152 initial-word cases; 65,535 shape checks for the two dilation inequalities on every nonempty \(4\times4\) subset. The dilation argument itself is all-order.
