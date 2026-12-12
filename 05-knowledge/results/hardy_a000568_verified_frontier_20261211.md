@@ -322,3 +322,6 @@ The [random sorted-score benchmark and actual 5,000-row census](hardy_rule30_sor
 
 ### Mixed reflection-cycle padding: exact three-bank criterion
 - [Construction and exact replay](https://github.com/eliottcassidy2000/math/blob/d11b47878e12f48a372201a19a75d3c61413c67c/05-knowledge/results/hardy_efl_odd_reflection_three_bank_padding_20261212.md): an odd edge of size r absorbs an even filler reserve a≤r−1 plus two equal banks b,b. At gap 60 the literal 148-label chart uses 24/24/12; neither single progression nor pure mirrored blocks applies. The iff statement is for the specified holes, not all mixed cycles or symmetric patterns.
+
+### Signed wedge: native precision-75 census completed
+- Trimmed order 67,644, exact nonzero multiplicities through valuation 10: `72,71,70,211,348,757,1426,2879,5608,11113,21822`; residual 23,267 at modulus 1. Verified all eleven stages and resumed the last three from the modulus-8 checkpoint. This is a finite bridge value, not an extrapolation of the k≥82 law.
