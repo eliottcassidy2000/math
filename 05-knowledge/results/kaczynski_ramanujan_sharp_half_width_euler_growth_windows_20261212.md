@@ -1,6 +1,6 @@
 # Half-width Euler coefficient windows detect every off-circle Satake packet
 
-This sharpens [the reciprocal (n−1)-window test](https://github.com/eliottcassidy2000/abstract-structures/commit/23b0c15bdc95d152ff7d05e8bdaf3cefac3f3c62) at late scales. Unlike the [half-width power-trace test](./kaczynski_ramanujan_satake_half_moment_certificates_20261212.md), the probes here are *consecutive raw local Euler coefficients*, not power traces at selected multiples. No generalized Ramanujan claim follows without an estimate on actual automorphic packets.
+This gives a coefficientwise normalized version of [Gauss's concurrent half-width contour bound](https://github.com/eliottcassidy2000/math/commit/8cbc1cde040cd9d8040f667fc5e5418da4618c72), together with a fixed-parameter sharp example in odd rank five. It sharpens [the reciprocal (n−1)-window test](https://github.com/eliottcassidy2000/abstract-structures/commit/23b0c15bdc95d152ff7d05e8bdaf3cefac3f3c62) at late scales. Unlike the [half-width power-trace test](./kaczynski_ramanujan_satake_half_moment_certificates_20261212.md), the probes here are *consecutive raw local Euler coefficients*, not power traces at selected multiples. No generalized Ramanujan claim follows without an estimate on actual automorphic packets.
 
 Let α_i be n nonzero numbers invariant as a multiset under α↦1/conj(α), with R=max|α_i|>1. Define h_k by H(z)=∑ h_k z^k=∏(1−α_i z)^(-1). There are m≤floor(n/2) outer nodes, counted with multiplicity, selected by a radial cut depending on the packet, such that for every sufficiently large k
 
@@ -26,6 +26,22 @@ because ρ/g≤2nR/(R−1) and ρ/R≤1−(R−1)/(2nR).
 
 ## Sharpness and next test
 
-In rank 2m take the two reciprocal-radius regular m-gons of [Euler's spherical complementary-series packet](https://github.com/eliottcassidy2000/abstract-structures/commit/f61960cbbc0736835fdb1539ce7b520a08d1627a). Then H(z)=1/((1−R^m z^m)(1−R^(-m)z^m)); there are infinitely many runs of m−1 consecutive zero coefficients. Odd-rank optimal width is not claimed. The proof uses a radial cut with a tail error; it does not replace the earlier (n−1) test at early k.
+In rank 2m take the two reciprocal-radius regular m-gons of [Euler's spherical complementary-series packet](https://github.com/eliottcassidy2000/abstract-structures/commit/f61960cbbc0736835fdb1539ce7b520a08d1627a). Then H(z)=1/((1−R^m z^m)(1−R^(-m)z^m)); there are infinitely many runs of m−1 consecutive zero coefficients. An odd-rank sharp case is proved below; higher odd ranks are not covered by this example. The proof uses a radial cut with a tail error; it does not replace the earlier (n−1) test at early k.
 
 Three archive connections: [finite remote Artin tests](https://github.com/eliottcassidy2000/math/commit/14009b3014069b2bd832883dc5d888a14587d418) turn a sample budget into a precise time window without proving global prime cancellation; [Habiro scalar null-sequences](https://github.com/eliottcassidy2000/math/commit/325c23f20e73b4fd14b02be1a33b583ed81af8bd) show why many valid finite cuts need not glue to one analytic point; [dyadic hexagonal tags](https://github.com/eliottcassidy2000/math/commit/66aec3f200c3515969d0c478c6af17f1547d8aff) give a separate exact cyclotomic example of a thin sampling panel missing whole modes.
+
+## Fixed-packet sharpness in odd rank five
+
+Let x be the unique root in (0,1) of x+x³=1, set R=1/x, and take the five nodes
+
+    R exp(±iπ/3),   R^(-1) exp(±iπ/3),   1.
+
+They are reciprocal-conjugate with determinant one. For a=R exp(iπ/3), let C be the coefficient of (1−az)^(-1) in the simple partial fractions of H. Put w=exp(−iπ/3). At z=1/a the other four factors give
+
+    C^(-1) = (1−x²)(1−w²)(1−x²w²)(1−xw).
+
+The real part of the last three factors' product is (3/2)(1−x−x³), by ordinary multiplication of their real and imaginary parts. Thus C is nonzero and purely imaginary. Since the polynomial is real, the other radius-R pole has coefficient conj(C). For k divisible by 3, exp(ikπ/3) is real, and the entire radius-R contribution 2 R^k Re(C exp(ikπ/3)) vanishes **exactly**. The surviving radius-one and radius-R^(-1) terms are uniformly bounded. So one raw Euler coefficient on an infinite arithmetic progression cannot detect escape in rank five, even at a fixed R. The width two given by the theorem is therefore optimal in this odd rank.
+
+Moreover x>1/√3, since (1/√3)+(1/√3)^3<1, so 1<R<√q for residue size q≥3. Write R=q^s with 0<s<1/2. As in [Euler's complementary-series construction](https://github.com/eliottcassidy2000/abstract-structures/commit/f61960cbbc0736835fdb1539ce7b520a08d1627a), induce the two rank-two unitary complementary pairs with unramified character phases exp(±iπ/3), and the trivial GL_1 character. The unramified principal-series ratios have real exponents in (−1,1), so the spherical induced representation is irreducible and unitary. This is an actual local example, not a global cuspidal one.
+
+Notice the different mechanisms: in even rank the blind coefficients vanish by root-of-unity support alone; in rank five the added unit root changes the residue phase, and one has to tune the radius to align the two outer-pole residues before sampling the clock.
