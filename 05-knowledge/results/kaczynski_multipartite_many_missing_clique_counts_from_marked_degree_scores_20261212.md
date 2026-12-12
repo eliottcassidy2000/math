@@ -83,3 +83,12 @@ for(let k=2;k<=7;k++)for(let n=k;n<=20;n++){
 }
 console.log({cases,nonconsecutive});
 ```
+
+
+## Sparse moments can replace the low clique-count run
+
+The reconstruction only needs the common total and **any q−1 distinct positive real power-sum exponents other than 1**, not necessarily the consecutive powers 2,...,q. They replace the clique counts e_2,...,e_q. For an exponent lambda, the two integrations above imply integral(t^(lambda−2) F(t))=0; the boundary terms vanish because all part weights are positive and F has compact support inside (0,infinity).
+
+Distinct real powers on (0,infinity) form an extended Chebyshev system. Set t=exp(u); after dividing an exponential sum by its first exponential, differentiate to remove its constant term and apply Rolle with multiplicity. Induction gives at most k−1 zeros for a nontrivial linear combination of k distinct powers. If F had j<=q−2 changes of sign, use any j+1 of the reported power kernels and choose a nonzero linear combination vanishing at those j transition points. There is such a combination by linear algebra; the zero bound makes these its only zeros, all simple. It therefore has the sign of F up to one global factor, contradicting orthogonality. This permits irregular moment ladders and gives the same uniqueness and repeated-root scope.
+
+The local sharpness also transfers. With only q−2 of those powers, add the common total and the s+1 cut sums including the proposed extra degree reading. A gradient dependence says a linear combination of a constant and q−2 distinct powers x^(lambda−1) is constant separately on each of the s+2 rank blocks. Its derivative would have at least q−2 distinct zeros by Rolle, but the derivative has only q−2 distinct power terms and can have at most q−3 zeros unless it vanishes identically. The step coefficients then vanish as before. For q=2 the gradient combination is already constant. Thus dropping one reported power leaves the same local freedom for an unreported score.
