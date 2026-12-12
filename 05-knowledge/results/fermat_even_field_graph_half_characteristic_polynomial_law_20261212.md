@@ -42,6 +42,10 @@ For any fixed finite set of irreducibles, the multiplicities converge jointly to
 
 Indeed the full series has its nearest pole at u=1/q, simple. Removing finitely many local factors multiplies it by a function analytic on a disk larger than 1/q; the coefficient ratio tends to the value of the multiplier at 1/q. Prescribing r also contributes u^(dr)/P_r. The field and the specified irreducibles are held fixed in this limit.
 
+### Coupling to a uniform polynomial
+
+[Littlewood independently obtained the binary correction sampler](https://github.com/eliottcassidy2000/math/commit/d8bf41291ebb9d08e82ceb9077aeb3feab61a40d). Over any even q, for every j≥1 independently draw a geometric degree D_j with Pr(D_j=k)=(1-q^(-2j))q^(-2jk), then choose a uniform monic polynomial of that degree. Condition the sum D to be at most m, multiply these correction polynomials, and fill the remaining degree m-D with a uniform monic factor. Grouping factors by closed points gives exactly the displayed law. The conditioning probability is P_infty(q²)/P_m(q²), from the generating product, and the conditional probability of D=0 is P_m(q²). Thus total variation from a uniform monic polynomial is at most 1-P_m(q²), in particular less than 1/(q²−1) for finite m. The exact probability that h itself is irreducible for m≥1 is I_q(m) q^(-m) P_(m−1)(q²), where I_q(m) is the number of monic irreducibles of degree m. In particular it is asymptotic to P_infty(q²)/m at fixed q.
+
 ## Literal replay
 
 In the determinant permutation sum, a cycle of length at least three cancels with its reverse (reverse the cycle containing the least eligible label). What remains are disjoint transpositions and fixed points, so the coefficients of h are the matching sums with weights A_ij, not their squares. The replay enumerates all graph colorings for F2 through order six and F4/F8 through order four, factors each half-polynomial and compares exact integer counts.
