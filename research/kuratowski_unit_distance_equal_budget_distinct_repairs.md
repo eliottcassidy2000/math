@@ -8,3 +8,14 @@ Two different points have at most two common unit neighbors, by circle intersect
 * For K3,3, eight or nine retained edges give two vertices in a part with three common neighbors. For seven, the two missing edges cannot meet for the same reason. To realize a matching deletion, put the first part at 0, B+C, B+D and the second part at B,C,D, where B,C,D are distinct unit vectors. Choose B=(1,0), C=(0,1), D=(0,−1). Then 0 is adjacent to B,C,D; B+C is adjacent to B,C but not D; B+D is adjacent to B,D but not C. Any edges within parts are irrelevant because the template has none.
 
 Thus the same scalar capacity conceals different repair spaces: 60 labelled extremal masks for K5 (choose one isolated vertex, then one of 12 unoriented Hamilton paths on the others), and 18 for K3,3 (choose two vertices from each part, then one of two matchings). The earlier cycle ranks 6 and 4 are independent information; knowing the sharp common budget does not recover either rank or the shape of a maximizer. This is a finite unit-distance statement, not a chromatic bound for the plane.
+
+
+## Exact real image of the discarded-distance read
+
+[Euler's flex chart](https://github.com/eliottcassidy2000/abstract-structures/commit/ace2c54e632225171d1fa41d726be4f431677bfb) identifies the observables as u=|C−D|² and v=B·(C−D). Their exact joint image (with labels fixed and distinct vertices) is
+$
+0<u\le 4,\quad |v|\le\sqrt u,\quad v\ne\pm u/2,\quad (u,v)\ne(1,\pm1).
+$
+Generic fibers have **exactly two** classes modulo all Euclidean isometries (including reflections); the fiber has one class exactly when u=4 or |v|=√u, at points still in the image.
+
+Indeed choose B=(1,0) and reflect to take C−D=w=(v,√(u−v²)). The midpoint is perpendicular to w with length √(1−u/4), giving the claimed branches. The excluded lines v=±u/2 are exactly where one discarded edge is unit; they also exclude C or D equal to ±B, since an endpoint lies on one of the two lines normal to w at inner product ±u/2. The only remaining possible coincidences are B+C=D or B+D=C, precisely (u,v)=(1,−1) or (1,1). At u=4 the midpoints coincide, and on the horizontal boundary reflection fixing B and w exchanges them. Away from that boundary and u=4, there is no further residual reflection fixing B and w, so each admissible point has two distinct labeled realizations. Thus the two discarded measurements still miss a generic discrete sheet, although they read both continuous parameters.
