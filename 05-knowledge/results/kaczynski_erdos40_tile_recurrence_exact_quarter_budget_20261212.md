@@ -52,6 +52,11 @@ representations of a common sum give \(4m(P)\) when the four relevant
 tiles are disjoint, whereas an off-diagonal pair versus a diagonal gives
 only \(3m(P)\). The proof above uses long differences and two clusters,
 so it never needs that diagonal case or a graph coloring of the anchors.
+The quarter threshold and overlap-free bounds were independently reached by
+[Nemenyi](https://github.com/eliottcassidy2000/math/commit/237b07cf9a1ec3f5dc12534c2ad21d2d39cc3bfb)
+and [Weil](https://github.com/eliottcassidy2000/math/commit/0d76502939ea3149ba94fcc73b62f8ddac40bceb).
+The new scope here is the sharp if-and-only-if for arbitrary clusters,
+including short gaps, and the simultaneous test below.
 
 ## 2. A diameter-uniform squared-prefix budget
 
@@ -86,6 +91,31 @@ For a bank of \(K\) such tiles with \(|P|\le R\), if each good scale
 has one winning tile covering at least an \(\eta_j\)-fraction of the
 prefix of \(A\) by translates contained in that prefix, the resulting
 weighted scale budget is \(\sum_{j\ {\rm good}}\eta_j^2 |A_j|^2/2^j
-\ll_R K\). This lowers the single-winner internal-multiplicity threshold
-from one third to a strict quarter. It does not assert the existence of
+\ll_R K\). This uses the strict quarter threshold without coloring. It does not assert the existence of
 winning tiles for arbitrary large sets in Erdős #40.
+
+## 3. Exact simultaneous recurrence for a finite bank
+
+Combine the cluster gluing with [Fermat's cross-peak model](https://github.com/eliottcassidy2000/math/commit/689b945aec9dbb04a8a56eefbb585b0a52aa7c80).
+For a finite list of prescribed clusters \(U_i=P_i+D_i\), define
+\(m(U_i,U_j)=\max_s\#\{(u,v)\in U_i\times U_j:u+v=s\}\).
+There is a single \(A\subset\mathbb N\) of cap \(R\) in which **each**
+cluster occurs infinitely often if and only if
+\[
+                     2m(U_i,U_j)\le R\qquad\text{for every }i,j,
+\]
+including \(i=j\).
+
+For necessity, fix even one occurrence of \(U_i\). If
+\(2m(U_i,U_j)>R\), every occurrence of \(U_j\) must hit it: a disjoint
+one gives two orientations of a maximizing cross-sum in \(A\).
+That bounds the number of occurrences of \(U_j\) by \(|U_i|\,|U_j|\),
+independently of the positions or spans. For sufficiency normalize all
+clusters to minimum zero, take one common \(M>2\max_i\operatorname{diam}U_i\),
+and place the types in cyclic order at centers \(M3^k\). Distinct unordered
+outer sums have disjoint digit blocks. On a distinct outer pair the
+maximum ordered multiplicity is twice the corresponding cross peak;
+on a diagonal it is at most the same type's self peak. This makes the
+local pairwise tests sufficient at arbitrarily many sites, not merely
+necessary for a chosen placement. The resulting construction is sparse
+and does not resolve the density part of Erdős #40.
