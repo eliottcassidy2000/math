@@ -76,3 +76,18 @@ while(n>1){let b=n%2;odd+=b;n=b?(3*n+1)/2:n/2;m++;full+=1+b;peak=Math.max(peak,n
 if(m!==70||odd!==41||peak!==9232||drop!==59||full!==111)throw Error([m,odd,peak,drop,full]);
 
 ``` 
+
+## Comparing the actual inverse branch with its affine field lift
+
+The odd predecessors of 41 are the positive integers (41·2^k−1)/3 with k odd. Starting at k=1 gives 27; increasing k by two gives U(n)=4n+1. The period of U on Z/3^r is exactly 3^r at **every** address, not just at 27. Indeed
+```
+U^j(n)−n = (3n+1)(4^j−1)/3,
+v_3(U^j(n)−n)=v_3(j).
+```
+Thus the inverse branch gives a literal C_27→C_9→C_3 tower. The phase map j↦U^j(27) is an isometry of the 3-adic address trees: the valuation of the difference of two phases is the valuation of their index difference.
+
+In the finite-field linearization set V(z)=(I+N)z+e_0, e_0=binom(theta,2). Here V³(z)=z+N²e_0=z+1, so every orbit has period nine: **three C_9's, not one C_27**. In general for a field linearization of length r a power of three, the polynomial identity
+```
+    1+(1+X)+⋯+(1+X)^(r−1) = X^(r−1)   over F3
+```
+shows that V^r is a nonzero one-trit translation. No period below 3r is possible because V has 3-power order and V^r is not the identity. The resulting field Moore clock consists of 3^r/(3r) copies of C_(3r), whereas the actual inverse affine branch is one C_(3^r). The first split is r=3, the 27-address case. The extra affine coordinate acts like a fourth slot in a Jordan chain, which is why the field clock goes from order 3 to 9 but does not reach 27. See the [inverse-branch and comparison-matrix companion](https://github.com/eliottcassidy2000/math/commit/a579ec3cc517e62d9434e9a25160ad2f9de0dbdf) for the separate Berggren and Smith-dictionary comparisons.
