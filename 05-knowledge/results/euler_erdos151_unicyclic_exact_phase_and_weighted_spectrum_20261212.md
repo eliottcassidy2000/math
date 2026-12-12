@@ -29,3 +29,9 @@ and (Z−ℓ)/sqrt((9/28)ℓ) converges to the standard Gaussian. Color compleme
 For the doubled-triangle budget in the same units, set r1=z^5 and y1=z^3 instead. Its exact mean is 4ℓ and its variance is (36/7)ℓ+O(ℓ²(5/7)^ℓ); the same Gaussian argument applies. In fact on a bare cycle the pair (red excess, doubled triangles) has a one-parameter transfer for each weighting, but their variance scales differ even though each direction still only chooses one of the same six words. For this second weighting T'=24, T''=132, determinant derivatives −56,−484 give lambda'=28, lambda''=148 and the stated variance.
 
 This does not count the index-nine palettes or solve unrestricted #151. It isolates the sign deciding whether the first phase layer exists and gives its entire red-budget polynomial when it does.
+
+### Two-axis second moment
+
+Keep separate variables for the number J of two-red shared directions and the number L of two-red leaf directions on a bare cycle. The same transfer now takes r1=z_1 and y1=z_2, so it is an exact bivariate count. The centered pair divided by sqrt(ℓ) tends to a centered normal with covariance matrix
+`[[3/16, -1/16], [-1/16, 29/112]]`.
+In direction (a,b), substituting z_1=e^(at), z_2=e^(bt), the dominant trace is 1+2e^(bt)+2e^(at)+e^((a+b)t), and the determinant is −e^(at)(2+3e^(bt)+2e^(2bt)). Differentiating the top eigenvalue gives the log-eigenvalue second derivative (3/16)a²−ab/8+(29/112)b². As before the eigenvalue gap bounds the remainder. This proves the joint limit via its characteristic function and gives Cov(J,L)=−ℓ/16+O(ℓ²(5/7)^ℓ): the two gauges are genuinely anticorrelated.
