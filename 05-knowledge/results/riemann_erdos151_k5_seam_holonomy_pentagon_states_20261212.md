@@ -38,9 +38,8 @@ Counting jointly over the 12 pentagons and conjugacy classes of sizes
 15 and 24 gives respectively 4 and 2. Individual cycle agreement does
 not imply joint agreement: the two involutions (12)(34) and (13)(24)
 each fix four states but generate a subgroup of order four, which
-cannot sit inside a group of order ten. This last example concerns
-marked permutations; it is not a claim that every monodromy list is
-realizable by subsets of one ambient graph.
+cannot sit inside a group of order ten. The construction below realizes this pair, and indeed any prescribed
+list of return permutations, by genuine ambient graphs.
 
 For application to an ambient graph with a cover by K5 pieces, require
 that all triangles lie in covered pieces and the occurrences of every
@@ -52,6 +51,55 @@ maximal clique, and gives the #151 bound. Without these incidence
 hypotheses the state calculation is still exact for the seam system,
 but does not by itself color an ambient graph. Failure of the test is
 not a counterexample to #151.
+
+## Every return occurs on a clean ambient graph, but a red-only witness survives
+
+Use 35 cyclic boards, each with five numbered slots and one replacement
+per step. Start with root labels 1,…,5 in their matching slots. For six
+rounds replace slots 1,…,5 in order with entirely fresh labels. In the
+seventh round replace slot s by root label π(s). The 35th move returns
+to the root board as an unordered set. A mark travels in its slot,
+so the return is exactly π. Define the simple ambient graph by
+co-occurrence of two labels in a board.
+
+Each label lives on one cyclic interval of board indices: a fresh label
+on five boards, and a root label on at most nine (its initial and final
+lives join across the seam). Two co-occurring labels therefore have a
+connected interval of common occurrences. Every clique is covered by
+a board: its intervals pairwise intersect one chosen interval I, so
+all of them lie in the enlargement of I by eight sites in either
+direction. This occupies at most 25 of the 35 sites. Cut the circle
+outside the enlargement and apply the Helly property for intervals
+on a line. In particular, all ambient triangles are covered and
+every maximal clique is a board. A finite replay of all 120 choices
+of π found 35 vertices, 140 edges and 210 covered triangles each;
+the interval proof supplies the coverage without a search.
+
+For several prescribed returns, build one such ring per return, sharing
+only the root K5. No clique uses nonroot labels from different rings,
+and edge occurrences transmit through the shared root if needed.
+This realizes any prescribed subgroup of S5 as the group of returns.
+
+Yet every one of these graphs has a triangle-free red graph meeting
+every maximal clique. Give the root labels two signs + and three
+signs −. The first slot-sign pattern has exactly two plus signs, as
+does the target pattern whose sign in slot s is that of label π(s).
+Convert one pattern to the other by adding a desired plus then removing
+an undesired plus, one flip per fresh-label round, usually requiring at
+most four of the available six rounds. Whenever a slot is refreshed,
+give its new label its current slot sign. Each intermediate board
+has two or three plus signs. The final round preserves signs because
+the correct root labels are returned to those slots. Repeat in each ring
+with the common root signs. The crossing edges of the resulting cut
+form a bipartite, hence triangle-free, red graph with a red edge in
+every board and hence every maximal clique.
+
+Thus even a loop with a transposition return, or two individually
+admissible loops with incompatible returns, yields actual graphs
+lacking the two-color Ramsey witness but still satisfying #151 via a
+red-only witness. This implements the distinction in
+[Kaczynski’s maximality gluing](https://github.com/eliottcassidy2000/math/blob/3132857bbd66960de14a6b957aa7371825515f09/05-knowledge/results/kaczynski_erdos151_unbounded_clique_sum_maximality_gluing_20261212.md)
+on cyclic overlaps rather than on a clique-sum tree.
 
 ## Marked comparisons
 - [Hadamard's tree rule](https://github.com/eliottcassidy2000/math/blob/8e651bb19922017e00b65ff7b6ca1b258481a338/05-knowledge/results/hadamard_erdos151_pentagon_clique_sum_selector_20261212.md):
@@ -67,6 +115,6 @@ not a counterexample to #151.
 
 The count 12 is the size of the color-state set; 24 is the number
 of possible five-cycle returns. These are different carriers, not an
-identification based on numerology. A next test is to realize nontrivial
-subgroups with triangle coverage and clean seam incidence, and to
-compare their stronger coloring obstruction with red-only #151 witnesses.
+identification based on numerology. A next test is whether a similarly broad red-only lift holds when labels
+cannot be assigned consistent vertex signs, so the red witness needs
+nonbipartite triangle-free structure rather than a single cut.
