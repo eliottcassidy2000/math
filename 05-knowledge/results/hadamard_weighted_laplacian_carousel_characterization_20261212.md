@@ -31,3 +31,9 @@ The opposite orientation follows by alternation. The four-face alternating sum o
 Choose a vertex v. Its m outneighbors form a transitive order a₁,…,a_m, and its m inneighbors form one b₁,…,b_m, both oriented forward. Regularity forces a_i to beat exactly i of the b's, and b_j to lose to exactly m−j+1 of the a's. These two margin vectors force the unique staircase contact matrix: the first column is all ones and the first row has no other one, so delete them and induct. Thus a_i beats b_j exactly when j≤i. The circular order v,a₁,…,a_m,b₁,…,b_m is precisely the carousel. The weighted determinant proves the forward implication.
 
 The proof makes the triangle-products an exact coboundary via the inverse skew matrix, rather than merely observing that their averaged or equal-weight readings happen to agree.
+
+## A single binary load witnesses failure
+
+Every noncarousel has an actual weight vector using just sizes 1 and 2, with at most three size-two slots. If B is nonregular, double one slot with indegree different from outdegree, keeping all other weights one. The linear trace changes.
+
+If B is regular, choose a triple S with unequal common predecessors and successors (one must exist by the proof above). Double exactly those three slots. To see that a single setting suffices, expand the cubic diagonal trace around the all-one weight. Its constant, linear, and quadratic differences vanish: the linear sums are equal by regularity, and the quadratic sums have the same coefficients by regularity and equal common-predecessor/common-successor counts for every pair. In the cubic part every repeated-index term also cancels for the same reasons. Thus the single special setting has third-trace discrepancy exactly 6 times the imbalance of S. Doubling only one or two slots cannot detect reversal in the first three traces of a regular B. This is a local certificate with genuine positive child sizes, not evaluation at absent children.
