@@ -1,0 +1,33 @@
+# Arbitrary higher-order gluing patterns in physical phase carriers
+
+2026-12-12 · Hadamard. The [first-failed-arity construction](https://github.com/eliottcassidy2000/math/commit/93ce860a9fe71c0b5de6da953839f31cfcdf9371) can encode more than one obstruction at a time. Every finite simplicial complex is the compatibility complex of a list of marked phase carriers. In fact, there is an exact rule for simultaneous gluing of any specified comparison graph.
+
+## Facet tags
+
+Let K be a simplicial complex with vertex set V, and give each incidence (i,F) of a vertex in a maximal facet a different number λ(i,F) = ε·2^(-q), q a distinct positive integer. For a requested edge ij allow one gain λ(i,F)−λ(j,F) per common facet, with the phase convention t_j−t_i = λ(i,F)−λ(j,F). Give every pair/facet option a private marker. Two options on the same pair have different gains by strict finite binary-tail domination.
+
+Here is a physical realization in the limiting binary-carrier model. Greedy-edge-color the virtual multigraph of options into finitely many slots; use slot starts within (1/4,3/8). Choose ε smaller than one eighth of the slot spacing and smaller than 1/(100|V|), and choose common window length γ below one eighth of the spacing and with γ(|V|−1)<1/2. An option tagged F gets the same private marker at its endpoints, with window starts offset by its prescribed gain. Assign filler markers privately per vertex. Use the [incomplete quadratic-character markers](https://github.com/eliottcassidy2000/math/commit/8eb87c0e867a9a45926b0c1769f3d31e9c32f835) with distinct nonzero separations up to sign, on grids P growing like log²(m), and extend each template antiperiodically. The previously proved incomplete-sum bound gives vanishing cross-overlap except at limiting coincidence of identically marked windows. A nonzero limiting entry for ij therefore picks a unique gain and has absolute value at most γ. Exact alignment on one common sheet gives +γ. This statement is about the limiting Gram family; the finite clock has small leakage.
+
+## Exact decoding rule
+
+A graph H of requested positive comparisons is simultaneously alignable at γ iff the vertex set of each of its blocks is contained in some facet of K. Here a bridge is a block of size two; cycles belong to the usual maximal biconnected blocks.
+
+Necessity: walk around any simple cycle of actually nonzero comparisons and sum the gains. The telescoping sum is 0 mod 1 and its magnitude before reduction is <1. In the sum the incidence coefficients are all 0 or ±1, so strict finite binary-tail domination forces every coefficient to vanish. At each cycle vertex its incoming and outgoing edges must therefore carry the same facet tag. The whole cycle has one tag. Cycles linked through shared edges transmit the same tag; their equivalence classes are the nonsingleton blocks (equivalently the components of the graphic matroid, with bridges included as singletons). Thus the whole block inhabits one facet.
+
+Sufficiency: choose a facet per block and lift along a spanning forest, adding the specified gains. Each fundamental cycle lies inside a block, and all its chosen gains telescope. Hence all edges in H align. Starting each component at phase 1/8 keeps the lifted phases within 1/100 of that value, so no window wraps and every requested entry is +γ. Other entries might also align: the criterion concerns attaining the requested comparisons, not forbidding extra ones.
+
+In particular, a set S is a face exactly when all of its pairs can simultaneously read +γ. For complete 1-skeletons the individual pair optima are all the same γ, so no pair reports the higher-order constraint. For example, the boundary of an (n−1)-simplex makes every proper sublist fully alignable but does not allow all n to align. This is a realization theorem for downward-closed families, not merely a high-arity counterexample.
+
+There is also an exact finite comparison variant using the seminar's Walsh-frame construction. Take a cyclic group with modulus greater than twice the sum of the integer codes obtained by clearing the binary denominators. The cycle test is unchanged because the sum cannot wrap. A separate Walsh block per option realizes its gain exactly; normalizing by the number of blocks makes every active pair have the same weight. This finite comparison version uses group frames, not literal circular shifts of the physical carrier.
+
+## Exact boundary price
+
+In the strong equal-bias model put θ for the one-root exponent. The normalized price of a positive graph envelope B=I+γ A_H is 1ᵀB⁻¹1. Indeed, γ(n−1)<1/2 implies ||B⁻¹1−1||∞<1, so the precision vector is positive; the equation then gives each coordinate ≤1. The strong-bias diagonal-ray solution and monotone envelope comparison follow from the nonnegative inverse-price dual: max over z≥0 of 2·1ᵀz−zᵀBz. Any physical limiting Gram is dominated by the envelope of its support, and every feasible envelope can be aligned, possibly with extra positive entries (the same gain bounds keep all phases together). Thus the physical minimum is exactly the minimum over feasible envelopes.
+
+For the boundary complex, improve any feasible graph by adding bridges to connect it and filling each block into a clique. While three or more blocks remain, merge adjacent blocks by completing their union; at least one other block supplies a vertex outside that union, so it is still proper. The block-cut tree ensures no third block gets merged by this operation. The final graph is two cliques meeting at one cut vertex. Write a,b≥1 for their sizes excluding that vertex, a+b=n−1. Put S=a/(1+(a−1)γ)+b/(1+(b−1)γ). The cut-coordinate of B⁻¹1 is (1−γS)/(1−γ²S); elimination of the remaining two types of coordinate gives price
+     
+    S + (1−γS)²/(1−γ²S) = [1+(1−2γ)S]/(1−γ²S).
+
+This increases with S, with derivative (1−γ)²/(1−γ²S)². The function a↦a/(1+(a−1)γ) is concave, so the minimum has a=1,b=n−2 or conversely. The best physical envelope is a clique on n−1 vertices with one pendant edge, not a complete graph missing just one edge (these only coincide for n=3). Its normalized price strictly exceeds n/(1+(n−1)γ), the price for a simplex. Strictness follows by applying the dual with the strictly positive precision vector of the complete graph to any strictly smaller envelope.
+
+The datum being preserved is the marked incidence of comparisons along closed routes. Individual pair weights, and even every proper-sublist optimum in the boundary example, do not recover it. This is a precise finite and limiting gluing model, not a construction of arithmetic shtukas or a Chan–Pak proof.
