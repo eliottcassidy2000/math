@@ -38,3 +38,15 @@ A=(−50,−38,−13,−7,24,33,51),  B=−A (sorted).
 The sum and the third and fifth moments of A are zero (direct integer check), so reflection also matches all even moments and completes degrees 1 through 6. The bridges are (−37,−20,0,20,37), and the common pair sums are (−88,−57,−20,20,57,88). The p7 difference A−B is 97772875200. This realizes the six pairs by a different mechanism from the binomial radii, and then realizes all their coarsenings.
 
 A replay should delete every subset of bridges, check exact block sums and moments, and confirm that the resulting positive compositions are all distinct. There are 2^(d−1) subsets (16 and 32 respectively). The argument uses no search bound on the coordinates.
+
+
+## Apply the bridge to archived ideal seeds through degree eleven
+
+The distinct-root examples on p. 87 of [Peter Borwein's Prouhet–Tarry–Escott chapter](https://www.math.ucla.edu/~pak/hidden/Courses/Borwein-TEP.pdf#page=3) make this an integer construction through degree 9 and also in degree 11 (not a claim for degree 10). In particular Euler's degree-six reflective seed above is already in Borwein's list. The further seeds used in the replay are:
+
+- d=7: ±{5,14,23,24} versus ±{2,16,21,25}.
+- d=8: (−98,−82,−58,−34,13,16,69,75,99) versus its negation, sorted.
+- d=9: ±{99,100,188,301,313} versus ±{71,131,180,307,308}.
+- d=11: ±{151,140,127,86,61,22} versus ±{148,146,121,94,47,35}.
+
+I checked the seed identities with exact integers and enumerated every deletion subset for degrees 5,6,7,8,9,11. The numbers of distinct active compositions were 16,32,64,128,256,1024, respectively. For instance the degree-eleven bridges are (−143,−124,−91,−56,−26,26,56,91,124,143). The replay verifies increasing lists after every deletion, all retained equal block sums, and that the sum of block lengths minus one is the claimed degree. The top unchecked power differs in each seed. Equal lower powers after deletion follow separately because each added or deleted value is common. These computations verify the concrete builds; the argument with alternating prefixes is the all-degree implication. Arbitrary interior singleton padding remains outside its scope.
