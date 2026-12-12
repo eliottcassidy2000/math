@@ -1,0 +1,23 @@
+# The exact ordinary Frobenius rank for the exceptional two-prime banks
+
+For distinct primes p,q≡3 mod 4 with gcd(p−1,q−1)=2, the least ordinary Frobenius rank of a collision from the two power reads p,q is exactly
+```
+2(p−1)(q−1).
+```
+In particular the first ordinary collision for {3,7} has rank 24, not any rank strictly between 12 and 24. This settles the two-axis case of the [ordinary threshold gap](https://github.com/eliottcassidy2000/math/commit/50e184f2ed124d534c7556b3583d56ceec5306ff). The upper bound is its stated ordinary construction. The argument is local; it neither settles exceptional banks with more axes nor constructs different global companions.
+
+## A packet of rank below 2φ(pq) would live in the cyclotomic field
+
+Let F=Q(μ_pq), G=G_p×G_q with G_p=(Z/p)^× and similarly for q. In the signed difference of two rational spectra, partition by root-of-unity ratios in μ_pq. Each packet is an integer array on the p-by-q additive grid with all coordinate-line sums zero. Choose a nonzero packet αμ_pq. Let E be the fixed field of its stabilizer, b=[E:Q], and H the image of that stabilizer in G. The [rational packet argument](https://github.com/eliottcassidy2000/each-problem/blob/0506d698d10a7ded0ff7ad3d20db3f8fe0ff68fe/deligne-companions/rational-prime-degree-exact-threshold.md) gives positive mass at least |H| per conjugate packet. Since b|H|=φ(pq)[E:E∩F], total rank below 2φ(pq) forces E⊂F.
+
+The kernel of the multiplier action in the finite affine action on this packet is a subgroup of the additive translation grid. If it were nontrivial, it would contain full translations along at least one axis (p and q are distinct). Then the array would be constant on that axis's lines; zero line sums over the integers would force the whole array to vanish. Thus this kernel is trivial. In particular Gal(Qbar/F), which lies in the packet stabilizer since E⊂F, fixes α. We chose α to be an actual support root, so α∈F and is an ordinary Weil number.
+
+## Inertia kills cross-translation, then a rectangle costs two copies
+
+Complex conjugation c=(-1,-1) cannot belong to H. Otherwise conjugation would keep α in its root-of-unity packet, forcing α and its conjugate to have the same valuations and hence every slope above the finite-field characteristic to be one half, not ordinary. The odd parts of p−1 and q−1 are coprime. Their 2-parts each have order two. A subgroup of G excluding c must therefore be a direct product H_p×H_q of subgroups on the separate axes: its odd-primary parts automatically split, and its 2-primary part is trivial or a single coordinate axis. Write u=|H_p|, v=|H_q|.
+
+There is a potential affine loophole here: an element with trivial multiplier on the p-coordinate could still translate that coordinate. That does **not** occur for ordinary packets. An element σ of H_q lies in inertia at every prime of F over q, since F is abelian and its q-axis is the inertia subgroup there. Pick such a prime at which α is a unit. If q differs from the finite-field characteristic, every such prime works. If q is the characteristic, a slope-zero prime exists because ordinarity gives slopes zero or one and complex conjugation interchanges them. Then σ(α)/α is a root of unity in μ_pq reducing to 1. Its μ_p part must be trivial by injectivity of prime-to-q torsion on reduction. Thus H_q causes no translation in the p-coordinate. The same argument rules out the other cross-translation. Each nontrivial own-axis group has a common fixed center because its affine maps commute with a nonidentity dilation. If an own-axis group is trivial, choose any center. With these centers each stabilizer orbit is a product of independent coordinate orbits, and off-center coordinate orbits have sizes u and v.
+
+Some nonzero entry has both coordinates off center: move off a center using the corresponding zero line sum, without changing the other coordinate. If necessary interchange signs. Its positive orbit is a whole rectangle of area uv. Sum the zero line laws over the rows of this rectangle and over its columns. Each forces at least uv negative mass, and the two negative regions are disjoint: their intersection is exactly the positive rectangle. Thus the packet has negative and positive mass at least 2uv=2|H|. Summing over conjugate packets gives rank at least 2b|H|≥2φ(pq), a contradiction to the assumed smaller rank. The known upper construction makes the result exact.
+
+No choice of complex root spacing, normalization of the row labels, or simplicial model enters the exclusion. The decisive input beyond the rational packet theorem is reduction at an ordinary unit prime, followed by charging two separate cancellation regions of a shared rectangle.
