@@ -1,0 +1,32 @@
+# Jeffries dice: use the physical layer bits as mask coordinates
+
+This simplifies [Kaczynski's all-arity address packing](https://github.com/eliottcassidy2000/math/blob/d881e6ea4706461721b33aa5ffdedb57f82b851e/05-knowledge/results/kaczynski_jeffries_all_arities_one_power_face_saving_20261212.md), built on the [Davis–Astra balance-and-switch proof](https://github.com/1337isnot1337/solved-conjectures/blob/830dca49cbc4ed0c1908702b8ac194e28962661e/results/jeffries-hypertournaments/proof.md). For every fixed r≥2, arbitrary simultaneous weak orders on every group of size 2 through r are realized with distinct consecutive labels, exact ties, and
+  F = O_r(n^(r−1) (log(n+2))^floor((r−1)/2))
+faces per die. In particular arity 4 costs O(n³ log n), instead of O(n³ log n log log n). Arity 3 retains O(n² log n). No claim of optimal face count.
+
+## A systematic bank, not two independent banks
+
+Let q=2^m be the first power of 2 above n, d=rm, k=r−1, and s=floor(k/2). Reserve one field point as a dummy; as in the address-packing proof, enumerate all B=q^(r−1) nonconstant coefficient addresses c of monic degree-r polynomials, setting the constant by f_c(dummy)=0. We need d mask bits: m for field values (A), (r−1)m for low addresses (C).
+
+Choose the usual binary strength-k odd-power columns, over a field of order O_r(d+1), using N≥2d columns (enlarge by a constant depending on r if needed). In detail, for distinct nonzero x use (x,x³,…,x^(2s−1)), with a constant one appended when k is odd; k=1 just uses the constant bit. Independence of every at most k columns follows by excluding odd dependence sets via the constant column entry when needed, then filling even powers by squaring until the Vandermonde rules out the dependence. Work in their span of dimension b≤s log_2(d+1)+O_r(1). Select b of the columns as a basis, leaving at least d further columns for the masks. Read the selected basis columns by a uniform linear functional; these b values are the binary digits of the integer e_bin. Each e_bin occurs once. Read the remaining d chosen columns by the *same* functional to get A and C. Thus every subset of at most k bits among (e_bin,A,C) is exactly uniform. All masks vanish at e_bin=0.
+
+One does not make the seed independent of every individual power of its index. Instead, reserve actual index bits at the same time as the mask columns and check only joint products the score can read. This is what eliminates the logarithmic redundancy of the second bank.
+
+## What a marked score can actually read
+
+Keep the position p=c XOR C, and keep the independent constant-size slot-permutation Prouhet bank from the earlier proof. Write e=e_bin+2^b e_slot and physical layer h=h_0+j(p+B e), j≥1. For each e, the map c↦p is a permutation of the addresses, so every layer is occupied once. For each polynomial, fix the slot assignments separately within its fibers and independently of the bits of e_bin; as in the preceding construction they can vary with the progression.
+
+Fix the polynomial c and the slot-template index, and consider h^a times the indicator that a particular player is last among t selected players, with a+t≤r. Expand h^a in the integer bits of p and e_bin. Each term depends on at most a address-mask and layer bits in total; the higher e_slot part is currently constant. The last-player indicator reads only the mask bits at the branching positions of the binary trie of the t selected field values, at most t−1. For tied values its slot comparison is fixed at this stage. Thus every weighted term observes at most a+t−1≤k bits of the one joint bank. Its exact average is unchanged if we replace all three bit sets by fully independent uniform bits. In this comparison distribution, the averaged weight is independent of c and of A (p is uniform under C). The constant-size slot Prouhet bank then equalizes its moments across slot permutations through degree r−2, so for t≥2 we may use a uniform independent slot permutation in the last-place average. For t=1 no equality of slot moments is needed, since the indicator is identically one. The values on the t chosen players under the uniform field shift are independent uniform: the t−1 differences are uniform by interpolation modulo constants. Hence the last-place weighted averages agree for all those players. Expanding the layer win-count product proves exact balance of every progression used in the construction.
+
+The available zero-mask rows are exactly what the switches need: at e_bin=0 both masks vanish and p=c, and every slot permutation still occurs amongst the e_slot rows. Choose slots and the signed progression layout as in the address-packing proof. The lower-game marked zero fiber is unchanged, as is the shared top-game packing into disjoint fibers; passing from one slot-order copy to another does not change any exterior predecessor set. The existing Möbius transfer therefore preserves the exact unit win offsets and independent ties. This changes only the balanced-layer bank; no new positioning hypothesis is imposed on its transfer pulses.
+
+Since the slot and progression multiplicities depend only on r, F=O_r(q^(r−1) 2^b), giving the bound above. The size 2^b is of optimal order among banks that insist on full k-wise independence on d items: all ±1 parity characters of degree at most s are mutually orthogonal when evaluated on such a bank. This gives at least sum_{j=0}^s binom(d,j) sample rows. That lower bound is only for the auxiliary full-independence requirement, not for Jeffries dice.
+
+## Exact moment replay for arity four
+
+For the GF(8) player field (polynomial x³+x+1), dummy 0, use on the mask side the strength-three columns 32+x (x=1,…,31). Take basis columns [33,34,35,36,40,48] and mask columns [37,38,39,41,42,43,44,45,46,47,49,50] (field mask first). I enumerated 512 polynomial addresses times 64 seeds for each of four selected menus. At a tie of size J for largest masked value, add 24/J per tied player for the slot-permutation average. The per-player totals for successive moment powers of p+512e_bin were:
+- menu (1,4), degree 0–2: 393216, 6442254336, 140731045969920;
+- menu (2,3,6), degree 0–1: 262144, 4294836224;
+- menus (1,3,4,7) and (2,4,5,7), degree 0: 196608 each.
+
+These are direct checks of the modified joint layer bank with ideal independent slot order (the constant-size moment bank implements that slot average), not a search over complete ranking prescriptions.
