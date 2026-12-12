@@ -2,6 +2,8 @@
 
 For the [18 height-six words extending the marked frozen row-85 anchor](https://github.com/eliottcassidy2000/math/commit/d2e06f765bda23179c813f21bb5ffa4423c87be0), **primes through 281 suffice for every word**, using one separate progression per word. At least one of the 18 words admits no wheel through 269, regardless of how many old phases can change. Thus the uniform cutoff, over arbitrary wheels for the fixed family, is one of **271, 277, 281**. This concerns the frozen 18 words, not all shifted row-85 words.
 
+**Update: 281 is exact.** [Euclid's subsequent integer certificate](https://github.com/eliottcassidy2000/math/commit/45247b6d58e75014e9cb431f4ca3fa606ad71cf0) rules out a 277-wheel for the word with wings 9 and 3299, with no fixed optional phases. Together with the 18 upper certificates below this closes the family cutoff. The separate lower certificate at 269 below remains a short check for a different word.
+
 Keeping the [anchor wheel](https://github.com/eliottcassidy2000/math/commit/6384ee6337f777335687e5667d1700c992203351) close is a different objective. The new wheels allow many changes. I found them by walking on admissible phase assignments: choose an uncovered site and try the prime-phase options covering it, penalizing newly uncovered sites and increasing weights on persistent misses. That heuristic discovers candidates; it proves nothing about nonexistence. The replay checks all 18 wheels literally without trusting the search.
 
 ## Upper and lower certificates
