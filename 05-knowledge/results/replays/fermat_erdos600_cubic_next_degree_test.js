@@ -200,7 +200,7 @@ const ps=Array.from({length:nY},(_,i)=>Array.from({length:nY-i},(_,j)=>[i,i+j]))
 const data=load("cubDegree5Rows"),bits=Array.from({length:n+1},(_,i)=>1n<<BigInt(i));
 function plus([a,b],[c,d]){return [((~(a|b))&c)|(a&(~(c|d)))|(b&d),((~(a|b))&d)|(b&(~(c|d)))|(a&c)];}
 const neg=([a,b])=>[b,a];
-const good=[], hist={}, bad=[];
+const good=[], hist={}, bad=[], compare={};
 for(const v of cs.first){
  const pairs=ps.map(([i,j])=>v[i]*v[j]%3),p=new Map();
  for(const d of data) {
@@ -216,12 +216,12 @@ for(const v of cs.first){
   }
   if(p.has(bits[n]))break;
  }
- if(!p.has(bits[n])){good.push(v);hist[p.size]=(hist[p.size]??0)+1;}
+ if(!p.has(bits[n])){let rq=0;const low=(1n<<BigInt(nQ))-1n;for(const j of p.keys())if(j&low)rq++; const k=p.size+':'+rq;compare[k]=(compare[k]??0)+1;good.push(v);hist[p.size]=(hist[p.size]??0)+1;}
  else bad.push(v);
 }
-const result={tested:cs.first.length,good:good.length,bad:bad.length,hist};
+const result={tested:cs.first.length,good:good.length,bad:bad.length,hist,compare};
 store("degree5Result",result);store("degree5Passed",good);text(result);
 
  const z=load("degree5Result");
- if(z.tested!==1120||z.bad!==0||z.hist[10]!==40||z.hist[14]!==1080)throw Error("wrong rank counts");
+ if(z.compare["10:10"]!==40||z.compare["14:14"]!==1080||z.tested!==1120||z.bad!==0||z.hist[10]!==40||z.hist[14]!==1080)throw Error("wrong rank counts");
 }
