@@ -20,7 +20,7 @@ Proof: on the same span-2 lattice, Stirling for a binomial, or a scalar exponent
 
 **Two consequences.** If r=o(sqrt(n)), the ratio is 1+o(1) uniformly. Summing over tuples gives relative equivalence of the two laws for H^r and the falling factorial (H)_r whenever the moment is nonzero. At r=O(sqrt(n)) the exact Gaussian penalty is the only extra term: the moment is its independently tilted counterpart times the expectation of that penalty under the canonical law biased by the named r-path tuple. One can sample that tuple by weighting every ordered path tuple by its canonical occurrence probability. This compares the moments on their own scale, not just on the ordinary event scale.
 
-For a transposition the remaining row sum is exactly a shifted binomial: w_j indicates whether its two outside comparisons disagree. A marked row is constrained only if both comparisons are prescribed; a row with one prescribed comparison stays canonically unbiased in w_j. If J_0 rows have both comparisons prescribed and b_0 of them demand disagreement, the exact factor over the unconditioned fair tuple probability, at r_0=(k−1)/2, is
+For a transposition the remaining row sum is exactly a shifted binomial: w_j indicates whether its two outside comparisons disagree. A marked row is constrained only if both comparisons are prescribed; a row with one prescribed comparison has the same tilted law of w_j as an unqueried row. If J_0 rows have both comparisons prescribed and b_0 of them demand disagreement, the exact factor over the unconditioned fair tuple probability, at r_0=(k−1)/2, is
 ```
 2^J_0 * (r_0)_(b_0) * (n−2−r_0)_(J_0−b_0) / (n−2)_(J_0).
 ```
