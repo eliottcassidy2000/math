@@ -32,6 +32,16 @@ The residue is 3 exactly when an odd number of the traversed boundaries take shi
 
 The exact geometric dictionary here is a triangular six-contact layer with a two-course seam, spaced by five in a tetrahedral integer carrier. It does not identify all three planar tilings with the five Platonic solids, give a Moore graph, or produce absolute shtuka descent.
 
+## Which optimal stacks can one cyclic tag clock encode?
+
+An independent [classification by Shannon](https://github.com/eliottcassidy2000/math/commit/d9a8cc42253f57faeef12b852396bbec74d735f7) gives the same two-course geometry. This gives a cyclic-quotient test in the spirit of [Euler's period obstruction](https://github.com/eliottcassidy2000/math/commit/78e08277af2d59722184ab7334d49feb76c446b9), but for cutoff eight.
+
+Suppose the primitive seam word has length m, with b occurrences of d1. The full period group is L plus the shift u over one primitive word. In coordinates (height, residue)=(y−z,x−2z modulo 6), the shift u is (5m,8m+3b). The period quotient is presented by the two relations (0,6) and (5m,8m+3b), so its Smith factors are g and 30m/g, where
+```
+g = gcd(6,5m,8m+3b).
+```
+Thus a single cyclic clock is possible **exactly when 3 does not divide m and either m is odd or b is odd**. Necessity follows because a cyclic tag map requires its kernel to lie inside the full period group, and the quotient by the full period group is then a quotient of a cyclic group. Equivalently a larger word period cannot undo a nonunit Smith factor. Sufficiency follows by projecting to the cyclic full period quotient: the m layer centers give disjoint images of their 20-site tetrahedra, by the separation already proved. The cyclic clock has minimum period 30m. The alternating word 01 is nonlattice but fits period 60; the words 001 and 0011 have noncyclic quotients and fit no single cyclic clock. An aperiodic stack cannot have such a clock either.
+
 ## Three archive draws
 
 - [Moore support through cyclic triangles](https://github.com/eliottcassidy2000/math/commit/7979773caf8c953dae9ed09ed99c9209392cdd0b): a marked local count can recover support even when the aggregate statistic cannot; here the entire halo pattern, not the count ten, exposes the seam.
