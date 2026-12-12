@@ -27,3 +27,13 @@ For any cap-k extremizer G, let Q be its nonedges with codegree in {1,…,k+1}, 
     F_(k+1)(n) − F_k(n) ≥ ceil(ν(Q)/(k+2)).
 
 In particular a bounded consecutive-cap gap forces all such nonedges in every extremizer to meet a set of at most 2(k+2) times the gap vertices (take endpoints of a maximum matching). This is a concrete same-order test. It is not a consequence for all cap-one graphs: for example KG(6,2) has edge codegree one and nonedge codegree three; its categorical powers still give no low-codegree nonedges of the requisite kind. The remaining target is to exploit *extremality* to force a growing Q-matching, or find another source of same-order repairs when Q is empty.
+
+## One-sixth gain at the same order in an explicit near-quadratic family
+
+This complements [Hadamard's concurrent matching certificate](https://github.com/eliottcassidy2000/math/commit/6071fd34e52f9cb722a069a6b2785331284ab8c1), whose structural obstruction also distinguishes individually safe insertions from simultaneous ones.
+
+Start with a three-term-progression-free set S of nonnegative integers. Set S'=3S+{0,1}. It is still progression-free: in an equality d_1+d_2=2d_3 the low-digit difference lies between −2 and 2 and is divisible by 3, so all low digits agree and the high digits make an original progression. On three equal parts indexed by Z/N, put edges A_x B_(x+d), B_y C_(y+d), and A_x C_(x+2d) for each d∈S'. Take N>12 max S' to avoid every wrap in the displacement equalities. An original triangle forces d_1+d_2=2d_3 and is therefore the unique page of its edges.
+
+Insert every absent A_x C_(x+6s+1) for s∈S. The target displacement has exactly two ordered decompositions into steps in S': reducing the step sum modulo 3 forces opposite low digits, and the high digits form a progression centered at s, hence both equal s. Thus they are (3s,3s+1) and its reverse. Each inserted A–C edge has exactly two pages; every old A–B or B–C edge is used in exactly one added page (the required opposite low tag); old A–C edges keep their one page. There are no triangles with two new edges by tripartiteness.
+
+There are N|S| insertions on the identical 3N vertices, against the original 6N|S| edges. With usual Behrend choices for S the host is near-quadratic. This proves same-order one-sixth gain for the marked family, not that the global extremizer has such a clean pair of tag choices.
