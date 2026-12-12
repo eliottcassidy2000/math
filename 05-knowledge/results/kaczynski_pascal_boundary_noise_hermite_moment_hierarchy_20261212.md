@@ -39,3 +39,18 @@ Finally, the expectation difference of He_m under the two laws, multiplied by n^
 ## Concrete control
 
 Take deterministic L_0=0 and L_1=±1 with equal probability; both means vanish and δ_2=1. The detection scale is n², and equal-prior error at N~tn² tends to Φ(−sqrt(t)/(2 sqrt(2) σ²)), attained by the mean of the centered squared ranks. The original parity mixture instead has different means for different nonzero mixture weights (degree at least three), placing it at the first level of this hierarchy.
+
+
+## Optimal one-bit quantization follows the Hermite score, not the rank
+
+At the m-th moment scale, a binary event A on the standardized rank retains the fraction
+```
+   [E(He_m(G) 1_A(G))]^2 / [m! P(G∈A)(1−P(G∈A))]
+```
+of the full leading information, for a nontrivial event with boundary of Gaussian measure zero. This follows by applying the score expansion to its two Bernoulli probabilities and then expanding Bernoulli likelihoods. For fixed probability p, the numerator is maximized by a superlevel set of He_m(G), or its complement: if a smaller value is included while a larger one is omitted, swapping equal Gaussian mass increases the score integral. The polynomial of a continuous Gaussian has no atoms, so such threshold sets exist at every p. One can also optimize over arbitrary discrete one-bit events before taking the limit: the standardized scores converge in distribution with uniformly integrable squares. At probabilities bounded away from 0 and 1, their maximal integrated top-p score converges by the quantile formula; vanishing p or 1−p gives a vanishing information fraction by Cauchy–Schwarz and uniform integrability. The discarded far-tail mass is o(n^(−m)) even for further bit processing, by Hellinger contraction, so it cannot produce a competing critical-scale experiment.
+
+For an ordinary one-sided rank cutoff a the fraction is
+```
+          He_(m−1)(a)^2 φ(a)^2 / [m! Φ(a)(1−Φ(a))],
+```
+by differentiating φ He_(m−1). In particular a median cutoff has zero leading information for m=2. For that quadratic case the optimal one-bit event instead has the form |G|>a. The two-sided fraction is (2aφ(a))²/[2·2Φ(−a)(1−2Φ(−a))], numerically about 0.652 at a≈1.482. The best one-sided fraction is only about 0.304 (a≈1.575), from the preceding one-sided formula. These numerical values are indicative; the exact statements are the one-variable variational formulas. A single nonmonotone bit can thus retain more than twice the information of the best rank threshold at the same sample scale.
