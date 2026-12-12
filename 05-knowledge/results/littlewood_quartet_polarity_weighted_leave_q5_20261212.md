@@ -82,3 +82,69 @@ const res=decide(t,r,69);
 console.log(res); // target 69, ans false, aborted false, calls 810060
 if(res.ans||res.aborted)throw Error("69 not excluded");
 ```
+
+## Follow-up: exact fractional optimum and a 40-comparison integral leave
+
+The fractional upper bound **70.5** is attained. Give the five guard types A through E total weights (15, 30, 7.5, 15, 3), spread uniformly within each type. Each type is invariant under the reflections, and each comparison class is a reflection orbit, so the load is constant within each comparison class. Multiplying by the incidence rows above gives total class loads (60, 45, 60, 60, 30, 60, 30, 7.5), each at most its class size. This matches the upper certificate.
+
+For the integral bound, take a, b, c, d, e to be the selected counts of the five types. If b is zero, the class capacities give a+d<=30, 2c+d<=60, and a+5e<=30. Hence the total is at most 36+(4/5)a+d/2 <= 51+(3/10)a <=60. Thus for a 68-guard packing there must be a type-B guard. The reflections act transitively on all 120 of them, so one fixed literal guard may be required without loss. The same weighted branching, now with a 50-weight leave budget and that fixed guard, excludes 68 after exactly 5,567,882 nodes. Therefore the actual integral leave is at least **40**; attainability is not asserted.
+
+Append the following to the earlier replay (it uses its `t` and `r`).
+```js
+function transitiveB(t,r){
+ const {n,edges,H}=t,q=5,V=[];
+ for(let a=0;a<q;a++)for(let b=0;b<q;b++)V.push([1,a,b]);
+ for(let a=0;a<q;a++)V.push([0,1,a]);V.push([0,0,1]);
+ const mod=x=>(x%q+q)%q, d=(u,v)=>mod(u.reduce((s,x,i)=>s+x*v[i],0));
+ const inv=[0,1,3,2,4], id=new Map(V.map((v,i)=>[v.join(),i]));
+ const G=V.filter(v=>d(v,v)).map(v=>V.map(w=>{
+  const h=mod(2*d(v,w)*inv[d(v,v)]),x=w.map((z,j)=>mod(z-h*v[j]));
+  return id.get(x.map(z=>mod(z*inv[x.find(Boolean)])).join());
+ }));
+ const ix=new Map(edges.map(([a,b],i)=>[a*n+b,i]));
+ const hx=new Map(H.map((e,i)=>[e.join(),i]));
+ const B=H.map((e,i)=>[e,i]).filter(([e])=>{
+  const s=Array(8).fill(0);for(const j of e)s[r.orb[j]]++;
+  return s.join()==="1,1,0,1,1,1,0,0";
+ }).map(([,i])=>i);
+ const orbit=new Set([B[0]]), Bset=new Set(B);
+ for(const i of orbit)for(const g of G){
+  const E=H[i].map(x=>{const [a,b]=edges[x].map(y=>g[y]);return ix.get(Math.min(a,b)*n+Math.max(a,b));}).sort((a,b)=>a-b);
+  const j=hx.get(E.join());if(!Bset.has(j))throw Error("not type B");orbit.add(j);
+ }
+ if(orbit.size!==120||B.length!==120||B[0]!==1)throw Error("orbit check");
+ return B[0];
+}
+function fixedSearch(t,r,target,fix){
+ const {H,I}=t,n=I.length,w=r.orb.map(o=>[3,0,5,10,7,0,4,0][o]);
+ const done=new Uint8Array(n),deg=Int32Array.from(I.map(x=>x.length)),bad=new Uint8Array(H.length),stack=[];
+ let nodes=0;
+ function mark(i,delta) {
+  done[i]+=delta;
+  for(const h of I[i]){const old=bad[h];bad[h]+=delta;
+   if(!old||!bad[h])for(const v of H[h])deg[v]-=delta;
+  }
+ }
+ function go(budget){
+  if(++nodes>6e6)throw Error("cutoff");
+  if(stack.length===target)return true;
+  let i=-1,score=Infinity,spare=budget;
+  for(let j=0;j<n;j++)if(w[j]&&!done[j]&&!deg[j]){spare-=w[j];if(spare<0)return false;}
+  for(let j=0;j<n;j++)if(w[j]&&!done[j]&&deg[j]){
+   const s=100*deg[j]+50*(w[j]<=spare)-w[j];if(s<score){score=s;i=j;}
+  }
+  if(i<0)return false;
+  for(const h of I[i])if(!bad[h]){
+   for(const j of H[h])mark(j,1);stack.push(h);if(go(budget))return true;
+   stack.pop();for(const j of H[h])mark(j,-1);
+  }
+  if(w[i]<=spare){mark(i,1);if(go(budget-w[i]))return true;mark(i,-1);}
+  return false;
+ }
+ for(const j of H[fix])mark(j,1);stack.push(fix);
+ return {yes:go(1410-20*target),nodes,stack};
+}
+const stronger=fixedSearch(t,r,68,transitiveB(t,r));
+if(stronger.yes||stronger.nodes!==5567882)throw Error(JSON.stringify(stronger));
+console.log(stronger);
+```
