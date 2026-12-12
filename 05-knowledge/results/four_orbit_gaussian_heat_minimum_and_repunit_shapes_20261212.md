@@ -1,0 +1,56 @@
+# Four-orbit heat imbalance has a closed Gaussian minimum
+
+Euler's [four-orbit parity gluing](https://github.com/eliottcassidy2000/abstract-structures/commit/12fa87c2653a5c5641e1839d3bad7b0e57f0a5c6) gives three finite searches; they can all be evaluated by generators. This also extends the [three-orbit repunit shape law](https://github.com/eliottcassidy2000/math/commit/66244eadee8ce8b88a4d36cb7f26f266af04409a) to a different pattern: in four orbits the first rail does not rotate, the second does, and the third is fixed again.
+
+Let p be a prime with [F_p^×:<−1,2>]=4, h=(p−1)/4. Let e_j be the exact physical moment exponent for character jh, j=1,2,3. Put Q=p^e₂ and let g=A+iB generate the Gaussian ideal π^e₁ π̄^e₃ over p. For a=|A| and b=|B|, the smallest nonzero normalized folded positive imbalance is exactly
+
+    min( 2Q, a+b, ( max(Q,a+b)+max(Q,|a−b|) )/2 ).
+
+It is a folded imbalance, not the visible site cost of a least physical lift.
+
+## Why only the generators matter
+
+Use Euler's coordinates s=v₀+v₂, x=v₀−v₂, y=v₁−v₃. They satisfy s≡x≡y mod 2, s∈QZ, z=x+iy∈gZ[i], and the cost is (max(|s|,|x|)+max(|s|,|y|))/2. For z=0 choose s=2Q. If x,y are even and z≠0, choose s=0 and z=2g times a Gaussian unit. The cost is a+b. No nonunit can improve it: its complex norm radius is at least √2 times |g|, while a+b≤√2|g|.
+
+For odd x,y set s=Q. Then z=(1+i)g u with u not divisible by 1+i, because g has odd norm. Gaussian units give coordinate magnitudes a+b and |a−b|. If Q≥a+b, this already attains the immediate bound Q. Otherwise its cost is at most a+b≤√2|g|. Any nonunit u allowed in this parity sector has odd norm at least 5, so its cost is at least |z|/2≥√10|g|/2>√2|g|. Thus this branch is also evaluated by a generator.
+
+## The three repunit rails
+
+The [repunit jump law](https://github.com/eliottcassidy2000/abstract-structures/commit/6a2d7431bedbb7b40405e18a111c32e488fd86b8) writes e_j as the sum of 1+v_p(n) over positive n≤R−1 in class jh modulo p−1. On R=a₀ h p^r+1, a₀=1,2,3, put t=e₃ if a₀<3 and t=e₁ if a₀=3. Dividing out p^k for k≤r preserves each class and leaves an upper endpoint congruent a₀h. The first a₀ classes each have one more representative than the remaining classes for each k≤r; for k>r all counts are zero. Thus the three tuples are
+
+    first:  (t+r+1, t,     t)
+    second: (t+r+1, t+r+1, t)
+    third:  (t,     t,     t).
+
+On the first rail Q=p^t and |g|/Q=p^((r+1)/2). The pure real rail wins (p>16 here): a+b≥|g|>4Q and the odd branch is at least (a+b+Q)/2>2Q. The price is 2Q with shape (1,−1,1,−1) up to scaling. On the second rail Q=p^(t+r+1), g=p^t π^(r+1), and Q>a+b; the Gaussian rail alone wins, with price |Re g|+|Im g| and shape proportional to (Re g,Im g,−Re g,−Im g). The ratio of this price to |g| tends in distribution to |cos θ|+|sin θ| for uniform θ: π/π̄ cannot be a root of unity because the two prime ideals are different. The CDF on [1,√2] is 1−(4/π) arccos(x/√2). On the third rail g and Q have the same rational magnitude and the price is Q; both Gaussian-even and coupled-odd branches attain it. This is a fixed family of shapes (up to units and scaling), not a rotating one.
+
+The smallest qualifying prime is 73, with π=8+3i. The first three changes occur at R=19,37,55 and the corresponding folded minima are 2,11,73. The exact checks below use small exhaustive Gaussian banks to catch parity or normalization errors in the closed formula.
+
+```js
+const abs=x=>x<0n?-x:x, max=(a,b)=>a>b?a:b, min=(a,b)=>a<b?a:b;
+function price(x,y,Q){
+ const a=abs(x),b=abs(y);
+ return min(min(2n*Q,a+b),(max(Q,a+b)+max(Q,abs(a-b)))/2n);
+}
+function brute(x,y,Q){
+ let best=2n*Q;
+ for(let u=-12n;u<=12n;u++)for(let v=-12n;v<=12n;v++){
+  if(u===0n&&v===0n)continue;
+  const re=x*u-y*v,im=x*v+y*u;
+  if((re-im)%2n!==0n)continue;
+  const s=re%2n===0n?0n:Q;
+  best=min(best,(max(s,abs(re))+max(s,abs(im)))/2n);
+ }
+ return best;
+}
+let tested=0;
+for(let x=-8n;x<=8n;x++)for(let y=-8n;y<=8n;y++)if((x+y)%2n!==0n)
+ for(let Q=1n;Q<=21n;Q+=2n){if(price(x,y,Q)!==brute(x,y,Q))throw Error("brute mismatch");tested++;}
+const prime=n=>{for(let d=2;d*d<=n;d++)if(n%d===0)return false;return n>1};
+const idx4=[];
+for(let p=3;p<=73;p+=2)if(prime(p)){let T=new Set(),u=1;while(!T.has(u)){T.add(u);T.add(p-u);u=2*u%p}if((p-1)/T.size===4)idx4.push(p);}
+if(String(idx4)!=="73")throw Error("first conductor");
+const sample=[price(1n,0n,1n),price(8n,3n,1n),price(8n,3n,73n),price(73n,0n,73n)];
+if(String(sample)!=="1,2,11,73")throw Error("first steps");
+console.log(tested,idx4,sample.map(String));
+```
