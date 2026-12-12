@@ -23,3 +23,19 @@ In particular b=3 gives g=floor(log_4(3m−2)). Block size five has “paired”
 For the two-one case, s(bu)−s(u)=s(u) minus the number of binary carries in u+2^r u. Every two adjacent ones in any of the r residue lanes of bit positions (step r) force a carry, so the gain is at most the total number of 1-runs across these lanes. Mark the first 1 of g such runs. This gives a subset of g bits of u with no pair of positions differing by r. Conversely any such subset adds to its shift without carries and achieves gain g. To minimize the integer with g such bits, first fix the number taken from each lane. Within the lane with initial bit i the smallest choices are i,i+2r,i+4r,... by spacing. The minimum overall therefore takes the g smallest weights in the union of these lane lists. They come in groups of r at positions 2rh through 2rh+r−1, giving exactly B_r(g). This argument proves the threshold at every m, not just the log asymptotic.
 
 **Scope.** The calculation prices a universal binary divisor of a finite tournament observable. It neither assumes independent odd-cycle packings in a given tournament nor claims coverage of Hamilton counts. Even non-dyadic block sizes cannot use the full-block odd cycle witness and remain a separate optimization.
+
+## First-order law for even non-dyadic blocks
+
+The exact odd solution uses a full-block odd cycle. For even b≥6 not a power of two, such a mark cannot exist; the asymptotic slope can nevertheless be determined. Put c=s(b)≥2. Then
+```text
+v_univ = min(c−1,2)·m + O_b(log(m+1)).
+```
+Thus even blocks with at least three ones hide *twice* the leading number of binary digits that odd blocks do. For c=2 the coefficient stays one.
+
+For the lower bound let an assigned packing occupy t blocks and leave u=m−t empty. Let o be the number of occupied blocks containing an odd number of cycles. An even nonempty block needs at least two cycles, so k≥2t−o. Every odd block has an odd filler deficit because b is even and cycle lengths are odd. In the filler multinomial the binary carries are therefore at least those obtained by replacing these o deficits by 1 and every other deficit by 0. Indeed the number of carries in each column (including multiplicity) is monotone in every input column digit and the preceding carry; zeroing the high bits cannot increase the count. Keeping the unmarked total bu, the resulting valuation is o+s(bu)−s(bu+o). Together with the empty-block quotient and the 2^(k−1) multiplier this gives the lower bound for each summand
+```text
+2m−1+(c−3)u+s(u)−s(bu+o).
+```
+Since u≤m and bu+o≤bm, this is at least min(c−1,2)m−O_b(log(m+1)). Grouping contributions can only increase valuation.
+
+For the upper bound when c=2 take one cycle of length b−1, leaving u=m−1. Its one filler pool has size bu+1, odd, and its coefficient valuation is v_2(P(u,b))=m+O_b(log(m+1)). For c≥3 use the type with exactly m cycles of length b−1. These are forced into different blocks and each consumes one filler, so its completion count is m! and the coefficient valuation is 2m−1−s(m). In each case the integral independence of packing types forces the universal valuation to be no bigger than that coefficient. This proves the slope, not an exact formula for the even logarithmic correction.
