@@ -30,6 +30,20 @@ In odd degree, pairwise opposite traces forbid a fiber of size three or more. Th
 
 In even degree, every collision gives isomorphic curves over F_q; the change of y keeps the x-coordinate b² or c² of the rational 3-point. These two distinct coordinates represent independent 3-torsion directions. Their span has four nonzero directions modulo sign, hence four rational x-coordinates. The 3-division polynomial in the original bridge is x⁴+x³+t², so each of those is another b'² with t(b')=t. Taking square roots is unique in F_q, and none is 0 or 1 since t≠0. Thus every nonsingleton has size four. Dividing the total q−4 ordered collisions by 4·3 gives the four-fiber count; subtract the participating parameters for the singleton count.
 
+## The inversion defect has a second, fixed elliptic clock
+
+[The inversion graph comparison](https://github.com/eliottcassidy2000/math/commit/2c6749308a6cf647c3fc75d0fc23e252a221f4af) subtracts the bit Tr(1/N) from R_b in odd field degree, for nonzero product norm N≠1. The twist pairing lets us classify the two defects together. The defect at b is Tr(b/(b+1)), since N=((b+1)/b)². For the ordered collision parameter u above, b+1=u³/(u+1)³, so the two defects are precisely
+```
+Tr(u^(-3)), Tr(u³).
+```
+Indeed the first argument b/(b+1) equals u^(-1)+u^(-2)+u^(-3), and swapping b,c inverts u. In odd degree the cube map permutes the nonzero elements, and the ordered collision parameters are all u≠0,1. Thus put w=u³ and read the two signs chi(w),chi(1/w). Each sign separately sums to zero on w≠0,1, since chi(1)=-1 in odd degree. The product sum is Kl(1)−1, where Kl(1)=Σ_(w≠0) chi(w+1/w).
+
+Consequently among the (q−2)/2 **unordered twist pairs**, the counts with total inversion defect 0, 1, and 2 are respectively
+```
+(q−3+Kl(1))/8,     (q−1−Kl(1))/4,     (q−3+Kl(1))/8.
+```
+Their two inversion triple counts therefore sum to (q+1)/3 minus that total defect. The varying elliptic twins govern the individual values, while one fixed Kloosterman sum controls how those pairs separate after changing the carrier. Over F_32, Kl(1)=11, so the 15 pairs split 5,5,5. This is a joint statement about norm labels and one-point obstructions, not multi-point compatibility.
+
 ## Archive checks and replay
 
 - [Ramanujan's six-torsion bridge](https://github.com/eliottcassidy2000/math/commit/f733d26c2e76e8640d16415e825a1222bda12483) supplied the division polynomial and exact triple count. Removing the 3-torsion mark gives the fibers classified here.
@@ -57,9 +71,10 @@ function audit(m,p){
   if(T.has(b+q*c))throw Error("repeated");
   T.set(b+q*c,u);
  }
- const counts={};let pointChecks=0;
+ const counts={}, defects=[0,0,0];let pointChecks=0;
  for(const [t,bs] of F){
   counts[bs.length]=(counts[bs.length]||0)+1;
+  if(m%2&&bs.length===2){const bit=b=>tr(mul(b,power(b^1,q-2)));defects[bit(bs[0])+bit(bs[1])]++;}
   let k=0;for(let x=1;x<q;x++)k+=1-2*tr(x^mul(t,power(x,q-2)));
   for(const b of bs)for(const c of bs)if(b!==c){
    if(!T.has(b+q*c))throw Error("parameter not onto");
@@ -70,7 +85,11 @@ function audit(m,p){
  }
  if(m%2?(counts[2]||0)!==(q-2)/2||F.size!==(q-2)/2:
   (counts[4]||0)!==(q-4)/12||(counts[1]||0)!==(2*q-2)/3||F.size!==(3*q-4)/4)throw Error([q,counts]);
- return {q,counts,pairs:T.size,pointChecks};
+ if(m%2){
+  let k=0;for(let w=1;w<q;w++)k+=1-2*tr(w^power(w,q-2));
+  if(defects.join()!==[(q-3+k)/8,(q-1-k)/4,(q-3+k)/8].join())throw Error([m,defects,k]);
+ }
+ return {q,counts,pairs:T.size,pointChecks,defects};
 }
 return [[1,3],[2,7],[3,11],[4,19],[5,37],[6,67],[7,131],[8,283],[9,529],[10,1033]].map(([m,p])=>audit(m,p));
 })());
