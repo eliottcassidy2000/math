@@ -2,7 +2,7 @@
 
 In the 81-point affine-polar graph Q(a,b,c,d)=ab+c²+d² over F₃, consider binary triangle-flat voltages modulo vertex gauge. For a nonsingular unoriented direction w call it **active** if the XOR of the six return-route bits is nonzero at some base point. This is the same readout as the [optimal ten-direction identification bank](https://github.com/eliottcassidy2000/math/blob/cbb5be740a1aa7a81b14044d5c7277d7f4f5cccb/05-knowledge/results/littlewood_erdos600_binary_parity_ten_direction_bank_20261212.md), but asks for the distance of the direction code rather than the minimum size of an injective bank.
 
-**Finite theorem.** Every nonzero voltage class has at least eight active directions, sharply. There are exactly **2,790** classes with eight. Every one of them has at least **1,350** eligible base gaps, and admits **27 compatible insertion matchings**, hence at least N/3 simultaneous insertions in the double cover at cap two. This covers some voltages with exactly one-dimensional translation stabilizer, not just the [hyperplane-invariant chart](https://github.com/eliottcassidy2000/each-problem/blob/ce7a57fd1fae13ff62646ca6382a47ad8a0d5b82/erdos-600/binary-cover-translation-hyperplane-escape.md). A binary trap, if one exists, must be active on at least nine directions.
+**Finite theorem.** Every nonzero voltage class has at least eight active directions, sharply. There are exactly **2,790** classes with eight. Every one of them has at least **1,350** eligible base gaps, and admits **27 compatible insertion matchings**, hence at least N/3 simultaneous insertions in the double cover at cap two. This covers some voltages with exactly one-dimensional translation stabilizer, not just the [hyperplane-invariant chart](https://github.com/eliottcassidy2000/each-problem/blob/ce7a57fd1fae13ff62646ca6382a47ad8a0d5b82/erdos-600/binary-cover-translation-hyperplane-escape.md). A binary trap, if one exists, must be active on at least ten directions, since nine cannot occur.
 
 ## Direction code and equality cases
 
@@ -24,3 +24,19 @@ In a binary cover the two witness counts sum to six. An eligible gap has one cou
 For two base nonedges, endpoint intersection or at least three of the four possible cross adjacencies are the conflict criterion from [the compatible-matching lemma](https://github.com/eliottcassidy2000/math/blob/eec8a0a18f8c4d91acbecaa9d17bb452e73b5cb3/05-knowledge/results/littlewood_erdos600_two_compatible_ternary_insertions_20261212.md). Any pairwise compatible family charges each old edge at most once; it is a matching and creates no triangle with two new edges. The replay tries 24 fixed orderings of the base gaps, greedily keeping only eligible compatible gaps. Its minimum best output is 27 across all representatives. This proves a uniform packing lower bound, not optimality of 27. Translation carries every witnessed packing to the other amplitudes in the same class. A three-frequency word from the enumeration has stabilizer equal to the common annihilator of its three independent frequencies, a line, showing the extra geometric scope of this test.
 
 [Standalone exact replay](https://github.com/eliottcassidy2000/math/blob/723775b50ca375ee62a4ec00d5dfed9b9ee1969e/research/replays/erdos600-binary-minimal-direction-support.js). No unrestricted binary or S₃ escape theorem is claimed.
+
+## The next directional weight has a hole
+
+The two projective enumerators above contain no individual weight nine, and the distinct weight-eight supports never have union of size nine or ten. The smallest pair-union size is 11. Thus any global active support of size at most nine must be one of the exact minimum supports, and nine is an impossible directional weight even outside the trap problem. This strengthens the necessary trap bound to at least ten active directions.
+
+Append the following to the replay after the support census to verify the union statement:
+```js
+const supports=[...by.keys()].map(k=>k.split(",").map(Number));
+const unions={};
+for(let i=0;i<supports.length;i++)for(let j=0;j<i;j++){
+ const w=new Set([...supports[i],...supports[j]]).size;
+ unions[w]=(unions[w]||0)+1;
+}
+if(Math.min(...Object.keys(unions).map(Number))!==11)throw Error("union minimum");
+console.log(unions); // 11:360, 12:9060, 13:5400, 14:26580, 15:7440, 16:5445
+```
