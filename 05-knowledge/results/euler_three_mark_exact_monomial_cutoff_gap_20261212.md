@@ -21,3 +21,36 @@ Writing \(B=Dk+r\) with \(0\le r<D\), for \(r=0\) this requires \(k\ge D(D-1)+1\
 For equality take \(m=D(D-1)+1\), \(B=Dm\), and exponents \(m,m+1,m+D\). At degree \(k<D\) the tag \(i+D j\) is unique, since \(0\le i<D\), and lies between 0 and \(Dk\le m-1\). Thus quotient and remainder modulo m recover total degree and the tag; the base-D remainder further recovers \(i,j\). All higher words vanish since every generator valuation is at least m. The map proves the upper bound simultaneously for the entire visible quotient.
 
 The exact mechanism is that the last degree forces a two-dimensional lattice oscillator: the shortest positive collision needs move \((b/g,-a/g)\). Its first coordinate already costs D, and the slack must be paid inside the final block of a nilpotent target. This separates the price of the best monomial address from the price of a nonlinear jet, rather than comparing just against one mixed-radix choice.
+
+## Arbitrarily many monomial marks reduce to one additive-basis diameter
+
+Let \(\beta_d(h)\) be the least maximum of \(d\) nonnegative integers starting with zero whose sums of exactly h terms, allowing repetition and ignoring order, are all distinct. Zero permits padding, so this is also uniqueness for at most h terms from the nonzero tags. The same argument proves the exact general identity
+\[
+B_{\rm mon}(d,D)=D\big((D-1)\beta_d(D-1)+1\big).
+\]
+Indeed the differences from the smallest substitution exponent must form such a tag set by inspecting degree \(D-1\). Its diameter is at least \(\beta_d(D-1)\), and \(B-1\ge (D-1)(\lceil B/D\rceil+\beta_d(D-1))\) forces the displayed lower bound by division with remainder. Conversely take base stride \(1+(D-1)\beta_d(D-1)\) and add the optimal tags; the total-degree windows are disjoint and the tag sums determine each visible monomial.
+
+For four marks with binary cutoff 4, the diameter is 11, attained at \(\{0,1,7,11\}\), so the monomial minimum is 136, whereas Hadamard's nonlinear replay reaches the sharp boundary 80. For three marks with binary cutoff 8, the monomial minimum is 456 while that replay reaches 288. To reproduce the four-mark diameter result, the following enumerates all earlier diameters and returns the first successful tag set.
+
+```js
+function diameter(d,h){
+ function good(a){
+  const seen=new Set();
+  function sums(i,left,v){
+   if(i===a.length){if(seen.has(v))return false;seen.add(v);return true;}
+   for(let j=0;j<=left;j++)if(!sums(i+1,left-j,v+j*a[i]))return false;
+   return true;
+  }
+  return sums(1,h,0);
+ }
+ for(let b=d-1;;b++){
+  function find(a){
+   if(a.length===d-1)return good([...a,b])?[...a,b]:null;
+   for(let v=a.at(-1)+1;v<b;v++){const z=find([...a,v]);if(z)return z;}
+   return null;
+  }
+  const z=find([0]);if(z)return z;
+ }
+}
+console.log(diameter(4,3)); // [0,1,7,11]
+```
