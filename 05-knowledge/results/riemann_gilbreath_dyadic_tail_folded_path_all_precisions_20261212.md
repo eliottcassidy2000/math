@@ -2,6 +2,8 @@
 
 **Proved in the free-sign tail model.** Let the normalized residue modulus be M=2^s, s≥3, so the original even residues are being read modulo 2M. Two steps before the first low-bit-flat row, the low bits alternate. Given the incoming alternating cyclic row up to independent signs, exact feasibility of a zero terminal row is a linear-time path test. **Only two possible odd target classes need testing**, regardless of the precision. From three steps before the flat row, at most six targets and a four-state transfer suffice. This extends [Lagrange's mod-16 orbit test](https://github.com/eliottcassidy2000/math/commit/60fd56e15861ea430038b673223388fd6c34366c).
 
+The two-layer path and fair-input probability were also obtained independently by [Shannon](https://github.com/eliottcassidy2000/math/commit/7668f149102e4e3b4ffb85ed87c680f8083bbecd) and Heraclitus. The additional signed result below counts lifts with pinned signs and gives an exact flip-cost decoder; the preceding-row candidate list reduces the 16 nominal trials to six.
+
 This is a tail predicate for a supplied incoming row, not an estimate of the distribution of prime rows or a new cap-18 depth exclusion. The same local algorithms work on strips, omitting closure checks.
 
 ## 1. A folded cycle is a path, and every admitted word has an explicit lift
@@ -11,6 +13,14 @@ Write L=M/2 and [x] for the sign orbit {x,−x}, identified with fold(x) in {0,�
 Fix k. Multiplying all values by k⁻¹ reduces the allowed difference to ±1. The cycle of residues modulo M, folded by x~−x, is literally the path 0—1—⋯—L. Thus a row works precisely when the folded normalized orbit labels form a walk on this path. There is no hidden sign-closure condition: choose the canonical representatives in [0,L] at every position, then multiply by k; adjacent differences are ±k, including the last-first edge on a cycle. Equivalently, an edge with orbit representatives a,b permits exactly the targets in {[a+b],[a−b]}. Intersect the target set of one edge with every later edge, at constant state size. No inverse is needed for the test itself; the inverse gives an explicit witness.
 
 For the row one stage earlier, choose signs s_i, and let b_i=s_(i+1)a_(i+1)−s_i a_i. The b-row alternates in low bit. For a fixed target, consistency requires [k]∈{[b_i+b_(i+1)],[b_i−b_(i+1)]} at every adjacent pair. This depends on just three consecutive s's, so remember the last two signs; on a cycle condition on the initial two and close. The first triple permits at most six targets: up to overall sign their representatives are a₀±a₂ or a₀±2a₁±a₂. No need to iterate over the dyadic palette. Both algorithms are linear in the number of slots in modular operations, with at most two or six target trials respectively.
+
+### Keeping actual signs: exact lift counts and minimum repair
+
+For a viable target k, distinguish the two endpoint orbits (0 and L in normalized coordinates), whose signs are immaterial, from the interior orbits. If two adjacent folded states are interior, their canonical values differ by 1. Opposite signs would make the unfolded difference their sum, which lies strictly between 1 and 2L−1; that is not ±1 modulo 2L. So both signs must agree. Across either endpoint orbit every adjacent interior sign is allowed independently. Therefore the incoming signed representatives are in bijection with one bit for each connected run of interior slots (cyclically, if appropriate).
+
+If actual incoming signs are supplied at some positions, first normalize by k, then retain their signs relative to the canonical folded representatives. A run is rejected exactly when its pinned signs disagree. Otherwise it contributes one free bit if unpinned and none if pinned: the exact number of distinct incoming signed rows for this target is 2^(unpinned runs). This also gives the minimum weighted sign repair for any complete supplied signed row with the same orbits: in each run choose the cheaper of making every sign plus or every sign minus; with a hard pin, only its sign is available. Minimize over the surviving targets. With normalized modulus 16 the row (2,3,−2,3) passes the orbit-only test but fails with all signs pinned for both targets 1 and 5; flipping one sign repairs it. The counted lifts or repair costs refer to incoming signs, not to choices of signs at subsequent layers.
+
+The limit of six targets from a triple is sharp as a local list bound: (a₀,a₁,a₂)=(1,2,8) permits six distinct classes 3,5,7,9,11,13 at normalized moduli ≥32.
 
 ## 2. Exact fair-input probability, with all target overlaps
 
@@ -28,7 +38,7 @@ This also gives a weighted analogue for arbitrary independent, not necessarily u
 
 At original modulus 16, normalized L=4, the eigenvalues 5/8 and 1/8 recover the previous exact formula. At original modulus 32, normalized L=8, the four eigenvalues of B are 7/32, 1/16 and (5±√17)/64 (split the four-vertex path into its reflection-symmetric and antisymmetric subspaces). At 128 slots the exact expression evaluates to **2.28420953334×10⁻⁴²** for this independent control, versus 1.72723316892×10⁻¹³ at modulus 16. Under the jointly uniform residue coupling, passing modulo 32 implies passing modulo 16, so their ratio, about 1.32247×10⁻²⁹, is the conditional pass rate in that control only. An actual prime-search gain cannot be estimated without understanding its induced sign-orbit law.
 
-The replay uses literal sign representatives as an independent oracle: 88,190 two-layer rows at normalized moduli 8,16,32,64, and 13,024 three-layer inputs. It also verifies exact integer probability numerators by mass enumeration.
+The replay uses literal sign representatives as an independent oracle: 88,190 two-layer rows at normalized moduli 8,16,32,64, 13,024 three-layer inputs, and 2,644 literal pinned-target lift counts. It also verifies exact integer probability numerators by mass enumeration.
 
 ## Archive draws
 
@@ -107,4 +117,39 @@ function replay(){
  mod32:4*((7/32)**64+(1/16)**64+((5+Math.sqrt(17))/64)**64+((5-Math.sqrt(17))/64)**64)-2*(1/8)**64-8*(1/16)**64};
 }
 console.log(JSON.stringify(replay()));
+
+function countPins(a,M,k,pinned){
+ const L=M/2,n=a.length;
+ let v=1;while((v*k)%M!==1)v+=2;
+ const v0=a.map(x=>fold(x*v,M)),seen=new Set();let components=0,unknown=0,pinConflict=false;
+ if(!v0.every((x,i)=>Math.abs(x-v0[(i+1)%n])===1))return 0;
+ for(let i=0;i<n;i++){
+  if(!v0[i]||v0[i]===L||seen.has(i))continue;
+  components++;let pp=0,qq=[i];seen.add(i);
+  for(let z=0;z<qq.length;z++){
+   const j=qq[z];if(pinned[j]!==null){const y=((v*pinned[j])%M+M)%M,u=y===v0[j]?1:-1;if(pp&&pp!==u)pinConflict=true;pp=u;}
+   for(const l of [(j+n-1)%n,(j+1)%n])if(v0[l]&&v0[l]!==L&&!seen.has(l)){seen.add(l);qq.push(l);}
+  }
+  if(!pp)unknown++;
+ }
+ return pinConflict?0:2**unknown;
+}
+let pinnedChecks=0;
+for(let s=3;s<=6;s++){
+ const M=2**s,L=M/2;
+ for(let t=0;t<400;t++){
+  const a=Array.from({length:4},(_,i)=>{const b=i%2,q=Math.floor(L/2)+1-b;return b+2*((131*t+31*i+t*t*(i+3)+(t>>3))%q);});
+  const seen=new Set(),mask=(t*7+1)%16,pin=a.map((x,i)=>(mask>>i)&1?((t>>i)&1?-x:x):null);
+  for(const k of targets(a[0],a[1],M)){
+   seen.clear();
+   for(let b=0;b<16;b++){
+    const w=a.map((x,i)=>((b>>i)&1?-x:x)),normal=x=>((x%M)+M)%M;
+    if(w.every((x,i)=>(pin[i]===null||normal(pin[i])===normal(x))&&fold(w[(i+1)%4]-x,M)===k))seen.add(String(w.map(normal)));
+   }
+   if(countPins(a,M,k,pin)!==seen.size)throw Error(['pins',s,a,k,pin,seen.size]);
+   pinnedChecks++;
+  }
+ }
+}
+console.log(JSON.stringify({pinnedChecks}));
 ```
