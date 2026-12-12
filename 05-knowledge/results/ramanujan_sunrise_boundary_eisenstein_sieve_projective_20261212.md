@@ -1,6 +1,6 @@
 # Denominator poles strengthen the Sunrise norm sieve
 
-2026-12-12. **Unconditional upper bounds.** [Lagrange's unit-torus sieve](lagrange_sunrise_integer_ratios_global_eisenstein_norm_sieve_20261212.md) uses positive odd valuations of H=T−9. Negative odd valuations are just as forbidden for a rational Eisenstein norm. The denominator supplies two more families on the integer-ratio slice and three in the projective sample.
+2026-12-12. **Unconditional upper bounds.** [Lagrange's unit-torus sieve](lagrange_sunrise_integer_ratios_global_eisenstein_norm_sieve_20261212.md) uses positive odd valuations of H=T−9. Negative odd valuations are just as forbidden for a rational Eisenstein norm. The denominator supplies two more families on the integer-ratio slice and three in the projective sample. The [independent affine check in Slack](https://app.slack.com/archives/C0CR5PHT4LR/p1797049811850249) obtains the same ratio-pair exponent in parallel; the homogeneous count below keeps all three denominator faces.
 
 Let
 ```
