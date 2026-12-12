@@ -1,0 +1,41 @@
+# An eventual 6/7 decimal tail forces a quantitative unit-distance exclusion
+
+This gives an open geometric test for the two-digit hypothesis, not a proof that the hypothesis fails for \(\pi\). It also shows exactly why an irrationality exponent of two does not by itself resolve the question.
+
+## Center and scale the digit tail
+
+If \(x_n=\{10^n\pi\}\) has only 6s and 7s in its expansion for all sufficiently large \(n\), then
+\[
+ y_n=9(x_n-2/3)\in K,\qquad
+ K=\left\{\sum_{j\ge1}9\epsilon_j10^{-j}:\epsilon_j\in\{0,1\}\right\}.
+\]
+In particular all pairs of normalized tail readings belong to the same planar product \(K^2\).
+
+For any displacement \((a,b)\in(K-K)^2\) one has
+\[
+ \left|a^2+b^2-1\right|\ \ge\ \frac{6}{25}\min(a^2,b^2).
+\tag{*}
+\]
+Thus the only unit distances on \(K^2\) are the horizontal or vertical ones between opposite boundary coordinates 0 and 1. The inequality is stronger than that graph statement: it excludes an open band around a unit-distance comparison whenever both coordinates move.
+
+## One decimal-place gap in the Pythagorean equation
+
+Put \(D=K-K\). A nonzero signed-digit difference whose first nonzero digit is at place \(k\) has magnitude in \([8,10]10^{-k}\) by summing the remaining geometric series. In particular every coordinate displacement either has magnitude at most \(0.1\) or at least \(0.8\). If both are small, or both are large, (*) follows directly. Otherwise write \(|a|\ge0.8\) and \(0<|b|\le0.1\), with \(|b|\in[8,10]10^{-k}\). The case \(b=0\) needs no estimate.
+
+Put \(d=1-|a|\in[0,0.2]\). Subtracting the signed-digit expansion of \(|a|\) from \(1=0.999\ldots\) gives nonnegative digits \(0,9,18\) in an additive expansion, whether or not those are standard digits. Thus if \(d>0\), the first nonzero place \(j\) gives \(d\in[9,20]10^{-j}\). Write \(z=10^{-2k}\). Either \(d\le20z\) or \(d\ge90z\). In the former case
+\[
+a^2+b^2-1=b^2-2d+d^2\ge(64-40)z\ge(6/25)b^2.
+\]
+In the latter case
+\[
+1-a^2-b^2=(2-d)d-b^2\ge(1.8)(90)z-100z\ge(6/25)b^2.
+\]
+That is (*). Nontrivial unit edges would violate it. This is a Hadwiger–Nelson-style obstruction using the actual decimal carry scales, rather than assuming the chromatic number of the plane is already a decimal statement.
+
+To exploit (*) for \(\pi\), one would have to find violating displacements using arbitrarily late tails, or another analytic source guaranteeing such violations. It would be wrong to look for **exact** nontrivial unit distances from four tails: each displacement is an integer-affine function of \(\pi\) times 9, and an exact unit relation with nonzero displacement would force a nonzero rational quadratic equation in \(\pi\). The open gap (*) avoids this artificial obstruction.
+
+## Exponent two is compatible with every digit staying on the two rails
+
+The natural independent fair-digit measure on \(K\) is Ahlfors-regular of dimension \(d_0=\log 2/\log 10\): at scale \(10^{-h}\) there are \(2^h\) separated cylinders of mass \(2^{-h}\). For each dyadic denominator block \([Q,2Q)\), distinct reduced rationals are separated by at least \(1/(4Q^2)\). Those lying within \(Q^{-2-\epsilon}\) of \(K\) therefore number \(O(Q^{2d_0})\), by covering \(K\) by \(O(Q^{2d_0})\) intervals of length \(Q^{-2}\). Each approximation interval has measure \(O(Q^{-(2+\epsilon)d_0})\). The resulting \(O(Q^{-\epsilon d_0})\) bounds are summable in dyadic \(Q\); Borel–Cantelli followed by Dirichlet gives irrationality exponent exactly two for almost every point of \(K\). An affine rational change \(2/3+K/9\) preserves that exponent and gives numbers with every decimal digit in \(\{6,7\}\).
+
+Thus even the [irrationality-exponent-two result for \(\pi\)](https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/build/main.tex), used as an input, does not contradict the tail model. A result such as uniformly nontrivial spread of the late \(\{10^n\pi\}\), or an analytic certificate violating (*), would be a different kind of information.
