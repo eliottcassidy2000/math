@@ -21,6 +21,12 @@ Let ζ=α/sqrt(q). If ζ is a root of unity then a²/q−2=ζ²+ζ^(−2) is a r
 
 A single nontrivial divisor cannot accommodate a gcd-one bank. The exceptional union can, for example with degrees 2 and 3. The two curves y²=x³−x±1 over F₃ realize traces ±3, and base change preserves opposite nonzero traces at odd degrees coprime to 3. At odd degrees divisible by 3 this particular pair instead meets at trace zero. The classification above only asserts the form of an exceptional pair when one exists. No claim about its global realization as companions.
 
+## Realize the exceptional pair over every odd power of three
+
+For q=3^f with f odd, choose a in F_q with field trace Tr(a)≠0 and use E_a: y²=x³−x+a and E_(−a). This does not require that a be in F₃. Choose c in the algebraic closure with c³−c=a. Translation by c identifies E_a with E_0; conjugating q-Frobenius then multiplies the Frobenius of E_0 by the translation automorphism with shift c−c^q=−Tr(a), an element of F₃. The opposite curve uses the inverse automorphism.
+
+These translations fix the point at infinity, have order three, preserve the canonical principal polarization, and commute with q-Frobenius of E_0. On any rational Tate space away from 3 a nontrivial translation has determinant one and is not identity (a nonzero elliptic endomorphism cannot kill all the prime-power torsion). Its eigenvalues are therefore the two primitive cube roots. The curve E_0 has trace zero over F₃ by its four points, hence over odd powers has eigenvalues ±i sqrt(q). On its two eigenspaces the inverse translation acts by exchanging the two cube roots, giving the two distinct traces ±sqrt(3q). The same cocycle also gives isomorphism of E_a and E_(−a) over extensions divisible by 3; even degrees kill the quadratic twist. This fills the existence gap left by simply base-changing the F₃ pair at degrees divisible by 3.
+
 ## Replay
 
 The comparison uses the exact integral recurrence S_0=2, S_1=a, S_d=a S_(d−1)−q S_(d−2), which determines the two-root polynomial along with determinant q^d. The script checks 1,433,736 degree comparisons for all integral Hasse traces at 35 sample field sizes, including traces that need not occur for actual elliptic curves.
