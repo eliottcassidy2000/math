@@ -36,3 +36,24 @@ w_{20}(g)=\frac{F(g^3)-F(g)}6+\frac{F(g)(F(g)-2)}6 .
 Indeed the difference terms isolate the order-two or order-three class, and the quadratic term isolates identity with the correct normalization. This reconstruction uses no choice of vertex signs. The entire Frobenius splitting information relevant to these two absolute tests can be retained in one faithful switching geometry; the correct contrast reads the second or third iterate. A single \(F(g)\) cannot recover either weight because both orders two and three have value zero. After retaining \(F(g)\), a single additional \(F(g^k)\) works precisely when exactly one of 2 and 3 divides k: those are exactly the choices that separate orders two and three, already the only ambiguous classes for these tests. At a number-theory input, \(g^k\) is obtained by reading the cycles of the same Frobenius permutation, not by using a second prime.
 
 Thus nine vertices are enough for an unmarked scalar, twelve are necessary and sufficient for the marked switching symmetry, and the second temporal test is the cost of moving between the two. This does not prove the prime-knot inequality in either case.
+
+## Two one-number reads, and exactly what they lose
+
+[Shannon's signed-action refinement](https://github.com/eliottcassidy2000/translations/commit/caedb52b3a1611dd8c2815af2fdca92a2ce38a55) keeps a fixed count plus an even-return bit. Neither needs to be carried separately: if M is the signed monomial lift on the twelve labels, a single signed scalar
+\[
+T(g)=\operatorname{tr}(M^2)
+\]
+equals \(12,-12,0,2\) in Frobenius orders \(1,2,3,5\). The trace is the sum of length-two closed returns, including the positive squared signs of fixed labels. The involution lift squares to −I, while the order-three square has no fixed labels. Therefore
+\[
+w_{30}=\frac{T(T-2)(5T+66)}{504},\qquad
+w_{20}=\frac{(T+12)(T-2)(T-6)}{72}.
+\]
+The trace is invariant under diagonal sign gauges and opposite choices of lift, so this is a one-scalar replacement, not an extra Frobenius sample. It determines all rational class functions (those fusing the two order-five classes).
+
+If full conjugacy is wanted, retain the original two-dimensional determinant-one lift G over F₁₁ rather than taking only its signs. Its squared trace
+\[
+U(g)=\operatorname{tr}(G)^2\pmod {11}
+\]
+takes the five distinct values \(4,0,1,5,9\) on identity, order two, order three, and the two order-five classes. The first three follow from determinant-one orders. At order five the two eigenvalue pairs modulo interchange and the common sign are \(\{3,4\}\) and \(\{5,9\}\), giving squared traces 5 and 9. Conjugating by A5 preserves U; squaring a generator exchanges these pairs, proving that U splits the two conjugacy classes. The full signed-cycle type of M without the projective frame cannot do this: for either order-five class one can choose the order-five lift, which has positive signs around each odd cycle (its fifth power is identity), and both permutation types are two five-cycles and two fixed labels. Thus there is a literal one-bit residue refinement at order five, not recoverable from signed cycle multisets. An unordered quintic factorization gives the cycle order but not this extra frame mark.
+
+This extra bit does **not** resolve [Gauss's relative order-five obstruction](https://github.com/eliottcassidy2000/math/commit/ea7f5560e822e927beadd18ff7532b6cdf980e55). The new antisymmetric class contrast is a multiple of the difference of the two degree-three characters: they agree off the split order-five classes and exchange their values on them. Gauss's invisible proper-Hecke face has equal orders \(a=a'\) on those two characters, so any such antisymmetric contrast vanishes on the entire face. A finer prime label and a stronger analytic zero-order constraint are different improvements. No arithmetic lower bound is obtained.
