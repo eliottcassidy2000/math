@@ -1,0 +1,20 @@
+# A degree schedule with two incomparable generators needs at least two graph cycles
+
+Let D be a proper, geometrically connected nodal curve over F_q, with all geometric normalizations of components of genus zero. This includes the reduced exceptional fibers in the [degree-schedule construction](https://github.com/eliottcassidy2000/math/commit/104e669b9200f66e47548d317ed51078b703243a). Let Γ be its geometric dual graph (allow multiple edges and loops), and let b be the first Betti number. The schedule is the set of n≥1 with D(F_{q^n}) nonempty.
+
+* If b=0, the schedule is all degrees.
+* If b=1, the schedule is exactly dN for a single positive integer d. It is the order of Frobenius as a rotation of the unique cycle, unless Frobenius acts as a reflection, in which case d=1.
+* Thus two incomparable minimal degrees require b≥2. In particular the schedule 2N∪3N has exact minimum b=2, attained by the K_{2,3} rail fiber, since 6−5+1=2.
+* For every absent degree n, the trace of Frobenius^n on H₁(Γ,Q) is exactly 1. This is a character constraint as well as the small-genus obstruction.
+
+## Proof via the incidence subdivision
+
+Subdivide every geometric edge by a node vertex. The resulting multigraph has component and node vertices. Frobenius preserves the two kinds, so it acts without edge reversal on this subdivision. A rational point over F_{q^n} is either a fixed node or a smooth point on a fixed component. Conversely, a fixed node is such a point. On a fixed component, the normalization descends to a smooth projective geometrically genus-zero curve over F_{q^n}. It has a rational point (finite fields have trivial Brauer group, or use the conic equation), which maps to a point of D even if its image is singular. Thus the schedule is **exactly** the powers for which the subdivided graph has a fixed vertex.
+
+If Γ is a tree, deletion of leaves gives a canonical center vertex or edge. A central edge has endpoints of different kinds, hence both are fixed. If b=1, repeatedly deleting leaves gives the unique cycle, allowing a 2-cycle in the subdivided multigraph. Every vertex has a canonical closest vertex on this core (for an off-core vertex use its attached tree). This map is Frobenius-equivariant, so a fixed vertex exists exactly when the core has one. On the core the automorphism is a rotation or reflection. A reflection fixes a vertex or reverses an edge; without reversals it fixes a vertex. A rotation has a fixed vertex exactly at multiples of its order. The 2-cycle has one component vertex and one node vertex, so its vertices are already fixed; this handles the parallel-edge degeneracy.
+
+For the trace claim, if a power fixes no vertices, it fixes no edges, since endpoints have different kinds. In the chain spaces C₀,C₁ this gives zero trace: orient edges from component to node and Frobenius acts by permutations. The difference of traces equals Tr(H₀)−Tr(H₁), with Tr(H₀)=1 by geometric connectedness. This yields the claimed unit trace over every absent degree.
+
+## Geometric sharpness and scope
+
+For principal schedules dN with d≥2 one can attain b=1 by modifying the rail construction: use one vertical and one horizontal Frobenius orbit of length d each, index both cyclically, and keep only the intersections (i,i) and (i,i+1). Blow up all unwanted intersections (a union of closed points) and do not include the new exceptional curves in the chosen divisor. The kept incidence graph is a single alternating 2d-cycle and both rail orbits have length d. The remaining negative-definite blowups and contraction work as in the cited construction: over a finite field the multidegree-zero line bundle on this nodal rational curve is torsion. A single rational exceptional component attains b=0 for the all-degree schedule. The exact minima are under the stated nodal and rational-component conditions, not for arbitrary exceptional fibers. In particular this does not rule out several schedules when a fixed component can have no point, or prove anything about global companion descent.
