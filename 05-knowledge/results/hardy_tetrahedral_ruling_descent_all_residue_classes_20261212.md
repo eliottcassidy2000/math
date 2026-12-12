@@ -28,6 +28,14 @@ In the reciprocal gate, use the Klein-four action that flips the A_j holding T f
 
 For the full cover with the cube roots of unity available, all A₄ deck operations remain defined over the base, whether or not i is present. Exactly the same invariant-line argument in the standard three-dimensional representation gives J(X) ∼ J(C)×J(D)³. Substitute the two descended identities.
 
+## Keeping the orientation without i
+
+The same conjugate-pair descent works with Fermat's four maps for C_δ: w³=δ z(z⁴−1)/2. If E_u is y²=x³+u, then J(C_δ) ∼ E_(δ²) × E_(δ⁴)² × E_(δ⁴)^(-1). For q≡1 mod 3, choose g with cubic symbol ζ and put δ=g^(−j). If M_j counts ordinary parameters with symbol ζ^j, then
+
+    3M_j = q+1−A − a_(E_(δ²)) − (2+χ(−1)) a_(E_(δ⁴)).
+
+Here branch normalization still contributes one rational point per rational axis. Thus the two oriented 3-cycle classes can also be counted without i, with twisted traces rather than the two untwisted traces alone.
+
 ## All ordinary splitting counts
 
 Let q be the field order, χ its quadratic character, A=5+χ(−1) the number of rational axis parameters, and let a_E,a_B be the two usual elliptic traces. Put
