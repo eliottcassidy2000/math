@@ -10,7 +10,7 @@ The actual seed first falls below itself at 23 on shortcut step 59, with 37 odd 
 
 There is an obstruction even on this single modulus: after shifting z=x+1, O becomes the group endomorphism z↦(3/2)z, while E becomes z↦(z+1)/2. The maps have different unique fixed points in R, and O(E(x))−E(O(x))=1/4 for every x. No relabeling can make both fix the same group identity. So the rank ladder can be transferred to a group law; the entire Collatz dynamics cannot be transferred that way.
 
-## 2. The 3–4–5 triple generates the same 27-entry multiplication table
+## 2. The 3–4–5 triple generates the same 27-element multiplication table
 
 In (Z/81)[i] take the elements a+bi with a²+b²=1 and (a,b)≡(1,0) mod 3, under multiplication of Gaussian pairs. There are exactly 27 elements: each of the 27 choices b∈3(Z/81) has a unique root a≡1 mod 3, by lifting the equation one digit at a time (derivative 2a a unit). The rational unit g=(-4+3i)/5 from the primitive 3–4–5 triangle reduces to (64,33); g³=(1,45), g⁹=(1,54), and g²⁷=(1,0). Thus g generates and the multiplication table is exponent addition mod 27. Cubing has the same 27→9→3→1 image ladder. At modulus 27 this specific circle kernel has order 9, not 27; the precision shift is real.
 
