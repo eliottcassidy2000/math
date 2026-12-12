@@ -59,3 +59,23 @@ for(let t=1;t<=N;t++){
   if(t>=32&&(t&(t-1))===0)console.log(t,P);
 }
 ```
+
+## Stronger bound: the period-five wave is the unique cyclic extremizer
+
+Write z_i=Z_s(i) and z′_i=Z_(s+1)(i). The exact slack in the local inequality is
+```
+z_(i−2) + z_i + z′_i − 1 = z_i(1−z_(i−1)) + 2 z_(i−2)z_(i−1)z_i.
+```
+On any row interval, a complete run of ℓ ones in z pays 1+2 max(0,ℓ−2) slack, at least ℓ/2, with equality only at ℓ=2. The same lower bound up to an additive 1 holds on a finite interval: every run starting in it pays according to the visible run length, and the initial truncated run pays at least 2 max(0,ℓ−2) before the missing boundary charge.
+
+Apply this row estimate to D={(s,j): 3≤j≤k, j+1≤s≤t−1} from the triangular strip proof. Write Q for the strip zero count. The left side charge z_(j−2)+z_j+z′_j is at most 3Q, while the right side is at least |D|+Q/2−O(t): the cells in the strip but not D are just the first two columns and the final row, and there are at most t row-boundary charges. Consequently Q≥(2/5)|D|−O(t). In particular
+```
+S >= (2/5) k t − (7/10) k² − O(t).
+```
+Taking k nearest to 2t/7 proves **at least (2/35)t²−O(t) reversals** to any regular tournament. Taking k nearest to t/5 and applying the complementary sum-of-squares bound proves **at least (169/22500)t³−O(t²) missing directed triangles**.
+
+The local 2/5 constant is best possible on periodic space-time cylinders. On a cycle in time, sum the slack identity over the entire cylinder: the left gives 3 times the zero count minus the cylinder size, and the right gives at least half the zero count. Thus average zero density is at least 2/5. Equality forces every nonzero z-run to be a pair in every row. A row z=0 would go next to z=1 everywhere, which has strict slack, and the all-ones z-row itself has strict slack for every width.
+
+In an equality row, a pair starting at p in z places a forbidden triple at p+1,p+2,p+3 for z′: by the exact update, z′ vanishes precisely on the union of those triples. The distance from one old pair start to the next must then be 3 or 5, to leave no new run or one pair. If some distance is 3, two forbidden triples touch, creating a gap of at least 6 between consecutive new pairs. That violates the same rule on the next row. If all distances are 3, the next row is all zero, already excluded. Hence all distances are 5. Conversely the repeated 11000 in z advances by one phase each step and attains equality. In terms of the original bits this is exactly the repeated 11100 wave up to rotation, the same spatial necklace as in the [raw exceptional honeycomb classification](https://github.com/eliottcassidy2000/math/commit/e10ff79adfab2e57bdf463e828e1b0e27caa8412), now selected by minimum average zero density rather than by inverse multiplicity. It does not imply that the seed approaches this wave or that the tournament constant 2/35 is sharp.
+
+Independent finite check: enumerating all periodic orbits on ring widths 1 through 14 found exactly one density-equality orbit at widths 5 and 10, and none at the other widths.
