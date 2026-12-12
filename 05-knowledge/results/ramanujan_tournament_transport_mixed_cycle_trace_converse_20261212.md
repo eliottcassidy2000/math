@@ -49,6 +49,21 @@ For \(p=2\) and \(n\) even every odd \(d\) has even repeat factor, so there are 
 
 At \(q=9,n=3\), the generator has three 3-cycles and twelve 6-cycles. Ordinary transport still costs **12** with cuts. Required converse costs **12 without a cut, 6 with one**: the even contribution vanishes, \(S=27,\ Q=3,\ h=3\). Already for \(p=2,e=3,n=3\), the odd Gram correction is 8, not \(\varphi(9)=6\); every positive power of 3 dividing 9 contributes a weight. For an identity permutation the statements still apply: each length is 1, and the formula is the usual minimum number of pairs on the same side of a balanced cut.
 
+## 3. New refinement: exactly when the cut optimizer has two phases
+
+The minimum above was independently obtained in [Lagrange's concurrent note](lagrange_tournament_frobenius_all_degrees_switch_converse_edits_20261212.md). We can go further and count its positive-tier phases, and count the optimal odd signs for all odd-characteristic trace-one powers.
+
+For any marked permutation, every optimal product assignment is **uniform within each positive tier**: otherwise a same-tier mismatch adds a strictly positive term to the independently sharp unary bound. At the globally lowest tier, if it is positive, its uniform sign is uniquely prescribed by its antipodes. At any positive tier above the minimum, all \(+1\) is optimal. All \(-1\) is also optimal **iff** its antipodes want \(-1\), there is exactly one lower vertex cycle, and its length is coprime to every length in the tier. Indeed a negative cycle of length \(L\) pays \(\sum_{J\text{ lower}}\gcd(L,J)\) to the lower tier and saves at most one antipode. Equality can hold only when that sum is one for every cycle switching negative. At most one tier can have this two-phase degeneracy, since a third distinct tier already has two lower cycles. This explains why a fixed root produces two phases in the quadratic clock, while three odd triples below the six-cycles at \(q=9,n=3\) force just one even phase.
+
+For an odd-characteristic trace clock with required converse let \(s'\) be the single odd-multiplicity length from §2. Let \(n_L\) count odd cycles of length \(L\). The number of optimal product assignments **on the odd tier** is
+\[
+2\binom{n_{s'}}{(n_{s'}+1)/2}
+\prod_{L\mid s',\,L<s'}
+\left[\binom{n_L}{n_L/2}+\binom{n_L}{n_L/2+1}\right]
+\prod_{L\nmid s',\,L\text{ odd}}\binom{n_L}{n_L/2}.
+\]
+Products over absent types have unit factors. To prove this, set \(\Delta_r=\sum_{r\mid L}z_L\). All optimal signs saturate every parity bound, so \(\Delta_r=0\) outside the divisors of \(s'\) and \(\Delta_r=\pm1\) on them. Invert: all \(z_L\) outside that chain are zero, while \(s'\) is 1 or a prime power and the chain has \(z_L=\Delta_L-\Delta_{pL}\) below the top (take the prime of \(s'\) when \(s'>1\)). Conditional on the next sign, the two choices yield \(z_L=0\) or \(z_L=\pm2\). Their binomial weights have the same sum for either parent sign. The top contributes the leading factor. The products count assignments to named **cycles**, not complete orientations or cuts. To count vertex sign vectors, multiply by the number of optimal positive-tier phases and \(2^{\sum_i(L_i-1)}\); divide by two for distinct cuts on any nonempty board. For \(q=9,n=3\) there are exactly six optimal product assignments, and hence \(6\cdot2^{65}\) distinct cuts permitting the six-edit minimum.
+
 ## Sources and exact replay
 
 The [September cycle-sign audit](overnight2_20260906_signed_cycle_audit.md), §§1–2, isolates fixed cycle products and the difference between balanced and antibalanced data. [Harary–Kabell, §§1–2](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4FC857BB402340C68D4694FC2D046231/S0013091500006398a.pdf) makes the vertex-mark/sign-product correspondence precise. The retained object here is the sign around each **comparison orbit of unordered pairs**, not around an original graph cycle. The gcd Gram step for odd cycles extends the quadratic-clock comparison; it is the field trace's parity pattern, not the abstract Gram identity alone, that supplies the simultaneous equality witness. This proof does not assign new meanings to the repository's operation symbols.
