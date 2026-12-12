@@ -65,3 +65,41 @@ if(z.firstBelow!==59||z.thirdOdd!==4||z.descendsTo!==23||z.odds!==37||
  JSON.stringify(z.rows[2])!=="[81,27,[0,3,12,21]]")throw Error(JSON.stringify(z));
 console.log(z);
 ```
+
+## Transport to the actual inverse clock and elliptic table
+
+[The independent 27-state inverse-clock construction](https://app.slack.com/archives/C0CR5PHT4LR/p1797097709533359) starts from 27→41. Its odd predecessors of 41 are n_j=(82·4^j−1)/3. Then [3n_j+1]=[2]^(2j) modulo 81. Therefore the three Pythagorean moves +3,+12,+21 of the clockwise Moore coordinate become **+15,+6,+24** in the inverse predecessor index (multiply by 2⁻¹ modulo 27). This comparison is with the inverse phase index, not with a time step along the forward excursion.
+
+The same clock goes into the elliptic group in that construction. Independently counted below, E: y²=x³+x²−θ over F₂₇, θ³=θ+1, has 27 points and P=(1+θ,1+θ+θ²) has order 27. Send clock coordinate j to jP. The **Pythagorean edge relation is exactly the difference-table test**
+
+    B(U,V) = 1 iff V−U ∈ 3P + E(F₂₇)[3].
+
+In particular it is a rational 3-torsion coset, not a test on the affine x-coordinate of an elliptic point. The image under multiplication by 3 of this coset is the single point 9P. Conversely an edge is precisely the pullback of translation by 9P on the image of [3], which explains the nine-fiber compression. Nothing here turns arbitrary point addition into a Collatz odd shortcut.
+
+```js
+function elliptic(){
+ const V=Array.from({length:27},(_,i)=>[i%3,Math.floor(i/3)%3,Math.floor(i/9)]);
+ const mod=x=>(x%3+3)%3, enc=z=>z.reduce((s,a,i)=>s+mod(a)*3**i,0);
+ const add=(a,b)=>enc(V[a].map((x,i)=>x+V[b][i])), sub=(a,b)=>enc(V[a].map((x,i)=>x-V[b][i]));
+ function mul(a,b){const c=Array(5).fill(0);for(let i=0;i<3;i++)for(let j=0;j<3;j++)c[i+j]+=V[a][i]*V[b][j];
+  for(let i=4;i>=3;i--){c[i-2]+=c[i];c[i-3]+=c[i];}return enc(c.slice(0,3));}
+
+ const inv=x=>{for(let j=1;j<27;j++)if(mul(x,j)===1)return j;throw Error("inv");};
+ const sq=x=>mul(x,x), neg=x=>sub(0,x), cube=x=>mul(x,sq(x));
+ const pts=[null];
+ for(let x=0;x<27;x++)for(let y=0;y<27;y++)if(sq(y)===sub(add(cube(x),sq(x)),3))pts.push([x,y]);
+ function plus(A,B){
+  if(!A)return B;if(!B)return A;const [x,y]=A,[z,w]=B;
+  if(x===z&&add(y,w)===0)return null;
+  const m=x===z?mul(x,inv(y)):mul(sub(w,y),inv(sub(z,x)));
+  const u=sub(sub(sub(sq(m),1),x),z),v=sub(mul(m,sub(x,u)),y);return [u,v];
+ }
+ const A=[4,13], words=[null];
+ for(let j=1;j<=27;j++)words.push(plus(words[j-1],A));
+ return {points:pts.length, distinct:new Set(words.slice(0,27).map(String)).size, ninth:words[9], final:words[27],deltas:[3,12,21].map(j=>words[j])};
+}
+const Echeck=elliptic();
+if(Echeck.points!==27||Echeck.distinct!==27||Echeck.final!==null||
+ JSON.stringify(Echeck.deltas)!=="[[17,5],[7,8],[19,7]]")throw Error(JSON.stringify(Echeck));
+console.log(Echeck);
+```
