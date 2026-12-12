@@ -18,6 +18,12 @@ For each pair U,V, **even if their full intersection is not independent**, let F
 
 For M=B, the mask is exactly ordinary compatibility. For M empty, using U=V forces agreement of each word on every nonedge, which in turn suffices for all comparisons: this recovers the fully clone-stable criterion. For a single mark z the same self-pair reduction suffices: any type avoiding z must be constant on independent pairs; if both contain z, the independent overlap must contain z and only its nonneighbors, on which each word is separately constant. For multiple marks, the two sets of marks may be incomparable, so one should keep the full pair mask rather than assume this reduction.
 
+## A smaller exact test for one singleton
+
+For M={z}, the test reduces to edge equalities and triangle NAE, no spoke variables. Perform the fully cloned edge-equality test on B−z, as in the all-positions criterion: identify all edges of each triangle-free induced set that is not complete bipartite (a degenerate edgeless case does not matter). Additionally, identify all edges of **every** triangle-free induced subset of the nonneighbors of z, whether or not complete bipartite. Keep the triangle NAE test over the full boundary, including triangles through z. The equalities involve no edge incident to z. The extra identifications can use only sets of size at most four: pair up their edges and inspect the union of the two endpoint sets.
+
+Necessity of the additional identifications follows by taking any such subset W, considering the type W∪{z}, and using its self-pair with the fixed mark z. Its spokes to W must all equal the z-spoke, so every edge of W must have the opposite color. For sufficiency, types avoiding z use the fully cloned spoke rule: their words are constant on independent overlaps. In a type containing z, give z and all its nonneighbors the opposite color to their induced edges, arbitrary if none, and give its neighbors the other color. Its z-neighbors are independent within the type. Then its boundary-edge triangles work, and two such types are constant on their shared independent overlap, as in the marked-apex lemma. This is strictly more permissive than requiring every triangle-free induced subset of B−z to have monochromatic edges: complete bipartite subsets that contain a z-neighbor need not be subjected to that blanket rule.
+
 ## Quantitative monochromatic box
 
 Any C-coloring of a Cartesian product of d sets of size N has a monochromatic product of two **distinct** choices per set if
