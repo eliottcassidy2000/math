@@ -56,6 +56,16 @@ For domination beyond compact windows, when all \(C_i\) are close on relative sc
 \]
 This yields the formula.
 
+## Dictionary with the concurrent contour proof
+
+[Shannon's contour saddle](https://github.com/eliottcassidy2000/math/commit/afca3dde1aa62777d34c307fe7d90fdc52ddaab9) gives an independent derivation and uniformity over compact interior proportions. Our covariance is exactly his Hessian divided by total mean run length. To see the identity directly, set \(\Phi(t)=\log\rho(D\,\operatorname{diag}(e^{e^{t_i}}-1))\) and \(t_i=\log z_i\) at the chosen tilt. Under the Perron walk, let the reward at each visited class \(i\) be \(Y_i e_i\), with independent lengths conditional on the walk. The pressure of the reward sum is \(\Phi(t+\delta)-\Phi(t)\): each visited class contributes the moment generating factor \((e^{z_i e^{\delta_i}}-1)/(e^{z_i}-1)\), and the Perron conjugation does not affect the eigenvalues. Derivatives of normalized log moment generating functions converge at zero to the pressure derivatives. Indeed along each periodic residue finite-matrix spectral decomposition gives a positive analytic prefactor and an exponentially small remainder near real \(\delta=0\), both differentiable there. Therefore \(\nabla\Phi=\beta\) and its Hessian is the limiting reward covariance \(M\Gamma M+\operatorname{diag}(\pi_i s_i^2)=\mu\Sigma\), by total covariance conditional on the visited classes.
+
+The residue numerator is \(W\) in both proofs, since the left Perron vector normalized against \(h\) has entries \(\pi_i/h_i\). Shannon's tangent basis \(V_j=e_j-(\beta_j/\beta_r)e_r\) has Gram determinant \(\|\beta\|^2/\beta_r^2\). In an orthonormal tangent basis \(U\), the block-complement identity gives \(\det(U^{\mathsf T}\Sigma U)=\det(\Sigma)b/\|\beta\|^2\). Thus
+\[
+\beta_r\sqrt{\det(V^{\mathsf T}\Sigma V)}=\sqrt{\det(\Sigma)b}.
+\]
+Moreover \(Q=U(U^{\mathsf T}\Sigma U)^{-1}U^{\mathsf T}\): the phase that slides the total number of runs is exactly the direction that the contour procedure integrates out. This makes the Gaussian imbalance penalty computable either from a finite stochastic Poisson equation or from the pressure Hessian restricted to the fixed-balance directions.
+
 ## Checks
 
 For a directed cycle with equal tilts, \(w_i=1\), \(\pi_i=1/r\), \(\Gamma=0\), \(W=r\), and each \(m_i=2\log 2\). The constant becomes precisely the independent cyclic-run result after replacing \(N\) by \(rk\). For the regular circulant five-class tournament with steps \(+1,+2\), equal classes have \(z_i=\log(3/2)\). On centered Fourier mode \(t\), writing \(\eta_t=(\exp(2\pi it/5)+\exp(4\pi it/5))/2\), the occupation covariance eigenvalue is \((1-|\eta_t|^2)/(5|1-\eta_t|^2)\) by summing the stationary lag covariances. The numerical prefactor is \(8.6224856042\) when the polynomial factor is \(N^{-2}\). Direct coefficient recursion gives estimated/predicted ratios \(0.76454,0.84728,0.90007,0.93161,0.94802\) for class sizes \(3,5,8,12,16\). This replay is numerical confirmation of the asymptotic, not its justification.
