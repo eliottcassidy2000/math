@@ -83,3 +83,31 @@ for (const [B,lost,index] of banks){
  print({B,evenRegistrations:M.length,R,got});
 }
 ```
+
+## Addendum: the entirely odd case
+
+For completeness now suppose all cycle lengths are odd. Every shift is even. Let \(t\) be the number of active odd lengths.
+
+* For \(t=0\), the full lattice is unchanged.
+* For \(t=1\), the unique active population must itself use even permutations. If its size \(b\) is 2 at length \(d\), only the identity cycle matching is legal, so only the two diagonal blocks have shift contrasts: rank \(R-2(d-1)-1\), primitive. For \(b=3\), rank \(R-2\), primitive. For \(b=4\), rank \(R\), two factors 2. For \(b\ge5\), the full lattice is unchanged. In the last three cases the alternating group is transitive, so every block can be occupied and all shift differences are present. The three even permutation matrices at size 3 have disjoint supports; their differences form a primitive rank-two lattice. For size 4 and beyond use [Euler's integral alternating-matching calculation](https://github.com/eliottcassidy2000/abstract-structures/blob/2e6d8c356684462d147ac4e6da1083e6b556fe4b/tensor-gluing/even-seam-width-five.md).
+* For \(t=2\), two size-2 banks lose exactly one rank, with no torsion. If both sizes are 2 or 3 and at least one is 3, the rank is \(R\) with one factor 3. A size \(\ge4\) makes the lattice full.
+* For \(t\ge3\), all sizes 2 give rank \(R\) with one factor 2. Any larger size makes the lattice full.
+
+For the multi-bank cases every block is occupiable: choose a permutation reaching the block and, if necessary, compensate with an odd permutation on a different bank. Thus the shift-difference kernel splits off. For active bank \(i\), first quotient its zero-margin lattice by same-sign permutation differences. These differences are legal single-bank contrasts: put an odd matching on another active bank if both endpoints are odd. The quotient is cyclic on \(u_i\), the class of any odd permutation minus identity. Its order is infinite for size 2, is 3 for size 3 by the single primitive \(S_3\) affine relation, and is 1 for larger sizes by the relations changing the odd count by 2 and by 3. Globally even tuples give exactly the further relations \(u_i+u_j=0\) for \(i\ne j\), since any even support splits into pairs. With two banks the cyclic quotient has the gcd of the two orders (use zero for infinite order). With three or more banks all generators coincide up to sign and have order dividing 2. A single bank of order 3 or 1 then makes the quotient trivial. This computes rank and Smith factors in the raw port lattice.
+
+Eleven additional exact census checks (reuse the functions above):
+
+```js
+const bank=[
+ [[[1,2]],1,0,0], [[[3,2]],5,0,0], [[[1,3]],2,0,0],
+ [[[1,4]],0,2,2], [[[3,4]],0,2,2], [[[1,5]],0,0,0],
+ [[[1,2],[3,2]],1,0,0], [[[1,3],[3,2]],0,3,1],
+ [[[1,3],[3,3]],0,3,1], [[[1,2],[3,2],[5,2]],0,2,1],
+ [[[1,3],[3,2],[5,2]],0,0,0],
+];
+for (const [B,lost,t,count] of bank){
+ const R=B.reduce((a,[d,b])=>a+(d-1)*b*b+(b-1)**2,0);
+ const M=sample(B), got=[2,3,5,7].map(p=>rank(M,p)),want=[2,3,5,7].map(p=>R-lost-(p===t?count:0));
+ if(got.join()!==want.join())throw Error(JSON.stringify({B,got,want}));print({B,R,got});
+}
+```
