@@ -14,7 +14,7 @@ Let E₀ be the points reducing nonsingularly on a minimal model and E₁ the ke
 ```
 We will identify the disk B,C∈1+p Z_p with an entire odd Tate descent coset at p=2 and 3, not only prove that both sets are simultaneously nonempty.
 
-## At 3: two nonsingular components become four exactly at the marked norm seed
+## At 3: the rational component group grows from two to four exactly at the norm seed
 
 Assume j=v₃(T−9)≥3. The displayed model is minimal since v₃(c₄)=2. Twist by −3 and divide by the corresponding Weierstrass scale to obtain
 ```
@@ -56,3 +56,9 @@ We can again read the **actual disk** from the minimal frame. Suppose B,C are od
 is the difference of two odd integers of Z₂, so X≡0. Conversely X≡0 gives v₂(u)=2 and v₂(u−4)=v₂(u−4T)=4. The inverse formulas then give v₂(B+C)=v₂(Tx−1)=1 and BC a unit. The monic equation for B,C now makes both units. In that frame X≡0 is exactly singular reduction; hence the odd-ratio disk is precisely the other component when q is a norm, and empty otherwise. Its three first finite branches come from residue norm-one labels within a fixed local component, as in [Hadamard's ratio prefix tree](hadamard_sunrise_dyadic_tate_splitting_and_norm_orbit_20261212.md), not from three different components.
 
 **The T=0 distinction.** At the inert primes p>3 in [Euler's marked half-period calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797049496573809), q has valuation 2v_p(T); the unmarked nonsplit multiplicative component group is therefore always C₂. After the marked quadratic half-period quotient, the period has valuation v_p(T), so the component group becomes trivial at odd depth and C₂ at even depth by the same unramified argument. This is exactly the piece of norm information the unmarked period forgot, not a fourth independent local mechanism.
+
+The reciprocal mark can be read in the same global Weierstrass equation, giving a direct check of [Euler's rational half-period argument](https://app.slack.com/archives/C0CR5PHT4LR/p1797049510213859). The origin (1:0:0) is exchanged with (0:1:−1). At this latter point put X=t,Y=1,Z=−1+s. The projective cubic equation gives s=(T−1)t+O(t²), so x=X/(X+Y+Z) tends to 1/T and the mark maps to (u,Y)=(0,0). The quotient by this actual rational point of order two has equation
+```
+           y²=x(x²−2a x+(a²−4b)).
+```
+For p>3 with v_p(T)>0, its reduction is y²=x(x+3)², whose node has splitting class −3. Its minimal discriminant valuation is v_p(T), since the discriminant is 16(a²−4b)²·16b and a²−4b is a unit at T=0. The original curve reduces to y²=x²(x−3), with the same splitting field and discriminant valuation 2v_p(T). Both models have unit c₄ at T=0 for p>3. Thus the width-halving marked comparison is visible in two explicit integral Weierstrass models, without choosing a local square root of the period.
