@@ -33,7 +33,7 @@ The replay's integer products, sums and packed binary64 keys are exact: all stay
 
 ## Third sieve: the mod-32 ledger only reads the odd bases
 
-Over the units modulo 32, the exponent of the group is 8, so a⁹≡a for odd a, and even a has a⁹≡0. Thus even after the [mod-19 and mod-27 signed character sieves](https://github.com/eliottcassidy2000/math/commit/04de77cf75bb698b56a2233ff262a3204dd15802), the signed sum of the *odd bases* must separately vanish modulo 32. More generally, for odd k≥3, reduction modulo 2^(2+v₂(k−1)) replaces kth powers of odd bases by the bases themselves and even bases by zero: the unit-group exponent divides k−1, and k≥2+v₂(k−1) (equality for k=3 and k=5).
+Over the units modulo 32, the exponent of the group is 8, so a⁹≡a for odd a, and even a has a⁹≡0. Thus even after the [mod-19 and mod-27 signed character sieves](https://github.com/eliottcassidy2000/math/commit/04de77cf75bb698b56a2233ff262a3204dd15802), the signed sum of the *odd bases* must separately vanish modulo 32. More generally, for odd k≥3, reduction modulo 2^(2+v₂(k−1)) replaces kth powers of odd bases by the bases themselves and even bases by zero: the unit-group exponent divides k−1, and k≥2+v₂(k−1) (equality only for k=3). The modulus is sharp uniformly over odd bases: a=3 attains v₂(3^(k−1)−1)=2+v₂(k−1) by the elementary 2-adic lifting formula.
 
 An exact dynamic count on bases 1,…,32, using the five coordinates (number of plus terms, number of minus terms, the two signed character sums, signed odd-base sum mod 32), gives:
 
