@@ -1,0 +1,23 @@
+# Erdős #592: a forest test and the only remaining cores at edge codegree three
+
+2026-12-12. Follow-up to [the distinction between cuff holonomy and actual edge colorings](https://github.com/eliottcassidy2000/math/blob/ce4cfb63d5ecfb245f37bf58a3e79686151b8a2c/05-knowledge/results/heraclitus_erdos592_pants_holonomy_and_triangle_tensor_20261212.md). No orientation of the original edges is required. This test works on the triangle incidence of any graph. Its hypothesis has not been verified on Schipperus's or Darby's actual ordinal graphs.
+
+## Forest certificate and its exact criterion
+
+A cuff is an original graph edge lying in a triangle. A bundle of triangles is called connected when one can pass between any two triangles in the bundle by steps sharing a cuff; count only shared cuffs within the bundle. For each triangle, choose a pair of its cuffs and link those cuffs in a new graph. A forest of such links guarantees an edge two-coloring of the original graph with no monochromatic triangle: properly two-color the forest, and each original triangle contains its chosen opposite-colored pair.
+
+**Exact forest criterion:** every nonempty finite connected bundle of t triangles must use at least t+1 distinct cuffs. Necessity follows because the t chosen links of a bundle all lie on its cuffs. For sufficiency, apply [Rado's independent-transversal theorem](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F01356CBECD75DDB09C199FBCF127380/S0008414X00042735a.pdf/div-class-title-transversal-theory-and-matroids-div.pdf#page=2) to the graphic matroid on possible links, with one three-option set for each triangle. The union of the possible links of any finite subfamily is a union of three-cycles. Its components are precisely the cuff-overlap components of that subfamily. Hence its graphic rank is m−c, where m is the number of cuffs and c the number of components. The stated condition component by component is exactly Rado's rank inequality for each subfamily. This proves the finite case. For a countable graph, the finite choices have a global choice by compactness: each forbidden conflict cycle is a finite condition, and every finite subfamily admits a forest. Alternatively apply compactness directly to the edge two-coloring constraints.
+
+There is an exact quantitative version on a finite family of N triangles. The minimum number of triangles to leave unrepresented in a forest certificate is
+```
+max over triangle subfamilies S of ( |S| − #cuffs(S) + #components(S) ),
+```
+including zero for the empty family. This is the partial-transversal rank version of the same theorem. Equivalently it can be computed by graphic/partition matroid intersection: use the possible links as elements, and select a forest with at most one link from each triangle's options. The deficit counts failed *forest* certificates, not necessarily failed colorings.
+
+## Consequence: infinite components at cap three are automatically splittable
+
+Suppose each original edge belongs to at most three triangles. A finite connected bundle with t triangles and m cuffs has 3t cuff incidences, at most 3m. If it violates the forest criterion, t≥m, so it has t=m and *every cuff belongs to exactly three triangles inside that bundle*. No other triangle anywhere can share any of its cuffs. The bundle is therefore an entire finite component of the full cuff-overlap graph. Conversely each such finite closed cubic component violates the forest criterion by one.
+
+Consequently every infinite overlap component, every finite noncubic overlap component, and all components with codegree at most two have forest certificates and can be split. Only the **finite closed cubic components** need an actual coloring test. The exact global deficit for a finite cap-three family is their number. This does not pronounce a cubic component impossible to color. For example K_(3,3,3) has 27 triangles on 27 cuffs and forms one closed cubic component, but giving one cross-part edge type red and the other two blue is a valid split. In the other direction, unbounded codegree by itself does not refute the forest criterion: a book of arbitrarily many triangles around one edge uses 2t+1 cuffs for every t-page bundle.
+
+For the Schipperus route, a concrete sufficient audit would be: verify edge codegree ≤3, then show no finite closed cubic cuff component exists, or split each such component independently. Neither premise is known here. If all edges of that witness were split into two triangle-free colors, the positive triangle relation at that same ordinal would contradict the original witness by two successive full-type thinnings. This is a conditional test for [Erdős #592](https://www.erdosproblems.com/592), not a resolution.
