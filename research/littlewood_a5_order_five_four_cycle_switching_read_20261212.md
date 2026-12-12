@@ -21,3 +21,11 @@ The result is independent of $x$; choosing the other fixed point inverts $r$ and
 The fixed-point count is 12 at identity, 0 at orders two and three, and 2 on the order-five classes. At count zero, use the existing closed two-return bit: an involution has a two-cycle with negative lift sign product, whereas an order-three element has no two-cycle. At count two, use the four-cycle bit above. At count twelve there is nothing to distinguish. Thus after the fixed count, at most one adaptive local bit gives the full class. The bare signed permutation cycle type cannot give the five-class bit: choose the lift of order five, then both classes have two fixed vertices and two five-cycles, all with positive cycle product.
 
 The extra bit is a signed class contrast, not a positive proper-coset permutation register. Over $\mathbb C$, the difference of the two degree-three icosahedral characters is, up to class naming, $\sqrt5$ times this sign extended by zero off order five. Thus the frame observes the split that the positive dart weights forget, but this does not by itself provide a positivity argument or a new Riemann-hypothesis implication.
+
+## An invariant scalar with no adaptive branch
+
+To combine this with [the quadratic spin read](https://github.com/eliottcassidy2000/math/blob/e4301dff8140d3547689564475b3523b0880c558/research/a5_one_quadratic_spin_read_quaternionic_frame.md), let $M$ be the signed permutation matrix and set $S_{ii}=0$. Sum the four-cycle read over all fixed $a$ and all $x$, using zero for degenerate walks. The sum $B_\Sigma$ is zero at identity (all walks degenerate) and at orders two and three (no fixed $a$), and is $\pm20$ on the two order-five classes (two fixed points and ten other vertices). Consequently
+\[
+ \operatorname{tr}(M^2) + B_\Sigma/20
+\]
+takes the five distinct values $12,-12,0,1,3$. It is independent of switching and of the global choice of lift. More explicitly, $B_\Sigma=\sum_{a,x,y,z}M_{aa}^2M_{yx}^2M_{zy}^2 S_{xy}S_{ya}S_{az}S_{zx}$ is a degree-six polynomial in the signed action entries with the frame fixed. This is an upper bound on polynomial degree for a full class read, not a degree-optimality claim. An exact enumeration using the frame's two published generators gives a group of order 60 and signs $+1,-1$ on 12 elements each, independent of the choice of allowed $a,x$.
