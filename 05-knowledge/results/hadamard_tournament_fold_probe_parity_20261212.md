@@ -35,3 +35,18 @@ The centered matrix has a direct local realization: using a fixed reference r, k
 There is also a polynomial-time decoder for the board up to rotation, not an efficient generic Hamiltonian-count algorithm. Given B, fix u_r=0. Any realization has K_ij=B_ij+u_i-u_j and thus each u_i is one of the two numbers ±1−B_ir. For each pair forbid the assignments with B_ij+u_i-u_j outside {−1,1}; each forbidden assignment is one two-literal clause. Every satisfying assignment is a valid tournament with centered projection B; solve the resulting 2-SAT once and count on any recovered representative. A normalized representative can be chosen by rotating the strong-component order so that the component of the least label comes first.
 
 Thus the information discarded by centering is exactly a choice of where to cut the circular order of strong components. Chan–Pak path counts and marked covers never needed that choice.
+
+## Small-order replay and all-order size distribution
+
+Exhaustively grouping the labeled boards by their rooted circulations, and independently computing strong-component counts by transitive closure and Hamiltonian counts by subset DP, gives:
+
+| n | boards | fibers | size : number of fibers |
+|---|---:|---:|---|
+| 1 | 1 | 1 | 1:1 |
+| 2 | 2 | 1 | 2:1 |
+| 3 | 8 | 4 | 1:2, 3:2 |
+| 4 | 64 | 38 | 1:24, 2:8, 4:6 |
+| 5 | 1024 | 728 | 1:544, 2:120, 3:40, 5:24 |
+| 6 | 32768 | 26704 | 1:22320, 2:3304, 3:720, 4:240, 6:120 |
+
+Every checked fiber had constant Hamiltonian count and size equal to its strong-component count. In general, if S(z) is the exponential generating series for nonempty strongly connected labeled tournaments, the exponential generating series of size-k fibers is S(z)^k/k: ordered sequences of k disjoint labeled nonempty components admit a free rotation action. The total centered census has series −log(1−S(z)), while the uncompressed tournament census has series 1/(1−S(z)).
