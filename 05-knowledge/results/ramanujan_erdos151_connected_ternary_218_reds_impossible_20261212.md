@@ -19,7 +19,7 @@ unique blue edge. Translation pins one mark's start at zero.
 For two marks of the same direction, translating after
 interchanging their names identifies opposite displacements,
 and a displacement on the original line is disallowed.
-This is [Hardy's placement reduction](hardy_erdos151_four_ternary_relations_fourier_cutoff_20261212.md).
+This is [Hardy's placement reduction](https://app.slack.com/archives/C0CR5PHT4LR/p1797094073812539).
 
 The four mixed triples form a cycle with common successive
 axes a=1, b=3, c=27, d=10. Written in this basis the private
