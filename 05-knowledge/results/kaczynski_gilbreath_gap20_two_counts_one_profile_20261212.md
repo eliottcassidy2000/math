@@ -56,3 +56,37 @@ const K=[1,2].map(j=>{const n=h[j+3]*h[0],d=h[j]*h[3],k=gcd(n,d);return [String(
 if(JSON.stringify(K)!=='[["5702837409802000","5690970465945303"],["131354797907005952","119496334748283801"]]')throw Error("weight interactions");
 
 ```
+
+## A finite guard cap of 269
+
+All twelve words admit explicit CRT guard covers using odd primes at most **269**; ten of the words work with cap **263**. This certifies only a finite congruence construction. All words have 14 forced odd primes and 84 free skipped sites after installing them. The cap-263 witnesses use 41 new guards, the cap-269 witnesses use 42. These are upper certificates, not minima. In particular the earlier exclusion through \(10^{35}\) and these admissible congruence patterns are compatible.
+
+To obtain the covers, select one legal residue class per prime and update a class to cover strongly weighted uncovered sites; raise the weights of sites that remain uncovered. The direct verifier below is independent of the search. Pairs \((p,r)\) denote covered **half-offsets**, so actual starts satisfy \(x\equiv-2r\pmod p\). Reflection sends \(r\mapsto737-r\). The complete finite system forces every unmarked site composite for sufficiently large progression indices, while no marked site is divisible by any guard. It therefore supplies the usual conditional consecutive-window construction under Dickson's conjecture, without asserting any prime occurrence.
+
+Run the following separately after the original twelve-word bank generator:
+
+```js
+const guards=[
+[[47,38],[59,30],[61,32],[67,61],[71,38],[73,53],[79,39],[83,65],[89,8],[97,17],[101,50],[103,58],[107,74],[109,107],[113,109],[127,118],[131,29],[137,128],[139,111],[149,32],[151,123],[157,90],[163,156],[167,163],[173,140],[179,77],[181,47],[191,15],[193,108],[197,163],[199,68],[211,145],[223,136],[227,70],[229,159],[233,41],[239,18],[241,137],[251,164],[257,13],[263,49]],
+[[47,38],[59,30],[61,39],[67,61],[71,38],[73,61],[79,15],[83,10],[89,8],[97,43],[101,55],[103,84],[107,74],[109,107],[113,61],[127,67],[131,50],[137,69],[139,90],[149,32],[151,13],[157,88],[163,78],[167,141],[173,124],[179,18],[181,47],[191,123],[193,108],[197,163],[199,68],[211,26],[223,136],[227,43],[229,81],[233,156],[239,206],[241,137],[251,184],[257,215],[263,159]],
+[[47,38],[59,39],[61,32],[67,39],[71,38],[73,13],[79,37],[83,7],[89,48],[97,50],[101,68],[103,41],[107,74],[109,107],[113,2],[127,49],[131,121],[137,69],[139,111],[149,32],[151,123],[157,140],[163,34],[167,164],[173,89],[179,83],[181,178],[191,145],[193,108],[197,8],[199,109],[211,48],[223,82],[227,85],[229,222],[233,47],[239,18],[241,15],[251,245],[257,50],[263,4]],
+[[47,38],[59,48],[61,32],[67,51],[71,38],[73,13],[79,39],[83,18],[89,85],[97,82],[101,50],[103,102],[107,74],[109,75],[113,109],[127,98],[131,29],[137,130],[139,8],[149,137],[151,75],[157,17],[163,68],[167,164],[173,140],[179,2],[181,47],[191,139],[193,3],[197,100],[199,90],[211,85],[223,34],[227,89],[229,130],[233,123],[239,6],[241,15],[251,40],[257,13],[263,49]],
+[[47,38],[59,30],[61,18],[67,39],[71,38],[73,13],[79,39],[83,10],[89,48],[97,21],[101,50],[103,51],[107,74],[109,43],[113,19],[127,49],[131,4],[137,34],[139,18],[149,32],[151,13],[157,156],[163,50],[167,55],[173,107],[179,172],[181,47],[191,160],[193,108],[197,8],[199,68],[211,85],[223,199],[227,132],[229,22],[233,30],[239,65],[241,15],[251,123],[257,13],[263,34]],
+[[47,38],[59,30],[61,39],[67,51],[71,38],[73,13],[79,27],[83,18],[89,48],[97,82],[101,68],[103,51],[107,74],[109,107],[113,42],[127,49],[131,66],[137,69],[139,111],[149,32],[151,123],[157,140],[163,50],[167,19],[173,90],[179,8],[181,178],[191,53],[193,144],[197,74],[199,109],[211,191],[223,15],[227,191],[229,93],[233,47],[239,164],[241,82],[251,245],[257,215],[263,49],[269,228]]
+];
+const primes=[];for(let p=3;p<=737;p+=2)if(primes.every(q=>p%q))primes.push(p);
+const got=[];
+for(let i=0;i<12;i++){
+ const X=[0];for(const c of bank[i])X.push(X.at(-1)+(c===":"?10:Number(c)));
+ if(X.at(-1)!==737)throw Error("span");
+ const fixed=primes.flatMap(p=>{const T=new Set(X.map(x=>x%p));return T.size===p-1?[[p,Array.from({length:p},(_,x)=>x).find(x=>!T.has(x))]]:[];});
+ const V=new Set(X),U=Array.from({length:738},(_,i)=>i).filter(x=>!V.has(x)&&!fixed.some(([p,r])=>x%p===r));
+ if(fixed.length!==14||U.length!==84)throw Error("free counts");
+ const fresh=guards[Math.floor(i/2)].map(([p,r])=>[p,i%2?(737-r+p*738)%p:r]),all=fixed.concat(fresh),cap=Math.max(...all.map(t=>t[0]));
+ got.push(cap);
+ if(new Set(all.map(t=>t[0])).size!==all.length||all.some(([p])=>!primes.includes(p))||X.some(x=>all.some(([p,r])=>x%p===r))||U.some(x=>!fresh.some(([p,r])=>x%p===r)))throw Error("guard");
+ const W=fresh.length;if((cap===263&&W!==41)||(cap===269&&W!==42))throw Error("guard count");
+}
+if(got.join()!=="263,263,263,263,263,263,263,263,263,263,269,269")throw Error("caps");
+
+```
