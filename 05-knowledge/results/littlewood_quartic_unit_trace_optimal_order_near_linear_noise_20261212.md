@@ -1,16 +1,16 @@
-# Four unit traces at a time give an optimal-order quartic bank with near-linear noise
+# Two unit traces at a time give an optimal-order quartic bank with near-linear noise
 
 December 12, 2026. [Prime-phase quartic sampling](https://github.com/eliottcassidy2000/math/commit/558c325777b211f788cbefd1b2c4817767862805) gives a linear noise scale with O(n²) reads, and [Euclid's cubic conditioning](https://github.com/eliottcassidy2000/math/commit/2326180f55a440837b12e54a8b1432032011e554) gives optimal-order reads with nearly square-root noise in a different model. A two-block exact filter gives both short read order and almost linear noise in the **real, sign-weighted skew quartic** model.
 
-**Theorem.** For every fixed 0<ε<1 there exists a common nonadaptive bank of Θ(n²/log n) ordinary quartic traces of sign-weighted real skew tournament matrices, arranged in groups of four. It recovers the labeled tournament modulo switching and reversal despite additive error ≤n^(1−ε) on good scalar readings. It corrects any prescribed fraction strictly below 1/2 of wholly corrupted **groups**, hence any prescribed fraction strictly below 1/8 of wholly corrupted **individual** readings regardless of their positions. There is no efficient decoder claim; the lower bound on read order applies even to noiseless adaptive decoding in this discrete sign-weight family.
+**Theorem.** For every fixed 0<ε<1 there exists a common nonadaptive bank of Θ(n²/log n) ordinary quartic traces of sign-weighted real skew tournament matrices, arranged in pairs. It recovers the labeled tournament modulo switching and reversal despite additive error ≤n^(1−ε) on good scalar readings. It corrects any prescribed fraction strictly below 1/2 of wholly corrupted **groups**, hence any prescribed fraction strictly below 1/4 of wholly corrupted **individual** readings regardless of their positions. There is no efficient decoder claim; the lower bound on read order applies even to noiseless adaptive decoding in this discrete sign-weight family.
 
 ## Filter and freeze
 
-Partition vertices into U and W and give independent Rademacher signs to all unordered edges. Let T(s,t) be tr(A⁴), where s,t∈{−1,+1} additionally multiply the internal U-edges and internal W-edges. Take
+Partition vertices into U and W and give independent Rademacher signs to all unordered edges. Let T(t) be tr(A⁴), where t∈{−1,+1} multiplies the internal W-edges. Take
 ```
-B = [T(+,+)−T(−,+)−T(+,−)+T(−,−)]/4.
+B = [T(+)−T(−)]/2.
 ```
-This selects exactly the closed walks with odd counts of both types of internal edges. Nonsimple length-four walks have only even edge multiplicities. A surviving simple cycle has two vertices per block and exactly one edge internal to each. In particular, after freezing all signs except those internal to W, the difference of B for two tournaments, divided by 16, is a linear form in independent W-edge signs. Its coefficient for xy in W is a bilinear polynomial in the independent sign vectors from x and y to U. For a differing cycle x,a,b,y,x the monomial with cross-edge signs on xa and by occurs once and has coefficient of absolute size one after freezing the internal U signs. Other ordered pairs (a,b) have different cross-edge monomials.
+A closed walk crosses between the two blocks an even number of times. Its length is four, so the two internal counts have the same parity. Flipping only W therefore selects exactly the walks with odd counts of both types of internal edges. Nonsimple length-four walks have only even edge multiplicities. A surviving simple cycle has two vertices per block and exactly one edge internal to each. In particular, after freezing all signs except those internal to W, the difference of B for two tournaments, divided by 16, is a linear form in independent W-edge signs. Its coefficient for xy in W is a bilinear polynomial in the independent sign vectors from x and y to U. For a differing cycle x,a,b,y,x the monomial with cross-edge signs on xa and by occurs once and has coefficient of absolute size one after freezing the internal U signs. Other ordered pairs (a,b) have different cross-edge monomials.
 
 ## A witness in the large block forces coefficients everywhere in the small block
 
@@ -26,7 +26,7 @@ Each exact scalar trace is an integer of magnitude at most n⁴, so it conveys O
 
 ## Replay
 
-The finite code tests 511, 999, 999 normalized nontrivial ratios at n=6,7,8 respectively, verifying the witness-to-every-small-edge claim. It also checks the four-trace filter directly against matrix expansion at each size. The asymptotic probability and bank-size proof is independent of these checks.
+The finite code tests 511, 999, 999 normalized nontrivial ratios at n=6,7,8 respectively, verifying the witness-to-every-small-edge claim. It also checks the two-trace filter directly against matrix expansion at each size. The asymptotic probability and bank-size proof is independent of these checks.
 
 ```js
 function verify(){
@@ -55,7 +55,7 @@ for(let n=6;n<=8;n++){
  let expected=0;
  for(let x=4;x<n;x++)for(let y=x+1;y<n;y++)for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b)
   expected+=8*A(x,a,1,1)*A(a,b,1,1)*A(b,y,1,1)*A(y,x,1,1);
- if(expected!==(trace(1,1)-trace(-1,1)-trace(1,-1)+trace(-1,-1))/4)throw Error("filter");
+ if(expected!==(trace(1,1)-trace(1,-1))/2)throw Error("filter");
  verify.push(N-1);
 }
 return verify;
