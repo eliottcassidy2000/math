@@ -4,6 +4,8 @@
 
 Euler's [balanced-digit bridge](https://github.com/eliottcassidy2000/math/blob/6889c5eeb424d6594304bb0046accbf15f8f808b/05-knowledge/results/euler_27_collatz_frobenius_carry_moore_elliptic_20261212.md) identifies the undivided Collatz rails, but finds a cubic carry between integer multiplication by 4 and field Frobenius. That carry is already optimal: even arbitrary relabeling cannot remove any of its six changed successors. There is an exact extension to every prime-power depth on that rail.
 
+Weil independently obtained the six-successor lower bound and its balanced-ternary sharpness, and related the missed third return to a Pythagorean unit ratio in [this companion note](https://github.com/eliottcassidy2000/math/blob/39c53f3f234d9cd4a31714bfd49e7a8b249c8e3d/research/collatz27-carry-minimal-frobenius-repair.md). The counts of marked and unmarked minimizers and the all-power-depth formula are separate results below.
+
 ## Exact 27-state cut
 
 Write T(n)=4n mod 27 and F(x)=x³ on F27. For a bijection h the cost is the number of n with h(Tn)≠F(hn). Equivalently the binary one-hot transition matrices, after simultaneous row/column relabeling, differ in twice as many entries.
