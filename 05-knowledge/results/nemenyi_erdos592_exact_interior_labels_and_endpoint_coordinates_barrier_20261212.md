@@ -1,0 +1,21 @@
+# Exact interior labels and all four endpoint coordinates still cannot color Darby's links
+
+2026-12-12. The [actual interior shift obstruction](https://github.com/eliottcassidy2000/math/blob/5ad66894784d0113af0e51502d59513cd5aac5d4/05-knowledge/results/erdos592_darby_fractional_palette_vc_and_atom_obstruction_erdos_20261212.md) survives more numeric information. On an edge a→b, allow the reader both (i) the three complete interior marked runs of a, including **every exact numeric label in those runs**, and (ii) the exact first and last numeric label of **both** a and b. No finite edge palette on this reader avoids a monochromatic triangle. This still holds after symmetric erasures with all neighborhood order types below one uniform ω^δ, δ<ω³. Any triangle-free randomized palette on this reader with uniform positive coverage must therefore have unbounded VC dimension. Exact exterior lengths and the remaining exterior labels are not read, and #592 remains open.
+
+## Canonicalize the finite marked types
+
+For E(s,j)=(u^j,u^s t u^s,u^j), the numeric data are an increasing tuple in this order:
+```
+first(a), first(b), every interior label of a in order, last(b), last(a).
+```
+In the [actual seven-batch lift](https://github.com/eliottcassidy2000/math/blob/main/research/erdos592-darby-interior-palette-ordinal-lift.md), the outer runs of a lie before and after all b labels, and every interior run of a is bracketed by b-runs. Thus no endpoint coordinate can coincide with an interior one. For each marked type, extend its color function arbitrarily to all increasing tuples of this arity, assigning unrealized tuples any color from the same palette. The function is well defined on realized tuples by the reader assumption. Enumerate the countably many types and use infinite finite-color Ramsey successively, obtaining nested infinite label sets A_0 ⊇ A_1 ⊇ … . Let c(s,j) be the color constant on A_n for the nth type. A common infinite intersection is not needed: for any finite set of types, a sufficiently late A_N works simultaneously for all of them.
+
+## Realize the conflict on one sparse label set
+
+Set C_s={c(s,j):j≥1}. Some C_q=C_p for q<p, since these are nonempty subsets of a finite color set. Choose j with c(p,j)=c(q,p−q). The actual lift gives a triangle of reads E(p,j), E(q,p−q), E(q,p−q), and it can choose all coordinates from the single set A_N for those two types. Every step chooses a label subject to finitely many lower bounds. A larger selector changes how much padding is required, but every finite countdown still terminates using later labels from A_N, with padding in the same uninterrupted batches. The three numeric tuples now have the same color.
+
+For the rank-erasure version use the one-then-two-neighborhood avoidance in the linked ordinal shift erasure proof, still restricting all labels to A_N. A free residual ω^η cylinder keeps its order type with any infinite permitted tail: induct on η. At a successor, there are infinitely many allowed next labels with the same predecessor residual. At a limit, the residuals along any infinite allowed tail are cofinal by the increasing fundamental sequence. The unrestricted cylinder gives the matching upper bound. Imposing an initial finite lower bound only discards finitely many available labels. Thus the spare b and then a tails outrun the same forbidden neighborhoods. Their numerical last labels can change, but they remain in A_N and in the same tuple positions. The triangle therefore survives erasure.
+
+A random palette with finite VC dimension and uniform coverage >0 would round to finitely many triangle-free outcomes by the countable ε-net argument in the same rank-erasure proof. Color each edge by the first outcome accepting its read. This finite coloring respects exactly the reader above, a contradiction. No sharp atom-mass bound for this finer reader is asserted.
+
+**Remaining gap.** Exact exterior lengths cannot simply be made constant by this thinning, since increasing the selected labels can lengthen mandatory countdowns. The endpoints alone, even when they reveal the top selectors' numerical values, do not suffice. A reader using both these labels and the amount of padding spent around them is still untested.
