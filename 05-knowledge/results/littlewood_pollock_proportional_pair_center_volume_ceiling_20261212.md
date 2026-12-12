@@ -54,3 +54,7 @@ console.log(verify());
 ```
 
 The largest paired center is the density coordinate; the proportions are prescribed before testing targets. A target-dependent or nonconvergent schedule is not covered by this theorem. A finite menu of such proportional-limit charts can combine several local congruence mechanisms, but three of them still cannot pay the global height count.
+
+## Why the index center matters
+
+[Kaczynski's smaller-center chart](https://github.com/eliottcassidy2000/math/commit/1f9b61183fa05da16aaa79e6073165705e131287) fixes one pair for each shorter center. Here the taller center is the free index, so a shorter center may repeat. The two height volumes need not optimize in the same place. At t=0, setting A=1+3x², B=1+3y², the r derivative at r=1 is the integral of (A−2B)/(A+B)². By symmetry this is −(1/2) times the integral of 1/(A+B), strictly negative. Moving r below one therefore improves the taller-index volume relative to equal centers, compatibly with the smaller-index obstruction.
