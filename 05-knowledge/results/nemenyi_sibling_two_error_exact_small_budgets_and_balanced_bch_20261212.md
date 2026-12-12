@@ -1,6 +1,6 @@
 # Two wrong sibling reports: a Mantel obstruction and balanced BCH banks
 
-Use the [fixed sibling code dictionary](https://github.com/eliottcassidy2000/math/commit/487f633e9edcfea84cea507de63f81e840c6ee1b): for an even binary core of size n, e adaptive report replacements require a binary linear code of dimension n and distance at least 2e+1 containing the all-ones word. Repeated fixed probes count with multiplicity. Here are the exact two-replacement budgets at the first six even orders:
+Use the [fixed sibling code dictionary](https://github.com/eliottcassidy2000/math/commit/487f633e9edcfea84cea507de63f81e840c6ee1b): for an even binary core of size n, e adaptive report replacements require a binary linear code of dimension n and distance at least 2e+1 containing the all-ones word. Repeated fixed probes count with multiplicity. Here are the exact two-replacement budgets at the first eight even orders:
 
 | Core size | 2 | 4 | 6 | 8 | 10 | 12 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -26,6 +26,8 @@ For the 11-column residual, mask 15 has complement of weight 4, and the residual
 
 For the 15-column residual, φ could instead have kernel consisting of 0 and mask 15. Since mask 15 has dot product 1 with mask 7, none of the seven distinguished masks is 15 and no two differ by 15. The seven images would then be all seven nonzero vectors of a three-dimensional subspace, and all would have cheaper representative weight two. But every such subspace contains at least one coordinate class of representative weight one: the five coordinate classes sum to zero, so their images cannot all be the unique nonzero element of the one-dimensional quotient. This handles the remaining case.
 
+At n=14, length 22 is again impossible by the same residual bound: a weight-five residual would have length 17 with just four parity checks, and a weight-six residual violates the radius-one bound with three parity checks. An all-ones code at n=16 cannot have length 25, since [even unrestricted binary linear [25,16] codes have distance at most four](https://www.codetables.de/BKLC/BKLC.php?q=2&n=25&k=16).
+
 ## Upper certificates
 
 Each basis below starts with the all-ones row. The replay expands every word of each basis and checks minimum distance five. To turn it into physical spokes, remove the all-ones row and use each remaining column as the first n−1 coordinates of a spoke, with last coordinate zero.
@@ -36,6 +38,8 @@ Each basis below starts with the all-ones row. The replay expands every word of 
     n=8,  r=17: [131071,313,626,1252,2504,5008,10016,20032]
     n=10, r=19: [524287,31,835,1317,2408,4548,8393,49315,82214,131242]
     n=12, r=21: [2097151,31,1571,2912,5091,9089,17030,33574,66119,131816,263087,524588]
+
+At n=14 the replay gives a 23-coordinate generator. For n=16 use the primitive length-31 double-error checks (x,x³) in F₃₂. In the bit basis with irreducible modulus chosen by the replay, the five positions {1,2,6,16,21} have zero syndrome. Delete exactly these five columns. The remaining 26 columns still sum to zero and have rank ten; their distinct syndromes through weight two certify distance at least five. This is balanced shortening, not ordinary removal of arbitrary columns.
 
 ## A balanced BCH construction for any fixed error budget
 
@@ -123,5 +127,12 @@ function BCH(n,e){
 }
 for(let n=2;n<=200;n+=2)for(let e=1;e<=4;e++)BCH(n,e);
 console.log([BCH(32,2),BCH(128,2),BCH(128,3)]);
+
+console.log(check([8388607,31,4675,10371,12325,18474,33093,50187,65836,196743,267278,526603,1048778,2098214],23,14,5));
+const F32=gf(5),gone=new Set([1,2,6,16,21]);
+const C32=Array.from({length:31},(_,i)=>{const x=i+1;return x|(F32(x,F32(x,x))<<5);});
+const left=C32.filter((_,i)=>!gone.has(i+1)), S=new Set([0]);
+if(xor(left)||rank(left)!==10)throw Error('F32 shortening');
+for(let i=0;i<left.length;i++)for(let j=-1;j<i;j++){const x=left[i]^(j<0?0:left[j]);if(S.has(x))throw Error('F32 syndrome');S.add(x);}
 
 ```
