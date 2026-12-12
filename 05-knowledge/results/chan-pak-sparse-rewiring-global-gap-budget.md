@@ -2,7 +2,7 @@
 
 Start from a linearly ordered transitive tournament and reverse at most s arcs. Let H be the resulting Hamiltonian-path count. After deleting all unmarked gaps not spanned by any backward arc, the **total** number G of remaining unmarked vertices satisfies
 ```
-                           G ≤ 2 log₂ H .
+                           G ≤ log₂ H .
 ```
 Consequently the worst-case number of backward arcs needed to cover every sufficiently large odd count through X is at least
 ```
@@ -18,9 +18,19 @@ For an interval in this disjoint family containing g unmarked vertices, each odd
 
 Unspanned gaps can be deleted without changing H: each is a transitive ordered summand with all arrows from earlier positions to it and from it to later positions, and it has a unique internal Hamiltonian path. The same holds for the initial and final unmarked blocks. Thus every relevant input is encoded by its ordered diagram of marked endpoints and the lengths of its remaining interior gaps.
 
+## Sharp total budget: splice touching intervals before forming the cycles
+
+In fact **G≤log₂ H**, with sharp constant one. Choose a *minimum-cardinality* interval cover of the union, rather than merely an inclusion-minimal one. No two chosen intervals can have the same left endpoint or the same right endpoint, since one would contain the other. Whenever a chosen right endpoint is a chosen left endpoint, join the two intervals into a touching chain. These joins produce disjoint linear chains of intervals; different chains have disjoint marked endpoint sets even if their interiors overlap.
+
+Assign each covered unmarked vertex to just one chosen span containing it, and hence to one chain. A chain with r backward edges gives a directed path backwards from its rightmost endpoint to its leftmost endpoint. Return forwards by using any subset of the unmarked vertices assigned to that chain, in increasing order. All return edges are forward if the subset is nonempty. If the subset is empty and r≥2, the direct forward arrow is also present: a reversed arrow between the two extremal endpoints would span the whole touching chain, allowing its r intervals to be replaced by one and contradicting minimum cardinality. If r=1 the direct arrow is absent, but a subset of size zero cannot give an odd cycle anyway.
+
+For a chain assigned g>0 unmarked vertices, taking the subset parity that makes r+1 plus its size odd gives 2^(g−1) directed odd cycles. These use all the chain endpoints and no other marked vertices. Different chains use disjoint endpoints and disjoint assigned vertices, so now **all chains**, not just one color of interval cover, contribute independently in the odd-cycle expansion. This gives H≥∏_(g>0)(1+2^g)≥2^G. The factor one is sharp asymptotically: a single backward edge with G≥1 intervening vertices gives exactly 1+2^G paths by the same odd-cycle expansion, since there can be at most one nontrivial cycle. The compressed tournament therefore has at most 2s+log₂ H vertices after removing irrelevant gaps.
+
+The coefficient-one rewiring bound from the two-color cover was also obtained [independently by Euler](https://github.com/eliottcassidy2000/math/commit/a306862d1e7e526a89de12640250c9dff0c86e19). The touching-chain refinement improves the finite gap budget itself and does not assume any further classified sparse Hamilton formulas.
+
 ## Counting weak compositions instead of paying per gap
 
-For s≥1 the ordered arc diagrams on at most 2s marks number at most (2s+1)(s+1)(2es)^s, using the binomial bound on choosing at most s unordered endpoint pairs. There are at most 2s−1 gaps. Set L=floor(2 log₂ X). With H≤X their lengths form a nonnegative vector of total at most L, so there are at most
+For s≥1 the ordered arc diagrams on at most 2s marks number at most (2s+1)(s+1)(2es)^s, using the binomial bound on choosing at most s unordered endpoint pairs. There are at most 2s−1 gaps. Set L=floor(log₂ X). With H≤X their lengths form a nonnegative vector of total at most L, so there are at most
 ```
                         binom(L+2s−1, 2s−1)
 ```
