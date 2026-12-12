@@ -40,3 +40,5 @@ Consequently, on a strict win the normalized gain over the Gaussian-even rail te
 ( |cos Θ| + |sin Θ| − 1 )/2,    Θ uniform on [0,2π).
 ```
 Its mean is (4/π−1)/2. The winning set thus has density zero among the digit cutoffs, but the *conditional* gap usually remains a nonzero fraction of the scale Q. This is about the folded imbalance and still does not give a minimum physical lift cost.
+
+[The independent seminar proof](https://github.com/eliottcassidy2000/math/blob/69e7513327ec7c2abae6cc6660b4fe22f5e0daeb/05-knowledge/results/conditional-gaussian-shapes-on-rare-heat-seams.md) strengthens the conditional angle conclusion to joint asymptotic independence from the normalized fluctuation of the tied visit count. The renewal generating function and its next-order coefficient above are separate finite-count information.
