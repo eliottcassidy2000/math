@@ -95,6 +95,65 @@ if(z.cut||z.rows!==42||z.vis!==23||z.planes!==36||z.triangles!==864)
 console.log(z);
 ```
 
+## The host needs exactly seven proper vertex colors
+
+An independent exact search gives α=13 for the ambient graph.
+A 13-set is 0,17,22,34,36,41,53,56,58,64,72,77,79.
+There is no larger one: translate any maximum independent set to
+contain 0 and search for a clique in the complement among its
+complement-neighbors. A greedy proper coloring of the remaining
+complement graph provides a clique-size upper bound at every node.
+The fully deterministic search visits 5,562 nodes. Thus six proper
+vertex colors cannot cover 81 vertices. The independent seven-color
+witness (in vertex order 0,…,80) is
+```text
+012146351140451263651320405234301023312023540120534612365620546204546415546013120
+```
+Hence the ambient chromatic number is exactly 7. A simple adjacency
+eigenspectrum calculation is not sharp for this: counting characters
+that kill z directions gives eigenvalue 3z−8, with multiplicities
+16¹, 7⁸, 4⁸, 1²⁴, (−2)²⁴, (−5)¹⁶. The least-eigenvalue bound
+leaves α≤19, not 13.
+
+The 225-edge red witness has odd girth **five**: there are no red
+triangles and 0–2–11–65–74–0 is a red pentagon in that exact table.
+Thus it concretely escapes the single-cut restriction.
+
+```js
+function maxInd(){
+ const V=Array.from({length:81},(_,x)=>[x%3,(x/3|0)%3,(x/9|0)%3,x/27|0]);
+ const S=[1,3,4,9,10,27,30,37], calc=(x,y,sign)=>V[x].reduce((s,c,i)=>s+((c+sign*V[y][i]+3)%3)*3**i,0);
+ const bits=V.map((_,i)=>1n<<BigInt(i)),all=(1n<<81n)-1n, tab=new Map(bits.map((x,i)=>[x,i]));
+ const nbr=V.map((_,x)=>S.flatMap(y=>[calc(x,y,1),calc(x,y,-1)]));
+ const B=nbr.map((N,i)=>N.reduce((z,j)=>z&~bits[j],all&~bits[i]));
+ let best=[],nodes=0;
+ function f(P,A){
+  nodes++;
+  if(!P){if(A.length>best.length)best=A.slice();return;}
+  let order=[],C=[],rem=P,j=0;
+  while(rem){j++;let allowed=rem;while(allowed){const q=allowed&-allowed,v=tab.get(q);rem^=q;order.push(v);C.push(j);allowed&=~q&~B[v];}}
+  for(let i=order.length-1;i>=0;i--){if(A.length+C[i]<=best.length)return;
+   const v=order[i],q=bits[v];
+   f(P&B[v],[...A,v]);P^=q;
+  }
+ }
+ f(B[0],[0]); // transitivity makes an optimal set containing zero
+ if(best.some(x=>best.some(y=>nbr[x].includes(y))))throw Error("independence");
+ return {best,nodes};
+}
+const a=maxInd();
+if(a.best.length!==13||a.nodes!==5562)throw Error(JSON.stringify(a));
+const seven="012146351140451263651320405234301023312023540120534612365620546204546415546013120";
+function plus(a,b){
+ let p=1,x=0;for(let k=0;k<4;k++,p*=3){
+  x+=p*((Math.floor(a/p)%3+Math.floor(b/p)%3)%3);
+ }return x;
+}
+if(seven.length!==81||[1,3,4,9,10,27,30,37].some(s=>
+ [...seven].some((c,i)=>c===seven[plus(i,s)])))throw Error("bad seven-coloring");
+console.log(a);
+```
+
 ## Archive comparisons
 
 - [Cyclic K₅ seams](riemann_erdos151_k5_seam_holonomy_pentagon_states_20261212.md)
