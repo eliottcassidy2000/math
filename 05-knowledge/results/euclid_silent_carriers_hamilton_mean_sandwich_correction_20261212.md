@@ -38,8 +38,8 @@ At the odd carrier crossing α≈1.492261, a transposition gives coefficient +0.
 ## A triangle-count dictionary
 
 In the same conditioned experiment, a cyclic triangle with exactly two special vertices and one outsider has probability q_ij/2: their row signs must disagree, and the inside arc direction is fair independently. Triangles with fewer special vertices retain their ordinary probability 1/4. Hence the excess mean of triangle count over binom(n,3)/4 is (n−m)/2 times the sum of q_ij−1/2 over unordered special pairs, plus a bounded internal correction. Combining the two formulas yields
-[
- rac{E[\mathcal H\mid k,\pi]}{H_0}
- = 1 + rac{8}{n(n-1)}left(E[C_3\mid k,\pi]-\frac{\binom n3}{4}\right) + O_m(n^{-2}).
-]
+\[
+ \frac{E[\mathcal H\mid k,\pi]}{H_0}
+ = 1 + \frac{8}{n(n-1)}\left(E[C_3\mid k,\pi]-\frac{\binom n3}{4}\right) + O_m(n^{-2}).
+\]
 For a transposition this triangle-to-Hamilton formula is exact at every n. No such identity is asserted for arbitrary deterministic tournaments or for higher-order corrections.
