@@ -49,3 +49,7 @@ return [k,sel,C.length-j,[...new Set(M.slice(j).map(r=>[...r.slice(j)].join(",")
 }
 for(let k=3;k<=10;k++) for(const sel of [-1,0,1]) console.log(H(k,sel));
 ```
+
+## Odd cycle of ports
+
+The argument extends to the nearest-neighbor support on the port cycle Z/m for any odd m≥3, not to the full off-diagonal support when m>3. Keep only the two steps +1 and −1, with the same reflected closure. Replace h by translation (−m,m), choose 2v₀≡k mod m, and replace the displacement equation by mℓ=v−v₀−x+y. The deck relation and order-two class are unchanged. A closed role-zero word again exists for each count v because 2 is invertible mod m. The square completion now requires a residue modulo m for the full bank and modulo 2m for one layer. Thus the full bank has zero H₁ for k≥m+1 and each parity bank has exact Z/2 for k≥2m+1. For even k in the latter range, use the reflected pair of paths E^m and N^m to get the same no-common-frame proof. For m=3 the cutoff was proved sharp by the small-order table above; no general sharpness claim is made here.
