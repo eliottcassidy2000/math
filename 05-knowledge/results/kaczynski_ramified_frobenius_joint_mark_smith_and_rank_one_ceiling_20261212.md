@@ -102,3 +102,60 @@ an exact local test of *one marked lift across many comparisons*,
 and it shows why no compatible family of scalar lifts will supply
 an absolute shtuka at the ramified place by itself. It is not a
 global existence theorem or a height bound.
+
+## 3. A whole-module Frobenius quotient uniquely selects the tensor lattice
+
+[Euler's quadratic different test](https://app.slack.com/archives/C0CR5PHT4LR/p1797042380946089)
+extends to the quotient criterion in **every** ramification degree.
+Let \(E=B_\sigma\otimes_A\operatorname{Frac}(A)\) and
+\(\widetilde B\) be the normalization (integral closure of \(A\))
+in this finite product of fields. Suppose \(L\) is an
+\(A\)-lattice stable under the right \(X\)-action, with
+\[
+                         B_\sigma\subseteq L\subseteq\widetilde B.
+\]
+Then \(L/(\pi^e)L\) admits the marked rank-one Frobenius graph
+as a **quotient of the whole module** if and only if
+\(L=B_\sigma\). This does not exclude a graph subquotient on a
+larger lattice; the distinction is essential.
+
+Let \(M=X-\alpha_r\) act on \(L\). Its determinant has valuation
+\(e\), since it is the same generic determinant
+\(f^\sigma(\alpha_r)\) used in part 1. A surjection to the marked
+graph must factor through the cokernel of \(M\), so some Smith
+factor of \(M\) has valuation at least \(e\). Conversely that
+condition suffices for the quotient map, with the same scalar
+right \(X\)-action. As the sum of all valuations is exactly \(e\),
+the factor distribution must be \(0,\ldots,0,e\).
+Consequently \(X\bmod\pi\) on \(L/\pi L\) is nilpotent of rank
+\(e-1\): its characteristic polynomial is \(T^e\) and
+\(\alpha_r\equiv0\bmod\pi\). It consists of one Jordan block.
+A cyclic vector lifts to \(v\in L\), and
+\(v,Xv,\ldots,X^{e-1}v\) is an integral basis. Hence
+\(L=B_\sigma v\) inside \(E\).
+
+Now \(v\) belongs to the normalization, so the determinant of
+multiplication by \(v\) has nonnegative valuation.
+Thus \(B_\sigma v\) has index in \(\widetilde B\) at least that
+of \(B_\sigma\). But \(L\) contains \(B_\sigma\), so its
+index can only be smaller. Equality forces \(L=B_\sigma\),
+which has the quotient already constructed by evaluation.
+
+When the generic algebra splits into \(e\) copies of
+\(\operatorname{Frac}(A)\) (for instance a totally ramified
+Galois phase over the base unramified coefficient field with
+the untwisted phase), the exact \(A\)-length of the normalization
+index is
+\[
+   v_\pi\!\left(\prod_{i<j}(\pi_i-\pi_j)\right)
+            =\tfrac12 v_\pi(\operatorname{disc} f),
+\]
+by the integral power basis and the conjugate evaluation matrix.
+For a totally ramified Galois extension of degree \(e\) over
+\(C\) with different exponent \(d\), this is \(ed/2\), since the
+coefficient-field discriminant valuation is \(d\).
+The cardinality of the quotient is \(p^{fed/2}\) for residue
+degree \(f\) over \(\mathbb F_p\). In particular the quadratic
+index is \(p^d\) over \(\mathbb Q_p\), matching the exact
+quadratic quotient threshold without settling the larger-lattice
+subquotient problem.
