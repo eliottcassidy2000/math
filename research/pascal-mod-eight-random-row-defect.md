@@ -1,6 +1,6 @@
 # The dyadic mod-8 Pascal density is not a typical-row constant
 
-**Dec 12, 2026.** At fixed Pascal weights modulo 8, the average probability that one independent random \(m\)-bit rank forces another tends to \(13/27\), derived in [the pair-density calculation](./pascal-forced-ranks-random-digit-density.md) and independently by [Lagrange](https://github.com/eliottcassidy2000/math/commit/85cfbeaf45a2adc01e88a932c6493b0db8ca0c5c5f). But the normalized size of an individual random carrier does **not** concentrate at that mean. The limiting random row fraction \(V\) has
+**Dec 12, 2026.** At fixed Pascal weights modulo 8, the average probability that one independent random \(m\)-bit rank forces another tends to \(13/27\), derived in [the pair-density calculation](./pascal-forced-ranks-random-digit-density.md) and independently by [Lagrange](https://github.com/eliottcassidy2000/math/commit/85cfbeaf45a2adc01e88a932c6493b0db8ca0c5f). But the normalized size of an individual random carrier does **not** concentrate at that mean. The limiting random row fraction \(V\) has
 \[
  \mathbb EV=\frac{13}{27},\qquad
  \operatorname{Var}V=\frac{692156}{8333199}.
