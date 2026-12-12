@@ -70,3 +70,45 @@ for(let a=40;a<=54;a++)for(let b=40;b<=54;b++)if(a+b+54>=148)
 report({visits,count,sig,waves:[...waves]});
 ```
 Use `report=console.log`; the resulting counts and signatures are those tabulated above.
+
+## Compact orbit certificate
+
+In fact each row of the signature table is a *single orbit* under coordinate permutations and independent color permutations; so is the set of maxima. Number coefficient bits by the binary index of the product basis. In descending workload order, and at weight 150 in order of increasing distance to the nearest maximum, representative masks in hexadecimal are:
+
+| Flag weight | Distance to maximum | Representative | Orbit size |
+|---:|---:|---:|---:|
+|162|0|`e997977e`|48|
+|152|32|`68161681`|7,776|
+|150|32|`81681681`|3,888|
+|150|48|`6bb0066b`|12,960|
+|150|84|`6bde1668`|7,776|
+|148|68|`6bd70661`|58,320|
+
+Adjacent factor swaps and the swap and shear on each binary factor generate the group. BFS proves the orbit sizes; they exhaust the corresponding disjoint classes already counted by the tail search. This yields a much smaller canonical description of every near-maximum phase. The masks are unsigned 32-bit numbers.
+
+```js
+function orbit(seed){
+ const gen=[];
+ for(let k=0;k<5;k++){
+   const u=1<<k;let lo=0;for(let i=0;i<32;i++)if(!(i&u))lo|=1<<i;const hi=~lo;
+   gen.push(x=>(((x&lo)<<u)|((x&hi)>>>u))>>>0,x=>(x^((x&lo)<<u))>>>0);
+ }
+ for(let k=0;k<4;k++){
+   const u=1<<k,v=u*2;let a=0,b=0;
+   for(let i=0;i<32;i++){if((i&u)&&!(i&v))a|=1<<i;if((i&v)&&!(i&u))b|=1<<i;}
+   gen.push(x=>((x&~(a|b))|((x&a)<<u)|((x&b)>>>u))>>>0);
+ }
+ const q=[seed], seen=new Set(q);
+ for(let i=0;i<q.length;i++)for(const f of gen){const v=f(q[i]);if(!seen.has(v)){seen.add(v);q.push(v);}}
+ return seen;
+}
+const orbitData=[
+ [0xe997977e,48],[0x68161681,7776],[0x81681681,3888],
+ [0x6bb0066b,12960],[0x6bde1668,7776],[0x6bd70661,58320]
+];
+const seen=new Set();
+for(const [seed,n] of orbitData){
+ const o=orbit(seed);if(o.size!==n)throw Error("orbit size");
+ for(const v of o){if(seen.has(v))throw Error("orbit overlap");seen.add(v);}
+}
+```
