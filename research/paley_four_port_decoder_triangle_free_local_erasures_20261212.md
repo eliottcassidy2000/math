@@ -75,3 +75,26 @@ for(const n of [3,7,11,19,23,31]){
  print({n,triples,triarcs,quads,closed,firstClosed,firstOpen});
 }
 ```
+
+## Follow-up: three extra legal fans correct two arbitrary exact-valued errors
+
+For all sufficiently large Paley reference orders, on the class of actual regular tournaments, **three** additional legal fans (and their comparisons with the \(n\) existing fans) suffice. [Hadamard's five-fan construction](https://github.com/eliottcassidy2000/math/blob/cd5ec03d365cdbadb6503fc76a0f77509fd8e94b/05-knowledge/results/hadamard_two_error_four_port_probe_bank_20261212.md) protects the entire real row-balanced space. Here the alphabet and the absence of Paley four-cycle differences let us require only that no three port fingerprints coincide, rather than that all pairs be distinct. This is for exact-valued, not single-bit, readings.
+
+An extra legal fan \(y\) has sign entries and sum one. Its comparisons are \(Bz\) with \(z=X^{-\mathsf T}y=(Xy+\mathbf1)/(n+1)\). If \(B-B'\) changes exactly three base readings, it is a triangle; \( (B-B')z\) is zero exactly when the three corresponding \(z\)-coordinates are equal. If nonzero it has at least two nonzero entries by the zero-sum condition. A difference of weight exactly four is impossible for Paley order at least eleven by the preceding criterion; all other nonzero differences have at least five base changes. Hence a bank without a monochromatic triple gives distance at least five, and two arbitrary scalar errors are then uniquely correctable. For instance test every possible set of two bad coordinates and keep a consistent legal word, which is unique; no efficient search is claimed.
+
+For a uniform legal fan the probability of a fixed triple collision is uniformly
+\[
+ \frac{8+o(1)}{\pi\sqrt3\,(n+1)}.
+\]
+To see this, first take independent equiprobable signs \(Y_a\) and condition on \(R=\sum_aY_a=1\). Write \(u,v\) for the two half-row differences of the three colliding ports, as above. Their coordinate equality is \(U=\sum u_aY_a=0,\ V=\sum v_aY_a=0\). The \(3\)-vector \((R,U,V)\) has covariance
+\[
+ \Sigma=\begin{pmatrix} n&0&0\\0&2m&m\\0&m&2m\end{pmatrix},
+ \qquad m=(n+1)/4,
+\]
+using \(\sum u=\sum v=0\), and the three equal outlier classes. It lies in a translate of \(2\mathbb Z^3\), with the target \((1,0,0)\) in that translate. For a short uniform lattice estimate, Fourier-invert on \([-\pi/2,\pi/2]^3\) using the product of \(\cos(t\cdot(1,u_a,v_a))\) and the phase for that target. The phase-corrected product is \(\pi\)-periodic in each coordinate. Among the factors the types \((1,0,0)\), \((1,\pm1,0)\) with one sign chosen, and \((1,0,\pm1)\) with one sign chosen occur at least \(m-1,m/2,m/2\) times. These three types form a unimodular basis, so the integral outside the ball of radius \(n^{-2/5}\) is exponentially small in \(n^{1/5}\): their cosine magnitudes can all be 1 only at the origin on the period torus, and have a uniform quadratic drop nearby. Within that ball \(\log\cos x=-x^2/2+O(x^4)\), with total remainder \(O(n^{-3/5})\). This gives mass \((1+o(1))8/((2\pi)^{3/2}\sqrt{\det\Sigma})\) at \((1,0,0)\). Divide by \(\Pr(R=1)=(1+o(1))2/\sqrt{2\pi n}\) from the central binomial coefficient. Both estimates and their error terms are uniform over triples.
+
+For three independent fans the expected number of triples with equal fingerprints tends to
+\[
+ \frac{1}{6}\left(\frac8{\pi\sqrt3}\right)^3<1.
+\]
+Thus some three-fan bank has no such triple. Checking this property uses only the reference and the added fans, not the unknown tournament.
