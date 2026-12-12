@@ -27,6 +27,12 @@ For N≥2, use the all-start mean. A partial has m−z_a weak columns. Their sel
 
 The penultimate inequality reduces to (m−2)+2(N−2)(m−1)≥0. This rules out the last cheaper profile. The paired-start constraint by itself need not see the failure; it identifies the near-integer profile, and the all-start mean then eliminates it.
 
+## Equality and the one-column boundary
+
+For m≥3, *every* optimum consists only of full bundles. At pair cost 2mk₀, the paired-start bound leaves W=2k+h equal to 2k₀−1 or 2k₀. In the odd case Z≤m. If N≥2 the mean is again at most (g/B)(k₀−1), since m≥3, and N=1 has only one partial. In the even case Z=0; when N≥2 the normalized mean is at most k₀−N+N/m≤k₀−1. When N=1 the two partials are all-weak. At any deficient residue the needed contribution occurs on all 2m phases, but each of the two partials can cover at most one, since each of their survival intervals has length at most g≤B. This also explains why sampling one phase can mistake a partial bank for a minimum bank.
+
+At m=1 the exact optimum is instead 2 ceil(2Bd/g) physical probes. The surviving g consecutive positions on the circle of length 2B have different bundle residues, so the distance is the number of selected pairs there. Averaging gives the lower bound; a balanced mechanical word on that circle attains it. For B=3,r=1,d=1, three pairs suffice instead of four. The change is a real within-bundle constraint.
+
 ## Replay
 
 This enumerates 3,069,248 physical banks on small rings, counting one bank again for each burst length. Missing-column banks are safely omitted because that bundle contributes identically zero. Pair counts are doubled to obtain literal site counts.
