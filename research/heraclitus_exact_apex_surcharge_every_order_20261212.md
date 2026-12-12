@@ -30,6 +30,12 @@ Finally replace fractional orientations by actual ones: make one node for each u
 
 For the one-shore lower bound pack floor(m/3) disjoint triangles in the high shore only. Complete fractionally by half-orienting remaining same-shore edges and giving each high→low edge weight 1/2+1/(2m); integral completion follows by the same edge-node network. This covers the small orders as well.
 
+### A completion consequence beyond triangles
+
+The group-flow argument did not use the shape or size of the prescribed internal triangles, only their zero net out-minus-in degree at each vertex. Therefore under the same two linear budgets, one can simultaneously prescribe **any balanced partial orientation inside each of the four individual groups**, keeping all cross-arcs between the two locked groups directed backward. The unprescribed same-group edges still receive weight 1/2, and integral completion fixes all the prescribed arcs. As a result any specified nontrivial connected Eulerian components supported on the locked shores can be realized as the exact disagreement components by reversing them, even when they have different cycle decompositions. For these assignments the surcharge is twice the number of components, not twice the number of cycles in a decomposition.
+
+[An independent parallel all-order proof](https://github.com/eliottcassidy2000/math/commit/62ef85284b471260e703cef71fa151d49b5bcc08) reduces the full vertex cut tests to endpoints by concavity. The proof here uses a fractional orientation on four group cuts, followed by integral rounding, which also gives the arbitrary balanced-prescription extension.
+
 ### Cut replay
 The following checks 80,050 feasible h,l configurations through m=150, including all cuts and the integer optimum.
 ```js
