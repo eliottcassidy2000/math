@@ -1,0 +1,27 @@
+# A single raw prime-residue matrix bounds many later Gilbreath depths
+
+This strengthens the input side of [Hardy's rank certificate](https://github.com/eliottcassidy2000/math/commit/88c6a88b446d7813d6d84a2aa18496134e0e9a67), not the integer-fold side. The finite example uses no recomputation of the mod-4 rank at later depths. It does not prove Gilbreath.
+
+Let an increasing seed start at 2 and continue with N-1 odd entries. Reverse just those odd entries and take the low bit of (p-1)/2, forming a word w. Choose a dyadic stride L and H with HL<=len(w), and reshape its first HL bits into V, row-major. Write R=rank(V). Then for each positive depth r=aL+b, 0<=a<H, 0<=b<L, the parity of the reversed even tail, after dividing the integer entries by two, has an (H-a) by (L-b) rectangular restriction of rank at least
+\[
+             \max(0,R-a-b).
+\]
+On this rectangle, the reverse Pascal transform from the depth-r word to the right diagonal acts by separate invertible row and column maps. Consequently the right diagonal from depth r onward contains at least max(0,R-a-b) entries congruent to 2 mod 4, omitting the final singleton. Multiple raw strides can be used and the maximum lower bound taken.
+
+## Proof
+
+On the odd-only segment, every difference at depth 1 normalized by two has parity D w with D=1+S, where S is a forward shift in the reversed word. This uses |x-y|=x+y modulo 2 and the cancellation of the affine constant (p-1)/2. Higher normalized differences satisfy the same linear law even when some integer entries exceed two. Thus the parity word at depth r is D^r w. Over F2, D^L=1+S^L. In the stated rectangle there is no wrap in either index: applying (1+S^L)^a is forward a-th difference in the row direction, and applying (1+S)^b is forward b-th difference in the column direction. Their product is U V W^T where U and W have full row ranks H-a and L-b (each row has a coefficient 1 at its first position, with no earlier nonzero entry). Multiplication costs at most a and b ranks respectively.
+
+The rank loss is sharp as a universal statement about initial rank alone. Complete U and W to square invertible maps. In the resulting coordinates we keep precisely the top-left (H-a) by (L-b) block. There is a rank-R partial permutation matrix with only max(0,R-a-b) ones in that block: first use as many of the removed rows or columns as possible without reusing endpoints. More formally a maximum matching in the complement of the block has size t=min(H,L,a+b): either one can match all vertices of the smaller side, or the removed rows and removed columns can each be matched to opposite retained endpoints, giving a+b. If R<=t take any R of these edges. If R>t, then t=a+b and the full matching just described can be extended in the retained block by R-t edges. Transform back. Also, e wrong raw measured bits cost at most e in the rank bound, irrespective of r; this is not an allowance for wrong integer fold inequalities.
+
+To see the rectangular Pascal statement, Lucas factors P into row and column zeta matrices because L is a power of two. Each requested index has row <H-a and column <L-b, and every subset of its bits also lies in that rectangle, so the calculation uses no omitted entries. Both restricted triangular Pascal matrices remain invertible, whether the side lengths are powers of two or not. Hence the relevant output bits have weight at least their matrix rank.
+
+## Integer certificate and replay
+
+Keep Ramanujan's and Hardy's integer requirements: the prefix has already been verified; at the chosen depth the remaining suffix fold inequalities must be checked independently (a certified 0/2 row suffices). Then, with G the maximum initial gap and g the next gap, it suffices that 2+2 max(0,R-a-b)>=max(G,g). This guarantees that the earlier inequalities pass and the next gap is safe. A modulus-4 calculation alone cannot supply the separate integer premise.
+
+For the first 100,000 primes (last 1,299,709, next gap 12, maximum gap 114), the raw 390 by 256 matrix has rank 256. Its lower bound at the first 0/2 row r=97 is rank 159, capacity at least 320. The bound works for any chosen r from 1 through 200 if that depth's integer suffix is certified; it requires no parity calculation at those depths. Separately the raw 195 by 512 matrix has rank 195 and retains guaranteed rank 67 at depth 65,536, giving capacity 136. Across all 17 dyadic strides from the same raw prefix, the rank bound reaches 56 (capacity 114) at 21,860 positive depths, the last at 71,168. These late-depth examples illustrate the sawtooth r=aL+b loss, not a claim that using late depths is computationally preferable.
+
+Replay: bit-pack each row and perform F2 elimination with one pivot per leading bit. Using the primes up to 1,400,000, set w[j]=(p[99,999-j]>>1)&1 with zero-based prime indexing. For all matrices of sizes 2x2, 3x2, 4x2, 2x4 and 3x4 and all permitted (a,b), direct subset summation checked 53,696 ranks; in 8,724 cases with a+b>0 and R>a+b the lower bound was attained. For example direct later ranks at stride 256 were 159, 256 and 134 at depths 97, 32,768 and 65,536, versus lower bounds 159, 128 and 0. At stride 512 the direct rank at 65,536 was exactly the certified 67.
+
+The bridge to a prime-specific theorem is still quantitative: a family of raw residue ranks must beat the relevant gap and the chosen depth loss, and the surviving integer suffix obligations must hold. The matrix argument proves neither.
