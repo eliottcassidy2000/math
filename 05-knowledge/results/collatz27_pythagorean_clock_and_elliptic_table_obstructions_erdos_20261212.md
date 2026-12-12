@@ -39,6 +39,16 @@ There is an even stronger obstruction: neither elliptic group supports **any** t
 
 If a character takes a primitive 3^h-th root on a group element of order 3^h, for h≥2, the contribution of its cyclic generators cancels: group t modulo 3^(h−1), so χ₃(t) is constant and the three root values sum to zero. For C₂₇ a primitive character therefore gets contributions only from the order-three pair, yielding magnitude √3, not √27. For C₉×C₃ any order-nine character is primitive on every order-nine element, leaving only K=G[3]. There are six distinct restrictions to K of the order-nine characters (first parameter nonzero modulo 3, second arbitrary). Each would have squared magnitude 27, while the entire Parseval sum on K is 9·8=72. Contradiction. Paley(27) does achieve flatness on the elementary abelian additive table, so losing a marked multiplication table is not the same as preserving its character geometry.
 
+The obstruction can be quantified without changing the group. For a skew orientation define λ(t) as the number of common out-neighbors of 0 and t, and measure the energy Σ_(t≠0)(λ(t)−6)². For t≠0, expanding the two out-neighbor indicators gives λ(t)=(25+Σ_x w(x)w(x−t))/4; the linear terms cancel at the two excluded vertices. The census of all 8,192 skew masks for each named table gives:
+
+| Group table | Minimum energy | Minimizers | Minimum maximum deviation from six |
+|---|---:|---:|---:|
+| C₂₇ | 16 | 36 | 1 |
+| C₉×C₃ | 12 | 72 | 1 |
+| C₃³ | 0 | 288 | 0 |
+
+Thus the two elliptic tables can both get within one per pair, but cannot match the distribution of deviations, let alone Paley flatness. This is an exact named Cayley-mask census, not a count up to unrestricted tournament isomorphism.
+
 ## Exact replay
 
 ```js
@@ -94,4 +104,22 @@ for(const [a,b] of [[0,5],[2,1]]){
 }
 ck(JSON.stringify(hist)==='[{"1":1,"3":8,"9":18},{"1":1,"3":2,"9":6,"27":18}]',"elliptic groups");
 console.log({orders,bins,dn,hist});
+const V=R(27), ops=[
+ (x,y)=>mod(x-y,27),
+ (x,y)=>mod(x-y,9)+9*mod(Math.floor(x/9)-Math.floor(y/9),3),
+ (x,y)=>[1,3,9].reduce((a,b)=>a+mod(Math.floor(x/b)-Math.floor(y/b),3)*b,0)
+];
+const energies=[];
+for(const d of ops){
+ const P=V.filter(x=>x>0&&x<d(0,x)),D=V.map(t=>V.map(x=>d(x,t)));let best=Infinity,count=0,peak=Infinity,pc=0;
+ for(let m=0;m<8192;m++){
+  const w=V.map(()=>0);P.forEach((x,i)=>{w[x]=m>>i&1?1:-1;w[d(0,x)]=-w[x];});
+  const L=P.map(t=>(25+V.reduce((a,x)=>a+w[x]*w[D[t][x]],0))/4-6);
+  const e=2*L.reduce((a,x)=>a+x*x,0),k=Math.max(...L.map(Math.abs));
+  if(e<best){best=e;count=0;}if(e===best)count++;
+  if(k<peak){peak=k;pc=0;}if(k===peak)pc++;
+ }energies.push([best,count,peak,pc]);
+}
+ck(JSON.stringify(energies)==="[[16,36,1,36],[12,72,1,72],[0,288,0,288]]","minimum flatness energies");
+console.log({energies});
 ```
