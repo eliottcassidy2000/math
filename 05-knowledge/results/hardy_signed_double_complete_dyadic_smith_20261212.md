@@ -34,3 +34,37 @@ for(let n=2;n<=10;n++){
 }
 if(wordCount!==2044)throw Error(wordCount);
 ```
+
+## Odd base and an odd prime dividing its order
+
+This also fills the remaining case in the odd-local note. Suppose $n$ is odd and $p\mid n$ is odd. Set $s=v_p(n)$, and let $t=\min(2s,v_p(W))$ for the same signed evaluation integer $W$ as in the odd-local note. If the inside signs alternate, there are exactly $n-1$ factors $p^s$. Otherwise the nonunit nonzero factors are $n-3$ copies of $p^s$ and a single factor $p^{s+t}$. There is one free direction in both cases.
+
+Use the odd-local reduction to the map $ME$ on the image of $N$. In the sum-zero lattice $L_0$, that image is $p^s L_0+\mathbb Z_p z$ where $z=Ne_n$ is primitive. Use $z$ as the first basis vector of $L_0$. The restriction $R=ME|_{L_0}$ has $n-2$ unit factors and one factor $p^t$: the same primitive-hyperplane cofactor calculation from the odd-local note applies to $E L_0$ without any requirement that $n$ be a unit. In this case $v_p(D)=2s$: for $r=(n-1)/(n+1)$, $-r\equiv1\bmod p$, and $v_p(1+r^n)=v_p(1+r)+v_p(n)=2s$ by lifting the exponent.
+
+If signs do not alternate, $Rz$ is primitive: modulo $p$, $z=-\mathbf1$, and the kernel of $M$ is the span of the alternating vector $(1,-1,\ldots,1)$. Thus $MEz$ can vanish modulo $p$ only for alternating signs. Pivoting on $Rz$ leaves $n-3$ units and one factor $p^t$ for the restriction to the remaining columns of $R$. The domain lattice of $MEN$ multiplies all those columns by $p^s$, giving the claimed list.
+
+For alternating signs, $MEz$ is divisible by $p^s$ even before reduction: modulo $n$, $Ez$ is a signed alternating vector, which the skew transitive matrix annihilates integrally. Every other lattice column is also divisible by $p^s$. In this case the signed evaluation is, up to overall sign, $\sum_{i=0}^{n-1}(-r)^i=(1+r^n)/(1+r)$, giving $t=s$. The sum of exponents in the product is $s+(n-2)s=(n-1)s$ (the torsion index of $R$ times the index of the domain lattice in $L_0$). Since there are $n-1$ nonzero factors and each is divisible by $p^s$, all exponents equal $s$.
+
+The exact check below covers 808 words, exhaustively at orders 3, 5, 7 and 9 and with controls at 15. Use the functions in the [odd-local note](./hardy_signed_tournament_double_laplacian_necklace_smith_20261212.md).
+
+```js
+
+let N=0;
+for(const [n,p] of [[3,3],[5,5],[7,7],[9,3],[15,3],[15,5]]){
+ const E=vp(BigInt(n),BigInt(p)), prec=3*E+1;
+ const lim=n<12?2**n:64;
+ for(let t=0;t<lim;t++){
+  const mask=n<12?t:(t<62?(t*173)%(2**n):t===62?10922:21845);
+  const alt=Array.from({length:n-1},(_,i)=>((mask>>i)&1)!==((mask>>(i+1))&1)).every(Boolean);
+  const v=table(n,mask,p), out=Array(prec).fill(0);
+  out[0]=alt?n:n+1;
+  if(alt)out[E]=n-1;
+  else {out[E]=n-3;out[E+v]++}
+  const got=census(laplacian(n,mask),p,prec);
+  if(String(got)!==String(out))throw Error([n,p,mask,got,out]);
+  N++;
+ }
+}
+if(N!==808)throw Error(N);
+
+```
