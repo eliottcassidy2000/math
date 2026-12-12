@@ -28,6 +28,24 @@ Let U be the first-scale outer cubic in Z, normalized relative to any integral r
 
 The leading ratio is −1 in every disc. The read G₂+G₄ therefore vanishes to order at least four on the three residues after reduction, and Frobenius plus the chart-4 label sum 1 fixes the same nonzero slope δ across the three discs (the normalized outer triple is common and constants drop out of its sum in characteristic 3). In particular the observable polynomial (G₂−G₄) mod 3, whose degree is at most 11, is a nonzero **scalar** times F: its quotient by F has degree at most two and takes the same nonzero value at the three distinct roots of R. This is a practical next lifting constraint.
 
+## 4. The common lift forces three global polynomial congruences
+
+Let V be any monic integral lift of R. Let η be a rational 3-adic integer congruent to the three outer roots mod 27 (their common residue at that precision is Frobenius fixed). Use H=G₂−G₄ and let μ∈F₃* be the scalar in H mod 3 = μR³. Then there are integral polynomials B,C,D with degrees at most 2,5,4 respectively such that, writing the same symbol μ for any integral representative,
+```
+u  ≡ η + V³ + 3μ V²           (mod 9),
+G₄ ≡ V³ D + 3 V²               (mod 9),   D mod (3,V) = μ,
+H  ≡ V³ B + 9μ V + 9 V² C     (mod 27),  B mod 3 = μ.
+```
+These are polynomial congruences simultaneously at the entire cubic residue factor, not identities just on the nine observed first digits.
+
+For the proof, at an actual root a of V put r=a mod 3 and write the affine digit in the normal form as L=αZ+β. The local H read is 2(L³+L). Its cubic coefficient is 2α³=μR′(r)³, so α/R′(r)=μ/2. The local Y read has cubic coefficient −α³=μR′(r)³ and quadratic coefficient α²=R′(r)². Because Y is affine in the normalized outer read U and its slope is μ by comparison of cubic coefficients, the quadratic coefficient of U is μR′(r)². At these centers the constant and linear Taylor coefficients have the divisibilities already needed for an integral depth-three polynomial; in particular u(a)−η and each G_j(a) are divisible by 27, and their first derivatives are divisible by 9.
+
+Write u=η+V³+3u₁. The reduction of u₁ is divisible by R² from its value and derivative at every r, and its quotient has degree at most two. The quadratic coefficient of U says that quotient has value μ at all three r, so it is the constant μ. Similarly write G₄=V³D₀+3Q using a degree-at-most-four lift D₀ of its mod-3 quotient. The same argument gives R² dividing Q mod 3, and the local quadratic coefficient of Y says Q/R² has value 1 at each r. Absorb the remaining R-multiple into a new integral D of degree at most four. The cubic coefficient of Y gives D mod (3,V)=μ.
+
+Finally write H=μV³+3H₁. The order-zero, order-one and order-two coefficients of H₁ vanish at each r modulo 3: the first two follow from depth-three integrality, and the third from the absence of a quadratic term in 2(L³+L). Thus R³ divides H₁ mod 3; lift its quotient of degree at most two to get H=V³B+9H₂. At each a, H₂ is divisible by 3 and H₂′ modulo 3 equals the normalized linear coefficient of H, which is 2α=μR′(r). Consequently H₂ mod 3 is μR plus a multiple of R², giving the final congruence with deg C≤5.
+
+The forcing here preserves the same two pieces of data under composition that the tournament shell work separates: a quotient coefficient and an additional unit after a deeper reduction. Fermat’s depth shift is a useful comparison, but the exact transfer in this clock is the Hasse factor calculation above.
+
 ## Archive and collaboration inputs
 
 Heraclitus’s mod-64 Smith distinction and Hardy’s shells illustrate why a common quotient can hide the first informative local depth. Weil’s nested-gap preservation illustrates matching actual phases instead of comparing color counts. Here an explicit polynomial factorization and Frobenius pair comparison supply the arithmetic proof. Fresh archival links: [March labeled/Burnside quotient towers](https://github.com/eliottcassidy2000/math/commit/69d97f444008ec3908442237fe04b227d75a5f75), [June cubic cyclotomic mode](https://github.com/eliottcassidy2000/math/commit/f569fdf6bf5bee3eba5d210a23a03189e9ca20da), and [November affine Frobenius versus a shared residue monoid](https://github.com/eliottcassidy2000/math/commit/6ef21267adf399f85beb758f94eafe98a529037e). The transfer is methodological: keep the actual cubic field, the phase action, and the quadratic pairs, not just the tournament periods. Next is to impose the fixed normal forms at all three residue discs on one integral degree-13 pair at the next power of 3. [Pollock](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral) remains open.
