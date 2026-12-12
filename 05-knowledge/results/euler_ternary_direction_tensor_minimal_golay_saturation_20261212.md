@@ -35,3 +35,30 @@ In dimension five the sharp size eleven is realized by the **ternary Golay parit
 (the third column is 21100). One can additionally check directly that every four columns are independent and some five dependent, giving the [11,6,5] ternary perfect code by the usual volume count. The tensor-minimum conclusion uses only self-orthogonality and the distinct columns, not the perfect-code label. Adjoin independent two-coordinate four-direction blocks to reach the sharp bound in every higher odd dimension.
 
 This is an exact arithmetic role for the Golay 11 on the perspective-dimension axis: it is a smallest full-span rank-five bank whose entire first prime digit cancels. It explains more than the rational dimensions without implying that deeper gluing factors vanish or that an absolute shtuka has been constructed.
+
+## Deeper integral digits on the Golay bank
+
+The actual Golay-chart quotient is `(Z/27)^21 ⊕ Z/9`, of size 3^65. The numerator is reduced on the point augmentation basis e_y−e_0, and the projection denominator is 3^4=81. The following exact modular elimination gives numerator valuations (0,21,1,0,220) for bins 0,1,2,3,≥4. In the projection image mod81, valuations 1 and 2 therefore give orders 27 and 9 respectively. This is an integral certificate beyond the first-digit theorem.
+
+```js
+const g=[1,1,2,1,1,0,1],m=81;
+const V=Array.from({length:11},(_,i)=>Array.from({length:5},(_,j)=>g[i-j]??0));
+const xs=Array.from({length:243},(_,x)=>Array.from({length:5},(_,i)=>Math.floor(x/3**i)%3));
+const ds=xs.map(x=>V.map(v=>x.reduce((s,z,i)=>s+z*v[i],0)%3));
+const A=ds.map(x=>ds.slice(1).map(y=>(m+x.reduce((s,z,i)=>s+Number(z===y[i])-Number(z===0),0))%m));
+const val=x=>!x?4:x%3?0:x%9?1:x%27?2:3, bins=[0,0,0,0,0];
+for(let k=0;k<242;k++){
+ let a=-1,b=-1,r=4;
+ for(let i=k;i<243;i++)for(let j=k;j<242;j++)if(val(A[i][j])<r){a=i;b=j;r=val(A[i][j]);}
+ if(a<0){bins[4]=242-k;break;}
+ bins[r]++; [A[k],A[a]]=[A[a],A[k]];
+ for(let i=0;i<243;i++)[A[i][k],A[i][b]]=[A[i][b],A[i][k]];
+ const z=3**r,sub=m/z; let inv=1;
+ while(inv*(A[k][k]/z)%sub!==1)inv++;
+ for(let i=k+1;i<243;i++){
+  const t=(inv*A[i][k]/z)%sub;
+  for(let j=k;j<242;j++)A[i][j]=(A[i][j]-t*A[k][j]+sub*m)%m;
+ }
+}
+if(bins.join()!=='0,21,1,0,220')throw Error(bins);
+```
