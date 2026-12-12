@@ -29,3 +29,30 @@ All these moment forms are alternating. The resulting form is R-bilinear, altern
 For a primitive p0, if its first half is nonzero modulo t, T0p0 is primitive and its leading vector is independent of p0. Their pairing is zero. Otherwise the second half is primitive and T0p0=t z1, with z1 primitive and independent of p0 modulo t, and T0 z1=p0 modulo t^(d-1). This gives exactly the rising test, including its saturated zero case for d=1. These conditions are sufficient by symplectic transport: primitive independent isotropic vectors over R_d extend to a symplectic basis (choose duals using independence mod t, clear their pairings, and split off the resulting hyperbolic summand). For the rising case lift z1 from R_(d-1) to R_d and clear the last pairing digit using primitivity of p0. Then transport the ordered pair from a standard model where T0 z1=p0 and T0 p0=t z1. Reduction of the symplectic group modulo any t^d is surjective by lifting symplectic bases: lift each hyperbolic pair, correct its unit pairing, and use its orthogonal complement for the next pair. Thus the physical marks can be transported over R, not merely at the truncated level.
 
 Finally, the centralizer of N is transitive on each of the marked pair types just described. For a representative root T0, at equal valuations exactly q^(b(d-1)) (q^(b/2)-1) q^(b/2) choices of p0 pass and determine z0. The orbit of possible pairs has (q^b-1) q^(b(d-1)) choices of primitive p0 and (q^(b-1)-q) q^((b-1)(d-1)) choices of z0. The rising numerator instead has q^(b(d-1)) (q^(b/2)-1) choices of p0, and the second orbit factor uses R_(d-1), lowering the exponent d-1 to d-2. At the saturated case only the primitive input over K is recorded. Divide each pair count by its orbit size and multiply by W.
+
+## Small exact orbit replay
+
+For the displayed L=2,b=4 example, conjugation by constant symplectic transvections and transvections with coefficient t already generates all 240 roots (matching the upper count from the centralizers). In the code the high four bits are the t coefficients.
+
+```js
+const answer=(()=>{
+
+const id=Array.from({length:8},(_,i)=>1<<i);
+const ap=(A,x)=>A.reduce((a,v,i)=>a^((x>>i&1)?v:0),0);
+const pi=x=>{let a=0;while(x){a^=1;x&=x-1;}return a;};
+const rev=x=>((x&1)<<3)|((x&2)<<1)|((x&4)>>1)|((x&8)>>3);
+const gens=[];
+for(let v=1;v<16;v++)for(let t=0;t<=1;t++)gens.push(id.map(x=>{
+ const lo=pi((x&15)&rev(v)),hi=pi((x>>4)&rev(v));
+ return x^(t?(lo?v<<4:0):((lo?v:0)|(hi?v<<4:0)));
+}));
+const T=id.map(x=>(((x&12)>>2)<<4)|((x&3)<<2)|((x&48)<<2));
+const key=x=>x.join();
+const known=new Set([key(T)]),queue=[T];
+for(let i=0;i<queue.length;i++)for(const g of gens){const H=g.map(x=>ap(g,ap(queue[i],x))),k=key(H);if(!known.has(k)){known.add(k);queue.push(H);}}
+const how=(x,y)=>queue.filter(g=>ap(g,x)===y).length;
+return [queue.length,how(1,4),how(1,64),how(16,64),how(16,0)];
+})();
+if(String(answer)!=="240,4,8,32,48")throw Error(String(answer));
+console.log(answer);
+```
