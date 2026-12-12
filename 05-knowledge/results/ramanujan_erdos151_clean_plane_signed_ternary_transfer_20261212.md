@@ -1,6 +1,6 @@
 # A signed ternary transfer rule for clean relation planes
 
-December 12, 2026. On the connected 81-vertex Erdős #151 test board, **at least nine of the 36 relation planes must be dirty or nonlinear**, in any valid physical red/blue palette. If there are exactly nine exceptions, they are precisely one of the four parallel families. This is sharp for the constraints retained by the signed affine model, not a claim of sharpness for full palettes and not a new lower bound on the number of red edges.
+December 12, 2026. On the connected 81-vertex Erdős #151 test board, **at least ten of the 36 relation planes must be dirty or nonlinear**, in any valid physical red/blue palette. The affine model alone allows nine exceptions, necessarily one whole parallel family. But none of those four boundary patterns extends to a physical palette. This is not a new lower bound on the number of red edges.
 
 This is a complementary restriction to [the shared-double search](https://github.com/eliottcassidy2000/math/blob/f5e7f626a8bbdf1e5f59f28e11ef70b0732a3e30/05-knowledge/results/erdos151_222_needs_three_shared_doubles_20261212/README.md): it treats the affine type of the surviving clean planes as data rather than tracking only whether a plane was hit by a double. The signed comparison is analogous to the [pentagon orientation packet](https://github.com/eliottcassidy2000/math/blob/5cd20afe223cc56c234391b78b9b78d3838b5b68/05-knowledge/results/shannon_erdos151_periodic_optima_pentagon_orientation_frustration_20261212.md), but here each negative cycle pins a trit, and the contradiction is between two pinned trits.
 
@@ -37,7 +37,18 @@ Use the 36 intercepts as vertices and the equations as invertible signed-affine 
 
 An exception set must hit them all. A complete brancher chooses one unhit obstruction and branches on the first chosen vertex in it, excluding earlier vertices on later branches. If disjoint available obstruction sets outnumber the remaining budget, prune. At budget nine this visits 4,600 nodes and finds 28 hitting sets, all of size nine; consequently no smaller set can hit all 324. Checking the entire induced graph, not just the six-plane obstructions, leaves exactly four of the 28: the four whole parallel families. For example omitting family 0 permits h1(a,d)=a−d, h2(a,b)=a−b, h3(b,c)=−b−c. No condition on completing the omitted family is being asserted.
 
-Thus a near-minimum physical palette with at most eight dirty planes must have a nonlinear clean plane. If the dirty and nonlinear planes together number exactly nine, every clean affine plane outside that one family has its minority pattern jointly constrained by the displayed gain graph. The general problem and the exact physical optimum on this board are separate.
+## Why none of the four nine-exception boundaries completes
+
+The signed rotation of directions (a,b,c,d) to (b,c,d,−a) permutes the families transitively. It preserves the distinction between affine and nonlinear (reversing a direction changes the start by an invertible affine map). So it suffices to omit family 0.
+
+The retained gain graph is connected: a family-1 plane with a given a meets all family-2 planes with that a, and a family-3 plane with a given b meets all family-2 planes with that b. All retained signs are positive. Therefore the solution above is unique up to a common additive trit k. In a missing plane with fixed c,d, compare its horizontal and vertical marks against families 3 and 1:
+~~~
+u(y) = y + c + d − 1 − k,
+v(x) = x − c − d + k.
+~~~
+Both words have slope +1. In fact **no pair** of slope-+1 single-red words u(y)=y+U and v(x)=x+V can extend, even if every diagonal edge is free. For a diagonal edge (x,y)→(x+1,y+1), inspect the triangle through (x+1,y). Its horizontal edge is red iff x−y=U. Its vertical edge is red iff x−y=−V−1. Choose z in F3 outside these at most two values. On the entire diagonal pure line x−y=z, both elbow edges are blue, so every diagonal edge must be red. The pure line is then a red triangle, a contradiction.
+
+Thus the physical exception count is at least ten. For example, at most nine dirty planes forces at least one nonlinear clean plane. This result neither asserts that ten exceptions can be realized nor decides the exact red optimum.
 
 ## Replay
 
