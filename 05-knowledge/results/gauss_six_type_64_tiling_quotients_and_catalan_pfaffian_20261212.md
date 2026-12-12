@@ -63,6 +63,13 @@ unless both coordinates vanish, because a nonzero square modulo 3 cannot cancel 
 \]
 For each allowed \(u,v\), the condition is \(x^2-ux+(2+v)=0\bmod3^\ell\). It has two simple roots modulo 3, \(x=\pm1\), with unique lifts because \(2x-u\) is a unit. In particular the two true-tournament Catalan states are the intersections at the first ternary level, while the deeper local intersection has two Hensel branches; their limiting equations \(x^2=-2\) have no integral solution. The signed overlap and its congruence thickness say more than the first determinant read alone. This is a finite/integral dictionary, not a construction of an absolute shtuka.
 
+
+## Links back to the older designs
+
+The [marked four-vertex pants](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/pair_of_pants_four_vertex_tilings_20261127/README.md) already singles out the free edge 14 as the closing bit, with edges 13 and 24 as the two leg bits. In this notation the Pfaffian reads the two legs as the product \(xz\), then reads the closing bit linearly. For \(x=z=1\), the two possible closing signs \(y=\pm1\) have \(p=\pm1\), and the entire characteristic polynomial agrees. So the determinant/cubic read really does forget a marked pants bit; the signed Pfaffian retains it.
+
+The [old 8–9 black-line switch](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/metagraph_catalan_89_switch_20261201/README.md) compares bundle totals with opposite unit gaps in the two products; here eight is the size of a path chart and nine is an exceptional determinant, not a bundle size. The [dyadic twin-prime gate](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/dyadic_twin_gate_catalan_moore_20261205/README.md) explains why the nearby \(24,25\) square jump does not count: no cube/power condition on 24. Finally the [quartic-to-cubic resolvent comparison](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/monogenic_pentagon_resolvent_20261128/README.md) is literal here at the discriminant and still leaves a signed lifting question. These are separate realizations of the numerical pattern.
+
 ## Exact replay
 
 The code checks both quotient fiber histograms, all seam polynomials, the Pfaffian states, and the joint 3-adic counts through modulus \(3^4\).
