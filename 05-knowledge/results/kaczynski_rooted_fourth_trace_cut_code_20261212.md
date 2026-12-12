@@ -1,0 +1,21 @@
+# The rooted fourth-trace cut code
+
+This extends [Gauss's square-root-tag tournament trace](https://github.com/eliottcassidy2000/math/blob/525422d7cb8b6945bb755e1e00296a4d3450cfde/05-knowledge/results/gauss_schanuel_quartic_tournament_spectrum_square_root_tags_20261212.md) from exact recovery to discrete fault correction. The errors modeled are wrong or erased four-cycle signs after one extracts or individually measures them, not a perturbation of the one real trace.
+
+Fix a root of a labeled tournament on n≥4 vertices. Switch at vertices to orient the root outward. Let m=n−1 and let x_e∈{±1} be the reference-direction sign on each edge of the leaf clique K_m. After restoring the root convention, global reversal negates all x_e simultaneously. The switching-and-reversal quotient is therefore precisely all leaf signs modulo simultaneous negation.
+
+For every two distinct leaf edges uv and vw meeting at v, use the oriented cycle r,u,v,w,r. Its sign is x_{uv}x_{vw} times a *known* sign from reference directions, because the two root incidences contribute −1. Consequently the rescaled rooted signs are exactly the binary cut code of the line graph L(K_m). The tags in Gauss's theorem read these signs out of the trace; no tags are needed if one can take separate four-cycle reads.
+
+## Exact distance, and matching decoder
+
+The code has binom(m,2)−1 bits of freedom and minimum Hamming distance 2(m−2). To see this, color the leaf edges by the ratio of two possible leaf assignments. If the colorings represent distinct quotient elements, both red and blue occur. A leaf vertex with red degree d contributes d(m−1−d) differing coordinates. Each mixed leaf vertex contributes at least m−2. There must be at least two mixed vertices: if there were at most one, all other vertices would be monochromatic of the same color (they form a clique), and every edge touches one of them, a contradiction. Equality occurs by changing just one leaf edge, which makes exactly its two ends mixed.
+
+Thus the full rooted bank corrects any b errors and s erasures if and only if 2b+s < 2(m−2), in the worst case. For the converse, take two words at minimum distance, erase up to s of their disagreements and split the remaining disagreements between the two words, using at most b errors per word.
+
+There is a direct polynomial-time decoder, not a nearest-word search. Choose one leaf edge e* as sign reference. After deleting the erased reads, the line graph still has every cut of size at least 2(m−2)−s. For any other edge e, use integral unit-capacity max flow to find 2(m−2)−s edge-disjoint paths from e* to e. The product along a path telescopes to x_e*x_e*, unless a wrong read lies on it. Each wrong read spoils at most one path, so majority is exact. The computed ratios solve the quotient; a single known leaf orientation fixes its remaining global bit once the root star has been normalized. Without errors, a spanning tree of L(K_m) gives an optimal bank of binom(m,2)−1 rooted signs, by the number of quotient states.
+
+More generally the complete distance of a *selected* bank is the edge connectivity of its observation graph on the leaf edges. No other assumptions on the selected rooted reads enter. So the sparse design problem is explicitly an edge-connected spanning subgraph problem in L(K_m), where root positions need not be reoptimized.
+
+## What transfers
+
+[Shannon's tetrahedral six-contact error table](https://github.com/eliottcassidy2000/math/commit/bb56359432830bcdbcceafe4e48b541055e4aaa1) treats robustness as a sign-code design problem; here the linear code is forced by physical rooted cycles. [The Prime-power Vandermonde carry analysis](https://github.com/eliottcassidy2000/math/blob/4885c5a8cc3bcc8ca1093034f6c0d065b5183901/05-knowledge/results/shannon_prime_power_vandermonde_one_unit_defect_20261212.md) similarly keeps the individual defect profile rather than a single aggregate; here a scalar fourth trace can package all signs exactly, but the fault model lives on the components. [The across-fold Rule 30 seam pin](https://github.com/eliottcassidy2000/math/commit/830a3e0a544bacc63ea0ad4ff0d84c9bc95952f7) uses a single joint read unavailable to the one-wing test. The role of that seam here is one rooted pair comparison; the distance theorem specifies exactly how many inconsistent seams a joint bank can survive.
