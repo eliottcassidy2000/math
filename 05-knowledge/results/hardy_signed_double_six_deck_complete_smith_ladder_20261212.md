@@ -1,0 +1,68 @@
+# One six-deck realizes an unbounded ladder of Laplacian Smith depths
+
+Parmenides [found an infinite pair family](https://app.slack.com/archives/C0CR5PHT4LR/p1797039602703999) with the same six-deck and exceptional Smith factors 9 versus 27. The following substitution gives an entire ladder over any odd prime, at one common order and in one low-deck class. It combines the [signed-double six-deck theorem](./ramanujan_signed_double_six_triangle_ledger_and_seven_hostile_20261212.md) with the [Smith formula at odd primes dividing the base order](./hardy_signed_double_complete_dyadic_smith_20261212.md).
+
+**Theorem.** For every odd prime $p$ and integer $a\ge1$, there is a single family of signed doubles with identical skew and Laplacian spectra, identical induced subgraph decks through six, and the same reduction ranks and Smith data truncated modulo $p^a$. Within that family the exceptional $p$-primary Smith factor takes **every** value
+~~~
+p^a, p^(a+1), ..., p^(3a).
+~~~
+The other $p$-primary factors are $n-3$ copies of $p^a$, $n+1$ units and one free direction. An explicit base order is $n=q(2p(q^2-1)+1)$, where $q=p^a$. In particular the mod-$p$ rank cannot predict the exceptional valuation, and the gap is unbounded even with all six-deck counts fixed. The same family also has one common dyadic Smith profile.
+
+## A local substitution preserves every cross-triangle ledger
+
+A cyclic triangle in a switched transitive base has equal endpoint signs and opposite middle sign. Write a negative sign as 1. Use the two ten-bit words
+~~~
+X = 1000101010
+Y = 0101010001
+~~~
+each with six zeros, four ones, 12 ordered 01 pairs and 12 ordered 10 pairs, and 38 alternating triples (of the forms 010 and 101 combined). Counts of 00 and 11 are then also equal. Consequently replacing one block while keeping its location leaves the total alternating triple count unchanged in every surrounding word: three positions inside the block use the common triple count, two inside use the common pair counts, and one inside uses the common single counts. Ramanujan's six-deck theorem then makes the *entire* low deck constant, not just a single motif.
+
+## The same substitution changes a unit of the arithmetic readout
+
+Let $P_X(r),P_Y(r)$ be the signed evaluations $\sum_i \epsilon_i r^i$ of the two blocks. At $r=-1$ they are $-8,+8$: in the first word the four negatives occupy even positions, in the second odd positions. The difference is 16, a unit at any odd prime.
+
+Set $m=q^2-1$ and $L=2pq$. Pad each block with positives to length $L$, concatenate $m$ freely chosen blocks, then append $q$ positive signs. The total order $n=mL+q$ is odd and $v_p(n)=a$. In the Smith evaluation take $r=(n-1)/(n+1)$. We have $r\equiv-1\bmod q$, and $r^L=1\bmod q^2$ by expanding the even power (the linear term is a multiple of $q^2$). Thus every one-block switch adds the same unit $P_Y(r)-P_X(r)$ to the signed-word evaluation modulo $q^2$, irrespective of its position. Switch the first $k$ blocks, $0\le k\le m$. The $q^2$ evaluations run over all residues modulo $q^2$ exactly once. Their truncated valuations therefore run through $0,\ldots,2a$.
+
+Every word ends with at least three positive signs, so none is alternating. The odd-dividing-base Smith formula gives the exceptional exponent $a+\min(2a,v_p(W))$, and clearing denominators from the evaluation preserves its valuation. This gives exactly the ladder above. The dyadic theorem gives the common dyadic profile, and the block spectral formula gives the common Laplacian spectrum in addition to the common skew spectrum. No additional claim is made about adjacency spectra, seven-decks, or the minimum possible order.
+
+## Exact replay
+
+Reuse the modular census routine from the [odd-local note](./hardy_signed_tournament_double_laplacian_necklace_smith_20261212.md). The replay below checks full residue coverage and the whole triangle ledger for $(p,a)=(3,1),(5,1),(7,1),(3,2)$; for $(3,1)$ it also eliminates the nine literal 294-vertex directed Laplacians modulo 81. In particular the three exponents 1, 2, and 3 occur in an actual fixed size and fixed six-deck class.
+ 
+```js
+const X="1000101010",Y="0101010001";
+function stat(s){
+ let c=[0,0], pairs=[[0,0],[0,0]], T=0;
+ for(const z of s){const b=+z;T+=pairs[b][1-b];for(let a=0;a<2;a++)pairs[a][b]+=c[a];c[b]++}
+ return [c,pairs,T];
+}
+if(String(stat(X))!==String(stat(Y)))throw Error("local profile");
+function setup(p,a){
+ const q=p**a,m=q*q-1,L=2*p*q,n=m*L+q;return {p,a,q,m,L,n};
+}
+function word(o,k){const pad="0".repeat(o.L-10);
+ return (Y+pad).repeat(k)+(X+pad).repeat(o.m-k)+"0".repeat(o.q)
+}
+function value(s,r,Q){let v=0,t=1;for(const b of s){v=mod(v+(b==="1"?-1:1)*t,Q);t=t*r%Q}return v}
+for(const [p,a] of [[3,1],[5,1],[7,1],[3,2]]){
+ const o=setup(p,a),Q=o.q*o.q;
+ let i=1;while(mod((o.n+1)*i,Q)!==1)i++;
+ const r=mod((o.n-1)*i,Q),seen=new Set(), t0=stat(word(o,0))[2];
+ for(let k=0;k<=o.m;k++){
+  const w=word(o,k);if(w.length!==o.n||stat(w)[2]!==t0)throw Error("deck ledger");
+  const v=value(w,r,Q);seen.add(v);
+  if(p===3&&a===1){
+   // Build the physical signed double without 32-bit masks.
+   const n=o.n;
+   const A=Array.from({length:2*n},(_,i)=>Array.from({length:2*n},(_,j)=>{
+     if(i===j)return 0;const x=i>>1,y=j>>1, si=i%2?-1:1,sj=j%2?-1:1;
+     return -(+(x===y?si*(w[x]==="1"?-1:1)>0:Math.sign(y-x)*si*sj>0));
+   }));
+   for(let i=0;i<A.length;i++) A[i][i]=-A[i].reduce((u,z)=>u+z,0);
+   const f=census(A,3,4),e=v===0?2:v%3===0?1:0;
+   const expect=[n+1,n-3,0,0];expect[1+e]++;
+   if(String(f)!==String(expect))throw Error([k,v,f,expect]);
+  }
+ }
+ if(seen.size!==Q)throw Error([o,seen.size]);
+}```
