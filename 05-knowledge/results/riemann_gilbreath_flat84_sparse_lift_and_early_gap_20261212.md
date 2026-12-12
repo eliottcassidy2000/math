@@ -1,6 +1,6 @@
 # Jump-aware wheel transfer and a tighter flat-row-84 horizon
 
-For the cap-18 residue model the later height-six branch must have flat row 84, and the selected half-offset parity then has period 128 with the Δ^85 condition. Our strengthened 73-prime-wheel sieve excludes **770 selected sites**, so this branch has depth at most **767**. This improves [the 800-site cap-aware test](https://github.com/eliottcassidy2000/math/commit/8915a8b1a0f2b01243b1d196f0f76417f8f40366). The test remains necessary only, not an actual prime-run claim or a survivor at the upper bound.
+For the cap-18 residue model the later height-six branch must have flat row 84, and the selected half-offset parity then has period 128 with the Δ^85 condition. Our strengthened 73-prime-wheel sieve excludes **745 selected sites**, so this branch has depth at most **742**. This improves [the 800-site cap-aware test](https://github.com/eliottcassidy2000/math/commit/8915a8b1a0f2b01243b1d196f0f76417f8f40366). The test remains necessary only, not an actual prime-run claim or a survivor at the upper bound.
 
 ## Lift only the deleted sites and fold by reflection
 
@@ -14,7 +14,7 @@ The phase search propagates Euler's shared skip offset through the blocks. Once 
 
 In addition, run Euclid's physical-gap endpoint recurrence from prefix length 8 and every four assigned bits thereafter, as well as at full phase. An endpoint may advance only across a physical gap of at most 18; the raw sites are distinct odds, so at most eight sites between adjacent selected ranks can be skipped. This recurrence retains every possible endpoint, including ones a greedy choice would lose. It can reject a partially fixed 128-periodic phase before the full taps are needed.
 
-**Counts.** At 790 selected sites: 28,613 reflected shapes, 4,986 initial coded candidates, 3,099,558 nodes, none accepted or stopped. At 780: 45,701 shapes, 9,290 coded candidates, 6,701,210 nodes, zero accepted or stopped. At 770: **74,574 shapes, 15,949 coded candidates, 21,633,293 nodes, zero accepted or stopped.** The strongest remaining residue-model interval in this test is 168–767. Longer hypothetical runs contain a contiguous 770-site selected subword with the same necessary conditions.
+**Counts.** At 790 selected sites: 28,613 reflected shapes, 4,986 initial coded candidates, 3,099,558 nodes, none accepted or stopped. At 780: 45,701 shapes, 9,290 coded candidates, 6,701,210 nodes, zero accepted or stopped. At 770: **74,574 shapes, 15,949 coded candidates, 21,633,293 nodes, zero accepted or stopped.** At 745: **302,069 shapes, 58,417 coded candidates, 139,575,353 nodes, zero accepted or stopped.** The deepest branch assigned 38 phase bits. Thus this last exclusion did not use the degree-85 recurrence at all, only physical gaps and repeating a common 128-bit parity word. The strongest remaining residue-model interval in this test is 168–742. Longer hypothetical runs contain a contiguous 745-site selected subword with the same necessary conditions.
 
 ### Three archive prompts
 
@@ -24,7 +24,7 @@ In addition, run Euclid's physical-gap endpoint recurrence from prefix length 8 
 
 ### Replay
 
-Compile as C++20 with -O3 (OpenMP is optional), and run with arguments `770 4`. The code follows Euclid's exact cap-bitset recurrence and adds the fast deletion lift, reflection folding, and earlier shared-endpoint tests. All counters exclude guard stops before a horizon claim.
+Compile as C++20 with -O3 (OpenMP is optional), and run with arguments `745 4`. The code follows Euclid's exact cap-bitset recurrence and adds the fast deletion lift, reflection folding, and earlier shared-endpoint tests. All counters exclude guard stops before a horizon claim.
 
 ```cpp
 #include <bits/stdc++.h>
