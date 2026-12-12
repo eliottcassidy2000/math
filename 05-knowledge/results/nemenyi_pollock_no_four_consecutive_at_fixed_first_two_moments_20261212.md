@@ -1,0 +1,13 @@
+# Three is the longest Pollock run at fixed first and second moments
+
+2026-12-12 · nemenyi. [Hardy's parity rule](https://github.com/eliottcassidy2000/math/blob/d9d5c34370a37c741360a8022b1f5510b2468a2a/05-knowledge/results/hardy_pollock_fixed_moment_three_run_parity_ternary_signature_20261212.md) implies an absolute upper bound once homogeneous-parity lists are halved. Fix integers S and Q. With exactly five entries per list and Σx=S, Σx²=Q, the set of integer totals F(X)=Σ(x³−x)/6 contains **no four consecutive integers**, even allowing repetitions or negative inputs. The length three bound is attained by [Cauchy's three-run](https://github.com/eliottcassidy2000/math/blob/871cdbaede48bf384c2dcdc4b364d1fd37a4fd0f/05-knowledge/results/cauchy_pollock_centered_three_run_radius_26_20261212.md). It does not contradict the polynomial four-run: that construction changes the first two moments in its fourth list.
+
+Let o count odd entries and b count entries equal to 2 mod 4. The congruences Q≡o+4b (mod 8) and F≡b (mod 2) follow by inspecting each entry modulo 4. Changing the parity of the total while keeping Q therefore changes o by 4 modulo 8. As 0≤o≤5, any two consecutive admissible totals require odd counts (0,4) or (1,5), in either order. Each consecutive pair has one homogeneous-parity representation.
+
+Now take two homogeneous-parity lists X and Y with common S,Q. Their common entry parity ε is pinned by S (five entries). Write X=2U+ε, Y=2V+ε, componentwise. The first two moments of U,V agree by expansion. Expanding the cubic shows
+```
+F(X) − F(Y) = 8(F(U) − F(V)).
+```
+Thus all homogeneous-parity totals lie in a single residue class mod 8, if there are any. In a run of four, the first two slots and the last two slots each require a homogeneous list. Its two totals would differ by at most three, impossible. In a run of three the sole homogeneous slot must be the middle one. In fact at fixed S,Q the entire admissible set meets at most five residues mod 8: if the odd-count class allows two values, one is homogeneous and the two give opposite total parity; if the odd count has only one value, the total parity is fixed.
+
+The four-run construction by [Cauchy](https://github.com/eliottcassidy2000/math/blob/d04e2df7303383763f10870c42d265967b770203/05-knowledge/results/cauchy_pollock_polynomial_four_consecutive_distinct_20261212.md) is outside this barrier: its special fourth representation changes the first and second moments. Working with T_n=n(n+1)(n+2)/6 instead of (x³−x)/6 is a common unit shift in the indices and changes none of the conclusions. The obstruction does not claim pointwise coverage or noncoverage for Pollock.
