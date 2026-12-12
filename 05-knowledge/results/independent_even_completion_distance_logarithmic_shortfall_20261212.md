@@ -52,3 +52,12 @@ The expectation of the normalized tournament maximum differs from that Gaussian 
  \mathbb E D_k=\frac{k}{2}-\frac{\sqrt{k}}2\left(b+\frac{\gamma}{b}+o(1/b)\right).
 \]
 The same quantitative transfer yields the Gumbel distribution, and explains why the fine-scale expectation can be carried over without any asymptotic independence assumption beyond the covariance comparison.
+
+
+## A deterministic prime-address source already has the random-pair law
+
+At every odd prime \(p\), take the \(p\)-bit completion word \(t_x=\chi_p(x)\) for \(x\ne0\), with \(t_0=1\). Its nontrivial twisted autocorrelations are \(O(\sqrt p\log p)\), so the same rectangular CLT and covariance comparison apply to a uniform target with this source **fixed**. The Gumbel normalization and the refined mean hold along all odd primes at tournament order \(2p\). The source is the quadratic-residue word; this is not a claim that its induced tournament is the usual Paley tournament.
+
+For \(r\ne0\), modulo the at most two terms involving the zero replacement, the twisted correlation is the complete sum of \(\chi_p(x(x+r))\) minus twice its sum on the wrapped interval. The complete sum is \(-1\). For the incomplete sum use Fourier completion; the interval Fourier coefficients have total absolute weight \(O(\log p)\) after dividing by \(p\), by the geometric series formula and the harmonic sum bound. The nonzero Fourier coefficients of the character function have size at most \(2\sqrt p\): count the points \(y^2=x(x+r)\), and use \(z=(2x+r)+2y\). The conjugate factor is \(r^2/z\), so the Fourier phase in \(x\) becomes \(m(z+r^2/z-2r)/4\) for \(z\ne0\). This is exactly a Kloosterman sum times a unit phase, bounded by [Weil's exponential sum theorem](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/). At zero frequency the same point count gives \(p-1-p=-1\). This proves the uniform bound. With \(R=O(\sqrt p\log p)\) the Gaussian comparison error is \(O(p^{-1/6}\log p)\); the rectangular CLT rate remains sufficient.
+
+For an explicit family of root laws, the constant word has the reflected Brownian shortfall of order \(\sqrt p\); the quadratic-residue word has the Gumbel shortfall of order \(\sqrt{p\log p}\). Both are deterministic completion classes on the same number of vertices.
