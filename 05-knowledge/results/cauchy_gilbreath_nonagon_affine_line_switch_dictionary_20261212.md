@@ -140,3 +140,15 @@ if(total!==432||sum%432n)throw Error("Burnside");
 if(String(sum/432n)!=="41700018968064")throw Error("orbit count");
 console.log(by,String(sum/432n));
 ```
+
+
+## The abstract move graph recovers exactly the affine symmetries
+
+The 432 affine relabelings are not merely a convenient subgroup: **they are the full automorphism group of the five-regular move graph**.
+
+1. The transpose edges are exactly the edges in no four-cycle. Within each 3×3 block every allowed edge lies in a four-cycle, by permuting rows and columns from the example (0,0), (1,1), (0,2), (2,1). A four-cycle using transpose edges could use at most two, since these edges form a matching; it would then have to cross twice between the same two blocks. There is only one transpose edge between any given two blocks.
+2. Delete the transpose edges to recover the 12 blocks. Their adjacency by transpose edges is the complete four-partite graph with parts of size three. Its parts give the parallel classes. A vertex of a block L is determined by the block M at the other end of its transpose edge.
+3. For distinct M and N nonparallel to L and also nonparallel to each other, the vertices (L,M) and (L,N) are nonadjacent within L precisely when L, M and N are concurrent. Thus the graph recovers the incidence with points: at L, three lines in the other three parallel classes make one concurrency star with L, and each star is the same point viewed from any of its four lines.
+4. A permutation preserving this incidence is affine. Normalize the images of a noncollinear origin and two basis points by an affine transformation. An incidence map fixing those three points fixes all points of both coordinate axes, since each axis has three points, and fixes their parallel classes. Every point is the intersection of a line parallel to one axis through a point of the other axis and a line parallel to the other axis. Hence the normalized map is the identity. Conversely every affine transformation acts on the graph by the ordered-line dictionary.
+
+It follows that the Burnside number above counts selector orbits under *all* intrinsic symmetries of this move graph. Although a single arbitrary labeling would allow a larger permutation group on the twelve vertices of a tournament, that would forget the actual fill dynamics.
