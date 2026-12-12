@@ -29,3 +29,13 @@ q log(2NM+1) ≥ (floor(√N)−1) log 2 − log(N²+1).
 For fixed p and one augmentation, the auxiliary bank size is exp(Θ(√N)). More generally for fixed p, at most O(N^(2+δ)) added ports per augmentation for any fixed δ>0 is enough using Θ(√N/log N) augmentations, and no polynomial-size bank policy can beat that query order. The construction does not settle the optimal number of queries when each augmentation is capped at O(N) ports. It neither marks original ports nor changes precision.
 
 The transport mechanism is entirely additive. The exponential single-bank cost comes from the number of distinguishable integer partitions, not from having to separate each test cycle by a different radix digit.
+
+## A stronger lower bound for O(N)-size tests: untouched large primes
+
+For fixed p and fixed C>0, if every augmentation has at most CN added ports, at least Ω_C(N/log²N) augmentations are necessary in the worst case, even adaptively. This closes most of the former linear-size gap: the upper bound is N, not merely an information-theoretic square-root comparison.
+
+Take primes different from p in [N/4,N/2]. The prime number theorem gives Ω(N/log N) such primes. There are Ω(N²/log²N) unordered pairs of distinct such primes and O(N) possible pair sums. Pick a sum s with L=Ω(N/log²N) pairs. These pairs are vertex-disjoint as sets of primes, since the other member must be s−r. For every pair {r,s−r} use the inventory with those two tame cycles and N−s fixed ports. Their unaugmented hidden dimension is zero: all depths are zero.
+
+For any allowed auxiliary bank, a corrected response can detect a prime coordinate r only if some positive-depth auxiliary cycle has tame part divisible by r. By the single-cycle formula, an unhit pair contributes exactly two, independently of which primes it contains, to each positive-depth test cycle; a tame test contributes zero. Thus every inventory whose prime pair has not been hit yields a common response to that whole bank. For sufficiently large N (with C fixed), an auxiliary cycle cannot be divisible by two of these primes because their product exceeds CN. Since each cycle that hits a prime has length at least N/4, an augmentation can hit at most floor(4C) of the disjoint pairs.
+
+Follow the common-response branch. Every new test eliminates at most floor(4C) candidates from the unhit pool, regardless of adaptivity, so the algorithm needs Ω_C(L) tests. For caps C<1/4 there are no hits at all and reconstruction is impossible on this family. More generally, for N-sized large primes and M=o(N²), the same argument gives a lower bound of order N²/(M log²N) when M≥N/4. The bottleneck in this regime is that large prime labels cannot share a small test cycle, not the raw number of possible dimension values.
