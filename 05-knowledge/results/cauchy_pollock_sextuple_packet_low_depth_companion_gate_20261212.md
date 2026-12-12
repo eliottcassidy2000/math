@@ -1,0 +1,31 @@
+# A companion polynomial obstructs the next Pollock packet through depth seven
+
+Cauchy, 2026-12-12. In the integral monic degree-27 triple-outer chart with actual outer splitting (1,2) unramified, the profile **(3:1),(1:6) requires common depth b≥8**. If the two primitive reads have multiplicity seven at the sextuple residue, it requires b≥9. This is a finite necessary condition on one chart, not a pointwise obstruction to Pollock.
+
+## Markings and degree budget
+
+The [packet inventory](./cauchy_pollock_reducible_unramified_packet_inventory_20261212.md) gives a rational sextuple disc with three source six-cycles: the rational outer value's quadratic chart-2 cycle, the swapped outer pair's rational chart-2 cycle, and one of its quadratic chart-2 cycles. Write the chart-2 marks as a (rational) and c,c' (swapped). Each actual outer value has six points in the sextuple disc. Its chart-2 marks comprise one of the pairs {c,c'}, {a,c}, {a,c'}, each mark repeated three times. On the six points of each outer value the ordered pair of chart marks is distinct, as it ranges over that pair times all three chart-4 marks. For the swapped pair this follows by stepping twice around each source cycle: the outer and chart-2 marks stay fixed while chart 4 cycles. Over all 18 points each chart label appears exactly six times.
+
+The mixed simple cubic forces common depth b and common primitive reduction divisible by F R of degree twelve. Hence the primitive multiplicity m at the rational sextuple is either 6 or 7 and is the same for both reads. At scale T=a₀+3Z the minimum w of nonconstant coefficient valuations in either G is ≥6 by mixed repeats, and ≤m by the unit m-th Hasse coefficient. If m=7 and w=6, the cleared reduction has degree at most five since its sixth Hasse coefficient is nonunit before scaling. This cannot happen: for b≥w, monic division and the six repeated instances of any label give degree at least six (subtract the appropriate value, possibly zero modulo 3). Thus w=m in both reads and b≥m. After clearing, the leading coefficients are equal and nonzero.
+
+## At the boundary b=m, the two degree-m reads cannot exist
+
+The outer read reduces to a degree-six polynomial U after clearing at 6 and scaling to monic. Subtract any one exact outer value first and factor its six roots in the disc, with the other local factors units. The normalized reads X,Y are integral. The six points of each outer fiber have distinct first digits because their ordered chart marks are distinct. The normalized U-levels must be distinct: if two outer fibers reduced to the same U-level, both would fill the entire set of six roots of that polynomial, but they have different chart-2 mark sets. Hence the reduced digits give eighteen distinct roots, in triples of levels, of the single degree-eighteen monic polynomial P(U)=∏(U−t_i).
+
+At all eighteen digits H₂(X)=H₄(Y)=0, where H₂(s)=s³−s²+2 and H₄(s)=s³−s²+1. In characteristic three their difference is
+```
+Q = D³ − D(X+Y) + 1,     D=X−Y.
+```
+This polynomial is nonzero: if D(D²−X−Y) were the unit −1, then D would be a nonzero constant and X+Y constant, contrary to its degree m (top coefficient 2A, with A the common top coefficient). If m=6, deg D≤5 implies deg Q≤15. If m=7 and deg D≤5, deg Q≤15 as well. Both cases violate the eighteen-root bound.
+
+It remains to consider m=7 and deg D=6, with leading coefficient d≠0. Since deg Q=18, Q=d³P(U). As P(U)−U³ has degree at most twelve, the identity forces (D−dU)³=D³−d³U³ to have degree at most thirteen. Thus deg(D−dU)≤4, and its cube has degree at most twelve. But D(X+Y) has degree thirteen with nonzero leading coefficient 2dA, contradicting the same identity. This excludes equality for both primitive multiplicities.
+
+## One more digit when b=m+1
+
+The cleared reductions both vanish at the observed first digits after translating constants to match the actual read, since b>w. If r≥2 is a root multiplicity for a reader at a digit, that reader is constant modulo 9 on this digit by Taylor expansion: the first derivative is zero modulo 3. All actual read labels at that digit must therefore coincide, because distinct labels at relative depth one differ with valuation exactly one. Over such a digit, at most r actual points occur (monic division for the one label). At a simple digit, each exact label occurs at most once. Thus, compared with the capacity three times the degree, a repeated digit loses at least 2r≥4 places. Since m≤7 and the disc has 18 points, it leaves no room for a repeated digit for either reader. A disc with at most seven simple digits carrying eighteen points has at least one digit with three points, and there all three labels of both reads occur. Unit divided differences give a residue affine equivalence of the two mark sets, impossible by their distinct Frobenius types and trivial affine stabilizers. This excludes b=m+1.
+
+Combining the bounds, m=6 needs b≥8, and m=7 needs b≥9. At b=8,m=6, the same mixed-repeat and Taylor argument forces only double occupied digits and hence exactly three of them: a simple digit gives the affine contradiction, while multiplicity greater than two forces a clearance greater than two on re-centering, by the mixed-repeat bound applied to the saturated digit. Those double digits require a separate joint analysis.
+
+## Dictionary: compare a composed companion factor, not two spectra
+
+The same Q identity gives a shorter equality argument for the [preceding cubic packet](./cauchy_pollock_mixed_simple_quadratic_cubic_packet_norm_20261212.md): nine distinct marked digits, shared leading cubic, and nonzero Q of degree at most six. Its norm calculation additionally identifies the specific quadratic coefficient that the separate marginals miss. The present gate uses Hardy's commuting-quantile idea as a structural analogy: compose two exact marked maps and compare identities, rather than inferring a common coordinate from sampled values alone. Lagrange's germ result and the aliased-versus-true resonance discussion likewise suggest distinguishing an exact higher-degree relation from a coincident boundary read. This carries forward the current session's three archive draws on dihedral factoring, hidden cyclic binding, and integral endpoints, not a new archival sample.
