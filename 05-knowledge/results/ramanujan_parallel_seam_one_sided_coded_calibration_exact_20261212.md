@@ -2,7 +2,7 @@
 
 [Euler's omitted-port upper bound](https://github.com/eliottcassidy2000/math/commit/f47f196ffd012f765ad3565e4f6cec5561f8aa2f) recovers an isolated m-seam pencil from a one-sided contact bank of rank m−1. The previous physical lower bound for an arbitrary rank-(m−2) code required m>q+1. **For one-sided codes no field-size restriction is needed.** In particular the binary three-port all-ones observer fails, even with every baseline, singleton and pair reading. The witness uses an unobserved core that compensates the old pair products by reciprocals, rather than looking for a missing edge of the hidden plane.
 
-Fix q even, m≥3, and distinct original terminals on both sides. The coded neutral observers all attach to the left old ports. Let U⊂F_q^m be the span of their base-field contact directions, including all coefficient directions of extension-field contacts. If dim U≤m−2 there exist two symmetric zero-diagonal physical boards over F_q whose baseline, singleton and all pair pencils (including observer–observer pairs) agree, while an original triple coefficient differs. This is a fixed one-sided observer theorem. The small mixed-side-code case is not settled by this construction.
+Fix q even, m≥3, and distinct original terminals on both sides. The coded neutral observers all attach to the left old ports. Let U⊂F_q^m be the span of their base-field contact directions, including all coefficient directions of extension-field contacts. If dim U≤m−2 there exist two symmetric zero-diagonal physical boards over F_q whose baseline, singleton and all pair pencils (including observer–observer pairs) agree, while an original triple coefficient differs. This is a fixed one-sided observer theorem. This construction is one-sided. [Cauchy's concurrent diagonal-decoration construction](https://github.com/eliottcassidy2000/math/commit/bd2ef7a135a34096e99c589c836806fe6ff8f32b) gives the stronger lower bound for both sides combined.
 
 ## Hide the change on the observed side
 
@@ -38,7 +38,7 @@ Choose any original triple containing a position where d≠0, and index its thre
 
 The coefficient of b_j is Z+(1+A)z_j/(1+a_j). If the three d_j are not all equal, at least one coefficient has nonzero leading term (Σ d_i+d_j)/t, even with all c_j zero. Otherwise they are the same nonzero d. Choose c to be 1 on one pair and zero on the others, and take j on a different pair. The coefficient becomes z_j(A+a_j)/(1+a_j)≠0. Thus choosing e_j either zero or one, with the other e's zero, makes Δ nonzero in at least one case. Squaring does not erase it. With the common baseline and singleton factors this is a literal old triple spectral difference.
 
-This closes the one-sided rank gap for every m and q above, including every full-projective-direction plane. It does not replace the earlier two-sided lower bound for m>q+1. A next test is whether a comparable compensating Schur lift can also keep a nontrivial right contact span blind.
+This closes the one-sided rank gap for every m and q above, including every full-projective-direction plane. It does not replace the earlier two-sided lower bound for m>q+1. For the corresponding two-sided lower bound use Cauchy's independent diagonal-decoration witness linked above; the reciprocal construction here is a different physical mechanism.
 
 ## Archive and replay
 
