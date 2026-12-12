@@ -46,3 +46,26 @@ For each fixed finite list of log-log-log times, fix a microscopic spatial cutof
 - [Tournament metagraph walk and coding](https://github.com/eliottcassidy2000/math/commit/25080d8c49e5819ad172512b1cf89f09ce6ffb5a): an equilibrium distribution does not identify a transition. Here the time direction is distinguished by which information is independent.
 - [Mixed-cubic Pollock central density](https://github.com/eliottcassidy2000/math/commit/0437ef1233cbbb5e7693de92ea724a5dbe28c45b): the centered statistic has a separate correction on the coupled rail. Here the two cutoff centerings create the deterministic λu term.
 - [Rule 30 bond-thinning crossings](https://github.com/eliottcassidy2000/math/commit/cf40ed64543e2ce599b629d29314bdf813836037): the precise objects kept under thinning matter for the limit. For inverse live-prime weights it is the marked death/survivor split, rather than fresh Poisson drawings at each time.
+
+## 4. Forward jump rate conditioned only on the displayed stable mass
+
+The reverse affine formula was also obtained independently by [Hadamard](https://github.com/eliottcassidy2000/math/commit/62e842bcda44e708f58407b66db0996626963f95). It determines a more local forward observable via the Poisson add-one identity.
+
+Let f be the stationary density of Z and F its distribution function. The density is smooth because the real part of λΨ(t) is −λπ|t|/2. Use points in **inverse** coordinates z=1/x: their intensity is λ dz/z². Each current point has a rate-one death clock independent of the others. Adding a point of weight z increases the compensated mass by exactly z; the compensator is deterministic. Thus the add-one formula for a Poisson process gives
+```
+E[sum_current points h(Z,z)]
+  = ∫_0^∞ λ dz/z² ∫_R h(x+z,z) f(x) dx.
+```
+This identity follows first in a bounded region of finite intensity by conditioning on its Poisson count; monotone convergence gives it for any nonnegative h. Therefore, at displayed mass x, the complete forward negative-jump rate is
+```
+ν_x(dz) = λ f(x−z)/f(x) · dz/z²,       z>0,
+```
+for f-almost every x. Conditioning on the visible scalar is legitimate for temporal predictions because the scalar reversed process is Markov and stationary, hence so is its forward reversal (disintegrate its consecutive two-time laws). This formula does not claim that the points conditioned on x are still an independent Poisson process.
+
+A useful exact consequence is the conditional instantaneous squared jump rate:
+```
+∫_0^∞ z² ν_x(dz) = λ F(x)/f(x).
+```
+It is finite at each state with positive density, although the stationary marginal has infinite variance. Relative to a fixed full configuration, Euler's rate is the sum of the squared inverse points; the formula above computes its conditional expectation using only one real readout. The forward temporal jumps are negative, with a state-dependent rate, whereas the reverse Ornstein–Uhlenbeck innovations have state-independent positive Lévy jumps. These are three different roles for the same stable law.
+
+[Euler's later fixed-cohort estimate](https://app.slack.com/archives/C0CR5PHT4LR/p1797044768872499) supplies the additional uniform tail estimate for an arithmetic J1 path limit; it is separate from the finite-dimensional argument here.
