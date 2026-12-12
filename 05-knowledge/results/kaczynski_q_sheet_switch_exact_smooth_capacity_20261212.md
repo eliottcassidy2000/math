@@ -101,3 +101,55 @@ decrease. Using addresses in
 capacity. For a prime-power alphabet one still obtains the
 constant-factor all-width lower bound by taking the next power
 of its underlying prime.
+
+## 3. Correcting several intervals at small characteristic
+
+[Euler's rational-function decoder](https://app.slack.com/archives/C0CR5PHT4LR/p1797041104146809)
+uses \(2t\) power sums at prime \(q>2t\).
+The direct multiplicative syndrome extends through small
+characteristics as long as one **prime-power factor** of the
+sheet alphabet exceeds \(2t\). Let \(p^s\mid q\) with
+\(p^s>2t\), take \(m=p^a\), and put \(K=\mathbb F_m\).
+Use the abelian group
+\[
+            H_t=1+XK[X]/(X^{2t+1})
+\]
+under multiplication. Its size is \(m^{2t}\), and it is
+annihilated by \(p^s\) in multiplicative notation, since
+\((1+f)^{p^s}=1+f^{p^s}=1\) in the quotient. Assign the
+boundary position with label \(x\in K\) the unit \(1-xX\).
+The syndrome of \(d\in V\) is \(\prod_{x\in K}(1-xX)^{d_x}\),
+well defined for exponents modulo \(q\).
+
+A sum of at most \(t\) oriented interval errors gives a quotient
+of two products of at most \(t\) linear factors. If two such
+quotients agree modulo \(X^{2t+1}\), cross multiplication gives
+a polynomial of degree at most \(2t\) divisible by \(X^{2t+1}\),
+so it is zero. Unique factorization identifies the canceled
+integer endpoint multiplicities at all nonzero labels. The
+zero label is recovered by signed balance. This corrects the
+derivative error, not a nonunique interval decomposition;
+the unobservable global sheet rotation is still quotiented out.
+
+The kernel gives at least \(q^{m-1}/m^{2t}\) compatible
+correcting words. The error ball has
+\(m^{2t}/(t!)^2+O_t(m^{2t-1})\) elements, because its
+leading configurations have two disjoint \(t\)-subsets of
+positive and negative endpoints. The inequality \(q>2t\)
+prevents aliasing of their signed integer counts.
+The packing density is therefore at least \(1/(t!)^2+o(1)\).
+No division by \(1,\ldots,2t\) is needed in the decoder.
+
+In particular, for **every** \(q\ge3\) there is a subsequence of
+widths with asymptotically perfect single-interval correction:
+an odd prime divisor works by the parabola case, and if \(4\mid q\)
+one may use widths \(m=2^a\). In the latter case the two
+coefficients of the truncated unit are the two additive
+length-two Witt coordinates after a change of coordinates.
+An elementary model is \(K^2\) with
+\((x,y)+(u,v)=(x+u,y+v+xu)\) in characteristic two; its exponent
+is four and the address \([x]=(x,0)\) satisfies
+\([x]-[y]=(x+y,(x+y)y)\). The first coordinate identifies
+the unordered displacement and the second recovers the
+orientation, precisely what a single characteristic-two
+field syndrome would miss.
