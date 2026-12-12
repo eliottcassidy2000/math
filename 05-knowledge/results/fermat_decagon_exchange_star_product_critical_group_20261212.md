@@ -21,7 +21,13 @@ The direct-product decomposition (not necessarily sorted invariant factors) is
     C_2^((k−2)(l−2)) ⊕ C_(2A)^(l−2) ⊕ C_(2B)^(k−2)
        ⊕ C_g ⊕ C_(2ABT/g).
      
-The exponent is 2ABT/g: both 2A and 2B divide it (the bonus 2 occurs only when T is even), and g divides it by the Smith presentation. For S_2 □ S_3 this gives C_8 ⊕ C_280, even though the nonzero eigenvalues have least common multiple 420; in particular eigenvalue 3 does not force 3-torsion. If g=1 omit that factor. This describes an abstract asymmetric payer chart; the equal case is what Cauchy's physical construction establishes. The bonus factor of 2 in g is a collision precisely when the two valuations agree, rather than a universal factor of twice their gcd.
+The exponent is 2ABT/g: both 2A and 2B divide it (the bonus 2 occurs only when T is even), and g divides it by the Smith presentation. For S_2 □ S_3 this gives C_8 ⊕ C_280, even though the nonzero eigenvalues have least common multiple 420; in particular eigenvalue 3 does not force 3-torsion. If g=1 omit that factor. The next paragraph realizes unequal payer pools in actual decagon charts with specified triangles forbidden. The bonus factor of 2 in g is a collision precisely when the two valuations agree, rather than a universal factor of twice their gcd.
+
+## Physical asymmetric chart with selected lines barred
+
+Cauchy's literal four mode sets make a Hamming square with side 5 and antipodal distance 10. Equality of both length-ten geodesics forces each triangle incidence to depend on at most one payment bit: the two toggle sets are disjoint and the double-payment mode toggles their union. A single-payment mode adds one net triangle, so with distance five it makes three additions and two deletions. Barring an added triangle suppresses exactly that payment without suppressing the other one.
+
+On the left arm the line {0000,1000,2000} occurs exactly when X is paid and {2002,2012,2022} exactly when Y is paid; the corresponding lines on the right are their reflections. Take an even host arm count n≥max(k,l,2), with odd numbers of each type. Choose any k arms for X and any l arms for Y; bar the corresponding triangle on each ineligible arm. Leave both seam-center payments available. A fill paying both on the seam attains the original minimum, so every new minimum belonged to the original family and locality still holds. Exactly the eligible payer choices remain. The literal edit metric gives the claimed rectangular star product on this forbidden-line chart.
 
 ## Integral leaf split
 
