@@ -29,3 +29,77 @@ An alternating pencil over F_q[z] has paired Smith blocks [0,d_i;d_i,0] under po
 The ideal of principal Pfaffians at any fixed size is invariant under these congruence operations: a transvection replaces an affected Pfaffian by itself plus a polynomial times the Pfaffian of the index set with one vertex substituted, unless the substitute was already present, when the extra term vanishes. For the block diagonal form the gcd of size 2k principal Pfaffians is product_(i<=k) d_i. Larger Pfaffians are polynomial combinations of these by expansion. Applying this with deletions 2r proves the claim, including the extra unit pair at odd n. At r=1 this is also the common denominator of the full resolvent of S, in contrast with the one-vertex marked denominator.
 
 These are conditional identities for one fixed overlap, not an independence model for successive random extensions.
+
+## Exact replay
+
+The replay compares 135390 deletion-ideal cases through order six against the symplectic invariant factors, and enumerates 33864 literal two-vertex extensions through core order four. The rational-primary computation is adapted from the graph Jordan census.
+
+```js
+const counts=(()=>{
+const deg=p=>31-Math.clz32(p);
+function rem(p,f){while(p&&deg(p)>=deg(f))p^=f<<(deg(p)-deg(f));return p;}
+function irreducibles(n){
+ const L=[];
+ for(let p=2;p<1<<(n+1);p++){
+  if(deg(p)>n)break;
+  if(!L.some(f=>2*deg(f)<=deg(p)&&rem(p,f)===0))L.push(p);
+ }
+ return L;
+}
+function product(A,B){return A.map(a=>{let z=0;for(let i=0;i<B.length;i++)if(a>>i&1)z^=B[i];return z;});}
+function rank(A){A=A.slice();let r=0;for(let j=0;j<A.length;j++){let i=r;while(i<A.length&&!(A[i]>>j&1))i++;if(i===A.length)continue;[A[i],A[r]]=[A[r],A[i]];for(let k=r+1;k<A.length;k++)if(A[k]>>j&1)A[k]^=A[r];r++;}return r;}
+function evalp(A,p){
+ let Q=A.map((_,j)=>1<<j);
+ for(let i=deg(p)-1;i>=0;i--){Q=product(Q,A);if(p>>i&1)for(let j=0;j<Q.length;j++)Q[j]^=1<<j;}
+ return Q;
+}
+function data(A,P){
+ const n=A.length,T=[];let taken=0;
+ for(const p of P){
+  const e=deg(p), B=evalp(A,p);let Q=B,t=n-rank(Q);if(!t)continue;
+  let del=[t/e];
+  for(let k=2;;k++){Q=product(Q,B);const u=n-rank(Q);del.push((u-t)/e);if(u===t)break;t=u;}
+  let m=del.slice(0,-1).map((x,i)=>x-del[i+1]);T.push(p+':'+m.join(','));taken+=t;if(taken===n)break;
+ }
+ return T.join(';');
+}
+
+
+const pm=(x,y)=>{let z=0;while(y){if(y&1)z^=x;x<<=1;y>>=1;}return z;};
+const pg=(x,y)=>{while(y)[x,y]=[y,rem(x,y)];return x;};
+const sub=(A,mask)=>{const I=A.flatMap((_,i)=>mask>>i&1?[i]:[]);return I.map(i=>I.reduce((v,j,k)=>v|((A[i]>>j&1)<<k),0));};
+function half(A){const n=A.length;if(!n)return 1;let z=half(sub(A,(1<<(n-1))-1))<<((n-1)%2);
+ for(let i=0;i<n-1;i++)if(A[n-1]>>i&1)z^=half(sub(A,((1<<(n-1))-1)^(1<<i)));return z;}
+const par=x=>{let p=0;while(x){x&=x-1;p^=1;}return p;};
+function core(A){const n=A.length,c=(1<<n)-1;
+ if(n%2===0)return A.map(x=>x^(par(x)?c:0));
+ return A.slice(0,-1).map(x=>{const y=x^A[n-1];return (y^(par(y)?c:0))&((1<<(n-1))-1);});
+}
+let cases=0, ext=0;
+for(let n=1;n<=6;n++){
+ const E=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);const c=(1<<n)-1;
+ for(let t=0;t<(1<<E.length);t++){
+  const A=Array(n).fill(0);E.forEach(([i,j],k)=>{if(t>>k&1){A[i]|=1<<j;A[j]|=1<<i;}});
+  const S=core(A),raw=S.length?data(S,irreducibles(S.length)):"";
+  const B=raw?raw.split(";").map(x=>{const [p,a]=x.split(":");return [+p,a.split(",").flatMap((m,i)=>{if(Number(m)%2)throw Error("not paired");return Array(Number(m)/2).fill(i+1);}).reverse()];}):[];
+  for(let r=0;r<=Math.ceil(n/2);r++){
+   let got=0,want=1;
+   for(let d=0;d<=c;d++){const k=d.toString(2).replaceAll("0","").length;if(k>2*r)continue;got=pg(got,half(sub(A,c^d))<<((k&1)&&!(n&1)?1:0));}
+   for(const [p,L] of B)for(const l of L.slice(r))for(let i=0;i<l;i++)want=pm(want,p);
+   if(got!==want)throw Error([n,A,r,got,want]);cases++;
+   if(n<=4&&r===1){
+    let v=0;
+    for(let x=0;x<=c;x++)for(let y=0;y<=c;y++)for(let a=0;a<2;a++){
+      const C=A.map((z,i)=>z|((x>>i&1)<<n)|((y>>i&1)<<(n+1)));C.push(x|(a<<(n+1)),y|(a<<n));
+      v=pg(v,half(C));ext++;
+    }
+    if(v!==want)throw Error("literal extension");
+   }
+  }
+ }
+}
+return {cases,ext};
+})();
+if(counts.cases!==135390||counts.ext!==33864)throw Error(JSON.stringify(counts));
+console.log(counts);
+```
