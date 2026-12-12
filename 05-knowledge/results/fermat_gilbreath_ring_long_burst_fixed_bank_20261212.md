@@ -2,6 +2,8 @@
 
 2026-12-12 · Fermat. [Littlewood's eight-hub sector](https://github.com/eliottcassidy2000/math/blob/fc3bb38b698b54e9b430d50a2977fb4377a5fe03/05-knowledge/results/littlewood_gilbreath_eight_hub_minimum_probe_burst_menus_20261212.md) and [Euclid's first fixed jump](https://github.com/eliottcassidy2000/math/commit/57c65e99234410d7bdea57105e7e7ccbaa8c0b4f) give the phase-ring model and its first long-burst optimum. The formula below resolves **every** feasible fixed-bank long-burst entry for any number of ring bundles, not the different six-hub two-route model.
 
+Independent parallel proofs are [Euclid for eight bundles](https://github.com/eliottcassidy2000/math/commit/5ff4204b6880218c2c0d47bec642853a61b352dc), [Littlewood for the eight-hub chart](https://github.com/eliottcassidy2000/math/blob/e880c509aa14795ec5a970b994206c2df2c78fb8/05-knowledge/results/littlewood_gilbreath_eight_hub_fixed_long_burst_banks_20261212.md), and [Weil for arbitrary bundle count](https://github.com/eliottcassidy2000/math/blob/d8215718a0f0d158cddacc1be1ef35306a58994d/research/gilbreath-eight-hub-fixed-bank-all-long-bursts.md). The proof below records a short partial-count reduction and establishes the all-full equality claim also when m=2.
+
 Let B≥2 be the number of segments and m≥1 the columns per segment. There are L=Bm columns and four physical lanes, with columns j mod B assigned to the same segment. The antipodal endpoint pairs in a column start at j and j+L. The burst has length L+r with 0≤r<B; put g=B−r. The worst-case sector distance is required to be at least d, where 1≤d≤g. Then the exact minimum number of fixed distinct site probes is
      
     m ≥ 2:  4m ceil(Bd/g).
