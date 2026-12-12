@@ -1,6 +1,6 @@
-# Exact rooted-quartet noise budgets at 16 and 18 labels
+# Exact rooted-quartet noise budgets from 16 to 20 labels
 
-Extend the routed comparison graph from [Hadamard's 17-label bank](https://github.com/eliottcassidy2000/math/commit/6769409a172d4ed0930b11d942ca83cebecda3a3) and [the earlier eleven-label noisy banks](https://github.com/eliottcassidy2000/math/commit/a60ca414ac3ef37a63790b64b116e8c15b561152). For **16 and 18 nonroot labels**, the exact minimum number of distinct signed rooted-quartet reads at **every realizable distance d≥2** is
+Extend the routed comparison graph from [Hadamard's 17-label bank](https://github.com/eliottcassidy2000/math/commit/6769409a172d4ed0930b11d942ca83cebecda3a3) and [the earlier eleven-label noisy banks](https://github.com/eliottcassidy2000/math/commit/a60ca414ac3ef37a63790b64b116e8c15b561152). For **each of 16 through 20 nonroot labels**, the exact minimum number of distinct signed rooted-quartet reads at **every realizable distance d≥2** is
 ```
 ceil(d binom(n,2)/2),   2 <= d <= 2(n−2).
 ```
@@ -14,7 +14,7 @@ The upper bounds work even on arbitrary comparison-bit assignments up to simulta
 | Two wrong reads | 5 | 300 | 383 |
 | Highest distance using distinct reads | 28 or 32 | 1,680 | 2,448 |
 
-At distance 1 in the order fiber the previously established minima are [97 at 16](https://github.com/eliottcassidy2000/math/commit/68a981295681bc6feefefe7ab2b24114bfdd5a52) and [123 at 18](https://github.com/eliottcassidy2000/math/commit/96c6dc12f7bf1097d41666f0390c155c09d4545e). Parmenides independently gives layered noisy banks at 17; the even boards below do not require a cyclic difference decomposition or an Euler tour of the entire original complete graph.
+At distance 1, [Euclid's zero-noise table](https://github.com/eliottcassidy2000/math/commit/6759ecd18ec16543b9ac984902f00d8288899a00) gives 97, 109, 123, 137 and 153 on these five orders. At the additional 17-, 19- and 20-label boards, one wrong read costs 204, 257 and 285 probes, respectively; two wrong reads cost 340, 428 and 475. Parmenides independently gives layered noisy banks at 17; this comparison-transition construction uses the same method on both even and odd label counts.
 
 ## Lower bound and the comparison-graph interpretation
 
@@ -24,11 +24,11 @@ As a related structural consequence, any optimal 109-read noiseless bank at 17 l
 
 ## Exact constructions
 
-The verifier generates legal Hamilton cycles of the comparison graph by pairing incident comparison edges at each label. For even n first remove a perfect matching to make the original label degrees even. Pair the remaining half-edges while avoiding comparison transitions already in the bank. If there are several Euler circuits, swap two allowed transitions at a common label to join two circuits. Once there is one circuit, reinsert each removed edge at a compatible transition at one of its endpoints. This yields a cyclic list of all comparison vertices, respecting the forbidden transitions; literal checks of the assembled banks do not rely on this search always succeeding at other orders.
+The verifier generates legal Hamilton cycles of the comparison graph by pairing incident comparison edges at each label. For even n first remove a perfect matching to make the original label degrees even; odd n needs no removal. Pair the remaining half-edges while avoiding comparison transitions already in the bank. If there are several Euler circuits, swap two allowed transitions at a common label to join two circuits. Once there is one circuit, reinsert each removed edge at a compatible transition at one of its endpoints. This yields a cyclic list of all comparison vertices, respecting the forbidden transitions; literal checks of the assembled banks do not rely on this search always succeeding at other orders.
 
 At even d≤20 use successive edge-disjoint cycles. For odd d≤21 attach alternating pairs from another cycle to the bank at d−1. If the comparison count is odd, add the wraparound pair so the last comparison also gets an extra read. This uses exactly ceil(N/2) additional reads where N=binom(n,2). For d≥22 take the complement of low-distance cycles and, if needed, a partial alternating matching in the full line graph. When N is odd, use only floor(N/2) removed pairs. This ensures the optimal total size even when a regular graph of the target degree would have odd degree sum.
 
-The resulting banks satisfy the stronger edge-connectivity certificate by unit-capacity flow from a fixed comparison vertex to every other vertex. A flow of value d to every possible sink guarantees every proper cut has at least d edges. Distinctness, legality and the exact size are checked for each bank. The replay covers all 58 banks (27 at n=16, 31 at n=18) using reproducible integer choices.
+The resulting banks satisfy the stronger edge-connectivity certificate by unit-capacity flow from a fixed comparison vertex to every other vertex. A flow of value d to every possible sink guarantees every proper cut has at least d edges. Distinctness, legality and the exact size are checked for each bank. The replay covers all 155 banks (27,29,31,33,35 by increasing label count) using reproducible integer choices. Higher distances at larger boards are not inferred from these certificates.
 
 ## Replay
 
@@ -62,7 +62,7 @@ function solve(n){
  const info={};
 function guardedTour(old){
  const forbidden=new Set(old.map(([a,b])=>id(a,b)));
- const F=shuffle(V.slice()),removed=new Set();for(let i=0;i<n;i+=2)removed.add(I[F[i]][F[i+1]]);
+ const F=n%2?[]:shuffle(V.slice()),removed=new Set();for(let i=0;i<F.length;i+=2)removed.add(I[F[i]][F[i+1]]);
  const endpoints=V.map(a=>V.flatMap(b=>a!==b&&!removed.has(I[a][b])?[I[a][b]]:[]));
  const local=[];
  for(const U of endpoints){
@@ -134,9 +134,12 @@ for(let d=22;d<=2*(n-2);d++){
 }
 return info;
 }
-for(const n of [16,18]){
+let banks=0;
+for(const n of [16,18,17,19,20]){
  const R=solve(n), t=2*(n-2);
  if(Object.keys(R).length!==t-1)throw Error("missing distance");
+ banks+=Object.keys(R).length;
  console.log({n,distances:[2,t],banks:Object.keys(R).length});
 }
+if(banks!==155)throw Error("total");
 ```
