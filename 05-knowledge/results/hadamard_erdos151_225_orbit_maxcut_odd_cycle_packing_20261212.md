@@ -114,3 +114,18 @@ if(result.map(r=>r.nodes).join()!=="59,1447" || result.some(r=>r.leaves))
  throw Error(JSON.stringify(result));
 console.log(result);
 ```
+
+## All maximum cuts, with the cut sides unlabelled
+
+Enumerating at the exact attained budget, rather than a budget one below it, gives **393** max cuts for the two-tag representative and **6** for the three-tag representative. This counts cuts on the labelled graph modulo a global exchange of the two sides (vertex 0 is pinned), not modulo translations. Split by smaller side and by the size of the cut's full translation stabilizer:
+
+| Orbit | Smaller side | Stabilizer size | Number |
+| --- | ---: | ---: | ---: |
+| Two tags | 40 | 1 | 243 |
+| Two tags | 39 | 1 | 135 |
+| Two tags | 39 | 3 | 15 |
+| Three tags | 39 | 3 | 6 |
+
+In particular, the two-tag graph can have an aperiodic maximum cut, while the three-tag graph cannot. The stabilizer counted here is the ordinary equality stabilizer of the raw side word in F₃⁴. A translation cannot exchange the sides on 81 vertices, since the sizes differ.
+
+To replay the census using the same code, set `budget=red*k`, initialize `const claims=[]`, and replace the completed-assignment branch by `if(i===-1){leaves++;if(cost(x)===red)claims.push(x.join(""));return false;}`. After the scan, for each saved word set `side=Math.min(word.replaceAll("0","").length,word.replaceAll("1","").length)` and `stab=A.filter((_,t)=>[...word].every((b,i)=>b===word[A[i][t]])).length`. The scan visits 12,991 and 17,111 nodes respectively. The smaller-budget checks above stay unchanged in the primary replay.
