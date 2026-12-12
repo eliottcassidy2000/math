@@ -36,3 +36,22 @@ A D_(j−1)/T_(j−1)^α + A D_(j−1)/M_j,
 which tends to zero with j (ignore the initial block, where T₀=0). The resulting probability ν is supported on E and satisfies ν(cylinder of depth L)=o(p^(-L)L^α) uniformly over cylinders. An interval of comparable length meets boundedly many depth-L cylinders, and there are no atoms. Thus for every ε>0 all sufficiently small intervals I satisfy ν(I)≤ε g_α(|I|). Any sufficiently fine cover of E has total gauge cost at least 1/ε. Letting ε tend to zero proves infinite measure at the critical gauge, and monotonicity of gauges proves it above.
 
 The upper bound spends all potential hit depths. The matching lower bound first groups possible hits into windows, saving a full power of log over exact-depth conditioning; it then mixes many possible window scales to absorb the conditioning cost of earlier blocks. Neither step requires deterministic ties at fixed block boundaries.
+
+## Integral test for slowly varying refinements
+
+More generally put g(t)=t H(log_p(1/t)) near zero. Assume H is eventually nondecreasing and grows at a controlled positive rate on multiplicative scales: for some 1<a≤b<∞,
+```
+a H(x) ≤ H(4x) ≤ b H(x)     for all sufficiently large x.
+```
+Take g to be a gauge, or replace it by a comparable monotone interpolation if needed. Then
+```
+H^g(E) = 0         if Σ_(L≥1) H(L) L^(-d/2) converges,
+H^g(E) = infinity  if that series diverges.
+```
+The convergence proof is the same cylinder cover. For divergence, grouping depths into intervals [4^i,4^(i+1)) shows that Σ_i H(4^i)4^(-αi) diverges. In each block select consecutive geometric windows at such scales N_i=4^i, far enough past the entering depth for the same central lower bound. Weight the component for window i proportionally to H(N_i)N_i^(-α), with normalizing sum S. A partial prefix of depth L has at most constant contribution from the components with L≤N_i/2. The others contribute at most
+```
+(C/S) Σ_(N_i<2L) H(N_i) ≤ C′ H(L)/S,
+```
+where the first scale inequality sums the geometric series backwards and the second scale inequality compares H(2L) and H(L). Thus the analogue of the block bound is A(1+H(L)/S). The divergent tail lets us make S arbitrarily large in every block while taking the last window arbitrarily far out. Replacing M_j by S_j and T_j^α by H(T_j) in the critical-gauge induction gives uniform cylinder densities o(H(L)), proving infinite measure.
+
+In particular g(t)=t(log(1/t))^α(log log(1/t))^β gives zero for β<−1 and infinity for β≥−1. The same test distinguishes further iterated logarithms; the exact transition is the summability of the gauge against the local return count.
