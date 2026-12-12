@@ -1,0 +1,15 @@
+# High girth forces borrowed coset ownership, and separates the two mechanisms
+
+Continue [the borrowed star-block chart](./hadamard_erdos19_borrowed_coset_star_blocks_20261212.md). Suppose a privateless bipartite component has r actual vertices, with 4|r, and its intersection graph has girth at least six. Take an ambient order M=2p with p odd prime and p not dividing r, and r≤M. Test against the full complement of ordinary pairs.
+
+**Exact criterion.** A two-color endpoint-sum chart exists if and only if the edges of the intersection graph can be assigned to incident hubs in groups of four (equivalently the graph admits an orientation with every indegree divisible by four). Every such chart uses blocks of four all lying in a single actual hub. This characterizes the restricted two-color certificate, not unrestricted EFL.
+
+Indeed both color reflections preserve the label set of the component, since every label requires both colors and ordinary pairs fill the complement. The translation order q divides both M and r, is greater than one, and therefore is exactly two. On the p lanes there is exactly one fixed lane of size two under the reflection of lane indices. Because the component size is divisible by four it cannot contain that sole two-site orbit. Every other orbit is a four-cycle of alternating mates. In the physical incidence graph, interpret these four actual vertices as distinct edges e_0,…,e_3. Their consecutive pairs share hubs h_i, with h_i incident to e_i and e_(i+1). Whenever h_(i−1)≠h_i, move along e_i from h_(i−1) to h_i. If there is any such move, these distinct edges trace a nonempty closed trail of length at most four, hence contain a cycle of length at most four. Girth rules this out. Therefore all h_i agree and the four edges lie in one hub. Conversely ownership in blocks of four yields the borrowed chart directly.
+
+More generally the same argument shows that any exchanged coset block of length 2q in an incidence graph of girth greater than 2q must be contained in one hub. No vertex labeling can evade that graph constraint merely by changing the pairings.
+
+## A strict separation from bank-specific mates
+
+Take the incidence graph of the points and lines of the projective plane over F_3. It has thirteen points and thirteen lines, all degrees four, and girth six (two points cannot lie on two different common lines). Thus there are 52 actual vertices. In ambient M=58 the borrowed chart works by assigning all 52 vertices to the thirteen point hubs and placing each four-set into one exchanged pair of 2-site cosets. Exactly six labels stay free. Both banks still get distinct colors.
+
+No bank-specific certificate is possible at M=58, even if several mate cycles are allowed. The argument above forces every four-cycle of mates into one actual hub. That hub can cover only one of the two required banks, because the two endpoints of a requested mate pair determine their common hub uniquely by linearity. A certificate that disallows opposite-bank borrowing therefore cannot place the other color. This comparison uses the same physical hypergraph, same ambient order and same rule for ordinary pairs.
