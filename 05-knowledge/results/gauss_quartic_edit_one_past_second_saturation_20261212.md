@@ -15,11 +15,11 @@ Use the [actual-hub ledger](https://github.com/eliottcassidy2000/math/commit/4c9
 
 If D≤2h/3, [Hadamard's fractional charge](https://github.com/eliottcassidy2000/math/commit/ad74b8b52f69a6162ea33dacfbd25424b92b7c0a) gives U≥s(s+1−D)/2−s√(s/2)>h²+4h. This is larger than (n−1)/(n−5) times [(h+1)(h−2)+2(h−3)], because the latter is at most h²+3h. The original quartic ledger then excludes F.
 
-If 2h/3<D<h, put x=h−D<h/3 and r=h+1+x. Relative to (h+1)(h−2) the first term loses x(x+3). The residual has maximum degree E≤D. When E≤h/2, the fractional estimate gives U_H≥h²/5 (use r≥h and r≤4h/3+1; the expression r((r+1−h/2)/2−√(r/2)) increases for r≥h at h≥400). When E≥h/2, use U_H≥(r−E)(E−2), concave in E. At the low endpoint it is ≥h²/4−h. In both cases multiplication by 1−2/h more than covers x(x+3)+2(h−3). At E=D, U_H≥(1+2x)(h−x−2), and the normalized margin is at least
+If 2h/3<D<h, put x=h−D<h/3 and r=h+1+x. Relative to (h+1)(h−2) the first term loses x(x+3). The residual has maximum degree E≤D. When E≤h/2, the fractional estimate gives U_H≥h²/5: r≥h, the first term in the parenthesis is at least h/4, and √(r/2)≤√(2h/3+1/2)≤h/20 for h≥400. When E≥h/2, use U_H≥(r−E)(E−2), concave in E. At the low endpoint it is ≥h²/4−h. In both cases multiplication by 1−2/h more than covers x(x+3)+2(h−3). At E=D, U_H≥(1+2x)(h−x−2), and the normalized margin is at least
 ```
 x(2h−3x−11+(4x+8)/h) + (1−2/h)(h−x−2).
 ```
-For x≥2 the first term alone is >2(h−11), and adding the final term makes the bound strict against 2(h−3). For x=1 the expression is 3h−17+18/h>2(h−3). This forces D=h.
+For x≥2 the first term alone is >2(h−11), and adding the final term makes the bound strict against 2(h−3). For x=1 the expression is 3h−19+18/h>2(h−3). This forces D=h.
 
 ## Optimize the residual
 
