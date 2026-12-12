@@ -90,3 +90,15 @@ function replay(){
 }
 console.log(replay());
 ```
+
+## Removing the generic promise at bounded error
+
+For the bounded-error version (not the generic Las Vegas version), the same bound holds for all \(s\) whenever \(n\ge10\) and \(2\ne0\). Sample at the same birthday size, and in the analysis also require that neither latent exceptional anchor contact was sampled. This event fails with probability at most \(2K/(n-1)=o(1)\). It is important here because a hidden antipodal contact may masquerade as a unit; the algorithm does not try to detect that bad event. On the good event all anchor signs are ordinary. An invisible exceptional comparison elsewhere can only affect the same or neighboring projective keys, just like a visible one, so the sort and scan proof is unchanged.
+
+With high constant probability the candidate sample contains an edge of both physical types before testing visibility. Read the types that are actually visible. The output rule is:
+- Both show: apply the typed-sign decoder.
+- Only twins show: \(1-s\in\{1,-1\}\), so \(s\in\{0,2\}\). The visible twin class is zero in the first case and nonzero in the second, since \(2\ne0\).
+- Only antipodes show: \(s\in\{1,-1\}\). The visible antipodal class is zero precisely for \(s=1\).
+- Neither shows: necessarily \(s=-1\) and \(3=0\) in the ring. Indeed \(s=1\) would force the other entry to be zero, and with \(s=-1\) the other magnitude is 2, which equals a sign only if \(2=-1\).
+
+Rare contradictory or missed reports can be assigned an arbitrary output for bounded error. Increase the constant sample multiplier so the two missing-matching probabilities are small; then for all sufficiently large \(n\) the anchor-failure probability is small too. Use Shannon's full-board decoder for the remaining finitely many sizes \(n\ge10\), preserving the asymptotic query bound. No unmarked reconstruction is claimed at the genuine order-six collision. The lower bound's coupling used only equality on ordinary entries, so applies to any two distinct values allowed by the family, even if one has hidden matchings.
