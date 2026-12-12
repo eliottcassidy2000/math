@@ -24,7 +24,7 @@ A uniformly chosen flag has a nondegenerate limiting number J of excursions (ret
 ```
 Pr(J=j) → j (1−ρ)^2 ρ^(j−1).
 ```
-These probabilities sum to 1. In particular simply replacing the tree root by an interior vertex would change the law. For binary flags the limiting one-excursion fraction is 1/16. These are marked cyclic-kernel flag counts, not fractions of target curve types or claims about unmarked Paley card walks.
+These probabilities sum to 1. The distinguishing boundary in the height calculation is the extra upward choice at height zero. For binary flags the limiting one-excursion fraction is 1/16. These are marked full-torsion flag counts, not fractions of target curve types or claims about unmarked Paley card walks.
 
 ## Replay (Node.js)
 Compares the excursion series, the tree radial recurrence, and Euler's original flag recurrence through n=120 for five primes.
