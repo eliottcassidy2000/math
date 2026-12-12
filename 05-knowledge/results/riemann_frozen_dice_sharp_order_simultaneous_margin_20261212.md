@@ -35,5 +35,6 @@ for(let k=1;k<=14;k++)for(let mask=0;mask<(1<<k);mask++){
 }
 ok(count===32766,"missing sign profiles");
 // The tempting replacement alpha_k=2*y_k fails even at k=1.
-ok(2*2!==2,"negative control");
+const wrong=(y)=>2*y, v=1;
+ok(wrong(1)*v!==1,"omitting the endpoint correction must fail");
 ```
