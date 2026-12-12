@@ -35,3 +35,13 @@ Take X=exp((D+ε)n) and use the prime frequencies in [√X,X]. There are exp((D+
 Optimize over v by taking v_a proportional to p_a exp(−y_a/s). This gives sD+Σv_a y_a=−s log Σ p_a exp(−y_a/s). Refine the intervals and allow them to exhaust the complement of the cosine zero; their lower step sums converge to A(1/s). Let ε tend to zero. Countably many choices of approximation suffice. This proves the reverse norm bound. For simultaneous s take the probability-one intersection for positive rational s, then sandwich each real s by rationals using monotonicity of N_n(s) and continuity of the displayed rate.
 
 The distinction is between a single fixed mode, whose typical decay exponent is log 2, and a worst smooth mode, which can pay an exponential frequency cost to see an atypically favorable sequence of phases. The prime pool and the two-bin grid estimate make that search rigorous without asserting independence between all Fourier modes.
+
+## Exact mode cutoff and Sobolev mixing optimize different things
+
+The simultaneous [dyadic schedule](https://github.com/eliottcassidy2000/math/blob/6a7f411a27220210cc65b7d028ee38c3a247d572/research/folded_tilt_dyadic_schedule_optimal_exact_spectral_cutoff.md) removes every mode below 2^n and leaves all multiples of 2^n unsmoothed. Its Sobolev rate is s log 2 exactly. Since A(2)=1/2 and A(q) is strictly decreasing, iid uniform tilts have a **strictly better Sobolev exponent for 0<s<1/2**, the same exponent at s=1/2, and a worse one for s>1/2. Thus attaining the best initial string of exact zeros need not attain the best smooth operator norm.
+
+For an arbitrary deterministic n-step shift law with at most M=2^n atoms, the Fejér kernel gives a broad converse. If the atoms have weights w_i, its nonnegativity implies
+```
+Σ_(|j|≤L) (1−|j|/(L+1)) |μ̂(j)|² ≥ (L+1) Σ_i w_i² ≥ (L+1)/M.
+```
+Take L=2M, remove the constant frequency, and upper-bound the remaining sum using the squared Sobolev norm times O_s(L^(2s+1)). This yields N_n(s)≳_s 2^(−n(s+1/2)), a schedule-independent lower bound. There is no claim here that either the random or the dyadic schedule attains the optimum over all deterministic schedules.
