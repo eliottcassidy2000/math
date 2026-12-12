@@ -37,3 +37,15 @@ for(const p of [7,13,19,31,37,43,61]){
 }
 console.log("seven exact smooth-image checks pass");
 ```
+
+## Two repairs are necessary even without a smoothness requirement
+
+Suppose a fixed finite menu on Z_p uses only one off-axis translation. On the exact lower origin line s=t=0, every vertical shift gives only one height, since uv=0 implies C=0 there. Thus the source lower slice (s0,r0) for the off-axis translation must have *surjective* vertical image: its image is compact, so a nonempty complement is open and cannot be covered by finitely many isolated heights. By reduction and the finite-field classification this forces s0 to be a unit and r0≡0 mod p. In fact r0=0 exactly.
+
+To prove the last assertion, suppose h=v_p(r0)>0 is finite, write i=v_p(u) with 0≤i≤h, and use
+```
+C=(s0²+r0)u+s0 v²,     uv=r0.
+```
+The two terms have valuations i and 2(h−i). If 3∤h they never tie, so C=0 is impossible. If h=3j, reaching any C divisible by p^(2j) forces i=2j and v_p(v)=j: outside this tie the smaller valuation is strictly less than 2j. Write u=p^(2j)U, v=p^j V. Reduction of C/p^(2j) now has the ordinary three-sheet form on nonzero U,V with UV=r0/p^(3j) a unit and both coefficients nonzero. Its image is proper for sufficiently large p as above. Hence this source slice is not surjective either.
+
+It remains to rule out the single move with *exactly* r0=0. Keep target s=0, take target r=p^L, and ask for the height equal to the off-axis move's vertical shift (so the requested source C is zero). In the translated source frame s=s0 and r=p^L, because r=(3t−s²)/2 and s is fixed. Such a point would need v³=−(s0²+p^L)p^L/s0, which forces 3|L. Choose L not divisible by 3 and larger than the valuations of all nonzero differences of the requested height from the finite list of vertical shifts. In the vertical frame s=0,r=p^L gives C=p^L u, nonzero and divisible by p^L for any solution. None of the vertical shifts can provide this height, either. This proves that two off-axis moves are necessary for a *fixed finite* menu that covers all depths, even if one allows singular witnesses and context-dependent choices of input. By compactness, a fixed menu that worked modulo every exponent would also cover Z_p³, so the same obstruction applies to the all-exponent formulation.
