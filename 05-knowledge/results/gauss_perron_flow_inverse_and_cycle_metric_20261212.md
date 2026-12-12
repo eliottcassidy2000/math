@@ -49,3 +49,39 @@ The first term measures change of outgoing preferences even when the row load st
 For completeness, a positive feasible point is obtained by summing a positive circulation through each edge and scaling down. At a boundary with \(t_i=0\) the class entropy tends to minus infinity as \(z_i\sim p_i/t_i\). At a boundary with \(t_i=p_i\), moving toward an interior flow has positive infinite class directional derivative since \(\log w_i\to-\infty\). A zero edge with nonzero row load similarly has positive infinite direction from \(-x\log x\). Finite terms do not cancel these one-sided gains. Thus every weight vector has a unique interior optimizer. Direct stationarity matches the canonical inverse: the \(ij\)-derivative of \(G\) is \(-\log P_{ij}+\log w_i\), and adding \(\log A^{\mathrm{can}}_{ij}=\log P_{ij}-\log w_j\) leaves a vertex gradient, invisible on balanced flow perturbations.
 
 The envelope theorem gives \(D\Lambda(u)[\xi]=\sum_{ij}T_{ij}\xi_{ij}\). Its Hessian on weight coordinates modulo gradients is the inverse of the positive metric \(\mathcal I_T\) on the circulation space. In particular there are no additional flat directions: exactly potential shifts are invisible, and every nonzero cyclic perturbation has strictly positive curvature.
+
+## The two endpoint readings recover the missing gauge
+
+The finite path identity under a potential shift is exact: a path from \(i\) to \(j\) is multiplied by \(\exp(\psi_i-\psi_j)\). Thus the entire circulation and exponential rate remain unchanged, but the boundary prefactor need not. By the endpoint-resolved version of the [Perron path asymptotic](https://github.com/eliottcassidy2000/math/commit/b244b3a6bcca4a501c6b14db52f549973deec282), the pair of endpoint classes has limiting product law, with first mass proportional to \(w_i h_i\) and last mass proportional to \(\pi_i/h_i\). Indeed in that proof the fixed pair contributes only in its allowed total-run phase; summing over all run counts cancels the phase factor while keeping the individual pair weight. Combining the bulk flow with either endpoint marginal therefore determines **all** arc weights, not just their directed cycle products: the start marginal, for example, reads \(h_i\) up to a common factor after division by \(w_i\).
+
+For fixed bulk flow, the prefactor varies by \(W=(\sum_i w_i h_i)(\sum_i\pi_i/h_i)\). Its minimum over gauges is exactly \((\sum_i\sqrt{w_i\pi_i})^2\) by Cauchy–Schwarz, attained only when \(h_i\) is proportional to \(\sqrt{\pi_i/w_i}\). At that gauge the two endpoint marginals coincide. This gives an intrinsic choice of representative: balance first and last endpoints without changing any cyclic traffic.
+
+### Replay: a flow with three intersecting return cycles
+
+Take the graph on \(0,1,2,3\) with directed cycle \(01230\) and arcs \(02,13\). Put base circulation \(1/30\) on \(01230\), \(1/50\) on \(0230\), and \(1/40\) on \(0130\); set \(p=(.2,.25,.25,.3)\). The code recovers both canonical and alternate-gauge weights and checks the endpoint readout.
+
+
+```javascript
+const r=4,T=Array.from({length:r},()=>Array(r).fill(0));
+for(const [w,a] of [[1/30,[0,1,2,3]],[1/50,[0,2,3]],[1/40,[0,1,3]]])
+  for(let i=0;i<a.length;i++)T[a[i]][a[(i+1)%a.length]]+=w;
+const p=[.2,.25,.25,.3],sum=a=>a.reduce((u,v)=>u+v,0);
+const t=T.map(sum),pi=t.map(x=>x/sum(t)),m=t.map((x,i)=>p[i]/x);
+function root(a){let l=0,r=a;for(let i=0;i<56;i++){const z=(l+r)/2;if(z/(-Math.expm1(-z))<a)l=z;else r=z;}return (l+r)/2}
+const w=m.map(a=>Math.expm1(root(a))),P=T.map((row,i)=>row.map(x=>x/t[i]));
+const h=[2,3,5,7],Q=P.map((row,i)=>row.map((x,j)=>x*h[i]/(w[j]*h[j])));
+const close=(a,b)=>Math.abs(a-b)<1e-12;
+for(let i=0;i<r;i++){
+ if(!close(sum(T.map(row=>row[i])),t[i]))throw i;
+ if(!close(sum(Q[i].map((x,j)=>x*w[j]*h[j])),h[i]))throw i;
+}
+const start=w.map((x,i)=>x*h[i]/sum(w.map((z,j)=>z*h[j])));
+const inv=start.map((x,i)=>x/w[i]);
+if(!inv.every((x,i)=>close(x/inv[0],h[i]/h[0])))throw Error("gauge");
+const end=pi.map((x,i)=>x/h[i]/sum(pi.map((z,j)=>z/h[j])));
+const h0=pi.map((x,i)=>Math.sqrt(x/w[i]));
+const W=(h)=>sum(w.map((x,i)=>x*h[i]))*sum(pi.map((x,i)=>x/h[i]));
+if(!close(W(h0),sum(w.map((x,i)=>Math.sqrt(x*pi[i])))**2)||W(h0)>W(h))throw Error("boundary balance");
+console.log({t,start,end,canonicalMinimum:W(h0),alternate:W(h)});
+
+```
