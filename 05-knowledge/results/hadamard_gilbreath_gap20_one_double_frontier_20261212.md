@@ -10,7 +10,7 @@ The [physical geodesic and whole-address replay](https://github.com/eliottcassid
 | 38 | 7 | 9 | 9 | 10 |
 | 88 | 8 | 10 | 10 | 11 |
 
-These are the complete two-objective frontiers for steps versus number of doubles at width two: zero doubles cannot connect the phases, two doubles suffice on every shortest width-two route, and larger counts of doubles are dominated. Equivalently, **no minimum-total width-two route is longer than a width-two geodesic**. A route one step longer still needs two doubles, and if it uses just one then its length is at least two steps longer.
+These are the complete two-objective frontiers for steps versus number of doubles at width two: zero doubles cannot connect the phases, every pair has a shortest width-two route with just two doubles, and larger counts of doubles are dominated. Equivalently, **no minimum-total width-two route is longer than a width-two geodesic**. A route one step longer still needs two doubles, and if it uses just one then its length is at least two steps longer.
 
 There is also an unrestricted implication. Any path with a triple or wider move costs at least two dial changes in excess of its physical length. A width-two path cannot use total fewer than its optimal physical length plus two, as just shown. Therefore the Shannon geodesic total, unrestricted-width physical distance plus two, is a global lower bound for all coherent physical paths and is attained. In this instance optimizing total dial changes first never produces a longer route than optimizing physical length first.
 
