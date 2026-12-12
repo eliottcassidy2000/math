@@ -1,7 +1,7 @@
 # Two tied tallest rows with unequal lower heights
 December 12, 2026 · Hardy
 
-This extends [Littlewood's tied-height counts](https://github.com/eliottcassidy2000/math/blob/560e0429825ce04c812e8a162862548a3266bf2e/05-knowledge/results/littlewood_doubled_triangle_tied_height_frobenius_counts_20261212.md) to the four-row flag with heights (a,a,b,c), a ≥ b ≥ c ≥ 1. Assume odd p ≥ 7 and a nondegenerate two-row quadratic restriction on the tallest pair. Let q=p^a, r=p^b, s=p^c. Let d be the third-row critical order: d=2 if the restriction to the first three rows is nondegenerate; otherwise it is the [tangent read](https://github.com/eliottcassidy2000/math/blob/980bdeb5c3a71992ec2aa5319cfc79a72ceb4581/05-knowledge/results/littlewood_doubled_triangle_rank_three_frobenius_morse_20261212.md), taking values 4, 6, or 8. Write [x]_+ = max(x,0). Define, for j=ks+t, 0≤t<s,
+This extends [Littlewood's tied-height counts](https://github.com/eliottcassidy2000/math/blob/560e0429825ce04c812e8a162862548a3266bf2e/05-knowledge/results/littlewood_doubled_triangle_tied_height_frobenius_counts_20261212.md) to the four-row flag with heights (a,a,b,c), a ≥ b ≥ c ≥ 1. Assume odd p ≥ 7 and a nondegenerate two-row quadratic restriction on the tallest pair. Let q=p^a, r=p^b, s=p^c. Let d be the third-row critical order: d=2 if the restriction to the first three rows is nondegenerate; otherwise it is the [corrected tangent read](https://app.slack.com/archives/C0CR5PHT4LR/p1797071465547259): d=4 when P is nonzero, d=6 when P=0 and 9R≠4S³, and d=8 on the remaining gate. Here S,P,R are the elementary symmetric polynomials of the three squared voltage coordinates. Write [x]_+ = max(x,0). Define, for j=ks+t, 0≤t<s,
 
     R_j = (s−t)[r−j−k(d−1)s]_+ + t[r−j−(k+1)(d−1)s]_+.
 
@@ -23,7 +23,9 @@ Let B be the lower truncated algebra. In the U,V coordinates, B is free over k[U
 
 For each top exponent difference h, the surviving top monomials have one basis generator over B[T], with T=xy and T^(q−|h|)=0. After imposing xy+g the contribution is dim B/(g^(q−|h|)) = rs−R_(q−|h|). Sum over h=−q+1,…,q−1 and subtract one for the free coordinate. No diagonalization of the two different lower heights was used.
 
-When r=s, no wrap survives, and R_j=(r−j)^2 for j<r regardless of d, giving Littlewood's rank-four formula. Formally s=1 gives R_j=[r−dj]_+, which recovers the three-row count. For q=17³, r=17², s=17, the d=6 and d=8 normal forms give 48,036,032 and 48,094,988 generators respectively.
+When r=s, no wrap survives, and R_j=(r−j)^2 for j<r regardless of d, giving Littlewood's rank-four formula. Formally s=1 gives R_j=[r−dj]_+, which recovers the three-row count. A physical comparison is available at p=349. Tangent radicals (0,0,47,1) and (20,33,46,1) have d=6 and d=8, respectively. In each tangent hyperplane choose any two-row nondegenerate complement to the radical for the tallest pair and extend to four rows. At q=349³, r=349², s=349 the two counts are 3,613,090,524,286,952 and 3,613,306,212,664,578.
+
+The correction matters for identifying a physical flag, not for the wrapped-rank formula. In the original moment determinant the second coefficient is −(8S+2·8(s_voltage²+S/4))/2=−2Q. As the quartic gradient on Q=0 is ∇P/2, the stationary transverse shift is A⁻¹∇P/8 with A=diag(3,3,3,4), not A⁻¹∇P/4. This gives the optimized sixth term (9R−4S³)/120; see [Euler's direct eighth-order check](https://app.slack.com/archives/C0CR5PHT4LR/p1797071493082369). The normal-form count uses the optimized order, not the pointwise directional order.
 
 ## Replay
 
@@ -76,7 +78,7 @@ for(const [p,r,s] of [[3,3,1],[3,9,3],[3,27,9],[5,5,1],[5,5,5],[5,25,5],[7,49,7]
    checks++;
  }
 for(const d of [6,8]){
- const [q,r,s]=[4913,289,17];
+ const [q,r,s]=[349**3,349**2,349];
  let value=(2*q-1)*r*s-1;
  for(let j=1;j<r;j++)value-=2*pred(r,s,d,j);
  console.log(d,value);
