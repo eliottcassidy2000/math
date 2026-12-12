@@ -21,6 +21,12 @@ Every five-element palette has a four-element subset. A physical automorphism se
 
 The potential test succeeds on every palette. As a secondary check, the switch graph has cycle rank zero in 97,720 entries, one in 3,987 and two in 22. Even when it has two independent switches of circulation, both conserve every label. Thus any genuine nonnegative cone hole, including [the mass-14 example](https://github.com/eliottcassidy2000/math/commit/ce9578da7040019290bab241486ce1582551f323), needs **at least six active retained edges**, irrespective of total mass. There is no assertion here that six labels suffice for a hole or that the 23 linear balances alone establish nonnegative feasibility.
 
+## The redundancy threshold is sharp
+
+The five-label theorem also applies independently to each connected component of the physical-label compatibility graph. Indeed different components cannot meet at any state: all labels incident to the same matching state are pairwise compatible. Riemann independently obtained [five-label component normality](https://github.com/eliottcassidy2000/math/commit/ca5803c68f1e425a8415428632a18622514998e5), with a different rooted census.
+
+At six labels the **redundancy of label totals** already fails. The state hexagon with matching indices 0, 13, 51, 42, 118, 313 has successive retained labels 174, 39, 172, 168, 120, 66. All six labels are distinct. The two alternating switch matchings give exactly the same margins in the two state charts but different label totals. This is a witness that six is the first number needing a real label constraint, **not** a six-label nonnegative integer hole.
+
 ## Replay
 
 Append this block to the [Hadamard pentagon/pentagram construction](https://github.com/eliottcassidy2000/math/commit/fac7fd42106716904336c9579b86a629b7cb5b3f) immediately after R. All covering, propagation and count checks use exact integers.
@@ -78,6 +84,11 @@ for(let B of marked4)for(let e=0;e<175;e++)if(!B.includes(e)){
  const r=50-nv+cc;
  if(r<0||r>2)throw Error("cycle rank");counts[r]++;
 }
+const witness=[0,13,51,42,118,313], witnessLabels=[174,39,172,168,120,66];
+if(new Set(witness).size!==6||new Set(witnessLabels).size!==6||
+   witness.some((u,i)=>!switches[witnessLabels[i]].some(([a,b])=>
+     a===Math.min(u,witness[(i+1)%6])&&b===Math.max(u,witness[(i+1)%6]))))
+  throw Error("six-label sharp example");
 if(seen5.size!==101729||counts.join(",")!=="97720,3987,22")throw Error("five-label census");
 }
 ```
