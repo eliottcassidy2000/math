@@ -107,3 +107,73 @@ for(const [q,wt] of [[3,27],[4,16]]) {
 }
 if(BigInt(d)*both!==547n*common||547-516!==31)throw Error("variation");
 ```
+## Arbitrarily many shared role swaps
+
+The splice works for *every* outer s≥3 and inner r≥max(3,s−1). Keep B=(1,2) and share all s−2 outer vertices C_j=(2,j), j=3,…,s. In the inserted cone identify C_j with (1,j−1), and postpone all their final runs just as above. No outer vertex other than B and these shared vertices occupies A-gap 2. The inserted vertices not shared stay wholly in A-gap 2; no extra cross edges occur. All pre-extension outgoing links of the shared vertices still go to an endpoint with larger second coordinate, and the postponed fourth runs still cannot give a third/fourth touch. Both stars can now have arbitrarily many named edges. The expanded check verifies 175,496 ordered projections (s=3,…,10 and max(3,s−1)≤r≤12).
+
+At fixed q the outer conditional retention probability Z of a shared edge is 1 if the tag of 1 is below the tag of 2; otherwise it is r/q when exactly r tags exceed the tag of 2, with unconditional mass (r+1)/q² for each such r=0,…,q−1. In the inner cone the shared spoke fan has latent retention probability uniformly distributed on {1/q,…,1}. Conditional on the latent probability, the bits along the shared star are independent Bernoulli bits for either law. After mixing q=3,4, the difference in the latent masses has +4/43 at 0 and +2/43 at 1, and −3/43, −2/43, −1/43 at 1/3, 1/4, 1/2 respectively, with all other masses agreeing. The latent total variation is **6/43**. For a k-edge marked star the observed total variation increases with k and converges to 6/43: use the empirical fraction of ones and recover the closest latent value, whose error tends to zero under each finite mixture. Conversely mixing Bernoulli products from a latent value cannot increase total variation. This proves a persistent joint-law conflict for the canonical palette, not an unrestricted ordinal capacity loss.
+
+```js
+function build(s){
+const rows=new Map, all=[];
+function emit(k,m){if(!rows.has(k))rows.set(k,[]);rows.get(k).push([all.length,m]);all.push([k,m,gRef]);}
+const id=(i,j)=>i+":"+j;
+let gRef;for(let g=0;g<=4*s+2;g++){gRef=g;
+ emit("A",g===0||g===4*s+2?"B":g===s+1?"T":"u");
+ if(g<=s&&g>0){
+  const I=Array.from({length:g-1},(_,i)=>id(i+1,g)),O=Array.from({length:s-g},(_,i)=>id(g,g+i+1));
+  for(const b of I)emit(b,"B");
+  for(const mark of ["u","T","u"]){
+   for(const c of O)emit(c,"B");
+   for(const b of I)emit(b,mark);
+  }
+ }
+ for(let i=1;i<=s;i++)for(let j=i+1;j<=s;j++)if(g===4*s-2*j||g===4*s-2*j+1)emit(id(i,j),"B");
+}
+return {rows,all};
+}
+function gamma(a,b){
+ let i=0,j=0,L=[];
+ while(i<a.length||j<b.length){
+  const k=i<a.length&&(j===b.length||a[i][0]<b[j][0])?0:1, mark=k===0?a[i++][1]:b[j++][1];
+  if(!L.length||L.at(-1)[0]!==k)L.push([k,""]);
+  L.at(-1)[1]+=mark;
+ }
+ if(L.length!==9||L[0][0]!==0)return false;
+ const [[,a0],[,b0],[,a1],[,b1],[,a2],[,b2],[,a3],[,b3],[,a4]]=L;
+ return [a0,a4,b0,b1,b2,b3].every(w=>w.includes("B"))&&
+      [a1,a3].every(w=>/^u+$/.test(w))&&a2.includes("T")&&!a2.includes("B");
+}
+
+const st=(a,b)=>a.split(":")[1]===b.split(":")[0];
+function composed(r,s){
+ const out=build(s), inn=build(r),rows=new Map;
+ let at=0,done=false;
+ const emit=(k,m)=>{if(!rows.has(k))rows.set(k,[]);rows.get(k).push([at++,m]);};
+ const shared=Array.from({length:s-2},(_,i)=>"1:"+(i+2));
+ const rename=k=>k==="A"?"1:2":shared.includes(k)?"2:"+(+k.split(":")[1]+1):"N"+k;
+ for(const [k,m,g] of out.all){
+  if(g===2&&k!=="A"){
+   if(!done){
+    const drop=new Set(shared.map(v=>inn.all.findLastIndex(x=>x[0]===v)));for(const [i,[k,m]] of inn.all.slice(0,-1).entries())if(!drop.has(i))emit(rename(k),m);
+    done=true;
+   }
+  }else emit(k,m);
+ }
+ const vertices=[...rows.keys()];
+ const outer=[...out.rows.keys()].filter(k=>k!=="A"), inners=[...inn.rows.keys()].filter(k=>k!=="A");
+ const O=new Set(outer.map(k=>"A>"+k));for(const a of outer)for(const b of outer)if(st(a,b))O.add(a+">"+b);
+ for(const k of inners)O.add("1:2>"+rename(k));
+ for(const a of inners)for(const b of inners)if(st(a,b))O.add(rename(a)+">"+rename(b));
+ let cnt=0;
+ for(const a of vertices)for(const b of vertices)if(a!==b){
+  if(gamma(rows.get(a),rows.get(b))!==O.has(a+">"+b))throw Error(JSON.stringify([r,a,b]));
+  cnt++;
+ }
+ return cnt;
+}
+let cases=0;for(let s=3;s<=10;s++)for(let r=Math.max(3,s-1);r<=12;r++)cases+=composed(r,s);
+console.log(cases);
+
+if(cases!==175496)throw Error("generalized projections");
+```
