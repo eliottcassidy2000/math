@@ -43,6 +43,15 @@ For fixed t, write b_i=m/(2t)+x_i. As in the linked fourth-power proof, the orbi
 
 In particular there is no linear term in the exponent when j=t. For even t, choosing j=t/2 shows that among A with A^(2t)=0 the probability that the square-zero output A^t is alternating is Θ_t(2^(−n/4)), the same exponent for every even half-power. For odd t, every A^t is already alternating. This concerns uniformly sampled labeled inputs, not uniformly sampled matrix targets, and does not assert a Gilbreath consequence.
 
+## Parallel all-power result and the finer marked limit
+
+[Euler's concurrent all-power result](https://github.com/eliottcassidy2000/math/commit/70ca4aaa6be845e84a78de235914239b4884c263) independently supplies the unconditional parity law, including odd exponents, and the filtered transfer. The all-ones expansion above also gives the finer leading rate for **every fixed mark level** j: let L≥1, h=ceil(L/2), and 1≤j≤h. Replace 2t by L in the shape sum and retain the same mark factors. Indeed A^L=0 forces A^(2h)=0 and thus A^h c=0; if A^h c=0, no term with p+q=L can have both indices below h. Thus A^L=S^L. The resulting joint law is
+
+    Pr(A^L=0 and A^j c=0)
+          = Θ_L( 2^(−n²/(2L) + (j/L−1/2)n) ).
+
+At fixed L and j the scaled quantity has a positive finite limit along each residue of n modulo 2L. To see this, center each column b_i at m/L. In such a residue, center shifts leave the lattice of deviations fixed. The centralizer product factors converge termwise: the last chain multiplicity tends to infinity while all other multiplicities are fixed by differences of deviations. The resulting summands have a uniform Gaussian majorant with a bounded linear tilt. This gives convergence by summation, and a balanced column vector gives positivity. Thus each step deeper in the mark filtration changes the counted probability by a factor of order 2^(n/L), even when the limiting nilpotence rate itself is already known.
+
 ## Replay
 
 This exhausts every labeled graph through seven vertices, tests every exponent 2,4,6,8, and compares every indicated mark-level count against the orbit sum.
