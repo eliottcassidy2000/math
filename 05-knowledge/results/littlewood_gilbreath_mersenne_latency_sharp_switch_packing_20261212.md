@@ -35,3 +35,7 @@ Exact BigInt integration checked depths 3,7,15,31,63,127. For d=7 one raw word i
 Change the central pair 19972,9883 to 19976,9879. The words first agree at depth seven, where the common row is (1,0,0,0,0,0,0,0,1). The witness is for the sign cone; if one wants immediate full residue admissibility, scale the gaps by the small-prime product described above.
 
 The structural bridge is between Pascal support (a dyadic-minus-one length permits unit signed changes), a signed comparison chamber (integrated backwards to realize those changes over the integers), and the two separated arithmetic end relations that fix the site-matroid rank.
+
+## If latency may grow, the logarithmic exponent is exactly one
+
+Let N(k) minimize span without a fixed upper limit on latency. Any admissible union of at least k distinct integer sites in an interval of length N has k=O(N/log N): choose an omitted residue for each small prime and apply the dimension-one uniform upper sieve (the chosen residue locations do not affect the progression errors). Thus N(k) is at least a constant times k log k. Conversely, for each fixed positive epsilon one can choose a fixed depth of the form above with 1/(d+1)<epsilon, and then N(k)=O_epsilon(k (log k)^(1+epsilon)). In consequence N(k)=k (log k)^(1+o(1)) in logarithmic exponent. This diagonal argument gives no constant-factor k log k construction or effective rate for choosing a depth that grows with k.
