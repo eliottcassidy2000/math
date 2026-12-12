@@ -5,9 +5,9 @@ This joins three different tests from the same neighborhood: [Kaczynski's Smith-
 ## One fixed Collatz word admits exact coherent conjugacy
 
 A prescribed shortcut word with r≥1 odd steps is the map f(x)=a x+b on Z₃, with a=3^r u and u=2^(−k) a 3-adic unit if the word length is k. Work with the prescribed map, not the rule that chooses words by parity. It has unique fixed point c=b/(1−a). Put H(c)=0, and otherwise
-[
-H(x)=u^{-lfloor v_3(x-c)/rfloor}(x-c).
-]
+
+    H(x) = u^(-floor(v₃(x−c)/r)) (x−c).
+
 Then **H f = [3^r] H**, where the latter multiplier acts in the additive group, or equivalently as a power map in any marked inverse tower of cyclic groups of order 3^m.
 
 Proof: translation sends f to x↦3^r u x, which raises every finite valuation by exactly r. The exponent in H therefore drops by one and cancels u. Multiplication on each valuation shell is by a unit, preserving distances within that shell. Points in distinct shells have difference valuation equal to the smaller valuation, also preserved. Hence H and its inverse are isometries and descend compatibly to every ternary precision. At modulus 27 this identifies the entire rooted functional graph, not just image sizes, for every fixed word with the same odd count (and all r≥3 give constant maps). For r=1 the centered graph has fixed root, two additional children of the root, then three children per non-root internal vertex for two more levels. It is not a statement about simultaneous normalization of all words: the even and odd branches have different fixed points and the even branch is a permutation.
