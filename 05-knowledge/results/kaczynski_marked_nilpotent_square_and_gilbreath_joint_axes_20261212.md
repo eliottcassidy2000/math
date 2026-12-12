@@ -1,6 +1,26 @@
-# Which nilpotent graph squares survive the marked basis? Two exact regimes
+# Which nilpotent graph squares survive the marked basis? Complete fixed-basis classification
 
 December 12, 2026. Extends [Hadamard's similarity classification](hadamard_mod2_graph_adjacency_square_similarity_classification_20261212.md) and [Euler's fixed-basis semisimple and rank-one result](euler_mod2_labeled_square_semisimple_and_rank_one_20261212.md). Also records a joint-axis refinement of the order-87 transfer.
+
+
+## 0. Complete fixed-basis test for every symmetric square-zero target
+
+Notation as in §1 below. Let q=n−2r and s be the least nonnegative residue of r modulo four. For n>0 the answer is exactly this table:
+
+| h on W | Q | Condition |
+|---|---|---|
+| alternating | alternating | q ≥ s |
+| alternating | nonalternating | q > s |
+| nonalternating | nonalternating | q ≥ s |
+| nonalternating | alternating | q ≥ s, r even and at least 4, and h(k,k)=0 with k≠w_h |
+
+In the last row k is the unique element of W with Bk=w; in the top row the same mark exists and is automatically nonzero, but no extra test on it is needed. The empty matrix has the empty root. The table recombines [Hadamard's alternating-target theorem](https://github.com/eliottcassidy2000/math/blob/d1308ca4c4ee177820aae4b97f8be7fb4dd09aa4/05-knowledge/results/hadamard_mod2_square_zero_fixed_basis_mark_20261212.md) and [Euler's odd-dimension theorem](https://github.com/eliottcassidy2000/math/blob/be3601695003642a21813e51c53c84f4b818c503/05-knowledge/results/euler_mod2_square_zero_odd_fixed_basis_20261212.md) with one remaining regime: **even dimension and nonzero diagonal**.
+
+**Necessity.** For any root C, split off all length-four chains orthogonally at once. On V/ker C³ the form b(x,C³y) is nondegenerate alternating; lift a basis to chain heads, then include their images under C,C²,C³. The anti-diagonal of the resulting Gram matrix is the nonsingular matrix of that form, so the chain span is nondegenerate and the orthogonal complement has C³=0 (it has exhausted rank C³). The length-four span contributes a multiple a of four to r, nothing to q, and is the maximal-rank case of §2. On its complement §1 embeds h of rank r−a in Q. In particular q≥r−a≥s, with strict inequality when h is alternating but Q is not. When h is nonalternating but Q is alternating, the cube-zero summand's h must be alternating, so r−a is even and the length-four summand has nonalternating h and a≥4. Its k is isotropic and not characteristic by §2, and the mark of the other summand is isotropic because that summand's h is alternating. Their sum is isotropic and not characteristic.
+
+**Sufficiency.** Take a=r−s. For the length-four piece of rank a use §2's chain-head Gram construction. For the cube-zero piece of rank s take s length-three chains with b(C^i x,C^j y)=G_(i+j)(x,y), G2=h_3 nondegenerate, G1=0, G_j=0 for j>2. Its Q is the middle level, with form h_3. Add an orthogonal space of dimension q−s on which C=0. If Q is nonalternating and h is alternating, make h_3 and the length-four form h_4 alternating, and put a nonalternating form on the added space (nonzero by the strict inequality). If both Q and h are nonalternating, make h_3 nonalternating when s>0; when s=0 use nonalternating h_4 and nonalternating Q. In the Q-alternating rows choose h_3 alternating and the added space symplectic. When h is nonalternating make h_4 nonalternating, choosing its marked k as in §2. When h is alternating, choose both h_4 and h_3 alternating, and make the mark nonzero in whichever chain piece is nonempty by taking a nonzero diagonal in G0 there. This changes neither h nor Q. The resulting triples (Q,h,k) match the target: possible k form a single isometry orbit for each indicated type by §2. When Q is nonalternating there is no k to match.
+
+**Transport in the general case.** Fix a basis of U as Bx_i, and a nondegenerate complement E to U in U-perp, isometric to Q. Lift the x_i with b(x_i,E)=0; their pairing with U is the nonsingular matrix H of h. If Q is alternating, their self-pairings are prescribed by h(k,x_i). If Q is nonalternating, first add a fixed norm-one vector of E to whichever x_i need a diagonal change. Change the E basis by vectors in U to make it orthogonal to the new x_i again; the change preserves its Gram matrix and is solvable by nonsingularity of H. In either case changes of x_i by U can then set their off-diagonal pairings arbitrarily. This proves that every constructed decomposition conjugates by a dot-product isometry to the prescribed target. It also gives a basis algorithm rather than a search over graph roots.
 
 ## 1. A graph square that keeps the dot-product mark
 
@@ -55,7 +75,7 @@ For odd d let
 
 Then exactly S(d) reflection-fixed rotation classes and (P(d)+S(d))/2 full dihedral classes have least period 32d, on every odd width divisible by d. In the even-axis-zero anchored model, requiring the mark at zero chooses exactly one representative of each reflective primitive rotation class: a period-32d word's fixing axes are one coset of 32d in the ambient axis circle, and half-turn exchanges the two fixed-site choices. Hence the same period decomposition works before dividing the rotation count; invert by Möbius. At d=1,3,5,9 the values of S are 15,70,570,33740, and the primitive dihedral counts are 50,749,26907,59727262. In particular the gap between consecutive fixing axes recovers the exact primitive width of each reflection-symmetric bank.
 
-## Replay for the cube-zero criterion
+## Replay for the full decision table and cube-zero criterion
 
 All symmetric square-zero targets through n=6, compared with all simple graph adjacencies at those dimensions. The target totals by n are 1,1,2,4,20,76,752, and the cube-zero-square totals are 1,1,1,4,7,16,226.
 
@@ -76,7 +96,14 @@ for(let n=0;n<=6;n++){
    const altH=B.every((x,j)=>!(x>>j&1)),altQ=rank([...B,w],n)===r;
    const pred=m>=r&&(altQ?altH:(!altH||m>r));
    if(pred!==C.has(B.join()))throw Error('cube '+n+' '+B);
-   if(r<=3&&pred!==S.has(B.join()))throw Error('rank '+n+' '+B);
+   let full=m>=r%4;
+   if(altH&&!altQ)full=full&&m>r%4;
+   if(!altH&&altQ){
+     const d=B.reduce((z,x,j)=>z^((x>>j&1)<<j),0);
+     let k=0;while(mul(B,[...Array(n)].map((_,i)=>k>>i&1)).reduce((z,x,i)=>z|(x<<i),0)!==w)k++;
+     full=full&&r>=4&&r%2===0&&d!==w&&dot(k,w)===0;
+   }
+   if(full!==S.has(B.join()))throw Error('full '+n+' '+B);
    if(pred)yes++;
  });
  answer.push([n,checked,yes]);
