@@ -32,3 +32,16 @@ For each remaining standalone component we already have a no-slack integer chart
 There is also an exact obstruction explaining the missing coordinate. Suppose two reflected size-s sets on 0,…,2s−2, with s odd, meet at just x, cover the interval, and have the top two positions as sockets in different edges. Both centers are integers since each edge has odd size. Summing the two edge sums mod s forces x≡s−1 mod s, hence x=s−1. Their two centers must then sum to 2(s−1). But reflecting either of the top two sockets back into the interval requires its center to be at least s−1. Thus the centers coincide and their incident colors conflict. The extra coordinate changes exactly this center constraint; pairing charts pays for it without changing the total order.
 
 The mixed parity case with a single three-edge triple cycle and no spare is already handled when all other cycles are triples by the earlier mixed prefix; no claim is made here that every mixed-size instance without a spare is covered.
+
+## Prime-order closure for arbitrary mixtures of uniformities
+
+There is a one-hole chart for **even uniformity and odd cycle length** as well. For s=2r≥4, use these two left prefix edges on [0,4r−1]:
+
+    A = {0,4r−1} ∪ [r+1,3r−2],
+    B = [2,r+1] ∪ [3r−1,4r−2].
+
+They have size 2r and colors 4r−1 and 4r, meet only at r+1, and leave exactly the hole 1. The last two sites 4r−2 in B and 4r−1 in A are the sockets. As before, for k=2h+3 append h equal step-two lane edges on each side and close with one contiguous size-s edge. For h≥1 the left color gaps are at most 4s−3 (indeed the two first edge colors are 6s−6 and 6s−4); for h=0 they are at most 3s−4. The chart length is k(s−1)+1, larger than all the relevant gaps. Thus **any two odd-length uniform components can be paired**, even if one uniformity is odd and the other even.
+
+This settles **every odd ambient order** for disjoint uniform loose cycles with possibly mixed uniformities across components. First pair the odd-length odd-uniform components amongst themselves. If one remains, use a spare coordinate if available. Otherwise all labels are occupied and the odd total n forces at least one odd-length **even-uniform** component: all other component types have an even number k(s−1) of vertices. Give that component its one-hole version and pair it with the remaining odd-odd component. All remaining components have their separate no-slack charts. In particular every prime ambient order is covered when each component is uniform, without requiring them to share the same uniformity.
+
+At even ambient order, the same argument works if a spare or an odd-length even-uniform component is available. The remaining zero-slack case can only have one unpaired odd-length odd-uniform chart and otherwise even-length cycles (apart from any components already having no-slack odd charts).
