@@ -4,31 +4,31 @@
 
 ## Model and result
 
-Write α=ω^(ω³) as the ordered nonnegative integer coefficient tapes of finite support on λ=ω³, ranked by their largest disagreement. For an ordered pair x<y let d=y−x, δ=max supp(d), σ the entire named sign mask of d, and `prim(d) = d/gcd(|d_j|: d_j≠0)`. In particular prim(d) knows all ratios of nonzero differences, not just signs. Let D be a fixed positive integer. The edge rule may depend arbitrarily on
+Write α=ω^(ω³) as the ordered nonnegative integer coefficient tapes of finite support on λ=ω³, ranked by their largest disagreement. For an ordered pair x<y let d=y−x, δ=max supp(d), σ the entire named sign mask of d, and `prim(d) = d/gcd(|d_j|: d_j≠0)`. In particular prim(d) knows all ratios of nonzero differences, not just signs. At coordinate j fix any modulus D_j≥1 and saturation cutoff C_j≥0 (no uniform bound is required). The edge rule may depend arbitrarily on
 
 - the complete signed primitive ray prim(d);
-- both tapes reduced coordinatewise modulo D;
+- both tapes reduced coordinatewise modulo their specified D_j, and the whole clipped difference tape, retaining the sign and min(|d_j|,C_j) at every coordinate;
 - the signs, including equality, of P_i(d)−h_i(δ,σ), for a fixed finite catalogue of real polynomials P_i.
 
-A polynomial here is a sum of monomials of bounded degree with arbitrary coefficients on the named coordinates. On any finite support the evaluation is an ordinary polynomial; the coefficients and locality need not be bounded. Thresholds h_i can vary arbitrarily with the exact split and full sign mask. The final Boolean rule can choose which members of the catalogue to use based on any of its inputs, including the primitive ray. This permits a large class of nonlocal signed difference comparisons, not arbitrary access to the absolute scale through independent nonlinear tests.
+A polynomial here is a sum of monomials of bounded degree with arbitrary coefficients on the named coordinates. On any finite support the evaluation is an ordinary polynomial; the coefficients and locality need not be bounded. Thresholds h_i can vary arbitrarily with the exact split and full sign mask (equivalently they can use the clipped tape on the saturated copy below). The final Boolean rule can choose which members of the catalogue to use based on any of its inputs, including the primitive ray. This permits a large class of nonlocal signed difference comparisons, not arbitrary access to the absolute scale through independent nonlinear tests.
 
 **Theorem.** If this blue graph has no triangle, it has an independent subset of order type α.
 
 ## Padding makes the scale 1↔2 unobservable on a full copy
 
-For every nonconstant polynomial P_i, take its top positive-degree homogeneous part H_i. Some finite set of coordinates supports a nonzero restriction of every H_i: union the coordinates of one nonzero monomial from each. On the resulting finite space their product is a nonzero polynomial, so one strictly positive integral vector u on those coordinates satisfies H_i(u)≠0 for every such i. Coefficients not in the finite set of coordinates are zero. If all P_i are constant, choose any nonzero finite positive direction instead.
+For every nonconstant polynomial P_i, take its top positive-degree homogeneous part H_i. Some finite set of coordinates supports a nonzero restriction of every H_i: union the coordinates of one nonzero monomial from each. On the resulting finite space their product is a nonzero polynomial, so one strictly positive integral vector u on those coordinates, each entry divisible by its D_j, satisfies H_i(u)≠0 for every such i. Coefficients not in the finite set of coordinates are zero. If all P_i are constant, choose any nonzero finite positive direction instead.
 
-Use all finite-support tapes x_j on the exponent tail above supp(u). The tail has order type λ, so these tapes, ordered by largest disagreement, already have type α. Enumerate them without requiring the enumeration to respect their order. Build a copy
+Use all finite-support tapes x_j on the exponent tail above supp(u). The tail has order type λ, so these tapes, ordered by largest disagreement, already have type α. Enumerate them without requiring the enumeration to respect their order. Let M multiply each coordinate j by a positive multiple M_j of D_j larger than C_j. Build
 
-    y_j = D(x_j + T_j u)
+    y_j = M x_j + T_j u
 
-with integer T_j>0, increasing with enumeration index. This preserves every highest disagreement and makes both modular tapes zero. For any fixed earlier j' and new j the ordered difference d, on inserting T_j, is of the form v±D T_j u for a fixed finitely supported v. Its entire sign mask is constant once T_j is sufficiently large, since the upper differences are fixed and all padding entries stabilize in sign. Then the threshold of each test is fixed for this pair. If P_i has positive degree l_i, for either s=1 or s=2 the leading term of P_i(s d) is
+with integer T_j>0, increasing with enumeration index. This preserves every highest disagreement and makes both modular tapes zero. For any fixed earlier j' and new j the ordered difference d, on inserting T_j, is of the form v±T_j u for a fixed finitely supported v. Its entire sign mask is constant once T_j is sufficiently large, since the upper differences are fixed and all padding entries stabilize in sign. Its clipped tape also stabilizes: upper nonzero differences are saturated by the M_j, and lower nonzero differences are saturated eventually by T_j−T_(j'). Then the threshold of each test is fixed for this pair. If P_i has positive degree l_i, for either s=1 or s=2 the leading term of P_i(s d) is
 
-    (±sD)^l_i H_i(u) T_j^l_i,
+    (±s)^l_i H_i(u) T_j^l_i,
 
 which is nonzero and has the same sign for the two positive scale factors s. Thus the signs of P_i(d)−h_i and P_i(2d)−h_i eventually coincide, with constants immediate. Choose T_j large enough for the finitely many earlier pairs.
 
-Now suppose some ordered pair from the resulting full-type copy is blue. Take its exact ordered difference d. Choose a finite-support integral transcript z with every coefficient a multiple of D, large enough that z,z+d,z+2d are nonnegative. These three tapes are increasing in the ordinal order because the highest nonzero coordinate of d is positive. Their pair differences are d,d,2d. They have identical primitive rays and sign masks, all endpoint modular tapes are zero, and the polynomial tests agree by construction. Thus all three pairs are blue, a contradiction. The whole copy is red.
+Now suppose some ordered pair from the resulting full-type copy is blue. Take its exact ordered difference d. Choose a finite-support integral transcript z with every coefficient a multiple of its D_j, large enough that z,z+d,z+2d are nonnegative. These three tapes are increasing in the ordinal order because the highest nonzero coordinate of d is positive. Their pair differences are d,d,2d. They have identical primitive rays, sign masks, and clipped values, all endpoint modular tapes are zero, and the polynomial tests agree by construction. Thus all three pairs are blue, a contradiction. The whole copy is red.
 
 This adds real positive-degree scale readings and an arbitrary primitive-direction lookup to the earlier [finite bilinear score barrier](https://github.com/eliottcassidy2000/math/commit/b59d05b0275513cdee767d0a45ec1098ad30b8ac). It does not decide whether one can build a counterexample with scale tests whose complexity keeps growing, exact scale equality depending on the full primitive ray, or pair reads depending on the common upper coefficients. For example a threshold changing arbitrarily with prim(d) need not stabilize along the padding direction. Nor does this test establish the unrestricted positive answer.
 
