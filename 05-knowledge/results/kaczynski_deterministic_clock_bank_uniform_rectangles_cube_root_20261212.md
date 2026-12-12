@@ -1,0 +1,23 @@
+# A deterministic shared-target clock bank of size exp(m^η), η<1/3
+
+2026-12-12. [Euler's binomial-pattern intersection argument](https://app.slack.com/archives/C0CR5PHT4LR/p1797057256749309) reached exponent 1/4 for the succinct character bank. Combining exact binomial–normal quantile coupling with the [deterministic matching-potential templates](https://github.com/eliottcassidy2000/math/commit/0730695a1bdc9446cdace6d652bcbb82539e47de) gives a larger **explicit-output** deterministic bank. This does not improve the Weil bound for those character templates or claim a succinct construction.
+
+## A distribution-free row condition for Rademacher reads
+
+Let X_j=m^(-1/2)Σ_i a_(j,i) ε_i, with a_(j,i)∈{−1,1}, 1≤j≤D, one iid sign target, and maximum absolute off-diagonal covariance ε. Suppose D→∞ and
+
+    (log D)^3=o(m),    ε log D→0.
+
+Then the joint absolute-value rectangle probabilities of the X_j are within o(1), uniformly in all coordinate thresholds, of the corresponding independent standard normal probabilities. In particular thresholds can differ arbitrarily from chart to chart. No replacement of each individual Gaussian maximum by its Gumbel limit is needed.
+
+**Fixed intersections.** Keep r distinct reads, r fixed, and group target positions by their r-bit coefficient pattern. There are at most 2^r independent signed binomial sums. The quantile inequality in [Carter–Pollard, Tusnády’s inequality revisited](https://projecteuclid.org/journals/annals-of-statistics/volume-32/issue-6/Tusn%c3%a1dys-inequality-revisited/10.1214/009053604000000733.full) yields an independent Gaussian coupling in each group, with unnormalized error at most C(1+Z²), where Z is its standard normal deviate, uniformly in group size. Empty groups are skipped. On |Z|≤C_(r,A) sqrt(log D) in every group, this moves each normalized read by O_(r,A)(log D /sqrt m), outside probability O_(r,A)(D^(−A)). Crucially, no small groups have to be discarded.
+
+The coupled r-vector has exactly the read covariance. On a Gaussian box of radius C_(r,A) sqrt(log D) its density ratio to independent normals is 1+o(1), uniformly by ε log D→0 and fixed r, and both tails outside the box are O(D^(−A)). For all tested thresholds u in [0,sqrt(8 log D)], the absolute Gaussian tail is at least D^(−4−o(1)); the box and coupling errors can therefore be chosen negligible relative to products of r such tails. Moving each threshold by O(log D /sqrt m) costs 1+o(1) in relative tails, by the normal hazard bound and (log D)^3=o(m). Floors and strict versus weak inequalities are covered by the same two-sided comparison. This proves that each fixed intersection has probability (1+o(1)) times the product of its independent normal marginals, uniformly over the chosen reads and thresholds.
+
+**Passage to all constraints.** Thresholds above sqrt(8 log D) can be ignored with o(1) loss by a union bound and the Rademacher sub-Gaussian tail (also for the Gaussian proxy). If the sum λ of the independent marginal exceedance probabilities stays below T, use even and odd Bonferroni truncations: at each fixed order r the total product error is o(1) times at most T^r/r!, while the limiting gap of the independent truncations decreases factorially with r. If λ>T, restrict to a subset of constraints with marginal sum between T−1 and T; both no-exceedance probabilities for the full bank are at most exp(1−T)+o(1). Let T grow after taking the large-m limit. Negative thresholds give probability zero and need no comparison.
+
+## Deterministic sign-clock bank
+
+Use K=floor(exp(m^η)), 0<η<1/3, sign templates of length m from the matching-potential construction. Read all m twisted phases per template, with only one from each opposite-sign pair. The split-correlation bound ensures that all distinct normalized rows have correlation O(sqrt(log(Km)/m)) in absolute value, including nontrivial autocorrelations within a template. Thus D=Km and both preceding hypotheses hold. Group the independent Gaussian coordinates into the same m-phase blocks. The joint cdf of distances from one uniform target to the K deterministic roots is uniformly approximated by the product of the K *finite* independent Gaussian phase-maximum cdfs. The target can be a uniform twisted class instead of a uniform word, since short-period orbits contribute only exponentially small mass. The correlation property also makes the roots inequivalent for large m.
+
+This reaches η<1/3 with a deterministic algorithm polynomial in the size of its full output bank. The quarter-power character bank has a different advantage: each address admits a succinct arithmetic description independent of enumerating the whole bank.
