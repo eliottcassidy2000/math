@@ -6,6 +6,8 @@ Let \(\nu_1<\cdots<\nu_r\) be the distinct occupancy products; write \(Q(z)=\pro
 
 ## Exact rational counts
 
+Euler independently obtained the same Galois graph and repeated-fiber test. The mixed sign placement below supplies the readout.
+
 Factor \(H\) over \(\mathbf Q\). Every factor appearing twice is forced to occur once in each numerator: each numerator has only simple roots. Delete those forced factors. Make a vertex for each remaining irreducible factor, and for every gap with two different roots join their factors by an edge. Use multiedges and allow loops. Then:
 
 - A rational allocation of the two numerator factors exists exactly when this graph is bipartite. With \(c\) connected components there are exactly \(2^c\) ordered rational allocations, including the empty graph case. This counts rational **fiber totals**. For singleton product fibers it counts actual positive rational boards.
@@ -26,7 +28,7 @@ At rational \(z\) away from the poles the inverse here is also an exactly known 
 
 ## Where repeated products still require arithmetic
 
-A fiber containing \(m\ge2\) copies of \(\nu\), with candidate totals \(A_i,B_i>0\), splits over positive reals exactly when \(A_i B_i\ge m^2\nu\). The necessity is Cauchy–Schwarz. For sufficiency the sum \(\nu\sum1/x_j\) on \(x_j>0,\sum x_j=A_i\) has minimum \(m^2\nu/A_i\) and takes every larger value along a continuous path toward a zero coordinate. A singleton requires equality. For two copies over the rationals the exact additional test is whether \(A_i^2-4\nu A_i/B_i\) is a nonnegative rational square, since the two source occupancies are the roots of \(t^2-A_i t+\nu A_i/B_i\). For integer boards every \(a_j\) divides \(\nu\), giving a finite two-total divisor check in each fiber. Nothing here claims that bipartiteness alone recovers multivariate rational or integral fibers.
+A fiber containing \(m\ge2\) copies of \(\nu\), with candidate totals \(A_i,B_i>0\), splits over positive reals exactly when \(A_i B_i\ge m^2\nu\). The necessity is Cauchy–Schwarz. For sufficiency the sum \(\nu\sum1/x_j\) on \(x_j>0,\sum x_j=A_i\) has minimum \(m^2\nu/A_i\) and takes every larger value along a continuous path toward a zero coordinate. A singleton requires equality. For two copies over the rationals the exact additional test is whether \(A_i^2-4\nu A_i/B_i\) is a nonnegative rational square, since the two source occupancies are the roots of \(t^2-A_i t+\nu A_i/B_i\). For integer boards every \(a_j\) divides \(\nu\), giving a finite two-total divisor check in each fiber. Because the double-pole invariant fixes \(A_iB_i\) for every allocation, real feasibility is automatic once one real lift exists. The same is true rationally once one rational lift exists: scale the source entries in a fiber by \(A_i'/A_i\), and the target entries by its reciprocal. Thus all the \(2^c\) rational allocations then lift; a fixed integer lattice need not survive this rescaling. The rational normalized shape depends on the product of the totals, not their separate values.
 
 ## Archive draws
 
