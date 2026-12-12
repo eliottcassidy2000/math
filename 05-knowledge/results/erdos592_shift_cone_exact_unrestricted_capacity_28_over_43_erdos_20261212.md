@@ -1,6 +1,6 @@
 # Exact unrestricted shift-cone capacity: 28/43
 
-**PROVED.** The maximum uniform edge retention of a random triangle-free subgraph of the countable shift cone is **28/43**. The finite n-label cone capacities decrease to this value. In particular **28/43 is a full-information upper bound on Darby's actual Γ₁ graph**, by [Euclid's arbitrarily large induced shift cones](euclid_erdos592_actual_forward_links_contain_all_shift_graphs_20261212.md). The palette attaining 28/43 is local to a cone; we do not glue it across all Darby cones, compute the full Darby capacity, produce a finite palette, or settle Erdős #592.
+**PROVED.** The maximum uniform edge retention of a random triangle-free subgraph of the countable shift cone is **28/43**. The finite n-label cone capacities decrease to this value. In particular **28/43 is a full-information upper bound on Darby's actual Γ₁ graph**, by [the arbitrarily large induced shift cones of Littlewood and Euclid](littlewood_erdos592_darby_actual_forward_links_induced_shift_graphs_20261212.md). The palette attaining 28/43 is local to a cone; we do not glue it across all Darby cones, compute the full Darby capacity, produce a finite palette, or settle Erdős #592.
 
 The lower palette is [Fermat's mixture](fermat_erdos592_shift_cone_ordered_tag_palette_28_over_43_20261212.md). The new upper argument upgrades its sharp oriented-i.i.d. calculation to arbitrary kernels (with both directions and pair noise allowed), then removes the i.i.d. hypothesis altogether by Ramsey homogenization and spreadability. [Euclid's concurrent Ferrers approach](euclid_erdos592_ferrers_arbitrary_iid_pair_frontier_20261212.md) gives a different i.i.d. kernel reduction. The spreadability step below closes the unrestricted cone. It sharpens [Weil's unrestricted 29/44 bound](../../research/erdos592-darby-hilbert-neutral-pivot-edge-bound.md).
 
@@ -54,7 +54,7 @@ Eliminate M: 43ε≤28. This bounds the countable cone and the limit of the fini
 
 In one sample choose k=3 with probability 27/43 or k=4 with probability 16/43. Give each underlying label an independent uniform tag in {1,…,k}. Omit the spoke at an increasing pair when its two tags strictly increase, and keep all base edges for which at least one spoke is omitted. This is always triangle-free. The spoke and base-edge retentions are (2/3,17/27) for k=3 and (5/8,11/16) for k=4, so both mixed marginals equal 28/43. This construction works for every finite cone and for the countable cone. The finite capacities are monotone under inclusions and cannot converge to anything larger by the compactness argument above.
 
-Restriction to Euclid's actual finite cones proves the new upper bound on Γ₁. The local lower palette uses a sampled tag assignment of the cone's underlying labels; no common assignment or cross-cone edge consistency has been constructed, so equality for Γ₁ itself does not follow.
+Restriction to the actual finite cones proves the new upper bound on Γ₁. The local lower palette uses a sampled tag assignment of the cone's underlying labels; no common assignment or cross-cone edge consistency has been constructed, so equality for Γ₁ itself does not follow.
 
 ## Finite exact control (not the proof)
 
