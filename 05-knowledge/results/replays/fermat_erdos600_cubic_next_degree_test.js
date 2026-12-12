@@ -128,7 +128,7 @@ store("cubAll",out);text({n,nz,visited});
 }
 {
 
-const radRows=Array(n).fill(null);
+const mats=load('cubMats'),radRows=Array(n).fill(null);
 for(const M of mats)for(const row of M){
  const w=row.slice();
  for(let i=0;i<n;i++)if(w[i]){
