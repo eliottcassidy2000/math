@@ -9,8 +9,8 @@ Read the March [fixed-path tiling cube archive](https://github.com/eliottcassidy
     D = L − K² = PW(I−P)WP = ((I−P)WP)* ((I−P)WP).
 
 In particular D is positive semidefinite, and vanishes precisely when the fiber-constant subspace is invariant under W, the [Kemeny–Snell row-sum criterion for lumpability](https://math.pku.edu.cn/teachers/yaoy/Fall2011/Kemeny-Snell_Chapter6.3-4.pdf#page=2). For a class C, write N_C(x) for its neighbor count from x. The diagonal has an especially simple interpretation:
-    D(C,C) = Var(N_C(x) | x∈C)/m²
-only when the variance is restricted to that same source class and the other source contributions vanish; in general D(C,C) is the sum of the corresponding variances over *all* source classes, weighted by their relative sizes to C. Thus the same-class variance always supplies a lower bound, not generally equality. Equivalently, the square of the compressed adjacency inserts an artificial uniform re-choice of the intermediate tiling. The actual chain does not make that choice.
+    D(C,C) = Σ_B Pr(B) Var(N_C(x) | x∈B) / (m² Pr(C)),
+where the sum is over source fibers. In particular the same-class variance contributes Var(N_C(x) | x∈C)/m². Equivalently, the square of the compressed adjacency inserts an artificial uniform re-choice of the intermediate tiling. The actual chain does not make that choice.
 
 ## The four-vertex carrier
 
