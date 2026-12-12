@@ -28,6 +28,10 @@ For an exact **27-vertex tournament**, take all ordered triples of roots and ori
 
 Explicitly for primes p≥5: if p≡2 mod3 there is one root (unique cubes give a rational root and the discriminant is nonsquare). If p≡1 mod3 the cubic splits completely exactly when 2 is a cube, and otherwise has no roots. To see the latter claim, ζ₃ is in F_p; if all roots lie there, their discrete Fourier combinations recover the Cardano roots r,s, since 3 is invertible. If one but not all were rational, Frobenius would be a transposition, excluded by the square discriminant. The prime-5 root is 3, prime 7 has none, and prime 31 has roots 6,11,14. Consequently the 27-vertex traces are 1,0,27 respectively. This toy cubic is bad at 2 and 3; the vertex counts 4 and 27 are not instructions to reduce the cubic over fields of those sizes.
 
+### Same discriminant, different reads on one third of primes
+
+[Lagrange's centered tournament cubic](https://github.com/eliottcassidy2000/math/blob/89012dc72a3362d04689a243cb9f74da5dd7f1d9/05-knowledge/results/lagrange_64_seam_tetrahedron_catalan_discriminant_20261212.md) at one directed triangle is X³+3X. Its discriminant is also −108, so its four-vertex parity read agrees with the Catalan cubic at every p≥5. But its rational root 0 and factor X²+3 give three roots at every p≡1 mod3 and one at p≡2 mod3. The Catalan cubic has zero roots exactly at p≡1 mod3 with 2 not a cube. At p=7 the two 27-vertex traces are therefore 27 and 0. They differ at exactly the three-cycle primes in the S₃ splitting field of X³−2 (Eisenstein and nonsquare discriminant). By [Chebotarev's theorem](https://www.jmilne.org/math/CourseNotes/ANT300.pdf#page=148), those primes have density 2/6=1/3. This is a statement about the two specific cubics, not about arbitrary same-discriminant polynomials.
+
 The reusable next step is a marked local screen for nearby (v²-u³=k): record square class (orientation) and cubic splitting (fixed words) separately. This compares curves on a signed discriminant slice, not a new proof of Catalan or a claim that its integer uniqueness follows from local profiles.
 
 ```js
