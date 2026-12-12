@@ -47,6 +47,15 @@ The top eigenvalue is \(\lambda(p)\), with positive right eigenvector \((\lambda
 
 The latest-time-zero character is exactly balanced. For other characters both \(n_s\) and the damping \(-\ln\lambda(p_s)\) decrease with \(s\), giving the uniform Fourier-inversion bound. At the displayed horizon \(2^t\le m/[2\ln(2)L^2]\), and the exponent \(n_t\,2^{-t}\) is at least \(\ln(2)L-o(1)\). The correction \(O(n_tp_t^2)\) is negligible at the top of the range, and smaller \(t\) can be bounded by monotonicity from the largest admissible \(t\). Thus the Fourier sum tends to zero. Dyadic odd inputs have full rotation orbits, so quotienting the initial and surviving words by rotation does not change their survival fraction.
 
+
+## Adaptive pins: delete bad bonds, not entire cones
+
+This also refines the [adaptive-read version](https://github.com/eliottcassidy2000/math/commit/5ebf1e73cb2b2b6102dd060e068166b0ef067287). Condition on any possible adaptive transcript fixing \(r\) input sites, with the remaining fair bits independent as usual: once the read history and any independent reader randomness are fixed, its event is a cylinder. For a latest time \(s\), translate the chain so that at most \(\lfloor r(n_s+1)/m\rfloor\) pinned sites coincide with free-vertex positions. Such a shift exists by averaging over the \(m\) translations. Each pinned site can contaminate at most one bond interval unless it is a shared endpoint, where it can contaminate two. Thus at least
+\[
+  K_s=\max\{0,\ n_s-r-\lfloor r(n_s+1)/m\rfloor\}
+\]
+bonds are clean. Those bonds still have independent Bernoulli(\(p_s\)) coefficients when we fix all outside bits. Any contaminated coefficients can be ignored for a bound: the rank of the adjacency matrix of a path forest equals twice its maximum matching size, by the path rank formula, so adding back edges of the same chain cannot decrease the rank. The remaining clean chain components can be averaged separately, and each pays at most its power of \(\lambda(p_s)\). The resulting conditional character bound is \(\lambda(p_s)^{K_s}\). In particular this works uniformly over all possible pin values and locations, and bounds any parity event by Fourier inversion. For fixed latest time it tolerates genuine improvement whenever the clean bond count is positive; it does not assume any mixing in the reader's choice of coordinates.
+
 ## Exact replay
 
 Checks the right-edge gate formula and activation count, 3,584 mixed derivatives on cyclic tapes, 16,383 path ranks by literal binary elimination, and 56 exact transfer moments.
