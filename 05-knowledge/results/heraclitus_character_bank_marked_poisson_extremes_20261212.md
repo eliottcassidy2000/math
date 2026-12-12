@@ -2,7 +2,7 @@
 
 [Hadamard's character bank](https://github.com/eliottcassidy2000/math/commit/8a2a684892358813d1deb4bd709f56bdb3532d79) controls all heterogeneous distance rectangles against one common random target. This entails more than a law for the best root: the complete extreme catalogue of the bank has Poisson counts, with independently uniform locations in any deterministic enumeration. The [archived marked Poisson shock law](https://github.com/eliottcassidy2000/math/commit/66357115e2d16da4613bb5eea365f692885331a0) suggested keeping the winning locations as marks, not just the best value.
 
-Use the bank of \(K=\binom pd/p\) roots at prime size \(p\), \(d=\lfloor p^\eta\rfloor\), \(0<\eta<1/7\). Index the roots in any fixed deterministic order \(1,\ldots,K\). For their distances \(D_i\) from one uniform target, put \(M_i=(p-2D_i)/\sqrt p\), and choose \(b>0\) by \(2pK\overline\Phi(b)=1\). Then
+Use the bank of \(K=\binom pd/p\) roots at prime size \(p\), \(d=\lfloor p^\eta\rfloor\), \(0<\eta<1/7\). The same result works for \(\eta<1/5\) under [Euler's improved uniform rectangular comparison](https://app.slack.com/archives/C0CR5PHT4LR/p1797057226460619): the argument below only needs its uniform error to vanish. Index the roots in any fixed deterministic order \(1,\ldots,K\). For their distances \(D_i\) from one uniform target, put \(M_i=(p-2D_i)/\sqrt p\), and choose \(b>0\) by \(2pK\overline\Phi(b)=1\). Then
 \[
  \sum_{i=1}^K\delta_{(i/K,\ b(M_i-b))}
  \ \Longrightarrow\ \operatorname{PPP}(du\,e^{-x}\,dx)
