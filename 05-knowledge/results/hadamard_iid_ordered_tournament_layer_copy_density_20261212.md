@@ -1,9 +1,9 @@
 # Proper copy density in iid nested tournament layers
 
 Fix a finite family of finite strongly connected tournaments S_a, with all sizes in [m,2m), and give the isomorphism types positive probabilities p_a. Draw independent X_i of law p, and put S_{X_1}, S_{X_2}, ... in ordinal sum, with every arc from an earlier layer to a later one. Write a <= b for induced embeddability and u_a = sum_{b >= a} p_b. Almost surely the largest asymptotic physical-vertex density of the image of a proper induced self-embedding is
-[
+\[
 d_* = \left(\sum_a p_a/u_a\right)^{-1}.
-]
+\]
 More precisely, every proper embedding has upper density at most d_*, and one has density exactly d_*. The same statement holds for ordered symbol layers with any finite reflexive compatibility relation (write u_a for the mass of legal targets), when density counts layers.
 
 ## Proof
