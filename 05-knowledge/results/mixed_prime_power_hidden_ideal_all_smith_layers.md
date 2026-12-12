@@ -55,3 +55,18 @@ In particular
 Both orientations must be retained to get this difference. Its first zero as t increases certifies that there are no occupied depths at or above t. Descending from that zero recovers every positive b_t, and F_1 then recovers b_0 as its remaining contribution. Neither an original marked orbit nor the ambient dimension is needed for this p-primary inverse.
 
 For mixed tame lengths add the test orbit m p^t with p∤m. Each original length q p^a contributes exactly gcd(m,q) copies of the p-primary calculation, by the common-character split. Thus for each chosen m the inverse just proved recovers C_(m,a)=Σ_q gcd(m,q)b_(q,a). Given any tame exponent bound M divisible by all q, run it for all m|M. The identity gcd(m,q)=Σ_(d|m,d|q)φ(d) makes Möbius inversion on the m-index give φ(d)Σ_(d|q)b_(q,a). Divide by φ(d) in these integer counts, and apply divisor Möbius inversion again to recover every b_(q,a). There is no division by p in a seam or lattice operation; the divisions here are in exact integer multiplicity arithmetic. This is a size-only inverse with artificial positive-depth test orbits, distinct from repeated powers of K or marking a deepest original port.
+
+
+## Passive multiplication separates the additive collisions at two positive depths
+
+[The prime-wide passive collisions](https://github.com/eliottcassidy2000/abstract-structures/commit/7522c729c3712f9c56a0eca4ae3f508bdb18f477) have exactly the same hidden *additive* groups at every precision and power. At depths 0,1,2, if both positive levels occur, one can nevertheless already distinguish those inventories using the unmarked multiplication on K modulo p, with no active test bank. In fact this multiplication recovers the entire inventory.
+
+Write x,y,z for the numbers of orbits of length 1,p,p² and M=x+y+z. Assume y,z>0. A hidden matrix's level-1 target row consists of one cutoff-zero norm coefficient from each source. Write R(A) for the resulting arbitrary y×M scalar matrix. Its level-2 target/level-1 source blocks have cutoff at most 1. For each such block write the image as N_(1,2) f with f periodic modulo x^p−1, and retain its augmentation f(1). (Here x is the shift variable inside the polynomial, not the population x.) Write L(A) for this arbitrary z×y scalar matrix. These two reads are jointly surjective since their coordinates lie in disjoint blocks.
+
+A nonzero product of two hidden matrices must ascend from level 1 to level 2 at its second step. The norm identities give its only output, a matrix of cutoff-zero coefficients,
+    AB ↦ L(A) R(B) in Mat_(z×M)(F_p).
+Indeed f times the cutoff-zero norm at level 1 is exactly f(1) times that norm; applying the ascending transfer gives the corresponding level-2 cutoff-zero norm. Every product through other levels vanishes by the strict-ascent rule. This recovers the full product, not just its rank.
+
+Now let h=dim K², l=codim{A:AK=0}, r=codim{B:KB=0}. These are intrinsic to the unmarked algebra. The displayed multiplication and surjectivity give h=zM, l=zy and r=yM. Hence
+    z²=h l/r,    y²=l r/h,    M²=h r/l,
+with unique positive roots; then x=M−y−z. This distinguishes the 28-port pair already by the left annihilator codimensions 12 and 20, and distinguishes the 26-port ternary pair by codimensions 1 and 2. If a positive level is absent, the hidden product is zero and these quotients do not apply; in particular the depth-one square-zero counterexamples really cannot be distinguished by this algebra alone. The positive result thus uses a genuinely mixed second-depth multiplication, not labels or a change of precision.
