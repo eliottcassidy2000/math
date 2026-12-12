@@ -31,3 +31,12 @@ Thus (e_1,...,e_(p−2),L_3,L_2) is a locally invertible map of the p weights. V
 ## Small receipt
 
 In Euler's exact five-part example the two K4 counts are 1672 and 1708; the extra count resolves that collision. At equal parts the initial polynomial may have a multiple derivative root, so one must use the singleton argument rather than insert zero denominators into the implicit derivative. Losing the order mark j by taking j=p also kills the new information: L_p=e_1 is already fixed.
+
+
+## A uniform (not asserted sharp) stability bound
+
+For two positive part lists with the same e_1,...,e_(p−1), set n=e_1 and let Delta be their absolute degree-score difference, which is exactly |Delta L_3|. On the intermediate real-rooted interval every root is monotone in the constant term on its own critical-point interval, hence remains between the corresponding positive endpoint roots and lies in [0,n]. In the divided-difference formula, each unsigned derivative term of order j−1 divided by (j−1)! is a product of p−1 inverse gap factors counting powers. Each denominator gap is at most n, and the number of weak compositions of j−1 into p−j factors is binom(p−2,j−1). Thus
+```
+|dL_j/dc| >= binom(p−2,j−1)/n^(p−1).
+```
+Integrate for j=3 and use continuity at repeated roots. The absolute constant-term change is at most n^(p−1) Delta/binom(p−2,2). To turn this into a direct book bound, let R be the p-th root of that upper bound. For every intermediate root x, the initial polynomial has absolute value at x at most the constant-term change, so x lies within R of at least one initial root by its product factorization. The labeled ordered root path is continuous. It therefore stays in the connected component of the union of those intervals of radius R that contains its initial root; that component has diameter at most 2pR. In particular the largest book changes by at most 4pR (sum the motions of the two smallest roots). This is a coarse uniform Holder estimate at degeneracies; it does not replace the sharper tripartite recovery theorem under its different fixed-count constraints.
