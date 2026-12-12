@@ -43,3 +43,15 @@ This is finite (at most 1/h). For r≤r₀/8, condition on U=u. If |u|≤r, the 
 The contribution from this range of u is at most 8 M_h E|U|. The remaining range has |u|≥3r₀/8, so contributes O(E|U|/r₀)=O(r) by Markov. We have proved ν_h([t−r,t+r])/r≤C'+8ε(r)M_h. Choose r₀ small enough to make 8ε(r)≤1/2 there; for r≥r₀/8 the ratio is at most 8/r₀. Taking the supremum gives a uniform bound on M_h.
 
 Finally use μ=ν_h*η_h with E|T_h|=o(h). The just-proved radial bound on ν_h and exactly the tail-conditioning estimate in the forward proof show that contributions with |T_h|>ηh to any fixed rescaled window are o(h). Shifting its endpoints by η sandwiches the μ limit with the known ν_h limit. This proves the converse at, for example, Y(h)=1/h or any smaller nested cutoff for which hY(h) log Y(h)→∞, without needing an **absolute** tail probability o(h). It uses convergence at all small scales r to price the rare long displacements.
+
+## No bounded-multiple approximation at a finite derivative
+
+The tangent criterion implies a stronger individual exclusion than just a fixed small forbidden neighborhood. For any interior ratio x with a finite derivative,
+
+    Q log Q · |x−r_Q| → +∞    as squarefree Q→∞.
+
+In other words for **every** fixed C there are only finitely many packets within C/(Q log Q), not just for one sufficiently small C depending on x. First note that convergence of the rescaled packet measures to a finite constant-density law forces their largest individual atom on every bounded rescaled window to tend to zero. Cover the window by a fixed grid of tiny closed intervals, bound each atom by its interval mass, take the limit, and then shrink the grid width.
+
+Now if infinitely many Q violated the claim, put h=1/(Q log Q), Y=1/h. All factors of Q lie below Y, and its packet is inside a fixed rescaled window about −log x. Its rescaled mass is P(Y)/(hQ r_Q). Mertens's lower bound P(Y)≫1/log Y and r_Q≤1 give an absolute lower bound, since log Y∼log Q. This contradicts the vanishing atom bound. Only the elementary lower bound for the product is needed: compare its reciprocal with ζ(1+1/log Y), using Σ_(p≤Y)(log p)/(p−1)=O(log Y) to control the ratio by a constant.
+
+There is in fact no need to combine coefficients from distinct addresses to identify such an atom: the map Q↦r_Q is injective on squarefree packets. Cancel common primes in the two products, and the largest remaining prime divides exactly one denominator and none of the remaining numerator factors. Thus no two different finite packets land at the exact same rational, even though arbitrarily close rational landings can still pool at the h scale.
