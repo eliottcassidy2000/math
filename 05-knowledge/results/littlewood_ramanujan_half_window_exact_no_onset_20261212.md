@@ -1,6 +1,6 @@
 # A zero half-window forces a tempered Satake packet, with no onset
 
-December 12, 2026. [Gauss's late quantitative half-window theorem](https://github.com/eliottcassidy2000/math/commit/8cbc1cde040cd9d8040f667fc5e5418da4618c72) forces exponential growth somewhere in each sufficiently late block when a normalized root escapes. For **exact vanishing** there is no early exception. The argument uses reciprocal polynomials and gives a rigidity certificate at any stride.
+December 12, 2026. [Gauss's late quantitative half-window theorem](https://github.com/eliottcassidy2000/math/commit/8cbc1cde040cd9d8040f667fc5e5418da4618c72) forces exponential growth somewhere in each sufficiently late block when a normalized root escapes. For **exact vanishing** there is no early exception. The argument uses reciprocal polynomials and gives a rigidity certificate at any starting index.
 
 **Theorem.** Let P(z)=∏_(i=1)^n(1−α_i z), with n≥2 and nonzero roots in a multiset invariant under α↦1/conj(α). Set h=⌊n/2⌋ and H(z)=1/P(z)=Σ h_j z^j. If for any M≥1 the h consecutive coefficients h_M,…,h_(M+h−1) vanish, all α_i have modulus one. More specifically, P divides a polynomial `1+c z^k` with |c|=1 and k≥M+h. Thus the roots are contained in a **single rotated cyclic grid** and are simple. This applies to spherical unitary Satake packets. It does not give an onset-free exponential lower bound for nonzero coefficients.
 
@@ -15,6 +15,16 @@ For a polynomial of degree at most r let its padded conjugate reversal be `R^*(z
 z^D R = −1,       z^(D+r) = −R^*.
 ```
 Multiply the first by z^r and use the second. Then P divides RR^*−z^r. But 2r<n, so this must vanish as a polynomial. The only possible R is a monomial c z^j of unit coefficient magnitude. Thus P divides `1+c z^(D+j)`. That last polynomial has simple roots on the unit circle. Notice that no individual root, angular separation, or radial onset estimate was used.
+
+## Exact locations of all such windows
+
+The divisibility condition is also sufficient **with its degree budget**: the block starting at M is zero iff P divides a unit binomial of degree k in [M+h,M+n−1]. For the reverse implication, the quotient of that binomial by P has degree k−n≤M−1. The Taylor coefficients of 1/P below k agree with the quotient, so all h required coefficients are zero.
+
+If the α_i are distinct and every ratio α_i/α₁ is a root of unity, let g be the least common multiple of their orders. When all moduli are one, P divides such a binomial precisely at exponents divisible by g. The zero starts M are therefore exactly the residues
+```
+M mod g ∈ {−(n−1), −(n−2), …, −h} mod g.
+```
+There are n−h distinct residues (since n distinct roots in one g-grid imply g≥n). If a root repeats or any ratio is not a root of unity, no full half-window vanishes. Thus the first exact zero half-window certifies not only modulus one but a specific finite Fourier grid; subsequent zero starts are periodic with known density.
 
 ## The width is sharp even in odd rank for exact windows with arbitrary starting point
 
