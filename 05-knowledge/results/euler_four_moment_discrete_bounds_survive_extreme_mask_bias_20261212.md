@@ -1,0 +1,9 @@
+# The discrete lower bounds survive the Hamilton reader's invisible odd bias
+
+The [Hamilton cross-moment converse](https://github.com/eliottcassidy2000/math/commit/f10a1ffc7251b21e17b0081d843e8ccd3348ea2a) forces fair pair and quadruple moments, but permits all singleton and triple moments to have the same signed bias α. We show that the [1,600 and 640 distance bounds](https://github.com/eliottcassidy2000/math/commit/7a483bbef253ebbdb67dfaa9be49f19301e3efd2) still hold directly in this larger class, without a fair singleton or a changed experiment.
+
+Let X be a uniformly sampled row, and L=Σ_j X_j. By pair fairness E L²=n, and by the common odd bias E L³=α n³, since every product of three coordinates reduces to a singleton or triple. Hence |α|≤1/n by |L³|≤nL². There also exists some actual row x with |S|≤sqrt(n) for S=Σ_j x_j, by the same second moment. Anchor the distance test at this row.
+
+For z=<x,X>, E z=αS, E z³=αS³ and the two even moments through degree four stay fair. Thus the only change to E Q in the distance bound is its odd part evaluated at S, times α. With Q=(z+9)(z+7)(z−5)(z−7) at n=55, that part is 4S(S²−49). At odd |S|≤sqrt(55) its absolute value is at most 480. Therefore N≥9523200/(6000+480/55)>1584. At n=34 use Q=(z+8)(z+6)(z−4)(z−6); the odd part is 4S(S²−36), bounded by 320 for even |S|≤sqrt(34). Then N≥1411200/(2240+320/34)>624.
+
+Finally, N remains divisible by 16: in any four selected columns, every mixed sign pattern has exactly the fair probability 1/16. Indeed its even Fourier moments are fair; the sum of its singleton and triple characters is zero unless all four chosen signs agree, by (∏(1+y_j)−∏(1−y_j))/2. Since any mixed pattern has integral multiplicity, 16 divides N. These round the lower bounds up to exactly 1600 and 640 respectively, now for the all-core Hamilton cross-moment reader itself under the cited converse. The result is a lower bound, not a construction at either size.
