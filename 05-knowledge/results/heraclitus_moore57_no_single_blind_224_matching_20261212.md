@@ -30,7 +30,7 @@ Finally, if two blind vertices exist then the entire charge 144 is spent on them
 
 ## A further separation bound for two saturated matchings in the same graph
 
-**Proved.** Two distinct induced 225-matchings in one putative Moore-57 graph differ on at least **98 exclusive endpoints each**, or at least **196 vertices in symmetric difference**. This is a bound for two matchings *in one fixed Moore graph*, not two alternative completions of the same cut exterior. It uses the fact that the common matched endpoints also need a supply of short paths.
+**Proved.** Two distinct induced 225-matchings in one putative Moore-57 graph differ on at least **98 exclusive endpoints each**, or at least **196 vertices in symmetric difference**. They must also replace at least **63 edges** of each matching, improving the [57-edge geometry bound](https://github.com/eliottcassidy2000/math/commit/b92c49c3615c2b223adb89478cd76aa408077d11). This is a bound for two matchings *in one fixed Moore graph*, not two alternative completions of the same cut exterior. It uses the fact that the common matched endpoints also need a supply of short paths.
 
 Let U_+,U_- be their endpoint sets, X=U_+\U_-, Y=U_-\U_+, and I=U_+∩U_-. Put |X|=|Y|=t. For each saturated matching the same two moments as above give, on the 2,800 exterior vertices, sum k=9·2,800 and sum k²=81·2,800. Hence k=9 everywhere outside its endpoints, and
 
@@ -52,3 +52,9 @@ An outside vertex of weight rho≥2 can pay its excess to at most 9−rho common
         ≤ 7[t(t−57)/2−17s/2].
 
 Dropping s only weakens the inequality, as its net coefficient on the left after moving terms is positive for t≥57. Integer substitution for 57≤t≤97 excludes the whole interval (below 64 the quadratic gap is concave and positive at 57 and 63; from 64 to 97 it is concave and positive at both endpoints). The first not excluded by this bound is t=98, with only 63 excess units to spare; at that value the net coefficient of s is 135/2, so s=0 necessarily. This restricts the endpoint trade in any putative extremal example. It does not establish that two saturated matchings, or one, exist.
+
+To translate to edges, each matching has exactly t−s/2 nonshared edges: s/2 pair exclusive endpoints internally, and t−s join an exclusive endpoint to a changed common endpoint. If t−s/2≤62 then s≥2t−124 and s≤t, hence 98≤t≤124. On this range the largest possible slack on the inequality above is
+
+    7t(t−57)/2 − (450−2t)(t−56) − t(t−64) − (135/2)(2t−124).
+
+It is a convex quadratic, so its maximum on the interval is attained at an endpoint. Its endpoint values are −4797 and −468. This contradiction proves the 63-edge bound. This arithmetic only gives a lower bound; no 63-edge trade is constructed.
