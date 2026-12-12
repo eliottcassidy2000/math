@@ -56,3 +56,44 @@ if(JSON.stringify(summary)!=="[[3,8,8,1,3],[7,112,112,1,7],[11,440,440,1,11],[19
  throw Error(JSON.stringify(z));
 console.log(z);
 ```
+
+## Extensions at 27 and 31
+
+[Ramanujan independently obtained the all-field recovery proof and the sharp q=19 budget](https://github.com/eliottcassidy2000/math/blob/2e16c8c8be240a9c4f94259bdabd92b0c6fba4e2/05-knowledge/results/ramanujan_paley_cubic_apex_code_genus_two_distance_20261212.md). The q=23 extension above has the same all-triples obstruction. At q=27 the distance jumps to **six** among 6,552 cubics; exactly 46,332 of the 296,010 six-tag erasure patterns are bad. Thus any five erasures are safe, and some six-tag erasures are safe but not all. At q=31 the distance is **seven** among 9,920 cubics; exactly 62,000 of the 2,629,575 seven-tag patterns are bad. No claim is made here that five or six are the largest specially chosen safe erasures at those two orders.
+
+For q=27 the arithmetic uses θ³=θ+1. This replay counts exact minimum supports, not just pairs attaining minimum.
+
+```js
+function higher(p){
+ const N=p===27?27:p, mod=(x,q)=>(x%q+q)%q, V=Array.from({length:27},(_,i)=>[i%3,Math.floor(i/3)%3,Math.floor(i/9)]);
+ const enc=z=>z.reduce((s,x,i)=>s+mod(x,3)*3**i,0);
+ const plus=(a,b)=>p===27?enc(V[a].map((x,i)=>x+V[b][i])):(a+b)%p;
+ function mul(a,b){if(p!==27)return a*b%p;const c=Array(5).fill(0);
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)c[i+j]+=V[a][i]*V[b][j];
+  for(let i=4;i>=3;i--){c[i-2]+=c[i];c[i-3]+=c[i];}return enc(c.slice(0,3));}
+ const times=Array.from({length:N},(_,a)=>Array.from({length:N},(_,b)=>mul(a,b)));
+ const add=Array.from({length:N},(_,a)=>Array.from({length:N},(_,b)=>plus(a,b)));
+ const minus=p===27?2:p-1, sq=new Set(times.slice(1).map((r,i)=>r[i+1])), C=[];
+ for(let a=0;a<N;a++)for(let b=0;b<N;b++)for(let c=0;c<N;c++){
+  let m=0,ok=true;
+  for(let x=0;x<N;x++){
+   const y=add[times[add[times[add[x][a]][x]][b]][x]][c];if(!y){ok=false;break;}
+   if(sq.has(times[minus][y]))m|=1<<x;
+  }
+  if(ok)C.push(m);
+ }
+ let d=N,W=new Set;
+ for(let i=0;i<C.length;i++)for(let j=0;j<i;j++){
+  const e=C[i]^C[j];let x=e,k=0;
+  while(x&&k<=d){x&=x-1;k++;}
+  if(k<d){d=k;W=new Set;}
+  if(k===d)W.add(e);
+ }
+ let choose=1;for(let j=1;j<=d;j++)choose=choose*(N-j+1)/j;
+ return {N,polys:C.length,d,numMinimumSupports:W.size,choose};
+}
+const zz=[27,31].map(higher);
+if(JSON.stringify(zz.map(z=>[z.N,z.polys,z.d,z.numMinimumSupports,z.choose]))!==
+ "[[27,6552,6,46332,296010],[31,9920,7,62000,2629575]]") throw Error(JSON.stringify(zz));
+console.log(zz);
+```
