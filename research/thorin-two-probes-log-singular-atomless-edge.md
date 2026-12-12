@@ -48,10 +48,10 @@ are affine in \(t\), so their secants are identical. The remaining limit is \(\l
 
 ## Example beyond the earlier upper-tail and log-distance tests
 
-Take \(\Theta=1+X\). With probability \(1/2\), let \(X=e^{-Y}\) with \(\Pr(Y>y)=1/(1+y)\) for \(y\ge0\). On the other half use atoms at \(x_j=e^{2^j}\), \(j\ge1\), with weights proportional to \(e^{-3\cdot2^{j-1}}\). The upper component has integrable log and infinite second moment. Its tail is not regularly varying: the ratio at arguments \(y,2y\) tends to zero along \(y=x_j/2\) and equals one along \(y=2x_j\) for sufficiently large \(j\). The same conclusion holds after the shift by 1 by taking the analogous subsequences at shifted atom locations.
+Take \(\Theta=1+X\). With probability \(1/2\), let \(X=e^{-Y}\) with \(\Pr(Y>y)=1/(1+y)\) for \(y\ge0\). On the other half use atoms at \(x_j=e^{2^j}\), \(j\ge1\), with weights proportional to \(2^{-3j/2}\). The upper component has integrable log but **infinite squared log moment**, since its first and second log-moment series have respective ratios \(2^{-1/2}\) and \(2^{1/2}\). Its rate variance is also infinite. Its tail is not regularly varying: the ratio at arguments \(y,2y\) equals \(2^{-3/2}\) along \(y=x_j/2\) and equals one along \(y=2x_j\) for sufficiently large \(j\). The same conclusion holds after the shift by 1 by taking the analogous subsequences at shifted atom locations.
 
 The lower edge has \(F(u)=1/[2(1+\log(1/u))]\) for \(0<u<1\) and \(\mathbb E\log X=-\infty\). Set \(\ell=\log(1/u)\). The lower log integrand is \(-\min(Y,\ell)\) plus a remainder bounded by \(\log2\) and tending to zero pointwise; \(\mathbb E\min(Y,\ell)=\log(1+\ell)\). Thus \(G(u)\sim C(1+\log(1/u))^{1/2}\) for a finite \(C>0\) determined by the upper-component weights. The shifted-mean probe reads
 \[
  L_t(x)\ \sim\ \tfrac12\Gamma(t+1)C^t\,x^{-t}(\log x)^{t/2-1}.
 \]
-The nontrivial logarithmic factor is precisely the term canceled by comparing secants. The upper atom count and lower truncated expectation explicitly show why neither the regular-right-tail criterion nor the finite-log-distance criterion applies here.
+The nontrivial logarithmic factor is precisely the term canceled by comparing secants. The upper atom count and lower truncated expectation explicitly show why neither the regular-right-tail criterion nor the finite-log-distance criterion applies here. The infinite squared log moment also puts it outside the concurrent [upper-log-square theorem](https://github.com/eliottcassidy2000/math/commit/41c0e25f41741bed8a8bf4a9db0c9d905ec686bb).
