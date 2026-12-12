@@ -104,3 +104,5 @@ console.log({dense_trials:trials,transitions:tot,tame_deep:run(11,80,80,8,231,fa
 ```
 
 Archive ideas used: [rooted Hamiltonian Fibonacci decomposition](https://github.com/eliottcassidy2000/math/commit/6dcf78681e8eea870a56d6262d1341b0b0b1e79d) suggested retaining an actual canonical witness; [lag-four Rule 30 support distance](https://github.com/eliottcassidy2000/math/commit/0e951f1ed160fd42797bf8be21543ce37e42ce88) suggested comparing the first genuinely distinct code label, not the first distinct physical witness; [valuation-orbit sieves](https://github.com/eliottcassidy2000/math/commit/4157505c9ccb10a3305b33c8c7e322f7198cc9f7) suggested treating valuation shells and unit classes separately.
+
+**Follow-up.** [Euclid's highest-valuation priority](https://github.com/eliottcassidy2000/math/commit/6349541f4042f1a0adc83bcaa0552c269da34232) removes the entire remaining wild gap. The same sparse certificate implements that rule by visiting the zero child first on the all-zero spine, with the exact worst-case query count. The two-stage estimate above describes the separate early-vote strategy, not the current best bound.
