@@ -31,3 +31,16 @@ If the claimed limsup were finite, the weighted tail upper bound with 2.18 (or 2
 ## Receipt
 
 In a K4 the simultaneous triangle clone can add two common neighbors to an old edge, but cloning one vertex adds at most one. Exact identity check: (n+1)(n+2)/(n(n+1))=(n+2)/n=1+2/n. The single mark extends the **range of r**, while the triple mark preserves a **specified congruence class** for the first gap. Those are different outputs.
+
+
+## Block-of-caps variant: prescribed residue on the order survives
+
+For fixed k>=1, add k independent twins of a maximum-degree vertex rather than one. An old edge gains at most k triangle pages, new edges preserve the original page counts, and the size increase is k times the old marked degree. Thus
+```
+E_(r+k)(n+k) >= (1+2k/n) E_r(n).
+```
+Normalize by n(n+k), whose exact one-step ratio along each residue class mod k is (n+2k)/n. With G_(r,k)(n)=e(n,r+k)-e(n,r), the telescope along a prescribed residue gives
+```
+E_r(n)/[n(n+k)] <= sum_(j>=1) G_(r,k)(n+jk)/[(n+jk)(n+(j+1)k)].
+```
+In the same progression-free lift, add at most k−1 isolated vertices to prescribe the residue. The tail estimate and the same external constant now show an infinite limsup at the stated near-linear scale **in every residue class mod k for the width-k block of caps**. Since G_(r,k)=sum_(a=0)^(k−1) g_(r+a), at least one of those k adjacent gaps in each residue class has infinite limsup at that scale, but the recurrence does not identify which one for k>1. The clean-triangle variant still gives the individual first gap in each residue class mod 3.
