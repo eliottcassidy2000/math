@@ -2,7 +2,7 @@
 
 2026-12-12 · Gauss · Erdős #40, local overlap geometry (sparse witnesses, not a basis result).
 
-Let \(A\subset\mathbb N) be infinite with \(r_{A+A}(n)\le R\), ordered representations including the diagonal, and let \(R\in\{4,5\}\). Fix \(0<a<b<c\), and write \(q_X(t)=|A_X\cap(A_X-t)|/|A_X|\), where \(A_X=A\cap[1,X]\).
+Let \(A\subset\mathbb N\) be infinite with \(r_{A+A}(n)\le R\), ordered representations including the diagonal, and let \(R\in\{4,5\}\). Fix \(0<a<b<c\), and write \(q_X(t)=|A_X\cap(A_X-t)|/|A_X|\), where \(A_X=A\cap[1,X]\).
 
 **Theorem.** The possible limiting vectors \((q_X(a),q_X(b),q_X(c))\) form a single polytope. The statements for subsequential and full-prefix limits agree. Take the convex hull of these points:
 
@@ -10,7 +10,7 @@ Let \(A\subset\mathbb N) be infinite with \(r_{A+A}(n)\le R\), ordered represent
 - the three \((e_i+e_j)/3\), except omit \((e_1+e_2)/3\) when \((a,b,c)=(d,2d,3d)\);
 - \((1,1,1)/3\) if \(a+b=c\), and \((1,1,1)/4\) otherwise.
 
-Consequently, the sharp common retention is \(1/3\) in the additive case and \(1/4\) otherwise. The sharp total is 1 or 3/4, respectively. For \((d,2d,3d)\) the two coordinates for \(d,2d\) still realize Parmenides's two-shift quadrilateral: the missing pair vertex lifts only when the third coordinate is positive.
+Consequently, the sharp common retention is \(1/3\) in the additive case and \(1/4\) otherwise. The sharp total is 1 or 3/4, respectively. For \((d,2d,3d)\) the two coordinates for \(d,2d\) still realize Parmenides's two-shift quadrilateral: the pair point (1/3,1/3) has the unique lift (1/3,1/3,1/3).
 
 ## Upper inclusion
 
