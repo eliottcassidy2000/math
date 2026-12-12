@@ -70,3 +70,11 @@ const bank=Array.from({length:422},(_,i)=>i).filter(prime).filter(p=>{
 if(vals.join()!=="0,4"||bank.join()!=="2,7,13,19,61")throw Error([vals,bank]);
 
 ```
+
+## The six infinity directions carry exactly S3 × C2
+
+The exceptional +4 sextic has, at infinity, the six roots of 4z⁶=27. They are ±√3/c_j, where c_j ranges over the three roots of c³=2. Conversely each z recovers its marked c_j=2z²/3 and its marked square root 2z³/3 of 3. Thus the splitting field is the compositum of the S3 splitting field of c³=2 with Q(√3). The former's only quadratic subfield is Q(√−3), from discriminant −108. Accordingly its Galois group is literally S3×C2, and the action on infinity is the product of the three cube choices and the two signs.
+
+At primes p≥5 the number N_p of rational infinity directions is 0, 2, or 6. It is nonzero exactly when both √3 and a cube root of 2 exist modulo p. For p≡11 mod 12 there are two; for p≡1 mod 12 with 2 a cube there are six. The other primes have zero. For example 11 has two directions, 109 has six, and all four odd residue-bank primes 7,13,19,61 have none (at 13 and 61 the cubic test fails). At those four forcing primes all six projective F_p points are instead on the finite t=0 axis. Every t divisible by p has six distinct Hensel lifts of s, so at modulus p^n the exact count is 6 p^(n−1). No t not divisible by p can lift. This is a six-sheet local transport law despite the absence of any global positive integral lift.
+
+By [Chebotarev](https://www.numdam.org/articles/10.1007/BF02698692/), the infinity counts 0, 2, 6 have prime densities 2/3, 1/4, 1/12. The first three prime-averaged moments are consequently **1, 4, 20**. The 20 is the count of ordered triple-orbits of the six directions: five equality partitions of the three cubic labels and four relative sign patterns. The simultaneous relabeling of the three seam-word pairs *also* gives 20, but by a different quotient (multisets of three from four two-bit states). The common count is exact; it does not identify the two orbit structures or supply the missing triangle orientation after the spine is forgotten.
