@@ -14,7 +14,7 @@ The starting inputs are the [derivative spectrum](./kaczynski_shared_crt_gram_cr
 
 Write \(P(x)=\prod(x-p_i)\), \(Q(x)=\prod(x-q_i)\) for probability profiles p and q. In normalized units the original eigenvalues are zero plus the D−1 roots of the derivative, and the one-empty-mark eigenvalues are the roots of \(P+xP'\) or \(Q+xQ'\). Write their respective top padded eigenvalues \(\lambda_p,\lambda_q\). Each of those lies between the smallest and largest original occupancy: it is at most the largest by the rank-one downdate, and at least the largest original eigenvalue by positive-semidefinite ordering of the two rank-one terms. That original eigenvalue is a derivative root between occupancies.
 
-Put \(a=1/D\) and \(s=\max_i(|p_i-a|,|q_i-a|)\), and swap the names if necessary so p attains s. For s=0 the profiles are equal. Otherwise on \(|z-a|\le3s\), factoring the derivative into its observed roots and telescoping the product gives
+Put \(a=1/D\) and \(s=\max_i(|p_i-a|,|q_i-a|)\), and swap the names if necessary so p attains s. For s=0 the profiles are equal; for \(\eta=0\) use Shannon's exact inverse. Otherwise on \(|z-a|\le3s\), factoring the derivative into its observed roots and telescoping the product gives
 \[
  |P'(z)-Q'(z)|\le C_D\eta s^{D-2},
  \qquad |Q'(z)|\le C_Ds^{D-1},\quad
