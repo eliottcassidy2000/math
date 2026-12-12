@@ -23,3 +23,5 @@ There is also a support-size bound involving the matrix rank. If U is the set of
 |U|(|U|−1) ≥ n r.
 ```
 Indeed SΔ=−ΔT shows that S maps im Δ into the coordinates U. On im Δ, S scales Euclidean norm by √n, while Δ itself only has rows and columns in U. Thus the principal block S[U] acts with squared norm n on an r-dimensional subspace, forcing ||S[U]||²_F≥nr. Since r≥2 for a nonzero skew difference, at least (1+√(1+8n))/2 vertices are touched. Both bounds concern native arrows, not corrupted bilinear readouts.
+
+For n=7 an independent exhaustive census enumerated all 2²¹ signings, retained the 240 labeled boards of constant score 3 and common out-neighbor count 1, and XORed each pair of bit masks. The exact minimum physical distance is 6; the fewest touched vertices is 5. The distance histogram over unordered pairs is `{"6":2520,"7":2520,"9":4200,"10":5040,"11":5040,"12":4200,"14":2520,"15":2520,"21":120}`. This equality with the six-read minimum at order seven is a numerical coincidence between metrics, not an identification of the metrics.
