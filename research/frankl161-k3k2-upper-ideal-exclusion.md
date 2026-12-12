@@ -2,6 +2,8 @@
 
 **Conditional branch exclusion.** Under the stabilized assumptions used by [Nemenyi's empty/full trace split](https://github.com/eliottcassidy2000/math/commit/df4d37692784c26afe06e8f743d7271fcaee761c), the \(n=15\), split-witness, one-constant/one-varying \(K_3+K_2\) chart is impossible. The 108 projected certificates do not lift: each contains a purported \(z\)-basis whose witness and active edge already force it into \(H\). This closes precisely that chart. It does not settle the normalized 161-row problem or change a universal bound.
 
+[Nemenyi's concurrent exclusion](https://github.com/eliottcassidy2000/math/commit/d14a23e6469a86873187f8bbd6e3344b2d3f0099) closes the same chart by enforcing the absorber and witness-free edge lifts under actual unions. The ideal filter below is an alternative shorter certificate, with no extra branch excluded.
+
 ## A one-row obstruction
 
 Use \(H=\{A:A\cup\{x\}\in\mathcal F,\ x\notin A\}\) and \(L=\{A:A\in\mathcal F,\ x\notin A\}\). [The lift ledger](https://github.com/eliottcassidy2000/math/commit/298b52b472247247cb3f32ed788a30d35e130daa) shows that \(H\) is an upper ideal in \(H\cup L\), and \(H\cap L=P_x\) is the family of edge bases. In this branch \(y\) is constant \(1\) on \(P_x\). Thus \(L\) contains no \(y\)-free row from \(H\). Indeed an \(x\)-free row \(B\) containing \(C\in H\) forces \(B+x=(C+x)\cup B\) into the original family.
