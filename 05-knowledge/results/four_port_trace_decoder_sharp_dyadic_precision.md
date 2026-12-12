@@ -13,3 +13,12 @@ On V=F₂^n/span(1), the classes of the m-subset indicators span V. To see it, f
 This is also the full dimension of the linear ambient difference model: an alternating form on V has binom(n−1,2) independent bits. The actual tournament differences span it, because reversing a directed triangle preserves regularity, and any given named triple is realized cyclically in some relabeling of one regular board. The resulting triangle vectors generate the binary zero-row-sum cycle space of the complete graph. This does not claim a sharp lower bound for adaptive nonlinear reconstruction on the smaller set of valid boards, only the exact modulus obstruction and the optimal dimension for linear ambient recovery.
 
 The two-port spectra can miss all the arrows, and the full four-port differential can recover them; at the dyadic intermediate level it matters whether the congruence is modulo 512 or the next power of two. This is a finite arithmetic gluing test, not a global shtuka construction.
+
+
+## With the old even spectrum known, an individual fourth trace gains one digit
+
+The previous threshold deliberately used the **difference** of the two fourth traces. If the marked S² is known (in particular for a doubly regular core), an individual trace has sharp threshold **512** instead of 1024. More precisely for the two boards there is a computable common term G(S²,x,y) such that
+    tr(B_±^4)=G(S²,x,y) ± 32 x^T S y.
+In the squared-block expansion, ||S²−CC^T||² and ||SC||² use only S². The terms ||D_±²−C^T C||² and ||CD_±||² are independent of the sign, by the orthogonal cross-block argument in the linked four-port note. The only sign-dependent contribution is 4〈SC,CD_±〉. With Q=(1,−1)(1,−1)^T and a=x^TSy, the upper cross block of C^TSC is aQ and the lower is −aQ. Thus −tr(C^TSC D_±)=±2a tr(Q²)=±8a; this gives the 32 factor. Consequently after subtracting G, the argument above recovers exactly one binary alternating-form bit from each trace modulo 512. Modulo 256 these terms are the same for all boards of a fixed S². In a class with at least two choices (for example S and −S in any nontrivial doubly regular order) that obstruction is sharp.
+
+This explains why retaining a marked known-even sector can be better than differencing it away: the difference avoids calculating G but spends one extra dyadic digit.
