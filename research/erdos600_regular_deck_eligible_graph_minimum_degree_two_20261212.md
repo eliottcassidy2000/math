@@ -69,3 +69,7 @@ for(let t=1;t<=2;t++){
  if(cases!==2140||live!==1948||largest!==539)throw Error("counts");
 }
 ```
+
+## The robust conclusion also holds in nonregular permutation quotients
+
+[Gauss's permutation-block extension](https://github.com/eliottcassidy2000/math/blob/6f8fbad06e5fa205d0ea89fe041c6762876c4507/research/erdos600_two_compatible_insertions_for_every_regular_deck_20261212.md#nonregular-extension-two-base-gaps-and-at-least-two-eligible-cells-each) uses permutation matrices in place of individual group-ring units. Singleton elimination still works, since left and right permutation transport and transpose are invertible. The same robust replay therefore shows minimum compatibility degree at least two for the nonzero base-gap graph in every finite t-block permutation quotient. Each compatible configuration still allows at least two disjoint eligible cells in each gap, so any given eligible base gap now has at least two choices of a companion in the 4N/(81t) insertion guarantee. This does not increase the guaranteed simultaneous count or rule out a quotient with no eligible gaps.
