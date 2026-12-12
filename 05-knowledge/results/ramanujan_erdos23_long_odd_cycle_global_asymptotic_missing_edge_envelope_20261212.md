@@ -26,6 +26,8 @@ When mε→0 and ε>0 the relative asymptotic is ε/m; when mε→∞ but ε→0
 
 For the proof put v_i=x_i−s. AM–GM gives v_i+v_(i+1)≥0 at every threshold, and Σ v_i=R. If R>0 the adjacent-sum slack vector a_i=(v_i+v_(i+1))/(2R) lies exactly in the simplex, with no Taylor error. With y_i=v_i/(2R)−1/(2m), Fermat's quadratic formula gives 4Σ y_i y_(i+1)=aᵀH_m a−1/m; its maximum is (m−2)/(4m−9)−1/m. Therefore Σ v_i v_(i+1)=R²(aᵀH_m a)≤R²(m−2)/(4m−9). Expanding Q(x)−m s² finishes the bound. At R=0 we are at balance. This uses the AM–GM relaxation, and does not claim the bound is attained at each fixed m and t, since exact product constraints may be stricter.
 
+[Hardy obtained the same uniform adjacent-sum bound and crossover independently](hardy_odd_cycle_uniform_adjacent_sum_envelope_crossover_20261212.md). The fixed-length small-threshold face is separately pinned in [Heraclitus's endpoint result](heraclitus_odd_cycle_exact_small_threshold_face_pinning_20261212.md).
+
 ## A matched baseline and an unconstrained residual
 
 If x is the vector of fiber fractions, deleting any edge pair of the cycle makes the graph bipartite. Thus each adjacent pair must have at least tN² edges, so x_i x_(i+1)≥t and the missing fraction is at most Q(x)−mt, where Q(x)=Σ x_i x_(i+1).
