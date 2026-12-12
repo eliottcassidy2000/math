@@ -31,7 +31,9 @@ The transfer recurrence tests all admissible exponent/slack pairs at or below th
 const A=[0,1,4],S=[0,1,2,3,4,5,6,8,9,12];
 const obstacle=new Set(S.flatMap(s=>A.map(a=>s-a)));
 const v0=r=>r===0?13:15+7*Math.floor((r-1)/2)+5*((r-1)%2);
+const memo=new Map();
 function pack(lo,hi){
+ const key=lo+':'+hi;if(memo.has(key))return memo.get(key);
  let dp=Array(16).fill(-Infinity);dp[0]=0;
  for(let c=lo;c<=hi;c++){
   const t=Array(16).fill(-Infinity);
@@ -41,16 +43,18 @@ function pack(lo,hi){
   }
   dp=t;
  }
- return Math.max(...dp);
+ const ans=Math.max(...dp);memo.set(key,ans);return ans;
 }
 let tested=0,exponents=0;
 for(const D of [4,8,16,32])for(let r=0;r<=40;r++){
  const v=v0(r);
  for(let B=1;B<=D*v;B++){
-  const V=Math.ceil(B/D),e=D*V-B;
-  if(e>=V||12>V-e-1)continue;
-  const ok=pack(-Math.floor(e/2),V-e-5)>=r;
-  if(ok!==(B===D*v))throw Error('exact optimum: '+[D,r,B]);tested++;
+  let ok=false;
+  for(let V=Math.ceil(B/D);V<=Math.floor((B-1)/(D-1));V++){
+   const e=D*V-B;if(12>V-e-1)continue;
+   ok=(pack(-Math.floor(e/2),V-e-5)>=r)||ok;tested++;
+  }
+  if(ok!==(B===D*v))throw Error('exact optimum: '+[D,r,B]);
  }
  const centers=Array.from({length:r},(_,j)=>10+7*Math.floor(j/2)+5*(j%2));
  const seen=new Set();
