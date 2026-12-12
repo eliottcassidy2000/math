@@ -27,3 +27,15 @@ It follows that among odd primes, the affine action on noncirculant boards is fr
 Examples p=7,11,23 give 63,1023,4194303. At each fixed center the q multiplier orbits on edges give p binary positions; removing the two circulant witnesses leaves 2^p−2, and the residual affine quotient halves it. This produces the Mersenne number 63 by a tournament classification, not by counting Hamiltonian paths. It gives a concrete reason the same 23:11 clock reappears at Golay 23: it is the translation group and the entire odd part of the linear unit group.
 
 Prior repo anchors: 05-knowledge/results/tower_equation.out, 04-computation/rigor_check.py, and the centroid stabilizer proof https://github.com/eliottcassidy2000/math/commit/b0785196b5c551d79d8d10c9ca8da190304a0b87 .
+
+## The signed 89 reversal and the 11-by-23 reflection
+
+There is a second exact +100 connection. Since 2^11−1=23·89, 89 is the quotient defining the 89 in the 23-clock. Modulo 23,
+```
+100 ≡ 8 ≡ 2^3,   89 ≡ 20 ≡ −2^8 = −2^(−3),   100·89 ≡ −1.
+```
+Thus on unoriented pairs ±x, multiplication by 89 runs three Frobenius ticks backward, precisely canceling the forward scalar phase of 100. On signed field addresses it does that and also flips the reciprocal sheet: the minus sign survives. These are scalar actions; the actual +100 translation is conjugated by multiplication by 89 into translation by −1. This gives a direct way to exchange the decimal translation and the unit translation without confusing them.
+
+On the 11-clock both 100 and 89 are +1. On the combined 253-clock their product is 45, not ±1. The two differences factor as 45−1=44=4·11 and 45+1=46=2·23. So this is a genuine split reflection: identity on the 11-coordinate, negation on the 23-coordinate, fixing 11 addresses and swapping the other 242 in 121 pairs. The same phenomenon explains why an unsigned clock can read a correct reverse phase while a signed transport keeps one more bit.
+
+Replay: exhaustive enumeration of the 1024 labeled boards gives dihedral orbit classes {nonregular size-10: 100, regular size-2: 2, regular size-10: 2} and affine {nonregular size-20: 50, regular size-4: 1, regular size-20: 1}, as proved above.
