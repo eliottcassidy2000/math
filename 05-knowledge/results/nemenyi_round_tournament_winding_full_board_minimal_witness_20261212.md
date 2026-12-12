@@ -1,6 +1,6 @@
 # Marked round tournaments can need the entire board as a winding witness
 
-**Proved.** At every even order \(n\ge4\) there are two fixed-label locally transitive tournaments such that their intrinsic flip distance exceeds Hamming distance by two, but *every proper induced comparison* has intrinsic distance equal to Hamming distance. The disagreement graph is exactly the complement of the \(n\)-cycle. Thus both the disagreement-chord count and the clique-number bound in [the short-witness theorem](https://github.com/eliottcassidy2000/math/commit/2823bafd50b5f8d69c707d0418498f0ac2350b6b) can be exact in the physical tournament class; there is no universal reconstruction from bounded-size induced marked cards. This does not assert the same gap after forgetting labels.
+**Proved.** At every even order \(n\ge4\) there are two fixed-label locally transitive tournaments such that their intrinsic flip distance exceeds Hamming distance by two, but *every proper induced comparison* has intrinsic distance equal to Hamming distance. The disagreement graph is exactly the complement of the \(n\)-cycle. Thus the disagreement-chord count (and the clique-number bound up to one) in [the short-witness theorem](https://github.com/eliottcassidy2000/math/commit/2823bafd50b5f8d69c707d0418498f0ac2350b6b) is sharp in the physical tournament class; there is no universal reconstruction from bounded-size induced marked cards. This does not assert the same gap after forgetting labels.
 
 ## Two alternating projective orders
 
