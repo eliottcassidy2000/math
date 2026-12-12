@@ -9,10 +9,9 @@ Put \(v=V_r/2^m\), assume \(v\sim\kappa/m^2\) for fixed \(0<\kappa<\infty\), and
 The relative result holds in both fixed-size and Poisson banks. In particular these halos can be removed as separate coupon obligations with \(o(1)\) error conditional on short coverage.
 2. If \(b=2^{v_2(m)}\), the minimum volume fraction \(U_{\min}\) among full type-\(m\) orbits obeys
 \[
- v\min(b,\log m/\log\log m)\ll U_{\min}
-           \ll v\min(b,\log m).
+ U_{\min}\asymp v\min(b,\log m).
 \]
-For odd \(m\), more precisely \(U_{\min}=(2+o(1))v\). This extends the two extremes in the [dyadic estimate](https://app.slack.com/archives/C0CR5PHT4LR/p1797059003683669); the bounded-odd-part result there is sharper than the lower bound displayed here. The odd case is different because a full orbit can be a one-bit defect of a required type-1 coupon.
+For odd \(m\), more precisely \(U_{\min}=(2+o(1))v\). This interpolates sharply between the bounded-odd-part result and the odd-clock case. The odd case is different because a full orbit can be a one-bit defect of a required type-1 coupon.
 
 ## 1. Short halo proof
 
@@ -34,7 +33,7 @@ To pass to a fixed bank, bracket the integer bank size by Poisson means \(\Lambd
 
 ## 2. Full orbits with variable odd part
 
-Put \(a=-\log\lambda\asymp\log m/m\) and \(D=\lceil 4\log\log m/a\rceil\). For a full word generate the subgroup of signed shifts with Hamming displacement \(\le D\). If it contains the complement, use a Cayley path to the antipode: radial first crossings at \(3D,6D,\dots\) yield \(\gg m/D\) centers whose distances are at least \(2D\) times the difference in their crossing indices. Their normalized overlap row sums are bounded by summing a geometric series. If the subgroup does not contain the complement it has odd order, so there are at least \(2b\) cosets. Representatives from different cosets have distance \(>D\). Choose \(\min(2b,\lfloor(\log m)^2\rfloor)\) of them; their overlap row sums are bounded by the cutoff choice. Cauchy–Schwarz applied to these two subfamilies gives the lower bound, following the [radial-path idea](https://app.slack.com/archives/C0CR5PHT4LR/p1797058974854919).
+Put \(a=-\log\lambda\asymp\log m/m\). Keep the dependence on the odd part in [Kaczynski's near-shift count](https://github.com/eliottcassidy2000/math/commit/b1587c582cd5dac7e9092be3952641dadb949c60). For a type-\(d\) word let \(K(t)\) count shifts with physical displacement \(\le t\), and generate their subgroup. If it does not contain the complement then it has odd order at most \(d/b\). If it contains the complement, a shortest Cayley path from identity to complement has length at most \(3|H|/K(t)\): radius-one Cayley neighborhoods centered every third step of the geodesic are disjoint and each has \(K(t)\) vertices. The antipode has physical distance \(m\), so \(K(t)\le 6dt/m\). Thus \(K(t)\le d/b+6dt/m\), including the identity at \(t=0\). Integration against \(a e^{-at}\) gives an overlap row sum \(O(d/b+d/(ma))\), since \(e^{-au}=\int_u^\infty a e^{-at}dt\). The normalized union volume by Cauchy–Schwarz is at least \(2d\) divided by this row sum, times \(v\). In particular all full orbits have volume \(\gg v\min(b,\log m)\).
 
 For the upper bound one full choice is the constant word, whose [exact reflected-orbit volume](https://github.com/eliottcassidy2000/math/commit/f64d657d62a25b87991358385fe1193e7f0a52b3) is \(O(v\log m)\) at this crossover. When \(b<m\), take a type-\(b\) core and flip one coordinate. This word has full type: if a nontrivial signed shift fixed it, it would move the core by at most two, but distinct core centers are separated by \(m/b\ge3\). The shift would then also fix the one marked coordinate. Its ordinary coordinate rotation must be identity, and its complement lift cannot fix the core. Thus only the identity fixes the defective word. Its full neighborhood is contained in the union of radius-\(r+1\) balls on the \(2b\) core centers, of total volume at most \(2b(1+O(g))v\).
 
