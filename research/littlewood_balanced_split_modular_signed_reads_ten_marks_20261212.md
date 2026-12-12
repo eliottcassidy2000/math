@@ -36,3 +36,36 @@ For \(y\ge\beta/2\) the difference is the concave quadratic
 At the two endpoints \(y=\beta/2,\beta\), its values are \((1-\beta)/2\) and \((1-\beta-\beta^2)/2\), both positive. Thus (1) cannot hold.
 
 With no wrong wraps and \(m<3q\), the target coefficient is \(\pm q\), so there is an exact inverse up to sign. At \(k=5\), a putative decoder below 41 reads has odd cost at most 39, and \(40<16\varphi^2\). The exact Pell lower bound therefore applies, and the exact inverse attains 41 modulo 32. The argument likewise agrees with the [17-read modular optimum on eight marks](https://github.com/eliottcassidy2000/each-problem/commit/03812171dfb77902212d871df83b54aaf9183048).
+
+
+## Twelve marks: lower bound 91
+
+At $k=6$ the exact integer inverse costs 99. A second moment strengthens the modular lower bound to **91**. The interval 91–99 is not closed by this argument.
+
+If $\lambda>q$, every positive matching position has multiplicity at most $a$. Otherwise all wrapped splits would need to cross that matching (a missed one would have more than $a$ misses), but a matching crosses just $q$ splits in all. For every wrapped split count the ordered pairs of distinct positive occurrences crossing it. At least $2q(2q-1)$ such pairs exist. Distinct matching positions can be counted at most $q/2$ times and equal positions at most $q$ times. Therefore
+\[
+  \lambda(2q)(2q-1)\le(q/2)\bigl(p(p-1)+\sum_i m_i(m_i-1)\bigr).
+\]
+Separate positions into the two target-crossing groups. Subject to a cap $a>0$ and total $r$, the sum of $m_i(m_i-1)$ within a group is at most $\lfloor r/a\rfloor a(a-1)+(r\bmod a)((r\bmod a)-1)$: moving one unit from a smaller nonempty bin to a larger uncapped bin cannot decrease the sum. This is an exact second independent necessary condition when $\lambda>q$.
+
+The small enumeration below finds no wrap of cost at most 89. A putative decoder in that range can always be globally signed so $p\ge64$; then $m<96$ forces target coefficient $32$ and negative wraps cannot occur. The oddness of the cost was shown above.
+
+```python
+q=32
+def cap_sum(r,a):
+    z=r%a
+    return (r-z)*(a-1)+z*(z-1)
+for m in range(2*q+1,90,2):
+    for p in range(2*q,m+1):
+        n=m-p
+        a=p-2*q
+        L=(p-n-1)//2
+        for n0 in range(n+1):
+            p0=q+n0
+            p1=p-p0
+            if min(p0,p1)*(L-q//2)>a*L:
+                continue
+            if L>q and (a==0 or L*2*q*(2*q-1)>(q//2)*(p*(p-1)+cap_sum(p0,a)+cap_sum(p1,a))):
+                continue
+            raise AssertionError((m,p,n0))
+```
