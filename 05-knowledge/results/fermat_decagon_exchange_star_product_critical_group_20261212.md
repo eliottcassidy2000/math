@@ -8,6 +8,8 @@ Write C_n for the cyclic group of order n. For k≥2 the exact group in invarian
      
 For example the nine-fill graph has C_8 ⊕ C_24, not merely tree count 192. At k=4 it is C_2^4 ⊕ C_12^5 ⊕ C_60. Every marked twist with the same number of arms has this same group; the group of the unmarked exchange graph cannot recover the entrance bipartition.
 
+[Hadamard independently obtained the equal-star group](https://github.com/eliottcassidy2000/math/commit/3ceed9d95f703ccb823d6740eb1c0d48979b0b1a) and also computed the budget-five rook graph. The unequal-star collision rule below is the extension of that overlap.
+
 ## Rectangular theorem
 
 For k,l≥2 put A=k+2, B=l+2, T=k+l+2, and
@@ -19,7 +21,7 @@ The direct-product decomposition (not necessarily sorted invariant factors) is
     C_2^((k−2)(l−2)) ⊕ C_(2A)^(l−2) ⊕ C_(2B)^(k−2)
        ⊕ C_g ⊕ C_(2ABT/g).
      
-If g=1 omit that factor. This describes an abstract asymmetric payer chart; the equal case is what Cauchy's physical construction establishes. The bonus factor of 2 in g is a collision precisely when the two valuations agree, rather than a universal factor of twice their gcd.
+The exponent is 2ABT/g: both 2A and 2B divide it (the bonus 2 occurs only when T is even), and g divides it by the Smith presentation. For S_2 □ S_3 this gives C_8 ⊕ C_280, even though the nonzero eigenvalues have least common multiple 420; in particular eigenvalue 3 does not force 3-torsion. If g=1 omit that factor. This describes an abstract asymmetric payer chart; the equal case is what Cauchy's physical construction establishes. The bonus factor of 2 in g is a collision precisely when the two valuations agree, rather than a universal factor of twice their gcd.
 
 ## Integral leaf split
 
@@ -27,7 +29,7 @@ Use column Laplacians. Leaf-sum zero vectors form a primitive free subgroup of r
      
     Lu=0,  Lf=−u+(k+1)f+v,  Lv=v.
      
-Write M_a for this 3×3 block with a=k+1. Thus L is integrally similar to M_a ⊕ I_(k−2), with no division by k. The Cartesian-product Laplacian is a tensor sum. Its blocks are scalar 2 repeated (k−2)(l−2), 3×3 blocks M_a+I repeated l−2 and M_b+I repeated k−2, and the 9×9 core M_a⊗I+I⊗M_b, with b=l+1. Each M_a+I has determinant 2(a+1), and a unit 2×2 minor by the opposite unit coefficients in the f column, so its only nonunit cyclic factor is C_(2(a+1)). Explicitly in basis (u,f,v) take rows u,v and columns f,v, whose determinant is −2; rows u,f and columns u,f have determinant a+1. To get a unit minor without parity assumptions one may instead use the original basis (center,f,v), where M_a has columns (k,−k,−1), (−1,1,0), (0,0,1). Rows center,v and columns center,f of M_a+I then have determinant −1.
+Write M_a for this 3×3 block with a=k+1. Thus L is integrally similar to M_a ⊕ I_(k−2), with no division by k. The Cartesian-product Laplacian is a tensor sum. Its blocks are scalar 2 repeated (k−2)(l−2), 3×3 blocks M_a+I repeated l−2 and M_b+I repeated k−2, and the 9×9 core M_a⊗I+I⊗M_b, with b=l+1. Each M_a+I has determinant 2(a+1). In the original basis (center,f,v), M_a has columns (k,−k,−1), (−1,1,0), (0,0,1), so rows center,v and columns center,f of M_a+I have determinant −1. Thus its only nonunit cyclic factor is C_(2(a+1)).
 
 ## Universal three-cell presentation of the core
 
