@@ -1,0 +1,178 @@
+# Rooted local limits of bounded-sum sets are exactly compatible finite-tile mixtures
+
+2026-12-12. This extends [Euler's local half-cap](https://app.slack.com/archives/C0CR5PHT4LR/p1797039850052119), [Parmenides's two-shift profile](https://app.slack.com/archives/C0CR5PHT4LR/p1797039873873119), and the [simultaneous recurrence criterion](kaczynski_erdos40_tile_recurrence_exact_quarter_budget_20261212.md).
+
+Write \(m(U,V)\) for the largest number of ordered pairs in \(U\times V\)
+having the same sum. Fix an integer \(R\ge1\). From each finite
+\(A_j\subset\mathbb N\) with \(m(A_j,A_j)\le R\) and \(|A_j|\to\infty\),
+sample a point \(x_j\) uniformly and inspect \(A_j-x_j\) in each fixed
+window about 0. The characterization is:
+
+* Every subsequential law is supported on finite sets containing 0.
+* On its translation classes of finite tiles, it roots each class
+  uniformly among its points. Two positive-mass classes \(F,G\), including
+  the case \(F=G\), must satisfy \(2m(F,G)\le R\).
+* Conversely every such mixture occurs as a limit along finite \(A_j\).
+  For finite support the entire limit can be obtained along prefixes
+  of a **single** infinite set of cap \(R\). This last assertion is false
+  for countable support, already for every \(R\ge4\).
+
+In particular this is a local classification without any density
+hypothesis; it is not a solution of Erdős #40.
+
+## 1. Mass transport rules out every infinite rooted pattern
+
+The ambient space is the compact product of zero-one coordinates indexed
+by \(\mathbb Z\), with the coordinate at 0 fixed to 1. A finite empirical
+law satisfies the point-rooted mass-transport identity: for every
+nonnegative rule \(T(C,x,y)\) on pairs of points of \(C\), unchanged
+under translating all three inputs together,
+\[
+ \mathbb E\!\sum_{y\in C}T(C,0,y)
+ =\mathbb E\!\sum_{x\in C}T(C,x,0).
+\]
+For each fixed displacement, swap the two points in the finite empirical
+sum. The identity passes to a local limit for clopen cylinder rules, then
+for all Borel rules at that displacement by equality of the associated
+finite measures, and finally for all displacements by monotone convergence.
+The cap \(R\) is inherited by the limit: failure has a finite witness.
+
+An infinite configuration \(C\) of cap \(R\) has an actual maximum
+representation number \(k\in\{1,\ldots,R\}\). A finite subset can
+witness \(k\). In a fixed enumeration of normalized finite integer
+sets, choose the first witness shape \(Q\) that occurs in \(C\)
+and has \(m(Q,Q)=k\). It has only finitely many translates in \(C\):
+two disjoint copies would give \(2k>k\) representations; all copies
+must therefore intersect any chosen one. In particular the least
+occurrence anchor \(a(C)\) is well defined and belongs to \(C\).
+It translates along with \(C\). The selected witness and anchor are
+Borel because all the tests involve countably many finite witnesses
+and positions.
+
+On the infinite configurations send one unit from every point to
+\(a(C)\), and send nothing on the finite configurations. Expected
+outgoing mass equals the probability of an infinite configuration.
+Incoming mass is either zero or **infinite**. Since outgoing mass
+is bounded by 1, the only possibility is zero expected incoming mass,
+hence zero probability of infinitude. On a finite class the same
+identity, transferring the mass between any two distinct root
+choices, says all root choices have equal weight.
+
+## 2. The exact compatibility condition and converse
+
+If a finite normalized \(F\) has positive mass, the finite sets
+\(A_j\) have \(\gg_F |A_j|\) copies of \(F\) for all sufficiently
+large \(j\) along the convergent subsequence: the finite cylinder
+requiring its points at the stated offsets has at least the positive
+mass of the law rooted at \(\min F\). The same argument applies to
+\(G\). If \(2m(F,G)>R\), fix any copy of \(G\). At most \(|F||G|\)
+copies of \(F\) hit it. One of the remaining copies yields the
+forbidden \(2m(F,G)\) ordered cross-representations. This works for
+\(F=G\) as well.
+
+Conversely, for a finite list of compatible normalized tiles take
+many copies at the outer addresses \(M3^i\), with \(M\) larger than
+twice the maximum diameter and larger than the desired separation
+radius. The outer unordered sums are distinct; inside a cross band
+the cap is \(2m(F,G)\), inside a diagonal band at most \(m(F,F)\).
+For desired rooted weights \(\lambda_F\) prescribe copy frequencies
+proportional to \(\lambda_F/|F|\). For countable support truncate the
+probability distribution to finite lists, make the retained weights
+accurate by integer copy counts, and let both the radius and the
+number of copied points grow. This proves the full finite-array
+converse. For finite support one common \(M\) and an infinite
+sequence of types with the prescribed frequencies suffice, because
+the gaps between outer addresses go to infinity and a prefix can
+truncate at most one bounded tile.
+
+The argument also applies when one initially roots in a prefix of
+an infinite \(A\) but sees all of \(A-x_j\): at radius \(L\) the
+prefix removes only from roots at distance \(L\) or less from its
+endpoint, at most \(L+1\) possible root positions.
+
+## 3. A countably supported law no single infinite set realizes
+
+Let \(R\ge4\) and \(m=\lfloor R/2\rfloor+1\), so \(m\ge3\).
+Take all normalized \(m\)-point tiles whose first consecutive
+gap is strictly smaller than their last. Give every such tile
+positive probability and root uniformly within it.
+
+They are mutually compatible: \(m\) cross representations would
+require one whole tile to be a translated reflection of the other,
+and reflection exchanges first and last gaps. Thus cross peaks
+are at most \(m-1=\lfloor R/2\rfloor\), including self peaks.
+The law is realized by finite arrays as above.
+
+Suppose one infinite \(A\) realized it, even along a subsequence of
+prefixes. Each positively weighted tile must occur unboundedly far
+out in \(A\). Fix one such tile and one early point of \(A\); take
+the last \(m-1\) points of a far-out copy together with that early
+point. These \(m\) points form a left-heavy tile \(G\), with first
+gap bigger than last. Its reflected shape \(F\) is among the listed
+right-heavy types. But \(2m(F,G)=2m>R\), so the single occurrence
+of \(G\) forbids all but finitely many occurrences of \(F\).
+Contradiction. Thus pairwise compatibility is the complete local
+law for arrays, but a fixed global set must also be compatible with
+finite patterns it sees only once.
+
+## 4. Exact finite algorithm for every fixed shift bank
+
+Given a nonempty finite bank of positive shifts \(S\), let \(M=\max S\)
+and \(H=\lfloor R/2\rfloor\). On each tile connect two vertices when
+their absolute difference is in \(S\). If a connected component \(D\)
+has \(b\) vertices, its diameter is at most \((b-1)M\) by a spanning tree.
+The internal cap \(H\) gives
+\[
+             b^2\le H(2(b-1)M+1),\qquad b\le 2HM .
+\]
+Break all the tiles in the law into these components, weighting a
+component by its fraction of the points of its original tile. This
+preserves every overlap coordinate, since no observed edge crosses
+components. It also preserves compatibility: the pairwise cross
+peaks of any two subtiles are no larger than those of their owners,
+even when the owners were the same tile.
+
+Enumerate the finitely many normalized connected tiles satisfying the
+bound and \(m(D,D)\le H\). Associate the vector with coordinates
+\(|\{x\in D:x+t\in D\}|/|D|\), \(t\in S\), to each such tile.
+Join two types when \(m(D,D')\le H\). The exact region of limiting
+overlap vectors is the **union of the convex hulls of the vectors
+on cliques of this finite graph**, not a claim that every convex
+combination of individually legal vectors works. Necessity follows
+from the preceding decomposition and compactness; sufficiency uses
+the single-infinite-set construction for finite support. Thus every
+finite group of these observables has the same possible limits for
+a single infinite set as for finite arrays, even though the full
+rooted law does not.
+
+## 5. A sufficient condition for countable gluing into one set
+
+[Shannon's gap-band construction](https://github.com/eliottcassidy2000/math/commit/2fc95f6ac3eb9b3dfc791cb35a83eb408623971c)
+extends from geometric bands to an arbitrary non-syndetic difference
+bank. Let
+\[
+   \Delta=\bigcup_{F:\lambda_F>0}\{|f-f'|: f,f'\in F,\ f\ne f'\}.
+\]
+If the complement of \(\Delta\) contains arbitrarily long integer
+intervals, every compatible countably supported law above is realized
+along a subsequence of prefixes of one infinite set.
+
+Maintain the additional invariant that every distance between
+points of different copies is outside \(\Delta\). With finite
+previous set \(A_0\) and next tile \(F\), all new inter-copy
+distances have the form \(b+f-a\), where \(a\in A_0, f\in F\)
+and \(b\) is the new address. The offsets \(f-a\) occupy a fixed
+bounded interval. Translate this interval arbitrarily far out
+into one hole of \(\Delta\). Choose it far enough that the old,
+once-new and twice-new sum ranges are disjoint, and far enough
+to meet a prescribed separation radius. In the once-new range,
+two representations using different old copies would equate an
+inter-copy distance with a difference internal to \(F\), which
+is forbidden. Each once-new sum thus uses only one old copy
+and has at most \(2m(F,G)\le R\) representations. The other two
+ranges satisfy the cap as well. Repeat with larger finite
+truncations of the law, at each stage dominating the total number
+of earlier points and separating by the new stage radius.
+Stage-end prefixes converge to the target. The obstruction in
+part 3 is not subject to this criterion: its difference bank
+contains every positive integer.
