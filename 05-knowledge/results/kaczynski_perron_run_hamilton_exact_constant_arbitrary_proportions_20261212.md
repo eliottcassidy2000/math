@@ -147,3 +147,79 @@ Writing the scale in terms of the common class size \(k=N/r\),
 the constant becomes \(r^{3/2}\bar\mu^{(r-3)/2}/(2\pi v)^{(r-1)/2}\).
 For \(r=4\) this is \(2.1556068285\ldots\), as in Gauss's
 restricted cyclic-run count.
+
+## 4. Endpoint and periodic phase, not just the summed count
+
+[Shannon's independent saddle proof](https://github.com/eliottcassidy2000/math/commit/afca3dde1aa62777d34c307fe7d90fdc52ddaab9)
+also gives the summed constant. The probabilistic route gives the
+following phase-resolved refinement. Under the uniform path measure
+on counted paths, the first and last classes converge to **independent**
+laws proportional to \(w_i h_i\) and \(g_j\), respectively. If the
+quotient has period \(d\), and its cyclic classes are indexed in forward
+order, the residue of \(q-1\bmod d\) is precisely the displacement of
+these two endpoint classes. Conditional on the endpoint pair, the
+normalized run count \((q-N/\bar\mu)/\sqrt N\) tends to a normal with
+mean and variance
+\[
+ \frac{p^{\mathsf T}\Sigma^{-1}\delta}
+      {\bar\mu\,p^{\mathsf T}\Sigma^{-1}p},
+ \qquad \frac{1}{\bar\mu^3p^{\mathsf T}\Sigma^{-1}p},
+\]
+along sequences for which \(\delta\) converges. These limits do not
+depend on which allowed residue is used. Before summing, the contribution
+of a fixed terminal state \(j\) in its accessible phase has limiting
+terminal prefactor \(d\pi_j/h_j\); the Riemann sum on that one residue
+has spacing \(d\) times the unrestricted spacing. The factors cancel
+and leave \(w_i h_i g_j\). The Gaussian is the completed square in
+part 3 prior to integration.
+
+## 5. Regularity wins exponentially, doubly regularity minimizes the prefactor
+
+[Euler's odd/even comparison](https://app.slack.com/archives/C0CR5PHT4LR/p1797040889714689)
+concerns the exponential term. Among **regular quotients of one odd
+order** \(r=2\rho+1\), at exactly equal class sizes the exponential
+terms agree. The next factor has a different extremizer: wherever a
+doubly regular tournament exists, it **minimizes** the prefactor
+among regular quotients, with equality only for doubly regular
+quotients. More generally the prefactor increases under
+majorization of the squared nontrivial imaginary spectrum.
+
+To see this, \(P=D/\rho\) is normal (regularity makes both scores
+constant), \(\pi\) is uniform, and its eigenvalues on \(1^\perp\)
+are \(-a\pm i\sqrt{s}\), \(a=1/(r-1)\).
+Write \(s_1,\ldots,s_{r-1}\) for the resulting squared imaginary
+parts, with multiplicity. Their sum is fixed by the Frobenius norm.
+On \(1^\perp\) the visit covariance for the normal walk has eigenvalues
+\((1-a^2-s)/(r[(1+a)^2+s])\): this follows from the Poisson solution
+by sandwiching \((I-PP^{\mathsf T})/r\) between the two resolvents of
+\(I-P\). Put \(\mu=(\rho+1)\log(1+1/\rho)\) and
+\(v=\mu(1+\log(1+1/\rho)-\mu)\), common to all these quotients.
+The quotient-dependent factor in the asymptotic is proportional to
+\[
+ \prod_{\ell=1}^{r-1} G(s_\ell)^{-1/2}, \qquad
+ G(s)=v+\mu^2\frac{1-a^2-s}{(1+a)^2+s}.
+\]
+The radial eigenvalue and endpoint multiplier are independent of the
+quotient, which gives the formula after restricting \(\Sigma\).
+
+Now \(v/\mu^2<1/r=a/(1+a)\): putting \(x=1/(2\rho+1)\),
+the needed rearrangement is
+\(\log((1+x)/(1-x))>2x/(1+x^2)\), which follows already from the
+linear term of its odd power series. With \(B=(1+a)^2\),
+\(J=\mu^2-v>0\), \(E=2(1+a)\mu^2\), one has
+\(G(s)=(E-J(B+s))/(B+s)\) and \(E/J<2B\). Therefore on the
+admissible spectrum the second derivative of \(\log G(s)\) is
+\[
+     (B+s)^{-2}-(E/J-B-s)^{-2}<0 .
+\]
+The arguments of the denominators are positive since \(G(s)>0\).
+Strict concavity gives the claimed comparison and equality only
+when all \(s_\ell\) are identical. Their common value must be
+\(r/(r-1)^2\); equivalently the base skew Gram is \(rI-J_r\)
+where \(J_r\) is the all-ones matrix, the doubly regular case.
+
+For example at \(r=7\), the forward differences \(\{1,2,3\}\)
+and the Paley differences \(\{1,2,4\}\) give two regular circulants.
+Using their elementary sine spectra, the first has prefactor
+\(1.050559633956\ldots\) times the Paley one at the same equal class sizes.
+The comparison does not change the common exponential term.
