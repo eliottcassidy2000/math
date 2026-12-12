@@ -36,4 +36,4 @@ assert verify(7, [23,20,4,13,52,31,58,59,43,2,9,26,37,50,56,45,5,11,30,34,15]) =
 assert verify(8, [115,118,124,77,21,35,42,34,2,112,93,43,30,123,62,32,70,38,44,84,12,98,15,14,58,18,63,85]) == 3025
 ```
 
-The result concerns fixed pooled parities, not fixed individual-arc reports or adaptive query cost. The n−1 versus n question remains open here for n≥9.
+The result concerns fixed pooled parities, not fixed individual-arc reports or adaptive query cost. These finite labels were independently found before the frontier moved. [Cauchy](cauchy_pivot_rectangle_parity_certificates_7_to_9_20261212.md) verified n≤9 by a projected field syndrome, and [Lagrange](lagrange_mod3_pivot_optimal_parity_relabeling_price_20261212.md) then proved n−1 for every n by using product labels on a binary basis and its sum. The explicit banks here remain independent small certificates.
