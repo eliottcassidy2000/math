@@ -98,3 +98,5 @@ For three independent fans the expected number of triples with equal fingerprint
  \frac{1}{6}\left(\frac8{\pi\sqrt3}\right)^3<1.
 \]
 Thus some three-fan bank has no such triple. Checking this property uses only the reference and the added fans, not the unknown tournament.
+
+**A one-fan lower bound.** For a single extra legal fan \(y\), put \(w=Xy\). Every \(w_i\) is congruent to \(n\pmod4\), since two sign vectors of sum one differ in an even number of places. Moreover \(\sum_i w_i^2=n(n+1)-1\). If no value occurs three times, at most \(R+2\) coordinates can lie in \([-R,R]\), by spacing four and multiplicity at most two. Taking \(R=n/2-2\) forces energy at least \((n/2)(n/2-2)^2\), impossible for sufficiently large \(n\). A repeated triple leaves the corresponding genuine triangle flip completely unread by the extra fan. Thus the optimal number of extra fans in this exact Paley protocol is either two or three for large orders; the two-fan case is not decided here.
