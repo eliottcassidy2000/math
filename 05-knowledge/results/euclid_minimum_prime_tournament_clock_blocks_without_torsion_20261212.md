@@ -8,7 +8,7 @@ The minimum per side is
 ```
 min_r (p^3 + p^2(r+1)t(r) + pr)/2.
 ```
-The minimizing pair is unique up to exchange, and the answer is p³+O(p^(5/2)). At p=3,5,7,11 the sizes are 60,240,546,1892, versus 60,240,616,2112 when additionally matching torsion orders. At 7 the extremizers have multiplicities (14,6,10,0) and (0,29,0,1) at lengths 1,7,49,343. If each clock must have no fixed points, multiply the optimum by p and shift all lengths by one p-adic level.
+The minimizing pair is unique up to exchange, and the answer is p³+O(p^(5/2)). At p=3,5,7,11 the sizes are 60,240,546,1892, versus 60,240,616,2244 when additionally matching torsion orders. At 7 the extremizers have multiplicities (14,6,10,0) and (0,29,0,1) at lengths 1,7,49,343. If each clock must have no fixed points, multiply the optimum by p and shift all lengths by one p-adic level.
 
 ## Reduction to a two-variable lattice
 
