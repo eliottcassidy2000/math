@@ -43,3 +43,29 @@ ok(24*(400*16-600*9)*108===125*144*9*16,"slope");
 ok(150-125===25&&324+25===349&&216+125===341,"transfer coefficients");
 // Wrong model: independent per-edge omission would give G3(15/43), not the fan expectation.
 ok((43+90)*86!==25*9*43&&15*3>43,"actual mixture is not a constant-rate model");```
+
+## Explicit numerical consequence using Euclid's edit theorem
+
+[Euclid's effective Ferrers argument](https://github.com/eliottcassidy2000/math/blob/6caab4b381b25d5b8961d30e53cb1970e2498a46/05-knowledge/results/euclid_erdos592_explicit_capacity_gap_quantitative_ferrers_stability_20261212.md) provides the missing estimate. Plugging its actual small-error branch into the overlap inequality gives the stronger explicit upper bound
+```
+full Darby capacity ≤ 28/43 − 4.16 × 10^(−27).
+```
+This refines the conservative 10^(−31) constant in that note. Neither constant estimates the true gap or supplies a practical finite witness size.
+
+For either ordinary chart let D=h−(11/18)m+1/6 be the supporting-line slack. The ordinary spoke and allowed-link retentions S,L satisfy 50S+36L=56−36 E D, so E D≤(43/18)δ. In Euclid's proof on seeds with t=D^(1/3)<1/(4·10^6), the final estimate before its simplification is 8(D+162000t)≤1.3·10^6 t. On other seeds use distance at most 1; their mass is at most (4·10^6)^3 E D by Markov. The mean L¹ distance of each chart is therefore bounded by
+```
+η = 1.3·10^6 ((43/18)δ)^(1/3) + (4·10^6)^3(43/18)δ
+```
+using Jensen on the small-seed branch. At δ=416/10^29 the cube-root term before multiplication is <215/10^11. Exact integer arithmetic below checks (349δ+449η)/108<1/86, contradicting the overlap inequality. Compactness and synchronized thinning therefore imply a finite actual nested diagram already fails the asserted coverage. This is a bound for random triangle-free edge retention, not a resolution of Erdős #592.
+
+```js
+const dn=416n, dd=10n**29n, tn=215n, td=10n**11n;
+const en=43n*dn, ed=18n*dd; // maximum E D
+const ok=(v,s)=>{if(!v)throw Error(s)};
+ok(tn**3n*ed>en*td**3n,"cube root bound");
+ok(8n*(162000n+1n)<1300000n,"small-seed edit bound");
+const L=td*ed*dd;
+const etaNum=1300000n*tn*(L/td)+4000000n**3n*en*(L/ed);
+const rhsNum=349n*dn*(L/dd)+449n*etaNum;
+ok(86n*rhsNum<108n*L,"final explicit gap");
+```
