@@ -25,6 +25,8 @@ For d=13, depth phases up to sign are:
 
 The three ternary phases belong to the six dyadic phases and have exactly the same heat function when their mark agrees. One nested combinatorial tower therefore carries different local orders and a common comparison frame computed by the residue label. In particular its unmarked growth does not assign a single local period.
 
+**Same-size comparison.** At d=13, all 6×3=18 pairs of local phases actually occur along subsequences sampled at the *same* old size and the same critical time. Prescribe r=a+6i and s=b+3j. Since (6 log 2)/(3 log 3) is irrational, density of its multiples modulo 1 gives i,j→∞ with r log 2−s log 3→0. Pick n the nearest available odd size to t·2^(2r); then also n/3^(2s)→t. Apply the two heat limits. This constructs all phase pairs, with only three diagonal residue matches when t is large enough that phase values separate. The distinction is not an artifact of sampling different boards at each prime.
+
 For p=2 an alternative construction for arbitrary period L≥3 uses d=2^L−1: 2^L≡1 and neither 2^j−1 nor 2^j+1 is divisible by d for 0<j<L. L=1 and 2 use d=3 and 5 respectively. This agrees with Lagrange’s alternative choice d=2^L+1.
 
 ## At the prime of a prime-power mark
