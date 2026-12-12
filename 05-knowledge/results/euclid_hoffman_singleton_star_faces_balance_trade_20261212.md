@@ -3,7 +3,7 @@
 Let the unsigned Hoffman–Singleton triangle charts have two 175-state parity halves and 175 physical edges as in [the matching replay](https://github.com/eliottcassidy2000/math/commit/82b49d080950e5c1865a4bd7627a10fc75e37a8d). For any fixed physical vertex u, allow edge-chart support only on edges incident to u.
 
 1. Every point in the actual nonnegative rational cone on this star has a **unique** rational realization. For integer targets that realization is integral. This applies to all seven edges of the star simultaneously, extending [the single-edge normality observation](https://app.slack.com/archives/C0CR5PHT4LR/p1797068847102479).
-2. The 23 rational balance tests alone first fail on these star-supported targets at mass **three**. The example below is outside the nonnegative rational cone, so it is not a semigroup hole of the kind in [Fermat's mass-14 face](https://github.com/eliottcassidy2000/math/commit/ce9578da7040019290bab241486ce1582551f323). A balanced nonnegative counterexample can even use just two adjacent physical edges (a mass-six witness is given).
+2. The 23 rational balance tests alone first fail on these star-supported targets at mass **three**. The example below is outside the nonnegative rational cone, so it is not a semigroup hole of the kind in [Fermat's mass-14 face](https://github.com/eliottcassidy2000/math/commit/ce9578da7040019290bab241486ce1582551f323). A balanced nonnegative counterexample can even use just two adjacent physical edges (where the exact minimum is four).
 
 ## Normality and a centered trade criterion
 
@@ -31,7 +31,9 @@ Number matchings and physical edges by the deterministic enumeration below. All 
 * Center 0, mass 3: left states {0,155,315}, right states {341,52,33}, physical edges {3,5,1} (respectively 0--30, 0--40, 0--4), each with mass one. Transporting the left gives {346,175,256}; its endpoint sum and label histogram agree with the right, but its state support is disjoint from the desired one.
 * Center 0, mass 6: left states {51,329,102,122,347,349}, right states {16,308,125,105,331,319}, edges 0 and 1 (0--1 and 0--4), both with mass three. Transporting the left gives {341,153,343,306,173,205}, likewise with matching endpoint data but disjoint support.
 
-Both examples are certified directly against the 50-coordinate balance and their supports admit **no** triangle at all. No minimum mass claim is made for the two-edge restriction.
+Both examples are certified directly against the 50-coordinate balance and their supports admit **no** triangle at all.
+
+**Sharp two-label refinement.** On edges 0 and 1 at center 0, each with requested mass two, use left states {51,329,250,347} and right states {16,308,286,319}. The left partners are {341,153,326,173}; their retained-edge frequencies are 1 and 3, whereas the required right frequencies are 3 and 1. The centered-signature criterion allows this even combined histogram, and the sample fails before positivity: its support contains no triangle. On the lower side the code checks all 2,100 choices of a star, two distinct labels and a parity side, over all mass-three multisets. No centered-signature collision with equal histogram parity occurs. Lower masses pad with a common state, so four is the exact two-adjacent-label minimum.
 
 ## Replay
 
@@ -105,5 +107,49 @@ function verify(u,Left,Right){
 }
 verify(0,[346,175,256],[341,52,33]);
 verify(0,[341,153,343,306,173,205],[16,308,125,105,331,319]);
+
+```
+
+Append the following to the preceding script to check the sharp two-label minimum and the mass-four balance directly.
+```js
+function go(u,edgeL,side,depth){
+ const tag=i=>S[i].find(j=>E[j].includes(u));
+ const L=Q.filter(i=>par[i]===side&&Y[i].includes(u)&&edgeL.includes(tag(i)));
+ const K=L.map(i=>{
+  const [a,b]=E[tag(i)];return Array.from({length:50},(_,j)=>2*+(Y[i].includes(j))-1-2*(+(j===a)+ +(j===b))+ +(H[a].includes(j))+ +(H[b].includes(j))+3)
+    .reduce((a,x,j)=>a+(BigInt(x)<<BigInt(6*j)),0n);});
+ const labels=L.map(i=>1n<<BigInt(edgeL.indexOf(tag(i))));
+ const map=new Map();let found=null;
+ function rec(t,j,z,p,seen){
+  if(found)return;
+  if(!t){const key=(z<<2n)|p;if(map.has(key))found=[map.get(key),seen];else map.set(key,seen);return;}
+  for(let i=j;i<L.length;i++)rec(t-1,i,z+K[i],p^labels[i],seen.concat(L[i]));
+ }
+ rec(depth,0,0n,0n,[]);
+ return found;
+}
+
+let lower=0;
+for(let u=0;u<50;u++){
+ const F=E.flatMap((x,k)=>x.includes(u)?[k]:[]);
+ for(let i=0;i<7;i++)for(let j=i+1;j<7;j++)for(let s=0;s<2;s++){
+  if(go(u,[F[i],F[j]],s,3))throw Error('two-label mass-three collision');
+  lower++;
+ }
+}
+const W=go(0,[0,1],1,4);
+const trace=W.map(R=>R.map(i=>{
+ const f=S[i].find(k=>E[k].includes(0));
+ const x=C.find(q=>q.includes(i)&&q[2]===350+f);
+ return [i,f,x.find(j=>j<350&&j!==i)];
+}));
+console.log({lower,W,trace});
+
+const A4=[51,329,250,347],B4=[16,308,286,319];
+const a4=Array(50).fill(0),b4=Array(50).fill(0);
+for(const i of [...A4,...B4])for(const u of Y[i])a4[u]++;
+for(const f of [0,1])for(const u of E[f])b4[u]+=2;
+for(let u=0;u<50;u++)if(a4[u]!==4+2*b4[u]-H[u].reduce((r,i)=>r+b4[i],0))throw Error('mass-four balance');
+if(C.some(([i,j,k])=>(k===350||k===351)&&(A4.includes(i)&&B4.includes(j)||A4.includes(j)&&B4.includes(i))))throw Error('mass-four triangle');
 
 ```
