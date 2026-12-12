@@ -11,7 +11,7 @@ The exact Smith factors (number of copies in parentheses) are:
 | Labeled derivatives | 4 (1), 8 (9), 24 (24) | 2 (5), 4 (4), 8 (1), 24 (25) |
 | Coefficient only | 1 (4), 2 (6), 4 (16), 12 (8) | 1 (8), 2 (11), 4 (7), 12 (9) |
 
-In both rows the integral lattice of reads is already unchanged when adding the three- or four-path probes. This is stronger than unchanged rational rank: the full-rank row lattice is contained in each enlarged lattice and has the same index (product of Smith factors), hence is equal.
+In both rows the integral lattice of reads is already unchanged when adding the three- or four-path probes. This is stronger than unchanged rational rank. It also follows directly from the 2×2 Cayley–Hamilton identity: write s=tr(XY), d=det(XY), and t_μ=∏ tr((XY)^μ_i). Then s²d=t_(3,1)+t_(2,2)−2t_(4), t_(2,1,1)=t_(3,1)+s²d, and t_(1,1,1,1)=t_(3,1)+3s²d. These are integer combinations before taking any derivatives.
 
 In the labeled read, **every entry is even**, and rank modulo 3 is only 10, even with all outer-path shapes. To recover an arbitrary integer cover array modulo 2^t from the coefficient bank, one must allow data modulo 2^(t+3); at 3 one must allow 3^(t+1). Both are sufficient and necessary by the maximal valuation of a Smith factor (a single hidden input on a maximal-valuation diagonal shows necessity). At primes at least five the two-path read is split injective. These are universal array statements; no claim that arbitrary signed arrays are realized by differences of individual tournaments, or that nonsymmetric gluing probes have the same cost.
 
