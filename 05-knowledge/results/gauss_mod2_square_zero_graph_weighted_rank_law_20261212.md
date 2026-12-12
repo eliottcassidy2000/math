@@ -48,6 +48,12 @@ Proof: the orbit exponential factor becomes 2^(3N²/8−2 sum t_i²). Odd markin
 
 This is a finite-field model for separating an unmarked overlap from the physical mark that must be transported. It supplies no global arithmetic height estimate or absolute shtuka.
 
+## First finite-size correction exposes hidden phases
+
+In the normalization above, write D_h=(1/3) sum_x w(x)4^(−x4). Then the scaled probability is C − 4^(−L)D_h + O(16^(−L)). This follows from P_infinity/P_k = 1−4^(−k)/3+O(16^(−k)) at k=L+x4. The error is summable against w even with the factor 16^(−x4). The missing x4<−L tail is Gaussian, the numerator P_(N/2) contributes only O(4^(−N/2)), and the even exclusion of the zero mark contributes O(2^(−N/2)) times a finite Gaussian moment. The same first correction holds for each unnormalized rank mass, with its corresponding rank factor multiplying w. The even finite rank factors change only at O(16^(−L)) after summation. In scale 2^(−n/4), the subtracted coefficient is 2^((n mod 8)/4)D_h; at n≡0,4 it is approximately 1.097332357 and 1.286898672 respectively, separating those phases even without observing rank.
+
+Concurrent: [Hadamard](https://github.com/eliottcassidy2000/math/commit/f48b75ecafcedb8816942eaeb8fb657ba06e4de3) obtains the same leading exponent and a consecutive-order identity; [Euclid](https://github.com/eliottcassidy2000/math/commit/d4791a34d0c919096e4b7236195cc3800f99c099) independently counts the exact rank fibers, and Parmenides treats the diagonal-only restriction. Here the extra outputs are the explicit limiting rank law and its first finite-size correction.
+
 ## Replay (JavaScript)
 
 Exhaustive rank histogram against every graph through six vertices; independent lattice sum for the displayed limit. Exact six-vertex rank counts are 76, 240, 900.
@@ -99,16 +105,16 @@ for(let n=1;n<=6;n++){
 }
 const P=k=>Array.from({length:k},(_,i)=>1-4**(-i-1)).reduce((a,b)=>a*b,1);
 for(let n=0;n<8;n++){
- const h=n>>1,odd=n%2,H={};let C=0;
+ const h=n>>1,odd=n%2,H={};let C=0,D=0;
  for(let a=14;a>=-14;a--)for(let b=a;b>=-14;b--)for(let c=b;c>=-14;c--){
   let d=h-a-b-c;if(d>c||d< -14)continue;
   const w=2**(-2*[a,b,c,d].reduce((s,x)=>s+(x-h/4)**2,0)
     +(odd?1/8+2*(a-h/4):2*(a+b-h/2)))/(P(a-b)*P(b-c)*P(c-d));
   const q=h-2*(c+d),t=4**(-(odd?a-c:b-c));
   H[q]=(H[q]||0)+w*t;if(t<1)H[q-1]=(H[q-1]||0)+w*(1-t);
-  C+=w;
+  C+=w;D+=w*4**(-d)*2**(n/4)/3;
  }
- console.log(n,C,(H[0]||0)/C);
+ console.log(n,C,(H[0]||0)/C,D);
 }
 
 ```
