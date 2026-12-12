@@ -350,3 +350,6 @@ The [random sorted-score benchmark and actual 5,000-row census](hardy_rule30_sor
 
 ### Signed wedge: precision 76 completed natively
 - Trimmed order 68,669, exact multiplicities through valuation 10: `73,72,71,214,353,768,1447,2922,5693,11284,22163`; residual 23,609. Verified final and ledger; precision 77 (order 69,694) launched. This is a finite bridge value.
+
+### Mixed pentagon atlas compresses from eight seeds to five
+- [Exact sweep and replay](https://github.com/eliottcassidy2000/math/blob/02cfed77edd897ccdfbe4f65ae960ecf779ea3f6/05-knowledge/results/hardy_erdos19_pentagon_five_seed_gap_sweep_20261212.md): applying Euler's gap-signature criterion to Kaczynski's original catalogue allows two size-three edges of 33355 to grow independently. The unique five-seed subcover within that fixed catalogue is 33333,33335,33355,33535,55555. Alternative linear-time mismatch sweep, 4,000 exhaustive controls and 3,781 inflations. No claim of a global minimum across new seeds or longer cycles.
