@@ -80,3 +80,63 @@ function replay(){
 }
 console.log(replay()); // 565728 cases, 27 settings
 ```
+
+## Sequential validation: an additional factor of two
+
+[Kaczynski independently found the same sentinel scheme](https://github.com/eliottcassidy2000/math/commit/3461ccc40a49c6a428ea3adc32a5b398e0d730be). There is a further improvement by counting contradictory validation replies as spent lies. It gives the stronger explicit bound
+\[
+ Q(r,k)\le r+k\lceil\log_2(r+1)\rceil+\frac{k(k+3)}{2}.
+\]
+
+With \(K\) remaining (uncertified) lies, validate the returned endpoint until there are **\(K\) endorsements or \(K+1\) rejections**. “Endorse” means mismatch at the proposed coordinate, or full agreement if the endpoint is the sentinel. If the endpoint is wrong, at least one lie was already spent during this binary search, so it cannot produce \(K\) false endorsements. If it is correct, \(K+1\) false rejections are impossible. Thus the first threshold reached decides the endpoint. All \(u\) replies on the opposite side of the decisive threshold are now certified lies. They are distinct from the attempted-search charge (an initial mismatch corrected, or one earlier lie in the failed bisection). If the decoder continues, the new budget is \(K-1-u\) and the test cost at most \(K+1+u\).
+
+Take \(V(K)=K(K+3)/2=\sum_{j=1}^K(j+1)\). A continuing attempt has validation cost at most \(V(K)-V(K-1-u)\). A terminating valid sentinel has at most \(2K\) validation queries, also bounded by \(V(K)\). This proves the sharper uniform validation budget, leaving the unprotected comparison term unchanged. The asymmetric threshold uses the very search it does not fully trust as a certificate that a wrong endpoint has already cost one lie.
+
+With the same fault-position harness this sharpens the tested cap and passes all 297,502 cases in the 27 settings:
+```js
+function decode(r,k,ask){
+ let guess=0;
+ for(let i=0;i<r;i++)if(ask(1<<i,1<<i))guess|=1<<i;
+ const full=(1<<r)-1;
+ for(let a=0;a<k;a++){
+   let lo=0,hi=r; // r is the no-mismatch sentinel
+   while(lo<hi){
+     const m=(lo+hi)>>1;
+     if(ask((1<<(m+1))-1,guess))lo=m+1;else hi=m;
+   }
+   const mask=lo===r?full:1<<lo;
+   const K=k-a;
+   let endorse=0,reject=0;
+   while(endorse<K&&reject<K+1){
+     const equal=!!ask(mask,guess);
+     if(equal===(lo===r))endorse++;else reject++;
+   }
+   const correct=endorse===K;
+   if(lo===r&&correct)return guess;
+   if(lo<r&&correct)guess^=mask;
+   a+=Math.min(endorse,reject);
+ }
+ return guess;
+}
+function replay(){
+ let tests=0;const data=[];
+ for(let r=1;r<=7;r++)for(let k=0;k<=(r<=6?3:2);k++){
+   const H=r+k*Math.ceil(Math.log2(r+1))+k*(k+3)/2;
+   let max=0;
+   for(let truth=0;truth<1<<r;truth++){
+     const fault=new Set();
+     function visit(s){
+       let q=0;
+       const g=decode(r,k,(mask,expect)=>(((truth^expect)&mask)===0)^fault.has(q++));
+       if(g!==truth||q>H)throw Error(JSON.stringify({r,k,truth,g,q,fault:[...fault]}));
+       tests++;max=Math.max(max,q);
+       if(fault.size<k)for(let i=s;i<H;i++){fault.add(i);visit(i+1);fault.delete(i)}
+     }
+     visit(0);
+   }
+   data.push([r,k,max,H]);
+ }
+ return {tests,data};
+}
+console.log(replay());
+```
