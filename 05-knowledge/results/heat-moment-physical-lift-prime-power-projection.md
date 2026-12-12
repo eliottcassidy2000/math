@@ -42,3 +42,13 @@ for(const d of [17,41,17*41]){
 ```
 
 This is a local-to-global theorem for integer moment columns in a fixed finite phase model. It is not arithmetic descent for an absolute shtuka or an effective filter bound.
+
+## Exact squarefree index: orbit size can pay for a local digit
+
+An independent [prime-marginal gluing proof](https://github.com/eliottcassidy2000/math/blob/fdea02808e3a6a4c8cf377879413758dec48cada/05-knowledge/results/squarefree_heat_moment_alias_exact_prime_marginal_gluing_20261212.md) reaches the same existence test. For squarefree d one can further compute the index in the *unprojected* integer doubling-invariant alias lattice. Write L_k=ord_(U_k)(2). Let E_(p,a)(R) be the exponent in the prime-conductor physical character criterion. The index is
+
+    ∏_(p|d) p^[Σ_a max(0, E_(p,a)(R) − v_p(L_d/L_p))].
+
+Indeed, an orbit indicator pushes forward to exactly L_d/L_p times its projected orbit indicator. Every coarse orbit has a preimage orbit, and differences of orbit indicators generate the integral zero-sum lattice (all orbit sizes are equal at each conductor). Thus the image on invariant zero-sum vectors is exactly (L_d/L_p) times the coarse lattice; the map divided by this scalar is onto even over Z_p. Fourier on coarse orbits uses a unit denominator and gives one p-adic coordinate for each nontrivial allowed character a, so the factor already supplied by the scalar lowers the remaining exponent by its valuation, clipped at zero. The local indices multiply over the distinct rational primes. This calculation does not require joint surjectivity of all marginal maps over Z.
+
+For d=17·131071, the second prime is 2^17−1 (trial division through 362 certifies primality), and 2 has oriented and signed order 17 there. Since −1 is never a power of 2 there, the signed order at d is lcm(8,17)=136. Consequently L_d/L_17=34 pre-pays one factor of 17. The standalone conductor-17 first jump at R=9 imposes no condition on any fine invariant zero-sum vector; the squarefree lattice remains unrestricted through R=24 and first has index 17 at R=25. The other prime does not intervene since its smallest allowed character is a=34, first tested at R=35. This is a genuine difference between the standalone cost of a prescribed coarse vector and the cost of a coarse vector that actually arises from a fine orbit.
