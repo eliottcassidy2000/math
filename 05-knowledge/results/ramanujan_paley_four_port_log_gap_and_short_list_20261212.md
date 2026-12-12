@@ -1,0 +1,45 @@
+# The Paley four-port code splits into isolated words and triangle pairs
+
+Use exact-valued four-port readings with a Paley reference A of order q≡3 mod 4 and **arbitrary regular** unknown targets S. Set X=I+A, B=XSXᵗ; a word is the list of entries B_ij for i<j. [Hardy](https://github.com/eliottcassidy2000/math/commit/885c8fef61e60073a55506081b13ab62577422b6) realizes every triangle as a legal difference. [Heraclitus](https://github.com/eliottcassidy2000/math/blob/88e05efe1afc7eb10297bc28e88240e198c3bacc/research/paley_four_port_decoder_triangle_free_local_erasures_20261212.md) rules out squares for q≥11 and gives the local sign-pattern criterion. The additions here are a logarithmic gap between pairs, an exponentially small exceptional fraction under the uniform target law, and an improved spoke-bank bound for every fixed exact error budget.
+
+## 1. Two-word clusters, not just a minimum distance
+
+Let L≥6 with q>L²4^L. If two distinct words differ in at most L readings, their difference is a single oriented triangle times the same absolute amplitude (q+1)²/2. Thus the legal words split into singleton or two-word clusters, with distance between different clusters **greater than L**. In particular with e arbitrary wrong values and s known erasures, 2e+s≤L, the full base fan bank identifies the correct cluster and leaves at most two candidates. A trusted repeat of one differing probe resolves a two-word cluster. This does not assert an efficient list-search at logarithmically growing e.
+
+Here is the short argument, including the magnitude that controls the list. Each B has zero row sums. If a nonzero difference has at most L supported unordered edges, its active vertex set has at most L vertices, since every active vertex needs degree at least two. The Paley columns realize *all* sign patterns on any such vertex set. To verify the latter fact, expand the indicator of a prescribed sign vector as a product of (1±χ)/2 away from the marked roots. [Weil's character-sum bound](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/) gives, for k≤L marked rows, a lower count
+```
+q/2^k − (k/2 − 1 + 2^(−k))√q − k > 0.
+```
+The finite roots account for the final k; the other errors are bounds for squarefree products of j linear factors, of size (j−1)√q.
+
+On the supported vertex set put C=2(B−B′)/(q+1)². By the frame inverse Xᵗ(B−B′)X/(q+1)²=S−S′ and the actual 0,±2 sign alphabet, every rectangular subset sum 1_Iᵗ C 1_J is 0 or ±1. Indeed use the columns with signs 2·1_I−1 and 2·1_J−1; zero row and column sums kill the constant and linear terms. Singletons give the allowed entries. Taking all positive entries of a fixed row gives at most one positive, and row balance at most one negative. Thus C consists of disjoint directed cycles with unit entries. Two different cycles contradict the rectangle test by taking one edge from each. A cycle of length ≥4 contradicts it by taking I={a,b}, J={b,c} along three successive vertices a,b,c, giving sum 2. This leaves exactly one unit triangle. The inverse scaling establishes the asserted absolute amplitude.
+
+If one word had two distinct close neighbors, the difference of those neighbors would have support at most six, so would also be a unit triangle after scaling. The difference of two distinct unit triangles cannot be a unit triangle: unequal supports share at most one edge, leaving at least four noncanceled edges, and opposite signs on the identical support give amplitude two. This proves the disjoint cluster statement. The bound applies for L=floor((1/2−ε)log₂ q) at every fixed ε>0 and sufficiently large q.
+
+## 2. Almost every regular target is isolated
+
+The probability (uniform over all labeled regular target tournaments) of being in a two-word cluster is at most
+```
+2^(−(3/16−o(1))q²).
+```
+In particular the unaugmented bank permits unique correction at the logarithmic error/erasure budget for almost all regular targets, even though triangle pairs make that worst-case guarantee false.
+
+Fix a signed probe triangle. Its inverse is the wedge of two reference row differences with one common reference row. The three outlier classes of signs each have m=(q+1)/4 sites, by the pairwise Hamming distance (q+1)/2 between reference rows. The inverse flips all edges of the complete tripartite graph on these outlier classes, fixing precisely 3m² original arc orientations in the chosen target. Thus for that signed triangle at most 2^(N−3m²) targets are possible even without the regularity requirement, N=binom(q,2); union bound over 2 binom(q,3) choices.
+
+For a self-contained denominator bound, a uniformly arbitrary tournament has expected total positive score surplus O(q^(3/2)) above degree (q−1)/2, by the binomial degree variance. At least half have surplus at most a suitable constant times q^(3/2). To regularize any such tournament, select a surplus vertex u and a deficit vertex v. There is a directed path u→v of length at most two. Otherwise v→u and v beats every outneighbor of u, contradicting the score inequality. Reverse that path, dropping total surplus by one. Thus at most O(q^(3/2)) arc changes suffice. Each regular board is within that radius of at most 2^O(q^(3/2) log q) arbitrary boards. The number of regular boards is therefore at least 2^(N−o(q²)), proving the probability bound. This is a separation between near read words and near original arrow patterns.
+
+## 3. Fewer spokes for larger fixed exact error budgets
+
+Consider adding r legal sign fans, reading only their pairs with the original reference bank (no extra-to-extra pairs). For any fixed e≥2 and sufficiently large Paley reference, two-sided bounds on the number needed to correct e exact-valued errors on all regular targets are
+```
+ceil((2e−2)/3) ≤ r_min ≤ ceil((2e+7)/3).
+```
+In particular the slope in e is 2/3 in this model and the additive gap is at most three. At e=2 the [three-fan bound](https://github.com/eliottcassidy2000/math/blob/b6171c5896f420294cc218b30ae144ce138d9d8b/research/paley_four_port_decoder_triangle_free_local_erasures_20261212.md#follow-up-three-extra-legal-fans-correct-two-arbitrary-exact-valued-errors) is sharper than this formula. One additional balanced fan cannot suffice at e=2 for large q, so only two versus three remains under the stated architecture.
+
+For the lower bound any real triangle pair changes at most three spokes of each extra fan. For the upper bound, only triangles need augmentation when L≥2e. An extra fan with sign vector y of total one gives spoke-difference vector proportional to C Xy; the shift by a multiple of the all-one vector in the inverse frame has no effect. On a triangle this contributes the three pairwise differences of its scores. Its contribution in Hamming distance is 3, 2 or 0 according as the scores are distinct, have exactly a pair tie, or all tie. A uniformly random legal y has pair-tie probability O(q^(−1/2)) by the [hypergeometric estimate](https://github.com/eliottcassidy2000/math/blob/cd5ec03d365cdbadb6503fc76a0f77509fd8e94b/05-knowledge/results/hadamard_two_error_four_port_probe_bank_20261212.md) and triple-tie probability O(q^(−1)) by the [balanced three-score local limit](https://github.com/eliottcassidy2000/math/blob/b6171c5896f420294cc218b30ae144ce138d9d8b/research/paley_four_port_decoder_triangle_free_local_erasures_20261212.md#follow-up-three-extra-legal-fans-correct-two-arbitrary-exact-valued-errors). For independent extra fans, a pattern of a pair ties and b triple ties has probability O_e(q^(−a/2−b)) and loses a+3b from the all-distinct maximum 3r. Failure of distance 2e+1 requires a+3b≥3r−2e+3≥10 for the stated r. Hence its probability for a fixed triangle is O_e(q^(−10/3)), and a union bound over O(q³) triangles proves existence. The condition can be checked entirely on the known frame before reading the unknown board.
+
+For the one-fan obstruction at e=2, the scores Xy are all congruent to q modulo four: both sign vectors defining a score have total one, so their Hamming difference is even. If each score occurred at most twice, at most q/4+O(1) scores could lie between −q/4 and q/4. The sum of squared scores would then be Ω(q³), contradicting ||Xy||²=q(q+1)−1. A tied triple's legal difference remains at distance three.
+
+These bounds are for full exact values and a specific probe architecture. They do not replace the logarithmic-sized bank for **one dyadic bit**, nor give a decoder running in polynomial time when the tolerated error count grows. For fixed e one can enumerate suspect old readings and solve the row constraints plus the binary legality test; no tight-frame rounding at unknown-valued errors is claimed.
+
+[Exact finite checks](https://github.com/eliottcassidy2000/math/blob/b21c07ae5e2add2b2518b64f5d8cfb8d855b8605/05-knowledge/results/replays/paley_probe_short_words_and_regularization.mjs) include 39,288 four-cycle pullbacks, all 219 unit skew circulations on five positions, uniform balanced triple-tie counts checked by direct enumeration at q≤19, and 480 elementary score repairs. The asymptotic claims follow from the proofs above, not from these checks.
