@@ -68,3 +68,64 @@ for(let e=1;e<=8;e++){
 if(String(Object.values(out).map(r=>r.full))!=="0,1,2,8,22,74,234,838"||String(witness[0])!=="6,20,29,22,25")throw Error("orbits");
 console.log({out,witness});
 ```
+
+
+## Exact field periods, including the twist order
+
+[Hadamard independently obtained the semilinear total](https://github.com/eliottcassidy2000/math/commit/83a2f192b6dbbda5bdf8bf3cc0cc2a1aa573304b). For geometrically asymmetric pentagons the same local counts give a finer separation: the least field degree of the **guard** versus the least field degree of an **ordered presentation**.
+
+For an asymmetric geometric class of least Frobenius period d, choose any ordered chart. There is a unique label symmetry ρ identifying its d-step Frobenius with the chart. Its order r is 1, 2, or 5; the least period of the ordered chart is exactly d·r. The order is independent of the chart, since changing presentations conjugates ρ. Define A_r(d) as the number of such geometric classes, counted individually rather than in Frobenius orbits.
+
+For Q=2^g, let T_r(g) count the asymmetric classes fixed after g steps, with the resulting twist of order r (over the algebraic closure, not requiring an ordered chart over F_Q). The three fixed-count formulas above become:
+```
+T_1(g) = ((Q−2)(Q−8)+4ε_Q)/10,
+T_2(g) = Q(Q−2)/2,
+T_5(g) = 2(Q²+1−ε_Q)/5.
+```
+For the second formula remove the Q−2 genuinely reflection-fixed charts from each twisted reflection count. Indeed a geometrically mirrored class has one reflection as stabilizer, and a Frobenius twist must normalize it. Its normalizer inside D₅ is itself. Thus no other reflection twist, and no 5-cycle twist, can come from such a class. For the 5-cycle remove exactly the ε_Q monochromatic charts from each rotation count. Dividing the remaining ordered counts by ten is valid because geometric asymmetric classes have ten presentations.
+
+Under g/d iterates of the minimal Frobenius power the twist is ρ^(g/d). Thus for r=2 or 5,
+```
+A_r(d) = sum_{j | d, r does not divide j} μ(j) T_r(d/j),
+A_1(d) = sum_{j | d} μ(j) T_1(d/j) − A_2(d/2) − A_5(d/5).
+```
+For the first identity invert the divisor sum restricted to multiples coprime to r. For the second, the identity twist sees ordinary periods and every nontrivial twist whose order divides the number of iterates. Interpret a nonintegral argument as zero. Over F_(2^e), this contributes exactly A_r(d)/d semilinear orbits of type (d,r) when d·r divides e, and zero otherwise. Examples: F₃₂ has two asymmetric orbits of type (1,5) and fourteen of type (5,1); F₁₆ has two of type (2,2) and two of type (4,1). This finer descent count recovers where the larger labeling field is necessary; it is not determined merely by the total orbit count.
+
+### Direct period replay
+
+```js
+const poly=[0,3,7,11,19,37,67,131,283];
+function mu(n){let a=1;for(let p=2;p*p<=n;p++)if(n%p===0){n/=p;a=-a;if(n%p===0)return 0;}return n>1?-a:a;}
+const divisor=(n)=>Array.from({length:n},(_,j)=>j+1).filter(j=>n%j===0);
+function T(d,r){const Q=2**d,ee=d%2?0:2;
+ if(r===2)return Q*(Q-2)/2;
+ if(r===5)return 2*(Q*Q+1-ee)/5;
+ return ((Q-2)*(Q-8)+4*ee)/10;
+}
+function A(d,r){
+ if(!Number.isInteger(d)||d<1)return 0;
+ if(r!==1)return divisor(d).filter(j=>j%r!==0).reduce((s,j)=>s+mu(j)*T(d/j,r),0);
+ return divisor(d).reduce((s,j)=>s+mu(j)*T(d/j,1),0)-A(d/2,2)-A(d/5,5);
+}
+const table={};
+for(let e=1;e<=8;e++){
+ const q=2**e,u=poly[e];
+ function mul(x,y){let s=0;while(y){if(y&1)s^=x;y>>=1;x<<=1;if(x&q)x^=u;}return s;}
+ const M=Array.from({length:q},(_,x)=>Uint16Array.from({length:q},(_,y)=>mul(x,y)));
+ const inv=new Uint16Array(q);for(let i=1;i<q;i++)inv[i]=M[i].indexOf(1);
+ const P=Array.from({length:10},(_,j)=>Array.from({length:5},(_,i)=>j<5?(i+j)%5:(j+5-i)%5));
+ const rekey=(v,p)=>v[p[0]]*q+v[p[4]], got={};
+ for(let a=2;a<q;a++)for(let b=2;b<q;b++)if(M[a][b]!==1){
+  const m=M[a][b]^1,v=[a,M[b^1][inv[m]],m,M[a^1][inv[m]],b];
+  const labels=P.map(p=>rekey(v,p)), k=a*q+b;
+  if(labels.some(j=>j<k)||new Set(labels).size!==10)continue;
+  let w=v.slice(),d=0,j=-1;
+  while(j<0&&d<e){w=w.map(x=>M[x][x]);d++;j=labels.indexOf(w[0]*q+w[4]);}
+  if(j<0)throw Error("Frobenius orbit");
+  const r=j===0?1:j>=5?2:5,z=[d,r];got[z]=(got[z]||0)+1;
+ }
+ for(const d of divisor(e))for(const r of [1,2,5])if((got[[d,r]]||0)!==(e%(d*r)?0:A(d,r)))throw Error({e,d,r,got});
+ table[e]=got;
+}
+console.log(table);
+```
