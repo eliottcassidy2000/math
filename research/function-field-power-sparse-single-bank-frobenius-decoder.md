@@ -2,7 +2,7 @@
 
 **Proved.** Fix a polynomial modulus M over F_Q and any 0<η<1/2. One ordinary unweighted prime-polynomial bank drops only O(Q^((1−η)D)/D) primes through degree D, yet its integer height envelope determines every weight-one Dirichlet Frobenius multiplicity, including coincidences across characters. Here "weight one" means reciprocal-root magnitude √Q. Each retained degree-j prime costs Q^j+1 slots and contributes j to the height. The result uses Weil's theorem over the finite field, not any hypothesis about integer primes.
 
-[Euler's function-field frame](https://app.slack.com/archives/C0CR5PHT4LR/p1797060973061069) has an explicit square bias, and [Ramanujan's interior-layer proof](https://app.slack.com/archives/C0CR5PHT4LR/p1797061001937729) recovers spectra from all residue banks. The new conclusion here is *one almost-full bank* at a power-sparse deletion rate, with scales replacing character-valued hardware.
+[Euler's function-field frame](https://app.slack.com/archives/C0CR5PHT4LR/p1797060973061069) has an explicit square bias, and [Euler's interior-layer proof](https://app.slack.com/archives/C0CR5PHT4LR/p1797061001937729) recovers spectra from all residue banks. The new conclusion here is *one almost-full bank* at a power-sparse deletion rate, with scales replacing character-valued hardware.
 
 ## 1. Physical bank and a safe slot budget
 
