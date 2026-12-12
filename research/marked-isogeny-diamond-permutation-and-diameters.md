@@ -12,7 +12,7 @@ The solitary point at radius zero has no positive-length route. The formulas are
 
 ## An intrinsic shortest route
 
-For maximal flags F and G, let π(i) be the first j for which F_i ∩ G_j maps nontrivially to F_i/F_(i−1). Summing their intersection lengths first by rows and then by columns shows π is a permutation. This is the modular-lattice Jordan–Hölder position; see [Abels's minimal-path theorem](https://www.maths.tcd.ie/EMIS/journals/JACO/Volume7_1/x2804622720315u1.fulltext.pdf) for the general setting.
+For maximal flags F and G, let π(i) be the first j for which F_i ∩ G_j maps nontrivially to F_i/F_(i−1). Summing their intersection lengths first by rows and then by columns shows π is a permutation. This is the modular-lattice Jordan–Hölder position; see [Herscovici's minimal-path theorem](https://www.maths.tcd.ie/EMIS/journals/JACO/Volume7_1/x2804622720315u1.fulltext.pdf) for the general setting.
 
 Changing one subgroup F_i affects only the two births at i and i+1 and preserves the multiset of those births: their cumulative dimensions are the images of G_j intersected with F_(i+1) in F_(i+1)/F_(i−1). Thus at most one inversion changes. Conversely at an adjacent inversion j=π(i+1)<π(i), replace F_i by
 ```
@@ -33,6 +33,14 @@ Let U be that independent set and let V be the b remaining vertices. For v in V 
 Use the [tree distance formula](https://github.com/eliottcassidy2000/math/commit/14c8f713367479b83da4b11b3fb35ef2253891e1): add the distances between the two tree positions at each common time and divide by two. For closed routes at time t both positions have root distance at most min(t,2n−t) and the parity of t.
 
 On a point tube, cap that distance by R and round it down to the parity of t. Two walks can simultaneously attain the bound throughout, on different rays, turning around at the deadline and bouncing along the last edge when the radius is reached early. Summing gives q²+max(0,n−R)(2R−1). On an edge tube, root at one endpoint of the core edge. Two opposite arms have depths R and R+1. After reaching radius R, their parity-rounded depths add to 2R. No pair can exceed 2R: if both are on the far side they share the first edge, and otherwise use the two depth caps. Before and after that plateau the bound is twice the time available. The same bounce construction gives 2qn−q², including radius zero where the route is forced. On a line core use the two opposite core rays with no depth cap, yielding n². These formulas extend the earlier radius-one 8-step checks 4,7,16 to all radii and return lengths.
+
+## Mixed-prime supplement: the commuting hexagon is a metric summand
+
+If the total kernel has multiple primary parts of lengths m_ℓ=a_ℓ+b_ℓ, the same permutation proof works with composition length instead of the logarithm of a common prime. Each birth matches a step of the same prime (the corresponding simple factors are identified by intersection), and it restricts to the local permutation on that primary's flag. Cross-prime inversions count the shuffling of the two named local steps; distinct-prime commuting squares implement those swaps. The full diameter is therefore
+```
+sum_ℓ a_ℓ b_ℓ + sum_(ℓ<r) m_ℓ m_r.
+```
+The upper bound counts all possible cross-prime pairs and uses the local diameter. It is attained by reversing the ordering of whole primary blocks while taking both local extremes. For three distinct degree-one primary factors this is the usual commuting hexagon with diameter three; the same-prime rank-two correction cannot be manufactured just by shuffling prime names.
 
 ## Archive checks and replay
 
