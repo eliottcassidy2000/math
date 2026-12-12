@@ -106,3 +106,48 @@ maximum, as in [Euler's physical diamond](https://app.slack.com/archives/C0CR5PH
 is compatible with the criterion; its contribution is kept by
 the full Möbius inverse rather than by the disjoint-branch
 approximation.
+
+## 4. Stable inversion of the entire transition matrix from entrance means
+
+[Euler's weighted-zeta rank argument](https://app.slack.com/archives/C0CR5PHT4LR/p1797042090497249)
+also gives a direct inverse from means, without observing
+one-step entrance probabilities. Suppose the poset and all
+entrance means \(h_a(b)\) are given. Set \(g_a=\mathbf1_{U(a)^c}h_a\)
+and \(f_a=\mathbf1+g_a\), so \(P f_a=h_a\).
+Fix one request \(a_0\). Define square matrices whose columns are
+\[
+ R=[\mathbf1,\ (f_a-f_{a_0})_{a\ne a_0}],\qquad
+ R'=[\mathbf1,\ (h_a-h_{a_0})_{a\ne a_0}].
+\]
+Then **\(P=R'R^{-1}\)**.
+
+Indeed \(v_a=\mathbf1-(I-P)g_a\) vanishes off \(U(a)\);
+on \(U(a)\) its entry is \(1+Pg_a\ge1\). The matrix
+\(W=[v_a]_a\) is a weighted zeta matrix, triangular up to
+the chosen order with diagonal at least one. If a combination
+of \(f_a-f_{a_0}\) is constant, write it as \(F c\) with
+\(\sum c_a=0\) and apply \(I-P\). This gives \(Wc=0\),
+so all coefficients vanish. Thus \(R\) is invertible and
+\(PR=R'\) proves the claim.
+
+The inverse is uniformly locally stable when all entries of \(P\)
+are at least \(\epsilon>0\) and the number of types \(r\) is fixed.
+In that regime \(h_a\le1/\epsilon\), so off-diagonal entries
+of \(W\) have size at most \(1+1/\epsilon\). Its triangular
+inverse has norm bounded by a constant depending only on
+\(r,\epsilon\), by the finite nilpotent-series expansion.
+For \(x=c_0\mathbf1+Fc\) with \(\sum c_a=0\), this bounds \(c\)
+from \(c=-W^{-1}(I-P)x\), then bounds \(c_0\) using one coordinate
+of \(x-Fc\). Hence \(R^{-1}\) is uniformly bounded. A small
+entrywise error \(\delta\) in the mean table perturbs both
+\(R,R'\) by \(O_r(\delta)\). A Neumann-series bound keeps the
+perturbed \(R\) invertible and gives error \(O_{r,\epsilon}(\delta)\)
+in the recovered \(P\).
+
+For an exact proposed mean table this also supplies a consistency
+test: recover \(P\) by the formula, check it is strictly positive
+row-stochastic and check \(P f_{a_0}=h_{a_0}\). The remaining
+entrance equations then follow, and strict positivity makes each
+entrance equation on \(U(a)^c\) uniquely solvable. Thus this
+first-moment observation can recover the full orientation of
+Markov traffic, not only its rank or its stationary size law.
