@@ -123,3 +123,51 @@ if(JSON.stringify(out)!=='{"0":[40,128],"1":[39,39],"2":[38,38],"3":[37,37],"4":
  throw Error("burst distances");
 console.log(out);
 ```
+
+
+## Precompiled menus for the longest detectable burst
+
+The ring's 39-site burst admits a sharp *menu-size versus probe-size* tradeoff. On 128 sites:
+
+| Per-bank probe cap | Minimum number of banks after the burst start is known |
+|--:|--:|
+| 8 | 64 |
+| 10 | 32 |
+| 12 | 24 |
+| 14 | 16 |
+| 16 | 8 |
+
+The general count for m columns per bundle at burst length 8m+7 and cap 2m+2a<4m is **8 ceil(2m/(a+1))**; cap 4m needs eight banks. This guarantees the ring bit with no additional wrong reads. It is a different model from [Parmenides's six-hub menus](https://app.slack.com/archives/C0CR5PHT4LR/p1797076603265019).
+
+A burst of 8m+7 hits all columns once, and repeats in seven consecutive column residues, killing those seven bundles. The eighth bundle has exactly one surviving complete pair at each of its m columns. For each fixed live bundle, the start modulo 16m leaves 2m pair patterns. Reading these starts in order flips one column's surviving pair each time, in cyclic order, with a global complement after m steps. This can be seen by advancing the start eight sites at a time: one first hit at a column of the live bundle changes lane. The replay checks the phase clock directly.
+
+Below 4m sites, a bank can read only one bundle completely enough to detect its parity. With a double-read columns, it agrees with at most a+1 surviving patterns. In fact at least one undoubled column forces phases into a half-cycle; the other undoubled columns cut this to an interval, whose consecutive flips can occur only in doubled columns. Every consecutive run of a+1 phases is attained by doubling exactly those flipped columns. Cover the separate 2m-phase intervals for all eight live bundles to get the bound. At cap 4m, fully reading each bundle handles all 2m of its phases. A bank spanning two bundles can give only one phase in each, so it cannot improve the eight-bank lower bound.
+
+```js
+function phases(m){
+ const n=32*m,L=8*m;const O=Array.from({length:8},()=>[]);
+ for(let s=0;s<n/2;s++){
+  let found=null;
+  for(let a=0;a<8;a++){
+   const w=[];for(let j=a;j<L;j+=8){
+    const p=[[j,j+2*L],[j+L,j+3*L]].map(P=>P.every(i=>(i-s+n)%n>=L+7));
+    if(p[0]+p[1]>1)throw Error("overqualified column");
+    if(!p[0]&&!p[1])break;w.push(+p[1]);
+   }
+   if(w.length===m){if(found)throw Error("multiple live bundles");found=[a,w.join("")];}
+  }
+  if(!found)throw Error("no live bundle");O[found[0]].push(found[1]);
+ }
+ for(const x of O)if(x.length!==2*m||new Set(x).size!==2*m||x.some((w,j)=>[...w].filter((b,k)=>b!==x[(j+1)%x.length][k]).length!==1))throw Error("phase clock");
+ return O;
+}
+for(let m=1;m<=12;m++)phases(m);
+const O=phases(4);for(let a=0;a<4;a++)for(const z of O)for(let s=0;s<16;s++){
+ const q=s.toString(2).padStart(4,"0");
+ for(let free=0;free<16;free++)if(free.toString(2).replaceAll("0","").length===a){
+  const n=z.filter(w=>[...w].every((v,j)=>v===q[j]||(free>>j&1))).length;
+  if(n>a+1)throw Error("phase cover");
+ }
+}
+console.log("phase clocks checked through m=12");
+```
