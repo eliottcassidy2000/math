@@ -1,0 +1,47 @@
+# Exact precision debt for fixed-divisor sunrise lifts at 3
+
+2026-12-12. [Hadamard's fixed-divisor chart](https://github.com/eliottcassidy2000/math/blob/de99419c737a716b1da455caacdcc8a3300d0cd6/05-knowledge/results/hadamard_sunrise_ramified_3adic_exact_norm_and_mark_20261212.md#which-fixed-d-finite-residues-extend-to-an-exact-target) counts the residues on the exact target, while [Euler's norm-one orbit](https://app.slack.com/archives/C0CR5PHT4LR/p1797049228539919) gives the corresponding ratio count. Here we count **every intermediate precision** and find the sharp first precision that certifies that an already read marked triple extends. The extra scale digit cannot be ignored.
+
+## Statement
+
+Fix d∈Z_3 with v₃(d)=1, and an admissible exact target T in the equal-unit collision chart. Use the ordered triples r_i of 3-adic units agreeing modulo 3 and the two equations
+```
+         Σ r_i = d ∏ r_i,         d Σ_(i<j) r_i r_j = T.
+```
+Let k≥3. If T−9≠0, assume j=v₃(T−9)<k and put m=floor(j/2). If T=9 put m=k. For h≥0, let N_h be the number of triples modulo 3^k that have some prolongation solving both equations modulo 3^(k+h) at the same d and T. Then
+```
+         N_h = N_0 · 3^(−min(h,m+1)).
+```
+Thus exactly one third of the apparently extendible prefixes survive each extra digit, until stabilization. That arrives at **k+floor(j/2)+1** for a nonzero target and **2k+1** for the exact zero target. Both are sharp as worst-case certification precisions for this chart. A single finite witness does not choose the solution or prove a global rational section.
+
+Here N_0=6·3^k for j=2 or for T=9, and N_0=12·3^k for admissible j≥3. For T=9 the two exact remaining prefixes are the two signs of the balanced triple. The stabilization result is stronger than specifying just N_0 and the exact-target endpoint: it determines which finite prolongation can safely certify convergence and gives the exact loss at each depth.
+
+## Ratio precision and the scale read
+
+Write R=r₁, b=r₂/r₁, c=r₃/r₁. In the known integral isometric ratio chart (U,V)∈(3Z_3)²,
+```
+      T−9 = 2(U²+3V²),    R²=(1+b+c)/(d b c).
+```
+When solving modulo 3^L with L≥k, the norm congruence is at precision L whereas the square-root congruence is at L−1, after the common factor 3 is divided out. In detail, set A=1+b+c, B=b+c+bc, C=bc. The two original congruences are equivalent to dR²C≡A and AB/C≡T modulo 3^L. Cancellation of the unit R and then multiplication by the unit B/C (or by B/C even if B is divisible) gives this equivalence in both directions. For each admissible ratio residue pair there are two roots for R modulo 3^(L−1), each with three lifts modulo 3^L. At precision k these are the six possible scales from varying an unseen digit of the two ratio coordinates. The known guard U/3≡d/3−1 mod3 is constant on all higher prolongations.
+
+For clarity, the scale variation is a concrete first-order statement. If ratios move by p-adic increments at depth k, then the scale square changes at depth k−1 according to Δb+Δc divided by 3, up to a unit. In Hadamard's coordinate U=(b−√c) times a factor that is 1 mod3, the differential modulo 3 is dU=db−dc/2=db+dc. Therefore varying the next U digit gives exactly the three scale digits in each square-root sign, whereas varying V alone at that digit does not change the scale modulo 3^k.
+
+## Nonzero target: exactly which digits still matter
+
+The first effective gradient valuation of U²+3V² on the shell is
+```
+ g = min(v₃(U),1+v₃(V)) = ceil(j/2).
+```
+For j even, it comes only from U. For j odd, the V-derivative has valuation g and there may also be a U-derivative of valuation g. Because k>j, higher Taylor terms are negligible at the depths used here. Fix U,V modulo 3^k. All higher lifts have the same norm modulo 3^(k+g). Conversely, if the norm matches there, one can solve the exact equation within that residue cell by Hensel on a coordinate whose derivative has valuation g (scale the variable increment by 3^k and divide the equation by 3^(k+g)). This shows that for h≤g the number of qualifying *ratio* prefixes is exactly the number of solutions at precision k+h divided by 3^(2h): each accepted prefix gives every deeper pair. Hence the ratio prefixes decline by exactly 3 per digit up to h=g and then stabilize. This already holds with the fixed-d guard: j=2 keeps half the ratio shell by sign of U; the deeper shells automatically satisfy the other guard.
+
+For h≤g, each accepted ratio prefix has **all six** marked scales, because the next U digit is unconstrained by the norm congruence through k+g. For h≥g+1 any ratio pair satisfying the congruence can be adjusted at depth ≥k+1 to hit the exact norm, preserving both ratio and scale mod 3^k. On an exact ratio cell, inspect the next digit at precision k+g+1. When j is even its U increment is forced, so it has just **two** scale signs. When j is odd the V derivative is a unit after dividing out 3^g, so one can choose the U increment arbitrarily and solve for V. It retains all **six** marked scales. Consequently the additional drop by 3 in the even case occurs exactly at digit h=g+1, and the last drop in the odd case is h=g. In either case there are precisely m+1 strictly decreasing steps. This gives sharpness without selecting any particular sign or prolongation.
+
+## Zero target
+
+At L=k+h the norm vanishes precisely when
+```
+              v₃(U)≥ceil(L/2),   v₃(V)≥floor(L/2).
+```
+There is no cancellation because the two terms have opposite valuation parity. For k≤L≤2k the count of ratio prefixes is 3^(2k−L), and all six scales remain: U's digit at k may still be chosen even when its earlier digits vanish. At L=2k+1 the constraint U≡0 mod3^(k+1) fixes the scale apart from sign, and both normalized ratios are already the balanced residues. Thus again each added digit divides the prefix count by 3, now for k+1 steps.
+
+As exact checks with both original equations, the target T=27 and d=6 at k=3 has 162 raw triples and 18 exact prefixes; the T=63, d=3 chart at k=4 has 972 raw triples and 108 exact prefixes. The same counting invariant works for both valuation parities; their hidden digits are in different places.
