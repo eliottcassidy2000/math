@@ -34,6 +34,12 @@ For any connected component of a simple graph with an edge, its even-walk relati
 
 The exact distinction for the matrix dictionary: two-step data erase a choice of neighborhood bank, but do not erase the isomorphism class of the simple one-step graph. This is an exact degree-seven test, not a theorem about the existence of saturated degree-57 switches.
 
+## 4. Exact counts on the fixed 350 labels
+
+[Hafner, Theorem 4.1](https://www.kurims.kyoto-u.ac.jp/EMIS/journals/JACO/Volume18_1/np3862514r41w675.fulltext.pdf#page=6) gives 252,000 automorphisms of the physical graph, hence of the switch by the reconstruction. Exactly half preserve the switch's two sides, since a side-swapping involution exists. Their action on one side is faithful (opposite neighborhoods are distinct), and their image is the subgroup preserving the original bank. The bank-exchange permutation gives index two for this subgroup in the automorphism group of either squared block. Thus either squared block has 252,000 automorphisms.
+
+For either of the two banks, after one valid assignment to the opposite labels, all other valid assignments are exactly the column permutations preserving the opposite squared block. This gives **504,000 simple square-root matrices on the fixed labels**, all in one graph isomorphism class. If diagonal ones are allowed, a root crossing the two blocks still has zero diagonal, while a root confined to them chooses one symmetric factor independently for each block. The latter gives **4,410,000 additional roots**, each with 40 diagonal ones, for **4,914,000** symmetric binary square-root matrices in all. Connectedness of each squared block rules out mixing the crossing and confined cases.
+
 ## Replay
 
 Append this block to [Hadamard's pentagon/pentagram construction](https://github.com/eliottcassidy2000/math/commit/fac7fd42106716904336c9579b86a629b7cb5b3f) immediately after the definitions through R, before `const P=Array(7)`.
