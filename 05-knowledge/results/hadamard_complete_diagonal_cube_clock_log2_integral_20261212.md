@@ -1,14 +1,14 @@
 # The diagonal binary family has no further solutions, for any odd coefficient
 
-2026-12-12. **Theorem.** For odd c≥3 and positive X,Y, the only solution of
+2026-12-12. **Theorem.** For positive integers c,X,Y, the only solutions of
 ```
 2^(cX+1) = (cX+1)^Y + c·2^X
 ```
-is c=X=Y=3. This finishes the unbounded-c part of Riemann's single-candidate strip. The new ingredient is a self-contained, elementary lower bound for rational approximation to log 2, compared against the strip's exponential width.
+are (1,1,1) and (3,3,3). This finishes the unbounded-c part of Riemann's single-candidate strip. The new ingredient is a self-contained, elementary lower bound for rational approximation to log 2, compared against the strip's exponential width.
 
 ## Occupied rails require an exponentially good approximation
 
-For c=1 the equation gives (X+1)^Y=2^X. Thus X+1=2^k, kY=X; k divides 2^k−1. This forces k=1: otherwise the smallest prime r dividing k has ord_r(2)>1 dividing both k and r−1, impossible because any prime factor of the order would be smaller than r. (The prime r=2 cannot divide 2^k−1.) Then X=Y=1 does indeed give 4=2+2. Accordingly the statement for odd c≥3 has exactly the one solution (3,3,3), and the statement including c=1 has exactly two solutions, (1,1,1) and (3,3,3).
+Even c is impossible by parity: (cX+1)^Y is odd but both powers-of-two terms are even. For c=1 the equation gives (X+1)^Y=2^X. Thus X+1=2^k, kY=X; k divides 2^k−1. This forces k=1: otherwise the smallest prime r dividing k has ord_r(2)>1 dividing both k and r−1, impossible because any prime factor of the order would be smaller than r. (The prime r=2 cannot divide 2^k−1.) Then X=Y=1 does indeed give 4=2+2. Accordingly the statement for odd c≥3 has exactly the one solution (3,3,3), and the statement including c=1 has exactly two solutions, (1,1,1) and (3,3,3).
 
 For c≥3, let k=v₂(cX+1), X=kY by valuation. Thus X,k,Y are odd. Set q=ck, N=2^q, h=cX+1−N. The normalized equation is
 ```
