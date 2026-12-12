@@ -1,6 +1,6 @@
 # Erdős #151: Ramsey plateaus absorb Folkman selector defects
 
-December 12, 2026. Let s(G)=|V(G)|−τ(G) be the maximum size of a vertex set containing no ambient maximal clique of size at least two, and let H(n) be the least independence number of an n-vertex triangle-free graph. The [exact Erdős #151 target](https://www.erdosproblems.com/151) is s(G)≥H(n). The deductions below give this through n=17 for arbitrary graphs and through n=22 for K₄-free graphs, using established Folkman and Ramsey numbers. They do not establish the general conjecture.
+December 12, 2026. Let s(G)=|V(G)|−τ(G) be the maximum size of a vertex set containing no ambient maximal clique of size at least two, and let H(n) be the least independence number of an n-vertex triangle-free graph. The [exact Erdős #151 target](https://www.erdosproblems.com/151) is s(G)≥H(n). The deductions below give this through n=22 for arbitrary graphs, using established Folkman and Ramsey numbers. They do not establish the general conjecture.
 
 ## Three transfer facts
 
@@ -14,8 +14,16 @@ For a quantified defect, let d(G) be the smallest number of vertices whose delet
 
 [Piwakowski–Radziszowski–Urbański](https://www.cs.rit.edu/~spr/PUBL/paper38.pdf) prove the edge Folkman number F_e(3,3;5)=15, with an exhaustive step. For n≤14, H(n)≤5. A noncomplete counterexample must have ω<H(n) by fact 2 and is therefore K₅-free. The Folkman number supplies a two-color selector at its order, contradiction. Then orders 15 through 17 follow by taking an induced 14-vertex graph, since R(3,5)=14 and R(3,6)=18. At n=1 there are no nontrivial maximal cliques.
 
-[Bikov–Nenov](https://arxiv.org/abs/1609.03468) give F_e(3,3;4)>19. This proves the entire K₄-free case through order 19. For orders 20–22 choose any induced 19-vertex subgraph: the [classical Ramsey values](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FC370E96DD9498C88986392F91FB40AA/S0008415X00043015a.pdf/) R(3,6)=18 and R(3,7)=23 make H=6 constant there. Thus the argument handles K₄-free graphs in those orders without assuming they themselves admit a selector.
+[Bikov–Nenov](https://arxiv.org/abs/1609.03468) give F_e(3,3;4)>19. This proves the entire K₄-free case through order 19. For orders 20–22 choose any induced 19-vertex subgraph: the [classical Ramsey values of Graver–Yackel](https://doi.org/10.1016/S0021-9800(68)80038-9) R(3,6)=18 and R(3,7)=23 make H=6 constant there. Thus the argument handles K₄-free graphs in those orders without assuming they themselves admit a selector.
 
-Consequently a first arbitrary counterexample would have order at least 18, at a Ramsey jump. At order 18 it would have clique number 4 or 5, and independence number at most 5. Those are a precise next search class. Absence of a two-color selector does not refute #151.
+## Remove the K₄-free assumption through order 22
 
-A further elementary pruning rule is s(G)≥Δ(G): every clique contained in an open neighborhood extends by its center. Thus an order-18 counterexample must also have maximum degree at most five. This does not decide whether a graph in that remaining class exists.
+Throughout 18≤n≤22, H(n)=6. Every open neighborhood is clique-safe because its cliques extend by the center, so Δ≥6 already gives the desired set. Also ω≥6 is handled by the maximum-clique transfer above (the complete graph is harmless). It remains to consider Δ≤5 and ω≤5. The ω≤3 case is the K₄-free result.
+
+Let C be a maximum clique of size c=4 or 5 and T the vertices outside C with no neighbor in C. Each vertex of C has at most 5−(c−1) exterior neighbors, so
+```
+|T| ≥ n−c−c(6−c) = n−c(7−c).
+```
+For c=4 this is at least six; for c=5 it is at least eight. The already-proved result through order 17 gives a clique-safe set of size three in any six-vertex induced subgraph of T (H(6)=3), and a clique-safe set of size two in any three-vertex induced subgraph (H(3)=2). Use the first size for c=4 and the second for c=5. Because T is anticomplete to C, adjoining C with one vertex omitted produces a clique-safe set of size six: its cliques lie entirely in one part and cannot be ambient maximal there. This proves the exact inequality for arbitrary graphs through order 22.
+
+Thus a smallest counterexample has order at least 23 and lies at a Ramsey jump. The proof uses established finite Folkman and Ramsey results; it is not a search of arbitrary 22-vertex graphs or a claim for the next plateau.
