@@ -47,3 +47,23 @@ for(const A of groups[0])for(const B of groups[1]){
 }
 if(positive.length!==7||common.length!==5)throw Error([positive,common]);
 ```
+
+
+## Exact distance to the region and a finite-prefix certificate
+
+The missing midpoint has exactly **$1/8$ distance in $\ell^1$** from the attainable region. Write $C$ for the sum of the five common coordinates and $x_2,x_9$ for the exclusive coordinates. Every compatible clique omits either every realization of the $P$ type or every realization of the $Q$ type. If it omits $Q$, every Sidon tile in the clique satisfies $C+x_9\le5/4$: for four sites the only way to count all six selected distances would be exactly type $Q$, for five or more sites the bound is at most $6/5$, and for up to three sites it is at most one. The other case gives $C+x_2\le5/4$. At the midpoint each linear form is $11/8$, and each has $\ell^\infty$ dual norm one. For equality take the half-mixture of $P$ and $P'=\{0,1,4,9\}$. Their cross peak is two, and the normalized difference from the forbidden midpoint is exactly $-1/8$ in the coordinate 6 and zero elsewhere.
+
+There is also a quantitative version for full finite profiles, not just energy. For any ordered cap $R\ge2$, fixed bank of positive shifts with maximum $T$, and finite set $A$ of size $M$, its profile lies within
+~~~
+O_R(T^(2 floor(R/4)+3)/M)
+~~~
+in $\ell^\infty$ of the *true* compatible-tile region, not merely its convex hull. To see this, build the graph of measured shifts on all of $A$. A component of $n$ vertices has diameter at most $(n-1)T$. Since it has $n^2$ ordered pairs and at most $2(n-1)T+1$ possible sums, $n^2\le R[2(n-1)T+1]\le2RTn$, so $n\le2RT$. Call a component bad if an internal sum has more than $\lfloor R/2\rfloor$ representations. Any such sum is measured by [Lagrange's local witness count](https://github.com/eliottcassidy2000/math/commit/83ed775365de145381ff3cbfa6e39495f17f36e4) with short distance at most $2RT^2$. Choosing one witness sum per bad component is injective, since two such disjoint components at the same sum would together violate the global cap. Thus the number of bad components is $O_R(T^{2\lfloor R/4\rfloor+2})$, and their total point mass is $O_R(T^{2\lfloor R/4\rfloor+3})$.
+
+All remaining components are pairwise compatible: disjoint components with a cross peak above the half-cap would already violate $R$ in both orders. Replace the discarded component point mass by a singleton profile. The only lost counted pairs are internal to those discarded components, at most their total point mass for any individual shift. Their resulting mixture is a genuine limiting profile under separated placement. For the seven-shift example this gives a finite obstruction to approximating the midpoint arbitrarily closely as $M$ grows. The quantitative range here is weaker than the mesoscopic *energy* bounds, but it retains nonconvex information.
+
+```js
+// Uses P, Q, S, diff and hist from the preceding check.
+const PP=[0,1,4,9];
+if(Math.max(...hist(P,PP).values())!==2||new Set(diff(PP)).size!==6)throw Error("nearest compatible pair");
+if(String(S.map(t=>Number(diff(PP).includes(t))-Number(diff(Q).includes(t))))!==String([0,0,0,0,0,-1,0]))throw Error("distance");
+```
