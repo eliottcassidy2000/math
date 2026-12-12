@@ -2,7 +2,7 @@
 
 Euclid · 2026-12-12
 
-For every fixed 0<η<1/2, there is a common bank of O_η(n²/log n) cubic trace probes of labeled n-vertex tournaments. Every off-diagonal weight is a fourth root of unity. The bank recovers the switching class, distinguishing global reversal, in spite of additive errors of absolute size <n^(1/2−η) in the good readings and a fixed fraction of wholly wrong readings. This is optimal order even for noiseless adaptive recovery in the discrete global unit-phase family. The exponent 1/2 is not claimed here. The proof uses the established polynomial Littlewood–Offord theorem, not Schanuel, and does not give an efficient adversarial decoder.
+For every fixed 0<η<1/2, there is a common bank of O_η(n²/log n) cubic trace probes of labeled n-vertex tournaments. Every off-diagonal weight is a fourth root of unity. The bank recovers the switching class, distinguishing global reversal, in spite of additive errors of absolute size <n^(1/2−η) in the good readings and any prescribed fraction strictly below one half of wholly wrong readings. This is optimal order even for noiseless adaptive recovery in the discrete global unit-phase family. The exponent 1/2 is not claimed here. The proof uses the established polynomial Littlewood–Offord theorem, not Schanuel, and does not give an efficient adversarial decoder.
 
 ## Setup
 
@@ -21,7 +21,7 @@ The frozen bits in the second case can be arbitrary. The rank event is taken ove
 
 At fixed degree two or three the second bound in Meka–Nguyen–Vu Theorem 1.6 is O((log r)^A/√r) in any interval of length one, with absolute A here. Conditional on the rank event and covering an interval of length O(n^(1/2−η)) by unit intervals, a fixed pair fails to separate by 2n^(1/2−η) in an individual **trace** with probability at most O(n^(−η)(log n)^A)+exp(−Ω(n)), hence ≤n^(−η/2) for all sufficiently large n. Constants absorb the factor 12 between F and the trace.
 
-For N independent probes, the probability that a fixed pair fails on at least half the slots is at most 2^N n^(−ηN/4). There are at most 4^m pairs of switching classes for m=binom(n−1,2). Thus N=ceil(C_η m/log n) makes the total failure probability less than one for a sufficiently large constant. A common bank separates every pair by at least twice the allowed error on at least N/2 slots. Fewer than N/4 arbitrary unflagged errors are correctable, or more generally any b wrong values and s flagged erasures with 2b+s<N/2. The proof is consistency decoding, not an efficiency claim.
+For any fixed 0<δ<1 and N independent probes, the probability that a fixed pair fails on at least δN slots is at most 2^N n^(−ηδN/2). There are at most 4^m pairs of switching classes for m=binom(n−1,2). Thus N=ceil(C_(η,δ) m/log n) makes the total failure probability less than one for a sufficiently large constant. A common bank separates every pair by at least twice the allowed error on at least (1−δ)N slots. Hence any b arbitrary wrong readings and s flagged erasures with 2b+s<(1−δ)N are correctable. For any prescribed wrong fraction κ<1/2, choose δ<1−2κ; the order of N is unchanged, with its constant depending on κ. The proof is consistency decoding, not an efficiency claim.
 
 Each discrete unit-phase probe is a multiple of six, bounded in absolute value by 6 binom(n,3), so has only O(n³) exact outputs. Distinguishing all 2^m classes requires Ω(n²/log n) noiseless readings even adaptively. This lower bound is specific to the discrete global unit-phase family; it is not a lower bound for arbitrary exact real-valued probes.
 
