@@ -24,7 +24,7 @@ Hdict={
  "unrestricted": [(0,0,0,0)],
 }
 
-def build(case):
+def build(case, anchor=None):
     H=Hdict[case]
     rep={x:min(add(x,h) for h in H) for x in V}
     R=sorted(set(rep.values()))
@@ -61,6 +61,11 @@ def build(case):
             for s in route[1:]:
                 nxt+=1;ys.append(nxt)
                 parity([nxt,*route[0],*s],0)
+            if anchor is not None and w==(1,1,0,0) and x==Z:
+                ordered=sorted(via,key=lambda u:sum(x*3**i for i,x in enumerate(u)))
+                raw=[(anchor>>ordered.index(u))&1 for u in via]
+                for v,r in zip(ys,raw[1:]):
+                    C.append([v if r!=raw[0] else -v])
             for b in range(1,32):
                 if b.bit_count()!=3:
                     C.append([-i if b>>j&1 else i for j,i in enumerate(ys)])
@@ -72,8 +77,10 @@ if __name__=='__main__':
     p.add_argument('--solver',default='cadical195')
     p.add_argument('--cnf')
     p.add_argument('--proof')
+    p.add_argument('--anchor-pattern',type=int,choices=[14,26])
     a=p.parse_args()
-    C=build(a.case)
+    if a.anchor_pattern is not None and a.case!='unrestricted': p.error('anchor pattern is for the unrestricted chart')
+    C=build(a.case,a.anchor_pattern)
     if a.cnf:C.to_file(a.cnf)
     start=time.monotonic()
     with Solver(name=a.solver,bootstrap_with=C.clauses,with_proof=bool(a.proof)) as s:
