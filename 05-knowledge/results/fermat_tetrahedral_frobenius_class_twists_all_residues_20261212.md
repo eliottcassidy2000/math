@@ -37,7 +37,7 @@ An ordinary fiber is a free A₄-torsor on a chosen orientation, so the number o
 
 ## A base-field tie that breaks over the quadratic extension
 
-At p≡7 mod12 the two 3-cycle twists have equal first Frobenius trace: the C_d trace is a(E_{d⁴})+a(E_{d²}), unchanged on replacing d by d⁻¹. That does not imply equality of their zeta functions. At p=7, with g=2 and ζ=4, both oriented curves have **16** points over F₇. Over F₄₉ the same two curves have **30 and 78** points, respectively. The exponent-two test squares the Frobenius permutation, so its orientation is 2j, not j. The single 1-root count on the base, or even the two separately marked one-field counts, cannot recover this tower.
+At p≡7 mod12 the two 3-cycle twists have equal first Frobenius trace: the C_d trace is a(E_{d⁴})+a(E_{d²}), unchanged on replacing d by d⁻¹. That does not imply equality of their zeta functions. At p=7, with g=2 and ζ=4, both oriented curves have **4** points over F₇ (all from the branch axes). Over F₄₉ the same two curves have **30 and 78** points, respectively. The exponent-two test squares the Frobenius permutation, so its orientation is 2j, not j. The single 1-root count on the base, or even the two separately marked one-field counts, cannot recover this tower.
 
 This result is about twisted Frobenius fixed-point counts of a finite-field cover. It neither computes absolute shtukas nor reads the higher deck Smith layers; e.g. the top Smith rank can depend on mixed moments even when depth counts agree.
 
