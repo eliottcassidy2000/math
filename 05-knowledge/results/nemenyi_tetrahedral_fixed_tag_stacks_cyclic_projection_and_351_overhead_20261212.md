@@ -31,3 +31,38 @@ The core addresses \(A_7=\{\alpha\cdot x:x\ge0,\ \sum x_i\le7\}\) are 120 distin
 Take the earliest r starts after removing those seven; they begin 215,260,275,320,335,380. For r≥1 the maximum of all selected addresses plus one is \(v=30r+336\) when r is odd and \(v=30r+351\) when r is even. Each statement reduces to listing the 120 and 20 simplex addresses and comparing their differences.
 
 In the [zero-slack long-cutoff model](https://github.com/eliottcassidy2000/math/blob/a8a3d001b6d356439ae4987bfb08521ec1859e86/05-knowledge/results/fermat_tetrahedral_cutoff_eight_unique_cyclic_code_and_exact_progression_overhead_20261212.md), with D≥8 divisible by 8, use exponent v for the long mark, \((D/8)v+\alpha_i\) for the three short marks, and \((D/2)v+s_i\) for the square-zero marks. Then each visible monomial has exponent qv plus a distinct address in [0,v) at its weighted degree q. Without a square-zero mark the addresses lie in \(A_7\), with one they lie in \(s_i+A_3\), and with two the monomial is already invisible. Weighted degrees q≥D vanish. Thus the target cutoff is \(Dv\). This improves the explicit upper bound of 443 on overhead while retaining the exact slope 30. It is a construction, not an optimal-boundary claim. The cutoff concerns the finite coefficient model, not global Frobenius descent.
+
+
+## A finite reduction for the eventual periodic boundary
+
+This makes the remaining many-phase question finite if the fixed nonnegative tags use zero slack and the eventual start pattern itself is an exact sharp stack projection. Any fixed chart beating the uniform overhead of 351 for all sufficiently large populations has signed period \(p\le23\). This does not cover finite defects that deliberately add further nonperiodic starts, or variable-tag constructions.
+
+Indeed on the reduced two coordinates a generating character can be written \(A w+B h\pmod{30p}\), with \(A=5pu\), \(u=1\) or 5, since the \(w\)-axis generator has order six. The period relation gives \(2pu+B+3u\epsilon\equiv0\pmod6\), and cyclicity gives \(\gcd(B,p)=1\). The center phases are
+\[
+(2A+5B)j + 3A B_j \pmod{30p},
+\]
+up to a common translate (here \(B_j\) is the binary layer label, distinct from the integer coefficient \(B\)). The step \(K=2A+5B\) is divisible by 15 and \(K/15=(2pu+B)/3\) is prime to \(p\). The binary term is exactly 0 or 15p. Thus modulo 30p the selected phases occupy one slot from each antipodal pair of a translated \(2p\)-point grid of spacing 15.
+
+If \(T\) is the largest nonnegative short tag, the four homogeneous coefficients sit within an interval of width \(T\). In canonical coordinates their circle values, up to common translation and permutation, are \(0,A,B,-2A-B\). Their circular width is at least \(10p\): change all signs if necessary to set \(A=5p\). A hypothetical interval of width below \(10p\) containing 0 and \(5p\) forces lifts of \(B\) and \(-2A-B\) with sum strictly between \(-10p\) and \(20p\). The sum is congruent to the endpoints of that open interval, a contradiction. So \(T\ge10p\), including when the short tags use a different homogeneous coordinate as zero.
+
+For a population divisible by p, the last start is at least \(30r-15p-15\), even before core exclusions: all starts are nonnegative, and p distinct sites spaced by 15 have their p-th site at least \(15(p-1)\) in the first period. Adding the largest half address \(3T\) and one for the exclusive cutoff gives
+\[
+v-30r\ge 3T-15p-14\ge 15p-14 .
+\]
+Thus overhead at most 351 requires \(p\le24\) and \(T\le121+5p\). The obstruction \(3\nmid p\) discards 24. This provides a finite search over all potentially better **exact periodic tails** without choosing an ad hoc period cutoff.
+
+## Independent period-60 parity check
+
+The concurrent [Euclid proof](https://github.com/eliottcassidy2000/math/blob/c942b44b6ef31edf889410bc3309053b9c4055d9/05-knowledge/results/euclid_tetrahedral_cutoff_eight_two_phase_boundary_351_20261212.md) certifies the minimax two-phase overhead. In the sharp infinite two-phase chart, independently splitting the objective by the parity of r gives the exact constants 336 (odd) and 351 (even) for \(r\ge39\). The even-only optimum admits an extra phase pair \(\{5,20\}\) for the same sorted tags \((1,19,50)\); the pair \(\{20,35\}\) remains the unique choice attaining both bounds. This extra tie is not a second minimax optimum.
+
+For a literal finite verification, the unrestricted earliest start at even r is at least \(30r-45\), and at odd r at least \(30r-30\). Thus any matching or improving lift has \(T\le131\) (and \(T\le121\) for the odd objective). At \(r\ge39\) the last start is beyond \(7T\), so all core-forbidden starts in the phases can simply be counted once. Check the 37,820 sorted triples of residues mod 60. Exactly 32 give 40 distinct half addresses after the two shifts 0 and 15. Among the bounded lifts there are 352 triples with those residues and 138 with distinct full core addresses. Check all 60 phase translations of each, for 8,280 phase evaluations. In pseudocode:
+
+    A := short address values of degree <= 7
+    H := short address values of degree <= 3
+    F := the set of nonnegative values in A-H
+    S := sorted phase pair {s, s+15 mod 60}
+    d := count of x in F with x mod 60 in S
+    j := r+d-1
+    overhead := 60 floor(j/2) + S[j mod 2] + max(H) + 1 - 30r
+
+This is constant as r increases by two in the stated range. The reductions and parity search apply only to fixed tags with exact sharp periodic tails and zero slack.
