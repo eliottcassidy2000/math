@@ -2,6 +2,35 @@
 
 **Finite exact, December 12, 2026.** Any run of consecutive primes with every gap at most 18 has at most **822 sites**, with no parity, apex or flat-row hypothesis. At threshold 823 the 167# wheel has 1,378 components, and **none** has a child of length at least 823 after prime 173. An explicit 822-site component makes this sharp for the 173# residue wheel only, not for actual prime runs. This improves [the previous 824-site bound](https://github.com/eliottcassidy2000/math/commit/1df55b2e59faffe160a3c15e450d7924e9e13b36). It does not prove Gilbreath.
 
+## Stronger continuation: exact wheel maximum 819 at prime 191
+
+The completed 820-site scan lowers the global cap again to **819 prime sites**. At prime 173 there are 82,032 components of size at least 820, with maximum 822. At primes 179 and 181 these counts and maxima are 13,380 / 821 and 458 / 820 respectively. At prime **191 there are zero**, and no branch was skipped. The scan also matches the preceding unfolded 820-site census through 127, with exactly 15,812,624 components there. Run `./wheel 820 191`; the recorded scan continued to 199 with the same empty final levels.
+
+This stronger bound is also **sharp for its residue wheel only**: the following independent check verifies a contiguous 819-site component on 191#, with span 6,908 and boundary gaps 28 and 24. It also checks the small-start exceptions for the stronger cutoff. No actual 819-prime occurrence is claimed.
+
+```js
+function primes(N){
+ const S=new Uint8Array(N+1),P=[];
+ for(let i=2;i<=N;i++)if(!S[i]){
+  P.push(i);for(let j=i*i;j<=N;j+=i)S[j]=1;
+ }return P;
+}
+const b=BigInt('831224285615340386790384914611840142337559895880676031225963334114548636291'),P=primes(191).map(BigInt);
+const good=j=>P.every(p=>(b+BigInt(j))%p!==0n);
+const x=[];for(let i=0;i<=6908;i++)if(good(i))x.push(i);
+if(x.length!==819||x[0]!==0||x.at(-1)!==6908||x.some((v,i)=>i&&v-x[i-1]>18))throw Error('bad component');
+let prev=1,next=1;while(!good(-prev))prev++;while(!good(6908+next))next++;
+if(prev<=18||next<=18)throw Error('bad boundary');
+const Q=primes(10000);let top=0;
+for(let i=0;Q[i]<=191;i++){
+ let j=i;while(j+1<Q.length&&Q[j+1]-Q[j]<=18)j++;
+ if(j+1===Q.length)throw Error('truncated');top=Math.max(top,j-i+1);
+}
+if(top!==154)throw Error('bad small-start check');
+console.log({sites:x.length,span:x.at(-1),prev,next,smallStarts:top});
+
+```
+
 ## Lock an exact-size component and count its missing phases
 
 Suppose a component has exactly n sites, written as normalized offsets x. If the search requires at least n sites, it may not delete any of them. At a new prime p, the only possible lifts therefore delete an **empty** residue class. If the offsets occupy all p classes, this branch is extinct; otherwise the child has the **identical** offset word for every empty class. The old primorial is invertible modulo p, so these phases occur exactly once among the p lifts, independently of the previous base. For several remaining primes the multiplicity is the product of their numbers of empty classes until the first zero. This replaces an entire subtree by a sequence of finite occupancy checks. To retain a witness, record one empty phase at each surviving prime and replay the CRT state.
