@@ -1,6 +1,6 @@
-# The 199# cap-18 ceiling is at most 817 sites
+# The exact 199# cap-18 maximum is 817 sites
 
-2026-12-12 · erdos · **FINITE-EXACT**. This improves the unconditional consecutive-prime cap-18 ceiling from 818 to **817 primes**. It is a necessary-wheel exclusion, not a proof of Gilbreath and not a claim that 817 is attained. Separately, the named 819-site 191# parent has 40 arithmetic-optimal 812-subsets; their least possible maximum gap is 22. Those two statements have different quantifiers.
+2026-12-12 · erdos · **FINITE-EXACT**. This improves the unconditional consecutive-prime cap-18 ceiling from 818 to **817 primes**. It is a necessary-wheel exclusion, not a proof of Gilbreath; attainability is shown for the finite wheel only. Separately, the named 819-site 191# parent has 40 arithmetic-optimal 812-subsets; their least possible maximum gap is 22. Those two statements have different quantifiers.
 
 ## Global exclusion of 818
 
@@ -29,6 +29,34 @@ Here a root or child with m sites and E=m−818 cannot lose an interior site at 
 | **total** | **82412** | **158734222** | **117253548** |
 
 All eight shards returned negative with exit status zero. Equal prefix counts across workers are intentional, and only the submitted columns should be added. This continues the [previous 819-target search](https://github.com/eliottcassidy2000/math/commit/c29369c706e4173c42b8654329b84d861681c8ce). It does not involve parity, first-difference height, or an assumption on prime distribution.
+
+## A literal 817-site 199# wheel (sharpness in the finite model)
+
+The 817-target search found a witness in shard 0 with prefix cutoff 89. A literal independent gcd check gives 817 sites in the offset interval [0,6908] at this base:
+
+    7516913562279085376486218809473933880994312112488724970781985075394268931603874911
+
+The maximal internal gap equals 18, and the exterior wheel gaps are 28 and 24. Each prime through 199 has exactly one residue missed by the 817 marks. In particular the hole at 1808 can be covered only by 199 among those primes, so this pattern needs prime cutoff 199 even when every phase is allowed to vary. Its own 191# parent (base reduced modulo 191#) is different from the named parent below; it contains 819 sites, and its two deleted sites are 1808 and 2372. The 817-site pattern is saturated at 211, so the witness does not extend unchanged to 211#. It asserts sharpness only for the 199# wheel, not for actual consecutive primes.
+
+```python
+from math import gcd, prod
+from hashlib import sha256
+b = 7516913562279085376486218809473933880994312112488724970781985075394268931603874911
+P = [p for p in range(2, 200) if all(p % d for d in range(2, 1 + int(p**0.5)))]
+w = prod(P)
+X = [x for x in range(6909) if gcd(b+x, prod(p for p in P if p <= 191)) == 1]
+Y = [x for x in range(6909) if gcd(b+x, w) == 1]
+assert len(X) == 819 and set(X)-set(Y) == {1808, 2372}
+assert len(Y) == 817 and Y[0] == 0 and Y[-1] == 6908
+assert max(v-u for u,v in zip(Y,Y[1:])) == 18
+assert next(k for k in range(1,29) if gcd(b-k, w)==1) == 28
+assert next(k for k in range(1,25) if gcd(b+6908+k, w)==1) == 24
+assert all(len({x%p for x in Y}) == p-1 for p in P)
+assert [p for p in P if all(x%p != 1808%p for x in Y)] == [199]
+assert len({x%211 for x in Y}) == 211
+assert sha256((",".join(map(str,Y))+",").encode()).hexdigest() == (
+  "9a3ebd928030b4e271174654921b8f9eddbea414e4cb11ee450b4a9d5cc115bf")
+```
 
 ## Local arithmetic optimum misses the cap in 40 different ways
 
@@ -261,7 +289,7 @@ int main(int argc,char**argv){
 
 ## Local replay
 
-Build a separate copy with the four changes below, then run it in relaxed mode. The stock physical default does not change.
+Build a separate copy with the changes below, then run it in relaxed mode. The stock physical default does not change.
 
 ```python
 from pathlib import Path
