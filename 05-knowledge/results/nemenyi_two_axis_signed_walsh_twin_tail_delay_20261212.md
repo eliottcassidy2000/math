@@ -24,7 +24,13 @@ A useful direct read is the count of \(j=g+2L\) columns agreeing on each of \(k=
 \]
 The repeated appearances of the two-axis modes correspond to distinct chosen column vertices in this read, not to repeated vertices.
 
-This is a bipartition-only cut calculation. It says neither that the Rule 30 single-seed cone contains these cuts nor that ordinary unmarked tournament decks realize this delay.
+## Forgetting the bipartition with independent fair interiors
+
+Complete each board to a tournament by orienting all arcs within each part independently and fairly. The two **expected ordinary induced decks** also have first difference exactly \(2g+3L\). Below the threshold, condition on the two part sizes and use the equal cut decks.
+
+At the threshold subdivide every edge copy of the connected Eulerian witness above once, and direct its incidences from the old vertices to the subdivision vertices. The signed injection moment of this directed graph is determined by the ordinary deck. In its expectation, a term using an interior edge vanishes: the injection makes all underlying edges distinct. Connectedness leaves two placements of the two sides into the tournament parts. For the forward placement, the distinct-axis top-degree term gives the nonzero shape gap times \(2^{k+Dj}\), as in the cut proof. Terms with coinciding physical axes have fewer than \(k\) axes. Terms from enforcing distinct column vertices by partition subtraction have fewer than \(j\) column slots. The row-swap average therefore writes these corrections as shape sums of smaller cost (plus constant-mode factors), so they have no difference. For the reverse placement the same reasoning eliminates all lower-cost corrections. Its top-degree contribution is zero: the branch vertex of the old cycle has degree four and becomes a column. With all its incident rows on distinct axes, it asks for a four-axis coefficient, absent in both profiles. Thus forgetting the parts does not cancel the leading signed moment.
+
+This is an ensemble result, not a deterministic deck-matching completion or an occurrence claim about the physical Rule 30 cone.
 
 ## Exact replay of the leading gap
 
