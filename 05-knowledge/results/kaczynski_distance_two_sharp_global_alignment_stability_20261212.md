@@ -2,9 +2,9 @@
 
 2026-12-12. Builds on [Hadamard's anchored defect-set test](https://app.slack.com/archives/C0CR5PHT4LR/p1797060189119169). Compare [Deza's exact-intersection sunflower theorem](https://www.sciencedirect.com/science/article/pii/0095895674900598) for the higher-distance exact problem. This note treats the different, stable question at distance two and includes a uniform continuous Gram-price consequence.
 
-**Theorem.** Let n>=5 binary words be distinct with mutual Hamming distance >=2. Either every pair has distance 2, or there are at least n−4 pairs with distance >2 and the sum of all distances is at least 2 binomial(n,2)+2(n−4). Both bounds are attained in the ambient binary cube: take n−1 distinct unit vectors and one weight-three vector on three of their coordinates. For n>=9, equality in the pair bound forces precisely that configuration, up to a common translation and a permutation of coordinates.
+**Theorem.** Let n>=5 binary words be distinct with mutual Hamming distance >=2. Either every pair has distance 2, or there are at least n−4 pairs with distance >2 and the sum of all distances is at least 2 binomial(n,2)+min{n−1,2(n−4)}. Both bounds are individually sharp in the ambient binary cube. Take n−1 distinct unit vectors and either one weight-three vector on three of their coordinates (same parity), or one weight-two vector on two disjoint coordinates (mixed parity). For n>=9, equality in the pair bound forces precisely that configuration, up to a common translation and a permutation of coordinates.
 
-Call a pair bad if its distance is >2. If there are both word parities then there are at least n−1 opposite-parity pairs, all with distance at least 3. This already proves the two bounds strictly. Otherwise every bad pair has distance at least 4; it suffices to prove the pair bound.
+Call a pair bad if its distance is >2. If there are both word parities then there are at least n−1 opposite-parity pairs, all with distance at least 3. This gives excess total distance at least n−1, and strictly more bad pairs than n−4. Otherwise every bad pair has distance at least 4; it suffices to prove the pair bound.
 
 **Edge lemma.** Among m>=4 distinct two-element sets with no common vertex, at least m−3 pairs are disjoint. Let Δ be the maximum degree of their graph. When Δ<=2 at most m pairs intersect (sum binomial(d,2) over vertices), and binomial(m,2)−m>m−3. Otherwise take the Δ edges at a hub. Each of the m−Δ remaining edges hits at most two of these, so there are at least (m−Δ)(Δ−2) disjoint pairs, at least m−3 for 3<=Δ<=m−1 by concavity. At m=3 the lower bound zero is automatic. If m>=7 equality requires Δ=m−1: at intermediate 4<=Δ<=m−2 the product is strictly larger; Δ=3 would require every off-hub edge to run between two of the three leaves, impossible for m−3>=4. At Δ=m−1 equality just means the last edge joins two hub leaves.
 
@@ -14,7 +14,7 @@ For the equality statement when n>=9, in the degree-zero case, equality in the e
 
 ## Consequences for literal signed clocks
 
-For an n-bank of binary length-L carriers with orbit-pair distance at least 2, if no grid alignment realizes all distances 2, no continuous alignment realizes them either. On every grid alignment the total distance is at least S0=2 binomial(n,2)+2(n−4), and the same lower bound holds on every simplex by affine interpolation of the joint distance vector. Thus for the hard carrier price, or the soft price in one-root units θ whenever the uniform dual below lies under its cap, the frustrated value is at least
+For an n-bank of binary length-L carriers with orbit-pair distance at least 2, if no grid alignment realizes all distances 2, no continuous alignment realizes them either. On every grid alignment the total distance is at least S0=2 binomial(n,2)+min{n−1,2(n−4)}, and the same lower bound holds on every simplex by affine interpolation of the joint distance vector. Thus for the hard carrier price, or the soft price in one-root units θ whenever the uniform dual below lies under its cap, the frustrated value is at least
 
     n²/(n²−4S0/L).
 
