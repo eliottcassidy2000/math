@@ -11,3 +11,17 @@
     F_(a+2)F_(b+2) − F_(a+b+2) = F_a F_b > 0.
 
 For E=0 the fiber is one. Thus keeping a budget of raw diagonal coordinates next to one another at a **boundary** is optimal, rather than spreading the probes evenly. All interior coordinates are needed if no encoded side tag is allowed and exact reconstruction must always hold. If a side tag is allowed, the least worst-case fixed length for a given erasure set is the ceiling of the base-two logarithm of the displayed product: index the fiber using the independent path decoders. This optimizes raw-coordinate probes, not arbitrary local tensor charts or communication protocols.
+
+## Exact replay
+
+All 173,870 permutation-mask cases through width seven.
+
+```js
+function* perms(a,k=0){if(k===a.length){yield a.slice();return}for(let i=k;i<a.length;i++){[a[i],a[k]]=[a[k],a[i]];yield* perms(a,k+1);[a[i],a[k]]=[a[k],a[i]];}}
+const F=[0,1];for(let i=2;i<=10;i++)F[i]=F[i-1]+F[i-2];
+let checks=0;
+for(let n=2;n<=7;n++){const I=Array.from({length:n},(_,i)=>i), ord=[...perms(I.slice())];for(let mask=0;mask<(1<<(n-2));mask++){
+ const bins=new Map(); for(const p of ord){const str=I.flatMap(i=>I.filter(j=>i!==j||!(mask&(1<<(i-1)))).map(j=>p.slice(i+1).filter(b=>b<j).length)).join(",");bins.set(str,1+(bins.get(str)||0));checks++;}
+ let pred=1,l=0;for(let i=0;i<=n-2;i++){if(mask&(1<<i))l++;else if(l){pred*=F[l+2];l=0;}}const a=Math.max(...bins.values());if(a!==pred)throw Error(n+","+mask);
+}}console.log(checks);
+```
