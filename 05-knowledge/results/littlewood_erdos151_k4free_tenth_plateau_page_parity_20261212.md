@@ -11,10 +11,10 @@ Write s(G) for the maximum size of a set containing no nontrivial maximal clique
 If there is a counterexample in the stated range, take a K4-free one of smallest order n and set h=H(n). Minimality gives n=R(3,h), since otherwise deletion of one vertex leaves the same H. Also Δ(G)≤h−1.
 
 For v∈V(G), let P_v be G[N_G(v)] with its isolates removed and put t(v)=d_G(v)−α(P_v). Since the link is triangle-free, t(v) is the minimum size of a set D_v⊆N_G(v) hitting every maximal clique of the link, including isolated vertices. If u,v are nonadjacent, any safe set in G−({u,v}∪D_u∪D_v) remains safe when u and v are added: a maximal nontrivial clique containing exactly one of them would have its other vertices forming a maximal clique in that vertex's link. Thus minimality implies
-\[
+$
 t(u)+t(v)\ \ge\ n-1-R(3,h-2)
-\]
-for h≥3. Indeed if n−2−t(u)−t(v)≥R(3,h−2), the smaller graph would supply h−2 vertices and the two roots finish. The Ramsey values used below are [R(3,7)=23](https://doi.org/10.1016/S0021-9800(68)80012-8), [R(3,8)=28](https://doi.org/10.1002/jgt.3190160111), [R(3,9)=36](https://doi.org/10.1016/0095-8956(82)90055-7), and [40≤R(3,10)≤41](https://arxiv.org/abs/2401.00392). For h=9 or h=10 the right-hand side is at least 11. Hence X={v:t(v)≤5} is a clique in G and has at most three vertices.
+$
+for h≥3. Indeed if n−2−t(u)−t(v)≥R(3,h−2), the smaller graph would supply h−2 vertices and the two roots finish. The Ramsey values used below are [R(3,7)=23](https://doi.org/10.1016/S0021-9800(68)80038-9), [R(3,8)=28](https://doi.org/10.1002/jgt.3190160111), [R(3,9)=36](https://doi.org/10.1016/0095-8956(82)90055-7), and [40≤R(3,10)≤41](https://arxiv.org/abs/2401.00392). For h=9 or h=10 the right-hand side is at least 11. Hence X={v:t(v)≤5} is a clique in G and has at most three vertices.
 
 ## 2. Every high page must join the two degree-nine vertices
 
@@ -27,14 +27,14 @@ The same Bikov catalogue says an eight-vertex core link containing a degree ≥4
 ## 3. The page budget and parity exclude ab
 
 By [Seymour's theorem](https://doi.org/10.1093/qmath/25.1.303), a minimal non-2-colorable hypergraph has at least as many hyperedges as vertices. In the triangle hypergraph of C, a minimal non-2-colorable subfamily must use every C-edge, or else C minus that edge would still arrow. Therefore |T(C)|≥|E(C)|. With k=p(ab)≥4 and
-\[
+$
 D=\sum_{e\ne ab}(3-p(e)),
-qquad
+\qquad
 0\le k-3-D=3(|T(C)|-|E(C)|),
-\]
+$
 the defect D is small and is constrained modulo three.
 
-If k≥6, let S=N_C(a)∩N_C(b) and A=N_C(a)\setminus(S∪{b}). The k vertices of S are independent and |A|=8−k. The number of incidences between A and S in the link at a is at most 3(8−k), because p(ay)≤3 for y∈A. Summing p(az)=1+|N_C(z)∩A| over z∈S gives a deficit of at least 5k−24 on these az edges. The same bound holds on the distinct bz edges. Hence D≥2(5k−24)>k−3, impossible.
+If k≥6, let S=N_C(a)∩N_C(b) and A=N_C(a) minus (S∪{b}). The k vertices of S are independent and |A|=8−k. The number of incidences between A and S in the link at a is at most 3(8−k), because p(ay)≤3 for y∈A. Summing p(az)=1+|N_C(z)∩A| over z∈S gives a deficit of at least 5k−24 on these az edges. The same bound holds on the distinct bz edges. Hence D≥2(5k−24)>k−3, impossible.
 
 If k=4, then D=1 by the congruence, so the only deviations from page three are ab at page four and one edge f at page two. At every vertex in C the sum of incident page counts is even, since it counts its triangles twice. With 3d_C odd only at a,b, the mod-two boundary of the deviating edge set must be {a,b}. The edge ab already supplies this boundary, so f would have empty boundary, impossible in a simple graph.
 
