@@ -2,14 +2,11 @@
 
 Let q_d be the fraction of strict marked comparison chambers of the depth-d absolute-difference cone where the integer operator uses only its endpoints. All sign assignments have equal weight, as in [Euclid's exact chamber census](https://github.com/eliottcassidy2000/math/commit/5c8ee2fc9b9b6d705cb86d4c0f1a3b60c2cc41e9). This is not a raw-input volume probability.
 
-At dyadic depths the quantity
-[
-  lambda_m=rac{-log_2 q_{2^m}+1/2}{3^m}
-]
+At dyadic depths the quantity `lambda_m = (-log2(q_(2^m)) + 1/2) / 3^m`
 is nonincreasing and nonnegative, so it converges. The exponent 3^m has an exact gluing explanation: the contribution in q_{2d} from paths whose backward coefficient profile at time d is already endpoint-only is **q_d^3/2**. This also gives an all-depth lower bound using the exact depth-eight count:
-[
-  q_{2^m} ge 2^{1/2-0.440019,3^m}quad (mge3).
-]
+
+`q_(2^m) >= 2^(1/2 - 0.440019 * 3^m)` for `m >= 3`.
+
 We do not prove that the normalized exponent has a positive limit or determine its value.
 
 ## Exact clean-seam contribution
@@ -18,7 +15,7 @@ Read the signed comparison matrices by transposition, starting at a single coeff
 
 In either cone, regrow the isolated profile for all d updates. The two outer subprofiles are independent. To get the full endpoint event, each isolated output must itself have just its two unit endpoints. Indeed all coordinates except the midpoint come from only one cone, and each midpoint-bound endpoint coefficient is always a unit (unique extreme path). Conditional on these isolated successes, the signs of the two coefficients about to meet are independent and fair: negate all signs used in the last row of either cone, which preserves its magnitude profile. Thus the midpoint cancels with probability 1/2. This is necessity as well as sufficiency *on the marked seam*, proving the exact q_d^3/2 contribution. Other midway profiles can also succeed, so q_{2d} >= q_d^3/2. The shift by 1/2 in lambda cancels that gluing cost.
 
-For example, the depth-eight exact value 50343/2^27 gives lambda_3 = 0.440018386... . The clean halfway seam at depth eight contributes just 15625/2^26, about 63.56% of that total. Thus a count limited to individually successful halves misses a significant part of the chamber measure, even though it supplies a useful recursive lower bound.
+For example, the depth-eight exact value 50343/2^27 gives lambda_3 = 0.440018386... . The clean halfway seam at depth eight contributes just 125/2^19, about 63.56% of that total. Thus a count limited to individually successful halves misses a significant part of the chamber measure, even though it supplies a useful recursive lower bound.
 
 ## The strictly binary coefficient history is exponentially negligible
 
