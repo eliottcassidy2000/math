@@ -51,6 +51,14 @@ Start with all 3N/2 cubic queries. Choose a consistent cut-codeword y minimizing
 
 The finite control removes every four-edge set from the 4×10 probe bank; all 2,340 disconnecting choices leave just one vertex or an adjacent pair on the smaller side. It checks the underlying cut claim, not a lower bound on the additive five-query gap.
 
+### Any fixed e≥3: constant overhead when the dimensions admit a regular product
+
+The same method strengthens [Shannon's O_e(√N) additive bound](https://github.com/eliottcassidy2000/math/commit/02f7a4a00e9637e2baa9152f818975dd90c5a7c3) to **O_e(1)** on rectangles with both sides above 2e and with (e+1)mn even. Use an (e+1)-regular product bank with row degree e−1 and column degree two; transpose if the odd factor degree e−1 needs the even side. The no-lie lower bound is again (e+1)N/2, because a cut of size ≤e would let a rival reproduce that whole transcript.
+
+Indeed every cut of size at most 2e has at most floor(2e/(e−1)) split rows and at most e split columns, by the factor cut bound. There is at least one full line of each kind; every full row and full column then belongs to the same side by their intersections. The other side S consists only of cells in the product of the split row and split column sets, so |S|≤3e. Moreover S is connected in the probe graph: if it had two components their individual cuts would each cost e+1. Choose any candidate within e errors of the first transcript. Any rival differs on such a small cut and that cut must contain a mismatching edge of the chosen candidate, or the rival's distance would exceed e. Therefore the whole small side of any rival is within graph distance 3e−1 of one of the at most 2e mismatch endpoints. The union of these balls contains O_e(1) vertices because the starting graph has degree e+1. This concentrates every rival in one bounded set of cells even if the adversary and mismatch locations are arbitrary.
+
+Choose a reference outside the union and re-read the relative values of those cells truthfully, using two rook edges per value and 2e+1 repetitions per edge. If the entire board has no cell outside, its size is already bounded in terms of e and any finite distance-2e+1 multibank suffices for O_e(1) additional reads. This gives an explicit constant-overhead correction scheme. It does not address the case of odd N with even e, or seek a sharp constant as e grows.
+
 ```js
 
 const E=(i,j)=>i<j?[i,j]:[j,i];
