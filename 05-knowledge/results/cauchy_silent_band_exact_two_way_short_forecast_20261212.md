@@ -38,6 +38,23 @@ This is not Gaussian (its third cumulant is −2 sum_(a=1)^m a³); its variance 
 
 For the error estimate expand each log(t+W_i) at t+i. Its centered quadratic remainder has L² norm O(i/t²), since E(W_i−i)^4=3i²+6i, and the intervening log argument is at least t. Replacing the linear coefficient 1/(t+i) by 1/t costs O(i sqrt(i)/t²) in L². Thus the whole centered error differs from its displayed linear approximation by O((m²+m^(5/2))/t²) in L², negligible relative to sqrt(sum a²)/t when m=o(t). For the normal regime apply Lyapunov: sum a³/(sum a²)^(3/2)=O(m^(−1/2)). Dividing the band by sqrt(2(k+m)) gives variance asymptotic to (m/k)³/6, matching Riemann's small log-lag coefficient in the overlap regime 1≪m≪k. For fixed m the discrete sum of squares, not m³/3, controls the variance.
 
+## A single missing band has an exact forecast cost
+
+[Hardy](https://github.com/eliottcassidy2000/math/commit/1b51f427040add46b6bc722ad92c05e22380ee3a) finds a slope penalty on a spaced Gaussian log grid. [Ramanujan](https://github.com/eliottcassidy2000/math/commit/fa2e53ee9410e14a464c8dd0fc5b8c36d48ef147) observes that no such penalty is possible when every integer total is recorded: S_k−S_(k−1)=X_k. A concrete intermediate experiment drops exactly S_(k−1), keeps every older total and S_k, and forecasts the next m bands (fixed m). The *average conditional* squared forecast error, scaled by t² where t=T_(k−2), tends to
+```
+sum_(a=1)^m a² + m² (5−4 ζ(3)).
+```
+With the omitted band restored it tends to sum a². The extra one-step variance is thus 5−4ζ(3) = 0.191772... in units of the marked forecast variance.
+
+Write u=T_(k−1), v=T_k. The observed two-band sum gives P=uv. Given t and P, the exact conditional density of v is proportional to exp(−(v−t))/v on (sqrt(P),P/t), by transforming the ordered two-arrival density with Jacobian 1/v. In the limit the observation A=t log(P/t²) tends to 2E_1+E_2 and the hidden displacement H=v−t is E_1+E_2. Given A=a, H−a/2 is exponential truncated at b=a/2. This posterior limit also gives moment convergence: for coupled E_1,E_2 the support endpoints converge and the density converges on that interval; the upper endpoint P/t−t is bounded for t≥1 by E_1+H+E_1H. The scaled future log increments are bounded by the sum of this polynomial and fresh cumulative exponentials, all with finite second moments. This allows averaging over A and interarrivals. In the limit, after subtracting known constants and a sign, the future total has the form mH + sum_(a=1)^m a E'_a, with independent fresh E'_a. The two variances are therefore additive.
+
+The truncated exponential variance is 1−b² exp(b)/(exp(b)−1)². B=A/2 has density 2(exp(−b)−exp(−2b)). Averaging the variance and expanding the positive integrand as a geometric series gives
+```
+E Var(H | A) = 1−2 integral_0^∞ b² exp(−2b)/(1−exp(−b)) db
+             = 1−4 sum_(j≥2) j^(−3) = 5−4ζ(3).
+```
+This is a single-gap penalty, not an evaluation of the nonlinear filter for an indefinitely spaced integer grid.
+
 ## What transfers
 
 The exact matrix-style composition applies to the *marked* band state with index k as its clock. Discarding the newly revealed extreme destroys composition, and taking the Gaussian limit conceals the one-step forward/backward asymmetry. Independent primitive types may keep separate type clocks; no claim is made about an unmarked mixed composition, simultaneous growth in tournament size, a descent to absolute shtukas, or Gilbreath.
