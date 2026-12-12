@@ -13,11 +13,11 @@ Fix the directed spine 0→1→2→3→4 of the [order-five tiling chart](https:
 | ABC | doubled | 02 |
 | BCA | doubled | 13 |
 | CAB | doubled | 24 |
-| ACB | singleton | 03 |
-| BAC | singleton | 04 |
+| ACB | singleton | 04 |
+| BAC | singleton | 03 |
 | CBA | singleton | 14 |
 
-The doubled types are the three length-two chords; the singleton types use the three longer chords. One marked heavy/light switch is one marked tile flip, so this identifies the two labeled six-cubes, including their Hamming metric. The spatial reflection i↦4−i followed by tournament converse fixes the spine and permutes the bits by (02 24)(03 14). It matches the seam reflection A↔C on the actual red masks: this swaps ABC/CAB and ACB/CBA, fixing BCA and BAC. The larger permutation group on seam types is not automatically a symmetry of the marked order-five tournament. For instance cycling the two triples in the displayed order does not even descend to a permutation of the twelve tournament isomorphism classes; the replay checks both relative orientations of those cycles.
+The doubled types are the three length-two chords; the singleton types use the three longer chords. One marked heavy/light switch is one marked tile flip, so this identifies the two labeled six-cubes, including their Hamming metric. The spatial reflection i↦4−i followed by tournament converse fixes the spine and permutes the bits by (02 24)(03 14). It matches the seam reflection A↔B on the actual red masks: this swaps ABC/CAB and BAC/CBA, fixing BCA and ACB. The action on these names is computed from the red edge set; an odd relabeling reverses the order encoding. The larger permutation group on seam types is not automatically a symmetry of the marked order-five tournament. For instance cycling the two triples in the displayed order does not even descend to a permutation of the twelve tournament isomorphism classes; the replay checks both relative orientations of those cycles.
 
 There is a second exact chart, related to the [cycle-half archive](https://github.com/eliottcassidy2000/math/blob/main/07-reflections/the-even-graph-is-the-tournaments-cycle-half.md). Read a chord mask δ as a difference cochain relative to the forward tournament, zero on spine edges. Add the boundary of the vertex function s_i=δ_(0i), s_0=0. This is switching the difference cochain and makes all four edges incident to vertex 0 zero. The six surviving entries on vertices 1–4 are a **labeled four-vertex tournament mask**:
 ```
@@ -62,9 +62,9 @@ Thus the square-minus-cube slice of Catalan is the integer elliptic equation Y²
 
 **Twenty-seven labels, characteristic three.** Put the Paley tournament on F₂₇, with u→v iff v−u is a nonzero square. Here −1 is a nonsquare, so this is an orientation. A distinct zero-sum triple is exactly an affine F₃-line T={r,r+d,r−d}. Its three differences around the cycle are all d, hence every such line is a directed triangle. Its root polynomial is
 ```
-∏_(x∈T) (T_variable−x) = T_variable³−d² T_variable−(r³−d²r).
+∏_(x∈T) (U−x) = U³−d² U−(r³−d²r).
 ```
-Equivalently substitute T_variable=d y and test the coefficient of y³−y by trace to F₃. For a=−d² the kernel of x³+ax is the one-dimensional line F₃d, so exactly nine b give split cubics, and the other 18 give no roots and are irreducible. There are 13 choices of a of this form. The other 13 nonzero a give invertible additive maps, hence one root each for 27 choices of b. At a=0 there are 27 triple-root cubics. The complete census is therefore **117 split, 234 irreducible, 351 with one root, 27 triple**. The discriminant is −a³ in this chart; the 27 term has vanished, while the additive root-return condition is still essential.
+Equivalently substitute U=d y and test the right-hand side of y³−y=b′ by trace to F₃: this image is the trace-zero subspace, since the kernel has three elements. For a=−d² the kernel of x³+ax is the one-dimensional line F₃d, so exactly nine b give split cubics, and the other 18 give no roots and are irreducible. There are 13 choices of a of this form. The other 13 nonzero a give invertible additive maps, hence one root each for 27 choices of b. At a=0 there are 27 triple-root cubics. The complete census is therefore **117 split, 234 irreducible, 351 with one root, 27 triple**. The discriminant is −a³ in this chart; the 27 term has vanished, while the additive root-return condition is still essential.
 
 Mark a fourth vertex outside an affine root triangle in the 27-label tournament. There are **3 sources, 3 sinks, and 18 mixed attachments**, producing three of the four unlabeled size-four tournament classes. The transitive class is absent because the base roots already form a directed triangle. One way to see the counts is to translate the line to center zero. Negation pairs attachment counts r and 3−r, where r is the number of arrows out of the triangle to the fourth vertex. Every pair of vertices in the Paley tournament has six common out-neighbors, none inside this directed triangle for its constituent pairs. Thus n_0+n_1=12 and 3n_0+n_1=18, giving the stated counts. The replay checks this for all 117 affine lines.
 
