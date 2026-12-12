@@ -35,6 +35,26 @@ Rotating the origin on both sides of an internal seam changes the two adjacent s
 
 Here is a completely binary, zero-diagonal 6-by-6 witness. Each bank has two triples rotated by F. Use only the first outer triple on each side. The first block connects each active left vertex to index i+1 in **both** middle triples. The second block connects each middle triple to index i+1 in the active right triple. Thus each active row has a single supported entry with value 2 at offset +2. Relabel only the second middle triple in the right tiling, giving its connection offset 0 instead of +1. This is the same right tiling as a bank-colored tournament up to a rotation preserving its internal 3-cycles. The left tiling is unchanged, the two cross charts still have zero diagonals, but each active output row now has two entries 1, at offsets +2 and +1. Even forgetting all outer names the output entry multisets differ; the Boolean products differ as well. Reduction modulo 2 turns the aligned product into zero and leaves the misaligned one nonzero. This does not use a label lost from a single amalgamation as if it were a full free matrix.
 
+## Exact cyclic phase lattice, and the first genuinely semilinear test
+
+**Cyclic forgetting.** Fix one outer orbit pair and let G be the gcd of its two periods. View its difference symbol in R=Z[t]/(t^G−1). For a two-step gluing, assume the independent rotations of the middle orbits are all allowed, for example inter-orbit seam orientations are uniform. Write F_j for the contribution of middle orbit j with zero phase, including W and repeated coefficients when its own period g divides G. A rotation multiplies F_j by a power of t. All phase-change differences generate exactly
+```
+L = (t−1)(F_1,...,F_s) inside R.
+```
+The adjacent phase changes generate the right side, and every difference of two translates telescopes into adjacent changes. This is the cyclic counterpart to [Euler's unrestricted permutation contrast lattice](https://github.com/eliottcassidy2000/abstract-structures/commit/6c67f245fa92d5800dbefda9915bfbd22cef199d), not the same symmetry group. Multiplication by (t−1) identifies Z[t]/(1+t+...+t^(G−1)) with the augmentation-zero lattice of R. Consequently the quotient of that lattice by L is literally
+```
+Z[t]/(1+t+...+t^(G−1), F_1,...,F_s).
+```
+Over a field its dimension is the degree of the gcd of these polynomials, including in characteristic dividing G, where characters alone miss multiplicities. With a single F coprime to 1+t+...+t^(G−1) over Q, the index is the absolute resultant. These assertions compare **the lattice generated** by phase changes, not the assertion that each lattice point is a single possible product.
+
+**Semilinear test.** Over a coefficient ring with automorphism σ, replace simultaneous invariance by U_i(Fx,Fy)=σ(U_i(x,y)). Fix the endpoint vertices and let M=lcm(n₀,n_k), N=lcm(n₀,…,n_k). The simultaneous shift F^M fixes both endpoints and permutes every admissible set of intermediate coordinates for a fixed tuple of differences. Each orbit has length N/M: it closes exactly when the shift is zero in every orbit. Its contribution for one weight z is the trace sum
+```
+z + σ^M(z) + ... + σ^(N−M)(z)
+```
+rather than (N/M)z in general. Here σ^N fixes z, since each factor returns after F^N. This is an exact replacement term, not a claim that the symbols remain integer convolution after semilinear transport.
+
+In particular, take fixed endpoints, a middle 3-cycle, and the integers of the unramified cubic extension of Q₃ with arithmetic Frobenius σ. Modulo 3 write F₂₇=F₃[x]/(x³−x−1). Frobenius cycles x,x+1,x+2, and the residue-field trace of 2x² is 1 (the three squares sum to 2). Choose any lift w of 2x². Set the left coefficients to σ^j(w) and the right coefficients all to 1. The resulting product is 1 mod 3, whereas every Frobenius-*invariant* integer block on the same orbit path gives a multiple of 3. This is a coefficient lift, not an ordinary binary arc labeling: the binary coefficients live in the σ-fixed ring. It identifies the first place where a putative shtuka comparison has to transport a trace operator rather than reuse the integer orbit weight.
+
 ## Source method and absolute-shtuka boundary
 
 - In the linked [matrix multiplication manuscript, Introduction](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/intro.tex), the multiplication tensor matches *the same* middle index j in e_(ij)⊗e_(jk)⊗e_(ki). For their formal circuit statement, the variables are algebraically independent and equality must hold as a polynomial/rational-function identity even over finite fields. A binary tournament specialization does not certify that general identity or bound its rank.
