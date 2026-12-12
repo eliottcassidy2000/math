@@ -29,3 +29,5 @@ The only candidate in {0,1,2} is (2,1), an illegal unit jump. This proves unique
 If the q=1 column saturates at zero or one, determine which as follows. Find the least odd q>1 with a saturated count ≥2. Such a q exists for n≥2, because there is a nontrivial cycle and its odd part cannot be 1 in this case. In that column all newly fixed cycles have odd part exactly q, by minimality. Their lengths are multiples of q, so the saturated count modulo q gives the number (0 or 1) of globally fixed points. This also resolves every other saturated zero-or-one column. Thus all f(d) for d≤n are recovered. Finally f(d)=Σ_{l|d} l·c_l gives the cycle counts by divisor subtraction.
 
 The construction does not assert the *first* defect coefficient without an apex is sufficient. The full polynomial records the whole disagreement distribution; normalized logarithms give a triangular set of matrix-like trace probes even in the presence of endpoint reversals.
+
+A direct replay enumerated all 43,818 partitions across sizes 2–32, forming the displayed integer log signatures for odd q≤n and powers 2^i≤2·2^ceil(log₂ n). No two signatures at a given size coincided.
