@@ -4,7 +4,7 @@ For odd $p$ let $q=p^d$ and specialize the normalized Pascal carry matrix at a p
 $$
 \left\{\left\lfloor\frac{k+((\gamma-1)p+\gamma)\operatorname{rev}_d(k)/q}{p+1}\right\rfloor:\ 0\le k<q\right\}.
 $$
-At $0,-1$ this is simply $\lfloor k/(p+1)\rfloor$. At the other points the digit reversal can move a column across the next layer. For example at $p=3,d=2$ the exponents at $0,-1$ are $(0,0,0,0,1,1,1,1,2)$, while those at $1$ are $(0,0,0,1,1,1,2,2,2)$. An exponent $e$ contributes $\max(H-e,0)$ to the image dimension over the residue field after retaining $H$ local digits.
+At $0,-1$ this is simply $\lfloor k/(p+1)\rfloor$. At the other points the digit reversal can move a column across the next layer. For example at $p=3,d=2$ the exponents at $0,-1$ are $(0,0,0,0,1,1,1,1,2)$, while those at $1$ are $(0,0,0,1,1,1,2,2,3)$. An exponent $e$ contributes $\max(H-e,0)$ to the image dimension over the residue field after retaining $H$ local digits.
 
 ## Inseparable local coordinates
 
