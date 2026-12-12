@@ -32,3 +32,17 @@ K^2=(\pi t^3)\ne0,\qquad K^3=0.
 Yet the image of the \(\pi^4\)-valuation sublattice contains the unscaled \(N_3(g)\equiv t^3-\pi t^2\) modulo \(\pi^2\), by its Newton weight four. That element does not belong to \(K^2\). This proves strict containment: higher cyclic characters do **not** satisfy the Walsh rule identifying every hidden power with a summed valuation threshold. The kernel of the *rational* cyclotomic sheet read remains square-zero here, because that reads one integral cyclotomic component, not separately its two ramified character embeddings.
 
 For the Klein group in this same ring, both generator differences evaluate to zero at precision \(\pi^2\); \(K=(s,t)\), \(s^2=t^2=0\), and \(K^2=(st)\) has two digits, while \(K^3=0\). At precision \(\pi\) both groups hide three digits, but cyclic products can survive for three factors and Klein products for just two. Hence the total number of invisible bits is not itself a substitute for the algebra of how they propagate.
+
+## 3. Inverse: the hidden-digit curve recovers the abelian port group
+
+Write \(D_G(k)\) for the number of hidden residue digits of the full character read at precision \(\pi^k\), with \(D_G(0)=0\). Then
+\[
+D_G(k)-D_G(k-1)=\#\{\mathbf j:w(\mathbf j)\ge k\},
+\]
+so all Smith weights can be recovered by successive differences (and the zero count from the known rank). Conversely they determine the invariant factors of \(G\), not just its order.
+
+Indeed their generating polynomial is a product of factors
+\[
+F_{a}(z)=\sum_{j=0}^{p^a-1}z^{p^{A-a}\sum_{s=1}^j p^{v_p(s)}} .
+\]
+Each factor has constant term one, its first positive exponent is \(p^{A-a}\), and that term has coefficient one. The least positive exponent in the product therefore gives the largest remaining cyclic order, and its coefficient gives exactly its multiplicity. Divide by those factors and repeat. If the base is assumed to be the minimal splitting ring but \(A\) is not otherwise supplied, the largest Smith exponent divided by \(\log_p|G|\) is \(\varphi(p^A)\), which recovers \(A\) for a nontrivial group. This is an inverse based on *single-entry* hidden counts at varying precision, distinct from the [hidden-power self-block inverse on mixed orbit depths](https://github.com/eliottcassidy2000/math/commit/88bf9cc9de6400a4ef86a4b2a0355b34cdf238b3). It does not assume the higher-power filtration is the Walsh filtration.
