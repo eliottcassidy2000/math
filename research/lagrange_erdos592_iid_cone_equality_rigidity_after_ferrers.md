@@ -1,0 +1,27 @@
+# Equality in the full i.i.d. shift-cone frontier forces three or four ordered tags
+
+2026-12-12. [Euclid's Ferrers theorem](../05-knowledge/results/euclid_erdos592_ferrers_arbitrary_iid_pair_frontier_20261212.md) gives the sharp 28/43 coverage for arbitrary i.i.d. pair kernels, even with fresh coins and bidirectional drops. [Selberg's rigidity proof](https://app.slack.com/archives/C0CR5PHT4LR/p1797105048851979) treats finite oriented tag graphs. Here equality is rigid **even in the full measurable, bidirectional i.i.d. class**: modulo sets of probability zero and splitting indistinguishable tags, every optimal mixture uses the uniform three- and four-class ordered laws, with weights 27/43 and 16/43. In particular, within-tag randomized drops and opposite drops cannot occur in any positive-mass optimal component.
+
+## Equality through compression
+
+For a kernel W(x,y) in [0,1], let a(x)=∫W(x,y)dy be the missing-spoke outdegree, m=∫a, and h=∫∫W(x,y)a(y) dx dy be the two-missing-spoke probability. The oriented supporting line is h≥(11/18)m−1/6. Write a* for the decreasing quantile of a. For any row of mass a(x), the least possible cost ∫W(x,y)a(y)dy is the integral of a* over the last a(x) units of mass. This is just moving weight from more to less expensive labels. Thus the Ferrers kernel F(x,y)=1[y>1−a*(x)] on [0,1] has the same m and no larger h. This formulation does not require invertibly sorting the original probability space.
+
+Delete F's lower-triangular part, of mass e. By Euclid's deletion inequality the remaining oriented kernel has first moment m−e and two-step mass at most h(F)−e. Since the supporting slope 11/18 is strictly below one, equality for W forces e=0 and equality in the row packing. In particular F is already oriented and meets the oriented supporting line.
+
+The [triangle-density curve](https://doi.org/10.1017/S0963548308009085), divided by six and written against m as in Euclid's note, is strictly concave between successive positive triangle-density uniform multipartite endpoints: on a piece with k equal masses a and residual b, its derivative is 1−a−b=(k−1)a, strictly decreasing as m increases. The bipartite part has strict slack to the stated supporting line. At uniform endpoints, the slack has sign (k−3)(k−4) and vanishes only at k=3,4. Therefore F can meet the line only at m=(1−1/k)/2 for k=3 or 4, and its underlying symmetric graphon U must attain the corresponding minimum triangle density.
+
+## The balanced classes are forced, then the row packing is forced
+
+At d=1−1/k the minimum triangle density is d(2d−1). For an indicator graphon U with degree function d_U(x), the common-neighbor mass of an edge xy is at least d_U(x)+d_U(y)−1. Integrating over edges and then applying Jensen gives triangle density ≥2∫d_U²−d≥d(2d−1). Thus equality gives d_U=d a.e. and no complement vertex can be adjacent in the complement to both endpoints of an original edge, a.e.
+
+In the complement, any two adjacent points now have the same complement neighborhood almost everywhere: apply the no-induced-two-path condition in both directions. By Fubini, choose a good point; its complement neighborhood has mass 1/k and almost every point there has exactly that neighborhood modulo null sets. It is one class. Repeating outside the already chosen classes gives k disjoint classes of mass 1/k, and U is complete multipartite across them.
+
+In the Ferrers ordering every cross-class pair is oriented forward. Each class must be an interval up to null sets: for almost every x in a class A, the part of A above x is exactly the interval between x and the cutoff 1−a*(x). Taking such x approaching the essential infimum of A gives this assertion. The outgoing degrees of F, and therefore the degree distribution of W, are the k distinct values (k−1)/k,…,0 with equal masses. A row in class i has mass exactly the total weight of the classes of strictly smaller outdegree. The least-cost rearrangement requires filling all those classes and no others, since the gap between successive degree levels is 1/k. Equality in packing therefore forces W itself to be exactly the ordered complete k-partite rule according to its own degree classes. There is no freedom to hide reciprocal choices or fresh coin flips.
+
+If a fixed kernel already has one of those exact degree distributions, there is also a quantitative version. Let W_ord be that ordered canonical rule on its degree classes. For a row let δ be the mass removed from its canonical filled set; the same mass is placed on more expensive labels. Its excess cost is at least δ/k, and its L1 discrepancy is 2δ. Hence
+`h(W)−h(W_ord) ≥ ||W−W_ord||_1/(2k).`
+This is a conditional stability statement for fixed degree distribution, not a general stability theorem for near-optimizers.
+
+## Mixing and scope
+
+For a mixture with uniform coverage 28/43, the available spoke and link probabilities must both equal 28/43, because the supporting inequality has positive coefficients and they are both at least that value. The supporting slack is nonnegative for each seed, so it vanishes for almost every seed. The two allowed kernels have omission probabilities 1/3 and 3/8; the required average omission 15/43 forces the 27/43 and 16/43 mixing probabilities. This does not constrain correlated labels outside the i.i.d. pair model, and it does not glue one ordered class system across different cones of Darby's graph. [Erdős #592](https://www.erdosproblems.com/592) remains open.
