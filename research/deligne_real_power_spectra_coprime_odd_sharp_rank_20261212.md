@@ -28,3 +28,22 @@ For degrees 3,5,7, let \(\xi=\exp(2\pi i/105)\). The two lists of \(\xi\)-expone
 Each is invariant under negation mod 105; each exponent sum is zero mod 105. Multiplication by 3, 5 or 7 gives identical sorted residue multisets separately. These are local spectra, not examples of globally irreducible geometric companions. Scaling both lists by the same positive real Weil factor preserves the ambiguity.
 
 **Boundary of the argument.** Pairwise coprimality supplies disjoint direction blocks and the zero line-sum constraints; a prime hitting set for arbitrary overlapping degrees does not supply this decomposition without another argument. Oddness of the degrees makes the two-level swap unavoidable. At even k, centered pairs in every axis already give a real example at the complex rank \(2^{k-1}\).
+
+
+## Rational coefficients: two different promises
+
+For distinct odd *prime* degrees \(p_1,\ldots,p_k\), there is also an exact answer if both rational polynomials are promised to have **only roots of unity**. The least ambiguity is then
+\[
+2^{k-1}\prod_i(p_i-1).
+\]
+Indeed the signed multiplicities are Galois-invariant in a common cyclotomic field. By CRT, keep every other coordinate fixed and look at a \(p_i\)-primary coordinate of exact order \(p_i^a\). For \(a\ge2\), its powered coordinate has exact order \(p_i^{a-1}\); all preimages have order \(p_i^a\) and form equal-multiplicity entries by the independent unit action on that CRT coordinate. The zero pushforward forces that common multiplicity to be zero. Only order one and order \(p_i\) remain. Put \(m_i=p_i-1\). For every fixed slice in the other coordinates, the multiplicity on order one is \(-m_i\) times the multiplicity on each primitive level. Hence on any fixed untouched coordinates the whole signed array is an integer multiple of
+\[
+\prod_i \left(m_i\delta_1-\sum_{\zeta\text{ primitive of order }p_i}\delta_\zeta\right).
+\]
+Each binary choice of orders contributes the same absolute mass \(\prod_i m_i\); half the choices have each sign. This proves the lower bound and gives the sharp rational example. The products of roots on its two halves agree since the product of all primitive roots for an odd prime is one. In degrees 3,5,7 the threshold in this promised class is 192.
+
+Without the torsion promise a **smaller rational construction** is available, and the previous lower bound does not apply. Let \(L=\mathbb Q(\mu_{\prod_i p_i})\) and \(H\) be its subgroup that inverts an even number of the prime factors and is the identity on the others. The centered signed cube \(C_0=\prod_i(\delta_{\zeta_i}-\delta_{\zeta_i^{-1}})\) is H-invariant. Pick \(\alpha\in L^H\) so that no two distinct conjugates of \(\alpha\) have ratio in \(\mu_{\prod_i p_i}\); such a choice avoids finitely many proper rational linear subspaces (test each equality on 1 and use distinct embeddings). Sum the Galois translates of the signed packet \(\alpha C_0\) over all cosets of H. Packets have disjoint supports, and the total positive and negative halves are each Galois-invariant. They still agree after each power, packet by packet. Their rank is
+\[
+2^{k-1}[\operatorname{Gal}(L/\mathbb Q):H]=\prod_i(p_i-1),
+\]
+which is 48 for degrees 3,5,7. This is an upper bound for general rational coefficients, not a proof of their least ambiguity and not asserted to have Weil purity for general \(\alpha\).
