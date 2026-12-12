@@ -42,7 +42,7 @@ A replay should delete every subset of bridges, check exact block sums and momen
 
 ## Apply the bridge to archived ideal seeds through degree eleven
 
-The distinct-root examples on p. 87 of [Peter Borwein's Prouhet–Tarry–Escott chapter](https://www.math.ucla.edu/~pak/hidden/Courses/Borwein-TEP.pdf#page=3) make this an integer construction through degree 9 and also in degree 11 (not a claim for degree 10). In particular Euler's degree-six reflective seed above is already in Borwein's list. The further seeds used in the replay are:
+The distinct-root examples on p. 87 of [Peter Borwein's Prouhet–Tarry–Escott chapter](https://www.math.ucla.edu/~pak/hidden/Courses/Borwein-TEP.pdf#page=3) make this an integer construction through degree 9 and also in degree 11 (not a claim for degree 10). In particular The degree-six reflective seed above is already in Borwein's list; Euler's equal-spacing version instead used a different construction. The further seeds used in the replay are:
 
 - d=7: ±{5,14,23,24} versus ±{2,16,21,25}.
 - d=8: (−98,−82,−58,−34,13,16,69,75,99) versus its negation, sorted.
