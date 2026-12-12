@@ -26,3 +26,11 @@ The increment for all states is 2^u binom(89,2), by the same binomial sum. Becau
 If b≥2 the right side exceeds every possible W. If b=1 equality requires d=0 and j=0, i.e. reading exactly one new bit. If b=0 it requires W=1958. The d≥1 cases are too small, while 1958 is strictly between binom(63,2)=1953 and binom(64,2)=2016. Therefore this case is impossible.
 
 Inductively the strategy has no freedom to leave the distinct-coordinate sequence during the first 78 queries. At i=78 no unread singleton remains, and the same balance impossibility rules out the next query. Constant probes cannot repair this (their selected increment is zero or the whole increment). The physical bank realization has exactly subcube tests as its nonconstant two-valued queries, so the obstruction survives arbitrary adaptivity and integer returned counts. It closes neither the upper bound 91 nor the unrestricted two-lie problem; it isolates a case where the enlarged arbitrary-question model is not justified by the tournament-inspired probes.
+
+## Why exactly this perfect-volume size appears
+
+The sphere equality itself is Ramanujan–Nagell:
+```
+ 1+q+binom(q,2)=2^h  iff  (2q+1)²+7=2^(h+3).
+```
+[Nagell's theorem](https://projecteuclid.org/journals/arkiv-for-matematik/volume-4/issue-2-3/The-Diophantine-Equation-x272n/10.1007/BF02592006.pdf) gives 2q+1∈{1,3,5,11,181}. The q values are 0,1,2,5,90. In terms of r=q−h, the only positive dimensions of a perfect two-lie sphere are r=1 (five repeated probes work) and r=78 (the physical obstruction above). Thus there is no nontrivial perfect-volume match of the two-lie physical dictionary beyond repetition on one bit. This does not classify when a *nonperfect* sphere bound happens to be attainable.
