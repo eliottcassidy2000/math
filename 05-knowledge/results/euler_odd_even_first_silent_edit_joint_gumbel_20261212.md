@@ -12,7 +12,7 @@ The two variables
 ```
 converge jointly to independent standard Gumbels. The upper transposition and three-cycle carrier extremes can both be included in this joint statement, independently in the limit. Those upper carrier extremes need not be the largest odd or even silent edits among all relabelings.
 
-One pair's distance is 1+2 Bin(n−2,1/2); one triple support's distance is 2 Bin(n−2,3/4), independent of its internal comparisons as far as the distribution is concerned (its internal contribution is either zero or two and is one more Bernoulli 3/4). Write u_s=sqrt(2s log n−log log n+x_s). A binomial standardized tail at u_s is (1+o(1))exp(-u_s²/2)/(sqrt(2*pi)u_s), insensitive to any fixed internal shift. Multiply by C(n,s) to get expected tail hits e^(-x_s/2)/(s!sqrt(4*pi*s)). Larger supports miss the respective lower tails exponentially by the fixed negative tilt: their outside mean is support size divided by two, separated from the smallest parity-compatible mean. The full orbit bound deals uniformly with large supports.
+One pair's distance is 1+2 Bin(n−2,1/2); one triple support's distance is 2 Bin(n−2,3/4), the sum of n−3 outside contributions and one independent internal contribution, each twice a Bernoulli 3/4. Write u_s=sqrt(2s log n−log log n+x_s). A binomial standardized tail at u_s is (1+o(1))exp(-u_s²/2)/(sqrt(2*pi)u_s), insensitive to any fixed internal shift. Multiply by C(n,s) to get expected tail hits e^(-x_s/2)/(s!sqrt(4*pi*s)). Larger supports miss the respective lower tails exponentially by the fixed negative tilt: their outside mean is support size divided by two, separated from the smallest parity-compatible mean. The full orbit bound deals uniformly with large supports.
 
 ## The mixed overlap is the crucial new check
 
