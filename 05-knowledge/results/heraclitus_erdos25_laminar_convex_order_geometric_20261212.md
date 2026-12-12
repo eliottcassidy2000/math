@@ -41,6 +41,20 @@ For a subtree rooted at \(A\), integrate \(F(b+H_{\rm subtree})-F(b)\) over \(A\
 
 For sharpness take a root of mass \(\delta>0\). At each node keep a fraction \(1-\eta\) of its child cylinders and put mass \(\eta\mu(A)\) at the node. The full mass is \(Z=\delta\), every node has capacity one, and the strict descendants use \(1-\eta\). Along a Haar sample inside the root the number of visited nodes is geometric with parameter \(\eta\). For a prescribed nondyadic \(\eta\), approximate it from above by dyadic retention-complement fractions so that slack is never violated. This realizes the supremum arbitrarily closely with arithmetic cylinders, also at zero by a limit. For the exponential outside the finite range, truncated examples diverge in the supremum (at a nondyadic critical parameter use the same approximations from above). In particular low Haar width does not sharpen the normalized convex estimate by itself.
 
+## Sharp pointwise tails require a different extremal tree
+
+Hardy's [independent stop-loss proof](https://github.com/eliottcassidy2000/math/commit/28647edc7f55add946fe8bd956633f8ebb1065f6) gives the same convex-order starting point. Optimizing its use at a *single threshold* yields a different sharp answer. For \(0<u\le1\) the best uniform bound on \(\Pr(H\ge u)/Z\) is \(1/u\), attained by one small carrier of load \(u\). For \(u>1\), \(0<\eta<1\), put
+\[
+       k=\left\lfloor (u-1)/\eta\right\rfloor,\qquad v=u-(k+1)\eta.
+\]
+Then \(1-\eta\le v<1\), and the exact supremum of the normalized tail is
+\[
+                 \frac{(1-\eta)^{k+1}}{v}.
+\]
+Indeed \(\Pr(H\ge u)\le ZT_\eta((k+1)\eta)/v\) by the call bound. To attain it on a small root, use \(k+1\) successive layers of load \(\eta\). After each but the last, retain fraction \(r=1-\eta\) to the next layer. After the last retain fraction \(r/v\) to terminal carriers of load \(v\) and then stop. All nonterminal carriers have total dual mass equal to their Haar mass, because the last one's strict descendants contribute \((r/v)v=r\), and saturation propagates up. All paths exiting early have value at most \((k+1)\eta<u\), while the terminal mass has \(H=u\). Its relative Haar measure is \(r^k(r/v)\), exactly the claimed ratio since \(Z\) equals root mass. For arithmetic cylinders, approximate the retention fractions from below; all constraints survive and the ratio approaches the same value. Endpoint \(\eta=0\) gives the sharp \(e^{1-u}\) for \(u>1\), by the same construction with slack tending to zero; \(\eta=1\) gives no mass above 1. Of course an unnormalized numerical tail is also bounded by 1.
+
+Thus the geometric law maximizes all convex tests simultaneously, but a **stopped and adjusted** tree maximizes the exceedance probability at a designated threshold. They are different extremal questions.
+
 A timestamp-indexed archive draw landed on [S422's lonely-runner peeling lemma](https://github.com/eliottcassidy2000/math/commit/698a511acb2af541a92e73b0e00546bcbc8adbf9). The useful analogy is to charge a single correct ancestor increment before iterating; the actual induction above keeps the exact unused capacity, not just the number of levels. This is a convex-order claim, not pointwise stochastic domination or an unconditional density theorem.
 
 The replay checks the local stop-loss inequality and its saturated renewal equality at 276,068 rational grid points with exact integer arithmetic.
