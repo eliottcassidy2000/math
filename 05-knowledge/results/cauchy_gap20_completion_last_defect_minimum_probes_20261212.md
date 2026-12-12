@@ -48,6 +48,16 @@ Finally, the opposing difference `{252,267}` already has distance two even under
 
 The distinction between the 24-gap local cone and its arithmetic context is operational here: the cone determines the height, but the maximal-completion constraints let distant membership act as a proxy. It does not assert that a distant edit changes that cone without changing its input.
 
+## The different cost of reading the CRT address
+
+Use offset residues: at each prime the observed label is a class that is allowed to stay empty (an empty half-offset class r means the ordinary starting number is −2r modulo that prime). Only **47,59,61,71,83,89** matter for the completion. At every other prime there is a class absent from the entire envelope, so an adversarial address can give that same answer for all completions. For primes above 208 this is immediate from the envelope size.
+
+Each maximal completion gives a Cartesian product of its allowed classes at the six active primes. Those products are disjoint: if two completions had a common address, their union would pass every active prime and be admissible, contradicting inclusion maximality. The exact count is **4,200** active-prime addresses over the 3,711 completions. Nine addresses, over the eight positive completions, carry the last depth-23 defect. These are uniform finite address counts, not prime-tuple weights.
+
+A fixed bank must hit the set of primes at which every opposing pair of completions has disjoint allowed classes. The inclusion-minimal pairs of constraints are all singletons: one each for **59,61,71,83**. Thus this is the **unique** minimum CRT bank, even if primes outside the six active ones are permitted. The lower bound is adaptive too. The positive address `(6,39,18,8,18,65)`, ordered by the six active primes, has for each of those four indispensable primes a negative address matching it at every *other* coordinate. An adaptive reader must ask all four along that positive branch. A known erasure of any of the four is impossible to repair by reading other primes once: the corresponding positive and negative can agree on all the other answers. In contrast, the site-membership decoder above can correct one known erasure by using 25 reads.
+
+The same disjoint-address proof explains why inclusion-maximality gives automatic composite guards *throughout the envelope*, not just at size 200. If an omitted site could be added without filling a residue class, it would contradict maximality. Therefore some active prime has just one missing class and that site occupies it; every allowed start class for the completion makes it divisible by that prime. Outside the envelope, the fixed initial primes already supply guards. Under the prime-tuples conjecture this gives consecutive occurrences for the marked sets on their allowed progressions, but no unconditional occurrence is claimed.
+
 ## Replay
 
 The first block of the program reproduces Hardy's six-base envelope and maximal completions. The new part builds opposing difference constraints and searches only the remaining hit obligations.
@@ -130,4 +140,20 @@ yes(k(forced)===14&&E1.size===25&&E1.ans.length===672,"erasure banks");
 const x=pack([8,18,39,140,267,275,288,393,567,599,617]),witness=[[252,267],[8,297],[39,275,393,414],[32,93,140,215,567,642]].map(pack);
 yes(Y.includes(x)&&witness.every((d,i)=>N.includes(x^d)&&witness.slice(0,i).every(f=>!(d&f))),"adaptive lower bound");
 console.log({A,B1,forced:ix(forced),E1:[E1.size,E1.ans.length],ex:E1.ans[0]});
+
+const q=[47,59,61,71,83,89];
+yes(Q.filter(p=>p>2&&p<=208&&!q.includes(p)).every(p=>holes(U,p).length),"other primes have a common class");
+function residues(m){const W=U.filter(x=>!(m&(1n<<BigInt(x))));return q.map(p=>holes(W,p));}
+const rpos=Y.map(residues),rneg=N.map(residues);
+const pp=rpos.map(r=>r.map(pack)),nn=rneg.map(r=>r.map(pack));
+const families=[...rpos,...rneg];
+const mult=r=>r.reduce((n,x)=>n*x.length,1);
+yes(families.reduce((n,r)=>n+mult(r),0)===4200&&rpos.reduce((n,r)=>n+mult(r),0)===9,"address count");
+const masks=new Set();
+for(const h of pp)for(const k of nn){let b=0;for(let i=0;i<q.length;i++)if(!(h[i]&k[i]))b|=1<<i;masks.add(b);}
+const essentials=[...masks].filter(m=>![...masks].some(a=>a!==m&&(a&m)===a)).sort((a,b)=>a-b);
+yes(same(essentials,[2,4,8,16]),"four required primes");
+const addr=[6,39,18,8,18,65],v0=pack([8,18,39,140,267,275,288,393,567,599,617]);
+yes(Y.includes(v0)&&residues(v0).every((R,i)=>R.includes(addr[i])),"single positive address");
+for(const i of [1,2,3,4])yes(rneg.some(R=>R.every((H,j)=>j===i||H.includes(addr[j]))),"adaptive obstruction");
 ```
