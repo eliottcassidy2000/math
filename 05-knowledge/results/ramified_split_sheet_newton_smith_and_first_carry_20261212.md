@@ -37,6 +37,14 @@ Its quotient by F_(p+1) has exactly d new F_p digits. Indeed among indices with 
 
 **Four-port caution.** For split C4 over ℤ₂[i], π=i−1 and modulus 2 is equivalent to π². Here both t² and πt are hidden, but their product πt³ is nonzero mod 2 in the marked group ring. This does not contradict square-zero for the [rational cyclotomic observer](https://github.com/eliottcassidy2000/math/commit/60fb4ee7063a646fb3ee80391db58f2dde2be22f): we changed the coefficient lattice and kept individual split evaluations. The arithmetic question must specify the observer before transporting the overlap.
 
+## Inverse: the first precision distinguishing two registration groups
+
+The typed Smith histogram recovers the group itself. In fact let P_a(z)=Σ_(b<p^a) z^(p^(A−a)w(b)). The exact histogram polynomial is ∏_a P_a(z)^(m_a), where m_a is the number of cyclic factors of order p^a. Its total mass is |G|, so the prime p is known for nontrivial G. The largest Smith valuation equals φ(p^A) log_p |G|: indeed w(p^a−1)=aφ(p^a), directly by grouping the differences by their p-adic valuations. This recovers A from an untruncated histogram.
+
+Now fix p and the common splitting exponent A. The first nonconstant term of P_a is z^(p^(A−a)) with coefficient one. Thus one may recover factor multiplicities from largest a to smallest by removing known factors and reading the first newly available coefficient. At depth k only the coefficients of degrees <k are readable (all valuations ≥k are merged into one saturated count), but formal division by the known factors has constant coefficient one and works at that same depth. Consequently one recovers exactly the multiplicities with p^(A−a)<k from this procedure. More sharply, for two nonisomorphic groups of the same size in this common splitting ring, let a* be the largest exponent at which their multiplicities differ. Their Smith histograms first differ at valuation p^(A−a*), and their **first distinguishing measurement precision is k=1+p^(A−a*)**. The saturated count cannot detect the change earlier, since both groups have the same total mass.
+
+For example, C4×C4 and C4×C2×C2 have the same size and splitting ring but different multiplicity at exponent two, so split Smith measurements first distinguish them at π². In contrast C8×C4 and C8×C2×C2 first differ at the order-four multiplicity, of weight two in the common order-eight splitting ring; they first separate at π³. This inverse reads the type, not a particular labeling of ports.
+
 ## Exact replay
 
 Checks the divisibility and sharp diagonal of the Newton evaluation on 5,490 combinations of row and column at several primes and orders.
