@@ -1,6 +1,6 @@
 # Rule 30 keeps a sharp clock for t rounds with asymptotic probability 2^(-t)
 
-**Proved, December 12, 2026.** For a fair binary circular word of length m, the parities of its weights at Rule 30 times 0,...,t become jointly uniform with exponentially small error for any fixed t. For a dyadic seam length in [Lagrange's fixed-tag optimal clock family](https://github.com/eliottcassidy2000/math/commit/d5a419596ace81ec9e2f0cc417ee6a220e44b84f), the proportion of initially viable clocks remaining viable at every one of the next t steps tends to **2^(-t)**. This survives letting t grow up to (1/6−ε)log₂ m, for any fixed ε>0. It concerns the global parity of a fair finite cyclic word, not the single-seed Rule 30 center or inverse damage.
+**Proved, December 12, 2026.** For a fair binary circular word of length m, the parities of its weights at Rule 30 times 0,...,t become jointly uniform with exponentially small error for any fixed t. For a dyadic seam length in [Lagrange's fixed-tag optimal clock family](https://github.com/eliottcassidy2000/math/commit/d5a419596ace81ec9e2f0cc417ee6a220e44b84f), the proportion of initially viable clocks remaining viable at every one of the next t steps tends to **2^(-t)**. This survives letting t grow up to (1−ε)log₂ m, for any fixed ε>0, even after many coordinate pins. It concerns the global parity of a fair finite cyclic word, not the single-seed Rule 30 center or inverse damage.
 
 ## Exact signed transport
 
@@ -25,6 +25,38 @@ From any state reach zero in ℓ−1 prescribed transitions by appending zeros. 
     |tr(M_u^m)|/2^m ≤ 2^(ℓ−1) (1−2^(1−N))^floor(m/N).
 
 The zero-mask trace is 2^m. Hence the relative error of any parity-vector probability from 2^(-t−1) is at most the displayed bound times 2^(t+1)−1. This gives exponential convergence for fixed t. If t≤(1/6−ε)log₂ m, the contraction exponent grows at least as a positive power of m divided by log m, while the prefactor grows only polynomially. This proves the stated expanding-time claim too. No claim is made that 1/6 is sharp.
+
+## A sharper bound: keep the endpoint derivative, not the whole block
+
+The signed row-contraction argument above also works with a prescribed starting state. For parity probabilities there is a sharper method. [Ramanujan's independent block proof](https://github.com/eliottcassidy2000/math/commit/e3112b5100c916ef5f21993dbe0f56e0e7b7abef) uses the existence of one maximal monomial to reach t<(1/2)log₂ m. The following counts the mixed derivative itself and reaches **t<(1−ε)log₂ m**, even after coordinate queries.
+
+For the rightmost derivative of F_n, differentiate the update: only the right predecessor sees the far-right input, and its derivative is multiplied by 1+F_(n−1)^{center}. Iteration expresses this derivative as the product of n factors 1+F_s at successive right-boundary predecessors. Their leftmost input coordinates are distinct, spaced two apart, and the earlier ones lie outside every factor later in the product. Each factor depends linearly, with coefficient one, on its own leftmost coordinate. Therefore, after all other bits are fixed, exactly one assignment to those n designated bits makes the derivative one. The mixed derivative at the extreme pair of time j is the rightmost derivative of the right predecessor F_(j−1). It therefore equals one with probability exactly 2^(-(j−1)) under independent fair input, and with probability at least η^(j−1) on independent, possibly unequally biased input whose two bit probabilities are all at least η>0.
+
+For a nonzero combination of the time parities with latest time j≥1, choose floor(m/(4t)) copies of the 2j-site window carrying its extreme pair, with gaps at least 2t, and discard any window hit by a pinned site. No monomial of the summed parity can intersect two such pairs. The mixed derivative at the selected pair comes from one local time-j window only, so the preceding calculation applies without modification. Condition on everything except the selected endpoint pairs. On a pair whose mixed coefficient equals one, the polynomial there is xy plus affine terms, so its signed expectation has magnitude 1/2 in the fair case. On independent η-bounded bits that magnitude is at most 1−2η², since both signs occur and each two-bit pattern has probability at least η². Average over the disjoint interiors to get the uniform bound
+
+    |conditional signed expectation| ≤ (1−2η^(t+1))^max(0, floor(m/(4t))−k),
+
+when k sites are pinned. The time-zero-only character satisfies this bound as well by using one unpinned bit in each surviving window. Fourier inversion gives the same bound times 2^(t+1)−1 for relative error of the parity-vector law. This applies to every transcript of at most k adaptive coordinate reads, because that transcript fixes at most k bits and is otherwise a cylinder event (condition on the reader's random seed if needed). In particular with fair input, k≤m/(8t), and t≤(1−ε)log₂ m, all parity histories remain asymptotically equiprobable even on such transcripts. Without pins, one may condition on the initial odd parity and count viable clocks as before. No statement at or beyond the sharp transition time is inferred.
+
+An exact derivative check at j=1,...,8 is included below. It enumerates every interior assignment instead of reusing the signed transfer.
+
+```js
+function derivativeChecks(){
+const one=a=>a[0]^a[1]^a[2]^(a[1]&a[2]);
+const F=a=>{while(a.length>1)a=Array.from({length:a.length-2},(_,i)=>one(a.slice(i,i+3)));return a[0];};
+const rows=[];
+for(let j=1;j<=8;j++){
+ let count=0;
+ for(let w=0;w<1<<(2*j-2);w++){
+  const inr=Array.from({length:2*j-2},(_,i)=>(w>>i)&1);let d=0;
+  for(let x=0;x<2;x++)for(let y=0;y<2;y++)d^=F([0,x,...inr,y]);
+  count+=d;
+ }
+ if(count!==2**(j-1))throw Error([j,count]); rows.push([j,2**(2*j-2),count]);
+}return rows;
+}
+console.log(derivativeChecks());
+```
 
 ## Exact controls
 
