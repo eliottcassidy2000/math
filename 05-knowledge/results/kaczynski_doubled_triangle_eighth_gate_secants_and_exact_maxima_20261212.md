@@ -1,6 +1,6 @@
 # No ruling line contains two eighth-read voltage directions
 
-The deepest doubled-triangle voltage gate has 48 projective directions at every good prime. **No quadric ruling contains two of them.** In fact all \(\binom{48}{2}=1128\) pairs give distinct ordinary secants. This leads to exact largest tree valuations with a two-quartic criterion only in the (p\equiv1\bmod12) case, and a sharper explicit critical group at 439.
+The deepest doubled-triangle voltage gate has 48 projective directions at every good prime. **No quadric ruling contains two of them.** In fact all \(\binom{48}{2}=1128\) pairs give distinct ordinary secants. This leads to exact largest tree valuations with a two-quartic criterion only in the \(p\equiv1\bmod12\) case, and a sharper explicit critical group at 439.
 
 ## The 48-point gate
 
