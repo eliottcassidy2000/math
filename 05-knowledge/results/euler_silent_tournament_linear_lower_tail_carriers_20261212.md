@@ -1,0 +1,22 @@
+# Silent tournament rewrites at linear edit counts: the lower-tail carriers
+
+The [sublinear parity-carrier census](https://github.com/eliottcassidy2000/math/commit/841e0d1d2873ba131f91878e07344b1bdb3f1662) has a distinct linear regime. For a uniform labeled n-vertex tournament, let k/n tend to alpha. If k is odd and 0<alpha<1, or k is even and 0<alpha<3/2, the event of a silent k-flip has asymptotic probability
+```
+odd:  C(n,2) C(n−2,(k−1)/2) 2^(−(n−2)),
+even: C(n,3) C(n−2,k/2) 3^(k/2) 4^(−(n−2)).
+```
+In each displayed range the relative error is exponentially small for alpha in a compact subinterval. The leading support is conditionally unique, so there is one mask in the odd case, and two in the even case. Thus double transpositions are genuine competitors near constant edit sizes, but vanish throughout the strictly positive linear lower tail.
+
+## Other permutation supports
+
+An orbit of length ell on unordered comparison pairs has an even or odd sign twist. Its Hamming-weight generating function is (a^ell±b^ell), with a=(1+z)/2 and b=(1-z)/2, for z in (0,1). For ell>=2 both are bounded by f2(z)^(ell/2), where f_l=a^l+b^l, by monotonicity of vector l_p norms. Orbits linking one outside vertex to one nontrivial vertex cycle necessarily have even twist. A permutation moving s vertices therefore has exact cross factor (product f_l for its nontrivial vertex cycles)^(n−s). Its internal factors are at most one. More generally there are at least s(2n−s−2)/2 nonfixed unordered pairs, since at most s/2 fixed pairs meet the support; its entire generating function is bounded by f2(z)^[s(2n−s−2)/4].
+
+Use the positive z<1 that tilts the leading carrier's per-site term to the target alpha, allowing the O(1/n) correction for exact k. Odd uses f2(z)=(1+z²)/2, even uses f3(z)=(1+3z²)/4. Its exact mass is its tilted generating function times z^(-k) times an order n^(-1/2) binomial point probability. In the odd case any other support of bounded size has s>=3, with product f_l<=f2^(3/2)<f2. In the even case single transpositions are impossible, and at support 4 only double transpositions have even parity (Hamming weight parity is vertex-permutation parity, since a transposition reverses an odd number of comparisons). Their cross factor f2² is strictly smaller than f3, by f3−f2²=z²(1−z²)/4. At bounded support s>=5, product f_l<=f2^(s/2)<f3. For unbounded s, the entire generating-function bound beats the leading carrier times exp(−c sn) once s exceeds a constant; summing over at most n^s permutations does not change exponential negligibility. These Chernoff comparisons are uniform as z ranges in a compact subinterval of (0,1).
+
+## Two leading witnesses on different supports
+
+Tilt the law for the first leading carrier by z to the power of its flip count. After this tilt, arrows from distinct outside vertices into the first support are independent, and the law within each such row is still invariant under simultaneously complementing all bits. The second putative support differs from the first. Omit their union of at most six vertices. With two distinct transpositions the second carrier's outside rows still mismatch with probability 1/2, even if they share one endpoint, because the nonshared bit is independent fair. Its expected edit count per row is 1>alpha.
+
+For two distinct triples that share at most one vertex, the second triple's outside rows still have probability 3/4 of not being unanimous. If they share two, write p=alpha/2+O(1/n) for the first triple's tilted non-unanimous rate. The first row is exchangeable and each internal pair agrees with probability 1−2p/3. The third bit of the second triple is independent fair, giving second non-unanimous rate 1/2+p/3>p. A binomial Chernoff bound in either case makes hitting the same lower edit count on the second support exponentially rare in the tilted law. On the event that the first support has the exact prescribed k, undoing the tilt costs the constant factor z^(-k) times its generating function, whereas the marginal first event has the same factor times a binomial point probability of order n^(-1/2). Thus joint events are negligible even after counting all pairs of bounded supports. The two inverses on a single triple give distinct masks whenever k>0, as in the sublinear result.
+
+This is an exact leading large-deviation law on the specified ranges. At the mean boundaries z=1 the strict separation can disappear; this proof does not classify upper tails or the boundary windows.
