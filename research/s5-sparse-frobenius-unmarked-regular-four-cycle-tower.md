@@ -54,3 +54,53 @@ for(const choices of [[0],[0,3,0],[0,1,0,2,3],[3,2,1,0,3,2,1]]) {
 }
 console.log("four regular charts and four exact mixed-cycle checks");
 ```
+
+## Nonlinear prefix decoding uses nine vertices, and this too is sharp
+
+If one can difference *before* decoding, the affine additivity constraint can be dropped. A regular tournament on nine vertices has examples with counts 72,73,74,75, which can serve as four codes whose decoded weights are 0,1,2,26. In the same lexicographic tower formula with k=9, successive differences after removing the mixed-cycle count (and the dummy's 72) recover these codes. The sum of the raw excess alone no longer gives the sum of weights. This trades module size for the requirement to observe successive exact counts.
+
+No smaller odd regular order can give four code values: the complete census below shows that orders 1,3,5 have one value each and order 7 has three (21,24,28). The search fixes one row at a time, choosing all outgoing arcs to later vertices consistent with that row's degree, and prunes only if a later degree is already too high or cannot reach the target. Every ordinary labeled regular tournament is therefore counted exactly once. Nine-vertex upper examples are provided explicitly; no census at order 9 is required to check the bound.
+
+```js
+const pc=x=>{let n=0;for(;x;x&=x-1)n++;return n};
+function scan(n){
+ const hist={}, ex={}, D=(n-1)/2, all=(1<<n)-1, O=new Int32Array(n), d=new Int32Array(n);
+ function go(i){
+  if(i===n){
+   let s=0;
+   for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)
+    s+=pc(O[u]&~O[v]&~(1<<v))*pc(O[v]&~O[u]&~(1<<u));
+   const k=s/2;hist[k]=(hist[k]||0)+1;ex[k]??=[...O];return;
+  }
+  const free=all^((1<<(i+1))-1), m=D-d[i], last=n-i-1;
+  if(m<0||m>last)return;
+  for(let h=free;;h=(h-1)&free){
+   if(pc(h)===m){
+    let ok=true;
+    for(let j=i+1;j<n;j++){const a=(h>>j)&1;if(d[j]+1-a>D||d[j]+1-a+last-1<D){ok=false;break}}
+    if(ok){
+     O[i]|=h;
+     for(let j=i+1;j<n;j++)if(!(h>>j&1)){d[j]++; O[j]|=(1<<i);}
+     go(i+1);
+     for(let j=i+1;j<n;j++)if(!(h>>j&1)){d[j]--;O[j]^=(1<<i);}
+     O[i]^=h;
+    }
+   }
+   if(!h)break;
+  }
+ }
+ go(0);return {hist,ex};
+}
+const vals=[72,73,74,75];
+const sample=[[480,401,323,135,45,270,58,116,216],[480,449,275,135,43,78,284,116,184],[480,449,275,135,43,78,156,308,120],[480,449,291,135,15,90,284,116,184]];
+const assert=b=>{if(!b)throw Error('failed')};
+const out=[1,3,5,7].map(scan).map(x=>x.hist);assert(JSON.stringify(out)==='[{"0":1},{"0":2},{"5":24},{"21":240,"24":1680,"28":720}]');
+for(let k=0;k<4;k++){
+ const O=sample[k];let sum=0;for(let i=0;i<9;i++){
+ assert(!(O[i]>>i&1)&&pc(O[i])===4);
+ for(let j=i+1;j<9;j++){assert((O[i]>>j&1)+(O[j]>>i&1)===1);sum+=pc(O[i]&~O[j]&~(1<<j))*pc(O[j]&~O[i]&~(1<<i));}
+ }
+ assert(sum===2*vals[k]);
+}
+console.log(out);
+```
