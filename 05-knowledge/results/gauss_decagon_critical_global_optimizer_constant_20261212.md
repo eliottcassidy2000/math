@@ -53,6 +53,25 @@ Use Euler's symmetric localization x_m=x_c−(L/(2Δ))log(m)/m+O(1/m). Put h=m(x
 
 Its unique minimum is H: the two exponentials have positive slopes λ'>η'>0 and the derivative changes sign once. Euler's O(1/m) localization makes h_m bounded, so uniform convergence and uniqueness force h_m→H. Evaluating there gives the minimum formula. This last step avoids differentiating a discrete tail approximation.
 
+
+## Moving the bias: an exponentially narrow coexistence window
+
+The fixed critical shift was independently obtained by [Kaczynski](https://github.com/eliottcassidy2000/math/commit/eeef3e6c70cea1455c4fd7b44bb87f44981e26a5). There is a further regime not seen by the fixed-parameter Rényi prefactor. Keep b fixed, write β₀=(1+b)/2 and keep all constants above evaluated at β₀. Let
+
+    γ_m = L^m m^(−p/2),
+    D_* = (Δ/(2λ')) A exp(η'H/L),
+    β_m = β₀ + κ γ_m/(m β₀^(m−1)) + o(γ_m/(m β₀^(m−1))).
+
+For any fixed real κ, the exact optimum over all sampling probabilities is
+
+    T_m(β_m) = β₀^m + γ_m min(0, κ x_c − D_*) + o(γ_m).
+
+If κ<D_*/x_c then every minimizing first share tends to x_c. If κ>D_*/x_c then every minimizing first share tends to zero. At equality the only possible accumulation points are 0 and x_c; the stated precision does not choose between them. In particular an *exponentially* small upward bias displacement produces a discontinuous switch in the limiting optimal share, even though the arm banks have the same leading mixing rate.
+
+Proof: the conditional split theorem holds for β_m as well. The leading term β₀^m in the symmetric objective is replaced by μ_m(x)^m, where μ_m(x)=β₀+x(β_m−β₀). Uniform Taylor expansion gives μ_m(x)^m=β₀^m+κ x γ_m+o(γ_m) on [0,1]. In a small fixed neighborhood of x_c, the remaining terms of the objective change by o(γ_m) uniformly: λ is unchanged; the overlap is an expectation of min(U,V), and scaling β multiplies each summand by (β_m/β₀)^N₁, a relative error O(m|β_m−β₀|). Its absolute change is bounded by O(m|β_m−β₀|) times (L+ε)^m with L+ε<β₀. The min(B,C) error stays exponentially smaller than L^m under the same fractional-moment bound. Here L<β₀ follows from β₀−L=(1−s)²(1+s)/[2(1+3s)].
+
+For a convergent sequence x→y<x_c, the overlap base stays strictly below L; TV is at least μ_m(x)^m−E[min(U,V)]/2 and at most μ_m(x)^m+λ(x)^m/2, so the scaled correction tends to κ y. For sequences x→y>x_c the positive λ(x)^m term dominates both overlap and the min(B,C) error. Indeed the numerator of the tilted mean log(U/C) is x log β_m−(1−x)b log(b)/2, decreasing in x and already negative at x_c. The two-sided error therefore has a uniformly smaller relative exponential base on that side. The correction diverges to positive infinity on every closed interval above x_c. At y=x_c, the uniform perturbation of the objective and the fixed critical minimum give a liminf of κ x_c−D_*. This lower bound is attained by using a fixed-critical optimizing sequence; 0 is attained at x=0. Compactness now gives the minimum and both branches. No uniformity in b near the endpoints is assumed.
+
 ## Replay
 
 Exact rational arithmetic checks 9,072 finite symmetry comparisons for four bias pairs through m=14; the numerical lazy-walk recursion is a separate prefactor control, not the proof.
