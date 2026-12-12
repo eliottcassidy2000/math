@@ -1,6 +1,6 @@
-# Gap-sixteen Gilbreath cones become ternary by depth 315
+# Gap-sixteen Gilbreath cones lose height four by depth 315
 
-**Theorem.** Any window of 316 consecutive prime gaps at most 16 has half-gap apex in {0,1,2}. The bound is an upper cutoff, not known sharp. It does not imply binary entry for cap 16 or resolve unrestricted Gilbreath.
+**Theorem.** Any window of 316 consecutive prime gaps at most 16 has half-gap apex in {0,1,2,3}. The bound is an upper cutoff, not known sharp. It does not exclude height three, imply binary entry for cap 16 or resolve unrestricted Gilbreath.
 
 ## The even maximum gives two compatible walks
 
@@ -20,7 +20,7 @@ Adding a prime deletes one residue class from each surviving shape and can split
 [
 231,203,250,334,139,98,54,21,2,0.
 ]
-The sieve therefore rules out an apex of 4. Direct checking through prime 61 finds no 316-gap capped window starting at a smaller odd prime. The ternary alphabet is closed under differences, giving every later depth.
+The sieve therefore rules out an apex of 4. Direct checking through prime 61 finds no 316-gap capped window starting at a smaller odd prime. The alphabet {0,1,2,3} is closed under differences, giving every later depth.
 
 This is not solely an upper bound on possible gap-block length: the following 360-gap word, of ordinary span 2862, is fully residue admissible. It is a control for the arithmetic model, not an actual consecutive-prime block.
 
@@ -32,7 +32,7 @@ This is not solely an upper bound on possible gap-block length: the following 36
 
 For the same 316-gap windows, the alternative \(u_{i+128}=1-u_i\) at every compared position is also impossible. Run the same two junctions with opposite rather than equal parities on each of the two comparisons. Through primes 23,29,31,37,41,43,47,53,59,61,67 the positive shape counts are 215,185,233,338,169,132,43,21,6,4,0. Starts through 67 are checked directly.
 
-Therefore the parity word \(u\) has **finite Newton degree at least 129** on every such prime block. Indeed degree at most 128 would make \((1+S)^{128}u\) constant, allowing only the equality or antiphase cases. In particular every full ancestor row through **row 127** has both parities: a constant-parity row \(j\) would make \((1+S)^{j+1}u\) constant, forcing degree at most \(j+1\). This restricts any later putative height 2: the last ancestor row above 2 cannot be before row 128. This is a lower bound on the depth of that remaining branch, not a binary cutoff.
+Therefore the parity word \(u\) has **finite Newton degree at least 129** on every such prime block. Indeed degree at most 128 would make \((1+S)^{128}u\) constant, allowing only the equality or antiphase cases. In particular every full ancestor row through **row 127** has both parities: a constant-parity row \(j\) would make \((1+S)^{j+1}u\) constant, forcing degree at most \(j+1\). This restricts any later putative height 2: the last ancestor row above 2 cannot be before row 128. This is a lower bound on the depth of that remaining branch, not a binary cutoff. The last high row can be even {0,2,4} or odd {1,3}; height four is excluded globally only from depth 315.
 
 ## Replay
 
