@@ -38,4 +38,17 @@ For the carousel kernel the positive imaginary eigenvalues are 2/[π(2j+1)], j�
   log R(t) ≤ 2 arctanh( (4/π²)t² )
                 +2 arctanh( (1/2−4/π²)t² ).
 ```
-Indeed the squared singular values occur in pairs; writing one of each pair as x_j gives ∑x_j≤1/2 by the Hilbert–Schmidt bound, and x_j≤4/π² by the sharp norm bound. The log of the square-root determinant ratio is 2Σ arctanh(t² x_j). Convexity increases the bound by concentrating the available mass in one interval-cap and the remaining portion in one more entry. At t=1 the carousel is about 2.856 while the upper envelope is about 2.860. This does not prove the carousel maximizes the full determinant: operator-norm extremality and optimization of the entire spectrum are different tests. The cotangent estimate does prove a universal pole-free interval |t|<π/2 for the determinant expression.
+Indeed the squared singular values occur in pairs; writing one of each pair as x_j gives ∑x_j≤1/2 by the Hilbert–Schmidt bound, and x_j≤4/π² by the sharp norm bound. The log of the square-root determinant ratio is 2Σ arctanh(t² x_j). Convexity increases the bound by concentrating the available mass in one interval-cap and the remaining portion in one more entry. At t=1 the carousel is about 2.856 while the upper envelope is about 2.8574. This does not prove the carousel maximizes the full determinant: operator-norm extremality and optimization of the entire spectrum are different tests. The cotangent estimate does prove a universal pole-free interval |t|<π/2 for the determinant expression.
+
+
+## When occupancy displacement can turn only once
+
+Euler's [two-turn displaced block example](https://app.slack.com/archives/C0CR5PHT4LR/p1797052805095909) requires a sufficiently weak displaced mode. Write x=t², s_i for the squared positive imaginary eigenvalues, S=max_i s_i, and ρ_i≥0 for squared standardized displacement in each two-plane. Ignore null modes, which cancel in the displaced Gaussian density ratio. The logarithmic derivative in x is P(x)−Q(x), where
+```
+        P=Σ_i 2s_i/(1−s_i²x²),    Q=Σ_i ρ_i s_i/(1−s_i x)².
+```
+If Q is not identically zero, put a=min{s_i:ρ_i>0}. Then
+```
+     (log(P/Q))' ≤ 2(S²x−a)/[(1−S²x²)(1−a x)].
+```
+Indeed the logarithmic derivative of a positive sum is a weighted mean of the individual ones. Those of P are at most 2S²x/(1−S²x²); those of Q are at least 2a/(1−a x). The cancellation of the cross terms yields the displayed bound. Thus up to x=a/S² the sign of the Hamilton derivative can only switch from positive to negative. In particular if all displaced modes have s_i≥S² (including displacement in the top plane alone), there is at most one interior turn, a maximum. Each interior sign-changing zero is simple in this regime. A dip followed by recovery requires displacement in a mode with s_i<S² and cannot recover before x=a/S². The norm result gives the universal numerical upper bound S²≤16/π⁴ for the cutoff on squared mode strength. This is a sufficient one-turn rule, not a characterization in the weak-mode regime.
