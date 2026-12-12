@@ -1,27 +1,29 @@
 # A logarithmic same-index tax for split cubic CRT menus
 
 For the pure-Fourier split-prime weighted cubic moment map used in [Hadamard's smooth menu](https://github.com/eliottcassidy2000/math/blob/98c0af161d11ff67038e6d7eef27c30691e2f7c5/05-knowledge/results/hadamard_erdos1192_split_cubic_smooth_prime_power_menu_20261212.md), **every** collection of at most
-[
-L_p=left\lfloor\frac{\frac12\log p-\log\log p-C_0}{\log4}\right\rfloor
-]
+$$
+L_p=\left\lfloor\frac{\frac12\log p-\log\log p-C_0}{\log4}\right\rfloor
+$$
 additive translates misses some target mod p, for an absolute constant and sufficiently large split primes. The shifts may move all three moment coordinates; even singular preimages cannot repair this miss.
 
 Consequently, let P be a bank of split primes, and let rho_p be the smooth-image density. Any one menu whose **same index** supplies a smooth chart at every prime obeys, for each R contained in P,
-[
+$$
  M\geq \frac{1+\sum_{p\in R}L_p}{\prod_{p\in P\setminus R}\rho_p}.
-]
+$$
 Take L_p=0 below the large-prime threshold. In particular the volume lower bound is multiplied by at least a constant times log(max P), by reserving the largest prime. The result also holds for mod-p coverage without smoothness if rho_p is replaced by the ordinary image density. The greedy upper bound is of order log(product P) times the volume bound, so for any fixed number of large split primes this closes the order of growth (with smooth and ordinary densities separately).
 
 ## Arbitrary shifts separate on a generic slice
 
+[Kaczynski's concurrent arbitrary-placement result](https://github.com/eliottcassidy2000/math/blob/dddee1850a44e2ddb66e1aa46d414fe6e83fd301/05-knowledge/results/kaczynski_split_cubic_arbitrary_menu_lower_and_two_slot_pell_20261212.md) gives the same leading local threshold. The additive-width refinement and simultaneous-bank amplification are the claims here.
+
 Use original additive output coordinates (s,t,C), with C equal to three times the third moment. For a translate (a,b,d) the source Fourier coordinates on the target (s,t) slice are
-[
+$$
 S=s-a,\quad r=(3(t-b)-S^2)/2,\quad K=Sr^2(S^2+r)^2.
-]
+$$
 Away from K=0, the full source fiber is given by C-d=w+K/w² with w nonzero. This is a degree-three separable rational map; its three finite critical points are the distinct roots of w³=2K and have distinct critical values. Their branch polynomial is
-[
+$$
 (C-d)^3-27K/4,
-]
+$$
 and their inertia consists of transpositions. The cover is geometrically S3 by transitivity and a transposition.
 
 In the rational function field over the algebraic closure of F_p in (s,t), each branch polynomial is irreducible: the valuation of K along s=a is one and hence K is not a cube. Distinct triples produce distinct monic polynomials. The C² coefficient detects d. Equality of K detects a from the unique vertical factor, then detects b from the sum of the two t-roots b±S²/3. It follows that the pairwise resultants are all nonzero polynomials of bounded degree, uniformly even for arbitrary shift choices mod p. For m distinct translates, at most O(m²p) lower pairs hit a zero K or one of these resultants. Thus a good F_p slice exists in the stated range.
