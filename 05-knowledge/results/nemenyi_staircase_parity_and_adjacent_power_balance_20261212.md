@@ -10,6 +10,8 @@ For a marked spine with vertices 1,…,N and chord (a,b) with b−a≥2, our coo
 
 ## Adjacent blocks of lengths k+1 and k
 
+**Credit and scope.** [Felten and Müller-Stach, Theorem 1](https://ems.press/journals/em/articles/13269), prove nonexistence for every integer exponent above two, without an upper cutoff. They also use the unmatched center and odd moments. The explicit real band, finite modular replay, and minimax examples without the adjacent-block restriction below are separate quantitative checks, not a claim that the remaining adjacent cases are open.
+
 Put the unmatched term at c, and pair c−j with c+j for 1≤j≤k. Let K=k(k+1). The equation is
 ```
 (c−k)^p+…+c^p = (c+1)^p+…+(c+k)^p,   c>k.
@@ -36,22 +38,23 @@ The bracket is positive and asymptotic to p/90 as p grows. This expansion takes 
 
 Since L=(p−3)/12+1/(6p), the fractional part of L is at least 1/(6p). The width of the band is less than p/(72K). Therefore **no integer solution for any p≥3 once K≥p²/12**. At smaller widths the exact candidates are finitely many per exponent. Modulo two, c and hence δ must be even. For odd p≥3 the odd pairs further force ceil(k/2) even modulo four (equivalently k≡0 or 3 mod 4). In particular p=3 through 26 are excluded by L<2 without a search.
 
-The replay eliminates every exponent 3≤p≤4096: it examines 2418066 remaining exponent–width pairs, has 82760 integer candidates after the band and parity tests, and rejects every candidate by the displayed modular filters. For each modulus m the contribution of a full period of j is zero, since c−j and c+j each traverse all residues; only k mod m matters. This is a complete classification in the stated exponent range, not an exclusion of all higher exponents at small widths.
+The replay eliminates every exponent 3≤p≤4096: it examines 2418066 remaining exponent–width pairs, has 82760 integer candidates after the band and parity tests, and rejects every candidate by the displayed modular filters. For each modulus m the contribution of a full period of j is zero, since c−j and c+j each traverse all residues; only k mod m matters. This is a complete classification in the stated exponent range, it independently verifies that range of the already complete theorem.
 
 ### The unrestricted-count pattern is a different problem
 
-Once the bases need not form two consecutive adjacent blocks, here are disjoint positive integer lists with p terms versus p−1 terms:
+Once the bases need not form two consecutive adjacent blocks, here are disjoint positive integer lists with p terms versus p−1 terms. The final column is the **least possible largest base** under distinctness of all bases across both sides, certified by exhaustive meet-in-the-middle at the displayed width and one below. This is a finite result for the displayed degrees; it does not require the left bases to be below all the right bases.
+
 ```
-p  left bases                  right bases               common sum
-2  3,4                         5                                  25
-3  1,3,17                      13,14                            4941
-4  1,2,5,24                    11,17,22                       332418
-5  1,2,14,22,25                10,12,15,27                  15457114
-6  1,2,16,21,27,31             11,13,19,29,30             1377467572
-7  1,2,7,11,21,24,27           3,6,16,18,22,28           16868224011
-8  2,3,4,16,20,21,22,27        6,8,13,17,23,24,26       405023309027
+p   left bases                 right bases              common sum       min max
+2   3,4                           5                                     25       5
+3   1,5,9                         7,8                                  855       9
+4   2,3,5,12                      4,9,11                             21458      12
+5   1,5,10,13,14                  8,9,11,15                        1012243      15
+6   2,6,7,9,16,17                 1,10,11,13,18                   41610595      18
+7   6,10,12,15,17,18,20           2,5,7,9,11,22                 2519529824      22
+8   2,5,9,11,15,16,22,24          1,6,7,14,17,18,25           172066842116      25
 ```
-Scaling gives infinitely many at each listed exponent. This is not an infinite construction in the exponent.
+Scaling gives infinitely many at each listed exponent, not a construction for infinitely many different exponents. The search enumerates every (p−1)-subset at a given maximum and stores all its masks by exact sum. It then enumerates every p-subset and looks for a disjoint mask at its sum. Monotonicity in the maximum gives the lower bound for all smaller maxima. The replay below computes these widths from the larger witness bounds used in the initial search.
 
 ## What really splits into odd and even
 
@@ -90,4 +93,32 @@ function check(P){
 }
 const r=check(4096);
 if(r.widths!==2418066||r.filtered!==82760||r.tested!==0||r.hits.length)throw Error(JSON.stringify(r));
+```
+
+Exact distinct-base minimax replay:
+
+```js
+function smallest(p,UB) {
+ function scan(N){
+  let hit=null;
+  const pow=Array.from({length:N+1},(_,i)=>BigInt(i)**BigInt(p));
+  const M=new Map();
+  function rec(k,i,m,s,cb){
+   if(hit)return;
+   if(!k){cb(m,s);return;}
+   for(let j=i;j<=N-k+1&&!hit;j++)rec(k-1,j+1,m+(1n<<BigInt(j-1)),s+pow[j],cb);
+  }
+  rec(p-1,1,0n,0n,(m,s)=>{const row=M.get(s);if(row)row.push(m);else M.set(s,[m]);});
+  rec(p,1,0n,0n,(a,s)=>{const b=M.get(s)?.find(m=>!(a&m));if(b!==undefined)hit=[a,b,String(s)];});
+  const decode=m=>Array.from({length:N},(_,i)=>i+1).filter(i=>m&(1n<<BigInt(i-1)));
+  return hit&&[decode(hit[0]),decode(hit[1]),hit[2]];
+ }
+ let low=2*p-2,high=UB;
+ if(!scan(high))throw Error("bad upper");
+ while(high-low>1){const mid=(low+high)>>1;if(scan(mid))high=mid;else low=mid;}
+ return [p,high,scan(high)];
+}
+const limits=[5,17,24,27,31,28,27];
+const result=limits.map((u,i)=>smallest(i+2,u)[1]);
+if(String(result)!=="5,9,12,15,18,22,25")throw Error(String(result));
 ```
