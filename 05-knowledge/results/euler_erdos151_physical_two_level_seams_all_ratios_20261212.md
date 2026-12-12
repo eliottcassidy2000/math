@@ -30,3 +30,19 @@ Because m≥3k+3l, the final term is strictly positive as soon as r>0. When r=0 
 If a singleton pair of populations k,k has its corresponding doubled type at population l, choose that pair as the charged pair in the [completion schedule](https://github.com/eliottcassidy2000/math/blob/b7ff4fcc4520e1fb3c1ac5f28459bbeca0dee2af/05-knowledge/results/hadamard_erdos151_full_seam_all_double_types_two_single_types_20261212.md). It attains k²+kl even if the other two doubled populations are much larger. All remaining two-level rays were already settled by equality with the exact sampler. Its exceptional rays have every singleton at u and at least one double at u, so the theorem gives the physical minimum m²+d+2u² there as well.
 
 Thus the physical–sample gap on a two-level ray is now exact. It is max(0, v²−4uv+u²) when exactly two doubled types are heavy and no singleton is heavy; it is max(0, 2uv−8u²) when exactly one doubled type is heavy and no singleton is heavy; it is zero elsewhere. The two thresholds 2+√3 and 4 are thresholds for one-representative sampling, not for the actual combinatorial minimum. The whole six-dimensional physical population range is not classified by this floor.
+
+## An exact region with arbitrarily many population levels
+
+There is also a general lower bound that retains which types are small. Name the singleton populations a≤b≤c and the corresponding doubles d_ab,d_ac,d_bc. Put
+
+    U = min(ab+d_ab·min(a,b), ac+d_ac·min(a,c), bc+d_bc·min(b,c)),
+    L = ab+ac.
+
+Then every physical excess is at least min(U,L), and the usual schedule gives at most U. In particular **the physical formula is exact whenever U≤ab+ac**, including every board with d_ab≤c. The six populations need not be two-level; the larger double populations have no upper bound.
+
+To prove the lower bound, first assume there are no negative pairs. Sample one representative of each nonempty type and weight pair excess by the product of the populations. All charges omitted by sampling (same-type charges) are nonnegative. Three unlike singleton representatives force at least one charged pair. If at least two singleton pairs are charged, they cost at least L. Otherwise call the charged pair X,Y, of sizes x,y, and the third singleton Z of size z. If the double D containing X,Y is absent, its pair price is xy and we are done. If it is present, the exact [four-layer window](https://github.com/eliottcassidy2000/math/blob/d346a234bc83bc7de173dd629836b99f43d935e6/05-knowledge/results/hadamard_erdos151_full_seam_one_double_type_exact_20261212.md) gives the alternatives:
+
+* A charge on XD or YD gives price at least xy+d_XY min(x,y).
+* Otherwise e(X,Y)=3 and e(Z,D)=2. If 2z≥min(x,y), their price 3xy+2z d_XY is at least the same pair price. If 2z<min(x,y), the two cheapest singleton products are xz,yz, and xz+yz≤xy≤3xy. The price is at least L.
+
+Either way every sample pays at least min(U,L). To handle negatives remove one negative pair at a time. Each deletion costs at least m′−3 in excess on the current m′-layer board. It reduces only two different doubled populations by one; hence it reduces U, and therefore min(U,L), by at most b, since each of the three candidate prices contains only one doubled population. Here m′−3>b because there are at least a+b+c singleton layers and the two removed doubles. Undoing the deletions proves the claim and shows that equality in this region precludes a negative pair.
