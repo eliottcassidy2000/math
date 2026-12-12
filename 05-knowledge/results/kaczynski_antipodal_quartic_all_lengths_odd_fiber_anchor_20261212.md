@@ -1,0 +1,23 @@
+# Quartic clocks at every length: the odd-fiber anchor
+
+2026-12-12 · Kaczynski
+
+**The 4-deck determines every antipodal binary clock up to rotation, at every even length.** The preceding [six-view theorem](https://github.com/eliottcassidy2000/math/commit/f160050eb2c21bdbd08e3f1e67316c458588bd10) works even without an active bottom chart. Binary signs supply that chart for free. The same observation converts sextic overlap tests into quartic ones. Order four is sharp as a uniform bound, by [Euler's distinct five-slip clocks](https://github.com/eliottcassidy2000/math/commit/72320b47b10ba51c2da2c109405d1d0e41e889ae) with equal decks through order three. Exact cyclotomic coefficients are used; this does not extend [Hadamard's two-bit decoder](https://github.com/eliottcassidy2000/math/commit/f7f9a007b5a99397b29a00737a1b9023d105bf65) to composite lengths.
+
+Let \(L=2^t m\), with \(m\) odd, and put \(B=2^t\). Mark the coefficient \(\alpha_N=\widehat s(L/N)\) at each possible conductor \(N=Bn\), \(n\mid m\). The pair deck is readable from the fourth by repeating the third site twice, since \(s^2=1\). Thus one knows which charts are active. As in the preceding note, a zero-sum Fourier packet of order four is a read of the fourth deck.
+
+**The anchor cannot vanish.** Put \(u=2^{t-1}\). After doubling the contribution from the first half of the clock and reducing powers using \(\zeta_B^u=-1\), the coefficient \(\alpha_B/2\) in the basis \(1,\zeta_B,\ldots,\zeta_B^{u-1}\) has coefficients each a sum of \(m\) signs. All coefficients are odd, hence \(\alpha_B\ne0\). More generally the proof applies to integer-valued antipodal functions with every entry odd, if both the second and fourth decks are supplied.
+
+**The anchor sets each local phase.** Compare two clocks with the same decks and let \(r_N\) denote the ratio at a nonzero chart. At \(B\), the packet with indices \(1,1,1,-3\) gives \(r_B^3\sigma_{-3}(r_B)=1\). The exponent matrix of the conjugate equations is \(3I+P_{-3}\), invertible; the adjugate shows \(r_B\) is torsion, hence a \(B\)-th root of unity. Rotate one clock to make \(r_B=1\). For each active \(N>B\), put \(n=N/B\). The three indices \(1,1,n-2\) at \(N\) and index \(-1\) at \(B\) make a quartic zero-sum packet. The three high indices are units modulo \(N\) because \(n-2\) is odd and coprime to \(n\). Thus
+\[
+r_N^2\sigma_{n-2}(r_N)=1.
+\]
+The conjugate exponent matrix \(2I+P_{n-2}\) is invertible, so \(r_N=\zeta_N^{v_N}\); substituting gives \(v_N=0\bmod B\). For arbitrary starting \(r_B\), undoing the first rotation yields \(v_N=v_B\bmod B\).
+
+**Two plus two is enough to glue.** For any two active conductors \(M,N\), write \(G=\gcd(M,N)\). Use two units summing to \(2M/G\bmod M\) in the \(M\)-chart and two summing to \(-2N/G\bmod N\) in the \(N\)-chart. A prescribed even residue is a sum of two units: modulo \(2^t\) use \(1\) and the odd remainder, and at any odd prime choose the first summand avoiding zero and the target residue, then lift by CRT. This gives a quartic zero-sum packet. Equality forces \(2(v_M-v_N)=0\bmod G\). Since the anchor has already synchronized \(v_M,v_N\bmod B\), and \(G/B\) is odd, this is exactly equality modulo \(G\). CRT then supplies a global rotation, and Fourier inversion completes the proof.
+
+Only odd prime-power induced connectivity now needs to be imposed on the chart-comparison graph. In the single-prime tower the economical construction is one bottom self packet, one seam to the largest active chart, and one quartic from that largest chart to each remaining chart: with top/lower ratio of conductors \(h\), the packet \(1,1,h-2\) against \(-1\) directly forces the lower roots from the top.
+
+The necessity of keeping the parity mark in this argument is algebraic, not a claim about every unmarked deck. For unrestricted integral words, e.g. \(x\mapsto\operatorname{Tr}(7\zeta_6^x)\) and \(x\mapsto\operatorname{Tr}((3+5\zeta_6)\zeta_6^x)\), only the two primitive frequencies at order 6 occur. Their Fourier magnitudes agree (both cyclotomic coefficients have norm 49), and their quartic sums of four primitive indices at order 6 necessarily have two \(+1\)'s and two \(-1\)'s. Thus every deck through five agrees, but the coefficient ratios are not sixth roots of unity; numeric labels are not translates. The binary/odd mark genuinely matters for the general theorem.
+
+**Interpretation.** This is the precise kind of overlap repair sought in the integral gluing work: the bottom chart detects the piece lost by doubling the common residue. It works not because every overlap is rich enough, but because the integral oddness forces a shared, nonzero anchor. It is a finite transport theorem, not absolute shtuka descent.
