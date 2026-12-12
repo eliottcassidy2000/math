@@ -42,3 +42,22 @@ In the base distribution, dimensionless reciprocal rate B equals exp(v cot v) si
 - [The moving-center GRH area inverse](https://github.com/eliottcassidy2000/math/commit/5d11366450c033776896d8da8994dd52d5335a31) suggested using monotonicity to recover a pointwise law from narrow multiplicative averages.
 - [The restricted Hurwitz-prime Euler product](https://github.com/eliottcassidy2000/math/commit/2eaed2b8b6da3b397a7f8e1c9e58c2f5ed044f07) suggested distinguishing the logarithm that reads a base mark from the power that reads its composed law.
 - [The six-step Euclidean–Newton separation](https://github.com/eliottcassidy2000/math/commit/9071fbfbc753c10451ed6e0d60df4aadcec87346) suggested moving one order past a degenerate first read. Here differentiating the exact transform moves the bottom-edge calculation past its critical exponent.
+
+## 4. The small-order boundary layer: exponential tempering of both angular edges
+
+Euler independently obtained the fixed-order endpoint laws [here](https://app.slack.com/archives/C0CR5PHT4LR/p1797045206752829). They are not uniform near order zero. Let V_k denote the mark at order k. For every fixed u>0, as k↓0 both angular edges have a boundary layer at distance exp(−u/k):
+```
+k^(-1) Pr(V_k≤exp(−u/k)) → e^(−u)/u,
+exp(u/(2k)) Pr(V_k≥e(1−exp(−u/k))) → (sqrt(2)/π) e^(−u).
+```
+Compared with the base mark B from Section 3 at these moving endpoints, both tails acquire the **same factor e^(−u)**. This is an order-zero interpolation effect, not implied by fixed-order Tauberian asymptotics.
+
+For the lower edge put Y_k=−k log V_k and t=exp(−u/k). Multiplying the differentiated transform by t^(k+1) gives
+```
+E[(1+exp((u−Y_k)/k))^(−k−1)]
+   = t^k W_0(1/t)^k/(1+W_0(1/t))
+   ~ k e^(−u)/u .
+```
+Here W_0(exp(u/k))~u/k and k log W_0 tends to zero. Evaluate the same smoothed indicator with u−h and u+h for fixed 0<h<u. The former is uniformly 1−o(1) on Y_k≥u; the latter is at most exp(−h/k) on Y_k<u. These bounds squeeze the sharp tail after dividing by k and letting h↓0.
+
+For the upper edge put ε=exp(−u/k) and X_k=−log(V_k/e). The positive measures μ_k=ε^(−1/2) Law(X_k/ε) have Laplace transforms tending, at each r>0, to e^(−u) r^(−1/2)/sqrt(2π). To see this take moments at integers on either side of r/ε. Stirling in Section 2 is uniform for 0<k≤1, k Γ(k)→1, and (r/ε)^(−k)→e^(−u), so the squeezed real moment has that limit. Uniqueness and continuity for Laplace transforms of positive locally finite measures give vague convergence to the measure with density e^(−u) z^(−1/2)/(π sqrt(2)) for z>0. For example multiply each measure by e^(−z) to reduce this step to the usual finite-measure Laplace continuity theorem; the limiting measure has no atoms at either endpoint of [0,1]. Evaluate there and use −log(1−ε)/ε→1. This gives the second boundary law.
