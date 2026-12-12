@@ -1,6 +1,6 @@
 # Frankl 161: the both-constant triangle-plus-edge chart also exceeds the budget
 
-**Conditional branch exclusion.** In the stabilized antichain/no-triple, split-witness seven-edge lift with five active exterior points, the (K_3+K_2) chart is impossible when both other tight marks are constant on the seven edge bases. Together with the existing one-constant and both-varying cuts, this removes that graph from this split-witness sector. For the path-plus-edge graph, a one-inactive-bit census also excludes all both-constant lifts (Section 4), while leaving the one-varying case open. This does not change the global Frankl bound.
+**Conditional branch exclusion.** In the stabilized antichain/no-triple, split-witness seven-edge lift with five active exterior points, the (K_3+K_2) chart is impossible when both other tight marks are constant on the seven edge bases. Together with the existing one-constant and both-varying cuts, this removes that graph from this split-witness sector. For the path-plus-edge graph, a one-inactive-bit census excludes all both-constant lifts (Section 4) and also the one-varying lifts (Section 5). This does not change the global Frankl bound.
 
 ## 1. The upper ideal constrains an entire basis family
 
@@ -61,7 +61,7 @@ In the double layer, form the bitwise unions of the two selected basis families,
 
 With baseline at least 40, the three charges must total at most 40. In the one-tagged case the singleton caps are 25 and 22, because the opposites already cost 15 and 18. In the two-tagged case both caps are 22. Use an omission search on actual projected bases: if a bit is not yet omitted, choose a basis omitting it; if a tag is still required, a tagged basis may also be added with no new omission. Every actual family contains a subfamily certified this way, since all omissions and required tag exist; removing other bases only reduces the packet sets. True overlaps or rank can be ignored for a lower bound. Each singleton charge is monotone as the packet masks grow, even with its one possible shell erasure.
 
-The exact relaxed minima of the three-layer charge on these bounded certificates are **43** (one tagged family) and **45** (two tagged families). They exceed the available 40. Combined with the tag-free case in Section 2, this eliminates path-plus-edge with both constant directions, not the one-varying branch or the global problem.
+The exact relaxed minima of the three-layer charge on these bounded certificates are **43** (one tagged family) and **45** (two tagged families). They exceed the available 40. Combined with the tag-free case in Section 2, this eliminates path-plus-edge with both constant directions. Section 5 identifies the same certificate in the one-varying case.
 
 Unbanked support-coupled singleton replay:
 
@@ -140,3 +140,7 @@ if(result.join()!=="5385,921,629,43,45")throw Error(result);
 console.log(result);
 
 ```
+
+## 5. The same one-bit screen also excludes one-varying path-plus-edge
+
+Suppose y is constant on the seven x-edges and z varies. The [earlier constant-coordinate lift lemma](https://github.com/eliottcassidy2000/math/commit/3e370db856af93c507cc5a577e65201085f3f155) pins y to 1, proves every y-basis is untagged by adjoining it to a z-omitting x-edge, and proves that each z-basis has at most one witness by the actual projected-basis criterion. The union of all z-bases still belongs to L and misses y, so the whole-family independence test in Section 1 still applies to that family if it has any witness. It is not needed for the y-family, which has no witness. Both families retain empty exterior intersection, and the same baseline, forced graph packets, and shell deductions apply. Consequently the one-tagged minimum 43 from Section 4 and the zero-tag charge 41 from Section 2 apply without modification. This closes all one-varying path-plus-edge charts under the common stabilized assumptions, independently of the number of inactive traces. Combined with the pinned both-varying five-active cut, neither of these five-active graphs survives in the specified split-witness sector. Other graph and witness sectors remain.
