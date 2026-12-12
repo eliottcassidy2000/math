@@ -8,7 +8,7 @@ At center c, compare radii r and s. The difference of call functions,
 ```
 h(t)=(c-r-t)_+ +(c+r-t)_+ -(c-s-t)_+ -(c+s-t)_+,
 ```
-vanishes outside [c−max(r,s),c+max(r,s)]. Within, it has the sign of r−s, since for fixed c and t the sum of the two positive parts increases with radius. For r≠s, this sign is strict on a nonempty open interval. Assume the interval containing each pair in both profiles is ordered disjointly from the other pairs' intervals (touching endpoints is harmless). Thus the sum H of these functions has as many sign changes as the active radius-change sequence, ignoring zeros.
+vanishes outside [c−max(r,s),c+max(r,s)]. Within, it has the sign of r−s, since for fixed c and t the sum of the two positive parts increases with radius. For r≠s, this sign is strict on a nonempty open interval. Assume each profile separately consists of ordered disjoint pairs (touching endpoints is harmless). The wider intervals supporting these functions can overlap, but only between neighbors and only when they come from different profiles, so their signs are opposite. For clarity, their left and right endpoints are increasing with center (take minima of left endpoints and maxima of right endpoints in the two ordered profiles). No three wider intervals overlap in their interiors, by the pigeonhole principle; the overlap of two neighbors lies strictly between their centers, since either profile's left pair ends before the right center and vice versa. On that overlap, the left hinge has nonincreasing absolute value while the right hinge has nondecreasing absolute value. Hence there is at most one sign transition, and no extra transition can be introduced. Each active center has an open region of its own sign. The sum H therefore has exactly the sign changes of the active radius-change sequence, ignoring zeros.
 
 If the two profiles agree in the first m power sums, then for every polynomial Q of degree ≤m−2 we have integral Q(t)H(t)dt=0. To see it, take a double antiderivative of Q and integrate twice by parts in the distributional identity for H''. The second derivative is the difference of the two finite point measures. All boundary terms vanish by compact support. Constants and linear terms in the antiderivative do not matter because the cardinalities and first moments already agree.
 
@@ -21,7 +21,7 @@ Let t=k(−5,−3,−1,1,3,5), for integer k≥7. At these centers take radii
 R=(3,3,9,1,7,1)
 S=(1,7,1,9,3,3).
 ```
-The sorted intervals are disjoint, since twice k exceeds every adjacent sum of the two maximum radii (the greatest is 12). Choose any common integer translation greater than 5k+3 for positive parts. R and S are reflections of each other across 0 on the centered scale, so all centered even moments agree. Squared-radius differences and sums are
+In each profile the sorted intervals are disjoint, since twice k exceeds every adjacent sum of radii in that profile (the greatest is 12). The wider envelopes are disjoint for k≥10, but this is not required by the sign-change argument. Choose any common integer translation greater than 5k+3 for positive parts. R and S are reflections of each other across 0 on the centered scale, so all centered even moments agree. Squared-radius differences and sums are
 ```
 Delta=8(1,-5,10,-10,5,-1)
 L=(10,58,82,82,58,10).
