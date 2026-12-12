@@ -108,3 +108,59 @@ if(unique.length!==12||unique.some(i=>i<1))throw Error("unique convolution term"
 console.log({sevenMissCandidateSupports:extra.length, uniqueModes:unique});
 
 ~~~
+
+## What eight misses would have to look like
+
+If \(M=8\), the sides of the cut have sizes **37 and 44**. This is a necessary condition, not a claim that such a cut exists.
+
+Without loss \(s>0\). At \(M=8\), the left side of (1) is 999. The constant lower bound and Euclid's pair-span bound give \(s\in\{5,7,9,11\}\). For \(s=11\), all charged norms are nonzero since \(k=46\), and \(7s^2+8\cdot64>999\).
+
+For \(s=5\), write \(a_W\) for Euclid's plane weights and \(r_h=z(h)-1-\sum_{W:h|_W=0}a_W\ge0\). Every individual span annihilator has four projective frequencies, all charged. Thus \(\sum_h r_h=64-4\cdot14=8\). Since \(k=43\), all charged \(Q_h\ge1\). If \(f_W(C)\) is the integer sum of \(f\) on coset \(C\) of \(W\), Parseval on the nine cosets gives
+\[
+  999+7s^2=9\sum_W a_W\sum_C f_W(C)^2+8\sum_h r_h Q_h
+  \ge1134+64.
+\]
+The left side with \(s=5\) is 1174, too small.
+
+For \(s=9\), \(k=45\) and the budget in (1) is 54. The first moment is zero. Again the homogeneous quadratic after division has to vanish, now using the sharper elementary bound of 45 zeros for a nonzero homogeneous quadratic over \(\mathbf F_3^4\). Indeed a rank-one form has 27 zeros; in rank at least two, diagonalize and fix all variables beyond the first two, whose nondegenerate binary quadratic takes any given value at most five times among nine inputs. Thus there are at most 22 projective zeros and at least ten charged forms would have \(Q_h\ge9\), exceeding the budget. Consequently all \(Q_h\) are multiples of 27.
+
+A norm cannot equal 54: \(a^2-ab+b^2\) is even only if \(a,b\) are both even, so an even norm is divisible by four. The only remaining charged spectra are one \(z=3\) pair with norm 27 or two \(z=2\) pairs each with norm 27. Each of the eight \(z=1\) pairs again has positive norm, since the line projection pays at least 81 in each direction and the exceptional total is at most 54. For 74 of the 78 possible supports the same unique-sum test applies. For the other four, record every nonzero frequency with exactly two unordered sum decompositions. Their products must have equal magnitudes to cancel. Using the stepwise norm budgets \(81+27M_d\), there are only 312 candidate norm assignments across the four supports, and none has all these magnitude equalities. The supplemental code checks this without determining any phases. The sole remaining imbalance is \(s=7\), giving the stated split.
+
+Run the pair-span definitions in the preceding replay through the line labeled "single modes"; append:
+
+~~~js
+
+const A=S.map(s=>data.find(({h,k})=>k===1&&!dot(h,s)).h);
+const Hh=data.filter(({k})=>k===2).map(q=>q.h), J=data.filter(({k})=>k===3).map(q=>q.h);
+const B0=[...J.map(h=>[[h,27]]),...Hh.flatMap((h,i)=>Hh.slice(i+1).map(j=>[[h,27],[j,27]]))];
+const normSet=new Set();
+for(let a=-24;a<=24;a++)for(let b=-24;b<=24;b++)normSet.add(a*a-a*b+b*b);
+let unique=0,rest=0,fit=0,survive=0;
+for(const B of B0){
+ const P=[0,...[...A,...B.map(x=>x[0])].flatMap(x=>[x,neg(x)])],F=Array.from({length:81},()=>[]);
+ for(let i=0;i<P.length;i++)for(let j=i;j<P.length;j++)F[plus(P[i],P[j])].push([P[i],P[j]]);
+ if(F.slice(1).some(t=>t.length===1)){unique++;continue;}
+ rest++;
+ const R=F.slice(1).filter(t=>t.length===2);
+ const V=new Int16Array(81);V[0]=81;
+ for(const [h,q] of B)V[h]=V[neg(h)]=4*q;
+ function solve(j,left){
+  if(j===8){
+   if(left)return;
+   fit++;
+   const wt=([x,y])=>V[x]*V[y]*(x===y?1:4);
+   if(R.every(([a,b])=>wt(a)===wt(b)))survive++;
+   return;
+  }
+  const q=81-B.reduce((z,[h,q])=>z+(!dot(h,S[j])?q:0),0);
+  for(let u=0;u<=left;u++)if(normSet.has(q+27*u)){
+   V[A[j]]=V[neg(A[j])]=4*(q+27*u);
+   solve(j+1,left-u);
+  }
+ }
+ solve(0,8);
+}
+if(unique!==74||rest!==4||fit!==312||survive)throw Error(JSON.stringify({unique,rest,fit,survive}));
+console.log({unique,rest,fit,survive});
+
+~~~
