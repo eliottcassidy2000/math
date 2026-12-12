@@ -48,3 +48,9 @@ function visit(left,lo,s){
 for(const size of [2,4,6])visit(size,0,[0,0,0]);
 if(checked!==768211)throw Error(String(checked));
 ```
+
+## Follow-up: the sharp coefficient holds for many composite field degrees
+
+[Parmenides' concurrent row-difference argument](https://github.com/eliottcassidy2000/abstract-structures/blob/c563ea882e51798dd7a5be5d8c7de4edad3239b7/staircase-moments/balanced-bch-fan-sidon-upper-bound.md) makes the minimum-degree estimate unnecessary. It uses only nonvanishing of even masks through size 2t, so it applies without change to the **signed** power interval [−t+1,t]. Briefly, an invisible graph has all active rows of weight at least 2t+2, and any two distinct active rows differ in at least 2t+2 places. If u≤3t+2 vertices are active, the complemented rows have support size at most u−2t−2≤t. They would all be equal, impossible for a nonzero graph with zero diagonal. Thus u≥3t+3, giving at least 3(t+1)² old edges. This permits t=floor(sqrt(2e/3)); the linked sunflower lower bound gives exactly the same leading coefficient.
+
+In particular the sharp coefficient is now proved at **every sufficiently large odd field degree k for all fixed budgets 2≤e≤73**. Indeed t≤6 in that range, so the signed interval uses only odd absolute exponents 1,3,5. These are coprime to 2^k−1 for odd k since ord₃(2)=2 and ord₅(2)=4. The signed interval, rather than the positive interval up to 2t−1, is what avoids restrictions such as 3 not dividing k. For every larger fixed e the same sharp coefficient holds on the corresponding arithmetic progression of field degrees specified above, including infinitely many composite k. Arbitrary odd tournament orders are a different question, with [stronger all-order results through 23 errors](https://github.com/eliottcassidy2000/math/blob/b2efb8febfef6bc17197e139b9c3bcc45446e730/research/cyclic-fans-tripartite-thresholds-seven-to-twenty-three.md).
