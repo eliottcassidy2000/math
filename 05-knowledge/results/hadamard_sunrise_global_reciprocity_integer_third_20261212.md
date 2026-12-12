@@ -22,4 +22,4 @@ The same calculation gives exact orientation-independent necessary filters in th
  M≡3 mod 4, t odd: (2/d)=(2/e)=−1              (T odd).
  M≡1 mod 4:        (−1/d)(2/d)^t=+1             (odd orientation d).
 ```
-In particular in the first of these cases an odd T must have at least two distinct primes to odd exponent at which 2 is nonsquare, since squarefree prime support cannot occur in both d and e of a single split. This is a global reciprocity consequence of the common orientation, not a new sufficient local criterion or a classification of composite fibers.
+In particular in the first of these cases the factorization d·e must allocate a prime at which 2 is nonsquare to odd exponent on each side. That can be the same prime if T is not squarefree. This is a global reciprocity consequence of the common orientation, not a new sufficient local criterion or a classification of composite fibers.
