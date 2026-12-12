@@ -10,7 +10,7 @@ sites. All k−1 designated spare sites are ordinary-only. These are the fewest 
 
 ## The layout in one pass
 
-Index colors by i=0,…,k−1 from outside to inside. Put the left h_v blocks in increasing i order, and break ties in the processing order. Next put all right h_v blocks in exactly the reverse order, inserting one spare site between successive color groups (even if a group is empty). If the whole interval length is N, the local reflection sum for hub v of color index i is c_i=N−1−i: in mirroring its own block, exactly i of the spare sites lie inside that pair of blocks, with the remaining k−1−i to its right. Equivalently, if the left block starts at a, its right block ends at N−1−i−a. This proves the stated sum directly, without recomputing any insertion shift.
+Index colors by i=0,…,k−1 from outside to inside. Put the left h_v blocks in increasing i order, and break ties in the processing order. Next put all right h_v blocks in exactly the reverse order, inserting one spare site between successive color groups (even if a group is empty). If the whole interval length is N, the local reflection sum for hub v of color index i is c_i=N−1−i: in mirroring its own block, exactly k−1−i of the spare sites lie inside that pair of blocks, with the remaining i to its right. Equivalently, if the left block starts at a, its right block ends at N−1−i−a. This proves the stated sum directly, without recomputing any insertion shift.
 
 This is the same as starting with seed slots [0,k−1−i], all sharing a left gap. Put left blocks outside-to-inside and right blocks inside-to-outside, using the reverse tie order. Coincident slots are ordered before physical labels are assigned. No required pair of old seed labels needs protection because the seed has no large edges yet.
 
@@ -18,7 +18,7 @@ This is the same as starting with seed slots [0,k−1−i], all sharing a left g
 
 For an earlier hub u and a later neighbor v, give v a fresh label x of u such that c_v−x is also a fresh label of u. This reserves exactly one private label of u as a socket. No fresh label is assigned twice, so sockets produce exactly the intended intersections, all of multiplicity one, and none meeting three edges. At a socket of v, the request of color c_v is fulfilled by the covered pair within u. At the fresh labels of a hub its own color reflects within its two blocks. Thus all possible ordinary endpoint-sum conflicts are excluded by linearity. The same literal reflected partners work in every larger ambient modulus.
 
-In u's two h-blocks, the cross-block condition for a request whose color displacement is +j or −j restricts each block to the tail or head of length max(h−j,0), in reversed coordinates on the two sides. The port test in the question is therefore sufficient, even if there are some additional same-block pairs that the construction does not need: each sign separately has nested candidate pools, and a mixed-sign union of a head and tail is either disjoint or full. Hall's inequalities for the cross-block choices are exactly total requests ≤2h, and N_±(j)≤2max(h−j,0). The replay admits same-block matches as well but they are not required for the proof.
+In u's two h-blocks, the cross-block condition for a request whose color displacement is +j or −j restricts each block to the tail or head of length max(h−j,0), in reversed coordinates on the two sides. The port test in the question is therefore sufficient, even if there are some additional same-block pairs that the construction does not need: each sign separately has nested candidate pools, and a mixed-sign union of a head and tail is either disjoint or full. Hall's inequalities for the cross-block choices are exactly total requests ≤2h, and N_±(j)≤2max(h−j,0). The replay uses these cross-block matches only.
 
 ## Sharp seed bound in this model
 
@@ -60,7 +60,7 @@ for(let k=1;k<=12;k++)for(let trial=0;trial<100;trial++){
  for(let u=0;u<m;u++){
   const M=new Map(),Q=new Map();
   function put(v,seen=new Set()){
-   for(const x of F[u])if(!seen.has(x)&&F[u].includes(color[v]-x)){
+   for(const x of F[u])if(!seen.has(x)&&(L[u].includes(x)?R[u]:L[u]).includes(color[v]-x)){
     seen.add(x);
     if(!M.has(x)||put(M.get(x),seen)){M.set(x,v);Q.set(v,x);return true}
    }
