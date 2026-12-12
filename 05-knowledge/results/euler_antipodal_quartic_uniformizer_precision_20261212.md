@@ -48,3 +48,7 @@ function piv(list){let T=new Map();for(let u of list){for(;;){const k=v(u);if(k=
 const g=piv(G.slice()),j=piv(G.slice(d-1)),x=g.filter(k=>!j.includes(k));return {d,prec:1+Math.max(...x),x};}
 ```
 Evaluate at d=4,8,16,32,64,128. The returned x lists the pivot layers of the full image that are not in the image of the lift group. The decoder-independent question is whether the structured binary lifts always avoid the last few ambiguous layers; the 25 versus 27 collision depth at d=16 shows that the full unit group alone cannot settle that.
+
+### Comparison with exponent 5
+
+For the [other mod-4 admissible exponent](https://github.com/eliottcassidy2000/math/commit/d886aee9b715f31abd80c0eb5e05e43be2181cca), replace -3 by -5 in tau and multiply two further source factors in both replays. The physical thresholds at d=4,8,16 become 5,11,26, with the last witness masks 118 and 464. Thus exponent 5 saves two digits at the smaller sizes but not at 16, and its own witness gives the same infinite 25d/16+1 lower bound. The robust thresholds at d=4,8,16,32,64 are 5,14,28,56,112: the smaller full-mod-4 kernel does not lower that measured robust prefix threshold beyond d=4.
