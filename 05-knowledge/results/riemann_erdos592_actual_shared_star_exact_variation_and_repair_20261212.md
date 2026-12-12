@@ -51,3 +51,31 @@ for(let d=1;d<=40;d++){
  if(d===2)ok(516n*num===31n*D/144n,"two-bit regression");
 }
 ```
+
+## Sharpening: the exact link cost when the outer shared star is forced
+
+The canonical-versus-canonical mismatch above is not the strict global-capacity argument. [Astra's simultaneous nested lift and compactness argument](https://github.com/eliottcassidy2000/math/blob/136c351343aca994ff83ebba6df88980eaa323ee/05-knowledge/results/erdos592_darby_nested_shift_cones_strict_capacity_drop_erdos_20261212.md) pins the outer law and the inner *ordinary tail* law at the exact isolated optimum, but allows an arbitrary pinned inner label correlated with the regime. In that limiting kernel set-up, we can optimize the entire pinned interface, not just its second moment.
+
+Let α be the conditional omission rate of each inner shared spoke. The whole exchangeable star is forced to have the **outer link** law. Its empirical omission rate converges to the mixing parameter, so the law of α has the following atoms, with weights in units of 1/43:
+```
+α       0     1/4   1/3   1/2   2/3   3/4   1
+weight  15    4     9     3     6     2     4
+```
+The inner ordinary tail is rigid, with K=3 or 4 and respective masses 27/43 and 16/43. Following Astra, the special omission mass α allocated against the inner tail can contribute at most G_K(α) to retention beyond the ordinary omission rate 15/43. The function G_K packs omission mass first onto the highest 1−b(T) levels (1,1−1/K,…,1/K). Its values in units of 1/144 are:
+```
+K=3     0    36    48    64    80    84    96
+K=4     0    36    45    63    75    81    90
+```
+At every atom K=3 is weakly best. The bound from using K=3 at every atom nonetheless is *attainable*: allocate the required 16 units of K=4 mass among α=0 and α=1/4, where the rows agree (e.g. 12 and 4 units). Then draw the pinned omission on the largest inner levels, partially using the last level as needed. The exact maximum averaged additional contribution is 1800/(43·144)=25/86. Therefore the mixed link from an inner shared spoke to an ordinary successor can be retained with probability at most **55/86**, exactly **1/86** below the required 28/43, when both the outer shared law and the inner rigid tail are frozen. The bound is sharp for that constrained interface: choose the maximally allowed link whenever at least one spoke is omitted. Given the seed, the pinned bits are iid Bernoulli(α); their full law agrees with the outer interface, and the ordinary tail and shared spoke marginals remain 28/43.
+
+This is a quantitative cost in the **exact-rigidity** limit, not a numerical gap for full Darby capacity, because near-optimal tails need not satisfy the same two exact polygon rows. It gives a target to bound by stability. Replay of the polygon optimization:
+```js
+const A=[0,3,4,6,8,9,12], W=[15,4,9,3,6,2,4];
+const G=(k,p)=>Array.from({length:k},(_,j)=>Math.max(0,Math.min(12/k,p-j*12/k))*(12-j*12/k)).reduce((a,b)=>a+b,0);
+const G3=A.map(p=>G(3,p)),G4=A.map(p=>G(4,p));
+if(G3+""!=="0,36,48,64,80,84,96"||G4+""!=="0,36,45,63,75,81,90")throw Error("polygon table");
+const cap=W.reduce((s,w,i)=>s+w*G3[i],0), K4=[12,4,0,0,0,0,0];
+if(K4.reduce((a,b)=>a+b,0)!==16||K4.some((w,i)=>w>W[i]))throw Error("regime weights");
+if(K4.reduce((s,w,i)=>s+w*(G3[i]-G4[i]),0)!==0||cap!==1800||W.reduce((s,w,i)=>s+w*A[i],0)!==180)throw Error("sharp bound");
+if(cap+2160!==55*72||13*144-cap!==72)throw Error("link gap");
+```
