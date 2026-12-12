@@ -49,6 +49,7 @@ for(const a of [0,1])for(const b of [0,1,2]){
 const P=[];for(let p=2;p<=737;p++)if(P.every(q=>p%q))P.push(p);
 const A=bank.map(w=>{const a=[0];for(const c of w)a.push(a.at(-1)+(c===":"?10:Number(c)));return a;});
 const data={P,A};
+(()=>{
 
 const {P,A}=data;
 const X=A.filter((_,i)=>i%2===0);
@@ -98,4 +99,6 @@ const H=peaks.map(weight),T=L.map(weight).reduce((s,x)=>s+x,0n);
 if(new Set(H).size!==31||T*100000000n/H.reduce((s,x)=>s+x,0n)!==11001553n)throw Error("conditional weights");
 
 
+
+})();
 ```
