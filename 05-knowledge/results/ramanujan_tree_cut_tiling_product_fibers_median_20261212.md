@@ -1,0 +1,35 @@
+# The tree-cut dictionary: hidden tiling products form matching cubes
+
+This generalizes the [perpendicular staircase seam](https://github.com/eliottcassidy2000/math/blob/490fbb6f9917aaba6426e005359da32b63d12405/05-knowledge/results/ramanujan_perpendicular_staircase_tournament_seam_matching_fibers_20261212.md) from a path to **any rooted tree**. The output fiber will be a graph matching space again, but its shape and growth now depend on the tree. All encodings and comparisons are on marked coordinates.
+
+## 1. Binary cut operands and the integral corner inverse
+
+Fix a rooted tree T on n named ports. Label an edge by its child vertex v≠r, where r is the root. Let S_v be its descendant subtree. Each edge gives a binary cut row
+```
+A_(v,w)=1[w not in S_v], v≠r;        A_(r,w)=0.
+```
+In particular A has a zero diagonal, and so does A^t. They are genuine binary square matrices, hence encode via pairs of strict fixed-spine tilings. The rooted tree supplies marks *inside that chart*, not a replacement for the tournament spine. For a permutation P of the middle ports, compute the ordinary arithmetic path table C=A P A^t. Its root row and column vanish. Each remaining output entry counts how many matched middle ports simultaneously lie on the named sides of the two cuts.
+
+Write D for the vertex-edge incidence matrix with column f_v=e_v−e_parent(v). Then AD is minus the identity on the nonroot rows: a child's endpoint and its parent are separated by their own cut and by no other tree-edge cut. The columns of D form a Z-basis of the vectors with zero sum. Indeed e_v−e_r is the sum of the columns on the unique path from r to v; there are n−1 of them and the cut matrix gives an explicit left inverse. The same argument works over any coefficient ring. In matrix terms every zero-margin difference Δ has the unique expansion
+```
+Δ = D Z D^t,       Z = (A Δ A^t) restricted to the nonroot rows and columns.
+```
+Thus a product difference supported only on erased diagonal coordinates has **exactly** the form Δ=Σ_v d_v f_v f_v^t over those erased edges. This is a weighted tree Laplacian. Before contraction, each elementary square of the output corresponds to the signed corner tensor f_v f_w^t. The composition and its inverse here are integral, even in characteristics that divide the number of ports.
+
+For a rooted path with its root at n and vertices numbered in order, A is the strict upper staircase U. The reflected output U P U J equals U(PJ)U^t. The perpendicular-diagonal result is therefore precisely the path case of the tree construction, with the middle registration reflected.
+
+## 2. The exact fiber and its topology
+
+Let E₀ be the edges whose diagonal outputs were erased. For an initial P, keep the vertices it fixes and the vertices in its two-cycles along edges of E₀. Freeze all other rows of P. The compatible registrations are in bijection with **all matchings** of the subforest with those kept vertices and with only E₀-edges between them; a matched edge represents a transposition while each unmatched kept vertex is fixed.
+
+To prove this, compare P and Q having equal observed outputs. At any nonzero erased coefficient d_v the two off-diagonal entries of the Laplacian along its edge are nonzero. Thus a row changes precisely at a vertex incident to an active edge; both different positions of its 1 lie in the active component, at its own vertex or a neighbor. Consequently both permutations restrict on each active component to fixed vertices and adjacent transpositions. A permutation cycle of length at least three using tree edges would give a cycle in a forest. This identifies exactly what can change. Conversely creating or deleting a transposition when its endpoints are available changes the output only at its corresponding erased diagonal, by the displayed Laplacian formula. Every other permissible matching is reached by undoing the obsolete swaps and then adding the new ones. Because the argument only uses that 0 and 1 differ, the fiber classification is identical over the integers and modulo every modulus ≥2.
+
+The resulting ambiguity is geometric, not just numerical. Two states differ by the set of erased edges at which their matchings differ. The graph of elementary one-swap moves has distance equal to that symmetric-difference size: first remove unwanted edges and then add desired ones. The coordinatewise majority of three matchings is a matching, since two incident edges cannot each occur in at least two of three matchings. It is their unique simultaneous geodesic median. Independent swaps fill cubes. Equivalently, inside a cube with one axis per available edge, retain the coordinate faces at the origin indexed by matchings; their union is contractible by contraction to the origin. The combinatorics is the matching complex of the available forest, and the matrix fibers are its cubical versions, rather than abstract unmarked tournament classes.
+
+## 3. Extremal geometry
+
+With every nonroot diagonal coordinate erased, the sharp maximum for a fixed tree T is its number of matchings, attained at the identity registration since every vertex is available. For n-vertex trees that maximum ranges from **n** (the star) to **F_(n+1)** (the path). The lower bound counts the empty matching and the n−1 single edges; a tree with no pair of disjoint edges is a star. The upper bound holds for every n-vertex forest: deleting a leaf, or matching it to its neighbor and deleting both, gives the two smaller forest terms of the Fibonacci recurrence; the edgeless case is immediate. For n≥2 disconnected forests are strict by induction (delete a leaf in any nontrivial component), and a branching tree is strict: if a leaf abuts a branching vertex, deleting that pair leaves disconnected pieces; otherwise deleting any leaf retains a branch. Hence, apart from the small orders where the names coincide, the star and path are the unique extremizers up to isomorphism. The two axes did not merely offer two ways to display one result: they single out the path version of a tree theory, and branching can suppress the product ambiguity from a Fibonacci count to a linear count.
+
+**Scope and next test.** This explains a family of exact matrix actions under marked tournament encoding. Adding cycles to the cut geometry introduces dependencies among incidence columns, so the integral inverse and the forest proof cannot simply be assumed. The next test is which cycle relations force additional registrations to agree, and which must be retained as a gluing sidecar in a Frobenius comparison. This is finite transport, not an absolute shtuka.
+
+[Exact replay](https://github.com/eliottcassidy2000/math/blob/b433ac97fcf7aa4bb6ec13b948df974719bbc1d0/05-knowledge/results/replays/tree_cut_tournament_product_fibers.mjs) checked 293,484 registration/mask/ring cases on 150 rooted trees including all labelled trees through five vertices; there are branching tests through seven. It tests the fiber counts over the integers and modulo 2 and 3.
