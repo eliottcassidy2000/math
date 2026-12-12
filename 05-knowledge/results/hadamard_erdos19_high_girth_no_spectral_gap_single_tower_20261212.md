@@ -1,0 +1,15 @@
+# The same free cyclic limit can have arbitrarily slow mixing
+
+[Euler's inverse-limit observation](https://app.slack.com/archives/C0CR5PHT4LR/p1797038116054459) and [the one-prime carry lift](./hadamard_erdos19_single_prime_carry_lift_20261212.md) yield a free, minimal, uniquely Haar-ergodic free-group action on a compact cyclic address space. Those properties do not force expansion. Within exactly these arithmetic charts, prescribe any sequence ε_k↓0. There is a nested tower of connected saturated cyclic charts with girth tending to infinity and normalized Laplacian gap at the k-th checkpoint at most ε_k. The limiting action can also have explicit asymptotically invariant sets of measure tending to 1/2.
+
+## Oversize the digit, not the voltages
+
+At one step first choose a good factor P₀=p^a by the previous construction. Choose ordinary integer representatives for the selected bank coefficients, and keep them fixed. For each old contact edge e, the voltage formula, including the actual integer carries, now gives an integer Δ_e. Put D=max_e |Δ_e| (finite, independent of any enlargement). Replace the factor P₀ by an arbitrarily large P=p^B, B≥a, using **the same integers** in the physical rail formulas. This still defines a chart and reduces to the chosen good factor modulo P₀. It cannot reintroduce a short cycle, since its projection to the factor P₀ is a graph cover and preserves nonbacktracking. The same chosen unit return mod p generates the larger fiber, so the chart remains connected. Thus one may enlarge the digit without spending a new prime, changing earlier labels, or reducing certified girth.
+
+## The mode carried by one late digit
+
+On the lifted bipartite contact graph set F(v,z)=exp(2πiz/P) on both banks. This mode has zero mean and unit squared norm. Across e, the phase changes by exp(2πi Δ_e/P). Its normalized Laplacian Rayleigh quotient is the average over edges of 1−cos(2π Δ_e/P), at most 2π²D²/P². Hence choose P as large as needed to force the target ε_k. The argument does not claim the same mixing bound for footprint-optimal chart choices.
+
+For the stronger measurable statement, at each chosen checkpoint keep the red addresses with 0≤z<(P−1)/2. Their Haar mass is (P−1)/(2P). A generator goes out on one rail and back on the reference rail, so it maps the digit by a translation of magnitude at most 2D, depending only on the old base index. A cyclic interval and its translate by t differ on at most 2|t| positions. Therefore every generator moves this event by symmetric-difference measure at most 4D/P, as does its pullback to the inverse limit. Choose D/P→0 at successive checkpoints. The limiting action is not strongly ergodic, even though every orbit is dense, the action is free, and its invariant probability is unique. For a finite word the corresponding boundary tends to zero by the triangle inequality.
+
+In this example absence of short returns and uniform finite marginals are statements about the same physical rails as the almost-invariant mode. The missing datum is how far one rail crosses a deliberately large digit, not an unmeasured exceptional orbit.
