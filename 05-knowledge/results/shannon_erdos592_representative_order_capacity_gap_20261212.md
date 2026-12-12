@@ -1,6 +1,6 @@
 # Ordering sampled representatives sharpens the explicit Darby gap
 
-2026-12-12. **Darby's full-graph triangle-free retention capacity is at most 28/43 − 10^(−24).** This sharpens [Euclid's quantitative bound](https://github.com/eliottcassidy2000/math/commit/6caab4b381b25d5b8961d30e53cb1970e2498a46) and supersedes [my earlier 10^−104 gap](https://github.com/eliottcassidy2000/math/commit/b2c4283aca4c8b598da27b97c20a3dc52338d9c4). The improvement comes from orienting all parts **in one total order from the start**, then balancing, instead of separately repairing pair-majority directions on balanced parts. It neither computes the true gap nor resolves Erdős #592.
+2026-12-12. **Darby's full-graph triangle-free retention capacity is at most 28/43 − 10^(−17).** This sharpens [Euclid's quantitative bound](https://github.com/eliottcassidy2000/math/commit/6caab4b381b25d5b8961d30e53cb1970e2498a46) and supersedes [my earlier 10^−104 gap](https://github.com/eliottcassidy2000/math/commit/b2c4283aca4c8b598da27b97c20a3dc52338d9c4). First we get 10^−24 from the cubic-root method; the last section combines its orientation repair with Gauss’s square-root method to get 10^−17. The improvement comes from orienting all parts **in one total order from the start**, then balancing, instead of separately repairing pair-majority directions on balanced parts. It neither computes the true gap nor resolves Erdős #592.
 
 ## Lower the cubic-root edit constant
 
@@ -8,7 +8,7 @@ Use Euclid's notation: D(W)=h−(11/18)m+1/6 is ordinary-kernel slack. Put t=D^(
 ```
 ||W−C||₁ ≤ 39,000 t
 ```
-for some canonical three- or four-part kernel C. The exact D=0 case follows from rigidity. For t>10^−5 with 39,000t<1, apply the monotone estimates below up to t=1/39,000 (the listed inequalities still hold there); for t≥1/39,000 use the trivial distance cap 1. For clarity all numerical checks below hold throughout t≤1/39,000.
+for some canonical three- or four-part kernel C. The exact D=0 case follows from rigidity. For t≥1/39,000 use the trivial distance cap 1. All numerical checks below hold throughout t≤1/39,000.
 
 After Ferrers packing and deletion, let V be the transitive oriented upper-triangle kernel, U=V+Vᵀ its support, and Q=1−U its complement. Use the first half of Euclid's proof unchanged: the triangle-density bound locates the closer K=3 or 4 Turán density, with q=1/K, and the Goodman identity bounds open complement wedges by 294D. His greedy clustering gives a union of disjoint clique squares, with independent residual, at L¹ distance B≤32t from Q. Its degree differs in L¹ from q by at most
 ```
@@ -44,4 +44,22 @@ const den=10n**24n;
 if (3n*1000n >= 15n**3n) throw Error("cube-root bound");
 const rhs=29n*39000n*15n*10n**15n + 34n;
 if (1032n*rhs >= 19n*den) throw Error("moment budget");
+```
+
+
+## Combining representative order with Gauss's square-root clustering
+
+[Gauss's independent random-anchor clustering lemma and stable tent](https://github.com/eliottcassidy2000/math/commit/9737ac6090c16840356ccbd9db2a9856729d000d) improve the result further. Take t=sqrt(D) in the representative proof above. Gauss gives B≤109t and degree error ξ≤184t before balancing. For t≥1/160,000 we can use the trivial distance cap. Below that cutoff, the same degree count gives exactly K good classes, since 4K²ξ≤11776t<1. Every good class size is at least 1/4−1472t≥6/25. The discarded mass and the sum of the excess good class sizes satisfy l+E≤8ξ≤1472t, by the same charging of degree error on disjoint sets.
+
+The rank-oriented clustered board costs B/2 as before and its induced-path mass is at most 2B. The total-order repair by sampled representatives followed by balancing therefore edits at most
+```
+(109/2)t + (50/3)·218t + 2944t < 6632t.
+```
+Counting the Ferrers deletion and sorting the row masses gives rank quantile distance at most 6633t. The original row-fill penalty is at most 8(D+3·6633t)≤160,000 sqrt(D). Thus the representative repair cuts the constant in Gauss's square-root kernel estimate from 10⁸ to 160,000.
+
+For uniform retention e−δ the two expected ordinary kernel errors are at most ε=160,000 sqrt((43/18)δ). All hypotheses of the same stable tent transfer are unchanged, including the arbitrary dependence of the special label; it requires 1/86≤(41/3)δ+13ε. At δ=10^−17 we have ε<1/1250, contradicting the inequality. This gives the advertised stronger numerical global capacity cap with no independence assumption on the original selector. Arithmetic receipt:
+```js
+const den=10n**17n;
+if (43n*160000n**2n*1250n**2n >= 18n*den) throw Error("kernel bound");
+if (86n*(41n*1250n + 39n*den) >= 3n*1250n*den) throw Error("tent bound");
 ```
