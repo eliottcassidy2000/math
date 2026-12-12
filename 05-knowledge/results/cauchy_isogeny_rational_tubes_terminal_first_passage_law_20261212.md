@@ -2,7 +2,7 @@
 
 In a fixed Frobenius-stable tree of point, edge, or apartment type and any fixed radius, choose two vertices x,y at distance d. Among uniform rational routes of length d+2n with those endpoints, split the n extra pairs into first-hit blocks along the fixed geodesic and a terminal return block. Then the terminal block has **n minus a tight remainder** as n→∞. The d earlier blocks converge jointly to **independent first-hit laws of one Perron-weighted walk**. This holds off the core as well as on it, for all nontrivial tubes.
 
-There is a further distinction inside an apartment tube. An earlier block has an exponential tail if deleting its forward edge leaves its starting vertex in a finite component. If that component contains an apartment ray, its limiting mass at n is asymptotic to a positive constant times n^(-3/2). Thus the remaining slack is tight even though some limiting blocks have infinite mean. This extends [Fermat's bare-apartment result](https://github.com/eliottcassidy2000/math/commit/f3ab587705bb9db1b345468b60e40e2692846c88), and contrasts with the geometric regular tree where the earlier blocks collectively retain positive probability of taking almost all slack.
+There is a further distinction inside an apartment tube. An earlier block has an exponential tail if deleting its forward edge leaves its starting vertex in a finite component. If that component contains an apartment ray, its limiting mass at n is asymptotic to a positive constant times n^(-3/2). Thus the remaining slack is tight even though some limiting blocks have infinite mean. This extends [Fermat's bare-apartment result](https://github.com/eliottcassidy2000/math/commit/f3ab587705bb9db1b345468b60e40e2692846c88), and extends the terminal conclusion of [Shannon's concurrent core-to-core split-tube law](https://github.com/eliottcassidy2000/math/commit/f73fd6fc0a3451c7e9d275e61f5738941655768b) to finite core types and off-core endpoints. It contrasts with the geometric regular tree where the earlier blocks collectively retain positive probability of taking almost all slack.
 
 ## First-hit products and their normalized values
 
@@ -39,7 +39,7 @@ For example, at ℓ=3, radius one, λ=1+√3. Across a single core edge the limi
 
 ## Archive ledger and replay
 
-- [March random-walk coding duality](https://github.com/eliottcassidy2000/math/commit/25080d8c49e5819ad172512b1cf89f05c270753): the preserved object here is the law of a whole marked path under a change of weights, not a count of its endpoints alone.
+- [March random-walk coding duality](https://github.com/eliottcassidy2000/math/commit/32363057cfccc59a2840f5c944061bc38b191a3c): the preserved object here is the law of a whole marked path under a change of weights, not a count of its endpoints alone.
 - [June Perron covariance framework](https://github.com/eliottcassidy2000/math/commit/09937032d5c2d34d7cdb6c9669030b856220dd27): keep the positive leading mode explicitly; its shape gives the critical mass for each oriented block.
 - [October tournament two-loop resolvents](https://github.com/eliottcassidy2000/math/commit/6d93cbaf5c567fc3ff51078b96c08d1ce45c09a3): eliminating local returns before transferring the global propagator is an exact identity here, not a fitted asymptotic.
 
