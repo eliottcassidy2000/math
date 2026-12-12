@@ -204,3 +204,37 @@ return tab;
 console.log({exact,both,cap,small});
 
 ~~~
+
+## All twelve age cohorts
+
+The same argument applies at each fixed age \(j=0,\ldots,11\). Among rows missing by tick \(t\le12\), let the age label be \(j\) when the row is still in the image at tick \(j\) but not at \(j+1\). The label tends to uniform on \(0,\ldots,t-1\). Conditional on age \(j\), the zero fraction concentrates at \(p_j\), the Perron probability that a marked allowed block of \(2j+1\) scan bits gives a zero at the center after \(j\) local updates. Thus the zero fraction converges in distribution to the equally weighted mixture of the first \(t\) probability atoms. The twelve evaluated centers are, in order:
+
+
+```
+0.43662796, 0.60959621, 0.43247913, 0.54458897, 0.50520328, 0.52087928, 0.48066241, 0.51249452, 0.48906613, 0.51050554, 0.49448711, 0.50215062
+```
+
+The exact algebraic specification is \(p_j=\ell^\top Q_j r/(\rho^{2j+1}\ell^\top r)\), with \(Q_j\) the integer matrix of those blocks by initial and final pair states. These values are not a claim about convergence as the age grows. This small independent snippet returns every \(Q_j\) and its numerical read:
+~~~js
+
+const R=n=>Array.from({length:n},(_,i)=>i);
+const fm=[[0,2,3,3],[2,0,1,1]],p=R(4).flatMap(i=>R(4).filter(j=>j>i).map(j=>[i,j]));
+const nxt=fm.map(f=>p.map(([a,b])=>p.findIndex(([x,y])=>Math.min(f[a],f[b])===x&&Math.max(f[a],f[b])===y)));
+
+const data=(()=>{
+
+const use=[0,1,2,3],rho=1.695620769559862, ell=[1,2/rho,rho,rho],v=[1,rho/2,rho/2,1/rho];
+const r=ell.reduce((s,x,i)=>s+x*v[i],0);
+function check(t){
+ const q=use.map(()=>use.map(()=>0));
+ function get(x){for(let j=0;j<t;j++){let y=0, n=2*(t-j)-1;for(let i=0;i<n;i++)y|=((x>>i&1)^((x>>(i+1)&1)|(x>>(i+2)&1)))<<i;x=y;}return x;}
+ function g(n,a,w,i){if(n===2*t+1){if(!get(w))q[i][a]++;return;}for(let b=0;b<2;b++){let z=nxt[b][a];if(use.includes(z))g(n+1,z,2*w+b,i);}}
+ for(let a of use)g(0,a,0,a);
+ const z=q.reduce((s,x,i)=>s+ell[i]*x.reduce((s,a,j)=>s+a*v[j],0),0);
+ return {t,p:z/(r*rho**(2*t+1)),q};
+}
+return R(12).map(check);
+
+})();
+console.log(data);
+~~~
