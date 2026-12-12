@@ -25,7 +25,7 @@ For prime powers q=p^e with odd e≥3, the unit group modulo B is a 2-group, so 
 At depths 3 through 14 the first field orders are respectively
     73, 241, 2017, 12097, 49409, 65537, 262657, 3148801, 12587009,
     33550337, 268460033, 536903681.
-All are prime; no claim is made for subsequent depths. The scan tests successive windows in increasing k; intervals can overlap, but their left endpoints strictly increase and overlap begins only after the first valid field at these depths (the returned k is at most 4). All final window decisions use the exact integer squared inequality. The square-integer threshold is additionally replayed for 32,777 cases with BigInt arithmetic.
+All are prime; no claim is made for subsequent depths. The scan tests successive windows in increasing k; the first five windows are disjoint in this range. At q=kB²+jB+1, the exact identity (q+1−kB²)²−4q=B²(j²−4k) reduces the strict test to j²<4k. This is the same window coordinate used by [Cauchy's empty-window construction](https://github.com/eliottcassidy2000/math/commit/e60dbfc80a5133a521a5c443029d84e081e41b25); the square-field barrier is independent of whether the nonsquare windows are empty. The square-integer threshold is additionally replayed for 32,777 cases with BigInt arithmetic.
 
 ```js
 const prime=n=>{if(n<2)return false;if(n%2===0)return n===2;for(let d=3;d*d<=n;d+=2)if(n%d===0)return false;return true;};
@@ -37,10 +37,10 @@ function pp(n){
 function first(B){
  const Z=B*B;
  for(let k=1;;k++){
-  const l=(Math.sqrt(k*Z)-1)**2,u=(Math.sqrt(k*Z)+1)**2;
-  for(let q=1+Math.max(1,Math.floor((l-1)/B))*B;q<=u+1;q+=B){
-   const a=q+1-k*Z;
-   if(a*a<4*q&&pp(q))return [q,a,k,prime(q)];
+  let J=0;while((J+1)**2<4*k)J++;
+  for(let j=-J;j<=J;j++){
+   const q=k*Z+j*B+1;
+   if(pp(q))return [q,j*B+2,k,prime(q)];
   }
  }
 }
