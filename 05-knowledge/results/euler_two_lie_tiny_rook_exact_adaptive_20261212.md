@@ -9,7 +9,7 @@ For 2 by 3, depth 12 rejects after 6006 normalized memo states, and depth 13 acc
 ```js
 function exact(n,q){
 const N=2*n,V=1<<(N-1),ALL=V===32?-1:(1<<V)-1;
-let Q=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if((i<n)===(j<n)||i%n===j%n){let mask=0;for(let v=0;v<n2;v++)if(((v>>i)^(v>>j))&1)mask|=1<<v;Q.push({i,j,mask});}
+let Q=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if((i<n)===(j<n)||i%n===j%n){let mask=0;for(let v=0;v<V;v++)if(((v>>i)^(v>>j))&1)mask|=1<<v;Q.push({i,j,mask});}
 function pc(x){x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return Math.imul((x+(x>>>4))&0x0f0f0f0f,0x01010101)>>>24;}
 let memo=new Map(),calls=0;
 let w=(a,b,c,h)=>pc(a)*(1+h+h*(h-1)/2)+pc(b)*(1+h)+pc(c);
