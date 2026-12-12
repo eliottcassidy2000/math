@@ -34,3 +34,76 @@ if(uniq.length===k||uniq.length===V.length){const ids=V.map((v,i)=>i).sort((i,j)
 let out=[];for(let t=4;t<=R;t++){let m=new Map(),f=0;for(let d=-t;d<=t;d++){let [rig,k]=key(t,d);f+=!rig;let l=m.get(k)||[];l.push(d);m.set(k,l);}out.push([t,f,[...m.values()].filter(a=>a.length>1)]);}for(const [t,f,p] of out){const expected=t===4?[[-3,-2,-1],[0,1]]:[[-2,-1],[0,1]];if(f||JSON.stringify(p)!==JSON.stringify(expected))throw Error(JSON.stringify({t,f,p}));}
 console.log(out.length+' consecutive folds checked');
 ```
+
+## The two-step count really differs: exact correction without clean cards
+
+The +2 count already diverges from the generic formula as follows. “Generic” denotes 4ⁿ−2n·2ⁿ−n(n−5)/2, not an assumption about these folds.
+
+| Row t | n | Actual unmarked extensions | Deficit from generic |
+| ---: | ---: | ---: | ---: |
+| 4 | 9 | 250,262 | 2,648 |
+| 5 | 11 | 4,145,019 | 4,196 |
+| 6 | 13 | 66,879,340 | 16,480 |
+| 7 | 15 | 1,072,693,061 | 65,648 |
+
+The computation never generates all 4ⁿ labeled extensions. Label the two extras x,y by their mutual arc x→y; a signature is a pair of binary contact words. For an alternate parent copy, at least one of x,y is present (the parent itself is rigid). If k of them are present, the two parent copies have an overlap of order n−k. Enumerate all isomorphisms of k-deletion cards, including automorphisms, for k=1 and 2. For each isomorphism, specify which added vertices realize the k unmatched roles. Their contacts to the overlap are forced and when k=2 their mutual edge is forced, so there are just sixteen assignments of their outstanding contacts to the old deleted pair. When k=1 the other extra is unrestricted. Every generated chart therefore gives two labeled views of the same extension, and every alternative parent copy arises from such a chart.
+
+Join the two signature codes in a sparse disjoint-set structure for every chart. The number of successful joins is the number of signatures lost to identifications; all untouched signatures count separately. This works even when many duplicate parent copies do not have a single valid intermediate replacement. The t=7 scan touched about 1.93 million signatures rather than the full 1.07 billion. As independent small tests, direct canonical labeling of all signatures at t=2 and 3 gives 347 and 13,542, matching the chart replay. No formula for the deficit at all rows is asserted.
+
+```js
+
+function fold(t){
+ const n=2*t+1,F=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i<j)));
+ let a=new Uint8Array(n+4),b=new Uint8Array(n+4);const c=t+2;a[c]=1;
+ for(let s=1;s<=t;s++){
+  for(let i=c-s;i<=c+s;i++)b[i]=a[i-1]^(a[i]|a[i+1]);
+  [a,b]=[b,a];
+  for(let j=0;j<=s;j++){const d=a[c+j-s]; F[t-s][t+j]=d;F[t+j][t-s]=1-d;}
+  for(let j=0;j<s;j++){const d=a[c+s-j]; F[t-j][t+s]=d;F[t+s][t-j]=1-d;}
+ }return F;
+}
+function charts(t){
+ const F=fold(t),n=F.length,Q=2**n,idx=Array.from({length:n},(_,i)=>i),x=n,y=n+1;
+ function card(del){const V=idx.filter(i=>!del.includes(i));let c=V.map(()=>0),k=1,key;
+  while(true){const S=V.map((v,i)=>{const counts=Array(k).fill(0);for(let a=0;a<V.length;a++)counts[c[a]]+=F[v][V[a]];return c[i]+':'+counts.join(',');});
+   const U=[...new Set(S)].sort(),dict=new Map(U.map((z,i)=>[z,i]));c=S.map(z=>dict.get(z));key=U.join(';')+'|'+c.slice().sort((a,b)=>a-b).join(',');
+   if(U.length===k||U.length===V.length)break;k=U.length;
+  }return {V,c,key,del};
+ }
+ function isos(J,O,visit){if(J.key!==O.key)return;const m=[];function go(i,used){if(i===J.V.length){visit(m);return;}
+   const v=J.V[i];for(let q=0;q<O.V.length;q++){const u=O.V[q];if((used&(1<<q))||J.c[i]!==O.c[q])continue;
+   if(!J.V.slice(0,i).every(j=>F[j][v]===F[m[j]][u]))continue;m[v]=u;go(i+1,used|(1<<q));}
+  }go(0,0);
+ }
+ const parent=new Map();let merges=0,moves=0;
+ function root(a){let q=parent.get(a);if(q===undefined){parent.set(a,a);return a;}while(q!==a){const r=parent.get(q);parent.set(a,r);a=q;q=r;}return a;}
+ function move(m,outs,X,Y){
+  const E=(a,b)=>a<n&&b<n?F[a][b]:a===x&&b===y?1:a===y&&b===x?0:a<n?((b===x?X:Y)>>a)&1:1-(((a===x?X:Y)>>b)&1);
+  let [u,v]=outs;if(!E(u,v))[u,v]=[v,u];let A=0,B=0;
+  for(let j=0;j<n;j++){A|=E(m[j],u)<<j;B|=E(m[j],v)<<j;}const f=X+Q*Y,g=A+Q*B;
+  if(f===g)return;moves++;const ff=root(f),gg=root(g);if(ff!==gg){parent.set(ff,gg);merges++;}
+ }
+ const counts=[];
+ for(let k=1;k<=2;k++){
+  let cards=[];for(let i=0;i<n;i++)if(k===1)cards.push(card([i]));else for(let j=i+1;j<n;j++)cards.push(card([i,j]));
+  let cases=0;for(const J of cards)for(const O of cards)isos(J,O,m=>{
+   cases++;if(k===1){
+    const j=J.del[0],o=O.del[0];let base=0;for(const i of J.V)base|=F[i][j]<<m[i];
+    for(let e=0;e<2;e++){m[j]=n+e;const outs=[o,n+1-e];for(let p=0;p<2;p++)for(let z=0;z<Q;z++)if(e===0)move(m,outs,base|(p<<o),z);else move(m,outs,z,base|(p<<o));}
+   }else{
+    let [j,l]=J.del;if(!F[j][l])[j,l]=[l,j];m[j]=x;m[l]=y;let A=0,B=0;for(const i of J.V){A|=F[i][j]<<m[i];B|=F[i][l]<<m[i];}
+    const [u,v]=O.del,P=[0,1<<u,1<<v,(1<<u)|(1<<v)];for(const p of P)for(const q of P)move(m,O.del,A|p,B|q);
+   }
+  });counts.push({k,cases,merges,moves});
+ }
+ const generic=Q*Q-2*n*Q-n*(n-5)/2,actual=Q*Q-merges;
+ return {t,n,actual,generic,delta:actual-generic,counts,touched:parent.size};
+}
+
+const expected=[250262,4145019,66879340,1072693061];
+for(let t=4;t<=7;t++){
+ const out=charts(t);
+ if(out.actual!==expected[t-4])throw Error(JSON.stringify(out));
+ console.log(out);
+}
+```
