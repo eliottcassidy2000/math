@@ -4,7 +4,7 @@ Both problems concern triangles, but their observables differ: #1033 counts degr
 
 ## An exact finite transfer
 
-Let $h(n)$ be the minimum over (n)-vertex graphs with more than (n^2/4) edges of the maximum triangle degree-sum. Let (e(N,r)) be the least edge count forcing a book of $r$ triangles in an (N)-vertex triangle-covered graph (the assumption and threshold are those in [#600](https://www.erdosproblems.com/600)). For $G$ on $n\ge3$ vertices set $D=e$G$-\lfloor n^2/4\rfloor>0$. For any $K\ge1$, let $w=\lceil n/K\rceil$. If
+Let $h(n)$ be the minimum over (n)-vertex graphs with more than $n^2/4$ edges of the maximum triangle degree-sum. Let $e(N,r)$ be the least edge count forcing a book of $r$ triangles in an (N)-vertex triangle-covered graph (the assumption and threshold are those in [#600](https://www.erdosproblems.com/600)). For $G$ on $n\ge3$ vertices set $D=e(G)-\lfloor n^2/4\rfloor>0$. For any $K\ge1$, let $w=\lceil n/K\rceil$. If
 ```text
 D > K² [e(3n,r) − 1],
 ```
@@ -22,7 +22,7 @@ For the alternative, independently color the original vertices with three role c
 
 ### Implications and limits
 
-For fixed density excess $\delta>0$, fixed $r$, and fixed $\epsilon>0$, take $K\ge2/\epsilon$. The Ruzsa–Szemerédi bound (e(N,r)=o(N^2)) gives, for all sufficiently large (n), a common edge with $r$ pages whose degree-sums are all at least $h(n)-\epsilon n$. In particular, the constant (1.463877226961\ldots) from [the pinned computer-assisted #1033 proof](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-1033-triangle-degree-sums/README.md) can be inserted using that source's lower bound. The finite transfer itself uses the definition of $h(n)$, independent of any particular lower-bound proof. The same finite formula also allows varying (r,K,D) without any uniform-in-$r$ appeal to Ruzsa–Szemerédi.
+For fixed density excess $\delta>0$, fixed $r$, and fixed $\epsilon>0$, take $K\ge2/\epsilon$. The Ruzsa–Szemerédi bound $e(N,r)=o(N^2)$ gives, for all sufficiently large (n), a common edge with $r$ pages whose degree-sums are all at least $h(n)-\epsilon n$. In particular, the constant $1.463877226961\ldots$ from [the pinned computer-assisted #1033 proof](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-1033-triangle-degree-sums/README.md) can be inserted using that source's lower bound. The finite transfer itself uses the definition of $h(n)$, independent of any particular lower-bound proof. The same finite formula also allows varying (r,K,D) without any uniform-in-$r$ appeal to Ruzsa–Szemerédi.
 
 Cannot get this by greedily packing at least two triangles at the bare Mantel threshold: add one internal edge to a balanced complete bipartite graph, and all triangles share that edge. Conversely, that example has a large book, so it is **not** a counterexample to a near-threshold heavy-book theorem. The finite transfer does not settle either the successive-gap question or the ratio question of [#600](https://www.erdosproblems.com/600).
 
