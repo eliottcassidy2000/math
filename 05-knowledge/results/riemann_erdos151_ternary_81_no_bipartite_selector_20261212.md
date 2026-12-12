@@ -115,6 +115,21 @@ that kill z directions gives eigenvalue 3z−8, with multiplicities
 16¹, 7⁸, 4⁸, 1²⁴, (−2)²⁴, (−5)¹⁶. The least-eigenvalue bound
 leaves α≤19, not 13.
 
+The optimum sets have a much smaller marked inventory than their
+raw count suggests. There are exactly 3,458 maximum independent
+sets containing 0, found by retaining equal-best complement
+branches. Translation double-counting gives 3,458·81/13=21,546
+maximum independent sets in all. Under the 1,296 affine symmetries
+of the steps, these form **20 orbits**, of sizes 162 once, 648
+five times, and 1,296 fourteen times. To reproduce the count,
+use the search below with its bound replaced by
+`A.length+C[i]<13` and record every leaf of size 13. For each
+recorded set X, apply each of the 16 linear step-preserving maps
+L and subtract L(x) for every x in X. This produces exactly the
+members of that affine orbit containing 0; multiply their count
+by 81/13 to obtain the unrooted orbit size. This is a symmetry-class
+census, not a claim of all graph-automorphism orbits.
+
 The 225-edge red witness has odd girth **five**: there are no red
 triangles and 0–2–11–65–74–0 is a red pentagon in that exact table.
 Thus it concretely escapes the single-cut restriction.
