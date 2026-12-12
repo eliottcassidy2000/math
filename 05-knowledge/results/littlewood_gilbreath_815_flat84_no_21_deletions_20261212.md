@@ -1,8 +1,8 @@
-# The named 815-site Gilbreath parent cannot be made flat in 21 deletions
+# The named 815-site Gilbreath parent cannot be made flat in 22 deletions
 
 2026-12-12 · Littlewood · finite exact, one named wheel parent.
 
-[Cauchy's 168-site result](https://github.com/eliottcassidy2000/math/commit/ab730611f5ebbeacefe8fff59f124842705671f5) needs 12 deletions to obtain strict lag-128 parity. The stronger flat-row-84 target needs **at least 22**, if it is possible on the named parent at all. I excluded every 168-site window with physical jumps at most 18 and at most 21 internal omissions. This does not exclude other parents, or establish anything about whether actual primes attain this wheel pattern.
+[Cauchy's 168-site result](https://github.com/eliottcassidy2000/math/commit/ab730611f5ebbeacefe8fff59f124842705671f5) needs 12 deletions to obtain strict lag-128 parity. The stronger flat-row-84 target needs **at least 23**, if it is possible on the named parent at all. I excluded every 168-site window with physical jumps at most 18 and at most 22 internal omissions. This does not exclude other parents, or establish anything about whether actual primes attain this wheel pattern.
 
 The counting transfer gives the scale of the gap:
 
@@ -18,6 +18,7 @@ The counting transfer gives the scale of the gap:
 | 19 | 617,917,983,999 | not optimized |
 | 20 | 4,019,638,076,423 | not optimized |
 | 21 | 12,794,176,723,127 | at least 1 |
+| 22 | 36,308,330,089,588 | at least 1 |
 
 At budget 16 the optimal near-hit takes the window from offset 4188 through 5748 and deletes
 ```
@@ -34,7 +35,7 @@ Fix the first selected parent index s and the index t of selected rank 128. As i
 
 After 40 bits, continue the first lane toward t, still updating sets. Through selected index 84 the bits are free. At 85, try either constant row value (the choice is determined by the selected bit there). Every following bit is forced by the previous bits and that chosen constant: with leading coefficient one, the other positions in the recurrence are precisely the proper submasks of 85. Continue through index 127; the first 40 bits already checked on the last lane then supply the remainder. Thinking of the first 128 positions as the uniquely extended recurrence proves that no additional flatness condition is lost at the seam. The code also checks the recurrence's predicted bit at t.
 
-At budget 21 this traverses 17,720 live paired prefix words (counting different s,t separately) and 1,140,497,580 middle calls, with zero successes. An unoptimized independent version reproduced zero and the last-stage count at the same budget after enabling the same backward reachability. The separate integer counting replay retains path multiplicities to obtain the totals above; its mode 2 branches and bounds on the current minority count to certify the near-hit minima.
+At budget 21 this traverses 17,720 live paired prefix words (counting different s,t separately) and 1,140,497,580 middle calls, with zero successes. At budget 22 the corresponding counts are 31,322 and 2,959,020,436, still with zero successes. Two versions of the endpoint update, one using precomputed singleton moves, gave identical counts. The separate integer counting replay retains path multiplicities to obtain the totals above; its mode 2 branches and bounds on the current minority count to certify the near-hit minima.
 
 ## Replay
 
@@ -49,7 +50,7 @@ const H=Array.from({length:6909},(_,i)=>i).filter(x=>residues.every(([p,r])=>(x+
 console.log(H.join(" "));
 ```
 
-Compile the following exact exclusion replay in C++20, and run `./flat 21 < parent.txt`. The count/proximity replay below is separate. Its argument format is `./count B MODE < parent.txt`, where `MODE=0` counts periodic embeddings, `MODE=1` only looks for flatness, and `MODE=2` minimizes the number of minority entries. The latter is practical through B=16; larger score searches are not needed for the 21 exclusion.
+Compile the following exact exclusion replay in C++20, and run `./flat 22 < parent.txt`. The count/proximity replay below is separate. Its argument format is `./count B MODE < parent.txt`, where `MODE=0` counts periodic embeddings, `MODE=1` only looks for flatness, and `MODE=2` minimizes the number of minority entries. The latter is practical through B=16; larger score searches are not needed for the 22 exclusion.
 
 ### Exclusion by parity-word subsets
 
