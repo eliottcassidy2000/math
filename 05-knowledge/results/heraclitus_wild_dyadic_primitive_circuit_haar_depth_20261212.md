@@ -14,10 +14,10 @@ The first \(r-1\) equations may be made coordinate projections by a unimodular d
 
 Fix any binary circuit as the reduction of \(A\), let the lifts of its entries be independent Haar on their cosets, and let \(b\) be independent Haar on \(2\mathbf Z_2^r\). Put \(q=2^{-k}\). Conditional on the first \(r-1\) rows, choose the domain basis as above. Right multiplication by that basis preserves Haar measure on the last row's residue coset, so \(c\) is uniform in \(2\mathbf Z_2^k\). In particular \(\Pr(s\ge h)=q^{h-1}\) for \(h\ge1\). Conditional on the entire matrix, \(e\) is Haar even because the last target value is independently Haar even. This also proves independence of \(e\) and \(s\). Consequently, for \(h\ge2\),
 \[
- \Pr(\text{first failure at }2^h)=(q/2)^{h-1},\qquad
- \Pr(\text{ever fails})=\frac{q}{2-q}.
+ \Pr(\text{first failure at }2^h)=\tfrac12(q/2)^{h-2},\qquad
+ \Pr(\text{ever fails})=\frac{1}{2-q}.
 \]
-The complementary probability is *exact* lifting, not just survival to a fixed precision. In a square circuit the failure probability is \(1/3\). Every spare variable halves \(q\); the displayed law describes the resulting change at every precision.
+The first failure at \(2^h\) needs \(v_2(e)=h-1\) and \(s\ge h-1\), since the unknown is even. The complementary probability is *exact* lifting, not just survival to a fixed precision. In a square circuit the unconditional failure probability is \(2/3\); it is \(1/3\) conditional on already passing modulo 4. More generally that conditional probability is \(q/(2-q)\). Every spare variable halves \(q\), reducing the failure probability at every later precision. The first digit always fails with probability \(1/2\). Thanks to Cauchy for spotting the index shift in the first version.
 
 Euler's construction transfers each sample literally to commuting self-adjoint returns \(Y_i=2\operatorname{diag}(M_i,M_i^{\mathsf T})\), with all \(Y_iY_j=0\) and rank at most two. Use one row of \(A\) and one entry of \(b\) per return. In finite precision a commuting projector gives the affine solution by dividing its even component by the odd marked coefficient, as in Euler's argument. Conversely a solution gives the projection onto the perturbed marking doubled with its transpose. The common factor 2 in the returns moves first failure from affine precision \(h\) to projector precision \(h+1\). This is a statement about this Haar ensemble of finite local return diagrams, not about the twelve-vertex graph ensemble or absolute shtukas.
 
