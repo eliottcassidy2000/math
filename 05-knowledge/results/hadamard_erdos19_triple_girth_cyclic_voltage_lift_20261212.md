@@ -1,0 +1,23 @@
+# Cyclic reflection lifts can triple girth: the two-cycle voltage lemma
+
+In [Kaczynski's bank-dependent cyclic prime lift](https://github.com/eliottcassidy2000/math/commit/8e74bfd994802b2516abb1ca99156a4123bf7a0d), a return has a voltage affine in the independent sheet coefficients at the base hubs. Euler used the local lemma to kill all returns below twice the girth. The key extension is that the voltage polynomial cannot vanish identically on a cyclically nonbacktracking return of length **less than three times the girth**. Repeated vertices are allowed.
+
+## 1. Strip one simple cycle, then cancel the stem
+
+Let the simple bipartite base graph have girth g≥4, with each vertex's incident rail indices distinct. Fix a nonempty cyclically nonbacktracking closed walk W of length <3g. If W is simple, at any of its red vertices its voltage has coefficient equal, up to sign, to the difference of the two incident rails, so is nonzero.
+
+Otherwise choose a shortest positive repeated-vertex segment, which is one simple cycle C, of length a≥g. The complementary path is locally nonbacktracking and closed at the same vertex. Cyclically reduce it by cancelling reversed initial and final arcs. What remains is a nonempty cyclically nonbacktracking closed walk D: reduction to the empty walk would require adjacent inverse arcs at the middle of the original locally reduced path. It has length <2g, so it is simple. Indeed, a repeated vertex on a cyclically reduced closed walk splits it into two nonempty locally reduced closed walks, each of which contains a cycle of length at least g. Write the original complement as T D T^(-1), with stem length s. Thus a+|D|+2s<3g, and the stem contributes zero voltage.
+
+If C and D have different vertex sets, a vertex on just one provides a nonzero rail-difference coefficient. (The same argument applies at blue vertices.) If the vertex sets coincide, both cycles have length a<3g/2, and they use the same edges: any new edge would be a chord closing a cycle of length at most 1+a/2<g. If their orientations agree, their coefficients double, still nonzero for a prime p>2(d−1). They cannot have opposite orientations. If s=0 the join would immediately backtrack. If s>0 and the stem follows the common cycle, its first arc is forced forward relative to C, and its last arc would immediately backtrack into the opposite D. If the stem ever leaves the cycle, take a maximal off-cycle segment between consecutive visits. The stem has length <g/2 and so has no repeated vertex, and the segment plus the shorter arc of C makes a cycle of length at most s+a/2<g (as 2a+2s<3g and a≥g). This is impossible.
+
+Hence every such W has probability 1/p of zero voltage under the independent sheet coefficients. This used the actual rail differences; it did not enlarge the voltage space to arbitrary edgewise labels. The threshold 3g is natural: three equal arms of length g/2 between two vertices form a theta graph, whose length-3g return traversing each arm once in each direction is cyclically nonbacktracking and has identically zero voltage under all additive edge rules.
+
+## 2. Use the local lemma with the unique short completion
+
+For a d-regular base of girth at least h, target girth G'≤3h. Consider all closed cyclically nonbacktracking walks of length <G'. Each bad event shares variables only with walks meeting it on a hub. For a fixed hub and length ℓ≥h, root the walks there. Their last r=floor((h−1)/2) edges are uniquely determined by their endpoint pair once the prefix is fixed: two different locally nonbacktracking paths of length r between the same vertices would give a cycle of length at most 2r<h. Thus the number of rooted walks is at most d(d−1)^(ℓ−r−1). A union over roots and lengths shows the dependency degree is at most poly(G',d)·(d−1)^(G'−r). The symmetric local lemma permits a fresh prime p of that order up to polynomial factors. The lift is connected because any killed shortest cycle has nonzero return and generates the prime fiber. If there was no bad cycle, skip the lift.
+
+Choose target thresholds backwards by taking ceilings of thirds until reaching the seed range, then run them forward. For fixed odd d, the sum of the exponents G'−floor((h−1)/2) is at most 5G/4+O(log G): the last threshold is G, and the earlier threshold sum is at most G/2+O(log G). Polynomial factors cost exp(O_d((log G)^2)), and avoiding the finitely many previous primes adds only that scale (Bertrand's postulate allows checking disjoint dyadic ranges). Therefore the saturated connected cyclic charts can be taken on at most
+```
+(d−1)^(5G/4 + O_d((log G)^2))
+```
+labels for girth ≥G. This is an upper bound in the cyclic-rail model, not optimality or a new Moore lower bound.
