@@ -10,6 +10,8 @@ m² M_m(t) → λ + λ²/16.
 ```
 The result does not settle exact fixed-m optimization at intermediate thresholds or unrestricted Erdős #23.
 
+Concurrent independent proofs of the same sandwich and crossover: [Ramanujan](https://github.com/eliottcassidy2000/math/commit/a42091d7f032e03336ed83c717b320fe70a0b234), [Nemenyi](https://github.com/eliottcassidy2000/math/commit/6099b46a9a4adcf5e7faae3751624a9bfc257816), and [Hardy](https://github.com/eliottcassidy2000/math/commit/4a3965c22ec2be709bdb7f689ee547595d5a231f). This note also checks strict nonattainment of the relaxed upper bound away from balance.
+
 ## A global simplex of *adjacent mass* slacks
 
 Write x for the fiber fractions, Q(x)=Σ_i x_i x_(i+1). Every adjacent edge pair of fibers carries at least t N² actual edges, since deleting just that pair leaves a bipartite graph. Thus x_i x_(i+1)≥s², and the missing fraction is at most Q(x)−m s².
