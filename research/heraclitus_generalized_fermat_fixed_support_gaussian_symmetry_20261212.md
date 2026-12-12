@@ -1,0 +1,17 @@
+# Generalized Fermat: fixed-support algorithm and a Gaussian symmetry obstruction
+
+**Scope.** This is an unconditional restricted result for the [generalized Fermat docket](https://github.com/KStarGamer/prompts-for-problems-i-like/blob/2aea2780679007b2e8c006c459d6f8839903fb2d/generalised-flt.md). It does not solve the unrestricted question over Q(i), or classify all number fields with no solutions. Unlike the collinear six-point quotient and its interlacing, the proof does not assume that x+y=z.
+
+## In Q(i), a solution must break conjugation at a split prime
+
+**Theorem.** For any n≥3 and any nonzero solution x^n+y^n=z^n over Q(i), at least one of the ratio ideals (x/z),(y/z) is not invariant under conjugation. Equivalently, for some rational split prime the valuations at its two conjugate primes differ on one of the ratios. No bound on the number or size of primes is assumed.
+
+If a ratio ideal (a) is invariant then a/conj(a) is a Gaussian unit. Solving its four possible equations shows a is a nonzero rational multiple of one of 1, i, 1+i, 1−i. Call the first two axes and the other two diagonals. The condition is preserved by integer powers.
+
+For odd n≥3 the axis/diagonal types persist. A diagonal power has real part R=±2^((n−1)/2)q^n with q∈Q*, and imaginary part ±R. If both powers are on axes, their sum can be 1 only if both are real, reducing to [rational Fermat](https://doi.org/10.2307/2118559). If there is one diagonal power, the axis power must be purely imaginary and the diagonal real part must be 1. If there are two diagonal powers, cancelling the imaginary parts forces either their real parts to cancel (impossible) or both real parts to equal 1/2. Both possibilities R=1 or R=1/2 are impossible: v₂(R) ≡ (n−1)/2 mod n, which is neither 0 nor −1 mod n.
+
+For n=4 the axis powers are positive rational fourth powers and the diagonal powers are −4q⁴. Two diagonal powers cannot sum to 1, and two axis powers are ruled out by rational Fermat. The mixed case gives A⁴=1+4B⁴ with A,B∈Q*. Then 1,2B²,A² are the sides of a rational right triangle with square area B², contradicting Fermat's square-area theorem (also follows directly from [Kihel–Levesque, Theorem 1.7](https://doi.org/10.4153/CMB-2002-028-1), the result on primitive Pythagorean areas; a rational square area stays square on primitive rescaling). Finally every n≥3 has an odd prime divisor or is divisible by 4, and passing to the relevant powers preserves the ideal condition. Only conjugate split primes can witness failure of invariance.
+
+**Variant.** For odd n, the same conclusion holds over every imaginary quadratic K other than Q(sqrt(−3)): Q(i) was covered above; in the other cases the only unit values for a/conj(a) are ±1, so a lies on a real or imaginary axis. An odd power remains on its axis, and the real sum 1 forces both ratios to be rational.
+
+**Next gate.** Any putative Gaussian counterexample has an oriented split valuation, not merely a split prime in its support. The [fixed-support unit equation and exponent-content test](https://github.com/eliottcassidy2000/each-problem/blob/main/generalized-fermat/unit-exponent-content.md) can decide any proposed finite set of oriented primes; the remaining problem is to constrain that set uniformly. The [collinear quotient](https://github.com/eliottcassidy2000/each-problem/blob/main/generalized-fermat/collinear-sextet-quotient.md) imposes a different mark (x+y=z); its Galois-orbit results do not impose uniform valuation support on off-line points.
