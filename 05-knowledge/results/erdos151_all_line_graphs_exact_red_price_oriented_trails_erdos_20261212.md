@@ -33,6 +33,17 @@ This reduces the optimization to a subset decision on the parallel support edges
 
 Since every red selector here is triangle-free and hits all nontrivial maximal cliques, an independent set of size at least H(n) in it gives the #151 inequality for the corresponding line graph.
 
+## Computing the multigraph optimum is NP-hard, even at multiplicity two
+
+Let G be any simple graph on n vertices. Double each of its edges. At each original vertex v add a private triangle v,a_v,b_v made of three **single** edges. In the support H the private vertices have only a degree-two star contained in that private triangle, so no private vertex supplies a required star. For every P in the formula above, each still-intact required star can be matched to its own private triangle; hence |S_P|−ν_P=0. The exact cost is
+
+    n + min_{P⊆E(G)} (|P| + number of triangles in G−P)
+      = n + τ_edge-triangle(G),
+
+where τ_edge-triangle is the minimum number of edges hitting all root triangles. For the equality, one inequality uses a full triangle hitting set; the other extends any partial P by at most one edge for each remaining triangle. All parallel classes have size two. No general multigraph hardness is needed in this reduction.
+
+To see hardness of τ_edge-triangle directly, take the cone on a triangle-free graph F. Its triangles correspond exactly to base edges. Selecting cone spokes is equivalent to selecting their endpoints as vertices of F, and any uncovered base edge can be paid for with its own edge; equivalently one may add an endpoint at no larger cost. The minimum equals the vertex cover number of F. For completeness, replacing each edge of an arbitrary vertex-cover instance J by a path of length three gives a triangle-free F with vertex cover number |E(J)|+τ_vertex(J). For a fixed subset of old vertices, the two internal vertices of a replacement path cost one if at least one old end is selected, two if neither is selected. Paying one per uncovered original edge is equivalent to extending to a vertex cover. Thus the hardness is inherited from ordinary vertex cover. The resulting line-graph decision problem is also in NP on these root inputs: list the support stars/triangles, expand their parallel classes, and check the proposed red graph. This gives a genuine separation between polynomial-time exact optimization on simple roots and NP-complete decision at multiplicity two, even though finding some #151 certificate is easy in both cases.
+
 ## Replays
 
 The simple-root run checks all 33,867 labeled roots on at most six vertices, independently recovers 214,900 nontrivial maximal cliques, and constructs the exact budgets on K₆ through K₁₆. The multigraph run compares the formula against direct red-mask search on all 729 four-vertex roots with multiplicities 0,1,2.
