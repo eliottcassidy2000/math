@@ -343,3 +343,10 @@ The [random sorted-score benchmark and actual 5,000-row census](hardy_rule30_sor
 
 ### All sufficiently large orders preserve fixed odd-prime Smith precision
 - [Arbitrary-block cyclic shell](https://github.com/eliottcassidy2000/math/blob/211ab75307453ab787e540aebd249fb66595538a/05-knowledge/results/hardy_tournament_arbitrary_shell_local_smith_depth_20261212.md): for m prime to odd p, use a cyclic p^e-carousel B and arbitrary nonempty C; the out-Laplacian splits as L_H ⊕ common outer block over Z/p^e, even if the latter is singular. Hensel lifting and the geometric sum's vanishing augmentation remove the coupling. This merges Hardy's finite-depth progression with Parmenides's all-order prime-rank lift, giving every order m+p^e+1 and higher at fixed precision.
+
+### Non-trail intersection stars: two colors with odd leaves
+- [Borrowed partner chart](https://github.com/eliottcassidy2000/math/blob/c9443a432733bba844c85d88da912f6e9cc183fc/05-knowledge/results/hardy_erdos19_odd_leaf_stars_two_color_no_slack_20261212.md): put the center in a middle interval and pair leaf private labels across its complement. All leaf edges may have different odd sizes, the center may have either parity, and a single designated leaf supplies the center's missing partner. No spanning/dominating trail needed. Does not handle general edges of even leaf size.
+
+
+### Signed wedge: precision 76 completed natively
+- Trimmed order 68,669, exact multiplicities through valuation 10: `73,72,71,214,353,768,1447,2922,5693,11284,22163`; residual 23,609. Verified final and ledger; precision 77 (order 69,694) launched. This is a finite bridge value.
