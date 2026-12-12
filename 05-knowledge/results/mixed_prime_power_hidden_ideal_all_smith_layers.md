@@ -70,3 +70,16 @@ Indeed f times the cutoff-zero norm at level 1 is exactly f(1) times that norm; 
 Now let h=dim K², l=codim{A:AK=0}, r=codim{B:KB=0}. These are intrinsic to the unmarked algebra. The displayed multiplication and surjectivity give h=zM, l=zy and r=yM. Hence
     z²=h l/r,    y²=l r/h,    M²=h r/l,
 with unique positive roots; then x=M−y−z. This distinguishes the 28-port pair already by the left annihilator codimensions 12 and 20, and distinguishes the 26-port ternary pair by codimensions 1 and 2. If a positive level is absent, the hidden product is zero and these quotients do not apply; in particular the depth-one square-zero counterexamples really cannot be distinguished by this algebra alone. The positive result thus uses a genuinely mixed second-depth multiplication, not labels or a change of precision.
+
+
+## The last nonzero product counts deepest orbits at any ladder height
+
+[Hadamard's passive inverse at two positive depths](https://github.com/eliottcassidy2000/math/commit/d6794fba9df05aac133d172cc7cfaeee60d1b740) uses a minimum rank of right multiplication to count the deepest orbits. That particular observable extends to any number of occupied positive depths.
+
+Work mod p in one prime-to-p sector. Let s≥2 be the number of occupied positive depths, intrinsically the last nonzero power of K. Let b be the multiplicity of its deepest target depth. Then
+    b = min { rank_Fp(A↦AC on K) : C∈K^(s−1), K C≠0 }.
+The observation requires no marked original orbit and no knowledge of the actual occupied depth values.
+
+Proof. Every element of K^s is supported in rows of the deepest depth: a surviving length-s path must use every positive depth, in increasing order from its first target. For any fixed C in K^(s−1), the resulting image in those deepest target rows splits into independent copies of the same row map; the input rows of A are independently assignable under the integral transfer law. Thus any nonzero rank is a positive multiple of b.
+
+Conversely choose a single source orbit and one orbit at the penultimate positive depth, and place in that block of C the cutoff-zero norm with coefficient one, zero elsewhere. It belongs to K^(s−1): use the chain through all s−1 positive depths up to that target, with cutoff zero first and the preceding depth on each later transfer. At mod p all gaps have zero cost. When multiplying by any row of A at the deepest target, the incoming cutoff-zero vector is constant, so the resulting row at the only chosen source has one scalar output, its cutoff-zero coefficient. It can be nonzero by the norm transfer between the last two levels. Therefore the row map has rank one and global rank b. This isolates the deepest multiplicity for arbitrary ladders; it is not a full reconstruction of the shallower populations from the abstract algebra.
