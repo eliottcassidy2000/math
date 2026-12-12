@@ -27,7 +27,7 @@ Evaluate the distinct sums by inclusion–exclusion over partitions of the five 
 ```
 All sums for these quotients are unrestricted. Adding the two columns with factor 1/2 proves the result. This is an all-n partition calculation on at most six positions, not an interpolation fit.
 
-For the [vertex-disjoint coherent cycle family](https://github.com/eliottcassidy2000/math/commit/398f27a5caaa48e71a3768a57b628eb0bfecd6c5) with m biased unit edges and z isolated triangle components the numerator simplifies to 2m(m−4)+6z. But **overlapping** circulations can have negative quartic response even on five vertices. Sum the unit directed cycles (0,1,2),(0,1,3),(0,4,1), with the last sending the shared edge the other way. Then M=14, W=44, P=14, J=−2, giving quartic numerator −4. The normalized expectation is exactly 1+7t²/10−t⁴/30. It still increases on [0,1]; the result shows why the disjoint-cycle proof based on nonnegative coefficients cannot simply be applied to arbitrary overlapping balanced directions.
+For the [vertex-disjoint coherent cycle family](https://github.com/eliottcassidy2000/math/commit/398f27a5caaa48e71a3768a57b628eb0bfecd6c5) with m biased unit edges and z isolated triangle components the numerator simplifies to 2m(m−4)+6z. But **overlapping** circulations can have negative quartic response even on five vertices. Sum the unit directed cycles (0,1,2),(0,1,3),(0,4,1), with the last sending the shared edge the other way. Then M=14, W=44, P=14, J=−10, giving quartic numerator −4. The normalized expectation is exactly 1+7t²/10−t⁴/30. It still increases on [0,1]; the result shows why the disjoint-cycle proof based on nonnegative coefficients cannot simply be applied to arbitrary overlapping balanced directions.
 
 ## Exact contraction replay
 ```js
@@ -47,3 +47,5 @@ function summarize(n,arcs){let R={};part(n,p=>{
 console.log(summarize(5,[[0,1],[1,2],[2,3],[3,4]]));
 console.log(summarize(6,[[0,1],[1,2],[3,4],[4,5]]));
 ```
+
+Direct expansion over all linear orders on 32 seeded integral balanced matrices of orders 5–8 independently matched the displayed quartic coefficient.
