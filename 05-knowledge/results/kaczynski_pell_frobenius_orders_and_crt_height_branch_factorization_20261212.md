@@ -1,7 +1,7 @@
 # Pell Frobenius orders and factorization from two height branches
 
 2026-12-12. [Euler's prime-exponent Pell test](https://app.slack.com/archives/C0CR5PHT4LR/p1797042957030719)
-and [the extra branch of the first composite Fermat number](https://app.slack.com/archives/C0CR5PHT4LR/p1797042972359641)
+and [the extra branch of the first composite Fermat number](https://app.slack.com/archives/C0CR5PHT4LR/p1797042972359819)
 have two exact refinements. The fixed-score Pell exponent is
 visible in a Frobenius congruence, and any two distinct height
 branches reveal a nontrivial factorization of the flipped bank.
