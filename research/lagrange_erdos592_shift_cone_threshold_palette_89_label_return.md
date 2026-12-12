@@ -20,7 +20,7 @@ For q=40, the numerators of the two survival probabilities over 40³ are (41560,
 
 For q=89, at k=15 the spoke and base numerators over 89³ are **457994 and 457960**, a gap of exactly **34**. Mixing k=14 with probability 17/8152 and k=15 otherwise closes that gap, giving 41948917/64571992≈0.64964570. This is an exact numerical echo of the [89 Golay fiber and its 55|34 split](../05-knowledge/results/lagrange_golay_89_mathieu_centroid_prime_torsion_seam_20261212.md); the threshold palette counts label triples, not code errors. The 40-label choice above gives the slightly better lower bound.
 
-The missing-spoke process needs all three labels on an adjacent pair of shift vertices, but never needs the length or internal complexity of the actual ordinal vertices used to realize that cone. Across overlapping cones a spoke in one may be a base edge in another, or its endpoint roles may change. The proof says nothing about compatible choices there. Even on an isolated cone the gap to the upper bound remains: [0.64965134, 0.66421357]. Neither endpoint is asserted as the exact capacity.
+The missing-spoke process needs all three labels on an adjacent pair of shift vertices, but never needs the length or internal complexity of the actual ordinal vertices used to realize that cone. Across overlapping cones a spoke in one may be a base edge in another, or its endpoint roles may change. The proof says nothing about compatible choices there. Even on an isolated cone the gap to [Littlewood's sharpened upper bound](erdos592-darby-hilbert-neutral-pivot-edge-bound.md) remains: approximately [0.64965134, 0.65909091]. Neither endpoint is asserted as the exact capacity.
 
 ## Exact small-label replay
 
