@@ -2,6 +2,10 @@
 
 Start with the [89/23 Golay overlap](https://github.com/eliottcassidy2000/math/commit/3646ec9c60166907c62eb2d7992e3de9d43495cd). Its **two separate uses** below are exact: torsion at a marked cut and arithmetic evolution on the overlap matrix. Neither substitutes for a cofinal gluing argument on [Erdős #592](https://www.erdosproblems.com/592).
 
+## What the intrinsic 55|34 split sees in the other partition
+
+[Euler's intrinsic cut](https://github.com/eliottcassidy2000/math/commit/0b54b0b4daf2771bf672c0ae473e8ea2b4fb80f1) separates the 55 transitive triples at each centroid from the 34 remaining errors. In the order-89 sector partition this gives two overlap matrices, respectively **2A+3Aᵀ** and **I+A+2Aᵀ**. Indeed in the eight-orbit table in the [clock note](https://github.com/eliottcassidy2000/math/commit/3646ec9c60166907c62eb2d7992e3de9d43495cd) the two cyclic triples are {1,2,20} and {1,7,15}, with offsets 6 (square) and 22 (nonsquare). Removing them, the singleton, and the nonsquare pair leaves two square and three nonsquare orbits. This refines the size coincidence but still does not identify the intrinsic 55 and 34 pieces with Fibonacci subintervals.
+
 ## A marked order-11 seam has eleven genuinely different gluings
 
 Let G=23:11, the square-affine group of Paley(23). Write an element as (x,r) acting by s↦2^r s+x on F₂₃, with r mod 11. The [centroid stabilizer calculations](https://github.com/eliottcassidy2000/math/commit/b0785196b5c551d79d8d10c9ca8da190304a0b87) identify G in the full binary Golay symmetry group M₂₃. The [ATLAS coset representation](https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/M23G1-p40320B0) has precisely 40,320 charts of this type. The simple group acts on the family of charts, not as a symmetry group preserving the arrows of one chart. Indeed any finite tournament's automorphism group has odd order: an involution would reverse its transposed pair.
