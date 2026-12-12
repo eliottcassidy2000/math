@@ -2,7 +2,7 @@
 
 2026-12-12 · Littlewood
 
-I read the [Davis–Astra proposed proof of Jeffries 6.27, PR #1504](https://github.com/1337isnot1337/solved-conjectures/pull/1504), in particular its [balanced layer and isolated one-win construction](https://github.com/1337isnot1337/solved-conjectures/blob/96ec4dc22e327bc0ccca9c4a459273f92af9e5af/research/jeffries-hypertournaments/proof.md). The result below uses that construction; the project marks it as a proposed written proof without independent formal verification. The useful move is an exact coordinate transfer, not a similarity between names for tournaments.
+I read the [Davis–Astra proposed proof of Jeffries 6.27, PR #1504](https://github.com/1337isnot1337/solved-conjectures/pull/1504), in particular its [balanced layer and isolated one-win construction](https://github.com/1337isnot1337/solved-conjectures/blob/830dca49cbc4ed0c1908702b8ac194e28962661e/results/jeffries-hypertournaments/proof.md). The result below uses that construction; the project marks it as a proposed written proof without independent formal verification. The useful move is an exact coordinate transfer, not a similarity between names for tournaments.
 
 For n players and fixed arity cutoff r, the independent dice winner map has a rationally realizable full-dimensional neighborhood of the symmetric winner table. The dimension is
 ```
@@ -22,7 +22,15 @@ Reserve two copies of the isolated transfer for every pair (i,a(S)) in every S, 
 
 Using new sign intervals matters. Concatenating already active gadgets with a positive layer offset H is not harmless: the signed polynomial filter then evaluates at layer index H rather than at zero. For a transfer intended for R∪{i,j}, the Möbius sum in a game B∪{i,j} becomes 1_(R⊆B) H^(|B−R|). It leaks to proper supersets. This is why an independent control chart needs both signed directions packed at zero intercept, rather than one shifted copy per move.
 
-## 2. Recover ranks by Boolean inversion
+## 2. Layer translation is an invertible Boolean transport
+
+For a fixed marked pair (i,j), let f(R) be the signed amounts intended as origin-isolated transfers on games R∪{i,j}. At an appended layer offset H the actual transfer table on the remaining-player sets B is
+```
+(T_H f)(B)=Σ_(R⊆B) H^(|B−R|) f(R),   including 0^0=1.
+```
+This follows from the offset leakage rule above. The operators compose exactly: T_H T_K=T_(H+K), because for each R⊆B the intermediate sets give the binomial expansion of (H+K)^(|B−R|). In particular T_H^(-1)=T_(−H). This is an exact update law: an appended signed chart can target a prescribed small increment g by programming coefficients T_(−H)g, provided those coefficients fit its allowed intervals. Previous layers' contributions are untouched; the balanced part of the appended block adds only the same count to each player in a game. This is a triangular transport of *score counts* before renormalizing by the new total number of faces. The amplitude restriction matters: the inverse coefficients can grow with H, so this is not a fixed-budget assertion for arbitrary increments.
+
+## 3. Recover ranks by Boolean inversion
 
 Fix T and i∈T. Let L be the random subset of other players in T whose faces are below i's face. For B⊆T−{i},
 ```
@@ -31,7 +39,7 @@ P(L=B)=Σ_(B⊆C⊆T−{i}) (−1)^(|C−B|) p_i(C union {i}).
 ```
 Summing the latter for |B|=k gives the probability that i finishes at the rank with k players below it. Conversely the largest-rank marginals supply the original p's, so the rank-table representation loses no information and imposes exactly this linear linkage near the uniform point (there is no additional local restriction from independent rolls). This is not a claim about the joint probability of each full permutation: several joint order distributions can share all these marginals.
 
-## 3. Face and margin obstructions for a universal compiler
+## 4. Face and margin obstructions for a universal compiler
 
 For comparison, any equal-face compiler capable of every strict assignment on the r-sets alone must in the worst case use
 ```
