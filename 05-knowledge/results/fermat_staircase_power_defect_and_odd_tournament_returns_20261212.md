@@ -7,7 +7,9 @@ There are two exact ways to grow the same marked staircase, but their cells do n
 
 Let Δ_n={(i,j): i,j≥1, i+j≤n+1}. The copy Δ_n+(1,1) in Δ_(n+2) leaves the first row and first column, an L of 2n+3 cells. The unshifted copy of Δ_n leaves the two diagonals i+j=n+2,n+3, of lengths n+1,n+2. The outer shape is identical, but the embedded copies differ. An equality of weighted sums across these descriptions requires carrying the weight along the identification, rather than quietly resetting the weight to a different coordinate function.
 
-## 2. The consecutive power ladder stops being automatic at the cube
+## 2. The consecutive power ladder stops at squares
+
+**Prior theorem.** [Felten and Müller-Stach, Theorem 1](https://ems.press/journals/em/articles/13269) already rule out every positive consecutive balance at exponent ≥3, including all narrow widths. Their proof uses the same reflection, then exact 2-adic valuations of odd power sums together with a real-root bound to close the narrow cases. The short estimate and replay below reconstruct the real obstruction, not a claim to solve a new Diophantine problem. The odd tournament return in §3 is a separate statement.
 
 For exponent p≥1 and r≥1, the strict consecutive-block question is
 `(x-r)^p+…+x^p=(x+1)^p+…+(x+r)^p`, with x>r an integer. Pair x−j with x+j, leaving exactly the central cell x. Put S_j=Σ_(k=1)^r k^j and s=r(r+1). The residual is
