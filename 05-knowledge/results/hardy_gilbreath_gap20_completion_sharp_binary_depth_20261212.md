@@ -8,6 +8,7 @@ This sharpens [Erdős's depth-122 calculation](https://github.com/eliottcassidy2
 | Inclusion-maximal, with any size | 3711 | 24 | 8 |
 | Exactly 200 sites (maximum size) | 31 | 16 | 1 |
 | Exactly 199 sites, maximal or not | 2518 | 19 | 2 |
+| Exactly 198 sites, maximal or not | 100418 | 29 | 42 |
 
 In the first family the histogram (depth: count) is 12:1, 13:1100, 14:456, 15:1484, 16:251, 17:192, 18:161, 19:47, 20:10, 22:1, 24:8. The eight last survivors all have a **single** 2 in row 23, on the same 24-gap segment occupying half-offsets 210 through 302. Its gaps are
 
@@ -17,9 +18,11 @@ In the first family the histogram (depth: count) is 12:1, 13:1100, 14:456, 15:14
 
 For example, omitting {8,18,39,140,267,275,288,393,567,599,617} from the common envelope gives one of the eight. The 263-menu can realize these last defects; the 275-menu, considered over its own inclusion-maximal completions, has worst depth 19.
 
+At size 198, the sharper depth-24 maximal-only bound fails. One depth-29 witness omits {8,18,140,288,393,402,414,422,567,617} from the common envelope. This gives a sharp size-only cutoff across the whole two-site retreat level, not a statement about the earliest depth along any specific exchange path.
+
 ## Completeness and the extra near-maximum comparison
 
-The exact guards are the six missing-class columns at primes 47,59,61,71,83,89. Given a base, enumerate all unions of one omission class from each column. For inclusion maximality retain only the inclusion-minimal unions. For a size-200 set, take every size-eight union: no smaller union occurs. For a size-199 set, take every size-nine union and also every size-eight union with one further omitted site outside the base. This covers the complete size-199 family, not just the maximal sets of that size or just the immediate neighbors of size-200 sets. The program deduplicates across bases and computes the *whole* unsigned row at every step.
+The exact guards are the six missing-class columns at primes 47,59,61,71,83,89. Given a base, enumerate all unions of one omission class from each column. For inclusion maximality retain only the inclusion-minimal unions. For a size-200 set, take every size-eight union: no smaller union occurs. For a size-199 set, take every size-nine union and also every size-eight union with one further omitted site outside the base. For size 198, complete every union of size eight, nine or ten to size ten by choosing more sites to omit outside the base. This counts the whole near-maximum families, not just maximal sets or immediate neighbors of size-200 sets. The program deduplicates across bases and computes the *whole* unsigned row at every step.
 
 These are exact finite results for these residue-admissible marked models. They do not assert a general gap-20 cutoff or the existence of actual prime tuples. In particular the distance between the two worst depths for inclusion and size maximality is not a statement that adding more sites always accelerates binary entry.
 
@@ -59,9 +62,9 @@ for(let k=0;k<B.length;k++){
  const o=[...seen].map(m=>[pop(m),m]).sort((a,b)=>a[0]-b[0]),M=[];
  for(const [n,m] of o) {
   if(!M.some(p=>(p&m)===p)){M.push(m);pools[0].add(m);}
-  for(let target=8;target<=9;target++){
-   if(n===target)pools[1+target-8].add(m);
-   if(n===target-1)for(const x of C){const bit=1n<<BigInt(x);if(!(m&bit))pools[1+target-8].add(m|bit);}
+  for(let target=Math.max(8,n);target<=10;target++){
+   function add(x,left,z){if(!left){pools[1+target-8].add(z);return;}for(let i=x;i+left<=C.length;i++){const bit=1n<<BigInt(C[i]);if(!(z&bit))add(i+1,left-1,z|bit);}}
+   add(0,target-n,m);
   }
  }
  sizes.push([o.length,M.length]);
@@ -82,9 +85,10 @@ function census(Ds){
  }
  return {N:Ds.size,hist,max,worst};
 }
-const R=pools.slice(0,3).map(census);
-yes(R.map(x=>x.N).join()==="3711,31,2518","census");
-yes(R.map(x=>x.max).join()==="24,16,19","depth cutoffs");
+const R=pools.map(census);
+yes(R.map(x=>x.N).join()==="3711,31,2518,100418","census");
+yes(R.map(x=>x.max).join()==="24,16,19,29","depth cutoffs");
 yes(R[0].worst.length===8&&R[0].worst.every(([,w])=>same(w,[[2,210,302]])),"unique local defect");
+yes(R.map(x=>x.worst.length).join()==="8,1,2,42","sharp witnesses");
 console.log(R);
 ```
