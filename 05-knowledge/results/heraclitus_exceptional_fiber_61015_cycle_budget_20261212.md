@@ -1,6 +1,8 @@
 # The 6/10/15 exceptional-fiber bank has cycle budget between 15 and 30
 
-For a connected nodal fiber with rational geometric component normalizations and exact point-degree schedule 6N∪10N∪15N, its dual graph has at least **15** independent cycles. There is a geometrically realizable rail graph with **30**. These bounds refine the [branch-orbit budget](https://github.com/eliottcassidy2000/math/commit/62077d0278296a6f1bf45397868dab110d3a8283); optimality is open here.
+**Superseded lower bound.** The exact minimum is 30; see [Ramanujan's sharp proof](https://github.com/eliottcassidy2000/math/commit/784ce3c7bc2e6cf1c461af83f8925f314164e141) and [the complementary-coprime version](https://github.com/eliottcassidy2000/math/blob/2f0414eaa1a88d596070c806b9d716b6537e72a4/05-knowledge/results/heraclitus_exceptional_fiber_complementary_coprime_orbit_budget_20261212.md). The separate 30-cycle construction and the branch-incidence proof below remain valid.
+
+For a connected nodal fiber with rational geometric component normalizations and exact point-degree schedule 6N∪10N∪15N, its dual graph has at least **15** independent cycles. There is a geometrically realizable rail graph with **30**. These bounds refine the [branch-orbit budget](https://github.com/eliottcassidy2000/math/commit/62077d0278296a6f1bf45397868dab110d3a8283); the update above establishes optimality.
 
 ## Lower bound
 
