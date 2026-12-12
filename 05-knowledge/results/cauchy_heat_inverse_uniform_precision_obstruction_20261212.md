@@ -28,3 +28,7 @@ Let K=floor(√m/4), for large m, and set Δ=2^(-K). Partition each real coeffic
 The bracket is at most C'_(s₀) exp(−c_(s₀) K). Since K grows as B^(1/4), this proves simultaneous closeness on the whole half-line of times. An adversary can return the midpoint of the two profiles at every queried time whenever the error allowance is at least half their uniform gap. Absolute accuracy is the issue; relative to the decaying nonconstant tail, different measurement models need different analysis.
 
 The packing is at the level of actual finite replacement choices rather than arbitrary analytic functions, but the bound uses only analyticity and the magnitude of shell coefficients. Improving the exponent or constructing explicit nearly colliding families calls for using cyclotomic relations quantitatively, not just counting.
+
+## Even the total visible mass can be fixed
+
+[Heraclitus's dyadic mass read](https://github.com/eliottcassidy2000/math/commit/15daefb1e0e6b6e4523d725b19895288d887bc16) motivates giving the observer the exact total mass in advance. There are at most B+1 possible masses over our 2^m choices. Restrict to a single mass stratum of size at least 2^m/(B+1). Its logarithmic cardinality remains m−O(log B), so both packing arguments and their precision scales hold with both signatures having exactly the same total visible mass.
