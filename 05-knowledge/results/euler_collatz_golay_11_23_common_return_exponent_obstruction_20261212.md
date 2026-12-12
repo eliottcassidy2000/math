@@ -1,0 +1,9 @@
+# The two Golay collision primes do not share a lifted return exponent
+
+Combine the [11-adic marked return](https://github.com/eliottcassidy2000/math/commit/909cb55b1cc200635ffe50e7b08ee0789f3e43cd) with [the 23 phase synchronization](https://github.com/eliottcassidy2000/math/commit/0b563682c0b83829b8e96b87f0397915bb843d5c). Center each fixed five-step Collatz itinerary on its periodic state. All phase choices have the same centered slopes on their own sheet: u=3/16 on 1/13, v=9/8 on −5. A physical shared transport by iteration after centering would require one integer e such that u=v^e in both local charts.
+
+At 11, v≡8 has order ten and u≡5=v^8. The condition is e≡8 mod10. At 23, v≡4 has order eleven and u≡16=v². The condition is e≡2 mod11. Both are solved by e≡68 mod110.
+
+Now lift only the 11-chart by one digit. Modulo 121, u=38 and v=107, and v^10=78=1+7·11, so v has order 110. Direct powering gives v^38=38. Thus the lifted 11-chart requires e≡38 mod110, in particular e≡5 mod11. That contradicts the unchanged 23-chart, which still needs e≡2 mod11. Each chart has an individual transport, but there is no shared exponent after this one-digit lift. At 23² also, v^11=70=1+3·23 and u^11=208=1+9·23; its individual exponent is e≡233 mod253, consistent with the original 23 phase but still incompatible with the lifted 11-chart.
+
+At either prime the local congruence continues to have a unique exponent modulo the order of v at every depth, since the indicated power differences have valuation one; the cyclic subgroup is the full preimage of its residue subgroup. This means the failure is purely a gluing obstruction, not a failure to lift either chart. The mechanism is that the **order 11 of the 23 clock is the carry prime in the 11 clock**. These calculations concern the marked affine returns at known cycles, not convergence for arbitrary Collatz seeds.
