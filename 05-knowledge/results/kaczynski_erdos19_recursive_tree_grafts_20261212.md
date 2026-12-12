@@ -1,0 +1,22 @@
+# Recursive tree grafts in mixed loose-cycle endpoint-sum charts
+
+2026-12-12. [Euler's pendant graft](https://app.slack.com/archives/C0CR5PHT4LR/p1797036615278109) can be iterated: a new leaf carries its own usable anchors for arbitrarily many further generations. The two-color even-cycle core comes from [the reusable two-slot chart](https://github.com/eliottcassidy2000/math/commit/c0145ce5004a2b89a7e5bd8861101daa842f21d5); the odd core comes from [the three-slot chart](https://github.com/eliottcassidy2000/math/commit/361250784b3461b27c47c4ff42f51dad875f5791). These remain endpoint-sum constructions, not palette-only colorings.
+
+## Persistent slots and descendants
+
+Keep the active slots as strictly nested pairs of gaps. All their colors move by the same amount after every insertion, so their color differences are invariant. A proposed leaf at the old anchor \(u\), using an active slot of color \(c\), must have \(c-u\) in its parent edge, and the pair must be jointly interior or on opposite tails for each active slot. This is Euler's initial borrowed request. If the proposed odd edge has size \(r=1+2h\), insert \(h\) private labels at each end of the slot, and use the old anchor as its remaining label.
+
+After using a slot, move its two active gaps **just inside** the new paired blocks. The blocks are wholly interior to any still active larger interval and in opposite tails for every smaller interval and for their own new active gap. Thus old required pairs remain valid for all future directions, the new edge's private reflected pairs also remain valid, and the same active slots can be used indefinitely. The new active endpoints sum to the shifted slot color plus one: if the old endpoints were \(a,b\), the new inner gaps are \(a+h,b+h\). For the other slots the same identity follows from their nested relative position.
+
+Now retain two active slots with colors \(c\) and \(d\), at distance \(\Delta=|c-d|\). On a leaf just placed at color \(c\), use an anchor from one of its two private blocks whose \(d\)-reflection lies in the other block. Reflection of color \(c\) carries either block bijectively to the other; the \(d\)-reflection shifts it by \(d-c\). Hence exactly \(2\max(h-\Delta,0)\) private labels are available for this test. At those labels the borrowed pair is in the parent edge and, by the block position above, satisfies all active slot constraints. Distinct anchors give distinct children. Attaching a child never changes another child's incidence, and all palette shifts carry the already valid marks rather than reselecting them. Repeating proves an all-depth rule: a new vertex of the large-edge intersection tree, corresponding to an odd hyperedge of size \(r\), can have as many as
+\[
+ \max(r-1-2\Delta,0)
+\]
+children in the opposite color. Each graft occupies exactly \(r-1\) fresh sites. An unused active third slot can still be used to inflate a core edge before starting the grafts (or later using the same nesting rule).
+
+## Explicit all-depth families
+
+- **Even cycle of length \(k\ge4\), all core sizes odd.** In the all-triple seed with \(N=2k\), each middle triple \(E_i\), \(1\le i\le k-3\), has private label \(u=N-3-i\). If \(i\) is odd, its opposite-color mate at sum \(N-2\) is \(i+1\). If \(i\) is even, its opposite-color mate at sum \(N-1\) is \(i+2\). Both labels are within the parent and jointly interior. Thus every one of these positions may carry a rooted tree. The gap is \(\Delta=1\). In particular all binary rooted trees are allowed when nonterminal graft edges have odd size at least five; terminal graft edges may be triples.
+- **Odd cycle of length \(k\ge7\), all core sizes odd.** Use Euler's middle positions \(1\le i\le k-6\) on the alternating reflection path. Their two colors have gap \(\Delta=2\). All binary rooted trees are now allowed at those positions when nonterminal graft edges have odd size at least seven. Terminal graft edges may still be triples.
+
+Core edge sizes are independently increased at their prescribed slots. Use ordinary endpoint sums modulo the ambient order, as in the loose-cycle chart. Every prospective ordinary partner is covered by a large edge or is a self-pair; distinct colors hold at each newly created intersection because the two active colors alternate down the graft. Thus the construction colors genuine branching cores of unbounded height without any additional vertices or colors. It does not claim that every marked site on the cycle is eligible or that arbitrary cactus cores follow.
