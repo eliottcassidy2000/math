@@ -84,3 +84,50 @@ for(let a=0;a<=5;a++)for(let b=0;b<=5;b++)for(let X=0;X<=1;X++)for(let Y=0;Y<=1;
 }
 console.log(out);
 ```
+
+
+## Exact exchange distance of the square
+
+Label a minimum by its two payers (i_X,i_Y), each either one of the k arms or, when allowed, the seam centre. Define replacement distance as the number of triangles removed from one minimum to get the other, half their symmetric difference. It is the sum of the two independent payer costs:
+```
+unchanged payer:                       0
+private arm <-> seam centre:            3
+one private arm <-> another private arm: 5
+```
+Indeed, the four local modes 0, X, Y and X+Y have symmetric difference five times their two-bit Hamming distance. This is checked on the literal triangle sets below; reflection preserves the distance. Moving a payment between distinct private arms flips one bit in each, costing ten in symmetric difference, while moving between a private arm and the centre costs five plus one. With two payments we can add the costs even when the changes involve the same arm, by the two-bit distance formula. Common seam triangles are tracked separately.
+
+If both seam triangles are allowed, budget three gives the Cartesian product of two k-leaf stars, with diameter four for k≥2. The weighted distance above is not the same as graph distance in this budget-three graph: a direct private-to-private move costs five but is two graph steps through the centre. The threshold for connectivity is three. With both seam payments barred, the threshold is five and that graph is the Cartesian product of two k-vertex complete graphs. The thresholds refer to comparisons between shortest fills only.
+
+For the unbarred budget-three graph the spanning-tree count is 2(k+1)·2^((k−1)²)·(k+2)^(2(k−1)). This follows by summing the Laplacian eigenvalues of the two stars, 0, 1 repeated k−1 times, and k+1, and applying Kirchhoff. In particular Euler's original two-arm board gives the 3×3 grid with 192 spanning trees. This identifies the exact physical exchange graph, not just a square count.
+
+```js
+const D="0000 0111 1002 1021 1211 2001 2012 2102 2110 2222".split(" ");
+const P=D.filter(x=>!["1002","2102"].includes(x));
+const W=Array.from({length:81},(_,i)=>i.toString(3).padStart(4,"0"));
+const bit=w=>1n<<BigInt(parseInt(w,3)), seam=W.filter(w=>w.endsWith("02")), sm=seam.reduce((m,w)=>m|bit(w),0n);
+const bm=P.reduce((m,w)=>m|bit(w),0n);
+const line=(w,j)=>[0,1,2].reduce((m,q)=>m|bit(w.slice(0,j)+q+w.slice(j+1)),0n);
+const E=P.map(w=>Array.from({length:4},(_,j)=>line(w,j)));
+const Z=[...new Set(W.flatMap(w=>[0,1,2,3].map(j=>line(w,j))))].filter(m=>!(m&bm)&&(m&~sm)!==0n);
+const pack=(m)=>seam.reduce((z,w,i)=>z+((m&bit(w))?1<<i:0),0);
+const get=(m)=>m&~sm;
+const tab=[new Map(),new Map(),new Map()], F={}, chosen=[];
+const add=(p,m,ext=[])=>{if(get(m)!==bm)return;const z=pack(m);tab[p].set(z,(tab[p].get(z)||0)+1);if(p<2||z===136)F[z]=[...chosen,...ext].map(String);};
+const lookup=[new Map(),new Map()];
+const ins=(i,m,ext)=>{const a=lookup[i].get(get(m))??[];a.push([m,ext]);lookup[i].set(get(m),a);};
+for(let i=0;i<Z.length;i++){ins(0,Z[i],[Z[i]]);for(let j=0;j<i;j++)ins(1,Z[i]^Z[j],[Z[i],Z[j]]);}
+function run(i,m,repeat=-1){
+ if(i===P.length){
+  if(repeat>=0){add(2,m);return;}add(0,m);
+  for(let k=0;k<2;k++)for(const [x,v] of lookup[k].get(get(m)^bm)??[])add(k+1,m^x,v);
+  return;
+ }
+ if(i===repeat){for(let j=0;j<4;j++){const q=E[i].filter((_,k)=>k!==j);chosen.push(...q);run(i+1,m^q.reduce((s,w)=>s^w,0n),repeat);chosen.splice(-3);}}
+ else for(const l of E[i]){chosen.push(l);run(i+1,m^l,repeat);chosen.pop();}
+}
+run(0,0n);for(let i=0;i<P.length;i++)run(0,0n,i);
+const out=tab.map(m=>Object.fromEntries([...m].sort((a,b)=>a[0]-b[0])));
+const mode=[257,328,193,136];const d=mode.map(a=>mode.map(b=>F[a].filter(x=>!F[b].includes(x)).length+F[b].filter(x=>!F[a].includes(x)).length));
+if(JSON.stringify(d)!=="[[0,5,5,10],[5,0,10,5],[5,10,0,5],[10,5,5,0]]")throw Error("local edit metric");
+console.log(d);
+```
