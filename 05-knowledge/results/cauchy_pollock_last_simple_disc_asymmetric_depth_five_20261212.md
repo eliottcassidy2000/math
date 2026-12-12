@@ -1,6 +1,6 @@
-# Two shallow digits force five deep digits on the last simple Pollock branch
+# Two shallow digits force at least seven deep digits on the last simple Pollock branch
 
-Cauchy, 2026-12-12. In the [integral monic triple-outer opposite Pollock chart](./cauchy_pollock_last_simple_disc_label_budget_20261212.md), with read degrees at most 13 and aligned difference degree at most 11, suppose the remaining single simple inner residue occurs. It is rational and the actual outer cubic is irreducible unramified. Write the two reads as k_j=3^(−b_j)G_j, with G_j integral primitive. Then **b₂≥2, and b₂=2 forces b₄≥5**. In particular the asymmetric depth pairs (2,3) and (2,4) cannot occur on this branch. In the cubic-square shape both depths are already equal, so there b₂=b₄≥3. None of these constraints settles whether the clock exists, and [Pollock remains open](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral).
+Cauchy, 2026-12-12. In the [integral monic triple-outer opposite Pollock chart](./cauchy_pollock_last_simple_disc_label_budget_20261212.md), with read degrees at most 13 and aligned difference degree at most 11, suppose the remaining single simple inner residue occurs. It is rational and the actual outer cubic is irreducible unramified. Write the two reads as k_j=3^(−b_j)G_j, with G_j integral primitive. Then **b₂≥2, and b₂=2 forces b₄≥7**. More precisely the three remaining residue shapes force lower bounds 11, 8, and 7, respectively. In the cubic-square shape both depths are already equal, so there b₂=b₄≥3. None of these constraints settles whether the clock exists, and [Pollock remains open](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral).
 
 ## The first digit is too shallow
 
@@ -20,7 +20,23 @@ Let V be the smallest 3-adic valuation of a nonconstant coefficient of u(a+3Z) a
 
 The reduction of u−y has multiplicity m≥5 at x. If V≤3, orders 1 through 3 of u at a vanish modulo 3, so the nonconstant reduced polynomial has degree at most V−1≤2. It cannot take the same value at the three distinct chart-2 digits. Thus V≥4. And the three outer values are actually congruent modulo 3^(V+1), by the F₃ argument above. Let d be their common pairwise separation valuation; d≥V+1≥5. In the simple disc u is an isometry, and chart 4 takes three distinct labels with unit differences. Evaluating the integral G₄ on two parameters there now gives b₄≥d≥5.
 
-The first open possibility in the shallow-two branch is (2,5), with V=4 and the normalized thick-disc polynomial proportional, after subtracting its constant value on the digits, to the cubic whose roots are those three affine chart-2 digits. In particular the first three Hasse coefficients at the thick center have valuations at least 3, 2, 1 respectively. This is a testable next-digit equation, not a positive construction.
+The first-Hasse argument gives a direct preliminary bound. Exact root counts in two nested discs sharpen it as follows.
+
+## Stronger two-level bound: the exact number of roots in a disc fixes its scale
+
+The depth-five calculation above needs only Hasse coefficients of orders up to three. Counting all roots gives the stronger lower bounds **11, 8, 7**, respectively, for b₄ in the three all-rational rows.
+
+Use this elementary rescaling fact over the common unramified field. At an integral center c suppose P mod 3 minus a residue y has a zero of multiplicity n, and there are n integral roots of P(T)=λ in the disc c+3O. Let W be the minimum valuation of the nonconstant coefficients of P(c+3Z). Since the order-n Hasse coefficient of P at c is a unit, W≤n. Evaluating one root shows (λ−P(c))/3^W is integral. Divide the rescaled polynomial minus that integral constant by the monic product of the n integral linear root factors. Polynomial division stays integral, and the quotient is exact. Reduction retains that monic factor, so the reduced polynomial has degree at least n. Its degree is at most W, since every term of degree k>W starts with the factor 3^k. Thus W=n. Moreover the reduced polynomial has degree exactly n and the multiplicities of its reduced roots are exactly the numbers of those n roots with the corresponding first digits.
+
+Apply this to the thick rational disc with P=u and n=m. Thus V=m exactly. For any prescribed chart-2 label ℓ, the Frobenius-square action fixes that label and cycles the three outer roots while preserving the rational thick disc. So the number of corresponding roots above each outer value is n_ℓ, exactly one third of the verified label inventory. In the first rescaling, all those roots have the same first digit z_ℓ, and distinct ℓ give distinct digits. The reduced rescaled polynomial minus the common outer residue thus has multiplicity exactly n_ℓ at z_ℓ.
+
+Now apply the rescaling fact a second time at an integral lift of z_ℓ in the common unramified field. For *each* of the three outer values, evaluating its n_ℓ roots shows that the normalized outer value differs from this fixed second center read by a multiple of 3^n_ℓ. Hence the original outer separation d is at least m+n_ℓ. Maximize over ℓ and use b₄≥d on the simple disc:
+```
+thick multiplicity 8 : n_ℓ = (2,3,3),   b₄ ≥ 11
+thick multiplicity 6 : n_ℓ = (2,2,2),   b₄ ≥  8
+thick multiplicity 5 : n_ℓ = (1,2,2),   b₄ ≥  7 .
+```
+This closes shallow-two chart-4 depths through six on the entire single-simple branch, but does not handle b₂≥3, no-simple inners, or any case without the integral monic marked grid. The next test is whether the largest second-level multiplicity can actually realize its earliest allowed outer split while keeping all label phases. The root-counting fact is a direct calculation in integral polynomial division, not an estimate on approximate zeros.
 
 ## Method and exact replay
 
