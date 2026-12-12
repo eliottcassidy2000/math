@@ -22,6 +22,16 @@ A periodic orbit cannot contain a wave row without being the wave orbit, by dete
 \]
 The constants here are lower bounds on the dynamical gap, not assertions of exact optimal torus densities.
 
+There is also a temporal-direction obstruction using left permutivity. **Every spatial column of a nonwave period-\(T_0\) orbit has a bad center**. Otherwise along an all-good column, consecutive time phases agree after normalization: the first five-window determines the three central letters of the next window by the update, and those three letters determine the wave phase. This gives two adjacent spatial columns that agree with the same wave at *every* time. The complemented rule can be solved for the left input:
+\[
+ z_s(i-1)=1\mathbin{\rm XOR}z_{s+1}(i)\mathbin{\rm XOR}\big(z_s(i)z_s(i+1)\big).
+\]
+Thus those two full temporal columns force every column to their left, and periodicity forces the whole ring to be the wave. In particular \(B\ge n\) for a nonwave orbit. The combined gap is
+\[
+                  \delta\ \ge\ \frac1{20}\max\!\left(\frac{b_n}{n},\frac1{T_0}\right).
+\]
+This uses the dynamical update, not only the geometry of a set of marked good windows.
+
 ## 2. Local spacetime total variation with a linear dependence interval
 
 Consider the law of a width-\(a\), height-\(h\) rectangle in an origin sampled uniformly from a periodic spacetime, or from a probability law stationary in space and time. Its entire initial dependence interval has length \(d=a+2(h-1)\). Extend that interval by four columns on the right. It is covered by \(\lceil(d+1)/2\rceil\) five-windows centered at positions separated by two. If all these centers are good in the initial row, their overlapping three letters force one common phase across the enlarged interval, and hence force the exact wave throughout every rectangle shifted right by \(J=0,1,2,3,4\).
