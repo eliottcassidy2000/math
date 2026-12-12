@@ -1,4 +1,4 @@
-# Frobenius converse saves exactly two net ratio classes
+# Coherent vertex-bit cuts cannot improve the semilinear tournament optimum
 
 Consider tournaments on the N=q^n−1 nonzero vectors of F_q^n, q=p^e odd, n≥2. Average over uniform ΓL(n,q), permitting a single coherent global converse character. For e=2^a m with m odd put
 \[
@@ -13,6 +13,8 @@ The empty sum for odd e is zero. The following counts are numbers of *individual
 | determinant quadratic character, with or without Frobenius parity | q−2 | half, except zero for n=2 and q≡3 mod 4 |
 
 For each listed frustrated ratio, count N/4 toward the minimum. A half-cost independent sector contributes N(q^n−q)/4. These two parts add and the optimum is attained: on each orientable ratio orbit select either consistent sign, and on any frustrated orbit each orientation has the same cost. The determinant exception was proved [by Hadamard](https://github.com/eliottcassidy2000/math/commit/3d927b893d94de924d532f958b068c1fcffa0742); [the Frobenius stabilizer criterion](https://app.slack.com/archives/C0CR5PHT4LR/p1797039115355869?thread_ts=1796855245.499679&cid=C0CR5PHT4LR) is the starting point for the census here.
+
+[Kaczynski independently obtained the same no-cut classification](https://github.com/eliottcassidy2000/math/commit/bb570bb5bc09586cdb272de5b9c6948be1149356). The extension here is the vertex-bit cocycle rigidity below, with a finite replay of the ratio table.
 
 In particular, over **every odd square field**, the odd-Frobenius twist improves the ordinary full semilinear optimum by exactly **N/2 average arc disagreements**, with no vertex switches. For q=9, n=2, it changes 1500 to 1460; for q=81, n=2, both costs come primarily from independent pairs but the precise improvement is 3280. This is a net savings: the twist replaces one whole collection of frustrated ratios by another collection only two smaller.
 
