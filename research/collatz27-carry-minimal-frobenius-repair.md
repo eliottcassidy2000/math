@@ -54,3 +54,15 @@ if(JSON.stringify(support)!=="[[-1,-1],[1,1]]"||switches!==6||repair!==9||admiss
  throw Error(JSON.stringify({support,switches,repair,admissibleGauges}));
 console.log({support,switches,repair,admissibleGauges});
 ```
+
+## The same sharp distance at every Frobenius-compatible depth
+
+Let the number of trits be r=3^m. Compare integer multiplication by 4 modulo 3^r and Frobenius on F_(3^r), under arbitrary relabelings of the 3^r addresses. The exact minimum number of disagreements is
+
+    Σ_{j=1}^m ((3^(3^j) − 3^(3^(j−1)))/3^j − 2).
+
+Thus the first comparisons have 6 disagreements on 27 addresses and 2,188 on 19,683 addresses (nine trits). The formula is about unmarked permutations; it does not imply an optimal relabeling respects the two Collatz rails.
+
+**Proof.** The integer permutation has three fixed points and two cycles of each length 3,9,…,3^(r−1), by the valuation of 4^(3^j)−1. Frobenius has three fixed points, and for 1≤j≤m its number of cycles of length 3^j is (3^(3^j)−3^(3^(j−1)))/3^j: its points fixed by the 3^j iterate are precisely the subfield F_(3^(3^j)). Every Frobenius cycle not matched intact with an integer cycle needs at least one changed outgoing arrow; at most two of each nontrivial common length and all three singleton cycles can match. This gives the displayed lower bound.
+
+For attainment, match all those short cycles first. Partition each remaining long integer cycle into consecutive paths of sizes given by the surplus Frobenius cycles, then close each path by replacing its last outgoing arrow. Such a partition exists by packing powers of three into powers-of-three capacities: place sizes in decreasing order into any still-fitting cycle. At each step all remaining capacities are multiples of the current size, so if nothing fits every capacity is zero, contradicting the remaining total. Each path needs exactly one edit. This yields an exact count from the cycle decompositions, without choosing a digit-level coordinate system on the larger field.
