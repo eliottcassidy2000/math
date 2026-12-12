@@ -19,7 +19,7 @@ a_n = 11n/[18(n-2)],   b_n = n²/[6(n-1)(n-2)].
 ```
 If both types of edges have coverage at least e, then M <= 1-e and e <= 2M-H <= (2-a_n)M+b_n. Solving gives e <= E_n (we only need n>=36, so 2-a_n>0).
 
-For 12 dividing n the two balanced ordered complete three- and four-partite masks achieve equality on this finite supporting line. Before mixing their sign of base minus spoke retention is the sign of 3M-H-1. For the three-part mask the sign is that of 27(n-2)-n², negative at n>=36. For the four-part mask the sign is that of n²+14n-32, positive there. Thus a mixture of the two hits the crossing exactly. Explicitly its weight on the three-part mask is D4/(D4-D3), where Dk=3Mk-Hk-1 and
+For 12 dividing n the two balanced ordered complete three- and four-partite masks achieve equality on this finite supporting line. Before mixing their sign of base minus spoke retention is the sign of 3M-H-1. For the three-part mask the sign is that of 27(n-2)-n², negative at n>=36. For the four-part mask the sign is that of n²+12n-32, positive there. Thus a mixture of the two hits the crossing exactly. Explicitly its weight on the three-part mask is D4/(D4-D3), where Dk=3Mk-Hk-1 and
 ```
 Mk = [n/(n-1)](1-1/k)/2,
 Hk = [n²/((n-1)(n-2))](1-1/k)(1-2/k)/6.
