@@ -65,3 +65,16 @@ For primitive Pythagorean triples, use the slope t=u/v>1 with coprime, opposite-
 A(t)=2−1/t, B(t)=2+1/t, C(t)=t+2
 ```
 land respectively in (1,2),(2,3),(3,∞). On pairs they send (u,v) to (2u−v,u),(2u+v,u),(u+2v,v), preserving coprimality and opposite parity. Their inverses strictly decrease the largest parameter; the only admissible boundary is t=2, the (3,4,5) root. This provides a genuine one-parent/three-child certificate. It is not how a Collatz certificate works: for the shortcut map, 27 takes two odd steps and one even step, giving (9·27+5)/8=31. The +5 carry survives the two-odd/one-even count and the value grows, so the Berggren decreasing parameter cannot simply be copied across. The common geometric task is to retain the boundary coordinate that a path count forgets, not to equate the two dynamics.
+
+## 6. What parity changes in the large-size limit
+
+The odd regular / even near-regular bijection is measure-preserving for uniform labeled boards, because the orientation of every added arc is forced. Couple a uniform regular board on 2m+1 ports with its deletion. For any fixed t-vertex induced statistic in [0,1], sample a t-subset of the larger board and resample only when the marked port appears. The expected difference is at most t/(2m+1). Thus every fixed-size induced statistic has the same limiting behavior along the coupled odd/even families even though the exact parity seam persists.
+
+Here is an exact residual that the leading limit erases. If d_v denotes the outdegree, every transitive triple has one source, so the cyclic triangle count is
+```
+C3(T)=binom(n,3)−sum_v binom(d_v,2)
+     =n(n²−1)/24 − (1/2)sum_v (d_v−(n−1)/2)^2.
+```
+The variance term is zero on the odd regular family and n/8 on the even near-regular family. Thus the counts are n(n²−1)/24 and n(n²−4)/24, respectively, while both triangle densities tend to 1/4. This identifies both a parity-blind leading statistic and a parity-sensitive exact correction.
+
+Finally, the proof in section 2 applies unchanged to any imbalance-one row lengths n+1 and n with n>=k−1 and k>=3, not just n=k−1. The cubic coefficient c at the linear pivot A remains exactly (k−1)(k−2)/(12k). The tail bound only used n²/(n+1)^(j−1)<=1/k^(j−3), and the correction on the lower bound decreases when A grows. Thus no positive rational consecutive progression balances in this whole range.
