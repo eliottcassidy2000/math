@@ -49,3 +49,17 @@ For a pair whose displacement is d=p^w u, with p not dividing u, the factor S_u(
 At odd primes x'=T_A−1 is an invertible integral change of formal variable (its linear coefficient is −2). In this coordinate S_(p^v) has coefficient binom(p^v,j+1) at x'^j, of valuation v−v_p(j+1); the identity follows from binom(p^v,j+1)=p^v/(j+1)·binom(p^v−1,j), the last binomial a unit. Its first coefficient below valuation e is thus at order p^t−1. For p≥5 the other factor D is a unit. At 3 the constant term of D is exactly 3 and its linear term is a unit. For e≥v+2 the constant survives immediately. Otherwise all coefficients before order 3^t are divisible by 3^e: the first potential geometric contribution at 3^t−1 is still multiplied by the constant 3. At order 3^t that contribution times the linear unit is the only one of valuation v−t (the constant times the geometric coefficient at order 3^t has larger valuation, or that coefficient is zero). This proves the odd-prime orders.
 
 At 2 factor S_(2^v)(T_A)=product_{j=0}^{v−1}(1+T_A^(2^j)). The jth factor has constant 2 and first odd coefficient of order 2^(j+1), by Frobenius and the order-two reduction of T_A−1. Split that factor as twice a unit plus z^(2^(j+1)) times a unit, putting all terms below that degree in the first summand. To survive mod 2^e a term must choose the second summand at least t times. The least possible degree is uniquely obtained by choosing the t smallest weights, with sum 2(2^t−1). Its coefficient has valuation v−t, with no contribution of the same valuation from another subset at that degree. The swap factor D is a unit. Adding one to the first nonzero order yields the stated jet lengths.
+
+## Optimal ordinary coefficient queries for either singleton slice
+
+[Shannon's all-word read at infinity](https://app.slack.com/archives/C0CR5PHT4LR/p1797065472577429) uses at most k coefficient queries over every field. A singleton slice has an exact information-theoretic improvement. Suppose a word consists of L identical majority letters and one minority letter, with minority position indexed by j=0,...,L. Over F_p exactly ceil(log_p(L+1)) ordinary coefficient queries suffice and are necessary, even against an adaptive strategy. No reverse polynomial is needed.
+
+Write T for the majority multiplier, either T_A or T_B. Repeated adjacent swaps from a fixed end-position reference give the difference
+```text
+P_j(x)−P_0(x) = ± D(x) (T(x)^j−1)/(T(x)−1).
+```
+In the ordinary coordinate x, T−1 has order r=1 unless p=5, when r=3. The polynomial D=−5x−10x²−7x³+x⁴ has the same order, so H=±D/(T−1) is a unit in F_p[[x]]. Let T=1+c x^r+..., c nonzero. At query i read coefficient of x^(r p^i). If j_<i is the previously recovered residue of j modulo p^i, Frobenius gives
+```text
+T^j = T^(j_<i) [1+j_i c x^(r p^i)+terms of higher order],
+```
+where j_i is the next digit and any higher digit is invisible at this query. Subtract the known coefficient from the reference and j_<i terms; divide by H(0)c to get j_i. Query at i=0,...,ceil(log_p(L+1))−1 and recover the integer j. Each coefficient has only p possible answers, so fewer queries yield too few transcripts. This sparse fixed grid is at x=0, not the Taylor jet at −1; it uses ordinary crown coefficients and succeeds when the two −1 jets require many read coefficients or larger p-adic precision.
