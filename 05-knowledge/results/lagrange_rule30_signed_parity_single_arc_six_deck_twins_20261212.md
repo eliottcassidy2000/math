@@ -96,3 +96,51 @@ if(r.pairs!==72 || r.one!==56 || r.same7.length!==0 ||
     r.d7first!==14 || r.diffs[0].join(",")!=="14,2,0") throw Error("audit");
 console.log("72 six-deck pairs; 56 one-flip; no same seven-deck.");
 ```
+
+
+## Spectral refinement
+
+The out-Laplacian is L=diag(outdegrees)−A with A the directed adjacency. All 72 six-deck pairs are out-Laplacian cospectral, including all 56 one-flip pairs. Among those 56, eight also have the same spectrum of the skew adjacency A−Aᵀ. One simultaneous witness has plus list (3,0,6,3,5,6,0,5), minus list (2,1,7,2,4,7,1,4), again related by XOR 1. Its directed adjacency trace difference (plus minus minus) first appears at power nine, with value −36. This is a comparison on the fixed template, not a spectral equivalence for all deck twins.
+
+Append the following replay after the earlier code. It compares the first 14 power traces, which determine the characteristic polynomial by Newton's identities. All matrix arithmetic uses exact integers.
+
+```js
+function matrices(seq) {
+ const U=make(seq),n=U.length;
+ const A=U.map((r,i)=>Array.from({length:n},(_,j)=>i===j?0n:BigInt(i<j?r[j]:1-U[j][i])));
+ const S=A.map((row,i)=>row.map((x,j)=>x-A[j][i]));
+ const L=A.map((row,i)=>row.map((x,j)=>i===j?row.reduce((s,v)=>s+v,0n):-x));
+ return [A,S,L];
+}
+function traces(L){
+ const n=L.length, ts=[];let M=L;
+ for(let k=1;k<=n;k++){
+   ts.push(M.reduce((s,row,i)=>s+row[i],0n));
+   M=M.map(row=>Array.from({length:n},(_,j)=>row.reduce((s,x,i)=>s+x*L[i][j],0n)));
+ }
+ return ts;
+}
+
+function spectralAudit() {
+ const d6=deckFun(6), p=new Map(), pairs=[];
+ all([0,3,5,6],s=>{const d=d6(s);if(!p.has(d))p.set(d,[]);p.get(d).push(s.slice());});
+ all([1,2,4,7],s=>{const g=p.get(d6(s));if(g)for(const a of g)pairs.push([a,s.slice()]);});
+ const caches=[new Map(),new Map(),new Map()];
+ function key(s,i){
+   const k=s.join(""), m=caches[i];
+   if(!m.has(k))m.set(k,traces(matrices(s)[i]).join(","));
+   return m.get(k);
+ }
+ const same=[0,0,0], one=[0,0,0];
+ for(const [a,b] of pairs) for(let i=0;i<3;i++) if(key(a,i)===key(b,i)){
+   same[i]++;
+   if([1,2,4].some(j=>a.every((x,k)=>(x^j)===b[k])))one[i]++;
+ }
+ if(same.join(",")!=="8,16,72" || one.join(",")!=="0,8,56") throw Error("spectrum");
+ const a=[3,0,6,3,5,6,0,5], b=a.map(x=>x^1);
+ if(d6(a)!==d6(b)||key(a,1)!==key(b,1)||key(a,2)!==key(b,2)) throw Error("witness");
+ const trA=traces(matrices(a)[0]), trB=traces(matrices(b)[0]);
+ if(trA.findIndex((x,i)=>x!==trB[i])!==8 || trA[8]-trB[8]!==-36n) throw Error("adjacency");
+}
+spectralAudit();
+```
