@@ -49,6 +49,12 @@ where m counts zero multiplicity (zero if absent). This gives an exact, conditio
 
 The theorem is conditional on GRH and does not prove zero cancellation. The arithmetic baseline and the prime-square bias must be subtracted before reading a central ordinate. The recurrence/CRT marks in the line-frame work preserve finite information; here orthogonality of residue marks preserves the actual analytic spectrum at the optimized budget scale.
 
+## One algebraically marked bank also decodes the spectrum
+
+[Euler's one-bank mark](https://app.slack.com/archives/C0CR5PHT4LR/p1797060671596419) gives positive weights w(a) linearly independent over the character-value field K. Charge w(a)(p+1), credit w(a)log p, and use the average of the weights in the baseline. The same proof applies by replacing theta, E, A and W by the respective weighted sums: greedy ratios do not change, and each adjacent knot still differs by O_q(log x) in optimum value. The conditional leading signal is exactly sum_a w(a)U_a(t).
+
+After removing the weighted square bias and multiplying a Fourier coefficient at gamma by −(1/2+i gamma)(3/2+i gamma), the exact result lies in the K-span of the w(a), with its unique a-coordinate delta sum_χ conjugate(χ(a))m_χ(gamma). Therefore a single bank is sufficient even for *reconstruction*, not just yes/no detection, in the exact asymptotic limit. This is algebraic decoding of a coefficient, not a finite-error conditioning guarantee for high or crowded ordinates.
+
 ## Integer optimization replay
 
 The code independently solves 27,378 small knapsacks by integer-product dynamic programming and checks the greedy brackets, including 431 exact prefix knots. It omits primes below 7 in this finite test to isolate the monotone-ratio regime; the proof handles the finite exceptions. The replay checks the discrete optimization step, not the GRH input.
