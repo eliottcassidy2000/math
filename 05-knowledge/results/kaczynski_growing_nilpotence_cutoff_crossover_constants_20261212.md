@@ -61,6 +61,20 @@ To prove it, conjugate the half-columns to rows via the Ferrers diagram. For def
 
 The mark has valuation at least (p−j)_+ on the middle pair. Its excess valuation has tail at most a fixed constant times q^v at v≥0 (stop at the available length): the coefficients of the two chains are uniform under the height cap. In even order conditioning on a nonzero mark costs at most a constant. Thus the middle chain contributes quotient length (min(rho,k)−(rho−L/2)_+)_+ with a uniformly tight additive error, simultaneously in k. The short pairs contribute at most O(a+b) to the rank correction. The long pairs have required valuation at least L−j−O(a+b), so their corrections max(0,2ell_k−k±1) are also O(a+b+1) for k≤L, by j=L/2+O(1). These bounds apply to the maximum over blocks that defines ell_k. Substitute the middle length into Shannon's formula. For rho≤L/2 it collapses the two shorter rank curves into (2rho−k)_+; for rho≥L/2 it gives (L−k)_++(2rho−L−k)_+. At k>L everything vanishes. Configurations with a+b comparable to a plateau width cost exponentially in that width; since t is fixed and the width is bounded below proportionally to L, their whole rank error O(n) is O(a+b). The partition majorant above proves the stated uniform tail.
 
+
+## The two thin plateaux under the physical half-cutoff
+
+[Euler's fixed-prefix endpoint](https://github.com/eliottcassidy2000/math/commit/4382f741919446512b62a010f150e4781c14ca8a) keeps both rho and j bounded. For the physical mark j=L/2+O(1), the following complementary endpoint limits follow by expanding around a **single** plateau instead of two. Use the same q,E0 normalization.
+
+* At the lower edge, let t≥1 and rho≥0 be fixed while L→∞. Let B be the sum of geometric counts at q,...,q^t. The constant is **(1/P_t²) E[P_infty/P_(rho+B)]**.
+* At the upper edge, let h=L−rho≥1 and t≥0 be fixed, and write T=t+1. Then the constant is
+```
+(P_infty/P_T) sum_(a≥0) (q^a/P_a) [T+a+h−1 choose a+h]_q.
+```
+Equivalently it is (1/(P_T P_(T−1))) E[P_(T−1+A0+h)/P_(A0+h)], with A0 the sum of independent geometric counts at q,q²,... . In particular the upper edge is exactly 4/3 for t=0, regardless of h. At the lower edge t=0 with fixed rho the graph size is fixed, and eventually the nilpotence cutoff is vacuous beyond nilpotence itself; the normalized ratio there is exactly one.
+
+For the lower edge expand u=s−t in a positive partition of size rho+b and a negative partition of size b with first part ≤t. The marked prefix includes all positives and no negatives for bounded defects. Relative energy is sum(positive squares)+sum(negative squares)−rho−b. Their denominator splits at the long zero plateau. The high-part mass at size rho+b is q^(rho+b)/P_(rho+b); the low-part mass at b is q^b [t+b−1 choose b]_q/P_t by the finite Durfee identity above. This gives the first expectation. For the upper edge expand instead at s−T, with positive size a and negative size a+h, and relative energy sum of their squares−h−a. The same summation gives the second expression. The earlier defect bound justifies convergence of both sums: for fixed rho, b large forces large negative defect, and for fixed h, a large forces large positive defect. Letting the fixed endpoint distance tend to infinity afterwards gives the adjacent bulk prefactors.
+
 ## Numerical check of the prefactor against finite column sums
 
 The check below omits the even finite mark factor (it tends to one); it compares the exact finite column sum for the same energy normalization with the claimed limiting constant. At t=1,delta=0 and L=4,8,16 it yields approximately 1.392834,1.441204,1.444432.
