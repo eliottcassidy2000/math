@@ -33,6 +33,13 @@ At fixed total expected reversal count Lambda, Jensen's inequality on the second
 
 In particular high whole-arm immunity and near-uniform deficit conditional on available capacities cannot both be forced by such independent rare reversals. Global random reversal of the whole source cycle is a different, correlated policy, not included in this frontier. This is a law for the decagon transfer model, not prime-gap behavior.
 
+
+## Correlation helps at perfect immunity, but cannot make the deficit uniform
+
+Suppose now that the directions may be correlated arbitrarily, but the policy must be immune for every realized bank. Condition on a capacity vector with all three edges occupied. The supported arrows have indegree at most one at each destination. Since all three edges occur, the support consists of one direction on each edge and must be one of the two cycles. If all three capacities are even, either orientation gives deficit zero, hence conditional TV is 3/4. Otherwise the (even total) capacity parity has two odd entries, and the two cycles give distinct deficits: they differ by the XOR of those two edge vectors. The best conditional TV is then 1/2, attained by choosing the two cycles with equal probability. This proves a sharp correlated lower bound, not merely the independent rare-noise statement.
+
+For iid edges of fixed positive probabilities and even m tending to infinity, monochromatic or missing-edge banks have vanishing probability; the parity of the three capacities is asymptotically uniform on its four even-total states (the three nonconstant Fourier coefficients are powers of numbers strictly between −1 and 1). Thus the best asymptotic TV at *perfect* whole-arm immunity among arbitrary correlated orientation policies is **9/16**, attained by one global fair choice of forward or reverse cycle. The independent Poisson frontier above instead starts at 3/4 when Lambda=0.
+
 ## Exact finite check of the exponential generating function
 
 The replay compares the coefficient expansion with independently enumerated directed count vectors and exact multinomial weights, including unequal and zero arrow probabilities.
