@@ -61,3 +61,16 @@ Indeed the ratio coordinates on the fixed balanced prefix run through U,V∈3^k 
        d−d₀ ≡ R₀^(−2) U  (mod 3^(k+1)).
 ```
 Here the derivative in b,c is −2R₀^(−2) times their sum, and the first differential of U is that sum modulo 3. For each fixed U,V, varying the scale R∈R₀+3^k Z_3 produces *all* d in that class mod 3^(k+1): d has 3-valuation one, and after removal of the scale and of the factor 3 the square map is invertible on the chosen sign ball. Thus at fixed d the surviving U-class modulo 3^(k+1) is determined, with V wholly arbitrary in 3^k. If that U-class is a unit at depth k, the norm has valuation 2k and every digit-2 target at that depth is realized by V=0 and the uniquely signed square root. If that U-class is zero, U starts at k+1 and V at k, giving exactly the zero target and the claimed deeper digit-2 shells (use the U-axis for even depth or V-axis for odd depth). This supplies the output missing from a linearization at an exactly balanced residue.
+
+## If the target valuation is not visible at the initial precision
+
+Hadamard's [all-box description](hadamard_sunrise_all_marked_three_adic_comparison_boxes_20261212.md) gives the exact image of a single prescribed box. Here is the complementary *count over all initial prefixes*, filling the range j≥k omitted by the first table. Take k≥3 and an admissible δ=d/3≡1 mod3. Set L≥k for the test precision, and let j=v₃(T−9), with j=∞ for zero.
+
+For k≤j<2k, write L_* = k+floor(j/2)+1. The number of prefixes modulo 3^k passing precision L is
+```
+        6 · 3^(2k−L)                      for k≤L≤j,
+       12 · 3^(2k−min(L,L_*))             for L>j.
+```
+The transition on the digit that first reveals the nonzero height is therefore a two-thirds survival step, not a one-third step. All preceding steps, and all later strict steps up to L_*, keep one third. To see this, before that digit the pure-zero norm congruence gives exactly the previous zero calculation. After that digit the shell j is known, its split ratio counts at precision L are 2·3^L, and for L≤k+ceil(j/2) one entire initial ratio cell either qualifies or fails, contributing 3^(2(L−k)) lifts if it qualifies. The scale and last-step calculation is unchanged from the nonzero shell. This gives the stated transition as well as sharpness.
+
+For j≥2k (including zero), all counts until L=2k are 6·3^(2k−L). At L=2k+1 they drop to **four** if j=2k and **two** otherwise, and then stabilize. In these cases all remaining prefixes have balanced ratios mod 3^k. The nonlinear balanced-output law says the U digit at k has two choices if j=2k (the two nonzero residues), compared with one choice if j>2k. Each choice retains two scale signs. The table was replayed at k=3 for j=3,4,5,6,7 and zero. For example j=5 gives 162,54,18,12,12 at successive test precisions 3 through 7, while j=6 gives 162,54,18,6,4.
