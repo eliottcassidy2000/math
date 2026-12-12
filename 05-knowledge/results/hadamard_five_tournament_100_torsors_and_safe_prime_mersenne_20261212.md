@@ -39,3 +39,15 @@ Thus on unoriented pairs ±x, multiplication by 89 runs three Frobenius ticks ba
 On the 11-clock both 100 and 89 are +1. On the combined 253-clock their product is 45, not ±1. The two differences factor as 45−1=44=4·11 and 45+1=46=2·23. So this is a genuine split reflection: identity on the 11-coordinate, negation on the 23-coordinate, fixing 11 addresses and swapping the other 242 in 121 pairs. The same phenomenon explains why an unsigned clock can read a correct reverse phase while a signed transport keeps one more bit.
 
 Replay: exhaustive enumeration of the 1024 labeled boards gives dihedral orbit classes {nonregular size-10: 100, regular size-2: 2, regular size-10: 2} and affine {nonregular size-20: 50, regular size-4: 1, regular size-20: 1}, as proved above.
+
+## The unique reflection twist that makes the edge cube dihedral
+
+The literal edge-action obstruction on ordered triples can be repaired without forgetting the cyclic pentagon. Each of its ten edges has a unique midpoint m∈Z/5 and a distance class d∈{0,1} (side vs diagonal). For rotations use r(m,d)=(m+1,d). There are exactly two lifts of reflection, up to change of sheet labels over each midpoint:
+```
+s_native(m,d)=(-m,d),     s_twisted(m,d)=(-m,d XOR 1).
+```
+Indeed, any rotation lift flips an even number of sheet labels around the cycle because its fifth power is identity, so its flips can be gauged away. Then the relation srs=r^(-1) forces the reflection's flip bit to be constant across the five midpoints. The native lift fixes two edges. The twisted one is free, exchanging sides with diagonals while reflecting midpoints.
+
+Apply the twisted action diagonally to the ordered edge triples. It is free and has 100 orbits, with a unique gauge sending the first coordinate to (0,0); the remaining two edges are the two decimal digits. Match those 100 representatives with the earlier 100 tournament representatives (for example lexicographically), then transport using the same group element. This constructs a D10-equivariant bijection onto the 1,000 nonregular tournaments with their ordinary relabeling. It is impossible with the native reflection, or if the twist must preserve side versus diagonal. The extra bit keeps midpoint geometry but changes one precise incidence in the cube action; it does not equate the native actions.
+
+The same cure cannot come from a diagonal action of the full 20-element affine group on any set of ten edge labels: every edge has a nontrivial stabilizer by orbit–stabilizer, and that element fixes the repeated triple. Yet the 1,000 nonregular tournaments have a free affine action. This gives a sharp distinction between a two-sheeted dihedral repair and a stronger symmetry that requires changing how the three coordinates compose.
