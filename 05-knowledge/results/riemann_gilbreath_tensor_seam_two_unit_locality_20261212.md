@@ -78,3 +78,15 @@ function dummystraight(L,axes,n){
 const r=[[test([1,1]),test([1,2]),test([1,1,1])],[test([1,1],1),test([1,1,1],1)]];
 if(JSON.stringify(r)!==JSON.stringify([[[4,1],[20,2],[24,3]],[[25,1],[105,3]]]))throw Error("census");
 ```
+
+## The next window: a nonlocal minimum at L+3 needs a seam-parallel excursion
+
+An [independent proof of the L+2 cutoff](https://github.com/eliottcassidy2000/math/commit/d48999f60c45a03777061db64640e0fed03561e1) appeared alongside this argument. There is a further restriction one step later: **if the minimum is at most L+3 and there is a nonlocal minimum, it uses a nonlocal J-parallel tile.** In particular, a closed excursion confined to a single seam position cannot be the first failure of locality.
+
+Indeed the charge budget now permits at most six transverse tiles. If there are no exterior J-parallel tiles, work in a seam position containing nonlocal tiles. All exterior point degrees there are even. An exterior point of multiplicity at least four is impossible: choose four lines through it. Each needs at least one additional exterior point cancelled, with no other line through the common point able to supply that cancellation. Any line not through the common point can hit at most one of the four away from that point. Two points in different directions from the common point differ in two coordinates and cannot lie on one coordinate line. With at most six lines total, there are too few such partners.
+
+Thus the exterior point degrees are two, and every line has intersection degree at least two. A triangle is impossible; a 4-cycle gives the same shortening trade as above, regardless of other intersections. A 5-cycle is also impossible: the cycle in the word grid would use each of its directions at least twice and no two successive directions could coincide. With five steps that would require multiplicities 3 and 2, which cannot alternate cyclically. With at most six vertices, the intersection graph must therefore be a single 6-cycle, and each of its lines has exactly two exterior points.
+
+But a line with exactly two exterior points varies between the two nonbackground symbols, so both exterior points have identical nonbackground coordinate support. The entire 6-cycle has the same support. In that support there are at most two directions in which changing a nonbackground coordinate to its background value enters the union of arms: with an unused nonbackground coordinate, only that coordinate can work; otherwise exactly two private blocks must be occupied, and a qualifying coordinate must be the sole occupied coordinate in one of them. So the exterior cycle lies in a product of at most two **binary** coordinates, with at most four possible points. It cannot be a 6-cycle.
+
+The remaining L+3 problem genuinely couples different seam positions. The argument does not settle it. For the Pascal comparison board, the subsequent [top-block retraction theorem](https://github.com/eliottcassidy2000/math/commit/318547e18feb09205f1be1b4d51f98f6244d9934) transfers all these pure-block conclusions to top-block boundaries there: the separate issue of lower-row excursions has been ruled out by that retraction.
