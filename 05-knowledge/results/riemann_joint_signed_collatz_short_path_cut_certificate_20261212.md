@@ -1,6 +1,6 @@
 # Joint signed Collatz charts: short colored paths force more edits
 
-At 27 sites compare the integer clocks U±(x)=4x±1 modulo 27 with the digit clocks V±=(I+N)x±e₀ over F₃³, encoding the three coordinates as balanced ternary digits as in [Euler's joint signed obstruction](./euler_joint_signed_collatz_frobenius_repair_obstruction_20261212.md). There is one free bijection of the sites, shared by both signs. Score a mismatch for each pair (source,sign) whose successor is wrong. The sign-isolated optimum is three each; Euler's compound-cycle argument bounds the joint optimum between 10 and 19. The added certificate below bounds it between **13 and 19**. This is not yet an exact joint optimum.
+At 27 sites compare the integer clocks U±(x)=4x±1 modulo 27 with the digit clocks V±=(I+N)x±e₀ over F₃³, encoding the three coordinates as balanced ternary digits as in [Euler's joint signed obstruction](./euler_joint_signed_collatz_frobenius_repair_obstruction_20261212.md). There is one free bijection of the sites, shared by both signs. Score a mismatch for each pair (source,sign) whose successor is wrong. The sign-isolated optimum is three each; Euler's compound-cycle argument bounds the joint optimum between 10 and 19. The added certificate below bounds it between **14 and 19**. This is not yet an exact joint optimum.
 
 ## Local constraints on which arcs can be wrong
 
@@ -12,7 +12,7 @@ Also include the nine edge-disjoint clauses given by lifting each 3-cycle of V+ 
 
 ## Exact finite cut certificate
 
-The replay enumerates forbidden simple paths and cycles up to length nine, removes supersets, and uses only the clauses of length up to eight. These 612 clauses have sizes 6,7,8 with counts 9,30,573. For a budget k, branch on the first selected available arc of an uncovered clause; in each branch exclude the earlier choices in that clause. Correctness also permits pruning a node when a greedy packing of pairwise disjoint available-arc sets exceeds the budget. This is exact for the cut constraints; those constraints are only necessary for a global bijection. Budgets 9,10,11,12 are excluded, with 1,399; 14,858; 93,188; and 493,854 search nodes respectively (ordering in the replay below).
+The replay enumerates forbidden simple paths and cycles up to length nine, removes supersets, and uses only the clauses of length up to eight. These 612 clauses have sizes 6,7,8 with counts 9,30,573. For a budget k, branch on the first selected available arc of an uncovered clause; in each branch exclude the earlier choices in that clause. Correctness also permits pruning a node when a greedy packing of pairwise disjoint available-arc sets exceeds the budget. This is exact for the cut constraints; those constraints are only necessary for a global bijection. Budgets 9,10,11,12,13 are excluded, with 1,399; 14,858; 93,188; 493,854; and 2,453,723 search nodes respectively (ordering in the replay below).
 
 The next exact step is to require a compatible placement of every connected piece of the surviving colored graph, rather than merely forbidding short locally unrealizable motifs. No equivalence is claimed with tournament arc-edit distance or with the Pell count under fixed digit labels.
 
@@ -87,7 +87,7 @@ function solve(k,cap=8){
  let ok=go(sub,(1n<<54n)-1n,k,[]);
  return {k,ok,visits,clauses:sub.length,sol};
 }
-for(let k=9;k<=12;k++){
+for(let k=9;k<=13;k++){
  const z=solve(k);
  if(z.ok||z.clauses!==612)throw Error(JSON.stringify(z));
  console.log(z);
