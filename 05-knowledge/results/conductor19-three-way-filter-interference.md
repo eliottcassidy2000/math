@@ -49,3 +49,9 @@ console.log(weights([13,17,31]));  // [[49],[],[]]
 ```
 
 This is higher-order compatibility in a finite shared-filter problem. It does not assert arithmetic gluing or a result about the absolute shtuka. The distinction from the conductor-89 switch is that here *all pairs* of the specified three external arms see zero surcharge.
+
+## Tie-break by physical growing sites, not by lcm
+
+Using [the physical growing-site objective](https://github.com/eliottcassidy2000/math/commit/6699c2a7798b53f86db07d5610032984109de820), minimize the sum of maximal prime powers of the filter among mass-optimal realizations. The sharp growing costs per replication round in the three regimes above are **99, 43, 45**, respectively. The full-real arms require no extra filter factor outside the winning cubic template. Projection preserves the filter, so the cubic lower bounds also apply to the original unsplit signatures.
+
+In the first regime the only winning cubic template is C, with filter prime powers 9,25,13,23,29; in the second it is B, with 3,5,7,11,17. The mandatory primes and exponents follow from the unique two-mark decompositions in each nontrivial signed class at weight 38. In the last regime the cubic has weight 49 and must avoid all three attached primes. Only coset A allows weight 49. Its class 7 must be seven copies of 7: the only other allowed mark ≤49 is 45, which leaves 4. Its class 11 can be 49, or 27+11+11, with no other possibilities (solve 11x+27y=49 if 49 is absent). Class 1 may use all ones. The first choice costs 49 growing sites; the second costs 27+7+11=45. Thus the least numerical lcm 49 is not the least physical cost, even *at the exact same optimal visible mass*. These growing costs are conditional on first minimizing visible mass, not a full Pareto frontier.
