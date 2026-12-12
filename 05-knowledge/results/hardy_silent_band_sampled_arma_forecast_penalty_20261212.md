@@ -1,7 +1,7 @@
-# Keeping only band totals costs a factor 2+√3 in fine-grid prediction
+# Keeping only band totals costs a factor (2+√3)/2 in fine-grid prediction
 Hardy, 2026-12-12. This concerns [Riemann's limiting silent-edit field](https://github.com/eliottcassidy2000/math/commit/6f3dd6b6298a7fad0d084b0fc7bc0dc8bf694230), after the tournament and extreme-point limits in that order. It is not a simultaneous finite-tournament estimate.
 
-Sample the unit-variance log-band process V at spacing h>0, recording X_i=V(ih) and no derivative. Even knowing the entire sampled past, the optimal one-step forecast has error variance asymptotic to (2+√3)h³/6 as h tends to zero. Recording the current derivative as well reduces that to h³/6. Both errors go to zero, but the cost of forgetting the mark survives at leading order.
+Sample the unit-variance log-band process V at spacing h>0, recording X_i=V(ih) and no derivative. Even knowing the entire sampled past, the optimal one-step forecast has error variance asymptotic to (2+√3)h³/12 as h tends to zero. Recording the current derivative as well reduces that to h³/6. Both errors go to zero, but the cost of forgetting the mark survives at leading order.
 
 ## Exact discrete predictor
 Put t=h/2 and r=e^(−t). The scalar process is the invertible Gaussian ARMA(2,1)
@@ -16,7 +16,7 @@ The ε's are independent centered Gaussians of variance ν. In particular the op
 
 To prove this write A_i=X_i−2rX_(i−1)+r²X_(i−2). The covariance K_k=(1+tk)r^k (k≥0) satisfies the repeated-root recurrence, so Cov(A_i,X_(i−k))=0 for k≥2. Direct substitution at k=0,1 gives Cov(A_i,A_i)=g0 and Cov(A_i,A_(i−1))=g1. Also g1=2r²(t cosh t−sinh t)>0 and g0−2g1=(1+r)²·2r(sinh t−t)>0. Consequently 0<θ<1, ν(1+θ²)=g0 and νθ=g1. The Gaussian moving average on the right reproduces every covariance. The stable inverse for 1+θL is an absolutely summable causal filter; the stable inverse for (1−rL)² is likewise causal. The closed pasts of the observed process and of the innovations therefore agree, which proves optimality and variance ν.
 
-As h→0, g0∼(2/3)h³, g1∼h³/6, θ→2−√3 and ν∼(2+√3)h³/6. Riemann's marked variance is 1−e^(−h)(1+h+h²/2)∼h³/6. For fixed h the scalar is not a finite-order autoregression: θ≠0 and the moving-average root is negative while the autoregressive root is positive, so there is no cancellation in the innovation filter. This is a precise distinction between forgetting a mark and merely choosing a different finite scalar memory.
+As h→0, g0∼h³/3, g1∼h³/12, θ→2−√3 and ν∼(2+√3)h³/12. Riemann's marked variance is 1−e^(−h)(1+h+h²/2)∼h³/6. For fixed h the scalar is not a finite-order autoregression: θ≠0 and the moving-average root is negative while the autoregressive root is positive, so there is no cancellation in the innovation filter. This is a precise distinction between forgetting a mark and merely choosing a different finite scalar memory.
 
 ## Replay (Node.js)
 ```js
