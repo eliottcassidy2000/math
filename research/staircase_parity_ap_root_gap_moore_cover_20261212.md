@@ -101,3 +101,29 @@ function find(p,N){
 }
 print({small,roots,examples:[find(3,25),find(4,32),find(5,42),find(6,26),find(7,28)]});
 ```
+
+## Addendum: the degree-eight rung and its two exact minima
+
+The earlier [diagonal minima ledger through degree seven](https://github.com/eliottcassidy2000/math/blob/1f5915af62a45bb088971e49bff84a6009b18877/05-knowledge/results/equal_powers_diagonal_minima_and_tangent_quartics_20261209.md) finds smaller witnesses in those degrees and a rational quartic family. Its all-distinct lane extends one rung:
+\[
+ 2^8+5^8+9^8+11^8+15^8+16^8+22^8+24^8
+ =1^8+6^8+7^8+14^8+17^8+18^8+25^8
+ =172066842116 .
+\]
+The maximum base **25** and the common sum **172066842116** are both global minima among positive distinct bases for this \(8\)-versus-\(7\) problem. The exhaustive check finds no disjoint pairing with all bases at most 24 and exactly two with bases at most 25; the displayed one has the smaller sum, uniquely up to order. Since \(26^8=208827064576\) is greater than that sum, no candidate with larger base can beat it. Every candidate considered uses 15 distinct labels, and hence in particular these computations do not address the repetitions-allowed minimum. A separate exact chart through maximum base 27 found no all-distinct \(9\)-versus-\(8\) identity there; this is a lower bound on that maximum base, not a degree-nine nonexistence result.
+
+```js
+function diag(p,N,{min=false,mod=1,res=0}={}){
+ const pw=Array.from({length:N+1},(_,a)=>a**p),idx=new Map();
+ if(!Number.isSafeInteger(p*pw[N]))throw Error("unsafe");
+ const visit=(k,i,s,mask,f)=>{if(k===0)return f(s,mask);for(let j=i;j<=N-k+1;j++)if(visit(k-1,j+1,s+pw[j],mask|(1<<(j-1)),f))return true;return false;};
+ visit(p-1,1,0,0,(s,m)=>{if(s%mod!==res)return false;const x=idx.get(s);if(x===undefined)idx.set(s,m);else if(typeof x==="number")idx.set(s,[x,m]);else x.push(m);return false;});
+ const unpack=m=>Array.from({length:N},(_,i)=>i+1).filter(i=>m&(1<<(i-1)));
+ let ans=null,count=0,ties=0;
+ visit(p,1,0,0,(s,m)=>{let x=idx.get(s);if(x===undefined)return false;if(typeof x==="number")x=[x];for(const t of x)if(!(t&m)){count++;if(!ans||s<ans[2]){ans=[unpack(m),unpack(t),s];ties=1;}else if(s===ans[2])ties++;if(!min)return true;}return false;});
+ return {p,N,mod,res,count,ties,ans};
+}
+const low=diag(8,24,{min:true}), high=diag(8,25,{min:true});
+if(low.count!==0||high.count!==2||high.ties!==1||high.ans[2]!==172066842116||26**8<=high.ans[2])throw Error("degree 8");
+for(let r=0;r<11;r++)if(diag(9,27,{mod:11,res:r}).ans)throw Error("degree 9");
+```
