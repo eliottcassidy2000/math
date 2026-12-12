@@ -1,0 +1,25 @@
+# Fold probes on tournaments: parity removes the cut ambiguity
+
+The starting point is the [binary fold and closed-word classification](https://github.com/eliottcassidy2000/math/blob/5bb1225e137b17bb07bddd803782b6727d146cf4/05-knowledge/results/tournament_folds_closed_word_binary_two_point_fibers.md). We retain labels, use a fixed uniform diagonal convention, and allow the mirror J to be any involution of the labels. An open probe reads one designated off-diagonal entry. The same folded and closed data as in that theorem are assumed.
+
+## Exact tournament criterion
+
+A nontrivial tournament mate reverses a complete directed cut S|T into mirror-stable regular blocks. Regular tournaments have odd order, since their common outdegree is (m-1)/2. A uniform diagonal adds the same constant everywhere and does not change that criterion. Thus n must be even and each shore must contain an odd number of fixed points of J; all other J-orbits contribute two vertices. Conversely, **every** mirror-stable partition into two odd shores is realized by an ambiguous pair: take any regular tournament on each shore (e.g. the cyclic tournament whose forward differences are 1 through (m-1)/2), then direct the cross arcs uniformly. Consequently the full observations determine every labeled tournament for the ordinary order reversal, at every n: it has no fixed points at even n, and at odd n two odd shores cannot partition n.
+
+One can sharpen the shape description. Each regular tournament is strongly connected: a nontrivial one-way cut would give a source shore of size s and sink shore of size t, with average outdegrees (s-1)/2+t and (t-1)/2 respectively, differing by (s+t)/2. Hence in the exceptional case the two shores are exactly the two strongly connected components. Any tournament with one or at least three strong components is rigid for this observation even under a general mirror.
+
+## Optimal predetermined probes
+
+Make a graph on J-orbits, adding an edge when a prescribed probe compares labels in those orbits. A cut is invisible to the bank exactly if its two shores are unions of connected components of this probe graph.
+
+* Unrestricted binary boards: every nontrivial orbit cut can occur, even if loops are forbidden, by taking zero blocks. Therefore the bank must connect all m orbits, and m-1 probes are necessary and sufficient (m is positive).
+* Tournaments, even n: an invisible admissible cut exists precisely if one connected component contains an odd number of mirror-fixed labels. Such a component is itself a valid shore, and its complement is odd because the total number f of fixed labels is even. Conversely, a union of even components is even. Thus the exact criterion is even fixed-label count in every component. Pair the f fixed labels and probe one arc per pair, using f/2 probes. Fewer probes cannot work: at least one fixed label is then untouched and forms an odd singleton component. This is independent of the number of transposed pairs.
+* Tournaments, odd n: no probes are needed. With adaptive probes the necessary-and-sufficient worst-case count in either class is one if that class admits any ambiguous pair, zero otherwise.
+
+The one-copy case is demonstrably different. The two folds and first-copy closures cannot detect a uniform cut reversal even with nonregular induced blocks: with the paper's constant-line projection, its difference is a skew gradient with zero diagonal blocks, and mirror stability preserves the folds. Thus for tournaments **every** nontrivial mirror-orbit cut yields an ambiguity at one copy, by taking transitive shores if desired. In particular, even for ordinary reversal one-copy reconstruction requires at least m-1 predetermined probes; full closed information requires none. This lower bound does not assume that all one-copy fibers have size two.
+
+## Chan–Pak counts need no probe, even in the exceptional case
+
+Restrict to any named subset U. Every spanning directed path splits into its contiguous paths in S∩U and T∩U, in that order or the reverse according to the cut direction. Keep the two internal words, swap their concatenation, and use the complete reversed cut. This is a bijection and preserves the vertex set. The empty shore is harmless. Likewise every directed cycle is internal to one shore; hence all cycle packings, with individual lengths and vertex sets marked, stay fixed. For ordered q-slot covers preserve each slot's vertex set and apply the same swap in each slot. These bijections still work after arbitrary independent blow-ups at the named vertices with the same internal replacement at each vertex in both boards: the two expanded shores still form a complete cut.
+
+So all induced Hamiltonian counts, all q-slot counts with named slot supports, and all marked blow-up readings descend to the original observation before any open bit is read. Full reconstruction and reconstruction of the Chan–Pak observable have distinct information budgets. This does not prove spectrum coverage or preserve directed endpoint constraints across the cut.
