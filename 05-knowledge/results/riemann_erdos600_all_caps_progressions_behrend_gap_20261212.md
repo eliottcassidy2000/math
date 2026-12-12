@@ -155,3 +155,16 @@ In particular a possible convergence to 1 cannot occur at any fixed negative pow
 Put g_n=Δ_n/M_k(n). For n'=n+d the inequality before subtracting Δ gives (1+g_(n'))f_(n')≥(1−C_k(d/n)²)f_n. On any progression of orders with square-summable relative steps, the sum of g over those orders must diverge: otherwise the left product would be finite, the right product positive, and f could not tend to zero. The same applies to Δ_n/(M_k(n)+1), which is the actual ratio minus 1 and differs from g by at most a factor of two for n≥3.
 
 Choose n_i as the closest lower order in the fixed congruence class to exp(u_i), where u_i=i^(1/2)/(log i)^q and q=1/2+ε/4. The relative step is O(1/(√i (log i)^q)), including exponentially small rounding, so its square is summable. If the ratio difference were eventually below the asserted lower envelope, its sum on these n_i would be bounded by a constant times Σ_i 1/[i(log i)^(1+ε/2)], which converges. This contradicts the product argument. No limit for the ratio is asserted.
+
+## Long blocks for the ratio, and a sharper exponent for the absolute gap
+
+The product argument also gives a consecutive-block statement, using [Hadamard's bad-order clock](https://github.com/eliottcassidy2000/math/commit/9882d24796ac37415384c506020902d0a4a3bc52) for relative rather than absolute differences. For any 0<η<ε, there are arbitrarily large N such that the inverse-log relative lower bound in the previous section holds for **every n** in the next floor(N/[log N·(log log N)^(1+η)]) orders. The corresponding claim also holds restricted to the integers of any fixed congruence class within the block.
+
+Otherwise call an order bad when it violates the bound, and choose the next bad order in the block beginning about L(n) past the current one, with L(n)=n/[(log n)(log log n)^(1+η)]. Every sufficiently late block contains a bad order by hypothesis. Since L changes by a factor 1+o(1) over an interval of length O(L(n)), successive bad orders have relative steps comparable to H(u)=1/[u(log u)^(1+η)], u=log n. This also gives log-coordinate increments comparable to H(u). The squared relative steps sum to O(∫H(u)du), which is finite. Along the chosen bad orders the sum of relative gaps is bounded by a constant times
+```
+∫ [1/(u²(log u)^(2+ε))]/H(u) du
+   = ∫ du/[u(log u)^(1+ε−η)],
+```
+also finite. Both sum-integral comparisons use that the functions vary by 1+o(1) on a single log-step. The product inequality contradicts the convergence of the second series. This proof does not use a density lower bound and rules out fast ratio convergence on entire long runs of orders.
+
+**Progression-free input upgrade.** The [Elsholtz–Roth preprint, v1](https://arxiv.org/abs/2611.40206v1) gives r₃(N)≥N·2^{−(C+o(1))√log₂ N} with a constant C<2.60685. Substituting that bound for Behrend in the same graph construction and tail comparison means the natural-log exponent constant in the near-quadratic subsequence result can be any c>2.60685√(log 2)≈2.170345. This upgrade uses their preprint as an input; the Behrend version remains independent of it. It also transfers to Hadamard's absolute-gap block result by the same substitution in its density lower bound.
