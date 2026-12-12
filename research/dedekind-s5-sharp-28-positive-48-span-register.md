@@ -16,6 +16,14 @@ at all sufficiently large good rational primes P (all the displayed weights are 
 
 Any positive certificate expressing a positive multiple of reg as part of a nonnegative combination on the residual side must cover every irreducible in the tested characters. This gives a sharp lower bound here. From the complete table, below cost 28 the exterior-square six-dimensional constituent can first occur at indices 20 (two types) or 24. At index 20 with C6, the missing sign and the second five-dimensional constituent cost at least 2+6; neither orbit of cost below 8 supplies both. The other index-20 carrier of the six misses the sign twist of the standard four, which by itself needs 10 more labels. Index 24 also misses this four. This proves the minimum; the replay also finds a unique optimal profile set.
 
+## Same 28 labels, half the prime knots
+
+Subtract two from the fixed-label count. The new nonnegative weights are (26,0,2,2,0,0,1), so exactly the odd permutations are omitted, and the baseline is P. Write A=ζ_(L^A5), B=ζ_(L^F20), C=ζ_(L^C6), and Z=ABC/ζ². There is no hidden holomorphy assumption: at any point with 1/2<Re(s)<1, write ν for zero multiplicities of Dedekind zetas. The positive identity yields
+
+`6(ν_A+ν_B+ν_C) ≥ 4ν_A+6ν_B+6ν_C ≥ ν_L+12ν_ζ.`
+
+Thus ν_Z≥ν_L/6≥0: no poles in that strip, and every zero of ζ_L there gives a zero of Z. Z has a simple pole at 1. The same Landau argument for the one-sided bound on its nonnegative weighted Chebyshev sum now applies at the positive-weight knots only. Conversely RH for ζ_L implies all four zetas in the quotient have no off-line zeros, by Aramata–Brauer, and the corresponding explicit-formula estimates give the bound. This is the maximal uniform subtraction preserving nonnegative prime weights; it is not a lower bound for arbitrary sparse knot rules. The omitted primes are exactly the nonsplit primes of the quadratic sign field (asymptotic density 1/2).
+
 ## Tested-span certificate
 
 The rational identity is
