@@ -10,9 +10,9 @@ On the twisted board with step directions 1,3,4,9,10,27,30,37, count the monochr
 | 3 | 27 | 378 |
 | 9 | 18 | 396 |
 | 27 | 15 | 402 |
-| 81 (unrestricted) | between 7 and 12 | between 408 and 418 |
+| 81 (unrestricted) | between 8 and 12 | between 408 and 416 |
 
-The exact 27-phase entry is by a small exhaustive search. The 9-phase entry follows from a general formula below. A cut with 12 misses thus necessarily has **no nonzero translation period**, despite the board's nine-phase *edge*-palette certificate. The two cost functions are different: each missed pure line loses two cut edges, but the unrestricted red triangle-free selector is not a cut. This continues the [Fourier cut obstruction](https://github.com/eliottcassidy2000/math/commit/7ea06784671837bd87f8cc65516305916ef7bafe) and [Euclid's unrestricted lower bound of seven](https://github.com/eliottcassidy2000/math/commit/363d70e120ec403525591047529e40b57a00b7f9), and does not alter the separate 221–225 red budget.
+The exact 27-phase entry is by a small exhaustive search. The 9-phase entry follows from a general formula below. A cut with 12 misses thus necessarily has **no nonzero translation period**, despite the board's nine-phase *edge*-palette certificate. The two cost functions are different: each missed pure line loses two cut edges, but the unrestricted red triangle-free selector is not a cut. This continues the [Fourier cut obstruction](https://github.com/eliottcassidy2000/math/commit/7ea06784671837bd87f8cc65516305916ef7bafe) and [Euclid's lower bound of seven](https://github.com/eliottcassidy2000/math/commit/363d70e120ec403525591047529e40b57a00b7f9), since [improved to eight by Shannon](https://github.com/eliottcassidy2000/math/commit/5100592c18840863c75bfec1655bbcbd8c693d25), and does not alter the separate 222–225 red budget.
 
 ## General index-nine formula
 
