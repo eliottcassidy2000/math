@@ -70,3 +70,43 @@ for(let k=0;k<=5;k++){
  a=lift(a);b=lift(b);
 }
 ```
+
+
+## Mixed triangle–tetrahedron shells
+
+The same pair exists at every order n≥16, not just even n: use a single tetrahedral step if the order is odd. Use the strong four-vertex template obtained from the directed cycle H→B→C→D→H by adding H→C and B→D, then substitute the entire old board for H. Either template can be used at any depth. The deck argument is unchanged. For the out-Laplacian the new diagonal shift inside H is sI where s is the number of new guards beaten by H, and the invariant constant-on-H subspace and quotient argument replace z−1 by z−s. Strong connectivity follows from the template, and the nonzero seven-deck gap persists.
+
+In fact for any word in the two types of shell, the first skew trace gap is exactly 20480(n−14) at power 10, independent of the shell word. The first adjacency gap still equals −36 at power 9. Here is the leading-term transfer proving it. For any shell with g singleton guards, let D(t) be their skew pencil, v∈{−1,+1}^g the old-to-new signs and w their all-ones vector. The same Schur formula gives
+```
+p' = det(D) p + det(D) (vᵀD⁻¹v)c.
+```
+The coefficient of p is monic of degree g, the coefficient of c has leading term g·t^(g−1). For the marked polynomial c', put α=vᵀD⁻¹v, γ=wᵀD⁻¹w, ε=wᵀD⁻¹v, η=vᵀD⁻¹w. Expanding the all-ones resolvent in the previous section by the rank-one inverse formula gives
+```
+c' = det(D)·γ·p + det(D)·(1+γα+η−ε−εη)·c.
+```
+The p coefficient has degree g−1, the c coefficient is monic of degree g; this also follows from D⁻¹=t⁻¹I+O(t⁻²). Thus the leading c gap coefficient stays −2048 while its degree increases by g. The p gap starts one degree lower after the first shell, and its leading coefficient increases by −2048g at each shell. This proves the word-independent formula. No equality of the full skew spectra after a nonempty shell is claimed.
+
+An exact check for mixed words, to append to the earlier replay:
+
+```js
+function tetra(A) {
+ const n=A.length,B=A.map(row=>row.concat([1n,1n,0n]));
+ B.push(Array(n).fill(0n).concat([0n,1n,1n]));
+ B.push(Array(n).fill(0n).concat([0n,0n,1n]));
+ B.push(Array(n).fill(1n).concat([0n,0n,0n]));
+ return B;
+}
+for(let d=1;d<=3;d++) for(let bits=0;bits<1<<d;bits++){
+ let A=base(word),B=base(word.map(x=>x^1));
+ for(let i=0;i<d;i++){
+  const F=(bits>>i&1)?tetra:lift;
+  A=F(A); B=F(B);
+ }
+ const P=modes(A).map(traces),Q=modes(B).map(traces);
+ const dt=P.map((v,i)=>v.map((x,j)=>x-Q[i][j]));
+ if(dt[0].findIndex(v=>v!==0n)!==8 || dt[0][8]!==-36n ||
+    dt[1].findIndex(v=>v!==0n)!==9 ||
+    dt[1][9]!==20480n*BigInt(A.length-14)||dt[2].some(v=>v!==0n))
+    throw Error("mixed shell");
+}
+```
