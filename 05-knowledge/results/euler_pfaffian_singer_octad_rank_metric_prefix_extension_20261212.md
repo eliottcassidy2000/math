@@ -40,3 +40,67 @@ for(let m=0;m<64;m++){
 }
 console.log("64 folded subsets and quadratic Pfaffian checked");
 ```
+
+## Sharpening: even 11 cannot retain this bank, for any nested flag
+
+Let T be the span of the three nested prefix volumes, and W the original eight-word span. Three additional Gaussian words could span those targets modulo W only if each of the three belongs to W+T. We can test *all possible flags at once*, rather than enumerating their bases.
+
+An element of W+T with constant one first chooses an old odd combination w. There are 64 possibilities for its degree-two b, and choosing the other representative with that b only changes degree eight. Its new bivector has to be b+u, where u is zero or a decomposable two-vector. Put D4,D6 equal to the grade-four and grade-six components of Exp(b)+w. Since Exp(u)=1+u, the extra grade-four and grade-six footprints are respectively D4+u wedge b and D6+u wedge b^[2]. To belong to the prefix span these must be zero or decomposable of the specified grades. Their nonzero supports must be nested and, when u is nonzero, contain the support of u. This tests a necessary condition without imposing any grade-eight constraint.
+
+The exact replay checks the 64 old combinations against all 10795 nonzero decomposable two-vectors and against zero. For u=0 it finds **no** nontrivial four- or six-volume footprint. For u nonzero all 10795 survivors have b=0 and both higher footprints zero; these are just the simple two-volume additions. Thus no chart in W+T contributes the required quotient directions for the four- or six-prefix volumes. Consequently any shared bank retaining the literal Singer eight has **at least 12** charts, for every nested flag. This is still not a lower bound for replacing the original eight charts.
+
+The support test contracts an exterior k-vector against all (k-1)-coordinate monomials and takes the span of the resulting vectors. This is its minimal carrier, so nonzero decomposability is exactly rank k.
+
+```js
+const record=(()=>{
+
+const old=[0,34632516,1233944,8548444,33686360,9488192,41989916,43164676],pc=x=>{let r=0;for(;x;x&=x-1)r++;return r;};
+const set=n=>Array.from({length:256},(_,x)=>x).filter(x=>pc(x)===n),E=Array.from({length:8},(_,i)=>Array.from({length:7-i},(_,j)=>(1<<i)|(1<<(i+j+1)))).flat(),F=set(4),G=set(6),I=new Int32Array(256).fill(-1),c=Array.from({length:256},(_,x)=>1n<<BigInt(x));
+const masks=[2,4,6].map(d=>set(d).reduce((a,x)=>a|c[x],0n));
+E.forEach((x,i)=>I[x]=i);
+function pf(b){const D=new Uint8Array(256);D[0]=1;let w=1n;for(let x=1;x<256;x++){const l=x&-x;for(let y=x^l;y;y&=y-1){const j=y&-y;D[x]^=(b>>I[l|j]&1)*D[x^l^j];}if(D[x])w|=c[x];}return w;}
+function wedge(u,v){let z=0n;for(const x of u)for(const y of v)if(!(x&y))z^=c[x|y];return z;}
+const from=(a,S)=>S.filter(x=>a&c[x]);
+function support(a,S,k){
+ if(!a)return [0,[],new Set([0])];
+ const H=new Uint16Array(256);
+ for(const x of from(a,S))for(let y=x;y;y&=y-1){const z=y&-y;H[x^z]^=z;}
+ const R=new Uint16Array(8);let r=0;for(let x of H)while(x){const j=31-Math.clz32(x);if(R[j])x^=R[j];else{R[j]=x;r++;break;}}
+ if(r!==k)return [r,[],null];
+ let L=[0];for(const x of R)if(x)L=L.concat(L.map(y=>x^y));return [r,[...R].filter(Boolean),new Set(L)];
+}
+const Eold=old.map(pf), data=new Map;
+for(let s=0;s<256;s++)if(pc(s)%2===1){
+ const b=old.reduce((a,x,i)=>s>>i&1?a^x:a,0);if(data.has(b))continue;
+ const v=Eold.reduce((a,x,i)=>s>>i&1?a^x:a,0n),w=pf(b),d4=(v^w)&masks[1],d6=(v^w)&masks[2];
+ const B=E.filter((_,i)=>b>>i&1),W=from(w,F);
+ data.set(b,{d4,d6,X:E.map(i=>wedge([i],B)),Y:E.map(i=>wedge([i],W))});
+}
+const U=new Map();
+for(let x=1;x<256;x++)for(let y=x+1;y<256;y++){
+ let b=0;for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(((x>>i&1)&(y>>j&1))^((y>>i&1)&(x>>j&1)))b|=1<<I[(1<<i)|(1<<j)];
+ if(!U.has(b))U.set(b,[x,y]);
+}
+const counts={}, examples={}, noU=[], yesU=[];
+for(const [b,{d4,d6,X,Y}] of data){
+ if(d4||d6){
+  const [r,a,s]=support(d4,F,4),[t,c,u]=support(d6,G,6);
+  if(s&&u&&(!r||!t||a.every(x=>u.has(x))))noU.push([b,String(d4),String(d6)]);
+ }
+ for(const [m,[x,y]] of U){
+  let q=d4;for(let m0=m;m0;m0&=m0-1)q^=X[31-Math.clz32(m0&-m0)];
+  const [r,a,s]=support(q,F,4);
+  if(!s||(r&&(!s.has(x)||!s.has(y))))continue;
+  let z=d6;for(let m0=m;m0;m0&=m0-1)z^=Y[31-Math.clz32(m0&-m0)];
+  const [t,c,u]=support(z,G,6);
+  if(!u||(t&&(!u.has(x)||!u.has(y)))||(r&&t&&!a.every(x=>u.has(x))))continue;
+  const k=String(+!!r)+String(+!!t);counts[k]=(counts[k]??0)+1;examples[k]??={b,m,q:String(q),z:String(z)};
+  if(r||t)yesU.push([m,String(q),String(z),b]);
+ }
+}
+return {counts,examples,noU,yesU};
+})();
+if(record.noU.length||record.yesU.length||JSON.stringify(record.counts)!=='{"00":10795}')
+ throw Error(JSON.stringify(record));
+console.log(record.counts);
+```
