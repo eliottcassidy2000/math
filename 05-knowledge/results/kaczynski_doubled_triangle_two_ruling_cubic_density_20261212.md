@@ -41,6 +41,21 @@ For primes splitting in \(F\), Frobenius in the two cubic factors is uniform on 
 
 The two marked rulings both split on the degree-1,728 total-splitting class, of absolute density \(1/1728\). This is an exact density law at the deepest gate, not a claim about non-gate primes or an absolute shtuka.
 
+## The full 1,728-element group splits
+
+The extension by the two cubic clocks is a **semidirect product**, not just a group of the right order. Write \(G_F=(C_2^3\rtimes S_3)\times C_2^2\); the last two signs are \(\epsilon_i,\epsilon_3\) on \(i,\sqrt3\), and let \(d\) be the determinant sign of the signed permutation. The action on the Kummer classes is to exchange them iff \(d\epsilon_3=-1\). To see this for signed permutations, an orientation-preserving move preserves both ruling families, so preserves each one-dimensional Kummer line. A quarter-turn in coordinates 1 and 2 acts by multiplying both parameters by \(-i\), a cube, and the cyclic permutation of all three coordinates has order three, so cannot invert either Kummer line. These generate the determinant-one subgroup: their permutations generate \(S_3\), and the square of the quarter-turn and its conjugates give the four even sign flips. Negating \(u_3\) exchanges the parameters up to signs. Negating \(\sqrt3\) also exchanges them. Finally, negating \(i\) with the coordinates and \(\sqrt3\) fixed sends \(z,w\) to \(-1/z,-1/w\), using \(zw=-\bar D/D\). This last move fixes each class since \(\kappa(-1/z)=\kappa(z)/z^6\).
+
+On the two character directions of \(\operatorname{Gal}(T/F)\), the Kummer action is dual to that on the classes and is twisted by the action \(\epsilon_i\epsilon_3\) on \(\mu_3\). In sum and difference coordinates its signs are
+\[
+\chi_+=\epsilon_i\epsilon_3,\qquad
+\chi_-=\epsilon_i d .
+\]
+In particular the central \(i\)-flip of \(G_F\) acts on the whole kernel by inversion. Any lift \(c\) of this involution has order two: its square is a kernel element fixed by inversion, hence trivial. For every element of \(G_F\), take any lift \(g\); because the \(i\)-flip is central, \(gcg^{-1}=n c\) for some kernel element \(n\). Multiplying \(g\) by the unique kernel element whose square is \(n^{-1}\) gives a lift commuting with \(c\). The centralizer of \(c\) therefore maps bijectively onto \(G_F\) and is a complement. This explicitly identifies
+\[
+\operatorname{Gal}(T/\mathbb Q)\simeq C_3^2\rtimes\big((C_2^3\rtimes S_3)\times C_2^2\big)
+\]
+with the two indicated sign actions.
+
 ## Mixed-residue replay
 
 
