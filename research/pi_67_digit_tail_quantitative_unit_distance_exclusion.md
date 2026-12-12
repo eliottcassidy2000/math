@@ -39,3 +39,17 @@ To exploit (*) for \(\pi\), one would have to find violating displacements using
 The natural independent fair-digit measure on \(K\) is Ahlfors-regular of dimension \(d_0=\log 2/\log 10\): at scale \(10^{-h}\) there are \(2^h\) separated cylinders of mass \(2^{-h}\). For each dyadic denominator block \([Q,2Q)\), distinct reduced rationals are separated by at least \(1/(4Q^2)\). Those lying within \(Q^{-2-\epsilon}\) of \(K\) therefore number \(O(Q^{2d_0})\), by covering \(K\) by \(O(Q^{2d_0})\) intervals of length \(Q^{-2}\). Each approximation interval has measure \(O(Q^{-(2+\epsilon)d_0})\). The resulting \(O(Q^{-\epsilon d_0})\) bounds are summable in dyadic \(Q\); Borel–Cantelli followed by Dirichlet gives irrationality exponent exactly two for almost every point of \(K\). An affine rational change \(2/3+K/9\) preserves that exponent and gives numbers with every decimal digit in \(\{6,7\}\).
 
 Thus even the [irrationality-exponent-two result for \(\pi\)](https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/build/main.tex), used as an input, does not contradict the tail model. A result such as uniformly nontrivial spread of the late \(\{10^n\pi\}\), or an analytic certificate violating (*), would be a different kind of information.
+
+## Even the full finite-prime approximation bound is compatible
+
+[Yin-Kai Yu's preprint](https://arxiv.org/abs/2612.11441) states a stronger Ridout-type bound for \(\pi\). For all finite prime sets \(P,D\) and all \(\epsilon>0\), it asserts that for sufficiently large \(q\) and nonzero \(p\),
+\[
+ |\pi-p/q|>\frac{s_P(|p|)s_D(q)}{q^{2+\epsilon}},
+\]
+including unreduced fractions and overlapping prime sets. The full assertion is still compatible with an all-6/7 digit expansion, not just its ordinary-exponent special case.
+
+In fact the same bound holds for almost every point in the fair 6/7 digit measure. Fix \(P,D,\epsilon\). In a dyadic denominator block \([Q,2Q)\), split the rationals by exact smooth parts \(A=s_P(|p|)\), \(B=s_D(q)\). Relevant numerators satisfy \(|p|=O(Q)\): the right side cannot exceed \(|p|q^{-1-\epsilon}\), so numerators far outside the bounded support cannot give a violation. The number of smooth-part pairs is polylogarithmic in \(Q\), since the prime lists are fixed.
+
+For one smooth-part pair the **distinct ratios** \(p/q\) are separated by \(AB/(4Q^2)\): their cross-determinant is an integer multiple of \(AB\). This uses \(A\mid p,B\mid q\) and does not require coprime lists or reduced fractions. Thus the proposed approximation radius \(AB/Q^{2+\epsilon}\) is smaller than the center spacing by a factor \(O(Q^{-\epsilon})\). Cover the digit support with \(O((Q^2/AB)^{d_0})\) intervals at the spacing scale (or \(O(1)\) intervals if that scale is order one). Only boundedly many rationals from this pair are candidates per covering interval. Each small neighborhood has digit measure \(O((AB/Q^{2+\epsilon})^{d_0})\). The product costs \(O(Q^{-\epsilon d_0})\) for each pair. The polylogarithmic factor is harmless in dyadic Borel–Cantelli. Intersect the probability-one sets over finite lists and rational \(\epsilon>0\).
+
+Consequently even adding all the stated fixed-prime valuation information to the ordinary approximation bound does not force a third infinitely recurring digit. The valuation gains enlarge the permitted error, but enlarge the spacing of rational centers by the very same factor. A proof for \(\pi\) will need to use further arithmetic information particular to that number.
