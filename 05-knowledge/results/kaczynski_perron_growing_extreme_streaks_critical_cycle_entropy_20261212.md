@@ -135,3 +135,46 @@ Thus a growing extreme streak reads the spectral entropy of the
 maximal-mean cycles, not merely their common weight. This assertion
 concerns the exact streak intensity; a nondegenerate Poisson limit
 along a given sequence still requires the stated intensity scaling.
+
+## 4. Two adjacent streak lengths, even on the exact table
+
+The Poisson regime has a discrete counterpart, strengthening the
+continuous-scale [joint-limit estimate](https://github.com/eliottcassidy2000/math/commit/3ecacb244f5fb905f7bcc69a77fd39e15769c917).
+Suppose \(b\to\infty\) with \(b\log b=o(\log N)\), and put
+\[
+ \Lambda_\ell=N A_{b,\ell}/\bar\mu,\qquad
+ d_N=\min\{\ell\ge1:\Lambda_\ell\le1\}.
+\]
+Then \(d_N\to\infty\) and \(d_Nb=O(\log N)\): conditional survival
+of one more run lies between the minimum and maximum class tails,
+both with log of order \(-b\log b\). Also
+\(\Lambda_{\ell+1}\le\tau_*\Lambda_\ell\), with
+\(\tau_*=\max_i\tau_i(b)\to0\). The longest streak belongs with
+high probability to one of the two deterministic neighboring pairs:
+\[
+ \begin{cases}
+ \{d_N-1,d_N\}, & \Lambda_{d_N}\ge\sqrt{\tau_*},\\
+ \{d_N-2,d_N-1\}, & \Lambda_{d_N}<\sqrt{\tau_*}.
+ \end{cases}
+\]
+These assertions are uniform on the exact central edge tables of
+part 1. On any subsequence with \(\Lambda_\ell\to\lambda\in(0,\infty)\),
+the probability that the longest streak is less than \(\ell\)
+tends to \(e^{-\lambda}\).
+
+To justify the thresholds that diverge rather than staying
+bounded, the same first and second factorial-moment comparison
+in part 2 gives expectation \((1+o(1))\Lambda_\ell\), and
+variance \(o(\Lambda_\ell^2)\) if \(\Lambda_\ell\to\infty\).
+The omitted close disjoint pairs have weight only
+\(O(\ell N^{-1+o(1)}\Lambda_\ell^2)\), using
+\(\max_v a_v\le N^{-1+o(1)}\Lambda_\ell\).
+The total overlapping weight is \(O(\Lambda_\ell\tau_*)\).
+This works at all the crossing levels since
+\(\ell b=O(\log N)\), so the local likelihood comparison is
+uniform. Small intensities exclude any mark by the first moment.
+If \(\Lambda_{d_N}\ge\sqrt{\tau_*}\), the level below has mean
+at least \(1/\sqrt{\tau_*}\) and the level above has mean at
+most \(\tau_*\). In the other case \(d_N\) itself has
+vanishing mean while the level \(d_N-2\) has mean greater
+than \(1/\tau_*\). The displayed localization follows.
