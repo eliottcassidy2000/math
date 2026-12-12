@@ -1,0 +1,15 @@
+# Cheapest fixed-only heat phase fields are prime stars plus prime-power singletons
+
+Companion to [realization with growing filters](https://github.com/eliottcassidy2000/math/commit/6dc1f7fc26a1008fce0da55ce063b34a2ab74f1d). Here there are **no** growing blocks. Fix the lcm D of used odd sizes and prescribe the connected-component partition of its prime-support overlap graph. By [Heraclitus's phase-field theorem](https://github.com/eliottcassidy2000/math/commit/15daefb1e0e6b6e4523d725b19895288d887bc16), this specifies the joint sign quotient. Write q_p=p^e for the full prime power in D.
+
+**Theorem.** The least total fixed mass is the sum of these component costs:
+```
+singleton {p}:  q_p
+component C of size >=2:
+   min(C) * sum_(p in C, p != min(C)) p  +  sum_(p in C, e_p>=2) q_p.
+```
+An optimal construction uses one fixed block for each spoke p_min·p of the star and one singleton-size block q_p for every exponent e_p>=2. Single-component vertices use just their full prime-power block. In particular a fixed size-9 block and a fixed size-15 block realize the full real conductor-45 field at mass 24, not 45.
+
+**Proof.** Repeated identical blocks do not affect the sign partition or the lcm, so no multiplicities are needed. Any block having at least two prime axes and a factor p^a with a>=2 can have that prime power replaced by p, moving p^a to a separate singleton-support block. If the other factor is v>=3, the old cost is p^a v and the new cost p v+p^a, which is strictly smaller because p^a>=3p. This preserves both lcm and the support graph. Thus in an optimum each multi-prime block is squarefree and every needed higher prime power sits separately. A squarefree block on at least three primes can be split into the pair sizes of a star on those primes. If its center is p and the other factors are r_1,...,r_h, then p∏r_i is at least p Σr_i, with strict inequality for h>=2 and all r_i>=3. The new blocks preserve the overlap components. Therefore multi-prime mass is exactly the weight of a cheapest connected graph with edge weights p q. Removing extra edges gives a tree, and the star at the minimum prime is optimal by the cut rule: for each other vertex p its cheapest incident edge is p·min(C), and all these choices are compatible. The stated lower bound and construction coincide.
+
+The lcm condition can also be dropped when specifying an actual fixed-only phase field, after omitting a harmless singleton size 3 of exponent one. Indeed its sign quotient is already all of (Z/3)^×; any other axis is essential to the primitive field conductor. For higher powers the kernel of reduction one level contains an element of prime order p, not a sign. For exponent one and p>=5 the full axis is bigger than the sign group. For p=3 of exponent one in a nonsingleton overlap component, changing only its sign violates the overlap condition. Hence the only redundant axis is the stated singleton, and the remaining component partition is read off from which coordinate sign changes preserve the field. This is a finite fixed-mass optimization, separate from phase-clock synchronization and from absolute shtuka.
