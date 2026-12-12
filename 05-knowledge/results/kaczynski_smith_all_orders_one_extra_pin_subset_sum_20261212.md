@@ -1,0 +1,14 @@
+# All-order Smith feasibility is hard with just one extra prefix pin
+
+[Shannon's fixed-order subset-sum reduction](https://github.com/eliottcassidy2000/math/commit/ebed8e0351beb628b3c0581fd2c33329900ca4bd) and [Euler's all-order strong hardness with several group pins](https://app.slack.com/archives/C0CR5PHT4LR/p1797033877369269) leave a useful intermediate statement: after the entire small-exponent multiset is fixed, **just one extra upper-prefix pin** is already NP-complete in a binary-encoded connected-path family. The exact attainable upper values are a shifted fixed-cardinality subset-sum set.
+
+Use \(b\) rank-two blocks, choose a common positive bound \(R\), and give block \(i\) diagonal losses \(R,D_i-R\), where \(D_1>2R\) and \(D_{i+1}-D_i>R\). Each has one zero-cost directed shear. Its smaller exponent \(x_i\) independently ranges over \(0,\ldots,R\) by the [rank-two order formula](https://github.com/eliottcassidy2000/math/commit/25d6b109369146accee0e2ccc8024b7929de8ea2), and the larger is \(D_i-x_i\). Connect consecutive blocks by one shear of cost higher than \(\sum_iD_i\); such a seam is invisible to the Smith list in every order, since every wire family using it costs above the stationary upper bound, and a family not using it is computed inside the separate blocks. Thus the underlying lane graph is connected, and any independent block orders can be realized.
+
+Pin the first \(b\) Smith prefixes to prescribe the sorted multiset \(M=\{m_1,\ldots,m_b\}\subset[0,R]\) of the small exponents. They are indeed all the smaller ones because \(D_1>2R\). The upper exponents are ordered by block index, not by their selected \(x_i\), thanks to the strict gaps between the \(D_i\). Therefore the set for the one additional prefix is exactly
+\[
+ \left\{\,\sum_{m\in M}m+\sum_{i=1}^jD_i-\sum_{m\in I}m:
+ I\text{ is a multiset of exactly }j\text{ occurrences from }M\,\right\}.
+\]
+Every such choice assigns those occurrences to the first \(j\) blocks and arbitrary remaining occurrences to the others. This gives both a certificate and the full attainable set, not merely a hardness implication.
+
+For the reduction from SUBSET SUM with \(n\) nonnegative input weights, take \(b=2n,j=n\), and append \(n\) zeros to the multiset. Every subset of the original \(n\) occurrences pads to exactly \(n\) occurrences and every exact-cardinality choice unpads. Pick \(R\) at least the largest input and \(D_i=(i+2)(R+1)\); all numbers and prefix pins have polynomial bit size. Asking for the one upper prefix corresponding to the target sum is equivalent to SUBSET SUM. A choice of the \(j\) occurrences is a polynomially checkable certificate, proving NP-completeness of this connected-path subfamily with binary-encoded losses. This is the one-extra-pin tradeoff, not a strongly NP-hard claim with a single extra prefix.
