@@ -1,6 +1,6 @@
 # Staircase legs, reflected power blocks, and the first obstruction
 
-**Proved:** exact linear and square families; no touching equal-length-difference-one balance in powers 3 through 14; for every fixed d≥3 only finitely many candidate lengths with an explicit bound. **Finite-exact:** no balance through degree 1000. This concerns positive consecutive blocks, not unrestricted equal sums of like powers.
+**Proved:** exact linear and square families; no touching equal-length-difference-one balance in powers 3 through 14; for every fixed d≥3 only finitely many candidate lengths with an explicit bound. **Finite-exact:** no balance through degree 1000. This concerns positive consecutive blocks, not unrestricted equal sums of like powers. [Felten and Müller-Stach, Theorem 1](https://doi.org/10.4171/EM/284) already proves the full no-touch result for every d≥3 and every r; the explicit real-pivot bracket and the modular replay here are independent quantitative refinements, not a claim of solving an open problem. See also their Proposition 4 for the arithmetic role of the marked center. The [gapped-square follow-up](https://github.com/eliottcassidy2000/math/commit/67ffa579e70bdcc60b996d482f93d12d9d40b7ca) gives exact positive-gap repairs.
 
 ## One staircase, two legs, one marked center
 
