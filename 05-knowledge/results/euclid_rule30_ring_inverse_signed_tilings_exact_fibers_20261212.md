@@ -38,7 +38,7 @@ Writing I=1_(3 divides n), the zero-count polynomials for exactly 0, 2, and 3 pr
     N2(x) = (U_n(x)+V_n(x))/2 − 3I,
     N3(x) = I.
 
-The remaining polynomial N1 is (1+x)^n minus these three. The all-one row explains the adjustments: a 3-point fiber determines three unordered fixed pairs, and an absent all-one row has no swapped pair. At x=1, V_n=1. If S_n=U_n(1), then S_1,S_2,S_3=1,1,7 and S_n=S_(n−1)+2S_(n−3) for n≥4. Thus the number of all exceptional rows is S_n+2−3I and the number outside the image is (S_n+1)/2−I.
+The remaining polynomial N1 is (1+x)^n minus these three. The all-one row explains the adjustments: a 3-point fiber determines three unordered fixed pairs, and an absent all-one row has no swapped pair. At x=1, V_n=1. If S_n=U_n(1), then S_1,S_2,S_3=1,1,7 and S_n=S_(n−1)+2S_(n−3) for n≥4. Thus the number of all exceptional rows is S_n+1−3I and the number outside the image is (S_n+1)/2−I.
 
 ## Exceptional rows have a different zero density
 
