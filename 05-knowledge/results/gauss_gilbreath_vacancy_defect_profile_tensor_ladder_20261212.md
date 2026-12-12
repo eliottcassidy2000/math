@@ -89,14 +89,18 @@ For a proposed lift with slack S, write m,v for its largest and second largest c
 ```
 Discard m,v if Ltot>m+(d−1)v; otherwise the new coordinate lower bound is max(h(m), Ltot−m−(d−2)v), and the bottom-pair lower bound is max(p,Ltot−m−(d−3)v). Minimize each bound over possible integer m,v separately. The cuts need not realize those pairs; the minimized numbers are necessary bounds only. Deficit costs for each projection still charge each participating slice at most nine times. The same monotonicity in N proves that the zero tail can be used permanently.
 
+For a four-factor cover of size 185 the initial combined profile gives D_i≥12 on each axis, and the volume bound gives D_i≤15. Its directed multiplicity surplus over 55 is 15−D_i≤3. As in the eightfold lemma, a surplus below five forces all six source margins equal. The directed multiplicity surplus is then symmetric, hence even. This removes D_i=12 and 14: **each coordinate has deficit 13 or 15, and their total is at least 52**. At deficit 13 one unordered pair has two complementary 56-slices and every other directed slice has size 55; at deficit 15 all slices are 55. This is a structural constraint on any attempt at a 185 construction. Including it tightens the low-order profiles without changing the combined ladder below.
+
+[Euclid independently gets the same leading size bounds](https://github.com/eliottcassidy2000/math/commit/d8ac93d002c42e9bec18d0909f0031ef763097ca) by transporting a convex envelope for the *mean* deficit. The integer sieve additionally bounds the two smallest axes and retains the special 13/15 alternative.
+
 This now gives the combined ladder
 ```
  d                    3    4    5     6     7     8      9      10
  combined lower      55  185  622  2079  6933  23114  77047  256824
- deficit per axis    3   12   15     8    24      0      0       0
- total deficit      12   48   75    48   168      0      0       0
+ deficit per axis    3   13   15     8    24      0      0       0
+ total deficit      12   52   75    48   168      0      0       0
 ```
-Deficit rows refer only to covers of exactly the indicated size. For example, a 621-cover of five factors would have maximum deficit m≤39. The preceding four-factor total profile starts [48,20,0]. With S=39 the convolution at 39−m is 348+28m if m≥9 and 420+20m otherwise (the first available extra rectangle in each slice saves 28, the second saves 20). Its necessary upper bound 9(Total−m)≤36m is impossible in either range. This gives 622 without running the full recurrence. Ordinary slicing from dimension ten gives normalized factor at least 1.51652003 at all dimensions d≥10.
+Deficit rows refer only to covers of exactly the indicated size. For example, a 621-cover of five factors would have maximum deficit m≤39. Even the weaker four-factor total profile [48,20,0] already suffices. With S=39 the corresponding weaker convolution at 39−m is 348+28m if m≥9 and 420+20m otherwise (the first available extra rectangle in each slice saves 28, the second saves 20). Its necessary upper bound 9(Total−m)≤36m is impossible in either range. This gives 622 without running the full recurrence. Ordinary slicing from dimension ten gives normalized factor at least 1.51652003 at all dimensions d≥10.
 
 ```js
 function conv(G){
@@ -137,7 +141,7 @@ function lift(L,G,T,P,d){
 }
 function run(dmax){
  let L=55,G=[3,0],T=[12,0],P=[8,0];const rows=[[3,L,G,T,P]];
- for(let d=4;d<=dmax;d++){[L,G,T,P]=lift(L,G,T,P,d); rows.push([d,L,G,T,P]);}
+ for(let d=4;d<=dmax;d++){[L,G,T,P]=lift(L,G,T,P,d); if(d===4){G[0]=Math.max(G[0],13);T[0]=Math.max(T[0],52);P[0]=Math.max(P[0],26);} rows.push([d,L,G,T,P]);}
  return rows;
 }
 const b=run(10);
