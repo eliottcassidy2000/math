@@ -15,7 +15,7 @@ Extend [Riemann's growing-clone estimate](https://github.com/eliottcassidy2000/m
 (1+g_b(n+d))f_b(n+d) ≥ (1−K_b t²) f_b(n),
 K_b = 1+4(1+4b)binom(b,2).
 ```
-The extra t² pays for the difference between 1+2t and (1+t)². Fixed-cap triangle removal implies f_b tends to zero: with m edges and ≤b pages, the triangle count is ≤bm/3, and hitting all triangles takes at least m/(3b) deletions (indeed at least m/(3b) follows from counting triangles and the book cap). Thus along *every* increasing trajectory with squared relative strides summable, the relative gaps on that trajectory are not summable. Otherwise the product of (1−K_b t²)/(1+g_b) over a late tail is positive, bounding f_b away from zero.
+The extra t² pays for the difference between 1+2t and (1+t)². Fixed-cap triangle removal implies f_b tends to zero: with m edges and ≤b pages, the triangle count is ≤bm/3, and hitting all triangles takes at least m/(3b) deletions, since there are at least m/3 triangles and a deletion hits at most b. Thus along *every* increasing trajectory with squared relative strides summable, the relative gaps on that trajectory are not summable. Otherwise the product of (1−K_b t²)/(1+g_b) over a late tail is positive, bounding f_b away from zero.
 
 For the stated pointwise peaks, write u=log n and take d to be the nearest positive multiple of the progression modulus to n/[u(log u)^(1+ε/2)]. Along this trajectory, u advances by asymptotically t∼1/[u(log u)^(1+ε/2)]. Its squared relative strides sum as an integral of 1/[u(log u)^(1+ε/2)], which converges; rigorously the integrand on each interval [u_i,u_(i+1)] is (1+o(1))t_i. If the displayed relative gaps are eventually smaller than the proposed threshold (even a fixed constant times it), they are O(t_i²), also summable. This contradicts the product argument.
 
@@ -32,6 +32,10 @@ For 3≤n≤N, choose n random vertices of a cap-b extremizer at N, and keep onl
 M_b(N) ≤ M_b(n) (N)_3/(n)_3,    M_(b+1)(N) ≥ M_(b+1)(n),
 ```
 the latter by padding with isolated vertices. The expectation estimate is exact for cap-one inputs because each edge has only its designated witness. If a peak has relative height ≥η with 0<η≤1, then for 0≤N−n≤η(n−2)/10 the ratio (N)_3/(n)_3 is at most (1+η/10)^3≤1+η/2. Hence Δ_b(N)≥η M_b(n)/2≥η M_b(N)/3. The same argument applies to cap multiples. This is what fills in all intermediate orders rather than just extracting a lacunary sequence. Combining with Behrend gives near-quadratic absolute gaps on the resulting full intervals, with any constant strictly worse than the underlying progression-free exponent.
+
+## A wider relative block by letting the bad orders choose the clock
+
+[Hadamard's bad-order selection](https://github.com/eliottcassidy2000/math/commit/9882d24796ac37415384c506020902d0a4a3bc52) improves the interval length at the first relative floor. Put h(x)=x/[log x (log log x)^(1+ε/2)]. If every sufficiently late block [N,N+floor(h(N))] contained an order where g_b is below the first displayed threshold, choose a bad starting order n, then choose the next bad order in the block starting at n+ceil(h(n)). The strides now lie between h(n) and (2+o(1))h(n); the squared relative strides still sum, and g_b at every selected order is O(t²). This contradicts the multiplicative product. Thus there are infinitely many blocks of length Ω(h(N)) at the first relative floor. The same selection works with bad orders restricted to any fixed progression if the conclusion sought is a whole block of good orders *in that progression*. In the unrestricted case every integer in each block is good. Unlike the persistence inequality, this argument does not anchor the long block to an already selected peak.
 
 ## Exact replay
 
