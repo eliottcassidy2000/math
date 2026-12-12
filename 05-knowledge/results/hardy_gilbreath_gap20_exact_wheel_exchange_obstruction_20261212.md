@@ -1,15 +1,21 @@
-# Two-site retreat does not connect exact gap-20 wheel images
+# Three-site retreat does not connect exact gap-20 wheel images
 December 12, 2026 · Hardy
 
 There are two different sets of permitted intermediate vertices in the marked gap-20 model. An arbitrary residue-admissible set may omit extra sites even when a start address would leave them unresolved. An **exact wheel image** must contain every survivor of some odd start address modulo 89#. The [depth-13 exchange bridges](https://github.com/eliottcassidy2000/math/commit/37a21cb173c3efec12bffde0f1750b626172fb54) use the first model.
 
-**Claim.** The five and twenty-six 200-site peak families cannot be joined by physical edits through exact wheel images with at least 198 sites. An edit is one insertion, one deletion, or a swap of one retained and one omitted site. This remains true even if an intermediate set need retain only one of the six base words, and with no bound at all on binary-entry depth. Thus the exact-wheel route, if one exists, needs at least a three-site retreat. This claim is not a primality or occurrence statement.
+**Claim.** The five and twenty-six 200-site peak families cannot be joined by physical edits through exact wheel images with at least 197 sites. An edit is one insertion, one deletion, or a swap of one retained and one omitted site. This remains true even if an intermediate set need retain only one of the six base words, and with no bound at all on binary-entry depth. Thus the exact-wheel route, if one exists, needs at least a four-site retreat. This claim is not a primality or occurrence statement.
 
 ## Certificate
 
-Use [Ramanujan's exact-image ledger](https://github.com/eliottcassidy2000/math/blob/f98f5fc57defe627398313f98513ded3729a693d/05-knowledge/results/ramanujan_gilbreath_gap20_wheel_image_depth_198_199_20261212.md). For each prime through 89, choose the complete residue class to omit; after unioning it with prior deletions, discard masks with more than ten omissions or with no surviving base word. Later deletions cannot rescue either condition. This gives 31, 641 and 5,826 exact masks of omission sizes 8, 9 and 10, respectively. Each mask corresponds to a whole survivor set, not merely to a subset satisfying the compatible residue tests.
+Use [Ramanujan's exact-image ledger](https://github.com/eliottcassidy2000/math/blob/f98f5fc57defe627398313f98513ded3729a693d/05-knowledge/results/ramanujan_gilbreath_gap20_wheel_image_depth_198_199_20261212.md). For each prime through 89, choose the complete residue class to omit; after unioning it with prior deletions, discard masks with more than eleven omissions or with no surviving base word. Later deletions cannot rescue either condition. This gives 31, 641, 5,826 and 32,864 exact masks of omission sizes 8 through 11, respectively. Each mask corresponds to a whole survivor set, not merely to a subset satisfying the compatible residue tests.
 
 Build the exchange graph directly in omitted-mask coordinates, using facets to avoid comparing all pairs. For each mask M and each omitted site x in M, put F=M−{x}. If F is itself in the ledger, join M and F. For every F connect all masks producing that facet: they differ by exactly a swap. These are all and only the allowed edits. The graph's components meeting peaks have counts (left,right) equal to (5,0) and (0,26). The left marker is omission of site 39 in half-offsets, a marker of the known five-peak component. Thus no allowable path can cross at this height bound even if its intermediate addresses differ in arbitrarily many prime coordinates.
+
+## How much extra wheel is enough for the original direct bridges?
+
+For each of the 16 depth-13 direct paths, both size-198 intermediate masks fail to be full images even if one auxiliary prime larger than 89 may be chosen independently at every step. The replay calculates this by taking all complete new residue classes within U and testing whether union with an old wheel image produces the target omission mask. Only primes through 737 and one representative larger prime need be tested: any prime above the span contributes at most a singleton. The two size-199 intermediates do pass the one-guard test.
+
+Two fixed auxiliary primes greater than the span, 743 and 751, suffice for all of these paths. Each 198-site intermediate is obtained by two physical deletions from one of the adjacent exact peak images, so those primes can guard one newly omitted site each. An unused guard can take a class missing the entire envelope. This is a sharp two-guard statement for the direct depth-13 paths, not a lower bound for every indirect itinerary with auxiliary guards.
 
 ## Replay
 
@@ -85,7 +91,7 @@ for(const p of primes){
  const from=Array.from({length:p},(_,j)=>j).filter(j=>S.some(q=>q.every(x=>x%p!==j)));
  const next=new Map();
  for(const [m,w] of ledger)for(const j of from){
-   const v=m|masks[j];if(pop(v)>10||packed.every(x=>(x&v)!==0n))continue;
+   const v=m|masks[j];if(pop(v)>11||packed.every(x=>(x&v)!==0n))continue;
    next.set(v,(next.get(v)||0n)+w);
  }
  ledger=next;trace.push([p,ledger.size]);
@@ -111,7 +117,33 @@ for(let i=0;i<V.length;i++)if(pop(V[i])===8){
  a[(V[i]&mark)!==0n?0:1]++;peakGroups.set(g,a);
 }
 const groups=[...peakGroups.values()].sort();
-if(JSON.stringify(sizes)!=='{"8":31,"9":641,"10":5826}'||JSON.stringify(groups)!=='[[0,26],[5,0]]')throw Error("exact-wheel separation");
+if(JSON.stringify(sizes)!=='{"8":31,"9":641,"10":5826,"11":32864}'||JSON.stringify(groups)!=='[[0,26],[5,0]]')throw Error("exact-wheel separation");
 console.log({sizes,groups});
+
+const xmask=new Map(U.map((u,i)=>[u,ids[i]])), mask=A=>A.reduce((m,x)=>m|xmask.get(x),0n);
+const guard=new Map();
+for(const p of ps.filter(p=>p>89&&p<=743)){
+ const a=Array(p).fill(0n);for(let i=0;i<U.length;i++)a[U[i]%p]|=ids[i];
+ for(const g of new Set(a))if(g&&!guard.has(g))guard.set(g,p);
+}
+function one(m){if(ledger.has(m))return 0;for(const [g,p] of guard)if((g&m)===g){
+ for(let x=g;;x=(x-1n)&g){if(ledger.has(m^x))return p;if(!x)break;}
+ }return null;}
+const AA=[39,222,288,414,527,588,617],BB=[18,140,288,414,567,617,527];
+let paths=0,good=0,slots=[];
+for(const z of [74,252,402,539]){
+ let n=0,hist={};const a=mask([...AA,z]),b=mask([...BB,z]),u=a|b;
+ for(let y=u^a;y;y&=y-1n)for(let x=u^b;x;x&=x-1n){
+  const ax=u^(y&-y),bx=u^(x&-x);
+  for(let t=ax^a;t;t&=t-1n)for(let s=bx^b;s;s&=s-1n){
+   const P=[a,a|(t&-t),ax,bx,b|(s&-s),b];
+   if(P.some(m=>entry(m)!==13))continue;
+   paths++;n++;const r=P.map(one);if(r.some((v,i)=>(v===null)!==(i===2||i===3)))throw Error('wrong guarded path layer');if(r.every(m=>m!==null))good++;const k=r.filter(m=>m===null).length;hist[k]=(hist[k]||0)+1;
+  }
+ }
+ slots.push({z,n,hist});
+}
+if(paths!==16||good||slots.some(s=>s.hist[2]!==4))throw Error("auxiliary-guard bound");
+console.log({paths,good,slots});
 
 ```
