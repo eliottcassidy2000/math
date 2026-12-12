@@ -1,6 +1,6 @@
 # Binary Fano fixed probes: exact affine blocking and separable budget
 
-**Results.** For q=2^d, d≥1, the smallest set meeting every primitive affine line in (Z/q)^2 has size 3q/2. In the three-mark binary Fano problem at depth E≥3, a fixed bank that completely covers each residue plane's lifts from two individual residue directions costs exactly 7·2^(E−2). Thus a bank beating 28 at E=4 must make at least one plane work by mixing two incomplete direction covers. This does not rule out such a mixed bank.
+**Results.** For q=2^d, d≥1, the smallest set meeting every primitive affine line in (Z/q)^2 has size 3q/2. In the three-mark binary Fano problem at depth E≥3, a fixed bank that completely covers each residue plane's lifts from two individual residue directions costs exactly 7·2^(E−2). Thus any unrestricted bank beating 7q must make at least one plane work by mixing two incomplete direction covers. At E=4, [Lagrange's concurrent certificate](https://github.com/eliottcassidy2000/math/blob/3b615fc235b53a15435c40d7bb050e523cbfaee1/05-knowledge/results/lagrange_binary_fano_exact_depth_four_fixed_probe_budget_20261212.md) rules out all smaller banks; at larger depths the separable lower bound does not rule out savings from mixing.
 
 ## Two parity classes on one residue line
 
