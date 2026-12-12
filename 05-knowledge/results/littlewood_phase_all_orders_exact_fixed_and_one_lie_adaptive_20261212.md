@@ -38,7 +38,7 @@ L = (P/2)/s.
 ```
 Its weight-four words are unions of two atoms {i,i+P/2}, with both i-values in one residue class modulo s. This is the singleton-syndrome calculation applied after stripping a repetition factor from C(P,b). The largest collection of disjoint two-sets with all pairwise unions weight-four has size L: if the collection has at least three members, a two-set splitting two distinct atoms cannot have two disjoint partners (its partner would have to supply the same two complementary coordinates). An atom collection must lie in a single class; the whole class attains L.
 
-Thus the balanced first bank's exact worst repair is max(e,L−1). When L≤e+1 it meets the unrestricted lower bound. For example at order 88 on 128 slots, L=4: the balanced first bank needs three repair reads at two lies, but the exact unrestricted budget at four lies is 64·5+4=324. For two lies at order 88 this only brackets the optimum between 194 and 195. A different first bank might remove that one-read gap.
+Thus the balanced first bank's exact worst repair is max(e,L−1). When L≤e+1 it meets the unrestricted lower bound. For example at order 88 on 128 slots, L=4: the balanced first bank needs three repair reads at two lies, but the exact unrestricted budget at four lies is 64·5+4=324. The balanced bank uses 195 at order 88 for two lies, but [Euclid's adaptive choice of repeated coordinates](https://github.com/eliottcassidy2000/math/commit/0cbf52e0475c56197dd5d071674a43e6186524bd) gives the exact unrestricted 194. The difference is a limitation of the balanced first bank, not of the phase.
 
 ## Replay
 
