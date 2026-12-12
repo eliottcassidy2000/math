@@ -16,7 +16,7 @@ On the real centered space, divide both S,S' by sqrt(n) to get skew complex stru
 
 Choose a pivot C_ab=1, and attach a two-coordinate column v_i=(C_ai,C_bi) to each vertex (changing the common determinant sign convention if necessary). The rank-two skew identity expresses C_ij as the determinant of v_i,v_j. Each coordinate is 0,±1. Nonzero columns lie on four possible unoriented lines: the two axes and the two diagonals. Both diagonal directions cannot appear: their determinant has magnitude two. Thus at most three directions occur; zero columns are isolated and all edges between different directions are changed.
 
-Since C1=0, summing the columns gives zero (the pivot makes the coordinate plane faithful). With just two directions the signed total in each class is zero, so both sizes are even and the number of edges is even, impossible because n is odd. With three directions, normalize their representatives to (1,0),(0,1),(−1,−1), with the last sign incorporated into the class signs. The three interclass determinants give a directed three-cycle, and the two independent sums require the three signed totals to be equal. The three class sizes therefore have identical parity. Because their pair products sum to the odd n, all three sizes are odd.
+Since C1=0, summing the columns gives zero (the pivot makes the coordinate plane faithful). With just two directions the signed total in each class is zero, so both sizes are even and the number of edges is even, impossible because n is odd. With three directions, using a signed choice of coordinate axes and, if needed, reversing the cyclic order, take direction representatives (1,0),(0,1),(−1,−1). Incorporate the representatives' signs into the class signs. The three interclass determinants give a directed three-cycle, and the two independent sums require the three signed totals to be equal. The three class sizes therefore have identical parity. Because their pair products sum to the odd n, all three sizes are odd.
 
 ## A converse test on a given board
 
@@ -33,3 +33,17 @@ With two singleton parts the trade is exactly a transposition of those labels: t
 ## Check and interpretation
 
 In the 240-board labeled Paley(7) class there are exactly 2,520 rank-two differences, all transposition pairs; an exact replay selects pairs differing at seven arrows and verifies C³=−7C. The smallest source edit distance in the same enumeration is six, so the lowest nonzero rank is **not** the same as the fewest changed arrows. These checks are not needed for the classification. The marked compression remembers signed orientations between three banks. Replacing this by the corresponding bipartite real-circulation picture misses a genuine parity obstruction.
+
+## Paley(27) attains the three-nonsingleton bound
+
+Let α satisfy α³−α+1=0 over F₃ (the cubic has no F₃ root). In the Paley tournament on F₂₇, use three partite sets
+```
+A = F₃,   B = 2α+F₃,   C = α+F₃.
+```
+The three elements of 2α+F₃ are squares: direct reduction gives
+```
+(2+2α+α²)² = 2α,
+(1+α²)² = 1+2α,
+(2+α+α²)² = 2+2α.
+```
+Thus the interclass arrows are A→B→C→A. Each internal three-vertex tournament is a directed cycle. Put all signs equal to +1. Then the switch matrix has rank two, is centered, and has 27 nonzero unordered entries. Its two nonzero singular values are sqrt(27) (skew rank two and Frobenius norm squared 54). For v in its image U the image of v under S agrees with the switch image on the nine selected ports (internal sign sums vanish and interclass arcs agree). The global norm identities ||S v||²=27||v||²=||Cv||² force the remaining coordinates of S v to be zero. Thus the switch qualifies by the converse test. Reversing the 27 cross arrows gives a doubly regular board and has no singleton class, attaining the theoretical minimum. This gives a structural role for 27 in this tournament setting, not an inference about the Collatz orbit of 27.
