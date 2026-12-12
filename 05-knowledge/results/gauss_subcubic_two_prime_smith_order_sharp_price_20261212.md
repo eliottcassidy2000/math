@@ -14,11 +14,13 @@ In the incidence encoding, each original graph vertex is an expensive residue an
 
 Every expensive visit has two open ends. Thus each degree-three vertex in \(F\) needs an extra visit. In each component of \(F\) that is a cycle, keeping all its matches also needs one extra visit: otherwise those matches would close a cycle of visits in a linear order. These extra visits are disjoint obligations, so \(R_q-v\ge t(F)+c(F)\). By the lemma there is a linear forest \(F'\subseteq F\) with \(|F'|\ge |F|-(R_q-v)\). Order the expensive labels along this path cover, arranging each block to put the two different contacts at its two ends whenever both are used. This realizes all matches in \(F'\) with exactly \(v\) expensive visits. It increases the cheap run count by at most \(R_q-v\). If \(w_q>w_p\), any split order is therefore strictly dominated by a locked one.
 
+[Riemann independently obtained the subcubic lock and the degree-four counterexample](https://github.com/eliottcassidy2000/math/commit/dd1d2a005758c36a543f0265b71c4be6550dd656). Here the degree cutoff also yields the two-prime hardness with residue multiplicities two and three.
+
 This ratio is sharp: take the original graph to be a cycle. One extra visit lets its Euler tour keep all cheap matches; a locked order must drop one. For \(w_q<w_p\) the opened tour wins; at equality it ties. The sharpness statement compares variable prices, not equal distinct primes.
 
 ## Hardness without invoking a stronger path theorem
 
-Start with the NP-complete problem of Hamiltonian **cycle** in simple subcubic graphs ([Garey–Johnson–Stockmeyer, Theorem 2.4](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/JohnsonDavid2.pdf#page=12)). To get a subcubic Hamiltonian **path** problem, the following six-vertex gadget suffices. Preprocess instances with degree below two or all degrees two, since those are immediate. Replace a degree-three vertex by a gadget with port vertices \(0,1,2\) and edges
+Start with the NP-complete problem of Hamiltonian **cycle** in simple subcubic graphs ([Garey–Johnson–Stockmeyer, Theorem 2.4](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/JohnsonDavid2.pdf)). To get a subcubic Hamiltonian **path** problem, the following six-vertex gadget suffices. Preprocess instances with degree below two or all degrees two, since those are immediate. Replace a degree-three vertex by a gadget with port vertices \(0,1,2\) and edges
 \[
                04,\ 05,\ 13,\ 15,\ 23,\ 25,\ 34.
 \]
