@@ -31,6 +31,38 @@ For sufficiency, primitive independent isotropic pairs over R/(t^h) extend to sy
 
 For fixed h, the number of possible nonzero inputs of valuation a is (Q^b−1)Q^(b(h−1)). With a fixed input, the number of allowed outputs in either nonzero row is (Q^(b−1)−Q)Q^((b−1)(k−1)), respectively k=h or h−1: the truncated orthogonal hyperplane has free rank b−1, and its leading vector must avoid the Q multiples of the input. For the canonical T, the number of inputs at even s-valuation is (Q^(b/2)−1)Q^(b(h−1)+b/2), at odd valuation it is (Q^(b/2)−1)Q^(b(h−1)). In the corresponding orbit the output is completely determined by the input. Divide those numerators by the orbit size and multiply by W. This gives the formulas and counts physical specified arrows, not just their similarity types.
 
+
+## Several simultaneous marks: a fourth arrow can fail after every triple passes
+
+[Euler's concurrent homogeneous count](https://github.com/eliottcassidy2000/math/commit/f281119ae874fe65a390c5ec9e8dd550ddd5b88b) gives the same single-arrow numbers. A higher-order extension fits all the **same-depth** arrows in one frame. Prescribe r arrows p_i→z_i with the same divided precision h and assume the 2r divided vectors x_i=p_i/t^a, y_i=z_i/t^a are jointly independent mod t. In R_h=K[t]/t^h form the Gram blocks
+```
+P_ij=⟨x_i,x_j⟩,   C_ij=⟨x_i,y_j⟩,   D_ij=⟨y_i,y_j⟩.
+```
+There is a simultaneous root iff
+```
+C is alternating,    D=tP,    2r−rank(C mod t) ≤ b/2.
+```
+The last condition is new information even if every small subset of arrows already has a common root.
+
+**Derivation.** Put S_h=K[s]/s^(2h), t=s². In a fixed root's module the R-pairing is the s-coefficient of the S-valued symplectic pairing. Equivalently the S-pairing of x_i,x_j is C_ij+sP_ij, by self-adjointness and T²=t. The first two tests are necessary. Joint independence of (x_i,s x_i) mod t is equivalent to independence of the x_i mod s. An alternating form G on r independent vectors embeds in a D0-dimensional symplectic space over the residue field iff r+nullity G≤D0, since its radical needs that many additional dual directions. This gives the third test using D0=b/2 and G=C mod t.
+
+Over a truncated local ring, a primitive frame with any alternating Gram lifts from each preceding layer: to correct a pairing error in the next layer, prescribe pairings of the corrections against the independent leading vectors, and every alternating error matrix can be obtained by prescribing just its strict triangular half. Thus construct a primitive S_h-frame with Gram C+sP, making canonical pairs (x_i,s x_i). Its R_h Gram is precisely the requested matrix [[P,C],[C,D]]. Two primitive frames with the same alternating Gram over R_h are related by a symplectic isometry. For a direct proof start with field Witt extension, then correct one layer at a time. At each step the desired infinitesimal change on the leading frame has symmetric pairing against that frame by Gram equality; extend that symmetric bilinear form to the ambient space. The corresponding symplectic Lie algebra element gives the change, and lifts to a symplectic matrix because a symplectic basis lifts over these rings. Transport the canonical root back by this isometry.
+
+**Exact count.** For k independent vectors in symplectic dimension d over the residue field with prescribed alternating Gram of rank 2v, set z=k−2v and define
+```
+E(d,k,u,2v)= |Sp_d(K)|/|Sp_(d−2v)(K)|
+       · product_(i=0..z−1) (Q^(d−2v−i)−Q^i)
+       · Q^((u−1)(dk−k(k−1)/2)).
+```
+The first factor places the nonsingular part, the product chooses an ordered isotropic frame in its complement, and the last factor counts lifts: each layer contributes dk free coefficients minus one independent equation per pair. In the feasible case the simultaneous arrow count is
+```
+W · E(b/2,r,2h,rank(C mod t))
+  / E(b,2r,h,rank([[P,C],[C,D]] mod t)).
+```
+This is the same orbit double count as for a single arrow. The numerator counts frames in the canonical root compatible with the specified Gram, and the denominator counts prescribed frames in the entire target orbit. At b=4, r=2, a feasible primitive four-vector frame specifies exactly one root, since its images are already prescribed by T x_i=y_i and T y_i=t x_i.
+
+**Explicit higher-order obstruction.** Use b=12, h=L≥2, r=4, and an independent 8-vector R-frame with Gram diag(J_4,tJ_4), where J_4 is the nondegenerate alternating form on four vectors. Such a frame exists: its residue form has rank four on eight vectors, whose four radical directions fit the remaining four slots in symplectic dimension twelve; then lift its Gram as above. It has C=0 and D=tP, so every triple has a common root (three independent isotropic vectors fit the six-dimensional residue S-space). All four arrows have no common root (four independent isotropic vectors do not fit). This gives a finite all-perspectives test: each triple can use its own root, but their marks cannot be transported in a single root.
+
 ## Exact check in a nonsocle primary
 
 At Q=2,L=2,b=4 there are 240 unmarked roots. A primitive input has 4 roots to a specified same-depth output in the allowed orbit or 8 to a specified one-step-deeper output. A kernel-tail input has 32 roots to a specified nonzero allowable output or 48 roots to zero. The replay enumerates every alternating matrix over the dual numbers (4096 choices) and all 65,536 ordered arrows, without sampling.
