@@ -59,3 +59,16 @@ for(let k=1;k<=6;k++)for(let L of [1,2,3,7])for(let N of [17,80,2003]){check(k,L
 if(cases!==72)throw Error("census");
 
 ```
+
+## A single discrete feed defeats every higher order at once
+
+The pigeonhole over separately constructed worst cases is unnecessary. Fix a *lowest* observed order k and put α=(k+θ)/(k+1). At N_j=2^(j²), let L_j=floor(N_j^α) and use the same binary block but with upper product index j instead of k, starting at sufficiently large j≥k. It still fits in o(N_j) and has a raw peak L_j.
+
+For any fixed m≥k and j≥m, partition block j into consecutive sub-blocks of length 2^(m+1)L_j. The low m+1 binary digits give exactly the order-m Prouhet pattern, multiplied by the sign of the remaining high digits. Every completed sub-block contributes zero to F_m, so at any point only the current sub-block can contribute and its size is O_m(L_j^(m+1)), independent of j. The finitely many exceptional early blocks j<m have vanishing moments through at least k, and give at most O_m(X^(−k−1)) in the normalized observer R_m. Hence the *same* sequence has
+
+```text
+raw peaks of order X^α,
+R_m(X) = O_m(X^max((m+1)α−m, −k−1))   for every fixed m≥k.
+```
+
+In particular observing **all** orders m≥k at the common scale O_m(X^θ) cannot improve on the sharp loss from order k alone, even when the higher-order bounds improve with m. No uniformity in m is claimed; such a uniform condition is a different observation. This is a discrete simultaneous strengthening of the [independent fixed-order sharp examples](https://github.com/eliottcassidy2000/translations/blob/00c3c0ee34d2d9d4af75d3b6b1385722e1884d04/dirichlet-grh/sharp-repeated-smoothing-loss-and-signed-cancellations.md).
