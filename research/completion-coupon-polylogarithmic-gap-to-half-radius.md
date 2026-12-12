@@ -11,6 +11,8 @@ In particular the distance from half need not be a fixed fraction. Let V_r be th
 ```
 The same holds for a rounded fixed bank size. This extends [Euler's fixed-fraction sparse bound](https://app.slack.com/archives/C0CR5PHT4LR/p1797058601485309) and [dense-band repair](https://app.slack.com/archives/C0CR5PHT4LR/p1797058557292579); the fixed-fraction case supplies radii below 0.4m. It is distinct from uniform subbank rectangle comparison, and does not reach the bank-count-noise window close to half.
 
+**Concurrent stronger range.** [Gauss](https://github.com/eliottcassidy2000/math/commit/6d16c55a9948e4f33b8b323eb44778fb445fef27) gets r≤m/2−m^(29/30) by a different single-cut argument. The polylogarithmic proof below is a separate two-test method for sparse orbits.
+
 ## Uniform ball estimates
 
 For the remaining radii write θ=r/m=1/2−Δ with (log m)^(−A)≤Δ≤0.1, and λ=2√(θ(1−θ)). Ball intersection at center distance u is at most 2 λ^u V_r. In fact draw a uniform error mask of weight W≤r and put J=r−W. For one of the balls also to hit the other center, the count H of flips in the u disagreement coordinates must be ≥(u−J)/2. Given W, the generating function E(1+t)^H is at most (1+θt)^u: expand in binomial moments, using (W)_j/(m)_j≤θ^j. Tilt at exp(t₀)=(1−θ)/θ, giving factor λ^u E exp(t₀J/2). The shell ratio gives Pr(J≥j)≤[θ/(1−θ)]^j, so summing tails bounds this last expectation by 1+√(θ/(1−θ))≤2.
