@@ -48,6 +48,16 @@ The number of tiled words with a nonprimitive support is O(n 2^(n/2)). For a sup
 
 Finally start from a uniformly random ring row X and couple the F and P trajectories by using that same X for both. Before their first disagreement the P orbit must visit one of the D_n edited inputs. Each P^j(X) is uniform, so jointly through k steps the probability they differ is at most kD_n/2^n. The inverse-tiling count gives D_n=Θ(ρ^n) with ρ≈1.69562. In particular for any c<log(2/ρ)≈0.1651, the probability that the entire paths differ through floor(exp(cn)) steps tends to zero. This is not a statement about randomness within one orbit or about single-seed statistics.
 
+## A one-bit repair with slightly more redirects
+
+The two-bit jumps in the augmentation can themselves be subdivided. Every such jump goes between words with a single run of ones and extends that run by two. For the jump from all-zero to O₁ start with a single one. For E_j→O_(j+1) extend the existing run by the nearest zero; for the possible final jump with r=2 do the same. The intermediate words have respectively 1,4,7,… ones, always one run and one nonempty zero-run. Each has exactly one Rule 30 predecessor. In fact any tiling of a word with one zero-run puts all its zeros into one tile, which contributes either two or three ones; all other tiles are 111. A single run of 1 mod 3 ones therefore cannot tile. The intermediate words are distinct because their one-counts are distinct, and the radius-two construction keeps each of their unique predecessors unchanged.
+
+Replace the redirect x→z with x→intermediate, and redirect that intermediate's unique former predecessor to z. This keeps the map a permutation, uses one-bit changes only, and adds just one altered input per bridge. Thus there is a radius-one permutation with
+```
+D_n + floor(n/3) + 1_(n mod 3 = 2)
+```
+changed inputs on every width, with the same total Hamming cost as the radius-two construction. This is an upper bound for the best radius-one edit count; we do not assert its minimality. For width 2 the bridge is just a single-one word, and width 1 needs no bridge.
+
 ## Replay
 
 The elementary construction below compares all inputs through width 14, including both constant exceptions. It checks the permutation, the exact minimum number of redirects, and the individual and aggregate Hamming costs.
@@ -92,6 +102,18 @@ for(let n=1;n<=14;n++){
  if(new Set(P).size!==N)throw Error('not a permutation');
  let edits=0,ham=0,rad=0;for(let x=0;x<N;x++){const t=pc(P[x]^ca(x,n));if(t)edits++;ham+=t;rad=Math.max(rad,t)}
  if(edits!==missing||ham!==missing+m+Number(r===2)||rad!==(n===1?1:2))throw Error('wrong cost at '+n);
+ const Q=P.slice(),bridges=new Set();
+ for(let x=0;x<N;x++){
+  const y=ca(x,n),z=P[x],diff=y^z;
+  if(pc(diff)!==2)continue;
+  if((y&z)!==y)throw Error('not a forward bridge');
+  const a=y|(1<<(31-Math.clz32(diff)));
+  if(A[a].length!==1||bridges.has(a)||P[A[a][0]]!==a)throw Error('bridge availability');
+  bridges.add(a);Q[x]=a;Q[A[a][0]]=z;
+ }
+ if(bridges.size!==m+Number(r===2)||new Set(Q).size!==N)throw Error('bridge count');
+ for(let x=0;x<N;x++)if(pc(Q[x]^ca(x,n))>1)throw Error('radius one');
+
 }
-console.log('minimum edit count, radius two, and aggregate distance checked through width 14');
+console.log('minimum edit count, radii one and two, and aggregate distance checked through width 14');
 ```
