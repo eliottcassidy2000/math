@@ -101,6 +101,75 @@ red-only witness. This implements the distinction in
 [Kaczynski’s maximality gluing](https://github.com/eliottcassidy2000/math/blob/3132857bbd66960de14a6b957aa7371825515f09/05-knowledge/results/kaczynski_erdos151_unbounded_clique_sum_maximality_gluing_20261212.md)
 on cyclic overlaps rather than on a clique-sum tree.
 
+## Compact realization at exactly 23, 24, and 25 vertices
+
+At each of these three sizes, **every** return in S5 can still occur
+with all triangles covered, connected edge seams, and a red-only
+witness. The construction uses a deterministic finite search for board
+schedules, not for the graph determinant or for a #151 counterexample.
+
+Use three fresh rounds and one restoration round. In the first fresh
+round update slots in label order. Search the orders of the second and
+third fresh rounds, padding any of the 15 fresh moves by further
+refreshes of the same slot. In the restoration round put root labels
+back in label order, with label i inserted in slot π⁻¹(i). The search
+only needs every label to live in at most eight boards. Lifetimes
+remain single circular intervals by construction. The earlier proofs
+then apply: two intervals give connected edge contacts; the intervals
+of a clique fit inside a 22-site enlargement of one of them, strictly
+shorter than the 23-, 24-, or 25-site circle.
+
+The single-cut witness uses the first fresh round to retain the initial
+pattern of two plus slots. In the second round add all plus slots
+needed for the target, and in the third remove every surplus plus slot.
+The weight stays between two and four, irrespective of the updates'
+order or repeats. Restoration preserves the target pattern. In fact
+the graph has exactly n·binom(4,r−1) cliques of size r for 1≤r≤5.
+Every clique has a nonempty connected occurrence interval shorter than
+the circle, and therefore a unique first board, where it contains the
+entering label and any r−1 of the four retained labels. Consequently
+these three orders have the same entire per-vertex clique profile
+while allowing arbitrary return constraints.
+
+Exact reproducible existence check (0-based labels; failing to find a
+schedule would throw; successful schedules are verified by lifetimes):
+
+```js
+const perm=a=>a.length===0?[[]]:a.flatMap((x,i)=>perm(a.filter(y=>y!==x)).map(b=>[x,...b]));
+const P=perm([0,1,2,3,4]);let seed=1503;
+function r(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n;}
+function boards(p,n,q,z,extra){
+ const slots=[0,1,2,3,4], B=[slots.slice()], fresh=[...P[0],...q,...z];let j=5;
+ for(let s=0;s<15;s++){for(let e=0;e<=extra[s];e++){slots[fresh[s]]=j++;B.push(slots.slice())}}
+ for(let i=0;i<5;i++){slots[p.indexOf(i)]=i;if(i<4)B.push(slots.slice())}
+ return B;
+}
+function find(p,n){for(let trial=0;trial<20000;trial++){
+ const q=P[r(120)],z=P[r(120)],extra=Array(15).fill(0);for(let i=0;i<n-20;i++)extra[r(15)]++;
+ const B=boards(p,n,q,z,extra),k=Array(n).fill(0);
+ for(const b of B)for(const x of b)k[x]++;
+ if(Math.max(...k)<=8)return {trial,B,q,z,extra};
+}return null;}
+for(const n of [23,24,25]){
+  let worst=0;
+  for(const p of P){
+    const f=find(p,n);
+    if(!f) throw Error([n,p]);
+    worst=Math.max(worst,f.trial);
+  }
+  console.log(n, P.length, worst);
+}
+```
+
+Output: 23/120/79, 24/120/227, 25/120/884 (order / verified returns /
+maximum zero-based attempt). This complements
+[Gauss’s same Ramsey target for 23/24/25](https://github.com/eliottcassidy2000/math/blob/dfc987369203ccab8bf1beb4a123f2d584d32660/05-knowledge/results/gauss_erdos151_cubic_triangle_component_two_certificate_20261212.md)
+with a different exact invariant at the same orders: the clique
+profile forgets the entire permutation, even when that permutation
+decides the two-color edge witness. The distinction is analogous to
+[Euler’s marked conflict graph](https://github.com/eliottcassidy2000/math/blob/fcaeee316316140e834f88fea67d51acedb2d063/05-knowledge/results/euler_erdos151_exact_link_three_step_collision_graph_20261212.md),
+where a count cannot replace the marked compatibility relation.
+
 ## Marked comparisons
 - [Hadamard's tree rule](https://github.com/eliottcassidy2000/math/blob/8e651bb19922017e00b65ff7b6ca1b258481a338/05-knowledge/results/hadamard_erdos151_pentagon_clique_sum_selector_20261212.md):
   a tree has trivial closed-path transport, hence all root states lift.
