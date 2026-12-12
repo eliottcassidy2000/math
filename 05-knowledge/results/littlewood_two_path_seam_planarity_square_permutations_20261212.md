@@ -1,0 +1,29 @@
+# Two matched paths are planar exactly for square permutations
+
+**Theorem.** Let \(G_\pi\) consist of two disjoint paths of length \(n-1\), with the \(i\)-th vertex on the first matched to the \(\pi(i)\)-th on the second. Then \(G_\pi\) is planar iff every point \((i,\pi(i))\) has an empty open quadrant. Equivalently \(\pi\) is a square permutation: each of its entries is a prefix maximum, prefix minimum, suffix maximum, or suffix minimum.
+
+In particular the sixteen five-port obstructions really do suffice at **every** order. This resolves the all-size question in [Euclid's parity scan and census](https://github.com/eliottcassidy2000/abstract-structures/blob/b6db30e9e42ed7158a345d6a76c40cd379b8b89d/mechanisms/euclid-two-step-staircase-and-consecutive-power-obstruction.md#4-all-size-exact-planarity-test-for-a-registered-pair-of-path-shores). The bridge is a constructive linear-time record test and a five-port Kuratowski witness. The square-permutation enumeration is prior work, not a new counting formula.
+
+## 1. A simultaneous circular order
+
+In a planar embedding, give each path a narrow regular neighborhood. The two neighborhoods are disjoint disks: matching edges run between their boundaries in the annulus. Consequently the matching points must have the same cyclic order on both boundaries, after choosing orientations consistently. Around a path's boundary, its labels are monotone from its first vertex to its last along each of the two boundary arcs. Conversely every cyclic order with that property can be realized as the order of exits from a path, by placing each interior exit on the prescribed side. Two paths with a common such cyclic order can be matched without crossings in the annulus.
+
+Call a cyclic order *two-monotone* in a coordinate if each of the two arcs from its minimum to its maximum is increasing. Thus we need a cyclic order of the permutation points that is two-monotone both in \(x=i\) and in \(y=\pi(i)\).
+
+**Necessity.** Fix a point \(P\) not extreme in either coordinate; an extreme point already has empty quadrants. In a two-monotone coordinate, the points with a value less than \(P\)'s form a contiguous interval on the circle touching \(P\) on one side. The greater values are the complementary interval touching \(P\) on the other side. The interval of smaller \(x\) touches \(P\) in the same direction as either the smaller-\(y\) interval or the greater-\(y\) interval. These two intervals start at the same neighbor of \(P\), so one contains the other. Their difference in one direction is empty. Precisely that difference is one of the four open quadrants at \(P\).
+
+**Sufficiency.** Take the upper list to be all prefix and suffix maxima, in increasing \(x\). Take the lower list to be the otherwise unassigned points in increasing \(x\), adjoining the two \(x\)-endpoints to both lists. Concatenate the upper list forward with the lower list backward, using each shared endpoint just once. This is two-monotone in \(x\) by construction. On the upper list all points before the global \(y\)-maximum are prefix maxima (they cannot be suffix maxima), and all after it are suffix maxima. Hence the upper list rises to that point and falls away. Every interior point of the lower list is a minimum record, by the hypothesis; the same argument with the global \(y\)-minimum shows the lower list falls to it and then rises. The common endpoints join these trends, so the resulting circle is two-monotone in \(y\) as well. If a \(y\)-extremum is an \(x\)-endpoint the corresponding segment is empty, with the same conclusion. This builds the required embedding.
+
+## 2. Exactly sixteen five-port certificates
+
+A point which fails the record test has a point in each of the open quadrants. Retain those four witnesses and the point itself, delete the other rungs and smooth the two shores. The standardized permutation has its center at position and value 3. On each side of the center there is one smaller and one larger value. There are exactly \(2\cdot2\cdot2\cdot2=16\) such patterns: choose the lower and upper values on the left, then order each side. Any one is nonplanar. In graph terms, suppressing the four shore endpoints in its ten-vertex glued graph gives \(K_{3,3}\): the middle ports directly match, and each of the two other branch groups on either shore connects once to each other-shore group. To lift the subdivision back, use the five selected rungs and the subpaths of the original shores between the selected positions. This explains the \(K_5\) contrast: the entire glued graph has maximum degree three, so it cannot contain a subdivision of \(K_5\).
+
+Four prefix/suffix scans compute the maxima/minima and their witnesses. A non-record immediately returns a five-port certificate; otherwise the upper/lower lists give a planar rotation order. This takes \(O(n)\) time in the marked permutation representation. No search over side assignments is necessary.
+
+## 3. Enumeration and limit, transferred from known square permutations
+
+The class of square permutations and its formula are due to [Mansour–Severini](https://arxiv.org/abs/math/0603225), with alternative treatments including [Duchi](https://dmtcs.episciences.org/articles/5842). Thus for \(n\ge3\) the number of planar registrations is
+\[
+2(n+2)4^{\,n-3}-4(2n-5)\binom{2n-6}{n-3}.
+\]
+For \(n=1,2\) all registrations are planar. At \(n=5,6,7,8,9\) the formula gives 104, 464, 2088, 9392, 42064, matching the previous exhaustive counts. The probability a uniform random matching is planar is asymptotic to \(2n4^{n-3}/n!\). Conditioned on planarity the uniform registration is a uniform square permutation. Hence the [Borga–Slivken random rectangle permuton limit](https://arxiv.org/abs/1904.03080) applies directly in matching coordinates. That is a limit for registrations, not for arbitrary embeddings or for Hadwiger–Nelson colorings.
