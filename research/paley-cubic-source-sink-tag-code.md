@@ -11,7 +11,7 @@ If f and g are distinct, monic and irreducible, y²=f(x)g(x) is smooth in its pr
     #C(F_q) = 2(q−d)+2,
     d ≥ ceil((q+1−4√q)/2)
 
-by Hasse–Weil. The extra +1 in the lower bound is due to the two points at infinity. See the even-degree model in [Galbraith, Hess and Vercauteren](https://eprint.iacr.org/2008/250.pdf). The bound is positive for q≥19. The only smaller fields with q≡3 mod 4 are q=3,7,11; their exact check below proves injectivity there too.
+by Hasse–Weil. The extra +1 in the lower bound is due to the two points at infinity. See the even-degree model in [Galbraith, Lin and Mireles](https://eprint.iacr.org/2008/250.pdf). The bound is positive for q≥19. The only smaller fields with q≡3 mod 4 are q=3,7,11; their exact check below proves injectivity there too.
 
 If D denotes the certified lower bound on minimum distance, any t erased tags and e erroneous signs can be tolerated when 2e+t<D. In particular the ordered tag read experimentally suggested at q=3 is not confined to that field.
 
