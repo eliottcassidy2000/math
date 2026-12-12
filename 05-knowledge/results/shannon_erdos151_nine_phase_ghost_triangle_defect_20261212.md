@@ -71,3 +71,62 @@ if(q0.nd!==5192||q0.sols.length||q1.nd!==18744||q1.sols.length||q2.sols.length!=
 for(const [a,b,t,P] of all.patterns)
  if(t===48 ? (P.edge!==36||P.disjoint!==18||P.vertex) : Object.keys(P).length) throw Error("bad support types");
 ```
+
+## Weighted follow-through: two different Pareto points
+
+The exact minimum red budget for a nine-phase vertex-only rule (allowing any number of nonlifting triangles) is **234**. If the target is allowed only the optimal two nonlifting triangles, the exact minimum rises to **243**. These are restricted minima, not the unrestricted 221–225 search. Each phase-pair class contains a multiple of nine physical edges, so it suffices to exclude respectively 225 and 234. The weighted replay below attaches to each red variable exactly the size of its physical fiber. The bound is monotone under forcing red edges, so the original exhaustive search remains valid. At the lower budgets it visits 133,187 and 47,331 nodes respectively, with no witness. At 234 without the quota it finds 16 successful kernels; at 243 with quota two it finds four. The first witness at the two points reads
+
+```
+{"a":1,"b":39,"t":48,"nd":145,"weight":234,"ghost":8,"edges":[[0,1],[0,2],[0,5],[0,7],[1,5],[1,7],[2,5],[2,7],[3,4],[3,6],[3,8],[4,6],[4,8],[6,8]]}
+{"a":3,"b":64,"t":48,"nd":121,"weight":243,"ghost":2,"edges":[[0,1],[0,3],[0,5],[0,8],[1,2],[1,4],[2,3],[2,5],[2,6],[3,4],[3,8],[4,5],[5,6],[6,7],[7,8]]}
+```
+
+```js
+function ghosts(cap,budget){
+ const S=[1,3,4,9,10,27,30,37],r=4,V=Array.from({length:81},(_,x)=>Array.from({length:r},(_,i)=>Math.floor(x/3**i)%3));
+ const id=A=>A.reduce((s,x,i)=>s+((x%3+3)%3)*3**i,0),sum=(a,b,t=1)=>id(V[a].map((x,i)=>x+t*V[b][i])),dot=(a,b)=>V[a].reduce((s,x,i)=>s+x*V[b][i],0)%3;
+ const edge=new Set(S.flatMap(x=>[x,sum(0,x,-1)])),T=[];
+ for(let i=0;i<81;i++)for(let j=i+1;j<81;j++)if(edge.has(sum(i,j,-1)))for(let k=j+1;k<81;k++)if(edge.has(sum(i,k,-1))&&edge.has(sum(j,k,-1)))T.push([i,j,k]);
+ const reps=V.map((v,i)=>v.find(x=>x)===1?i:0).filter(Boolean), kernels=new Set(), data=[];
+ for(const a of reps)for(const b of reps)if(a<b){
+  const P=V.map((_,i)=>dot(a,i)+3*dot(b,i));const key=P.flatMap((x,i)=>x===0?[i]:[]).join(",");
+  if(kernels.has(key)||S.some(x=>!P[x]))continue;kernels.add(key);
+  const triples=[...new Map(T.map(t=>{const z=t.map(i=>P[i]).sort((a,b)=>a-b);return [z.join(),z];})).values()];
+  data.push({a,b,triples,P});
+ }
+
+ function edgeSolve(T, phase){
+ const P=Array.from({length:9},()=>Array(9));let m=0;
+ for(let a=0;a<9;a++)for(let b=a+1;b<9;b++)P[a][b]=P[b][a]=1n<<BigInt(m++);
+ function tg(t){let z=0n;for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)if(t[a]!==t[b])z|=P[t[a]][t[b]];return z;}
+ const Y=T.map(tg),N=[],G=[];
+ const E=new Map();for(let i=0;i<81;i++)for(const s of S){const a=phase[i],b=phase[sum(i,s)],e=P[a][b];E.set(e,(E.get(e)??0)+1);}
+ function weight(R){let c=0;for(let U=R;U;U&=U-1n)c+=E.get(U&-U)??0;return c;}for(let a=0;a<9;a++)for(let b=a+1;b<9;b++)for(let c=b+1;c<9;c++){const z=tg([a,b,c]);(Y.includes(z)?N:G).push(z);}
+ let nd=0;
+ function go(R,B){
+   nd++;let changed=true,cand,best;while(changed){
+    changed=false;let U=R|B;best=4;cand=0n;
+    for(const t of Y)if(!(t&R)){const u=t&~B;if(!u)return null;
+     if(!(u&(u-1n))){R|=u;changed=true;}
+     else {const n=(u&(u-1n))&((u&(u-1n))-1n)?3:2;if(n<best){best=n;cand=u;}}
+    }
+    for(const t of N)if(!(t&B)){const u=t&~R;if(!u)return null;
+     if(!(u&(u-1n))){B|=u;changed=true;}
+    }
+    if(weight(R)>budget)return null; const g=G.filter(t=>(t&R)===t).length;
+    if(g>cap)return null;
+    if(g===cap)for(const t of G)if(!(t&B)&&(t&R)!==t){const u=t&~R;if(!(u&(u-1n))){B|=u;changed=true;}}
+    if(R&B)return null;
+   }
+   if(!cand)return R;
+   for(let c=cand;c;c&=c-1n){const a=c&-c,g=go(R|a,B);if(g!==null)return g;B|=a;}
+   return null;
+ }
+ const x=go(0n,0n);return {nd,weight:x===null?null:weight(x),ghost:x===null?null:G.filter(t=>(t&x)===t).length,edges:x===null?null:P.flatMap((u,i)=>u.flatMap((b,j)=>j>i&&(b&x)?[[i,j]]:[]))};
+ }
+ const X=data.map(({a,b,triples,P})=>({a,b,t:triples.length,...edgeSolve(triples,P)}));
+ return {total:X.length,nd:X.reduce((s,x)=>s+x.nd,0),counts:[...new Set(X.map(x=>x.t))].map(t=>[t,X.filter(x=>x.t===t).length,X.filter(x=>x.t===t&&x.edges).length]),sols:X.filter(x=>x.edges)};
+}
+const checks=[[84,225,0,133187],[84,234,16,91552],[2,234,0,47331],[2,243,4,44306]];
+for(const [cap,budget,success,nodes] of checks){const g=ghosts(cap,budget);if(g.sols.length!==success||g.nd!==nodes)throw Error("bad weighted threshold");}
+```
