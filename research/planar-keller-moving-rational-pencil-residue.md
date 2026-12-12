@@ -25,7 +25,7 @@ F^*\omega=a^{-1}\omega.
 
 Let \(K=\mathbb C(h)\) and let \(L\) be its relative algebraic closure in \(M=\mathbb C(x,y)\); write \(\ell=[L:K]\). The induced pullback maps \(L\) into itself, and is an automorphism \(\sigma\) there because it is an automorphism on \(K\) and preserves this finite extension degree. Over \(L\), the generic curve with function field \(M\) is geometrically integral, and \(F\) induces an étale map to the conjugate generic curve (equivalently, base change the diagram and examine a component). The source and target have the same genus and number of punctures: conjugating the coefficients by a field automorphism does not change them. The degree on these curves is \([M:F^*M]\), since the pullback is already onto the field of constants \(L\).
 
-For a smooth affine curve of genus g and r punctures, the projective extensions can only ramify over the r target punctures to total order at least \(r(d-1)\), insofar as their preimages lie among the r source punctures. By [Riemann–Hurwitz](https://stacks.math.columbia.edu/tag/0C1B), this forces \(d=1\) if \(2-2g-r<0\). When \(g=0,r=1\), an étale morphism of affine lines is degree one. Thus the only case that can have \(d>1\) is \(g=0,r=2\).
+For a smooth affine curve of genus g and r punctures, the projective extension has ramification over the r target punctures of total order at least \(r(d-1)\), insofar as their preimages lie among the r source punctures. By [Riemann–Hurwitz](https://stacks.math.columbia.edu/tag/0C1B), this forces \(d=1\) if \(2-2g-r<0\). When \(g=0,r=1\), an étale morphism of affine lines is degree one. Thus the only case that can have \(d>1\) is \(g=0,r=2\).
 
 ## The pole orders and the residue norm
 
