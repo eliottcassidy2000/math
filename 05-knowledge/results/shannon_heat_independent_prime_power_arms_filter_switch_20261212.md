@@ -6,7 +6,7 @@ Let K be the cubic field of conductor 13. For e≥1 put F_e=K·Q(zeta_(5^e))^+. 
 ```
 min(130+5^(e+1), 546+5^e).
 ```
-It is cheaper to share the 5-filter at e=1,2, and cheaper to exclude 5 from the filter at e>=3. The first three prices are 155, 255 and 671. By comparison, for any odd prime q other than 5 or 13, K·Q(zeta_(q^e))^+ costs exactly 130+q^e, with no surcharge.
+It is cheaper to share the 5-filter at e=1,2, and cheaper to exclude 5 from the filter at e>=3. The first three prices are 155, 255 and 671. By comparison, for any odd prime q other than 5 or 13 with q^e>3, K·Q(zeta_(q^e))^+ costs exactly 130+q^e, with no surcharge.
 
 ## Projection to independent prime-power arms
 
@@ -18,4 +18,4 @@ Select one such projection for each i. If one original orbit is selected several
 
 In normalized odd multipliers the signed pairs at conductor 13 are {1,5}, {2,3}, {4,6}. A filter prime v_13>0 only gives a common p-power multiplier and cannot improve the cost. With no restriction, the least common sum is 5, giving 130. If 5∤G, none of the individual odd multipliers may be divisible by 5. The first pair can reach weight 21 using twenty-one copies of multiplier 1 against multiplier 21 (signed class 5); it cannot do better because the smaller signed-class-5 multiplier is 5, forbidden. For pair {2,3}, the class-2 allowed values below 21 consist of 11 only (15 is forbidden), whereas class 3 can use only 3 below 21 (the next positive odd representative is 23). Their sums cannot agree below 21. For pair {4,6}, the attainable positive weights below 21 are {9,17,18} and {7,14,19}, respectively. Thus the unrestricted minimum under 5∤G is exactly 2·13·21=546, attained with G=21.
 
-A single reduced conductor 5^e phase has to occupy an original size divisible by 5^(e+v_5(G)), and one such block attains the lower bound. Under 5|G the cubic arm can cost 130 and the other costs at least 5^(e+1); G=5 attains both. Under 5∤G their exact simultaneous costs are 546 and 5^e, attainable together at G=21. Comparing the two gives the stated switch when 4·5^e crosses 416. For the different prime q the standalone cubic filter G=5 is already coprime to q, so both lower bounds are simultaneously attained.
+A single reduced conductor 5^e phase has to occupy an original size divisible by 5^(e+v_5(G)), and one such block attains the lower bound. Under 5|G the cubic arm can cost 130 and the other costs at least 5^(e+1); G=5 attains both. Under 5∤G their exact simultaneous costs are 546 and 5^e, attainable together at G=21. Comparing the two gives the stated switch when 4·5^e crosses 416. For the different prime q the standalone cubic filter G=5 is already coprime to q, so both lower bounds are simultaneously attained. The excluded q^e=3 is trivial, since Q(zeta_3)^+=Q and no additional arm is required.
