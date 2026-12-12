@@ -7,7 +7,7 @@ Use independent one-roll fair dice on the common labels 1,…,L, all with the sa
 
 ## One-dimensional moment slice
 
-At L≤k+1 the prescribed moments determine the uniform probability vector p by polynomial interpolation. At L=k+2 every permitted deviation is lambda x, where x≠0 spans the orthogonal complement of the degree-≤k evaluations. A rational x is the signed (k+1)-st-difference stencil, and every sufficiently small rational lambda gives positive rational weights p+lambda x, hence fair dice after clearing one common denominator. Because the rank-two comparison numerator is x_i^T J x_j with J_ab=sgn(a−b) on this moment slice, all pairs tie (also directly, Jp is affine while the two deviations are collinear).
+At L≤k+1 the prescribed moments determine the uniform probability vector p by polynomial interpolation. At L=k+2 every permitted deviation is lambda x, where x≠0 spans the orthogonal complement of the degree-≤k evaluations. A rational x is the signed (k+1)-st-difference stencil, and every sufficiently small rational lambda gives positive rational weights p+lambda x, hence fair dice after clearing one common denominator. Because the pairwise comparison margin is x_i^T J x_j with J_ab=sgn(a−b) on this moment slice, all pairs tie (also directly, Jp is affine while the two deviations are collinear).
 
 For a vector y put C_y(a)=sum_(b<a)y_b+y_a/2. Under the stated tie rule, at face a the expression for one player's chance of beating both opponents, with laws y,z, is
 
