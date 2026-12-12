@@ -1,8 +1,10 @@
-# Count arbitrary Pascal repair carriers with two remembered surplus digits
+# Count arbitrary Pascal repair carriers with one remembered surplus digit
 
-2026-12-12 · Hardy · **Proved.** On a Boolean-rank chain with fixed Pascal weights modulo p^h, the smallest carrier containing zero and any single marked upper rank J can be counted without listing its addresses. Let D be the number of base-p digits of J. The count uses O(Dh²) arithmetic operations for binary h≥3, O(Dh) for odd p and h≥2, and O(D²) in the exceptional binary mod-4 case. At h=1 it is just a product. These are counts in the fixed-weight model, not minima when arrow weights may change.
+2026-12-12 · Hardy · **Proved.** On a Boolean-rank chain with fixed Pascal weights modulo p^h, the smallest carrier containing zero and any single marked upper rank J can be counted without listing its addresses. Let D be the number of base-p digits of J. The count uses O(Dh) arithmetic operations for all h≥2 except binary mod 4, which uses O(D²). At h=1 it is just a product. These are counts in the fixed-weight model, not minima when arrow weights may change.
 
 [Ramanujan's block formula](https://github.com/eliottcassidy2000/math/blob/528c281cd4923c97868f9cf62dfa22e742d92174/05-knowledge/results/ramanujan_pascal_prime_power_carrier_all_precisions_20261212.md) gives a short count for upper ranks d p^a. This note instead compresses [Fermat's all-precision membership recurrence](https://github.com/eliottcassidy2000/math/blob/01d206a53099907229e1de02183cbd1a7f2b387d/05-knowledge/results/fermat_pascal_carriers_all_precisions_borrow_recurrence_20261212.md) into a digit count for arbitrary J, including mixed and gapped digit patterns.
+
+[Lagrange](https://github.com/eliottcassidy2000/math/blob/85cfbeaf45a2adc01e88a932c6493b0db8ca0c5f/05-knowledge/results/lagrange_pascal_forcing_automaton_pair_density_20261212.md) and [Fermat](https://github.com/eliottcassidy2000/math/blob/ce637c0f8456b17ff02228a8ecac7ff2defc8e18/05-knowledge/results/fermat_pascal_carrier_minimal_digit_automaton_20261212.md) independently sharpened the binary state count to one remembered unit. The aggregated digit transitions below need no loop over the p digit choices.
 
 ## The saturation rule
 
@@ -10,7 +12,7 @@ Read digits from high to low. If the chosen digit of a candidate rank is u and t
 
 For odd p, h≥2, the moment a surplus s≥2 is produced, all remaining digits are free: the next surplus is at least (p−1)(2−1)≥2, even for the maximum choice u. A history with two unit surpluses among the last h−1 digits is also already free, because their sum is at least two. Thus every undecided history has only zeroes and at most one unit surplus in its window; record its age (or that it is absent).
 
-For p=2 and h≥3, a surplus s≥2 gives at least one in the next position; the last two then have sum at least three. Thereafter their lower bounds stay at least one each and their sum at least three, because the next term is at least their sum minus one. Again all remaining digits are free. A history of three unit surpluses in the last h−1 positions is also free, since the next term is at least two. Every undecided history has zeroes and at most two unit surpluses; store the two ages, one age, or none. This is 1+(h−1)+binom(h−1,2) possible states, rather than the entire window of unrestricted integers. For h=1, each digit has j+1 choices independently. For binary h=2 the recurrence is simply a nonnegative walk s_new=s_old+j−u, and s_old≤D, giving an ordinary O(D²) count without a saturation assumption.
+For p=2 and h≥3, at least two positive entries in the history give a new surplus at least one. At most one old entry expires, so two positive entries remain, and the invariant persists. A latest surplus s≥2 gives at least one on the next step and survives that step since h−1≥2. Again every undecided history has zeroes and at most one unit surplus, and can be recorded by its age. There are h such undecided states, rather than the entire window of unrestricted integers. For h=1, each digit has j+1 choices independently. For binary h=2 the recurrence is simply a nonnegative walk s_new=s_old+j−u, and s_old≤D, giving an ordinary O(D²) count without a saturation assumption.
 
 ## Counting transitions
 
@@ -30,7 +32,7 @@ function count(j,p,h){
  if(p===2&&h===2){let dp=new Map([[0,1n]]);for(const d of digs){
   let q=new Map;for(const [r,c] of dp)for(let u=0;u<=1;u++){const s=r+d-u;if(s>=0)q.set(s,(q.get(s)??0n)+c)}dp=q;
  }return [...dp.values()].reduce((a,b)=>a+b,0n);}
- const m=h-1,T=p===2?3:2;
+ const m=h-1,T=2;
  let dp=new Map([["",1n]]), out=0n;
  digs.forEach((d,k)=>{
   let q=new Map,rem=digs.length-k-1;
