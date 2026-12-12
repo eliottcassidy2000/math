@@ -28,6 +28,14 @@ To calculate that rank, the kernel of D_ℓ in matrix-entry notation is 1−ℓ(
 ```
 (up to a common minus sign), because the binomial signs cancel mod p. Homogeneous evaluation spaces in degrees 0 through p−1 are independent as functions on F_p²: all their monomials have each exponent <p. Thus the moment and output degrees can be audited separately. For three distinct directions their powers span dimension 2 in degree 1 and 3 in each degree 2,…,p−1. After a projective change use x,y,x+y; the mixed monomial gives independence. At r=1 the paired rank is 2, at r=p−2 it is 2, and at r=p−1 it is 1 (the sum of the three powers is nonzero). Each r=2,…,p−3 gives rank 3 because both power triples are independent. The result is 2+2+1+3(p−4)=3p−7.
 
+### All partitions of directions
+
+In fact for any odd prime and any k with 1≤k≤p, the gluing quotient for a k | (p+1−k) partition of the projective directions is
+```
+                  (Z/p)^[ k(p+1−k)−1 ].
+```
+It is independent of which directions were chosen. To see this, replacing the chosen set by its complement negates D modulo p on the augmentation space: the sum over all directions is pI+J (one direction annihilates each nonzero difference). Work on the smaller side of size h=min(k,p+1−k). For h distinct projective directions the space of their powers of degree j<p has dimension min(h,j+1); use the Vandermonde matrix on distinct slopes, including the infinity column if present. For each term with r and p−1−r, at least one side has degree ≥h−1, hence its h vectors are independent. Pairing the two sides has rank min(h,r+1,p−r), with no possible cancellation from excess columns. Summing over r=1,...,p−1 gives h(p+1−h)−1 as claimed. This proves in particular that the odd-prime gluing defect is always one-digit torsion, even though its rank is largest near the balanced partition.
+
 The torsion here comes from returning to the *same integral chart* after splitting the rational eigenspaces. It is distinct from the [binary Golay two-torsion gluing](ramanujan_binary_golay_89_cell_associativity_six_mark_torsion_20261212.md) and from the two-lift parity obstruction on the full E(F_(89²)) group. No transfer to the unbounded ordinal problem is asserted.
 
 ## Replay
