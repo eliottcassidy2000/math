@@ -42,6 +42,17 @@ Thus [the previously computed Gram Smith group](https://github.com/eliottcassidy
 ```
 Consequently the least denominator of the visible (or hidden) packet-graph projector is lcm(16,3,125,7)=42,000. Over Z_p the split is integral precisely for primes outside {2,3,5,7}. This gives the full obstruction, not only the exponent. In demand coordinates the discriminant pairing on W^*/W is represented by z^T (CC^T)^+ z' modulo Z for z,z' in L: the unique visible lifts are C^T(CC^T)^+z and C^T(CC^T)^+z'. The hidden pairing has the opposite sign by the ambient unimodular gluing.
 
+## The power-basis denominator is not the lattice denominator
+
+Interpolate the projector as a polynomial in the unmarked adjacency R, taking value one on the four visible eigenvalues and zero on the four hidden eigenvalues. Its unique degree-at-most-seven expression is
+```
+(912324000 R + 72698300 R² - 37537540 R³ - 1715683 R⁴
+ + 344843 R⁵ + 9887 R⁶ - 607 R⁷) / 1799280000.
+```
+This is checked by evaluating the eight eigenvalues. The numerator coefficients have gcd one with the denominator. Since the minimal polynomial of R is monic and integral, any integral polynomial numerator in another representation reduces to degree at most seven without increasing its denominator. Thus 1,799,280,000 is the least denominator **in the power basis**, whereas 42,000 is the least entrywise denominator as a matrix. Their ratio is 42,840.
+
+In particular the prime 17 appears in the polynomial rule but not the lattice glue. The visible -7 and hidden 10 bands coincide modulo 17, so an F_17 polynomial in the reduced adjacency cannot separate them. Yet the integral projector over Z_17 separates the two spaces: the division by 17 takes place on an integer matrix rather than on each polynomial coefficient. No analogous unconditional reconstruction using only the graph over F_17 is claimed.
+
 ## Replay
 ```js
 
