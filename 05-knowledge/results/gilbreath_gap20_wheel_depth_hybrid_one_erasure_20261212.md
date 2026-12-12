@@ -1,6 +1,6 @@
 # Two ways to read maximal gap-20 depth, and the unique joint erasure bank
 
-On the 80 wheel addresses selecting the 31 full 200-site gap-20 completions, depth takes values 13,15,16 with address counts 66,10,4. There are two minimal noiseless decoders, one in CRT residues and one in site membership:
+On the 80 wheel addresses selecting the 31 full 200-site gap-20 completions, depth takes values 13,15,16 with address counts 66,10,4. There is a unique minimal noiseless decoder in each pure measurement model (CRT residues only or site membership only):
 
 * The unique two-prime decoder is {71,83}. In offset-residue coordinates, 71 equal to 69 gives depth 15; 83 equal to 65 gives depth 16; all other addresses give depth 13. The two exceptions never occur together. As a single test, 83 alone detects 16. Read 71 first and only query 83 if 71 is 19: this needs a second query on 12 of 80 addresses.
 * The unique two-site decoder is {353,480}, in half-offsets. Omission of 353 means depth 15; omission of 480 means depth 16. Neither omitted means depth 13, and both omitted never occur.
