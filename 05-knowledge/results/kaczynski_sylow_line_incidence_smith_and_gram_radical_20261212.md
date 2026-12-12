@@ -14,7 +14,18 @@ The character evaluations of [the twelve-color scheme](https://github.com/eliott
 \]
 Here the conjugate pair is \(6-\omega,6-\bar\omega\), with \(\omega=(1+\sqrt{21})/2\), and its product is 25. They are positive; the rational rank is 1393. In the replay they arise from the 638 character \(2-\omega\), so the quadratic contribution to the Gram has a norm concentrated at 5, unlike the ramified ternary order comparison of the degree-99 generator.
 
-Only primes \(2,3,5,11\) can divide a nonzero invariant factor of \(L\). Indeed the product of the nonzero Gram eigenvalues has no other prime factor. It is the sum of principal \(1393\)-minors of \(LL^\top\), hence by Cauchy–Binet the sum of squares of the \(1393\)-minors of \(L\). If reduction loses rank at a prime, that prime divides every such minor. Exact modular ranks at \(2,3,5,11\) are \(1392,1393,1393,1393\). Unit pivot elimination modulo four finds one valuation-one pivot among the nonunit columns, proving the claimed Smith list without an integer Eisenstein elimination of the whole \(1750\times1750\) matrix.
+Only primes \(2,3,5,11\) can divide a nonzero invariant factor of \(L\). Indeed the product of the nonzero Gram eigenvalues has no other prime factor. It is the sum of principal \(1393\)-minors of \(LL^\top\), hence by Cauchy–Binet the sum of squares of the \(1393\)-minors of \(L\). If reduction loses rank at a prime, that prime divides every such minor. Exact modular ranks at \(2,3,5,11\) are \(1392,1393,1393,1393\). Unit pivot elimination modulo four finds one valuation-one pivot among the nonunit columns, proving the claimed Smith list without an integer Smith elimination of the whole \(1750\times1750\) matrix.
+
+## Two real-isospectral Gram forms have distinct 5-adic Smith lists
+
+The transposed Gram \(L^\top L\) has exactly the same real spectrum, but rank **1142** at 5 instead of 1203. The nonzero pivots by 5-adic valuation are:
+
+| Gram | depth 0 | depth 1 | depth 2 | depth 3 |
+|---|---:|---:|---:|---:|
+| \(LL^\top\) | 1203 | 145 | 26 | 19 |
+| \(L^\top L\) | 1142 | 145 | 36 | 70 |
+
+These counts already sum to 1393 and therefore rule out all higher depths. The determinant valuations of the row and column discriminant forms are respectively 254 and 427. Their sum is the independently forced 681: if \(U,V\) are primitive column bases of the rational column and row spaces, write \(L=USV^\top\) with \(S\) integral and a unit determinant at 5 by the incidence Smith form. The product of nonzero Gram eigenvalues is \((\det S)^2\det(U^\top U)\det(V^\top V)\). At 5 that product has valuation \(105+2\cdot288=681\). Primitivity of the common incidence preserves the total, but the two views split it differently, even though their real spectra agree.
 
 ## Replay
 
@@ -110,4 +121,9 @@ const n2=valuations(line.I.map(r=>Array.from({length:line.I.length},(_,i)=>+r.in
 
 if(modrank(line.B.map((r,i)=>[i,i,i,i,...r]),5)!==1203)throw Error("Gram reduction");
 
+
+
+const aa=valuations(line.B.map((r,i)=>line.B.map((_,j)=>j===i?4:Number(r.includes(j)))),5,5);
+const bb=valuations(line.cl.map(v=>{const r=Array(line.cl.length).fill(0);for(const i of v)for(const j of line.I[i])r[j]++;return r;}),5,5);
+if(aa.join()!=="1203,145,26,19,0"||bb.join()!=="1142,145,36,70,0")throw Error("paired 5-adic Smith");
 ```
