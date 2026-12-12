@@ -104,3 +104,43 @@ if(JSON.stringify(shifts)!=='[[0,4,9,19,9,9,8,14,19],[0,5,3,4,14,17,11,5,12]]')t
 if(log.get(2)!==801||!decimal(2|32)||dist(flat(8|16),flat(64|128),flat(4|256))[2]!==1)throw Error('bench');
 console.log(summary);
 ```
+
+## One physical erasure: sharp price 22 more slots
+
+Prompted by [Hardy's robust 34-readings](https://github.com/eliottcassidy2000/math/commit/d971442ee27ea8fdabbba2335e05a99ec2cf6879), delete one syndrome label *from every bank where it occurs*, not one witness or just one slot. Keep the same restriction that every bank is invariant under recentered +100 before the erasure.
+
+- The unique 66-slot schedule has 110 vulnerable targets, of which 66 have only one witness. Each of the 66 input labels is essential for some target.
+- The least robust total is **88**, with 10 optima. Four of those are pairwise disjoint. Example: AE / BCDH / FG (22+44+22). Direct deletion of each of the 88 labels in that example preserved all 2,047 targets.
+- The least possible largest-bank size is **44**, with 224 optima when the total is not restricted.
+
+For a target, intersect the three-element label *sets* of every witness. A deletion can remove the target exactly when the intersection is nonempty. Taking intersections by slot instead would be wrong when the banks overlap: a single label may change slots across witnesses. The following continuation of the replay checks all unordered schedules on the 31 nonempty unions of the five recentered decimal orbit blocks.
+
+```js
+const paired=[1,34,260,24,192];const masks=Array.from({length:31},(_,j)=>paired.reduce((m,b,i)=>m+(((j+1)>>i&1)?b:0),0));
+const opts=masks.map(m=>[m,flat(m)]);
+function test(a,b,c){const p=new Int16Array(M).fill(-1),q=p.slice(),r=p.slice(),reps=new Uint16Array(M);let hit=0,robust=0;
+for(const x of a)for(const y of b)for(const z of c){const k=(x+y+z)%M;if(!reps[k]++){p[k]=x;q[k]=y;r[k]=z;hit++;}else{
+if(p[k]!==x&&p[k]!==y&&p[k]!==z)p[k]=-2;
+if(q[k]!==x&&q[k]!==y&&q[k]!==z)q[k]=-2;
+if(r[k]!==x&&r[k]!==y&&r[k]!==z)r[k]=-2;
+}}
+for(let k=0;k<M;k++)if(p[k]===-2&&q[k]===-2&&r[k]===-2)robust++;
+const bad=new Set;for(let k=0;k<M;k++)if(reps[k])for(const x of [p[k],q[k],r[k]])if(x>=0)bad.add(x);
+return [hit,robust,reps.filter(x=>x===1).length,bad.size];
+}
+const solutions=[[],[],[]],best=[268,268,90];let bestDisRobust=-1,bestDis=[];
+for(let i=0;i<31;i++)for(let j=i;j<31;j++)for(let k=j;k<31;k++){
+const [[x,a],[y,b],[z,c]]=[opts[i],opts[j],opts[k]];
+const dis=((x&y)|(x&z)|(y&z))===0, cost=a.length+b.length+c.length,max=Math.max(a.length,b.length,c.length);
+if(!dis&&cost>best[0]&&max>best[2])continue;
+const [hits,robust]=test(a,b,c);if(dis){if(robust>bestDisRobust){bestDisRobust=robust;bestDis=[];}if(robust===bestDisRobust)bestDis.push([x,y,z].map(names).sort())}
+if(robust!==M)continue;
+const vals=[cost,dis?cost:269,max], row=[x,y,z].map(names).sort().join('/');
+for(let t=0;t<3;t++){if(vals[t]<best[t]){best[t]=vals[t];solutions[t]=[];}if(vals[t]===best[t])solutions[t].push(row)}
+}
+const summary2=[best,solutions.map(x=>x.length),test(flat(24),flat(192),flat(260))];
+if(JSON.stringify(summary2)!=='[[88,88,44],[10,4,224],[2047,1937,66,66]]')throw Error(JSON.stringify(summary2));
+console.log(summary2);
+```
+
+There is also a separate small lift check, suggested by Fermat: 100^11 is 1+8·23 mod 23² and −1+79·89 mod 89². Thus the order of either signed clock acquires a fresh factor p at every extra p-digit for p=23 and 89 (the sign modifies the base 2-part only). This follows from binomial expansion of the first nonzero digit of its order power, and does not supply a lift of the decoded Golay cell.
