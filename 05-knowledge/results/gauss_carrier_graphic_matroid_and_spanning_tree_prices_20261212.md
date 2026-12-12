@@ -44,6 +44,12 @@ Since the finite set of trees is fixed, for sufficiently small \(\tau\) it first
 \]
 All six pair maxima are identical. There are sixteen feasible spanning trees, twelve paths and four stars; the endpoint role matters in the carrier inverse even after fixing the number of feasible overlaps. This is one way a \(3+1\) vertex layout and a four-mark path can have identical pairwise inputs but different assembled cost.
 
+### Exact assembly already encodes Hamilton paths
+
+For connected unweighted input \(G\) on \(n\) vertices, choose the rational window width as above and also \(\tau\le1/(8n^4)\). Use rational strong-bias value \(b=7/9\), so \(Y=10/7\) and \(\theta=50/49\). Let \(S_{P_n}\) be the path score, computed by rational elimination whether or not \(G\) contains a path spanning all vertices. Deciding whether the normalized assembled price is at most \(S_{P_n}+\tau^2\) is NP-complete in the finite graph description.
+
+Indeed, the Neumann-series terms from degree three onward are bounded in absolute value by \(n(n\tau)^3/(1-n\tau)\le\tau^2/4\), uniformly for every tree. Nonpath trees have a squared-degree excess of at least 2. Hence every such score exceeds \(S_{P_n}+\tau^2\), while a Hamilton path gives exactly \(S_{P_n}\). This is a polynomial-bit reduction from undirected Hamilton path (window addresses have \(O(|E|)\) bits); the usual reduction from undirected Hamilton cycle splits one vertex into endpoint copies and attaches a forced leaf to each. Membership in NP follows by certifying a spanning tree and evaluating its rational score. The complexity statement is about this rational window-description class, not about numerical sampling of a million-bit signed word.
+
 ## Replay
 
 Exact integer phases verify the nonzero voltages (12 rooted loop orientations) and each of the sixteen spanning-tree alignments for \(K_4\); exact fraction elimination verifies both types' prices.
