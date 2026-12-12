@@ -6,7 +6,7 @@ This is an exact translation into tournament data, not a new arithmetic bound. I
 
 For a primitive Dirichlet character χ use the entire completed function ξχ, multiplying the conductor-one completion by s(s−1). Write F(z)=ξχ'/ξχ(Φ(z)), with Φ(z)=1/2+(1+z)/(1−z). It is analytic near z=0; there Φ(0)=3/2. All Taylor coefficients f_k of its germ come from the absolutely convergent Euler logarithmic derivative −∑ Λ(j)χ(j)j^−s, the conductor and gamma derivatives, and the two explicit conductor-one correction terms. Thus this construction uses neither zero locations nor values in an unknown continuation region as input. Put a_0=Re f_0, a_k=f_k/2 for k>0, and a_{−k}=conjugate(a_k). On vertices 0,…,n−1 put Q_n(i,j)=a_{j−i}.
 
-**Dirichlet GRH for χ is equivalent to Q_n being positive semidefinite for every n.** For the forward direction take a nonzero line point s_* with Re s_*=1/2. The conjugate reflection functional equation gives Re(ξχ'/ξχ)(s_*)=0. Hadamard's order-one factorization gives an absolutely convergent difference of logarithmic derivatives at s and s_*. On GRH every Re(1/(s_*−ρ))=0, so
+**Dirichlet GRH for χ is equivalent to Q_n being positive semidefinite for every n.** For the forward direction take a zero-free line point s_* with Re s_*=1/2. The conjugate reflection functional equation gives Re(ξχ'/ξχ)(s_*)=0. Hadamard's order-one factorization gives an absolutely convergent difference of logarithmic derivatives at s and s_*. On GRH every Re(1/(s_*−ρ))=0, so
 \[
 \operatorname{Re}\frac{\xi_\chi'}{\xi_\chi}(s)
 =\sum_\rho\frac{\operatorname{Re}s-1/2}{|s-\rho|^2}\ge0
@@ -46,3 +46,19 @@ Two-point data cannot replace this register even for Toeplitz matrices: take n=3
 - [Moore slot gluing](https://github.com/eliottcassidy2000/math/blob/6fb6a619b4d6b4016ba19434f20adef862998f47/05-knowledge/results/fano_board_45bit_bott_moore_slots_20261204/README.md) uses the same star normalization to expose triangular holonomy, but its matrices require a common invariant simplex. This scalar U(1) test neither gives that common simplex nor implies Moore-57.
 - [Fraction-game quotients](https://github.com/eliottcassidy2000/math/blob/6fb6a619b4d6b4016ba19434f20adef862998f47/05-knowledge/results/nim39_fraction_dynamics_20261210/FRACTIONS.md) retain signed cycle type after forgetting states. Here the group-valued version proves concretely why forgetting cycle phase loses the sign verdict.
 - [Tricuspidal reciprocal-cubic probe](https://github.com/eliottcassidy2000/math/blob/6fb6a619b4d6b4016ba19434f20adef862998f47/04-computation/jc2_tricuspidal_reciprocal_cubic_toric_extension_thm3851.py) distinguishes local characters from their shared linear relation. The explicit analogue here is c_k=g_k g_1/g_{k+1}: they are independent, but arbitrary additional triangles are constrained products, not additional readings.
+
+## Exact bridge to the residue triangle-energy encoding
+
+[Euler's residue-shore representation](https://github.com/eliottcassidy2000/translations/blob/main/dirichlet-grh/triangle-circulation.md) uses the functions S_χ(X), obtained by finite Fourier transform of the residue triangle data with the total-mass track, after adding the prime powers (or starting directly with von Mangoldt weights). Here S_χ(X)=Σ_{j≤X}Λ(j)χ(j)(1−j/X). There is a direct transport of the actual observations, not just a logical equivalence of the final conjectures.
+
+For Re s>1 its Mellin integral is
+\[
+\frac{L'}{L}(s,\chi)=-s(s+1)\int_1^\infty S_\chi(X)X^{-s-1}\,dX .
+\]
+Let \(\ell_j(u)=[z^j]\exp(-uz/(1-z))\), the Laguerre polynomials of index −1. Then the kth Taylor coefficient of the Euler part of F in the first section is
+\[
+-\sum_{j=0}^k p_j\int_1^\infty
+ S_\chi(X)X^{-5/2}\ell_{k-j}(2\log X)\,dX,\qquad
+p_0=15/4,\quad p_j=4(j+1)\ (j\ge1).
+\]
+Indeed Φ(z)=3/2+2z/(1−z) and Φ(z)(Φ(z)+1)=(15+2z−z²)/(4(1−z)²). Differentiation under the integral holds on a fixed sufficiently small z-disk where Re Φ(z)>1, since S_χ(X)=O(X log X). Add the known archimedean and conductor-one terms for the complete germ. Conversely the full Euler germ determines its Mellin transform on Re s>1 by analytic uniqueness, hence S_χ by Mellin uniqueness (it is continuous). This reverse statement uses the full complex germ, not just its real constant and not just a finite register or the already squared scalar triangle energy. One can carry the imaginary constant in one extra mark. No quantitative finite-order inverse or arithmetic estimate is inferred.
