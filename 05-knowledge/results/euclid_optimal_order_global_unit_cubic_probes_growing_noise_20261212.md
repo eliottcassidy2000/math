@@ -25,6 +25,10 @@ For any fixed 0<δ<1 and N independent probes, the probability that a fixed pair
 
 Each discrete unit-phase probe is a multiple of six, bounded in absolute value by 6 binom(n,3), so has only O(n³) exact outputs. Distinguishing all 2^m classes requires Ω(n²/log n) noiseless readings even adaptively. This lower bound is specific to the discrete global unit-phase family; it is not a lower bound for arbitrary exact real-valued probes.
 
+## Square-root margin ceiling
+
+For any fixed bank of unit-magnitude Hermitian cubic probes, fix an edge and average over a uniform labeled tournament paired with its one-arc flip. In a given probe the trace difference is 12 times a signed sum over the n−2 triangles through that edge, with deterministic coefficient magnitudes at most one. The distinct triangle sign monomials are orthogonal under the uniform tournament, so the expected squared difference is at most 144(n−2). Consequently the average fraction of slots separated by at least L is at most 144(n−2)/L². A bank promising such separation in at least a fraction β of slots for *every* inequivalent pair must have L≤12 sqrt((n−2)/β). The same argument permits arbitrary unit phases, not just fourth roots. Thus the exponent 1/2 cannot be exceeded at any fixed positive relative distance. Attaining the exact square-root scale and O(n²/log n) probes simultaneously remains open here.
+
 ## Archive crossover
 
 The fourth-moment proof detects tetrahedral dependencies among triangles. The near-square-root margin uses a different handle: cut-minimal support makes dense differences have many separate cubic monomials, while sparse differences can be conditioned down to many separate quadratic monomials. This is why neither a single noisy extracted triangle nor a counting argument on differing pairs alone gives the result.
