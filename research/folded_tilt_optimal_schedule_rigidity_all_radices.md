@@ -39,3 +39,12 @@ In particular the binary optimal family consists of one odd numerator over every
 They exhaust all L residues independently of the unit choices: reduce modulo b_r to recover the last digit, subtract it, divide by b_r, and repeat. Consequently the shift law on the unfolded midpoint grid is uniform on one parity class. Folding at 0 pairs index i with −1−i, which has opposite parity, hence maps either one parity class bijectively to the L folded midpoint addresses. The composition is exactly the uniform averaging matrix, from every starting address. No finite random-registration approximation is used.
 
 This attains the support bound with heterogeneous branching. In any equal-choice stage construction whose full path count is B=∏b_j, exact uniform rows on L states require L|B just from integer path multiplicity, not only B≥L. The mixed-radix schedule realizes the minimal possible path count B=L for any prescribed factorization of L.
+
+## The r binary certifying modes also give a stable address
+
+For b=2 it suffices to observe the multipliers at 1,2,…,2^(r−1) (powers of two only). For each fixed r, if these r multipliers have magnitude at most ε and ε is sufficiently small, then after permutation
+```
+dist(t_j, {odd/2^j}) ≤ (2/c_r)^(r−1) ε / 2^j,
+c_r=sin(π/2^r).
+```
+Here is a constructive proof. Let η=ε^(1/r). Each test at 2^(j−1) has some factor of magnitude at most η, so some stage lies within η/2^j of the corresponding odd-numerator grid (using arcsin η≤πη/2). The neighborhoods belonging to the different j are disjoint for η<2^(−r−1), since distinct dyadic levels are separated by at least the unit of the finer one. Thus the assignments form a permutation. At the assigned exact dyadic schedule, every nonassigned factor in any of the r tests has magnitude at least c_r. The cosine Lipschitz bound makes those factors at least c_r/2 when η is small enough in terms of r. The assigned factor then has magnitude at most (2/c_r)^(r−1)ε. Applying the distance-to-zero estimate again gives the displayed linear bound. So near-cutoff rigidity can be certified from just r measurements, without assuming approximate cancellation in all the intervening modes. The constants are allowed to deteriorate with r.
