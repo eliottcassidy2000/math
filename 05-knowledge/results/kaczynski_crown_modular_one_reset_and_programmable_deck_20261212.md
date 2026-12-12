@@ -33,3 +33,19 @@ Start with the Shannon A/B seeds (n_0=1 five-vertex slot each). At stage j, appe
 The same extremal card Q followed by d singletons attains that coefficient exactly. The wrapper construction and invariance of the full indexed path masks apply to the larger cube without changes. Padding *after* all commutators cannot alter this invariant; padding inside extends its arithmetic.
 
 For any fixed finite bank of primes, one can prescribe each valuation v_p(q_j) independently at each level by selecting q_j using CRT with q_j≥n_j. This programs the precision of the first visible tournament card while leaving its order unchanged. Within this construction the least number of slots for a prescribed table is obtained by choosing each q_j to be the least eligible integer ≥n_j: a smaller bound at any stage can only enlarge the options at the next. The factor 5^d is compulsory for these seeds. This is a finite programmable common factor, not a sharp minimum over all cube pairs.
+
+## The complete one-B precision tradeoff modulo p^e
+
+In the weight-one slice let L=k−1 and v=floor(log_p L). Put t=max(0,v−e+1) for e≥1. The exact minimum of the *longer* of the two jets, with the other jet arbitrary, is
+```text
+p=2 : 2^(t+1)−1,
+p=3 : 1 if e≥v+2, and 3^t+1 otherwise,
+p≥5 : p^t.
+```
+This is complementary to Shannon's [one-A precision result](https://app.slack.com/archives/C0CR5PHT4LR/p1797065403354709). One B produces a geometric polynomial in the A multiplier instead of a binomial power of the B multiplier.
+
+For a pair whose displacement is d=p^w u, with p not dividing u, the factor S_u(T_A^(p^w)) has unit constant term. The common prefix powers of T_A are units as well. Consequently both ends see the same first nonzero order modulo p^e, determined by D S_(p^w)(T_A). Higher w is always at least as difficult, since each further geometric factor multiplies the old polynomial. It is enough to take w=v.
+
+At odd primes x'=T_A−1 is an invertible integral change of formal variable (its linear coefficient is −2). In this coordinate S_(p^v) has coefficient binom(p^v,j+1) at x'^j, of valuation v−v_p(j+1); the identity follows from binom(p^v,j+1)=p^v/(j+1)·binom(p^v−1,j), the last binomial a unit. Its first coefficient below valuation e is thus at order p^t−1. For p≥5 the other factor D is a unit. At 3 the constant term of D is exactly 3 and its linear term is a unit. For e≥v+2 the constant survives immediately. Otherwise all coefficients before order 3^t are divisible by 3^e: the first potential geometric contribution at 3^t−1 is still multiplied by the constant 3. At order 3^t that contribution times the linear unit is the only one of valuation v−t (the constant times the geometric coefficient at order 3^t has larger valuation, or that coefficient is zero). This proves the odd-prime orders.
+
+At 2 factor S_(2^v)(T_A)=product_{j=0}^{v−1}(1+T_A^(2^j)). The jth factor has constant 2 and first odd coefficient of order 2^(j+1), by Frobenius and the order-two reduction of T_A−1. Split that factor as twice a unit plus z^(2^(j+1)) times a unit, putting all terms below that degree in the first summand. To survive mod 2^e a term must choose the second summand at least t times. The least possible degree is uniquely obtained by choosing the t smallest weights, with sum 2(2^t−1). Its coefficient has valuation v−t, with no contribution of the same valuation from another subset at that degree. The swap factor D is a unit. Adding one to the first nonzero order yields the stated jet lengths.
