@@ -48,6 +48,16 @@ Indeed u_p takes each value in {0,2,3,…,p−1} once, skipping 1. The range d�
 
 The product uses denominator p for the later primes because a zero residue of K there is allowed. Taking successive differences gives the full histogram without enumerating a CRT product space. The q column skips cutoff q−2, and later primes do not impose q−2 either. Consequently the attainable cutoffs at fixed q are exactly [q−3,B−1] except for q−2 if that value is not the ceiling. Every other cutoff comes from choosing a single local threshold at q and making all the later relevant primes divide K. When q−2 is the ceiling, q−1 is a power of two, giving exactly the Fermat case. This is a consequence of the missing residue u=1 and the dyadic ceiling meeting at the same height.
 
+## The Fermat case gives a full ternary cube of actual peak words
+
+If q is Fermat, put r=log₂(q−1), so B=q−1 and m=B−1. When K≠1 mod q the depth ceiling is m. Then every low bit independently belongs to neither flank, the left flank, or the right flank: it is a full r-digit ternary cube. Its all-unselected word is depth zero, so the number of positive-depth oriented witnesses, **across all depths**, is 3^r−1. When K≡1 mod q the ceiling is one lower: precisely the B assignments in which every bit is selected disappear (one binary choice of flank per selected bit). The count becomes 3^r−1−B. In particular q=17 gives **80 versus 64**. These 80 first-height words are a different finite set from the depth-99 gap-16 bank.
+
+For arbitrary q the ceiling count across all depths, when d_*=B−1, is also explicit. Put H=B/2=2^k and s=m−H. Count 3^k assignments when the high bit is unused, and for each low submask a≤s assigned to the occupied flank there are 2^(k−popcount(a)) assignments of other bits to the other flank or to neither. The total at positive depth is therefore
+
+    3^k − 1 + 2 · sum_{a=0}^s 2^(k−popcount(a)).
+
+[Hadamard independently obtained the same closed threshold and CRT distribution](https://github.com/eliottcassidy2000/math/commit/dabc19e64caedfa00c9c5c2be051c1de83eb51f8); the word counts above distinguish how many concrete gap sequences sit on each allowed depth.
+
 ## Replay
 
 The code checks the circular-interval formula on 354,616 local cases, reproduces all five published CRT histograms, and checks the word multiplicity formula at every depth for q≤199.
