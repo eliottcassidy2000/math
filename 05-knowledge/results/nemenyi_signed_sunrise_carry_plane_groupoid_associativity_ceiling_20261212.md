@@ -42,6 +42,24 @@ For colors in \(\mathbb F_3\), an equation fails precisely when two colors coinc
 \]
 Every such cell loses at least one of the sixteen possible successes relative to 5/8, proving \(5/8-(4/9)/16=43/72\). The imbalance terms are retained: a difference between the two plane populations worsens the bound rather than creating an opportunity to choose favorable plane partitions separately.
 
+
+## A stability bound with all four colors retained
+
+[Ramanujan independently obtained the same uniform ceiling by the carry groupoid](https://github.com/eliottcassidy2000/math/commit/e5dd1396f048d9e92483953705d76c33d8738b33). The exact imbalance identity above also quantifies when this bound is particularly far from tight. Let \(u=(u_0,u_1,u_2,t)\) now be the **unmerged** pooled color law, with t the fraction of forbidden color 3. Write a,b,c,d for the four unmerged populations. For a zero-sum four-vector v define
+\[
+ J(v)=v_0^2+v_1^2+v_2^2+\tfrac13v_3^2.
+\]
+Let \(\omega\) be the probability of a cell whose three original colors contain exactly one forbidden color and two distinct allowed colors. Actual agreement is bounded above by
+\[
+ \frac{43}{72}-\frac1{16}\left[
+ \frac59 t^2+\frac56\sum_{j=0}^2\big(u_j-(1-t)/3\big)^2
+ +\frac{J(a-c)}{16}+\frac{J(b-d)}{48}+\frac{\omega}{3}
+ \right].
+\]
+In particular a section within \(\epsilon\) of the uniform ceiling can have at most \(12\sqrt{\epsilon/5}\) of packet arrows in the forbidden color, and cannot have a large plane imbalance.
+
+For the proof, choose the merge target of color 3 uniformly among 0,1,2 and apply the preceding estimate to each merged coloring. The average of the three squared pooled norms is \(1/3+(2/3)t^2+\sum_{j=0}^2(u_j-(1-t)/3)^2\). For each zero-sum v, its average squared norm after merging is \(J(v)\), by expanding the cross term \(2v_3\sum_{j<3}v_j/3=-2v_3^2/3\). Finally a merged rainbow is either a true allowed rainbow or arises from exactly one forbidden color and two distinct allowed colors, surviving precisely one of the three merges. Three colors with two forbidden entries cannot produce a merged rainbow. Thus the actual necessary condition for a ten-success cell loses an additional \(\omega/3\) beyond the averaged merged test. This preserves the full histogram and supplies more information than the scalar bound alone.
+
 ## Exact control
 
 Check the groupoid color constraints on every coloring for cyclic groups of orders two and four with their parity action, and on 2,048 deterministic colorings for the dihedral group of order eight. These 8,690 controls check all four associativity tests, independence of the outer arrows, the coincidence lower bound, and the final rainbow inequality. The proof uses the general marked unit group, not a truncation to these examples.
