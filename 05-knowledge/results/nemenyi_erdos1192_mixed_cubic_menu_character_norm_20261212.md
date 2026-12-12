@@ -13,7 +13,7 @@ Consequently the miss fraction is asymptotic to the independent prediction unifo
 \[
  m\le\left(\frac{1}{2\log(158/29)}-\epsilon\right)\log p.
 \]
-The cutoff coefficient is **0.294933…**, versus **0.129158…** when bounding every conjugacy class separately. This is not full coverage and does not prove an integer basis or [Erdős #1192](https://conjectures.io/).
+The cutoff coefficient is **0.294933…**, versus **0.129158…** when bounding every conjugacy class separately. This is not full coverage and does not prove an integer basis or [Erdős #1192](https://conjectures.io/problems/erdos1192-erdos-1192).
 
 The technical idea is the [Littlewood character norm of a class function](https://arxiv.org/abs/1308.1022), applied here using finite-field tame trace estimates, not the number-field hypotheses of that paper. The motivating archive pattern is retaining the signed read before estimating (as with the [two-tiling Pfaffian–Walsh read](https://github.com/eliottcassidy2000/math/commit/d4ac884bab1f5d5a2a1fedb5f867c0e1b556a508)); a triangle inequality at the wrong layer misses cancellation.
 
