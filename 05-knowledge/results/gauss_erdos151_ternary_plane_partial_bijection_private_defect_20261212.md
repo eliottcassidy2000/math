@@ -102,3 +102,27 @@ const hist=R(5).map(i=>min.filter(x=>x===i).length);
 if(hist.join()!=="21,9,216,126,357")throw Error("private minimum");
 console.log({triangles:T.length,hist,cleanWords:clean.size,oneMark:one.map(x=>x.size)});
 ~~~
+
+## Pruning the general four-defect table
+
+With doubled shared lines allowed, condition on the six named shared patterns, each one of six legal words. A table entry here is that full boundary pattern together with a proposed set of doubled private lines, not a particular private completion. For the at-most-four-defect search, exhaustive local enumeration gives **40,326** entries. Only **15,798** can occur in a global minimum, since the remaining **24,528** have a strictly cheaper private completion with exactly the same shared patterns. At budgets 0, 1, 2 and 3 the before/after counts are respectively 21/21, 363/300, 3198/2244 and 15486/8796. Thus local minimization removes about 61% of the four-budget table entries before propagation. This is not a claim about the percentage of affine marking cases rejected globally.
+
+Append the following after the construction of `B` in the replay (or put it in a separate scope); it scans all \(6^9\) assignments, deduplicating the private doubled-line masks at each boundary.
+
+~~~js
+
+const H=R(7).map(()=>R(4).map(()=>[0,0,0])), pop=x=>x?1+pop(x&(x-1)):0;
+for(let w=0;w<6**6;w++){
+ let s=0,a=0;for(let i=0;i<6;i++){let k=Math.floor(w/6**i)%6,l=B[i];if(k<3)s|=l[k];else{s|=(l[0]|l[1]|l[2])^l[k-3];a++;}}
+ const choices=R(4).map(()=>new Set());
+ for(let m=0;m<216;m++){
+  let mask=s,c=0,D=0;for(let i=0;i<3;i++){let k=Math.floor(m/6**i)%6,l=B[6+i];if(k<3)mask|=l[k];else{mask|=(l[0]|l[1]|l[2])^l[k-3];c++;D|=1<<i;}}
+  if(T.some(q=>(q&mask)===0||(q&mask)===q))continue;choices[c].add(D);
+ }
+ let min=choices.findIndex(q=>q.size);
+ choices.forEach((D,c)=>{H[a][c][0]+=D.size;if(c===min)H[a][c][1]+=D.size;if(D.size)H[a][c][2]++;});
+}
+const totals=R(5).map(k=>H.reduce((s,row,a)=>row.reduce((t,[raw,keep],c)=>a+c<=k?[t[0]+raw,t[1]+keep]:t,s),[0,0]));
+if(JSON.stringify(totals)!=="[[21,21],[363,300],[3198,2244],[15486,8796],[40326,15798]]")throw Error("pruning census");
+console.log(totals);
+~~~
