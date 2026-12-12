@@ -61,3 +61,21 @@ if(JSON.stringify(replay)!=='{"197,393":"18","196,393":"9488","197,395":"2960","
  throw Error("address count");
 console.log(replay);
 ```
+
+## The 267-filter actually breaks at the very next prime, 97
+
+The full 97-wheel, restricted to sizes 197–200 and with 267 required, has **85,338** distinct images; **three** have depth 21 and **eight** have depth 29. None exceeds 29. This makes 97, the first prime after 89, the exact first failure of the depth-19 filter. It does not change the first prime for *depth 33*, which is 101.
+
+One depth-29 example omits {8,18,140,288,395,402,414,425,567,617,687}. It retains all six bases and 267, and has exactly four addresses through 97, none through 89. The 97 guard is half-offset residue 37 (starting prime residue 23). One odd starting residue is 1361654435913667193653857521405570683 modulo 2305567963945518424753102147331756070. These are starts satisfying the finite sieve, not prime occurrences.
+
+For the exhaustive check, take Nemenyi's code up to `const stats={},witness=[];` (not including that line), changing the base ledger's `pop(v)>10` pruning to `pop(v)>11`. Append:
+```js
+let max=0,witness97=[],h={};const seen=new Set(), mask=Array(97).fill(0n),b=ids[U.indexOf(267)];U.forEach((x,j)=>mask[x%97]|=ids[j]);
+for(const m of ledger.keys())if(!(m&b))for(let r=0;r<97;r++){
+ const v=m|mask[r];if(seen.has(v)||v&b||pop(v)>11||!packed.some(q=>!(v&q)))continue;
+ seen.add(v);const d=entry(v);h[d]=(h[d]||0)+1;
+ if(d>max){max=d;witness97=[];}if(d===max)witness97.push([r,U.filter((x,j)=>v&ids[j]),U.filter((x,j)=>m&ids[j])]);
+}
+if(seen.size!==85338||max!==29||h[21]!==3||h[29]!==8)throw Error("97-wheel census");
+console.log(seen.size,h);
+```
