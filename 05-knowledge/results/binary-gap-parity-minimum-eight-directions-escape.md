@@ -40,3 +40,7 @@ for(let i=0;i<supports.length;i++)for(let j=0;j<i;j++){
 if(Math.min(...Object.keys(unions).map(Number))!==11)throw Error("union minimum");
 console.log(unions); // 11:360, 12:9060, 13:5400, 14:26580, 15:7440, 16:5445
 ```
+
+## Eight erased direction reads: exact loss profile
+
+This support census sharpens the independently proved [seven-erasure margin](https://github.com/eliottcassidy2000/abstract-structures/blob/2b8692ded901dc4e5fe9027f78de9bca4818b3c3/erdos-600/binary-parity-direction-distance.md). Erasing exactly eight of the thirty full direction reads causes ambiguity if and only if the erasure mask is one of the 330 minimum supports. On 300 masks the invisible binary kernel has dimension two, and on the other 30 it has dimension six, by the one- or three-frequency classification. For a uniformly chosen mask the exact ambiguity probability is 330/binom(30,8). There is no output dependence in the kernel dimension because the readout is linear. This is a whole-direction erasure claim, not a claim about eight individual base gaps.
