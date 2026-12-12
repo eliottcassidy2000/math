@@ -21,7 +21,7 @@ Let T_m be the Taylor jet through degree m at x=0. It commutes with C_a. Suppose
 ```
 (a C_a−μ) (I−T_m)f = (I−T_m)[(P_Δ−μ)f−Jf] = D
 ```
-where D is strictly smoother and has zero m-jet. On this zero-jet smoother space the dilation has norm O(a^(r+β)j) at its jth power (i.e. O(a^((r+β)j))), by the Taylor remainder estimate. The Neumann series therefore gives
+where D is strictly smoother and has zero m-jet. On this zero-jet smoother space the dilation has norm O(a^((r+β)j)) at its jth power, by the Taylor remainder estimate. The Neumann series therefore gives
 ```
 R = −μ^(−1) ∑_(j≥0) (a/μ)^j C_a^j D
 ```
