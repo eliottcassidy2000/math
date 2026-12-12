@@ -245,3 +245,8 @@ for(let n=1;n<=5;n++){
 ### Elliptic trace as the first marked Paley motif coefficient
 
 [Marked triangle amplifier](ramanujan_paley_marked_triangle_frobenius_motif_amplifier_20261211.md). In prime-order Paley, the eight one-vertex attachment patterns to a fixed cyclic triangle have zero lower binary moments; their only varying component is exactly the trace of the split cubic through the marks. After substituting two equal-order children of first defect degree d, a trace difference is equivalent to a first ordinary and strong directed discrepancy at 3d+1. Equal trace loses this coefficient, not necessarily the mark itself; the F_(p³) norm-cubic response is a separate chart.
+
+## Signed antipodal row observers
+
+- [Nested row-pair threshold](ramanujan_antipodal_one_column_stabbing_nested_threshold_20261212.md): in the marked one-column deck, interval stabbing equals the separator cost for noncrossing pairs and for nested or concatenated common-cut blocks. Nesting contributes a commutator. General pairings checked through six axes, not proved beyond the stated class.
+- [Expected unmarked triangle histogram](ramanujan_signed_tournament_triangle_histogram_high_order_zero_20261212.md): under the common middle cut and exchangeable word-independent column completion, the signed histogram has exact factor (1−z)^d. Its first d−1 power moments vanish even though the one-triangle count differs. This is an expected deck statement, not a Hamilton-line or arbitrary deterministic spectrum claim.
