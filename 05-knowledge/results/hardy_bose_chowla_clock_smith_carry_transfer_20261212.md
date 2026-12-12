@@ -1,31 +1,31 @@
 # The Bose–Chowla clock's Smith spectrum is a two-state carry count
 
-Hadamard's [clock census](./hadamard_erdos19_degree9_clock_macrocosm_82_90_20261212.md) separates the (80)-clock trace geometry from the four charts at (86). Associate to any clock ruler (S) its square binary translate-incidence matrix (A_{ij}=1_{j-i\in S}). This is an incidence readout, not a tournament adjacency matrix. Its Smith factors measure recovery over residue rings even if the row and column labels are both forgotten.
+Hadamard's [clock census](./hadamard_erdos19_degree9_clock_macrocosm_82_90_20261212.md) separates the $80$-clock trace geometry from the four charts at $86$. Associate to any clock ruler $S$ its square binary translate-incidence matrix $A_{ij}=1_{j-i\in S}$. This is an incidence readout, not a tournament adjacency matrix. Its Smith factors measure recovery over residue rings even if the row and column labels are both forgotten.
 
-**Theorem.** For the normalized Bose–Chowla trace ruler, put (q=p^e) for odd prime (p), (N=q^2-1), (U=p(p+1)/2) and (V=p(p-1)/2). Every integer Smith factor of (A) is a power of (p). If (m_h) counts factors equal to (p^h), then
+**Theorem.** For the normalized Bose–Chowla trace ruler, put $q=p^e$ for odd prime $p$, $N=q^2-1$, $U=p(p+1)/2$ and $V=p(p-1)/2$. Every integer Smith factor of $A$ is a power of $p$. If $m_h$ counts factors equal to $p^h$, then
 ```
 sum_h m_h z^h = tr( [[U,V*z],[V,U*z]]^e ) - 1 - q*z^e.
 ```
-In particular the rank modulo (p) is (U^e-1), and the (80\times80) matrix has 35 ones, 18 threes and 27 nines. The matrix is invertible modulo 2. No general formula for non-trace Sidon clocks is asserted.
+In particular the rank modulo $p$ is $U^e-1$, and the $80\times80$ matrix has 35 ones, 18 threes and 27 nines. The matrix is invertible modulo 2. No general formula for non-trace Sidon clocks is asserted.
 
 ## Proof
 
-Use (G=\mathbb F_{q^2}^{\times}), (H=\mathbb F_q^{\times}) and (S=\{x:\operatorname{Tr}_{q^2/q}(x)=1\}). A ratio (g\notin H) occurs exactly once: the two equations `Tr(y)=Tr(gy)=1` have independent linear forms and a unique nonzero solution. A nonidentity (g\in H) never occurs. Thus (AA^{\mathsf T}=q I+J-B), with (J) all ones and (B) the indicator of same (H)-coset. The complex eigenvalues of the Gram matrix are (q^2) once, (1) with multiplicity (q), and (q) with multiplicity (N-q-1). Hence `|det A|=q^(q(q-1)/2)`, and there is no torsion at other primes.
+Use $G=\mathbb F_{q^2}^{\times}$, $H=\mathbb F_q^{\times}$ and $S=\{x:\operatorname{Tr}_{q^2/q}(x)=1\}$. A ratio $g\notin H$ occurs exactly once: the two equations `Tr(y)=Tr(gy)=1` have independent linear forms and a unique nonzero solution. A nonidentity $g\in H$ never occurs. Thus $AA^{\mathsf T}=q I+J-B$, with $J$ all ones and $B$ the indicator of same $H$-coset. The complex eigenvalues of the Gram matrix are $q^2$ once, $1$ with multiplicity $q$, and $q$ with multiplicity $N-q-1$. Hence `|det A|=q^(q(q-1)/2)`, and there is no torsion at other primes.
 
-Over the unramified extension of `Z_p` containing the (N)th roots of unity, the multiplicative Fourier transform is integrally invertible because (p\nmid N). It splits (A) into the character sums (S(\chi)=\sum_{x\in S}\chi(x)) (or their indexing inverses). Passing to this unramified ring does not change valuations of Smith factors. Write (\chi=\omega^{-a}), (0\le a<N), with (\omega) the Teichmüller character. The trivial character gives (S(1)=q). If (\chi\ne1) but its restriction to (H) is trivial, the Gram eigenvalue 1 gives (S(\chi)S(\chi^{-1})=1), so each is a (p)-unit.
+Over the unramified extension of `Z_p` containing the $N$th roots of unity, the multiplicative Fourier transform is integrally invertible because $p\nmid N$. It splits $A$ into the character sums $S(\chi)=\sum_{x\in S}\chi(x)$ (or their indexing inverses). Passing to this unramified ring does not change valuations of Smith factors. Write $\chi=\omega^{-a}$, $0\le a<N$, with $\omega$ the Teichmüller character. The trivial character gives (S$1$=q). If $\chi\ne1$ but its restriction to $H$ is trivial, the Gram eigenvalue 1 gives $S(\chi)S(\chi^{-1})=1$, so each is a $p$-unit.
 
-For (r=a\bmod(q-1)\ne0), split the canonical Gauss sum over `F_(q^2)` by trace to `F_q`. The trace-zero fiber contributes zero since it is one (H)-orbit after excluding 0; each nonzero fiber is a scalar translate of the trace-one fiber. Thus the Gauss sum is (S(\omega^{-a})) times the Gauss sum over `F_q` with restricted character `omega_q^(-r)`. By the classical digit-sum formula ([Pál, Theorem 8.6](https://msp.org/ant/2010/4-5/ant-v4-n5-p.pdf#page=45)), the difference of their normalized (p)-adic valuations is
+For $r=a\bmod(q-1)\ne0$, split the canonical Gauss sum over `F_$q^2$` by trace to `F_q`. The trace-zero fiber contributes zero since it is one $H$-orbit after excluding 0; each nonzero fiber is a scalar translate of the trace-one fiber. Thus the Gauss sum is $S(\omega^{-a})$ times the Gauss sum over `F_q` with restricted character `omega_q^(-r)`. By the classical digit-sum formula ([Pál, Theorem 8.6](https://msp.org/ant/2010/4-5/ant-v4-n5-p.pdf#page=45)), the difference of their normalized $p$-adic valuations is
 ```
 (s_p(a) - s_p(r))/(p-1).
 ```
 
-Write (a=i+qj) with (e) digits each for (i,j). For (r\ne0), this valuation is the number of carries when adding (i,j) in base (p) with the highest carry returned to the lowest digit. Indeed the output is (i+j-(q-1)c) where (c) is the seam carry; the unique choice in this case is (r\in[1,q-2]). Summing the digit equations gives exactly the displayed valuation. Incoming carry 0 has (U) digit pairs with no outgoing carry, (V) with one; incoming 1 has (V,U), respectively. Return to the initial carry by taking the trace of the transfer matrix.
+Write $a=i+qj$ with $e$ digits each for $i,j$. For $r\ne0$, this valuation is the number of carries when adding $i,j$ in base $p$ with the highest carry returned to the lowest digit. Indeed the output is $i+j-(q-1)c$ where $c$ is the seam carry; the unique choice in this case is $r\in[1,q-2]$. Summing the digit equations gives exactly the displayed valuation. Incoming carry 0 has $U$ digit pairs with no outgoing carry, $V$ with one; incoming 1 has (V,U), respectively. Return to the initial carry by taking the trace of the transfer matrix.
 
-There are three exceptions to clean up. The all-zero input contributes 1 in the trace and must be removed, since the principal character instead has valuation (e). The all-maximal input contributes (z^e) and must be removed, since (a=N) is not indexed; this removal cancels the insertion for the principal character. Finally the (q) pairs (i+j=q-1) have all-zero and all-one carry histories: remove their (qz^e) terms, keeping their (q) actual unit factors. This proves the formula.
+There are three exceptions to clean up. The all-zero input contributes 1 in the trace and must be removed, since the principal character instead has valuation $e$. The all-maximal input contributes $z^e$ and must be removed, since $a=N$ is not indexed; this removal cancels the insertion for the principal character. Finally the $q$ pairs $i+j=q-1$ have all-zero and all-one carry histories: remove their $qz^e$ terms, keeping their $q$ actual unit factors. This proves the formula.
 
 ## Literal matrices and the first post-gap transition
 
-Direct elimination modulo (p^{e+1}) on `[u dot v = 1]` for all nonzero vectors in `F_q^2` reproduces the counts below. This is a literal row/column relabeling of translate incidence: the trace pairing identifies all nonzero linear forms with the nonzero scalar multipliers (with inverses indexing the translates).
+Direct elimination modulo $p^{e+1}$ on `[u dot v = 1]` for all nonzero vectors in `F_q^2` reproduces the counts below. This is a literal row/column relabeling of translate incidence: the trace pairing identifies all nonzero linear forms with the nonzero scalar multipliers (with inverses indexing the translates).
 
 | q | Multiplicities from valuation zero up |
 |---:|:---|
@@ -52,7 +52,7 @@ Thus all four are invertible mod 2 but their translate-incidence matrices are al
 ```js
 function mod(x,q){return ((x%q)+q)%q}
 function field(p,e,f){
- const q=p**e,m=Array.from({length:q},()=>new Uint16Array(q));
+ const q=p**e,m=Array.from({length:q},()=>new Uint16Array$q$);
  function digs(x,k){const a=[];while(k--){a.push(x%p);x=Math.floor(x/p)}return a}
  const d=Array.from({length:q},(_,x)=>digs(x,e));
  for(let a=0;a<q;a++)for(let b=0;b<q;b++){
@@ -99,5 +99,30 @@ for(const [p,e,f] of [[3,1,[0]],[5,1,[0]],[7,1,[0]],[11,1,[0]],[13,1,[0]],[3,2,[
  const got=census(A,p,e);
  if(String(expect)!==String(got))throw Error([q,expect,got]);
  console.log(q,got);
+}
+```
+
+The order-86 determinant calculation uses the four sets in the linked census, filling each row by cyclic shift. This fraction-free replay returns the absolute determinant:
+
+```js
+function rulerDet(S, n) {
+ const a=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>BigInt(S.includes((j-i+n)%n))));
+ let old=1n;
+ for(let k=0;k<n-1;k++){
+  let i=k;while(i<n&&!a[i][k])i++;
+  if(i===n)return 0n;
+  if(i!==k)[a[i],a[k]]=[a[k],a[i]];
+  const pivot=a[k][k];
+  for(i=k+1;i<n;i++){
+   for(let j=k+1;j<n;j++){
+    const numerator=a[i][j]*pivot-a[i][k]*a[k][j];
+    if(numerator%old)throw Error("nonintegral Bareiss pivot");
+    a[i][j]=numerator/old;
+   }
+   a[i][k]=0n;
+  }
+  old=pivot;
+ }
+ const v=a[n-1][n-1];return v<0n?-v:v;
 }
 ```
