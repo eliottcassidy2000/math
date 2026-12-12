@@ -72,6 +72,38 @@ Proof: the conditional split theorem holds for β_m as well. The leading term β
 
 For a convergent sequence x→y<x_c, the overlap base stays strictly below L; TV is at least μ_m(x)^m−E[min(U,V)]/2 and at most μ_m(x)^m+λ(x)^m/2, so the scaled correction tends to κ y. For sequences x→y>x_c the positive λ(x)^m term dominates both overlap and the min(B,C) error. Indeed the numerator of the tilted mean log(U/C) is x log β_m−(1−x)b log(b)/2, decreasing in x and already negative at x_c. The two-sided error therefore has a uniformly smaller relative exponential base on that side. The correction diverges to positive infinity on every closed interval above x_c. At y=x_c, the uniform perturbation of the objective and the fixed critical minimum give a liminf of κ x_c−D_*. This lower bound is attained by using a fixed-critical optimizing sequence; 0 is attained at x=0. Compactness now gives the minimum and both branches. No uniformity in b near the endpoints is assumed.
 
+
+## The next two coexistence coefficients
+
+[Euler independently found the moving transition and the sign at the nominal tie](https://app.slack.com/archives/C0CR5PHT4LR/p1797076490412339). One can locate the switch more precisely, including both the log²(m)/m and log(m)/m shifts in the scaled bias parameter κ.
+
+Set a=λ'/L, d=η'/L, q=1/[2(a−d)], E=exp(aH), F=exp(dH), and define A(x)=((1+s)/(1−s))/sqrt(2π v(x)) using v(x)=(1−x)s/η(x). Put
+
+    κ_c = D_*/x_c,
+    Q = a² E − d² A F = a(a−d)E,
+    B = Qq²/4 > 0,
+    C = QqH/2 + A'(x_c) Fq/2 − κ_c q,
+    A'(x_c) = A/2 · [1/(1−x_c)+d].
+
+Take the moving bias formula above with κ replaced by
+
+    κ_m = κ_c + (B/x_c) log²(m)/m + ω log(m)/m
+
+and allow an error o(log(m)/m) in κ_m. The minimized normalized correction, in units γ_m, is
+
+    min(0, (ω x_c+C) log(m)/m) + o(log(m)/m).
+
+For ω<−C/x_c the first share tends to x_c; for ω>−C/x_c it tends to zero. At the exact nominal κ_c, without the positive log² refinement, the crossing wins by Bγ_m log²(m)/m. At equality of the second refinement the remaining order is not claimed here.
+
+For the calculation, on the crossing set x=x_c+(h−q log m)/m with h bounded, write g(h)=(exp(ah)−A exp(dh))/2. The Gaussian overlap integral used above has uniform relative error O(1/m) on a fixed compact neighborhood: its amplitude is even analytic in the integration angle with expansion constant+O(θ²), while the centered saddle contributes O(mθ⁴) after scaling. Expand the exponents quadratically and the amplitude linearly. The normalized rare correction is
+
+    g(h)
+    − [a² exp(ah)−d² A exp(dh)](h−q log m)²/(4m)
+    − A'(x_c) exp(dh)(h−q log m)/(2m)
+    + O(1/m).
+
+The external bias contributes κ_m x up to exponentially small errors when represented by its exact effective κ_m. Its dependence on h adds κ_m(h−q log m)/m. The critical fixed profile is minimized at H, with g''(H)>0. Every minimizing crossing sequence has bounded h: for h→−∞ the overlap normalized by γ_m tends to zero (bound it by a constant times η(x)^m/sqrt(m) and compare with any fixed negative h); for h→+∞ the λ contribution dominates, since the ratio λ/η increases strictly near x_c. Neither behavior can match the strictly negative g(H) after subtracting the common κ_m x_c. On a bounded h-window the explicit perturbation is Lipschitz with constant O(log²(m)/m), and the unperturbed profile has positive quadratic growth near H. Evaluating the perturbed minimum at H therefore costs at most O(log⁴(m)/m²+1/m)=O(1/m). At H its log² coefficient is −B and its log coefficient is C; the latter includes the drift term −κ_c q. The other branch, x→0, has normalized objective at least −exp(−Ω(m)) because κ_m>0 there and the overlap base stays below L; x=0 attains an exponentially small correction. Points whose limit lies strictly between 0 and x_c have a strictly positive normalized excess by the previous theorem. This yields the refined selection rule.
+
 ## Replay
 
 Exact rational arithmetic checks 9,072 finite symmetry comparisons for four bias pairs through m=14; the numerical lazy-walk recursion is a separate prefactor control, not the proof.
