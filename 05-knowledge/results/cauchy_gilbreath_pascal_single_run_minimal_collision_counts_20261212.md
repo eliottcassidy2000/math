@@ -22,6 +22,18 @@ For d≥3 a single column cannot balance: its support has power-of-two size, and
 
 No listed types violate the guard. The all-ones low word and another single set bit are at least three apart in the same block and farther in different even blocks. An endpoint-column at the start of an odd block could only touch the all-ones low word of the previous even block, which is not in its compatible type list. Thus every compatible pair of low types has exactly K² choices of physical indices. There is no further factor of two because fixing which tape has the first hidden one names the unordered pair canonically.
 
+## A unique smallest outside mask kills every last-zero collision
+
+Hadamard independently obtained the sparsity census; see [his simultaneous classification](https://github.com/eliottcassidy2000/math/commit/ff23e14ab221d7406173bee357fc15ad82b45878). The census makes the following stronger question accessible: before the tape is chosen, fix selected sites outside D to zero. What is the least mask eliminating *all* invisible pairs, not just all sparsest ones?
+
+For every d≥2 the minimum is **2K**, and the mask is unique. Forbid all K physical copies of U_(L−1) and all K physical copies of E. Once these are forbidden, every remaining outside column has even weight (including the full column), and the initial read on D has odd weight. Its XOR with any legal outside columns remains odd, whereas the target L/2 is even. Thus the mask eliminates every penultimate collision regardless of the tape's sparsity.
+
+For necessity at d=2 all 2K singleton corrections must separately be forbidden. At d≥3, the sparsest corrections form two disjoint complete bipartite graphs on the physical input sites. One joins the K copies of U_(L−1) to (d−1)K copies of the non-first single-bit upsets. The other joins the K copies of E to the K copies of U_1, plus 3K more vertices when d=3. All listed cross-pairs are legal. Hitting every edge of a complete bipartite graph requires all of one side; combining the two components gives the lower bound 2K. The same argument forces the stated mask when d=3, and at d≥4 leaves only one alternative: forbid U_(L−1) and U_1 rather than U_(L−1) and E.
+
+That alternative fails on a nonsparse collision: take the common ones at indices 2, L−2, L. These are legal and give U_2, U_(L−2), E. The second upset is a two-element subset of the first, neither hits the first read, and the endpoint is separate. Hence the resulting read has weight 1+(L/2−2)+1=L/2. This rules out the remaining size-2K mask. At d=1, no outside mask suffices because the alternating pair needs no common input in the first place.
+
+Thus destroying the sparse witnesses and destroying all witnesses have equal cost, but the former problem has an extra optimum at L≥16. This is analogous to the Golay erasure tests only at the level of intersecting witness supports; here an even-weight Pascal invariant gives the decisive global certificate.
+
 ## Archive comparisons
 
 - [May Zeckendorf summand graph](https://github.com/eliottcassidy2000/math/commit/e992a76d60dac6308eecc55ff4983922f50751b4): a guard separates allowable representations from apparent arithmetic alternatives. The exclusion here can be checked on two actual positions; it is not a Fibonacci representation identity.
