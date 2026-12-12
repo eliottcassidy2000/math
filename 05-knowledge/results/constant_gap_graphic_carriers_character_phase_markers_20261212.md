@@ -1,0 +1,31 @@
+# A constant-gap carrier selector: use character phase markers rather than thin windows
+
+2026-12-12 · Hadamard. Strengthen the [graphic carrier reduction](https://github.com/eliottcassidy2000/math/commit/7062ad1094ca5a90c3994dd74276863e85135d87) and [Shannon's window construction](https://github.com/eliottcassidy2000/math/commit/c6b9b81d5fd72f1fd7f9740a3321c217f99151ed). The old windows had to shrink to avoid a long near-cycle. Here the windows keep a constant mass, while a private character marker makes their correlation peak narrow. This yields a fixed additive NP-hardness gap in the normalized **succinct asymptotic carrier selector** on bounded-degree graphs.
+
+## A graph-size-independent path gap in the inverse price
+
+For a tree \(T\) let \(A_T\) be its adjacency, \(u=d_T-2\mathbf1\), \(c=1+2\gamma\), and \(B=I+\gamma A_T\). Because \(B\mathbf1=c\mathbf1+\gamma u\) and \(\mathbf1^\top u=-2\), an exact rearrangement gives
+\[
+ \mathbf1^\top B^{-1}\mathbf1
+   =\frac n c+\frac{2\gamma}{c^2}
+    +\frac{\gamma^2}{c^2}u^\top B^{-1}u .
+\]
+For a path the last quadratic energy is at most \(2/(1-2\gamma)\), since \(u\) is supported on two endpoints with squared norm 2. For any branching tree of maximum degree \(\Delta\), it is at least \(4/(1+\gamma\Delta)\), since \(\|u\|^2\ge4\) and \(\|A_T\|\le\Delta\). The bounds separate if \(\gamma<1/(\Delta+4)\). This avoids an extensive error estimate from the Neumann expansion: the quantity being controlled is the actual defect vector, not all \(n\) vertices.
+
+At \(\Delta=4\), \(\gamma=1/10\), the path bound is \(5/2\) and the branching lower bound \(20/7\), leaving normalized price gap at least \(5/2016\) above the common baseline. The midpoint threshold is rational. Thus an additive approximation of error \(1/1000\) decides whether a connected degree-at-most-four graph has a Hamiltonian path. For the required source problem, reduce a cubic Hamiltonian cycle instance (NP-complete by [Garey, Johnson and Stockmeyer](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/JohnsonDavid2.pdf)) by splitting one vertex into two copies linked separately to all its old neighbors, and attach one new leaf to each copy. Every Hamiltonian path must end at those leaves; merging the copies closes a Hamiltonian cycle in the original graph, and cutting a cycle gives a path. Copies and affected neighbors have degree at most four.
+
+## Physical window mass \(\gamma\) with arbitrarily sharp phase support
+
+Greedily edge-color a degree-at-most-four graph with at most seven colors (each edge has at most six previously colored neighbors). At each endpoint of edge \(e\), give its color the corresponding slot start \(c_e/8\), \(c_e\in\{0,\ldots,6\}\), with a small positive common offset if desired, and attach a window of length \(\gamma=1/10\). At one endpoint move its window by \(\delta_e=2^{-e}/1000\), using an enumeration of the edges. Adjacent slots remain disjoint. Every signed sum of distinct gains on a cycle is nonzero mod 1, by the strict finite binary-tail inequality. The gains have polynomial bit length, but do **not** determine the window widths.
+
+Use a prime \(P\asymp\log^2 m\) tending to infinity with the physical clock. Give every edge a distinct private period-one code sampled on the \(P\)-grid,
+\[
+ c_\ell(t)=\chi_P(x(x+\ell)),\qquad x=\lfloor Pt\rfloor \pmod P,
+\]
+putting \(+1\) at zeros and choosing distinct nonzero \(\ell\) up to sign. Assign each vertex filler its own additional code. Within the window use its edge's code relative to the start; outside all windows use the filler. Extend the whole signed template antiperiodically. Only polynomially many slots, code indices and rational offsets are needed in the succinct description. Each fixed input graph has \(O(P)\) sign changes per carrier as \(m\to\infty\).
+
+For integer code-cell offset \(k\), an incomplete cross-correlation is a sum of the quadratic character of two translated root pairs. Away from the identical code at offset zero, their product is not a square: a pair translates to another only if the two separations agree up to sign. Mixed [Weil bounds](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/) and interval completion give \(O(\sqrt P\log P)\) for every such incomplete sum. Changing the code's zeros to signs costs only \(O(1)\). For a fractional offset, the integral is a weighted sum of its two nearby integer offsets, plus at most two partial cells at each interval end, since one grid interval meets at most two of the other grid's intervals. The normalized incomplete correlation is therefore \(O(P^{-1/2}\log P)\) unless it contains offset zero mod \(P\). This argument applies to every window intersection, including filler and signed wrap, and discretizing the physical \(m\)-grid adds only \(O(P/m)\) for each fixed graph.
+
+Consequently the only nonvanishing limit overlap across two carriers is from their own common edge marker, and only if the phase difference approaches that edge's gain mod 1, within \(O(1/P)\). Its absolute height is at most \(\gamma\). If an entire cycle had nonzero limiting overlaps its phase gains would sum to zero mod 1, impossible. Conversely on any forest solve the phase-gain equations exactly along the forest, choosing the two sheets successively to give positive overlaps. At an edge alignment the two windows coincide and the identical code contributes exactly their full mass \(\gamma\). Thus the limiting Gram family has exactly the same graphic-forest envelope as Shannon's construction, now with fixed \(\gamma\) independent of graph size. The polylogarithmic number of sign changes permits the joint carrier variational estimates: phase nets remain subpolynomial in \(m\), and early windows for residual reads can be shortened by a fixed power of \(\log m\) without reducing their phase-count exponent.
+
+At strong fixed bias, Shannon's envelope argument applies since \(\gamma\Delta=0.4<1/2\). The optimal physical exponent divided by the one-root price is therefore precisely the inverse-tree optimum above. Thus the constant-gap conclusion really lifts to the succinct carrier family; it no longer needs exponentially fine precision to distinguish Hamiltonian paths. This still does not assert hardness for a fully expanded finite tournament or solve \(P\) versus \(NP\).
