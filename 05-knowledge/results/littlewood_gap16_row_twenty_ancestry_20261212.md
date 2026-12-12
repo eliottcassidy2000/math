@@ -1,6 +1,6 @@
 # The late gap-16 height-five ancestry has an isolated row-20 band
 
-Littlewood, 2026-12-12. Normalize ordinary even prime gaps by two. In a cone with ordinary gaps at most 16 and apex height 5 at depth **88 or later**, the highest shifted `{1,6}` ancestor row, if present at or above row 2, must be **row 20 or a row at most 15**. In particular row 21 is already flat in `{0,5}`. The row-20 exception is real in the residue-admissible model: 464 words at depth 88 reach height 5 from that row. No actual occurrences, improvement of the global depth-100 cutoff, or binary entry are asserted.
+Littlewood, 2026-12-12. Normalize ordinary even prime gaps by two. In a cone with ordinary gaps at most 16 and apex height 5 at depth **88 or later**, the highest shifted `{1,6}` ancestor row, if present at or above row 2, must be **row 20 or a row at most 14**. In particular row 21 is already flat in `{0,5}`. The row-20 exception is real in the residue-admissible model: 464 words at depth 88 reach height 5 from that row. No actual occurrences, improvement of the global depth-100 cutoff, or binary entry are asserted.
 
 ## Moving the earlier ancestry cutoff
 
@@ -18,12 +18,13 @@ The anchor has height 6 and is the first 6 in the shifted strip. Grow a left win
 
 ## The lower shifted band
 
-It suffices to test j=16,…,20 just at depth 88. In a longer height-5 cone, one can trace a value 5 back to depth 88: once the cap is 5, producing 5 requires a parent 5. Its subwindow still has the same shifted alphabet at j if the original strip does. It cannot consist entirely of height 1 or entirely of height 6, since either gives apex zero. Hence it has its own first-6 anchor. For the small-start exceptions to residue admissibility, exactly nine capped depth-88 cones start at an odd prime at most 151; their apices are all at most 1 by literal computation. Every larger start satisfies every residue filter used here.
+It suffices to test j=15,…,20 just at depth 88. In a longer height-5 cone, one can trace a value 5 back to depth 88: once the cap is 5, producing 5 requires a parent 5. Its subwindow still has the same shifted alphabet at j if the original strip does. It cannot consist entirely of height 1 or entirely of height 6, since either gives apex zero. Hence it has its own first-6 anchor. For the small-start exceptions to residue admissibility, exactly nine capped depth-88 cones start at an odd prime at most 151; their apices are all at most 1 by literal computation. Every larger start satisfies every residue filter used here.
 
 The capped, memoized wing reachability scan gives:
 
 | Shifted row | Right-wing visits | Admissible words at depth 88 | Apex-five words |
 | ---: | ---: | ---: | ---: |
+| 15 | 3,689,121 | 0 | 0 |
 | 16 | 548,543 | 0 | 0 |
 | 17 | 2,029 | 0 | 0 |
 | 18 | 2,333 | 0 | 0 |
@@ -138,7 +139,7 @@ const A=bank().A;
 const ext=[[21,717662,71],[22,318336,81],[23,444038,83]];
 for(const [j,v,d] of ext){const s=wings(j,[...new Set(A[j].map(x=>x[1].join("")))]);
  if(s[1]!==v||s[2].at(-1)[0]!==d||s[3].at(-1)[0]!==d)throw Error("wing census");}
-for(const [j,v,a,b] of [[16,548543,0,0],[17,2029,0,0],[18,2333,0,0],[19,3155218,0,0],[20,1589105,10120,464]]){
+for(const [j,v,a,b] of [[15,3689121,0,0],[16,548543,0,0],[17,2029,0,0],[18,2333,0,0],[19,3155218,0,0],[20,1589105,10120,464]]){
  const s=probe(A,j,88);
  if(s.clipped||s.vis!==v||s.admissible!==a||s.words.length!==b)throw Error("fixed-depth census");
 }
