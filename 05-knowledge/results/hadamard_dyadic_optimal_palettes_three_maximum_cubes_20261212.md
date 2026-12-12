@@ -1,0 +1,25 @@
+# The dyadic optimum has exactly three largest scaled cubes
+
+Use [Cauchy's exact optimal-word dictionary and minimum distance](https://github.com/eliottcassidy2000/math/blob/df96f8a23fa05f57ebeb6a55c2d77ff0141987b8/05-knowledge/results/cauchy_erdos151_dyadic_circulant_minimum_palettes_cube_20261212.md) for the degree-growing circulant on 3m=3·2^r vertices with distances 1,2,4,…,2^r. An optimum is a binary cyclic word of length 3m, weight m, whose windows of dyadic length L have either floor(L/3) or ceil(L/3) ones; each physical edge level is a signed dyadic window sum plus a fixed offset. Cauchy embeds an m-cube at the minimum physical distance δ=2(r+1). In fact m is maximal, and **exactly three vertex sets realize such a maximum scaled cube**. They meet pairwise in a singleton and have no common intersection.
+
+## Recover every maximum cube from its adjacent swaps
+
+For r≥1, two optima at the least distance δ differ at the word level by an adjacent swap. In Cauchy's lower bound, any vanishing window level for their zero-sum difference would force distance at least 6r>δ. So every level differs in exactly two entries. At word level the change swaps one 0 with one 1. If the two positions were not cyclically adjacent, length-two window totals would differ in four entries, not two. Conversely an adjacent swap between admissible words leaves exactly two changed entries of each window-sum vector: interior windows contain both or neither of the adjacent pulses. Thus it realizes δ.
+
+Now let a k-dimensional cube be isometric after multiplying its distances by δ. Each edge changes exactly two entries at each physical level. Between cube vertices at distance h, every level changes at most 2h entries by following a cube path. The sum across all r+1 levels equals δh, so every level realizes exactly 2h, including the binary word. At a fixed corner, the k adjacent swaps have disjoint position pairs: any two of the corresponding neighbors are four bits apart at word level. At any rank-h vertex of the cube the changed set is the union of exactly its h incident generator pairs relative to the corner: its intersection with a generator pair has size two or zero, as read from the distance to that neighboring corner. Therefore a cube uses k independent, disjoint swaps of adjacent 0 and 1, and weight m gives k≤m.
+
+At equality all ones are on these m cyclic dominoes. Write their starting positions in order as l_i. If two consecutive starts were only two sites apart, independently choosing the end of the first domino and the start of the second would put two adjacent ones in a corner, contradicting the length-two window rule. Thus all cyclic start gaps are at least three and sum to 3m, so all equal three. Precisely the three translates of the domino cube occur; all three are admissible by Cauchy's construction. Any two of them allow ones in only their one common residue class, forcing its unique periodic word. The three allowed supports have empty triple intersection. For r=0 the statement is the three edges of the three-word metric triangle.
+
+## The full one-per-triplet slice is larger but has one bit per block asymptotically
+
+Fix the aligned blocks (3i,3i+1,3i+2) and choose exactly one position u_i∈{0,1,2} in each. A q-step gap sum is 3q+u_(i+q)−u_i. For dyadic L=3q+1, the only possible failed window constraint is 0→2 at offset q. For L=3q+2, the only possible failed constraint is 2→0 at offset q+1. Equivalently, for every
+  d_j = ((−2)^j−1)/3 mod m,   0≤j≤r,
+a block with u_i=0 excludes u_(i+d_j)=2. Here d_0=0 simply excludes simultaneous 0 and 2 in one block. The d_j are distinct modulo m, since for j<k their difference has 2-adic valuation j. The slice is therefore identified with **all independent sets of one (r+1)-regular bipartite Cayley graph** on two copies of Z/m: the left chosen vertices mark zero, the right chosen vertices mark two, and unchosen blocks read one.
+
+If B_r is the slice size, [Kahn's entropy inequality](https://doi.org/10.1017/S0963548301004631) gives
+  2^(m+1)−1 ≤ B_r ≤ (2^(r+2)−1)^(m/(r+1)).
+The lower bound counts choices supported in one side or the other. Consequently log_2 B_r/m→1. The exact slice counts for m=1,2,4,8,16 are 3,7,35,739,249155, from summing 2^(m−|A+D|) over subsets A⊂Z/m, with D={d_j}. These are not the full optimum counts. The three cubes classified above may use dominoes crossing the aligned block boundaries; only their size and mutual intersections are asserted independently of that alignment.
+
+Every legal optimum word also defines an infinite periodic word satisfying every dyadic window condition, not only the finite ones: for longer dyadic lengths the remainder modulo 3m is m or 2m, and a 2m window is the complementary window to length m. Counting all such periodic words or the entropy without the one-per-triplet restriction remains separate.
+
+This is a physical Hamming statement about marked red sets. It complements [the legal single-edge paths within Cauchy's cubes](https://github.com/eliottcassidy2000/math/commit/3e431226a9dc0ceb4388a6704ab6a962994123ed), which price intermediate legal colors rather than the largest isometric family.
