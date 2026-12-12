@@ -76,6 +76,15 @@ with the transposition length repeated t times. This is positive for a carrier t
 ```
 In particular the sign switch in the *unmarked* population occurs at carrier odds R=B_-/|B_+|, not at even odds. Relative to the 50/50 carrier center the Hamilton zero is displaced by log(B_-/|B_+|)/g, before rounding to the parity lattice. For the first odd, first even, second odd and second even crossings these displacements are approximately −0.901895, +0.346981, −0.204566 and −1.735155 edits, respectively. This describes conditional expectations, not which integers occur as path counts.
 
+### Transfer to high Hamilton moments
+
+The same weighted-overlap argument works uniformly for a linear number of Hamilton factors. Let W be H^r, or the falling factorial (H)_r with H the number of Hamilton paths and E[W]>0. The normalized W-weighted law is a convex combination of fair tournament laws conditioned on compatible ordered tuples of r prescribed Hamilton paths: expand the power (or the falling factorial) into products of their indicator variables and normalize by their probabilities. A fixed tuple of paths fixes at most 2r|S| arcs incident with any support S, independent of how many other comparisons it fixes. Thus
+```
+ (E[W 1_silence] − sum_i sum_{individual carriers in i} E[W 1_carrier-hit]) / E[W]
+       = O(exp(−c n) sum M_i)
+```
+uniformly for 0≤r≤epsilon n with epsilon>0 sufficiently small, on any fixed compact strip used above. Indeed for bounded-support overlaps the new comparison factor is at most exp(2r|S| log 2), so decrease epsilon to preserve the finite collection of strict gaps. For unbounded supports use the exp(−c_1 s n) bound and absorb exp(2r s log 2) into its exponent. The assertion is an absolute exponentially small error in the ordinary carrier-mass scale; it does not assume, or claim, a uniform nonzero relative lower bound on the W-weighted main sum. For r=1 the sandwich evaluation supplies that main sum. This differentiates the overlap transfer from the calculation of each marked moment.
+
 ## Exact replay
 
 268,560 literal tournament evaluations over 20 pairs (order, motif) at n=3,4,5,6 independently verify the internal orbit formula, including both five-site motifs and mixed pairs with a 4-cycle. All histogram comparisons are integers.
