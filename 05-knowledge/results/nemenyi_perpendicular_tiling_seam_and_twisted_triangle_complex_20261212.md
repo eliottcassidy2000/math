@@ -46,6 +46,8 @@ n(n−2)(n−4)+s−1
 ```
 two-spheres.
 
+At width four, restoring *any single* omitted perpendicular output entry kills the remaining circle and leaves the same four spheres. In the triangle complex this adds one edge and its two incident faces; after collapsing against one face, the other face fills the winding loop. The replay checks all four choices. In contrast, restoring one omitted reflexive entry adds three faces, killing both torus windings and leaving one sphere.
+
 Restoring the whole output matching while keeping both input matchings missing erases h from the support complex. The same stars proof works at n≥4 because each pair intersection is now complete bipartite and a triple intersection contains vertices. The resulting wedge has n(n−2)(n−3)−1 spheres; in particular seven at width four. Restoring all three matchings gives the join of three discrete n-point shores and a wedge of (n−1)^3 two-spheres. The contrast is useful: the open chart can carry winding, while the associative filled product introduces more faces and kills that winding. All charts and transitions in this note are finite and marked; full matrix composition is Frobenius-compatible over finite fields, but that supplies no cross-place comparison by itself.
 
 ## Replay for the small-width homotopy table
@@ -55,7 +57,7 @@ Collapse a spanning tree to obtain a one-vertex presentation complex. The replay
 ```js
 function graph(h,restored=[false,false,false]){
 const n=h.length,V=3*n,E=[],ei={};const put=(a,b)=>{ei[a+','+b]=E.length+1;E.push([a,b]);};
-for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(i!==j||restored[0])put(i,n+j);if(i!==j||restored[1])put(n+i,2*n+j);if(j!==h[i]||restored[2])put(i,2*n+j);}
+for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(i!==j||restored[0])put(i,n+j);if(i!==j||restored[1])put(n+i,2*n+j);if(j!==h[i]||restored[2]===true||restored[2]?.includes?.(i))put(i,2*n+j);}
 const uf=Array.from({length:V},(_,i)=>i),root=x=>uf[x]===x?x:uf[x]=root(uf[x]);
 const G=new Set(); E.forEach(([a,b],i)=>{let x=root(a),y=root(b);if(x===y)G.add(i+1);else uf[x]=y;});
 const red=(w)=>{const z=[];for(const a of w){if(z.at(-1)===-a)z.pop();else z.push(a);}while(z.length&&z[0]===-z.at(-1)){z.shift();z.pop();}return z;};
@@ -78,5 +80,10 @@ const tables=[
 for(const [h,r,j,s] of tables){
  const t=graph(h);if(t.rank!==r||t.rel.length!==j||t.spheres!==s)throw Error(JSON.stringify(t));
  if(j&&String(t.rel[0])!=="2,1,-2,-1")throw Error("torus attaching map");
+}
+for(let i=0;i<4;i++){
+ const a=graph([3,2,1,0],[false,false,[i]]);
+ const b=graph([0,1,2,3],[false,false,[i]]);
+ if(a.rank||a.rel.length||a.spheres!==4||b.rank||b.rel.length||b.spheres!==1)throw Error("one restored seam entry");
 }
 ```
