@@ -19,3 +19,22 @@ In any such tight coloring of K_(m,m,m), at least one entire cross-block is blue
 It follows that the red matching pairs in the old layers cannot include all three types. Conversely, when they include exactly two types, these pairs share a unique pivot part. At its vertex in layer w choose the other part prescribed by the old red matching edge in that layer. Extend by making all edges along that choice red, all other edges blue. This makes every triangle tight and agrees with the old diagonal. The pivot is forced and so are its choices. When just one pair type occurs, the only extension colors that entire pair block red and both others blue: whichever available pivot description is used, its choices must be constant to reproduce the diagonal. This completes necessity, sufficiency, and uniqueness. Each such extension gives one red on every new pure line, since these lines are particular triangles in the same block.
 
 This is the origin of a useful fixed-size count: for a single full seam block the number of tight palettes is 3·2^m−3. Choose one of three pivot parts and a binary word on its m vertices; the constant words double-count the three uniform palettes. Equivalently, it is the number of diagonal words over three pair types that use at most two letters. At m=3 this is 21, matching the [nine-vertex tight-plane transport](https://github.com/eliottcassidy2000/math/commit/3ae5f353f6d78bab9bc98433a5081f1809eaa019). At larger m it gives a concrete distinction between the unchanged scalar budget and whether a collection of old layer certificates can actually be glued.
+
+## Exact price when all three diagonal types occur
+
+Let r,s,u be the numbers of old layers with red pair AB, BC, CA on a block, respectively, so m=r+s+u. If we no longer require the new pure lines to be tight, the minimum total number of red edges in that block is
+```
+m² + min(rs,su,ur).
+```
+The diagonals themselves contain exactly m red edges, so the same extra term prices the newly added directions above their mandatory baseline. With multiple projected t-lines the penalty adds independently. In particular the failure of the minimum-budget lift has a quadratic price in two layer multiplicities, not just a yes/no marker.
+
+For the lower bound, group the vertices in each part by their old layer's type (call the three types X,Y,Z). The edges with both endpoint types i form a complete tripartite graph on three equal parts of size n_i, where n_X=r,n_Y=s,n_Z=u. Its red count is at least n_i² by summing the at-least-one-red constraint across its triangles.
+
+For cross-type edges choose one layer index uniformly and independently from each nonempty type, taking all three of its diagonal vertices. For a fixed pair of types, the selected six vertices have two red diagonal edges and form a K_(2,2,2), which needs at least four red edges. Thus the number of cross-type red edges for that pair in the sample is at least two. If all three types are present, the induced nine-vertex block cannot be tight by the diagonal test, so at least one of its three cross-type coefficients exceeds two: its nine vertices have three red diagonal edges and need at least ten red edges. For each sample, multiplying the cross-type coefficients by n_i n_j therefore gives at least 2(rs+su+ur)+min(rs,su,ur). The expectation of this weighted sample quantity is exactly the actual cross-type red count, by uniform choice of the two layer indices in each coefficient. Adding the within-type lower bounds gives the claimed result. When a type is empty the same pair count gives the lower bound with zero extra.
+
+For an attaining coloring with excess rs, use these rules in the full block:
+* AB is red precisely when its A endpoint has type X;
+* BC is red precisely when its C endpoint has type Y;
+* CA is red precisely when its A endpoint does not have type X and its C endpoint does not have type Y.
+
+These rules reproduce all three diagonal types. If I is the indicator that the A endpoint is X and J that the C endpoint is Y, any triangle has I+J+(1−I)(1−J)=1+IJ red edges. Exactly rsm triangles have two reds, so summing over triangles gives m²+rs total reds. Cyclically rotating the parts and their paired type labels gives the other two products. Choose the cheapest. This proof uses no search and allows arbitrary frozen legal palettes away from the marked t-lines.
