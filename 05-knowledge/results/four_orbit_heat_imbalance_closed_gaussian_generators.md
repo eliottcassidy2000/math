@@ -15,3 +15,12 @@ The respective optimal choices are the pure real vector, a unit multiple of g in
 In the pure branch the objective is |Re(z)|+|Im(z)|. The candidate g scores at most √2|g|, strictly less since |a|=|b| would give even norm. Every nonunit Gaussian multiplier has norm ≥2, so every nonunit multiple scores at least its Euclidean length ≥√2|g|. Thus a generator and its unit associates attain the exact minimum.
 
 For the coupled odd branch, both coordinates of z must be odd, equivalently v_(1+i)(z)=1. Since g has odd norm, all such elements are z=(1+i)g h for odd-norm h. Put W=(1+i)g and r=|W|. The candidate W is legal: a and b have different parity. If P≥r then the objective of W equals P, the universal lower bound. If P<r then each of the two capped coordinate magnitudes for W is at most r, so W scores at most r. Any odd-norm nonunit h has norm at least five (norm three is impossible for a sum of two squares). Thus its objective is at least |Wh|/2≥√5 r/2>r. Unit associates exchange or sign-flip the same magnitudes. The closed formula follows. This explains exactly why the parity-coupled minimizer must use one ramified Gaussian factor but never needs a further odd-norm multiplier.
+
+## Exact strict-win region of the coupled branch
+
+For the generators in [Euler's first-win example](https://github.com/eliottcassidy2000/abstract-structures/commit/9387f2e17e4cb55b6f801ca10af180d9eb2b5f35), and for arbitrary subsequent requirements, set A=max(|a|,|b|), B=min(|a|,|b|), S=A+B and T=A−B. The coupled branch strictly beats both pure rails exactly in the union of the following disjoint regions:
+```
+T ≥ P,   B>0,   A<2P;
+T < P,   P<S<3P.
+```
+Indeed the coupled cost is P when S≤P, so it cannot beat the Gaussian cost S there. When T<P<S it is (P+S)/2, yielding the second region. When P≤T≤S it is A, so the strict inequalities are exactly B>0 and A<2P. The equality edges are retained in the formula and require no asymptotic convention.
