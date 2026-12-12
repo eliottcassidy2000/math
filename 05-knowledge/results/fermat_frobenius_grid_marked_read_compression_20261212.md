@@ -49,7 +49,7 @@ At height h, a one-axis row first adds rank exactly when its physical coordinate
 
 On a 4×4 grid over F4 relative to F2, take both returns equal to σ, both difference orders 7. A whole token has two F2 bits. The first height is full on the 4×4 grid and the second has axis order 3 in each direction. In digit-reversal coordinates, every cell has weight 1 and the leading 3×3 square has one extra unit.
 
-At budget six any Cartesian mask is 2×3 or 3×2 and has rank 12 (no checks). A lower ideal of row lengths (4,2) has rank 11 and hence one check. Enumerating the seven lower ideals of size six shows this is optimal over arbitrary masks, not just among rectangles. The replay checks all 8,008 six-site masks, both single-axis compressions, and 475 whole-token projections against literal wrapped-shift elimination across four prime characteristics. The weighted compression is finite linear algebra, not a result about the actual absolute shtuka.
+At budget six any Cartesian mask is 2×3 or 3×2 and has rank 12 (no checks). A lower ideal of row lengths (4,2) has rank 11 and hence one check. Enumerating the seven lower ideals of size six shows this is optimal over arbitrary masks, not just among rectangles. The replay checks all 8,008 six-site masks, both single-axis compressions, and 475 whole-token projections against literal wrapped-shift elimination across characteristics two, three, and five. The weighted compression is finite linear algebra, not a result about the actual absolute shtuka.
 
 ```js
 
