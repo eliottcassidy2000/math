@@ -176,3 +176,34 @@ of earlier points and separating by the new stage radius.
 Stage-end prefixes converge to the target. The obstruction in
 part 3 is not subject to this criterion: its difference bank
 contains every positive integer.
+
+## 6. Near-square-root density spends a second half of the local cap
+
+Suppose a single \(A\) has \(|A\cap[1,N]|\gg\sqrt N/g(N)\) with
+\(g(N)=o(\sqrt{\log N})\). First sample a uniform integer
+\(j\in[J,2J]\), then sample a uniform point of the prefix to \(2^j\).
+Every subsequential rooted law from this sampling is still a uniformly
+rooted mixture of compatible finite tiles (the same mass transport
+applies), but every positive-mass tile \(F\) now satisfies
+\[
+                         m(F,F)\le\lfloor R/4\rfloor.
+\]
+For any fixed shape \(P\) with \(m(P,P)>R/4\), the
+[quarter-cap squared-prefix bound](kaczynski_erdos40_tile_recurrence_exact_quarter_budget_20261212.md)
+bounds \(\sum_{j=J}^{2J} |B_P\cap[1,2^j]|^2/2^j\) uniformly in \(J\).
+The probability of the inclusion cylinder, rooted at its minimum,
+is thus at most
+\[
+  O_R\left(\frac{\sup_{2^J\le N\le2^{2J}}g(N)}{\sqrt J}\right)=o(1)
+\]
+by Cauchy--Schwarz and the density lower bound. Such a shape cannot
+be a positive atom. In particular, for \(4\le R\le7\) the log-averaged
+local law must be the isolated point, since each pair of distinct
+points already gives two ordered representations. This is a necessary
+local condition; it does not forbid an asymptotic basis without nearby
+pairs.
+
+For concrete low-dimensional profiles, compare [Gauss's exact
+three-shift regions](https://github.com/eliottcassidy2000/math/commit/ac422acb4c4d2ca738e62747b4501a3d749ba8e4).
+The clique-union description in part 4 applies at all caps and bank
+sizes without assuming that the region is convex.
