@@ -207,3 +207,34 @@ For concrete low-dimensional profiles, compare [Gauss's exact
 three-shift regions](https://github.com/eliottcassidy2000/math/commit/ac422acb4c4d2ca738e62747b4501a3d749ba8e4).
 The clique-union description in part 4 applies at all caps and bank
 sizes without assuming that the region is convex.
+
+## 7. Exact probability cost of signed overlap frustration
+
+At cap 4 or 5, fix a finite target probability distribution \(w_v\)
+on prescribed **unoriented** non-symmetric Sidon tile classes, identifying
+each shape with its reflection. For classes of size at least three,
+[Shannon's shared-triangle constraints](https://github.com/eliottcassidy2000/math/blob/b1b55197cf6515ffe7cc2c47240c92d827341503/05-knowledge/results/shannon_erdos40_dissociated_profile_polytope_and_signed_holonomy_20261212.md)
+form a signed graph (parallel contradictory constraints allowed):
+compatibility requires one XOR equation on each shared-triangle
+edge. A size-one or size-two tile is compatible with everything.
+Let \(\mathcal B\) be the choices of vertices on which all constraints
+can be satisfied simultaneously. Then the minimum total variation
+distance between \(w\) and the unoriented tile distribution of any
+realizable rooted law is exactly
+\[
+                 1-\max_{I\in\mathcal B}\sum_{v\in I}w_v.
+\]
+Indeed, any realization has a compatible retained subfamily \(I\);
+the test event consisting of the omitted prescribed types has
+probability \(\sum_{v\notin I}w_v\) under \(w\) and zero in the law.
+Splitting a positive atom between both orientations cannot restore
+it: any tile of at least three points is cross-incompatible with
+its own reflection, so a compatible law never contains both.
+Conversely choose an optimal balanced induced subfamily, orient
+it, retain its original probability masses and put the rest on
+the singleton (or add it to an already retained type). This is
+a compatible finite mixture and the distance is exactly the
+omitted mass. Thus a frustrated cycle costs its least vertex
+weight, and disjoint frustrated components contribute independently.
+This is a statement about specified tile laws; a profile may admit
+a different compatible realization with no loss.
