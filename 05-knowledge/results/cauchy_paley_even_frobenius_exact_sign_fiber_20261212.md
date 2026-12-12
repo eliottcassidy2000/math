@@ -40,6 +40,16 @@ Their common quadratic-extension polynomial is (X²−58X+1849)(X²+70X+1849), w
 
 The census restricts to cards containing 0 and 1, with no loss of possible polynomials: affinely send two arbitrary card points to 0 and 1, and the curve coordinate change rescales y by the third power of a nonzero scalar. The affine normalization need not preserve arc orientation; its curve isomorphism is the only property used. For point count in degree two, the quadratic character is the base-field character of the norm. The two affine counts include the two rational points at infinity in each degree by using A_d=−1−the affine character sum. The two leading nontrivial terms of P(X)P(−X)=Q₂(X²) are 2B−A² and B²+2q²−2qA²; reciprocity fixes the two remaining coefficients of Q₂. These exact integer keys therefore identify the square packets.
 
+## A marked level-four read still leaves a three-way ambiguity
+
+Using [Euler's branch-card Laplacian formula](https://github.com/eliottcassidy2000/math/commit/45fdc4eb7ad960e6027e60e4821861198e1ff7e1) for the marked bilinear form of (F−I)/2, three of the four F43 cards have identical matrices after **explicitly relabeling the branch points**. Their ordered cards are
+```
+trace −8:  (0,1,2,3,4,17)
+trace −16: (0,4,3,2,1,18)
+trace +16: (1,7,0,2,39,3)
+```
+For each list, use the four basis vectors e_i+e_0 for i=1,2,3,4 of the even subsets modulo complement. The four rows are in every case `0010 / 1111 / 0000 / 1011`. This is computed by taking B_ij as the nonsquare bit of a_i−a_j off diagonal, adding row sums on the diagonal to get L, then using matrix entry L_ij+L_0j+L_i0+L_00 over F₂. Equality in these bases verifies the complete branch-marked form, not just equality of ranks. The trace +8 card has left-nullity two instead of one. Thus even-extension polynomial plus the entire marked level-four form, when labels may be matched across cards, still cannot recover the base polynomial.
+
 ## Archive ledger
 
 - [March tournament equidecomposability](https://github.com/eliottcassidy2000/math/commit/30c931d145aa0ecf08d9707aba388349da24f89a): a global operation can miss independent internal choices. Here the irreducible factor pairing specifies exactly which signs can change independently.
