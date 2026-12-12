@@ -1,6 +1,6 @@
 # Equality in the cutoff-eight tetrahedral packing has arbitrary binary stacking
 
-[Littlewood's 30-slot certificate](https://github.com/eliottcassidy2000/math/commit/ce2c851d74dda5fdb8037a55211fd08c49cbdf38) fixes the packing density of the integer triangle T₃ in Z³, but that optimum does **not** force a lattice. There are arbitrary binary stackings of equally spaced planes, all attaining density 1/30. In fact, up to translation and permutation of the four root coordinates, these are exactly the nonempty packings for which every center has ten holes in Littlewood's halo. In particular they classify periodic maximizing packings. Mere limiting density in a nonstationary sequence need not forbid sparse local defects.
+[Littlewood's 30-slot certificate](https://github.com/eliottcassidy2000/math/commit/ce2c851d74dda5fdb8037a55211fd08c49cbdf38) fixes the packing density of the integer triangle T₃ in Z³, but that optimum does **not** force a lattice. There are arbitrary binary stackings of equally spaced planes, all attaining density 1/30. In fact, up to translation and permutation of the four root coordinates, these are exactly the nonempty packings for which every center has ten holes in Littlewood's halo. In particular they classify periodic maximizing packings. The concurrent [Shannon](https://github.com/eliottcassidy2000/math/commit/d9a8cc42253f57faeef12b852396bbec74d735f7) and [Riemann](https://github.com/eliottcassidy2000/math/commit/37e2647db32d580d5c03cfad365023660ac5c02a) classifications give the same stacking law; the shorter two-coset physical boundary below is a separate consequence. Mere limiting density in a nonstationary sequence need not forbid sparse local defects.
 
 ## The stacks
 
@@ -29,6 +29,10 @@ There is no room for an extra center outside that stack. Every point of Z³ is w
 ## A literal nonlattice monomial bank
 
 Use alternating increments 1,4 starting from σ₀=0. The stack is the union of two cosets of the index-60 lattice with map 10x+11y+29z mod 60, at residues 0 and 45. Indeed the period lattice has basis (6,0,0), (−4,1,1), and (1,10,0); the vector (3,1,−4) belongs to the other layer and maps to 45. The residues of T₃ are distinct, and the two shifted residue sets are disjoint. For a physical bank lift the tags to (70,11,29), whose 120 full-height sums are distinct and have maximum 490. Start the population copies at 491+60j and 536+60j. This gives exact asymptotic cost 30 with bounded overhead but the centers are **not** one arithmetic progression. The replay verifies the two finite word tests.
+
+### A shorter physical boundary: D(30r+351)
+
+A second two-coset realization reduces the additive term. Use nonnegative tags (1,19,50), and take the first r starts in the ordered list 215, 260, 275, 320, 335, 380, 395, … (215 followed by pairs 260+60j,275+60j for j≥0). The 120 pure sums are distinct and at most 350. The two translate residues are 20 and 35 modulo 60; each has 20 distinct residues and the two supports are disjoint. Only the first five starts are ≤350, and direct checking shows they miss the pure sums. Every translate has diameter 150, so its last address is ≤30r+350 in either parity. This gives D(30r+351) for every dyadic D≥8, outside [the single-progression chart](https://github.com/eliottcassidy2000/math/commit/a8a3d001b6d356439ae4987bfb08521ec1859e86). It is an upper bound, not an exact additive optimum.
 
 ## Archive ledger
 
@@ -118,4 +122,10 @@ const value=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0), f=T(7).map(a=>value(a,[70,11,2
 const s=T(3).map(a=>value(a,[10,11,29])%60);
 if(new Set(f).size!==120||Math.max(...f)!==490||new Set(s.concat(s.map(z=>(z+45)%60))).size!==40)
  throw Error("physical bank");
+const tags=[1,19,50], pure=T(7).map(a=>value(a,tags)), X=T(3).map(a=>value(a,tags));
+const starts=[215,260,275,320,335], mod60=x=>((x%60)+60)%60;
+if(new Set(pure).size!==120||Math.max(...pure)!==350||Math.max(...X)!==150||
+new Set(X.flatMap(x=>[mod60(x+20),mod60(x+35)])).size!==40||
+starts.some(t=>X.some(x=>pure.includes(t+x))))throw Error("boundary 351");
+
 ```
