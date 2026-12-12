@@ -36,7 +36,7 @@ Omit j−h if no cap is imposed. Take L_k≥0. Then the admissible marks constit
 
 ## Replay
 
-The bit-matrix replay checks each positive power through n+1 on every nilpotent simple-graph adjacency through n=6, 30,309 power checks. Computation uses the original labeled matrices without choosing any chain basis.
+The bit-matrix replay checks each positive power through n+1 on every nilpotent simple-graph adjacency through n=7, 2,127,461 power checks. Computation uses the original labeled matrices without choosing any chain basis.
 
 ```js
 
@@ -62,7 +62,7 @@ function shape(A,n) {
  return count;
 }
 const ans=[];
-for(let n=1;n<=6;n++){
+for(let n=1;n<=7;n++){
  const E=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);
  let checked=0;
  for(let b=0;b<(1<<E.length);b++){const A=Array(n).fill(0);for(let k=0;k<E.length;k++)if(b>>k&1){const [i,j]=E[k];A[i]|=1<<j;A[j]|=1<<i;}checked+=shape(A,n);}
