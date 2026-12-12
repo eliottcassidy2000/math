@@ -42,3 +42,20 @@ For arbitrary real weights α_s on retained directions and β_a on new direction
 The formula applies simultaneously at each phase cap. Positive unit weights recover preservation of normalized excess, with (|A||G|/3) mandatory red edges added to the replicated core minimum. Negative and mixed weights give genuinely different tests. For example one can thicken a seam of the connected 81-vertex core to degree proportional to the order while retaining its normalized optimum gap: on one full seam of codimension q, the number of added directions is 3^q−1, and the order is 81·3^q.
 
 The mechanism is a two-pair invariant, not a claim that an arbitrary edge weight or source of triangles is harmless. If seams share auxiliary coordinates, a triangle could have different projected directions and no common pair of marks; the independence of the seam spaces is the hypothesis used to rule this out. This proves an exact coloring cost transfer for the indicated Cayley constructions, not unrestricted #151.
+
+## Addendum: each doubled pure line can be chosen independently
+
+The reverse inclusion is stronger than a statement about a cost vector. Fix the core palette and the two marked pairs. For **each individual new pure line**, independently choose its minimum or maximum rule. Every edge in that direction lies in a unique pure line, so there is no assignment conflict. At the pair p either rule is always red, and at q either is always blue. Thus the proof of mixed-line legality is unchanged. In particular every placement of doubled new lines is feasible simultaneously with the pulled-back core palette. This realizes all integer direction costs in the unrestricted box without taking a convex hull. It says nothing about whether every possible coloring in the box has this form.
+
+Here is an exact period inventory within this constructed family, paralleling [Neményi's seam counting](https://github.com/eliottcassidy2000/math/commit/8853ce24750841f4160d99d00daeb84b799fd015). Let K be the **exact** core stabilizer, and K′=π⁻¹K. The marked pairs are chosen on H/K as before. Every translation preserving the constructed palette must lie in K′ because its retained restriction must preserve the old colors. Conversely a translation in K′ preserves all colors precisely when it preserves the assignment of min/max bits to the new pure lines. The bits are recoverable from the colors, since one choice yields one red edge and the other yields two.
+
+For any L≤K′ its action on the pure lines at each new direction a is free. A translation fixing an affine a-line belongs to the span of a, but its nonzero elements project to ±t∉K. Thus an L-invariant bit assignment chooses a bit for each of |G|/(3|L|) orbits of size |L| in each direction. The generating polynomial, with x_a counting doubled lines in direction a, is
+```
+P_L(x) = ∏_(a∈A) (1 + x_a^|L|)^(|G|/(3|L|)).
+```
+To count exactly stabilizer L, use subgroup-lattice inversion
+```
+Q_L(x) = Σ_(L≤M≤K′) (−1)^d 3^(d(d−1)/2) P_M(x),
+d = dim(M/L).
+```
+The coefficient is the subspace-lattice Möbius function; its alternating sum on any nonzero quotient vanishes by the finite q-binomial theorem. Grouping Q_L by [G:L] therefore counts the exact phase index of this explicit palette family, with separate red budgets per new direction. The minimum point is obtained at the all-zero bit assignment, whose stabilizer is K′.
