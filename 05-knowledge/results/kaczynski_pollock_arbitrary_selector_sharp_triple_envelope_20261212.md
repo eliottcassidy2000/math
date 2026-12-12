@@ -52,3 +52,11 @@ if(sum!==6415202 || 1000*sum>=383*N**3)throw Error("bad upper certificate");
 ```
 
 In the j=0 cell the upper bound permits only the single b-cell, as required. Grid boundaries are null for the continuous volume. Thus C_*≤6415202/256³<0.383. This identifies the exact optimization for the triple-count method, and its remaining limitation: to improve the distinct-value bound substantially, exploit collisions or let another coordinate vary independently.
+
+## Taller-center indexing
+
+The same argument strengthens [Hadamard's taller-center bound](https://github.com/eliottcassidy2000/math/blob/88dc353090018a94f7a2c044ca343be6e9e8c6a4/05-knowledge/results/hadamard_pollock_arbitrary_offset_two_menu_barrier_20261212.md#taller-center-indexing-arbitrary-functions-still-fail-in-pairs). Index by d, now the larger center, and take
+
+    C^* = ∫_0^(3/2) max_(0≤e≤d) A(d,e) dd.
+
+This is again the exact supremum of limsup triple counts, by the same scale-separated fixed selector construction; allow e=0 in the limiting continuous problem and choose at least one before rounding. The same integer certificate, with the outer loop i<ceil(3N/2) and inner loop 0≤j≤i, gives total 6625648 and hence C^*≤6625648/256³<0.395. This uses a common smaller center in each slice rather than letting every offset select its own cheapest center. Thus one menu of each type has density at most 0.778 by these certificates, and even two taller-indexed menus have density below 0.790. As before these are upper bounds for distinct values, not sharpness claims about them.
