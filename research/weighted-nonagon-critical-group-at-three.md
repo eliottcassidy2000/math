@@ -28,6 +28,15 @@ For v₃(h)≥7 the bracket is fixed modulo 81. One sample at h=3⁷ per center 
 
 For all parameters outside the five depth-seven balls, use a finite residue tree. Stop on a ball modulo 3^d once **all 107 finite pivots** appear below valuation d. The whole ball then has that group. Otherwise split into its three children. The replay makes 1,594 modular calls, stops at depth at most ten, and checks the claimed formula on every terminal ball. Inside the five excluded balls the Schur calculation applies. In particular this proof does not infer valuations at arbitrary depth by sampling many weights.
 
+## A corollary: how often the deepest digit occurs
+
+Let H be the largest 3-primary exponent, and take the natural density over positive integer switch weights. The table gives H=3 for units and H≥4 for all multiples of three. The only H=4 weights are t with v₃(t+3)=2 in the −3 branch, giving two classes modulo 27. Consequently
+```
+density(H ≥ 4) = 1/3,     density(H ≥ 5) = 7/27,
+density(H ≥ h) = 13 / 3^(h−2)   for h ≥ 6.
+```
+For the last equality, the −3 root needs depth h−2 and each of the other four needs depth h−3. These are five disjoint balls: at h=6 the four shorter radii are already at least three, and the centers are distinct modulo 27. At every weight divisible by three, the deepest nonzero factor has multiplicity exactly three. This is density in a freely chosen graph weight, not a prime-occurrence model.
+
 ## Archive connections
 
 - [The Rule 30 Boolean chain rank check](https://github.com/eliottcassidy2000/math/commit/2d4c4f7a6aa074f6e07b339c940168c6c05a653c) suggested fixing the exact rank at each singular specialization before extrapolating any integral digits.
