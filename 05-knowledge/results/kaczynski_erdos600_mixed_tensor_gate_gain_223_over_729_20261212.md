@@ -75,3 +75,29 @@ function maxMask(vertices,a,M,T,Mprime,Tprime){
 }
 ```
 Sum over the 270 old triangles, rejecting a state if any maximum is -1. The replay gives the displayed integer table. The distinction is between a four-state endpoint *page* ledger and the two-number *suffix* interface used for optimization; choosing an arbitrary local mask without these two bounds need not preserve the cap.
+
+
+## Addendum: optimal even allowing nonquiet masks after the switch
+
+[Hadamard's two-live versus one-live description](https://github.com/eliottcassidy2000/math/blob/ee203e51d5f0145f5de6d1a6368120585ed0ba5f/05-knowledge/results/hadamard_erdos600_arbitrary_axis_masks_same_seed_clean_gate_optimal_20261212.md) extends the comparison to arbitrary old-edge masks, **still within the same three insertion seeds**. Before the first mask that selects at most one edge in every old triangle, both prospective new triangle legs can pass the earlier masks simultaneously. Hence a nonterminal mask at this stage must be quiet: a nonquiet contact can be charged by a local insertion, and at the following axis a different triangle leg can be made new. Both need to pass at all earlier axes, which is possible by reachability. The mixed triangle would add a page to a new edge already saturated at six. Any zero mask terminates all later insertions and can be handled by truncation.
+
+After a mask with at most one gate edge per old triangle, two later new legs can never pass that axis at once, so two-new collisions are impossible. Earlier–later collisions remain forbidden by the quiet masks before and at the switch. Now only a **single** live endpoint budget is relevant. Its maximum gate can use nonquiet edges. For a potential gate uv in old triangle uvw, the only local tests in this one-live mode are
+```
+a(u,w)+M <= Mprime,      a(v,w)+M <= Mprime,
+```
+along with the base maximum endpoint charge <=Mprime. These are independent edge decisions. At the switch itself select at most one quiet edge per old triangle and apply the two-live total cap to both tested adjacent edges. This yields the following counts: each triple lists suffix budgets M=3,4,5 in that order, and a dash means the prefix seed itself already violates the requested endpoint bound.
+```
+seed  Mprime   one-live mask sizes     first-switch mask sizes
+180      3          198,  0,  0              54,  0,  0
+180      4          342,198,  0              54, 54,  0
+180      5          666,342,198              54, 54, 54
+232    3,4                -                        -
+232      5          380,219, 72              17, 13, 11
+240    3,4                -                        -
+240      5          374,171, 67              14, 11,  7
+```
+For replay, in the preceding maxMask routine restrict popcount to at most one to get the switch column; its T value is immaterial since two gates are never chosen at the switch. For the one-live column use the two endpoint inequalities just displayed on each old edge, without checking quietness.
+
+Uniform upper bounds for the achievable suffix gains in the one-live states M=3,4,5 are 3/10, 9/25 and 1/2 respectively. Induct on remaining length using the one-live column and (j+|Q| times the suffix gain)/810. For example the M'=5 and suffix M=3 case of the 180 seed is (180+666·(3/10))/810<1/2, and the other entries have the same simple rational check. Empty suffixes have zero gain.
+
+At a switch to a nonempty suffix, the 240 prefix can contribute naively at most one of 14·(3/10), 11·(9/25), 7·(1/2) in its gain numerator above 240. Each is less than 28·(2/9), already available from a quiet prefix and a single 180 factor. A 232 switch contributes at most max(17·(3/10),13·(9/25),11/2)<8, not enough to reach the 240 prefix alone. A 180 switch contributes at most 54/2, also not enough. Waiting before switching merely introduces earlier nonnegative multipliers and the same comparison on the remaining suffix. Therefore no switching sequence improves the optimum at any finite depth. The gain 223/729 is optimal in the full axis-mask model **for this three-seed bank**, not for endpoint-dependent schedules or new seeds.
