@@ -2,6 +2,8 @@
 
 **Theorem.** For integer exponent \(p\ge3\) and \(r\ge2\), two adjacent arithmetic blocks of respective lengths \(r,r-1\), on one rational progression of positive stride \(d\), cannot have equal \(p\)-power sums at a positive pivot. This allows all rational starting values, so in particular excludes positive consecutive integer rows and their diagonal \(r=p\). The lengths \(r\) and \(r-1\) must be in the stated order, with the longer block first. This does not constrain unrestricted equal-power sums with the same lengths.
 
+**Prior theorem.** The unit-stride nonexistence statement is Theorem 1 of [Felten–Müller-Stach (2015)](https://ems.press/journals/em/articles/13269). The rational-progression formulation follows from that theorem too: the normalized pivot is a root of the same monic integer polynomial, hence integral, so a positive normalized row is a unit-stride integer row. The proof below is an independent dyadic/real argument, with an explicit narrow real-root interval and the separate graph applications.
+
 ## The real gate (inherited, with an explicit interval)
 
 Normalize by \(d\), write \(x\) for the last base on the longer side, \(A=r(r-1)\), and \(S_j=\sum_{i=1}^{r-1}i^j\). Reflection about \(x\) gives
