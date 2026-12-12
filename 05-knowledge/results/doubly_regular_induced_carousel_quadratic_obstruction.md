@@ -42,3 +42,16 @@ Indeed the old principal block of the ambient residual Q=S_ambient²+N I−J is 
 For a carousel, the squared eigenvalues come in pairs cot²(π j/(2n)) for positive odd j<n. Therefore for N/n²→c≥0 an enclosing regular board satisfies
     liminf E/n⁴ ≥ (1/16) Σ_(j positive odd) (4/(π² j²)−c)_+².
 To justify the limit, use cot u≤1/u and dominated convergence by a constant times j^(-4). At c=0 the sum uses Σ_(j odd) j^(-4)=π⁴/96 and gives **E≥(1/96−o(1))n⁴**. Thus even permitting arbitrary regular extensions with N=o(n²) leaves a quartic-order defect. At c≥4/π² this lower bound becomes zero, consistently with the previous necessary size threshold for a defect-free ambient. The formula does not give an extension construction or an upper bound on the true minimum.
+
+
+## Joint rank–trace bound: one optimization includes both mechanisms
+
+The preceding excess-spectrum bound and the old-contact frame bound can be combined exactly at the level of positive-semidefinite relaxation. Put B=N I+S²−J_n and sort its eigenvalues β_1≥...≥β_n (including the constant eigenvalue t). For t≥2 set h=min(n,t−1). Define τ by
+    Σ_(i=1)^h max(0,β_i−τ)=nt.
+Then every regular extension has
+    32 E ≥ Σ_(i=1)^h min(β_i,τ)^2 + Σ_(i>h) β_i².
+This is the exact minimum possible old-block residual norm squared if the only constraints on the Gram are positive semidefiniteness, rank at most h, and trace nt. The entries and the compatibility with the new-to-new block remain additional constraints for an actual tournament.
+
+Proof: for X=CC^T use its nonnegative eigenvalues g_i, at most h nonzero, with sum nt. For these eigenvalues the closest possible X to B in Frobenius norm aligns their sorted eigenvectors. This follows by expanding the cross trace in a squared orthogonal change-of-basis matrix: it is a doubly stochastic mixture of pairings, whose maximum is the similarly ordered one by rearrangement. Thus the optimum puts possible nonzero eigenvalues in the first h positions. Minimizing Σ_(i≤h)(β_i−g_i)² subject to g_i≥0 and their sum fixes the active coordinates as g_i=β_i−τ, with zero below threshold (use the strictly convex Lagrange multiplier condition). Substitution gives the expression; all three relaxed constraints are met by this diagonal candidate.
+
+For a doubly regular old core all β_i=t, so when h=t−1 this reduces exactly to n t²(n−t+1)/(t−1). For a carousel it includes each negative-spectral term in the previous estimate, plus the deficit caused by rank and the adjustment needed to carry the prescribed trace. Thus the two extremes are genuinely different failures of the *same* marked Gram comparison.
