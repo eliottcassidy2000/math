@@ -1,4 +1,4 @@
-# Exact near-balanced missing-edge envelopes for odd cycles through 19
+# Exact near-balanced missing-edge envelopes for every odd cycle
 
 For a graph equipped with a homomorphism to the odd cycle \(C_m\), measure missing edges relative to the complete blow-up on its specified fibers, as a fraction of \(N^2\). Require at least \(bN^2\) deletions to become bipartite, with \(b=(1-\epsilon)/m^2\). In the limit \(N\to\infty\) first, the exact upper envelope for sufficiently small positive \(\epsilon\) is
 \[
@@ -11,14 +11,14 @@ where \(u\) is the root near \(1/m\) of
  =
  \big(u-(r-2)u^2-(r-1)b\big)\big(ru^2-(r-1)b\big).
 \]
-This is unconditional for \(m=5,7,9,11,13,15,17,19\), using [Nemenyi's exact rational support certificates](https://github.com/eliottcassidy2000/math/blob/e3e67959f53301d895a4c4ba946bb32105f173c9/05-knowledge/results/nemenyi_odd_cycle_missing_edge_sharp_coefficients_beyond_pentagon_20261212.md). In particular the cubic term at these lengths is
+This holds for every fixed odd \(m\ge5\), using [Fermat's all-length uniqueness theorem](https://github.com/eliottcassidy2000/math/blob/e4362c94028fa3d2d32b3473d96bf876b77bb142/05-knowledge/results/fermat_odd_cycle_missing_edge_all_orders_20261212.md), which extends [Nemenyi's exact rational support certificates](https://github.com/eliottcassidy2000/math/blob/e3e67959f53301d895a4c4ba946bb32105f173c9/05-knowledge/results/nemenyi_odd_cycle_missing_edge_sharp_coefficients_beyond_pentagon_20261212.md). In particular the expansion is
 \[
  \frac{\epsilon}{m}+
  \frac{(m-3)^2}{4m(4m-9)}\epsilon^2+
  \frac{3(m-3)^3(5m-9)}{8m(4m-9)^3}\epsilon^3+
  O_m(\epsilon^4).
 \]
-At \(m=5\) it recovers \(48/6655\), consistent with the independent [pentagon quartic](https://github.com/eliottcassidy2000/math/blob/76e79ba6d55d2cc5b28d408b986166bb01e5dce7/05-knowledge/results/erdos23_pentagon_exact_near_extremal_quartic_erdos_20261212.md) and [global pentagon envelope](https://github.com/eliottcassidy2000/math/blob/4c1309d909849c50c6529e7b7f5b209539763fa0/05-knowledge/results/heraclitus_erdos23_pentagon_global_missing_edge_envelope_20261212.md). For general odd \(m\ge5\) the same analytic branch is a feasible lower bound and a strict local maximizer near its marked support; the global claim follows whenever the consecutive-triple support is uniquely optimal up to rotation in the limiting quadratic. No whole-threshold claim for \(m\ge7\), or unrestricted Erdős #23 claim.
+At \(m=5\) it recovers \(48/6655\), consistent with the independent [pentagon quartic](https://github.com/eliottcassidy2000/math/blob/76e79ba6d55d2cc5b28d408b986166bb01e5dce7/05-knowledge/results/erdos23_pentagon_exact_near_extremal_quartic_erdos_20261212.md) and [global pentagon envelope](https://github.com/eliottcassidy2000/math/blob/4c1309d909849c50c6529e7b7f5b209539763fa0/05-knowledge/results/heraclitus_erdos23_pentagon_global_missing_edge_envelope_20261212.md). There is no whole-threshold claim for \(m\ge7\), or unrestricted Erdős #23 claim.
 
 ## Strict support pinning
 
@@ -34,7 +34,7 @@ Set \(D=4m-9\), \(A=m-2\), \(B=2m-5\) and \(d_*=(A,B,A,0,\ldots)/D\). Direct sub
  D\big(A/D-(H_m d_*)_i\big)
  =\begin{cases}2i-4,&i\text{ odd},\\2(m-i),&i\text{ even}.\end{cases}
 \]
-All gaps are strict. If an optimizer sufficiently near \(d_*\) had a positive coordinate outside that support, transferring a little of its mass to coordinate 1 would increase the scaled objective, by continuity of the derivatives. Thus every other slack is *exactly zero*, not just negligible to first order. On the support tangent space the reflection-even and odd basis vectors \((1,-2,1),(1,0,-1)\) are orthogonal for this quadratic, with values \(-4D,-4\). This proves strict local maximality and persistence. Compactness of bounded \(y\) and uniqueness in the limiting quadratic force all global maximizers into these neighborhoods at the certified lengths.
+All gaps are strict. If an optimizer sufficiently near \(d_*\) had a positive coordinate outside that support, transferring a little of its mass to coordinate 1 would increase the scaled objective, by continuity of the derivatives. Thus every other slack is *exactly zero*, not just negligible to first order. On the support tangent space the reflection-even and odd basis vectors \((1,-2,1),(1,0,-1)\) are orthogonal for this quadratic, with values \(-4D,-4\). This proves strict local maximality and persistence. Compactness of bounded \(y\) and uniqueness in the limiting quadratic force all global maximizers into these neighborhoods at every odd length.
 
 ## Scalar branch, cubic, and attainment
 
@@ -44,4 +44,4 @@ For the cubic, put \(X=mu\), \(V=mv\). The linear coefficient of \(X\) is \(U=-3
 
 For attainment in simple graphs, at fixed \(\epsilon>0\) blend the optimal mass vector a vanishingly small amount toward the balanced vector to make all capacities strictly above \(b\): along this segment the log of every capacity is concave, and the balanced endpoint strictly exceeds \(b\). Then realize pair weights \(b+\delta\) for \(\delta>0\) arbitrarily small, using independent edges of constant density on each adjacent fiber pair. The cut objective is separately affine in every fiber split, so its minimum is at a corner; the odd cycle forces an uncut pair at every corner and permits exactly one. Uniform concentration over cuts lets the graph's bipartization be at least \(bN^2\) as \(N\to\infty\). Send the blend and \(\delta\) to zero afterward. Conversely, deleting all edges of any one pair bipartizes, so every eligible graph must have at least \(bN^2\) edges per pair. This proves the exact asymptotic envelope.
 
-The strict derivative gaps were replayed at 62,997 coordinates across all odd \(m=5,\ldots,501\), and the cubic simplification at those 249 orders in integer arithmetic; these are redundant checks of the identities, not global maximization certificates beyond 19.
+The strict derivative gaps were replayed at 62,997 coordinates across all odd \(m=5,\ldots,501\), and the cubic simplification at those 249 orders in integer arithmetic; these are redundant checks of the identities, not a substitute for Fermat's all-length support theorem.
