@@ -23,6 +23,8 @@ The number of distinct \(T\le X\) supplied by this selector is
 \]
 Each parameter is an explicit positive lift and is at least 11, so the integral-parameter torsion result gives infinitely many positive rational lifts. The count is of distinct parameters, not of lifts on any one fiber, or of prime parameters.
 
+[Hadamard independently identified the same three square-root sequences and the golden-only intersection](hadamard_sunrise_pell_common_shifted_square_20261212.md). The compositum gap argument below is the extra ingredient in the union count.
+
 ## Recover the three sequences from Vieta descent
 
 Write the selector as \(a^2+b^2-(\lambda-2)ab+\lambda=0\), with \(\lambda>4\). Euler identified the two initial rails and Euclid classified reduced pairs by Vieta descent. Here is the check needed for the full count. Order \(a\le b\) and replace \(b\) by the other positive integral root \(b'=(a^2+\lambda)/b\). If \(b'<a\), swap to descend. At a reduced pair both roots are at least \(a\); evaluating the quadratic at \(a\) gives \((\lambda-4)a^2\le\lambda\). For \(\lambda\ge6\) this forces \(a=1\), where \(\lambda=b+3+4/(b-1)\) leaves \(b=2,3,5\). At \(\lambda=5\), \(a\le2\), and only \((2,3)\) works. The reverse move is \((a,b)\mapsto(b,(\lambda-2)b-a)\); coprimality is preserved. At the \(\lambda=5,8\) seeds the Vieta replacement of the larger coordinate is fixed, and the two \(\lambda=9\) seeds \((1,2),(1,5)\) are exchanged. Thus all pairs are on the indicated forward branches from the seeds.
