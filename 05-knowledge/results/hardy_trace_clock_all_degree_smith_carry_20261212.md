@@ -86,3 +86,7 @@ for(const p of [2,3,5,7,11,13])for(let e=1;e<=6;e++)for(let d=2;d<=8;d++){
 }
 if(cases!==65)throw Error(cases);
 ```
+
+## A physical repair need not preserve Smith depth
+
+Euler's [zero-relocation Singer lift](https://app.slack.com/archives/C0CR5PHT4LR/p1797038903800259) uses the literal marks 0,13,16,18,30,38,39,45,49 at both clocks 73 and 86. The directed differences are distinct on both clocks, yet direct binary elimination gives ranks **28 of 73** and **86 of 86**. Thus a single enlarged wrap gap removes all 45 binary null directions. The two boards have different dimensions, but the rational-nullity comparison is not at issue: both are nonsingular over the rationals. The order-73 rank is also the familiar binary incidence rank of the Singer plane of order 8; the order-86 full rank follows independently from the odd determinant of Hadamard's first class in the quadratic note.
