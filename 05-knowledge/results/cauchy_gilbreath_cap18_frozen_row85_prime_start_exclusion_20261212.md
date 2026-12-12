@@ -68,3 +68,84 @@ for(const w of W){
 if(out.some(x=>x.hits.length)||String(out.map(x=>x.scanned))!=="11264930,25033200")throw Error("sieve outcome");
 console.log(out);
 ```
+
+
+## Wider index sieve: the whole frozen family is excluded through 10^42
+
+Using a wider exact progression index and prime tests through **521**, the depth-158 anchor has no survivor for 0≤k<10^19. Thus the anchor cannot start below
+```
+1172883813594069709836005327269903108794941.
+```
+Subtracting 126 as above still gives more than 10^42. This excludes **the entire marked frozen extension family**, not just its 18 depth-163 height-six words. It complements [Parmenides's independent 18-word exclusion through 10^41](https://app.slack.com/archives/C0CR5PHT4LR/p1797079381991809) by testing the common anchor itself, so no marked extension can switch identities between sieves. The small-start test above covers starts through 163; no start between 164 and 521 fits even the forced through-61 progression, whose least positive representative is larger.
+
+Separately, with only necessary primes through the number of sites, the exact first depth-158 index that survives is **181572763362810936**. It corresponds to the start 21296375513778727189129883492278137835661. Its marked site at offset 458 is a multiple of 167, so even this first wheel candidate fails simultaneous primality. The depth-163 word has no survivor at k<10^18 under the same site-count cutoff.
+
+The C++ replay below keeps CRT partial residues nonnegative and grows them by nonnegative multiples of the current modulus; a partial residue at or beyond the current limit cannot improve on it. The prefix has nine or ten primes, and after it the remaining primes are tested directly. Indices and prefix products fit in unsigned 128-bit integers. The program intentionally prints the progression index, not the full start y+Rk, which would overflow that type. The displayed starting bounds were computed by arbitrary-precision multiplication.
+
+Put the two words in the same order as the JS replay in a file `words.txt`. Run:
+```sh
+./wheel 1000000000000000000 0 9 < words.txt
+./wheel 2000000000000000000 521 9 < words.txt
+tail -n1 words.txt | ./wheel 10000000000000000000 521 10
+```
+The last command visits 78,611,843 exact indices and gives no survivor. A zero second argument means test primes up to the number of marked sites.
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;using U=__uint128_t;
+string dec(U x){if(!x)return "0";string s;while(x){s+='0'+int(x%10);x/=10;}reverse(s.begin(),s.end());return s;}
+U parse(string s){U x=0;for(char a:s)x=x*10+(a-'0');return x;}
+struct Q {int p; vector<unsigned char> ok; vector<int> holes;};
+vector<Q> H;int steps;U best;bool got=false;long long nleaf=0,ntrial=0;
+int inv(int x,int p){for(int a=1;a<p;a++)if(a*x%p==1)return a;throw 1;}
+vector<U> moduli;vector<int> invs;
+void dfs(int i,U k){
+ if(k>=best)return;
+ const U M=moduli[i];
+ if(i==steps){
+   nleaf++;
+   for(U v=k;v<best;v+=M){
+    ntrial++;bool ok=true;
+    for(int j=steps;j<(int)H.size();j++)if(!H[j].ok[v%H[j].p]){ok=false;break;}
+    if(ok){best=v;got=true;return;}
+   }
+   return;
+ }
+ const auto &q=H[i];const int r=k%q.p,f=invs[i];
+ auto top=min<U>(q.p-1,(best-1-k)/M);
+ for(int a:q.holes){int h=(a+q.p-r)*f%q.p;if(h<=top)dfs(i+1,k+M*h);}
+}
+int main(int argc,char**argv){
+ U K=parse(argc>1?argv[1]:"1000000000000000000");
+ int cap=argc>2?atoi(argv[2]):0;
+ steps=argc>3?atoi(argv[3]):9;
+ vector<int>P;
+ for(int x=2;x<=2000;x++){bool b=true;for(int p:P)if(x%p==0){b=false;break;}if(b)P.push_back(x);}
+ string w;
+ while(cin>>w){
+  vector<int>o{0};for(char x:w)o.push_back(o.back()+2*(x-'0'));
+  int top=cap?cap:(int)o.size();U y=0,R=1;H.clear();
+  for(int p:P)if(p<=top){
+   vector<unsigned char>h(p,1);for(int a:o)h[(p-a%p)%p]=0;
+   vector<int>A;for(int i=0;i<p;i++)if(h[i])A.push_back(i);
+   if(A.empty())throw 2;
+   if(A.size()==1){
+    int d=(A[0]+p-int(y%p))*inv(R%p,p)%p;y+=R*d;R*=p;
+   }else H.push_back({p,h,A});
+  }
+  for(auto &q:H){
+   int r=y%q.p,f=inv(R%q.p,q.p);fill(q.ok.begin(),q.ok.end(),0);
+   for(int &a:q.holes){a=(a+q.p-r)*f%q.p;q.ok[a]=1;}
+  }
+  sort(H.begin(),H.end(),[](const Q&a,const Q&b){
+   int h=int(a.holes.size())*b.p-int(b.holes.size())*a.p;return h?h<0:a.p<b.p;
+  });
+  best=K;got=false;nleaf=ntrial=0;moduli={1};invs.clear();
+  for(int i=0;i<steps;i++){invs.push_back(inv(moduli.back()%H[i].p,H[i].p));moduli.push_back(moduli.back()*H[i].p);}
+  dfs(0,0);
+  cout<<"T "<<w.size()-1<<" cap "<<top<<" prefix "<<steps<<" y "<<dec(y)<<" R "<<dec(R)
+     <<" nodes "<<nleaf<<" trials "<<ntrial<<" firstK "<<(got?dec(best):"none")
+     <<" indexLimit "<<dec(best)<<endl;
+ }
+}
+```
