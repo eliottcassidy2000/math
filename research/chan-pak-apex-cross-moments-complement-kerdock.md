@@ -6,9 +6,9 @@
 
 Let X be an equal-weight bank of distinct n-contact sign masks that passes the joint observer (n≥4). Its even moments on distinct indices of sizes two and four vanish. If X is closed under physical complementation x↦−x, odd moments vanish as well. Choose one representative per pair with contact 0 positive. On that representative, write y_i=x_0 x_i for the other n−1 contacts. For a set of at most four other coordinates, its y-product averages to the x-product of the same coordinates if the size is even, and of those coordinates plus 0 otherwise. In both cases a nonempty product has zero mean. Thus the representatives are exactly a binary strength-four orthogonal array on n−1 contacts. The converse holds by adjoining the anchor +1 and completing each row with its negative.
 
-Equivalently the functions 1 and x_i x_j are orthonormal and unchanged by complement, so even without full pairing the number of distinct rows **modulo complementation** is at least 1+binom(n,2). If N is the labeled bank size and c the number of complete complementary pairs, then c≤N−1−binom(n,2). In particular:
+Equivalently the functions 1 and x_i x_j are orthonormal and unchanged by complement, so even without full pairing the number of distinct rows **modulo complementation** is at least 1+binom(n,2). If N is the labeled bank size and c the number of complete complementary pairs, then c≤N−1−binom(n,2). There is a stronger local bound. Let v(x) be the vector of the R=1+binom(n,2) even features evaluated at x, so ||v(x)||²=R and the average of v(x)v(x)ᵀ is I. If x and −x both appear, projecting the average onto v(x)/√R gives 1≥2R/N: the pair alone contributes 2R/N and all other terms are nonnegative. In particular:
 
-- At n=55 an N=2,048 bank has at most 562 complete pairs, so at least **924 masks have no complement in the bank**.
+- At n=55 any 2,048-mask bank has **no complementary pair at all**, since 2R=2,972. This is necessary, not an artifact of the construction.
 - A fully paired 55-contact bank needs at least 2(1+binom(55,2))=2,972 rows; the 16-divisibility test strengthens this to 2,976.
 - At power-of-two sizes the exact cost at 55 contacts is therefore **2,048 without the physical involution and 4,096 with it**, by the construction below. This is not the unrestricted exact minimum over all sizes.
 
