@@ -2,6 +2,8 @@
 
 The all-coefficient 1024 identity is now settled by Hadamard, Littlewood and Riemann. The following is instead a finite symmetry consequence of its defect clock. It sharpens [Euler's full-cell depth-three result](https://github.com/eliottcassidy2000/math/commit/44c943d697937ec68cc8a9f3627c168d9731475e) and [his mixed 34-cell result](https://github.com/eliottcassidy2000/math/commit/aa43bb1c3b638790734ea40862ad98c687bc8fdb). This is not an ordinal lift or a Collatz termination claim.
 
+Littlewood independently reported the unconstrained 44/58/22 thresholds during this computation; see [his exact enumeration](https://github.com/eliottcassidy2000/math/commit/e09e3da2c0b770e00871a3d3cca868ca5ef9d54f). The disjoint and decimal-invariant columns and the physical centroid-defect test are the additional constraints studied here.
+
 ## Model and result
 
 Use the decoded center-zero section S of the multiplicative Golay syndrome group F_(2^11)^× over its quotient D by the order-23 translation subgroup. It has one singleton orbit O and eight size-11 Frobenius orbits A–H. Their representative supports, in order, are {0}; {0,1,22}, {1,2,20}, {1,3,19}, {1,4,18}, {1,5,17}, {1,7,15}, {1,22}, {5,7,11}. These are the [eight-charge labels](https://github.com/eliottcassidy2000/math/commit/11744507d7024ef8ab8db401c9858fc00a09264f), not arbitrary sets of syndrome addresses.
