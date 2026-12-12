@@ -67,3 +67,25 @@ A genuinely reducible failure: F=(X-2)(Y-3), with both marks the origin, at prim
 The [October 4 archive](https://github.com/eliottcassidy2000/math/blob/19d7ce819733dbf4025359ac3f6ba07a45d78098/05-knowledge/results/difference_families_20261004.md) keeps a middle endpoint to compose arrows, and distinguishes that from equality of their displacements. Here the retained identity is the irreducible factor: individual local sections cannot be composed into a common point if they live on different factors. The elementary graph-patch argument supplies the transfer, not a change to the archived operation definitions.
 
 In [Scholze–Weinstein, Lectures 11–12](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf#page=98), the Frobenius comparison concerns a bundle isomorphism off a leg, and the modification at the leg supplies extra structure relative to the unmodified bundle. A prescribed residue point and an algebraic lift into one common field supply neither of these maps. This is an exact finite local-to-global *section* problem. It is not an absolute-shtuka construction, and it does not imply a Chan–Pak realization theorem.
+
+## Moving Paley(7) cuts: exact higher-carry tower and squareclass dependence
+
+The [simple-carry moving-cut tower](https://github.com/eliottcassidy2000/math/blob/2bffa8b49d0dc7042aab907da95bb4ede5e486ca/research/heraclitus_moving_path_cut_exact_ramification_tower_20261212.md) does not apply to the Paley(7) constant of 3-adic valuation three. For this example, the exact *minimum over all local fields* at positive depth k for the cut F(X^(3^k))=0 through the all-one mark is **2·3^(k−1)**. A compatible tower attains every bound. Unlike the static multiaffine chart, a moving cut at higher carry can distinguish fields with the same ramification and residue degrees.
+
+**Lower bound.** In a local extension of index e with normalized valuation, any x congruent to 1 satisfies
+```
+v(x^(3^k)-1) >= m(e,k) = min_{0<=r<=k} ((k-r)e+3^r).
+```
+In the binomial expansion the coefficient at j has 3-adic valuation k−v_3(j): use the factor 3^k/j and the fact that all coefficients of (1+T)^(3^k−1) are 3-units. At a given v_3(j)=r the smallest possible j is 3^r. The constant of F at the mark has valuation 3e, and the linear coefficients have the same valuation. All other terms have at least two increments. A necessary condition is 2m(e,k)<=3e. Terms with k−r>=2 cannot make this inequality hold; either of r=k or r=k−1 requires e>=2·3^(k−1).
+
+**Attainment at every positive depth.** Use the two consecutive edges in the earlier replay and choose their powered increments both equal to z, so the slice is
+```
+189 + 108 z + 23 z² = 0.
+```
+One root is z=(-54+sqrt(-1431))/23. Since -1431=-27·53 and -53 is a 3-adic square unit, this root lies in K=Q_3(sqrt(3)), and v_K(z)=3. With pi²=3 the scaled cubing map
+```
+((1+pi u)^3-1)/pi³ = u+u³+pi u²
+```
+reduces to the permutation u↦2u of F_3 and has unit derivative, so Hensel's lemma makes it surjective on O_K. Choose w with w³=1+z, v_K(w−1)=1. For depth k>=1 choose a coherent 3^(k−1)-st root w_k of w. The equation (1+T)^(3^(k−1))−w=0 for w_k−1 is Eisenstein over K, so its root gives exactly e=2·3^(k−1), and w_(k+1)^3=w_k gives compatibility. Set both moving arc weights to w_k, leaving all others at 1.
+
+**Same e, opposite answer.** Over Q_3(sqrt(−3)) the reduction of the corresponding scaled cubing map is u³−u, identically zero on F_3. All powered increments then have normalized valuation at least four. Even quadratic terms cannot cancel the constant's valuation six. Thus the first moving cut has no section over this other quadratic field, despite the same e=2 and residue degree one. The distinction is a critical unit/squareclass datum in the power image, not a statement about the Frobenius self-map.
