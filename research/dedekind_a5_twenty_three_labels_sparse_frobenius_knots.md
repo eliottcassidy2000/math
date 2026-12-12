@@ -51,3 +51,21 @@ At any candidate zero \(\rho\) there, let \(m_A,m_D,m_C,m_\zeta,m_L\) be the res
 m_L+8m_\zeta=4m_A+2m_D+3m_C\le4(m_A+m_D+m_C)=8m_\zeta.
 \]
 So \(m_L=0\). Reflection gives RH. Conversely, RH for L passes to the intermediate fields and ζ by Aramata–Brauer, and their fixed-field explicit formulas give the sparse lower bound. The small polynomial factor at 1 is treated by the stated baseline. Thus the virtual subtraction is licensed by a signed Mellin argument plus a multiplicity inequality, not by assuming an unproved Artin holomorphy statement. More generally a relation \(\zeta_L^d\zeta^t=\prod_i Z_i^{c_i}\) with \(c_i\ge0\) and an observed quotient \(\prod_i Z_i/\zeta^k\) can rule out an off-line ζ zero whenever \(k\max c_i<d+t\), since \(m_L\ge m_\zeta\) by Aramata–Brauer.
+
+## A smaller, sparser frontier: 17 labels for density 3/4, 20 labels for density 7/20
+
+[Gauss's 17-label theorem](https://github.com/eliottcassidy2000/math/commit/77fd0f2d2b331838f8439fa50fe7b86b373111fd) detects RH using A and C and lets Aramata–Brauer recover D: \(C_5\triangleleft D_{10}\) gives \(m_C\ge m_D\) at each off-line candidate. The same sparse principle improves that register too. Observe \(AC/\zeta\), with weights \((16,0,1,1)\) and baseline \(P\). The one-sided Landau step above is still valid because the only denominator is ζ and its real line is zero-free. Nonvanishing of the quotient gives \(m_A+m_C=m_\zeta\). Therefore
+\[
+m_L+8m_\zeta
+=4m_A+2m_D+3m_C
+\le4m_A+5m_C\le5m_\zeta,
+\]
+and the desired conclusion follows. Thus 17 physical labels suffice while skipping every double transposition, of density 1/4.
+
+More sharply, **one positive 20-label orbit** can test only split primes and order-three Frobenius, of total density \((1+20)/60=7/20\). Let \(B=\zeta_{L^{C_3}}\) for the index-20 orbit, \(T=\zeta_{L^{S_3}}\) for its index-10 normalizer, and \(V=\zeta_{L^{V_4}}\) for the index-15 orbit. From the table and [Euler's redundant Petersen character](https://github.com/eliottcassidy2000/translations/commit/f337f5f2a3345533602ef71477199ba3bbdbc232),
+\[
+T\zeta=AD,\qquad B\zeta^2=A^2C,\qquad V\zeta^2=AD^2.
+\]
+Since \(C_3\triangleleft S_3\), Aramata–Brauer gives \(m_B\ge m_T\). If \(m_B=0\), then \(m_T=0\), hence \(m_A+m_D=m_\zeta\) and \(2m_A+m_C=2m_\zeta\). The identity for V gives \(m_V=-m_A\), so positivity forces \(m_A=0\), \(m_D=m_\zeta\), and \(m_C=2m_\zeta\). Substituting in the regular relation gives \(m_L=0\). Thus RH for B alone implies RH for L, and the converse is Aramata–Brauer. Its strict one-sided criterion uses weights \((20,0,2,0)\) and baseline P, with no virtual subtraction or Artin assumption.
+
+**Restricted optimality of the costs and densities.** In the model of a positive union of proper coset orbits, allowed to subtract a nonnegative constant from the weight, consider only deductions from zeta identities, divisor transfers and nonnegative zero multiplicities. With total label cost below 20, a register must include the index-12 orbit to detect the two conjugate degree-three constituents: every other affordable orbit omits them, so a formal zero supported on that pair passes the observations and all zeta divisibility constraints. With the index-12 orbit present, the only affordable complementary nontrivial orbits are the index-five and index-six ones; one must use index five to detect the degree-four constituent (the other choice misses it altogether). The minimum of its fixed weights is one; the best allowed subtraction therefore leaves density 3/4. Adding any singletons under budget 20 does not change that minimum-shift support. At cost 20 the index-20 orbit is the only additional possibility with a degree-three read, and it attains 7/20; adding any new proper nontrivial orbit is unaffordable. Here the formal witnesses are obtained by assigning a nonnegative multiplicity to unobserved irreducible constituents, so they satisfy every permutation-character identity and subgroup divisor constraint; they do not assert the existence of actual off-line zeros. This is not an optimality claim for arbitrary analytic tests or for tests using the normal closure's full regular orbit.
