@@ -131,3 +131,18 @@ const mode=[257,328,193,136];const d=mode.map(a=>mode.map(b=>F[a].filter(x=>!F[b
 if(JSON.stringify(d)!=="[[0,5,5,10],[5,0,10,5],[5,10,0,5],[10,5,5,0]]")throw Error("local edit metric");
 console.log(d);
 ```
+
+
+## Every bipartition of the entrance marks can be realized
+
+[Kaczynski's marked twist](https://github.com/eliottcassidy2000/math/commit/9e4a22014aa6a59d087452608baf871c62aac0e2) distinguishes his two-arm straight and twisted gluings. The many-arm dictionary realizes every bipartition of the arms into X readers and Y readers, without changing any unmarked count or exchange distance.
+
+In the literal local modes above, the marked triangle (2001, axis 3) occurs exactly when the arm pays X: it occurs for masks 328 and 136 but not 257 and 193. The normal R reflection preserves both line masks, so its corresponding triangle also reads X. Apply the seam map (u,v)→(2−v,2−u) to any chosen subset of arms, transporting each marked triangle with its private chart. This map preserves each of the two short masks individually and interchanges X and Y. The arms remain chordless and the literal local exchange costs are preserved, but the transported marks now read Y precisely on the twisted arms.
+
+Writing z_i for a present-mark weight on arm i and c_i for its chosen read letter, the exact marked generating polynomial in the both-odd case is
+```
+[ε_X + sum_i (z_i if c_i=X else 1)]
+ *
+[ε_Y + sum_i (z_i if c_i=Y else 1)].
+```
+In particular, two distinct entrance marks cannot coexist if they read the same letter. Otherwise exactly one minimum contains both (regardless of whether the seam payments are barred). No minimum contains three marks. The pair incompatibility graph is an arbitrary disjoint union of two cliques on the arms, allowing an empty part. This recovers the twist bipartition, up to global interchange, from joint marks even though individual marginal counts and unmarked geometry may fail to see it.
