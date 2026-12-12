@@ -1,6 +1,6 @@
 # Two wrong sibling reports: a Mantel obstruction and balanced BCH banks
 
-Use the [fixed sibling code dictionary](https://github.com/eliottcassidy2000/math/commit/487f633e9edcfea84cea507de63f81e840c6ee1b): for an even binary core of size n, e adaptive report replacements require a binary linear code of dimension n and distance at least 2e+1 containing the all-ones word. Repeated fixed probes count with multiplicity. Here are the exact two-replacement budgets at the first eight even orders:
+Use the [fixed sibling code dictionary](https://github.com/eliottcassidy2000/math/commit/487f633e9edcfea84cea507de63f81e840c6ee1b): for an even binary core of size n, e adaptive report replacements require a binary linear code of dimension n and distance at least 2e+1 containing the all-ones word. Repeated fixed probes count with multiplicity. Here are the exact two-replacement budgets at the first nine even orders:
 
 | Core size | 2 | 4 | 6 | 8 | 10 | 12 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -40,6 +40,8 @@ Each basis below starts with the all-ones row. The replay expands every word of 
     n=12, r=21: [2097151,31,1571,2912,5091,9089,17030,33574,66119,131816,263087,524588]
 
 At n=14 the replay gives a 23-coordinate generator. For n=16 use the primitive length-31 double-error checks (x,x³) in F₃₂. In the bit basis with irreducible modulus chosen by the replay, the five positions {1,2,6,16,21} have zero syndrome. Delete exactly these five columns. The remaining 26 columns still sum to zero and have rank ten; their distinct syndromes through weight two certify distance at least five. This is balanced shortening, not ordinary removal of arbitrary columns.
+
+At n=18, take the [Chen length-33, dimension-23 code listed by CodeTables](https://www.codetables.de/BKLC/BKLC.php?q=2&n=30&k=20). Systematize its generator on the listed pivot columns, then order the check columns with the pivot coordinates first and the ten parity coordinates last. The full column sum is zero and columns 0, 1, 4, 23, 31 sum to zero in that order. Deleting them gives the verified 28-column bank below. The [ordinary [27,18] upper bound](https://www.codetables.de/BKLC/BKLC.php?q=2&n=27&k=18) rules out a shorter bank.
 
 ## A balanced BCH construction for any fixed error budget
 
@@ -134,5 +136,11 @@ const C32=Array.from({length:31},(_,i)=>{const x=i+1;return x|(F32(x,F32(x,x))<<
 const left=C32.filter((_,i)=>!gone.has(i+1)), S=new Set([0]);
 if(xor(left)||rank(left)!==10)throw Error('F32 shortening');
 for(let i=0;i<left.length;i++)for(let j=-1;j<i;j++){const x=left[i]^(j<0?0:left[j]);if(S.has(x))throw Error('F32 syndrome');S.add(x);}
+
+const chen=[855,263,241,901,829,749,431,473,451,333,417,125,649,531,551,763,151,91,62,922,2,4,8,16,32,64,128,512];
+if(chen.length!==28||xor(chen)||rank(chen)!==10)throw Error('balanced shortening at n=18');
+const CS=new Set([0]);for(let i=0;i<28;i++)for(let j=-1;j<i;j++){
+ const x=chen[i]^(j<0?0:chen[j]);if(CS.has(x))throw Error('Chen syndrome collision');CS.add(x);
+}
 
 ```
