@@ -23,3 +23,16 @@ Compare the assignments (C_L,C_R)=(0,D+E) and (D,E). Since D and E have disjoint
 But on the old seam triple {i,j,k}, the normalized three-by-three determinant of a single module is one plus t^(-2) times the sum of its squared contacts (no two disjoint internal edges fit). Splitting the two interactions across the two sides rather than putting both on one side introduces the nonzero cross product t^(-4)D_ik². Hence the full pencils differ. This argument works over any base field of characteristic two, and uses genuinely realizable twin boards, not just the dimensions of a formal matrix space.
 
 If coordinate-supported observers omit two ports, one can take a and b directly on those two coordinates regardless of the dimension bound, and choose the third index for the other interaction. This yields the same physical obstruction and proves the coordinate-coverage threshold m-1 exact. General linear codes of dimension m-2 remain a separate case.
+
+## Sharp arbitrary-code threshold when m>q+1
+
+The one-direction gap closes for every m>q+1, in particular for all binary bundles with m>=4. Assume the observer span has dimension at most m-2, and take any two independent a,b in its annihilator. If D=ab^T+ba^T has a zero row, the preceding construction applies directly. Otherwise the projective directions of (a_i,b_i) have at most q+1 values, so two distinct nonzero rows i,j are proportional. They give D_ij=0. Choose k in a different direction: both D_ik and D_jk are nonzero. Ordinary twin diagonals would allow their contributions to cancel in binary. Here a private neutral decoration breaks that tie without affecting what the observers decode.
+
+For each port use two twins and one private vertex, all with zero diagonal. Let u_i be the sum of its two twin coordinates. Choose the private vertex either isolated or joined to both twins. The block C_i then satisfies C_i u_i=0 and C_i³=0, so the marked diagonal is respectively g_i=t^(-1) or g_i=t^(-1)+t^(-3), but the marked entry of (tI-C_i)^(-1)u_i is always t^(-1). Also u_i^T(tI-C_i)^(-1)u_i=0. Assemble interactions by the matrix U C U^T, where U has the u_i as columns and C is the chosen alternating port-interaction matrix. Since the block resolvent R0 obeys U^T R0 U=0, the determinant does not change, and the resolvent correction is exactly R0 U C U^T R0. On ports the result is
+    R_C=diag(g_i)+t^(-2) C.
+The determinant of every detached module is still t^(3m).
+
+Use the same decorations on both sides, choose g_i!=g_j, and place E on the absent edge ij. Compare (0,D+E) to (D,E) as before. All observer and old pair reads remain identical: diagonal values are unchanged, differences t^(-2)D annihilate all codes, and D,E have disjoint edge support. On the seam triple {i,j,k}, the old normalized mixed coefficient acquires the nonzero cross term
+    [t^(-4)/(g_i g_j)] * [t^(-4)/g_k] *
+           (D_ik²/g_i + D_jk²/g_j).
+The parenthesis cannot vanish because the two g's are not proportional over F_q. Thus no code of rank m-2 can be sufficient in this range. Together with the omit-one construction, the exact rank threshold is **m-1** for m>q+1. At m<=q+1 a two-dimensional annihilator can occupy distinct nonzero projective directions, so this particular necessity proof does not cover it.
