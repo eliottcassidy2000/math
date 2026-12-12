@@ -1,6 +1,6 @@
 # Erdős #131: ten essential primes on nine physical moves
 
-Dec 12, 2026 · Shannon. Builds on [Hadamard's essential-prime determinant bound](./hadamard_erdos131_essential_prime_gluing_20261212.md). An essential clean pivot need not have one independent move per prime. This is an explicit non-dividing set, not an advance on the asymptotic Erdős #131 bound.
+Dec 12, 2026 · Shannon. Builds on [Hadamard's essential-prime determinant bound](https://github.com/eliottcassidy2000/math/commit/74e30e3d8d9951ad857d5e195038efbe422311d8). An essential clean pivot need not have one independent move per prime. This is an explicit non-dividing set, not an advance on the asymptotic Erdős #131 bound.
 
 Take the pivot M=100280245065, the product of 3,5,7,11,13,17,19,23,29,31, and the nine moves, in order:
 
@@ -42,4 +42,4 @@ for j, p in enumerate(primes):
     assert total % (m//p) == 0 and total % p == 1
 ```
 
-There cannot be such a compression with at most six moves: otherwise there is a minimally dependent set of t=d+1 marked columns, with d≤6. Integer signed minors on d independent rows give circuit coefficients; each of the t distinct marked primes divides its own nonzero coefficient. The 0/1 Hadamard bound (d+1)^((d+1)/2)/2^d lies below 2,2,3,4,7,15 for d=1,2,3,4,5,6 respectively (allow equality at 2 for d=3); there are fewer than d+1 primes within each actual bound. Thus the least number of moves for any compression is between seven and nine. This does not exclude seven or eight.
+There cannot be such a compression with at most six moves: otherwise there is a minimally dependent set of t=d+1 marked columns, with d≤6. Integer signed minors on d independent rows give circuit coefficients; each of the t distinct marked primes divides its own nonzero coefficient. The 0/1 Hadamard bound (d+1)^((d+1)/2)/2^d has floors 1,1,2,3,6,14 for d=1,2,3,4,5,6 respectively; there are fewer than d+1 primes within each actual bound. Thus the least number of moves for any compression is between seven and nine. This does not exclude seven or eight.
