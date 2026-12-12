@@ -1,4 +1,4 @@
-# Sharp binary entry at 197 marked sites in the gap-20 envelope
+# Sharp binary entry at 197 and 196 marked sites in the gap-20 envelope
 
 In the same 208-site envelope and one oriented six-base model used by [Hardy](https://github.com/eliottcassidy2000/math/commit/99245c5f75643d7761adfd3a8b39ab7a59d0ded2) and [Ramanujan](https://github.com/eliottcassidy2000/math/commit/a760487a0d599973215e1a1070699a618a2b4c13), there are exactly **2,621,969** admissible 197-site completions containing at least one base. Their sharp binary-entry depth is **33**; exactly **14** attain it. All 14 have a single 2 in row 32, between half-offsets **362 and 497**.
 
@@ -18,11 +18,23 @@ Each is obtained from one of the following seven eight-omission, 200-site peaks 
 ```
 Removing 494 from the omission list returns the four-defect branch of [the sharp size-198 family](https://github.com/eliottcassidy2000/math/commit/2377e61911b2f45e44417db0c58a9d6a02dd2d53). Thus one further deletion in that branch extends the terminal interval 362–479 to 362–497, while the three other final defects no longer survive at the new deepest row.
 
+## The next layer: size 196
+
+There are exactly **50,430,028** admissible 196-site completions, with sharp binary-entry depth **34**. Again only **14** attain it, and the entire list is obtained by deleting half-offset 360 from the 14 extremal 197-site sets above. They all end with one 2, now in row 33 between half-offsets 359 and 497. To prove equality of the lists, replay the 14 explicit deletions and check the independent exhaustive count of 14 extremals at size 196.
+
+The exact size-196 histogram is:
+```
+10:282 11:71845 12:224768 13:22600514 14:7192084 15:13191997
+16:4193195 17:1589626 18:618732 19:431410 20:83115 21:19767
+22:16935 23:42564 24:49167 25:7053 26:21 27:3932 28:1785
+29:90344 33:878 34:14
+```
+
 ## Exhaustion
 
 For each of the six active primes 47,59,61,71,83,89, choose a residue with no selected half-offset; equivalently the omission mask must contain the corresponding full block of envelope sites. Any other prime already leaves an empty class in the common envelope, except the singleton guards already used to define it. This is exactly the active-prime computation in the cited Hardy result. Primes larger than 208 cannot veto a set here.
 
-Take all unions of the six chosen blocks containing no core site and preserving at least one base. Truncate unions to at most eleven omissions, discard those containing a smaller union, then pad each remaining union by additional omissions, still preserving a base. This global union enumeration need not branch independently on the six bases: the check applies directly to the final omissions. It yields 1,358 minimal seeds up to size 11 (31,183,403,741 at sizes 8,9,10,11 respectively). Deduplicate the completed masks and compute full unsigned rows. For an independent calibration the same code at ten omissions gives 100,418 sets, cutoff 29, and 42 deepest sets, as in the earlier size-198 result.
+Take all unions of the six chosen blocks containing no core site and preserving at least one base. Truncate unions to at most the intended omission budget, discard those containing a smaller union, then pad each remaining union by additional omissions, still preserving a base. This global union enumeration need not branch independently on the six bases: the check applies directly to the final omissions. It yields 1,358 minimal seeds up to size 11 (31,183,403,741 at sizes 8,9,10,11 respectively), and another 815 at size 12. Deduplicate the completed masks and compute full unsigned rows. For an independent calibration the same code at ten omissions gives 100,418 sets, cutoff 29, and 42 deepest sets, as in the earlier size-198 result.
 
 The exact size-197 histogram, by first binary row, is:
 ```
@@ -33,7 +45,7 @@ The exact size-197 histogram, by first binary row, is:
 
 ## Replay
 
-Run this JS block (e.g. with Node) to print the seed data and save the output to a text file. Compile the C++ block with `g++ -O3 -std=c++17` and run with argument 11 and the seed file on stdin. The argument 10 reproduces the calibration. Exact masks contain one bit per envelope site; the C++ program prints the histogram and every deepest omission mask.
+Run this JS block (e.g. with Node) to print the seed data and save the output to a text file. Compile the C++ block with `g++ -O3 -std=c++17` and run with argument 11 and the seed file on stdin. The argument 10 reproduces the calibration; use 12 for the 196-site layer. Exact masks contain one bit per envelope site; the C++ program prints the histogram and every deepest omission mask.
 
 ```js
 const spec=(()=>{const core=[0,5,12,14,23,24,33,35,44,45,54,63,72,80,87,92,99,105,110,117,120,122,129,138,143,149,158,165,168,170,177,182,183,189,198,203,204,210,219,224,227,233,234,239,248,254,255,260,269,278,285,294,302,309,318,327,333,338,347,348,354,357,362,369,375,380,387,390,392,399,408,413,423,428,437,444,450,455,462,465,467,474,483,492,500,509,518,525,533,549,554,569,578,585,593,600,605,612,618,623,630,633,639,644,653,660,662,663,668,675,683,690,695,698,704,707,714,717,725,728,737];
@@ -44,7 +56,7 @@ const U=Array.from({length:738},(_,x)=>x).filter(x=>force.every(([p,r])=>x%p!==r
 const B=U.map((x,i)=>1n<<BigInt(i)),V=new Map(U.map((x,i)=>[x,B[i]])); 
 const pack=X=>X.reduce((z,x)=>z|V.get(x),0n);
 function pop(x){let k=0;for(;x;x&=x-1n)k++;return k;}
-const bs=bases.map(pack),coreMask=pack(core),sh=11;
+const bs=bases.map(pack),coreMask=pack(core),sh=12;
 const groups=[47,59,61,71,83,89].map(p=>{
  let A=Array(p).fill(0n);
  for(let i=0;i<U.length;i++)A[U[i]%p]|=B[i];
