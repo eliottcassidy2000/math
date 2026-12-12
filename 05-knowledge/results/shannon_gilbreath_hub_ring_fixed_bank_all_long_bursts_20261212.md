@@ -33,6 +33,20 @@ For m≥3, *every* optimum consists only of full bundles. At pair cost 2mk₀, t
 
 At m=1 the exact optimum is instead 2 ceil(2Bd/g) physical probes. The surviving g consecutive positions on the circle of length 2B have different bundle residues, so the distance is the number of selected pairs there. Averaging gives the lower bound; a balanced mechanical word on that circle attains it. For B=3,r=1,d=1, three pairs suffice instead of four. The change is a real within-bundle constraint.
 
+## Sharp extra price of allowing a partial bundle
+
+For every m≥2, **any successful bank with a usable partial bundle costs at least m extra pairs** above T=2mk₀. If k₀<B, equality is attained by adding one all-weak bundle to a minimum full bank. This counts partial bundles that are present, not necessarily indispensable.
+
+Use [the residuewise credit bound](https://github.com/eliottcassidy2000/math/commit/d8215718a0f0d158cddacc1be1ef35306a58994d): each g-window needs 2md credit, a full bundle has credit 2m, a partial with z double reads has credit z+1≤m. Write W for total credit and P for the number of partial bundles; pair cost is W+(m−1)P and W≥T−2m+1. Suppose P≥1 and cost≤T+m−1. Then P≤3 when m≥3 and P≤4 when m=2.
+
+If the full bundles already suffice, adding any partial costs at least m. Otherwise call a surviving window deficient when it has fewer than d full bundles. For P≤2, every deficient window needs both partials at credit m and is short by exactly one full bundle. Replacing either partial by a full therefore produces a successful full bank; the original costs at least T+2m−2≥T+m. For P=3 the cost bound leaves at most k₀−2 full bundles. If the sum of some two partial credits is below 2m, the third is present in every deficient window. All such windows lack only one full bundle since 3m<4m. Promoting the third would give a full bank with at most k₀−1 bundles, impossible. Thus all three partials have credit m. Their total credit and W≥T−2m+1 force exactly k₀−2 full bundles. The cost is then T+2m−3, which already exceeds the allowed budget for m≥3.
+
+If m=2 and P=4, W=T−3, so the four positive partial credits in {1,2} sum to 5 (use W≡1 mod 4). Again a single partial, the one with credit 2, is present in every deficient window and its promotion would contradict optimality of k₀.
+
+The remaining case is m=2 with three credit-2 partials. Each has one weak point x_i=a_i+B k_i on the circle of length 4B; a_i is the bundle residue and k_i is its weak-point phase mod 4. If a deficient window with exactly two partials fails to occur for even one of the three possible pairs, the omitted partial is present in every deficient window, giving the same impossible promotion. So all three pairs must occur. For a fixed start residue s, lift its surviving bundle window to [s−g,s−1]. Let a'_i be the lift of a_i inside that window. A surviving partial has its weak point avoided on exactly two consecutive start phases j on the circle of length four, beginning at k_i+(a_i−a'_i)/B. This follows directly from 1≤s−a'_i≤g: the avoidance condition is 1≤t−x_i≤B+g on the circle of length 4B. With only those two partials live, the two phase intervals must be opposite, so their starting phases differ by 2 mod 4.
+
+Order the three partial bundle residues cyclically. In each pair-only window the two partials occur in their cyclic order with the third excluded. The three oriented phase differences sum to −1 mod 4: the k_i differences telescope and the lifts cross the cyclic cut once. But if all pairs are opposite the sum is 3·2≡2 mod 4. This contradiction rules out every bank of cost ≤T+1 for m=2. In particular, **all optima are full for m=2 as well**. This is a phase constraint beyond the residuewise average: the local complementary choices cannot coexist around a cycle.
+
 ## Replay
 
 This enumerates 3,069,248 physical banks on small rings, counting one bank again for each burst length. Missing-column banks are safely omitted because that bundle contributes identically zero. Pair counts are doubled to obtain literal site counts.
