@@ -70,6 +70,25 @@ Expanding F(z)=product_(i≥0)(1+z·4^(−i)), or using F(z)=(1+z)F(z/4), gives 
 
 The separation is in labeled dot-product data only. These probabilities say nothing about lifting any specific root to an integer zero-one square with prescribed integral entries.
 
+
+## The collapsed phase returns in the first finite-size correction
+
+[Euler independently obtained the same census limits](https://github.com/eliottcassidy2000/math/commit/fd1be83d315808db6c7d0a8dc6fc274e4cf3fc28). They hide a signed, exact first correction. For even n=2m let p_(2m) be the rootable fraction and L_i the limiting fraction for m of parity i. There are constants C_a indexed by a=m mod 4 such that
+```
+p_(2m) = L_(m mod 2) + C_a · 2^(−m) + O(4^(−m)),
+C_0 − C_2 = −1/Z,      C_1 − C_3 = +1/Z.
+```
+Thus after rescaling by 2^m, the two pairs of equal limits separate by precisely ±0.5686990… (the exact constant is 1/Z).
+
+For the proof use j=m−r, x=2^(−r), u=4^(−j), and divide weights by 2^(m²). The exact nonalternating rank weights inside/outside U containing w are, respectively,
+```
+W_j · (P_(m−1)/P_floor((r−1)/2)) · u(1−x),
+W_j · (P_(m−1)/P_floor((r−1)/2)) · (1−u).
+```
+This is the cancellation of the GL denominator against the isotropic-image denominator; ignore the terminal layer r=0, which is superexponentially small. At even r, multiply these by x/(1−x) for the alternating weights. The common product ratio is 1−4x/3+O(x²+4^(−m)) at even r, and 1−2x/3+O(x²+4^(−m)) at odd r. These estimates follow by taking out the first geometric tail of the product P. Weighted sums of the errors are O(4^(−m)), since sum_j 4^j W_j is finite; extending the sums to all j changes only a superexponential tail. This proves existence of the expansions, and the denominators have the same first-order coefficient within each parity of m.
+
+For m=0 versus 2 mod 4 only j=0 and j=1 differ in the numerator. At j=0 the gain at m=0 is the whole accepted marked layer: the factor before the product ratio is 1/2−2x plus the alternating contribution x, or 1/2−x, giving 1/2−(5/3)2^(−m)+O(4^(−m)). At j=1 it loses the entire outside layer of odd rank, whose weight is 1/2−(2/3)2^(−m)+O(4^(−m)). The net first correction is −2^(−m). For m=1 versus 3 mod 4 only the alternating part of the j=1 outside layer differs: it is accepted at m=1 and not at m=3. Its weight is W_1(1−1/4)x+O(4^(−m))=2^(−m)+O(4^(−m)). Division by the common limiting denominator Z gives the two shifts.
+
 ## Exact count replay
 ```js
 
