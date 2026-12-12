@@ -67,3 +67,5 @@ for(let c=0;c<27;c++)for(let s=0;s<27;s++){
 if(lines!==117||moments!==85293||reflections!==702)throw Error('counts');
 console.log({lines,moments,reflections});
 ```
+
+**Follow-up:** the [even-separation quintic gate](./cauchy_pollock_cubic_double_even_separation_quintic_gate_20261212.md) closes the one-simple (4,4) row as well. For both cubic-double shapes it proves d even and b₄≥5d/2 at arbitrary depths. Thus only the all-triple shapes at d=3 survive in the equal-depth-four chart.
