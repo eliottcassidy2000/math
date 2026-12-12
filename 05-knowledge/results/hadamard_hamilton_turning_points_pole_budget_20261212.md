@@ -2,7 +2,7 @@
 
 The fixed-type limiting Hamilton response, with normalized occupancy offset on the square-root scale, is a product over the distinct positive squared curl scales (s_j). Write (x=t^2), let (m_j) be the number of real rotation planes at scale (s_j), and let (\rho_j) be the total squared standardized offset in that eigenspace. Null directions do not enter. The logarithmic derivative is
 $$
-D(x)=\sum_j\left(\frac{2m_js_j}{1-s_j^2 x^2}-\frac{\rho_j s_j}{(1-s_jx)^2}\\right).
+D(x)=\sum_j\left(\frac{2m_js_j}{1-s_j^2 x^2}-\frac{\rho_j s_j}{(1-s_jx)^2}\right).
 $$
 This note uses the established differentiated local limit for physically lifting strict signs to finite type blow-ups. The bounds below concern the limiting curve, not a count of every stationary point in finite blow-ups.
 
