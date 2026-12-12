@@ -18,7 +18,7 @@ It maps degree ≤N polynomials to polynomials of the same degree, extends to th
 ```
 ||T_h p−p||_∞ ≤ C N²/(h+1) ||p||_∞.
 ```
-Here is why the endpoint does not cost N⁴. Apply the [trigonometric Bernstein inequality](https://doi.org/10.1016/j.jat.2012.03.002) twice to p((1+cos θ)/2) and the [algebraic Markov inequality](https://link.springer.com/article/10.1007/s00208-015-1294-9) to p'. The chain rule gives |x(1−x)p''(x)|≤C N²||p||∞. The Bernoulli entropy potential E(x)=x log x+(1−x)log(1−x) has E''=1/[x(1−x)]. Therefore the absolute Taylor remainder of p from x to y is bounded by C N²||p||∞ times
+Here is why the endpoint does not cost N⁴. Apply the [trigonometric Bernstein inequality](https://doi.org/10.1016/j.jat.2012.03.002) twice to p((1+cos θ)/2) and the [algebraic Markov inequality](https://link.springer.com/article/10.1007/s00208-015-1294-9) to p. The chain rule gives |x(1−x)p''(x)|≤C N²||p||∞. The Bernoulli entropy potential E(x)=x log x+(1−x)log(1−x) has E''=1/[x(1−x)]. Therefore the absolute Taylor remainder of p from x to y is bounded by C N²||p||∞ times
 ```
 D(y||x)=y log(y/x)+(1−y)log((1−y)/(1−x)).
 ```
