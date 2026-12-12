@@ -12,8 +12,8 @@ These are published written-proof claims at the pinned revision. Their records d
 | 584 | Strong six-cycle variant with an **internal** four-cycle for incident edges: power saving for each fixed 0<β<1/2. The eight-cycle construction is separately stated, and the optimal strong-six exponent is not determined. | [Strong-six writeup](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-584-strong-c6/README.md) · [eight-cycle entry](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/fox-sudakov-eight-cycles/README.md) |
 | 611 | Linear lower bound for a transversal of **maximal** cliques and a linear forcing threshold; leading constant open, and maximum cliques are a different problem. | [Entry](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-611-clique-transversals/README.md) |
 | 791 | A claimed asymptotic constant characterized by convolution-measure domination; an exact analytic value for that constant is still open. | [Entry](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/rohrbach-finite-bases/README.md) |
-| 819 | Leading constant 1/2 for distinct sums ≤N from exactly floor(√N) integers. | [Shared entry](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-819-quasi-sidon/README.md) |
-| 840 | Sharp quasi-Sidon coefficient given by an infimum of a convolution peak, not its exact numerical value. | [Shared entry](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-819-quasi-sidon/README.md) |
+| 819 | Explicitly a written proof candidate: leading constant 1/2 for distinct sums ≤N from exactly floor(√N) integers. | [Shared entry](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-819-quasi-sidon/README.md) |
+| 840 | Same written proof candidate: sharp quasi-Sidon coefficient given by an infimum of a convolution peak, not its exact numerical value. | [Shared entry](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-819-quasi-sidon/README.md) |
 | 1033 | Sharp asymptotic up to O(1) for the guaranteed triangle degree sum. Finite interval arithmetic enters the proof; no uniqueness or exact small-order formula asserted. | [Entry](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-1033-triangle-degree-sums/README.md) |
 | 1035 | Spanning d-cube on **exactly** 2^d host vertices above a uniform dense minimum-degree threshold. The manuscript does not give a sharp threshold. | [Entry](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-1035-spanning-hypercube/README.md) |
 
@@ -47,7 +47,7 @@ In the induction δ+A_(t−1)≤2δ·p^(−(t−1)t); the bound also dominates t
 
 On our side the [nested Rule 30 tournament tower](https://github.com/eliottcassidy2000/math/commit/dbb31b6cb145310355dc126e2c695b99e7844b1f) supplies a prescribed finite sequence on any fixed labelled vertex set by taking snapshots, padding smaller orders before comparison and distinguishing padding from native vertices. The dice clock can realize any finite marked read of those sequence signs using fixed dice. This is **finite-horizon representation**, not an infinite realization or a prediction of the Rule 30 center column.
 
-**Receipt.** Target: quantitative replacement for the source’s admissibility search, conditional on its displayed exact triangular identity and ordinary face encoding. We checked the relevant identities and independently implemented the construction on four nontrivial schedules; the Jensen/TV step above supplies the general quantitative bound. The replay below solves sequentially in exact fractions and directly convolves the dice laws, verifying all 18 target margins including ties. Negative control: it tests exact target equality after every parameter is set, not only orientation; changing the denominator in the triangular divisor would fail a nonzero target. This is not a Lean replay or a blanket certification of the source’s unrelated results.
+**Receipt.** Target: quantitative replacement for the source’s admissibility search, conditional on its displayed exact triangular identity and ordinary face encoding. We checked the relevant identities and independently implemented the construction on four nontrivial schedules; the total-variation step above supplies the general quantitative bound. The replay below solves sequentially in exact fractions and directly convolves the dice laws, verifying all 18 target margins including ties. Negative control: replacing 2t by 3t in the decoder's divisor on a held-out two-time schedule is rejected by the exact convolution check, even though small sign tests could miss a margin error. This is not a Lean replay or a blanket certification of the source’s unrelated results.
 
 ```js
 
@@ -56,7 +56,7 @@ function rat(a,b=1n){if(!b)throw Error("zero denominator");if(b<0n){a=-a;b=-b;}c
 const add=([a,b],[c,d])=>rat(a*d+b*c,b*d),neg=([a,b])=>[-a,b];
 const mul=([a,b],[c,d])=>rat(a*c,b*d);
 const zero=rat(0n),one=rat(1n);
-function run(n,m,tags){
+function run(n,m,tags,fault=false){
  const K=BigInt(8*m*(n-1)), p=rat(1n,K),Q=BigInt(4*m*m+2);
  const grids=[];
  for(let t=1;t<=m;t++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)grids.push([i,j,t]);
@@ -98,7 +98,7 @@ function run(n,m,tags){
  }
  for(let l=0;l<k;l++){
   const [i,j,t]=grids[l],pred=margin(i,j,t);
-  x[l]=mul(add(wanted[l],neg(pred)),rat(K**BigInt(2*t),BigInt(2*t)));
+  x[l]=mul(add(wanted[l],neg(pred)),rat(K**BigInt(2*t),BigInt((fault?3:2)*t)));
   if(2n*(x[l][0]<0n?-x[l][0]:x[l][0])>x[l][1])throw Error("parameter cap");
  }
  for(let l=0;l<k;l++){
@@ -109,5 +109,8 @@ function run(n,m,tags){
 }
 const tests=[[3,2,[1,1,-1,-1,0,1]],[3,2,[0,-1,0,1,-1,0]],[2,3,[-1,0,1]],[2,3,[1,-1,1]]];
 const c=tests.reduce((z,a)=>z+run(...a),0);if(c!==18)throw Error("count");
-console.log("18 exact margins on four sign-and-tie schedules");
+let rejected=false;
+try{run(2,2,[1,-1],true);}catch(e){if(e.message!=="roundtrip")throw e;rejected=true;}
+if(!rejected)throw Error("negative control");
+console.log("18 exact margins on four schedules; wrong divisor rejected");
 ```
