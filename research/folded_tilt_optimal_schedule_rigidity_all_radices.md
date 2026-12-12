@@ -29,3 +29,13 @@ All these D addresses must be distinct, so they exhaust all residues. Reducing m
 Their centering is minus (b−1)Σ_j a_j/b^j. On the surviving frequency Dq it contributes phase (-1)^((b−1)q Σ_j a_j b^(r−j)). For odd b this is +1. For even b only the final numerator matters modulo 2 and it is odd. This proves the grid offset and full spectral identity.
 
 In particular the binary optimal family consists of one odd numerator over every successive power of two. Those stages can be geometrically quite different one at a time, yet their full composed transport is identical. There are r!·∏_(j=1)^r φ(b^j) ordered optimal schedules.
+
+## Exact finite midpoint mixing for arbitrary mixed radix
+
+[Hadamard's dyadic midpoint construction](https://github.com/eliottcassidy2000/math/blob/2fe55728b48e969f417acf76902921acff952935/research/folded_tilt_exact_midpoint_grid_mixing.md) continues without requiring equal palettes. Choose integers b_j≥2, let L_j=b_1⋯b_j and L=L_r. Take stage j to be the centered b_j-option palette with t_j=a_j/L_j, where gcd(a_j,b_j)=1. Every shift preserves the midpoint circle grid of 2L addresses because it is integral in units 1/L. The uncentered shift indices are
+```
+Σ_j a_j (L/L_j) d_j modulo L,  0≤d_j<b_j.
+```
+They exhaust all L residues independently of the unit choices: reduce modulo b_r to recover the last digit, subtract it, divide by b_r, and repeat. Consequently the shift law on the unfolded midpoint grid is uniform on one parity class. Folding at 0 pairs index i with −1−i, which has opposite parity, hence maps either one parity class bijectively to the L folded midpoint addresses. The composition is exactly the uniform averaging matrix, from every starting address. No finite random-registration approximation is used.
+
+This attains the support bound with heterogeneous branching. In any equal-choice stage construction whose full path count is B=∏b_j, exact uniform rows on L states require L|B just from integer path multiplicity, not only B≥L. The mixed-radix schedule realizes the minimal possible path count B=L for any prescribed factorization of L.
