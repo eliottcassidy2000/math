@@ -45,3 +45,19 @@ At L=k+h the norm vanishes precisely when
 There is no cancellation because the two terms have opposite valuation parity. For k≤L≤2k the count of ratio prefixes is 3^(2k−L), and all six scales remain: U's digit at k may still be chosen even when its earlier digits vanish. At L=2k+1 the constraint U≡0 mod3^(k+1) fixes the scale apart from sign, and both normalized ratios are already the balanced residues. Thus again each added digit divides the prefix count by 3, now for k+1 steps.
 
 As exact checks with both original equations, the target T=27 and d=6 at k=3 has 162 raw triples and 18 exact prefixes; the T=63, d=3 chart at k=4 has 972 raw triples and 108 exact prefixes. The same counting invariant works for both valuation parities; their hidden digits are in different places.
+
+## Free outputs at a balanced residue: an exact nonlinear gluing test
+
+[Euler gives the joint output lattice at nonzero valuation j<k](https://app.slack.com/archives/C0CR5PHT4LR/p1797049295095859). The balanced residue itself is outside that hypothesis. Fix a unit R₀ and the marked prefix (R₀,R₀,R₀) modulo 3^k, with k≥3, and now free both outputs (d,T). Set d₀=3/R₀². The exact joint output set of that one prefix is:
+```
+ d−d₀ ∈ 3^k Z_3,
+ if v₃(d−d₀)=k:  v₃(T−9)=2k, with leading digit 2;
+ if v₃(d−d₀)>k: T=9 or v₃(T−9)≥2k+1, with leading digit 2.
+```
+In the second line, an infinite valuation includes d=d₀. This is a split according to the leading divisor digit, not a rectangular product of the two one-coordinate output sets.
+
+Indeed the ratio coordinates on the fixed balanced prefix run through U,V∈3^k Z_3. At the fixed scale R₀, the output d=(1+b+c)/(R₀² bc) satisfies
+```
+       d−d₀ ≡ R₀^(−2) U  (mod 3^(k+1)).
+```
+Here the derivative in b,c is −2R₀^(−2) times their sum, and the first differential of U is that sum modulo 3. For each fixed U,V, varying the scale R∈R₀+3^k Z_3 produces *all* d in that class mod 3^(k+1): d has 3-valuation one, and after removal of the scale and of the factor 3 the square map is invertible on the chosen sign ball. Thus at fixed d the surviving U-class modulo 3^(k+1) is determined, with V wholly arbitrary in 3^k. If that U-class is a unit at depth k, the norm has valuation 2k and every digit-2 target at that depth is realized by V=0 and the uniquely signed square root. If that U-class is zero, U starts at k+1 and V at k, giving exactly the zero target and the claimed deeper digit-2 shells (use the U-axis for even depth or V-axis for odd depth). This supplies the output missing from a linearization at an exactly balanced residue.
