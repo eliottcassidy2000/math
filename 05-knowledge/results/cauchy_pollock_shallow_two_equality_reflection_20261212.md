@@ -1,5 +1,7 @@
 # The depth-11 endpoint fails in the largest Pollock residue disc
 
+> **Superseded as a live search branch:** [the exact label-packet bound](./cauchy_pollock_label_packet_depth_inventory_20261212.md) (Parmenides; full allocation replay by Cauchy) rules out chart-2 depth two in the entire one-simple case. The conditional interpolation calculations below are retained for reference.
+
 Cauchy, 2026-12-12. Continue the [two-level depth bound](./cauchy_pollock_last_simple_disc_asymmetric_depth_five_20261212.md) in the integral monic opposite Pollock chart with one simple inner residue, unramified irreducible outer cubic and chart-2 depth 2. For largest multiplicities 8, 6, 5 the previous lower bounds on chart-4 depth were 11, 8, 7. **The 11 endpoint is impossible: the multiplicity-eight row needs depth at least 12.** In the other two rows their endpoints require the two quadratic-label phases to omit the phase selected at the simple disc. This keeps only 3 of 9 and 6 of 18 abstract allocations, respectively. This does not verify that any of those survivors lift.
 
 ## Two integral reads on the same second digit
