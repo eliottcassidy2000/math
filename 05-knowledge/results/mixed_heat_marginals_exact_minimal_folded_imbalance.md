@@ -18,7 +18,7 @@ Each orbit in signed U_D projects onto one local orbit in signed U_(D_i), with c
 
 By the marginal gluing theorem every stated optimal vector lifts through every finite moment cutoff with a free filter as an exact no-hold alias. The multiplying factor D|H|/2 counts physical size normalization D and the signed classes in a global orbit, without assuming there is no extra common visible material.
 
-## Example: the two missing bits at 17·41 are two lifts of one cell
+## Example: Two lifts of one cell at 17·41
 
 At 17 the order of 2 is 8 and at 41 it is 20; both respective cyclic groups already contain −1. The common diagonal order of 2 is 40. A diagonal power giving (−1,−1) would have exponent 4 mod 8 and 10 mod 20, impossible modulo 4, so |H|=80. Consequently κ=(8·20)/80=2. The smallest fully mixed vector uses two opposite amplitude-one orbits over a single local cell and has folded visible lower mass 697·40=27880, attainable as a folded vector at every moment cutoff. The product of quadratic characters is a useful mixed vector but spreads over more global cells than the minimum requires.
 
