@@ -32,7 +32,18 @@ Let u,v be the two pole values and x_1,x_2,x_3 the first values in the arms. For
 
 Here C_a=Z/a. The replay derives these from exact minors, and checks the original line graph on twenty actual length triples at five moduli. The one edge-per-arm restriction for a simple graph is harmless: use lengths at least two, or pad by three as needed.
 
-In Cauchy's gluing setup over F_(p²), the changed Smith multiplicities are controlled by p times the rank of this pairing mod p. The table therefore locates exactly which residue patterns cost a pairing dimension in characteristics 2,5,7, in addition to the permanent free factors. The 111 pattern has a five-bit **prime-five** obstruction: one Z/5 factor (not five binary bits). A separate tetrahedral comparison also gives C5: for the K4 edge bank, BBᵀ−I=I+J on the four vertices. That coincidence concerns this read, not equality of the two graphs or a claim about the Petersen graph, absolute shtukas, or Erdős #592.
+In Cauchy's gluing setup over F_(p²), the changed Smith multiplicities are controlled by p times the rank of this pairing mod p. The table therefore locates exactly which residue patterns cost a pairing dimension in characteristics 2,5,7, in addition to the permanent free factors. The 111 pattern has a prime-five obstruction: one Z/5 factor. A separate tetrahedral comparison also gives C5: for the K4 edge bank, BBᵀ−I=I+J on the four vertices. That coincidence concerns this read, not equality of the two graphs or a claim about the Petersen graph, absolute shtukas, or Erdős #592.
+
+## Any number of arms
+
+Write n₀,n₁,n₂ for the counts of the three length residues. At a pole the diagonal is now n₀+n₁+n₂−1. If n₀=0, eliminate all first-arm values using the endpoint equations. The remaining presentation is the symmetric two-by-two matrix with diagonal a=n₁−1 and off-diagonal b=n₁−n₂. Its Smith factors are gcd(a,b) and |a²−b²|/gcd(a,b); if both are zero the group is Z².
+
+If n₀>0, the zero-residue arms identify the two pole values. They contribute n₀ first-arm variables but the pole equations see only their sum T. The two equations become
+```
+ (n₀+2n₁−n₂−1)u + T = 0,
+ (2n₁−n₂−1)u − T = 0.
+```
+Eliminate one arm variable using T. The result is Z^(n₀−1) plus one cyclic factor of order |n₀+4n₁−2n₂−2|, with a zero order denoting a free copy of Z. This shows exactly which counts matter, not the order or the individual lengths of the arms.
 
 ## Replay
 
