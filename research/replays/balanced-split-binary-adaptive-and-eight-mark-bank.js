@@ -55,7 +55,7 @@ if(String(profile)!=="6,7,8")throw Error("adaptive profile");
 // Answers 4 and 3 are equivalent to 0 and 1 by input complement.
 
 const A=instance(4), p=101;
-const bank=[3,48,95,29,9,96,13,45,25,37,27,21,24,72,97,85,31,76,35,51,65,10,86,16,61,80];
+const bank=[47,48,95,29,67,96,4,45,25,37,38,21,24,72,97,85,31,35,51,88,10,81,16,61,80];
 const inv=[0];for(let i=1;i<p;i++){let u=1;while(i*u%p!==1)u++;inv.push(u);}
 const C=bank.map(i=>A[i].slice()),piv=[];
 for(let j=0,r=0;j<35&&r<C.length;j++){
@@ -67,7 +67,7 @@ for(let j=0,r=0;j<35&&r<C.length;j++){
  }
  piv.push(j);r++;
 }
-if(piv.length!==26)throw Error("rank");
+if(piv.length!==25)throw Error("rank");
 const free=Array.from({length:35},(_,j)=>j).filter(j=>!piv.includes(j));
 const z=new Int8Array(free.length);let checked=0;
 function search(j,nonzero){
@@ -82,5 +82,5 @@ function search(j,nonzero){
  for(let t=-1;t<=1;t++){z[j]=t;search(j+1,nonzero||t!==0);}
 }
 search(0,false);
-if(checked!==3**9-1)throw Error("ternary census");
+if(checked!==3**10-1)throw Error("ternary census");
 console.log({counts, adaptiveTotalQueryDepth:profile, nodes, eightMarkRank:piv.length, checked});
