@@ -20,7 +20,7 @@ Fix a target direction i. Partition all other directions into the projective lin
 
 If there are m neighbors and the largest class has size g, the minimum number of groups of this kind needed is max(g,ceil(m/2)). If a majority class is larger than half, pair every other member with a different member of that class. Otherwise for even m list the classes contiguously and pair positions half a list apart; no class contains both. For odd m, first leave one member of a largest class unpaired and apply the even construction. Here m≤2p−2. If no full line passes through i, then g≤p−1, so p−1 differences suffice for that target. In general g≤p, hence p differences suffice. Over the marginal augmentation lattice each difference contributes one cyclotomic uniformizer; p−1 such uniformizers equal p times a unit, as in the [small-bank proof](./kaczynski_direction_gluing_small_bank_index_and_six_point_conic_threshold_20261212.md).
 
-Write L for the ambient zero-sum point lattice, M for the full marginal lattice, U for the rational pullback span, K=U∩L and K'=U∩L*. If there is no full line, the preceding argument puts A^(-1)K' inside p^(-1)M. Thus K/A(M) is killed by p, [K':K]=p, and B(L) contains pM by duality. This extends the original proof unchanged.
+Write L for the ambient zero-sum point lattice, M for the full marginal lattice, U for the rational pullback span, K=U∩L and K'=U∩L*. If there is no full line, the preceding argument puts A^(-1)K' inside p^(-1)M. Thus K/A(M) is killed by p, [K':K]=p, and B(L) contains pM by duality. For k=1 the same conclusion follows directly from the constant fractional part and zero sum of a single marginal. This extends the original proof unchanged.
 
 ## The full line needs a separate argument
 
