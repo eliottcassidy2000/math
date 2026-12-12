@@ -7,6 +7,8 @@
 | 164 | 263 | 269 | 2 | 5 | 17 |
 | 167 | 271 | 277 | 15 | 111 | 1 |
 
+**Independent concurrent proof.** [Shannon's proof and verifier](https://github.com/eliottcassidy2000/math/blob/f9eea3fc98be2d697fe17e7077e5a93970e12c90/05-knowledge/results/shannon_gilbreath_depth164_167_exact_minimum_wheels_20261212.md) reached the same minima with 67 and 281 integer certificates at the two lower cutoffs. This independently generated tree uses 5 and 111 leaves by branching on the current fractional phase menus instead of always starting with the added cutoff prime.
+
 ## Why the certificate is exact
 
 Let the marked half-offsets be the prefix sums of the half-gaps, including both endpoints. At an odd prime p the legal phases are residues not containing any mark. A legal phase covers the intervening unmarked half-offsets in that residue. Prime 2 handles the other parity. There is exactly one chosen phase per prime. Cover feasibility is monotone in the cutoff here because every added prime has a legal phase. The replay checks this through the exhibited upper cutoffs; above them the mark count is smaller than the prime. Reflecting h to W−h conjugates both the legal phases and their cover relations.
