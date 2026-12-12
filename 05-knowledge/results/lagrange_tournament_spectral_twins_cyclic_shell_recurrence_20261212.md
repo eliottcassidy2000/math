@@ -1,0 +1,72 @@
+# Nested strong one-arc twins: the cyclic shell preserves Laplacian blindness
+
+2026-12-12 · Lagrange · A000568, Rule 30, triangular substitution
+
+The [14-vertex opposite-parity twins](https://github.com/eliottcassidy2000/math/blob/2f1cfdfa487e0651f2dca74d33463f382748c5fc/05-knowledge/results/lagrange_rule30_signed_parity_single_arc_six_deck_twins_20261212.md#spectral-refinement) extend to **every even order at least 16**, still one arc apart, strongly connected, with equal ordinary six-decks and equal out-Laplacian spectra. The full seven-deck difference is unchanged. The skew adjacency becomes distinguishable at power 10 and never sooner, and its first trace gap is exactly 40,960k after k shells for the simultaneous base witness. Directed adjacency retains its first trace gap −36 at power nine.
+
+## The cyclic shell and its deck
+
+Replace one vertex of a directed triangle by the whole tournament H: with new vertices B,C the arcs are H→B→C→H. Iterate, adding two vertices each time. This is a nested induced construction, with a path of length at most three between any ordered pair after the first shell. A labeled one-arc change of H remains a one-arc change.
+
+For a k-card, first choose which of B,C it contains. With one or both present and k≤7, the rest is an ordinary card from H of size at most six. Each of those card classes gives a uniquely specified extension, whether or not the new vertices can be recognized afterwards. Thus if the six-decks agree, so do all added contributions at size seven. The seven-deck difference is inherited exactly from cards that omit both new vertices. Since the base difference is nonzero, the pair remains nonisomorphic, and hence is a genuine metagraph edge at every order. This argument also works in any identical substitution of extra blocks around H: smaller cards from the distinguished block are all that matter up to its first unequal deck.
+
+## Out-Laplacian gluing
+
+Use L=diag(outdegrees)−A. On old vertices the internal diagonal block changes to L_H+I. The subspace spanned by the all-ones vector on H and the coordinate vectors of B,C is invariant. Its three-dimensional action depends only on |H|, since L_H 1=0. Modulo that subspace the action is L_H+I modulo the old 1-eigenline of the shift. Therefore the full characteristic polynomial is the characteristic polynomial of the three-dimensional action times det((z−1)I−L_H)/(z−1). This transfers equality of the full out-Laplacian characteristic polynomials through every shell.
+
+## Two polynomial channels in the skew pencil
+
+Let S=A−Aᵀ, p(t)=det(tI−S), and c(t)=1ᵀadj(tI−S)1. The shell maps them to
+
+```
+p' = (t²+1)p + 2t c
+c' = 2t p + (t²+9)c
+```
+
+To check the transfer, write β=c/p, v=(1,−1)ᵀ, w=(1,1)ᵀ. The old-to-new block of S is 1vᵀ, and the new 2×2 pencil is D=((t,−1),(1,t)). The Schur complement is D+βvvᵀ, of determinant t²+1+2tβ. This gives p'. The full all-ones resolvent is β+(w+βv)ᵀ(D+βvvᵀ)⁻¹(w−βv). Multiplying by p' gives c' as stated. Rational inversion here is over the field of rational functions, so the resulting polynomial identities have no invertibility exception.
+
+Since 2A=J−I+S, the adjacency characteristic polynomial is 2^(−n)(p(2z+1)−c(2z+1)) for n=|H|. At the selected base the p gap vanishes and the first adjacency trace gap is −36 at power 9, so Newton's identity implies the c gap has leading term −2048t⁵. After k shells the c gap has leading term −2048t^(5+2k), and for k≥1 the p gap has leading term −4096k · t^(4+2k). This follows directly from the leading terms of the transfer: each step increases the c degree by two, and the p coefficient acquires one more copy of twice the c coefficient. At order n=14+2k the first adjacency gap is therefore still at power 9, with value −36. The first skew trace gap is at power 10, with value 40960k. These are whole-tournament observables, unlike alternating walk traces of the original marked cut.
+
+The increasing orders are obtained by repeatedly inserting one child into a 3-cycle. The old Rule 30 signal is a local interpretation of the leaf tournament; this is not a claim about the single-seed cellular automaton or that each full shell is a fresh Rule 30 row.
+
+## Exact replay
+
+Checks every trace of orders 14,16,…,24, for each matrix, using exact integers.
+
+```js
+function base(seq) {
+ const A=Array.from({length:14},()=>Array(14).fill(0n));
+ for(let i=0;i<14;i++)for(let j=i+1;j<14;j++){
+   const a=j<6?1:i>=6?+(j-i<=4):+((seq[j-6]>>(i>>1)&1)===(i&1));
+   A[i][j]=BigInt(a); A[j][i]=1n-A[i][j];
+ }
+ return A;
+}
+function lift(A) {
+ const n=A.length,B=A.map(row=>row.concat([1n,0n]));
+ B.push(Array(n).fill(0n).concat([0n,1n]));
+ B.push(Array(n).fill(1n).concat([0n,0n]));
+ return B;
+}
+function traces(M) {
+ const n=M.length,r=[];let H=M;
+ for(let k=1;k<=n;k++){
+  r.push(H.reduce((s,row,i)=>s+row[i],0n));
+  H=H.map(row=>Array.from({length:n},(_,j)=>row.reduce((s,x,i)=>s+x*M[i][j],0n)));
+ }
+ return r;
+}
+const modes=A=>[A,A.map((row,i)=>row.map((x,j)=>x-A[j][i])),
+ A.map((row,i)=>row.map((x,j)=>i===j?row.reduce((s,y)=>s+y,0n):-x))];
+const word=[3,0,6,3,5,6,0,5];
+let a=base(word),b=base(word.map(x=>x^1));
+for(let k=0;k<=5;k++){
+ const p=modes(a).map(traces),q=modes(b).map(traces);
+ const delta=p.map((v,i)=>v.map((x,j)=>x-q[i][j]));
+ if(delta[0].findIndex(v=>v!==0n)!==8 || delta[0][8]!==-36n ||
+    delta[1].findIndex(v=>v!==0n)!==(k?9:-1) ||
+    delta[1][9]!==40960n*BigInt(k)||delta[2].some(v=>v!==0n))
+    throw Error("lift "+k);
+ a=lift(a);b=lift(b);
+}
+```
