@@ -146,30 +146,30 @@ function bracket(G,lo,hi,den){
   if(v[i]<=0n||den*q<=lo*v[i]||den*q>=hi*v[i])throw Error("strict rational bracket");
  }
 }
-const require=(x)=>{if(!x)throw Error("certificate")};
+const assertCheck=(x)=>{if(!x)throw Error("certificate")};
 const R=build(4), G=R.graph;
-require(R.N===1417176 && R.nSCC===1409825 && G.length===7352);
-require(Object.values(R.by).join()==="7352");
+assertCheck(R.N===1417176 && R.nSCC===1409825 && G.length===7352);
+assertCheck(Object.values(R.by).join()==="7352");
 const info=analyze(G,41);
-require(info.period===1 && info.reach===7352 && info.branch===1600);
+assertCheck(info.period===1 && info.reach===7352 && info.branch===1600);
 const want=[10,12,13,14,15,16,17,18,20,21,23,...Array.from({length:17},(_,i)=>25+i)];
-for(const out of [info.M,info.prim])require(out.map(x=>x[0]).join()===want.join());
-for(const [n,[root,w]] of info.prim)require(checkHistory(G,root,w).at(-1)===4*n);
+for(const out of [info.M,info.prim])assertCheck(out.map(x=>x[0]).join()===want.join());
+for(const [n,[root,w]] of info.prim)assertCheck(checkHistory(G,root,w).at(-1)===4*n);
 const root=967,pad="0111001110", tails=[[50,"01100110000000011111100000000111111000111110001110","011001"],[51,"011001100111001100011111111100000111110111110001110","101"],[42,"011101110110000011111000110001111101111100","10110"],[33,"011111101100011100001111101111100","0110"],[44,"01100001100000111111001100111001111101111100","101"],[45,"011000011000001111110011000111110111110001110","101"],[46,"1100011011000011000111001100111001111101111100","0000"],[47,"01110011001101100110001100000111001111101111100","01101"],[48,"011001101100110110011111011111000001111101111100","10000"],[49,"0110000110000110001101111100000111110111110001110","01101"]];
-require(G[root][0]===515873);
-let y=root;for(const b of pad)y=G[y][2+(+b)];require(y===root);
+assertCheck(G[root][0]===515873);
+let y=root;for(const b of pad)y=G[y][2+(+b)];assertCheck(y===root);
 const occ=(w,m)=>[...w].filter((_,i)=>(w+w).slice(i,i+m.length)===m).length;
-require(new Set(tails.map(([n])=>n%10)).size===10 && Math.max(...tails.map(x=>x[0]))===51);
+assertCheck(new Set(tails.map(([n])=>n%10)).size===10 && Math.max(...tails.map(x=>x[0]))===51);
 for(const [n,w,m] of tails){
- require(n===w.length && m.length<pad.length && occ(pad,m)===0);
+ assertCheck(n===w.length && m.length<pad.length && occ(pad,m)===0);
  for(const x of [w,pad+w,pad+pad+w]){
-  require(occ(x,m)===1);
-  require(checkHistory(G,root,x).at(-1)===4*x.length);
+  assertCheck(occ(x,m)===1);
+  assertCheck(checkHistory(G,root,x).at(-1)===4*x.length);
  }
 }
 bracket(G,12330981n,12330982n,10000000n);
 const Q=build(3);
-require(Q.N===157464 && Q.graph.length===1896);
+assertCheck(Q.N===157464 && Q.graph.length===1896);
 bracket(Q.graph,12540907n,12540908n,10000000n);
 console.log("exact spectrum and Perron brackets certified");
 ```
