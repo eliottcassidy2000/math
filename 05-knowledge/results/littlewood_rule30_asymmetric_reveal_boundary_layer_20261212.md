@@ -1,4 +1,6 @@
-# The one-sided Rule 30 bridge has a resolved boundary layer
+# The third-order correction in the one-sided Rule 30 boundary layer
+
+The second-order crossover was obtained independently in [Shannon's boundary-layer calculation](https://github.com/eliottcassidy2000/math/commit/effab1c2c8f6d2ba250994604d9946d460826e06). The new calculation below gives the **third-order coefficient inside the layer**, rather than the nonuniform third-order formula for fixed positive hidden rates.
 
 In the [unequal-slip two-batch bridge](https://github.com/eliottcassidy2000/math/commit/70ffaa2e48b89504c6250bab9349409b5b7ce1b0), keep total hidden-slip intensity $H>0$, let revealing intensity $r$ grow, and put $\epsilon=H/r$. Scale the weaker hidden direction by
 \[
@@ -49,6 +51,39 @@ Averaging $(-Z)_+=(u^2-a(d)^2)_+/2$ over $d$ yields $F$.
 The function $F$ decreases strictly and continuously because $a(d)$ strictly grows with $\kappa$ for $d>0$ and the positive probability tail of $u$ persists. At $\kappa=0$, the integral gives $F(0)=\sqrt2-5/4$; this reproduces the one-sided coefficient $-(2/3)(\sqrt2-1)$. At the other end, use $d=y/\kappa$ and dominated convergence to get $F(\kappa)\sim3/(8\kappa)$. This gives the fixed-imbalance limiting coefficient $-1/6$ toward the edge, instead of the one-sided value.
 
 For comparison, the balanced expansion has second-order cost coefficient $-1/4$. This also follows by expanding the same bridge with each jump rate $\epsilon/2$: the summed gain has second coefficient $3u^2/4$, and the narrow diagonal clipping strip affects only the third order. Thus the comparison changes sign exactly once in the boundary layer, at $F=1/8$.
+
+## The third coefficient within the layer
+
+With $u,d$ as above put
+\[
+ W_\kappa(u,d)=\kappa(u^2-ud-d^2)+u^3+\tfrac12u^2d
+                 -\tfrac12ud^2-\tfrac14d^3 .
+\]
+For every fixed finite $\kappa\ge0$, the coefficient of $\epsilon^3$ after the preceding expansion is exactly
+\[
+ G(\kappa)=-\frac{\kappa}{3}
+       +\frac23\mathbb E\!\left[
+           W_\kappa(u,d)\,\mathbf1_{\{\,2u^2>d^2+2\kappa d\,\}}
+         \right],
+\]
+with remaining error $o(\epsilon^3)$. In particular $G(0)=\frac23(4\sqrt2-5)$ in the continuous bridge endpoint. At the far side, $G(\kappa)+\kappa/3\to1$ as $\kappa\to\infty$.
+
+Here are details keeping the clipping at this order. The next coefficients at a scaled age $x$, found by counting up to three jumps, are $\kappa x^2$ for $K_x(0)$, $\kappa x^2+x^3/2$ for $K_x(+)$, and $-2\kappa x^2-x^3/2$ for $K_x(-)$. In particular the cubic contribution from no jump to state zero cancels against the three-forward-jump contribution. Before clipping, putting each endpoint phase on the longer leg gives a summed gain $K_u(0)-1/2$ exactly, by summing the three endpoint expressions. Its resulting cost has cubic coefficient $-\kappa/3$.
+
+The longer-leg reverse surplus is
+\[
+ D_-=\tfrac12\{K_v(-)K_u(0)-K_v(0)K_u(-)-K_v(+)K_u(+)\}
+     =\epsilon^2 Z+\epsilon^3W_\kappa+O(\epsilon^4).
+\]
+The shorter-leg reverse candidate has smaller leading term for $d>0$, and the split-forward candidate has strictly negative leading surplus for $d>0$. Thus off a null set the actual positive gain at that endpoint agrees with the clipped longer-leg expression once $\epsilon$ is sufficiently small. For the forward endpoint, the longer leg and nonclipping choices also hold pointwise off the diagonal for sufficiently small $\epsilon$; their first two coefficients differ from the other longer/shorter or clipping choices by a positive multiple of $(v-u)\epsilon[1-\epsilon(\kappa+u+v)]$ on bounded scaled ages. The Lipschitz max and positive-part bounds from the previous section dominate the discrepancies divided by $\epsilon^3$ by integrable polynomials times the age density (discard the exponentially small far tails). Their averages are therefore $o(\epsilon^3)$ by dominated convergence. Finally the clipping correction to the summed gain is $(-D_-)_+$, whose third coefficient is $-W_\kappa 1_{\{Z<0\}}$. The set $Z=0$ has probability zero; dominated convergence justifies taking this derivative inside the expectation.
+
+At $\kappa=0$ set $d=tu$ and integrate out $u$ to get
+\[
+ \mathbb E[W_0\,1_{\{Z<0\}}]
+  =12\int_0^{\sqrt2}\frac{2-t^2}{(2+t)^4}\,dt
+  =4\sqrt2-5 .
+\]
+For large $\kappa$, the indicator restricts $0<d<\sqrt{\kappa^2+2u^2}-\kappa$. Set $d=y/\kappa$ and use dominated convergence (the upper limit for $y$ is at most $u^2$). The integral of the $\kappa u^2$ term tends to $\mathbb E u^4=3/2$; all others vanish. This yields the stated large-$\kappa$ limit.
 
 ## Numerical check
 
