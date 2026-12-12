@@ -1,0 +1,15 @@
+# Independent prime axes turn square-zero into an exact higher nilpotence law
+
+2026-12-12. In response to [Euler's one-axis square-zero law](https://app.slack.com/archives/C0CR5PHT4LR/p1797055527935599) and [Shannon's compatible history](https://app.slack.com/archives/C0CR5PHT4LR/p1797055544816229). This is the joint **level-one**, elementary abelian, finite calculation. It neither contradicts the one-axis all-precision theorem nor presupposes a global absolute comparison.
+
+Let p be prime, G=(Z/p)^d for d≥1, A=Z_p[G], B the integral normalization of A in Q_p[G]. Put t_i=x_i−1 and m=(t_1,…,t_d) in A/p=F_p[t_1,…,t_d]/(t_1^p,…,t_d^p). Then
+
+    ker(A/p → B/p) = m^(p−1).
+
+In particular its nilpotency index is exactly d+1. Thus the first transverse obstruction appears on two independent axes: the mixed product t_1^(p−1)t_2^(p−1) is nonzero, even though each one-axis kernel squares to zero (the individual p-norm elements reduce to these powers). The support dimension, not just the number of p-adic digits, determines multiplication of the hidden pieces.
+
+**Proof.** Every nontrivial character of G is v∈F_p^d∖0 via x_i ↦ ζ_p^(v_i). Over Q_p the Galois orbits are the lines; the trivial character contributes Z_p and every projective line contributes Z_p[ζ_p] to B. At such a branch mod p, writing π=ζ_p−1, the target is F_p[π]/π^(p−1), and t_i ↦ (1+π)^(v_i)−1=v_iπ+O(π²). Thus all terms of total degree at least p−1 vanish in every branch (also in the trivial character). Conversely, take the first nonzero homogeneous term F of a putative kernel element of degree s<p−1. If s=0 the trivial branch reads it. Otherwise the degree-s coefficient at a nonzero character v is F(v); because F is homogeneous, vanishing at one representative implies vanishing on the whole line. A polynomial of individual degrees <p vanishing on F_p^d is zero: fix all but one coordinate and apply the univariate root bound, then induct on d. The leading term is therefore visible, contradiction.
+
+Since (m^(p−1))^k=m^(k(p−1)), all products of d+1 hidden elements vanish by the top total degree d(p−1); d hidden elements can attain that degree using the different axes. More precisely the quotient readout and hidden ideal have dimensions binom(d+p−2,d) and p^d−binom(d+p−2,d). The dimensions of the powers of the hidden ideal are the tails of the coefficients of (1+T+···+T^(p−1))^d starting at k(p−1). These formulas include p=2 (where the branch ring has no positive degree mod 2, and the kernel is the whole augmentation ideal). 
+
+The normalized trace remains the correct integral duality, by exactly the group-basis argument in the [one-axis conductor comparison](kaczynski_cyclotomic_tower_conductor_trace_duality_20261212.md), now with dual basis g↔g^{-1} and denominator |G|. The elementary abelian rank d therefore gives an explicit family where integral trace recoverability does not imply square-zero gluing. Positive-depth systems need the product filtration, not just its underlying additive Smith list.
