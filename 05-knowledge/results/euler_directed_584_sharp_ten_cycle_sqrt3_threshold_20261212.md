@@ -8,7 +8,7 @@ Above (c+epsilon)n all disjoint pairs share a cycle of length at most ten. There
 
 ## Four-step fault-tolerant routing, sharp at first order
 
-In an N-vertex tournament suppose u cannot reach v in four steps. Let A=N^+(u), B=N^−(v). They are disjoint and B->A. Partition other unmarked vertices into X, those receiving an arc from A, and Y, those receiving none. No arc can go from X to B (it would close a four-step path), and Y->A. Put P=A union X, Q=B union Y, M=N−2, p=|P|, q=|Q|, x=|X|, y=|Y|. The only possible arcs from P to Q are X->Y. Neither u nor v receives an arc from P: every member of P is reached from u in at most two and hence cannot beat v; X misses N^+(u) and so does beat u, however. Similarly some arcs from v into Q are possible from Y's definition, and are counted as terminal errors. Bounding both terminal contributions by two per vertex gives
+In an N-vertex tournament suppose u cannot reach v in four steps. Let A=N^+(u), B=N^−(v). They are disjoint and B->A. Partition other unmarked vertices into X, those receiving an arc from A, and Y, those receiving none. No arc can go from X to B (it would close a four-step path), and Y->A. Put P=A union X, Q=B union Y, M=N−2, p=|P|, q=|Q|, x=|X|, y=|Y|. The only possible arcs from P to Q are X->Y. All comparisons involving the two terminals contribute at most two to each degree. Thus
 ```
 d <= min((p−1)/2+xy/p, (q−1)/2+xy/q)+2,
 x<=p−d, y<=q−d.
