@@ -1,0 +1,29 @@
+# An almost-logarithmic Gaussian heat-price saving in prime density
+
+The [Gaussian rectangle reduction and qualitative density result](https://github.com/eliottcassidy2000/math/blob/bfefedd824acae46436f5c4b9ac926a290cfde3f/05-knowledge/results/two_phase_gaussian_rectangles_subquadratic_in_density.md) identify the two-signed-phase price M_p as 2p times the least odd primitive rectangle AB, with A²+B²≡0 mod p, for primes p≥13 with p≡1 mod 4.
+
+**Quantitative result.** On a relative-density-one set of these primes,
+```
+p²/(log p)^(2+ε)  ≤  M_p  ≪  p² loglog p / log p
+```
+for each fixed ε>0 (the density-one set may depend on ε). In the upper bound loglog p can be replaced by any unbounded, slowly growing factor, for example any nondecreasing f(p)→∞ with f(p)=o(log p), with an absolute implied constant. The bounds are on the logarithmic saving, not a limiting distribution or a pointwise result for all primes.
+
+## A parity-safe finite continued-fraction search
+
+Write p=u²+v², u>v>0, and x=v/u. For an odd numerator b and odd denominator q with 0<b≤q and |x−b/q|<1/(Tq²), take the odd coordinates A=|qv−bu| and B=qu+bv. Their squared norm is (q²+b²)p. If q≤X^(1/40) in the dyadic range p∈[X,2X], both are <p for sufficiently large X. Also A≠0 because x has reduced denominator u≥sqrt(X/2). An odd common factor is strictly below p and can be removed without harming the congruence. The product satisfies AB/p<2/T.
+
+For real x∈(0,1), let (b_j,q_j) be the ordinary convergents and a_j their digits. Consecutive columns (b_(j−1),q_(j−1)) and (b_j,q_j) are a basis of F₂². In a two-digit trial, if the current column is (1,1), require the next digit ≥T and leave the other unrestricted. If not, one can force the next column to (1,1) by prescribing the next digit 2 when the preceding column already equals (1,1), or 1 when neither does. Then demand that the following digit be ≥T. Each trial guarantees a qualifying odd-odd convergent by the usual bound 1/(a_(j+1)q_j²).
+
+Conditioned on any finite cylinder, the tail coordinate has a density bounded between 1/4 and 4 relative to Lebesgue on (0,1). This follows immediately from the inverse-branch derivative proportional to (q_j+q_(j−1)y)^(−2); the maximum/minimum ratio is at most four. Hence the probability of the prescribed trial is at least 1/(96T), regardless of prefix: digits 1 or 2 each occupy ≥1/6 of the unconditioned tail, and digit ≥T occupies 1/T. After N even digits the bad measure is at most exp(−N/(192T)). There is also an absolute K>1 with conditional E[(a+1)^(1/2)]≤K, since the digit interval lengths are 1/[a(a+1)]. Iterating and applying Markov to q_N≤∏_(i≤N)(a_i+1) shows that for the largest even N≤κ log X with fixed sufficiently small κ, the measure of q_N>X^(1/40) is ≤X^(−1/160). Take T=floor(log X/f(X)). The retained good cylinders have total measure 1−O(exp(−c f(X))+X^(−1/160)).
+
+## Transfer to splitting primes
+
+This is a finite interval argument, but unlike the fixed-accuracy proof the intervals shrink with X. Each retained depth-N cylinder has length 1/[q_N(q_N+q_(N−1))]≥(1/2)X^(−1/20), and the arctangent map has derivative in [1/2,1]. Hence the good angular set is a union of disjoint intervals, each of length ≫X^(−1/20), and its complement has angular measure o(1). Its endpoints cannot represent these Gaussian-prime slopes: their reduced denominators are at most 2 X^(1/40), below sqrt(X/2).
+
+For clarity, a sufficient quantitative sector input is the small-sector prime number theorem of [Khale, O'Kuhn, Panidapu, Sun and Zhang, Theorem 1.1 and equation (1)](https://arxiv.org/abs/2008.09677) in Q(i). Their proof gives the uniform norm-window formula for angular radius x^(−δ) on norm intervals [x,x+x^(1−δ′)), with fixed δ,δ′<1/5. Apply it with δ=δ′=1/10 and split [X,2X] into those radial windows, dropping a last partial window of length O(X^(9/10)). In each window tile insides of retained angular intervals by disjoint radius-x^(−1/10) sectors. In angular coordinates this fixed box width is a constant times x^(−1/10). At most O(X^(1/20)) endpoints are lost, so the total dropped angular measure is O(X^(−1/20)). Use the same tiling for the full folded sector. Away from its boundary, one prime ideal angle in that sector represents exactly one rational splitting prime after folding; the conjugate is in the reflected half. Uniform **relative** error in the input can be summed over all the disjoint sectors. The log-weighting across [X,2X] varies by a relative 1+O(1/log X). This transfers the density-one good set of slopes to rational primes. The found rectangle now gives M_p≪p²/T, uniformly on that set. Transfer from dyadic density to natural relative prime density follows by retaining finitely many top dyadic ranges and then making the discarded initial fraction small. With nondecreasing f, f(X)≤f(p) on the dyadic interval.
+
+## An elementary lower bound for typical prices
+
+If M_p≤p²/(log p)^(2+ε) at X≤p≤2X, a witness pair has AB≤Y=X/(log X)^(2+ε). There are O(Y log Y) positive pairs with that product cap. Each yields at most one prime in this dyadic range: A²+B²≤2Y²<X², but two distinct primes ≥X would have product ≥X². Thus the number of exceptions to the lower bound is O(X/(log X)^(1+ε)), a vanishing fraction of splitting primes by their prime number theorem. In particular a fixed power saving over p² is atypical, even though an almost-logarithmic factor is a density-one saving.
+
+The parity-state lemma uses only the two consecutive continued-fraction columns. This repurposes the repo's [marked two-clock convergent construction](https://github.com/eliottcassidy2000/math/commit/38ce303b139dacd3303628c05e36efd51479b2ec): in the clock case the convergent controls a prescribed scale difference, while here the mod-2 state selects an admissible Gaussian rectangle. Neither is a global descent construction.
