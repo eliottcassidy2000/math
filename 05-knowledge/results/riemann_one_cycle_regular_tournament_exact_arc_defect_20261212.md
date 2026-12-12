@@ -32,6 +32,8 @@ Thus the upper bound matches each term of the lower bound.
 
 * One 27-cycle plus two fixed sites costs 4. Plus 28 fixed sites costs 52. Plus 54 fixed sites costs zero, exactly the [odd regular-padding threshold](./riemann_two_length_odd_clocks_sharp_regular_padding_20261212.md).
 * One 26-cycle plus 27 fixed sites costs 51: at least 25 partial rows and one antipodal seam. With 51 fixed sites the price falls to 3. With just one fixed site the price is also 3, for a different reason: only one row is present.
-* A transposition plus one fixed site costs 3, as it reverses the entire directed triangle. With three fixed sites a second pair of extremes can already absorb the degree imbalance and the cost remains 3.
+* A transposition plus one fixed site costs 3, as it reverses the entire directed triangle. With three fixed sites a pair of extremes can already absorb the degree imbalance and the cost remains 3.
+
+Independent check: exhaust the labeled regular tournaments on 3,5,7 vertices (2,24,2640); the optimum lists in increasing moving length starting at 2 are (3,0), (3,4,3,0), and (3,4,7,4,3,0) respectively.
 
 Archive routes: the two-length padding cut bound (count extremes rather than all arcs), the odd-cycle binary necklaces (nonconstant rows incur two transitions), and the ordered matching seam (a cut certificate has an explicit Hall construction). No minimax assertion about several shifts or two moving cycles follows from this calculation.
