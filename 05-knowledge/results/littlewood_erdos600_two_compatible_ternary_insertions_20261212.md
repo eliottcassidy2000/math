@@ -48,3 +48,13 @@ for(let q=1;q<=2;q++)for(const sign of [true,false]){
   console.log(r);
 }
 ```
+
+## Addendum: the same two-match guarantee for large arbitrary abelian decks
+
+The [integral cycle-lattice argument for large abelian decks](https://github.com/eliottcassidy2000/math/blob/e99e8fd7e295a02bf8681f585e1480db31533bf9/research/erdos600_large_abelian_voltage_covers_escape_20261212.md) extends with **the same numerical threshold**. Every connected triangle-preserving abelian cover with deck order greater than \(2^{660}/3^{183}\) admits two simultaneous full matchings, hence at least \(2N/81\) insertions, regardless of whether its deck has an order-three quotient.
+
+Suppose no two eligible base pairs are compatible. If there is an eligible pair, choose it as \(e\); otherwise choose any base nonedge for \(e\). Every pair compatible with \(e\) is ineligible. On each of those compatible gaps the six full-deck returns can be partitioned into two triples such that each triple shares its return value, because all nonempty return classes have size at least three. In the integral cycle lattice \(C\), impose the 270 triangle relations and the differences of routes within those triples, **only on the gaps compatible with \(e\)**. They map to zero in the actual abelian deck.
+
+If these relations did not span \(C\bmod 3\), they would yield a nontrivial scalar ternary voltage class annihilating the imposed relations. The induced connected ternary cover would have no eligible gap compatible with \(e\), since there the returns still occur in groups of three. But either its first-moment defect is a nonzero commuting antisymmetric matrix supported in the conflict neighborhood of \(e\), or its second-moment defect is a nonzero commuting symmetric matrix supported there. Both possibilities were excluded by the rank-290 calculation. If both vanish, the corrected full ternary theorem forces the voltage to be gauge-trivial. Thus the original integral relations span mod 3 even though they omit every conflicting gap.
+
+Choose a mod-three basis including all 270 edge-disjoint triangle rows, supplemented by 460 available gap rows. Exactly as in the integral proof above, each projected gap row has norm \(\sqrt{8/3}\), and the cycle lattice has covolume \(2^{30}3^{88}\). The resulting integral quotient has index at most \(2^{660}/3^{183}\); the actual deck is a quotient of it. This contradicts the assumed deck size. This is a finite trap bound on the fixed base and not a structure theorem for arbitrary extremizers.
