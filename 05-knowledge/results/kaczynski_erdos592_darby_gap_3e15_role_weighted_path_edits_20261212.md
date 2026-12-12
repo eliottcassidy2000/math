@@ -1,4 +1,6 @@
-# Role-weighted path edits give a 3·10^-12 Darby capacity gap
+# Role-weighted path edits give a 3.6·10^-11 Darby capacity gap
+
+**Strongest same-session bound: 28/43 minus 3.6·10^-11.** The first argument gives 3·10^-15. Its first-hit and signed-surplus refinement gives 3·10^-12 with the original tent transfer. The final section preserves the sharp leading balance coefficient, and uses Littlewood's mixture-preserving transport cancellation, to improve Hadamard's 1.5·10^-11. No effective witness size or resolution of #592 follows.
 
 **Strongest same-session bound: 28/43 minus 3·10^-12.** The first argument here gives 3·10^-15. Combining its role-weighted path bound with [Hadamard's exact first-hit clustering](https://github.com/eliottcassidy2000/math/blob/d962e0a1bb0238ae01c6554adad495a259b44346/05-knowledge/results/hadamard_erdos592_first_hit_cluster_capacity_20261212.md) and balancing by the actual signed surplus gives the stronger bound in the addendum. No effective witness size or resolution of #592 follows.
 
@@ -76,4 +78,34 @@ const ok=x=>{if(!x)throw Error("budget");};
 ok(328n**2n*43n*g*10n**12n<18n*Z*879n**2n);
 ok(1359000n*43n*g*10n**6n<18n*Z*10n);
 ok(86n*(41n*g*A+3n*Z*13n*89n)<3n*Z*A);
+```
+
+
+## Addendum II: recover the leading balance coefficient and preserve the mixture
+
+Take eta<=0.002 rather than 0.001. The same first-hit gates give Delta<=434s, xi<=3eta+506s and l<=9344s: the denominators 1/8-72s and 1/16-72s still give respectively 600s and 2400s as upper bounds on low-degree mass. The substantial-class count gate 4K² xi<1 still holds. Their individual deviation from 1/K is <=8xi<=32.1eta, so substantial classes have sizes between 0.185 and 0.40. The path budget becomes P<=0.815 Delta/2; the rank orientation and representative order together cost at most
+```
+(1/2 + (4/0.185)(0.815/2)) Delta <= 4041s.
+```
+In the signed-surplus estimate do not replace every denominator by 0.185. If c is a substantial size and q=1/K, then
+```
+1/c <= 1/q + 32.1 eta/(0.185 q) <= 4+695 eta.
+```
+Therefore the cost of balancing is at most l+(4+695eta)xi <= 12eta+(9344+4813)s. With the same deletion/quantile/row-price transfer, the kernel edit is at most
+```
+8 [s + 3(12eta+(4041+9344+4813+18/7)s)] <= 288 sqrt(s)+437000s.
+```
+For the remaining seeds s>4·10^-6 pay at most 250000 times their slack by Markov. Thus in each ordinary cone, whose mean slack is M<=(43/18)delta, the expected edit is at most
+```
+288 sqrt(M)+687000 M.
+```
+
+Now use Littlewood's [mixture-preserving transport cancellation](https://github.com/eliottcassidy2000/math/commit/026f2ab459373b2ed171a0ebcabde7fe93fcbbe0), as in [Hadamard's combined proof](https://github.com/eliottcassidy2000/math/blob/a8099ab623516b18f72c2c2557918019ed547d19/05-knowledge/results/hadamard_erdos592_first_hit_cluster_capacity_20261212.md): retention rho satisfies rho<=226/349+(241 eta_o+216 eta_i)/349, where the two eta's are mean ordinary edits. For delta=3.6·10^-11 we have M<=8.6·10^-11. Our two edit terms are respectively <2671/10^6 and <60/10^6. But 28/43-226/349=54/(43·349) exceeds delta+(457/349)(2731/10^6). This yields the claimed bound without resetting the mixture.
+
+```js
+const Z=10n**12n,G=36n,A=10n**6n;
+const ok=x=>{if(!x)throw Error("budget");};
+ok(288n**2n*43n*G*A*A<18n*Z*2671n**2n);
+ok(687000n*43n*G*A<18n*Z*60n);
+ok(43n*(349n*G*A+457n*2731n*Z)<54n*Z*A);
 ```
