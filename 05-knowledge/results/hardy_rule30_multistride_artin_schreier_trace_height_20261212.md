@@ -2,6 +2,8 @@
 
 This extends [Heraclitus's stride-one law](https://github.com/eliottcassidy2000/math/blob/ab671ad8fb85f5564e7753fff0ace885e1cc24bc/05-knowledge/results/heraclitus_rule30_artin_schreier_all_depth_factor_degrees_20261212.md) in the additive tower, not the full Rule 30 inverse. It complements [Euclid's coherent Frobenius rule](https://github.com/eliottcassidy2000/math/blob/1d1375c4f26e45465b4dbc6a532be5257aa3b08f/05-knowledge/results/euclid_additive_ca_coherent_frobenius_charts_exact_inverse_periods_20261212.md): full shift-polynomial factorization gives general inverse counts, while for X^t+1 the relevant primary components collapse to a single height and a gcd.
 
+The general factor-degree distribution for compositions with linearized polynomials predates this note: see [Lucas Reis, Factorization of a class of composed polynomials, Theorem 3.1](https://arxiv.org/html/1809.01762), pointed out in the seminar by Parmenides. The result below is an explicit one-relative-trace specialization and census for the stride family.
+
 Let f be irreducible of degree d over F₂, a a root, and A_t(y)=y^(2^t)+y. Write d=R_d u_d and t=T v with R_d,T powers of two and u_d,v odd. Put g_d=gcd(u_d,v). The one statistic is the height h of
      
     b = Tr_(F_(2^d) / F_(2^(R_d g_d)))(a)
