@@ -1,0 +1,13 @@
+# Exact pointwise mixing in every first-derivative norm
+
+For \(1\le p\le\infty\) let \(q\) be its conjugate exponent. Consider pointwise error on mean-zero functions on \([0,1]\) with norm \(\|f'\|_{L^p}\). After \(r\) folded tilts the smallest achievable \(W^{1,p}\to L^\infty\) error is
+\[
+ \frac{1}{2^r(q+1)^{1/q}},
+\]
+where the last factor is taken as 1 if \(q=\infty\). Equality holds exactly for the [optimal dyadic-scale schedules](https://github.com/eliottcassidy2000/math/blob/3c6fa969c352898cf59287934c39792143c2db46/research/folded_tilt_dyadic_schedule_optimal_exact_spectral_cutoff.md). The [\(p=2\) gap argument](https://github.com/eliottcassidy2000/abstract-structures/commit/0735c391713b16b076f969ea7069d35137221b56) thus extends to the whole derivative scale, including the Lipschitz and total variation limits.
+
+Let \(\mu\) be the symmetric shift law after rescaling to the circle of circumference one. Let \(D\) be the mean-zero periodic primitive of \(\mu-dx\). Symmetry of \(\mu\) implies \(D\) is odd. The even extension \(g\) of \(f\) to this circle, with spatial rescaling by two, satisfies \(\|g'\|_p=2\|f'\|_p\). Integration by parts at any output point gives error of magnitude no more than \(2\|D\|_q\|f'\|_p\). At the reflection point this bound is sharp: choose \(g'\) proportional to an odd Hölder maximizing function for \(D\), which is the derivative of an even periodic function. This means \(\operatorname{sgn}(D)|D|^{q-1}\) for \(1<q<\infty\), \(\operatorname{sgn}(D)\) for \(q=1\), and odd concentrating test functions near points of essential maximal \(|D|\) for \(q=\infty\). Subtract a mean from \(g\) if necessary; it does not change the error. Thus the worst output can always be taken at the reflection point.
+
+If the chain has \(A\) distinct shift atoms, on every gap of length \(\ell\) the slope of \(D\) is \(-1\). For finite \(q\), the contribution to \(\|D\|_q^q\) is minimized when the affine segment is centered at zero on its gap, giving \(\ell^{q+1}/(2^q(q+1))\). Jensen over the \(A\) gaps yields \(\|D\|_q\ge[2A(q+1)^{1/q}]^{-1}\). For \(q=\infty\), the largest gap gives \(\|D\|_\infty\ge1/(2A)\). Equality in either case means equally spaced atoms and centered gaps, forcing equally weighted atoms by the jump sizes of \(D\). Since \(A\le2^r\) and the dyadic schedules attain the uniform grid, the formula and rigidity follow.
+
+The same lower bound applies to any symmetric shift distribution with at most \(2^r\) atoms, regardless of whether it decomposes as independent tilts. It does not claim the same bound for non-convolution, position-dependent gluing rules.
