@@ -65,6 +65,15 @@ This yields both limits and a positive form for the signed convolutions. For \(v
 \]
 Using \(s=\log v\) bounds the upper tail by \(\exp(-v\log v+O_r(v))\), and the integrated tail by the same bound up to division by \(\log v\). Finally \(\mathbb E(u-\theta D)_+=u-\theta(r-1)+\theta\mathbb E(D-u/\theta)_+\). This gives the claimed sequential recovery and explains why the harmonic first-order loss survives when the ordinary loss is already very small.
 
+## 3. Positive divisor measure for the real tilt
+
+There is a direct finite formula at real \(r>1\). Expand \(r^{\omega_y(n)}\) as a sum of \((r-1)^{\omega(d)}\) over squarefree \(d\mid n\) with primes at most \(y\). After dividing by the full-CRT generating function at \(r\), the divisor \(d\) has independent prime selections with probabilities \((r-1)/(p+r-1)\). Write \(A=\log d/\log X\). For the harmonic prefix the exact normalized generating function is
+\[
+ \mathbb E \frac{H_{\lfloor X^u/d\rfloor}}{\log X}
+       =\mathbb E (u-A)_+ + O(1/\log X),\qquad H_0=0 .
+\]
+For the ordinary prefix it is \(\mathbb E[d\lfloor X^u/d\rfloor/X^u]\). In the fixed-power regime \(A\Rightarrow\theta D_{r-1}\): the product of Laplace factors converges using \(\sum_{p\le y} p^{-1}(1-e^{-s\log p/\log y})\to\int_0^1(1-e^{-st})dt/t\), first away from zero and then bounding the small primes by \((s/\log y)\sum_{p\le y^\epsilon}\log p/p=O(s\epsilon)\). This explains the Dickman loss as divisors spending some of the available log prefix. The arithmetic floor is necessary in the finite ordinary formula; it tends to the indicator after splitting at \(A=u\pm\eta\) and using the atomless limit. For \(\theta=\theta(X)\to0\), these same finite formulas already give recovery of the *real generating values* at fixed \(r,u\): \(\mathbb E A\ll_r \theta+1/\log X\). They do not by themselves give uniform rare-tail recovery, which needs complex-frequency control beyond a real tilt.
+
 ## Exact algebra replay
 
 Node.js, no dependencies. Checks 180,000 integer inclusion-exclusion identities, including 8,913 terms where a selected large prime still divides the residual factor. The final two decimals are evaluations of the elementary \(k\le1\), \(r=2,\theta=1/2,u=1\) limit formulas, not a finite-size fit.
