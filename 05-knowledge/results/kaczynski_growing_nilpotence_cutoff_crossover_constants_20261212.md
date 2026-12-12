@@ -48,6 +48,19 @@ Take G=b as reference (the delta=+infinity side). The normalized high size law i
 
 This is a growing-cutoff refinement of the zero-primary graph count, independent of [the concurrent full rational Jordan census](https://github.com/eliottcassidy2000/math/commit/95fa369ce513d55371a10e59120c6a076cdb2b56). It isolates precisely the effect of the mark where the two column heights coexist.
 
+
+## The physical rank profile at a growing cutoff
+
+Combine the defect law with [Shannon's marked rank-filtration formula](https://github.com/eliottcassidy2000/math/blob/2f8fac105e0d51c14a89a6675f74cb55911f3f63/05-knowledge/results/shannon_nilpotent_graph_joint_marked_rank_filtration_20261212.md). Fix t and keep rho/L in a compact subinterval of (0,1). Conditional on A^L=0, the physical rank profile is within a **uniformly exponentially tight additive error**, simultaneously at every integer k, of
+```
+2t (L−k)_+ + (min(2rho,L)−k)_+ + (max(2rho−L,0)−k)_+ .
+```
+In particular this is not merely a core-shape claim: the marked physical graph has the rank profile of as many full L-chains as possible, followed by one remainder chain, up to bounded fluctuations. The mark cuts or fuses the paired middle chains. This also refines the separate exact rational-type counts at the zero primary.
+
+To prove it, conjugate the half-columns to rows via the Ferrers diagram. For defects of sizes a,b the L1 distance from the balanced half-row lengths (L repeated t times, rho once) is at most 2(a+b): first compare to the profile with rho−a+b ones above t, then to rho ones. Thus the core rank of every power differs from 2t(L−k)_++2(rho−k)_+ by at most 4(a+b). When a+b is smaller than a fixed fraction of the two plateau widths, one paired middle chain has length p=rho−a+b. All other paired lengths are either O(a+b) or L−O(a+b).
+
+The mark has valuation at least (p−j)_+ on the middle pair. Its excess valuation has tail at most a fixed constant times q^v at v≥0 (stop at the available length): the coefficients of the two chains are uniform under the height cap. In even order conditioning on a nonzero mark costs at most a constant. Thus the middle chain contributes quotient length (min(rho,k)−(rho−L/2)_+)_+ with a uniformly tight additive error, simultaneously in k. The short pairs contribute at most O(a+b) to the rank correction. The long pairs have required valuation at least L−j−O(a+b), so their corrections max(0,2ell_k−k±1) are also O(a+b+1) for k≤L, by j=L/2+O(1). These bounds apply to the maximum over blocks that defines ell_k. Substitute the middle length into Shannon's formula. For rho≤L/2 it collapses the two shorter rank curves into (2rho−k)_+; for rho≥L/2 it gives (L−k)_++(2rho−L−k)_+. At k>L everything vanishes. Configurations with a+b comparable to a plateau width cost exponentially in that width; since t is fixed and the width is bounded below proportionally to L, their whole rank error O(n) is O(a+b). The partition majorant above proves the stated uniform tail.
+
 ## Numerical check of the prefactor against finite column sums
 
 The check below omits the even finite mark factor (it tends to one); it compares the exact finite column sum for the same energy normalization with the claimed limiting constant. At t=1,delta=0 and L=4,8,16 it yields approximately 1.392834,1.441204,1.444432.
