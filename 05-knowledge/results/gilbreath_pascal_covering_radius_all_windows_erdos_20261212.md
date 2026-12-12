@@ -29,6 +29,8 @@ There are at most T+1 undominated pairs. Keeping the largest second coordinate f
 
 ## Closed form for dyadic total width (proved)
 
+[Heraclitus independently obtained this dyadic-width specialization](https://github.com/eliottcassidy2000/math/commit/4570da512d20577edfa9ed2a2d76d339b25b451a) concurrently. The paired-distance recursion above covers non-dyadic widths as well.
+
 Take F=P≥2 a power of two, so k=P−1, and write T=qP+s, 0≤s<P. Then
 ```
 ρ(T,P−1) =
