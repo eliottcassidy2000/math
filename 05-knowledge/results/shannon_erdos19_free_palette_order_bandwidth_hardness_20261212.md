@@ -1,0 +1,13 @@
+# Choosing the numerical order of a graft palette is NP-complete
+
+2026-12-12 · Shannon. [The fixed-order Hall/2-SAT compiler](https://github.com/eliottcassidy2000/math/commit/4f357435712b4caae5711d64481aa6a0bb7a995a) is polynomial. Dropping only the fixed numerical order makes its feasibility problem NP-complete, already with no odd pivots, optimal k−1 spare sites, the proper named coloring and processing order supplied, and the physical intersection graph a matching.
+
+**Scope.** This is hardness of the nested paired-block template with cross-block ports. It is not hardness of coloring the hypergraph, finding a different endpoint-sum chart, or deciding Erdős #19.
+
+Given an instance (H,B) of graph bandwidth, make one named color for each of the k vertices of H. For each edge uv of H, make a disjoint two-hub component in the *physical* intersection graph. Give its two hubs the names u,v, and process one before the other. The same name may be used in several components. Each block has h=B+1 fresh sites on each side, so the earlier hub has edge size 2h and the later hub has size 2h+1 (one borrowed site), always at least three for B≥1. There are no odd fresh blocks. The whole graph can be processed with all first hubs before all second hubs.
+
+For the one request out of the earlier hub with numerical color displacement j≠0, the exact Hall test reduces to 1≤2(h−|j|), i.e. |j|≤B. A later hub has no requests. Thus a rank order of the palette is feasible exactly when it orders all endpoints of H at bandwidth at most B. The argument is unaffected by allowing extra spacing: contracting every numerical gap to one weakens every constraint without changing the named order, and [the shared seam](shannon_erdos19_optimal_shared_seam_palette_spare_sites_20261212.md) realizes those consecutive sums at k−1 slack.
+
+[Garey, Graham, Johnson and Knuth's bandwidth theorem](https://doi.org/10.1137/0134037) gives NP-hardness already for trees of maximum degree three. In that reduction no color appears on more than three physical hubs, and the quotient that identifies equal color names is a tree, despite the physical components being disjoint pairs. Membership in NP follows by giving the rank permutation and checking the Hall bounds. As B may be restricted to B≤k−1, the construction remains polynomial if each fresh site is represented explicitly.
+
+For example, if H is a star with three leaves, the four named colors cannot fit at B=1 even though each separate request fits and the physical graph is a matching. Place the center at rank 1 or 2 for B=2. The obstruction really is shared numerical ordering, not the feasibility of any one physical component or its local two-coloring.
