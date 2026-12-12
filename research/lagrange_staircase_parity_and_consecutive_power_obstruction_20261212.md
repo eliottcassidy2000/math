@@ -1,4 +1,4 @@
-# Staircase growth: a persistent alternating form, but no consecutive-power tower through exponent 256
+# Staircase growth: a persistent alternating form and displaced power-sum roots
 
 The same staircase growth has two different invariants. For the tournament, opposite signs on the arms make the new pair split integrally. For the consecutive power sums, opposite offsets cancel the even moments but leave a higher-odd-moment defect. Equal shell area does not force either invariant.
 
@@ -40,7 +40,7 @@ In particular δ≤(80/79)α. With M=m(m+1), W=(m+1)², summing the geometric bo
 ```
 For the lower bound use 2δ/L ≤ (160/79)α/L < 1/(5M). The upper and lower bounds give |δ−α|<r/(60M). Now α=(r−3)/12+1/(6r) is never integral for r≥3, and its distance to the nearest integer is at least 1/(6r): if (r−3)/12 is integral the distance is exactly that; otherwise use 1/12−1/(6r) ≥ 1/(6r) for r≥4. Hence M≥r²/10 excludes an integer root. This proves for **each fixed r≥3** that any consecutive solution lies in an explicit finite width window, regardless of how large a starting base is allowed. The simpler bound δ≤(80/79)α<1 already excludes all 3≤r≤14 without computation.
 
-The bounded window excludes all 3≤r≤256 by 1,296 exact candidate evaluations below. This is **not** a claim for all r. Nor does the obstruction apply to nonconsecutive bases: for example 1³+3³+17³=13³+14³ and 1⁴+2⁴+5⁴+24⁴=11⁴+17⁴+22⁴. The looser family is genuinely a different problem.
+[Felten and Müller-Stach](https://doi.org/10.4171/EM/284) prove the full all-exponent nonexistence theorem. Their proof also starts by reflection, then combines a real bound with 2-adic divisibility of the odd power sums (including a contradiction from the top surviving odd term). The argument here instead gives a quantitative location for the unique real root, with explicit distance from its limiting offset. The 1,296 evaluations below are only an independent regression check through r=256, not needed for the published theorem. Dividing out the common power of y in the reflected polynomial leaves a monic integer polynomial, so a rational pivot after scaling a rational arithmetic progression to step one would have to be integral too. None of this forbids nonconsecutive bases: for example 1³+3³+17³=13³+14³ and 1⁴+2⁴+5⁴+24⁴=11⁴+17⁴+22⁴. The looser family is genuinely a different problem.
 
 ### Exact replay (JavaScript)
 
