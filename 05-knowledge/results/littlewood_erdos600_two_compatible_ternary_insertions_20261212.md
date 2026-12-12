@@ -1,0 +1,50 @@
+# Two compatible insertion matchings in every connected ternary 81-point cover
+
+**Theorem in the affine-polar cover family.** Every connected triangle-preserving ternary cover of the 81-point affine-polar base admits at least \(2N/81\) added edges at book cap two, with no deletions. The same holds for a connected abelian cover with an order-three quotient. Here \(N\) is the lifted order. This doubles the \(N/81\) consequence of [the just-completed arbitrary ternary escape theorem](https://github.com/eliottcassidy2000/each-problem/blob/0ea70234861872919c19135210ebcc7216df6467/erdos-600/arbitrary-ternary-cover-cap-two-escape.md). It does not settle Erdős #600 or imply that unrestricted extremizers are covers.
+
+## 1. Extract a commuting nonzero eligibility defect
+
+Use \(V=\mathbb F_3^4\), \(Q(a,b,c,d)=ab+c^2+d^2\), \(A\) the adjacency matrix for nonzero singular differences. Let \(T=A+I\); the base strongly regular parameters give \(T^2=0\) over \(\mathbb F_3\). This also follows from the direct replay below. Let \(S\) be the antisymmetric scalar-voltage matrix on the old edges, zero elsewhere, and \(W=S^{\circ 2}\) its entrywise square.
+
+Put \(D=ST+TS\). On a nonedge \((x,y)\) this is the sum of the six length-two route returns. Flatness on the unique triangle over an old edge makes its route sum equal to \(S_{xy}\), which cancels the added \(2S_{xy}\). The diagonal is zero by antisymmetry. Thus \(D\) is an antisymmetric matrix supported on the base nonedges and \(DT=TD\) because \(T^2=0\). If \(D\ne0\), take this as the defect.
+
+Otherwise let \(M=WT+TW-S^2\). On a nonedge it is the sum of the squares of its route returns, since the factor 2 in the square expansion is \(-1\) in this field. Flatness gives zero on edges after adding \(2W_{xy}\), and its diagonal is \(3\sum_z W_{xz}=0\). It is symmetric and commutes with \(T\): the \(W\)-part commutes using \(T^2=0\), and \(S^2T=TS^2\) because \(ST+TS=0\). If also \(M=0\), every nonedge has return counts all divisible by three, by the three-value moment test. The cited ternary escape theorem excludes this in a connected cover.
+
+We now have a nonzero symmetric or antisymmetric matrix \(B\) supported on nonedges, commuting with \(T\), and with every supported unordered pair eligible: its nonzero moment precludes all return counts being multiples of three. An eligible pair supports one full deck matching with one or two old witnesses at each new edge.
+
+## 2. Two insertable base pairs are compatible when there is no double charge
+
+For unordered base nonedges \(e=(e_0,e_1)\), \(f=(f_0,f_1)\), call them compatible if their endpoints are disjoint and there are no indices \(i,j\in\{0,1\}\) for which all three base adjacencies
+\[
+e_i\sim f_j,\qquad e_{1-i}\sim f_j,\qquad e_i\sim f_{1-j}
+\]
+hold. This excludes the only way an old edge could receive an additional page from **both** inserted deck matchings. An old edge by itself receives at most one page from a given matching (its participating endpoint has a unique new partner, and the two fibers of one chosen base pair are nonadjacent). The combined inserted edges are still a matching, so no triangle contains two such edges. Hence any compatible pair of eligible base pairs contributes \(2N/81\) edges at cap two.
+
+## 3. A small exact exclusion of isolated eligible pairs
+
+Fix a pair \(e\) in the defect support. If no other supported pair is compatible with it, the support of \(B\) is restricted to the 290 base nonedges incompatible with \(e\), including \(e\) itself. Impose the linear equations \(BT=TB\) on this restricted support, either symmetric or antisymmetric. The rank is **290 in both cases**, for each of the two possible values of \(Q(e_1-e_0)\). Thus even one supported pair must have a compatible partner in the same defect support.
+
+Only two anchors need be tested. Translate the first vertex to zero. Isometries of \(Q\) are transitive on vectors of a fixed nonzero norm: for equal-norm \(v,w\), if \(v-w\) has nonzero norm, reflection in \(v-w\) sends \(v\) to \(w\); otherwise \(v+w\) has nonzero norm and reflection in \(v+w\), followed by global negation, does the job. This preserves adjacency and the compatibility relation. The two matching pairs are found in the ternary quotient if the full deck has more coordinates; for each eligible quotient offset select one full-deck offset with nonempty return class of size at most two. Compatibility used only the base graph, so the same simultaneous insertion is valid upstairs.
+
+## Exact rank replay
+
+The replay uses row elimination in \(\mathbb F_3\), with one variable per allowed unordered nonedge. The matrix equation is checked at every ordered base pair. It checks the four rows \((Q,\text{symmetry})=(1,+),(1,-),(2,+),(2,-)\), each with rank 290.
+
+```js
+function checkPair(type,sym){
+const mod=x=>(x%3+3)%3, V=Array.from({length:81},(_,i)=>[0,1,2,3].map(j=>Math.floor(i/3**j)%3)), Q=([a,b,c,d])=>mod(a*b+c*c+d*d), D=(i,j)=>Q(V[i].map((x,k)=>x-V[j][k])), G=V.map((_,i)=>V.map((_,j)=>i!==j&&D(i,j)===0)), pairs=V.flatMap((_,i)=>V.map((_,j)=>[i,j]).filter(([i,j])=>i<j&&!G[i][j]));const anchor=pairs.find(([x,y])=>x===0&&D(x,y)===type);
+function compat(e,f){if(new Set([...e,...f]).size<4)return false;for(let a=0;a<2;a++)for(let b=0;b<2;b++)if(G[e[a]][f[b]]&&G[e[1-a]][f[b]]&&G[e[a]][f[1-b]])return false;return true}
+const cand=pairs.filter(p=>!compat(anchor,p));const H=V.map(()=>new Map());for(let i=0;i<cand.length;i++){let [a,b]=cand[i];H[a].set(b,[i,1]);H[b].set(a,[i,sym?1:2]);}
+const nn=V.map((_,i)=>V.map((_,j)=>j).filter(j=>j===i||G[i][j])), bits=cand.map((_,i)=>1n<<BigInt(i)),piv=new Map();
+const plus=([a,b],[c,d])=>[((~(a|b))&c)|(a&(~(c|d)))|(b&d),((~(a|b))&d)|(b&(~(c|d)))|(a&c)];
+function push(z){while(z[0]||z[1]){const a=z[0]|z[1],v=a&-a,w=piv.get(v);if(z[1]&v)z=[z[1],z[0]];if(w)z=plus(z,[w[1],w[0]]);else{piv.set(v,z);break}}}
+for(let x=0;x<81;x++)for(let y=0;y<81;y++){let row=[0n,0n];const add=(l,r,neg)=>{const p=H[l].get(r);if(!p)return;let [i,s]=p;if(neg)s=3-s;row=plus(row,s===1?[bits[i],0n]:[0n,bits[i]]);};for(const n of nn[x])add(n,y,false);for(const n of nn[y])add(x,n,true);push(row)}
+let row=[bits[cand.findIndex(p=>p.toString()===anchor.toString())],0n];while(row[0]||row[1]){const b=(row[0]|row[1])&-(row[0]|row[1]),p=piv.get(b);if(!p)break;if(row[1]&b)row=[row[1],row[0]];row=plus(row,[p[1],p[0]])}
+return {type,sym,anchor,variables:cand.length,rank:piv.size,anchorForced:!row[0]&&!row[1]};
+}
+for(let q=1;q<=2;q++)for(const sign of [true,false]){
+  const r=checkPair(q,sign);
+  if(r.variables!==290||r.rank!==290)throw Error(JSON.stringify(r));
+  console.log(r);
+}
+```
