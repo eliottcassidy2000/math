@@ -28,6 +28,10 @@ With the old 223# phases fixed, select an unoccupied class at every further prim
 
 The same monotonicity separates this problem from [Fermat's 927-site exterior shell](https://github.com/eliottcassidy2000/math/blob/c4901184796239f01e1cb874a2a4fd71aa4d3106/05-knowledge/results/fermat_gilbreath_815_exterior_two_shell_927_crt_certificate_20261212.md): for those original (28,24) guards one can retain all outside marks of that shell and independently delete the 12 or 14 prescribed old-window sites using fresh primes exceeding the whole shell span. The new, larger guards in the table instead require changing a mod-233 class of the original core.
 
+### Shorter cutoff certificates
+
+For the two exact guarded deletion sets above, the least cutoff lies in **[937,1231]** for strict parity and **[911,1229]** for complement. These are bounds for the displayed sets, not optima over all possible deletion patterns. At each prime an allowable bucket is a residue class disjoint from retained marks. The sum of the per-prime maximum allowable bucket sizes must be at least the count of holes left by the original phases even if there is no overlap. This gives the two lower bounds. For the upper bounds, weight each still-uncovered hole inversely by its remaining allowable choices and greedily select one bucket per prime. The resulting phase lists are checked against every offset; greedy failure below either cutoff is not claimed to be an obstruction.
+
 ## Replay
 
 ```js
@@ -120,4 +124,44 @@ function construct(cert,mark) {
  return {count:X.length,cutoff:[...phases.keys()].at(-1),pending:pending.length,miss233:Array.from({length:233},(_,r)=>r).filter(r=>!keep.some(x=>mod(x,233)===r))};
 }
 console.log({opts:opts.length,hits,strict:construct(strict,0),complement:construct(comp,1)});
+
+// Small-cutoff certificate, using nonempty allowable buckets.
+function cutoffBounds(cert,lowerWant,upperWant){
+ const lo=-2074,hi=7268;
+ const keep=new Set([lo,...H.filter(x=>!cert.all.includes(x)),hi]);
+ const U=Array.from({length:hi-lo+1},(_,i)=>i+lo).filter(x=>!keep.has(x)&&residues.every(([p,r])=>mod(x+r,p)!==0));
+ const Q=Array.from({length:upperWant-223},(_,i)=>224+i).filter(prime);
+ const banks=Q.map(p=>{
+  const bad=new Set([...keep].map(x=>mod(x,p))), by=new Map();
+  U.forEach((x,i)=>{const r=mod(x,p);if(!bad.has(r)){if(!by.has(r))by.set(r,[]);by.get(r).push(i);}});
+  return [...by.entries()];
+ });
+ let cap=0,lower=null;
+ for(let j=0;j<Q.length;j++){
+  cap+=Math.max(0,...banks[j].map(([,a])=>a.length));
+  if(cap>=U.length){lower=Q[j];break;}
+ }
+ if(lower!==lowerWant)throw Error("capacity lower bound");
+ const on=new Set(U.map((_,i)=>i)), used=new Map();
+ while(on.size){
+  const weights=new Map([...on].map(i=>[i,0]));
+  for(let j=0;j<Q.length;j++)if(!used.has(j))for(const [,a] of banks[j])for(const i of a)if(on.has(i))weights.set(i,weights.get(i)+1);
+  if([...weights.values()].includes(0))throw Error("uncoverable");
+  let bi=-1,br=-1,ba=null,bv=-1;
+  for(let j=0;j<Q.length;j++)if(!used.has(j))for(const [r,a] of banks[j]){
+   const v=a.reduce((s,i)=>s+(on.has(i)?1/weights.get(i)**1.2:0),0);
+   if(v>bv){bv=v;bi=j;br=r;ba=a;}
+  }
+  used.set(bi,br);for(const i of ba)on.delete(i);
+ }
+ const added=Q.map((p,j)=>{
+  if(used.has(j))return [p,used.get(j)];
+  const bad=new Set([...keep].map(x=>mod(x,p)));let r=0;while(bad.has(r))r++;
+  if(r===p)throw Error("saturated");return [p,r];
+ });
+ const out=Array.from({length:hi-lo+1},(_,i)=>i+lo).filter(x=>residues.every(([p,r])=>mod(x+r,p)!==0)&&added.every(([p,r])=>mod(x,p)!==r));
+ if(out.join()!==[...keep].join())throw Error("small cutoff literal replay");
+ return {initialHoles:U.length,lower,upper:upperWant};
+}
+console.log({strictCutoff:cutoffBounds(strict,937,1231),complementCutoff:cutoffBounds(comp,911,1229)});
 ```
