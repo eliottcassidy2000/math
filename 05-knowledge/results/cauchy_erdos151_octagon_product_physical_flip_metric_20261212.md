@@ -186,13 +186,21 @@ function local(i){
  }
  if(layers.map(x=>x.size).join()!=="0,8,240,3224,25625")throw Error([i,layers.map(x=>x.size)]);
  const states=ordered(out[i].opt),Rs=states.map(w=>[...physical(i,w)].reduce((s,e)=>s|E.get(e),0n));
- function Bfs(start,cap){
+ function Bfs(start,cap,count=false){
   const avail=new Set(layers.slice(0,cap+2).flatMap(x=>[...x])),Q=[start],dist=new Map([[start,0]]);
   for(let v of Q)for(let f of E.values()){
    let w=v^f;if(!avail.has(w)||dist.has(w))continue;dist.set(w,dist.get(v)+1);Q.push(w);}
-  return Rs.map(v=>dist.get(v)??null);
+  if(!count)return Rs.map(v=>dist.get(v)??null);
+   const W=new Map([[start,[1n]]]),minima=layers[1];
+   for(const x of Q)for(const f of E.values()){
+    const y=x^f;if(dist.get(y)!==dist.get(x)+1)continue;
+    const a=W.get(x),off=+minima.has(y),b=W.get(y)??[];
+    for(let j=0;j<a.length;j++)if(a[j])b[j+off]=(b[j+off]??0n)+a[j];
+    W.set(y,b);
+   }
+   return Rs.map(v=>Array.from(W.get(v)??[],x=>String(x??0n)).join(","));
  }
- const B1=Rs.map(a=>Bfs(a,1)),B2=Rs.map(a=>Bfs(a,2));const B3=Rs.map(a=>Bfs(a,3));return {i,states,B1,B2,B3};
+ const B1=Rs.map(a=>Bfs(a,1)),B2=Rs.map(a=>Bfs(a,2));const B3=Rs.map(a=>Bfs(a,3));return {i,states,B1,B2,B3,counts:Rs.map(a=>Bfs(a,2,true))};
 }
 const Rows=tables(H);
 for(let i=0;i<9;i++){
@@ -200,8 +208,35 @@ for(let i=0;i<9;i++){
  for(let a=0;a<8;a++)for(let b=0;b<8;b++){
   const j=Math.abs(a-b),d=Math.min(j,8-j),h=d===4?14:4*d;
   const actual=[...R[a]].filter(x=>!R[b].has(x)).length+[...R[b]].filter(x=>!R[a].has(x)).length;
-  if(actual!==h||z.B1[a][b]!==(a===b?0:null)||z.B2[a][b]!==4*d||z.B3[a][b]!==h)throw Error([i,a,b]);
+  const coeff=["1","0,4","0,16,16","0,64,128,64","0,512,1536,1536,512"][d];
+  if(z.counts[a][b]!==coeff||actual!==h||z.B1[a][b]!==(a===b?0:null)||z.B2[a][b]!==4*d||z.B3[a][b]!==h)throw Error([i,a,b]);
  }
 }
 console.log("All 576 local ordered pairs verified.");
 ```
+
+## The exact number of shortest schedules with two spare reds
+
+[Heraclitus independently obtained the physical two- and three-spare distances](heraclitus_erdos151_twisted_octagons_physical_repair_metrics_20261212.md). We can additionally count every shortest path at the two-spare cap, including interleavings between blocks. Call a local **excursion** the segment between successive visits to the local minimum layer. Count excursions with a formal variable y. For two local endpoints at cycle distance d, the polynomial counting local shortest two-spare paths is
+
+| d | Excursion polynomial F_d(y) |
+|---:|---|
+| 0 | 1 |
+| 1 | 4y |
+| 2 | 16y(1+y) |
+| 3 | 64y(1+y)² |
+| 4 | 512y(1+y)³ |
+
+To check this, process the local breadth-first layers in order. Propagate the polynomial only across edges increasing distance by one, multiplying by y exactly when the next state is a minimum. The replay checks all ordered local endpoint pairs against the five polynomials.
+
+For the full nine-block product, choose a local shortest path in each block. Let e_i count its excursions and let w be a shuffle of their block names preserving each block's excursion order. Each such shuffle gives **2^(number of adjacent changes of block name in w)** distinct shortest physical schedules at cap two. Thus the exact total is
+
+```
+sum over e_1,...,e_9:
+  (product_i [y^e_i] F_{d_i}(y)) *
+  (sum over words w with e_i copies of i of 2^(number of changes in w)).
+```
+
+Proof: every excursion of a shortest local path connects distinct minima, since a return to the same state would cost unnecessary moves. All such excursions reach surplus two because no one-spare path connects distinct local minima. While a block is at surplus two, every other block must be at its minimum; in particular an excursion's peaks cannot be interrupted by another excursion's peaks. Between its last peak and its finish there are exactly two downward moves (2→1→0), and before the next excursion's first peak there are exactly two upward moves. For distinct blocks, the only ambiguous order is the previous finish (1→0) versus the next start (0→1). They can either happen consecutively or overlap at total surplus two (1+1), producing exactly two orders. A third block cannot overlap that boundary since its own first peak would require the other two to have finished. For successive excursions in the same block the order is fixed. This constructs and counts all global schedules: projection recovers the nine local paths, and the order of their peaks recovers the shuffle.
+
+For example, if all nine coordinates move to an adjacent octagon state, each contributes one excursion with four possibilities. The 36-flip repairs using at most two spare reds number exactly 9! · 4^9 · 2^8 = **24,352,464,568,320**. The weight for changing block names is essential: freely interleaving physical flips would count illegal schedules, while serializing entire block repairs would miss legal overlap.
