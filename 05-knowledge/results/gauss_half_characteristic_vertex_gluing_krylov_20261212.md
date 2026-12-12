@@ -1,6 +1,6 @@
 # A one-vertex gluing law for the half-characteristic polynomial
 
-The [single-order spectral census](euler_graph_half_characteristic_euler_product_20261212.md) and [even-field palette law](fermat_even_field_graph_half_characteristic_polynomial_law_20261212.md) give the marginal. A fixed overlap gives a different, exact **conditional** law.
+The [single-order spectral census](euler_graph_half_characteristic_euler_product_20261212.md) and [even-field palette law](fermat_even_field_graph_half_characteristic_polynomial_law_20261212.md) give the marginal. A fixed overlap gives a different, exact **conditional** law, found concurrently by [Cauchy](https://github.com/eliottcassidy2000/math/commit/f6c589fe799252b47e37d9599d5c1bc14cc56894). The additional observation here is its common-factor law for sibling charts, which differ from either successive extensions or fully independent graph spectra.
 
 Let B be a fixed n by n symmetric zero-diagonal matrix over a finite field F_q of characteristic two. Let h_B be its monic half-characteristic polynomial, defined by det(zI−B)=z^ε h_B(z)^2, where ε=n mod 2. Write c=(1,...,1)^T, Q_B for its minimal polynomial as a cyclic vector under B (Q_B(B)c=0), and
 
@@ -31,6 +31,8 @@ For the two three-vertex examples, Bc=0 on the triangle and Q_B=z; with one edge
 ## Two charts over the same overlap
 
 Take two extension vertices with independent spokes into B. The respective h_A and h_A' do not use the edge joining those vertices. Thus two deletion charts of an otherwise uniformly random larger graph, *conditioned on their common overlap B*, have half-polynomials g_B F and g_B F' for independent uniform monic F,F' of degree d=deg Q_B. The probability that their gcd is exactly the forced factor g_B is 1−1/q for d≥1. More precisely the extra gcd has degree k<d with probability (1−1/q)q^(−k), and degree d with probability q^(−d). To see this, there are q^k candidate monic common factors of degree k, each dividing both with probability q^(-2k); the quotient pair is independently uniform, and induction on degree from the gcd partition gives the coprime probability 1−1/q (degree zero is exactly one).
+
+More generally, with r≥2 independent extension stars the probability the observed common factor is exactly g_B is 1−q^(1−r), as long as d≥1. The residual gcd polynomial has mass q^(−rk)(1−q^(1−r)) at each specific monic polynomial of degree k<d, and mass q^(−rd) at each degree-d polynomial. The same count gives this by replacing the two divisibility tests by r tests. Thus four binary sibling charts recover the forced factor with probability 7/8, regardless of the size or structure of the parent. This is conditional on shared B and does not require knowing B or its Krylov dimension to compute the observed gcd.
 
 Thus the common overlap carries a deterministically forced factor and an exactly fluctuating residual. The marked Krylov annihilator, not the unmarked spectral marginal, controls the gluing. This is a finite-field chart model, not an absolute shtuka or a global positivity estimate.
 
