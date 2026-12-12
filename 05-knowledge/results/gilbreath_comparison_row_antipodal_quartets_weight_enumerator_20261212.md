@@ -10,7 +10,7 @@ Every relation among **distinct flags in this row** starts with whole antipodal 
 
 After removing Delta^k, a relation is a polynomial in S divisible by (1+S)^M. In the lower projection modulo (1+S)^h=1+S^h, coefficients cancel exactly in antipodal pairs. Factor out 1+S^h. The remaining polynomial has one monomial S^i per selected pair and must vanish modulo (1+S)^(M−h). For any such quartet, the two remaining terms force i≡j mod q'.
 
-For the full relation code, one must still distinguish equal vectors from general dependence in the shorter projection. Here the submask bound makes the shorter base shifts independent: if i mod q' were to contain a free high bit that generates a further dependency, the argument can be iterated. The exact reduction valid for all parameters is the following recursive one:
+For the full relation code, one must still distinguish equal vectors from general dependence in the shorter projection. Distinct shorter base shifts need not be independent. The exact reduction valid for all parameters is the following recursive one:
  
     First replace each antipodal pair by its low label i modulo q'.
     Sum the resulting coefficients by residue and require that shorter vector
