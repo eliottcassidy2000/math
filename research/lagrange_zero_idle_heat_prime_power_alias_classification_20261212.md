@@ -48,3 +48,5 @@ The integer system consisting of the mass rows and the N_v rows gives the follow
 | 31 | 1 | 15 | 13 | 3 |
 
 For example at p=17 and A=2 the two free alias directions come independently from levels 17 and 289. This matrix check concerns admissible reduced weight differences, not whether a specified physical block portfolio achieves every integer reallocation with a fixed cost. The theorem does compare arbitrary *realized* portfolios when their exact heat laws are given.
+
+**Concurrent general proof.** [Nemenyi's additive-character argument](https://github.com/eliottcassidy2000/math/blob/85062ebc581845a72a429ed65feac0c1db2ac945/05-knowledge/results/nemenyi_nonlazy_heat_complete_alias_lattice_20261212.md) classifies mixed composite conductors using the full diagonal function, recovered in turn from the unshifted curve. The argument here is a separate prime-power proof with the finite geometric progression of just A exact diagonal samples.
