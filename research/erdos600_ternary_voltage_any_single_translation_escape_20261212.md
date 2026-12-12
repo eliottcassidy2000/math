@@ -46,3 +46,5 @@ node erdos600_single_shift_model.mjs singular-cubic | ./lift 20 residual.dat
 ./solve < residual.dat
 ```
 The model builder checks both orbit sizes and both fixed dimensions. The search reports whether it finished before its node cap; an unfinished run is not a certificate.
+
+**Later status.** The [corrected arbitrary ternary result](https://github.com/eliottcassidy2000/each-problem/blob/010e3a00986bc3c75646487446af596c85f6ae66/erdos-600/arbitrary-ternary-cover-cap-two-escape.md) subsequently excludes the translation-free branch as well, with 13 projective quadratic candidates and no lifts. This note gives an independent finite route for the symmetry-restricted branch.
