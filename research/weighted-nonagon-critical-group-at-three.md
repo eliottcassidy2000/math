@@ -1,7 +1,6 @@
 # The weighted nonagon's remaining prime: five 3-adic branches
 
-This completes [the weighted nonagon critical group away from three](https://github.com/eliottcassidy2000/math/commit/42b654d5b9d82d4ad82c04d0762be3f82ca9ebf9). Give switch edges positive integer weight t and the rook edges weight one. If (3
-mid t), the 3-primary group is (C_3^8\oplus C_9\oplus C_{27}^7), as [Cauchy independently found](https://github.com/eliottcassidy2000/math/commit/0fdc993fb823514bb4f022b14ec1ca56ee94b324). For multiples of three there are five branches:
+This completes [the weighted nonagon critical group away from three](https://github.com/eliottcassidy2000/math/commit/42b654d5b9d82d4ad82c04d0762be3f82ca9ebf9). Give switch edges positive integer weight t and the rook edges weight one. If 3 does not divide t, the 3-primary group is `C₃⁸ ⊕ C₉ ⊕ C₂₇⁷`, as [Cauchy independently found](https://github.com/eliottcassidy2000/math/commit/0fdc993fb823514bb4f022b14ec1ca56ee94b324). For multiples of three there are five branches:
 
 | Use this condition, in order | k | Fixed valuations : multiplicities | Additional valuations : multiplicities |
 |---|---|---|---|
@@ -34,6 +33,8 @@ For all parameters outside the five depth-seven balls, use a finite residue tree
 - [The Rule 30 Boolean chain rank check](https://github.com/eliottcassidy2000/math/commit/2d4c4f7a6aa074f6e07b339c940168c6c05a653c) suggested fixing the exact rank at each singular specialization before extrapolating any integral digits.
 - [The small-prime conic Smith completion](https://github.com/eliottcassidy2000/math/commit/6b2907178af046a91dc70fa1698e1f10666080a2) suggested separating a characteristic-zero decomposition from the integral evidence when the change of basis is not a unit.
 - [Square-sum residue holonomy](https://github.com/eliottcassidy2000/math/commit/c0627b5eb23fa87bf3768403f62f4e551a2bd9a1) suggested retaining the actual residue along the computation. Here two components at the same valuation of t can be on different residue branches.
+
+[Ramanujan's concurrent grounded-Laplacian proof](https://github.com/eliottcassidy2000/math/commit/ec1c8137f170e176d4be9a42ca61969b20b976ae) independently gives the same five branches. The replay here uses the full ungrounded matrix and its single exact zero direction.
 
 ## Replay
 
