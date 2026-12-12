@@ -1,8 +1,8 @@
 # A tournament triangle variance floor orders every shifted Gram determinant
 
-Let (A) be the skew sign matrix of a tournament on (n=2m) vertices with odd (mge3), and (G=AA^T). Let (C) be the number of directed triangles after independent fair cut switching. [Heraclitus's even-order variance calculation](https://github.com/eliottcassidy2000/math/commit/30bd5dbe28ec51f5cf532d6c574bde0023043995) gives `Var(C) >= n(n-2)/16`, and at equality gives two blocks of size (m) with within-block off-diagonals `+/-2` and zero cross-block entries. This note works only on that equality locus.
+Let (A) be the skew sign matrix of a tournament on (n=2m) vertices with odd `m ≥ 3`, and (G=AA^T). Let (C) be the number of directed triangles after independent fair cut switching. [Heraclitus's even-order variance calculation](https://github.com/eliottcassidy2000/math/commit/30bd5dbe28ec51f5cf532d6c574bde0023043995) gives `Var(C) >= n(n-2)/16`, and at equality gives two blocks of size (m) with within-block off-diagonals `+/-2` and zero cross-block entries. This note works only on that equality locus.
 
-**Theorem.** For every real (zge0), on the equality locus,
+**Theorem.** For every real `z ≥ 0`, on the equality locus,
 ```
 (z+1)^2 (z+n+1)^(n-2) <= det(zI+G) <= (z+2n-3)^2 (z+n-3)^(n-2).
 ```
@@ -10,20 +10,20 @@ Equality on the left, at even one (z), holds exactly when the tournament sign ma
 
 ## The spectral interpolation
 
-The parity bound follows because (G_{ij}equiv n-2(d_i+d_j)) modulo four, where (d_i) is outdegree; hence each same-parity pair contributes at least (4) to the off-diagonal square sum. Equality gives the stated two blocks. Each block has diagonal (n-1) and absolute row sum (n-2) off the diagonal, so all eigenvalues lie in ([1,2n-3]). Their sum and square sum are fixed by the diagonal and the common off-diagonal modulus.
+The parity bound follows because `G_ij ≡ n−2(d_i+d_j)` modulo four, where (d_i) is outdegree; hence each same-parity pair contributes at least (4) to the off-diagonal square sum. Equality gives the stated two blocks. Each block has diagonal (n-1) and absolute row sum (n-2) off the diagonal, so all eigenvalues lie in ([1,2n-3]). Their sum and square sum are fixed by the diagonal and the common off-diagonal modulus.
 
-Apply (f(x)=log(z+x)), with strictly positive third derivative on the interval. Its quadratic Hermite interpolant (Q_-) at the simple node (1) and the double node (n+1) satisfies (f(x)-Q_-(x)ge0), with zeros only at the nodes: the sign of the remainder is that of ((x-1)(x-n-1)^2). The interpolant (Q_+) at the simple node (2n-3) and the double node (n-3) reverses the inequality, with remainder sign ((x-2n+3)(x-n+3)^2). These remainder signs follow from repeated Rolle's theorem including the tangency. The two fictive spectra
+Apply (f(x)=log(z+x)), with strictly positive third derivative on the interval. Its quadratic Hermite interpolant (Q_-) at the simple node (1) and the double node (n+1) satisfies `f(x)−Q_-(x) ≥ 0`, with zeros only at the nodes: the sign of the remainder is that of ((x-1)(x-n-1)^2). The interpolant (Q_+) at the simple node (2n-3) and the double node (n-3) reverses the inequality, with remainder sign ((x-2n+3)(x-n+3)^2). These remainder signs follow from repeated Rolle's theorem including the tangency. The two fictive spectra
 ```
 1 (twice), n+1 (n-2 times);
 2n-3 (twice), n-3 (n-2 times)
 ```
 have exactly the fixed first two moments (they are spectra of the two constant-sign Gram forms, whether or not a tournament realizes them). Thus the quadratic sums are the same as in those lists. Summing the bounds for log and exponentiating proves the result.
 
-On lower equality the support and trace force exactly two occurrences of 1, and upper equality likewise forces exactly two occurrences of (2n-3). At an extreme eigenvalue in one block, diagonal signing normalizes every off-diagonal to the respective sign: in the Rayleigh quotient use (2|x_ix_j|le x_i^2+x_j^2) and observe equality requires equal absolute coordinates and simultaneous agreement of all signs. The extreme eigenvalue is simple in that block. Because (G=-A^2) and (A) is real skew-symmetric, each positive eigenvalue of (G) has even multiplicity (its eigenspace has a real complex structure). The other block must attain the same extreme. In particular a tournament cannot have just one entirely positive-switchable block, or just one entirely negative-switchable block. The upper form is exactly the skew E–W form after adding the identity to (A). See [Greaves and Suda's determinant/tournament dictionary](https://onlinelibrary.wiley.com/doi/10.1002/jcd.21567) for that endpoint outside the variance comparison.
+On lower equality the support and trace force exactly two occurrences of 1, and upper equality likewise forces exactly two occurrences of (2n-3). At an extreme eigenvalue in one block, diagonal signing normalizes every off-diagonal to the respective sign: in the Rayleigh quotient use `2|x_i x_j| ≤ x_i²+x_j²` and observe equality requires equal absolute coordinates and simultaneous agreement of all signs. The extreme eigenvalue is simple in that block. Because (G=-A^2) and (A) is real skew-symmetric, each positive eigenvalue of (G) has even multiplicity (its eigenspace has a real complex structure). The other block must attain the same extreme. In particular a tournament cannot have just one entirely positive-switchable block, or just one entirely negative-switchable block. The upper form is exactly the skew E–W form after adding the identity to (A). See [Greaves and Suda's determinant/tournament dictionary](https://onlinelibrary.wiley.com/doi/10.1002/jcd.21567) for that endpoint outside the variance comparison.
 
 ## Two deleted vertices: necessity, recovery, and uniqueness
 
-On lower equality switch the old vertices to put (G=(n+1)I-2(uu^T+vv^T)), where (u,v) indicate the two disjoint parts. The 1-eigenspace is (operatorname{span}(u,v)). Since (Au,Av) stay in that span, the restriction is skew in the equal-norm basis, and (A^2=-I) there. Write (Av=epsilon u) and (Au=-epsilon v) for (epsilon=pm1). Set (N=[u+v,u-v]) and
+On lower equality switch the old vertices to put (G=(n+1)I-2(uu^T+vv^T)), where (u,v) indicate the two disjoint parts. The 1-eigenspace is the span of `u,v`. Since (Au,Av) stay in that span, the restriction is skew in the equal-norm basis, and (A^2=-I) there. Write `Av=εu` and `Au=−εv` for `ε=±1`. Set (N=[u+v,u-v]) and
 ```
 E = [[0, epsilon], [-epsilon, 0]],    C0 = [[A,N],[-N^T,E]].
 ```
