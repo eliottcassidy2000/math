@@ -50,3 +50,24 @@ The all-deletion-pattern growth before imposing either safety test is 3 per reta
 All four forbidden triples do occur in genuine consecutive prime quadruples, even if the corresponding local mergers individually require at most two omissions. Examples are respectively (1151,1153,1163,1171), (401,409,419,421), (277,281,283,293), (181,191,193,197). Enumerating those quadruples is finite and not used in the infinite theorem. In particular one cannot prove the prime conjecture just by banning creation of these four local defects. The next useful target is to control which such defects, together with the higher ones born from longer runs, can persist to a boundary-relevant cone. The four-word list separates exact defect creation at this truncation from subsequent integer propagation.
 
 Replay: enumerate both starting phases and the three permitted emissions at each of three steps for the forbidden lists; generate the given proper-prefix automata. Their polynomials can be checked by traces: c_0=1 and k c_k=-∑_(j=1)^k c_(k-j) tr(A^j). A sieve through 1171 suffices for the examples.
+
+## Independent overlap and a strictly larger third-row certificate
+
+[Lagrange independently obtained the same four motifs and the same nonzero spectrum in an 18-state transfer](https://github.com/eliottcassidy2000/math/commit/1906b55c94f519c0e1f971c2f7ed82432f74e5cc). The prefix automaton here removes eight states and can also be used at the next depth.
+
+If the first post-11 gap is a half-gap 1 or 3 (rather than 4), then the first value of D³b is 1. The prefix values through D³ are therefore 1,0,1,1. A ternary *third* row then gives the same all-depth safety by the marked maximum principle. To characterize this third-row contraction, enumerate the 81 legal width-four words from each wheel phase. The forbidden words, and only those, are:
+
+```
+1215 1512 1543 1545 3451 4515
+2151 3215 5121 5123 5154 5451
+```
+
+These are equivalently the adjacent row-two pairs 03/30 (the second row is always in [0,3]). The unique non-wheel window at the starting end is (1,1,2,a), and its apex is the specified 1 when a is 1 or 3. In particular the valid infinite half-gap word (1,1,2,1,2,4,5,1,3,3,...) starts D² with (1,0,0,1,1,3,2,2,0,...) but D³ with (1,0,1,0,2,1,0,2,0,...). Its lone higher mark is real and the next step eliminates it. This case escapes the two-row certificate and is certified by the third-row one.
+
+The same proper-prefix construction now has 26 states, two transient empties and one strongly connected component of 24 states. This is directly checked with forward and backward reachability from (phase 0, suffix 3), which has a self-loop and can be entered by choosing a first additional half-gap 3. Enforcing the allowed first half-gap does not change the exponential growth rate. Exact trace recursion gives the characteristic polynomial λ⁶ times the degree-20 polynomial whose coefficients, in descending order, are:
+
+```
+1,-2,-3,0,2,6,5,2,-8,-4,-3,-6,2,6,2,2,2,-2,0,0,-1
+```
+
+The Perron root is approximately 2.85134077, so this third certificate strictly improves the growth rate again. Computing local languages at higher contraction depths does not by itself handle prime gaps larger than 5, and it does not make contraction at a fixed depth a proved requirement for boundary safety.
