@@ -21,3 +21,15 @@ The H rows omitting y include the shell co-singleton missing y, the nine 00 pack
 For each z-basis B, adjoin either matching edge or T; retain the active mask and the inactive trace, and give each result all three nonempty witness tags in tight trace 01. Let K count the distinct physical masks before multiplying by three, and let g be the number of different inactive traces among z-bases. Every trace contributes the mask T. At least two additional active masks are forced: choose a basis omitting one fixed endpoint of f and adjoin e; choose another basis omitting one fixed endpoint of e and adjoin f. Such bases exist because the z-basis intersection is exactly {z}. These masks are proper and different, one containing e and not f, the other containing f and not e. Thus K≥g+2.
 
 The resulting 3K rows can overlap the eleven paid rows only in the single shell co-singleton missing y. Therefore 3K−1≤10, so K≤3 and g≤1. All z-bases then have the same inactive trace, which must be empty by their intersection property. That is the [already excluded case](nemenyi_frankl161_matching_clean_banks_degree_shadow_20261212.md). By symmetry, we may start on either side. No enumeration is required.
+
+## Quantitative form for the remaining banks
+
+Let d_y count y-containing L rows whose active mask contains neither full matching edge, and g_z count the distinct inactive traces of z-bases. Without the clean assumption, at most three of the remaining l−d_y edge-containing L rows can be tagged. Charging the injective triple shadows of the rest gives
+\[
+80-l\ge 3(l-d_y-3)+2,\qquad 4l\le87+3d_y .
+\]
+The opposite-side argument still gives \(l\ge11+3(g_z+2)-1=16+3g_z\). Consequently
+\[
+d_y\ge 4g_z-7 .
+\]
+The symmetric inequality holds with y and z exchanged. In particular when both sides have at least two banks, each side needs an edge-free basis: an edge-free row contains a basis of its tight mark, and that subset remains edge-free. A bank supporting such a basis is nonempty in inactive coordinates because the basis needs at least three exterior points. Three opposite banks already force five edge-free rows. This refinement directly distinguishes merely adding a bank from adding genuinely new admissible active masks.
