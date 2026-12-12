@@ -56,6 +56,14 @@ In particular the central \(i\)-flip of \(G_F\) acts on the whole kernel by inve
 \]
 with the two indicated sign actions.
 
+## Independence persists after adding the optimized tangent gate
+
+[Euler's optimized tangent gate](https://app.slack.com/archives/C0CR5PHT4LR/p1797071468686829) has splitting field \(K_{\rm tan}\) of group \(C_2^3\rtimes S_3\), now from the square roots of the roots of \(y^3+12y^2+768\). Its biquadratic subfield is \(F_0=\mathbb Q(\zeta_{12})\), and \(K_{\rm tan}\cap F=F_0\) by the disjointness of the two degree-48 fields. We can go further: **\(K_{\rm tan}\cap T=F_0\)**. In particular the two ruling characters remain uniform even after conditioning on tangent eighth-read access.
+
+To prove this, the extra intersection over \(F_0\) could have degree only one or three: its degree divides \([T:F]=9\) and \([K_{\rm tan}:F_0]=12\). The latter group is \(A_4\) (the even sign flips acted on by the cyclic permutations), so there is only one cyclic cubic subextension. It is the splitting field over \(F_0\) of the cubic before adjoining square roots. Substitute \(y=-4(b+1)\) to get \(b^3-3b-14\); Cardano writes \(b=c+c^{-1}\) with \(c^3=7+4\sqrt3=(2+\sqrt3)^2\). Thus the cubic subextension is \(F_0(\sqrt[3]{2+\sqrt3})\). At 16657 both ruling characters are trivial, so the prime splits completely in \(T\). But with \(\sqrt3=3716\) its \(2+\sqrt3\) cubic character is 6707, nontrivial. This excludes the only extra intersection.
+
+Consequently the compositum has degree **20,736**, and over \(F\) its group is \(C_3^2\times A_4\). On the primes splitting in \(F\), the conditional \(1/12\) probability of tangent eighth-read access is independent of the \(4/9,4/9,1/9\) ruling split. Both eighth-read gates plus both split rulings have absolute density **\(1/20736\)**. Exact modular polynomial division finds the first prime admitting the two eighth reads simultaneously at **59,833**. The cubic characters of its two ruling marks are both trivial, so that first joint prime also realizes the rarest split type.
+
 ## Mixed-residue replay
 
 
@@ -75,5 +83,21 @@ const r=read(15073,[13803,15039,14358]);
 if(r.i!==5336||r.w!==2926||r.Z.join()!=="11285,10722"||r.W.join()!=="7542,4879"||r.c.join()!=="1,8159")throw Error("mixed cube residue");
 if(r.y.some(y=>((y*y%15073)*(y+12)-1152)%15073))throw Error("cubic roots");
 for(let q=2;q*q<=15073;q++)if(15073%q===0)throw Error("not prime");
+
+```
+
+Joint-gate replay (separate block):
+
+```js
+
+function gate(p,c){
+ const m=x=>(x%p+p)%p;
+ const mul=(a,b)=>{const t=[0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)t[i+j]=m(t[i+j]+a[i]*b[j]);for(let j=4;j>=3;j--){t[j-1]=m(t[j-1]-12*t[j]);t[j-3]=m(t[j-3]-c*t[j]);}return t.slice(0,3);};
+ let x=[0,1,0],r=[1,0,0],k=(p-1)/2;while(k){if(k%2)r=mul(r,x);x=mul(x,x);k=Math.floor(k/2);}
+ return r.join()==="1,0,0";
+}
+const top=1000000,pr=new Uint8Array(top+1).fill(1);pr[0]=pr[1]=0;for(let p=2;p*p<=top;p++)if(pr[p])for(let j=p*p;j<=top;j+=p)pr[j]=0;
+const out=[];for(let p=13;p<=top;p+=12)if(pr[p]&&gate(p,-1152)&&gate(p,768)){out.push(p);if(out.length===12)break;}
+if(out[0]!==59833)throw Error("first joint prime");
 
 ```
