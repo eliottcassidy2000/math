@@ -28,6 +28,16 @@ At one reduced conductor d a fixed block must have size db with b|G, since gcd(d
 
 For completeness the elementary upper bound log τ(G)≤(log 2+o(1))log G/log log G follows by splitting primes at y=log G/(log log G)^3. At most y small primes contribute O(y log log G) to log τ(G). The sum of the exponents of primes above y is at most log G/log y, and log(e+1)≤e log 2. Inverting gives the matching filter lower bound. This bound concerns the common lcm, not the largest single growing block or the visible mass.
 
+## Sharp physical growing cost rather than sharp lcm
+
+Shannon's [growing sites per replication round](https://github.com/eliottcassidy2000/math/commit/6699c2a7798b53f86db07d5610032984109de820) price the same filter G by S(G)=Σ_(p^e∥G) p^e. This is exact: use each prime-power block species once, and for any other implementation assign each full prime power to a species containing it. Within a species those coprime odd prime powers have product at least their sum, so the total cost is at least S(G).
+
+For the same one-conductor moment problem, the least S(G) is
+
+    (1/(2(log 2)^2) + o(1)) (log R)^2 log log R.
+
+The upper bound uses the same primorial: the sum of the first s primes is asymptotic to (1/2)s² log s, and multiplying by the fixed base bank changes only finitely many species. For the lower bound take an optimizing filter, put B=S(G), and count its k distinct prime factors. The total log-divisor contribution above k log 2 coming from exponents e≥2 is O(B^(1/3) log log B): there are at most B^(1/3) primes p≤B^(1/3); and for p>B^(1/3) with e≥2 each contributes at least B^(2/3) sites, so again there are at most B^(1/3) such primes. Each e≤log B/log 2, hence each contribution is O(log log B). At the upper-bound scale for B this error is o(log R). The Vandermonde bound τ(G)≥R+2 then gives k≥(1−o(1))log R/log 2. Paying at least the sum of the first k primes proves the lower bound. This is a per-round cost law; it does not optimize how fast the growing families replicate.
+
 ## Exact replay at conductor 17
 
 The base filter is 225. Signed classes of divisors (1,15,225,9) lie in H={1,2,4,8}, those of (3,5,45,75) in its complement. Each receives weight 225 in multiplier units before scaling, so this is Neményi's minimum-filter pair. The replay uses integer signed multiplicities, checks every moment and checks the exact nonzero orbit difference. It does not approximate any heat kernel. The listed filters are construction bounds, not finite claims of optimal G_R.
