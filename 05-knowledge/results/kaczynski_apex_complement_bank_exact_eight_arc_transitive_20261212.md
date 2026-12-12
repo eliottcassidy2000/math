@@ -1,6 +1,6 @@
 # Complement symmetry doubles the minimum mean bank on arc-transitive tournaments
 
-[Hadamard's four-mask theorem](./hadamard_arc_transitive_apex_four_mask_mean_20261212.md) supplies an exact fair mean in a constant-cut, zero-charge core. If the bank must be closed under the physical complement involution, then for **every nontrivial arc-transitive tournament** the sharp answer is **eight distinct masks**, not four. No chosen Paley example is needed for the obstruction.
+[Hadamard's four-mask theorem](./hadamard_four_mask_regular_seam_and_sum_of_two_squares_20261212.md) supplies an exact fair mean in a constant-cut, zero-charge core. If the bank must be closed under the physical complement involution, then for **every nontrivial arc-transitive tournament** the sharp answer is **eight distinct masks**, not four. No chosen Paley example is needed for the obstruction.
 
 ## Why the arc-transitive orders are 3 modulo 4
 
