@@ -1,0 +1,9 @@
+# Exactly how many marked views recover an unmarked trace clock?
+
+The [unmarked reconstruction](./hadamard_higher_trace_contact_unmarked_geometry_20261212.md) restores all semilinear symmetries of an affine q-space of dimension n≥2. The number of individually marked graph vertices needed to force the identity is exactly n if q is prime and n+1 if q is a proper prime power. This is still the minimum when markers may be selected on either bank.
+
+**Sufficiency.** Mark n basis points, not just their projective classes. The residual group is prime-field Frobenius, of order e for q=p^e. If e>1, mark one more point a·e_1 where a generates F_q over F_p. No nonidentity field automorphism fixes a. Fixing even one vertex prevents swapping the two banks of a connected bipartite graph.
+
+**Necessity.** Fixing a hyperplane avoiding 0 is equivalent to fixing its normalized normal y in y(x)=1. Suppose m points and r normals are marked, both numbers positive, with m+r≤n. Let U span the marked points and W be the intersection of the kernels of the marked normals. Choose nonzero φ in the annihilator of U, and nonzero u∈W. The map x→x+cφ(x)u fixes all the marked points and normals. It is nonidentity for c≠0 and invertible whenever 1+cφ(u)≠0, so a nonzero admissible c exists over q≥3. Thus no mixed selection with at most n marks works. If all marks are points (or all normals, dually), fewer than n independent marks leave a nonidentity linear map by the same rank-one argument. Exactly n independent marks still leave the entire field automorphism group, in the basis set by the marks.
+
+For q=9,n=2, two independent points remove the linear freedom but leave F_9 conjugation; a generating coordinate on a third point kills it. In dimension three this is three basis views and, only for an extension field, one additional field reader. It counts the information needed to identify the graph's geometry, not the extra directional information of a tournament.
