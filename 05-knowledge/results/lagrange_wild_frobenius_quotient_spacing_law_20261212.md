@@ -60,3 +60,18 @@ for(let d=1;d<=5;d++)for(let e=1;e<=6;e++){
 }
 console.log(checks+" exponent vectors checked");
 ```
+
+
+## Two whole quotients at depth three: a sharp joint index
+
+The single-quotient estimate was also obtained independently by [Hardy](https://github.com/eliottcassidy2000/math/commit/7fbdad2cab77bc7bc71ae0c5763d1e3452288b9d). The compressed flags give a distinct joint consequence. Suppose δ≥2. Asking for a surjection to two copies of A/π³ with the **same** marked right action λ costs length at least 6δ. If there are six mutually minimally separated branches, this is sharp. This is a surjection onto the direct sum, not two maps that may reuse one direction.
+
+To prove it, if the compressed flag has s≥4 groups, the four starts already cost δ(0+1+2+3)=6δ. With s<3 even a single quotient is impossible. More generally, if the compressed flag has exactly s=n groups, the number of cyclic Smith factors of R−λ of exponent at least n is at most the size of **every** group, as follows.
+
+Write V=D_c⁻¹ U D_c. Its reduction modulo π is block lower bidiagonal in the group decomposition. For a block above the diagonal use a_i<a_j and b_j−b_i≤a_j−a_i; the entry bound is then at least δ−1>0. For a block at least two steps below the diagonal, the bound is at least b_i−b_j−1≥1. Since V has unit determinant, its diagonal blocks are all invertible modulo π. In the reduction of
+```
+π^n (R−λ)_L⁻¹ = π^(n−1) D_b⁻¹ V⁻¹ D_b
+```
+the only potentially nonzero block is from the first group to the last. The displayed integral matrix has mod-π rank equal to the number of Smith exponents of (R−λ)_L equal to n, because none is larger. The surviving block is the last-first block of V⁻¹ mod π. The inverse of a block lower bidiagonal matrix gives it as a product of the consecutive lower blocks and inverse diagonal blocks. Its rank is bounded by every intervening block size. At n=3 a joint two-copy quotient therefore requires two entries in each group, costing at least 2δ+4δ=6δ. For equality, put the three-point evaluation lattices on two disjoint triples and leave all other branches normalized. The Vandermonde construction gives both full quotients and total length 6δ. In particular this applies to equidistant wild cyclic fields of prime degree p≥7.
+
+For general n and s>n the number of long directions is not determined by the first-to-last product alone. The multiplicity and full-tree refinements are separate problems.
