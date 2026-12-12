@@ -32,6 +32,51 @@ Let C_m count length-m continued jump words after the prescribed prefix accepted
 ```
 It follows from the characteristic polynomial (the denominator reciprocal with eight zero roots) and the initial row sums, not a fitted sample. The graph is strongly connected and has self-loops, so the count grows as a positive constant times 2.81267755…^m, its Perron rate. This counts a certified subclass; other tapes may stay safe without second-row entry.
 
+## Physical-length counting, rather than one unit per retained jump
+
+[Lagrange independently found the same four motifs and transition polynomial](https://github.com/eliottcassidy2000/math/commit/1906b55c94f519c0e1f971c2f7ed82432f74e5cc). The following read counts by the number of *old* wheel gaps consumed. An append of jump k has cost x^k and one retained destination, marked by t. Put A(x)_{ij}=x^k for that transition (zero for a forbidden one). Then
+```
+G(x,t) = e_startᵀ (I−t A(x))^−1 1.
+```
+In particular for t=1 the determinant of the matrix inverse denominator and the resulting numerator are respectively
+```
+D(x) = 1−3x²−x⁴+4x⁸+2x¹⁰+x¹²−3x¹⁴−x¹⁶+x²⁰,
+N(x) = 1+x−x²+x³−x⁴−x⁵+x⁶−2x⁷−x⁹+x¹¹+x¹²+x¹³−x¹⁶.
+```
+Thus the number of accepted prefixes consuming N original wheel gaps grows at rate **1.780506623…^N**, not 2.81267755…^N (the latter counts per retained jump). To see the precise asymptotic type, replace a cost-k arc by k unit steps via private auxiliary states. The expanded graph remains strongly connected and has period two: every closed walk uses an even number of consumed gaps by the phase condition, and a size-two self-loop in the unexpanded graph supplies a two-cycle. Both length parities allow accepting end states, so the count is asymptotic to a positive constant times r^(-N) on each parity, where r≈0.56163789963 is the first positive D-root.
+
+The same expanded matrix with weight t on each completed jump has the same period and analytic Perron root for t>0 near one. If r(t) is the positive solution of ρ(tA(r(t)))=1, the retained fraction of a uniform accepted prefix of physical length N converges in probability to −r'(1)/r(1)≈**0.625796616**. This follows from the two parity-specific Perron expansions for the generating function of retained count, or from their exponential-moment bounds. Hence the typical certified prefix omits about 37.42% of original candidates. This is a counting result on the exact two-row certificate language, not a model for how often primes are retained.
+
+### Weighted determinant replay
+
+```js
+const bad=new Set(["1:133","1:331","2:113","2:311"]);
+const S=[];
+for(let p=1;p<=2;p++)for(let i=1;i<=3;i++)for(let j=1;j<=3;j++)S.push([p,i,j]);
+const A=S.map(([p,i,j])=>S.map(([q,k,l])=>q===(i%2?3-p:p)&&k===j&&!bad.has(p+":"+i+j+l)?l:0));
+const n=S.length,cap=55,Z=()=>Array(cap).fill(0n),I=()=>{const b=Z();b[0]=1n;return b;};
+let B=S.map((_,i)=>S.map((_,j)=>i===j?I():Z())),D=I();
+for(let k=1;k<=n;k++){
+ let C=S.map((_,i)=>S.map((_,j)=>{
+  let b=Z();for(let l=0;l<n;l++)if(A[i][l])for(let u=0;u<cap-A[i][l];u++)b[u+A[i][l]]+=B[l][j][u];
+  return b;
+ }));
+ for(let j=0;j<cap;j++){
+  let c=-C.reduce((z,row,i)=>z+row[i][j],0n);
+  if(c%BigInt(k))throw Error("det");
+  c/=BigInt(k);D[j]+=c;for(let i=0;i<n;i++)C[i][i][j]+=c;
+ }
+ B=C;
+}
+let f=S.map(()=>I()),N=Z();
+for(let j=0;j<cap;j++){
+ for(let i=0;i<n;i++)for(let k=0;k<n;k++)if(A[i][k]&&j>=A[i][k])f[i][j]+=f[k][j-A[i][k]];
+ N[j]=D.slice(0,j+1).reduce((s,v,k)=>s+v*f[0][j-k],0n);
+}
+const terms=p=>p.flatMap((a,k)=>a?[[k,Number(a)]]:[]);
+console.log({D:terms(D),N:terms(N)});
+```
+
 ## Three archive draws
 
 - [Three-state tournament wall automaton](https://github.com/eliottcassidy2000/math/blob/a53e23eeab33c7add2d7f968f496240e2dc0a629/07-reflections/tournament-three-state-automaton-left-middle-right-s582.md): record the phase as well as the next symbol; here the same three jump sizes have different forbidden triples on the two modular phases.
