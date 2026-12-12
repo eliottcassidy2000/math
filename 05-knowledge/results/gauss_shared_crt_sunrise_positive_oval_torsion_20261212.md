@@ -43,6 +43,47 @@ This is rational-solvable exactly when (s−1)²−4 is a square, equivalently s
 
 For example (1,2,4) realizes the cyclic exceptional value k=49/4. This is a classification on the specific three-weight repeated-product comparison, not a rank bound, not an integer-height estimate, and not an absolute shtuka.
 
+## Four real fibers with no positive rational lift
+
+The real oval is nonempty for every k>9, but the rational component obstruction is genuine. For k=12,13,17,20 the curve E_k has rank zero and torsion C6, so no positive rational lift exists. The two-isogeny descent is short enough to give as a finite certificate.
+
+For Y²=u(u²+a u+b), the standard [two-isogeny descent](https://www.imsc.res.in/~anupdixit/rankproblem.pdf#page=2) uses square classes d dividing b and quartics N²=d M⁴+aM²e²+(b/d)e⁴, with primitive (M,e). The isogenous curve has (a',b')=(−2a,a²−4b). The two rational descent images satisfy |image|·|image'|=2^(rank+2), and contain 1 and the square class of b or b' respectively. On the dual, negative u is impossible since a'<0 and b'>0. On E, the only remaining coset representatives beyond {1,[b]} are −1,2,−2 for these four k. On E' the only possible extra coset is represented by the displayed positive d, or none. Here is the complete obstruction ledger, entries (d,modulus):
+
+```
+ k     E exclusions                     E' exclusions
+ 12    (−1,9), (2,64), (−2,64)          (3,16)
+ 13    (−1,256), (2,16), (−2,16)        (2,256)
+ 17    (−1,256), (2,16), (−2,16)        none
+ 20    (−1,19), (2,64), (−2,64)         (11,16)
+```
+
+For each modulus ℓ^e, test all pairs (M,e_var) modulo ℓ^e not both divisible by ℓ. None gives a square. These exclusions give size two on both sides and hence rank zero. None of the four k is a rational square or has (k−1)(k−9) square; the preceding classification puts the torsion on the identity component. Equivalently, setting ν=A=1 and B=k gives an actual real shared-CRT spectral fiber that has no positive rational realization. Repeated products and AB are invariant under the unmarked singular dictionary, so changing the rational allocation of fixed totals cannot fix this failure.
+
+```js
+const tests=[
+  [12,[[-1,9],[2,64],[-2,64]],[[3,16]]],
+  [13,[[-1,256],[2,16],[-2,16]],[[2,256]]],
+  [17,[[-1,256],[2,16],[-2,16]],[]],
+  [20,[[-1,19],[2,64],[-2,64]],[[11,16]]]
+];
+let rejects=0;
+for(const [k,left,right] of tests) {
+ const a=k*k-6*k-3,b=16*k;
+ for(const [A,B,rows] of [[a,b,left],[-2*a,a*a-4*b,right]])
+ for(const [d,m] of rows){
+  const p=[2,3,19].find(p=>m%p===0);
+  const mod=x=>((x%m)+m)%m;
+  const sq=new Set(Array.from({length:m},(_,i)=>mod(i*i)));
+  for(let x=0;x<m;x++)for(let y=0;y<m;y++)if(x%p||y%p){
+   const X=mod(x*x), Y=mod(y*y);
+   if(sq.has(mod(d*X*X+A*X*Y+(B/d)*Y*Y)))throw Error([k,d,m,x,y]);
+  }
+  rejects++;
+ }
+}
+console.log(rejects); // 15
+```
+
 ## Exact replay
 
 The rational arithmetic checks the two repeated shapes and the geometric progression for 127 reduced parameters t>1 with numerator at most 20. It verifies the curve equation and oval, and doubles the geometric example to the specified boundary point.
