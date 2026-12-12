@@ -6,7 +6,7 @@ Fix a prime p, set q=p-1, and write j=sum j_i p^i, u=sum u_i p^i in base p. For 
 
     W_r(j)=sum_(i>=r) j_i q^(i-r).
 
-The minimum Pascal carrier modulo p² containing ranks 0 and j consists of **exactly** those ranks u for which W_r(u)<=W_r(j) for every r. Here the scalar weights are fixed: between any retained i<=j the entry is binomial(j,i)t^(j-i). For several prescribed ranks, take the union of their lower sets in this order. This is the whole forced set, not only its size. It can be tested in one pass over the high-to-low digits, keeping the weighted suffix surplus. A single comparison of the full weighted sum is insufficient unless the upper row has just one nonzero digit at the top. At p=3, for example, ranks 2 and 3 have equal full weight but rank 2 can be reached from 3, not conversely.
+The minimum Pascal carrier modulo p² containing ranks 0 and j consists of **exactly** those ranks u for which W_r(u)<=W_r(j) for every r. Here the scalar weights are fixed: between any retained i<=j the entry is binomial(j,i)t^(j-i). For several prescribed ranks, take the union of their lower sets in this order. This is the whole forced set, not only its size. It can be tested in one pass over the high-to-low digits, keeping the weighted suffix surplus. A single comparison of the full weighted sum is insufficient in general; for a prime-power upper rank it suffices. At p=3, for example, ranks 2 and 3 have equal full weight but rank 2 can be reached from 3, not conversely.
 
 ## Why closure is necessary and sufficient
 
