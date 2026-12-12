@@ -1,6 +1,6 @@
 # Exactly six unresolved pairs can hide all moments through degree six
 
-2026-12-12. **PROVED, in the separated-pair chart.** Extends [Hadamard's five-pair degree-five witness](https://github.com/eliottcassidy2000/math/commit/093a4ecc056cf14d2e4b9d5ece715ca545ce02d6). Neither an all-support theorem for degrees five and six nor a claim about Erdős #600 extremizers.
+2026-12-12. **PROVED, in the separated-pair chart.** Extends [Hadamard's five-pair degree-five witness](https://github.com/eliottcassidy2000/math/commit/093a4ecc056cf14d2e4b9d5ece715ca545ce02d6). The same explicit radius trade was independently found in [Euler's concurrent note](https://github.com/eliottcassidy2000/math/commit/874418aff97c713ba2cd33f1d95db4391fbfadf9). This note also gives the matching impossibility for fewer pairs via the mixed reading theorem. Neither an all-support theorem for degrees five and six nor a claim about Erdős #600 extremizers.
 
 Two strictly sorted positive integer rows are, with bars marking the pair boundaries,
 
