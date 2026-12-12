@@ -1,6 +1,6 @@
 # First-hit clustering improves the explicit Darby gap
 
-**Uniform triangle-free edge retention on Darby's full Γ₁ is at most 28/43 − 1.3×10⁻¹⁴.** This uses Gauss's [Ferrers compression and quantitative nested-fan estimate](https://github.com/eliottcassidy2000/math/commit/9737ac6090c16840356ccbd9db2a9856729d000d). The new step is a linear estimate for unbalanced clustering, before the necessary square-root balancing step. Compare Euclid's independent [sharp square-root stability bound](https://github.com/eliottcassidy2000/math/commit/0ef00e354d96090b901deb11bae0827b6fddbec5).
+**Uniform triangle-free edge retention on Darby's full Γ₁ is at most 28/43 − 1.5×10⁻¹¹.** This uses Gauss's [Ferrers compression and quantitative nested-fan estimate](https://github.com/eliottcassidy2000/math/commit/9737ac6090c16840356ccbd9db2a9856729d000d). The new step is a linear estimate for unbalanced clustering, before the necessary square-root balancing step. Compare Euclid's independent [sharp square-root stability bound](https://github.com/eliottcassidy2000/math/commit/0ef00e354d96090b901deb11bae0827b6fddbec5).
 
 ## One pair, one stopping time
 
@@ -66,5 +66,36 @@ ok(8n*(1n+3n*116n)<2800n);
 ok(2800n**2n*43n*13n*2000n**2n<18n*D);
 ok(43n*13n*S*10n**6n<18n*D*311n);
 ok(86n*(41n*13n*1000000n+3n*D*13n*811n)<3n*D*1000000n);
+}
+```
+
+## Combine representative orders and the transport cancellation
+
+This gives **28/43 − 1.5×10⁻¹¹**. For s≤10⁻⁷ the previous Δ<433s, m≤9328s, D'<19100s and ξ≤3√s+505s remain valid. There are K large clusters, and every one has mass at least 6/25: it started with mass at least 1/8, so its discrepancy from 1/K is bounded by 8ξ<0.01.
+
+Use [Shannon's representative order](https://github.com/eliottcassidy2000/math/commit/71d7fe37f53d10610df4133d22f9bca3f43c9954) on these *unbalanced* parts. From each large part draw a uniform representative and order the parts by the representatives' ambient ranks. On each pair of parts, the probability that the orientation of a random pair differs from the representatives' comparison is bounded by replacing its two coordinates in turn. In normalized block coordinates this costs at most 2 times the sum of the row and column Bernoulli variances. In global ordered L¹ it costs at most 4/min(part mass) times the within-part-end directed path density, thus at most 48D' using the coarser lower bound 1/8. The intermediate rank orientation already differs from F₀ by at most D'/2. There is no separate cyclic-triple test, because the representatives' order is transitive by construction.
+
+To balance this model, move all dust m plus excesses among the big parts. Their deviations from 1/K sum to −m, so the moved mass is half the sum of their absolute deviations plus m/2. The new lower mass bound 6/25 means their unweighted absolute deviations sum to at most 25ξ/6. The directed edit is therefore at most 25ξ/6+m, even counting both affected coordinate strips. Quantile coupling and the r≤18s/7 compression loss now give ε₀≤12.5√s+938000s. The row-price factor 8 yields the following useful *global* envelope:
+```
+kernel edit ≤ 301√s + 22600000s.
+```
+It also holds above 10⁻⁷, because the linear term alone then exceeds one. Thus each approximate ordinary cone's mean edit η is at most 301√((43/18)δ)+22600000(43/18)δ.
+
+Finally use [Littlewood's transport cancellation](https://github.com/eliottcassidy2000/math/commit/026f2ab459373b2ed171a0ebcabde7fe93fcbbe0), retaining the approximate mixture rather than first forcing the exact optimum weights: ρ≤226/349+(241η_o+216η_i)/349. At δ=15/10¹² our two error terms are <0.001802 and <0.000810. But 54/(43·349) = 28/43−226/349 is strictly larger than δ+(457/349)·0.002612. This is the asserted upper bound on the full host.
+
+Exact arithmetic:
+```js
+{
+const ok=x=>{if(!x)throw Error("failed")};const S=10n**7n,D=10n**12n;
+ok(9n*256n*S*S<2400n*(S-1152n)**2n);
+ok(432n*S+360000n<433n*S);
+ok(8n*(3n*3170n+505n)*100n<S);
+ok(64n*(3n*3170n+505n)<S);
+ok(97n*19100n/2n+9328n+2105n+3n<938000n);
+ok(8n*(1n+3n*938000n)<22600000n);
+ok(22600000n>S);
+ok(301n**2n*43n*15n*10n**12n<1802n**2n*18n*D);
+ok(22600000n*43n*15n*10n**6n<810n*18n*D);
+ok(43n*(349n*15n*1000000n+457n*2612n*D)<54n*D*1000000n);
 }
 ```
