@@ -24,6 +24,36 @@ For any prime q>=5 take m=5q and label S by {0,1,2,3,4} x F_q. The graphs of all
 
 For m=5^d, take the labels to be all points of F_5^d and use **every** affine line as a five-set. Two distinct points determine exactly one such line, so this exhausts the available pair addresses with no overlap. The same construction carries exactly binom(m,2)/10 = m(m-1)/20 distinct assigned phase bits using at most binom(m,2) probes, with independent ten-pair local decoding on each line. This is the maximum possible number of five-sets for this particular pair-disjoint five-set construction, by counting the ten pairs reserved for each local decoder. No optimality over arbitrary codes is claimed.
 
+## Sharp small-board check for one sign per pair
+
+The exact zero-error condition for this restricted model is that every nonempty union of the color supports is a non-permutation graph. Indeed, the union is exactly the difference between the orders that would be needed to collide under the corresponding changed subset of signs. This is necessary as well as sufficient because the signs and the total order are independently free. For m=5 and m=6 exactly **one** free sign can be carried in this model. The following exhaustive check generates every difference of orders, then searches for disjoint non-permutation supports with no permutation union. On 5 labels there are 12 forbidden masks; on 6 there are 3024. The minimum forbidden edge count in both cases is 5. The search uses that measured minimum to justify its remaining-edge bound (the value is 5 here).
+
+```js
+
+function enumM(n){
+ const ps=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)ps.push([i,j]);
+ const ord=[];
+ function dfs(a,b){if(!b.length){ord.push(ps.reduce((s,[i,j],k)=>s|((a.indexOf(i)>a.indexOf(j)?1:0)<<k),0));return;}for(const x of b)dfs(a.concat(x),b.filter(y=>y!==x));}
+ dfs([],Array.from({length:n},(_,i)=>i));
+ const good=new Uint8Array(1<<ps.length);for(const a of ord)for(const b of ord)good[a^b]=1;
+ const pc=x=>{let q=0;for(;x;x&=x-1)q++;return q;};
+ const bad=[];for(let w=0;w<good.length;w++)if(!good[w])bad.push(w);
+ const mink=Math.min(...bad.map(pc));
+ let best=[];
+ function search(start,span,o,used){if(o.length>best.length)best=o.slice();
+  if(o.length+Math.floor((ps.length-pc(used))/mink)<=best.length)return;
+  for(let i=start;i<bad.length;i++){
+   const x=bad[i];if((x&used)||span.some(w=>good[w^x]))continue;
+   search(i+1,span.concat(span.map(w=>w^x)),o.concat(x),used|x);
+  }
+ }
+ search(0,[0],[],0);
+ return {n,bad:bad.length,minimum:Math.min(...bad.map(pc)),best:best.map(w=>ps.filter((_,i)=>w>>i&1))};
+}
+console.log(enumM(5));console.log(enumM(6));
+
+```
+
 ## Actual 9-vertex replay
 
 Directly forms the 240 labeled tournaments and evaluates coherent four-cycles in both directions. Output: 240 distinct ten-bit signatures.
