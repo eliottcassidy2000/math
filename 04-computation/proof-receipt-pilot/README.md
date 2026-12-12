@@ -6,8 +6,8 @@ From the checkout, using Node 18 or newer and no packages:
 
 ```sh
 cd 04-computation/proof-receipt-pilot
-node validate-proof-receipt.cjs erdos-592-isolated-shift-cone.json erdos-584-external-pending.json
-node test-proof-receipt.cjs
+node validate-proof-receipt.cjs examples/erdos-592-isolated-shift-cone.json examples/erdos-584-external-pending.json
+node validate-proof-receipt.test.cjs
 ```
 
 The two cards are intentionally unlike: one is a proved restricted result with an open parent target, and one is a source-pinned external claim pending independent review. A receipt binds evidence to both the named claim and exact scope; it also pins the artifact to an owner/repo, path, commit and blob. Set `status` according to the evidence tier:
