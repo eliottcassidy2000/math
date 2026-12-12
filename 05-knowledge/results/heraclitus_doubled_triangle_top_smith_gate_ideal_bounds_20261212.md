@@ -39,4 +39,4 @@ Odd and even address degrees do not mix. A collection of row and column spaces w
 * Through depth 4, cover odd by degree 1 on both sides and even by degree 2 on one side. The bound is 2h1+h2.
 * Through depth 2, just the (1,1) block remains.
 
-This uses directional depths, not the optimized tangent depths of a collapsed chart. The archive analogy is the [principal-part decoder's highest surviving pole](https://github.com/eliottcassidy2000/math/commit/2d9e8da631aa398889cf960dc8cd8d3c00927fe4): before taking a rank, remove the degrees killed locally. Unlike the latter one-variable calculation, the annihilation here is a geometric ideal and applies separately to both address views.
+This uses directional depths, not the optimized tangent depths of a collapsed chart. The archive analogy is the [ramified comparison's separation of tame labels from wild branches](https://github.com/eliottcassidy2000/math/commit/55a4ec1c65dede22ef3e14e55806e11b5193206d): retain the support stratum before forming the comparison quotient. In the present finite calculation that retained datum is the gate ideal on each address, not a claim about a ramified comparison category.
