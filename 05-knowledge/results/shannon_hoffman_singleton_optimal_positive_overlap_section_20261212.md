@@ -25,6 +25,8 @@ Take their positive combination with weights \((30,13,42,90)\). This yields \(37
 
 The proposed overlap walk is nonnegative and kills \(H\) by definition; since all 525 objects have triangle incidence degree ten and each triangle has three objects, its row sums are one. Its four nonconstant visible eigenvalues are \((7,16,15,10)/30\); the minimum is precisely \(7/30\). This finishes the exact global optimum. In particular the artificial restriction that the two repair \(+5\) modes have equal response was where the earlier price entered.
 
+**Least integer scale for a reversible optimum.** If an optimal (P) is symmetric, the averaging proof forces the averaged loss on the entire chart −3 band to vanish. For each vector there, the quadratics of all conjugates of (P-(7/30)I) on (V_0) are nonnegative; their mean is zero, so in particular the original one is zero. Positive semidefiniteness on (V_0) makes (7/30) an actual eigenvalue of (P) on this band. If (D P) is integral, the rational eigenvalue (7D/30) is an algebraic integer and hence an integer. Thus (30mid D), and the exhibited reversible optimum attains that scale.
+
 ## Replay
 
 The code constructs the chart and repair relations, computes intersection parameters at one triangle (transitivity supplied by the checked physical generators), computes the trace of multiplication by the visible projector, checks the four dual inequalities, and verifies the simple overlap matrix entry-by-entry in that orbit table.
