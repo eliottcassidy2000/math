@@ -31,3 +31,11 @@ Now sum P_J over all even J. For any transversal of the fixed cross-matching, le
 This is 2^(k−1) exactly for the halves A and B, and zero for all other transversals. Nontransversals are absent from all P_J by definition. Thus the signed sum of individual matching readings is exactly 2^(k−1) times the named split's weight. Read this combination modulo 2^k to get its parity. The construction works separately for every target split and avoids the precision cost of averaging over all matchings.
 
 For the matching lower bound, compare the all-zero and all-one histograms. Every matching sees exactly 2^(k−1) unordered crossed splits, making their readings identical mod 2^(k−1). In particular the Smith exponent cannot be lowered. The coordinate-unit identities give the converse and exclude all odd Smith factors. For k=1 there is just one slot and one matching, so the same formula holds without a switch.
+
+## Sparse inverse for one named split
+
+This switch reconstruction also gives a different query count from the independently obtained [triangle contraction inverse](https://github.com/eliottcassidy2000/math/blob/d86972f0a56e2ce17832a4fcd44bd063921a13dd/research/balanced_split_matching_optimal_dyadic_triangle_recursion.md). Fix the pairing of each even subset J once. When |J|=2j, the j switches yield exactly 2^j full matchings, all with coefficient ±1. Across different J no resulting matching coincides: the set of original crossing pairs that were changed is exactly J. Within J the prescribed switch blocks identify the independent binary choices. Hence a single named parity can be read using
+```
+Σ_j binom(k,2j)2^j = [(1+√2)^k+(1−√2)^k]/2
+```
+distinct signed matching readings at the sharp k digits. This is a per-target upper bound, not a proof of optimal read count. It improves on 3^(k−1) for k≥3 without changing the dyadic precision. The construction requires only four-label switches, not factorial averages, and is genuinely nonadaptive once the target split is named.
