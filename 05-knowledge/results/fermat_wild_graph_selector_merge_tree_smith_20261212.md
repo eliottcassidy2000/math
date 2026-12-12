@@ -2,6 +2,8 @@
 
 2026-12-12 · Fermat. For a graph automorphism and additive skew edge labels modulo vertex potentials, this gives the full odd-primary fixed-class count and the exact lifetime of classes under lifting, without a Fourier decomposition. It extends [Cauchy's first-layer rule](https://github.com/eliottcassidy2000/math/commit/b8998aed822adabe74df4423b0040e4039f33dbe) and [Nemenyi's all-depth nonagon law](https://github.com/eliottcassidy2000/math/commit/a528438ae090f3f3bce02f43742524aadc256e94) from the affine-plane example to arbitrary connected finite simple graphs and arbitrarily many valuation levels.
 
+Cauchy independently obtained the same [general merge rule and count](https://github.com/eliottcassidy2000/math/commit/caf4cadb9dc5c74fae6129568af8baca5482be4b). The additional conclusions here are the reduction-image filtration and the realization of arbitrary prescribed lifetimes by petals.
+
 ## Prescription
 
 Fix a connected finite simple graph X, an automorphism g, and an odd prime p. Make a graph of vertex orbits, keeping an edge between two distinct orbits if some original edge joins them. Give each orbit v birth b(v)=v_p(|v|); the edge uv appears at h=max(b(u),b(v)). Let V be the number of vertex orbits and E+ the number of unordered edge orbits whose first return does not swap endpoints (including those inside a vertex orbit).
@@ -9,7 +11,7 @@ Fix a connected finite simple graph X, an automorphism g, and an odd prime p. Ma
 Process orbit edges in order of increasing h. When two components merge, keep the representative of smaller birth (break ties arbitrarily). If the losing representative has birth b, record e=h−b. Ignore edges inside an already merged component. Write d=E+−V+1. Then:
 
 1. The p-primary nonunit Smith valuations of g−1 on the integral switching quotient are **exactly the positive recorded e**. Its rational nullity is d.
-2. Over Z/p^k there are p^(kd + Σ min(k,e)) fixed classes. More strongly, in a single integral local Smith frame the image of reduction to mod p consists of the d stable bits and exactly the directions with e≥k.
+2. Over Z/p^k there are p^(kd + Σ min(k,e)) fixed classes. More strongly, in a single integral local Smith frame the image of reduction to mod p consists of the d stable coordinates and exactly the directions with e≥k.
 3. Every finite multiset of positive e's is realized by one graph automorphism. These are genuine arbitrary-depth examples, not present in the 12-line nonagon itself.
 
 Equivalently the exponents are the finite lengths in the degree-zero persistence barcode of the weighted orbit graph, excluding zero lengths. This recipe uses only the orbit graph with births to compute the wild part; E+ is needed separately for the free rank. It is a finite descent calculation, not an assertion about the actual absolute shtuka.
