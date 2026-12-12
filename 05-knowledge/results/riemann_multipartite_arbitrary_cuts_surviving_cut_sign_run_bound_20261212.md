@@ -51,3 +51,43 @@ for(let k=3;k<=8;k++){
 }
 ok(pairs>1000,"too few equal-order input pairs");
 ```
+
+## The sharp stability exponent holds for every fixed cut pattern
+
+[Euler's quantitative stability](https://github.com/eliottcassidy2000/math/commit/e77932d64b4f4f3b2a5bc9d0e0cb42917d56b535) and [Hadamard's independent bound](https://github.com/eliottcassidy2000/math/commit/dca4ee74b225774cef1ac08064fea9b101d4d6bf) give error exponent 1/q with h exact cuts and q=k−h retained moments, uniformly over cut choices. Their lower examples use one unresolved cluster. **For any fixed choice of the h cuts, even if there is no block of q parts between consecutive cuts, the exponent 1/q cannot improve.**
+
+At any strictly increasing positive list x, consider the k×k Jacobian of the first q power sums plus the h exact prefix sums. It is invertible. To prove this, a linear dependence among its rows would equate a polynomial f(x_i) of degree at most q−1 with a step function constant on the h+1 index blocks, and zero on the last block (the prefix indicators vanish there). Each pair of adjacent nodes in one block gives an interval on which f has equal endpoint values, hence a root of f' in the interior. There are k−(h+1)=q−1 such intervals with disjoint interiors. Since deg f'≤q−2, f must be constant. Its value on the last block is zero; then f is identically zero, and all prefix row coefficients vanish by taking successive block differences. For q=1 the polynomial is constant from the start and the same last-block argument applies.
+
+By the inverse function theorem at such a list, vary the q-th power sum while holding the first q−1 and all cut sums exactly fixed. This gives two different strictly increasing lists x,y with those equal readings and different q-th moments. For a common positive center c, compress both lists affinely to c+t x_i and c+t y_i, with t↓0 so they stay inside the normalized interval. Every marked prefix still agrees because it contains the same number of terms. The binomial theorem shows all lower moments still agree, and the difference of q-th moments is exactly t^q times the old difference. A nonzero part discrepancy scales as t. Therefore no exponent larger than 1/q can bound part discrepancies by moment errors for that cut pattern. For q≥2 this can also be done at fixed total mass: choose the common center at each scale to keep the already shared first moment fixed (or begin with mean-zero displacement lists). The fact that the small cluster straddles marked cuts causes no issue because the two original lists already satisfy every cut equality.
+
+This Jacobian argument gives rank for any number of missing coefficients at simple positive roots by composing with the usual simple-root coefficient chart. The global proof above remains necessary for ties and global injectivity.
+
+**Replay.** Verify exact integer Jacobian determinants at the test lists (1,…,k) for all 4,094 proper cut subsets through k=12, dividing the power-sum rows by their harmless integer degree factors. The argument at arbitrary positive simple roots is proved by Rolle's theorem, not inferred from this check.
+
+```js
+const ok=(b,s)=>{if(!b)throw Error(s)};
+// Exact determinant of row-reduced Jacobian. Integers x_i=i+1 suffice for a control.
+function det(A){
+ A=A.map(r=>r.slice());let den=1n,s=1n;
+ for(let j=0;j<A.length-1;j++){
+  let p=j;while(p<A.length&&A[p][j]===0n)p++;
+  if(p===A.length)return 0n;
+  if(p!==j){[A[p],A[j]]=[A[j],A[p]];s=-s;}
+  const b=A[j][j];
+  for(let i=j+1;i<A.length;i++)for(let c=j+1;c<A.length;c++){
+   const v=b*A[i][c]-A[i][j]*A[j][c];ok(v%den===0n,"not exact");A[i][c]=v/den;
+  }
+  for(let i=j+1;i<A.length;i++)A[i][j]=0n;
+  den=b;
+ }
+ return s*A.at(-1).at(-1);
+}
+let cases=0;
+for(let k=2;k<=12;k++)for(let mask=0;mask<1<<(k-1);mask++){
+ const cuts=Array.from({length:k-1},(_,j)=>j+1).filter(j=>mask>>(j-1)&1),q=k-cuts.length;
+ const x=Array.from({length:k},(_,i)=>BigInt(i+1));
+ const A=[...Array.from({length:q},(_,j)=>x.map(v=>v**BigInt(j))),...cuts.map(c=>x.map((_,i)=>i<c?1n:0n))];
+ ok(det(A)!==0n,"a prescribed cut pattern lost rank");cases++;
+}
+ok(cases===4094,"wrong number of patterns");
+```
