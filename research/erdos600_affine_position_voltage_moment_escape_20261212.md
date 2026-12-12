@@ -89,3 +89,35 @@ for(const w of ids.filter(i=>Q(V[i])!==0)){
 }
 
 ```
+
+## Lift controls
+
+On the full three-sheet lift, the following two independent examples each select 27 base edge pairs from one polar level and insert 81 new edges. Both have 2,349 one-page edges and 162 two-page edges after insertion. The nonlinear example is only a control for the uniform \(N/9\) guarantee, not proof that \(N/3\) holds throughout the nonlinear branch.
+
+```js
+
+const P=(x,w)=>mod(V[x][0]*V[w][1]+V[x][1]*V[w][0]+2*V[x][2]*V[w][2]+2*V[x][3]*V[w][3]);
+const add=(x,y)=>sub(x,nz(y));
+function check(label,f){
+ const H=Array.from({length:243},()=>new Set);
+ function link(i,j){H[i].add(j);H[j].add(i);}
+ for(const x of ids)for(const u of D)for(let g=0;g<3;g++)link(3*x+g,3*add(x,u)+mod(g+f(x,u)));
+ const on=new Set([0]);let todo=[0];for(let i=0;i<todo.length;i++)for(const v of H[todo[i]])if(!on.has(v)){on.add(v);todo.push(v);}
+ if(on.size!==243)throw Error("sample disconnected");
+ function pages(x,y){let r=0;for(const z of H[x])if(H[y].has(z))r++;return r;}
+ for(let i=0;i<243;i++)for(const j of H[i])if(i<j&&pages(i,j)!==1)throw Error("old");
+ let best=[];
+ for(const w of ids.filter(i=>Q(V[i])!==0)){
+  const L=[[],[],[]];
+  for(const x of ids){const y=add(x,w);for(let g=0;g<3;g++){const p=pages(3*x,3*y+g);if(p===1||p===2){L[P(x,w)].push([x,y,g]);break;}}}
+  for(const b of L)if(b.length>best.length)best=b;
+ }
+ let N=0;for(const [x,y,t] of best)for(let g=0;g<3;g++){link(3*x+g,3*y+mod(g+t));N++;}
+ const hist={};for(let i=0;i<243;i++)for(const j of H[i])if(i<j){const p=pages(i,j);if(p<1||p>2)throw Error("cap");hist[p]=(hist[p]??0)+1;}
+ print({label,added:N,hist});
+}
+const v=nzD[0],ln=x=>V[x][0];
+check("nonlinear directional slope",(x,u)=>u===v?ln(x):u===nz(v)?-ln(x)+ln(v):0);
+check("mixed alternating plus directional",(x,u)=>mod(V[x][0]*V[u][1]-V[x][1]*V[u][0]+(u===v?1:u===nz(v)?-1:0)));
+
+```
