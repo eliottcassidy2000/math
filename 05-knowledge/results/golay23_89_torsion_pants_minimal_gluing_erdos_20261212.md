@@ -26,7 +26,7 @@ Frobenius gives f(t²)=2f(t), and 2 generates QR₂₃ of order 11. The nonident
     i     0  1  3  5  9 11 13 19 33
     f     0  6 11 14 17  3 19  1 22 .
 
-The eight nontrivial orbits separate into five with nonsquare nonzero charge, and three with square charge. Thus **55** states point toward zero in the Paley(23) orientation convention v→w iff w−v is a square, and **34** do not (33 square charges and one zero). The binary split is intrinsic to the chosen marked cyclic chart, not to the raw size 89 alone. It does not identify these subsets with particular Fibonacci intervals.
+The eight nontrivial orbits separate into five with nonsquare nonzero charge, and three with square charge. Thus **55** states point toward zero in the Paley(23) orientation convention v→w iff w−v is a square, and **34** do not (33 square charges and one zero). The binary split is intrinsic to the chosen marked cyclic chart, not to the raw size 89 alone. It does not identify these subsets with particular Fibonacci intervals. In fact it is **different even from the other Golay 55|34** found by counting transitive triples: the two 55 sides overlap in **33** states. The charge side also contains 11 cyclic triples and 11 pairs, while the transitive side includes 22 square-charge states. Thus no incidence-preserving permutation that preserves leader size can simply identify these two 55 sides.
 
 One hostile test comes from the [Gaussian direction and Petersen relay](fermat_orientation_cubic_moore_transition_20261209.md). Since 89=5²+8², r=5/8 mod 89=34=−55 with r²=−1. On the torsion clock, t↦t^34 sends all 33 square-charge states to the nonsquare side, but only 33 of the 55 go back to square charge, and 22 stay nonsquare; zero is fixed. So the Gaussian quarter turn does **not** simply swap the wings. The two rails with steps 1 and r, joined by a matching, give G(89,34) of diameter 9 (exact replay), not a cubic Moore completion. At 5 the parallel construction G(5,2) is Petersen of diameter two, attaining the cubic Moore count. Meanwhile each odd cycle C_(2d+1) attains the degree-two Moore bound at diameter d. Three Berggren children and the back edge are four incident tree edges, not a claim that this tree has graph degree two. The [rooted tetrahedral archive](moore_3_5_15_interpolation_hinge_spc_20261208.md) similarly keeps the forward choices, graph valency, and global colors distinct.
 
@@ -34,7 +34,7 @@ One hostile test comes from the [Gaussian direction and Petersen relay](fermat_o
 
 The [decimal prime quartet](decimal_prime_quartet_aliquot_circuit_20261209/README.md) uses 101,103,107,109, so 101+109=103+107. On the marked y-clock their exponents are 12,14,18,20 mod 89. The two balanced products of centered states have the same outgoing torsion y³², but the centroids differ: 0 for (12,20), and 17 for (14,18). Their defect difference is 6 mod 23. Also 14/12=16 mod 89 makes the 101 and 103 marks share a Frobenius charge side in every generator gauge. In the fixed y gauge all four are in the 55 side; across the 88 possible generators this happens in 22 gauges, so the four-way agreement is not intrinsic. The older [signed 89/11 transfer](signed_89_11_curvature_moore_layers_20261208.md) concerns a marked matrix congruence, beyond the shared decimal residue 89≡−11 (mod 100). Here those exponents act differently: 89 erases μ₈₉ under powering and −11 permutes it. Thus the decimal equality does not preserve the seam.
 
-On the *coordinate* chart instead, normalize the same quartet by x↦(x−105)/2, giving Q={1,2,21,22} mod 23. Every four marked coordinates have a unique disjoint three-error completion: decode their syndrome with a leader of size ≤3, and minimum distance seven forces it to be disjoint and have size exactly three. For Q the syndrome is 702 in the displayed binary polynomial encoding and the completion is {5,6,14}. The three added marks form a transitive Paley triangle and have centroid 16, while Q has centroid zero. Reflection x↦−x fixes Q but sends its completed seven-set to syndrome 1508, not zero in this punctured code. So the literal four-to-three gluing exists and loses a mark if one forgets which code/puncture is used; it is not a recursive Berggren map.
+On the *coordinate* chart instead, normalize the same quartet by x↦(x−105)/2, giving Q={1,2,21,22} mod 23. Every four marked coordinates have a unique disjoint three-error completion: decode their syndrome with a leader of size ≤3, and minimum distance seven forces it to be disjoint and have size exactly three. For Q the syndrome is 702 in the displayed binary polynomial encoding and the completion is {5,6,14}. The three added marks form a transitive Paley triangle and have centroid 16, while Q has centroid zero. Reflection x↦−x fixes Q but sends its completed seven-set to syndrome 1508, not zero in this punctured code. So the literal four-to-three gluing exists and loses a mark if one forgets which code/puncture is used; it is not a recursive Berggren map. For an exact symmetry check, every symmetric quartet is a translate and square dilation of one of the five representatives ±{1,b}, b=2,3,4,5,7 (ratios taken up to sign and inverse). Their companion triples are all transitive, with centroid displacements 16,2,3,22,2. They occupy four affine triple orbits; the orbit that occurs twice has opposite quadratic displacement signs on its two preimages. Thus the companion triple plus this one sign recovers the symmetric quartet.
 
 ## Simple group versus tournament, with three different symmetry requests
 
@@ -99,4 +99,17 @@ ck(syn([0,1,2,13,15,18,21,22])===0,"moved puncture");
 ck(c(89,34**2)===88&&c(89,5*78)===34,"Gaussian direction");
 console.log({Q,three});
 
+const cyc=S=>{const [i,j,k]=S,D=[j-i,k-j,i-k].map(d=>H.has(c(23,d)));return D[0]===D[1]&&D[1]===D[2];};
+const cross={};for(let i=0;i<89;i++){const v=t.get(Y[i]),S=decode.get(v),k=cl(f[i])+','+(S.length===1?'singleton':S.length===2?'pair':cyc(S)?'cyclic':'transitive');cross[k]=(cross[k]??0)+1;}
+console.log({cross});
+const representatives=[2,3,4,5,7].map(b=>{
+ const Q=[1,b,23-b,22],T=decode.get(syn(Q)), cc=c(23,8*T.reduce((x,y)=>x+y,0));
+ ck(T.length===3&&!cyc(T)&&cc!==0,"symmetric quartet companion");
+ const normalized=[...H].map(a=>T.map(t=>c(23,a*(t-cc))).sort((x,y)=>x-y).map(x=>String(x).padStart(2,"0")).join(",")).sort()[0];
+ return [b,T,cc,normalized];
+});
+ck(new Set(representatives.map(x=>x[3])).size===4,"companion orbit collision");
+const repeated=representatives.filter(x=>representatives.some(y=>y!==x&&x[3]===y[3]));
+ck(repeated.length===2&&new Set(repeated.map(x=>cl(x[2]))).size===2,"one-bit companion inverse");
+console.log({representatives});
 ```
