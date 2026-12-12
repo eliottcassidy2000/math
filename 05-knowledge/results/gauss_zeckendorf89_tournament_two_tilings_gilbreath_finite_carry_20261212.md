@@ -14,7 +14,7 @@ If the labels are Zeckendorf words, the two children above cut both triangular t
 
 ## 2. A cyclic Fibonacci carry machine: seven carries, nineteen deterministic states
 
-Finite-state Fibonacci addition is classical ([Frougny](https://www.numdam.org/article/ITA_1999__33_1_79_0.pdf)). The specific circuit here compares three synchronous legal L-digit words, least significant weight F_2, and tests a+b≡c mod F_(L+2). Since 0≤a,b,c<F_(L+2), the only possible exact differences a+b−c are zero and F_(L+2). Start with one virtual digit 0 or −1 in that next place, then read the physical words from most significant to least. Exactly one of the two opening choices accepts a valid sum.
+Finite-state Fibonacci addition is classical ([Frougny](https://www.numdam.org/article/ITA_1999__33_1_79_0.pdf)). The specific circuit here compares three synchronous legal L-digit words, least significant weight F_2, and tests a+b≡c mod F_(L+2). For a congruent triple with 0≤a,b,c<F_(L+2), the only possible exact differences a+b−c are zero and F_(L+2). Start with one virtual digit 0 or −1 in that next place, then read the physical words from most significant to least. Exactly one of the two opening choices accepts a valid sum.
 
 Let φ=(1+√5)/2 and ψ=1−φ. Keep the carry z=A+Bφ in Z[φ]. At a physical column with digit difference d=a_i+b_i−c_i, replace (A,B) by (B+d,A+B), the operation z↦φz+d. Remember the previous triple of bits to reject adjacent ones on any tape. The Binet difference says precisely that the final test is **A+2B=0**, because the coefficient of φ in φ²z is A+2B. This proves the arithmetic, including the virtual wrap.
 
