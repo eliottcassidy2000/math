@@ -34,6 +34,16 @@ All such ell already divide Q−1, so no unrelated first-field clock can increas
 
 For the mixed bank M=product B_p including the new degree, check any prime field degree j. If j is not in the bank the gcd of M and 2^j−1 is one, so every scalar has cost one. If j is in the bank, Q−1=B_j and the valuations of M there are exactly those of B_j. Therefore the cost is the scalar's order o. In that first field every scalar other than 0 and 1 has exact degree j, so each cost k>1 dividing B_j appears in exactly φ(k)/j irreducibles, and no exact-degree scalar has cost one. Thus the marked extension budget identifies all prime degrees in the bank even when the denominator of the global decay exponent shows just one. This is the prime-degree Mersenne counterpart to the first Fermat-field budget, not a primality criterion for either family.
 
+## Exact unpeeled precision transport beyond a fixed bit budget
+
+For the distinct [Mersenne padding precision problem](https://github.com/eliottcassidy2000/math/blob/9e2cf697f380cb7242445cf59c5b0dd5a6906150/05-knowledge/results/hadamard_mersenne_padding_precision_erasure_law_20261212.md), the unpeeled law has an exact finite truncation, complementary to [the growing peel estimate](https://github.com/eliottcassidy2000/math/commit/fe422f2a802e98fe52282a24b5dd274e73117dd4). Let TV_b(Y) be the quantized total variation with b integer bits and fresh prime degrees through Y. Then for Y≥b≥1,
+```
+TV_b(Y) = TV_b(b) · product_(b<p≤Y, p fresh) (1−1/p).
+```
+Indeed any active prime degree p>b forces W≥2^p−1>2^b, so both old reciprocal observations round to zero. Those states give exactly the same atom at zero, not just an upper TV bound. If all larger clocks are inactive, independence gives precisely the original experiment truncated at b. In particular the exact kernel for *fixed* b gives a definite prefactor of 1/log Y rather than only a zero limiting fraction.
+
+When b→∞, the active clocks through b have expected total log2 length at most π(b), since each contributes less than p bits with probability 1/p. The finite erasure sandwich in Hadamard's note and Markov's inequality yield TV_b(b)=TV_old(1+O(1/log b)) for fixed old reads. Thus the exact identity has the relative asymptotic TV_b(Y)=(1+O(1/log b)) TV_old log b/log Y uniformly for Y≥b→∞, including subpower b. This does not identify the old clocks from the scalar *mean*: the denominator erasure above is a different observation.
+
 ```js
 const B=p=>(1n<<BigInt(p))-1n, A=p=>(BigInt(p-1)*B(p)+1n)/BigInt(p);
 function gcd(a,b){return b?gcd(b,a%b):a;}
