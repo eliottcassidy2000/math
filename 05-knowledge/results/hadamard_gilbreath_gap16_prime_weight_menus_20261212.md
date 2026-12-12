@@ -56,7 +56,7 @@ for(let j=0;j<4;j++){let seen=new Map();for(let a=0;a<40;a++)for(let b=0;b<40;b+
  const key=pref[a][j]+':'+pref[b][j],sgn=A[a].W>A[b].W;
  if(seen.has(key)&&seen.get(key)!==sgn)throw Error("context reversal");
  seen.set(key,sgn);
- if(j===0)firstRatios.push(Number(A[b].W)/Number(A[a].W));
+ if(j===0)firstRatios.push(Number((A[b].W*100000000n)/A[a].W)/1e8);
 }}
 const val=new Set(bank.map(x=>x.W));if(val.size!==40)throw Error('weights');
 const gcd=(x,y)=>y?gcd(y,x%y):x,hi=bank[0],lo=bank.at(-1),g=gcd(hi.W,lo.W);
