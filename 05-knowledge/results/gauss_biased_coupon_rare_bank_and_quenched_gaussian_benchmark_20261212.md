@@ -27,6 +27,21 @@ Now forbid every bank sample from having any \(C_a(x)>y\). The event probability
 \]
 The minimum below \(y\) is at \(y\), and \(F(y)>3\). Multiplying by the conditional expected bank size gives biased hit mass \(O(m^{3-F(y)+o(1)})\) in expectation. Markov and the subpolynomial family size give the simultaneous conditional conclusion. Typical weights relative to each template give the count \(\exp(mH(q)-o(m))\); bounded differences for the signed self-correlations gives distinct phase distances at least \((1-b^2)m/2-o(m)\), since the means contribute at most \(b^2m\) and a shifted coordinate differs from its source unless the phase is identity or complement. Dividing by at most \(2m\) gives the orbital count.
 
+### A second axis: rare banks for proper periods
+
+The preceding rare-event mechanism extends to cap fractions \(m^{-\alpha+o(1)}\) and a proper-period parameter \(d=m^{\beta+o(1)}\), \(0<\beta\le1\), \(\beta<\alpha\), with odd \(m/d\), at the same ordinary full-bank center \(n=m^{\alpha+o(1)}\). Take the templates in the primitive \(d\)-block, with \(m^{o(1)}\) primitive sign changes, and bias independently in that block before lifting with sign. Any \(y\) in
+\[
+       \sqrt{2(\alpha-\beta)}<y<
+                     \sqrt{2\alpha}\,b-\sqrt{2\beta(1-b^2)}
+\]
+gives a bank event of probability \(\exp[-m^{\alpha-y^2/2+o(1)}]=\exp[-o(d)]\) on which the biased uncovered mass tends to one for every template, hence at least \(\exp(dH(q)-o(d))\) primitive type-\(d\) classes miss. The interval is nonempty precisely when, with \(t=\sqrt{\beta/\alpha}\),
+\[
+                 b>\frac{\sqrt{1-t^2}+\sqrt2\,t^2}{1+t^2}.
+\]
+This reduces to \(2\sqrt2/3\) at \(\alpha=2,\beta=1\). The threshold here is for this explicit rare event, not the typical one-orbit volume threshold in [Euler's period-slab calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797059436386339).
+
+The proof uses the same carrier grid over the \(2d\) distinct lifted phases: changing a primitive coordinate changes \(m/d\) physical sites, so a primitive displacement grid of step \(d/(J(\log m)^4)\) still controls the physical error. For the residual Taylor expansion, let the \(d\) input weights \(B_i(x)\) be the signed sums of the fair sample on its \(m/d\) repeated positions above coordinate \(i\). Under a fair sample, except on a superpolynomially small set, \(\max_i |B_i|\le \sqrt{m/d}\log m\) and \(\sum_i B_i^2=m(1+o(1))\) uniformly: the \(B_i\)'s are independent subgaussians and their squares concentrate by the exponential-moment bound for a subgaussian square. For example use a relative \(d^{-1/4}\) error for the square sum. Signed shifts just permute or negate these weights. Hence the cubic mgf remainder at tilt \(O(\sqrt{\log m/m})\) is \(O((\log m)^{5/2}/\sqrt d)=o(1)\), as required for the same conditional Gaussian exponent. The bad sample set remains negligible under the truncation. The completed square now reads \(F_\alpha(u)=\alpha+(u-\sqrt{2\alpha}b)^2/(2\sigma^2)\). The union over \(2d\) phases and \(n\) samples gives hit mass \(m^{\alpha+\beta-F_\alpha(y)+o(1)}=o(1)\). The other claims follow by the same carrier event and typical-weight arguments on the primitive block.
+
 ## 2. Gaussian benchmark: small annealed volume does not force a typical miss
 
 This is a **comparison model, not a claim that the real signed residuals are independent**. In bank row \(i\) put \(2m\) Gaussian carrier entries \(C_{is}\), with standard normal marginals, arbitrary dependence within the row, and independent rows. Let \(z_m\) satisfy \(\bar\Phi(z_m)=v\), take \(n\) at the usual coupon center so \(2mnv/m\to\log2\), and set \(\sigma^2=1-b^2\) with fixed \(0<b<1\). For each candidate \(w\), the scores conditional on carriers have the form \(bC_{is}+\sigma Z_{is}(w)\), where the residuals have standard normal marginals and form a read-\(k\) family of independent inputs for fixed \(k\). No independence between different candidates is needed.
