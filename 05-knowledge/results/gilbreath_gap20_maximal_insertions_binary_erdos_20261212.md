@@ -1,6 +1,6 @@
 # Gap-20 Gilbreath: all inclusion-maximal extensions of the height-seven bank are binary
 
-**Proved by exact finite replay, in the residue-admissible model.** Fix one of the twelve [depth-122 boundary words](https://github.com/eliottcassidy2000/math/blob/81d5cfb71fb6ed930813d57340c610f0cd0dde27/05-knowledge/results/gilbreath_gap20_boundary_menu_and_finite_depth122_erdos_20261212.md) of apex 7, and allow extra sites only within its span. There are exactly **3,711 distinct inclusion-maximal augmentations up to reflection**, each of whose depth-122 windows is binary. The maximum size is **200 sites**, attained by the same 31 sets for each of the six oriented starting shapes. By contrast, inserting just one or two sites reduces every depth-122 apex to at most **5**, not necessarily to one. These are exact results about specified marked residue sets, not existence claims for prime tuples or a general binary cutoff.
+**Proved by exact finite replay, in the residue-admissible model.** Fix one of the twelve [depth-122 boundary words](https://github.com/eliottcassidy2000/math/blob/81d5cfb71fb6ed930813d57340c610f0cd0dde27/05-knowledge/results/gilbreath_gap20_boundary_menu_and_finite_depth122_erdos_20261212.md) of apex 7, and allow extra sites only within its span. There are exactly **3,711 distinct inclusion-maximal augmentations up to reflection**, which all enter the binary alphabet by **depth 24**, sharply for this class. The maximum size is **200 sites**, attained by the same 31 sets for each of the six oriented starting shapes. By contrast, inserting just one or two sites reduces every depth-122 apex to at most **5**, not necessarily to one. These are exact results about specified marked residue sets, not existence claims for prime tuples or a general binary cutoff.
 
 ## Six shapes, one candidate envelope
 
@@ -30,9 +30,19 @@ Consequently every admissible augmentation is contained in \(U\setminus D\) for 
 | 275 | 540, 564 | 28,881 | 2,163 |
 | 275 | 542, 560 | 26,427 | 1,978 |
 
-Deduplication across starting shapes leaves 3,711 maximal sets in this orientation. All are binary at depth 122, by the literal unsigned row test. They remain so later by closure of \(\{0,1\}\) under absolute difference. This is **not** an upward- or downward-monotonicity claim about arbitrary residue subsets: the exact small-insertion counterexamples above are part of the result.
+Deduplication across starting shapes leaves 3,711 maximal sets in this orientation. All enter the binary alphabet by depth 24, by the literal unsigned row test. They remain so later by closure of \(\{0,1\}\) under absolute difference. This is **not** an upward- or downward-monotonicity claim about arbitrary residue subsets: the exact small-insertion counterexamples above are part of the result.
 
 The full mask calculation attains eight omissions in exactly 31 ways, independently of which base was prescribed. Each optimal set contains the entire 127-site union of all six boundary words and omits 288, 414 and 617. For instance, deleting {8,18,140,252,288,414,567,617} from \(U\) is optimal. Thus the bases have different families of maximal extensions but identical size-maximizing families. This is complementary to [Noether's CRT guard covers](https://github.com/eliottcassidy2000/math/commit/62c457ba3080da852cff5630fc81b5a24c32e8d2), which instead aim to keep every skipped site composite.
+
+## Sharp first binary row
+
+The independent [Hardy sharp-depth replay](https://github.com/eliottcassidy2000/math/commit/99245c5f75643d7761adfd3a8b39ab7a59d0ded2) gives the same sharp bound. Scanning from the raw gaps rather than just at the boundary depth gives the full first-binary-row census, deduplicated over orientations by counting one orientation only:
+
+| Depth | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 22 | 24 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Sets | 1 | 1,100 | 456 | 1,484 | 251 | 192 | 161 | 47 | 10 | 1 | 8 |
+
+The eight depth-24 cases show sharpness for inclusion-maximal residue-model extensions. No other depths occur. Among the 31 size maximizers, the five with omission 39 all enter at 13. The other 26 enter at 13 (20 sets), 15 (five sets) or 16 (one set). The last omits {18,140,288,414,480,567,617,729}. These are the two components of the single-swap graph on the maximizers. To see this, join their eight-site omission masks when they differ in one exchanged site; the two components are distinguished by omission 39. The small-depth difference test separates their dynamics even though they have the same size. Again, arbitrarily chosen nonmaximal extensions are not covered by this cutoff.
 
 ## Three archive draws
 
@@ -48,7 +58,14 @@ const sort=s=>s.sort((a,b)=>a-b),Q=[],left=[263,275],right=[[540,560],[540,564],
 for(let p=2;p<=737;p++)if(Q.every(q=>p%q))Q.push(p);
 const B=left.flatMap(x=>right.map(y=>sort([...core,x,...y])));
 const marks=[263,275,540,542,560,564],Sigs=[],maxima=[],cert=[[],[]],allMaximal=new Set();
-const histogram={};
+const histogram={},seenTimes=new Set(),split={five:{},twentysix:{}};
+function binaryTime(a){
+ for(let d=0,n=a.length;n>=1;d++,n--){
+  let fail=false;for(let i=0;i<n;i++)if(a[i]>1){fail=true;break;}if(!fail)return d;
+  for(let i=0;i<n-1;i++)a[i]=Math.abs(a[i]-a[i+1]);
+ }
+ throw Error("empty difference row");
+}
 function yes(c,msg){if(!c)throw Error(msg);}
 function holes(S,p){const seen=new Set(S.map(x=>x%p));return Array.from({length:p},(_,i)=>i).filter(i=>!seen.has(i));}
 function row(S){const a=S.slice(1).map((v,i)=>v-S[i]);let l=a.length;for(let d=0;d<122;d++,l--)for(let i=0;i<l-1;i++)a[i]=Math.abs(a[i]-a[i+1]);return a.slice(0,l);}
@@ -99,6 +116,11 @@ for(let k=0;k<B.length;k++){
   M.push([n,m]);allMaximal.add(m);
   const W=U.filter(x=>!(m&(1n<<BigInt(x)))),v=row(W);
   yes(v.length>0&&Math.max(...v)===1,"maximal binary row");
+  if(!seenTimes.has(m)){
+   seenTimes.add(m);const t=binaryTime(W.slice(1).map((x,i)=>x-W[i]));
+   histogram[t]=(histogram[t]??0)+1;
+   if(n===8){const h=(m&(1n<<39n))?split.five:split.twentysix;h[t]=(h[t]??0)+1;}
+  }
   if(n===8){yes(marks.every(x=>W.includes(x)),"full optimal menu");top.add(m);}
  }
  yes(o[0][0]===8&&top.size===31,"size optimum");
@@ -109,5 +131,17 @@ yes(allMaximal.size===3711,"distinct maximal completions");
 yes(same(Sigs,[[32934,3215],[35992,3539],[30125,3152],[26427,1978],[28881,2163],[26427,1978]]),"completion census");
 const misses=[...maxima[0]].map(m=>U.filter(x=>m&(1n<<BigInt(x))));
 yes(same(misses[0].filter(x=>misses.every(y=>y.includes(x))),[288,414,617]),"intersection");
-console.log({Sigs,cert,distinct:allMaximal.size,misses:misses.length});
+const visited=new Set(),components=[];
+for(let i=0;i<misses.length;i++)if(!visited.has(i)){
+ const v=[i];visited.add(i);
+ for(let j=0;j<v.length;j++)for(let k=0;k<misses.length;k++)
+  if(!visited.has(k)&&misses[v[j]].filter(x=>!misses[k].includes(x)).length===1){
+   visited.add(k);v.push(k);
+  }
+ components.push([v.length,v.every(k=>misses[k].includes(39)),v.some(k=>misses[k].includes(39))]);
+}
+yes(same(components.sort((a,b)=>a[0]-b[0]),[[5,true,true],[26,false,false]]),"swap components");
+yes(same(histogram,{"12":1,"13":1100,"14":456,"15":1484,"16":251,"17":192,"18":161,"19":47,"20":10,"22":1,"24":8}),"entry histogram");
+yes(same(split,{five:{13:5},twentysix:{13:20,15:5,16:1}}),"optimum components");
+console.log({Sigs,cert,distinct:allMaximal.size,misses:misses.length,histogram,split});
 ```
