@@ -29,9 +29,15 @@ Here (d:m) denotes an irreducible residue factor of degree d and geometric multi
 | mixed | (1:3),(3:2) | 4 | both ≥3 |
 | mixed | (3:1),(1:6) | 4 | equal, at least 6 |
 | mixed | (3:1),(2:3) | 4 | equal, at least 3 |
-| mixed | (3:1),(3:2) | 8 | equal, at least 2 |
+| mixed | (3:1),(3:2) | 8 | equal, at least 3 |
 
-The new low-depth option is the mixed (3:1),(3:2): the cap-seven result for the irreducible outer says nothing about it. The simple cubic puts identical primitive reductions on the two reads, and a worthwhile next test is whether the quadratic packet's first physical-scale digits can support both charts at depth two. In the split (3:3) case, the first test is to use the co-location of the two quadratic chart-2 points at each exact chart-4 mark and to allow unequal separations among the three rational outer targets; the proof from an irreducible cubic cannot simply be imported.
+The new low-depth option is the mixed (3:1),(3:2): the cap-seven result for the irreducible outer says nothing about it. The simple cubic puts identical primitive reductions on the two reads, and the following marked comparison rules out depth two. In the split (3:3) case, the first test is to use the co-location of the two quadratic chart-2 points at each exact chart-4 mark and to allow unequal separations among the three rational outer targets; the proof from an irreducible cubic cannot simply be imported.
+
+## The mixed simple-plus-double packet cannot have depth two
+
+Consider one geometric digit in the multiplicity-two cubic factor of (3:1),(3:2). Its three source six-cycles contribute two points each, at three distinct chart-4 labels: any coinciding labels would exceed the global excess bound. The rational outer value in this double disc comes from its own quadratic chart-2 cycle, so its two parameters have different chart-2 labels but the **same** chart-4 label. Each outer value of the conjugate pair receives one rational chart-2 point and one quadratic chart-2 point, from the two other source cycles; their chart-4 labels are **different**. This describes the exact joint fiber, not just the (2,2,2) marginal for each read.
+
+If both depths are two, each chart read is integral after clearing at two on the first physical scale, by its exact two-point repeats of each of the three labels, and both reduce to quadratics. The outer normalized polynomial U is also quadratic at that scale. The rational outer point pair already gives two distinct first digits because its chart-2 labels differ. They have equal U values and equal reduced chart-4 values Y. Subtract a scalar multiple of U from Y to cancel its quadratic coefficient. The resulting affine polynomial takes the same value at two distinct digits and must be constant. But the two points over either conjugate outer value now force different Y-values at the same U-value, impossible. Thus this profile also has common depth at least three; the replay's raw packet-only lower bound of two is deliberately retained in its output.
 
 ## Historical lenses and exact replay
 
