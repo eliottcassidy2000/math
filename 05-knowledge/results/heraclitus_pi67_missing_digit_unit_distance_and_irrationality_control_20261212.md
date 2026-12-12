@@ -25,6 +25,16 @@ For the second bound use 2s−s²≥(2−2/b)s. At base 10 the forbidden window 
 
 **Translation to π.** For x with decimal digits only 6 and 7, the map x↦9x−6 sends that tail set onto D_10. If π had an eventual 6/7-only tail, every z_n=9{10^nπ}−6 after some index would lie in D_10. Any crossing in the above forbidden window, with the transverse difference on the stated digit scale, among pairs of points formed from these tails would exclude that hypothesis. No infinitely-late such witnesses are known here. Exact nontrivial unit contacts on genuine π-tail differences would instead force a quadratic equation for π, so any useful test in this form has to use a window, not aim for exact equality.
 
+### Sharp scale-free tolerance (follow-up)
+
+A [parallel calculation at base 10](https://github.com/eliottcassidy2000/math/blob/dfad4c139593cf43771074a2ba601403540a06eb/research/pi_67_digit_tail_quantitative_unit_distance_exclusion.md) gives the positive bound 6/25 times the smaller squared leg. The best possible universal constant at every b≥8 is actually
+```
+|u²+v²−1| ≥ c_b min(u²,v²),   c_b = 1−4b/(b−2)².
+```
+In particular **c_10=3/8**. In the one-cross case of the preceding proof, v is the smaller leg. If s≤2b·b^(−2k), divide v²−2s+s² by v² and use v²≥(b−2)² b^(−2k). If s≥b(b−1)b^(−2k), use v²≤b² b^(−2k) and 2s−s²≥(2−2/b)s to get the still larger constant 2(b−1)²/b²−1. If both coordinates cross, the ratio is at least 2−b²/(b−2)²=c_b+4/(b−2)², since the smaller leg is ≥(b−2)/b. If neither crosses, it is at least b²−2, unless the denominator is zero when there is nothing to prove.
+
+Sharpness uses actual points in the digit set. For k≥2 the vertical coordinates b^(−k) and (b−1)b^(−k) give gap v=(b−2)b^(−k). The first coordinate is the maximum of the cylinder whose digits before k+1 are zero. The horizontal coordinates b^(−(2k−1)) and 1−b^(−(2k−1)) give s=2b·b^(−2k), with both coordinates in D_b by reflection. The ratio tends to c_b as k→∞, because the positive s²/v² remainder tends to zero. This sharpens the open-window test, without constructing late violations for π.
+
 ## 2. Why irrationality exponent two does not settle the digit problem
 
 The public [irrationality-exponent-two manuscript](https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/build/main.tex) is relevant as an upper bound if accepted, but even granting its conclusion does not resolve the digit target. In fact, **every finite decimal prefix** can be continued to an uncountable set of transcendental reals of irrationality exponent exactly two, using only aligned pairs 67 and 76 thereafter. None of those tails has a run of more than two equal digits. This follows more generally from [Kleinbock–Lindenstrauss–Weiss](https://people.brandeis.edu/~kleinboc/Pub/friendlyjournal.pdf) on fractal measures; here is an elementary proof in this setting.
