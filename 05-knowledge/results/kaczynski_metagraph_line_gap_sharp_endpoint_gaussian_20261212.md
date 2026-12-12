@@ -1,6 +1,6 @@
 # Sharp metagraph line-gap law: two endpoints, scale n^(-3/2)
 
-[Hadamard's marked-spine argument](./hadamard_metagraph_line_gap_walsh_even_paths_20261212.md) shows that neighboring heights are more similar than independently sampled tournament heights. Here is the sharp scale, limiting law, and constant for the same sampling: fix the directed spine 1→2→...→n, sample every chord fairly, and reverse just the chords to obtain T'. Put Y(T)=H(T)/(n!/2^(n−1)). Then
+[Hadamard's marked-spine argument](./hadamard_metagraph_line_walsh_height_lock_20261212.md) shows that neighboring heights are more similar than independently sampled tournament heights. Here is the sharp scale, limiting law, and constant for the same sampling: fix the directed spine 1→2→...→n, sample every chord fairly, and reverse just the chords to obtain T'. Put Y(T)=H(T)/(n!/2^(n−1)). Then
 ```
 n^(3/2) (Y(T)−Y(T')) -> N(0,32),
 E|Y(T)−Y(T')| ~ 8/(sqrt(pi) n^(3/2)).
