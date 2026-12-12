@@ -24,6 +24,23 @@ The [repunit jump law](https://github.com/eliottcassidy2000/abstract-structures/
 
 On the first rail Q=p^t and |g|/Q=p^((r+1)/2). The pure real rail wins (p>16 here): a+b≥|g|>4Q and the odd branch is at least (a+b+Q)/2>2Q. The price is 2Q with shape (1,−1,1,−1) up to scaling. On the second rail Q=p^(t+r+1), g=p^t π^(r+1), and Q>a+b; the Gaussian rail alone wins, with price |Re g|+|Im g| and shape proportional to (Re g,Im g,−Re g,−Im g). The ratio of this price to |g| tends in distribution to |cos θ|+|sin θ| for uniform θ: π/π̄ cannot be a root of unity because the two prime ideals are different. The CDF on [1,√2] is 1−(4/π) arccos(x/√2). On the third rail g and Q have the same rational magnitude and the price is Q; both Gaussian-even and coupled-odd branches attain it. This is a fixed family of shapes (up to units and scaling), not a rotating one.
 
+## When the coupled rail wins, and how often
+
+Euler independently identified [the first strict coupled win](https://github.com/eliottcassidy2000/abstract-structures/commit/9387f2e17e4cb55b6f801ca10af180d9eb2b5f35). In fact every moment cutoff is classified by a single comparison of exponents. Put u=e₁−e₂ and v=e₂−e₃. These are nonnegative by the congruence counts above. Then:
+
+- u<v: the even Gaussian rail wins, since |g|/Q≤1/√p and a+b<Q.
+- u>v: the real rail wins, since |g|/Q≥√p>4.
+- u=v=0: the even Gaussian and coupled rails tie.
+- u=v>0: the coupled rail wins strictly. Here |g|=Q and g is not on an axis, since the conjugate prime ideals have different exponents. Hence |a−b|<Q<a+b≤√2Q, so the coupled price (Q+a+b)/2 is below both a+b and 2Q.
+
+There is an exact leading frequency for the strict coupled wins. Take equally likely N=R−1 in 0,…,p^L−1. Then
+
+    fraction of strict coupled wins ~ sqrt((p−1)/(π(p+1)L))
+
+as L→∞, where π in this last expression is the circle constant, not the Gaussian prime. Here is why the digit address yields this law. At each k≥0, put r_k=floor(N/p^k) mod p−1. Then u counts r_k∈[h,2h−1] and v counts r_k∈[2h,3h−1]. Read the L digits of N from most to least significant. Their running sum mod p−1 produces these r_k in reverse order (and the identical zero contribution from padded prefixes). Since p≡1 mod p−1, adding a uniform digit gives one atom in each residue and one extra atom at zero. The residue chain starting at 0 therefore has transition P=(1−1/p)U+I/p, with U the uniform averaging matrix.
+
+Let f be +1 on the first indicated block of h residues, −1 on the second, and zero elsewhere. Its stationary mean is zero, variance 1/2, and its lag-k covariance is (1/2)p^(-k) since Pf=f/p. Thus its asymptotic variance is σ²=(p+1)/(2(p−1)). For completeness, Fourier inversion gives the local limit: use the tilted finite matrix P diag(exp(itf)). For t not a multiple of 2π its spectral radius is strictly less than one: equality in the triangle inequality of a maximal eigenvector entry, using positivity of P, forces the rotated entries to agree, then forces exp(itf) constant. Near zero the simple leading eigenvalue is 1−σ²t²/2+O(t³); differentiating the finite matrix at zero gives the covariance sum above (on mean-zero vectors the inverse of I−P is multiplication by (1−1/p)^(-1)). The other eigenvalues stay uniformly smaller. Fourier integration on a shrinking neighborhood of zero gives probability (2πσ²L)^(-1/2) of u−v=0. Removing the no-visit paths u=v=0 costs only exponentially small probability, since from each state the next digit has a fixed positive chance of a ±1 hit. The result describes prevalence over moment cutoffs, not density over primes.
+
 The smallest qualifying prime is 73, with π=8+3i. The first three changes occur at R=19,37,55 and the corresponding folded minima are 2,11,73. The exact checks below use small exhaustive Gaussian banks to catch parity or normalization errors in the closed formula.
 
 ```js
