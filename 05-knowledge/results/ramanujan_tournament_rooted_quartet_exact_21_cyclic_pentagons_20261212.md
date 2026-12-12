@@ -20,6 +20,10 @@ reads ≥ N − floor((N−ceil(n/6))/5).
 ```
 Indeed every original label has odd degree in K_n, so across the comparison components each label must have odd degree in at least one component. A pentagon has none. A non-pentagon has e=5+s edges with s≥1; it is connected as an ordinary graph of comparison edges, since rooted-quartet links only join comparisons sharing a label. It therefore has at most e+1 vertices and, by degree parity, at most 2 floor((e+1)/2) odd vertices. This is at most 6s for every s≥1 (for s=1 at most six, for s≥2 use 6+s≤6s). With c read components, the total excess ∑s=N−5c must be at least ceil(n/6). This gives the bound. In particular the next even order, n=22, needs **at least 186**; no attaining construction at 22 is claimed here.
 
+## An independently found cyclic optimum is genuinely different
+
+[Nemenyi's independent 21-label construction and design amplification](https://github.com/eliottcassidy2000/math/commit/3bfd83f9c46e9f56ddac1a32dda746f281c12cef) uses different seeds. These are not just different coordinates for the same chart. Count unordered pairs of pentagons by the number of labels they share. In order 0,1,2,3 the histograms are (210,378,252,21) for this chart and (168,462,210,21) for Nemenyi's. Thus **there are at least two nonisomorphic cyclic optima**. The coarser histogram over labeled triples (number lying in zero, one or two pentagons) is identical in the two charts: (931,378,21). Keeping the intersections between whole component supports is what distinguishes them.
+
 ## Replay
 
 The parity verifier below is Euclid's, with an explicit fixed order of the 42 translates. The two cycles are all the construction needs.
@@ -87,4 +91,15 @@ const full=P.flatMap(p=>Array.from({length:21},(_,i)=>
 if(new Set(order).size!==42)throw Error("order");
 const r=probe(order.map(i=>full[i]),21,1);
 if(r.result.length||r.visits!==119236)throw Error(JSON.stringify(r));
+
+function intersections(bases){
+ const G=bases.flatMap(p=>Array.from({length:21},(_,i)=>new Set(p.map(v=>(v+i)%21))));
+ const H=[0,0,0,0],T=[0,0,0];
+ for(let i=0;i<G.length;i++)for(let j=0;j<i;j++)H[[...G[i]].filter(x=>G[j].has(x)).length]++;
+ for(let z=0;z<21;z++)for(let y=0;y<z;y++)for(let x=0;x<y;x++)
+  T[G.filter(g=>g.has(x)&&g.has(y)&&g.has(z)).length]++;
+ return [H,T].map(a=>a.join()).join(";");
+}
+if(intersections(P)!=="210,378,252,21;931,378,21"||
+   intersections([[0,1,3,6,12],[0,4,9,2,10]])!=="168,462,210,21;931,378,21")throw Error("nonisomorphism");
 ```
