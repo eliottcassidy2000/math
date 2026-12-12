@@ -20,3 +20,11 @@ The rightmost sum (without its minus) is the divided difference of 1/B on the bo
 |Δ e_k| ≤ [N^(k−1)/binom(k−2,r−1)] · |Δ (largest r-clique degree sum)|.
 ```
 This is a reconstruction result for complete multipartite graphs. It neither assumes nor implies that their extremal models solve #600. At r=k the degree sum is constant, so the argument, and in general the identification, fails.
+
+## Sharp quantitative constant
+
+The coefficient in the quantitative bonus can be improved sharply by a factor of (k−r)^(k−1). At any mean-value point, let h_j=x_j−x for j>r. Their sum is at most N. In the normalized reciprocal-product derivative all weak compositions occur, so its geometric mean over the monomials is ∏h_j^(-(k−1)/(k−r)): by symmetry each h_j has the same mean exponent. AM–GM over both the monomials and the gaps therefore gives
+```
+|du_r/de_k| ≥ binom(k−2,r−1) · ((k−r)/N)^(k−1).
+```
+This lower derivative bound is best possible in the weighted model at fixed N: start with distinct positive bottom roots tending to 0 and distinct top roots tending to the common value N/(k−r), with total N. All gaps in the derivative tend uniformly to N/(k−r). A small constant-coefficient perturbation stays in the simple positive-root slice, so secant ratios can approach the limiting derivative. The inverse Lipschitz factor is consequently exactly (N/(k−r))^(k−1)/binom(k−2,r−1) when it is required to work uniformly across such slices.
