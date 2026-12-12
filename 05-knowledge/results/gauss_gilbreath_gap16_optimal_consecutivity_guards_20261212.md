@@ -2,7 +2,7 @@
 
 December 12, 2026. All statements here are finite congruence and covering statements. They do not assert the existence of any of these 101-prime patterns.
 
-For each word in the [depth-99 bank](https://github.com/eliottcassidy2000/math/commit/3ce76c98b9162d2701a92125ef936483391294c4), first install the singleton missing-residue congruences already forced by the marked sites. As in [Kaczynski's closure and greedy certificate](https://github.com/eliottcassidy2000/math/commit/4d27d48f64114992fd8ce16c587ced31363552bf), keep one legal start residue per additional prime, with the goal of forcing every unmarked odd site composite. **The minimum additional count is exactly 22 for 50 words and 23 for the other 30.** Including the forced odd primes, the exact counts are 34 for 32 words, 35 for 42 words, and 36 for 6 words in this fixed-base model. The exhibited optimal certificates use primes at most 463 and full moduli (including 2) of 61 to 67 digits. We do not claim that their largest prime or modulus is minimized.
+For each word in the [depth-99 bank](https://github.com/eliottcassidy2000/math/commit/3ce76c98b9162d2701a92125ef936483391294c4), first install the singleton missing-residue congruences already forced by the marked sites. As in [Kaczynski's closure and greedy certificate](https://github.com/eliottcassidy2000/math/commit/4d27d48f64114992fd8ce16c587ced31363552bf), keep one legal start residue per additional prime, with the goal of forcing every unmarked odd site composite. **The minimum additional count is exactly 22 for 50 words and 23 for the other 30.** Including the forced odd primes, the exact counts are 34 for 32 words, 35 for 42 words, and 36 for 6 words in this fixed-base model. The exhibited optimal certificates use primes at most 463 and full moduli (including 2) of 61 to 67 digits. The secondary optimum for largest prime is computed below; we do not claim to minimize the modulus.
 
 | Forced odd primes | Free sites after installing them | Optimal new primes | Words |
 |---:|---:|---:|---:|
@@ -95,4 +95,71 @@ for(const w of words){
 if(hist["13,50,22"]!==18||hist["13,50,23"]!==6||hist["12,52,22"]!==32||hist["12,52,23"]!==24||
    lo!==61||hi!==67||top!==463||maxcalls!==728)throw Error("census");
 console.log({hist,lo,hi,top,maxcalls});
+```
+
+## Secondary optimum: the largest allowed prime
+
+Among certificates with the smallest count, the least possible largest prime is between 229 and 421. Precisely eight of the 80 words require 421 to achieve the optimal count, so a universal cap of 379 is not compatible with count optimality. The full distribution, indexed by largest prime, is
+
+    229:4, 239:2, 271:20, 277:10, 283:2, 307:2,
+    313:12, 331:12, 367:6, 379:2, 421:8.
+
+To certify a proposed cap, keep only classes whose primes meet the cap, including the singleton choices. The matching recursion now spends a distinct allowed prime even on a singleton. For each word the replay finds a certificate at the stated cap and exhausts the preceding prime without a solution at the optimal count. Monotonicity in the cap then excludes all smaller caps. This optimizes the maximum prime, not the product of the primes. The certificates found at these caps use 61 to 66 modulus digits.
+
+### Cap replay
+
+Append this to the preceding script. The exact count result remains unchecked here only if the preceding replay is removed; both should run together.
+
+```js
+function guardMinCapped(F,U,G,PS,top=Infinity,target=null){
+ G=G.filter(([p])=>p<=top); PS=PS.filter(([p])=>p<=top);
+ const n=U.length,large=G.filter(([q,R])=>R.some(([,a])=>a.length>=3)).map(([q,R])=>[q,R.filter(([,a])=>a.length>=3)]),pc=x=>{let s=0;for(;x;x&=x-1n)s++;return s;};
+ const L=large.map(([q,R])=>[q,R.map(([r,t])=>[r,t,t.reduce((s,i)=>s|1n<<BigInt(i),0n)])]);
+ let M=0,good=[];
+ function all(i,B,k,used){if(i===L.length){let g=pc(B)-2*k;if(g>M)M=g;good.push([B,k,used.slice(),g]);return;}
+  all(i+1,B,k,used);let [q,R]=L[i];for(const [r,t,W]of R){used.push([q,r,t]);all(i+1,B|W,k+1,used);used.pop();}
+ }
+ all(0,0n,0,[]);
+ const h0=Math.ceil((n-M)/2),full=(1n<<BigInt(n))-1n;
+ const opts=Array.from({length:n},()=>[]),pbits=new Map(PS.map(([q],i)=>[q,1n<<BigInt(i)]));
+ const single=U.map(x=>PS.flatMap(([q,A])=>!A.has(x%q)?[[q,x%q,pbits.get(q)]]:[]));
+ for(let [q,R]of G)for(let [r,t]of R)for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++){opts[t[i]].push([t[j],pbits.get(q),q,r]);opts[t[j]].push([t[i],pbits.get(q),q,r]);}
+ let calls=0;
+ for(let h=h0;h<=(target??h0+4);h++) for(const [B,k,S,g]of good){if(g<n-2*h)continue;
+  const start=full^B,slack=2*(h-k)-pc(start);if(slack<0)continue;
+  const cols=S.reduce((r,[q])=>r|pbits.get(q),0n),sol=[];
+  function go(V,C,s){
+   if(!V)return true;calls++;
+   let idx=-1,best=null;
+   for(let i=0;i<n;i++)if(V>>BigInt(i)&1n){
+    let r=opts[i].filter(([j,b])=>(V>>BigInt(j)&1n)&&!(b&C));if(best===null||r.length<best.length){idx=i;best=r;}
+    if(!r.length)break;
+   }
+   let x=V^(1n<<BigInt(idx));
+   for(let [j,b,q,r]of best){sol.push([q,r,[idx,j]]);if(go(x^(1n<<BigInt(j)),C|b,s))return true;sol.pop();}
+   if(s)for(let [q,r,b]of single[idx])if(!(b&C)){sol.push([q,r,[idx]]);if(go(x,C|b,s-1))return true;sol.pop();}
+   return false;
+  }
+  if(go(start,cols,slack))return {lower:h0,opt:h,calls,M,cert:S.concat(sol).map(([q,r,t])=>[q,r,t.map(i=>U[i])]),base:F.length,free:n};
+
+ }
+ return {lower:h0,calls,M,base:F.length,free:n};
+}
+const declared=[271,271,239,367,271,307,313,313,313,229,277,229,331,271,271,271,271,277,271,313,331,421,367,421,271,379,271,421,277,367,283,421,313,277,331,331,313,277,331,331,331,313,421,229,331,271,421,313,421,367,277,277,367,229,277,271,379,307,421,271,331,271,283,277,331,271,271,313,367,239,313,271,277,313,313,331,271,271,331,271];
+const caps={};let dmin=Infinity,dmax=0;
+for(const [i,w] of words.entries()){
+ const {X,F,U,G}=build(w),cost=guardMin(F,U,G).opt,q=declared[i],prev=P[P.indexOf(q)-1];
+ const choices=P.filter(p=>!F.some(([r])=>p===r)).map(p=>[p,new Set(X.map(x=>x%p))]);
+ if(guardMinCapped(F,U,G,choices,prev,cost).cert)throw Error("cheaper cap");
+ const z=guardMinCapped(F,U,G,choices,q,cost);
+ if(!z.cert)throw Error("missing cap");
+ const cert=F.concat(z.cert.map(x=>x.slice(0,2)));
+ if(cert.length!==F.length+cost||new Set(cert.map(x=>x[0])).size!==cert.length||
+    X.some(x=>cert.some(([p,a])=>x%p===a))||U.some(x=>!cert.some(([p,a])=>x%p===a)))
+  throw Error("bad cap certificate");
+ const d=(2n*cert.reduce((s,[p])=>s*BigInt(p),1n)).toString().length;
+ dmin=Math.min(dmin,d);dmax=Math.max(dmax,d);caps[q]=(caps[q]??0)+1;
+}
+if(dmin!==61||dmax!==66)throw Error("digits");
+console.log({caps,dmin,dmax});
 ```
