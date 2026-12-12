@@ -9,7 +9,7 @@ Let C be the 525-by-1750 switch-triangle incidence from [Ramanujan's saturation 
 3. One uniform layer repairs every multiple: mz+1 is nonnegatively integrally fillable for all m≥0. In particular the all-ones vector itself is fillable.
 4. On the face forced by the zero rows of z, the integral defect is exactly one Z/2. Over the entire signed triangle lattice that bit disappears.
 
-This is the difference between having an integral class after cancellation and having an effective representative on a prescribed support. It does not contradict Parmenides' one-physical-edge result: this face uses 25 such edges.
+This is the difference between having an integral class after cancellation and having an effective representative on a prescribed support. It does not contradict Parmenides' one-physical-edge result: this face uses 25 such edges. In parallel [Fermat found a smaller, 14-unit hole](https://github.com/eliottcassidy2000/math/commit/ce9578da7040019290bab241486ce1582551f323). The construction here gives an order-five symmetric face and tests exactly what repairs it.
 
 ## The small certificate
 
