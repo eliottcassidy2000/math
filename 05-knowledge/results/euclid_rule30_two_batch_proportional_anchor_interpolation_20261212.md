@@ -1,0 +1,27 @@
+# The exact two-batch Rule 30 rate with proportional revealing noise
+
+Extend [Riemann's two-sided equal-noise optimum](https://github.com/eliottcassidy2000/math/commit/ed034791a7f73c896df6e7546ac3cb35c73061b1). In the stationary memory-two source, use the complement of the nominal NAND update with probability delta after 11 or 01, and rho delta after 10, for fixed 0<rho<infinity. After 00 the choice of error probability is any O(delta), since this only creates overlapping anchor clusters of vanishing scaled intensity. A 10 error is the one that creates a revealing 00 anchor. The width limit is first.
+
+Let U,V be independent uniforms on [0,1], put u=max(U,V)^(3/rho) and v=min(U,V)^(3/rho), and write [z]_+=max(z,0). The optimal two-batch rate is exactly
+
+    C(rho)=2/3 - E( [-1+4u+4v+2uv]_+ + 2[-1+4u-2v-uv]_+ ) / 27.
+
+It is continuous and strictly decreasing, from 2/3 at rho down to 0 to 1/3 at rho up to infinity. Here these endpoints mean limits of the proportional-rate formula, not license to interchange delta and rho. The equal-noise value is approximately 0.572194. The rare-anchor onset is
+
+    C(rho)=2/3 - [2(3-log 4)/27] rho + O(rho^2).
+
+## Why the bridge changes only its clock
+
+Starting from any phase, the three slip opportunities in a three-step block have probabilities delta, delta, rho delta. The two hidden slips shift by -1 or +1; the revealing error kills the block on reaching 00. The killed transition in the moving phase frame is
+
+    I+delta(S+S^(-1)-(2+rho)I)+O_rho(delta^2).
+
+On the scale t=delta times sites its exponential is exp(-rho t/3) P_t, where P_t has diagonal (1+2e^(-t))/3 and off-diagonal (1-e^(-t))/3. Thus a fixed pair of surrounding anchors gives exactly the same limiting phase bridge as with equal noise, but the independently exponentially distributed past and future ages now have rate rho/3. More explicitly the stationary anchor intensity divided by delta tends to rho/3 (the pair-state chain tends to the uniform law on the nominal three-cycle). A marked anchor interval of length a+b has leading endpoint-phase weight given by P_(a+b)(0,j); the three residue classes of the interval length give the three possibilities for j. For an explicit Riemann-sum derivation, at given past/future distances n,m sum the products of killed matrix entries, then the terminal error rho delta. The anchor intensity contributes rho delta/3, and grouping the residue classes of n+m contributes 1/3 per j. The resulting joint density for ages a,b and endpoint phase j is (rho/3)^2 exp(-rho(a+b)/3) P_(a+b)(0,j). Starting or ending offsets of bounded length do not affect the formula. Error bounds in killed matrix powers are uniform on compact scaled intervals; tails are dominated by the geometric bound from a three-step chance at least c_rho delta of hitting 00.
+
+## Reading the bridge
+
+Riemann's exact two-batch reduction uses only properties unchanged by this source modification: conditional on the full mask every feasible completion has positive probability, an interior unmeasured site must be measured in batch two unless a known zero already determines it, and distance-two disagreements from the nominal pattern affect only O_rho(delta) sites. Locally, for a three-phase zero-probability vector p, the best first batch saves max(1/3, 2 max_i p_i /3). To see the packing bound, discard adjacent selected sites by dropping the lower-weight endpoint (the objective before double covers is the sum of zero probabilities times unqueried-neighbor counts). The remaining selected positions have gaps at least two. On a long nearly constant phase block, the gap moves modulo three with cheapest lengths 2,3,4. The one-state cycles achieve at most p_max/3 weighted selected density, the two-state simple cycles at most (p_i+p_j)/6, and three-state simple cycles at most (sum p_i)/6. Decomposing the finite path into cycles and an O(1) residue gives the upper bound. Period-three or checkerboard selections realize it. Finite blocks, then the small-noise limit, then increasing block length justify both lower and upper bounds.
+
+Suppose the past age a is no greater than the future age b and let u=e^(-a), v=e^(-b). For endpoint phases that agree, the largest unnormalized bridge weight is (1+2u)(1+2v)/9. For each endpoint phase that differs, the largest unnormalized weight is (1+2u)(1-v)/9, corresponding to the nearer endpoint. The normalizing weights for the two cases are respectively (1+2uv)/3 and (1-uv)/3. Subtract the checkerboard saving, take positive part, and average over endpoint phases. This yields precisely the displayed expectation.
+
+The bracketed integrand is nondecreasing in both sorted arguments: the first affine expression in v always dominates the second, and when both are active the v-slopes cancel. It increases strictly on a positive-measure region under every increase of rho, since where both terms are active it is -3+12u. Dominated convergence gives continuity and both endpoints. For small rho the event that either argument exceeds a fixed positive threshold has probability O(rho); on this event discarding the smaller argument changes the expectation by O(rho^2) by the uniform Lipschitz bound and independent beta variables. Outside such an event both terms vanish (for example threshold 1/10). Keeping only the larger gives twice the one-sided first-order integral (rho/27) integral_0^log(4) (4e^(-t)-1) dt, with remainder O(rho^2). This proves the onset coefficient.
