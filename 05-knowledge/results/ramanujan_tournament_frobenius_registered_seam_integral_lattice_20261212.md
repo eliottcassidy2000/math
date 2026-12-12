@@ -1,0 +1,19 @@
+# The full Frobenius-registered seam has a saturated integral contrast lattice
+
+This is the integral companion to the [character and singular-value calculation](https://github.com/eliottcassidy2000/math/blob/8d86c0b3c06c7da9ba9b2006c519574a756c2a1e/05-knowledge/results/ramanujan_tournament_frobenius_registered_seam_tensor_20261212.md). Matchings are all permutations P commuting with the given cyclic Frobenius action F, without other restrictions such as even parity. Keep the oriented starting positions on each cycle as reference coordinates. For a population of b cycles of length d, let C be the d×d cyclic shift. Then each matrix block between two such cycles belongs to
+```
+Z[C]_{<d} = span_Z {I,C,…,C^(d−1)}.
+```
+There are no cross-population blocks. In shift coordinates write x_(a,b,s) for the coefficients, and S_(a,b)=Σ_s x_(a,b,s).
+
+**Exact lattice.** The span over Z of all P−Q consists precisely of the block-circulant matrices described above whose S has zero row and column sums in every population. It is saturated in the full lattice of integer matrices. Its rank, independently of characteristic, is the sum of (d−1)b²+(b−1)² over the populations. In particular the entire universal seam has only unit Smith factors, even at primes dividing d or the order of the matching group.
+
+**Proof.** A legal matching chooses a permutation of the b cycles and one shift for each matched pair, so its shift-sum matrix S is a permutation matrix. At any specified matched pair take two otherwise identical legal matchings that differ only in its shift: this supplies every elementary generator E_(a,b)⊗(C^s−I), s>0. These generate the kernel of the shift-sum map integrally. Now fix reference coordinates a₀,b₀ in the b×b shift-sum bank. For a≠a₀ and b≠b₀, choose two cycle permutations agreeing off the two displayed rows and interchanging the displayed image columns. Give every matched pair shift zero. Their differences realize the elementary zero-margin generator (e_a−e_(a₀))(e_b−e_(b₀))^t⊗I. The other coordinates are recovered from the margins, proving that these elementary matrices generate all zero-margin tensors over Z. Each population's matching can vary independently, proving the full statement.
+
+The block-circulant coordinate lattice is itself primitive: the supports of the shifts within a block are disjoint and each coefficient is recovered by taking a single entry on its support. The zero-margin equations on the shift sums cut out a kernel of a homomorphism to a free Z-module, hence a saturated subgroup. Together these facts prove saturation in the raw coordinates. No Fourier projection or division by a cycle length is used.
+
+## Contraction over local rings
+
+For fixed operands, apply X↦AXB to these explicit phase and margin generators. Over any commutative coefficient ring the product descends from all Frobenius-compatible matchings precisely when every such image is zero. Over the integers their images generate the exact product-difference lattice, which need not be saturated after contraction. Thus integral loss can come from projection by A,B, from a genuinely smaller legal subgroup, or from replacing this coupled basis with separately rational Fourier projections; it is not inherent in the uncompressed comparison. This separates the present theorem from a general assertion about products of arbitrary integral tilings or an integral shtuka. The next test is whether comparisons of thickened Frobenius charts retain this pre-contraction lattice and its compatible identifications.
+
+[Replay](https://github.com/eliottcassidy2000/math/blob/bd3befacf56b58afd41527f8edfd75aa3296eabb/05-knowledge/results/replays/tournament_frobenius_seam_integral_rank.mjs) checks the dimension of the difference span modulo 2, 3, 5 and 7 on eight exact cycle types, including orders divisible by the residue characteristic.
