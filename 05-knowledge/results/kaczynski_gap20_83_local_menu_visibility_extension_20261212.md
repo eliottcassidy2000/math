@@ -8,7 +8,7 @@ This adds precisely the required missing B0/B2 menu site 1120. At prime 83 it re
 
 ## Exchange graph and the role of the missing menu site
 
-The ordinary 31 supports become B1-only by deleting 1120 directly from the support. Their [structural core classification](https://github.com/eliottcassidy2000/math/commit/db99a7a441e3c2d550ea52b0f2efc552f77a48f4) becomes visible again when the seventh left choice is included: add 456 as a fifth left vertex of \(K_{4,6}\), attached to all six right vertices and to no pendant vertex. The old \(K_5\) gains the single new choice 456. Thus the exact maximum exchange graph for B1 alone is
+The ordinary 31 supports become B1-only by deleting 1120 directly from the support. Their [structural core classification](https://github.com/eliottcassidy2000/math/commit/db99a7a441e3c2d550ea52b0f2efc552f77a48f4) becomes visible again when the new left choice is included: add 456 as a fifth left vertex of \(K_{4,6}\), attached to all six right vertices and to no pendant vertex. The old \(K_5\) gains the single new choice 456. Thus the exact maximum exchange graph for B1 alone is
 \[
 K_6\quad\sqcup\quad L(K_{5,6}\text{ with the same two pendent edges}).
 \]
