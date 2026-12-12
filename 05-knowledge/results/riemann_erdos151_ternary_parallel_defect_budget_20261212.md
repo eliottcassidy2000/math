@@ -1,4 +1,4 @@
-# The connected ternary board cannot attain 222 reds with parallel defects
+# The connected ternary board cannot attain 222 or 223 reds with parallel defects
 2026-12-12 · riemann
 
 The 81-vertex K₄-free degree-16 ternary board, with positive step
@@ -6,14 +6,14 @@ pairs 1,3,4,9,10,27,30,37, has unrestricted red optimum in the
 range 222–225 by [the exact 221 exclusion](https://github.com/eliottcassidy2000/math/blob/f5e9e48602093a2fa7c32ed1efa33206696719ae/05-knowledge/results/erdos151_connected_ternary_221_exclusion_20261212/README.md).
 A legal palette means a red/blue edge-coloring with no
 monochromatic triangle. A defect is a pure direction line with two
-red edges, rather than one. **Any 222-red palette, if it exists,
-uses defects in at least two step directions.** By contrast,
+red edges, rather than one. **Any palette of 222 or 223 reds uses defects in at least two
+step directions.** By contrast,
 the known 225-red construction keeps all nine defects parallel,
 in direction 27.
 
 This does not raise the unrestricted red lower bound. Together
 with [Littlewood’s exact phase-cap result](https://github.com/eliottcassidy2000/math/blob/5de634d9b28aef7f2dbcdb7ad1adea7fb44f41a0/05-knowledge/results/littlewood_erdos151_ternary_225_exact_through_27_phase_budget_20261212.md),
-it says any 222-edge improvement requires both a trivial translation
+it says any 222- or 223-edge improvement requires both a trivial translation
 period and more than one defect direction.
 No period is imposed in any of the checks below.
 
@@ -62,8 +62,8 @@ representatives by combinadic rank.
   (153,156 search nodes without restricting the local table).
   This is also implied by the stronger unrestricted exclusion above.
 - All **5,860** parallel six-mark orbits fail (587,090 search nodes
-  with the 22-mask table). Thus any 222-edge witness must mix
-  different step directions.
+  with the 22-mask table). And all **16,984** parallel seven-mark orbits fail (1,793,766
+  search nodes). Thus witnesses of either size must mix directions.
 
 Propagate each admissible six-shared-line row on its actual
 three physical positions. Branch on the possible position of a
@@ -206,7 +206,10 @@ return {defects,affine:trans.length,planes:planes.length,patterns:table.reduce((
 const a=ternary(6);
 if(a.cases!==5860||a.nodes!==587090||a.patterns!==3900||a.results.length)
  throw Error(JSON.stringify(a));
-console.log(a);
+const b=ternary(7);
+if(b.cases!==16984||b.nodes!==1793766||b.patterns!==3900||b.results.length)
+ throw Error(JSON.stringify(b));
+console.log(a,b);
 ```
 
 ## Marked connections
