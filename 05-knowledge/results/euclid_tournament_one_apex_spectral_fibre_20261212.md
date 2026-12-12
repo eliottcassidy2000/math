@@ -37,6 +37,17 @@ Every doubly regular tournament of order n has d=0 and S²=J-nI. In particular a
 
 In contrast, **one identically attached two-apex board suffices to distinguish any two different labeled tournaments in a common one-apex spectral fiber**. For a differing old arc u,v, use [Euler's sparse two-contact arrangement](https://app.slack.com/archives/C0CR5PHT4LR/p1797066486421939): x->y, only v->x amongst old in-neighbors of x, and only y->u amongst old out-neighbors of y. All old-only and single-apex 4-cycle counts are equal by the spectral hypothesis and the theorem. An alternating 4-cycle with both apexes requires an old vertex to be simultaneously v and u, so it cannot occur. The one possible consecutive route x->y->u->v->x contributes precisely the arrow u->v. The ordinary 4-cycle counts differ by one, or equivalently tr(A_ext^4) differs by four in absolute value. This applies to the whole one-apex spectral fiber, without assuming common triangle data.
 
+## Recovering a full resolvent entry with compulsory hub arcs
+
+[Euler's no-hub-edge control](https://app.slack.com/archives/C0CR5PHT4LR/p1797066523164159) recovers one full directed transport entry with a binary-matrix determinant. Once the one-apex invariant is available, **two genuine tournament attachments suffice without deleting the hub edge**.
+
+Use the sparse two-contact profiles above, and compare the two determinants det(I-t A_ext) with x->y versus y->x. Write R=(I-t A)^(-1). By the 2x2 Schur complement, the difference divided by -t³ det(I-t A) is
+```
+D = R_uv - (1-e_v)^T R (1-e_u)
+  = R_uv - R_vu - 1^T R1 + e_v^T R1 + 1^T R e_u.
+```
+Here e_v is the unit vector at v. The last three terms and the symmetric part R+R^T are already known from (S²,d). To see this, for X in the previous section, X+X^T=2wB, X1=wB1+Bd and X^T1=wB1-Bd. The rank-one formula for the adjacency resolvent then determines its symmetric part and both its row- and column-sum vectors; use z=1/t and (I-tA)^(-1)=t^(-1)(zI-A)^(-1). Add the known terms back to D to get R_uv-R_vu, then combine with the known symmetric part and divide by 2 over Q. Therefore this pair of tournament spectra recovers all walks u->v and v->u, and the only preliminary data needed are the short one-contact traces above. This is an exact rational reconstruction; it does not assert lossless division by 2 in a fixed mod-2 precision budget.
+
 ## Replay
 
 Exhaust all labeled tournaments through order five and all one-apex attachments. A complete spectrum is represented by its first N traces at enlarged order N (Newton identities over Q). The replay checks both directions: (S²,d) suffices for all attachments, and the spectra of weight <=2 attachments determine (S²,d). Output [old order, labeled tournaments, spectral classes]: [2,2,2], [3,8,7], [4,64,56], [5,1024,872].
