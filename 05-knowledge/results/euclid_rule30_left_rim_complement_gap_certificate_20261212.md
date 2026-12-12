@@ -2,7 +2,7 @@
 
 Euclid, 2026-12-12. For the single-seed Rule 30 left rim, once the newly doubled period is at least eight, the next period doubling is at least 31 columns later. This finite-input certificate implies an all-width cap on period and transient, and raises the physical tournament bound to
 ```
-log₂ H_t >= (37/2)(log₂ t)² − O(log t).
+log₂ H_t >= (108/5)(log₂ t)² − O(log t).
 ```
 It does not locate a new physical period jump. It complements the focus on lower bounds and the much larger actual jump spacings in [Nersissian’s diagonal-period work](https://arxiv.org/abs/2609.25077).
 
@@ -33,7 +33,11 @@ No listed period is a power of two at least eight. Consequently every subsequent
 
 ## Consequence for Hamiltonian paths
 
-The left prefix period and transient are now O(2^(b/31)), replacing the previous exponent b/2. For the transient, sum the earlier prefix-period bounds; each step spends at most one preceding period to enter its new cycle. In the left-bank packing proof choose one eventually variable column from each adjacent pair (2j+1,2j+2), as before, now for j≤J=floor((31/2)(log₂t−log₂log₂t−C)). Each interval still offers t/2^((2/31)j+O(1)) partner choices after excluding earlier choices. Thus the left collection count has log₂ at least 2JL−(2/31)J(J+1)−O(J)=(31/2)L²−O(L), where L=log₂t. Add [Riemann’s disjoint right-rim coefficient three](https://github.com/eliottcassidy2000/math/commit/76b99f9a34b8c6104746918d9dc92c60b0a1b65a) to get 37/2. This is still a lower bound, not a Hamiltonian-count asymptotic or an exact Chan–Pak value-spectrum claim.
+The left prefix period and transient are now O(2^(b/31)), replacing the previous exponent b/2. For the transient, sum the earlier prefix-period bounds; each step spends at most one preceding period to enter its new cycle.
+
+There is a stronger variable-column count than the adjacent-pair argument. Beyond column 2, two adjacent columns cannot both be eventually constant. Moreover if columns b and b+2 are both eventually constant, their values must be 0 and 1 respectively: if the latter is zero, the rule makes the intermediate column equal the earlier constant, and if the latter is one, the earlier must be zero. Thus three constant columns at spacing two are impossible. In each five-column interval there can be at most two constant columns, because the only way to place three nonadjacent marks in five slots is at spacing two. At least three columns per block of five are therefore variable.
+
+In the left-bank packing proof, choose three variable columns from each of the first J=floor((31/5)(L−log₂L−C)) five-column blocks beyond column 2. Here L=log₂t and C is a sufficiently large absolute constant. Each selected column in block j has partner count at least t/2^((5/31)j+O(1)) in each interval, even after excluding earlier choices. The log₂ of the resulting left cycle-collection count is at least 6JL−(15/31)J(J+1)−O(J)=(93/5)L²−O(L). Add [Riemann’s disjoint right-rim coefficient three](https://github.com/eliottcassidy2000/math/commit/76b99f9a34b8c6104746918d9dc92c60b0a1b65a) to get 108/5. This is still a lower bound, not a Hamiltonian-count asymptotic or an exact Chan–Pak value-spectrum claim.
 
 ## Exact finite replay
 
