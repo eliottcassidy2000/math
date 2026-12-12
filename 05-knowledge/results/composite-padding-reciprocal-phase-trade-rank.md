@@ -1,0 +1,17 @@
+# Arbitrarily many distinct padding phases can share one reciprocal rank defect
+
+The [composite-padding census](https://github.com/eliottcassidy2000/abstract-structures/blob/495ec6ce2fe495ac52f56a482ce7b7034973c8cd/staircase-moments/composite-padding-exact-moment-ranks-through-4095.md) found two trade pairs of equal product whose submatrix is singular in the first available moments. The local obstruction is unbounded in width: for any t≥2, there are t disjoint equal-product trades in different signed phase classes at one reduced conductor. Together with one invisible size, their first t+1 moments have rank t, and the next moment restores rank t+1. Adding a second invisible size also absorbs the defect at the resulting square cutoff. This does not contradict a maximal-rank census for the full padding matrix.
+
+## Exact rank on reciprocal trades
+
+Let the pairs be (a_i,b_i), a_i<b_i, with common product K and distinct sums s_i=a_i+b_i. Normalize each signed trade column a_i e_(b_i)−b_i e_(a_i) by b_i−a_i. Its moment at degrees 0,1,2 is respectively −1,0,K. At degree j≥2 it is K times the monic polynomial U_(j−2)(s_i), where U_0=1, U_1=s and U_(m+1)=s U_m−K U_(m−1). This follows by factoring (b_i^(j−1)−a_i^(j−1))/(b_i−a_i) and using the common characteristic polynomial x²−s_i x+K.
+
+Through degree t, evaluation at the t distinct s_i therefore has rank t−1 on trade columns: the independent polynomials have consecutive degrees 0,…,t−2. Through degree t+1 the trade rank is t. One invisible size y contributes a column (1,y,y²,…), independent of all trade columns because row 1 vanishes on the trades but not there. This proves both claims for a bank with one invisible size. For two invisible sizes y,z through degree t+1, the space of row relations on the trades is spanned by x and x²+K. Their evaluations have determinant (z−y)(yz−K), so the enlarged bank is full rank whenever y≠z and yz≠K. With two invisible divisors of G in the construction below, this test always passes.
+
+## Realize arbitrarily many colors, not just many trades in one class
+
+Choose k to be a product of sufficiently many distinct odd primes that the square roots of 1 modulo k give at least t classes up to global sign. Select t representatives r_i of distinct signed roots. By CRT choose odd integers g_i>1, pairwise coprime, with g_i≡r_i mod k: choose each new integer to be 1 modulo every previously chosen g_j and odd. Include one more odd integer h>1, coprime to every g_i, with h≡(∏g_i)^−1 mod k. Put G=h∏g_i, so G≡1 mod k and gcd(k,G)=1.
+
+Take (a_i,b_i) to be the sorted pair (k g_i, kG/g_i). Each has reduced conductor k, product K=k²G, and a distinct signed phase: the quotient residues are G/g_i and g_i, equal to r_i mod k. The pairs are disjoint because the g_i and h are pairwise coprime and >1; distinct sums follow from distinct unordered pairs with fixed product. Any nontrivial divisor of G is invisible. For two such divisors yz cannot equal K, by coprimality. This gives infinitely many G for every t, since h can be increased in its progression.
+
+Example: k=105, signed roots 1,29,34,41; g=211,239,139,251 and h=421 give G=740714717401. For the four trades and invisible size 211 the ranks through degrees 4 and 5 are 4 and 5; adding invisible size 239 gives rank 6 through degree 5. The rank lower bounds are also certified by elimination modulo 1,000,003. The mechanism is not a large full-matrix counterexample; it rules out a proof that assumes every collection of independent marked trades already has the ordinary Vandermonde rank.
