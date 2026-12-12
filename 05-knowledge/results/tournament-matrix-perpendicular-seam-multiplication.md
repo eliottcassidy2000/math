@@ -35,4 +35,10 @@ Pr(rank(AB−ARB) = a) ≥ 1 − 2(2^a+3a−1)/2^n.
 ```
 Indeed if both factors have rank a, the first is injective and the second surjective through the a-dimensional interface. Hence even deleting *both* seams from the input does not make their registrations agree under multiplication; it leaves a typically full-rank difference on the intervening square channels.
 
+## Two flips: an alternating loop forces a permutation-only loss
+
+Compare B with RBR, as when both a preceding and a following junction are reflected and the outer operators are identity. For arbitrary binary middle B the exact largest difference rank over any field is 2a. The upper bound follows from RBR−B=(R−I)BR+B(R−I). For equality use B on each reversal pair as the invertible binary block [[1,1],[0,1]], and as identity at any fixed center. The difference on a pair is [[0,−1],[1,0]], of rank two even in characteristic two.
+
+If B is required to be a **permutation matrix**, the exact largest rank for even n is instead n−2. Indeed left multiply by B^(-1) and write B^(-1)RBR=QR, the product of two fixed-point-free matchings R and Q. Their union is a disjoint family of even alternating loops (a common matched edge counts as a doubled two-edge loop). A product QR moves by two steps on each loop, giving two cycles per loop, and rank(I−QR)=n−number of cycles. Choose Q so the union is a single loop to attain n−2. For odd n the two matchings each have one unmatched port. Choosing their union as one alternating path covering all n vertices makes QR an n-cycle: it traverses one parity of the path positions, then returns through the other parity. This attains n−1, already the arbitrary binary upper bound 2a. Thus the loop obstruction is exact for even-order permutation carriers and disappears either at a boundary port or when the middle relation can branch.
+
 **Scope:** this is a dictionary for labelled tilings, directed path composition, and the cost of forgetting a matching. It does not assert that either matching descends to every unlabelled metagraph quotient or supplies a global Frobenius comparison.
