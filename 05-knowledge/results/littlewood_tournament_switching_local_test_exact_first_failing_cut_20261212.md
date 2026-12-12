@@ -21,6 +21,12 @@ All chosen edges cross H, so switching H removes exactly 2s−rm edits (one or t
 
 For the exceptional even-order pair, singleton tests impose d(v)≤(n−2)/2. The number of selected crossing edges of any two-vertex cut is at most the sum of its two degrees, hence at most n−2, exactly half the cut size. A pair cannot improve. In odd order the r=2 witness consists of two saturated nonadjacent hubs, giving precisely the obstruction seen in the edit-shell work (no assertion about their quartic weight being optimal at that quotient radius).
 
+## When is the local minimum strict?
+
+At this same minimal budget every smaller switch can be made **strictly uphill** when m is even and r≥4, or m is odd and r≥5. In the even-complement branch, t(r−t)≥r−1>2 for every smaller nonempty cut. In the odd-complement branch the degree bound is already strict for t≤r−2. For t=r−1, only floor(r/2)+1<r−1 vertices have degree L+1 when r≥5; all other vertices have degree at most L in our construction. This makes the last smaller-cut check strict as well.
+
+These small parity exclusions at the threshold are necessary. Any improving r-cut at this first budget must contain all selected edges across it, since only s selected edges exist. With m even and r=3, some hub has degree at least L+1, already the singleton half-cut (so singleton ties are unavoidable). With m odd and r=2 the same argument uses total 2L+2. With m odd and r=3 or 4, all but the lowest-degree hub have degree sum at least (r−1)(L+1), since the total is rL+r−1 and the lowest degree is at most L. Those r−1 hubs form a cut with exactly that half-capacity. Passing all smaller tests therefore entails a tie. Strict local minimality cannot be inferred from merely checking for improving cuts in these boundary cases.
+
 ## Exact replay
 
 The following tests 5 examples in both parity branches and enumerates 226711 smaller or equal vertex cuts. The capacity proof handles all orders and all greater cuts.
