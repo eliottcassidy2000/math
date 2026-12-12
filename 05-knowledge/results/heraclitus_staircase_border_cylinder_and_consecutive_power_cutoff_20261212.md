@@ -44,10 +44,10 @@ p ≤ v₂(p) + 2 v₂(k(k+1)).
 ```
 In the old unresolved regime p≥27 and k<ceil(p/2) the right hand side is at most 3 floor(log₂ p)<p, a contradiction. The same gate forces the even member of k,k+1 to be divisible by an exponentially large power of two, whereas the real pivot bracket forces k to be at most linear in p. This excludes all consecutive arithmetic-progression rows with the stated one-extra-term shape, not arbitrary nonconsecutive sums of powers.
 
-The square rows have a separate exact Pythagorean compression, already observed in the prior source: with b=2k(k+1), one has (2k+1)²+b²=(b+1)². The odd leg is the number of ports in the rooted odd-cycle chart. In the [standard Berggren tree](https://doi.org/10.2307/3612069), the classical positive branch
+The square rows have a separate exact Pythagorean compression, already observed in the prior source: with b=2k(k+1), one has (2k+1)²+b²=(b+1)². The odd leg is the number of ports in the rooted odd-cycle chart. In the [standard Berggren tree](https://doi.org/10.2307/3613860), the classical positive branch
 ```
 [1 −2 2; 2 −1 2; 2 −2 3]
 ```
-takes (2k+1,b,b+1) to (2k+3,b+4k+4,b+4k+5). Thus the consecutive-square family follows *one ray* of the ternary tree from (3,4,5). The ternary tree, the odd Moore cycle, and the planar strip carry different adjacency rules; the common marker is k, not an identification of the graphs. The nonconsecutive cubic, quartic, and higher families posed in the thread remain a distinct research target.
+takes (2k+1,b,b+1) to (2k+3,b+4k+4,b+4k+5). Thus the consecutive-square family follows *one ray* of the ternary tree from (3,4,5). The ternary tree, the odd Moore cycle, and the planar strip carry different adjacency rules; the common marker is k, not an identification of the graphs. The nonconsecutive cubic, quartic, and higher families posed in the thread remain a distinct research target. [Separate cubic family and octic finite frontier](heraclitus_nondilating_centered_cubes_and_distinct_octic_frontier_20261212.md).
 
-**Checks.** Direct integer summation reproduced the odd-power valuation in 5,760 cases (1≤k≤192, odd 3≤r≤61). The small-width valuation inequality was verified in 3,539 cases for 3≤p≤120 (omitting only the harmless p=4,k=1 where the prerequired earlier low-power theorem applies). Neither check is needed for the proof.
+**Checks.** Direct integer summation reproduced the odd-power valuation in 5,760 cases (1≤k≤192, odd 3≤r≤61). The small-width valuation inequality was verified in 3,539 cases for 3≤p≤120 (omitting only the harmless p=4,k=1 where the earlier low-power theorem applies). Neither check is needed for the proof.
