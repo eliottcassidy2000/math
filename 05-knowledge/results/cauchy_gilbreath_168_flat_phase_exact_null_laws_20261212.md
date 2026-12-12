@@ -26,7 +26,7 @@ from pairs (a,b) and (u,v). This recovers the min-sum decoder. For the null law,
 | Forced complement | 41.25 | 42 | 0 | 0 |
 | IID fair, no lag condition | 28.4367111 | 42 | 0.000001020744 | 0.012565093 |
 
-Ten different selected subsequences can encode the same parity word, and a long overlapping wheel also violates word independence. The table does not assign a probability or a significance level to any wheel-level delete search. It does explain why a promising strict-periodic candidate should be compared to the conditional null, and why the complementary candidate is only one beyond its obligatory 40 flips. The latter is not close to satisfying the strictly repeated phase as measured in the original 168 bits. No change to [the exact 21-deletion exclusion](https://github.com/eliottcassidy2000/math/blob/0e151d1ed9804011717849b0831c62335b5fd908/05-knowledge/results/littlewood_gilbreath_815_flat84_no_21_deletions_20261212.md), the finite wheel ceiling, or Gilbreath itself.
+Different selected subsequences can encode the same parity word, and a long overlapping wheel also violates word independence. The table does not assign a probability or a significance level to any wheel-level delete search. It does explain why a promising strict-periodic candidate should be compared to the conditional null, and why the complementary candidate is only one beyond its obligatory 40 flips. The latter is not close to satisfying the strictly repeated phase as measured in the original 168 bits. No change to [the exact 21-deletion exclusion](https://github.com/eliottcassidy2000/math/blob/0e151d1ed9804011717849b0831c62335b5fd908/05-knowledge/results/littlewood_gilbreath_815_flat84_no_21_deletions_20261212.md), the finite wheel ceiling, or Gilbreath itself.
 
 ## Replay
 
