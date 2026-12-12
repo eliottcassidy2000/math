@@ -45,3 +45,7 @@ for(let c=0;c<4000;c++){
 console.log(checks);
 
 ```
+
+### Full 700-site cross-check
+
+Both the ordinary-suffix and linked-suffix builds independently close the 700-site threshold, hence give the same depth 697 ceiling. The lifts and initial filters are identical: 372,570 final boards, 174,744 additional linked-pair failures, and 111,865 phase entries. Replacing the ordinary suffix bound by the physical two-lane table reduces the complete search from **990,480,729 to 718,450,619 nodes** (27.5% less) and from **494,523,865 to 337,683,856 gap calls** (31.7% less). It records 312,858,772 gap rejections and at most 48 assigned bits. Both have zero survivors and zero guard stops. This benchmarks the new suffix bound with the other filters fixed. Run this file with `700 4 73` for the new row; see [the ordinary-suffix certificate](nemenyi_gilbreath_flat84_packed_pair_screen_depth697_20261212.md) for the comparison.
