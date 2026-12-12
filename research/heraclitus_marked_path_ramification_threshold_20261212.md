@@ -22,6 +22,14 @@ For Paley(11), at all arc variables 1 the value is 95095=5·7·11·13·19 and ea
 
 This marks the difference between adding a new path coordinate to change the chart and passing to a ramified place without changing F. It gives precise minimum ramification for the latter choice. It does not give commuting Frobenius correspondences across places or an independent bound on the height of sections in one global marked frame.
 
+### One degree-minimal global field for the four Paley(11) sections
+
+A single pair of arcs, (0,1),(2,5), occurs jointly in 3697 Hamilton paths, a unit at all four p=5,7,13,19. Put D=5·7·13·19=8645 and τ=√D. The field Q(τ) has discriminant D (D is squarefree and D≡1 mod 4), so it ramifies exactly at those four primes. Set all arc variables to 1 except for these two, whose increments are
+```
+τ,    −(95095+17290τ)/(17290+3697τ).
+```
+The multiaffine equation vanishes identically. Both increments at each of the four ramified places have valuation one, so this is **one global rational section satisfying all four prescribed local marks**, not four independently chosen points. Degree two is optimal: degree one cannot work at even one target place. The claim about ramification of the field should not be confused with claiming all arc values are units outside those primes; the displayed denominator already has norm −117859264705. This is a finite common-frame existence test, not an adelic height inequality.
+
 ### Exact replay
 ```js
 function analyze(p,S){const adj=(i,j)=>S.includes((j-i+p)%p),edges=[],id=new Map();
@@ -30,7 +38,7 @@ const n=edges.length,pair=Array.from({length:n},()=>Array(n).fill(0)),sing=Array
 const dfs=(u,used,a)=>{if(a.length===p-1){h++;for(let i=0;i<a.length;i++){sing[a[i]]++;for(let j=0;j<i;j++){pair[a[i]][a[j]]++;pair[a[j]][a[i]]++}}return}for(let v=0;v<p;v++)if(!(used>>v&1)&&adj(u,v))dfs(v,used|(1<<v),[...a,id.get(u*p+v)]);};
 for(let i=0;i<p;i++)dfs(i,1<<i,[]);
 const modP=p===5?[3]:[5,7,13,19],ex=modP.map(q=>{for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(pair[a][b]%q)return [q,edges[a],edges[b],pair[a][b]];return [q]});
-return [p,h,[...new Set(sing)],ex];
+return [p,h,[...new Set(sing)],ex,p===11?pair[id.get(1)][id.get(27)]:null];
 }
 console.log(analyze(5,[1,2]));
 console.log(analyze(11,[1,3,4,5,9]));
