@@ -52,3 +52,63 @@ chi_A(x) = (x−d) chi_H(x)^2               (n odd).
 The kernel is a nilpotent ideal, square-zero at even n (dimension m²) and cube-zero at odd n (dimension m²+2m). The filtration gives both nilpotence and the characteristic-polynomial identity. Even n identifies the entire algebra with M_m(F₂[ε]/ε²). In particular I and J are not conjugate for n≥2, yet no characteristic-polynomial observation of any registered products can distinguish substitution of I by J. An open boundary read, or rank(J−I)=m, does distinguish them. The supplied finite check exhausts 4, 32, 256, and 8,192 registered binary matrices respectively on n=2,3,4,5, using the characteristic polynomial over F₂. No enumeration is needed in the proof.
 
 This phenomenon is not special to reversal. If a simultaneous port registration has m equal cycles of length ℓ, the commuting algebra is M_m(k[t]/(t^ℓ−1)). In characteristic p write ℓ=p^a s with (s,p)=1. Repeated roots give the filtration by powers of t^s−1. The quotient retains m²s coefficient directions; the ideal of the other m²(ℓ−s) directions is nilpotent. Every characteristic polynomial of a registered word is a p^a-th power of its reduction on k[t]/(t^s−1), since all p^a successive graded pieces are that same free rank-m module. Coefficient Frobenius preserves this filtration, so the same blind spot persists for linear returns of compatible semilinear words. This is the finite-place test: carry the **embedded seam and return filtration**, not merely pointwise eigenvalues or one real eigenwing. It does not yet construct the absolute base or identify the archimedean comparison.
+
+## 5. Exactly one type of open crossing repairs the spectral blind spot
+
+At characteristic two let `s_i` be a basis of im N and choose `q_i` with Nq_i=s_i; the possible fixed center c complements im N in ker N. In the order (s,c,q), the registered algebra consists exactly of
+```
+A = [ H  a  Z ]
+    [ 0  d  b ]     (omit the c row and column at even n).
+    [ 0  0  H ]
+```
+This follows directly from AN=NA. In this basis let the single extra probe be the rank-one map P sending s₁ to q₁ and killing the other basis vectors. It is not registered; it crosses the filtration in the forbidden direction. For any registered pre/post maps R,L,
+```
+tr(P L A R) = (s₁-coordinate of L A R q₁).
+```
+This one external probe type, reused with different L,R, recovers **every** entry of A. To read Z_ij choose R to map q₁ to q_j by a matrix unit acting identically on the two paired wings, and L to read s_i by the matching matrix unit. To read H_ij use instead the registered rank-one R mapping q₁ to s_j. At odd width, R can map q₁ to c to expose a_i; L can map c to s₁ to expose b_j; use both to expose d. All the listed transformations commute with N by inspection. Thus one such probe type is necessary and sufficient in this word-trace model: zero is insufficient even with all the characteristic polynomials in §4, whereas one type supplies a full coordinate basis of scalar tests. This does not say a single scalar observation suffices. If (H,d) is already given, the sharp number of binary scalar tests on the missing block entries is m² (even) and m²+2m (odd), by the same construction and counting the sizes of the fibers.
+
+## Reproduce the finite binary characteristic-polynomial check
+
+Polynomial coefficients over F₂ are bits, least significant first. The determinant expansion has no signs because the characteristic is two.
+```js
+function permutations(n) {
+  const out=[]
+  function go(z, mask) {
+    if(z.length===n){out.push(z.slice());return}
+    for(let j=0;j<n;j++)if(!(mask>>j&1)){z.push(j);go(z,mask|1<<j);z.pop()}
+  }
+  go([],0);return out
+}
+function characteristic(A,ps) {
+  let z=0
+  for(const p of ps){
+    let w=1
+    for(let i=0;i<A.length;i++){
+      if(A[i][p[i]]){if(i===p[i]) w^=w<<1}
+      else if(i===p[i]){w<<=1}
+      else {w=0;break}
+    }
+    z^=w
+  }
+  return z
+}
+function multiply(u,v){
+  let w=0
+  for(let j=0;v>>j;j++) if(v>>j&1) w^=u<<j
+  return w
+}
+for(const n of [2,3,4,5]){
+  const m=n>>1, key=(i,j)=>Math.min(n*i+j,n*(n-1-i)+n-1-j)
+  const keys=[...new Set(Array.from({length:n*n},(_,a)=>key(Math.floor(a/n),a%n)))]
+  const pos=new Map(keys.map((x,i)=>[x,i]))
+  const pn=permutations(n), pm=permutations(m)
+  for(let mask=0;mask<(1<<keys.length);mask++){
+    const A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>mask>>pos.get(key(i,j))&1))
+    const H=Array.from({length:m},(_,i)=>Array.from({length:m},(_,j)=>A[i][j]^A[i][n-1-j]))
+    let z=characteristic(H,pm); z=multiply(z,z)
+    if(n%2)z=multiply(z,2|A[m][m])
+    if(z!==characteristic(A,pn))throw Error(JSON.stringify({n,mask}))
+  }
+  console.log(n,1<<keys.length)
+}
+```
