@@ -5,9 +5,9 @@ Use the base-p digit model of the [equal-gap recurrence result](https://github.c
 For the Hausdorff gauge g_γ(t)=t(log(1/t))^γ near zero, set α=(r−3)/2. Then
 ```
 H^(g_γ)(E) = 0         when γ<α,
-H^(g_γ)(E) = infinity  when γ>α.
+H^(g_γ)(E) = infinity  when γ≥α.
 ```
-The critical gauge γ=α is not decided here. This is about digit addresses after mapping into [0,1], not the density of exceptional integer cutoffs.
+This includes the critical gauge γ=α. It is about digit addresses after mapping into [0,1], not the density of exceptional integer cutoffs.
 
 ## The two probability estimates
 
@@ -19,14 +19,20 @@ Take a window [N,2N] with entering time ≤N/2 and starting difference o(√N). 
 
 At depth L there are at most C p^L L^(-d/2) cylinders with a tie. Use all such cylinders for L≥N to cover E. Their total g_γ cost is bounded by C′ Σ_(L≥N) L^(γ−d/2), which tends to zero when γ<d/2−1=α.
 
-## Infinite above the threshold
+## Infinite at the critical gauge
 
-Choose integer window scales N₁<N₂<… so rapidly growing that N_(j−1)=o(√N_j) and j+Σ_(i<j) log N_i=o(log N_j). For example factorial growth of log N_j suffices. Set N₀=0. Sample each successive digit block from times 2N_(j−1)+1 through 2N_j with the ordinary uniform law **conditioned on having a positive tie somewhere in [N_j,2N_j]**, given the prefix already sampled. Any entering difference has size O(N_(j−1)), so each conditioning event has probability at least cN_j^(-α), uniformly in the prefix. This defines a probability measure supported on E.
+For a prefix ending at time T, choose M candidate windows [N_i,2N_i] with N_(i+1)≥4N_i and the first N₁ arbitrarily large compared with T². Use a uniform mixture of M possible block laws: select one window uniformly, then sample ordinary digit continuations from T+1 through 2N_M conditioned on a positive tie in that window, given the starting prefix. Every window is usable from every starting prefix, with probability at least cN_i^(-α) by centrality of the entering difference O(T). Every resulting block contains at least one positive tie.
 
-For a prefix of length L in block j, its mass relative to the ordinary cylinder probability p^(−L) is at most ∏_(i<j)(C N_i^α) for earlier completed blocks, times the current likelihood ratio. If L≤N_j/2, the conditional probability of a future window tie given this prefix is at most C′N_j^(-α) by the uniform upper bound (at least N_j/2 steps remain before each tested point). The current likelihood ratio is then bounded by a constant. If L≥N_j/2, bound it by C N_j^α instead. The chosen scales thus give
+For a partial prefix of length L inside this block, its likelihood ratio over ordinary continuation probability, in component i, is at most C when L≤N_i/2. Indeed the numerator, the probability of the selected window event conditional on the partial prefix, is at most C′N_i^(-α) by the uniform upper local bound, while the denominator is at least cN_i^(-α). When L>N_i/2, the trivial numerator bound 1 instead gives a ratio at most C N_i^α. Averaging over i and summing the latter bounds over geometrically increasing N_i<2L yields the uniform mixture bound
 ```
-ν([prefix of length L]) ≤ C_η p^(−L) L^η    for every fixed η>α.
+likelihood ratio ≤ A (1 + L^α/M).
 ```
-In the early regime the product only reaches scale N_(j−1)≤L, and in the late regime the log of the product is (α+o(1))log N_j with L comparable to N_j. An interval of length comparable to p^(−L) meets boundedly many depth-L cylinders; endpoint ambiguities contribute no atoms. The mass-distribution argument gives positive g_η-measure. For γ>α choose α<η<γ; the ratio g_γ/g_η tends to infinity, so the g_γ-measure is infinite.
+Here A is independent of T, M and the chosen sufficiently large windows. This is why using a mixture of possible windows, not a fixed window or a fixed hit time, can reach the critical exponent.
 
-The exponent saves one full logarithmic power versus conditioning on return at one prescribed depth. The saving comes from allowing a whole window of possible tie depths, then controlling the likelihood ratio at partial prefixes rather than only at block boundaries.
+Iterate in successive blocks. Let T_j=2N_M be the deterministic ending time of block j, and D_j an upper bound for the largest depth-T_j cylinder density relative to p^(-T_j). Given D_(j−1), first choose M_j so large that A D_(j−1)/M_j≤2^(−j−1). Then choose its windows far enough out that A D_(j−1)/T_j^α≤2^(−j−1), as well as satisfying the centrality condition above. It follows from the likelihood bound that D_j≤2^(−j)T_j^α. For all T_(j−1)≤L≤T_j the cylinder density divided by L^α is bounded by
+```
+A D_(j−1)/T_(j−1)^α + A D_(j−1)/M_j,
+```
+which tends to zero with j (ignore the initial block, where T₀=0). The resulting probability ν is supported on E and satisfies ν(cylinder of depth L)=o(p^(-L)L^α) uniformly over cylinders. An interval of comparable length meets boundedly many depth-L cylinders, and there are no atoms. Thus for every ε>0 all sufficiently small intervals I satisfy ν(I)≤ε g_α(|I|). Any sufficiently fine cover of E has total gauge cost at least 1/ε. Letting ε tend to zero proves infinite measure at the critical gauge, and monotonicity of gauges proves it above.
+
+The upper bound spends all potential hit depths. The matching lower bound first groups possible hits into windows, saving a full power of log over exact-depth conditioning; it then mixes many possible window scales to absorb the conditioning cost of earlier blocks. Neither step requires deterministic ties at fixed block boundaries.
