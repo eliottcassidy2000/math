@@ -50,3 +50,61 @@ for(const d of S){
 if(f.length!==81||total!==216||M!==12)throw Error("upper witness");
 console.log({hist,minimumChargedWeight:Math.min(...weight),witnessMisses:M});
 ~~~
+
+## Addendum: combining the pair-span projection with Fourier convolution gives eight
+
+**Stronger lower bound: \(M\ge8\).** This improves Euclid's [pair-span lower bound of seven](https://github.com/eliottcassidy2000/math/blob/363d70e120ec403525591047529e40b57a00b7f9/05-knowledge/results/euclid_erdos151_ternary_cut_pair_span_fourier_seven_20261212.md). The upper witness at 12 is unchanged, so the maximum cut belongs to \([408,416]\). At least eight red edges must be deleted to bipartize any selector.
+
+Suppose \(M=7\), hence the left side of (1) is 783. Euclid uses weighted averaging over the 20 pair spans \(W\), with weights totaling 14 and with aggregate weight on each nonzero character bounded by \(z(h)-1\). Every coset has nine cut bits, so its signed sum is odd. These two facts give, in our integer normalization,
+\[
+  783 \ge 1134-7s^{2}.
+\]
+The constant term of (1) also implies \(783\ge7s^2\). Thus \(|s|=9\), the only odd value in the interval. Take \(s=-9\), \(k=36\). The weighted norm budget in (1) is now exactly 27.
+
+The first-moment argument above forces \(b=0\). The weighted norm comes after division by nine. Its residual congruence is now the pure homogeneous quadratic
+\[
+ \widehat{1_A}(h)/3\bmod(1-\omega)=\sum_{x\in A}h(x)^2,
+\]
+since \(k/3=12\equiv0\bmod3\). If this quadratic is nonzero, its zero set has at most 54 vectors including zero, hence at most 26 projective zeros. At least six charged forms would have \(Q_h\ge9\), exceeding 27. Therefore the quadratic vanishes on every \(h\), and all \(Q_h\) are divisible by 27. To see the latter step, if the divided coefficient is divisible by \(1-\omega\), its Eisenstein norm is divisible by three, and restoring the division multiplies it by nine.
+
+This leaves exactly one charged projective mode, with \(z=2\) and \(Q_h=27\). All eight \(z=1\) modes are nonzero: the pure-line projection for step \(d\) gives
+\[
+ \sum_{[h]:h(d)=0}Q_h = (729+216M_d-s^2)/8 = 81+27M_d ,
+\]
+where \(M_d\) counts monochromatic \(d\)-lines. The exceptional mode pays at most 27 toward this, and each direction has exactly one \(z=1\) mode killing it. There are no other modes. The full support of \(\widehat f\) is therefore 0, the eight conjugate \(z=1\) pairs, and one of the twelve conjugate \(z=2\) pairs.
+
+Each of these twelve possible supports has a nonzero frequency with exactly one unordered decomposition as a sum of two support frequencies, and the two summands are distinct \(z=1\) forms. This is checked below using only addition in \(\mathbf F_3^4\). The coefficient of \(f^2\) at that frequency consists of two identical nonzero products, so cannot vanish. But \(f^2=1\). This excludes seven misses.
+
+The frequency argument requires actual Booleanity, not merely a spectral energy bound on real-valued weights. The pair-span inequality used here is Euclid's; the replay reproduces its finite weight verification, then checks the unique-sum obstruction independently.
+
+~~~js
+
+const S=[1,3,4,9,10,27,30,37], V=Array.from({length:81},(_,i)=>[1,3,9,27].map(p=>Math.floor(i/p)%3)),m=x=>(x%3+3)%3,enc=v=>v.reduce((s,x,i)=>s+x*3**i,0),neg=x=>enc(V[x].map(z=>m(-z))), plus=(x,y)=>enc(V[x].map((z,i)=>m(z+V[y][i]))),dot=(x,y)=>m(V[x].reduce((s,z,i)=>s+z*V[y][i],0));
+
+const P=V.map((_,x)=>x).filter(x=>V[x].find(Boolean)===1);
+const norm=x=>V[x].find(Boolean)===2?neg(x):x;
+const G=[[1,3,9,27],[1,20,8,54],[2,6,18,54],[2,10,4,27],[3,1,60,20],[3,27,8,10],[6,2,30,10],[6,54,4,20],[10,2,74,6],[10,27,18,3],[20,1,37,3],[20,54,9,6],[27,3,74,1],[27,10,60,2],[54,6,37,2],[54,20,30,1]].map(B=>V.map(v=>v.reduce((a,z,i)=>plus(a,z===0?0:z===1?B[i]:neg(B[i])),0)));
+const line=(a,b)=>[a,b,norm(plus(a,b)),norm(plus(a,neg(b)))].sort((a,b)=>a-b);
+const key=x=>x.join(",");
+const all=new Map();for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){const p=line(S[i],S[j]);all.set(key(p),p);}
+const orbs=[];while(all.size){const p=all.values().next().value,o=new Map();for(const F of G){const Q=p.map(x=>norm(F[x])).sort((a,b)=>a-b);o.set(key(Q),Q);}for(const k of o.keys())if(!all.delete(k))throw Error("sum");orbs.push([...o.values()]);}
+const data=P.map(h=>{const k=S.filter(x=>!dot(x,h)).length;return {h,k,b:orbs.map(O=>O.filter(L=>L.every(x=>!dot(x,h))).length)};});
+ 
+
+const weights=[2,4,3,2,4];
+if(orbs.map(o=>o.length).join()!=="4,2,8,4,2"||
+data.some(({k,b})=>b.reduce((s,z,i)=>s+z*weights[i],0)>4*(k-1))||
+orbs.reduce((s,o,i)=>s+o.length*weights[i],0)!==56)throw Error("dual");
+for(const s of S)if(data.filter(({h,k})=>k===1&&!dot(h,s)).length!==1)throw Error("single modes");
+
+const best=data.filter(({k})=>k===1).map(({h})=>h), extra=data.filter(({k})=>k===2).map(({h})=>h);
+const Good=new Set(best.flatMap(h=>[h,neg(h)]));
+const unique=extra.map(h=>{
+ const B=[0,...Good,h,neg(h)], N=Array.from({length:81},()=>[]);
+ for(let i=0;i<B.length;i++)for(let j=i;j<B.length;j++)N[plus(B[i],B[j])].push([B[i],B[j]]);
+ return N.findIndex((p,i)=>i>0&&p.length===1&&p[0][0]!==p[0][1]&&p[0].every(x=>Good.has(x)));
+});
+if(unique.length!==12||unique.some(i=>i<1))throw Error("unique convolution term");
+console.log({sevenMissCandidateSupports:extra.length, uniqueModes:unique});
+
+~~~
