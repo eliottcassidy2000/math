@@ -34,3 +34,12 @@ For a single transposition, a row gives zero or two changed arcs and its only pa
 For a 4-cycle, give weight z per pair of changed arcs in an outsider row. The row partition function is 2+12z+2z². The total unordered-pair disagreement numerator is 40z+8z²: among the twelve two-change rows, eight have one or three ones and give three pair disagreements, and four have two adjacent ones and give four. Both alternating rows give four disagreements. The usual single-row coefficient ratio at the saddle gives the displayed expectations; equivalently apply the span-one tilted local limit to the other n−4 rows, as in [Gauss's carrier analysis](https://github.com/eliottcassidy2000/math/blob/ebca64a0e32ed2ea5c7b456af6f408bd23151101/05-knowledge/results/gauss_silent_tournament_carrier_crossover_log_shift_20261212.md). Conditioning on the finitely many possible internal masks only shifts the required row sum by O(1).
 
 At the odd carrier crossing α≈1.492261, a transposition gives coefficient +0.985 while a 4-cycle gives −2.493. At the even crossing α≈1.684324, a 3-cycle gives +0.737 while two transpositions give −0.631. So a common silent-edit count can select either a mean surplus or a mean deficit depending on which carrier is marked. This does not change the fact that the leading Hamilton expectation is H_0, and does not settle Chan–Pak's exact spectrum.
+
+## A triangle-count dictionary
+
+In the same conditioned experiment, a cyclic triangle with exactly two special vertices and one outsider has probability q_ij/2: their row signs must disagree, and the inside arc direction is fair independently. Triangles with fewer special vertices retain their ordinary probability 1/4. Hence the excess mean of triangle count over binom(n,3)/4 is (n−m)/2 times the sum of q_ij−1/2 over unordered special pairs, plus a bounded internal correction. Combining the two formulas yields
+[
+ rac{E[\mathcal H\mid k,\pi]}{H_0}
+ = 1 + rac{8}{n(n-1)}left(E[C_3\mid k,\pi]-\frac{\binom n3}{4}\right) + O_m(n^{-2}).
+]
+For a transposition this triangle-to-Hamilton formula is exact at every n. No such identity is asserted for arbitrary deterministic tournaments or for higher-order corrections.
