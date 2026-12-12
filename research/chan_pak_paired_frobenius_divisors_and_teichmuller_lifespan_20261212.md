@@ -32,3 +32,7 @@ For arbitrary marked a with F([a])≠0, the obstruction is bounded in terms of t
 ## Distinction to preserve
 
 This constructs a tower of finite-type paired cuts with honest boundary and exact integral obstructions, not a Frobenius self-map of the old divisor, and not an absolute shtuka. The special-fiber support, the nonreduced paired cut, and the existence of an integral section are three different observations.
+
+## The carousel has an index-two integral seam
+
+The Newton exponent-difference lattice is exactly the kernel of parity of the five step-one edge coordinates inside the rank-nine sum-zero lattice. A Hamilton path has four increments, each 1 or 2 modulo 5. With three step-one increments the total is 5, repeating the endpoints. With one step-one increment, some consecutive triple containing it totals 5, repeating a vertex; so the step-one count is always even. For the converse index, order arcs (01,02,12,13,23,24,34,30,40,41), subtract the exponent row of path 01234, and drop the last arc coordinate (an integral chart on the sum-zero lattice). The nine rows for 02341, 12340, 23401, 13402, 34012, 02413, 40123, 24130, 13024 have determinant −2. Thus the index is exactly two. The projection from the effective rank-nine marked torus to the torus of the unsaturated Newton character lattice has degree two, is étale away from 2, and is inseparable in one direction at 2. The normalized path polynomial descends, but discarding this finite cover changes the integral chart.
