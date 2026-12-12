@@ -19,9 +19,9 @@ The table gives the multiplicities of elementary cyclic factors in the correspon
 
 | Integral outputs required | order 2 | order 3 | order 5 |
 |:--|--:|--:|--:|
-| $T_B$ | 0 | 48 | 1 |
+| $T_B$ | 20 | 48 | 1 |
 | $T_C$ | 20 | 48 | 1 |
-| $T_{CB}$ | 20 | 48 | 1 |
+| $T_{CB}$ | 0 | 48 | 1 |
 | $2P_5$ | 20 | 0 | 1 |
 | $T_B,T_{CB}$ | 20 | 76 | 2 |
 | $T_B,T_C$ | 20 | 76 | 2 |
@@ -31,7 +31,7 @@ The last subgroup is contained in each of the two penultimate subgroups. Their f
 
 ## Exact certificate
 
-For a state-to-edge incidence cut $N$, write $G=NN^\top$. Its three nonzero eigenvalues are $100,25,9$. The normalized cut is $f(G)N$, where $f$ is the quadratic with values $1/10,1/5,1/3$ at those eigenvalues. The normalized switch cut is $X/75$ in the [signed three-entry form](https://app.slack.com/archives/C0CR5PHT4LR/p1797068515321419). Form the direct edge transports and their composition through B with rational arithmetic. The code also verifies entrywise that the loop is $\Pi_A-2P_5$, not just that its eigenvalue counts agree.
+For a state-to-edge incidence cut $N$, write $G=NN^\top$. Its three nonzero eigenvalues are $100,25,9$. The normalized cut is $f(G)N$, where $f$ is the quadratic with values $1/10,1/5,1/3$ at those eigenvalues. Use the same quadratic normalization for the switch cut. This is its **polar** map, not the [signed three-entry alignment map](https://app.slack.com/archives/C0CR5PHT4LR/p1797068515321419): the two differ on the band at 5. The signed map is used only for the common visible projector. The direct A to B polar map, the A to C edge map, and the route through B have least denominators 150, 150, and 75 respectively. Form the direct edge transports and their composition through B with rational arithmetic. The code also verifies entrywise that the loop is $\Pi_A-2P_5$, not just that its eigenvalue counts agree.
 
 To compute on the visible lattice, use the projection restriction from [the two-chart lattice calculation](https://github.com/eliottcassidy2000/math/commit/348e9a9324a0de27972dd438efde437cca4d156b). First impose $\Pi_Az\in\mathbb Z^{175}$ as a congruence on arbitrary integer $z$. Track the column operations on the numerator of each required map, stacked and scaled to the same local prime-power denominator. Then compute the modular Smith factors on that restricted input lattice. Its projection is exactly $L_A$, which the maps factor through, so the quotients tested are the required ones. The [full-input return Smith forms](https://github.com/eliottcassidy2000/math/commit/569ae21e32dd5c3ec2a01a1b010ffa18ad4369da) are a different question; this calculation restricts the input and tests several outputs at once.
 
@@ -109,8 +109,9 @@ function pol(N){
 }
 const [QAC,PA5]=pol(N),[QBC,PB5]=pol(O);
 const negA=norm(sc(PA5[0],2),PA5[1]);
-const QCA=norm(T(QAC[0]),QAC[1]), QBA=[XT,75];
-const via=norm(mul(T(QBC[0]),XT),QBC[1]*75);
+const Sw=a.map(i=>b.map(j=>+sw[i].includes(j)));const [QAB]=pol(Sw);
+const QCA=norm(T(QAC[0]),QAC[1]),QBA=[T(QAB[0]),QAB[1]];
+const via=norm(mul(T(QBC[0]),QBA[0]),QBC[1]*QBA[1]);
 
 const cases=[[QBA],[QCA],[via],[negA],[QBA,via],[QBA,QCA],[QBA,via,negA],[QBA,QCA,via,negA]];
 const out=[];for(const p of [2,3,5]){
@@ -122,12 +123,12 @@ const out=[];for(const p of [2,3,5]){
   const B=smith(R,p,e,N,b,true)[1];out.push([p,i,smith(B,p,b)[0].slice(0,b)]);
  }
 }
-if(JSON.stringify(out)!==JSON.stringify([[2,0,[]],[2,1,[20]],[2,2,[20]],[2,3,[20]],[2,4,[20]],[2,5,[20]],[2,6,[20]],[2,7,[20]],[3,0,[48]],[3,1,[48]],[3,2,[48]],[3,3,[]],[3,4,[76]],[3,5,[76]],[3,6,[76]],[3,7,[76]],[5,0,[0,1]],[5,1,[0,1]],[5,2,[0,1]],[5,3,[0,1]],[5,4,[0,2]],[5,5,[0,2]],[5,6,[0,2]],[5,7,[0,2]]]))throw Error("Smith");
 const Qloop=mul(QAC[0],via[0]),lDen=QAC[1]*via[1];
 for(let i=0;i<175;i++)for(let j=0;j<175;j++){
  if(Qloop[i][j]*5625*negA[1]!==lDen*(R[i][j]*negA[1]-5625*negA[0][i][j]))throw Error("return");
 }
-return out;
+if(JSON.stringify(out)!=="[[2,0,[20]],[2,1,[20]],[2,2,[]],[2,3,[20]],[2,4,[20]],[2,5,[20]],[2,6,[20]],[2,7,[20]],[3,0,[48]],[3,1,[48]],[3,2,[48]],[3,3,[]],[3,4,[76]],[3,5,[76]],[3,6,[76]],[3,7,[76]],[5,0,[0,1]],[5,1,[0,1]],[5,2,[0,1]],[5,3,[0,1]],[5,4,[0,2]],[5,5,[0,2]],[5,6,[0,2]],[5,7,[0,2]]]")throw Error("Smith");
+return {out,denoms:[QAB[1],QCA[1],via[1],negA[1]]};
 }
 console.log(replay());
 ```
