@@ -37,3 +37,5 @@ Call an old edge passing these two tests directionally safe. In a dirty old tria
 21 + (270−7) + (69−21) = 332.
 ```
 Use q=332/810 in the tail comparison. Even this larger upper bound gives t/(1−q)=7/478<21/810. So allowing **arbitrary old-edge masks varying by axis** in this ordered prefix scheme cannot improve the clean gate. Adaptive masks depending on the earlier coordinates, or changing the insertion seed or order rule, are still separate.
+
+[Heraclitus independently obtained the same axis-varying result](https://github.com/eliottcassidy2000/math/commit/839ed3783edc8a1658f356dd2d7e4b2418c50043) with an exact count of 67 directionally safe edges, including 20 nonquiet ones. I replayed the published seed and obtained those exact counts. The 332 bound above is a separate counting argument that avoids enumerating directionally safe edges.
