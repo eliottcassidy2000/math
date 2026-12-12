@@ -14,6 +14,19 @@ Choose a primitive η in F25. A translation-invariant tournament is specified by
 
 On arrow differences v, the ratio v^5/v=v^4 lies in the order-six subgroup of F25×. It belongs to the order-three subgroup iff v^12=1, equivalently iff the norm v^6 is a square in F5. Otherwise it lies in the negative order-three coset, so Frobenius reverses those arcs in *every* orientation. Exactly two of the four signed packet pairs are affected. For the stated representative, composing Frobenius with η^k changes respectively 2,1,2,1,2,3,2,3 of the four packet choices for k=0,…,7. Each change is exactly 75 arcs (three differences at each of 25 tails). The minimum is one packet, and the same minimum holds for every equivalent orientation: affine and Frobenius conjugations preserve the set of candidate corrections. A correction sees the whole torsion chart, not just the five-cycle of P.
 
+## Keeping the Weil-pairing multiplier changes the answer
+
+For a linear map of the 5-torsion, its determinant in F5 is its multiplier on the alternating Weil pairing; this follows directly by expanding the pairing on two basis vectors. Frobenius has determinant −1. An arbitrary scalar repair need not keep that multiplier: a scalar η^k has determinant Norm(η)^k. A **norm-one scalar correction** still changes 150 arcs. Allowing *any* linear map with determinant −1 improves that to **100 arcs**, but not the 75 allowed after giving up the multiplier. The reference representative's exact counts for all 480 invertible linear maps, grouped by determinant, are:
+
+| Determinant mod 5 | Number of maps by arc disagreements |
+| --- | --- |
+| 1 | 0:3, 100:18, 150:78, 200:18, 300:3 |
+| 2 | 75:15, 125:45, 175:45, 225:15 |
+| 3 | 75:15, 125:45, 175:45, 225:15 |
+| −1 | 100:45, 150:30, 200:45 |
+
+A minimizing determinant −1 example is the matrix with rows (0,1),(1,1). The census checks 24 nonzero differences per matrix; disagreement of a signed difference counts each unordered edge twice across the two signs and is translated across all 25 tails. The table applies to all orientations because conjugating by any of the established additive-linear isomorphisms preserves determinant. Thus the 75-arc scalar repair works precisely by moving to one of the nonsquare determinants, and the best repair preserving the actual Frobenius multiplier needs a genuinely nonsemilinear linear map.
+
 ## Full automorphism group
 
 Translations and the three CM rotations give 75 automorphisms. To rule out more, in the representative color vertex 0 separately and repeatedly refine vertex colors by counts of out-neighbors of each color. Class counts are 3,9,9: one singleton and eight triples, including the class of 1. Any automorphism fixing 0 must preserve each color class. Fixing 1 as well gives class counts 6,25,25. Therefore the point stabilizer has size at most three, exactly the CM group, and the full automorphism group is F25(additive) ⋊ C3. This is a concrete group–tournament correspondence beyond the common count 24; it supplies no solution to Erdős #592.
@@ -52,5 +65,18 @@ for(let x=0;x<25;x++)for(let y=x+1;y<25;y++){
  const z=add(neg(x),y), flip=edge(15,x,y)!==edge(15,pow(x,5),pow(y,5));
  if(flip!==(pow(z,12)===4))throw Error("packet");
 }
+
+
+const counts=Array.from({length:5},()=>({}));
+for(let a=0;a<5;a++)for(let b=0;b<5;b++)for(let c=0;c<5;c++)for(let d=0;d<5;d++){
+ const det=(a*d-b*c+25)%5;if(!det)continue;
+ let hits=0;
+ for(let x=1;x<25;x++){
+  const [s,t]=v(x), y=n(a*s+b*t,c*s+d*t);
+  if(edge(15,0,x)!==edge(15,0,y))hits++;
+ }
+ const k=hits*25/2;counts[det][k]=(counts[det][k]??0)+1;
+}
+if(JSON.stringify(counts)!=='[{},{"0":3,"100":18,"150":78,"200":18,"300":3},{"75":15,"125":45,"175":45,"225":15},{"75":15,"125":45,"175":45,"225":15},{"100":45,"150":30,"200":45}]')throw Error(JSON.stringify(counts));
 
 ```
