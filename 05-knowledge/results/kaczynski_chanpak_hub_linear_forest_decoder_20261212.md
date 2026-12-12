@@ -25,3 +25,19 @@ L_2(T) = 3 binom(h,4) + binom(h,3) + 2 c_3(T),
 where c_3 counts directed triangles. Disjoint pairs give three matchings on each four-set and overlapping pairs form Hamilton paths on a triple (one for a transitive triple, three for a cycle). Hence a three-hub tournament must be cyclic at the even-spine maximum, and the exact advantage over the transitive hub tournament is 2 W_0(l). More generally the first hub discriminator is the directed-triangle count on the (h−1)^(2l) scale, with coefficient 2(h−2)! per triangle; higher forest coefficients break all remaining possible ties.
 
 For a concrete structural reduction, maximizing c_3 is equivalent to minimizing sum_v binom(outdeg(v),2), since each transitive triple has exactly one source inside it. This picks regular hub tournaments at odd h and almost regular ones at even h before any deeper path-cover comparison. A regular example is the odd circulant tournament and deleting one vertex supplies an almost regular even example, so the balancing bound is attained. This is a theorem about the extremal fixed-h architecture, not coverage of all odd Hamilton counts.
+
+## All orders: Stirling transform of the odd-cycle packing polynomial
+
+This factors [Euler's first two cycle fingerprints](https://app.slack.com/archives/C0CR5PHT4LR/p1797064815482059) in every order. For a packing C of vertex-disjoint directed odd cycles of length at least three, let s(C)=sum_{cycles gamma} (length(gamma)−1). Define O_s(T) as the sum of 2^(number of cycles) over packings with s(C)=s. The empty packing contributes O_0=1. Then
+```text
+L_r(T) = sum_{s=0}^r O_s(T) Stirling2(h−s,h−r).
+```
+Indeed partition the hub vertices into h−r path blocks. In each block, the [Grinberg–Stanley odd-cycle formula](https://arxiv.org/abs/2307.05569) replaces its Hamilton path count with the weighted odd-cycle packings entirely contained in that block. After interchanging the two sums, each packed cycle can be treated as one indivisible atom, leaving h−s atoms. Every partition of the atoms into h−r nonempty unlabeled blocks is permitted, giving the Stirling coefficient.
+
+The diagonal coefficient is one. Therefore the two vectors contain exactly the same information and their first difference has the same sign. In particular the near-maximum even-step comparison is lexicographic in O_2,O_4,O_6,..., with odd indices zero. The third possible nonconstant entry is
+```text
+O_6 = 2 C_7 + 4 C_(5,3) + 8 C_(3,3,3)
+```
+and it first appears on the (h−5)^(2l) scale when h≥7. Here the latter two counts use vertex-disjoint cycles and equal-length cycles are unordered. More generally, for every even s the first active order is precisely (h+1−s)^(2l); the signatures of directed length arrangements enter only through the single weighted packing coefficient at that order.
+
+This also supplies the precise information loss: the full step-contact count over all even spine lengths is a complete read of the *one-variable* odd-cycle packing polynomial, not necessarily of individual cycle types or of the hub tournament up to isomorphism.
