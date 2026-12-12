@@ -35,6 +35,12 @@ The scalar transfer functions xᵀ R c are exactly all fractions Q/M with deg Q<
 - For n≥1, r≥1. A single irreducible outcome is possible if and only if D=1. Its exact conditional probability is I_q(r)/q^r, where I_q(r) is the monic irreducible count. No matrix semisimplicity assumption is required.
 - Over F₂, the empty graph on three vertices and the two-edge star both have P_B=X. The first has M=X and keeps D=X; it reaches only X² and X(X+1). The two-edge star has M=X², hence D=1; it reaches all four monic quadratics, including X²+X+1. This is a literal counterexample to deriving the transition for a fixed old graph from P_B alone.
 
+## How often the whole output polynomial is free
+
+For a uniform old core, there is an exact mass for D=1. Write m=floor(n/2) and C_j=∏_{i=1}^j(1−q^(−2i)). For positive even n=2m it is C_(m−1); for odd n=2m+1 it is C_m (including n=1). On this event P_B is itself uniform monic of degree m.
+
+Here is the cancellation behind the mass. Use the symplectic reduction and paired primary centralizers in the [factor-law proof](cauchy_graph_pfaffian_polynomial_frobenius_factor_law_20261212.md), over F_q. The all-ones annihilator M is the core-mark annihilator at even order, and X times it at odd order, by the rank-one cyclic-space identity. Thus D=1 exactly when the mark hits the full half-characteristic polynomial. This requires each f-primary of exponent e to have just one pair of length-e chains. The local centralizer for that shape is q^(3e deg f)(1−q^(−2 deg f)), and a free uniform mark has full primary height with probability 1−q^(−2 deg f). These factors cancel. At even order condition the uniform mark to be nonzero by dividing by 1−q^(−2m); at odd order it remains unrestricted. Consequently the joint mass of D=1 and any specified monic P_B is q^(−m) C_m/(1−q^(−2m)) in even order and q^(−m) C_m in odd order. Summing over P_B yields the stated rates. This also recovers the unconditioned irreducible probability in the enlarged graph without summing its primary shapes.
+
 ## Replay
 
 The code independently computes matching-parity coefficients on each induced subset and compares the exact histogram of incident extensions against the marked formula, for every binary core through six vertices. It checks 2,131,018 ordered extensions in total.
