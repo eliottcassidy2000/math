@@ -62,3 +62,32 @@ if(Object.keys(alt).some(p=>+p<149&&alt[p]!==0n)||alt[149]!==913536000n)throw Er
 if(rs.length!==42)throw Error("board census");
 console.log(expected);
 ```
+
+
+## Hardy–Littlewood comparison conditional on prime-tuple asymptotics
+
+The wheel counts can be turned into exact *relative leading coefficients* for prime blocks with those finite guards, if the prime (198)-tuple asymptotics hold in the corresponding progressions. For a board (Z), let (a_Q(Z)) count its exact addresses through (Q). The relative coefficient across these same-size boards is proportional to
+```
+a_Q(Z) * product_{Q < p <= 737} (p - |Z mod p|).
+```
+At primes through (Q), each specified address has the same factor because all retained forms are nonzero there. Above (Q), only the residue count of the survivors matters. All primes above 737 have exactly 198 distinct residues for every board, so their Euler factors cancel *exactly* in the ratio. No numerical tail estimate is needed. Actual starts larger than (Q) in a counted address have every omitted site composite if the retained sites are prime, including the sites outside the envelope excluded by its compulsory primes.
+
+| Wheel through | Raw address share with four final 2s | Conditional prime-tuple leading share |
+|--|--:|--:|
+| 109 | 44.44% | 44.02% |
+| 113 | 47.66% | 48.43% |
+| 131 | 41.81% | 41.99% |
+| 149 | 40.93% | 37.30% |
+
+The conditional share stays above the equal-board share (1/3) at all four cutoffs. This compares only blocks with the specified finite guards; it does not estimate all depth-29 occurrences or establish that one exists. The addendum applies Euler's distinction between combinatorial, CRT, and Hardy–Littlewood weights to equal-length tuples, where the log powers cancel.
+
+For replay, declare `const weights={};` outside the board loop and add this immediately after the update of `d` at each prime:
+```js
+if ([109,113,131,149].includes(p)) {
+ const tail=ps.filter(l=>l>p&&l<=737)
+   .reduce((a,l)=>a*BigInt(holeset(z,l).length),1n);
+ const pair=3*[393,395].indexOf(a)+[422,425,435].indexOf(b);
+ (weights[p]??=Array(6).fill(0n))[pair]+=tail*d[1023];
+}
+```
+For each row, add entries 1 and 4 (zero-based) and divide by the sum. As a separate check of transfer across wheel cutoffs, all 42 targets retain half-offset 267, so the single-mark guarantee across the fixed 89-wheel cannot extend to the wheel through 109.
