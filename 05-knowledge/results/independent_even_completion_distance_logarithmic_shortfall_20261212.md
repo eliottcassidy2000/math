@@ -31,3 +31,24 @@ This probability alone is not near one. The crucial second step is to concentrat
 Finally the twisted rotation has \(2k\) positions. A shorter orbit must have period dividing \(2k\) but not \(k\); such a word is an odd number \(u\ge3\) of antiperiodic blocks and is determined by at most \(k/3\) signs. Thus the weight difference between uniform words on orbits and the uniform class distribution is exponentially small, even after multiplying by the possible range \(k\). This transfers the statements to unmarked classes.
 
 The \(\sqrt{\log k}\) gain over the constant-root shortfall comes from having \(k\) weakly correlated alignments. The proof does not assume independent alignments and does not claim a Gumbel correction.
+
+
+## Gaussian comparison: a quantitative Gumbel transfer and the mean on its natural scale
+
+Independently of [Weil's factorial-moment route](https://app.slack.com/archives/C0CR5PHT4LR/p1797056817551319), the same weak-correlation argument gives a uniform comparison to the maximum of \(k\) independent absolute Gaussians. In the theorem below, condition on any fixed source satisfying the self-correlation cutoff \(R\) used above.
+
+Present \(\{X_r/\sqrt{k},-X_r/\sqrt{k}:0\le r<k\}\) as a vector sum of \(k\) independent, centered, coordinatewise bounded sign rows, standardized to variance 1. The [Chernozhukov–Chetverikov–Kato rectangular CLT, Proposition 2.1](https://arxiv.org/abs/1412.3661) bounds the Kolmogorov distance to its matching Gaussian maximum by \(O(k^{-1/6}\log^{7/6} k)\). Perfect negative correlations between a coordinate and its negative are allowed because the theorem needs a lower bound on individual variances, not on the least covariance eigenvalue.
+
+Compare that Gaussian vector with \((Z_1,\ldots,Z_k,-Z_1,\ldots,-Z_k)\) for independent \(Z_i\sim N(0,1)\). The within-pair covariances match and every other discrepancy is at most \(R/k\). The [CCK Gaussian comparison for maxima, Theorem 2](https://arxiv.org/abs/1301.4807) bounds the additional distribution error by
+\[
+ O\big((R/k)^{1/3}(1+\log(k^2/(R/k)))^{2/3}\big)=O(k^{-1/6}\log^{5/6}k).
+\]
+Consequently the total distribution error relative to the independent absolute-normal maximum is \(O(k^{-1/6}\log^{7/6}k)\), uniformly over the good source words. Rare bad sources and rare shortened orbits are negligible, so this holds also for the uniform class pair.
+
+Let \(b=\sqrt{2\log(2k)}-\{\log\log(2k)+\log(4\pi)\}/\{2\sqrt{2\log(2k)}\}\). By Mills' estimate, \(b(\max|Z_i|-b)\) converges to standard Gumbel, with mean tending to the Euler constant \(\gamma\). For example, the upper tail is \(O(e^{-x})\) for \(x\ge0\); on the lower side it is at most \(\exp(-c e^{x/2})\) up to \(x=b^2/2\), and still negligible out to the lower endpoint \(-b^2\). These bounds follow by bounding \(2k\bar\Phi(b\pm x/b)\) using the normal density and dividing by the threshold (bounded above by \(b\) on the lower side). They give convergence of the mean.
+
+The expectation of the normalized tournament maximum differs from that Gaussian expectation by \(o(1)\), not merely \(o(\sqrt{k\log k})\) in the original units. To see this, integrate the uniform distribution error on \([-b^2,\log k]\), which costs \(O(\log k)\) times the error. Both normalized maxima are at least \(-b^2\). Above \(\log k\) the simple Rademacher union bound gives at most \(C b e^{-x}\), also integrable with a vanishing tail; the Gaussian tail is smaller. Thus the sharper distance mean is
+\[
+ \mathbb E D_k=\frac{k}{2}-\frac{\sqrt{k}}2\left(b+\frac{\gamma}{b}+o(1/b)\right).
+\]
+The same quantitative transfer yields the Gumbel distribution, and explains why the fine-scale expectation can be carried over without any asymptotic independence assumption beyond the covariance comparison.
