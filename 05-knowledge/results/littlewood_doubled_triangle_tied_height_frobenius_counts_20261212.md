@@ -10,7 +10,7 @@ For deck heights **(a,a,b)** with nondegenerate quadratic on the top pair (and f
 
     r − 1 + 2 Σ_{j=1}^{q−1} min(r,dj).
 
-Here d=2 if the full three-row quadratic is nondegenerate. Otherwise d=4,6,8 according to the [tangent-hyperplane test](https://github.com/eliottcassidy2000/math/commit/980bdeb5c3a71992ec2aa5319cfc79a72ceb4581). For example at p=17 the tangent chart with d=8 and heights (2,2,1) needs 9,788 generators, versus 9,776 at d=6. Neither formula specifies the full list of Smith exponents.
+Here d=2 if the full three-row quadratic is nondegenerate. Otherwise d=4,6,8 according to the [tangent-hyperplane test](https://github.com/eliottcassidy2000/math/commit/bdb319b66e8ce887082010320140414384259ba9). For example at p=349 the tangent chart with d=8 and heights (2,2,1) needs 85,001,870 generators, versus 84,996,796 at d=6. Neither formula specifies the full list of Smith exponents.
 
 ## Split the same-height blocks, not arbitrary coordinates
 
