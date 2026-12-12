@@ -38,7 +38,7 @@ Start with the transitive n-core and reverse only the arc 1→3 (positions now n
 ```
 Σ C_ijk = −Σ_i l_i Σ_(j≠i) w_ij,
 ```
-since Σ l_i=0 and for each i we sum the edge weights disjoint from it. For the flipped core the right side modulo 1009 is 272, 649, 372, 838 for n=27,34,55,89 respectively. The replay below enumerates the 24 permutations of its first four vertices and then appends each subsequent vertex to one of the ordered paths, tracking only the last of the first path and first of the second. Once the last vertex is assigned it drops states with an empty path. This counts all ordered two-path covers exactly modulo 1009.
+since Σ l_i=0 and for each i we sum the edge weights disjoint from it. For the flipped core the right side modulo 1009 is 824, 314, 215, 61 for n=27,34,55,89 respectively. The replay below enumerates the 24 permutations of its first four vertices and then appends each subsequent vertex to one of the ordered paths, tracking only the last of the first path and first of the second. Once the last vertex is assigned it drops states with an empty path. This counts all ordered two-path covers exactly modulo 1009.
 
 For any core the sum of the odd coefficients of H² is zero because H agrees at the two unanimous masks. Hence under the already established moments, the expectation defect of the odd part is a fixed nonzero scalar times (c−μ)ΣC_ijk; the even part already matches. The one extra variance therefore forces c=μ. These are exactly Lagrange's cross-moment constraints.
 
@@ -81,5 +81,5 @@ function extra(n,k,mask){
  for(const [id,c] of M){let i=Math.floor(id/(n+1))-1,j=id%(n+1)-1;if(i<0||j<0)throw Error('empty path');H[i]+=c;H[j]-=c;deg[i]+=c;deg[j]+=c;}
  return mod(-H.reduce((s,x,i)=>mod(s+mod(x)*mod(deg[i])),0));
 }
-for(const n of [27,34,55,89])console.log("extra",n,extra(n,4,2));
+for(const n of [27,34,55,89])console.log("extra",n,extra(n,4,61));
 ```
