@@ -1,6 +1,6 @@
 # The first unmarked hidden-profile collision at every odd prime
 
-For a prime p, compare p-power cycle inventories of the same total port size using just the **abstract additive groups of every power of the unscaled cyclotomic hidden ideal at every rational precision p^k**, without multiplication or labeled maps between these groups. The sharp minimum size of a collision for every odd p is
+For a prime p, compare p-power cycle inventories of the same total port size using just the **abstract additive groups of every positive power of the unscaled cyclotomic hidden ideal at every rational precision p^k**, without multiplication or labeled maps between these groups. The sharp minimum size of a collision for every odd p is
 ```
                          3(p−1).
 ```
@@ -8,7 +8,7 @@ Already at p=3, six ports suffice: three fixed ports plus one 3-cycle, versus tw
 
 ## Exact collisions on the two levels 0 and 1
 
-Write x,y for the counts of fixed points and p-cycles, and N=x+py. By the [hidden block formula](https://github.com/eliottcassidy2000/math/blob/2f558a21b9534c69772b239ab3033d97995bf6be/05-knowledge/results/cyclotomic-hidden-transfer-spectral-digit-filtration.md), every target p-cycle accepts exactly one hidden digit from each source orbit, at **every** precision p^k. Each digit is killed by p; all hidden products of two factors vanish. Blocks into fixed targets contribute nothing. Therefore the full nontrivial profile is the elementary abelian group of rank
+Write x,y for the counts of fixed points and p-cycles, and N=x+py. By the [hidden block formula](https://github.com/eliottcassidy2000/math/blob/2f558a21b9534c69772b239ab3033d97995bf6be/05-knowledge/results/cyclotomic-hidden-transfer-spectral-digit-filtration.md), every target p-cycle accepts exactly one hidden digit from each source orbit, at **every** precision p^k. Each digit is killed by p; all hidden products of two factors vanish. Blocks into fixed targets contribute nothing. Thus even keeping multiplication inside K does not distinguish these shallow collisions: it is the zero multiplication on the same additive group. The reductions from precision p^(k+1) to p^k are zero on K, since the hidden digit at precision p^(k+1) is divisible by p^k. Therefore the full nontrivial profile is the elementary abelian group of rank
 ```
              y(x+y) = y [N−(p−1)y].
 ```
