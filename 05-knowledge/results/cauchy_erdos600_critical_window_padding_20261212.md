@@ -1,4 +1,4 @@
-# Erdős #600: full blocks at the critical dilation
+# Erdős #600: full blocks beyond the critical dilation
 
 **Proved partial result; Erdős #600 remains open.** Let $F_j(n)$ be the largest edge count of an $n$-vertex graph in which every edge belongs to between one and $j$ triangles, so $e(n,j+1)=F_j(n)+1$. For fixed integers $k\ge1,m\ge2$ and any $\epsilon>0$, there are arbitrarily large $N$ such that at **every integer** $n\in[N,mN]$,
 
@@ -34,6 +34,26 @@ $$
 $$
 
 with $0\le\ell_i<1$ and $\sum_i\ell_i<\infty$ by the two charges above. Both products converge to finite positive values, forcing $f(n_i)$ to stay bounded away from zero. But a cap-$k$ graph has $O_k(n^2)$ triangles and one must delete at least $F_k(n)/(3k)$ edges from an extremizer to kill them all: there are at least $F_k(n)/3$ triangles and any deletion hits at most $k$. The [triangle removal lemma](https://annals.math.princeton.edu/2011/174-1/p17) gives $f(n)\to0$, a contradiction.
+
+## Stronger result: beyond the critical dilation
+
+Using [the independent largest-next-bad-order refinement](https://github.com/eliottcassidy2000/math/commit/72a3e1a1659a81d5c50f9cbc3a0b2fc70a08ccd9) gives a stronger statement: for any fixed $\epsilon,\eta>0$, arbitrarily large $N$ have
+
+$
+\frac{e(n,mk+1)}{e(n,k+1)}-1\ \ge\ \frac{1}{\log n\,(\log\log n)^{1+\epsilon}}
+$
+
+at **every integer** in the window
+
+$
+\left[N,\ mN+\left\lfloor\frac{N}{\log N\,(\log\log N)^{1+\eta}}\right\rfloor\right].
+$
+
+In fact the excess can be $\lfloor N\rho(N)\rfloor$ for any eventually nonnegative nonincreasing $\rho$ with $\int^\infty \rho(x)\,dx/x<\infty$. Define $B(x)=mx+\lfloor x\rho(x)\rfloor$, and use the displayed stronger envelope to define bad orders. If every sufficiently late window $[x,B(x)]$ has a bad order, take $n_{i+1}$ to be the **largest** bad order in $[n_i+1,B(n_i+1)]$. Then $n_{i+2}>B(n_i+1)\ge m(n_i+1)$: otherwise $n_{i+2}$ would already have been a larger eligible bad order at step $i$. This only uses the realized window, so no monotonicity of $B$ is required. The even and odd subsequences thus each grow at least geometrically. Both $\sum_i1/n_i$ and the sum of the stronger gap envelope are finite. On a padding step the loss is at most
+$
+1-(mn_i/n_{i+1})^2=O_m(1/n_i+\rho(n_i+1)).
+$
+The last quantity is summable, since on either geometric subsequence, monotonicity of $\rho$ compares that sum with the integral of $\rho(x)/x$. Apply the same product contradiction from the previous section. The factor-$m$ regime is therefore not an exact wall: a diverging sublinear number of extra orders is available without sacrificing the strict-block envelope. This does not cover $[N,(m+\delta)N]$ for any fixed $\delta>0$.
 
 ## Archive transfer and boundary
 
