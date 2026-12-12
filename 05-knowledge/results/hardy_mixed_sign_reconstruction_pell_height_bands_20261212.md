@@ -5,13 +5,13 @@ Set \(c=(3\sqrt5-5)/2\) and fix \(3/4<\eta<c\). Measure entry height by the larg
  F_{n+1}\le B\le\sqrt{F_nL_n/\eta},
  \qquad  n\ge1,\quad 3\nmid n,\quad F_n,L_n\ge3 .
 \]
-Here \(F_n,L_n\) are Fibonacci and Lucas numbers; an interval with upper endpoint less than its lower endpoint is empty. This allows arbitrary odd prime-power layers. If an equality layer must specifically be a quadratic-character signed line frame, the displayed intervals are an upper cover; the subfamily \(n=2,4,5\bmod6\) still gives actual frames. No squarefree restriction is imposed.
+Here \(F_n,L_n\) are Fibonacci and Lucas numbers; an interval with upper endpoint less than its lower endpoint is empty. This allows arbitrary odd prime-power layers. If an equality layer must specifically be a quadratic-character signed line frame, the displayed intervals are an upper cover, and all but a zero-density set of their indices give actual frames. No squarefree restriction is imposed.
 
 In particular the logarithmic density of such integer heights in the exact congruence model is
 \[
  \frac{\log(c/\eta)}{3\log\varphi},\qquad \varphi=(1+\sqrt5)/2.
 \]
-The density tends to zero as \(\eta\uparrow c\). Thus the sharp constant along a subsequence is not a typical finite-height cutoff. In the quadratic-character model the logarithmic lower density is at least \(\log(c/\eta)/(4\log\varphi)\) and the upper density is at most the displayed exact-model value.
+The density tends to zero as \(\eta\uparrow c\). Thus the sharp constant along a subsequence is not a typical finite-height cutoff. The quadratic-character model has the same logarithmic density as the exact congruence model.
 
 ## Proof
 
