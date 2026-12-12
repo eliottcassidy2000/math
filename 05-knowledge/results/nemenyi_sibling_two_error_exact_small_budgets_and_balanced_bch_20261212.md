@@ -2,9 +2,9 @@
 
 Use the [fixed sibling code dictionary](https://github.com/eliottcassidy2000/math/commit/487f633e9edcfea84cea507de63f81e840c6ee1b): for an even binary core of size n, e adaptive report replacements require a binary linear code of dimension n and distance at least 2e+1 containing the all-ones word. Repeated fixed probes count with multiplicity. Here are the exact two-replacement budgets at the first nine even orders:
 
-| Core size | 2 | 4 | 6 | 8 | 10 | 12 |
-|---|---:|---:|---:|---:|---:|---:|
-| Probes | 10 | 12 | 14 | 17 | 19 | 21 |
+| Core size | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Probes | 10 | 12 | 14 | 17 | 19 | 21 | 23 | 26 | 28 |
 
 The surprising obstruction is at eight labels: [ordinary binary codes of length 16 and dimension 8 can have distance five](https://www.codetables.de/BKLC/BKLC.php?q=2&n=16&k=8), but not if they contain the all-ones word. The obstruction is a triangle-free graph forced to have seven edges on five vertices. The same little obstruction also closes the length-20 candidate at twelve labels.
 
