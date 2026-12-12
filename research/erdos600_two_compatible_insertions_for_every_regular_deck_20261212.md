@@ -16,6 +16,38 @@ The support peeling certificate below uses only adjacency. An equation with just
 
 This differs from taking the ordinary scalar rank after choosing a voltage: the certificate is valid for any ring of transports by units with the same reversal property. It does not require a cyclic quotient of the deck. Nonregular covers can have phase eligibility that depends on the starting fiber, so the full-matching conclusion is not asserted there without a regular quotient to lift.
 
+## Nonregular extension: two base gaps and at least two eligible cells each
+
+Let the cover instead have a permutation quotient of degree m with at least one eligible chord. Form T using its m×m permutation blocks over F₃. Every transport block remains invertible, and D=T² again vanishes on old edges and diagonals. At each base nonedge the corresponding integer return block is a sum of six permutations, so it has all row and column sums six. An entry with one or two witnesses is an eligible cell. The base defect block is nonzero mod 3 iff it contains at least one eligible cell, for the same complementary-multiplicity argument applied in a row.
+
+More is true: the eligible cell graph of any nonzero defect block has a matching of size at least two. Its mod-3 row and column sums are zero, so a nonzero entry implies at least two nonzero rows and two nonzero columns. Each nonzero row and column must contain an eligible cell: otherwise the only nonzero residues come from values four or five, with space for at most one, so the row or column sum would not vanish. A bipartite graph with maximum matching size one has all edges on a common vertex, incompatible with these two row and column counts.
+
+Use the very same support peeling, with reversal now block transposition. It forces a second compatible base gap with nonzero defect. In each gap take two disjoint eligible cells. Each selected cell lifts to a full matching of size N/(81m) between its two quotient blocks: choose any one old route that hits the cell and use its two-step transport. Every lifted edge has that witness and at most the original one or two quotient witnesses. Compatibility and disjointness preserve the cap. Hence the original cover admits at least **4N/(81m)** insertions. For a noncyclic three-block quotient this is **4N/243** whenever it escapes; existence of an escape in every S₃ three-block quotient is still open.
+
+For degree three the local bound of two is sharp. Exact enumeration of all 462 multisets of six S₃ permutations gives max eligible matching sizes 0,1,2,3 with counts **21,0,234,207**. The 21 trap patterns agree with [Erdős's classification](https://github.com/eliottcassidy2000/math/commit/1b942011d58742d6f87d16c0fc96583f4f8b5d34): either all six routes equal, or two different permutations each used three times.
+
+```js
+const perm=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const hist=Array(4).fill(0), good=x=>x===1||x===2;
+const a=Array(9).fill(0);
+function M(i,used){
+ if(i===3)return 0;
+ let best=M(i+1,used);
+ for(let j=0;j<3;j++)if(!(used>>j&1)&&good(a[3*i+j]))best=Math.max(best,1+M(i+1,used|1<<j));
+ return best;
+}
+function f(k,left){
+ if(k===6){
+   if(!left){const m=M(0,0);if(m===1)throw Error("one edge");hist[m]++;}
+   return;
+ }
+ for(let v=0;v<=left;v++){f(k+1,left-v);for(let i=0;i<3;i++)a[3*i+perm[k][i]]++;}
+ for(let i=0;i<3;i++)a[3*i+perm[k][i]]-=left+1;
+}
+f(0,6);console.log(hist);
+if(String(hist)!=="21,0,234,207")throw Error("S3 census");
+```
+
 ## Exact support replay
 
 ```js
