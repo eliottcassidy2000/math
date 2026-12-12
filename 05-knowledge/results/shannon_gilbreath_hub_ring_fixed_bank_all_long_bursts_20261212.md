@@ -63,14 +63,14 @@ function check(B,m){
      return {cost,good};
    }));
    const scores=new Uint8Array(Q), g=B-r;
-   const best=Array(g+1).fill(Infinity);best[0]=0;
+   const best=Array(g+1).fill(Infinity), part=Array(g+1).fill(Infinity);best[0]=0;
    const zero={cost:0,good:Array(Q).fill(false)};
-   function rec(a,cost){
-     if(a===B){let d=Math.min(...scores);for(let i=1;i<=d;i++)best[i]=Math.min(best[i],cost);checked++;return}
-     for(const b of [zero,...masks[a]]){for(let i=0;i<Q;i++)scores[i]+=b.good[i];rec(a+1,cost+b.cost);for(let i=0;i<Q;i++)scores[i]-=b.good[i]}
+   function rec(a,cost,partial){
+     if(a===B){let d=Math.min(...scores);for(let i=1;i<=d;i++){best[i]=Math.min(best[i],cost);if(partial)part[i]=Math.min(part[i],cost)}checked++;return}
+     for(const b of [zero,...masks[a]]){for(let i=0;i<Q;i++)scores[i]+=b.good[i];rec(a+1,cost+b.cost,partial||(b.cost>0&&b.cost<2*m));for(let i=0;i<Q;i++)scores[i]-=b.good[i]}
    }
-   rec(0,0);
-   for(let d=1;d<=g;d++)if(best[d]!==2*m*Math.ceil(B*d/g))throw Error([B,m,r,d,best[d]]);
+   rec(0,0,false);
+   for(let d=1;d<=g;d++){const f=Math.ceil(B*d/g);if(best[d]!==2*m*f||part[d]<best[d]+m||(f<B&&part[d]!==best[d]+m))throw Error([B,m,r,d,best[d],part[d]]);}
  }
  return checked;
 }
