@@ -25,6 +25,6 @@ If h negative queries leave just one point w, multiply their h affine linear equ
 \[
   \prod_{i=1}^r (1-(X_i-w_i)^{q-1}).
 \]
-Indeed it has the prescribed values and evaluation on the full grid is injective on reduced polynomials by iterated univariate interpolation. Its total degree r(q−1) cannot be smaller than h. Thus the adaptive path needs at least r(q−1) probes.
+Indeed it has the prescribed values and evaluation on the full grid is injective on reduced polynomials by iterated univariate interpolation. Its total degree r(q−1) cannot exceed h. Thus the adaptive path needs at least r(q−1) probes.
 
 Example: if p=2, m=5, r=2 and all earlier digits are already known, the two hidden relation vectors cost exactly 14 further reads. Counting matrices gives only six bits of entropy in that fiber. The last-stage lower bound does not give the exact adaptive cost of discovering the lower reductions themselves. This is a finite marked-relation oracle, not an absolute shtuka.
