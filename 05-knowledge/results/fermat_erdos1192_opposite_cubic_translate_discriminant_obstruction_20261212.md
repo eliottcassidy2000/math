@@ -16,7 +16,7 @@ For d≠0 it fixes s. The two plus parameters exist exactly when the discriminan
 ```
 Q_M(z) = (z−x³−3xd)² + (9/2)d³ .
 ```
-If d=0 the only third coordinate is z=x³ and it is realized, for instance by using two plus points at zero and one minus point at x. Thus the mixed image has exactly p²(p−1)/2+p sites: at fixed x and d≠0 the square-or-zero count is (p+χ(−2d))/2 by the elementary quadratic character sum, then sum over d. The two-minus case uses −y instead of y.
+If d=0 the only third coordinate is z=x³ and it is realized, for instance by using one plus point at x and the other two points at zero. Thus the mixed image has exactly p²(p−1)/2+p sites: at fixed x and d≠0 the square-or-zero count is (p+χ(−2d))/2 by the elementary quadratic character sum, then sum over d. The two-minus case uses −y instead of y.
 
 For a homogeneous plus sum use Newton identities on the three parameters. Their depressed cubic has coefficients −(y−x²/3)/2 and −(z−xy+2x³/9)/3. A split cubic has square discriminant, so membership implies that −3 times the monic quadratic
 ```
