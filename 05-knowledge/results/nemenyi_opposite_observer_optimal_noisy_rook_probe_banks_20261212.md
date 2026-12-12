@@ -1,0 +1,151 @@
+# Exact noisy read banks for the one-observer cross-cut
+
+[Shannon's opposite observer](https://github.com/eliottcassidy2000/math/commit/301d8c31793fd9ea92654e22075bf44302d573ae) reads the XOR of any two cells sharing a row or column of an m×n binary cut. The unavoidable complement ambiguity is retained. For every m,n≥2, all attainable distances in this **individual marked-quartet** model have an exact probe budget. Put N=mn and D=m+n−2. With distinct queries,
+
+    distance 1: N−1
+    distance d: ceil(dN/2),   for 2≤d≤D.
+
+Thus two wrong reports require ceil(5mn/2) distinct quartets whenever m+n≥7. For e wrong replies and s erasures, take d=2e+s+1. Neither extra reads in the same model nor this decoder recover the last global bit.
+
+## The cut dictionary and decoding
+
+Regard cells as vertices of the rook graph K_m □ K_n, with one query per chosen edge. The difference between two inputs is a vertex set up to complement, and the differing query positions are exactly its edge cut. Hence the minimum distance is the edge connectivity. For d≥2 every singleton cut forces degree at least d; summing degrees gives the lower bound. A spanning tree is optimal at distance one. No general search over candidate matrices is required to decode: fix a reference vertex. For each cell find d edge-disjoint paths from the reference by unit-capacity flow, take the XOR along each path, and use the majority of the unerased paths. An erased edge disables at most one path and an erroneous edge corrupts at most one. The condition 2e+s<d makes the answer correct simultaneously for every queried cell.
+
+## Explicit optimal banks on every rectangle
+
+Use a cyclic factor of degree a on t labels whenever ta is even: for even degree take a/2 opposite-step pairs including step one; for odd degree add the diametric matching. These factors are connected and have edge connectivity equal to their degree. For completeness, in a connected Cayley graph choose a smallest side A of a minimum cut, with |A| at most half the order. If two translates of A overlap without agreeing, the cut submodularity inequality would make their smaller nonempty intersection attain the same minimum (their union is proper). Thus translates partition the group; the one containing the identity is a subgroup. If h is its size and every vertex there has s≥1 neighbors outside, the minimum cut is hs, while the degree is at most h−1+s≤hs.
+
+**Product factors.** Put an a-regular connected factor on the rows and a b-regular connected factor on the columns. A cut with r split rows and c split columns has at least br+ac edges; a cut with no split rows crosses at least na, and one with no split columns at least mb. These give distance a+b when a,b≥1, since b≤n−1 and a≤m−1. If a,b≥2, every nonsingleton cut (up to complement) has at least a+b+1: when r,c≥1 the only case r=c=1 is a singleton or its complement, and whole-row/whole-column cuts have strictly more than a+b.
+
+* Distance two is a Hamilton cycle: pick cyclically distinct successive incoming/outgoing columns, use a Hamilton path between those terminals in every complete row, and connect consecutive rows at the common terminal. Three column labels suffice for the terminal cycle, or two when the number of rows is even; transpose when necessary. Cut one edge for distance one.
+* For both dimensions at least three, take product factors for every feasible d≥4 except when m,n,d are all odd. If both dimensions are odd and d is even, split d into two even degrees in the allowed range. If one dimension is even, its available degrees 2 through side length minus one are consecutive, and fill the remaining degree from the other dimension's allowed values.
+* For two rows and odd column count, even d is handled by splicing the two copies of each chosen Walecki cycle. On n=2k+1 columns write the finite vertices modulo 2k and one vertex at infinity. The k Walecki cycles are translates t=0,...,k−1 of the path through infinity and then 0,−1,1,...,−k, returning to infinity. Their consecutive finite edges alternate sums 2t−1 and 2t, so the cycles partition the complete graph; each contains one diametric edge and these chosen edges are vertex-disjoint over the k cycles. For each of d/2 cycles remove that same edge in both rows and add the two vertical endpoint edges, making edge-disjoint spanning cycles. All other d≥3 with two rows use the product with K₂.
+* For distance three with an even number of rows and at least three columns, put a Hamilton cycle in every row and a perfect matching of row labels in each column. In the row quotient use pairs of matchings forming a cycle; when the column count is odd, start with that cycle plus its antipodal matching. The latter is 3-edge-connected because a nontrivial two-edge cut of the cycle is an interval and the antipodal matching crosses it. The resulting row quotient has edge connectivity at least n and remains connected after one row is deleted. If no rows are split this settles the cut. Two or more split rows already contribute four. If just one is split, either there is a matching edge between intact rows on opposite sides, or all intact rows lie on the same side and the partial row sends a matching edge across. For two rows use the product instead.
+
+**Odd-by-odd, odd distance.** Orient so m≤n.
+
+* For d≤n use the even-row d-regular construction on the first m−1 rows. It has a vertical edge in each column. Subdivide one such edge per column at the corresponding cell of the last row. In the new row, add a (d−3)-regular cyclic factor reserving unit-step edges, then add an edge cover of that reserved cycle: alternating edges covering all but one vertex, plus one final edge. Each new vertex has degree d except the one with degree d+1. A cut separating old vertices already crosses at least d subdivided paths or untouched old edges. A cut whose smaller occupied side contains only k new vertices has at least 2k crossings to old vertices and at least k(d−2−(k−1)) from the new-row edges when the latter bound is positive. If k≥d/2 the exterior edges suffice; otherwise k(d+1−k)≥d.
+* If n<d<D−1, both board dimensions are at least five. Make an even product of degree d−1 using 2≤a≤m−3, 2≤b≤n−3 and exclude the unit step in each factor. Its unused edges include C_m □ C_n. This torus has a Hamilton cycle: take the larger dimension as the outer cycle, and in the smaller cycle take a closed walk of the larger odd length by going once around and padding with backtracks. The successive adjacent terminals prescribe a spanning path in each inner cycle by removing their joining edge. Splice the paths along the outer cycle. Add an edge cover from this reserved Hamilton cycle. The previous product already had every nonsingleton cut of size at least d, and the cover raises the singleton cuts to d. The single surplus degree is unavoidable on an odd board.
+* For d=D−1 remove a maximum matching from the full rook graph, using alternating edges of its Hamilton cycle. Every row cut in the remaining graph costs at least n−2 and every column cut at least m−2, since a matching removes at most one edge per vertex in the smaller local shore. If rows and columns both split and the cut is not a singleton up to complement, at least three local lines split, giving at least (n−2)+(m−2)+1=d. If there are no split rows, all n columns split and n(m−2)≥d because m≥3; the other case is symmetric. Singleton degrees are d or d+1.
+
+Every construction reaches the degree-sum lower bound. The finite replay constructs each simple bank and checks its min cut by Stoer–Wagner at all 576 width/distance choices with sides 2 through 9.
+
+**If repeated comparisons are allowed:** for D≥3, sum whole rook banks (each contributes distance D), and use the exact distinct construction for the remainder 2 through D−1. A remainder of 1 instead uses one fewer full bank and banks of distances D−1 and 2. Degree and edge costs still meet the same bound; when N is odd, D is even and at most one summed distance is odd. On a 2×2 board use the four cycle-edge multiplicities. Every pair of cycle edges is a cut, so the two smallest multiplicities must sum to at least d. For even d the optimum is 2d; for odd d it is 2d+1, attained by one floor(d/2) and three ceil(d/2).
+
+The theorem is specific to individual one-observer quartet queries, not the query optimum if one full polynomial may pack many quartets into a single reply.
+
+```js
+
+const E=(i,j)=>i<j?[i,j]:[j,i];
+function factor(n,d,first=1){
+ const a=[];for(let i=0;i<n;i++)for(let j=first;j<first+(d>>1);j++)a.push(E(i,(i+j)%n));
+ if(d%2)for(let i=0;i<n/2;i++)a.push([i,i+n/2]);
+ return a;
+}
+function product(m,n,F,G){return [
+ ...F.flatMap(([a,b])=>Array.from({length:n},(_,i)=>E(a*n+i,b*n+i))),
+ ...G.flatMap(([a,b])=>Array.from({length:m},(_,i)=>E(i*n+a,i*n+b)))];}
+function cycle(m,n,tori=false){
+ if(tori&&m<n)return cycle(n,m,true).map(i=>(i%m)*n+Math.floor(i/m));
+ if(!tori&&n===2&&m%2)return cycle(n,m,false).map(i=>(i%m)*n+Math.floor(i/m));
+ const a=[];
+ if(tori){for(let i=0;i<n;i++)a.push(i);for(let i=n;i<m;i++)a.push((i-n)%2);}
+ else for(let i=0;i<m;i++)a.push(m%2&&i===m-1?2:i%2);
+ const walk=[];
+ for(let i=0;i<m;i++){
+  const x=a[i],y=a[(i+1)%m];let l=[x];
+  if(tori){const h=(x+1)%n===y?n-1:1;for(let j=1;j<n;j++)l.push((x+h*j)%n);}
+  else l.push(...Array.from({length:n},(_,i)=>i).filter(i=>i!==x&&i!==y),y);
+  if(l.at(-1)!==y||new Set(l).size!==n)throw Error('row path');
+  walk.push(...l.map(v=>i*n+v));
+ }
+ return walk;
+}
+const cycleEdges=(A)=>A.map((x,i)=>E(x,A[(i+1)%A.length]));
+function cover(walk){
+ const r=walk.length,a=[];for(let i=1;i<r;i+=2)a.push(E(walk[i-1],walk[i]));
+ if(r%2)a.push(E(walk[r-2],walk[r-1]));return a;
+}
+function cube(m,n){
+ if(m%2||n<3)throw Error('cubic parameters');
+ const H=product(m,n,[],factor(n,2));
+ for(let j=0;j<n;j++){
+  if(n%2&&j===2){
+   for(let i=0;i<m/2;i++)H.push(E(i*n+j,(i+m/2)*n+j));
+  }else{
+   const t=j===0?0:j===1?1:n%2?(j-3)%2:j%2;
+   for(let i=t;i<m;i+=2)H.push(E(i*n+j,((i+1)%m)*n+j));
+  }
+ }
+ return H;
+}
+function evenCycleCoverTwo(n,d){
+ const k=(n-1)>>1,out=[];
+ for(let t=0;t<d/2;t++){
+  const path=[2*k,t];for(let i=1;i<k;i++)path.push((t-i+2*k)%(2*k),(t+i)%(2*k));path.push((t-k+2*k)%(2*k));
+  const cyc=cycleEdges(path),f=cyc.findIndex(([a,b])=>b-a===k&&b<2*k);
+  if(f<0)throw Error('Walecki antipode');
+  const [a,b]=cyc[f];cyc.splice(f,1);
+  out.push(...cyc,...cyc.map(([x,y])=>[x+n,y+n]),[a,a+n],[b,b+n]);
+ }
+ return out;
+}
+function build(m,n,d){
+ if(m%2&&!(n%2)||n===2&&m!==2)
+  return build(n,m,d).map(([a,b])=>E((a%m)*n+Math.floor(a/m),(b%m)*n+Math.floor(b/m)));
+ if(d===1)return cycleEdges(cycle(m,n)).slice(0,-1);
+ if(d===2)return cycleEdges(cycle(m,n));
+ if(m===2){
+  if(n%2&&!(d%2))return evenCycleCoverTwo(n,d);
+  return product(m,n,[[0,1]],factor(n,d-1));
+ }
+ if(!(m%2)&&d===3)return cube(m,n);
+ if(!(m%2&&n%2&&d%2)){
+  for(let a=2;a<m;a++)if(!(m%2&&a%2)){
+   const b=d-a;if(b>=2&&b<n&&!(n%2&&b%2))return product(m,n,factor(m,a),factor(n,b));
+  }
+  throw Error('product degrees');
+ }
+ if(m>n)return build(n,m,d).map(([a,b])=>E((a%m)*n+Math.floor(a/m),(b%m)*n+Math.floor(b/m)));
+ if(d<=n){
+  const old=build(m-1,n,d),seen=new Set(),out=[];
+  for(const [a,b] of old){const j=a%n;
+   if(j===b%n&&!seen.has(j)){const z=(m-1)*n+j;out.push(E(a,z),E(b,z));seen.add(j);}
+   else out.push([a,b]);
+  }
+  if(seen.size!==n)throw Error('missing vertical');
+  return out.concat(factor(n,d-3,2).concat(cover(Array.from({length:n},(_,i)=>i))).map(([a,b])=>[a+(m-1)*n,b+(m-1)*n]));
+ }
+ const D=m+n-2;
+ if(d===D-1){
+  const walk=cycle(m,n),remove=new Set(cover(walk).slice(0,-1).map(e=>e.join()));
+  return product(m,n,factor(m,m-1),factor(n,n-1)).filter(e=>!remove.has(e.join()));
+ }
+ for(let a=2;a<=m-3;a+=2){
+  const b=d-1-a;
+  if(b>=2&&b<=n-3)return product(m,n,factor(m,a,2),factor(n,b,2)).concat(cover(cycle(m,n,true)));
+ }
+ throw Error('room for cover');
+}
+function lambda(N,ed){
+ const g=Array.from({length:N},()=>Array(N).fill(0));for(const [a,b] of ed)g[a][b]++,g[b][a]++;
+ const V=Array.from({length:N},(_,i)=>i);let best=Infinity;
+ while(V.length>1){
+  const w=Array(N).fill(0),vis=new Set;let prev=-1;
+  for(let j=0;j<V.length;j++){
+   let x=-1;for(const v of V)if(!vis.has(v)&&(x<0||w[v]>w[x]))x=v;
+   if(j===V.length-1){
+    best=Math.min(best,w[x]);for(const v of V)if(v!==x&&v!==prev)g[v][prev]=g[prev][v]+=g[v][x];V.splice(V.indexOf(x),1);
+   }else{vis.add(x);prev=x;for(const v of V)w[v]+=g[v][x];}
+  }
+ }
+ return best;
+}
+let trials=0;for(let m=2;m<=9;m++)for(let n=2;n<=9;n++)for(let d=1;d<=m+n-2;d++){
+ const E=build(m,n,d),want=d===1?m*n-1:Math.ceil(d*m*n/2);
+ if(E.some(([a,b])=>a===b||(a%n!==b%n&&(a/n|0)!==(b/n|0)))||new Set(E.map(x=>x.join())).size!==E.length||E.length!==want||lambda(m*n,E)!==d)throw Error(JSON.stringify({m,n,d,want,E}));
+ trials++;
+}
+console.log(trials);
+
+```
