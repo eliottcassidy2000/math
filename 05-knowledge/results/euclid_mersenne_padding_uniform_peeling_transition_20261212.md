@@ -18,6 +18,15 @@ The approximation of the actual independent Bernoulli count has total-variation 
 
 By contrast, if $b=Y^t$ with fixed $0<t<1$ and one removes $j$ uniformly chosen active primes, then $j/\log\log Y\to\theta\in[0,1]$ gives limiting fraction **$t^{1-\theta}$**. Conditional on a total of $K$ active factors and $h$ above $b$, the probability all $h$ are removed is $(\min(j,K))_h/(K)_h$ (falling factorial). Since $K/\log\log Y\to1$ in probability and $h$ converges to $\mathrm{Poisson}(-\log t)$, the expectation tends to $\mathbb E\theta^h=t^{1-\theta}$. Thus a fixed number of random removals has no asymptotic effect, whereas the same number targeted by the marks produces Hadamard's extra Poisson terms.
 
+
+### Relative approximation for uniform random removal
+
+[Euler's relative approximation](https://github.com/eliottcassidy2000/math/commit/fe422f2a802e98fe52282a24b5dd274e73117dd4) sharpens the largest-first case. There is also a multiplicative form for the uniform random policy itself:
+$d_{\rm TV}(\text{rounded residual reads})=\Delta\,\Pr(H_b)\bigl(1+O(1/\log b)\bigr),$
+uniformly in $Y,j$, including very rare survival. Fix the original high-prime indicators above a cutoff $u$. The conditional probability of $H_u$ decreases as one adds low active primes (the numerator of the falling-factorial ratio is bounded by $j$, while the denominator grows). Averaging over the independent high indicators retains coordinatewise monotonicity in the low indicators. Therefore, conditional on $H_u$, any increasing event on those low indicators has probability at most its unconditional probability. This elementary product-measure inequality follows by conditioning one coordinate at a time: the covariance of an increasing and a decreasing function is nonpositive.
+
+Apply this at $u=b/4$ to the event $Z>b/4$. Separately, conditional on $H_b$, the probability of any initial factor in $(b/4,b]$ is still $O(1/\log b)$; if that interval is empty then $H_{b/4}$ and $H_b$ agree. At the upper threshold apply the same argument conditional on $H_{b+1}$ to the short interval above $b$. The three comparisons turn the additive finite sandwich into the relative statement. The proof is specific to this monotone removal policy, not a relative-error claim for arbitrary padding-dependent rules.
+
 ## The finite-bit endpoint
 
 Keep $b$ fixed and peel the $j$ largest, with $j=\lfloor\mathbb E K+c\sqrt{\operatorname{Var}K}\rfloor$. Write $\Delta_b=d_{\rm TV}(\lfloor2^bU\rfloor,\lfloor2^bV\rfloor)$. The limit is **$\Phi(c)\Delta_b$**, not necessarily $\Phi(c)\Delta$. When $K\le j$, the output is the original $b$-bit observation. When the count of initial active primes above $b+1$ exceeds $j$, both outputs are zero. The exceptional probability goes to zero: these counts differ only by a bounded number of fixed small primes, and Bernoulli sums obey the central limit theorem with variance diverging. Equivalently one can use Berry–Esseen to give error $O_b(1/\sqrt{\log\log Y})$. The common zero atom cancels in the signed difference.
