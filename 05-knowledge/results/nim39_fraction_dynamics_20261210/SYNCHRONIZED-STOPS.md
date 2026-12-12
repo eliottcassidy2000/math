@@ -56,3 +56,23 @@ For $p=1$ or $2$, $B_h/h^p\to c$ if and only if $D_H/H^p\to\sigma c$. The forwar
 The four ordered output bits have eight possible columns of even parity. Track the number $m$ of ones at each corner, and the carries for the two inverse maps. To decode the winner, start $a=z$; on a one subtract $3^{j-m-1}$, emit $a\bmod2$, then divide the remainder by two. For the rival clear its inverse denominator with $d=3^{\max(j-j',0)}$. Start $b=dz'$; on a one subtract $3^{\max(j,j')-m-1}$, emit $v=b\bmod2$, then set $b=(b-dv)/2$. These are exact divisions and the emitted low bits are the actual raw bits. Discard upon a winner XOR failure or excess weight. Remember a rival failure. At first attainment of all four weights $j$ accept just when the rival has failed and every winning carry is $-1$. The latter is exactly the condition on $u(w)$. Sorting the four corner states only identifies relabelings. Each transition still counts its labeled columns. Rival failure ensures a nondegenerate output plane; two coinciding words would force two coinciding pairs in both decodings.
 
 There are at most $2j$ nonzero columns since each costs at least two ones. Between them all columns are zero. All carries stay in $[-32,42]$ by the displayed recursions. After six zeros, $a\in\{-1,0\}$ and $-d\le b\le0$, since the subtracted raw suffix is between $0$ and $d(2^6-1)$. In these ranges the zero-column updates have periods dividing two. An accumulated failure flag settles after at most one more cycle. Thus the generating matrix for any zero run followed by one nonzero column has denominator $1-t^2$ and numerator of degree at most 11. Summing over up to $2j$ such blocks gives denominator $(1-t^2)^{2j}$ and numerator of degree at most $22j$. The displayed rational formulas therefore follow by the first 75 coefficients of this finite recurrence (the proposed formulas times this denominator have degree below 75 too). A separate exhaustive pair-of-edges algorithm through width 14 counts the same coefficients. Run `python3 -B stop_series.py` and `python3 -B synchronized_stops.py 14` here. [Carry recurrence](stop_series.py) · [Independent edge-pair enumeration](synchronized_stops.py)
+
+## How much of the observed unrestricted lead does this account for?
+
+**FINITE-EXACT.** The signed entries below use the same $4^H$ normalization and the same weight for each retained triple as the full counts. At width 23 this single doubly interlaced family accounts for **85.1654%** of the observed zero-error lead and **62.5464%** of the one-error lead. In particular the full gap and the selected gap can be compared without choosing a scale factor.
+
+| $H$ | Selected zero-error gap | Full zero-error gap | Selected one-error gap | Full one-error gap |
+|---:|---:|---:|---:|---:|
+| 16 | 1.832306 | 3.884448 | 7.540295 | 11.310233 |
+| 19 | 2.462645 | 4.042946 | 13.551416 | 23.062395 |
+| 21 | 2.883247 | 3.977090 | 18.613110 | 31.186546 |
+| 22 | 3.093239 | 3.933342 | 21.459384 | 35.207384 |
+| 23 | 3.304357 | 3.879928 | 24.514510 | 39.194140 |
+
+For reproduction take the two integer coefficient sequences from `stop_series.py`. The raw zero-error counts for the common high code $U$ at widths 2 through 18 are
+```text
+64 512 2560 12800 64000 303104 1438720 6596096 29954560 134016512 595422208 2622354944 11456485888 49693062656 214272076288 919403336192 3928333628416
+```
+At zero and one bits they are 1 and 8. Obtain each row from the [sibling counter](sibling_strata.cpp) with `WIDTH 2 PREFIX --affine 1 1` and $\mathrm{PREFIX}=\min(7,\mathrm{WIDTH}-2)$. For either the individual code or the difference use $L_H=2+\sum_{j=1}^{H-1}E_j-E_H$ (the constant cancels in the difference). The unrestricted raw data are in the [geometric census](INTERLACED-CENSUS.md) and the [through-23 comparison](RATIONAL-SECTION.md). A direct full-address replay of selected cylinders at widths 7–10 gives signed **raw** zero-error gaps 1152, 19584, 133056, 681408 and one-error gaps 0, 0, 73728, 884736.
+
+If the two unrestricted energies eventually have the same linear coefficient, the complement of this family must favor denominator 27 asymptotically. Writing the signed difference in favor of nine as $D_H^{\rm rest}$ gives $\limsup D_H^{\rm rest}/H\le-0.19644048\ldots$. At width 23 that complement still favors nine by 0.575571 normalized units. Equal leading coefficients remain an open hypothesis.

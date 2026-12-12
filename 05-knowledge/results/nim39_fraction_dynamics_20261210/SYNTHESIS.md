@@ -22,6 +22,8 @@ Each polygon is the odd leg of a unique primitive Pythagorean triple. All five o
 
 The Collatz–Nim tensor now singles out $(x-2)/9$ on a specified fourth-order test at every width from nine. The same analysis identifies which configurations can supply the conjectured native $11/3$ slope, and gives a five-bit arithmetic quotient of the rank-39 scan. [Proofs, holdouts and counterexamples](SECOND-ROUND.md)
 
+The two-sided interlaced count has a literal subset where $(x-2)/9$ beats $(x-14)/27$ at every width from seven. At 23 bits it supplies 85.17% of their full lead. A separate all-width characterization picks out this pair from native fixed addresses, single-bit parity words and the odd Collatz branch. [Interlaced counts, one-error limit and cubic clock](THIRD-ROUND.md)
+
 ## Why 19, 37, 56 and 61 occur together
 
 There is an independent sharp meaning for the same shelf. To produce a temporal period divisible by 19, a translation-invariant binary linear cellular automaton needs at least 19 sites. If the rule must respect reflection, it needs at least 37. Rule 90 attains the second minimum and gives two copies of the even 19-site shift after 4,599 ticks. Thus 56 is the smallest total size of two independent circles satisfying these two requirements, with even sectors of dimensions 18 and 36. No binary circulant on a 61-site ring can carry this temporal prime. On the 37-circle spatial decimation by 17 induces the actual balanced Snaky–Collatz multiplier $4/3$ on the 19 phase. [Minimum clock lengths and proof](SHORTEST-19.md)

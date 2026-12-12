@@ -21,13 +21,15 @@ In each fixed-$u$ row pair the $v$ values by their first differing bit and rever
 | 7 through 15 | −15,761,812,032 | −3.669833 |
 | Total | 16,683,576,768 | 3.884448 |
 
-At every width from 9 through 17 rows 3 through 6 favor nine. These are the only positive rows in this range except for row 9 at width 11. The first two rows always vanish since every two-bit tree permutation is XOR-affine. Row two is always nonpositive: $F_3$ is XOR-affine at three bits (enumerate its eight values), so no output plane can first fail its $V$ test there. The remaining row signs are finite observations. [Actual two-sided interlacing by maximal valuation](INTERLACED-CENSUS.md)
+At every width from 9 through 18 rows 3 through 6 favor nine. These are the only positive rows in this range except for row 9 at width 11. The first two rows always vanish since every two-bit tree permutation is XOR-affine. Row two is always nonpositive: $F_3$ is XOR-affine at three bits (its eight values in order are $6,5,4,7,2,1,0,3$), so no output plane can first fail its $V$ test there. The remaining row signs are finite observations. [Actual two-sided interlacing by maximal valuation](INTERLACED-CENSUS.md)
 
 From this directory compile and run:
 
 ```sh
 c++ -O3 -std=c++17 -pthread affine_first_failure.cpp -o /tmp/nim-first-failure
-/tmp/nim-first-failure 3 16 3
+/tmp/nim-first-failure 3 18 3
 ```
 
 The counter groups each $d$ with its top-bit translate. Within a direction it groups basepoints under adding the top bit by XOR and exchanging endpoints. An unordered pair of different resulting representatives accounts for 64 ordered triples across both directions. The code sorts by the complete winning derivative and the bit reversal of the competing derivative, splitting at the first differing bit. The deterministic directions and coinciding representatives contribute to the both-pass count. [Full counter](affine_first_failure.cpp)
+
+At width 18 the both-pass count is **1,097,294,717,248**. The signed raw contributions from bit two, bits 3–6 and bits 7–17 are respectively **−420,053,738,496**, **1,063,552,332,288** and **−365,830,053,696**. The row totals recover the independent full counts 5,973,453,711,040 and 5,695,785,170,944. Exhaustive direct enumeration of all ordered output triples at widths 3–6 independently checks every first-failure cell.

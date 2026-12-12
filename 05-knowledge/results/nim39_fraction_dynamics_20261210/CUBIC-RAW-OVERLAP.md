@@ -66,3 +66,30 @@ There is no duplicate: only the marked direction has zero high raw difference wh
 | 27 | 8,15; 18,21 | 46,51; 12,17 | 0,45; 46,47 |
 
 For the first row the two edges have respective arithmetic states $(g,v)=(3,9),(3,18)$ over common denominator nine. For the second these are $(4,54),(2,9)$ over denominator 27, using $v\mapsto(3v+27)/2$ on an odd step. In both rows the raw and output intra-edge masks agree and the other directions already cross those masks strictly at six bits. The opposite inverse raw XOR is nonzero at the six-bit prefix and cannot be repaired by high bits. Thus both signs occur inside the unrestricted comparison on explicit growing families at every width, even with the interlacing conditions. A possible all-width advantage must compare their aggregate masses.
+
+## A uniform upper bound on simultaneous survival
+
+**PROVED with FINITE-EXACT ten-bit certificate.** For every affine section $F(x)=Q(ax+b)$ with $a$ odd, on a raw XOR-zero quartet the probability that *both* $F$ and $3x+8$ give zero XOR is $O(2^{-0.65481111 H})$, with a uniform constant in $a,b,H$. Conditional on raw tripling success the probability of parity success is therefore $O(2^{-0.1594312 H})$. The all-interlaced family above still forces a conditional lower bound of constant times $2^{-0.504621H}$. These estimates do not separate the leading unrestricted energies of the two sections.
+
+The high maps after any fixed passing $h$-bit low quartet are, corner by corner, pairs $(Q(a3^{g_i}x+b_i),3x+k_i)$ where $g_i$ counts the low emitted odd steps and $k_i=\lfloor(3x_i+k)/2^h\rfloor$. For incoming $k=0,1,2,3$ the new carries stay in that set; an initial 8 enters it after one block of at least three bits. The mixed four-map probability is bounded by the geometric mean of the four individual probabilities. This follows exactly as in the ordinary plane inequality by expanding the two independent output XOR constraints against characters on the **product** of two binary spaces and then applying Hölder. The arithmetic mean bounds the geometric mean. Average over passing low quartets, distinguishing one of their four equally distributed corners. Thus a positive weight $v_{k,[a]}$, $[a]=a\bmod 2^{h-1}$, gives a sufficient certificate for a ten-step survival factor $q$ if at every state
+$$
+ \max_{a',b}\,\frac1{2^{3h}}\sum_{x} n_{a',b,k}(x)
+  v_{\lfloor(3x+k)/2^h\rfloor,[a'3^{g(x)}]}
+       \le q v_{k,[a]} .
+$$
+Here $a'$ runs over the lifts of $[a]$, $b$ over all residues modulo $2^h$, $n(x)$ counts successful pairs of the two remaining free low raw heaps when the first is $x$, and the parity weight $g(x)$ uses the actual lifted parameters. Iterating gives a constant times $q^{\lfloor H/h\rfloor}$ including the initial large-carry block and any remainder.
+
+| Width | Worst unweighted joint numerator (denominator $2^{3h}$) | Certified factor $q$ with state weights | Exponent $-\log_2(q)/h$ |
+|---:|---:|---:|---:|
+|9|3,394,496|145170842081/6990713585664|0.621068456586|
+|10|14,459,584|78315551807/7328682213376|0.654811117266|
+
+The [block counter](joint_carry_block.cpp) evaluates squared joint derivative histograms. Basepoints differing by a direction or top-bit flip give identical buckets. Adding the top bit to the direction shifts both output masks by that bit. Endpoint degrees retain all multiplicities; each row is cross-checked against the raw total. All four top-bit lifts of $a,b$ are included when computing the emitted weights. The [positive-vector replay](joint_carry_bound.py) uses floating point to select weights and integer arithmetic for the displayed ratio. From this directory run:
+
+```sh
+c++ -O3 -std=c++17 joint_carry_block.cpp -o /tmp/joint-carry-block
+/tmp/joint-carry-block 10 /tmp/joint-carry-ten.bin
+python3 -B joint_carry_bound.py 10 /tmp/joint-carry-ten.bin
+```
+
+The same upper bound applies to any pair of prescribed output syndromes: for a repeated map into the product space the characteristic function of the syndrome is a sum of nonnegative fourth Walsh powers, so zero has maximal probability. For a fixed odd parity-output syndrome and zero affine syndrome the [conditional direction language](CUBIC-ONE-ERROR.md) yields a sharper, exponentially decreasing *normalized* mass.

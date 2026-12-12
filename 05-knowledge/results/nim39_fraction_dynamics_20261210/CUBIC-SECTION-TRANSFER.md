@@ -34,3 +34,26 @@ At six bits the entire family with common upper map $Q(X+1)$ and interlacing alr
 The signed difference on their union is precisely $24\,4^{-6}E_{H-6}(Q(X+1))$. The same fixed-depth rule can favor the other side. At width seven there are six positive and twenty negative planes with the same high map. This gives a signed difference of $-14\cdot24\,4^{-7}E_{H-7}(Q(X+1))$ at every larger width. The code groups prefixes by complete tail state and pairs edges by both XORs. Each plane is assigned its smallest raw direction. Reproduce the complete table from this directory with `python3 -B cubic_section_transfer.py 3 10`. [Verifier](cubic_section_transfer.py)
 
 There is a stronger comparison on **common output** planes, using the first cut at which both odd counts and the carry allow this same tail. It sums the signed contributions over every stopping width and has a uniform positive sign. [Stopping theorem and generating functions](SYNCHRONIZED-STOPS.md)
+
+## Why this particular pair meets both the cubic clock and the odd Collatz branch
+
+**PROVED.** Mark any native fixed address $-2^k$, $k\ge0$, and prescribe any single-set-bit parity word $2^m$, $m\ge0$, there. For each $j\ge1$ there is a unique affine input of slope $3^{-j}$ with this mark:
+$$
+ g_j(x)=\frac{x+2^k}{3^j}-\frac{2^m}{3}
+       =\frac{x-z_j}{3^j},\qquad z_j=2^m3^{j-1}-2^k .
+$$
+Indeed $Q(-2^k)=-2^k$, since after $k$ even steps the orbit is fixed at $-1$. Also $Q^{-1}(2^m)=-2^m/3$, since after $m$ even steps it reaches $-1/3$ and its odd step reaches zero. At a common output word the inverse raw addresses $x'_j$ thus satisfy $x'_{j+1}+2^k=3(x'_j+2^k)$. In the folded circle coordinate this is exactly the critical-value map $R\mapsto R(3-R)^2$. [Cubic trace calculation](CUBIC-CLOCKS.md)
+
+Ask for a digit $d\in\{0,1\}$ on which the $(j+1)$-st code emits an odd step and becomes the $j$-th code **as a map on every remaining bit**:
+$$
+                 Q(g_{j+1}(2x+d))=1+2Q(g_j(x)).
+$$
+For $j\ge2$ there is exactly one solution. It is $j=2,k=2,m=1,d=1$, and the two maps are exactly $(x-2)/9$ and $(x-14)/27$. At the first level $j=1$ there are three more solutions, $(k,m,d)=(1,0,0),(0,1,0),(1,1,1)$.
+
+To prove it, use injectivity of $Q$ on the remaining arithmetic starts. The odd branch gives $z_{j+1}=2z_j+3^j+d$; this identity also forces the required low parity. Substituting the marked centers leaves
+$$
+                  3^{j-1}(3-2^m)=2^k-d .
+$$
+The right side is nonnegative, excluding $m\ge2$. At $d=0$ the equation is either $2\cdot3^{j-1}=2^k$ or $3^{j-1}=2^k$, giving the two listed first-level solutions. At $d=1$, $m=0$ is impossible by parity (when $k=0$ the right side is zero). For $m=1$ we need $3^{j-1}+1=2^k$. An even positive exponent gives 2 modulo eight and an odd exponent gives 4 modulo eight; the only possibilities are exponents zero and one. This proves the classification.
+
+The two marks have different roles: a one-bit *parity word at a single heap* identifies the machine, while a one-bit *XOR of four outputs* is the rare event in the $11/6$ problem. The defining properties single out the pair independently of any maximum-energy conjecture. Its signed interlaced advantage on the stopping family is a separate theorem.
