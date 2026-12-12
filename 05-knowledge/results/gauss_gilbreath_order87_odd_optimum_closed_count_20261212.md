@@ -133,7 +133,10 @@ function potential(F){
 
  const groups=new Map();
  for(const [i,j] of rel)if(!groups.has(comp[i]))groups.set(comp[i],[]);
- for(let i=0;i<W;i++)if(groups.has(comp[i])&&par[i]===0)groups.get(comp[i]).push(i);
+ for(let i=0;i<W;i++)if(groups.has(comp[i])){
+  if(comp[J[i]]!==comp[i]||par[i]<0||par[J[i]]!==(par[i]^1)||ambig[comp[i]])throw Error('phase involution');
+  if(par[i]===0)groups.get(comp[i]).push(i);
+ }
  const results=[];
  for(const [g,A] of groups){
   const K=new Map(A.map((x,i)=>[x,i]));
