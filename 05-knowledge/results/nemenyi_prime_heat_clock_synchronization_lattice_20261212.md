@@ -31,6 +31,13 @@ d = product_i Φ_ℓ(p_i),    Φ_ℓ(X)=1+X+...+X^(ℓ−1).
 ```
 This d is odd and coprime to every probe p_j. Indeed modulo p_j a root of Φ_ℓ must have order ℓ unless it is 1, and the latter gives Φ_ℓ(1)=ℓ≠0. The order-ℓ case is impossible since p_j−1<ℓ. Modulo its own factor Φ_ℓ(p_i), p_i has order ℓ: its ℓth power is 1 and p_i itself is not 1. Because ℓ is odd, quotienting by signs preserves that order. Hence ℓ divides all h_i. Exact heat phases can thus also be read modulo ℓ. On these coarser phases the lattice criterion applies with D=ℓI, and gives precisely **ℓ^(k−s) of the ℓ^k tuples** at equal critical time. Equivalently, eventual full synchronization for every replacement size d is equivalent to rational independence of the reciprocals of the prime logarithms. Across just a pair this is unconditional; for a larger bank this note does not assert it. For example [Schanuel's conjecture](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/DION2005proceedings1.pdf) would imply it: the logs themselves are Q-linearly independent by unique factorization, and any reciprocal relation, after multiplication by their product, becomes a nonzero polynomial relation.
 
+For **three** primes, the classical [four exponentials conjecture](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SchanuelEnVI.pdf) would already suffice; the following is a conditional implication, not an invocation of the six exponentials theorem. Put x=log p_1, y=log p_2, z=log p_3. If a/x+b/y+c/z=0 is a nonzero rational relation, clear denominators and use the two-prime case to see abc≠0. Then a yz+b xz+c xy=0, so the real logarithm matrix
+```
+[ a y+b x     x       ]
+[ bc x        a z+c x ]
+```
+has determinant zero. Every entry is a logarithm of a positive rational. The entries in the first row are Q-linearly independent because x,y are; the same holds in the first column. Factoring this rank-one matrix gives precisely the two independent pairs of exponents that the four exponentials conjecture would forbid from producing four algebraic exponentials. Thus all three-prime tuples would synchronize under that conjecture, even without the full Schanuel implication.
+
 This is a synchronization criterion, not an Artin primitive-root theorem: even a maximal local period does not control the common-size limit. Nor does a simultaneous heat tuple supply global absolute-shtuka descent.
 
 ## Checks
