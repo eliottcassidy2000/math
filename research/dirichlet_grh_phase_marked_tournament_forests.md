@@ -62,3 +62,16 @@ Let \(\ell_j(u)=[z^j]\exp(-uz/(1-z))\), the Laguerre polynomials of index −1. 
 p_0=15/4,\quad p_j=4(j+1)\ (j\ge1).
 \]
 Indeed Φ(z)=3/2+2z/(1−z) and Φ(z)(Φ(z)+1)=(15+2z−z²)/(4(1−z)²). Differentiation under the integral holds on a fixed sufficiently small z-disk where Re Φ(z)>1, since S_χ(X)=O(X log X). Add the known archimedean and conductor-one terms for the complete germ. Conversely the full Euler germ determines its Mellin transform on Re s>1 by analytic uniqueness, hence S_χ by Mellin uniqueness (it is continuous). This reverse statement uses the full complex germ, not just its real constant and not just a finite register or the already squared scalar triangle energy. One can carry the imaginary constant in one extra mark. No quantitative finite-order inverse or arithmetic estimate is inferred.
+
+## Sharpening: one constant-coefficient forest sign per order
+
+Under Dirichlet GRH the Toeplitz matrices here are in fact **strictly** positive definite. If \(\rho=1/2+i\gamma\), the term in the displayed zero sum becomes
+\[
+\frac{1}{1+\gamma^2}
+\frac{1-|z|^2}{|z-\omega_\gamma|^2},
+\qquad
+\omega_\gamma=\frac{i\gamma-1}{i\gamma+1}.
+\]
+This is the Poisson kernel of a positive boundary atom of mass \((1+\gamma^2)^{-1}\), counted with multiplicity. The masses sum absolutely, and the completed Dirichlet function has infinitely many distinct zeros. Its resulting Toeplitz form is the integral of the squared modulus of a polynomial against this infinite-support positive measure (conjugate labels as appropriate). A nonzero polynomial cannot vanish on the support. Conversely, strict positivity of the nested leading determinants \(\det Q_n\) implies positive definiteness by Sylvester's criterion, hence GRH by the earlier argument.
+
+Thus the exact graph target can be reduced from all coefficients to **one strictly positive signed sum per order**, obtained by setting t=0 in the forest expansion. For general arbitrary Hermitian families one must not make that reduction with weak signs or without nesting and strictness. Here the needed strictness comes from the infinite zero support, not from the carrier graph.
