@@ -48,7 +48,7 @@ equals \(12,-12,0,2\) in Frobenius orders \(1,2,3,5\). The trace is the sum of l
 w_{30}=\frac{T(T-2)(5T+66)}{504},\qquad
 w_{20}=\frac{(T+12)(T-2)(T-6)}{72}.
 \]
-The trace is invariant under diagonal sign gauges and opposite choices of lift, so this is a one-scalar replacement, not an extra Frobenius sample. It determines all rational class functions (those fusing the two order-five classes).
+The trace is invariant under diagonal sign gauges and opposite choices of lift, so this is a one-scalar replacement, not an extra Frobenius sample. It determines all class functions invariant under taking a coprime power, including every rational permutation character.
 
 If full conjugacy is wanted, retain the original two-dimensional determinant-one lift G over F₁₁ rather than taking only its signs. Its squared trace
 \[
