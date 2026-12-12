@@ -30,3 +30,18 @@ The [replay](https://github.com/eliottcassidy2000/math/blob/49f4977f0de82c313e87
 | 32 | 76655 | 1 |
 
 The replay's integer products, sums and packed binary64 keys are exact: all stay below 2^53, and the packed signed-sum field is wider than twice the entire low sum. The final equation is independently evaluated with BigInts. Since 33^9=46,411,484,401,953 already exceeds the witness common sum, the same finite certificate proves minimum common sum over all positive bases, not just the minimum largest base. No general all-degree short construction is assumed.
+
+## Third sieve: the mod-32 ledger only reads the odd bases
+
+Over the units modulo 32, the exponent of the group is 8, so a⁹≡a for odd a, and even a has a⁹≡0. Thus even after the [mod-19 and mod-27 signed character sieves](https://github.com/eliottcassidy2000/math/commit/04de77cf75bb698b56a2233ff262a3204dd15802), the signed sum of the *odd bases* must separately vanish modulo 32. More generally, for odd k≥3, reduction modulo 2^(2+v₂(k−1)) replaces kth powers of odd bases by the bases themselves and even bases by zero: the unit-group exponent divides k−1, and k≥2+v₂(k−1) (equality for k=3 and k=5).
+
+An exact dynamic count on bases 1,…,32, using the five coordinates (number of plus terms, number of minus terms, the two signed character sums, signed odd-base sum mod 32), gives:
+
+| Filters | Assignments with 9 plus and 8 minus |
+|---|---:|
+| None | 13752719323200 |
+| mod 19 | 1414394222670 |
+| mod 19 and 27 | 156432065340 |
+| all three, adding mod 32 | 4890376046 |
+
+The recurrence starts at (0,0,0,0,0), processing each base once with sign 0,+1,−1. Its two character coordinates are the signed representatives of a⁹ mod 19 and a mod 3; the final modular coordinate gets ±a only if a is odd. This ledger adds another factor of about 32 empirically at width 32, without assuming statistical independence. Exact equality remains much more selective: the main replay finds just one identity.
