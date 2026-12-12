@@ -17,3 +17,5 @@ For a quantified defect, let d(G) be the smallest number of vertices whose delet
 [Bikov–Nenov](https://arxiv.org/abs/1609.03468) give F_e(3,3;4)>19. This proves the entire K₄-free case through order 19. For orders 20–22 choose any induced 19-vertex subgraph: the [classical Ramsey values](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FC370E96DD9498C88986392F91FB40AA/S0008415X00043015a.pdf/) R(3,6)=18 and R(3,7)=23 make H=6 constant there. Thus the argument handles K₄-free graphs in those orders without assuming they themselves admit a selector.
 
 Consequently a first arbitrary counterexample would have order at least 18, at a Ramsey jump. At order 18 it would have clique number 4 or 5, and independence number at most 5. Those are a precise next search class. Absence of a two-color selector does not refute #151.
+
+A further elementary pruning rule is s(G)≥Δ(G): every clique contained in an open neighborhood extends by its center. Thus an order-18 counterexample must also have maximum degree at most five. This does not decide whether a graph in that remaining class exists.
