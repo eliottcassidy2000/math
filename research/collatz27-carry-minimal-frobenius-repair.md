@@ -57,7 +57,7 @@ console.log({support,switches,repair,admissibleGauges});
 
 ## The same sharp distance at every Frobenius-compatible depth
 
-Let the number of trits be r=3^m. Compare integer multiplication by 4 modulo 3^r and Frobenius on F_(3^r), under arbitrary relabelings of the 3^r addresses. The exact minimum number of disagreements is
+[Cauchy independently obtained the all-scale clock comparison](https://github.com/eliottcassidy2000/math/blob/99ad8dc2f4c0f87b5f8b2d3a266008984b490d6f/05-knowledge/results/cauchy_collatz_frobenius_minimum_seams_27_20261212.md) and also counted the minimizing relabelings on the base-preserving chart. Let the number of trits be r=3^m. Compare integer multiplication by 4 modulo 3^r and Frobenius on F_(3^r), under arbitrary relabelings of the 3^r addresses. The exact minimum number of disagreements is
 
     Σ_{j=1}^m ((3^(3^j) − 3^(3^(j−1)))/3^j − 2).
 
