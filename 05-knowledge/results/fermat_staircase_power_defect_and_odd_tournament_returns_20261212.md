@@ -25,7 +25,11 @@ In the tail, S_j≤r^(j−3)S_3 and binom(p,j)/binom(p,3)≤6p^(j−3)/j!. With 
 `Σ_(odd j≥5) 6t^(j−3)/j! ≤ t²/[20(1−t²/42)] < t²/19`.
 Thus δ≤c+c/[19(r+1)²]<2c. The inequality (1+u)^(-2)≥1−2u now gives δ≥c−4c²/(ps). Since c≤p/12, we get |δ−c|≤p/(36s). The numerator (p−1)(p−2) is even and congruent to 2 mod p, so c is not an integer and its distance from any integer is ≥1/(6p). For 2r≥p the error is ≤1/(9p), proving the claim. In particular each fixed exponent p≥3 reduces to a finite list 1≤r<p/2. Exact BigInt replay rules out every remaining pair for 3≤p≤128 (4,032 pairs).
 
-This does **not** rule out nonconsecutive r+1 versus r. In the exact widths suggested by the power ladder, examples are 1³+3³+17³=13³+14³=4941, and 1⁴+2⁴+5⁴+24⁴=11⁴+17⁴+22⁴=332418. No all-exponent existence claim. For nonconsecutive examples the next test is to impose partial reflection around a marked center and track which odd moments and unmatched cells actually carry the equality.
+This does **not** rule out nonconsecutive r+1 versus r. In the exact widths suggested by the power ladder, examples are 1³+3³+17³=13³+14³=4941, and 1⁴+2⁴+5⁴+24⁴=11⁴+17⁴+22⁴=332418. Two more disjoint positive rungs from a bounded meet-in-the-middle search:
+* 1⁵+2⁵+3⁵+12⁵+33⁵=5⁵+20⁵+26⁵+30⁵=39384501.
+* 1⁶+3⁶+7⁶+16⁶+18⁶+26⁶=2⁶+9⁶+11⁶+22⁶+25⁶=359823595.
+
+For a p-versus-(p−1) rung with p+1 prime, reduction modulo p+1 gives an exact local constraint: both sides have the same number of nonmultiples of p+1. Each p-th power contributes 0 or 1, and the difference of these counts has magnitude <p+1. Therefore the longer side must contain exactly one more multiple of p+1. Scaling produces infinite examples at a fixed supported exponent, not new primitive examples or a theorem for all exponents. For nonconsecutive examples the next test is to impose partial reflection around a marked center and track which odd moments and unmatched cells actually carry the equality.
 
 ## 3. Odd/even tournaments: same limit, different finite state
 
