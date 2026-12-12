@@ -23,3 +23,7 @@ Plan the successive girth targets backwards from \(G\), replacing a target by it
 are disjoint, for fixed sufficiently large \(C=C(d)\). The first window also avoids every prime dividing the initial bank size \(d+1\). The exponent at each step is \(3g'/4+O(1)\), since \(g=\lceil g'/2\rceil\). The sum of the increasing targets is at most \(2G+O(\log G)\), yielding the announced \(3G/2+O_d(\log G)\).
 
 All geometric assertions of the cyclic lift remain exact: the final label group is one integer cyclic modulus, both banks partition it, every hub is an odd self-reflecting \(d\)-edge, and every color is used on both antipodal centers. This controls the size cost of raising girth without allowing additional labels or disconnected components.
+
+## Direct deterministic assignment
+
+Interpolation can be replaced here by a greedy routine. Assign the bank variables in any order. At the step when a targeted cycle has its last still-unassigned bank variable set, it forbids exactly one value: every bank-variable coefficient on the simple cycle is the difference of two distinct rails and is nonzero for \(p>d\). There are at most the local cycle count of such restrictions at a hub, so a valid field value always remains. Earlier completed cycles stay nonzero. This constructs an explicit lift in time polynomial in the listed short cycles, their lengths, and the field description (store only the finite set of forbidden residues, and choose from one more candidate than its cardinality). No randomized search or general polynomial identity testing is needed.
