@@ -104,3 +104,48 @@ if(record.noU.length||record.yesU.length||JSON.stringify(record.counts)!=='{"00"
  throw Error(JSON.stringify(record));
 console.log(record.counts);
 ```
+
+## Fixed standard prefix: even 12 cannot retain the literal bank
+
+For the specific standard prefix flag (first 2,4,6 coordinates), the scoped bound improves further to **13**. This additional obstruction is a two-word test, not a search over four arbitrary appended charts.
+
+If four extra charts sufficed, their images modulo the old span W would have rank four: rank three would put them all in the span T of the three prefix targets, already ruled out. Since T has index two in their four-dimensional span, all images outside T share one coset. At most one new image is in T, because the single-word test leaves only the two-prefix direction there. If exactly three are outside, their two independent differences modulo the two-prefix direction span the four-/six-prefix plane; one pair difference is therefore the six-prefix direction modulo the two-prefix direction. If all four are outside, their six pair differences are six distinct nonzero vectors of T, so they cannot omit both the six-prefix direction and its translate by the two-prefix direction. In either case some two Gaussian words must have difference in W+vol6 or W+vol6+vol2.
+
+Here is an exact exclusion of those two cosets. For an old even combination w and epsilon in {0,1}, the prospective two bivectors are b and b+d with d=w_2+epsilon vol2. Their grade-four equation is linear in b:
+    b wedge d = w_4 + d^[2].
+Find a particular solution b0 and the kernel of wedging by d. On that affine solution space the grade-six component of Exp(b)+Exp(b+d) is affine linear: polarization of its only quadratic term b^[2] wedge d vanishes on the kernel, since x wedge d=0. Thus a second linear solve suffices to test whether the grade-six value can be w_6+vol6. Grade eight is irrelevant because W contains the top volume. The replay finds no solution in any of the 128 cases. This claim does not extend the bound of 13 to all possible prefix flags.
+
+```js
+const answers=(()=>{
+
+const O=[0,34632516,1233944,8548444,33686360,9488192,41989916,43164676],
+E=Array.from({length:8},(_,i)=>Array.from({length:7-i},(_,j)=>(1<<i)|(1<<(i+j+1)))).flat(),
+I=new Int32Array(256).fill(-1), c=Array.from({length:256},(_,x)=>1n<<BigInt(x));
+const pc=x=>{let r=0;for(;x;x&=x-1)r++;return r;};
+const M=[2,4,6].map(d=>Array.from({length:256},(_,x)=>x).filter(x=>pc(x)===d).reduce((a,x)=>a|c[x],0n));E.forEach((x,i)=>I[x]=i);
+function pf(b){const D=new Uint8Array(256);D[0]=1;let w=1n;for(let x=1;x<256;x++){const l=x&-x;for(let y=x^l;y;y&=y-1){const j=y&-y;D[x]^=(b>>I[l|j]&1)*D[x^l^j];}if(D[x])w|=c[x];}return w;}
+function w2(b,d){let x=0n;for(let i=0;i<28;i++)if(b>>i&1)for(let j=0;j<28;j++)if((d>>j&1)&&!(E[i]&E[j]))x^=c[E[i]|E[j]];return x;}
+function solve(v,y){
+ const piv=new Map(),K=[];
+ for(let i=0;i<v.length;i++){let s=v[i],a=1<<i;while(s){const bit=s&-s;if(!piv.has(bit)){piv.set(bit,[s,a]);break;}const [b,c]=piv.get(bit);s^=b;a^=c;}if(!s)K.push(a);}
+ let a=0;
+ while(y){const bit=y&-y;if(!piv.has(bit))return null;const [b,c]=piv.get(bit);y^=b;a^=c;}
+ return {a,K};
+}
+const EO=O.map(pf),seen=new Set(),out=[];
+for(let s=0;s<256;s++)if(pc(s)%2===0){
+ const d0=O.reduce((a,x,i)=>s>>i&1?a^x:a,0);if(seen.has(d0))continue;seen.add(d0);
+ const w=EO.reduce((a,x,i)=>s>>i&1?a^x:a,0n);
+ for(const u of [0,1]){
+   const d=d0^u;if(!d)continue;
+   const q=solve(E.map((_,i)=>w2(1<<i,d)),(w^pf(d))&M[1]);if(!q)continue;
+   const F=b=>(pf(b)^pf(b^d))&M[2], y=F(q.a);
+   const z=solve(q.K.map(x=>F(q.a^x)^y), ((w^c[63])&M[2])^y);
+   if(z)out.push([s,u,q.a^q.K.reduce((a,x,i)=>z.a>>i&1?a^x:a,0),d]);
+ }
+}
+return out;
+})();
+if(answers.length)throw Error(JSON.stringify(answers));
+console.log("no pair realizes either six-prefix coset");
+```
