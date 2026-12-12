@@ -1,0 +1,59 @@
+
+# Exact fixed-bank budget for every long burst in a hub ring
+
+This extends [the eight-hub first-jump result](https://github.com/eliottcassidy2000/math/commit/57c65e99234410d7bdea57105e7e7ccbaa8c0b4f), in the same linear readout model. There are B≥2 bundles of m≥2 columns each, lane length L=Bm, and literal length 4L. Columns in bundle a have indices a mod B. Each column has two antipodal pairs, based at its two representatives modulo 2L. To read a pair costs two probes. After a burst, a bundle contributes the minimum surviving complete-pair count across its columns; total distance is their sum.
+
+**Theorem.** For a burst of length L+r, 0≤r<B, set g=B−r. For every 1≤d≤g, the minimum fixed-bank probe count at guaranteed distance d is exactly
+
+    4m ceil(Bd/g).
+
+For d>g no bank works. With B=8,m=4,d=3 and lengths 32–37 the budgets are **48, 64, 64, 80, 96, 128**; at length 38 distance three is impossible.
+
+## Upper bound
+
+Every column loses at least one pair, with exactly r consecutive residues of bundles having one doubly hit column. A full bundle (both pairs in all columns) contributes one exactly outside those r residues. Take k₀=ceil(Bd/g) full bundles, distributed by the cyclic indicator floor((a+1)k₀/B)−floor(ak₀/B). Every cyclic interval of g bundle residues has at least floor(gk₀/B)≥d. Full read has distance g.
+
+## Lower bound: combine the paired starts with the all-start mean
+
+Count pairs, discarding incomplete pairs and bundles already missing a column. Suppose the bank has k full bundles and h partial bundles, each partial with z_a<m double-read columns. Its pair cost is m(2k+h)+Z, where Z=Σz_a. Pair a burst starting at t with one starting at t+L, modulo 2L. They kill the same r bundle residues. A surviving full bundle supplies two contributions across these starts. A partial bundle supplies at most one: any single-read column has its unique selected pair hit by at least one of the two bursts. Thus each surviving g-residue interval must contain weight at least 2d, with weight 2 for full and 1 for partial. Averaging over residues gives 2k+h≥ceil(2Bd/g)≥2k₀−1.
+
+If cost is less than 2mk₀ pairs, it follows that 2k+h=2k₀−1 and Z≤m−1. Write N=k₀−k, so h=2N−1. When N=1, there is one partial bundle. Some g-residue interval contains fewer than d full bundles: the mean is gk/B<d. On that interval the lone partial contributes at most one across paired starts, where at least two additional contributions are required.
+
+For N≥2, use the all-start mean. A partial has m−z_a weak columns. Their selected physical points all lie in one residue modulo B on the circle of length 2L. A burst can avoid them only in their unique gap of length > L, if it exists. The other span is at least B(m−z_a−1), so the successful start interval before excluding double hits has length at most B(z_a+1)−r=Bz_a+g. Removing the r killed start residues leaves at most g(z_a+1) starts. Thus the mean distance over all 2L starts is at most
+
+    (g/B) [k + (h+Z)/(2m)]
+    ≤ (g/B) [k₀ − N + (2N+m−2)/(2m)]
+    ≤ (g/B)(k₀−1) < d.
+
+The penultimate inequality reduces to (m−2)+2(N−2)(m−1)≥0. This rules out the last cheaper profile. The paired-start constraint by itself need not see the failure; it identifies the near-integer profile, and the all-start mean then eliminates it.
+
+## Replay
+
+This enumerates 3,069,248 physical banks on small rings, counting one bank again for each burst length. Missing-column banks are safely omitted because that bundle contributes identically zero. Pair counts are doubled to obtain literal site counts.
+
+```js
+
+function check(B,m){
+ const L=B*m,N=4*L,Q=2*L; let checked=0;
+ for(let r=0;r<B;r++){
+   const masks=Array.from({length:B},(_,a)=>Array.from({length:3**m},(_,w)=>{
+     let z=w,picks=[],cost=0;
+     for(let j=0;j<m;j++){let d=z%3;z=Math.floor(z/3);picks.push(d+1);cost+=d===2?2:1}
+     const good=Array.from({length:Q},(_,t)=>picks.every((d,j)=>[0,1].some(x=>(d>>(x)&1)&&((a+B*j+L*x-t+Q)%Q)>=L+r)));
+     return {cost,good};
+   }));
+   const scores=new Uint8Array(Q), g=B-r;
+   const best=Array(g+1).fill(Infinity);best[0]=0;
+   const zero={cost:0,good:Array(Q).fill(false)};
+   function rec(a,cost){
+     if(a===B){let d=Math.min(...scores);for(let i=1;i<=d;i++)best[i]=Math.min(best[i],cost);checked++;return}
+     for(const b of [zero,...masks[a]]){for(let i=0;i<Q;i++)scores[i]+=b.good[i];rec(a+1,cost+b.cost);for(let i=0;i<Q;i++)scores[i]-=b.good[i]}
+   }
+   rec(0,0);
+   for(let d=1;d<=g;d++)if(best[d]!==2*m*Math.ceil(B*d/g))throw Error([B,m,r,d,best[d]]);
+ }
+ return checked;
+}
+console.log([[2,2],[2,3],[3,2],[3,3],[4,2],[4,3],[5,2]].reduce((s,a)=>s+check(...a),0));
+
+```
