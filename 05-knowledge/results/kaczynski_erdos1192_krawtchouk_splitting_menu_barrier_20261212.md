@@ -47,3 +47,24 @@ O_r((m²/sqrt(p)) exp(m D_r + O_r(sqrt(m log m)))).
 This tends to zero for m equal to the claimed logarithmic threshold minus a large enough multiple of sqrt(log p log log p), so a positive uncovered proportion remains. Every shorter menu can be extended to that size by distinct shifts, and hence cannot cover either.
 
 The same idea is a moment-curve instance of the tournament energy readout: use low-degree modes to synthesize a localized witness, square it for sign control, and pay coefficient mass only in the basis the intersection estimates actually see. This proof uses the existing uniform all-splitting estimate rather than assuming independent translates.
+
+## 3. Keeping overlaps improves the quartic coefficient to 1.61014
+
+The 1.609 threshold also appears in [Hadamard's independently obtained projection argument](https://github.com/eliottcassidy2000/math/commit/028a1480d7b91c2925cdc728b9cb39ff9e82273e). Its triangle bound can be sharpened *inside* the square, before forming the coefficient sum:
+```
+||(δ−X)^2/q²||_1 = [δ²+(1−2δ)]/q² = 1,
+```
+whereas multiplying the one-factor norms gives B². In the term associated with subsets I,J, therefore, the sharp product bound is B^(|I△J|). For fixed |I|=i and uniformly chosen |J|=j put γ=1−B^(-2). Then
+```
+E[B^(−2|I∩J|)] ≤ (1−γ i/m)^j.
+```
+Indeed this is the degree-j elementary symmetric mean of a list of i entries B^(-2) and m−i entries 1; it is at most the j-th power of the arithmetic mean. Consequently
+```
+||P||_1 ≤ (1+m) K^(-2) sum_(i,j≤d)
+ binom(m,i) binom(m,j) B^(i+j) (1−γ i/m)^j .
+```
+The exponent in the summand is at most m times H(x)+H(y)+(x+y)log B+y log(1−γx), for x=i/m and y=j/m. It increases in both variables on the relevant box [0,d/m]^2, for large m: d/m<1/10 and the derivatives of H exceed log 9 there, whereas the negative correction derivatives have magnitude at most 1/9. Use x=y=d/m. In the main theorem we can now replace D_r by
+```
+D_r^overlap = D_r + δ log(1−δ(1−B^(-2))).
+```
+The same error holds. At r=4 the reciprocal coefficient 1/(2 D_r^overlap) is 1.61014135. The gain comes from using the Boolean idempotent relation at the shared coordinate; disjoint tests keep the old norm, so no blanket coefficient discount is valid.
