@@ -27,3 +27,28 @@ Yet the two neighborhoods have union at least 57+(48+b)−1=104+b. For b=3,4,5,6
 Assume instead the blind vertex is alone. All other weights lie in {0,1,2}, with exactly 36 twos and 49 ones. It has neighbor weight sum 65 over 57 positive neighbors, so its wing consists of exactly eight twos and all 49 ones. The wing is independent, as the graph is triangle-free. At a wing vertex of weight two the required neighbor sum is 16. Its blind neighbor contributes 9, and any other nonzero contributing neighbor must be a two outside the wing: all ones are inside the independent wing. The remaining sum 7 is odd and cannot be paid. This contradiction excludes exactly one blind vertex.
 
 Finally, if two blind vertices exist then the entire charge 144 is spent on them, and every other exterior weight is at most one. If the second blind vertex were not adjacent to the first, the first could see total weight at most 57 instead of 65. Hence they are adjacent. Adding that edge to the original matching is legal because neither endpoint sees U, and no other extension is possible. The saturated 224 matching in the resulting edge-rooted grid, or equivalently an induced 225 matching in the whole graph, remains open; this is not a nonexistence proof for Moore-57.
+
+## A further separation bound for two saturated matchings in the same graph
+
+**Proved.** Two distinct induced 225-matchings in one putative Moore-57 graph differ on at least **98 exclusive endpoints each**, or at least **196 vertices in symmetric difference**. This is a bound for two matchings *in one fixed Moore graph*, not two alternative completions of the same cut exterior. It uses the fact that the common matched endpoints also need a supply of short paths.
+
+Let U_+,U_- be their endpoint sets, X=U_+\U_-, Y=U_-\U_+, and I=U_+∩U_-. Put |X|=|Y|=t. For each saturated matching the same two moments as above give, on the 2,800 exterior vertices, sum k=9·2,800 and sum k²=81·2,800. Hence k=9 everywhere outside its endpoints, and
+
+    A(1_X−1_Y) = −8(1_X−1_Y).
+
+The induced bipartite graph from X to Y has cross degree 8 or 9: degree 9 occurs precisely when the endpoint is matched to a vertex on its own exclusive side. This gives t≥57, since one point and the seven further points on each of its eight incident opposite-side branches must all be distinct. Let s be the number of degree-nine vertices on each side (the two counts are equal by summing cross degrees). The common vertices consist of t−s changed endpoints J, each with a partner in X and a partner in Y, and 450−2t+s fixed endpoints F, paired within I.
+
+For w outside U_+∪U_-, let rho(w) be its number of neighbors in X, which is also its number in Y by the eigenvector equation. Exactly 9−rho(w) of its neighbors are common endpoints. Counting pairs of X with their unique common neighbors, excluding the cross contributions from Y, gives
+
+    sum_(w outside the union) binom(rho(w),2) = t(t−57)/2−8s.
+
+Indeed each Y vertex contributes binom(8,2)=28, plus eight if it has degree nine; the X-side induced matching cannot contribute a common neighbor, and each common endpoint sees at most one X vertex.
+
+Every fixed common endpoint z has one fixed mate and 56 neighbors outside the union. Their total rho is t, because z has no X neighbors and every X vertex has a unique common neighbor with z. So its 56 neighbors owe at least t−56 units of excess (rho−1)_+. Every changed common endpoint has 55 outside neighbors, with total rho t−9: its X partner contributes no neighbors within X, its Y partner contributes eight X neighbors, and its direct X adjacency is omitted from the distance-two count. Thus each changed common endpoint owes at least max(t−64,0) excess units.
+
+An outside vertex of weight rho≥2 can pay its excess to at most 9−rho common endpoints, so it contributes at most (9−rho)(rho−1)≤7 binom(rho,2) units in total. Therefore
+
+    (450−2t+s)(t−56) + (t−s) max(t−64,0)
+        ≤ 7[t(t−57)/2−8s].
+
+Dropping s only weakens the inequality, as its net coefficient on the left after moving terms is positive for t≥57. Integer substitution for 57≤t≤97 excludes the whole interval (below 64 the quadratic gap is concave and positive at 57 and 63; from 64 to 97 it is concave and positive at both endpoints). The first not excluded by this bound is t=98, with only 63 excess units to spare; at that value the coefficient of s is 64, so s=0 necessarily. This restricts the endpoint trade in any putative extremal example. It does not establish that two saturated matchings, or one, exist.
