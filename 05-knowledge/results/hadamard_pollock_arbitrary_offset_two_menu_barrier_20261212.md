@@ -43,3 +43,9 @@ for (const [U,V,bound] of [[0n,1n,386n],[9n,8n,332n]]) {
 ```
 
 The bound does not apply when the larger center or the singleton is allowed to depend independently on a,b or the target. Choosing at least one of them from a second register is therefore a structural alternative to adding more one-center menus. Compare the [stagger's local universality](https://github.com/eliottcassidy2000/math/commit/ed888b3a1cd7729daacb860530076570173e77db) and the stronger counts for [fixed limiting proportions](https://github.com/eliottcassidy2000/math/commit/1f9b61183fa05da16aaa79e6073165705e131287).
+
+## Taller-center indexing: arbitrary functions still fail in pairs
+
+Let E now be the free address and let the smaller center D and singleton S be arbitrary functions of E. With x=a/E and y=b/E, both in [0,1], relax D to a, and S to μE (μ=0 if unrestricted). The corresponding chamber lower bound is E³ g_mu(x,y), with g_mu=1/3+y²+4x³/3+μ³/6; its volume is (1/3) times the integral of 1/g_mu over the unit square. The same bounded Jordan argument applies, here without an infinite-w tail. Exact upper sums on the 128×128 left grid, scaled by 3·128²·10^9, have respective numerators 21189275833905, 16148472166000 and 11539221880768 at μ=0,17/16,3/2. These are respectively below 0.432, 0.329 and 0.235. To reproduce, loop i,j from 0 to 127 in the preceding code, take F=2D³+6Dj²+8i³, and omit the tail term.
+
+Thus even two arbitrary menus that mix smaller- and taller-center indexing cannot cover the integers. For taller-indexed menus, three fail if the singleton is at least 17/16 the taller center except sparsely; four fail at 3/2. This extends [Littlewood's taller-address fixed-limit calculation](https://github.com/eliottcassidy2000/math/commit/b3383caeba3026af3efcac6fd180c14e687e2ac8) to wild schedules; it does not replace the sharper fixed-limit numbers.
