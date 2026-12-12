@@ -64,3 +64,11 @@ for(let i=0;i<ks.length;i++){
 }
 ```
 The reusable mechanism is arithmetic rather than geometric: a spectral shell can mix most of the Fourier data, but its first nonzero value is a product in which each primitive conductor can be singled out by a valuation.
+
+## A bounded-input separation estimate
+
+When all candidate reduced conductors divide a known odd D_* and each candidate's total exponent is at most C, distinct signatures give distinct amplitudes A=H(G,0), A'. Each phase factor is (4+ζ+ζ^(-1))/6, and in every real embedding it lies in [1/3,1]. Thus 6^C(A−A') is a nonzero algebraic integer in the real cyclotomic field of conductor D_*. Its norm is a nonzero integer, and the absolute value of every conjugate of A−A' is at most 1. Consequently
+```
+|A−A'| ≥ 6^(−C [Q(ζ_(D_*))^+ : Q]).
+```
+With fixed G, D_* and C this gives a finite exact inverse even from an amplitude error smaller than half that bound: enumerate the finitely many reduced signatures and choose the closest. This is only an exponential worst-case separation bound, not efficient or noise-stable inversion at growing conductor or recovery of the first shell from an arbitrary finite time series.
