@@ -2,7 +2,7 @@
 
 Limit the common prime alphabet of two clocks to at most four odd primes, and require that their cycles have odd length at least three. The smallest nonisomorphic pair invisible to all single-prime Smith probes at every operator power has **520 sites**, unique up to exchange. If every cycle length must also be squarefree, the sharp minimum is **576**, again unique.
 
-This fills the slot between the [all-odd 460-site optimum](./kaczynski_odd_moore_smith_clock_pair_460_20261212.md), which uses five primes, and the [1660-site three-prime optimum](./kaczynski_odd_moore_three_prime_1660_20261212.md). With three distinct odd primes and squarefree lengths there is **no** such pair of any size: there is only one possible three-support corner packet and it cannot balance its singleton coefficient.
+This fills the slot between the [all-odd 460-site optimum](https://github.com/eliottcassidy2000/math/commit/0180add9648c223ef22aa184ec5022e49d2e7acd), which uses five primes, and the [1660-site three-prime optimum](https://github.com/eliottcassidy2000/math/commit/05cf9d82bffabe5a8852081f1dcf0cd8765e40d8). With three distinct odd primes and squarefree lengths there is **no** such pair of any size: there is only one possible three-support corner packet and it cannot balance its singleton coefficient.
 
 ## The 520 pair: a 5-to-17 exchange on a 21 spine
 
