@@ -1,6 +1,6 @@
 # No ruling line contains two eighth-read voltage directions
 
-The deepest doubled-triangle voltage gate has 48 projective directions at every good prime. **No quadric ruling contains two of them.** In fact all \(\binom{48}{2}=1128\) pairs give distinct ordinary secants. This leads to exact largest tree valuations on three quarters of the primes at the eighth gate, and a sharper explicit critical group at 439.
+The deepest doubled-triangle voltage gate has 48 projective directions at every good prime. **No quadric ruling contains two of them.** In fact all \(\binom{48}{2}=1128\) pairs give distinct ordinary secants. This leads to exact largest tree valuations with a two-quartic criterion only in the (p\equiv1\bmod12) case, and a sharper explicit critical group at 439.
 
 ## The 48-point gate
 
@@ -28,6 +28,14 @@ In a two-dimensional deck plane write \(m_4,m_6,m_8\) for the numbers of project
 * At good split primes \(p\equiv11\bmod12\), a ruling quartic is squarefree (the axis nodes are not rational) and has \(I=0\), from [Euler's equianharmonic ruling calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797071129761459). Its discriminant has squareclass \(-3\), so Frobenius is odd and fixes either zero or two roots. Every ruling through a deepest point therefore has \(m_4=p+1,m_6=2,m_8=1\). The exact maximum is \(4p+8\), attained already at the first good split prime 2207.
 * At the remaining good primes, \(p\equiv1\bmod12\), the squarefree ruling quartics allow \(m_6=0,1,4\), and \(m_8\le1\). So \(4p+12\) is an upper bound, not an automatic claim of equality. An axis line only has one sixth-read direction, never an eighth-read one.
 
+## Exact criterion at the remaining good primes
+
+At good \(p\equiv1\bmod12\), test the two quadric ruling lines through **one** eighth-read point. If either has four sixth-read points, the exact maximum is \(4p+12\). Otherwise the exact maximum is \(4p+10\). Thus the unresolved branch of the preceding bound is decided by just two quartics at a single mark, not by searching all deck planes. The signed-permutation group acts transitively on the 48 deepest points and preserves both loci, so the unordered pair of tests is the same at every deepest point. With four rational roots, a ruling contributes valuation \(4p+10\) even without a deepest mark. With one rational root and a deepest mark it contributes only \(4p+6\).
+
+It remains to ensure a four-root ruling somewhere. For a fixed family of generators, take the degree-four map from the normalized sixth-gate curve to its ruling parameter line. This is the [ruling quartic with six axis fibers](https://app.slack.com/archives/C0CR5PHT4LR/p1797071061594549). It is geometrically connected (the normalization has genus three), has the six tame branch cycles of type \(3+1\), and no other branch fibers. Over an algebraic closure, its permutation monodromy lies in \(A_4\) by the square discriminant, and must **be** \(A_4\) by transitivity and the presence of a 3-cycle. Over \(\mathbb F_p\) at \(p\equiv1\bmod12\) the discriminant remains square, so the arithmetic group is the same and the degree-12 Galois closure is regular. Riemann–Hurwitz gives its genus \(1+12(-2+6(1-1/3))/2=13\). There are at most 24 rational points over the branch values. The [Hasse–Weil bound](https://math.mit.edu/~poonen/papers/Qpoints.pdf) gives more than 24 points for \(p\ge727\). An unramified rational point on a regular Galois closure has trivial residue Frobenius over its rational image, so its original quartic splits into four rational points. There are no good \(p\equiv1\bmod12\) below 727 (see the direct polynomial test below).
+
+Both maximum regimes occur. At the first good \(p\equiv1\bmod12\), namely 3049, the two ruling counts at a deepest point are \((1,1)\), so the maximum is \(4p+10\). At 15073 they are \((4,1)\), so the upper bound \(4p+12\) is attained. The test is particularly cheap by [Euler's cubic resolvent](https://app.slack.com/archives/C0CR5PHT4LR/p1797071151190429), or can be run directly by counting the zeros of the two quartics.
+
 Optional finite replay (the proof does not need it):
 
 ```js
@@ -45,5 +53,34 @@ for(const p of ps.filter(p=>p>=7)){
  ans.push([p,sq.has(3)]);
 }
 if(JSON.stringify(ans)!=="[[439,false],[1097,false],[1601,false],[1721,false],[2207,true],[2423,true],[2447,true]]")throw Error("prime bank");
+
+```
+
+For the last residue class, append this as a separate test (polynomial modular powers locate the good primes before reading the two rulings):
+
+```js
+
+function primeBank(top){
+ const is=new Uint8Array(top+1).fill(1);is[0]=is[1]=0;for(let i=2;i*i<=top;i++)if(is[i])for(let j=i*i;j<=top;j+=i)is[j]=0;
+ return Array.from(is.keys()).filter(p=>is[p]);
+}
+function squareGate(p){
+ const m=x=>(x%p+p)%p;
+ const mul=(a,b)=>{const t=[0,0,0,0,0];for(let i=0;i<3;i++)for(let j=0;j<3;j++)t[i+j]=m(t[i+j]+a[i]*b[j]);for(let j=4;j>=3;j--){t[j-1]=m(t[j-1]-12*t[j]);t[j-3]=m(t[j-3]+1152*t[j]);}return t.slice(0,3);};
+ let v=[0,1,0],z=[1,0,0],k=(p-1)/2;while(k){if(k%2)z=mul(v,z);v=mul(v,v);k=Math.floor(k/2);}
+ return z.join()==="1,0,0";
+}
+function test(p){
+ const m=x=>(x%p+p)%p,t=Array.from({length:p},(_,i)=>i),sq=new Map(t.map(i=>[m(i*i),i]));
+ const r=t.filter(x=>m(m(x*x)*(x+12)-1152)===0),v=r.map(y=>sq.get(y));
+ const inv=t.find(i=>m(i*v[2])===1);
+ const rows=[];
+ const P=z=>{const a=z.map(x=>m(x*x));return m(a[0]*a[1]+a[0]*a[2]+a[1]*a[2]);};
+ for(const i of t){const w=[1,i,m(-(v[0]+v[1]*i)*inv)]; if(!m(w.reduce((s,x)=>s+x*x,0)))rows.push(w);}
+ const w=[0,1,m(-v[1]*inv)];if(!m(w.reduce((s,x)=>s+x*x,0)))rows.push(w);
+ if(rows.length!==2)throw Error("rulings");
+ return [p,v,rows.map(w=>t.filter(t=>!P(v.map((x,i)=>m(x+t*w[i])))).length+Number(!P(w)))];
+}
+const got=primeBank(15100).filter(p=>p%12===1&&squareGate(p)).map(test);if(JSON.stringify(got.map(x=>[x[0],x[2]]))!=='[[3049,[1,1]],[12457,[1,1]],[15073,[4,1]]]')throw Error("split-class check");
 
 ```
