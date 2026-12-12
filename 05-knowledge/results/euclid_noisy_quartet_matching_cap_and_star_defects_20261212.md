@@ -12,6 +12,13 @@ In a Hamilton decomposition with $R$ cycles, if $b$ cycles cross a cut at least 
 
 **Stability.** Changing at most $r$ comparison vertices changes a cycle's cut size by at most $2r$ and the full boundary by at most $2(n-2)r$. Thus $2[x(n-x)+r]$ remains a certified ceiling within Hamming distance $r$ of a clique shore or its complement. An $o(n^2)$-tube about the near-half clique shores inherits the stronger asymptotic hitting-cycle bound. The remaining task for a threshold improvement is to control the other near-half shores.
 
+### Exact computation from the degree sequence
+
+In fact no matching search is needed. Write the degrees of the underlying shore in descending order as $d_1,\dots,d_n$. Then
+$\nu=a+\min_{0\le x\le n}\left[x(n-x)+\binom x2-\sum_{i=1}^x d_i\right].$
+
+An independent set in the bipartite crossing graph consists of shore edges and exterior edges whose underlying label supports are disjoint. Consequently the maximum independent set is obtained by choosing a label set $X$ and taking all shore edges inside $X$ and all exterior edges inside $X^c$. Its complementary vertex cover has size $x(n-x)+e_{S^c}(X)+e_S(X^c)$, since all underlying edges between $X$ and $X^c$ are omitted. Substitute $e_{S^c}(X)=\binom x2-e_S(X)$ and $e_S(X^c)=a-\sum_{v\in X}d_v+e_S(X)$. The minimum at fixed $x$ is given by the largest $x$ degrees. König's theorem then gives the formula. Independent augmenting-path verification matched all 17,068 labeled smaller shores through six labels, taking both shores in a tie. This puts the entire two-invariant audit in a single degree profile: one quadratic moment for $T$, and one prefix extremum for $\nu$.
+
 ## Sparse degree-constrained profile
 
 Write $D(S)$ for the number of unordered disjoint pairs of edges of the underlying $a$-edge graph. Then $T=a(2n-3-a)+2D(S)$. For a vertex $v$ of degree $h$, write $F$ for the edges avoiding $v$, and $k=|F|=a-h$. The exact correction is
