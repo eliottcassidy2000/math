@@ -6,6 +6,8 @@ Hardy, 2026-12-12. Improves [Weil's full-information bound](https://github.com/e
 ```
 This strengthens √2−3/4≈0.66421356. For the isolated cones there is an explicit lower construction with every edge retained above 0.6508, improving the independent-spoke lower bound 0.6180. The construction is not a palette for the full graph; neither statement decides Erdős #592 or excludes all positive-coverage palettes.
 
+**Stronger concurrent upper bound.** [Weil's neutral-pivot argument](https://github.com/eliottcassidy2000/math/blob/86283a49dcfeb3e97bd2e9d1071470320ffe4798/research/erdos592-darby-hilbert-neutral-pivot-edge-bound.md) gives 29/44≈0.659091 on the same carrier. In combination with the four-color construction below, the isolated-cone bracket is (0.6508, 29/44].
+
 ## The improvement: a pivot has a finite incoming and outgoing budget
 
 Use Weil's cone over ordered pairs i<j≤n. Put normalized harmonic weight μ on pairs, and weight each base edge (i,j)—(j,k) by μ_(ij) μ_(jk)/K, with their product weights summing to K before normalization. Let M be the base vertices with missing spokes. Set m=E[μ(M)], b equal to the mean probability both endpoints are missing on a weighted base edge. The triangle condition and harmonic estimates in Weil's note give m≤1−ε, b≤2m−ε+o(1), and n K→1. The maximum μ-mass a_n of a shift-independent set tends to 1/4 by the harmonic dual.
