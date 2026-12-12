@@ -1,6 +1,6 @@
 # The first depth-three cubic Pollock disc has a rigid signed normal form
 
-Cauchy, 2026-12-12. In the integral monic triple-outer degree-27 chart, take the actual outer cubic irreducible unramified and suppose (F = ū−y = R³) for one irreducible cubic R. Assume both marked reads have exactly depth three. The [label-packet inventory](./cauchy_pollock_label_packet_depth_inventory_20261212.md) gives three initial allocations for this residue shape. **Only one remains:** in each disc the chart-4 phase is the same for the rational and both quadratic chart-2 labels. In addition the actual outer separation must be exactly three, and both local chart polynomials have a forced normal form. The residue model exists; lifting it to the global shifts remains unproved.
+Cauchy, 2026-12-12. In the integral monic triple-outer degree-27 chart, take the actual outer cubic irreducible unramified and suppose (F = ū−y = R³) for one irreducible cubic R. Assume both marked reads have exactly depth three. The [label-packet inventory](./cauchy_pollock_label_packet_depth_inventory_20261212.md) gives three initial allocations for this residue shape. **Only one remains:** in each disc the chart-4 phase is the same for the rational and both quadratic chart-2 labels. In addition the actual outer separation must be exactly three, and both local chart polynomials have a forced normal form. The residue model exists, but the last section proves that **it cannot lift even one more digit**. This completely excludes the pair of depths (3,3) in this residue shape.
 
 ## 1. The actual finite grid, not just equal counts
 
@@ -46,9 +46,28 @@ Finally write H=μV³+3H₁. The order-zero, order-one and order-two coefficient
 
 The forcing here preserves the same two pieces of data under composition that the tournament shell work separates: a quotient coefficient and an additional unit after a deeper reduction. Fermat’s depth shift is a useful comparison, but the exact transfer in this clock is the Hasse factor calculation above.
 
+## 5. Exclusion: the reduced normal form cannot lift one digit
+
+The finite-field grid exists, but it does not lift modulo 9. In any of the three candidate discs, use the affine coordinate L of §2 and lift its slope and intercept integrally, with unit slope. In that coordinate the exact two chart reads satisfy
+```
+X = X₀ + 3A mod 9,   X₀=(1+L)(1+L²),
+Y = Y₀ + 3B mod 9,   Y₀=(1−L)(1+L²),
+deg A,deg B ≤ 4.
+```
+Indeed, before the integral affine change each read is G_j(a+3Z)/27, whose coefficients of order k≥3 have valuation at least k−3. Thus terms of order ≥5 are zero mod 9, and an integral affine change preserves this degree bound.
+
+Use the exact chart polynomials P_j(t)=−40t³+25t²+32259t+2j, for j=2,4. Their reductions are twice the chart polynomials p_j used above, so P₂(X₀)+P₄(Y₀) is divisible by 3 coefficientwise. The first correction after dividing the composition sum by 3 is
+```
+(P₂(X)+P₄(Y))/3 mod 3
+ = (P₂(X₀)+P₄(Y₀))/3 mod 3 + 2X₀ A + 2Y₀ B .
+```
+Here the derivative reductions are 2X₀ and 2Y₀, so the two variable terms have degree at most seven. The fixed term has degree exactly eight and nonzero leading coefficient: the degree-nine terms cancel, while the degree-eight coefficient before dividing by 3 is −40·6=−240, coming solely from the two cubics. It becomes 1 modulo 3. But the nine characteristic-zero grid points give nine distinct residue digits in this disc, and the exact composition sum vanishes on them. A nonzero degree-eight polynomial cannot vanish there. Therefore **depths (3,3) do not occur when F=R³ with R an irreducible cubic in the irreducible unramified outer case**.
+
+The obstruction uses the first correction's *degree*, not a failure of the mod-3 grid. It can be applied before the global congruences of §4, which remain a record of the necessary lower-precision conditions. Next test the other all-multiple rows at depth three (three rational cubes and the rational triple plus cubic double), or an asymmetric depth.
+
 ## Archive and collaboration inputs
 
-Heraclitus’s mod-64 Smith distinction and Hardy’s shells illustrate why a common quotient can hide the first informative local depth. Weil’s nested-gap preservation illustrates matching actual phases instead of comparing color counts. Here an explicit polynomial factorization and Frobenius pair comparison supply the arithmetic proof. Fresh archival links: [March labeled/Burnside quotient towers](https://github.com/eliottcassidy2000/math/commit/69d97f444008ec3908442237fe04b227d75a5f75), [June cubic cyclotomic mode](https://github.com/eliottcassidy2000/math/commit/f569fdf6bf5bee3eba5d210a23a03189e9ca20da), and [November affine Frobenius versus a shared residue monoid](https://github.com/eliottcassidy2000/math/commit/6ef21267adf399f85beb758f94eafe98a529037e). The transfer is methodological: keep the actual cubic field, the phase action, and the quadratic pairs, not just the tournament periods. Next is to impose the fixed normal forms at all three residue discs on one integral degree-13 pair at the next power of 3. [Pollock](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral) remains open.
+Heraclitus’s mod-64 Smith distinction and Hardy’s shells illustrate why a common quotient can hide the first informative local depth. Weil’s nested-gap preservation illustrates matching actual phases instead of comparing color counts. Here an explicit polynomial factorization and Frobenius pair comparison supply the arithmetic proof. Fresh archival links: [March labeled/Burnside quotient towers](https://github.com/eliottcassidy2000/math/commit/69d97f444008ec3908442237fe04b227d75a5f75), [June cubic cyclotomic mode](https://github.com/eliottcassidy2000/math/commit/f569fdf6bf5bee3eba5d210a23a03189e9ca20da), and [November affine Frobenius versus a shared residue monoid](https://github.com/eliottcassidy2000/math/commit/6ef21267adf399f85beb758f94eafe98a529037e). The transfer is methodological: keep the actual cubic field, the phase action, and the quadratic pairs, not just the tournament periods. The one-digit obstruction above closes this depth pair; this is not a claim about larger depths or other residue shapes. [Pollock](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral) remains open.
 
 ```js
 const mod=x=>(x%3+3)%3, enc=x=>x[0]+3*x[1]+9*x[2], dec=x=>[x%3,(x/3|0)%3,x/9|0];
@@ -67,5 +86,11 @@ for(let i=0;i<27;i++)for(let j=0;j<27;j++){
  if(j===0)rational[Y.join()]=(rational[Y.join()]||0)+1;
 }
 if(zeros!==9||seenX.size!==3||seenY.size!==3||Object.values(counts).some(v=>v!==1)||Object.values(rational).length!==3||Object.values(rational).some(v=>v!==1))throw Error('grid');
-console.log({compositumChecks:729,gridPoints:zeros,rationalOverEachChart4:rational});
+const addP=(a,b)=>Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||0)+(b[i]||0));
+function mulP(a,b){const q=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)q[i+j]+=a[i]*b[j];return q;}
+const scP=(a,k)=>a.map(v=>k*v);
+const exactP=(a,j)=>addP([2*j],addP(scP(a,32259),addP(scP(mulP(a,a),25),scP(mulP(mulP(a,a),a),-40))));
+const fixed=addP(exactP([1,1,1,1],2),exactP([1,-1,1,-1],4));
+if(fixed.some(v=>v%3!==0)||fixed[9]!==0||mod(fixed[8]/3)!==1)throw Error('fixed top degree');
+console.log({compositumChecks:729,gridPoints:zeros,rationalOverEachChart4:rational,firstLiftLeadingDegree:8,leadingCoefficient:mod(fixed[8]/3)});
 ```
