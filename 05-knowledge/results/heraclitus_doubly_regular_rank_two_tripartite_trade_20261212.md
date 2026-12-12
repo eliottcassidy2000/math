@@ -47,3 +47,52 @@ The three elements of 2α+F₃ are squares: direct reduction gives
 (2+α+α²)² = 2+2α.
 ```
 Thus the interclass arrows are A→B→C→A. Each internal three-vertex tournament is a directed cycle. Put all signs equal to +1. Then the switch matrix has rank two, is centered, and has 27 nonzero unordered entries. Its two nonzero singular values are sqrt(27) (skew rank two and Frobenius norm squared 54). For v in its image U the image of v under S agrees with the switch image on the nine selected ports (internal sign sums vanish and interclass arcs agree). The global norm identities ||S v||²=27||v||²=||Cv||² force the remaining coordinates of S v to be zero. Thus the switch qualifies by the converse test. Reversing the 27 cross arrows gives a doubly regular board and has no singleton class, attaining the theoretical minimum. This gives a structural role for 27 in this tournament setting, not an inference about the Collatz orbit of 27.
+
+### Exact census from a fixed Paley(27) board
+
+The only sorted odd size triples satisfying ab+bc+ca=27 are (1,1,13) and (3,3,3). For a=1 this follows from (b+1)(c+1)=28 with both factors even; for a≥3 the smallest triple already uses all 27 edges. The first case gives the 351 transpositions. Two distinct transpositions cannot give the same target: their product would be a double transposition (an involution, impossible for a tournament automorphism), or a three-cycle fixing all other vertices. A fixed exterior would make two of those rows disagree in at most one of the other n−2 positions, contradicting double regularity (they must disagree in (n−1)/2).
+
+Normalize the common signed total of three size-three parts to positive. It is either 3 (all plus) or 1 (one negative per part). A marked triple is eligible if its internal sign switch gives a directed three-cycle. For any two disjoint eligible triples of the same type put an arrow between them if every signed cross comparison has that direction. **Every** directed triangle of these eligible triples yields a trade: with nine ports and 27 cross edges, the rank-two switch already spends the full S-norm of its skew plane on the selected ports; exterior balance follows from the same norm argument as above. Conversely every trade is such a triangle. The partition is recovered from the complete tripartite support; the signs are unique up to global negation once the cycle orientation is fixed, and reversing the cyclic class order cannot be absorbed by class signs (it would require all three sign products to be −1). Thus the triangle census is a census of distinct target boards.
+
+Exact enumeration gives **39 all-plus trades and 702 mixed-sign trades**, or **1,092 rank-two neighbors** of the fixed Paley(27) board including transpositions. The 39 are geometrically the 13 affine-plane directions exhibited by multiplying the displayed plane by squares, each with three translates. The size-13 square group acts freely on two-dimensional F₃ subspaces: a nonidentity stabilizer is multiplication by a degree-three element, whose invariant nonzero subspaces are full. This supplies all 39 found in the all-plus lane; the mixed-sign count is an exact finite result, not a classification for arbitrary Paley orders.
+
+```js
+const n=27, dg=x=>[x%3,Math.floor(x/3)%3,Math.floor(x/9)%3]
+const cv=v=>v.reduce((s,a,i)=>s+((a%3+3)%3)*3**i,0)
+const add=(x,y)=>cv(dg(x).map((v,i)=>v+dg(y)[i]))
+const neg=x=>cv(dg(x).map(v=>-v))
+function mul(x,y){
+ const a=dg(x),b=dg(y),c=[0,0,0,0,0]
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)c[i+j]+=a[i]*b[j]
+ for(let k=4;k>=3;k--){c[k-2]+=c[k];c[k-3]-=c[k]}
+ return cv(c.slice(0,3))
+}
+const squares=new Set(Array.from({length:26},(_,i)=>mul(i+1,i+1)))
+const S=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>
+ i===j?0:squares.has(add(j,neg(i)))?1:-1))
+const bins=[[],[]]
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+ const a=[i,j,k], mask=(1<<i)|(1<<j)|(1<<k)
+ for(const m of [-1,0,1,2]){
+  const s=[0,1,2].map(t=>t===m?-1:1), D=(u,v)=>s[u]*S[a[u]][a[v]]*s[v]
+  if(D(0,1)===D(1,2)&&D(1,2)===D(2,0))bins[m===-1?0:1].push({a,s,mask})
+ }
+}
+function census(v){
+ const n=v.length,M=new Uint8Array(n*n), adj=v.map(()=>[])
+ let edges=0, triangles=0
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+  const A=v[i], B=v[j]
+  if(A.mask&B.mask)continue
+  const z=A.s[0]*S[A.a[0]][B.a[0]]*B.s[0]
+  if(!A.a.every((a,u)=>B.a.every((b,t)=>A.s[u]*S[a][b]*B.s[t]===z)))continue
+  const [x,y]=z===1?[i,j]:[j,i];M[x*n+y]=1;adj[x].push(y);edges++
+ }
+ for(let i=0;i<n;i++)for(const j of adj[i])if(j>i)
+  for(const k of adj[j])if(k>i&&M[k*n+i])triangles++
+ return [n,edges,triangles]
+}
+const result=bins.map(census)
+if(JSON.stringify(result)!==JSON.stringify([[819,468,39],[2106,9477,702]]))
+ throw Error(JSON.stringify(result))
+```
