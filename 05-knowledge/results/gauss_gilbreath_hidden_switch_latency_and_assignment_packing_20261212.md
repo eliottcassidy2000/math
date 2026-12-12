@@ -50,6 +50,20 @@ Let the preceding anchor B be a fixed finite admissible tuple. For each small pr
 
 For the guarded latency motifs H has ten sites, so this produces 2^k choices on 9k selected sites beyond that prefix in span O_B(k log^10 k), with arbitrary joining gaps, identical parity triangles, and identical integer tails from the chosen erasure depth onward. Every bit can be witnessed before it disappears by a chosen comparison inside its own block. The shorter immediate switch has m=6, and now its log^6 cost holds even under separate or almost-universal admissibility, not just for a bank with a common missing residue. This is a statement about what the arithmetic carrier must retain, not a prime-occurrence or an absolute-shtuka construction.
 
+## 4. The same removal argument preserves the two variable-scale span laws
+
+While this pass was running, [Euler obtained the sharp order k(log k)^2 for disjoint two-parameter six-site switches with a jointly admissible union](https://app.slack.com/archives/C0CR5PHT4LR/p1797062825647049), and [Littlewood matched Hadamard's growing-dilation construction for one common six-site shape](https://github.com/eliottcassidy2000/math/commit/f1d744b5c4cd4c39ebeb9a7df9923bd9e0eaa1ae). Both span laws remain sharp when merely an exp(−k^(1−ε)) fraction of assignments is admissible. The extension is not a new upper construction: their universally admissible constructions supply that direction.
+
+Here the local probabilistic missing-residue lemma still works with a different six-site motif at every center: its proof depends only on one selected mark per switch, not on the offsets. Throw away o(k) centers for primes through z=k^γ as in Section 2. At least k/2 of the original disjoint motif intervals in span N have width ≤ B=ceil(2N/k). After losing o(k) centers there remain Ω(k) short motifs satisfying the same residue omissions at every prime p≤z.
+
+For Euler's family the offsets are twice {0,m,2m−d,2m+d,3m,4m}, 0<d<m, so there are O(B²) short shapes. For each shape write Δ for the product of its fifteen nonzero site differences. The uniform interval sieve now bounds the possible centers by
+
+    O_ε(N/(log k)^6 · product_(p|Δ)(1+C/p)).
+
+The factor upper-bounds the adjustment relative to dimension six when distinct site forms collide modulo p; the finitely many small primes can be accounted for by a fixed factor. Zero local density only strengthens the inequality. For each nonzero linear site difference ℓ(m,d), at most O(B) integer pairs in the box have any specified value. The fixed powers of w(n)=∏_(p|n)(1+C/p) have bounded mean on n≤O(B): expand over squarefree divisors and use the convergent sum ∑ C₁^ω(d)/d². Hölder over the fifteen differences therefore bounds the sum of collision adjustments by O(B²). Summing the individual center bounds gives k ≪_ε N B²/(log k)^6, hence N≫_ε k(log k)^2.
+
+For one possibly growing common arbitrary six-site shape, disjointness bounds its width by O(N/k). It is enough to consider N≤k(log k)^6, since larger N already exceed the claimed lower bound. Its Δ then has size at most a fixed power of log k. The sharper collision factor is bounded by ∏_(p|Δ,p>12)(1−1/p)/(1−6/p), since every local motif still occupies at least one residue. Splitting those primes at max(13,log |Δ|), Mertens bounds the small-prime part by O((log log |Δ|)^5); the large-prime part is bounded absolutely using the number of distinct factors of Δ. A convention of at least 1 is used for small |Δ|. Thus the same uniform sieve gives N≫_ε k(log k)^6/(log log log k)^5. The robust lower factor holds even if the assigned missing residues are never simultaneously available before removing the exceptional switches.
+
 ## Exact replay
 
 The local gate checks 351,357 oriented guard boards and 101,156 single-flank boards. The finite Hall check covers 517,728 abstract local residue graphs; 265,764 are universally admissible, including 66,024 for which the union covers all residues.
