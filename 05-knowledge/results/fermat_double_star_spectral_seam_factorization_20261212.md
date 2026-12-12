@@ -33,6 +33,10 @@ Assume this pair arises on the stated support, and some member H+wG of the penci
 
 where c is the number of double roots of G. The double roots must be shared; of the a+b-2c simple roots, choose a-c for the left bank and send the rest right. Order each bank. Any degree-(a+1) divisor of H gives A and forces B; all leaf contacts are then nonzero by the proof above. Thus two readings detect cross-bank overlap but not which bank gets which simple root, nor how H splits. In the binary palette the two readings necessarily use deletion and the one nonzero squared color. The ambiguity here is for marked, labelled matrices, not a count of unmarked isomorphism classes.
 
+## Forgetting the labels of the weighted double star
+
+For a,b≥1, the automorphism group of the underlying support has order a!b! if a≠b and 2a!b! if a=b. Its action on realizations of an irreducible target is free. A nontrivial permutation within one star cannot fix the distinct leaf diagonals. If a=b and a stabilizer exchanges the two hubs, then L=R and A=B, so P=A²+wL²=(A+√w L)². This contradicts irreducibility. Divide the labelled census by that group order to count the weighted graph types; for example the F4 fork totals become 39, 41, 43, 45. The same division applies to the two-read inverse fiber if the measured edge is retained but not its endpoint ordering: the assumed irreducible pencil member rules out the same stabilizers. This does not identify isomorphisms that forget the tournament encoding's two banks.
+
 ## Finite censuses
 
 Each entry is “realizations on a fixed labelled support : number of irreducible targets.”
@@ -53,7 +57,7 @@ This gives a finite sewing identity in which polynomial multiplication is *one* 
 
 ## Replay
 
-Field elements are in the polynomial basis (moduli 3, 7, 11 for F2, F4, F8). Coefficient arrays are constant-first. The literal route counts weighted matchings rather than using the factorization pencil. The inverse-fiber replay is done on the fork, where both overlap modes occur and vary independently of the total.
+Field elements are in the polynomial basis (moduli 3, 7, 11 for F2, F4, F8). Coefficient arrays are constant-first. The literal route counts weighted matchings rather than using the factorization pencil. The inverse-fiber replay is done on the fork, where both overlap modes occur, and their split is not determined by the total.
 
 ```js
 
