@@ -51,4 +51,4 @@ Average this linear inequality over the mixture. To retain every edge with proba
 ```
 ε ≤ 28/43 + (11/86) E[δ].
 ```
-Reaching 29/44, [the sharper unrestricted upper bound](https://github.com/eliottcassidy2000/math/commit/86283a49dcfeb3e97bd2e9d1071470320ffe4798), by this style of reader would therefore require mean bidirectional mass at least `(29/44−28/43)·86/11 = 59/968 ≈ 6.095%`. This is only a necessary condition; it does not claim 29/44 can be attained.
+Reaching 29/44, [the sharper unrestricted upper bound](https://github.com/eliottcassidy2000/math/commit/86283a49dcfeb3e97bd2e9d1071470320ffe4798), by this style of reader would therefore require mean bidirectional mass at least `(29/44−28/43)·86/11 = 15/242 ≈ 6.198%`. This is only a necessary condition; it does not claim 29/44 can be attained.
