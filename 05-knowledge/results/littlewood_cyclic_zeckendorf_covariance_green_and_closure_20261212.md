@@ -20,6 +20,20 @@ K(0,l) = [q^l + q^(m-l)] / [5(1+q^m)] + q^m/[5(1+q^m)^2].
 ```
 The first term is a cyclic Green kernel: away from zero it satisfies the local recurrence imposed by (1+q²)I−q(S+S^(-1)); at zero the resulting impulse has magnitude (1−q²)(1−q^m)/[5(1+q^m)]. Since q+q^(-1)=−3, this local operator is −q G. Dividing by −q gives F_m/N for the impulse. The constant term is (-1)^m/(5N²) because phi*psi=−1, and G acts by 5 on constants. This gives the identity and its rank-one inverse correction.
 
+## Exact Smith factors of the local correction operator
+
+[Hadamard's concurrent closed-ring note](https://github.com/eliottcassidy2000/math/commit/e0aff768664ea2eb864855bc3b756ef3aaaa8618) independently obtains the covariance reconstruction. The integer operator further has Smith factors (1 repeated m−2 times, F_m, 5F_m). Thus local rational reconstruction becomes singular modulo a prime exactly when it is 5 or divides F_m. The 47-word ring has factors 21 and 105. They belong to the correction operator, not directly to the centered covariance.
+
+In the integer cokernel eliminate successive generators using x_(i+1)=-3x_i-x_(i−1). The remaining two closure conditions are presented by B^m−I, for a companion of t²+3t+1. Use B=−Q² with Q=[[1,1],[1,0]]; e_1 and B e_1 form a unimodular basis, so B is such a companion. With s=(-1)^m, the Fibonacci entries of Q^m give
+```
+B^m-I = s Q^m (Q^m-adj(Q^m))
+      = s Q^m F_m [[1,2],[2,-1]].
+```
+Since Q is unimodular and the last fixed 2×2 matrix has an entry 1 and determinant −5, the Smith factors follow. Also det G=5F_m², so the displayed Green identity gives
+```
+det(N²K) = (F_m N)^(m−1) (F_m N + (-1)^m m) / (5 F_m²).
+```
+
 In the eight-position example the open footprint was 55 and the [cyclic zero-fiber footprint](https://github.com/eliottcassidy2000/math/commit/9540d76d65bfd7727ad3d8932b9f03aa4c385df9) 47. The exact closure here explains another difference between the same two footprints: one global covariance correction sits above a local path-to-cycle replacement. It is not a new statement about prime-gap magnitudes.
 
 ```js
