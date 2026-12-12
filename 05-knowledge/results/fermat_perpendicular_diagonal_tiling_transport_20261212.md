@@ -46,6 +46,24 @@ If instead cycles can be rotated **independently**, the exact linear budget for 
 
 For the absolute-shtuka direction, a useful finite invariant must distinguish diagonal adjacency, choice of relative matching, and the coefficient trace under actual semilinearity. Our cycle lattice is primitive before contraction, but multiplying by an integral chart can introduce a nonprimitive image; and fixed Frobenius orbit counts can become relative traces as in the [ramified continuation test](fermat_semilinear_tensor_trace_different_state_20261212.md). These are local consistency tests, not a global construction or a proof of a complexity exponent.
 
+## 5. A graph calculus, and the first obstruction to making the frames global
+
+There is a common model for the operations on nonnegative integer matrices: a finite set of weighted arrows from a named row bank to a named column bank, with the entry being the cardinality of its fiber. Binary matrices have at most one arrow in each fiber. Using actual finite sets before taking cardinalities makes the registration explicit.
+
+| Matrix operation | Geometric/graph operation |
+|---|---|
+| addition | disjoint union of arrows over the same outer ports |
+| transpose | reverse the two projections |
+| entrywise product | pair two arrows with both outer endpoints equal |
+| matrix product | pair two arrows whose named middle endpoint agrees |
+| Kronecker product | Cartesian product with the two sets of ports kept independent |
+| trace | join the equal outer endpoints before counting |
+| reflected trace | join via r instead; tr(AJ) is the sum of the anti-diagonal entries |
+
+This is the graph calculus of finite correspondences: composition is a fiber product over the seam. Triple products are canonically associative because both orders count the same triples of arrows. The zero/one chart is not closed under integer composition, and discarding the diagonal breaks this fiber-product interpretation if later paths can use the lost returns. Over a field one instead takes the same sums and products as weights.
+
+For a whole diagram of chart overlaps, put a matching permutation on each oriented edge, with inverse on the reversed edge. A change of port frames acts at the two endpoints; the product along a closed walk is changed by conjugation at the basepoint. Trivialize along any spanning tree. A single global register then exists **exactly when** every fundamental loop has identity holonomy. Even separate closed-loop characteristic polynomials do not suffice to determine the entire diagram: on three ports, the two-loop data ((12),(12)) and ((12),(23)) have the same characteristic polynomials on the individual loops. Their composite transports are respectively identity and a three-cycle. This is a finite reason to compare common products and not just separate return spectra. The relative diagonal is the first nontrivial loop of this kind; a shtuka comparison would still need actual arithmetic transition maps and coherence under refinement.
+
 ## Exact replay
 
 The following checks 1,920 marked chart round trips, 480 matrix product/contrast comparisons, and 1,084 modular power-register ranks over four primes and all cycle partitions through size twelve. These finite tests corroborate but are not needed for the proofs.
