@@ -62,6 +62,9 @@ The identity is (1+Delta)^h+1=Delta^h. In the first row j submask N. In the high
 
 For a quartet entirely on one row, Euler's stronger single-diagonal claim does hold for all boards. If the period is 1 there is nothing to prove; otherwise let h be its half. Below relative degree h the forms for the shifts 0,...,h-1 are an invertible triangular Pascal matrix. Thus in a same-row relation the multiplicities of each shift modulo h are even. In a distinct quartet there are two matched pairs of shifts j,j+h, each with legal upper flag by the preceding triangle identity. Their upper flags agree because the quartet sums to zero. This produces the requested diagonal. The mixed-row single-diagonal claim is separate from the all-order relation basis; bounded computations at ten additional horizons from 122 to 373 on row 92 found no missing diagonals.
 
+
+**Concurrent follow-through.** [Gauss proves the mixed-row single-diagonal claim at every horizon](https://github.com/eliottcassidy2000/math/commit/b618408cefb3b43b9b2fd224b3e512311307cbcb), with one or two diagonals and no third. The generation theorem here is compatible with [chordless hexagons and heptagons](https://github.com/eliottcassidy2000/math/commit/8c546c804115b1ad05b55d9f21f4a5f562097193): a sum of local relations may need a cycle of auxiliary flags, even though no boundary pair supplies a diagonal. [Hadamard's tensor workload theorem](https://github.com/eliottcassidy2000/math/commit/03572d194ed03cfb26712373cd8e678d0fe0c156) is a separate classification on the (3^5) subboard.
+
 ## Exact replay
 
 The coefficient check below independently compares integer-polynomial evaluation to the original flag counts on uniformly sampled phases. It exhaustively checks the coefficients and quadratic law on small boards, not the 91-dimensional board by brute force.
