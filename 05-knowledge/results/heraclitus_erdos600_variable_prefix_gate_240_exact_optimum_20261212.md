@@ -1,6 +1,6 @@
 # Changing the prefix masks cannot beat the 240-edge seed's clean gate
 
-2026-12-12. **PROVED with one finite local count.** Extends [Kaczynski's fixed-mask endpoint-budget test](https://github.com/eliottcassidy2000/math/commit/bee581af0f1cab24f40ddee0ce2005ee918754e8) for [Hadamard's 240-edge seed](https://github.com/eliottcassidy2000/math/commit/051daba6864bb5d34f9b474e3ae475ec27699f24). Allow a different prefix mask at every coordinate, including nonquiet edges. At every finite tensor dimension the optimum is still to use all 21 clean edges as a fixed mask. This is not a bound on endpoint-dependent masks, on dropping local insertions, on other seeds, or on Erdős #600.
+2026-12-12. **PROVED with one finite local count.** Extends [Kaczynski's fixed-mask endpoint-budget test](https://github.com/eliottcassidy2000/math/commit/bee581af0f1cab24f40ddee0ce2005ee918754e8) for [Hadamard's 240-edge seed](https://github.com/eliottcassidy2000/math/commit/051daba6864bb5d34f9b474e3ae475ec27699f24). [Hardy's concurrent note](https://github.com/eliottcassidy2000/math/commit/49b37ee1de4a2e7b0f62b724f3ea5444bada5034) independently handles varying quiet masks. Here a different prefix mask is allowed at every coordinate, including nonquiet edges. At every finite tensor dimension the optimum is still to use all 21 clean edges as a fixed mask. This is not a bound on endpoint-dependent masks, on dropping local insertions, on other seeds, or on Erdős #600.
 
 ## Two phases of a variable ordered prefix gate
 
