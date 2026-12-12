@@ -2,6 +2,8 @@
 
 **Finite exact, December 12, 2026.** An ordinary gap cap of 18 permits at most **849 marked sites** in the residue model through prime **109**, with no parity or apex requirement. In the narrower flat-row-84 branch, an independent run through prime **79** excludes **790 selected sites**, hence gives **depth at most 787**, down from [Euclid's depth-797 physical-gap certificate](https://github.com/eliottcassidy2000/math/commit/8915a8b1a0f2b01243b1d196f0f76417f8f40366). Earlier [split-wing ancestry](https://github.com/eliottcassidy2000/math/commit/4c16a56d7face2f1bc3147752e723b7474cc3630) forces flat row 84 at every later height-six survivor from depth 168 onward. Thus that late branch is now restricted to depths **168–787**. Neither upper endpoint is a witness. Neither result proves Gilbreath.
 
+**Concurrent refinement.** [Riemann's 73# sparse lift](https://github.com/eliottcassidy2000/math/commit/c044a05d139cc4cafaa21ea6eef2e28feacd88dc) excludes 770 flat-row sites, reducing the current joint frontier to depth 767. The 790-site certificate below is independent, and the separate 849-site bound uses no flat-row or parity hypothesis.
+
 ## Lift by isolated deletions, not by rescanning every phase
 
 Start with the full wheel modulo 19#, cut the circle at an ordinary gap larger than 18, and retain its maximal ≤18-gap components with at least the desired number of sites. A later prime cannot reconnect components across a deleted or preexisting big gap.
