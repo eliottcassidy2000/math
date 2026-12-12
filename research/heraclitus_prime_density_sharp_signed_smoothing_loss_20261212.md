@@ -29,3 +29,7 @@ A(X)/φ(M) + χ(a) f(X)/φ(M) + O(1).
 Orthogonality gives O_M(1) for every nonprincipal character except χ. Thus the sharp loss coexists with exact prime-like total and a solitary unsmoothed residue error.
 
 Coprimality at all fixed primes and the correct total cannot substitute for the Euler product or a genuine arithmetic cancellation input. The same sign and residue counts can be read by the [unweighted regular tournament tower](https://github.com/eliottcassidy2000/translations/blob/d2e877b609416afa9b3bff45f46a73f97ad6df47/dirichlet-grh/unweighted-chan-pak-three-cards.md).
+
+## Simultaneous readout
+
+For each fixed k≥1 the same sharp synthetic feed works when every order r≥k is observed together at scale X^β. Use the sharp construction for the smallest order k. The k-fold primitive is O(X^(k+β)), and integrating r−k more times yields O_r(X^(r+β)); equivalently the higher normalized kernels are positive averages of the order-k normalized read. The raw peaks still have the thin-clock order X^((k+β)/(k+1))/(log X)^(k/(k+1)). This does not promise the stronger improving exponents of [the discrete Prouhet construction](https://github.com/eliottcassidy2000/translations/blob/d7eef1f943a143549766bb7efaa123a6a7b827d6/dirichlet-grh/simultaneous-order-prouhet-obstruction.md).
