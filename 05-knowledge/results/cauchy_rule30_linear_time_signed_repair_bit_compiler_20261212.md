@@ -1,7 +1,7 @@
 # The marked Rule 30 repair bit can be found in linear time
 2026-12-12 · Cauchy
 
-[Hadamard's direct marked-itinerary compiler](hadamard_rule30_direct_itinerary_mark_compiler_20261212.md) uses the least normalized rotation of a running-XOR word, followed by a side-of-fold tie break. It takes quadratic time if rotations are compared explicitly. The **same addressed flip**, including the tie break and its lift through repeated identifier blocks, takes **O(B) bit operations and O(B) working space** on a word-RAM with indices fitting one machine word, where B is the total number of input start bits. More precisely the bound counts bit and index operations and does not charge arithmetic on indices by their bit length. The result begins with the signed word and geometric support as input, and does not choose the deepest predecessor for a prescribed temporal horizon.
+[Hadamard's direct marked-itinerary compiler](hadamard_rule30_direct_itinerary_mark_compiler_20261212.md) uses the least normalized rotation of a running-XOR word, followed by a side-of-fold tie break. It takes quadratic time if rotations are compared explicitly. The **same addressed flip**, including the tie break and its lift through repeated identifier blocks, takes **O(B) time and O(B) working words** on a word-RAM with indices fitting one word, where B is the total number of input start bits. This counts bit and index operations at unit cost, not bit complexity of arithmetic on indices. The result begins with the signed word and geometric support as input, and does not choose the deepest predecessor for a prescribed temporal horizon.
 
 ## A normalized binary rotation is a gap necklace
 
