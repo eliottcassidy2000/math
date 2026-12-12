@@ -12,9 +12,9 @@ In particular the rank modulo $p$ is $U^e-1$, and the $80\times80$ matrix has 35
 
 Use $G=\mathbb F_{q^2}^{\times}$, $H=\mathbb F_q^{\times}$ and $S=\{x:\operatorname{Tr}_{q^2/q}(x)=1\}$. A ratio $g\notin H$ occurs exactly once: the two equations `Tr(y)=Tr(gy)=1` have independent linear forms and a unique nonzero solution. A nonidentity $g\in H$ never occurs. Thus $AA^{\mathsf T}=q I+J-B$, with $J$ all ones and $B$ the indicator of same $H$-coset. The complex eigenvalues of the Gram matrix are $q^2$ once, $1$ with multiplicity $q$, and $q$ with multiplicity $N-q-1$. Hence `|det A|=q^(q(q-1)/2)`, and there is no torsion at other primes.
 
-Over the unramified extension of `Z_p` containing the $N$th roots of unity, the multiplicative Fourier transform is integrally invertible because $p\nmid N$. It splits $A$ into the character sums $S(\chi)=\sum_{x\in S}\chi(x)$ (or their indexing inverses). Passing to this unramified ring does not change valuations of Smith factors. Write $\chi=\omega^{-a}$, $0\le a<N$, with $\omega$ the Teichmüller character. The trivial character gives (S$1$=q). If $\chi\ne1$ but its restriction to $H$ is trivial, the Gram eigenvalue 1 gives $S(\chi)S(\chi^{-1})=1$, so each is a $p$-unit.
+Over the unramified extension of `Z_p` containing the $N$th roots of unity, the multiplicative Fourier transform is integrally invertible because $p\nmid N$. It splits $A$ into the character sums $S(\chi)=\sum_{x\in S}\chi(x)$ (or their indexing inverses). Passing to this unramified ring does not change valuations of Smith factors. Write $\chi=\omega^{-a}$, $0\le a<N$, with $\omega$ the Teichmüller character. The trivial character gives $S(1)=q$. If $\chi\ne1$ but its restriction to $H$ is trivial, the Gram eigenvalue 1 gives $S(\chi)S(\chi^{-1})=1$, so each is a $p$-unit.
 
-For $r=a\bmod(q-1)\ne0$, split the canonical Gauss sum over `F_$q^2$` by trace to `F_q`. The trace-zero fiber contributes zero since it is one $H$-orbit after excluding 0; each nonzero fiber is a scalar translate of the trace-one fiber. Thus the Gauss sum is $S(\omega^{-a})$ times the Gauss sum over `F_q` with restricted character `omega_q^(-r)`. By the classical digit-sum formula ([Pál, Theorem 8.6](https://msp.org/ant/2010/4-5/ant-v4-n5-p.pdf#page=45)), the difference of their normalized $p$-adic valuations is
+For $r=a\bmod(q-1)\ne0$, split the canonical Gauss sum over $\mathbb F_{q^2}$ by trace to `F_q`. The trace-zero fiber contributes zero since it is one $H$-orbit after excluding 0; each nonzero fiber is a scalar translate of the trace-one fiber. Thus the Gauss sum is $S(\omega^{-a})$ times the Gauss sum over `F_q` with restricted character `omega_q^(-r)`. By the classical digit-sum formula ([Pál, Theorem 8.6](https://msp.org/ant/2010/4-5/ant-v4-n5-p.pdf#page=45)), the difference of their normalized $p$-adic valuations is
 ```
 (s_p(a) - s_p(r))/(p-1).
 ```
@@ -52,7 +52,7 @@ Thus all four are invertible mod 2 but their translate-incidence matrices are al
 ```js
 function mod(x,q){return ((x%q)+q)%q}
 function field(p,e,f){
- const q=p**e,m=Array.from({length:q},()=>new Uint16Array$q$);
+ const q=p**e,m=Array.from({length:q},()=>new Uint16Array(q));
  function digs(x,k){const a=[];while(k--){a.push(x%p);x=Math.floor(x/p)}return a}
  const d=Array.from({length:q},(_,x)=>digs(x,e));
  for(let a=0;a<q;a++)for(let b=0;b<q;b++){
