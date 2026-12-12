@@ -39,3 +39,17 @@ Finally delete the exp(o(m)) full orbits whose balls touch the short bank. For t
 Replay: 218,196 primitive-word / integer cutoff configurations tested the small-gap and gcd certificate through width 15 (including K as large as 15).
 
 Archive sparks, not imported claims: [tournament scissors with a secondary invariant](https://github.com/eliottcassidy2000/math/commit/30c931d145aa0ecf08d9707aba388349da24f89a) suggests keeping K alongside volume; [parameterized Fibonacci/Pell carrier](https://github.com/eliottcassidy2000/math/commit/f707ac553479a3730547dab5032b3741f009bd88) suggests replacing a fixed budget by a family of strata; [aliquot versus Collatz memory](https://github.com/eliottcassidy2000/math/commit/7e25f081c16e77f2022b2ae02614332cacf25669) suggests counting defects on the primitive block instead of paying for repeated copies.
+
+## Nearly linear extension: r <= m exp(-(log log m)^2)
+
+This single range eventually contains all the polynomially sublinear radii above. Put L=log log m and R=exp(L^2/2). Choose k=ceil(3 log m/L^2), D=2k. The overlap tail beyond D is still o(1) after summation over 2m shifts, since the bound is geometric in j with factor 4q per two extra disagreements, and q<=2exp(-L^2). The defect-count prefactor for the K-strata now has log O(D log m)=O((log m)^2/L^2); the minimum available miss surplus Omega(min(R,m/r))=Omega(R) overwhelms that cost. The broad near-shift count remains 2^(d/3)exp(o(d)) since d>R>>log m and r/m=o(1). Short bank disjointness and the bulk/de-Poissonization proof are unchanged.
+
+The only new estimate is the intermediate-divisor tail. Uniformly in m, for any fixed B>0,
+
+    sum_(d|m, d>R) 1/d = O_B(exp(-BL)).
+
+Indeed for any fixed A>0 use theta=A/L and multiply by R^(-theta)=exp(-AL/2). The positive divisor moment sum d^(-1+theta) is at most the Euler product over p|m of (1-p^(-1+theta))^(-1). For p<=(log m)^2, bound its logarithm by O_A(1+sum 1/p)=O_A(log L), since p^theta<=exp(2A). The primes p>(log m)^2 contribute o(1): there are O(log m) of them and each logarithm is O(exp(2A)/(log m)^2). Taking A>2B proves the tail estimate.
+
+For completeness, the short product is at least exp(-C L) for an absolute constant C. Its negative log is bounded by O(1+sum_(d|m)1/d), and the same prime split with theta=0 bounds the reciprocal divisor sum by O(L). The small-prime bound used here is product_(p<=X)(1-1/p)^(-1)=O(log X); it follows by comparison to zeta(1+1/log X), the logarithmic discrepancy being O((1/log X)sum_(p<=X)(log p)/p)=O(1) by partial summation from Chebyshev's elementary bound sum_(p<=X)log p=O(X). Taking logarithms also gives the prime harmonic bound used in the moment estimate.
+
+For intermediate periods R<d<=sqrt(m), m^(d/m)/d<=2/d, so choose B>C+1 to make the entire miss sum negligible even relative to the short product. For sqrt(m)<d<=m/3 the log-convex endpoint bound and tau(m)=m^o(1) still give a power saving in m. The omitted proper-divisor product also changes by o(1) in log. This establishes the same relative law and center throughout the displayed nearly linear range.
