@@ -10,7 +10,7 @@ whose union is A. Here H acts by automorphisms on differences. In particular, if
 
     |A / (t−1)A|.
 
-For inversion, this is |A/2A|. In the natural dihedral action on n vertices, one reflection prime suffices for odd n; two primes from different reflection classes are necessary and sufficient for even n. For H trivial the formula is |A|, as expected for a regular abelian action.
+For inversion, this is |A/2A|. In the natural dihedral action on n vertices, one reflection prime suffices for odd n; two primes are necessary for even n, and one from each reflection class suffices. For H trivial the formula is |A|, as expected for a regular abelian action.
 
 ## Proof and what the quotient preserves
 
