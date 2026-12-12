@@ -38,6 +38,14 @@ This crosses the old 163 ceiling of the *named frozen anchor*, not a contradicti
 
 The relationship to prime tuples is conditional, and it does not need a small-gap wheel hypothesis: for any finite admissible offset pattern, choose a distinct fresh prime larger than its span for each unmarked interior position, and prescribe divisibility there. These choices never hit a marked position. CRT enforces the chosen exclusions, and the marked affine forms remain admissible: at primes dividing the CRT modulus none of their constant residues is zero, and at every other prime use the original omission. A prime-tuples conjecture for these forms would therefore give arbitrarily large true consecutive-prime occurrences of the positive witnesses. This is the nonoptimized counterpart of [Fermat's small complete wheel](https://github.com/eliottcassidy2000/math/commit/6384ee6337f777335687e5667d1700c992203351).
 
+## Additional row-82 gate
+
+The same fixed-horizon routine also returns **NO for shifted row 82** at 168, after 200,318 anchors and 751,082,860 independent right-wing visits. No right mask survives the length and Pascal tests. Thus if row 83 is flat in a cap-18 height-six cone at T≥168, row 82 must be flat as well: a shifted row 82 would give a shifted depth-168 subcone by Section 1. This conditional statement does **not** assume that row 83 has already been proved flat.
+
+```sh
+./bank 82 82 3 | ./verify 82 168 168
+```
+
 ## Cross-history transfers
 
 - [March progressive tournament format](https://github.com/eliottcassidy2000/math/commit/6ce661e8549987a235a4466d3f6e7dea62e1f72f) keeps only incoming information for vertex extensions. Here the rolling right edge keeps exactly the information that can affect a new right-row symbol.
