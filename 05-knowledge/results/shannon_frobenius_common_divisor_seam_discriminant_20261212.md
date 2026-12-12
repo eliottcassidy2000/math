@@ -20,4 +20,13 @@ The full product repeats each (A/d)-th root of unity d times; the excluded commo
 
 Let ρ>1 satisfy ρ+ρ^(-1)=b+2. The numerator factor is ρ^A(1−ρ^(−A/d))^(2d), which strictly decreases as d increases because both the base decreases in (0,1) and the exponent increases. The denominator is independent of the offset. An unmarked graph isomorphism within one gcd class can be given by multiplication by a unit modulo A carrying k to k', and by a unit modulo B with the same reduction modulo g on the second side. It need not commute with Frobenius. Thus the formula gives a complete invariant for the *determinant* and a precise obstruction to forgetting that seam mark while retaining the polarized Frobenius lattice.
 
-For A=6,B=9, one obtains 86,016 at k=1 and 82,944 at k=2. Among the admissible offsets for A=12,B=9, the divisors 1,2,4 give three distinct determinants, rather than just a single exceptional pair. This is a result about the standard graph-cycle pairing in the finite local model, not a global arithmetic polarization.
+For A=6,B=9, one obtains 86,016 at k=1 and 82,944 at k=2. Among the admissible offsets for A=12,B=15, the divisors 1,2,4 give three distinct determinants, rather than just a single exceptional pair. This is a result about the standard graph-cycle pairing in the finite local model, not a global arithmetic polarization.
+
+## Any prescribed prime ≥5 can appear only in the seam polarization
+
+Take A=6 and B=3b with b≥3 odd. The two offsets k=1 and k=2 have respective determinants
+```
+3·2^(3b−1) (b+1)²(b+4),
+3·2^(3b−1) (b+3)² b.
+```
+These are the three non-common modes on the six-side: their Laplacian cycle terms are (1,4,1) and (3,0,3). Fix any finite collection of primes ℓ≥5 and choose any desired nonnegative valuations e_ℓ. When e_ℓ>0, choose b+4 of valuation e_ℓ; the remaining factors of both expressions are ℓ-units, and so are both generators 6 and 3b. When e_ℓ=0, choose b mod ℓ outside {0,−1,−3,−4}, which is possible for every ℓ≥5. These requirements and b odd assemble by ordinary CRT, with b as large as needed. Thus one can prescribe arbitrary local determinant valuations in the first seam while all the same primes are absent from the second seam and both read degrees. The bank, cycle count, and rational graph Frobenius polynomial agree within every such pair. The construction does not claim that unspecified primes are absent.
