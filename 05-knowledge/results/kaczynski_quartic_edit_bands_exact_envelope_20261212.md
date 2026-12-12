@@ -1,0 +1,41 @@
+# Exact quartic edit bands: stars, matchings, and the first overlap scale
+
+This extends [Euler's first two shells and edit stability](https://github.com/eliottcassidy2000/math/commit/fff751e1102415aa82fbe95088f77a90bbc9b291). It addresses the full four-cycle sign bank; [Gauss's optimal rooted sparse bank](https://github.com/eliottcassidy2000/math/commit/e0aed462816c25132a6679b21765f5a0ff3c69ae) is a distinct, complementary question.
+
+For a ratio of two tournament signings, choose a representative and let G be its graph of flipped arcs, with t edges. Let A be the number of pairs of edges meeting at one vertex, P the number of non-induced unoriented three-edge simple paths, and C the number of four-cycles in G. Write Q=(n−2)(n−3). The exact four-cycle sign distance is
+
+    D(G) = tQ − 4 binom(t,2) − 2(n−5)A + 4(P−2C).
+
+Indeed, if c edges of a given cycle are flipped, its parity is c−2 binom(c,2)+4 binom(c,3)−8 binom(c,4). One edge is in Q ambient cycles; an adjacent pair is in n−3 and a disjoint pair in two. A triple contributing to the third term is exactly a three-edge path and determines the ambient cycle uniquely. The fourth term counts the flipped four-cycles.
+
+## Sharp t-edge envelopes
+
+For n≥6,
+    
+    D(G) ≥ L_t := t(n−3)(n−1−t).
+
+When a t-edge star fits, this is attained by it. For t≥2 equality forces every edge pair to meet, because n−5>0 and P≥4C: each flipped four-cycle contains four different paths, and each path completes to at most one such cycle. A pairwise-intersecting set of edges is a star or the three edges of a triangle; both attain equality. So the triangle tie at three flips persists at arbitrarily large order, as an equality of profiles, quite apart from the six-vertex accident in the second shell.
+
+For n>t+3 and t≥2,
+
+    D(G) ≤ U_t := tQ − 4 binom(t,2),
+
+with equality exactly for a matching if one fits. In fact 2P≤(t−2)A: every path uses two adjacent edge pairs, and a given adjacent pair can extend to such a path using at most t−2 third edges. Consequently D(G)≤U_t−2(n−t−3)A, proving the claim.
+
+If 2t<n−1 and n≥5, every t-edge representative is minimal and unique in its labeled class: any nonidentity switch/reversal mask is a nonzero cut or the complement of a cut, of weight at least n−1. Thus when 2t<n−1 and n>t+3 the endpoints above are exact extrema of the **minimal** t-edit band. They require no search over representatives.
+
+## Where successive edit bands stop separating
+
+When t and t+1 both meet the preceding size conditions, the gap between the bottom of the next band and the top of the previous band is exactly
+
+    L_(t+1) − U_t = (n−3)(n−2−t(t+1)) + 2t(t−1).
+
+A positive gap means every (t+1)-edit distance is greater than every t-edit distance; a negative gap exhibits an actual inversion, from a (t+1)-edge star and a t-edge matching. A zero gap gives a tie. No assertion is made that each integer between the endpoints is realized. In particular the order where distance stops organizing integer edit counts is governed by t of size √n, not by a linear fraction of n. For fixed t and sufficiently large n, all distances inside the band are ordered by decreasing A and then increasing P−2C. These two small graph statistics, together with t, are a complete exact distance index; only the last one is sensitive to the shape of a length-three path once pair contacts are fixed.
+
+For example, n≥33 guarantees the first three positive weights are Q, 2(n−3)², and 2Q−4; the third consists exactly of disjoint pairs. Indeed Euler's stability estimate t≤8D/(n(n−1)) implies t≤16 for D≤2Q−4. On integer t in [3,16], L_t increases for n≥33 and L_3>2Q−4. The two 2-edge types are then separated by their exact envelope, and no larger edit count can intrude.
+
+## Archive bridges
+
+- [Cubic aliquot bracket](https://github.com/eliottcassidy2000/math/commit/ae467a7c9f32d846c1b4e75f6660c26479924cc6): two-level stationary shapes make a two-sided inequality exact. Here concentrating contacts in a star and separating them in a matching are the two endpoint shapes.
+- [The four-cycle overlap in a seventh trace](https://github.com/eliottcassidy2000/math/commit/bc2b71cbfb014a7b3bdb7b7c297b418d5693a620): the higher overlap term carries information not present in the separate densities. Here the pair term omits the entire P−2C correction.
+- [Niemeier/Leech deep-hole traces](https://github.com/eliottcassidy2000/math/commit/3213e32330252f94b2065f2f660569a7b1451279): agreement of most graded data does not identify the exceptional grade. Here the same edit count and pair-contact count can still leave a different final contribution.
