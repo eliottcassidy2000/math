@@ -59,6 +59,20 @@ Indeed every cut of size at most 2e has at most floor(2e/(e−1)) split rows and
 
 Choose a reference outside the union and re-read the relative values of those cells truthfully, using two rook edges per value and 2e+1 repetitions per edge. If the entire board has no cell outside, its size is already bounded in terms of e and any finite distance-2e+1 multibank suffices for O_e(1) additional reads. This gives an explicit constant-overhead correction scheme. It does not address the case of odd N with even e, or seek a sharp constant as e grows.
 
+### Removing the parity restriction on large rectangles
+
+For every fixed e≥2, when both sides are sufficiently large in terms of e, the adaptive optimum is
+
+    ceil((e+1)mn/2) + O_e(1),
+
+without a parity restriction. This complements [Euler's uniform logarithmic repair bound](https://github.com/eliottcassidy2000/math/commit/8db068c5f54a871149918016a486eaf228bbe2af) on arbitrary shapes and [Parmenides's constant bound for two rows](https://app.slack.com/archives/C0CR5PHT4LR/p1797084067621179). The same truthful-branch singleton argument gives the lower bound with the ceiling.
+
+For e≥4 even and both sides odd, start with the product of degrees 2 and e−2, reserving the unit-step cycle in each dimension. Add the optimal edge cover in their reserved torus as in the fixed construction. This gives the leading cost exactly and distance e+1. Small cuts of size at most 2e have at most floor(2e/(e−2)) split rows and at most e split columns, because even the base product charges those lines. They consequently have a bounded connected minority, and the same bounded-neighborhood repair works.
+
+For e=2 and one side even with the other odd, orient the even side as rows (at least four) and use the cubic matching bank with n≥11 odd columns. There are (n−1)/2 copies of each alternate cycle matching, and the lone antipodal column can be inserted between two consecutive columns. The small-cut proof above changes only when the two split rows are nonadjacent. A split row's two cycle neighbors, if they were on different sides, would force at least n−1 cyclic horizontal crossings: the labels in the n−1 ordinary columns alternate, and inserting the antipodal column cannot decrease their transition count. Thus the cycle neighbors of each split row must share a side. These constraints join the intact row arcs, so the intact rows are all on one side. With no vertical crossings, nonadjacent split rows can then have a minority only in the one antipodal column. Adjacent split rows are handled exactly as before: the ordinary columns matching those rows are nonconsecutive, and the antipodal column cannot match them. So every cut of size at most four still has minority size at most two.
+
+Finally for e=2 and both sides odd, start with the last construction on m−1 rows and subdivide one vertical edge per column, adding an edge cover of the new row. This is the earlier optimal cubic-plus-one bank. A cut of size at most four restricts to an old cut of size at most four (crossing original edges must cross some edge of their replacement path). Choose its side with at most two old vertices, allowing zero. At most six subdivided edges touch these old vertices; each other new vertex on that side uses two crossings to old vertices, so there are at most two further new vertices on that side. The minority is bounded by ten. As its full probe graph has distance three, such a minority is connected. Bounded-neighborhood repair again applies. These last two cases establish constant overhead, not the same explicit additive five as for the even-even brick wall.
+
 ```js
 
 const E=(i,j)=>i<j?[i,j]:[j,i];
