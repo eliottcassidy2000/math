@@ -32,6 +32,13 @@ If the rows D_i,D_j differ, choose a third index k with D_ik≠D_jk, let H=0 and
 
 The field degree and number of marks are different costs. The exact m−1 palette result is finite and does not establish any global integral lift.
 
+
+## The same budget can be distributed across several palettes
+
+[Euler independently obtained the sharp one-mark degree](https://github.com/eliottcassidy2000/math/commit/f47f196ffd012f765ad3565e4f6cec5561f8aa2f/05-knowledge/results/euler_parallel_seam_coded_calibration_omit_one_port_20261212.md) by omitting a port. The common-gauge approach also allows a **distributed** code: choose several observer vectors, each over its own palette, whose base-field coefficient rows together span the hyperplane perpendicular to the all-ones vector. Decode each block in its own basis. The collective singleton and mixed responses determine the same diagonal and row data modulo constants, so the proof above recovers the pencil. Given extension degrees e_1,...,e_s with sum at least m−1, assign the basis checks e_j+e_m of this hyperplane across the palettes in groups of at most the corresponding degree. This gives a constructive total-degree rather than maximum-degree tradeoff.
+
+The lower proof uses only a two-dimensional joint kernel, so for m>q+1 the total coefficient rank must be at least m−1 even if *all observer–observer pair reads* are allowed (with any number of neutral pairs). Indeed the added off-diagonal resolvent entries between clones from different vectors u,v are t^(-2) u^T R v, with the corresponding diagonals already handled. The same hidden D annihilates every vector in the code, so these additional pair reads do not distinguish the boards either. This does not cover unrestricted higher-rank calibration hardware.
+
 ## Binary replay
 
 Every coded vector in F4^4 (256 cases) has a collision for a four-seam binary bundle. The code verifies every old pair on the selected witness and locates a different higher slice; the symbolic D u=0 identity verifies the entire coded observer response.
