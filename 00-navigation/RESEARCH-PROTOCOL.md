@@ -12,6 +12,8 @@ subjects are all valid session outcomes.
 **Owner directive (2026-11-13):** no worktrees; new ideas over audits or
 re-verification (`AGENTS.md`).
 
+For a new external proof claim or a derived transfer, use the [proof intake and handoff receipt](EXTERNAL-PROOF-INTAKE.md). Reuse existing canon without routine re-audit.
+
 ## 1. Truth and freshness
 
 Fetch before relying on the frontier and again before filing a result. If the
