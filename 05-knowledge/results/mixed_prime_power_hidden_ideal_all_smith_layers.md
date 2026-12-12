@@ -39,3 +39,19 @@ Recover b_(d_1) from N−T_1=(p^(d_1)−p^(d_1−1)) b_(d_1). For each j≥2 use
 In a composite register run this inverse once per nonempty prime-to-p order d, using any marked primitive character of that order after unramified splitting. It yields B_(d,a)=Σ_(d|m) b_(m,a), the number of orbits with specified p-depth whose prime-to-p length is divisible by d. The entire orbit-length multiset is recovered by finite divisor Möbius inversion:
     b_(m,a)=Σ_(m|d) μ(d/m) B_(d,a).
 Absent orders have B=0, and the finite union of available character labels is part of the observation. This inversion recovers multiplicities from joint image ranks with one chosen target per sector, not from scalar traces alone.
+
+
+## Unmarked inverse at one precision: vary the added test orbit instead
+
+[The fixed-test-port inverse](https://github.com/eliottcassidy2000/abstract-structures/commit/53600e318facf5659364e41b860230921d6620e1) varies rational precision. The following alternative stays entirely mod p and never singles out an original port. Adjoin one artificial orbit of varying length, subtract its known self-block and the original log-size of K, and record the excess in log_p size.
+
+First suppose original lengths are p^a with multiplicities b_a. Add a test p^t orbit, t≥1, and call the excess F_t. A block from depth i into depth j has hidden dimension p^min(i,j−1) if j≥1, zero if j=0; sum both orientations with the test orbit. This gives:
+    contribution from depth 0: 1;
+    from 1≤a<t: p^a+p^(a−1);
+    from a=t: 2p^(t−1);
+    from a>t: p^t+p^(t−1).
+In particular
+    (F_(t+1)−F_t)/((p−1)p^(t−1)) = b_t+b_(t+1)+(p+1)Σ_(a≥t+2)b_a.
+Both orientations must be retained to get this difference. Its first zero as t increases certifies that there are no occupied depths at or above t. Descending from that zero recovers every positive b_t, and F_1 then recovers b_0 as its remaining contribution. Neither an original marked orbit nor the ambient dimension is needed for this p-primary inverse.
+
+For mixed tame lengths add the test orbit m p^t with p∤m. Each original length q p^a contributes exactly gcd(m,q) copies of the p-primary calculation, by the common-character split. Thus for each chosen m the inverse just proved recovers C_(m,a)=Σ_q gcd(m,q)b_(q,a). Given any tame exponent bound M divisible by all q, run it for all m|M. The identity gcd(m,q)=Σ_(d|m,d|q)φ(d) makes Möbius inversion on the m-index give φ(d)Σ_(d|q)b_(q,a). Divide by φ(d) in these integer counts, and apply divisor Möbius inversion again to recover every b_(q,a). There is no division by p in a seam or lattice operation; the divisions here are in exact integer multiplicity arithmetic. This is a size-only inverse with artificial positive-depth test orbits, distinct from repeated powers of K or marking a deepest original port.
