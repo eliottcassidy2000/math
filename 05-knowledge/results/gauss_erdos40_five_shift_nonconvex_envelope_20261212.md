@@ -22,6 +22,12 @@ For \(1-y\), use the Low tile \(P=\{0,a,a+c,d\}\) and the Sidon triple \(\{0,a,a
 
 For \(4/5+(4/5)y\), use the tile \(W=\{0,a,a+b,d\}\), with \((y,z)=(1/4,1)\), and the five-point tile \(U=\{0,a,a+c,a+c+d,a+c+d+b\}\), with \((y,z)=(0,4/5)\). These were shown compatible in the six-shift result; ignoring a measurement does not change cross-sum compatibility. The standard separated-anchor construction gives full-prefix limits with any prescribed point weights. These constructions are sparse and do not resolve Erdős #40.
 
+## The whole projected region and exact distance
+
+For \(1/4\le y\le1/2\), the exact roof is \(z=2-4y\). In fact \(z+4y\le2\) on each tile: on a triple use the triangle-free cycle bound of two edges, on a four-point tile use at most four cycle edges and one diagonal, on a pair either its single edge is diagonal or not, and on larger tiles use at most four cycle edges and one diagonal. The bound is attained by mixing \(W\) with the single marked pair \(\{0,e\}\). The resulting roof curves from \((0,1)\) to \((1/2,0)\); all intermediate heights between zero and the roof occur because a singleton and the marked pair can be added to every roof witness bank. The convex hull fills exactly one triangle of area \(1/72\).
+
+The midpoint of the full-profile endpoints (all four cycle coordinates \(1/4\), marked diagonal \(1/8\)) is at exact \(\ell^1\)-distance \(1/10\) from the profile region. Indeed the roof as a function of \(y\) cannot be improved by moving away from \(1/8\) at cost one per unit: on the increasing branch its slope is \(4/5\), on the low branch its slope is \(-1\), and beyond \(1/4\) even the horizontal movement costs at least \(1/8\). More explicitly \(|y-1/8|+(1-z)\ge1/10\). This is a lower bound for full-profile distance by the triangle inequality. The half-and-half mixture of \(W\) and \(U\) has exactly \(1/8\) marked retention and four equal cycle retentions \(9/40\), attaining it.
+
 ## Finite symbolic-template replay
 
 For 36 no-carry examples the replay checks the eight Low/High orientation conflicts and the two attaining mixtures' compatibility.
