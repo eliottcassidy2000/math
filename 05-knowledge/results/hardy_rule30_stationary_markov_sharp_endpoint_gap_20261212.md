@@ -14,7 +14,7 @@ These solve the four stationary equations; all pair states communicate. Write E_
 
     E_end ≥ w (2−6δ)/(3−2δ) − 5,
     E_opt ≤ w/3 + 4(w−2)δ + 4,
-    E_end ≤ 2 E_opt.
+    E_end ≤ 2 E_opt + 1.
 
 Thus lim as δ↓0 of the liminf as w→∞ of E_end/E_opt is 2, with lower error O(δ). In the same iterated limit the two densities converge to 2/3 and 1/3. In particular the sharp factor two does not require a site-dependent prior or a nonergodic periodic mixture.
 
@@ -22,7 +22,7 @@ Thus lim as δ↓0 of the liminf as w→∞ of E_end/E_opt is 2, with lower erro
 
 A zero mask edge pins both incident zeros; their outside neighbors are determined by their adjacent edge masks. If A is the number of zero edges, no more than 4A sites are thereby fixed. In the remaining free pieces, the entire constraint is that hidden zeros form an independent set. The positive chain has full support, so a policy cannot infer an unresolved bit from likelihood alone. An endpoint query at a one infers no new sites; an endpoint query at a zero infers at most one further unresolved site. An initial query on an entirely unresolved ring may infer two. Therefore any endpoint policy costs at least w−4A−Z−1 pointwise, where Z counts all zeros. Here E[Z]=w/(3−2δ) and E[A]≤(w−1)δ/(3−2δ)+1, with the extra 1 allowing the seam arbitrarily.
 
-For the upper factor two, every literal decoder must query each free zero and each free one having no free zero neighbor: in either case changing only that bit gives another configuration with the same mask. A left-to-right endpoint sweep on a free path uses at most two reads per such mandatory bit. Indeed a nonmandatory one can only be read immediately before a zero it neighbors (a preceding zero would already have inferred it), and each zero is charged at most once. In a free cycle, start anywhere, sweep in cyclic order, and apply the same charging, allowing the first read to be charged to the last zero when necessary. If that last zero was already inferred, it could only have been pinned as a one, a contradiction. Every charge is still at most once per zero. This argument is pointwise for at least three sites; taking expectations gives the factor.
+For the upper bound, every literal decoder must query each free zero and each free one having no free zero neighbor: in either case changing only that bit gives another configuration with the same mask. A left-to-right endpoint sweep on a free path uses at most two reads per such mandatory bit. Indeed a nonmandatory one can only be read immediately before a zero it neighbors (a preceding zero would already have inferred it), and each zero is charged at most once. In a free cycle, start anywhere and sweep in cyclic order. The first site is the only possible extra cost: it might be a nonmandatory one whose only zero neighbor precedes it in cyclic order. Count that one separately and apply the same charging to all later reads. This gives the pointwise upper bound of twice the mandatory count plus one, and taking expectations gives the stated bound.
 
 ## An interior policy with linear noise overhead
 
