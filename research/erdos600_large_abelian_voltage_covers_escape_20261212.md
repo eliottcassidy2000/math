@@ -4,7 +4,7 @@
 ```
 |A| > 2^660 / 3^183
 ```
-has an insertable chord at book cap two. It consequently admits at least N/81 simultaneous insertions, with no deletions, where N is its order. No affine-position or translation-symmetry condition is imposed. This uses the [complete ternary escape certificate](https://github.com/eliottcassidy2000/each-problem/blob/0ea70234861872919c19135210ebcc7216df6467/erdos-600/arbitrary-ternary-cover-cap-two-escape.md). It does not settle [Erdős #600](https://conjectures.io/problems/erdos600-erdos-600-parts-i), since there is no reduction of general extremal graphs to this cover family.
+has an insertable chord at book cap two. In fact it admits at least 2N/81 simultaneous insertions, with no deletions, where N is its order; the final section upgrades a single matching to two. No affine-position or translation-symmetry condition is imposed. This uses the [complete ternary escape certificate](https://github.com/eliottcassidy2000/each-problem/blob/0ea70234861872919c19135210ebcc7216df6467/erdos-600/arbitrary-ternary-cover-cap-two-escape.md). The [corrected independent replay](https://github.com/eliottcassidy2000/math/blob/36a0464d3de2d32f1ec3c5dcb4efae7a29a80849/research/replays/erdos600-ternary-quadratic-projective-lift.mjs) was run through all 13 projective cases with zero lifts. It does not settle [Erdős #600](https://conjectures.io/problems/erdos600-erdos-600-parts-i), since there is no reduction of general extremal graphs to this cover family.
 
 ## Every trapped deck is an integral quotient of a finite lattice
 
@@ -29,3 +29,11 @@ This bound is large and not intended to be sharp. The useful point is that it is
 ## General transport rule
 
 For any fixed connected base, prescribe a family of old cycle equalities and finite partitions of each local route list that would certify failure to insert. If a scalar field F_p excludes all nontrivial traps for every such partition, each realized trap presentation has full cycle-lattice rank modulo p. Thus its connected abelian deck is a quotient of a bounded finite integral group of order coprime to p. The bound can be taken as the largest relevant row-volume bound divided by the base cycle-lattice covolume. This is a one-way transport of an exact finite-field **nonexistence** result; a scalar solution at another prime need not lift through any particular chosen presentation.
+
+## Transfer a second compatible insertion as well
+
+The same bound on deck order gives **at least 2N/81** using the [commuting-moment test for two matchings](https://github.com/eliottcassidy2000/math/blob/eec8a0a18f8c4d91acbecaa9d17bb452e73b5cb3/05-knowledge/results/littlewood_erdos600_two_compatible_ternary_insertions_20261212.md). The strengthened proof works even when the actual deck has no order-three quotient.
+
+Choose one eligible pair e upstairs, whose existence was proved above. If it has no eligible compatible partner, impose equality rows only at the base pairs compatible with e. A nonzero ternary solution to those rows and triangle flatness would have *both* return moments zero on every pair compatible with e. The cited proof then supplies a nonzero symmetric or skew eligibility defect commuting with A_base+I: take the first moment if nonzero globally, otherwise the second (the completed ternary theorem excludes both being identically zero). Its support would be confined to the 290 incompatible pairs. The cited commutant rank check is full on that entire support, regardless of whether e itself stays eligible under this ternary realization. I replayed all four of its rank checks. This contradiction shows that the restricted integer row family still spans C mod 3.
+
+The same determinant estimate now applies to that restricted family, since it uses only the triangle rows and norms of individual gap rows. Thus a sufficiently large abelian deck cannot lack an eligible compatible partner. Choosing one full matching for each of the two pairs proves the stronger insertion bound. This last step does not claim either selected gap survives a homomorphism from the actual deck to F₃.
