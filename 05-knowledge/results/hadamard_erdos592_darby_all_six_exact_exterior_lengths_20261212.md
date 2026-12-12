@@ -34,3 +34,18 @@ This closes the exterior-length side for the specified palette class. Unrestrict
 Inputs:
 - https://github.com/eliottcassidy2000/math/blob/d29cc52d7ed49e1064f010107bbf51d1149b8a0a/05-knowledge/results/riemann_erdos592_darby_five_exact_exterior_lengths_20261212.md
 - https://github.com/eliottcassidy2000/math/blob/0c39f0c12330612b8a877fd5ef02629beaaca2a1/05-knowledge/results/riemann_erdos592_darby_exact_four_inner_run_lengths_finite_palette_20261212.md
+
+## Joint exact read: retain the numerical interior labels as well
+
+The theorem in fact permits **all the exact interior numeric labels, all six exact exterior lengths, and fixed finite-group exterior products simultaneously**. The missing point is that there is no need to place all the length coordinates before all the interior labels in the numerical Ramsey tuple. Interleave the two kinds of coordinates in their actual order of choice. For each edge the order is always
+```
+X, Y1, [first exact interior run], Y2,
+[middle exact interior run], Y3, [last exact interior run], Y4, V.
+```
+This uses the positions of the tunable counts in the seven-C schedule, not the comparison of their raw magnitudes with labels.
+
+For AB, X is fixed in A's prep before B1, Y1 at the end of B1, Y2 within B2, Y3 in B3 after C7, Y4 in B4 and V at the end of A. Thus those placements interleave with A_k, A_p A_t A_p, A_k exactly as displayed. For AC the three cuts are at the ends of C4,C5,C6 and the three exact runs are the A segments between those batches and C7. For BC they are at C1,C2,C3 and the three exact runs are B's segments between those batches and C4. The shared X(BC)=Y2(AB) is chosen before C1. The common C total and both final totals remain last as before.
+
+Take a single unbounded homogeneous reservoir of positive multiples of L for **both** types of coordinates, via Ramsey on subsets of size 6+2t+1 for each fixed type (s,t) as the interior has 2t+1 labels. Assign these entries to the slots in the displayed order. The inverse to the length read is unchanged. During construction, each tunable length coordinate is chosen in the reservoir above all previously selected reservoir entries and the current feasibility threshold; use the selector value implied by that coordinate, whether or not the selector itself lies in the reservoir. This selector is not an exact interior label. Even when the length coordinate anticipates future prescribed interior positions (Y2(AB)), only the number of those positions enters its affine formula. Fill those later labels at their original times. For every exact interior label choose a new reservoir entry above all previously selected entries and every actual ordinal-clock label previously used. An interior selector, namely the first label after its triangle mark, can be chosen in this way because its prescribed right length is a multiple of L and the only residue constraint is zero. All other interior labels are free above the running clock. The multiple-L requirement is unchanged by using one reservoir, and any forced selector larger than its own length coordinate only raises the next finite lower bound.
+
+For each type, Ramsey therefore homogenizes the full combined palette, not separate length and label projections. The same shift-graph contradiction applies. This exact numeric theorem is distinct from the arbitrary transition-monoid theorem: the joint operation here still attaches fixed finite-*group* products, not arbitrary exterior numeric register computations.
