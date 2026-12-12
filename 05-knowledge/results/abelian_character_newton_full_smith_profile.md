@@ -15,3 +15,16 @@ The factor in each summand comes from ζ_(p^{a−v_p(m)})−1, a uniformizer of 
 Equivalently the Newton coordinates are individually retained only after their stated depth: coefficient c_b is invisible when v_π(c_b)+W_b≥k. This is stronger than the determinant (sum of the W_b) or the largest depth. In the one-variable C₄ case over Z_2[i] the list is (0,1,3,4); at π² it gives five hidden residue digits, distinct from rational mod-2 sheet evaluation. For elementary abelian C₂² over Z₂ the list is (0,1,1,2). Equal group order therefore need not have the same integral character precision even before a hidden product is taken.
 
 At first uniformizer precision π, every character reduces to the augmentation. The group algebra over the residue field is the truncated polynomial algebra in differences t_i=g_i−1 with t_i^(p^{a_i})=0, so the hidden ideal is precisely the augmentation ideal with nilpotence index 1+Σ_i(p^{a_i}−1). At higher precisions the elementary abelian product formula does not transfer merely by substituting these Newton weights: the Newton basis multiplication and its carries require a separate calculation. No cross-place absolute descent is asserted.
+
+
+## Exact products at the first p uniformizer levels, even with mixed exponents
+
+For A≥2 and 1≤k≤p the entire filtration nevertheless has a closed form. For a monomial t^b in the augmentation basis define
+    S(b)=Σ_(i:a_i=A) b_i,       L(b)=Σ_(i:a_i<A) b_i.
+At precision π^k the coefficient of t^b in the r-th hidden power can be exactly any multiple of π^e, where
+    e=min(k,max(0,k·max(0,r−L(b))−S(b))).
+The nilpotence index is consequently 1+L_max+ceil(S_max/k), with maxima obtained by b_i=p^(a_i)−1.
+
+Proof. Put h_i=p^(A−a_i). For k≤p the Newton Smith criterion has the same truncated cutoff as ∑h_i b_i: below p we have w_p(b_i)=b_i, and any b_i≥p already reaches the precision bound. The Newton basis change and its inverse preserve this ordinary weighted cutoff because a term lost from Newton degree b_i to t-degree c_i is divisible by π^(h_i(b_i−c_i)); each node differs from 1 by a multiple of π^h_i. Thus K itself is the monomial ideal of weight at least k, assigning π weight one and t_i weight h_i.
+
+Modulo π^k the group algebra is an actual truncated polynomial ring in t_i of degrees p^(a_i): every intermediate binomial coefficient in (1+t_i)^(p^(a_i))−1 is divisible by p, and v_π(p)=p^(A−1)(p−1)≥p. Products therefore only add exponents or vanish; no carry can produce a smaller monomial. To build t^b as a product of r hidden terms, distribute its tokens into r bins, providing missing weight from powers of π. Every t_i with a_i<A is a token of weight at least p≥k, so one token fills a bin and it is optimal to put large tokens in separate bins. All other tokens have weight one and can fill the remaining k·max(0,r−L(b)) spaces one at a time. The exact missing weight is the expression above before clipping at k, proving sufficiency and necessity. Taking b maximal gives the stated last nonzero power. The distinction from rational p^k precision is essential; p uniformizer levels need not reach even two rational digits.
