@@ -1,6 +1,6 @@
 # The exact worst-case zero padding at every guarded tape width
 
-[Euler's zero-only continuation](./euler_gilbreath_zero_padding_optimal_spike_summary_20261212.md) proves lossless decoding by n padding steps and finds sharp families on both sides. The remaining odd widths all admit a common construction. The exact least worst-case maximum padding is
+[Euler's zero-only continuation](./euler_gilbreath_zero_padding_lossless_tape_20261212.md) proves lossless decoding by n padding steps and finds sharp families on both sides. The remaining odd widths all admit a common construction. The exact least worst-case maximum padding is
 ```
 n=1,2: 0
 n=3: 3
@@ -58,3 +58,31 @@ if(Array.from({length:16},(_,j)=>minPad(j+1)).join()!=='0,0,3,2,4,6,7,7,8,10,11,
 ```
 
 This is the same issue as in the [Zeckendorf signed block seam](./kaczynski_zeckendorf_fibonacci_correlation_lucas_seams_20261212.md): one terminal mark can be replicated on all compatible blocks, but only after retaining the block-start parity. The [balanced carry factorization](./kaczynski_gilbreath_height_five_pascal_sixteen_state_seam_20261212.md) and [literal machine readout](https://github.com/eliottcassidy2000/math/commit/7f6987db0cc31f79d603cfa58488a23d3e5c4b75) offer separate ways to interpret the same finite control.
+
+## Exact number of distinct reports at the penultimate depth
+
+Any ambiguity at padding n−1 has size exactly two, the pair b,b XOR delta. Thus the number of reports is F_(n+2) minus the number of such invisible pairs. For **even n** the count has a closed formula. All D sites are odd and independent. The common outside word can place ones on any independent set of the path obtained by deleting D and its neighbors. If the remaining intervals have lengths a_i, these choices number prod F_(a_i+2). For every common outside choice the restriction of P to D is unit lower triangular, so the outputs on D can be given arbitrary values. Exactly binom(|D|,|D|/2) choices have balanced weight if |D| is even, and none if it is odd. Divide by two for unordered pairs. For example at n=18 there are 105 invisible pairs.
+
+For **odd n** fix a legal common outside word, avoiding neighbors of D, and use the all-odd basis orientation on the D intervals. Let w_h be its output weight on interval I_h, including the common word. Flipping the entire input interval I_(h') acts on the output interval I_h by complementing it iff h' is a bit-submask of h. The even-start/odd-terminal calculation gives the same indicator on terminal rows too: (h'+1) is a submask of (h+1) iff h' is a submask of h. This block matrix is unit lower triangular, so arbitrary output interval flips are independently selectable. The exact even-weight count for this outside word is one half the coefficient of T^(|D|/2) in prod_h(T^w_h+T^(L−w_h)). Sum over the legal common outside words. In particular the balanced low-pattern witness in the proof supplies a whole full Boolean cube of invisible pairs, not just one pair.
+
+At width 27 there are exactly 13,205 invisible pairs and 501,024 distinct penultimate reports. Here is an independent finite check of that count, directly on the four measured positions D, never storing an entire tape:
+```js
+const n=27,J=Array.from({length:n},(_,i)=>i).filter(i=>((n-1-i)&(n-1))===0);
+const D=new Set(J),col=i=>J.reduce((s,j,k)=>s|(((i&j)===i?1:0)<<k),0);
+let B=new Map([[0,1]]);
+for(let i=0;i<n;i++){
+ const C=new Map;
+ for(const [u,w] of B)for(let b=0;b<=1;b++){
+  const old=u&1;
+  if(b&&old)continue;
+  if(b&&!D.has(i)&&(D.has(i-1)||D.has(i+1)))continue;
+  if(i&&D.has(i)&&D.has(i-1)&&old===b)continue;
+  const v=(((u>>1)^(b?col(i):0))<<1)|b;
+  C.set(v,(C.get(v)??0)+w);
+ }
+ B=C;
+}
+const wt=x=>x.toString(2).replace(/0/g,'').length;
+if([...B].reduce((s,[u,w])=>s+(2*wt(u>>1)===J.length?w:0),0)!==26410)
+ throw Error('penultimate collision count');
+```
