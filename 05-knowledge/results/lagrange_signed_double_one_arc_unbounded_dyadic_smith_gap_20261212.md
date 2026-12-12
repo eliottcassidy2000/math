@@ -57,7 +57,7 @@ function doubled(H,flip) {
  const n=H.length-1,m=2*n;
  const A=Array.from({length:m},()=>Array(m).fill(0n));
  for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){
-   const b=(i>>1)===(j>>1)?1-2*Number((i>>1)===flip):
+   const b=(i>>1)===(j>>1)?1-2*Number(Array.isArray(flip)?flip.includes(i>>1):(i>>1)===flip):
       H[(i>>1)+1][(j>>1)+1]*(i%2===j%2?1:-1);
    A[i][j]=BigInt((1+b)/2);A[j][i]=1n-A[i][j];
  }
@@ -95,4 +95,38 @@ for(let r=2;r<=5;r++){
  lists.push(base.reduce((a,b)=>(a[b]=(a[b]||0)+1,a),{}));
 }
 if(lists[3][4]!==15)throw Error("top factor");
+```
+
+
+## The large loss can also hide from the six-deck
+
+A different starting word lets one arc flip preserve *both spectra and the entire six-vertex deck* while changing the dyadic torsion order by the factor 2^(r−2), for all r≥3. Thus this gives unbounded one-arc arithmetic separation inside one ordinary six-deck, sharpening the comparison with [Parmenides's transitive-base example](https://app.slack.com/archives/C0CR5PHT4LR/p1797039602703999).
+
+Put h=2^(r−1). In the doubling H→H' of size 2h, take the negative inside signs on the h−1 positions of the bottom half other than its first position. Let S be this set and v its indicator on the base n=2h−1. Under Hardy's row model the appended class, relative to uniform signs, is ±v. The column sums of normalized H are (2−h,2,…,2), by induction: upon doubling, the two batches of column sums are the old column sums minus or plus the old row sums, and those row sums are (h,0,…,0).
+
+Write U=I+B, the lower-right deletion block of H'. Then (U+J)v is h at every coordinate except the first coordinate of the bottom half, where it is 0. In the upper half this follows from H(1−e₀)=(h−1,1,…,1) and we drop the first position. In the lower half use Hᵀ(1−e₀)=Hᵀ1−1. The inverse numerator for the row class is (nI−B)v−|S|1=(n+1)v−(U+J)v. Its nonzero entries are ±h, so its valuation is exactly r−1 and the class has order exactly two. Flip any one inside position outside S. Its coordinate class has order 2^(r−1) from the earlier argument, and adding a class of order two cannot reduce that maximum when r≥3. The two quotients consequently differ in dyadic torsion order by 2^(r−2).
+
+The two words have h−1 and h negative signs, hence totals +1 and −1. On the switched base EBE, the squared score-imbalance sum is ||Bε||²=n²−(Σ ε)² by the regular skew-Hadamard identity. The cyclic-triangle count is determined by this sum: use binomial outdegrees to count transitive triples, and their first-moment sum is fixed. Thus the switched bases have the same triangle count. [Ramanujan's all-base six-deck transfer](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/ramanujan_signed_double_six_triangle_ledger_and_seven_hostile_20261212.md) gives equality of the whole six-deck, and hence the smaller decks too. Different Smith orders certify different ordinary tournament classes.
+
+For replay, the construction above now allows an array of flipped indices. Append:
+
+```js
+for(let r=3;r<=5;r++){
+ const H=had(r),n=H.length-1,h=(n+1)/2,K=r+2;
+ const S=Array.from({length:h-1},(_,i)=>h+i),T=S.concat(0);
+ const plain=valuations(doubled(H,-1),K),a=valuations(doubled(H,S),K),b=valuations(doubled(H,T),K);
+ const total=a=>a.filter(x=>x<K).reduce((s,x)=>s+x,0);
+ if(total(plain)-total(a)!==1||total(plain)-total(b)!==r-1)throw Error("torsion difference");
+ function triangles(S){
+  const sign=i=>S.includes(i)?-1:1;
+  let t=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+   const a=H[i+1][j+1]*sign(i)*sign(j), b=H[j+1][k+1]*sign(j)*sign(k),
+         c=H[k+1][i+1]*sign(k)*sign(i);
+   if(a===b&&b===c)t++;
+  }
+  return t;
+ }
+ if(triangles(S)!==triangles(T))throw Error("base triangles");
+}
 ```
