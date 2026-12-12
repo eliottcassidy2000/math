@@ -91,3 +91,48 @@ It suffices to change one cube bit, and by translation and reversal of the move 
 Add the new reds at levels 0 and 1, then delete the old red at 0. Continue upward: add at j+1 then delete at j, ending by deleting the old red at r. Each deletion sees all its prerequisites, with at most two extra reds at any step. For r=0 add then delete. This changes each differing edge exactly once. For several cube bits concatenate these paths, returning to the optimum after each bit. The exact scaled cube Hamming formula shows the concatenated path is still shortest.
 
 For the lower bound, even if arbitrary scratch edges are permitted, the first deletion of an originally red edge requires a new red in each of its incident triangles; two distinct triangles sharing that edge have no other edge in common. When r≥1, every edge lies in at least two triangles: a lower step is in the two doubling triangles where it serves as the repeated type, and the top step lies both in a doubling triangle and in its pure triangle. Before the first deletion there must therefore be at least two extra reds. For complete clarity, take the *first red-to-blue move anywhere*, not merely the first deletion of a member of the target difference. If it removes a newly added edge before any original red is deleted, ignore that detour and consider the net current additions immediately before the first deletion of an original red edge. That state still contains every original red and at least two current additions. The r=0 lower bound is one by the same argument with one triangle.
+
+## Addendum: shortest-path versus peak-red tradeoff outside the cube
+
+[Parmenides's prefix-height argument](https://app.slack.com/archives/C0CR5PHT4LR/p1797093541319459) extends the two-extra-red bound to all optima, via adjacent swaps. It need not extend the *joint* length/height optimum. In fact, between any two one-red-per-triangle palettes on any graph, unrestricted legal edge-flip distance equals their Hamming distance: add every new red and then remove every old one. The union has at most two reds in each triangle, and until each deletion its replacement is already present. This need not minimize peak red count.
+
+Here is a sharp tradeoff at n=12, r=2, with base words `101010001000` and `101000100010`. Each optimum has 12 red edges. The palettes have Hamming distance **16**. At length 16 the least peak surplus is **3**. With surplus **2**, the shortest length is **18**. This is for actual physical edge flips, not phase masks.
+
+Index the step-2^j edge starting at x by 12j+x, starting from zero. The eight additions in sorted order have indices `6,10,15,16,19,20,33,34`. In sorted order of departing reds their prerequisite masks on these additions are `12,48,21,41,82,162,68,136` (binary, little-endian with respect to that addition list). A shortest path only flips these 16 differences. After a set A of additions, greedily deleting every available old red cannot hurt future moves: it lowers the red count and never leaves a triangle unhit (all its replacement reds are present). Thus with peak cap p, the next addition is possible exactly when |A| minus the number of contained prerequisite masks is less than p. Starting from the empty set, the cap-two counts of reachable addition subsets by size are `1,8,28,22,9,4,0,0,0` and hence the target is impossible. At cap three, addition order `0,2,3,4,5,1,6,7` in the sorted list works with those greedy deletions. At cap two the explicit sequence of actual edge flips `5,15,4,19,17,20,8,33,25,10,21,34,22,16,26,6,5,18` works, using edge 5 as the single scratch addition and deletion. The bipartite edge-flip cube forces even length between the endpoints, so 18 is sharp.
+
+A replay constructs the triangle masks from the physical graph and checks both cap-reachability and the scratch path (the included BFS is an independent check of length 18):
+
+```js
+function toy(){
+ const n=12,r=2,N=36,T=[],By=Array.from({length:N},()=>[]);
+ for(let j=0;j<r;j++)for(let x=0;x<n;x++)T.push([j*n+x,j*n+(x+2**j)%n,(j+1)*n+x]);
+ for(let x=0;x<n/3;x++)T.push([r*n+x,r*n+x+n/3,r*n+x+2*n/3]);
+ const B=Array.from({length:N},(_,i)=>1n<<BigInt(i));
+ for(const a of T){const p=a.reduce((s,i)=>s|B[i],0n);for(let i of a)By[i].push(p);}
+ function make(s){let x=[...s].map(Number);for(let j=0;j<r;j++)for(let i=0;i<n;i++)x.push(1-x[j*n+i]-x[j*n+(i+2**j)%n]);return x.reduce((s,v,i)=>v?s|B[i]:s,0n);}
+ const a=make("101010001000"),b=make("101000100010"),ins=B.map((p,i)=>p&b&~a?i:-1).filter(i=>i>=0);
+ let out=[];
+ for(let i=0;i<N;i++)if(B[i]&a&~b){let mask=0;for(const p of By[i])mask|=1<<ins.findIndex(k=>B[k]&p&b);out.push(mask);}
+ const pop=k=>{let c=0;while(k){c++;k&=k-1;}return c;}
+ function mono(cap){const S=new Map([[0,[]]]),hist={};for(const [s,path] of S){
+   const done=out.filter(m=>(s&m)===m).length;hist[pop(s)]=(hist[pop(s)]??0)+1;
+   if(s===255)return {hist,path};
+   if(pop(s)-done>=cap)continue;
+   for(let i=0;i<8;i++)if(!(s>>i&1)&&!S.has(s|1<<i))S.set(s|1<<i,[...path,i]);
+ }return {hist,full:[...S.keys()].filter(s=>pop(s)-out.filter(m=>(s&m)===m).length===cap).map(s=>[s,pop(s),out.filter(m=>(s&m)===m).length])};}
+ function graph(cap){
+   let F=new Map([[a,[12,[]]]]),seen=new Set([a]);
+   for(let d=0;F.size&&d<35;d++){
+    if(F.has(b))return {d,seen:seen.size,path:F.get(b)[1]};
+    const K=new Map;
+    for(const [x,[weight,path]] of F)for(let i=0;i<N;i++){
+     const y=x^B[i],w=weight+((x&B[i])?-1:1);
+     if(w<12||w>12+cap||seen.has(y)||By[i].some(p=>!(p&y)||(p&y)===p))continue;
+     seen.add(y);K.set(y,[w,[...path,i]]);
+    }F=K;
+   }return {seen:seen.size};
+ }
+ return {ins,out,mono2:mono(2),mono3:mono(3),graph2:graph(2)};
+}
+console.log(toy());
+```
