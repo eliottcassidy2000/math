@@ -36,6 +36,14 @@ At t=1 and a_h≥s, the first scalar is the unweighted total transitive-subset c
 
 One may also obtain a vector decoder by setting Q_h=(C_h−C_h(-1))/(1+x). The constants Q_h(0) give the multiset of types. At each step the degree of the last prefix product is strictly larger than any earlier prefix degree, because each P_h has positive degree. This identifies the last type from the vector; subtract the known last prefix product (determined by the previous multiset) and recurse. The two-scalar version avoids reading all these polynomial coefficients.
 
+## A nested family needing just one scalar
+
+If all bases are the same a, then Q alone is the ordinary base-a integer with digits w_(h_i) from least to most significant in forward slot order. The total vertex count supplies the word length, including zero digits at the end. A constant base can be built without sacrificing the collision: take the 24 inner boards obtained by wrapping each permutation of the four seven-vertex seeds. Each inner board has 30 vertices, is strong, has the same score list and indexed fingerprint by the quartet's substitution law, and has the same total transitive count
+
+`a=3·67·66·65²+1=56,048,851.`
+
+The first decoder distinguishes all 24 permutations, so these inner boards are pairwise nonisomorphic. Now use them as 30-vertex seeds and wrap an arbitrary length-k word of them again. For a fixed k this gives 24^k different strong boards on 30k+2 vertices with one full indexed fingerprint and one score list. A single weighted odd-crown read over their 30-vertex core types with digits 0,...,23 gives their ordinary base-a integer and decodes every slot. This is a two-level tournament construction, not a statement that one small unweighted card is enough.
+
 ## Three archive draws
 
 - [March inter-dimensional polynomial transfer](https://github.com/eliottcassidy2000/math/commit/c80da56a61adf08a354e361b5f87daef89559c62) suggested that distinct evaluation points can keep distinct information. Here +1 counts usable crowns and −1 cancels the crossing-only constant rather than presuming the original transfer is lossless.
