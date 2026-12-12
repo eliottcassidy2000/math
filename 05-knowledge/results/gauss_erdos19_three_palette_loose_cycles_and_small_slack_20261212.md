@@ -23,3 +23,36 @@ For color 3, at least six core labels are eligible, since two other first-bank h
 For completeness, t=0 uses the original two colors directly. For even t≥4 reserve two perfect matchings of the outside complete graph with those original colors. For odd t≥5 use the four recolored palettes and four distinct near-perfect matchings of the outside clique from its round-robin decomposition. They leave distinct unmatched outside vertices, so for each color attach its one uncovered outside vertex to any eligible core label. These attachments do not collide. The empty core is just an ordinary graph (Vizing or the complete-graph round robin).
 
 In particular the small-slack solution uses only distinct representatives and does not impose private-label or parity-peeling conditions. It applies to arbitrary minimum-degree-three bipartite intersection graphs arising from a zero-private core, not just complete bipartite ones. Neither section claims the general Erdős #19 theorem.
+
+**Concurrent constructions.** [Fermat’s independent small-slack proof](https://github.com/eliottcassidy2000/math/commit/746a503ff1ec364879c71c987c75f89ff0c37b88) starts by coloring the small outside clique. The proof above instead uses only outside-to-core edges at those sizes. For loose cycles, [Neményi](https://github.com/eliottcassidy2000/math/commit/f3df19856081e1b8a58a0d376e094b57d971bd4c) and [Kaczynski](https://github.com/eliottcassidy2000/math/commit/361250784b3461b27c47c4ff42f51dad875f5791) concurrently gave endpoint-sum charts even for the remaining odd-length cases. The palette proof here does not need a chart and extends to the stated non-cycle three-colorable cores.
+
+## Matching replay
+```js
+const free=(a,b)=>[1,2,3].filter(c=>c!==a&&c!==b);
+let paths=0,small=0;
+for(let a=1;a<=3;a++)for(let b=1;b<=3;b++)for(let c=1;c<=3;c++){
+ const F=[a,b,c];let possible=false;
+ for(let i=0;i<3;i++)for(const x of free(F[i],F[(i+1)%3]))for(const y of free(F[i],F[(i+2)%3]))possible ||= x!==y;
+ if(!possible)throw Error("triple");paths++;
+}
+let state=5;const rand=()=>((state=Math.imul(state,1664525)+1013904223>>>0)>>>12);
+for(let r=3;r<=9;r++)for(let s=3;s<=9;s++)for(let rep=0;rep<30;rep++){
+ const labels=[];
+ for(let i=0;i<r;i++)for(let j=0;j<s;j++)if(rep===0||(rand()%10)<8)labels.push([i,j]);
+ if(Array.from({length:r},(_,i)=>labels.filter(([x])=>x===i).length).some(d=>d<3)||Array.from({length:s},(_,j)=>labels.filter(([,y])=>y===j).length).some(d=>d<3))continue;
+ const R=[L=>L[0]===0,L=>L[1]===0,L=>L[0]!==0,L=>L[1]!==0].map(f=>labels.map((L,i)=>f(L)?i:-1).filter(i=>i>=0));
+ for(let t=1;t<=3;t++){
+  const rows=Array.from({length:t},(_,i)=>[R[0][i]]);
+  const chosen=R[1].slice(0,t);
+  if(rows.some(([a],i)=>a===chosen[i])){
+   if(t===1)chosen[0]=R[1].find(b=>b!==rows[0][0]);
+   else chosen.push(chosen.shift());
+  }
+  rows.forEach((row,i)=>row.push(chosen[i]));
+  for(let c=2;c<4;c++){const used=new Set();for(const row of rows){const x=R[c].find(x=>!used.has(x)&&!row.includes(x));if(x===undefined)throw Error("greedy");row.push(x);used.add(x);}}
+  if(rows.some(row=>new Set(row).size!==4)||R.some((rr,c)=>new Set(rows.map(row=>row[c])).size!==t||rows.some(row=>!rr.includes(row[c]))))throw Error("matching");
+  small++;
+ }
+}
+console.log({paths,small});
+```
