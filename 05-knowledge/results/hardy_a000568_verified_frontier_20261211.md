@@ -325,3 +325,6 @@ The [random sorted-score benchmark and actual 5,000-row census](hardy_rule30_sor
 
 ### Signed wedge: native precision-75 census completed
 - Trimmed order 67,644, exact nonzero multiplicities through valuation 10: `72,71,70,211,348,757,1426,2879,5608,11113,21822`; residual 23,267 at modulus 1. Verified all eleven stages and resumed the last three from the modulus-8 checkpoint. This is a finite bridge value, not an extrapolation of the k≥82 law.
+
+### Smaller parity motif: twin columns recover the radial Fourier profile
+- [Proof and replay](https://github.com/eliottcassidy2000/math/blob/3a19840ae1986af5a10ae224641ec276223b4c8c/05-knowledge/results/hardy_tournament_parity_cut_twin_spectrum_20261212.md): with only the bipartition marked, T₀,…,T_d determine all Hamming pair distances and squared Walsh energy totals by degree. Full parity first changes a motif at d+2 vertices, not the restricted simple-alternating threshold 4 ceil(d/2). Rule 30 cube / doubled parity-half: five-vertex counts 48/80. Sign needs one left point mark on each biased axis in the mark-only model. No claim about a seed orbit or a tournament with its cut forgotten.
