@@ -95,3 +95,48 @@ for(let i=0;i<G.length;i++){
 }
 console.log("108 ordered pairs; 54 plane switches; shell sizes "+target);
 ```
+
+
+## A000568-style count with affine structure retained
+
+Now forget the coordinate names up to AGL(2,3), but retain the affine incidence and the direction of each selected switch. There are exactly **41,700,018,968,064 selector orbits**. This is a structured analog of unlabelled tournament enumeration: quotient by the affine relabelings, not by all permutations of the 12 lines, and use only the nonparallel pairs.
+
+For a relabeling, follow each orbit of unordered intersecting pairs. If its return swaps the two lines, no orientation of that pair orbit is fixed. Otherwise the entire orbit has two fixed orientation choices. Of the 432 affine maps, 270 reverse at least one pair orbit on return. The others contribute as follows:
+
+| Affine order | Nonzero fixed-set multiplicities | Obstructed maps |
+|--:|:--|--:|
+| 1 | 1 × 2^54 | 0 |
+| 2 | 9 × 2^30 | 36 |
+| 3 | 80 × 2^18 | 0 |
+| 4 | none | 54 |
+| 6 | 72 × 2^10 | 72 |
+| 8 | none | 108 |
+
+Burnside's average gives the stated integer. This signed pair-orbit calculation is the same mechanism as the project's earlier [projective Frobenius tournament defect law](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/cauchy_tournament_dictionary_projective_frobenius_defect_20261211.md), here applied to a subset of edges rather than the complete graph. The six-triangle realization of each nonparallel flip connects it to [Heraclitus's exchange threshold](https://github.com/eliottcassidy2000/math/commit/07cf209aedc2948f792c57adda049ae548216329).
+
+```js
+const f=x=>(x%3+3)%3;
+const points=Array.from({length:9},(_,i)=>[Math.floor(i/3),i%3]);
+const forms=[[1,0],[0,1],[1,1],[2,1]];
+const lines=forms.flatMap(([a,b])=>[0,1,2].map(r=>points.reduce((M,[x,y],i)=>f(a*x+b*y)===r?M|1<<i:M,0)));
+const idx=new Map(lines.map((m,i)=>[m,i]));
+const edges=[];for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)if(lines[i]&lines[j])edges.push([i,j]);
+const ids=new Map(edges.map(([i,j],k)=>[12*i+j,k]));
+const by={};const hist={};let sum=0n, total=0, count=0;
+for(const u of points)for(const v of points)if(f(u[0]*v[1]-v[0]*u[1]))for(const t of points){
+ const P=points.map(([x,y])=>3*f(u[0]*x+v[0]*y+t[0])+f(u[1]*x+v[1]*y+t[1]));
+ const Q=lines.map(m=>idx.get(P.reduce((z,q,i)=>m>>i&1?z|1<<q:z,0)));
+ const T=edges.map(([i,j])=>[ids.get(12*Math.min(Q[i],Q[j])+Math.max(Q[i],Q[j])), +(Q[i]>Q[j])]);
+ let seen=new Set(),cycles=0,bad=false;
+ for(let i=0;i<54;i++)if(!seen.has(i)){
+  let s=0,k=i;do{seen.add(k);s^=T[k][1];k=T[k][0];}while(k!==i);
+  cycles++;if(s)bad=true;
+ }
+ let nn=1,w=P[0];let dis=points.map((_,i)=>P[i]);while(dis.some((x,j)=>x!==j)){dis=dis.map(x=>P[x]);nn++;}
+const k=bad?"obstructed":cycles;(by[nn]??={})[k]=((by[nn]??={})[k]||0)+1;hist[k]=(hist[k]||0)+1;total++;
+ if(!bad){sum+=1n<<BigInt(cycles);count++;}
+}
+if(total!==432||sum%432n)throw Error("Burnside");
+if(String(sum/432n)!=="41700018968064")throw Error("orbit count");
+console.log(by,String(sum/432n));
+```
