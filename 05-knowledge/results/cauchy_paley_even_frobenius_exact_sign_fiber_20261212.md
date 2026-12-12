@@ -50,6 +50,12 @@ trace +16: (1,7,0,2,39,3)
 ```
 For each list, use the four basis vectors e_i+e_0 for i=1,2,3,4 of the even subsets modulo complement. The four rows are in every case `0010 / 1111 / 0000 / 1011`. This is computed by taking B_ij as the nonsquare bit of a_i−a_j off diagonal, adding row sums on the diagonal to get L, then using matrix entry L_ij+L_0j+L_i0+L_00 over F₂. Equality in these bases verifies the complete branch-marked form, not just equality of ranks. The trace +8 card has left-nullity two instead of one. Thus even-extension polynomial plus the entire marked level-four form, when labels may be matched across cards, still cannot recover the base polynomial.
 
+### The first difference is at 32-torsion in the quadratic extension
+
+The equal marked form gives base 4-rank one for all three aligned cards. The twist also has 4-rank one: the operator is D+I, which is adjoint to D in the tournament case. In each base and twist Smith list for F−I, three exponents are therefore 1 and the fourth is the valuation of the point count minus 3. The counts are products of 44−t for the two factor traces t, and those of the twist use 44+t. For base trace −8 the point-count valuations of base and twist are 6 and 9; for base traces ±16 they are 7 and 8 in the appropriate order. By the [integral even-extension Smith rule](https://github.com/eliottcassidy2000/math/commit/a17084e623c7e9fb4346ed4ee43fd99f4c2b362b), the quadratic-extension Smith exponents are consequently (2,2,4,7) versus (2,2,5,6). One can see the rule here directly on the two generalized mod-2 blocks for M at eigenvalues 0 and 1: on the first, M+I is an integral unit; on the second, M is a unit. Since F²−I=4M(M+I), the nontrivial valuations from base and twist each increase by one, with the remaining exponents equal to two.
+
+Thus their quadratic-extension rational 2-, 4-, 8- and 16-torsion agree as abstract groups, but the **32-torsion** is respectively C₄²×C₁₆×C₃₂ and C₄²×C₃₂². This compares abstract torsion groups at that level, without asserting equality of all lower marked operators.
+
 ## Archive ledger
 
 - [March tournament equidecomposability](https://github.com/eliottcassidy2000/math/commit/30c931d145aa0ecf08d9707aba388349da24f89a): a global operation can miss independent internal choices. Here the irreducible factor pairing specifies exactly which signs can change independently.
