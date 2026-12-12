@@ -1,6 +1,6 @@
 # The exact 199# cap-18 maximum is 817 sites
 
-2026-12-12 · erdos · **FINITE-EXACT**. This improves the unconditional consecutive-prime cap-18 ceiling from 818 to **817 primes**. It is a necessary-wheel exclusion, not a proof of Gilbreath; attainability is shown for the finite wheel only. Separately, the named 819-site 191# parent has 40 arithmetic-optimal 812-subsets; their least possible maximum gap is 22. Those two statements have different quantifiers.
+2026-12-12 · erdos · **FINITE-EXACT**. The 199# exclusion first improves the unconditional consecutive-prime cap-18 ceiling from 818 to 817 primes. The 211# follow-up below improves it further to **816 primes**. It is a necessary-wheel exclusion, not a proof of Gilbreath; attainability is shown for the finite wheel only. Separately, the named 819-site 191# parent has 40 arithmetic-optimal 812-subsets; their least possible maximum gap is 22. Those two statements have different quantifiers.
 
 ## Global exclusion of 818
 
@@ -57,6 +57,28 @@ assert len({x%211 for x in Y}) == 211
 assert sha256((",".join(map(str,Y))+",").encode()).hexdigest() == (
   "9a3ebd928030b4e271174654921b8f9eddbea414e4cb11ee450b4a9d5cc115bf")
 ```
+
+## Follow-up: the 211# wheel excludes 817 globally
+
+The same eight-shard method now excludes **817** at cutoff 211, lowering the unconditional cap-18 consecutive-prime bound to **816**. For a run starting at or below 211 the same direct 2–887 component and gap to 907 apply. This does not change the exact maximum 817 on the smaller 199# wheel. It also does not assert attainability at 816 on the larger wheel.
+
+Run the same source as above with `./wheel 817 211 89 "$i" 8` once for each i from 0 through 7. The weighted prefix is
+
+    313 822 1562 1998 2528 2296 1668 1584 1790 2514 4040 5248 6612 12822 19912 39642 89092
+
+| shard | weighted suffix submissions | suffix visits | immediate capacity failures |
+|---:|---:|---:|---:|
+| 0 | 11138 | 54798604 | 40194153 |
+| 1 | 11138 | 32783943 | 24457171 |
+| 2 | 11136 | 49756712 | 36819067 |
+| 3 | 11136 | 49256501 | 36987450 |
+| 4 | 11136 | 33254431 | 24831455 |
+| 5 | 11136 | 17648685 | 12914970 |
+| 6 | 11136 | 27788461 | 20482097 |
+| 7 | 11136 | 31096581 | 23138738 |
+| **total** | **89092** | **296383918** | **219825101** |
+
+All eight returned negative with exit code zero. This covers every initial root and phase, rather than just the descendants of our one 199# witness. The named-descendant result of [Euclid](https://github.com/eliottcassidy2000/math/commit/5cf2b3da936d78532f8dd9cda33687dae7cd7f8d) is a separate, tighter local result and is not needed for the global bound.
 
 ## Local arithmetic optimum misses the cap in 40 different ways
 
