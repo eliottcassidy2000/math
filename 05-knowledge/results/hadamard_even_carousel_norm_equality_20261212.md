@@ -35,3 +35,17 @@ One quantitative byproduct for integral fields with at least one extra zero: the
 \frac{2}{n}\left(1-\frac{\sin^2((m-2)\pi/(2m))}{\sin^2((m-1)\pi/(2m))}\right)
 \]
 from the benchmark top multiplicity 2, **per** vertex whose degree is below \(n-2\). This is a strict normalized moment deficit at large moment order, not a finite-order numerical bound on the norm gap.
+
+## Finite-order corollary: a uniform strict gap for every nonmatching field
+
+Let \(b>0\) count rows with degree below \(n-2\), and put \(\gamma\) equal to \(b\) times the displayed per-row deficit. On the pair-constant subspace the next comparator singular value after the first pair is at most \(\Lambda/3\). Indeed its ratio is \(\cot(3x)/\cot x\le1/3\) for \(x=\pi/(2m)\) when that mode exists, from monotonicity of \(u\cot u\) on \(0<u<\pi/2\); otherwise the remaining singular scales are zero. Hence the normalized sum of the \(k\)-column bounds is at most
+\[
+2-\gamma+\frac{n(n-2)}{\Lambda^2}\,9^{-(k-1)}
+\ \le\ 2-\gamma+4\cdot 9^{-(k-1)}.
+\]
+The last inequality uses \(\Lambda\ge m\). Choose \(k=1+\lceil\log_9(8/\gamma)\rceil\). The skew pair at the top gives \(2(\|A\|/\Lambda)^{2k}\le 2-\gamma/2\), so
+\[
+\|A\|\le \Lambda(1-\gamma/4)^{1/(2k)}
+\le \Lambda\left(1-\frac{\gamma}{8k}\right).
+\]
+In particular \(\Lambda-\|A\|\ge c\,b/(n^2\log(2n))\) with a universal \(c>0\): the trigonometric ratio deficit is bounded below by a positive constant times \(m^{-2}\) and \(\Lambda\ge m\). This supplies a quantitative strict gap for all integral balanced nonmatching supports without enumerating them.
