@@ -47,3 +47,19 @@ for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){
 if(checked!==7875)throw Error("pair census");
 ```
 The decoder uses the physical switch relation and the rank-seven retrieval, but no assigned lists of original actions or vertices. This distinguishes recovering counts from recovering the arrangement that generated those counts.
+
+## Exact walk intertwiner: the incidence uses one sign of each spectral pair
+
+This complements [Euler's incidence Gram and Smith read](https://app.slack.com/archives/C0CR5PHT4LR/p1797068300982949). Write W for switch adjacency, N for the state-by-old-edge incidence, and B for the old vertex-by-edge incidence. Then without a spectral fit,
+```text
+W N = 3N − 2N B^T B + 2J.
+```
+To see this, count how many of the ten switches from M contain a fixed edge f. If f lies in M, exactly one switch retains it. If it only touches the endpoints of M, none includes it: a switch either removes that endpoint or keeps it with its old matching partner. If both endpoints of f are outside M, there are exactly two switches containing it. Indeed each endpoint of f has four neighbors among U_M by saturated balance, in four different matched pairs because triangles are absent. The two sets of four forbidden pairs are disjoint: a common old neighbor would make a triangle, and contacts to opposite endpoints of a matched pair would make a quadrilateral through f. Thus eight switch labels forbid f and two admit it. The matrix of the 'both outside' event is J−N B^T B+N, since N B^T B counts the number of endpoints of f already present. This proves the intertwiner.
+
+On Euler's three nonconstant line-graph spaces of eigenvalues 7,2,−2 the map N therefore kills the first (as his Gram shows), sends the second into switch eigenvalue −5 and the third into +3. The column space is exactly the direct sum of these two signed spaces and the +10 constant space: dimensions 21+125+1=147. Thus the incidence does not simply remember an unsigned spectral radius; it picks one sign from each occurring pair. This also explains his polynomial Gram identity from the known spectrum and values 50 and 18 on the two retained spaces.
+
+The vertex-incidence matrix C=N B^T has an even simpler rule:
+```text
+W C = 6J − 5C.
+```
+At a vertex already used by the matching, exactly the switch retaining its matching edge preserves it. At an unused vertex, its four endpoint contacts forbid four matched-pair switches and the other six make it a new endpoint. Consequently each old vertex defines a 140-state class with internal switch degree one and external switch degree six. Centered vertex indicators live entirely in the −5 eigenspace, giving a concrete geometric explanation for that signed side of the spectrum. The reconstruction above does not require characterizing other binary vectors solving this equation.
