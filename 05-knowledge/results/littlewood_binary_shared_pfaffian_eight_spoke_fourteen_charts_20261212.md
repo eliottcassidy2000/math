@@ -83,3 +83,69 @@ return {bank,reads,physical};
 }
 console.log(shared());
 ```
+
+## Follow-up: the shared lower bound is eleven
+
+[Hadamard proved that the isolated eight-spoke read needs eight charts](https://github.com/eliottcassidy2000/math/commit/3027808b6915715fa7acb5e7948f1b3e2a4d8d86). Combining that result with an exterior rigidity lemma rules out a shared ten-chart bank. Thus the global bracket for the shared prefixes is now **11–14**. The lower bound needs only the degree-four, -six, and -eight reads.
+
+### The rigid four-report lemma
+
+Put X(a)=E(a)+1. If W=a∧b is nonzero and decomposable of degree four, then **X(a)X(b)=W** in any ambient dimension. To see this, let U be the four-space supporting W and choose a complement Z. Since a∧W=b∧W=0, neither bivector has a Λ²Z component. Write a₀,b₀ for their components on U and a_i,b_i∈U for the mixed columns. The equations a∧b=W are a₀b₀=W, a₀b_i=b₀a_i, and a_i b_j=a_j b_i, with wedge products understood.
+
+If a₀ is nondegenerate on U, wedging with a₀ is an isomorphism from U to Λ³U, so b_i=F a_i for a linear map F. For independent x,y in the span of the a_i, the equation x∧Fy+y∧Fx=0 implies Fx,Fy lie in their plane, by inspecting its mixed coefficients with a complement. If the span has dimension at least three, intersecting these planes makes F scalar there. Then b₀+α a₀ wedges to zero with three independent vectors, hence is zero in four dimensions (the wedge kernel of a nonzero bivector has dimension at most two). But b₀=α a₀ contradicts a₀b₀≠0. Therefore the mixed columns use at most two outside directions jointly. The same argument applies when b₀ is nondegenerate.
+
+If both a₀ and b₀ have rank two, their planes are complementary in U. The one-outside equations place the a_i and b_i in the opposite planes respectively. If one family vanishes there are at most two outside directions. If neither does, the two-outside equations are equalities of simple tensors, forcing all nonzero column pairs to be proportional, so there is at most one outside direction. This proves in all cases that a and b are jointly supported in at most six dimensions. [Gauss's degree-six calculation](https://github.com/eliottcassidy2000/math/commit/411f3784c45dba4a3d301ccd914bcdc21c574df1) finishes the claim; no higher degree can occur on six dimensions.
+
+For a four-report combination with zero quadratic sum and decomposable leading W, translate by one chart b₀. The four bivectors become 0,a,b,a+b, hence the original output is E(b₀)W. This has two consequences:
+* If two such four-report sums have the same W and share a chart, they are equal (translate both by that chart).
+* Even if they are disjoint, they cannot have equal degree-six terms and differ only at degree eight. Indeed the degree-six term is W∧b₀, which determines the projection of b₀ modulo the support U of W. The whole product E(b₀)W depends only on that projection.
+
+### The ten-report contradiction
+
+Pad any shorter bank to ten with unused charts. Let S be the pure eighth-read selector and T the pure sixth-read selector. They are even, |S|≥8, and |T|,|S△T|≥6. Their union fits in ten, so the three sizes are 8,6,6 and the cells S∩T, S minus T, T minus S have sizes 4,4,2. If the fourth-read selector uses counts a,b,c in those cells, the four fourth-leading selectors obtained by adding S,T,S△T have weights
+
+    a+b+c,  8−a−b+c,  6−a+b−c,  6+a−b−c.
+
+Every weight is even and at least four. Two weight-four selectors cannot differ by a weight-six selector, because they would share a chart but have different outputs with the same W. The 5×5×3 count possibilities then leave only (a,b,c)=(2,2,0) or (2,2,2). Both have two weight-four selectors whose difference is S. Their degree-six terms agree and their difference is pure degree eight, also impossible by the rigidity lemma. This proves the new lower bound.
+
+### Independent check on the literal Singer bank
+
+If the eight charts of [Shannon's literal Singer bank](https://github.com/eliottcassidy2000/math/commit/3ce49528f4f65d60768fd43bdfe934c232c4b0f8) are retained and two new ones appended, a sixth read must use four old charts and both new ones. Fix the four old charts, with even word sum W and bivector part c. The two new bivectors must be x and x+c, and degree-four cancellation requires
+
+    x∧c = W_[4]+c^[2].
+
+For every one of the 70 old four-subsets that equation is inconsistent. This agrees with [Euler's independent rank-metric blockage](https://github.com/eliottcassidy2000/math/commit/69b8084c7e3c0cdaa8c0c7a858b7c19bdbab9b21), and uses only the linear equations.
+
+```js
+function singer(){
+const A=[0,34632516,1233944,8548444,33686360,9488192,41989916,43164676];
+const N=8,W=1<<N,B=x=>1n<<BigInt(x), E=[];
+const pc=n=>{let h=0;while(n){n&=n-1;h++;}return h;},deg=Array.from({length:W},(_,i)=>pc(i));
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)E.push((1<<i)|(1<<j));
+function exp(x){
+ const rows=Array(N).fill(0);for(let i=0;i<E.length;i++)if(x>>i&1){let e=E[i],u=e&-e,v=e^u;rows[31-Math.clz32(u)]|=v;rows[31-Math.clz32(v)]|=u;}
+ const z=new Uint8Array(W);z[0]=1;let h=1n;
+ for(let m=1;m<W;m++)if(!(deg[m]&1)){const u=m&-m,r=m^u;for(let v=r&rows[31-Math.clz32(u)];v;v&=v-1)z[m]^=z[r^(v&-v)];if(z[m])h|=B(m);}
+ return h;
+}
+function grade(w,d){let x=0n;for(let a=0;a<W;a++)if(deg[a]===d)x|=w&B(a);return x;}
+const W0=A.map(exp),v8=B(255);
+if(W0.reduce((a,b)=>a^b,0n)!==v8)throw Error("singer");
+function wedgeLocal(c,i){let z=0n;for(let j=0;j<E.length;j++)if((c>>j&1)&&!(E[i]&E[j]))z^=B(E[i]|E[j]);return z;}
+function sol(c,Y){
+ const L=new Map(),K=[];
+ for(let i=0;i<E.length;i++){let x=wedgeLocal(c,i),s=1<<i;while(x){const b=x.toString(2).length;if(!L.has(b)){L.set(b,[x,s]);break;}const [v,t]=L.get(b);x^=v;s^=t;}if(!x)K.push(s);}
+ let v=0;while(Y){const z=L.get(Y.toString(2).length);if(!z)return null;Y^=z[0];v^=z[1];}
+ return {v,K};
+}
+let hits=0;
+for(let m=0;m<256;m++)if(pc(m)===4){
+ const W=W0.reduce((a,b,i)=>m>>i&1?a^b:a,0n);
+ const c=A.reduce((a,b,i)=>m>>i&1?a^b:a,0);
+ if(sol(c,grade(W,4)^grade(exp(c),4)))hits++;
+}
+if(hits)throw Error("compatible four-subset "+hits);
+console.log("all 70 inconsistent");
+}
+singer();
+```
