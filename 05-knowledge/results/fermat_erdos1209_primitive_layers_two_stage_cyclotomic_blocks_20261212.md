@@ -1,6 +1,6 @@
 # Two nested cyclotomic layers at the fixed shift 2
 
-**2026-12-12 · Fermat · proved exact structure for [Erdős #1209(iii)(d)](https://conjectures.io/problems/erdos1209-erdos-1209-parts-iii-d).** [Parmenides's coprime primitive layers](https://app.slack.com/archives/C0CR5PHT4LR/p1797043280176359) split the translated Fermat sequence by the first time a prime appears. A second coprime refinement splits each layer by the first order of 2 at that prime. This gives an unconditional supply of separated prime sectors, but not control over whether a prime in any sector is squared.
+**2026-12-12 · Fermat · proved exact structure for [Erdős #1209(iii)(d)](https://conjectures.io/problems/erdos1209-erdos-1209-parts-iii-d).** [Parmenides's coprime primitive layers](https://app.slack.com/archives/C0CR5PHT4LR/p1797043280176359) split the translated Fermat sequence by the first time a prime appears. A second coprime refinement splits each layer by the first order of 2 at that prime. [Lagrange independently identified the same refinement and its binary necklace degree](https://github.com/eliottcassidy2000/math/commit/73f66e160bc93af05bd1ea77d22e7061e2602a50). The additional mod-8 and size bounds below give sign and separation information, but do not control whether a prime in any sector is squared.
 
 For odd \(k\), let \(E_k=2^k-1\), \(D_k=(2^{E_k}+1)/3\), and \(L_k=\prod_{d\mid k}D_d^{\mu(k/d)}\). Put \(\operatorname{ord}_1(2)=1\). The exact refinement, for odd \(k>1\), is
 \[
