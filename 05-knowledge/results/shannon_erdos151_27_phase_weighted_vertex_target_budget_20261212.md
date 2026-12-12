@@ -1,8 +1,8 @@
 # The weighted price of a triangle-free 27-phase vertex target
 
-On the connected 81-vertex ternary board, a triangle-free target which decides red using only the two additive vertex labels, at 27 phases, needs **at least 231 physical red edges**. [Euclid's 234-edge witness](https://github.com/eliottcassidy2000/math/blob/c9d24d7f25a7057025fd05b577b76bef02575ddc/05-knowledge/results/euclid_erdos151_ternary_27_phase_quotient_kernel_census_20261212.md) leaves two eligible weights, 231 or 234. This is for targets without a deletion mask. The unrestricted physical minimum is separate, in 222–225.
+On the connected 81-vertex ternary board, a triangle-free target which decides red using only the two additive vertex labels, at 27 phases, has exact minimum **234 physical red edges**. [Euclid's 234-edge witness](https://github.com/eliottcassidy2000/math/blob/c9d24d7f25a7057025fd05b577b76bef02575ddc/05-knowledge/results/euclid_erdos151_ternary_27_phase_quotient_kernel_census_20261212.md) supplies the upper bound for both feasible kernel types. This is for targets without a deletion mask. The unrestricted physical minimum is separate, in 222–225.
 
-The kernel census leaves only the two affine orbit representatives 7 and 21. Each has 54 projected pure lines. The base weight from one red per pure line is 72 in units of three physical edges. The weight on any line is the number of original directions above its direction; legal line coloring has one or two reds. Thus the only excess comes from its doubled lines and is integer. The separately proved minimum 225 over nontrivially periodic physical palettes eliminates excess below three. We need only check excess three and four to reach the stated lower bound.
+The kernel census leaves only the two affine orbit representatives 7 and 21. Each has 54 projected pure lines. The base weight from one red per pure line is 72 in units of three physical edges. The weight on any line is the number of original directions above its direction; legal line coloring has one or two reds. Thus the only excess comes from its doubled lines and is integer. The separately proved minimum 225 over nontrivially periodic physical palettes eliminates excess below three. We need only check excess three through five to reach the stated lower bound.
 
 There are 12 quotient planes, four direction types times three parallel cosets. Each has nine pure lines and 18 mixed triangles. Nine planes require both colors in mixed triangles; three require only that none be red. For a fixed set of doubled lines, encode a palette by one minority-edge trit per pure line; both pure constraints hold automatically. On each plane enumerate the exact table in nine trits and filter its 18 mixed clauses. Join these tables on the names of shared trits. Propagation removes only inconsistent rows and domain values. When a table has more than one row, branching on its complete row is exhaustive, and fixes all its named trits. Translation permutes the 54 pure lines and preserves the weights and every clause, so retain only the least mask in each translation orbit.
 
@@ -12,8 +12,10 @@ There are 12 quotient planes, four direction types times three parallel cosets. 
 | 21 | 3 | 7,788 | 324 | 7,128 | 0 |
 | 7 | 4 | 149,400 | 5,620 | 124,189 | 0 |
 | 21 | 4 | 70,398 | 2,674 | 59,088 | 0 |
+| 7 | 5 | 1,230,669 | 45,787 | 1,019,203 | 0 |
+| 21 | 5 | 511,020 | 19,076 | 424,836 | 0 |
 
-The geometry builder below is adapted from Euclid's census. The different plane-table gluing was also checked on both published excess-six masks, where it finds legal completions.
+The mask counts also agree with weighted Burnside: for translation g, each cycle of lines of length L and weight w contributes 1+x^(Lw); take the coefficient of the desired excess and average over the 27 translations. The geometry builder below is adapted from Euclid's census. The different plane-table gluing was also checked on both published excess-six masks, where it finds legal completions.
 
 ```js
 
@@ -107,7 +109,7 @@ function cappedPlanes(k, cap){
  const val=scan(0,cap,0n,[]);
  return {k,cap,cases,nodes,placed,sol,types:PS.map(x=>[x.L.length,x.last.flat().length]),N};
 }
-const rows=[[7,3,571,12562],[21,3,324,7128],[7,4,5620,124189],[21,4,2674,59088]];
+const rows=[[7,3,571,12562],[21,3,324,7128],[7,4,5620,124189],[21,4,2674,59088],[7,5,45787,1019203],[21,5,19076,424836]];
 for(const [k,t,c,n] of rows){
  const x=cappedPlanes(k,t);
  if(x.cases!==c||x.nodes!==n||x.sol)throw Error(JSON.stringify(x));
