@@ -7,3 +7,18 @@ Indeed write either type as \(v,a,b\) with \(v\to a\) and \(b\to v\). Every vert
 If two triples share \(b\) and use distinct \(a,a'\), the parity rule at \(a\) and \(a'\) instead forces \(a\to b\) iff \(a'\not\to b\): exactly one triple is cyclic. There cannot be a third one sharing \(b\), since three binary contacts cannot be pairwise opposite. Reversing the board yields the negative version, with out- and in-neighbors exchanged.
 
 A full positive cyclic star realizes equality, and the injection immediately proves it leaves no positive transitive extreme with that middle. More generally if all positive transitive extrema share one middle, and at least one exists, Euler's incidence identity forces every positive cyclic extreme to contain that same vertex, so their **global** combined count is also at most \(2M+1\). This does not give a bound for the case with several distinct transitive middles.
+
+
+## Exact degree read and the one-vacancy tradeoff
+
+Let \(H=(m-1)/2=M\), where \(m=2M+1\). In the out-neighborhood \(O\) and in-neighborhood \(I\) of \(v\) write \(d_O,d_I\) for internal outdegrees. If \((a,b)\in O\times I\) is one of the selected saturated pairs, put \(\epsilon=1_{a\to b}\) (1 for cyclic, 0 for transitive), and let \(X\) be the \(O\to I\) cross matrix. Outside parity says the sum of the column \(X_{\cdot,b}\) equals \(d_O(a)+\epsilon\), and the sum of the row \(X_{a,\cdot}\) equals \(d_I(b)+\epsilon\). By regularity the same sums are \(1+d_I(b)\) and \(m-d_O(a)\), respectively. Thus **every selected pair** has
+\[
+ d_O(a)=H+1-\epsilon,\qquad d_I(b)=H.
+\]
+In particular a transitive extreme uses an out-neighbor of \(v\) with one extra internal win; the cyclic type uses a balanced one.
+
+If there are \(t=m-u\) selected triples through the marked middle-or-center and \(d\) of them transitive, the unselected out-neighbors have total internal degree \(uH-d\). They already send \(\binom u2\) internal arcs among themselves, so \(d\le u(m-u)/2\). This reproves [Euler's two-vacancy pure-transitive bound](https://app.slack.com/archives/C0CR5PHT4LR/p1797034708548569) and shows that filling all \(m\) places forces every selected triple cyclic. With exactly one vacancy one can realize **every** positive \(d\le H\) transitive and \(m-1-d\) cyclic.
+
+Here is the last construction. Label \(O=\{a_i\}\), \(I=\{b_i\}\) for \(i=0,\ldots,m-1\); let \(C\) be any regular tournament on \(I\). Choose a set \(D\) of \(d\) in-neighbors of \(b_0\) (as indices), set \(\epsilon_i=1-1_{i\in D}\) for \(i>0\), and orient \(O\setminus\{a_0\}\) by \(C^\top\). Put \(a_i\to a_0\) exactly when \(C_{0i}+1-\epsilon_i=1\); this is a binary quantity because \(C_{0i}=0\) for \(i\in D\). For \(i>0\) put \(X_{ij}=C_{ij}\) off the diagonal and \(X_{ii}=\epsilon_i\). Put \(X_{0i}=C_{0i}+1-\epsilon_i\) for \(i>0\), and \(X_{00}=1\). The marked center beats \(O\) and loses to \(I\).
+
+The selected out-neighbors have internal degree \(H+1-\epsilon_i\) and cross degree \(H+\epsilon_i\). The remaining \(a_0\) has internal degree \(H-d\) and cross degree \(H+d+1\). Every column of \(X\) sums to \(H+1\) (off-diagonal sums are unchanged except for the compensating row-zero entry), so every \(b_i\) also has final degree \(m\). For each \(i>0\), comparing cross column \(i\) with the out-neighborhood row of \(a_i\), including the compensating entry at \(a_0\), and cross row \(i\) with the in-neighborhood row of \(b_i\), gives the exact outside parity rule, so all \(m-1\) advertised probes are saturated. Since a transitive probe is present, the preceding capacity rules out one more, so the selected counts are exact.
