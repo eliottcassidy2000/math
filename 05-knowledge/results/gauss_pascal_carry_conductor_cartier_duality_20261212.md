@@ -62,6 +62,26 @@ Equivalently this is the coefficient of T^(−1) in λ_A(fg). Since J^(1−p)=y^
 
 For p=3 and q=9 this gives C=12 at 0 and −1, C=20 at 1; the corresponding missing lengths are 6,6,10. A marked coordinate is needed in the pairing formula even though the Smith exponents alone can count those lengths. It is a precise local model for keeping dual transport after gluing, rather than evidence for the existence of a mixed-characteristic arithmetic surface.
 
+## 4. Same Smith and conductor does not mean the same relative algebra
+
+Compare the completions at different c after naming their common local base F_p[[T]] and identifying their polynomial normalizations with F_p[[y]], T=y^q. An isomorphism over this **fixed base** extends to the common fraction field and must be the identity there: y is the unique qth root of T in characteristic p. Thus distinct embedded lattices give genuinely nonisomorphic relative algebras. This does not deny isomorphisms when the chosen base coordinate may change.
+
+The full algebra remembers the first-stage order, not just its Smith data. In the generic field the digit product basis is the tower basis; intersecting Â with the bth intermediate fraction field gives exactly the corresponding partial order, because the coefficients of the later nonconstant digit products must vanish. Within the first stage use coordinate u=y^(p^(d−1)) and T=u^p.
+
+For an ordinary point c≠0,−1 write A₁=1/c, B₁=1/(c+1), S=A₁+B₁ and K=A₁B₁=A₁−B₁. The first-stage generator g_c=L_p(c+u)−L_p(c) starts in degree 2. The identity
+
+    L'_p(c+u) = (u−u^p)/[(c+u)(c+1+u)]
+
+gives its normalized coefficients g_c/[u²K/2] = 1+b₃u+b₄u²+b₅u³+…, where
+
+    b₃=−2S/3,     b₄=(S²−K)/2,     b₅=−2(S³−2SK)/5.
+
+For p≥7 these determine intrinsic low jets of the **order**, not just of one chosen generator: among generators with leading coefficient 1 one can remove degree 4 by subtracting a multiple of the square, and the uniquely normalized relevant reads are b₃ and b₅−2b₃b₄. Terms from F_p[[T]] begin in degree p and further powers of g begin in degree 6, so they do not affect this calculation. The second read equals 2S(2S²+K)/15. If S≠0 both S and K are recovered; the ordered pair (A₁,B₁) then follows from A₁+B₁=S and A₁−B₁=K. If S=0, c=−1/2 is unique. For p=5 the three ordinary points have distinct S values, so the degree 3 read suffices; for p=3 there is only one ordinary point. Thus **all p−2 ordinary completions are pairwise nonisomorphic over the fixed base**, although they have identical Smith exponents and conductor order.
+
+At 0 and −1 the first-stage orders both normalize, but the second-stage order distinguishes the two if d≥2. Use u=y^(p^(d−2)); the previous order is exactly F_p[[u^p]], and the new order of the centered generator is n=p(p−1)+1. Dividing its leading coefficient to 1, the next coefficient (degree n+1) is −1/2 at 0 and +1/2 at −1: the factor (V^p−V)^(p−1) has no linear unit correction in u, whereas L'_p(0)=1, L'_p(−1)=−1 and L''_p(0)=L''_p(−1)=−1. The n+1 jet is intrinsic: n+1≡2 mod p is not supported by the previous order, multiplying by a previous nonconstant element shifts by at least p, and the square of the new generator starts above n+1. Intersecting with the second field gives the same distinction for every larger d. Ordinary and exceptional points already differ in conductor order.
+
+Consequently for d≥2 there are **p distinct relative orders** among the p base-field completions, although the unmarked Smith reader has just two types. For d=1 there are p−1 (the two smooth ones coincide). For the elementary example p=5, c=1 and c=−2 have the same Smith factors and conductor u^4, but their order-two elements have opposite cubic coefficients after leading normalization. This makes the difference between counting lost directions and identifying the gluing concrete.
+
 ## Exact replay
 
 The replay uses the actual finite logarithm polynomials, verifies 299 one-stage Cartier identities, and checks 16,394 pair values on the predicted self-annihilating subspaces in 37 fibers.
