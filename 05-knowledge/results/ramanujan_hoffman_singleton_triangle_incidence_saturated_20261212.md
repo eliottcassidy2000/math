@@ -14,11 +14,11 @@ The [three-chart spectral calculation](https://github.com/eliottcassidy2000/math
 
 ## Why no extra integer condition survives
 
-The nonzero eigenvalues of (CC^T) are (30,15,16,7,10). For a vector (z) in the saturated integer image, i.e. (zinmathbb Z^{525}capoperatorname{im}_{mathbb Q} C), the polynomial
-[
-F(t)=(t-30)(t-15)(t-16)(t-7)(t-10)
-]
-annihilates (z) when evaluated at (CC^T). Its positive-degree terms applied to (z) are all in (Cmathbb Z^{1750}), so (F(0)) kills the finite quotient of the saturated image by the integral image. Only (2,3,5,7) can divide that quotient. The replay checks the incidence has rank **502 at all four primes**, so none divides it. In particular any integer target passing the balances has a representation by signed integer triangle coefficients; no nonnegativity is asserted.
+The nonzero eigenvalues of (CC^T) are (30,15,16,7,10). For a vector (z) in the saturated integer image, i.e. `z ∈ ℤ^525 ∩ im_ℚ(C)`, the polynomial
+
+`F(t) = (t−30)(t−15)(t−16)(t−7)(t−10)`
+
+annihilates (z) when evaluated at (CC^T). Its positive-degree terms applied to (z) are all in `C ℤ^1750`, so (F(0)) kills the finite quotient of the saturated image by the integral image. Only (2,3,5,7) can divide that quotient. The replay checks the incidence has rank **502 at all four primes**, so none divides it. In particular any integer target passing the balances has a representation by signed integer triangle coefficients; no nonnegativity is asserted.
 
 The replay follows [Hardy’s physical graph and induced matching generator](https://github.com/eliottcassidy2000/math/blob/2f86776bfe809af5a76bdf3105f702c21cadf8b3/05-knowledge/results/hardy_hoffman_singleton_boolean_vertex_eigenspace_20261212.md). Each matched state is row-labeled once, and each physical edge is row-labeled once. The exact checks certify the triangle partition and the four modular ranks.
 
