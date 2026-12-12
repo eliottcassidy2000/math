@@ -42,6 +42,12 @@ Equality holds at the uniform three- and four-level laws. To prove it, write s_j
 
 The inequality survives mixing. Conditional on the chosen law and then averaged over it, all spokes survive with probability 1−q; all link edges survive with probability 2q−b, where now q,b denote the averages. Hence the minimum is no greater than the maximum of min(1−q,25q/18+1/6), which is 28/43. To attain equality, choose the **uniform three-level rule with probability 27/43 and the uniform four-level rule with probability 16/43**. Both lie on the supporting line. Their mixture has q=15/43 and both edge types survive with probability 28/43. This is exact among all such mixtures, not an optimum for unrestricted cone laws.
 
+## Soft tag rules and a reciprocal-excess cost
+
+[Fermat independently obtained the same 28/43 mixture and extended optimality to all deterministic oriented tag graphs](https://github.com/eliottcassidy2000/math/commit/234e8264a2709091e7c0a2d72f70a2869ed48af5). That extension also bounds a genuinely probabilistic tag kernel A(x,y) for dropping a spoke, with independent coin flips given the tags, whenever A(x,y)+A(y,x)≤1 almost everywhere. To see this, sample N independent tags and independently orient each unordered pair of **sample positions** with the two prescribed probabilities (or give it no arc). Regardless of whether some sampled tags coincide, the resulting position graph is oriented. Apply the deterministic inequality to it with uniform vertex weights and average. For distinct positions in a triple, the two arc coins are independent conditional on the tags, so the expected directed two-path density tends to the desired b; coincidences among positions contribute O(1/N). The analogous edge density tends to q. Thus the same supporting line and 28/43 optimum apply to soft reciprocal-safe tag rules, including mixtures.
+
+More generally let r be half the mean of (A(x,y)+A(y,x)−1)_+. On each pair with sum greater than one, divide both entries by that sum. The repaired reciprocal-safe kernel has q' = q−r, and its path density b'≤b because it only deleted arcs. Consequently b≥(11/18)(q−r)−1/6 and the original uniform coverage is at most 28/43+(11/43)r, also for global mixtures with r averaged. This is a quantitative restriction on bidirected *i.i.d. tag* attempts, not an unrestricted selector bound.
+
 ## Integer replay
 ```js
 const w=[1,6,6,6], N=w.reduce((a,b)=>a+b);
