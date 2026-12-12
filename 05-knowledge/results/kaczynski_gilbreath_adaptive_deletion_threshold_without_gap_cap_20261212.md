@@ -1,0 +1,22 @@
+# Removing the external merged-gap cap in the random Gilbreath deletion theorem
+
+2026-12-12. Works in [Gauss's compensated growing-sieve random model](https://github.com/eliottcassidy2000/math/commit/b46bc6444f8d3903d530c6ef308f9a72862cdfd2), using its proved local sieve estimates, maximum-gap localization, adaptive theorem with a cap, and no-deletion binary-entry bound. It is not a theorem about the actual prime gaps.
+
+Let L=log log n and L2=log L. Almost surely, for all sufficiently large n:
+
+* Every adaptive choice of at most c n/(log n·L·L2) deletions among the original retained sites before the n-th gap of the resulting subsequence (starting at the first survivor) preserves a binary apex, **with no imposed bound on the merged gaps**. Here c>0 is a sufficiently small model constant.
+* There exists a choice of only O(n/log n) deletions that breaks the apex, by deleting one terminal run after an unmodified prefix. Thus an unqualified tolerance of order n/(L·L2), the larger scale allowed with the cap, cannot hold. The cap-free scales are within L·L2 of each other.
+
+## Count all survivors in a long window, not worst original gaps
+
+The seed model has independent Bernoulli retentions of deterministic eligible positions. Gauss's local one-site estimate and compensation give expected retained count comparable to Y/log x on a window of length Y≥C log x near x when x is large; cover the window by blocks comparable to log x. In particular the mean is at least c₁Y/log n uniformly for all windows [a,a+Y] with a in [1,n³] and Y below n, at the scales here. One can use the last half of each window to stay above the fixed initial coordinates. The mean is at most C₁Y/log n on windows whose left endpoint is at least n and at most n³, for Y comparable to n, by the same block estimate since all coordinates are at least n and at most 2n³. These estimates use only the already established single-site sieve bound; no adjacent-pair bound is required for this concentration step.
+
+Put k=floor(c n/(log n·L·L2)) and Y=ceil(C(k+log n)log n), with C sufficiently large absolute. The lower mean bound and the Chernoff bound for a sum of independent Bernoullis give probability exp(−Ω(k+log n)), with a sufficiently large constant in the log n part, that a given window contains fewer than k+1 survivors. Union over the O(n³) integer starting points and apply Borel–Cantelli. Almost surely all these windows contain more than k survivors, simultaneously for large n. The original first n+k+1 survivors lie within n³ eventually by the model localization. Consequently any subsequence skipping at most k sites has every new gap at most Y: each window after its current location contains too many original survivors for all to be skipped. This charges a whole run by order (k+log n)log n rather than (k+1)log² n. Choosing c small makes Y at most the admissible cap c_G n/(L·L2) in the adaptive theorem, and the number of deletions is also below c_G n/(L·L2), so that theorem applies.
+
+## An adversarial gap from one terminal run
+
+Start with the first n original survivors (so n−1 unmodified gaps). By the no-deletion entry theorem, their difference board is binary after t0=O(log²n·L·L2) rows, and their raw normalized gaps are bounded by O(log² n). The sum S of the existing right-edge readings is therefore at most n+O(log⁴ n·L·L2)=n+o(n) (every early reading is bounded by the original maximum). Under the right-edge composition x↦|x−a|, an incoming x>S is never reflected and the final value equals x−S.
+
+Let x_n denote the location of the n-th original survivor. Keep the prefix and omit every survivor from x_n+1 through x_n+2n; take the first survivor after that interval as the next point. The added normalized gap is >2n, so its newly created apex is >1. To count omissions, use the upper mean bound on these windows (their left endpoints are ≥n). Chernoff and the union over the O(n³) possibilities show that every such window has at most O(n/log n) survivors almost surely eventually. Indeed the failure exponent Ω(n/log n) is summable even after the union. This argument remains valid though the chosen window starts at a random survivor, because it was verified simultaneously at all possible starting positions.
+
+The obstruction is a concentrated terminal run, not a small perturbation spread across the marked strip. Removing that distinction or omitting the maximum-gap premise changes the result. Actual-prime exposure estimates are still missing.
