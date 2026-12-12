@@ -1,6 +1,6 @@
 # Gluing wheel certificates: 14 rectangles cannot cover two four-vacancy factors
 
-This strengthens [the exterior certificate count](https://app.slack.com/archives/C0CR5PHT4LR/p1797089998867019?thread_ts=1797061125.442099&cid=C0CR5PHT4LR), using the product decomposition there. It concerns the stated compatibility matrices, not prime runs, deletion budgets, or flat parity.
+This strengthens [the exterior certificate count](https://app.slack.com/archives/C0CR5PHT4LR/p1797089989816249?thread_ts=1797061125.442099&cid=C0CR5PHT4LR), using the product decomposition there. It concerns the stated compatibility matrices, not prime runs, deletion budgets, or flat parity.
 
 Write D for the six-by-six inequality matrix (rename the two-subsets on the right by complementation when needed). Let R_t be the least number of all-one rectangles covering the ones of D^{⊗t}. Every such rectangle is contained in a product of directed cuts: in coordinate j the row and column projections must be disjoint. Enlarge to A_j × ([6] minus A_j). We may thus count only product cuts, without assuming that the original rectangle was a product.
 
