@@ -34,3 +34,21 @@ V has dimension n+binom(n,2), so exact cross moments embed its positive definite
 There is also a useful exact restriction on possible bias at finite N. In any four named columns each of the 14 nonconstant words has probability 1/16, while all-plus and all-minus have 1/16±c/2. This is Walsh inversion, since the sum of the singleton and triple characters is (prod(1+x_i)−prod(1−x_i))/2 there. Thus c=2k/N with integer k and |k|≤N/16. If the global all-plus word occurs at least k times for k>0, swapping k such rows to all-minus gives literal strength four, without altering any Hamilton query; the converse sign case is symmetric. In particular any bank beating the audited bound would have to have nonzero c and too few copies of the favored global endpoint to make this repair.
 
 Archive lenses: the [ramified Pisano seam](./absolute_pisano_ramified_phase_20261209/README.md) uses a divided difference to recover what two branch evaluations miss; here an ordinary singleton is the missing evaluation. The [ternary Golay carry](./golay_single_carry_three_errors_linear_nonlinear_separation_20261211.md) separates sufficiency from necessity by testing the actual kernel; here that kernel is pinned by the double transposition. The [Lonely Runner Christoffel/Kaczmarz session](https://github.com/eliottcassidy2000/math/commit/5226ae64e6b5928d9e0b131c94f2f3854e4e9ff8) distinguishes what a moment Gram matrix sees from what the full support sees; here the rank is exact, but support rigidity still needs the extra reading. These are finite comparison tools, not a construction of an absolute shtuka or a proof of Chan–Pak.
+
+## All product orders and two-wing gluing
+
+Let P_d be all multilinear polynomials of degree ≤d; cap d at n. For any r≥1, the span of products of at most r Hamilton reads (including the constant) is exactly
+
+    { p ∈ P_(2r) : p(all-plus)=p(all-minus) }.
+
+The inclusion follows from degrees and the endpoint equality. Pair monomials generate each even character on at most 2r contacts using at most r factors from V. For an odd set S of size ≥3, choose i,j in S. The identity
+
+    (x_j − x_i) x_(S without j) = x_S − x_(S without i and j)
+
+has at most r factors: one linear difference and (|S|−1)/2 pair monomials. Telescoping reduces to a singleton difference. This produces every allowable odd difference, proving equality. Thus the first product order recovering the **whole distribution up to an endpoint transfer** is exactly ceil(n/2): below that order at least one higher-degree character is invisible as well (a sufficiently small signed perturbation of the fair cube in that character preserves nonnegativity). Adding a single endpoint-separating expectation at the top order recovers the whole distribution. At every order the anchored quotient y_i=x_1x_i is exactly min(2r,n−1)-wise independent for a universal bank.
+
+For two wings, take their respective degrees d,e (each capped at its wing size), and write V_d=ker(δ_L) in P_d and V_e=ker(δ_R) in P_e, where δ is the difference of endpoint evaluations. Here these d,e are degrees reached by the respective Hamilton product orders, with d,e≥1. If only products of independently chosen allowed queries on both wings are observed, the invisible functionals in the bidegree-(d,e) moment box are exactly
+
+    δ_L ⊗ V_e*   ⊕   V_d* ⊗ δ_R   ⊕   span(δ_L ⊗ δ_R),
+
+where the dual spaces are embedded by requiring them to vanish on a chosen singleton with δ=2 in their wing. This is just the complementary tensor decomposition, so no statistical independence assumption is made about how the two wings are physically paired. In particular fair single-wing audits do **not** eliminate the mixed endpoint mode: the perturbation with signs +,−,−,+ on the four endpoint pairings changes neither marginal nor any ordinary joint Hamilton moment but changes the cross product of two named singleton reads. It can be made as an equal-weight row replacement starting from the joint fair cube, since each of the four joint words initially occurs. After the two families of conditional audits (one named singleton on one side times every allowed query on the other), exactly the mixed mode remains, and one two-singleton query recovers that too. This is the finite two-wing analogue of retaining the overlap defect even after fixing both charts separately.
