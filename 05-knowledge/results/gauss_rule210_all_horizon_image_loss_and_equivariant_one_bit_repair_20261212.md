@@ -154,3 +154,66 @@ return {cases,maskChecks,signChecks};
 })();
 console.log({image,repair});
 ~~~
+
+## The output complement has a different clock: Rule 45
+
+Rule 45 is the output complement of Rule 210, so its one-step fiber histogram is the same. Its next depths are **not** the same. Write \(D'_h\) for its missing-row count at width \(2m\), \(\epsilon=1_{m\ \mathrm{odd}}\), and use the Lucas trace \(L_m^\ast=\varphi^m+(-1/\varphi)^m\), with \(\varphi=(1+\sqrt5)/2\). Then
+\[
+\begin{aligned}
+ D'_1 &= 2^m,\\
+ D'_2 &= 2\cdot 2^m-2\epsilon,\\
+ D'_3 &= 3\cdot 2^m-4\epsilon,\\
+ D'_4 &= 4\cdot 2^m-4\epsilon-L_m^\ast+(-1)^\epsilon\,2\cos(m\pi/3)
+                   +2\,1_{m\equiv2\pmod4}.
+\end{aligned}
+\]
+Thus the first substantial collision correction here is on tick four and has the golden-ratio scale \(\varphi^m\), rather than the earlier additive saturation of Rule 210 or the plastic correction on Rule 30's tick two. At odd full widths Rule 45, like Rule 210, is bijective.
+
+For the proof, a missing row has ones fixed on one parity, and an odd number of zeros in the free half-row. Swap parities if necessary so the even vertices are all one, and write the odd half as \(v_j\), \(w_j=1-v_j\). The next row has halves \((w_{j-1},w_j)\); the following row has halves \((1-(w_{j-1}\lor w_j),1-w_{j-1})\). When \(w\) is nonconstant, both are regular (both parities see a zero). The only omitted sources are the two alternators when \(m\) is odd, which run into the constant two-cycle, never lost at any depth. Each of the other \(2^m-2\epsilon\) sources has distinct images at the first two ages, by the unique-preimage condition.
+
+At lag three the halves are
+\[
+ w_{j-2}\operatorname{XOR}((1-w_{j-1})w_j),\quad
+ w_j\lor(w_{j-1}w_{j+1}).
+\]
+For nonconstant \(w\) the first half cannot be all one: any \(w_{j-1}=1\) would force the preceding \(w_{j-2}=1\), eventually all. The second is all one exactly when the zeros of \(w\), equivalently the ones of \(v\), are isolated. The exceptional target then has exactly two one-step predecessors. On the first half its zero positions are the disjoint union of the zero set of \(w\) shifted by one and by two; hence equality of exceptional targets in one parity sheet says the two \(v\)'s differ by a vector in the kernel of \(1+X\), so are equal or complementary. Both complementary sets can be independent only when alternating, and they have permitted parity precisely if \(m\equiv2\bmod4\). This creates exactly two doubly-lost outputs, one in each sheet. Any other exceptional target has its other source still present at depth three: a missing source of age zero or one would reach it in at most two ticks, contrary to the regularity just proved, and the only age-two collisions have just been identified.
+
+The isolated sets have parity \(1-\epsilon\), with the empty set removed in the odd-\(m\) alternator exception. The independence polynomial of the half-ring is the trace of the \(m\)-th power of \(\begin{psmallmatrix}1&z\\1&0\end{psmallmatrix}\). Its evaluations at \(1\) and \(-1\) are \(L_m^\ast\) and \(2\cos(m\pi/3)\), respectively. For \(m=1\), only the empty set is allowed (the cyclic neighbor condition forbids the one). Counting the new losses yields the formulas.
+
+### Exact checks for the Rule 45 addendum
+
+~~~js
+const even=(()=>{
+
+const rule=(x,n)=>{let y=0;for(let i=0;i<n;i++)y|=(1^(x>>((i+n-1)%n)&1)^((1-(x>>i&1))&(x>>((i+1)%n)&1)))<<i;return y;};
+const wt=x=>x?1+wt(x&(x-1)):0;
+let out=[];
+for(let m=2;m<=10;m+=2){
+ let n=2*m,N=1<<n,F=Array.from({length:N},(_,x)=>rule(x,n)),I=Array.from({length:N},(_,x)=>x),a=0;
+ for(let x=0;x<1<<m;x++)if(wt(x)%2&&(x&(((x<<1)&((1<<m)-1))|(x>>(m-1))))===0)a++;
+ let v=[];for(let t=1;t<=4;t++){I=[...new Set(I.map(x=>F[x]))];v.push(N-I.length);}
+ let p=[2**m,2*2**m,3*2**m,4*2**m-2*a+2*+(m%4===2)];
+ if(v.join()!==p.join())throw Error(JSON.stringify({m,v,p,a}));
+ out.push({m,a,v});
+}
+return out;
+
+})();
+const odd=(()=>{
+
+const rule=(x,n)=>{let y=0;for(let i=0;i<n;i++)y|=(1^(x>>((i+n-1)%n)&1)^((1-(x>>i&1))&(x>>((i+1)%n)&1)))<<i;return y;};
+const wt=x=>x?1+wt(x&(x-1)):0;
+let out=[];
+for(let m=1;m<=9;m+=2){
+ let n=2*m,N=1<<n,F=Array.from({length:N},(_,x)=>rule(x,n)),I=Array.from({length:N},(_,x)=>x),a=0;
+ for(let x=0;x<1<<m;x++)if(wt(x)%2===0&&(x&(((x<<1)&((1<<m)-1))|(x>>(m-1))))===0)a++;
+ let v=[];for(let t=1;t<=4;t++){I=[...new Set(I.map(x=>F[x]))];v.push(N-I.length);}
+ let p=[2**m,2*2**m-2,3*2**m-4,4*2**m-4-2*a];
+ if(v.join()!==p.join())throw Error(JSON.stringify({m,v,p,a}));
+ out.push({m,a,v});
+}
+return out;
+
+})();
+console.log({even,odd});
+~~~
