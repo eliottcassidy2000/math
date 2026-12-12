@@ -71,6 +71,11 @@ which equals the displayed expression. To justify the branch, the normalized equ
 
 For integer starts, \(x\) lies in the fixed lattice \((d-1)/2+\mathbb Z\). For a fixed positive integer step \(b\), divide all terms by \(b\): the center instead lies in \((d-1)/2+(1/b)\mathbb Z\). The leading rational center \(kM/d+c\) has a denominator bounded in terms of the fixed parameters. If it misses the required lattice its distance is bounded below by a positive constant. If it hits, the strict negative \(q/M\) shift places the actual center just below it, not at another lattice point. In either case no solution is possible for sufficiently large \(m\). The exceptional square family has \(q=0\) and its exact center already lies on the lattice for unit step.
 
+
+### Rational spacings up to scaling
+
+There is in fact no need to keep the common difference fixed. After dividing by the step, let \(y=2x\). All doubled offsets are integers. The cleared polynomial in \(y\) has integer coefficients and leading coefficient \(d\), since the paired terms cancel in degree \(k\). By the rational-root theorem, \(y\) has reduced denominator dividing \(d\), so \(x\in (1/(2d))\mathbb Z\) for any rational normalized center. Thus all rational step sizes are covered by the same fixed grid. In the nonexceptional cases only finitely many rational progression **shapes up to common scaling** can occur. This strengthens finiteness at a fixed step and does not claim finitely many absolute progressions when scaling is allowed.
+
 ## 4. Scope of the planar analogy
 
 For orientation-only tournament growth, adding two vertices leaves parity unchanged but says nothing about the new attachment signs. Here the attachment moment or alternating read detects what the naked added path cannot. As a separate planar caution, \(K_5\) already violates the simple planar edge bound, while \(K_{3,3}\) passes that bound and violates the stronger bipartite planar bound. Neither comparison equates the marked staircase path to either obstruction. Likewise an odd cycle is the entire connected degree-two Moore case at its diameter, not an automatic construction of higher-degree or unit-distance examples. The surviving dictionary is to specify an observer (area, boundary path, signed attachments, or center moments) and test exactly what the growth operation preserves.
