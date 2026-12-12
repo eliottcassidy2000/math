@@ -38,3 +38,17 @@ For an attaining coloring with excess rs, use these rules in the full block:
 * CA is red precisely when its A endpoint does not have type X and its C endpoint does not have type Y.
 
 These rules reproduce all three diagonal types. If I is the indicator that the A endpoint is X and J that the C endpoint is Y, any triangle has I+J+(1−I)(1−J)=1+IJ red edges. Exactly rsm triangles have two reds, so summing over triangles gives m²+rs total reds. Cyclically rotating the parts and their paired type labels gives the other two products. Choose the cheapest. This proof uses no search and allows arbitrary frozen legal palettes away from the marked t-lines.
+
+## Prescribing periods and counting tied optimal routings
+
+Let K₀ be the group of translations preserving all frozen old colors. Fix any subgroup L≤K₀. It is impossible to impose L on an extension if L contains a nonzero vector in the span of a selected seam direction: that translation cycles the edges of a pure triangle. For the full seam this is precisely the condition
+```
+L ∩ (⟨t⟩ ⊕ W) not contained in W.
+```
+If the condition fails (i.e. the intersection is contained in W), an optimal extension can always preserve L. Choose an optimal coloring on one block per L-orbit and translate it. The stabilizer of a block in L can then only translate within its three fibers, without cycling the parts. It preserves all old diagonal types. The type-dependent attaining formulas above are invariant under such shifts, so the orbit construction is well-defined and optimal.
+
+Using [Hadamard's tied-routing rigidity](https://github.com/eliottcassidy2000/math/commit/d9e19eb1c9d06dd4a72d45ab5e83b5539206189e) gives an exact count, not just existence. That result says a block with all three types present has one optimum for each pair of types attaining the minimum product, with no other optima; the two-type and one-type blocks have their unique tight solution. Write c(B) for this number of choices. Every optimal coloring on a block is therefore among those invariant under a type-preserving in-block translation. All global optima restrict to block optima because costs add and all individual minima are attainable together. It follows that the number of globally optimal extensions with period at least L is 0 for a forbidden L, and otherwise exactly
+```
+F(L) = ∏_(L-orbits of blocks B) c(B).
+```
+Rotations may relabel the choices between different blocks but not inside a block stabilized by L. The exact-period count at L is the subspace-lattice Möbius inversion of F on the interval from L to K₀. Thus a tie is neither an extra independent choice at each layer nor a phase obstruction: it is a choice per orbit of tight frozen interfaces. No translation outside K₀ can preserve an extension, since directions are preserved by translations and the retained edge colors are frozen.
