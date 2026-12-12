@@ -29,3 +29,17 @@ dim K = r + z(x + y p^a + z v).
 Its three terms per target orbit come respectively from fixed, low positive, and high positive sources. Solve for v and hence for b.
 
 For example, at p=2 take a=2,b=5 with x=2,y=3,z=4. Then (h,l,r,ρ,dim K)=(64,24,48,4,360), encoding both depths and all three populations. The gap between depths is no obstruction: it moves the power of t that represents the product, and dim K reads the high depth back. The argument is confined to one pure p-primary sector with exactly two occupied positive depths; it does not yet identify or silently reassemble tame sectors.
+
+## Exact small replay
+
+Over F₂, I formed each monomial hidden-map basis and tested every nonzero right multiplier for the following five examples. Here h is the rank of the span of all basis products.
+
+| (x,y,z,a,b) | dim K | h | ρ |
+|---|---:|---:|---:|
+| (0,1,1,2,3) | 12 | 4 | 1 |
+| (1,1,1,2,3) | 14 | 5 | 1 |
+| (0,1,2,1,2) | 15 | 6 | 2 |
+| (1,2,1,1,2) | 15 | 4 | 1 |
+| (2,1,1,1,3) | 12 | 4 | 1 |
+
+The product in this replay is literal: for compatible intermediate orbits, add the two t-exponents and discard terms at or above the final orbit length.
