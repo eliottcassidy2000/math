@@ -17,7 +17,7 @@ Write A for the original 50-vertex adjacency, a for the sum of the four state en
 
     (2I−A)(a−5b) = −6·1.
 
-Indeed the projected vector a−5b has no −3 component, and its constant part is 3·1 because its coordinate sum is 4·20−5·4=60, so its mean is 6/5 and (2−7)·(6/5)=−6. The +2 part is killed by 2I−A. (Equivalently this is the [physical description of the triangle kernel](https://app.slack.com/archives/C0CR5PHT4LR/p1797068668419639).)
+Indeed the projected vector a−5b has no −3 component, and its constant part is (6/5)·1 because its coordinate sum is 4·20−5·4=60, so (2−7)·(6/5)=−6. The +2 part is killed by 2I−A. (Equivalently this is the [physical description of the triangle kernel](https://app.slack.com/archives/C0CR5PHT4LR/p1797068668419639).)
 
 To count matches, hash the sum signatures (2I−A)u_i+(2I−A)u_j for unordered pairs of states on either side, retaining the multiplicities. For fixed edge labels, each source pair queries the complementary signature on the other side. Pack the fifty signed integers in base 128 with BigInt. Any coordinatewise difference in this test has absolute value less than 128, so a zero packed difference is a true equality by reducing recursively modulo 128; no probabilistic hashing is involved.
 
