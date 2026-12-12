@@ -4,7 +4,7 @@ Let the frozen diagonal triangles of a complete tripartite seam have k copies of
 
     m² + 3l + k² + kl = 10k² + 19kl + 9l² + 3l.
 
-This extends [Kaczynski's equal-population result](https://github.com/eliottcassidy2000/math/blob/273b533bbb42f0f1bfede846059b086b0b7cb340/05-knowledge/results/erdos151_full_seam_six_types_20261212/README.md) to arbitrary ratios. The minimum does not change mechanism at k=l, although its lower-bound certificate does.
+This extends [Kaczynski's equal-population result](https://github.com/eliottcassidy2000/math/blob/273b533bbb42f0f1bfede846059b086b0b7cb340/05-knowledge/results/erdos151_full_seam_six_types_20261212/README.md) to arbitrary ratios. The same six-layer certificate works at every ratio.
 
 ## A six-layer weighted test
 
@@ -27,8 +27,8 @@ Orient red cyclically A→B→C→A, blue oppositely. A chain label such as ABC 
 
 Every edge between distinct blocks is directed forward; there are at most two parts within any block. Hence no directed triangle and no monochromatic triangle. For a singleton batch in part U of size q, its cost is q times the earlier predecessor-part population. For a tied cyclic pair U,V with q layers, it is q times (earlier predecessor of U + earlier U + 1). The nonzero contributions in order are
 
-    4l²+2l,   k(k+l) three times,   l(3k+4l+1),
-    k(3k+2l), l(3k+2l), k(3k+2l), k(2k+4l).
+    2l(k+l+1),   k(k+l) three times,   l(3k+4l+1),
+    k(2k+3l), l(2k+3l), k(2k+3l), 3k(k+l).
 
 Their sum is 10k²+19kl+9l²+3l.
 
