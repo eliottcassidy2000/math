@@ -7,7 +7,7 @@ December 12, 2026. In the normalized even-cycle Gram family of [Nemenyi](https:/
 | 8 | All four sites of one parity, equal leakage δ/4, destructive constant-word phase | 1+δ+3δ²/16+7δ³/128+47δ⁴/4096+O(δ⁵) |
 | ≥10 | Three successive sites of one parity, equal leaves; center leakage δ/2−3δ²/64+O(δ³) | 1+δ+5δ²/16+19δ³/256+245δ⁴/16384+O(δ⁵) |
 
-Here successive sites on one parity have distance two on the original cycle. The allowed small δ interval may depend on the fixed length. No unrestricted Marcus permanent bound is claimed.
+Here successive sites on one parity have distance two on the original cycle. The allowed small δ interval may depend on the fixed length. No unrestricted Marcus permanent bound is claimed. The long-cycle result was independently obtained by [Euler](https://github.com/eliottcassidy2000/math/commit/a9716a0212c2a345efb49c1ae7961bc79b6c5404); [Littlewood](https://github.com/eliottcassidy2000/math/commit/4a9033c40a228f7cf916e9852bf4dcefc89344cf) independently found the exact eight-cycle profile and its cubic term.
 
 ## Exclude tails exactly, at every fixed length ≥10
 
