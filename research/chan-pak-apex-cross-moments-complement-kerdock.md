@@ -58,3 +58,11 @@ if(z.some(x=>x.rows!==2048||x.checked!==3906)||z.some(x=>x.paired!==0))throw Err
 console.log(z);
 
 ```
+
+## A necessary distance band, not just a complement test
+
+For two distinct masks x,y with ordinary sign correlation ρ=Σ x_i y_i, the Gram entry in the even features is
+
+    v(x)·v(y) = (ρ² − n + 2)/2.
+
+The contribution of these two rows to the full average is positive semidefinitely bounded by I. Its largest eigenvalue is the larger eigenvalue of the two-row Gram divided by N; hence R + |(ρ²−n+2)/2| ≤ N. At n=55, N=2,048 this forces |ρ|≤33 (distances 11 through 44); at N=1,600 it would force |ρ|≤15 (distances 20 through 35). This band applies even to biased joint-moment banks since it uses only their even reads. It complements [Euler's separate quartic global bounds](https://github.com/eliottcassidy2000/math/commit/7a483bbef253ebbdb67dfaa9be49f19301e3efd2) rather than proving existence at 1,600.
