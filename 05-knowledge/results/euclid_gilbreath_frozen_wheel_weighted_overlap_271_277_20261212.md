@@ -1,6 +1,6 @@
-# Frozen gap-wheel cutoff: a 71-node certificate at 271
+# Exact frozen gap-wheel family cutoff: 281
 
-[Riemann's wheels](https://github.com/eliottcassidy2000/math/commit/94b9f00642c307b23bb2022c8489fabad7f2f238) give cutoff 281 for the original 18 frozen depth-163 words. The word with left wing 9 and right wing 3299 admits **no wheel through 271**, with phases entirely unrestricted. A solver-free certificate checks 71 branches. The independently checked progressions below give cutoff **277 for 16 of the 18**. The uncovered cases in that list are the words with right wings 3299 and 3659. HiGHS declares the 3299 instance infeasible at 277 as well; the 271 proof does not depend on that solver judgment.
+[Riemann's wheels](https://github.com/eliottcassidy2000/math/commit/94b9f00642c307b23bb2022c8489fabad7f2f238) give cutoff 281 for the original 18 frozen depth-163 words. The word with left wing 9 and right wing 3299 admits **no wheel through 271**, with phases entirely unrestricted. A solver-free certificate checks 71 branches. The independently checked progressions below give cutoff **277 for 16 of the 18**. The uncovered cases in that list are the words with right wings 3299 and 3659. A second certificate rules out 277 for the 3299 word, so **281 is the exact uniform family cutoff**, using Riemann's upper certificates. The 277 certificate has 2,632 states (1,517 dual leaves and 1,115 splits) and passed a separate integer-only verifier.
 
 ## Spend both lost capacity and overlap
 
@@ -83,5 +83,124 @@ if(process.argv.includes("--smt277")){
  for(const vs of inv.values())sm.push("(assert (or "+vs.join(" ")+"))");
  console.log([...sm,"(check-sat)"].join("\n"));
 }else console.log({lower:C,upperWitnesses:certs.length});
+
+```
+
+## Exact solver-independent validation at 277
+
+A state retains the still-uncovered gaps and still-unused primes. For each prime replace each phase by the set it hits in the retained gaps, eliminate duplicate sets (keeping the last residue), and delete sets contained in another same-prime option. This preserves whether a cover exists. At a leaf the sum of maximum phase weights is strictly less than the weight of uncovered gaps. At a split, select one uncovered gap. Every completion chooses some surviving phase that hits this gap. A phase whose weight loss exceeds the total slack cannot be chosen, so enumerate just the other phases hitting the gap. Their child states remove that prime and its hits. No state is allowed to end with all gaps covered. All arithmetic in the verifier is integer; LP only suggests weights and does not adjudicate a branch. A generator and verifier follow.
+
+Save the first JS block as `wheel.js` and set its last switch to `console.log(JSON.stringify({1:menus(1,277)}))` to make `gil-wheel-data.json`. Save the Python generator as `gil-lp-tree.py`, run `python gil-lp-tree.py 1 277`, then run the verifier with `python gil-verify.py gil-wheel-data.json gil-lp-tree-1-277.json`. Generation needs SciPy; verifying a generated tree uses only the Python standard library. A different SciPy pivot route can change the proof size; change the last fixed 2632 assertion to compare only checked and submitted states if verifying such a tree.
+
+```python
+import json,numpy as np,sys
+from scipy.optimize import linprog
+from scipy.sparse import csc_matrix
+import time
+k,cap=map(int,sys.argv[1:3]);data=json.load(open('gil-wheel-data.json'))[k]
+U=data['left']; L=len(U); iU={x:i for i,x in enumerate(U)}
+G=[(z['p'],[(r,sum(1<<iU[x] for x in S)) for r,S in z['opts'] if S]) for z in data['options'] if z['p']<=cap]
+def bits(t):
+ while t:
+  b=t&-t;yield b.bit_length()-1;t^=b
+nodes=0; store={}; last=time.time()
+def DFS(u,g):
+ global nodes,last
+ if not u:return ('yes',[])
+ z=u,g
+ if z in store:return ('mem',None)
+ nodes+=1
+ if nodes%500==0: print(nodes,len(store),time.time()-last,flush=True)
+ rem=list(bits(u)); idx={j:i for i,j in enumerate(rem)}; gg=[]
+ inv={s:[] for s in rem}
+ for p in bits(g):
+  P={a&u:r for r,a in G[p][1] if a&u}
+  O=[(r,a,list(bits(a))) for a,r in P.items() if not any(a!=b and (a|b)==b for b in P)]
+  if O:gg.append((p,O))
+ for j,(p,O) in enumerate(gg):
+  for l,(r,b,S) in enumerate(O):
+   for s in S:inv[s].append((j,l))
+ for s,V in inv.items():
+  if not V:store[z]=('zero',s);return ('no',None)
+ s=min(inv,key=lambda x:len(inv[x]))
+ if len(inv[s])>1:
+  a=[];cs=[];v=[]; col=0;W=len(gg)
+  for p,O in gg:
+   for r,b,S in O:
+    a.append(p);cs.append(col);v.append(1.)
+    for s0 in S:a.append(W+idx[s0]);cs.append(col);v.append(-1.)
+    col+=1
+  gmap={p:j for j,(p,O) in enumerate(gg)}
+  # Convert prime IDs in the first row of each option into compressed group rows.
+  a=[gmap[t] if x==1 else t for t,x in zip(a,v)]
+  for j in range(len(rem)):a.append(W+j);cs.append(col);v.append(1.)
+  M=csc_matrix((v,(a,cs)),shape=(W+len(rem),col+1));obj=np.zeros(col+1);obj[-1]=-1
+  ans=linprog(obj,A_ub=M,b_ub=[1]*W+[0]*len(rem),bounds=(0,None),method='highs')
+  w={x:max(0,round(-c*1e8)) for x,c in zip(rem,ans.ineqlin.marginals[W:])}
+  goal=sum(w.values()); mx=[max(sum(w[x] for x in S) for r,b,S in O) for p,O in gg]; sl=sum(mx)-goal
+  if sl<0:store[z]=('dual',[w[s] for s in rem]);return ('no',None)
+  allowed=[[sum(w[x] for x in S)>=mx[j]-sl for r,b,S in O] for j,(p,O) in enumerate(gg)]
+  sor={s:[(j,l) for j,l in I if allowed[j][l]] for s,I in inv.items()}
+  s=min(sor,key=lambda x:len(sor[x]))
+  V=sor[s]
+ else:
+  w=None;V=inv[s]
+ mask=[]
+ for j,l in V:
+  p,O=gg[j];r,b,S=O[l]
+  status,res=DFS(u&~b,g&~(1<<p))
+  if status=='yes':return status,[(G[p][0],r)]+res
+  mask.append([p,r])
+ store[z]=('split',s,None if w is None else [w[t] for t in rem],mask)
+ return ('no',None)
+r=DFS((1<<L)-1,(1<<len(G))-1); print(r,nodes,len(store),flush=True)
+json.dump([[str(u),str(g),q] for (u,g),q in store.items()],open(f'gil-lp-tree-{k}-{cap}.json','w'))
+
+```
+
+```python
+# Solver-independent verifier for the 3299 prime-wheel certificate.
+import json,sys
+d=json.load(open(sys.argv[1]))[1]
+rows=json.load(open(sys.argv[2]))
+T={(int(u),int(g)):a for u,g,a in rows}
+assert len(T)==len(rows)
+L=d['left']; ids={x:i for i,x in enumerate(L)}
+def bits(mask):
+ while mask:
+  lo=mask&-mask;yield lo.bit_length()-1;mask^=lo
+G=[[(r,sum(1<<ids[x] for x in S)) for r,S in a['opts'] if S] for a in d['options'] if a['p']<=277]
+seen=set()
+def check(u,g):
+ assert u
+ if (u,g) in seen:return
+ a=T[u,g]
+ V={}
+ for p in bits(g):
+  modes={S&u:r for r,S in G[p] if S&u}
+  V[p]={r:S for S,r in modes.items() if not any(S!=W and (S|W)==W for W in modes)}
+ if a[0]=='zero':
+  b=1<<a[1];assert b&u and all(not b&S for modes in V.values() for S in modes.values())
+ else:
+  S0=list(bits(u))
+  W=a[1] if a[0]=='dual' else a[2]
+  if W is not None:
+   assert len(W)==len(S0) and all(isinstance(w,int) and w>=0 for w in W)
+   wt=dict(zip(S0,W)); z=lambda X:sum(wt[i] for i in bits(X))
+   mx={p:max(map(z,m.values()),default=0) for p,m in V.items()}
+   budget=sum(mx.values())-sum(W)
+  if a[0]=='dual':
+   assert budget<0
+  else:
+   assert a[0]=='split'
+   j=a[1]; b=1<<j;assert b&u
+   D={(p,r) for p,m in V.items() for r,S in m.items() if b&S and (W is None or mx[p]-z(S)<=budget)}
+   assert D==set(map(tuple,a[3]))
+   for p,r in D:
+    check(u&~V[p][r],g&~(1<<p))
+ seen.add((u,g))
+check((1<<len(L))-1,(1<<len(G))-1)
+assert len(seen)==len(T)==2632
+print("VERIFIED",len(seen))
 
 ```
