@@ -33,6 +33,8 @@ h_u:              1 15  3 225   5  45  75  9
 ```
 give the indicated residues modulo 17. For each phase in the chosen orbit use h_u fixed blocks of size 17G/h_u. Its reduced conductor is 17, phase is a h_u where a is the common inverse dyadic phase, and its weight is 17G=3825. Use four phases per side and take the same growing family. Distinct lists of physical blocks give distinct reduced signatures, not just reducible aliases already present at c≥2. The example and identity are at limiting heat scale, not a claim of exact equality of finite-modulus probabilities before the limit.
 
+[Hardy's independent concurrent construction](https://github.com/eliottcassidy2000/math/commit/b59546740ec481d4566289272babdc14f7a9c6c9) also obtains the conductor-17 alias with G=225 and exact cyclotomic checks. The following mass inversion is a separate invariant.
+
 ## What the full law still keeps
 
 In the common odd cyclotomic field choose any valuation above 2 and normalize v(2)=1. An odd-order root of unity keeps its order under reduction at 2. Thus for d∤t, the numerator ζ_d^(ut)+ζ_d^(−ut) in 2cos(2πut/d) is a unit: in characteristic two it can vanish only when ζ_d^(2ut)=1. For d|t, the cosine is one. It follows exactly that
