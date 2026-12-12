@@ -1,6 +1,6 @@
 # Gilbreath half-gaps ≤5: binary contraction after the pentagon gate
 
-**Finite exact theorem for actual primes, and more generally for a modular surrogate.** Suppose a block of increasing odd integers larger than 19 lies in the reduced residue classes of the odd-prime wheel through 19. If every consecutive half-gap in the block is at most 5, every apex of depth at least 50, counting the half-gap row as depth zero, is in {0,1}. It suffices that the input numbers be actual primes greater than 19. The argument is not a bound for blocks containing larger gaps.
+**Finite exact theorem for actual primes, and more generally for a modular surrogate.** Suppose a block of increasing odd integers larger than 19 lies in the reduced residue classes of the odd-prime wheel through 19. If every consecutive half-gap in the block is at most 5, every apex of depth at least 46, counting the half-gap row as depth zero, is in {0,1}. It suffices that the input numbers be actual primes greater than 19. The argument is not a bound for blocks containing larger gaps.
 
 This closes the height-2 question in [Euler's cap-five pentagon result](https://app.slack.com/archives/C0CR5PHT4LR/p1797061899948929). It uses the depth-32 cap from the wheel through 17; it does not need the concurrently announced CRT sharpening to depth 31. [Euler's cap-four follow-up](https://app.slack.com/archives/C0CR5PHT4LR/p1797062041714499) obtains the sharp depth 4 for smaller inputs; that argument does not cover cap five.
 
@@ -18,11 +18,11 @@ The finite longest pentagon word on the wheel through 17 is 32 gaps, verified by
 
 If a later apex is 2, the extremal ancestor lemma requires every entry in its depth-32 input segment to be even. Over F₂, D^32=1+S^32, where S shifts one coordinate, so the raw gap parity word must repeat at lag 32. No parity information is used to claim this alone rules out an apex of 2.
 
-Cut the wheel through 19 at every gap above 5. A cap-five subsequence cannot cross any of these barriers, so each possible input sits entirely inside one component. The replay coalesces components with equal translated or reflected gap lists, which is exact: absolute differences commute with reversal. Enumerate all jumps of length at most 5 inside each representative component, maintaining the lag-32 condition as soon as a raw gap can be compared to its partner. On reaching 51 gaps, evaluate the **integer** apex. The branch can also be stopped if fewer than the necessary number of candidate vertices remain; this uses only the fact that each step visits a new vertex.
+Cut the wheel through 19 at every gap above 5. A cap-five subsequence cannot cross any of these barriers, so each possible input sits entirely inside one component. The replay coalesces components with equal translated or reflected gap lists, which is exact: absolute differences commute with reversal. Enumerate all jumps of length at most 5 inside each representative component, maintaining the lag-32 condition as soon as a raw gap can be compared to its partner. On reaching 47 gaps, evaluate the **integer** apex. The branch can also be stopped if fewer than the necessary number of candidate vertices remain; this uses only the fact that each step visits a new vertex.
 
-For length 51 there are 184 relevant component shapes. The replay visits 65,686,379 partial paths and retains 41,475 complete paths of the requisite parity. Every one has apex 0. The depth-32 cap and the parity necessity therefore rule out apex 2 at depth 50. Since absolute differences preserve the binary alphabet, applying this to all length-51 subwindows proves the conclusion at every later depth. The wheel permits much longer small-gap words, up to 83 gaps, so this is not just the absence of sufficiently long capped paths. Nor is the parity test alone decisive, as thousands of parity-admissible cones survive the gate.
+For length 47 there are 286 relevant component shapes. The replay visits 124,935,154 partial paths and retains 335,981 complete paths of the requisite parity. Every one has apex 0. The depth-32 cap and the parity necessity therefore rule out apex 2 at depth 46. Since absolute differences preserve the binary alphabet, applying this to all length-47 subwindows proves the conclusion at every later depth. The wheel permits much longer small-gap words, up to 83 gaps, so this is not just the absence of sufficiently long capped paths. Nor is the parity test alone decisive, as thousands of parity-admissible cones survive the gate.
 
-A real lower witness is the consecutive-prime block from 4201 through 4289, with 14 half-gaps (5,3,1,5,1,5,1,5,3,1,5,1,5,3). Its depth-13 apex is 2. The replay verifies primality and consecutiveness directly. The cutoff 50 here is an upper bound, not a claim of sharpness. Large-gap cones and a global prime-specific left-edge certificate remain open.
+A real lower witness is the consecutive-prime block from 4201 through 4289, with 14 half-gaps (5,3,1,5,1,5,1,5,3,1,5,1,5,3). Its depth-13 apex is 2. The replay verifies primality and consecutiveness directly. The cutoff 46 here is an upper bound, not a claim of sharpness. Large-gap cones and a global prime-specific left-edge certificate remain open.
 
 ## Exact replay (JavaScript)
 
@@ -46,8 +46,8 @@ function pentagon(ps){
 undefined
 if(pentagon([3,5,7,11,13,17])!==32)throw Error("height three");
 if(rows.length!==153560||buckets.size!==20173||Math.max(...buckets.values().map(r=>r.length))!==84)throw Error("wheel");
-const z=cert(51);
-if(z.C!==184||z.count!==65686379||z.complete!==41475||z.ones!==0||z.non!==0)throw Error("certificate");
+const z=cert(47);
+if(z.C!==286||z.count!==124935154||z.complete!==335981||z.ones!==0||z.non!==0)throw Error("certificate");
 const prime=x=>{for(let d=2;d*d<=x;d++)if(x%d===0)return false;return x>=2;};
 const l=[];for(let x=4201;x<=4289;x++)if(prime(x))l.push(x);
 const v=l.slice(1).map((x,i)=>(x-l[i])/2);
