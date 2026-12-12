@@ -40,3 +40,13 @@ To verify the conditional limit, Fourier-invert the lattice event in \(\sum_i (L
 and the denominator is its value at \(t=0\). Away from zero the span-one geometric law gives a fixed contraction uniformly as \(\eta_m\to\eta\), unchanged by the vanishing score perturbation. Near zero, the Taylor bound gives \(O_t(e^{-c j\theta^2})\) for the powered integrand (absorb the mixed term by a quadratic inequality), using the uniformly bounded third moments and \(\operatorname{Var}L>0\). Under \(\theta=v/\sqrt j\) the limit is the exponential of minus half the covariance quadratic in \(v,t\). Integrating out \(v\) and dividing by the denominator gives the Gaussian characteristic function of variance \(\sigma_\eta^2\). It is strictly positive because the bounded nonconstant score \(Y\) is not affine in the unbounded \(L\). Finally \(j/m\to\gamma\) in the phase formula, giving the claimed normalization and variance.
 
 This remains an adjacent-square mask result, not a fluctuation law for random tournaments. It uses the same archived seam and residual methods: fixing the cubic read does not erase the distinct fifth-order marks.
+
+## Joint refined norm and rank at a fixed band
+
+Replace \(Y\) in the conditional Fourier argument by \((Y,I)\), where \(I=1_{\{L\equiv1\bmod3\}}\). The limiting covariance matrix is exactly
+\[
+\operatorname{Cov}((Y,I))-
+ \frac{\operatorname{Cov}((Y,I),L)\operatorname{Cov}(L,(Y,I))}
+      {\operatorname{Var}L}.
+\]
+Up to bounded parity rounding, the ordinary rank is \(m-\sum I_i\). Thus the conditional rank and the **refined** norm are correlated even though the leading norm has been fixed by conditioning. At \(\eta=1/2\), the two conditional variances in score units are \(2475/4\), \(460/2401\), and their conditional covariance is \(450/49\). The rank sign reversal yields correlation \(-30/\sqrt{1265}\approx-0.8435\), distinct from the unconditioned leading-norm correlation. These numbers follow from geometric sums, using \(\operatorname{Cov}(Y,L)=-40\) and \(\operatorname{Cov}(I,L)=-16/49\) at this parameter.
