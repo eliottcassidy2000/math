@@ -54,3 +54,13 @@ Explicit eight-vertex near-regular witness, in the same outgoing-row masks:
     (30,60,120,176,224,193,139,7): (C_3,C_4,C_5)=(20,46,70), ||Kq||²=104.
     (14,76,216,240,163,71,145,35): (C_3,C_4,C_5)=(20,46,68), ||Kq||²=40.
 Both have four outdegrees 3 and four outdegrees 4. These counts can be replayed by the above least-label recursion, changing the degree check to {3,4} and stopping at length five. So the odd and even regimes can agree at the leading motif limit while the first independent finite read after four is at *different* lengths. Neither side yields asymptotic independence of the Hamilton count.
+
+
+### The even energy is exactly a two-shore triangle reading
+
+Let P,Q be the two degree shores of a near-regular n=2m board, each of size m. For i in a shore write z_i=2d^+_(within shore)(i)−(m−1). On P, (Kq)_i=2z_i−1; on Q, (Kq)_i=−2z_i−1. The sum of z_i in each shore is zero. Hence
+    ||Kq||² = n+4Σ_i z_i²
+             = n+8m(m²−1)/3 −32[C_3(P)+C_3(Q)].
+The second equality is the elementary triangle/degree moment identity on each induced shore. Substituting into the preceding section yields the exact finite relation
+    C_5+2C_4+C_3(P)+C_3(Q) = (3n^5−40n^3+112n)/480.
+This makes the **same** shore statistic in the [regular complementary-fan comparison](https://github.com/eliottcassidy2000/abstract-structures/commit/d996f360f22f130e12bc31be68eb82138b3e49b3) reappear as the missing even-order fifth-return mark. In the two eight-port witnesses above the shore sums are 2 and 4. The new fifth return is therefore a precise degree-marked triangle correction, not an unrelated extra scalar.
