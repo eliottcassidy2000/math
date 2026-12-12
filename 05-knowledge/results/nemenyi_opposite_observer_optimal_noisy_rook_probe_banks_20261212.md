@@ -34,6 +34,23 @@ Every construction reaches the degree-sum lower bound. The finite replay constru
 
 The theorem is specific to individual one-observer quartet queries, not the query optimum if one full polynomial may pack many quartets into a single reply.
 
+## Adaptive correction of two lies: three halves of the cell count, plus at most five
+
+[Euler's one-lie adaptive sequel](https://github.com/eliottcassidy2000/math/commit/ffc4ee2cdc918ae027368bfa8fb88bbaf3cf6726) reaches N+log₂N+O(1). With two lies, for even m≥4 and even n≥10 (or transpose), the adaptive worst-case number instead lies in
+
+    3N/2 ≤ A₂(m,n) ≤ 3N/2 + 5.
+
+The lower bound holds on any rectangle, regardless of adaptivity: along a truthful transcript, the counted query graph must have every nontrivial cut of size at least three. Otherwise the input with that cut flipped can give exactly the same transcript with at most two lies, including the same choices of later queries.
+
+For the upper bound, use the cubic bank above with alternate column matchings along the row cycle. Its only cuts of size at most four are single vertices or adjacent pairs, up to complement. Indeed every split row costs at least two. With no split rows the row quotient yields at least n crossings. With one split row, the intact row quotient is a path whose edges each have multiplicity n/2≥5, so all intact rows must share a side; at most two cells in the split row can be on the other side. With two split rows, there can be no vertical crossing. If they are nonadjacent, a split row's two intact neighbors must be on opposite sides to make the row split, forcing the sides to alternate all along that row, which exceeds four crossings. If they are adjacent, the other rows form a connected path and share a side. The exceptional cells are then confined to the alternating columns whose matching joins the two split rows. To have only two crossings per row they must form a single cycle interval, hence at most one cell per row. A disconnected pair would have cut size six, leaving only the stated possibilities.
+
+Start with all 3N/2 cubic queries. Choose a consistent cut-codeword y minimizing its discrepancy count s with the received word; the true input has discrepancy at most two, so one can find y by testing all corrections of size at most two. If s=0 there is no rival, by distance three. If a rival differs on a cut of size k, and that cut crosses j of y's mismatches, its discrepancy is s+k−2j≤2.
+
+* If s=1, a rival can only flip one endpoint of the single mismatching edge, by the cut bound. So there are at most three candidates including y, and at most one lie remains. Ask twice whether the original mismatching edge has y's value. If the answers differ, the remaining lie was spent and at most two truthful candidate queries suffice. If both answers agree with y, finish. Otherwise the answer identifies the two endpoint-flip candidates, and ask one distinguishing query three times. Such a query is literal: compare one endpoint to a third cell on the same row or column, untouched in both candidates. Total at most five extra queries.
+* If s=2, both lies were spent and every rival's cut must cross both mismatching edges. Reask either mismatch once to distinguish y from all rivals. If the mismatches are disjoint, any rival flips one endpoint from each, so checking one endpoint of each relative to a fixed cell outside those four positions identifies it. A rook path needs at most two queries per relative check, for at most five extra overall. If the mismatches meet at v, a rival contains v and at most one of its remaining probe neighbors; otherwise it would contain the two other endpoints, which are nonadjacent in the bipartite cubic bank. At most one relative check distinguishes the two possible rivals.
+
+The finite control removes every four-edge set from the 4×10 probe bank; all 2,340 disconnecting choices leave just one vertex or an adjacent pair on the smaller side. It checks the underlying cut claim, not a lower bound on the additive five-query gap.
+
 ```js
 
 const E=(i,j)=>i<j?[i,j]:[j,i];
@@ -147,5 +164,27 @@ let trials=0;for(let m=2;m<=9;m++)for(let n=2;n<=9;n++)for(let d=1;d<=m+n-2;d++)
  trials++;
 }
 console.log(trials);
+
+function controls(m,n){
+ const N=m*n,H=cube(m,n),M=H.length,adj=Array.from({length:N},()=>[]);
+ H.forEach(([a,b],i)=>{adj[a].push([b,i]);adj[b].push([a,i]);});
+ const hide=new Uint8Array(M),vis=new Uint32Array(N),q=new Uint8Array(N);
+ let stamp=0,tested=0,disconnected=0;
+ function visit(i,k){
+  if(!k){
+   tested++;stamp++;
+   let max=0,components=0;
+   for(let s=0;s<N;s++)if(vis[s]!==stamp){
+    components++;let a=0,b=1;q[0]=s;vis[s]=stamp;
+    while(a<b)for(const [y,j] of adj[q[a++]])if(!hide[j]&&vis[y]!==stamp){vis[y]=stamp;q[b++]=y;}
+    max=Math.max(max,b);
+   }
+   if(components>1){disconnected++;if(components!==2||max<N-2)throw Error('small nonlocal cut');}return;
+  }
+  for(let j=i;j<=M-k;j++){hide[j]=1;visit(j+1,k-1);hide[j]=0;}
+ }
+ visit(0,4);return {N,M,tested,disconnected};
+}
+console.log(controls(4,10));
 
 ```
