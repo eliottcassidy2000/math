@@ -30,3 +30,13 @@ Take A=6 and B=3b with b≥3 odd. The two offsets k=1 and k=2 have respective de
 3·2^(3b−1) (b+3)² b.
 ```
 These are the three non-common modes on the six-side: their Laplacian cycle terms are (1,4,1) and (3,0,3). Fix any finite collection of primes ℓ≥5 and choose any desired nonnegative valuations e_ℓ. When e_ℓ>0, choose b+4 of valuation e_ℓ; the remaining factors of both expressions are ℓ-units, and so are both generators 6 and 3b. When e_ℓ=0, choose b mod ℓ outside {0,−1,−3,−4}, which is possible for every ℓ≥5. These requirements and b odd assemble by ordinary CRT, with b as large as needed. Thus one can prescribe arbitrary local determinant valuations in the first seam while all the same primes are absent from the second seam and both read degrees. The bank, cycle count, and rational graph Frobenius polynomial agree within every such pair. The construction does not claim that unspecified primes are absent.
+
+## The gcd is also detectable without the polarization
+
+[Kaczynski's modulo-three calculation for {6,9}](https://github.com/eliottcassidy2000/math/commit/a2c3c7c65edd5b9442956b8a4bd8aa9ae6dcc2d4) has a general, uniform exponent. Since the read degrees are incomparable, b=B/g>1; choose any prime ℓ|b. Then
+```
+dim ker(F^A−1 on H₁(G,F_ℓ)) = A − g + gcd(k,A).
+```
+Indeed F^A fixes all A-side vertices and seam edges, and it has g orbits of length b on the B-side. It has A orbits of length b on the cross edges. In a cyclic permutation module the invariant vectors are orbit sums even in modular characteristic. The boundary of each cross-edge orbit sum is one of the B-side orbit sums minus b times its single A-side vertex. Modulo ℓ it therefore spans only the B-side direction, giving exactly g independent boundary columns. The A seam-edge boundaries are differences on A cyclic ports connected by step k, so their incidence rank is A−gcd(k,A) over every field. The two spans are on disjoint sides. The invariant edge module has dimension 2A; subtracting those ranks gives the claimed fixed-cycle dimension. This does not require exactness of the invariants functor: H₁ is literally the kernel of the boundary map and there are no graph 2-boundaries.
+
+Thus distinct admissible gcd classes already differ as unpolarized integral Frobenius modules. This modular test uses a prime dividing the relative orbit length b; it is separate from programming polarization primes absent from *both* reading degrees.
