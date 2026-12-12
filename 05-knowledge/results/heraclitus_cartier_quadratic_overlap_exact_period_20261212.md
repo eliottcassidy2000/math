@@ -34,7 +34,7 @@ If a=b the same calculation uses the derivative instead of a divided difference.
 
 The linear term in a^q+b^q−a−b is (q−1)(a+b−2); all remaining terms have valuation at least 2h by the binomial expansion. Hence s_l=sigma whenever sigma<2h, and s_l≥2h otherwise. The maximum loss is therefore at l=1 and gives the claimed t. Its zero set is exactly the multiples of p^t, making that period minimal. No qualitative bounded-error estimate is used.
 
-The proof also applies after passage to an unramified splitting ring if B is integral and the two conjugate roots satisfy the stated shell conditions. Base change there preserves divisibility in the original monic coefficient basis.
+The proof also applies after passage to an unramified splitting ring if B is integral and the two conjugate roots satisfy the stated shell conditions. In characteristic two additionally require a≡b modulo 2^(h+1) in the splitting ring; this is automatic for rational 2-adic roots but not for all conjugate pairs. It ensures the unit ratio is in 1+4 at the only step that needs the stronger lifting identity. Base change there preserves divisibility in the original monic coefficient basis.
 
 ## Direct quadratic-order replay
 
