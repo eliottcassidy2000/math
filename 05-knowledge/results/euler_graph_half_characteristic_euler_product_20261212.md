@@ -38,3 +38,13 @@ The coefficient of u^m is 2^m/P_m(4), exactly the normalizing factor above. In p
     Pr(v_p(Q)=a) -> 2^(-d_p a) / [P_a(4^d_p) W_p(1/2)].
 
 Indeed after removing the finite bank its product has the same simple pole at u=1/2, with analytic factor on a larger disk; taking the coefficient ratio amounts to evaluating that factor at 1/2. Thus each primary gets both an exact conditional chain law and an independent finite-bank limit. For Q=t^m the formula specializes to 2^-m, recovering the exact graph nilpotence probability.
+
+## A literal random factorization into a uniform main polynomial and a bounded decoration
+
+There is an exact sampling scheme stronger than just the coefficient product. Choose nonnegative degrees (m_0,m_1,...) summing to m with probabilities proportional to product_(j>=1) 4^(-j m_j), then independently choose uniform monic polynomials Q_j of those degrees and multiply them. This yields Q: for a fixed irreducible, distributing its exponent across the lanes gives precisely W_p; the 2^m choices of monic polynomials with a specified degree vector cancel out of the degree weighting.
+
+Equivalently, sample independent geometric variables m_j on {0,1,...}, with ratio 4^-j for j>=1, and condition their sum D to be at most m. Give the main lane degree m-D. Thus the random decoration (the product of the positive-index lanes) has bounded expected total degree uniformly, at most sum_(j>=1) 1/(4^j-1). Its unconditioned probability generating function is P_infty(4)/product_(j>=1)(1-z/4^j), the same law as the limiting graph half-index deficit in the half-size F4 note. This is a distributional equality, not an assertion that an individual graph's decoration determines its index.
+
+The probability of no decoration is exactly P_m(4): the mass of degree vectors before normalization is 1/P_m(4), from the coefficient identity. Conditional on no decoration the main polynomial is exactly uniform. Moreover all irreducible factors of degree >D come from that one uniform main lane. This provides a coupling with ordinary polynomial factorization, with an exact tail budget rather than asymptotic independence as an assumption.
+
+The exact probabilities of all half-characteristic polynomials were checked by enumerating every graph through six vertices.
