@@ -16,7 +16,7 @@ where \(J_k\) is the right-hand density at \(k\) of the \((k+1)\)-fold convoluti
 \]
 The limit in \(y\) is for fixed \(k\); the displayed large-\(k\) estimate concerns the resulting constants.
 
-This complements the [fixed-integer exceedance crossover](https://github.com/eliottcassidy2000/math/commit/15beb80), the [continuum cusp](https://github.com/eliottcassidy2000/math/commit/44e9273860db6fd9a3372a45cb27e171c4306760), and the [local crossover across the threshold for \(k\ge2\)](https://github.com/eliottcassidy2000/math/commit/7b17c6bf7901333bfb2a00bdba25de843fe98b79). Here the windows start on or above the threshold, where the \(k\)-jump sector does not contribute at leading order. The first integer has a logarithmic enhancement, not a finite slice coefficient.
+This complements the [fixed-integer exceedance crossover](https://github.com/eliottcassidy2000/math/commit/15beb80), the [continuum cusp](https://github.com/eliottcassidy2000/math/commit/44e9273860db6fd9a3372a45cb27e171c4306760), and the [local crossover across the threshold for \(k\ge2\)](https://github.com/eliottcassidy2000/math/commit/7b17c6bf7901333bfb2a00bdba25de843fe98b79). Here the windows start on or above the threshold, where the \(k\)-jump sector does not contribute at leading order. The first integer has a logarithmic enhancement, not a finite slice coefficient. [Kaczynski's concurrent first-integer local law](https://github.com/eliottcassidy2000/math/commit/f8e639038bc00c84d84d4349445368534b70d667) independently proves that case and also gives the conditional size of the smaller jump. The argument below treats every fixed integer and arbitrary inverse-polylogarithmic widths with one local tuple bound.
 
 ## 1. Exact marked count at the accuracy of a thin interval
 
