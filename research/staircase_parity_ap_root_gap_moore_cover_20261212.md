@@ -2,6 +2,8 @@
 
 **Proved.** A square L-border is an equivariant pair of staircase layers, with a single marked fixed cell. The corresponding centered arithmetic block has a different invariant after weighting: its unique positive balancing center in degree \(p\ge3\) stays in an explicitly bounded interval immediately below a noninteger offset. In particular **no positive rational arithmetic progression can realize the consecutive \(p\)-versus-\((p-1)\) balance in degree \(p\ge3\)**. Genuine distinct-base non-AP balances exist in degrees 3 through 7. Separately, the parity double cover gives an exact, but not planar-dual, bridge from \(K_5\) to a subdivision of \(K_{3,3}\).
 
+**Literature and scope.** [Felten and Müller-Stach, Theorem 1 and Proposition 4](https://ems.press/content/serial-article-files/45539?nt=1) prove the full nonexistence statement for *all* integer block widths in degrees \(p\ge3\), and bound any hypothetical integral center with the same leading offset below. Their proof combines those analytic bounds with divisibility of the odd power sums and a final 2-adic valuation contradiction. The monic observation below transfers their full exclusion to positive rational step sizes as well. The calculation here is a short bound for the actual **real** root, records its next coefficient explicitly, and keeps the graph comparison and finite non-AP witness separate.
+
 ## 1. The L-border is two layers, with one center that cannot be paired
 
 In positive coordinates grow the square from side \(m\) to side \(m+1\). The added L has two \(m\)-cell legs exchanged by transpose, plus a fixed corner. Growing the staircase through the antidiagonals \(i+j=m+1\) and \(i+j=m+2\) adds layers of lengths \(m\) and \(m+1\). Under transpose the odd-length layer has a single fixed cell and every other cell belongs to a swapped pair. Thus the two added sets are equivariantly bijective: match the corner to the fixed cell, order the \(m\) pairs lexicographically by their upper representatives, and send each such representative to the corresponding upper representative. Equivalently \((m+1)^2-m^2=T_{m+1}-T_{m-1}=2m+1\) with \(T_u=u(u+1)/2\).
@@ -38,7 +40,16 @@ This sharpens the qualitative large-\(m\) obstruction in the [concurrent centere
 * For **every \(p\ge3\)** the distance from \(\eta\) to the integer immediately below it is at least \(1/(6p)\). If \(m\ge p/3\), the bound above is at most \(3/(20p)<1/(6p)\). Hence \(b\) cannot be integral. In particular \(m=p-1\), the exact term-count ladder with exponent \(p\), never balances at positive rational equal spacing.
 * If \(p\not\equiv3\bmod12\), that downward distance is at least \(1/12\). The smaller sufficient condition \(m(m+1)\ge p/5\) already excludes a rational balance.
 
-These results do not exclude all small \(m\) at arbitrary large \(p\). An exact integer replay of the complement \(m<p/3\) for \(3\le p\le100\) finds no root in its 1,617 parameter pairs; this is finite evidence only.
+
+For fixed \(p\) one can also determine the next coefficient. Put \(K=m(m+1)\). The degree-five term uses \(S_5=K^2(2K-1)/12\), and all degree-seven and higher terms are \(O_p(K^{-2})\) after dividing by \(b^{p-1}\). Since \(\delta=\eta+O_p(K^{-1})\), expansion of the degree-three and degree-five contributions yields
+\[
+ \delta
+ =\eta+\frac{\binom p5/(3p^4)-2\eta^2/p}{K}+O_p(K^{-2})
+ =\eta-\frac{(p-1)(p-2)(2p^2-4p-1)}{180p^3K}+O_p(K^{-2}).
+\]
+As usual \(\binom p5=0\) for \(p<5\). The coefficient is negative for every \(p\ge3\).
+
+The elementary estimate alone does not exclude all small \(m\) at arbitrary large \(p\); the cited theorem does. An exact integer replay of the complement \(m<p/3\) for \(3\le p\le100\) finds no root in its 1,617 parameter pairs; this is finite evidence only.
 
 ## 3. Distinct bases do balance after moving off the AP
 
