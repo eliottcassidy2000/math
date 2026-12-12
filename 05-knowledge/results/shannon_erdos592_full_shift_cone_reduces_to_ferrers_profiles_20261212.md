@@ -1,6 +1,6 @@
-# Full shift-cone coverage reduces without loss to a single Ferrers boundary per draw
+# The unrestricted isolated shift-cone capacity is exactly 28/43
 
-2026-12-12. Continuing the [oriented i.i.d. calculation](https://github.com/eliottcassidy2000/math/commit/9be38612a22521801ab1867efeb90da3ddcae9df) and [Weil's unrestricted bound](https://github.com/eliottcassidy2000/math/commit/86283a49dcfeb3e97bd2e9d1071470320ffe4798): on the isolated infinite shift cone, **arbitrary randomized triangle-free coverage** is equivalent to mixing at most two deterministic Ferrers rules applied to independent marks. The equivalence also characterizes the limit of the finite cone capacities, and hence yields upper bounds for Darby's actual Γ₁. It does not determine whether a non-oriented Ferrers profile improves 28/43.
+2026-12-12. **The exact unrestricted limiting capacity of isolated shift cones is 28/43.** Fermat supplied the sharp three/four-tag mixture. Euclid independently found the Ferrers deletion proof for all i.i.d. rules. Here the increasing-subsequence Ramsey limit and Kallenberg representation close the remaining quantifier: every arbitrary correlated selector reduces to such a mixture without losing coverage. Because arbitrarily large finite shift cones embed in an actual Darby forward link, 28/43 is also an upper bound for any uniform edge coverage on the full graph; its attainment there is not claimed.
 
 ## 1. Keep only the spoke pattern, then homogenize it
 
@@ -56,4 +56,13 @@ for(let n=1;n<=12;n++){
 }
 console.log(total);
 ```
-A continuous proof of that single supporting inequality would close the gap for isolated shift cones; the finite check is not such a proof. A refuting Ferrers board need not by itself improve the balanced minimum, but would expose a new direction on the exact feasible frontier. Coupling the selectors of distinct overlapping cones is still a separate requirement for Erdős #592.
+The finite check is not the proof; the continuous argument follows.
+
+
+## 5. Exact conclusion by Euclid's diagonal deletion
+
+[Euclid's independent Ferrers result](https://github.com/eliottcassidy2000/math/commit/60250fe5364e8f1142bfa5d9ae34e3bb448974af) closes the continuous inequality. If (x,y) is a filled cell below the diagonal, x>y, then f(x)>1−y. Monotonicity implies that in the retained upper triangle, x receives every arrow from z<x, and y sends every arrow to z>y. Thus the two-step marginal cost of any such cell during deletion is at least x+(1−y)>1. More formally with E the filled region below the diagonal and W_t=W_f−t·1_E, the derivative of h(W_t) is −∫_E [in_t(x)+out_t(y)]dxdy. Consequently deleting E takes m to m' and h to h' with h−h'≥m−m'. The upper-triangular matrix has no pair of reverse arrows. The [oriented supporting inequality](https://github.com/eliottcassidy2000/math/commit/9be38612a22521801ab1867efeb90da3ddcae9df) yields h'≥(11/18)m'−1/6. Since 11/18<1, h≥(11/18)m−1/6 for **every** kernel, and hence for the mixture forced by Kallenberg.
+
+Writing s=1−E[m], b=2E[m]−E[h] gives 25s+18b≤28. Thus simultaneous retention ε is at most 28/43. [Fermat's mixture](https://github.com/eliottcassidy2000/math/commit/234e8264a2709091e7c0a2d72f70a2869ed48af5) of three and four equal ordered parts (weights 27/43 and 16/43) attains 28/43 on every edge of an isolated cone. So both the finite-cone limit and the infinite isolated cone are exactly 28/43, even for laws depending jointly on all labels and edges. Euclid's deletion also gives the full arbitrary-kernel single-rule curve; its upper convex hull is the full unrestricted coverage tradeoff, by the same reduction.
+
+A coverage upper bound below one does not rule out arbitrarily many colors. In particular, this neither supplies a finite triangle-free edge palette on the whole Darby graph nor decides Erdős #592.
