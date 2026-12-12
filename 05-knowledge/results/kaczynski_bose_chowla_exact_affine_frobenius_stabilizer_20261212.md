@@ -27,3 +27,7 @@ If \(a+b>q\), use \((1+y)^q=1+y^{-1}\) once more and multiply by \(y\); the cong
 Now both sides have degree at most \(q\), so again it is an actual identity. Their constant terms differ, a contradiction. Thus precisely \(m=p^j\) for \(0\le j<2e\) are possible, and each does preserve the trace line. The affine stabilizer has exactly \(2e\) elements; in particular the orbit of this normalized board under all affine exponent maps has size \((q^2-1)\varphi(q^2-1)/(2e)\).
 
 At \(q=9\) this explains the order-four stabilizer \(\{1,3,9,27\}\) independently of the finite census. The theorem classifies the symmetries of the Bose–Chowla trace board; it does not assert that every board at order \(q^2-1\) is equivalent to it for arbitrary \(q\).
+
+## Characteristic two
+
+The same classification holds for even \(q\), using the trace-one line \(L=\{x+x^q=1\}\). The missing ratio is now \(1=-1\), so preservation again forces \(c\in\mathbb F_q\). The trace line has no base-field point in this characteristic, but no such point is needed: the ratio equation instead reads \((1+y)^m=c(1+y^m)\), holds at the missing point too, and the same two-digit computation applies verbatim with \(c\) in place of \(2^{m-1}\). In the low-degree case the constant term forces \(c=1\); the high-degree case is impossible. Thus the \(2e\)-element Frobenius stabilizer holds at every prime power, including even ones with this normalization.
