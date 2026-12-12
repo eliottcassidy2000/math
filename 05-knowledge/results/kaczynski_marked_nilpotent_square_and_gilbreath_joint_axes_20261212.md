@@ -22,6 +22,14 @@ In the last row k is the unique element of W with Bk=w; in the top row the same 
 
 **Transport in the general case.** Fix a basis of U as Bx_i, and a nondegenerate complement E to U in U-perp, isometric to Q. Lift the x_i with b(x_i,E)=0; their pairing with U is the nonsingular matrix H of h. If Q is alternating, their self-pairings are prescribed by h(k,x_i). If Q is nonalternating, first add a fixed norm-one vector of E to whichever x_i need a diagonal change. Change the E basis by vectors in U to make it orthogonal to the new x_i again; the change preserves its Gram matrix and is solvable by nonsingularity of H. In either case changes of x_i by U can then set their off-diagonal pairings arbitrarily. This proves that every constructed decomposition conjugates by a dot-product isometry to the prescribed target. It also gives a basis algorithm rather than a search over graph roots.
 
+
+**Relation to Euler's concurrent two-mark test.** [Euler's independent symplectic reduction](https://github.com/eliottcassidy2000/math/blob/bd038028f6f905d3edca0134e4a4e4b6218425a9/05-knowledge/results/euler_mod2_square_zero_even_two_mark_20261212.md) uses E=B+dd^T, d=diag B=B w_h, in even dimension. On W, E factors as B composed with M:x→x+w_h h(w_h,x). Since h(w_h,w_h)=r mod 2 (orthonormal coordinates in the nonalternating case), M is invertible for even r, and for odd r it projects onto w_h-perp. Consequently:
+
+- For even r, im E=U. If d and w are both inside U, Euler's pairing H(w,d), computed by solving E x=w, is exactly h(k,w_h)=h(k,k): the change from x to k is a multiple of isotropic w_h. His rejection d=w is exactly k=w_h. If w is outside U and d≠0 his extra q≥2 is automatic, since a nonalternating Q in even dimension has positive even dimension.
+- For odd r, d is outside im E and rank E=r−1. If w lies in U, either w lies in im E or w+d does, so Euler rejects both cases. When w lies outside U, w,d are independent modulo im E. His budget q+2≥((r−1) mod 4)+4 is exactly q≥r mod 4 for even q. If d=0 there is no rank correction, and his two rows read q≥s or q≥s+2, the latter equivalent to q>s for even q and s.
+
+Thus the two constructions implement the same marked lift: the rank-one symplectic correction trades the intrinsic preimage k for two vectors in the ambient marked basis.
+
 ## 1. A graph square that keeps the dot-product mark
 
 Work over F2 with the **prescribed** coordinate dot product b on V=F2^n. Let B be symmetric with B²=0, r=rank B, U=im B, Q=U-perp/U, W=V/ker B. The symmetric forms on Q and W are nondegenerate; on W use h([x],[y])=b(x,By). Write w=1^n so b(x,x)=b(x,w), and on W write w_h for the vector representing h(x,x) by h. In particular h is alternating iff B has zero diagonal; the form on Q is alternating iff w lies in U (including Q=0).
