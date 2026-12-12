@@ -4,7 +4,7 @@
 
 ## Scope of the eight reported results
 
-These are **source-reported theorems**, not eight newly verified or formally accepted results from us. The catalogue uses separate result and Lean fields; the indicated packages have written arguments and scope notes, not a claim of Lean verification for these eight statements. Only the local #66 calculation below was independently replayed in this pass.
+These are **source-reported theorems**, not eight newly verified or formally accepted results from us. The catalogue uses separate result and Lean fields; the indicated packages have written arguments and scope notes, not a claim of Lean verification for these eight statements. In particular the [#819/#840 sharp manuscript](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/erdos-819-quasi-sidon/sharp/README.md) explicitly labels itself a written proof candidate. Its table rows below state the claimed conclusions, not verification status. Only the local #66 calculation below was independently replayed in this pass.
 
 | Problem | Scope of the pinned package | Do not infer |
 |---|---|---|
