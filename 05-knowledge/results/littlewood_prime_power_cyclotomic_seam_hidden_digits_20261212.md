@@ -70,3 +70,20 @@ E=\sum_{r=1}^{\ell}\max(k,i_r-b_r)-i_\ell+b_*.
 This follows by multiplying the stated scalars on the common sheets and dividing out the final transfer's scalar \(p^{i_\ell-b_*}\); equality over the split rational representation implies equality over the marked integral module. More concretely, the norm followed by reduction contributes \(p^{j-\max(b,c)}\) at a joint of level \(j\) and bottlenecks \(b,c\), leaving bottleneck \(\min(b,c)\). Thus the condition \(E<k\) is both necessary and sufficient for a nonzero product along a selected chain. Every general product expands as a sum of such chains, so a nonzero product of length \(\ell\) exists precisely when some allowed chain passes this test.
 
 Now \(E\ge\ell k-a\). Hence no product of length \(1+\lceil a/k\rceil\) survives. On a full ladder let \(\ell=\lceil a/k\rceil\) and climb from 0 to \(a\) in \(\ell\) positive jumps, each at most \(k\), taking \(b_r=i_{r-1}\). Then \(b_*=0\) and \(E=\ell k-a<k\), which attains the bound. The statement also covers \(a=0\), where the hidden ideal is zero. This proof uses the unscaled sheets throughout; dividing the individual transfer values by powers of \(p\) gives a different measurement.
+
+## Arbitrary cycles: coprime sector multiplicities are visible in the hidden count
+
+Let the actual marked permutation have cycles of lengths \(p^{a_i}b_i\) with \(p\nmid b_i\). Read the content on all eigenvalue sheets using unscaled root evaluation in the usual cyclic polynomial coordinates on each orbit. For any ordered pair of orbits \(i\to j\), set \(m_{ij}=\min(a_i,a_j)\), \(d_{ij}=\max(0,a_j-a_i)\), and
+\[
+H_{ij}=\min(k,d_{ij})\,p^{m_{ij}}+
+       D(m_{ij},\max(0,k-d_{ij})),\qquad D(a,0)=0 .
+\]
+Then the exact base-\(p\) logarithm of the hidden-kernel size for the whole commuting algebra is
+\[
+\sum_{i,j}\gcd(b_i,b_j)H_{ij}.
+\]
+Moreover, **the prime-to-\(p\) cycle lengths do not change the nilpotence index**: use just the set of occupied \(p\)-power depths in the chain test.
+
+To prove this, extend scalars faithfully and finitely to an unramified \(p\)-adic ring containing the roots of unity of all orders \(b_i\). For instance, choose residue degree \(f\) with \(\operatorname{lcm}(b_i)\mid p^f-1\); the distinct residue roots lift by Hensel. The prime-to-\(p\) part of the cyclic action now has orthogonal integral character projectors, using only division by its order, a unit. An orbit of length \(p^{a_i}b_i\) has one regular \(p^{a_i}\)-cycle in each of its \(b_i\) elementary character sectors (write its cyclic group as the product of its two primary parts). Thus an ordered pair has \(\gcd(b_i,b_j)\) shared characters. On each shared sector a map is a normalized multiplier in \(R_{m_{ij}}\) times the unscaled norm factor \(p^{d_{ij}}\) on sheets. Projecting and undoing the prime-to-\(p\) coordinate charts only uses unit matrices and scalars, so no extra hidden digits are introduced. If \(k\le d_{ij}\), all \(k p^{m_{ij}}\) digits of the multiplier are hidden. Otherwise the read sees precision \(k-d_{ij}\) and the top \(d_{ij}\) digits in every coefficient are free, in addition to the Smith deficit \(D\). The resulting ranks and Smith exponents descend unchanged, since a finite free unramified base change does not change powers of \(p\) (over the extension count in residue-field digits, rather than base-\(p\) digits).
+
+Products preserve the character sectors. Every sector has an occupied-depth subset of the trivial sector, which sees every orbit. A surviving chain in any sector can be copied in the trivial sector; conversely the trivial sector is a summand. Faithfully extending scalars does not change whether any power of the hidden ideal is zero. This proves the nilpotence assertion and separates two different observers: prime-to-\(p\) lengths affect the *amount* of hidden data, while only the occupied \(p\)-power depths govern its maximum lifetime.
