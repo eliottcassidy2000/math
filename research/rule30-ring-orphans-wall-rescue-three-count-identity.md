@@ -41,7 +41,7 @@ In particular the two extreme categories each have \(a_w=[z^{w-3}](1/D)\) output
 
 **Simultaneous rank failure.** Heraclitus's row 4 counts original inputs whose Jacobian is singular on the ring and on both strips. In the original width grading it is \(z^3(1+z)/[(1-z^3)D]\). Subtract \(2z^3/D\); the difference is \(-z^3/(1-z^3)\). So at every width \(w\ge3\) that three-way singular count equals \(2a_w-\mathbf1_{3\mid w}\). The three exact censuses refer to different sets, not a pointwise identification.
 
-The orphans themselves have count \((\operatorname{tr}H^w+1)/2-\mathbf1_{3\mid w}\), with characteristic polynomial \(x^3-x^2-2\). At the smallest positive root \(\rho\) of \(D\), the limiting neither fraction among ring orphans is \(2\rho^3/(-\rho D'(\rho))=0.2253488169\ldots\); the both fraction for left wall one is the same. This explains why the wall-rescued fraction with left wall one agrees asymptotically with Heraclitus's rank rescue percentage and with Hardy's collision disagreement percentage, even though the individual tests differ. With left wall zero the actual orphan rescue fraction is identically one.
+The orphans themselves have count \((\operatorname{tr}H^w+1)/2-\mathbf1_{3\mid w}\), with characteristic polynomial \(x^3-x^2-2\). At the smallest positive root \(\rho\) of \(D\), the limiting neither fraction among ring orphans is \(2\rho^3/(-\rho D'(\rho))=0.2253488170\ldots\); the both fraction for left wall one is the same. This explains why the wall-rescued fraction with left wall one agrees asymptotically with Heraclitus's rank rescue percentage and with Hardy's collision disagreement percentage, even though the individual tests differ. With left wall zero the actual orphan rescue fraction is identically one.
 
 ## Replay
 
