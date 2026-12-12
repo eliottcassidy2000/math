@@ -2,7 +2,7 @@
 
 2026-12-12. **Proved:** at every intrinsic precision 2^k with k≥3, a set-theoretic section of the visible unit group multiplies correctly on at most 5/8 of all ordered pairs. The bound is sharp on an individual two-bit cell with independent boundary gauges, not claimed sharp for a single global section. At k=2 the same argument with the surviving upper-entry involution gives the weaker ceiling 3/4. At k=1 the unit group does split.
 
-This is a quantitative continuation of [the hidden-square obstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1797049850206079) and the [two-bit relay](hadamard_signed_square_all_depth_two_bit_relay_20261212.md). The one-bit comparison is [Lagrange's 3/4 theorem for norm sections](lagrange_sunrise_dyadic_norm_section_sharp_pair_defect_20261212.md); here there are two detected characters at once, as well as their sum.
+This is a quantitative continuation of [the hidden-square obstruction](https://app.slack.com/archives/C0CR5PHT4LR/p1797049850206079) and the [two-bit relay](hadamard_signed_square_all_depth_two_bit_relay_20261212.md). The one-bit comparison is [Lagrange's 3/4 theorem for norm sections](lagrange_sunrise_dyadic_norm_section_sharp_pair_defect_20261212.md); here there are two detected characters at once, as well as their sum. See also [Lagrange's parallel conjugated-toggle proof](lagrange_sunrise_signed_relay_two_bit_agreement_ceiling_20261212.md); the normal-packet argument below packages the entire last digit and isolates the general rank-m ceiling.
 
 ## Normal last-digit packet
 
