@@ -15,7 +15,11 @@ Both sets have size s. Their reflection colors are 2s−2 and 2s+2. They meet ju
 
 For a loose cycle of k=2h+3 edges, extend these sockets in the two parity lanes with h size-s progressions of step two each, advancing 2(s−1) per edge. Close on the right by an interval of size s beginning at the lower of the two final consecutive sockets. For h=0 those sockets attach directly to the right interval. This uses k(s−1)+1 coordinates and leaves just the hole at 1.
 
-Adjacent colors in the prefix differ by four. For h≥1 the first lane gaps are at most 4(s−1), and every subsequent join is also at most 4(s−1), below the chart length. For h=0 the largest prefix-to-right gap is 3(s−1), again below the length. Thus all color distinctions work modulo the ambient order. For s=3 and k=3, take the integer triples [0,1,2], [0,3,6], [2,4,6], with hole 5. For s=3 and k≥5, the earlier triple charts are already no-slack; a one-hole chart is not needed. Equivalently the theorem can treat these components as free of the odd-odd exceptional count.
+Adjacent colors in the prefix differ by four. For h≥1 the first lane gaps are at most 4(s−1), and every subsequent join is also at most 4(s−1), below the chart length. For h=0 the largest prefix-to-right gap is 3(s−1), again below the length. Thus all color distinctions work modulo the ambient order. For s=3 and k=3, use [0,2,4], [0,3,6], [3,4,5], leaving hole 1. For s=3,k=5, use [0,2,4], [2,6,10], [8,9,10], [5,7,9], [3,4,5], again leaving hole 1. For larger odd k use this six-edge left path on coordinates 0,…,13 (hole 1), in order from the higher socket to the lower:
+    
+    [3,8,13], [2,5,8], [0,2,4], [4,7,10], [9,10,11], [6,9,12].
+    
+Its two sockets 12 and 13 support (k−7)/2 equal length triple lanes and the right triple, giving the claimed one-hole chart. The left-path color gaps are at most 10; at the two exits the maximal gap is 10 with no lane and 14 with a positive-length lane, both below the respective chart lengths.
 
 ## Reciprocal filling of the holes
 
