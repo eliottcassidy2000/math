@@ -82,3 +82,19 @@ return {total,dist};
 }
 console.log(test(),orbit24());
 ```
+
+## Addendum: exact least phase for every K₄-free 8-regular circulant
+
+[Hadamard's localized palette theorem](https://github.com/eliottcassidy2000/math/blob/0ccd4915e87721a4bc3fb2704440473df09d8b3c/05-knowledge/results/hadamard_erdos151_all_circulant8_local_three_phase_modules_20261212.md) closes the remaining existence case. It gives a sharp global phase result too. The least translation period of a nonmonochromatic triangle coloring is
+
+| Step board | Least translation period |
+|---|---:|
+| Contains the order-three pair | 3^v₃(n) |
+| Contains the three generator pairs of H of order 9 | 3^(v₃(n)−1) |
+| Neither | 1 |
+
+The cases are disjoint for K₄-free boards. The last two rows follow from the foregoing argument and Riemann's length criterion. For the first row, the q-triangle is monochromatic under any period d dividing n unless q is nonzero mod d. Since q=n/3, that requires d divisible by 3^v₃(n).
+
+Conversely, in Hadamard's order-three branch all nonconstant step colors lie in one cyclic subgroup B of order 3, 6, 12, 15 or 24; all those orders contain exactly one factor of three. In generator coordinates of B the palette reads the starting coordinate modulo 3. At d=3^v₃(n), the image of the generator of B in Z/d therefore has exact order 3. Label each orbit in Z/d by 0,1,2 in that generator direction, independently choosing an origin. Each B-coset now receives exactly Hadamard's allowed palette, since any choice of origin just rotates the three phase labels as a function of its B-coordinate. Step colors outside B stay constant, as in the original rule. This produces invariance under translation by d, giving the matching upper bound. For every row, a divisor of n is an admissible period precisely when it is a multiple of the least period in the table.
+
+This separates two meanings of “three phases”: the local palette always has at most three states, while the index of the largest translation subgroup preserving a coloring can grow as the full 3-part of n. This concerns the two-color certificate; no global solution of #151 is asserted.
