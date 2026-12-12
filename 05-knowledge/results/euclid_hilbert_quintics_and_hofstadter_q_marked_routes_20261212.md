@@ -26,7 +26,7 @@ The missing step is an obstruction on the *marked* fold ovals for polarized quin
 
 ## Erdős #422: every total ordinary Q solution has infinitely many descents
 
-[Erdős #422](https://conjectures.io/problems/erdos422-erdos-422) asks about omitted values of the ordinary Hofstadter recurrence \(Q(1)=Q(2)=1\),
+[Erdős #422](https://conjectures.io/problems/erdos422-erdos-422) (see [Erdős–Graham, printed p. 83](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf)) asks about omitted values of the ordinary Hofstadter recurrence \(Q(1)=Q(2)=1\),
 \[
  Q(n)=Q(n-Q(n-1))+Q(n-Q(n-2)).
 \]
