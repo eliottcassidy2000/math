@@ -1,6 +1,6 @@
-# Frankl 161: the four-active path has no tagged lift
+# Frankl 161: the four-active path has no tagged lift and only a 15-column clean boundary
 
-December 12, 2026. **Conditional branch exclusion**, not a stronger universal lower bound for [Long's proposed 161 threshold](https://github.com/long-mathematics/frankl-union-closed-sets/blob/244d20f886663d1b97aa9b6efa704b4b1afaa2cd/research/finite161/README.md). In the stabilized no-triple antichain branch, fix a seven-edge tight direction x, exactly three tight columns x,y,z, and two split projected degree-77 witnesses u,v. If the rank-four witness graph is the four-vertex path and at least one family of tight bases for y,z contains a witness tag, there is no 80-row x-bearing lift for any n≥15. The both-clean path is not excluded here.
+December 12, 2026. **Conditional branch exclusion**, not a stronger universal lower bound for [Long's proposed 161 threshold](https://github.com/long-mathematics/frankl-union-closed-sets/blob/244d20f886663d1b97aa9b6efa704b4b1afaa2cd/research/finite161/README.md). In the stabilized no-triple antichain branch, fix a seven-edge tight direction x, exactly three tight columns x,y,z, and two split projected degree-77 witnesses u,v. If the rank-four witness graph is the four-vertex path and at least one family of tight bases for y,z contains a witness tag, there is no 80-row x-bearing lift for any n≥15. With both families clean, the only remaining case from this cut has n=15, one family supported on the empty inactive bank, and the other on exactly a full and an empty bank.
 
 Use the [lift notation and shell](frankl161_original_lift_budget_five_active_exclusion_erdos_20261211.md) and the [tagged-family lemma and quotient](frankl161_path_plus_edge_all_inactive_splits_excluded_erdos_20261212.md). A basis of y or z omits x and the other tight mark; its family has empty intersection after deleting its own tight mark. A tagged family is one having a basis containing u or v. Each basis has at most one tag. Every tight family contains a clean (untagged) basis. Moreover the union of the active supports of an entire tagged family is independent: a witness plus an active edge would put the joined x-free row in the x-bearing upper ideal even though it lacks the other tight mark, which must be constant on the seven complete edges. These facts from the earlier tagged-family lemma do not depend on the number of active columns.
 
@@ -32,7 +32,9 @@ For two actual inactive bank traces on each side there are four union traces, wi
 
 In the full/empty replay rank forces a tagged empty-bank basis to be a maximal independent pair plus one tag. A clean empty-bank basis is an active co-singleton or full active. The full bank may use every allowed projection and must contain a clean basis if tagged. Check joint omission across both banks. Compute the singleton charge as the sum of the two table sizes less one shell row. In the double layer only the full/full, full/empty and empty/full packet outputs share the full bank; their union loses Q. The empty/empty packet outputs lose no shell rows. This is a physical inactive-trace calculation, not a marginal gain inferred from the six-bit mask counts.
 
-Thus the conditional four-active path survivor is restricted to two clean tight families (already restricted to n≤17 by the prior clean-only bound). No inference is made for the claw, matching or other global branches.
+## Both-clean boundary
+
+Without singleton increments, the same six-bit gate gives clean/clean minimum 38. Two one-bank families force 15 rows in each of the three layers, since their common double table is the same 15 masks, all with empty inactive trace. If both are multi-bank, the singleton repeats already bring the score to 42; a third bank gives at least three more, and otherwise one double union trace omitting at least two inactive points restores all three full-active tag rows. If exactly one family has one bank, the score before double refunds is 40; three or more banks in the other family bring it to 43 and any nonfull trace restores both full-active singleton tags. With two banks on the other side, if both are nonfull they each restore these two physical rows, since the one-bank side has empty trace. The remaining configuration is precisely a one-bank clean side against a full/empty clean side. Its physical charge is at least 43 (485 output pairs for the full/empty side; minimum in four). This leaves n=15 at equality, not a feasible 161-row family. No inference is made for the claw, matching or other global branches.
 
 Archive prompts: [March tournament tetrad](https://github.com/eliottcassidy2000/math/commit/0979d968b6d52186e71f026113b8e97042bd8894) suggested carrying the inactive-bank coordinate alongside the projected family; [July cross-shell finite emptiness](https://github.com/eliottcassidy2000/math/commit/5cdee166bfad1d2f5ba3dd43d6fa9c01e3214c1d) suggested using a finite exact gate after shell elimination; [September landing multiplicity](https://github.com/eliottcassidy2000/math/commit/1ad2808516b37550a1fa8125e2fc719182c637b2) suggested counting multiple landings in one trace instead of forgetting them. These are method prompts, not transferred theorems.
 
@@ -80,8 +82,9 @@ function min(A,B){
 const CT1=min(unique(tables(15,false,60,true)),T).best;
 const CT2=min(C,T).best+2;
 const TT=min(T,T).best;
-if([CT1,CT2,TT].join()!=="39,41,42")throw Error("gate");
-return {CT1,CT2,TT};
+const CC=min(C,C).best;
+if([CT1,CT2,TT,CC].join()!=="39,41,42,38")throw Error("gate");
+return {CT1,CT2,TT,CC};
 ```
 
 ```js
@@ -127,5 +130,12 @@ for(const b of tags){
  }
 }
 if([ct,ct2,tt,G.length,tags.length].join()!=="49,47,52,485,267")throw Error("physical");
-return {ct,ct2,tt,tested};
+let cc=Infinity,ccCount=0;
+for(const b of G){
+ const price=pop(clean)+b.single+pop(or(clean,b.full)&~SHELL)+pop(or(clean,b.empty));
+ if(price<cc){cc=price;ccCount=0;}
+ if(price===cc)ccCount++;
+}
+if(cc!==43||ccCount!==4)throw Error("clean boundary");
+return {ct,ct2,tt,tested,cc,ccCount};
 ```
