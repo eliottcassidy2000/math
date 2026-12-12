@@ -18,6 +18,17 @@ For an arbitrary cover there are at most \(12=6+6\) forbidden pairs per row or c
 
 As in the [within-fiber product](https://github.com/eliottcassidy2000/math/blob/19d7ce819733dbf4025359ac3f6ba07a45d78098/research/erdos600_two_mark_insertion_inventory_and_fiber_product.md), a separate cap-two graph can be placed in each fiber on top of these additions. Every block across two distinct fibers is still a partial matching, so no new triangle can use an inside-fiber edge and a vertex elsewhere. The cross-fiber bound does not rely on this separate product.
 
+
+## Stronger all-new construction: plant a two-degenerate graph on each transversal
+
+The same layers give an improved bound when three new edges may form a triangle. In each layer, number the three points on each parallel line arbitrarily, and take one transversal per point number. Each of the nine transversals is an independent set of size nine. On each, order its vertices, and take the square of that path: connect indices at distance one or two. Each edge is in one or two triangles, there are 15 edges, and each vertex has at most two earlier neighbors.
+
+More generally let \(H\) be any graph on an independent group of base vertices whose vertices are ordered with at most \(d\) earlier neighbors. Assume every edge of \(H\) lies in one or two triangles. Starting from the first vertex, assign its fiber a label bijection with \(\{1,\ldots,m\}\). Given the earlier label bijections, each earlier neighbor forbids at most six fiber matchings for the next vertex, one from each old route. Per row and column there are thus at most \(6d\) forbidden assignments. For \(m\ge12d\), Hall gives a label bijection avoiding them all. Continue and add an \(H\)-edge between equal labels across each requested pair of fibers.
+
+No added edge has an old witness, and no triangle with two added edges can have one old edge because the base group is independent. Triangles in the added graph are precisely those of the \(m\) copies of \(H\) given by the common labels. Different groups are disjoint. Therefore the nine path-square transversals, with \(d=2\), add **135m = 5N/3 cross-fiber edges** for every \(m\ge24\), improving the two-new-edge bound \(2N/3\). Both leave the within-fiber construction independent as before.
+
+For the single-triangle cyclic voltage with \(m\ge3\), omit the marked line and use three distinct sheet shifts according to index modulo three, rather than Hall. Adjacent indices in a path square have different shifts, so all their old route counts remain zero. Three transversals have size eight and six have size nine, giving \((3\cdot13+6\cdot15)m=129m\) added edges in this example. The two-new-edge construction remains useful at \(m=2\), where three distinct shifts are unavailable.
+
 ## Example replay
 
 Number coordinates in base three with \(a\) least significant. For the marked triangle \(\{1,4,7\}\), use \(u=(0,1,0,0)\), the 26 triples below, and shift by one. Direct triangle counts for \(m=2,3,5\) are respectively 104, 156, 260 newly added edges with one witness, and 52, 78, 130 old edges upgraded to two witnesses; all other old edges retain one witness.
