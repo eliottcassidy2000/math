@@ -28,7 +28,7 @@ No subset of this *fixed* 232-edge seed can improve this efficiency via shedding
 
 ## Exact replay
 
-The edge list is from the linked Riemann certificate. Independently checks its caps and all original triangles, the 502-node closure network, and 540 direct two-factor book counts.
+The edge list is from the linked Riemann certificate. Independently checks its caps and all original triangles, the 504-node closure network, and 540 direct two-factor book counts.
 
 ```js
 const ok=(b,s)=>{if(!b)throw Error(s)};
@@ -99,6 +99,15 @@ for(let type=0;type<3;type++)for(let i=0;i<180;i++){
  let z=0;for(let u=0;u<81;u++)for(let v=0;v<81;v++)z+=Number(!!(edge([a,b],[u,v])&&edge([c,d],[u,v])));
  ok(z>=1&&z<=6&&(type===0||z===6),"direct two-factor book");
 }
+// Compare the uniform mask-15 repair's untouched contacts.
+const H15=(i,j)=>((15>>(i/9|0))^(15>>(j/9|0)))&1;
+const adj15=(i,j)=>A[i][j]||i%9===j%9&&H15(i,j);
+let clean15=0;
+for(let i=0;i<81;i++)for(let j=i+1;j<81;j++)if(A[i][j]){
+ let n=0;for(let k=0;k<81;k++)n+=Number(!!(adj15(i,k)&&adj15(j,k)));
+ if(n===1)clean15++;ok((n===1)===(Math.floor(i/9)===Math.floor(j/9)),"equal-tail clean set");
+}
+ok(clean15===162,"uniform count");
 console.log({cleanTriangles:11, cleanEdges:clean.length, minCut:232*777, twoFactorChecks:540});
 
 ```
