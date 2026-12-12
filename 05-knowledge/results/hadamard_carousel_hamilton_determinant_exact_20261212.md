@@ -21,10 +21,10 @@ In particular the norm is at most \(2/\pi\), by taking \(2m\)-th roots as \(m\to
 For \(|t|\le1\), the determinant logarithm is an absolutely convergent **positive** sum of exactly the needed absolute moments:
 \[
 \log R_K(t)
-=\log\frac{\det(I+t^2(-K^2))}{\det(I-t^2(-K^2))}
+=\frac12\log\frac{\det(I+t^2(-K^2))}{\det(I-t^2(-K^2))}
 =\sum_{j\ge0}\frac{t^{4j+2}}{2j+1}\operatorname{tr}(-K^2)^{2j+1}.
 \]
-Here the determinant convention matches \(R_K(t)=\exp(2\sum_i\operatorname{atanh}(t^2s_i))\) for one \(s_i\) per real rotation plane. The balanced carousel realizes the whole cotangent-limit spectrum by its odd Fourier harmonics. Euler's cosine and hyperbolic cosine products now give the exact bound
+Here the square-root convention matches \(R_K(t)=\exp(2\sum_i\operatorname{atanh}(t^2s_i))\) for one \(s_i\) per real rotation plane. The balanced carousel realizes the whole cotangent-limit spectrum by its odd Fourier harmonics. Euler's cosine and hyperbolic cosine products now give the exact bound
 \[
 R_K(t)\le \frac{\cosh t}{\cos t},\qquad |t|\le 1.
 \]
