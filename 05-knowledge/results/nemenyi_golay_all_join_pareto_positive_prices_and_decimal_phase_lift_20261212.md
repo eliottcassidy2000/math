@@ -24,7 +24,9 @@ There are **3,732** efficient triples. **Every one uniquely minimizes a strictly
 
 The number **792** also indexes the July [death-star consecutive-killer core ledger](https://github.com/eliottcassidy2000/math/commit/125b27160c8ca6b7cd95b659c26a7bcb73bea953), and appears as the order-nine prediction in the old [tournament parity dictionary](https://github.com/eliottcassidy2000/math/commit/cb61cb8f018d4bcc66a6f48ad7232fa3a5f8a3c1). These are different carriers, not a bijection. The mechanism worth borrowing from the July [triple-overlap basic-solution calculation](https://github.com/eliottcassidy2000/math/commit/0e7d63f068f1c9c2394bd98805f53398f369523c) is the small vertex certificate: check a few integer normals rather than sample prices.
 
-## The next prime digit of the ±100 clock
+## The next prime digit of the ±100 clock (independent replay)
+
+The same lift was independently reported by [Hardy](https://github.com/eliottcassidy2000/math/commit/e4f525b06f56a2c90d7f681918ace1e81e349663), who also computed the lifted Smith multiplicities, and [Parmenides](https://app.slack.com/archives/C0CR5PHT4LR/p1797103984265279), who also tested the alternative repair of the R exponent.
 
 For R=128/125, [Lagrange’s relation](https://github.com/eliottcassidy2000/math/commit/c69e6294f6a9fed9fa04afa9a00e856112ec2e92) is 100=2³R¹⁴ modulo 2047. The same phase fails **at both** prime squares: 2³R¹⁴ is 31 modulo 23² and 3927 modulo 89². But the clock identity up to Frobenius survives every digit. The replacement phase at the first joint lift is
 ```
