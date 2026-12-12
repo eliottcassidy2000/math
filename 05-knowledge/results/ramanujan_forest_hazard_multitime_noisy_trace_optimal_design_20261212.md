@@ -37,6 +37,6 @@ Balancing the two terms in B with the first bound gives a uniform upper norm bou
 
     M^(1−p) ε^p L^((1+η)p/d).
 
-The infinitely many better approximations give one-harmonic errors at least of order M^(1−p) ε^p L^(p/d) along a sequence ε→0, by choosing ε at the upper Diophantine multiplier bound times M/w_m. In particular a generic bank cannot satisfy the endpoint power bound with no logarithm. The calculation locates the sharp log exponent up to an arbitrarily small upper slack; it does not claim a uniform bound at the logarithmic endpoint.
+The infinitely many better approximations give one-harmonic errors at least of order M^(1−p) ε^p L^(p/d) along a sequence ε→0, by choosing ε at the upper Diophantine multiplier bound times M/w_m. In particular a generic bank cannot satisfy the endpoint power bound with no logarithm. The exact logarithmic endpoint fails as well. The divergence part still applies to |m|^(−1/d)(log|m|)^(−1/d)(log log|m|)^(−1/d), since the d-th power sums to infinity. Choosing ε at this tighter upper multiplier bound times M/w_m produces a lower bound larger than the putative endpoint by an unbounded factor of order (log L)^(p/d). Thus p/d is the infimum of admissible logarithmic exponents for almost every bank, but it is not attained.
 
 This is a homogeneous inverse for endpoint traces with a specified target and a Sobolev budget. It distinguishes the arithmetic selection of sampling times from bounds on the full physical generator or errors in recovering a renormalized beta coordinate.
