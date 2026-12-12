@@ -1,0 +1,13 @@
+# Antipodal lift signs form a constant-weight affine code with frozen marks
+
+This extends [Euler's paired-difference cut test](https://app.slack.com/archives/C0CR5PHT4LR/p1797038239031949) and [no-two-sign trade](https://app.slack.com/archives/C0CR5PHT4LR/p1797038278900609). Work over a fixed cyclic biplane block D of odd quotient size m=(r(r−1)+2)/2, with r an odd square, r≥9. This is a conditional theorem about any block admitting a sign lift, not an existence claim.
+
+The signed choices form an affine Boolean solution space: each duplicated unsigned difference gives one XOR equation. Replacing every sign by its negative is an involution on that space. The norm at the constant character gives Σ signs = ±√r. The two signs of this total are separated by **weight parity**, since the two allowed negative counts (r±√r)/2 differ by the odd number √r. Thus normalizing the total to +√r is a single affine binary equation (not an independent nonlinear selection). Call the resulting affine code V.
+
+**Frozen-mark theorem.** At least √r of the r marks have the same sign in every normalized solution. Every other mark belongs to a class of even size with equal numbers of plus and minus signs, all flipped together whenever its nonconstant coordinate form changes.
+
+To see this, parametrize V by x∈F_2^k. At mark i its sign is ε_i (−1)^(a_i·x). Group the marks by a_i. The total is the constant √r, so Walsh orthogonality gives Σ_(i:a_i=a) ε_i=0 for each a≠0, and Σ_(i:a_i=0) ε_i=√r. This proves the claim, including equality conditions for the frozen set. In particular one can find the frozen marks and the blocks directly from an XOR basis, without enumerating any lifts.
+
+**Dimension and symmetry consequences.** Pair opposite signs inside each nonconstant class. Replacing each such pair by one variable coordinate is an injective affine encoding of length at most (r−√r)/2, with distances halved. A normalized two-flip trade is impossible by Euler's odd-quotient result, so this compressed code has minimum distance at least two and, if it is nontrivial, dimension at most (r−√r)/2−1. The original code from all lifts is recovered from V by adjoining the one global sign flip. Any affine automorphism of the quotient block preserves the normalized code (lift it using the odd representative in the CRT description). Therefore the frozen set is invariant under those automorphisms. If they act transitively on the marks, there is at most one normalized lift. More generally the frozen set is a union of mark orbits of total size ≥√r.
+
+The mechanism mirrors the #19 antipodal chart: information can vary locally only in balanced pairs, while a fixed residue of signed mass must be supplied by positions the comparison does not allow to change.
