@@ -57,3 +57,17 @@ For odd \(j\equiv5\bmod6\), use the Fibonacci and Lucas numbers \(v=F_j,\ u=L_j\
 Their determinants are \(5,-1\), their mixed determinant term is zero, and \(M=(vX+uY)/2,\ N=(vX-uY)/2\) are distinct integral matrices of determinant one. They give the stated congruences, with actual height \(B=(u+v)/2\). As \(j\to\infty\), \(u/v\to\sqrt5\), attaining the bound. The Lucas recurrence gives \(u\equiv3\bmod4\) for this subsequence, so \(u\) has some prime \(p\equiv3\bmod4\). Its quadratic sign layer is available among the agreeing primes. Agreement up to sign persists at every prime power dividing \(uv\), allowing the genuinely mixed line bank. At \(j=11\) one already has \(u=199,v=89,B=144\), both moduli prime.
 
 The result concerns pairwise reconstruction rather than identity testing: the latter does not admit a prime-by-prime mixture of signs for a large enough ordinary modulus.
+
+## Exact discrete windows above \(3B^2/4\)
+
+The large-ratio regime is not a smooth envelope in the integer height. In fact **every** pair of odd moduli \(u,v>1\) giving product \(uv>3B^2/4\) is, up to exchange, \(L_j,F_j\) for one \(j\not\equiv0\bmod3\), and its minimum realizing height is exactly \(B_j=(L_j+F_j)/2\). Accordingly, above that cutoff all collisions are confined to the disjoint finite-height windows
+\[
+ B_j\le B<\sqrt{4 L_jF_j/3}.
+\]
+The statement concerns odd congruence layers in general; a required signed prime further restricts which windows are realizable with that mark.
+
+For the exact classification, the nine-slot argument needs no limit. If a determinant vanished or both had the same sign, \(u,v>1\) odd rules out a weighted determinant sum of 4. In the equal-magnitude opposite-sign cases, the weighted sum is a multiple of 8 because the square of any odd integer is 1 modulo 8. Thus with \(U=\max(u,v)\) and \(V=\min(u,v)\), the only remaining case is \(U^2-5V^2=\pm4\).
+
+To classify positive solutions, allow \(U,V\) of the same parity, and multiply the algebraic unit \((U+V\sqrt5)/2\) by the inverse of \((1+\sqrt5)/2\). This replaces the pair by \(((5V-U)/2,(U-V)/2)\). For \(V\ge2\), \(V<U<3V\), so both coordinates stay nonnegative and \(V\) strictly decreases. The terminal pairs with \(V\le1\) are \((2,0),(1,1),(3,1)\), all on the same chain. Reversing the descent yields \((U,V)=(L_j,F_j)\). The pair is odd exactly when \(3\nmid j\) by the parity recurrence. The height lower bound is \(B\ge(U+V)/2\), and the displayed matrix construction realizes this height for either norm sign (for the other sign multiply both coefficient matrices on the left by the same determinant-minus-one diagonal matrix). Exchanging plus and minus corresponds to negating one of the original matrices. The windows are disjoint: \(L_j+F_j=2F_{j+1}\), so consecutive \(B_j\) ratios tend to the golden ratio; directly \(B_{j+1}/B_j\ge 3/2\) for \(j\ge2\). Each window ends before \(2B_j/\sqrt3\) even using the weaker inequality \(L_jF_j\le B_j^2\). In particular infinitely many heights cannot even approach the golden limsup from within the regime \(P>3B^2/4\).
+
+[Weil's continuous finite-height upper curve](https://app.slack.com/archives/C0CR5PHT4LR/p1797060719304809) is compatible with these gaps: it is sharp at some heights, while the descent identifies which discrete height windows can contain any large-ratio collision.
