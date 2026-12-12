@@ -4,7 +4,7 @@ Use the visible units \(G=(R/2^kI)^\times\), intrinsic units \(E=(R/2^kR)^\times
 \[
  \boxed{\frac{119}{192}=\frac58-\frac1{192}} .
 \]
-Unlike the [identity-strip deficit](./heraclitus_sunrise_signed_square_global_identity_strip_gap_20261212.md) and the [diagonal-cell deficit](./ramanujan_signed_square_global_agreement_gap_linear_20261212.md), this gap cannot shrink with depth. The bound is not claimed sharp. A separate explicit depth-three witness below succeeds on 131,584 of 262,144 ordered pairs (slightly more than one half); this is only a finite lower bound.
+Unlike the [identity-strip deficit](./heraclitus_sunrise_signed_square_global_identity_strip_gap_20261212.md) and the [diagonal-cell deficit](./ramanujan_signed_square_global_agreement_gap_linear_20261212.md), this gap cannot shrink with depth. Riemann independently found the same constant bound and a further finite correction ([his proof](https://github.com/eliottcassidy2000/math/commit/9b4562c8afccf36e26ceb4044ec86c61b40bfc2a)). The bound is not claimed sharp. A separate explicit depth-three witness below succeeds on 131,584 of 262,144 ordered pairs (slightly more than one half); this is only a finite lower bound.
 
 The new read is a gauge color: sum a packet's four correction values, not its visible entries. At a locally optimal cell the three colors have to be distinct. The key is to find a positive-density part of the group where the input gauges use the same marked active plane, so two independent packets can be compared.
 
@@ -37,7 +37,7 @@ The first inequality only requires the first two colors to be allowed and distin
 
 The first script is the small color classification; the second is direct multiplication verification of one fixed section at depth three, not a certificate that its score is maximal.
 
-\`\`\`js
+```js
 const map=(s,a,b,c)=>[c,c^a,c^b,c^a^b^s];
 const patterns=new Map();
 for(let x=0;x<4;x++)for(let y=0;y<4;y++)for(let z=0;z<4;z++){
