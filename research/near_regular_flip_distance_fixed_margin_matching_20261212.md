@@ -1,0 +1,27 @@
+# The exact marked flip distance inside a near-regular score fiber
+
+Deleting a marked apex from a regular tournament of order 2m+1 gives a tournament of order 2m with outdegrees m (high) or m−1 (low). As in [the controllable odd/even seam](https://github.com/eliottcassidy2000/abstract-structures/commit/1cef7b154bb2ac2dd842c9ff8de6203bc9098754), reversing an arc in the even chart is legal precisely when it points from a high vertex to a low vertex. The flip swaps their roles. In the odd regular completion it is one reversal of a directed triangle containing the fixed apex.
+
+## Exact formula
+
+Let labeled even boards T,U have the **same high set**. Write D for the arcs of T that must reverse to reach U. At every vertex the indegree and outdegree in D are equal, so the nonempty weak components of D are unions of directed cycles. Call a component **frozen** if its vertices all start high or all start low. Write F for the number of frozen components. On these components make a bipartite graph, joining a high component to a low component if **some current arc points from the former to the latter**. Let ν be its maximum matching size. Then the distance through near-regular boards, allowing the high set to change along the route, is exactly
+```
+distance(T,U) = |D| + 2(F−ν).
+```
+Thus a monochromatic circulation needs a temporary arc and its undo, unless it shares that cost with an opposite frozen component. This is a labeled, apex-preserving distance, not a formula for unmarked quotient distance or for endpoints of different score partitions.
+
+## Why mixed components cost just their arcs
+
+For a directed simple cycle carrying both roles, reverse each of its arcs once. At a vertex initially high, its outgoing cycle arc must be flipped before its incoming arc. At a vertex initially low the precedence is reversed. These precedence constraints orient the cycle of arc positions nonuniformly and are acyclic. A topological order of the arcs performs all the flips legally and returns every role to its initial value.
+
+An arbitrary balanced weak component with both roles decomposes into edge-disjoint directed simple cycles. Some cycle is mixed because it contains an arc between the two roles. The cycles are connected by vertex overlaps. Grow a schedule from one mixed cycle: add a cycle sharing a vertex with an already scheduled one. If it is initially mixed, schedule it first. Otherwise wait to just after the first existing flip incident to its vertices. That flip toggles at most two of them, strictly fewer than the length of the new cycle, so the new cycle has mixed roles at that instant. Splice its complete reversal there; its reversal restores all the roles it found and does not touch any previously scheduled arc. This schedules the whole balanced component once.
+
+## Optimal temporary bridges
+
+**Upper bound.** For each edge of a maximum matching of frozen components, reverse one of its high-to-low arcs. Both components are then mixed, so process each as above and reverse the bridge back. For every unmatched high component, any of its vertices has an outgoing arc to a low vertex: it has m outgoing arcs overall and at most m−1 to high vertices. For an unmatched low component the analogous incoming high arc exists. Such an arc is not in D. Use it as a temporary bridge to process the unmatched component alone, then restore it. First process the initially mixed components, and then handle these bridge operations one at a time, restoring the original roles after each. Any borrowed edge has the same orientation in T,U, so prior operations do not change the availability of later bridges. This gives F−ν bridges.
+
+**Lower bound.** In any legal route, form an auxiliary graph from every edge outside D touched along the route, contracting all weak components of D and treating other vertices as singletons. Loops can be ignored for the bound. Every frozen component must have a nonloop incident: until such a move, no arc entirely inside that component can flip, because all its roles are equal. If a connected auxiliary component has r frozen vertices and also a nonfrozen vertex, it has at least r edges. If it contains only r frozen vertices it has at least r−1 edges. In the latter case the first flip anywhere in that auxiliary component must cross two frozen components and must use a T-arc oriented high-to-low. There is no flip to vertices outside that auxiliary component, by construction. These first bridges, one per all-frozen auxiliary component, give a matching in the original frozen bipartite graph, so at most ν components can save one edge. Therefore at least F−ν distinct edges outside D are touched. Each contributes at least two flips, and every edge of D contributes at least one.
+
+## Consequences and replay
+
+The formula yields a shortest flip schedule by a bipartite matching, a cycle decomposition and local topological sorts. Since F≤|D|/3 it gives the sharp general stretch bound distance≤(5/3)|D| in these score fibers. One frozen directed triangle attains 5 versus 3, while two bridged frozen triangles cost 8 versus 6, not 10. The [exact BFS replay](https://github.com/eliottcassidy2000/math/blob/82e8f0ab571317f10b08808e5e4371e7280e74eb/research/replays/near_regular_fixed_margin_matching.mjs) checks all unordered same-score pairs including identity through even order six (175,622 pairs total). At order six there are 1,200 one-frozen and 240 two-frozen pairs; each type pays exactly two extra flips there.
