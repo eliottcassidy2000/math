@@ -32,7 +32,7 @@ Name the three parts by the three roots r_i of p, and give their marks the integ
 
 are distinct and Galois-equivariant. Indeed a relation between such sums, subtracted after applying each transposition of roots, forces all coefficient differences to be equal; their total rational sum then forces them all zero. A mask's stabilizer is exactly the stabilizer of its three labels.
 
-Thus the degree-64 packet over Q has **four linear, twelve cubic, and four sextic factors**, accounting for 4 constant, 36 two-equal, and 24 all-distinct masks. Each nonlinearity carries the quadratic sign field, but the full packet discriminant is a square: a transposition fixes 16 masks and swaps the other 48 in 24 pairs, an even permutation. That is a concrete instance of an aggregate forgetting a sign retained by components.
+Thus the degree-64 packet over Q has **four linear, twelve cubic, and four sextic factors**, accounting for 4 constant, 36 two-equal, and 24 all-distinct masks. Each nonlinear factor's polynomial discriminant carries the quadratic sign field (in its splitting field, not in an individual cubic root field), but the full packet discriminant is a square: a transposition fixes 16 masks and swaps the other 48 in 24 pairs, an even permutation. That is a concrete instance of an aggregate forgetting a sign retained by components.
 
 Add the two bits at each part instead, so c_i is replaced by a ternary count in {0,1,2}. This gives the **27-state** quotient, with fiber size 2 to the number of counts equal to one. It still distinguishes the three Frobenius types by fixed-point count; away from primes of coincident reductions, the cycle inventories are:
 
