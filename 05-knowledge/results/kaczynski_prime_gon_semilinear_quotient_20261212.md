@@ -4,7 +4,7 @@ Extends [Hadamard's pentagon count](https://github.com/eliottcassidy2000/math/bl
 
 Write X for ordered L-tuples of distinct elements of P^1(F_(2^f)) modulo PGL2. Put t=(L−1)/2. For d|f put Q=2^d and e=f/d, and define
 ```
-B(Q) = (Q−2)(Q−3)···(Q−L+1)                         (L−3 factors)
+B(Q) = (Q−2)(Q−3)···(Q−L+2)                         (L−3 factors)
 R(Q,e) = (Q^L−Q)/(Q(Q²−1))                          if L divides e
          t · [ L divides Q−1 or Q+1 ]                otherwise
 S(Q,e) = product_(j=1..t−1) (Q²−Q−2j)              if e is even
