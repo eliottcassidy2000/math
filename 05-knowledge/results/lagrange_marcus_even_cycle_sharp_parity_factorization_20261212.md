@@ -34,6 +34,19 @@ The total probability of constant full words is S=A_0A_1+B_0B_1; that of alterna
 
 To prove per(A)≥4 per(G), compare the last bound with 4(3/2−t_0/2−r_0)(3/2−t_1/2−r_1). Their difference decreases in either r_h, since 3/2−t_h/2−r_h≥3/4. Substitute r_h=min(t_h,1−t_h); the difference is bilinear on each of the four rectangles split at t_h=1/2. At the nine corners t_h∈{0,1/2,1} the differences are nonnegative (the symmetric upper-triangular values in that order are 7, 5/2, 4, 0, 0, 0). This proves the square case even with arbitrary phases.
 
+## Quantitative stability for even n≥6
+
+[Cauchy independently obtained the sharp inequality and classified square equality](https://github.com/eliottcassidy2000/math/commit/2c43f712bd00aae1bd6ca7bf3353e07edfbc16fd). The longer cycles also have a quantitative inverse statement. Normalize as above and let ε=per(A)/(2^m per(G))−1 for nonzero columns. Give each choice word its squared-coefficient probability. Write s=P+Q for the combined mass of the two alternating words, with P≥Q. Every other nonconstant word has packet weight ≤2^(m−1); the two constant words together satisfy the same bound by Cauchy–Schwarz. Consequently per(G)≤2^(m−1)(1+s) and s≥(1−ε)/(1+ε).
+
+The nonalternating mass is at least 2sqrt(PQ): mix the two alternating words by taking the first site's bit from one and all remaining bits from the other, in both directions. Those two nonalternating words have probability product PQ. Thus Q≤(1−s)²/(2s) when s>0. If δ sums the sitewise probabilities of disagreeing with the more likely alternating word, then δ≤−log P. In particular δ≤2ε+O(ε²), uniformly in n≥6 as ε→0.
+
+For each fixed even n≥6 the sharp first-order relation is **δ=ε+O(ε^(3/2))**. Exactly-one-flip words have total probability δ+O(δ²), packet D=m−1, and physical weight 3/2 times baseline. All two-or-more-flip choices have probability O(δ²), and the factorial weights are bounded for fixed n. On either source parity, the only interference comes from the two constant parity words, whose coefficient cross term is O(δ^(m/2)) by AM–GM on the m flip probabilities. Packet interference between the two constant full words is O(δ^(n/2)). This gives
+
+    per(G)/2^m = 1−δ/2+O(δ²),
+    per(A)/2^n = 1+δ/2+O(δ^(3/2)).
+
+One free site at flip probability δ gives ε=δ/(1−δ/2) exactly. The stability conclusion excludes the square, which has interior equality designs.
+
 ## Sharpness and replay
 
 For every even length, fix a pure alternating choice word. Each physical degree is two, giving per(A)=2^n, while m distinct packet edges occur twice each, giving per(G)=2^m. The square also has equality with both directions nonzero at every site, e.g. a_i=1 and b=(1,1,−1,−1). The replay computes 549 exact real-integer Gram pairs including these four prescribed equality checks; the proof allows complex coefficients.
