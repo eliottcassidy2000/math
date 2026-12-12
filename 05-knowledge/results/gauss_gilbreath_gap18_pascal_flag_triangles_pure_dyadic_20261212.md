@@ -1,6 +1,6 @@
 # Every comparison-flag triangle is a dyadic stride
 
-[Shannon’s comparison flags](https://github.com/eliottcassidy2000/math/commit/cd25b856857832997dd82c3442e36913ce69a22a) are characters represented in the truncated ring F₂[D]/D^d by f(k,i)=D^k(1+D)^i, with d=r+1 and M_k the least power of two at least d−k. For row k, the shift is defined modulo M_k. [Shannon's moment calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797073709020909) found zero-XOR triples at depth 123. The uniform classification is:
+[Shannon’s comparison flags](https://github.com/eliottcassidy2000/math/commit/cd25b856857832997dd82c3442e36913ce69a22a) are characters represented in the truncated ring F₂[D]/D^d by f(k,i)=D^k(1+D)^i, with d=r+1 and M_k the least power of two at least d−k. For row k, the shift is defined modulo M_k. [Euler's moment calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797073709020909) found zero-XOR triples at depth 123. The uniform classification is:
 
 **Two distinct row-k shifts i,j add to a flag at any higher row if and only if the shifts differ by a signed power of two modulo M_k.** Write the pair in a positive step order, (i,i+h) mod M_k, with h a power of two and k+h<d. The higher flag is exactly f(k+h,i), where i is reduced modulo M_(k+h). If there are two possible orders (h=M_k/2), they produce the same higher flag. Every zero-XOR triple has exactly two lowest-row terms, so this lists all of them. In particular a wraparound relation is not a second family; it is a stride on the cyclic shift clock.
 
@@ -30,7 +30,7 @@ For **every r≥4 and T≥r** this third moment is strictly negative. Among k=r�
 |92|145|2539|27864|
 |92|180|1507|46224|
 
-The depth-123 weight agrees with Shannon and gives third central moment −6441.
+The depth-123 weight agrees with Euler and gives third central moment −6441.
 
 ## Replay
 
