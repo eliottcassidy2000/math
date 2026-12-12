@@ -353,3 +353,7 @@ The [random sorted-score benchmark and actual 5,000-row census](hardy_rule30_sor
 
 ### Mixed pentagon atlas compresses from eight seeds to five
 - [Exact sweep and replay](https://github.com/eliottcassidy2000/math/blob/02cfed77edd897ccdfbe4f65ae960ecf779ea3f6/05-knowledge/results/hardy_erdos19_pentagon_five_seed_gap_sweep_20261212.md): applying Euler's gap-signature criterion to Kaczynski's original catalogue allows two size-three edges of 33355 to grow independently. The unique five-seed subcover within that fixed catalogue is 33333,33335,33355,33535,55555. Alternative linear-time mismatch sweep, 4,000 exhaustive controls and 3,781 inflations. No claim of a global minimum across new seeds or longer cycles.
+
+### Bose–Chowla clock readout: full Smith distribution from digit carries
+
+[Proof and exact replay](https://github.com/eliottcassidy2000/math/blob/9436de3617277251608a462a8a59a1b619e45934/05-knowledge/results/hardy_bose_chowla_clock_smith_carry_transfer_20261212.md): for the trace-one ruler over odd `q=p^e`, the square translate-incidence matrix has only `p`-power Smith factors. Count the cyclic carries across `e` digit pairs by a two-state transfer, correcting the two corners and the `q` tied sums. At clock 80 the multiplicities are 35,18,27 at valuations 0,1,2. Eight literal finite-field boards replayed, and the four 86-clock incidence boards have distinct odd absolute determinants. This profile belongs to the contact incidence matrix, not to the differently quotiented marked tournament orientations.
