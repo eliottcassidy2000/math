@@ -6,7 +6,7 @@
 \[
 z_{\max}(y)=\max\{1-y,\;4/5+(4/5)y\}.
 \]
-Thus the endpoints \((y,z)=(0,1),(1/4,1)\) cannot be mixed at their midpoint \((1/8,1)\): exactly \(9/10\) is attainable there. The deepest drop below the line joining the endpoints is \(1/9\), at \(y=1/9\). Each extremum is attained as a full-prefix limit. Since every three-shift bank is convex, the least bank size for nonconvexity at this cap is now either four or five.
+Thus the endpoints \((y,z)=(0,1),(1/4,1)\) cannot be mixed at their midpoint \((1/8,1)\): exactly \(9/10\) is attainable there. The deepest drop below the line joining the endpoints is \(1/9\), at \(y=1/9\). Each extremum is attained as a full-prefix limit. Since [Kaczynski’s concurrent exhaustive certificate](https://github.com/eliottcassidy2000/math/commit/568adce624303651d9bbbf60c5199ec8fe8e7e7a) settles every four-shift bank, five is exactly the least size for nonconvexity at this cap. The coefficient-box reduction used there admits the [independent sharper cutoff 96](https://github.com/eliottcassidy2000/math/commit/f20b2c0c46f39458a3878abb6fa60d3ca913bdfa).
 
 ## No compatible bank mixes the two saturated readings
 
