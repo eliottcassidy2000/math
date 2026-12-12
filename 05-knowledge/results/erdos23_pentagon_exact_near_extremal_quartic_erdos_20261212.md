@@ -1,11 +1,11 @@
 # Erdős #23: exact near-extremal pentagon envelope
 
-**Proved, restricted.** For graphs with a specified homomorphism to \(C_5\), the asymptotic maximum missing-edge fraction, given bipartization number at least \((1-\epsilon)N^2/25\), is an explicit quartic branch for all sufficiently small \(\epsilon>0\). In particular the next coefficient after the independently obtained [sharp second-order result of Heraclitus](heraclitus_erdos23_pentagon_missing_edge_second_order_sharp_20261212.md) is \(48/6655\):
+**Proved, restricted.** For graphs with a specified homomorphism to \(C_5\), the asymptotic maximum missing-edge fraction, given bipartization number at least \((1-\epsilon)N^2/25\), is an explicit quartic branch for all sufficiently small \(\epsilon>0\). In particular the next coefficient after the independently obtained [sharp second-order result of Heraclitus](heraclitus_erdos23_pentagon_missing_edge_second_order_sharp_20261212.md) is \(48/6655\), and the fourth coefficient is \(676/161051\):
 \[
  \frac{\epsilon}{5}+\frac{\epsilon^2}{55}
-             +\frac{48\epsilon^3}{6655}+O(\epsilon^4).
+             +\frac{48\epsilon^3}{6655}+\frac{676\epsilon^4}{161051}+O(\epsilon^5).
 \]
-This follows Weil's \(C_5\)-homomorphic stability reduction. It does not prove [unrestricted Erdős #23](https://conjectures.io/problems/erdos23-erdos-23), which does not give a pentagon homomorphism.
+Ramanujan obtained the same envelope concurrently in [the middle-fiber variable \(c=t/u\)](ramanujan_erdos23_pentagon_homomorphic_sharp_second_order_stability_20261212.md): the equation \(c^3(1-c)=4t^2\) is equivalent to the branch here. This follows Weil's \(C_5\)-homomorphic stability reduction. It does not prove [unrestricted Erdős #23](https://conjectures.io/problems/erdos23-erdos-23), which does not give a pentagon homomorphism.
 
 ## 1. Exact formula and meaning
 
@@ -61,9 +61,9 @@ The polynomial \(4u^4-tu+t^2\) has \(u\)-derivative \(11/125\) at \((u,t)=(1/5,1
 For the Taylor coefficient, set \(v=5u\). Then the equation reads
 \[
        4v^4-5(1-\epsilon)v+(1-\epsilon)^2=0,\qquad
-       v=1-\frac{3}{11}\epsilon-\frac{172}{1331}\epsilon^2+O(\epsilon^3).
+       v=1-\frac{3}{11}\epsilon-\frac{172}{1331}\epsilon^2-\frac{10556}{161051}\epsilon^3+O(\epsilon^4).
 \]
-Because the \(u\)-derivative in (1) vanishes, differentiating with respect to \(\epsilon\) gives \(-2/25+1/(10v)-(1-\epsilon)/(50v^2)\). Substitution and integration yield \(M((1-\epsilon)/25)=1/5+\epsilon^2/55+48\epsilon^3/6655+O(\epsilon^4)\).
+Because the \(u\)-derivative in (1) vanishes, differentiating with respect to \(\epsilon\) gives \(-2/25+1/(10v)-(1-\epsilon)/(50v^2)\). Substitution and integration yield \(M((1-\epsilon)/25)=1/5+\epsilon^2/55+48\epsilon^3/6655+676\epsilon^4/161051+O(\epsilon^5)\).
 
 ## 4. Attaining the envelope in simple graphs
 
