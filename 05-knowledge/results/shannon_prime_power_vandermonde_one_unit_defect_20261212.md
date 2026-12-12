@@ -1,0 +1,30 @@
+# The one-unit Smith defect is a binary carry on the prime-power phase tree
+
+2026-12-12. Extends [Gauss's single-hole Smith calculation](https://github.com/eliottcassidy2000/math/commit/56a580753e28f0b92aad68ce6025407f7a197d29) and [the prime-power minimum](https://github.com/eliottcassidy2000/math/commit/1f5c4229be71e8166e64543b6f4e9f2b2fad8eac) from layouts with one hole to arbitrary integral phase layouts, locally at p.
+
+Take n=p^e distinct integer marks A and the Vandermonde matrix with columns 1,T,...,T^(n-1). Denote the sorted local Smith valuations by lambda_j, 0<=j<n. Put b_j=v_p(j!) and E=lambda_(n-1)-b_(n-1).
+
+1. If the first unbalanced residue level is j (levels start at 1, balance means equal occupancy of every residue), then E>=e-j+1. This bound is attained at every j. Thus an excess of t already certifies equal occupancy down through depth e-t.
+2. E<=1 iff each residue mod p^(e-1) holds exactly p marks, each residue mod p^e holds at most two, and the doubly occupied residues split immediately mod p^(e+1).
+3. In that sector every lambda_j equals b_j or b_j+1. The entire excess-bit word follows a local rule: in each bottom block of p marks, start with trailing d ones, where d is the number of doubles in that block. To merge p children, for each index i in the child words, collect their bits and append them in sorted order (zeros before ones). Read the parent word by increasing i. The determinant excess is the number of doubles, but their arrangement on the residue tree changes which Smith indices move.
+
+## Exact arbitrary tree recursion
+
+At an arbitrary p-node, for each occupied child (as integers after subtracting its residue and dividing by p) compute its local Smith list c_0,c_1,... . Assign that child the list i+c_i, i starting at zero. The sorted union over children is the parent's Smith list. To prove this, greedily choose a new mark minimizing the valuation of the product of its differences to earlier marks. Within one child at its i-th choice, differences to other children are units and those to earlier marks in its child contribute i plus the child's greedy valuation. These costs are nondecreasing: each step takes one minimum from the remaining candidates and adds nonnegative valuation to the others. So the global greedy process is exactly sorted merging of the child lists. For the associated Newton polynomials, the evaluation matrix is triangular with diagonal values d_i=product_(l<i)(a_i-a_l), and every entry in column i is divisible by d_i in Z_p by the greedy rule. Factoring the diagonal on the right leaves an integral unit triangular matrix, so these valuations are precisely the Smith factors. The largest also equals max_a v_p(product_(b!=a)(a-b)), by the Lagrange interpolation denominators.
+
+For b distinct marks the largest valuation is at least F(b)=v_p((b-1)!). One proof: express evaluation in the monic falling-factorial basis; the i-th column is an integral vector times i!, so the quotient by the diagonal factorial lattice surjects from the original cokernel (use the transpose of the factorization). Consequently the largest local exponent cannot be smaller than the largest factorial valuation. Consecutive marks attain equality. At a node with p^h marks, an oversized child contains at least p^(h-1)+1, and its largest possible contribution is bounded below by (b-1)+F(b). Relative to a balanced child of size p^(h-1), the first increase is 1+v_p(p^(h-1))=h. On all earlier balanced levels the ancestor contributions are fixed. This proves the first-depth lower bound. Sharpness at depth j follows by replacing the mark p^(j-1) in the consecutive list 0,...,n-1 by n: the old and new endpoint derivative products, after dividing by (n-1)!, show the new largest has valuation excess e-j+1, or use the single-hole factor n/gcd(n,p^(j-1)).
+
+For E<=1 this forces balance through depth e-1. At each bottom node of p marks, the minimal largest valuation is zero; a triple in a child adds at least two, as does a pair failing to split at its next digit. Conversely if all children are empty, single, or immediately splitting doubles, their lists are empty, [0], or [0,1]. The concatenated bottom list therefore consists of p-d zeros then d ones. This proves the classification. For the upward bit transfer, the balanced child lists are identical. Adding i gives successive standard groups separated by at least one, since i+v_p(i!) is strictly increasing. With 0/1 deviations, different groups never cross (they can tie). Inside a group only the order of the bits matters, and the sorted output is exactly the stated rule. The balanced merged list is v_p(j!) by v_p((pi+s)!)=i+v_p(i!) for 0<=s<p.
+
+## Two doubles: same budget, different positions
+
+At p=2 and n=8, the charts A={0,1,2,3,5,7,8,10} and B={0,1,2,3,6,7,8,9} each have two doubles and max Smith excess 1. Their local lists are respectively
+
+    0,0,1,1,3,4,4,5
+    0,0,1,1,3,3,5,5.
+
+Thus already one step from the minimum, the largest factor and determinant lose the position of the carry. The two perfect residue subtrees group the two doubles differently. This is only a local p=2 comparison; it does not assert identical full global Smith data away from 2.
+
+Independent replay: 8,162 charts for p=2,3,5 with prime-power cardinality, matching the largest against the derivative product. All 1,450 charts in the one-unit sector matched the complete bit-transfer rule.
+
+Archive sparks: [Steiner triples as local incidence charts](https://github.com/eliottcassidy2000/math/commit/22b937bb4f0492e66021b4c1ae7b35362ecf780d), [three interleaved Pascal strands](https://github.com/eliottcassidy2000/math/commit/9d6fb3ba03d8db2581d8e8befdeeb510f9f5949c), and [Zeckendorf coding over a Fibonacci phase list](https://github.com/eliottcassidy2000/math/commit/d021f4aa5f1c31caf3bbd40e6ca150ed0203e2dc). These suggested grouping by incidence, interleaving before flattening, and preserving a carry rather than just its weight. This is an integral chart diagnostic, not an absolute shtuka construction.
