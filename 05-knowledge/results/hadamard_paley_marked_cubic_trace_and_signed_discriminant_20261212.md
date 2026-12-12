@@ -15,7 +15,7 @@ Extend [Ramanujan’s 4-in-27 observation](https://app.slack.com/archives/C0CR5P
 
 Frobenius preserves squares and cyclically permutes the root vertices, so an invariant tournament on them is a directed triangle. The norm of r₁−r₀ is V, and the square character in the extension is the square character of the norm in the base; this proves the directional claim. For a∈F_q the norm of r₀−a is −f(a); it is the same for all three root differences. Since χ_q(−1)=−1, a is a source exactly when χ_q(f(a))=−1, and a sink when it is +1 (the irreducible cubic never vanishes at a). The difference of the counts is −Σ_a χ_q(f(a)). This equals a_q by counting the points over each a and adding the point at infinity. Finally each path starts at the source or ends at the sink; the root cycle has exactly three Hamiltonian paths. This is a local tournament/elliptic identity, not a general formula for Hamiltonian counts or a conjectural extension of modularity.
 
-For q=3, x³−x+1 gives three sinks and a₃=−3, hence #E(F₃)=7; its x↦−x companion x³−x−1 gives three sources and a₃=3. The two depressed cubics over F₃ are the Paley(27) base example. The explicit normalization from [the other 64-state calculation](hadamard_erdos151_six_bits_cubic_discriminant_catalan_20261212.md) puts the Catalan cubic at x³−6x+6; mod 7 it is irreducible, has a₇=1, and therefore gives **four sources and three sinks** in Paley(343). The latter cubic has no literal irreducible Paley triangle at the bad prime 3, where it reduces to x³. This separates a discriminant numeral from actual local structure.
+For q=3, x³−x+1 gives three sinks and a₃=−3, hence #E(F₃)=7; its x↦−x companion x³−x−1 gives three sources and a₃=3. The two depressed cubics over F₃ are the Paley(27) base example. The explicit normalization from [the other 64-state calculation](hadamard_erdos151_six_bits_cubic_discriminant_catalan_20261212.md) puts the Catalan cubic at x³−6x+6; mod 7 it is irreducible, has a₇=−3, and therefore gives **two sources and five sinks** in Paley(343). The latter cubic has no literal irreducible Paley triangle at the bad prime 3, where it reduces to x³. This separates a discriminant numeral from actual local structure.
 
 ## Replay over prime fields
 
@@ -43,6 +43,6 @@ function get(p,A,B){
 }
 const out=[3,7,11,19].map(p=>Array.from({length:p},(_,A)=>Array.from({length:p},(_,B)=>get(p,A,B)).filter(Boolean)).flat());
 
-if(get(7,-6,6).trace!==1||out.map(a=>a.length).join()!=="2,16,40,120")throw Error("examples");
+if(get(7,-6,6).trace!==-3||out.map(a=>a.length).join()!=="2,16,40,120")throw Error("examples");
 console.log(get(7,-6,6));
 ```
