@@ -25,6 +25,23 @@ Each negative patch is partitioned by exactly the 30 neighbor triangles, as chec
 
 For the full spectrum, the replay makes the sparse unsigned K graph from triangle incidence and obtains R literally by testing which triangle lies wholly in each patch. The five physical automorphisms from [the chart orbit computations](https://github.com/eliottcassidy2000/math/commit/d7282602942485e00cc5924e1965d7289c04a674) induce genuine packet-graph automorphisms, whose orbit on triangle 0 has all 1750 vertices. Rooted refinement gives a 12-cell equitable quotient; this suggests the eight distinct eigenvalues but is not needed as a black-box computation. Instead the code verifies directly that the product of (R-lambda I) over the eight proposed eigenvalues annihilates one root unit vector. Transitivity then certifies annihilation on the entire space. Finally the rational spectral projector for lambda is the product of the other seven shifts divided by the corresponding product of differences. All its diagonal entries agree, so multiplying the root diagonal by 1750 gives its exact integral multiplicity. The replay does this with BigInt, no floating-point thresholds.
 
+## Integral gluing recovered from the unmarked packet graph
+
+Let W=(im_Q C^T) intersect Z^1750 be the visible integral lattice and U=(ker_Q C) intersect Z^1750 the hidden one. The spectrum separates their rational spaces; it need not separate the integral lattices. The exact gluing group of the split is
+```
+Z^1750 / (W+U)  ≅  W^*/W  ≅  L / (CC^T) Z^525,
+```
+where L=C Z^1750 is the **demand** lattice. The first isomorphism comes from orthogonal projection: an integer functional on primitive W extends to the ambient unimodular lattice, so the image of the ambient lattice under projection is W^*, with kernel U. The second uses C restricted to W^*: it maps onto L by that same projection, and is injective on the visible rational subspace. Saturation of C implies saturation of its transpose (their nonzero Smith factors coincide), so W=C^T Z^525 and C(W)=(CC^T)Z^525.
+
+Thus [the previously computed Gram Smith group](https://github.com/eliottcassidy2000/math/commit/7da9a9909cb5d228cc61ff7b1183309b9ca8bb6e) is exactly the missing glue of this 1,750-coordinate spectral decomposition. It is *not* the earlier discriminant of the demand lattice. Its elementary factors are
+```
+2: (Z/2)^85 + (Z/4)^20 + Z/8 + (Z/16)^104
+3: (Z/3)^21
+5: (Z/5)^25 + (Z/25)^38 + Z/125
+7: (Z/7)^248.
+```
+Consequently the least denominator of the visible (or hidden) packet-graph projector is lcm(16,3,125,7)=42,000. Over Z_p the split is integral precisely for primes outside {2,3,5,7}. This gives the full obstruction, not only the exponent. In demand coordinates the discriminant pairing on W^*/W is represented by z^T (CC^T)^+ z' modulo Z for z,z' in L: the unique visible lifts are C^T(CC^T)^+z and C^T(CC^T)^+z'. The hidden pairing has the opposite sign by the ambient unimodular gluing.
+
 ## Replay
 ```js
 
