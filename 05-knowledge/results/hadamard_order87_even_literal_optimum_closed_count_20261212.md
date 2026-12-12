@@ -18,6 +18,10 @@ The orbit representatives admitting any contribution are 511, 1531, 4591, 5611, 
 
 It follows for every even width that the six masks contribute 128*256*64^(m/2-1) before the defect-location multiplier, and the exceptional mask contributes 16*2. Multiplying by m proves the formula. The factors have distinct meanings: the exponential comes from freely raising the width by two, and the factor m is the literal location of the one missing mark. The vector test below verifies the recurrence from the first width, not merely up to some cutoff.
 
+## Rotation quotient
+
+Every surviving mask has nine partial residues. A translation that stabilizes the mask has order dividing both 16 and 9, so it is trivial mod 16. A whole-block translation that fixes the bank must fix its unique deficient block, so is zero mod m blocks. The only remaining possible nontrivial translation on the collapsed 32m-circle is the half-turn of length 16m, which exchanges the two phases and cannot fix any nonempty set of singleton marks (the two antipodes of a column cannot both be marked). The rotation action is therefore free for every even m, and the number of rotation classes is exactly **16*8^m+1**. This differs from the [odd-width rotation quotient](https://github.com/eliottcassidy2000/math/commit/6b55af01c3bac803a6f30929b6c6bd8ddd6d6fea), where some optima descend to smaller widths.
+
 ```js
 const S=6561, shift=Array(S), A=Array(S), B=Array(S);
 for(let h=0;h<S;h++){shift[h]=(h%2187)*3;let x=h,a=0,b=0;for(let t=0;t<8;t++){if(x%3===1)a|=1<<t;if(x%3===2)b|=1<<t;x=x/3|0;}A[h]=a;B[h]=b;}
