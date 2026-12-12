@@ -39,3 +39,14 @@ It follows that nC/(C+W) tends to 2 in probability in the fixed-twin model. To t
 All labeled tournaments through n=5 were checked against every vertex permutation for exactly-one-edge relabelings: 6, 48, 680 have a silent edge at n=3,4,5, and 0,24,240 respectively have at least one non-twin silent edge. This finite behavior need not resemble the asymptotic yet. Exhaustive twin-conditioned enumeration through n=6 checked both expectation formulas, by testing 1,098 tournaments with a fixed ordered twin pair and listing all Hamilton spines.
 
 For a directly pinned Hamilton spine, a free edge whose endpoints occur exactly two positions apart cannot be a twin edge (the intermediate vertex witnesses opposite orientations). For endpoints separated by at least three, the twin probability is exactly 2^(−(n−2)) even conditional on the spine, since at most one of the two comparisons to each outside vertex is prescribed. Thus separation two is a literal local exclusion, not an assumption of independence across all free coordinates.
+
+
+In fact there are exactly binom(n−2,2) eligible free pairs for twin silence in a fixed path, after excluding distance one (path edges) and distance two. The expected fraction of silent **free coordinates** for uniform labeled tilings on that spine is consequently
+\[
+\frac{n-3}{n-1}\,2^{-(n-2)}+O(n^6 2^{-2n}).
+\]
+The probability of at least one silent free coordinate is
+\[
+\binom{n-2}{2}\,2^{-(n-2)}+O(n^6 2^{-2n}).
+\]
+For the errors, conditioning on the pinned spine costs only a factor 2^(n−1) for the global non-twin bound. For an intersection of two twin events, at most eight of the pinned arcs touch the union of their endpoints; all others are independent of the twin comparisons. Conditioning costs at most 2^8 on each intersection bound, so the sum of these overlap probabilities is still O(n^4 2^(−2n)). Linearity of expectation for the fraction does not even need the overlap bound. This separates the fixed-spine law from the conditional fraction of spines in a given class proved above.
