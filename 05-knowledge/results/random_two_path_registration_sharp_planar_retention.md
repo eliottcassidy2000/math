@@ -31,3 +31,19 @@ Double-counting corners only weakens the bound. The deterministic estimate R_n�
 On the independent point representation let R_n^(i) be the same optimum with point i deleted. This is a function of the other coordinates, and R_n−R_n^(i) is in {0,1}. Fix an optimal subset; deleting a point outside it leaves the optimum unchanged. Hence Σ_i (R_n−R_n^(i))²≤R_n pointwise. Variance tensorization over the independent coordinates bounds Var(R_n) by Σ_i E Var_i(R_n); each conditional variance is at most E_i[(R_n−R_n^(i))²], since its conditional mean is the best constant. This proves the displayed variance bound. In particular the standard deviation about the actual finite-n mean is at most (2+o(1))n^(1/4); no second-order asymptotic for that mean is claimed.
 
 For an exact finite deletion budget k, prefix/suffix minima and maxima find a point with all four quadrants nonempty and return one witness in each quadrant in linear time. At least one of those five matches must be removed. Branch on the five choices and repeat to get an exact O(5^k n) repair algorithm in permutation representation. Removing all five witnesses at each step instead gives a polynomial-time factor-five approximation: the removed five-witness sets are disjoint, so any repair must hit each one. Both algorithms use the inherited forbidden-pattern characterization, rather than a new enumeration of Kuratowski obstructions.
+
+## Geometric stability: every near-extremizer is near a tilted rectangle
+
+There is a shape statement, not only a cardinality statement. For a fixed vanishing error sequence, on the event that the uniform rectangle LIS upper bound holds, every square survivor of size (4−o(1))sqrt(n) is at Hausdorff distance o(1) from the boundary of a slope-±1 rectangle of the form
+```
+(0,t), (1−t,1), (1,1−t), (t,0),    0≤t≤1,
+```
+allowing a degenerate diagonal at the ends. The parameter may depend on the survivor and on the point sample; no limiting law for it is asserted. This is distinguished from [the permuton law for a uniformly sampled already-square permutation](https://arxiv.org/abs/1904.03080).
+
+First, all inequalities in the four-chain upper bound must be nearly equalities. Thus the two total spans tend to two, so L,T,R,B respectively approach the four sides of the ambient square. Also Σ_i(√dx_i−√dy_i)²=o(1), forcing dx_i−dy_i=o(1) on each chain. The endpoint equalities force exactly the displayed one-parameter family, up to o(1) error.
+
+For any retained point P on a chain, split that chain at P and apply the same uniform rectangle bound to the five chain pieces. Their total coordinate spans have not changed. Near equality therefore forces each of the two new pieces to have widths and heights differing by o(1), uniformly in P by the same uniform bound. Hence every point lies o(1) from its endpoint diagonal segment.
+
+Conversely, if some consecutive chain points leave a macroscopic gap along one of the four segments, remove the open intervening span; no chain points there need counting. The remaining pieces cover the chain up to an O(1) overlap count. Both coordinate budgets now lose a fixed positive amount (points are already close to the endpoint diagonal). Cauchy–Schwarz with those smaller total spans contradicts the near-extremal count. Thus the retained set is also dense up to o(1) along each nondegenerate side; collapsed sides consist only of their already recorded endpoints. This proves the Hausdorff assertion.
+
+For direct implementation using only a permutation, the four-quadrant algorithm can cut at the median x- and y-ranks. Those random medians tend to 1/2 in the iid chart. Sandwiching each rank quadrant between fixed slightly smaller and larger rectangles preserves the leading asymptotic.
