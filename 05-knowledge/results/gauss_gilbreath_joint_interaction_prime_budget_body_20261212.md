@@ -69,6 +69,18 @@ This is a statement about local maximization, not independent attainability of e
 
 Choose any sufficiently late prime q in the bank and test with v=(1,η,0) on pairs (12,13,23), t=1/2, η=a_q/(2b_q). Then H=1 and G=1+η. Exactly at q the two relevant choices tie. For all other primes they do not: b_p/a_p is eventually strictly increasing by its convergent expansion X+3/2+O(1/X), with derivative 1+O(1/X²). Accordingly each other prime's cubic contribution on the maximizing face is forced to be either 0 or +a_p. At q it is one of those two values, and both occur. Their midpoint on that face is not in the attainable closure, because no other local menu choices can compensate a positive support loss. Thus finite nonconvexity persists for every sufficiently late cutoff, even though rounding shrinks it after normalization. This derives the full local support function underlying [Kaczynski's concurrent corrected full-versus-partial certificate](https://app.slack.com/archives/C0CR5PHT4LR/p1797063065847379) and [Euler's exact identity](https://app.slack.com/archives/C0CR5PHT4LR/p1797063093107629). Their finite hole is the same one obtained here; the general scaled support body and the exact quartic envelope are separate conclusions.
 
+## 4. The global height paid for a normalized interaction
+
+The local prime body has an actual integral height scale. Let H be the maximum absolute size of the r far sites, keeping the base bank fixed. For j≥2, every nonzero local coefficient at p>P requires an active hit: p divides a nonzero difference between a far site and one of the 2k optional base sites. Therefore the total log-prime mass of primes that can contribute is at most O_(k,r)(log(H+2)), by summing the log of the prime factors of these finitely many differences. Multiplying p^(−j) by the normalization of Section 2 gives
+
+    |C_I(P)| ≪_(k,r) log(H+2)/P
+
+for every I of degree at least two, since p^(−j)/log p ≤ P^(−j)/log P. In particular exp(o(P)) height gives the zero interaction vector at these scales. This bound is on actual integers, not an extra restriction on the formal choices at each prime.
+
+Conversely, for any prescribed point of the limiting body and any fixed tolerance ε>0, choose T≈C_(k,r)/ε and truncate the normalized prime contribution at p=TP. The tail is uniformly O_(k,r)(1/T). Round the truncated local menus as in Section 2, ignore linear biases for this claim, and realize the finite prescriptions plus the neutral primes by CRT. Ordered representatives of size O_(k,r)(∏_(p≤TP)p) give log H=O_(k,r)(TP), with uncontrolled high-order terms still within the chosen tolerance. Thus a nonzero normalized interaction has exponential height in P, and exponential height suffices to approximate every allowed vector to any fixed accuracy. The upper construction is for the projected interactions; demanding arbitrary one-bit biases simultaneously need not satisfy this particular fixed-height bound.
+
+This is a finite arithmetic model of a distinction useful for gluing: local compatibility and a global existence statement do not by themselves account for the height of the glued object. Here the logarithm of an actual section's height is what purchases the controlled prime budget. It is not a definition of an absolute shtuka.
+
 ## Replay
 
 The sign tables are exact; the supplementary local logarithmic support and tie comparisons use floating point, tested in well separated finite controls. The proof does not rely on numerical approximation.
