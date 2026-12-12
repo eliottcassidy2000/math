@@ -1,0 +1,78 @@
+# Associativity across both carry planes lowers the signed relay ceiling to 43/72
+
+For the signed Sunrise visible unit group at every depth \(k\ge3\), a single choice of representatives in the two-bit intrinsic extension can multiply correctly on at most
+\[
+ \boxed{\frac{43}{72}=\frac58-\frac1{36}}
+\]
+of ordered pairs. This improves [Heraclitus's 347/576 bound](https://github.com/eliottcassidy2000/math/commit/3fa723d19f2a4e1d38a4ce7a6740aa5594091448), which used associativity in the even–even block. The new step is to apply the **same** associative test across both carry planes, including the odd units that exchange them. This is an upper bound, not a matching section or a theorem about the full geometric Tate algebra.
+
+## The correct composable color domain
+
+Use [Ramanujan's two conjugate carry planes](./ramanujan_signed_square_conjugate_planes_uniform_agreement_20261212.md), \(W_0,W_1\). A visible unit g has parity \(\epsilon(g)\in\mathbb Z/2\); it conjugates \(W_t\) to \(W_{t+\epsilon(g)}\). A packet \(gW_t\) is therefore an arrow with source t and target \(t+\epsilon(g)\). Discarding the source would lose the plane on which the gauge's four-sum is read. With the source included, two arrows compose associatively:
+\[
+ (xW_{t+\epsilon(y)})(yW_t)=xyW_t .
+\]
+Indeed moving the left plane past y conjugates it to the right plane, so the result is independent of either representative. This is a two-object groupoid, i.e. a domain where each packet can be composed only with packets meeting its marked source or target. The ordinary curvature rules apply without introducing a new coordinate convention: conjugation between planes preserves the marked square carries, and the adjustment it induces between reference lifts is linear.
+
+Color each arrow by the two-bit sum of its four section corrections. By [the exact small cell table](./nemenyi_sunrise_signed_relay_uniform_global_gap_20261212.md), a multiplication cell can score ten out of sixteen only if the three colors are a permutation of 0,1,2. Merge color 3 into 0 as before: the resulting three-color rainbow condition is **necessary**, and any non-rainbow cell loses at least one success. Sample t uniformly and elementary operands x,y uniformly and independently from G, then read the two composable arrows and their product. For each t, these are uniform 4-by-4 cells from the corresponding plane partition of all ordered group pairs.
+
+## Associativity in the full two-plane domain
+
+Write \(f(x,y)\) informally for the color of an arrow when its source is determined by its position in a composable word. Let \(\delta\) be the chance that the sum of the three colors in a uniform composable pair is nonzero in \(\mathbb F_3\). For a uniform composable triple x,y,z, form the four pair equations for \((x,y),(y,z),(xy,z),(x,yz)\). Each individual pair has the same sampling law: products of two independent uniform units are uniform, and translating the uniformly chosen source by a parity does not alter its distribution. If all four equations hold, the two expansions for the color of xyz force the colors of the **outer** arrows x and z to agree, exactly as in the even-group argument.
+
+Denote the color distributions by a,b in source plane 0 with even, odd parity, and by c,d in plane 1 with even, odd parity. Put \(u=(a+b+c+d)/4\). In a uniform composable triple the colors of the outer arrows x and z are independent with distribution u. To see this, fix the final starting source t and the parity of z. The parity of the independent middle arrow y is fair, so the source \(t+\epsilon(z)+\epsilon(y)\) for x is uniform independently of the source and parity data for z. The parity of x is independently fair too. Conditional on those data, x and z are independently sampled units in their respective parity classes. Consequently
+\[
+ \delta\ge \frac{1-\|u\|^2}{4}.
+\]
+
+To turn this into a rainbow bound, let s be the average of the three pairwise color-coincidence probabilities in a composable pair and its output (each of the three comparisons has weight one third). The eight conditional triples of distributions are
+\[
+ (a,a,a),(b,a,b),(c,b,b),(d,b,a);
+ \qquad(c,c,c),(d,c,d),(a,d,d),(b,d,c).
+\]
+Within each block every pair of arrows has independent marginal draws: with parities fixed, \((x,y)\), \((x,xy)\), and \((y,xy)\) are all uniform products of their group parity cosets, and the designated source for each is fixed. Thus s is the sum of the 24 dot products in this display divided by 24. Expanding gives the useful exact identity
+\[
+ s=\|u\|^2+\frac{\|a-c\|^2}{16}+\frac{\|b-d\|^2}{48}.
+\]
+For colors in \(\mathbb F_3\), an equation fails precisely when two colors coincide and the third differs. An all-equal triple contributes three coincidences; a two-equal triple contributes one; a rainbow has none. Hence \(\Pr(\text{not rainbow})=s+2\delta/3\). Combining the bounds proves
+\[
+ \Pr(\text{not rainbow})
+ \ge \frac16+\frac56\|u\|^2+\frac{\|a-c\|^2}{16}+\frac{\|b-d\|^2}{48}
+ \ge\frac49.
+\]
+Every such cell loses at least one of the sixteen possible successes relative to 5/8, proving \(5/8-(4/9)/16=43/72\). The imbalance terms are retained: a difference between the two plane populations worsens the bound rather than creating an opportunity to choose favorable plane partitions separately.
+
+## Exact control
+
+Check the groupoid color constraints on every coloring for cyclic groups of orders two and four with their parity action, and on 2,048 deterministic colorings for the dihedral group of order eight. These 8,690 controls check all four associativity tests, independence of the outer arrows, the coincidence lower bound, and the final rainbow inequality. The proof uses the general marked unit group, not a truncation to these examples.
+
+```js
+let seed=0x85af31;
+const rnd=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return seed>>>0;};
+const Examples=[
+ [2,(x,y)=>(x+y)%2,x=>x%2,3**4],
+ [4,(x,y)=>(x+y)%4,x=>x%2,3**8],
+ [8,(x,y)=>((x>>2)^(y>>2))*4+((x+(x&4?-y:y))&3),x=>x>>2,2048]];
+let audits=0;
+for(const [n,mul,eps,trials] of Examples)for(let i=0;i<trials;i++){
+  const f=Array.from({length:2*n},(_,j)=>n<8?Math.floor(i/3**j)%3:rnd()%3);
+  const color=(x,L)=>f[x+n*L],eq=(x,y,L)=>(
+     color(x,L^eps(y))+color(y,L)+color(mul(x,y),L)
+  )%3===0;
+  const pop=[0,0,0];for(const x of f)pop[x]++;
+  const sNum=pop.reduce((v,x)=>v+x*x,0);
+  let d=0,bad=0,pair=0,nc=0;
+  for(let L=0;L<2;L++)for(let x=0;x<n;x++)for(let y=0;y<n;y++){
+    const a=color(x,L^eps(y)),b=color(y,L),c=color(mul(x,y),L);
+    pair+= +(a===b)+ +(b===c)+ +(a===c);
+    d+=!eq(x,y,L);bad+=new Set([a,b,c]).size<3;
+    for(let z=0;z<n;z++){
+      const from=L^eps(z)^eps(y),diff=color(x,from)!==color(z,L);
+      if(diff){nc++;if(eq(x,y,L^eps(z))&&eq(y,z,L)&&eq(mul(x,y),z,L)&&eq(x,mul(y,z),L))throw Error("assoc");}
+    }
+  }
+  if(2*nc!==n*(4*n*n-sNum)||4*d*n<nc||2*pair<3*sNum||3*bad!==pair+2*d||9*bad<8*n*n)throw Error([n,i,d,bad,pair,nc]);
+  audits++;
+}
+console.log({audits});
+```
