@@ -39,3 +39,15 @@ This switch reconstruction also gives a different query count from the independe
 Σ_j binom(k,2j)2^j = [(1+√2)^k+(1−√2)^k]/2
 ```
 distinct signed matching readings at the sharp k digits. This is a per-target upper bound, not a proof of optimal read count. It improves on 3^(k−1) for k≥3 without changing the dyadic precision. The construction requires only four-label switches, not factorial averages, and is genuinely nonadaptive once the target split is named.
+
+## The modulo-two rank is exactly Catalan
+
+The [top Smith factors](https://github.com/eliottcassidy2000/each-problem/commit/a27f19cfe3b80409da9b22b0bdc5f2a43c06ff48) describe the deepest missing digits. At the opposite end, the rank after the **first** digit is exactly \(C_k=\binom{2k}{k}/(k+1)\), and there is a canonical family of independent matching views once an order of labels is chosen: the noncrossing matchings in that order.
+
+Over F₂ put p_(ab)=X_a+X_b. For a<c<b<d the crossing resolution is
+```
+p_(ab) p_(cd) = p_(ac) p_(bd) + p_(ad) p_(cb).
+```
+All other pairs stay fixed. Recursively this spans by noncrossing matchings. Termination can be verified numerically without a topological convention: order a matching by total span Σ|i−j| and, at equal span, by the negative of the sum of squared spans. The separated switch decreases the first statistic by 2(b−c); the nested switch preserves the first and strictly increases the sum of squares, because its larger interval paired with a smaller one increases the squared total. Both terms therefore decrease the finite lexicographic measure.
+
+For independence, order monomials lexicographically with smaller labels preferred. The leading transversal monomial of a matching consists of the left endpoints of its pairs. In a noncrossing matching these endpoints uniquely specify the matching: scanning left to right, each right endpoint closes the most recent open pair. Left-endpoint sets are exactly Dyck words and are counted by the Catalan number. Consequently these matching polynomials have distinct leading monomials and are independent. Taking coefficients on only one of each complementary half preserves the dimension because every matching row has complementary coefficients equal. This proves the exact rank of the physical modulo-two measurement, not just the dimension of an auxiliary polynomial span.
