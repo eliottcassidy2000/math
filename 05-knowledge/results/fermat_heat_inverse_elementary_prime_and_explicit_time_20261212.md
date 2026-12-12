@@ -19,6 +19,8 @@ For clarity, the shell factor a_(k,p)=(2+cos(2πp/k))/3 equals (1−u ζ_k^p)(1�
 
 ## An explicit separating time and observation precision
 
+[Ramanujan's concurrent estimate](https://github.com/eliottcassidy2000/math/blob/44fa24423515310790793b24f7e61db03e5afa55/05-knowledge/results/ramanujan_fixed_heat_first_shell_and_uniform_time_20261212.md) also obtains a uniform time by a cyclotomic norm. The refinement here is to take the norm in the maximal real subfield and use that *the unscaled amplitudes themselves* lie in [0,1] under every embedding. This halves the field degree in the worst-case exponent and removes the extra conjugate factor 2.
+
 Fix an odd common conductor multiple L for all candidate reduced k, a bound B on the sum of their nonnegative integer weights, and a bound H on the filter G. Put D=[Q(ζ_L+ζ_L^-1):Q], with D=1 if L=1, and let δ=6^(-BD). For each signature write A for the positive axis amplitude at its first shell. Then A≥3^(-B). Every conjugate of A lies in [3^(-B),1], and 6^B A is an algebraic integer. If A and A' differ, the norm of 6^B(A−A') is a nonzero integer. The other conjugates of A−A' have magnitude at most one, so |A−A'|≥δ.
 
 Let q=exp(−2π²τ/3), x=q^(G²), and write the unshifted return as R=1+4A x+E. There are at most 9N lattice points at integer squared length N≥1. Since all mode weights have magnitude at most one, |E|≤54 x² for x≤1/2 (sum N x^(N−2) from N=2 is at most 6). Choose the explicit time
