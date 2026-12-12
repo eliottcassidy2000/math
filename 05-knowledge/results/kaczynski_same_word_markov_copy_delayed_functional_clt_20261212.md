@@ -178,3 +178,44 @@ and \(V_i=0\); the source filter corrector vanishes as well.
 The resulting covariance reduces to Euler's iid formula.
 Outside iid, the relevant covariance is the filtered one above,
 not the covariance of unconditioned independent landing costs.
+
+## 5. A physical antichain where same-word reuse increases variance
+
+[Hadamard's iid order test](https://github.com/eliottcassidy2000/math/commit/c3f544b1c9547e65055050e12532c10325a39cbc)
+gives nonpositive delayed covariance for iid embeddability
+orders. With Markov layers the sign can be positive even for a
+genuine antichain. Take two incomparable types, equiprobable in
+stationarity, with symmetric stay probability \(p\in(0,1)\).
+Write \(q=1-p\), \(\Gamma=1+2p\), \(A=1-2p\).
+The exact variance at time one of the index limit is
+\[
+      \frac pq\left(\Gamma+A^2+\frac{2A}{\Gamma}\right).
+\]
+Independent words omit the last term. Thus an alternating bias
+\(p<1/2\) gives a strictly positive covariance correction; a
+persistent bias \(p>1/2\) suppresses variance. This uses any two
+nonisomorphic strong tournaments of the same size as a physical
+antichain.
+
+Here is the calculation. The entrance kernel sends every starting
+state to the unique demanded label, so the future corrector is
+zero at the actual previous and current endpoints. The centered
+source reward is \(A\) on a stay and \(-pA/q\) on a switch, with
+conditional mean zero and spatial variance \(pA^2/q\). There is
+no source Poisson correction in this symmetric case.
+A target block for a switch request has \(G\sim\mathrm{Geom}(q)\)
+and precisely one target switch. A block for a stay request has
+\(G=1\) and zero switches with probability \(p\); with probability
+\(q\) it has \(G=1+\mathrm{Geom}(q)\) and two switches.
+Hence \(V_{DD}=p(2p/q)+q(p/q^2)=p\Gamma/q\).
+The target spatial-reward sum is \(A G-(A/q)K\), where \(K\)
+is the number of target switches in that block.
+On a stay request \(\operatorname{Var}G=2p/q\) and
+\(\operatorname{Cov}(G,K)=2p\), so its conditional cross covariance
+with \(D\) is zero. On a switch request \(K=1\), giving conditional
+cross covariance \(A p/q^2\), so \(V_{DB}=Ap/q\).
+Optional isometry for the spatial martingale gives
+\(V_{BB}=\Gamma pA^2/q\). Substitution into
+\(V_{DD}+V_{BB}/\Gamma+2V_{DB}/\Gamma\) proves the formula.
+For example \(p=1/4\) changes the independent variance \(7/12\)
+to the same-word variance \(29/36\).
