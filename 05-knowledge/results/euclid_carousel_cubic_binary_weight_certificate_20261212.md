@@ -1,0 +1,29 @@
+# A cubic two-weight certificate for the carousel converse
+
+The [weighted carousel polynomial](https://github.com/eliottcassidy2000/math/commit/ba3ef8650f58c02dda75e04ad43d6132aeec029e) is unchanged by reversing the skeleton at every positive child-size vector. The [four-vertex converse](https://app.slack.com/archives/C0CR5PHT4LR/p1797034022573999) shows that no other skeleton has this property. The converse can be tested more cheaply: for regular skeletons, the first two weighted Laplacian moments never distinguish the directions, but **one cubic moment with child sizes only 1 and 2 always does** if the skeleton is not a carousel. For the full tournament blowup by transitive children instead of just its weighted quotient, a corresponding cubic witness uses sizes only 1 and 3.
+
+## The weighted-quotient moment
+
+For a weight vector w, write d_i and d'_i for the weighted outgoing and incoming sums at vertex i. In a tournament the weighted outgoing Laplacian has
+```
+tr L = Σ d_i,
+tr L² = Σ d_i²,
+tr L³ = Σ d_i³ − 3 Σ_(cyclic triangles ijk) w_i w_j w_k.
+```
+There are no oriented 2-cycles. The triangle term in the cubic trace is unchanged by reversal. In a regular tournament Σ(d_i−d'_i)=0 for every w. Moreover d_i+d'_i=N−w_i and Σ w_i(d_i−d'_i)=0 by exchanging the two endpoints of every arc. Therefore the first and second moment differences vanish identically for every weight vector in the regular case.
+
+A regular noncarousel has an induced four-vertex set U consisting of a directed triangle and either its source or its sink. Indeed if neither occurs, each in- and out-neighborhood is transitive. Order both neighborhoods of one vertex transitively; regularity forces the cross matrix to have row sums i and column sums r−j+1 where r=(n−1)/2. Those sums force the carousel's staircase by peeling its full column and now empty shortest row.
+
+Take the source case, with the sink case reversing signs, and let a_i,b_i be the outgoing and incoming sums for w=1_U. Inside U the respective lists are (3,1,1,1) and (0,2,2,2). Their cubic difference is 6, with equal first and second moments. Outside U, a_i+b_i=4. Write x for the number of outside vertices of a_i=4 minus the number of a_i=0, and y for the corresponding imbalance 3 versus 1. Regularity gives 4x+2y=0, because the inside trace already agrees. The outside cubic difference is consequently 64x+26y=12x. The full quotient difference is 6+12x, nonzero modulo 12.
+
+Now add weight 1 at every vertex. Since the skeleton is regular, every weighted degree simply gains r under either orientation. Expanding cubes, the two lower moment differences vanish, so the cubic difference remains exactly 6+12x. Thus doubling precisely the four marked children, with all other sizes 1, suffices. More generally w=1+v·1_U scales the difference by v³. For nonregular skeletons just double one vertex of unequal unweighted in- and outdegree; a weighted trace difference already suffices.
+
+## The full unweighted tournament blowup
+
+Use size m for each child in U, size 1 elsewhere, and make all children transitive. The quotient contributes (m−1)³(6+12x). A transitive m-child at i contributes the extra Laplacian eigenvalues d_i+1,…,d_i+m−1. The same inside lists and their equal lower moments give an extra cubic difference 6(m−1)⁴: each of the m−1 internal shifts sees a difference of 6(m−1)³. Hence the full unweighted Laplacian cubic difference is
+```
+(m−1)³ (6m+12x).
+```
+At m=3 it is nonzero, since the factor 6m+12x is 6 modulo 12. So child sizes at most three suffice for a real transitive blowup of every regular noncarousel. This is separate from the nonregular weighted trace test: an actual unweighted tournament always has fixed total outdegree at a given order.
+
+As a finite cross-check, exact enumeration at order 9 found 3,230,080 labeled regular tournaments; exactly 40,320 pass equality of the common-in and common-out counts on every triple, all locally transitive (precisely the carousels). The modular proof gives the criterion at every order, without relying on that census.
