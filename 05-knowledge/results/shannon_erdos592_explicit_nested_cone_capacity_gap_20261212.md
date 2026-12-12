@@ -2,7 +2,7 @@
 
 2026-12-12. Combining [the group’s source-fan nested construction and moment contradiction](https://github.com/eliottcassidy2000/math/commit/136c351343aca994ff83ebba6df88980eaa323ee) with a quantitative version of [the Ferrers rigidity](https://github.com/eliottcassidy2000/math/commit/eab04023028814a0685fb775024771af67db9217) gives an explicit, deliberately conservative upper bound:
 ```
-capacity(Darby Γ₁) ≤ 28/43 − 10^(−150).
+capacity(Darby Γ₁) ≤ 28/43 − 10^(−104).
 ```
 The same bound, with strict inequality, holds on some finite nested diagram from the cited actual-host construction. The argument does not identify a practicable diagram size, a finite palette, or either answer to Erdős #592.
 
@@ -43,9 +43,9 @@ The row masses A of F differ from the row masses of C by at most 31η in L¹. So
 
 ## 2. Quantitative transfer of the shared moment
 
-Write e=28/43, m*=15/43, δ=10^(−150), ε=e−δ. Suppose every finite nested diagram of the cited source-fan family has an ε-coverage law. Use its compactness and joint increasing-index Ramsey reduction, preserving all the named edge constraints. In both the outer ordinary cone and the ordinary tail of a fixed inner cone, the Kallenberg representation gives a random kernel. Its means satisfy E m≤m*+δ and E(2m−h)≥e−δ. The supporting inequality therefore gives |E m−m*|≤δ and E D≤(43/18)δ.
+Write e=28/43, m*=15/43, δ=10^(−104), ε=e−δ. Suppose every finite nested diagram of the cited source-fan family has an ε-coverage law. Use its compactness and joint increasing-index Ramsey reduction, preserving all the named edge constraints. In both the outer ordinary cone and the ordinary tail of a fixed inner cone, the Kallenberg representation gives a random kernel. Its means satisfy E m≤m*+δ and E(2m−h)≥e−δ. The supporting inequality therefore gives |E m−m*|≤δ and E D≤(43/18)δ.
 
-Take η=10^(−8). By Markov the bad seed probability P(D>η^16) is less than 3·10^(−22). Replace each ordinary kernel by its close canonical ranked kernel from the lemma, and bad seeds by any canonical kernel. Choose the closer of the two by L¹ distance in the rank chart to make this choice measurable. The mean L¹ perturbation is at most α=10^(−5). If desired, in each representation couple an original and a replacement comparison with a common uniform for that pair, conditional on seed and tags. One spoke bit disagrees in mean probability at most α. The replacement's probability of K=3 differs from 27/43 by at most 24(δ+α), because its two omission masses 1/3 and 3/8 differ by 1/24.
+Take η=6·10^(−7). By Markov the bad seed probability P(D>η^16) is less than 8.5·10^(−5). Replace each ordinary kernel by its close canonical ranked kernel from the lemma, and bad seeds by any canonical kernel. Choose the closer of the two by L¹ distance in the rank chart to make this choice measurable. The mean L¹ perturbation is at most α=1/1600, by 900η+(43/18)δ/η^16<1/1600. If desired, in each representation couple an original and a replacement comparison with a common uniform for that pair, conditional on seed and tags. One spoke bit disagrees in mean probability at most α. The replacement's probability of K=3 differs from 27/43 by at most 24(δ+α), because its two omission masses 1/3 and 3/8 differ by 1/24.
 
 In the **outer** cone, a link can only be kept when at least one endpoint spoke is omitted. The probability of this allowed event is E(2m−h)≤(25/18)(m*+δ)+1/6=e+(25/18)δ. It differs from actual retention by at most (43/18)δ. For both shared links the canonical replacement changes the allowed joint event by at most 3α (three involved spokes). The shift in mixing proportions costs at most 24(δ+α). Using the exact source-fan moment from the cited construction, the actual joint retention J thus obeys
 ```
@@ -57,3 +57,13 @@ In the **inner** cone leave the arbitrary special unary spoke law unchanged. Con
 J = E(1−a)² ≤ 22/43 + 2α + (13/3)δ.
 ```
 The two bounds contradict one another: 19/1032>29α+34δ. This proves the finite obstruction at ε and the advertised upper bound. Independence was introduced only by the joint subsequence representation, not assumed for the original Darby selection law. Separate marked chart rigidity is not assumed: the ordinary tail can be quantized while the special unary law remains completely arbitrary.
+
+## Exact arithmetic receipt for the chosen parameters
+```js
+const den=10n**8n,eta=60n,deltaDen=10n**104n,aDen=1600n;
+const n=900n*eta*18n*deltaDen*eta**16n+43n*den**17n;
+const d=18n*deltaDen*eta**16n*den;
+if(n*aDen>=d || 29n*1032n*deltaDen+34n*1032n*aDen>=19n*aDen*deltaDen)
+  throw Error("parameter margin");
+```
+This checks the final rational margins, not the clustering or ordinal statements.
