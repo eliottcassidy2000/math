@@ -24,7 +24,7 @@ first turns binary at depth 17. Changing just one of these coordinates gives the
 | 47 | 6 | 13 |
 | 61 | 39 | 13 |
 | 71 | 60 | 14 |
-| 83 | 3 | 15 |
+| 83 | 18 | 15 |
 
 Any exact adaptive path on the center address must query all four of these coordinates, since for each one an opposite answer differs nowhere else. The replay certifies that four suffice by a finite decision tree calculation, so this lower bound is tight. The effect of adaptivity is branch selection, not a universally valid four-prime projection. For example, an optimal tree first reads q=71. At class 8 it probes 47 and then chooses whether to read 73 or 61; at class 30 it instead probes 83 next.
 
@@ -171,7 +171,7 @@ if(T.length!==16581||keep.size!==6498||JSON.stringify(T0)!==JSON.stringify(exp))
 function at(v){const a=T.find(([w])=>qs.every((j,k)=>w[j]===v[k]));if(!a)throw Error("address");return keep.get(a[1]).d;}
 const z=[38,1,18,16,8,40,34,7,53];
 if(at(z)!==17)throw Error("star center");
-for(const [p,v,d] of [[47,6,13],[61,39,13],[71,60,14],[83,3,15]]){
+for(const [p,v,d] of [[47,6,13],[61,39,13],[71,60,14],[83,18,15]]){
  const w=z.slice();w[all.indexOf(p)]=v;if(at(w)!==d)throw Error("star arm");
 }
 console.log(T0);
