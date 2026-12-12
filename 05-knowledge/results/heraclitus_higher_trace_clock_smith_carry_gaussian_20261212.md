@@ -1,6 +1,8 @@
-# Higher trace clocks: every Smith factor from a circular carry
+# Gaussian limit and endpoint counts for higher trace-clock Smith factors
 
 Hardy's [quadratic carry proof](./hardy_bose_chowla_clock_smith_carry_transfer_20261212.md) and [Lagrange's higher trace clocks](./lagrange_trace_clocks_higher_extension_affine_stabilizer_and_orientation_20261212.md) meet here. For every prime p, q=p^e and relative degree d>=2, use the square incidence matrix A=[x·y=1] on nonzero vectors x,y in F_q^d (equivalently use the trace pairing and multiplicative translates). This concerns incidence, not the orientation of a tournament.
+
+Hardy's [concurrent all-degree result](./hardy_trace_clock_all_degree_smith_carry_20261212.md) independently gives the same finite transfer and identifies its scalar-invariant block with the projective nonincidence read. The additional results here are the Gaussian limit, its explicit variance, and the closed top-exponent census; the shared finite derivation is included to make the asymptotic argument checkable.
 
 The Smith factors are all powers of p. Let c(s) be the number of d-tuples of digits in [0,p-1] with sum s, zero out of range. Index two d-by-d matrices by carries i,j in [0,d-1]:
     
