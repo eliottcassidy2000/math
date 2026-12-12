@@ -37,7 +37,9 @@ So the type graph is a triangle when |Pf(D)|=3, and one edge plus an isolated ty
 
 At n=3 these are 1/3 and 5/9. Both tend to 1/4, with different finite corrections. **Balanced rows are not the same as a regular extension.** If both the old and the whole board are regular, their kernel vectors are all ones and the restriction is exact. For such an old board and a row-balanced U, regularity of the extension requires the extra column equation U^T 1=D1. Our unconditioned counts do not apply after imposing it. Cauchy's population moves preserve the signed totals in that additional constraint.
 
-This is a finite decorated-seam test: eliminate an invertible block, keep its signed contraction, and only then reduce to a quadratic form. It does not produce descent for analytic absolute shtukas. At mod 16 the old kernel's next digit can enter, so the precise next test is to separate that effect from the lifted port form.
+This is a finite decorated-seam test: eliminate an invertible block, keep its signed contraction, and only then reduce to a quadratic form. It does not produce descent for analytic absolute shtukas. At mod 16 the old tournament really can enter, with the same U and D in both cases. Take the three distinct balanced types in order and choose port edges (a,b,c,d,e,f)=(1,−1,1,1,1,1), Pf(D)=3. Then
+`3B = [[0,4,4],[-4,0,-4],[-4,4,0]].`
+Choose either normalized old triangle kernel w=(1,1,−1) or w'=(1,−1,−1); both are realized by sign switching a directed triangle. The mod-8 return holds in both; the first is exact and the second has residual (−8,0,−8)/3, so it fails mod 16. This is a first precision at which the identical marked ports do not suffice to tell whether the old chart returns.
 
 ## Replay (JavaScript)
 
