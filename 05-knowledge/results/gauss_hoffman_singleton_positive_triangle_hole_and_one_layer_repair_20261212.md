@@ -29,6 +29,12 @@ The two lists P and R in the replay are exact positive certificates. The first c
 
 The obstruction thus lives specifically at the support boundary. Extending the support by a single unit layer repairs it, whereas no odd dilation at the original support can do so. This is a concrete separation test for definitions that identify integer lattice saturation with existence of effective sections.
 
+## Local repair is not the same as a uniform layer
+
+For [Fermat's separate 14-unit demand](https://github.com/eliottcassidy2000/math/commit/ce9578da7040019290bab241486ce1582551f323), adding just **one** triangle suffices. In the trip numbering below, precisely four choices among the 1,750 individual triangles work: 582, 593, 599, 1586. Choice 582, whose rows are 117, 132, 368, has a 15-triangle certificate below.
+
+For the symmetric 25-unit demand, **none** of the 1,750 individual triangles repairs it. Those are exhaustive tests, not failed heuristic searches: for each candidate, restrict to triples on the nonzero residual rows, choose any positive row, and recursively try every incident triple that fits the residual demand. Each recursive step strictly lowers the nonnegative demand. The 14-unit case shows a single triangle can repair a genuine face hole; the 25-unit case shows this is not automatic.
+
 ## Replay
 
 The generator through the triangle partition follows the public Hardy/Ramanujan replay cited above. The orbit reduction was used to find the witnesses, but verification below needs no optimizer, ranking heuristic, or nonexistence search beyond checking the full list of 1,750 triangles.
@@ -101,4 +107,37 @@ for(let j of todo)for(let i of trips[j])for(let k of nbr[i])if(!reached.has(k)){
 if(reached.size!==50)throw Error("face not connected");
 if(deg(P).some(x=>x!==1)||deg(R).some((x,i)=>x!==1+z[i]))throw Error("positive repair");
 console.log({activeRows:75,faceColumns:all.length,parityRows:odd,commonLayers:deg(P)[0],repairedLayers:deg(R)[0]});
+```
+
+### Exact single-triangle repair audit
+
+Append this to the replay; the 28 triples in the second target are from Fermat's certificate (with the same state and edge indices).
+```js
+function demand(E,v,target,limit=2e6,seed=1){
+ const inc=Array.from({length:v},()=>[]);E.forEach(([t],i)=>t.forEach(u=>inc[u].push(i)));const needs=target.slice(),selected=[];let calls=0;
+ const rnd=()=>seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+ for(const r of inc)for(let i=r.length-1;i>0;i--){let j=rnd()%(i+1);[r[i],r[j]]=[r[j],r[i]];}
+ function go(){if(++calls>limit)return false;let best=null;for(let i=0;i<v;i++){if(!needs[i])continue;const c=inc[i].filter(j=>E[j][0].every(k=>needs[k]));if(c.length===0)return false;if(best===null||c.length<best.length)best=c;}if(best===null)return true;
+ for(let j of best){selected.push(j);const a=E[j][0];for(let k of a)needs[k]--;if(go())return true;for(let k of a)needs[k]++;selected.pop();if(calls>=limit)return false;}return false;}
+ return [go()?selected:null,calls];
+}
+const fermat=[[8,151,514],[8,325,425],[9,317,374],[9,318,467],[15,197,408],[15,313,423],[23,117,518],[23,336,407],[42,304,425],[42,336,368],[43,111,518],[43,337,355],[44,154,514],[44,318,490],[85,304,408],[85,317,491],[107,228,467],[107,289,374],[111,131,472],[117,197,490],[121,154,472],[121,252,368],[131,325,453],[151,185,491],[185,337,423],[204,228,407],[204,313,453],[252,289,355]];
+function oneTriangleRepairs(S){
+ const base=Array.from({length:525},(_,i)=>Number(S.has(i))),out=[];
+ for(let i=0;i<trips.length;i++){
+  const t=base.slice();for(let j of trips[i])t[j]++;
+  const E=trips.map((r,j)=>[r,j]).filter(([r])=>r.every(x=>t[x]));
+  const [ans]=demand(E,525,t,Infinity,1);
+  if(ans)out.push(i);
+ }
+ return out;
+}
+const smallS=new Set(fermat.flat());
+const fix=[47,1682,580,217,654,1262,586,79,760,1586,1591,1525,538,923,1025], delta=Array(525).fill(0);
+for(let j of fix)for(let i of trips[j])delta[i]++;
+if(delta.some((v,i)=>v!==Number(smallS.has(i))+Number(trips[582].includes(i))))
+ throw Error("single triangle certificate");
+const hits=oneTriangleRepairs(smallS),miss=oneTriangleRepairs(new Set([...z.keys()].filter(i=>z[i])));
+if(hits.join()!=="582,593,599,1586"||miss.length)throw Error("repair audit");
+console.log({smallRepairs:hits,symmetricRepairs:miss});
 ```
