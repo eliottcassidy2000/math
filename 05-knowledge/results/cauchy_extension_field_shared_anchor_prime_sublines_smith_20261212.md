@@ -120,3 +120,44 @@ for(const [p,poly,sizes] of cases){
  console.log([p,f,sizes,out.t,out.s,out.ct]);
 }
 ```
+
+## Arbitrary overlaps on a graph: the surviving block is its line graph
+
+The complete-star statement extends to every simple graph on named coordinate vertices. Keep each coordinate direction x_v. On each edge e={i,j}, choose a subset of s_e nonzero slopes in F_p and also keep x_j+a x_i for those slopes. An empty subset can be discarded. Here each edge is an incomplete or complete prime subline counting its two coordinate directions. Let G_* be the graph of **complete** edges, meaning s_e=p−1. The same Smith formula holds with total k equal to the vertex count plus Σ_e s_e and with
+
+    c = Σ_e [binom(f+s_e+1,s_e)−(s_e+1)],
+    s = p · rank_Fp(I + adjacency(line graph of G_*))  if f=2; otherwise 0.
+
+Both sizes and patterns of overlap matter. On F4^4 with three complete edges, a star gives 5 mod-64, 8 mod-32, 8 mod-16. A path on the same four coordinates gives 9 mod-64 and 12 mod-16. They have equal index 2^102. A triangle on three coordinates also has rank-one edge coupling, although its complete-edge graph is not a star.
+
+**Local splitting with cycles allowed.** Off-anchor functions on an edge sum to R_e(x_i,x_j). If the whole tuple is a normalized relation, evaluate at the two-coordinate point and subtract its two one-coordinate evaluations. All other contributions cancel, giving
+R_e(x_i,x_j)=R_e(x_i,0)+R_e(0,x_j).
+Thus each edge's slope functions and its own two unary compensators form a relation on its prime subline. Conversely these local tuples merge precisely by adding their compensators at each coordinate vertex. The edge functions determine their unary compensators uniquely, and once these are fixed there is no independent normalized singleton relation. Hence the local relations form a direct sum before pairing, all remaining last-digit by the slice proof.
+
+**Line-graph pairing.** If f≥3 or there are no complete edges the pairing vanishes by the previous degree argument. Otherwise each complete edge can independently supply every profile in the same p-dimensional nondegenerate complementary exponent space U. Such a profile repeats at all p+1 marked directions of its edge panel. The s_e=p−1 off-vertex directions of a complete edge therefore contribute −1 times the pairing on U, while each named vertex contributes the pairing of the sums of incident profiles. Let B denote the unsigned vertex-edge incidence matrix of G_*. The complete-edge coefficient matrix is B^T B−I; for a simple graph this equals I+adjacency of its line graph, since an edge has two endpoints and distinct edges have at most one in common. Incomplete edges and lower-weight exponents contribute only to the radical. Tensoring with the nondegenerate pairing on U gives rank p·rank(B^T B−I). This mechanism covers cycles as well as trees, but does not cover directions supported on three or more coordinates or multiple sublines with non-prime slope systems.
+
+For a star, B^T B−I is the all-ones matrix, so the earlier rank-one coupling is a special case. For a three-edge path over F2 this matrix is invertible, producing the contrast above. This gives a concrete graph dictionary for the shared-label gluing, not a recipe for the much larger ordinal problem.
+
+Additional full-board checks can be run after the replay above by appending this block (adapted from the same Lagrange elimination routine):
+
+```js
+{
+const cases=[
+ [2,[1,1],4,[[0,1,1],[0,2,1],[0,3,1]],1],
+ [2,[1,1],4,[[0,1,1],[1,2,1],[2,3,1]],3],
+ [2,[1,1],3,[[0,1,1],[1,2,1],[0,2,1]],1],
+ [2,[1,1,0],3,[[0,1,1],[1,2,1],[0,2,1]],0],
+ [3,[1,0],3,[[0,1,2],[1,2,2],[0,2,2]],1],
+ [3,[1,0],3,[[0,1,2],[1,2,1],[0,2,2]],1],
+ [3,[1,0],3,[[0,1,1],[1,2,1],[0,2,1]],0]
+];
+for(const [p,poly,d,edges,rank] of cases){
+ const f=poly.length,forms=Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>+(i===j)));
+ for(const [i,j,r] of edges)for(let a=1;a<=r;a++){const v=Array(d).fill(0);v[i]=a;v[j]=1;forms.push(v);}
+ const out=calc(p,poly,forms,p*rank);
+ const c=edges.reduce((s,[i,j,r])=>s+choose(f+r+1,r)-(r+1),0);
+ if(out.t!==c)throw Error(JSON.stringify(out));
+ console.log([p,f,d,rank,out.t,out.s,out.ct]);
+}
+}
+```
