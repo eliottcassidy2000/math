@@ -22,13 +22,13 @@ The all-distinct primitive 8-versus-7 witness is
 ```
 (2,5,9,11,15,16,22,24) | (1,6,7,14,17,18,25)
 ```
-at exponent 8, with common sum **172,066,842,116**. It is the unique minimum common sum, and also the unique identity at the minimum largest base **25**, up to reordering within sides. The claims here are finite-exact and only in the all-distinct lane; no historic priority or repetition-allowed minimum is claimed.
+at exponent 8, with common sum **172,066,842,116**. It is the unique minimum common sum, and also attains the minimum largest base **25**. At that largest-base optimum there are exactly two identities, up to reordering: the one above and (4,5,7,10,16,17,22,25) | (1,13,14,15,20,23,24), with sum 218,840,709,860. The claims here are finite-exact and only in the all-distinct lane; no historic priority or repetition-allowed minimum is claimed.
 
 For common-sum minimality, any equally small or smaller solution has bases ≤25 because 26^8 exceeds the given sum. Tabulate every sorted 7-set with sum up to the cutoff, then scan all sorted 8-sets, demanding disjoint masks and common gcd one. For largest-base minimality use unrestricted sums at cap 24 and 25. All sums in these scans are exact integers represented below JS's safe-integer bound; individual powers are computed with BigInt first. The lower-bound cutoff during recursion uses k copies of the smallest still available power, hence is safe even with distinctness.
 
 ```js
 const gcd=(a,b)=>b?gcd(b,a%b):a
-function scan(N,cut){
+function scan(N,cut,keepAll=false){
   const V=Array.from({length:N},(_,i)=>Number(BigInt(i+1)**8n))
   const tab=new Map(),more=new Map()
   let best=cut,sol=[],packs=0,checks=0
@@ -41,18 +41,19 @@ function scan(N,cut){
         packs++;return
       }
       checks++
+      if(!keepAll && s>best)return
       const q=tab.get(s)
       if(q!==undefined)for(const r of [q,...(more.get(s)||[])]){
         if(mask&r)continue
         let g=0
         for(let i=0;i<N;i++)if((mask|r)>>i&1)g=gcd(g,i+1)
         if(g!==1)continue
-        if(s<best){best=s;sol=[]}
-        sol.push([mask,r])
+        if(s<best){best=s;if(!keepAll)sol=[]}
+        sol.push([mask,r,s])
       }
       return
     }
-    const lim=table?cut:best
+    const lim=table||keepAll?cut:best
     for(let i=a;i<=N-k;i++){
       if(s+k*V[i]>lim)break
       visit(k-1,i+1,s+V[i],mask|1<<i,table)
@@ -60,12 +61,13 @@ function scan(N,cut){
   }
   visit(7,0,0,0,true);visit(8,0,0,0,false)
   const expand=x=>Array.from({length:N},(_,i)=>i+1).filter((_,i)=>x>>i&1)
-  return [packs,checks,sol.length?best:null,sol.map(ab=>ab.map(expand))]
+  return [packs,checks,sol.length?best:null,sol.map(([a,b,s])=>[s,expand(a),expand(b)])]
 }
 const S=172066842116
-const W=[[[2,5,9,11,15,16,22,24],[1,6,7,14,17,18,25]]]
-const out=[scan(25,S),scan(24,Infinity),scan(25,Infinity)]
-const expected=[[312601,609626,S,W],[346104,735471,null,[]],[480700,793310,S,W]]
+const W=[S,[2,5,9,11,15,16,22,24],[1,6,7,14,17,18,25]]
+const W2=[218840709860,[4,5,7,10,16,17,22,25],[1,13,14,15,20,23,24]]
+const out=[scan(25,S),scan(24,Infinity,true),scan(25,Infinity,true)]
+const expected=[[312601,609626,S,[W]],[346104,735471,null,[]],[480700,1081575,S,[W,W2]]]
 if(JSON.stringify(out)!==JSON.stringify(expected))throw Error(JSON.stringify(out))
 console.log(out)
 ```
