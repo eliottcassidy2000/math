@@ -114,3 +114,100 @@ for(let n=1;n<=5;n++){
 ck(roots===1099&&pinSets===21587&&instances===87658,"replay counts");
 console.log({roots,pinSets,instances});
 ```
+
+## Addendum: K₄-free roots need only a local check at fully frozen triangles
+
+For a K₄-free simple root H, the pin set can be **arbitrary**, with the same frozen matching at each pin, as long as every root triangle whose three centers are pinned already has one or two red wedges. That condition is necessary and sufficient to extend to a selector hitting all root triangles and all required unpinned stars.
+
+Keep the pins. On any root triangle already hit by a frozen red, choose no new wedge. On every other triangle choose an arbitrary unpinned center, which exists by the local check. No unpinned star now has a red triangle: such a triangle would use the wedges on three spokes, each selected from a root triangle, so all three outer endpoints would be mutually adjacent and together with the center give K₄. A root triangle has either one new red wedge or only frozen reds.
+
+An empty unpinned star can lose a candidate only when both other centers have frozen red wedges on that triangle, because the construction never combines a new wedge with a frozen one. Hence the two other centers of a blocked candidate are both pinned. At the empty star these blocked pairs use disjoint neighbors: the spoke to a pinned neighbor can appear in at most one frozen wedge at that pin. Thus degree d loses at most floor(d/2) choices. For d≥3 at least two survive; required degree-two stars have their usual safe private wedge. The same resource matching completes the palette. In particular all two-pin triangles are allowed, with no additional check on them.
+
+Consequently a tree of K₄-free-root line-graph bags may have many two-pin root triangles, and still glues whenever no root triangle is fully pinned. If there are fully pinned triangles, the same gluing works with any shared separator prescriptions passing their necessary local check. This is strictly weaker than the generic one-pin condition. The replay below checks 405,834 valid frozen patterns at this larger boundary, not only the 87,658 generic cases used above.
+
+```js
+const R=n=>Array.from({length:n},(_,i)=>i),ck=(b,m)=>{if(!b)throw Error(m);};
+function solve(n,E){
+ const m=E.length,A=R(n).map(()=>R(n).map(()=>-1)),N=R(n).map(()=>[]);
+ E.forEach(([u,v],i)=>{A[u][v]=A[v][u]=i;N[u].push(v);N[v].push(u);});
+ const T=[];
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)if(A[a][b]>=0)
+  for(let c=b+1;c<n;c++)if(A[a][c]>=0&&A[b][c]>=0)T.push([a,b,c]);
+ if(T.some(t=>R(n).some(v=>!t.includes(v)&&t.every(u=>A[u][v]>=0))))return [0,0];
+ const key=t=>t.slice().sort((a,b)=>a-b).join(","),index=new Map(T.map((t,i)=>[key(t),i]));
+ const S=R(n).filter(v=>N[v].length>=3||N[v].length===2&&A[N[v][0]][N[v][1]]<0);
+ function avail(v){
+  const a=[];for(let i=0;i<N[v].length;i++)for(let j=i+1;j<N[v].length;j++)a.push([N[v][i],N[v][j]]);return a;
+ }
+ const ideals=R(n).map(v=>avail(v)),red=new Int32Array(m),seed=new Int32Array(m);
+ function isred(v,u,w){return red[A[v][u]]>>A[v][w]&1;}
+ function paint(B,v,a,b){const e=A[v][a],f=A[v][b];B[e]|=1<<f;B[f]|=1<<e;}
+ let instances=0,pins=0;
+ for(let p=0;p<1<<n;p++){
+  const pinned=v=>p>>v&1;
+  
+  pins++;
+  const P=R(n).filter(pinned),q=R(n).sort((a,b)=>pinned(b)-pinned(a)||a-b),rank=R(n).map(v=>q.indexOf(v));
+  const middle=T.map(t=>t.slice().sort((a,b)=>rank[a]-rank[b])[1]);
+  const M=new Map();
+  function leaf(){
+   red.set(seed);M.clear();const filled=new Set();
+   for(const t of T)if(t.every(pinned)){
+    const [a,b,c]=t,num=Number(isred(a,b,c))+Number(isred(b,a,c))+Number(isred(c,a,b));
+    if(!num||num===3)return;
+   }
+   T.forEach(t=>{
+    const [a,b,c]=t;
+    if(isred(a,b,c)||isred(b,a,c)||isred(c,a,b))return;
+    const v=t.find(u=>!pinned(u)),[u,w]=t.filter(x=>x!==v);paint(red,v,u,w);filled.add(v);
+   });
+   const U=S.filter(v=>!pinned(v)&&!filled.has(v)), C=U.map(v=>{
+    const a=new Map;
+    for(const [u,w] of ideals[v]){
+     const i=index.get(key([v,u,w]));
+     if(i!==undefined){
+      const t=T[i],f=t.filter(x=>x!==v);
+      const j=+(isred(u,v,w))+ +(isred(w,v,u));
+      if(j===2)continue;
+     }
+     a.set(i===undefined?"free:"+v+":"+u+":"+w:i,[u,w]);
+    }return a;
+   });
+   const take=[];
+   function aug(i,seen){
+    for(const [k,e] of C[i])if(!seen.has(k)){seen.add(k);if(!M.has(k)||aug(M.get(k),seen)){M.set(k,i);take[i]=e;return true;}}
+    return false;
+   }
+   U.forEach((v,i)=>ck(aug(i,new Set),"resource Hall test"));
+   U.forEach((v,i)=>paint(red,v,...take[i]));
+   for(let i=0;i<m;i++)for(let j=i+1;j<m;j++)if(red[i]>>j&1)ck(!(red[i]&red[j]),"red triangle");
+   for(const v of P)for(const [u,w] of ideals[v])ck((red[A[v][u]]>>A[v][w]&1)===(seed[A[v][u]]>>A[v][w]&1),"frozen star");
+   for(const v of S)if(!pinned(v))ck(ideals[v].some(([u,w])=>isred(v,u,w)),"unhit star");
+   for(const [a,b,c] of T)ck(isred(a,b,c)||isred(b,a,c)||isred(c,a,b),"unhit root triangle");
+   instances++;
+  }
+  function next(i){
+   if(i===P.length){leaf();return;}
+   const v=P[i],X=ideals[v];
+   for(let k=0;k<1<<X.length;k++){
+    let taken=0,legal=true;const use=[];
+    X.forEach(([a,b],j)=>{if(k>>j&1){const z=1<<a|1<<b;if(z&taken)legal=false;taken|=z;use.push([a,b]);}});
+    if(!legal)continue;
+    for(const [a,b] of use)paint(seed,v,a,b);
+    next(i+1);
+    for(const [a,b] of use){const x=A[v][a],y=A[v][b];seed[x]^=1<<y;seed[y]^=1<<x;}
+   }
+  }next(0);
+ }
+ return [pins,instances];
+}
+let roots=0,pinSets=0,instances=0;
+for(let n=1;n<=5;n++){
+ const E=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)E.push([a,b]);
+ for(let i=0;i<1<<E.length;i++){
+  const [a,b]=solve(n,E.filter((_,j)=>i>>j&1));
+  roots++;pinSets+=a;instances+=b;
+ }
+}
+console.log({roots,pinSets,instances});
+```
