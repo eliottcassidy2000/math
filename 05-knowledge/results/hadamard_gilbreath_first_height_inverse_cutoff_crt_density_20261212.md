@@ -7,13 +7,13 @@ Let q be the first odd prime not dividing K, m=q−2 and M=2^(1+floor(log₂ m))
   tau(p,t)=2p−t−2 for 2≤t≤p−1.
 Then the last depth where K−1 is possible is exactly
 
-  min( M, min over odd primes p⊬K with p≤M+2 of tau(p,K⁻¹ modulo p) ).
+  min( M, min over odd primes p∤K with p≤M+2 of tau(p,K⁻¹ modulo p) ).
 
 The formula has no split-dependent or recursive term. It also constructs a witness at every positive depth d up to this last depth.
 
 ## The circular sieve collapses to a total
 
-A prime p|K sees only two residues. For p⊬K divide the raw half-offsets by K and translate to write the marked union as [−a,0] ∪ [t,t+b], with t=K⁻¹ a nonzero residue. Since q constrains a,b≤q−2≤p−2, the complement of the first interval is the proper interval [1,p−a−1], and the second interval leaves at least one hole regardless of its start.
+A prime p|K sees only two residues. For p∤K divide the raw half-offsets by K and translate to write the marked union as [−a,0] ∪ [t,t+b], with t=K⁻¹ a nonzero residue. Since q constrains a,b≤q−2≤p−2, the complement of the first interval is the proper interval [1,p−a−1], and the second interval leaves at least one hole regardless of its start.
 
 For t=1 the second interval covers that complement precisely when a+b≥p−2. For t≥2 it must wrap around through zero to cover residue one. If it starts within the complement it leaves a hole there (its length is at most p−1), so to cover the full complement it has to start past the complement and wrap as far as p−a−1. This says t+b≥2p−a−1, or a+b≥2p−t−1. This proves the local cutoff tau.
 
