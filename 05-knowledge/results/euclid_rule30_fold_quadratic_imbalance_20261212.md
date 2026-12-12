@@ -79,3 +79,30 @@ The local 2/5 constant is best possible on periodic space-time cylinders. On a c
 In an equality row, a pair starting at p in z places a forbidden triple at p+1,p+2,p+3 for z′: by the exact update, z′ vanishes precisely on the union of those triples. The distance from one old pair start to the next must then be 3 or 5, to leave no new run or one pair. If some distance is 3, two forbidden triples touch, creating a gap of at least 6 between consecutive new pairs. That violates the same rule on the next row. If all distances are 3, the next row is all zero, already excluded. Hence all distances are 5. Conversely the repeated 11000 in z advances by one phase each step and attains equality. In terms of the original bits this is exactly the repeated 11100 wave up to rotation, the same spatial necklace as in the [raw exceptional honeycomb classification](https://github.com/eliottcassidy2000/math/commit/e10ff79adfab2e57bdf463e828e1b0e27caa8412), now selected by minimum average zero density rather than by inverse multiplicity. It does not imply that the seed approaches this wave or that the tournament constant 2/35 is sharp.
 
 Independent finite check: enumerating all periodic orbits on ring widths 1 through 14 found exactly one density-equality orbit at widths 5 and 10, and none at the other widths.
+
+## Stability: above the minimum, all defects are accounted for locally
+
+Use centered spatial coordinates for this section (the moving rim is a shear). For z the zero-indicator, the update is z′_i=1 XOR z_(i−1) XOR (z_i AND z_(i+1)). On a time-periodic cylinder of circumference n and period h let Z be the total number of z=1 cells. Write N010 and N111 for the total numbers of spatial centered triples 010 and 111 in z. There is an **exact** identity
+```
+5 Z − 2 n h = N010 + 3 N111.
+```
+To see it, double the slack summed over a row and subtract the number of ones in that row. A length-one run contributes 1, a length-two run contributes zero, and a longer run of length l contributes 3(l−2), three per contained 111. A homogeneous row obeys the same formula, including cyclic multiplicities at widths one and two. Sum over all rows and use the exact cyclic total of the left side of the slack identity.
+
+A second local fact gives quantitative stability. Start from the nine bits centered at any site; the next two centered rows of the patch have widths seven and five. If there is no *fully visible* 010 or 111 on any of these three rows, the central five initial bits are a rotation of 11000. The entire verification is:
+```js
+const step = a => a.slice(1,-1).map((x,i)=>1^(a[i]^(x&a[i+2])));
+const clean = a => a.every((x,i)=>i===0||i===a.length-1||!(x&&a[i-1]===a[i+1]));
+const phases = new Set(Array.from({length:5},(_,p)=>
+  Array.from({length:5},(_,i)=>+((i+p)%5<2)).join("")));
+let count=0;
+for(let w=0;w<512;w++){
+  const a=Array.from({length:9},(_,i)=>(w>>i)&1), b=step(a), c=step(b);
+  if(![a,b,c].every(clean))continue;
+  if(!phases.has(a.slice(2,7).join("")))throw Error("non-wave window");
+  count++;
+}
+if(count!==9)throw Error("patch count");
+```
+The centered patch inspects at most 7+5+3 defect positions. On a cylinder, every defect therefore witnesses at most 15 bad centers, including when positions repeat modulo the circumference. If the zero density is 2/5+δ, at most **75δ** of all centered length-five windows fail to be a local phase of the honeycomb. This is a statement about local windows, not a claim that the whole orbit is close to one fixed phase.
+
+Distinct phases have distinct four-bit prefixes, so consecutive good windows must continue the same spatial phase. If 5 does not divide n, each row has a bad center, giving the strict gap δ≥1/(75n). The identity and the 75δ window bound also transfer to shift-invariant space-time probability measures by taking expectations, without ergodicity or independence.
