@@ -23,6 +23,22 @@ The product counts full-rank factorizations up to a change of intermediate basis
 
 Example: \(S=0\) on a symplectic plane and \(S=I\) on another. Use two ports, each with nonzero projection to the zero plane. Each alone adds no lost bits. Together they still add none if those projections differ, but add two if the projections coincide. For independent uniform ports without this nonzero conditioning, the losses \(0,2,4\) have probabilities \(6/16,9/16,1/16\), the rank counts of the \(2\)-by-\(2\) head matrix read in reverse order. Thus even the two separate next-digit ranks, plus the characteristic polynomial of the combined operator, cannot recover the simultaneous loss.
 
+## Fixed total head rank: a conditioned law and sharp bounds
+
+[Ramanujan independently obtained the unconditional filtration and its sharp maximum](./ramanujan_wild_twin_simultaneous_ports_jordan_filtration_20261212.md). A further question is what remains random when the total head rank is already measured. Let \(B=\sum_k b_{0,k}\) and condition on \(r_1=u\), with \(0\le u\le\min(B,t)\). The column space of the full head matrix is then a uniform \(u\)-plane in \(\mathbf F_2^B\): every such plane has the same number of surjective maps from \(\mathbf F_2^t\).
+
+For a candidate rank path from the empty stack down to \(r_1=u\), put \(a_k=b_{0,k}\), \(j_k=r_{k+1}\), and \(\ell_k=r_k-r_{k+1}\). Its exact conditional probability is
+\[
+ \frac{\prod_k {a_k\brack\ell_k}_2\,2^{j_k(a_k-\ell_k)}}{{B\brack u}_2},
+\]
+where the brackets count linear subspaces over \(\mathbf F_2\). To see this, fix the projected plane on longer heads, of dimension \(j_k\). An extension to the new coordinates first chooses its \(\ell_k\)-dimensional intersection with the new block. Modulo that intersection the extension is the graph of an arbitrary map from the old projected plane to an \((a_k-\ell_k)\)-dimensional space. Multiply these counts from longer to shorter; each plane is built uniquely this way.
+
+In particular, although the total rank is fixed, every threshold rank can range from \((u-B_{<k})_+\) to \(\min(u,B_{\ge k})\), with \(B_{<k}=\sum_{j<k}b_{0,j}\) and \(B_{\ge k}=B-B_{<k}\). Both ends can be attained *simultaneously at every threshold*: put a coordinate basis on the \(u\) shortest heads or on the \(u\) longest heads, respectively. Hence the greatest possible log-base-two image swing after observing total head rank \(u\) is exactly
+\[
+ \sum_{k\ge1} b_{1,k}\bigl(\min(u,B_{\ge k})-(u-B_{<k})_+\bigr).
+\]
+This can be positive even with the full characteristic polynomial and the individual port ranks fixed. Conditioning on full head rank does not make length groups independent.
+
 ## Literal derivative replay
 
 The example below is independent of the proof's Jordan power reduction. It computes the alternating-form derivative directly for every pair of ports on a four-dimensional operator of zero chain lengths 1 and 2 and one unit eigenvalue, giving counts \(96,144,16\) at losses \(0,1,2\).
