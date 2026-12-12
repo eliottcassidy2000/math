@@ -22,3 +22,12 @@ It remains to rule out the other case: eight branches with b_i=1, all others zer
 The center spends squared mass 81. The first ring spends 8·4+49=81. Thus the grandchildren have total squared mass 112, and each active branch has squared mass 14. But each active branch has mass 7, and the sum of integer squares always has the parity of the sum of the integers. This contradiction closes the case.
 
 When the second blind vertex exists, the two weight-nine centers use all of the charge sum x(x−1)=144, so no third one is possible and every other weight is 0 or 1. Rather than checking separate search charts for one versus two blind vertices, an exact search can therefore use only the no-blind case and the edge-rooted grid case.
+
+## Exact deletion–extension bijection
+
+The two adjacent blind vertices are disjoint from, and have no edges to, the original matched endpoints. Therefore adding their common edge extends the 224-pair induced matching to a 225-pair one. Conversely deleting any edge of a 225-pair induced matching makes exactly its two endpoints blind relative to the remaining 224 pairs; these were isolated from the other matching edges. The theorem shows they form the *unique* extension of that 224-matching. Thus, within any putative degree-57 graph,
+```text
+# {224-pair matchings with a blind vertex}
+  = 225 · # {225-pair matchings}.
+```
+In the blind chart, the 112 defect-one vertices are exactly the exterior neighbors of the added edge's endpoints other than each other. Deleting or restoring that edge gives the same saturated exterior as in [the reverse packing surgery](https://github.com/eliottcassidy2000/math/commit/dd32f8ad8643f32f6a446fac957a76cd458b92ff). The no-blind chart is precisely the nonextendible 224-matching case.
