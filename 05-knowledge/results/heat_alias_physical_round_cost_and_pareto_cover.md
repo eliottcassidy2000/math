@@ -25,3 +25,28 @@ Fix a target field K of minimal odd conductor D with stabilizer H, and a cap B o
 For a fixed G and each k>1 dividing D, compute the cost of using one stabilizer coset on k. A signed phase uses marks g|G with gcd(k,G/g)=1 and prescribed signed class of G/g. Test whether every phase of some coset has at least one allowed mark. If so, find the least equal g-weight by finite sum-of-coins computation up to G (each allowed g divides G, so weight G is always possible). Its mass is k times the common g-weight times the number of phases. The cost does not depend on the choices at other k once G is fixed. To get exactly H, choose a minimum-cost collection of these conductors whose subgroup pullbacks have intersection H, or equivalently whose complements cover U_D minus H. This is weighted set cover on a finite set. Taking the least mass among eligible G gives the exact frontier for any cap. It works beyond prime power, while the scope of the alias moment theorem above remains a single reduced conductor.
 
 The prime number theorem is the only asymptotic input to the alias cost besides the exact finite construction. For a proof reference see [Newman's simple analytic proof of the PNT](https://doi.org/10.2307/2321853); its usual p_n ∼ n log n form gives the sum by summation. Neither result assumes GRH.
+
+## Mixed conductors cannot change either asymptotic scale
+
+Allow arbitrarily many visible reduced conductors k>1 in the same two signatures, but no invisible k=1 padding. Let G_R^{mix} and B_R^{mix} be the optimal lcm and physical growing costs for exact no-hold aliases with distinct reduced signatures and matching physical moments 0 through R. Then
+```
+(1/log 12 − o(1)) log R log log R ≤ log G_R^{mix}
+   ≤ (1/log 2 + o(1)) log R log log R,
+(1/(2(log 12)^2) − o(1)) (log R)^2 log log R ≤ B_R^{mix}
+   ≤ (1/(2(log 2)^2) + o(1)) (log R)^2 log log R.
+```
+The upper bounds are the single-conductor construction. For the lower bounds the crucial point is that an old difference cannot freely spread to arbitrarily many conductors at a given G, even if it has components invisible after phase reduction.
+
+Use [the exact no-hold alias classification](https://github.com/eliottcassidy2000/math/commit/85062ebc581845a72a429ed65feac0c1db2ac945), which gives a common G and a difference invariant under signed doubling on each k. At k every g=gcd(d,G) has the same full k-primary part of G. Strip that part; ratios g1/g2, in lowest terms a/b, are units modulo k. Signed phases are a fixed scale times the inverse g-units.
+
+Consider any k at which the *physical* signed multiplicity vector is nonzero. If its reduced difference is nonzero, a nonzero signed phase and its doubled phase both occur in the support of that difference. Choose physical blocks contributing to those two phases. Their ratio implies that k divides a+2b or a−2b, after ordering the two blocks. The first is nonzero; the second can be zero only at a/b=2, impossible with odd a,b. This includes a possible one-phase orbit: take the same block twice, yielding k|3. If instead the reduced difference is zero, some phase admits two **different** physical sizes with nonzero signed multiplicity, since cancellation within that single phase is necessary. The ratio of those sizes gives k|(a+b) or k|(a−b), with nonzero right-hand side because the sizes differ.
+
+In all cases k is a divisor of one of at most four nonzero integers of absolute value at most 3G for one of the available reduced ratios. Write G=∏ p^e. There are at most `L(G)=∏(2e+1)` ratios of two divisors of G (one exponent difference per prime). Each admissible k has at most τ(G) physical sizes. Therefore the entire signed multiplicity vector has support at most
+
+    4 L(G) τ(G) max_(n≤3G) τ(n).
+
+Vandermonde demands that this be at least R+2. The elementary maximal-divisor argument from Gauss's note also gives log L(G)≤(log 3+o(1)) log G/log log G: in the large-prime part use 2e+1≤3^e, and the small-prime contribution is unchanged in order. With the two remaining factors bounded by the maximal-divisor estimate, this proves the lcm lower bound.
+
+For the physical lower bound, the proof above using B(G) gives log L(G)≤(2 log 3+o(1))sqrt(B/log B) (only O(B^(1/3)) repeated primes differ from a factor of three). Also log G≤ω log(B/ω) by arithmetic–geometric mean on the prime-power parts. With ω≤(2+o(1))sqrt(B/log B), this gives log G≤(1+o(1))sqrt(B log B). Thus max_(n≤3G) log τ(n)≤(2 log 2+o(1))sqrt(B/log B); the direct bound for τ(G) is the same. Inversion gives the stated physical coefficient. The exact leading constant with multiple conductors remains open.
+
+This calculation prices cancellation between physical size moments without claiming that the heat observer itself permits cancellation between different reduced conductors: the latter still acts one conductor at a time.
