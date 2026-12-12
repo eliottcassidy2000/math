@@ -7,8 +7,8 @@ Let S be the skew sign matrix of a doubly regular tournament of order n and E_mi
 
 For the explicit read, choose fixed k₁,k₂ even and k₃ odd, each within O(1) of n/3 and totaling n. Pick a signed vector u supported on k₁ sites, with as many plus as minus. Sort the values (Su)_j on its complement into nondecreasing order y₁,…,y_(n−k₁). Pair them in order with the weight list W consisting of
 ```
-k₂/2 copies of −2, (k₃−1)/2 copies of −1,
-(k₃+1)/2 copies of +1, k₂/2 copies of +2.
+(k₃−1)/2 copies of −2, k₂/2 copies of −1,
+k₂/2 copies of +1, (k₃+1)/2 copies of +2.
 ```
 Write M(S)=max_u Σ_j y_j W_j. Then, uniformly in the core,
 ```
@@ -37,9 +37,9 @@ sum_(i<j) d_ij² = 6−||h||².
 ```
 Since h_i≡k_i mod 2 and n is odd, the parity of ||h||² is odd. Thus the absolute d patterns are (1,0,0), (1,1,1), and (2,1,0) up to permutation. The first two are in the convex hull of the signed permutations of (2,1,0): equivalently on a given triple T, their dot products in absolute value cannot exceed twice the largest |T| plus the second-largest |T|.
 
-For any fixed fan triple T_ij=x_iᵀSx_j, place its two largest-magnitude entries on the nonzero pairs of the board with (d₁₂,d₁₃,d₂₃)=(2,1,0); they have a common fan and their signs can be set independently by flipping the other two fans. This board is obtained from the explicit board in the linked proof by interchanging the assigned coefficient labels and, if necessary, flipping signs. Equivalently one may keep that explicit board with d=(1,2,0) and swap the names of the two other fans, carrying the odd count with its label. The target signed totals are the ones belonging to that fixed board. Relabeling and changing O(1) sites returns any balanced fan triple to its required count parities and small signed totals. This costs O(n) in F: each site alteration sums against at most n signed entries. Hence minimizing over that board type already achieves the unrestricted optimum to within O(n).
+For any fixed fan triple T_ij=x_iᵀSx_j, place its two largest-magnitude entries on the nonzero pairs of the explicit board with (d₁₂,d₁₃,d₂₃)=(1,2,0) from the linked proof, giving the larger entry weight two. The two pairs have a common fan, and their signs can be set independently by flipping the other two fans. The target signed totals are those of the fixed board, h=(0,0,1). Relabeling and changing O(1) sites returns any balanced fan triple to its required count parities and small signed totals. This costs O(n) in F: each site alteration sums against at most n signed entries. Hence minimizing over that board type already achieves the unrestricted optimum to within O(n).
 
-With the original fixed board d=(1,2,0), h=(0,0,1), its minimizing flux for fixed x₁=u is −max Σ_j (Su)_j (x₂+2x₃)_j. For a weight-2 fan the negative and positive counts are then (k₃−1)/2 and (k₃+1)/2, and for the weight-1 fan they are k₂/2 each. This differs from the weight convention stated above by a swap of the two populations and the placement of the one odd sign. As every count is n/3+O(1), changing between these two prescribed lists touches O(1) rows and costs O(n) (in fact the sorted scalar lists differ at only O(1) places, each bounded by n). Thus the balanced trimmed formula with either convention holds with the same error. The optimization over the complementary fan assignments is now exact by the rearrangement inequality, since a swap eliminating an inversion never lowers the dot product.
+With the original fixed board d=(1,2,0), h=(0,0,1), its minimizing flux for fixed x₁=u is −max Σ_j (Su)_j (x₂+2x₃)_j. For a weight-2 fan the negative and positive counts are then (k₃−1)/2 and (k₃+1)/2, and for the weight-1 fan they are k₂/2 each. These are exactly the stated weights. The optimization over the complementary fan assignments is now exact by the rearrangement inequality, since a swap eliminating an inversion never lowers the dot product.
 
 ## 3. A simultaneous spectral ceiling
 
