@@ -22,7 +22,7 @@ The runs give an exact small-scale staircase: at width 2H with H≥4 dyadic the 
 
 ## Macro power sum from the micro Fibonacci runs
 
-Take r≤H dyadic and put a=H/r. A word x killed by Δ_H^r is exactly r-periodic. For a mixed labeled r-mask p let W(p)=∏_(zero runs) 2F_L. The guarded count at time H+r is
+Assume H is even. Take r≤H dyadic and put a=H/r. A word x killed by Δ_H^r is exactly r-periodic. For a mixed labeled r-mask p let W(p)=∏_(zero runs) 2F_L. The guarded count at time H+r is
 ```
 L_H + Σ_(mixed p on r sites) W(p)^a,
 Σ_(mixed p) W(p)^a = −r [z^r] log(1−2^a z/(1−z) Σ_(L≥1) F_L^a z^L).
@@ -32,3 +32,15 @@ To check the logarithm, mark the start of one of the t one-runs. Choosing its po
 For r≥8 the first two bases are 2F_(r−1) (singleton one) and 4F_(r−3) (two ones separated by exactly one zero on one side), each with multiplicity r. All other bases are ≤2F_(r−2). In fact for t runs, W≤2^t F_(r−2t+1) by F_LF_M≤F_(L+M−1) and positive one-run lengths. The right side decreases in t until a possible final tie, so t≥3 gives at most 8F_(r−5)≤2F_(r−2). For two runs with slack in total zero length use ≤4F_(r−4); if both zero lengths are ≥2, use F_LF_M≤2F_(L+M−3), which follows by the Fibonacci addition formula. Thus the explicit error from smaller bases is at most 2^r (2F_(r−2))^a. At r=4 the exact mixed sum is 6·4^a+8·2^a, and at r=2 it is 2·2^a.
 
 One marked-apex encoding preserves every bit: fix a Hamilton spine with the apex first and a sentinel immediately after it, and use the free apex chords for the cyclic positions. Pascal/Lucas makes each later parity read the product of signs at a binomial support; such a support has even size for every positive time, so the paired chord complement leaves those reads unchanged. The guard, however, is an extra restriction on legal marks, not a consequence of arbitrary tournament orientations.
+
+## A Poisson crossover of the recurring wells
+
+Let φ be the golden ratio and c=2/(√5 φ). Along dyadic scales r,a=H/r→∞ such that r c^a→λ in (0,∞), divide the total guarded count at H+r by φ^H. It tends to exp(λ). Under the resulting uniform distribution of allowed full tapes, the number of one-runs in the *period-r* disagreement mask tends to Poisson(λ).
+
+Here are the uniform estimates. Normalize each (one-run length M, following zero-run length L) weight by its contribution to φ^H. Binet gives its activity as
+```
+[c φ^(−(M−1)) (1−(−φ^(−2))^L)]^a.
+```
+Choose R=ceil(C log a) with C large enough that aφ^(−2R)→0. For any fixed t the masks with t isolated ones separated by at least R zeros number (1+o(1))binom(r,t); each normalized activity is (1+o(1))c^(at). With a formal nonnegative mark u per run this supplies the lower limiting series Σ (uλ)^t/t!, and the zero mask contributes 1 in the limit.
+
+For the upper estimate, cluster runs joined by short gaps L<R. Mark the start of each run followed by a long gap; this is the final run of its cluster. Choose distinct anchor sites from the r sites. The final run's summed activity over lengths M is at most u c^a(1+o(1))/(1−φ^(−a)), uniformly over long gaps. For one preceding short-gap run the summed activity is at most uR[c(1+φ^(−2))]^a/(1−φ^(−a))=o(1), since c(1+φ^(−2))=2/φ²<1. Given anchor sites, one-run lengths and the short gaps, the long gap lengths are forced by cyclic order, if the packing is valid. Ignoring overlap and extending each short chain to a geometric series thus bounds the total by (1+u c^a(1+o(1)))^r. If all gaps are short, the cyclic log generating bound for those activities, evaluated at z=exp(1/R), gives O(r exp(−r/R)·R[c(1+φ^(−2))]^a)=o(1); the sum over M still converges geometrically and all L<R contribute only a bounded z factor. The two bounds give normalized marked sum exp(uλ). Divide by the unmarked sum and use probability generating functions for the Poisson conclusion. The statement is conditional on the scaling sequence; it does not assert that every λ is approached by dyadic integers.
