@@ -50,3 +50,11 @@ From the same density ratio and domination, F(x)~ f(x)/s(x). Consequently, given
 - [Eisenstein Jacobi sums for Pollock counts](https://github.com/eliottcassidy2000/math/commit/382621cd6a1a00b607ad388db3b1f2de677a3c61): separate repeated roots from distinct orbits. Here S_4 separates identical-atom pairs from the two-point Palm integral.
 - [The depleted Kummer hyperplane](https://github.com/eliottcassidy2000/math/commit/44f555a07fab8ac8d4404bfffa27bd9f719990ec): a depleted carrier can require a different residual scale than a heavy one. That suggests contrasting the two height tails rather than reflecting the one-prime picture.
 - [The AMM 12592 shell-imbalance module](https://github.com/eliottcassidy2000/math/commit/2fc531771a33021c6974859b665bb6d2a19cfd67): distinguish an aggregate cancellation from the remaining local weight. Here the aggregate center is fixed, while its conditional square mass still sets a nontrivial clock.
+
+## Low-window area and maximum
+
+The path convergence also gives explicit counterparts to the high-excursion area and peak laws. For the centered, scaled low forecast, its signed area on [0,U] tends to a centered normal with variance
+```
+2 ∫_0^U (U−t)(e^t−1) dt = 2(e^U−1−U)−U² .
+```
+Its maximum tends to |N(0,e^U−1)| by the Brownian reflection principle. Both follow by continuity of the integral and maximum at continuous limiting paths. These are low-start fluctuation statistics about the drift line, not the uncentered area of a stationary trajectory.
