@@ -28,15 +28,22 @@ This is not solely an upper bound on possible gap-block length: the following 36
 351243212751575334242366751572732366127332331545642756433276515423423373354354873845378331533316572121636575345165126165724234246564626432165123343545157321636518345315183342337387273242346561356463215465721543231662123726727332642186312756723316216513518372454237353733272457861813623721248348732135663753154234246567665186127332736561216567332432135168153643
 ```
 
+## Antiphase exclusion and a lower bound on the prime parity degree
+
+For the same 316-gap windows, the alternative \(u_{i+128}=1-u_i\) at every compared position is also impossible. Run the same two junctions with opposite rather than equal parities on each of the two comparisons. Through primes 23,29,31,37,41,43,47,53,59,61,67 the positive shape counts are 215,185,233,338,169,132,43,21,6,4,0. Starts through 67 are checked directly.
+
+Therefore the parity word \(u\) has **finite Newton degree at least 129** on every such prime block. Indeed degree at most 128 would make \((1+S)^{128}u\) constant, allowing only the equality or antiphase cases. In particular every full ancestor row through **row 127** has both parities: a constant-parity row \(j\) would make \((1+S)^{j+1}u\) constant, forcing degree at most \(j+1\). This restricts any later putative height 2: the last ancestor row above 2 cannot be before row 128. This is a lower bound on the depth of that remaining branch, not a binary cutoff.
+
 ## Replay
 
-Compile as C++17 (OpenMP is optional), run with `8 315 61`, and compare the second output column to the sequence above. With arguments `7 217 59` the same code independently reproduces Nemenyi's complete cap-14 frontier: 122,118,120,54,24,12,8,4,0. The longest-common-subsequence bit filter was checked against the elementary scalar dynamic program on all 65,025 pairs of binary words of length at most 7.
+Compile as C++17 (OpenMP is optional), run with `8 315 61`, and compare the second output column to the equality sequence above. For antiphase run `8 315 67 1`. With arguments `7 217 59` the same code independently reproduces Nemenyi's complete cap-14 frontier: 122,118,120,54,24,12,8,4,0. The longest-common-subsequence bit filter was checked against the elementary scalar dynamic program on all 65,025 pairs of binary words of length at most 7.
 
 ```cpp
 #include <bits/stdc++.h>
 #include <omp.h>
 using namespace std;
 constexpr int L=128;
+int pm=0;
 using Mask=array<uint64_t,3>;
 bool phase_lcs(const vector<int>&v,int s,int end,int H){
   const int W=(end-s+64)/64;
@@ -44,7 +51,7 @@ bool phase_lcs(const vector<int>&v,int s,int end,int H){
   uint64_t m[2][32]={},D[32]={};
   for(int j=s;j<=end;j++)m[v[j]&1][(j-s)>>6]|=1ULL<<((j-s)&63);
   for(int i=0;i<=s;i++){
-    uint64_t carry=1,borrow=0;const auto *b=m[v[i]&1];
+    uint64_t carry=1,borrow=0;const auto *b=m[(v[i]&1)^pm];
     for(int k=0;k<W;k++){
       uint64_t d=D[k],x=d|b[k],y=(d<<1)|carry;
       carry=d>>63;
@@ -71,14 +78,14 @@ bool matches(const vector<int>&v,int cap,int T,int fixedStart=-1,int fixedSplit=
    A[0][s]=1;
    for(int k=1;k<=L-H;k++)for(int i=s-k;i>=0;i--)for(int j=i+1;j<nr[i];j++)
       if(A[k-1][j]){A[k][i]=1;break;}
-   for(int i=max(0,fixedStart);i+L<=s&&(fixedStart<0||i==fixedStart);i++)if(!((v[i]^v[s])&1))dp[i*n+s][0]=1;
+   for(int i=max(0,fixedStart);i+L<=s&&(fixedStart<0||i==fixedStart);i++)if((((v[i]^v[s])&1)==pm))dp[i*n+s][0]=1;
    for(int i=0;i<=s;i++)for(int j=s;j<=end;j++){
      const auto m=dp[i*n+j];if(!(m[0]|m[1]|m[2]))continue;
      if(A[L-H][i]&&(m[bitword]&hit)){
        if(T<=255||matches(v,cap,T-L,s,j))return true;
      }
      uint64_t a=m[0]<<1,b=(m[1]<<1)|(m[0]>>63),c=(m[2]<<1)|(m[1]>>63);
-     for(int u=i+1;u<nr[i]&&u<=s;u++)for(int w=j+1;w<nr[j]&&w<=end;w++)if(!((v[u]^v[w])&1)){
+     for(int u=i+1;u<nr[i]&&u<=s;u++)for(int w=j+1;w<nr[j]&&w<=end;w++)if((((v[u]^v[w])&1)==pm)){
        auto &o=dp[u*n+w];o[0]|=a;o[1]|=b;o[2]|=c;
      }
    }
@@ -104,6 +111,8 @@ vector<string> positive(const unordered_set<string>&cand,int cap,int T){
 }
 int main(int argc,char**argv){
  int cap=argc>1?atoi(argv[1]):8,T=argc>2?atoi(argv[2]):280,prime_cap=argc>3?atoi(argv[3]):109;
+ pm=argc>4?atoi(argv[4]):0;
+ if(pm!=0&&pm!=1)throw runtime_error("parity mode");
  if(T<127)throw runtime_error("unexpected short target");
  vector<int>P={3,5,7,11,13,17,19,23};int W=accumulate(P.begin(),P.end(),1,multiplies<int>());
  vector<uint8_t> U(W,1);for(int p:P)for(int x=(p-1)/2;x<W;x+=p)U[x]=0;
@@ -137,7 +146,7 @@ The following separate control checks the long word's residue admissibility and 
 
 ```js
 const P=[];for(let n=2;n<=5000;n++)if(P.every(p=>n%p))P.push(n);
-for(let i=1;P[i]<=61;i++){
+for(let i=1;P[i]<=67;i++){
  const gap=P.slice(i+1,i+317).map((x,j)=>(x-P[i+j])/2);
  if(gap.length!==316||gap.every(g=>g<=8))throw Error("small prime");
 }
