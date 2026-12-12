@@ -27,6 +27,17 @@ The probability conditioned on the exact sum has the Gaussian residual variance 
 
 For an additional lattice check, the conditional parity of \(B\) is asymptotically fair with exponentially small bias up to a factor \(O(\sqrt j)\). Indeed the modulus of \(\mathbf E e^{iuX+i\pi Y}\) is uniformly strictly below 1 for all \(u\): the two support points \((2,0),(3,0)\) require \(u=0\bmod 2\pi\) for equal phase, but \((1,1)\) then has the opposite phase. Divide the exponentially decaying Fourier integral at \(v/\sqrt j=\pi\) by the exact-sum probability of order \(j^{-1/2}\).
 
+## The longest runs and the residual rank decouple
+
+[Lagrange](https://github.com/eliottcassidy2000/math/commit/9d5af78f26bdab39c732f2d5212c794f71ef33e1) and [Ramanujan](https://github.com/eliottcassidy2000/math/commit/5bb19552f36f54cf37230ac9890f1c068144ffd7) independently obtained the conditional Gaussian within their joint norm–rank analyses. Here is a further consequence for the rare-band geometry. Let \(M_-\) and \(M_+\) be the longest deleted and retained run, respectively. Use lattice thresholds \(L_-,L_+\) for which \(j(1-j/h)^{L_-}\to\tau_-\) and \(j(1-j/(m-h))^{L_+}\to\tau_+\), with positive finite limits (along any subsequence admitting them). Then
+\[
+ \Pr\!\left(\frac{R-(m-jq_m)}{\sqrt j}\le v,\ M_-\le L_-,\ M_+\le L_+\mid J=j\right)
+ \longrightarrow \Phi(v/\sigma)e^{-\tau_--\tau_+}.
+\]
+In particular the extra information carried by the longest runs does not explain the residual Gaussian rank noise.
+
+Indeed for any fixed \(k\) specified deleted runs, conditioning on all \(k\) exceeding \(L_-\) means subtracting \(L_-\) from each of them. The new vector is exactly a uniform positive composition of \(h-kL_-\) into \(j\) parts. The residue count changes by at most \(k\) under the subtraction, and the center \(j q_m\) changes by \(O(kL_-)=O(\log m)\) because \(j/h\) remains in a compact interior interval. Thus the same centered, scaled rank is asymptotically normal under this extra conditioning. Multiplying by the probability of the specified exceedances and summing over \(k\)-subsets gives the mixed binomial moment: its limit with the rank-threshold indicator inserted is \(\Phi(v/\sigma)\tau_-^k/k!\), by the archived rare-band falling-factorial calculation. Upper and lower Bonferroni bounds hold after multiplying by this nonnegative indicator, and sending the truncation order to infinity gives the first factor \(e^{-\tau_-}\). The retained composition is independent of the entire deleted composition, so its maximum adds the independent \(e^{-\tau_+}\) factor.
+
 ## Replay
 
 For 8,164 proper nonempty masks through 12 slots, the literal run statistic agrees with the uniform-composition formula in all 224 joint bins. The cyclic count multiplier is \(m/j\) times the number of retained compositions.
