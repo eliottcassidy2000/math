@@ -2,6 +2,8 @@
 
 The [signed all-cutoff screen theorem](https://github.com/eliottcassidy2000/math/commit/00b9b138) and [bounded-read crossing extension](https://github.com/eliottcassidy2000/math/commit/9dccdccf) require each active row to witness every screen. Here a row may witness just a fraction. The threshold is governed by the **mean hit probability**, not by an L^D norm of the hard indicator.
 
+A subsequent [combined first-hit truncation](https://github.com/eliottcassidy2000/math/commit/1e78100981d8dfa9b445b5894ccb0b4a05abc562) removes the logarithm from the margin exponent under the same palette assumptions. The argument here records the mixed-order detector and the true-marginal threshold.
+
 ## Setup and result
 
 There are k screens. Screen i assigns a finite prime palette E_ip; a real residue belongs to palettes of at most D screens at its prime. Each row witnesses at least αk distinct screens by prime divisors of its modulus carrying a palette residue. Activation is no earlier than that modulus. Allow arbitrary screen sizes, overlaps, legal delays, and row dependencies. Let A(X) count the activated union up through positive integer cutoff X.
