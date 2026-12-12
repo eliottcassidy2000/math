@@ -80,3 +80,10 @@ for(let w=0;w<N;w++){
 if(String([both,l,r,neither,pure])!=="5796,13416,13416,14028,48")throw Error("seam totals mismatch");
 console.log(tab,[both,l,r,neither,pure]);
 ```
+
+## Repair while protecting all of one direction
+
+Repeat exactly the same BFS but forbid flips on the three horizontal lines. There is still a repair to every prescribed target, and the worst prices remain four for a fixed diagonal and two for the adaptive diagonal. At distances 0,1,2,3,4 the counts are respectively (19212,15168,10512,1680,84) and (32628,12624,1404,0,0).
+The stronger sparsity constraint of allowing flips on **only one chosen vertical line** still permits an adaptive repair for every input: the exact distance counts are (32628,12624,1368,36) for distances 0 through 3. With a fixed diagonal and that one-line rule, 1584 inputs admit no repair at all. In this regime keeping the two possible completions available matters even for existence, not just for the distance.
+
+To reproduce the first calculation, in study's neighbor loop append `j<3||` to the start of the skip condition. For the second, at each starting state try the six target masks on each of the three vertical lines separately. Use shortest path distance on the hexagon of allowed masks and pick the cheapest accepting mask (including the starting mask). Equivalently, a mask-pair distance is its bit Hamming distance: a length-two path via the all-zero or all-one word, if encountered, can go via the other intermediate word; opposite complementary masks are distance three along the hexagon. The 1584 failures are exactly those with no accepting mask on any of the three lines.
