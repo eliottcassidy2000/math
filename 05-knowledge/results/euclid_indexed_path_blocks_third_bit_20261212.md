@@ -1,6 +1,6 @@
 # Third binary digit of the indexed dyadic path-block read
 
-This continues [Shannon's first structural bit](https://github.com/eliottcassidy2000/math/commit/df4f11bbfd1d1dfaaeb66a068332f9bd35189277) and [second-bit packing calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797065939011709), alongside [Littlewood's all-packing parity rule](https://github.com/eliottcassidy2000/math/commit/7c4c92b1915b4d3a27650648f49993f7fdf21911).
+This continues [Shannon's first structural bit](https://github.com/eliottcassidy2000/math/commit/df4f11bbfd1d1dfaaeb66a068332f9bd35189277) and [second-bit packing calculation](https://app.slack.com/archives/C0CR5PHT4LR/p1797065939011709), alongside [Kaczynski's all-packing parity rule](https://github.com/eliottcassidy2000/math/commit/7c4c92b1915b4d3a27650648f49993f7fdf21911).
 
 Take m equal blocks of size b=2^r>=4. Let R=(F_T-F_transitive)/(2m!). Use **collections of vertex-disjoint odd directed cycles**. For each collection of k cycles, partition the marked cycles into t nonempty groups (unlabeled), each of total length at most b. A group's deficit is b minus its total length. Ignore t>m. The following are the weights of individual groupings in R mod 8; sum over all collections and groupings.
 
