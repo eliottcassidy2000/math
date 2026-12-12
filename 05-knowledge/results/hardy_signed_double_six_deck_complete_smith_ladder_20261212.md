@@ -152,3 +152,36 @@ function chart(p,a){
 for(const [p,a] of [[3,1],[3,2],[3,3],[5,1],[5,2],[7,1],[31,1]]){
  chart(p,a);
 }```
+
+
+## A 30-vertex full ladder at $p=3$, $a=1$
+
+Parmenides's [four-sign upper switch](https://app.slack.com/archives/C0CR5PHT4LR/p1797039808158189) reduces the uniform construction to base order at most $17q$. At the first parameter $(p,a)=(3,1)$ direct enumeration yields a still smaller example. Use these three inside words on the transitive base of order 15, with 1 denoting a negative inside sign and the first position indexed 0:
+~~~
+000100010100000   (mask 648)
+010100010100000   (mask 650)
+010100010001000   (mask 2186)
+~~~
+Each has exactly 106 alternating triples, so their double shares the entire six-deck. Their exceptional factors are respectively 3, 9, 27, on top of twelve shared factors of 3. All three full 30-vertex directed Laplacians were eliminated modulo 81. This is the smallest possible base order **within the odd transitive-base case with $v_3(n)=1$**: below 15 the only eligible order is 3, and none of its eight inside words has a factor 27. It does not claim minimality among unrestricted tournaments.
+
+```js
+// Reuses table, laplacian and census from the odd-local note.
+
+function profile(n,mask){
+ let c=[0,0], pairs=[[0,0],[0,0]],T=0;
+ for(let i=0;i<n;i++){
+  const b=(mask>>i)&1;T+=pairs[b][1-b];
+  for(let j=0;j<2;j++)pairs[j][b]+=c[j];c[b]++;
+ }
+ return [T,table(n,mask,3)];
+}
+const [n, masks]=[15,[648,650,2186]];
+for(let i=0;i<3;i++){
+ const m=masks[i],k=profile(n,m),f=census(laplacian(n,m),3,4),g=[16,12,0,0];g[1+i]++;
+ if(String(k)!==String([106,i])||String(f)!==String(g))throw Error([m,k,f]);
+}
+for(let m=0;m<8;m++){
+ const q=census(laplacian(3,m),3,4);
+ if(q[3])throw Error("order 3 has a factor 27");
+}
+```
