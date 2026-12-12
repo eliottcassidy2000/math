@@ -219,3 +219,39 @@ Optional isometry for the spatial martingale gives
 \(V_{DD}+V_{BB}/\Gamma+2V_{DB}/\Gamma\) proves the formula.
 For example \(p=1/4\) changes the independent variance \(7/12\)
 to the same-word variance \(29/36\).
+
+## 6. Extremal finite-depth probes on a geometric clock
+
+[Euler's two-time and log-time probes](https://app.slack.com/archives/C0CR5PHT4LR/p1797041936757749)
+can be optimized exactly at any finite scale depth. Let
+\(C=V_{DB}\) and \(v=V_{DD}+V_{BB}/\Gamma\). A signed
+linear combination of time readings has a step-function
+integrand \(f(s)=\sum_j a_j\mathbf1_{[0,t_j]}(s)\).
+Relative to independent clocks with the same marginals,
+its variance is
+\[
+       v\|f\|_2^2+\frac{2C}{\sqrt\Gamma}\langle f,Uf\rangle,
+          \qquad (Uf)(s)=\sqrt\Gamma\,f(\Gamma s).
+\]
+This is because the slow Brownian integral has integrand
+\(f(\Gamma s)\). The dilation \(U\) is an isometry.
+
+Fix \(T>0\) and use the \(m\) geometric bands
+\((T/\Gamma^{j+1},T/\Gamma^j]\), \(0\le j<m\), with
+normalized indicator basis. On this span the compression of
+\(U\) is the one-sided shift. The symmetric part has tridiagonal
+off-diagonals \(1/2\); the sine vectors
+\(\sin(\pi k(j+1)/(m+1))\) diagonalize it with eigenvalues
+\(\cos(\pi k/(m+1))\). Thus the maximal amplification and
+suppression factors relative to independent clocks, among these
+finite-depth probes, are exactly
+\[
+             1\ \pm\
+        \frac{2|C|}{v\sqrt\Gamma}\cos\frac{\pi}{m+1}.
+\]
+They converge to sharp universal bounds over signed probes, since
+Cauchy--Schwarz bounds \(|\langle f,Uf\rangle|\) by \(\|f\|_2^2\)
+and the finite-depth probes approach equality. The extremizers
+are ordinary signed increments at explicit geometric times;
+one needs no limiting frequency readout to realize the finite
+obstruction.
