@@ -1,10 +1,10 @@
-# Paley(43) fixed costs and the tight demands at Paley(37)
+# Exact fixed costs for every demand at Paley(37) and Paley(43)
 
 At Paley(43), the exact fixed-bank cost for demand \(D\) is
 \[
  f(1)=6,\quad f(2)=8,\quad f(3)=11,\qquad f(D)=3D\quad(D\ge4).
 \]
-At Paley(37), the fractional lower bound \(3D\) is attained precisely for **even \(D\ge4\)**. These extend [the exact capacities at 19 and 29](./kaczynski_paley_fixed_19_29_exact_all_demands_20261212.md), and give explicit starting points, not just eventual periods, for the [cyclotomic period criterion](https://github.com/eliottcassidy2000/math/commit/eebfa4ee625b83cba165eb5c3421acd593152b59).
+At Paley(37), the exact costs are \(f(1)=6,f(2)=8,f(3)=11\), then \(3D\) at even \(D\ge4\) and \(3D+1\) at odd \(D\ge5\). These extend [the exact capacities at 19 and 29](./kaczynski_paley_fixed_19_29_exact_all_demands_20261212.md), and give explicit starting points, not just eventual periods, for the [cyclotomic period criterion](https://github.com/eliottcassidy2000/math/commit/eebfa4ee625b83cba165eb5c3421acd593152b59).
 
 In both cases the hard support bound is \(3D\) by dilation, and equality forces every hard row to have sum \(D\). At 43 enumerate the 21 offsets by powers of 3. Every hard support contains one offset in each residue class mod 7 of this order. The hard matrix has rank 15 over \(\mathbb F_2\), as checked below. Over \(\mathbb Q\) it therefore has rank at least 15; the six-dimensional space of zero-sum 7-periodic vectors in its kernel forces equality. Consequently every tight bank is 7-periodic. The seven class weights must sum to \(D\); checking the projected supports yields no solution for demands 1,2,3, and gives these witnesses:
 \[
@@ -17,7 +17,7 @@ In both cases the hard support bound is \(3D\) by dilation, and equality forces 
 \]
 Adding the demand-four bank covers every later demand. For demands \(1,2,3\), an exact monotone search on actual offsets rules out costs \(5,7,10\), and the explicit banks below meet \(6,8,11\).
 
-At 37 enumerate the 18 offsets by powers of 2. Each hard support contains two offsets in each class mod 3. The rank over \(\mathbb F_3\) is 16, so the exact rational kernel consists of the two zero-sum 3-periodic dimensions. A tight bank is thus 3-periodic with class weights summing to \(D/2\); odd demand is impossible. At \(D=2\) only one class gets weight, and each class is missed by an actual size-four-or-larger support. Demands 4 and 6 are attained by \((0,1,1)\) and \((1,1,1)\) respectively. Concatenating realizes every even demand at least four. No exact value is claimed here for the nontight demands at 37.
+At 37 enumerate the 18 offsets by powers of 2. Each hard support contains two offsets in each class mod 3. The rank over \(\mathbb F_3\) is 16, so the exact rational kernel consists of the two zero-sum 3-periodic dimensions. A tight bank is thus 3-periodic with class weights summing to \(D/2\); odd demand is impossible. At \(D=2\) only one class gets weight, and each class is missed by an actual size-four-or-larger support. Demands 4 and 6 are attained by \((0,1,1)\) and \((1,1,1)\) respectively. Concatenating realizes every even demand at least four. For the remaining odd demands, the banks below meet costs 16 and 22 at demands 5 and 7. Appending the exactly tight demand-four bank covers every odd demand at least five at cost \(3D+1\), which the parity obstruction makes optimal. Exact finite exclusion and matching explicit banks give the three small costs \(6,8,11\).
 
 
 ```js
@@ -54,5 +54,26 @@ function check(p,g,d,period,q,rankWant,vecs){
 }
 check(37,2,6,3,3,16,[[4,[0,1,1]],[6,[1,1,1]]]);
 check(43,3,7,7,2,15,[[4,[0,0,1,1,0,1,1]],[5,[0,1,0,1,1,1,1]],[6,[0,1,1,0,1,2,1]],[7,[0,1,1,1,0,2,2]]]);
+
+
+{
+const d=37, q=18,C=Array(d).fill(-1),G=[1];C[0]=0;
+for(let i=1;i<=q;i++)C[i*i%d]=1;
+for(let i=1;i<q;i++)G.push(G[i-1]*2%d);
+const banks=[
+ [1,[9,14,15,16,17,18]], [2,[8,9,10,11,14,15,16,17]],
+ [3,[6,8,9,10,11,13,14,15,16,17,18]],
+ [5,[1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0].flatMap((x,i)=>Array(x).fill(G[i]))],
+ [7,[1,1,1,1,1,1,2,2,1,2,2,1,2,1,1,1,1,0].flatMap((x,i)=>Array(x).fill(G[i]))]
+];
+for(const [D,B] of banks){
+ if(B.length!==([0,6,8,11][D]??3*D+1))throw Error("length");
+ for(let a=0;a<=q;a++)for(let b=a+1;b<=q;b++) {
+  const hits=B.filter(t=>C[(t*t-a*a+d*d)%d]*C[(t*t-b*b+d*d)%d]===-1).length;
+  if(hits<D)throw Error("37 upper bank");
+ }
+ if(D<=3&&go(d,D,B.length-1).w)throw Error("37 small lower");
+}
+}
 
 ```
