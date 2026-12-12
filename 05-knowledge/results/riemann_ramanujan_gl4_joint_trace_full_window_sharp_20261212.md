@@ -23,6 +23,25 @@ The divided exterior-square trace is nonnegative since xy≥cos b>1/2. Both O an
 
 Global unit rotation sets the desired determinant. At a fixed residue cardinality q the off-circle pair is a unitary twist of a spherical GL(2) complementary pair for large K (its real exponent is a/(K log q)<1/2). Induction with the two unit characters gives an actual generic spherical unitary packet, by the same local argument and [Tadić classification](https://aif.centre-mersenne.org/articles/10.5802/aif.1046/) as in Euler's endpoint construction.
 
+## Short analytic proof: exterior gap concavity controls both reads
+
+In parallel, [Hadamard independently certified the same sharp window](https://github.com/eliottcassidy2000/math/blob/177032e36a0d8422b68b20ea4a4cc1836178158c/05-knowledge/results/hadamard_ramanujan_rank4_sharp_joint_whole_window_20261212.md). There is also a short proof without a sign census.
+
+Write u=t², C(u)=cosh(a sqrt u) cos(b sqrt u), and S(u)=sin²(π sqrt u/2). To prove the exterior bound it suffices that g(u)=1+S(u)−C(u)≥0. Its endpoints are both zero. For x=π sqrt u,
+```
+S''(u)=−π^4 (sin x−x cos x)/(8x³) ≤ −π²/8 .
+```
+Indeed (sin x−x cos x)/x³=∫_0^1 s² sinc(xs) ds is decreasing on [0,π], since sinc is decreasing there. Thus S'' is bounded above by its value at u=1.
+
+Use just 1.6<a<1.7 and 0<b<0.8, so |a+ib|<2. In C'' the constant coefficient is (a⁴−6a²b²+b⁴)/12>−2/5 by these coarse bounds. The sum of the absolute contributions from degrees j≥3 in C is at most Σ j(j−1)4^j/(2j)! for 0≤u≤1. Its first term is 8/15 and its ratio is at most 1/7, making the sum less than 2/3. Therefore C''>−16/15, whereas S''≤−π²/8<−16/15. Strict concavity proves g>0 in the interior.
+
+For the ordinary bound, x−y=cosh(at)−cos(bt) has nonnegative even coefficients because a>b, and endpoint value 2, so 0≤x−y≤2u. Also S(u)≥u by the sine chord inequality. Hence
+```
+|p|²/4 = (x−y)² + 4C(u)(1−S(u))
+        ≤ 4u² + 4(1+S(u))(1−S(u)) ≤ 4.
+```
+The last inequality has strict slack for 0<u<1. Thus in the extremizer the exterior gap controls the ordinary gap via one difference estimate. The two endpoint equalities follow exactly as above.
+
 ## Rational certificate on the continuous interval
 
 For either function write f(t)=Σ_{j≥1} c_j u^j with u=t². Since f(1)=0, the exact quotient is
