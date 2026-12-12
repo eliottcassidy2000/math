@@ -57,3 +57,9 @@ return {n,kind,all,best,bestSeed,count,win};
 const z=[bank(7,'dihedral'),bank(7,'affine',true),bank(7,'cyclic',false,[3,5,29])];
 if(z[0].all!==343||z[0].best!==7||z[1].best!==0||z[1].win[0]!==1||z[2].best!==0)throw Error('seven port parity');console.log(z);
 ```
+
+## Limits of using only midpoints
+
+The midpoint bank fails at every odd composite order n. Take A a nontrivial proper subgroup of Z/n, and B={b,b+d} in one nonzero coset, with d a nonzero member of A. The two sumsets A+b and A+b+d coincide, cancelling every bit. This only rules out the midpoint bank, not other symmetric encodings.
+
+It can fail at primes too. Here are disjoint nonempty support pairs with zero binary cyclic convolution, packed as bit masks in the port order 0,…,n−1: (n,A,B)=(17,313,10886) or (23,2787,742412). Directly, the XOR of 1<<((a+b) mod n) over a∈A,b∈B is zero in both cases. As scaling by the inverse of 2 simply permutes the output positions, these are midpoint collisions. The prime-seven result is therefore not a general theorem for nonprimitive orders.
