@@ -44,6 +44,18 @@ The \((b+1)\)-cliques of the join are exactly the new clique together with the e
 
 For exact integer budget encoding, select the first \(\binom{|V(G)|+b-1}{2}\) primes (polynomially many and polynomially bounded). Choose integer \(L\) large enough that both their maximum and their product are at most \(2^L\), and set \(J=(|V(G)|+2)L\). Tiny prices are the primes. Give each medium pair the first power of its prime exceeding \(2^J\), so its price is at most \(2^{J+L}\). For cover size \(k\le |V(G)|\) set the budget to \(B=2^{k(J+L)+L}\); give each unaffordable pair the first power exceeding \(B\). Products of all tiny and at most \(k\) medium prices fit, whereas \(k+1\) medium prices alone exceed \(B\). All encoded quantities have polynomial bit length and can be produced by integer arithmetic. Moduli are distinct when the support has at least three vertices, since their sets of prime owners distinguish them. CRT builds residues in polynomial bit complexity. The tree certificate proves membership in NP. This proves the stated finite hardness; it does not force a large core on natural density instances nor rule out non-core counting methods.
 
+## 4. A core-free count on the hard instances
+
+The hardness construction makes the *original* congruences pairwise incompatible. In particular no integer has two actual hits, despite the complete support graph at core \(D=1\). The optimization difficulty is real, but these are analytically easy input banks. More generally, let \(C_s\) count \(s\)-cliques in the graph that joins tests with **compatible full congruences**, that is, \(g_{ij}\mid a_i-a_j\). This is a different graph from residual overlap. For quota \(j\ge1\), the discrepancy from Haar mass times interval length for the raw count is bounded by
+\[
+ \sum_{s\ge j}\binom{s-1}{j-1} C_s .
+\]
+For the delayed count in an interval of positive integers (test \(i\) starts at \(n\ge q_i\)) the same bound with factor two holds. Indeed, invert the Boolean threshold in the binomial basis:
+\[
+ 1_{\{N\ge j\}}=\sum_{s\ge j}(-1)^{s-j}\binom{s-1}{j-1}\binom Ns .
+\]
+Generalized CRT deletes every nonclique. A clique contributes one progression of period \(\operatorname{lcm}_{i\in S}q_i\), with raw count error at most one. Its delayed start can remove at most one positive progression site because \(\max_{i\in S}q_i\le\operatorname{lcm}_{i\in S}q_i\). The same Haar term therefore works for both counts. This does not beat the startup theorem for dense compatibility graphs, but it avoids computing a core entirely when few compatible faces survive. As a check, for an infinite bank with full compatibility clique number bounded by \(K\), finite-bank expected raw load is at most \(K\), so \(\sum_i1/q_i\le K\). For \(n\le X\), each delayed congruence has at most \(2X/q_i\) hits (zero if \(q_i>X\)). The usual convergent-reciprocal tail argument then gives even ordinary density for the avoidance set in this restricted regime.
+
 ## Exact checks
 
 The replay below uses Node with no dependencies. It checks all unweighted pair-owned panels on four vertices (absent, aligned, opposite; paired with all legal choices of purchased pairs), comparing the wedge certificate with actual chart incidence. The three symbolic readouts of a purchased prime are its zero phase, its nonzero phase, or neither; for an aligned pair the latter two reads are equivalent. The second loop exhausts triangle-free graphs on five labeled vertices, all spoke masks, and \(b=2,3,4\). It compares clique avoidance after buying the tiny pairs against vertex cover. These checks are separate from the proofs and do not assert a statistical or logarithmic-density limit.
