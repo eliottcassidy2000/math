@@ -40,3 +40,20 @@ D · (|H|/2) · min over signed cosets C of H of
 Here t denotes the unique odd representative between 1 and D−1. Indeed any D-primary factor of the filter G divides every g at conductor D to full depth. Strip it at no cost to relative phases. After stripping, the generators in the signed residue t are precisely t or 2D−t plus nonnegative multiples of 2D, so their attainable totals form exactly the indicated two-generator semigroup. Conversely all the chosen g across the marked classes can use their lcm as filter and globally rotate/invert the classes. One needs to search only 1≤w≤2D.
 
 Examples: besides the previously proved cubic cases 130 at D=13 and 2166 at D=19, this gives 2325 for the degree-five field at 31 (normalized w=25) and 4428 for the degree-five field at 41 (w=27). These numbers follow by looping over cosets and, for each t and integer w≤2D, testing if w−b(2D−t) is nonnegative and divisible by t for some integer b≥0 up to floor(w/(2D−t)).
+
+## Closed finite candidate list: one reflected odd size can beat both recipes
+
+No interval search over weights is actually needed for an essential conductor. For a coset T of signed classes in odd representatives, the only candidates that can minimize the weight are
+```
+2D,
+lcm(T),
+2D−t_* for t_*∈T with t | (2D−t_*) for every t∈T other than t_*.
+```
+Indeed for w<2D a representation in ⟨t,2D−t⟩ either uses only t, or uses exactly one copy of 2D−t and no other summands: that generator exceeds D, and adding a single t reaches 2D. At most one member t of a coset can use that exceptional generator for a fixed w, since w fixes t_*=2D−w. All others must divide w. Each displayed candidate is itself admissible for its coset, except that lcm(T) larger than 2D can simply be ignored.
+
+This reflected exception is real. For the degree-seven field of conductor 43 the seven cosets in increasing-list form are
+```
+{1,7,37}, {29,31,41}, {3,21,25}, {15,19,39},
+{5,13,35}, {9,11,23}, {17,27,33}.
+```
+Their lcms are 259, 36859, 525, 3705, 455, 2277, 5049, all above 86. The only reflected candidate below 86 is 49=86−37 from the first coset: the other two representatives 1 and 7 divide it. So the mass is exactly 43·3·49=6321. A witness uses normalized multipliers 1 repeated 49 times, 7 repeated seven times, and 49 once, with common filter 49. This is cheaper than every lcm-orbit construction and the uniform complementary-pair bound.
