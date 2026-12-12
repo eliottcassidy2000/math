@@ -113,3 +113,42 @@ for(const [p,a] of [[3,1],[5,1],[7,1],[3,2]]){
  }
  if(seen.size!==Q)throw Error([o,seen.size]);
 }```
+
+
+## Two banks of switches reduce the order to linear in the target precision
+
+In fact the base order can be made at most $39q$. Take $L=10$ except at $p=5$, where $L=12$, and pad $X,Y$ by positives as needed to length $L$. Use $q-1$ single-block switches $X\leftrightarrow Y$ as a lower-digit bank. Follow them by $q-1$ two-block switches $XY\leftrightarrow YX$ as a higher-digit bank. Fill the rest by positives to base order $Kq$, where $K$ is the first of $3L+1,3L+3$ prime to $p$. All substitutions still preserve the same low-deck ledger.
+
+The first bank can attain every value modulo $q$ exactly once by choosing its prefix of switched blocks, since $r^L\equiv1\bmod q$ and $P_Y(r)-P_X(r)$ is a unit. The second bank changes the evaluation by $\pm(P_Y(r)-P_X(r))(1-r^L)$ times a power of $r$ at the block address. Its change has valuation exactly $a$: here $v_p(r^2-1)=a$ and $p\nmid L/2$, so the expansion of $(r^2)^{L/2}$ has its linear term of valuation $a$ and all higher terms of larger valuation. Since all block addresses are multiples of $L$, the change divided by $q$ is the same unit modulo $q$ in every higher-digit block. Thus after choosing the lower digits, choose a prefix in the higher-digit bank to vary the complementary digits freely modulo $q^2$. This proves the full ladder at base order linear in $q$, not just the padded or quadratic constructions above.
+
+The two-bank replay confirms coverage in seven cases and gives base order 93 at $(3,1)$, the same literal order as the preceding exact elimination test.
+
+```js
+const mod=(x,q)=>((x%q)+q)%q;
+const X="1000101010",Y="0101010001";
+function stat(s){
+ let c=[0,0], pairs=[[0,0],[0,0]], T=0;
+ for(const z of s){const b=+z;T+=pairs[b][1-b];for(let a=0;a<2;a++)pairs[a][b]+=c[a];c[b]++}
+ return [c,pairs,T];
+}
+if(String(stat(X))!==String(stat(Y)))throw Error("local profile");
+
+function chart(p,a){
+ const q=p**a,Q=q*q,L=p===5?12:10;let K=3*L+1;
+ if(K%p===0)K+=2;
+ const n=K*q, pad="0".repeat(L-10),x=X+pad,y=Y+pad;
+ const tail="0".repeat(n-3*L*(q-1));
+ const word=(i,j)=>y.repeat(i)+x.repeat(q-1-i)+(y+x).repeat(j)+(x+y).repeat(q-1-j)+tail;
+ let u=1;while(mod((n+1)*u,Q)!==1)u++;
+ const r=mod((n-1)*u,Q),S=new Set(),T=stat(word(0,0))[2];
+ for(let i=0;i<q;i++)for(let j=0;j<q;j++){
+  const w=word(i,j);if(w.length!==n||stat(w)[2]!==T)throw Error("ledger");
+  let v=0,s=1;for(const b of w){v=mod(v+(b==="1"?-1:1)*s,Q);s=s*r%Q}
+  S.add(v);
+ }
+ if(S.size!==Q)throw Error([p,a,n,S.size]);
+ return n;
+}
+for(const [p,a] of [[3,1],[3,2],[3,3],[5,1],[5,2],[7,1],[31,1]]){
+ chart(p,a);
+}```
