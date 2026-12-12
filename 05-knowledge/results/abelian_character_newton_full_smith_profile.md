@@ -28,3 +28,22 @@ The nilpotence index is consequently 1+L_max+ceil(S_max/k), with maxima obtained
 Proof. Put h_i=p^(A−a_i). For k≤p the Newton Smith criterion has the same truncated cutoff as ∑h_i b_i: below p we have w_p(b_i)=b_i, and any b_i≥p already reaches the precision bound. The Newton basis change and its inverse preserve this ordinary weighted cutoff because a term lost from Newton degree b_i to t-degree c_i is divisible by π^(h_i(b_i−c_i)); each node differs from 1 by a multiple of π^h_i. Thus K itself is the monomial ideal of weight at least k, assigning π weight one and t_i weight h_i.
 
 Modulo π^k the group algebra is an actual truncated polynomial ring in t_i of degrees p^(a_i): every intermediate binomial coefficient in (1+t_i)^(p^(a_i))−1 is divisible by p, and v_π(p)=p^(A−1)(p−1)≥p. Products therefore only add exponents or vanish; no carry can produce a smaller monomial. To build t^b as a product of r hidden terms, distribute its tokens into r bins, providing missing weight from powers of π. Every t_i with a_i<A is a token of weight at least p≥k, so one token fills a bin and it is optimal to put large tokens in separate bins. All other tokens have weight one and can fill the remaining k·max(0,r−L(b)) spaces one at a time. The exact missing weight is the expression above before clipping at k, proving sufficiency and necessity. Taking b maximal gives the stated last nonzero power. The distinction from rational p^k precision is essential; p uniformizer levels need not reach even two rational digits.
+
+
+## Exact lifetime at the first Newton carry for equal higher orders
+
+[Gauss's first-carry calculation](https://github.com/eliottcassidy2000/math/commit/6b787a729ef7dd8e9a03f636600b3ef43c9a2c) detects the extra degree-p term at precision π^(p+1). At that precision the lifetime is still exact for G=(C_(p^A))^d, p odd and A≥2. Put n=p^A and Q=d(n/p−1). The last nonzero hidden power is
+    r_max = Q + floor((d(p−1)+p)/(p+1)).
+The nilpotence index is one more. This is for split-character uniformizer precision, not rational p^(p+1) precision.
+
+Proof. Write t_i=g_i−1. Here v_π(p)=p^(A−1)(p−1)≥p+1, so modulo π^(p+1) the coefficient ring has characteristic p and the group algebra is the truncated polynomial ring t_i^n=0. Let M=(π,t_1,...,t_d). The additive Newton weights show that below total degree p+1 the only extra hidden directions are the degree-p Newton polynomials in one variable, one per coordinate. In detail, W differs from ordinary degree only when some b_i≥p. In degree at most p that can only mean b=p e_i, of weight 2p−1≥p+1. Since 1−ζ^j≡−jπ mod π² for 0≤j<p, its Newton polynomial agrees, modulo M^(p+1), with the homogeneous polynomial
+    H_i=t_i^p−π^(p−1)t_i.
+The Newton change of basis preserves ordinary total-degree filtration. Thus K=M^(p+1)+(H_1,...,H_d) exactly. Multiplying an H_i by a positive-degree monomial is already allowed in M^(p+1).
+
+A product of r hidden terms expands into pieces with q factors H_i and r−q ordinary high-degree factors. Write q_i for the exponent of H_i. Since 2(p−1)≥p+1, only zero or one correction term can survive:
+    ∏ H_i^(q_i) = t^(p q) − π^(p−1) Σ_i q_i t^(p q−(p−1)e_i).
+Here p q means the coordinate vector (p q_i). If q_i≥n/p, a zero-correction term wraps past the truncation at t_i^n. A one-correction term can avoid that wrap only by correcting at the sole overflowing i with q_i=n/p. Its coefficient q_i is divisible by p, so that term vanishes too. Thus any nonzero piece has q≤Q. Every term has total degree at least p q+(p+1)(r−q)=(p+1)r−q, whereas the largest surviving total degree is d(n−1)+p. Therefore r≤floor((d(n−1)+p+Q)/(p+1)), the displayed bound.
+
+For attainment take every q_i=n/p−1. The zero-correction term leaves t-capacity p−1 on each coordinate and π-capacity p. Choose a monomial in those remaining capacities of degree (p+1) floor((d(p−1)+p)/(p+1)) and partition its occurrences into degree-(p+1) factors. The term with no correction is nonzero and cannot cancel with any corrected term, which has strictly greater π-degree. This realizes the bound.
+
+The first hidden-digit correction changes degree, but does not permit a completely full p-block to wrap into usable space: its would-be rescue term is killed by the coefficient p^(A−1). Higher carry levels require different arguments.
