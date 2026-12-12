@@ -90,3 +90,18 @@ if(String(result[3][2])!=="32"||String(result[6][1])!=="144"||
  throw Error("affine jump census");
 console.log(result,types);
 ```
+
+
+## All odd prime powers: a persistence rule for the torsion
+
+[Nemenyi](https://github.com/eliottcassidy2000/math/commit/a528438ae090f3f3bce02f43742524aadc256e94) explicitly resolves the higher 3-powers for the affine case. The same incidence rule has an all-graph version: the extra cyclic factors are exactly the finite lifetimes of connected components in the height filtration of the orbit graph.
+
+Over the p-adic integers transpose the incidence matrix; transposition leaves its nonzero Smith factors unchanged. After scaling by the units used above, take one generator x_A per vertex orbit, born at h_A. An edge sets p^(s−h_A)x_A = p^(s−h_B)x_B with s=max(h_A,h_B). Process the edges in nondecreasing s, keeping in each component the oldest root (least birth height). When an edge merges two components at s, with root birth heights b₁≤b₂, record a factor of order p^(s−b₂); factors of order 1 can be omitted.
+
+To prove the rule, in a component already assembled by height s, transporting any generator to height s agrees with the transported surviving root: multiply each equality along a path by the needed nonnegative power of p. Edges already internal to a component are therefore redundant. A joining edge gives the single new relation
+```
+p^(s−b₂) (x₂ − p^(b₂−b₁) x₁) = 0.
+```
+Replacing x₂ by the expression in parentheses is a unimodular change. This splits off one cyclic factor and leaves x₁ as the surviving root. Older torsion factors stay split off. This is the usual component-merger algorithm at the level of the orbit graph, with the lifetime encoded as an exponent rather than just dropped.
+
+If d is the characteristic-zero fixed dimension, the exact number of fixed switching classes with palette Z/p^k is p^(k d + Σ min(k,s−b₂)). Indeed, on a finite additive palette the fixed subgroup and coinvariant quotient have the same cardinality; reduce the integral Smith presentation mod p^k. For the affine graph there are only heights 0 and 1 in the exceptional cases, with one or two positive lifetimes of length one, recovering Nemenyi's gcd factor. This rule applies to any odd p for connected simple graphs; in characteristic two the reversed edge cycles also contribute and would need a different treatment.
