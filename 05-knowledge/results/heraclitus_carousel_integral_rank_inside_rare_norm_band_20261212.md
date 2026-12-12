@@ -13,7 +13,7 @@ Suppose \(h/m\to\rho\in(0,1)\) and \(j/m\to x\in(0,\min(\rho,1-\rho))\). Set \(\
 \[
  \frac{R-(m-jq_m)}{\sqrt j}\ \Longrightarrow\
  \mathcal N(0,\sigma^2),\qquad
- \sigma^2=q(1-q)-\frac{q^2a(1+2a)^2}{(1+a+a^2)^2}>0 .
+ \sigma^2=q(1-q)-\frac{q^2a(1-a)^2(1+2a)^2}{(1+a+a^2)^2}>0 .
 \]
 Thus matching density and a norm band does not pin down integral rank, even up to an error small compared with \(\sqrt m\). This does not concern all adjacent-mask placements within a narrower spectral sub-band, nor graphs with arbitrary missing edges.
 
@@ -21,7 +21,7 @@ Thus matching density and a norm band does not pin down integral rank, even up t
 \[
  \operatorname{Cov}(X,Y)
  =q_m\bigl(1+3a_m^3/(1-a_m^3)-1/(1-a_m)\bigr)
- =-\frac{q_m a_m(1+2a_m)}{1-a_m^3}.
+ =-\frac{q_m a_m(1-a_m)(1+2a_m)}{1-a_m^3}.
 \]
 The probability conditioned on the exact sum has the Gaussian residual variance \(\operatorname{Var}Y-\operatorname{Cov}(X,Y)^2/\operatorname{Var}X\); here are the Fourier details. To compute the conditional characteristic function at \(v\), integrate \(\big(\mathbf E e^{iu(X-1/\theta_m)+iv(Y-q_m)/\sqrt j}\big)^j\) over one period in \(u\) and divide by its value at \(v=0\). The centering in \(X\) introduces exactly the conditioning Fourier character because \(j/\theta_m=h\). Off a fixed neighborhood of zero the integrand decays exponentially, by the unit span of \(X\) and the uniformly vanishing second argument. Near zero the second-order Taylor bound on the log modulus is at most \(-c u^2+C v^2/j\), with constants uniform in \(m\), by nondegenerate variance of \(X\) and bounded third moments. After scaling \(u=w/\sqrt j\), dominated convergence gives the ratio of Gaussian integrals. Completing the square gives the displayed variance by substitution of the two moments. It is positive because \(Y\) is not affine in \(X\) on the positive integers. Rounding \(m-B\) to even changes it by at most one and the minus sign does not change the normal law.
 
