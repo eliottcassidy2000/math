@@ -33,7 +33,7 @@ Over the integers the paired-lattice conditions are exact and sufficient:
 
     E_pair,pair ≡ O (mod 2),       E_fixed,pair ≡ 0 (mod 2).
 
-There are no further conditions. Indeed B and C are respectively the half-sum and half-difference of the first two blocks, and W is half the lower-left block. This also shows the index of the two-sheet image in the full product lattice is 2^(p²+fp). At every odd modulus or in characteristic different from two the two transfers split freely.
+There are no further conditions. Indeed B and C are respectively the half-sum and half-difference of the first two blocks, and W is half the lower-left block. This also shows the index of the two-sheet image in the full product lattice is 2^(p²+fp). Over any ring in which two is a unit, including odd residue rings and fields of characteristic different from two, the two transfers split freely.
 
 At modulus 2^k, k≥1, the map from reflection-symmetric matrices to the two transfers has an exact kernel: V=D=0, and B=C=2^(k−1)H, W=2^(k−1)L for binary H,L of sizes p×p and f×p. Thus every nonempty fiber has exactly 2^(p²+fp) members, and p²+fp extra bits are necessary and sufficient uniformly at any depth. They can be the highest bits of B and W. This **is an ideal with zero square at every depth**: for k≥2 both factors contain 2^(k−1); at k=1 every product adds two identical terms on the paired shores and hence vanishes in characteristic two. Thus hidden tags carry through later multiplication by left and right actions, but do not multiply one another. For example with two ports I and J give the same two parity transfers mod 2 yet different seam actions. Even the binary input class has a genuine loss there.
 
