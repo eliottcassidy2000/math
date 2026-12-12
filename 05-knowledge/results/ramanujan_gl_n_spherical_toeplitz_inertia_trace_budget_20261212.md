@@ -29,3 +29,13 @@ Example in rank four: \(2,-2,1/2,-1/2\) and \(1,-1,1,-1\) both have \(S_1=S_3=0\
 * [Scholze, Lecture IX](https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf#page=86) and the [archive's Kummer torsor overlap](https://github.com/eliottcassidy2000/math/blob/344d133a619a2c3da76ae3d2d602170526d67754/05-knowledge/results/absolute_shtuka_kummer_torsor_overlap_20261209.md): the closed-prime periods \(\log p\) do not yet construct shtukas over \(\operatorname{Spec}\mathbf Z\). Keep the actual torsor before taking its scalar trace. Here changing from a trace tuple to its Hermitian signed carrier is a finite exact operation, not a realization of a global motive.
 
 **Decisive next test.** Can a true global trace estimate bound the negative inertia at an individual place, rather than only an average over places? Checking more moments without a norm/conditioning or locality hypothesis does not achieve that; the near-colliding pair above demonstrates why.
+
+## A quantitative warning for rounded traces
+
+If there is an off-circle pair, let \(V_d\) consist of the first \(d\) rows of \(V\), and let \(\Delta=\min_{i\ne j}|z_i-z_j|\), \(R=\max_i|z_i|\). The Toeplitz matrix has a negative eigenvalue of magnitude at least
+\[
+m_*\,\sigma_{\min}(V_d)^2
+\;\ge\;
+m_*\,\frac{\Delta^{d(d-1)}}{\big(d\,\max(1,R^{d-1})\big)^{2(d-1)}} ,
+\]
+where \(m_*\) is the multiplicity of any chosen off-circle pair. For the first inequality, take the unit antisymmetric vector in that pair's block, lift it through \(V_d^*\), and bound the lifting norm by \(\sigma_{\min}(V_d)^{-1}\). For the second, use the Vandermonde determinant and bound the other singular values by the matrix Frobenius norm. If each measured matrix entry has error at most \(\eta\), its \(n\times n\) Hermitian approximation has operator error at most \(n\eta\), so a negative direction of larger magnitude survives measurement. Thus a rounded positive read only certifies an exclusion where one has an independent separation/precision estimate. There is no uniform negative margin over the full non-tempered reciprocal class: the pair \(R,R^{-1}\) approaches a repeated circle root as \(R\downarrow1\).
