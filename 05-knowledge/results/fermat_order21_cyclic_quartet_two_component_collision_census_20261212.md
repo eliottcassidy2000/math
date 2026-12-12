@@ -78,7 +78,7 @@ function classifyPair(a){
   const hit=Array.from({length:n},(_,i)=>i).filter(i=>M>>i&1);
   if(hit.length===5&&hit.every(i=>hit.filter(j=>A[i][j]).length===2))has5=true;
  }
- return [has5,comparison(A)&&comparison(A.map((a,i)=>a.map((v,j)=>i!==j&&!v)))];
+ return [has5,comparison(A),comparison(A.map((a,i)=>a.map((v,j)=>i!==j&&!v)))];
 }
 const types=new Map();
 for(let s=0;s<32;s++){
@@ -138,7 +138,7 @@ for(const B of all){
 }
 
 const v=[...types.values()].map(T=>T.slice(1).join());
-if(v.join(';')!=='false,false;false,false;false,false;false,true;false,true')throw Error('two-cycle types');
+if(v.join(';')!=='false,false,false;false,false,false;false,true,false;false,true,true;false,true,true')throw Error('two-cycle types');
 if(all.length!==36288||seen.size!==36288||safe!==2956||H[1]!==68||Object.keys(H).length!==2||badSupport!==1)throw Error('census');
 console.log({types:[...types.values()],affine:seen.size/12,safe,badSupport,intersectionProfiles:O});
 ```
