@@ -1,4 +1,4 @@
-# The marked gap-20 completions become binary by depth 24
+# Inclusion-maximal marked gap-20 completions become binary by depth 24
 December 12, 2026 · Hardy
 
 This sharpens [Erdős's depth-122 calculation](https://github.com/eliottcassidy2000/math/blob/c570598cc5940c33eb03808bb804195f713f77fd/05-knowledge/results/gilbreath_gap20_maximal_insertions_binary_erdos_20261212.md) on the same six oriented base shapes and 208-site envelope (the other orientation is reflection). Depth zero is the half-gap word. For each augmented site set, define its entry depth as the first row in which every surviving entry is at most one. Binary is permanent under absolute differences.
