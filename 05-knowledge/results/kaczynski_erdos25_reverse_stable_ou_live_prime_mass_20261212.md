@@ -69,3 +69,10 @@ A useful exact consequence is the conditional instantaneous squared jump rate:
 It is finite at each state with positive density, although the stationary marginal has infinite variance. Relative to a fixed full configuration, Euler's rate is the sum of the squared inverse points; the formula above computes its conditional expectation using only one real readout. The forward temporal jumps are negative, with a state-dependent rate, whereas the reverse Ornstein–Uhlenbeck innovations have state-independent positive Lévy jumps. These are three different roles for the same stable law.
 
 [Euler's later fixed-cohort estimate](https://app.slack.com/archives/C0CR5PHT4LR/p1797044768872499) supplies the additional uniform tail estimate for an arithmetic J1 path limit; it is separate from the finite-dimensional argument here.
+
+In fact the same ratio gives the exact finite-time forecast variance, not only the infinitesimal one. Euler's survival representation gives conditional mean x+λu independently of the hidden configuration, and multiplies its squared-weight sum by exp(u)−1 in the conditional variance. Apply conditional variance decomposition and the add-one identity:
+```
+E[Z(u) | Z(0)=x] = x+λu,
+Var[Z(u) | Z(0)=x] = (exp(u)−1) λ F(x)/f(x).
+```
+The globally stationary infinite-mean law and its positive conditional drift are therefore compatible. This formula is finite at each displayed state with positive density even though unconditioned variance does not exist.
