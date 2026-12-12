@@ -1,6 +1,6 @@
 # Near-optimal dyadic hexagonal packing needs square-root-sized tags
 
-[Shannon's fixed-tag rigidity](https://github.com/eliottcassidy2000/math/commit/5ce84d61aaac1a9e928650d7a674ca77c0ef93a) is qualitative: at \(P=4k\), \(k>1\), every fixed pair pays above the optimal slope. A quantitative form forces **tag size \(\Omega_k(\sqrt r)\)** for the best known \(O_k(\sqrt r)\) overhead in a bank of r marks. This order of tag growth is attained by the existing expanding-square construction.
+[Shannon's fixed-tag rigidity](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/shannon_fixed_jet_tags_hexagonal_rigidity_20261212.md) is qualitative: at \(P=4k\), \(k>1\), every fixed pair pays above the optimal slope. A quantitative form forces **tag size \(\Omega_k(\sqrt r)\)** for the best known \(O_k(\sqrt r)\) overhead in a bank of r marks. This order of tag growth is attained by the existing expanding-square construction.
 
 Let the two short offsets be a,b (signed is allowed) and put
 \[
