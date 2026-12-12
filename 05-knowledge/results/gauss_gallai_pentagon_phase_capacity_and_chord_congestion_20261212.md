@@ -11,7 +11,7 @@ A phase witness uses five pairs as the edges of a pentagon, all referenced to th
     D_L(m) ≤ (L/(L+1)) B/5,
     D_L(m) = (L/(L+1) + o(1)) B/5 at each fixed L.
 
-At L=1 and m=5^d the upper bound is exact, using [Littlewood's affine line construction](https://github.com/eliottcassidy2000/math/commit/4599b46d00ade5232b61e3e44a8f34b8b2a30d55). Allowing arbitrary reference chord reuse, the capacity of the full one-reference-per-pair model (not just the pentagon scheme) is asymptotic to B/5. In particular the sparse affine line density B/10 is not an asymptotic upper bound.
+At L=1 and m=5^d the upper bound is exact, using [Euclid's affine line construction](https://github.com/eliottcassidy2000/math/commit/4599b46d00ade5232b61e3e44a8f34b8b2a30d55). Allowing arbitrary reference chord reuse, the capacity of the full one-reference-per-pair model (not just the pentagon scheme) is asymptotic to B/5. In particular the sparse affine line density B/10 is not an asymptotic upper bound.
 
 A further distance guarantee: if two phase vectors differ in h positions, the Hamming distance between the two read strings is at least ceil(h/L), regardless of the two chosen orders. This is phase distance, not correction of all errors in the underlying order.
 
