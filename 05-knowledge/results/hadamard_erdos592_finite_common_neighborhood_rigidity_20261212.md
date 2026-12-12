@@ -1,0 +1,19 @@
+# Erdős #592: a negative witness needs large common neighborhoods of every finite arity
+
+Let Ω=ω^(ω³), the unresolved tower in [Erdős #592](https://www.erdosproblems.com/592). More generally the argument works for any countable multiplicatively indecomposable limit ordinal. **If a graph on Ω has no independent set of type Ω, then for every positive finite r and every λ<Ω, some r distinct vertices have a common neighborhood of order type at least λ.** This remains true in each induced copy of Ω. In a triangle-free graph, for r≥2 and λ>0 this gives an induced complete bipartite configuration with independent r-side and independent λ-side.
+
+Thus a negative witness cannot have uniform bounded codegrees at *any* finite arity. In particular a triangle-free graph with no K_(2,ω) has a positive answer on Ω. This does not produce an infinite common set of centers or a common neighborhood of order type Ω; the two quantifiers must stay separate.
+
+## Proof by reservoir transversals
+
+Proceed by induction on r. The hypothesis of no full independent set persists on every interval or induced set of type Ω.
+
+For r=1, suppose the neighborhood order types are uniformly below some λ<Ω. Increase λ if necessary to an additively indecomposable L<Ω strictly above the bound. Since L·Ω=Ω, partition into Ω consecutive L-blocks. Enumerate them in any countable order and pick one point per block, avoiding the finite union of already picked neighborhoods. Their restriction to the chosen block is small (order type <L), and finite unions of such sets remain small by additive indecomposability (or the finite natural-sum bound). This constructs an independent set of type Ω, contradiction.
+
+For the step, suppose all common neighborhoods of r vertices have order type <λ for some λ<Ω. Fix an additively indecomposable L<Ω strictly above λ and an increasing sequence β_j<Ω with supremum Ω. We will construct successive bounded reservoirs with precisely L·β_j vertices (order type), each contained in a common neighborhood of r−1 marked centers. At each stage pass to the tail above the earlier reservoirs and their centers. It has type Ω. The induction hypothesis, applied in that tail with target rank L·β_j+1<Ω, supplies r−1 centers with a common neighborhood of at least that rank. Take its initial L·β_j vertices; this is bounded because one more vertex exists. Pass to a later tail above the bound and the finitely many centers. No vertex in a different reservoir can be an old or future center; the reservoir itself excludes its own centers because there are no loops.
+
+Partition reservoir j into β_j ordered subblocks of type L. Enumerate *all* these subblocks from all reservoirs by natural numbers (not in ordinal order). Choose one vertex at each stage, avoiding neighbors of all finitely many previous choices. In the current subblock, the neighborhood of any previous choice x is contained in the common neighborhood of x and the r−1 current centers, with all r distinct. It therefore has order type <L. Finite avoidance succeeds. The selected set is independent and has order type Σ_j β_j=Ω. Contradiction.
+
+In the triangle-free case the common λ-neighbor set is independent because it lies in one center's neighborhood; the centers themselves have no edge if they share any neighbor. This gives the induced bipartite interpretation.
+
+The earlier [multiscale degree condition](hadamard_erdos592_iterated_neighborhood_rank_transversal_20261212.md) uses the same countable scheduling trick at one layer. The new point here is that arbitrarily large reservoirs of arity r−1 let one spend the bounded arity-r intersections, so the obstruction recursively propagates to *every* finite number of marked ports. This is a structural filter for Dalby/Darby-style negative constructions, not a classification of the ordinal partition relation.
