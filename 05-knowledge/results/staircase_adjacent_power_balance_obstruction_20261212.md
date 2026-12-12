@@ -49,6 +49,12 @@ are positive and disjoint; scaling gives infinite rays for those exact side size
 
 A second reason the Pythagorean layer is special: for even d≥4, a real linear isometry of Σ x_i^d must be a signed permutation, since the x_i^(d−2)x_j² coefficient forces each pair of distinct columns to have disjoint supports. The quadratic form has a continuous orthogonal group instead. So a Euclidean gluing operation available at degree two cannot simply be assumed to preserve higher-power balances.
 
+## An exact odd/even tournament growth layer
+
+On n ports prescribe a reflection with p mirror pairs and f∈{0,1} fixed ports. Impose reverse every arc when applying the reflection (a self-converse marked board, not an unmarked isomorphism class). Each unordered edge fixed by the reflection is a mirror pair; its orientation is free because its endpoints are interchanged. Every other unordered-edge orbit has size two and uses one free sign. The number of free signs is therefore (binom(n,2)+p)/2, exactly p² at n=2p and p(p+1) at n=2p+1.
+
+The bit gains from order 2p to 2p+1 to 2p+2 are p and p+1. Adding a fixed center gives a sign per old mirror pair. Pairing that center with a new port next frees the previously constrained second sign on each old pair, and adds the sign of the new mirror edge. This second operation extends marked bit coordinates; deleting the added vertex is not an inverse on every even board. Across both steps the gain is 2p+1, the same square L-shell as at the start. Separating the single steps retains the center information the two-step area relation hides.
+
 ## Exact finite replay
 
 ```js
