@@ -14,7 +14,7 @@ For every n and e≥1 with n−e>e+2, there are B₃ sets of size n with u=n−e
 
 ## An edge sees two disjoint cliques
 
-Put an edge between integers whose difference lies in D=(A−A)∖{0}. This uses the familiar B₃ triangle and clique mechanism (see the [original triangle and clique facts](https://link.springer.com/article/10.1007/s00493-023-00061-4) of Girão, Illingworth, Scott and Savery, §4.1). Here is the edge-local form that makes it quantitative.
+Put an edge between integers whose difference lies in D=(A−A)∖{0}. This uses the familiar B₃ triangle and clique mechanism (see the [original triangle and clique facts](https://link.springer.com/article/10.1007/s00493-023-00061-4) of Girão et al., §4.1). Here is the edge-local form that makes it quantitative.
 
 Translate the edge to {0,a−b}, where a,b∈A and a≠b. Each common neighbor is either z=c−b or z=a−c for c∈A∖{a,b}. In fact write z=r−s, z−(a−b)=t−v. The equality r+b+v=s+a+t forces the two multisets to match. If r=a then b=t (since t≠v), so v=s and z=a−s. If r≠a, then v=a (because b≠a); remaining entries force b=s (as r≠s), so z=r−b. Each family is a clique, the two families are disjoint by the two-sum uniqueness implied by B₃, and there is no cross edge: a difference from one to the other would give c+d+f=a+b+e with c,d outside {a,b}. Such a multiset identity is impossible. The two cliques are the copies A−b and a−A with the shared endpoints removed.
 
