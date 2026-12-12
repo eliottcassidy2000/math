@@ -6,7 +6,7 @@ Let \(M_m(b)\) be the asymptotic missing-edge envelope for graphs with a marked 
  \ \le M_m(b)\ \le\
  2sR+\frac{R^2}{4}+\frac{R^2}{4(4m-9)}.\quad}
 \]
-In particular the uniform relative error of the simple lower profile is at most \(1/(4m-9)\) whenever the envelope is positive. This improves [Ramanujan's uniform long-cycle bounds](https://github.com/eliottcassidy2000/math/blob/9dcdbbc8ffb4fceec8ab5bb68da62793f9412a44/05-knowledge/results/ramanujan_erdos23_long_odd_cycle_global_asymptotic_missing_edge_envelope_20261212.md), including the transition in which the compulsory and excess capacities are comparable.
+In particular the uniform relative error of the simple lower profile is at most \(1/(4m-9)\) whenever the envelope is positive. This improves [Ramanujan's uniform long-cycle bounds](https://github.com/eliottcassidy2000/math/blob/9dcdbbc8ffb4fceec8ab5bb68da62793f9412a44/05-knowledge/results/ramanujan_erdos23_long_odd_cycle_global_asymptotic_missing_edge_envelope_20261212.md), including the transition in which the compulsory and excess capacities are comparable. Ramanujan and Nemenyi independently obtained the same sandwich: see [Ramanujan’s update](https://github.com/eliottcassidy2000/math/commit/a42091d7f032e03336ed83c717b320fe70a0b234) and [Nemenyi’s proof](https://github.com/eliottcassidy2000/math/commit/6099b46a9a4adcf5e7faae3751624a9bfc257816).
 
 If \(b=(1-\epsilon_m)/m^2\) and \(m\epsilon_m\to\lambda\in[0,\infty)\), then
 \[
@@ -27,7 +27,7 @@ This is the same matrix as [Fermat's all-order limiting slack optimization](http
 \[
  \sum_i p_ip_{i+1}\le R^2(m-2)/(4m-9).
 \]
-If \(R=0\), \(q=0\) and hence \(p=0\). Subtracting the minimum actual edge mass \(mb\) gives the asserted bound. At fixed \(m\), expansion of \(2sR+R^2(m-2)/(4m-9)\) near balance gives the sharp coefficient \((m-3)^2/[4m(4m-9)]\), from the previously established near-balanced envelope. The matrix bridge is exact even though the sum relaxation may lose product information.
+If \(R=0\), \(q=0\) and hence \(p=0\). Subtracting the minimum actual edge mass \(mb\) gives the asserted bound. The upper inequality is strict if \(0<b<1/m^2\): equality would require the unique three-site normalized slack profile. Each zero sum slack forces its two fibers to equal \(s\), by equality in AM–GM and the product lower bound. Thus the endpoints of the three-edge slack chain have mass \(s\), and its middle slack must equal the sum of the two outer slacks. The maximizing simplex profile has middle numerator \(2m-5\) and two outer numerators \(m-2\), so it cannot meet this condition. At fixed \(m\), expansion of \(2sR+R^2(m-2)/(4m-9)\) near balance gives the sharp coefficient \((m-3)^2/[4m(4m-9)]\), from the previously established near-balanced envelope. The matrix bridge is exact even though the sum relaxation may lose product information.
 
 For the lower bound put mass \(s+R/2\) at two adjacent vertices and \(s\) everywhere else. The capacity excess is \(2sR+R^2/4\). As in Ramanujan's construction, mix slightly toward the balanced vector for strict product margin and put equal expected edge mass slightly above \(b\) in each pair. The weighted bipartization minimum is exactly that common mass: minimize the separately affine uncut count at a corner of the cube of fiber splits and use oddness. Uniform concentration over cuts and a vanishing reserve realize the inequality for simple graphs. The two endpoint thresholds are immediate (balanced at the upper endpoint; an empty graph supported on one edge at zero).
 
