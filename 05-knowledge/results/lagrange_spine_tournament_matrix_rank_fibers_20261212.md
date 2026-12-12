@@ -71,3 +71,23 @@ for(let n=6;n<=25;n++){
 }
 console.log(checked+" boards checked");
 ```
+
+
+## Full endpoint-fixed fiber and its prime dependence
+
+Now allow *both* paths to vary, requiring only that they start at a and end at b. Deleting those endpoints from either path leaves an ordered traversal of the four-vertex blocks and singletons: interblock arcs all point forward, so once a path leaves a block it cannot revisit it. Each four-vertex block has precisely the five Hamilton charts with masks 2,3,5,6,7 (least significant bit is chord (0,2), then (0,3), then (1,3)). One can check the five paths explicitly on the original four vertices: (0,1,2,3), (0,2,3,1), (1,2,3,0), (2,3,0,1), (3,0,1,2). Their chord masks are pairwise different. The 25^k resulting boards are distinct and give the entire fiber with these endpoints.
+
+Write 110, 111 and 112 for the three Smith lists (including a zero when present). Over one block the table is:
+
+```
+        2    3    5    6    7
+  2   110  110  111  110  111
+  3   110  110  111  110  111
+  5   111  111  110  111  111
+  6   110  110  111  110  111
+  7   111  111  111  111  112
+```
+
+For upper and lower bits (a,b,c) and (d,e,f), respectively, the matrix has rows (0,a,b), (d,0,c), (e,f,0). Its determinant is ace+bdf. With these masks some two-by-two minor is always ±1: if a=d=1 or c=f=1 use the obvious reciprocal pair, and otherwise use b=e=1 if available. The remaining cases have one mask equal to 5 and the other equal to 2, or vice versa, and have determinant 1. Thus the table follows by inspecting the two three-cycle terms.
+
+Let u count additional zero Smith factors and v count factors equal to 2. The exact bivariate count is (10u+14+v)^k, not counting the r fixed zeros. All other factors are units including the two at the fixed reciprocal pair. At N=4k+2 this gives an invertible fraction (3/5)^k over every field of odd characteristic or characteristic zero, and (14/25)^k in characteristic 2. Given that a board is rationally invertible, its determinant has absolute value 2^B with B distributed as Binomial(k,1/15). In particular it fails invertibility at 2 with conditional probability 1−(14/15)^k, which tends to 1. No odd prime ever distinguishes the rationally invertible boards in this family. This is a property of this endpoint-fixed fiber, not a statement about typical unmarked tournaments.
