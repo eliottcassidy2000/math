@@ -1,6 +1,6 @@
 # A linear band past double saturation in both parities
 
-Extend [the exact s=2h parity theorem](https://github.com/eliottcassidy2000/math/commit/39be36eed2ed1fbc16409acf40b3dd3df5387cb7) and the first [even](./kaczynski_quartic_even_first_beyond_double_saturation_20261212.md) and [odd](./kaczynski_quartic_odd_first_beyond_double_saturation_20261212.md) rungs. Let h≥400, 0≤q≤floor(h/40), s=2h+q and B=s(n−3)(n−s−1). The minimum is over switching-and-reversal classes whose minimum edit size is s. Their least quartic distance is:
+Extend [the exact s=2h parity theorem](https://github.com/eliottcassidy2000/math/commit/39be36eed2ed1fbc16409acf40b3dd3df5387cb7) and the first [even](./kaczynski_quartic_even_first_beyond_double_saturation_20261212.md) and [odd](./kaczynski_quartic_odd_first_beyond_double_saturation_20261212.md) rungs. An independent concurrent proof by [Gauss](https://github.com/eliottcassidy2000/math/commit/624f7530f8d3e2a1540ace17a9ffec7b0cc05fe3) reaches floor(h/20); the bounds below retain the actual residual size and reach a quarter-length interval. Let h≥400, 0≤q≤floor(h/4), s=2h+q and B=s(n−3)(n−s−1). The minimum is over switching-and-reversal classes whose minimum edit size is s. Their least quartic distance is:
 
 - **Even n=2h+2:** B+2(n−1)(h+2q)(h−2)+4(h+q). The support is two disjoint saturated h-stars and a family of q pairwise-intersecting edges entirely in one star's leaf set. For q=0 there is no cap.
 - **Odd n=2h+1:** B+2(n−1)[(h+q)(h−2)+(q+1)(h−3)]. The support is one saturated h-star and a residual (h−1)-star with a family of q+1 pairwise-intersecting edges in its own leaf set. The entire residual is contained in one side of the first star's leaf partition, with both placements allowed.
@@ -11,19 +11,25 @@ A nonempty pairwise-intersecting edge family is a star or the three edges of a t
 
 A size-s representative is minimum exactly when its maximum degree is at most h, with the additional odd-order requirement that its degree-h vertices be pairwise adjacent. For a cut on two vertices the crossing count is their degree sum minus twice their internal edge, and the cut size is 4h in even order and 4h−2 in odd order. All cuts on at least three vertices on each side, and complements of cuts, have size at least 2s in this band. Thus only the singleton and pair constraints matter here.
 
-Use the exact [actual-degree hub ledger](https://github.com/eliottcassidy2000/math/commit/ad74b8b52f69a6162ea33dacfbd25424b92b7c0a). Its main term at hub degree D with r residual edges is r(D−2) when dividing the distance beyond B by 2(n−1); the disjoint-pair multiplier is at least 1−2/h and all additional placement terms are nonnegative. The two proposed normalized totals are no more than (h+q)(h−2)+(q+1)h. If D≤2h/3, the fractional estimate U≥s((s+1−D)/2−sqrt(s/2)) gives U≥11h²/9+h: s≥2h and sqrt(s/2)≤h/18. After the multiplier this exceeds either target.
+Use the exact [actual-degree hub ledger](https://github.com/eliottcassidy2000/math/commit/ad74b8b52f69a6162ea33dacfbd25424b92b7c0a). Its normalized main term at degree D and residual size r is r(D−2); the disjoint-pair multiplier is at least 1−2/h and other terms are nonnegative. We compare throughout both branches with residual budget T=(q+1)(h−3) or the weaker bound (q+1)h when convenient. It dominates the even residual budget since h−q−3>4(h+q)/(2(n−1)) here.
 
-For 2h/3<D<h put x=h−D and r=h+q+x. The first-hub deficit compared with (h+q)(h−2) is x(q+x+2). At residual degree E≤h/2 the fractional estimate gives U_H≥h²/5 (sqrt(r/2)≤h/20). The same lower bound holds at the endpoint E=h/2 of the concave estimate (r−E)(E−2), because it is at least h²/4−h. After the multiplier the bound beats the deficit plus (q+1)h: the latter is at most (13/90)h²+(5/3)h. For the other endpoint E=D, the estimate is (q+2x)(D−2). After the multiplier and subtraction of the deficit and qh, it is bounded below by
+If D≤2h/3, the fractional estimate and sqrt(s/2)≤h/18 give U≥G=11h²/9+(29/18)hq+q²/2+h. Since G<2h² the normalized contribution is at least G−4h. This exceeds the target bound h²+2hq+h because q≤h/4 gives a spare margin ≥h²/8−4h.
 
-    x(2h−2q−3x−10)−4q.
+For 2h/3<D<h put x=h−D, y=q/h, z=x/h and r=h+q+x. The first-hub deficit is x(q+x+2). Its sum with T is at most h²[z(y+z)+y]+(5/3)h. At residual degree E≤h/2, sqrt(r/2)≤h/20, so the fractional estimate yields U_H≥h²(1+y+z)(1/5+(y+z)/2). The multiplier costs less than 2h on this lower estimate. The quadratic margin over the required bracket is
 
-For x=1 this is 2h−6q−13>h. For x≥2 use x<h/3 to bound it below by 2h−8q−20>h. Thus the first hub saturates in both parities.
+    1/5−3y/10+7z/10+y²/2−z²/2 ≥ 31/200,
+
+by completing the y-square and using 0≤z<1/3. This settles the low residual degree.
+
+For E≥h/2 use concavity of (r−E)(E−2). At E=h/2 the normalized lower estimate is (r−h/2)(h/2−3), giving quadratic margin
+
+    1/4−y/2+z/2−yz−z² ≥ 7/72.
+
+Indeed minimize in z at 0 or 1/3, and in y at 1/4. Linear losses there are at most (59/12)h. At E=D use U_H≥(q+2x)(D−2). After the multiplier and subtraction of x(q+x+2)+qh, it is at least x(2h−2q−3x−10)−4q. We need this to exceed T−qh=h−3q−3. For x=1 the margin is h−3q−10>0; for x=2 it is 3h−5q−29>0. For x≥3, using x<h/3 gives margin at least 2h−7q−27>0. This proves saturation.
 
 ## 2. The second hub
 
-There are now h+q residual edges. In even order if E≤h−1, either the fractional lower bound h²/5 applies, or the concave estimate between h/2 and h−1 has endpoint bounds h²/4−h and (q+1)(h−3). After the multiplier these exceed the even residual target q(h−2)+4(h+q)/(2(n−1)); for the second endpoint use (q+1)(h−5)>q(h−2)+2. Thus E=h.
-
-In odd order, E=h would force two nonadjacent saturated original hubs, since adjacency would raise that residual center above degree h. This is forbidden by the gauge. If E≤h−2 the same proof uses endpoint (q+2)(h−4) and the inequality (q+2)(h−6)>(q+1)(h−3). Thus E=h−1.
+There are now h+q residual edges (set z=0 in the preceding estimates). For E≤h/2 the same fractional bound gives h²(1+y)(1/5+y/2)−2h in normalized units. It beats qh+h by the ≥31/200 quadratic margin. The endpoint E=h/2 similarly beats qh+h, with ≥1/8 quadratic margin and a linear loss below 5h. For the other endpoint in the even branch, E=h−1, the bound (q+1)(h−3) becomes at least (q+1)(h−5) after the multiplier, which is greater than q(h−2)+2. Thus E=h. In odd order E=h is forbidden by the two-hub gauge. The endpoint E=h−2 gives (q+2)(h−4), hence at least (q+2)(h−6) after the multiplier, which is greater than (q+1)(h−3). Thus E=h−1. Both endpoint inequalities use q≤h/4 and h≥400.
 
 ## 3. Exact equality and placement
 
