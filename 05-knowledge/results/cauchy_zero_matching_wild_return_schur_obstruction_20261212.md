@@ -9,7 +9,7 @@ Index vertices as three ordered pairs, labeled cyclically \(i=0,1,2\). The withi
 \begin{pmatrix}a_i&b_i\\b_i&a_i\end{pmatrix},
 \qquad a_i\equiv1,\quad b_i\equiv-1\pmod4 ,
 \]
-fixing the checkerboard base modulo 4. The reverse block is its negative transpose. Put \(p_i=(a_i+b_i)/2,\ m_i=(a_i-b_i)/2\). Balance says \(p_i=p\) is common to the three cyclic blocks; \(p\in 2\mathbb Z_2\), and each \(m_i\) is odd. Conversely every such \(p,m_i\) gives an admissible field.
+fixing the checkerboard base modulo 4. The reverse block is its negative transpose. Put \(p_i=(a_i+b_i)/2,\ m_i=(a_i-b_i)/2\). Balance says \(p_i=p\) is common to the three cyclic blocks; \(p\in 2\mathbb Z_2\), and \(m_i\equiv1-p\pmod4\) for each \(i\). Conversely every such \(p,m_i\) gives an admissible field.
 
 If \(p\ne0\), the Smith valuations of the full six-by-six matrix are
 \[
@@ -21,7 +21,7 @@ If \(p=0\), its rank is two. In particular the first allowed finite even exponen
 
 Over \(\mathbb Q_2\) the pair-sum and pair-difference rails are orthogonal, with three-by-three skew matrices of weights \(2p,2p,2p\) and \(2m_0,2m_1,2m_2\) in the cyclic order. Each nonzero rail has rank two, and the second is always nonzero. Over \(\mathbb F_2\) the zero-matching formula gives rank two; this fixes the first Smith pair as unit entries.
 
-The ideal of four-by-four principal Pfaffians is unchanged by integral congruence (they are the coefficients of the exterior square of the alternating form). The usual alternating unit-pivot elimination, followed by choosing a minimal-valuation remaining entry and repeating, gives paired Smith factors. Thus the valuation of this four-Pfaffian ideal is the next paired Smith exponent. A four-set consists either of two whole pairs, or one whole pair plus a vertex from each of the others. In the first case the Pfaffian is, up to sign, \(a_i^2-b_i^2=4pm_i\). In the second, writing the blocks from the full pair to the other two with their appropriate orientation signs, the Pfaffian is a difference of products of \(p\pm m_i\). Up to sign it is \(2p(m_j\pm m_k)\): the products \(p^2\) and \(m_jm_k\) cancel because the two vertices of the full pair exchange the signs of all difference terms. This is divisible by \(4p\). Hence the ideal is exactly \((4p)\), proving the formula. The parameters \(p/2\) and \((m_i-1)/2\) independently range over \(\mathbb Z_2\), which gives the tail.
+The ideal of four-by-four principal Pfaffians is unchanged by integral congruence (they are the coefficients of the exterior square of the alternating form). The usual alternating unit-pivot elimination, followed by choosing a minimal-valuation remaining entry and repeating, gives paired Smith factors. Thus the valuation of this four-Pfaffian ideal is the next paired Smith exponent. A four-set consists either of two whole pairs, or one whole pair plus a vertex from each of the others. In the first case the Pfaffian is, up to sign, \(a_i^2-b_i^2=4pm_i\). In the second, writing the blocks from the full pair to the other two with their appropriate orientation signs, the Pfaffian is a difference of products of \(p\pm m_i\). Up to sign it is \(2p(m_j\pm m_k)\): the products \(p^2\) and \(m_jm_k\) cancel because the two vertices of the full pair exchange the signs of all difference terms. This is divisible by \(4p\). Hence the ideal is exactly \((4p)\), proving the formula. The parameters \(p/2\) and \((m_i+p-1)/4\) independently range over \(\mathbb Z_2\), which gives the tail.
 
 ## Why this is an invariant-digit obstruction
 
