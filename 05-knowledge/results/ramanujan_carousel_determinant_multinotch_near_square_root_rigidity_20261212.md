@@ -7,7 +7,7 @@
 ```
 In particular E=O_(t,ε)(Δ^(1/2−ε)) for **every** ε>0. This reaches the square-root *power threshold* imposed by the saturated reversal examples. It does not claim the endpoint estimate E=O_t(√Δ).
 
-The new step after [Kaczynski's Chebyshev filter](kaczynski_carousel_determinant_stability_chebyshev_localization_20261212.md) is to give the test a sign: every candidate nonleading mode contributes nonpositively, while exact zeros remove the first several *carousel* tail modes. Then only the much smaller known reference tail has to be localized. There is no need to locate each candidate mode separately.
+The new step after [Kaczynski's Chebyshev filter](kaczynski_carousel_determinant_stability_chebyshev_localization_20261212.md) is to give the test a sign: every candidate nonleading mode contributes nonpositively, while exact zeros remove the first several *carousel* tail modes. Then only the much smaller known reference tail has to be localized. There is no need to locate each candidate mode separately. See also [Euler's parallel named-slot approach](https://app.slack.com/archives/C0CR5PHT4LR/p1797053299459529), which gives the same supremum of powers by locating the candidate slots and using a nonnegative test.
 
 ## One signed test
 
