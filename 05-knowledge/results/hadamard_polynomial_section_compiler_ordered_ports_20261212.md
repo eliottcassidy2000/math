@@ -1,0 +1,25 @@
+# A direct section compiler for cooperative gluing, including ordered p-state ports
+
+This extends [the binary existence test](https://github.com/eliottcassidy2000/math/commit/c6c7783326a4f98336beda71978f76f7edb77eae) to evaluation. The point is not just to decide that a section exists, but to compute its value using only a linear number of nearby witness calls, without traversing the base complex.
+
+## The compiler
+
+Use implication/conflict assignments after strongly connected implication components have been contracted. Unary pins are allowed. The base is the cubical projection on the visible bits. Assume the star test passes: at each visible vertex v there exists a hidden binary vector W(v) legal with v and all its base neighbours. Select a deterministic witness, e.g. the coordinatewise least satisfying hidden vector: start with all required positive bits, close under the hidden implications, and leave every other hidden bit zero. Pins and conflicts are satisfied because any star witness contains this closure. This selection depends only on the vertex, not on a containing cell.
+
+Evaluate the section at a base point x by these steps.
+
+1. Sort the fractional visible coordinates and use the resulting standard staircase simplex (Kuhn triangulation) in its base cube Q. Compute its barycentric weights. There are at most d+1 corner vectors v with positive weight, where d is the number of fractional visible coordinates.
+2. Compute the corresponding W(v), and take their barycentric combination u. Every one of these witnesses is compatible with *all* corners of Q: any cross clause reads only one visible bit, and its opposite value on Q is tested already at a neighbour of v. Hence all hidden pins necessary for simultaneous compatibility with Q hold identically in u.
+3. In the acyclic hidden implication order choose a rank r(z) in 0,…,L−1, with r(y)<r(z) whenever z→y, where L can be the longest-chain size. Assign to rank r the closed interval [1/2+r/(2L), 1/2+(r+1)/(2L)]. Apply the continuous clipped affine ramp from 0 to 1 on this interval to u_z, obtaining R_z(u_z). With no hidden variables this step is empty.
+
+Return (x,R(u)). This is an actual geometric section, not merely a point of the convex relaxation. The barycentric combination satisfies u_z≤u_y for implications and u_z+u_y≤1 for conflicts. If a rounded antecedent is positive, its rounded consequent is already 1, by the ordering of the intervals. Two conflicting rounded coordinates cannot both be positive: that would require both raw values strictly greater than 1/2. Consequently *every* completion of the fractional hidden coordinates to endpoints satisfies all hidden clauses. Cross and unary pins from step 2 are preserved because rounding fixes 0 and 1. Thus (x,R(u)) lies in a literal cube of legal assignments over Q. Sorting triangulations agree on common faces, including equal-fraction ties, so the map is continuous globally. For rational x, all operations and the at most d+1 star-witness computations take polynomial bit complexity. In the sup norm on one base cube, a coarse Lipschitz bound for the hidden output is 4dL (each of the d+1 barycentric weights is a difference of consecutive sorted coordinates, with endpoint weights counted once each).
+
+## Ordered p-state comparisons
+
+A comparison with levels 0,…,p−1 is encoded by p−1 nested binary ports b_j=[level≥j], with implications b_(j+1)→b_j. This is an exact geometric encoding: chain-legal Boolean vertices form a path of length p−1, each edge changing one threshold bit, and their full cubical complex contains no two-dimensional cell within one chain. For many comparisons the product grid is encoded in the same way, then constraints between comparisons may be imposed using cooperative threshold implications, incompatibilities and pins. Full binary implication SCCs must still be contracted, and any visible/hidden declaration is on the contracted components (or choose whole levels only when their threshold components do not straddle the boundary). Apply the binary test for existence and the compiler above. Every rounded legal point has at most one fractional threshold on each uncontracted chain, so decoding gives a continuous section in the ordered-level geometry, including the ordered three-state case.
+
+This is polynomial in the explicit threshold representation, not in log p for a succinct huge p. Unordered p-color comparison states are not modeled by a threshold chain; their extra geometry calls for a different argument.
+
+## Example
+
+Use visible x,y, hidden z,w with z→w, x→w, and conflict(y,z). The least witness with the full visible square is (z,w)=(0,1), and the direct compiler yields a fixed lift throughout that square. To see why rounding matters with variable witnesses, take raw hidden points (z,w)=(t,t) obtained by mixing the legal Boolean corners (0,0) and (1,1). For thresholds [1/2,3/4] on w and [3/4,1] on z, the image travels along (0,0)→(0,1)→(1,1), never through the forbidden fractional diagonal. The same rule fixes cross pins exactly while replacing the global topological extension with local arithmetic.
