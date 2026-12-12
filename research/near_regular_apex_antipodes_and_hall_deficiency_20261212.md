@@ -5,8 +5,8 @@ Use labeled near-regular tournaments of even order n=2m: high vertices have outd
 Let N=binom(2m,2), and let t(T) be the deficiency of a maximum matching in the original high-to-low arc graph of T: t=m−matching size.
 
 1. The unrestricted diameter is N, and the unique farthest board from any T is its complete reversal.
-2. In every fixed-score fiber the diameter (measured with routes allowed to leave the fiber) is N−m. A given board T reaches that diameter **iff** its high-to-low arc graph has a perfect matching. More generally, its farthest distance within the fiber is **at most N−m−t(T)**.
-3. The maximum possible t at order 2m is floor((m−2)/3) for m≥2 (zero at m=1). At every m and every allowed deficiency there is a T attaining the eccentricity upper bound above. The first failure of a specific board to attain its fiber diameter occurs at 10 vertices: we construct one with same-fiber eccentricity 39 rather than 40.
+2. In every fixed-score fiber the diameter (measured with routes allowed to leave the fiber) is N−m. A given board T reaches that diameter **iff** its high-to-low arc graph has a perfect matching. More generally, its farthest distance within the fiber is **exactly N−m−t(T)**.
+3. The maximum possible t at order 2m is floor((m−2)/3) for m≥2 (zero at m=1). Every allowed deficiency occurs at every m for which the bound permits it. The first failure of a specific board to attain its fiber diameter occurs at 10 vertices: we construct one with same-fiber eccentricity 39 rather than 40.
 4. A board U is on a geodesic from T to its reversal iff neither leg has a frozen disagreement component. At most one leg can incur a detour because if one disagreement graph is disconnected, its complementary disagreement graph is connected and contains both degree roles.
 
 ## Diameter and its equality cases
@@ -14,6 +14,20 @@ Let N=binom(2m,2), and let t(T) be the deficiency of a maximum matching in the o
 For endpoints T,U, let R be the arcs on which they agree, and F the number of frozen (nontrivial monochromatic) disagreement components. The distance law gives d=N−|R|+2(F−ν), where ν is the matching number for the frozen bridges. If F>0, some frozen component has size 3≤s≤m. All its cut arcs are in R, so |R|≥s(2m−s)≥3(2m−3). Also F≤2m/3. Therefore |R|−2(F−ν)≥14m/3−9, strictly greater than m+floor((m−2)/3) for m≥3. In particular, no buffered pair can yield an equality in the claimed diameter bounds. Without a buffer d=N−|R|. This proves the unrestricted bound and the unique reversal case.
 
 For equal score partitions, the oriented graph R has divergence +1 at each high vertex and −1 at each low vertex, because the reversed disagreement arcs have zero divergence. Decompose R into m directed paths between the two shores and directed cycles. The length-one paths form a matching of high-to-low arcs and there can be at most m−t of them; all others have length at least two. So |R|≥m+t, and |R|=m requires an oriented perfect matching. Conversely, if such a matching exists, reverse every other arc. Its complement is connected for m≥2 and mixed, hence the distance is N−m. To obtain a T admitting such a matching in any chosen fiber, first fix a perfect matching across the shores, Euler-orient the even-degree graph consisting of all other edges, and direct the matching from high to low. The case m=1 is immediate.
+
+## Exact eccentricity from one prescribed board to any prescribed partition
+
+Fix a starting board T and a target high set H′ (size m). Let A be the vertices high in both sets and B those low in both, with k=|A|=|B|. Let t′ be the deficiency of the maximum matching on the arcs A→B of T. Then
+```
+max { distance(T,U) : U has high set H′ } = N − k − t′.
+```
+This refines [the diameter between two entire strata](https://github.com/eliottcassidy2000/abstract-structures/blob/af9b4945f81883f6d9eb769d7d08f248931a8cf2/staircase-moments/apex-flip-stratified-diameters-and-perfect-matching-gate.md), which does not fix T.
+
+For the upper bound, the agreeing arcs R must have divergence +1 on A, −1 on B, and zero otherwise. To see this, twice the divergence of R equals the sum of the full tournament divergences at T and U, since disagreeing arcs cancel on addition. Decompose R into k paths and cycles: at most k−t′ paths have length one, so |R|≥k+t′. A frozen-component detour is strictly below this maximum: if F>0 then |R|−2(F−ν)≥14m/3−9. For m≥4 this is above 2m≥k+t′. When m=3 and k≤2 it is above 2k, and when m=3 and k=3 the Hall bound gives t′=0. The smaller cases have no frozen component.
+
+For attainment, select a maximum matching A→B and pair the unmatched A vertices with the unmatched B vertices arbitrarily. Maximality means **there is no arc from any unmatched A vertex to any unmatched B vertex**. For such a named pair h,l, the wrong direction l→h implies that the m out-neighbors of h and the m in-neighbors of l both lie among 2m−2 other vertices. Their intersection has size at least two, so choose any relay h→v→l. The selected two-edge routes are automatically edge-disjoint. Distinct routes have different start and end vertices, so the only possible collision would identify one's first edge with another's second; that would be a forbidden arc from an unmatched A to an unmatched B. They also cannot duplicate an edge of the chosen matching, since their first edges start at unmatched vertices and their second edges end at unmatched vertices. Thus R made from these routes and the matching has exactly k+t′ edges, with the required divergence. Reverse every edge outside R to obtain a near-regular U in the desired target partition.
+
+For m≥2 the disagreement graph is connected: if k<m then k+t′≤2m−2, and if k=m the Hall bound proved below gives k+t′<2m−1. This is below the edge-connectivity of the complete graph. It is therefore mixed and no detour is needed. The two-vertex case is immediate. In particular, the numerical bound on same-score eccentricity is an equality at **every** starting board, not just the displayed extremal family.
 
 ## Hall deficiency bound and sharp constructions
 
