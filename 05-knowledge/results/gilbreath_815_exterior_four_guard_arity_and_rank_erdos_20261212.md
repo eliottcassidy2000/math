@@ -37,6 +37,19 @@ Indeed write C=D_p minus B. Delete the identically zero row A=D_p and column C=e
 
 Use a period equal to the product of the old primes and the new primes with d≤a+b. The full matrix on residue tuples is a Kronecker product of the prime-local matrices by CRT. Old-prime collision tests have rank one. The residue tuples, including apparent repetitions, can all be lifted to distinct ordered integers on the correct side and beyond any fixed guards. Hence neither side inequalities nor nonrepetition lose row or column types. In the 2+2 case: each singleton contributes rank 1, p=233 contributes 3, the four triple primes and three quadruple primes each contribute 7. This gives 3·7^7=2,470,629. The large number is not a count of tournament classes: it is the minimal linear separation rank for this periodic compatibility operator. The Boolean lattice addresses are essential and supply an explicit transfer dictionary.
 
+
+## Conditioning on full outer shells does not make the rank monotone
+
+Keep the old phases through 223, as in the 815 calculation. For the first [Fermat shell](https://github.com/eliottcassidy2000/math/commit/c4901184796239f01e1cb874a2a4fd71aa4d3106), the retained set is the 835 old survivors on [−202,6980]. For the second shell also freeze the phases 37 mod 241 and 209 mod 251 as forbidden, then keep the 927 survivors on [−300,7932]. The first shell already forces those two phases, so adding them to the fixed phases changes no legality test. Place the new four marks beyond the corresponding shell endpoints. The same rank formula gives:
+
+| fixed support | new primes with two vacancies | three vacancies | four vacancies | 2+2 rank |
+|:---|:---|:---|:---|---:|
+| 817 (core plus original guards) | 233 | 263,271,281,313 | 277,283,293 | 2,470,629 |
+| 835 (first shell) | 233,281,283,293 | 263,271,313 | 277 | 194,481 |
+| 927 (second shell) | 277,283,311 | 313,317 | 307,331,347 | 453,789 |
+
+The set of permitted marks only shrinks under conditioning on a larger shell (on a common comparison period, and fixing the original window convention). The rank can still rebound: 307, 331 and 347 had more than four vacancies at 835 and become genuine four-coordinate factors at 927. In particular, guarding an ancestry window with more exterior information need not make the remaining two-wing comparison simpler. This statistic concerns existence at sufficiently large finite cutoffs, not the **first** cutoff at which a given parity edit is realizable.
+
 ## Provenance and next test
 
 - [September Fano Δ–Y supports](https://github.com/eliottcassidy2000/math/commit/1e9a37b2e5372520b59b1ef48d46611c285c269d), THM-4529 (Paley coordinates): mark the actual subsets on which the move acts, before projecting to pair relations. Here the triangle or tetrahedron is the entire deficiency set, not a statistic of its two-point boundaries.
@@ -121,4 +134,20 @@ for(const [p,S] of low(G).filter(([p,S])=>S.length>=2)){
 }
 assert(ranks===2470629&&checked===26);
 console.log({rank:ranks,closed_guards:checked,largest_constructed_cutoff:largest,minimum_windows:target});
+function shore(H,G,q){
+ const [a,b]=[Math.min(...H),Math.max(...H)];
+ const D=primes(H.length+4).filter(p=>!G.some(([q])=>q===p)).map(p=>[p,missing(H,p)]);
+ assert(D.every(([p,S])=>S.length>0));
+ const lists=[1,2,3,4].map(d=>D.filter(([p,S])=>S.length===d).map(([p])=>p));
+ const r=D.reduce((r,[p,S])=>r*({2:3,3:7,4:7}[S.length]??1),1);
+ assert(H.length===q);return {range:[a,b],n:q,lists,rank:r};
+}
+const S835=Array.from({length:7183},(_,i)=>i-202).filter(u=>good(u,old));
+const shell=old.concat([[241,37],[251,209]]);
+const S927=Array.from({length:8233},(_,i)=>i-300).filter(u=>good(u,shell));
+const s1=shore(S835,old,835),s2=shore(S927,shell,927);
+assert(eq(s1.range,[-202,6980])&&eq(s2.range,[-300,7932]));
+assert(eq(s1.lists,[[227,229,239,241,251,257,269],[233,281,283,293],[263,271,313],[277]])&&s1.rank===194481);
+assert(eq(s2.lists,[[227,229,233,239,257,263,269,271,281,293],[277,283,311],[313,317],[307,331,347]])&&s2.rank===453789);
+console.log({s1,s2});
 ```
