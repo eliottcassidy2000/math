@@ -319,3 +319,6 @@ The [random sorted-score benchmark and actual 5,000-row census](hardy_rule30_sor
 
 ### Five active Frankl columns: joint degree eliminates ground 15
 - [Exact joint-degree certificate](https://github.com/eliottcassidy2000/math/blob/9bf2c04e14eacaaa0798bc2d8ff163dcc56b3ef8/05-knowledge/results/hardy_frankl161_five_column_total_degree_20261211.md) tightens Nemenyi's five-column signature relaxation: for K3 + K2 at projected ground 15, the five active degrees must sum to at least 385 (ceiling 380), and one four-column subtotal is at least 306 (ceiling 304). The same forced masks pay all marked incidences. At most five of the 184 graph/ground cases now survive this screen; this is neither a family construction nor a global Frankl bound.
+
+### Mixed reflection-cycle padding: exact three-bank criterion
+- [Construction and exact replay](https://github.com/eliottcassidy2000/math/blob/d11b47878e12f48a372201a19a75d3c61413c67c/05-knowledge/results/hardy_efl_odd_reflection_three_bank_padding_20261212.md): an odd edge of size r absorbs an even filler reserve a≤r−1 plus two equal banks b,b. At gap 60 the literal 148-label chart uses 24/24/12; neither single progression nor pure mirrored blocks applies. The iff statement is for the specified holes, not all mixed cycles or symmetric patterns.
