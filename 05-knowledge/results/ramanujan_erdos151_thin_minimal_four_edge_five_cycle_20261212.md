@@ -77,16 +77,18 @@ that U={2,4} is the only violating set. It also finds
 ```js
 function run(n){const E=[];for(let i=0;i<n;i++)E.push([i,(i+1)%n],[n+i,n+(i+1)%n],[i,n+i]);let G0=(1<<(2*n))-1;
 function pm(F){const A=Array(2*n).fill(0);E.forEach(([u,v],i)=>{if(!F.includes(i)){A[u]|=1<<v;A[v]|=1<<u;}});function f(S){if(!S)return true;let v=31-Math.clz32(S&-S);for(let B=A[v]&S;B;B&=B-1)if(f(S^(1<<v)^(B&-B)))return true;return false;}return f(G0);}
-let c=0,z;const examples=[];
+let c=0;const examples=[];let named;
 for(let a=0;a<E.length;a++)for(let b=a+1;b<E.length;b++)for(let d=b+1;d<E.length;d++)for(let e=d+1;e<E.length;e++){
- const F=[a,b,d,e];if(pm(F)||F.some(i=>!pm(F.filter(j=>i!==j))))continue;c++;let types=new Set;
- for(let S=0;S<=G0;S++){let todo=G0^S,o=0,ss=S,st=[];for(;ss;ss&=ss-1){} let k=[...S.toString(2)].filter(x=>x==='1').length;
+ const F=[a,b,d,e];if(pm(F)||F.some(i=>!pm(F.filter(j=>i!==j))))continue;c++;let types=new Set,witnesses=[];
+ for(let S=0;S<=G0;S++){let todo=G0^S,o=0,st=[];let k=[...S.toString(2)].filter(x=>x==='1').length;
  while(todo){let B=todo&-todo,visited=B;while(B){const v=31-Math.clz32(B&-B);B&=B-1;
  for(let i=0;i<E.length;i++)if(!F.includes(i)&&E[i].includes(v)){let w=E[i][0]^E[i][1]^v;if((todo>>w&1)&&!(visited>>w&1)){visited|=1<<w;B|=1<<w;}}}
 todo^=visited;let size=[...visited.toString(2)].filter(x=>x==='1').length;if(size%2){o++;st.push(size);}}
- if(o>k)types.add(st.some(x=>x>1)?'5cut':'singleton');
+ if(o>k){types.add(st.some(x=>x>1)?'5cut':'singleton');witnesses.push(S);}
  }
+ if(n===5&&F.join(',')==='0,2,5,11')named=witnesses;
  const label=[...types].sort().join();if(!examples.some(x=>x.label===label))examples.push({F,E:F.map(i=>E[i]),label});}
+if(n===5&&JSON.stringify(named)!=='[20]')throw Error(JSON.stringify(named));
 return {n,c,examples}}
 
 for(const [n,count] of [[4,24],[5,30],[6,60],[7,28]]){
