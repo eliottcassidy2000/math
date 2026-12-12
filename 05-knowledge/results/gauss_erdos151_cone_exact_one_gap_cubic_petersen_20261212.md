@@ -31,6 +31,39 @@ For a linear gap in connected cubic bases, represent the Petersen graph by two-s
 
 Take \(r\ge2\) copies of this deleted-edge graph and connect \(b_i\) to \(a_{i+1}\) cyclically. The result is cubic and connected (deleting the specified edge does not disconnect Petersen; it is on a 5-cycle). A triangle cannot use crossing edges: they constitute a matching, and one crossing edge cannot return to its original block. The independence number is exactly \(4r\) by the block cap and the port-avoiding stars. Its cone has \(L=6r\), \(X=7r\). There is one unavoidable extra red per ten base vertices even when every local patch is a single triangle, every seam has multiplicity at most three, and the exterior base is connected.
 
+## Subdivision restores equality, with a parity-sensitive cost
+
+Replace every source edge \(e=uv\) by an internally disjoint path of length \(\ell_e\ge2\), then take the cone. For fixed original endpoint-spoke colors \(x_u,x_v\in\{0,1\}\), the sharp private cost in **both** variants is
+\[
+ c_e(x_u,x_v)=\left\lceil\frac{\ell_e-x_u-x_v}{2}\right\rceil.
+\]
+Once the endpoint spokes are accounted for, \(\ell_e-x_u-x_v\) consecutive segment triangles are uncovered. A new red covers at most two. Pair consecutive uncovered segments and use each pair's shared spoke; use a red base edge for a leftover segment. The chosen spokes cover disjoint segment pairs and no end-covered segment. This attains the bound with exactly one red per triangle.
+
+Write \(K=\sum_e\lfloor\ell_e/2\rfloor\). For the source red set \(S\) and its complement \(T\), the global optimum is
+\[
+ K+\min_S \bigl(|S|+e_{\rm odd}(T)-e_{\rm even}(S)\bigr).
+\]
+All odd lengths at least three thus give Heraclitus's hard family up to the constant. All even lengths instead give the explicit optimum \(K-\sum_C\max(0,|E(C)|-|V(C)|)\), where \(C\) runs over source components: expanding any nonempty set one neighbor at a time never decreases \(e(S)-|S|\), so only the full component and the empty set need comparison.
+
+More generally, if every source cycle has an even number of odd-length edges, the mixed problem reduces to a minimum cut. Choose switching bits whose difference across every edge is its length parity; the cycle condition guarantees path independence. Odd interactions are supermodular and even ones submodular in the original bits. Switching one endpoint reverses the cross-difference of a two-bit cost; switching both or neither preserves it. Every switched pair cost is now submodular, hence a constant plus unary terms and a nonnegative multiple of the disagreement indicator, giving a cut network.
+
+~~~js
+let pathCases=0;
+for(let ell=2;ell<=8;ell++)for(let x=0;x<2;x++)for(let y=0;y<2;y++){
+ let L=Infinity,X=Infinity;
+ for(let m=0;m<1<<(2*ell-1);m++){
+  const s=[x,...Array.from({length:ell-1},(_,i)=>m>>i&1),y];
+  const V=Array.from({length:ell},(_,i)=>s[i]+s[i+1]+(m>>(ell-1+i)&1));
+  const p=m.toString(2).replace(/0/g,"").length;
+  if(V.every(c=>c===1||c===2))L=Math.min(L,p);
+  if(V.every(c=>c===1))X=Math.min(X,p);
+ }
+ if(L!==X||X!==Math.ceil((ell-x-y)/2))throw Error("path cost");
+ pathCases++;
+}
+console.log({pathCases});
+~~~
+
 ## Exact replay
 
 This checks the regular and irregular formulas on all labelled isolate-free triangle-free bases through five vertices, enumerating all red assignments rather than assuming the elimination rule. It also checks Petersen and the two-block cubic cycle independently by subset enumeration.
