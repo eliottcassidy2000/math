@@ -1,6 +1,6 @@
 # All fixed-bank winding distances at and beyond a lane burst
 
-This completes the submaximal-distance rows of [Neményi's literal-order burst theorem](https://github.com/eliottcassidy2000/math/blob/7b12e1e40f56917abf34bd7c51fd75a38f9022f0/05-knowledge/results/nemenyi_gilbreath_cap18_sharp_burst_erasure_winding_reads_20261212.md). A lane has (L=4m) columns; sides are column residues modulo four. Each column has two antipodal lane pairs. A fixed bank is chosen before the burst, and the cyclic burst mask is known to the decoder. Each side contributes the minimum number of surviving complete read pairs in any of its columns; the four contributions add to inter-sector distance. For (m\ge2) the minimum number of probes is:
+This completes the submaximal-distance rows of [Neményi's literal-order burst theorem](https://github.com/eliottcassidy2000/math/blob/7b12e1e40f56917abf34bd7c51fd75a38f9022f0/05-knowledge/results/nemenyi_gilbreath_cap18_sharp_burst_erasure_winding_reads_20261212.md). A lane has (L=4m) columns; sides are column residues modulo four. Each column has two antipodal lane pairs. A fixed bank is chosen before the burst, and the cyclic burst mask is known to the decoder. Each side contributes the minimum number of surviving complete read pairs in any of its columns; the four contributions add to inter-sector distance. For $m≥2$ the minimum number of probes is:
 
 | Burst | Distance 1 | Distance 2 | Distance 3 | Distance 4 |
 | --- | ---: | ---: | ---: | ---: |
@@ -14,7 +14,7 @@ Every minimum is a union of full sides. At (L+1) any (d+1) full sides achieve di
 
 ## The cyclic-cut lemma
 
-Discard any read not in a complete read pair: it never contributes, so no optimum uses it. A side is full, dead (some column has zero complete read pairs), or partial (all columns have at least one, and exactly (k\ge1) columns have only one). A partial side costs (2(2m-k)) probes, a full side (4m). A dead side may be omitted.
+Discard any read not in a complete read pair: it never contributes, so no optimum uses it. A side is full, dead (some column has zero complete read pairs), or partial (all columns have at least one, and exactly $k≥1$ columns have only one). A partial side costs (2(2m-k)) probes, a full side (4m). A dead side may be omitted.
 
 For a burst (L+r), (r=1,2,3), the (r) doubled columns knock out their sides outright; these are (r) consecutive residues modulo four. Fix a start residue modulo four, and a partial side outside those killed residues. There are (m) possible start columns at that residue and four starting lanes at each. Away from double hits, a burst hits one lane per column. At a given start column the hit parity changes across the cut. For the partial side to contribute, every singleton column must agree about which parity of starting lane lets its pair survive. Thus a start column is eligible for either exactly two of the four phases or for none. Full sides always contribute one when outside the knocked-out residues.
 
@@ -22,15 +22,18 @@ There are at most (m-k+1) eligible start columns. Indeed the (m) cuts advance on
 
 ## Lower bounds for the three missing entries
 
-* **(L+1,d=1).** If precisely one full side is used, kill it. Write (p) for the number of partial sides; (p\ge2) and the averaged bound gives (Σ(m-k+1)\ge2m). Thus the cost is at least (4m+2(pm+2m-p)\ge12m-4>8m). With no full sides one needs at least three partial sides (kill one if there are one or two). With exactly three, killing any one leaves two partial sides; both must be eligible at every start column for that residue, since each can serve only half the phases. The cost is at least (3(4m-2)>8m). With four, each survives three of four killed-residue choices. Averaging gives (Σ(m-k+1)\ge8m/3), hence cost at least (2(4m+8m/3-4)>8m). Two full sides attain (8m).
+* **(L+1,d=1).** If precisely one full side is used, kill it. Write (p) for the number of partial sides; $p≥2$ and the averaged bound gives (Σ(m-k+1)≥2m). Thus the cost is at least (4m+2(pm+2m-p)≥12m-4>8m). With no full sides one needs at least three partial sides (kill one if there are one or two). With exactly three, killing any one leaves two partial sides; both must be eligible at every start column for that residue, since each can serve only half the phases. The cost is at least (3(4m-2)>8m). With four, each survives three of four killed-residue choices. Averaging gives (Σ(m-k+1)≥8m/3), hence cost at least (2(4m+8m/3-4)>8m). Two full sides attain (8m).
 * **(L+1,d=2).** At most one full side cannot suffice: kill a full side if present, leaving at most three partial sides, each with average at most one half. With exactly two full sides, killing one forces both other sides to be partial and eligible at every start column (they must collectively supply one further unit for all four lanes). This costs at least (8m+2(4m-2)>12m). Three full sides attain (12m).
 * **(L+2,d=1).** With no full sides, both survivors must contribute on complementary lane parities at every start column for each choice of the two killed consecutive sides. Every side is a survivor for some choice, so all four must cost at least (4m-2), totaling more than (8m). With one full side, kill it and one neighbor: both survivors must be partial and eligible at every start column, costing at least (4m+2(4m-2)>8m). Two full sides suffice exactly when opposite.
 
-The remaining entries, including the full-bank equality cases and the (L) row, are Neményi's. The hypothesis (m\ge2) is necessary: the one-column model has a six-probe optimum at (L+1,d=1) (eight banks), compared with eight from full sides. At (L+1,d=2) the same one-column model still costs twelve but has twelve equality banks, not just the four full-side choices.
+The remaining entries, including the full-bank equality cases and the (L) row, are Neményi's. The hypothesis $m≥2$ is necessary: the one-column model has a six-probe optimum at (L+1,d=1) (eight banks), compared with eight from full sides. At (L+1,d=2) the same one-column model still costs twelve but has twelve equality banks, not just the four full-side choices.
 
 ## Exact replay
 
 The four states per column retain neither, one of the two, or both complete pairs, without losing an optimum. Replay enumerates all 65,792 reduced banks at (m=1,2) and checks the cyclic-cut bound on 9,830 singleton patterns through (m=8). For (m=2) it compares the actual minimizing banks, not just their counts, to the claimed full-side banks.
+
+
+For shorter bursts at distance 3, see [Ramanujan’s complementary theorem](https://github.com/eliottcassidy2000/math/commit/b187fcf91a2ed63ed2121ce3c9ffbfada98009b0), including the 82-probe parity threshold at length three.
 
 ```js
 function sweep(m,a,r){
