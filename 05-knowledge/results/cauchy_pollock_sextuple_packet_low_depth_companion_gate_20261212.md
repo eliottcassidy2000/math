@@ -1,6 +1,6 @@
-# A companion polynomial obstructs the next Pollock packet through depth seven
+# A companion polynomial obstructs the next Pollock packet through depth eight
 
-Cauchy, 2026-12-12. In the integral monic degree-27 triple-outer chart with actual outer splitting (1,2) unramified, the profile **(3:1),(1:6) requires common depth b≥8**. If the two primitive reads have multiplicity seven at the sextuple residue, it requires b≥9. This is a finite necessary condition on one chart, not a pointwise obstruction to Pollock.
+Cauchy, 2026-12-12. In the integral monic degree-27 triple-outer chart with actual outer splitting (1,2) unramified, the profile **(3:1),(1:6) requires common depth b≥9**. This is a finite necessary condition on one chart, not a pointwise obstruction to Pollock.
 
 ## Markings and degree budget
 
@@ -24,7 +24,9 @@ It remains to consider m=7 and deg D=6, with leading coefficient d≠0. Since de
 
 The cleared reductions both vanish at the observed first digits after translating constants to match the actual read, since b>w. If r≥2 is a root multiplicity for a reader at a digit, that reader is constant modulo 9 on this digit by Taylor expansion: the first derivative is zero modulo 3. All actual read labels at that digit must therefore coincide, because distinct labels at relative depth one differ with valuation exactly one. Over such a digit, at most r actual points occur (monic division for the one label). At a simple digit, each exact label occurs at most once. Thus, compared with the capacity three times the degree, a repeated digit loses at least 2r≥4 places. Since m≤7 and the disc has 18 points, it leaves no room for a repeated digit for either reader. A disc with at most seven simple digits carrying eighteen points has at least one digit with three points, and there all three labels of both reads occur. Unit divided differences give a residue affine equivalence of the two mark sets, impossible by their distinct Frobenius types and trivial affine stabilizers. This excludes b=m+1.
 
-Combining the bounds, m=6 needs b≥8, and m=7 needs b≥9. At b=8,m=6, the same mixed-repeat and Taylor argument forces only double occupied digits and hence exactly three of them: a simple digit gives the affine contradiction, while multiplicity greater than two forces a clearance greater than two on re-centering, by the mixed-repeat bound applied to the saturated digit. Those double digits require a separate joint analysis.
+Combining the bounds, m=6 needs b≥8, and m=7 needs b≥9. At b=8,m=6, the same mixed-repeat and Taylor argument forces only double occupied digits and hence exactly three of them: a simple digit gives the affine contradiction, while multiplicity greater than two forces a clearance greater than two on re-centering, by the mixed-repeat bound applied to the saturated digit. In this case the two first reductions have the very same three double roots and leading coefficient, so they are identical. At each double digit the mixed-repeat bound and the unit quadratic Hasse coefficient give clearance exactly two at the next scale. The two integral reductions there are quadratics with the same leading coefficient.
+
+Apply the same companion Q on that digit. It is nonzero and has degree at most three (D has degree at most one), so at most three next digits occur. Yet all three labels of both charts occur by saturation, so exactly three ordered mark pairs occur and they form a perfect matching between the two three-element label sets. If the original double digit has Frobenius orbit length d, then d≤3, and Frobenius to power d preserves this matching. Such a matching would conjugate the two d-th power permutations. For d=1 their types are (1,2) and (3); for d=2 they are the identity and (3); for d=3 they are (1,2) and the identity. None agree. Thus b=8 is impossible also for m=6, and both primitive multiplicities require b≥9.
 
 ## Dictionary: compare a composed companion factor, not two spectra
 
