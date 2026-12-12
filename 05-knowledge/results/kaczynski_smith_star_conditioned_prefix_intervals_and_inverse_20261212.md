@@ -1,0 +1,11 @@
+# Star shears: all conditioned Smith prefix intervals and an exact inverse test
+
+[Gauss's rank-three oriented path slices](https://github.com/eliottcassidy2000/math/commit/932256e820e48294765241c179325f0217115c57) can split when the shear order is fixed. The arbitrary-rank common-source [star model](./kaczynski_smith_star_shears_complete_order_spectrum_20261211.md), allowing all orders, has stronger conditional connectivity: **after pinning any collection of prefix sums, each remaining prefix still ranges over an integer interval**. A single box point decides whether any proposed partial or full Smith list is attainable.
+
+In the star notation each prefix is \(s_k(x)=\min(D_k,\min_i(x_i+c_{ki}))\) on an integer box \(\ell_i\le x_i\le b_i\), with \(c_{ki}\) the relevant sum of unaffected diagonal losses. Pin any set \(J\) of prefixes to values \(v_k\), \(k\in J\). First check \(D_k\ge v_k\) for all pins and form
+\[
+ L_i=\max\bigl(\ell_i,\ \max_{k\in J}(v_k-c_{ki})\bigr).
+\]
+If some \(L_i>b_i\), there is no solution. Otherwise test the pinned equalities on \(L\) itself. If any fails, there is no solution; if all hold, the same \(L\) is a least solution, and the shear-cut construction realizes it. This proves the inverse test without enumerating permutations: every solution must lie above \(L\), and above \(L\) every pinned prefix is already at least its required value.
+
+From any solution \(x\) one can decrease any coordinates one unit at a time toward \(L\) and never leave the fiber. Indeed the lower constraints are preserved and monotonicity prevents each pinned prefix from increasing above its required value. Every unpinned prefix changes by at most one on such a path. Its minimum is at \(L\), and a path from any maximizer back to \(L\) covers its entire interval. Its upper endpoint can also be computed by applying the same test with one extra pin, or via a monotone feasibility test for the additional inequality \(s_j\ge z\) (raise each lower bound by \(z-c_{ji}\), require \(D_j\ge z\), and recheck the original equalities at the raised least point). This is conditional interval behavior for the common-source model, not a claim that joint Smith spectra are boxes or that ordered paths share the interval property.
