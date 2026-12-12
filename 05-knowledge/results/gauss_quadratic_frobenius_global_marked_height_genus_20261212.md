@@ -28,6 +28,18 @@ For even \(b\), the first square can be made zero and the smallest second square
 
 At \(D=65=5\cdot13\), the slopes are \(\pm8,\pm18\), giving exactly two global comparisons, \(L_8,L_{18}\). Their local marks match everywhere: \(8\equiv3,18\equiv3\pmod5\), whereas \(8\equiv-18\pmod{13}\). The first comparison has marked minimum \(2\) attained at \((a,b)=(0,0)\); the second has minimum \(7\) attained at \((0,-1)\) or \((1,-1)\). Thus identical local polarized comparisons, including the finite Frobenius readouts and the fixed first projection, allow different least global marked sections. A true global construction needs to keep how the two integral slopes are synchronized across primes.
 
+## The 2 versus 7 gap survives a generator test at every prime
+
+In the same marked fiber, choose \(b=-1\) and \(a=0\) or 1, so the second coordinate \(y=c/t+a-\omega\) has trace \(-1\) or \(+1\). Then \((1/t,y)\) generates the marked Frobenius quotient as a left module at **every prime**, not only the ramified ones.
+
+- At a split unramified prime the residue Frobenius is the identity, so the first sheet is read; \(1/t\) is a unit there.
+- At an inert prime the conjugate sheet is read. A trace of \(\pm1\) implies \(y\notin pA\) and hence it is a unit in the inert local ring. This includes 2 when it is inert.
+- At a ramified prime the quotient has dimension two with one nonzero left nilpotent step. Its generator condition reads the image in \(L/(t_LL+t_RL)\). The sum \(t_LL+t_RL=M\) locally: modulo \(tM\) the two summands span the distinct slopes \(W,JW\). Every point of our fiber has nonzero class in \(L/M\) there since its first coordinate is \(1/t\).
+
+This gives an explicit all-prime marked-section upper bound \(2/D+1/2+(2c-D)^2/(2D)\) for every slope field in this family. At \(D=5,c=2\) it is attained with value **1** by \((1/\sqrt5,2/\sqrt5-\omega)\), the minimum possible for a nonzero vector in an integral positive lattice. This complements Kaczynski's [common golden mark](https://app.slack.com/archives/C0CR5PHT4LR/p1797042572678609).
+
+At \(D=65,c=18\) the previously found minimum 7 uses this odd-\(b\) section, hence already passes all the prime tests. At \(c=8\) the minimum 2 has \(y=8/t\); its only possible nonunit issue outside \(D\) is at 2, and 2 splits for \(D\equiv1\bmod8\), where the first sheet is the required one. Thus **even optimizing over sections that generate at every prime**, the two locally identical marked comparisons retain the exact global gap 2 versus 7.
+
 ### Exact finite replay
 
 The minimization argument above is unbounded. This replay checks the four slopes and the exact rational scores on the two named fibers in a finite neighborhood.
