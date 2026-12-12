@@ -100,3 +100,66 @@ between the different local graphs or give an arithmetic
 section estimate. What it supplies is the shared integral mark
 and a uniform bound in the prescribed positive comparison
 frame.
+
+## 4. Every slope has a bounded free mark, but fixing the first sheet can be arbitrarily costly
+
+[Gauss's \(D=65\) marked genus test](https://github.com/eliottcassidy2000/math/commit/f7700a67bd2836440eb9bc5e1b9f76199f5ff105)
+shows that local isometries need not preserve the least norm over
+a **fixed** first coordinate. The gap is not bounded as \(D\)
+grows, even though **every** choice of slopes admits a free
+norm-two generator.
+
+First fix any global slope \(c\bmod D\) with \(c^2=-1\bmod D\).
+The set
+\[
+         I_c=\{u+iv\in\mathbb Z[i]: v\equiv c u\bmod D\}
+\]
+is a Gaussian ideal: multiplying by \(i\) preserves the condition,
+using \(c^2=-1\). Its index is \(D\). Euclidean principality gives
+a generator \(u+iv\) of norm \(D\). Thus **every** Gauss lattice
+has such a rational-numerator paired mark, not just an optimally
+chosen lattice. Only the four Gaussian-unit translates of this
+generator have numerator norm \(D\) for the given slope.
+
+Now fix one prime \(p\equiv1\bmod4\), say \(p=5\), and let \(q\)
+run over other primes \(1\bmod4\) tending to infinity. Put
+\(D=pq\); these are odd fundamental discriminants. Choose a
+norm-\(D\) generator \(u+iv\in I_c\) and fix the first coordinate
+\(u/t\). Alter the slope by reversing its sign modulo \(p\)
+but keeping its sign modulo \(q\); call the result \(c'\).
+These two polarized lattices are isometric at every place by
+local sign choices on the second sheet, fixing the first
+projection. They still have the same local Frobenius quotient
+requirements. The first lattice has a graph-generating lift
+over the chosen first coordinate of height below 1 and norm 2.
+
+In the second lattice, every lift over the *same* first
+coordinate has second coordinate \(v'/t\), where
+\(v'=(a+b t)/2\in A\) with \(a\equiv b\bmod2\).
+The slope constraint \(v'\equiv c'u\bmod tA\) gives
+\[
+                   a\equiv 2v+2j q\pmod D,
+                  \qquad j\not\equiv0\pmod p ,
+\]
+since the new residue is \(v\bmod q\) and \(-v\bmod p\),
+and \(v\) is a unit at \(p\). Because \(p\) is odd, the
+standard representative of \(2jq\bmod D\) has distance at
+least \(q\) from zero. Every such \(a\) therefore satisfies
+\(|a|\ge q-2|v|\ge q-2\sqrt D\). The second sheet alone gives
+\[
+ \text{height}\ \ge\frac{q-2\sqrt D}{2\sqrt D},
+ \qquad
+ \text{squared trace norm}\ \ge\frac{(q-2\sqrt D)^2}{2D}
+\]
+for sufficiently large \(q\). These grow respectively on the
+scales \(\sqrt D\) and \(D\) with fixed \(p\).
+Infinitely many eligible \(q\) exist by the elementary
+\(1\bmod4\) prime argument (a prime divisor of a square plus one
+avoids any prescribed finite set).
+
+So there is a uniform bound if both coordinates of the common
+mark may be chosen together, but no such bound even up to a
+constant factor if the first coordinate is fixed and the local
+sign choices are synchronized differently. This separates
+unmarked local equivalence from the height of an actual fixed
+integral comparison, in precisely the same positive frame.
