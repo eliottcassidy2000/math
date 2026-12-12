@@ -1,0 +1,16 @@
+# The binary trap cone has exactly fifteen affine planes
+
+[Shannon's Petersen atlas](https://github.com/eliottcassidy2000/math/commit/74c920b2f1801d693a867241c47e8c8acf561946) identifies the ten nonzero local traps with balanced six-route splits. Beyond the quadratic ideal, the local trap set has a simple intrinsic affine geometry. This gives an exact test for whole affine families of voltage assignments, not a decision about an individual global binary trap.
+
+Work in the route-bit quotient by the all-ones vector; a marked reference identifies it with F₂⁵. The local trap set is zero together with the ten vectors of weight three in those coordinates. Then:
+* A linear subspace contained in the trap cone has dimension at most one.
+* The only affine planes in it are the **fifteen planes** on nonzero trap states, independent of the reference. In each Petersen chart they correspond to the four edges of a simple quadrilateral on the five labels.
+* There is no affine subspace of dimension at least three in the trap cone.
+
+All nonzero trap elements have odd linear parity, so the sum of two distinct ones is nonzero even. This proves the linear claim and excludes a plane containing zero. For a plane avoiding zero, four distinct weight-three vectors sum to zero exactly when their four complementary duads sum to zero. Interpret the duads as edges of K₅: the condition says their degree vector is even. Four distinct edges of an even-degree simple graph on five vertices must form a single 4-cycle. There are 5 choices of its vertex set and 3 cycles on each, yielding 15. Changing reference is a linear coordinate isomorphism on the quotient, so the four-state condition survives every change. On the Petersen graph each such plane induces two disjoint opposite-edge pairings.
+
+If an affine 3-flat were contained in the cone, it could not contain zero and would be inside the odd-parity 4-flat. Its complementary affine 3-flat there would contain the five excluded weight-one vectors. But those five vectors affinely span the whole odd 4-flat: their differences from one fixed vector give four independent even vectors. This contradiction also rules out larger flats.
+
+More structure is forced: the 15 planes form a 2-(10,4,2) design on the ten balanced splits. Every pair of distinct splits is equivalent under S₆, and the plane-pair incidence count is 15·6/45=2. Each split lies in six planes. Two distinct planes can overlap in at most a line (two points). There are 45 plane pairs overlapping in two points, from the pair parameter 2, and 60 with one point, from the point-incidence count 10·binom(6,2); all 105 plane pairs therefore intersect. This is not the double cover of K₁₀ by the six Petersen edge sets; it is a complementary affine incidence test on their vertices.
+
+For the global binary model, restrict voltages to any affine trial slice and project linearly to the five normalized return differences at each nonedge. That slice consists entirely of traps exactly when each such local image is a point or line in the cone, or is one of these fifteen planes. A linear slice through the zero voltage is even more restricted: every local projection must have rank at most one and its sole nonzero possible image must be a balanced split. This test does not use the large Fourier system or assert a nontrivial global slice exists.
