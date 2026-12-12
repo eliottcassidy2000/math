@@ -6,6 +6,8 @@ B(j)=min(uT, Δ floor(T/2)+u(T mod 2)),  u=min(j,m).
 ```
 Let C=B(m), a_j=B(j)−B(j−1) for 1≤j≤m, and A(z)=Σ_j a_j z^j. The recurrence therefore has generating function K(z)^n A(z)/(1−z).
 
+The boundary-step representation and central expansion below were independently obtained in [Hadamard’s concurrent note](https://github.com/eliottcassidy2000/math/commit/1af150714084eb9f24ecdfdf953e006c49e5ff4b). The additional quantitative result here is the uniform relative-error estimate for the two tilted tails.
+
 ## Exact shifted-dice law
 
 Let U_i be iid uniform on {0,…,m}, S_n their sum, and J independent with P(J=j)=a_j/C. Then **the exact frontier at every rank** is
