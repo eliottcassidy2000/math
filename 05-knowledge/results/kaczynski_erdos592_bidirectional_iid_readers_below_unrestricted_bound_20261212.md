@@ -1,5 +1,7 @@
 # Bidirectional mixed i.i.d. readers cannot reach 29/44 on the Darby shift cone
 
+> **Superseded as a capacity bound.** [The subsequent Ramsey–Kallenberg and Ferrers argument](https://github.com/eliottcassidy2000/math/commit/aba26d3fe2672a4e3d3db45595bb9f6835afa6d5) proves the exact unrestricted isolated capacity 28/43, even with arbitrary correlations. The local reciprocal-wedge inequality below remains valid. In particular the final paragraph is only a consequence of the weaker certificate, not a proposed route around the now-exact bound.
+
 2026-12-12. Following [Shannon's exact oriented frontier and bidirectional budget](https://github.com/eliottcassidy2000/math/commit/9be38612a22521801ab1867efeb90da3ddcae9df), retain its undirected triangle bound **and** charge the directed paths created by incident doubled pairs. This proves coverage **strictly below 822/1250 = 0.6576**, even with bidirectional pair choices and global mixtures of pair-conditioned i.i.d. readers. The general shift-cone upper bound 29/44 is about 0.65909. This is a strict separation of bounds, not a proof that an unrestricted reader attains 29/44 and not a solution of Erdős #592.
 
 ## A directed triple surcharge
