@@ -45,3 +45,19 @@ For an arbitrary deterministic n-step shift law with at most M=2^n atoms, the Fe
 Σ_(|j|≤L) (1−|j|/(L+1)) |μ̂(j)|² ≥ (L+1) Σ_i w_i² ≥ (L+1)/M.
 ```
 Take L=2M, remove the constant frequency, and upper-bound the remaining sum using the squared Sobolev norm times O_s(L^(2s+1)). This yields N_n(s)≳_s 2^(−n(s+1/2)), a schedule-independent lower bound. There is no claim here that either the random or the dyadic schedule attains the optimum over all deterministic schedules.
+
+## Which frequencies win, and what phases do they see?
+
+There is an exact scale and phase law for every nearly maximizing frequency. Fix s>0, put q*=1/s and Λ=−s log A(q*), and let ν_* be the probability law on [0,1] with density |cos(πx)|^{q*}/A(q*). Write Y(x)=−log|cos(πx)|, y*=∫Y dν_* and D*=−q* y*−log A(q*)>0 (the relative entropy of ν_* against uniform). Almost surely every sequence j_n with
+```
+j_n^(−s) ∏_(i≤n) |cos(π j_n T_i)| = exp(−Λn+o(n))
+```
+has n^(−1)log j_n→D* and the empirical phase law of {j_n T_i} tends weakly to ν_*. In particular the bad modes are exponentially far out, not fixed or polynomial frequencies.
+
+For the scale, apply the same q-moment bound to sums restricted to j≤exp(n(D*−δ)) or j≥exp(n(D*+δ)). In the lower range take q<q* and use the truncated power sum, in the upper take q>q* and use the tail. For a candidate norm at least exp(−n(Λ+ε)), the two probability exponent bounds are
+```
+q(Λ+ε)+log A(q)+(1−sq)(D* ∓ δ),
+```
+with minus for the lower range and plus for the upper. At ε=0 both expressions vanish at q*. Their derivatives there are sδ and −sδ respectively, so moving q in the indicated direction makes both strictly negative. Choose ε small and apply Borel–Cantelli. The case D*−δ≤0 is vacuous except possibly frequency 1, which has the strictly larger typical rate log 2.
+
+For the empirical law, fix a bounded continuous test function and a deviation δ from its ν_* mean. At any fixed j, the exponential moment with exponent q* changes the iid phases to ν_*. Under ν_* the chance of a deviation at least δ is exponentially small by the bounded-variable Chernoff bound. Therefore the probability that this deviation occurs **and** the mode's norm is at least exp(−n(Λ+ε)) is bounded by j^(-1) exp(nq* ε) times an exponentially small factor, since exp(nq* Λ) A(q*)^n=1. Such a mode necessarily has j≤exp(n(Λ+ε)/s), by its Sobolev weight alone. Summing j^(-1) up to there costs only O(n). Taking ε small and a countable dense test family proves the stated law uniformly over near-maximizers. This additional claim is for each fixed s; the rate theorem above is simultaneous in s.
