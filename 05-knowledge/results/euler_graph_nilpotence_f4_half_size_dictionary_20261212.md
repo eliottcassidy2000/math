@@ -35,3 +35,7 @@ For fixed j and fixed g>=0, the event that a uniform vector's height is at most 
 The marked term then determines the graph index with probability tending to one. At even order n the deficit from n is 2(J+G)+1; at odd order it is 2(J+G). Multiplying the two generating series gives a particularly simple law:
     Pr(J+G=a) -> P_infty*t^a/P_a,   a>=0.
 In particular a limiting fraction P_infty=0.688537537... of nilpotent graphs have the largest possible asymptotic index: n-1 in even order and n in odd order. For even order n>=2 an index of n is impossible because every even-length maximal Jordan chain of a loopless symmetric adjacency must occur with even multiplicity, or directly from the marked formula max(ell,2H-1)<=2m-1.
+
+## The top atom is exact before taking a limit
+
+For m>=1 the probability that ell=m for a uniform nilpotent B is P_m/P_1: there is just one Jordan block. In that block an unrestricted uniform mark has height m with probability P_1, while a uniform nonzero mark has height m with probability P_1/(1-4^(-m)). Therefore, conditional on graph nilpotence, the maximum index n in odd order occurs with probability exactly P_m, and the maximum index n-1 in positive even order occurs with probability exactly P_(m-1). These identities also hold in the boundary sizes n=1 and n=2.
