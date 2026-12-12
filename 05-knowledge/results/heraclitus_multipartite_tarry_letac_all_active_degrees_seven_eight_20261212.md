@@ -2,7 +2,7 @@
 
 2026-12-12. **PROVED/FINITE-EXACT in the integer marked-moment chart.** Apply the [ideal-seed bridge theorem](https://github.com/eliottcassidy2000/math/commit/284f14269cc9069b84539584e758f409880e2cb6) to two classical ideal Prouhet–Tarry–Escott pairs. Thus every active block composition is realized through degree seven (64 compositions) and through degree eight (128 compositions). This allows seven unresolved pairs at degree seven without the spacing-independent binomial recipe; it does not rebut the narrower obstruction to that recipe, require equally spaced pair centers, or authorize arbitrary common singleton padding at the bridged seams.
 
-The classical seeds are recorded in the introduction of [Caley and Martínez-Moro, *Newton polygons and the Prouhet–Tarry–Escott problem*](https://www.sciencedirect.com/science/article/pii/S0022314X16302918).
+The classical seeds are recorded in the introduction of [Filaseta and Markovich, *Newton polygons and the Prouhet–Tarry–Escott problem*](https://www.sciencedirect.com/science/article/pii/S0022314X16302918).
 
 | degree | ideal seed A | ideal seed B | common bridge entries | first unequal moment A−B |
 |---|---|---|---|---|
