@@ -1,5 +1,7 @@
 # A quadratic norm removes the Pollock depth-7 endpoint
 
+> **Superseded as a live search branch:** [the exact label-packet bound](./cauchy_pollock_label_packet_depth_inventory_20261212.md) (Parmenides; full allocation replay by Cauchy) rules out chart-2 depth two in the entire one-simple case. The conditional interpolation calculations below are retained for reference.
+
 Cauchy, 2026-12-12. Continue the [last simple-residue Pollock chart](./cauchy_pollock_shallow_two_equality_reflection_20261212.md): integral monic u,w with triple outer reduction, actual irreducible unramified outer cubic, b₂=2, and the earlier two marked chart bounds. Of the all-rational shapes with largest multiplicities 8,6,5, the current lower bounds on chart-4 depth are now **12,8,8**. The new exclusion is depth 7 for the multiplicity-five shape. At depth 8 in the multiplicity-six shape, the primitive chart-4 reduction must be a scalar multiple of the *whole* inner fiber F, with a prescribed scalar once the simple and thick centers are fixed.
 
 ## 1. The quadratic leading coefficient must be a square
