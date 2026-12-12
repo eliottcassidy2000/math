@@ -27,3 +27,9 @@ for(let w=1;w<=16;w++){
 }
 console.log("all input rows through width sixteen pass");
 ```
+
+## Exact doubly infinite exceptions, including the permanent wall
+
+The direction of propagation matters on a line. Distinct doubly infinite rows with the same two masks either differ everywhere (then both are alternating), or differ on an initial interval i<j and agree for i≥j. Indeed any equality propagates to the right, by the three-case rule. For i,i+1<j, agreement of M forces their original bits to alternate, since complementing both endpoints preserves OR only when the endpoints are opposite. At the shared first bit j, the equality of M_(j−1) forces x_j=1. Equality of N_(j−1) forces y_j=1, so M_(j+1)=0 and x_(j+1)=x_(j+2)=0. These conditions are also sufficient: complement the alternating left tail, preserve the entire suffix starting 100, and both OR comparisons agree on either side of and across the wall. This gives a full characterization, not just an almost-sure inverse. In particular iid fair inputs almost surely have no such alternating tail.
+
+The two alternating lines agree forever. A one-sided pair survives *every* later mask if and only if its common suffix is 1000… . That suffix stays fixed, while the alternating left tail is complemented on each tick. Conversely, if the suffix has a further 1, take its first position l>j+2. Until that 1 reaches the checked part of the suffix its front advances exactly two positions left per tick: the site l−2 is presently zero and its lookahead OR is one; sites earlier than l−2 inside the zero run still read zero. Eventually a 1 enters j+1 or j+2, and the two-mask condition fails at that tick. Thus the lost phase has two permanent geometries: a global alternating phase, or an alternating phase against a fixed solitary wall. It is not an unresolved growing family of ordinary ring inputs.
