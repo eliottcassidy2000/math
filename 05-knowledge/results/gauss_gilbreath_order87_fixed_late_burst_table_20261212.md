@@ -51,7 +51,7 @@ function bank(b,d){
  const R=Array.from({length:8},(_,j)=>{
   const by=new Map();
   for(const [a,ca,sa] of S[j])for(const [b,cb,sb] of S[j+8]){
-   const ms=Array.from({length:4},(_,l)=>a.reduce((x,a,i)=>(a+b[i]>=l?x|1n<<BigInt(i):x),0n));
+   const ms=Array.from({length:5},(_,l)=>a.reduce((x,a,i)=>(a+b[i]>=l?x|1n<<BigInt(i):x),0n));
    const key=ms.join();
    if(!by.has(key)||by.get(key).c>ca+cb)by.set(key,{ms,c:ca+cb,sa,sb});
   }
