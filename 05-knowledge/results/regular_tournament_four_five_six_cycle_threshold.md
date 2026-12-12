@@ -40,3 +40,17 @@ These are full finite witnesses, not an optimality claim about the smallest orde
     }
 
 This is a rule for simple closed returns in regular tournaments, not a classification of six-component gluing or an asymptotic equivalence of full odd and even ensembles.
+
+
+## Even near-regular boards already split at five, with one exact skew energy
+
+At even order n let T be near-regular, so its degree defect vector q, with q_i=2d_i^+−(n−1), takes the values ±1 equally often. Set K=A−A^T. Then
+    C_5+2C_4 = (n^5−15n^3+39n)/160 + ||Kq||²/32.
+Thus odd regular boards have no extra fifth-cycle coordinate, whereas even near-regular boards have a concrete one: the squared norm of the transported degree imbalance. It is not merely the size of that imbalance, which is fixed.
+
+To prove it for any tournament before specializing, put e=1_vec/sqrt(n), the normalized constant vector, P=e e^T, c=n/2, W=K/2, and B=W+cP=A+I/2. Let u=W e, a=||u||². In the cyclic expansion of tr(B^5), a term with an odd-length W-gap between P's vanishes because e^T W^odd e=0. The pure W term vanishes too by skew symmetry. The only surviving terms therefore have 5,3,1 copies of P. They contribute respectively c^5, −5 c³ a, 5c ||W u||²: in the middle case the two W's must be consecutive cyclically (five positions), and in the last case e^T W^4 e=||W²e||². Compare with the same expansion in A used above. In the near-regular case a=1/4, u=q/(2sqrt(n)), C_3=n(n²−4)/24 by the degree formula, and c||Wu||²=||Kq||²/32. Substituting proves the identity.
+
+Explicit eight-vertex near-regular witness, in the same outgoing-row masks:
+    (30,60,120,176,224,193,139,7): (C_3,C_4,C_5)=(20,46,70), ||Kq||²=104.
+    (14,76,216,240,163,71,145,35): (C_3,C_4,C_5)=(20,46,68), ||Kq||²=40.
+Both have four outdegrees 3 and four outdegrees 4. These counts can be replayed by the above least-label recursion, changing the degree check to {3,4} and stopping at length five. So the odd and even regimes can agree at the leading motif limit while the first independent finite read after four is at *different* lengths. Neither side yields asymptotic independence of the Hamilton count.
