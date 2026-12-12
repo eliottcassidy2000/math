@@ -27,6 +27,14 @@ Indeed J commutes with U_+, and (I+J)²=0 in characteristic two. The only fixed 
 
 The same involution and image-rank mechanism apply to any commuting signed pair on an odd-order binary root packet space. The special content at 2047 is that the common square of ±100 hides a different assignment to the two Golay prime components, while the ratio from the integer-play identity supplies their explicit 44-step organizer.
 
+## After eleven ticks there are 44 literal four-point sign blocks
+
+Set K_+=U_+^11 and K_-=U_-^11. These are the two CRT sign generators already **before** passing to Frobenius packets: 100^11=R^22=(+1,−1) and (−100)^11=(−1,+1) on the mod-23 and mod-89 coordinates. They generate V4. On a conductor-2047 packet the action is free: changing either sign cannot be a power of 2 in that factor. Thus there are exactly **44 regular four-point blocks**. On conductor 89 there are four two-point blocks moved only by K_+; on conductor 23 there is one two-point block moved only by K_−; the unit root is fixed. This is an explicit four-point carrier for the two clock signs, not a claim of a geometric embedding.
+
+Define A=I+K_+, B=I+K_- over F2. Then A²=B²=0 and AB=BA. On each four-point block A and B have rank two, and AB has rank one (the all-four sum); on a two-point block only the relevant involution contributes one. Therefore
+`rank A=92,  rank B=89,  rank AB=44`.
+This gives a second, literal 89 from the same construction: the negative eleven-tick differential has **rank 89**, not 89 physical factors. The joint kernel has dimension 50, and the image of AB sits inside it with codimension six. In contrast U_++U_− above has only one homology class. Counting sign-compatible blocks and taking the one-step differential are different operations on the same finite carrier.
+
 ## Replay
 
 ```js
@@ -48,5 +56,8 @@ function cycles(q){
  return ds;
 }
 console.log([O.length,cycles(R),cycles(100),cycles(N-100),cycles(R*R%N)]);
+const plus=pow(100,11,N),minus=pow(N-100,11,N);
+if(plus!==622||[minus%23,minus%89].join()!=="22,1")throw Error('CRT signs');
+console.log(cycles(plus),cycles(minus));
 
 ```
