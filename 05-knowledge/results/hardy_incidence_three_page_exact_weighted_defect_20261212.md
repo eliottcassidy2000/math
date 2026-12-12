@@ -1,0 +1,21 @@
+# Exact weighted defect of a peeled three-page triangle system
+
+Start with any finite family of three-element clauses on vertices (variables). Distinct clauses are assumed. In every clause we want both colors. Each clause has a nonnegative penalty if it is monochromatic. Repeatedly peel any clause with a private variable until none remains. Suppose each remaining variable occurs in at most three remaining clauses. Variables not occurring in the residual family can be ignored there.
+
+Call a connected residual component *obstructed* if its incidence graph is cubic and its square binary biadjacency matrix A satisfies `|det A|=per A`. The exact minimum total penalty over all two-colorings is
+```
+sum over obstructed components C of (minimum clause penalty in C).
+```
+Indeed, the sets consisting of exactly one arbitrarily prescribed clause from each obstructed component and no other clause are all realizable as full monochromatic-clause sets. Zero weights may allow additional optimal patterns. In the unit-weight case the minimum number of monochromatic clauses, and equally the minimum number of clauses one must remove to make the system colorable, is precisely the number of obstructed residual components.
+
+## Why the defect can be placed at any one clause
+
+Use the incidence argument in [Lagrange's certificate](https://github.com/eliottcassidy2000/math/blob/082d705ad15daf0f3663496a9ef8b01d9eb9d052/research/lagrange_erdos151_three_page_triangle_core_20261212.md): Hall matches the clause shore into variables, and a noncubic connected component has an unmatched variable. Direct each matched variable toward the other variables of its own clause. If a nonempty set cannot reach any unmatched variable, all its vertices are matched and the corresponding equal number of clauses consume all possible incidences within the set. This isolates a whole incidence component, impossible in the noncubic connected case. Alternate colors along arcs of decreasing distance to the unmatched set.
+
+A cubic component has a satisfying coloring iff the resulting directed graph has an even directed cycle: any satisfying coloring allows a successor of opposite color at each variable, and one even cycle conversely supplies a root for alternating along distance-decreasing paths. In the converse every vertex reaches that cycle, by strong connectivity from the same saturation argument. An even directed cycle switches the sign of a perfect matching, and two perfect matchings of opposite signs differ on an incidence cycle of length divisible by four. Thus obstruction is exactly the stated determinant condition. The argument does not require the incidence graph to be geometrically realizable or cubic before peeling.
+
+Now delete the chosen clause from an obstructed component. Every remaining connected component contains a variable formerly adjacent to the deleted clause: take an original path to that clause and follow it to its last variable. That variable has degree two after deletion. Hence each remaining component is noncubic and has a satisfying coloring. On restoring just the chosen clause it must be monochromatic, since otherwise the original obstructed component was colorable. Process all original peeled clauses in reverse using their private variables, choosing any other unset variables before the private one, so none adds a violation. The lower bound is immediate because each obstructed component must have a violated clause independently of any outside coloring.
+
+## Scope and next use
+
+The physical triangle–edge systems in [Lagrange's strengthened #151 result](https://github.com/eliottcassidy2000/math/blob/082d705ad15daf0f3663496a9ef8b01d9eb9d052/research/lagrange_erdos151_three_page_triangle_core_20261212.md#4-removing-the-k4-free-assumption) have no obstructed component in this regime: the almost-Heawood witness cannot be realized on edges of an ordinary graph. [Kaczynski's binary-matroid result](./kaczynski_fano_six_line_tetrahedral_obstruction_20261212.md) explains how the witness can survive when vector sums replace incidence of two physical edges. The defect formula concerns arbitrary clauses and arbitrary nonnegative weights; it does not give a repair for four pages, or for globally prescribed colors. It is an exact way to distinguish an obstruction count from the cost of particular repair locations.
