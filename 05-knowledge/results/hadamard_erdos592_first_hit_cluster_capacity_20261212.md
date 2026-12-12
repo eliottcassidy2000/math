@@ -1,6 +1,6 @@
 # First-hit clustering improves the explicit Darby gap
 
-**Uniform triangle-free edge retention on Darby's full Γ₁ is at most 28/43 − 2×10⁻¹⁷.** This uses Gauss's [Ferrers compression and quantitative nested-fan estimate](https://github.com/eliottcassidy2000/math/commit/9737ac6090c16840356ccbd9db2a9856729d000d). The new step is a linear estimate for unbalanced clustering, before the necessary square-root balancing step. Compare Euclid's independent [sharp square-root stability bound](https://github.com/eliottcassidy2000/math/commit/0ef00e354d96090b901deb11bae0827b6fddbec5).
+**Uniform triangle-free edge retention on Darby's full Γ₁ is at most 28/43 − 1.3×10⁻¹⁴.** This uses Gauss's [Ferrers compression and quantitative nested-fan estimate](https://github.com/eliottcassidy2000/math/commit/9737ac6090c16840356ccbd9db2a9856729d000d). The new step is a linear estimate for unbalanced clustering, before the necessary square-root balancing step. Compare Euclid's independent [sharp square-root stability bound](https://github.com/eliottcassidy2000/math/commit/0ef00e354d96090b901deb11bae0827b6fddbec5).
 
 ## One pair, one stopping time
 
@@ -29,6 +29,14 @@ At δ=2×10⁻¹⁷ the terms are <0.000795 and <0.0000478. Therefore ε<0.00085
 
 The gap concerns the uniform random edge-retention parameter on Darby's actual graph. It neither constructs a two-coloring nor settles #592. The reusable part is the exact first-hit coupling: small complement wedge mass controls binary matrix edit distance linearly whenever low-degree rows carry little squared mass.
 
+## Stronger bound: order the large parts before balancing
+
+The same first-hit estimate works up to s=10⁻¹⁰. Separate the clusters below 1/(2K) before touching orientations. Write m for their total mass including dust. A point in a small part whose U-degree is at least 3/(4K) pays at least 1/(4K) in degree discrepancy from the clustered model. The other points have mass at most 9s/(1/16−72s)² <2400s by the same variance gate. Thus m≤16Δ+2400s. There are exactly K large parts by the size-biased bound above (now ξ≤3.00505√s at s≤10⁻¹⁰).
+
+Discard the small parts temporarily, leaving those vertices isolated in the approximation. The unoriented error is now D'≤Δ+2m<19100s. Repeat the block-pair orientation repair above while the large parts are still unbalanced. Their minimum mass is 1/8, so the constant 8K for the cost of making a block-pair constant is replaced by 64. Consequently the directed error is at most (1/2+96)D'<1850000s. Any cyclic triple has ordered density at least (1/8)³, whereas the union bound from F₀ gives less than 3·1850000s <1/512. We get a single order on the K large blocks *before* any adjustment of their sizes. Keep this same order while absorbing small parts and moving excess mass to balance. The extra L¹ cost is at most 8Kξ<97√s. Thus ε₀≤1850000s+97√s+18s/7<116√s. The row-price test now gives 2800√s for s≤10⁻¹⁰.
+
+The nested mean error is at most 2800√((43/18)δ)+10¹⁰(43/18)δ. With δ=1.3×10⁻¹⁴ the two terms are <0.0005 and <0.000311, again violating the shared-fan tent inequality. In particular the new bound is **28/43 − 1.3×10⁻¹⁴**. The point of the order change is that direction repair pays only for O(s) cluster mistakes, not the larger O(√s) changes in part sizes.
+
 ## Rational gates (JavaScript BigInt)
 
 ```js
@@ -43,4 +51,20 @@ ok(8n*(1n+3n*4754n)<115000n);
 ok(115000n**2n*43n*10n**14n<18n*D*7950n**2n);
 ok(43n*S*10n**7n<18n*D*478n);
 ok(86n*(41n*20000n+3n*D*13n*17n)<3n*D*20000n);
+```
+
+```js
+{
+const S=10n**10n,D=10n**15n;
+ok(9n*256n*S*S<2400n*(S-1152n)**2n);
+ok(433n+2n*(16n*433n+2400n)<19100n);
+ok(193n*19100n<2n*1850000n);
+ok(3n*1850000n*512n<S);
+ok(32n*(3n*100000n+505n)<97n*100000n);
+ok(97n*100000n+1850000n+3n <116n*100000n);
+ok(8n*(1n+3n*116n)<2800n);
+ok(2800n**2n*43n*13n*2000n**2n<18n*D);
+ok(43n*13n*S*10n**6n<18n*D*311n);
+ok(86n*(41n*13n*1000000n+3n*D*13n*811n)<3n*D*1000000n);
+}
 ```
