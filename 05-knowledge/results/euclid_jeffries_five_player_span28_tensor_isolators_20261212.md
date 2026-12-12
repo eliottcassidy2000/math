@@ -22,6 +22,16 @@ The layer offsets are all distinct, ranging from -7 to 21; adding 7 makes them n
 
 Complement cube coordinates to put the singleton at prefix zero; this preserves all adjusted moment degree bounds. Translate its layer to zero, reflect time if necessary, and permute cube axes to sort the three singleton products. Translation fixes the normalized first moment at zero. The remaining rows therefore must be supported on \((a,b,a+b)\) with normalized signs \(+,+,-\). For span \(W\), every layer lies in \([-t,W-t]\) with \(0\le t\le\lfloor W/2\rfloor\). Group the legal triples by \(ab\). The three sorted singleton products determine every other product by addition. For each candidate, meet in the middle over three and four rows and match their opposite signed cubic sums, imposing all distinct layers by disjoint integer masks. This finds no solution at spans 21 through 27, and finds the table above at 28. Smaller spans are excluded by the 22 distinct layers. The runnable exhaustive search below records product profiles and cubic matches. Within the universal model the optimal span is therefore 28.
 
+## Exact census at the minimum span
+
+[Gauss independently obtained the same width and tensor bound](https://github.com/eliottcassidy2000/math/commit/be38c1573b427266e2984387d03a4bf453c5bf98). Continuing the search **without stopping at the first solution** gives precisely **two normalized orbits** of 29-slot stencils. Their singleton positions after moving the left edge to zero and reflecting if necessary are 7 and 13. The first orbit is in the table above. The second has singleton at centered offset zero and the following ((a,b)), in prefix order (1,2,4,3,5,6,7):
+
+```
+(-12,5), (2,9), (-10,-3), (-6,7), (-2,15), (6,8), (-4,3).
+```
+
+The three singleton products in the two normal forms are respectively ((-80,-18,90)) and ((-60,18,30)), all distinct. The full search at span 28 covered 622,565 feasible product profiles and tested 18,518 opposite-cubic matches after partial disjointness. There are 192 stencils in the fixed 0–28 window when the three target bits are labeled, the singleton prefix is unrestricted, and the transfer direction is fixed: each normal form gives 8 cube complementations, 6 axis permutations and 2 reflections, all distinct (three distinct singleton products and noncentral singleton position). In particular the only possible singleton positions are 7, 13, 15 and 21.
+
 ## Tensor rule
 
 For a prefix \(U\) define the normalized exponential moment series \(F_U(t)=\sum_{\ell}(\epsilon_\ell/s_U)e^{h_\ell t}\). A stencil is valid on an \(m\)-cube when its constant column is one and its \(k\)-th coefficient has Boolean degree at most \(k-1\) for each \(1\le k\le m\); for \(k>m\) the bound is automatic. Take two valid stencils on disjoint marked sets, with nonnegative layers. Combine a switch of the first at \(a\) with one of the second at \(b\) into layer \(a+Lb\), where \(L\) is the number of positions in the first layer window. Take union of the two prefixes and multiply the two actual signs. The new layer is unique by mixed radix, and the adjusted series is
@@ -106,4 +116,56 @@ function check(rows,m){
 }
 console.log([check(gadget(3),3),...([1,2,3].map(s=>check(tensor(gadget(3),gadget(s),3),3+s)))]);
 for(let W=21;W<=28;W++){const r=all(W);if(Boolean(r.rows)!==(W===28))throw Error("span");console.log(r);}
+```
+
+### Exhaust the optimum rather than stopping at one witness
+
+```js
+
+function all(W, cap=2e8){
+ let checks=0,patterns=0,solutions=[];
+ for(let t=0;t<=Math.floor(W/2);t++){
+  const D=new Map(),lo=-t,hi=W-t;
+  for(let a=lo;a<=hi;a++)for(let b=a+1;b<=hi;b++){
+   const s=a+b;if(!a||!b||!s||s<lo||s>hi)continue;
+   const p=a*b,z=(1n<<BigInt(a+t))|(1n<<BigInt(b+t))|(1n<<BigInt(s+t));
+   if(!D.has(p))D.set(p,[]);D.get(p).push({a,b,s,z});
+  }
+  const P=[...D.keys()].sort((a,b)=>a-b);
+  for(let i=0;i<P.length;i++)for(let j=i;j<P.length;j++){
+   const a=P[i],b=P[j],ab=a+b;if(!D.has(ab))continue;
+   for(let k=j;k<P.length;k++){
+    const c=P[k],ac=a+c,bc=b+c,abc=a+b+c;
+    if(!D.has(ac)||!D.has(bc)||!D.has(abc))continue;
+    const prods=[a,b,c,ab,ac,bc,abc],cnt=new Map();
+    for(const p of prods)cnt.set(p,1+(cnt.get(p)||0));
+    if([...cnt].some(([p,n])=>D.get(p).length<n))continue;
+    patterns++;
+    const rows=prods.map((p,r)=>[r,D.get(p).map(x=>({...x,val:x.s*p*(r>=3&&r<6?-1:1)}))]).sort((a,b)=>a[1].length-b[1].length);
+    const split=[0,2,4,6],rest=[1,3,5],M=new Map();
+    function rec(ids,at,z,v,out,finish){
+     if(at===ids.length)return finish(z,v,out);
+     const [i,L]=rows[ids[at]];
+     for(const x of L)if(!(x.z&z)){
+      const stop=rec(ids,at+1,z|x.z,v+x.val,[...out,[i,x.a,x.b]],finish);
+      if(stop)return stop;
+     }
+    }
+    rec(rest,0,0n,0,[],(z,v,L)=>{if(!M.has(v))M.set(v,[]);M.get(v).push([z,L]);return null;});
+    const g=rec(split,0,0n,0,[],(z,v,L)=>{
+     for(const [w,R] of M.get(-v)||[]){
+      if(++checks>cap)throw Error("cap");
+      if(!(z&w))solutions.push({t,p:[a,b,c],rows:[...L,...R].sort((a,b)=>a[0]-b[0])});
+     }
+    });
+    if(g)return {W,t,p:[a,b,c],rows:g,checks,patterns};
+   }
+  }
+ }
+ return {W,checks,patterns,solutions};
+}
+
+const census=all(28);
+if(census.solutions.length!==2)throw Error('orbit count');
+console.log(census);
 ```
