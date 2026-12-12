@@ -238,3 +238,37 @@ omitted mass. Thus a frustrated cycle costs its least vertex
 weight, and disjoint frustrated components contribute independently.
 This is a statement about specified tile laws; a profile may admit
 a different compatible realization with no loss.
+
+## 8. Magnitude-free component bounds at every cap
+
+[Euler's bounded component size through cap 15](https://app.slack.com/archives/C0CR5PHT4LR/p1797040082359379)
+extends to every cap. The explicit bound here is large, but depends
+only on \(R\) and the number \(m\) of measured shifts, never their
+numeric values. This strengthens the diameter-dependent search in
+part 4.
+
+Let \(L_0=1\) and \(L_{h+1}=L_h(1+(2m)^{L_h-1})\). A simple
+\(S\)-path on \(L_h\) vertices contains a finite subset with ordered
+sum peak at least \(2^h\). For \(h=0\) take its initial vertex.
+Otherwise split it into \(1+(2m)^{L_h-1}\) disjoint consecutive
+chunks of \(L_h\) vertices. Each chunk's entire ordered shape, up
+to translation, is determined by its \(L_h-1\) signed steps in the
+fixed \(2m\)-symbol alphabet. Two chunks have the same word, hence
+are disjoint translates of one shape with peak at least \(2^h\)
+by induction. Their two cross orientations double that peak.
+This construction works with arbitrary repeated relations among
+the shifts; it only used equality of named words.
+
+In a tile of internal cap \(H=\lfloor R/2\rfloor\), choose \(h\)
+with \(2^h>H\). No component can have a simple path on \(L_h\)
+vertices. Its degree is at most \(2m\); a breadth-first tree then
+bounds its size by \(B=\sum_{i=0}^{L_h-2}(2m)^i\) if \(H\ge1\).
+Accordingly the finite atlas of part 4 has combinatorial complexity
+bounded solely by \((R,m)\). For example, give a connected tile
+an abstract base point and an \(S\)-labelled spanning tree of at
+most \(B\) vertices. Each represented coordinate is a signed
+sum of at most \(B-1\) steps. Vertex coincidences, extra measured
+edges, and all cross-sum peaks in the atlas are determined by
+the integer relation tests in the shift bank with coefficient
+\(\ell^1\) length at most \(4B\). No larger numerical quantity
+is needed as an input to the combinatorial type of the atlas.
