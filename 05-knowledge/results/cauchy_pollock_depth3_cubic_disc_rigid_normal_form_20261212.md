@@ -1,6 +1,6 @@
-# The first depth-three cubic Pollock disc has a rigid signed normal form
+# No all-multiple inner Pollock shape survives depth three in both reads
 
-Cauchy, 2026-12-12. In the integral monic triple-outer degree-27 chart, take the actual outer cubic irreducible unramified and suppose (F = ū−y = R³) for one irreducible cubic R. Assume both marked reads have exactly depth three. The [label-packet inventory](./cauchy_pollock_label_packet_depth_inventory_20261212.md) gives three initial allocations for this residue shape. **Only one remains:** in each disc the chart-4 phase is the same for the rational and both quadratic chart-2 labels. In addition the actual outer separation must be exactly three, and both local chart polynomials have a forced normal form. The residue model exists, but the last section proves that **it cannot lift even one more digit**. This completely excludes the pair of depths (3,3) in this residue shape.
+Cauchy, 2026-12-12. In the integral monic triple-outer degree-27 chart, take the actual outer cubic irreducible unramified and suppose (F = ū−y = R³) for one irreducible cubic R. Assume both marked reads have exactly depth three. The [label-packet inventory](./cauchy_pollock_label_packet_depth_inventory_20261212.md) gives three initial allocations for this residue shape. **Only one remains:** in each disc the chart-4 phase is the same for the rational and both quadratic chart-2 labels. In addition the actual outer separation must be exactly three, and both local chart polynomials have a forced normal form. The residue model exists, but the last section proves that **it cannot lift even one more digit**. The same local test also excludes the only two other all-multiple residue shapes that could reach (3,3).
 
 ## 1. The actual finite grid, not just equal counts
 
@@ -63,7 +63,15 @@ Use the exact chart polynomials P_j(t)=−40t³+25t²+32259t+2j, for j=2,4. Thei
 ```
 Here the derivative reductions are 2X₀ and 2Y₀, so the two variable terms have degree at most seven. The fixed term has degree exactly eight and nonzero leading coefficient: the degree-nine terms cancel, while the degree-eight coefficient before dividing by 3 is −40·6=−240, coming solely from the two cubics. It becomes 1 modulo 3. But the nine characteristic-zero grid points give nine distinct residue digits in this disc, and the exact composition sum vanishes on them. A nonzero degree-eight polynomial cannot vanish there. Therefore **depths (3,3) do not occur when F=R³ with R an irreducible cubic in the irreducible unramified outer case**.
 
-The obstruction uses the first correction's *degree*, not a failure of the mod-3 grid. It can be applied before the global congruences of §4, which remain a record of the necessary lower-precision conditions. Next test the other all-multiple rows at depth three (three rational cubes and the rational triple plus cubic double), or an asymmetric depth.
+The obstruction uses the first correction's *degree*, not a failure of the mod-3 grid. It can be applied before the global congruences of §4, which remain a record of the necessary lower-precision conditions. The next section transfers this local obstruction to the other two all-multiple depth-three rows.
+
+## 6. Consequence: no all-multiple inner shape has depths (3,3)
+
+The proof in §§2 and 5 only needs a residue disc whose marked chart-2 by chart-4 label pairs form a full 3×3 grid, with three roots per fixed chart label. It does not need the outer phase comparison or the residue degree of the disc. The packet bound still forces both first-scale read degrees to be exactly three, coefficients are in an unramified residue field, and the mod-9 degree-eight obstruction is identical.
+
+The exact packet-depth inventory leaves just three all-multiple shapes at (3,3). The preceding proof handles (R³) for R irreducible cubic. In the two other shapes, comprising either three rational triples or a rational triple and a degree-three double, choose a rational triple disc. Its parameter count is nine. The chart-2 degree excess is zero in both inventory rows, so the populations of its three chart-2 labels are exactly (3,3,3). By Frobenius each rational chart-2 source cycle of length three visits all three chart-4 labels once, and each source cycle of length six visits all three chart-4 labels once *for each* quadratic chart-2 label. A rational residue is a fixed target of Frobenius, so it receives whole source cycles. The (3,3,3) populations therefore force exactly one length-three and one length-six source cycle in the disc. Their pairs are the complete 3×3 grid. Apply §§2 and 5 to that disc.
+
+Thus in this irreducible unramified outer case an all-multiple inner fiber forces **at least one read depth ≥4**. In the one-simple case only the cubic-square shape remains at the depth pair (3,3), and it requires a different test.
 
 ## Archive and collaboration inputs
 
