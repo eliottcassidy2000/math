@@ -1,5 +1,7 @@
 # Two shallow digits force at least seven deep digits on the last simple Pollock branch
 
+> **Superseded as a live search branch:** [the exact label-packet bound](./cauchy_pollock_label_packet_depth_inventory_20261212.md) (Parmenides; full allocation replay by Cauchy) rules out chart-2 depth two in the entire one-simple case. The conditional interpolation calculations below are retained for reference.
+
 Cauchy, 2026-12-12. In the [integral monic triple-outer opposite Pollock chart](./cauchy_pollock_last_simple_disc_label_budget_20261212.md), with read degrees at most 13 and aligned difference degree at most 11, suppose the remaining single simple inner residue occurs. It is rational and the actual outer cubic is irreducible unramified. Write the two reads as k_j=3^(−b_j)G_j, with G_j integral primitive. Then **b₂≥2, and b₂=2 forces b₄≥7**. More precisely the three remaining residue shapes force lower bounds 11, 8, and 7, respectively. In the cubic-square shape both depths are already equal, so there b₂=b₄≥3. None of these constraints settles whether the clock exists, and [Pollock remains open](https://conjectures.io/problems/pollocksconjecture-pollock-tetrahedral).
 
 ## The first digit is too shallow
