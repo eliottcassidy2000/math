@@ -57,3 +57,19 @@ By the saddle equation \(E'(\alpha)=1-\sigma<0\) on α>8/3; at 8/3 the limiting 
 - [Watson and angular GMC](https://github.com/eliottcassidy2000/math/blob/9bc795e12c49cecdbdb76b98be0c4b1257edb152/07-reflections/watson-estimates-for-gmc2-and-the-laguerre-polya-boundary-boxeph-S202.md): the large-parameter regime determines which local saddle estimate survives.
 - [Dyadic center for octahedral sums](https://github.com/eliottcassidy2000/math/blob/9bc795e12c49cecdbdb76b98be0c4b1257edb152/05-knowledge/results/pollock_octa_dyadic_actual_short_interval_density_20261210.md): the center is fixed before walking the admissible shells; here the single contour radius works for every lag and every outer prime shell.
 - [Four-point turnpike seam](https://github.com/eliottcassidy2000/math/blob/9bc795e12c49cecdbdb76b98be0c4b1257edb152/07-reflections/four-point-turnpike-xor-gram-branch-language-and-harmonic-sidecars-codex-20260815.md): the coarse observed distances and the marked corner carry different information; the two-corner limit here makes that distinction quantitative.
+
+## Changing perspective: faster prime truncation can hide the finite-order detector
+
+For the fixed Cayley chart \(\Phi_\lambda(z)=1/2+\lambda(1+z)/(1-z)\), \(\lambda>1/2\), the preceding calculation works with \(2\lambda\log j\) in the Laguerre coefficient, \(2\lambda\alpha r/(1+r)^2=1\) at the saddle, and \(\sigma=1/2+\lambda(1-r)/(1+r)\). On the outer range where \(\sigma>1\) the same asymptotic and rank-two statement hold, replacing E by \(\alpha(1-\sigma)-\log r\). The threshold strictly decreases as λ increases, since at fixed α its exponent derivative in λ is \(-\alpha(1-r)/(1+r)\); the r-derivative vanishes at the saddle. With \(w=-\log r_*\), the exact threshold relations are
+\[
+\sinh w-w=\frac{1+\cosh w}{2\lambda},
+\qquad
+\alpha_*(\lambda)=\frac{1+\cosh w}{\lambda}.
+\]
+In particular as \(\lambda\to\infty\), \(w\sim(6/\lambda)^{1/3}\) and \(\alpha_*(\lambda)\sim 2/\lambda\).
+
+This is not a way to prove the all-order sign by moving the chart with the test order. For every **fixed** order N and primitive χ, as \(\lambda\to\infty\) the completed matrix is
+\[
+Q_N^{(\lambda)}=\tfrac12(\log\lambda)I+A_{N,\chi}+O_{N,\chi}(\lambda^{-1}),
+\]
+without any zero hypothesis. On a fixed small z-disk the Euler piece decays exponentially by absolute convergence; the log-gamma derivative is \(\frac12\log\lambda+\frac12\log((1+z)/(1-z))\) plus its real constant and a uniform \(O(1/\lambda)\). Cauchy bounds prove the displayed fixed-order expansion. Hence every fixed order can be made positive just by taking the center far right. If an off-line zero exists, its disk pole moves toward the boundary point −1 as λ increases. The original equivalence takes all orders in one fixed chart; allowing the center to escape per order loses that logical force. The cutoff and the sensitivity of the detector must be compared in the same frame.
