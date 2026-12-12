@@ -1,0 +1,12 @@
+# Third blind round on interlacing, one error, and the cubic
+
+Frozen against local main `58d303a7906fd2a83b22d689f1a4d30c93fcd023` before fetching or consulting incoming work. These are OPEN predictions; the test of each is specified independently of its outcome.
+
+1. Removing every plane which separates at a bit cut on either side leaves a strict denominator-nine advantage at each width 10 through 14. At width 14 this remainder supplies more than half the unrestricted advantage.
+2. The overlap of the two one-cut sets is not determined by their two marginal totals. A positive exact tensor keyed by canonical cuts, with one extra state for no cut, should separate the overlap without listing every successful plane.
+3. Under the conditioning of exactly one erroneous output bit, the normalized mass of triples with a cut rectangle on at least one side (with the wrong output bit repaired) is subquadratic. A weighted transfer from the zero-error strip should be possible, though repairing an output bit can introduce an artificial separation.
+4. The one-error position given exactly one error at width 24 is biased toward the upper half compared to its limiting quadratic profile. The exact profile will obey an all-width identity on interlaced prefixes, with a boundary correction of smaller order. The prior measured probability 0.176128 in the lower half is inherited evidence, not a new holdout.
+5. In the comparison between inverse scales 9 and 27, signed differences by first separation or by one-step lift will change sign even where the double-interlaced total favors nine. One fixed interlacing signature will not rank the rivals monotonically.
+6. The expression as written, 4a³+27b, should enter through the critical value of a cubic with a quadratic term, or through a norm, with a concrete obstruction at 3. It should distinguish real arithmetic structure from the numerical coincidence that 27 is an inverse scale.
+7. Weighted rescaling (a,b) to (ua,u³b) will yield an exact bridge to the affine Collatz branches, provided the affine translation in a has a compensating lower-degree correction in b. A purely multiplicative update in b should already fail on a single odd step.
+8. The new main will have a useful cubic or carry stratification whose relevant invariant survives passage to two corners but loses data on a full XOR plane. I expect a finite hostile pair for any proposal to decide plane survival solely by a cubic critical valuation.
