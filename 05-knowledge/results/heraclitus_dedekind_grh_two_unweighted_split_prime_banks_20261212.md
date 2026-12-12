@@ -68,3 +68,29 @@ The displayed centering removes the pole at one. At a possible off-line zero \(\
  \mathcal V''(s)=-\mathcal E'(s)-\mathcal E(s),
 \]
 using \(g'(x)=(\log x-1)/(\log x)^2\). As in Hadamard's argument, the eventually nonnegative function \(C x^{3/2}/\log x-W_U(x)\) has a Mellin transform whose real abscissa must be singular if it exceeds \(1/2\), by Landau's theorem for nonnegative Mellin integrals. At such an abscissa \(\beta\), regularity of \(\mathcal E\) would let the differential identity continue \(\mathcal V\) across it. If \(\mathcal E\) has a real pole of residue \(r>0\), the identity instead gives \(\mathcal V(s)=-r\log(s-\beta)+O(1)\) on approach from the right. The nonnegative transform would diverge to minus infinity, also impossible. This proves holomorphy of \(\mathcal V\) in \(\Re s>1/2\), so the differential identity rules out every nonreal pole as well. The no-cancellation formula and functional equation imply GRH. Conversely the explicit-formula estimates for \(\theta\) and \(\theta_S\), together with the \(O(\log x)\) thinning error, give the same integrated and pointwise estimates as in the two-bank converse, and hence the upper bound. The thinning uses an irrational density to choose a subset once; no irrational slot charges or credited powers occur in the bank itself.
+
+
+## The split bank recovers the full Dedekind zero spectrum after a group-theoretic bias
+
+The [Dirichlet spectral read](https://github.com/eliottcassidy2000/math/commit/656e717c52df44e2dfee43056e0443bd5567e813) has a nonabelian analogue for the *ordinary split bank*. Under GRH for \(\zeta_K\), let \(G=\operatorname{Gal}(K/\mathbf Q)\), \(\kappa=|\{g\in G:g^2=1\}|/n\). At prime cut \(x\) put
+\[
+ \mathcal R_S(x)=\frac{\log H_S(d_S(x))-
+               n^{-1}\sqrt{\operatorname{li}^{-1}(n d_S(x))}}{\sqrt x}.
+\]
+Then
+\[
+ \mathcal R_S(x)=
+ -\frac{2\kappa}{3}
+ -\frac1n\sum_{\rho=1/2+i\gamma}
+     \frac{e^{i\gamma\log x}}{\rho(\rho+1)}
+ +o_K(1).
+\]
+The zeros are repeated according to multiplicity. Consequently after adding \(2\kappa/3\), the Bohr Fourier coefficient in \(\log x\) at any ordinate \(\gamma\) is \(-m_K(\gamma)/(n\rho(\rho+1))\), including the central ordinate. Thus known group data remove a concrete nonabelian prime-square bias; neither Artin holomorphy nor independent zero ordinates is used. For an \(S_3\) field the bias in \(\mathcal R_S\) is \(-4/9\).
+
+To see the bias, an unramified rational prime of residue degree \(f\) contributes \(n\log p\) at \(p^j\) to \(\psi_K\) exactly when \(f\mid j\). For \(j=1\) this is the split bank, while for \(j=2\) it is the union of Frobenius classes of order at most two. The latter has density \(\kappa\) by [Chebotarev](https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf), and has log-weight count \(\kappa\sqrt x+o_K(\sqrt x)\) at \(\sqrt x\). Terms \(j\ge3\) and ramified primes contribute \(O_K(x^{1/3}\log x)\). Hence \(\theta_S(x)=\psi_K(x)/n-\kappa\sqrt x+o_K(\sqrt x)\). Once integrating and applying the explicit formula gives
+\[
+ J_S(x)/x^{3/2}=-2\kappa/3
+     -n^{-1}\sum_{\rho}\frac{e^{i\gamma\log x}}{\rho(\rho+1)}
+     +o_K(1).
+\]
+From the Taylor/partial-summation calculation, \(\mathcal R_S(x)=W_S(x)/(g(x)\sqrt x)+o_K(1)\); integration by parts with \(g'\) makes this \(J_S(x)/x^{3/2}+o_K(1)\). The absolutely convergent zero sum permits termwise time averaging against \(e^{-i\gamma\log x}\), proving the Fourier read.
