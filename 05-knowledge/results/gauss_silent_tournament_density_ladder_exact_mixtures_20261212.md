@@ -51,7 +51,30 @@ For the next two transitions beyond those in the earlier note:
 - Odd, 4-cycle versus transposition plus 3-cycle: center approximately 2.2142776201 n − 2.6914592055 log(n) − 3.9319469460.
 - Even, double transposition versus 5-cycle: center approximately 2.2791028908 n − 3.1493458478 log(n) − 5.9669662435.
 
-The sign-character argument is also a matrix dictionary: distinct undirected weighted comparison rows give distinct canonical tilts, and their Hellinger affinity (the displayed rho) measures how much explanatory overlap can remain. It does not assert an arithmetic Frobenius descent or a Chan–Pak closure theorem.
+[Hadamard independently obtained the all-crossover law](https://github.com/eliottcassidy2000/math/commit/4c0d60bd8ddd7ffd1dcda6e8360f4b0fffd8c8ad) by relative entropy. The sign-character argument is also a matrix dictionary: distinct undirected weighted comparison rows give distinct canonical tilts, and their Hellinger affinity (the displayed rho) measures how much explanatory overlap can remain. It does not assert an arithmetic Frobenius descent or a Chan–Pak closure theorem.
+
+## A distinct Hamiltonian crossover for the unmarked population
+
+[Euclid's specified-carrier sandwich calculation](https://github.com/eliottcassidy2000/math/commit/c3b6f420f39c35d03e38ffd545763a736c59f679) combines with the relative mixture above, but not by simply invoking a high-probability statement: the number of Hamilton paths can have a large weight on rare exceptional tournaments.
+
+To justify the combination, use the Hamilton-weighted measure. For any event E, its weighted probability is the average of P(E | a particular path order is Hamilton) over all n! orders, because each order has the same fair probability 2^(1−n). A relabeling event on support S only uses arcs meeting S. Conditioning on one path prescribes at most 2|S| of its relevant arcs; all other prescribed arcs are independent of the event. Thus its probability under the Hamilton-weighted measure is at most 2^(2|S|) times the ordinary probability. For overlaps use the union of the two supports. This constant for bounded support, or exp(O(s)) for the growing-support tail, is absorbed by the preceding exponential gaps. Consequently the weighted union also equals the sum over marked carriers to exponential precision relative to sum M_i. The overlap control transfers to the first Hamilton moment as well as to the probability.
+
+For a fixed motif with tilt z, set r=(1−z)/(1+z). In one l-cycle the tilted signs have correlation
+```
+ corr(d) = (r^d+r^(l−d))/(1+r^l),  1≤d<l.
+```
+Indeed, expand the cyclic row weight into factors 1+r x_i x_(i+1); without a mark only the empty and full cycles survive the fair sign average, and with two marked signs only the two joining arcs survive. This includes the doubled edge at l=2. Different vertex cycles have independent signs in the tilted row. The fixed finite rows under exact conditioning converge to the tilted rows by the same lattice local limit, including the internal shifts.
+
+Euclid's first-order term therefore has the all-motif coefficient
+```
+ B = −sum_(l in motif) 2 l (r−r^l) / ((1−r)(1+r^l)),
+```
+with the transposition length repeated t times. This is positive for a carrier tilted above its mean (z>1) and negative below its mean (z<1). Divide the conditional mean by the fair mean H0=n!/2^(n−1). At any carrier crossover it is
+```
+  1 + (B_- + R B_+) / [(1+R)n] + o(n^−1),
+  R = M_+/M_-.
+```
+In particular the sign switch in the *unmarked* population occurs at carrier odds R=B_-/|B_+|, not at even odds. Relative to the 50/50 carrier center the Hamilton zero is displaced by log(B_-/|B_+|)/g, before rounding to the parity lattice. For the first odd, first even, second odd and second even crossings these displacements are approximately −0.901895, +0.346981, −0.204566 and −1.735155 edits, respectively. This describes conditional expectations, not which integers occur as path counts.
 
 ## Exact replay
 
