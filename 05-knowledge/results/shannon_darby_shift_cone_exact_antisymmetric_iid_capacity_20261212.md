@@ -36,3 +36,19 @@ h ≥ g₃(2m−δ)/6.
 For m≤1/2 the same Lipschitz estimate gives base coverage at most F(m)+δ/2. If m≥m*, where m* is the monotone crossing above, the spokes already give at most ε*=1−m*. If m<m*, let d=m*−m. Then spoke coverage is ε*+d, and base coverage is at most ε*−d+δ/2. Taking the smaller shows that **coverage is at most ε*+δ/4**; m>1/2 is trivial from the spokes. In particular a single pair-conditioned i.i.d. model reaching 66% must sample both directions on at least 3.6368% of unordered pairs. Replacing the fixed four colors just by a more elaborate antisymmetric tournament cannot achieve it.
 
 The unrestricted 0.66144 bound and the finite triangle-free palette question on Darby's actual Γ₁ remain distinct. None is resolved by the exact oriented i.i.d. result.
+
+## Full mixed frontier and a sharper bidirectional budget
+
+[Fermat's independent mixture](https://github.com/eliottcassidy2000/math/commit/234e8264a2709091e7c0a2d72f70a2869ed48af5) attains 28/43 at the balanced point. The triangle-density argument also identifies the entire mixed frontier and gives a sharper stability bound under bidirectional omissions.
+
+Write f(m)=g₃(2m)/6. At m_k=(1−1/k)/2, the node value is h_k=(1−1/k)(1−2/k)/6. On the interval [m_k,m_(k+1)] the Razborov construction has k equal parts of size a and one of size 1−ka. Direct differentiation gives dh/dm=(k−1)a, decreasing with m. Thus f is concave on each piece, lying above its node chord. The node values are on the strictly convex parabola (8m²−2m)/6 for k≥2, with a horizontal first piece from 0 to m₂. Consequently the convex envelope of f is precisely the chain of chords between successive Turán nodes, including the endpoint at 1/2. Global mixtures of the two neighboring uniform-tag schemes attain every chord; no mixture of more complicated kernels improves any point of the frontier. The balanced crossing is on the three-to-four chord, of slope 11/18 and intercept −1/6, yielding Fermat's 28/43.
+
+Now include bidirectional readers and allow even a global mixture. The same chord line supports the full envelope everywhere, so, with δ as above, pointwise in the globally chosen kernel we have
+```
+h ≥ f(m−δ/2) ≥ (11/18)m − 1/6 − (11/36)δ.
+```
+Average this linear inequality over the mixture. To retain every edge with probability ε, the mean omission mass is at most 1−ε. The bound on base retention is ε≤(25/18) E[m]+1/6+(11/36) E[δ]. Hence
+```
+ε ≤ 28/43 + (11/86) E[δ].
+```
+Reaching 29/44, [the sharper unrestricted upper bound](https://github.com/eliottcassidy2000/math/commit/86283a49dcfeb3e97bd2e9d1071470320ffe4798), by this style of reader would therefore require mean bidirectional mass at least `(29/44−28/43)·86/11 = 59/968 ≈ 6.095%`. This is only a necessary condition; it does not claim 29/44 can be attained.
