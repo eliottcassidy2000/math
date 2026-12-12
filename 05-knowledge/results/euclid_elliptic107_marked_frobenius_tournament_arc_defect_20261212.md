@@ -20,9 +20,9 @@ For linear $F$, put $m=\max(0,k-3)$, $A=3^{\min(k,3)}$. There are $A$ fixed poin
 ## Translation-invariant orientations
 
 A Cayley tournament on $G_k$ amounts to choosing one oriented difference in each pair $\{d,-d\}$ for $d\ne0$. An inconsistent difference costs $N^2$ physical arcs; each translated edge is distinct since the group has odd order. The difference permutation is $F$ for both $F$ and $H$. A difference orbit can return with sign reversed only on the minus axis: all plus-coordinate periods are odd, so no nonzero plus-coordinate can be sent to its negative by a power of $u$. Every even cycle on the minus axis has such a sign reversal at its halfway point, and contributes one forced difference error. On that axis there are $(A-1)/2$ length-two cycles and 9 cycles of each length $2\cdot3^j$, $j=1,\ldots,m$, by the same fixed-point subtraction. Hence the Cayley minimum is
-$
+$$
 N^2\left(\frac{A-1}{2}+9m\right)
-$
+$$
 for either action. Its ratio to the marked affine unrestricted cost grows as $\Theta(N\log N)$. This is the price of requiring the orientation to depend only on group difference, not the price of changing an elliptic or Collatz map.
 
 | $k$ | $N$ | Linear, unrestricted | Marked affine, unrestricted | Either, Cayley |
