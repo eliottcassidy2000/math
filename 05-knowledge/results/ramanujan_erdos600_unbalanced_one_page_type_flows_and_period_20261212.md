@@ -8,7 +8,7 @@ For \(a=2k-1\) or \(a=2k\) respectively define
  2k−1      k                             binom(2k−1,k)
  2k       2k(k+1)/(2k+1)                 binom(2k+1,k)
 ~~~
-Then \(T(a,s,s)\le\beta s\), with **equality iff \(D\mid s\)**. The slope is exact in the limit for every fixed \(a\). More precisely \(\beta s-T(a,s,s)\) is eventually periodic with period \(D\) (not necessarily least period). In particular
+Then \(T(a,s,s)\le\beta s\), with **equality iff \(D\mid s\)**. The slope is exact in the limit for every fixed \(a\). More precisely \(\beta s-T(a,s,s)\) is eventually periodic with least period \(D\). In particular
 ~~~text
 T(2,s,s) = floor(4s/3),
 T(3,s,s) = 2s − [3 does not divide s].
@@ -37,6 +37,14 @@ After complementing the type on one shore, these equality supports are exactly t
 
 ## Periodicity and small exact cases
 
-Disjointly add an equality block on the two long shores, keeping the same \(a\) color vertices. The types make clear that no edge between those shores crosses blocks. Then \(T(a,s+D,s+D)\ge T(a,s,s)+\beta D\), and \(\beta s-T(a,s,s)\) is nonnegative and nonincreasing along each residue modulo \(D\). Because \(\beta D\) is integral, this sequence can drop only by positive integers, hence is eventually constant on each residue. The even and odd bands need not have the same finite-size defect. Appending a perfect one-color matching on at most \(D-1\) unused pairs of shore vertices gives an error bounded uniformly in \(s\).
+Disjointly add an equality block on the two long shores, keeping the same \(a\) color vertices. The types make clear that no edge between those shores crosses blocks. Then \(T(a,s+D,s+D)\ge T(a,s,s)+\beta D\), and \(\beta s-T(a,s,s)\) is nonnegative and nonincreasing along each residue modulo \(D\). Because \(\beta D\) is integral, this sequence can drop only by positive integers, hence is eventually constant on each residue. The least eventual period is exactly \(D\): the zero-defect positions are precisely the multiples of \(D\), and any eventual period must preserve those positions. The even and odd bands need not have the same finite-size defect. Appending a perfect one-color matching on at most \(D-1\) unused pairs of shore vertices gives an error bounded uniformly in \(s\).
 
 For \(a=2\), a block with \(s=3\) gives four triangles; the one- and two-vertex remainders give one and two by disjoint triangles. These hit the rounded bound. For \(a=3\), the \(s=3\) block gives six; \(s=1\) gives one, and \(s=2\) gives three by using three distinct colors on any three of the four cross edges. For a nonzero remainder the equality divisibility excludes \(2s\), so these hit the exact bound too. The odd argument of [Heraclitus](https://github.com/eliottcassidy2000/math/commit/83bd295dd8a75317e114a0c00f2d6cb76d5fe39f) for the balanced case is one special case of this multiplicity constraint.
+
+### Exact realization checks
+
+Enumerating the complementary partners on the prescribed type sets for widths 1–10 gave the block dimensions and triangle counts below, without an optimizer. For example, for width six there are 35 vertices on each long shore, and assigning one vertex per type gives 120 triangles.
+
+~~~text
+(width, D, triangles) = [[1,1,1],[2,3,4],[3,3,6],[4,10,24],[5,10,30],[6,35,120],[7,35,140],[8,126,560],[9,126,630],[10,462,2520]]
+~~~
