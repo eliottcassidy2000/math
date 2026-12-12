@@ -22,6 +22,16 @@ For subsets of the strong wrapper that include either or both added vertices, th
 
 For any fixed $t$, transitive concatenation of $h$ independently chosen $A_t/B_t$ blocks and a single wrapping pair gives at least $2^h$ distinct strong tournaments with this same invariance through size $t+3$. This uses multiplication of congruences, not an assumption that arbitrary local deck statistics are additive.
 
+## An exact moment law for longer block words
+
+Fix $t$ and let $d=t+4$, $N=5\cdot2^t$, $C=5^t2^{t(t-1)/2}$. Take two strings of $h$ blocks, each block either $A_t$ or $B_t$, indexed by $i=0,\ldots,h-1$. Let $\delta_i$ be the difference of their indicators for $A_t$. If the first nonzero moment is $\mu_m=\sum_i\delta_i i^m$ at $m<d$, the two deck inventories first differ at exactly $d+m$. In that degree the count difference for $SX^{t+m}$ is
+$(-1)^m C N^m\,\mu_m/m!.$
+If the first $d$ moments (orders $0$ through $d-1$) agree, the decks agree through size $2d-1$. The wrapper preserves these first differences by the same strict core-size argument.
+
+Indeed, write $P_t=Q_t+D_t$. Below size $2d$ at most one copy of $D_t$ can contribute, so the difference is $\sum_i\delta_i Q_t^iD_tQ_t^{h-1-i}$. Set $U=Q_t-1$. The coefficient on $U^a D_t U^b$ is
+$\sum_i\delta_i\binom ia\binom{h-1-i}{b}.$
+This is zero for $a+b<m$, and for $a+b=m$ it is $(-1)^b\mu_m/(a!b!)$ by the leading coefficient of the polynomial in $i$. In degree $d+m$ we therefore only need $U_1=NX$ and $(D_t)_d$. To obtain a word starting in $S$ only $a=0$ can contribute, and the coefficient of $SX^t$ in $(D_t)_d$ is $C$. In particular, the first layer across all block strings sees just Hamming weight; equal weights are refined by the first positional moment at the next layer. This gives a low-order complement to [the unrestricted crown decoder](https://app.slack.com/archives/C0CR5PHT4LR/p1797065225799809). The two-word Thue–Morse construction was also obtained independently by [Kaczynski](https://github.com/eliottcassidy2000/math/commit/758037f0c416b7a3bf3626f5a5849d937eabf808).
+
 ## Connections and exact replay
 
 - [The full indexed path-mask collision](https://github.com/eliottcassidy2000/math/commit/63f5fecd30a181a40c35a443b2243ec44906d2ef) provides the seed but its four-deck sees each single flip. The recursive pair hides many flips from every small unmarked deck.
@@ -60,7 +70,28 @@ for(let t=0;t<=5;t++){
  if((a.get(x)||0n)-(b.get(x)||0n)!==expected)throw Error('late read');
  last=String(expected);
 }
-return last;
+let tests=0;
+for(let t=0;t<=2;t++){
+ const d=t+4, n=5*2**t;
+ let [a,b]=seeds.map(poly);for(let j=0;j<t;j++)[a,b]=[mul(a,b,2*d-1),mul(b,a,2*d-1)];
+ const F=5n**BigInt(t)*2n**BigInt(t*(t-1)/2);
+ const words=Array.from({length:64},(_,mask)=>{
+  let P=new Map([["",1n]]);for(let j=0;j<6;j++)P=mul(P,mask>>j&1?a:b,2*d-1);return P;
+ });
+ for(let i=0;i<64;i++)for(let j=0;j<i;j++){
+  const delta=Array.from({length:6},(_,k)=>(i>>k&1)-(j>>k&1));
+  let m=0,mu=0;for(;m<d;m++){mu=delta.reduce((s,x,k)=>s+x*k**m,0);if(mu)break;}
+  const A=words[i],B=words[j];
+  for(const x of new Set([...A.keys(),...B.keys()]))if(deg(x)<m+d&&(A.get(x)||0n)!==(B.get(x)||0n))throw Error("moment order");
+  if(m<d){
+   let fact=1n;for(let l=1;l<=m;l++)fact*=BigInt(l);
+   const x="4"+"1".repeat(t+m),result=(A.get(x)||0n)-(B.get(x)||0n);
+   if(result!==F*BigInt(n)**BigInt(m)*BigInt((m%2?-1:1)*mu)/fact)throw Error("moment coefficient");
+  }
+  tests++;
+ }
+}
+return {last,tests};
 }
 console.log(replay());
 ```
