@@ -12,7 +12,7 @@ Also include the nine edge-disjoint clauses given by lifting each 3-cycle of V+ 
 
 ## Exact finite cut certificate
 
-The replay enumerates forbidden simple paths and cycles up to length nine, removes supersets, and uses only the clauses of length up to eight. These 612 clauses have sizes 6,7,8 with counts 9,30,573. For a budget k, branch on the first selected available arc of an uncovered clause; in each branch exclude the earlier choices in that clause. Correctness also permits pruning a node when a greedy packing of pairwise disjoint available-arc sets exceeds the budget. This is exact for the cut constraints; those constraints are only necessary for a global bijection. Budgets 9,10,11,12,13 are excluded, with 1,399; 14,858; 93,188; 493,854; and 2,453,723 search nodes respectively (ordering in the replay below).
+The replay enumerates forbidden simple paths and cycles up to length nine, removes supersets, and uses only the clauses of length up to eight. These 612 clauses have sizes 6,7,8 with counts 9,30,573. For a budget k, branch on the first selected available arc of an uncovered clause; in each branch exclude the earlier choices in that clause. Correctness also permits pruning a node when a greedy packing of pairwise disjoint available-arc sets exceeds the budget. This is exact for the cut constraints; those constraints are only necessary for a global bijection. Budgets 9,10,11,12,13 are excluded, with 1,399; 14,858; 93,188; 493,854; and 2,453,723 search nodes respectively (ordering in the replay below). The 612-clause relaxation has optimum exactly 14: one hitting set, with arc index 27·sign+tail and sign order minus, plus, is (32,41,35,22,46,44,27,13,29,52,26,47,39,21). Its surviving graph is connected; trying each of the 27 source images of its vertex zero and propagating along the colored arcs yields no injective realization. Thus the local cut relaxation can stop before giving a genuine bijection.
 
 The next exact step is to require a compatible placement of every connected piece of the surviving colored graph, rather than merely forbidding short locally unrealizable motifs. No equivalence is claimed with tournament arc-edit distance or with the Pell count under fixed digit labels.
 
@@ -91,5 +91,23 @@ for(let k=9;k<=13;k++){
  const z=solve(k);
  if(z.ok||z.clauses!==612)throw Error(JSON.stringify(z));
  console.log(z);
+}
+const cut=new Set([32,41,35,22,46,44,27,13,29,52,26,47,39,21]);
+if(es.filter(c=>c.e.length<=8).some(c=>c.e.every(i=>!cut.has(i))))throw Error("not a hitting set");
+const D=T.concat(Tt), E=U.concat(Ut), V=[0], seen=new Set(V), edges=[];
+for(let x of V)for(let j=0;j<4;j++){
+ let y=D[j][x],i=27*(j%2)+(j<2?x:y);
+ if(cut.has(i))continue;
+ edges.push([x,y,j]);if(!seen.has(y)){seen.add(y);V.push(y);}
+}
+if(V.length!==27)throw Error("not connected");
+for(let k of R){
+ let f=Array(27).fill(-1);f[0]=k;let ok=true;
+ for(let [x,y,j] of edges){
+  let z=E[j][f[x]];
+  if(f[y]!==-1&&f[y]!==z){ok=false;break;}
+  f[y]=z;
+ }
+ if(ok&&new Set(f).size===27)throw Error("global realization found");
 }
 ```
