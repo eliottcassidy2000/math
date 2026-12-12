@@ -68,10 +68,11 @@ for(const a of rows)for(const b of rows){
   if(a.I.length===2&&b.I.length===2&&(d===0)!==(a.q===b.q))
     throw Error("pair carry");
 }
+const squares=new Set(Array.from({length:11},(_,j)=>mod((j+1)**2)));
 for(let i=0;i<23;i++){
-  const want=i===0?661:Z.includes(i)?314:346;
+  const want=i===0?661:squares.has(i)?314:346;
   if(count[i]!==want) throw Error("centroid census");
 }
 ```
 
-Archive lenses: [the old signed 89/11 integral frame](./absolute_golden_11_89_square_frame_trace_jets_20261209.md) distinguishes an exact lift from two local returns; [the hexagon move in the square-sum graph](./absolute_pisano_ramified_phase_20261209/README.md) is another finite setting with a lost mixed carry; [the four-element cubic quotient](./decimal_998001_cube_carry_graph_20261209/README.md) distinguishes literal multiplication from its projected addresses. Here the decoded chart is canonically marked, but its multiplicatively compatible rephasing leaves all except one of those original representatives. Neither chart alone supplies an absolute shtuka or an ordinal edge coloring.
+Archive lenses: [the old signed 89/11 integral frame](./absolute_golden_11_89_square_frame_trace_jets_20261209.md) distinguishes an exact lift from two local returns; [the ramified Pisano seam](./absolute_pisano_ramified_phase_20261209/README.md) is another finite setting with a lost mixed carry; [the cubic decimal carry](./decimal_998001_cube_carry_graph_20261209/README.md) distinguishes literal multiplication from its projected addresses. Here the decoded chart is canonically marked, but its multiplicatively compatible rephasing leaves all except one of those original representatives. Neither chart alone supplies an absolute shtuka or an ordinal edge coloring.
