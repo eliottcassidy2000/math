@@ -1,6 +1,6 @@
 # A closed census for all marked deck planes
 
-The [ruling census](https://github.com/eliottcassidy2000/math/blob/144ea6b0ad356d637261edc81b0f250aead2faa6/05-knowledge/results/hadamard_doubled_triangle_two_elliptic_ruling_census_20261212.md) gives the only inputs needed to count every p-primary Smith type for connected marked elementary deck planes of the doubled triangle at p>=5. In particular the count now does not enumerate the roughly p^4 projective lines.
+The [ruling census](https://github.com/eliottcassidy2000/math/blob/77c934fc28e404b4b63fe7fc7444dc238e1b1688/05-knowledge/results/hadamard_doubled_triangle_two_elliptic_ruling_census_20261212.md) gives the only inputs needed to count every p-primary Smith type for connected marked elementary deck planes of the doubled triangle at p>=5. In particular the count now does not enumerate the roughly p^4 projective lines.
 
 Give a point of the quadric color i=0,1,2 according to its local order 4,6,8. Let n_i be the point counts. Define H to count all directions of order at least 6, and D to count all directions of order 8. Then
 ```
@@ -8,7 +8,7 @@ Give a point of the quadric color i=0,1,2 according to its local order 4,6,8. Le
 ```
 The quadric count is (p+1)^2 in the split case, p²+1 otherwise. For p>=7 the projective gate formula is `H=p+1-3 chi(-1) a1-3 chi(-1)(1+chi(-3))` using the elliptic trace in the linked proof; at p=5 use H=0. The last count D is 0 or 48 by the cubic/square gate.
 
-In the split case record a ruling profile as (c,h,d,b): c lines **in one ruling** having h order-at-least-6 points, d of them order 8, and group generator count b. The two rulings have the same profiles by a signed-coordinate reflection. The first note gives these profiles from two elliptic traces and the one local line test when D=48. At a nonsplit prime the profile list is empty.
+In the split case record a ruling profile as (c,h,d,b): c lines **in one ruling** having h order-at-least-6 points, d of them order 8, and group generator count b. The two rulings have the same profiles by a signed-coordinate reflection. The first note gives these profiles from two elliptic traces and the two ruling lines through one marked point when D=48. At a nonsplit prime the profile list is empty.
 
 Here are all multiplicities and valuations. In each row turn (b,e) into multiplicities of (p,p²) by (2b-e,e-b), and combine equal pairs.
 
