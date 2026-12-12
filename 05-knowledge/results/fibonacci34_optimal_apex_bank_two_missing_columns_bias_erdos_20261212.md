@@ -33,6 +33,26 @@ The negative cases complement the profile. The first branch is exactly the singl
 
 For a concrete maximum-bias bank, the replay exhibits a Menon difference set with parameters (36,15,6) in Z₆×Z₆. Make a signed table with a minus on its differences and a plus elsewhere. The uniform row and column sums are 6 and the pair overlaps give exact orthogonality. This is the group-table construction for regular Hadamard matrices described in [Circulant Hadamard matrices, old and new, Proposition 7.9](https://hexagonmath.org/pdf/2612.00493v1#page=32); the listed set is checked directly. Delete two columns, or normalize one column and delete that and one other to get the balanced branch. The signed table preserves a prescribed quadratic reader, not the output distribution of a fair seam, and it gives neither the Chan–Pak conjecture nor an absolute shtuka.
 
+## Addendum: one Hamilton mean versus the full recursive signature
+
+Write P_k(T) for the number of ordered covers of all old vertices by k nonempty directed paths, with P_0=1 only for the empty tournament and out-of-range entries zero. A simultaneous shift in all contact marginals does not affect the mean of **any** P_k. Exactly, if the signed first moments are a common μ and all mixed second moments vanish, adding one apex gives
+
+    E P_k(new) = k P_(k−1)(old) + k P_k(old) + (k/4) P_(k+1)(old).
+
+This follows by deleting the apex in the cover. When it was isolated, restore it in one of k slots. When at a path end, either end of each path can receive it, and the two end probabilities sum to one by common marginals. When internal, deletion creates two consecutive ordered paths; there are k slots to join and the appropriate pair has probability 1/4. Thus both of the biased 36-mask banks reproduce the full recursive mean interface, not just one Hamilton mean. Independent stage banks preserve that result under repeated additions by conditioning at each step. These assertions are about expectations, not individual named attachments.
+
+For a **single transitive wing**, fair mean of just P_1 may admit a much smaller bank. To see what the other counts demand, assume the bank is closed under complement (so first moments are zero), and let L_d=Σ_i E[s_i s_(i+d)] along the spine. Then reproducing **all** the fair P_k means is equivalent to the following exact half-size list:
+
+    Σ_(d=1)^(n−1) binom(d−1,2j) L_d = 0    (0≤j≤floor((n−2)/2)).
+
+To derive it, fix two endpoint positions i<j at separation d for the two old paths that would be joined through the apex. If exactly q other path labels are available, the outside-gap vertices have q+1 assignments each. The d−1 inside-gap vertices have q assignments in the order where the first marked path ends at i and the second begins at j, or q+2 in the reverse endpoint order. Within each class the order of the path is forced by transitivity. Inclusion–exclusion to make the k−1 other paths nonempty, and the k choices of adjacent marked path slots, express the correction as a nonzero constant times
+
+    Σ_(q=0)^(k−1) (−1)^(k−1−q) binom(k−1,q) F(q+1),
+
+where F(z)=Σ_d L_d z^(n−d−1)((z−1)^(d−1)+(z+1)^(d−1)). Triangular inversion over k=1,…,n−1 says F vanishes at z=1,…,n−1. It has degree at most n−2, so F is zero. Expanding around z gives exactly the even binomial moments above.
+
+The very first condition j=0 already separates this signature from [Hardy's four-mask transitive-wing Hamilton reader](hardy_four_masks_fixed_transitive_apex_and_universal_mod4_obstruction_20261212.md). For a complement-paired bank of four rows, the two row sums s,t must satisfy s²+t²=2n, because Σ_d L_d=(E[(Σ_i s_i)²]−n)/2. At **n=55** this is impossible: s²+t²=110 would force 11 to divide both s and t (−1 is not a square mod 11), contradicting 11²∤110. So **no complement-paired four-mask bank on the 55-spine** can give the full recursive mean, despite one giving the Hamilton mean. At n=34 the first condition instead allows exactly absolute row sums {2,8}; the higher distance tests still apply. This is a constraint on a specified mark class, not a lower bound for four arbitrary masks without complement pairing.
+
 ## Exact replay
 
 ```js
