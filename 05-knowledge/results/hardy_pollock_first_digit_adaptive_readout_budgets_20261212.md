@@ -9,6 +9,8 @@
 | 1 | 0 | 15 | **8** |
 | 1 | 1 | 18 | **10** |
 
+[Euclid independently obtained the same four adaptive minima](https://github.com/eliottcassidy2000/math/blob/76b469ceab01935363ed37df9b5fb61dff0739a8/05-knowledge/results/euclid_pollock_first_digit_adaptive_readout_20261212.md) and replayed a concrete combined-fault tree. The opening-mark audit below is a separate consequence of the minimax calculation.
+
 A probe may not be repeated on a branch, including if its reply was erased. The decoder identifies an unknown chart within the existing 24 first-digit survivor sets only. It does not construct a higher lift, use a new Pollock mark, or change the two-read equations.
 
 ## State and exhaustive lower bound
@@ -22,7 +24,7 @@ With an erasure keep A and B and spend one erasure; every branch consumes the ch
 
 Use a safe volume prune. If E≤T, force exactly E predetermined erased time slots and pad early stopping to T queries. There are at most 2^(T−E) binary transcripts. A chart in A needs T−E+1 disjoint transcripts in the one-lie model (no lie, or choose which binary reply lies); a chart in B needs one. Thus (T−E+1)|A|+|B|≤2^(T−E) is necessary, or |A|≤2^(T−E) when lies are forbidden. Distinct lie slots give distinct transcripts even with adaptivity, by their first differing reply. If T≤E and multiple charts remain, erase every probe. This bound is also safe in child branches. At the root it already gives 5, 6, 8 and 9 as lower bounds; the fourth budget is the only one needing the full search to rule out the volume limit. The replay below rejects depth 9 with one lie plus one erasure and constructs depth 10; it visits 60,370 unpruned distinct states in the depth-9 rejection.
 
-At the minimum horizon, all 18 marks can open in the no-lie cases and in the combined lie-plus-erasure case. With one lie alone, the allowable opening set is exactly 4,5,7,8,28,29,34,35,55,56,58,59 in Euclid's field labels. Mark 4 opens in every fault model. This opening-set statement also follows by fixing the first probe in the same recursion.
+At the minimum horizon, all 18 marks can open in the no-lie cases and in the combined lie-plus-erasure case. With one lie alone, the allowable opening set is exactly 4,5,7,8,28,29,34,35,55,56,58,59 in Euclid's field labels. Mark 4 opens in every fault model. The one-lie exclusion has a short explanation: after the larger first-answer bucket of size a, the branch has a clean charts and 24−a charts already one lie away. With seven more probes its volume is 8a+24−a=24+7a, which must be at most 128. Thus a≤14: the six 16–8 columns are impossible, while the twelve 14–10 columns all succeed by the fixed-opening recursion. In the other three fault models the same recursion accepts all openings.
 
 ## Exact replay
 
