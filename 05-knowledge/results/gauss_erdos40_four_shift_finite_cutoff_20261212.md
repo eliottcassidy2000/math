@@ -19,3 +19,38 @@ Each extreme ray is the nullspace, with the correct sign, of three linearly inde
 Choose \(4-r\) linearly independent extreme rays. Their primitive generators span the cone's linear hull. For every inequality that was strict at \(s\), at least one chosen generator evaluates strictly, and no generator has the wrong sign. The sum of the chosen generators therefore has the original signs, in particular is an increasing positive bank with *exactly* the required zero mask. If \(r\ge1\) it has maximum at most \(32(4-r)\le96\); if \(r=0\), use \(1,3,9,27\), whose coefficient-box zero mask is trivial by the balanced ternary argument.
 
 **What a replay can certify.** Enumerate connected Sidon tiles by adding points at \(\pm s_i\) to an existing point, translating back to least point zero, and rejecting repeated positive differences; stop at five points. Group by bank support and tile size. On each ray spanned by a support only its smallest tile size is needed to build the outer hull. If one can choose a mutually compatible witness for every extreme point, convexity follows and there is no need to enumerate clique hulls. If not, the full finite compatible-clique union is necessary to decide the bank. No search failure by itself certifies nonconvexity.
+
+## Compressed cutoff: 34, and the minimality result
+
+The exact integer scan below compresses the proved cutoff of 96 to 34. It finds 2,340 distinct zero masks. For each it retains a least maximum shift, and the largest of these minima is 34 (example representative `[4,6,7,34]`). The scan splits normalized box relations into those with zero last coefficient and those that determine a unique candidate last shift. For a fixed first triple, all remaining last shifts away from those candidates give the same mask, so only their first is retained. It exhausts the cutoff without building any tiles. This independently reproduces the number of relation types in [Kaczynski’s convexity certificate](https://github.com/eliottcassidy2000/math/commit/568adce624303651d9bbbf60c5199ec8fe8e7e7a). That concurrent certificate supplies a compatible bank for each type, so [five shifts are the exact threshold for nonconvexity](https://github.com/eliottcassidy2000/math/commit/e8a9cab17315c7f7ac3549a94bb9c9242a3631bd).
+
+```javascript
+function masks(B=96){
+const C=[],D=[]
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a)
+for(let w=0;w<=2;w++)for(let z=-2;z<=2;z++)for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){
+ if(gcd(gcd(x,y),gcd(z,w))!==1)continue;
+ if(!w&&(z||y||x)<1)continue;
+ (w?D:C).push([x,y,z,w])
+}
+let out=new Map;
+for(let a=1;a<=B-3;a++)for(let b=a+1;b<=B-2;b++)for(let c=b+1;c<=B-1;c++){
+ let lo=C.map(([x,y,z],i)=>x*a+y*b+z*c===0?i:-1).filter(x=>x>=0).join(",");
+ let K=Array(B+1);
+ for(let j=0;j<D.length;j++){
+   let [x,y,z,w]=D[j],M=-(x*a+y*b+z*c);
+   if(M<=w*c||M>w*B||M%w)continue;
+   let t=M/w;(K[t]??=[]).push(j)
+ }
+ let generic=false;
+ for(let d=c+1;d<=B;d++){
+   if(!K[d]&&generic)continue;
+   if(!K[d])generic=true;
+   let tag=lo+";"+(K[d]?.join(",")??""),prev=out.get(tag);
+   if(!prev||d<prev[3])out.set(tag,[a,b,c,d]);
+ }
+}
+return [...out.values()].sort((p,q)=>p[3]-q[3]||p[2]-q[2]||p[1]-q[1]||p[0]-q[0])
+}
+let reps=masks();console.log({cnt:reps.length,largest:reps.at(-1),small:reps.filter(x=>x[3]<=16).length});
+```
