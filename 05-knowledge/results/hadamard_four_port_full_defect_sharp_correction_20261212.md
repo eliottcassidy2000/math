@@ -41,3 +41,7 @@ For an even-size list on J, its maximum dot product with a balanced sign vector 
 Finally choose a uniformly random sign assignment on K with signed total one. Its mean vector on K is 1/k₃. Thus E[T₁₃]=x₁ᵀ S(1_K/k₃)=O(√n) by ||S||=√n. Choose a realization no larger than its expectation. The T₂₃ coefficient in this D₀ is zero, so it adds no constraint. These choices are an actual regular extension. Using Σ k_i²=n²/3+O(1) in the flux formula yields the claimed negative correction.
 
 The mechanism is a genuine interaction of the two fans with the old arcs. Keeping only the integer-rounded old Gram block cannot see it, even for populations balanced up to a bounded number of rows.
+
+## General fixed fan size
+
+[The subsequent seminar extension](https://github.com/eliottcassidy2000/math/commit/3ce0d6d765d9ae155a56cc5675f126d317530cc0) uses the same gain for every fixed even t≥4. This isolates the true threshold: the bilinear skew interaction needs two distinct balanced fan directions. At t=2 the balanced fan space is only one-dimensional, so the interaction vanishes identically. At t=4 the displayed three-coordinate formula additionally identifies the signed flux that can be optimized at each finite core.
