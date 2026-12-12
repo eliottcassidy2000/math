@@ -12,7 +12,7 @@ This exponent is optimal for every fixed cut pattern on [0,1] when the common to
 
 ## Normalize the sign probe by its own coefficients
 
-The [signed block primitive](https://github.com/eliottcassidy2000/math/commit/ca7253029b208a94ecef4cb01dfa41b990807899) F has L≤q−2 sign changes. Put one positive zero z_j in each sign-transition gap, strictly between 0 and 1, and use the first L+1 measured moment kernels, with integer exponents a_i=s_(i+1)−2 for i=0,…,L. The probe is the evaluation determinant at z₁,…,z_L,t divided by the Vandermonde of just the z nodes. Its sign agrees with F after one overall choice: the full determinant divided by the full Vandermonde is a Schur polynomial positive at positive arguments. We use the classical bialternant and semistandard tableau formulas (e.g. [Grinberg, section 7.4](https://www.cip.ifi.lmu.de/~grinberg/algebra/umn2019.pdf)).
+The [signed block primitive](https://github.com/eliottcassidy2000/math/commit/ca7253029b208a94ecef4cb01dfa41b990807899) F has L≤q−2 sign changes. Put one positive zero z_j in each sign-transition gap, strictly between 0 and 1, and use the first L+1 measured moment kernels, with integer exponents a_i=s_(i+1)−2 for i=0,…,L. The probe is the evaluation determinant at z₁,…,z_L,t divided by the Vandermonde of just the z nodes. Its sign agrees with F after one overall choice: the full determinant divided by the full Vandermonde is a Schur polynomial positive at positive arguments. We use the classical bialternant and semistandard tableau formulas (e.g. [Grinberg’s notes on symmetric polynomials](https://www.cip.ifi.lmu.de/~grinberg/algebra/umn2019.pdf)).
 
 At zero the Schur factor alone may vanish. Instead bound it relative to the norm of the probe's coefficients:
 
