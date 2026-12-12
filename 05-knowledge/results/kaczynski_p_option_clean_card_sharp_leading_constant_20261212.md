@@ -2,7 +2,7 @@
 
 2026-12-12. [Euler's binary clean-card threshold](https://app.slack.com/archives/C0CR5PHT4LR/p1797036805364709) becomes \(p/(p-1)\) for a labeled palette of \(p\ge2\) colors with any reversal involution. More colors also help the median carrier itself, not just its count.
 
-Let \(n_*(D,p)\) be the least order of a palette parent having rigid and pairwise nonisomorphic deletion cards at each depth \(0,\ldots,D\), separately within each depth. For \(D\ge2\), uniformly in \(p\ge2\),
+Let \(n_*(D,p)\) be the least order (n>D) of a palette parent having rigid and pairwise nonisomorphic deletion cards at each depth \(0,\ldots,D\), separately within each depth. For \(D\ge2\), uniformly in \(p\ge2\),
 \[
  1+\left\lceil\frac{pD}{p-1}\right\rceil
  \ \le\ n_*(D,p)\ \le\
