@@ -17,3 +17,29 @@ It follows that translates by one coset of the kernel of B(−,w) on H are pairw
 By the [translation two-plane escape theorem](https://github.com/eliottcassidy2000/math/blob/cca39ca44397e36d925e8a977cedfc72ca4c32d1/05-knowledge/results/littlewood_erdos600_binary_translation_two_plane_escape_20261212.md), every connected binary cover fixed modulo gauge by a two-dimensional translation subgroup has at least one eligible gap. A gauge change flips all six route bits of a gap by the same endpoint bit, so it preserves eligibility. The packing lemma now gives **three simultaneous full matchings**, hence **N/27 new edges with old witnesses**, uniformly on that family. If an eligible direction passes the all-orbit condition, it gives nine matchings and N/9 old-witness edges. For example in an anisotropic two-plane the condition just asks that the gap direction lie outside H, since H has no nonzero singular vector.
 
 The same family of matchings lifts through any binary quotient of a permutation cover: use one of the old quotient routes to lift each matched offset. Counts upstairs stay between one and two, and the base compatibility tests do not change. The argument requires a starting eligible gap and does not prove escape for arbitrary one-translation covers, arbitrary binary covers or S₃ monodromy. It gives no bound on additions with zero old witnesses.
+
+## Nine matchings on every anisotropic two-plane
+
+For a fixed plane there are thirty possible gap directions. The counts that permit the full orbit, grouped by the norm inventory of the translation plane (including zero), are:
+```
+plane norm inventory       (5,2,2)   (3,6,0)   (3,0,6)   (1,4,4)
+number of such planes          45       20        20        45
+whole-orbit directions          4        9         9        26
+```
+The counts follow directly by testing B and H membership for the thirty directions on the four reflection representatives in the existing two-plane replay. Enumerating all subsets of each nine-gap orbit gives independent check of the table.
+
+For the anisotropic type (1,4,4), we can force an eligible gap among its 26 whole-orbit directions. Restrict the binary two-plane replay to those directions only and keep the same linear equations, gauge tree and allowed local patterns. An anisotropic representative is H={0,4,8,9,13,17,18,22,26} in the replay's base-3 indexing. The restricted solver visits **37,082** propagation nodes, rejects 8,552 by inconsistency, and has exactly the zero class as a leaf. Thus if everything outside H were ineligible, the lift would be disconnected; every connected double cover in this type actually admits **N/9** simultaneous old-witness additions.
+
+To replay this refinement, replace the final loop (starting with “const expected”) of the linked two-plane proof by:
+```js
+const r=g.reps[3];
+if(r.norm.join()!=="1,4,4")throw Error("anisotropic representative");
+const ins=instance(g,r.H);
+ins.rows=ins.rows.filter(z=>!r.H.includes(z.w));
+const a=solve(ins,100000);
+if(new Set(ins.rows.map(z=>z.w)).size!==26 ||
+   a.nodes!==37082 || a.dead!==8552 || a.zeros!==1 ||
+   a.sol || a.capReached)throw Error("restricted anisotropic check");
+console.log(a);
+```
+No full-orbit escape theorem is asserted for the other three plane types; their unconditional guarantee here remains N/27.
