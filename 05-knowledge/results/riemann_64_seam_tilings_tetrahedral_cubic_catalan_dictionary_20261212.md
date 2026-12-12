@@ -141,7 +141,7 @@ That is a different equation from the single positive Catalan jump.
 On F₃³ orient two vertices by the first coordinate where they
 differ, using the cyclic triangle at each coordinate. This
 lexicographic tournament has 27 vertices, distinct from the
-[nonabelian Heisenberg carrier](https://github.com/eliottcassidy2000/math/commit/7ee53866d26b08e6868293181511f58eeed93137).
+[nonabelian Heisenberg carrier](https://github.com/eliottcassidy2000/math/commit/8e2818c5af6c677a807c2a09e1feb28304f93a1f).
 Its weighted adjacency is a recursively marked cubic carrier.
 If M₁ is the cyclic triple matrix above, M_k obeys
 ```text
@@ -159,7 +159,10 @@ with their indicated scalar shifts. That accounts for
 multiplying the weights by 9 multiplies the discriminant
 by 9⁶ (and a scalar shift has no effect). This is the
 actual 27-vertex lift; the coefficient 27 by itself would
-not select this tournament or any other one.
+not select this tournament or any other one. The complementary
+[Paley-27 calculation](https://github.com/eliottcassidy2000/math/commit/0b35606309746a673dfe2e7fc6d49328a8613625)
+keeps a different trace-fiber quotient and gives a different cubic
+weight comparison; order 27 alone does not distinguish the charts.
 
 ## Replay of the cube claims
 
