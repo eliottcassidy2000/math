@@ -74,6 +74,8 @@ for(let k=0;k<=5;k++){
 
 ## Mixed triangle–tetrahedron shells
 
+In parallel, [Parmenides obtained the order extension for arbitrary common outer tournaments](https://app.slack.com/archives/C0CR5PHT4LR/p1797035850435459). The triangle–tetrahedron form below also records the transfer of both polynomial channels at each shell.
+
 The same pair exists at every order n≥16, not just even n: use a single tetrahedral step if the order is odd. Use the strong four-vertex template obtained from the directed cycle H→B→C→D→H by adding H→C and B→D, then substitute the entire old board for H. Either template can be used at any depth. The deck argument is unchanged. For the out-Laplacian the new diagonal shift inside H is sI where s is the number of new guards beaten by H, and the invariant constant-on-H subspace and quotient argument replace z−1 by z−s. Strong connectivity follows from the template, and the nonzero seven-deck gap persists.
 
 In fact for any word in the two types of shell, the first skew trace gap is exactly 20480(n−14) at power 10, independent of the shell word. The first adjacency gap still equals −36 at power 9. Here is the leading-term transfer proving it. For any shell with g singleton guards, let D(t) be their skew pencil, v∈{−1,+1}^g the old-to-new signs and w their all-ones vector. The same Schur formula gives
