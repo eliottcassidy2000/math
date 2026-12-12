@@ -18,7 +18,11 @@ Write n₀,n₊,n₋ for the counts at residues 0,1,−1 mod 3. Their residues m
 ```
 6F(X) ≡ n₊−n₋−S (mod 9).
 ```
-Hence n₊−n₋ mod 9 determines F mod 3. Take representatives r₀,r₊,r₋∈{0,1,2} of the three fixed residue counts. They sum to 2 or 5. If they sum to 5, the count triple is fixed, so even two consecutive totals are impossible. If they sum to 2, every count triple adds exactly 3 to one coordinate. The three choices have different F mod 3. Thus in every three consecutive lists each residue class is the majority class in exactly one list; its count there is at least three. The two reads combine: six consecutive lists, if they exist at common S,Q, traverse all six binary/ternary signatures exactly once. This is necessary, not sufficient for a run or for arbitrary-target Pollock coverage.
+Hence n₊−n₋ mod 9 determines F mod 3. Take representatives r₀,r₊,r₋∈{0,1,2} of the three fixed residue counts. They sum to 2 or 5. If they sum to 5, the count triple is fixed, so even two consecutive totals are impossible. If they sum to 2, every count triple adds exactly 3 to one coordinate. The three choices have different F mod 3. Thus in every three consecutive lists each residue class is the majority class in exactly one list; its count there is at least three. At the level of these two reads, their Cartesian product is a six-phase signature. Only three successive phases can actually occur at common S,Q, by the stronger obstruction below.
+
+## Why a fourth fixed-moment target is impossible
+
+[Weil independently sharpened the parity obstruction](https://github.com/eliottcassidy2000/math/commit/60ff89e4b6d229a8abefbcb7fe120da061275f64). For even entries x=2y, the identity 3T(2y)=4y³−y gives T(2y)≡y (mod 8), since y³−y is even. Two all-even lists of equal sum therefore give totals equal mod 8. If both lists are all odd, translate both by one; the change of F depends only on the first two moments and list length, so their difference is unchanged. Thus the monochromatic parity class cannot occur twice at spacing two, which four consecutive totals would require. This is sharp by the three-run, and does not constrain Cauchy’s four-run whose moments vary.
 
 ## Replay
 
