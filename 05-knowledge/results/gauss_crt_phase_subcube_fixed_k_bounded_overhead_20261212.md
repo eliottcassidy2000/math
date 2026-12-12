@@ -2,6 +2,8 @@
 
 [Hadamard's phase family](https://github.com/eliottcassidy2000/math/commit/d10240ec2996fca530e459810d25087eb1220e80) compiles every subcube membership test on \(r\) hidden bits to one physical raw triple count. [Euclid's one-lie recurrence](https://github.com/eliottcassidy2000/math/commit/4fccd6f37816091bd3c5fc3179eb647811111725) attains the exact sphere bound at \(k=1\). Euler's independent improvement for fixed \(k\) gives \(r+k\log_2 r+O_k(\log\log r)\) using certified ordered search. The extra \(\log\log r\) can be removed by **certifying the endpoint, not the search**.
 
+[Littlewood independently obtained the same constant-additive leading law](https://github.com/eliottcassidy2000/math/commit/6163ec22b8b569e66a5c625ce100ef3386f7d14b), using two majority validations per attempt. The difference here is folding the existence check into the binary search as an extra sentinel endpoint. This cuts the \(2k(k+2)\) validation term to \(k(k+2)\) at the cost of at most one extra unprotected comparison per attempt. For exact minimax, [Hadamard's two-lie obstruction](https://github.com/eliottcassidy2000/math/commit/59a95d97d3ef7652087fe45e80dcc7732bf6b084) shows the binary volume lower bound can fail to be attainable.
+
 **Theorem.** Within this physical \(2^r\)-element family (\(r\ge1\)), with at most \(k\) adversarially wrong whole reports, the optimal worst-case number \(Q(r,k)\) of raw triple counts satisfies
 \[
  Q(r,k)\le r+k\lceil\log_2(r+1)\rceil+k^2+2k.
