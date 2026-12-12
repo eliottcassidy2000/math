@@ -52,6 +52,22 @@ All obstructions are inherited by any larger word containing the bracket. The im
 
 Dilating the explicit integer brackets by a primorial does make their unions admissible: all odd primes up to the number of union sites see just one class, and larger primes cannot be filled. However that cost is genuinely large for these particular compact templates. For odd latency r the displayed single-mark variant contains r−1 successive half-gaps 3. Any odd prime p≤r other than 3 must divide a jointly admissible dilation factor, since the r progression points otherwise exhaust the p-wheel. Conversely dilation by the product through r+O(1) is enough, so the log of its minimum dilation is asymptotic to r along these odd latencies by the prime number theorem. The even examples similarly have log dilation between (1/2+o(1))r and (1+o(1))r. This is a height cost for this explicit family, not a bound on other signed chambers or the unrestricted near-linear packing constructions.
 
+### All seven distinct delayed words occur among actual consecutive primes
+
+The local arithmetic classification can be realized on both sides, though not in a single common translated placement. Here are actual consecutive prime blocks for every distinct delayed half-gap word in the four unordered pairs; each row lists inclusive endpoints.
+
+| Half-gap word | Prime interval |
+|---|---|
+| 231332 | 135,589 to 135,617 |
+| 233132 | 43 to 71 |
+| 2313332 | 71,329 to 71,363 |
+| 2331332 | 302,563 to 302,597 |
+| 2333132 | 7,447,057 to 7,447,091 |
+| 23313332 | 116,025,043 to 116,025,083 |
+| 23331332 | 14,778,667 to 14,778,707 |
+
+For example, 233132 occurs on 43,47,53,59,61,67,71; its variant 231332 occurs on 135589,135593,135599,135601,135607,135613,135617. Relative translation gives identical third and later difference rows, but the union of the *normalized relative sites* is still inadmissible modulo 5. These are checked prime occurrences, not a Hardy–Littlewood inference. The final replay verifies exact consecutiveness by testing every integer in each short interval by trial division, independently of how the locations were found.
+
 ## Exact replay
 
 ```js
@@ -107,6 +123,9 @@ for(let l=0;l<=2;l++)for(let s=0;s<=2;s++){
  brackets.push([l,s,r,ok]);
 }
 if(brackets.length!==5)throw Error("arithmetic tally");
-console.log({rectangles,construct,brackets});
+const prime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;};
+const occ=[["231332",135589,135617],["233132",43,71],["2313332",71329,71363],["2331332",302563,302597],["2333132",7447057,7447091],["23313332",116025043,116025083],["23331332",14778667,14778707]];
+for(const [w,L,R] of occ){let p=[];for(let i=L;i<=R;i++)if(prime(i))p.push(i);if(p[0]!==L||p.at(-1)!==R||p.slice(1).map((x,i)=>(x-p[i])/2).join("")!==w)throw Error("actual primes");}
+console.log({rectangles,construct,brackets,actualPrimeBlocks:occ.length});
 
 ```
