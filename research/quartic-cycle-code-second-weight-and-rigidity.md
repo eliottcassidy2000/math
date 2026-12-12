@@ -21,9 +21,15 @@ Thus equality at the second weight comes only from the star case, where two adja
 
 The census fixes a root star positive by switching, then one leaf-arc sign positive by reversal followed by normalizing the star again. The remaining words enumerate the quotient once. Every vertex quartet supplies its three unoriented Hamilton cycles.
 
+## Third and fourth shells at orders seven and eight
+
+[Littlewood's subsequent third-tier argument](https://github.com/eliottcassidy2000/math/commit/c0d1d4838c418cee230bf60eacefafa95c30745d) gives the disjoint-arc characterization for n≥9. An explicit finite boundary is as follows. At n=7 the third weight 36 is shared by two disjoint arcs, a flipped triangle, and a three-arc star, with 105, 35 and 70 classes respectively. At n=8 the third weight 56 is attained only by the 210 disjoint-arc pairs; the fourth weight 60 consists of the 56 flipped triangles and 280 three-arc stars.
+
+Indeed two disjoint flips have weight 2(n−2)(n−3)−4; a three-arc star or triangle has weight 3(n−3)(n−4) by counting cycles meeting the flipped support an odd number of times. At n=8 the smallest nonempty switch or reverse-switch has at least seven edges, so all the exhibited supports of size at most three give distinct classes. At n=7 a trivial difference on at most six edges must be a full six-edge vertex star, and only two complementary triples at its center represent the same class; this halves the three-star count and gives no other identifications among those supports. The counts exhaust the corresponding rows of the exact census.
+
 ```js
 const out={};
-for(let n=4;n<=7;n++){
+for(let n=4;n<=8;n++){
  let edge=0,idx=Array.from({length:n},()=>Array(n).fill(-1));
  for(let i=1;i<n;i++)for(let j=i+1;j<n;j++)idx[i][j]=idx[j][i]=edge++;
  const masks=[];
@@ -43,5 +49,6 @@ for(let n=4;n<=7;n++){
  out[n]=hist;
 }
 if(JSON.stringify(out[5])!=='{"0":1,"6":10,"8":15,"10":6}'||JSON.stringify(out[6])!=='{"0":1,"12":15,"18":70,"20":45,"22":90,"24":195,"26":90,"30":6}')throw Error("base cases");
+if(out[7][36]!==210||out[8][56]!==210||out[8][60]!==336||Object.keys(out[7])[3]!=="36"||Object.keys(out[8])[3]!=="56"||Object.keys(out[8])[4]!=="60")throw Error("shell counts");
 console.log(JSON.stringify(out));
 ```
