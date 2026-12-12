@@ -19,3 +19,20 @@ possible values, where the initial one accounts for the transitive tournament. T
 For variable s≥1 the expression is at most 1+2s²(2es)^s L^(2s), since binom(binomial(t,2),r)≤(2er)^r. For s≤(1/3−ε) log X/log log X its logarithm is at most (1−3ε+o(1))log X, giving the asserted density obstruction. The constant 1/3 is a bound from endpoint-descriptions and active gaps, not a claimed optimal threshold.
 
 This shows why simply lengthening the gaps of a fixed collection of backward joints cannot solve the global odd-count problem. A construction must both grow the number of genuine joints and control the resulting arithmetic of the count.
+
+
+## Joint gap budget improves the constant from one third to one
+
+[Euler independently obtained the individual gap bound](https://github.com/eliottcassidy2000/each-problem/commit/5fe32628d1ec45f28d23e2d568e88338209e83f1). One can strengthen it using simultaneous **disjoint** odd-cycle packings. If U is the number of remaining unmarked vertices after deletion, then
+    U ≤ 2 log_2 H(T).
+Thus any sparse presentation with path count at most X compresses to at most 2s+2 log_2 X vertices, not merely O(s log X). This changes the leading coefficient in the variable-budget obstruction:
+
+**For every ε>0, budgets s≤(1−ε) log X/log log X cover only o(X) values up to X.** In particular (1−o(1)) log X/log log X backward arcs are necessary to cover a positive density of the odd integers through X.
+
+Proof. Choose an inclusion-minimal subfamily of the closed backward intervals covering all active unmarked vertices. It contains no nested intervals, since the smaller would be redundant. It also has no three intervals passing through a point: their left and right endpoints occur in the same order, and the two extremes would already cover the middle interval. Hence the family is two-colorable by interval intersection; order by left endpoint and greedily give a different color to the one possibly intersecting predecessor. Endpoints count as intersections. One color therefore covers at least U/2 of the unmarked vertices, with pairwise disjoint intervals. In a selected interval containing g≥1 unmarked vertices there are 2^(g−1) admissible odd cycles using its own backward edge. The cycles in different selected intervals are vertex-disjoint. The positive odd-cycle packing expansion allows the independent choice of either no cycle or any of those cycles in each interval, giving a total weight at least ∏(1+2^g)≥2^(U/2). Intervals containing no unmarked vertex can be ignored. This proves the joint bound.
+
+With t marked vertices the gap lengths are a weak composition of at most L'=floor(2 log_2 X) into t−1 parts, so there are at most binom(L'+t−1,t−1) choices instead of an independent L-bound in each gap. Consequently the number of values is bounded by
+    1 + 2s²(2es)^s binom(L'+2s,2s).
+At s=floor((1−ε) log X/log log X) the binomial factor has log O(s log log log X)=o(log X), since binom(u,v)≤(eu/v)^v. The endpoint-pattern factor has log (1−ε+o(1)) log X. Smaller budgets satisfy the same bound by monotonicity of the displayed count. This gives o(X) as claimed.
+
+The factor-two vertex bound uses interval geometry and disjoint cycles, not cancellation in a signed transfer formula. The number-theoretic gap for Chan–Pak remains finding constructions with growing backward budgets and adequate coverage.
