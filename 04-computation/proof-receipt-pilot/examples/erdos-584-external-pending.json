@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "target_id": "erdos-584",
+  "target_status": "open",
+  "status": "candidate",
+  "claim": {
+    "id": "astra-strong-six-cycle-gap",
+    "scope_id": "erdos-584.fixed-beta-strong-six-cycle",
+    "scope_kind": "restricted",
+    "text": "The upstream manuscript reports a polynomial gap for each fixed 0 < beta < 1/2 in the strong six-cycle problem; this receipt does not import it as established."
+  },
+  "evidence": {
+    "claim_id": "astra-strong-six-cycle-gap",
+    "scope_id": "erdos-584.fixed-beta-strong-six-cycle",
+    "tier": "reported",
+    "artifact": {
+      "repo": "1337isnot1337/solved-conjectures",
+      "path": "results/erdos-584-strong-c6/proof.md",
+      "commit": "4480a4d4a64d9e7940429b6200fd5cc80c02d958",
+      "blob": "4a710aff07f217e9117fa27c08f630278510435e"
+    },
+    "replay": {
+      "status": "pending",
+      "command": "python3 results/erdos-584-strong-c6/check.py",
+      "output_sha256": null
+    },
+    "obligations": [
+      "Compare the fixed-beta theorem with the source’s strong-cycle convention and the problem registry’s unrestricted sparse wording.",
+      "Independently audit the written reduction before promoting; the upstream sample checks do not substitute for proof review."
+    ]
+  }
+}
