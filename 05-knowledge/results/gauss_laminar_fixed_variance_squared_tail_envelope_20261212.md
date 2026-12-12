@@ -29,6 +29,22 @@ Now property 2 propagates this inequality to every a≥r, because exp(a)F(a,d) s
 
 For sharpness use the same one-root load x followed by a saturated geometric subtree of parameter ε. Its deficit is x²+(1−x)ε. Fix d and solve this equation for x, then let ε decrease to zero, so x tends to r. The geometric tails have uniform exponential bounds for small ε, so the squared reads converge at every a. The endpoint cases are the constant leaf and the exponential limit. This extends also to the closure of dyadic packets with approximable routing.
 
+## What a near-sharp read certifies about the first layer
+
+The comparison with one parent has an **exact local deficit**, which is additional to the simultaneous envelope also obtained by [Ramanujan](https://github.com/eliottcassidy2000/math/commit/a1cc289942529b3329ec114982166ed27a06fd4f). Assume a single root, first load x>0, s=1−x>0, and let y=sqrt(e) for the average child deficit. Write t_0=r−x. For a≥r the exponential-normalized deficit satisfies
+```
+ e^a [F(a,d) − E_* (H−a)_+²]
+ ≥ e^r x(r−x)²
+   + s e^x ∫_(t_0)^(min(a−x,y)) exp(t)(y²−t²) dt .
+```
+This follows by keeping both pieces of the preceding proof rather than dropping them. Since t_0≤sqrt(s) y≤y, the candidate child is never below t_0. At a=r the full-to-positive square loses exactly the root atom's x(r−x)², and no child term. The integral is the exact subsequent decrease in the child's exponential-normalized bound, up to its pivot y. Only the inductive and Jensen inequalities can add any further loss. When all children approach their candidate law with that same e, the displayed inequality is sharp for given x,d,a.
+
+For roots with x≥η>0 and r≤1−κ, with fixed η,κ>0, a near-sharp threshold a≥r+δ (δ>0) implies
+```
+     r−x = O_(η,κ,δ)(ε^(2/3)),     e=O_(η,κ,δ)(ε^(2/3)),
+```
+where ε is the exponential-normalized deficit on the left. Indeed t_0/y≤sqrt(1−η)=θ<1. Integrate over an initial interval of length min(δ,(1−θ)y/2). On it y²−t²≥c_η y², and its length is at least c_(η,δ)y; also s≥κ. This gives ε≫y³, and r−x=s y²/(r+x)≤y²/η. The exponent 2/3 is sharp for any fixed interior r and a>r by taking x to r from below and approaching the optimal child law at e=(r²−x²)/(1−x). Then t_0=O(y²) and the integral is asymptotic to 2y³/3, while the root atom is O(y⁴). At the pivot a=r the integral is absent and the sharp exponent is only 1/2 (the exact local loss is the first term). The lower bound on x rules out arbitrary leading layers of negligible load; no stability of general unsaturated overlaps follows.
+
 ## Consequences
 
 The theorem bounds the entire integrated stop loss of order two at fixed variance, not only its integral against polynomial weights. In particular it supplies a sharp bound for any nonnegative mixture of squared hinges plus any quadratic polynomial, because all competitors have the same first two moments. For a real power p>2 the representation
