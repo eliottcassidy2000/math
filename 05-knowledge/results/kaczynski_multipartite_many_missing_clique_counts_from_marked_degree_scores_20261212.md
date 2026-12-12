@@ -48,3 +48,38 @@ Consequently the map made of e_1,...,e_(q−1), the s reported cut sums, and any
 With rank blocks of size two, a=(1,4 | 4.1,5) and b=(2,3 | 3.1,6) have equal block sums but overlapping support bands. They need not have matching clique counts. In the overlap (3.1,4), both signed block derivatives have the same sign, so the combined primitive has no new oscillation there. This illustrates why simply claiming that the rank cuts separate the two lists numerically would not prove the theorem.
 
 Archive cues: [weighted seam transport with common cuts](https://github.com/eliottcassidy2000/math/commit/ec43bb21), [norm-sign trace changes](https://github.com/eliottcassidy2000/math/commit/5a7ef057), and [analytic vanishing moments versus rotational invariance](https://github.com/eliottcassidy2000/math/commit/2dff9741). Here the decisive feature is the monotone overlap of two rank blocks, not a generic positivity claim for an inverse Jacobian.
+
+
+## Finite replay for arbitrary cut masks
+
+For all positive integer partitions into k=2,...,7 parts with total n<=20, the following checks 43,956 partition/cut instances, including 22,383 with a nonconsecutive cut mask. It is a regression check, not the uniqueness proof.
+
+```js
+let cases=0, nonconsecutive=0;
+for(let k=2;k<=7;k++)for(let n=k;n<=20;n++){
+  const rows=[];
+  function gen(p,left,lo){
+    if(p.length===k-1){if(left>=lo)rows.push([...p,left]);return;}
+    for(let d=lo;d<=Math.floor(left/(k-p.length));d++)
+      gen([...p,d],left-d,d);
+  }
+  gen([],n,1);
+  for(let mask=0;mask<(1<<(k-1));mask++){
+    const cuts=[];
+    for(let i=1;i<k;i++)if(mask>>(i-1)&1)cuts.push(i);
+    const q=k-cuts.length,seen=new Set;
+    for(const p of rows){
+      const e=Array(q+1).fill(0),pre=[0];e[0]=1;
+      for(const v of p){
+        for(let j=q;j>=1;j--)e[j]+=v*e[j-1];
+        pre.push(pre.at(-1)+v);
+      }
+      const key=[...e.slice(1),...cuts.map(i=>pre[i])].join();
+      if(seen.has(key))throw Error(JSON.stringify([k,n,cuts,p]));
+      seen.add(key);cases++;
+      if(cuts.some((x,i)=>i&&x>cuts[i-1]+1))nonconsecutive++;
+    }
+  }
+}
+console.log({cases,nonconsecutive});
+```
