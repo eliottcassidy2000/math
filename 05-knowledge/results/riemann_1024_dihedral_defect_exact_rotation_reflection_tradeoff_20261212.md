@@ -30,9 +30,23 @@ First match the eight common self-reflecting cycles and the 72 common paired orb
 f(b,i) = (b,i) for i=0,1,2;
 f(b,i) = (1−b,i) for i=3,4.
 ```
-The only rotation failures are at phases 2 and 4 on both cycles, for R=4. The only reflection failures are the two source fixed points at phase zero, for S=2. Choosing the repair on k of the 24 blocks gives (R,S)=(4k,240−8k). In particular both supporting endpoints are attained, yielding the weighted optimum. This does not assert the exact integer frontier between every pair of four-step budgets.
+The only rotation failures are at phases 2 and 4 on both cycles, for R=4. The only reflection failures are the two source fixed points at phase zero, for S=2. Choosing the repair on k of the 24 blocks gives (R,S)=(4k,240−8k). In particular both supporting endpoints are attained, yielding the weighted optimum. The integer frontier between these endpoints is given below.
 
 The count 24 in the arithmetic identity is also exactly the number of defective blocks in this comparison. Repairing the reflection on one block requires cutting two rotation seams on each of its two source cycles. It is a finite transport cost between marked coordinates, not an inference that the integer identity itself supplies a dihedral isomorphism.
+
+## The full integer budget curve
+
+In fact the four-step staircase is sharp. With a budget b on rotation failures,
+```
+minimum S = max(48, 240−8 floor(b/4)).
+```
+The local repair attains it. For budgets 4k and 4k+1 the previous lower bound suffices. Now take b=4k+2 or 4k+3 below 96, and suppose S<240−8k. The previous bound forces exactly 2k+1 fragmented self-reflecting source cycles; each uses at least two rotation failures. All other source cycles must be intact, and at most one of those fragments can use more than two rotation failures. The reflection lower bound leaves room for at most three extra failures above 48 plus the four nonfixed failures per intact source cycle sent into a target pair.
+
+All eight target self-reflecting cycles must therefore be filled by intact self-reflecting source cycles: otherwise the minimum number of mismatched intact cycles increases by one and spends four additional failures. Similarly each intact source pair of cycles must match a target pair equivariantly under reflection. On either intact source cycle its reflection equation is anti-equivariant on both sides under rotation, so if it fails anywhere it fails at all five points of that cycle. This would already exceed the available slack.
+
+There are now an odd number (2k+1) of unoccupied target rotation cycles, all in target reflection pairs. At least one target pair has only one unoccupied cycle. Its five positions must come from fragments, and reflection fails at each: the reflected position is in the occupied half, while the source reflection never leaves its own fragmented source cycle. Nonfixed failures in the fragmented source are counted in pairs (if reflection fails at x it fails at sx), so there can be at most two such failures without exhausting the slack. At least three of those five positions would therefore have to be images of **fixed** source points.
+
+That is impossible. An ordinary two-cut fragment sending its fixed point to this unoccupied half cannot preserve reflection at all its nonfixed points: if it did, none of those four could map to the unoccupied half, and both cuts would abut its single fixed point. The remaining four consecutive phases would then lie in one other target cycle, where every one fails reflection because the target reflection swaps cycles. Thus at most one fragment with a pair of extra failures and at most one exceptional fragment with a third rotation cut can place their fixed points there. At most two source fixed points, not the required three. This proves the missing two budget residues.
 
 ## Replay of fixed points and the local block
 
