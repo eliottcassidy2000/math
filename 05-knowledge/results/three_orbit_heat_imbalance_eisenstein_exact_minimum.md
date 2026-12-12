@@ -33,3 +33,15 @@ Take π=6+ζ, of norm 31, up to the character labeling.
 * At moment 311 the exponents are (12,10). The generator is 31^10(1−ζ)π²; its triple is 31^10(35,−24,−11). The least normalized imbalance is 35·31^10, not just a multiple of 31^10.
 
 A lower folded imbalance is impossible and at least one finite physical signature realizes an optimal folded vector. The gap between this optimum and minimal total visible mass remains open.
+
+## Repunit jump rails give an exact rotation law
+
+Combine the characterization with [Euler's repunit-address jumps](https://github.com/eliottcassidy2000/abstract-structures/commit/6a2d7431bedbb7b40405e18a111c32e488fd86b8). Write h=(p−1)/3. Along the first rail R_s=h p^s+1 the two exponents differ by **exactly s+1**. Along the second rail R'_s=2h p^s+1 they are exactly equal.
+
+Indeed e_a(R) counts, with multiplicity 1+v_p(n), the positive integers n≤R−1 with n≡a mod p−1. For each j≥0, count the n with p^j|n by dividing by p^j, which preserves the class. For j≤s the endpoint on the first rail is h p^(s−j), congruent h, and there is exactly one more positive representative of h than of 2h below that endpoint. On the second rail the endpoint is congruent 2h, and the two counts agree. For j>s there are no positive terms, since 2h<p.
+
+Hence on the first rail, after stripping the common rational p-power, the shortest-vector generator is (1−ζ)π^(s+1). Its angle modulo π/3 is equidistributed as s varies: a rational angle would make π/π̄ a root of unity, contradicting the distinct prime ideals above p. Thus the least normalized imbalance divided by the square root of its Eisenstein norm has an exact limiting distribution. Writing F=|F|exp(iθ), Fourier inversion gives T/|F|=(2/3) max_j |cos(θ−2πj/3)|. Fold θ into [0,π/6], where it is uniform. The distribution function on [1/√3,2/3] is
+```
+P(T/|F| ≤ t) = 1 − (6/π) arccos(3t/2).
+```
+The second rail has a fixed shape (1,−1,0) up to scaling and units. Thus the two disjoint local jump clocks do not merely change the number of digits; they induce rotating versus fixed geometric shapes of the exact minimizing imbalance.
