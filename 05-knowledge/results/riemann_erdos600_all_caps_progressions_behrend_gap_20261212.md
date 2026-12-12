@@ -75,3 +75,71 @@ const F=pairs(6).filter(([i,j])=>K[p[i]][p[j]]);
 ok(book(g(6,F),0,1)===4,"unrepaired K4 really exceeds the new cap 3");
 ok(checked>500,"nontrivial replay");
 ```
+
+## Growing clone steps: near-quadratic gaps infinitely often
+
+The result above deliberately kept the clone count fixed. A uniform bound in the same construction permits much sparser subsequences and a stronger conclusion:
+
+**For every fixed r≥2, every fixed congruence class, and every C>2√(2 log 2), infinitely many n in the class satisfy**
+```
+e(n,r+1)−e(n,r) ≥ n² exp(−C√(log n)).
+```
+In particular the limsup of log(1+e(n,r+1)−e(n,r))/log n is 2 in each class. This is still consistent with the conjectured ratio tending to 1; n² exp(−C√log n) is subquadratic.
+
+The improvement is that *every old vertex is cloned at most once*. Regardless of how many vertices are selected, a lifted book has at most **2k** pages, not merely k+d. Thus in the proof above replace A by
+```
+A_k(d) = B_k d(d−1),  B_k = 4(1+4k) binom(k,2).
+```
+This holds for any 1≤d≤n. After normalization, the coefficient of f_n in the recurrence is
+```
+[n²+2nd−B_k n d(d−1)/(n−1)]/(n+d)²
+    ≥ 1−(1+2B_k)(d/n)².
+```
+Consequently along any increasing orders n_i with d_i=n_(i+1)−n_i≤n_i eventually and Σ_i(d_i/n_i)²<∞, one still has f_(n_i)≲Σ_(j>i) Δ_(n_j)/n_j². This uses the product of the actual variable factors, which is bounded away from zero on every sufficiently late tail. No claim about the average defect being small on all n is needed.
+
+Fix a residue class and let n_i be the largest integer in it at most exp(i^(1/3)). Eventually these orders increase, and d_i/n_i=O(i^(−2/3)); their squared relative steps are summable. If Δ_(n_j)/n_j² were below exp(−C√log n_j) for all large j, the tail just obtained would be
+```
+O(i^(5/6) exp(−C i^(1/6))).
+```
+Indeed log n_j=j^(1/3)+O(exp(−j^(1/3))), and integrating exp(−C x^(1/6)) from i to infinity gives that bound. The Behrend lower bound for f_(n_i) has larger order, by choosing c<C in its exponential. This contradiction proves the stronger statement.
+
+**Updated clone replay.** The count caps are independent of d in the loss constant itself; the factor d(d−1) comes only from the event that two old pages were selected. The same exhaustive check with the improved uniform coefficient is:
+```js
+const ok=(b,s)=>{if(!b)throw Error(s)};
+function pairs(n){const a=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)a.push([i,j]);return a;}
+function g(n,E){const A=Array.from({length:n},()=>Array(n).fill(0));for(const [i,j] of E)A[i][j]=A[j][i]=1;return A;}
+function book(A,i,j){return A[i].reduce((t,v,h)=>t+v*A[j][h],0);}
+function lift(n,E,S,k){
+ const p=[...Array.from({length:n},(_,i)=>i),...S], A=g(n,E);
+ const F=pairs(p.length).filter(([i,j])=>A[p[i]][p[j]]);
+ const L=g(p.length,F), isbad=(i,j)=>book(L,i,j)>k+1;
+ const G=F.filter(([i,j])=>!isbad(i,j)&&L[i].some((t,h)=>t&&L[j][h]&&!isbad(i,h)&&!isbad(j,h)));
+ const B=g(p.length,G);
+ for(const [i,j] of G)ok(book(B,i,j)>=1&&book(B,i,j)<=k+1,"invalid repaired edge");
+ const prebad=E.filter(([i,j])=>S.filter(v=>A[i][v]&&A[j][v]).length>=2).length;
+ ok(F.length-G.length<=4*(1+4*k)*prebad,"too many deletions");
+ return G.length;
+}
+let checked=0;
+for(let n=3;n<=5;n++){
+ const P=pairs(n);
+ for(let mask=1;mask<1<<P.length;mask++){
+  const E=P.filter((_,i)=>mask>>i&1),A=g(n,E),B=E.map(([i,j])=>book(A,i,j));
+  if(B.includes(0))continue;
+  const k=Math.max(...B);
+  for(let d=1;d<=Math.min(3,n);d++){
+   let tot=0,c=0;
+   for(let s=1;s<1<<n;s++){
+    const S=Array.from({length:n},(_,i)=>i).filter(i=>s>>i&1);
+    if(S.length===d){tot+=lift(n,E,S,k);c++;checked++;}
+   }
+   const C=4*(1+4*k)*(k*(k-1)/2)*d*(d-1);
+   ok(tot*n*(n-1)>=c*E.length*(n*(n-1)+2*d*(n-1)-C),"expected repair bound");
+  }
+ }
+}
+const K=g(4,pairs(4)),p=[0,1,2,3,2,3];
+const F=pairs(6).filter(([i,j])=>K[p[i]][p[j]]);
+ok(book(g(6,F),0,1)===4,"unrepaired K4 really exceeds the new cap 3");
+ok(checked>500,"nontrivial replay");
+```
