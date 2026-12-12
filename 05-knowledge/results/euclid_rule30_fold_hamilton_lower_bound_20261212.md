@@ -46,3 +46,13 @@ if(H.toString(2).length-1!==680)throw Error('exponent');
 ```
 
 This uses the right rim only, not its moving center, a statistical density assumption, or strong connectivity beyond a finite clock scan. The next route is a structural upper bound on the prefix-period profile or a disjoint triangle construction that can use radii much larger than log t. This does not assert an asymptotic equivalent for H_t, any new exact count in the Chan–Pak spectrum, or Collatz convergence.
+
+## A sharper all-row coefficient from the no-double-unit jump rule
+
+The universal leading coefficient improves from 1 to **3/2**:
+```
+log₂ H_t >= (3/2)(log₂ t)² − O(log t).
+```
+Here is the short return-gap mechanism rather than an extrapolation of computed pivots. Let v_m be the first bit on which the state at time P=2^m differs from the seed. It exists (the left endpoint at index 2P is 1), and v_(m+1)>v_m by the triangular prefix-period rule. Put v=v_m. Compare B_(s+P) to B_s. All bits below v agree and bit v is complementary at every s. Therefore the difference of the v+1 bits toggles at step s exactly if B_s(v−1)=0. After P such comparisons, the net change in the difference is precisely B_(2P)(v+1) XOR B_0(v+1). Thus the leading pivot advances by just one exactly when the number of zeros of column v−1 in the P-block is odd.
+
+If that unit advance occurs, a second unit advance would require odd zero count in column v over 2P steps. But the two P-blocks are bitwise complementary there, so the zero count is exactly P, even for m≥1. Hence unit advances cannot be consecutive, and v_m≥(3/2)m−O(1). The least period of the prefix through a is consequently ≤2^[(2/3)a+O(1)]. Use this period cap in the same two-interval triangular collection proof, with k=floor((3/2)(L−log₂L−C)) for a sufficiently large absolute C. Then log₂ H_t is at least 2kL−(2/3)k(k+1)−O(k)=(3/2)L²−O(L). This sharpening requires no new long return scan.
