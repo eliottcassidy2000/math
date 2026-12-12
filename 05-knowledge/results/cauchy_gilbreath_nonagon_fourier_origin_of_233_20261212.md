@@ -62,3 +62,28 @@ if(deriv!==9n*2n**20n||det(L)!==699n||det(T)!==18n||small!==190n||value!==810n*2
 if(deriv*value**8n/108n!==2n**26n*3n**31n*5n**8n*233n**16n)throw Error("tree count");
 console.log(String(deriv),String(value),String(det(L)),String(small));
 ```
+
+
+## Symbolic weighted proof of the switch tree polynomial
+
+[Parmenides's weighted census](https://app.slack.com/archives/C0CR5PHT4LR/p1797075104844819) gives each transpose switch weight t, every other exchange weight 1. The same Fourier blocks give the polynomial without interpolating 108-vertex determinants.
+
+For a nontrivial character, replace the diagonal 5 by 4+t and give the reversal term weight t. The constant-triple block has determinant 18t and the alternating block contributes 2t+3. On the two copies of the zero-sum standard block the Laplacian becomes
+```
+ 6+t   −t     0      0
+  −t  4+t     2     −1
+   0    1   5+t  −(t+1)
+   0    0    −t    3+t
+```
+Expansion gives its determinant 3(23t²+102t+108). Thus each nontrivial character contributes 162t(2t+3)(23t²+102t+108)².
+
+For the trivial character, let R reverse the ordered pair and let U lift a vector on the four directions to the function of the first direction on the 12 ordered pairs. The weighted Laplacian is (6+t)I−tR−2UUᵗ. With spectral shift x put a=x+6+t and D=(aI−tR). Then D has determinant (a²−t²)^6 and inverse (aI+tR)/(a²−t²). The matrix determinant lemma reduces the rank-four subtraction to UᵗD⁻¹U. Since UᵗU=3I and UᵗRU=J−I, the two factors in this determinant are
+```
+a²−t² − 2(3a+3t) = x(x+6+2t)                      [once]
+a²−t² − 2(3a−t) = x²+(6+2t)x+8t                    [three times].
+```
+The remaining prefactor is (a²−t²)². Extract the linear coefficient in x to get 6²(6+2t)^3(8t)^3 for the product of the 11 nonzero eigenvalues. Kirchhoff, dividing by 108 and including the eight nontrivial blocks, gives
+```
+2^20 3^31 t^11 (t+3)^3 (2t+3)^8 (23t²+102t+108)^16.
+```
+These identities are polynomial identities; the proof uses generic t and hence also holds at specializations where the Laplacian loses rank. In particular the factor t^11 is the required interblock connection budget, while the exponent sixteen comes from the two standard directions in each nontrivial Fourier mode.
