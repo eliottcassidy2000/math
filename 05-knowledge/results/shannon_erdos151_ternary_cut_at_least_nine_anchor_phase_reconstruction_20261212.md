@@ -14,7 +14,7 @@ This fixes between 28 and 31 of the 32 high Fourier pairs. The remaining high pa
 
 ## Reconstruct one selected line direction at a time
 
-Each selected s has exactly one low projective covector h_s killing it, with k=1. For each possible local miss count M_s, its prescribed energy follows from the single-direction Parseval identity; enumerate the at most six possible arrangements of its hyperplane sums (the code allows every triple, even if more). If A_h(t) denotes the chosen signed sum on h=t, projection and exact inverse Fourier give the literal sum over the three vertices of the s-line through x:
+Each selected s has exactly one low projective covector h_s killing it, with k=1. For each possible local miss count M_s, its prescribed energy follows from the single-direction Parseval identity; enumerate every ordered triple of signed hyperplane sums with that energy. If A_h(t) denotes the chosen signed sum on h=t, projection and exact inverse Fourier give the literal sum over the three vertices of the s-line through x:
 ```
 27 · (sum of f over x+<s>) = m + sum_{h kills s} (3 A_h(h(x))−m).
 ```
