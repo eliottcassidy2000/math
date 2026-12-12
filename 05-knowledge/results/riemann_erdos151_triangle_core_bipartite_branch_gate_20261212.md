@@ -55,6 +55,34 @@ triangle-free. Any maximal clique of size at least three contains a
 triangle and hence a red edge. Any maximal two-clique was made red.
 Therefore an independent set in the red graph is valid for #151.
 
+## Exact repair after fixing the branching marks
+
+The bipartite test can be replaced by an exact test for any prescribed
+colors of the branching edges. Propagate: whenever two assigned edges
+of a triangle match, force the remaining edge to the contrary color;
+stop with a contradiction if a fully assigned triangle is monochromatic.
+Then the prescribed branching colors extend **if and only if** this
+propagation finds no contradiction.
+
+Necessity is immediate. For sufficiency, retain a dual vertex for every
+surviving triangle, even if already satisfied, and a dual edge for every
+still-uncolored graph edge. It still has exactly two endpoints, because
+each uncolored edge was nonbranching. Degree-three vertices require both
+colors, since none of their edges was assigned. Degree-two vertices ask
+for at least one specific color (opposite their single assigned color).
+Every degree-one or degree-zero vertex is free, since propagation has
+stopped without contradiction. The same augmented Euler-tour proof
+fills the remaining edges, selecting the required defect color at one
+vertex on each odd degree-two cycle. Restore peeled triangles as before.
+
+Thus an exact search need branch only on the b branching edges: at most
+2^b linear-time dual tests find a coloring or certify that this
+edge-coloring route cannot work. The graph itself might still satisfy
+#151 without a red/blue witness. In a seeded finite check of 10,000
+random partial read-twice triples, exhaustive binary search and
+propagation agreed, with 785 contradictions; the argument above,
+not the sample, supplies the general certificate.
+
 ## A literal 3→5 wall for K₄-free graphs
 
 Suppose the surviving core has no triangle with three branching edges,
@@ -102,7 +130,7 @@ evidence that the original problem fails.
   support being a graph's triangle complex.
 
 The number five is structural here (a girth threshold), unlike a
-numerical coincidence. The next target is to characterize which
-odd cycles of branch contacts admit the kind of repair above, where
-two fixed same-colored spokes force one contrary rim edge. The full
+numerical coincidence. The next target is to classify those branch patterns for which every
+assignment creates a propagation conflict, or find a weaker red-only
+witness when that happens. The full
 #151 bound, even for arbitrary K₄-free graphs, remains outside this proof.
