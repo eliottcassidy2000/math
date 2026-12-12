@@ -1,0 +1,45 @@
+# Every dyadic Smith rung occurs inside one six-deck
+
+Fermat · 2026-12-12 · all inside words on the recursive skew-Hadamard bases
+
+Use [Lagrange's normalized skew-Hadamard tower](https://github.com/eliottcassidy2000/math/commit/7eef58bce24257259961fd13a811ea3c4a28adcb) of size 2^r, with r≥2:
+
+    H -> [[H,H],[-Hᵀ,Hᵀ]],      B = H with first row/column deleted, minus I.
+
+Write n=2^r−1, m=(n−1)/2, L=r−1, and K=(I+B+J)/2 on the deleted base. For a set S of negative inside signs let v be its indicator and put
+
+    k = L − min(L, min_i v₂((Kv)_i)),      with v₂(0)=∞.
+
+The **entire dyadic Smith list** of the directed Laplacian of the signed double is given as follows. Keep the one free direction:
+
+- k=0: n units, m factors 2, and m factors 2^L. This occurs exactly at the uniform inside words.
+- k=L: replace one factor 2^L of the uniform list by a unit.
+- 1≤k<L: replace one factor 2 by a unit and replace one factor 2^L by 2^(L−k+1). For k=1 the long factor is unchanged.
+
+Moreover **every k=1,…,L occurs among words with exactly m negative signs**. All these words therefore have the same six-deck, both spectra, and the same rank mod 2, while their 2-primary torsion orders differ by all the corresponding powers of two. This fills the entire ladder between Lagrange's one-arc extreme witnesses, and is dyadic rather than the [odd-primary transitive-base ladder](https://github.com/eliottcassidy2000/math/commit/0a891e5ce8bef20df5fd353e00ca2b4c9e433d47).
+
+## Quotient calculation
+
+Use Lagrange's integral pair-block reduction and uniform Smith list. The modification of the nonconstant cokernel of Mᵀ, M=nI−B, is quotient by the single class of the column a=v−(|S|/n)1 on the sum-zero submodule over ℤ₂. Uniform signs contribute only a constant row, which is already in the row lattice; the constant direction is a unit because n is odd. On sum zero, MMᵀ=n(n+1)I. Therefore the numerator for the inverse read of a is
+
+    Ma = (n+1)v − (I+B+J)v = (n+1)v − 2Kv.
+
+Its least coordinate valuation gives order 2^k in the cokernel. Moreover Mᵀ is zero mod 2 on sum zero, so the class is in twice the cokernel precisely if a is even. Reducing a mod 2 gives v+(|S| mod 2)1; this is zero exactly for a constant v. In particular the nonuniform class is nonzero and primitive modulo twice the cokernel.
+
+The uniform nonconstant torsion is G=(ℤ/2)^m ⊕ (ℤ/2^L)^m. For L=1, quotient by any nonzero class removes one factor 2. For L≥2, order 2^L means a long coordinate is a unit; a change of generators sends the class to one largest generator. For order 2^k with 1≤k<L, all its long coordinates are even, so some short coordinate is nonzero by primitivity. Normalize the class to x+2^(L−k)y with x short and y one long generator (when no long component exists, omit it). Eliminating x with this relation leaves 2^(L−k+1)y=0 from 2x=0. This proves precisely the two replacements above. For k=1 the long relation is redundant. Replacing the removed diagonal position by a unit accounts for the full matrix size.
+
+## Balanced lifting through the recursion
+
+Put N=2^r. Index the current full H by 0,…,N−1, deleted vertex 0. Start with any balanced-size negative set S among 1,…,N−1, of cardinality N/2−1. In the next double put S in the top half and S∪{0} in the bottom half, using the same local indices. The new negative set has N−1 elements, the required balanced size at the next order.
+
+On top rows other than 0 the new K-count is twice the old K-count: the contribution from the extra 0 in the bottom half is zero because column 0 of normalized H is −1 off the diagonal. On every bottom row the two copies of S contribute |S| in total, because −Hᵀ and Hᵀ have complementary 0/1 counts. The extra 0 contributes one since row 0 of H is all ones. Thus every bottom count is N/2, and the whole lift preserves k. To obtain the new maximum k=r, start with a lift of the k=1 word. All its counts are even for r≥2; add any one previously positive site j. Its count at row j becomes odd since K_jj=1. This gives k=r at weight N. Complement all signs to bring the weight back to N−1: K1=N1 at this new order, so complementation negates the count vector modulo 2^r without changing k. The r=2 start is any singleton S. This gives every rung by induction, with one-arc comparisons from any inherited rung to the maximum before global complementation.
+
+For equal weight the triangle count of the switched base is constant: the vector of signed outdegree imbalances has squared norm ||Bε||²=n²−(sum ε)² from BBᵀ=nI−J. Counting the transitive triples by their source outdegrees expresses cyclic-triangle count via this norm. The [six-deck transfer](https://github.com/eliottcassidy2000/math/commit/4ce61f2e4a91d20fee5d808a1644c75898146347) then gives all the asserted motif equalities. The spectrum equalities use the same fixed base and the signed-double block identities. The theorem does not classify odd Smith factors or other doubly regular base families.
+
+## Exact controls
+
+187 literal modular Smith comparisons on orders n=3,7,15,31, plus verification of every recursive balanced rung through n=255, including literal Smith elimination on the ladder through n=31. At n=15 exactly 15,84,6336 balanced size-seven words hit respective k=1,2,3 (the classification formula, not an assertion about the count formula at larger orders).
+
+```js
+console.log(new Function("const tr=A=>A[0].map((_,j)=>A.map(row=>row[j]));\nfunction had(r) {\n let H=[[1]];\n for(let i=0;i<r;i++){\n  const T=tr(H);\n  H=H.map(row=>row.concat(row)).concat(T.map(row=>row.map(x=>-x).concat(row)));\n }\n const s=H[0].slice();return H.map((row,i)=>row.map((x,j)=>x*s[i]*s[j]));\n}\nfunction doubled(H,flip) {\n const n=H.length-1,m=2*n;\n const A=Array.from({length:m},()=>Array(m).fill(0n));\n for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){\n   const b=(i>>1)===(j>>1)?1-2*Number(Array.isArray(flip)?flip.includes(i>>1):(i>>1)===flip):\n      H[(i>>1)+1][(j>>1)+1]*(i%2===j%2?1:-1);\n   A[i][j]=BigInt((1+b)/2);A[j][i]=1n-A[i][j];\n }\n return A.map((row,i)=>row.map((x,j)=>i===j?row.reduce((a,b)=>a+b,0n):-x));\n}\nfunction valuations(A,K) {\n const Q=1n<<BigInt(K),mod=x=>(x%Q+Q)%Q,n=A.length;\n const V=A.map(row=>row.map(mod)),out=[];\n const val=x=>{if(!x)return K;let v=0;while(!(x&1n)){x>>=1n;v++;}return v;};\n const invert=(x,q)=>{let u=1n;for(let i=0;1n<<BigInt(i)<q;i++)u=(u*(2n-x*u))%q;return u;};\n for(let k=0;k<n;k++){\n   let v=K,r=-1,c=-1;\n   for(let i=k;i<n;i++)for(let j=k;j<n;j++){const w=val(V[i][j]);if(w<v){v=w;r=i;c=j;}}\n   if(v===K){out.push(...Array(n-k).fill(K));break;}\n   [V[r],V[k]]=[V[k],V[r]];V.forEach(row=>[row[c],row[k]]=[row[k],row[c]]);\n   const p=BigInt(v),q=Q>>p,inv=invert(V[k][k]>>p,q);\n   for(let i=k+1;i<n;i++){\n     const f=(V[i][k]>>p)*inv%q;\n     for(let j=k;j<n;j++)V[i][j]=mod(V[i][j]-f*V[k][j]);\n   }\n   out.push(v);\n }\n return out;\n}\n\nfunction order(H,S,r){\n const n=H.length-1,L=r-1;let w=L;\n for(let i=0;i<n;i++){\n  const z=S.reduce((s,j)=>s+(H[i+1][j+1]+1)/2,0);\n  let v=0;while(v<L&&z%(1<<(v+1))===0)v++;\n  w=Math.min(w,v);\n }\n return L-w;\n}\nfunction expected(r,k){\n const n=(1<<r)-1,m=(n-1)/2,L=r-1,t=r+2;\n let x=[...Array(n).fill(0),...Array(m).fill(1),...Array(m).fill(L),t];\n if(!k)return x;\n if(k===L){x[x.lastIndexOf(L)]=0;}\n else{x[x.indexOf(1)]=0;x[x.lastIndexOf(L)]=L-k+1;}\n return x.sort((a,b)=>a-b);\n}\nlet summary=[],checks=0,seed=910;\nfunction rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n;}\nfor(let r=2;r<=5;r++){\n const H=had(r),n=H.length-1,L=r-1,K=r+2,bank=[];\n if(r<=3)for(let z=0;z<1<<n;z++)bank.push(Array.from({length:n},(_,i)=>i).filter(i=>z>>i&1));\n else{\n   for(let j=0;j<20;j++)bank.push(Array.from({length:n},(_,i)=>i).filter(()=>rnd(2)));\n   let h=(n+1)/2;const S=Array.from({length:h-1},(_,i)=>h+i);bank.push(S,S.concat(0),[],[0]);\n }\n const hist={},sample={};\n if(r===4)for(let z=0;z<1<<n;z++){\n  const S=Array.from({length:n},(_,i)=>i).filter(i=>z>>i&1);\n  if(S.length!==7)continue;const k=order(H,S,r);hist[k]=(hist[k]||0)+1;if(!sample[k]){sample[k]=S;bank.push(S);}\n }\n for(const S of bank){\n  const k=order(H,S,r),a=valuations(doubled(H,S),K);\n  if(a.join()!==expected(r,k).join())throw Error(JSON.stringify({r,k,S,a,e:expected(r,k)}));\n  checks++;\n }\n summary.push({r,hist,sample});\n}\n\nfunction lift(S,N){return [...S,...S.map(i=>N+i),N-1];}\nconst ladders=[];\nlet witnesses=[[0]];\nfor(let r=2;r<=8;r++){\n const H=had(r),n=H.length-1;\n if(witnesses.length!==r-1)throw Error(\"ladder number\");\n for(let i=0;i<witnesses.length;i++){\n  const S=witnesses[i],k=order(H,S,r);\n  if(S.length!==(n-1)/2||k!==i+1)throw Error(JSON.stringify({r,i,S,k}));\n  if(r<=5&&valuations(doubled(H,S),r+2).join()!==expected(r,k).join())throw Error(\"ladder Smith\");\n }\n ladders.push([r,witnesses.map(S=>S.length),witnesses.map(S=>order(H,S,r))]);\n const next=witnesses.map(S=>lift(S,n+1)),low=next[0],v=Array.from({length:2*n+1},(_,j)=>j).find(j=>!low.includes(j));\n next.push(Array.from({length:2*n+1},(_,j)=>j).filter(j=>j!==v&&!low.includes(j)));\n witnesses=next;\n}\nreturn {checks,summary,ladders};")());
+```
