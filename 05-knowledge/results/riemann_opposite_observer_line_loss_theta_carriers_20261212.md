@@ -21,12 +21,7 @@ With 2n+1 edges there are just two allocation cases.
 
 Both branches of the classification are sufficient also when either row disappears. The n=2 exception is the four-cycle.
 
-The count of labeled optima with two rungs is C(n,2)(n−2)!(n−1)!. With three rungs, take i labels in the upper a-gap and lower other gap, j labels in the lower a-gap and upper other gap, and k labels in neither a-gap. For i+j+k=L the number for a fixed ordered (a,b,c) is
-[
-rac{L!}{i!j!k!},i!(j+k)!,j!(i+k)!
-=rac{L!(j+k)!(i+k)!}{k!}.
-]
-Multiply its sum by 6 C(n,3). The three theta path lengths in this case are 3+i+j, 2+i+k, 2+j+k.
+The count of labeled optima with two rungs is C(n,2)(n−2)!(n−1)!. With three rungs, take i labels in the upper a-gap and lower other gap, j labels in the lower a-gap and upper other gap, and k labels in neither a-gap. For i+j+k=L the number for a fixed ordered (a,b,c) is `L! (j+k)! (i+k)! / k!`: choose the three categories by a multinomial, then order the four rail intervals independently. Multiply its sum by 6 C(n,3). The three theta path lengths in this case are 3+i+j, 2+i+k, 2+j+k.
 
 ## 3. Simultaneous losses and a separate absolute bit
 
@@ -34,15 +29,13 @@ When both losses are allowed (at most one of each), either rail must remain conn
 
 If absolute recovery is needed and a separate mechanism can supply selected actual cell values, two such fixed anchors in distinct rows and columns are necessary and sufficient on top of an optimal single-loss bank. For simultaneous losses, at least two in each row (four total) are necessary and sufficient. These are extra absolute readings, not comparisons or claims about the single-observer norm.
 
+If a single physical row or column loss may be followed by **one arbitrary missing quartet report**, the sharp budget is **3n** for n≥3, even allowing repeated reports. This is a hybrid of the physical-loss model and [Euler’s noisy rook model](https://github.com/eliottcassidy2000/math/commit/ffc4ee2cdc918ae027368bfa8fb88bbaf3cf6726). The physical row loss requires horizontal degree at least two at every cell, counting reads with multiplicity. Call a column covered if it has at least one rung, and let r be the number covered. Each of the 2(n−r) cells in uncovered columns has horizontal degree at least three: deleting one of its neighboring columns removes at least one horizontal report, and the cell then still needs degree at least two to survive the subsequent report erasure. Summing degrees gives at least 3n−r horizontal reads, plus at least r rungs. Two identical rail cycles with all n rungs attain the bound. After losing a row, the remaining rail is a cycle. After losing a column, the remaining graph is a ladder on two identical paths; every rung and every rail edge belongs to a square, so no one report can disconnect it.
+
 ## 4. The 3→5 geometry and the signed triples
 
 At n=3, the cycle-and-path design has theta branches of lengths (1,2,4), giving a triangular and a pentagonal cycle with a common one-edge path, and the six-cycle obtained by their symmetric difference. The three-rung design has branches (3,2,2), giving two pentagonal cycles and their square symmetric difference. These are actual planar cycle carriers, not a tessellation classification. The boundary union of two adjacent dodecahedral faces has branch lengths (1,4,4) and does **not** occur as an optimal single-loss comparison graph: the three-rung case has no unit branch; in the two-rung case its nine edges would force n=4 and hence an obligatory length-five branch.
 
-Orient the three theta branches from the same endpoint to the other. Treat an ordered integer triple as the total path voltages. The cycle reports are pair differences (1−2,1−3,2−3). The two motivating triples give
-[
-(2,-5,3)longmapsto(7,-1,-8),qquad (-1,5,-7)longmapsto(-6,6,12).
-]
-Modulo 2 the signatures are (1,1,0) and (0,0,0), respectively. In the three-rung order (3,2,2) the first triple has odd holonomy on both pentagons and zero on the square. In the two-rung order (1,2,4) it has odd holonomy on triangle and pentagon and zero on the hexagon. The second is gauge-trivial on both carriers, even though its *three entries* are all odd. This comparison uses differences, not the sum that gives the triangular single-loop signature. It gives a finite, marked matrix-to-graph dictionary, not an identification of A000568 with the labeled rectangle model and not absolute-shtuka descent.
+Orient the three theta branches from the same endpoint to the other. Treat an ordered integer triple as the total path voltages. The cycle reports are pair differences (1−2,1−3,2−3). The two motivating triples give `(2,−5,3) → (7,−1,−8)` and `(−1,5,−7) → (−6,6,12)`. The first difference triple is nonzero modulo every prime (one entry is −1); the second vanishes simultaneously precisely modulo 2 and 3 (its gcd is 6). In particular, modulo 2 the signatures are (1,1,0) and (0,0,0), respectively. This is a contrast with the level-11 formal companion commutator, whose determinant −5 locates a different prime obstruction; the two prime tests should not be identified. In the three-rung order (3,2,2) the first triple has odd holonomy on both pentagons and zero on the square. In the two-rung order (1,2,4) it has odd holonomy on triangle and pentagon and zero on the hexagon. The second is gauge-trivial on both carriers, even though its *three entries* are all odd. This comparison uses differences, not the sum that gives the triangular single-loop signature. It gives a finite, marked matrix-to-graph dictionary, not an identification of A000568 with the labeled rectangle model and not absolute-shtuka descent.
 
 ## Archive draws
 
