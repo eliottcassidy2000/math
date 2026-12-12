@@ -143,3 +143,15 @@ const F=pairs(6).filter(([i,j])=>K[p[i]][p[j]]);
 ok(book(g(6,F),0,1)===4,"unrepaired K4 really exceeds the new cap 3");
 ok(checked>500,"nontrivial replay");
 ```
+
+## Relative gaps cannot decay too quickly
+
+The growing-step inequality also constrains the ratio without using Behrend. For every ε>0 and every fixed cap and congruence class, infinitely many orders in the class satisfy
+```
+e(n,r+1)/e(n,r) − 1 ≥ 1 / [(log n)² (log log n)^(2+ε)].
+```
+In particular a possible convergence to 1 cannot occur at any fixed negative power of n.
+
+Put g_n=Δ_n/M_k(n). For n'=n+d the inequality before subtracting Δ gives (1+g_(n'))f_(n')≥(1−C_k(d/n)²)f_n. On any progression of orders with square-summable relative steps, the sum of g over those orders must diverge: otherwise the left product would be finite, the right product positive, and f could not tend to zero. The same applies to Δ_n/(M_k(n)+1), which is the actual ratio minus 1 and differs from g by at most a factor of two for n≥3.
+
+Choose n_i as the closest lower order in the fixed congruence class to exp(u_i), where u_i=i^(1/2)/(log i)^q and q=1/2+ε/4. The relative step is O(1/(√i (log i)^q)), including exponentially small rounding, so its square is summable. If the ratio difference were eventually below the asserted lower envelope, its sum on these n_i would be bounded by a constant times Σ_i 1/[i(log i)^(1+ε/2)], which converges. This contradicts the product argument. No limit for the ratio is asserted.
