@@ -29,6 +29,8 @@ Indeed the first included lattice point is \(ka+O(1)\), its mass is asymptotic t
 
 **The Gaussian edge correction.** If \(\log K/\sqrt k\to c\in(0,\infty)\), let \(b_{\rm G}\) solve \(2kK\overline\Phi(b_{\rm G})=1\). Then \(kI(b_{\rm G}/\sqrt k)=b_{\rm G}^2/2+c^2/3+o(1)\), using \(I(a)=a^2/2+a^4/12+O(a^6)\). Thus \(b_{\rm G}(b-b_{\rm G})\to-c^2/3\). At this boundary the Gaussian-centered maximum is a standard Gumbel shifted down by \(c^2/3\); exact binomial centering removes the shift.
 
+For the different regime \(\log K\asymp k\), [Cauchy's exponential-bank result](https://github.com/eliottcassidy2000/math/commit/717d6cdd74a34776978d45ce6d69afe67c614486) supplies lattice Poisson extremes. The vanishing lattice mesh here is specific to the subexponential regime.
+
 The replay checks the exact finite binomial tails at three offsets from the new center, including at \(\log K=\sqrt k\).
 
 ```js
