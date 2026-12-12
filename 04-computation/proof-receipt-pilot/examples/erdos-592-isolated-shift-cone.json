@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "target_id": "erdos-592",
+  "target_status": "open",
+  "status": "proved-at-scope",
+  "claim": {
+    "id": "shift-cone-capacity",
+    "scope_id": "erdos-592.isolated-shift-cone",
+    "scope_kind": "restricted",
+    "text": "The infinite isolated shift cone has optimal uniform triangle-free edge retention 28/43."
+  },
+  "evidence": {
+    "claim_id": "shift-cone-capacity",
+    "scope_id": "erdos-592.isolated-shift-cone",
+    "tier": "written-proof",
+    "artifact": {
+      "repo": "eliottcassidy2000/math",
+      "path": "05-knowledge/results/heraclitus_erdos592_shift_cone_unrestricted_capacity_28_over_43_20261212.md",
+      "commit": "012e042cc515e70dca1fe0eb4490d562ef8ecd79",
+      "blob": "67477ba877df68fb4d7616f84f740c1d529748f5"
+    },
+    "replay": {
+      "status": "not-applicable",
+      "command": null,
+      "output_sha256": null
+    },
+    "obligations": [
+      "This is a written argument using Ramsey thinning and Kallenberg, without a proof replay. A compatible lower-bound palette on Darby’s whole graph is not established, and Erdős #592 remains open."
+    ]
+  }
+}
