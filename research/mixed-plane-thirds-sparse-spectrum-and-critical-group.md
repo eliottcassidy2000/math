@@ -11,7 +11,7 @@ In the generic mixed-plane model, [Fermat's eight-block decomposition](https://g
 | ±3 | 28 |
 | 0 | 192 |
 
-The full 13,824-vertex cancellation graph is recovered spectrally as follows: take 32 copies of this table and replace one +147 and seven zeros by 1875 once, 1707 three times, and −1707 four times. Indeed, the only affected space is the eight-dimensional block-constant space, where the residual has quotient 21J and the full graph has quotient 21J+1707P. Thus the full cancellation graph has nullity **6,137**. The sparse component alone has normalized second-largest absolute eigenvalue 1/7 after leaving out the two bipartite trivial eigenvalues.
+The full 13,824-vertex cancellation graph is recovered spectrally as follows: take 32 copies of this table and replace one +147, three −21, and four +21 by 1875 once, 1707 three times, and −1707 four times. The paired block has no residual contacts, so on the eight-dimensional block-constant space the residual quotient is 21(J−P), and the full graph has quotient 21J+1707P. Here P exchanges each of the four paired blocks. Thus the full cancellation graph has nullity **6,144** and rank **7,680**, agreeing with [Fermat's independent full-matrix calculation](https://github.com/eliottcassidy2000/math/commit/971f9994ba5854dbe09728e15de906c40c22f62f). The sparse component alone has normalized second-largest absolute eigenvalue 1/7 after leaving out the two bipartite trivial eigenvalues.
 
 ## Exact critical group of a sparse component
 
