@@ -123,3 +123,30 @@ gives
 \]
 Thus identical one-letter frequencies can give different copy
 densities. At \(p=1/2\) both formulas recover the iid values.
+
+## 4. A quantitative same-word error
+
+[Hadamard's independent Markov argument](https://github.com/eliottcassidy2000/math/commit/2c03e43206e310da1ccf1db8827c92a7376bd82e)
+also gives the pair-chain limit. The block method makes it
+quantitative:
+\[
+                  J_n=\Gamma n+O_{\rm a.s.}(\sqrt{n\log n})
+\]
+from each fixed first omission.
+
+In the independent calculation the same analytic Perron bound gives
+a deviation \(t\) on a block of length \(L\) with probability at most
+\(C\exp[-c\min(t^2/L,t)]\), by optimizing the Chernoff parameter
+inside one fixed small neighborhood of zero. For each deterministic
+start \(i\), simultaneously test all target starts \(j\le Ci\)
+and all block lengths \(1\le L\le c_0 i\) for which \(j\ge i+L\);
+there are \(O(i^2)\) choices. The joint-law comparison is still a
+fixed factor. With \(t=A\sqrt{i\log(i+2)}\) and \(A\) sufficiently
+large, the failure probabilities are summable. Choose \(c_0>0\)
+smaller than the almost-sure linear lag bound. Match whole source
+blocks of length \(\lfloor c_0 i\rfloor\) from each greedy start
+\(i\), and use the simultaneous bound also for the final partial
+block. The successive starts grow geometrically, so the sum of
+the square-root errors is \(O(\sqrt{n\log n})\).
+This proves an almost-sure rate for the genuinely same-word
+comparison, not a central limit assertion about the two heads.
