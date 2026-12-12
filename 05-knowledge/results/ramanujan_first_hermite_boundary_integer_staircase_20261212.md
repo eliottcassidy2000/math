@@ -112,3 +112,54 @@ function replay(){
 }
 console.log(replay());
 ```
+
+
+## The second Hermite boundary has an exact 3/4 tie locally, but pairs settle it
+
+[Euclid independently obtained the first-boundary staircase](https://github.com/eliottcassidy2000/math/commit/c139b9829e3c7fb513f170aaa1ae9028d18823c6) and the next continuous shift at the higher roots. At the second root x=√3, its remaining lattice tie can also be settled. Write h=n−2k+1 and take
+
+    3n=h²+D
+
+with fixed admissible odd D. The same uniform exclusion leaves m small layers of width three or four: widths one and two have a larger unfavorable term, while three and four each contribute +54h⁻⁴ and larger widths contribute less. The recurrence now gives
+
+    R₃−R₄ = 27(5−D)h⁻⁵ + O(h⁻⁶).
+
+Hence the unique eventual optimum uses all fours for D<5 and all threes for D>5. At D=5 the single-layer difference is **identically zero**, not just zero to h⁻⁵. In fact n−2=(h²−1)/3 and s=h−1 give R₃=−6/[n(n−1)]. The explicit R₂ then satisfies (n−3−s)R₃+3R₂=0, which is exactly the recurrence condition R₄=R₃.
+
+If m=1 the two candidates (3,n−3) and (4,n−4) thus tie exactly on the admissible lattice. If m≥2, with j width-three layers the first unequal contribution is
+
+    binom(j,2) R₆ = 324 binom(j,2) h⁻⁶ + O(h⁻⁷),
+
+because all other two-layer widths are at least seven, and the larger unions are still smaller. That coefficient favors **all threes**, not a mixture. So even though the individual 3/4 terms agree exactly, the multi-layer optimum does not tie. This differs from the first boundary, where the pair term is negative and mixed optima fill the gap.
+
+Append the following to the replay above. It checks 2,904 second-boundary candidates at 645 feasible lattice settings, with one early finite exception to the eventual optimum and 15 exact two-layer ties.
+
+```js
+function triQuad(n,k,j,m){
+ const four=m-j,b=n-3*j-4*four;
+ let p=[1n];
+ for(let i=0;i<m;i++){const q=Array(p.length+1).fill(0n),a=i<j?3n:4n,d=i<j?1n:4n;
+  p.forEach((v,t)=>{q[t]+=a*v;q[t+1]+=d*v});p=q}
+ let l=k-m,x=C(b,l),s=0n;
+ for(let i=0;i<p.length;i++,l-=2){
+  s+=p[i]*x;
+  if(l>=2)x=x*BigInt(l*(l-1))/BigInt((b-l+1)*(b-l+2));else x=0n;
+ }
+ return s;
+}
+function second(){
+ let cases=0,checks=0,exceptions=0,exactTies=0;
+ for(let h=17;h<=59;h++)for(let m=1;m<=6;m++)for(let D=-7;D<=21;D+=2){
+  if((h*h+D)%3)continue;
+  const n=(h*h+D)/3,k=(n-h+1)/2;
+  if(k%2!==(m+1)%2)continue;
+  const vals=Array.from({length:m+1},(_,j)=>triQuad(n,k,j,m)),max=vals.reduce((a,b)=>a>b?a:b);
+  const got=vals.flatMap((v,j)=>v===max?[j]:[]),want=D<5?[0]:D===5&&m===1?[0,1]:[m];
+  if(D===5&&m===1){if(String(got)!==String(want))throw Error("exact second tie");exactTies++}
+  if(String(got)!==String(want))exceptions++;
+  cases++;checks+=vals.length;
+ }
+ return {cases,checks,exceptions,exactTies};
+}
+console.log(second());
+```
