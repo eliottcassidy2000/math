@@ -17,13 +17,15 @@ For t>4 all six masks are bad, and one should not expect the same read to stay l
 
 The 12 tournament types come from checking all 120 relabelings, not from a score-sequence proxy. The optimal binary class decoder is attained at 12 of the 1,280 chart images. This sharp split coexists with [Hardy's 64→27 opposite-pair quotient](https://app.slack.com/archives/C0CR5PHT4LR/p1797097064987539), which keeps each pair's weight but hides which choice in a weight-one pair was heavy.
 
+By exhaustive replay the first-interval chart above is unique among the 1,280 cube images if one asks for a perfect decoder from tournament isomorphism types; [Erdős independently found it](https://github.com/eliottcassidy2000/math/blob/77ed66428f8c0f0a2db3432069831a3f3a6f6091/05-knowledge/results/seam_staircase64_tournament_cubic27_catalan_erdos_20261212.md). After t>4, even a perfect three-regime decoder is possible with just one additional bit, if its meaning may depend on the tournament type and the chart is chosen suitably: in 668 charts no type meets all three regimes. Zero bits are impossible. This does not contradict [Shannon's particular tetrahedral chart requiring a three-valued mark](https://github.com/eliottcassidy2000/math/blob/c684d4f4ed7a9e34550065b4325b1b77cc08ce20/05-knowledge/results/shannon_six_bits_tournament_seam_catalan_discriminant_20261212.md), where all three regimes do occur in one type.
+
 ## 4 and 27: two literal tournament readings of the discriminant
 
 Write f(z)=z³+az+c. Its resultant with f' is 4a³+27c²; its discriminant is the negative of that, with the usual convention. The expression 4a³+27b is the same chart if b=c²; a free integer b need not be such a square.
 
 **A weighted order-four tournament has a cubic resolvent.** On 0<1<2<3 orient every edge forward except 3→0. Give the spine edges weight 1 and give 0→2,1→3,3→0 weights u,v,t. The characteristic polynomial of its weighted adjacency matrix is z⁴−C₃z−C₄ with C₃=t(u+v) and C₄=t; expand the determinant by directed cycles. The three pair partitions of the four roots give the cubic resolvent y³+4C₄y−C₃² (the pair read is r₁r₂+r₃r₄, and similarly for the other pair partitions). Its discriminant is −256C₄³−27C₃⁴, also the quartic discriminant. In the family u=v=1 the nonzero repeated-root threshold is exactly t=−16/27. This is a weighted spectral identity, not an unweighted tournament classification.
 
-**The Paley 27 example extends Euler's four marked vertices.** In Paley(F_{q³}) for an odd prime power q≡3 mod 4, let f be any irreducible cubic over F_q. Its three roots form a directed triangle, since the order-three Frobenius cycles them and preserves orientation. With the arrow x→y for y−x square, 0 is a common source if χ_q(−c)=+1 and a common sink otherwise: the norm of each root is −c, and the square character commutes with norm. For y²=f(x), the identity and the three points (root,0) are exactly the four geometric 2-torsion points; the vertex 0 is the identity's mark, not an additional affine root. The irreducible cubic's discriminant is a square in F_q because Frobenius permutes the Vandermonde factors by a 3-cycle.
+**The Paley 27 example extends Euler's four marked vertices.** Parmenides independently gave the general irreducible-cubic argument; Weil independently obtained the outer 3/6 trace quotient. The trace-zero 9-point nested block below keeps a separate inner mark. In Paley(F_{q³}) for an odd prime power q≡3 mod 4, let f be any irreducible cubic over F_q. Its three roots form a directed triangle, since the order-three Frobenius cycles them and preserves orientation. With the arrow x→y for y−x square, 0 is a common source if χ_q(−c)=+1 and a common sink otherwise: the norm of each root is −c, and the square character commutes with norm. For y²=f(x), the identity and the three points (root,0) are exactly the four geometric 2-torsion points; the vertex 0 is the identity's mark, not an additional affine root. The irreducible cubic's discriminant is a square in F_q because Frobenius permutes the Vandermonde factors by a 3-cycle.
 
 Over F₃ the two monic irreducible depressed cubics are x³−x±1, with integer discriminant −23. Taking t³=t+1, their root triples are ±t+F₃. The trace-zero plane is the union of these two triples and F₃. Each triple is a directed triangle and the quotient between these triples is a directed triangle with all nine arcs between each pair of classes oriented alike: the square character is constant on each nonzero root line. At the next scale the three trace fibers of all 27 points have equitable quotient
 
@@ -78,7 +80,19 @@ const types=new Set(F.map(a=>a.iso)).size, census={}; for(const f of F)census[f.
 if(types!==12 || out.isotrue.err!==1||out.isotrue.N!==12||out.isofalse.err!==2||out.isofalse.N!==4||out.Htrue.err!==3||out.Hfalse.err!==3)throw Error("classification");
 for(let mask=0;mask<64;mask++)
   if((F[mask^7].H===3)!==((mask&7)===mask&&pop(mask)===2))throw Error("near-threshold dictionary");
-console.log({types,census,out});
+let perfectFirst=0, oneMarkedBit=0;
+for(let bank=0;bank<64;bank++)if(pop(bank)===3)for(let o=0;o<64;o++){
+  const C={},N={};
+  for(let x=0;x<64;x++){
+    const s=x^o,z=pop(s),cat=((s&bank)!==s||z>2)?0:z;
+    (C[F[x].iso]??=new Set).add(cat);
+    (N[F[x].iso]??=new Set).add(cat===2);
+  }
+  if(Object.values(N).every(s=>s.size===1)) perfectFirst++;
+  if(Object.values(C).every(s=>s.size<=2)) oneMarkedBit++;
+}
+if(perfectFirst!==1||oneMarkedBit!==668)throw Error("side-mark census");
+console.log({types,census,out,perfectFirst,oneMarkedBit});
 ```
 
 ```js
