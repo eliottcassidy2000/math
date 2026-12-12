@@ -59,6 +59,12 @@ The first sum accounts for a marked pair at an endpoint; the second is the conse
 
 That symmetry is not the only reason for a flat edge. At order five, number vertices 0,...,4 and orient increasing only on (0,1),(0,4),(1,2), with all other arcs decreasing. Flipping (0,1) leaves **nine** Hamilton paths but changes the number of directed 4-cycles from 2 to 3. So the two endpoints are neither isomorphic nor converse-isomorphic. Exhausting the smaller orders gives no such flat nonloop. At order five the four directed marked-arc flags of this kind form a single joint F,C orbit. This puts an exact boundary on what the Chan–Pak height can identify in the metagraph, not a proof that all target heights occur.
 
+## 3. The exact finite Collatz read of a marked flip
+
+Rédei's oddness makes the difference polynomial even on every Boolean input; its Boolean finite differences therefore all have even coefficients. Write the displayed quadratic as 2Q(a,b) over the integers. Under the shortcut Collatz map, an input's first r branch decisions are equivalent to its residue mod 2^r. For completeness, if two starts agree mod 2^r, after j≤r prescribed steps their difference is 3^s times the original difference divided by 2^j, where s counts the odd branches. This also shows that starts whose first disagreement is at binary position r have opposite branch choices at tick r. It follows that a marked flip is invisible to the first r shortcut decisions of its Hamilton count **exactly when Q(a,b)≡0 mod 2^(r−1)**. This is a quadratic congruence on the physical attachment rows, not an estimate for stopping times.
+
+For example, at order five let the increasing arcs be (0,1),(0,2),(0,4),(1,3), with the rest decreasing. Flipping (0,1) changes H from 9 to 13: the first two decisions agree (odd, then even) and the third differs. The preceding flat edge at height 9 cannot be distinguished at any Collatz depth even though its metagraph endpoints differ. These examples keep the relational flag and the arithmetic readout separate.
+
 ## Replay (Node.js)
 ```js
 'use strict';
@@ -116,6 +122,7 @@ function fixture(n){
  }
  if(H(x)===H(x^1))marked.push([x,F]);
  }
+ if(n===5)check(H(43)===9&&H(42)===13,'Collatz seam witness');
  if(n===6){check(H(209)===37&&H(208)===37,'first nonloop count');
   const degree=mask=>labels.map(i=>labels.reduce((s,j)=>s+(i===j?0:arc(mask,i,j)),0)).sort().join();
   check(degree(209)!==degree(208),'nonisomorphic');}
