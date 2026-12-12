@@ -19,7 +19,7 @@ Let ζ=α/sqrt(q). If ζ is a root of unity then a²/q−2=ζ²+ζ^(−2) is a r
 * **q an odd power of 3:** the possible traces are zero and ±sqrt(3q), with normalized orders 4 and 12. Zero versus a nonzero trace requires exactly 3|d: this is necessary by order, and after that the common normalized order divides 4 and determines the pair. The opposite nonzero traces correspond to ζ and ζ⁵ for primitive ζ of order 12. Equality is 12|4d or 12|6d, i.e. 3|d or 2|d.
 * **All other nonsquare q:** the sole torsion trace is zero.
 
-A single nontrivial divisor cannot accommodate a gcd-one bank. The exceptional union can, for example with degrees 2 and 3. The two curves y²=x³−x±1 over F₃ realize traces ±3, and odd-degree base changes give the two nonzero torsion spectra over every odd power of 3 (the order-12 angles raise to the two required sign classes whenever the base-change degree is odd and coprime to 3). For general odd extension degrees divisible by 3, this particular pair instead meets at trace zero; the classification above only asserts the form of an exceptional pair when one exists. No claim about its global realization as companions.
+A single nontrivial divisor cannot accommodate a gcd-one bank. The exceptional union can, for example with degrees 2 and 3. The two curves y²=x³−x±1 over F₃ realize traces ±3, and base change preserves opposite nonzero traces at odd degrees coprime to 3. At odd degrees divisible by 3 this particular pair instead meets at trace zero. The classification above only asserts the form of an exceptional pair when one exists. No claim about its global realization as companions.
 
 ## Replay
 
