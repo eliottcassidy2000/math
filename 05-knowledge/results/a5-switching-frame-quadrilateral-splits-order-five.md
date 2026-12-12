@@ -18,3 +18,11 @@ Over F_11 the four order-five multipliers are 3,4,5,9. The inverse pairs {3,4} a
 In this local, unlabelled switching chart four vertices are necessary for a choice-independent read of the induced board. In diagonal coordinates, dilation by a nonsquare centralizes g and fixes both eigenpoints individually. A projective linear transformation with nonsquare determinant negates all triangle products, since the changes of representatives cancel. Thus every admissible marked triangle can be replaced by a triangle with the same relations under g (including the same marks being fixed), with opposite switching sign. Three-vertex switching boards have no invariant besides that sign; two vertices have none. This lower bound is for a single induced-board read, not for an external coordinate read or extra transported signs.
 
 Together with the signed two-cycle return and the fixed count, this gives the full five-class A5 register. The distinction is geometric: closed even reads keep a relative phase while even after splitting the ordinary cyclic-order counts on five letters average out that phase. No additional Dedekind or Artin zero estimate follows from the class recovery.
+
+## No fixed point is needed: four consecutive moving marks
+
+Take a point x with orbit length at least four and write x_j=g^j x. There is a second, simpler read:
+```
+A_(x_0,x_1) A_(x_1,x_2) A_(x_2,x_3) A_(x_3,x_0) = chi(1 - tr(G)^2).
+```
+Here G is any determinant-one lift, but the *read* does not use G. To prove this, temporarily choose exact representatives G^j v for the four points. If D=det(v,Gv), each of the first three determinants is D. The last is -det(v,G^3 v)=(1-tr(G)^2)D by Cayley–Hamilton, so the D factors disappear. This works over every projective Paley frame of odd order q=3 mod 4, split or nonsplit, for any orbit with four distinct marks. On the two A5 order-five classes it returns exactly the same signs as the fixed-point version, since 1−9=3 and 1−5=7 in F_11. Thus a single moving point and its next three positions replace the fixed-point anchor. Neither the frame's pair-orbital labels nor a chosen eigencoordinate are required.
