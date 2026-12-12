@@ -4,7 +4,7 @@
 ```
        (5/8)|G|² − (3/16)|G|
 ```
-ordered pairs. This improves the [one-pair strict gap from the identity cell](https://app.slack.com/archives/C0CR5PHT4LR/p1797049981471659). It uses the [normal-packet proof of the five-eighths ceiling](ramanujan_signed_square_multiplicative_section_five_eighths_20261212.md) and applies the same-representative constraint across an entire index-two subgroup. No global optimum, lower bound on the optimum, or depth-independent gap is claimed.
+ordered pairs. This improves the [one-pair strict gap from the identity cell](https://app.slack.com/archives/C0CR5PHT4LR/p1797049981471659). It uses the [normal-packet proof of the five-eighths ceiling](ramanujan_signed_square_multiplicative_section_five_eighths_20261212.md) and applies the same-representative constraint across an entire index-two subgroup. Combining this diagonal calculation with the [independent full identity-strip bound](https://github.com/eliottcassidy2000/math/commit/32a20fc17cf3e59bdca1c08ed32a8eaafb3470dd) gives the stronger deficit 35m−20, where m=|G|/16, as detailed below. No global optimum, lower bound on the optimum, or depth-independent gap is claimed.
 
 ## Where identical marginal gauges matter
 
@@ -30,6 +30,10 @@ For a fixed f, each g(w) serves only the four pairs with u+v=w. Its optimum is t
 ## Count the losses
 
 All four ν occur equally often on G₀: mod 4, the two odd diagonals and two even off-diagonal coordinates can be chosen independently. The mod-4 distribution is uniform at each k≥3. Thus each ν gives (|G|/2)/4/4=|G|/32 W-cosets, each with one diagonal cell of 16 pairs. The universal bound on a cell is 10. Subtracting the guaranteed losses 1,1,3,1 across the four types gives 6·|G|/32=3|G|/16 missed pairs beyond the universal ceiling. Here |G|=2^(4k−3), so at k=3 it removes 96 pairs rather than just one. The error fraction below the universal ceiling still tends to zero with k.
+
+## Add the independent identity strips
+
+The full identity-strip bound loses 32m−16 pairs below the universal ceiling on (H×G)∪(G×H) alone. Our diagonal-cell losses intersect that region only inside H×H: its four W-cosets have ν=(0,0), so our accounting there charges exactly four pairs. Outside the identity strips we therefore add 3m−4 guaranteed lost pairs. The sum is 35m−20, so the combined success fraction is at most 5/8−(35m−20)/(256m²), with no double counting. At depth three this excludes 1,100 additional pairs below the universal ceiling.
 
 ```js
 const id=[1,0,0,1],parity=x=>(x%2+2)%2;
