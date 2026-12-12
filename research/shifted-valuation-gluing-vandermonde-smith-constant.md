@@ -7,6 +7,8 @@ e^(γ(s−1)) · lcm_i |f'(a_i)|
 ```
 Here γ is Euler's constant. This eliminates residue enumeration at collision primes. It also makes the minimum over s distinct integer shifts explicit: e^(γ(s−1))(s−1)!, attained only by consecutive shifts up to translation and reorder. If all shifts lie in one residue class modulo d, multiply that minimum by d^(s−1); equality means consecutive points on the step-d lattice. The gluing theorem concerns measurable sets of valuation readings; this does not prove general Erdős #25 or an absolute shtuka construction.
 
+[Kaczynski obtained the local formula independently](https://github.com/eliottcassidy2000/math/commit/c9b8a9dada5edebc578410e4a78ba7e2f91ff8ee) and identified the split-order conductor. The interpolation and least-constant results below give the equivalent Smith interpretation and the extremal placement of the shifts.
+
 ## The deepest matching shift maximizes the local ratio
 
 Fix p. Let P_p be the common-integer valuation law and Q_p its product-marginal law. Discard the Haar-null set where some valuation is infinite. In a compatible exact valuation cell, let H be the greatest depth and choose a shift a_i reaching it. Put h_j=v_p(a_i−a_j) for j≠i. The other depths are exactly min(H,h_j): if h_j≠H this is the ultrametric rule, while in the equality case the depth is at least H and cannot exceed H by definition.
@@ -27,7 +29,7 @@ The finite good/bad split in the sharp gluing asymptotic now collapses to the or
 
 An integer value list y interpolates as Σ_i y_i f(T)/((T−a_i)f'(a_i)). Every numerator polynomial f(T)/(T−a_i) is monic integral, so multiplying the interpolation polynomial by lcm_i |f'(a_i)| clears all coefficients. Conversely, take y to be the i-th unit vector. The leading coefficient is 1/f'(a_i), so no smaller common denominator works. In matrix terms this is the smallest L for which L times every integer value list lies in the image of V, i.e. the exponent of its cokernel and thus its largest Smith invariant.
 
-As checks: for two shifts this gives |a₁−a₂|, and for three consecutive gaps x,y it gives x y (x+y)/gcd(x,y). The minimum for s shifts follows by looking at the endpoint product for the smallest shift: the successive ordered distances are at least 1,2,…,s−1. If the shifts are not consecutive, at least one of these inequalities is strict. For consecutive shifts, each product i!(s−1−i)! divides (s−1)! and one equals it. There is also a divisibility statement, not just a bound: (s−1)! divides every L, because the integer value list of the polynomial binom(T,s−1) interpolates uniquely back to it, and its leading coefficient has exactly that denominator. Translation and multiplying the shift lattice by d scale the row products by d^(s−1).
+As checks: for two shifts this gives |a₁−a₂|, and for three shifts with successive gaps x,y it gives x y (x+y)/gcd(x,y). The minimum for s shifts follows by looking at the endpoint product for the smallest shift: the successive ordered distances are at least 1,2,…,s−1. If the shifts are not consecutive, at least one of these inequalities is strict. For consecutive shifts, each product i!(s−1−i)! divides (s−1)! and one equals it. There is also a divisibility statement, not just a bound: (s−1)! divides every L, because the integer value list of the polynomial binom(T,s−1) interpolates uniquely back to it, and its leading coefficient has exactly that denominator. Translation and multiplying the shift lattice by d scale the row products by d^(s−1).
 
 ## Archive cues
 
