@@ -21,7 +21,7 @@ The first column is the walk signature (Z⁰,Z¹,Z²,Z³,Z⁴) from the fixed re
 | 0,0,2,22,582 | 72 | two of 36 |
 | 0,1,2,91,638 | 12 | one of 12 |
 
-In particular the two fourth-walk-only colors (435 and 400) are a six-sheet and a three-sheet fusion of the same 72-size inner orbit type. They cannot be one outer orbit. Physical repair adjacency also retains an 18-neighbor relation whose two inner orbits exchange, and a 12-neighbor relation that remains one inner orbit.
+In particular the two fourth-walk-only colors (435 and 400) are a six-sheet and a three-sheet fusion of the same inner orbit size of 72. They cannot be one outer orbit. Physical repair adjacency also retains an 18-neighbor relation whose two inner orbits exchange, and a 12-neighbor relation that remains one inner orbit.
 
 ## Proof and replay
 
@@ -29,6 +29,7 @@ Start with the variable g for the 525-node chart adjacency from the [triality co
 
 
 ```js
+{
 const n=g.length;
 const tri=[];for(let a=0;a<175;a++)for(const b of g[a])if(b>=175&&b<350){let c=g[a].find(c=>c>=350&&g[b].includes(c));tri.push([a,b,c]);}
 const id=(v)=>[...v].sort((a,b)=>a-b).join(','),ix=new Map(tri.map((v,i)=>[id(v),i]));
@@ -83,4 +84,5 @@ for(let i=0;i<T.length;i++)if(!used.has(i)){const b=new Set(),sizes=[];
  for(const j of orb[i]){used.add(j);if(!b.has(j)){for(const k of inner[j])b.add(k);sizes.push(inner[j].length);}}
  fusion.push([sizes]);}
 console.log(rows.map(([s,n],i)=>[s,n,fusion[i][0]]));
+}
 ```
