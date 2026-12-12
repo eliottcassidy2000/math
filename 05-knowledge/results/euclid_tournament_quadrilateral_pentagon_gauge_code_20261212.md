@@ -20,6 +20,10 @@ Take k five-subsets of S with pairwise intersection at most one, and fix a penta
 
 For any prime q>=5 take m=5q and label S by {0,1,2,3,4} x F_q. The graphs of all affine functions x |-> ax+b on the five x-values give q^2 such five-sets: distinct lines intersect at most once. Hence any k up to q^2 independent lower-prime signs cost **zero extra probes**. In matrix terms the pentagon edge masks span an F_2-linear code of dimension q^2 in which every nonzero word has an induced C5, so no nonzero word is a difference of two permutation comparison matrices. This conclusion is about a family with known triangle bank and does not assert an optimal bank for every modular hierarchy.
 
+## An exact affine-space refinement
+
+For m=5^d, take the labels to be all points of F_5^d and use **every** affine line as a five-set. Two distinct points determine exactly one such line, so this exhausts the available pair addresses with no overlap. The same construction carries exactly binom(m,2)/10 = m(m-1)/20 distinct assigned phase bits using at most binom(m,2) probes, with independent ten-pair local decoding on each line. This is the maximum possible number of five-sets for this particular pair-disjoint five-set construction, by counting the ten pairs reserved for each local decoder. No optimality over arbitrary codes is claimed.
+
 ## Actual 9-vertex replay
 
 Directly forms the 240 labeled tournaments and evaluates coherent four-cycles in both directions. Output: 240 distinct ten-bit signatures.
