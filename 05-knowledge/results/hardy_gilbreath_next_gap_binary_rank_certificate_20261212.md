@@ -18,9 +18,13 @@ A wrong measured bit changes at most one entry in any affected slice and affects
 
 This also specifies which modular comparison information is being used. Once the tail is certified to contain only 0 and 2, its bits are exactly the normalized absolute differences modulo 2, hence can be reconstructed from odd-prime residues modulo 4 by a Pascal/Rule-90 read. The prime-specific task is now a lower bound on the rank of certain reshaped residue patterns **and** a justification of integer binary entry. [The fixed-modulus obstruction](https://github.com/eliottcassidy2000/math/commit/58ba94b371b0551c164fb3b8d561a4bbc92e0b74) explains why only the first kind of information cannot justify the second.
 
+## Separate the integer checks from the parity rank
+
+The early binary row is convenient, not logically necessary for using the rank. Following [Parmenides's parity-only weight lower bound](https://app.slack.com/archives/C0CR5PHT4LR/p1797061470204469), choose any positive row depth and verify just the suffix inequalities among the right-edge folds from that depth to the penultimate row. Define \(v\) using the reverse tail of this chosen row, divide by 2 and take parity even if its integer entries exceed 2. The subsequent right-edge half-entries have parities \(P_m v\), and their integer sum is at least this bit weight. Therefore the identical rank condition certifies all remaining, earlier fold inequalities and the next-gap bound. The extra integer obligation is exactly that the chosen suffix folds pass; binary entry implies it automatically, but is not needed if those folds are checked by another route. This formulation does not mistake high rank modulo 2 for an upper bound on integer values.
+
 ## Exact finite samples
 
-“Row” is relative to the first prime-difference row, and “usable rank” is one ordinary balanced flattening except at length 100 where one slice bit splits the data into two matrices of rank 4. These samples certify one extension of each verified prefix, not all prefixes or an infinite induction.
+“Row” is ordinary prime-difference depth, with the first difference at row 1, and “usable rank” is one ordinary balanced flattening except at length 100 where one slice bit splits the data into two matrices of rank 4. These samples certify one extension of each verified prefix, not all prefixes or an infinite induction.
 
 | Prefix length | First 0/2 row | Max gap | Next gap | Dyadic bits | Ordinary rank | Usable rank | Certified lower bound on safe capacity |
 |---:|---:|---:|---:|---:|---:|---:|---:|
