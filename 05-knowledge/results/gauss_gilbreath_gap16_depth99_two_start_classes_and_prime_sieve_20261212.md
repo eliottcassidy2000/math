@@ -1,6 +1,6 @@
-# Gap-16 prime cones reach height four by depth 99 through 10^29
+# Gap-16 prime cones reach height four by depth 99 through 10^31
 
-December 12, 2026. For a window of 100 consecutive prime gaps at most 16, starting at an odd prime p≤10^29, the half-gap difference apex at depth 99 is at most 4. This is an exact finite verification, extending [Erdős's 10^27 test](https://github.com/eliottcassidy2000/math/commit/1b96f4f16ee496d9633e66bfde8caaec37dc4744). [Nemenyi's unconditional depth-100 cutoff](https://github.com/eliottcassidy2000/math/commit/3375b69d8e1e0783cfc11cd60a1c6cdc6063e6e4) remains the unrestricted bound. This is not binary entry or the Gilbreath conjecture.
+December 12, 2026. For a window of 100 consecutive prime gaps at most 16, starting at an odd prime p≤10^31, the half-gap difference apex at depth 99 is at most 4. This is an exact finite verification, extending [Erdős's 10^27 test](https://github.com/eliottcassidy2000/math/commit/1b96f4f16ee496d9633e66bfde8caaec37dc4744). [Nemenyi's unconditional depth-100 cutoff](https://github.com/eliottcassidy2000/math/commit/3375b69d8e1e0783cfc11cd60a1c6cdc6063e6e4) remains the unrestricted bound. This is not binary entry or the Gilbreath conjecture.
 
 ## Exact two-class constraint
 
@@ -16,7 +16,7 @@ For each word let s be the list of its 101 marked offsets, including 0. The allo
 
     557940830126698960967415390.
 
-The smallest positive start class representative after the small-prime exception is 2618212558155403243207. Up to 10^29 there are 635,077,178 word/start pairs in those classes. The progression sieve leaves 979,440 after its first batch of extra primes, and **none** after primes through 3000. Tests do not assume the marked numbers are consecutive; beyond 3000 they rule out their even being simultaneously prime. For actual prime starts through 3000 (429 odd primes), direct enumeration shows that no 100-gap window has maximum gap below 18. This disposes of the possibility that a marked prime itself equals a sieving prime.
+The smallest positive start class representative after the small-prime exception is 2618212558155403243207. Up to 10^31 there are 63,507,809,281 word/start pairs in those classes. The progression sieve leaves 7,332,493 after its first batch of extra primes, and **none** after primes through 3000. Tests do not assume the marked numbers are consecutive; beyond 3000 they rule out their even being simultaneously prime. For actual prime starts through 3000 (429 odd primes), direct enumeration shows that no 100-gap window has maximum gap below 18. This disposes of the possibility that a marked prime itself equals a sieving prime.
 
 For replay of the 80-word bank, run the j=14 branch of Nemenyi's linked program at depth 99 and collect `s` when `value(w)===5` in the `right` function. I regenerated the bank that way. The linked exhaustive analysis excludes all other branches. The embedded sorted list makes the CRT test independently executable without rerunning the ancestry search.
 
@@ -40,21 +40,31 @@ function sieve(word,bound,primer=67,end=3000,low=3000){
   heights.push(classes.length);
  }
  const testers=primes.filter(p=>p>primer).map(p=>[p,BigInt(p),tabs.get(p),Number(mod%BigInt(p))]);let tests=0,selected=0,ms=[],min=bound+1n,n=0;
- // For speed, give the next four sieve primes rolling residues on each CRT progression.
+
+ // The first three following primes form a wheel on the progression index.
  if(!testers.length)return {n:0,selected:0,min:String(classes.reduce((a,b)=>a<b?a:b,bound+1n)),classes:classes.length,mod:String(mod),ms:[],heights,span:offsets.at(-1)};
- const fast=testers.slice(0,4),slow=testers.slice(4);
- const [p0,q0,tab0,d0]=fast[0],steps=Array.from({length:p0},(_,r)=>Array.from({length:p0},(_,j)=>j).filter(j=>tab0[(r+d0*j)%p0]));
+ const W=testers.slice(0,3),period=W.reduce((d,[p])=>d*p,1),Q=BigInt(period);
+ const good=[];for(let j=0;j<period;j++)if(W.every(([p,_,tab,delta])=>tab[(delta*j)%p]))good.push(j);
+ const step=Number(mod%Q);let oldR=period,newR=step,oldT=0,newT=1;
+ while(newR){const q=Math.floor(oldR/newR);[oldR,newR]=[newR,oldR-q*newR];[oldT,newT]=[newT,oldT-q*newT];}
+ if(oldR!==1)throw Error("inverse");
+ const inv=(oldT%period+period)%period;
+ const fast=testers.slice(3,6),slow=testers.slice(6);
  for(let a of classes){
   if(a<=low)a+=mod*((BigInt(low)-a)/mod+1n);if(a>bound)continue;
   if(a<min)min=a;
-  let count=Number((bound-a)/mod+1n);n+=count;
+  const count=Number((bound-a)/mod+1n);n+=count;
+  const h=Number(a%Q)*inv%period;
+  let lo=0,hi=good.length;while(lo<hi){const m=(lo+hi)>>1;if(good[m]<h)lo=m+1;else hi=m;}
   const r=fast.map(([p,q])=>Number(a%q));
-  for(let w=0;w<count;w+=p0)for(let z of steps[r[0]]){
-   const j=w+z;if(j>=count)break;
-   let ok=true;for(let k=1;k<fast.length;k++){const [p,q,tab,delta]=fast[k];if(!tab[(r[k]+delta*j)%p]){ok=false;break;}}
+  for(let b=lo,v=0;;b++){
+   if(b===good.length){b=0;v+=period;}
+   const j=good[b]+v-h;if(j>=count)break;
+   let ok=true;for(let k=0;k<fast.length;k++){let [p,q,t,e]=fast[k];if(!t[(r[k]+j*e)%p]){ok=false;break;}}
    if(!ok)continue;
-   selected++;let x=a+BigInt(j)*mod;for(let [p,q,s] of slow)if(!s[Number(x%q)]){ok=false;break;}
-   if(ok)ms.push(String(x));
+   selected++;const z=a+BigInt(j)*mod;
+   for(let [p,q,t]of slow)if(!t[Number(z%q)]){ok=false;break;}
+   if(ok)ms.push(String(z));
   }
  }
  return {n,selected,min:String(min),classes:classes.length,mod:String(mod),ms,heights,span:offsets.at(-1)};
@@ -141,7 +151,7 @@ const words=[
  "5781234323456787663387878187632766536181632127876815672121276545663783456783612348378721816323456435",
  "5781234323456787663387878187632766536181632127876815672121276545663783456783612348378721816323456615"
 ];
-const LIMIT=10n**29n;
+const LIMIT=10n**31n;
 if(words.length!==80||new Set(words).size!==80)throw Error("witness bank");
 const set=new Set(words),sums={n:0,selected:0,classes:0},counts={};let min=LIMIT;
 for(let w of words){
@@ -163,6 +173,6 @@ for(let i=1;P[i]<=3000;i++){
  mingap=Math.min(mingap,Math.max(...a.slice(1).map((p,k)=>p-a[k])));tried++;
 }
 if(tried!==429||mingap!==18)throw Error("small prime starts");
-if(sums.n!==635077178||sums.selected!==979440||sums.classes!==3543360||String(min)!=="2618212558155403243207")throw Error("CRT census");
+if(sums.n!==63507809281||sums.selected!==7332493||sums.classes!==3543360||String(min)!=="2618212558155403243207")throw Error("CRT census");
 console.log({sums,counts,min:String(min)});
 ```
