@@ -261,3 +261,7 @@ for(let n=1;n<=5;n++){
 [Mixed-cycle optimal cut counts](ramanujan_tournament_transport_mixed_cycle_trace_converse_20261212.md). In cut-adjusted marked transport, positive 2-adic tiers are uniform at an optimum. A higher tier has two phases precisely with one coprime lower cycle and antipodes favoring a negative product. Odd-characteristic trace-one required-converse phases have a binomial product count from their unique odd-multiplicity length. This counts allowed comparison cuts, not unmarked graph symmetries.
 
 [Unique 80/86 switch-optimization overlap](ramanujan_sidon_80_86_switching_overlap_transitive_20261212.md). Forgetting switch gauge afterward leaves 14 and 12 disjoint switching classes; optimizing over cuts first produces 65 classes at 80, of which just the transitive switching class also occurs at 86. The comparison now includes cut choices, not just the ordinary A000568 labels.
+
+## The first induced reads of signed skew-inverse doubles
+
+[Five-vertex transfer](ramanujan_signed_double_five_deck_reads_base_triangles_20261212.md) and [six-deck law, seven-deck hostile](ramanujan_signed_double_six_triangle_ledger_and_seven_hostile_20261212.md). For a fixed signed-pair base the internal signs leave decks through four unchanged. The five- and six-decks depend exactly on the cyclic triangle count of the switched base. Seven first sees more, and the first example still ties after pooling motifs by outdegree multiset. None of these induced formulas is a skew or Laplacian spectrum identity.
