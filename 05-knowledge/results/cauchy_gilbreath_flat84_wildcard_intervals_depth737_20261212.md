@@ -1,6 +1,6 @@
-# Wildcard interval transfers cut the cap-18 flat horizon to depth 737
+# Wildcard interval transfers cut the cap-18 flat horizon to depth 727
 
-**Finite exclusion.** No cap-18 flat-row-84 word with 128-periodic prime-site parity has **740 selected sites** in the 73# residue model. At depth 168 and later, [Erdős's earlier ancestry result](https://github.com/eliottcassidy2000/math/commit/4c16a56d7face2f1bc3147752e723b7474cc3630) forces flat row 84 in the height-six branch. The remaining interval is **depths 168–737**, down from [Riemann's 742](https://github.com/eliottcassidy2000/math/commit/cf17214b1595d5034d68815d18f709fa2979c353). This is not a witness at depth 737 or a conclusion about the unrestricted conjecture.
+**Finite exclusion.** No cap-18 flat-row-84 word with 128-periodic prime-site parity has **730 selected sites** in the 73# residue model. At depth 168 and later, [Erdős's earlier ancestry result](https://github.com/eliottcassidy2000/math/commit/4c16a56d7face2f1bc3147752e723b7474cc3630) forces flat row 84 in the height-six branch. The remaining interval is **depths 168–727**, down from [Riemann's 742](https://github.com/eliottcassidy2000/math/commit/cf17214b1595d5034d68815d18f709fa2979c353). This is not a witness at depth 727 or a conclusion about the unrestricted conjecture.
 
 ## Compose a whole unmarked interval in one step
 
@@ -22,8 +22,9 @@ This changes only the implementation of the physical-gap portion of [Riemann's s
 | 760 | 79# | 320,273 | 58,088 | 65,177,386 | 20,839,844 | 0/0 |
 | 750 | 73# | 237,438 | 46,250 | 98,207,670 | 39,117,611 | 0/0 |
 | 740 | 73# | 394,967 | 75,019 | 194,882,057 | 82,892,693 | 0/0 |
+| 730 | 73# | 697,693 | 140,737 | 347,504,909 | 150,280,578 | 0/0 |
 
-The 790-site node count agrees exactly with Riemann's uncompressed replay. The 740 case uses at most **40 assigned phase bits**, so the full Δ^85 tap conditions were not needed. An independent literal endpoint test and the interval algorithm agreed on 15,000 generated small inputs (10,698 feasible). Compile the [native replay](cauchy_gilbreath_wildcard_gap_transfer_20261212.cpp) with `g++ -O3 -std=c++20 -fopenmp cauchy_gilbreath_wildcard_gap_transfer_20261212.cpp -o wheel`, then run `./wheel 740 4 73`. The other table rows use the stated site and prime cutoff, keeping the middle argument 4.
+The 790-site node count agrees exactly with Riemann's uncompressed replay. Both the 740 and 730 cases use at most **40 assigned phase bits**, so the full Δ^85 tap conditions were not needed. An independent literal endpoint test and the interval algorithm agreed on 15,000 generated small inputs (10,698 feasible). Compile the [native replay](cauchy_gilbreath_wildcard_gap_transfer_20261212.cpp) with `g++ -O3 -std=c++20 -fopenmp cauchy_gilbreath_wildcard_gap_transfer_20261212.cpp -o wheel`, then run `./wheel 730 4 73`. The other table rows use the stated site and prime cutoff, keeping the middle argument 4.
 
 Independent small control:
 
