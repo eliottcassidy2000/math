@@ -27,6 +27,20 @@ For the matching lower bound, collapse each fixed local line to its common flip.
 
 View 121^k labels as an affine space over F_121. Each pair belongs to exactly one 121-point line, whose F_11 chart inherits the result above. Every discordance restriction to a 121-point line is a permutation graph, so all its flips agree. The incidence graph of these large lines is connected (join a point of either line to a point of the other). On a spanning tree, one probe at an intersection ties the two line flips. With B=binom(121^k,2)/7260 this uses at most **5897B−1** probes. This is a new upper bound for the order-promise reader, not for arbitrary tournaments.
 
+## Odd-dimensional amplification with just 121 leftover directions
+
+The same leading constant holds for **all** m=11^d, not just even d. For odd d>=3, split V=W⊕U over F_11 with dim U=3 and dim W=d−3 even. Regard W as a vector space over F_121. Its one-dimensional F_121 subspaces split its nonzero directions into disjoint two-dimensional F_11 subspaces P. For each P, identify it linearly with a two-dimensional subspace of U=F_(11^3), say by i_P. In P⊕U take all 11^3 two-dimensional graphs
+
+    { (v, a i_P(v)) : v in P },   a in F_(11^3).
+
+For each v!=0, multiplication by i_P(v) is invertible. Thus these graphs and those from the other P partition every vector with nonzero W coordinate into two-dimensional direction blocks. Add any one two-dimensional subspace in U. The only remaining projective directions are the 121 points of PG(2,11) outside that one line.
+
+In each affine coset of a two-dimensional direction block use the 5,896-reader chart. For each of the 121 leftover directions use the 44-reader chart on each of its affine eleven-point lines. Every pair belongs to exactly one chart, and the intersection graph of all charts is connected: the unique chart containing the pair of a point from each of two charts connects them. One relay per spanning-tree edge ties the chart flips under the same order promise. Therefore, with N=binom(m,2), the number of probes is at most
+
+    5897 · (N−605m)/7260 + 495m − 1.
+
+Here the leftover line count is 121m/11=11m, each with 55 comparison pairs, and each costs at most 45 with its allocated relay. Together with the even-dimensional construction this gives a uniform leading coefficient 5897/7260 on all powers of 11, with only a linear loss in odd dimension. This is an upper bound for the order-promise problem; the fixed 121-label chart lower bound does not apply to all architectures in higher dimension.
+
 ## Exact replay
 
 Each branch probes only finite Boolean feasibility, and removes a branch only by a violated six-point obstruction or by the explicit nonconstant constraint.
