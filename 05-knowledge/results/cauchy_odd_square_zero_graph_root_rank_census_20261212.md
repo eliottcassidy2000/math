@@ -74,3 +74,62 @@ for(const n of [1,3,5,7]){
  console.log({n,targets:U,rootable:actual});
 }
 ```
+
+
+## Even alternating targets are exactly the preceding odd census, with ranks paired
+
+There is a simple rank dictionary on the alternating side of the even-size problem. For n=2s and even r, the number of **alternating** square-zero targets at rank r is
+```
+T(s−1,r) + T(s−1,r−1),
+```
+where out-of-range ranks count as zero. The first summand has image not containing 1, and the second has image containing 1. There are no alternating targets at odd rank. In particular **the total number of alternating targets in even order n equals the total number of symmetric targets in odd order n−1**.
+
+Indeed, the standard bilinear orthogonal complement of 1 has radical span(1), and its quotient is symplectic of dimension 2s−2. An isotropic r-space not containing 1 is a lift of an isotropic r-space in the quotient with 2^r choices of section. If it contains 1, it descends to an isotropic (r−1)-space with unique lift. The number of nonsingular alternating r×r forms equals the symmetric count S_(r−1), and is S_r/2^r; this follows immediately from the symplectic group count above. These are precisely the two summands.
+
+[The complete marked-basis criterion](https://github.com/eliottcassidy2000/math/commit/493428ee2615c203d4c8752c031d109cfac9fac0) accepts the first summand when n−2r > r mod 4, and the second when n−2r ≥ r mod 4. Thus in even order:
+ 
+* For n≡0 or 2 mod 8 **all alternating square-zero targets are rootable**.
+* For n≡4 mod 8 only the maximal even rank r=s fails; its image necessarily contains 1.
+* For n≡6 mod 8 only the part of rank r=s−1 **not** containing 1 fails.
+
+In the two failing progressions the excluded summand is exactly the maximum-rank layer of the preceding odd-dimension census. Hence the same **26.2488%** limit holds for the fraction of *alternating* even-order targets that are rootable along n≡4 or 6 mod 8. For example n=4 has four alternating square-zero targets and one rootable; n=6 has 76 and 16. The statements concern the alternating stratum, not the nonzero-diagonal even targets counted separately by Parmenides.
+
+### Even replay
+
+```js
+function count(s,r){
+ let a=1n,b=1n;
+ for(let i=0;i<r;i++){a*=(1n<<BigInt(2*s-i))-(1n<<BigInt(i));b*=(1n<<BigInt(r))-(1n<<BigInt(i));}
+ for(let j=1;j<=Math.ceil(r/2);j++)a*=((1n<<BigInt(2*j-1))-1n),b*=1n<<BigInt(2*j-1);
+ a*=1n<<BigInt(r*(r+1)/2);if(a%b)throw Error("nonintegral");
+ return a/b;
+}
+function graphRoots(n){
+ const E=[],A=new Uint8Array(n), G=A.slice();let previous=0;
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)E.push([i,j]);
+ const pos=x=>31-Math.clz32(x&-x), prod=(v,X)=>{let a=0;for(;v;v&=v-1)a^=X[pos(v)];return a;};
+ const seen=new Set(),rk=Array((n>>1)+1).fill(0);
+ for(let id=0;id<1<<E.length;id++){
+  const gray=id^(id>>1);if(id){const [a,b]=E[pos(gray^previous)];A[a]^=1<<b;A[b]^=1<<a;}previous=gray;
+  for(let j=0;j<n;j++)G[j]=prod(A[j],A);
+  if(G.some((x,j)=>(x>>j&1)||prod(x,G)))continue;
+  let m=0,k=0;for(let a=0;a<n;a++)for(let b=a;b<n;b++,k++)if(G[a]>>b&1)m+=2**k;
+  if(seen.has(m))continue;seen.add(m);
+  const B=new Uint8Array(n);let r=0;
+  for(let x of G)while(x){const p=pos(x);if(!B[p]){B[p]=x;r++;break;}x^=B[p];}
+  rk[r]++;
+ }
+ return rk;
+}
+const T=(s,r)=>r<0||r>s?0n:count(s,r);
+for(const n of [2,4,6]){
+ const s=n/2,t=s-1, totals=[],good=[];
+ for(let r=0;r<=s;r++){
+  if(r%2){totals.push(0);good.push(0);continue;}
+  const x=T(t,r),y=T(t,r-1),q=n-2*r,w=r%4;
+  totals.push(Number(x+y));good.push(Number((q>w?x:0n)+(q>=w?y:0n)));
+ }
+ const obs=graphRoots(n);if(String(good)!==String(obs))throw Error([n,good,obs]);
+ console.log({n,targets:totals,rootable:good});
+}
+```
