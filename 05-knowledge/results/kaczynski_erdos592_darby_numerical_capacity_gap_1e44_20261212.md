@@ -1,4 +1,6 @@
-# A fixed-size pivot improves the explicit Darby capacity gap to 10^-44
+# A fixed-size pivot improves the explicit Darby capacity gap to 2·10^-19
+
+**Strongest bound (same-session addendum): 28/43 minus 2·10^-19.** First the fixed-size pivot scheme below improved Shannon's 10^-104 to 10^-44. Then [Gauss's independent square-root/tent argument](https://github.com/eliottcassidy2000/math/blob/9737ac6090c16840356cc50442da1e73b25863f94eb/05-knowledge/results/gauss_erdos592_explicit_capacity_gap_ferrers_cluster_stability_20261212.md) reached 10^-23. Combining Gauss's sharp scalar slack estimate and tent transfer with the fixed-size pivot and aggregate open-path edits below gives the stronger value. See the addendum at the end. The finite witness size is still not explicit, and #592 is not settled.
 
 2026-12-12. [Shannon's quantitative Darby theorem](https://github.com/eliottcassidy2000/math/commit/b2c4283aca4c8b598da27b97c20a3dc52338d9c4) gives the nested moment transfer and an explicit gap 10^-104. Keep its ordered Ferrers compression and the same moment transfer. Two changes to the ordinary-kernel estimate yield
 ```
@@ -61,3 +63,27 @@ if(n*A>=d || 29n*1032n*D+34n*1032n*A>=19n*A*D)
 The receipt checks the final parameter margin, not the graph edit lemma. An invalid alternative is to discard a residual merely because its neighborhoods are small; without the degree charge, its vertex mass can remain near one.
 
 Archive cues: [residual degree filtration](https://github.com/eliottcassidy2000/math/commit/50c8a5bf), [Galois ramification cluster trees](https://github.com/eliottcassidy2000/math/commit/7b8787b0), and [exact pivot/endpoint decoders](https://github.com/eliottcassidy2000/math/commit/56fbaf23).
+
+
+## Addendum: Gauss's linear wedge estimate meets the fixed-size pivot
+
+Use the scalar gate and Goodman identity from Gauss's proof as inputs. Let eta=sqrt(D). After Ferrers deletion they bound the defective complement wedge mass by beta=18 eta² and give
+```
+int |d_Q-1/K| <= 3 eta+72 eta² <= 4 eta   (eta<=10^-6).
+```
+Gauss uses increasing rank for the outdegree, so the retained kernel is lower triangular rather than upper triangular. Reflect that rank for the fixed-pivot argument, or use the reversed order consistently. The retained Ferrers orientation is transitive, so its open directed two-path mass is zero. In particular the fixed-pivot/aggregate repair proof applies with the new beta and degree bound.
+
+Here are all the modified constants:
+- sqrt(beta)<=4.25 eta. The same residual inequality yields (s-1/16)|R| <= (51*4.25+4)eta. Its internal edit is <=74 eta, so Delta<=54*4.25 eta+74 eta<305 eta.
+- The degree deviation of the cluster union is <=310 eta. The mass outside substantial classes and the sum of their size deviations are each <=2480 eta. For eta<=10^-6 their number is K, their sizes are >=1/5, and at most 4960 eta labels need assigning or moving.
+- P<=beta+3 Delta<=916 eta. The constant-direction edits summed over one rectangle per pair are at most 20P as before. The cyclic-class gate is valid since 25*20*916 eta<1 in the stated range. Consequently the full distance from the retained Ferrers kernel to the balanced ordered kernel is <=(305+40*916+2*4960)eta<47000 eta.
+- Sorting the degree values and reversing the row fill now costs at most 8(D+3(47000 eta+3D))<1200000 eta, exactly as in the earlier reverse-packing step.
+
+For eta>=10^-6 the resulting bound ||W-F_K||_1<=1200000 sqrt(D) is automatic from L¹ distance <=1. The zero-slack case follows by the equality theorem or applying the proof with arbitrarily small positive eta and choosing one of the two rank models. Thus the estimate is global and can be averaged by Jensen, not truncated at a threshold.
+
+For delta=2·10^-19 the mean per-bit replacement cost is at most epsilon=1200000 sqrt(43 delta/18)<1/1200. Gauss's tent contradiction requires 1/86 <= (41/3)delta+13 epsilon, which is impossible. Its nested Ramsey reduction and its treatment of arbitrary special-spoke dependence are unchanged. The rational checks are:
+```js
+const Z=10n**19n,A=1200n,C=1200000n;
+if(C*C*43n*2n*A*A>=18n*Z || 86n*(82n*A+39n*Z)>=3n*Z*A)
+  throw Error("no final tent margin");
+```
