@@ -37,3 +37,16 @@ Its no-small-values hypothesis is inherited on the earlier interval. Repeating r
 If n is the first return to 5, then n≥15 and Q(u)≥6 for 9≤u<n by the proved absence of 1–4 there. Its parent values are drawn from the known positions of 1–4. The only ordered pair with Q(i)+Q(j)=5, j≥2 and W≥6 is (i,j)=(6,2), with W=6. Indeed at (6,2) the parent values are (4,1); the other possibilities for sum 5, namely (1,4),(2,3),(3,2), have W≤5. Then Q(n−3)=6, and equality in rollback forces Q(n−7)=n−7. With k=n−7≥8 these are exactly the forbidden configuration above. This leaves only Q(7)=Q(8)=5.
 
 The distinction from the conditional omission of 7 is that here an exact saturation first forces another saturation three places earlier, so the index descent ends in the checked prefix. For 6 and 7 there are still additional ordered parent cases; this argument does not rule them out.
+
+## A first low return, if any, has to be 7 rather than 6
+
+On a defined prefix, let n≥15 be the first value ≤7 since index 14, if there is one. The results above and Fermat's fixed 1,2,3 occurrences exclude 1–5. Suppose Q(n)=6. Fermat's parent-pair list for the first low return then leaves only (i,j)=(8,2), with W=8. It forces
+```
+Q(n−3)=8,  Q(n−2)=n−2,  Q(n−9)=n−9.
+```
+Put m=n−3 and let a=m−Q(m−1) be the first parent of the 8 at m. Both parent values of 8 are at most 7, so their occurrences are among the initial terms through index 11: the first low return is still in the future and none of indices 12–14 has a value ≤7. Thus a≤11 and Q(a+1)≤8. But the recurrence at the following saturation gives
+```
+m+1 = Q(m+1) = Q(m+1−8) + Q(a+1)
+                ≤ (m+1−8) + 8.
+```
+Equality forces Q(n−10)=n−10. This is consecutive with the already forced saturation at n−9. Noninitial consecutive saturations at k,k+1 with k≥5 are impossible: Q(k+1)=1+Q(k+1−Q(k−1))≤k+2−Q(k−1)≤k since Q(k−1)≥2. Here k=n−10≥5. Thus 6 cannot be the first low return. In particular any appearance of 6 after index 11 must be preceded by an appearance of 7. The first occurrence of 7, if it exists, must come from one of the five ordered pairs (6,5), (8,3), (9,2), (10,2), (11,2) in Fermat's list, now with no earlier low exception cases.
