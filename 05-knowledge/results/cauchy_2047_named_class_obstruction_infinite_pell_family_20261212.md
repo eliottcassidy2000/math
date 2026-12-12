@@ -19,6 +19,14 @@ A unit square mod q has Jacobi symbol +1, so both signs are impossible. Thus [P]
 
 At ell=3,t=23 we recover q=89 and D=2047; the two total-positive certificates are 181+4sqrt(2047) and 46+sqrt(2047). The second identifies the ordinary and narrow class of P with the class of the ramified prime over 23.
 
+## The two classes split off, uniformly in ell
+
+[Hardy's simultaneous marked-89 calculation](https://github.com/eliottcassidy2000/math/commit/859ced87d408d618dd98cf2576102ec2e93f5ba5) suggests that the subgroup above is actually a direct factor for the variable-q family. Replace the Legendre read at 89 by the Jacobi read at q.
+
+On ideals prime to 2q, use the two characters chi4(I)=(-1)^((N(I)-1)/2) and chiq(I)=(N(I)/q), extended multiplicatively to fractional ideals prime to 2q. Every class has a representative prime to this finite set by approximation. For a principal ratio prime to 2q, the generator is a local unit there, so locally it can be written in the integral basis after clearing denominators coprime to 2q; such denominators contribute square norms and don't affect either read. For integral alpha=x+y sqrt(D) with odd norm, x,y are of opposite parity and signed N(alpha)≡x²+y²≡1 mod 4. Thus chi4 measures exactly the sign of this signed norm on principal ideals and descends to the narrow group. Modulo q the signed norm is a unit square; because q≡1 mod 4, its absolute norm is also a Jacobi square. So chiq descends to the ordinary group as well.
+
+P has character values (−,−), since its norm is ell. The nontrivial element of the sign kernel has values (−,+): take the principal ideal of 2+sqrt(D), a mixed-sign element of odd norm prime to q, since D>4 and its signed norm reduces to 4 mod q. These two pairs form a basis of the character-value group. On the generated C2×C2 subgroup, the combined read is an isomorphism. Consequently it is a retraction and the subgroup is a direct factor. Similarly [P] splits off C2 in the ordinary group via chiq. The residual narrow and ordinary factors are isomorphic under forgetting signs: each class in ker chiq has precisely one lift on which chi4 is +. In particular neither marked bit lies in the subgroup of squares of the narrow class group. This claims a split factor, not that the complementary factor is trivial.
+
 ## The exact size of this family
 
 For each fixed ell there are infinitely many distinct squarefree D of this shape with the stated t conditions. In fact the t's have natural density
@@ -31,7 +39,7 @@ There are (ell−1)/2 allowed residue classes mod 4ell. For p≠2,ell, the p² t
 
 On the Paley tournament of order ell use a→b iff b−a is a nonzero square. For a named origin, the relevant orientation is t→0: because −1 is a nonsquare, that edge is equivalent to (t/ell)=−1. Exactly that one oriented edge certifies failure of the two norm equations through the aggregate character on q. The reverse edge does not certify a principal class. For ell=3,t=67 one has q=5·53 and D=17755, squarefree, with (t/3)=+1. Both 3 and −3 are nonsquares mod 5 already (and also mod 53); the same ideal factorizations apply, so the named class is still nonprincipal. Thus the edge is a sufficient obstruction, not a complete dictionary. Here the product of the two local characters is +1 while each is −1, a concrete loss of information under the aggregate read.
 
-This exclusion applies to a quadratic-sized subfamily of radicands whose two factors have a prescribed relation. It is not progress claiming density zero or positivity for class number one in the full set of real quadratic fields. Its use is to rule out this particular norm-generator shortcut and keep track of *which* ideal class survives.
+This exclusion applies to an order-sqrt(Z) subfamily of radicands up to Z whose two factors have a prescribed relation. It is not progress claiming density zero or positivity for class number one in the full set of real quadratic fields. Its use is to rule out this particular norm-generator shortcut and keep track of *which* ideal class survives.
 
 ## Three older archive tests
 
