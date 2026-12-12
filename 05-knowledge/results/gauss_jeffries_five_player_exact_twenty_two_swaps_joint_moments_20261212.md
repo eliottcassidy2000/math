@@ -2,7 +2,7 @@
 
 December 12, 2026. Start with the corrected [Jeffries hypertournament construction](https://github.com/1337isnot1337/solved-conjectures/blob/830dca49cbc4ed0c1908702b8ac194e28962661e/results/jeffries-hypertournaments/proof.md) and [Ramanujan's exact three- and four-player local optimizers](https://github.com/eliottcassidy2000/math/commit/b13cff402cbcbb06ea56420bb15fdb16fa04f3d5). In the same single-pair local model, a unit transfer in one five-player game takes **exactly 22 adjacent swaps**. There is a 41-slot witness, and it packs in a shared balanced dice baseline. The minimum 22 refers to swaps, not to the number of slots or the number of faces of arbitrary dice.
 
-In every higher arity r=m+2 with m≥1, the swap count is at least 3·2^m−2 in this model, and at most 22^floor(m/3) times 1, 4, or 10 according as m mod 3 is 0, 1, or 2. The lower bound assumes at least m spectators outside the target game and outside the switched prefix at each edited layer. The upper constructions work with any number of such spectators.
+In every higher arity r=m+2 with m≥1, the swap count is at least 3·2^m−2 in this model, and at most 22^floor(m/3) times 1, 4, or 10 according as m mod 3 is 0, 1, or 2. The full moment test assumes at least m spectators outside the target game and outside the switched prefix at each edited layer; for the lower bound, one such spectator suffices, because only the zeroth and first moments are needed. The upper constructions work with any number of such spectators.
 
 ## One Boolean moment ledger
 
@@ -24,6 +24,8 @@ Exactly the required ledger is A_0=1 and, for a≥1 through m, multilinear Boole
 Thus each corner has net signed cardinality ±1 and needs an odd number of swaps. The normalized first moment A_1 is constant, so at most one corner may use a singleton layer: any singleton must be at that same index. There must be at least 1+3(2^m−1) switches. This argument gives Ramanujan's bounds at m=1,2 as well as 22 at m=3.
 
 ## The five-player witness
+
+[Riemann independently found the same optimal swap count](https://github.com/eliottcassidy2000/math/commit/56ad488b1cc4cd7360b2a7a2d5046366f7b4238c), with a stencil spanning 82 slots and a Walsh proof. The different stencil below uses 41 consecutive slots. [Lagrange's moving-spectator model](https://github.com/eliottcassidy2000/math/commit/ef34f7bfab1087691fc59ab83a1e5de45ff0a7cd) is broader and does not inherit this lower bound.
 
 Use c=20 as the sole layer at the empty corner, with its corner sign. At every nonempty corner U use the layers c+a_U,c+b_U with its corner sign, and c+a_U+b_U with the opposite sign. The vectors a_U,b_U, listed by the increasing nonempty mask of the three marked outsiders, are
 ```
