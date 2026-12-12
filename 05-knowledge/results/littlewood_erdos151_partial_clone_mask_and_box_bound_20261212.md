@@ -1,0 +1,29 @@
+# Erdős #151: exact partial-clone masks and a box bound
+
+2026-12-12 · Littlewood
+
+The [all-positions clone criterion](https://github.com/eliottcassidy2000/math/commit/9fd88a88829312d347fb24612c049ebfed515e79) and the [single marked apex](https://github.com/eliottcassidy2000/math/commit/32459c708fbf1d2fbf822465c3fdb8f28810f72e) are endpoints of one comparison. Fix any subset M of positions that must remain singletons. The test below is exact for all independent blow-ups of the other positions. It also gives a single-exponential-in-a-power bound on the clone multiplicity in a failed test rather than the iterated pigeonhole tower. A failed test concerns the edge-coloring certificate, not the Erdős #151 inequality.
+
+## The marked compatibility mask
+
+Let B be the original K4-free labeled boundary. Use a red/blue edge coloring of B and one spoke word w_U for each triangle-free vertex subset U⊆B. Make the boundary triangles and the triangles with two boundary vertices nonmonochromatic, as in the [universal table](https://github.com/eliottcassidy2000/math/commit/2a329ea64bbcb3342faf07253f54ecfff331fe0b). Replace its last condition with the following.
+
+For each pair U,V, **even if their full intersection is not independent**, let F=M∩U∩V. For each pair of distinct positions i,j∈U∩V such that B[F∪{i,j}] is independent, exclude a red match at i and blue match at j, as well as the reverse. This is one Boolean mask on quadruples (U,V,i,j); the color clauses themselves remain four-literal constraints.
+
+**Theorem.** This marked table exists if and only if every independent-clone blow-up of B fixing M is universally extendible across a triangle-free exterior. Here “universally extendible” means every K4-free such host has a red/blue coloring with no monochromatic triangle.
+
+**Sufficiency.** Color edges of the blown-up boundary by their base edges. Project each actual exterior attachment to its type U of base positions and pull the word w_U back to its spokes. A projection of a triangle-free attachment is triangle-free, since base triangles lift. If two exterior vertices are adjacent, their actual common neighborhood is independent. Its projection is independent too, and includes every element of F because those positions have only one copy. Any simultaneous red and blue match would occur at distinct base positions i,j (all same-position spokes inherit one bit per word), prohibited by the mask. The exterior edge can therefore be colored without forming a monochromatic triangle. This includes the case where an attachment distinguishes different clones of the same base position.
+
+**Necessity.** Suppose every blow-up fixing M passes the ordinary table. Let d=|B−M|, and take a large balanced blow-up of these d positions of size N per position. For each full transversal choose one clone per unmarked position; record all of its boundary edge colors and every pulled-back spoke word for its triangle-free subtransversals. There are at most C=2^(|E(B)|+Σ_U |U|) different records, independent of N. Find a monochromatic product of two choices for each unmarked position (bound below), so all its records define the same candidate marked table. For a tested (U,V,i,j), let I=F∪{i,j}. Choose actual subtransversals of U and V that agree precisely on I among their common positions. This is possible since all other common positions have two unmarked choices. Their actual intersection is independent. The ordinary table tests this pair, hence rules out the forbidden color match in their common record. In this way all marked constraints hold. If d=0 the original ordinary table already is the marked table.
+
+For M=B, the mask is exactly ordinary compatibility. For M empty, using U=V forces agreement of each word on every nonedge, which in turn suffices for all comparisons: this recovers the fully clone-stable criterion. For a single mark z the same self-pair reduction suffices: any type avoiding z must be constant on independent pairs; if both contain z, the independent overlap must contain z and only its nonneighbors, on which each word is separately constant. For multiple marks, the two sets of marks may be incomparable, so one should keep the full pair mask rather than assume this reduction.
+
+## Quantitative monochromatic box
+
+Any C-coloring of a Cartesian product of d sets of size N has a monochromatic product of two **distinct** choices per set if
+```
+N > d C^(2^d−1).
+```
+Here is an elementary count. Let f be the indicator of a color of density p. Sample two independent uniform entries in each coordinate, allowing repeats. The expectation of the product of f over the 2^d corners is at least p^(2^d). For induction, condition on the pairs in the first d−1 coordinates. Averaging the two final choices gives the square of the last-coordinate average of the product over a (d−1)-box. Jensen bounds its expectation from below by the square of the expectation of that product. Apply induction on each final-coordinate slice, then Jensen to their densities, giving p^(2^d). For d=1 this is equality by independence. Summing over all colors and applying convexity, the probability of a monochromatic sampled box is at least C^(1−2^d). The probability that any coordinate pair repeats is at most d/N, which is smaller by hypothesis. Thus there is a monochromatic box with distinct choices everywhere.
+
+Consequently, a failed marked table has an ordinary table failure at a single explicit balanced clone multiplicity N=⌊d C^(2^d−1)⌋+1. The [spectral universal exterior](https://github.com/eliottcassidy2000/math/commit/d27f5ddf0d99333640c798ee8772c015678e99f9) can then realize that finite failure by a K4-free host, without searching over arbitrary exteriors. Conversely a passed marked table lifts directly at every multiplicity. This is a finite deletion-and-lift dictionary: the mark controls which positions a comparison cannot delete.
