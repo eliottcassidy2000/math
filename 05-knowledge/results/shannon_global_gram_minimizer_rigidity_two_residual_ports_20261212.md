@@ -33,3 +33,18 @@ Their mutual pairing is cM with c∈{−1,0,1}, and each has at most one short n
 Only the claimed diagonal Gram survives. For v_p(m)=1 the short columns lie in the unimodular orthogonal complement of the r long columns; the same Smith symmetry leaves valuations 0 and 1 with equal multiplicity. This proves the rank and isotropic conclusion.
 
 This rigidity does not assert that the original integral matrices split globally into a unique list of quaternion blocks. It shows which Gram data cannot mix at minimal height and exhibits an actual danger of scalar compression: the two separate coupled pairs pass the full determinant test, but no integral realization exists. In the finite rank-3 check at M=13, all 336 ordered minimizers also have diagonal Gram 25 I; that check is not used to extend the theorem to residual rank three.
+
+## Addendum: exact rank three also is rigid, and all frames can be counted
+
+This does not settle all ranks 3 modulo 4, but settles rank three itself. At the minimum the three increments sum to 3. Since m=M−1 is divisible by 4, a short column in dimension three is even in all coordinates: squares modulo 4 and the three positions force that. Thus its pairing with any column is even, and no permitted short-to-long edge of size M can occur.
+
+- In the pattern (3,0,0) the determinant is m²(4M−1), not a square since 4M−1 is 3 mod4.
+- In (2,1,0) the determinant is m[(3M−1)(2M−1)−j²M²] for j=0,1,2. The bracket is congruent to 2,1,−2 modulo m, respectively, hence is a unit at the chosen odd p. The determinant has odd valuation.
+- In (1,1,1) the allowed couplings are 0 or ±M. A single edge gives determinant a²m(3M−1), again with the odd p-adic valuation. Two edges give a²(2m²−1), not a square modulo 8 after removing a². Three edges switch to the all-positive or the all-negative triangle according to their sign product. The positive case has determinant m²(4M−1); the negative case has eigenvalue a²−2M=−1 and is impossible for a Gram form.
+
+This leaves exactly T^tT=a²I_3. The ordered matrices, including both determinant signs, now have the explicit count
+```
+ 48 ∑_(d|a) f(d)
+   = 48 · ∏_(p^k || a) [1+(p+1)(p^k−1)/(p−1)].
+```
+Indeed T=aR with R a rational orthogonal frame of denominator dividing a. At a prime p the Smith valuations of a rational orthogonal 3×3 matrix are (−v,0,v), by orthogonality, so its least denominator equals the index of the cubic intersection Z³∩R Z³. [Baake's cubic coincidence count, §3.3](https://arxiv.org/pdf/math/0605222#page=13) gives 24f(d) rotations of odd index d, with f multiplicative and f(p^k)=(p+1)p^(k−1) for k≥1; inversion doubles the count. This matches the 336 frames at M=13 (a=5), and gives 432 at M=25 (a=7). No analogous claim is made here for noncubic residual-rank-three blocks inside higher ranks.
