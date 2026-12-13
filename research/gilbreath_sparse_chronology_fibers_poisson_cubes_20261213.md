@@ -1,0 +1,28 @@
+# Typical marked chronology fibers are random cubes
+
+The [conflict-graph census](https://github.com/eliottcassidy2000/abstract-structures/commit/3dbed66542bce240ed18f115a4244aa925852f35) counts marked chronology fibers; consecutive distinct hot heights give the complement of a path as conflict graph and about n!/e fibers. Keep the two ways of sampling separate: an order sampled uniformly weights its fiber by size, whereas a uniformly sampled mark treats each fiber once. They give two different Poisson parameters.
+
+## Sparse allowed graph: local cubes and the two limits
+
+Let G_n be the **allowed-swap** graph on n named events (only consecutive positions can be swapped). Freeze relative order on every nonedge; connected components of the resulting permutation graph are the marked fibers. This equivalence follows by insertion sorting toward any other order with the same marks: every inversion being removed is an edge of G_n. Let m_n/n→c<∞, where m_n is the edge count, and suppose maximum degree Δ_n=o(n). Then:
+
+* For a uniformly sampled order, its component is a cube with probability tending to one, and its dimension converges in law to Poisson(2c).
+* For a uniformly sampled fiber, it is also a cube with probability tending to one, but the limiting dimension is Poisson(c). The number of fibers is asymptotic to n!·exp(−c).
+
+These are statements about combinatorial swap carriers. They do not assert that reordered driver words arise from primes, or that a cube dimension is the dimension of the numerical apex set.
+
+**Why cubes.** Call an order bad if some connected 3- or 4-vertex set in G_n occupies consecutive positions. There are O(m_nΔ_n) connected triples and O(m_nΔ_n²) connected quadruples (grow a connected set from one of its edges), while a fixed t-set occupies an uninterrupted block with probability t!(n−t+1)!/n!. Thus the total bad probability is O(Δ_n/n+(Δ_n/n)²)=o(1). In a nonbad order all initially available adjacent swaps use disjoint pairs. Treat these pairs as blocks. If flipping some blocks creates a new swap, its endpoints lie in adjacent blocks or singletons. At least one block is a pair, and the union of the two blocks is then a connected set of three or four vertices, occupying consecutive positions even in the original word. Contradiction. Therefore every path stays inside the independent flips and the component is exactly the corresponding cube.
+
+**Poisson parameter for orders.** Let J count allowed edges whose endpoints are adjacent in a random order. For any fixed collection of k such edges, all these adjacency events are impossible unless the collection is a disjoint union of paths; if there are d nonempty paths the probability is 2^d(n−k)!/n!, by fusing each path into one reversible block. For fixed k≥2, at most O_k(m_n^{k−2}Σ_v deg(v)²)=o(n^k) selected edge sets have a repeated endpoint. Matchings therefore supply the leading factorial moments: E[(J)_k]→(2c)^k, with the same conclusion directly at k=1. Standard factorial-moment convergence gives Poisson(2c); at c=0 the first moment already suffices. On the nonbad set J is the cube dimension.
+
+**Undoing the size bias.** If V is the size of the fiber of a uniformly sampled permutation, the fiber count divided by n! is E[1/V]. On the nonbad set V=2^J, while the bad contribution is at most its probability. The limit is E[2^(−Poisson(2c))]=e^(−c). To obtain the fraction of marked fibers that are good cubes of dimension j, weight their occurrence under sampled permutations by 2^(−j), then divide by E[1/V]. The limit is e^(−c)c^j/j!. Bad orders cannot hide many bad fibers because each fiber contains at least one order and the same inverse-size weighting bounds its mass.
+
+The sublinear-degree condition has content: for an allowed star, the centre may pass every leaf without changing the leaf order. All fibers are size n and there are (n−1)! of them, though c tends to one. This is not the sparse-local cube regime.
+
+## Back to consecutive amplitudes and the marked cube archive
+
+For n distinct consecutive hot heights at least two, precisely adjacent amplitudes can cross, so G_n is a path and c=1. Most fibers are actual hypercubes of commuting local swaps. A random order sees cube dimension Poisson(2), while a random mark sees Poisson(1). In particular the singleton fraction tends to e^(−1) among marks but e^(−2) among orders. This size-bias distinction is a concrete counterpart to the earlier [median matching cubes in tree-cut fibers](https://github.com/eliottcassidy2000/math/commit/6bc3ba2662f5ccbb54e297fbb7033de3210e2aa2). It is complementary to the [priced precedence theorem](https://github.com/eliottcassidy2000/math/blob/d7f8f91cc7825fe57912e5609daa49d1526c70f0/research/gilbreath_priced_poset_chronology_shelves_20261213.md): that result prices the height extremes within a marked component, while this one describes how many independent exchanges its carrier typically supports.
+
+An exact singleton count for any G_n follows from the same block calculation: inclusion-exclusion over edge sets gives Σ_{F linear forest} (−1)^|F| 2^components(F)(n−|F|)!, counting only nonempty path components in the exponent. An order is singleton exactly when it has no adjacent allowed pair.
+
+Replay: for n=3,…,8, enumerate all orders for the path, cycle, and adjacent disjoint matching graphs. Group by nonedge comparisons and compare the exact group size with 2^J for each order free of a contiguous connected triple/quadruple. All 87,156 such orders agree, among 138,690 examined. For the path the exact (fibers,singletons) sequence over this range is (2,0), (8,2), (42,14), (258,90), (1824,646), (14664,5242).
