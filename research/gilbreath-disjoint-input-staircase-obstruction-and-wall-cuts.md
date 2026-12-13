@@ -1,6 +1,6 @@
 # Nonoverlapping input staircases fail even where the orange cells clear the guard
 
-This models the pictured top-anchored staircase literally: a tile with top interval [a,b] contains all difference cells (i,t) with a≤i≤i+t≤b. An orange cell means normalized half-gap height at least 2 (ordinary difference at least 4). The strict outer guard is i>c t, unless stated otherwise. We do not consider arbitrary translated or rotated triangles, or tiles permitted to cover a cell without containing its inputs.
+This models the pictured top-anchored staircase literally: a tile with top interval [a,b] contains all difference cells (i,t) with a≤i≤i+t≤b. An orange cell means height at least 2 in the unshifted half-gap triangle (ordinary difference at least 4). The strict outer guard is i>c t, unless stated otherwise. We do not consider arbitrary translated or rotated triangles, or tiles permitted to cover a cell without containing its inputs.
 
 ## Exact infinite covering criterion
 
