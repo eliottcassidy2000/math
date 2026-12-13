@@ -260,6 +260,10 @@ if __name__ == "__main__":
         affine_search(args.denominator, args.through)
     cube_cover()
     denominator_27_identity()
+    clock = [(COEFFICIENT * pow(2, e, 121) + 1) % 121 for e in range(110)]
+    assert len(set(clock)) == 110
+    assert [e for e, residue in enumerate(clock) if residue in (96, 107)] == [38, 98]
+    assert [j for j in range(55) if clock[(18 + 54*j) % 110] in (96, 107)] == [30, 35]
     singleton_shape_counts()
     mixed_simplex_counts()
     tetrahedral_packets()
