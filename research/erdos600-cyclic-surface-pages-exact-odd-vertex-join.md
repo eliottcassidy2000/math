@@ -30,6 +30,18 @@ The more general [corner-code description](https://github.com/eliottcassidy2000/
 
 Consequently, for ordinary orientations on any of the surfaces in this note, the minimum count of transitive faces is the minimum |D| subject to the T-join condition, injective incidence assignment, and **h(D)=0**. Sufficiency follows by choosing a consistent sheet. For necessity take the defect-edge multiset of an ordinary orientation, whose initial voltage is zero. If the same edge is used twice, by its two incident faces, remove both uses. The bit-flip argument just given toggles the affected corner parities at both ends without changing the voltage. The surviving edge set gives a valid injective assignment. This does not assert that every surface has a minimum-weight T-join with trivial h, or that the constrained optimization has the same algorithmic complexity as a minimum T-join.
 
+### The homology class, including nonorientable surfaces
+
+[Ramanujan's coherent-reference formulation](https://github.com/eliottcassidy2000/math/commit/7b4dd7c3a4aae767c3bbfc57050592b193beadd1) identifies the constraint on orientable surfaces. Here is the corresponding nonorientable rule. Orient a reference boundary independently in each face. Let W be the mod-two sum of edges at which the two reference directions are **opposite**. Reversing one reference face toggles its boundary in W, so the relative class is independent of these choices. Equivalently W is the full edge chain plus the mod-two seam where local reference orientations fail to cohere.
+
+For any ordinary orientation, compare its three arrows with each reference boundary, and take the majority comparison bit on that face. The unique minority edge on a transitive face is its defect edge; cyclic faces have none. Across an edge the two actual directions agree. Hence the parity of its defect-edge uses is the reference-direction mismatch plus the two majority bits. In other words **D+W is the boundary of the selected majority-bit faces**.
+
+Conversely, if D+W bounds, take the majority bits from that boundary. For a minimum-cardinality D satisfying this relation, no triangular face contains two edges of D, since toggling its boundary would strictly shorten D. Assign each edge of D to one of its incident faces (assignments automatically have disjoint faces). Give every face its reference orientation adjusted by its majority bit, then reverse just its assigned edge if it has one. The directions agree across every edge by the boundary equation, so the orientation has exactly |D| transitive faces. This proves
+```text
+min ordinary transitive faces = min {|D| : D+W is a mod-two face boundary}.
+```
+Over an orientable surface choose coherent reference orientations, so W is the full edge chain. On a nonorientable surface the correction W+E is the primal mod-two Poincaré dual of the orientation character: crossing an edge in the dual reverses the local orientation precisely at a reference-coherence failure. This is not a claim of optimality for arbitrary orientations on arbitrary covers.
+
 ## Exact examples
 
 - The suspension of an odd cycle of length l≥5 (two nonadjacent apices) has just two odd-degree vertices, the apices, at distance two. Thus two out of 2l faces must be transitive; this recovers the bank fraction (l−1)/l.
