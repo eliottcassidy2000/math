@@ -17,3 +17,13 @@ For nonseparating a, use the sum of the two isolated increments predicted by the
 ## Explicit witnesses
 
 Take K defined by the first three coordinates being zero, x=0, y=e₁, b=e₄*, c=e₄*+e₂*. Then b and c both vanish on d=e₁ and their difference annihilates K, while their restrictions to K are nonzero. Each adds 3q/8 errors by itself, and there is no shared-edge correction. Exchanging the forms therefore produces distinct fifth-level masks with identical half costs. This already shows that the complete named-half observer, which decodes the fourth level, is not injective at the fifth. The exact fiber statement here deliberately promises different original fibers; it does not classify potential coincidences with same-fiber boards.
+
+## Same-fiber completion and sixth-cost comparison
+
+The reconstruction of A and {x,y} above did not use whether d lies in K, so the observer distinguishes the two branches. If d∈K at the fifth cost, at least one of b(d),c(d) is zero: otherwise both would toggle their shared bad pair and the correction would be +2. A form evaluating to one at d is recovered as the zero on its edited side at its own separating normal. If no zero occurs on a given side among the separating normals, that row's form evaluates to zero at d.
+
+For a nonseparating a outside A, read the one side containing both edits. After baseline subtraction the residual in units q/16 is
+    6 + (# of the two forms in a+A) − 4 (# of the two forms equal to a).
+Each edit with a different restriction adds three units, a matching restriction with a distinct form adds four, and an equal form adds zero. The count of coset matches is at most two, so reduction modulo four gives it uniquely, and then the multiplicity of the exact form is read from the integer difference. Both forms lie outside A. Thus the multiset of nonseparating forms is determined. If one edit is separating, the other is assigned by elimination. If both are nonseparating, every separating normal sees the generic three units on each side, because it cannot agree on K with either form. Every nonseparating normal sees the sum. Hence both assignments are indistinguishable and yield exactly two masks if the forms differ, or one if they agree. Combined with the different-fiber analysis this classifies **every** fifth-cost observer fiber.
+
+At the sixth cost both forms evaluate to one on d and the pair lies in a single old fiber. The shared-pair correction is +2. Reading modulo q/16 locates both rows just as the −2 marker does at the fourth cost. The seven baseline elevations recover the partition, and the two separating zeros identify the edit forms individually. Thus the complete named-half observer is injective again at the sixth cost.
