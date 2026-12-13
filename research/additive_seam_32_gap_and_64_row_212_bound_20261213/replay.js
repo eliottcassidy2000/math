@@ -24,3 +24,13 @@ const lower=Math.ceil((212-104-E)/32),upper=Math.floor((212-104+E)/32);
 const odds=63-(212-63*lower);
 if(E!==20||lower!==3||upper!==4||odds!==40||[0,32].includes(odds))throw Error("directional parity");
 console.log({excluded:212,E,lower,upper,odds,newBound:214});
+
+function residualPossible(n,M){
+ if(n===0||M===1)return true;
+ for(let w=Math.ceil(n/2/M)*M;w<=n;w+=M)
+   if(residualPossible(n-w,M/2))return true;
+ return false;
+}
+const budget=(31*214-126*52)/2;
+if(budget!==41||residualPossible(41,16)||residualPossible(49,16))throw Error("residual exclusion");
+console.log({excluded:214,divisibleLengths:[41,49],newBound:216});
