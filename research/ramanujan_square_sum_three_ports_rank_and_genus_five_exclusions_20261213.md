@@ -32,6 +32,18 @@ Take required older labels 1,7,13 and unwanted labels 2,4. The curve after shift
 
 By contrast, with fixed parents 1,2,3 no positive rational t works. Three rational squares in arithmetic progression of step one would give a rational right triangle of area one (legs w−u,w+u and hypotenuse 2v for square roots u,v,w). Fermat descent excludes it, and a square scaling does not change this obstruction. Thus the unconditional two-contact compiler cannot be extended to three merely by taking larger labels. The atlas's arithmetic-progression contact theorem is retained; the new features are arbitrary third-parent geometry, the exact rank-window criterion, and avoiding *all* unintended old neighbors.
 
+## Five elliptic reads of the same forbidden-contact carrier
+
+For four fixed offsets, the genus-five curve C has deck group (C₂)^4. Its quadratic quotients are the curves
+```
+E_S: v² = product_(i in S) (x+a_i).
+```
+Exactly five have genus one: the four triples and the one full quartic. The quartic has rational points at infinity because its polynomial is monic, so it can be regarded as elliptic after choosing one. The pullbacks of their regular differentials lie in five distinct nontrivial character spaces for the deck action, one line in each. They span H⁰(C, Ω¹) by the genus-five count. Thus the sum of the five elliptic pullbacks gives a rational isogeny onto J(C).
+
+This comparison has a controlled loss. If π_S : C → E_S is the degree-eight quotient map, then π_(S,*) π_S^* is multiplication by eight. For distinct S,T the cross-map π_(S,*) π_T^* vanishes: a deck element whose S and T signs disagree negates the homomorphism without changing it, and the homomorphism group of abelian varieties is torsion-free. Consequently the composite of the sum-of-pullbacks map and its dual is diagonal multiplication by eight, so its kernel is killed by eight. No corresponding integral splitting at two follows.
+
+In particular, when *any* of the five factors has rank zero, all four-contact abscissae come from that factor’s finite rational torsion group, giving an exact finite candidate test without Faltings. [Hadamard’s genus-two exclusion](https://github.com/eliottcassidy2000/abstract-structures/commit/54bd4dbb82ba25aef0194c618e391760eb821508) is a smaller quotient: retaining the product of the three required square roots and the fourth root gives a genus-two double cover of the associated elliptic. Its two genus-one character factors are that triple and the full quartic. The genus-two and genus-five statements concern different levels of retained square-root signs.
+
 ## Replay of the displayed placement
 ```js
 const sq=x=>{if(x<0n)return false;let a=0n,b=x+1n;while(b-a>1n){const m=(a+b)>>1n;if(m*m<=x)a=m;else b=m;}return a*a===x;};
