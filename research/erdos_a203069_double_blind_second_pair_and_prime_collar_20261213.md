@@ -4,7 +4,7 @@ In [Gauss's double-blind certificate](https://github.com/eliottcassidy2000/math/
 ```
 B = {-30,-28,-24,-18,-16,-10,-6,-4,0,6,12}.
 ```
-These are *consecutive* primes whenever B translates to primes: in the interval [−30,12] they are exactly the slots surviving the 2,3,5,7 wheel at p≡47. The new result is that the **second** double miss, after (53,59), is **(1,116,452,663, 1,116,452,669)**. There is also an unconditional two-order refinement of the tuple-count formula.
+These are *consecutive* primes whenever B translates to primes: in the interval [−30,12] they are exactly the slots surviving the 2,3,5,7 wheel at p≡47. The new result is that the **second** double miss, after (53,59), is **(1,116,452,663, 1,116,452,669)**. There is also an **exact** formula in prime-tuple counts.
 
 ## A finite collar that does not require isolation
 
@@ -16,18 +16,20 @@ The CRT wheel at 11 and 13 leaves nine possible centers modulo 30,030:
 ```
 Trial division on these progressions, with further modular prefilters, finds just p=47 and p=1,116,452,657 up to the latter. At that second center both preceding sites are composite, so the suffix certificate guarantees the two misses in the true walk. The small first center is the already verified prefix witness. The progression filter is exact since every needed prime is at least 17 in this search; the extra filters are used only when the smallest tuple element exceeds their modulus.
 
-## Two additional orders in the sieve expansion
+## The modular obstruction makes the tuple formula exact
 
 Write N(A;X) for the number of p≤X with all p+a prime for a∈A. Write D(X) for the number of double-miss centers p≤X. Then
 ```
 D(X) = N(B;X) − N(B∪{-36};X) − N(B∪{-34};X)
-       + N(B∪{-36,-34};X) + O(X/log^14 X).
+       + N(B∪{-36,-34};X) + 1_(X≥47).
 ```
-In particular among isolated single contaminations it is exactly the two left extensions −36 and −34 that make *both* targets queried. No other mixed pair coefficient survives; the unique pair coefficient is +1, the overlap of those two exclusions. All four tuples in the formula are admissible: the replay tests the wheel and the primes 11 and 13, and a set of at most 13 cannot cover a larger prime modulus.
+There is no analytic remainder. For a translate with p≥257, if p−34 is prime then the suffix test above excludes the double miss. If p−34 is composite but p−36 is prime, a double miss forces **six further earlier primes**, at offsets −66, −64, −60, −58, −48, and −46. To certify necessity, start the reachable graph at the eviction of p−80 and require p−36 prime, p−34 composite, the exact B word, and both final evictions unqueried prime. For each of the six offsets in turn impose that it is composite; the final state set is empty every time. The resulting forced eighteen offsets cover **all thirteen classes modulo 13**, yet the first possible prime in this pattern is p−66>13. This rules out every such revival in the true prime feed. The small center p=47 is the exact prefix double miss and has both extra sites prime (11 and 13), hence the +1. Every center with B prime from p≥39 is congruent to 47 modulo 210 by the wheel, and trial division excludes p<39.
+
+For comparison, the independent local-expansion calculation below gives the same inclusion-exclusion with an O(X/log^14 X) remainder even before the obstruction is used. In particular among isolated single contaminations it is exactly the two left extensions −36 and −34 that make *both* targets queried. No other mixed pair coefficient survives; the unique pair coefficient is +1, the overlap of those two exclusions. All four tuples in the formula are admissible: the replay tests the wheel and the primes 11 and 13, and a set of at most 13 cannot cover a larger prime modulus.
 
 For the proof, restrict to centers with B prime. In [p−288,p+288], call a prime outside B an extra. With zero, one, or two extras, compare the actual walk with a synthetic feed that retains just those listed blockers near p. The 258-wide left interval before p−30 contains a prime-free gap of length at least 86 between its endpoints and at most two extra blockers. The [width-eight reset](https://github.com/eliottcassidy2000/math/blob/d8dd131d0782519de8222ce4be5daaf051701f2d/05-knowledge/results/a203069-sharp-window-and-isolated-prime-displacements.md) synchronizes both feeds within that gap, with the small window collars left over. The synthetic feed can be built with the true initial prefix and then no blockers up to the left boundary, so it satisfies the same width certificate and starts naturally before its listed blockers. No stamp after the right boundary can affect the outcomes: for a target s≤p+12 the last possible query step is floor((s+17)/2), whose maximum possible sum is s+32 or less. Therefore local replay suffices. With at most two extras it gives exactly the indicator that both p−36 and p−34 are composite.
 
-The discarded centers have at least three distinct extra primes at fixed offsets in the bounded window. The [Selberg upper sieve, Green–Tao (1.8)](https://www.numdam.org/article/JTNB_2006__18_1_147_0.pdf#page=5), summed over the finitely many triples of extra offsets, gives O(X/log^14 X). All assertions here are unconditional. Neither the finite second witness nor the expansions imply that double misses recur infinitely often.
+The discarded centers have at least three distinct extra primes at fixed offsets in the bounded window. The [Selberg upper sieve, Green–Tao (1.8)](https://www.numdam.org/article/JTNB_2006__18_1_147_0.pdf#page=5), summed over the finitely many triples of extra offsets, gives O(X/log^14 X) for the local calculation. All assertions here are unconditional. Neither the finite second witness nor the expansions imply that double misses recur infinitely often.
 
 ## Replay A: edge-labeled suffix certificate and second occurrence
 
@@ -155,6 +157,27 @@ for(let start=0;start<=1116452657;start+=30030)
   if(localB.every(b=>prime(p+b)))found.push(p);
  }
 if(found.join()!=="47,1116452657"||prime(found[1]-36)||prime(found[1]-34))throw Error(found);
+
+function revival(ban) {
+ const lo=-80,start=((47+lo+17)/2+1050)%105;
+ let S=new Set(queue.map((x,i)=>x[0]===start?i:-1).filter(i=>i>=0));
+ for(let t=lo;t<=12;t+=2){
+  const R=new Set();
+  for(const i of S)for(const [j,k] of edges[i]){
+   if(t===ban&&k!==0)continue;
+   if(t===6||t===12){if(k!==2)continue;}
+   else if(t>=-36&&(localB.includes(t)||t===-36)!==(k!==0))continue;
+   R.add(j);
+  }S=R;
+ }
+ return S.size;
+}
+const earlier=[-66,-64,-60,-58,-48,-46];
+if(!revival()||earlier.some(t=>revival(t)))throw Error("revival flags");
+const forced=[...localB,-36,...earlier];
+if(new Set(forced.map(t=>modp(t,13))).size!==13)throw Error("13-obstruction");
+for(let p=1;p<39;p++)if(localB.every(b=>prime(p+b)))throw Error("small tuple");
+
 console.log({found,nextUnreadPrimes:[found[1]+6,found[1]+12]});
 
 ```
