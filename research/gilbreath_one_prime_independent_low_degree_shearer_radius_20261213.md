@@ -23,3 +23,16 @@ The maximum t allowing a fixed point in (0,1)² is R. To see it, write the odds 
 This follows by differentiating the equality in the odds variables. Thus t(r) increases up to rs=1/C and decreases afterward, giving the claimed maximum. If t>R and both alternating iterates remained below one forever, their increasing limits would either give a fixed point below one, or one limit would be one and force the other iterate past one. Either contradicts the assumption. At the earliest failing depth, all child ratios are continuous below that value of t, and a root ratio crosses one, giving a real zero at or before t. This proves sharpness.
 
 The log-series remainder at z=1 after order K is at most n·R^(−K)/((K+1)(R−1)), as with the uniform bound. This controls truncation once coefficients are known; it is not by itself a counting algorithm for arbitrary shared multi-prime switch banks. The argument needs the original physical degrees, not just dependency degrees. Tree witnesses use marked boundary leaves and the unbounded-gap residue model, not actual prime gaps or Gilbreath binary entry.
+
+
+## Bounded strings of degree-two residues: a sharp-order extension
+
+Assume every unmarked residue has physical degree at least 2, and each connected component induced by the physical-degree-two residues has at most L vertices, with L≥1. Edges among the other residues may be arbitrary. Then the uniform radius is at least
+
+`1 + 1/(64(L+1)^2)`.
+
+The dependence on L is sharp in order. For L≥3, a cycle on L unmarked residues all of physical degree two has a positive root at sec²(π/(2L))=1+Θ(L^(−2)).
+
+For the lower bound set ε=1/(8(L+1)), δ=ε², t=1+δ, x=1/2−ε and y=1/2−2ε/3. A depleted low-degree message has at most one child. Following low-degree messages therefore runs through at most L vertices before stopping at a depleted high-degree message (bound x) or at a dead end (bound zero). For z with |z|≤t the worst cumulative bound is f_t^j(x), j≤L, where f_t(u)=t/[4(1−u)]. At t=1 these iterates are 1/2−ε/(1+2jε). On [0,1/2], f_1 has derivative ≤1 and f_t−f_1≤δ/2. Therefore the jth iterate changes by at most jδ/2≤ε/16; the comparison is inductive since the upper bound stays below 1/2. So all those low messages are at most y. A depleted high-degree message has upper bound t/[8(1−y)^2]≤x. For the last inequality, its equivalent right hand side for t is (1−2ε)(1+4ε/3)^2, which exceeds 1+ε² for 0<ε≤1/16. Larger physical degree only improves the bound because y<1/2. This gives the simultaneous induction on smaller deletion subgraphs. An undepleted low-degree root is bounded by t/[4(1−y)^2]<1 and a high-degree root by x/(1−y)<1. This also covers low-degree cycles with at most L vertices, since depletion breaks the explored cycle.
+
+For the upper example, on an L-cycle the partition function at activity −t/4 is the trace of the Lth power of the two-state transfer matrix, namely λ_+^L+λ_−^L with λ_±=(1±√(1−t))/2. At t>1 their arguments are ±arctan√(t−1); the first positive zero is at arctan√(t−1)=π/(2L). Thus replacing the separation condition by bounded strings lets the guaranteed margin shrink quadratically, and no uniform gap from 1 is possible for unbounded low-degree components.
