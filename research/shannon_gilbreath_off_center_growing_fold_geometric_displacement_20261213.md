@@ -1,0 +1,19 @@
+# In a growing cooling clock the inward displacement becomes geometric
+
+Hardy's [fixed-fold beta law](https://github.com/eliottcassidy2000/math/commit/b9e70fc83c76d425e2e30e94a5e1e0b0362f9ccc) keeps the number t of folds fixed while the half-deficit grows. In the same off-center band let k=t−2 tend to infinity, m=2^k−1 and s<H. Choose an off-center word uniformly. Its inward displacement V has probability proportional to P_k(s−m v), where P_k counts partitions into 1,2,…,2^(k−1) (powers of two), and impossible coefficients are zero. The factor two for the mirror cancels.
+
+If s/(km)→β with 0<β<∞, then V tends in total variation to the geometric law on {0,1,…} with probability (1−exp(−1/β)) exp(−v/β) at v. For example when s is asymptotic to k(2^k−1), the crease stays H off center with probability tending to 1−1/e, not to a continuous beta probability. If instead s/m→λ>1, then (Pr(V≥1))^(1/k)→1−1/λ. These statements are compatible with fixed k but distinguish the order of limits.
+
+**Partition estimate.** Split off the largest ℓ=ceil(3 log₂ k) denominations. Let d=k−ℓ−1 be the number of remaining denominations other than the unit. For a fixed assignment of large parts with total z, the small-part count at budget N−z is the number of nonnegative integer points in a d-dimensional simplex; the unit fills the remaining budget uniquely. Let C=1/(d!·product of the d small nonunit denominations) and δ be their sum. Tiling by lattice unit cubes gives lower C(N−z)_+^d and upper C(N−z+δ)_+^d (the latter can include extra mass for z>N; safe for an upper bound). We have δ=O(m/k³).
+
+In the critical range N~βkm, set α=d/N. Then
+```
+P_k(N) = (1+o(1)) C N^d ∏_(large weights w) (1−e^(−αw))^(−1).
+```
+Indeed the upper simplex bound, with (1−u)^d≤exp(−du), yields the expression at N+δ, asymptotically the same. For the lower bound tilt each large multiplicity by its independent geometric weight exp(−αw·count). Its total expected weighted mass is at most ℓ/α=O(m log k). With probability 1−o(1) that mass is at most m(log k)^2. On that event (1−z/N)^d=exp(−α z)(1+o(1)) uniformly because d z²/N²=o(1). This proves the formula.
+
+Compare N=s−mv to N=s. For each fixed v, the ratio of the N^d factors tends to exp(−v/β), and the large-product ratio tends to 1: the logarithmic derivative of each factor with respect to N is αw/(exp(αw)−1)≤1, and there are O(log k) factors. For all v simultaneously, the same upper simplex bound at s+δ, using exp(−d(z+mv)/(s+δ)), gives a constant times exp(−cv) after dividing by P_k(s), for c>0 independent of k. Normalize and sum the resulting dominated point probabilities to get total variation convergence.
+
+In the bounded range N~c m for fixed c>0, simply bound the number of possible large assignments by exp(O(log² k)). The simplex estimate at zero large assignment bounds below, and the estimate at zero times this assignment count bounds above. Thus log P_k(N)=log C+d log N+O(log² k). Comparing N=s−m with s gives the claimed root limit, since there are only boundedly many positive displacements and each further displacement has count no larger than the first.
+
+Archive draws: [odd-surface triangle loss](https://github.com/eliottcassidy2000/math/commit/6f1693e8bcae8eff3a60d49965cba96e829b153a) suggested separating the thin boundary from bulk scaling; [Frobenius rank by weighted hitting sets](https://github.com/eliottcassidy2000/math/commit/047da8f126588e248cf70064e770d4fb45456e60) suggested pricing the sparse high-weight bank separately; [projective Pascal erasure](https://github.com/eliottcassidy2000/math/commit/fcd09162f8149f7962bb715b5dad226def9a4d5d) suggested keeping the discrete marked variable through the limit. This samples certified abstract fold words, not prime gaps.
