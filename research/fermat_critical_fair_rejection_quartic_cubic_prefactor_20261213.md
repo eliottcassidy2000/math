@@ -56,3 +56,16 @@ return [n,u/v*2**(A-B),u/v*2**(A-B)*n**(-1/8)];}
 
 console.log([40,80,160,320,640,1280].map(exact));
 ```
+
+## All unguarded tile lengths at their critical bias
+
+Combine the mechanism above with [Parmenides' exact phase-zero cutoff](https://github.com/eliottcassidy2000/abstract-structures/commit/a07cbc05eb2b65eb1de1e90fc23ad75b7baa97ef). For any fixed tile length a≥2, let p be the unique solution of 2p^(a−1)(p+a(1−p))=1. Then, for m repeated full a-tiles with no spare marks,
+```
+R_m = Θ_a(m^(1/8) (1−2p^a)^m).
+```
+Parmenides' criterion gives a unique global peak at zero. To verify the local orders without differentiating a complex modulus, reverse the cell count, writing Y for the count of zeros in one tile. Put u=a q, α=1/(1−2p^a) and β=α−1. Its normalized signed law is α times Bin(a,q) minus β times the atom at zero. At the threshold β=p/u. In particular μ=αu=u+p, and the variance is α(up−βu²)=0. Using the ordinary binomial cumulants up, up(p−q), up(1−6pq) of orders two through four, direct expansion gives
+```
+κ₃ = α u p (u−q) = α u p (a−1)q > 0,
+κ₄ = α u p (q²−u²) = −α u p (a²−1)q² < 0.
+```
+For example, when computing κ₄ the variance-zero relation reduces it to E[Y⁴]−4μE[Y³]+3μ⁴, with signed moments. Thus the log modulus first decreases at order four and the centered phase starts at order three. The annulus proof above applies unchanged. At a=3 this is exactly the fair case, while a=2 has critical bias 1−1/√2. This extension is still an offline shell-pairing rate.
