@@ -14,7 +14,7 @@ To simulate a single read of uv, buy one fresh read on every edge of a shortest 
 
 For two terminals u,v at distance 2, compare one edge of price 2 with a two-edge path with each edge priced 1. The induced metric on the two terminals and fixed-read cost 4e+2 coincide. The direct-edge adaptive cost is 4e+2 by a balanced two-tape adversary. The path costs 3e+2 by the unit-price theorem, since its join has length 2. Adding a price-2 shortcut to the *uncompressed* path cannot improve it by part 1, but deleting access to the middle vertex raises the cost by e.
 
-There is an arbitrarily large multiplicative distinction at a fixed positive e. Replace one edge priced m by m serial unit edges with fresh named internal vertices. The two-terminal metric and fixed cost stay the same, but adaptive price changes from (2e+1)m to (e+1)m+e. The ratio tends to (2e+1)/(e+1), and the absolute increase under compression grows as e(m-1).
+There is an arbitrarily large absolute distinction at a fixed positive e. Replace one edge priced m by m serial unit edges with fresh named internal vertices. The two-terminal metric and fixed cost stay the same, but adaptive price changes from (2e+1)m to (e+1)m+e. The ratio tends to (2e+1)/(e+1), and the absolute increase under compression grows as e(m-1).
 
 ## 3. Refinement has an exact limiting price
 
