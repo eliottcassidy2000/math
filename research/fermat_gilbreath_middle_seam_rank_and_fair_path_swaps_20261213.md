@@ -26,4 +26,32 @@ k_ij = #( (N(i) \ {j}) symmetric-difference (N(j) \ {i}) ).
 ```
 The difference polynomial is (x_i+x_j) times the XOR of those k_ij unaffected variables. If the independent marks have common unknown bias θ, acceptance is θ(1−θ)[1−(1−2θ)^(k_ij)], and the output on accepted words is fair by the same-weight swap. This is the exact formula for every fixed transposition. Below a fair-coin bias θ<1/2, the most neighbors k_ij is best. Above 1/2, the least positive *odd* k_ij wins if there is one; otherwise the largest even k_ij wins. At θ=1/2 all positive k_ij tie. Consequently even before asking about the deadline, no fixed swap is uniformly optimal in every nontrivial band: for n=5, a=2, all four consecutive edges are selected, (0,1) has k=1 and (0,3) has k=3, and no swap maximizes acceptance on both sides of 1/2. The contrast is between optimizing acceptance and guaranteeing unbiasedness, not a failure of the unbiased extractor.
 
-[Odlyzko's Gilbreath paper](https://www-users.cse.umn.edu/~odlyzko/doc/arch/gilbreath.conj.pdf) is background for the prime conjecture; this work stays within the marked finite band.
+[Odlyzko's Gilbreath paper](https://doi.org/10.1090/S0025-5718-1993-1192979-9) is background for the prime conjecture; this work stays within the marked finite band.
+
+## Exact replay
+
+The following exhausts all pairs of block assignments at all 330 cuts for n≤10 in the Lucas family, checking the exact formula, distinct crossing profiles, and full binary rank.
+
+```js
+function rank(A){let B=[],r=0;for(let h of A){while(h){let k=h.toString(2).length-1;if(B[k])h^=B[k];else{B[k]=h;r++;break;}}}return r;}
+let checks=0;
+for(let n=2;n<=10;n++)for(let a=1;a<=n;a++){
+ const J=Array.from({length:n-a+1},(_,j)=>j).filter(j=>!(j&~(n-a)));
+ const h=x=>J.reduce((v,j)=>v^Number(((x>>j)&((1<<a)-1))===((1<<a)-1)),0);
+ for(let c=1;c<n;c++){
+  const A=J.filter(j=>j<c&&j+a>c).map(j=>c-j);
+  const left=J.some(j=>j+a<=c),right=J.some(j=>j>=c);
+  const M=[],K=new Set();for(let l=0;l<1<<c;l++){let u=0;while(u<c&&(l>>(c-u-1)&1))u++;
+   let row=0n,cr=0n;for(let r=0;r<1<<(n-c);r++){let v=0;while(v<n-c&&(r>>v&1))v++;
+    const g=A.reduce((s,j)=>s^Number(u>=j&&v>=a-j),0);
+    if(g)cr|=1n<<BigInt(r);if(h(l|(r<<c)))row|=1n<<BigInt(r);
+    const lterms=A.filter(j=>u>=j).length,rterms=A.filter(j=>v>=a-j).length;
+    if(g!==Math.max(0,lterms+rterms-A.length)%2)throw Error("threshold");
+   }M.push(row);K.add(cr);
+  }
+  if(rank(M)!==A.length+Number(left)+Number(right)||K.size!==A.length+1)throw Error("rank");
+  checks++;
+ }
+}
+if(checks!==330)throw Error('coverage');
+```
