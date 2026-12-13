@@ -35,3 +35,7 @@ Thus f(a)+2f(b)≥2f(a+b) for a≤b, with equality at a=floor(r/2), b=ceil(r/2).
 ## Reconstruction meaning
 
 A set of missing cells leaves an r-dimensional ambiguity exactly when the response code contains an r-dimensional subspace supported entirely on that set. The formula is therefore the sharp threshold for simultaneous ambiguity. The result is a tensor support theorem rather than an interpretation of the missing signs as a group orbit or as actual prime-gap edits.
+
+## Projective lines over other alphabets
+
+The same proof gives a short direct special case of the classical [generalized-weight theory of product codes](https://www.sciencedirect.com/science/article/pii/S0166218X02004493). For the projective-line code over a field of order Q, the Q+1 block reads index the distinct directions u+αv and v. Any pair is injective, and choosing nested A⊆B repeats B in all Q nonexceptional blocks. Replace 1/2 in the interval proof by 1/Q: the odd/odd comparison is now (1/Q)^2 f(b+1)+(1/Q) f(b)≤(1/Q) f(b+1)+(1/Q)^2 f(b), and the others still follow by splitting parity. The generalized weights of its n-fold tensor are therefore `sum_(i<r) Q^(n−s₂(i))`. For Q=3,n=2 they are 9,12,15,16. This is an alphabet comparison for projective-line codes; the Gilbreath sign-bank interpretation here is specifically binary.
