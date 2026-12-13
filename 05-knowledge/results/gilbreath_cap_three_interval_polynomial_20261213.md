@@ -114,3 +114,27 @@ if(count!==87380)throw Error('count');
 This solves the continuation test **conditional on a certified cap
 of three**. It does not show that the required prime cones enter that
 cap, nor that their surviving interval polynomials all vanish.
+
+## The first unresolved prime depth at 63,645 is certified
+
+Use the prior wider cap replay and print the first 42 caps at
+half-gap depth 63604 (in its C program, u[h][0…41] after updating
+row t=63604, with N=65536, X=1200000, 128 marked columns and
+product limit 4096). The displayed prefix is
+
+    0,1,0,0,1,0,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,3,2,2,3,2,3,3,3,3,2,2,2,2,2,3.
+
+These caps include their correct parity bits. At depth 63645 the
+cap-three high-bit polynomial before fixing the certified cold
+marks is exactly
+
+    Z_[0,35] + Z_[2,37] + Z_[4,39] + Z_[6,41],
+
+in zero-based ancestor positions. The target's parity is even.
+Each term contains a pinned z_i=0 (an odd cap-one site), so the
+polynomial vanishes. The old cap at this target was 2 but the
+new certified value is 0. The same cap-three test fed the old
+boxes of heights up to 40 did not certify it; height 41 is the
+first successful read in that scan. This certifies one formerly
+unresolved actual prime apex without enumerating all products of
+upper values, and does not infer an all-depth prime law.
