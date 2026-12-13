@@ -118,3 +118,23 @@ I slots in A for the two-swap donors and match X,Y,Z by one swap
 using the path Hall conditions. So exactly I pairs require the
 second swap in a saturation matching in these central layers:
 the original isolated bank is the entire repair budget.
+
+## Exact bias phase of the asymptotic one-swap loss
+
+At a fixed iid bias p∈(0,1), put q=1−p. As the gap grows,
+normalized bank weights converge in probability to
+x=4pq³, a=2p²q², y=4p²q², b=4p³q, z=p⁴.
+Of the four matching cuts, only the first two can be strictly
+smallest: b−y−z=−p²(3p−2)²≤0 and x+y−a≥0.
+Hence the limiting acceptance is
+
+    2 min(2p²(1−p²), 1−2p²(1−p²)−(1−p)^4).
+
+Without the swap restriction its limit is 4p²(1−p²).
+The deficit is positive precisely for 2/3<p<sqrt(3)−1,
+and there equals twice the difference of the arguments, since
+
+    4p²(1−p²)+(1−p)^4−1
+      = −p(3p−2)(p²+2p−2).
+
+At either endpoint the limiting deficit is zero.
