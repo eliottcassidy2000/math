@@ -21,3 +21,9 @@ Use the actual [30-million-prime shared-row certificate](https://github.com/elio
 For a full audit, let each proposed disjoint time block start at s and have power-of-two length within [161,331]. Obtain its coefficients from the row at s along the same endpoint. For each mask S, scan complementary addresses in increasing order and stop just before the first nonzero a_(S|T) with T≠0 (if a_S=0, skip S). Store the largest certified q for the block. Taking a maximum-weight disjoint selection of blocks by interval DP certifies **all 83** necessary later ones in 25 blocks (three certifying 1 each, eleven certifying 2, seven certifying 4, two certifying 7, two certifying 8). This finite certificate agrees with the existing literal suffix count; it does not improve its endpoint nor prove a uniform prime bound.
 
 For replay, list the consecutive primes backward from 20,831,641 as P_0,P_1,… using trial division. If p_i=(P_i−1)/2 mod 2, the coefficient at reversed address j on driver row s is XOR_{b⊆s+1} p_(1+j+b). This uses the previous prime as the right endpoint of the driver cone and the extra difference from prime residues to half-gaps. Trial division of just the needed backward primes suffices; the actual **binarity** at these rows is provided by the cited shared-row computation, not by that residue replay.
+
+The 25 chosen blocks, encoded start/length/mask/hits, are:
+
+```
+161/1/0/1, 164/16/2/7, 181/2/0/2, 183/4/1/2, 187/8/3/2, 195/4/0/4, 199/4/1/2, 204/8/2/4, 213/16/8/8, 229/2/0/2, 232/1/0/1, 233/4/1/2, 237/16/1/8, 254/16/2/7, 271/4/1/2, 277/8/4/4, 285/2/0/2, 287/4/1/2, 291/2/0/2, 294/2/0/2, 297/8/4/4, 309/8/1/4, 322/4/0/4, 327/1/0/1, 328/4/0/4
+```
