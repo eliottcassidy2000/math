@@ -26,7 +26,7 @@ R(x) = π^(−1/2) x^(−1/4) [1 − 5/(64x³) + 2285/(8192x⁶) + O(x^(−9))].
 ```
 Each x derivative of the bracket remainder loses another power of x. This follows by differentiating under the integral before taking the square root; the leading normalized bracket is bounded away from zero. In particular 1/φ' and its derivatives have symbol orders −1/2,−3/2,… .
 
-Now let g(u)=|sin u|−2/π. Its mean over a period is zero, so all successive periodic antiderivatives may be chosen bounded and of zero mean. In a Laplace derivative of order r, start with amplitude x^r R(x)e^(−Ax). Integrate by parts repeatedly via a bounded periodic primitive composed with φ and the derivative operator a↦−(a/φ')'. Each round changes the amplitude order by −3/2, uniformly for A≥0 near zero: every A derivative of the damping in the x calculation is bounded using (Ax)^j e^(−Ax)≤C_j. (Here r counts differentiation in A; the integration-by-parts steps are in x.) After enough rounds the remaining integral is uniformly absolutely integrable, with all lower-end boundary terms smooth in A. For A>0 the upper boundaries vanish. Therefore each A derivative of the integral of R(x)g(φ(x))e^(−Ax) has a continuous finite limit as A↓0. This oscillatory part extends smoothly from the right, even when its formal ordinary signed x-moments do not converge. The part on y≥−1 is smooth too by the usual positive-axis exponential decay of Ai. Simply applying an absolute bound to the difference from the leading Airy sine would not justify the smooth conclusion.
+Now let g(u)=|sin u|−2/π. Its mean over a period is zero, so all successive periodic antiderivatives may be chosen bounded and of zero mean. In a Laplace derivative of order r, start with amplitude x^r R(x)e^(−Ax). Integrate by parts repeatedly via a bounded periodic primitive composed with φ and the derivative operator a↦−(a/φ')'. Each round changes the amplitude order by −3/2, uniformly for A≥0 near zero: each power of A from differentiating the damping in x is bounded using (Ax)^j e^(−Ax)≤C_j. (Here r counts differentiation in A; the integration-by-parts steps are in x.) After enough rounds the remaining integral is uniformly absolutely integrable, with all lower-end boundary terms smooth in A. For A>0 the upper boundaries vanish. Therefore each A derivative of the integral of R(x)g(φ(x))e^(−Ax) has a continuous finite limit as A↓0. This oscillatory part extends smoothly from the right, even when its formal ordinary signed x-moments do not converge. The part on y≥−1 is smooth too by the usual positive-axis exponential decay of Ai. Simply applying an absolute bound to the difference from the leading Airy sine would not justify the smooth conclusion.
 
 ## Fractional coefficients and a reusable all-orders recipe
 
@@ -58,3 +58,20 @@ const C=[];
 for(let k=0;k<3;k++){let v=Q(0n);for(let j=0;j<=k;j++)v=A(v,M(E[k-j],M(b[j],G[3*j])));C.push(v.join("/"));}
 if(C.join()!=="1/1,-2/9,334/13923")throw Error("fractional coefficients");
 ```
+
+## The mass has a Gamma envelope, but not in total variation
+
+This endpoint complements the single-lobe Gamma(2,1) limit at large A. On the negative Airy axis, let x>0 have density proportional to e^(−Ax)|Ai(−x)| and write U=Ax, V=φ(x) mod π. Extend the continuous phase φ to all x>0 using the same Airy polar representation. As A↓0, (U,V) converges weakly to independent variables:
+```
+U has Gamma(shape 3/4, rate 1);
+V on [0,π] has density sin(v)/2.
+```
+But the U marginal does **not** converge to its Gamma law in total variation. Its limiting total variation distance to that law is
+```
+cos(v₀) − 1 + 2v₀/π,       v₀=arcsin(2/π),
+```
+strictly positive. Thus the macroscopic envelope does not forget the fine absolute-phase ripple in the stronger metric.
+
+**Proof.** After rescaling, the unnormalized envelope is A^(−3/4)π^(−1/2) u^(−1/4)e^(−u)|sin(φ(u/A))| to first order in the modulus. Its scale-free error tends to zero in L¹ by the bounded modulus at x≤1 and the Airy symbol bound at x≥1. On any compact 0<ε≤u≤T, the phase derivative is asymptotic to A^(−3/2)√u and its inverse has first derivative O(A^(3/2)). Integrating a bounded periodic primitive shows that any continuous periodic test of φ(u/A) averages to its period mean there, uniformly for fixed smooth weights; approximation and integrability handle all bounded continuous joint tests and the tails. Normalization weights the fast phase by |sin|, yielding the stated independent laws. For total variation, compare the scaled marginal to the Gamma density and average the periodic function ||sin v|π/2−1| instead of replacing |sin| by its mean. Halving the average gives the probability excess of the positive difference on (v₀,π−v₀), exactly the displayed expression.
+
+The positive Airy axis contributes only bounded mass to the original integral, and after normalization it tends to zero. The weak Gamma envelope thus also describes the full absolute integral's normalized mass at this endpoint. Neither result exchanges the small-A limit with finite word length.
