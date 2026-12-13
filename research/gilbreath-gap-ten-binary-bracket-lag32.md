@@ -1,18 +1,18 @@
 # Binary cutoff for raw gaps at most ten, with an all-wheel lower witness
 
-**Result.** For a block of primes all above 31 with raw gaps at most ten, the absolute-difference triangle of its normalized gaps is binary by cut **69**. A separate explicit offset pattern admissible at every prime survives at height two through cut **39**. The binary cutoff in the prime-wheel model therefore lies between **40 and 69**, inclusive. The lower witness is an unconditional congruence calculation, not an unconditional claim about consecutive primes.
+**Result.** For a block of primes all above 31 with raw gaps at most ten, the absolute-difference triangle of its normalized gaps is binary by cut **64**. A separate explicit offset pattern admissible at every prime survives at height two through cut **39**. The binary cutoff in the prime-wheel model therefore lies between **40 and 64**, inclusive. The lower witness is an unconditional congruence calculation, not an unconditional claim about consecutive primes.
 
 ## Prime-colour carrier
 
 For odd primes let b_j=(p_j−1)/2 mod 2, the bit encoding the class of p_j modulo four. The normalized gap g_j=(p_(j+1)−p_j)/2−1 has parity b_(j+1)+b_j+1, and absolute differences reduce to XOR. For k≥1 the parity of row 2^k−1 at j is therefore b_j+b_(j+2^k), since in characteristic two (1+S)^(2^k)=1+S^(2^k), where S is the forward shift.
 
-The [height-three cutoff](https://github.com/eliottcassidy2000/math/blob/b1cdd6349d5652e744ac8e516c69a69fcd090896/research/gilbreath_gap_ten_exact_height_three_wheel_cutoff_20261213.md) gives cap two at cut 31. A later apex of height two requires every cut-31 ancestor to be 0 or 2, by the extreme-ancestor lemma. Thus the original prime colours must agree at lag 32 wherever both are present. Equivalently the gap parities repeat at lag 32. The [proper-period analysis](https://github.com/eliottcassidy2000/math/commit/e49b7948bf4710151a12e69e63ed697ec98fb1b0) rules out smaller dyadic repeats at short lengths. Our check allows all 32 phases, and imposes no periodic continuation beyond the segment. The colour test is necessary, not sufficient for a surviving height-two apex.
+The [height-three cutoff](https://github.com/eliottcassidy2000/math/blob/b1cdd6349d5652e744ac8e516c64a64fcd090896/research/gilbreath_gap_ten_exact_height_three_wheel_cutoff_20261213.md) gives cap two at cut 31. A later apex of height two requires every cut-31 ancestor to be 0 or 2, by the extreme-ancestor lemma. Thus the original prime colours must agree at lag 32 wherever both are present. Equivalently the gap parities repeat at lag 32. The [proper-period analysis](https://github.com/eliottcassidy2000/math/commit/e49b7948bf4710151a12e64e63ed647ec98fb1b0) rules out smaller dyadic repeats at short lengths. Our check allows all 32 phases, and imposes no periodic continuation beyond the segment. The colour test is necessary, not sufficient for a surviving height-two apex.
 
 ## All-phase finite certificate
 
 Build the graph on unit residues mod 510510 (primes 2 through 17), with forward increments 2,4,6,8,10 whenever the destination is a unit. Boolean dp[t][r] certifies that residue r starts some t-edge path. Search from each viable residue. Keep cumulative offsets A[j], comparing A[j] and A[j−32] modulo four as each endpoint arrives. In parallel track offsets covered mod 19,23,29,31. Full coverage of any of these primes rejects a prefix, since no translate can avoid that divisor and extending a prefix only adds classes. The local tests are exactly the finite wheel tests by CRT. Descending the graph enumerates all possible paths that could pass them; no signs or actual prime-gap distribution are assumed.
 
-For 70 starting gaps the code visits 48,552,588 surviving partial prefixes, counted with their mod-510510 phase, and no complete parity-legal path. This rules out height two at cut 69. Later cuts preserve the cap. Without the extra prime tests above 17, a separate search at 80 gaps visits 36,822,274 prefixes without a parity survivor, giving cut 79 above 17 alone.
+For 65 starting gaps the code visits 63,776,966 surviving partial prefixes, counted with their mod-510510 phase, and no complete parity-legal path. This rules out height two at cut 64. Later cuts preserve the cap. Without the extra prime tests above 17, a separate search at 80 gaps visits 36,822,274 prefixes without a parity survivor, giving cut 79 above 17 alone.
 
 ## Lower witness
 
@@ -49,8 +49,8 @@ function search(n){
   for(const i of U)if(dp[n][i])visit(i,0,1,1,1,1);
   return {nodes,survivors};
 }
-const r=search(70);
-if(r.nodes!==48552588||r.survivors!==0)throw Error(JSON.stringify(r));
+const r=search(65);
+if(r.nodes!==63776966||r.survivors!==0)throw Error(JSON.stringify(r));
 const w="3212343431043434340404340404321012343432", ps=[2,3,5,7,11,13,17,19,23,29,31,37,41];
 let a=[...w].map(Number), A=[0], rows=[];
 for(const x of a)A.push(A.at(-1)+2*(x+1));
