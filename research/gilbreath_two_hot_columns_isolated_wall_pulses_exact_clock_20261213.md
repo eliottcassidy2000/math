@@ -31,3 +31,21 @@ for(let M=2;M<=7;M++)for(let span=1;span<=13;span++)for(let mask=1;mask<1<<span;
 }
 if(checked!==608)throw Error(checked);
 ```
+
+## Exact two-column replay on an arbitrary run-compressed wall
+
+Even if pulses are not isolated, there is an exact finite-horizon check over **all** integer starts, whose cost does not depend on the lengths of wall-zero runs. For each of the M+1 possible starts a of x, retain its current value and the interval [L,U] of attainable y. Initially [L,U]=[0,M]. A constant center c maps an integer interval to an integer interval under y↦|y−c| (neighboring inputs have outputs at distance at most one), so retaining its extrema loses nothing.
+
+Between wall pulses the center is constant. For c>0 the n-fold update of an input v≥nc is v−nc. Otherwise write v=kc+r with 0≤r<c: after k updates the value is r, and it alternates r and c−r for the remaining n−k updates. Thus extrema on [L,U] occur at the two endpoints or at a breakpoint kc, 0≤k≤n. At breakpoints there are only two possible values (0 and c), alternating in k. Checking the first one or two breakpoints in the interval is enough; c=0 is the identity. At each pulse the current tick still uses the old c for y, then the center changes. Processing a prefix with K ones needs O(M(K+1)) arithmetic operations and O(M) interval records. At the observation time every launch is binary iff each current center and each U is at most one. For a known finite observation cap, binary search with this monotone predicate finds the exact deadline when one exists. This keeps the forced-driver idea while admitting two initially nonbinary columns; it does not give an exact state compression for an arbitrary number of correlated hot columns.
+
+The fold formula was checked directly on 180,570 small interval/run cases:
+```javascript
+function block(L,U,c,n){if(!c||!n)return[L,U];const f=x=>{const k=Math.floor(x/c);if(k>=n)return x-n*c;const r=x-k*c;return ((n-k)%2)?c-r:r;};const t=[f(L),f(U)],j0=Math.max(0,Math.ceil(L/c)),j1=Math.min(n,Math.floor(U/c));if(j0<=j1)t.push(f(j0*c));if(j0<j1)t.push(f((j0+1)*c));return[Math.min(...t),Math.max(...t)]}
+let count=0;
+for(let M=1;M<14;M++)for(let c=0;c<=M;c++)for(let l=0;l<=M;l++)for(let u=l;u<=M;u++)for(let n=0;n<=29;n++){
+ const z=[];for(let x=l;x<=u;x++){let y=x;for(let j=0;j<n;j++)y=Math.abs(y-c);z.push(y);}
+ if([Math.min(...z),Math.max(...z)].join()!==block(l,u,c,n).join())throw Error([M,c,l,u,n]);
+ count++;
+}
+if(count!==180570)throw Error(count);
+```
