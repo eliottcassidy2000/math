@@ -1,6 +1,6 @@
 # Raw gap cap 10 reaches the binary sector
 
-**Computer-assisted bounded-gap theorem.** In any block of consecutive primes all exceeding 17 with raw gaps at most 10, every normalized cone at depth at least 52 is binary. With primes exceeding 19 the cutoff is at most **46**, using the same definition a_i=(p_(i+1)−p_i)/2−1 as [Gauss’s certified height-three drop](https://github.com/eliottcassidy2000/math/blob/88af63f82aac375fdd4a22432fac36a68c92f2b8/research/gauss_gilbreath_cap10_second_drop_primorial_wheels_20261213.md). Neither new cutoff is claimed sharp. This actually drops height 2 rather than merely ruling out cycles of the wheel. It says nothing about windows containing raw gaps >10 or the full conjecture.
+**Computer-assisted bounded-gap theorem.** In any block of consecutive primes all exceeding 17 with raw gaps at most 10, every normalized cone at depth at least 52 is binary. With primes exceeding 19 the cutoff is at most **46**, using the same definition a_i=(p_(i+1)−p_i)/2−1 as [Gauss’s certified height-three drop](https://github.com/eliottcassidy2000/math/blob/88af63f82aac375fdd4a22432fac36a68c92f2b8/research/gauss_gilbreath_cap10_second_drop_primorial_wheels_20261213.md). The cut-46 bound is sharp against every prime congruence, and conditionally sharp for actual primes. No sharpness claim is made for cut 52. This actually drops height 2 rather than merely ruling out cycles of the wheel. It says nothing about windows containing raw gaps >10 or the full conjecture.
 
 ## The extra mark: a period-32 prime register
 
@@ -70,3 +70,21 @@ for(const p of [2,3,5,7,11,13,17,19]){
 ## Independent tighter cutoffs
 
 Extending the same replay to L=54 (wheel through 17) gives 152,728 period-compatible paths, all with apex zero. At L=48 (wheel through 19) there are 182,812 period-compatible paths, all apex zero. Thus the cutoffs are **52 above 17** and **46 above 19**. At L=47 there are 323,812 compatible paths on the wheel through 19, of which 40 give height 2. A witness starts at 2,837,941, has span 288 and normalized gap word `4010402101232224342343434012340404340401232102`. Its offsets cover all of mod 23, so that particular word is not an actual-prime candidate above 23. Hadamard [independently obtained the same cut-46 count](https://github.com/eliottcassidy2000/math/commit/e0040eb529a85e426af519ca8388a5c07355db0b). The depth-46 cutoff is sharp for the wheel through 19, not asserted sharp for primes.
+
+## Sharp under every prime congruence; conditionally sharp for actual primes
+
+Among the 40 depth-45 survivors, at least one survives every prime congruence (not just the wheel through 19). Its **47** offsets are:
+
+```
+0,10,12,16,18,28,30,36,40,42,46,52,60,66,72,78,88,96,100,106,112,120,130,138,148,156,166,168,178,186,196,198,208,210,220,228,238,240,250,252,256,262,270,276,280,282,292
+```
+
+Direct absolute differences of the normalized gaps give 2 at depth 45. The largest raw gap is 10. At primes 2,3,5,7,11,13,17,19,23,29,31,37,41,43,47, the numbers of occupied classes are 1,2,4,6,10,12,16,18,22,27,28,33,31,35,34 respectively. Larger primes cannot be covered by 47 offsets. Thus no further admissibility filter can improve the cutoff of 46.
+
+For actual consecutiveness, impose one distinct auxiliary prime greater than 292 at each omitted odd candidate, choosing the translate modulo that prime so the skipped candidate is composite. Also choose the translate odd. Each prescribed endpoint remains a unit at the auxiliary primes because endpoint–skip differences are nonzero of magnitude ≤292. At any other prime, CRT leaves the translated progression invertible, so the original missing-residue check is unchanged. **Conditional on Dickson for admissible linear forms**, arbitrarily late blocks of actual consecutive primes realize these offsets. The upper bound is unconditional modulo the stated finite certificates; only sharpness for actual primes uses Dickson.
+
+```js
+const offsets=[0,10,12,16,18,28,30,36,40,42,46,52,60,66,72,78,88,96,100,106,112,120,130,138,148,156,166,168,178,186,196,198,208,210,220,228,238,240,250,252,256,262,270,276,280,282,292];
+const ps=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];
+if(offsets.length!==47||apex(offsets)!==2||offsets.some((x,i)=>i&&x-offsets[i-1]>10)||ps.some(p=>new Set(offsets.map(x=>x%p)).size===p))throw Error("sharpness witness");
+```
