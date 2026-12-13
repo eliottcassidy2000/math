@@ -24,3 +24,14 @@ For q=3 the torus is trivial and this claim holds directly. Thus every character
 For each irreducible of H, its isotypic projector in the squared representation commutes with H. Trace against that projector and divide by the positive multiplicity to get that irreducible character. The irreducible characters span all class functions. Such traces are linear in the entries of M⊗M, hence quadratic in the actual signed matrix M and invariant under sign of the lift. For a rational-valued function, the interpolation system on these integer entries has rational right-hand side. A complex solution implies a rational one by ordinary rational elimination. Averaging its coefficients over H gives a conjugation-invariant quadratic form without changing the values. Changing vertex signs transports those coefficients by the same squared basis change; the class score is unchanged.
 
 In particular an integer-valued class index can be output with one scalar, or any given weighted Chebotarev stream can be read directly. The coefficient operator can be large, so this does not give a low-complexity decoder or a pointwise multiplier bound. This generalizes the explicit icosahedral orbital score rather than iterating Frobenius enough times to recover its order. No invariant linear polynomial can give a nonconstant projective score on both choices of lift, since −M changes its sign. The extra arithmetic work, such as proving the appropriate Landau sign or Euler-product cancellation, remains essential.
+
+
+## Exact coefficient cost in the squared frame
+
+Write f=Σ_π a_π χ_π and let d_π and m_π be the irreducible dimensions and the multiplicities of M⊗M on the chosen subgroup. Among coefficient operators B that read f as tr(B(M⊗M)), the sharp Hilbert–Schmidt cost is
+```
+min ||B||_HS² = Σ_π d_π |a_π|² / m_π .
+```
+Averaging B over the group cannot increase its norm or change the class score. The commuting operator on the π-block is then I_(d_π)⊗B_π, with tr(B_π)=a_π. Cauchy–Schwarz gives ||B_π||_HS²≥|a_π|²/m_π, attained on the scalar multiplicity block. This proves the exact minimum, including against non-invariant coefficient matrices. For the full PSL2 group the multiplicities in row order above are 2,4,2,2,1 since P is trivial plus Steinberg. For a rational f the least-norm coefficient operator may also be found by rational linear algebra (unique solution in the orthogonal complement of the kernel).
+
+If one observed matrix is M+E with ||E||_HS≤δ, the score error of this optimal reader is bounded by ||B||_HS(2 sqrt(q+1) δ + δ²) by expanding the tensor square. This is a concrete rounding certificate for integer outputs, not a claim that the error bound is sharp in every perturbation direction.
