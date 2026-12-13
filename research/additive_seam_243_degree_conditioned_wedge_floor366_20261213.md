@@ -1,5 +1,7 @@
 # The unrestricted 243-row ternary seam has at least 366 zero pairs
 
+**Follow-up.** [The one-anchor harmonic bound](https://github.com/eliottcassidy2000/math/blob/3562988bba3b37020acecc4c773fc4a095543f4e/research/additive_seam_243_one_anchor_harmonic_floor391_20261213.md) now gives 391 zero pairs. The degree-stratified certificate below is retained as a different method, not the current strongest bound.
+
 **Status: PROVED (finite integer calculation with replay).** The zero graph comes from unrestricted covector rows on the named ternary space F₃⁵. Its zero-pair count is at least **366**, improving the [362 global truncation bound](https://github.com/eliottcassidy2000/math/blob/0311179b9a7e782fbcd2382fa395436fe6bfa6dd/research/littlewood_ternary_seam_243_truncated_wedge_floor362_20261213.md). Affine averaging raises the density floor in all higher ranks to 366/29403 = **122/9801**. No attainment claim is made.
 
 ## Couple the global and local sides through maximum degree
