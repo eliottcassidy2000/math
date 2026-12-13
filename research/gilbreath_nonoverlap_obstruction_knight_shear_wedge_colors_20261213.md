@@ -80,3 +80,42 @@ for(const q of [3,5,7,11,13,17,19,23,29,31]){
  ck(keys.size===(q===5?2:(q+1)/2),q);
 }
 ```
+
+## What one added color channel buys on a fixed finite prefix
+
+Use exactly the first 159 half-gaps, take their shrinking triangle through row 49, and supply an independently read residue of each true height modulo Q. Initialize U at the exact top gaps. At each subsequent pair a,b, allow a parent direction only when its signed difference of parent residues equals the child residue. Its candidate upper bound is the parent's U minus the sibling's least nonnegative residue (use the exact sibling at row zero). Take the max of allowed directions and round down to the child's residue. This upper-bounds the true height by induction, without being given the directions. No premise says that the required residue bank is proved on the infinite prime array; this is the cost of information in a finite input model.
+
+| Channels | False orange reports overall | False orange on or outside i=3t |
+|---|---:|---:|
+| Parity only, Q=2 | 4587 | 2586 |
+| Parity and mod 3, Q=6 | 6 | 0 |
+| Parity and mod 5, Q=10 | 0 | 0 |
+
+There are 365 genuinely orange cells in the positive rows of this shrinking prefix. The Q=6 certificate still reports the genuinely orange boundary cells; it does not certify a **strict** triple wedge. Mod 3 distinguishes the direction at 3413 comparisons, without giving the directions as side information. One false parity-only report is (t,i)=(8,21), with upper height 3 and true height 1. This is not the rectangular raster, whose right edge uses additional hidden inputs.
+
+```javascript
+const p=[];for(let i=2;p.length<162;i++)if(p.every(q=>q*q>i||i%q))p.push(i);
+const A=Array.from({length:159},(_,i)=>(p[i+2]-p[i+1])/2), R=[A];
+for(let t=1;t<=49;t++)R.push(R[t-1].slice(1).map((b,i)=>Math.abs(b-R[t-1][i])));
+const out=[];
+for(const Q of [2,6,10]){
+ let U=A.slice(), falseAll=0,falseOutside=0,hot=0,signs=0;
+ for(let t=1;t<R.length;t++){
+  const parent=R[t-1].map(x=>x%Q), child=R[t].map(x=>x%Q);
+  U=child.map((c,i)=>{
+   const allowed1=(parent[i]-parent[i+1]+Q)%Q===c,
+         allowed2=(parent[i+1]-parent[i]+Q)%Q===c;
+   const x=allowed1?U[i]-(t===1?A[i+1]:parent[i+1]):-Infinity;
+   const y=allowed2?U[i+1]-(t===1?A[i]:parent[i]):-Infinity;
+   const h=Math.max(x,y), w=h-((h-c+Q)%Q);
+   if(w<R[t][i])throw Error([Q,t,i,w]);
+   if(allowed1!==allowed2)signs++;
+   if(R[t][i]>=2)hot++;
+   else if(w>=2){falseAll++;if(i<=3*t)falseOutside++;}
+   return w;
+  });
+ }
+ out.push([Q,hot,falseAll,falseOutside,signs]);
+}
+if(JSON.stringify(out)!==JSON.stringify([[2,365,4587,2586,0],[6,365,6,0,3413],[10,365,0,0,3486]]))throw Error(out);
+```
