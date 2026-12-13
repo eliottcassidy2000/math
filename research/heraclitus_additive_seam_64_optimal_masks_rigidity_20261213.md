@@ -34,3 +34,9 @@ return {tested,good,hist,examples};
 ```
 
 In particular the optimal masks are indexed by the 1,395 three-dimensional subspaces of F₂⁶. At 128 rows, a hypothetical configuration below 960 must avoid all 224-error halves, by the same join bound. The classification does not exclude 128-row configurations whose halves are all nonoptimal.
+
+## Direct join equality in every dimension, and the 128-row consequence
+
+The [concurrent 64-row mask classification](https://github.com/eliottcassidy2000/math/blob/aaffb30873fb7a965554e4e2f2fcf68eab06b86f/research/additive_seam_exact_64_optimal_mask_rigidity.md) reaches the same 64-row endpoint, using a quadratic-space argument in its last step. The direct argument here identifies the actual transition on the two quotient coordinate systems as a single translation. It applies without change to a rigid affine half of size 8r for any power of two r: an exact cross cost of 8r² forces the two original phase partitions to be stitched by that translation. Before any assumption on how many errors the opposite half has, equality on the join already forces at least 8·binom(r,2) internally in that half, the full within-fiber cliques.
+
+At 128 rows, take any board with exactly 960 errors that has even one optimal 224-error 64-row affine half. That half is a three-bit pullback. The opposite half has at least 224 errors, and the join at least 512, so both are at equality. Apply the translation rule with r=8. The entire 128-row mask is a parallel class of eight affine 4-flats, not a nonparallel gluing. Conversely each such parallel class is realized by pullback and has an optimal half: choose a normal not annihilating the common four-space. There are [7 choose 4]_2=11,811 such masks. This is a conditional classification at 960, not a proof that 960 is the unrestricted minimum or that every 960-error board has an optimal half.
