@@ -38,4 +38,6 @@ If only F(y)=(a_*+o(1)) log log y is known, the corresponding statement is log l
  a_− = 2 sum_(j>=2) delta_j/(j−1) > 0,
  log log log(1/Pr(L<1/z)) / log z -> 1/a_−.
 ```
-Using Moree's Euler factors gives a_− approximately 0.71519 (the truncation error after J is at most 2/J), versus a_+ approximately 1.25209. The two tails thus distinguish the order spectrum, not merely the density of primes that fail the Artin test. Unconditionally the support and density assertions above still hold with the lower edge characterized by the order-mass sum, not evaluated here.
+Using Moree's Euler factors gives a_− approximately 0.71519 (summing the explicit Euler-product coefficients through 10^6 gives 0.715190565... and the remaining absolute error is at most 0.000002), versus a_+ approximately 1.25209. The two tails thus distinguish the order spectrum, not merely the density of primes that fail the Artin test. Unconditionally the support and density assertions above still hold with the lower edge characterized by the order-mass sum, not evaluated here.
+
+**Unconditional upper-tail envelope.** The fixed cubic splitting test gives upper Artin density 5/12, hence the upper excursion has lower leading coefficient at least 7/6 and upper coefficient at most 2. The same Markov and forcing arguments, with these one-sided sums in place of a limit, give liminf log log log(1/Pr(L>z))/log z >= 1/2 and limsup <= 6/7. This does not assume that the Artin prime density exists.
