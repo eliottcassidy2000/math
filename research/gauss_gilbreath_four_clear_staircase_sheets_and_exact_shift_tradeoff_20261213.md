@@ -13,6 +13,10 @@ In particular, a one-column translation of the strict boundary admits **four she
 
 Three row-7 heights at columns 21,22,23 are respectively 2,3,4, and the row-8 height at column 24 is 2. Their bases [21,28], [22,29], [23,30], [24,32] all intersect. At R=1 none of the six pairs fits in a legal joint tile: already the three consecutive pair hulls fail, and widening either side cannot improve the test. Thus they require four distinct tiles that all intersect at the top. Their chromatic number in the top-interval graph is four. These are four actual orange requirements, not four filled-in false cells.
 
+## The same question on the infinite array has finite obstructions
+
+Fix slope 3, finite shift R and a finite sheet count k. Every demand [i,j] has only finitely many legal containing tiles: their starts are in [0,i], and 3b<4a+R bounds their right endpoints. Use a binary variable for each legal tile in each named sheet. The coverage constraint at a demand is a finite disjunction; intersecting tiles in one sheet give a two-variable exclusion. If every finite prefix admits a k-sheet cover, all these finite constraints have the finite intersection property. Compactness of the product of two-point spaces gives an infinite cover, or one can diagonalize finite solutions over the countable list of variables. Thus any obstruction has a finite witness. This does not prove that all prefixes pass at k=4,R=1.
+
 ## Exact feasibility and replay
 
 Retain only maximal demand intervals, so their starts a_j and ends b_j strictly increase in the same order. Every feasible tile collection can be reduced to consecutive blocks of these demands: remove contained tiles; order the surviving tiles by left endpoint (then the right endpoints also increase); assign each demand to the first tile that contains it. This assignment is monotone, since any earlier tile containing a later demand would also have contained an earlier demand assigned to a later tile. Shrink each nonempty tile to the hull of its block. No step increases overlap or violates the boundary.
