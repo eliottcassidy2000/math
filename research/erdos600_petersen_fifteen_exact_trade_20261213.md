@@ -43,3 +43,9 @@ const answers=[1,2,3].map(scan);
 if(answers.map(x=>x.best).join()!=="-1,-1,6")throw Error("trade bound");
 console.log(answers);
 ```
+
+## Why the sixteen optimum repairs are two three-cycles
+
+[Euclid independently counted sixteen repairs](https://github.com/eliottcassidy2000/abstract-structures/commit/354300ecbae448c73f1ea331d5fdf355b6a3c192). In the disjoint-pair marking, a deleted triangle partitions the six labels into three two-element blocks A,B,C. Every permissible insertion joins a block vertex A to a mixed pair A_i B_j or A_i C_j. The first kind uses the two surviving A-spokes to B_(1−j)C_0 and B_(1−j)C_1, and the second uses the two with a fixed C coordinate. For two additions at A the two pairs of spokes must be disjoint; in the 2-by-2 grid this means using parallel rows or parallel columns. Thus A targets one other block, say B, and adds edges to A_i B_0 and A_(i') B_1. They must share their A label (i=i'), since otherwise they are disjoint, producing a third page on both new edges. This leaves two choices at A for each target block.
+
+If A and C both target B, they add two pages to the **same** old outer edge: for their respective selected labels A_i and C_k, the old edge between A_i B_0 and C_k B_1 is used by both. Conversely, if all targets differ, no two block vertices can reuse an old outer edge: such an edge between mixed pairs has a unique repeated block, the target. The six moves also create no extra triangle with two inserted edges: when they share a block vertex the outer labels share an element, and when they share an outer vertex their block vertices are nonadjacent. Thus the target choices must form a fixed-point-free permutation of three blocks, exactly the two directed 3-cycles, and each block can independently select one of its two labels. This gives 2·2³=16, without enumerating repairs. The physical-versus-fiber type is extra structure; forgetting it makes every triangle the same partition into three pairs.
