@@ -17,6 +17,8 @@ An equality word uses only tight edges of the exhibited potential. Delete vertic
 
 These are all equality cases. Every classified tight circuit is a cover and minimal at its length. In particular, an equality pattern need not come from one fixed short-period template. This concerns finite modular obstruction patterns, not occurrence of prime clusters.
 
+The classification also counts rooted equality words exactly. There are none if 8 does not divide N, and exactly 8 if 8 divides N but 24 does not. For N=24m there are **32+24·2^m**. The two simple cycles give 8+24 words. In the branching component, count pairs of a rooted word and a distinguished branch position. At each of the N clock positions there are 2^m ways to choose the m blocks beginning at a branch there; each word appears m times. Thus this component gives 24·2^m. Up to rotation the branching words are exactly binary necklaces of length m: the branch positions are intrinsic to the 21-bit state word, so rotations taking one branch start to another shift by whole blocks. No extra symbol-swapping quotient is taken.
+
 ## Archive ledger
 
 - [September Collatz mean-payoff game](https://github.com/eliottcassidy2000/math/blob/0e0301490cc82d95c67978cd2e35158ef4a90f84/01-canon/theorems/THM-4486-min-max-cycle-density-game.md): use a potential to certify every cycle, rather than search several periods. The strategic adversary in that game has no analogue in this one-player cover.
