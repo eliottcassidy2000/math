@@ -62,4 +62,14 @@ for n in range(2,10):
             assert m==min(u,v)
 ```
 
-Thus this is the first size in the finite Lucas family where one word-dependent swap fails the layer optimum. An open structural question for the rejection model is whether two swaps always suffice, or whether a larger block can create a deeper Hall deficit. None of this treats prime-gap marks as exchangeable.
+Thus this is the first size in the finite Lucas family where one word-dependent swap fails the layer optimum. The gap grows without bound in larger bands, as follows.
+
+## Unbounded swap radius is necessary
+
+Fix any integer d>=2. Take disjoint equal blocks with a<n-a=s=2^t, again with only two Lucas starts. On the layer with h=2d **holes** (zero marks), let p=a/n. The apex is one iff exactly one of the two blocks is untouched by the holes, so its fraction is
+
+    2 [ binom(n-a,h) - binom(n-2a,h) ] / binom(n,h).
+
+Choose p to approach p_* = 1-2^(-1/h) by taking a to be a nearest integer to (p_*/(1-p_*)) 2^t. Then a tends to infinity and p_*<1/2. At fixed h the fraction tends to 2[(1-p_*)^h - (1-2p_*)^h] > 1/2: the first power is 1/2, and the second is strictly less than (1-p_*)^(2h)=1/4 since 1-2p_*<(1-p_*)^2. Hence apex zero is the minority for all sufficiently large t. A word with d holes in each block and none outside has apex zero. Fewer than d swaps cannot empty either block of holes; its entire Johnson ball of radius d-1 therefore stays apex zero. Exactly d swaps can move the holes of one block into the gap, so the distance from this word to the opposite-output class is precisely d. For example, d=3 already works with a=4,n=36 (h=6), and a word with three holes in each length-four block.
+
+Thus no constant bound on the number of swaps per accepted pair can universally realize the whole-layer optimum, even with just two disjoint intervals. The computation uses a product inequality in the independent-placement limit of the fixed number of holes; for each actual finite cone the experiment remains sampling without replacement on a weight layer. None of this treats prime-gap marks as exchangeable.
