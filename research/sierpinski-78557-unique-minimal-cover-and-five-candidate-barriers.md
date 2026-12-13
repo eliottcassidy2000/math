@@ -20,6 +20,8 @@ The classes cover every residue modulo 36. Every listed prime is smaller than ev
 
 For a lower certificate, the terms at exponents 2, 3, 5, 7, 11, 15, 27 are pairwise coprime. Any cover needs at least seven primes. Write A for the product of these seven terms: a minimum-cardinality cover can use only primes dividing A. At exponents 6, 39, 9, 19, 23, 51, 63 the gcds of the terms with A are, respectively, 3, 73, 5, 7, 13, 19, 37. Each of those primes is thus forced, making this the **unique seven-prime cover**, independent of how exponent certificates are assigned. This is a minimum over fixed prime sets for this k, not a minimum over Sierpiński numbers.
 
+The same seven primes are individually mandatory in **any** cover limited to primes at most one million, even if it uses more than seven primes: at exponents 18, 17, 7, 71, 15, 63, 111 the only prime divisors at most one million are respectively 3, 5, 7, 13, 19, 37, 73. This is a bounded-height statement only; other prime divisors can be larger.
+
 ## 2. Required large-order primes for the five smaller candidates
 
 For each candidate, one can exhibit the following numbers of terms that are pairwise coprime, whose prime factors are all greater than 100,000 **and** have multiplicative order of 2 greater than 128. Any cover therefore needs at least this many distinct such primes. This is not an assertion that a cover exists for any of them or that this lower count is optimal.
@@ -53,6 +55,13 @@ function check78557() {
    if(gcd(term(S[i]),term(S[j]))!==1n)throw Error("noncoprime");
  const A=S.reduce((a,n)=>a*term(n),1n);
  W.forEach((n,i)=>{if(gcd(A,term(n))!==BigInt(P[i]))throw Error("not forced");});
+ const L=1000000, sieve=new Uint8Array(L+1);
+ const witnesses=[18,17,7,71,15,63,111].map(term), hits=witnesses.map(()=>[]);
+ for(let p=2;p<=L;p++)if(!sieve[p]){
+   for(let j=p*p;j<=L;j+=p)sieve[j]=1;
+   for(let i=0;i<witnesses.length;i++)if(witnesses[i]%BigInt(p)===0n)hits[i].push(p);
+ }
+ if(hits.some((a,i)=>a.length!==1||a[0]!==H[i][0]))throw Error("height witness");
 }
 function checkCandidates() {
 const KS=[21181,22699,24737,55459,67607], N=8192,B=100000,L=128;
