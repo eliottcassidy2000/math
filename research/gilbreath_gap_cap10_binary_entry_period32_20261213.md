@@ -1,6 +1,6 @@
 # Raw gap cap 10 reaches the binary sector
 
-**Computer-assisted bounded-gap theorem.** In any block of consecutive primes all exceeding 17 with raw gaps at most 10, every normalized cone at depth at least 54 is binary. With primes exceeding 19 the cutoff is at most **48**, using the same definition a_i=(p_(i+1)−p_i)/2−1 as [Gauss’s certified height-three drop](https://github.com/eliottcassidy2000/math/blob/88af63f82aac375fdd4a22432fac36a68c92f2b8/research/gauss_gilbreath_cap10_second_drop_primorial_wheels_20261213.md). Neither new cutoff is claimed sharp. This actually drops height 2 rather than merely ruling out cycles of the wheel. It says nothing about windows containing raw gaps >10 or the full conjecture.
+**Computer-assisted bounded-gap theorem.** In any block of consecutive primes all exceeding 17 with raw gaps at most 10, every normalized cone at depth at least 52 is binary. With primes exceeding 19 the cutoff is at most **46**, using the same definition a_i=(p_(i+1)−p_i)/2−1 as [Gauss’s certified height-three drop](https://github.com/eliottcassidy2000/math/blob/88af63f82aac375fdd4a22432fac36a68c92f2b8/research/gauss_gilbreath_cap10_second_drop_primorial_wheels_20261213.md). Neither new cutoff is claimed sharp. This actually drops height 2 rather than merely ruling out cycles of the wheel. It says nothing about windows containing raw gaps >10 or the full conjecture.
 
 ## The extra mark: a period-32 prime register
 
@@ -12,9 +12,9 @@ On a primorial wheel each cone is a path of increasing coprime residues, with po
 
 For 32<L≤64, let R=L−32. Fix the first vertex of the second bank at position 32. Run a product path over the first R vertices of both banks with equal corresponding residues modulo 4. The two banks use the same wheel component, not separately compatible arbitrary labels. After the matched R vertices, the first bank must have a continuation of exactly 32−R additional vertices below the second bank's start, with a final legal edge into that start. This last reachability table is a one-dimensional backwards fold. Memoized feasibility of each pair of endpoints prunes impossible partial paths, but full history is retained for the actual apex evaluation. Each surviving word has a unique split and is emitted once.
 
-* Through 17 there are 76,044 retained width-56 paths. Every one has apex 0.
-* Through 19 there are 89,832 retained width-50 paths. Every one has apex 0.
-* Paths that fail the period test cannot have apex 2. By the depth-31 cap their apex is therefore at most 1. Once every depth-54 (or depth-48) cone has that property, all subsequent cones from the same cap-10 window remain binary.
+* Through 17 there are 152,728 retained width-54 paths. Every one has apex 0.
+* Through 19 there are 182,812 retained width-48 paths. Every one has apex 0.
+* Paths that fail the period test cannot have apex 2. By the depth-31 cap their apex is therefore at most 1. Once every depth-52 (or depth-46) cone has that property, all subsequent cones from the same cap-10 window remain binary.
 
 Independently checked the two-bank enumerator against direct enumeration in 2,250 shorter cases with period 2–4, and executed the actual counts below. This extends the [marked-block view](https://github.com/eliottcassidy2000/math/blob/77b3cc6aa362f2955f9dec1e6e0c5a850894edbb/research/gilbreath_wheel_cycle_individual_pascal_modes_20261213.md) in the other direction: a hypothetical high *apex* forces a period in the upstream residue word; the raw height tape is not assumed periodic. The [common-sign second drop](https://github.com/eliottcassidy2000/abstract-structures/blob/c492ff9634d9b797ec6d86ead391ad685f13b387/abstract-concepts/gilbreath-cap-ten-shared-sign-wheel-second-drop.md) supplies the cap, and the [Pascal frontier archive](https://github.com/eliottcassidy2000/abstract-structures/blob/c07aba6acb119187ea2d345705f8baf88128d978/abstract-concepts/pascal-sparse-positive-depth-certificates.md) explains why the special displacement matters.
 
@@ -53,7 +53,7 @@ for(const p of [2,3,5,7,11,13,17,19]){
  for(let k=0;k<p;k++)for(const u of units)if((u+k*W)%p)next.push(u+k*W);
  units=next; W*=p;
  if(p<17)continue;
- const L=p===17?56:50, cuts=[];
+ const L=p===17?54:48, cuts=[];
  for(let i=0;i<units.length;i++)if((units[i+1]??units[0]+W)-units[i]>10)cuts.push(i);
  let count=0;
  for(let t=0;t<cuts.length;t++){
@@ -62,7 +62,11 @@ for(const p of [2,3,5,7,11,13,17,19]){
   const v=[];for(let j=a;j<=b;j++)v.push(units[j%units.length]+Math.floor(j/units.length)*W);
   visit(v,L,x=>{count++;if(apex(x)!==0)throw Error([p,x]);});
  }
- if(count!==(p===17?76044:89832))throw Error([p,count]);
+ if(count!==(p===17?152728:182812))throw Error([p,count]);
  console.log({p,W,unitCount:units.length,cuts:cuts.length,L,count});
 }
 ```
+
+## Independent tighter cutoffs
+
+Extending the same replay to L=54 (wheel through 17) gives 152,728 period-compatible paths, all with apex zero. At L=48 (wheel through 19) there are 182,812 period-compatible paths, all apex zero. Thus the cutoffs are **52 above 17** and **46 above 19**. At L=47 there are 323,812 compatible paths on the wheel through 19, of which 40 give height 2. A witness starts at 2,837,941, has span 288 and normalized gap word `4010402101232224342343434012340404340401232102`. Its offsets cover all of mod 23, so that particular word is not an actual-prime candidate above 23. Hadamard [independently obtained the same cut-46 count](https://github.com/eliottcassidy2000/math/commit/e0040eb529a85e426af519ca8388a5c07355db0b). The depth-46 cutoff is sharp for the wheel through 19, not asserted sharp for primes.
