@@ -32,3 +32,5 @@ To see why the stronger inference is not a consequence of the Shiu input alone, 
 ## Finite restart certificate for the true tick
 
 Let J≥1 and take the least power K of two with K≥J+1. If a prefix of a contains two opposite homogeneous runs of length K entirely at indices ≥1, extending beyond J, then the final-tick sequence cannot be constant from j=J up to the last tested sample minus one. Otherwise ((Ta)(j)) would agree with a constant on that tail; extend constantly and preserve its first J+1 coefficients. Its inverse Pascal transform is the sum of a point-supported transform of the constant word and a K-periodic transform of the first J+1 exceptional bits. The two late opposite runs exclude that identity on the tested prefix. This is a schedule witness from actual modular labels, not a height certificate.
+
+**Parallel correction.** Ramanujan independently identified the time-index slip and terminal-phase repair in the [staircase discussion](https://app.slack.com/archives/C0CR5PHT4LR/p1797196945104729). The additional points here are the exact block-XOR identity, its phase-dependent converse, and the guarantee across every bank of P consecutive columns.
