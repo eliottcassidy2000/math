@@ -82,3 +82,39 @@ no uniform monochromatic-run or mixing bound for consecutive prime
 residues, especially when r grows with the depth. It is only a
 local exclusion test for the 3-divisible trap branch of
 [Chase–Hunter–Tao's deterministic criterion](https://arxiv.org/html/2607.08712v1#S1.SS4).
+
+## Glue the even and odd tests in one integral lift
+
+A word c_1,…,c_n of units modulo 12 specifies both a word of signs
+modulo 3 and a bit tape e of residues modulo 4, e_i=(c_i−1)/2 mod 2.
+For any depth r≥2, some strictly increasing positive odd lift of this
+word has D^r of its half gaps identically zero as integers if and
+only if both tests hold:
+
+1. (I+S)^(r+1)e=0 on its full finite valid domain;
+2. the mod-3 word is constant or has every run of length at most r.
+
+Necessity is as above and by parity linearization. For sufficiency,
+the mod-2 rows are prescribed by linear differences, down to zero.
+Choose compatible ternary rows by the run theorem. Starting from
+the same all-zero **integer** final row, lift upward. The sign needed
+to integrate each child modulo 3 is free modulo 2 because both signs
+coincide there. The starting height of each row can be chosen
+simultaneously in both residues by CRT modulo 6, and increased by
+multiples of 6 to make that row positive. Finally take the first
+odd term in its prescribed class modulo 12 and integrate the
+positive half gaps. The proof glues the signs in one integral
+trajectory, rather than producing two unrelated lifts.
+
+The recurrence in the first test has order r+1 and both endpoint
+coefficients one. Thus exactly 2^(r+1) length-n bit words pass:
+choose any block of r+1 consecutive bits and extend in both
+directions. The two residue projections of units mod 12 are
+independent. For n≥r+2 the exact number of mod-12 words allowing an
+integral zero lift is therefore
+
+    2^(r+1) · (2+2 C_r(n)).
+
+This joint test is necessary for a {0,m} trap when 6 divides m,
+not a sieve prediction for primes and not a bound on the sizes of
+the lifted gaps.
