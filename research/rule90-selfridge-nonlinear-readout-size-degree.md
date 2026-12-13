@@ -67,3 +67,15 @@ const small=Array.from({length:12},(_,i)=>ring(4*(i+1)).P);
 if(small.join()!=='1,1,4,1,12,8,28,1,28,24,124,16')throw Error('small orbit');
 console.log(A,small);
 ```
+
+## Shifted Rule 90: 72 cells and degree three
+
+For the shifted operator T=1+X², [the linear-observer result](https://github.com/eliottcassidy2000/math/commit/6248164995c4892db8f756c79f07fb75fa98de5e) is stronger than for ordinary Rule 90: no ring has a single-cell trace in the valid Selfridge family. Nonlinearity changes that conclusion. The minimum with any whole-state Boolean observer is **72 cells**, with exact degree **three** there for each of the 144 words. Again the observer reads a divisor (36) of the impulse's actual period (252).
+
+Indeed when n=2^s m with m odd, near a spatial root z the difference f(X)−f(z)=(X−z)². Therefore the 2-part of a state period divides 2^max(s−1,0). Only multiples of eight could emit an exact period-36 word. The shifted periodic impulse periods at n=8,16,...,64 are 1,1,12,1,60,24,28,1; none is divisible by nine. At 72 the ranks at degrees 1,2,3 are 33,144,252, and their intersections with period-36 words have ranks 9,12,36. The valid-word counts are 0,0,144. Even and odd spatial rails are independent, and the impulse lies on only one rail; the convolution argument still proves the bounds for seeds spread over both rails.
+
+To reproduce these checks, use the same `ring` function, changing its `u` to
+```js
+u=x=>x^(((x<<2n)&H)|(x>>(N-2n)));
+```
+and call `ring(72)`. For smaller rings use the same shifted `u` and count the orbit through its post-transient impulse; the existing periodic projection loop still suffices.
