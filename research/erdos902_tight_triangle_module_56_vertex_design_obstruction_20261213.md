@@ -17,7 +17,7 @@ The equality |B_x|=12 forces B_x=C_i:={i}∪N⁺_R(i) for one i∈R. Indeed writ
 sum δ_r = 6,     sum binom(5+δ_r,2) = 5 binom(11,2),
 sum binom(δ_r,2) = 15.
 ```
-The second identity counts common out-neighbors of pairs in A_x (also exactly five for a doubly regular tournament). Equality in the convex bound binom(6,2) forces all six surplus units at one vertex i, so A_x=N⁻_R(i). In fact this saturation statement holds in every doubly regular tournament of order 4λ+3: hitting every open in-neighborhood at least λ times needs a set of size at least 2λ+1, and that size forces the set to be one open in-neighborhood. The same calculation has surplus sum λ+1 and second factorial moment binom(λ+1,2).
+The second identity counts common out-neighbors of pairs in A_x (also exactly five for a doubly regular tournament). Equality in the convex bound binom(6,2) forces all six surplus units at one vertex i, so A_x=N⁻_R(i). In fact this saturation statement holds in every doubly regular tournament of order 4λ+3 with λ≥1: hitting every open in-neighborhood at least λ times needs a set of size at least 2λ+1, and that size forces the set to be one open in-neighborhood. The same calculation has surplus sum λ+1 and second factorial moment binom(λ+1,2).
 
 Use C for the 23×23 matrix of columns 1_(C_i). Its row and column sums are 12, and distinct columns intersect in six points (five common out-neighbors plus the loser of their arc). Therefore
 ```
