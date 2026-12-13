@@ -1,0 +1,32 @@
+# Erdős #25: density from joint projections on the shared face
+
+This is a restricted theorem for the size-activated congruence problem in the [formal statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/25.lean). Extend the [single-deletion lifted face proof](https://github.com/eliottcassidy2000/math/commit/24077adfd237b2f5d0f90ee2d8ffdf3d495821ee) and [reciprocal spectral budget](https://github.com/eliottcassidy2000/abstract-structures/commit/2100f1e3105fd4fb5b31a3796d2568670cc243bd). The important change is not only deleting several primes. **Even full joint projections can be harmless if they are thin on each actual shared residue face.**
+
+## Criterion
+
+Fix a core modulus C. Use pairwise disjoint finite bodies of primes outside C, with product D for a body. Types are now arbitrary distinct omitted subsets A of its primes; write m_A=D/P(A), with P(S) the product of primes in S. Give each rule its own distinct prime r outside C and every body, and modulus C m_A r. Keep arbitrary residues and delays at least the modulus. For types A≠B of a single body let g=D/P(A∪B). For each residue c modulo g, let J_(B,A)(c) be the joint set of residues modulo P(A\B) used by rules of type B whose body residue modulo g is c. Put
+\[
+ R_{B,A}=\max_{c\bmod g}|J_{B,A}(c)|/P(A\setminus B).
+\]
+An empty missing product means a single residue modulo 1. Let W have zero diagonal and off-diagonal entries sqrt(R_(B,A)R_(A,B)). If every body has largest eigenvalue at most a common L, then the delayed survivor set has natural and logarithmic density, both equal to unactivated Haar survival. In particular a uniform row-sum bound suffices. For singleton omissions and dropping conditioning on c this reduces to the old spectral condition. Unlike a product of single-prime fractions, the numerator is a joint CRT projection.
+
+## Proof of the new lift
+
+Take any finite prefix of rules, and condition on a class modulo P containing C, all body primes of the touched groups, and all prefix tags. For a class accepted by the unactivated prefix and a large cutoff X, assign each actual tail hit to one witnessing rule. Let c_i be its normalized conditional load (ordinary or harmonic measure) and let q_i be the quotient modulus. Put α=Σ c_i and β equal to the Haar mass of the conditional tail union. At fixed P, every compatible reduced class of modulus d dividing the quotient modulus of each load assigned to it has total load ≤K_X/d: this is the [spacing capacity](https://github.com/eliottcassidy2000/math/commit/24077adfd237b2f5d0f90ee2d8ffdf3d495821ee). Here K_X=1+P/H_X for harmonic weights (since activation is at least d); for ordinary counts discard moduli >X/ρ and use K_X=1+P/ρ. Distinct tags give at most π(X)=o(X) rules of modulus ≤X, so choose ρ→∞ slowly, making discarded ordinary mass o(1).
+
+Inside an untouched body, a fixed rule of type A meets compatible type-B rules on its marked residue face c modulo g. Their moduli all contain the coprime lift P(A\B), so the assigned hits lie on at most |J_(B,A)(c)| classes of modulus gP(A\B). **Use their union on this very face**, not the union over all c. By capacity, the compatible loads multiplied by g sum to at most K_X R_(B,A). In particular this holds with tag residues arbitrary.
+
+Let A_A be total type-A load. The weighted cross-type overlap F_(A,B), counted in one order, is bounded from either side and therefore by
+\[
+ F_{A,B}\le K_X\min(A_A R_{B,A},A_B R_{A,B})
+ \le K_X\sqrt{A_A A_B}\,W_{A,B}.
+\]
+The archived [spectral insertion](https://github.com/eliottcassidy2000/math/blob/b4447fa9b10d2a6aa93b979daf881372f109ad92/01-canon/theorems/THM-1920-the-spectral-insertion-response.md) is a useful analogy: keep intrinsic loads apart from the marked quadratic interaction. Here the vector is the actual sqrt(load) on types. Sum the quadratic form over bodies to obtain at most LK_X α for both orders. Same-type pairs give at most K_X α by the one g-face capacity. Diagonal terms are at most K_X α. Coprime pairs contribute at most α²; these include pairs between bodies and all interactions involving a touched body, since its remaining moduli are fresh tags. Thus the second moment of Z=Σ c_i q_i 1_(conditional rule i) is at most α²+(2+L)K_X α. Cauchy on support of Haar mass β and α≤K_X give α≤(3+L)K_X β. Average over prefix-accepted residue classes, take the cutoff to infinity and then enlarge the finite prefix. By continuity of Haar measure the average tail β tends to zero; the finite activated prefix has the same density as its unactivated version. This yields both density claims.
+
+## Separation: all unconditional joint projections are full
+
+In a body with m types, take m disjoint pairs of primes, all primes larger than m, plus a common selector prime ℓ exceeding every pair product. Type A omits its own pair and retains ℓ and every other pair. For each retained pair prescribe its joint residue as a fixed surjective function of z∈Z/ℓ, taking value zero at z=0. CRT makes these prescriptions into a type's full body residue, and use tags to instantiate every selector z. The projections onto each tested pair are **unconditionally full**, so the unconditioned reciprocity matrix has every off-diagonal entry 1 and norm m−1. On any shared face c, however, z is already fixed because ℓ is in the shared modulus. The facing projection is a singleton. Its fraction is 1/(pq) for the omitted pair p,q, and all row sums of the conditional W are smaller than (m−1)/m².
+
+Bodies may grow arbitrarily. To retain an obstruction to bounded distinct-gcd charges even after removal of summable reciprocal mass, reserve all body and selector primes in a summable reciprocal set, and allocate each type's z=0 rules a disjoint tag pool of divergent reciprocal sum; separate tags can instantiate other selectors. A summable removal cannot empty any z=0 type. Choosing one such rule per type gives a complete compatible graph with distinct incident gcd labels, giving average fractional label cost at least (m−1)/2. Zero selectors are not a restriction on the theorem itself.
+
+This is a deterministic density theorem on marked boards, not a resolution of #25. In the unrestricted setting a shared face need not carry a controlling selector or a sparse joint projection. The next target is a bound on marked local projections evaluated on the *actual* late-hit witness load, not a bound on unconditioned residue marginals.
