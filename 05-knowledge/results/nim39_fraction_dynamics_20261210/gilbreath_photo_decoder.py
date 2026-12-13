@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
+from itertools import combinations
 from math import isqrt, prod
 from pathlib import Path
 
@@ -25,6 +26,28 @@ def read_palette(image):
             rows.append("".join(row))
     assert rows == PALETTE.read_text().splitlines()
     return rows
+
+
+def parity_passes(rows):
+    flat = "".join(rows)
+    known = {i:int(c) for i,c in enumerate(flat) if c != "+"}
+    faces = [(i,i+1,i+WIDTH) for i in range(len(flat)-WIDTH) if i % WIDTH < WIDTH-1]
+    rounds = []
+    while True:
+        new = {}
+        for face in faces:
+            missing = [p for p in face if p not in known]
+            if len(missing) == 1:
+                site = missing[0]
+                value = sum(known[p] for p in face if p != site) % 2
+                assert new.get(site,value) == value
+                new[site] = value
+        if not new:
+            break
+        known.update(new)
+        rounds.append(len(new))
+    assert len(known) == WIDTH*HEIGHT
+    return rounds
 
 
 def prepare_domains(rows):
@@ -141,13 +164,37 @@ def sieve_paths(blocks, primes):
     return states
 
 
+def minimum_top_probes(groups, true_gaps):
+    probes = []
+    for group, solutions in groups:
+        sites = sorted(i for i in group if i < WIDTH)
+        if not sites:
+            continue
+        supports = {sum(1 << j for j,i in enumerate(sites) if sol[i] != true_gaps[i])
+                    for sol in solutions}
+        assert 0 in supports
+        minimal = []
+        for mask in sorted(supports-{0}, key=int.bit_count):
+            if not any(old & mask == old for old in minimal):
+                minimal.append(mask)
+        for size in range(len(sites)+1):
+            candidate = next((choice for choice in combinations(range(len(sites)),size)
+                              if all(mask & sum(1 << i for i in choice) for mask in minimal)), None)
+            if candidate is not None:
+                probes.extend(sites[i] for i in candidate)
+                break
+    return probes
+
+
 def verify_against_primes(rows):
     primes = [n for n in range(3, 2000, 2) if all(n % k for k in range(2, isqrt(n)+1))]
     gaps = [(b-a)//2 for a,b in zip(primes, primes[1:])]
     assert primes[159] == 947
+    top = gaps[:WIDTH]
     for expected in rows:
         assert "".join(str(v) if v < 2 else "+" for v in gaps[:WIDTH]) == expected
         gaps = [abs(a-b) for a,b in zip(gaps,gaps[1:])]
+    return top
 
 
 def main():
@@ -156,6 +203,7 @@ def main():
     args = parser.parse_args()
     rows = read_palette(args.image)
     print("Palette SHA-256:", sha256(("\n".join(rows)+"\n").encode()).hexdigest())
+    assert parity_passes(rows) == [130,97,83,55,42,29,22,16,9,10,3,3,3,2,1]
     domains, faces = prepare_domains(rows)
     groups = list(components(domains, faces))
     blocks = gap_blocks(domains, groups)
@@ -173,7 +221,10 @@ def main():
         if len(wheel) == 3:
             assert states == {947:1}
         print(wheel, count)
-    verify_against_primes(rows)  # Independent of the preceding decoder.
+    top = verify_against_primes(rows)  # Independent of the preceding decoder.
+    probes = minimum_top_probes(groups, top)
+    assert len(probes) == 15
+    print("Minimum top-row readings identifying the actual row:", probes)
 
 
 if __name__ == "__main__":

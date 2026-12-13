@@ -8,6 +8,10 @@ The sampled centres in the 1862 by 585 PNG have pixel coordinates round(18+11.61
 
 In the handwritten triangle the primes 3,5,7 generate two equal gaps and their zero. The displayed raw gap row is 1,2,2,4,2,4,2,4. Its next row is 1,0,2,2,2,2,2; the next is 1,2,0,0,0,0. The block shrinks against its finite right boundary. The next prime 29 introduces a gap of six. The finite handwriting and the longer raster agree in their common cone.
 
+## All 505 orange parities are already visible indirectly
+
+At each face the three normalized bits sum to zero modulo two. If any two are known then the third is determined, in either time direction. Starting only with the black and white heights, parallel applications recover the 505 unknown orange parities in fifteen rounds. The numbers of newly recovered bits are 130,97,83,55,42,29,22,16,9,10,3,3,3,2,1. Thus the apparent orange overwriting still retains the *entire* additive cellular automaton, including the raw gaps modulo four. Even that full binary information admits billions of different integer top rows.
+
 ## Inverse constraints and the small-prime test
 
 Inside the observed rectangle each triangular face with top entries x,y and bottom entry z imposes z=|x−y|. All three satisfy triangle inequalities. Give black and white their exact values, set the upper bounds at every orange site to infinity, and repeatedly replace each bound by the smaller of itself and the sum of the other two bounds on any incident face. The largest resulting bound is 25 half-units. Restrict the remaining ranges by enumerating allowed triples and repeatedly deleting values that occur in none. This fixes 7,892 of the 7,950 heights. The 58 remaining sites split into nine components when sites still coupled by a face are joined. Enumerating locally in each component gives the independent completion counts
@@ -30,6 +34,8 @@ For each remaining top word h, form the running positions 3, 3+2h₀, 3+2h₀+2h
 | 3,5,7 | 1 |
 
 With 3 and 5 the four walks end at 947, 959 (twice) and 1139. The remaining walk under all three tests is the prime walk, as independently verified afterwards. The four possible interiors on the right still project to that same top row. In other samples a finite wheel may accept composite positions. This result identifies this photograph's top row in its stated universe.
+
+An independent way to specify the true top row uses exactly fifteen extra exact height readings, if only top-row readings are allowed and no wheel condition is used. One smallest set has column indices 20,36,65,70,73,76,83,91,123,124,125,129,132,155,157. In each independent component the chosen sites must meet the difference support of every alternative top word. Enumerating these finite hitting sets gives component minima 1,1,1,3,1,1,5,2; independence makes their sum sharp. This is a certificate for the actual word, rather than a worst-case adaptive identification cost over every possible word.
 
 The power of 3 here has a concrete state interpretation. Beyond 3 the two allowed residue states are +1 and −1. A raw gap divisible by three leaves the state unchanged. Every other gap must exchange the two states, so the successive nonzero gap residues must alternate in sign. The boundary one of Gilbreath's conjecture is a different assertion involving every depth of the infinite sequence.
 
