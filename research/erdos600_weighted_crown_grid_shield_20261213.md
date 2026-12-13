@@ -79,3 +79,5 @@ shape-only augmentation. It says that even a roughly balanced
 large marked grid can carry a strong exterior shield at
 constant-factor vertex overhead; it does not show that
 near-extremizers actually carry that shield or settle #600.
+
+**Parallel work.** [Shannon's weighted-cover result](https://github.com/eliottcassidy2000/math/commit/ab4ea964ce370540d491b8a46fed01a3b8f5e7c7) gives the same order for one coverage. [The multiple-coverage construction](https://github.com/eliottcassidy2000/math/commit/9edc753fb542308f44f3f4f75515d2e1321218f4) gives a new sharp leading arm constant on squares without repetition.
