@@ -5,9 +5,9 @@
 Starting points: [the optimal eight-state register](https://github.com/eliottcassidy2000/math/commit/b7d86340f97f7462c21e2c2be9e7bdf8f086bb72), [the earlier p/7p paired transfer](../05-knowledge/results/chanpak_moore_tandem_shell_transfer_20261201/CHAN-PAK.md), and [Chan–Pak's original question](https://arxiv.org/abs/2308.10214). Here H is actual directed Hamiltonian paths, not paths modulo symmetry. Labels and states are different.
 
 Use Paley(7), with differences D={1,2,4} in Z/7. A translation fixes no Hamiltonian path as an ordered object. For ordered nonempty r-path covers the same assertion holds. The exact signature by r=1,…,7 is
-[
+```
 (189,1638,6678,15120,20160,15120,5040).
-]
+```
 The profile was recorded in [Session 197 §5](../session197/orbit-wildcard/PROOF.md#5-a-universal-profile-switch-on-seven-orbit-modules), which reports content 21. The gcd of its displayed ordered signature is actually **63**. This means the sevenfold factor from the action understates the arithmetic restriction by a factor of nine. For comparison, the non-Paley circulant with differences {1,2,3} has the same signature except for the first entry (175), and the gcd becomes **7**. The six non-Paley winning difference sets on Z/7 are all related by multipliers. The table follows from the subset recurrence in the replay below.
 
 If a translation of order seven fixes every vertex outside one Paley orbit, contacts across that orbit are homogeneous. More generally any tournament with a homogeneous Paley(7) module has H divisible by 63: collapse every maximal run through the module to a placeholder and sum the signature entries against the resulting nonnegative integer skeleton counts. Thus such a tournament cannot realize 7p for a prime p. This is a restriction on an exact symmetry, not an inference from a shared number.
@@ -26,6 +26,22 @@ Take two Paley(7) blocks, with x in the first beating y in the second iff y−x 
 | 3 | 3,493,371 (7); 3,512,847 (7); 3,522,239 (21) |
 
 The only prime cofactor in this 128-seam family is 2,163,467 by trial division. Its total is 15,144,269. The prime cofactor was already exhibited in [Session 197 §6](../session197/orbit-wildcard/PROOF.md#6-two-synchronized-paley-orbits-give-a-module-indecomposable-7p-graph) for S={1,3}, equivalent to {0,1} by an allowable scale and shift. The present table locates that witness among all same-oriented Paley seams. The classes at each size can be explored under translations and multiplication by 2 of the seam, both realized by relabeling; weight two is a single orbit. No seam with a prime cofactor preserves the simultaneous affine C7⋊C3 on the blocks, even after independently shifting their origins: an order-three multiplier on differences has orbits of sizes 1,3,3, so weights 2 and 5 cannot be fixed. At least 14 vertices are necessary to escape the one-module restriction by another 7-orbit while keeping order-seven symmetry and a Paley orbit. This method proves the 7p endpoint for this large prime, not the p endpoint. The two smaller pairs above supply both endpoints.
+
+## 2a. Backwards lift of two archived orbit primes
+
+The [December 3 full census](../05-knowledge/results/paley21_quintic_ports_20261203/PALEY.md) already found the five possible prime cofactors with two rotating seven-orbits. An independent enumeration also separates them by the blocks and seam weight (both blocks may use any of their eight circulants; counts here are labeled difference-set encodings, with ordered blocks):
+
+| Prime cofactor | Block types | Seam weights | Encodings at each weight |
+|---:|---|---|---:|
+| 2,158,693 | carousel/carousel | 2,5 | 84 |
+| 2,163,467 | Paley/Paley | 2,5 | 42 |
+| 3,513,421 | mixed | 3,4 | 84 |
+| 3,520,009 | mixed | 3,4 | 84 |
+| 3,550,843 | carousel/carousel | 3,4 | 42 |
+
+**Both endpoints now have explicit witnesses for 2,163,467 and 3,513,421.** A binary word codes incidences of one apex with an ordered transitive spine, 1 meaning the apex beats the site. The two words are respectively `1100101111110001011010` and `11010010110001110111110` (tournaments on 23 and 24 vertices). The first 7p witness is in Section 2. For the second use difference sets {1,2,4} and {6,5,4} and seam {0,1,2}; its total is 24,593,947. Trial division certifies the prime cofactors.
+
+There is a direct short certificate for a word. If the before-apex and after-apex spine pieces are both nonempty, let a be the largest index before the apex and b the smallest after it. Necessarily w[a]=0 and w[b]=1. For a>b there are exactly 2^(a−b−1) allocations (the sites strictly between b and a are free); for a<b there is one iff b=a+1. Empty pieces contribute one each when the first bit is 1 or the last bit is 0, respectively. This independently verifies both words without exponential subset DP. No word in this architecture realizes the three other prime cofactors, by exhaustive prefix recursion using the [one-apex accumulator](../05-knowledge/results/simplex_tournament_mod18_20261205/ELECTRICAL-FANO-70-CHAN-PAK.md#3-a-concrete-integer-lifting-result-31217-and-its-exact-dyadic-continuation). A strong witness in a different architecture is not excluded.
 
 ## 3. The exact connection to the golden quintic is the Sylow normalizer
 
