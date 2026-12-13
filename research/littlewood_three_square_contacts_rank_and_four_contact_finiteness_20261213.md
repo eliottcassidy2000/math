@@ -46,3 +46,27 @@ if(ans[0][0][0]!=="-311/144" || ans[1][0][0]!=="1186583249569/108377907264")thro
 let N=1186583249569n+24n*108377907264n;if(N%5n!==0n||N%25n===0n||108377907264n%5n===0n)throw Error("nonedge");
 return ans.slice(0,2);})());
 ```
+
+
+## A one-exception family: (3,8,k²−1)
+
+For every integer k≥4 except k=6 this triple admits dense insertion. At k=6 its **only** positive three-contact insert is x=1. In the shifted variable t=x−1 write E_k as y²=(t+4)(t+9)(t+k²), with P=(0,6k). After passage to the integral short model with abscissa Z=9t+3(13+k²), the doubled abscissa is
+```
+Z(2P)=((36+13k²)/(4k))²−6(13+k²).
+```
+If k is odd or 4|k, the displayed square has negative 2-adic valuation. If any prime ≥5 divides k, its valuation in this term is negative too. If 27|k, use 3 instead: the numerator has 3-adic valuation exactly 2 and the denominator at least 3. Thus Nagell–Lutz proves P non-torsion except possibly k=6 or k=18 (k=2 is below the family). For 18 the replay gives Z(4P)=52656918499/53831569, not integral. For 6 the chosen P has order three and the entire curve has rank zero: set u=x+3, then write u=4(Z−3), y=8W+4Z+4; the resulting curve W²+ZW+W=Z³−19Z+26 is [LMFDB 30.a6 / Cremona 30a2](https://www.lmfdb.org/EllipticCurve/Q/30/a/6), with rank zero and twelve rational torsion points. The original u-coordinates give all twelve points: infinity; (u,y)=(−32,0),(−5,0),(0,0); and (−20,±60),(−8,±24),(4,±36),(40,±360) on y²=u(u+5)(u+32). Only u=4 and u=40 correspond to positive x. The latter is x=37 and already x+3=40 is not a square. Thus the triple 3,8,35 works at precisely one real rank position, even though 3,8,15 and every other member in this family allow all positive intervals.
+
+```js
+console.log((()=>{
+const abs=x=>x<0n?-x:x;function gcd(a,b){while(b)[a,b]=[b,a%b];return abs(a);}
+function Q(n,d=1n){n=BigInt(n);d=BigInt(d);if(!d)throw Error("zero");if(d<0n){n=-n;d=-d;}let g=gcd(n,d);return [n/g,d/g];}
+const add=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),mul=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),neg=a=>[-a[0],a[1]], sub=(a,b)=>add(a,neg(b)),div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]);
+const str=a=>a.map(String).join("/"),C=n=>Q(BigInt(n));
+
+function db([x,y],k){const A=13n+k*k,B=36n+13n*k*k;
+ const m=div(add(add(mul(C(3),mul(x,x)),mul(C(2n*A),x)),C(B)),mul(C(2),y));
+ const w=sub(sub(mul(m,m),C(A)),mul(C(2),x));
+ return [w,sub(mul(m,sub(x,w)),y)];}
+return [4n,5n,6n,18n].map(k=>{const p=[C(0),C(6n*k)],r=db(p,k), t=db(r,k);return [String(k),r.map(str),t.map(str),str(add(mul(C(9),t[0]),C(3n*(13n+k*k))))];});
+})());
+```
