@@ -34,7 +34,7 @@ Choose $j<r$ and prescribe the $j$-th column to be a binary pulse every $P>j$ sl
 |9|8|16|17|32|33|
 |10|9|18|19|36|37|
 
-The equality pattern $B(H,2^m)=2^m(H-1)$ for the displayed widths is not asserted for all powers. Nor can one restrict all maximizers to initial states with a single hot far column: at $H=5,r=5$ the optimum is 17, while the corresponding optimum from such restricted states is only 11 (the same relaxation with restricted initial states).
+Independently, [Shannon's finite calculation](https://github.com/eliottcassidy2000/math/commit/48e7ab57c2d4e3fdaa0a418400bc4c0e658b0ca4) gives the four-column cap-five value and the width-two formula. A concurrent [analytic propagation bound](https://github.com/eliottcassidy2000/abstract-structures/blob/40bb888fd62369cfde8b48ff91172050f8d1104d/abstract-concepts/gilbreath-binary-one-cap-erasure-front.md) proves sharpness at all dyadic widths and all widths at caps 2 and 3. Its threshold-by-threshold reverse closure gives the same finite graph answer; the SCC method here evaluates the entire weighted budget once, with a linear bound in the explicit graph size. The all-width pulse construction supplies another explanation for the dyadic lower bound. Nor can one restrict all maximizers to initial states with a single hot far column: at $H=5,r=5$ the optimum is 17, while the corresponding optimum from such restricted states is only 11 (the same relaxation with restricted initial states).
 
 ~~~js
 function budget(H,r,oneHot=false) {
