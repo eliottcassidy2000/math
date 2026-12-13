@@ -56,3 +56,16 @@ c_(m,k) = m^(-3/8) sqrt(2/π) (2x)^(-1/4) exp(−x²/3)
 The sign of the argument is immaterial. Approximate the coefficient sum by a Riemann sum on spacing m^(-1/2). The cosine absolute value is Lipschitz in phase, and its argument has derivative O(L) on the compact window, so the Riemann error goes to zero. Change variables to the monotone phase and partition into periods: |cos| averages to 2/π against the smooth weight. This yields, after normalization by m^(1/8), (2/π) times the integral of sqrt(2/π)(2x)^(-1/4) exp(−x²/3) over the compact positive window.
 
 The weighted Parseval bounds justify removing the truncation. The window |k|≤ε sqrt(m) contributes O(sqrt(ε) m^(1/8)) by plain Cauchy–Schwarz; |k|>B sqrt(m) contributes O(B^(-1/2) m^(1/8)) by the weighted version. A compact negative x-window has no stationary point, so its coefficient sum is O(1). Finally integrate on x>0: ∫ x^(-1/4)exp(−x²/3) dx=(1/2)3^(3/8)Γ(3/8). This gives the displayed constant.
+
+## Portable quartic-cubic constant
+
+Here is the corresponding one-peak theorem for a critical-window family. Suppose ψ_m is a real-coefficient trigonometric polynomial normalized by ψ_m(0)=1, with uniformly bounded degree and coefficients, and a uniform strict modulus gap away from a fixed neighborhood of zero (equivalently on every compact subset of the punctured circle). Assume the local logs, with uniformly controlled derivatives, are
+```
+log ψ_m(t) = i μ_m t + a_m t² + i β_m t³ − κ_m t⁴ + O(t⁵),
+sqrt(m) a_m → η,  β_m → β ≠ 0,  κ_m → κ > 0.
+```
+The coefficient ℓ¹ norm of ψ_m^m, divided by m^(1/8), converges to
+```
+(2/π) sqrt(2/π) sqrt(6|β|) ∫_0^∞ v^(1/2) exp(η v²−κ v⁴) dv.
+```
+Center k by m μ_m and set x=(k−m μ_m)/sqrt(m). The stationary pair occurs on the side sign(x)=sign(β), at ±sqrt(|x|/(3|β_m|)) after t=m^(-1/4)v. Its second derivative magnitude is 6|β_m|v and the amplitude converges to exp(ηv²−κv⁴). The same compact-window Riemann averaging applies to the phase with β_m, which is uniformly bounded away from zero. Derivative Parseval now centers at the possibly noninteger m μ_m and uses the uniform envelope exp(Cv²−c v⁴), so the discarded ranges still contribute O(sqrt(ε)+B^(-1/2)) on the normalized scale. Integrating over |x|=3|β|v² gives the constant. Several equal-modulus peaks would require a separate interference calculation rather than adding these constants automatically.
