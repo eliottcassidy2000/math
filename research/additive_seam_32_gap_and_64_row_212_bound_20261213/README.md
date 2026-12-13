@@ -1,8 +1,8 @@
-# No 50-error 32-row seam, and an unrestricted 214-error floor at 64 rows
+# No 50-error 32-row seam, and an unrestricted 216-error floor at 64 rows
 
 Write bad for a failed comparison in the additive-address binary seam: addresses x have arbitrary binary covectors f(x), and the edge xy is bad when (f(x)+f(y))(x+y)=0. There is no assumption of quadratic row maps or direction-invariant masks.
 
-**Theorem.** At 32 addresses there is a gap after the exact optimum 48: the value 50 cannot occur, and every nonoptimal assignment has at least 52 bad edges. At 64 addresses there are at least **214** bad edges; the pullback still gives 224, so the unrestricted interval is 214–224. This improves the [204 floor from the rigid hyperplane cross-cost](https://github.com/eliottcassidy2000/math/blob/40aa5ebdb77cf9f15ee801f1aac0b143a3a5d718/research/additive_seam_rigid_hyperplane_cross_cost.md).
+**Theorem.** At 32 addresses there is a gap after the exact optimum 48: the value 50 cannot occur, and every nonoptimal assignment has at least 52 bad edges. At 64 addresses there are at least **216** bad edges; the pullback still gives 224, so the unrestricted interval is 216–224. This improves the [204 floor from the rigid hyperplane cross-cost](https://github.com/eliottcassidy2000/math/blob/40aa5ebdb77cf9f15ee801f1aac0b143a3a5d718/research/additive_seam_rigid_hyperplane_cross_cost.md).
 
 ## Two parity facts
 
@@ -34,6 +34,17 @@ Use Hadamard's [Walsh inversion at the lower endpoint](https://github.com/eliott
 `m_d = (B−104 + sum_(n≠0) ε_n (−1)^(n·d))/32`.
 For B=212, this lies between 88/32 and 128/32. Thus the directional counts are three or four. Their sum is 212, so exactly forty of the 63 counts are odd.
 
-But for each direction d the 32 address pairs partition the rows. Summing their bad bits modulo two gives the linear function (sum_x f(x))(d). It is odd in either zero or 32 directions, not forty. This excludes 212, proving at least 214. Restricting any higher-rank map to its 64-point affine flats and counting every pair equally now gives density at least 214/binom(64,2)=107/1008. No polynomial-degree assumption is needed.
+But for each direction d the 32 address pairs partition the rows. Summing their bad bits modulo two gives the linear function (sum_x f(x))(d). It is odd in either zero or 32 directions, not forty. This excludes 212. The next section excludes the next even endpoint, 214.
+
+
+## A binary divisible-code residual also removes 214
+
+Each ε_n is even, so put E_n=ε_n/2. Interpret the multiset containing E_n copies of column n as a binary evaluation code with no zero columns. At address d its weight is W(d)=sum_(n·d=1) E_n. The same Walsh formula rearranges to
+`m_d=B−208−W(d)/8`
+for all d≠0. Thus W(d)≡8L(d) mod 16 for the single linear direction-parity function L. It also holds at d=0. Append eight copies of L if L is nonzero, nothing otherwise, to obtain a 16-divisible binary code with no zero columns. This is [Euler's divisible-code residual method](https://github.com/eliottcassidy2000/translations/commit/47e722fe931c94fc66ec16410135d0bf0782183d), applied with the new 52-per-half constraint.
+
+At B=214 the multiset length before appending is (31·214−6552)/2=41; the divisible-code length is therefore 41 or 49. In a code with no zero columns the average weight is half the length. Puncturing away the support of a word of weight w halves divisibility: the remaining weight of u is (wt(u)+wt(u+w_word)−w)/2. At length 41 a maximum word must have weight 32, leaving a length-nine 8-divisible code. Its maximum is eight and leaves a length-one 4-divisible code, impossible. At length 49 the maximum is either 48, leaving one nonzero column immediately, or 32, leaving a length-17 8-divisible code. Its maximum is 16, again leaving one. Hence 214 is impossible.
+
+The unrestricted bracket is **216–224**. Counting 64-point affine flats yields bad-edge density at least 216/binom(64,2)=3/28 at every larger rank. No polynomial-degree assumption is needed.
 
 [Replay](replay.js) checks the discrete part-size and incidence arithmetic; the quadratic geometry and stability steps are as above.
