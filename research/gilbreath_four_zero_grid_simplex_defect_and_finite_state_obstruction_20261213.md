@@ -55,6 +55,12 @@ Even allowing *any fixed-radius* sliding-block encoding into a finite alphabet c
 
 This rules out a fixed, bounded local alphabet as an exact detector for *arbitrary unbounded input*. It does not rule out a multi-cell or variable-length tape encoding such as a Turing machine that compares and subtracts binary integers, a bounded-cap chart, or a restricted prime construction. Those are genuinely different computational models.
 
+### Packing is the missing local update
+
+There is a literal unary-tape implementation. Encode height $h$ by the Ferrers column $U(h)=1^h0^\infty$, filled from the bottom. For two columns, bitwise XOR makes a single interval of ones from height $\min(a,b)+1$ through $\max(a,b)$. Pack it down and one obtains $U(|a-b|)$, exactly the unsigned derivative. The order of these two actions is essential. On three heights, performing two XOR layers *without intermediate packing* leaves $U(a)\oplus U(c)$, of mass $|a-c|$. The true two-step apex is $\min(|a-c|,|a+c-2b|)$. The lost mass is $2\min(|a-b|,|b-c|)$ if the middle height is strictly between its neighbors, and zero otherwise.
+
+Packing cannot have bounded synchronous time in a fixed-radius two-dimensional local simulator of these unary columns. On inputs $(H,H)$ and $(H,H+1)$ the only changed input bit is at height $H+1$, while the correct outputs differ at height 1. A local rule of vertical radius $R>0$ therefore needs at least $\lceil H/R\rceil$ ticks for that bit to respond. Conversely the local traffic rule that moves a 1 down one slot if it sees a 0 beneath it packs a nonempty interval after exactly $m+\lambda-1$ synchronous ticks when it starts above $m>0$ zero slots and has length $\lambda>0$: the $j$th lowest 1 waits $j-1$ ticks and then moves $m$ times. If $m=0$ the block is already packed. This is an exact procedural shape implementation with a necessary running-time cost, distinct from the binary Pascal rule or a bounded-state summary.
+
 ## 4. What primes exclude at entry, and what can reappear deeper
 
 Use [Chase–Hunter–Tao](https://arxiv.org/html/2607.08712v1)'s normalized input $h=g/2-1$ for true prime gaps after 3. Their Cramér-type random result uses independence; their deterministic result identifies long zero blocks and shallow two-value blocks under a prime-gap bound. Neither proves the assertion for the actual primes. The following entry calculation is unconditional:
