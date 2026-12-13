@@ -1,6 +1,6 @@
-# Signed-dyadic even resets cannot have arbitrarily many prime gaps
+# Signed-dyadic even reset packets have maximal admissible length 34
 
-**Theorem.** There is an absolute upper bound on the length of an admissible signed-dyadic even-phase reset packet. In particular this family cannot give arbitrarily long consecutive-prime reset packets. This strengthens the [five-prime periodic classification](https://github.com/eliottcassidy2000/abstract-structures/blob/2dceb93900ba456377e01997deff98fee726122a/abstract-concepts/gilbreath-optimal-reset-signed-prime-wheel.md) for the same family: a fixed wheel leaves three periodic classes, but the wheel needed to check actual prime admissibility grows with the packet length.
+**Theorem.** The admissible lengths of the signed-dyadic even-phase reset family are exactly 1–32 and 34. In particular the longest admissible length is 34, with exactly one sign word at length 34. No corresponding length-34 consecutive-prime packet is claimed. This strengthens the [five-prime periodic classification](https://github.com/eliottcassidy2000/abstract-structures/blob/2dceb93900ba456377e01997deff98fee726122a/abstract-concepts/gilbreath-optimal-reset-signed-prime-wheel.md) for the same family: a fixed wheel leaves three periodic classes, but the wheel needed to check actual prime admissibility grows with the packet length.
 
 We follow the marked step from the [append-staircase wheel](https://github.com/eliottcassidy2000/math/commit/a81385fe24833f9b8a073fc3d09ce92c7884b452) and the [prime-ending flow atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/prime-ending-circulation/README.md): the sign controls a phase and must not be quotiented out with absolute differences. The arithmetic mechanism here is additive drift, not the [primitive-root terminal-gap condition](https://github.com/eliottcassidy2000/math/commit/89a0edcbe365bd7f833ad7fc3ba55d0075d8a9da) for a different fastest-reset family.
 
@@ -36,7 +36,7 @@ For each $2\le h\le H=\lfloor1.2\log d\rfloor$, other than $h=6$, [Bang–Zsigmo
 $
 \log \operatorname{lcm}(1,\ldots,H)=\psi(H)=(1+o(1))H>\log(d+1)
 $
-for all sufficiently large $d$. This is impossible. The factor $1.2$ is arbitrary between 1 and $1/\log 2$. The proof does not calculate the largest admissible length, does not cover other horizontal lifts of the same vertical reset, and does not give a second obstruction to the all-phase dyadic packets.
+for all sufficiently large $d$. This is impossible. The factor $1.2$ is arbitrary between 1 and $1/\log 2$. This asymptotic form is the conceptual obstruction. The next section makes it effective without assuming an explicit prime number theorem. Neither proof covers other horizontal lifts of the same vertical reset, or the all-phase dyadic packets.
 
 ## 4. Reproducible tagged-frontier certificate and eight-prime check
 
@@ -101,4 +101,53 @@ if(J([b,c,d].map(x=>[x.pass.map(q=>q[0]),x.dead]))!==
   throw Error(J([b,c,d]));
 ~~~
 
-In particular after 84 gaps the wheel through 23 permits only residues $0,\pm1\pmod{3960}$; the intermediate wheels eliminate all the remaining $46\le d<84$ candidates, and this extended wheel excludes every $46\le d\le3958$. A starting prime at most 23 cannot be an exception in that range, since the first gap $2^{d+1}-2$ exceeds the starting prime (Bertrand). This finite window is independent of the asymptotic argument and is not an upper bound on the largest possible packet.
+In particular after 84 gaps the wheel through 23 permits only residues $0,\pm1\pmod{3960}$; the intermediate wheels eliminate all the remaining $46\le d<84$ candidates, and this extended wheel excludes every $46\le d\le3958$. A starting prime at most 23 cannot be an exception in that range, since the first gap $2^{d+1}-2$ exceeds the starting prime (Bertrand). This finite window bridges the small-length search to the following exact elimination.
+
+## 5. Explicit bridge and exact maximum
+
+Let $L_H=\operatorname{lcm}(1,\ldots,H)$. For every integer $H\ge41$, the [formally verified Chebyshev lower bound](https://isa-afp.org/entries/Chebyshev_Prime_Bounds.html) gives $\log L_H\ge0.9H$. Since $\log2<0.7$ and $0.2H-0.7-\log(H+2)>0$ at 41 and increases thereafter, this proves $L_H>(H+1)2^{H+1}+7$. Every $d$ between $H2^H+6$ and $L_H-2$ is excluded by Section 2 and Bang–Zsigmondy for all orders up to $H$. The intervals overlap consecutively by the displayed bound. Thus everything from $41\cdot2^{41}+6$ upward is excluded.
+
+For the bridge from 3959 to this threshold, use selected explicit primitive primes, in increasing order of their sufficient activation length $hp_h+6$. Every active order divides the same $d+e$. If their lcm is $M$, the interval from that activation length through $M-2$ is excluded. The following replay verifies primality and exact order of each nominated prime, takes the lcm of the active orders, and checks that these intervals bridge without gaps:
+~~~js
+const pp=[[2,3],[3,7],[4,5],[5,31],[7,127],[8,17],[9,73],[10,11],[11,23],[12,13],[13,8191],[14,43],[15,151],[16,257],[17,131071],[18,19],[19,524287],[20,41],[21,337],[22,683],[23,47],[24,241],[25,601],[26,2731],[27,262657],[28,29],[29,233],[30,331],[31,2147483647],[32,65537],[33,599479],[34,43691],[35,71],[36,37],[37,223],[38,174763],[39,79],[40,61681],[41,13367]];
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function prime(p){if(p<2)return false;for(let x=2;x*x<=p;x++)if(p%x===0)return false;return true;}
+let M=1n, covered=3958n;
+for(const [h,p] of pp.sort((a,b)=>a[0]*a[1]-b[0]*b[1])){
+  if(!prime(p))throw Error("composite nominated prime");
+  let a=2%p,o=1;while(a!==1&&o<h){a=2*a%p;o++;}
+  if(a!==1||o!==h)throw Error("wrong order");
+  M=M/gcd(M,BigInt(h))*BigInt(h);
+  const start=BigInt(h*p+6);
+  if(M-2n<=covered)continue;
+  if(start>covered+1n)throw Error("bridge gap");
+  covered=M-2n;
+}
+if(covered<41n*(1n<<41n)+5n)throw Error("short bridge");
+~~~
+
+For a packet of $d+1$ sites, primes larger than $d+1$ cannot veto admissibility. For $d<46$, checking each small prime exactly can be done by retaining the actual integer half-gap, the current site and the unseen masks, rather than reducing modulo a single product. This is exhaustive signed-prefix enumeration with exact pruning. The surviving counts for $d=1,\ldots,45$ and the unique length-34 word are verified below:
+~~~js
+const primes=[3,5,7,11,13,17,19,23,29,31,37,41,43];
+function admissible(d){
+  const P=primes.filter(p=>p<=d+1).map(BigInt), N=1n<<BigInt(d);
+  const a=N-1n, s=2n*a;
+  let F=[[a,s,P.map(p=>((1n<<p)-1n)&~1n&~(1n<<(s%p))),""]];
+  for(let j=1;j<d;j++){
+    const step=1n<<BigInt(d-j), next=[];
+    for(const [v,t,m,w] of F) for(const sign of [-1n,1n]){
+      const vv=v+sign*step, tt=t+2n*vv;
+      const mm=m.map((q,i)=>q&~(1n<<(tt%P[i])));
+      if(mm.every(Boolean))next.push([vv,tt,mm,w+(sign>0n?"+":"-")]);
+    }
+    F=next;
+  }
+  return F.map(q=>q[3]);
+}
+const arr=Array.from({length:45},(_,i)=>admissible(i+1));
+if(JSON.stringify(arr.map(x=>x.length))!==JSON.stringify([1,2,3,6,6,11,15,26,17,21,14,28,14,32,32,44,6,15,24,40,9,11,4,8,9,10,7,7,2,5,6,4,0,1,0,0,0,0,0,0,0,0,0,0,0]))
+  throw Error("signed enumeration");
+if(JSON.stringify(arr[33])!==JSON.stringify(["+-+--+----+-++++++++++++++++++++-"]))throw Error("maximal word");
+~~~
+
+At non-admissible lengths $d\ge33$ the small-length sieve only uses primes at most $d+1$, and the other arguments use primes at most $d$ or 23. If a matching consecutive-prime packet started at one of those primes, its first gap $2^{d+1}-2$ would contradict Bertrand; if it starts above the veto prime, no site equal to that prime is possible. Thus the upper bound 34 applies to actual consecutive-prime packets in this family. The unique admissible word at length 34 is a tuple-shape result, not a prime occurrence or a wall transport theorem.
