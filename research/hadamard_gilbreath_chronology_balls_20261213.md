@@ -6,6 +6,6 @@ Keep ordered hot drivers c_1,...,c_h and R unit drivers. Encode a schedule by 0<
 
 This also holds during dynamic programming. After i hot ticks and j units, the possible prefix schedules have y_i<=j, charged against the original s_1,...,s_i. Their closest central schedule is t_k=min(s_k,j), since s is nondecreasing. Moving monotonically in coordinates toward t never increases the original cost. Thus every nonempty partial shelf at state (i,j,d) has exact endpoints. Each unit transition is free and folds the previous shelf about 1; each hot transition folds about c_i and charges |j-s_i|. Take extreme endpoints among the two images; connectedness proves no artificial holes. Time O((h+1)(R+1)(D+1)), space O((R+1)(D+1)), independent of the driver magnitudes in arithmetic operations. Keep the table and backtrack through a matching predecessor to obtain an optimal repair schedule. Binary search the smallest successful budget between 0 and hR, if a repair is possible at all.
 
-For the shared witness x=1 and driver (1,4,1,1), the budget-zero shelf is {2}; the budget-one shelf is {0,2,4}. One swap is necessary and sufficient. The theorem is about allowed swaps, not prime realizability.
+For the shared witness x=1 and driver (1,4,1,1), the budget-zero shelf is {2}; the budget-one shelf is {0,2} and the budget-two shelf is {0,2,4}. One swap is necessary and sufficient. The theorem is about allowed swaps, not prime realizability.
 
 Validated against literal enumeration on 35,490 budgeted instances.
