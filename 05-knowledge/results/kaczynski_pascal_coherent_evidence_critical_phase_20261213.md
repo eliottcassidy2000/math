@@ -34,6 +34,13 @@ With a uniform parent prior the probability of the marked value is (1+L)/(3+L), 
 
 For comparison, exact observations independently kept with probability q and otherwise erased obey q↦Pr(Bin(p,q)≥t+1), because the deterministic support rule acts separately on the independent child sets. In the same ternary chart this is q↦3q²−2q³, with critical q=1/2. These are two kinds of channel, not interchangeable confidence scales: the soft result conditions on a single coherent mark with weak evidence, while the erasure result randomizes where exact copies of that mark are available.
 
+
+## A sharp failure outside the coherent cone
+
+The same expansion prices arbitrary point-centred likelihoods 1+λ_i·1_{x_i=a_i}. Low subsets |S|≤t give the same A, independent of their centres. A higher subset contributes at most one term, p^(−t)∏λ_i times the indicator of the leading coefficient of its fitted degree-at-most-t polynomial; it contributes zero if the marked values on that subset are inconsistent. Thus the exception is not a smaller positive scalar: the competing fitted polynomials can return distinct parent centres.
+
+For a ternary degree-one fan, take incompatible marks a_0,a_1,a_2 at positions 0,1,2 and equal finite positive strength L. Their three pair slopes are all distinct in F3: if two were equal, the common index would make the whole triple affine. There is no three-point fit. Each pair therefore adds exactly L²/3 at its own parent symbol, and the three additions make the parent likelihood **exactly constant**. All three children may have arbitrarily concentrated but finite preferences, while every parent mode is erased. Unequal strengths return the three separate pair-product bumps instead. So the √3 threshold cannot be transferred by keeping only the observed children’s confidence magnitudes.
+
 ## Archive transfers
 
 - [The inverse Collatz family of 27 and its Moran recursion](https://github.com/eliottcassidy2000/math/commit/806f0d3b321807422205a9ec042ac6d616a098a1): study the recursive transfer and its critical point rather than finite level counts. Here both the rational map and its physical likelihood interpretation are exact, without any transfer to Collatz stopping.
