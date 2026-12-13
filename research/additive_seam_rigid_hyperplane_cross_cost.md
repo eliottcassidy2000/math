@@ -17,3 +17,11 @@ For a≠a', the function δ_a+δ_a' has weight 2r. Every nonzero affine word has
 On any affine subspace H of dimension at least two, the XOR of the comparison values is zero: each row contributes its covector evaluated at the sum of all nonzero directions of H, which is zero. Since the number of edges is also even, the bad count inside H is even.
 
 If a 64-row assignment has a 32-row hyperplane with 48 bad edges, the join theorem gives at least 224 total. Otherwise all 126 affine hyperplanes have at least 50 bad edges, not 49. Each edge is in exactly 31 such hyperplanes (the normal must be nonzero and vanish on its direction, which leaves 31 choices, each determining one offset). Therefore 31 M≥126·50, so M≥204. This is an unrestricted bound, still below the pullback upper bound of 224. The excess above 204 remains to be decided.
+
+## Directional parity excludes equality at 204
+
+If M=204, no half is optimal. For each nonzero binary normal n, the two parallel halves have a combined count 100+2k_n with k_n≥0 integral. Summing over normals gives Σ k_n=(31·204−6300)/2=12. Write N_d for the number of erroneous edges of direction d≠0, and set N_0=0. Its unnormalized Walsh transform at n≠0 is 2(100+2k_n)−204 = −4+4k_n, since exactly the directions annihilated by n are counted inside the two halves. At n=0 the transform is 204. Fourier inversion now gives, for d≠0,
+```
+N_d = (208 + 4 Σ_(n≠0) k_n (−1)^(n·d))/64.
+```
+The Fourier sum's absolute value is at most 12, so the integer N_d is either 3 or 4. Since all 63 counts sum to 204, exactly 48 directions would be odd. But direction parity is linear: the q/2 pairs of a fixed direction partition the addresses, so modulo two their error sum is simply d evaluated by the sum of all row covectors (the q/2 constant terms cancel). A binary linear bit is odd on either zero or 32 directions, not 48. Thus 204 is impossible. Total parity excludes 205, giving the unrestricted interval **206–224**.
