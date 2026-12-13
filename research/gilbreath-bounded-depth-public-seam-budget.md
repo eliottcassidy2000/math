@@ -25,6 +25,10 @@ Use the first N half-gaps starting at 3 to 5. Retain orange depth-two cells with
 ```
 The last two columns are minimal numbers of promoted bits, not numbers of owners or upper bounds on orange height. In particular winner sharing nearly halves the observed price at N=8192 but does not eliminate it. The increasing values are finite checks, not a proof that the infinite budget diverges.
 
+## An explicit infinite obstruction conditional on prime tuples
+
+The cross-owner motif has consecutive raw prime offsets (0,2,12,26,30,32). This six-set is admissible: modulo 2, 3 and 5 it misses a residue, and every larger prime exceeds its cardinality. For each skipped offset between 0 and 32, choose a different auxiliary prime greater than 32, and impose that it divides the translated skipped label. CRT combines these congruences; none of their primes can divide a prescribed label because all offset differences have magnitude less than the auxiliary prime. The resulting six linear forms are still admissible at every prime. Dickson's conjecture would make them simultaneously prime at infinitely many starts, and the auxiliary primes make all skipped labels composite once the start is large enough. Thus the *consecutive* motif would occur infinitely often. Disjoint occurrences force distinct common seam bits, so no finite global budget can work in this read model, even at depth exactly two. This conditional divergence is consistent with an orange-free outer wedge: these depth-two cells lie ever farther inside it. The finite lower bounds and algorithm do not assume Dickson.
+
 ## Replay
 ```js
 const N=8192,B=110000,ps=[],F=new Uint8Array(B+1);
