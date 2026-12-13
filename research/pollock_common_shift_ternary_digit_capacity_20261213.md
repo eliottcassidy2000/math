@@ -13,7 +13,7 @@ $$
 $$
 Discard the constant branch case when all three coefficients are zero. Let h be the minimum 3-adic valuation of those three coefficients and let l,b_2,c_3 be their reductions modulo 3 after dividing by 3^h. Then the normalized map u↦2(F(r+3u)−F(r))/3^h is a bijection at every modulus 3^j **if and only if**
 $$
- b_2=0,qquad l+c_3\ne0,qquad l\ne0 quad	ext{in }\mathbb F_3.
+ b_2=0,\qquad l+c_3\ne0,\qquad l\ne0 \quad\text{in }\mathbb F_3.
 $$
 Modulo 3 the map is (l+c_3)u+b_2u². A nonzero quadratic coefficient prevents injectivity, and otherwise the linear coefficient must be nonzero. At the next digit the derivative reduces to l when b_2=0. If l=0, all three lifts of a given input mod 3 have the same image mod 9. If l≠0, Taylor expansion gives a unique next digit at every step. This proves necessity and sufficiency. The normalization uses coefficient content, so a failure can mean an even narrower image than the displayed coset, not failure of all possible renormalizations.
 
@@ -24,3 +24,5 @@ If the number of terms counted with signs is nonzero mod 3, then L≡C≡−Σe 
 On the branch x=3u, the template with 3^j copies of the *same* T(x) gives 3^j T(3u). It loses exactly j initial output digits, and after that is bijective. The same count of terms with a different offset can be singular: 2T(3u)+T(3u+1)=9u²(1+3u)/2. After the two forced initial digits, the next digit only takes values 0 and 2, never 1. Multiplying this template by 3 or 9 gives the same missing-digit witness at nine or twenty-seven summands, respectively.
 
 This is the precise feature a comparison with an inverse Collatz clock must carry: the actual offset-induced branch map, not its nominal number of addresses. The equal-count templates differ even before positivity/height questions. Here repeating terms is allowed; no claim is made about distinct-index representation.
+
+**Exact control:** the coefficient test agrees with direct enumeration modulo 27 for all 729 triples of linear, quadratic and cubic coefficients modulo 9; the proof applies at all depths.
