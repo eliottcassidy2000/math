@@ -28,7 +28,7 @@ Suppose one deletes whole old triangles, retaining m′ edges, to obtain a host 
 
     m − m′ ≥ m/10 − (9/20)n λ₂ − (18/5)Δ L.
 
-Thus any almost balanced pair of three-colorings, L=o(n), must spoil at least (1/10−o(1)) of all old edges here. This does not preclude other quotient types or establish the absence of such quotients on actual extremizers. It shows that “few spoiled pages” cannot be a general principle for high-degree, well-mixed cap-one hosts.
+This abstract transfer already forces a loss of at least (1/10−o(1)) when L=o(n). On this particular arithmetic graph the separate Fourier blocks sharpen that to **(1/3−o(1))**. Under a nearly uniform joint label on the nine cells, two random vertices conflict in at least one coloring with probability 1/3+1/3−1/9+o(1)=5/9+o(1). Equal-layer pairs make up one third of all pairs, and even if every equal-layer pair conflicts, the conditional conflict fraction between distinct layers is at least (5/9−1/3)/(2/3)+o(1)=1/3+o(1). Each actual inter-layer edge set samples the corresponding pair distribution to o(1): the nontrivial singular values of the bipartite shift matrix are at most √p, so the discrepancy on an ordered pair of joint label classes is at most √p times the geometric mean of their sizes. There are only nine labels per shore. Every conflicting edge is deleted before the two colorings are proper, so the bound holds even before paying to remove its entire old triangle. This does not preclude other quotient types or establish the absence of such quotients on actual extremizers. It shows that “few spoiled pages” cannot be a general principle for high-degree, well-mixed cap-one hosts.
 
 ## Replay
 
