@@ -1,25 +1,26 @@
 # A common-start Gilbreath bank uniform in a growing dyadic phase register
 
-The [prime/twice-prime bank](https://github.com/eliottcassidy2000/math/commit/5cf04ce21fc5e76ba43184c16fae5e62151cd6f7) is already of the correct order. Start from every label
+Extend the [prime/twice-prime bank](https://github.com/eliottcassidy2000/math/commit/5cf04ce21fc5e76ba43184c16fae5e62151cd6f7) by keeping every label
 ```
-Y=2^a q  in (X,2X),   a>=0,   q an odd prime,   X=2^k.
+Y = 2^a q in (X,2X), a>=0, q an odd prime greater than T,
+X = 2^k,   T = pi(2X)+k+3.
 ```
-After a small deletion this gives (2+o(1)) X/log X labels with a single legal start class at every prime after dilation by two, and it is asymptotically uniform in every phase modulo 2^m for 2^m=o(log X). The odd and even labels give apex zero and two in the existing append model.
+This gives (2+o(1)) X/log X labels with a common legal start at every prime after dilation by two, and uniform phase counts modulo 2^m for 2^m=o(log X). Odd and even labels give apex zero and two in the existing append model.
 
-## Common admissibility
+## One representative per prime
 
-Write L=log X and take T=4X/L. First sum the prime number theorem over a<=A=floor(4 log_2 L). The remaining tail has at most O(X/2^A) labels, because such labels are multiples of 2^(A+1). Uniformly on the first range the dyadic prime interval has size (1+o(1))X/(2^a L); summing gives (2+o(1))X/L. To impose the shared hole, retain only labels with q>T. The omitted layers have 2^a>X/T=L/4. Their total is O(X/L^2) by the dyadic interval prime-count upper bound and a geometric sum (and the same large-a tail). Thus the leading asymptotic is unchanged.
+For odd q in (T,2X) exactly one power-of-two multiple lies in (X,2X); the dyadic intervals (X/2^a,2X/2^a) partition the prime labels apart from endpoints that are never odd primes. Therefore the bank has exactly pi(2X)-pi(T) labels, and merely deleting the q<=T costs O(X/log^2 X) by the prime number theorem. More strongly, this is the full interval of labels omitting zero at every odd prime at most T: since T^2>2X for large X, at most one odd prime can divide such an integer, and with exponent one. There is no pure power of two strictly between X and 2X.
 
-For the deleted labels the lost density *within each class* is bounded as follows. Nonzero classes modulo 2^m have valuation a<m, hence q>X/2^m>T and lose none. The zero class has size asymptotic to 2X/(2^m L), and loses at most O(X/L^2), a relative O(2^m/L)=o(1).
+The fixed labels are {-1,2,4,...,X}, a set of k+1 labels. For any odd p<=T all the fixed and chosen labels omit zero. For p>T even the combined number of labels is smaller than p, so some residue is missing. Dilation handles p=2 exactly as in the original bank. This is legal admissibility, not consecutive prime realization.
 
-The fixed labels are the previous {-1,2,4,...,X}. For odd p<=T the restricted bank and the fixed labels omit zero. For p>T there are at most (2+o(1))X/L+O(log X)<p labels total, hence some missing residue. Dilation handles p=2 as in the original construction. In fact the restricted bank is the entire interval of labels omitting zero at all odd primes up to T: T^2>2X so there can be at most one odd prime factor, of exponent one, and no pure power of two lies in (X,2X).
+## All phase counts, and the first unbalanced scale
 
-## Phase asymptotics
-
-For a nonzero residue b modulo 2^m, put a=v_2(b)<m. The condition on q is one reduced residue modulo 2^(m-a). By the Siegel–Walfisz prime number theorem in progressions (as used in [Green's primary paper, Proposition 4.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v161-n3-p11.pdf)), uniformly in m and b with 2^m<=L^C, the untruncated class has size
+For b nonzero modulo 2^m set a=v_2(b), a<m. Its labels correspond to exactly the primes q in (max(T,X/2^a),2X/2^a) congruent to b/2^a modulo 2^(m-a). The zero class has the particularly simple exact count
 ```
-(1+o(1)) [X/(2^a L)] / 2^(m-a-1) = (1+o(1)) 2X/(2^m L).
+max(0, pi(2X/2^m) - pi(T)).
 ```
-The zero class sums complete layers a>=m. Truncate at A=max(4,C+4) log_2 L, bounding the remaining multiples trivially as before; the geometric sum gives the same asymptotic. By the deletion estimate above this uniform phase law holds for the *common-start* bank when 2^m=o(L), not when 2^m is an arbitrary power of L. For any fixed exponent c<1 one can therefore retain up to L^c essentially equal phase classes, or trim to perfectly equal sizes while keeping (2+o(1))X/L labels. The size barrier for this particular zero-hole bank is genuine: modulo 2^m the zero class is empty once 2^m>=2X/T, because q>T would give Y>2X.
+Indeed the intervals for all a>=m are adjacent and tile the entire range ending at 2X/2^m. The exact count makes the cutoff visible even where a bare equidistribution claim fails.
 
-These are counts of admissible candidate labels and their append outcomes, not a theorem that they occur in the actual consecutive prime sequence.
+If 2^m=o(log X), all nonzero classes are unaffected by the cutoff. The Siegel–Walfisz prime number theorem in progressions (as used in [Green's primary paper, Proposition 4.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v161-n3-p11.pdf)) gives, uniformly in those classes, (1+o(1)) X/[2^a log X * 2^(m-a-1)] = (1+o(1)) 2X/[2^m log X]. The zero-class formula gives the same asymptotic. Trimming to the smallest class thus gives an exactly balanced phase register with (2+o(1))X/log X labels even when the number of phases tends to infinity below log X.
+
+At the transition 2^m/log X -> lambda>0, the exact count shows that the zero class has asymptotic fraction (1-lambda)_+ of its untruncated count: both the endpoint 2X/2^m and T are on the X/log X scale, with constants 2/lambda and 2. For lambda<1 all nonzero classes are still unaffected, since their prime intervals begin at or above 2X/2^m. This identifies the first deficit in a specific phase rather than merely losing a bound on the aggregate size. No assertion is made that every possible choice of missing residues has this same transition.
