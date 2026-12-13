@@ -22,7 +22,7 @@ a sum of two rank-one terms and two terms of rank at most m. Over F_3 the entryw
 
 ## Construction in three variables
 
-Use the following characteristic-three specialization of the [Thas–Kantor ovoid coordinates](https://link.springer.com/article/10.1007/s10801-026-01570-3#Sec5) described by Bartoli, Durante, Grimaldi and Timpanella. Over any finite field of characteristic three take a nonsquare μ and put
+Use the following characteristic-three specialization of the [Thas–Kantor ovoid coordinates](https://link.springer.com/article/10.1007/s10801-026-01570-3) described by Bartoli, Durante, Grimaldi and Timpanella. Over any finite field of characteristic three take a nonsquare μ and put
 $$
  z(x,y,w)=(-x^3/\mu+xy^2+yw,\;-\mu y^3+x^2y-xw,\;w).
 $$
@@ -48,4 +48,4 @@ In projective terms the threshold is an ovoid question. The points (1,x,z(x),x·
 
 Over F_{3^e} the same optimum with 27 replaced by Q³ holds in the sector where zero/nonzero labels are invariant under both simultaneous translations and multiplication of the difference by a nonzero field scalar. The latter is a separate hypothesis for extension fields, used for Z to be a union of projective points; it is automatic over F_3. For the rank obstruction in dimension four use E raised entrywise to Q−1. It is the Schur product of the e Frobenius twists of E squared, since Q−1=2(1+3+...+3^(e−1)). Frobenius preserves rank and Schur product ranks multiply as upper bounds, by rank-one expansions. Thus its rank is at most 55^e, less than Q^4=81^e, again impossible for J−I. The three-variable map and the projective blocking argument apply without change. Translational invariance alone over a proper extension field, without the projective flag condition, is not asserted here.
 
-Run replay.js with Node. It checks the complete-square identity and the pulled-back zero flags over F_3 and F_9, as well as the blocking and equality count in projective rank four over F_3. The general rank and blocking bounds are analytic.
+Run replay.js with Node. It checks the complete-square identity and the pulled-back zero flags over F_3 and F_9, as well as the blocking and equality count in projective rank five over F_3. The general rank and blocking bounds are analytic.
