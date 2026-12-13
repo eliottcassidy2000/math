@@ -30,7 +30,7 @@ When k=7 and L=3 the criterion is exact for every coprime N. The only order-six 
 
 For a prime p≡1 mod 4 take x=(p+7)/4 and N=px, so the remainder 4/p−1/x is 7/N. If p≡3 mod 7 then x≡6 mod 7. The unsplittable case with p's own log +1 would allow only log directions ±1 and 0 and at most one more nonzero factor; those cannot multiply to x's log 3. Thus this pivot always works for p≡3 mod 7, and also for p≡6 mod 7 (p itself has order two). If p≡5 mod 7 and p≡1 mod 4, the pivot fails exactly when x has a single factor congruent to 3 mod 7 and every other prime factor is 1 mod 7. For p≡1 mod 24, the earlier k=3 slice is available but not guaranteed; the residue-7 chart is a separate exact way to test the next slice. Failure of both slices does not obstruct other first denominators.
 
-For the example p=73 of the hard residue class, x=20 and N=1460. In the cylinder, the nonzero order-three direction of a factor 2 and an order-six direction of 73 give a path. One direct divisor is d=N·(73/2)=53290 with complement 40. This gives (x,y,z)=(20,7820,214), with no appeal to a general conjecture.
+For the example p=73 of the hard residue class, x=20 and N=1460. In the cylinder, the negative direction of the factor 2 and positive direction of the factor 5 add to the target. One direct divisor is d=N·(5/2)=3650 with complement 584. This gives (x,y,z)=(20,730,292), with no appeal to a general conjecture.
 
 The finite sumset growth is the geometric forcing step. What remains open is to find, for each hard prime p, a feasible first denominator whose factor directions force or happen to reach the target. The theorem neither assumes that primes are random on the cylinder nor makes that covering inference.
 
@@ -74,4 +74,6 @@ for(let p=5;p<=6000;p+=4)if(p!==7&&factors(p).length===1){
  if(p%24===1&&p%7===5&&!cases.some(a=>a[1]===y))cases.push([p,y]);
 }
 console.log({checks,hardExamples:cases});
+const [x,y,z,p]=[20n,730n,292n,73n];
+assert(4n*x*y*z===p*(x*y+x*z+y*z),'explicit 73 identity');
 ```
