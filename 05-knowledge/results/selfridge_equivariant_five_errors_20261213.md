@@ -8,7 +8,7 @@ against flips anywhere in the augmented word, including check bits.
 **Exact:** six bits for one error, eighteen for every error budget
 from two through five. The upper witness below has distance 11.
 The lower bound for two already follows from the obstruction in
-[Hadamard's three-error analysis](https://github.com/eliottcassidy2000/abstract-structures/commit/a8948a60b4721024eecc10cd0fa19ac8a3ceb630):
+[Euler's three-error analysis](https://github.com/eliottcassidy2000/abstract-structures/commit/a8948a60b4721024eecc10cd0fa19ac8a3ceb630):
 a distance-four difference supported on {2,14,20,32} is divisible
 by Φ1^4 Φ3^4 Φ9^2, so any quotient that sees it uses at least
 three factors Φ9, of total degree 18. No assumption about a
