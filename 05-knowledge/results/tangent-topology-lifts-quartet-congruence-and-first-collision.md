@@ -30,11 +30,11 @@ Write C for the four-leaf comb, B for the four-leaf balanced tree, and e for a l
 ```
 have nine leaves each and are nonisomorphic: their root subtrees of four leaves have distinct types. But both have the same multiset of x_v, namely [1,1,1,2,3,4,4,20]. The root contributes 4*5, joining the fifth leaf contributes 4, and the internal signature is the union of the same two four-leaf subtrees. Therefore the collision is stronger than equality of W: every polynomial product of a common function of x_v agrees. A fixed chronology is not needed; both shapes have legal shortest saturated realizations on 27 vertices.
 
-The same exchange makes nonisomorphic nine-leaf profiles without requiring labels, and extends to 2s+1 leaves using any two distinct s-leaf shapes in place of C,B. Nine is the first collision **for the multiset**, as certified by the following independent enumeration (no claim that evaluating at 9 cannot collide earlier):
+The same exchange makes nonisomorphic nine-leaf profiles without requiring labels, and extends to 2s+1 leaves using any two distinct s-leaf shapes in place of C,B. Nine is the first collision both for the multiset and for the integer W itself. The exhaustive enumeration below gives 46 unordered shapes and 45 distinct values of each observable at nine leaves. Both are injective through eight leaves:
 ```js
 const L=[[],[{s:"*",w:[]}]];
 for(let k=2;k<=9;k++){
-  const seen=new Map(), out=[];
+  const seen=new Map(), products=new Set(), out=[];
   let hit=false;
   for(let i=1;i<=k-i;i++){
     const j=k-i;
@@ -45,9 +45,12 @@ for(let k=2;k<=9;k++){
       const key=w.join(",");
       if(seen.has(key)) hit=true;
       seen.set(key,s); out.push({s,w});
+      products.add(w.reduce((a,x)=>a*BigInt(9*x-1),1n));
     }
   }
-  if(hit!==(k===9)) throw Error("wrong first collision at "+k);
+  if(out.length!==seen.size+(k===9?1:0) ||
+     out.length!==products.size+(k===9?1:0) || hit!==(k===9))
+    throw Error("wrong first collision at "+k);
   L.push(out);
 }
 ```
