@@ -42,6 +42,16 @@ M−M₀ ≥ 3kq/8 − k(k−1).
 ```
 Since the provisional bound on k is constant, this excludes k>floor(8C/3) for all sufficiently large q. The proof works at the level of row covectors, not just comparison counts.
 
+## Uniform version: windows that grow with the rank
+
+The same proof yields a quantitative bound when C itself depends on q. For C>1/2 and q≥2²¹ C, the number of repairs needed is at most
+```
+floor(8C/3 + 24 C²/q).
+```
+Indeed, put C_i=7/16+(C−7/16)/2^i, q_i=q/2^i, and stop at the first d with C_d≤1/2. Then 2^d≤32C and q_i/C_i≥q/(15C) for all i≤d. In particular the smallest board has at least 65,536 rows. The anchor provides at most one edit, hence at most 3C_d. Induct upward: if the child needs at most 3C_(i+1) edits, then S≤28 C_i+21/4≤(77/2)C_i, and the one-half lemma bounds the provisional repair count by (31/2)C_i+105/32≤23C_i. The conditions on q_i guarantee t_i>17S/6 and 3q_i/8−23C_i≥q_i/3. The shared-edge lower bound therefore implies that the actual number of changes is at most 3C_i, completing the upward induction. At the root, insert k≤3C into k≤8C/3+(8/3)k(k−1)/q to obtain the claimed bound.
+
+Thus the coefficient 8/3 is still asymptotically sharp for windows C=o(q), not just for fixed C. Density-scale windows are not addressed; even the explicit uniform hypothesis restricts C/q.
+
 ## Slopes and examples
 
 An edit adds 3q/8 alone if it is nonzero on the common fiber direction and q/2 alone if it annihilates that direction. With a edits of the first type and b of the second, the combined cost satisfies
