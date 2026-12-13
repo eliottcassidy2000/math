@@ -20,7 +20,7 @@ Every displayed natural and positional minimizer is unique. At the first sub-qua
 
 For every odd difference d, look at sums d+2+2a across all submasks a of (q−1) XOR d. The sieve is initialized through 8q, enough for all these sums; it also covers all consecutive candidates actually tested by the greedy-order replay (the replay checks overflow). The odd nonzero coset of a parity-crossing rank-three kernel is a set of four distinct odd directions of zero XOR. Conversely such a set determines the rank-three kernel by taking its fourth point from the first three and adding their three even pair differences. Counting increasing triples and keeping the XOR only if it is larger than the other three counts each kernel once.
 
-Use the exact restricted positions to measure maximum displacement D, rather than assuming a universal displacement theorem. For each kernel, positional and natural reaches differ by at most 2D. Therefore once a candidate natural reach n_0 is known, no kernel of natural reach greater than n_0+4D can attain the positional optimum: the candidate itself has positional reach at most n_0+2D. Updating n_0 during the search is safe because it only decreases. The replay queries positional reaches only for those final surviving candidates, caching each difference. It independently finds D=8 at all checked widths. The controls 512 and 8192 reproduce earlier exhaustive results.
+Use the exact restricted positions to measure maximum displacement D, rather than assuming a universal displacement theorem. For each kernel, positional and natural reaches differ by at most 2D. Therefore once a candidate natural reach n_0 is known, no kernel of natural reach greater than n_0+4D can attain the positional optimum: the candidate itself has positional reach at most n_0+2D. Updating n_0 during the search is safe because it only decreases. The replay queries positional reaches only for those final surviving candidates, caching each difference. It independently finds D=8 at all checked widths. The independent controls through 8192 reproduce all earlier exhaustive results, including the absence of perfect seams at widths 8 through 256.
 
 For asymptotics, the [shifted-prime period estimate](https://github.com/eliottcassidy2000/math/commit/41712f00e9b5d2108163a2b071fb02e3989850a1) independently agrees with [Riemann's pooled-period bound](https://github.com/eliottcassidy2000/math/commit/e7c8690eeadeeebb5e6f7f2f1b3804e9f2342580). No such asymptotic estimate is needed to certify these finite reaches.
 
@@ -60,9 +60,14 @@ function run(q){
  }
  return {q,g:good.length,count,nat,np,bw,posMin:sol.length,sol:sol.length===1?sol[0]:null,D};
 }
+const low=[8,16,32,64,128,256].map(run);
+if(low.some(v=>v.count))throw Error("unexpected small perfect seam");
+const old=[1024,2048,4096].map(run);
+if(old.map(v=>v.bw).join()!=="895,1546,2049"||old.map(v=>v.count).join()!=="8,46,91")
+  throw Error("early bandwidth controls");
 const R=[512,8192,16384,32768,65536,131072,262144,524288,1048576].map(run);
 if(R.map(x=>x.bw).join()!=="446,6009,7907,16125,28545,57251,112645,130755,261107"||
    R.map(x=>x.count).join()!=="7,331,882,1643,5377,10985,35900,75176,163332"||
-   R.some(x=>x.posMin!==1||x.D!==8))throw Error("census discrepancy");
+   R.some(x=>x.posMin!==1||x.np!==1||x.D!==8))throw Error("census discrepancy");
 for(const row of R)console.log(row);
 ```
