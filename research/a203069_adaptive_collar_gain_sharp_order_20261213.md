@@ -34,3 +34,21 @@ where q_j denotes the jth two-type prime. The omitted single-type probes have ze
  \le \limsup k(\log k)^2(V(k)-F(k))\le 3(\alpha+\beta).
 ]
 The precise leading constant for the fully adaptive gain is not determined here. The result does show that its asymptotic order cannot be inferred by comparing the two- or three-read percentages. It also does not price the bit cost of a prime probe.
+
+## Addendum: the eventual fixed menu starts exactly at seven
+
+A concurrent [independent asymptotic proof](https://github.com/eliottcassidy2000/math/commit/25066d14361558f24e1236125e4c6d53cb458d45) sharpens the liminf constant above to α+2β by waiting to query the single-type primes after the common two-type prefix. In the other direction, the fixed-menu threshold need not be asymptotic:
+
+**At every budget k≥7, the unique optimum fixed menu uses all of 13,17,23 and the strongest k−3 two-type probes.** Seven is the first budget with this property; the exact earlier optima appear in the fixed-menu theorem.
+
+Proof: by dominance it suffices to compare the six prefix menus. A challenger drops j>0 single-type choices and replaces them by the next j two-type probes. Both menus share their first k−3 two-type primes. Let P and R be the single- and double-miss products from this common prefix, so 0<R/P≤1 decreases with k. Let u,v be the left and right one-sided miss factors for the challenger, and U,V their counterparts for the full one-sided menu. Let t and w be the marginal and joint miss products of the j extra two-type probes. The full menu's advantage over this challenger, divided by P, is
+[
+ (u+v)t-(U+V) -(R/P)(uv\,w-UV).
+]
+At k=7 the full menu has success 62527/181440. The exact advantages over challengers with (number of left-only primes, number of right-only primes) equal to (0,0),(0,1),(1,0),(1,1),(2,0) respectively are 9481789/75479040, 2868293/70761600, 2367587/23587200, 14099/2358720, and 463349/4717440. Also uv·w≥UV=11/21 in each case: the corresponding values at k=7 are 21/26, 112/195, 48/65, 48/91, 66/91. These numbers follow by the same three products as in the fixed-menu theorem.
+
+As k increases by one, the sliding segment of j additional probes drops its strongest member and takes one weaker member, so t and w both increase, with Δw≤2Δt (expand the one replaced factor; the other joint-miss factors are no larger than the corresponding single-miss factors). Thus
+[
+ (u+v)\,\Delta t\ge uv\,\Delta w
+]
+since u,v≤1. The decrease of R/P and nonnegativity of uv·w−UV ensure the whole displayed advantage divided by P is nondecreasing. It was strictly positive at seven, so no challenger can tie or overtake at any later budget.
