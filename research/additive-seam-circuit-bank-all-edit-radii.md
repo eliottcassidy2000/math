@@ -27,3 +27,58 @@ In either construction every nonroot has the full circuit and every root has a b
 For dyadic q use copies of this fixed packet plus a bounded all-circuit remainder. To see exact divisibility of the remainder, also lift the two-sheet all-circuit color bank with a power-of-two number of sheets. Enlarge the main packet by taking disjoint copies until its size is divisible by the size of that all-circuit packet, a power of two. Every sufficiently large dyadic q is divisible by the latter packet size, so the remainder has a legal all-circuit tiling and costs O_(d,t)(1) extra probes. Every packet is color balanced.
 
 The lower bound uses the binary cycle test, where every circuit cycle is invisible. The construction needs only that every nonzero circuit signature has support at least two, so the same leading *upper bound* transports to scalar reads over residue rings using directed color shifts and unit circuits. No corresponding odd-ring lower bound for general t is asserted.
+
+## Template replay
+
+This checks star labels, exact density, and root separation on the base packet before the high-girth and color lifts (which are proved separately). At d=3 the six- and seven-edit packets have 79 vertices/156 edges and 80 vertices/159 edges, respectively, before lifting.
+
+```js
+
+function packet(d,t){
+ const odd=t%2===1,R=Math.floor(t/2),depth=odd?R:R-1;
+ const stars=[],roots=[],sockets=[];
+ function vertex(){stars.push([]);return stars.length-1;}
+ function edge(a,b,c){stars[a].push([b,c]);stars[b].push([a,c]);}
+ function tree(level,prev,missing,stop){
+  const a=vertex();
+  if(level===0)roots.push(a);
+  for(let c=0;c<=d;c++){
+   if(c===(level===0?missing:prev))continue;
+   if(level===depth){stop[c].push(a);continue;}
+   const b=tree(level+1,c,missing,stop);edge(a,b,c);
+  }
+  return a;
+ }
+ if(odd) {
+   for(let j=0;j<2;j++) {
+    const s=Array.from({length:d+1},()=>[]);
+    tree(0,-1,0,s);sockets.push(s);
+   }
+   for(let c=0;c<=d;c++)for(let i=0;i<sockets[0][c].length;i++)edge(sockets[0][c][i],sockets[1][c][i],c);
+ }else{
+  const s=Array.from({length:d+1},()=>[]);
+  for(let j=0;j<=d;j++)tree(0,-1,j,s);
+  if(s.some(a=>a.length!==s[0].length))throw Error("socket balance");
+  for(let j=0;j<s[0].length;j++){
+   const b=vertex();for(let c=0;c<=d;c++)edge(s[c][j],b,c);
+  }
+ }
+ const rootSet=new Set(roots),q=stars.length;
+ for(let x=0;x<q;x++)if(stars[x].length!==(rootSet.has(x)?d:d+1)||new Set(stars[x].map(e=>e[1])).size!==stars[x].length)throw Error("star");
+ for(const x of roots) {
+  let Q=[x],D=Array(q).fill(Infinity);D[x]=0;
+  for(let i=0;i<Q.length;i++)for(const [y] of stars[Q[i]])if(D[y]===Infinity){
+   D[y]=D[Q[i]]+1;Q.push(y);
+  }
+  if(roots.some(y=>x!==y&&D[y]<t))throw Error("root distance");
+ }
+ let N=0;for(let i=0;i<=depth;i++)N+=d**i;
+ const denom=odd?1:d+1,numerator=odd?N:N*(d+1)+d**R;
+ if(q*denom!==roots.length*numerator)throw Error("root density");
+ return [q,stars.reduce((s,a)=>s+a.length,0)/2];
+}
+let runs=0;for(let d=2;d<=5;d++)for(let t=1;t<=9;t++){packet(d,t);runs++;}
+const a=packet(3,6),b=packet(3,7);
+if(a.join()!=="79,156"||b.join()!=="80,159")throw Error("examples");
+console.log({runs,a,b});
+```
