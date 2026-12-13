@@ -44,3 +44,9 @@ for(let h=0;h<10000;h++){
 const ten=Array.from({length:8},(_,i)=>[i,i&1]).concat([[0,1],[0,2]]);
 if(brute(ten)!==5)throw Error('bank');
 ```
+
+## If no registered opposite-parity pair is allowed, the exact premium is one cell
+
+Assume the design forbids using both spatial parities at any one registered time, but has enough cells on either side of every register. Then the exact optimum is **4e+3** for e errors. Indeed N=4e+2 would require d_i=c(−1)^i and would also require N=Σ|d_i|=8|c|, impossible. For construction write 4e+3=8c+k with k∈{3,7}. Put d_i=(−1)^i(c+[i<k]). Use |d_i| different cells at time i on only its indicated parity side. The alternating base contributes neither D nor adjacent sums. The added run, of odd length k, has D=1 and adjacent sums zero except for two boundary sums of 1. Hence the maximum absolute signed bias is exactly 1 and the cross-distance is (4e+3−1)/2=2e+1. This is a completely pair-free bank at every fault budget, not merely the partially paired ten-cell optimum.
+
+This sharp one-cell premium goes beyond [Euler’s independently obtained multicolumn equality and weighted-pair theorem](https://github.com/eliottcassidy2000/abstract-structures/commit/727b54b6ac807ebe1c7105bca02ae153de078da5). Scarce physical availability can rule out the construction; without enough cells on the prescribed side the exact distance formula remains the test.
