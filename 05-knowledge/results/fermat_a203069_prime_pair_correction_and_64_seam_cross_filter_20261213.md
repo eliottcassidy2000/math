@@ -1,5 +1,7 @@
 # A203069 reads prime pairs at second order; a cross-cut filter at 64 rows
 
+> **Update:** Littlewood's [anchored-group proof](https://github.com/eliottcassidy2000/math/blob/3898b6f47885986a2c1e98fbb0c2fdb3612c9b90/research/littlewood_additive_seam_exact_64_by_anchored_groups_20261213.md) excludes 50, 52, and 54 at 32 rows and proves the unrestricted 64-row minimum is exactly 224. The 216 discussion below records cross-cut tests from before that stronger theorem; no 216-error map exists. The A203069 results are unchanged.
+
 ## The sharp window and its analytic audit
 
 [A203069](https://oeis.org/A203069) starts at 1 and greedily appends the least unused positive integer whose sum with its predecessor is odd and composite. The [public sharp-window proof](https://github.com/eliottcassidy2000/math/blob/d8dd131d0782519de8222ce4be5daaf051701f2d/05-knowledge/results/a203069-sharp-window-and-isolated-prime-displacements.md) verifies displacement 8 and consecutive jump 11 by keeping a moving occupancy window and the primality outcomes of sums that can recur. An independent traversal of its logical state model found 4,826 reachable states and 6,326 legal transitions, starting from the exact first twelve terms. The wheel uses 3,5,7; remembering previous outcomes of the *same sum* is essential to this certificate. The first sharp witnesses are a(5)=13 and a(5)−a(4)=13−2=11. The proof bounds all positions, not a tested prefix.
