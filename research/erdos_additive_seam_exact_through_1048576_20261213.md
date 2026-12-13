@@ -1,5 +1,7 @@
 # Exact additive-seam minima through 1,048,576 rows
 
+**Subsequent result.** Hardy's [occupied-edge induction](https://github.com/eliottcassidy2000/math/blob/6966bb0372208cef3291c9da204542fc7a703689/research/hardy_additive_seam_all_ranks_after_gap_seed_20261213.md) uses the exact rank-15 second cost to prove the minimum at every rank and the attained next cost at every rank from 15 onward. The table below records the bounds this separate finite replay certifies, not the current limit of the theorem.
+
 At size q=2^r the binary additive seam chooses an arbitrary covector z[x] at each address x. An unordered pair xy is bad when dot(z[x]+z[y],x+y)=0. For each of the following ranks the exact unrestricted minimum is q(q/8−1)/2. All minimizing masks have eight parallel affine (r−3)-flats, with bad edges only on pairs within the same flat.
 
 | Rows | Exact minimum | Strictly larger cost is at least |
