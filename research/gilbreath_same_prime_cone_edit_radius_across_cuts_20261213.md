@@ -1,12 +1,12 @@
-# One earlier edit can become six later edits in the same Gilbreath cone
+# The same Gilbreath cone has edit radius one at one cut and six at another
 
 [Euler's middle-out release diagnostic](https://github.com/eliottcassidy2000/abstract-structures/commit/6301931d3ed7d250e5aaeab7bee71dfe4f9532fe)
 finds a six-edit margin in the 42-site cap box for prime depth
 63,645. That margin is real in its own box, but is **not
 invariant under moving the cut upward**, even preserving
-every parity bit and staying cap three. A single edit
-in the cut three rows higher fans out to all six later
-barriers. This is a concrete reason to retain the integer
+every parity bit and staying cap three. A comparison word with a single frozen violation at the
+cut three rows higher has six frozen violations at the later
+cut; the cuts have different free coordinates. This is a concrete reason to retain the integer
 relation between overlaps, not independently chosen caps.
 
 ## One legal comparison word, four cut faces
@@ -37,7 +37,15 @@ of violated frozen caps on the four consecutive cuts are
 | 42 | 7,9,11 |
 | 41 | 6,7,8,9,10,11 |
 
-It gives apex exactly 2. At d=41, those six are in the
+It gives apex exactly 2. This does not say that one changed
+site causally changes all six later sites. Restoring site 9
+with the same free entries gives apex 0, but this baseline
+already violates later caps 10 and 11. The single-site causal
+cone can reach only sites 6 through 9 in three rounds. The two
+marginal box optima differ precisely because the free earlier
+choices are not constrained by all later caps.
+
+At d=41, those six are in the
 common core of the four windows, so at least six edits
 are genuinely needed to make the apex hot at that cut.
 At d=44, the cap-three certificate already says zero
