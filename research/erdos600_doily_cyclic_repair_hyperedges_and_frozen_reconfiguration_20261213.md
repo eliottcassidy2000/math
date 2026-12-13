@@ -71,3 +71,23 @@ perms([1,2,3,4,5,6]);if(orb.size!==24||min.some(m=>!orb.has(m)))throw Error('wro
 ```
 
 The 156-board connectivity forgets all arrow assignments. The 1,392 sectors keep actual directions, not just the geometric fiber identity or determinant mark. A move allowed to reverse old arrows would be a different reconfiguration problem.
+
+## Six banks are necessary and sufficient with cyclic marks
+
+The [unmarked four-bank partition](https://github.com/eliottcassidy2000/math/commit/e7c7d878c1bdccf201c845d7739233a1561720ea) allows six candidates per bank. Requiring each bank's augmented host to be cyclic lowers its capacity to four, so partitioning the 24 candidates requires at least six banks. Here is an exact six-bank witness, one bank per row:
+```
+12–13, 12–14, 13–34, 15–56
+12–15, 12–16, 14–34, 16–56
+12–23, 12–24, 23–34, 25–56
+12–25, 12–26, 24–34, 26–56
+34–35, 34–36, 35–56, 45–56
+34–45, 34–46, 36–56, 46–56
+```
+There are exactly 1,256 such partitions with unnamed banks. Append this to the replay to check the count. At each node the first remaining port forces a unique bank of any fixed partition to be taken next, so there is no factorial overcount. The banks need not carry a common old orientation. In fact all six require different old orientation assignments: two disjoint four-port masks would need at least four swaps to join, whereas boards in one frozen sign sector are connected and number at most three.
+
+```js
+const options=C.map((_,i)=>four.filter(m=>good.has(m)&&(m>>i&1)));
+function count(r){if(!r)return 1;let n=0;for(const m of options[31-Math.clz32(r&-r)])
+ if((m&r)===m)n+=count(m^r);return n;}
+if(count((1<<24)-1)!==1256)throw Error('wrong bank count');
+```
