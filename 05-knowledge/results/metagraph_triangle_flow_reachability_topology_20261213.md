@@ -46,3 +46,10 @@ $
 These are under separately uniform actual line measures. They say nothing about a walk started at the transitive root (its first step always changes topology) or a walk with another sampling rule.
 
 Exact mask enumeration at $n=3,4,5,6,7$ gave blue-changing counts $1,1,2,5,17$ and black-changing counts $0,2,12,116,1978$. It tested the triangle-jump bound by directly counting triangles at both ends rather than using the archived flux identity.
+
+
+## What a typical topology-changing line looks like
+
+The same cut estimates give a stronger colored distinction. Among topology-changing blue lines, all but an $O(n2^{-n})$ fraction have both end cuts. Their first and last components are singletons, so their triangle gain is exactly $n-2$, the largest possible. This does not require the middle block to be strong.
+
+Among topology-changing black lines, with probability $1-O(n2^{-n})$ there is exactly one cut, and it is one of the end cuts. After imposing, say, the first cut, the remaining $n-1$ vertices have independent free chords before conditioning them to be strong. The probability that they fail to be strong is $O(2^{-n})$ by the same uncolored bound. Conditioning away blue masks changes the law by only $2^{-\Theta(n^2)}$ in total variation. Under the unconditioned reading, the terminal vertex has its one forced spine in-arc and $n-3$ independent free in-arcs. Thus conditional on changing topology, the triangle gain on black lines is within $O(n2^{-n})$ in total variation of $1+\mathrm{Bin}(n-3,1/2)$. The symmetric last-cut case has the same law. In particular it is approximately Gaussian around $(n-1)/2$ on the $\sqrt n$ scale, whereas blue topology-changing lines concentrate at the maximum. This compares uniform actual lines within each color, not an arbitrary path measure.
