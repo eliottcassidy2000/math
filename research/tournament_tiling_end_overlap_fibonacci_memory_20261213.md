@@ -99,3 +99,88 @@ for(let n=4;n<=6;n++){
 console.log(tiles.map(t=>[t.m,t.H,t.aut,t.L,t.R]),M);
 
 ```
+
+## 4. Even a hidden-state model cannot compress order five or six
+
+The [rooted size-change card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/rooted-size-change/README.md) warns not to identify a fiber cardinality with a transport map, and the [rolling overlap card](https://github.com/eliottcassidy2000/abstract-structures/commit/d39719af2b98a3d2f838f1811e098c34ca327fe5) gives the two-state order-four transfer. A stronger hostile test is to let the proposed compressor use *any* stochastic hidden states, not just a coarser suffix mark. Orders five and six admit no such reduction at all below the full suffix cube.
+
+For an order-n output window, use its incoming/outgoing order-(n−1) overlapping tilings as states (q=2^binom(n−2,2) states). Define T_c(i,j) to count n-tilings of class c whose prefix and suffix are i,j. Every row of sum_c T_c sums to b=2^(n−2), and every column does too; the stationary row is uniform. For any observed word w, its probability is
+
+    q^(−1) b^(−|w|) · 1ᵀ T_w 1.
+
+For word indices u,v, the unnormalized probability matrix 1ᵀT_u T_v1 factors through q states. A finite hidden-state model with s states would also factor the *probability* matrix through s; normalizing words only rescales rows and columns, so s is at least its rank. To prove rank q it suffices to show that the rows 1ᵀ T_u and columns T_v1 each span q dimensions. Exact elimination modulo 1009 suffices to certify full rank over the rationals. The finite results are:
+
+| Output order | Suffix states q | Distinct one-step conditional histograms | Rank reached at lengths 0,1,… for both row and column spans mod 1009 |
+|---:|---:|---:|---|
+| 4 | 2 | 2 | 1,2 |
+| 5 | 8 | 7 | 1,6,8 |
+| 6 | 64 | 33 | 1,29,58,64 |
+
+So even though a single next-step prediction identifies only 33 different order-five suffix marks at output order six, no model can reproduce the whole stationary observation process with fewer than 64 hidden states. This does not contradict countably many conditional predictive states at order four: someone who never sees the mark tracks a posterior over the hidden states, not a single one.
+
+At output order five, the only one-step collision is between suffix masks 2 and 4 with (02,03,13) as low-to-high bits. The word of next unrooted classes (8,0), using the lexicographically minimum adjacency-word code in the replay, occurs in zero continuation addresses from 2 and one from 4 (out of 64 each). This is a concrete two-step hostile test, not just an abstract rank bound.
+
+### State-rank replay
+
+The code enqueues only new basis words; every dependent word has successors in the span of successors of the retained basis words. A full certificate is therefore finite without enumerating all class words of a given length.
+
+```js
+
+const perms=a=>a.length?a.flatMap((v,i)=>perms(a.filter((_,j)=>i!==j)).map(q=>[v,...q])):[[]];
+const pairs=n=>Array.from({length:n},(_,i)=>Array.from({length:n-i-2>0?n-i-2:0},(_,k)=>[i,i+k+2])).flat();
+const arcs=(n,m)=>{let a=Array(n).fill(0);for(let i=0;i<n-1;i++)a[i]|=1<<(i+1);
+ pairs(n).forEach(([i,j],k)=>{if(m>>k&1)a[i]|=1<<j;else a[j]|=1<<i});return a;};
+const to=(A,i,j)=>(A[i]>>j)&1;
+function can(A){
+ let best=Infinity;for(const P of perms([...A.keys()])){let z=0;for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++)z=2*z+to(A,P[i],P[j]);best=Math.min(best,z);}return best;
+}
+const bitBoard=(A,P)=>pairs(P.length).reduce((a,[i,j],k)=>a+(to(A,P[i],P[j])<<k),0);
+
+
+function depth(a,P=1009){
+ const {q,all,n}=a;const cs=[...new Set(all.map(x=>x[2]))].sort((a,b)=>a-b);const F=cs.map(c=>all.filter(x=>x[2]===c));
+ const mod=x=>(x%P+P)%P, inv=x=>{for(let i=1;i<P;i++)if(i*x%P===1)return i;};
+ function run(trans){
+  let B=[], piv=new Map(),front=[],stats=[];
+  function add(v,w){
+   let r=v.map(x=>mod(x));
+   for(let i=0;i<q;i++)if(r[i]){if(piv.has(i)){let k=r[i],b=piv.get(i);for(let j=i;j<q;j++)r[j]=mod(r[j]-k*b[j]);}else{let k=inv(r[i]);r=r.map(x=>x*k%P);piv.set(i,r);B.push({v,w});return true;}}
+   return false;
+  }
+  let v=Array(q).fill(1);add(v,[]);front=[{v,w:[]}];stats.push(1);
+  while(front.length&&B.length<q){
+   const out=[];for(const {v,w} of front)for(let j=0;j<F.length;j++){
+    let u=Array(q).fill(0);
+    for(let [l,r] of F[j])if(trans)u[r]+=v[l];else u[l]+=v[r];
+    let nw=trans?[...w,cs[j]]:[cs[j],...w];if(add(u,nw))out.push({v:u,w:nw});
+   }front=out;stats.push(B.length);
+  }
+  return {stats,B};
+ }
+ const obs=run(false),reach=run(true);
+ const pair=obs.B.filter(x=>x.v[2]!==x.v[4]).slice(0,3);
+ return {n,obs:obs.stats,reach:reach.stats,pair};
+}
+
+
+function observations(n){
+ const q=2**pairs(n-1).length,t=2**pairs(n).length,all=[];
+ const one=Array.from({length:q},()=>new Map());
+ for(let m=0;m<t;m++){
+  const A=arcs(n,m),v=[...A.keys()], l=bitBoard(A,v.slice(0,-1)), r=bitBoard(A,v.slice(1)), c=can(A);
+  one[l].set(c,(one[l].get(c)||0)+1); all.push([l,r,c]);
+ }
+ const g=new Map();
+ one.forEach((u,i)=>{const s=JSON.stringify([...u].sort(([a],[b])=>a-b));if(!g.has(s))g.set(s,[]);g.get(s).push(i);});
+ return {n,q,all,signatures:[...g.values()]};
+}
+const o=[4,5,6].map(observations);
+const d=o.map(x=>depth(x));
+console.log(o.map(x=>[x.q,x.signatures.length]),d.map(x=>[x.obs,x.reach]));
+if(JSON.stringify(o[1].signatures.filter(g=>g.length>1))!=="[[2,4]]")throw Error("tied pair");
+for(let i=0;i<o.length;i++)if(d[i].obs.at(-1)!==o[i].q||d[i].reach.at(-1)!==o[i].q)throw Error("full rank");
+const fam=o[1].all;
+const cnt=i=>fam.filter(([l,r,c])=>l===i&&c===8).reduce((z,[l,r,c])=>z+fam.filter(([a,b,e])=>a===r&&e===0).length,0);
+if(cnt(2)!==0||cnt(4)!==1)throw Error("two-word separation");
+
+```
