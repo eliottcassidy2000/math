@@ -22,3 +22,28 @@ Conversely put the uniform independent distribution on hidden within-segment per
 **Moment shortcut by local maxima.** Give the \(r\) hidden positions independent continuous priorities. The unsigned names at termination are exactly the leaves of the Cartesian tree obtained by repeatedly taking the lowest priority, or equivalently the local maxima of the priority word with sentinel values \(-\infty\) at each missing neighbor. Therefore \(T_r=r-\text{number of local maxima}\). For \(r\ge2\) an endpoint is a maximum with probability \(1/2\), any interior site with probability \(1/3\); this gives the mean. Indicators are independent beyond distance two. Adjacent maxima are mutually exclusive. Two interior sites at distance two are maxima jointly with probability \(2/15\), and an endpoint with its distance-two interior site has probability \(5/24\): conditioning on the shared neighbor's uniform value \(x\), the factors are respectively \((1-x^2)/2\) or \(1-x\) for each site. Summing variances and the two covariance bands gives \(2(r+1)/45\) for \(r\ge4\). The small cases follow directly from the recursion.
 
 For instance one 25-name hidden chain has optimum worst-case expected cost \(49/3\), versus 24 deterministic marks, and standard deviation \(\sqrt{52/45}\) for the randomized policy. These count only extra marks after all leaves are already signed.
+
+
+## Exactly two rounds of feedback: leading threshold three quarters
+
+[Euler's single-batch law](https://app.slack.com/archives/C0CR5PHT4LR/p1797125558707049) gives a threshold \(r-O(\sqrt r)\) for a fixed nonzero success probability in one initially unresolved chain. With **two batches**, where the second set of names can be chosen after receiving all answers to the first, the exact leading threshold is \(3r/4\): for every fixed success probability \(p\in(0,1)\), the optimal worst-case hard budget is \(3r/4+O_p(\sqrt r)\).
+
+The first batch uses \(k\) marks, leaving a random weak composition of \(r-k\) unmarked positions into the \(k+1\) gaps between marks, under uniform hidden order. Equivalently, choose the first batch uniformly to make this the distribution on every hidden tree. Let \(G\) be the number of nonempty gaps. Writing \(b=r-k\), the chance a specified gap is nonempty is \(b/r\); two specified gaps are both nonempty with probability \(b(b-1)/(r(r-1))\). These follow by subtracting one from every specified occupied part and counting compositions. Thus
+$$
+ {\bf E}G=(k+1)(r-k)/r\le r/4+O(1),\qquad \operatorname{Var}G=O(r)
+$$
+uniformly in \(k\), since distinct occupancy indicators have nonpositive covariance.
+
+For the upper bound take \(k\) nearest to \(r/2\). In the second batch mark all except one name in each nonempty gap. This leaves no ambiguity and costs \(r-G\) marks in total. With budget \(3r/4+C_p\sqrt r\) the event that this fits has probability at least \(p\), by Chebyshev. If it does not fit, the policy may report that it has not resolved the order, not guess.
+
+For the lower bound use uniform hidden order against any first batch, including a randomized first batch. Condition on the first answers. The still-hidden gap orders remain independent uniform permutations. If a gap has length \(s_i>0\) and \(u_i\) of its names are left unsigned after the second batch, its exact success probability is
+$$
+ \binom{s_i-u_i+1}{u_i}/\binom{s_i}{u_i}
+ \ \le\ \exp\{-u_i(u_i-1)/s_i\}.
+$$
+The inequality follows by comparing the \(u_i\) factors in the two binomial coefficients; when success is impossible the bound is automatic. Multiply over gaps. Cauchy applied to the excess over one per occupied gap, using \(\sum s_i\le r\), gives
+$$
+ \Pr(\mathrm{success}\mid\text{first answers})
+ \le \exp\{-(\sum_i u_i-G)_+^2/r\}.
+$$
+At total budget \(3r/4-C_p\sqrt r\), at least \(r/4+C_p\sqrt r\) names must remain unsigned. Uniform Chebyshev control on \(G\), then the conditional exponential bound, makes the success probability smaller than \(p\) for sufficiently large \(C_p\). By the uniform hidden-order lower bound this is true in the minimax model. The two-batch result is strictly between the single-batch coefficient 1 and the fully adaptive coefficient \(2/3\).
