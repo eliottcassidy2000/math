@@ -1,0 +1,23 @@
+# Prime-price lower bound for greedy successor coverage
+
+On width q=2^n, label an XOR board by 1,…,q (coordinates x=label−1). Let M_q be any set of odd XOR differences, possibly the odd coset of a linear repair kernel of any rank. Let P_q count the unordered pairs in these differences having a prime sum. Let A_q count actual [A203069](https://oeis.org/A203069) successive pairs with both labels ≤q and difference in M_q. The bound also holds for opposite-parity successive pairs in the order restricted to these q labels. As q tends through powers of two,
+
+    P_q log q ≥ 2 A_q − o(q),
+
+uniformly in the family M_q. The coefficient 2 is sharp, already at rank one. This is a macroscopic prime-price bound, not an exact estimate of the finite 64-row tradeoff.
+
+## Proof
+
+By the [isolated-prime and reset estimate](https://github.com/eliottcassidy2000/math/blob/main/research/a203069_isolated_prime_pulses_and_seam_excess_bits.md), only O(q/log q) positions through q+8 are displaced. The restriction to labels 1,…,q changes only O(q/log q) neighboring pairs compared with the identity order, since a change can occur only adjacent to a displaced position or within O(1) of the endpoint. The ordinary order has exactly q/2^k consecutive pairs of XOR difference d_k=2^k−1 for every 1≤k≤n. Thus uniformly in M_q:
+    A_q = q Σ_{d_k∈M_q} 2^(−k) + O(q/log q).
+
+For a single d_k, all repair sums are exactly 2^k+1+2^(k+1)t for 0≤t<q/2^k, each occurring once as an unordered pair. For each fixed k this is an odd residue class modulo 2^(k+1); the prime number theorem for fixed progressions counts (2+o(1))q/(2^k log q) primes there. Counts for different XOR masks are disjoint as pairs, even if they share prime values. Sum just the masks with k≤K, for fixed K. The loss from omitted natural-successor classes in the comparison to 2A_q is at most 2q·2^(−K). The finite-modulus error is uniform in M_q. Take q to infinity, then K to infinity. At M_q={1}, the two main terms match, proving sharpness.
+
+Equivalently, if a family captures positive asymptotic fraction α of greedy successors, it must include at least (2α−o(1))q/log q prime-sum pairs. In a fixed rank this is a lower bound on the arithmetic rejections paid for actual useful steps. For P_q=0, Littlewood's separate Linnik argument is stronger because it controls the small remaining tail with a power saving.
+
+## Exact leading spectrum for fixed low-bit kernels
+
+If M is independent of q and all its masks are <2^h for fixed h, every individual mask d has w(d) set bits. Its sums split into 2^(h−w(d)) distinct odd residue classes modulo 2^(h+1), each filled in the bulk of [0,2q]. Hence
+    P_q log q/q → 2 Σ_{d∈M} 2^(−w(d)),
+    A_q/q → Σ_{k:2^k−1∈M} 2^(−k).
+The difference between the two limits after doubling the second equals precisely 2 times the mass of the non-prefix masks. Thus fixed low-bit masks pay a strict extra price for displacements that can never be an adjacency in the identity order.
