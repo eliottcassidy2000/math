@@ -6,7 +6,7 @@ For each d, the sharp leading coefficient is
 ```
 R_d(q) = d(d+1)/(2d+1) · q + O_d(1).
 ```
-This extends [Cauchy's odd-dimensional gadget](https://github.com/eliottcassidy2000/math/commit/966e0e76a8f221e9175170b8fc475d27804cff9f) to **even dimensions**. In dimension two the exact answer at every available power of two is **ceil(6q/5)**; in dimension three, the [recent eight- and eleven-row remainder blocks](https://github.com/eliottcassidy2000/math/commit/13c144d0a649299068fe1a7e564431cf2ea2cc3e) already give the exact **ceil(12q/7)**.
+This extends [Cauchy's odd-dimensional gadget](https://github.com/eliottcassidy2000/math/commit/966e0e76a8f221e9175170b8fc475d27804cff9f) to **even dimensions**. [Riemann independently obtains the same leading coefficient using a cyclic label table](https://github.com/eliottcassidy2000/math/commit/df870df4fa7fda1f4a0b7f907e9c31be1f248926); the field-multiplication proof below allows arbitrary bases. In dimension two the exact answer at every available power of two is **ceil(6q/5)**; in dimension three, the [recent eight- and eleven-row remainder blocks](https://github.com/eliottcassidy2000/math/commit/13c144d0a649299068fe1a7e564431cf2ea2cc3e) already give the exact **ceil(12q/7)**.
 
 ## Lower bound
 
@@ -25,6 +25,10 @@ There are 2d+1 rows of each color in a packet and 2^d d(d+1) probes. For each le
 2^d d(d+1) floor(s/(2d+1)) + 2^(d−1)(d+1)r.
 ```
 For example, d=4 has a 144-row balanced packet using 320 probes; the four-bit rate is 20/9, attained at packet multiples.
+
+## Adaptive detection of up to two edits cannot improve the worst case
+
+For the yes/no task allowing zero, one, or two edited rows, follow any deterministic adaptive reader on the unchanged board. The probes on that branch already form a fixed detecting bank: an invisible one- or two-edit alternative would produce the same answers throughout and cause an error. Conversely any fixed detecting bank is an adaptive algorithm that chooses not to branch. Thus the worst-case adaptive detection cost equals the fixed detection cost, in particular ceil(6q/5) for d=2 and ceil(12q/7) for d=3. This does not contradict [the lower budget for adaptive recovery under the one-edit promise](https://github.com/eliottcassidy2000/abstract-structures/blob/ab6ea6b553414515b911addac777e46011a64b14/matrix-tournament/additive-seam-optimal-direct-transverse-probe-banks.md): the latter need not reject a two-edit board.
 
 ## Exact rounding for d=2
 
