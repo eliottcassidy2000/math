@@ -21,3 +21,22 @@ The concurrent [fixed-mark vertex-cover result](https://github.com/eliottcassidy
 Use the uniform prior on all labeled undirected cycles. Once at least two ports are known, the posterior orders inside the identified gaps are uniform and independent (choose either orientation of the named contracted ring or a consistent orientation of each gap). A new port queried in a gap of m≥2 names splits it into I and m−1−I names with I uniform in 0,…,m−1. This holds for any chosen name, conditional on the whole transcript. Marks in smaller gaps cannot improve identification elsewhere. Thus the expected remaining cost is the sum of independent gap costs: f(0)=f(1)=0 and m f(m)=m+2 sum_(i=0)^(m−1) f(i) for m≥2. For example, summing the candidate f(i)=(2i−1)/3 for i≥2 gives sum_(i=0)^(m−1) f(i)=m(m−2)/3, verifying the recurrence. Induction in the total number of unqueried labels shows that this sum of gap costs is a lower bound for every exact policy and is achieved by picking any name in any nonsingleton gap.
 
 The first mark conveys no information. A second distinct mark splits the remaining n−2 names with a uniform directed gap size in 0,…,n−2. The expected total is 2+2 sum_(i=0)^(n−2) f(i)/(n−1)=1+f(n−1)=2n/3. Averaging under the uniform prior lower-bounds every randomized algorithm's worst-case expectation. Conversely, random relabeling before applying any fixed informative policy gives this same expectation on every input. For a 27-cycle the respective numbers are 14 well-placed marks, 26 deterministic worst-case marks, and 18 randomized minimax expected marks.
+
+## Exact deadline probabilities on a ring
+
+[Gauss's chain deadline law](https://github.com/eliottcassidy2000/math/blob/be9a50cbe1a7a69c04a295f770bd9da2b1905eb4/research/tree_signed_port_adaptive_minimax_budget_law_20261213.md) extends to the closed ring. Under the uniform prior, all informative policies have the same total-cost distribution, not only the same mean: after each pivot the uniform-rank split gives independent posterior gap orders; induct on the multiset of remaining gap sizes, for which the polynomial of future costs factors over gaps. Wasting a read cannot improve the chance of finishing by a deadline. Random relabeling again converts the prior-optimal probability to a uniform guarantee across inputs.
+
+Assign a uniform priority permutation to the sites in an arbitrary fixed ring; sign sites in that order, skipping one if its two neighbors are already signed. This is a policy on the observations: a gap of one name is known. The skipped sites are exactly the strict cyclic local maxima of priorities. Adjacent peaks are impossible. Each peak's two lower neighbors must already be signed when it is considered, as neither is a peak. Every nonpeak has a higher-priority neighbor still unmarked when it is considered. Thus the signed-port budget is Q=n−P for P cyclic peaks.
+
+Rotate the maximum priority to the start. It contributes one peak; the two endpoints of the remaining line cannot be peaks, and the interior line peaks are unchanged. Let A_m(t) enumerate permutations of m names by interior peaks. Then the optimal budget probability generating function is t^(n−1) A_(n−1)(1/t)/(n−1)!. An insertion of the new maximum into a line with k peaks has 2+2k slots preserving k (the two ends and both sides of each old peak) and m−1−2k slots increasing it to k+1. This gives the exact recurrence A_(m+1)=(2+(m−1)t)A_m+2t(1−t)A'_m, starting A_1=1.
+
+For n=27 this gives optimal success probabilities 0.6822493 by 18 marks, 0.9201508 by 19, and 0.9906946 by 20. Thus 20 is the smallest 95% budget. A deterministic guarantee still needs 26. On any n≥5, Var(Q)=2n/45: cyclic peak indicators have variance 2/9, covariance −1/9 at distance one, covariance 1/45 at distance two (joint probability 2/15 by conditioning on the middle priority), and covariance zero when their three-site windows are disjoint. This concerns exact joint laws; it is not a confidence interval for reconstruction from finitely many samples.
+
+```js
+const coeff = n=>{let P=[1n];for(let m=1;m<n-1;m++){let Q=Array(P.length+1).fill(0n);for(let k=0;k<P.length;k++){Q[k]+=BigInt(2+2*k)*P[k];if(m-1-2*k)Q[k+1]+=BigInt(m-1-2*k)*P[k];}while(!Q.at(-1))Q.pop();P=Q;}return P;};
+const n=27, counts=coeff(n), total=counts.reduce((a,b)=>a+b);
+for(const q of [18,19,20]){
+  const good=counts.slice(n-1-q).reduce((a,b)=>a+b);
+  console.log(q, good.toString(), total.toString(), Number(good)/Number(total));
+}
+```
