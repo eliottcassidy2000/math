@@ -1,0 +1,21 @@
+# All fixed-modulus prime statistics can coexist with arbitrarily deep moving orange cones
+
+**Synthetic obstruction.** There exists a strictly increasing odd integer tape (q_i) with (q_i\sim i\log i), (q_{i+1}-q_i\sim\log i), eventual units at every fixed prime, uniform reduced-residue frequencies for **every** modulus, and arbitrarily late strings of every prescribed length in every reduced class. Nevertheless, for any prescribed positive integer function f it can have orange cells at depths (t\ge f(i)) in arbitrarily large columns i. Thus even the aggregate fixed-modulus prime statistics and string laws cannot by themselves prove the proposed perpendicular linear roof. This is not a counterexample involving actual primes.
+
+This relaxes the conclusion of [the fixed hidden-prime obstruction](https://github.com/eliottcassidy2000/math/commit/2178ac707b1014fc02ff2dc0d14a59f4fb9a8761) from an individual column to moving columns, and in exchange retains distribution and strings at every fixed modulus.
+
+## The background prescription
+
+Choose nested moduli M_s, all divisible by 4, eventually divisible by every integer. Order their units compatibly: the reduction from a larger modulus to a smaller one is surjective with equal fibers, so list lifts in blocks each containing one lift of every smaller unit, in its list order. At index j cycle through that stage's list at position j modulo the list length. In each fixed earlier modulus the projection then equals its own fixed cyclic sequence. Thus every fixed reduced class has its correct frequency away from a density-zero set of overrides.
+
+Use sparse additional blocks to realize all requests (modulus m, reduced class a, string length L), scheduling each request infinitely often and only after m divides the active modulus. Make their starting indices sufficiently large that the total number of overridden point labels through each block is negligible relative to its start. This retains equidistribution while giving all the requested strings.
+
+## A moving CRT constraint supplies the orange cones
+
+In stage s choose an odd prime ℓ_s not dividing M_s, distinct from earlier hidden primes. Start that stage at an index i_s so large that (M_s\ell_s=o(\log i_s)). Keep M_s fixed until after the point block from (i_s) to (i_s+t_s+1), where (t_s\ge f(i_s)) can be arbitrarily large. There is no upper bound on a stage's duration. On this block give every point label one fixed nonzero class modulo ℓ_s, in addition to its prescribed unit modulo M_s. CRT combines both conditions. Apart from this initial block, impose no extra hidden class and reserve later intervals for the sparse strings.
+
+Select each new label in its CRT class nearest the old label plus (log j) at point index j. The correction is (O(M_s\ell_s)=o(\log j)), and these choices have positive increments (adjust the finite beginning separately). It follows that the whole tape has prime-scale gaps and counting asymptotics. Every fixed modulus is eventually in the base wheel; its specified classes are unaffected by the hidden one.
+
+On the chosen cone all half-gaps are divisible by ℓ_s, so its apex is divisible by ℓ_s. The depth-(t_s) parity is the XOR of point colors (c_j=(q_j-1)/2\bmod2) at the submasks of (t_s+1) among these (t_s+2) point labels, by the [correct Pascal identity](https://github.com/eliottcassidy2000/math/commit/4405e388f228938b04bca7a6baa590ab06d9fe9b). The last point is always selected. At that point choose the odd class modulo 4 that makes the XOR one, retaining a unit at M_s and the same hidden class modulo ℓ_s. This one override per stage has density zero. The apex is an odd multiple of ℓ_s, hence orange. The same is true for normalized half-gaps after the first cut, since subtracting 1 from the whole top row leaves all positive-depth rows unchanged.
+
+The fixed hidden-prime construction gives orange infinitely often on a **fixed** wall but fails equidistribution at that prime. The moving construction retains **all** fixed-modulus statistics and defeats arbitrary roofs, but makes no assertion of a fixed-wall failure. Either way the missing input for actual primes is joint moving information, not just the stated aggregated statistics.
