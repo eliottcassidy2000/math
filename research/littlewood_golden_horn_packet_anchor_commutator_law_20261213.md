@@ -52,3 +52,26 @@ for (const t of [1,2]) {
 }
 console.log("Both projective golden signs have exactly the two claimed marked branches.");
 ```
+
+
+## The same calculation singles out 5 versus 7 over any odd finite field
+
+[Euler's projective triple comparison](https://github.com/eliottcassidy2000/abstract-structures/commit/c53463abe9d5f0cd4bddeaa4768ecbe64eba73e0) suggests varying the field, not just comparing the group orders. Here is the corresponding commutator law. Fix any nonidentity unipotent g in PSL₂(F_q), q odd. There are **2q** ordered unipotent pairs with commutator g if q≡1 mod 4, all in the same unipotent conjugacy class as g. There are **none** if q≡3 mod 4. Here unipotent means having a trace-2 lift, or equivalently having exactly one fixed projective point. In particular the eight-state PSL₂(F7) can have unrestricted commutators, but cannot propagate a nontrivial seven-translation through a tree whose children are required to be translations up to conjugacy.
+
+Proof: keep the previous projective normalization g=T, f(a)=0 but now allow every k,l≠0, not just ±1; the cases f(a)=f(g) and f(b)=f(g) are impossible by rearranging the equation as a conjugacy between one unipotent and the product of two translations in the same stabilizer. If both children fix the same point they also commute. With finite z and AB=±TBA the plus sign again forces z=0 and then 0=1. The minus sign gives l=−k from the bottom-left entry. Set u=lz. The two diagonal equations are u²+(l+2)u+2=0 and u²−2u+2=0. Their difference gives (l+4)u=0, and u≠0. Thus l=−4, k=4, and (u−1)²=−1. The remaining entry holds on these roots. So there are precisely two right anchors z=−(1±√(−1))/4 for each normalized left anchor, or none. In a square-minus-one field the two lower triangular parameters ±4 have square signs after applying the inversion x↦−1/x, so both children are in the parent's unipotent class. Undo normalization and range over the q left anchors. The quick obstruction also follows from the [Fricke trace identity](https://nzjmath.org/index.php/NZJMATH/article/download/198/78/561#page=43): for trace-2 lifts, the commutator trace is 2+(tr(AB)−2)² and must be −2, not +2, if the two fixed points differ.
+
+The arbitrary-field normal-form count can be spot-checked by enumerating the three marked parameters over small primes:
+```js
+
+for(const p of [3,5,7,11,13,17,19,29,37,41,53,61]){
+ const md=x=>(x%p+p)%p, M=(a,b)=>[a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]].map(md);
+ const t=[1,1,0,1], actual=[];
+ for(let k=1;k<p;k++)for(let l=1;l<p;l++)for(let z=0;z<p;z++){
+   const A=[1,0,k,1],B=[1+l*z,-l*z*z,l,1-l*z].map(md), AB=M(A,B),TBA=M(t,M(B,A));
+   for(const s of [1,-1])if(AB.every((x,j)=>x===md(s*TBA[j])))actual.push([k,l,z,s]);
+ }
+ const expected=[];
+ for(let z=0;z<p;z++)if(md(16*z*z+8*z+2)===0)expected.push([md(4),md(-4),z,-1]);
+ if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error("field "+p);
+}
+```
