@@ -6,6 +6,8 @@
 
 Keep the directed spine `0→1→2→3`. The nonspine chords are `a=(0,2), b=(1,3), c=(0,3)`, with a letter meaning reverse against the increasing order. For the empty mask E the board is transitive. Mask a is a directed triple followed by a singleton, and b is a singleton followed by a directed triple. All five other masks are strong: any mask containing c closes the spine, and ab gives a return route through both directed triples even without c. There is just one strong four-vertex isomorphism class. One elementary reason: take a directed 3-cycle, and the fourth vertex must beat either one or two vertices of it. Each case is unique up to rotations, and the two cases coincide by using a different directed 3-cycle (or by matching the resulting score-(1,1,2,2) boards explicitly).
 
+For example mask c has the directed cycle `01230` and chords `0→2` and `1→3`. Its directed Hamilton paths are the four cuts of `01230` and the extra chordal path `1302` (only start 1 has two continuations). Its degrees are `(2,2,1,1)`; neither pair of equal-score vertices can be swapped by an automorphism because its internal arrow would reverse. It is therefore rigid. The two C₃ joins have three Hamiltonian paths each, identified by the triangle rotation, and the transitive board has just one. This also explains the fiber counts directly through the path involvements.
+
 The four physical lines are
 ```
 E  <-> abc      a <-> bc      b <-> ac      c <-> ab.
@@ -43,7 +45,9 @@ A concrete collision occurs on the same used set and tip:
 ```
 Both are square-sum prefixes with distinct differences. The new vertex 11 can be appended to either by the square 25; it is a *new* difference only for the first. Beyond the toy prefixes, exact DFS shows that at n=15,16,17,25 the best square-sum Hamilton paths use every **available** difference. At n=23 there are three unoriented Hamilton paths; none uses difference 14, even though the edge 1–15 exists. The best uses 17 of the 18 available differences. This is the first distinction among these small nonempty cases between an ambient arithmetic obstruction and a genuine path-assembly obstruction.
 
-These moves complement the [square-sum/graceful exchange archive](https://github.com/eliottcassidy2000/math/blob/93d11d92b1f01fa0c9aa00a88497137cc262603c/05-knowledge/results/graceful_square_exchange_20261019.md), which tracks changing edges and endpoint freedom. A natural next test is to certify, from a small forced-edge separator, why 1–15 never lies in an order-23 Hamilton path, and then see how far larger banks can actually attain the ambient deficit.
+The order-23 loss has a short forced-edge proof. Difference 14 can only be the edge 1–15. Vertex 18 has only neighbor 7, so it is an endpoint. If neither 10 nor 21 is the other endpoint, both are internal of ambient degree two; they both demand edges to 15 and exclude 1–15. If 21 is the other endpoint then the supposed 1–15 closes the cycle `1–15–10–6–19–17–8–1`, since 10, 19, 17 and 8 are internal and have ambient degree two. If 10 is the other endpoint, vertex 7 is already saturated by 18 and 9 (9 has ambient degree two), and vertex 14 is saturated by 11 and 22 (each has ambient degree two). Vertex 2 then has at most its edge to 23, which would require a third endpoint. Hence 1–15 cannot occur in any Hamilton path.
+
+These moves complement the [square-sum/graceful exchange archive](https://github.com/eliottcassidy2000/math/blob/93d11d92b1f01fa0c9aa00a88497137cc262603c/05-knowledge/results/graceful_square_exchange_20261019.md), which tracks changing edges and endpoint freedom. A natural next test is to classify the orders at which the ambient deficit is attained, using forced-edge separators to rule out further sizes without full path enumeration.
 
 ## Replay
 
