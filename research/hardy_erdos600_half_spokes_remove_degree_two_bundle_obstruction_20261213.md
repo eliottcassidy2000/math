@@ -69,3 +69,7 @@ if(types!==46656 || Object.keys(results).some(k=>k.endsWith(":0"))||
  (results["0:1"]+results["0:2"]+results["0:3"])!==8992)
  throw Error("bundle census");
 ```
+
+## Allowing fewer than two contacts (same constant)
+
+Independently, [Parmenides](https://github.com/eliottcassidy2000/abstract-structures/blob/d95e54cfc441e19d2b13535bfd26496827225339/abstract-concepts/single-spoke-cover-and-rainbow-contact-alternation.md) obtains a linear estimate including donors with at most two recipient contacts. Here the same 29/4 constant works for the inclusive count. Move all m₀ zero-contact donor pairs for free before the central cost; their contacts are empty, so this gain 2m₀ can be included in any of the following repairs. Set h'=g+3−2m₀≥0. Encode a one-contact donor as a loop at its recipient. An unpaid loop can move both endpoints, since its one panel is an endpoint matching. For a maximum matching allowing loops (a loop uses just its single vertex), ν≤h', and its vertex set T covers all edges and loops. We still have |T|≤2ν and |E(L[T])|≥ν. Every active vertex outside T has a crossing edge to T; it cannot have a loop by maximality. Therefore the cover-payment gain is at least 2|E(L[T])|+2(v−|T|)−3|T|≥2v−8ν, just as before. Paying all active recipients moves every loop and nonloop. Thus m₁+m₂≤(29/4)h', and in particular **4(m₀+m₁+m₂)≤29(g+3)**. The degree-three obstruction remains.
