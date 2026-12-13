@@ -1,0 +1,13 @@
+# Fixed spectators remove the seven-sheet fundamental-group obstruction
+
+The [bare-core quotient computation](https://github.com/eliottcassidy2000/math/commit/9b5442a910a6845a85569ccfa3287456c120bdd0) finds seven simply connected transitive flags with cyclic quotient fundamental group C₇. The [first distinguishing-vertex board](https://github.com/eliottcassidy2000/abstract-structures/commit/374b55e9863d9c9ef90a846c544c2201402bfef8) instead has a simply connected flag and a fixed spectator. The fixed vertex is sufficient to explain the change in the quotient too, independently of the higher Betti numbers.
+
+Let K(T) be the transitive-subset flag complex of a tournament with a nontrivial order-seven rotation g. The geometric fixed set is exactly the flag complex on the fixed vertices. A fixed point has a unique supporting face with positive barycentric coordinates, and g must preserve it setwise. But any transitive tournament has a rigid linear order, so g fixes each member of that face. Conversely every point supported on fixed vertices is fixed. Because the group has prime order it acts freely everywhere else.
+
+If there is no fixed vertex and K(T) is simply connected, the quotient is a seven-sheet covering with universal cover K(T) and fundamental group C₇. If K(T) is simply connected and there *is* a fixed vertex v, its quotient is simply connected. To prove the latter without assuming it is a covering: take edge loops in the cellular quotient based at the image of v. Lift an edge, then lift the next by translating an edge representative so its initial vertex agrees with the chosen endpoint. Even a quotient edge whose two endpoints have the same orbit can be lifted this way. The resulting path closes since the preimage of v is a singleton. It is null-homotopic in K(T), so its projection is null in the quotient. The cellular quotient uses well-defined simplex orbits since every setwise face stabilizer acts pointwise.
+
+A complementary exact Euler relation requires no simple-connectivity hypothesis. On every face dimension, all nonfixed simplex orbits have seven faces, and fixed ones are precisely those in the fixed-vertex flag. Alternating the face counts gives
+```
+7 χ(K(T)/C₇) = χ(K(T)) + 6 χ(K(T)^C₇).
+```
+On the p=9,777,541 upper board the reported mod-two Betti ranks 1,0,8,2,1 give χ(K)=8 and the singleton fixed set has χ=1, so the quotient has χ=2 and trivial π₁. This is not loss of the seven in Hamilton counting: a full ordered Hamilton path cannot be fixed by any nonidentity relabeling even when a spectator is fixed. Thus the seven-fold path factor and the seven-sheet topology make distinct predictions at the same physical board.
