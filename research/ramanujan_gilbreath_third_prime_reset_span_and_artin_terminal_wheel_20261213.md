@@ -16,7 +16,7 @@ All raw offsets are even, so 2 does not veto. This is the same type of primitive
 
 ## First admissible spans, minimizers and obstructions
 
-The first two spans are C−2 and C+2 (excesses e=0,2). At k=2 these are the only possible packets. For k=3 or 4 the third span is C+10 (e=6), uniquely with suffix (4,6,3) in half-gap units. For every k≥5 the third span is **C+14** (e=8), with exactly two suffixes **(4,2,9)** and **(4,6,5)**.
+For k≥2 the first two spans are C−2 and C+2 (excesses e=0,2). At k=2 these are the only possible packets. For k=3 or 4 the third span is C+10 (e=6), uniquely with suffix (4,6,3) in half-gap units. For every k≥5 the third span is **C+14** (e=8), with exactly two suffixes **(4,2,9)** and **(4,6,5)**.
 
 For k≥5 the whole table through e=8 is as follows; all unspecified earlier entries remain dyadic. A dash denotes no wheel veto.
  
@@ -41,7 +41,8 @@ Wheel check: the fixed offsets through the start of the affected suffix, relativ
 
 - Q=8, raw gaps (8,12,6): primes 1523,1531,1543,1549 (span 26).
 - Q=16, raw gaps (16,8,12,6): primes 19777,19793,19801,19813,19819 (span 42).
-- Q=32, raw gaps (32,16,8,12,10): primes 3583871,3583903,3583919,3583927,3583939,3583949 (span 78). Its other tied pattern ends in raw gaps (4,18); no occurrence below 10 million was found. No third-span occurrence at caps 64 through 512 was found in that census.
+- Q=32, raw gaps (32,16,8,4,18): primes 11649731,11649763,11649779,11649787,11649791,11649809 (span 78), identified by [the parallel wider sieve](https://github.com/eliottcassidy2000/math/commit/1f14e05ad1058bea424d060689e4cf0ffd379481) and checked here by trial division at every integer in the interval.
+- Q=32, raw gaps (32,16,8,12,10): primes 3583871,3583903,3583919,3583927,3583939,3583949 (span 78). The (4,18) witness lies outside the 10-million census below. No third-span occurrence at caps 64 through 512 was found in that census.
 
 Independent precedent for using the same residue to avoid all odd primes: [Hardy's two prime spans](hardy_gilbreath_shortest_reset_prime_span_20261213.md). Contrast with the [uniform-driver clock](gilbreath_uniform_driver_reset_limit_and_sharp_tail_20261213.md): admissibility prices where a specific fast packet can occur; it does not predict a random driver time or a transport probability.
 
