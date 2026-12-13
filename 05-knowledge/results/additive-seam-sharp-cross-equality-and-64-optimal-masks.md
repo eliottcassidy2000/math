@@ -27,3 +27,11 @@ The 64-row optimum proof shows that a minimizer must have an optimal affine half
 For each mask there are exactly 2^(6+binom(6,2))=2^21 covector assignments on the named addresses, because the kernel of the comparison map consists exactly of the common covectors plus alternating forms. Thus the total is 2,925,527,040 assignments.
 
 The equality statement is distinct from a minimum proof in larger dimensions. Where an optimal rigid half is known to occur, it gives a precise rule for which half-profiles can coexist at the minimal crossing cost.
+
+## One more unconditional step: at least 916 errors on 128 rows
+
+The classification on 64 rows makes the conditional use of the optimal-half cross-cost available at 128. If even one 64-row half is optimal, the two internal costs and the sharp crossing lower bound total at least 224+224+64²/8=960. Otherwise every half costs at least 226 by even parity. This gives an improved input, H=226 rather than 224, for the [divisible-code recurrence](https://github.com/eliottcassidy2000/math/commit/539957d2a8d8d565c566bf8672338591bf9b9bc6).
+
+First 63M>=254·226 gives even M>=912. For M=912 and 914 the corresponding parity-corrected 32-divisible lengths are 26 or 42, and 89 or 105 respectively. All four are impossible: use the residual operation (puncture a word's support to halve divisibility), together with the average weight being half the nonzero-column length. Length 26 is too short, and 42 has maximum weight 32, leaving length 10 at divisor 16. Length 89 has maximum weight 64, leaving length 25 at divisor 16; that reduces to length 9 at divisor 8 and then length 1 at divisor 4. Length 105 has maximum weight either 96 (leaving length 9 at divisor 16) or 64 (leaving the already impossible length 41 at divisor 16). Thus the current unconditional 128-row interval is **916–960**.
+
+For example, applying the same numerical-semigroup recurrence from the new 916 input gives floors 3,688, 14,788, 59,216, 236,988, and 948,192 on 256, 512, 1024, 2048 and 4096 rows respectively. Affine restriction transfers the last to a uniform lower density of 948192/binom(4096,2), about 11.306%, in every larger rank. These are bounds, not attained masks. The frontier improvement comes from retaining the **optimal-half status**, not from changing the labels of a board.
