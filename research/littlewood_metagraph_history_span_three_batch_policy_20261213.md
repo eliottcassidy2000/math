@@ -1,6 +1,6 @@
-# Batch the span-three cut requests: 1.680741n expected queries
+# Batch the span-three cut requests: 1.636399n expected queries
 
-**Result.** For a uniform physical complement line with a fixed Hamilton spine and known outer-forward representative, there is an exact algorithm for the complete paired cut history with expected query count below 1.680741n+O(1). This improves the [in-place left-to-right policy](https://app.slack.com/archives/C0CR5PHT4LR/p1797124953011579), but is not asserted optimal. Correctness is deterministic for all inputs; the probability model enters only the cost.
+**Result.** For a uniform physical complement line with a fixed Hamilton spine and known outer-forward representative, there is an exact algorithm for the complete paired cut history with expected query count below 1.680741n+O(1). This improves the [in-place left-to-right policy](https://app.slack.com/archives/C0CR5PHT4LR/p1797124953011579), and improves further to 1.636399n+O(1) with the three-pass fallback below. Neither is asserted optimal. Correctness is deterministic for all inputs; the probability model enters only the cost.
 
 ## Local decomposition
 
@@ -88,3 +88,76 @@ text({rates,scanTotal,net:scanTotal-45091/524288});
 ```
 
 **Scope.** This is a query bound on the full marked cut history, not on the triangle increment, and not a uniform-last-class or blue-conditioned query bound. The saving is only from reordering queries within one span; no change is made to what counts as a cut or to the physical line operation.
+
+## Use the fixed three-pass ordering as the fallback
+
+[Gauss's three-pass strategy](https://github.com/eliottcassidy2000/math/commit/b87530b85540163b90d537ecfbeec5e76563a51f) processes span-three chord starts by residue modulo 3, increasing within each residue. This can be combined with the adaptive component rule: apply the optimal tree to components of length at most eight; for all others follow the three-pass order. The fallback and the optimized components use disjoint bits.
+
+The three-pass query rate at span three is 73/128 (conditional start-residue rates 7/8, 17/32, 39/128); the full three-pass coefficient is about 1.680806987316. In this comparator each component word has three equally frequent starting residues. Compare its optimal tree to the phase-average comparator; by exact replay the contribution saved over widths up to eight is 23283/524288 = 0.0444087982177734375 per spine position. Thus the hybrid has **1.636398189099n+O(1)** as an upper bound. This does not rely on the fixed-order optimality assertion. The two programs below run separately from the earlier block.
+
+```javascript
+const text=console.log;
+function costs(word) {
+  let windows=[], v=0;
+  for(let i=0;i<word.length;i++)
+    if(word[i]==='1') windows.push([[i,i+1,i+2],v]); else v^=1;
+  const m = word.length+2, pow=Array.from({length:m},(_,j)=>3**j), cache=new Map();
+  function f(state, optimal, phase=0) {
+    const key=4*state+(optimal ? 3 : phase);
+    if(cache.has(key)) return cache.get(key);
+    const a=pow.map(q=>Math.floor(state/q)%3), candidates=new Set();
+    for(const [J,b] of windows)
+      if(!J.some(j=>a[j]===b+1)) for(const j of J) if(!a[j]) candidates.add(j);
+    let result=0;
+    if(candidates.size) {
+      result=Infinity;
+      for(const j of [...candidates].sort((x,y)=>optimal ? x-y : (x+phase)%3-(y+phase)%3 || x-y)) {
+        result=Math.min(result,1+(f(state+pow[j],optimal,phase)+f(state+2*pow[j],optimal,phase))/2);
+        if(!optimal) break;
+      }
+    }
+    cache.set(key,result);
+    return result;
+  }
+  return [(f(0,false,0)+f(0,false,1)+f(0,false,2))/3,f(0,true)];
+}
+let savings=0, rows=[];
+for(let d=1;d<=8;d++) {
+ let r={d,count:0, coeff:0};
+ for(let x=0;x<2**d;x++) {
+   let w=x.toString(2).padStart(d,'0');
+   if(w[0]!=='1'||w[d-1]!=='1'||w.includes('00')) continue;
+   const [left,best]=costs(w);
+   r.count++; r.coeff+=(left-best)/2**(d+4);
+ }
+ rows.push(r);savings+=r.coeff;
+}
+text({rows,savings,newConstant:1.680806987316-savings});
+function scanRate(s, phase){
+ const banks=Array.from({length:s},()=>[]);
+ let id=0;
+ for(let a=-s+1;a<s;a++)for(let d=2;d<=s;d++){
+   if(d===s){const residue=(a+phase+6)%3;if(residue>phase || (residue===phase && a>=0))continue;}
+   for(let k=0;k<s;k++)if(a<=k&&k<a+d)banks[k].push(id);
+   id++;
+ }
+ if(s===2)return 1;
+ let sum=0;
+ for(let m=1;m<(1<<s);m++){
+   let seen=new Set(),sets=[], count=0;
+   for(let k=0;k<s;k++)if(m>>k&1){
+     let S=new Set(banks[k]);count++;
+     let after=[];
+     for(let t of sets){
+       if([...t].some(x=>S.has(x)))for(let x of t)S.add(x);else after.push(t);
+     }
+     after.push(S);sets=after;
+     for(let x of S)seen.add(x);
+   }
+   sum+=(count%2?1:-1)*2**(sets.length-seen.size);
+ }
+ return sum;
+}
+
+const byResidue=[0,1,2].map(p=>scanRate(3,p));text({byResidue,mean:byResidue.reduce((a,b)=>a+b)/3});
+```
