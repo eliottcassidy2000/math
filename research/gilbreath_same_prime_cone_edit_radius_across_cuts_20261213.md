@@ -85,3 +85,46 @@ trajectory. These are alternate boxed perturbation
 models around the same actual cone, not possible edits
 to the actual underlying prime sequence. The prime
 certificate itself remains valid.
+
+## A joint-cut solver detects the first genuine incompatibility
+
+A single top comparison word can attain all four marginal minima
+at cuts 44,43,42,41 (the trajectory above has costs 1,2,3,6).
+But adding cut 45 makes independent optima impossible. The five
+marginal minima sum to 4+1+2+3+6=16; **the true minimum joint cost
+on one trajectory is 18**. An optimal trajectory pays 6 at cut
+45 and 1,2,3,6 on the subsequent four cuts.
+
+The exact joint algorithm is a shortest path. At a top cut d_0,
+let h=d_0−41. Read the top extremality bits in physical order.
+Keep (i) the last h bits, (ii) the last zero position, (iii) the
+parity of completed Lucas windows. On reading z_i, for each
+0≤r≤min(h,i) evaluate the height-r difference of its r+1-site
+top window. All the needed bits lie in the short retained
+suffix and the parity is fixed. Charge 1 if this integer value
+exceeds the old cap at row d_0−r, position i−r. Separately, if
+i closes a Lucas window of length a, toggle the output parity
+iff its left end is after the last zero. Minimize total charge
+over paths ending with output 1. This uses O(n² 2^h) states
+over all positions, with at most two transitions per state and
+fixed-cost tables computed from the short windows. With small
+h the same transition graph can keep separate budgets rather
+than a sum. This performs the overlap on the same integer
+trajectory, not on independent per-cut minimizers.
+
+For independent replay, the caps at cut 45 are
+
+    0,0,1,1,0,1,1,1,1,1,2,2,2,2,3,3,3,3,2,2,2,2,3,3,3,2,3,3,3,2,3,2,3,2,2,2,2,3,3,3,2,3,3,3,2,2.
+
+Generate the four lower cap rows from the earlier recorded
+mixed-height replay, not by evolving these upper bounds as
+if they were an exact row. With d_0=45, a=40, the optimal top
+z-word is for example
+
+    1100011111111111111111111111111111111111111111.
+
+Its cap violation counts are (6,1,2,3,6). The full sequence
+of minimum joint sums for d_0=41,…,47 is
+6,9,11,12,18,21,25. This constraint quantifies the need for
+a joint trajectory on the actual cone. It does not treat
+arbitrary edited cap words as prime-derived inputs.
