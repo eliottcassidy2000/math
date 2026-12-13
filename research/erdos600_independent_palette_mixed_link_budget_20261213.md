@@ -70,3 +70,17 @@ In particular for B={y : d_I(y)d_A(y)>0},
 Small palette size alone does not bound this ambient sum. The proof
 gives a concrete condition on the outside support that was absent
 from the bare induced-matching decomposition. It does not settle #600.
+
+## A Hall budget keeps the foreign marks distinct
+
+For any collection S of donor pairs at one tip, pay all the recipient
+pairs N(S) touched by its cross contacts and then move every pair of S.
+The same argument yields 2|S|≤L+3|N(S)|. Equivalently, give every donor
+two labeled slots and every recipient three. All but at most L donor
+slots can be matched to distinct recipient slots along actual contacts.
+To check the equivalence, the biggest Hall deficit for a set of slots
+with supported donor set S is attained by taking both slots for every
+donor in S; it is then 2|S|−3|N(S)|. This proves a marked capacity
+allocation rather than only a multiplicity total. In particular a
+tip of degree d meets at least (d−L)/3 distinct root pairs. These
+recipient pairs really are outside the original witness palette.
