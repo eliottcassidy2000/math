@@ -1,0 +1,19 @@
+# Implicit Hall witnesses on tree decompositions
+
+The [unit-price subtree lemma](https://github.com/eliottcassidy2000/abstract-structures/commit/edafddb65a9a00d6233ec86668851219d131cbc9) handles an actual tree of candidate sites; the [cyclic and holey-menu analysis](https://github.com/eliottcassidy2000/math/commit/67fc3ad0e9ccbdfc1e03554a374e4398bb12e32e) handles an odd clock and separates weighted stars. Here the host is any finite graph G, the singleton menus are connected subgraphs of G, private capacities are nonnegative integers, and public broadcasts are unit price. Call a site set overloaded if it contains more entire request menus than its total capacity. Let tau be the minimum broadcasts and nu the largest number of vertex-disjoint overloaded connected sets.
+
+**A supplied tree decomposition of width w gives an implicit polynomial certificate of**
+```
+nu <= tau <= (w+1) nu.
+```
+More precisely the algorithm produces k disjoint overload witnesses and at most (w+1)k public sites. It never enumerates the family of overloaded sets. This adapts the familiar [tree-decomposition footprint argument for connected subgraphs](https://dmtcs.episciences.org/articles/9280/download) to the implicit Hall family.
+
+Root the bag tree. For a connected set S, its footprint is the union of all bags meeting S, viewed as a connected subtree of the bag tree. Indeed the bag occurrences of each vertex are connected and each edge of a spanning tree of G[S] joins two vertex occurrence subtrees having a bag in common. The top of a footprint is its shallowest node. Greedily choose an unhit connected overload with deepest footprint top t. Publish all vertices of bag t. This kills not just that witness but every current witness whose footprint intersects it: if two subtrees intersect, their tops are both ancestors of a common bag, and the lower top lies on both subtrees. Thus each future selected footprint is disjoint from the chosen footprints; the underlying vertex witnesses must also be disjoint. Per round at most w+1 vertices are published.
+
+**Finding the deepest top without listing witnesses.** For each bag t form the region of vertices all of whose occurrences lie in the rooted descendant subtree at t, excluding already public vertices. Keep every request whose whole menu lies in this region, and test the capacitated matching against these vertices. A failing Hall test supplies an overloaded subset of the region. Because every menu is connected, some connected component of that subset is overloaded: all requests contained in the subset lie entirely in one component. Choose the deepest bag with such a failure. The footprint of a returned connected witness has top exactly t, since if its top were deeper the Hall test there would already have failed. If all tests pass, no overload remains. Matching then gives an actual private assignment. All searches are ordinary polynomial-time network-flow tests on explicit menus.
+
+**An additive alternative for few cycle-breaking sites.** Given a set F of f vertices whose removal makes G a forest, publish F and apply the exact unit-price subtree algorithm to the remaining graph, discarding requests already served by F. The residual overload witnesses also overload the original instance, so
+```
+nu <= tau <= nu+f.
+```
+This recovers the at-most-one gap for a circle and extends it to a bouquet of arbitrarily many cycles all through one port. Taking the smaller produced broadcast of the bag and feedback methods is legitimate. The result is a certified bound, not an exact optimization for every graph. Width alone would not rescue arbitrary unequal prices: the weighted star construction can in fact encode any hitting-set system, by putting each requested leaf set together with the center and repeating that menu one more time than its total private capacity. Price the center above the sum of leaf costs, and an optimum is precisely a weighted hitting set on the leaves.
