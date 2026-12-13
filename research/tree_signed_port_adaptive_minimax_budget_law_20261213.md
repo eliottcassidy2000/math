@@ -47,3 +47,40 @@ $$
  \le \exp\{-(\sum_i u_i-G)_+^2/r\}.
 $$
 At total budget \(3r/4-C_p\sqrt r\), at least \(r/4+C_p\sqrt r\) names must remain unsigned. Uniform Chebyshev control on \(G\), then the conditional exponential bound, makes the success probability smaller than \(p\) for sufficiently large \(C_p\). By the uniform hidden-order lower bound this is true in the minimax model. The two-batch result is strictly between the single-batch coefficient 1 and the fully adaptive coefficient \(2/3\).
+
+
+## Four rounds: a certified budget below 68.173 percent
+
+An exact finite recursion covers any prescribed number of marking batches for the **expected** number of names that can be spared while guaranteeing reconstruction. Let \(V_t(r)\) be this optimum in one length-\(r\) gap, with \(t\) batches left. Then \(V_1(r)=\mathbf1_{r>0}\) and \(V_t(0)=0\). With \(k\ge1\) marks in the next batch, the other \(r-k\) slots are a uniform weak composition into \(k+1\) gaps. Independence of the remaining within-gap orders gives
+$$
+ V_t(r)=\max\left\{V_{t-1}(r),\
+ \max_{1\le k\le r}\frac{k+1}{\binom rk}
+ \sum_{h=0}^{r-k}\binom{r-h-1}{k-1}V_{t-1}(h)\right\}.
+$$
+The first term skips this batch. A gap realizes the maximizing \(k\) by selecting uniformly among its unresolved names. For the upper bound on saved names in expectation, condition on the revealed partition and apply the remaining-batch optimum in each gap. Other gaps provide no information about its order. Equivalently, put the uniform hidden-order prior on each gap to get the minimax lower bound on marks.
+
+For four batches initially leave fraction \(q=1511/2000\), with a uniformly chosen first batch on the full chain. In each resulting gap of length at most 60, apply the certified three-batch policy from the recurrence. In longer gaps mark every name. The density of gaps of length \(h\) tends in probability to \((1-q)^2q^h\), for each fixed \(h\). To prove this, count the patterns “mark, \(h\) blanks, mark” in a uniformly chosen fixed-size binary word. An individual pattern has the stated limiting probability; the covariance of two disjoint bounded patterns is \(O_h(1/r)\) by sampling without replacement, and only \(O_h(r)\) pairs overlap. Endpoint patterns affect the count by at most two. Conditional on first-batch observations, the policies use independent random choices in the bounded gaps, so their extra variance in the total number spared is \(O(r)\). The resulting spared density is at least \(0.318274\) with probability tending to one. Thus an exact four-batch protocol fits **\(0.681726\,r\) marks** with probability tending to one, up to integer rounding. This is an upper bound, not a claim of a sharp fixed-confidence four-batch threshold.
+
+The certificate floors every recursion value downward at precision \(10^{-9}\) and checks the final inequality by integers. The positive term \(V_{t-1}(r)\) can be included when the maximizing action skips a batch.
+
+```js
+const bin=(n,k)=>{if(k<0||k>n)return 0n;let x=1n;
+ for(let i=1;i<=k;i++)x=x*BigInt(n-i+1)/BigInt(i); return x;};
+const B=10n**9n,H=60;
+let V=Array.from({length:H+1},(_,i)=>i?B:0n);
+for(let t=2;t<=3;t++){
+ const U=V.slice();
+ for(let r=1;r<=H;r++)for(let k=1;k<=r;k++){
+  let a=0n;
+  for(let h=0;h<=r-k;h++)a+=bin(r-h-1,k-1)*V[h];
+  a=a*BigInt(k+1)/bin(r,k); if(a>U[r])U[r]=a;
+ }
+ V=U;
+}
+const A=1511n,C=2000n;
+let Z=0n;
+for(let h=1;h<=H;h++)Z+=V[h]*A**BigInt(h)*C**BigInt(H-h);
+Z*=(C-A)**2n;
+if(Z*10n**6n<=318274n*B*C**BigInt(H+2))throw Error("insufficient saving");
+
+```
