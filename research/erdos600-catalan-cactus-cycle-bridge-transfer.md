@@ -2,7 +2,7 @@
 
 The [forest residue shortest path](https://github.com/eliottcassidy2000/abstract-structures/blob/bea2567389e54694adc50c5adcb4910f1ec457a1/abstract-concepts/catalan-actual-edge-loss-bridge-transfer.md) prices actual edge loss rather than the number of marked charts. The same method extends to **every bipartite cactus**, allowing loss on the cycle edges themselves. An **odd unicyclic** shore has a simpler one-register formula: its chart labels are all independent, even on the cycle. The difference comes from closing the alternating sign around the loop. Results are in the shared-width chart model with given local loss table, not unrestricted Erdős #600.
 
-Let p=2k+1 be the odd Catalan modulus. Assume the local loss ℓ(t) on a chart labelled t is nonnegative, subadditive on Z/p and ℓ(0)=0. For vertex residues r_v, the chart label of uv is t_uv=r_u+r_v and the mass is W=sum r_v mod p. All statements also apply with separate subadditive tables per edge. They concern the eventual chart regime in which residue assignments lift to actual widths.
+Let p=2k+1 be the odd Catalan modulus. Assume the local loss ℓ(t) on a chart labelled t is nonnegative, subadditive on Z/p and ℓ(0)=0. For vertex residues r_v, the chart label of uv is t_uv=r_u+r_v and the mass is W=sum r_v mod p. The transfer formulas allow separate subadditive tables per edge; the worked loss values below use a common table. They concern the eventual chart regime in which residue assignments lift to actual widths.
 
 ## Bipartite cactus: each cycle has a mass register and one closure register
 
@@ -31,3 +31,25 @@ Thus the forest's one-residue shortest-path algorithm applies to **all** edges, 
 For a tangible non-bare example, attach one leaf to a vertex of C₅. Root there and take the chord incident with that root. The signed charge of the whole graph is zero, so the chord has coefficient zero. With the remaining cycle traversed away from the root and the leaf edge last, the other coefficients are 0,1,0,1,1. All relevant moves then have coefficient 1, and one paid chart achieves minimum ℓ(W) by subadditivity, rather than ℓ(2W) on the bare cycle. The pendant attachment changes actual global residue transport even though the original odd cycle is still present.
 
 This is the cycle-closure analogue of the [mixed wheel boundary graphs](https://github.com/eliottcassidy2000/abstract-structures/blob/77fdf573b72229979445324dd2251979e63f4268/abstract-concepts/window-boundary-graphs-mixed-moduli-periods.md): whether a cycle supplies an extra constraint or recovers a hidden register depends on its marked return, not just its presence. General nonbipartite blocks with several cycles need not separate in this way.
+
+## Small checks
+
+With the directed subadditive test table ℓ(t) equal to the least nonnegative representative of t, brute force gives the asserted odd-cycle and leaf sequences. Two squares joined by a bridge give 2ℓ(W) at modulus 3, agreeing with the balanced bipartite double-cover formula. This check does not assert that the directed test table is the realized Catalan table.
+
+```js
+function brute(n,E,p){
+ const H=Array(p).fill(Infinity),a=[];
+ function go(){
+  if(a.length<n){for(let x=0;x<p;x++){a.push(x);go();a.pop();}return;}
+  const s=a.reduce((x,y)=>x+y,0)%p;
+  const fee=E.reduce((x,[u,v])=>x+(a[u]+a[v])%p,0);
+  H[s]=Math.min(H[s],fee);
+ }
+ go();return H.join();
+}
+const C5=[[0,1],[1,2],[2,3],[3,4],[4,0]];
+if(brute(5,C5,5)!=="0,2,4,1,3"||brute(6,[...C5,[0,5]],5)!=="0,1,2,3,4")
+ throw Error("odd closure control");
+const two=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,5]];
+if(brute(8,two,3)!=="0,2,4")throw Error("bipartite cactus control");
+```
