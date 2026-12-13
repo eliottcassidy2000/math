@@ -24,6 +24,12 @@ Lift uv by joining sheet x over u to sheet x+δ(uv) over v, and take the out-bit
 
 On the sphere every mod-two graph cycle is a sum of face boundaries. Therefore voltage zero on faces implies that δ is a coboundary. Take one consistent choice of sheet at each vertex and obtain the desired orientation on G itself.
 
+## Ordinary orientations on higher-genus surfaces: the exact extra test
+
+The more general [corner-code description](https://github.com/eliottcassidy2000/math/commit/1846ccb57c41e576b92f171422fbcf928a8a7fec) accounts for arbitrary links and deck-reversing covers. For the surface case there is a concrete additional readout for ordinary, rather than lifted, orientation. Given a T-join D admitting an injective incidence assignment to faces, let h(D) be the F₂ cohomology class of the voltage δ. The choice of each initial link bit changes δ by a vertex coboundary. Moreover **h(D) does not depend on the incidence assignment**: moving the assignment of an edge uv from one incident face to the other toggles exactly the two corresponding corner parities at u and v. This change is implemented by flipping the bit at uv in each of its two endpoint links. Those two flips cancel in δ(uv) and change no other edge voltage. The same linear cancellation holds for simultaneous moves of multiple edges, whether or not each intermediate assignment is injective.
+
+Consequently, for ordinary orientations on any of the surfaces in this note, the minimum count of transitive faces is the minimum |D| subject to the T-join condition, injective incidence assignment, and **h(D)=0**. Sufficiency follows by choosing a consistent sheet. For necessity take the defect-edge multiset of an ordinary orientation, whose initial voltage is zero. If the same edge is used twice, by its two incident faces, remove both uses. The bit-flip argument just given toggles the affected corner parities at both ends without changing the voltage. The surviving edge set gives a valid injective assignment. This does not assert that every surface has a minimum-weight T-join with trivial h, or that the constrained optimization has the same algorithmic complexity as a minimum T-join.
+
 ## Exact examples
 
 - The suspension of an odd cycle of length l≥5 (two nonadjacent apices) has just two odd-degree vertices, the apices, at distance two. Thus two out of 2l faces must be transitive; this recovers the bank fraction (l−1)/l.
