@@ -1,10 +1,10 @@
 # A203069 after a growing small-prime wheel: exact ambiguity and its size
 
-**Result.** Give a decoder the entire A203069 permutation and the rule that an odd sum with a proper prime divisor at most (z) is composite. Do not give it any other arithmetic facts. The exact number of free bits below (X), in the resulting abstract oracle reconstruction problem, is
+**Result.** Give a decoder the entire A203069 permutation and the rule that an odd sum with a proper prime divisor at most z is composite. Do not give it any other arithmetic facts. The exact number of free bits below X, in the resulting abstract oracle reconstruction problem, is
 ```
 U_z(X) = #{odd s in [3,X] never tested : s has no proper prime divisor <= z}.
 ```
-For fixed (z\ge3), this is asymptotic to `pi(X) * product_{5<=q<=z, q prime} (1-1/(q-1))`. For **any** growing (z\to\infty) with `log z = o(log X)`, it is asymptotic to
+For fixed (z ≥ 3), this is asymptotic to `pi(X) * product_{5<=q<=z, q prime} (1-1/(q-1))`. For **any** growing (z → ∞) with `log z = o(log X)`, it is asymptotic to
 ```
 4 exp(-gamma) C_2 X/(log X log z),
 C_2 = product_{q>2, q prime} (1-1/(q-1)^2).
@@ -24,11 +24,11 @@ Let `P(z)=product_{5<=q<=z, q prime} q`. We can therefore write
 U_z(X) = #{p <= X : p prime, gcd(p+6,P(z))=1}
          + O(X/log^2 X + pi(z)).
 ```
-Primes 2 and 3 and moving the endpoint by 6 cost at most a constant; the `pi(z)` correction allows (p+6) itself to be a sieving prime, not a proper divisor. For a fixed wheel, the prime number theorem in reduced progressions and CRT give the first assertion: each prime (q\ge5) rules out one of its (q-1) reduced classes.
+Primes 2 and 3 and moving the endpoint by 6 cost at most a constant; the `pi(z)` correction allows (p+6) itself to be a sieving prime, not a proper divisor. For a fixed wheel, the prime number theorem in reduced progressions and CRT give the first assertion: each prime (q ≥ 5) rules out one of its (q-1) reduced classes.
 
 ## Growing wheel
 
-For squarefree (d\mid P(z)), the shifted-prime sequence has local density (g(d)=1/\varphi(d)) since it samples the reduced class (-6\bmod d); its total is `pi(X)`. The sieve has dimension one: the Euler factors are compared with ((1-1/q)) by the absolutely convergent factors `1-1/(q-1)^2`. Put (D=X^{1/3}). [Bombieri–Vinogradov](https://doi.org/10.1112/S0025579300005313) bounds the sum of the absolute progression remainders up to (D) by `O_A(X/log^A X)` for any fixed (A). The [fundamental lemma of the sieve (Fouvry–Iwaniec, p. 139)](https://people.math.ethz.ch/~kowalski/fouvry-iwaniec-on-a-theorem.pdf#page=5) now sandwiches the count between two expressions with common main term `pi(X) * V(z) * (1+o(1))`, with `V(z)=product_{5<=q<=z}(1-g(q))`. Here the fundamental-lemma parameter `log D/log z` tends to infinity. Mertens' product theorem gives `V(z) ~ 4 exp(-gamma) C_2/log z`: deleting 2 and 3 from Mertens' product multiplies it by 3, and deleting 3 from the twin-prime product multiplies that product by 4/3. The cluster error is relative `O(log z/log X)=o(1)`, and `pi(z)\le z=X^o(1)` is negligible. Finally, a missed actual prime outside the cluster exception would have to be (p+6) with (p) prime. This is already (O(X/\log^2 X)) by the same upper-bound sieve. Thus the real hidden prime count is lower order than the growing-wheel ambiguity count; no Hardy–Littlewood lower bound is assumed.
+For squarefree (d | P(z)), the shifted-prime sequence has local density (g(d)=1/φ(d)) since it samples the reduced class (-6 mod d); its total is `pi(X)`. The sieve has dimension one: the Euler factors are compared with (1−1/q) by the absolutely convergent factors `1-1/(q-1)^2`. Put (D=X^{1/3}). [Bombieri–Vinogradov](https://doi.org/10.1112/S0025579300005313) bounds the sum of the absolute progression remainders up to (D) by `O_A(X/log^A X)` for any fixed (A). The [fundamental lemma of the sieve (Fouvry–Iwaniec, p. 139)](https://people.math.ethz.ch/~kowalski/fouvry-iwaniec-on-a-theorem.pdf#page=5) now sandwiches the count between two expressions with common main term `pi(X) * V(z) * (1+o(1))`, with `V(z)=product_{5<=q<=z}(1-g(q))`. Here the fundamental-lemma parameter `log D/log z` tends to infinity. Mertens' product theorem gives `V(z) ~ 4 exp(-gamma) C_2/log z`: deleting 2 and 3 from Mertens' product multiplies it by 3, and deleting 3 from the twin-prime product multiplies that product by 4/3. The cluster error is relative `O(log z/log X)=o(1)`, and `pi(z) ≤ z=X^o(1)` is negligible. Finally, a missed actual prime outside the cluster exception would have to be (p+6) with (p) prime. This is already (O(X/log^2 X)) by the same upper-bound sieve. Thus the real hidden prime count is lower order than the growing-wheel ambiguity count; no Hardy–Littlewood lower bound is assumed.
 
 The separation is useful for the matrix dictionary: A203069 loses coordinates *before* taking the observation, and its inverse fibre is a coordinate cube. Rectangle parity in the seam instead observes only a linear combination, so its lost coordinates may be correlated. Counting parity cancellations cannot in general be replaced by counting unread coordinates.
 
@@ -42,4 +42,4 @@ Wheel ceiling | unread, allowed | shifted primes, allowed | unread actual primes
 97 | 17939 | 25075 | 11644 | 7396
 997 | 11644 | 16386 | 11644 | 4918
 
-Replay: sieve primality, maintain one least-unused pointer for each parity, and tag each queried sum up to step `floor((X+17)/2)`; later steps cannot query (s\le X) by the width certificate. Mark (s) disallowed in the wheel by striking multiples (2q,3q,\ldots) of each odd prime (q\le z), not (q) itself. The final line deliberately lies near (\sqrt X), outside the growing-wheel asymptotic's scope; there every composite below (X) has a proper divisor at most 997 (the next prime exceeds (\sqrt X)).
+Replay: sieve primality, maintain one least-unused pointer for each parity, and tag each queried sum up to step `floor((X+17)/2)`; later steps cannot query (s ≤ X) by the width certificate. Mark (s) disallowed in the wheel by striking multiples (2q,3q,…) of each odd prime (q ≤ z), not (q) itself. The final line deliberately lies near (√X), outside the growing-wheel asymptotic's scope; there every composite below X has a proper divisor at most 997 (the next prime exceeds (√X)).
