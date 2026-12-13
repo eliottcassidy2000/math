@@ -62,3 +62,17 @@ for(const p of [0.02,.17,.292,.293,.4,.5,.707,.708,.9,.98]){
     throw Error("circle optimization");
 }
 ```
+
+## Unused marks can move the maximizer back to phase zero
+
+Keep b disjoint pair products but add c exchangeable unused marks to the shell weight. At fair bias each unused mark multiplies the signed polynomial by (1+z)/2. Hence, writing ρ=c/b and u=cos(arg z), the per-pair exponential lower and upper envelopes are governed by
+```
+M(ρ) = max over -1≤u≤1 of sqrt( (2−u²)/4 · ((1+u)/2)^ρ ).
+```
+The lower bound is M(ρ)^b, and the upper differs by at most the factor sqrt(2b+c+1); for c/b tending to a finite limit this gives the exact exponential base. For ρ=0 the maximizer is u=0. For 0<ρ<4 there is one interior maximizer,
+```
+(ρ+2)u²+2u−2ρ=0,     0<u<1.
+```
+For ρ≥4 the maximizer is u=1 and the base is exactly 1/2. To see this, differentiate the log of the squared expression: its derivative is −2u/(2−u²)+ρ/(1+u), strictly decreasing on (−1,1), with endpoint value −2+ρ/2 at u=1. Thus unused coordinates are not a neutral mark: conditioning on total weight including them can strictly improve rejection, and at density four per tile the unsigned phase is again sufficient to read the exponent.
+
+This has literal Lucas examples at different densities: take m=d(b−1), a=2, with d≥2 and b powers of two. The starts are 0,d,…,(b−1)d and the count of unused sites is (d−2)(b−1). Thus d=2 has the ±i phase, d=4 a genuinely interior shifted phase, and d=8 phase zero in the limit. This does not assert an efficient small-swap realization of the optimal layer pairing.
