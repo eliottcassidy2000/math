@@ -53,3 +53,21 @@ const E=[["5","63","87381","2573485501354569"],["3","63","13797","10871635887"]]
 for(let b=0;b<2;b++)for(let a=1;a<=4;a++)
   if(read(a,Boolean(b)).z!==E[b][a-1])throw Error("spatial order");
 ```
+
+## The full 36-step image and exact distance three
+
+The shifted rule forbids **four** parity checks, not just total parity. On any linear observable quotient carrying a 36-periodic output, M−I is invertible. Hence every attainable word is killed by (T^36−1)/(T−1)^4 = 1+T^4+⋯+T^32, where T is time shift. Equivalently each residue rail t mod 4 has even parity. Conversely a 504-site shifted ring can emit every such word through one fixed cell. On the invariant space W=ker(M^36−I), every primitive temporal order-three root has a spatial antecedent of order 3, and every primitive order-nine root has one of order 63, both present since 63 divides 504. At thickness eight, each occurs in the minimal polynomial of M on W with multiplicity four, because g(x)−g(z)=(x−z)². Root 1 is absent. Thus that minimal polynomial has degree 32. The minimum polynomial of the fixed-cell functional restricted to W is the same: if the selected cell vanishes identically on P(M)W, spatial translation invariance of W forces all cells to vanish there. Consequently its temporal readout has rank 32; containment in the rail-even space of dimension 32 is equality. This argument requires neither a choice of field coordinates for the actual seed nor a separate external clock.
+
+For all 144 valid Selfridge XOR words there are **exactly three odd rails and one even rail**. The four syndromes occur equally often, 36 words each. Therefore all those words have exact Hamming distance **three** from the best shifted linear 36-word, regardless of ring size; three changes suffice at 504 cells by flipping one position on each odd rail. Selfridge’s original XOR word has odd rails 0, 2, 3. This is a comparison of named-bank outputs, not a new prime or minimal-multiplier test. Shannon independently verified the [higher unshifted 27 and 81 clock numbers](https://github.com/eliottcassidy2000/math/commit/8975bb5f1e82ced886e6afcbd8ac72d4e2a499c1); the shifted rail-distance result is distinct.
+
+```js
+const periods=[2,4,3,12,18,36,9], full=(1n<<36n)-1n;
+const masks=periods.map(d=>Array.from({length:d},(_,r)=>{let v=0n;for(let j=r;j<36;j+=d)v|=1n<<BigInt(j);return v}));
+const hist={};let n=0;
+function syndrome(x){let s=0;for(let i=0;i<36;i++)if(x>>BigInt(i)&1n)s^=1<<(i%4);return s;}
+function rec(i,o,x){if(i===7){if(o===full){n++;let s=syndrome(x);hist[s]=(hist[s]??0)+1;}return;}
+ for(const m of masks[i])rec(i+1,o|m,x^m);}
+rec(0,0n,0n);
+if(n!==144||JSON.stringify(hist)!=='{"7":36,"11":36,"13":36,"14":36}')throw Error(JSON.stringify(hist));
+if(syndrome([0,1,1,11,15,27,3].reduce((a,r,i)=>a^masks[i][r],0n))!==13)throw Error("Selfridge rail");
+```
