@@ -22,15 +22,34 @@ Each term is at most the reciprocal of the next prime strictly greater than B, g
 | ---: | ---: | ---: | ---: |
 | 21,181 | 620 | 1,000,000 | 1,000,003 |
 | 22,699 | 190 | 1,000,000 | 1,000,003 |
-| 24,737 | 751 | 457,278 | 457,279 |
+| 24,737 | 991 | 1,000,000 | 1,000,003 |
 | 55,459 | 130 | 1,000,000 | 1,000,003 |
 | 67,607 | 531 | 1,000,000 | 1,000,003 |
 
-For the particular exponent 751 at k=24,737, the first failing cutoff is B=457,279, with gcd 89,361,462,181. The four million-cutoff bounds do not claim first-failure cutoffs. Changing the witness exponent can improve the bounds.
+The million-cutoff bounds do not claim first-failure cutoffs. None of these witnesses eliminates a candidate: each is composite, as shown by its failing base-2 Fermat test.
 
 As a smaller check on [Deloin's published proposed nine-prime bank for 22,699](https://www.scienpress.com/uploadfiles/RS_numbers%20-%20English_v01.pdf), the actual order modulo 53 is 52, not 72. Its full bank {3,5,7,11,13,17,19,53,73} leaves 48 uncovered residues modulo 4,680, the first being 190. This invalidates that covering argument, not the candidate itself. For comparison, [Filaseta–Finch–Kozek, p.2](https://people.math.sc.edu/filaseta/papers/SierpinskiEtCoPap5.pdf) gives Selfridge's successful classes for 78,557; the replay shows that they cover 23 residues once and 13 twice modulo 36, and all their prime divisors are proper for n≥1.
 
 The [A203069 inherited-divisor clock](https://github.com/eliottcassidy2000/math/commit/75fae5317ffc247afb0e7bda8c2eff38a14c69f3) is the literal bridge: LCMs synchronize orders, but here separating orders into smooth and rough parts exposes the limiting coverage. It does not transfer primality or minimality. The next useful test is either a genuine prime witness for one of the five or a proof excluding all finite covering orders for a candidate; even the latter would not alone prove minimality.
+
+## A large prime is mandatory as well
+
+Suppose all cover primes p were at most X=2^28. The total covering capacity on the same progression is bounded above by summing 1/ℓ over pairs of primes (ℓ,p) with ℓ>1,000,000, p≤X and ℓ|(p−1). Counting every qualifying pair is harmless overcounting: each eligible covering prime has at least one such ℓ, and its capacity is at most 1/ℓ for each of them. Enumerating p=2jℓ+1 gives exactly 3,600,235 such pairs. Rounding every 10⁹/ℓ upward gives the integer sum 935,191,038 < 10⁹. Thus no finite cover of any of the five candidates can use only primes at most 268,435,456.
+
+```js
+const X=2**28,B=1000000,C=new Uint8Array((X>>>4)+1);
+const dead=x=>{const i=x>>>1;return C[i>>>3]>>(i&7)&1;};
+function kill(x){const i=x>>>1;C[i>>>3]|=1<<(i&7);}
+kill(1);
+for(let p=3;p*p<=X;p+=2)if(!dead(p))for(let v=p*p;v<=X;v+=2*p)kill(v);
+let S=0,T=0;
+for(let ell=B+1;ell<=X/2;ell+=2)if(!dead(ell)){
+ const w=Math.floor((10**9+ell-1)/ell);
+ for(let p=2*ell+1;p<=X;p+=2*ell)if(!dead(p)){S+=w;T++;}
+}
+if(S!==935191038||T!==3600235||S>=10**9)throw Error("large-prime bound");
+console.log({X,S,T});
+```
 
 ## Replay
 
@@ -44,8 +63,8 @@ function test(k,n,checkpoints){
  const N=(BigInt(k)<<BigInt(n))+1n, P=primeList(Math.max(...checkpoints));let x=2n,j=0;
  return checkpoints.map(B=>{while(j<P.length&&P[j]<=BigInt(B)&&P[j]<N){const q=P[j++];let b=q;while(b*q<N)b*=q;x=pow(x,b,N);}return String(gcd(x-1n,N));});
 }
-const rows=[[21181,620,1000000],[22699,190,1000000],[24737,751,457278,457279],[55459,130,1000000],[67607,531,1000000]];
-for(const [k,n,...B] of rows){const val=test(k,n,[10000,...B]);if(val[0]!=='1'||val[1]!=='1'||(k===24737&&val[2]!=='89361462181'))throw Error('gcd checkpoint');console.log({k,n,B,val});}
+const rows=[[21181,620,1000000],[22699,190,1000000],[24737,991,1000000],[55459,130,1000000],[67607,531,1000000]];
+for(const [k,n,...B] of rows){const val=test(k,n,[10000,...B]);const N=(BigInt(k)<<BigInt(n))+1n;if(val[0]!=='1'||val[1]!=='1'||pow(2n,N-1n,N)===1n)throw Error('certificate checkpoint');console.log({k,n,B,val});}
 const bank=[3,5,7,11,13,17,19,53,73].map(BigInt);
 const uncovered=[];
 for(let n=0;n<4680;n++)if(bank.every(p=>(22699n*pow(2n,BigInt(n),p)+1n)%p!==0n))uncovered.push(n);
