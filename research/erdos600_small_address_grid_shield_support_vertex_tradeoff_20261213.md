@@ -28,3 +28,17 @@ It follows that the number of singly adjacent support vertices is at least this 
 - If instead total exterior size is O(hb) and the address ratios stay bounded, then total active count is Ω(hb). More precisely `|A| ≥ 1 + hb(N_rδ_r+N_cδ_c)/N − |S|/N`. At nearly minimum address budgets this forces `|A| ≥ (1/2−o(1))hb` even though the two designated address pools have only logarithmic size. Cheap support therefore requires a macroscopic separate pool of exterior vertices seeing several grid sites; it cannot be explained by clever reuse within the small list of addresses.
 
 For a control, an independent star has no active-to-active support edges and pays one singly adjacent satellite per membership, giving equality in the first ledger. Helpers that see several grid tips belong to the active set and are charged there, not mistaken for private satellites. This is an exterior resource theorem, not an insertion or deletion scheme for an arbitrary bounded-gap Erdős #600 host.
+
+## Sharper bound: a helper cannot reuse the address of any tip it sees
+
+For a grid tip u, let V_u be its actual neighbor set in B. For any exterior helper y∉B touching u the edge yu has exactly one page, so
+`|N(y) ∩ V_u| ≤ 1.`
+If y supports even one counted incidence of a tip with |V_u|≥w, it therefore has at most N−w+1 neighbors in B. An active helper outside B can contribute at most that many charges, one per edge to B; a singly adjacent helper still contributes only one. Count only incidences at grid tips with at least w address neighbors, writing I_w for that total. Then
+```
+I_w ≤ N(N−1) + (N−w+1)|A\B| + |S|.
+```
+This improves the former |B|-per-helper ceiling and does not assume the address words have constant weight.
+
+At nearly minimum address budgets (N_r/log₂ h→1 and N_c/log₂ b→1), all but o(hb) tips have both row and column address sizes at least (1/2−o(1)) times the corresponding pool size. Indeed within each column the row-side words are distinct; fewer than 2^(N_r H₂(1/2−ε)) lie below (1/2−ε)N_r, an o(h) fraction for fixed ε>0. The column-side proof is symmetric and a diagonal choice lets ε tend to zero. Take w=(1/2−o(1))N; then I_w≥(1/2−o(1))N hb. Since N is logarithmic, an exterior of size O(hb) thus needs **at least (1−o(1))hb additional active helpers outside the two address pools**, rather than the weaker half-grid lower bound. In fact even without the O(hb) assumption the total number of exterior vertices is at least (1−o(1))hb, by replacing |S| with (N−w+1)|S|. The [concurrent one-fold middle-layer construction](https://github.com/eliottcassidy2000/math/commit/d7a69230b6e56fe51c4d7666292a1911c47e02b9) uses a linear number of helpers and is consistent with this distinction: its repeated page partners are themselves active, but are not in the two designated address pools.
+
+More generally, when both address ratios tend to constants, the same low-weight exclusion takes w=(δ̄−o(1))N, where δ̄=(N_rδ_r+N_cδ_c)/N. A linear-total-size shield then needs at least (δ̄/(1−δ̄)−o(1))hb active helpers outside B. The ratio comes from mutually excluding the actual addresses of a tip and its helper, rather than assuming a random code.
