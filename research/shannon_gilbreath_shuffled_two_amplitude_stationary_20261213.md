@@ -1,0 +1,17 @@
+# A shuffled two-amplitude cooling word almost never certifies a high cap
+
+This complements the [free-order worst-case theorem](https://github.com/eliottcassidy2000/math/commit/34f2b9b87725c9d26daf8de3a443272a3f90a99b) and [marked chronology loss](https://github.com/eliottcassidy2000/abstract-structures/blob/c6210e646aba2e72982a585c38b1ba7bca20f637/abstract-concepts/gilbreath-post-merge-chronology-loss-and-signed-partition.md) with an exact typical-order comparison.
+
+Fix integer J≥2, initial height x∈[0,J], n total drivers, k copies of J and n−k copies of 1. Give each word with these counts equal probability. Put p=k/n, q=1−p, and let b=(x+kJ+n−k) mod 2 be the forced terminal parity. For any tail length ℓ≤n, the endpoint law differs in total variation from the law below conditioned on parity b by at most
+```
+ℓ(ℓ−1)/(2n) + (1−q^J)^floor(ℓ/J).
+```
+Read the second term as 1 when there are no complete blocks. For fixed J and p bounded away from 0 and 1, the error is O_J,p(log² n/n).
+
+The comparison law is π=(1,1+p,2p,…,2p,p)/[2+2p(J−1)] on 0,1,…,J, with 2p repeated J−2 times. In particular the binary probabilities are 1/[1+p(J−1)] on the even rail and (1+p)/[1+p(J−1)] on the odd rail, up to the error above. For J=4 at equal counts the comparison probabilities are 2/5 and 3/5; when p stays bounded away from zero they tend to zero as J grows (in the iterated limit with length first).
+
+**Stationary reference.** In the IID model, choose F_J with probability p and F_1 with probability q. On [0,J], F_J reverses the interval, while F_1 sends x>0 to x−1 and 0 to 1. Substitution into the balance equations gives the displayed masses; the special arrivals at 0,1,J account for the three exceptions to the flat interior. The even and odd masses are equal, either by the balance equations for parity or by summation. Given the entire driver word, terminal parity is the initial parity plus a known bit. Hence under stationary initialization the driver word is independent of terminal parity, even when J is odd and the height process is periodic.
+
+**Fixed counts by tail coupling.** Couple the last ℓ ticks in a uniform fixed-count word to ℓ IID draws of the same density. Sampling positions without replacement versus with replacement costs at most ℓ(ℓ−1)/(2n) by the birthday union bound. For the stationary reference conditioned on terminal parity b, the IID tail distribution is unchanged. On matching tails the reference and actual entrances to the tail have the same parity, because the prescribed outgoing parity and tail determine it. Any run of J unit ticks sends all same-parity heights in [0,J] to the same binary value, so it erases all dependence on the earlier chronology. The probability that none of floor(ℓ/J) disjoint IID blocks are all units is the second error term. This is distributional only for that shuffled multiset; it does not model actual prime drivers without an additional theorem.
+
+Archive cross-reads: [weighted tournament pivot fibers](https://github.com/eliottcassidy2000/math/commit/42516bba11e7da3e154fb8151b5c5795aad3e8a6) for distinguishing the recovered endpoint from a recovered input; [endpoint-fixed Smith fibers](https://github.com/eliottcassidy2000/math/commit/94bea23cec26003ad68b9f16c55551744c1bd5ad) for conditioning on the proper boundary label; [ramified generator theta series](https://github.com/eliottcassidy2000/math/commit/1d17c711ad96432bc136ed07b208389c74657806) for how a marked shell retains a distinction absent from the aggregate.
