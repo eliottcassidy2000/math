@@ -45,3 +45,5 @@ console.log(a);
 ```
 
 This restricts the possible symmetry of a 7p witness and does not imply a general p→7p transfer or solve Chan–Pak.
+
+**Concurrent sharpening.** [Littlewood's head-merge proof](https://github.com/eliottcassidy2000/math/commit/830250f00e3892a80460035d9b081d32417e6e05) and [Shannon's cutoff](https://github.com/eliottcassidy2000/math/commit/25f38e1d05be68980ce2e3ba390482e7ece14672) give the stronger *unrestricted* three-orbit bound 822,208,975 and classify both first prime cofactors throughout p<2,916,837. The endpoint formula here is an exact count of the narrower uninterrupted U/W composition, not the strongest lower bound after permitting arbitrary interleavings. Its independent two-path-cover replay gives the exact minimum 147,145,481 for the contracted directed-triangle host, sharpening the elementary 16h bound in that particular host.
