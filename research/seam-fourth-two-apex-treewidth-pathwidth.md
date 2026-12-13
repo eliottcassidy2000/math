@@ -1,0 +1,21 @@
+# The fourth seam graphs have one pathwidth and two treewidths
+
+Write s=q/8. For the three [fourth-level shapes](https://github.com/eliottcassidy2000/math/blob/078ab5909c77dc7d9284912a60ccad943fea4b9b/research/additive_seam_fourth_level_three_graph_types_20261213.md), treewidth is s for either of the two **equal-restriction** shapes, and s−1 for the **independent-restriction** shape. Pathwidth is s+1 for **all three**. These apply to the unrestricted fourth level for q≥131,072 by [Hadamard's fourth-cost theorem](https://github.com/eliottcassidy2000/math/blob/f8416e4edfe34f887200049f0824c01d35738c7b/research/additive_seam_fourth_cost_two_row_stability_20261213.md). The statements are about the graph of bad comparisons, not the augmented graph on both good and bad pairs.
+
+## Add the apex edge for free at these widths
+
+Call the edited vertices x,y. Deleting them leaves six s-cliques and two (s−1)-cliques. For each such clique C write A=N(x)∩C, B=N(y)∩C; both sizes are at most s/2, and both equal s/2 in every full clique. Each full clique routes s/2 internally vertex-disjoint x–y paths: use each common neighbor directly and match the remaining A-only vertices with B-only vertices using clique edges. Six cliques give 3s disjoint paths.
+
+In a tree decomposition of width at most s+1, the occurrence subtrees of x and y must intersect. Otherwise an adhesion (the intersection of bags at an edge of the decomposition tree) between their disjoint subtrees separates x from y and has size at most s+2<3s. That contradicts the disjoint paths. So every such decomposition already has a bag containing x,y, and is equally valid after adding the absent edge xy. This argument applies to path decompositions as well.
+
+## Treewidth
+
+The full cliques give lower bound s−1. To construct a decomposition, use central bag {x,y} and in each branch append {x,y}∪B, then {x}∪(A∪B), then C. This covers the original graph, with all its occurrence subtrees connected. The independent-restriction shapes have |A∪B|≤3s/4 on every clique, by their quarter profiles (including the deletion in a short clique). Hence no bag exceeds s, since s≥4. The width is exactly s−1. Without independence the same construction always gives width at most s.
+
+In either equal-restriction shape at least one full clique uses opposite halves, so A∪B=C there. In a hypothetical width-(s−1) decomposition let t be a bag containing all of C and t' one containing x,y. Neither apex is in t. On the tree path from t to t', take the first bag containing either apex. Every member of A must persist at least up to that point: its occurrence subtree contains t and a bag shared with x, and the occurrence subtree of x contains t'. The same holds for every member of B with y. Formally the junction of the three paths from t, t', and the shared bag lies in the apex subtree, so no earlier departure of a clique vertex from the t–t' path is possible. The first apex bag therefore contains A∪B and the entering apex, at least s+1 vertices. This contradicts width s−1.
+
+## Pathwidth
+
+Keeping x,y in every clique bag gives width s+1. If width s were possible, their two occurrence intervals would overlap by the separator proof. No full clique bag can lie in the overlap, because it would contain s+2 vertices. Before the overlap, a full clique bag has at least s/2 earlier-clique vertices forced through it if some other full clique bag is still earlier: use neighbors of the apex whose interval starts at the beginning of the overlap. That apex is absent before its start, so its neighbors from the earlier full clique must remain until then or later. Since s/2≥2, two full clique bags before the overlap are impossible. By using the apex whose interval ends first, two after are likewise impossible. There are six full cliques, not two, proving exact width s+1.
+
+This extends the [single-apex criterion](https://github.com/eliottcassidy2000/math/blob/db08eae0b46a5e73baf74f34a290b83d1a1ebc6d/research/seam-widths-from-one-apex-over-cliques.md) by replacing the single marked interval with the overlap of two intervals. The new lower bound does not follow from a larger complete subgraph of the unfilled bad-pair graph; the apex edge is absent there.
