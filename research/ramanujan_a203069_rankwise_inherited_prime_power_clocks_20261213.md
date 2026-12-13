@@ -20,6 +20,40 @@ At X=16, rank one needs clock 30 for one inherited prime, but 60 to preserve all
 
 **Next test.** Which primes outside the forced list can be replaced by divisors of the *lifted* integer that are not inherited? That is the gap between the certificate periods and the least naked composite width.
 
+## First exact separation from bare compositeness
+
+For M=4 and maximum rank three, the first h>1 making all opposite-parity sums composite is **9**, although the weakest inherited clock first permits **61**. The seven sums at h=9 have proper factors 3,5,29,3,13,7,3 respectively. At w=3,5,6 the sums are coprime to their smaller witness a, so this is not merely a hidden instance of the retained-divisor certificate. For h=2 through 8, a prime obstruction is respectively 5,17,17,97,193,257,257 (obtained by w=1,2,1,3,3,2,1). This is the first exponent in the marked flag with M=4, not the first possible rank-three seam over all masks. The first feasible exponents across increasing r on the five smaller scanned high-coordinate scales are:
+- M=1: 3;
+- M=2: 3,9;
+- M=4: 9,9,9;
+- M=8: 22 at all four ranks;
+- M=16: 23,23,31,31,31.
+At M=32 the scan through 34 settles ranks one and two at 34, with the other ranks still unclosed by this scan.
+
+Independent exact trial-division replay for these finite optima:
+```js
+function f(n){for(let p=2n;p*p<=n;p+=(p===2n?1n:2n))if(n%p===0n)return p;return n;}
+const all=[];
+for(let b=0;b<=5;b++){
+ const M=2**b,A=[];
+ for(let h=2;h<=34;h++)A.push(Array.from({length:2*M-1},(_,i)=>{const n=(BigInt(i+1)<<BigInt(h))+1n;return f(n);}));
+ let row=[];
+ for(let r=1;r<=b+1;r++){
+  const visible=Array.from({length:2*M-1},(_,i)=>i+1).filter(w=>w%(1<<r));
+  const j=A.findIndex((vals,i)=>visible.every(w=>vals[w-1]!==((BigInt(w)<<BigInt(i+2))+1n)));
+  row.push(j<0?'none through 34':j+2);
+ }
+ all.push(row);
+}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const w=Array.from({length:7},(_,i)=>{const x=BigInt(i+1),N=512n*x+1n;return [N,f(N),gcd(N,2n*x+1n)].map(String);});
+const P=[];for(let h=2;h<9;h++)for(let i=1;i<=7;i++){
+ const n=(BigInt(i)<<BigInt(h))+1n;
+ if(f(n)===n){P.push([h,i,String(n)]);break;}
+}
+console.log({all,w,P});
+```
+
 ## Exact replay
 
 Directly enumerates 698,027 high-coordinate pairs and checks the reconstructed three clocks on 18,379 rank/base combinations, to X=2048.
