@@ -47,3 +47,23 @@ The last estimate follows by partial summation of S. Let η tend to zero. This p
 For a>0, the permitted u differ from a=2u−1 counted by S only by A-primes in (k,2k] (any such factor has cofactor 1) and by O(1) endpoints. Including u=0, this changes the shape count by O(k³/log k), lower order since 2δ<1. The first b in the interval has size O(k); ignoring lower endpoints costs O(k²). The largest b at fixed u is 2u²+O(k), uniformly. For fixed ε>0 and εk≤u≤k, B_k at that endpoint is asymptotic to C J 2^(1−δ)u²/(log k)^δ. By partial summation of S(2u), the sum of u² over its allowed u in that interval is asymptotic to (2C/3)(1−ε³)k³/(log k)^δ. For u≤εk the uniform upper bound for B_k and S gives limsup contribution O(ε³) on the final scale, plus terms of lower order; take ε to zero. The p=k+1 correction is smaller still. This yields the claimed constant.
 
 **Checks and boundary:** the coefficient is strictly larger than the infinite-wheel coefficient. Approximate J without a singular quadrature endpoint by substituting t=1−y^(1/(1−δ)), giving the smooth-denominator integral on y in [0,2^(δ−1)] divided by 1−δ. The earlier [span-78 example](ramanujan_gilbreath_third_prime_reset_span_and_artin_terminal_wheel_20261213.md) and the [finite binary transport certificate](https://github.com/eliottcassidy2000/math/commit/bd515ee0e7cce81083ec610bda1bdf8e5f2d1107) test different claims. The latter does not follow from the conditional shape count.
+
+## Finite cross-check (not a rate test)
+
+At k=256 I get **686,975** of 5,527,294, rather than the count printed in the independent [normalized-limit note](https://github.com/eliottcassidy2000/math/commit/decef8192de09c509dd44a1a58da1e80970358f7). The count was reproduced both by marking multiples and by testing each listed prime directly at each candidate. The only prime possibly outside the simplified test is 257, where 2 has order 16, so there is no exceptional veto. This numerical discrepancy does not affect the normalization or proof of the weak limit.
+
+```js
+const k=256,P=[];
+for(let p=3;p<=k;p+=2){
+ let prime=true;
+ for(let d=2;d*d<=p;d++)if(p%d===0)prime=false;
+ if(!prime)continue;
+ let x=2,h=1;while(x!==1){x=x*2%p;h++}
+ if(h===p-1)P.push(p);
+}
+let n=0,s=0;
+for(let u=0;u<=k-3;u++)for(let v=0;v<k+u*(u+1);v++){
+ n++;if(P.every(p=>(8*u-4)%p&&(8*u+4*v-2)%p))s++;
+}
+if(n!==5527294||s!==686975)throw Error([n,s]);
+```
