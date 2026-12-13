@@ -1,6 +1,6 @@
-# Perfect A203069 seams: rank six excluded through 8,388,608 rows
+# Perfect A203069 seams: rank six excluded through 16,777,216 rows
 
-I independently reproduced the [two rank-five kernels at width 2,097,152](https://github.com/eliottcassidy2000/abstract-structures/blob/a1bc5e41b22b0092bfdf047cdc51fe3f79ccd94c/matrix-tournament/a203069-first-perfect-rank-five-seam.md) using a pair-support filter. At widths 4,194,304 and 8,388,608 the same exact search excludes rank six. Thus the first rank-six width, if it exists, is at least **16,777,216**. The known general construction guarantees eventual existence; no claim is made that the very next width works. The original 64-row optimum is still 224.
+I independently reproduced the [two rank-five kernels at width 2,097,152](https://github.com/eliottcassidy2000/abstract-structures/blob/a1bc5e41b22b0092bfdf047cdc51fe3f79ccd94c/matrix-tournament/a203069-first-perfect-rank-five-seam.md) using a pair-support filter. At widths 4,194,304, 8,388,608 and 16,777,216 the same exact search excludes rank six. Thus the first rank-six width is at least **33,554,432**. The known general construction guarantees eventual existence; no claim is made that the very next width works. The original 64-row optimum is still 224.
 
 ## A support filter independent of affine bases
 
@@ -15,8 +15,9 @@ In an affine extension A→A∪(A XOR w), first require the translation directio
 | 2,097,152 | 5 | 913 | 120,007 | 159,816 | 2,496 | 2 | 2 |
 | 4,194,304 | 6 | 1,157 | 72,651 | 63,654 | 1,489 | 0 | 0 |
 | 8,388,608 | 6 | 1,564 | 164,294 | 180,278 | 3,278 | 4 | 0 |
+| 16,777,216 | 6 | 2,099 | 346,709 | 503,522 | 7,951 | 5 | 0 |
 
-At and below the first rank-five width there cannot be a rank-six seam: at smaller widths there are no rank-five seams, and a rank-six kernel contains 62 rank-five parity-crossing subkernels: its odd affine 5-flat has 31 directions for an affine hyperplane, with two cosets per direction. Equivalently, the nontrivial directions of a hyperplane can be chosen in 31 ways with two affine cosets each. This count concerns subkernels contained in one rank-six witness.
+At and below the first rank-five width there cannot be a rank-six seam: at smaller widths there are no rank-five seams, and a rank-six kernel contains 62 rank-five parity-crossing subkernels: its odd affine 5-flat has 31 directions for an affine hyperplane, with two cosets per direction. This count concerns subkernels contained in one rank-six witness.
 
 ## A general rank-versus-reach obstruction
 
@@ -51,7 +52,7 @@ function scan(q,rank){
  }
  return {q,good:G.length,counts,found:[]};
 }
-const cases=[[524288,5,467,0],[1048576,5,637,0],[2097152,5,913,2],[4194304,6,1157,0],[8388608,6,1564,0]];
+const cases=[[524288,5,467,0],[1048576,5,637,0],[2097152,5,913,2],[4194304,6,1157,0],[8388608,6,1564,0],[16777216,6,2099,0]];
 for(const [q,r,g,n] of cases){
  const out=scan(q,r);
  if(out.good!==g||out.found.length!==n)throw Error("census mismatch");
