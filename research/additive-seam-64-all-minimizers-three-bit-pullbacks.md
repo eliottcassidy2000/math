@@ -30,6 +30,12 @@ Conversely every rank-three linear partition is achieved by choosing an identifi
 
 The affine distance proof does not assume that the two untethered optimal halves chose the same 3-bit coordinates; equality across the seam forces their alignment. At the frontier comparison with A203069 this is the extra rigidity: the seam has a unique quotient alignment per affine coset of b, whereas a bounded arithmetic frontier alone need not repeat periodically.
 
+## Why inversion and trace are exceptional in three bits
+
+For q=2^m, consider the same field rule I(0)=0, I(a)=1/a for a≠0. It makes *every* distinct comparison good only for m=1 or 3. For even m, comparisons against zero already fail because Tr(1)=0. For distinct nonzero inputs with ratio r, the comparison is Tr(r+r⁻¹). Write K_q=∑_(r≠0)(−1)^Tr(r+r⁻¹). If all such comparisons were good, then the r=1 term would be +1 and every other term −1, so K_q=3−q.
+
+On the smooth elliptic curve y²+xy=x³+1 over F_q, dividing by x² for x≠0 gives an Artin–Schreier equation with trace Tr(x+x⁻²)=Tr(x+x⁻¹). The unique x=0 point and point at infinity give #E(F_q)=q+1+K_q. Smoothness follows from the partial derivatives of Y²Z+XYZ+X³+Z³: in the affine chart a possible singular point would require x=y=0, not on the curve; the unique point at infinity is smooth. [Hasse's bound](https://geodesic.mathdoc.fr/item/JRAM_1936__175_149968/) gives |K_q|≤2√q, so perfection requires q−3≤2√q, i.e. q≤9. The one-bit case is immediate and the three-bit case is the inverse-orbit calculation in the sharp theorem. Thus the finite-field witness is a low-degree arithmetic exception, not the first member of a perfect inverse/trace family at every odd rank. This statement concerns the inverse/trace rule, not an optimality result for other maps in higher ranks.
+
 ### Exact replay
 
 This checks the predicted normalized boundary words (zero or two fibers), their eight affine cosets, the unique nearest-word identity, and the raw count arithmetic. Completeness is the weight argument above, not a search over arbitrary boundary words.
