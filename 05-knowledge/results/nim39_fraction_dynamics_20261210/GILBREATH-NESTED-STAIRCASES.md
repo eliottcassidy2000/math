@@ -41,6 +41,33 @@ $$
 $$
 These are minimum costs for the first $j$ targets. A piece covering target $j$ covers a consecutive block of these targets, say $i$ through $j$, and can be shortened to their span. The remaining pieces cover every earlier target. Conversely every displayed choice constructs a cover. This proves the recursion, including when different pieces overlap. The differences $D_j-D_{j-1}$ are nonnegative prices on the targets. Their sum over the block covered by any piece is at most its cost, by the same recurrence and monotonicity of cost. Thus even allowing fractional weights on all pieces cannot beat $D_m$. For unit cost the positive prices pick a largest set of pairwise incompatible witnesses. The [checker](gilbreath_nested_staircases.py) constructs both sides of these bounds.
 
+## The picture fixes 208 bits and leaves four possible outcomes on the next diagonal
+
+**PROVED with a finite-exact instance.** Hold only the photographed colors and the integer difference rule fixed. Every realizing infinite tape has the same first **208** top parities and satisfies both staircase inequalities throughout $x+t\le207$. Indeed the last displayed row at depth 49 is binary across 159 sites. Its descendants cover every remaining cell in that finite triangle below the picture. Above it any violation with $x<3t$ has $x\le146$, within the picture, and the $x=0$ column is binary as well.
+
+The rightmost visible site at depth 49 uses top input 207. For each $k=0,\ldots,207$ read just the black or white cell
+$$
+ t_k=\min(k,\max(14,k-158)),\qquad x_k=k-t_k.
+$$
+The first column is binary at every observed depth and the rectangle is binary from depth 14 onward. In the Pascal parity sum for that cell, the coefficient of the new input $g_k$ is one. Successive substitution recovers all 208 top bits, with no use of the prime list or any orange magnitude. Every scan of one cell per diagonal through 207 is now determined.
+
+For the unit boundary the corresponding initial residue of the halved Collatz map modulo $2^{208}$, in hexadecimal, is `a815646c2622bf52491969a7fd08168155eacff3b00a83ccd771`. For the sharper boundary it is `40812c37639c5c5792d64f4e03d86c8854b26508583d7fd298d9`. These use $i_k=\lfloor k/2\rfloor$ and $i_k=\max(0,\lceil3k/4\rceil-1)$ respectively. Starting from a terminal zero, undo a bit by $z\mapsto2z$ for zero and $z\mapsto(2z-1)/3$ for one, working backwards modulo $2^{208}$. Changing the terminal state adds a multiple of $2^{208}$ at the start.
+
+**The guarantee stops sharply.** Now fix the genuine 208 half-gaps through $q_{208}=1291$, a particular completion. On appending a positive half-gap $u$, the first exterior cells of the new diagonal occur at depths 53, 104 and 208 for the sharp slope, unit slope and wall, respectively. Beyond each first cell the other parent lies in the previously protected region, so testing that one cell suffices. For the corresponding tests the complete safe intervals are
+$$
+ 1\le u\le35,\quad 1\le u\le55,\quad 1\le u\le108.
+$$
+To verify them set $e_j=A(j,207-j)$ and invert the folds in reverse order from the acceptable interval $[0,1]$. At each step the current interval $[0,C]$ pulls back under $z\mapsto|z-e_j|$ to $[0,C+e_j]$ on nonnegative integers because $e_j\le C$ in every step of these three calculations. The [replay](gilbreath_nested_staircases.py) tests the inequalities as well as literal full triangles. [Prior one-gap fold method](../ramanujan_gilbreath_next_gap_pascal_capacity_20261212.md)
+
+| Prime appended after 1291 | Half-gap | $x\ge3t,\ x>0$ | $x>t$ | Red wall stays one |
+|---:|---:|:---:|:---:|:---:|
+| 1297, the actual successor | 3 | Yes | Yes | Yes |
+| 1373 | 41 | No | Yes | Yes |
+| 1409 | 59 | No | No | Yes |
+| 1549 | 129 | No | No | No |
+
+The last three examples skip primes. All four appended primes are one modulo four. In fact **the entire infinite Collatz codes can be identical in these examples**. Continue each altered prime subsequence by always choosing a larger prime in the residue class of the genuine $q_j$ modulo four at position $j$. Infinitely many primes in either class ensure this is possible. All half-gap parities, all cell parities, and hence all four encoded orbits agree forever. The table reports protection through the new diagonal only. In the last row the half-height at the wall is $129-107=22$, so the next raw lead is $43$. No altered example can make only finitely many omissions while preserving the full code. That would make the true prime sign word eventually periodic with the nonzero final index offset as period, contradicting the [prime-race result](GILBREATH-PRIME-RACE.md).
+
 ## What the published computation actually implies
 
 **CITED computation plus finite-exact interpolation.** Every orange cell with $x+t\le346\,065\,536\,836$ satisfies all three bounds

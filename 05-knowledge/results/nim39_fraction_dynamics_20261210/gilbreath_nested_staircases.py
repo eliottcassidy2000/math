@@ -152,6 +152,79 @@ def check_cover():
         assert sum(dual) == min(cost for cost, cover in options if required <= cover)
 
 
+def recover_bits(rows):
+    # Read one binary cell per support endpoint. The rightmost coefficient is one.
+    bits = []
+    for k in range(len(rows)+len(rows[0])-1):
+        t = min(k, max(14, k-len(rows[0])+1))
+        bit = int(rows[t][k-t])
+        for j in range(t):
+            if j & ~t == 0:
+                bit ^= bits[k-t+j]
+        bits.append(bit)
+    return bits
+
+
+def halved_seed(word):
+    modulus = 1 << len(word)
+    inv3 = pow(3, -1, modulus)
+    seed = 0
+    for bit in reversed(word):
+        seed = ((2*seed-1)*inv3 if bit else 2*seed) % modulus
+    state = seed
+    for bit in word:
+        assert state % 2 == bit
+        state = (3*state+1)//2 if bit else state//2
+    return seed
+
+
+def photographic_codes():
+    rows = read_palette(None)
+    assert all(c != "+" for row in rows[14:] for c in row)
+    bits = recover_bits(rows)
+    n = len(bits)
+    assert n == 208
+    primes = odd_primes(2000)
+    gaps = [(b-a)//2 for a,b in zip(primes, primes[1:])][:n]
+    assert primes[n] == 1291 and bits == [v % 2 for v in gaps]
+    columns = {"wall": lambda k: 0, "unit": lambda k: k//2,
+               "triple": lambda k: max(0, (3*k-1)//4), "top": lambda k: k}
+    codes = {}
+    for name, index in columns.items():
+        word = []
+        for k in range(n):
+            t = k-index(k)
+            word.append(sum(bits[k-j] for j in range(t+1) if j & ~t == 0) % 2)
+        codes[name] = f"{halved_seed(word):052x}"
+    print("Photo-derived Collatz codes modulo 2^208", codes)
+    row = gaps
+    edge = []
+    while row:
+        edge.append(row[-1])
+        row = [abs(a-b) for a,b in zip(row,row[1:])]
+    capacities = []
+    for name in ("triple","unit","wall"):
+        depth = n-columns[name](n)
+        cap = 1
+        for value in reversed(edge[:depth]):
+            assert value <= cap
+            cap += value
+        capacities.append(cap)
+    assert capacities == [35,55,108]
+    for extra, expected in [(1297, 3), (1373, 2), (1409, 1), (1549, 0)]:
+        assert extra in primes and extra % 4 == primes[n+1] % 4
+        added = (extra-primes[n])//2
+        assert sum(added <= cap for cap in capacities) == expected
+        # Independent literal computation on all sites in the extended cone.
+        orange = [(i,i+t+1) for t,row in enumerate(triangle(gaps+[added]))
+                  for i,value in enumerate(row) if value >= 2]
+        safe = [all(f(*pair) for pair in orange) for f in
+                (sharp_slope, unit_slope, lambda i,j: i > 0)]
+        assert safe == [added <= cap for cap in capacities]
+        print("Appended prime", extra, "triple, unit, wall", safe)
+
+
 if __name__ == "__main__":
     table_consequences()
     check_cover()
+    photographic_codes()
