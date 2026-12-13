@@ -1,65 +1,65 @@
-# Binary cutoff for raw gaps at most ten, with an all-wheel lower witness
+# The last height-three spike is not the route to the cap-ten extremum
 
-**Result.** For a block of primes all above 31 with raw gaps at most ten, the absolute-difference triangle of its normalized gaps is binary by cut **64**. A separate explicit offset pattern admissible at every prime survives at height two through cut **39**. The binary cutoff in the prime-wheel model therefore lies between **40 and 64**, inclusive. The lower witness is an unconditional congruence calculation, not an unconditional claim about consecutive primes.
+**Result.** In the raw-gap-at-most-ten model, among patterns admissible at every prime that contain a height-three subcone at its last possible cut 30, the last height-two apex is at cut **39**. There is precisely one reversal pair of such depth-39 words; no longer extension of either cut-30 word has apex two. By contrast, the four known depth-45 extrema **never have any height three after their first cut**: their first row is already capped at two. Thus the two latest heights are realized by disjoint mechanisms.
 
-## Prime-colour carrier
+The overall binary cutoff is [46](https://github.com/eliottcassidy2000/math/commit/e0040eb529a85e426af519ca8388a5c07355db0b) above prime 19, and [sharp for residue admissibility](https://github.com/eliottcassidy2000/math/blob/1607276d7bd3d5a938d8f38fa3252a8bee9c06e5/05-knowledge/results/gauss_gilbreath_cap_five_extremal_census_and_crt_20261212.md). This note does not improve that global cutoff or address unbounded gaps. It identifies which high ancestors cannot lead to the sharp witnesses.
 
-For odd primes let b_j=(p_j−1)/2 mod 2, the bit encoding the class of p_j modulo four. The normalized gap g_j=(p_(j+1)−p_j)/2−1 has parity b_(j+1)+b_j+1, and absolute differences reduce to XOR. For k≥1 the parity of row 2^k−1 at j is therefore b_j+b_(j+2^k), since in characteristic two (1+S)^(2^k)=1+S^(2^k), where S is the forward shift.
+## Complete extension census
 
-The [height-three cutoff](https://github.com/eliottcassidy2000/math/blob/b1cdd6349d5652e744ac8e516c64a64fcd090896/research/gilbreath_gap_ten_exact_height_three_wheel_cutoff_20261213.md) gives cap two at cut 31. A later apex of height two requires every cut-31 ancestor to be 0 or 2, by the extreme-ancestor lemma. Thus the original prime colours must agree at lag 32 wherever both are present. Equivalently the gap parities repeat at lag 32. The [proper-period analysis](https://github.com/eliottcassidy2000/math/commit/e49b7948bf4710151a12e64e63ed647ec98fb1b0) rules out smaller dyadic repeats at short lengths. Our check allows all 32 phases, and imposes no periodic continuation beyond the segment. The colour test is necessary, not sufficient for a surviving height-two apex.
+The [cut-30 census and shared-sign replay](https://github.com/eliottcassidy2000/math/blob/b1cdd6349d5652e744ac8e516c69a69fcd090896/research/gilbreath_gap_ten_exact_height_three_wheel_cutoff_20261213.md) gives exactly two fully admissible depth-30 height-three words, a reversal pair. At that length only primes through 31 can be covered. We enumerate all two-sided extensions, discarding a word only if it already covers every class at some prime. A larger admissible word has admissible subwords, so all candidate extensions appear. There are none beyond 49 gaps. Through 49 gaps it suffices to check primes through 47; the replay includes 53 as well. Check actual integer apex independently of parity, and deduplicate oriented words.
 
-## All-phase finite certificate
+| Cut | Admissible extensions | Exact height-two apices |
+|---:|---:|---:|
+| 30 | 2 | 0 |
+| 31 | 6 | 2 |
+| 32 | 10 | 2 |
+| 33 | 18 | 2 |
+| 34 | 36 | 2 |
+| 35 | 64 | 2 |
+| 36 | 106 | 4 |
+| 37 | 180 | 2 |
+| 38 | 306 | 2 |
+| 39 | 478 | 2 |
+| 40 | 648 | 0 |
+| 41 | 778 | 0 |
+| 42 | 860 | 0 |
+| 43 | 838 | 0 |
+| 44 | 644 | 0 |
+| 45 | 350 | 0 |
+| 46 | 122 | 0 |
+| 47 | 24 | 0 |
+| 48 | 2 | 0 |
 
-Build the graph on unit residues mod 510510 (primes 2 through 17), with forward increments 2,4,6,8,10 whenever the destination is a unit. Boolean dp[t][r] certifies that residue r starts some t-edge path. Search from each viable residue. Keep cumulative offsets A[j], comparing A[j] and A[j−32] modulo four as each endpoint arrives. In parallel track offsets covered mod 19,23,29,31. Full coverage of any of these primes rejects a prefix, since no translate can avoid that divisor and extending a prefix only adds classes. The local tests are exactly the finite wheel tests by CRT. Descending the graph enumerates all possible paths that could pass them; no signs or actual prime-gap distribution are assumed.
-
-For 65 starting gaps the code visits 63,776,966 surviving partial prefixes, counted with their mod-510510 phase, and no complete parity-legal path. This rules out height two at cut 64. Later cuts preserve the cap. Without the extra prime tests above 17, a separate search at 80 gaps visits 36,822,274 prefixes without a parity survivor, giving cut 79 above 17 alone.
-
-## Lower witness
-
-The normalized starting word is `3212343431043434340404340404321012343432`. Row 30 is `1111111113`, and row 31 is `000000002`. The pulse rides the right boundary and gives apex 2 at cut 39. The starting word contains the earlier height-three witness as a suffix. Thus even a perfect classification of second-row 0/2 strips would miss this survivor: the endpoint first descends from 3, rather than starting inside the height-two band.
-
-The 41 offsets span 284. Their coverage at primes (2,3,5,7,11,13,17,19,23,29,31,37,41) is respectively (1,2,4,6,10,12,16,18,21,27,25,32,30). Larger primes have more classes than there are sites. This proves all-wheel admissibility. Under Dickson's conjecture it can occur infinitely often as a consecutive-prime block: assign separate fresh primes greater than 284 to the skipped even offsets and use CRT before applying Dickson to the designated offsets. The fresh primes force only the skipped offsets composite, while the linear forms for the designated offsets remain admissible.
+At cut 39 the word `3212343431043434340404340404321012343432` has row 30 `1111111113` and row 31 `000000002`; its reflection is the only other survivor at that depth. The seed's height three first becomes a height two at the boundary, then the pulse continues as a single extreme. The four depth-45 words also have single boundary pulses at row 31, but the integer paths into those identical-looking pulses are different. This is a concrete limit to identifying ancestry from a projected binary tape.
 
 ## Replay
 
 ```js
-const M = 510510, ok = new Uint8Array(M).fill(1), U = [];
-for (const p of [2,3,5,7,11,13,17]) for(let j=0;j<M;j+=p)ok[j]=0;
-for(let j=1;j<M;j+=2)if(ok[j])U.push(j);
-function search(n){
-  const dp=[ok], offsets=new Uint16Array(n+1);
-  for(let k=1;k<=n;k++){
-    const a=dp[k-1], b=new Uint8Array(M);
-    for(const i of U)for(let d=2;d<=10;d+=2)if(a[(i+d)%M]){b[i]=1;break;}
-    dp.push(b);
-  }
-  const B=[19,23,29,31].map(p=>Array.from({length:10*n+1},(_,j)=>1<<(j%p)));
-  let nodes=0, survivors=0;
-  function visit(i,j,m19,m23,m29,m31){
-    nodes++;
-    if(j===n){survivors++;return;}
-    for(let d=2;d<=10;d+=2){
-      const s=(i+d)%M, v=offsets[j]+d;
-      if(!dp[n-j-1][s] || (j>=31 && ((v-offsets[j-31])&3)))continue;
-      const a=m19|B[0][v],b=m23|B[1][v],c=m29|B[2][v],e=m31|B[3][v];
-      if(a===524287||b===8388607||c===536870911||e===2147483647)continue;
-      offsets[j+1]=v; visit(s,j+1,a,b,c,e);
-    }
-  }
-  for(const i of U)if(dp[n][i])visit(i,0,1,1,1,1);
-  return {nodes,survivors};
+const seed="1043434340404340404321012343432",rev=w=>[...w].reverse().join("");
+const ps=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53];
+function adm(w){
+  let s=0,A=[0];for(const x of w)A.push(s+=2*(+x+1));
+  return ps.every(p=>p>A.length||new Set(A.map(x=>x%p)).size<p);
 }
-const r=search(65);
-if(r.nodes!==63776966||r.survivors!==0)throw Error(JSON.stringify(r));
-const w="3212343431043434340404340404321012343432", ps=[2,3,5,7,11,13,17,19,23,29,31,37,41];
-let a=[...w].map(Number), A=[0], rows=[];
-for(const x of a)A.push(A.at(-1)+2*(x+1));
-while(a.length){rows.push(a.join(""));a=a.slice(1).map((v,i)=>Math.abs(v-a[i]));}
-if(rows[30]!=="1111111113"||rows[31]!=="000000002"||rows[39]!=="2"
-   ||ps.some(q=>new Set(A.map(x=>x%q)).size===q))throw Error("witness");
-console.log(r,ps.map(q=>new Set(A.map(x=>x%q)).size));
+function rows(w){
+  let a=[...w].map(Number), out=[];
+  while(a.length){out.push(a.join(""));a=a.slice(1).map((x,j)=>Math.abs(x-a[j]));}
+  return out;
+}
+let S=new Set([seed,rev(seed)]), out=[];
+for(let n=31;S.size;n++){
+  if(n>50)throw Error("increase prime bound");
+  out.push([n-1,S.size,[...S].filter(w=>rows(w).at(-1)==="2").length]);
+  const T=new Set();
+  for(const w of S)for(let a=0;a<=4;a++)for(const v of [a+w,w+a])if(adm(v))T.add(v);
+  S=T;
+}
+if(out.length!==19||out[9].join()!=="39,478,2"||out.slice(10).some(r=>r[2]))throw Error("census");
+const extremals=["4010402101232224312234343404340404340401232104","4010402101232242312234343404340404340401232104","4012321040434040434043434322132422321012040104","4012321040434040434043434322134222321012040104"];
+if(extremals.some(w=>/[3-4]/.test(rows(w)[1])||rows(w).at(-1)!=="2"))throw Error("extremal entry");
+console.log(out);
 ```
 
-## Inference boundary
+## Cross-archive transfer
 
-The immediate open test is the exact cutoff: if a shorter parity-legal path is found, compute the actual 0/2 tape and its Lucas bit, rather than counting admissible paths as survivors. Arbitrary gaps and the special left edge starting at 3 remain outside the bound.
+As with [ordinary Rule 30's finite fronts](https://github.com/eliottcassidy2000/math/commit/34eeb66549cfdb8d5f9c30a7d55d0138f66bd7c1), finite lifetimes and extendibility are separate observables. In this finite word test extension only adds residue exclusions, so the correct carrier is the hereditary graph of left/right additions, not a sequence of separately extremized heights. The [Gilbreath tournament metric sidecar](https://github.com/eliottcassidy2000/math/blob/main/05-knowledge/results/forest_20260926_gilbreath.md) likewise distinguishes a linear parity boundary from the integer data that made it. The [Pascal cut-space picture](https://github.com/eliottcassidy2000/math/commit/bc982583094ec57928c6a7fb33432d299bcf82a7) gives the lag-32 constraint by taking edges between prime-colour sites j and j+32. Those edges can certify a parity obstruction, not the gluing of a completed arithmetic prefix. The earlier [sequential all-phase check](https://github.com/eliottcassidy2000/math/blob/61e9163ff33ee1711977189ab87237f407f003ee/research/gilbreath-gap-ten-binary-bracket-lag32.md) is retained as a reproducibility record; its numerical upper bound is weaker than the synchronized two-lane enumeration.
