@@ -31,3 +31,26 @@ In the second case choose increasing $\gamma_j\to\omega^3$. In a tail beyond the
 Thus in this symmetric product model a negative witness needs at least **three distinct profiles on *different* pairs in each factor**, even after the finite equality-profile thinning. The proof uses genuine ordinal rank and cofinally increasing wings, not just arbitrarily large finite grids. The [Pascal guard mark](https://github.com/eliottcassidy2000/math/commit/423ea8902b818a56edbb3966174ca3155e9bfde6) motivates asking whether keeping equality separate changes a two-state obstruction; its finite linear recursion is not used as a partition theorem.
 
 The argument works as written for any infinite countable additively indecomposable exponent $\beta$ in place of $\omega^3$, provided both marked position sets have full type $\beta$. It gives no conclusion for factors with at least three distinct off-diagonal profiles, infinite equality-profile families, or a joint reader that fails separate symmetry.
+
+## Hostile control: more than one bit on the other factor really is allowed
+
+For a concrete separation of the *interface hypothesis*, split the second factor into two equally large named banks. Let $W$ match corresponding bank elements, and let $V$ be any desired graph within the first bank with no other distinct-label edges. This satisfies the $W,V,V$ prohibition, irrespective of the complexity or rank of $V$. Use a first-axis triangle-free graph $A$ with both edges and nonedges, and take $U=0$. As the second pair varies over a $W$ edge, a $V$ edge, and a pair in neither, its three first-pair profiles are equality, $A$-adjacency, and identically zero. Thus the second interface itself need not fit the old one-bit test. This hostile control has large red fibers; its role is to verify the scope, not to model a negative witness.
+
+For a finite check of the normalized triangle criterion, the following loops through all 4,096 competing $W,V$ pairs on four second labels, with $A$ an edge plus an isolated label. The fixed second-coordinate read $V(y,y)=1$ is included in the mixed test, so overlap of a distinct $W$ and $V$ edge is rejected without a separate convention.
+
+```js
+const A=[[0,1,0],[1,0,0],[0,0,0]];
+const p=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)p.push([i,j]);
+const table=h=>Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>i===j?0:(h>>p.findIndex(([a,b])=>a===Math.min(i,j)&&b===Math.max(i,j)))&1));
+let checks=0;
+for(let h=0;h<64;h++)for(let g=0;g<64;g++){
+ const W=table(h), V=table(g);for(let i=0;i<4;i++)V[i][i]=1;
+ let trigger=false;
+ for(const [i,j] of p)if(W[i][j])for(let y=0;y<4;y++)
+  if(V[i][y]&&V[j][y]||W[i][y]&&W[j][y])trigger=true;
+ const edge=(i,j)=>Math.floor(i/4)===Math.floor(j/4)?W[i%4][j%4]:A[Math.floor(i/4)][Math.floor(j/4)]*V[i%4][j%4];
+ let tri=false;for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)for(let k=j+1;k<12;k++)if(edge(i,j)&&edge(j,k)&&edge(i,k))tri=true;
+ if(tri!==trigger)throw Error([h,g]);checks++;
+}
+console.log(checks);
+```
