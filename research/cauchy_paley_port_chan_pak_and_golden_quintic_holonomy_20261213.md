@@ -50,3 +50,9 @@ let h=1;for(let a=0;a<word.length;a++)if(word[a]==="0")for(let b=a+1;b<word.leng
 if(m!==42||H(0)!==189||p!==12889||h!==7*p)throw Error("pair");
 for(let j=2;j*j<=p;j++)if(p%j===0)throw Error("prime");
 ```
+
+## Older archive connections
+
+- [March Paley design](https://github.com/eliottcassidy2000/math/commit/93bc4e28126504e70c6f9ca4f5d069708016446b): classify parity by the induced triple, not simply the number of even modules. Exactly the transitive triples and their complements survive mod 3 here.
+- [March golden exceptional points](https://github.com/eliottcassidy2000/math/blob/723863c754c324ae8011df893f3f98e806d28fe7/01-canon/theorems/THM-224-golden-exceptional-points.md): the golden ratio arose as a repeated eigenvalue of a **cubic** transfer. It supplies neither the five-sheet holonomy nor a radical solution to a generic quintic.
+- [November prime slot-pair and seven-clock](https://github.com/eliottcassidy2000/math/commit/7a4c509d672e18099b88046ac0dea2b4dbbf58b0): the one-apex count supplies the exact second board here; hitting a multiple of seven somewhere in a clock is not the same as retaining a given prime part in a universal p→7p operation.
