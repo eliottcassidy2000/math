@@ -69,3 +69,13 @@ The coefficient ℓ¹ norm of ψ_m^m, divided by m^(1/8), converges to
 (2/π) sqrt(2/π) sqrt(6|β|) ∫_0^∞ v^(1/2) exp(η v²−κ v⁴) dv.
 ```
 Center k by m μ_m and set x=(k−m μ_m)/sqrt(m). The stationary pair occurs on the side sign(x)=sign(β), at ±sqrt(|x|/(3|β_m|)) after t=m^(-1/4)v. Its second derivative magnitude is 6|β_m|v and the amplitude converges to exp(ηv²−κv⁴). The same compact-window Riemann averaging applies to the phase with β_m, which is uniformly bounded away from zero. Derivative Parseval now centers at the possibly noninteger m μ_m and uses the uniform envelope exp(Cv²−c v⁴), so the discarded ranges still contribute O(sqrt(ε)+B^(-1/2)) on the normalized scale. Integrating over |x|=3|β|v² gives the constant. Several equal-modulus peaks would require a separate interference calculation rather than adding these constants automatically.
+
+### Guarded XOR critical-bias application
+
+For 0<p<1/2, q=1−p, b=q−p, consider the signed polynomial (q+pz)^n(q−pz)^t. If (t−b²n)/sqrt(n)→τ, optimal rejection divided by n^(1/8)b^t tends to the universal constant above with
+```
+η = (pq) τ / (2 b²),
+β = 2 (pq)² / (3b),
+κ = (pq)² (1+b^(-2)) / 4.
+```
+This supplies the leading constant throughout the [critical window](https://github.com/eliottcassidy2000/math/commit/72521fcef9bcbee15f4704de8e086957596cf3ed), not just its power. To verify, divide by b^t and locally take the n-th-root log. The positive and negative factors have Bernoulli parameters p and −p/b. Their combination at t/n=b² has variance zero, third cumulant −4(pq)²/b, and fourth cumulant −6(pq)²(1+b^(-2)). Varying t/n by τ/sqrt(n) supplies the displayed quadratic term. For the global gap set u=2pq(1−cos t_angle); squared modulus per n after normalization is (1−u)(1+u/b²)^(t/n). At t/n=b² the log has zero first derivative at u=0 and negative second derivative, so the maximum is unique at phase zero. Because q>p neither factor vanishes on the circle, the varying log has the same uniform local and derivative bounds used in the argument. Its integer powers give Fourier polynomials even though the n-th root need only be used locally.
