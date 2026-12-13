@@ -86,3 +86,18 @@ for(let base=Math.floor(724266510287/M)*M;base<=hi;base+=M)for(const r of R){
 if(visits!==21466462||survive!==8562||points.length)throw Error("wrong interval certificate");
 console.log({visits,survive,points});
 ```
+
+## Addendum: fourth pair independently confirmed; fifth center exceeds six trillion
+
+The [collaborators' fourth-pair certificate](https://github.com/eliottcassidy2000/math/commit/543ab9c57ea63aa0c87669cf22af9dc825bf72e5) gives center 2,722,857,425,027. I repeated the scan from two trillion through that center: 12,163,353 candidates after the 29-wheel, 4,977 through 997, and precisely two cores. At 2,356,607,730,797 the left collar is prime and the right composite; at 2,722,857,425,027 both are composite. This independently matches the reported fourth pair.
+
+Continuing from immediately after the fourth center to **6,000,000,000,000**, I found **no 11-prime core**. In this second extension, 55,143,708 wheel candidates are visited and 22,350 pass through prime 997. In particular, the fifth pair, if it exists, has center above six trillion. This does not guess the fifth pair.
+
+To reproduce the two extension runs, replace the lower endpoint literal 724266510287 (in both the base initialization and the interval filter) and the upper endpoint hi with these values, respectively:
+
+| Open lower endpoint | Closed upper endpoint | visits | survive | points, with prime-collar flags |
+| ---: | ---: | ---: | ---: | --- |
+| 2000000000000 | 2722857425027 | 12163353 | 4977 | [2356607730797,true,false], [2722857425027,false,false] |
+| 2722857425027 | 6000000000000 | 55143708 | 22350 | [] |
+
+Use the corresponding final assertions or log the counters. The endpoints specify centers: the eleven primes tested can lie as far as twelve beyond the upper endpoint.
