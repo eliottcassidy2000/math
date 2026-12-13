@@ -18,6 +18,12 @@ The last point is 2(e−1). If p divides e−1 and 2 is primitive modulo p, the 
 
 Thus, for example, every increment e=1+7^a (a≥1) survives for large enough k, because 2 has order 3 modulo 7. Replacing 7 by 23 also works: 2 has order 11 modulo 23. These are arithmetic span families, not a claim that prime packets exist for every cap.
 
+## All shapes versus terminal-only shapes across the linear window
+
+Let k≥16 and let e run over all even values up to 2k−2, the full geometric terminal-only range. Put L=floor(log₂(2k−2)). If the terminal-only pattern fails but another shape of the same span passes, a primitive-root veto prime p dividing e−1 must satisfy k−L+2 < p ≤ k+1. The upper bound is the exact terminal-only test. The lower bound holds because up through k−L+2 the common prefix on *every* shape already covers all nonzero classes, so the terminal zero forces a veto on all shapes. Such p is bigger than (2k−3)/3; since e−1 is odd, e−1=p is then its only positive multiple in range. Therefore **changing earlier gaps can add at most L−1 admissible spans across the entire window**, even though it can add many shapes at an already admissible span.
+
+Thus the limiting fraction of admissible spans among all even increments in this window is [Shannon's terminal-only Euler product](https://github.com/eliottcassidy2000/math/commit/49faab9c26f78cfa4533dd6753c40cb9775eedf8), over odd primes with primitive root 2. For a finite set of these primes use CRT on the odd integers e−1. If their reciprocal sum diverges, finite products bound the fraction above and tend to zero. Otherwise, the additional excluded relative fraction from primes above Y is at most twice their reciprocal tail, because there are at most (2k−3)/p positive multiples of p in the window. This also accounts for prime-wheel truncation at k+1. The L−1 exceptional spans have vanishing proportion. Neither the value of that product nor the occurrence of actual prime packets is assumed.
+
 ## The third span and actual packets
 
 For every k≥5 the **third wheel-admissible span** is 2Q+14 (e=8). At e=4 or 6, the endpoint completes the wheel modulo 3 or 5 respectively, using only the forced prefix with L=2. At e=8, the valuations leave exactly four possible final triples, following the unchanged prefix:
