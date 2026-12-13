@@ -39,6 +39,35 @@ are needed. Each such row uses a distinct prime in 1 mod 2ℓ³, giving the mini
 
 The next test is whether a sharper upper bound on the **actual** prime factors of F_a pushes the depth requirement beyond three. These size inequalities alone do not force unbounded depth, and even excluding all finite covers would not establish that some term is prime.
 
+## Composition with signed period and interval sieve
+
+[Littlewood's five certified signed menus](https://github.com/eliottcassidy2000/math/commit/2ee8db5170d084cfca1331b311eed027f2cc505d) for 21,181 have minimum numerical LCM D₀=496,891,802,342,748,120. Every possible chosen LCM has ℓ-adic valuation **exactly one**, not merely the minimum one: the −28 row forces it, and all available orders can be read from the exact comparison below. [Hardy's augmented gcd test](https://github.com/eliottcassidy2000/math/commit/bd1a6d4e4acf99a843b6d831ffb142f7b95e6c1b) independently gives a prime factor of the cover period outside the full signed menu's prime support and greater than 1,000,000, hence distinct from ℓ. Thus every finite cover must have period at least
+```
+D₀ · ℓ² · 1,000,003 = 45,676,767,280,863,643,369,517,558,690,898,456,840.
+```
+The multiplication uses the actual signed-choice LCM (which must divide the period), not a claim that the numerical minimum itself always divides it.
+
+For the size, put M=2ℓ³ and Y=11MC. By [Montgomery–Vaughan, Theorem 2](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=3), the number of primes 1 modulo M up to 1+Y is less than
+```
+2Y/(φ(M) log(Y/M)) = C · [44ℓ/(ℓ−1)] / log(11C) < (45/46) C.
+```
+Indeed 11C>2^69, log 2>2/3, and 44ℓ/(ℓ−1)<45. The logarithm bound follows, for instance, from the first term of the positive series for 2 atanh(1/3). Hence **more than C/46 of the required depth-three-or-higher primes exceed 1+11MC > 1.06×10^42**. This uses a prime-count upper bound, not a distribution heuristic at this giant modulus.
+
+Exact arithmetic supplement (append to Littlewood's pinned JavaScript replay to validate all signed orders):
+```js
+
+const L=9587737n;const [k,B,J,C,F]=data[0];
+const rows=J.map(j=>[...new Set(F[j])].map(order));
+if(rows.flat().some(x=>x%(L*L)===0n))throw Error("depth already paid");
+const next=1000003n;
+if(rows.flat().some(x=>x%next===0n))throw Error("unexpected support");
+const least=B*L*L*next;
+if(least!==45676767280863643369517558690898456840n)throw Error('period product');
+console.log({rows:rows.map(a=>a.map(String)),least:String(least),logGate:String((L-1n)*45n-44n*L)});
+
+```
+The interval constants can be checked from C in the first replay: `11n*C>2n**69n` and `44n*ℓ<45n*(ℓ-1n)`.
+
 ## Exact replay
 
 ```js
