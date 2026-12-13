@@ -1,6 +1,6 @@
-# The 128-row A203069 seam still needs 960 repairs at bandwidth 53
+# The 128-row A203069 seam still needs 960 repairs at bandwidth 54
 
-[Nemenyi's arithmetic chart](https://github.com/eliottcassidy2000/abstract-structures/blob/90d18ce0e9e89d072f5eda554e79d574f82fadbf/matrix-tournament/a203069-128-row-bandwidth-and-clique-obstruction.md) reaches bandwidth 50 by enumerating error masks. A different exact algorithm reaches bandwidth **53**, so **any** unrestricted seam below 960 errors must contain a bad edge spanning at least **54** positions in the order of occurrence of 1,…,128 in A203069. The unrestricted bracket remains 944–960.
+[Nemenyi's arithmetic chart](https://github.com/eliottcassidy2000/abstract-structures/blob/90d18ce0e9e89d072f5eda554e79d574f82fadbf/matrix-tournament/a203069-128-row-bandwidth-and-clique-obstruction.md) reaches bandwidth 50 by enumerating error masks. A different exact algorithm reaches bandwidth **54**, so **any** unrestricted seam below 960 errors must contain a bad edge spanning at least **55** positions in the order of occurrence of 1,…,128 in A203069. The unrestricted bracket remains 944–960.
 
 ## Eliminate variables instead of enumerating masks
 
@@ -16,7 +16,8 @@ Maximize the second sum by integer factor elimination. At each step choose a var
 | 51 | 24 | 401 | 16 | 2462 | 960 |
 | 52 | 30 | 541 | 20 | 2548 | 960 |
 | 53 | 36 | 724 | 23 | 2660 | 960 |
+| 54 | 42 | 919 | 26 | 2768 | 960 |
 
-This verifies the preceding width-50 bound and extends it three steps without iterating 2^36 masks. The biggest table at 53 has 2^22 entries after maximizing over its eliminated bit. The low-four-bit pullback still supplies a witness at width 21 and hence at all the new widths. The proof does not count the optimal masks at these larger widths.
+This verifies the preceding width-50 bound and extends it four steps without iterating 2^42 masks. The biggest table at 54 has 2^25 entries after maximizing over its eliminated bit. The low-four-bit pullback still supplies a witness at width 21 and hence at all the new widths. The proof does not count the optimal masks at these larger widths.
 
-[Dependency-free Node replay](./replays/a203069_128_band_min_sum_elimination_20261213.js), which computes the affine space directly from the greedy sequence and checks the exact integers.
+[Dependency-free Node replay](./replays/a203069_128_band_min_sum_elimination_20261213.js), which computes the affine space directly from the greedy sequence and computes the exact integers. Run with argument 54 to reproduce the last line; it uses more time and memory than the default 53.
