@@ -154,3 +154,17 @@ if(paths!==166)throw Error('centered path count');
 ```
 
 These are modular obstruction-clock results. They do not establish the occurrence or frequency of any prime tuple, nor change the separate 64-row seam minimum.
+
+### Exact enumeration of equality clocks
+
+Let c_N count equality words on a *labeled* N-clock (rotations are not quotiented), N≥22. The tight graph gives the formal identity
+```
+sum_(N≥1) c_N z^N/N = -log((1-z^18)^2-z^90),
+```
+where the coefficients at N<22 are the formal tight-word counts rather than a census of small aliased clocks. To see this, a legal cyclic binary word determines its 39-window state at each position, so c_N is the trace of the Nth power of the tight adjacency matrix. Identifying two branch states with identical outgoing rows preserves all positive power traces: factor the original adjacency as replication times the matrix of representative rows, and reverse the two factors to obtain the graph of identified states. The same reasoning applies to each branch identification. Eliminating deterministic chains now gives a two-state weighted transition matrix with diagonal z^18 and off-diagonal z^45. The determinant of I minus the original z-weighted adjacency is the determinant of I minus this weighted matrix (eliminate the internal chain blocks, whose determinants are 1). The formal trace-log identity gives the formula.
+
+Putting N=18m, expansion yields the exact labeled count
+```
+c_(18m) = 36 + 18m sum_(j=1..floor(m/5)) binom(m-3j-1, 2j-1)/j.
+```
+Indeed the two pure cycles contribute 36; the jth mixed contribution comes from z^(90j)/(j(1-z^18)^(2j)) in the logarithm. For instance c_90=126: there are the 36 purely periodic labelings and the 90 rotations of the first mixed chart. No smaller equality clock can have a mixed chart. This gives the exact multiplicity at the optimal *unrounded* density, not the optimum or count at other residues of N.
