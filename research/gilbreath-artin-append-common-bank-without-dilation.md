@@ -1,0 +1,9 @@
+# A large common-start append bank without primorial dilation
+
+The [Artin staircase](https://github.com/eliottcassidy2000/math/commit/a81385fe24833f9b8a073fc3d09ce92c7884b452) requires a primorial if all append options must have a common start. At dilation 2, a maximal common-start subbank has size Θ(2^k/k), and the bank can be chosen to have equally many safe and unsafe options.
+
+Put X=2^k and translate the halved undilated label positions by −1. The fixed labels are {−1,2,4,…,X}; at every odd prime these are units. The new label is Y=X+z+1 in [X+1,2X−1]. With dilation 2 and tolerance one the odd Y have apex 0 and the even Y have apex 2. Choose Y to be either a prime in (X,2X) or twice a prime in (X/2,X). Every chosen label also misses zero at odd primes ≤X/2. At larger primes the full union contains fewer labels than the prime, for sufficiently large X by the prime number theorem. The actual offsets after dilation are even, so the prime 2 is harmless. This gives a common legal start class at every prime. The two subbanks have sizes asymptotic to X/log X and X/(2 log X), respectively; one can trim to equal size while still keeping Θ(X/log X) labels.
+
+For necessity, common admissibility at dilation 2 excludes one residue class from the candidate interval at each odd prime. Apply the [arithmetic large sieve](https://doi.org/10.1112/jlms/s1-43.1.93) with moduli up to √X, omitting 2. Its denominator is ≫log X by the one-hole Euler product and truncation as in the [fixed-shape switch proof](https://github.com/eliottcassidy2000/math/commit/a3c5d90abb0c1b2642f9f2f6f857df2e707ca9b2). So every common bank has size O(X/log X), regardless of the chosen residues.
+
+This is a joint congruence statement, not a simultaneous prime realization. A common set of start classes still leaves the separate work of forcing skipped composite labels and obtaining primes for each desired option.
