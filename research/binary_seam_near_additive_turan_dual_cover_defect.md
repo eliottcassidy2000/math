@@ -92,3 +92,25 @@ At e=4 this is eight, equal to \(\binom{16}{2}/15\). Thus the ideal additive sig
 In the first obstructed dimension the eight failures do not form an arbitrary matching. At equality in the affine witness double count, every affine image of the six-set has *exactly one* failed edge. Its six addresses form an affine circuit: no four have XOR zero, and therefore every triple and every quadruple drawn from it is affinely independent. Any pair of incident failed edges can be embedded in a circuit by affine transitivity on triples. Any two disjoint failed edges with different additive differences can likewise be embedded, since their four endpoints have nonzero XOR and hence are affinely independent. Either pair would violate the exactly-one condition.
 
 Thus every two failed edges at equality are disjoint and parallel, that is, share the same nonzero additive difference d. At \(q=16\), all eight edges then comprise the full translation matching \(i\leftrightarrow i+d\). Conversely the F₈ pullback realizes exactly that matching in each direction by a change of coordinates. This classifies the ideal defect graph in all minimizers, not just its size; it adds to [Euler's independent parity proof of the sharp count](https://github.com/eliottcassidy2000/translations/commit/61b816364d54677437356bf0fef35386ae72a99e). For \(q>16\) exact equality in the one-in-fifteen bound is impossible, since a parallel matching has at most q/2 edges whereas \(\binom q2/15>q/2\).
+
+## Every direction-only read is quadratic; all quadratic optima are eight fibers
+
+[Hadamard's sharp quadratic bound](https://github.com/eliottcassidy2000/math/commit/8b922878594db35884ad2bbafdf24450462610c5) leaves a stricter structural question: can a degree-three-or-higher map improve the optimum while still hiding all its effects in the displacement? No. Direction-only dependence itself forces a quadratic row map, independently of any degree hypothesis, and every quadratic optimum has a rigid error-mask shape.
+
+Let \(f:E\to E^*\) be any row map, subtract \(f(0)\), and set \(P(x)=f(x)(x)\). Direction-only dependence means
+\[
+(f(x)+f(y))(x+y)=P(x+y)\qquad(x,y\in E).
+\]
+Equivalently
+\[
+P(x+y)+P(x)+P(y)=f(x)(y)+f(y)(x).
+\]
+The right side has no squarefree monomial involving degree at least two in x **and** degree at least two in y. For every monomial of P of degree at least four, partition its distinct variables into two sets of size at least two. The corresponding mixed monomial occurs in \(P(x+y)\) and cannot come from any other support in P. Thus \(P\) has degree at most three. With y a coordinate basis vector, the identity shows \(f(x)(y)\) is a first difference of P plus an affine function, hence is quadratic. Conversely every cubic-or-lower P with \(P(0)=0\) arises this way. For a linear monomial \(x_i\) put \(x_i\) in component i of f; for \(x_i x_j\) put \(x_j\) in component i; for \(x_i x_j x_k\) put the product of the other two variables in each of components i,j,k. These termwise constructions have the required diagonal and the required mixed polarization.
+
+Now \(B(d)=1+P(d)\), the illegal-direction indicator, is cubic with \(B(0)=1\). For \(e\ge3\), a nonzero Boolean polynomial of degree ≤3 has support of size at least \(2^{e-3}\), with equality only on an affine subspace of codimension three. Here is the needed elementary equality proof. The support lower bound for degree d follows by induction, restricting in a coordinate: if both halves are nonzero apply the same degree bound to each; if one is zero, factor out that coordinate or its complement to lower the degree on the nonzero half by one. At equality, after any invertible affine change of variables, a hyperplane that splits the support must split it exactly in half by that same bound. Translate a support point to zero. Its indicator then has Fourier coefficients equal to its support size on the annihilator of its span, and zero elsewhere (a split hyperplane gives a zero coefficient). Fourier inversion forces it to equal the indicator of that span. The case of a singleton is immediate. Since \(B(0)=1\), no translation is needed for B itself: its minimum support is a *linear* codimension-three subspace.
+
+Hadamard's other case, a quadratic map whose edge bit varies with starting row, costs at least \(q^2/16\) failed comparisons. This is strictly above the directional optimum \(q(q/8-1)/2\). Consequently **every quadratic optimum** has exactly the error mask
+\[
+\{\,\{x,y\}: x\ne y,\;x+y\in H\,\},
+\]
+where H is an \((e-3)\)-dimensional linear subspace. These are the eight equal clique-fibers of the projection onto \(E/H\). Conversely each H works by pulling back the F₈ solution. There are \({e\brack3}_2\) distinct optimal masks, and each has \(2^{e+\binom e2}\) assignments, by the previously proved homogeneous kernel. This extends the [16-row exact matching classification](https://github.com/eliottcassidy2000/translations/commit/00077689a53fed6995b46ee65c912c95d6c42a2a). It does not exclude improvement by higher-degree maps whose edge bits genuinely depend on the base row.
