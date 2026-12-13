@@ -90,3 +90,23 @@ for(let h=1;4*h-2<=p;h++)for(let u=1;u*u*(4*h-2)<=p;u++){
 }
 console.log({p,hits,best,reps});
 ```
+
+### Extending the finite scan
+
+At ten million, the same full bank with q≤10,000 certifies 664,568 of the 664,578 odd primes. Increasing the prime cutoff to 23,399 handles nine of the ten misses, again leaving only 3361, which the preceding exhaustive scan shows cannot have a prime port at all. A single composite port q=99 then covers the remaining case in this finite range. Here is a standalone replay for the nine additional witnesses, starting with the ten misses from the first replay at N=10,000,000. At that N remove the truncation `first.length<10` if using the first replay for a general larger scan.
+
+```js
+const bound=23399,odd=[1279177,2098363,5018833,5728867,7471591,7555927,9171607,9699769,9744001],out=new Map(),spf=new Uint16Array(bound+1);
+for(let i=2;i*i<=bound;i++)if(!spf[i])for(let j=i*i;j<=bound;j+=i)if(!spf[j])spf[j]=i;
+for(let q=10003;q<=bound;q+=4)if(!spf[q]){
+ let a=(q+1)/4,n=a,R=[[1,1]];
+ while(n>1){let l=spf[n]||n,e=0;while(n%l===0){n/=l;e++}const S=[];let d=1,t=1;for(let j=0;j<=2*e;j++){if(j){if(j<=e)d*=l;else t*=l}for(const [x,y] of R)S.push([x*d,y*t]);}R=S;}
+ for(let [d,t] of R)for(const p of odd)if(!out.has(p)&&((4*d*t)%q)*(p%q)%q===q-1){
+  const h=d/t,u=a/d,v=((4*d*t*p+1)/q+1)/(4*d);
+  const [P,H,U,V,T]=[p,h,u,v,t].map(BigInt),x=H*U*V,y=P*H*T*U,z=P*H*T*V;
+  if(4n*x*y*z!==P*(x*y+x*z+y*z))throw Error("bad");
+  out.set(p,{q,h,u,v,t});}
+ if(out.size===odd.length)break;
+}
+console.log({out:[...out],remain:odd.filter(p=>!out.has(p))});
+```
