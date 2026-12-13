@@ -47,3 +47,25 @@ At B=222 the affine equation reads w_x=75−8D(x). Using the degree parity, w_x�
 **H inside the simplex (m=17).** On each H-half every singleton bit is balanced, since its column is neither zero nor H. Thus the conditional mean of W on both halves is 15. Globally the variance is 30/4 by pairwise independence. The allowed residues W mod16 are r₀=3−J and r₁=J+2, with r₀+r₁≡5. For a residue r∈{0,…,14} the only values in [0,30] are r,r+16, and a mean of 15 forces conditional variance (15−r)(r+1)≥15. For residue 15 the only value is 15 and the variance is zero. If neither residue is 15, their average variance is at least 15. If one is 15, the other must be 6, giving average variance 63/2. Both contradict 30/4.
 
 This excludes 222. Hence the known upper bound 224 is the exact unrestricted minimum, and averaging over affine six-flats yields bad-pair density at least 224/2016=1/9 in all larger ranks. This does not classify all 224-error seams.
+
+## Explicit upper-bound witness and parallel proof
+
+Using three-bit rows, one valid covector table in binary numerical order is (2,5,4,7,6,3,1,0). Its 28 comparisons are all good. In six dimensions project each row to its lower three bits and use the corresponding covector on those same three coordinates. Exactly the pairs within each of the eight fibers of size eight are bad: 8·binom(8,2)=224. An independent [anchored-groups proof](https://github.com/eliottcassidy2000/math/blob/3898b6f47885986a2c1e98fbb0c2fdb3612c9b90/research/littlewood_additive_seam_exact_64_by_anchored_groups_20261213.md) also obtains the minimum by excluding 54 in a five-flat; the affine-code proof here requires only the exclusion of 52.
+
+```js
+const witness=()=>{
+ const par=x=>{let y=0;while(x){y^=1;x&=x-1;}return y;};const R=new Map;
+ for(let x=0;x<8;x++)for(let y=x+1;y<8;y++){
+  const d=BigInt(x^y);let m=(d<<BigInt(3*x))|(d<<BigInt(3*y)),b=1;
+  while(m){const l=m&-m;if(!R.has(l)){R.set(l,[m,b]);break;}const [t,c]=R.get(l);m^=t;b^=c;}
+  if(!m&&b)throw Error("inconsistent");
+ }
+ let v=0;
+ for(let j=23;j>=0;j--){const k=1n<<BigInt(j);if(R.has(k)){const [m,b]=R.get(k);if(par(Number(m)&v)!==b)v|=1<<j;}}
+ const h=Array.from({length:8},(_,j)=>(v>>(3*j))&7);
+ for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)if(!par((h[i]^h[j])&(i^j)))throw Error();
+ let B=0;for(let i=0;i<64;i++)for(let j=i+1;j<64;j++)if(!par((h[i&7]^h[j&7])&(i^j)))B++;
+ return {h,B};
+};
+console.log(witness());
+```
