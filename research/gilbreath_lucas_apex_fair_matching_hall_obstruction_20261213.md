@@ -24,6 +24,14 @@ For contrast, the concurrent [length-one weighted-path theorem](https://github.c
 
 The new obstruction concerns acceptance after observing a fixed exchangeable block. It does not license conditioning on an arbitrary prime-derived chart or revealing the selected pair on a nonexchangeable event. The [raw-query and one-mark certificates](https://github.com/eliottcassidy2000/math/blob/b4b035613f003bacbe746de907dbbcf5d0944180/research/gilbreath-lucas-interval-exact-raw-query-costs.md) address a different problem: forcing the verdict rather than maximizing the rate at which the observed verdict can serve as a fair bit.
 
+## Several exchangeable guards for the XOR exception
+
+The concurrent [one-guard formula and unrestricted ranking](https://github.com/eliottcassidy2000/math/commit/c0b4cbc2e51353b2a4ec754faf5911b1de81c072) extend to $r$ guards on the full XOR of $n$ data bits. If $D_k$ is the difference of output counts in total weight $k$, then $D_k=[x^k](1-x)^n(1+x)^r$. The optimal rejection, not acceptance, is
+```
+sum_k abs(D[k]) p^k (1-p)^(n+r-k).
+```
+Match $m=\min(n,r)$ disjoint data–guard pairs. Inspect them in a fixed order; if one differs, swap the first differing pair. This preserves which pair is first, changes the data XOR, and rejects with probability $(p^2+(1-p)^2)^m$. The two rates are exactly equal for every bias when $|n-r|\le1$. To see this, factor the signed enumerator as $(1-x^2)^m(1\pm x)^{|n-r|}$. In degree gap zero or one, each coefficient has a unique contributing term, so summing absolute values preserves the product of the two unsigned evaluations (with the total length homogenized). If $m>0$ and the gap is at least two, the $x^2$ coefficient already combines terms of opposite signs, $-m$ and $\binom{|n-r|}{2}$. The first-differing fixed-pair-bank rule is then strictly suboptimal at every interior bias. This does not condemn adaptive single swaps: the singleton weighted-path theorem above allows a different pair for each word.
+
 ## Exact replay
 
 All 438 layers across the Lucas charts for $2\le n\le10$ are tested by augmenting paths. The list of deficits has one entry. Save the following as JavaScript and run with Node.
