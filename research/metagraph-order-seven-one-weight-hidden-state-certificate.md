@@ -73,3 +73,68 @@ function trial(){
 const out=trial();if(q!==1024||F.length!==456||out.some(x=>x!==q))throw Error('rank certificate');console.log({n,q,g:F.length,out});
 
 ```
+
+## Independent short-word certificate
+
+There are **236** distinct next-class histograms among the 1,024 marked suffixes. Nevertheless the past and future word spans are both full by length four: modulo 2 the cumulative ranks at lengths 0 through 4 are **1, 194, 656, 912, 1024** in each direction. Therefore joint probabilities of words of length at most eight already give a full-rank witness (clear the row and column powers of 32 before reducing modulo 2). The smaller ranks at lengths below four are stated only over F₂; we do not infer a rational lower bound on the needed word length from them.
+
+This second replay does not use the first one's class canonizer. Once it encounters a chart from a new isomorphism class, it generates that class's entire fiber by enumerating the representative's Hamilton spines and re-encoding their chords. Its word elimination processes only a basis at each depth, because applying any class matrix to a dependency preserves that dependency. Packing coordinates as binary words makes this replay short and deterministic.
+
+```js
+
+const pairs=n=>Array.from({length:n},(_,i)=>Array.from({length:Math.max(n-i-2,0)},(_,k)=>[i,i+2+k])).flat();
+function bank(n){
+ const E=pairs(n),S=pairs(n-1), t=1<<E.length,owner=new Int32Array(t).fill(-1),C=[];
+ for(let m=0;m<t;m++)if(owner[m]<0){
+  const A=Array(n).fill(0),path=[];
+  for(let i=0;i<n-1;i++)A[i]|=1<<(i+1);
+  E.forEach(([i,j],k)=>{if(m>>k&1)A[i]|=1<<j;else A[j]|=1<<i});
+  const cur=C.length;C.push([]);
+  function visit(L,used){
+   if(path.length===n){let k=0;E.forEach(([i,j],h)=>{k|=(A[path[i]]>>path[j]&1)<<h});if(owner[k]>=0&&owner[k]!==cur)throw Error('two owners');owner[k]=cur;return;}
+   let next=(L<0?(1<<n)-1:A[L])&~used;
+   for(;next;next&=next-1){let bit=next&-next,j=31-Math.clz32(bit);path.push(j);visit(j,used|bit);path.pop();}
+  }
+  visit(-1,0);if(owner[m]!==cur)throw Error('self not found');
+ }
+ for(let m=0;m<t;m++){
+  let l=0,r=0;
+  S.forEach(([i,j],h)=>{l|=(m>>E.findIndex(e=>e[0]===i&&e[1]===j)&1)<<h; r|=(m>>E.findIndex(e=>e[0]===i+1&&e[1]===j+1)&1)<<h});
+  C[owner[m]].push([l,r]);
+ }
+ return [1<<S.length,C];
+}
+function depths(q,C,rev){
+ const v0=new Uint32Array(q/32).fill(0xffffffff),basis=Array(q);let count=0;
+ function add(v){
+  const w=v.slice();
+  for(let b=0;b<w.length;b++)while(w[b]){
+   let j=32*b+31-Math.clz32(w[b]&-w[b]),p=basis[j];
+   if(!p){basis[j]=w;count++;return true;}
+   for(let i=b;i<w.length;i++)w[i]^=p[i];
+  }
+  return false;
+ }
+ let front=[v0],A=[1];add(v0);
+ while(front.length&&count<q){
+  const next=[];
+  outer:for(const u of front)for(const es of C){
+   const v=new Uint32Array(q/32);
+   for(const pair of es){
+    const a=pair[rev],b=pair[rev^1];
+    v[a>>5]^=((u[b>>5]>>>(b&31))&1)<<(a&31);
+   }
+   if(add(v)){next.push(v);if(count===q)break outer;}
+  }
+  front=next;A.push(count);
+ }
+ return A;
+}
+const n=7,[q,C]=bank(n);
+const M=Array.from({length:q},()=>[]);
+C.forEach((es,i)=>{const c=new Map();for(const [a,b] of es)c.set(a,(c.get(a)||0)+1);for(const [a,x] of c)M[a].push(i+':'+x);});
+const profiles=new Set(M.map(x=>x.join())).size,A=[depths(q,C,0),depths(q,C,1)];
+if(profiles!==236||A.some(r=>r.join()!=='1,194,656,912,1024'))throw Error('word-span replay');
+console.log({q,classes:C.length,profiles,A});
+
+```
