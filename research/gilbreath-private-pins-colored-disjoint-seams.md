@@ -26,6 +26,8 @@ For mod 3, both A and B individually require pin 27: each has a binary, wheel-ad
 
 The odds/evens distinction is material: increasing m is not a monotone refinement unless there is divisibility. Parity alone and mod 3 alone both fail on the four cones; their join passes with one private exact pin. Mod 5, an odd-modulus alternative, already permits disjoint sets {26}, {25,27}, {24,28}, and the empty set. This is not geometric clearance of the original tips; two tips already lie on the triple-slope line itself.
 
+**Include the fourth clique member.** [Gauss's sheet calculation](https://github.com/eliottcassidy2000/math/commit/57483984ab3f77bdbb854ba3b85b305bc4a81df8) adds the cell (23,7), whose top word is (2,1,2,1,2,7,2,3), cap 7 and apex 4. With this cell and the preceding four, the costs for m=2,3,4,5,6,7 are respectively impossible, impossible, 7, impossible, 1, 0. In particular the one exact mod-six pin at 24 still works; the cheap mod-five scheme for four cells no longer extends. This is a strict distinction between the arithmetic read and the number of necessary physical sheets.
+
 ## Square-sum and knight coordinates carry different seam data
 
 A and C have tip displacement (3,1) in (x,t). Subtract the unit-slope coordinate: (x,t)->(x−t,t), so the displacement is the legal knight step (2,1). Adding the square-sum reflection x->25−x instead gives the signed knight step (−2,1) in (25−x+t,t). This labels the two ports but does not assert that knight steps in general preserve a winner.
@@ -84,6 +86,10 @@ function best(m){
   pick(0,0);return val;
 }
 if([2,3,4,5,6,7].map(best).join()!=="Infinity,Infinity,5,5,1,0")throw Error("pin table");
+intervals.splice(2,0,[23,30]); top.splice(2,0,g.slice(23,31));
+if([2,3,4,5,6,7].map(best).join()!=="Infinity,Infinity,7,Infinity,1,0")throw Error("five-cell pin table");
+if(g.slice(58,63).join()!=="1,5,7,2,1")throw Error("cross-owner input");
+if([g.slice(58,61),g.slice(60,63),[1,5,1],[1,2,1]].map(apex).join()!=="2,4,0,0")throw Error("cross-owner seam");
 function paths(n){
   const adj=Array.from({length:n+1},(_,u)=>Array.from({length:n},(_,i)=>i+1)
     .filter(v=>u!==v&&Number.isInteger(Math.sqrt(u+v))));
