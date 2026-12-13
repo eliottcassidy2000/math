@@ -50,3 +50,7 @@ go([],0);
 const B=[0,8,24,32,42,50,60,68,72,80,84],E=[[14,18],[74,78]];
 console.log(total,[2,3,5,7,11,13,89].map(p=>[p,criterion(B.map(x=>x%p),E.map(w=>w.map(x=>x%p)))]));
 ```
+
+## Sharp capacity when all settings must pass the wheel
+
+If the baseline occupies b<p residues, there can be at most **p−b−1** always-decodable independent switches if every setting must leave some residue unoccupied. Each switch has a distinct private endpoint. If there are p−b switches, choosing all those endpoints fills every unmarked residue at once. The bound is attained abstractly by an unmarked star on the p−b remaining residues: its leaves each identify a bit, and there are too few edges to fill every vertex for any setting. The union across settings can nevertheless cover the entire prime wheel. This combines the private-endpoint result with [Hadamard’s independent unmarked-tree obstruction](https://github.com/eliottcassidy2000/math/commit/ad9d6679a523af3381dd4ba568b3b7bc59a22af9) but does not assert realizability by switches at a fixed raw gap cap. Moreover, injective components must themselves be stars: parallel edges have no private endpoint, and a path of length three would contain an edge whose two endpoints both have degree ≥2. In a star with at least two edges no leaf may be marked by the baseline.
