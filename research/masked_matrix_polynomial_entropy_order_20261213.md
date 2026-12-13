@@ -26,6 +26,14 @@ At width 36 take x=(2,2,9,9,14) and y=(1,4,6,12,13). Both square sums are 366, a
 
 At width **18**, the four-block masks (1,4,5,8) and (2,2,7,7) both have square sum 106 and cube sum 702. Their products are 160 and 196, so the second has lower rate despite matching not just all three cut ranks but also the cubic moment. The exact bounded census below checks that this is the first positive four-width collision of those three moments and the only pair at width 18. Tensoring the width lists multiplies each power sum, so recursive products keep matching all three power sums and amplify the rate gap linearly.
 
+## Extension to every Frobenius error exponent
+
+The same order extends [Hadamard's three-block reliability comparison](https://github.com/eliottcassidy2000/math/commit/48f40c4117ce82fcc3dc4c5be3d77b7944861232) to arbitrary numbers of blocks, even without matching the cubic moment. For 1<a<2 let C_a=(∫_0^∞ s^(a−2)/(1+s) ds)^−1>0. Substitution gives x^a=C_a∫_0^∞ t^(a−2)x²/(x+t)dt. Taking differences and integrating by parts as above yields
+
+    Σ x_i^a − Σ y_i^a = −a C_a ∫_0^∞ t^(a−1) log(Q_x(t)/Q_y(t)) dt.
+
+Both endpoints vanish, using the same matched moments. Thus strict positive-ray polynomial dominance orders every width power in (1,2), including all powers 2(1+t)/(3/2+t) in the equilateral KL dual. For each positive error exponent choose a finite minimizer of the higher-rate mask's dual, and compare the other dual at that same parameter. At zero error exponent the direct Shannon integral applies. Hence the new unequal-cubic five-block twins are strictly ordered at **every** exponent, not just at the untrimmed endpoint.
+
 ### Archive ledger
 
 - [March forward-arc moment spectrum](https://github.com/eliottcassidy2000/math/blob/7471ac92a23a579ffab43582b792a250336e4db4/04-computation/f_poly_moment_analysis.py): identical low moments leave higher observable data invisible; that tournament statistic does not order these block entropies.
