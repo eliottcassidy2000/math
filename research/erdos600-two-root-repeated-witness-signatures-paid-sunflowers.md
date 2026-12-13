@@ -14,3 +14,11 @@ For each vertex p in P, pay for the whole old triangle containing up. There are 
 - the simple graph of the two-extra witness types for that oriented root pair has maximum degree at most g+4 and each edge type has multiplicity at most g+8. This bounds local congestion without excluding a large matching of disjoint witness pairs.
 
 As a control, if the common core is empty the proof reduces to the unconflicted one-sided insertion move. If all extra witness pairs are disjoint, the paid core route can give no such gain; the new constraint should not be applied to that case. The general Erdős #600 gap remains open.
+
+## Several profitable cores can be charged together
+
+For a fixed oriented root pair, let m(E) count occurrences of an exact extra-witness set E. Pay the union of all cores E with m(E)>4|E|. Every selected candidate's extras disappear, so no new spoke conflicts through an extra witness. The number of lost primary pages is at most the number of paid triangles, and overlap can only lower that number. Hence
+`Σ_E (m(E)−4|E|)_+ ≤ g.`
+This is stronger than bounding each repeated signature separately: at most g types can be repeated more than four times their size.
+
+For the simple graph H of two-extra witness types, select vertices of degree at least five that have pairwise disjoint closed H-neighborhoods. At each selected center p use one candidate per incident type, and pay its old root triangle. The chosen type sets are disjoint and the residual petals lie in disjoint H-neighborhoods. Extra vertices cleared accidentally by a different payment neither cost an additional triangle nor introduce any new conflict. The same proof gives `Σ_p (deg_H(p)−4)≤g` for every such packing. Since Δ(H)≤g+4, a greedy distance-two packing has size at least the number of degree-≥5 vertices divided by 1+(g+4)². Thus in a bounded-gap host, each oriented root pair's two-extra graph has only O_g(1) vertices of degree above four. Neither statement rules out a large bounded-degree remainder.
