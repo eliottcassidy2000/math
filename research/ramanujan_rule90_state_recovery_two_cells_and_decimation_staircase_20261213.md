@@ -68,3 +68,7 @@ for(const N of [5,10,12,15,21,30,36,45,63,90,126])for(const s of [0,1,2])for(con
 }
 console.log({checks});
 ```
+
+## Shifted contrast: one cell on an odd carrier
+
+The [shifted inverse clock](https://github.com/eliottcassidy2000/math/commit/79be4312ebb346e0f159eceff1640f9191fb2856) uses S=TR=1+T². For each nonzero temporal λ there is only one spatial z, the unique square root of λ+1. Thus on an **odd** spatial ring two inverse roots no longer collide, and one fixed cell suffices to recover the entire promised periodic state without decimation. This is independent of whether that ring realizes every target time word. On an even carrier this uniqueness does not remove the thickened root: for promised period 2^s·3^k the selected spatial blocks have length l'=2^min(h,s+1), since the shifted polynomial is a square at each root. With sampling stride 2^b·3^a the valuation factor becomes g'=min(l',2^(b+1)). Use the same staircase theorem with each μ counted over the single spatial root per eligible λ. In particular, at stride one on any even ring with nonzero promised space, two adjacent cells are again necessary and sufficient. The shift trades ordinary inverse-root ambiguity for inseparability at repeated roots.
