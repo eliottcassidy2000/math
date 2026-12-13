@@ -49,3 +49,25 @@ $
 For each nonzero normal $a$, distinguish the two parallel halves by whether they contain $x$. If $a|_K\ne0$, both pullback halves have eight fibers of size $q/16$ and initial cost $A$. The one excluding $x$ stays optimal. The one containing $x$ also stays optimal if $a=\delta$, since no difference inside it sees $\delta$. For the seven other normals with $a|_K=\delta|_K$, the new row toggles $q/4$ edges in that half and none was bad: $\delta$ vanishes on $K\cap\ker a$. For the $q-16$ normals with $a|_K$ neither zero nor $\delta|_K$, that restriction is nonzero, so $q/32$ toggled edges were bad, giving increase $q/4-2(q/32)=3q/16$. The seven nonzero normals annihilating $K$ give four undivided fibers on each half, raising the baseline to $A+q^2/64$. On the side containing $x$ the edit toggles $q/16$ bad edges and $q/4$ edges in all, giving a further $q/8$.
 
 In particular $q-8$ of the optimal halves exclude the defect row, and precisely one contains it. The normal of that exceptional half is the row change itself. Direct pair counting at 64, 128 and 256 rows agrees with all five multiplicities.
+
+
+## Whole cost distribution on affine k-flats
+
+The same calculation gives every cost, not just the optimal-flat count, at every lower dimension. Write the ambient dimension as $s$, the baseline fiber direction dimension as $d=s-3$, and the change as $\delta$ at row $x$, with $\delta|_K\ne0$. For a $k$-flat direction $D$, put $t=\dim(D/(D\cap K))$ and $j=k-t$. The unedited cost is $b_t=2^t\binom{2^j}{2}$. Use binary Gaussian coefficients, with impossible parameter choices counted as zero. Define
+$
+A_t={d\brack j}_2{3\brack t}_2\,2^{t(d-j)},\quad
+B_t={d-1\brack j}_2{3\brack t}_2\,2^{t(d-j)},\quad
+C_t={d-1\brack j}_2{3\brack t}_2\,2^{t(d-1-j)}.
+$
+Here $A_t$ counts all such $D$, $B_t$ those with $D\cap K\subseteq\ker\delta$, and $C_t$ those with $D\subseteq\ker\delta$. Indeed choose the intersection in $K$ and the image in the three-bit quotient; each lift is the graph of a linear map into the quotient of $K$ by that intersection. Inside $\ker\delta$ the kernel dimension drops by one but the image still ranges over the full three-bit quotient.
+
+For each $t$, the three contributions to the full cost histogram are
+$
+\begin{array}{c|r}
+\text{cost}&\text{multiplicity}\\ \hline
+b_t&(2^{s-k}-1)A_t+C_t\\
+b_t+2^{k-1}&B_t-C_t\\
+b_t+2^{k-1}-2^{k-t}&A_t-B_t.
+\end{array}
+$
+Sum contributions when displayed costs coincide. All translates but one avoid $x$. In the translate through $x$ there is no change if $\delta|_D=0$; otherwise $2^{k-1}$ edges toggle. The number of previously bad edges toggled is zero if $\delta|_{D\cap K}=0$, and $2^{j-1}$ otherwise. Terms with impossible restrictions contribute no flats. In particular the last row can be a decrease when $t=0$, or yield an unchanged count when $t=1$. The formula includes the affine-half spectrum above and refines the [optimal-flat count](https://github.com/eliottcassidy2000/math/blob/1a0e0d230fa0d5e261ebe962f34718443ee2dbdc/research/cauchy_additive_seam_second_cost_optimal_flat_profile_20261213.md).
