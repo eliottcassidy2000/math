@@ -18,6 +18,11 @@ Every occupied vertex of a nonzero real trade has support degree at least two by
 
 Now let a nonzero trade be the difference of two binary covector-seam masks. Its support has even parity on every affine two-plane, since each mask does. For any occupied edge uv there are q/2−1 affine two-planes through it; each must contain a distinct additional occupied edge. If there are only q/2 occupied edges, every pair of support edges must therefore lie in a common plane. Disjoint coplanar edges are parallel over F₂. If there is a disjoint pair, any nonparallel edge must meet both and so lies within their four vertices; any third parallel edge outside those four vertices would be disjoint from this nonparallel edge. Hence the whole support is either a parallel matching or lies in one four-vertex square. A parallel matching violates degree balance; a square has at most six edges. If there is no disjoint pair, the support is a star or a triangle, neither of which can have all signed degrees zero. For q≥16 that excludes equality q/2, and smaller sizes were already excluded by the plane count. The support size is even because every signed direction sum is zero and the weights are ±1. Thus at least q/2+2 edges change. This distinguishes arbitrary binary tomography from tomography of realizable seam masks; it does not settle the optimal seam distance.
 
+
+## Exactly which quarters see a single hexagon
+
+Restrict the two-dimensional normal space of a quarter to the affine three-flat carrying a hexagon. At ranks zero and one, the quarter cuts out either nothing, the whole carrier, or a carrier half. Each of those sees total zero. At rank two it cuts an affine line, and the sum is nonzero precisely for one of the six actual trade edges. For any fixed two-dimensional normal space in the carrier dual, the lifts of that space to the ambient dual are the graphs of maps into the carrier annihilator. There are 2^(2(r−3)) lifts. For each actual trade edge there is one carrier normal space (annihilating its direction) and one side of every lift containing that edge. Therefore exactly **6·2^(2(r−3))=3q²/32** named quarters detect this trade, each with response ±1. At q=64 that is 384 quarters. This counts the full bank, not an optimized detecting subset.
+
 ## Finite spanning replay
 
 The integer check uses modular elimination at 101. It takes just the translated hexagons needed for the Fourier spanning argument and verifies all ledger identities before eliminating. Finding the predicted rank modulo 101 also certifies that rank as a lower bound over the reals.
@@ -51,4 +56,21 @@ function run(q){
  return [q,rank];
 }
 console.log([8,16,32].map(run));
+
+function visible(q) {
+ const u=1,v=2,w=4,edges=[];
+ let x=0,i=0;
+ for(const d of [u,v,w,u,v,w]) {edges.push([x,x^d,((i++&1)?-1:1)]); x^=d;}
+ let yes=0;
+ for(let a=1;a<q;a++)for(let b=a+1;b<q;b++)if((a^b)>b){
+  let readings=[0,0,0,0];
+  const key=x=>2*dot(a,x)+dot(b,x);
+  for(const [x,y,sign] of edges)if(key(x)===key(y))readings[key(x)]+=sign;
+  yes+=readings.filter(Boolean).length;
+ }
+ if(yes!==3*q*q/32)throw Error("visibility");
+ return [q,yes];
+}
+console.log([8,16,32,64].map(visible));
+
 ```
