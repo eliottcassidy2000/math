@@ -2,7 +2,7 @@
 from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
-from itertools import combinations
+from itertools import accumulate, combinations
 from math import isqrt, prod
 from pathlib import Path
 
@@ -186,6 +186,20 @@ def minimum_top_probes(groups, true_gaps):
     return probes
 
 
+def seven_failures(blocks):
+    walks = [(3,)]
+    for alternatives in blocks:
+        next_walks = []
+        for walk in walks:
+            for word in alternatives:
+                tail = tuple(accumulate((2*v for v in word), initial=walk[-1]))[1:]
+                if all(v == p or v % p for v in tail for p in (3,5)):
+                    next_walks.append(walk + tail)
+        walks = next_walks
+    return sorted((walk[-1], [i for i,v in enumerate(walk) if v != 7 and v % 7 == 0])
+                  for walk in walks)
+
+
 def verify_against_primes(rows):
     primes = [n for n in range(3, 2000, 2) if all(n % k for k in range(2, isqrt(n)+1))]
     gaps = [(b-a)//2 for a,b in zip(primes, primes[1:])]
@@ -218,9 +232,15 @@ def main():
     for wheel, count in expected.items():
         states = sieve_paths(blocks,wheel)
         assert sum(states.values()) == count
+        if not wheel:
+            assert len(states) == 192 and states[947] == 17614
+            assert sum(n for x,n in states.items() if (x-947) % 105 == 0) == 36283475
         if len(wheel) == 3:
             assert states == {947:1}
         print(wheel, count)
+    failures = seven_failures(blocks)
+    assert failures == [(947, []), (959, [159]), (959, [159]), (1139, [157])]
+    print("All multiple-of-seven witnesses after the 3 and 5 tests:", failures)
     top = verify_against_primes(rows)  # Independent of the preceding decoder.
     probes = minimum_top_probes(groups, top)
     assert len(probes) == 15
