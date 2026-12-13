@@ -71,3 +71,9 @@ rec(0,0n,0n);
 if(n!==144||JSON.stringify(hist)!=='{"7":36,"11":36,"13":36,"14":36}')throw Error(JSON.stringify(hist));
 if(syndrome([0,1,1,11,15,27,3].reduce((a,r,i)=>a^masks[i][r],0n))!==13)throw Error("Selfridge rail");
 ```
+
+## Recovering the shifted spatial seed, rather than an output word
+
+Ramanujan's adjacent-cell question has a simple exact answer for the **shifted** rule. From `S²=M+I`, the first L successive time observations at cell j, with time zero included, invert a unit-triangular Pascal transform to give the first L spatial samples along j,j−2,j−4,… (direction convention immaterial). Thus on an odd ring one cell with n samples recovers the entire arbitrary seed. On an even ring no one cell, with infinite time allowed, can see the other parity at all; any two cells from opposite parities recover the arbitrary seed with n/2 samples per cell. These sample counts are dimension-sharp.
+
+For a 504-site ring restricted to states of period dividing 36, the two parity tracks are identical 252-site Rule-60 charts, each with recurrence degree 32 from the same allowed modes. Their true seed spaces each have dimension 32: after compressing to one parity track, each temporal eigenvalue has exactly one antecedent and thickness four, so the eight allowed eigenvalues contribute 8·4. Therefore one cell from each parity with **32** successive samples per cell recovers the whole 64-bit seed, and fewer samples on either parity cannot suffice. This recovers *states* under the exact clock constraint, not Selfridge words. For unshifted Rule 90 the relevant ambiguity instead comes from a pair of reciprocal spatial roots, not spatial parity alone.
