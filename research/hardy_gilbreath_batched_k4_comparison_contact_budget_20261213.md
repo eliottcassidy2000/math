@@ -79,3 +79,20 @@ for(let r=1;r<=8;r++)for(let m=1;m+r<=13;m++){
 }
 console.log({batches,example});
 ```
+
+### Fixed noisy construction check
+
+This independently enumerates all 262,016 nontrivial cuts for 2 through 15 active slots and one through four lies, with parallel comparison edges counted by their multiplicities.
+
+```js
+let cuts=0;
+for(let n=2;n<=15;n++)for(let e=1;e<=4;e++) {
+ const H=[];
+ for(let j=0;j<n;j++)H.push([j,(j+1)%n,e]);
+ const h=n>>1;for(let j=0;j<h;j++)H.push([j,j+h,1]);if(n%2)H.push([n-1,h,1]);
+ if(H.reduce((s,a)=>s+a[2],0)!==e*n+Math.ceil(n/2))throw Error('count');
+ for(let C=1;C<(1<<n)-1;C++){const d=H.reduce((s,[i,j,w])=>s+((((C>>i)^(C>>j))&1)?w:0),0);
+ if(d<2*e+1)throw Error('cut');cuts++;}
+}
+console.log({cuts});
+```
