@@ -1,5 +1,7 @@
 # No 52-error half: the unrestricted 64-row bracket is 220–224
 
+> **Superseded bracket.** The [follow-up anchored-groups proof](https://github.com/eliottcassidy2000/math/blob/3898b6f47885986a2c1e98fbb0c2fdb3612c9b90/research/littlewood_additive_seam_exact_64_by_anchored_groups_20261213.md) also excludes 54 on a half and determines the unrestricted 64-row minimum exactly: 224.
+
 The [32-row optimum](https://github.com/eliottcassidy2000/math/blob/e86efc075bf0baf25fd99fe6b3d8b3d8bef7c111/05-knowledge/results/additive-seam-unrestricted-sharp-error-thirty-two-rows.md) has 48 errors and the [first gap](https://github.com/eliottcassidy2000/math/blob/fc952d1120682428412f46c473c267088f8b1091/research/littlewood_additive_seam_first_even_gap_fifty_20261213.md) excludes 50. The next possible count, **52, is also impossible**, even without assuming that the good graph is eight-partite. The proof anchors a single good eight-clique and prices the rows that do not fit its single-bad-neighbor partition.
 
 ## An eight-clique and its almost-full groups
