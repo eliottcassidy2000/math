@@ -145,3 +145,7 @@ for(let n=14;n<=23;n++)if(badScoreHist(n,12*(n+1)))throw Error("unresolved degre
 if(!badScoreHist(13,12*14))throw Error("missing threshold witness");
 
 console.log("verified weighted Hall bridge, orders 8 through 23");
+
+const orderFive=new Set(Array.from({length:1024},(_,w)=>id(5,w)[0]));
+if(orderFive.size!==12||patterns(2).size!==16)throw Error('incorrect lower bound');
+console.log('sharp offset:',patterns(2).size,'histories but',orderFive.size,'order-five classes');
