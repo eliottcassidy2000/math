@@ -24,6 +24,10 @@ The lemma is also a certificate for the reaches themselves. If a k-block has suc
 
 The [connected expansion and sieve error argument](https://github.com/eliottcassidy2000/math/blob/5febafc5a010240de6a3d4eb18ab433a97d77b70/05-knowledge/results/a203069-fifth-order-prime-query-and-48-cutoff.md) applies with order nine in place of five: actual prime clusters use the proven gap-48 separation, and every member of a discarded larger cluster lies in a bounded-width ten-tuple. The [Green–Tao upper-bound sieve](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.538.pdf#page=5) controls the total contribution of all such ten-tuples. The finite search for individual coefficients uses the shorter directional bounds above, not a claim that arbitrary actual clusters reset at 22.
 
+## Staircase insertion coordinates for the raw search
+
+At these orders each certified bound is R_j=2j+4. Hence each half-gap has j+2 possible values, and the raw pattern count is (k+1)!/2. More strongly, start from the ordered list [1,2] and insert label j+2 in position g_j/2 (one-indexed). This bijects the raw pattern set with permutations of k+1 labels in which 1 precedes 2: reverse it by deleting the largest remaining label and reading its position. The connection to the [archived staircase tournament coordinates](https://github.com/eliottcassidy2000/math/blob/08b987ef9b06730826a7913ff78a52a1207381cc/05-knowledge/results/staircase_young_s164.out) is a labeled insertion chart; it is not a bijection with arbitrary bit tilings or with admissible prime patterns. The wheel and Möbius filters live on the insertion digits, not on unmarked tournaments.
+
 ## Replay and full tables
 
 The greedy simulator and direct subset inversion are from Gauss's linked replay; the asymmetric enumeration and new tables are below. The last two expected arrays list successive gaps followed by the coefficients for H and U.
