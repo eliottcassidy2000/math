@@ -1,10 +1,10 @@
 # A parity filter at the 128-row seam’s 944 endpoint
 
-The unrestricted bracket is [944–960 at 128 rows](https://github.com/eliottcassidy2000/abstract-structures/blob/71748fd472a858d9165e51e3506cf46055ee7b42/matrix-tournament/additive-seam-post-optimum-gap-and-128-floor.md). The upper bound is a pullback, and any 944-error board must avoid optimal 64-row halves. This note does not improve the unrestricted bracket. It restricts the only surviving low-excess shape:
+The unrestricted bracket is [944–960 at 128 rows](https://github.com/eliottcassidy2000/abstract-structures/blob/71748fd472a858d9165e51e3506cf46055ee7b42/matrix-tournament/additive-seam-post-optimum-gap-and-128-floor.md). The upper bound is a pullback, and any 944-error board must avoid optimal 64-row halves. This note does not improve the unrestricted bracket. It proves that any 944-error board needs at least one pair of opposite halves totaling **476 or more**. The first step isolates the only possible shape under the contrary cap:
 
 > If a 944-error board has every opposite-half total at most **474**, its directional parity is nonzero; its parity normal has opposite-half total **472 or 474**. Moreover the normals with **odd half-excess** form one affine hyperplane of 64 points, not containing zero. If the total at the parity normal is 472, that normal lies outside this affine hyperplane; if it is 474, it lies inside.
 
-In particular, any 944-error board either has a pair of opposite halves totaling at least 476, or has this affine parity support. The description does not construct a board.
+The last step rules out that affine parity support under the cap. As all halves have even error counts, a total of at least 476 forces at least one half with 238 or more errors.
 
 ## Reduction and the second moment
 
@@ -26,4 +26,16 @@ Write \(D=5A-\sum a_h^2=\sum a_h(5-a_h)\). Since there are 64 odd entries and \(
 \]
 For \(a_\ell\le2\) its upper bound is at most 16, and for \(a_\ell=3\) it is 48; both are excluded. Thus \(a_\ell=4\) or \(5\), giving the claimed totals and support membership.
 
-At the next step one can put the affine parity support in a fixed coordinate chart and enforce the actual degree parity, rather than only these divisible column sums. That would address the low-excess branch, not the high-excess one.
+## The large word rules out the affine support under the cap
+
+Let \(d_0\ne0\) be the direction that evaluates to one on the 64 odd-excess columns. Write \(M_o\) for the sum of their excesses. The same deficit comparison gives \(M_o\ge320-D\). The code word in direction \(d_0\) has \(W(d_0)=M_o+16\ell(d_0)\). For \(a_\ell=4\) one has \(D\le80\) and \(\ell(d_0)=0\), so its weight is at least 240, hence at least 256 by divisibility. For \(a_\ell=5\) one has \(D\le112\) and \(\ell(d_0)=1\), giving weight at least 224. In either case this nonzero word contributes at least \((224-128)(224-160)=6144\) to the unaveraged quadratic slack.
+
+But the total slack *after subtracting the zero word* is exactly
+\[
+  128(\operatorname{Var}W-256)-20480
+   =32\bigl(\textstyle\sum c_h^2-1664\bigr)
+   =32(32a_\ell-48-D).
+\]
+Since \(a_\ell\le5\) and \(D\ge48\), it is at most 2048. This contradiction proves \(\max_h a_h\ge6\). No numerical search or code classification is used.
+
+At cap six there is one further quick filter. If the parity support is nonempty, each of its 64 odd entries contributes at least five to \(D_6=6A-\sum a_h^2\), so \(D_6\ge320\). Zero directional parity would require \(D_6\le1632-1408=224\), hence all excesses must be even in that case. Nonzero directional parity gives \(D_6\le224+32a_\ell\); if the support is nonempty, this demands \(a_\ell\ge3\), and equality at \(a_\ell=3\) fails because that entry alone contributes nine rather than five. Thus under cap six, a nonempty odd support demands nonzero directional parity with \(a_\ell\ge4\). This is a filter, not an exclusion of cap six.
