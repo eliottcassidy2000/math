@@ -49,3 +49,10 @@ const expected={lo:8756029566528,end:8870722537997,seen:1929911,short:439,
 if(JSON.stringify(got)!==JSON.stringify(expected))throw Error(JSON.stringify(got));
 console.log(got);
 ```
+
+## Seventh pair
+
+Continuing from the sixth center finds the seventh pair **8,915,263,096,793 and 8,915,263,096,799** at center 8,915,263,096,787. The collars factor as 11 × 810478463341 and 13 × 685789468981; this center is 47 mod 30,030. To replay, change the bounds inside scan to lo=8870722537998 and end=8915263096787. The expected result is
+```json
+{"lo":8870722537998,"end":8915263096787,"seen":749482,"short":152,"cores":[[8915263096787,11,13]],"M":6469693230,"wheel":108864}
+```
