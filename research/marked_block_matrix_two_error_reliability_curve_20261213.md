@@ -37,3 +37,7 @@ Indeed the local admissible displacement has quadratic norm Σ(δ_i²/p_i)≤4(l
 For the marked masks with paired widths (1,4,4) and (2,2,5), all three cut ranks still coincide, but the two rates saturate at different required error exponents: η_*≈0.01618469 and 0.02941956, respectively. At η=0.01 the corresponding rates are about 8.83224 and 8.80227 bits per copy. Both examples have the same mass, so these gaps come from the block-frequency law, not the norm scale. The computation uses p_i proportional to u_iv_i and s_i proportional to (u_iv_i)^(2/3); the inner dimension stays 9.
 
 No assertion here concerns an unmarked tournament trace or the uniform archimedean certificate needed for global arithmetic transfer.
+
+## Recursing the block packet rescales both axes exactly
+
+For k marked recursive copies (block widths multiply), the reliability curve of the superpacket is k·R_{η/k}(Y), and its saturation exponent is kη_*. This extends the [recent amplification for equal-cut examples](https://github.com/eliottcassidy2000/math/commit/fa07475d777377a463d5a64c05f6f7d2eaf68894) to the full precision curve. One proof is that both reference distributions become product distributions p^⊗k and s^⊗k; every optimizing tilt therefore factors and its divergence and weight add. This is a statement about the per-supercopy coefficient, not a claim that the error exponent per original copy changes.
