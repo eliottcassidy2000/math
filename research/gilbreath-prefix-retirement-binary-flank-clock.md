@@ -21,3 +21,27 @@ N      old R    new R
 The last checked prefix retires at 64. The record jump is nine, so a bound on the one-append change of one alone could not prove the stronger staircase. Conversely, the staircase bound for every prefix is equivalent just to the prefixes of length divisible by four: each shorter prefix is contained in the next length-4k prefix and has the same proposed depth ceiling. On a finite tape the last partial block can be checked separately.
 
 The integer geometry is a pair of aligned edge histories; the clock along their overlap is the actual binary flank, not a nominal length, exactly as a Collatz stopping-time argument must retain the actual itinerary. This is a comparison of structures, not a Collatz conjugacy or a uniform bound on prime-gap retirement.
+
+## Independent streaming replay
+
+```js
+const P=[];
+for(let p=3;P.length<8193;p+=2)if(P.every(q=>q*q>p||p%q))P.push(p);
+const B=new Uint16Array(P.length), ties=[], records=[];
+let d=0,best=0;
+for(let n=0;n+1<P.length;n++){
+ let h=(P[n+1]-P[n])/2,e=n+1;
+ for(let t=0;t<=n;t++){
+   const sibling=B[t];
+   B[t]=h;
+   if(e===n+1&&t>=d&&h<=1)e=t;
+   h=Math.abs(h-sibling);
+ }
+ if(e===Math.ceil((n+1)/4))ties.push(n+1);
+ if(e-d>best){best=e-d;records.push([n+1,d,e]);}
+ d=e;
+}
+if(d!==64||ties.join()!=="3,4,29,30,31,32,33,34,35,36"
+ ||best!==9||records.map(r=>r.join()).join(";")!=="3,0,1;29,4,8;899,26,34;2809,38,47")
+ throw Error(JSON.stringify({d,ties,best,records}));
+```
