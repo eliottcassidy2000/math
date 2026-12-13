@@ -20,13 +20,13 @@ Each term is at most the reciprocal of the next prime strictly greater than B, g
 
 | k | n₀ | verified B | minimum number of primes in any finite cover |
 | ---: | ---: | ---: | ---: |
-| 21,181 | 68 | 153,280 | 153,281 |
+| 21,181 | 620 | 1,000,000 | 1,000,003 |
 | 22,699 | 190 | 1,000,000 | 1,000,003 |
-| 24,737 | 487 | 11,328 | 11,329 |
+| 24,737 | 751 | 457,278 | 457,279 |
 | 55,459 | 130 | 1,000,000 | 1,000,003 |
 | 67,607 | 531 | 1,000,000 | 1,000,003 |
 
-At the first failing B for the *particular exponents shown* for 21,181 and 24,737, the gcds are respectively 27,897,143 and 45,317; changing n₀ might improve those two certificates. The three million-cutoff bounds do not claim first-failure cutoffs.
+For the particular exponent 751 at k=24,737, the first failing cutoff is B=457,279, with gcd 89,361,462,181. The four million-cutoff bounds do not claim first-failure cutoffs. Changing the witness exponent can improve the bounds.
 
 As a smaller check on [Deloin's published proposed nine-prime bank for 22,699](https://www.scienpress.com/uploadfiles/RS_numbers%20-%20English_v01.pdf), the actual order modulo 53 is 52, not 72. Its full bank {3,5,7,11,13,17,19,53,73} leaves 48 uncovered residues modulo 4,680, the first being 190. This invalidates that covering argument, not the candidate itself. For comparison, [Filaseta–Finch–Kozek, p.2](https://people.math.sc.edu/filaseta/papers/SierpinskiEtCoPap5.pdf) gives Selfridge's successful classes for 78,557; the replay shows that they cover 23 residues once and 13 twice modulo 36, and all their prime divisors are proper for n≥1.
 
@@ -44,8 +44,8 @@ function test(k,n,checkpoints){
  const N=(BigInt(k)<<BigInt(n))+1n, P=primeList(Math.max(...checkpoints));let x=2n,j=0;
  return checkpoints.map(B=>{while(j<P.length&&P[j]<=BigInt(B)&&P[j]<N){const q=P[j++];let b=q;while(b*q<N)b*=q;x=pow(x,b,N);}return String(gcd(x-1n,N));});
 }
-const rows=[[21181,68,153280,153281],[22699,190,1000000],[24737,487,11328,11329],[55459,130,1000000],[67607,531,1000000]];
-for(const [k,n,...B] of rows){const val=test(k,n,[10000,...B]);if(val[0]!=='1'||val[1]!=='1'||(k===21181&&val[2]!=='27897143')||(k===24737&&val[2]!=='45317'))throw Error('gcd checkpoint');console.log({k,n,B,val});}
+const rows=[[21181,620,1000000],[22699,190,1000000],[24737,751,457278,457279],[55459,130,1000000],[67607,531,1000000]];
+for(const [k,n,...B] of rows){const val=test(k,n,[10000,...B]);if(val[0]!=='1'||val[1]!=='1'||(k===24737&&val[2]!=='89361462181'))throw Error('gcd checkpoint');console.log({k,n,B,val});}
 const bank=[3,5,7,11,13,17,19,53,73].map(BigInt);
 const uncovered=[];
 for(let n=0;n<4680;n++)if(bank.every(p=>(22699n*pow(2n,BigInt(n),p)+1n)%p!==0n))uncovered.push(n);
