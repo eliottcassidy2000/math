@@ -1,6 +1,6 @@
-# No 50-error additive seam on 32 rows, and at least 212 errors on 64 rows
+# No 50-error additive seam on 32 rows, and at least 214 errors on 64 rows
 
-For unrestricted covector maps on 32 additive binary addresses, the [exact minimum is 48](https://github.com/eliottcassidy2000/math/commit/e86efc075bf0baf25fd99fe6b3d8b3d8bef7c111). Any nonoptimal assignment in fact has **at least 52** bad comparisons. Combining this gap with the [rigid-hyperplane cross-cost](https://github.com/eliottcassidy2000/math/commit/40aa5ebdb77cf9f15ee801f1aac0b143a3a5d718) gives the unrestricted interval **212–224** on 64 rows, and a uniform lower density 212/2016=53/504 in every dimension at least six.
+For unrestricted covector maps on 32 additive binary addresses, the [exact minimum is 48](https://github.com/eliottcassidy2000/math/commit/e86efc075bf0baf25fd99fe6b3d8b3d8bef7c111). Any nonoptimal assignment in fact has **at least 52** bad comparisons. Combining this gap with the [rigid-hyperplane cross-cost](https://github.com/eliottcassidy2000/math/commit/40aa5ebdb77cf9f15ee801f1aac0b143a3a5d718) gives the unrestricted interval **214–224** on 64 rows, and a uniform lower density 214/2016=107/1008 in every dimension at least six.
 
 ## Rule out 50 on a 32-row flat
 
@@ -20,4 +20,10 @@ Thus 50 is impossible. The total error count on any affine flat of dimension at 
 
 ## Pass to 64 and beyond
 
-If a 64-row assignment has an optimal 32-row hyperplane, the rigid-hyperplane cross-cost gives at least 224 errors in total. Otherwise every one of the 126 affine hyperplanes has at least 52 errors. Each edge lies in 31 such hyperplanes, so 31 B>=126·52 and B>=212. The three-bit pullback gives the upper value 224. Finally restriction to any affine six-flat gives a valid 64-row additive assignment, after restricting the row covectors to its direction space. Averaging those flats reads the exact global edge density by affine transitivity and gives the claimed 53/504 floor. No translation-invariance or polynomial degree assumption is needed.
+If a 64-row assignment has an optimal 32-row hyperplane, the rigid-hyperplane cross-cost gives at least 224 errors in total. Otherwise every one of the 126 affine hyperplanes has at least 52 errors. Each edge lies in 31 such hyperplanes, so 31 B>=126·52 and B>=212. We can also exclude equality at 212 by directional parity. Label the number of bad pairs in nonzero direction d by m_d, setting m_0=0. For each nonzero normal h let S_h count bad pairs internal to the two h-hyperplanes, so S_h=104+epsilon_h, epsilon_h>=0, and Σ epsilon_h = 31·212−63·104=20. The direction Fourier transform is 2S_h−212 at h≠0 and 212 at zero. Inverting it gives, for d≠0,
+```
+64 m_d = 216 + 2 Σ_(h≠0) epsilon_h (-1)^(h·d).
+```
+It follows that m_d is either 3 or 4, because the right side is between 176 and 256. Summing over 63 directions gives 23 directions with four errors and 40 with three. But the parity of m_d is (Σ_i l_i)(d): summing 1+(l_i+l_(i+d))(d) once per pair uses each covector once and adds the even constant 32. A linear functional is odd on zero or 32 directions, not 40. Thus 212 is impossible and the total is even, so B>=214. This uses the same directional parity mechanism as the [earlier 204 exclusion](https://github.com/eliottcassidy2000/math/commit/ed89f3a6407b30ffb6fd2eaceb2850b67fb73f5c).
+
+The three-bit pullback gives the upper value 224. Finally restriction to any affine six-flat gives a valid 64-row additive assignment, after restricting the row covectors to its direction space. Averaging those flats reads the exact global edge density by affine transitivity and gives the claimed 107/1008 floor. No translation-invariance or polynomial degree assumption is needed.
