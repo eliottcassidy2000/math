@@ -28,3 +28,49 @@ Both endpoint values do occur. For L=0 use the multiplication-graph optimal part
 ## The binary rank-five intermediate value is impossible
 
 For p=2,s=2, the divisibility leaves L=0,2,4. We rule out L=2. Write V=U⊕X with X of dimension two and project U to U/ℓ, also dimension two. The two additional large spaces project to graph maps X→U/ℓ whose difference is invertible. A shear and changes of basis make these maps 0 and I. Every small graph f:X→U must now have both its projection A:X→U/ℓ and A−I invertible, or it would meet one of the two large spaces off U. In GL2(F2) the only such A are the two elements of order three, A and A²: cyclically permuting the three nonzero vectors is the only way to fix none of them. For each x≠0 their two images exhaust the two quotient positions not covered by 0 and I. Both lifts in U of either position must therefore be filled by two small graphs with that same projected map. The difference of those two lifts is a linear functional X→ℓ. It has a nontrivial kernel, so two such graphs necessarily meet off U. Contradiction. Thus the smallest higher odd binary rank already has only the two endpoint solutions, although the hyperplane congruence alone allows a midpoint.
+
+
+## Binary rank seven also has no intermediate seam (finite exact check)
+
+For s=3 the only possible interior seam is L=4. Normalize the first two of the four large projected graphs to 0 and I. The other two are A,B with A,A−I,B,B−I,A−B invertible. A small map is a projected matrix C whose differences from all four large maps are invertible, plus an arbitrary binary functional l for the seam coordinate. On the seven nonzero x, the candidate graph covers positions (x,Cx,lx) in the remaining exact cover. The replay below makes no conjugacy assumptions. It exhausts 576 normalized ordered pairs (A,B), all failing. The 64-node compressed check obtained by choosing one A per similarity class gave the same answer, but is not required.
+
+```python
+from functools import lru_cache
+from itertools import product
+
+p = 8
+I = 1 | (2 << 3) | (4 << 6)
+val = [[((f & 7) if x & 1 else 0)
+        ^ (((f >> 3) & 7) if x & 2 else 0)
+        ^ (((f >> 6) & 7) if x & 4 else 0)
+        for x in range(p)] for f in range(512)]
+invertible = [len(set(row)) == p for row in val]
+eligible = [f for f in range(512) if invertible[f] and invertible[f ^ I]]
+def bit(x, y, z):
+    return 1 << ((x-1)*16 + 2*y + z)
+count = 0
+for a, b in product(eligible, repeat=2):
+    if not invertible[a ^ b]:
+        continue
+    count += 1
+    large = (0, I, a, b)
+    remaining = sum(bit(x,y,z) for x in range(1,8)
+                    for y in range(8) for z in range(2)
+                    if all(val[f][x] != y for f in large))
+    assert remaining.bit_count() == 56
+    masks = [sum(bit(x,val[c][x],(l&x).bit_count()%2) for x in range(1,8))
+             for c in range(512) if all(invertible[c ^ f] for f in large)
+             for l in range(8)]
+    by_cell = [[m for m in masks if m & (1 << k)] for k in range(112)]
+    @lru_cache(None)
+    def can_cover(target):
+        if not target:
+            return True
+        indices = [k for k in range(112) if target & (1 << k)]
+        best = min(([m for m in by_cell[k] if m & target == m]
+                    for k in indices), key=len)
+        return any(can_cover(target ^ m) for m in best)
+    assert not can_cover(remaining)
+assert count == 576
+```
+This excludes only binary rank seven, not all higher odd ranks.
