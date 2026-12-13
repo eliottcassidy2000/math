@@ -1,0 +1,25 @@
+# When the Lucas guard census is the whole integer guard census
+
+**Proved.** The [60 dual certificates](https://github.com/eliottcassidy2000/abstract-structures/commit/700dbdeeccd6be3c525187dec03b9c5e883f5) are not merely parity certificates: they are **exactly** the inclusion-minimal additional parity pin sets that make the named 45-site apex binary when all 35 suffix caps are released to 3 and the first ten numeric caps are kept. A rightmost band gives the missing integer lift. With several literal pins a single order cutoff can fail: the attainable parity-band lengths can have arbitrarily many holes.
+
+## Rightmost-band converse
+
+Work in a length-n cap-three tape. Keep arbitrary caps at most one in the first k sites, including a literal 1 at site k-1. Suppose that site has at least as much room to its right as to its left, so h=n-k is the radius used in the [four-corner veto](https://github.com/eliottcassidy2000/math/commit/2d8d79ad2ac85263c5cd5349bdd485e89d21cc35). All sites from k onward may take any height through 3, subject to whatever extra parity pins are being tested.
+
+For any parity tape compatible with the prefix and those pins, **there exists a hot integer lift iff Delta^h p=0**. One direction is the literal-1 veto. For the other, the parity tape is nonzero, and its last nonzero Pascal row has depth a-1 with a<=h. The cap-three polynomial is the XOR of the extreme-height marks on length-a intervals with starts j submask (n-a). In particular the rightmost interval, j=n-a, exists and lies entirely in the free suffix. No other monomial contains the variable at n-1. Set the other rightmost-interval variables to extreme, and choose any allowed values outside it. Then toggling the final extreme mark toggles the apex high bit, while keeping every parity and every prefix height fixed. One of the two integer tapes has apex 2. Height 3 is impossible because there is a literal 1. This is a two-word construction, not an appeal to an unspecified lift.
+
+Here n=45, k=10, h=35. Thus for any additional parity set S, feasibility in the ten Δ^35 equations is exactly feasibility of a hot integer lift with the suffix released. Finite-dimensional duality says failure occurs iff S contains one of the 60 known minimal dual supports. This also makes their nonnegative weighted optimum exact in the integer model. The statement does not claim completeness for the stricter original suffix caps 2/3.
+
+A consequence for an overlapping cut: if this lower tape is obtained by t actual difference steps from an upper tape, its parity is the restriction of Delta^t of the upper tape. The same veto pulls back as Delta^(h+t)=0 on the aligned sites. That transports the *necessary* row to the same trajectory; lifting an upper tape with prescribed numeric caps is a separate condition.
+
+## Multiple literal pins: exact spectrum, with gaps
+
+Fix nonempty positions O to literal 1, and optionally other positions Z to literal 0. Elsewhere permit every height through 3 subject only to parity pins. For length a, take all starts j submask (n-a). Delete windows meeting O and project each remaining window onto the sites outside Z. Let F_a be the collection of projected sets with odd multiplicity. For a parity tape compatible with all marks, let a-1 be its last nonzero Pascal row. **A hot lift exists exactly when F_a is nonempty.** The cap-three polynomial after substitution has exactly these monomials; the free extreme bits can be set independently for that fixed parity, and a nonzero multilinear polynomial over F2 takes value 1. If Z is empty no projected windows collide. Thus the permitted lengths depend only on a discrete geometric cover, and each permitted parity stratum is one affine Newton layer rather than an initial segment of a filter.
+
+For every integer r>=2, set n=2^r+2 and O={0,n-2,n-1}, with no literal zeros. A surviving window must start at j>=1 and end by n-3. Write t=n-a. This asks for a nonzero submask j of t with j<=t-2. It exists exactly when t>=3 and t is not a power of two: for composite binary support use its lowest set bit, and for a power of two the only nonzero submask is t. Consequently the genuinely attainable lengths are exactly
+
+    1 <= a <= n-3, with n-a not a power of two.
+
+To see that these lengths really occur under the pinned heights, for a=1 take constant-one parity. For a>=3 choose the Newton coefficients c_0=c_(a-1)=1, all other coefficients zero. Since 2<=a-1<2^r, Lucas shows that this parity is 1 at 0, 2^r and 2^r+1. The nonempty window family now gives a hot integer lift. There are r-1 interior missing lengths. Already at n=6 the spectrum is {1,3}; hot tapes are `131111` and `130011`, respectively. Replacing this guard by one maximum last-band length would falsely allow length 2.
+
+Independent finite replay compared the criterion to ordinary integer differences on 4000 seeded small pinned parity boxes (783 feasible), then replayed 473 permitted bands in the infinite family up through r=8. The statements are guarded finite-cone theorems, not evidence that arbitrary prime depths have the marks or the cap.
