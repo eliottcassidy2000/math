@@ -1,6 +1,6 @@
-# No 50-error additive seam on 32 rows, and at least 214 errors on 64 rows
+# No 50-error additive seam on 32 rows, and at least 216 errors on 64 rows
 
-For unrestricted covector maps on 32 additive binary addresses, the [exact minimum is 48](https://github.com/eliottcassidy2000/math/commit/e86efc075bf0baf25fd99fe6b3d8b3d8bef7c111). Any nonoptimal assignment in fact has **at least 52** bad comparisons. Combining this gap with the [rigid-hyperplane cross-cost](https://github.com/eliottcassidy2000/math/commit/40aa5ebdb77cf9f15ee801f1aac0b143a3a5d718) gives the unrestricted interval **214–224** on 64 rows, and a uniform lower density 214/2016=107/1008 in every dimension at least six.
+For unrestricted covector maps on 32 additive binary addresses, the [exact minimum is 48](https://github.com/eliottcassidy2000/math/commit/e86efc075bf0baf25fd99fe6b3d8b3d8bef7c111). Any nonoptimal assignment in fact has **at least 52** bad comparisons. Combining this gap with the [rigid-hyperplane cross-cost](https://github.com/eliottcassidy2000/math/commit/40aa5ebdb77cf9f15ee801f1aac0b143a3a5d718) gives the unrestricted interval **216–224** on 64 rows, and a uniform lower density 216/2016=3/28 in every dimension at least six.
 
 ## Rule out 50 on a 32-row flat
 
@@ -26,4 +26,16 @@ If a 64-row assignment has an optimal 32-row hyperplane, the rigid-hyperplane cr
 ```
 It follows that m_d is either 3 or 4, because the right side is between 176 and 256. Summing over 63 directions gives 23 directions with four errors and 40 with three. But the parity of m_d is (Σ_i l_i)(d): summing 1+(l_i+l_(i+d))(d) once per pair uses each covector once and adds the even constant 32. A linear functional is odd on zero or 32 directions, not 40. Thus 212 is impossible and the total is even, so B>=214. This uses the same directional parity mechanism as the [earlier 204 exclusion](https://github.com/eliottcassidy2000/math/commit/ed89f3a6407b30ffb6fd2eaceb2850b67fb73f5c).
 
-The three-bit pullback gives the upper value 224. Finally restriction to any affine six-flat gives a valid 64-row additive assignment, after restricting the row covectors to its direction space. Averaging those flats reads the exact global edge density by affine transitivity and gives the claimed 107/1008 floor. No translation-invariance or polynomial degree assumption is needed.
+The three-bit pullback gives the upper value 224. Finally restriction to any affine six-flat gives a valid 64-row additive assignment, after restricting the row covectors to its direction space. Averaging those flats reads the exact global edge density by affine transitivity and at the above intermediate stage gives 107/1008. No translation-invariance or polynomial degree assumption is needed.
+
+## The 214 case fails by a residual code
+
+Suppose B=214 and put a(h)=(S_h−104)/2, a nonnegative integer since the internal counts on both 32-row hyperplanes are even. There are 41 units of a in total: (31·214−63·104)/2=41. Make a binary linear code whose generator matrix has a(h) copies of each nonzero column h. For the word indexed by d, write w(d) for its weight. Fourier inversion now gives
+```
+64 m_d = 220 + 4 (41−2w(d)) = 384−8w(d)      (d≠0).
+```
+Thus m_d=6−w(d)/8 and every w(d) is divisible by eight. Directional parity says w(d) mod 16 is eight times a single linear functional of d. If that functional is nonzero, append eight copies of its representing column; otherwise append nothing. This gives a 16-divisible code with no zero columns, of length 41 or 49.
+
+Neither length is possible, by the [same residual operation that excluded 206 with a different baseline](https://github.com/eliottcassidy2000/translations/commit/47e722fe931c94fc66ec16410135d0bf0782183d). Puncturing on the support of a weight-w codeword halves the guaranteed divisibility, since the surviving weight of x is (wt(x)+wt(x+c)−w)/2. Nonzero columns stay nonzero, so the average word weight at each stage is half the length. At length 41 the maximum weight must be 32, leaving a length-nine 8-divisible code; its weight-eight word leaves a length-one 4-divisible code, impossible. At length 49, maximum weight 48 immediately leaves impossible length one. Otherwise the maximum is 32, leaving length 17 and divisibility eight; it must have a weight-sixteen word, again leaving length one and divisibility four.
+
+Therefore B cannot be 214. The unrestricted **64-row interval is 216–224**, with universal density floor 216/2016=3/28 from affine six-flat averaging.
