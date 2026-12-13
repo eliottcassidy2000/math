@@ -28,6 +28,22 @@ For fixed k and a growing address space, **the conditional full success probabil
 
 This obstruction disappears for a tree of independent address variables if each normalized contraction is separately integral and performed in sequence; the example has all panels reading the same marked address. It does not give a denominator for ordinary unnormalized matrix multiplication.
 
+## Odd primes have two different first-failure sizes
+
+[Littlewood independently obtained the binary classification and asymptotic](https://github.com/eliottcassidy2000/math/commit/09365f93fd8ef7e63ee3f3d266dcd9950b73db20). The same question over F_p has a different answer: for k≥3, the minimum rank is k at p=3 but only k−1 at every p≥5. Here each panel returns a single F_p coordinate, and integrality is at the cyclotomic prime π=ζ_p−1.
+
+For a collection of p-ary panels, the pair argument extends verbatim to all labels: an integral character mean is zero or a constant phase (all complex conjugates have modulus ≤1 and only the prime above p can occur in a denominator). Thus safe means uniform on an affine subspace by Fourier inversion. If a proper set of panels satisfies any linear relation, solve that relation for one of its coordinates; the other k−1 panels are safe, so the entire distribution is the graph of an affine map over an affine-uniform law and is safe. In any counterexample all proper projections must therefore be independent uniform. Hence N≥p^(k−1).
+
+At rank k−1 each projection onto k−1 coordinates is a bijection. Writing the last output F(x_1,…,x_(k−1)) makes it a quasigroup: in every one-variable slice its value is a permutation. At p=3 every unary permutation is affine, so F is separately affine. Each one-variable slope, as a function of every other coordinate, is itself affine and is nowhere zero. A nonconstant affine map F_3→F_3 would take the value zero; consequently all slopes are constant, F is affine, and the full test passes. At rank k add one hidden uniform variable u and take F=sum x_i + 1[u=0]. Proper projections are independent uniform and the character comparing F to sum x_i has mean (2+ζ_3)/3. Because 2+ζ_3=3+π while v_π(3)=2, the loss is one ramified digit. This is a coordinate after a permutation by replacing x_1 with F.
+
+For p≥5 work at rank k−1. Let σ swap 0 and 1 and fix every other symbol. Take F=σ(x_1)+x_2+⋯+x_(k−1); it is a quasigroup and a coordinate after a permutation, with all proper projections uniform. The character comparing F to sum x_i has mean (p−2+ζ_p+ζ_p^(−1))/p, i.e. 1+π²/(pζ_p). Since v_π(p)=p−1, this has valuation 3−p and loses exactly p−3 ramified digits. This proves sharpness of the rank bound, and gives an explicit loss at that first rank (not a maximal-loss claim there).
+
+| Prime | Minimum address rank | Witness loss at that rank |
+|---:|---:|---:|
+| 2 | k+1 | 1 bit |
+| 3 | k | 1 ramified digit |
+| ≥5 | k−1 | p−3 ramified digits |
+
 ## Replay
 
 ```js
@@ -51,4 +67,26 @@ const mu=2,h=4n;
 const w=Array.from({length:2*mu+1},(_,i)=>bin(2*mu,i)**h);
 assert(w.join()==='1,256,1296,256,1','conditional census');
 console.log({kChecked:[3,4,5,6,7,8],weights:w.map(String),safeNumerator:String(w[0]+w[2]+w[4]),total:String(w.reduce((a,b)=>a+b,0n))});
+```
+
+```js
+const check=(x,m)=>{if(!x)throw Error(m)};
+for(const p of [3,5,7,11])for(const k of [3,4]){
+ const n=p===3?k:k-1, N=p**n, counts=new Int32Array(p**k), phase=Array(p).fill(0);
+ for(let t=0;t<N;t++){
+  let x=t,s=0,word=0,x0=x%p;
+  for(let j=0;j<k-1;j++){const d=x%p;x=(x-d)/p;s+=d;word+=d*p**j;}
+  const delta=p===3?+(x===0):x0===0?1:x0===1?-1:0;
+  phase[(delta+p)%p]++;
+  counts[word+((s+delta+p)%p)*p**(k-1)]++;
+ }
+ for(let i=0;i<k;i++){
+  const proj=new Int32Array(p**(k-1)), step=p**i;
+  counts.forEach((c,w)=>{proj[w%step+Math.floor(w/(step*p))*step]+=c;});
+  check(proj.every(c=>c===N/(p**(k-1))),'proper projection');
+ }
+ check(p===3?phase[0]===2*N/3&&phase[1]===N/3:
+ phase[0]===(p-2)*N/p&&phase[1]===N/p&&phase[p-1]===N/p,'phase distribution');
+}
+console.log('Odd-p witness tables checked at ranks 3 and 4 (k panels).');
 ```
