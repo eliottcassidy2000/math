@@ -33,3 +33,7 @@ let primes=[];function prime(j){for(let q=2;q*q<=j;q++)if(j%q===0)return false;r
 function crt(m){let a=0n,n=1n;for(const [p,r] of m){let j=0n;while((a+j*n)%p!==r)j++;a+=j*n;n*=p;}return[a,n]};function gcd(a,b){return b?gcd(b,a%b):a};const R=rows.map(crt);for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const g=gcd(R[i][1],R[j][1]),co=(R[i][0]-R[j][0])%g===0n,exp=E.get(k(i,j));if(co!==Boolean(exp)||(exp&&g!==primes[exp]))throw Error([mask,i,j]);}return [n,E.size];}
 if(check(255).join()!=="26,57"||check(254).join()!=="25,54")throw Error("CRT example");
 ```
+
+## Bipartite compatible graphs still suffice
+
+The same hardness holds with a **bipartite** compatible graph. Instead of each saturation clique, use a fresh K_(2B,2B) with a different prime/color for every edge. Put its forcing neighbors on the shore opposite the vertex being forced in the variable–clause bipartition. This complete bipartite block has B times as many edges as vertices; every vertex again spends its entire budget internally. A B-outdegree orientation exists: index each shore by Z/(2B), direct left i to right j precisely when j−i is in {0,…,B−1}, and reverse the others. All other steps, including exactly one prime gcd on each compatible edge and the fractionally feasible budget, are unchanged. Thus bipartiteness of the overlap graph does not interpolate the 2-SAT result to budget two.
