@@ -35,3 +35,20 @@ $$
 Only labeled Hamilton cycles contribute. For the absolute read at distinct vertices, \(a_2=\delta/2\) in Euler's notation, so this recovers his negative third cumulant. Unlike the quadratic case, the absolute read can also see the denser Eulerian terms at order five.
 
 This is a finite expansion over genuinely different mechanisms: second-moment independence does not survive the first directed cycle, and fifth-order inclusion of vertices with four selected comparisons is the first departure from the cycle-only rule for distinct-vertex cumulants.
+
+
+## The absolute read has a strict alternating cumulant sign at every order
+
+For \(f(x)=|x|\) (or its centered version) and \(M=m-2\), the coefficients have the exact form
+$$
+\frac{a_{2r}}{a_2}
+=(-1)^{r-1}\frac{\binom{\lfloor M/2\rfloor}{r-1}}{\binom{M}{2r-2}},
+\qquad 1\le 2r\le m,
+$$
+where \(a_2>0\). To see this, average first over two selected signs. Applied to the absolute value at the sum \(S\) of the remaining \(M\) signs, this gives
+\[
+ \frac{|S+2|-2|S|+|S-2|}{4\sqrt m}.
+\]
+For even \(M\), this is \(1/\sqrt m\) on \(S=0\) and zero otherwise. For odd \(M\), it is \(1/(2\sqrt m)\) on \(S=\pm1\) and zero otherwise. On each relevant slice, the mean product of \(2r-2\) sampled signs is the corresponding coefficient of \((1+t)^p(1-t)^q\) divided by \(\binom{M}{2r-2}\), where \(p,q\) are its plus and minus counts. The polynomial is \((1-t^2)^{M/2}\) when \(p=q\), and \((1\pm t)(1-t^2)^{(M-1)/2}\) otherwise. The even coefficient in either case gives the formula.
+
+For every connected even graph with \(k\ge3\) vertices the coefficient-product sign is \((-1)^{\sum_i(\deg(i)/2-1)}=(-1)^{|E|-k}\). Multiplying by its outward-sign factor gives \((-1)^k\), independent of the graph. There is always a cycle term with nonzero weight. Therefore the distinct-vertex absolute-score cumulant is strictly negative at odd order and strictly positive at even order. Its absolute value is at least \((k-1)!a_2^k/2\), strictly greater at \(k=5\), and indeed for every \(k\ge5\) by taking two cycles of lengths \(3\) and \(k-2\) meeting in one vertex. No claim about the same sign for repeated-vertex or total-score cumulants is needed.
