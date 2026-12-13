@@ -1,0 +1,22 @@
+# A203069 dilute wheel: independent rare patterns and a Gaussian background
+
+Take N consecutive odd-sum sites after a synchronized clean prefix, with all earlier and later sites unblocked. At each site coprime to 105 put an independent blocker with probability p_N. Count the total H_N of missed blockers and U_N of missed odd sums including the bounded right-hand recovery tail. This is a control model, not an assumption about actual primes.
+
+For p_N=c/sqrt(N) with fixed c>0, let B_N count blockers and let α=16/35. Then jointly
+```
+((B_N−E B_N)/[sqrt(αc)·N^(1/4)], H_N, B_N−U_N−H_N)
+   ⇒ (standard Gaussian, Poisson(2c²/7), Poisson(c²/7)),
+```
+with three independent coordinates. In the normalization the denominator means sqrt(αc) times N^(1/4). In particular the number of missed sites has Gaussian fluctuations, but knowing the total blocker count exposes a separate integer-scale, two-colour Poisson correction: gap six produces an unseen blocker and gap four produces the remaining one-unit deficit.
+
+More generally, take p_N=c N^(−1/k) for any fixed k≥2. Subtract the entire *random* sum of lower-order connected contributions from (H_N,U_N). The residual tends to a compound Poisson vector with independent counts for the admissible ordered k-site patterns. A shape A anchored by its minimum has intensity c^k times
+    α_A = [∏_(ℓ=3,5,7) (ℓ−|A mod ℓ|)]/105,
+where the product is in the numerator and the offsets are measured in actual odd-sum units. Its jump is the Boolean Möbius coefficient of that shape. This statement is about counts over all sites, not conditional on the number of blocked sites.
+
+## Proof
+
+Use [the fixed separation across a gap of 50](https://github.com/eliottcassidy2000/math/blob/5febafc5a010240de6a3d4eb18ab433a97d77b70/05-knowledge/results/a203069-fifth-order-prime-query-and-48-cutoff.md) and [the Bernoulli wheel’s pair and triple readouts](https://github.com/eliottcassidy2000/math/blob/ef411b71d0964046270c71845892d9e345cebb3d/research/a203069_periodic_bernoulli_wheel_rational_blindness_20261213.md). A connected set links successive blockers at distances at most 48 in actual odd-sum units. With probability 1−O_k(Np_N^(k+1)), there is no connected group of k+1 blockers, by a union bound over bounded-span shapes. On that event the connected Boolean expansion is exactly the sum of orders at most k. There are finitely many order-k shapes.
+
+For a vector of factorial moments of the shape counts, expand as a sum over distinct occurrences. Occurrences with disjoint sites have contribution tending to the product of the corresponding intensities: for each shape there are α_A N+O_k(1) translations by CRT and each occurrence costs p_N^k. Any tuple with overlapping sites partitions into components of occurrences. A component has O_k(N) translations for a fixed moment order and if it contains more than one occurrence then it forces at least k+1 distinct blockers. Thus the overlapping terms are O(N^(−1/k)) for each fixed mixed factorial moment. This proves convergence to independent Poisson counts; the same argument works on disjoint macroscopic subintervals, with intensities multiplied by their lengths. Shape weights are fixed and their number finite. This proves the compound law.
+
+At k=2, the exact singleton term is (0,B_N) and only gaps four and six are nonzero at order two, with jumps (0,−1) and (1,−1). Their shift counts are 15 and 30 per 105. Thus, with probability tending to one, the latter pair count equals H_N and the former equals B_N−U_N−H_N. The Bernoulli sum has the usual Gaussian limit since the number of eligible sites is αN+O(1) and Np_N tends to infinity. For asymptotic independence, insert the characteristic function of the normalized B_N into each fixed joint factorial moment. On the disjoint occurrence terms, conditioning the required sites to be blocked forces only a fixed number of Bernoulli coordinates. A coupling changes the normalized sum by at most that number divided by sqrt(αc)N^(1/4), uniformly in the locations; the Gaussian characteristic function therefore factors. The overlapping terms still vanish by the absolute bound one. Tightness, higher factorial-moment bounds for uniform integrability, and uniqueness of the Poisson moment law identify every subsequential joint limit as the stated product. For example, at k=3 the four order-three jumps are (−1,0), (−1,1), (0,1), (−1,1), with intensities 8,8,12,16 times c³/105, respectively. Neither order assumes any lower bound on the occurrence of a prime tuple.
