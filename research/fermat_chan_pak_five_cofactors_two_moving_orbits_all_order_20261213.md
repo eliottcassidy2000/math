@@ -50,3 +50,17 @@ const arr=[...bare].sort((a,b)=>a-b);
 if(tested!==288||minBare!==4698337||minTagged!==20417859||minTaggedPrime!==9777541||
    arr.join()!=='2158693,2163467,3513421,3520009,3550843')throw Error('certificate');
 ```
+
+## Transitive-face comparison of the five strong cores
+
+Following [Hardy's separate one-module topology comparison](https://github.com/eliottcassidy2000/math/blob/53550d4599da1d1ad8c997800d1afbe9215837ff/research/hardy_chanpak_seven_module_flag_link_transfer_20261213.md), take all transitive subsets, including their proper faces. Over F₂ the complete 28 retained normalized bare charts have these per-height outputs, constant across charts at the same height:
+
+| p | face counts, by dimension 0 upwards | nonzero reduced Betti numbers |
+|--:|---|---|
+| 2158693 | 14,91,266,343,182,35 | β₃=8 |
+| 2163467 | 14,91,266,343,196,42 | β₃=1 |
+| 3513421 | 14,91,252,273,98,7 | β₃=8 |
+| 3520009 | 14,91,252,259,84,7 | β₃=8 |
+| 3550843 | 14,91,252,385,350,189,56,7 | β₁=1 |
+
+The first two prime cores agree on the whole f-vector through tetrahedra, but differ eight-to-one in third homology rank. The first transitive padding vertex cones off the whole complex, so the statement must be made on the canonical strong core. It is neither a homotopy-type classification nor a spatial embedding. Replay: generate adjacency exactly as above; starting with the empty subset transitive, declare s transitive iff it has some vertex beating all of s−v and s−v is transitive. Store all such subsets by size. For each subset s of size k+1 place a 1 in the row indexed by each s−v in the boundary matrix of degree k. Binary elimination by the first nonzero row gives rank r_k. Subtract r_k+r_{k+1} from the kth face count, then subtract one in degree zero to reduce. Retaining the three comparison coordinates (H, truncated face vector, attaching ranks) avoids identifying combinatorial population with topology.
