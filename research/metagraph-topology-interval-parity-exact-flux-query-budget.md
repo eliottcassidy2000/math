@@ -39,6 +39,20 @@ For a blue odd-order chart with all cuts settled by span 3 and the two boundary 
 
 This separation mirrors three older lenses: the interval Smith theorem records precision rather than a full inverse at parity; the blue blind-fiber theorem counts missing long comparisons rather than a missing current; and [A203069's finite frontier](additive-seam-64-exact-224-direction-pair-quotient.md) is another example where limited information does not by itself force a deterministic state sequence. No arithmetic identity is imported from that example.
 
+## Average stopping is easier, and the sign penalty has a parity constant
+
+With a uniform board in a fixed chart, every unread relevant bit is exchangeable given the read so far. Proceed in any order on these bits and stop as soon as their completion is unique; no adaptive ordering can improve the law of the observed relevant-bit sequence. All inactive bits must still be read.
+
+Given the signed jump, let R be the length of the final constant run among k relevant bits in their query order. The reader can leave exactly those R bits unqueried. Under uniform bits, P(R≥r)=2^(1−r) for 1≤r≤k, so the exact optimal *expected* total is U−2+2^(1−k) for k≥1 (and U for k=0). This differs from the average of the conditional minimax budgets above.
+
+For an unsigned read in a symmetric chart J=2b−k (in particular a largest blue chart settled at span three), the two possible weights are b and k−b. Write g=|k−2b|. If g>0 and the final run is in the **majority** bit, the unsigned reader may leave at most min(R,g−1) bits; the alternative weight is feasible until fewer than g majority bits are left. If the final run is in the minority bit, or if g=0, there is no penalty. This is both a lower and upper bound because a unique completion is precisely the stopping condition on the exchangeable sequence.
+
+Let D_k be the unsigned excess expected reads above the signed reader in a symmetric chart. For a run of at least r terminal zeros, the first k−r bits have Bin(k−r,1/2) weight B. A positive gap at most r on the zero-majority side is exactly ceil((k−r)/2)≤B≤floor((k−1)/2). The all-one tail contributes equally. Tail summation therefore gives the exact formula
+`D_k=2∑_(r=1)^k 2^(−r) Pr[ceil((k−r)/2) ≤ Bin(k−r,1/2) ≤ floor((k−1)/2)].`
+For fixed r those intervals contain floor(r/2) integers at even k and ceil(r/2) at odd k. Each central atom is asymptotic to √(2/(πk)) by Stirling. Weighted summation is justified by the bound O(r/√k) for r≤k/2 and the exponentially small remaining geometric tail. Since the 2^(−r)-weighted sums of floor(r/2) and ceil(r/2) are respectively 2/3 and 4/3, the excess is asymptotic to
+`(4/3)√(2/(πk)) for even k; (8/3)√(2/(πk)) for odd k.`
+Thus losing the sign can cost a full worst-case read at odd order, but its average penalty tends to zero with a sharp factor-of-two parity effect. None of these statements charges the work of obtaining the full interval-parity and history inputs.
+
 ### Exact replay
 
 Enumerate all normalized boards through order seven and check the binomial spectrum in every joint chart. The parity key uses relative bits within each span, equivalent by the interval-parity inverse. A separate small decision-tree recurrence checks the single- and two-layer query formulas.
@@ -86,4 +100,33 @@ for(let k=1;k<=12;k++)for(let a=0;a<=k;a++){
  for(let b=a+1;b<=k;b++){const val=b-a===1?k:(a===0&&b===k?1:k-1);assert(depth(k,[a,b])===val);dpChecks++;}
 }
 console.log({groups,slices,dpChecks});
+```
+
+
+Expected-cost check:
+
+```js
+const pc=x=>{let c=0;for(;x;x&=x-1)c++;return c};
+const assert=b=>{if(!b)throw Error('failed')};
+const bin=(n,k)=>{let a=1;for(let j=1;j<=k;j++)a=a*(n-j+1)/j;return a};
+let trials=0;
+for(let k=1;k<=14;k++){
+ let costS=0,costA=0;
+ for(let w=0;w<1<<k;w++){
+  const b=pc(w),g=Math.abs(k-2*b),alt=k-b;
+  const need=(B)=>{let j=0,s=0;while(true){
+    const allowed=B.filter(x=>0<=x-s&&x-s<=k-j);
+    if(allowed.length===1&&(allowed[0]===s||allowed[0]===s+k-j))return j;
+    s+=(w>>j)&1;j++;
+  }};
+  const S=need([b]),A=need(b===alt?[b]:[b,alt]);costS+=S;costA+=A;
+  let R=1,last=w>>(k-1)&1;while(R<k&&(w>>(k-1-R)&1)===last)R++;
+  const maj=(b>k/2&&last===1)||(b<k/2&&last===0);
+  assert(S===k-R&&A-S===(maj?Math.max(0,R-g+1):0));trials++;
+ }
+ assert(costS===k*2**k-2*2**k+2);
+ let gap=0;for(let r=1;r<=k;r++)for(let j=Math.ceil((k-r)/2);j<=Math.min(k-r,Math.floor((k-1)/2));j++)gap+=2*bin(k-r,j);
+ assert(costA-costS===gap);
+}
+console.log({stoppingTrials:trials});
 ```
