@@ -29,6 +29,12 @@ Fix any finite loop menu with a maximum offset difference M. Use characteristic 
 
 Choose a basis of the P_i squareclasses in F_q(t)^*/(F_q^* F_q(t)^{*2}) from among the loop polynomials. Prescribe any of its sign tuples and also prescribe χ(Δ). The sign tuples on the other loops are then forced by the squareclass relations, including their constant signs. Expand the simultaneous sign indicators: every nonempty product of distinct basis polynomials and optionally Δ has nonconstant squarefree part, by independence. [Weil's character-sum bound](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/) on that part gives O_M(√q) per term (with finitely many exceptional roots to remove). For a menu of r basis loops the count of traces for each such choice is q/2^(r+1)+O_menu(√q), uniformly in the choice including the sign of Δ. Thus for sufficiently large q≡3 mod4 with characteristic>M the exact same full menu answers occur with both signs of the discriminant. This also obstructs an adaptive strategy using only that fixed menu; it does not constrain power queries with offsets growing with q, or the full Frobenius action.
 
+## A characteristic-sized closed walk recovers the discriminant
+
+The bound on offsets is essential. In characteristic p, write t=λ+λ⁻¹ in a splitting field. Frobenius gives
+`U_(p−1)(t) = (λ^p−λ^(−p))/(λ−λ⁻¹) = (t²−4)^((p−1)/2).`
+This polynomial identity holds everywhere. If q≡3 mod4 then p≡3 mod4 and the exponent is odd, so the first positive step with U_(d−1) vanishing at t=±2 (d=p) already carries the discriminant squareclass. On a moving point of a nonidentity semisimple element use the evidently closed index walk 0,p,p−1,...,1,0. Its p step and each −1 step are valid nonloops since the nontrivial projective orbit order is prime to p. The walk may revisit vertices; it is not a simple polygon. Its even number of edges cancels the base determinant; the p negative steps give one minus sign, so the gauge-invariant product is −χ(t²−4), which always recovers the eigenline type. This separates small fixed local polygons from characteristic-dependent power or walk access without claiming a finite-field query lower bound at offsets below p.
+
 ### Archive lenses
 
 - [Symmetric Fermat triple probes](../05-knowledge/results/fermat_gap_symmetric_triples_split_trace_weil_20261210.md) require separating pieces of a genus-two trace. Here an odd reflection removes the highest-degree trace altogether, leaving only elliptic bounds.
