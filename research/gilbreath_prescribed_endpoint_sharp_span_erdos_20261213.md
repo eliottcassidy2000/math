@@ -26,6 +26,12 @@ To see this, if the first fold does not turn inside the input, its image length 
 
 This is the marked-height boundary of the clock: endpoint values can buy extra span, but even exact maximal span and parity do not certify a shorter prescribed instance. The archive analogues are the [dyadic triangle-flux towers](https://github.com/eliottcassidy2000/math/commit/5c16844e8dfbd541e0af2b78175ab8fa3c3aef77), which double a scale, and the [one-height atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/shared-height/README.md), which keeps a numerical mark separate from local agreement. The needed prime-side result would have to deliver an actual driver word, not merely match either bound.
 
+## Rigidity at the longest span
+
+Assume H>0, t≥2. The sharp word is unique on the given oriented input interval, and is exactly the trimmed dyadic word above. This extends [Euler's endpoint-zero rigidity](https://github.com/eliottcassidy2000/abstract-structures/commit/d59b0622185dfbd2ff5eb064ec8fa42aca7b2168).
+
+At equality the pre-last map has the full 2^(t−1) pieces. Every previous fold must therefore split every incoming piece *strictly in its interior*. The first segment always begins decreasing, and the last ends increasing: both slopes hold after the first fold; at each later strictly splitting fold the two end values are on its high side, so the two orientations persist. The pre-last map consequently has a first valley, a last valley, and as many alternating extrema as the length proof permits. At equality every internal extremum is at c−H or c+H according to its type. The last pre-last fold makes an actual zero in the interior, so c−H=0 and the last driver c=H. The pre-last cap is now 2H; the first and last length equalities force its endpoint values to be H+A and H+B. The length is exactly the sharp length for these new marks at cap 2H with t−1 folds. Induct back to one fold, where the marked length A+B forces its crease at distance A from the left endpoint. The same argument gives uniqueness on a maximal single-parity shelf by passing to its effective real cap.
+
 ## Integer replay
 
 ```js
