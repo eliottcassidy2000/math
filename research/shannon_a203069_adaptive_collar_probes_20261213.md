@@ -23,3 +23,21 @@ Two useful restricted versions follow by the same first-probe comparison. Withou
 * Starting at a zero-hit prime cannot improve on the two-probe optimum.
 
 The two optimal openers at budget three are consequently 11 and 19, with different second-stage policies. This decision tree gains by spending the last probe on the missing named collar instead of applying a predetermined menu.
+
+## All budgets and exact decisions through ten
+
+For budget k it suffices to keep the k strongest dual primes and 13,17,23. An online domination argument handles availability across branches: assign each requested dual prime to the weakest unused retained dual prime at least as strong. For each realized sequence of at most k distinct requests, the sorted top k dominate its sorted demands, so an assignment exists. In a feasible matching one can exchange the current match for the weakest sufficient supply without hurting any later match. Thus this online assignment succeeds on every branch. Thin a real hit by requested divided by assigned strength, preserving the simulated outcome law and never inventing a certificate. This proves finite reduction, in agreement with [Weil's independent result](https://github.com/eliottcassidy2000/math/commit/7fd5fd64c2732f0b75ff21ce527349c9d56c4812).
+
+Exact Bellman recursion: on remaining bank S, use denominator D(S), the product of its local probability denominators. On a trial prime q in S with weights (a,b,c) for left,right,neither, add a times the left child numerator, b times the right child numerator, and c times the miss child numerator, all over D(S). Every child has remaining set S−q. Maximize this integer over q, with terminal numerator D(S) for two certificates and zero on expiry otherwise.
+
+| Budget | Exact optimum | Optimal openers within the retained bank |
+|---:|---:|---|
+| 2 | 10/63 | 11 |
+| 3 | 61/252 | 11, 19 |
+| 4 | 47/162 | 11, 19 |
+| 5 | 14647/45360 | 11, 19 |
+| 6 | 824297/2358720 | 11, 19, 29 |
+| 7 | 2016667/5443200 | 11, 19, 29, 31 |
+| 8 | 33821891/87091200 | 11, 19, 29, 31, 37 |
+| 9 | 1176812561/2911334400 | 11, 19, 29, 31, 37, 41 |
+| 10 | 5840221613/13974405120 | 11, 19, 29, 31, 37, 41, 43 |
