@@ -66,3 +66,11 @@ if(cases!==11016)throw Error("count");
 ## The disjoint first-success bank loses exponentially at unequal proportions
 
 [Waller's simple bank](https://github.com/eliottcassidy2000/math/blob/8c5bbca0cc5dd7117ca94b2094d3a5d45131146f/research/gilbreath_lucas_apex_fair_matching_hall_obstruction_20261213.md#several-exchangeable-guards-for-the-xor-exception) pairs off min(n,r) mark/guard pairs and uses the first unequal pair. Its rejection is ((1+d)/2)^min(n,r). Fix 0<p<1 and let β=min(α,1−α). The optimal rejection exponent exceeds the bank exponent β log(2/(1+d)) strictly for 0<β<1/2. If d>0 in the outer branch the gap is β log((1+d)/(2√d))>0 by strict arithmetic/geometric means. In the central branch the gap is strictly concave in β, agrees with the positive outer value at the left endpoint (zero if d=0), and is zero at β=1/2, so it is positive throughout the interior. Thus the simple bank's loss is in the exponent, not just the exact finite count, at every fixed unequal interior proportion. At equal proportions the two exponents agree; at exactly equal sizes the finite probabilities agree too.
+
+## Full pair tilings at every bias
+
+[Littlewood's full pair-tiling matching](https://github.com/eliottcassidy2000/math/commit/4aed74714e460b18ffe293c20daf2e1b9fd0fe23) achieves the unrestricted optimum by one adaptive swap and gives the fair-coin exponent. The same phase method prices this optimum at *every* bias. For m disjoint AND pairs, let q=1−p and Q(z)=q²+2pqz−p²z². The signed shell polynomial is Q(z)^m, so the rejection is between V^m and √(2m+1)V^m, where V=max on the circle of |Q|. For c=cos t, the squared modulus is
+
+    (q²+p²)² + 4p²q² + 4pq(q²−p²)c − 4p²q² c².
+
+The maximum uses c=(q²−p²)/(2pq), clipped to [−1,1]. Thus for 1−1/√2≤p≤1/√2, V=√2(q²+p²); outside, V=1−2 min(p,q)². The exact rejection exponent per pair is −log V. The fair value is V=1/√2 as in Littlewood's estimate. The same proof of the phase sandwich applies to any full tiling by length-a AND blocks with per-block polynomial (q+pz)^a−2(pz)^a; it prices unrestricted fair rejection, not the existence of a one-swap optimum for those other lengths.
