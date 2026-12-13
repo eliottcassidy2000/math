@@ -1,0 +1,35 @@
+# A single rational guard makes every triple of hubs live
+
+This starts from the atlas [two-contact compiler](https://github.com/eliottcassidy2000/abstract-structures/commit/6bbdf8febb3ee427b36742aed6d9fb932a7cf5f3), [residue marks](https://github.com/eliottcassidy2000/abstract-structures/blob/76b126c247e868c212c8a31ae69cac38f6397094/abstract-concepts/square-forest-residue-marks-and-rank-order.md), and [named deletion/port distinction](https://github.com/eliottcassidy2000/abstract-structures/blob/76e05d5a93b3bf0b76cde1dc82d8de7cc9219971/abstract-concepts/gauss-deletion-flags-and-square-sum-component-ports.md). Shannon identified the rank-zero obstruction to adding a third contact to arbitrary fixed labels, and [Hadamard gave the positive-rank insertion criterion](https://github.com/eliottcassidy2000/abstract-structures/commit/54bd4dbb82ba25aef0194c618e391760eb821508). The new point here is a compatible **uniform rank certificate for every triple** in an arbitrarily large hub set, together with an independent residue that forces the hub set to have no internal edges.
+
+**Theorem.** Every finite bipartite graph in which all vertices on one specified shore have degree at most three has an induced square-sum realization by distinct positive integer labels in **any prescribed total rank order**. In particular this includes every K_(3,m), arbitrary incidence graphs of 3-uniform hypergraphs, and these graphs with further two-contact grafts. There is no asserted polynomial cap on the final scaled labels.
+
+## 1. The three-contact gate, in the form used here
+
+For distinct positive rational hubs a,b,c, write E: y²=(x+a)(x+b)(x+c). If P∈E(Q) has infinite order, the x-coordinates of 2jP give rational squares x+a,x+b,x+c at once. For example, at Q=jP evaluate the tangent intersection identity
+`(X+a)(X+b)(X+c)-L(X)² = (X-x(Q))² (X-x(2Q))`
+at X=−a,−b,−c. The finitely many exceptional tangent cases do not matter. The even multiples lie densely in the real identity circle, so this delivers infinitely many such x in every positive interval: the unbounded real branch, in that component, projects onto all positive x. If a distinct already placed rational label d must be a nonneighbor, then the extra square condition x+d=z² implies
+`y² = (z²+a-d)(z²+b-d)(z²+c-d)`.
+The sextic has six distinct roots and hence defines a smooth projective genus-two curve after completion. [Faltings’s finiteness theorem](https://link.springer.com/article/10.1007/BF01388432) gives only finitely many forbidden x for d. A finite collection of unwanted contacts still deletes only finitely many. This proves the positive-rank gate (and directly yields a terminating search once a non-torsion point is given), without a quantitative exceptional-height bound. If E has rank zero, finitely many rational points means finitely many candidates in total. The old triple 1,2,3 admits no candidate at all by the rational area-one obstruction; see [Conrad’s account of Fermat descent](https://kconrad.math.uconn.edu/articles/congruentnumber.pdf). Three contacts cannot be promised for an arbitrary immutable core.
+
+## 2. The hub guard
+
+Take as many ordered hubs as desired with labels a_i=m_i(m_i+1) and m_i=5i+2, starting with i=0. Each a_i≡1 mod 5, so each hub pair has sum 2 mod 5 and is a nonedge. Independently, the rational number x₀=1/4 makes
+`x₀+a_i=(m_i+1/2)²`
+for every hub. Thus every triple carries the marked rational point P=(1/4, (m_i+1/2)(m_j+1/2)(m_k+1/2)).
+
+These are not merely rational points: **every one is non-torsion**. Write A=a_i+a_j+a_k for the x² coefficient in E. Complete to short integral Weierstrass form with X=9x+3A and Y=27y; if the other coefficients are B,C, the short coefficients are 81B−27A² and 729C−243AB+54A³. Nagell–Lutz says rational torsion points on an integral short equation have integral coordinates. Here X(P)=9/4+3A is nonintegral. The same denominator works for every triple, regardless of the particular three hubs. No uniform rank conjecture is used. Hub coordinates before the final scaling grow only quadratically in the hub count.
+
+## 3. Simultaneous placement in the desired order
+
+Assign hubs to their names in relative rank order. Reserve open positive intervals for vertices of the other shore in their prescribed gaps, splitting each gap into disjoint ordered intervals whenever several vertices go there. Add three further dummy hubs above these intervals and discard them at the end. For any new vertex use its actual neighbors on the hub shore and pad to exactly three using different dummy hubs. Apply the three-contact gate with its own hub triple. Every other actual hub, and every previously placed vertex on the new shore, is forbidden. The genus-two argument removes all such unintended contacts and any accidental label collisions. The placements therefore preserve every requested edge and nonedge, in exactly the original rank order.
+
+Finally multiply all rational labels by the square of a common denominator. This preserves ranks and the square/nonsquare status of all positive sums. Rational numbers that were nonsquares cannot become rational squares under a rational square scaling, and integer rational squares are integer squares. Hence the realized graph is induced. The known two-contact grafting method applies to the resulting graph without changing its prescribed core order. This proof does not cover arbitrary 3-degenerate graphs: a new vertex intended to become a certified hub would need to preserve the common guard as well, and the guard is an additional square relation.
+
+**Concrete K₃,₃ witness.** The hub labels 6,56,156 and leaf labels `1/4, 35617/144, 434187562561/5064030244` have exactly the nine cross contacts in rational squares. The leaf labels are x(P), x(2P), x(3P) for the point above. Checking the 15 pair-sums and clearing the common square denominator reproduces an integral witness. This is not a minimal-height assertion.
+
+## Archive checks that suggested the register
+
+- [Ribbon transfer audit](https://github.com/eliottcassidy2000/math/blob/fd3c33c9a478c055e3c6a2ebf2d05cb274dee851/05-knowledge/results/ribbon_transfer_audit_20261104.md): remembering a product of boundary operators is stronger than counting paths at a cut. Here a hub family retains a common rational guard, not just the one-triple rank count.
+- [Contact-stratum norm](https://github.com/eliottcassidy2000/math/blob/fd3c33c9a478c055e3c6a2ebf2d05cb274dee851/04-computation/contact_stratum_norm_discriminant_thm3232.py): control the extra contact at its own locus. Here the fourth-contact locus is a genus-two cover of the third-contact elliptic curve, and it is precisely the set to omit.
+- [Two-grid class-number audit](https://github.com/eliottcassidy2000/math/blob/fd3c33c9a478c055e3c6a2ebf2d05cb274dee851/04-computation/experiments/two_grids_class_group_20261027_audit_S66/a1_classno.c): the residue character is an independent filter, not a replacement for the integral invariant. Mod 5 kills the hub-hub edges, while a persistent rational denominator separately certifies nontorsion.
