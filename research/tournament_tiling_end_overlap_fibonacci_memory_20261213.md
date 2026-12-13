@@ -30,6 +30,9 @@ Observe a source-plus-cycle or a sink-plus-cycle, and then k consecutive S's. Th
 
 This proves the no-finite-memory claim, not merely failure of a one-step quotient. The difference decays like φ^(−4k), where φ=(1+√5)/2, but is never zero. Carrying the two posterior weights, or retaining the right triple for actually marked boards, is the precise repair.
 
+
+**Exactly countably many predictive states.** Every non-S symbol sets the right bit deterministically, and each observation of S updates the posterior x=Pr(R=1) by x↦1/(3−x). The orbit from x=0 increases to (3−√5)/2 and the orbit from x=1 decreases to the same limit. Each orbit is strictly monotone, so their values are all distinct. The last non-S occurs almost surely in a stationary past, since each step has conditional probability of S at most 3/4. Thus the last non-S right bit and the time since that reset describe all positive-probability predictive states. No smaller identification is possible, since the chance of a transitive next tile is x/4. This sharp state description goes beyond the [concurrent short-edge Fibonacci transfer](https://github.com/eliottcassidy2000/abstract-structures/commit/2651c4605bc281fb492afb91742b665254ae92aa).
+
 There is also an exact growth count. For k≥1, the number of order-(k+3) **fixed-path** tilings whose every consecutive four-vertex window has class S is
 
     2^binom(k,2) · F_(2k+3),    F₀=0, F₁=1.
