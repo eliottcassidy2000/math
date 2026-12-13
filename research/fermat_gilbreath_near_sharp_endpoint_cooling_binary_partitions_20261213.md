@@ -45,3 +45,23 @@ D = r_2 + 2 r_3 + ⋯ + 2^(t−2) r_t.
 Thus the exact number of words is the coefficient of z^D in the truncated binary-partition product prod_(j=0)^(t−2)(1−z^(2^j))^(−1). At D=2 and t≥3, H≥3 (integer), there are two choices. At D=0 the equality word is the only one. For the integer parity shelf use H_eff=2 floor(H/2)+1, exactly as in Shannon's proof: endpoints zero fix the output parity to even, and 1-Lipschitz extension bounds the whole real interval by H_eff. This is a marked parity reduction (the [K4 chart](https://github.com/eliottcassidy2000/math/blob/f5ae51392ffee679d407304ddf2339e3ca6b5a98/05-knowledge/results/glued_xor_20260921_tournaments.md) transports only the bit). Replace H by H_eff everywhere and use integral deficits; the cap at the missing rail is genuinely different.
 
 Exhaustive checks: 1,677,032 bounded integer words across widths t≤4 and small caps, with 40 successes, plus 120 direct checks of the off-center boundary family. This classifies free driver words in a sharp band; it is not an assertion that consecutive primes furnish them, nor a shtuka construction.
+
+## One marked endpoint: twice the half-span slack, and a direct transport proof
+
+[Hadamard obtained the two-endpoint binary-partition cone independently](https://github.com/eliottcassidy2000/math/blob/595ce27bfd34ef3e1ed008bb42a84c50345c955d/research/hadamard_gilbreath_near_saturated_clocks_binary_partitions_20261213.md). There is also a one-endpoint version in the entire sharp slack band. Require only the right endpoint of [a,a+L] to reach zero, with the full interval ending in [0,H]. Now set
+```
+L=(2^t−1)H−D,      0≤D<2H,      L>0 .
+```
+The exact description is c_1=a+2^(t−1)H−d_1 and c_i=2^(t−i)H−d_i for i≥2, with sum of d_i equal to D and d_i≥sum_(j>i)d_j for i=1,…,t. Integer words are counted by the analogous product with one extra part size 2^(t−1), whenever D is integral. For a single parity shelf replace H by the same effective odd cap. No even-length restriction is needed for the integer whole interval when only one endpoint is marked (for a parity shelf the two ends have even separation by definition).
+
+Here is a short proof that avoids reconstructing all the crease positions. A missing pre-last piece now loses at least 2H from the one-endpoint variation bound, so all of the first t−1 folds must double the number of pieces. In particular each splits its rightmost monotone piece. That piece initially has positive slope; when it splits, its rightmost subpiece still has positive slope and the right endpoint undergoes an ordinary subtraction. The last driver equals the endpoint height before it is applied. It follows that, after translating to [0,L] and replacing c_1 by c_1−a, the nonnegative drivers sum to L. First driver nonnegativity follows because it splits the first input interval (t=1 is immediate).
+
+Conversely for a nonnegative word summing to L, the marked value is always the remaining total of the drivers. Every fold hits the current interval, whose minimum stays zero, because its incoming maximum is at least that remaining total. Iterating W→max(c,W−c) then gives the exact final cap
+```
+max(0, max_i(c_i − sum_(j>i)c_j)).
+```
+This is a literal equality for the intermediate max, not just a bound. Comparing with H and subtracting the canonical dyadic word yields d_i≥sum_(j>i)d_j. These conditions also imply all d_i≥0 by backward induction. They force all the reconstructed drivers to be nonnegative: starting from d_t≤D, apply d_i≥suffix sums to get d_i≤D, but for the final digit specifically d_t≤D/2^(t−1) (obtained by repeated doubling of suffix totals); in general d_i≤D/2^(i−1). For t≥2, this is strictly less than 2^(t−i)H for every i because D<2H≤2^(t−1)H. For t=1 use L>0. This proves the description.
+
+The window is sharp at D=2H for every t≥2. The unchanged descending dyadic word has sum (2^t−1)H but cools [0,(2^t−3)H] with its right endpoint at an earlier zero: the full word has zero set H,3H,…,(2^t−1)H on its saturated interval, by immediate induction on the first reflection. So the fixed total-sum read cannot extend to that boundary. The two-endpoint theorem above can now also be proved more briefly: force the midpoint as above, then apply this one-endpoint transport to its image [0,L/2] with slack D.
+
+Extending the exhaustive tests to this full one-ended band gave 4,211,696 bounded integer words, including 185 successful words, with exact agreement.
