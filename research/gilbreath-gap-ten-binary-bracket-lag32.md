@@ -1,6 +1,6 @@
 # The last height-three spike is not the route to the cap-ten extremum
 
-**Result.** In the raw-gap-at-most-ten model, among patterns admissible at every prime that contain a height-three subcone at its last possible cut 30, the last height-two apex is at cut **39**. There is precisely one reversal pair of such depth-39 words; no longer extension of either cut-30 word has apex two. By contrast, the four known depth-45 extrema **never have any height three after their first cut**: their first row is already capped at two. Thus the two latest heights are realized by disjoint mechanisms.
+**Result.** In the raw-gap-at-most-ten model, among patterns admissible at every prime that contain a height-three subcone at its last possible cut 30, the last height-two apex is at cut **39**. There is precisely one reversal pair of such depth-39 words; no longer extension of either cut-30 word has apex two. By contrast, the four known depth-45 extrema last reach height three at cut **26** and enter cap two at cut **27**. Thus the two latest heights are realized by disjoint mechanisms.
 
 The overall binary cutoff is [46](https://github.com/eliottcassidy2000/math/commit/e0040eb529a85e426af519ca8388a5c07355db0b) above prime 19, and [sharp for residue admissibility](https://github.com/eliottcassidy2000/math/blob/1607276d7bd3d5a938d8f38fa3252a8bee9c06e5/05-knowledge/results/gauss_gilbreath_cap_five_extremal_census_and_crt_20261212.md). This note does not improve that global cutoff or address unbounded gaps. It identifies which high ancestors cannot lead to the sharp witnesses.
 
@@ -56,7 +56,10 @@ for(let n=31;S.size;n++){
 }
 if(out.length!==19||out[9].join()!=="39,478,2"||out.slice(10).some(r=>r[2]))throw Error("census");
 const extremals=["4010402101232224312234343404340404340401232104","4010402101232242312234343404340404340401232104","4012321040434040434043434322132422321012040104","4012321040434040434043434322134222321012040104"];
-if(extremals.some(w=>/[3-4]/.test(rows(w)[1])||rows(w).at(-1)!=="2"))throw Error("extremal entry");
+for(const w of extremals){
+  const R=rows(w), maxima=R.map(r=>Math.max(...[...r].map(Number)));
+  if(maxima.some((m,d)=>m!==(d<=1?4:d<=26?3:2))||R.length!==46) throw Error("extremal entry");
+}
 console.log(out);
 ```
 
