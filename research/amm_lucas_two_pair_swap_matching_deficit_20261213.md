@@ -85,3 +85,36 @@ tends to 1, because both output classes have asymptotic mass
 a fixed unknown-bias instance as the gap grows, including
 along n=2^k+2. It is a failure of the one-swap matching
 restriction, not a claim about the original AMM deadline.
+
+## Two swaps restore the information-theoretic optimum, for every layer
+
+The [ten-slot repair](https://github.com/eliottcassidy2000/math/commit/11a73aa945fb674a76c87d8e9e2b2c485c26dfc4)
+generalizes to every gap size. Allow opposite-output pairs at
+distance at most two transpositions. The formerly isolated bank
+I of size C_0 can reach A by filling one pair, but cannot reach B
+(which needs three marked ones). Each of X,Y,Z can reach each of
+A,B whenever both banks exist. For the new contacts, X→B fills one
+slot in each pair using two gap ones and Z→A moves two ones of
+one pair to the gap. Therefore, with Q=x+y+z, the capacity matching
+size is min(I+Q,a+b,Q+a), using the same symmetric-cover argument.
+
+If I≤a, the third quantity is at least I+Q. Otherwise the
+nontrivial case w≥3 with C_0,C_3>0 has
+C_2/C_0<1/2 by I>a. The binomial ratios
+r_j=C_(j+1)/C_j decrease in j on their common support, so
+r_2≤r_1≤sqrt(C_2/C_0)<1. Thus b=4C_3≤4C_2≤Q.
+If C_3=0 the same inequality is immediate; if I>0 and C_3>0
+then C_2 is also positive. In all cases the third quantity is
+irrelevant. Two swaps attain min(I+Q,a+b), the unrestricted
+optimum, in every Hamming layer.
+
+For w the nearest integer to pn with p=1/sqrt(2), the cold
+side is the minority for all sufficiently large n. Indeed if
+q=(w)_2/(n)_2 and r=(w)_4/(n)_4, then the hot mass is
+2q(1−q)+2(q²−r)=1/2+8p³(1−p)/n+O(n^−2).
+The inequalities x+I<a and z<b hold there for sufficiently
+large n by the strict limiting ratios. One can reserve exactly
+I slots in A for the two-swap donors and match X,Y,Z by one swap
+using the path Hall conditions. So exactly I pairs require the
+second swap in a saturation matching in these central layers:
+the original isolated bank is the entire repair budget.
