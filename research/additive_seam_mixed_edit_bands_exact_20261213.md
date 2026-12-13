@@ -28,3 +28,16 @@ Let b₀ be the smallest nonnegative b solving 3a+4b=L with a nonnegative intege
 With at most two annihilators, A is zero or one. For each placement its interval [-S,P−A] contains 0 or −1, and the set of all intervals contains 0 (all edits in one phase). Hence their union is one integer interval with no gaps. Its top is binom(a,2); the lower endpoint is minus the maximal S among the placements with b=b₀. Multiplying the endpoints and increments by two gives the physical error counts.
 
 There is a short exact algorithm for S. Enumerate the at most two annihilators' typed phases, retaining their fixed interaction A. For each phase x let w_x be the number of those annihilators available to toggle a pair with a cheap edit in x. Then S=A+binom(a,2)+max Σ_x [w_x c_x−binom(c_x,2)] over Σc_x=a. Allocate the cheap edits one at a time to a phase with largest current w_x−c_x. These are eight nonincreasing marginal sequences; taking the largest available increment at each step takes exactly the largest a increments of their union. In particular the exact mixed spectrum does not require a large integer program, a geometric embedding search, or enumeration of different mixtures at the same slope.
+
+
+### Closed form for the last placement search
+
+Write a for the cheap count after reducing the annihilator count b to 0, 1, or 2. Let G(w,a) sum the a largest members (including multiplicities) of the eight descending sequences w_x,w_x−1,w_x−2,… . Then the savings endpoint is binom(a,2) plus the following bonus:
+
+- b=0: G((0^8),a).
+- b=1: G((1^4,0^4),a).
+- b=2: the maximum of G((2^4,0^4),a), 1+G((2^2,1^4,0^2),a), and 1+G((1^8),a).
+
+Indeed an annihilator makes exactly one affine half of the phases available for a cheap partner. Two such halves coincide, cross, or are complementary. Coincidence forbids mutual toggling. Complementarity forces it. Crossing can realize it by choosing the marked sites so each lies in the other's available half; both sites must avoid their own halves, and the two exclusive regions are nonempty. Therefore the listed possibilities exhaust the optima.
+
+At b=2 the complementary and crossing options tie for a=0; crossing is best for a=1,2, and ties coincident halves for a=3. Coincidence wins strictly for a≥4. For a≤8 this follows by listing the top eight marginals: (2^4,1^4), (2^2,1^6), and (1^8), with the latter two getting the extra one from the annihilator pair. In all three cases the remaining sorted marginals are eight copies each of 0,−1,−2,…, so no later switch occurs. This gives a closed endpoint formula with a real geometry change: when the cheap side is large enough, the two annihilators should give up their mutual saving in order to share the same four available phases.
