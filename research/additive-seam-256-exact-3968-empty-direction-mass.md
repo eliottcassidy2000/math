@@ -1,6 +1,6 @@
 # The unrestricted 256-row additive seam has exact minimum 3968
 
-Let f:F₂⁸→(F₂⁸)* be arbitrary, and call xy bad if (f(x)+f(y))(x+y)=0. There are at least **3968** bad unordered pairs, and the three-bit inverse/trace pullback attains this value. This closes the previous 256-row bracket. The proof combines the [128-row exact minimum and rigid masks](additive-seam-128-exact-960-direction-fiber-clique-caps.md), the [gap from 960 to at least 976](https://github.com/eliottcassidy2000/math/blob/75e9fa56a88ba8905382d7ce04968c9f4176ec59/research/additive-seam-128-post-optimum-gap-and-256-floor.md), and [Cauchy's empty-direction and physical-period methods](https://github.com/eliottcassidy2000/math/blob/9fe8953faf958c594d4587bde420f9830d71384f/research/additive_seam_exact_128_sum_free_empty_directions.md). The new step is to majorize empty-direction intersection mass using the actual even directional budgets at the last four totals. It requires no cap classification of the small empty sets.
+Let f:F₂⁸→(F₂⁸)* be arbitrary, and call xy bad if (f(x)+f(y))(x+y)=0. There are at least **3968** bad unordered pairs, and the three-bit inverse/trace pullback attains this value. This closes the previous 256-row bracket. The proof combines the [128-row exact minimum and rigid masks](additive-seam-128-exact-960-direction-fiber-clique-caps.md), the [gap from 960 to at least 976](https://github.com/eliottcassidy2000/math/blob/75e9fa56a88ba8905382d7ce04968c9f4176ec59/research/additive-seam-128-post-optimum-gap-and-256-floor.md), and [Cauchy's empty-direction and physical-period methods](https://github.com/eliottcassidy2000/math/blob/9fe8953faf958c594d4587bde420f9830d71384f/research/additive_seam_exact_128_sum_free_empty_directions.md). The new step is to majorize empty-direction intersection mass using the actual even directional budgets at the last four totals. It requires no binary cap theorem, only sum-freeness and period counting.
 
 ## Incidence and translation periods
 
@@ -20,13 +20,12 @@ The equality counts ordered distinct pairs in E; sum-freeness makes their nonzer
 
 ## Zero directional parity
 
-Suppose L=0. If |E|>80, the [Davydov–Tombak binary cap theorem](https://www.mathnet.ru/php/archive.phtml?jrnid=ppi&option_lang=eng&paperid=669&wshow=paper), in [Lev's nonzero-coset form](https://math.haifa.ac.il/seva/Papers/SFF5n.pdf#page=2), places E in an affine nonzero half. All 127 nonzero directions of the parallel linear half are occupied, and in each r_d≥2|E|−128≥34. The period bound forces m_d≥32 on all 127, so M≥4064. We may therefore assume e=|E|≤80 and write q=255−e for the number of occupied directions.
+Suppose L=0, write e=|E| and q=255−e. The two endpoint ranges can be handled by the physical period mass alone, without the binary cap theorem.
 
-* If M≤3958 then all positive even m_d are at least 24. Thus e≥255−floor(3958/24)=91, impossible.
-* If M is 3960 or 3962, all positive even counts lie from 22 through 58. For these values 2^ν₂(2m)≤4+6(m−22). Hence ∑r_d≤6M−128q≤1372, using q≥175. But e≥255−floor(3962/22)=75, so e(e−1)≥5550.
-* If M is 3964 or 3966, positive even counts are 20 through 62. Throughout that range 2^ν₂(2m)≤8+5(m−20). Hence e(e−1)≤5M−92q≤19830−92(255−e). Here e≥255−floor(3966/20)=57. The difference of the two sides is at least e²−93e+3630, positive for 57≤e≤80.
+* For M≤3962, every positive count is even and lies from 22 through 58, so e≥255−floor(3962/22)=75. On that interval 2^ν₂(2m)≤4+6(m−22). Thus e(e−1)≤6M−128q≤23772−128(255−e). The difference of the left side and final bound is e²−129e+8868, positive and increasing for e≥75.
+* For M=3964 or 3966, positive even counts are 20 through 62, so e≥255−floor(3966/20)=57. Throughout that range 2^ν₂(2m)≤8+5(m−20). Hence e(e−1)≤5M−92q≤19830−92(255−e). The difference is e²−93e+3630, positive and increasing for e≥57.
 
-All cases contradict either the count or the physical period bound.
+Neither range is possible.
 
 ## Nonzero directional parity
 
@@ -48,7 +47,8 @@ const div=x=>{let a=1;while(x%2===0){x/=2;a*=2;}return a;};
 let majors=0,cases=0;
 for(let m=20;m<=62;m+=2){assert(div(2*m)<=8+5*(m-20));majors++;}
 for(let m=22;m<=58;m+=2){assert(div(2*m)<=4+6*(m-22));majors++;}
-for(let e=57;e<=80;e++){assert(e*(e-1)>5*3966-92*(255-e));cases++;}
+for(let e=57;e<=255;e++){assert(e*(e-1)>5*3966-92*(255-e));cases++;}
+for(let e=75;e<=255;e++){assert(e*(e-1)>6*3962-128*(255-e));cases++;}
 for(let e=51;e<=64;e++){assert(e*(e-1)>5*1534-92*(127-e));cases++;}
 for(let M=3920;M<=3966;M+=2)assert(122976-31*M>0);
 assert(Math.ceil(127*976/32)===3874);
