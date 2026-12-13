@@ -51,3 +51,7 @@ function scan(q){
 }
 for(let q=2;q<=16384;q*=2) console.log(JSON.stringify(scan(q)));
 ```
+
+## Actual successor check
+
+In the displayed coset order, the three kernels capture respectively four, three, and zero actual A203069 transitions with both endpoints at most q. The first captures 4095→4098, 4097→4096, 8193→8192 and 8191→8194. The second captures 4095→4098, 4097→4096 and 8190→8193. The uniquely shortest perfect kernel is the one with no actual successors. This check uses successive terms of the full permutation, not adjacency after restricting to the first q labels. In the replay, during the greedy loop record (old,v) only if both are at most q, and for each kernel keep a recorded transition exactly when (old−1) XOR (v−1) lies in its odd coset.
