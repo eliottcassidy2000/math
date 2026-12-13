@@ -14,14 +14,14 @@ Take two connected cubic bipartite graphs, for example two copies of K₃,₃ or
 
 On one lobe put phase W on its old left part and −W on its old right part, with u on the left; also set x=W. The old parts were equal in size, so its mass is W. On the other lobe every phase is zero. In the charged lobe all old edges are tight, xv is tight, and xu costs ℓ(2W). The bridge costs ℓ(W) and no other chart loses anything. This attains the factor bound exactly. Attaching one private center per edge realizes the shore graph in the one-page chart model. For W≠0, exactly two charts fail at optimum in count, as is also directly visible from the two-factor proof.
 
-For every k,K there is a residue with genuine saving from the Petersen formula: take nonzero W maximizing ℓ. Then ℓ(W)>0 and ℓ(2W)≤ℓ(W), so the bridged shore loses at most 2ℓ(W), strictly below 3ℓ(W). There is no need to know the numerical local loss table. To compare hosts at the same number of vertices and degree, the smallest bridged example has 14 shore vertices; the bipartite 14-vertex circular ladder is not needed (its 7-cycles are odd). Instead use the 14-vertex Heawood graph, or the explicit bipartite cubic with vertices aᵢ,bᵢ indexed by Z/7 and each aᵢ adjacent to bᵢ,bᵢ₊₁,bᵢ₊₂. Both compared hosts have the same relaxed score at the same prescribed total, but different optimal actual chart sums for at least one residue. This does not classify unrestricted #600 extremizers or settle either limit.
+For every k,K there is a residue with genuine saving from the Petersen formula: take nonzero W maximizing ℓ. Then ℓ(W)>0 and ℓ(2W)≤ℓ(W), so the bridged shore loses at most 2ℓ(W), strictly below 3ℓ(W). There is no need to know the numerical local loss table. To compare hosts at the same number of vertices and degree, the smallest bridged example has 14 shore vertices; compare it with the bipartite cubic graph with vertices aᵢ,bᵢ indexed by Z/7 and each aᵢ adjacent to bᵢ,bᵢ₊₁,bᵢ₊₂. Both compared hosts have the same relaxed score at the same prescribed total, but different optimal actual chart sums for at least one residue. This does not classify unrestricted #600 extremizers or settle either limit.
 
 ## Replay
 
 For seven subadditive tables, enumerate both port and mass in one subdivided K₃,₃, then join two tables using the exact cost at the bridge. This enumerates all 6,590,679 lobe assignments across the tables and checks 39 residue minima. Numerical tests check the modular optimization, not the actual local chart table; the latter is covered by the subadditivity proof.
 
 ```js
-function makeCore(t){
+function makeCore(){
  const E=[];
  for(let a=0;a<3;a++)for(let b=3;b<6;b++)if(a!==0||b!==3)E.push([a,b]);
  return E.concat([[0,6],[3,6]]);
