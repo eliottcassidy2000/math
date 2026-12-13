@@ -28,7 +28,7 @@ Use one sheet for the first buckets (also put the singleton there), and another 
 
 This is an infinite conversion, with **no** limiting extraction from the photograph. It preserves full tiles in each sheet and buys the separation by spending slope slack, from three to one. It is conditional in the prime problem: the sharp bound for actual primes is not proved.
 
-A single strict unit sheet cannot be guaranteed by the pointwise sharp hypothesis alone, even for a finite abstract target set. For t=1,…,T, take the three interior families (3t,t), (3t+1,t), and (3t+2,t) except omit contacts if desired. The intervals from (3t+1,t) and (3(t+1)+1,t+1) overlap for t≥3. Their connected spans then grow with T from a fixed left start, defeating any fixed positive unit slope by the hull criterion. This is a geometric obstruction for abstract targets, not a claim that the chosen family is an actual prime-difference pattern.
+A single strict unit sheet cannot be guaranteed by the pointwise sharp hypothesis alone, even for a finite abstract target set. Take only the strictly interior points (3t+1,t) for 3≤t≤T. Two consecutive such points have overlapping intervals. Their connected spans then grow with T from a fixed left start, defeating any fixed positive unit slope by the hull criterion. This is a geometric obstruction for abstract targets, not a claim that the chosen family is an actual prime-difference pattern.
 
 ## Replay
 
