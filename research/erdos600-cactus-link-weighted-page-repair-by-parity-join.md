@@ -67,6 +67,7 @@ function fixture(weights){
 const a=fixture(Array(10).fill(1)),b=fixture([4,6,7,2,5,9,8,7,3,4]);
 assert(a.join()==='2,2'&&b.join()==='5,5','weighted witness');
 console.log({a,b});
+const key=(a,b)=>a<b?a+','+b:b+','+a;
 const G=[];
 for(let w=0;w<2;w++){
  const rim=w===0?[1,2,3,4,5]:[1,6,7,8,9];
