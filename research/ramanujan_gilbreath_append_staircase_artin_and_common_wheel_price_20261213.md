@@ -41,6 +41,10 @@ An individual tuple asks for a translation avoiding zero separately for that one
 
 The logarithm of the union price grows as 2^k by the prime number theorem, whereas log A_k=O(k). Moreover unboundedness of A_k is literally Artin's infinitude question for the base 2. [Hooley's conditional theorem](https://www.degruyterbrill.com/document/doi/10.1515/crll.1967.225.209/html), under GRH for the relevant splitting-field zeta functions, gives log A_k asymptotic to the base-2 Artin density times k by partial summation. This connection concerns the arithmetic price of the finite marked staircase, not a proof of Artin or of Gilbreath.
 
+### Equal limiting shares of safe and unsafe options
+
+Write R=A_k/gcd(A_k,D). The number of individually admissible options over the whole interval is (2^k−1)φ(R)/R+O(2^ω(R)) by inclusion–exclusion applied to Y=2^k+z+1. The difference between the numbers for odd and even Y has absolute value at most 2^ω(R), since every divisor of R is odd and consecutive multiples of it alternate parity. For D>T, odd Y corresponds to safe z. These two counts are asymptotically equal **uniformly** in D: φ(R)/R≥1/(k+1) by comparing with the product of (1−1/j) for all j≤k+1, whereas 2^ω(R)≤2^π(k+1)=2^o(k). This is a count of available arithmetic append options, not a prediction that the next prime gap is sampled uniformly among them.
+
 ## Replay
 
 4,525 marked cases: direct difference apices, exact rejecting residues on both parity subregisters, and the common union modulus test.
