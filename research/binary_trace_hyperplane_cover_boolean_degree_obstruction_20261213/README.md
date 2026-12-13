@@ -36,3 +36,9 @@ Put n_i for the number of large spaces with vertical intersection dimension i. S
 If dim E≤e−2 then n₁≤q/4−1, so n₀≥2. If dim E≥e−1, the shear argument gave n₁=0, so n₀≥ceil((q/2+4)/3). Both force at least two transverse graphs. In particular any φ of degree at most e−2 is excluded. For example, the genuinely nonlinear nonmonomial shear φ(u,v)=(u,v+u₁u₂) is excluded in every e≥5; it is not necessary to know whether it supports a family of small graphs in the first place.
 
 [Replay](replay.js) checks the Boolean derivative obstruction and the moment/degree equivalence on all zero-fixed shears with four base bits. This is a structural restriction on finite registers, not prime cancellation.
+
+## Duality keeps the hyperplane format exactly
+
+Once the normal map is a permutation, the same Fourier calculation at all dual points gives
+`A^⊥(ξ,η)=1+(-1)^(ξ·φ^(-1)(η))` for η≠0.
+For η=0 and ξ≠0, the transform of 1_D is −q/2 because the nonzero x characters sum to −1, hence A^⊥=0 there. Thus the dual bank also has one hyperplane over every nonzero input, with normal map φ^(-1). Its first mixed moment is the transpose of the primal moment by changing variables. The maximum-degree test therefore applies in both directions, without making any choice of coordinate decomposition for the individual projected rows.
