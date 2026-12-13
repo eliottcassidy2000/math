@@ -28,3 +28,14 @@ P_accept ≥ 1−(1−4θ^a(1−θ)^a)^floor(b/2).
 By contrast a single coordinate transposition in this family accepts with probability at most the probability its two bits differ, at most 1/2 and often less. At the two symmetric exceptions (full AND or full-array XOR), H depends only on weight and the optimum is exactly zero.
 
 This is a precise universal fairness and rejection theorem conditional on the model. No conclusion about the actual primes entering cap three follows.
+
+
+## One extra exchangeable guard in the symmetric cases
+
+Add one extra mark sampled with the same bias and keep the apex H of the original n marks unchanged. Pair using weight w in the *whole n+1* block. The two possible original weights are w (guard 0, population binom(n,w)) and w−1 (guard 1, population binom(n,w−1)). Therefore for full-array XOR the exact optimum is
+`2 Σ_(w=1..n) min(binom(n,w),binom(n,w−1)) θ^w (1−θ)^(n+1−w)`.
+At θ=1/2, summing along the two monotone sides of the binomial row gives `1−binom(n,floor(n/2))/2^n`. For full-array AND opposite outputs coexist only at w=n, where the smaller side consists of one word. Thus the exact optimum is `2 θ^n (1−θ)`. In both cases one extra mark is necessary for positive acceptance and sufficient; the AND branch retains an exponential loss at any fixed θ<1 whereas the unbiased XOR branch tends to full acceptance. This distinction also follows by considering one warm singleton versus the entire layer; it is not a statement about the original fixed-deadline problem.
+
+## Faster shell tables for equal-length bands
+
+[Hardy's signed evaluation](https://github.com/eliottcassidy2000/math/commit/b78279303fd63606c42b7957e9115c407cd5706b) computes the signed enumerator at a nonzero rational weight z in O(n) arithmetic operations, even with clamped sites (set the forbidden bit weight to zero). Evaluate at n+1 distinct nonzero rational z and interpolate in O(n²) arithmetic operations to get all exact shell counts. Use the same procedure on each candidate prefix/suffix branch for rank and unrank. Arithmetic operation counts do not assert the same bit complexity.
