@@ -38,3 +38,53 @@ if(E.length!==5040 || !E.every(([u,v,w])=>d[v]<=d[u]+w))
   throw Error("invalid potential");
 
 ```
+
+
+## Span five and the independent adaptive span-three improvement
+
+The same argument certifies five residue passes at span five. The 40320 states now hold eight relative ranks and give 362880 directed transitions. On denominator \(2^{29}\), the five residue-position numerators are \(9422336,4779392,2423648,1228504,622502\). The mean is \(9238191/1342177280\) queries per vertex. This improves over \(0.00710839033126831\ldots\) for left-to-right by about \(0.00022540167\) per vertex. The fixed-order total with both new residue optimizations is \(1.6743598144\ldots n+O(1)\).
+
+[Littlewood's adaptive span-three improvement](https://github.com/eliottcassidy2000/math/commit/446bde1954f9733e43bf6718e02d52098b647809) is independent of these: its final cut state after span three is exactly the same as with the fixed order. Therefore one can subtract both fixed-order gains, totaling \(0.0064471738865\ldots\) per vertex, from Littlewood's reported adaptive full mean. The combined mean is about \(1.62995 n+O(1)\) using that reported rounded constant. This does not settle the best adaptive rule.
+
+```js
+for(const s of [4,5]){
+const r=s-1,m=2*r,off=Array.from({length:m},(_,i)=>i<r?i-r:i-r+1);
+let banks=Array.from({length:s},()=>[]),k=0;
+for(let d=2;d<s;d++)for(let i=1-d;i<s;i++,k++)
+  for(let c=0;c<s;c++)if(i<=c&&c<i+d)banks[c].push(k);
+const K=k+m;
+const W=Array.from({length:1<<m},(_,mask)=>{
+ let out=0;
+ for(let I=1;I<1<<s;I++){
+  const p=Array(K).fill(-1); let C=0,U=0,sgn=-1;
+  const root=i=>p[i]===i?i:root(p[i]);
+  for(let c=0;c<s;c++)if(I>>c&1){
+   sgn=-sgn; const A=[...banks[c]];
+   for(let j=0;j<m;j++)if((mask>>j&1)&&off[j]<=c&&c<off[j]+s)A.push(k+j);
+   for(const i of A)if(p[i]<0){p[i]=i;C++;U++;}
+   const a=root(A[0]);
+   for(const i of A){const b=root(i);if(a!==b){p[b]=a;C--;}}
+  }
+  out+=sgn*2**(K+C-U);
+ }
+ return out;
+});
+const part=Array.from({length:s},(_,i)=>W[off.reduce((b,h,j)=>b|(((i+h+s)%s<i)?1<<j:0),0)]);
+const total=part.reduce((a,b)=>a+b,0);
+if(total!==(s===4?50818:18476382))throw Error("residue schedule");
+const S=[];
+function perm(p,a){if(!a.length)S.push(p);else a.forEach((x,j)=>perm([...p,x],a.filter((_,i)=>i!==j)));}
+perm([],Array.from({length:m},(_,i)=>i));
+const id=new Map(S.map((p,i)=>[p.join(),i])), E=[];
+for(let u=0;u<S.length;u++)for(let h=0;h<=m;h++){
+ const p=S[u].map(x=>x+Number(x>=h));p.push(h);
+ const t=p[0],v=id.get(p.slice(1).map(x=>x-Number(x>t)).join());
+ const b=off.reduce((b,j,i)=>b|(p[r+j]<p[r]?1<<i:0),0);
+ E.push([u,v,s*W[b]-total]);
+}
+const d=Array(S.length).fill(0);
+for(let pass=0;pass<6;pass++)for(const [u,v,w] of E)d[v]=Math.min(d[v], d[u]+w);
+if(!E.every(([u,v,w])=>d[v]<=d[u]+w))throw Error("potential");
+}
+
+```
