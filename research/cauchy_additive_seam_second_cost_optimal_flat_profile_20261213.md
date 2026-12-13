@@ -24,6 +24,14 @@ To count surjective V, choose V∩W of dimension k−3, then choose a linear sec
 
 The edit is also visible without choosing a reference half: the degree of x becomes q/2−1 while all other degrees differ by at most one from q/8−1. Removing x makes the quotient kernel recoverable as the set of all observed bad-pair directions plus zero. The flat profile sees that kernel and the restriction gate λ|_V=0, whereas the total cost alone forgets both. It does not classify higher error levels.
 
+## One bit per named subflat suffices for recovery
+
+[Riemann's named-half decoder](https://github.com/eliottcassidy2000/math/blob/e286433f0b07f62f9740b24f6a428e04b3d2f46b/research/additive-seam-all-rank-second-mask-single-row-rigidity.md) uses the costs on affine halves. In fact, for any fixed 6≤k<r, just the optimal/nonoptimal flag on each named affine k-flat determines the whole second-cost mask.
+
+For each pair of opposite halves, count the flagged k-flats in each half. If their normal annihilates W, neither half contains any surjective direction, so both counts are zero. Otherwise the half avoiding x contains all surjective k-flat directions in that half. If its normal equals λ, the opposite half has the same positive count. For every remaining normal the half through x loses a positive number of flags. To see strictness, pick a vector in the half direction on which λ is nonzero and extend it to a k-direction mapping onto the quotient: at most three additional independent vectors are needed to span the quotient image, and k≥6. Its coset through x is one of the lost flags.
+
+The zero pairs recover W's annihilator, and the unique equal positive pair recovers λ. The lower-count halves in the unequal pairs contain x. Their q−9 normals span the full dual (a proper subspace contains at most q/2 normals), so these sides recover x uniquely. The full mask follows by the single-row classifier. The aggregate profile above needs no labels, but this inverse specifically uses the named affine flats, not just the histogram of flags.
+
 ## Three archive draws and what transfers
 
 - [Full versus fixed-Hamilton tilings](https://github.com/eliottcassidy2000/math/commit/15a6ad91ccbc8fce29e18794bc7e8598a545d1df) distinguishes a free marked edit from changing the reference Hamilton spine. Here the unique recovered reference is the optimal mask, not a Hamilton spine.
