@@ -35,3 +35,5 @@ for(let t=1;t<=N;t++){
 if(pc!==1077869||hit!==203537195||all!==12782446||skipped!==3194709)throw Error("counts");
 console.log(String(BigInt(M)*BigInt(hit)+1n));
 ```
+
+The concurrent [third-depth order argument](https://github.com/eliottcassidy2000/math/commit/b3209eab7109f99c41ec290c130129d1a22519e8) proves a much larger global size floor. The result here remains an exact necessary count restricted to the first progression and isolates the separate quadratic obstruction.
