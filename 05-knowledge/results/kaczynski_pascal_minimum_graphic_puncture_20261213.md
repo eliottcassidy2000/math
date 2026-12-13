@@ -37,6 +37,13 @@ Thus the two nearby nongraphic cutoffs 4 and 5 cost **three** and **two** omitte
 
 For an independent finite upper check, form the raw F_p digit-evaluation columns. For each retained subset choose a greedy basis. For every nonbasis column, compute its fundamental support by basis exchange, form the corresponding binary unit/support matrix, and compare its ranks on every further subset with the original F_p ranks. A binary representation with the same chosen basis has no freedom in these supports. Therefore a mismatch excludes a graph; passing is used only as an upper bound, with the graph construction above providing the matching lower bound. This exact exhaustive check matches all three displayed lists.
 
+
+## Sharp worst-case density across cutoffs
+
+For fixed p let d_m=min_H F(p^m,H;1,0)/p^m and let ℓ=1/(p−1). Then d_m≥ℓ and d_m−ℓ=O(p^(−floor(m/2))) as m→∞. In particular the worst cutoff can force omitting asymptotically the fraction (p−2)/(p−1), and the lower retained fraction 1/(p−1) always works.
+
+For the lower bound induct on m. If t=0 the fraction is inherited; if t≥2 keep at least tM reads; if t=1 the numerator is M+F(M,J;1,1), hence at least M(1+ℓ). For the upper bound, at m≥2 choose a top digit t=1 and choose J≤M/p realizing the worst cutoff on length M/p. At the next radix step, the zero digit sends weights (1,1) to (p,0), since p≥2. Hence d_m≤(1+d_(m−2))/p and subtracting ℓ gives the stated convergence. The proof supplies an explicit repeated digit choice for the near-worst window.
+
 ## Three archive connections
 
 - [Integral Smith seams across cyclotomic cuts](https://github.com/eliottcassidy2000/math/commit/a5938e5cdccf29046cfbf35dd9fb99d290472cb7): isolate an overlap type before choosing bases. Here the overlap flag is whether an active column is a coloop; it controls whether extra local reads can close independently.
