@@ -60,7 +60,7 @@ can meet at most (w−1)binom(N−w+1,2) candidate tips.
 Greedily matching therefore keeps Ω(h) insertions per
 column, so all b columns give Ω(hb).
 
-For the complete middle layer, coordinate symmetry makes
+For the complete middle layer with w≥2, coordinate symmetry makes
 the candidate graph biregular. It saturates the smaller
 shadow side by Hall, giving exactly binom(N,w−1)
 insertions per column by this matching construction.
