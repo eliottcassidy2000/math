@@ -39,3 +39,34 @@ for a,b,k,m0,m1 in [(37,43,3,1259,1259),(37,67,3,2879,2879),(43,67,4,857,7607)]:
 ```
 
 This gives exact finite minimum heights for three fixed pairs. It does not settle arbitrary prime-labeled returns or the conjectural production of infinitely many private relays.
+
+## Full private height–length frontier
+
+Filter the outside prime graph by rejecting any vertex with a contact in B apart from the two endpoints. A shortest path in the remaining graph has no chord, including a chord to either endpoint, since a chord would shorten it. Conversely every private induced path survives the filter. Therefore ordinary BFS in this filtered graph computes the optimal private length at every height.
+
+| Pair | Undominated (height, length) |
+|---|---|
+| 37,43 | (1259,3) |
+| 37,67 | (2543,7), (2879,3) |
+| 43,67 | (1319,6), (7607,4) |
+
+New low-height witnesses are 37–2267–2357–2543–2081–419–257–67 and 43–281–1319–1181–419–257–67. Longer rails save little height for 37,67 but more than a factor of five for 43,67. Once a path attains the parity-limited minimum length, larger heights can introduce no new undominated points.
+
+```python
+from collections import deque
+for a,b,wanted in [(37,43,[(1259,3)]),(37,67,[(2543,7),(2879,3)]),
+                   (43,67,[(1319,6),(7607,4)])]:
+    L={q for q in P-B if not (contacts(q)-{a,b})} | {a,b}
+    A={q:[r for r in L if adj(q,r)] for q in L}
+    front=[]; best=H
+    for h in sorted(P-B):
+        D={a:0}; Q=deque([a])
+        while Q and b not in D:
+            u=Q.popleft()
+            for v in A[u]:
+                if v<=h and v not in D:
+                    D[v]=D[u]+1; Q.append(v)
+        if b in D and D[b]<best:
+            best=D[b];front.append((h,best))
+    assert front==wanted
+```
