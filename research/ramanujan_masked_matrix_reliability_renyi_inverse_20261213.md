@@ -27,6 +27,15 @@ Knowing M and the entire curve gives ∑p_i^q on a real interval. This finite ex
 
 Calibration by M matters. Without it two curves are equal exactly when their block laws differ by common replication and scaling: for some c>0, all distinct probabilities in the first are the corresponding probabilities in the second divided by c, their multiplicities are multiplied by c, and M_second/M_first=√c. Indeed the conjugate gives H_q(first)−H_q(second)=2log₂(M_second/M_first)=log₂c, so their finite exponential sums satisfy Z_first(q)=c^(1−q)Z_second(q). For example 16 copies each of widths 1 and 2 versus a single block each of widths 8 and 16 have identical curves with a common inner dimension, but different masses. This example uses the equality of two irregular curves, not merely a common flat rate.
 
+### Integer symmetric masks: a canonical representative without norm calibration
+
+Keep the inner dimension j fixed and require positive **integer** symmetric widths. Index the distinct widths in increasing order and let their multiplicities be f_i for the first mask and g_i for the second. From the uncalibrated equivalence above put r=M_second/M_first. The second width divided by the corresponding first width is r^(3/2), while f_i/g_i=r². Both ratios and r are rational, so √r is rational. Write √r=b/a in lowest terms. The width ratio is (b/a)^3 and the multiplicity ratio is (b/a)^4. Integrality and coprimality force the exact form
+`
+first widths a³ z_i with multiplicities b⁴ h_i;
+second widths b³ z_i with multiplicities a⁴ h_i.
+`
+Conversely, any such pair has equal curves, directly by the replication/scaling criterion. Thus to obtain a **unique canonical block multiset** from a curve, divide every width by the largest perfect cube dividing their gcd, and multiply every multiplicity by the fourth power of that cube's root. The resulting width gcd is cube-free. Two such normalized masks cannot be different and have the same curve: in the displayed formula cube-free gcd forces a=b=1. This is a complete classification of uncalibrated curve collisions in this symmetric integer model, including all precisions, not just at one entropy order.
+
 ## Polynomial dominance orders every precision, not just Shannon
 
 For equal-cut symmetric masks with widths a_i or b_i, the sums and square sums agree. Write Q_A(t)=∏(t+a_i), and likewise for B. For 1<β<2, subtract the integral identities obtained from
