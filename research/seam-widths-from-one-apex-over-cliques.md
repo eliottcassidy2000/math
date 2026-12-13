@@ -23,9 +23,15 @@ Conversely if none has m_i=s and at most two maximum cliques are touched, place 
 
 At the optimum the error graph is eight disjoint s-cliques. At the second level x sees s/2 vertices in each of seven full cliques and s/2−1 in the short clique, so treewidth stays s−1 but at least three full cliques are touched. At the third level x sees four full cliques in their entirety, forcing both widths s. The proof works from those shapes independently of the cost theorem or the underlying affine labeling.
 
+## Transfers and a negative control
+
+- In the archived [Erdős #151 two-copy hub construction](https://github.com/eliottcassidy2000/math/blob/678bdc0a91904353a713e77ba0b452b87edd8f41/05-knowledge/results/fermat_erdos151_hub_scratch_rounding_and_exact_unrestricted_pathwidth_20261212.md), the host built from a q-vertex graph H needs peak red count q+1+pathwidth(H), even when temporary scratch edges are allowed. Substituting the three seam graphs gives respectively q+s, q+s+1, q+s+1. The extra red slot at the second level is forced by a linear sweep, not by the presence of a larger clique. This is a transfer into those special hosts, not a general recoloring statement.
+- The [Erdős #1033/#600 book ledger](https://github.com/eliottcassidy2000/math/blob/678bdc0a91904353a713e77ba0b452b87edd8f41/05-knowledge/results/euler_erdos_1033_600_marked_book_ledger_matching_20261212.md) reads a different invariant. On the three seam graphs the maximum book size is s−2, s−1, s−1: two neighbors of x in a full clique get x as one extra page, while edges incident to x have at most s−1 common neighbors. The book cap alone therefore cannot tell the two higher levels apart, though their treewidths differ. These sparse shapes do not decide either extremal threshold.
+- Keeping a distinguished vertex in every bag is a useful generic +1 operation as in the [rooted Hajós scaffold](https://github.com/eliottcassidy2000/math/blob/678bdc0a91904353a713e77ba0b452b87edd8f41/05-knowledge/results/cauchy_hajos_rooted_minor_gate_projective_scaffolds_20261211.md). The endpoint-clique criterion above tells exactly when the +1 is avoidable on a clique scaffold, but does not make a claim about rooted minor exclusion on other scaffolds.
+
 ## Finite replay
 
-The vertex-separation DP independently computes pathwidth by minimizing the maximum number of processed vertices that still have an unprocessed neighbor. For each state S the boundary is determined by S, so the recurrence takes the minimum over the last processed vertex, then takes the maximum with that boundary. It checks 2,801 apex/clique types through nine total vertices, plus the three extrapolated seam graph shapes with s=2 (shape checks only, not additive-seam claims at q=16).
+By [Kinnersley's vertex separation theorem](https://doi.org/10.1016/0020-0190(92)90234-M), the vertex-separation DP independently computes pathwidth by minimizing the maximum number of processed vertices that still have an unprocessed neighbor. For each state S the boundary is determined by S, so the recurrence takes the minimum over the last processed vertex, then takes the maximum with that boundary. It checks 2,801 apex/clique types through nine total vertices, plus the three extrapolated seam graph shapes with s=2 (shape checks only, not additive-seam claims at q=16).
 
 ```js
 
