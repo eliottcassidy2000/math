@@ -25,6 +25,16 @@ The computation moves the s-th power on e through the trace via its inverse Frob
 
 For e≠0, inversion on E* now identifies the invisible directions with the nonzero points of one trace hyperplane, exactly s²−1 vectors. Hence s² of the s²+s+1 projective directions see a change. Each has s² parallel affine lines. In each line and for each of the (s−1)/2 length classes, the unique zero edge moves to a different midpoint, contributing two changed zero flags, so the distance is s⁴(s−1). For example at s=5 the family has 125 rows, 125 masks, and pairwise distance 2,500. Every mask has s²(s³−1)/2 zero edges.
 
+## Optimal packing and an equality test in the line-uniform quadratic subclass
+
+Consider any full translation family on F_s³ from a quadratic covector assignment with nonzero midpoint slope on every line. For each projective direction d, the label change L_d(e) is linear in the shift e and nonzero as a functional since L_d(d) is the midpoint slope. Its projective class does not depend on the representative of d. Each active direction contributes exactly s²(s−1) changed zero flags, by the preceding line count. Over all s³−1 nonzero shifts, any one functional is nonzero on s²(s−1) shifts, so the average number of active directions is
+```
+(s²+s+1)·s²(s−1)/(s³−1) = s².
+```
+Thus the maximum possible minimum pair distance in this subclass is s⁴(s−1), attained by the norm family.
+
+Moreover equality holds exactly when d↦[L_d] is a permutation of the projective dual directions. Indeed equality says every shift has exactly s² active directions. Write μ for the multiplicities of projective forms. Every projective line of forms annihilating a shift then has total μ=s+1. The real point-line incidence matrix of PG(2,s) has Gram sI+J, since two distinct lines meet in exactly one point, so these line sums uniquely force μ≡1. Conversely μ≡1 gives the uniform distance, as well as access to every marked equality direction. The norm formula supplies this permutation explicitly by d↦A/d after ignoring the nonzero scalar Norm(d).
+
 ## Exact marked recovery
 
 As a function of the hidden parameter b, a marked scalar read is affine with nonzero linear part proportional to Tr(A b/d). Inversion modulo the F_s* scalars permutes projective directions, so **every projective dual direction** is available. Shifting the midpoint makes any equality value available as a marked zero flag. Thus this family realizes the full affine-hyperplane membership query model on F_s³, not only a convenient basis subset.
