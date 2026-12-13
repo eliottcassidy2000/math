@@ -43,3 +43,6 @@ if(r.some((u,i)=>md(u*u-w+e[i])!==0))throw Error("local mark");
 const s1=11,s2=md(6*2+2*3+6*3),s3=md(6*2*3);
 if(md(w+s2)!==3||md(s3-s1*s2)!==10)throw Error("halving");
 ```
+
+
+**Even the unsigned label alone is obstructed.** For any rational three-contact label x integral at 37, the three roots are integral there as well. The polynomial halving point R above is therefore affine integral, and the displayed calculation gives x([2]R)=x+6, so [2]R also reduces to an affine point. In the finite image H, the generator g=(33,6) has order three and the rest of H is rational two-torsion translates. Consequently [2]H={O,(33,6),(33,31)}; the affine reduction forces x≡33−6=**27 mod 37**. This residue is attained, e.g. by the positive rational witness 817/144. By contrast x≡35 passes the local test already with each root fixed. Thus the obstruction is not an artifact of keeping the signs of square roots: it is visible in the label itself.
