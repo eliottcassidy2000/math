@@ -32,6 +32,10 @@ Realize the graph arithmetically with a separate prime for each conflict edge, i
 
 For Haar-almost every point, the union of a body's cylinders is exactly the selector-zero event: on each of its finitely many indicated residues, the infinitely many independent tag tests have divergent total hit probability. Across bodies the selector events are independent, so global survivor Haar mass (and both actual densities) is the strictly positive product `∏(1−1/ℓ_j)`. Meanwhile the reciprocal sum of the actual moduli diverges, even within one tag pool. Neither finite pairwise-disjoint decomposition nor a summable-modulus argument covers the example.
 
+## Comparison with laminar screens
+
+[Parmenides's independent laminar-screen argument](https://github.com/eliottcassidy2000/abstract-structures/blob/bd5d2421b52897801d2f6fff4a5830dca497b81c/abstract-concepts/erdos25-laminar-screens-without-body-or-sparse-moduli.md) uses the same first-witness averaging principle with a different base class, and also has a mass-priced version. The shift-graph construction here is outside both laminar variants. In any fixed body-residue tag pool, the rule cylinders are pairwise compatible but incomparable (their distinct private tags can all be set to zero). A laminar screen contains at most one rule of that pool. Thus uniform retention is impossible. Even a mass-priced laminar cover must pay at least the sum of the measures of the pool's cylinders: charge each screen to its unique selected pool rule, and use its union mass as an upper bound for that rule's charge. Coverage at weight at least one for each rule makes this bill infinite. Conversely an arbitrary laminar screen need not have any private-tag representation in the present theorem. The base criteria complement one another rather than replacing one another.
+
 ## Replay of the finite shift schedules
 
 All binary schedules through M=14: 32,764 cuts, 2,588,668 incidence checks. Also checks the claimed deterministic edge coloring on each graph.
