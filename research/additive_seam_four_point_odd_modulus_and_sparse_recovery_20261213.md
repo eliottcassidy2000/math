@@ -1,0 +1,29 @@
+# Affine four-point tomography: exact odd torsion and sparse seam recovery
+
+**Status: PROVED.** Work on named vertices V=F₂ⁿ, q=2ⁿ, n≥4. The probe of an affine two-plane is the sum of its six unordered edge weights. This extends the [exact real inverse](https://github.com/eliottcassidy2000/math/blob/89db6df1b6c161b841c6693e473ea7188581ffb8/research/additive_seam_four_point_affine_tomography_20261213.md). It does not concern the oracle that reads an individual edge or the ternary seam on a ternary address space.
+
+## The exact odd-modulus loss
+
+Over any commutative ring R with 2 invertible, all four-point probes vanish exactly for the weights
+```
+w({x,y}) = f(x)+f(y),    3 f(x)=0  for all x.
+```
+The potential f is unique. In particular, modulo any odd m prime to 3 the probes are injective. If 3 divides m the kernel is (Z/3Z)^q, even modulo arbitrarily high powers of 3. Equivalently, the integer probe matrix has exactly q Smith entries with nontrivial odd part, and the odd part of each is 3. The 2-primary entries are not determined here.
+
+Proof. Write w_d(x)=w({x,x+d}), for d≠0. Take the Walsh transform in x, with inverse normalized by q. At character a, coefficients ŵ_d(a) vanish when a(d)=1, since w_d is invariant under translation by d. For any two-space U⊂ker a the transformed output divided by 2 is the sum of the three ŵ_d(a) on U−{0}; the other outputs are zero. These identities count each edge twice and use only division by powers of 2.
+
+In a binary three-space, let A be the incidence matrix between its nonzero points and its two-spaces. Then AᵀA=2I+J, by the unique two-space through any distinct pair. If its line sums are zero, subtracting any two coordinates of AᵀAw=0 forces the point weights equal. Every line then says 3w=0. Since any pair of points in ker a lies in a three-space (n≥4), the complete kernel at frequency a is a single constant c_a, killed by 3. Define f̂(a)=c_a/2. The transform of f(x)+f(x+d) is then c_a when a(d)=0 and zero otherwise, giving the claimed form. Conversely each plane counts every vertex exactly three times. Uniqueness follows by subtracting pair equations on three distinct vertices and using 2 invertible. Over Z[1/2] the map has full column rank. The mod-p kernel determines how many Smith entries are divisible by p, and the mod-9 kernel shows none is divisible by 9.
+
+At q=64 the mod-3 rank is therefore 1952 out of 2016. A hostile binary example is the empty graph versus a single full star: all four-point totals agree modulo 3. Exactly q extra scalar probes are needed and sufficient to restore arbitrary mod-3 weights after the four-point reads. A triangle and one edge from a fixed triangle vertex to every other vertex give q direct probes: the three triangle sums recover its three potentials, and each remaining sum recovers one more. This count is sharp even adaptively on arbitrary weights, by the linear equations along a zero transcript. Alternatively the extras can all be eight-point affine cube totals: a potential contributes 7 times its sum on the cube, and for each Walsh frequency there is a three-space in its kernel. Thus all cubes separate the kernel and a fixed rank basis of q cubes suffices over F₃.
+
+## Sparse binary covector seams need no extra probes
+
+Let L and M be row covector arrays on V. The associated binary mask is the 0/1 value of (L_x+L_y)(x+y), and similarly for M. If the arrays agree on more than q/4 rows, equality of all four-point totals modulo 3 already forces equality of the masks. This also gives injectivity among the masks made by fewer than 3q/8 row edits from one baseline, regardless of which rows were edited. It does not recover the invisible covector gauge.
+
+Proof. Let C={y:L_y=M_y}, and D_x=L_x+M_x. The integer difference of the two masks, reduced modulo 3, has form f(x)+f(y). On all pairs within C the difference is zero, so f=0 throughout C (|C|≥3). If f(x)≠0, all pairs from x into C must toggle, hence D_x(x+y)=1 for every y∈C. Therefore C lies in the affine hyperplane H={y:D_x(x+y)=1}, which excludes x. Any two *distinct* affine hyperplanes intersect in at most q/4 rows, so every nonzero f row must give the same H and the same nonzero linear form D_x. Such rows have zero mutual toggles, so there are at most two of them: three values with all pairwise sums zero would all vanish. Now take any other row z outside H. It has f(z)=0, so D_z(z+y)=0 for all y∈C. The affine span of C is H, as every proper affine subspace of H has size at most q/4. Since z lies outside H, the vectors z+C linearly span V. Thus D_z=0 and z∈C, impossible outside H. The q/2 rows outside H cannot all be among the at most two nonzero f rows. Hence f vanishes and the masks agree.
+
+## Checks and scope
+
+Direct finite elimination on plane-by-pair 0/1 incidence (enumerate each plane once as the sorted set {x,y,z,x+y+z} for each distinct triple) gave ranks modulo 3,5,7 respectively: n=3: 13,14,14; n=4: 104,120,120; n=5: 464,496,496. These small checks do not prove the general theorem. At n=3 seven nonzero Walsh frequencies have only one line apiece, so the stated n≥4 hypothesis is necessary for the arbitrary-edge result.
+
+Dictionary: a local four-row checksum splits into binary projective line sums over the chosen coefficient ring. The exceptional prime 3 comes from counting the three neighbors of each vertex inside a probe, not from ternary address geometry. One comparison to [real half-read hexagon trades](https://github.com/eliottcassidy2000/math/blob/5f7a9923e15a1c23f9d248fdb1ee46e34fcd587e/research/affine-half-kernel-alternating-hexagon-trades.md): here lost information is exactly a vertex potential, whereas the cited half-read ambiguity is generated by edge cycles. Neither dictionary asserts an unlabeled inverse. The full binary physical-seam collision problem without an agreement hypothesis is not settled here.
