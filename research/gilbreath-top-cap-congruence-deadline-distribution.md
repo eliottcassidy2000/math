@@ -2,7 +2,7 @@
 
 The [one-low-mark rectangle](https://github.com/eliottcassidy2000/math/commit/08272366d130c055eab1612eca80fbf4521bbf2e) determines the exact last top-cap depth D(M) allowed by all prime congruences for normalized cap M. Here we average over **integer cap values**, not over the distribution of gaps in the primes. This is a congruence-model deadline for the original maximum only.
 
-**Results.** The top cap is excluded by cut four for exactly **14/15** of cap values in natural density. The mean last surviving depth lies between **1.5476439 and 1.5476502** (rounded outwards); the mean guaranteed exclusion cut is one larger. Caps requiring the logarithmic-scale upper bound are sparse, but they do exist in the congruence model.
+**Results.** The top cap is excluded by cut four for exactly **14/15** of cap values in natural density. The mean last surviving depth lies between **1.547645608152950 and 1.547645608152959** (rounded outwards); the mean guaranteed exclusion cut is one larger. Caps requiring the logarithmic-scale upper bound are sparse, but they do exist in the congruence model.
 
 ## Empty rectangle, one prime, and the first census
 
@@ -29,7 +29,7 @@ Conditional on first omitted prime p, r at p is uniform on 1,…,p−1, and each
 | 17 | 16 | 239 |
 | 19 | 372,186 | 8,954,227 |
 
-The contribution through p=19, plus the two easy modulo-three cases, is exactly 155197696487/100280245065. Remaining caps are multiples of A by the odd primorial B₀=4,849,845 (i.e. B₀ divides A), of density 1/B₀. They contribute at least 20/B₀ because p≥23. Label the remaining primes p_j beginning at p_0=23. Bertrand's bound gives p_j≤23·2^j, and the density that the first omitted prime is p_j is no greater than 1/(B₀·23^j). The tail contribution is therefore at most (46/B₀)/(1−2/23). These majorants also justify passing to the mean over caps: for 1≤M≤X the count of A divisible by a primorial is at most (X+1) divided by that primorial, giving the same summable bound up to 1+1/X.
+The contribution through p=19, plus the two easy modulo-three cases, is exactly 155197696487/100280245065. The remaining caps satisfy B₀ divides A, where the odd primorial B₀ is 4,849,845; their density is 1/B₀. They contribute at least 20/B₀ because p≥23. Label the remaining primes p_j beginning at p_0=23. Bertrand's bound gives p_j≤23·2^j, and the density that the first omitted prime is p_j is no greater than 1/(B₀·23^j). The tail contribution is therefore at most (46/B₀)/(1−2/23). These majorants also justify passing to the mean over caps: for 1≤M≤X the count of A divisible by a primorial is at most (X+1) divided by that primorial, giving the same summable bound up to 1+1/X.
 
 ## Replay
 
@@ -56,3 +56,37 @@ if(rows.map(r=>r.join()).join(";")!=="5,4,11;7,6,38;11,2210,27266;13,204,2865;17
 ```
 
 The first two modulo-three cases include the familiar alternating extreme row and the one-low-mark geometry. The density does **not** imply four cuts for 14/15 of prime cones: actual caps are not chosen uniformly from the integers, the method controls only the maximum, and prime-start exceptions must be handled as in the original theorem.
+
+## Scalar survival product and a tighter enclosure
+
+The scalar reduction of the vacancy test was also [derived independently](https://github.com/eliottcassidy2000/math/commit/8c66b75606af24a7801af97f1c106e43b67bfd80). For a sought live depth d and a prime q define
+```
+C_q(d)=1 + [d<=q−3] + max(0,min(q−1,2q−2−d)−1).
+```
+This counts allowed inverse residues r, including r=0 for q dividing A. Conditional on first omitted prime p, the survival fraction is
+```
+(C_p(d)−1)/(p−1) × product over p<q<=d+2 of C_q(d)/q
+```
+when d≤2B−1 and d≤2p−4, and zero otherwise. All tests constrain k,l through their sum and the bound p−2, so feasibility of a no-carry split is simultaneous; one does not choose a new split at each q. Summing these survival probabilities gives the mean by the tail-sum formula. Thus we can compute exact rational partial means without enumerating CRT classes.
+
+Through p=43 the rational contribution is 12965774878446699525023 / 8377741525671926498805. The discarded mass is density 1/6541380665835015. Its contribution to the mean is at least 44 times this mass, and at most (94/(1−2/47)) times this mass, by the same Bertrand argument. This gives the tighter interval at the top of the note.
+
+```js
+const ps=[];
+for(let p=3;p<=101;p+=2)if(ps.every(q=>p%q))ps.push(p);
+function gcd(a,b){return b?gcd(b,a%b):a;}
+const C=(q,d)=>1+ +(d<=q-3)+Math.max(0,Math.min(q-1,2*q-2-d)-1);
+let N=1n,D=3n,V=3n;
+for(const p of ps.filter(p=>p>3&&p<=43)){
+ const B=2**Math.floor(Math.log2(p-2));
+ for(let d=1;d<=Math.min(2*p-4,2*B-1);d++){
+  let a=BigInt(C(p,d)-1),b=V*BigInt(p);
+  for(const q of ps)if(q>p&&q<=d+2){a*=BigInt(C(q,d));b*=BigInt(q);}
+  N=N*b+a*D;D*=b;
+  const g=gcd(N,D);N/=g;D/=g;
+ }
+ V*=BigInt(p);
+}
+if(N!==12965774878446699525023n||D!==8377741525671926498805n||V!==6541380665835015n)
+ throw Error([N,D,V].map(String));
+```
