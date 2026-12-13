@@ -35,3 +35,43 @@ For [A203069](https://oeis.org/A203069) start at 1 and take the least unused pos
 Choose distinct odd primes p,q that are 1 mod 2k by Dirichlet's theorem (for k=1 use 3 and 5). Their fields contain r_p,r_q with r_p^k=r_q^k=−1. Opposite parity y with y≡r_p x mod p supplies an infinite progression of legal successors once y is large. Suppose m were permanently omitted. Any sufficiently large opposite-parity y≡r_p m mod p, if it appeared, would have a next term ≤m because m is available. Injectivity permits at most m−1 such y to appear. For each residue b mod q, choose one large permanently unused y_b from the progression with y_b≡r_q b mod q, by CRT. At every turn with x of the parity of m, the unused y_(x mod q) is a legal successor by q. Thus infinitely many greedy choices would be bounded by max_b y_b, impossible. The same argument permits finitely many extra sums to be forbidden.
 
 For k=1, a(4)=2, a(5)=13 witness displacement 8 and jump 11 at the same step; the 100,000-term replay found neither exceeded, a finite check only. Assuming the supplied global bounds, parity compresses offsets to δ_n=(a(n)−n)/2∈[−4,4] with −6≤δ_(n+1)−δ_n≤5. These are chronological, not geometric constraints. Relabeling the 64 rows by this permutation alone does not change the unmarked seam optimum; an additional marked map would be needed to transport any exclusion.
+
+
+## Follow-up: degree parity excludes the capped zero-parity case entirely
+
+The aggregate hyperoval above does not lift to a bad-pair layout. For an actual seam let D(x) be its bad degree. Modulo two the row's own covector cancels, since the sum of its 63 nonzero directions is zero. Thus
+```
+D(x) ≡ 1 + ℓ(x) + Σ_y L_y(y)  (mod 2).
+```
+In particular all bad degrees have the same parity if ℓ=0.
+
+The Walsh coefficient of D at a normal h is twice the difference of the internal bad counts in its two affine halves: crossing edges contribute zero. All coefficients for h off the hyperoval vanish. On the hyperoval the halves total 112 and are both even and at least 52, so the coefficients are 8b_h with b_h∈{−2,−1,0,1,2}. Invert:
+```
+8D(x) = 54 + Σ_(h in S) b_h (−1)^(h·x).
+```
+Hence Σb_h≡2 mod 8, and uniform degree parity forces Σ_(h·x=1)b_h≡0 mod 8 for every x.
+
+By [the classification of projective binary two-weight codes, Table 1 and Example 10](https://www.mdpi.com/2227-7390/12/22/3555), there is just one projective binary [18,6] code with weights 8 and 12, so it suffices to use the explicit hyperoval above up to basis change and coordinate permutation. Its evaluations of linear and quadratic monomials have rank 17 on the 18 columns (replayed below), and three particular linear forms have a common support of size 3. For a weighted word function divisible by 4, polarizing gives that its column parities annihilate every quadratic as well as linear evaluation. The only choices are all even or all odd, because the all-ones vector is in that rank-17 kernel. For a weighted word function divisible by 8, third polarization similarly forces the weighted intersection of every three evaluations to be even.
+
+- If b is all odd, the size-three intersection contradicts divisibility by 8.
+- If b is all even, divide by two. The new values lie in {−1,0,1} and their word function is divisible by 4, so their parity is again all even or all odd. Either choice has an even sum (there are 18 positions), contradicting Σb_h≡2 mod 8.
+
+Thus at **216 errors with zero directional parity**, some normal must have a_h≥5, giving at least **114** errors in the two opposite halves together. At least one such half then has 58 or more. This closes the capped zero-parity branch, not 216 in full. Nonzero parity and larger zero-parity excess remain outside this exclusion.
+
+```js
+const parity=x=>{let s=0;while(x){x&=x-1;s^=1;}return s};
+const mul=(a,b)=>{let c=0;while(b){if(b&1)c^=a;b>>=1;a<<=1;if(a&4)a^=7;}return c};
+const columns=[];
+for(let t=0;t<4;t++)columns.push([1,t,mul(t,t)]);
+columns.push([0,0,1],[0,1,0]);
+const S=columns.flatMap(v=>[1,2,3].map(k=>v.reduce((a,b,i)=>a|(mul(k,b)<<(2*i)),0)));
+if(new Set(S).size!==18)throw Error('points');
+let rows=[];
+for(let j=0;j<6;j++)for(let k=j;k<6;k++)
+ rows.push(S.reduce((a,h,i)=>a|((((h>>j)&(h>>k))&1)<<i),0));
+const B={};
+for(let v of rows)while(v){const j=31-Math.clz32(v);if(B[j])v^=B[j];else {B[j]=v;break;}}
+const T=S.filter(h=>(h&(1|4|32))===(1|4|32));
+if(Object.keys(B).length!==17 || rows.some(r=>parity(r)) || T.length!==3)throw Error('certificate');
+console.log({rank:Object.keys(B).length,thirdIntersection:T});
+```
