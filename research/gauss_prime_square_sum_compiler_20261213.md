@@ -20,6 +20,10 @@ All the new polynomials in u are primitive, have positive leading coefficient, a
 
 The frozen and moving constructions are not interchangeable: two distinct frozen ports have only finitely many common contacts by the divisor identity. A *single* frozen odd port p has infinitely many private prime exits conditional on H applied to 4u²−p: it is irreducible and contains no fixed prime divisor (only p could divide its value at zero, and it fails at one). None of this claims unconditional infinitely many prime exits.
 
+### Relay consequence
+
+Combine the lift with [Hadamard's three-edge integer relay](https://github.com/eliottcassidy2000/math/commit/91f3822f0a3562f2aec359e05434d1bc6428d019). First subdivide every edge of an arbitrary finite graph once, creating a bipartite graph. Place its finitely many vertices at independent integer labels (an interval short enough that all sums lie between consecutive squares suffices). Apply the relay to each edge. Replacing an edge by an odd three-edge path preserves bipartiteness. The result is an induced integer square-sum labeling of the graph with every original edge replaced by a six-edge path. Hypothesis H therefore gives arbitrarily large all-prime labels realizing that exact induced subdivision, not necessarily the original graph or original labels.
+
 ## Exact replay
 
 ```js
