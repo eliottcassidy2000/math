@@ -7,7 +7,7 @@ T(q) = q/8 + 1+7(q−8)/72 + 1+21(q−8)/440.
 The original reconstruction then spends d+6 further scalar reads for the edited row and covector, where q=2^d. One can reuse the scalar values retained by the scan. For every legal mask with q≥65,536 the improved expected upper bound is
 ```
 T(q) + 69/28 + d·[21d/(q−1) + (q−1)(3/5)^(3d)],
-       = (1069/3960)q + 4.6986... + o(1).
+       = (1069/3960)q + 3.30468... + o(1).
 ```
 It remains an upper bound, not optimality; the leading coefficient is unchanged. The algorithm reconstructs exactly and is random only in its cost.
 
