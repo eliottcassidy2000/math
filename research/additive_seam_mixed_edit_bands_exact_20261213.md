@@ -1,0 +1,14 @@
+# Exact mixed-edit bands with no search over geometric embeddings
+
+Fix a slope L in units q/8. For sufficiently large rank, the exact offsets from M₀+Lq/8 are a finite union of explicit intervals of even integers. This extends the [pure cheap-edit bands](https://github.com/eliottcassidy2000/math/blob/9a999fb13e9920e01d4efab1622098061912d868/research/additive_seam_complete_cheap_edit_bands_20261213.md) using the [fixed window theorem](https://github.com/eliottcassidy2000/math/blob/93590183c9cd414040cc2cf0dc54634d43cc47b0/research/additive_seam_fixed_linear_window_finite_edit_theorem_20261213.md).
+
+For each nonnegative solution 3a+4b=L, take a cheap rows and b annihilator rows. The maximal positive interaction in units of two is binom(a,2): positive requires same fiber, and annihilators cannot toggle same-fiber pairs. Put all the cheap rows in one fiber and use affinely independent kernel addresses to turn on any desired number of their interactions; annihilators create no unwanted interactions if all edits share that fiber.
+
+The maximal savings for (a,b) is given by an integer count optimization on 8 phase buckets and 56 typed annihilator buckets. Let c_x count cheap edits at phase x∈F₂³, and e_(x,ℓ) count annihilator edits at phase x of type nonzero covector ℓ∈(F₂³)*. The counts have sums a,b. Using one fixed order on phases, maximize
+```
+S = sum_(x<y) [c_x c_y + c_x B_y(x+y) + B_x(x+y)c_y + B_x(x+y)B_y(x+y)],
+B_x(t) = sum_(ℓ(t)=1) e_(x,ℓ).
+```
+Indeed across phases x,y a cheap endpoint is always available to toggle; a typed annihilator endpoint is available exactly when ℓ(x+y)=1. Both endpoints must be available. The formula is precise, not a relaxation: take all kernel addresses affinely independent and extend each cheap form using one spare kernel coordinate. Then the cheap form can prescribe its readings against every other edited row independently, and every feasible interaction incident to a cheap endpoint is selectable independently. Only the interactions between two annihilators are forced for a given placement.
+
+For each placement let A=Σ_(x<y) B_x(x+y)B_y(x+y), the forced cross-fiber savings between two annihilators, and P=Σ_x binom(c_x,2), the number of selectable same-fiber positive interactions. There are no other positive interactions. The exact interaction offsets for that placement are therefore all integers in [-S, P−A], in units of two: every cheap-incidence cross interaction and every same-fiber cheap pair can be independently selected. Take the union over bucket counts and over the solutions 3a+4b=L. Conversely each board's placement has this very interval as a necessary bound, since it uses some subset of those selectable pairs. Thus mixed bands have an exact finite integer optimization with no search over geometric embeddings or pair choices.
