@@ -57,3 +57,17 @@ for(const [p,d] of [[268456637,268456636],[67131563,67131562],[155809,77904],[71
 ```
 
 Three archive draws guided the checks: [July bounded-denominator Lonely Runner](https://github.com/eliottcassidy2000/math/commit/71aed79be565047a1e16f5188a9d866f3f990f0d) distinguishes a finite certificate family from the unrestricted problem; [September necklace packing synthesis](https://github.com/eliottcassidy2000/math/commit/e39327c896d5913d8e4e3bb847ef90afb02e76dc) suggests proving a capacity bound with mutually incompatible witnesses; [October clock refinement](https://github.com/eliottcassidy2000/math/commit/284871c5f6d533502c078757b3e8b74c4b2c427a2) separates a shared period from the observations seen at each mark. These are methodological transfers, not implications between the original conjectures.
+
+## Combining the small- and large-prime packs
+
+The concurrent [large-prime pack](https://github.com/eliottcassidy2000/math/commit/fa05b585edcf12c02f2e474cc8c1466245391cee) forces respectively 261, 93, 267, 356, and 92 covering primes above one million. These bounds can be added directly to a second packing whose factors are **all at most one million**. The following signed rows give disjoint divisor sets within each multiplier, so the two types of certificates cannot charge the same prime.
+
+| k | Small-prime rows | Small-prime bound | Combined bound |
+|---:|:---|---:|---:|
+| 21181 | -40, -5, -4, 10, 12, 20, 28 | 7 | 268 |
+| 22699 | -21, -18, -10, -8, -2, 10, 22 | 7 | 100 |
+| 24737 | -41, -19, -17, -14, -9, -5, 7, 23 | 8 | 275 |
+| 55459 | -26, -22, -21, -14, -2, 4, 6, 10, 22 | 9 | 365 |
+| 67607 | -21, -13, -9, -5, -4, 1, 3, 11 | 8 | 100 |
+
+Use the existing `factors` routine on these additional rows, checking both pairwise disjointness and `p<=1000000` for every divisor p. This sharpens the certified minimum *size of a hypothetical finite prime bank*, not the candidate exclusions. See also the [independent uniqueness certificate for Selfridge's size-seven bank](https://github.com/eliottcassidy2000/math/commit/1c43c7c909e84dfd76f372d555f170e72f78f9f1).
