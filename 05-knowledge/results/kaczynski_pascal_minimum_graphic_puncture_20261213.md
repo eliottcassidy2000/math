@@ -44,6 +44,19 @@ For fixed p let d_m=min_H F(p^m,H;1,0)/p^m and let ℓ=1/(p−1). Then d_m≥ℓ
 
 For the lower bound induct on m. If t=0 the fraction is inherited; if t≥2 keep at least tM reads; if t=1 the numerator is M+F(M,J;1,1), hence at least M(1+ℓ). For the upper bound, at m≥2 choose a top digit t=1 and choose J≤M/p realizing the worst cutoff on length M/p. At the next radix step, the zero digit sends weights (1,1) to (p,0), since p≥2. Hence d_m≤(1+d_(m−2))/p and subtracting ℓ gives the stated convergence. The proof supplies an explicit repeated digit choice for the near-worst window.
 
+
+## Every graphic bank at once: weighted three-state enumerator
+
+The block classification also gives a partition function, not only the optimum. Give each original coordinate i three scalar weights d_i,n_i,c_i for deleted, retained noncoloop, and retained coloop, respectively. The weight of a restriction is the product of its state weights. One radix pass computes the sum of those weights over all graphic restrictions in any commutative semiring. This permits unequal deletion penalties, forced reads, and the number of optimal repairs, not just symmetric read costs.
+
+In a block, let E_k(w) be the coefficient of z^k in ∏_i(d_i+w_i z), with out-of-range coefficients zero. For t≥1 the weights of the new base states are:
+```
+D = Σ_(0≤k≤t) E_k(c)
+N = E_(t+1)(n)
+C = E_(t+1)(c) + E_(t+2)(n).
+``
+For t=0 the same update becomes D=E_0(n), N=Σ_(k≥1)E_k(n), C=E_1(c)+Σ_(k≥2)E_k(n), since parallel repeats remove the coloop exactly when at least two are kept. At P=1 the result is d+c. The state formulas enumerate disjoint choices because the active base bank is determined uniquely by the retained original coordinates, and the listed configurations are exactly the independent, series, and isolated-cycle cases. Use (1,X,XY) for the ordinary size/coloop polynomial. Use the max-plus semiring for optimization, set forbidden states to minus infinity to enforce requirements, and pair the score with its multiplicity to count optima (ties add, products multiply counts). The finite symmetric recurrence above is the uniform max-plus specialization. In particular, nonuniform choices of which coordinates to keep do not require treating a whole block as an undifferentiated weight.
+
 ## Three archive connections
 
 - [Integral Smith seams across cyclotomic cuts](https://github.com/eliottcassidy2000/math/commit/a5938e5cdccf29046cfbf35dd9fb99d290472cb7): isolate an overlap type before choosing bases. Here the overlap flag is whether an active column is a coloop; it controls whether extra local reads can close independently.
