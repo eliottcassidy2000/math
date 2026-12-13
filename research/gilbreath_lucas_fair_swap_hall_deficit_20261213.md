@@ -10,6 +10,8 @@ One adaptive swap means a *word-dependent involution* in which accepted words ar
 
 ## A ten-mark Lucas counterexample: one isolated word
 
+[Independent concurrent proof and finite census](https://github.com/eliottcassidy2000/math/commit/af9fd5a3b90cf0cad527fa42f0a9660920c24cac). The length-one positive theorem is [here](https://github.com/eliottcassidy2000/math/commit/7ac376e08e3142e6c5c00a704add2242834fc1da), and the unrestricted [rank-pairing and guard formulas](https://github.com/eliottcassidy2000/math/commit/c0b4cbc2e51353b2a4ec754faf5911b1de81c072) describe the optimum whose locality cost we study.
+
 With n=10,a=2, the start mask is 8, so the two marked intervals are slots (0,1) and (8,9). Write the unmarked middle as G. On the weight-6 layer the numbers of ones in the two marked blocks, sorted, index these classes:
 
 | Block counts | Apex | Size |
