@@ -128,3 +128,22 @@ of minimum joint sums for d_0=41,…,47 is
 6,9,11,12,18,21,25. This constraint quantifies the need for
 a joint trajectory on the actual cone. It does not treat
 arbitrary edited cap words as prime-derived inputs.
+
+### Exact early-versus-late tradeoff at the fifth cut
+
+Keep the charge of the first cut as one additional integer
+coordinate in the shortest-path state, and minimize the
+sum of the other four charges. For d_0=45, the possible
+first-cut charges of a hot comparison word and their
+exact optimal later costs are:
+
+| first cut | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| later four | 16 | 16 | 12 | 13 | 12 | 13 | 12 |
+
+No other first-cut charge occurs. Thus the Pareto frontier
+is exactly (4,16) and (6,12): paying two extra marks before
+the change of cut saves four after it. The two alternatives
+tie under a weighted charge when an early edit costs twice
+a late edit. A fixed-edit comparison that retains only the
+separate minima would instead admit the impossible (4,12).
