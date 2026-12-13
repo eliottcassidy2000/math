@@ -1,5 +1,7 @@
 # Every optimal 64-row additive seam is a three-bit pullback
 
+Independent equality work: [Gauss’s classification and common-translation join](https://github.com/eliottcassidy2000/math/blob/881903fd3bc00ac8b387f112e6ceff4394d41359/research/a203069_wheel_density_and_exact_dyadic_resets_20261213/EQUALITY64.md). The present proof gives the tight affine-word calculation, raw gauge count and the elliptic obstruction for inverse/trace at other field sizes.
+
 **Theorem.** In the arbitrary-covector six-dimensional binary model of the [sharp 224 theorem](https://github.com/eliottcassidy2000/math/blob/c7794eb18faa408b5916a983f2a584f21e92742c/research/additive-seam-64-exact-224-direction-pair-quotient.md), every optimal bad mask consists exactly of the eight affine cosets of a common three-dimensional subspace, with every within-coset pair and no other pair bad. There are **1,395 masks** on the named addresses and **2,925,527,040 minimizing covector assignments**. Each assignment equals a finite-field inversion/trace pullback up to a common covector and an alternating bilinear form.
 
 ## Normalize one half
