@@ -78,3 +78,11 @@ Count all affine images of this six-set, each counted with its group multiplicit
 \frac1{15}\binom q2
 \]
 failed comparisons in any ideal additive assignment. Thus a legal nonadditive lift must differ from the additive labels on at least **one comparison in fifteen**, uniformly in e≥4, not just on \(\Omega(q^2/e)\) comparisons. The stronger of this and the previous exact Turán quantity is valid. In the combined chart/cover estimate replace \(T(q,r_e)\) by \(\max(T(q,r_e),\lceil\binom q2/15\rceil)\). At D=0 the unnormalized affine-cover error is at least \(4\binom q2/15\); normalized by the \(q^2\) functionals this gives \(2(1-1/q)/15\). The six-vertex certificates explain why the obstruction is visible globally even though any single low-rank physical address chart can hide it locally.
+
+### Sharp first obstructed rank and a uniform upper comparison
+
+The six-set lower bound is attained in the **ideal** additive sign system for \(e=4\). More generally project \(E\) onto three coordinates and pull back the legal F₈ covectors of the earlier section, making them zero on the remaining coordinates. Edges between different three-coordinate addresses are legal exactly as in dimension three; edges within each of the eight equal-sized fibers are illegal. The number of failures is
+\[
+8\binom{2^{e-3}}2.
+\]
+At e=4 this is eight, equal to \(\binom{16}{2}/15\). Thus the ideal additive sign optimization in the first obstructed rank has exactly eight failed comparisons, and in the classical alternating DHO its minimum squared dual-cover defect is exactly 32 by Fourier. This is not a construction of a repaired physical lift or a fitting complement. In large dimensions it bounds the ideal minimum between fractions \(1/15\) and approximately \(1/8\) of the comparison table.
