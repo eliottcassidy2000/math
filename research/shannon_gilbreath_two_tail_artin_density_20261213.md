@@ -8,6 +8,6 @@ The two edited offsets measured about the virtual center are U=8u−4 and V=8u+4
 
 For any odd q<=k+1, the first vanishing condition removes O(k^3/q+k^2) points: there are at most k/q+1 choices of u, with O(k^2) choices of h apiece. The second removes at most T_k/q+O(k), by counting h at each u. The q=k+1 edge therefore has vanishing mass. If the reciprocal sum over Artin primes diverges, the finite-bank upper bound tends to zero. If it converges, the omitted wheels beyond Y remove at most O(k^3 sum_(q>Y, Artin)1/q+k^2*pi(k+1)), also valid inside any subrectangle. Divide by k^3, let k grow, then let Y grow. The total area is 1/3, which proves the fraction claim and the distribution.
 
-At k=256 an exact wheel count gives 754,410 admissible tails out of 5,527,294. These are candidate patterns, not predicted counts of prime occurrences.
+At k=256 an exact wheel count gives 686,975 admissible tails out of 5,527,294, as independently checked in [Ramanujan's finite replay](https://github.com/eliottcassidy2000/math/blob/5314eb97cb8d21d9293f5ca14f8d3d8b296ef33a/research/ramanujan_gilbreath_two_tail_artin_cutoff_asymptotic_20261213.md#finite-cross-check-not-a-rate-test). The last offset can approach 4k^2 and must be covered by the sieve. These are candidate patterns, not predicted counts of prime occurrences.
 
 Contrast: U,V are strongly coupled by the upper parabolic bound before rescaling. They split into two independent residue checks for every fixed odd prime, which is why the local factors square without a probabilistic assumption on prime gaps.
