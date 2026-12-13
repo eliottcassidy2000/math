@@ -1,0 +1,15 @@
+# The next two additive-seam levels are the middle and upper two-edit interactions
+
+For q=2^n≥131072, set r=q/16 and M₀=8 binom(q/8,2). The first six distinct unrestricted costs are
+`M₀ + {0,6r,8r,12r−2,12r,12r+2}`.
+
+This extends the [fourth-cost bridge via a second-cost half](https://github.com/eliottcassidy2000/math/blob/f8416e4edfe34f887200049f0824c01d35738c7b/research/additive_seam_fourth_cost_two_row_stability_20261213.md). Its stability proof with an optimal half works unchanged through excess **13r+2**. Indeed the sum of the eight phase distances is even and at most 8r+13+2/r, so still at most 8r+12. The same majority argument gives at most two minority sites t. The budget for nonbest opposite rows is at most 13r+2−6rt and each costs at least 2r−2t. Since r≥8192, this still allows at most six, three, or zero opposite rows for t=0,1,2. Three through six full row edits each exceed 13r+2, by the same bound 6rk−2 binom(k,2). Thus there are at most two edits.
+
+Now suppose M≤M₀+12r+2 without assuming an optimal half. If all halves avoid the first and second costs, their floor is q²/64 by the third-cost theorem. The five-clique exclusion of the fourth-cost proof still works: the maximal direction has m≥q/16 and m≤M−q²/16≤q/4, and its quadratic bound exceeds M₀+12r+2. Thus there is an optimal or second-cost half. In the second case undo its one edit, increasing the full cost by at most r. At most two edits remain by the preceding extension. The original is therefore within three edits, and the same affine avoidance argument in the fourth-cost proof supplies an untouched optimal half. Applying stability to the original shows it is within two edits.
+
+At these levels both individual edits must have cost 6r (nonzero restriction to the optimal fiber direction K): a 6r+8r combination cannot drop to 12r+2. For d=x+y, the interaction is zero if the two edit covectors do not both evaluate to one at d. This gives the fifth cost 12r, attainable by choosing both forms with value zero on d outside K. If both values are one, the interaction is −2 when d is outside K, and +2 when d is in K. The latter gives the sixth cost, attained by two same-fiber rows and forms nonzero on d. All levels in this window follow from those cases.
+
+## Named sixth-level masks
+
+The unordered same-fiber row pairs number M₀. For each such pair both covectors may independently be any of the q/2 forms taking value one on d, since d belongs to K. Thus the sixth cost has exactly `[n choose 3]_2 · M₀ · (q/2)^2` masks. The optimal baseline kernel and the centers are unique by the same quadratic separation and toggle-degree argument as in the [fourth-cost count](https://github.com/eliottcassidy2000/math/blob/b6882e39b250462859d1780178603e97010309c4/research/additive_seam_fourth_cost_mask_count_and_half_signature_20261213.md). For the fifth cost, let A=q/2−4 and B=q/2. On a cross-fiber row pair there are A forms per evaluation value; on a same-fiber pair the evaluation-one class has B forms and the zero class has B−8. Removing the both-one case gives the fifth count
+`[n choose 3]_2 · [(7q²/16)·3A² + M₀·((q−8)²−B²)]`.
