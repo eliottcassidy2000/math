@@ -25,6 +25,20 @@ The type graph is bipartite. A type 4-cycle involving a low is impossible becaus
 
 For general balanced q, repeat the block and fill the bounded remainder by complete graphs on one row of each color. In that graph every transverse form flips four incident edges, so among at most four edited rows there is always a flipped edge to an unedited row. This proves the sharp coefficient. Contrast [Cauchy's three-edit bound 15q/8](https://github.com/eliottcassidy2000/math/commit/e01c0ab48c9544950fff960062bf3c16e465016a): four edits introduce an obstruction involving two neighboring attached stars.
 
+## General quotient dimension d≥2
+
+The same method gives the sharp coefficient **d(d+1)²/(2d²+2d+1)** for four-edit detection in every binary quotient dimension d≥2. As before, this is a coefficient theorem, with exact equality on multiples of a finite block and no claim about every finite rounding.
+
+For the lower bound, call degree-d rows low and degree-(d+1) rows touching a low attached. The unique relation argument and the two-, three-, and four-edit cancellations above are identical for any d. Higher-degree rows have s_v≥d+2. Put P=Σ(s_v−d−1) and L=Σ a_v. Then dA=B+L and dB≤(d+1)(q−A−B−|H|)+Σ(s_v−a_v), giving
+```
+(2d²+2d+1) A ≤ (d+1)q+P+2dL.
+```
+At s_v=d+2, all neighbors cannot be low: the rank-d length-(d+2) code would need distance at least 3 and 2^d(d+3)>2^(d+2). Thus a_v≤d+1. For s_v≥d+3 the trivial bound implies a_v≤(d+1)(s_v−d−1) as well. Substitution gives A≤(d+1)q/(2d²+2d+1)+P. Total degree is at least (d+1)q−A+P, proving the coefficient.
+
+For the upper bound take S=(e₁,…,e_d,e₁+⋯+e_d), with indices in Z/(d+1). Use d+1 lows ℓ, d(d+1) attached types (k,a), and d² unconnected-to-low high types (a,j), with a,j∈{0,…,d−1}. Each (k,a) is joined to low ℓ=k−a using direction S_(k+d) and to each (a,j) using S_(k+j). Copy every type at every binary color, and at each element of an auxiliary finite field of size at least d+1. In that auxiliary field choose distinct tags κ_k and η_j and use voltage κ_kη_j on the latter type edge; use zero on the low edge. Reversal negates the auxiliary voltage. Each low sees a basis and each high sees a whole circuit. Short low-to-low paths and cycles of length at most four are excluded by the same arguments, the latter using (κ_k−κ_k′)(η_j−η_j′)≠0. The packet edge/row ratio is d(d+1)²/(2d²+2d+1).
+
+For the rounding remainder use a complete graph on one copy of every color when d≥3; each edited row flips 2^(d−1)≥4 edges, so one flips to an unedited row. At d=2 use a bounded number of copies per color instead, with the same complete-graph rule (four or more initially changed edges). A last packet with fewer than two copies per color may be absorbed into one otherwise-full packet before applying this remainder construction, so the O_d(1) conclusion holds along all balanced sequences.
+
 ```js
 
 const multiply=(a,b)=>{let n=0;for(;b;b>>=1){if(b&1)n^=a;a<<=1;if(a&4)a^=7;}return n;};
