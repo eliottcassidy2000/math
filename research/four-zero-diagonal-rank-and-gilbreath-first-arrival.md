@@ -16,7 +16,7 @@ Put u=i+j−1 and v=i−j for the cell (i,j) on the integer grid. Then the user'
 ```
 In the order (0,0),(1,0),(0,1),(1,1), the four factors are (−1,0),(0,1/2),(0,−1/2),(1,0). Both rows j=0,1 carry T(i−1); both columns i=0,1 carry −T(j−1). Up to sign these are the same doubled axes. Crucially u and v have opposite parity and every such pair is realized uniquely. In the integer/half-integer coordinates (u,v/2), an odd u must pair with an integer, an even u with a strict half-integer. Dropping this mark invents nonintegral grid entries.
 
-The [parallel Gaussian reading](https://app.slack.com/archives/C0CR5PHT4LR/p1797192382599009) is exact: the legs of (u+iv)^2 are u²−v² and 2uv=4F, and its norm is u²+v². For u>v>0, opposite parity and gcd(u,v)=1 give every primitive Euclidean parametrization. The product alone forgets the slope: (u,v)=(12,1),(4,3),(6,2) all give F=6 but only the first two are primitive and they have different hypotenuses. The slope t=v/u is the rational parameter of the unit conic; in a complex chart it gives the standard map t↦((1−t²)/(1+t²),2t/(1+t²)). Separately, z↦z(z−1)/2 is a degree-two map of Riemann spheres with deck involution z↦1−z and branch values −1/8 and ∞. The integer fold fixes neither an integer point nor a chosen positive branch; its finite ramification point is the adjoined half 1/2.
+The [parallel Gaussian reading](https://app.slack.com/archives/C0CR5PHT4LR/p1797192382599009) is exact: the legs of (u+iv)^2 are u²−v² and 2uv=4F, and its norm is u²+v². For u>v>0, opposite parity and gcd(u,v)=1 give every primitive Euclidean parametrization. The product alone forgets the slope: (u,v)=(36,1),(9,4),(12,3) all give F=18 but only the first two are primitive and they have different hypotenuses. The slope t=v/u is the rational parameter of the unit conic; in a complex chart it gives the standard map t↦((1−t²)/(1+t²),2t/(1+t²)). Separately, z↦z(z−1)/2 is a degree-two map of Riemann spheres with deck involution z↦1−z and branch values −1/8 and ∞. The integer fold fixes neither an integer point nor a chosen positive branch; its finite ramification point is the adjoined half 1/2.
 
 ## A sharp obstruction to a single diagonal channel
 
@@ -38,7 +38,7 @@ It is the last cell of the r-th binary row. Set W=Σ e_r over the integers. If W
 ```
  H_n(M) = M−W if M≥W, and (W−M) mod 2 otherwise.
 ```
-Hence the very first possible damage to the lead occurs at depth n+1 **iff M≥W+2**. If this first arrival is harmless, later arrivals along slower paths are not ruled out.
+Hence the very first possible damage to the lead occurs at depth n+1 **iff M≥W+2**. If this first arrival is harmless, later arrivals along slower paths are not ruled out. For `[1,0,2,6,0,0,0]` and `[1,0,2,6,2,0,0]` the entire first ray is identical and harmless (n=2,M=3,W=2), yet the first row of input gives a leading 3 at depth five and the second does not fail anywhere in its finite cone.
 
 The tape e is an invertible triangular read of b in reverse order: the newly included b_(n−r) always has coefficient 1. For each W there are exactly binom(n,W) binary shields with this same curried response on all nonnegative M, giving the exact first-damage count Σ_{k≤M−2}binom(n,k). There is no distributional assumption in the count. Flipping b_n flips every e_r (the other endpoint coefficient is always 1) and sends W to n−W. Same-weight raw shields can differ: (1,0) gives W=1, (0,1) gives W=2. In the first case a height-three normalized mark damages the lead at its first arrival, and in the second it does not.
 
@@ -54,6 +54,10 @@ const diff=a=>a.slice(1).map((x,i)=>Math.abs(x-a[i]));
 let rows=[[2,3,5,7,11,13,17,19,23]];
 while(rows.at(-1).length>1)rows.push(diff(rows.at(-1)));
 if(rows[2].join()!=="1,0,2,2,2,2,2" || rows[3].join()!=="1,2,0,0,0,0")throw Error("seed");
+for(const [w,lead] of [[[1,0,2,6,0,0,0],"1,1,1,1,1,3,1"],[[1,0,2,6,2,0,0],"1,1,1,1,1,1,1"]]){
+ let a=w, got=[]; while(a.length){got.push(a[0]);a=diff(a);}
+ if(got.join()!==lead)throw Error("slower ray");
+}
 let samples=0;
 for(let n=0;n<=10;n++){
  const hist=Array(n+1).fill(0);
