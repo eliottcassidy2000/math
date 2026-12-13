@@ -52,3 +52,35 @@ function run(q,poly){
 if(run(4,0x13).join()!=="0,1,1,1,1"||
    run(8,0x43).join()!=="1152,1080,1080,1080,1080,1080,1080,1080,1080")throw Error("voltage census");
 ```
+
+## Three physical links are already biased
+
+Two-link nonzero uniformity does not persist. At q=8 with modulus 9, the normalized three-link weights (divide actual counts by (n−4)!) are 344 at zero, 341 at units, and 337 at the two nonzero multiples of three. At q=16 with the **prime** modulus 17, the weights at every nonzero quadratic residue are 35,401 versus 35,402 at every nonresidue, and the zero weight is 35,336. Thus even coprime shifts in a prime torus are not interchangeable once a third physical link is required, although all of them still give connected lifts. The replay enumerates three distinct undirected marked edges, excludes triangles and degree-three stars, and weights every remaining linear forest by the number of orientations after contracting its path components. If the three edges touch k vertices, that normalized weight is 2^(k−4). Both signs of each nonzero edge voltage are available, so the reference orientation does not change the histogram.
+
+```js
+function three(q,poly){
+ const Q=q*q,n=q-1,m=q+1;
+ function mul(x,y){let z=0;while(y){if(y&1)z^=x;y>>=1;x<<=1;if(x&Q)x^=poly;}return z;}
+ const pow=(x,j)=>{let z=1;while(j){if(j&1)z=mul(z,x);x=mul(x,x);j>>=1;}return z;};
+ const gen=Array.from({length:Q-2},(_,i)=>i+2).find(x=>new Set(Array.from({length:Q-1},(_,j)=>pow(x,j))).size===Q-1);
+ if(!gen)throw Error("field");
+ const lev=Array.from({length:n},(_,i)=>pow(gen,m*i)), g=pow(gen,n);
+ const D=lev.map((a,i)=>lev.map((b,j)=>i===j?[]:Array.from({length:m-1},(_,k)=>k+1)
+   .filter(d=>{const x=pow(g,d);return mul(mul(a,b),x^pow(x,q))===1;})));
+
+const h=Array(m).fill(0), edges=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(D[i][j].length)edges.push([i,j,D[i][j]]);
+for(let x=0;x<edges.length;x++)for(let y=x+1;y<edges.length;y++)for(let z=y+1;z<edges.length;z++){
+ const [a,b,A]=edges[x],[c,d,B]=edges[y],[e,f,C]=edges[z];
+ const k=new Set([a,b,c,d,e,f]).size;
+ if(k<=3)continue;
+ if([a,b].some(r=>(r===c||r===d)&&(r===e||r===f)))continue;
+ const w=1<<(k-4);
+ for(const i of A)for(const j of B)for(const l of C)h[(i+j+l)%m]+=w;
+}return h;
+}
+
+const H=three(8,0x43), J=three(16,0x11b);
+if(H.join()!=="344,341,341,337,341,341,337,341,341"||
+  J.join()!=="35336,35401,35401,35402,35401,35402,35402,35402,35401,35401,35402,35402,35402,35401,35402,35401,35401")throw Error("third-link bias");
+
+```
