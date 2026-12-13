@@ -93,3 +93,43 @@ let z=PZ(3,5,w,Q), out=[];
 while(z){out.push(Number(z%base));z/=base;}
 if(out.join()!=="0,0,5,0,7,4,9,2")throw out;
 ```
+
+## Closed counts for the lightest one-pin obstructions
+
+The same split extends the [binary minimum-support classification](https://github.com/eliottcassidy2000/abstract-structures/commit/599b01c6588de885c62c2b4833afdd7594bad97f) to all p. With any one prescribed nonzero pin, let (d,M) be the lightest support and number of words attaining it. Translation in the digit vector and nonzero scalar multiplication preserve this code and make the minimum independent of the actual pin.
+
+Use H=qB+r as above. The branch in which the highest coefficient g vanishes has minimal weight A=p−q+1 if q≥1, and is unavailable if q=0. All weight must be in the one lower address of the pin; it is a degree q−1 polynomial with q−1 distinct roots among the other p−1 upper symbols. Hence the branch contributes binom(p−1,q−1) words. This is also the answer if r=0. If r>0 and g is nonzero, let (d′,M′) be the smaller pinned problem. The minimum in this branch is B′=(p−q)d′. A minimum must have the pinned lower address in supp(g): if not, the pin would require a separate nonzero lower-degree fiber and pay strictly extra. Each active fiber uses q distinct roots. At the pinned fiber choose its q roots away from the pin, and the required value determines the leading coefficient there. That fixes the subproblem's pinned value; there are M′ choices by scalar invariance. At each of the remaining d′−1 active fibers choose any q roots. Thus the second branch contributes exactly
+```
+binom(p−1,q) · binom(p,q)^(d′−1) · M′
+```
+words. Keep the cheaper branch, or sum counts upon a tie. The base at P=1,H=1 is (1,1). In particular d is the minimum of the digit products product_i(p−j_i) over 0≤j<H: the complete lower-digit blocks and the incomplete top block realize the two branches just proved. The count is about a single nonzero pin; the semiring recurrence above covers arbitrary mixed pins with different local prices.
+
+Append this independent enumeration of 60 small cases to the replay:
+```js
+function choose(n,k){
+ let z=1n;for(let i=1;i<=k;i++)z=z*BigInt(n-i+1)/BigInt(i);return z;
+}
+function D(p,P,H){
+ if(H===0)return [Infinity,0n];
+ if(P===1)return [1,1n];
+ let B=P/p,q=Math.floor(H/B),r=H%B;
+ let a=q?p-q+1:Infinity,A=q?choose(p-1,q-1):0n;
+ if(!r)return [a,A];
+ let [d,N]=D(p,B,r),b=(p-q)*d;
+ let K=choose(p-1,q)*choose(p,q)**BigInt(d-1)*N;
+ return a<b?[a,A]:b<a?[b,K]:[a,A+K];
+}
+let tests=0;
+for(const [p,m] of [[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3],[5,1],[5,2],[7,1]]){
+  const P=p**m;
+  for(let H=1;H<=P&&p**H<10000;H++){
+   const base=BigInt(p**H+1);
+   const w=Array.from({length:P},(_,i)=>Array.from({length:p},(_,j)=>i===0&&j!==1?0n:j?base:1n));
+   let z=brute(p,H,w,Q),d=0;while(z%base===0n){z/=base;d++;}
+   const a=D(p,P,H);
+   if(d!==a[0]||z%base!==a[1])throw [p,P,H,a,d,z%base];
+   tests++;
+  }
+}
+console.log(tests);
+```
