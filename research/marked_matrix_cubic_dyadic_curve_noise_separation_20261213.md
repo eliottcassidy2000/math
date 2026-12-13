@@ -1,0 +1,25 @@
+# A uniform noisy-curve separation bound at the fixed cubic placement
+
+For the explicit placement with deficits θ/10, θ²/10, θ=cuberoot(2), the [cubic norm bound](https://github.com/eliottcassidy2000/math/commit/f789c80ca9d10a94dbab722380e54b5f832ba642) separates individual dyadic atoms even across different kept areas. Here is a separation guarantee for the **whole curves**, with no known common area or inner width. This combines that norm bound with the [conjugate moment inverse](https://github.com/eliottcassidy2000/math/commit/d1c627fa024f4d7af08f34b58e34ac3d08ff778a) and the [fixed-shape-count noise argument](https://github.com/eliottcassidy2000/math/commit/01066c14e5c9d996d515e7817f0a1ad76dad9919).
+
+Assume S,j,u,v are powers of two with exponents in [0,H], H≥1, and each candidate has at most K distinct shapes. If the ordered-block atom laws are distinct, their curves have sup distance at least **c_K 2^(−H) H^(−6K+4)**, with an effective c_K>0. In fact the same lower bound holds for the maximum difference on **2K−1 fixed conjugate samples**. Only H and K enter the sample grid, not the unknown widths or S. This is a finite conditioning bound, not an efficient noisy inversion algorithm or a uniform result as K grows.
+
+## Why an exponent-scale grid matters
+
+Write X=log₂ S+(θ/10)log₂(j/u)+(θ²/10)log₂(j/v). All atoms lie in [−H,2H]. Distinct atoms across the two candidates differ by Ω(H^−2), by the integer norm of their difference times 10. Their masses are integer multiples of 1/S, and both S are powers of two, so a nonzero mass difference at a node is at least 2^−H even when the areas differ.
+
+Choose h=1/(4KH), z=2^[h(X−2H)]. All nodes lie in [1/2,1]; their minimum separation is δ≥c h H^−2. The sample parameters are 1/(1+λ_l)=l h for l=1,…,2K−1. For μ the atom law and F(λ)=sup_(η≥0)(R(η)−2λη), the l-th moment of z is 2^[l h(F(λ_l)−2H)]. The zeroth moment is 1.
+
+There are J≤2K nodes in the union. Pick one where the masses differ and multiply the J−1 linear factors that vanish at all other nodes. The resulting polynomial has coefficient ℓ₁ norm at most 2^(J−1), and evaluation against the signed mass difference has absolute value at least 2^−H δ^(J−1). Since zeroth moments agree, some sampled moment differs by at least 2^−H(δ/2)^(J−1). Each normalized moment is at most 1 and its derivative with respect to F is at most ln(2)·l h ≤ ln(2)/(2H) between the candidate values. The conjugate difference is therefore at least a constant times H·2^−H(δ/2)^(J−1); sup norm on the entire curves is at least as large since the conjugate is a supremum. This gives the stated exponent, or the better J-dependent exponent 1−3(J−1). Keeping h fixed instead makes nodes exponentially small and loses a further exponential factor.
+
+## Exponential order is unavoidable, even with matching cut ranks
+
+Take j=1, shapes (1,2),(2,4),(4,1) on one side and their transposes on the other. Each list has three shapes, equal row and column sums 7, and areas 2,8,4. Add S−14 common unit blocks with S=2^H, H≥4. Thus both resulting square outlines have the same cut ranks, equilateral law, and at most four distinct shapes. The shared cubic curves are nevertheless distinct.
+
+Shift the atom coordinates by log₂ S=H. The two distributions differ only in the three fixed tails. For t=1/(1+λ) the exponential moments differ by O(t/S), since the signed tail mass is zero and each of its coordinates is bounded independently of H. The moments are uniformly bounded away from zero; after taking log and dividing by t, their conjugates differ by O(1/S) uniformly, so the primal curves do too by the inverse infimum. Conversely at η=0 the rate is the mean of X. The weighted sum of log₂(u/v) on the first list is −2, since −2−8+8=−2. Transposition changes the sign, giving a nonzero rate gap of 2|θ−θ²|/(10S). Hence sup distance is Θ(2^−H) for this family. The lower bound's exponential order cannot be improved uniformly for K≥4; the optimal polynomial factor remains open.
+
+## Archive ledger
+
+- [July normalized confluent Vandermonde](https://github.com/eliottcassidy2000/math/blob/cd3eacc339001b60904b538836226a03b21459da/07-reflections/dividing-by-the-common-factorial-exposes-the-nc2-tournament-discriminant-deathstar-S91.md): strip a deterministic scale before testing the spectral residue. Here the variable grid prevents an extra exponential loss; the archived noncancellation test is not a conditioning theorem.
+- [June metagraph spectral moment chart](https://github.com/eliottcassidy2000/math/blob/34f52b19c823a784420e3fb0afc058fdce4de650/05-knowledge/results/metagraph_spectral_moments_macmini_20260629.out): exact moment summaries and loss of marks are separate from registration. Here a whole bounded atom law can be separated; no identification of the original addresses follows.
+- [July duty quantization](https://github.com/eliottcassidy2000/math/blob/26eaef0a78857ce72c4d7fac302a5575c5d2f4ea/07-reflections/duty-quantization-and-the-measured-hamming1-flip-spectrum-macmini-S124.md): a dyadic counting step can be exact even against a continuous test. Here it is atom mass that quantizes, not the unrelated lonely-runner duty statistic.
