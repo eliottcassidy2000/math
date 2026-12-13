@@ -38,3 +38,12 @@ No prime term for a smaller coefficient follows: this calculation colors occupie
 ### OR versus XOR on the same cells
 
 [The independent ring test](https://github.com/eliottcassidy2000/math/commit/379481238f6570bcc3e13961725a77e6cf0f42d4) observes that XOR loses 13 of the 36 exponent residues. Those are 1,4,10,12,13,16,21,22,25,28,30,33,34. To count the loss in the *infinite-cone cells*, multiply M(n−(n mod 4)) by the low-bit weight 1,2,2,4 and sum those thirteen residues. The coefficients of A,B,C in the numerator are 22,−1,−3. Thus XOR loses exactly (22A−B−3C)/9 cells, a limiting **22/81**, not the row proportion 13/36. This is a different clock statistic from the temporal period of a finite Rule-90 ring.
+
+### The cone supplies the even ternary guard rail
+
+The ninth-root number 57 is not just a numerical echo. At any scale consider a primitive 3^j-th root ζ and one block of 2e binary row digits, e=3^(j−1). Powers of 2 run through the units mod 3^j (since 2 has order 2·3^(j−1), by lifting 2²−1=3). The unnormalized Fourier multiplier of the Rule 90 cell weights is therefore
+```
+P_j = product over all units u mod 3^j of (1+2ζ^u)
+    = 2^(2e)−2^e+1 = (2^(3e)+1)/(2^e+1).
+```
+This evaluates the cyclotomic polynomial at −2; using reciprocal roots gives the same product. The factor 3 has valuation exactly one, either by LTE or by substituting x=−1+3t in x²−x+1. Every other prime ℓ dividing P_j has ord_ℓ(2)=2·3^j: it gives 2^(3e)=−1 and cannot have order dividing 2e, since x=±1 would yield 1 or 3. The eigenvalues P_1=3 and P_2=57 show the initial exception and then the guard 19 with order 18, precisely the 19 used in Selfridge's cover. For every j≥2, P_j>3 so an even-rail prime exists. Compare the [separate finite-ring odd-rail clock](https://github.com/eliottcassidy2000/math/commit/1e312ce2803683fc6e747a373c40ea39a51fe55a) and the [construction requiring both rails](https://github.com/eliottcassidy2000/abstract-structures/commit/439720de81e46fda097fc8d5aa12c82dda48ee90). The multiplier supplies allowed periods, not the residues or the size of an admissible Sierpiński coefficient.
