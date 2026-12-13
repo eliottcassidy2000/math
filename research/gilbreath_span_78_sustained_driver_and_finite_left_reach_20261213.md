@@ -22,3 +22,5 @@ for t in 0..1023:
     X = [abs(b-a) for a,b in consecutive_pairs(X)]
 ```
 The bound at t=1023 uses the last sieved prime as its final causal input.
+
+**Fourth-span comparison.** The [cap-32 span-86 packet](https://github.com/eliottcassidy2000/math/blob/3feb5247d18636d7be99ab5e7a6e96000ab4d2c7/research/gilbreath_fastest_reset_third_admissible_prime_span_20261213.md#fourth-span-a-second-jump-after-the-two-other-prime-wheels-fill) at 2,201,051, preceded by 2,201,039, does not give a long continuous boundary. Its rows 5–13 spell 110100111, six ones, and row 14 is the first nonbinary height. Thus even at equal cap, local reset plus admissible span does not fix subsequent binary persistence.
