@@ -3,9 +3,9 @@
 Use the [unconditional small-wheel reservoir law](https://github.com/eliottcassidy2000/math/commit/cea35e2abed92bd022f98c196dd7824440ed95be), [non-Artin moment bridges](https://github.com/eliottcassidy2000/math/commit/1377f085121c837bab4a639d557a1dbb3feb8b46), and Shannon's [short-mark](https://github.com/eliottcassidy2000/math/commit/1c80f0670125a98325eb43f384e8ce05723dcc6a) and [terminal](https://github.com/eliottcassidy2000/math/commit/d335f5b5a7831b7811e2e68d24c08a66bf4463dd) bounds. All sampling is uniform among fully wheel-admissible two-edited-gap fastest reset shapes at cap 2^k. Define R_(p,k) to be the relative local likelihood for inserting the two edits, divided by (1−1/p)^2, and take odd p. Let P_A(k)=product_(p<=k, Artin)(1−1/p). Then **unconditionally**
 ```
      W_k = P_A(k)^2 product_(p odd) R_(p,k)  =>  L,
-     E[W_k^s] -> E[L^s]   for every fixed real s>=0,
+     E[W_k^s] -> E[L^s]   for every fixed real s,
 ```
-where L is the positive independent non-Artin fixed-clock product. In particular the full odd-prime normalized mean tends to 1. On excluding above-cutoff Artin factors, the same holds for negative moments as well. This is a statement about relative local weights of admissible shapes, not about the prime-k-tuple asymptotic.
+where L is the positive independent non-Artin fixed-clock product. In particular the full odd-prime normalized mean tends to 1. The final cutoff-guard estimate handles negative powers as well. This is a statement about relative local weights of admissible shapes, not about the prime-k-tuple asymptotic.
 
 ## A density saving without a primitive-root theorem
 
@@ -21,4 +21,13 @@ For p<=k Artin, the surviving factor is exactly (1−1/p)^(-2), which is removed
 
 Above 2k the old set, even at Artin primes, leaves at least p/2 unused classes. The coincidence estimates in the two cited short/terminal bounds apply unchanged: that lower bound on available class count, not non-Artin status, is the only property used to convert a collision into O(1/p) and a new uncollided residue into O(k/p²). The omitted shells have vanishing reciprocal-prime mass, and beyond k² the same named-differences product bound is deterministic. Thus the log of the entire above-cutoff Artin product tends to zero in probability (in fact in L¹).
 
-Finally that above-cutoff Artin product has a uniform *upper* bound: its positive log through k³ is at most 2 sum_(k<p<=k³)−log(1−1/p)=O(1), and beyond k³ all relative logs are deterministically o(1) by the named-difference bound. Hence its nonnegative powers converge to 1 in every fixed L^q. Hölder with the bounded higher moments of the non-Artin product transfers the positive-moment limits. A separate lower bound for the near-cutoff Artin product would be needed for negative moments of W_k.
+Finally that above-cutoff Artin product has a uniform *upper* bound: its positive log through k³ is at most 2 sum_(k<p<=k³)−log(1−1/p)=O(1), and beyond k³ all relative logs are deterministically o(1) by the named-difference bound. Hence its nonnegative powers converge to 1 in every fixed L^q. Hölder with the bounded higher moments of the non-Artin product transfers the positive-moment limits. The following cutoff guard supplies the missing inverse-moment estimate.
+
+
+## Negative moments: a very short cutoff guard
+
+The same convergence in fact holds for every fixed negative moment. Only the negative contribution of Artin clocks in (k,2k] needs extra care. Fix an exponent s>0 and split them at p−k=k^epsilon, where epsilon>0 is small depending on s.
+
+In the short guard 0<p−k<=k^epsilon, a crude union bound gives raw probability O(k^(2epsilon−1)) that either edit hits any usable class in that guard: there are at most k^epsilon indices and at each the hit probability is O((p−k+1)/k). Conditioning costs only the logarithmic factor proved above. On the exceptional event, the inverse powered guard product is at most k^(C_s epsilon) by summing 1/(p−k+1) even over all integers, and using admission to keep every local ratio positive. Take (2+C_s)epsilon<1. Off the exceptional event all local factors are (1−1/p)^(-2) and the guard product tends uniformly to 1. Its inverse powers therefore converge to 1 in any prescribed fixed L^q by choosing epsilon for sq.
+
+In the rest of (k,2k], the absolute log is bounded pointwise by a constant times sum 1/(p−k+1). The ordinary interval form of [Brun–Titchmarsh](https://doi.org/10.1112/S0025579300004708) gives O(h/log h) primes in any interval of length h. Dyadic h between k^epsilon and k therefore bound this sum by O(1+log(1/epsilon)), independently of k. From 2k through k³ the corresponding absolute sum is O(sum 1/p)=O(1), and beyond k³ the named-difference estimate is deterministic. Thus the part outside the guard has uniformly bounded inverse powers and converges to 1 in probability, so in every fixed L^q. Combine the two parts by Hölder, then use the non-Artin inverse moments as before. This completes the **unconditional full real-moment law** for W_k, without promoting it to a statement about prime occurrences.
