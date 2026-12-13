@@ -22,6 +22,14 @@ The number is optimal **among additions of long chords alone**. Any nonold A–C
 
 so the maximum fibre size would have to diverge at least on the √p scale. The contrast identifies a limitation of bounded-copy global quotient strategies, not a negative result for genuinely thick assignments or for unrestricted #600.
 
+## A quotient obstruction after deleting spoiled pages
+
+Suppose one deletes whole old triangles, retaining m′ edges, to obtain a host with two proper three-colorings whose nine joint class sizes have total deviation L from n/9. The [balanced quotient theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/311277b4f29f3dcb801893c150830f674981fb38/abstract-concepts/erdos600-balanced-two-colouring-clone-gain.md) constructs a projected cap-two graph with at least 10m′/9−4ΔL edges, where Δ≤2p. That construction keeps at most two copies of each original label, even after trimming. On a deficit it pads isolates, which can be parked at unused labels (there are at least as many unused labels as the deficit). It is therefore also a bounded projection of the full parabola host. Comparing with the spectral bound for M=2 gives
+
+    m − m′ ≥ m/10 − (9/20)n λ₂ − (18/5)Δ L.
+
+Thus any almost balanced pair of three-colorings, L=o(n), must spoil at least (1/10−o(1)) of all old edges here. This does not preclude other quotient types or establish the absence of such quotients on actual extremizers. It shows that “few spoiled pages” cannot be a general principle for high-degree, well-mixed cap-one hosts.
+
 ## Replay
 
 ```js
