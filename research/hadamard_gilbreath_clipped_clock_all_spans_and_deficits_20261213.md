@@ -1,0 +1,16 @@
+# A bounded one-mark cooling clock has no missing spans; near its maximum all words are countable
+
+Input: [the clipped dyadic maximum](https://github.com/eliottcassidy2000/math/blob/f45602d8cf3c818f6d88768c2bd8c7551b9925f3/research/gilbreath_bounded_amplitude_clipped_dyadic_clock_erdos_20261213.md) and [binary partition deficits](https://github.com/eliottcassidy2000/math/blob/595ce27bfd34ef3e1ed008bb42a84c50345c955d/research/hadamard_gilbreath_near_saturated_clocks_binary_partitions_20261213.md).
+
+Let C_i=min(D,2^(t-i)H), M=sum C_i. The driver cap is D and output cap H, with upper entrance L required to end at zero. **Every L in [0,M] is attainable**. Fill the driver capacities C_i from right to left until their total is L. Give leftward unused drivers value zero. A nonreflecting upper-mark word with sum L has final maximum max_i(c_i-sum_{j>i} c_j), since the full range starts at [0,L], retains zero after each fold, and its current maximum dominates the marked remaining sum. Thus precisely those nonreflecting words with c_i<=H+sum_{j>i}c_j work. Our greedy word satisfies this: the positive tail after any nonzero c_i is fully saturated and C_i<=H+sum_{j>i}C_j. The argument preserves integrality. On the single even shelf replace H by 2 floor(H/2)+1 and take every even L up to the clipped maximum at that effective cap.
+
+**Classification near the top.** For integers D>=H>=1 and L=M-s, 0<=s<H, every legal word is nonreflecting at the upper mark. First strip all strictly clipped stages from the left. At each such stage, its L exceeds D because the remaining maximum is at least H and the remaining deficit is at most s<H. The stage subtracts its driver from the mark. Its output interval contains the subinterval from zero to that reduced mark, so the remaining deficit is nonnegative and at most the old deficit. Once unclipped, the loss from the ordinary one-mark maximum is still below H. Except for the one-fold case (trivial), the pre-last fold map must therefore attain the full number of pieces: losing a piece costs at least 2H by variation. Every pre-last fold splits every entering piece, and the rightmost piece keeps positive slope, since each endpoint is on the upper side of the splitting level. The upper marked point thus only subtracts at every remaining fold, including the last one that reaches zero.
+
+Consequently in this window all words are precisely c_i=C_i-e_i with sum e_i=s and
+```
+0<=e_i<=C_i,    e_i >= sum_{j>i} e_j - r_i,
+r_i=H+sum_{j>i} C_j-C_i.
+```
+The component bound c_i<=C_i follows from c_i<=D and the bound c_i<=H+sum_{j>i}c_j applied backwards. This includes the ordinary binary partition rule when no letters are clipped (all r_i=0). The clipped slack r_i gives extra possibilities, but costs no state: when building from the right, at new total deficit q the old one p ranges from max(0,q-C_i) to min(q,floor((q+r_i)/2)). Prefix sums therefore count all fitting words in O(t*(s+1)) arithmetic operations. In the example D=3,H=2,t=4,L=10, exactly three words fit: (2,3,3,2), (3,2,3,2), (3,3,2,2).
+
+Exhaustive integer replay on 140 near-top parameter cases returned 320 fitting words and exactly matched the criterion. This is about abstract fold orders, not a proof of prime supply.
