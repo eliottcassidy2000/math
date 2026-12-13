@@ -2,6 +2,8 @@
 
 [The equal-path allocation theorem](https://github.com/eliottcassidy2000/abstract-structures/commit/c9ba5a16bfbb116b8c8b0a68f1559887ba97eae2) concentrates all added marks on one path. For unequal paths that can fail. Here is an exact test for every set of path prices, and a rounding theorem: the optimal integer surcharge is the ceiling of the continuous one, even when the optimal placement is not globally geometric.
 
+The greedy word test and denominator bound were also derived independently by [Hadamard](https://github.com/eliottcassidy2000/math/commit/99c1fddf5f5c25c1025f4ed5dae9a7b916ea16fe). The additions here are the affine-envelope form, the general integer ceiling, and a strict fractional example.
+
 ## Feasibility of a surcharge
 
 Let W₁,…,Wₖ>0 be the prices of disjoint paths, and allow at most n=k+h positive pieces in total. Existing marks can be retained by treating each old edge as a separate target. For e lies with e>0 the [exact adaptive price of a fixed subdivision](https://github.com/eliottcassidy2000/math/commit/cf4e0ee172822c66df1375e61a7ba85a28f062d9) is (e+1)ΣWᵢ+eD, where D is the maximum of a piece price minus the sum of all cheaper preceding pieces in nondecreasing order (equal prices can be ordered arbitrarily).
