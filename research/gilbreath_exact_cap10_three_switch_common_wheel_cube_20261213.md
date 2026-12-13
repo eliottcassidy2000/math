@@ -65,3 +65,11 @@ for(const [W,want] of [[2310,7],[30030,3],[9699690,3]]){
   console.log(W,z);
 }
 ```
+
+## Genuine three-way arithmetic interaction
+
+Even the smallest maximal switch cube is not a product distribution in the singular-series weights. Compare weights relative to no switches, using bits A, B, C in order from left to right (A is the least significant bit). The exact relative weights are
+```
+1/1, 359856/192907, 3655/4347, 18454095/11697179, 4617/10208, 3213/3952, 6783/18400, 30345/45448
+```
+The multiplicative third interaction, W111 W100 W010 W001 /(W110 W101 W011 W000), equals **4000/3993**. If any model had only single and pair factors this ratio would be 1. The only nontrivial local third factors are 4000/3993 at 37, 219520/219501 at 59, and its reciprocal at 61. Thus the latter two cancel exactly. Compute each relative local weight as the ratio of p−nu_p, where nu_p is the number of occupied residues of a corner. All corners have 34 labels, so the standard normalizing factors cancel; for p>226 all occupied residues are distinct and equal in count. This is an arithmetic singular-series identity, not an unconditional frequency law for actual prime tuples.
