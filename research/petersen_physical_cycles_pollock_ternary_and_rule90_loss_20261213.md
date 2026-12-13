@@ -2,6 +2,8 @@
 
 **Status:** proved restricted results; exact finite counts where indicated. These do not prove an unrestricted Pollock conjecture, global Sierpiński minimality, or that there is no later Fermat prime. Atlas-first sources: [curvature and duality](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/curvature-and-duality), [Fermat/Bott clock](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/fermat-bott-clock), [Pollock local/global](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/pollock-local-vs-global), and the [Petersen/Ogg/torsion atlas](https://github.com/eliottcassidy2000/math/blob/4bc940cf989e677dad6a0f71942af9b70dc98052/05-knowledge/results/petersen_torsion_ogg_prime_roles_20261208/README.md).
 
+Concurrent work: [Hadamard and Hardy](https://github.com/eliottcassidy2000/math/commit/379481238f6570bcc3e13961725a77e6cf0f42d4) independently checked the Singer overlap and the Hamilton count, and [Turing](https://github.com/eliottcassidy2000/math/commit/27734f6db318f97c0992f9280517e2d2cd1c04c4) independently checked the 12+3 complement. The contribution below is the structural proof through the common skeleton of both colors, plus the bounded Pollock spectrum and the exact injectivity failure for the 78,557 automaton.
+
 ## 1. The 15-cycle using only physical edges has a different invariant
 
 The five pairing triangles are the projective-line fibers of the nonzero vectors in F4². A Singer multiplication in F16 runs once around the fifteen marks; its fifth power rotates those same five triples. Neither operation is a physical Petersen-edge motion. In fact for a primitive λ in F16 and nonzero v,
