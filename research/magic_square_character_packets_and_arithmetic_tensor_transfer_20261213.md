@@ -35,3 +35,24 @@ for (const p of primes) {
 ```
 
 The minimum 59 concerns odd primes below and including 59; reduction at 2 cannot have nine distinct entries. It should not be used as an obstruction requiring rational grids to retain distinctness on reduction. The exact p-adic lift above explains why such an argument fails.
+
+
+## Exact first collision-free precision
+
+Let k(p) be the first exponent at which a normalized magic grid of square *residues* modulo p^k can have nine distinct entries. Then:
+- k(2)=7.
+- k(3)=k(5)=k(7)=3.
+- k(p)=2 for all primes 11≤p<59.
+- k(59)=1.
+
+For p=2, the complementary values 1±a and 1±b sum to 2, forcing both values odd modulo 4; consequently any solution modulo 8 has a,b divisible by 8 (odd squares are 1 mod 8). Thus there are at most eight distinct residues in the required class until modulus 128. At modulus 128 choose (a,b)=(8,24), so the nine offsets are precisely the nine distinct multiples 0,±8,±16,±24,±32. Every entry is 1 mod 8, hence squares lift over Z₂.
+
+For 3 and 5 the replay modulo p gives only (0,0); at modulus p² none can be distinct because all nine lie in the same residue class with just p possibilities. For 7 the residue pairs are (0,0),(±1,0),(0,±1). In any nonzero case, symmetry reduces to (1,0). Three of the forms 1−a and 1−a±b are then divisible by 7 and, if squares modulo 49, all must vanish modulo 49. They collide. At p³ for each of these three primes choose (a,b)=(p,3p) to get the nine different multiples of p from −4p to 4p as offsets, with all entries units congruent to 1 mod p.
+
+For all p≥11 a nonzero a mod p with 1±a nonzero squares exists. The conic X²+Y²=2 has p−χ_p(−1) points (parametrize by lines through (1,1) and add the points at infinity). At most eight have XY=0 or X²=Y², leaving a point for p≥11. Lift any a so chosen and take b=p. Modulo p² there are three separated residue clusters centered at 1,1±a and each has the three entries with offsets 0,±p from its center. Hensel gives all entries as squares. The first-digit replay supplies the remaining sharpness. In particular the eight square conditions can be locally satisfied with distinct values already at moduli 27 and 128 in the ternary and dyadic cases, respectively.
+
+## Count the smooth, collision-free packets in every precision (p≥7)
+
+Let A_p count smooth parameter classes (all eight radicands nonzero squares), and C_p count those classes with a collision, including the origin. The eight collision lines are a=0, b=0, a=±b, a=±2b, b=±2a. At p≥7 their reductions are distinct. A nonzero colliding residue class has one collision constraint; among the p^(2e−2) lifts, exactly p^(e−1) still satisfy it. At the origin, write (a,b)=p(a',b'); the union of the eight collision lines modulo p^(e−1) has size 8(p^(e−1)−1)+1 because each line has p^(e−1) elements and two different lines intersect only at zero. Hence the exact number of smooth distinct parameter pairs modulo p^e is
+`A_p p^(2e−2) − (C_p−1) p^(e−1) − [8(p^(e−1)−1)+1]`.
+Multiply by 256 for signed roots. This excludes residue classes with vanishing radicands and so does not pretend to count the singular packets. It measures the full loss from collisions in the part where every root-sign chart lifts uniquely.
