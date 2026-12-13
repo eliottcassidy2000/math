@@ -31,3 +31,7 @@ For each covector η of Y, represent the functional x↦η(A_i x) by the trace p
 ## Why it cannot complete the register
 
 For any x≠0, as i varies the small projected y-values form exactly the affine hyperplane A_0(x)+im L, each twice. Any other large quotient row is the graph of a linear B:X→Y since it must avoid the fixed vertical row. Disjointness from the small rows would require η(B−A_0)(x)=1 for all x≠0, where η cuts out im L. This is impossible for a linear functional in dimension at least two. Thus the inverse-address factorization is liftable in isolation, yet cannot be part of a mixed optimum, which needs 1+q/2 large rows. This says nothing about arbitrary non-additive edge address factorizations, and it is finite geometry rather than a prime bound.
+
+## Error correction in the reciprocal chart
+
+The legal height registers, read one covector per row, are the words i ↦ d+b i with the slope b restricted to Tr(bc)=1. This is a coset restriction of the degree-one Reed–Solomon code, with exact row distance q−1: two affine functions agree at at most one position, and two allowed slopes can be distinct for e>=2. Thus two unerased rows determine the lift, and the sharp worst-case substitution radius is floor((q−2)/2). This does not strengthen the general binary-seam decoder outside the reciprocal chart, nor does it supply the missing large rows.
