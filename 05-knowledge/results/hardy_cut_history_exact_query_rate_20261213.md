@@ -144,3 +144,37 @@ for(let i=0;i<24;i++)for(let r=0;r<5;r++){
 }
 if(table[0]+table[10]+table[15]!==3*146)throw Error("bad periodic schedule");
 ```
+
+## A bit-dependent order strictly beats the fixed-order span-three optimum
+
+The useful groups can be detected after reading span two. Label a cut open if its two span-two bits agree. The bulk vector of these labels consists of independent fair bits: from the first bit and all successive equality bits one recovers the whole original independent word.
+
+Suppose the six cut labels starting at \(i-2\) are \(001100\), so the only open cuts there are \(i,i+1\). These two cuts have the same missing color. Their span-three bank has starts \(i-2,i-1,i,i+1\), with respective incidence masks \(1,3,3,2\) on the two cuts. This bank meets no other open cut, because the two closed cuts on either side separate it. The banks for different such pairs are disjoint: the next left live cut must be at least four steps later. Thus each bank can be scheduled independently without changing the skip rule or query decisions outside these banks. Later spans again see the same final settled status on every input.
+
+Read the two common starts \(i-1,i\) first. A common chord hits the missing color with probability \(1/2\), in which case the two cuts both settle. If both common chords miss, read the two private chords. The expected count is \(1+1/2+(1/4)\cdot2=2\). In the deterministic residue schedule (left-to-right within each class), the expected counts for \(i=0,1,2\bmod3\) are instead \(19/8,2,25/8\), respectively. The simple replay below verifies the four means.
+
+Each isolated pair occurs with probability \(1/64\) at any bulk start. Averaging the three residue classes gives an exact saving \(n/128+O(1)\). The improved full-history scan therefore has
+\[
+  \mathbb E Q_n^{\rm two-cut} = (1.672994487316\ldots)n+O(1).
+\]
+In particular the fixed-order restriction in the span-three theorem is essential. The result does not settle optimal ordering based on the observed bits.
+
+```js
+const C=[1,3,3,2];
+function meanCount(order){
+  let total=0;
+  for(let bits=0;bits<16;bits++){
+    let seen=0;
+    for(const j of order){
+      if((seen&C[j])===C[j])continue;
+      total++;
+      if(bits>>j&1)seen|=C[j];
+    }
+  }
+  return total;
+}
+const got=[[2,0,3,1],[1,2,0,3],[0,3,1,2],[1,2,0,3]].map(meanCount);
+if(got.join(",")!=="38,32,50,32")throw Error("two-cut gadget");
+if(got[0]+got[1]+got[2]-3*got[3]!==24)throw Error("adaptive gain");
+
+```
