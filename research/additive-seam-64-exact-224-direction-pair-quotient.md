@@ -1,5 +1,7 @@
 # The unrestricted 64-row additive seam has exactly 224 errors at optimum
 
+Independent proof context: [Littlewood closed the same bracket by an anchored-group argument](https://github.com/eliottcassidy2000/math/blob/3898b6f47885986a2c1e98fbb0c2fdb3612c9b90/research/littlewood_additive_seam_exact_64_by_anchored_groups_20261213.md). The proof below uses a direction-fiber Turán quotient and an explicit F₈ inverse/trace witness.
+
 **Theorem.** For arbitrary f:F₂⁶→(F₂⁶)*, call xy bad when (f(x)+f(y))(x+y)=0. At least 224 of the unordered pairs are bad, and equality is attained. Thus the former 216–224 bracket closes at **224**. Moreover, every optimizer has a pair of opposite 32-row halves with 48 errors each and exactly 128 cross-errors. The new step is to contract one direction to 32 two-row fibers and use both the polar geometry and the graph of clean fiber pairs.
 
 **Inputs.** The [previous 32-row gap and 64-row bound](https://github.com/eliottcassidy2000/math/blob/ed76e6c3e6a8f4bee3af8f9ee963e300a820901f/research/additive_seam_32_gap_and_64_row_212_bound_20261213/README.md) give: a 32-row affine hyperplane either has the optimum 48 or has at least 52 errors; if one half has 48, the entire 64-row assignment has at least 224. We use only these facts, not the previous endpoint code analysis. The near-Turán step uses [Brouwer's theorem](https://ir.cwi.nl/pub/6791), in the form restated by [Kang and Pikhurko](https://opikhurko.warwick.ac.uk/E/KangPikhurko05ms.pdf): a K_(r+1)-free non-r-partite graph on n≥2r+1 vertices has at most t_r(n)−floor(n/r)+1 edges.
