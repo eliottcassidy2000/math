@@ -24,13 +24,13 @@ Pairing u with −u shows the trace counts for 1 and 2 agree, so K(a) is the int
 
 ## Integral and trit recovery
 
-The determinant is (-prod_{atext{ nonsquare}} K(a)^2). In fact,
+The determinant is `−∏_{a nonsquare} K(a)^2`. In fact,
 ```
 coker_Z(A) ≅ ⊕_(a nonsquare) (Z/|K(a)|Z)².
 ```
 For any prime ℓ≠3, adjoin a primitive cube root of unity to Z_ℓ if necessary, an unramified extension. The additive Fourier matrix and its inverse are integral and invertible there (Q is a unit), so the ℓ-adic Smith valuations are precisely those of the integer eigenvalues above. Passing to an unramified coefficient extension does not change Smith valuations. There is no 3-primary component by the determinant congruence; combining the prime-primary descriptions gives the asserted group, without claiming those cyclic factors are already in divisibility order.
 
-There is an elementary explicit inverse modulo 3. Every additive translation operator has cube the identity, they commute, and cubing in characteristic three adds their cubes. Thus the convolution operator satisfies (A^3=(Σ f)^3 I=-I), and (A^{-1}=-A^2) over F₃. In other words the same bank, applied twice and negated, recovers an arbitrary trit vector from its scalar-character measurements. If the observer instead records the single bit for “square” and uses the bank (B=(A+J)/2) with J the all-ones matrix, then (B^3=I) over F₃ and (B^{-1}=B^2); the coefficients of its convolution sum to ((Q−1)/2equiv1). This is information in the square/nonsquare pattern, not in the constant zero flags.
+There is an elementary explicit inverse modulo 3. Every additive translation operator has cube the identity, they commute, and cubing in characteristic three adds their cubes. Thus the convolution operator satisfies `A^3=(Σ f)^3 I=−I`, and `A⁻¹=−A²` over F₃. In other words the same bank, applied twice and negated, recovers an arbitrary trit vector from its scalar-character measurements. If the observer instead records the single bit for “square” and uses the bank (B=(A+J)/2) with J the all-ones matrix, then (B^3=I) over F₃ and (B^{-1}=B^2); the coefficients of its convolution sum to `(Q−1)/2 ≡ 1 (mod 3)`. This is information in the square/nonsquare pattern, not in the constant zero flags.
 
 For Q=3 the nonconstant spectrum is 2,2, agreeing with the elliptic covariance (-1/2) after normalizing the correlation between distinct translates. The exact checks at Q=9 and 27 give:
 ```
