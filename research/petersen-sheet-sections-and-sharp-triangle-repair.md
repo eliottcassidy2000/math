@@ -72,3 +72,32 @@ if(count([0,3,6],[[0,4],[0,10],[1,6],[3,7],[3,12],[6,14]])!==16||
 ```
 
 This is a sharp local repair on a fixed 15-vertex host, not a bound on extremal #600 graphs or a proof of either limit. At larger determinant covers the independent role of fiber completions and the budget left on surviving spokes should be checked separately.
+
+## Cheapest deletion count: an exhaustive certificate
+
+Deleting one or two old edges never permits *any* cap-two completion that omits exactly those edges and adds only old nonedges. The following check extends the replay above: it tries all 45 one-deletion choices and all 990 two-deletion choices. Restricting candidates by the old codegrees is sound because additions cannot remove already present wedges. Pruning when an addition violates cap two is hereditary; final coverage is checked also for surviving old edges whose original triangle disappeared. Every added edge is automatically covered: originally its three wedges use distinct edges at each endpoint, and at most two old edges were deleted. Together with the two explicit three-deletion witnesses, this makes three the minimum number of deleted old edges in a trade that beats 45. The lower bound here is computational, unlike the six-addition cap once a triangle is deleted.
+
+```js
+const old=[],miss=[];for(let i=0;i<15;i++)for(let j=i+1;j<15;j++)(A[i][j]?old:miss).push([i,j]);
+const t=[[],[],[]]; let best=[0,0,0],wit=[];
+function run(del,k){
+ const G=A.map(x=>x.slice());for(const [a,b] of del)G[a][b]=G[b][a]=false;
+ const L=miss.filter(([a,b])=>common(G,a,b).length<=2); 
+ let mx=-1;
+ function dfs(j,S){if(j===L.length){
+   if(S.length<mx)return;
+   for(const [a,b] of old)if(G[a][b]&&!common(G,a,b).length)return;
+   if(S.length>mx)mx=S.length;
+   if(S.length>best[k]){best[k]=S.length;wit[k]=[del,S];}
+   return;
+ }const [a,b]=L[j],C=common(G,a,b);
+ if(C.length<=2&&C.every(c=>common(G,a,c).length<=1&&common(G,b,c).length<=1)){
+   G[a][b]=G[b][a]=true;dfs(j+1,S.concat([L[j]]));G[a][b]=G[b][a]=false;
+ }
+ dfs(j+1,S);
+ }
+ dfs(0,[]);t[k][mx+1]=(t[k][mx+1]??0)+1;
+}
+run([],0);for(let i=0;i<45;i++){run([old[i]],1);for(let j=i+1;j<45;j++)run([old[i],old[j]],2);}
+if(t[1][0]!==45||t[2][0]!==990)throw Error("unexpected completion");
+```
