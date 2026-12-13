@@ -27,3 +27,22 @@ The single-edge optimum is attainable with old marks fixed **if and only if** th
 A general exact feasibility test at proposed D is available even when this equality fails. Build from the tail; choose any word of n original-edge labels. At each occurrence, assign that edge min(its remaining length,S+D), discarding assignments that require more than n actual pieces. For the given word this greedy allocation dominates any other allocation componentwise: increasing the prior mass of each edge and total mass can only increase min(L_j,its prior mass+S+D). A zero allocation can be removed, and any surplus required piece count can be obtained by splitting (operationally this can never increase adaptive cost). Thus existence of such a word that covers all lengths is equivalent to feasibility. Choosing a largest remaining label need not minimize length: with lengths 3 and 4 and D=1 it uses four pieces, while choosing the 3 edge for the first two steps allows pieces 1,2,4. Independently geometric-splitting each original edge gives a simple bound of Σ ceil(log₂(1+L_j/D)) pieces to reach deficit D. The union retains the bound because the final sorted suffix of any piece contains all of its old smaller pieces (ties may be stably sorted).
 
 **Where it transfers.** The [old recursive tournament count construction](https://github.com/eliottcassidy2000/math/blob/7237a27337a0062c2c670a74bf1c57c340023e48/05-knowledge/results/session228_recursive_constructions_20261108/README.md) also uses superincreasing weights, but there they separate count addresses. Here the reverse balance is forced by a late competing liar and the binary supports say exactly which marked seams can realize it. This does not assert optimality for arbitrary cyclic read banks or that an original prime-gap board admits physical fractional-price queries.
+
+## A fixed price quantum
+
+For integer prices in units of q, the single-edge optimum deficit is q ceil((W/q)/(2^n−1)) whenever 1≤n≤W/q. Necessity follows by rounding the continuous lower bound. For sufficiency use prices in q units. With integer D≥1 and m pieces, the attainable accumulated integer masses are exactly [m,(2^m−1)D]: from any mass S at the preceding stage one can reach every integer in [S+1,2S+D], and the intervals for successive S leave no hole. Thus a single price-mq read needs only ceil(log₂(m+1)) pieces to reach the same excess eq that would result from making all m pieces unit-price. This count is necessary as well when e>0.
+
+For k equal integer-length originals, replace W/[k(2^(n−k+1)−1)] by its upward rounding to the price quantum q. When n−k+1≤W/(kq), split one original segment using the integer construction. Otherwise split that segment into all its unit pieces, and use the spare splits elsewhere. The deficit was already at most q and further refinement cannot increase the cost. Feasibility requires n≤W/q.
+
+A finite replay of the exact mass interval, using neither the optimization formula nor the geometric construction:
+```javascript
+for(let D=1;D<=6;D++){
+  let s=new Set([0]);
+  for(let n=1;n<=7;n++){
+    const t=new Set;
+    for(const a of s)for(let w=1;w<=a+D;w++)t.add(a+w);
+    if(t.size!==(2**n-1)*D-n+1 || Math.min(...t)!==n || Math.max(...t)!==(2**n-1)*D)throw Error([D,n]);
+    s=t;
+  }
+}
+```
