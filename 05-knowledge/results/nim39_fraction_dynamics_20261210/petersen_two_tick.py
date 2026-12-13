@@ -42,6 +42,13 @@ def petersen():
     edges = [frozenset((a, b)) for a, b in combinations(duads, 2) if not a & b]
     missing = [next(iter(set(range(5)) - set.union(set(), *e))) for e in edges]
     line, twice = moore_check("Petersen", edges, 3)
+    for mask in range(32):
+        if mask.bit_count() % 2:
+            continue
+        cut = {duad for duad in duads if sum((mask >> i) & 1 for i in duad) % 2}
+        lifted = sum(1 << j for j, edge in enumerate(edges) if len(edge & cut) % 2)
+        expected = sum(1 << j for j, m in enumerate(missing) if (mask >> m) & 1)
+        assert lifted == expected and apply(twice, lifted) == lifted
     vertical = [sum(1 << j for j, v in enumerate(missing) if u == v and i != j)
                 for i, u in enumerate(missing)]
     assert twice == [sum(1 << j for j, v in enumerate(missing) if u != v) for u in missing]

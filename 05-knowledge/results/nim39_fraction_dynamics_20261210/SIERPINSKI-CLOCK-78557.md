@@ -2,9 +2,13 @@
 
 Start Pascal's recurrence from one live cell and reduce all entries modulo two. For row n and position j the cell is live exactly when j is a bitwise submask of n. Thus a uniform live cell in the first 2ʰ rows is a string of h independent choices (time bit, position bit) in {(0,0),(1,0),(1,1)}. There are exactly 3ʰ cells, and a row has weight w(n)=2 to the power of the number of ones in n. Here 3,9,27 count actual cells. The three choices have permanent bit meanings. An unmarked ternary tree or an ordinary Collatz inverse tree has no preferred assignment of those meanings.
 
+The triangle is also the exact losing set of an ordinary three-heap Nim slice. Send (n,j) to (j,n−j,n) for 0≤j≤n. The three heaps have XOR zero exactly when j+(n−j) is carry-free, precisely the live-cell condition. Mutually exclusive first and second heap bits give the same three branches at every scale. Taking the first two heaps to have sizes d and n−1 specializes this Nim test to the parity of the simplex number binom(n+d−1,d). On the fifteen Petersen edges another exact Nim observable is computed by two rounds of incidence propagation. [Petersen Nim map](PETERSEN-TWO-TICK.md)
+
 **PROVED.** For k=78,557 the multiplicative detectors of Selfridge's cover can themselves be read on the same automaton. Work on a ring of p cells, with a cyclic translation S. Run the update I+Sᵏ from one cell. At time 2ⁿ the state is the sum modulo two of the seeds at 0 and k·2ⁿ modulo p. For an odd p the cell −1 is lit precisely when p divides k·2ⁿ+1. The [unique minimum seven-prime cover](../../../research/sierpinski-78557-unique-minimal-cover-and-five-candidate-barriers.md) says that for this k and every n at least one of those seven cells on their respective rings is lit. A second, independent use of Pascal parity weights the exponent n by its row population. The two time variables are n and 2ⁿ.
 
 ## Exact cell counts, including the factor 19
+
+The incoming [Petersen–Singer and infinite-cone calculation](../../../research/petersen_singer_determinant_fermat_and_sierpinski_cell_weights_20261213.md) establishes the three Fourier modes, their all-depth continuation, and first-witness cell counts. Here we apply that transform to overlapping divisibility events and to the full Ogg and polygon prime lists. The [companion finite-ring result](../../../research/shifted_rule90_inverse_clock_odd_rail_forced_20261213.md) forces primes of odd doubling order.
 
 For a set X of residues modulo 36, let Wₕ(X) count all live cells in rows 0≤n<2ʰ with n mod 36 in X. For h=2+6s, s≥0, there exist three elementary integer coefficients depending only on X such that
 

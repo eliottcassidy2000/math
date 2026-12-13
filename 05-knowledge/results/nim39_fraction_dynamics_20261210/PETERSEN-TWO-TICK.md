@@ -20,9 +20,19 @@ Realize Petersen vertices as two-element subsets of five labels, adjacent when d
 
 **(L²)ₑ𝒻 = 1 precisely when m(e) ≠ m(f).**
 
+Over the integers the diagonal of the ordinary two-walk matrix is four. Every cross-packet entry is exactly one, since an incident pair has just one common neighbor in the line graph and two disjoint edges have at most one connecting edge. Thus the binary response retains all the off-diagonal two-walk counts.
+
 On a general bit vector the output is constant on each triple, and its five values have even total parity. Conversely every such output occurs, so rank L²=4. The incidence of a connected graph spans all even vertex vectors, a space of dimension nine here. Bᵀ kills the constant vector, which is even on ten vertices, giving rank L=8. The time bounds are attained. Equivalently the fixed subspace has dimension four and the zero-eigenvalue part has four Jordan blocks of size two and three of size one.
 
 The omitted-label construction gives a matching between every two triples in the line graph. For triples omitting i and j, an edge of Petersen in the first triple has exactly one of its duads avoiding j, which is the unique duad it can share with an edge of the second triple. Add both vertical neighbors in each triple. The new adjacency is D=L+V, with V consisting of five copies of J₃+I₃. Every cross-block of L is a permutation matrix, so L and V commute and V²=V. Hence **D²=J₁₅+I₁₅**. Adding just those five triangles changes the stable binary rank from four to fourteen. D acts as an involution on the even vectors and kills constants. This applies to the unedited fifteen-point patch of the [determinant host](../../../research/erdos600_determinant_petersen_macroscopic_trade_20261213.md).
+
+## The stable four bits compute the ordinary Nim value
+
+Assign the five omitted labels a Nim pentad v₁,…,v₅, with sole nontrivial binary relation v₁⊕⋯⊕v₅=0. Put a heap of size vᵢ on each lit edge omitting i. If the five packet parities are hᵢ, the four-bit Nim value is the XOR of the vᵢ with hᵢ=1. Two updates return the even representative of the same value: the five output bits are hᵢ+∑hⱼ. Complementing all five bits preserves their mapped Nim value by the pentad relation. This gives a move-independent way to read a zero Nim sum as the vanishing of the entire second update.
+
+There is also an exact map from the ten previously marked heaps to these fifteen sites. The incidence transpose Bᵀ sends a bit array on Petersen vertices (the ten pairs) to its endpoint parity on each edge. It intertwines the older pair operator I+A with L, since LBᵀ=Bᵀ(I+A). On the stable cut zᵢⱼ=bᵢ+bⱼ with ∑bᵢ=0, that endpoint parity is just bₘ on an edge omitting m. It therefore identifies both four-bit stable spaces, equivariantly under all five-letter permutations. [Ten-pair Segre–Nim operator](SEGRE-SWITCHES.md)
+
+The [six-axis correspondence](HOLONOMY-PLATONIC-COVERS.md) supplies another four-dimensional binary space on the same fifteen edges. Each edge (a double transposition) fixes two of the six order-five axes. Every two axes share one edge, so their incidence M is the ordinary K₆ edge–vertex incidence. On even six-axis markings its kernel is the all-ones vector. Within any omitted-label packet the three edges have disjoint axis pairs covering all six: a dihedral axis stabilizer of order ten contains no Klein four-group. Thus M sends every axis marking to a configuration of constant packet parity, which L² kills. There is a representation-theoretic distinction as well. A three-cycle on the labels fixes a two-dimensional subspace of the stable five-letter Nim space (two singletons and one three-orbit, subject to even parity). It fixes only zero on the even six-axis space modulo constants (two three-orbits; averaging works as three is odd). Equal bit counts at these two stages retain different symmetries.
 
 ## Which choices produce the long cycle?
 
