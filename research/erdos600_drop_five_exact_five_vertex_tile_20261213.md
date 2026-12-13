@@ -34,3 +34,13 @@ Every kept internal triangle would leave a surviving edge with fewer than five l
 All cases contradict deletion count at most 41. This proves the exact small-tile claim; it does not rule out more efficient bigger or nonhomogeneous blocks.
 
 The proof’s new design step is to spend a single extra deletion in the low sheet, then use the asymmetry in the two C-port capacities to buy one more three-contact configuration. The two ports into C need not have the same minimum degree.
+
+## The same asymmetric construction improves every fixed odd drop
+
+For s=2h+1 with h≥1, use blocks of size s. Split each block in A,B into two size-h groups and a singleton a*,b*. In AB delete the two corresponding complete h×h rectangles, the edge a*b*, the h−1 edges from a* to a fixed (h−1)-subset of the first B group, and the h−1 edges from b* to a fixed (h−1)-subset of the first A group. This is 2h²+2h−1 deletions. Every AB deletion degree is at least h.
+
+The first h C vertices each keep the full first A and B groups; the next h keep the full second groups. The last C vertex keeps a* and the h−1 named A vertices, and keeps only b* on the B side. Every kept A-neighbor/B-neighbor rectangle is deleted in AB. Thus there are no internal triangles, and the C sheets keep exactly 4h²+h+1 edges between them. Their deletion degrees are at least h from A into C, at least h+1 from B into C, and at least h+1 in both directions from C. Together with the AB degrees, all cross-block degree sums relevant to book loss are at least 2h+1.
+
+The internal deletion total is 6h²+9h. Repeating the tile, with one completely deleted terminal block of size between s and 2s−1 when needed, gives the uniform-in-order bound for every fixed h:
+`R_(2h+1)(t) ≤ (3h+3−3/(2h+1))t + O_h(1).`
+The same argument about abundant outside support works for large t. At h=1 this gives 5t+O(1); h=2 is the five-tile above. Thus the asymmetric-port gain persists across all odd drops, not only at five. There is no claimed optimality for the larger homogeneous tiles.
