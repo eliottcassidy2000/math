@@ -1,8 +1,8 @@
-# No 50-error 32-row seam, and an unrestricted 212-error floor at 64 rows
+# No 50-error 32-row seam, and an unrestricted 214-error floor at 64 rows
 
 Write bad for a failed comparison in the additive-address binary seam: addresses x have arbitrary binary covectors f(x), and the edge xy is bad when (f(x)+f(y))(x+y)=0. There is no assumption of quadratic row maps or direction-invariant masks.
 
-**Theorem.** At 32 addresses there is a gap after the exact optimum 48: the value 50 cannot occur, and every nonoptimal assignment has at least 52 bad edges. At 64 addresses there are at least **212** bad edges; the pullback still gives 224, so the unrestricted interval is 212–224. This improves the [204 floor from the rigid hyperplane cross-cost](https://github.com/eliottcassidy2000/math/blob/40aa5ebdb77cf9f15ee801f1aac0b143a3a5d718/research/additive_seam_rigid_hyperplane_cross_cost.md).
+**Theorem.** At 32 addresses there is a gap after the exact optimum 48: the value 50 cannot occur, and every nonoptimal assignment has at least 52 bad edges. At 64 addresses there are at least **214** bad edges; the pullback still gives 224, so the unrestricted interval is 214–224. This improves the [204 floor from the rigid hyperplane cross-cost](https://github.com/eliottcassidy2000/math/blob/40aa5ebdb77cf9f15ee801f1aac0b143a3a5d718/research/additive_seam_rigid_hyperplane_cross_cost.md).
 
 ## Two parity facts
 
@@ -26,6 +26,14 @@ These exhaust 50. Together with even parity and the known exact minimum, a nonop
 
 ## Lift the gap to 64 and all higher address spaces
 
-If any 32-row affine hyperplane is optimal, Hadamard's [cross-cost theorem](https://github.com/eliottcassidy2000/math/blob/94ea61d69056a21195ae0c7bdd45b4941b417a42/research/additive_seam_rigid_hyperplane_cross_cost.md) gives at least 224 overall. Otherwise all 126 affine hyperplanes cost at least 52, so the total B satisfies 31B≥126·52=6,552: each bad pair lies in exactly 31 hyperplanes. This gives ceiling 212 (also even). Averaging over the 64-point affine flats of any higher address space gives uniform bad-edge density at least 212/binom(64,2)=53/504. In particular the lower bound does not depend on polynomial degree.
+If any 32-row affine hyperplane is optimal, Hadamard's [cross-cost theorem](https://github.com/eliottcassidy2000/math/blob/94ea61d69056a21195ae0c7bdd45b4941b417a42/research/additive_seam_rigid_hyperplane_cross_cost.md) gives at least 224 overall. Otherwise all 126 affine hyperplanes cost at least 52, so the total B satisfies 31B≥126·52=6,552: each bad pair lies in exactly 31 hyperplanes. This gives ceiling 212 (also even). The following direction check excludes 212 as well.
+
+## Directional parity removes 212
+
+Use Hadamard's [Walsh inversion at the lower endpoint](https://github.com/eliottcassidy2000/math/blob/ed89f3a6407b30ffb6fd2eaceb2850b67fb73f5c/research/additive_seam_rigid_hyperplane_cross_cost.md#directional-parity-excludes-equality-at-204) with the new half budget. For a nonzero normal n let b(n)=104+ε_n be the errors inside either of its two hyperplanes combined, so ε_n≥0. If B=212, the sum of the ε_n is 31·212−63·104=20. For a nonzero address difference d put m_d for its error count. The Walsh transform of m is 2b(n)−B for n≠0 and B at zero, defining m_0=0. Hence
+`m_d = (B−104 + sum_(n≠0) ε_n (−1)^(n·d))/32`.
+For B=212, this lies between 88/32 and 128/32. Thus the directional counts are three or four. Their sum is 212, so exactly forty of the 63 counts are odd.
+
+But for each direction d the 32 address pairs partition the rows. Summing their bad bits modulo two gives the linear function (sum_x f(x))(d). It is odd in either zero or 32 directions, not forty. This excludes 212, proving at least 214. Restricting any higher-rank map to its 64-point affine flats and counting every pair equally now gives density at least 214/binom(64,2)=107/1008. No polynomial-degree assumption is needed.
 
 [Replay](replay.js) checks the discrete part-size and incidence arithmetic; the quadratic geometry and stability steps are as above.
