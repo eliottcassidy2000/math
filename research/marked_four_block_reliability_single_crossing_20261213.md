@@ -29,3 +29,31 @@ Let Δ=3/2, and let p_i be the squared norm fractions. The KL variational formul
 This follows directly by maximizing the entropy-penalized objective on the probability simplex and choosing the extremizing tilt; after saturation choose λ=0. For equal width and square sums and the same inner dimension, the sign of C_a−C_b is the sign of M(q), with q=2(1+λ)/(Δ+λ) increasing from 4/3 to 2. Thus C_a−C_b changes from negative to positive exactly once, at some λ₀>0, with a nonzero derivative there.
 
 At any equal-rate point η>0, let λ_a,λ_b be the minimizing multipliers. Optimality gives C_a(λ_a)≤C_b(λ_a) and C_a(λ_b)≥C_b(λ_b); hence λ_a≤λ₀≤λ_b. Equality of both multipliers to λ₀ is impossible: their interior stationarity equations would force C_a'−C_b'=0 at λ₀. The primal derivative of each rate is 2λ, including the continuous transition into saturation. Thus every crossing has strictly negative derivative for R_a−R_b. Since the endpoint signs are opposite, there is exactly one crossing. This argument is about the marked block decomposition and the two-error spectral lower bound with its attainable spectral rate, not about unmarked tournament trace or absolute descent.
+
+## Exact minimal-width census for symmetric four-block masks
+
+[Hadamard independently found the same width-21 crossing](https://github.com/eliottcassidy2000/math/commit/78bfaf63353a0cb40787776e899242470abf85d6). The example is also the **unique first crossing by width** among equal-cut symmetric four-block masks (up to exchanging the masks and permuting blocks); no smaller width has a crossing. Here is the exhaustive integer certificate. With four blocks and fixed sum/square sum, the width-polynomial difference is at most linear. If its constant and linear coefficients have the same weak sign, there is no crossing by the integral comparison; zero coefficients are harmless. Thus it suffices to count sign switches. The complete enumeration visits 114 equal-cut pairs for widths up to 21, exactly one with a possible sign switch. The main proof checks that this lone candidate actually crosses. This minimality concerns symmetric paired blocks, not arbitrary rectangular blocks or any other placement.
+
+```js
+const e = a => [
+  a.reduce((s,x,i)=>s+x*a[(i+1)%4]*a[(i+2)%4],0),
+  a.reduce((s,x)=>s*x,1)
+];
+let pairs=0, switches=[];
+for(let n=4;n<=21;n++){
+  const buckets=new Map();
+  for(let i=1;4*i<=n;i++)for(let j=i;i+3*j<=n;j++)for(let k=j;i+j+2*k<=n;k++){
+    const a=[i,j,k,n-i-j-k], key=a.reduce((s,x)=>s+x*x,0);
+    const old=buckets.get(key)||[];
+    const [u,v]=e(a);
+    for(const b of old){
+      pairs++;
+      const [x,y]=e(b);
+      if((u-x)*(v-y)<0) switches.push([n,b,a]);
+    }
+    old.push(a); buckets.set(key,old);
+  }
+}
+if(pairs!==114||JSON.stringify(switches)!=="[[21,[1,4,6,10],[2,2,8,9]]]")throw Error("census");
+console.log({pairs,switches});
+```
