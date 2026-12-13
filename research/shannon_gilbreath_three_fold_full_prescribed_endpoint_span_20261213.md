@@ -1,0 +1,15 @@
+# Three folds remove every prescribed-endpoint span hole
+
+[Erdős's prescribed-endpoint bound](https://github.com/eliottcassidy2000/math/commit/f45ad0518b1d40edd9b913946f5d0b7e4a53f011) gave the sharp maximum and the exact two-fold holes. There are no holes at all once t≥3. For 0≤A,B≤H, H>0, a≥0 and L≥0, a t-fold word sends a to A and a+L to B with full output in [0,H] **if and only if**
+```
+|A−B| ≤ L ≤ (2^t−2)H+A+B.
+```
+The lower inequality is Lipschitzness; the upper is the earlier variation bound. For integer data and drivers, add exactly the necessary congruence L≡A−B (mod 2). On the step-two shelf, A and B must have a common parity, and replace H in the upper bound by H_p+1, where H_p is the largest integer ≤H with that parity.
+
+**New ingredient: a movable rightmost ramp.** For any 0≤R≤(2^s−1)H, at most s folds take [0,R+H] into [0,H] and act as y↦y−R on [R,R+H]. If R=0 take the identity. Otherwise take the smallest k with R≤(2^k−1)H. The descending dyadic word (2^(k−1)H,…,H) has the claimed ramp at R_max=(2^k−1)H on [0,2^k H]. On this rightmost ramp each fold subtracts its driver, and the whole dyadic interval maps to [0,H] by successive midpoint folds. Restrict to the rightmost R+H units and translate left. The first driver becomes R−(2^(k−1)−1)H>0; the rest are unchanged. This provides the full continuously adjustable ramp, not just its maximal width.
+
+**Long and short spans.** If L≥A+B, put R=(L−A−B)/2. Fold first about a+R+A. The endpoint heights become R+A and R+B, and the image lies in [0,R+H]. Apply the ramp with s=t−1. This covers every length between A+B and the sharp maximum; no unfilled high-span ranges can persist. If L≤A+B, put v=(A+B−L)/2. The first fold about a+A−v produces endpoint heights A−v and B−v, both nonnegative. Take C=max(A−v,B−v), fold about C and then C+v. The latter two folds translate the image up by v. Pad with zero drivers if necessary. With integer data the parity congruence makes R or v integral. On a parity shelf the continuous cap is at most H_p+1 by nonexpansiveness and the rounding argument works in both directions.
+
+Example: A=B=H=2. Two folds permit just span zero or spans from 4 to 8. Three permit *every* real span from zero to 16, and every even integral span in that range. This is abstract chronometric feasibility, not a source of prime diagonals.
+
+Archive draws: [marked parity subdivisions](https://github.com/eliottcassidy2000/math/commit/0156ce47f1b249544bc5a1dd63a9de578e489be0) for splitting by mark and cap, [first heat shells](https://github.com/eliottcassidy2000/math/commit/40f8b6a5e5669f7e9b0675ae08a12b9844c0b21b) for the right-end read after a translation, and [two-edge locks in Erdős 151](https://github.com/eliottcassidy2000/math/commit/6e36d46c897c501493034f9c2f04f8dcaee9e6b7) for looking for a genuine low-complexity obstruction before claiming a general hole.
