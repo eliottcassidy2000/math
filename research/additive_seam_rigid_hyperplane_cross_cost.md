@@ -1,0 +1,13 @@
+# A single rigid half forces the additive seam repair cost across the join
+
+Suppose a binary additive seam on 2m addresses has one affine hyperplane H of m addresses whose error mask is exactly the eight-fiber pullback. Write r=m/8. The rows in the opposite hyperplane H' can be arbitrary (no degree bound). Then there are at least m²/8 bad cross-comparisons. This equals the cost of extending the three-bit pullback, so via the [unrestricted 32-row rigidity](https://github.com/eliottcassidy2000/math/blob/e86efc075bf0baf25fd99fe6b3d8b3d8bef7c111/05-knowledge/results/additive-seam-unrestricted-sharp-error-thirty-two-rows.md), **any 64-row construction beating 224 errors must be nonoptimal on every one of its 32-row affine hyperplanes**.
+
+Proof. Translate and put H at last coordinate zero; H' has last coordinate one. The difference of the restrictions of two covector rules with the same comparisons inside H is a common covector plus an alternating bilinear form on H. This follows by subtracting the value at zero, reading diagonal comparisons to zero, and then using symmetry to make each covector linear in its row address. Such a difference extends to an invisible correction on all 2m rows. We therefore assume the H-restricted covectors are exactly the standard three-bit rule L_y, with one additional free coordinate b(y), y∈H.
+
+Use that rule as the reference on H' too, ignoring last coordinate. Its cross-error pattern from row x∈H' is the indicator δ_a(y) of one r-point fiber in H, where a is the three-bit address of x. Because the last coordinate of every crossing direction is 1, the extra covector coordinate on H contributes exactly b(y). The arbitrary deviation of the single row x in H' contributes an affine linear function of y. Hence the least possible number of cross-errors from that row, given b, is
+```
+d_a = distance(b+δ_a, RM(1,H)),
+```
+ordinary Hamming distance from the affine linear truth tables on H.
+
+For a≠a', the function δ_a+δ_a' has weight 2r. Every nonzero affine word has weight at least m/2=4r; the triangle inequality therefore gives distance(δ_a+δ_a',RM(1,H))=2r. By adding nearest representatives this yields d_a+d_a'≥2r. Summing over all pairs gives Σ_a d_a≥8r. Each address a occurs r times in H', so cross error is at least 8r²=m²/8. Setting b=0 and keeping the reference attains it. For m=32, both halves require at least 48 errors by the unrestricted theorem. Thus any one optimal half forces 48+48+128=224 globally, even when the proposed construction has high Boolean degree.
