@@ -32,6 +32,14 @@ A and C have tip displacement (3,1) in (x,t). Subtract the unit-slope coordinate
 
 The reflection pair 25−x,36−x sends x=21 to ports (4,15), and x=24 to (1,12): the port separation 11 is invariant under the translation, with each port moving by −3. In the actual square-sum graphs, [the old N=15 path](https://github.com/eliottcassidy2000/math/commit/cdd1d59640afc802a0ba9ae0ab3351b04564ea4f) has end ports 8,9. N=16 attaches to 9 by sum 25; N=17 attaches to 8 by the same reflection. These two extensions keep every old path edge. N=23 has three unoriented paths; the closest to the unique N=17 path retains 11 of its 16 edges, so five old edges really must be replaced. The new vertex 23 itself has ports 2 and 13 (sums 25 and 36), but the number of replaced old edges is a *global* seam price, not a number supplied by its degree. This is an independent finite comparison of marked versus physical reuse, not a transfer of Hamiltonicity to prime gaps.
 
+## A finite obstruction to disjoint pins even after merging shared winners
+
+The modulo-six repair for the four marked cones is not a universal solution, even far from the slope boundary. In the same actual prime tape take the depth-two cones [58,60] and [60,62]. Their half-gap rows are (1,5,7) and (7,2,1), both capped by 7. Their apices are 2 and 4, and following the strictly larger parent gives **different** owners, top sites 59 and 60 respectively. Change only their common top entry 60 from 7 to 1. Both completions retain every mod-six color; the apex becomes zero in either. The offset sets of the altered cones are {0,2,12,14} and {0,2,6,8}; modulo three both omit one, modulo two they omit one, and larger primes cannot be covered by four offsets. Thus each cone necessarily pins site 60. They cannot choose disjoint private pins, even if sharing within a single owner is allowed.
+
+This obstruction has an *exact repair* in the read model: publish a single extra bit at site 60, distinguishing 1 from 7 (equivalently its bit of weight 2). Conditioned on the cap and residue those are the only options; revealing the bit removes the only shared top address from the private menus. The remaining sites for the two cones are disjoint, so enough private pins are then available. The common-bit cost for this pair is exactly one. Thus the meaningful infinite object is not just the colored owner forest: it also has a set of promoted public seam bits. With the public bits chosen, the compactness/Hall test applies to the residual exact-pin menus. This is a new constraint even away from the outer boundary; it does not give a uniform bound on promoted bits or prove global prime confinement.
+
+To replay, the half-gap generator below gives `g.slice(58,63)=[1,5,7,2,1]`; apply `apex` to its two original and two changed length-three slices.
+
 ## Exact replay (JavaScript)
 
 ```js
