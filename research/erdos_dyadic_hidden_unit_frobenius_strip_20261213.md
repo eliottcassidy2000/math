@@ -42,7 +42,7 @@ I compared arbitrary pairs in the family at widths ten and eleven: all orientati
 | 10 | 4008, 2280 | 6, 9 | 0 |
 | 11 | 6656, 4952 | 14, 16 | 0 |
 
-This rules out this family on both sides, not arbitrary tournaments on either side. The known unrestricted interval remains **[10,12]**.
+This rules out this family on both sides, not arbitrary tournaments on either side. The initial unrestricted interval was **[10,12]**. The [subsequent ten-vertex witness](https://github.com/eliottcassidy2000/math/commit/16c3db482095eba326f190293f038f718cf301b0) settles the exact minimum.
 
 ## Replay (Node.js)
 
