@@ -28,3 +28,15 @@ D_n ≤ 2^(-n) + max_i R_i(n)/(2^m_i(n)−1).
 A path with finitely many atoms has R_i(n)=0 eventually. For every other path, m_i(n)→∞, so the upper and lower bounds have ratio tending to one. If f_i is rational and its chosen expansion has infinitely many ones, eventual periodicity gives a positive linear rate of growth of m_i(n), proving the exponential convergence assertion.
 
 For two paths, assigning one any binary expansion automatically sends the unused atoms to its complement. This includes dyadic ratios where the exact finite geometric partition is impossible by the [finite resonance criterion](https://github.com/eliottcassidy2000/math/commit/9455a1399d6d1fdcbb532d51d796da3405ecebe3). For k equal paths the known exact shared-mark rule gives L=2^(k−1)/k; e.g. three equal paths have L=4/3. The finite resonance, asymptotic resonance, and incompatible cases are therefore distinct. This is an observation-design theorem for the independent-path model, not a claim of access to arbitrary priced prime marks.
+
+## Exact limit even for incompatible path prices
+
+An equivalent infinite variational formula is
+```
+L = min over marked infinite lists sup_j [2^j sum_(l>j) w_l],
+```
+where the list is nonincreasing, sums to 1, has the prescribed path totals, and every w_j is at most its entire later tail. In any such list the quantities inside the supremum are nondecreasing by that last inequality.
+
+For the lower direction use diagonal compactness on both prices and path labels of finite optimal descending lists: the tail bound S_(j+1)≤2^(−j) 2^nD_n gives uniform tightness, so all path totals and the limiting inequalities survive, and the limit list has supremum ≤L. Conversely truncate a candidate after n terms. Its deficits are at most its removed total T_n. Fill each path's removed mass R_i≤T_n only into that path's existing marks, geometrically as above. Paths with finitely many positive entries have residual zero from some n; all others have indefinitely many positions. This gives D_n≤T_n(1+o(1)) and hence L≤sup_j 2^j T_j for every candidate. This also proves attainment of the minimum, not only an infimum.
+
+For example the largest piece cannot exceed the largest old path fraction, so L≥2(1−max_i f_i); this is a quick strictly positive normalized gap when the first binary atom has no possible path.
