@@ -65,3 +65,15 @@ This gives an exact finite test using only topological events, from the first sh
 
 ### Finite replay
 For every tiling at orders 3 through 7, group by the ordered pair of birth histories and compare the total and reflection-fixed multiplicities against the scan above. The counts of history pairs were 2, 8, 56, 394, 2684, with maximal fiber sizes 1, 1, 2, 16, 256. Every grouped multiplicity agreed on both reads.
+
+## Mean query cost of the forward read
+
+Euler's buffered rule queries a chord of span \(s\) if, at the start of that shell, any cut it crosses is still missing a color. For uniform complementary lines its expected query count is \(C n+O(1)\), where \(C=2.093453046186275\ldots\). This is the cost of this specific query rule, not a claim of optimality over all algorithms.
+
+For an interior chord, translate its cuts to \(1,\ldots,s\) on the infinite marked spine. Let \(W_c\) be the set of chords of spans \(2,\ldots,s-1\) which cross cut \(c\). The queried event is the union of events that \(W_c\) is monochromatic. At \(s=2\), the probability \(p_2=1\). Otherwise inclusion–exclusion gives
+$$
+p_s=\sum_{\emptyset\ne J\subseteq [s]}(-1)^{|J|+1}2^{\,k(J)-|\bigcup_{c\in J}W_c|},
+$$
+where \(k(J)\) counts components of the hypergraph of the selected sets on their union. All bits in each component must share a color, with independent choices on different components. At span three, four successive span-two bits must alternate to avoid a query, hence \(p_3=7/8\). The next probabilities are \(p_4=205/1024\), \(p_5\approx0.01755046844482422\), \(p_6\approx0.00069415359757841\).
+
+For each shell, only \(O(s)\) chord positions are affected by the ends. Every cut has at least one available chord of each smaller permitted span, so the probability that any given boundary chord is queried is at most \(\min(1,s2^{3-s})\). The same bound applies in the bulk. Consequently the total endpoint discrepancy is bounded by the convergent sum of \(O(s)\min(1,s2^{3-s})\). Changing the number of span-\(s\) chords from \(n-s\) to \(n\) also costs a bounded total error. This proves \(C=\sum_{s\ge2}p_s\); using labelled tilings instead of unoriented lines does not change the average because the query rule is invariant under bit complement. In the infinite-spine formula \(|W_c|=\binom{s}{2}-1\), giving the much faster tail bound \(p_s\le s\,2^{2-\binom{s}{2}}\). Evaluating the hypergraph terms through span 10 leaves a tail less than \(1.3\cdot10^{-15}\).
