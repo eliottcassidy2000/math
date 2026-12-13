@@ -64,3 +64,65 @@ word obtained by opening it and no others is
 Its index 9 is 1 and its depth-44 entry is 2.
 The syndrome calculation describes allowed changes to this
 boxed integer tape, not realizability from edited primes.
+
+## Exact three-pin certificates even with the entire parity tape released
+
+Change the experiment: keep each *numerical* upper cap at the
+earlier 45-site cut, but let every entry range through every
+integer from zero to that cap, with no fixed parity. Choose
+some of the four available cap-one sites (1,3,4,9) to pin to
+literal 1. Then the inclusion-minimal sets of pins that make
+the apex binary are exactly
+
+    {1,3,4}   and   {1,3,9}.
+
+In particular no pair of these four marks suffices in this
+model, even the pair shared by both good triples. This is
+different from the single-pin test, which allows all other
+magnitudes through 3 and charges parity changes.
+
+### Exact finite certificate for the pin sets
+
+The caps U at this cut are
+
+    0,1,0,1,1,0,0,0,0,1,2,2,2,3,2,2,2,3,2,2,2,3,2,2,3,3,2,2,3,3,3,3,3,2,2,2,3,2,2,3,3,2,2,3,2.
+
+The first ten parities are thereby fixed once the values of
+the four cap-one sites are specified. For a prefix assignment
+use the mask in the order (1,3,4,9) with 1 least significant.
+The following table gives one feasible hot band length, or
+a dash for no hot completion:
+
+    mask:     0  1 2  3  4  5 6 7  8  9 10 11 12 13 14 15
+    length:  12 10 8 14  8 10 7 – 14 14 14  – 14  7 14  –
+
+Here is a small exact linear-system certificate to reproduce
+the table without enumerating unrestricted magnitudes. Compute
+the first ten Newton parity coefficients c_k=Δ^k(p)_0.
+For each proposed band length a require c_(a−1)=1 and c_k=0
+for k≥a. Invert p_i=Σ_(k⊆i)c_k over F₂. At a≥11 enumerate the
+at most n−a+1 candidate starts j⊆(n−a). Reject a window if it
+contains a fixed literal 1, and require p_i=0 at every
+cap-two site inside it: an odd cap-two site cannot be extreme.
+These are linear equations on c_10,…,c_(a−2). Gaussian
+elimination checks feasibility. In this box every such window
+ends in the free suffix, and any surviving windows have
+different last free sites. Their monomials cannot cancel
+after pinning the early constants. Thus feasibility of a
+surviving window is sufficient as well as necessary.
+
+For a≤10 the prefix fixes the entire candidate parity word;
+fold the pins into the interval products and XOR equal
+projected products. A known 0 contributes z=1, a known 1
+or odd cap-two site contributes z=0, and every other suffix
+site can choose z freely. Include the all-zero parity word
+under a=1 when compatible. This gives the same exact table.
+Each positive row was checked with a concrete cap-bounded
+integer word by ordinary differences; each negative row
+has no feasible high polynomial by the linear test.
+
+Requiring a pin set permits every prefix mask containing it.
+The three negative masks are precisely 7, 11 and 15, so
+the two triples and no smaller sets are sufficient. This is
+a local robust certificate under numeric caps, not an
+all-depth prime-gap proof.
