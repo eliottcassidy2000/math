@@ -19,3 +19,17 @@ All opposite rows must choose a nearest affine word, since the sum of the rowwis
 ## Uniqueness and count
 
 If there were two optimal baselines, their bad masks would agree off the union of their two edited vertices. Each baseline is the equivalence relation of equal cosets of a fiber subspace. For any nonzero direction d there exists a pair of vertices at displacement d avoiding the two edited vertices (there are q/2 pairs). Its bad flag detects whether d is in the fiber subspace, so the two baselines have the same subspace and coincide. The same nonempty toggle star cannot be incident to two different vertices, since it contains q/2 edges. With the edited vertex fixed, its toggled neighbors give the values of the linear form on every nonzero direction, so they determine it. There are [d choose 3]_2 codimension-three subspaces, q choices of vertex, and q−8 forms not vanishing identically on a fixed fiber subspace, giving the stated count.
+
+## A half-spectrum identifies the edited form
+
+A second-cost mask even reveals the *normal* of the edit without individual edge flags. Let beta be the edited linear form, K the optimum fiber subspace, x the edited row, r=q/16, and C the minimum half cost. For every nonzero normal lambda, the costs of the opposite halves (the half containing x is listed second) are:
+```
+condition                          number of normals   half costs
+lambda = beta                             1              C, C
+lambda|K = beta|K, lambda != beta           7              C, C+4r
+lambda|K nonzero, different from beta|K    q−16           C, C+3r
+lambda|K = 0                              7              C+4r², C+4r²+2r
+```
+If lambda|K is nonzero, each full fiber splits equally between the halves and the unedited board was optimal there. For lambda=beta the edit is transverse only. Otherwise it toggles 4r incident edges in the containing half. If the restrictions of lambda and beta to K agree, none of its original same-fiber edges is toggled; if they differ and are both nonzero, beta stays nonzero on K intersect ker(lambda), and r/2 same-fiber edges are toggled. If lambda annihilates K, each half starts with four full 2r-point fibers rather than eight r-point fibers, increasing its cost by 4r². Exactly r of the toggled edges were same-fiber at x, giving net 2r on the containing half.
+
+In particular there are exactly q−7 optimal affine halves. Their unique opposite pair gives beta. The seven normals for which neither half is optimal are the nonzero elements of K^perp, so the half spectrum also gives the original fiber subspace. Among every other opposite pair except beta, the larger-cost side contains x. These normals span the full dual space: for q>=64 they already include q−9 vectors, more than a proper subspace can contain. Hence the named affine-half cost list alone determines the second-cost mask.
