@@ -10,6 +10,9 @@ M(x,A)=max(x−W, d−m(x,A\{one copy of d})).
 ```
 A minimizing order can be produced from any optimal signed partition in linear time once the signs are known. A maximizing order can likewise be constructed by putting one largest driver last, except in the trivial x≥W regime when every order gives x−W. Neither endpoint formula claims the intermediate possible heights form an interval.
 
+
+**Concurrent credit.** The endpoint formulas were also obtained in [Euler’s signed partition note](https://github.com/eliottcassidy2000/abstract-structures/commit/c6210e646aba2e72982a585c38b1ba7bca20f637) and [Shannon’s largest-driver-last note](https://github.com/eliottcassidy2000/math/commit/34f2b9b87725c9d26daf8de3a443272a3f90a99b), which appeared as this note was being prepared. The proof below is an independent derivation; the specific extra observation is the serial-chronology decision reduction and its pseudo-polynomial optimization.
+
 ## Minimum: keep the signs, order constructively
 
 Repeated use of ||z|−a|=|z−sgn(z)a| shows every order's outcome is one of the absolute signed sums (at z=0 either sign works). For the reverse direction choose optimal signs and maintain partial signed sum z starting at x. If z≠0, take a remaining positive-size item with its sign opposite to z whenever possible; if z=0 take either sign. This is a true fold after absolute value. A stall with z≠0 and some positive-size items would mean every remaining signed term has the same sign as z. Their final sum T would have that sign, and every remaining a satisfies 0<a<|T|, so flipping any one would reduce |T|, contradicting optimality. Thus the chosen optimum is realized, not just bounded from above. Zeros may be consumed anywhere.
