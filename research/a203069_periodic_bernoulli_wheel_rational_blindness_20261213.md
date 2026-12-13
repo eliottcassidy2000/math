@@ -1,0 +1,29 @@
+# A203069 control: rational blind-spot densities on a Bernoulli wheel
+
+The connected prime-gap tables give fixed-order corrections for the actual primes. Here they give a different conclusion on a controlled input: a **convergent** expansion and a rational density. This does not assume a prime-tuple asymptotic or claim that the control models the primes.
+
+For every odd sum coprime to $105=3\cdot5\cdot7$, independently give it a blocking bit with probability $p$. All other sufficiently large odd sums are forced admissible. Use the certified short initial prefix and keep already-tested bits consistent; future eligible bits are fresh. Record $D_H(p)$, the limiting density of missed blockers, and $D_U(p)$, the limiting density of all never-queried odd sums; normalize by the number of **odd sites**, not the number of eligible sites.
+
+**Result.** Both limiting densities exist almost surely and in mean for $0\le p<1$, are rational functions of $p$ there, and have absolutely convergent connected-pattern series for complex $|p|<1/48$. Their first terms are
+$
+\begin{aligned}
+D_H(p)&=\frac{2}{7}p^2-\frac{32}{105}p^3+O(p^4),\\
+D_U(p)&=\frac{16}{35}p-\frac{3}{7}p^2+\frac{36}{105}p^3+O(p^4).
+\end{aligned}
+$
+
+## Why the finite window gives rationality
+
+The [width-eight certificate](https://github.com/eliottcassidy2000/math/commit/d8dd131d0782519de8222ce4be5daaf051701f2d) works for arbitrary consistent eligible blocking bits, not just the actual primes. Before step $n$ it stores the occupancy of $[n-8,n+8]$, the previous displacement, and the relevant odd sums in $[2n-17,2n+15]$. Presample the bits within this window, additionally retaining one tested/unseen flag per odd site. At a step, apply the ordinary deterministic greedy rule, mark every sum tested, then retire the one site leaving the window and admit the next one. A never-queried retired site is counted immediately (also in the blocker statistic if its bit is one), since the window's lower edge increases. The sole fresh random choice has weights $p,1-p$ at an eligible site and a constant zero at any other. The wheel phase repeats every 105 steps, so sampling once per phase period gives a single finite stochastic matrix with polynomial entries and bounded polynomial expected rewards.
+
+There is a word of a fixed number of consecutive all-zero admissions that sends every reachable state at one common wheel phase to the same state. First flush the old input window, then use the certificate's eight clean steps to fill the natural prefix and another clean step to synchronize the last output. Continue long enough to retire every old tested flag; the newly open flags coincide because the natural walk and the entering zero bits now coincide. Padding to a multiple of 105 does not break synchronization. The word has positive probability for every $p<1$; trials on successive disjoint blocks give a geometric coupling tail. Thus the phase-period chain has one recurrent class and a unique stationary law. Its stationary vector is obtained by solving a finite linear system with polynomial coefficients and a normalization; Cramer's rule gives rational functions. Bounded rewards and the recurrent-class ergodic theorem give almost-sure and mean densities, with the finite prefix contributing zero. This argument does not need to decide what happens at deterministic $p=1$.
+
+## Convergence of the connected expansion
+
+The [all-cluster separation at gap 50](https://github.com/eliottcassidy2000/math/blob/5febafc5a010240de6a3d4eb18ab433a97d77b70/05-knowledge/results/a203069-fifth-order-prime-query-and-48-cutoff.md) applies to wheel-compatible sets, with no cap on cluster size. Thus either reward from a finite set of blockers is additive across such gaps. For its Boolean Möbius coefficients, only sets connected by successive gaps at most 48 can be nonzero. On the lattice of odd sites that allows 24 forward gap choices. If $A$ is a connected $k$-site set, every subset's finite reward is bounded by $24k+O(1)$: the width/reset argument puts all affected sums between the first blocker and a constant distance beyond the last, and the blocker reward also has the elementary bound $k$. Hence $|\Delta(A)|\le 2^k(24k+O(1))$. Per anchored odd site there are at most $24^{k-1}$ connected sets, giving absolute convergence for $|p|<1/48$.
+
+For a finite window the expectation of the Möbius expansion is exact: the contribution of $A$ is $\Delta(A)p^{|A|}$ if all its sites are eligible, zero otherwise. At each fixed order the per-site limit is its 105-phase average; the boundary error divided by the window size tends to zero. The uniform geometric majorant just proved permits the limit through the sum. For real $p<1/48$ this is the stationary density above: the finite and infinite feeds agree before the right edge of the observation window up to a bounded number of retiring sites by the width bound. This also gives the analytic expansion near zero; it is an all-order control on the independent wheel, not an interchange of asymptotic expansions for actual primes.
+
+## First coefficients by CRT
+
+For a fixed pattern of offsets $A$ in actual odd-sum units, the fraction of its eligible shifts is $\prod_{\ell\in\{3,5,7\}}(\ell-|A\bmod\ell|)/105$. Apply this to the [connected coefficient lists](https://github.com/eliottcassidy2000/math/blob/5febafc5a010240de6a3d4eb18ab433a97d77b70/05-knowledge/results/a203069-fifth-order-prime-query-and-48-cutoff.md#replay): a single blocker gives $(0,1)$ with 48 shifts; gaps 4 and 6 give $(0,-1)$ and $(1,-1)$ with 15 and 30 shifts. For gaps $(2,4),(4,2),(6,4),(6,6)$, the shift counts are $8,8,12,16$ and the two-coordinate coefficients are $(-1,0),(-1,1),(0,1),(-1,1)$. This supplies the displayed terms. In particular a typical missed site in the dilute control is not a blocker: the first blocker contribution is quadratic, whereas the first missed-sum contribution is linear.
