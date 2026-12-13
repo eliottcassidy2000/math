@@ -39,7 +39,7 @@ Checked the CRT layout, literal erasure and all admissible settings on 2688 assi
 ```js
 function makeBank(n,C) {
  const prime=p=>p>1&&Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).every(d=>p%d);
- const M=[];for(let p=17;M.length<C.length;p++)if(prime(p))M.push(p);
+ const M=[];for(let p=Math.max(17,4*Math.max(...C.map(c=>c.length))+1);M.length<C.length;p++)if(prime(p))M.push(p);
  const c=Math.max(...M.map((p,j)=>p-C[j].length)), K=c+5*n;
  const P=Array.from({length:K-2},(_,i)=>i+3).filter(prime);
  const residue=(x,p)=>(x%p+p)%p;
@@ -74,3 +74,7 @@ function makeBank(n,C) {
  return {P,M,K,offsets:bits=>blocks.flatMap((b,i)=>[b[0],b[1],b[2+(bits>>i&1)],b[4],b[5]]).concat(B)};
 }
 ```
+
+## Alternating games with no surviving integer state
+
+For each fixed k, give the two players alternating blocks of switch bits and let the first player win on admissibility or on inadmissibility, with that polarity specified in the instance. The k-round game starting existentially is Σ_k^P-complete. Membership is evaluation of the quantified polynomial-time residue predicate. For hardness take any k-alternating polynomial-time verifier. If the last block is existential, Tseitin-encode its acceptance by a CNF and append the auxiliary bits to that last block; some auxiliary completion satisfies the CNF iff it accepts. Compile that CNF and use admissibility as the payoff. If the last block is universal, Tseitin-encode rejection instead and append the auxiliary bits to the last universal block; every auxiliary completion fails the CNF iff the verifier accepts. Use inadmissibility as the payoff. The whole first difference row is again independent of all choices. This realizes each level without assuming or proving that the levels are distinct.
