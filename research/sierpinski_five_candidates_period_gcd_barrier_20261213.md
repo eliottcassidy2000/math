@@ -1,6 +1,6 @@
 # A ten-million-period obstruction for the five coefficients below 78,557
 
-**Finite exact result:** none of 21,181, 22,699, 24,737, 55,459, 67,607 has a finite prime covering certificate with period at most 10,000,000. These are the five coefficients tracked by [PrimeGrid's Seventeen or Bust search](https://www.primegrid.com/forum_thread.php?id=10696). This does not rule them out as Sierpiński numbers: higher-period covers and compositeness without any finite cover remain possible. Nor does it exhibit a new prime of the form k·2ⁿ+1.
+**Finite exact result:** none of 21,181, 22,699, 24,737, 55,459, 67,607 has a finite prime covering certificate with period at most 10,000,000. The signed-input extension below strengthens the cutoff individually, beyond 4.96×10²¹ for 21,181. These are the five coefficients tracked by [PrimeGrid's Seventeen or Bust search](https://www.primegrid.com/forum_thread.php?id=10696). This does not rule them out as Sierpiński numbers: higher-period covers and compositeness without any finite cover remain possible. Nor does it exhibit a new prime of the form k·2ⁿ+1.
 
 For comparison, Selfridge's 78,557 has the [seven-prime certificate](https://www.cs.uwyo.edu/~ruben/static/pdf/sierpinski.pdf) of period 36. The six modulus/residue pairs for 3,5,7,13,19,37 are (2,0),(4,1),(3,1),(12,11),(18,15),(36,27); for 73 it is (9,3). Every class modulo 36 falls in one of these and the factor is proper for all n≥1. This proves that 78,557 is a Sierpiński number, not that it is the least.
 
@@ -82,4 +82,62 @@ for(let n=0,a=1n;n<36;n++,a*=2n)
  if(![3n,5n,7n,13n,19n,37n,73n].some(p=>(78557n*a+1n)%p===0n))
   throw Error('Selfridge cover');
 console.log(rows);
+```
+
+## Stronger signed-input extension
+
+The [concurrent signed certificates](https://github.com/eliottcassidy2000/math/blob/2ee8db5170d084cfca1331b311eed027f2cc505d/research/littlewood_sierpinski_signed_cover_period_obstructions_20261213.md) give much larger initial constraints. A negative index −j is tested by factoring k+2^j, because k·2^(−j)+1 is congruent to (k+2^j) by multiplication by a power of two modulo any odd covering prime. Use the exact 2-orders from that replay, then interleave these OR-lists with the early positive forms. The same gcd stage can now exclude **all periods up through 10,000 times each signed lower bound**, inclusive:
+
+| k | Periods at or below this bound all excluded | Distinct periods checked after the LCM filter |
+|---:|---:|---:|
+|21,181|4,968,918,023,427,481,200,000|11,229|
+|22,699|120,836,811,600,000|11,988|
+|24,737|147,631,975,200,000|20,259|
+|55,459|8,197,498,930,231,800,000|16,704|
+|67,607|14,851,200,000|11,116|
+
+This is still a period barrier, not evidence of an actual cover above the bound. The search does not loop over all integers up to the bound: it merges the ascending multiple sequences of the surviving LCMs. For 21,181 every period left over after those constraints is rejected by the term at exponent 68; for 24,737 the analogous exponent is 103.
+
+### Replay extension
+
+Append this to the first block. The compact input lists are the order lists from the linked signed replay (including its independent prime-count rows as extra constraints). For independent reconstruction, run that replay and output `data.slice(0,5).map(([k,lo,J,C,F])=>({k,lo:String(lo),s:Object.entries(F).map(([j,ps])=>[+j,[...new Set(ps)].map(p=>String(order(p)))])}))` using JSON.stringify.
+
+```js
+const signed = [{"k":21181,"lo":"496891802342748120","s":[[12,["3","940","2634"]],[20,["1932","53468"]],[28,["12","211030","345419"]],[32,["8","11","601","32251760"]],[38,["4","1164437789396172"]],[44,["11","88","262476","4107892"]],[47,["2","36","12917507","129937523"]],[-52,["1219315","230846796"]],[-40,["8","162","96","12612"]],[-28,["268456636"]],[-4,["10","20","23"]]]},{"k":22699,"lo":"12083681160","s":[[10,["8","11","29723"]],[22,["18","23","215","61948"]],[28,["4","6796","17931508"]],[30,["12","172","798","7716"]],[38,["3","36","3538","72209025"]],[39,["2","428","11110","683670"]],[46,["10","29","1212","5506","3164","14740"]],[-62,["8","58","2895","396986042255"]],[-50,["18","7407236229377"]],[-26,["67131562"]],[-2,["9","155"]]]},{"k":24737,"lo":"14763197520","s":[[7,["906","3490"]],[15,["3","5","1867700"]],[31,["251","6344","4161515"]],[41,["4","23","23147760967059"]],[43,["8","1583","824178","4903636"]],[46,["2","114923","420741629751"]],[47,["12","267801788418903748"]],[-41,["10","37","2063","72406"]],[-17,["77904"]]]},{"k":55459,"lo":"819749893023180","s":[[10,["180","210","743"]],[18,["12","99","216143"]],[22,["10","708","575","3239"]],[34,["36","5150153324732"]],[38,["3","1088889560086235"]],[40,["4","23840","27274","781492"]],[45,["2","28","21835018","514107"]],[46,["23","6492","26111","20408746"]],[-62,["178","37","57765939554919"]],[-50,["63849","2204219530"]],[-26,["14","262","744"]],[-14,["71842"]]]},{"k":67607,"lo":"1485120","s":[[3,["5","9","119"]],[11,["18","28","41881"]],[27,["99008","381872"]],[35,["10","3688","9543046482"]],[41,["4","3241","21522","35519436"]],[46,["2","466","649380","249009028"]],[-53,["12","460","221700","1355842"]],[-37,["5","2216758404"]],[-29,["12","11","106","1290"]],[-21,["36","20","1426"]],[-13,["76","30"]],[-9,["8","2003"]]]}];
+
+function combine(base,multiple){
+const P=audit(base.map(o=>o.k),35,10n**35n,true);
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
+function pw(e,m){let a=2n,s=1n;for(;e;e>>=1n,a=a*a%m)if(e&1n)s=s*a%m;return s;}
+return base.map((o,index)=>{
+ const R=[...o.s,...P[index].rows.map((row,n)=>[n,row.map(x=>x[1])])];
+ let S=[1n];
+ const lim=BigInt(o.lo)*BigInt(multiple);
+ for(const [,ds] of R){
+  const G=[...new Set(S.flatMap(s=>ds.map(x=>{const d=BigInt(x);return s/gcd(s,d)*d;})).filter(x=>x<=lim))].sort((a,b)=>a<b?-1:a>b?1:0);S=[];
+  for(const x of G)if(!S.some(y=>x%y===0n))S.push(x);
+ }
+ const forms=Array.from({length:190},(_,i)=>(BigInt(o.k)<<BigInt(i+36))+1n), ids=Array.from({length:forms.length},(_,i)=>i);
+ const cur=S.slice();let tested=0,g0=S[0],first=null, hist={};
+ while(true){
+  let i=-1;
+  for(let j=0;j<cur.length;j++)if(cur[j]<=lim&&(i<0||cur[j]<cur[i]))i=j;
+  if(i<0)break;
+  const x=cur[i];
+  for(let j=i;j<cur.length;j++)if(cur[j]===x) cur[j]+=S[j];
+  tested++;let z=-1;
+  for(let j=0;j<ids.length;j++)if(gcd(pw(x,forms[ids[j]])-1n,forms[ids[j]])===1n){z=j;break;}
+  if(z<0){first=x;break;}
+  const e=ids[z];hist[e+36]=(hist[e+36]||0)+1;ids.splice(z,1);ids.unshift(e);
+ }
+ return {k:o.k,g0:g0?.toString(),lim:lim.toString(),first:first?.toString(),tested,hist};
+});
+}
+
+const upgraded=combine(signed,10000);
+const total=[11229,11988,20259,16704,11116];
+for(let i=0;i<upgraded.length;i++)
+ if(upgraded[i].first!==undefined||upgraded[i].tested!==total[i])
+  throw Error('upgraded census');
+console.log(upgraded);
 ```
