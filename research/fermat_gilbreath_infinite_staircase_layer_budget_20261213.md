@@ -1,0 +1,15 @@
+# An infinite layer budget from two distinct slopes
+
+This is the infinite counterpart of the [exact finite layer solver](https://github.com/eliottcassidy2000/math/commit/f7c1ac9bc2575b73385b7248b59b8a604335adb4). Write β=1+c and γ=1+1/s, with 1<β<γ. A required interval starting at a has right endpoint at most floor(βa). A legal full-input tile [L,R] satisfies R≤γL, or R<γL for strict boundary avoidance. Disjointness applies inside each of k different layers.
+
+**Sufficiency.** If β^k<γ^(k−1), all requirements at sufficiently large a admit a k-layer strict cover. Choose a real r with
+```
+β^(1/(k−1)) < r < γ/β.
+```
+Take increasing block starts a_j=floor(r^j) from some large index onward and put all requirements starting in [a_j,a_(j+1)−1] inside [a_j,floor(β(a_(j+1)−1))]. Its right-to-left ratio tends to βr<γ, so it avoids the outer boundary. Its end is strictly before a_(j+k), since βr<r^k. Send tile j to layer j mod k. This covers arbitrary requirements satisfying the inner bound, no statistical hypothesis needed. Supplying a finite initial cover is separate.
+
+**Worst-case necessity.** There is a natural maximal family: require [a,floor(βa)] at every sufficiently large integer a. If k layers cover this family even under the weak outer rule, then β^k≤γ^(k−1). To see this, first reduce β slightly to any β' in (1,β). For sufficiently large integer a, a tile containing the original required interval also contains [y,β'y] for every real y∈[a,a+1). This follows from L≤a≤y and R≥floor(βa)≥β'(a+1). Thus in logarithmic coordinates the same tiles must cover a full tail of possible left endpoints. A tile whose log length is ℓ=log(R/L)≤log γ covers at most ℓ−log β' of these log-left positions if it is long enough to cover any. That is at most (1−log β'/log γ)ℓ. On any long log range of length T, sum only tiles serving some required left point in that range. Such tiles lie inside the range enlarged by at most log γ on both sides. In one layer their log intervals are disjoint, so the sum of ℓ across k layers is at most k(T+2 log γ). Consequently 1≤k(1−log β'/log γ) as T→∞. Sending β'↑β gives the claim.
+
+Away from the equality threshold this gives the sharp integer budget ceil(log γ/log(γ/β)) for the worst-case tail. The equality case for discrete strict roofs is not asserted. When the real height-depth roof is o(a), choose arbitrarily small c: **two layers suffice eventually** for any fixed positive outer slope. In the [existing random-gap theorem](https://github.com/eliottcassidy2000/math/commit/49178e3e0d8139937243e5712d06fa1e4a890d6c), the O(log² a) roof therefore yields a two-layer tail almost surely, apart from the finite exceptional region. For actual prime gaps, the desired smaller inner roof has not been proved. A single non-overlapping layer already fails in finite prefixes, with no contradiction to a two-layer tail.
+
+The point of the infinite construction is to price the margin between the slopes rather than count colored pixels. Its lower bound is a model family of required intervals, not a claim about the distribution of prime gaps.
