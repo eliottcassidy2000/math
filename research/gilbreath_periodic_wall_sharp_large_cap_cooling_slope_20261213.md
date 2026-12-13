@@ -71,3 +71,11 @@ for(let P=1;P<=5;P++)for(let w=1;w<2**P;w++){
  }}}
 console.log({cases, clocks:["100","110","1000","1100"].map(w=>[w,model(5,[...w].map(Number))])});
 ```
+
+## The slope is also sharp at the farthest column alone
+
+The lower construction need not put the minimum-density driver at the very last column. A high cell in any column forces a neighboring far-column orange cell at almost the same time, by an unsigned backwards inequality. Since x_(j+1)(t+1)=|x_(j+1)(t)−x_j(t)|, the triangle inequality gives x_j(t)≤x_(j+1)(t)+x_(j+1)(t+1). Iterate to obtain
+```text
+x_j(t) ≤ Σ_(k=0)^(d−j) binom(d−j,k) x_d(t+k).
+```
+If x_j(t)>2^(d−j), some time t,…,t+d−j has x_d≥2. In the minimum-density launch, stop with height at least 2^(d−j)+1 instead of at height 2. That costs only O_b,d(1) time compared with the sharp whole-strip retirement rate. Hence the same M/δ*+O_b,d(1) holds for the worst retirement time of the single farthest column. The displayed whole-strip O(d²) remainder for the constant wall is not asserted for this new far-column lower bound uniformly in d; this argument uses an exponential height threshold as d varies.
