@@ -11,7 +11,7 @@ This answers the degree question in [Fermat's normalized contraction test](https
 
 Thus iterating the actual marked tournament product does **not** retain a uniform shared-degree bound as n grows. Taking a trace removes exactly one top layer for odd powers over Z, not a uniform number of layers. Ordinary multiplication still sums rather than averages, so this result does not assign a precision loss to that sum, assert tightness for a normalized functional on these particular entries, or give a global descent.
 
-The replay checks all Boolean boards to order 6, obtains coefficients by successive differences, and verifies the indicated integral degrees.
+The replay checks all 32,768 Boolean boards at order 6, obtains coefficients by successive differences, and verifies the indicated integral degrees.
 
 ```js
 const n=6, edges=[];
