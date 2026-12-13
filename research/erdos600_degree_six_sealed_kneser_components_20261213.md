@@ -45,3 +45,9 @@ if(M.reduce((s,m)=>s+count(m),0)!==92)throw Error("edge gain");
 for(let i=0;i<15;i++)for(let j=i+1;j<15;j++)
  if(M[i]>>j&1 && ![1,2].includes(count(M[i]&M[j])))throw Error("trade cap");
 ```
+
+## Addendum: a clean radius-two ball needs only an edge of the exception set
+
+Let $X$ cover the missing pairs of old codegree one or two. If $B_2(v)$ avoids $X$ and the root and its immediate neighbors have degree six, the proof through the doubled parity cells uses only pairs inside $B_2(v)$. Thus the **induced** ball is $KG(6,2)$ regardless of the ambient degrees of the eight outer vertices. Every edge from the ball to its outside ends in $X$: a nonexceptional endpoint $t$ would give the same codegree-one-or-two contradiction with one of the root neighbors. This complements the concurrent [degree-six distance-three barrier](https://github.com/eliottcassidy2000/math/commit/07a6da58b129946a5a14dde4a76b2a947ba96afc), which assumes a low-degree radius-two ball and proves a complementary closure statement.
+
+There is an additional edge-budget restriction. The unique triangle of any cross edge $ut$ ($u$ in the ball, $t$ outside) cannot have its third vertex in the ball, since the corresponding ball edge already has its page in the induced Kneser graph. Its third vertex $t'$ is another outside neighbor of $u$, hence $t'\in X$. So each attachment triangle consumes a distinct edge $tt'$ in $G[X]$, and contributes exactly two cross edges. Distinct disjoint clean balls cannot charge the same exceptional edge. For such a family, at most $|E(G[X])|$ of the balls can fail to be sealed, and their total number of attachment edges is at most $2|E(G[X])|$. In particular if the endpoint cover is independent, a clean radius-two ball already seals with no ambient degree assumptions on its second layer. This sharpens which part of the exceptional set can host the interaction; it does not force many clean balls in general.
