@@ -1,6 +1,6 @@
-# A greater-than-1.4584 lower bound for exact cut-history queries
+# A greater-than-1.4694 lower bound for exact cut-history queries
 
-For a uniform marked physical complement line, any zero-error decision procedure that outputs both disappearance histories uses at least **1.4584114063 n − O(1)** binary chord queries in expectation. This applies even with arbitrary adaptive interleaving of spans and even if the two output histories are unordered. It strengthens [Ramanujan's 1.334144… pivotal-bit lower bound](https://github.com/eliottcassidy2000/math/blob/8fecf8ec3dc124d0b44f77a60c65f975dc74b4bb/05-knowledge/results/ramanujan_metagraph_cut_queries_pivotal_lower_and_blue_concentration_20261213.md). It does not claim an optimal schedule or lower bound for reading the different interval-flux observable.
+For a uniform marked physical complement line, any zero-error decision procedure that outputs both disappearance histories uses at least **1.4694096553 n − O(1)** binary chord queries in expectation. This applies even with arbitrary adaptive interleaving of spans and even if the two output histories are unordered. It strengthens [Ramanujan's 1.334144… pivotal-bit lower bound](https://github.com/eliottcassidy2000/math/blob/8fecf8ec3dc124d0b44f77a60c65f975dc74b4bb/05-knowledge/results/ramanujan_metagraph_cut_queries_pivotal_lower_and_blue_concentration_20261213.md). The first two group sizes agree with [Hadamard's concurrent single/pair calculation](https://github.com/eliottcassidy2000/math/blob/a523fea9ce2ab1469493c50ef57463fc626658d4/research/tournament_cut_history_local_decision_tree_lower_20261213.md), and the larger groups strengthen the [independent finite-window lower bound](https://github.com/eliottcassidy2000/math/blob/3a99c1d8d536a23efae8b8d930c2bdf9252aefe1/research/littlewood_tournament_cut_history_query_optimum_span_factorization_20261213.md). It does not claim an optimal schedule or lower bound for reading the different interval-flux observable.
 
 ## 1. Independent local decision problems after the first shell
 
@@ -14,7 +14,7 @@ For each group, condition on the full span-two string and then grant *all inform
 
 For a span-three bit, being pivotal for the *full* history is the same as being pivotal for this local OR vector. If changing it changes whether some cut settles at three, the full history changes. If no outcome at three changes, then a cut settled by three no longer observes that bit. Any cut still awake after three has no disagreeing bit at three, so changing a crossing bit would have changed its status at three after all. Thus no compulsory query is counted twice.
 
-At a group, replace the expected pivotal charge by the optimal expected decision-tree cost. The difference is always nonnegative. Compute and sum just groups of up to six awake cuts; each local cost is the minimum over one-bit branches of one plus the average optimal continuation cost. A state is terminal precisely when every OR is already witnessed or has been entirely ruled out. The exact excesses per vertex are:
+At a group, replace the expected pivotal charge by the optimal expected decision-tree cost. The difference is always nonnegative. Compute and sum just groups of up to six awake cuts and seven-cut groups with total gap length at most nine; each local cost is the minimum over one-bit branches of one plus the average optimal continuation cost. A state is terminal precisely when every OR is already witnessed or has been entirely ruled out. The exact excesses per vertex are:
 ```
 k     excess over pivotal count
 1     0.03125
@@ -23,15 +23,16 @@ k     excess over pivotal count
 4     0.019744873046875
 5     0.01708984375
 6     0.014923095703125
-sum   0.124267578125
+7*    0.010998249053955078
+sum   0.135265827178955078125
 ```
 For example an isolated awake cut appears with probability 1/32. Its OR-of-three optimal cost is 7/4, while it has only 3/4 pivotal bits in expectation. It alone accounts for the first row.
 
 Using only the first five terms of the prior pivotal series (spans 2 through 6), the lower coefficient is exactly
 ```
 1 + 39/128 + 1853/65536 + 311251/268435456 + 98040103/2^42
-  + 0.124267578125
-= 1.458411406327059…
+  + 0.135265827178955078125
+= 1.469409655381014…
 ```
 The omitted groups and pivotal charges are nonnegative. All group words counted above have bounded width, so dropping sites near the ends costs only O(1). For known blue reflection the analogous argument on orbit representatives away from the center and ends gives at least half the coefficient, since the local bank law and independence of those orbit variables are unchanged.
 
@@ -75,15 +76,21 @@ function compute(depth){let cumul=0;const steps=[];for(let k=1;k<=depth;k++){
   let delta=0,cost=0,piv=0;
   for(let b=0;b<1<<(k-1);b++){
     const g=Array.from({length:k-1},(_,i)=>1+(b>>i&1)),s=g.reduce((a,b)=>a+b,0);
-    const [c,p]=component(g),w=2**(-s-5);
+    if(k===7&&s>9)continue;const [c,p]=component(g),w=2**(-s-5);
     delta+=w*(c-p);cost+=w*c;piv+=w*p;
   }
   cumul+=delta;steps.push([k,delta,cumul,cost,piv]);
 }return steps;}
 
-return compute(6);
+return compute(7);
 };
 const rows=replay();
-if(rows.length!==6||rows.at(-1)[2]!==0.124267578125)throw Error('certificate failed');
+if(rows.length!==7||rows.at(-1)[2]!==0.135265827178955078125)throw Error('certificate failed');
 console.log(rows);
 ```
+
+## Archive draws
+
+- [October adaptive Giuga completion](https://github.com/eliottcassidy2000/math/blob/c07ef0ffb127f73c3689d700820d21c2af9c2295/05-knowledge/results/adaptive_giuga_completion_20261014g.md) keeps unfinished obligations rather than insisting that each prefix already pass; here known partial ORs stay in the decision state until witnessed or ruled out.
+- [September formal cycle-defect audit](https://github.com/eliottcassidy2000/math/blob/c07ef0ffb127f73c3689d700820d21c2af9c2295/05-knowledge/results/overnight4_20260906_no3line_cycle_defect_audit.md) separates literal disjoint components before adding local coefficients; here this is exactly what permits adding independent bank lower bounds.
+- [October coverage-tail and norm-19 packet](https://github.com/eliottcassidy2000/math/blob/c07ef0ffb127f73c3689d700820d21c2af9c2295/05-knowledge/results/golden_tail_idoneal_20261017c.md) prices rare defects without proving they are absent; here large components are dropped only from a nonnegative lower-bound correction.
