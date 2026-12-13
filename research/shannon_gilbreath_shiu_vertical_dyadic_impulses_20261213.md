@@ -1,29 +1,29 @@
-# Shiu supplies real prime impulses on every fixed vertical Gilbreath wall
+# Shiu supplies marked dyadic impulses on every fixed vertical Gilbreath wall
 
-Let q_i be the consecutive odd primes from q_0=3, let D denote adjacent absolute differences, and let h_i=(q_(i+1)−q_i)/2. Fix a column i in (time, left-index) coordinates, so its height at time t is (D^t h)_i. Put b_i(t) equal to its parity. Subtracting one from the starting half-gaps changes only time zero and has no effect on the tail claims.
+Correction to the first version: the half-gap parity is the Pascal trace **one tick later**, not its time difference. The original phase-zero full-block assertion is withdrawn. The phase-marked results below and the corridor consequence hold. See the independent [phase-rank correction](https://github.com/eliottcassidy2000/math/commit/ef8f1554b7759f2f7cc3a1421ed7a9d80e0af758).
 
-**Theorem.** For every fixed i and every dyadic block length P=2^s, s≥0, the temporal block-parity sequence
+Let q_i be the consecutive odd primes from q_0=3, D be adjacent absolute differences, and h_i=(q_(i+1)−q_i)/2. Fix column i so its height at time t is (D^t h)_i, and write b_i(t) for its parity. Subtracting one from the starting half-gaps changes only time zero.
+
+**Theorem.** For every fixed i and dyadic P=2^s, both of these tapes are not eventually periodic:
+- the terminal-phase samples b_i(Pj−1), j≥1;
+- the shifted block XORs sum_(r=0)^(P−1) b_i(Pj+P−1+r) mod 2, j≥0.
+
+Both values recur infinitely often on each of these two specific marked tapes. This differs from [the existing Shiu annular result](https://github.com/eliottcassidy2000/math/commit/7423efa7834a4d16c5e5e8abf2d62e252cb0a165) for the moving finite right flank.
+
+## Opposite prime strings after dyadic decimation
+
+Set c(n)=(q_(i+n)−1)/2 mod 2 and let S shift n forward. [Shiu, *Strings of Congruent Primes*](https://doi.org/10.1112/S0024610799007863) gives arbitrarily late consecutive runs of either prime color of every length. Thus every decimated color tape a_l(k)=c(Pk+l), at any fixed offset l, is not eventually periodic: it retains arbitrarily late, arbitrarily long runs of both colors.
+
+Reduction of D modulo two is I+S, so b_i(t)=[(I+S)^(t+1)c](0). The terminal sample b_i(Pj−1) is the jth entry of Ta_0 by Lucas, where T is the binary binomial transform. For the shifted full block use
 ```
-w_(i,P)(j)= XOR_{r=0}^{P−1} b_i(Pj+r)
+sum_(r=0)^(P−1) (1+S)^r = S^(P−1)
 ```
-is not eventually periodic. In particular both signs occur infinitely often on every such block scale, and every fixed wall receives infinitely many odd cells. This differs from [the existing Shiu annular result](https://github.com/eliottcassidy2000/math/commit/7423efa7834a4d16c5e5e8abf2d62e252cb0a165), which controls a finite rightmost flank as its endpoint shifts.
+in F2[S]. That shifted block read is therefore [(1+S)^(P(j+1))S^(P−1)c](0), the (j+1)st entry of Ta_(P−1). The generating function for Ta is (1−z)^−1 A(z/(1−z)), so T preserves rationality in both directions (it is an involution). Rational series over a finite field are exactly eventually periodic coefficient tapes. Neither read is eventually periodic.
 
-## Opposite prime strings under aligned dyadic decimation
+If an inspected read agrees with a constant for all transform indices J through N−1, the first N transformed bits agree with a constant tape plus a prefix supported below J. Inverting T gives, from index one onward, a tape of period at most the smallest power of two at least J: the inverse of a constant is supported at zero, and for a prefix use Lucas on each column. Two opposite sampled-color runs of that period length, from index one onward and before N, are therefore already a finite certificate against a constant output on the requested window.
 
-Set c(n)=(q_(i+n)−1)/2 mod 2. The two colors are the classes 1 and 3 mod 4. [Shiu, *Strings of Congruent Primes*](https://doi.org/10.1112/S0024610799007863) gives arbitrarily late runs of each color of any specified length. Therefore a(j)=c(Pj) has arbitrarily late, arbitrarily long runs of both colors, for every P: a run of length PL in the unsampled tape contains L successive multiples of P. Hence a is not eventually periodic.
-
-Write T for the binomial transform mod two, v(t)=(Tc)(t), and E for forward time shift. Reduction of D modulo two is adjacent XOR; since the half-gap parity is the spatial difference of the color, b_i(t)=v(t+1)+v(t). Sum across a block to obtain v(P(j+1))+v(Pj). Lucas gives v(Pj)=(Ta)(j), so
-```
-w_(i,P)=(I+E)Ta.
-```
-If w were eventually periodic of period L, then Ta would be eventually periodic of period at most 2L: on the periodic tail the sum of w over a period is constant, and adding two periods cancels that constant. The generating function of Ta is (1−z)^−1 A(z/(1−z)) in F2, so T preserves rationality in both directions (it is an involution), and rational series over a finite field are eventually periodic. Thus a would be eventually periodic, a contradiction.
-
-## Finite two-run certificate for actual arrival of both signs
-
-Fix J≥1 and let K be the least power of two at least J. Suppose that among the sampled colors a(0),…,a(N−1) there are opposite homogeneous runs of length K, both entirely at sample indices ≥2. Then the w entries from J through N−2 include both signs (provided N≥J+2; a run pair farther right can always certify this window).
-
-Indeed, if w were constant on that whole window, write v_j=(Ta)(j). The condition forces v to agree through N−1 with an infinite sequence `u(j)+f(j)`, where u is 2-periodic from zero and f is supported on j<J. The transform Tu is supported on indices 0 and 1 (the two templates are transforms of the two point masses). The transform Tf is K-periodic, since all its column indices are below a single dyadic boundary K. By local triangularity and involutivity a would agree from 2 through N−1 with a K-periodic word, impossible with these two runs. This proof uses actual color strings; no prime-tuple realization conjecture is used.
+By contrast phase-zero full blocks sample the transform of the seam changes c(Pk+P−1)+c(Pk+P). Long homogeneous runs of both colors alone do not force that phase live. The shifted block above instead telescopes a whole P spatial phases to a difference on one decimated color tape. [Cauchy's unshifted selector result](https://github.com/eliottcassidy2000/math/commit/c2f812dc780a14b90ae67a87937cd343255e49d7) gives the exact unshifted limitation.
 
 ## Transfer to the staircase
 
-Combine the P=1 case with [binary-wall corridor retirement](https://github.com/eliottcassidy2000/math/commit/620d652bf702ac59e93de2bbac27621f61587e37) or the [sharper cap propagation](https://github.com/eliottcassidy2000/math/commit/dc108d5c07f4cda1da75f1ebd7d1ee13e357fb7b). On the actual prime triangle, if any fixed column is binary from some time T onwards, then *every column to its left is eventually binary*, regardless of starting heights there. Take as M the largest height in the finite corridor at the launch time; no uniform prime-gap cap is needed to make the qualitative conclusion. Also any eventual binary trace is necessarily nonperiodic. The missing input is a true binary wall (not merely its parity), or a sufficiently strong height bound for one. No assertion about bounded temporal zero runs or the slope 3t≤i follows here.
+Combine P=1 with [binary-wall corridor retirement](https://github.com/eliottcassidy2000/math/commit/620d652bf702ac59e93de2bbac27621f61587e37) or [sharper cap propagation](https://github.com/eliottcassidy2000/math/commit/dc108d5c07f4cda1da75f1ebd7d1ee13e357fb7b). On the actual prime triangle, if any fixed column is binary from some time T onwards, then every column to its left is eventually binary. Take M to be the largest height in the finite corridor at launch; no uniform prime-gap cap is needed for this qualitative result. Also any eventually binary vertical trace is nonperiodic. The missing input is a true binary wall or a sufficiently strong height bound for one. There is no claim about bounded temporal zero runs or the stronger slope 3t≤i.
