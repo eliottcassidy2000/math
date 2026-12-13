@@ -41,3 +41,18 @@ Uniformly on that window we have |c_(m,k)|=O(m^(-3/8)). To check this directly, 
 Combining the bounds proves the claim.
 
 This is an unrestricted shell-pairing result, not a statement about one-swap locality, biased prime gaps, or the original deadline. The proof makes clear why a nondegenerate Gaussian model cannot price this particular peak: the cubic phase moves its energy away from the central m^(1/3) scale.
+
+## Exact positive prefactor
+
+In fact
+```
+R_m ~ [2^(1/4) 3^(3/8) Γ(3/8) / π^(3/2)] m^(1/8) (3/4)^m.
+```
+To compute it, put x=k/sqrt(m), t=m^(-1/4)v and L=m^(1/4) in the coefficient integral. On any fixed positive compact x-window the two stationary points are v=±sqrt(2x), with opposite second derivatives. The rescaled amplitude is exp(−v⁴/12) and phase is L(v³/6−xv); on bounded v-intervals the amplitude and fixed derivatives converge and the phase correction is O(L^(-1)). Terms beyond a fixed sufficiently large v truncation have a nonvanishing phase derivative of magnitude at least cL there, and bounded variation of the amplitude, so they are O(L^(-1)) in the v-integral. Standard stationary phase, uniformly on the compact window, therefore gives
+```
+c_(m,k) = m^(-3/8) sqrt(2/π) (2x)^(-1/4) exp(−x²/3)
+          × cos(L(2x)^(3/2)/3 − π/4) + o(m^(-3/8)).
+```
+The sign of the argument is immaterial. Approximate the coefficient sum by a Riemann sum on spacing m^(-1/2). The cosine absolute value is Lipschitz in phase, and its argument has derivative O(L) on the compact window, so the Riemann error goes to zero. Change variables to the monotone phase and partition into periods: |cos| averages to 2/π against the smooth weight. This yields, after normalization by m^(1/8), (2/π) times the integral of sqrt(2/π)(2x)^(-1/4) exp(−x²/3) over the compact positive window.
+
+The weighted Parseval bounds justify removing the truncation. The window |k|≤ε sqrt(m) contributes O(sqrt(ε) m^(1/8)) by plain Cauchy–Schwarz; |k|>B sqrt(m) contributes O(B^(-1/2) m^(1/8)) by the weighted version. A compact negative x-window has no stationary point, so its coefficient sum is O(1). Finally integrate on x>0: ∫ x^(-1/4)exp(−x²/3) dx=(1/2)3^(3/8)Γ(3/8). This gives the displayed constant.
