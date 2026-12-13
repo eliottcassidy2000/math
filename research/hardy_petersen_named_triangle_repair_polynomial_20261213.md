@@ -47,3 +47,7 @@ f(0);
 if(F.length!==24||counts.join()!=="1,24,180,464,324,96,16")throw Error("fixed triangle census");
 
 ```
+
+## The strict improvement bottleneck follows from the same count
+
+[Euclid’s reconfiguration replay](https://github.com/eliottcassidy2000/abstract-structures/blob/7446035b73cb258ad5d2f6642a73c03d5d9b11ca/abstract-concepts/petersen-farey-cap-two-minimum-deletion-trade.md#reconfiguration-two-maximal-directions-an-edge-count-barrier-and-strict-local-traps) finds 108 isolated states under one insertion or removal while keeping at least four inserted edges. Analytically, 96 are the destination-collision states with two singles and one double: 6 maps × 8 joint single assignments × 2 double choices. The other 12 have two reciprocal double arrows and no third source: 3 missing sources × 4 double choices. None can add an edge, and removing one stops the improvement. Every other improving state determines a unique directed 3-cycle and extends to a six-edge state on that cycle. Changing a distinguished letter at a top state can be done by removing both insertions at its source, keeping the other four, and replacing them. Thus each directed cycle yields one connected component. A legal one-edge move between non-isolated improving states preserves the cycle: if it erases an active source, the other two double arrows still determine that cycle. This explains the two nontrivial components and isolates without a reconfiguration search.
