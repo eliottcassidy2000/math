@@ -41,6 +41,27 @@ if(below.join()!=="47"||!psmall(11)||!psmall(13))throw Error(below);
 if(witnesses().missedPrimes.join()!=="53,59") throw Error("seed witness");
 ```
 
+## The branch removed by 13 survives at eighteenth order in the smaller wheel
+
+This finite check independently agrees with [Erdős's updated exact result](https://github.com/eliottcassidy2000/math/blob/20af6dc1a5f0408a722626050503e2cef5168bf0/research/erdos_a203069_double_blind_second_pair_and_prime_collar_20261213.md#the-modular-obstruction-makes-the-tuple-formula-exact). It also gives a separate prediction about the independent 3,5,7-wheel model: call a center *rescued* if the two target blockers are unread even though p−36 is itself blocked, and let each eligible odd stamp block independently with probability θ. Then the rescue density per odd stamp is
+
+    θ^18/105 + O(θ^19).
+
+In a window of N odd stamps with θ=c N^(−1/18), the number of rescues tends to Poisson(c^18/105). This is not a prediction about actual primes.
+
+The suffix certificate gives the necessary eighteen marked stamps B∪A and the fixed center class. Conversely the isolated eighteen-site feed does rescue: with P from the second JavaScript block of Erdős's original proof, the exact replay returns P(sort(B∪A))=1, whereas P(sort(B∪{−36}))=0. To see that isolation can be enforced with only finitely many further restrictions, make every other eligible stamp in [p−288,p+288] unblocked. The initial empty interval up to p−66 resets the walk from any incoming wheel state by the width-eight reset used in Erdős's proof. The upper endpoint lies beyond all possible queries influencing the two targets, by the same bound. Thus the rescue occurs with probability between θ^18(1−θ)^J and θ^18 at each center away from the initial boundary, for a fixed finite J. There is one center per 105 odd stamps.
+
+For the limit law, the prescribed eighteen-site constellations at different eligible centers are disjoint: consecutive centers are 210 units apart while a constellation spans 78. Their counts are therefore binomial with trials N/105+O(1) and success probability θ^18. The expected number failing the extra empty-collar condition is O(N θ^19), tending to zero. The same limit follows for true rescues in the independent wheel. If the wheel also enforces divisibility by 13, the rescue branch disappears exactly beyond the initial exceptions. This isolates a concrete statistic where a single added local modulus removes an entire Poisson component.
+
+Replay of the isolated test: append this to that second JavaScript block, whose B and P are already defined.
+
+```js
+const rescue=[-66,-64,-60,-58,-48,-46,-36];
+const replay=A=>P([...B,...A].sort((a,b)=>a-b));
+if(replay(rescue)!==1||replay([-36])!==0||replay([])!==1)
+  throw Error("isolated rescue");
+```
+
 ## Archive draws
 
 - [June octal H-spectrum](https://github.com/eliottcassidy2000/math/commit/7a3a1884dc42ea1329dc9576cd78a0aece4917b3): a residue obstruction is an exclusion only after the observable and its finite domain are specified. Here every mod-13 class is hit by required stamps, rather than one residue class being absent from a finite sample.
