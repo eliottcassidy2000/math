@@ -4,15 +4,15 @@
 
 Suppose a finite block of positive half-gaps beginning at an odd prime has an all-one left wall through its full depth. Its first half-gap is 1 and all later ones are even by Pascal inversion. With top cap H, its raw prime gaps are therefore (2,4d₁,...,4d_s) with 1≤d_i≤L=floor(H/2). Moreover the quotient word d has a binary left wall: the differences of the even suffix are twice its differences, and the preceding wall's 1 survives each comparison iff that even contact has height 0 or 2. Since d is positive its first entry must be 1 when nonempty. This condition is both necessary and sufficient.
 
-For an odd squarefree wheel Q, set x≡p₁/4 mod Q for the first prime p₁ after the gap 2. The preceding prime has normalized residue x−1/2. All subsequent residues in the normalized path must be units and increments lie in [1,L]. If Q is the product of any L distinct odd primes exceeding no prime in the block, CRT gives L consecutive nonunits: assign a different divisor to each successive site. Hence no walk crosses that gap, and the wheel search is finite. Keep the right diagonal of d while appending each step; a new step is accepted iff the newly computed apex is binary. This is not an independence assumption.
+For an odd squarefree wheel Q, set x≡p₁/4 mod Q for the first prime p₁ after the gap 2. The preceding prime has normalized residue x−1/2. All subsequent residues in the normalized path must be units and increments lie in [1,L]. If Q is the product of any L distinct odd primes below the first prime in the block, CRT gives L consecutive nonunits: assign a different divisor to each successive site. Hence no walk crosses that gap, and the wheel search is finite. Keep the right diagonal of d while appending each step; a new step is accepted iff the newly computed apex is binary. This is not an independence assumption.
 
 ## Exact cap 4 and 5
 
-Take Q=15 and L=2. To allow a nonempty quotient, x, x−8, and x+1 must all be units. The only starting residues are x=1,4,7. Their longest possible increasing unit paths of steps 1 or 2 are (1,2,4), (4), and (7,8), respectively, permitting continuation with first step 1 only in the first and last cases; x=4 is harmless if listed before imposing x+1. Equivalently impose x,x−8 are units first, yielding exactly these three residues. Thus after the initial raw 2, at most two raw gaps fit. **The all-one wall has length at most three for consecutive primes starting above 5 under either cap 4 or cap 5.** This is sharp: 1997,1999,2003,2011 are consecutive primes and give half-gaps (1,2,4).
+Take Q=15 and L=2. The requirements that x and x−8 are units leave precisely x=1,4,7. Their longest possible increasing unit paths of steps 1 or 2 are (1,2,4), (4), and (7,8), respectively. The singleton case has empty quotient; both other cases start with the required step 1. Thus after the initial raw 2, at most two raw gaps fit. **The all-one wall has length at most three for consecutive primes starting above 5 under either cap 4 or cap 5.** This is sharp: 1997,1999,2003,2011 are consecutive primes and give half-gaps (1,2,4).
 
 ## Cap 6 and 7
 
-With L=3 and Q=105 the same finite walk test gives length at most 18. The unique maximizing wheel path (at its actual normalized start x=61) has quotient steps
+With L=3 and Q=105 the same finite walk test gives length at most 18 for a block starting above 7. The unique maximizing wheel path (at its actual normalized start x=61) has quotient steps
 ```
 1,2,3,1,3,2,1,2,3,3,1,3,2,1,3,2,3.
 ```
