@@ -43,3 +43,10 @@ for(const [k,M,ps] of [[2,63n,[3n,7n]],[3,87381n,[3n,7n,19n,73n]],
 ```
 
 The spatial 3^k ladder and the exact temporal 3^k ladder are very different. A spatial 27-site rule can generate a time prime 73 as previously proved; an *exact* autonomous time-27 state costs 87,381 sites. This is not an obstruction to an external nine-state decoder or a Sierpiński cover, and no general closed form for minimal order is asserted.
+
+
+## Stronger requirement: read every time word at one cell
+
+For odd spatial n use Fourier decomposition over an algebraic closure: the cell at position zero reads the sum of the spatial-mode coefficients at time t, each multiplied by its eigenvalue to the t-th power. For a primitive temporal order r=3^j, one spatial Frobenius orbit z supplies all the temporal conjugates. The F2-valued read from that orbit is the absolute trace of bλ^t. If the field of z is larger than the field of λ, relative trace onto the smaller finite field is surjective, so one still obtains the whole temporal irreducible component. Different temporal orders can be programmed independently by using disjoint spatial components. Conversely, even on a spatial ring of even length an output cannot have an odd temporal eigenvalue absent from the spatial decomposition: a polynomial identity for the operator is also an identity for each scalar time word. Thus for the minimum n it suffices to take the odd lcm and the Fourier construction proves sufficiency there.
+
+Order one comes from spatial roots of order three. Order three comes exactly from spatial roots of order five, from x²Φ_3(x+x^(-1))=Φ_5(x). For exact arbitrary time words of length 9, 27, 81 the minimum n is therefore respectively lcm(3,5,63)=315, lcm(3,5,63,87381)=436905, and lcm(3,5,63,87381,2573485501354569)=90071992547409915. This strengthens the comparison between a state that merely cycles with the given period and a marked cell that can display an arbitrary periodic trace.
