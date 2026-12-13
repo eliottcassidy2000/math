@@ -38,6 +38,11 @@ At the left boundary the next operation subtracts the neighboring inner height f
 
 A marked integral comparison must retain both a residue and an archimedean height (here L−R in the common origin chart). The CRT is only the existence step; Maynard–Tao changes it to a statement about physical primes, and then the exact signed gluing still leaves the height difference uncontrolled. This matches the distinction in the integral-shtuka experiments but supplies no absolute shtuka. The theorem gives a falsifiable next requirement for a left-edge proof: it must use where a cone lies relative to the prime-3 anchor or a mechanism excluding arbitrary transported bulk heights from reaching that anchor; checking all fixed-depth bulk cones against a universal cap cannot suffice.
 
+
+## Consequence for replacing the terminal gap by its residue
+
+A concurrent seminar observation finds terminal parity replacement safe on the first 3,500 **anchored** prime prefixes, using midpoint merges along the unchanged neighboring diagonal. It cannot hold identically on translated consecutive-prime blocks, even if parity is replaced by an arbitrarily large fixed residue modulus. Take the proved block ending with (x,R), dropping the left exterior gap. Replace R by the least nonnegative representative r≡R mod m. The entire replacement cone is at most max(B,m−1) by the max principle. The true prime block has right edge R−t_j at every depth j≤d and hence all its right marks are larger than that cap when R>dB+max(B,m−1). In particular at depth d the two apices differ. Both calculations start from the same parity data if m is even, and from the same mod-m top heights for any m; the discrepancy is purely a lift of the last height. This is not a counterexample to the finite anchored census: the intervening driver for a prefix from prime 3 is not the bounded interior driver of this bulk block.
+
 ## Three archive transfers
 
 - [998001 complement lift and digit-cube basin law](https://github.com/eliottcassidy2000/math/commit/06decbb056fc2cff265ba0a9caa1ac9efd5671c1): an extra residue level keeps its carry rather than declaring lower-level agreement to be equality. Here the two exterior lifts retain their integer losses, not just their common reduction.
