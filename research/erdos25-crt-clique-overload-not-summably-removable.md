@@ -1,0 +1,13 @@
+# Unbounded gcd ownership survives all summable repairs, yet density exists
+
+The [CRT overlap realization](https://github.com/eliottcassidy2000/math/commit/806f69edb068a384e1c5390be9b0017b8f192c1c) gives finite clique obstructions. Here they persist after removing **any** family of summable reciprocal modulus weight, while the delayed union has ordinary natural density for every allowed schedule. This distinguishes unrestricted #25 from even the strategy of summably repairing into a bounded owner budget.
+
+For each k≥2 take k fixed odd base moduli H_{k,i}, using pair-specific primes and a private prime at each i, with gcd(H_{k,i},H_{k,j}) equal to its distinct pair prime. Reserve an infinite pool P_k of odd primes with divergent reciprocal sum, disjoint from that group's base primes, and use a distinct pool for each group (partition a divergent prime pool into successive reciprocal-mass blocks). For each p∈P_k introduce a whole replica of k rules of moduli
+```
+ m_(k,i,p)=2^(k+1) p H_(k,i).
+```
+The excluded class means v₂(n)=k and p H_(k,i) divides n. Within a replica all pairs are compatible, and all gcds are distinct. Different groups lie in disjoint 2-adic shells. The moduli are distinct by construction.
+
+If an orientation with at most B outgoing labels is desired even after deletion, pick k>2B+1. An undeleted replica contains k(k−1)/2 different pair labels and only kB units of outgoing capacity. Thus every replica in that fixed shell must lose at least one rule. The cost of doing so is at least c_k Σ_(p∈P_k)1/p=∞, with c_k=1/(2^(k+1) max_i H_(k,i)). This also precludes a uniform fractional bound after such repair, since each intact clique forces fractional budget (k−1)/2.
+
+Yet within shell k the entire excluded set for any delays is bounded by the finite union of base cylinders v₂(n)=k, H_(k,i)|n. For any fixed i, the unactivated finite union over p from a finite subset R of P_k misses only a proportion ∏_(p∈R)(1−1/p) inside that base cylinder. Activating these finitely many rules changes their density by nothing. Since the product tends to zero, the delayed exclusion fills each base cylinder up to a density-zero remainder; take the finite union over i by a union bound. Therefore the density in each fixed shell equals the density of its base union and is independent of the delays. To combine shells, the union of all shells k≥K lies in the multiples of 2^K, whose natural density is 2^−K. This gives ordinary density and equality with the unactivated Haar density, despite divergent reciprocal modulus sum and non-repairable ownership overload. No general converse for the ownership method is claimed.
