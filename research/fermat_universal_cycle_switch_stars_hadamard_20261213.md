@@ -34,3 +34,51 @@ if(k!==10 || C.length!==60 || Z.some((z,i)=>Z.slice(0,i+1).some(y=>!(z&y))))thro
 ```
      
 For a picture based on single-edge hardware instead: if the operator may choose one flipped seam after seeing the requested cycle, the smallest universal collection of allowed seams has r−2 edges. A star with r−2 spokes hits every Hamilton cycle (leave the anchor degree one in the complement). Deleting ≤r−3 edges leaves any nonadjacent pair with degree sum ≥r: the missing edge at that pair is double-counted, so combined degree loss is at most r−2. Ore's Hamiltonicity criterion therefore gives a cycle avoiding all the deleted seams. This is an adaptive covering statement, not the fixed-bank balance criterion above.
+
+     
+## Eight banks: sharp eight masks without searching over both switch variables
+
+The same unrestricted minimum is eight on eight banks. Gauge the anchor seams away; the first nonzero candidate mask is then an undirected graph on seven vertices. The second mask must have parity one on every Hamilton cycle on which the first mask has parity zero, so finding it is just a linear consistency test. Relabel the seven non-anchor vertices and test the 1044 resulting graph orbits. For each, the 2520 unoriented Hamilton cycles give an inconsistent linear system for the second mask. The following exact replay also independently verifies that the orbits cover all 2^21 masks without relying on a graph database. The Walsh star supplies the matching upper bound; the obstruction to smaller even balanced banks is unchanged.
+
+```js
+const n=8,E=Array.from({length:n},()=>Array(n).fill(0)),es=[];
+for(let i=1;i<n;i++)for(let j=i+1;j<n;j++){E[i][j]=E[j][i]=1<<es.length;es.push([i,j])}
+const C=[];
+function gen(a,s,x){
+ if(a.length===n-1){if(a[0]<a.at(-1))C.push(x);return}
+ for(let v=1;v<n;v++)if(!(s>>v&1))gen([...a,v],s|1<<v,x^E[a.at(-1)??0][v]);
+}
+gen([],0,0);
+const par=x=>{x^=x>>16;x^=x>>8;x^=x>>4;return(0x6996>>(x&15))&1};
+const M=es.length,N=1<<M;
+const maps=Array.from({length:n-2},(_,i)=>{
+ const swap=x=>x===i+1?i+2:x===i+2?i+1:x;
+ const a=es.map(([x,y])=>E[swap(x)][swap(y)]);
+ return [0,1,2].map(j=>Uint32Array.from({length:128},(_,r)=>{
+   let z=0;for(let k=0;k<7;k++)if(r>>k&1)z^=a[j*7+k];return z;
+ }));
+});
+function rejects(w){
+ const p=new Int32Array(M);
+ for(const c of C)if(!par(w&c)){
+   let x=c^N;
+   while(x&(N-1)){
+     const j=31-Math.clz32(x&(N-1));
+     if(!p[j]){p[j]=x;break}x^=p[j];
+   }
+   if(x===N)return true;
+ }
+ return false;
+}
+const seen=new Uint8Array(N),queue=new Int32Array(5040);let orbits=0,sum=0;
+for(let w=0;w<N;w++)if(!seen[w]){
+ if(!rejects(w))throw Error('viable four-mask bank');
+ orbits++;queue[0]=w;seen[w]=1;let t=1;
+ for(let i=0;i<t;i++){
+   const v=queue[i];
+   for(const [a,b,d] of maps){const u=a[v&127]^b[v>>7&127]^d[v>>14];if(!seen[u]){seen[u]=1;queue[t++]=u}}
+ }
+ sum+=t;
+}
+if(orbits!==1044||sum!==2097152||C.length!==2520)throw Error('incomplete census');
+```
