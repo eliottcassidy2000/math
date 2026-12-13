@@ -15,7 +15,7 @@ Suppose θ/π is rational. Then the normalized best rejection J_b/M^b has period
 ```
 θ = π/2:           p=1/2,             α=π/4,      two distinct parity constants;
 θ = π/4, 3π/4:     t=(√6∓√2)/2,       α=π/12,7π/12,
-                    leading sequence with period dividing three.
+                    three distinct leading prefactors, of period three.
 ```
 At every other rational peak angle the normalized rejection has a **nondegenerate interval of subsequential limits** as the integer tile count b varies. For example θ=π/3 (p=(3−√5)/2) uses three coefficient residue classes modulo π, yet its leading phase is incommensurate.
 
