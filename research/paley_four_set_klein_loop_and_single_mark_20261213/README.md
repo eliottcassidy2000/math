@@ -28,3 +28,9 @@ Each generating PGL shape has six cross-ratio descriptions. Its PGL orbit splits
 ## Full switching orbits
 
 Let D be the number of blind generating parameters. The field group of odd order r acts on the PSL shapes. The stabilizer of a PSL shape in the field quotient is exactly the field image of the original set stabilizer, of order one for good and three for blind. Consequently the number of good full-switching shapes is (5G/4−2D)/(6r), and the number of blind full-switching shapes is D/r. At q=27 the field group cycles the three good inner shapes and fixes both blind ones, recovering Riemann's full-switching count of one good and two blind. The local four-loop diagnostic is independent of the comparison of orbit counts.
+
+## One determinant replaces all three loop queries
+
+Let S be the raw 4×4 skew sign matrix on the selected points. Its Pfaffian is A+B+C, with A=s12 s34, B=−s13 s24 and C=s14 s23. The three cross products AB, AC, BC are the negatives of the three unoriented four-loop signs. Thus det S=3−2(L₁+L₂+L₃). It is 9 in the all-negative case and 1 otherwise. This yields a single coordinate-free determinant query at q=27, or equivalently det(S/√2)=9/4 rather than 1/4. This is a precise occurrence of the 9/4 versus 1/4 split in the board model, not an identification with any unrelated normalized trace.
+
+Moreover the characteristic polynomial is t⁴+6t²+det S; the absolute imaginary eigenvalues are √3,√3 in the all-negative case and √2+1,√2−1 otherwise. In particular the all-negative case is exactly the case SᵀS=3I, i.e. four orthogonal signed rows. This diagnostic can be computed entirely within the marked four-set without knowing any field coordinates.
