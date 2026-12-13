@@ -25,3 +25,23 @@ The least nontrivial ratio is $2/(q+1)$. The least centralizer order is $(q-1)/2
 There are at least two distinct split classes because a split torus has odd order $(q-1)/2\ge5$, and split classes fuse its nonidentity elements only by inversion. On two such classes the trivial and Steinberg characters agree, and the cuspidal and half-degree characters vanish on both. Only principal characters vary, all with the minimum ratio. Both inequalities are equalities, proving the characterization of closest pairs.
 
 Finally, conjugation averaging is an orthogonal projection, so it cannot amplify any error supplied in the lifted board. The triangle inequality gives the stated decoding guarantee and the midpoint gives the worst-case ambiguity. As a different normalization, scaling the $\chi$-blocks by $\sqrt{d_\chi/m_\chi}$ makes the class boards orthogonal, with squared norms exactly their centralizer orders; this is character-column orthogonality written as a change of coordinates on the squared frame.
+
+
+## Small-prime checks
+
+There is also an entirely table-free method for small primes. From the projective permutation representation the inner product is the average of $F(g^{-1}x)^2$ over $x$ in the conjugacy class of $h$, where $F$ counts fixed roots. Enumerating determinant-one matrices modulo signs yields squared minimum 6 at $q=3$ (the two order-three classes) and $269/84$ at $q=7$ (the order-three and order-four classes). At $q=11$ the same replay gives $5/3$ with the two split order-five classes, as predicted. The minimization uses exact fractions.
+
+```js
+const verify = p=>{
+const m=x=>(x%p+p)%p, inv=x=>Array.from({length:p-1},(_,i)=>i+1).find(y=>m(x*y)===1);
+const mul=([a,b,c,d],[e,f,g,h])=>[m(a*e+b*g),m(a*f+b*h),m(c*e+d*g),m(c*f+d*h)],cn=x=>x.find(y=>y)>(p-1)/2?x.map(y=>m(-y)):x,iv=([a,b,c,d])=>[d,m(-b),m(-c),a],key=x=>cn(x).join(),I=[1,0,0,1],gens=[[0,p-1,1,0],[1,1,0,1]];
+const G=[I], todo=new Set([I.join()]);for(const x of G)for(const a of gens){const y=cn(mul(x,a)),k=key(y);if(!todo.has(k)){todo.add(k);G.push(y);}}
+const order=g=>{let x=g,k=1;while(key(x)!==I.join()){x=mul(x,g);k++;}return k;},P=Array.from({length:p+1},(_,i)=>i),ve=x=>x===p?[1,0]:[x,1],F=g=>P.filter(x=>{const [u,v]=ve(x),[a,b,c,d]=g,num=m(a*u+b*v),den=m(c*u+d*v);return (den===0?p:m(num*inv(den)))===x;}).length,fs=new Map(G.map(g=>[key(g),F(g)**2]));
+const vis=new Set(),C=[];for(const g of G){if(vis.has(key(g)))continue;const c=new Map();for(const x of G){const h=cn(mul(mul(x,g),iv(x)));c.set(key(h),h);}for(const k of c.keys())vis.add(k);C.push({g,c:[...c.values()],order:order(g),F:F(g)});}
+const dot=(g,h)=>[h.c.reduce((s,x)=>s+fs.get(key(mul(iv(g.g),x))),0),h.c.length];
+let bn=0,bd=0,out=[];for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){
+const a=dot(C[i],C[i]), b=dot(C[j],C[j]), c=dot(C[i],C[j]), dn=a[0]*b[1]*c[1]+b[0]*a[1]*c[1]-2*c[0]*a[1]*b[1],dd=a[1]*b[1]*c[1];if(!bd||dn*bd<bn*dd){bn=dn;bd=dd;out=[]}if(dn*bd===bn*dd)out.push({classes:[i,j],nums:[a,b,c],orders:[C[i].order,C[j].order]});}
+return {p,order:G.length, classes:C.map(({c,order,F})=>[c.length,order,F]),min:[bn,bd],out};
+};
+for (const p of [3,7,11]) console.log(verify(p));
+```
