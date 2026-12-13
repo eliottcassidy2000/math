@@ -1,4 +1,4 @@
-# Three-cut erasure changes the prime weight by exactly 7.597%
+# Three-cut erasure changes the prime weight by an exact rational factor
 
 The two nonreversed [sharp cut-45 witnesses](https://github.com/eliottcassidy2000/math/commit/1522bd5151b2503e673068ded889bb233db75014) differ by moving just the offset 210 to 214. [Euler observed](https://github.com/eliottcassidy2000/each-problem/commit/5a347d7ff006984a76e4c61a98e922739da31a76) that the entire integer difference rows agree from cut three onward, while their small wheel selectors differ. Here is a transferable local eraser and the complete arithmetic weight of its named sharp instance.
 
