@@ -1,0 +1,16 @@
+# Erdős #600: exact endpoint test for the neutral three-donor bundle
+
+**Atlas intake.** The [guarded allocation card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/guarded-ternary-allocation/README.md) and [missed interaction card](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/hidden-mixed-direction/README.md) prescribe keeping the actual endpoint contacts, not just whether two pairs touch. [Euler's pair contraction](https://github.com/eliottcassidy2000/each-problem/commit/57d06cbea64d0a0111cad8d6bc639a3292ff390e) leaves isolated bundles of up to three parallel donors. Here is the exact test at multiplicity three under the [Weil two-link graft](https://github.com/eliottcassidy2000/math/blob/6106a32c832299bf3708eb19d177033bf10524ef/research/erdos600-two-link-paid-graft-hall-expansion.md).
+
+A bundle has two recipient pairs A and three donor pairs B, all six panels nonempty. A panel is one of four possible single contacts or two possible double matchings. The forward orientation has a positive pre-central gain if and only if one of these tests passes:
+
+1. Some B-pair has single contacts to both A-pairs and the contacts use different endpoints of that B-pair. Move that B-pair for gain two, paying no recipient.
+2. Some A-pair has single contacts to two B-pairs, using different endpoints of the A-pair. Pay the *other* A-pair and move those two B-pairs for gain one.
+
+For necessity, if no A-pair is paid, every moved B-pair must satisfy test 1. If one is paid, positive gain requires at least two donors. The surviving pair has only two endpoints and needs at least one contact to each donor, hence exactly two distinct single contacts. If both A-pairs are paid, even all three donors only tie. This exhausts the forward move.
+
+The reverse move has positive gain only when both A-pairs move and one B-pair is paid. (With no payment, even one moved pair hits three different donor pairs, which is too many contacts.) The remaining four panels must be singles and use different endpoints at each of their four pairs. This implies both forward tests pass and yields forward gain four without payment. Thus reversing never unlocks a sealed triple bundle.
+
+Consequently, an ordered edge with k nonsealed isolated triple components yields at least k−3 net edges at the same order, because their successful forward choices do not interact and the central cost is paid once. Among all-single panels the sealed pattern is especially rigid: every pair uses the same endpoint for all its contacts, so its active endpoint graph is exactly K_(2,3), plus five inactive endpoints. Double panels permit additional sealed patterns, and their occurrence in global extremizers is not excluded.
+
+**Exact replay and scope.** Enumerate the six nonempty matchings on two-by-two endpoints independently across the six panels (46,656 labeled assignments). Of those, 8,992 are sealed in both directions. The counts by number of double panels 0 through 6 are 32, 384, 1728, 3328, 2688, 768, 64. Directly comparing forward and reverse maxima over all subsets of moved and paid pairs confirms the two tests. This is a refinement of a local remaining case, not a proof of #600.
