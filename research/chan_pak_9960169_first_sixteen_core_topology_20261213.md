@@ -47,3 +47,12 @@ if(f.slice(1,9).map(x=>x.length).join()!=='16,120,476,1050,1267,784,217,21'||
 ```
 
 No integral homology or homotopy-type classification of the upper complex is claimed here.
+
+
+## Rotation quotient: the fixed edge prevents a seven-sheet cover
+
+This is the direct contrast with [Hardy's free bare-core flags](https://github.com/eliottcassidy2000/math/blob/9b5442a910a6845a85569ccfa3287456c120bdd0/research/hardy_chanpak_two_rotation_flag_seven_sheet_quotients_20261213.md). Here the fixed set of each nonidentity rotation is exactly the edge on the two fixed vertices. Any preserved simplex is a totally ordered tournament, so the rotation would have to fix it pointwise. Conversely the two fixed vertices span an edge, and every point on that edge is fixed. Thus quotienting is not a covering map.
+
+The quotient is **simply connected**. To see this without a group-action theorem, base a quotient edge loop at a fixed vertex. An individual edge has a lift, and one may translate that lift by the rotation so its initial vertex matches the preceding chosen lift. The last lifted edge must end at the base vertex because that vertex's orbit has size one. The resulting upstairs loop contracts, and so does its projection. Every loop can be moved into the quotient one-skeleton.
+
+The quotient also retains the same mod-two homology ranks. There are no simplicial inversions, so quotient cellular chains are coinvariants on the original simplicial chains. Over F₂, coinvariants for C₇ are exact: average over all seven group elements to split off the invariant projection. Each original nonzero homology group is one-dimensional over F₂ and admits only the identity linear action. So passing to this quotient retains precisely the generators in degrees 3 and 4. The branched fixed edge kills the possible cyclic monodromy without killing those higher classes.
