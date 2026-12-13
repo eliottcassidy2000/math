@@ -1,0 +1,23 @@
+# Testing blue versus far from blue needs linear raw parity queries
+
+**Theorem.** In the marked Hamilton-path model on n vertices, distinguish a blue line from a line at chord Hamming distance at least one thirty-second of all free pins from every blue tiling. Any randomized algorithm with success at least 2/3 on each promised input uses Ω(n) raw interval-parity queries in the worst case, even adaptively. There is an O(n) tester. This contrasts with the [two-query mean for exact color on uniformly random inputs](https://github.com/eliottcassidy2000/abstract-structures/blob/d9267b6af60013b4956ca3652bdc039be144e4e9/marked-tournament-projection/raw-interval-parity-color-decoder.md). There is no contradiction: the hard input distribution below is not uniform. The promise is in the chord metric, not the raw observation metric.
+
+Use adjusted raw parity F for consecutive intervals and chord bits b. The known affine offsets do not cost a query. The [interval-jump transform](https://github.com/eliottcassidy2000/math/blob/5c16844e8dfbd541e0af2b78175ab8fa3c3aef77/research/metagraph_interval_triangle_flux_smith_tower_20261213.md) gives
+`G_(i,j)=F_(i,j)+F_(i+1,j)+F_(i,j−1)+F_(i+1,j−1)=b_(i+1,j)+b_(i,j−1)`
+over F₂. Nonconstant raw coordinates F for spans at least three can be assigned freely; invert the mixed differences, then integrate each chord row up to a whole-span toggle. Reflecting or complementing the endpoint tiling does not change the chord distance to blue. That distance equals the number of reflected chord pairs with unequal bits.
+
+## A sparse raw input with a dense geometric defect
+
+For n≥96 choose every span s divisible by three in the range 3≤s≤n/2. Independently in each selected span, put one 1 in the raw parity array, at interval (i,i+s), and set all other raw parities to zero. With N=n−s+1, choose i uniformly between ceil(N/4) and floor(N/3), inclusive. These sites exist, are valid raw coordinates, and there are at least n/32 options at every selected span. The number of selected spans is at least n/8.
+
+A single raw spike at span s creates mixed differences only at spans s,s+1,s+2. In span s there is exactly one such difference, between chord starts i and i+1 of the **span-(s−1) chord row**. Because selected spans are three apart, no other spike affects that chord row. It is therefore a step word, with its first i positions constant and all remaining positions the opposite bit, up to the invisible whole-span toggle. The reflected first i and last i positions all disagree since i≤N/2. This contributes at least i≥n/8 distinct unequal mirror pairs. Summing only these disjoint chord rows gives distance at least n²/64, hence at least a thirty-second of the m=binom(n−1,2) free pins. Every input in this distribution is far from blue.
+
+## Lower and upper bounds
+
+Couple the far input distribution with the blue all-zero raw input. For every fixed set of random coins, an adaptive reader follows exactly its all-zero query path until it hits a spike. Any particular raw coordinate is a spike with probability at most 32/n. By a union bound, q queries hit one with probability at most 32q/n, even though the path after a hit might be adaptive. Distinguishing the two classes with success 2/3 implies a difference of at least 1/3 in rejection probabilities, hence q≥n/96. In fact the same lower bound applies to the expected number of queries on the all-zero input by conditioning on the random coins and its all-zero path. This proof needs no computational hardness assumption.
+
+For the upper bound, sample independent uniformly chosen reflected pairs of distinct chord pins. If at least m/32 flips are needed, at least a sixteenth of the available reflected pairs disagree. A sampled pair lies in a single chord row, so XOR the adjacent differences along the interval of starts between the pins; each difference takes at most four raw reads from the displayed identity. Each trial costs O(n), and a constant number of trials finds a disagreement with probability at least 2/3 while never rejecting blue. Thus Θ(n) is sharp for this fixed-distance promise.
+
+This fits the [usual query-testing distinction](https://www.wisdom.weizmann.ac.il/~oded/ggr.html) between membership and distance, but the metric is deliberately measured before the parity transform. In the transformed raw space these hard inputs are only O(n) bits away from zero, among Θ(n²) coordinates. A constant sampling policy for uniform input therefore cannot be used on a worst-case distance promise.
+
+[Replay](replay.js) checks the sparse transform inverse and reflected mismatch count for five board sizes and five choices of spike positions per size.
