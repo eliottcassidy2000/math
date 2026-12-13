@@ -40,3 +40,7 @@ for(let k=1;k<=81;k++){
  if(trace%9!==0)throw Error("trace example");
 }
 ```
+
+## Weighted and ramified matrices
+
+The same logarithmic derivative works over any mixed-characteristic DVR with uniformizer pi and v_pi(p)=e. At precision pi^E, the exact quotient criterion is v_pi(c_k)≥max(E−e v_p(k),0). This holds for comparing two matrices, without requiring a Frobenius lift. It does **not** identify a shorter power on a prime-power ray, where [weighted inputs may require Frobenius](https://github.com/eliottcassidy2000/abstract-structures/blob/5bcad13ab6558f3006a1cd9ea616872f1b3d7783/matrix-tournament/ramified-weighted-trace-precision-and-frobenius.md). Each weighted bound is sharp: compare a weighted directed k-cycle (its edge-weight product is pi^max(E−e v_p(k),0)) to the zero matrix. Its normalized determinant is 1 minus that weight times t^k; the integer k in the trace exactly supplies the missing valuation. This last witness is an unrestricted weighted matrix, not a tournament.
