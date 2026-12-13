@@ -1,6 +1,6 @@
-# Pointed Hall counting reduces the optimal Rule 30 tower to order ten
+# An unweighted pointed Hall bound for the optimal Rule 30 tower
 
-The [optimal finite bootstrap](https://github.com/eliottcassidy2000/abstract-structures/blob/a9ebef0289e41b7c7909ec341bd757696e5ae8bb/rule-30/optimal-finite-row-tower-bootstrap.md) attains $t+5$ through time three and continues from order 14 if reached. The physical continuation bound is at most twelve per history. A sharper counting argument lowers the unrestricted continuation threshold to **order ten (time five)**. Only finite steps four and five are left by this reduction. This note does not claim to have matched those two steps.
+The [optimal finite bootstrap](https://github.com/eliottcassidy2000/abstract-structures/blob/a9ebef0289e41b7c7909ec341bd757696e5ae8bb/rule-30/optimal-finite-row-tower-bootstrap.md) attains $t+5$ through time three and continues from order 14 if reached. The physical continuation bound is at most twelve per history. A sharper counting argument lowers the unrestricted continuation threshold to **order ten (time five)**. Only finite steps four and five are left by this particular reduction. **The full tower is now proved independently by the [weighted pointed Hall refinement](https://github.com/eliottcassidy2000/math/blob/40ddf64e04fea9463804464a88a11d42dbed3d19/research/rule30_optimal_row_tower_weighted_hall_20261213/README.md), which closes both steps without building them separately.** The simpler unweighted estimate below remains a reusable relaxation.
 
 ## Count pointed children, not just children at one score
 
