@@ -1,6 +1,6 @@
 # A parity filter at the 128-row seam’s 944 endpoint
 
-The unrestricted bracket is [944–960 at 128 rows](https://github.com/eliottcassidy2000/abstract-structures/blob/71748fd472a858d9165e51e3506cf46055ee7b42/matrix-tournament/additive-seam-post-optimum-gap-and-128-floor.md). The upper bound is a pullback, and any 944-error board must avoid optimal 64-row halves. This note does not improve the unrestricted bracket. It proves that any 944-error board needs at least one pair of opposite halves totaling **476 or more**. The first step isolates the only possible shape under the contrary cap:
+**Superseded as a bound:** [the unrestricted optimum is now 960](https://github.com/eliottcassidy2000/math/commit/9fe8953faf958c594d4587bde420f9830d71384f). The conditions below are retained to explain why the older 944-endpoint relaxation was too weak. The upper bound is a pullback, and any 944-error board must avoid optimal 64-row halves. This note does not improve the unrestricted bracket. It proves that any 944-error board needs at least one pair of opposite halves totaling **476 or more**. The first step isolates the only possible shape under the contrary cap:
 
 > If a 944-error board has every opposite-half total at most **474**, its directional parity is nonzero; its parity normal has opposite-half total **472 or 474**. Moreover the normals with **odd half-excess** form one affine hyperplane of 64 points, not containing zero. If the total at the parity normal is 472, that normal lies outside this affine hyperplane; if it is 474, it lies inside.
 
