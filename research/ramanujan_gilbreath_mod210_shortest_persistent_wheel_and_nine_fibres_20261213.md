@@ -83,3 +83,53 @@ function can(a,space,rev,time){
 for(const [space,rev,time,n] of [[1,0,0,9],[1,1,0,6],[0,0,1,9],[1,0,1,7],[1,1,1,5]])
  if(new Set(W.map(w=>can(w.a,space,rev,time))).size!==n)throw Error("orbits");
 ```
+
+## Reading the nine 28-clocks with only one marked cell
+
+The full stable linear space has dimension 24, as independently shown in [the stable projector proof](https://github.com/eliottcassidy2000/math/blob/09f57be43c4ecf3c0d7b3d1cd81f74db2bff3b3b/research/gilbreath-wheel-pascal-stable-projector.md). For the nine **arithmetically attainable shortest** laps there is a sharper observation answer. With known stabilization entry row four, 11 consecutive bits from one mark suffice and are necessary: marks 17 and 23 in zero-based indexing attain that minimum. With unknown time phase, the candidate set is all 252 marked states and the optimal fixed site is site 11, taking 21 consecutive bits. No site suffices with 20. These are fixed-site, consecutive-read results, not lower bounds on arbitrary multisite or adaptive queries.
+
+For each marked state the polynomial of row two factors by its primary lengths at X+1, X³+X+1, X³+X²+1. Listed in the order of the three left factors and three right factors above, the effective lengths of the two cubic components are
+```
+(2,4) (4,4) (4,4)
+(4,2) (4,4) (4,4)
+(4,4) (2,4) (4,2)
+```
+and the X+1 primary length is always 2. Here the length is 4 minus the factor valuation, capped at 4. Since 1+z for a cubic root z has order 7 in the nonzero field elements, a cubic length 2 gives time period 14 and length 4 gives 28. This identifies the two clocks, not just their least common multiple.
+
+Append the following to the replay:
+```js
+function divmod(a,b){
+ let q=0;
+ while(a&&Math.clz32(a)<=Math.clz32(b)){
+   const k=Math.clz32(b)-Math.clz32(a);q^=1<<k;a^=b<<k;
+ }
+ return [q,a];
+}
+function len(a,f){
+ for(let k=4;k>0;k--){const [q,r]=divmod(a,f);if(r)return k;a=q;}
+ return 0;
+}
+const sorted=W.slice().sort((u,v)=>u.a.join("").localeCompare(v.a.join("")));
+const lengths=sorted.map(({a})=>{
+ const word=step(step(a)).reduce((s,x,i)=>s|((x/3)<<i),0);
+ return [3,11,13].map(f=>len(word,f)).join("");
+});
+if(lengths.join()!=="224,244,244,242,244,244,244,224,242")throw lengths;
+const traces=sorted.map(({a})=>{
+ for(let i=0;i<4;i++)a=step(a);const s=[];
+ for(let i=0;i<28;i++){s.push(a.map(x=>x/3));a=step(a);}
+ return s;
+});
+function reads(words){
+ for(let k=1;k<=28;k++)if(new Set(words.map(w=>w.slice(0,k))).size===words.length)return k;
+ throw Error("unobservable");
+}
+const phase=[],fromEntry=[];
+for(let j=0;j<28;j++){
+ const unknown=traces.flatMap(q=>q.map((_,i)=>Array.from({length:28},(_,t)=>q[(i+t)%28][j]).join("")));
+ phase.push(reads(unknown));
+ fromEntry.push(reads(traces.map(q=>q.map(w=>w[j]).join(""))));
+}
+if(Math.min(...phase)!==21||phase.indexOf(21)!==11||phase.lastIndexOf(21)!==11||
+   Math.min(...fromEntry)!==11||fromEntry.indexOf(11)!==17||fromEntry.lastIndexOf(11)!==23)throw [phase,fromEntry];
+```
