@@ -12,7 +12,7 @@ At prime 7 its first switch forces the allowed starting class from 4 to 1 when 6
 
 ## Why the tiny enumeration is complete
 
-Let the local normalized gap list around each moved label be (m,a,b,m). Erasure in one cut forces a,b to swap and the exterior gaps to equal the midpoint. Modulo 3 leaves only 1021↔1201 and 3243↔3423. In raw half-gap units take the orientation with the lower first inner gap, so the boxes are (2,1,3,2) and (4,3,5,4). This convention names each cube once before reflection: each lower first gap is chosen independently.
+Let the local normalized gap list around each moved label be (m,a,b,m). Erasure in one cut forces a,b to swap and the exterior gaps to equal the midpoint. There are four integral midpoint types. In raw half-gap units orient with the lower first inner gap: (2,1,3,2), (3,1,5,3), (3,2,4,3), (4,3,5,4). The middle two fail the *union* screen modulo 3, but their individual settings can each pass and must be included in the separate-phase census. Checking all four types leaves the numbers unchanged. This convention names each cube once before reflection: each lower first gap is chosen independently.
 
 If moved labels are one site apart, flipping one changes the other's inner gap difference while leaving its required signed shift fixed, contradicting the swap equation. If they are two sites apart, flipping one changes the other's outside gap without its midpoint moving. At distance three they can share one outside gap and must use the same midpoint; otherwise their two boxes are disjoint, separated by a possibly empty bridge of raw half-gaps in {1,2,3,4,5}. These are all possibilities. Trim unneeded prefixes and suffixes before minimizing; removing labels never destroys admissibility or the switch boxes. Thus enumerate the two boxes, optionally share one boundary, or enumerate a short bridge.
 
@@ -23,7 +23,7 @@ At span 84 all 26 oriented cubes have one box of each type (13 in each order), s
 ## Replay
 
 ```js
-const B=[[2,1,3,2],[4,3,5,4]], P=[2,3,5,7,11,13,17,19,23,29,31,37,41,43];
+const B=[[2,1,3,2],[3,1,5,3],[3,2,4,3],[4,3,5,4]], P=[2,3,5,7,11,13,17,19,23,29,31,37,41,43];
 function signature(w,centers,joint){
  let A=[0];for(let d of w)A.push(A.at(-1)+d);
  let C=centers.map(i=>[A[i],A[i-1]+w[i]]);
