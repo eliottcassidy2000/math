@@ -78,7 +78,7 @@ base=[8,1,15,10,6,3,13,12,4,5,11,14,2,7,9]
 R=[17]+base+[16]
 def link(i,j): return i!=j and isqrt(i+j)**2==i+j
 old={tuple(sorted(e)) for e in zip(R,R[1:])}
-for n,answer in [(21,[]),(23,[11,11,11]),(24,[])]:
+for n,answer in [(21,[]),(23,[10,10,11]),(24,[])]:
     nbr={i:[j for j in range(1,n+1) if link(i,j)] for i in range(1,n+1)}
     assert nbr[18]==[7]
     def paths(A,U):
