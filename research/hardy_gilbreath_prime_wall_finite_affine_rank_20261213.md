@@ -22,13 +22,13 @@ A monochromatic sample run of length K+d starting at u≥2 forces g to be that s
 
 ## Actual prime columns and scope
 
-At any fixed half-gap column and dyadic stride P, take a(j) to be the color (q_(i+Pj)−1)/2 modulo 2 of the sampled consecutive odd primes. If c is the unthinned color tape, the half-gap parity is the spatial difference (1+S)c. Thus the wall parity at time Pj−1, j≥1, is the color read (1+S)^(Pj)c at the marked column. Lucas gives exactly (Ta)(j). The theorem for actual wall samples uses J≥1. A full block XOR is a different signal. [Shiu's congruent prime strings](https://doi.org/10.1112/S0024610799007863) supply the two opposite sampled color runs at every fixed P: any run of P·(K+d) consecutive original colors contains K+d consecutive aligned samples. Therefore for every J≥1 and d there is a finite common horizon after which the observed prefix of this Hankel bank has affine rank d+2. In particular no fixed finite nonzero linear time filter of the terminal parity samples is eventually constant. This says nothing about entropy, frequency, a rate uniform in i, or eventual binarity of integer heights.
+At any fixed half-gap column and dyadic stride P, take a(j) to be the color (q_(i+Pj)−1)/2 modulo 2 of the sampled consecutive odd primes. If c is the unthinned color tape, the half-gap parity is the spatial difference (1+S)c. Thus the wall parity at time Pj−1, j≥1, is the color read (1+S)^(Pj)c at the marked column. Lucas gives exactly (Ta)(j). The theorem for actual wall samples uses J≥1. A full block XOR is a different signal. The index correction does identify **one specified full-block alignment** as well: the XOR of the P ticks starting at Pj+P−1 is (Ta′)(j+1), where a′(k)=c(Pk+P−1). Indeed the block sum of (1+S) powers contributes S^(P−1), and the remaining power is (1+S)^(P(j+1)). So the same rank certificate applies to that shifted XOR. No claim applies to the original phase-zero full-block XOR. [Shiu's congruent prime strings](https://doi.org/10.1112/S0024610799007863) supply the two opposite sampled color runs at every fixed P: any run of P·(K+d) consecutive original colors contains K+d consecutive aligned samples. Therefore for every J≥1 and d there is a finite common horizon after which the observed prefix of this Hankel bank has affine rank d+2. In particular no fixed finite nonzero linear time filter of the terminal parity samples is eventually constant. This says nothing about entropy, frequency, a rate uniform in i, or eventual binarity of integer heights.
 
 The companion to [exact corridor periods](https://github.com/eliottcassidy2000/math/commit/e114ab28ec5c4c70dddf5e03541a84cd2d6c84f3) is now explicit: the periodic model's finite recurrence cannot exactly describe any entire prime-wall tail, and two actual color strings can disprove every proposed recurrence up to a specified degree. This is a marked time-window rank statement, not an invariant after discarding alignment.
 
 ## Replay
 
-262,816 certified finite-word tests. In the first wall column, with J=2 and d=2, six-color sampled runs certify rank 4 at P=1,2,4,8 with N=1399,293,215,120 sample symbols respectively.
+262,816 certified finite-word tests. In the first wall column, with J=2 and d=2, six-color sampled runs certify rank 4 at P=1,2,4,8 with N=1399,293,215,120 sample symbols respectively. The correctly shifted full-block XOR has corresponding rank-4 certificates with N=1399,173,249,118. The replay directly checks both sampling identities from the raw prime half-gaps.
 
 ```js
 const twoPower=n=>{let h=1;while(h<n)h*=2;return h};
@@ -53,7 +53,7 @@ for(let n=4;n<=15;n++)for(let x=0;x<2**n;x++){
 }
 const C=2000000, sieve=new Uint8Array(C+1),pr=[];
 for(let p=2;p<=C;p++)if(!sieve[p]){if(p>2)pr.push(p);for(let k=p*p;k<=C;k+=p)sieve[k]=1}
-const actual=[];
+const actual=[], shifted=[];
 for(const P of [1,2,4,8]){
  const J=2,d=2,L=6;
  let a=[];for(let j=0;j*P<pr.length;j++)a.push((pr[j*P]>>1)&1);
@@ -66,6 +66,20 @@ for(const P of [1,2,4,8]){
   if(z!==v[j])throw Error('terminal phase mismatch');
  }
  actual.push({P,firstSamples:rr,N:a.length,rank:rk});
+ let lane=[];for(let j=0;P*j+P-1<pr.length;j++)lane.push((pr[P*j+P-1]>>1)&1);
+ const rs=runs(lane,L);if(rs.some(v=>v<0))throw Error('missing shifted runs');
+ lane=lane.slice(0,Math.max(...rs)+L);
+ if(rank(lane,J,d)!==4)throw Error('shifted rank');
+ const u=T(lane);
+ for(let j=0;j+1<lane.length;j++){
+  let result=0;
+  for(let t=P*j+P-1;t<P*j+2*P-1;t++){
+   let x=t;
+   for(;;){result^=((pr[x+1]-pr[x])/2)&1;if(!x)break;x=(x-1)&t;}
+  }
+  if(result!==u[j+1])throw Error('shifted whole-block parity mismatch');
+ }
+ shifted.push({P,firstSamples:rs,N:lane.length,rank:4});
 }
-console.log({count,actual});
+console.log({count,actual,shifted});
 ```
