@@ -116,3 +116,20 @@ for(let p=5;p<=500;p+=2)if(isPrime(p)){
  if(!match(2*k,p)||match(2*k-1,p))throw p;
 }
 ```
+
+## Exact smallest residue clock, without a large prime
+
+Let L=6 floor(m/2)+1. Every prime q≥5 with q≤L divides D_m and sees no choices; 2 and 3 also see none. For q≥5 above L, undo multiplication by 2D_m in the allowed-start residue set, so the raw address model is the divided one. The smallest prime that recovers all source switches is the first prime q≥5 above L, **skipping q=3m+2 when m is odd**.
+
+To see this, write q=6k±1. Now the divided span 6m+2 is less than 2q. Distinct movable addresses have difference 0 or ±2 mod 6, so cannot coincide modulo q. A switch is invisible precisely when *both* its alternative addresses already occur among the common addresses. For q=6k+1, the +3 address collides with a common one exactly at j≥k, and the +5 address exactly at j≤m−k−1. These conditions are disjoint since q>L implies m<2k. For q=6k−1, the +5 address collides at j≥k−1 and the +3 address at j≤m−k. Since m≤2k−1, both collide only for m=2k−1, and then only at j=k−1. Hence all but that central switch are individually recoverable at q=3m+2, and every switch is recoverable at every other eligible q. For example, with three modules the admissibility scale is 35; mod 11 hides exactly the middle switch, whereas mod 13 recovers all three.
+
+```js
+for(let m=1;m<=30;m++)for(let p=5;p<=200;p++)if(isPrime(p)&&p>6*Math.floor(m/2)+1){
+ const {common,slots}=model(m), fixed=new Set(common.map(x=>x%p));
+ const all=slots.flat().map(x=>x%p);
+ if(new Set(all).size!==all.length)throw [m,p,"movable collision"];
+ const hide=slots.flatMap((v,i)=>v.every(x=>fixed.has(x%p))?[i]:[]);
+ const want=m%2===1&&p===3*m+2?[(m-1)/2]:[];
+ if(hide.join()!==want.join())throw [m,p,hide,want];
+}
+```
