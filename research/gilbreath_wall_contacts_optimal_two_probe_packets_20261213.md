@@ -2,6 +2,8 @@
 
 This extends the [first-hit strip formula](https://github.com/eliottcassidy2000/math/commit/dd114d872054720e8ea2ad9d6444546ed0ee2c02) and the [common expiry and dyadic inverse](https://github.com/eliottcassidy2000/abstract-structures/commit/208452b6644e650afd0befd38df4d75c382959bc). Use the marked inputs as in the [four-vertex contact reset](https://github.com/eliottcassidy2000/abstract-structures/blob/ac0a2cdfb616e31c7989ec2b631e2ab70a6e9c7f/abstract-concepts/gilbreath-marked-k4-contact-reset.md). This is a sharp observer calculation for the capped contact model, not a new bound on actual prime heights.
 
+Independently, the concurrent [marked-K₄ full inverse](https://github.com/eliottcassidy2000/abstract-structures/blob/37d2053dff357de76e1c29bc5491c8eb5ec07354/abstract-concepts/gilbreath-four-vertex-all-width-contact-inverse.md) gives the same submask read and necessary taps. The new optimization here permits a packet of contacts as the target, and classifies every two-tap observer.
+
 ## Full inverse
 
 Within a wall parity-zero block, assume the strip through column r is capped at two, there is no initial marker contribution, and keep only right-side contacts that arrive in the block. Write X_s for the new marked contact and Y_s for the wall height-two flag at time s+r, with zeros before the block start. Work at output times still inside the block. In these aligned coordinates the first-hit weight at lag j is binom(r+j−1,r−1) mod 2. As an identity of causal series over F₂,
@@ -16,7 +18,7 @@ Let P be the least power of two at least r. Then
 
     Y_s XOR Y_(s−P) = [(1+z)^(P−r) X]_s.
 
-The packet contains 2^popcount(P−r) marked contacts (the offsets are the submasks of P−r). Thus width 7 has an eight-read individual inverse, but two flags eight ticks apart see the XOR of two neighboring contacts. Width 5 has the opposite asymmetry: four wall reads for an individual contact, or two wall reads for a packet of four. A dyadic width is the only one for which a single raw contact can come from two wall taps in the unrestricted interior.
+The packet contains 2^popcount(P−r) marked contacts (the offsets are the submasks of P−r). Thus width 7 has an eight-read individual inverse, but two flags eight ticks apart see the XOR of two neighboring contacts. At width 5 there are four wall reads for an individual contact, or two wall reads for a packet of four. A dyadic width is the only one for which a single raw contact can come from two wall taps in the unrestricted interior.
 
 In fact this is **optimal among all translation-invariant two-wall-tap observers giving a finite contact packet**, with no appeal to a cap on lag. Strip off any common delay; two taps have polynomial 1+z^d for some d>0. Write d=2^k m, m odd. Then
 
