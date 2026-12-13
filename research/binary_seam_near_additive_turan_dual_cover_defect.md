@@ -64,3 +64,17 @@ For any dimension e, the difference of two local assignments for the ideal addit
 - e≥4: the clique bound forbids all additive edges at once.
 
 The respective exact counts are 2, 8 and 64. In any alternating bilinear graph model \(U_i=\{(x,B(i,x)):x\in E\}\) with the kernel of \(B(i,\cdot)\) equal to \(\{0,i\}\) for \(i\ne0\), all these legal local assignments in e≤3 are equivalent under changes of the seam splitting. An ambient functional \((\alpha,\beta)\) adds \(g_i(x)=\alpha(x)+\beta(B(i,x))\). The kernel property says \(B:\bigwedge^2E\to E\) kills no nonzero decomposable vector. In dimension at most three every nonzero bivector is decomposable, so B is injective. Thus its dual supplies every alternating bilinear form, and \(\alpha\) supplies every constant. There is exactly one gauge orbit on the legal local lifts. This does not put any of the missing large spaces into the complement; Gauss's rank-seven obstruction remains independent.
+
+## A six-vertex parity witness gives a uniform fraction
+
+[Euler's balanced-subgraph criterion](https://github.com/eliottcassidy2000/translations/commit/48989c8dfa7d0ea491fe27a9afb18cebb687433d) sharpens the large-e conclusion beyond the Turán bound. For additive labels \(i+j\), any even set S of distinct vertices of XOR sum zero has balanced **complete graph**: at a vertex i, the sum of its \(|S|-1\) incident labels is
+\[
+(|S|-1)i+\sum_{j\in S\setminus\{i\}}j=\sum_{j\in S}j=0.
+\]
+If \(|S|\equiv2\bmod4\), its edge count is odd. For e≥4 take \(S=\{0,a_1,a_2,a_3,a_4,a_1+a_2+a_3+a_4\}\) for four independent vectors. This gives an explicit 15-edge parity certificate. For any proposed covectors, **an odd number of its comparisons fails** in the ideally additive model.
+
+Count all affine images of this six-set, each counted with its group multiplicity if desired. The affine group is transitive on unordered pairs of distinct points (translate one endpoint to zero and send the nonzero difference to the desired one by an invertible linear map), so each edge occurs the same number of times. Every witness contains 15 edges and must contain a failed comparison. Double counting forces at least
+\[
+\frac1{15}\binom q2
+\]
+failed comparisons in any ideal additive assignment. Thus a legal nonadditive lift must differ from the additive labels on at least **one comparison in fifteen**, uniformly in e≥4, not just on \(\Omega(q^2/e)\) comparisons. The stronger of this and the previous exact Turán quantity is valid. In the combined chart/cover estimate replace \(T(q,r_e)\) by \(\max(T(q,r_e),\lceil\binom q2/15\rceil)\). At D=0 the unnormalized affine-cover error is at least \(4\binom q2/15\); normalized by the \(q^2\) functionals this gives \(2(1-1/q)/15\). The six-vertex certificates explain why the obstruction is visible globally even though any single low-rank physical address chart can hide it locally.
