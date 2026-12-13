@@ -1,0 +1,9 @@
+# Gap-cap 10 binary collapse at depth 46 is sharp against all prime wheels
+
+The [depth 46 theorem](https://github.com/eliottcassidy2000/math/commit/e0040eb529a85e426af519ca8388a5c07355db0b) proves binary collapse on raw gap cap 10. The [earlier witness](https://github.com/eliottcassidy2000/math/commit/200f94c9956a54e985da71b514c64f5d60b6debc) shows sharpness on the 19-wheel but fails modulo 23. Filtering all 40 accepted height-two tapes yielded the following **simultaneously admissible** replacement at depth 45:
+
+    0, 10, 12, 16, 18, 28, 30, 36, 40, 42, 46, 52, 60, 66, 72, 78, 88, 96, 100, 106, 112, 120, 130, 138, 148, 156, 166, 168, 178, 186, 196, 198, 208, 210, 220, 228, 238, 240, 250, 252, 256, 262, 270, 276, 280, 282, 292
+
+These are 47 offsets of span 292. All differences are from 2 through 10 and even. The occupied class counts for primes 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47 are 1, 2, 4, 6, 10, 12, 16, 18, 22, 27, 28, 33, 31, 35, 34 respectively; these are strict on every wheel, and every prime larger than 47 automatically has a missing class. The exact apex of the normalized gap array is 2 at depth 45. These local tests take 45 short integer-difference passes and a set of residues per prime.
+
+As in the [height-three sharpness proof](https://github.com/eliottcassidy2000/math/commit/911ef0fa12a23dbaa398b61ca94b5acb1e3732e9), CRT can force every unselected intermediate odd-value position composite by assigning a different prime greater than the span. The target linear forms along the resulting arithmetic progression are admissible, so Dickson's conjecture implies arbitrarily large occurrences as **consecutive** primes. Thus no proof using only simultaneous prime-residue constraints on a single raw-gap-at-most-ten block can lower the binary cutoff below 46. The unconditional upper bound itself needs only the 19-wheel. This says nothing about arbitrary raw gaps.
