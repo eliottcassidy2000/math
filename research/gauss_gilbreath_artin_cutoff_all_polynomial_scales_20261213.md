@@ -33,3 +33,11 @@ theta B(theta) = (1-delta) integral_0^theta B(t)dt
                     + delta integral_0^(theta-1) B(t)dt,
 ```
 where the latter integral is zero when theta<=1. Thus the exact leading coefficient satisfies theta B'(theta)=delta*(B(theta-1)-B(theta)) almost everywhere. The delayed source is not decorative: dropping it would model a wheel that continued to exclude Artin primes up to the full largest offset. The formula transfers to any fixed power-size odd affine coordinate range once the geometry and any dependencies between the coordinates are justified.
+
+## Large fixed exponents match the Euler product
+
+The delay also gives a fast convergence after taking the k-asymptotic. Let L_n be the supremum of |B'| on [n,n+1] for n>=3; these are finite because B is continuous for positive t and the delayed argument stays bounded away from zero there. For n>=4,
+```
+L_n <= (delta/n) max(L_(n-1),L_n),
+```
+by integrating B' over the last unit interval in the delay equation. Since delta/n<1, L_n<=(delta/n)L_(n-1). Thus B converges to a limit with a factorial tail bound. Using the Laplace expression and integral_z^infty e^(-v)dv/v = -log z-gamma+o(1), that limit is Gamma(1-delta)e^(-gamma delta). In particular C times the limit equals c_A/2, just the odd Euler-product coefficient. This is an iterated limit (k first, then theta); it does not imply uniformity when the exponent grows with k.
