@@ -40,3 +40,30 @@ For \(p=2\), the quantization leaves only one possible mixed count in rank \(2e+
 No three meet in a nonzero vector. Thus the projected small rows form what finite geometry calls a dimensional dual hyperoval: \(2^e\) e-spaces with pairwise one-dimensional intersections and zero triple intersections. The complement must be partitioned by the \(2^{e-1}+1\) large quotient rows. To lift back, choose a splitting of V over L. A projected row P_i then lifts to the graph of a linear form \(\ell_i:P_i\to\mathbb F_2\). If \(x_{ij}\) is the unique nonzero vector of \(P_i\cap P_j\), the lift condition is precisely \(\ell_i(x_{ij})+\ell_j(x_{ij})=1\). This is an exact finite marked-edge feasibility test in addition to the complement packing.
 
 Already in rank five over \(\mathbb F_2\), the mixed count is impossible. The quotient has dimension four, and there would be three pairwise disjoint large quotient planes. Send the first two to the coordinate planes \(A,B\cong\mathbb F_2^2\); the third is the graph of an invertible \(A\to B\) map, which can be normalized to identity. Every plane avoiding these three must be the graph of an invertible T for which T−I is invertible. In \(\mathrm{GL}_2(2)\) there are exactly two: its two three-cycles on the three nonzero vectors. Thus there are only two possible projected small planes, and the two-fold incidence requirement would need each twice. Two lifts of the same plane in its three-dimensional preimage necessarily intersect, contradicting disjointness of the small rows. Consequently the largest-row family is entirely one extreme or entirely the other in this first higher-rank binary case, even though Fourier divisibility alone permits a mixture.
+
+## Rank seven over F2 also has no mixed optimum
+
+Here e=3. A mixed cover has five large six-dimensional-quotient rows and would need eight projected small rows. Normalize two of the five large quotient three-spaces to the two coordinate subspaces, and the third to the graph of I. The fourth is the graph of a matrix T such that T and T−I are invertible. Its characteristic polynomial is irreducible of degree three (a reducible cubic would have a root 0 or 1), so it is conjugate to a companion of \(x^3+x+1\) or \(x^3+x^2+1\). Exchanging the coordinate halves inverts all graph maps; the two polynomials are reciprocal. We may therefore use the companion with columns encoded as (2,4,3), where bits represent vectors of F₂³. The fifth large quotient space is a graph U with U, U−I, U−T invertible.
+
+Every projected small space must be disjoint from the large spaces. It must thus be the graph of a fourth comparison matrix R with R, R−I, R−T, R−U invertible. There are twelve possible U, and the corresponding numbers of candidate R are 0 for seven choices and 4 for five choices. In particular no choice can supply the eight distinct projections required by a mixed optimum. Here is a complete small replay of the only enumeration; the encoding stores the three binary columns in three successive groups of bits.
+
+```js
+
+const I = 1 | (2 << 3) | (4 << 6), T = 2 | (4 << 3) | (3 << 6);
+const act = (a,x) => ((x&1) ? a&7 : 0) ^
+                     ((x&2) ? (a>>3)&7 : 0) ^
+                     ((x&4) ? (a>>6)&7 : 0);
+const invertible = a => [...Array(7)].every((_,i) => act(a,i+1) !== 0);
+const bank = Array.from({length:512}, (_,a) => a)
+    .filter(a => [a,a^I,a^T].every(invertible));
+const histogram = {};
+for (const u of bank) {
+  const n = bank.filter(a => invertible(a^u)).length;
+  histogram[n] = (histogram[n] || 0) + 1;
+}
+if (bank.length !== 12 || histogram[0] !== 7 || histogram[4] !== 5)
+  throw Error("normal-form table mismatch");
+
+```
+
+This closes ranks five and seven in the binary mixed model. It does not rule out mixed rows in larger odd rank or for odd p. The apparent analogy to a single dual-hyperoval realization is not sufficient: the complementary spread must fit as well.
