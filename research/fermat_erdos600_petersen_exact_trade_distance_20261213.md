@@ -76,3 +76,22 @@ go(0);
 const sizes=Object.fromEntries(Object.entries(classes).map(([k,c])=>[k,Object.values(c).map(x=>x[0]).sort((a,b)=>a-b)]));
 if(JSON.stringify(sizes)!=='{"4":[12,24,48,48,48,48,48,48],"5":[48,48],"6":[16]}')throw Error(JSON.stringify(sizes));
 ```
+
+## Cyclic orientation on the marked orbits
+
+Building on Lagrange's distinction between the oriented and undirected optima and [Hadamard's explicit cyclic patch](https://github.com/eliottcassidy2000/math/commit/5f8e6e594f5f5805d248024c5bfdf3b58a40f7fc): **four of the eight shortest-trade orbits admit an orientation with every triangle cyclic**. Their orbit sizes and numbers of independent orientation signs are (48,4), (12,5), (48,3), (48,3). The other four shortest orbits, both five-insertion orbits and the six-insertion orbit fail. Thus at a fixed triangle there are 156 cycle-orientable shortest trades and 1,920 pairs (insertion set, cyclic orientation).
+
+Use an orientation bit for each final edge ordered by the vertex names. For each triangle i<j<k impose equal bits on ij and jk and the opposite bit on ik. The signed constraint graph is satisfiable precisely when BFS assigns consistent bits, and then has exactly 2^c orientations if it has c connected components. This also checks that the number of components is constant across a trade orbit, as relabeling changes orientation bits by a gauge but does not change the constraint graph's components. The four orbit finders and checks below run against the marked orbit replay above.
+
+```js
+function orient(dels,ins){const del=[[0,9],[0,14],[9,14]],A=R.slice();for(const e of [...del,...ins])flip(A,e);
+const id=new Map, e=[]; for(const [i,j] of U)if((A[i]>>j)&1){id.set(15*i+j,e.length);e.push([i,j]);}
+const g=e.map(()=>[]);let T=0;function edge(a,b,c){g[a].push([b,c]);g[b].push([a,c]);}
+for(let i=0;i<15;i++)for(let j=i+1;j<15;j++)for(let k=j+1;k<15;k++){
+const x=id.get(15*i+j),y=id.get(15*j+k),z=id.get(15*i+k);
+if(x!==undefined&&y!==undefined&&z!==undefined){T++;edge(x,y,0);edge(x,z,1);}}
+let vals=[],cc=0;for(let i=0;i<e.length;i++)if(vals[i]===undefined){cc++;vals[i]=0;const todo=[i];while(todo.length){const i=todo.pop();for(const [j,d] of g[i]){const t=vals[i]^d;if(vals[j]===undefined){vals[j]=t;todo.push(j);}else if(vals[j]!==t)return {T,cc:null};}}}return {T,cc};}
+const bySize=Object.fromEntries(Object.entries(classes).map(([k,v])=>[k,Object.values(v).map(([n,I])=>[n,orient(null,I).cc]).filter(x=>x[1]!==null)]));
+if(bySize[4].reduce((s,[n])=>s+n,0)!==156||
+   bySize[4].reduce((s,[n,c])=>s+n*2**c,0)!==1920||bySize[4].length!==4||bySize[5].length||bySize[6].length)throw Error(JSON.stringify(bySize));
+```
