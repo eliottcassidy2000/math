@@ -59,3 +59,15 @@ const shift=BigInt(Math.max(0,2*n+t-45));return [n,t,Number(s>>shift)/Number(d>>
 console.log([256,512,1024,2048].map(n=>rational(n,.35)));
 ```
 These are offline symmetric rejection comparisons, not a statement about first-change stopping, prime-derived cones, or the Erdős #600 gap.
+
+## Crossing to negative variance: a sharp order over the moving maximum
+
+For guarded XOR with fixed p in (0,1/2), put D=−V>0 and let M be the **true maximum modulus** of the unnormalized signed shell polynomial (not its value at phase zero). As √n≲D=o(n), the same method yields the distinct off-locking law
+```
+R/M = Θ((n/D)^(1/4)).
+```
+At the inner edge this agrees with the n^(1/8) premium; at D≍n^(2/3) it is n^(1/12) above the moving maximum. It is not an absolute limiting constant.
+
+Here are the estimates. Put y=2pq(1−cos θ). The exact maximizing y-value is y*=(t−s²n)/(n+t)≍D/n, obtained by differentiating n log(1−y)+t log(1+y/s²). Thus the two peaks lie at ±θ* with θ*≍√(D/n). The logarithm drops by Θ(n(y−y*)²) throughout a fixed neighborhood of zero, by its negative second derivative in y. With r=|θ|−θ* and δ=D^(−1/2), the maximum-normalized transform is dominated by exp(−cD r²). It has amplitude bounded below on an interval within O(δ) just to the right of θ*, where θ is comparable to θ*. The same real-log derivative gives bounded variation of the cutoff amplitude there. Outside a fixed neighborhood the amplitude and derivative are exponentially small.
+
+Center Parseval at μ*=φ'(θ*)=φ'(−θ*) for the local phase φ; equality follows by conjugate symmetry. The log-modulus derivative is O(n(θ*+|r|)²|r|) and the centered phase derivative is O(n(θ*+|r|)|r|). On the δ scale the latter is O(√n), since nθ*δ≍√n and nδ²≤O(√n); the former is no larger. Squaring and integrating under the Gaussian domination gives ℓ² mass squared O(δ) and centered second moment O(nδ). Weighted Cauchy–Schwarz now gives O(n^(1/4)δ^(1/2)). For the reverse bound restrict smoothly to the interval just right of θ*. The cubic coefficient has a nonzero limit (since D=o(n)), so |φ''|≍nθ* there, unchanged by Fourier inversion's linear phase. The filter convolution norm stays bounded. Localized ℓ² mass squared is Ω(δ), and van der Corput bounds the coefficient supremum by O((nθ*)^(−1/2)). Thus the ℓ¹ lower bound is Ω(δ√(nθ*))=Ω((n/D)^(1/4)). This uniform order is separate from [Nemenyi’s negative tail of the fixed critical scaling function](https://github.com/eliottcassidy2000/math/commit/7ae2e31e47b8d929ec30bcba8e253731df82038b), which does not in itself permit exchanging limits.
