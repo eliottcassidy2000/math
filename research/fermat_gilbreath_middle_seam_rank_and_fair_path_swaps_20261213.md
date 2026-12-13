@@ -55,3 +55,11 @@ for(let n=2;n<=10;n++)for(let a=1;a<=n;a++){
 }
 if(checks!==330)throw Error('coverage');
 ```
+
+## After revealing marks: exact residual crossing rank by matching
+
+The known-one / known-zero restrictions in [Nemenyi’s marked start sweep](https://github.com/eliottcassidy2000/abstract-structures/commit/eba9294453a0169a52468c772742ab3b211ae977) give an exact *matrix-rank* refinement. Kill intervals containing any fixed zero. Delete all fixed-one factors from every other crossing monomial. On each side, a remaining factor is a product of the nearest i free marks to the cut (possibly i=0). Thus each crossing interval now contributes a pair (i,j) of free prefix lengths. Order the original selected starts so i is nondecreasing and j nonincreasing. Cancel pairs that occur an even number of times.
+
+The remaining bipartite support graph on prefix lengths is a forest. Indeed in that order each distinct pair after the first has at least one strict coordinate change; that coordinate is a previously unseen vertex, by monotonicity. Therefore the rank of the residual crossing evaluation matrix equals the **maximum matching size of this support forest**. The monomial factors on either side are independent including the empty product, so the coefficient matrix indexed by these factors has the same rank as the evaluation matrix. A nonzero minor requires a matching, and the endpoints of a maximum matching give a nonzero minor: two different perfect matchings would have an alternating cycle in the forest. This proof works over any field for any nonzero surviving coefficients. It deliberately concerns only the crossing term; arbitrary additional interior terms are not edges of the forest.
+
+In particular, partial marks can collapse the interface by **parity cancellation**, not just by killing an interval, or by leaving branches that share a prefix and cost only one matching slot. For instance, in the four-start (0,2,4,6) band at the 21-cut, set slots 0,1,36,37 to known ones. These make the crossing products starting at 0 and 2 identical; they cancel even though no mark was set to zero. The other two remain distinct, and the residual crossing matrix has rank two rather than four (their left and right prefix lengths are distinct). This is a sharpened compression test, not an assertion about the occurrence of that completion in prime cones.
