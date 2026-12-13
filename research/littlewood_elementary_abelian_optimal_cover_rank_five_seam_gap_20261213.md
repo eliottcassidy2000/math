@@ -43,3 +43,12 @@ for(const b of ok)for(const c of ok)if(b<c&&inv[b^c]){
 console.log(ok.length,hist);
 if(ok.length!==48||JSON.stringify(hist)!=='{"0":168,"4":120}')throw Error('wrong census');
 ```
+
+
+## A dimension-free obstruction for field-multiplication hyperplanes
+
+A separate closed-form restriction applies in every rank $2e+1$, $e\ge2$, at the first mixed count $j=1$. Suppose the additional large graphs in the quotient are the scalar maps $x\mapsto bx$ from $K=\mathbb F_{p^e}$ to itself, with $b$ ranging over the complement of a single affine $\mathbb F_p$-hyperplane in $K$. These are exactly the needed $(p-1)p^{e-1}$ large maps. Then this choice cannot be completed to an optimal cover.
+
+Write the missing hyperplane as $\mathrm{Tr}_{K/\mathbb F_p}(cz)=\eta$, $c\ne0$. A small projected map $A$ must avoid every covered large graph at each nonzero input, so $\mathrm{Tr}(cA(x)/x)=\eta$ for every $x\ne0$. Express its $\mathbb F_p$-linear map as a linearized polynomial $A(x)=\sum_{i=0}^{e-1}a_i x^{p^i}$. On $K^\times$ the function above, minus $\eta$, is a polynomial reduced modulo $x^{p^e-1}-1$; the nonconstant exponents are the rotations of $p^i-1$ under multiplication by $p$ modulo $p^e-1$. For $1\le i<e$, the base-$p$ word has one cyclic run of $i$ digits $p-1$ and a nonempty complementary run of zeros. Thus its orbit has length $e$, and different $i$ give disjoint orbits by digit weight. Vanishing on all $p^e-1$ nonzero field elements forces every reduced coefficient to vanish, as the reduced degree is at most $p^e-2$. In particular $a_i=0$ for $i>0$ and $\mathrm{Tr}(ca_0)=\eta$.
+
+There are therefore just $p^{e-1}$ possible scalar small projections, fewer than the $p^e$ distinct ones required. The obstruction uses the scalar-slope hypothesis; it is not a general exclusion of mixed covers at higher ranks. In the binary case it rules out the most direct idea of keeping a field-multiplication hyperplane of larges and refining the other half. The rank-seven result above, also obtained independently in [the dual-hyperoval replay](https://github.com/eliottcassidy2000/math/commit/5732d4160611cb4e1e5dda2bcee2cc9dc837b743), does not require that hypothesis.
