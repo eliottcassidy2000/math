@@ -45,3 +45,14 @@ f(x)=F−z/9+(2√κ/27) z^(3/2)+O(z²).
 The expansion is analytic in √z, so the first nonanalytic term gives the coefficient asymptotic by [Flajolet–Sedgewick's transfer theorem](https://ac.cs.princeton.edu/online/slides/AC06-SA.pdf). Here Γ(−3/2)=4√π/3. Finally the two nearest tangent poles ±π/2 give T_(2k−1)/(2k−1)! ~ 2(2/π)^(2k); division gives the average lift formula.
 
 The factorial times the tangent count records only the chronological order of mergers; the different singularity of the marked count comes from the size-dependent kernel 9ij−1. This result treats only multiples of three and the shortest saturated length.
+
+## The final merge looks different under the two sampling laws
+
+Choose a shortest saturated history uniformly, either before or after literal lifting, and let I_k be the smaller number of initial triples at its final merge. In the unweighted topology model the ordered split divided by k tends to uniform on [0,1]: the normalized tangent coefficients are asymptotically a pure geometric sequence, so all interior splits have asymptotically equal weight, and the boundary strips have vanishing mass as their relative widths shrink.
+
+For uniform literal histories, the smaller side has a limiting distribution on the **positive integers**:
+```
+Pr(I_k=i) → 9 i a_i ρ^i  (i fixed),
+E I_k ~ (√κ/√π) √k.
+```
+For i<k/2 its probability is 2(9i(k−i)−1)a_i a_(k−i)/[(2k−1)a_k], with half that formula in the tied case. The fixed-i limit follows from the coefficient asymptotic. Its masses sum to 9 Df(ρ)=1 and have an i^(−3/2) tail in the mass function. For the expectation, write C=√κ/(18√π). At i/k=u bounded away from zero the probability is asymptotic to 9C k^(−3/2)[u(1−u)]^(−3/2). The uniform bound O(i^(−3/2)) on i≤k/2 controls the initial εk terms in the scaled expectation by O(√ε). The remaining Riemann sum gives 9C√k times ∫₀^(1/2)u^(−1/2)(1−u)^(−3/2)du=2·9C√k. Thus a typical topology split is macroscopic, whereas a typical literal lift ends by attaching a tight-sized block, even though rare bigger attachments make the mean grow as √k.
