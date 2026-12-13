@@ -52,3 +52,7 @@ for(const k of [21181,22699,24737,55459,67607]){
 The small-prime count only orders candidates for the packing. The actual check is exact, by
     gcd(A_k(m),A_k(n)) = gcd(A_k(min(m,n)),2^|m−n|−1).
 Taking the larger term minus the shorter term times the corresponding power of two proves the identity.
+
+## Complementary stronger bounds for the smaller candidates
+
+A concurrent [signed-exponent CRT digit proof](https://github.com/eliottcassidy2000/math/commit/21b262a0053e41e80279020b25b5c207f1c2d7af) strengthens the respective numerical lower bounds to 9,587,745; 1,794; 549; 2,130; and 1,915. The smaller gcd-only replay here is a separate, non-factorization certificate, not a claim of the strongest current bounds. The private-cofactor rigidity result above addresses the already established 78,557 case, not those five candidates.
