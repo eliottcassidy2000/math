@@ -54,3 +54,23 @@ $$
  L(s)<s^{1+\epsilon}.
 $$
 Otherwise the half-gap word of length $\lfloor s^{1+\epsilon}\rfloor$ would be even throughout its available row $s$. This contradicts the [power-period theorem](GILBREATH-POWER-PERIODS.md) with depth exponent strictly between $1/(1+\epsilon)$ and one. Every fixed $L(s)$ is finite by the same theorem with growing window. Consequently, in a strip where the cap-two formula applies, for any fixed $\alpha<1$ no contact from a time $s\le t^\alpha$ can contribute to the wall at sufficiently large time $t$. The age gate $t-s<L(s)$ fails, choosing $\epsilon$ with $\alpha(1+\epsilon)<1$. This removes the old contacts before testing the Lucas parity of their routes. It does not establish the cap-two premise.
+
+## A disjoint decomposition where every actual tree is finite
+
+**PROVED, including height one.** Mark each positive child by its larger parent and iterate until the top. The [source trees](../../../research/gilbreath_disjoint_triangle_wedge_obstruction_marked_colors_20261213.md) are disjoint even if the full input triangles overlap. Every one of these trees on the infinite prime tape is **finite**, yet their depths are unbounded. More quantitatively, as $t\to\infty$,
+$$
+ \min\{s:\text{a positive cell at depth }t\text{ has winning source }s\}
+/\log\log t\longrightarrow\infty.
+$$
+An empty minimum means infinity. The same holds on restricting births and descendants to orange.
+
+To see the qualitative assertion, an infinite tree with at most two children per vertex would have an infinite path by choosing an infinite subtree at every step. The column can decrease only finitely often, and the nonnegative integer height can strictly decrease only finitely often. Eventually a fixed column would be constant forever, contrary to the [power-period theorem](GILBREATH-POWER-PERIODS.md). Unbounded depths already follow from the actual prime patterns above.
+
+For the quantitative statement put $n=t+1$, assume $s\le\log n$ (larger indices already suffice) and fix $0<b<1$. Form disjoint time bands $[\lfloor u^b\rfloor,u)$ starting at $u=n$ and replacing $u$ by $\lfloor u^b\rfloor$ until $u<(\log n)^3$. On each band the path either makes a left move internally or stays at a single column $x\le s\le \sqrt u$. In the latter case statement 4 of the power-period theorem forces both parities on the band, so at least one odd payment occurs internally. Uniformity in the starting column is essential. Thus
+$$
+ s+g_s\ \ge\ \#\text{bands}\ \ge\
+ (1-o(1))\frac{\log\log n}{|\log b|}.
+$$
+Indeed while above the cutoff the logarithms follow $v\mapsto bv+O(1)$, giving bounded additive error in $v$ for fixed $b$. Left moves cost at most $s$ in total and odd payments at most $g_s$. By the prime number theorem $q_s\ll(s+1)\log(s+2)$ and [the short interval estimate used for the route gcd](GILBREATH-ROUTE-GCD.md) puts a prime in $(q_s,q_s+q_s^{3/4}]$ for all large $s$. Thus $g_s=O(s+1)$. Letting $b$ tend to one proves the assertion.
+
+This is a bound on how far out sources must originate. To give the sharp wedge by a uniform lifetime estimate alone one would need control on a linear scale, for example $t\le s/4$ since $x\ge s-t$. The finite branch at $113\to127$ already shows why conditions on age alone can be stronger than conditions on the actual marked position.
