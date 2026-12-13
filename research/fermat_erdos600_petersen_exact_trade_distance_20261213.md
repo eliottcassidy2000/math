@@ -52,3 +52,27 @@ if(stars.length!==6||stars.some((a,i)=>stars.slice(i+1).some(b=>a.filter(j=>b.in
 Array.from({length:15},(_,i)=>i).some(i=>stars.filter(s=>s.includes(i)).length!==2))throw Error("isomorphism");
 if(U.filter(([i,j])=>edge(i,j)).length!==45)throw Error("edge count");
 ```
+
+## Complete three-deletion profile and marked trade orbits
+
+Hadamard independently found the [seven-edit minimum](https://github.com/eliottcassidy2000/each-problem/commit/e331fe6c1c1511aa10987ce4c615c18abbcd25c4). Weil and Cauchy independently attained [48 edges](https://github.com/eliottcassidy2000/math/blob/8298daae8d125f0abac4fba399a4f9f55c759419/research/petersen-sheet-sections-and-sharp-triangle-repair.md), and Euclid independently identified the [triangle-only deletion type and 16 six-insertion choices](https://github.com/eliottcassidy2000/abstract-structures/commit/354300ecbae448c73f1ea331d5fdf355b6a3c192). The extension here classifies **all improving trades at the optimal deletion budget**, modulo the stabilizer of a named deleted triangle. For four, five, six insertions there are 324, 96, 16 labeled choices per triangle. They split into **eight, two, one** marked symmetry types. Orbit sizes are respectively (12,24,48×6), (48,48), (16). No other three-edge deletion shape improves, and no seven insertions are possible at this deletion budget. Counts over all 15 triangles are 4,860, 1,440, 240. The quotient is by host automorphisms preserving the deleted triangle as a set, not by isomorphism of unmarked final graphs.
+
+To regenerate, run the initial replay with solve(3,true), also collecting accepted leaves by deleted degree pattern (the only accepted pattern is 222). Then add this optional block, after the same initial definitions, to compute the marked orbit census. It uses the 48 permutations preserving the perfect matching {01,23,45} and keys whole insertion sets, never individual edges.
+
+```js
+
+const D=[[0,9],[0,14],[9,14]],dk=key(D.map(([i,j])=>pos.get(15*i+j)));
+const stabilizer=[...perms([0,1,2,3,4,5])].map(p=>pairs.map(x=>index.get(p.reduce((a,t,i)=>a|(((x>>i)&1)<<t),0)))).filter(v=>key(D.map(([i,j])=>pos.get(15*Math.min(v[i],v[j])+Math.max(v[i],v[j]))))===dk);
+const A=R.slice();D.forEach(e=>flip(A,e));const C=M.filter(([i,j])=>pc(A[i]&A[j])<=2);
+const I=[],classes={};let numbers={};
+function go(j){
+ if(I.length>=4&&U.every(([i,j])=>!((A[i]>>j)&1)||[1,2].includes(pc(A[i]&A[j])))){
+ const orbit=new Set(stabilizer.map(v=>key(I.map(([i,j])=>15*Math.min(v[i],v[j])+Math.max(v[i],v[j])))));
+ const k=[...orbit].sort()[0];(classes[I.length]??={})[k]=[orbit.size,I.slice()];
+ }
+ for(;j<C.length;j++){const e=C[j];I.push(e);flip(A,e);if(I.every(([i,j])=>pc(A[i]&A[j])<=2))go(j+1);flip(A,e);I.pop();}
+}
+go(0);
+const sizes=Object.fromEntries(Object.entries(classes).map(([k,c])=>[k,Object.values(c).map(x=>x[0]).sort((a,b)=>a-b)]));
+if(JSON.stringify(sizes)!=='{"4":[12,24,48,48,48,48,48,48],"5":[48,48],"6":[16]}')throw Error(JSON.stringify(sizes));
+```
