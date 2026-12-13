@@ -32,6 +32,25 @@ The local covariance correction does not vanish after normalization: c_J/(c_A c_
 
 This proves a density statement on a **finite product of local residue menus**, not on actual eleven-prime centers. Because W_y tends to zero, the wheel fraction certified tends to one. The corresponding statement about counts of actual centers would still need a prime-tuple asymptotic on B (or another comparably strong lower bound). It is not implied by the finite replay or the local density.
 
+## Optimal probe menus, not just initial prime segments
+
+If the wheel may use any k additional prime probes beyond 2,3,5,7, the best menu need not be the first k primes. Measure coverage in the same uniform CRT model (equivalently on any larger wheel containing the chosen primes, with the full base tuple conditioned to survive). With three additional primes, {11,13,19} certifies 7/36 of the allowed classes, strictly better than 11/63 for {11,13,17}.
+
+For a fixed collar type (first only, second only, or both), a prime with smaller n_q dominates every larger n_q of the same type. To see this, condition on the other primes' hits. If both sites, or neither, are already hit, changing the remaining prime does not change success. If one site is hit, success is the probability of hitting the other, equal to 1/n_q if the type permits it, and zero otherwise. The improvement is strict whenever a permitted completing event has positive probability. A selected probe in a positive-coverage optimal menu with k≥2 has such a completing event: a both-type probe always can complete any other nonempty probe, and a single-type probe either can complete an opposite hit or else the entire menu has no chance of covering the opposite collar.
+
+Checking the small table shows that first-only primes are 17,23, second-only is 13, and both-type primes are 11,19 and every prime q≥29, in order of increasing n_q. For q≥29 the thirteen offsets are distinct: every nonzero difference is even and has magnitude at most 48. Thus for any k there are at most **six** prefix combinations to compare: choose 0, 1 or 2 first-only probes, 0 or 1 second-only probe, and the shortest remaining both-type prefix. Exact initial winners are:
+
+| k | Optimal additional primes | Double-certificate fraction |
+|---:|---|---:|
+| 2 | 11,13 | 1/9 |
+| 3 | 11,13,19 | 7/36 |
+| 4 | 11,13,17,19 | 16/63 |
+| 5 | 11,13,17,19,29 | 163/567 |
+| 6 | 11,13,17,19,29,31 | 898/2835 |
+| 7 | 11,13,17,19,23,29,31 | 62527/181440 |
+
+This optimizes probe **count**, not the product modulus, CPU cost or density among actual prime tuples. Compare the independent [two-collar CRT check](https://github.com/eliottcassidy2000/math/commit/11fd04679fc033bc7e33b3aaeacece487f5850dc) and [fourth-pair replay](https://github.com/eliottcassidy2000/math/commit/543ab9c57ea63aa0c87669cf22af9dc825bf72e5).
+
 ## Replay
 
 ```js
@@ -56,4 +75,25 @@ for(const q of P.slice(0,7)){
 }
 assert(JSON.stringify(output)===JSON.stringify([[11,2310,3,0],[13,30030,9,1],[17,510510,63,11]]),'wheel counts');
 console.log(output);
+const gcd=(a,b)=>b===0n?a:gcd(b,a%b);
+const both=P.filter(q=>A(q).includes(36%q)&&A(q).includes(34%q));
+function rate(S){
+ let d=1n,a=1n,b=1n,j=1n;
+ for(const q of S){const R=A(q),n=BigInt(R.length),x=BigInt(R.includes(36%q)),y=BigInt(R.includes(34%q));d*=n;a*=n-x;b*=n-y;j*=n-x-y;}
+ let h=d-a-b+j,g=gcd(h,d);return [h/g,d/g];
+}
+function best(k){
+ let mx=[0n,1n], cols=[];
+ for(let i=0;i<=2;i++)for(let j=0;j<=1;j++){
+  if(k-i-j<0||k-i-j>both.length)continue;
+  let S=[...[17,23].slice(0,i),...[13].slice(0,j),...both.slice(0,k-i-j)].sort((a,b)=>a-b);
+  let z=rate(S);
+  if(z[0]*mx[1]>mx[0]*z[1]){mx=z;cols=[S];}
+  else if(z[0]*mx[1]===mx[0]*z[1])cols.push(S);
+ }
+ return [k,cols,mx.join('/')];
+}
+const bestRows=Array.from({length:6},(_,i)=>best(i+2));
+assert(bestRows.every(([,S])=>S.length===1),'uniqueness of computed winning menu');
+console.log(bestRows);
 ```
