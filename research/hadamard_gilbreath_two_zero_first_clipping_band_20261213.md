@@ -1,0 +1,13 @@
+# Two-zero capped cooling spectra when H <= D <= 2H
+
+Build on the [linear two-zero even–odd law](https://github.com/eliottcassidy2000/math/blob/cf55bcdbcfcc40f11712b741e9f8749cd209e4e9/research/hadamard_gilbreath_two_zero_clipped_linear_clock_20261213.md) and [the one-mark clipped clock](https://github.com/eliottcassidy2000/math/blob/f45602d8cf3c818f6d88768c2bd8c7551b9925f3/research/gilbreath_bounded_amplitude_clipped_dyadic_clock_erdos_20261213.md).
+
+For 0<H<=D<=2H, mark 0 and L and require that both finish at zero, that every output on [0,L] lie in [0,H], and that each of t drivers be at most D. The exact maximum is (t-2)D+2H for even t>=2 and (t-1)D for odd t. Every smaller nonnegative real span works; for integers exactly the even spans work.
+
+**Odd bound.** Unfold the zero entrance as a signed sum: the smaller sign class has at most (t-1)/2 positions. Its weight is half the total. The other entrance cannot exceed the total driver weight, so L<=(t-1)D.
+
+**Even bound.** Suppose L>(t-2)D+2H. For i<=t-2, the current full interval has upper endpoint at least L-iD>2H>=D, since the upper marked entrance loses at most D per tick. Hence the first t-1 folds split or touch their current interval at the driver, preserving a zero in the range. This forces the final driver to be at most H. Unfold zero as before. If the class containing that driver has at most t/2 ticks, its weight is bounded by (t/2-1)D+H. Otherwise the opposite class has at most t/2-1 ticks and satisfies the same bound. Doubling proves the desired contradiction.
+
+**Construction of every smaller span.** A warm-up pair (v,v) fixes heights in [0,v]; on the whole interval [0,U] with U>=2v it sends the upper mark to U-2v and the new range is [0,max(v,U-2v)]. For even t, first use up to (t-2)/2 warm-up pairs, each with v<=D, to account for the excess beyond 2H. The remaining span d<=2H is handled by the pair (d/2,d/2). When any positive warmup is used the residual is chosen exactly 2H, which is at least every v, so the upper mark remains the interval maximum all along. For odd t>=3 use up to (t-3)/2 warm-up pairs to reduce to span 2D, or none for L<=2D. On remaining span 2v<=2D, use (v,min(v,H),v-min(v,H)): both endpoints descend to zero and the full image is capped since v<=2H. Pad unused slots with zero drivers at the start. Integer constructions work whenever the starting span is even, which is necessary by parity.
+
+For H=2,D=3, maxima at t=2,3,4,5,6,7 are 4,6,10,12,16,18. The first extra clipping band is thus completely classified: even t loses 2(D-H) from the naive driver sum, while odd t still loses a complete D. This is an abstract fold law, not a prime-occurrence assertion.
