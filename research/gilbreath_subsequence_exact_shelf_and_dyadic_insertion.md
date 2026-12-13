@@ -21,6 +21,15 @@ The top half-gaps are first differences of q, and absolute differences become or
 
 For completeness, if the current shelf is `[a,b]_2` and the driver is c, the successor maximum is `max(|a-c|,|b-c|)`. Its minimum is `a-c` for `c<a`, `c-b` for `c>b`, and `(c-a) mod 2` otherwise. The two branches of the image form a single step-two interval because they share the minimum when both branches exist. That is why the *current* extrema suffice, provided the minimum is recomputed from the whole interval.
 
+## Reinsertion at a dyadic width can make the actual apex worse
+
+[Hardy's non-dyadic reversal](https://github.com/eliottcassidy2000/math/blob/adbed4fba5a3cff894be73b42ed923cfb30e806b/research/hardy_gilbreath_reinsertion_same_parity_breaks_merged_apex_20261213.md) motivates testing exactly the widths at which parity forgets *every* insertion position. Both lists in each comparison below have collapsed shelves at every prefix and binary apices at every proper prefix.
+
+* **Width 8 after insertion:** `3,5,7,11,17,29,53,59,61`. Inserting 59 transforms apex 1 (merge tick 5) into apex 3 (singleton shelf at tick zero). This endpoint/list is the first and is unique at its endpoint among width-8 reversals preserving parity.
+* **Width 16 after insertion:** `3,5,7,11,13,17,23,29,31,37,41,43,59,61,67,73,79`. Inserting either 43 or 67 into its respective deletion gives apex 2 instead of 0, and moves the genuine merge from tick 7 to tick 5 in both cases. After the new merge the common height is `1,0,0,4,4,4,3,3,2,2,2,2` including the height at the merge tick. This is the first and unique final list at its endpoint among width-16 same-parity reversals. Its subset of omitted primes differs from the four-omission witness reported independently at the same endpoint.
+
+Neither result conflicts with the parity lemma: knowing that a restored leaf cannot change the apex bit at a dyadic width does not bound the resulting height. Both lists still omit other primes.
+
 ## Replay
 
 ```js
