@@ -27,3 +27,16 @@ Write c_ij for the coefficient of X^iY^j. Choose L≥max(i+j) across its support
 * If the common outer totals are R,C, scale every row width by C and every column width by R to make both outlines RC×RC. This multiplies area weights by one common factor and translates every scalar observable by one common constant, so the coincidences survive.
 
 For the real-placement contrast, two distinct integer pairs (u,v) and (u',v') can have the same observable for at most one positive ratio (D−a)/(D−b): the equality is a linear equation in that ratio with constant logarithms of integer ratios. Excluding the countable union of those exceptional values makes the scalar labels injective at every size. The existing conjugate inverse then decodes the weighted law and hence each multiplicity. The polynomial construction shows that changing to finitely many rational probes does not yield this size-independent injectivity.
+
+## Exact dyadic collision ideal and sharp exponent range
+
+Reduce each directional pair (m,n) to be primitive and retain it once. Among dyadic widths, the polynomial test is also necessary if both width histograms must agree. Equal area-weighted observable laws give P(z^m,z^n)=0. The kernel of this substitution in Q[X,Y] is exactly (X^n−Y^m): divide by the polynomial monic in X; in the remainder the X degrees are below n, so two distinct monomials cannot have the same power after substitution (coprimality implies the X degrees would differ by a multiple of n). In particular the direction factor is irreducible, since this kernel is prime. Equal unweighted histograms give the two other linear divisibilities by evaluation at 1/2. The primitive direction factors and the two histogram factors are pairwise nonassociated irreducibles, so the product divides the area-weighted difference polynomial. This is the weighted analogue of the archive's [chessboard switching polynomial](https://github.com/eliottcassidy2000/math/blob/1c197d1faa44a45cf4f1b7a80cac34dcd9affdaa/05-knowledge/results/chess_transpose_39_right_triangle_20261205/README.md).
+
+Consequently a nonzero dyadic collision preserving both histograms needs row exponent span at least 1+∑n and column exponent span at least 1+∑m, and the generating product attains both simultaneously. Indeed in each variable its degree is the stated sum and its lowest degree is zero. Degrees and lowest degrees add under multiplication, since the coefficient ring in the other variable is a domain.
+
+For the two directions (1,1) and (2,1), an explicit pair before optionally squaring the outline is below. The triples are (row width, column width, multiplicity).
+```
+X: (8,2,8), (2,16,4), (2,4,4), (4,1,8), (1,8,4)
+Y: (4,8,4), (4,4,4), (8,1,8), (1,16,4), (2,2,8)
+```
+Each mask has 28 blocks, outer size 116×136, and retained area 352. Their ordered shape lists differ, despite identical width histograms and identical full curves on both placements.
