@@ -248,3 +248,15 @@ int main(void){
 ```
 Expected first=33359. For the four-step cap stated above, a sharpness
 example is (0,0,3,1,0), whose depth-four output is 2.
+
+### Wider finite run
+
+In the preceding replay set N=65536 and X=1200000. Replace
+`m>1&&i<24&&t>=27000` by `m>1&&i<128`, and replace both product limits 256 by 4096.
+With those parameters the first unproved depth is **63,645**;
+the left cap is at most one at every depth through **63,644**.
+The 65,536-half-gap tape ends at prime 821651. This is an exact
+larger finite certificate, not evidence that a fixed guard width
+is sufficient universally. In the narrower run, an ordinary
+integer-triangle check confirms that the actual entry at its first
+uncertified depth 33,359 is zero.
