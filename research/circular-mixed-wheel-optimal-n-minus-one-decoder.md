@@ -47,3 +47,40 @@ if(tests!==40800)throw Error("test count");
 ```
 
 This concerns the route decoder; it gives no prime-occurrence claim.
+
+## Stronger physical version: every read can have length n−2 or n−1
+
+There is also an optimal bank using **only complements of singleton sites or adjacent pairs**, for every n>=5 (no congruence restriction on n). The arithmetic reads here are modulo 3. On a collision let T be the total signed difference in F3. Omitting a singleton i means δ_i=T; omitting an adjacent pair i,j means δ_i+δ_j=T. This turns each connected chain of named pairs into an alternating sequence of two values.
+
+Reserve four consecutive final positions for one unanchored chain of length three, followed by one unanchored singleton. Cover the first s=n−4 sites by anchored chains or singleton anchors so that K sites are fixed to T and the others to zero, with K≡1 mod 3. This uses exactly s omissions: one singleton omission for each anchor, plus one pair for each chain edge. For s=1 use a singleton; s=2 use the pair (0,T) anchored at its last site; s=3 use (0,T,0) anchored at its middle. For s>=4 choose K in [ceil(s/2),s] congruent to 1 mod 3, and use s−K locked pairs (0,T) and 2K−s locked singletons T. In the latter case the locked segment ends in T.
+
+Read the complements of the two adjacent pairs of the free chain. Its values are now (X,T−X,X), and the last singleton is Y. Taking the total difference gives T=KT+T+X+Y, hence Y=−T−X. Thus all four projective directions occur: T has K copies, X has two, and T−X,T+X one each. For the parity window, omit just the first X if K is odd. If K is even, omit the adjacent pair consisting of the final locked T and the first X (the final locked site is T in every construction where K is even). The kept sites have odd count in each of the four directions. The projective criterion proves injectivity. There are s+2=n−2 ternary windows and one parity window, attaining the endpoint-tree lower bound while every read spans almost the entire circle.
+
+Checked 32736 binary inputs at widths 5 through 14 for this long-only version.
+
+```js
+function longBank(n){
+ const s=n-4,G=[];
+ let K=1;
+ if(s===3)G.push([1],[0,1],[1,2]);
+ else {
+  if(s>=4){K=Math.ceil(s/2);while(K%3!==1)K++;}
+  const z=s-K;let i=0;
+  for(;i<2*z;i+=2)G.push([i+1],[i,i+1]);
+  for(;i<s;i++)G.push([i]);
+ }
+ G.push([s,s+1],[s+1,s+2]);
+ const B=(K&1)?[s]:[s-1,s];
+ return {G,B};
+}
+let checks=0;for(let n=5;n<=14;n++){
+ const {G,B}=longBank(n),S=new Set();
+ for(let x=0;x<1<<n;x++){
+  const a=Array.from({length:n},(_,i)=>(x>>i)&1),T=a.reduce((s,v)=>s+v,0);
+  const key=G.map(o=>(T-o.reduce((s,i)=>s+a[i],0))%3).join("");
+  S.add(key+((T-B.reduce((s,i)=>s+a[i],0))&1));checks++;
+ }
+ if(S.size!==1<<n||G.length!==n-2)throw Error("long "+n);
+}
+if(checks!==32736)throw Error("count");
+```
