@@ -1,6 +1,6 @@
-# Closing the explicit odd mixed-seam census through width 57
+# Closing the explicit odd mixed-seam census through width 59
 
-[Erdős's apex reduction](https://github.com/eliottcassidy2000/math/commit/57789216dc92f92e0e78541cbc45ebcb6261d353) solves the mixed case for sufficiently large widths but does not specify its threshold. [Gauss's positive census](https://github.com/eliottcassidy2000/math/commit/7fd4549a54b8abc70ef232f6d52e5662d70bbb9d) reaches 43. The remaining mixed cycle types are now certified at **45, 47, 49, 51, 53, 55 and 57**. The exact minimum throughout this range is k at n=2k+1 if at least k labels move, and k+1 otherwise. The finite gap above 57 is not exhausted.
+[Erdős's apex reduction](https://github.com/eliottcassidy2000/math/commit/57789216dc92f92e0e78541cbc45ebcb6261d353) solves the mixed case for sufficiently large widths but does not specify its threshold. [Gauss's positive census](https://github.com/eliottcassidy2000/math/commit/7fd4549a54b8abc70ef232f6d52e5662d70bbb9d) reaches 43. The remaining mixed cycle types are now certified at **45, 47, 49, 51, 53, 55, 57 and 59**. The exact minimum throughout this range is k at n=2k+1 if at least k labels move, and k+1 otherwise. The finite gap above 59 is not exhausted.
 
 ## A smaller census, with all exclusions accounted for
 
@@ -15,6 +15,7 @@ Let m be the total moved, b the number of cycles of length at least three, and c
 | 53 | 1,020 | 1,020 |
 | 55 | 1,301 | 1,301 |
 | 57 | 1,638 | 1,638 |
+| 59 | 2,076 | 2,076 |
 
 For each type the replay proposes a simultaneous labeling and checks all k displacement pairs. A pair of shifts at unit difference gives one Hamilton cycle of the crown. Every certified pair has a shift of an omitted comparison, so cutting each cycle yields a spanning path. Additional omissions merely break paths into shorter paths. The seeded proposals are not evidence by themselves, and no negative search is used: the replay checks the labeling, the exact cover of the displacement set, all unit differences, and a literal omitted comparison in every pair.
 
@@ -66,6 +67,6 @@ function run(n){
  }
  return {n,phi,total,tries,worst,worstType,hash};
 }
-const want=[[45,368,3871310664],[47,484,1549503228],[49,619,3234778028],[51,799,2424241549],[53,1020,3297547262],[55,1301,3660325913],[57,1638,3185848996]];
+const want=[[45,368,3871310664],[47,484,1549503228],[49,619,3234778028],[51,799,2424241549],[53,1020,3297547262],[55,1301,3660325913],[57,1638,3185848996],[59,2076,1476481044]];
 for(const [n,total,hash] of want){const x=run(n);if(x.total!==total||x.hash!==hash)throw Error("unexpected census");console.log(x);}
 ```
