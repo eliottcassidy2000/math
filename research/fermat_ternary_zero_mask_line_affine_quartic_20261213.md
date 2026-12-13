@@ -33,13 +33,25 @@ On the first two coordinates take Φ(x)=x₁²x₂² and z(x)=2(x₁,x₂)+∇Φ
 ```
 E = 2(d₁²+d₂²) + d₁²d₂² + 2J².
 ```
-When (d₁,d₂)=(0,0) this is zero. Otherwise the constant part is 2, so the label is 2(1+J²), which is 1 or 2 and never zero. With d=e₁, changing w₂ from zero to one changes the scalar from 2 to 1. The binary zero mask still consists of precisely nine parallel codimension-two flats, and attains the full-scalar invariant sector's optimum. This shows strict inclusion of fields and a failure of scalar recovery from invariant flags; it does not show that the best weakly invariant zero mask has a lower cost than the fully invariant one.
+When (d₁,d₂)=(0,0) this is zero. Otherwise the constant part is 2, so the label is 2(1+J²), which is 1 or 2 and never zero. With d=e₁, changing w₂ from zero to one changes the scalar from 2 to 1. The binary zero mask still consists of precisely nine parallel codimension-two flats, and attains the full-scalar invariant sector's optimum. This shows strict inclusion of fields and a failure of scalar recovery from invariant flags. A stronger construction below also separates the two minimum costs.
 
 The quartic gradient is a finite ternary counterpart to a loss between marked scalar data and an unmarked edge summary. It does not furnish an analytic absolute-shtuka object.
 
+## A 27-row zero-error board: the weak minimum really differs
+
+Add one coordinate and one quadratic term to the previous example:
+```
+z(x₁,x₂,x₃) = 2x + ∇(x₁²x₂²) + (−x₂x₃, x₁x₃, 0).
+```
+Use the same J=w₁d₂−w₂d₁. The added quadratic term contributes precisely d₃ J: the two terms involving w₃ cancel. The centered scalar is therefore
+```
+E = 2(d₁²+d₂²+d₃²) + d₁²d₂² + 2J² + d₃ J.
+```
+If (d₁,d₂)≠(0,0), this is 2(1+(J+d₃)²), which never vanishes. If (d₁,d₂)=(0,0) but d₃≠0, the scalar is 2d₃², again nonzero. Thus every one of the 351 unordered edges of the 27-row board is good. It is an explicit construction, and optimal even without any invariance condition. In contrast the full-scalar invariant ternary sector has minimum 27 errors at 27 rows. For every r≥3 the projection onto these three coordinates gives a translation-invariant zero mask with 27 parallel codimension-three fibers and at most (q/2)(q/27−1) zero edges, strictly below the full-scalar invariant minimum. No lower bound of that form is asserted for r>3.
+
 ## Exact replay
 
-This checks the normal-form dimension by eliminating the actual line system for ranks 1–4, and tests every ordered pair of the 27-row witness.
+This checks the normal-form dimension by eliminating the actual line system for ranks 1–4, tests every ordered pair of the lifted two-coordinate witness, and checks all 351 unordered edges of the three-coordinate witness.
 
 ```js
 
@@ -74,4 +86,15 @@ for(const x of I)for(const y of I){
  if(e!==((d[0]||d[1])?mod(2*(1+D*D)):0))throw Error([x,y,e]);
 }
 
+
+const z27=([a,b,c])=>[mod(2*a+2*a*b*b-b*c),mod(2*b+2*a*a*b+a*c),mod(2*c)];
+let pairs=0;
+for(let i=0;i<I.length;i++)for(let j=0;j<i;j++){
+ const x=I[i],y=I[j],za=z27(x),zb=z27(y),
+       d=y.map((b,k)=>mod(b-x[k])),w=x.map((a,k)=>mod(2*(a+y[k]))),J=mod(w[0]*d[1]-w[1]*d[0]);
+ const value=mod(d.reduce((v,b,k)=>v+b*(zb[k]-za[k]),0));
+ if(value===0||value!==((d[0]||d[1])?mod(2*(1+(J+d[2])**2)):2))throw Error([x,y,value]);
+ pairs++;
+}
+if(pairs!==351)throw Error(pairs);
 ```
