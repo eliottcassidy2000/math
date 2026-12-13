@@ -33,3 +33,5 @@ function visit(i,m,k){
 visit(0,0n,0);K.sort((a,b)=>a-b);
 if(K.length!==144||K.slice(0,5).join()!=='78557,2191531,2510177,2576089,7134623')throw Error('census');
 ```
+
+The 144 covers fall into just two dihedral clock orbits, each of size 72. Apply n↦±n+s mod 36 simultaneously to every marked class. The first representative is Selfridge's address; the smallest odd multiplier representative outside its orbit is 8184977, with address (0,1,1,3,11,23,8). Verification consists of generating the 72 named transforms of both addresses and checking that their union has 144 elements; transport preserves coverage, so the clock census gives exhaustiveness. Thus the 27-phase is not sacred in absolute terms: the phase can be moved by an exponent translation while the integer CRT price changes.
