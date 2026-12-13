@@ -34,6 +34,16 @@ Writing `s−1=2t`, its progression is `(p+1)/2=t(4k−1)` for a positive intege
 
 The natural lattice move is the unimodular matrix with rows ((0,1),(-1,C)). It preserves one indefinite quadratic form and gives one positive successor at fixed trace, unlike the three independent branches of the primitive Pythagorean triple tree. On the graph side, an edge in the intersection is not merely a pair of independently found local marks: multiplication and descent force them to be identical. This is a stronger registration constraint than projecting both colors onto the same character cut. A useful next question is to quantify the exception set and explain what allowing two different edges at one first denominator recovers.
 
+## Quantitative upper bound for exceptions
+
+The number of primes `p≤X, p≡1 mod 4` that admit no shared edge is **`O(X/(log X)^(3/2))`**. This is an upper bound only, not a lower bound or a statement of the true order.
+
+Sift the integers `n≤X, n≡1 mod 4`. For each odd prime `ell≤z=X^(1/10)` forbid `n≡0 mod ell` and, if `ell≡3 mod 4`, also forbid `n≡−1 mod ell`. A missed prime above z survives by the exact test. The forbidden count is `nu(ell)=1+1_(ell≡3 mod 4)`. For squarefree d supported on those primes, the count in all forbidden classes at d is `(X/4)alpha(d)+O(nu(d))`, with multiplicative `alpha(ell)=nu(ell)/ell` and `nu(d)`, by CRT.
+
+For clarity the upper-bound sieve here only needs the following elementary optimization. Put `g(ell)=alpha(ell)/(1−alpha(ell))`, multiplicative, and `G=sum_(d≤z) g(d)` over the supported squarefree d. Majorize the surviving indicator by the square of the sum of the sieve weights over the forbidden divisors of n, with `lambda_1=1`. The main quadratic form is `sum lambda_d lambda_e alpha(lcm(d,e)) = sum_r y_r²/g(r)`, where `y_r=sum_(r|d) lambda_d alpha(d)`. This follows from expanding `1/alpha(gcd(d,e))=sum_(r|gcd(d,e)) 1/g(r)`. Use `y_r=mu(r)g(r)/G`; Möbius inversion gives `lambda_1=1` and main term `1/G`. Also `|lambda_d| ≤ 1`: its value in absolute magnitude is `g(d)/(G alpha(d))` times the sum of `g(k)` over `k≤z/d, gcd(k,d)=1`. The sum defining G contains every such k times every divisor of d, so the inequality follows from `prod_(ell|d)(1+g(ell))=g(d)/alpha(d)`. The total error is at most `O(z^4)` by bounding `nu(lcm(d,e))≤z²` termwise.
+
+To see `G ≫ (log z)^(3/2)`, choose `y=z^(1/10)`. Normalize the Euler product `prod_(3≤ell≤y)(1+g(ell))` to a probability measure on squarefree d. Each ell is included independently with probability `alpha(ell)`, so the expected log d is at most `2 sum_(ell≤y) log(ell)/ell = (2+o(1))log y`. Markov leaves a fixed positive fraction of the product at d≤z. The product is `≍(log y)^(3/2)` by Mertens for primes and for the class 3 mod 4, as the quadratic terms in the logarithm are summable. The main term dominates `O(z^4+z)`. This rate concerns the intersection carrier only, not Erdős–Straus exceptions overall.
+
 ## FINITE-EXACT replay
 
 At height 512 the two enumerations agree: 79,852 primitive pairs, 292,238 ordered label tests and 384 shared edges (before selecting the prime).
