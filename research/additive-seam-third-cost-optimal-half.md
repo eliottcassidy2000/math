@@ -60,3 +60,9 @@ for(const q of [64,128,256]){
  console.log({q,costs:[a0.m,a1.m,a2.m],checkedHalves:2*(q-1)});
 }
 ```
+
+## Exact ordering cost: bandwidth 5q/16
+
+[Hadamard's parallel proof](https://github.com/eliottcassidy2000/math/blob/1af52303d49a6197677ae9818b19c2d9c040ef3e/research/additive_seam_third_cost_one_row_annihilator_20261213.md) forces the optimal-half branch unconditionally for q≥65,536. In particular the following exact unlabeled observation applies to that unrestricted third level. Write s=q/8. On deleting the edited vertex x, four whole s-cliques lie in the other phases on which its covector evaluates to one, three whole s-cliques lie in phases on which it evaluates to zero, and the eighth clique has size s−1 and is x's original fiber. The vertex x is joined to every vertex of the first four cliques and of the short clique, and to none of the other three cliques. Thus its degree is 5s−1 and the graph has one such unlabeled shape. This differs from [the second-cost shape](https://github.com/eliottcassidy2000/math/commit/20c1c01944e0163841bff4a131d53710867a91c0), where each fiber is cut in half by the edit.
+
+Any vertex order of bandwidth w then has 2w≥5s−1. Conversely, list the five neighbor cliques consecutively, placing x at the median of this 5s-vertex connected component; the three isolated cliques can go at the end. Edges incident to x span at most 5s/2, and internal clique edges span at most s (one clique may be interrupted by the insertion). Since s is even, the exact bandwidth is 5s/2=5q/16. This is the best over *all* orderings, so no A203069 address order can beat it; it does not claim that the given A203069 order attains it.
