@@ -10,7 +10,7 @@ Work in normalized coordinates and double once at the end. Keep a fixed anchor a
 
 At primes 3,5,7 each union box, including the anchor as a residue, has the support of {0,2,3,5,6,8}; it is proper (misses 1,4,4, respectively). Doubling preserves properness at every odd prime and forces a single class at 2. At 17 the occupied normalized residues are {0,2,3,6,8}, plus 5 precisely when some switch is zero. Since every corner has the same cardinality the local factor ratio is (17−5)/(17−6).
 
-For each remaining prime p≤6m+1, discard every start whose full six-label union meets a chosen forbidden class r≠3 (mod p). Among the p−1 available classes a surviving candidate meets at most six, so some r kills at most a 6/(p−1) fraction of the current candidates. All these p are ≥11. After all these deletions at least `N·D_m` remain, where `D_m` is the product of `1−6/(p−1)` over the remaining primes p≤6m+1. At least that many candidates. Pick m when N≥ceil(m/D_m). Primes above 6m+1 cannot be filled by a union of 6m+1 points. Distinct starts already have disjoint boxes. Compare each factor to (1−1/p)^6: their ratio is 1+O(p⁻²), with each ratio positive. Mertens' product gives D_m asymptotic to a positive constant times log⁻⁶(2m), proving the span claim. This argument also supplies a finite bound with **no asymptotic estimates** by taking the finite product literally.
+For each remaining prime p≤6m+1, discard every start whose full six-label union meets a chosen forbidden class r≠3 (mod p). Among the p−1 available classes a surviving candidate meets at most six, so some r kills at most a 6/(p−1) fraction of the current candidates. All these p are ≥11. After all these deletions at least `N·D_m` remain, where `D_m` is the product of `1−6/(p−1)` over the remaining primes p≤6m+1. Pick m when N≥ceil(m/D_m). Primes above 6m+1 cannot be filled by a union of 6m+1 points. Distinct starts already have disjoint boxes. Compare each factor to (1−1/p)^6: their ratio is 1+O(p⁻²), with each ratio positive. Mertens' product gives D_m asymptotic to a positive constant times log⁻⁶(2m), proving the span claim. This argument also supplies a finite bound with **no asymptotic estimates** by taking the finite product literally.
 
 ## What cannot be improved by pretending this is just a prime-17 problem
 
@@ -20,7 +20,7 @@ The nearest archive transfer is [the endpoint sign sieve](https://github.com/eli
 
 ## Replay
 
-Node-compatible replay (replace the last line's print with console.log under Node). Checked 71,166 corners and every required prime for each full union.
+Node-compatible replay. Checked 71,166 corners and every required prime for each full union.
 
 ```js
 const assert=(yes,msg)=>{if(!yes)throw new Error(msg)};
@@ -58,5 +58,5 @@ for(const m of [1,2,3,4,5,6,7,8,10,12,16]){
     corners++;
   }
 }
-print(corners);
+console.log(corners);
 ```
