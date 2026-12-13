@@ -45,3 +45,40 @@ Different lows in the base are at distance at least six when connected, since ea
 A cancelled edit set's activated subgraph has positive even degree at each edited nonlow row. It must contain a cycle or a path between lows. These need at least seven edited sites. Every type lift has the claimed coefficient, since only lows have degree d and their fraction is h/S. For balanced sizes not divisible by the chosen packet, fill the bounded remainder by full graphs on sufficiently many copies of the color set (take at least ceil(6/2^(d−1)) copies per color so every edit toggles at least six incident edges). If needed, absorb one full packet into this bounded remainder so that the full graph has enough copies of each color. This gives a uniform O_d(1) rounding overhead.
 
 For orientation, see [Euler's five-edit rate](https://github.com/eliottcassidy2000/math/blob/aeaa96cd5b1484c71458495570e7239f8a587036/research/five_edit_scalar_probe_rate_residue_rings_20261213.md) and [the four-edit construction](https://github.com/eliottcassidy2000/math/blob/2dd45dd90125ef116b9fd42d64f5e6820929f5d3/research/fermat_four_transverse_edits_girth_probe_coefficient_20261213.md). The result is binary; no claim here for odd-prime zero masks or general residue rings.
+
+## Compact two-coordinate cover and exact replay
+
+The enormous cyclic group above is unnecessary for this type graph. Any cycle of length ≤6 stays in a single complete bipartite block of second-neighbor and outer types with fixed (a,j). Indeed distinct first-neighbor vertices communicate through those blocks by paths of length at least four, and only between identical a. A cycle visiting a first-neighbor but no low must traverse two such paths (one cannot return to the same first-neighbor through a single block, since it has exactly one second-neighbor in that block). A two-step path through a low, on the other hand, connects distinct a's, so cannot return in one block segment. Two low passages would already require two block segments, hence length at least twelve. This proves the short-cycle assertion.
+
+Give each C–D type edge the auxiliary voltage (κ_k τ_t, κ_k τ_t²) in F² for a finite field F of order at least d+1, with distinct κ tags for k and τ tags for t, and all other voltages zero. For a four-cycle the first coordinate is nonzero. For a six-cycle the three outer tags are distinct. If both voltage coordinates vanished, the three differences of consecutive κ tags would have vanishing moments of orders 0, 1, 2 (order zero telescopes). A Vandermonde matrix is invertible, so all three differences would be zero, impossible on the simple cycle. This gives a packet with S·2^d·|F|² rows, and at d=3, F=F₄ gives **10,112 rows and 19,968 reads**. The code checks the row degrees, basis/circuit signatures, absence of 4 and 6 cycles and low-to-low distance across the full packet.
+
+```js
+
+function F(a,b){let z=0;for(;b;b>>=1){if(b&1)z^=a;a<<=1;if(a&4)a^=7;}return z;}
+const S=[1,2,4,7],N=10112,G=Array.from({length:N},()=>[]);
+const V=(t,x,g)=>(8*t+x)*16+g;
+function add(a,b,f,v){for(let x=0;x<8;x++)for(let g=0;g<16;g++){
+ const l=V(a,x,g),r=V(b,x^f,g^v);G[l].push(r);G[r].push(l);
+}}
+for(let k=0;k<4;k++)for(let a=0;a<3;a++){
+ const B=4+3*k+a;add(B,(k+4-a)%4,S[(k+3)%4],0);
+ for(let j=0;j<3;j++){
+  const C=16+9*k+3*a+j;add(B,C,S[(k+j)%4],0);
+  for(let t=0;t<3;t++)add(C,52+9*a+3*j+t,S[(k+j+1+t)%4],F(k,t)^(F(k,F(t,t))<<2));
+ }
+}
+if(G.reduce((a,b)=>a+b.length,0)/2!==19968)throw Error("cost");
+for(let v=0;v<N;v++){
+ const low=v<512;const c=G[v].map(w=>((v^w)>>4)&7);
+ if(c.length!==(low?3:4)||new Set(c).size!==c.length||c.includes(0)||Boolean(c.reduce((x,y)=>x^y,0))!==low)throw Error("star");
+ let p2=new Set(),p3=new Set();
+ for(const a of G[v])for(const b of G[a])if(b!==v){
+  if(p2.has(b))throw Error("four cycle");p2.add(b);
+  for(const c of G[b])if(c!==a){if(p3.has(c))throw Error("six cycle");p3.add(c);}
+ }
+ if(low){
+  let t=new Set([v]),front=[v];for(let j=0;j<5;j++){const next=[];for(const u of front)for(const w of G[u])if(!t.has(w)){if(w<512)throw Error("low distance");t.add(w);next.push(w);}front=next;}
+ }
+}
+
+```
