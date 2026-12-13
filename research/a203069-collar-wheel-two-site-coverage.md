@@ -26,6 +26,12 @@ The last product cannot be replaced by the product of the two margins. For each 
 
 The unique double-forcing class through 13 is 47 mod 30,030. The second and third real centers instead both equal 27,347 mod 30,030: their p−34 is divisible by 11, but the least prime divisors of p−36 are 263 and 568,619, respectively. Thus even the wheel through 29 misses both of these actual double misses. “Fails to certify” and “rejects” are different decisions. Through 997 the wheel certifies both collars for about 65.427% of admissible *classes*.
 
+### Calibration against the fourth pair and the 33:28 ratio
+
+The [fourth-pair replay and independent sieve argument](https://github.com/eliottcassidy2000/math/blob/543ab9c57ea63aa0c87669cf22af9dc825bf72e5/research/a203069_fourth_double_miss_and_collar_asymmetry_20261213.md) give least collar prime factors 11 and 167 there. The minimum sufficient wheel cutoffs for the first four double misses are therefore **13, 263, 568,619, 167**, in chronological order. The cutoff is the maximum of the two least divisors, not a monotone function of center size.
+
+That paper's 33:28 ratio has an unconditional finite-wheel counterpart. For every cutoff z≥23 the exact probabilities of *not* certifying the two collars have ratio 33:28. Their product quotient cancels every local term except q=13,17,23, where the quotients are 3/2, 6/7, 11/12 respectively. This is an equality of finite residue counts even though interpreting it as a ratio of prime failures at large centers remains conditional. The independent sieve gives D(X)=T(X)+O(X/log^12 X) and so removes the need for a progression-by-progression hypothesis for the asymptotic D(X)∼T(X); the proof below is the elementary CRT alternative when fixed-progression information is available.
+
 ## Conditional asymptotic using only eleven-form inputs
 
 Assume Hardy–Littlewood for the eleven forms p+b on each fixed admissible progression above 47 mod 210 (including the progression modulo 210 itself). No twelve- or thirteen-form asymptotic is needed. On any fixed wheel every surviving class has the same leading weight: at a wheel prime the divisibility condition for each form is already decided, while at primes outside the wheel the progression's invertible step preserves the number of excluded residues. In the variable p, the weight per surviving class is the total weight divided by the number of such classes.
