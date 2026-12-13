@@ -24,3 +24,22 @@ k sum p^(−2) + (1/k) sum p^(−1/2) log² p = O((log k)^−3),
 using π(x)≪x/log x by partial summation. The lower and upper omitted shells inside (k,k²] have O(log log k/log k) reciprocal prime mass, so their absolute weight vanishes uniformly. Conditioning the central bound costs only O((log k)^(2δ)) in the conditional Artin bank, with δ Artin's constant; it still vanishes. For p>k² use the uniform named-differences tail; for p≤k use the previous large-sieve estimate.
 
 The short edit's length k does not cover a full period for these p. The crucial replacement is the mixed additive/multiplicative completion of the unchanged prefix orbit. No estimate on consecutive-prime occurrences is used.
+
+## A Selberg envelope makes the cutoff fixed after taking the cap limit
+
+In fact the conditional tail is tight as the fixed lower cutoff W tends to infinity. Here is the additional argument, which avoids dividing the unsieved variance by a vanishing passing fraction.
+
+Let Y=(log k)^2 and S=sum of the two-edit log increments over non-Artin primes W<p≤Y. Under uniform residues modulo p each ratio has mean one, its log has absolute value O(1/p) and mean O(1/p²). Distinct primes are independent on uniform CRT residues. The uniform CRT second moment of S is thus O(1/W).
+
+Choose R=k^(1/24). Let D be the squarefree products at most R of Artin primes, and set G=sum_{d in D}1/phi(d). Classical Selberg upper-bound coefficients supported on D with lambda_1=1 satisfy
+```
+sum_{d,e} lambda_d lambda_e/lcm(d,e)=1/G,
+|lambda_d|≤d.
+```
+For a direct verification set z_r=mu(r)/(phi(r)G) on D and define lambda_d/d=sum_{d|r}mu(r/d)z_r. Then lambda_1=1, Mobius inversion gives z_r=sum_{r|d}lambda_d/d, and expand gcd(d,e)=sum_{r|d,e}phi(r). In particular sum|lambda_d|≤R². Also G≫(log R)^δ by Hooley's reciprocal-prime estimate: the untruncated Euler product over Artin primes up to R^c has that order, and its normalized random divisor has expected log at most O(c log R) by Chebyshev. For a sufficiently small fixed c, at least half that Euler mass lies below R.
+
+For the two affine offsets a,b of the Artin screening, multiply the two upper weights W(a)W(b), where W(x)=(sum_{d|x}lambda_d)^2. Every admissible shape has weight 1. After expanding both squares and a summand g_p g_q of S² (also allowing p=q), the uniform CRT average factors: the conditions on a,b have probability 1/lcm(d,e)lcm(d',e'), because the affine determinant is a power of two. The Artin moduli are coprime to the non-Artin meaning of g_p g_q. Its finite-bank error is O((M/k) sup|g_p g_q|), with M the overall modulus, at most R^4Y². Indeed partition the (u,h) bank into M-by-M lattice blocks. The complete blocks have uniform residues; at most O(k²M) lattice points lie in the discarded boundary blocks (the height graph is monotone, with total variation O(k²)), out of Θ(k³). Changing from the complete-block count to the full count costs the same error. Summing errors via sum|lambda|≤R² gives O(R^12 Y² (log log Y)^2/k), negligible. Consequently
+```
+E[1_admissible S²] ≤ E[W(a)W(b)S²] ≪ G^(-2)/W + o((log k)^(-2δ)).
+```
+Divide by the conditional passing fraction asymptotic to c(log k)^(-2δ). Combining this with the polylog tail already proved shows that the conditional mean absolute log error beyond fixed W is O(W^(-1/2)) in limsup. Thus one may first take the cap limit then the finite wheel limit. This still requires a conditional *fixed-wheel* residue limit to identify a limiting likelihood distribution; it does not follow merely from the unconditioned fixed-wheel model.
