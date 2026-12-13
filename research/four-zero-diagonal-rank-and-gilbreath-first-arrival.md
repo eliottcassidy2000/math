@@ -42,6 +42,10 @@ Hence the very first possible damage to the lead occurs at depth n+1 **iff M≥W
 
 The tape e is an invertible triangular read of b in reverse order: the newly included b_(n−r) always has coefficient 1. For each W there are exactly binom(n,W) binary shields with this same curried response on all nonnegative M, giving the exact first-damage count Σ_{k≤M−2}binom(n,k). There is no distributional assumption in the count. Flipping b_n flips every e_r (the other endpoint coefficient is always 1) and sends W to n−W. Same-weight raw shields can differ: (1,0) gives W=1, (0,1) gives W=2. In the first case a height-three normalized mark damages the lead at its first arrival, and in the second it does not.
 
+**A prime-3 constraint on the actual input, and a sharp prime-5 cutoff.** In the paper's top normalized gap tape (gap/2−1), a binary run between primes greater than 3 is a run of gaps 2 and 4. These gaps are nonzero mod 3, so the prime residues alternate between 1 and 2. The gaps therefore alternate 2,4, and the normalized bits alternate 0,1. If n≥2, the right-edge read from this entire run is b_n,1,0,…, giving W=b_n+1, not the binomial law for arbitrary shields. The next normalized gap M must satisfy M≡1 or 2 mod 3 when b_n=0, and M≡0 or 2 mod 3 when b_n=1. So the smallest heights compatible with mod 3 *and* a damaged first arrival are respectively 4 and 5. These are local compatibility bounds, not predictions of an actual next prime.
+
+For starting primes greater than 5 the binary run has at most five gaps. For starting residues 1,2,3,4 mod 5, the maximum lengths before the first forced multiple of 5 are respectively (4,2,0,1) when the first gap is 2, and (0,5,3,1) when it is 4. The sequence 7,11,13,17,19,23 in the image attains five, with gaps 4,2,4,2,4. This addresses raw input runs only; the deeper zero and two-value blocks in Chase–Hunter–Tao need not inherit it.
+
 **Finite control versus unbounded height.** As functions on 0≤M≤H, H≥1, exactly H+1 states are needed for the curried monitor over arbitrary binary contact streams: retain W=0,…,H−2 exactly, and otherwise retain the parity of W. Evaluating only at M=H already distinguishes all H+1 states. For arbitrary unbounded M no fixed finite context register can answer all first-arrival queries: the functions for different W are distinct, as witnessed at M>max W. This is a single-ray state lower bound, not a claim of Turing universality. The restriction to binary contacts matters: |(|1−2|)−1|=0 but |(|1−1|)−2|=2, so higher contacts no longer commute.
 
 The supplied [Chase–Hunter–Tao paper](https://arxiv.org/abs/2607.08712) treats a geometric independent-gap model and a different deterministic obstruction in its Theorem 1.6. Its proof searches backward from a failing apex for a tall triangle with a high persistent value, then extracts and extends a two-valued block. The boundary formula here evaluates a known binary strip, not the existence of those strips among the actual primes. A concrete next test is to use residues of actual short prime-gap blocks to constrain W *conditionally on a named first nonbinary cell*, and test later paths when the extreme ray is harmless. Neither the random model nor the local tape count proves Gilbreath.
@@ -57,6 +61,11 @@ if(rows[2].join()!=="1,0,2,2,2,2,2" || rows[3].join()!=="1,2,0,0,0,0")throw Erro
 for(const [w,lead] of [[[1,0,2,6,0,0,0],"1,1,1,1,1,3,1"],[[1,0,2,6,2,0,0],"1,1,1,1,1,1,1"]]){
  let a=w, got=[]; while(a.length){got.push(a[0]);a=diff(a);}
  if(got.join()!==lead)throw Error("slower ray");
+}
+for(const [a,want] of [[2,[4,2,0,1]],[4,[0,5,3,1]]])for(let r=1;r<5;r++){
+ let x=r,k=0;
+ while((x+(k%2?6-a:a))%5){x=(x+(k%2?6-a:a))%5;k++;}
+ if(k!==want[r-1])throw Error("mod-5 cutoff");
 }
 let samples=0;
 for(let n=0;n<=10;n++){
