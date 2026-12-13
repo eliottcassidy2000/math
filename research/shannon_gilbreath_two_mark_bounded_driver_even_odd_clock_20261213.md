@@ -1,6 +1,6 @@
 # Two zero marks give a parity effect in the bounded-driver cooling clock
 
-Build on [the clipped-dyadic one-mark clock](https://github.com/eliottcassidy2000/math/commit/f45602d8cf3c818f6d88768c2bd8c7551f3) and [the unrestricted two-mark clock](https://github.com/eliottcassidy2000/math/commit/569fbccf2853e5676dbb147d1c212d3da5b9e3e8). Require both 0 and L to end at zero after t real folds with drivers in [0,D], and require every x∈[0,L] to end at most H. Then for 0<D≤2H and t≥2 the sharp spans are:
+Build on [the clipped-dyadic one-mark clock](https://github.com/eliottcassidy2000/math/commit/f45602d8cf3c818f6d88768c2bd8c7551b9925f3) and [the unrestricted two-mark clock](https://github.com/eliottcassidy2000/math/commit/569fbccf2853e5676dbb147d1c212d3da5b9e3e8). Require both 0 and L to end at zero after t real folds with drivers in [0,D], and require every x∈[0,L] to end at most H. Then for 0<D≤2H and t≥2 the sharp spans are:
 ```
 D≤H:      2 floor(t/2) D.
 H<D≤2H:   (t−1)D for odd t, (t−2)D+2H for even t.
