@@ -14,7 +14,7 @@ If P is a power of two and a(n)=c_i(Pn), Lucas gives
 ```
 b_i(Pj+P−1) = (T a)(j+1).
 ```
-The sampled colors have arbitrarily late homogeneous runs of either color, of arbitrarily large length, by [Shiu's theorem on strings of congruent primes](https://doi.org/10.1112/S0024610799007863). Thus a is not eventually periodic. The binomial transform preserves rational generating series in both directions (its generating substitution is z/(1+z)), so it preserves eventual periodicity in both directions over F₂. The terminal phase above is not eventually periodic. In particular P=1 gives infinitely many odd ticks in every fixed prime column, which is the input the binary-wall retirement needs. The result is not eventual binary height.
+The sampled colors have arbitrarily late homogeneous runs of either color, of arbitrarily large length, by [Shiu's theorem on strings of congruent primes](https://academic.oup.com/jlms/article-abstract/61/2/359/870705). Thus a is not eventually periodic. The binomial transform preserves rational generating series in both directions (its generating substitution is z/(1+z)), so it preserves eventual periodicity in both directions over F₂. The terminal phase above is not eventually periodic. In particular P=1 gives infinitely many odd ticks in every fixed prime column, which is the input the binary-wall retirement needs. The result is not eventual binary height.
 
 At P=2, the XOR of *both* phases is T(c_i(2·+1)+E c_i(2·)). A synthetic tape with c_i(2j)=a(j) and c_i(2j+1)=a(j+1) makes this XOR zero identically while retaining the two arbitrarily long run properties. This is a counterexample to deriving the block-XOR claim from the two-color property alone, not a counterexample on consecutive primes.
 
@@ -43,6 +43,14 @@ Equivalently, the order of 1+E in the sum of the lane polynomials equals the lea
 A useful boundary case is one fixed column and an arbitrary nonzero mask of its P phases within the same block. Only the **terminal phase alone** is forced. To see this, let w_r be the phase mask and g_j=sum_(r containing j)w_r the binary zeta transform. Before grouping lanes, the coefficient at interior offset j is g_j+g_(j−1). If any such coefficient is nonzero, that offset is a unique lane monomial, ν=0, and the total at E=1 is zero (all terms came in adjacent pairs). If no interior coefficient is nonzero, all g_j are constant. Invert the zeta transform: the nonzero constant comes exactly from the terminal phase. Thus every genuinely different one-block mask has an artificial long-run counterexample. For P=1 the general criterion says every noncanceling combination of fixed columns and finitely many times inherits prime nonperiodicity.
 
 The [archive's read-cut distinction](https://github.com/eliottcassidy2000/abstract-structures/blob/8684440f2e80a8067942851f34798141a42327cc/abstract-concepts/lucas-raw-cut-hall-and-four-state-wing-order.md) suggests retaining lanes before projection; the [parity-toll obstruction](https://github.com/eliottcassidy2000/math/blob/d7bd07d277fafdb5ae88904f669bf5391eebc873/research/ramanujan_gilbreath_parity_staircase_zero_one_toll_obstruction_20261213.md) further separates these parity facts from actual height loss. The primary arithmetic input is consecutive monochromatic strings, not statistical independence of prime colors.
+
+### A finite certificate against a proposed period
+
+When the lane criterion is positive, let U be the normalized output before T, and suppose someone proposes that W is L-periodic from position J onward. Then E^J(1+E^L)W=0, so conjugation by T gives
+```
+(1+E)^J [1+(1+E)^L] (1+E)^ν U = 0.
+```
+This is a monic recurrence of exact degree D=J+L+ν. A run of D zeroes in U forces every later value of U to be zero. Thus two *ordered* color runs, first long enough to yield D zeroes in U and later long enough to yield one value one, reject this proposed period. If M is the maximum degree of the normalized lane polynomials, an original color-zero run of length P(D+M+1) and an opposite later run of length P(M+2) suffice irrespective of the run alignment. The scale is linear in the proposed onset and period, not a bound on when the prime strings first occur. The same argument is finite: evaluate the proposed periodic relation only up through the indices needed to reach the later certified one.
 
 ## Replay
 
