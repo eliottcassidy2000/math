@@ -1,0 +1,39 @@
+# A tournament spectrum has separate metric, topological and physical-line coordinates
+
+Use the repository's [physical line convention](https://github.com/eliottcassidy2000/math/blob/c07ef0ffb127f73c3689d700820d21c2af9c2295/01-canon/theorems/THM-785-cyclic-triangle-flow-on-blue-black-metagraph.md): keep a marked Hamilton spine 0→1→…→n−1, label each nonspine chord by its backward bit, and complement all the bits to traverse one physical line. It is blue if the mask is fixed by anti-diagonal reflection and black otherwise. This is not the arc-reversal graph. The physical star on strong-component partitions was also found independently in the same discussion; see the published [reachability form](https://github.com/eliottcassidy2000/abstract-structures/blob/d4c1738bd34ee8b82e1e9d9a414fc521f8504432/marked-tournament-projection/reachability-star-and-cut-geodesics.md).
+
+## Cut support and a genuine graded edit spectrum
+
+A backward chord j→i, i<j, makes every point in [i,j] strongly connected via the spine. A cut between consecutive points survives exactly when no backward interval crosses it: then every arc across the cut points forward. The covered cuts are the union of the chord intervals. The resulting strong components are contiguous blocks. There are two natural topologies on the vertices:
+- **Component topology:** open sets are arbitrary unions of strong components, so transitive is discrete and strongly connected is indiscrete.
+- **Reachability topology:** open sets are suffix unions of those same ordered components. For n>1 the transitive endpoint is a chain (not the discrete topology); the strong endpoint is indiscrete in both.
+
+For any target T, choose an order with the minimum number f(T) of backward edges. Its consecutive edges all point forward, since swapping just two consecutive vertices would otherwise remove one backward edge. Starting from the transitive tournament on that order, flip the target's backward chords in **any** order. After k flips the minimum distance to transitivity is exactly k: the displayed order gives ≤k, and the remaining f(T)−k flips plus any shorter route back to transitivity would contradict minimality at T. All the while both topologies coarsen, since backward intervals cover progressively more cuts. Thus there is a geodesic to every tournament on which edit distance increases by exactly one and topology never gets finer.
+
+The cyclic-triangle coordinate can still drop. On 0,…,6 take target backward chords (0,2),(0,4),(0,6), adding (0,2) last. The last flip drops cyclic triangles from seven to six, even though it increases optimal edit distance from two to three. Minimum distance for these boards is certified by the edge-disjoint directed triangles on (0,1,2), (0,3,4), (0,5,6), using only the ones whose outer chord has been added. This gives three different exact notions of level.
+
+At fixed spine, possible covered-cut sets are exactly the subsets with no run of length one: each chord covers a run of at least two cuts, and each desired run can be covered by its extreme chord. They are closed under unions; their meet discards singleton runs from the intersection. A cover either adds one cut next to an existing run or plants a fresh pair of consecutive cuts not touching the old support. For n≥3 a saturated path from discrete to indiscrete can use as few as n−1−floor(n/3) covers and as many as n−2. Indeed singleton additions contribute one cut, seed additions contribute two and distinct seeds must be separated by at least one vacant cut at the time the later seed is planted. At most floor(n/3) seeds fit; lay them out first, then fill the gaps. The largest number of steps uses just one seed. These counts describe the topology cover lattice, not the physical blue/black line distance.
+
+## Exact colored line fiber counts
+
+Every physical line has a strong endpoint: exactly one tiling has the closing chord n−1→0, which closes the spine. Thus the component topology quotient is a star (possibly with strong-to-strong loops). If the nonstrong endpoint has ordered composition b=(b₁,…,b_k), k>1, this endpoint is unique on its line. Let T_m=(1+q)^choose(m−1,2) for m≥1 (T₁=1), T₀=1, and let S_m(q) count strongly connected marked masks by their number of backward chords. First-component decomposition gives
+    S_m(q)=T_m−Σ_(j=1)^(m−1) S_j(q)T_(m−j).
+Thus the total lines out of the marked topology b is Π_i S_(b_i)(1). In particular b must have no parts of size two. This counts labelled physical line instances, not distinct neighbors after isomorphism/converse.
+
+For reflection-fixed masks, write R_m for the number of all such masks (R₀=R₁=1) and F_m for the strongly connected ones. Direct reflection pairs component blocks from the ends; hence
+    F_m = R_m − Σ_(j=1)^floor(m/2) S_j(1) R_(m−2j).
+A composition b admits blue only when it is palindromic. In that case its blue count is product of S_(b_i)(1) over the first half of its blocks, times F of the middle block if present. A palindromic nonstrong topology is blue-only exactly when all blocks are singletons or triples: those strong masks are unique; any block of size ≥4 can choose the outer chord and a non-reflection-fixed additional chord, or choose different masks in reflected partners. Nonpalindromic leaves are black-only; the other palindromic leaves have both colors. Total strongly connected to strongly connected physical lines are S_n(1)−T_n(1)/2; the blue ones among these are F_n−R_n/2.
+
+The transitive merged node has its unique physical blue line. Its partner has every chord backward and its edit distance from transitivity is floor((n−1)/2), not one (except n=3,4). Lower bound: edge-disjoint directed triangles on (0,1,2),(2,3,4),… . Upper bound: use the reversed order, then flip the order of disjoint consecutive pairs to fix floor(n/2) of its n−1 backward arcs without disturbing any others. Its topology has already collapsed to indiscrete, although for n≥4 the cycle count n−2 need not be maximal (it ties at n=4).
+
+Replay checked 33,868 marked masks through n=7 and 251,085 elementary chord additions. At n=7 the 32,768 masks include 30,773 strong ones, 495 reflection-fixed strong, and 21 ordered topology types. There are 14,389 physical strong-to-strong lines, 239 of them blue.
+
+## Where the ordinary topology sits: shifted partition towers
+
+A nontrivial finite subset of Euclidean space with the subspace topology is discrete, so it does not provide a genuine finite intermediate. The ordinary topology of the circle does, and it can be constructed by a limiting operation on two partition ladders.
+
+On R/Z take the partitions into half-open dyadic arcs [α+j/2^k,α+(j+1)/2^k), for α=0 and α=1/3. Let τ_(α,k) consist of all unions of cells and τ_α be their increasing join (the topology generated by the union over k). A finite cell partition is exactly a component topology, for example via pullback of the cell labels in an ordered join of directed triangles, one triangle per cell. The boundary points of the two ladders are disjoint because 1/3 is not dyadic modulo one.
+
+Both τ_α refine the ordinary circle topology, since cells containing a point can be chosen arbitrarily small. If U is open in both τ_α and x∈U, at least one of the two ladders has x outside its boundary set. A small cell of that ladder contained in U contains an ordinary open neighborhood of x. Thus
+    τ_usual = τ_0 ∩ τ_(1/3).
+Each τ_α is strictly finer than usual (a half-open cell is open there) but not discrete (a singleton contains no cell). At every *finite* depth, τ_(0,k)∩τ_(1/3,k) is indiscrete: a member and its complement have ordinary neighborhoods everywhere by the same disjoint-boundary argument, and the circle is connected. Hence taking meets first and refining afterward gives indiscrete, whereas refining first and taking the meet gives usual. This is a precise finite-to-continuous comparison obstruction; it is not a construction of an absolute shtuka.
