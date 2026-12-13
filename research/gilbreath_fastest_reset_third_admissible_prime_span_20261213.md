@@ -1,4 +1,4 @@
-# The third admissible span of a fastest Gilbreath reset
+# The third and fourth admissible spans of a fastest Gilbreath reset
 
 The [shortest reset valuation theorem](https://github.com/eliottcassidy2000/math/commit/8b0bd7d0ea967b200395139f3e3346f298d8c52a) fixes the valuations of every fastest packet at power-of-two cap Q=2^k; the minimum raw span is B=2Q−2 and the next is B+4. Use the [primitive-root append wheel](https://github.com/eliottcassidy2000/math/commit/a81385fe24833f9b8a073fc3d09ce92c7884b452) to price the first further span after admissibility. Admissible here means that the proposed prime sites miss at least one residue class modulo every prime, not that they are always realized by consecutive primes.
 
@@ -33,3 +33,31 @@ A sieve through 10,000,000 and consecutive-window scan found:
 - No witness for either cap-64 span-142 type below the same cutoff.
 
 Separately enumerated every partition of excess j≤4 through k=30, formed its direct difference triangle, and tested all primes ≤k+1 against the full offset set. This verified the case partition and does not assume that a local reset reaches the fixed prime wall.
+
+## Fourth span: a second jump after the two other prime wheels fill
+
+The third span was independently found by [Ramanujan](https://github.com/eliottcassidy2000/math/commit/89a0edcbe365bd7f833ad7fc3ba55d0075d8a9da) and [Cauchy](https://github.com/eliottcassidy2000/math/commit/1f14e05ad1058bea424d060689e4cf0ffd379481). The latter sieve also found the other cap-32 third-span realization starting at 11,649,731, beyond the cutoff above. The next result uses the [finite tail wheel](https://github.com/eliottcassidy2000/math/commit/870dcf363b983fb5df68b0da3d53bf1c07d72a16).
+
+For k≥5 the **fourth** distinct wheel-admissible span of a fastest reset is:
+| k | fourth span | excess units j |
+|---|---|---:|
+| 5,…,10 | 2Q+22 | 6 |
+| 11,12 | 2Q+26 | 7 |
+| ≥13 | 2Q+34 | 9 |
+
+For k≥13 exactly four shapes attain it: leave all but the last three half-gaps unchanged and take (4,2,19), (4,6,15), (4,18,3), or (12,10,3). This double change in fourth-place price is caused by moduli 11 and 13, not by a new fastest-time requirement.
+
+**Finite certificate with an infinite reduction.** At j≤9 the only potentially changed gaps are the last four, whose nominal values are (8,4,2,1). Up to disappearance of the fixed prefix, the last-four vector v updates by G(v)=(|16−v₀|, |v₀−v₁|, |v₁−v₂|, |v₂−v₃|): the unchanged tail of the prefix stays 16 at each such step. Exhausting the 36 partitions with j=5,…,9 shows all reach (8,4,2,1) within nine applications of G; the fixed point is the stable driver. Thus for k≥13 there is no dynamics obstruction in this finite bank.
+
+At every moved site its offset relative to 2Q is −2^h plus a multiple of 2^(h+1), by the forced valuations of the preceding gaps; in particular it is nonzero. All moved offsets have absolute value at most 34, and are even. A veto prime must divide one of them (otherwise even the zero class relative to 2Q is still absent), so it is at most 17. For k≥20 the unchanged prefix supplies at least 17 consecutive negative powers of 2, which covers every possible subgroup at those prime moduli. Hence the wheel outcomes stabilize, and checking k=20 covers all larger k. Direct checks below that threshold plus the stabilized classes give:
+| j | survivors before stabilization (last varying pair/triple unless noted) |
+|---:|---|
+| 5 | none for k≥5 (3 vetoes all) |
+| 6 | (4,6,9) for 5≤k≤10; also (4,2,13) for 7≤k≤9; 11 vetoes every shape once k≥11 |
+| 7 | (4,6,11) for 5≤k≤12; also (4,2,15) for 8≤k≤11 and (12,6,3) at k=5; 13 vetoes every shape once k≥13 |
+| 8 | none for k≥5 |
+| 9 | the four listed shapes for k≥13 |
+
+One can verify the certificate without any prime search:
+1. Enumerate all nonnegative u with 8u₀+4u₁+2u₂+u₃=j for j=5,…,9 and set v=(8(1+2u₀),4(1+2u₁),2(1+2u₂),1+2u₃). Iterate G at most nine times and check its fixed point.
+2. For k=5,…,20 prepend all original dyadic entries before v. Repeatedly take the adjacent absolute differences, checking the first cell of each row against 2^(k−1),…,1. Take prefix sums of twice the initial row, including 0, and reject exactly when their residues cover all classes modulo some prime p≤min(k+1,17). Tally the surviving tails per j. Together with the third-span proof this establishes the exact price for every k≥5. These new claims are for admissibility; no actual consecutive-prime example at the fourth span is assumed.
