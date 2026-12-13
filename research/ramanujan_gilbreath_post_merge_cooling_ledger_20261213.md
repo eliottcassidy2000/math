@@ -1,0 +1,58 @@
+# Exact post-merge cooling ledger for Gilbreath right-edge folds
+
+**Proved:** composition and deadline criterion for any externally supplied cap-two driver tape. No assertion that the prime driver stays capped, has enough active steps, or proves Gilbreath.
+
+Let the current height be (h=2q+b) with (q\ge0) and parity (b\in\{0,1\}). For the next driver (c) use (h'=|h-c|). The parity update is (b'=b\mathbin{\mathrm{xor}}(c\bmod2)). Reading the tape against this parity (no integer lifts needed), classify each fold:
+
+| Driver | Incoming parity | Quotient (q') |
+| --- | --- | --- |
+| 0 | either | (q) |
+| 1 | 1 | (q) |
+| 1 | 0 | (\max(q-1,0)) |
+| 2 | 1 | (\max(q-1,0)) |
+| 2 | 0 | (|q-1|) |
+
+Call a nonidentity fold active, and number only active folds starting at 1. Let (T) be the number active and (L) the last active position of the saturating type (q\mapsto\max(q-1,0)), or 0 if none. Then the terminal quotient is
+```
+q-T                         if q>T
+(T-max(q,L)) mod 2          if 0<=q<=T.
+```
+In particular the exactly admissible starting quotients for binary terminal height are the initial interval (0\le q<L) if (T-L) is even (empty otherwise), plus (L\le q\le T) with (q\equiv T\pmod 2). This is a deadline certificate, not a claim of staying binary at intermediate ticks.
+
+**Proof.** Until first reaching zero, every active fold subtracts one. If the initial q is at most T, zero is first reached at active tick q, including tick zero. Thereafter the state remains in {0,1}; reflected folds toggle it, saturating folds reset it. This gives the formula, including q=L and T=L=0. For concatenation propagate the parity; T adds, and the last reset index is (T_1+L_2) if (L_2>0), otherwise (L_1). Store the descriptor for both entering parities to obtain a composable block summary. A pure {0,1} tape with k ones has (T=\lfloor(k+1-b)/2\rfloor), (L=T). Thus k ones cool iff (k\ge 2q-1+b) when q>0. Zeros supply no cooling.
+
+**General driver as distance to an interval.** Write (c=2a+r). The next quotient is the integer distance from q to the one- or two-point interval
+```
+[a,a]            b=r
+[a-1,a]          b=1, r=0
+[a,a+1]          b=0, r=1.
+```
+This follows by taking the floor of |2(q-a)+b-r|/2. It gives an exact backward fold for any finite union of allowable intervals: the preimage of [0,u] for a distance to [A,B] is [A-u,B+u]; for [l,u] with l>0 it is [A-u,A-l] union [B+l,B+u]. Intersect with the nonnegative integers at every tick. This supplies a finite exact test at uncapped separator folds; it does not guarantee a uniformly small interval count.
+
+**Replay of the public prime-subsequence example.** [Source and original traces](https://github.com/eliottcassidy2000/abstract-structures/blob/2f2da3974109449eb024d38551b942d04a7e492a/abstract-concepts/gilbreath-prime-subsequence-merge-without-binary-apex.md). At the post-merge jump to 4, the suffix is (1,1,0,0,0). Entering with q=2 and b=0 gives T=L=1. The apex 2 is therefore an exact cooling deficit of one active step, even after accounting for every available unit driver. Four unit drivers would suffice after that height-4 jump; only two occur in the suffix. Conversely two consecutive driver-2 folds return even height 0 to 0 through 2: absence of a height guard at an intermediate step is not a terminal obstruction.
+
+**Exact replay (JavaScript).** Enumerates every driver word up to length 8, both entering parities and q=0..10: 216,502 combinations.
+
+```js
+let checks=0;
+for(let n=0;n<=8;n++) for(let s=0;s<3**n;s++) for(let b=0;b<2;b++){
+  let a=[],u=s,p=b,T=0,L=0;
+  for(let i=0;i<n;i++){
+    let c=u%3; u=Math.floor(u/3); a.push(c);
+    if(c===2 || c===1 && p===0){
+      T++; if(c===1 || p===1) L=T;
+    }
+    p^=c%2;
+  }
+  for(let q=0;q<=10;q++){
+    let h=2*q+b;
+    for(const c of a) h=Math.abs(h-c);
+    const e=q>T?q-T:(T-Math.max(q,L))%2;
+    if(h!==2*e+p) throw Error(JSON.stringify({a,b,q,h,T,L,p,e}));
+    checks++;
+  }
+}
+console.log(checks);
+```
+
+**Archive transfer.** [Dyadic donor annuli](https://github.com/eliottcassidy2000/math/blob/bede7609a6a0d27941fcb95edd4500da379a8fbb/01-canon/theorems/THM-3343-shifted-donor-rotation-bisects-exactly-the-dyadic-annuli.md), especially §§2–3, separate eligibility from capacity to complete a repair. Here parity is eligibility and the nonidentity steps are quantified capacity, with the last-reset index carrying the remaining reflection ambiguity. [Chase–Hunter–Tao, Lemma 5.5](https://arxiv.org/html/2607.08712v1#S5.SS3) supplies constant-amplitude good blocks subject to its hypotheses, not a guarantee of a cap-two suffix on actual consecutive primes. The missing prime-side test is to bound the quotient delivered by each larger driver against the composed capacity and parity of the later capped blocks, not just to count mergers or look for zeros.
