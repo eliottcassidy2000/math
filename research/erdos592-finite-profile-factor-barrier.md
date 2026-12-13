@@ -27,3 +27,12 @@ In that subhost find a B-neighborhood of type at least ω^{γ_j}. It is a finite
 ## What this eliminates
 
 A counterexample in this symmetric marked two-factor model must have **infinitely many first-factor off-diagonal profiles, or infinitely many equality profiles**; by symmetry the same statement holds when the factors are exchanged. In particular no fixed finite-state profile system on one factor suffices if it also has a finite equality register. A fixed finite Boolean matrix of cross states is ruled out on the whole ordinal host, not just on finite grids. The barriers at infinite profile range are specific: a countable diagonal thinning can lose type α, small-type neighborhoods need not have a small union, and a high neighborhood need not have a high single-profile fiber. No general reduction from arbitrary colorings to bounded-profile charts has been proved.
+
+## Further extension: local finiteness, with the diagonal already fixed
+
+The proof does not actually require the palette to be globally finite after thinning. Suppose there are full-type X,Y on which the first equality graph W is common and **each** profile has a constant diagonal on Y. Allow infinitely many off-diagonal profiles, subject to two incidence conditions:
+
+1. For each x in X only finitely many nonzero profiles occur on pairs (x,x'), x'≠x.
+2. For each t in Y only finitely many profiles contribute any edge from t to a different label of Y.
+
+Then the same red set of type α exists. Condition 1 makes the bad-neighborhood union at each first vertex finite; condition 2 makes a chosen high B-neighborhood a finite union of single-profile neighborhoods. Each finite list can depend on its vertex, and the proof of the cofinal wings never needs a shared list or a uniform bound on list lengths. This rules out some globally infinite palettes too. It does not justify the initial diagonal thinning for infinitely many profiles: the fixed diagonal is an explicit hypothesis here.
