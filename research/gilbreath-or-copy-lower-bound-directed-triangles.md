@@ -28,7 +28,7 @@ The extra cubes are an O(m²) triangle budget, not a density sized by m³. This 
 
 The [triangle removal lemma](https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/removal-lemmas-and-approximate-homomorphisms/A0618B680623DD624744FA294C9F2504) applies to directed triangles via a three-part lift. Give each original vertex one copy in each part; replace every arc by its three allowed undirected copies going cyclically between parts. Every undirected triangle of the lift is one rotation of a directed triangle in T. Since there are O(m²) such triangles, delete o(m²) edges by removal, then delete every original arc whose copy was deleted. At most o(m²) original arcs go, and the new oriented graph is triangle-free. Also delete the o(m) vertices that lost many outgoing arcs, say more than √ε_m·m if ε_m m² arcs were deleted. Removing their endpoints costs the other vertices another o(m) outgoing arcs. The remaining oriented graph has m−o(m) vertices and minimum outdegree at least m−1−K−o(m).
 
-If K/m were bounded below 1−γ along a growing subsequence, the remaining graph would cross a universal triangle threshold γ and contradict its triangle-freeness. Apply the published [Hladký–Král’–Norin bound γ=0.3465](https://arxiv.org/abs/0908.2791). No numerical estimate for when the asymptotic term becomes small is asserted. In particular the method does not decide the exact budget at width seven or eight.
+If K/m were at most 1−γ−ε for some fixed ε>0 along a growing subsequence, the remaining graph would cross a universal triangle threshold γ and contradict its triangle-freeness. Apply the published [Hladký–Král’–Norin bound γ=0.3465](https://arxiv.org/abs/0908.2791). No numerical estimate for when the asymptotic term becomes small is asserted. In particular the method does not decide the exact budget at width seven or eight.
 
 ## A finite inequality without removal
 
@@ -43,7 +43,7 @@ Every oriented double-pair edge i→j in the completion can belong to at most K 
   r(r²−1)/24 ≤ L+(K−2)D+1
               ≤ L+(K−2) floor((L+1)/2)+1   (K≥2).
 ```
-Here 2D≤L+1 came from the same charged-cube argument. As checks, the formula excludes K=4 at m=8 and K=6 at m=13. It does not improve the asymptotic removal bound.
+Here 2D≤L+1 came from the same charged-cube argument. As checks, the formula excludes K=4 at m=8 and K=7 at m=13. It does not improve the asymptotic removal bound.
 
 ## Source boundaries
 
@@ -60,5 +60,5 @@ function finite(n,K){
  return r*(r*r-1)/24<=L+(K-2)*Math.floor((L+1)/2)+1;
 }
 
-if(finite(8,4)||finite(13,6)||!finite(8,5))throw Error("finite bound");
+if(finite(8,4)||finite(13,7)||!finite(8,5))throw Error("finite bound");
 ```
