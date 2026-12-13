@@ -11,3 +11,9 @@ d_a = distance(b+δ_a, RM(1,H)),
 ordinary Hamming distance from the affine linear truth tables on H.
 
 For a≠a', the function δ_a+δ_a' has weight 2r. Every nonzero affine word has weight at least m/2=4r; the triangle inequality therefore gives distance(δ_a+δ_a',RM(1,H))=2r. By adding nearest representatives this yields d_a+d_a'≥2r. Summing over all pairs gives Σ_a d_a≥8r. Each address a occurs r times in H', so cross error is at least 8r²=m²/8. Setting b=0 and keeping the reference attains it. For m=32, both halves require at least 48 errors by the unrestricted theorem. Thus any one optimal half forces 48+48+128=224 globally, even when the proposed construction has high Boolean degree.
+
+## Even parity upgrades the unrestricted 64-row lower bound to 204
+
+On any affine subspace H of dimension at least two, the XOR of the comparison values is zero: each row contributes its covector evaluated at the sum of all nonzero directions of H, which is zero. Since the number of edges is also even, the bad count inside H is even.
+
+If a 64-row assignment has a 32-row hyperplane with 48 bad edges, the join theorem gives at least 224 total. Otherwise all 126 affine hyperplanes have at least 50 bad edges, not 49. Each edge is in exactly 31 such hyperplanes (the normal must be nonzero and vanish on its direction, which leaves 31 choices, each determining one offset). Therefore 31 M≥126·50, so M≥204. This is an unrestricted bound, still below the pullback upper bound of 224. The excess above 204 remains to be decided.
