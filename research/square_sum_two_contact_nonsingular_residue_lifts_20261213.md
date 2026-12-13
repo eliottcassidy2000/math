@@ -18,7 +18,7 @@ At earlier nonneighbors employ exactly the original compiler's prime-divisor arg
 
 ## Why mere edge congruences do not suffice
 
-Already take a triangle, prescribe every vertex odd and every edge root even, modulo 2. The edge tests all pass modulo 2, but no labeling works modulo 4: two odd labels sum to an even square only when one is 1 mod 4 and one is 3 mod 4. The odd cycle cannot alternate. This distinguishes the forest result, where all compatible residues lift, from cyclic carriers. The odd-modulus unit hypothesis above is sufficient, not a necessary condition for every cyclic instance.
+Already take a triangle, prescribe every vertex odd and every edge root even, modulo 2. The edge tests all pass modulo 2, but no labeling works modulo 4: two odd labels sum to an even square only when one is 1 mod 4 and one is 3 mod 4. The odd cycle cannot alternate. This distinguishes the forest result, where all compatible residues lift, from cyclic carriers. The odd-modulus unit hypothesis above is sufficient, not a necessary condition for every cyclic instance. **Even a bipartite cycle can fail at odd modulus.** On a four-cycle prescribe all vertex residues 0 modulo 9, edge-root residue 3 on one edge and 0 on the other three. All mod-nine edge tests pass. Modulo 27 the first sum must be 9 (because (3+9t)²≡9), and the others must be 0. The alternating sum of the four edge sums must vanish identically, a contradiction.
 
 There is a general **exact first-lift test** for any modulus m. Choose integer representatives r_v,s_e with the mod-m compatibility and put c_e=(s_e²−r_u−r_v)/m. Lifting to mod m² means choosing vertex digits α_v and root digits z_e with
 [
