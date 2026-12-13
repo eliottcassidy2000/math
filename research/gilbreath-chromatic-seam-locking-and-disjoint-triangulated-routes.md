@@ -1,0 +1,23 @@
+# Odd clocks lock full cones; marked routes still admit disjoint triangulations
+
+Start with the [literal nonoverlap obstruction and larger-parent forest](https://github.com/eliottcassidy2000/math/commit/727671182a41e72afeacbe570b2cc897fadf676f). The two constructions below work on the infinite object and describe different requirements. A full ancestor cone is a triangle based on a top input interval; a witnessed tile is a triangulated neighborhood of the actual parent routes from one marked source.
+
+## A single modular color locks every full-cone seam in a nonconstant run
+
+Suppose a finite segment of the top half-gap word is constant modulo q≥2, but not constant over the integers. Every seam inside this segment is crossed by an orange ancestor interval **inside the segment**. In fact the shortest such crossing is explicit. If the two top entries adjacent to the seam differ, use their interval: its height is at least q. Otherwise extend their common constant-value block to the first different entry on each side (ignore a side that never differs in the segment). The shorter of these two extensions, keeping the opposite endpoint immediately across the seam, has exactly one mismatched entry, at an endpoint. Its absolute-difference apex is the original absolute mismatch, since each cut passes that endpoint impulse unchanged through zeros. Any shorter interval crossing the seam is constant, so cannot be orange.
+
+Thus a nonconstant monochromatic run forces **one full-cone tile for its entire length**. Adding more colors that collapse to the same residue cannot save that tiling. The integer lift, or the first mismatched endpoint, is the necessary mark. In the other direction, a constant run contains no orange interval of positive depth, although intervals imported from outside it may still cross a seam.
+
+For actual consecutive primes of one color modulo an odd q, the half-gaps are all zero mod q. For example the consecutive primes
+```
+406951,406969,406981,406993,407023,407047,407059,407083,407119,407137,407149
+```
+have one color mod 3 and half-gaps 9,6,6,15,12,6,12,18,9,6. All ten top sites are locked into one full triangle in any nonoverlap cover. A sieve through one million finds this run; the lock itself uses no computation beyond the supplied gaps. Shiu's arbitrarily long constant-residue prime runs do **not** by themselves prove arbitrarily long locks: a run can have all integer half-gaps equal. In that exceptional case its common raw gap must be divisible by every prime no larger than the number of terms (assuming the prime terms themselves are larger), since otherwise a long enough progression hits zero on that prime's clock. This gives an explicit dichotomy, not an exclusion of the constant case.
+
+This is an odd-clock analogue of the square-sum [23-port conflict](https://github.com/eliottcassidy2000/math/commit/b48e206685681520793d4981b81e33ef6c83332d): two demands across a seam share a physical port even though the projected colors can make them look independently admissible.
+
+## Exact disjoint triangular repair, but no longer full cones
+
+Embed every orange site at its endpoint coordinates (u,v)=(i,i+t). A selected move to its larger actual parent is a unit horizontal or vertical edge between lattice points. These edges from different source trees are disjoint as embedded graphs: unit grid edges meet only at shared endpoints, which would give the same source. Replace each vertex by a small closed rational square and each edge by a narrow rectangle joining its endpoint squares. Use one fixed width below 1/4, so distinct source neighborhoods stay disjoint, then triangulate each square and rectangle by a diagonal. Each source now has a locally finite triangular tiling of its witnessed region, even if it has infinitely many descendants. There is no infinite-width payload in a single tile. It is not a top-based full triangle: the earlier obstruction shows why demanding that shape would reintroduce false cells.
+
+For the strict rational boundary i>c t, with c≥0, the integer lattice margin of a strictly interior site is at least 1/denominator(c). Along each chosen parent edge the margin is nondecreasing going backward. Choosing the tube width sufficiently small in terms of c makes its closed triangles avoid the boundary whenever all its orange vertices do. Thus no extra crossing is introduced by triangulating the marked routes. This is an exact geometric repair of the nonoverlap requirement, not an arithmetic proof of the strict wedge. The remaining estimate is the integer toll along those routes, not the area of their full cones.
