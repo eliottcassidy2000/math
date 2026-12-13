@@ -29,3 +29,16 @@ For symmetric paired widths, p_i=x_i²/S with common S=Σx_i². Suppose two list
 To see this, use the [constant-term root interpolation](https://github.com/eliottcassidy2000/math/commit/2c87e2b38434ec9c0b7ebf31a90f0a5046028cee): between the two feasible products, all roots are positive and simple in the interior and other elementary coefficients are fixed. For every 1<β<2 the derivative of Σx_i^β with respect to the product is (−1)^(k+1) times the divided difference of f' for f(x)=x^β. Its sign is negative since f^(k) has sign (−1)^(k−2). Hence all orders q in [2/3,1) give strictly greater H_q to the smaller product; the same strict Shannon order at q=1 is the cited derivative calculation. Because the closed order interval is compact, the entropy difference there has a positive minimum. Multiplying that minimum by c lower-bounds the gap between the two envelopes for every η. The wider Rényi crossings of the finite-difference examples occur outside the interior of this interval and do not create reliability crossings here.
 
 The inverse distinguishes block areas that identical cut ranks can miss. It neither identifies independently unmarked tournament products nor recovers an analytic descent certificate.
+
+A [concurrent three-block proof](https://github.com/eliottcassidy2000/math/commit/48f40c4117ce82fcc3dc4c5be3d77b7944861232) gives the same no-crossing statement for k=3. The inverse above is independent of the moment hypothesis.
+
+## Polynomial dominance also orders the whole curve
+
+Let the width lists have equal cardinality, sums and square sums, and let Q_i(t)=∏_(x in list i)(t+x). The [Shannon comparison by Q dominance](https://github.com/eliottcassidy2000/math/commit/6c812dae480ebdc1a4e36e88fb9a17d3e583ba57) extends to the complete reliability curve. If Q₁(t)≥Q₂(t) for t>0, with the polynomials different, then R₁(η)<R₂(η) for every η≥0. In particular the five-block example (2,2,9,9,14) vs (1,4,6,12,13) in that comparison has no precision crossing either.
+
+For 1<β<2, put I_β=∫₀^∞ t^(β−1)[log(1+1/t)−1/t] dt. It is finite and strictly negative: at zero the integrand is bounded by an integrable multiple of t^(β−2), and at infinity it is O(t^(β−3)). Scaling t by x gives I_β x^β for a single width x. Subtracting the two lists cancels the linear terms by equal sums, and the factors of t in the logarithms by equal cardinality:
+```
+I_β (Σ x_(1,i)^β − Σ x_(2,i)^β)
+  = ∫₀^∞ t^(β−1) log(Q₁(t)/Q₂(t)) dt > 0.
+```
+Thus the power sum is strictly smaller for list one on the entire dual interval. Strictness at Shannon order is the cited integral comparison, using also equal square sums. Compactness and the same envelope argument give the uniform strict gap.
