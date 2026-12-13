@@ -1,9 +1,9 @@
 # Most optimal odd-link blowups come from one host matching
 
 **PROVED, fixed-host scope.** Let H be a finite closed simplicial triangulation whose vertex links all have odd length. Count only facial triangles. Suppose there exists a host orientation with f−v/2 cyclic faces, where f is the number of faces and v the number of vertices. Let B be the number of such host orientations and A(t) the number of optimal orientations of its balanced t-clone blowup, with labeled clones. Then
-[
+$
  A(t)=2^{vt^2/2}\left(B/2^{v/2}+O_H(t^2 2^{-2t})\right).
-]
+$
 In particular the leading constant is an integer and the exceptional proportion is exponentially small at the stated rate. No undirected book extremum or limit in Erdős #600 is asserted.
 
 ## Inherited inputs and scope
@@ -15,9 +15,9 @@ The [one-port atlas card](https://github.com/eliottcassidy2000/abstract-structur
 A chart consists of a host optimum, with arbitrary bits on the complete bipartite blocks over M and all other blocks fixed to the host. It has 2^(vt²/2) labeled orientations. Every transversal has the same M: the matched-edge flips preserve the matching. Fixing a transversal recovers M and all nonmatching blocks, so distinct charts are disjoint. Host optima in the same chart form a class of size 2^(v/2). There are exactly B/2^(v/2) charts.
 
 For an arbitrary optimum choose each clone's canonical type: the actual variable slot if there is one, otherwise a fixed row; record the bits of all fixed slots. Let a_uv be the number of clones at u whose variable slot is v, and a_u0 the number with no variable slot. For given types at most F=Σ_{uv∈E}a_uv a_vu edge bits are free, because both endpoints must permit variation. Define D=vt²/2−F. Then
-[
+$
  2D=\sum_{u}\left(ta_{u0}+\sum_{w\sim u} a_{uw}(t-a_{wu})\right).
-]
+$
 If 2D<t²/4, every u has a unique reciprocal-majority partner w with both a_uw,a_wu>t/2. Indeed, a_wu>t/2 forces a_uw>t/2 by the displayed term a_wu(t−a_uw); if there is no such w the entire u-row charges at least t²/2. The partners form a perfect matching M. Let m_u=t−a_u,M(u) and m=Σm_u. Every exceptional clone contributes at least t/2 to 2D (a nonmatching neighbor has its majority elsewhere), so D≥tm/4. More precisely the matching contributes (t−m_u)(t−m_w) per matched pair, and each nonmatching pair contributes at most m_um_w. Each unordered pair is used at most once. Subtracting from vt²/2 gives D≥tm−m²/2.
 
 Every majority class has uniform fixed bits: on a nonmatching edge between majority classes the two endpoint types fix complementary directions, so the whole corresponding block between those classes is uniform. Every fixed slot of a majority type is such a nonmatching slot. Thus, once the exceptional clones are specified, the majority types cost only a constant depending on H to encode. If m≤1, every nonmatching edge has a majority endpoint, so the entire orientation belongs to a chart (choose a majority transversal). The exceptional clone cannot produce a novel bit in a nonmatching block by itself.
