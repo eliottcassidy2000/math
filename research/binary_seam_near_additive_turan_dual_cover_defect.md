@@ -51,3 +51,16 @@ At D=0 every proposed affine dual cover has this positive squared error for e≥
 - [Pell window fibers](https://github.com/eliottcassidy2000/math/blob/63e6bee4bcef96780dd6ed45d33d16877fa3b479/05-knowledge/results/riemann_pell_arf_window_fiber_exponential_information_loss_20261211.md): a coarse read can agree on many histories; this estimate instead counts the minimum disagreement necessary in the physical labels.
 - [Erdős #40 switching cuts](https://github.com/eliottcassidy2000/math/blob/63e6bee4bcef96780dd6ed45d33d16877fa3b479/05-knowledge/results/erdos40_tournament_cut_chart_coordination_20261208/README.md): local chart signs require simultaneous cross-comparisons, which here enter the same polar Gram matrix.
 - [Four-vertex micro/macro reflection](https://github.com/eliottcassidy2000/math/blob/63e6bee4bcef96780dd6ed45d33d16877fa3b479/07-reflections/eth-sigma-four-the-four-vertex-tournament-galactic-algorithms-and-the-micro-macrocosm-macmini-20261027.md): a finite exact carrier and a uniform scaling argument are different tests; the latter here is the Turán step following the clique obstruction.
+
+## Exact small additive fibers, and why their solutions are gauge copies
+
+[Gauss's rank-seven enumeration and complement theorem](https://github.com/eliottcassidy2000/math/commit/d4a195fd7619bdd239329f824b4d3ad5084ed710) finds 64 legal local lifts but no full cover for the classical alternating seam. The local count follows from an all-order kernel identity, independently of the complement.
+
+For any dimension e, the difference of two local assignments for the ideal additive edge labels is a function \(i\mapsto g_i\in E^*\) satisfying
+\((g_i+g_j)(i+j)=0\). Subtract the constant \(g_0\). Taking \(j=0\) now gives \(g_i(i)=0\), and the other equations give \(g_i(j)=g_j(i)\). The assignment is automatically linear in i: for all k, \(g_{i+j}(k)=g_k(i+j)=g_i(k)+g_j(k)\). Thus the homogeneous kernel is exactly the constants plus alternating bilinear forms, of binary dimension \(e+\binom e2\). Every nonempty local solution set is an affine space of size \(2^{e(e+1)/2}\). In fact it is nonempty precisely for \(e=1,2,3\):
+- e=1: use \(\ell_a(x)=ax\).
+- e=2, over F₄: use \(\ell_a(x)=\operatorname{Tr}(c a^2x)\) with \(\operatorname{Tr}(c)=1\). Every nonzero difference d gives \(d^3=1\).
+- e=3, over F₈: use \(\ell_a(x)=\operatorname{Tr}(a^6x)\). Put \(d=a+b\ne0,t=a/d\). Then \(d(a^6+b^6)=t^6+(t+1)^6=t^4+t^2+1\), which has trace one.
+- e≥4: the clique bound forbids all additive edges at once.
+
+The respective exact counts are 2, 8 and 64. In any alternating bilinear graph model \(U_i=\{(x,B(i,x)):x\in E\}\) with the kernel of \(B(i,\cdot)\) equal to \(\{0,i\}\) for \(i\ne0\), all these legal local assignments in e≤3 are equivalent under changes of the seam splitting. An ambient functional \((\alpha,\beta)\) adds \(g_i(x)=\alpha(x)+\beta(B(i,x))\). The kernel property says \(B:\bigwedge^2E\to E\) kills no nonzero decomposable vector. In dimension at most three every nonzero bivector is decomposable, so B is injective. Thus its dual supplies every alternating bilinear form, and \(\alpha\) supplies every constant. There is exactly one gauge orbit on the legal local lifts. This does not put any of the missing large spaces into the complement; Gauss's rank-seven obstruction remains independent.
