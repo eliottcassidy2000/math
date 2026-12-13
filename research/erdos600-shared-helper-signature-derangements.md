@@ -21,3 +21,11 @@ At a fixed digit position and a fixed copy index, list each digit group's marked
 K · hb · (L_A + L_B).
 ```
 The grid and its old shield incidences are untouched, and no private root helper is needed in this move. Smaller exterior **vertex** cost did not cause a smaller repair **edge** budget. This excludes this explicit compressed shield as a growing bounded-gap extremizer. It does not imply that an arbitrary exterior supporting the same grid has repeatable signatures, independent tip layers with the required guards, or any analogous augmentation. The unrestricted Erdős #600 problem remains open.
+
+## The smallest-alphabet, linear-size shield has the same weakness
+
+The [middle-layer shared-support construction](https://github.com/eliottcassidy2000/math/commit/d7a69230b6e56fe51c4d7666292a1911c47e02b9) uses a smaller pool than the digit model and has only O(hb) exterior vertices for one witness per missing pair. For each row-side helper color S=V_i−{v}, its assigned witness set consists of v with S∪{v} an actual row code. This set is **independent of which column** supplied the helper. Thus each nonempty row-side helper signature repeats at least b times. The column-side signatures repeat at least h times. Both statements also hold separately in each disjoint copy of the construction.
+
+Let N_A and N_B be the sizes of the two active alphabets, and w_A=floor(N_A/2), w_B=floor(N_B/2). Derange copies across columns on the row side and across rows on the column side. The exact achievable gain in the combined tip-helper-only menu is **hb(w_A+w_B)** per copy. This is of order hb(log h + log b) as the shores grow, even though the total extra vertices are only of order hb. Every new spoke can still be charged to a distinct old helper–witness incidence, so this saturates the menu. The smallest address pool, the linear number of support vertices, and a large exterior repair are all compatible in the same explicit graph.
+
+This extends the [digit fiber repair](https://github.com/eliottcassidy2000/each-problem/commit/00e7e8852ebd653cc05c8fbbfb78ada56b5fc83f) to genuinely overlapping address sets. A tip in the middle-layer model can have many witnesses at once; the induced matching and equal helper signatures, not uniqueness of the tip's witness in the layer, make the operation safe.
