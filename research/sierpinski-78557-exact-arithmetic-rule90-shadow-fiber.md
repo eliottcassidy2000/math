@@ -45,3 +45,29 @@ if(a.map(t=>t.lifts.length).join()!=="1,12,30,30"||
    a[2].minDark!==4)throw Error("arithmetic shadow");
 console.log(a);
 ```
+
+## Optimal sidecar bits and actual prime terms
+
+From time one, **3** fixed original scalar cell bits recover the whole marked seed among its **8** possibilities. From time two, **5** fixed bits recover it among **22** possibilities. These meet the cardinality lower bounds. However there are 12 and 30 arithmetic classes respectively: even the full two-color seed cannot tell all multiplier classes apart. Testing *coverage* rather than recovering the seed needs exactly 3 and 4 original raw bits respectively. Scan the two channels at the first four sites: within a trace fiber differences are four-periodic, so later sites offer no new type of raw bit. In bit order (site 0 channel 1, site 0 channel 2, site 1 channel 1, …), reconstruction masks are 7 and 87, and classification masks are 7 and 23.
+
+The least aliases really do fail to be Sierpiński numbers, not merely fail this bank: 13,690,857·2^10+1 = 14,019,437,569 is prime; 4,350,799·2^22+1 = 18,248,573,648,897 is prime. Trial division up to the square roots certifies both.
+
+```js
+const Bp=[3,5,7,13,19,37,73],Bc=[1,1,2,1,2,2,2];
+function color(k,i){return Bp.reduce((s,p,j)=>
+ (BigInt(k)*(1n<<BigInt(i))+1n)%BigInt(p)===0n?s^Bc[j]:s,0);}
+function mask4(k){return [0,1,2,3].reduce((b,i)=>b|(color(k,i)<<(2*i)),0);}
+function pc(n){let k=0;while(n){k++;n&=n-1;}return k;}
+for(const [t,ns,ri,ci,rm,cm] of [[1,8,3,3,7,7],[2,22,5,4,87,23]]){
+ const W=[...new Set(census(t).lifts.map(mask4))], target=mask4(78557);
+ const reconstruct=m=>new Set(W.map(w=>w&m)).size===W.length;
+ const classify=m=>W.filter(w=>(w&m)===(target&m)).length===1;
+ if(W.length!==ns||!reconstruct(rm)||!classify(cm))throw Error("probe certificate");
+ for(let m=0;m<256;m++)if((pc(m)<ri&&reconstruct(m))||(pc(m)<ci&&classify(m)))
+    throw Error("probe lower bound");
+}
+for(const [k,e] of [[13690857,10],[4350799,22]]){
+ const n=k*2**e+1;
+ for(let d=3;d*d<=n;d+=2)if(n%d===0)throw Error("composite witness");
+}
+```
