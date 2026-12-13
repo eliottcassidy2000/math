@@ -1,6 +1,6 @@
 # Raw prime gaps at most 14: binary by cut 216
 
-**Exact computer-assisted local bound.** A block of consecutive odd primes with all ordinary gaps at most 14 has no height greater than one in its half-gap triangle by depth **213** (see the strengthening at the end), wherever that depth exists. The basic paired test alone improves [the archived cutoff 217](https://github.com/eliottcassidy2000/math/blob/20edafeea6ecc84501cebaad2ae5c4f9bcbeb7ce/05-knowledge/results/nemenyi_gilbreath_gap14_binary_by_dyadic_pair_20261212.md) by one row to 216. The stronger filter does not claim sharpness and does not apply to gaps greater than 14. Subtracting one from the initial half-gaps makes no difference after the first cut.
+**Exact computer-assisted local bound.** A block of consecutive odd primes with all ordinary gaps at most 14 has no height greater than one in its half-gap triangle by depth **211** (see the strengthening at the end), wherever that depth exists. The basic paired test alone improves [the archived cutoff 217](https://github.com/eliottcassidy2000/math/blob/20edafeea6ecc84501cebaad2ae5c4f9bcbeb7ce/05-knowledge/results/nemenyi_gilbreath_gap14_binary_by_dyadic_pair_20261212.md) by one row to 216. The stronger filter does not claim sharpness and does not apply to gaps greater than 14. Subtracting one from the initial half-gaps makes no difference after the first cut.
 
 Use the [archived ternary cutoff at row 83](https://github.com/eliottcassidy2000/math/commit/bffc418a6286735fae73fb61c67bb051b70d2a9f). If a target at depth 216 has height two, its entire depth-83 ancestor row consists of 0 and 2 by extremal rigidity, so its parity vanishes. Write c_j=(p_j−1)/2 mod 2 for the 218 named prime labels of this cone. The row-83 constraint is (1+S)^84 c=0 in that frontier. Another 44 differences gives (1+S)^128 c=0 wherever defined. Thus the **90** comparisons c_j=c_(j+128) for j=0,...,89 are necessary. We exhaust just these comparisons; we do not approximate the integer cap on the surviving actual cones.
 
@@ -131,3 +131,12 @@ cout<<++comp<<": "<<full<<" paired candidates; "<<par<<" exact parity; "<<hot<<"
 for(int x:witness)cout<<x<<" ";if(!witness.empty())cout<<"\n";
 }}
 ```
+
+### Further replay: depths 212 and 211
+
+The same prefix-pruned enumeration also excludes exact-frontier words at H=85 and H=84, giving **binary by depth 211**. The shape counts, listed for primes 23,29,31,37,41,43,47,53,59, were respectively:
+
+- H=85 (depth 212): 164, 170, 206, 116, 94, 46, 60, 84, 62.
+- H=84 (depth 211): 168, 196, 228, 136, 120, 64, 70, 104, 124.
+
+All 62 and 124 shapes respectively have zero full first-lane completions after the sparse checks. In each case generate the shapes with the first program and run the stronger filter with that H, leaving its early `tailok` rejection enabled. Starts through 59 still see gap 34 within their first 212 gaps. In particular the 128-shift equality is not enough to get this bound; the perpendicular short-mask constraint eliminates what remains. Sharpness of 211 is not asserted.
