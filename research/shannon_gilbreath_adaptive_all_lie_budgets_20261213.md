@@ -1,0 +1,13 @@
+# The adaptive noisy cooling price is exact for every lie budget
+
+Extends the [prefix lower bound](https://github.com/eliottcassidy2000/math/commit/1bc4d7f7dd38af8580cbe95711af60429f8c38ed) and [Hardy's first six cases](https://github.com/eliottcassidy2000/math/commit/3e53aea147a1a813a5379088583740999257655a). With a disjoint odd-group certificate at an actual q-hit binary window and any e≥0, the optimal worst-case adaptive linear probe count is **n₂(q,e+1)+e**. The code length is the minimum for dimension q and distance e+1. This certifies q hits; it is not required to accept every high-weight tape lacking the specified groups.
+
+**Setup.** Read a minimum distance-(e+1) code of the q group bits, and normalize the desired codeword to zero. Let S be the coordinates reported one, j=|S|. Thinking of e as the number of audit slots left, the target has at most e−j lies left. For any compatible nonzero codeword c, write I for the number of its true ones in S. It has at most 2I−j−1 lies left, because its distance from the current initial reports is at least e+1+j−2I.
+
+**Recursive audit.** In any state with audit budget E, current marked set S of size j, the invariant is: the target has at most E−j lies left, and every candidate c has at most 2I−j−1 lies left. If j>E reject; if j=0 accept (no candidate can survive). Otherwise reread each coordinate of S once. Let S'⊆S be those that again report one, j'=|S'| and I'=|supp(c)∩S'|. The budget becomes E'=E−j. The target spent j' further lies. The candidate spent exactly I+j'−2I' further lies. Its residual is at most
+```
+2I−j−1 − (I+j'−2I') = I−j−1−j'+2I' ≤ 2I'−j'−1.
+```
+Thus precisely the same invariant restarts on S', regardless of the answers. Every continuing round consumes at least one slot. This proves the claimed upper bound for arbitrary e. The lower bound follows by padding any purported N-read tree, then observing that its truthful prefix of length N−e must distinguish every nonempty hit removal at Hamming distance at least e+1. Otherwise the removed-hit tape lies only on that prefix, and the true tape lies only in the last e steps while following the removed-hit tape's truthful replies. The prefix thus contains a dimension-q distance-(e+1) linear code.
+
+This adaptive audit is a descending set filtration: each discrepant coordinate moves forward only when it again returns one. There is no need to choose a prior allocation of repeated reads, and no coding-theory assumption beyond the minimum initial error-detecting code. It does not verify binarity of prime rows.
