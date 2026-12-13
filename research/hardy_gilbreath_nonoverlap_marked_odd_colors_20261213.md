@@ -12,6 +12,16 @@ Already (21,7) and (24,8) force bases [21,29) and [24,33) into one piece. Its ap
 
 A legal vertical split at top coordinate c has no mandatory interval straddling it. It therefore implies all x<c are binary for every t≥c−x. A disjoint cover by finite pieces of the full infinite diagram would yield arbitrarily large legal split coordinates (if the set of orange cells is finite, take any later split), hence eventual binarity of **every** fixed column. The converse fails even for positive integer tapes: (1,3,1,3,…) is binary from depth two, but all depth-one cells are orange, and their overlapping length-two footprints form an infinite component.
 
+## Exact partial-cover repair under the strict boundary
+
+If exceptional orange cells are allowed, retain as many targets as possible instead of asking the impossible full-cover question. For an admissible half-open base [a,b), let w(a,b) be the number of orange intervals contained there. For top prefix ending at b, the exact maximum retained count satisfies
+```
+F(b) = max(F(b−1), max_(a : [a,b) admissible) (F(a) + w(a,b))).
+```
+A disjoint cover either skips the last top site or has one final piece ending there. Conversely every displayed candidate is legal and counts no orange twice. Break ties by minimizing area if desired. It follows that strict x>3t permits exactly **480 of 505** targets, requiring at least **25 exceptions**. Weak x≥3t with x>0 permits 481, requiring 24 exceptions. Under the strict unit-slope line all 505 fit. These are exact finite counts of exception cells, not a statement about an infinite exception density.
+
+There is a clean infinite version for any positive fixed slope. A fixed orange target has only finitely many allowed bases that could cover it: their start a is at most x, and the boundary bounds their length. Thus a globally disjoint admissible cover with at most K exceptional targets exists if and only if every finite target list can be covered with at most K exceptions. To prove sufficiency use Boolean choices for each potential piece and each target exception: the coverage clause for a target uses only finitely many variables; pairwise disjointness and the upper bound by K on the number of exceptions are also finitely testable. Compactness gives one common choice for the infinite tape. In particular the sample gives a rigorous lower bound K≥25 for any strict global cover by complete pieces, even if its true minimum number of exceptions is infinite. Routed ownership remains a different (and always disjoint) model.
+
 ## Retain the route, the odd residue and the size certificate separately
 
 There is an exact disjoint cover in another sense: the **routed orange forest**. Each non-top orange node has one strictly larger parent, whose height is itself orange. Direct the node to that parent, and label it by its eventual top source s and the number r of right-parent moves. Each node has one source; different source fibers are disjoint, though their complete upstream triangles are not. The source, r and depth give x=s−r; for the triple wedge the exact geometric clearance is s−r−3t. The height is the source height minus the sum of losing sibling heights on this actual route. The latter sum is independent information, not a count of possible routes. Both boundary contacts first join at (24,4), height 4, then share the path to (28,0), the gap 113→127 of half-height 7. Ignoring flat steps both height paths read 2,3,4,5,7, but one has an extra zero-toll turn.
@@ -60,4 +70,29 @@ if(Rte.length!==1||Rte[0].slice(1,3).some(([x,y])=>R[y-x][x]!==0)||K.some(([u,v]
 const ph=[8,1,15,10,6,3,13,12,4,5,11,14,2,7,9];
 if([17,...ph,16].slice(1).some((a,i)=>!Number.isInteger(Math.sqrt(a+[17,...ph,16][i]))))throw Error('square-sum path');
 console.log({n:A.length,C,area,contacts,knight:Rte[0],slacks:Rte[0].map(v=>D(...v))});
+```
+
+### Partial packing replay
+
+Append the following to the setup of the first replay (or run it afterwards in the same JavaScript file).
+
+```js
+function packing(A,strict,scale) {
+ const n=Math.max(...A.map(o=>o.b)), f=Array(n+1).fill(0), costs=Array(n+1).fill(0), p=Array(n+1).fill(null);
+ for(let b=1;b<=n;b++){
+  f[b]=f[b-1];costs[b]=costs[b-1];p[b]={b:b-1};
+  for(let a=1;a<b;a++){
+   const t=b-a-1;if(strict?a<=scale*t:a<scale*t)continue;
+   const c=A.filter(o=>o.x>=a&&o.b<=b).length;
+   const area=(b-a)*(b-a+1)/2;
+   if(f[a]+c>f[b]||f[a]+c===f[b]&&costs[a]+area<costs[b]){
+    f[b]=f[a]+c;costs[b]=costs[a]+area;p[b]={a,b};
+   }
+  }
+ }
+ let i=n,V=[];while(i){const q=p[i];if(q.a!==undefined){V.push([q.a,i]);i=q.a;}else i=q.b;}
+ return {covered:f[n],area:costs[n],count:V.length,miss:A.filter(o=>!V.some(([a,b])=>o.x>=a&&o.b<=b)).map(o=>[o.x,o.t,o.h])};
+}
+console.log({weak:packing(A,false,3),strict:packing(A,true,3),unit:packing(A,true,1)});
+
 ```
