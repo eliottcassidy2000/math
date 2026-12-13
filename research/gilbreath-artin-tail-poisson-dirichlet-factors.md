@@ -36,3 +36,18 @@ Prob(L>1/2) = I/B,
 Prob(largest is Artin | L>1/2) = A.
 ```
 More strongly the Artin mark and L are independent conditional on L>1/2. The cutoff changes the total geometry count, but a factor above the square-root scale retains the original prime-density split after conditioning on its size. This is an asymptotic factor law inside the shape menu; it supplies no occurrence estimate for prime tuples.
+
+
+## Every fixed polynomial scale: independent Artin colors above the cutoff
+
+The same argument combines with [the all-scale cutoff equation](https://github.com/eliottcassidy2000/math/commit/fe0cda224d333bc5d236af9dc2185c8b7bdc8f12). Consider odd n at scale X=k^theta (a fixed positive multiplicative window) and forbid only the Artin primes p<=k. Mark **every** prime factor q>k, using coordinates t=log q/log k. Suppose there are j such factors at coordinates t_i>1 with S=sum t_i<theta. On compact interior sets their unlabeled configuration and color labels have a common density factor, times
+```
+                product_i [ (A if Artin, rho otherwise) dt_i/t_i ].
+```
+Thus in the limit, conditional on the entire set of above-cutoff sizes, their Artin marks are independent Bernoulli(A). This statement is not asserted for below-cutoff factors, which are necessarily all good.
+
+Here is a direct proof without an independence assumption. Repeated primes >k are negligible by the sum of X/p². Given the marked factors, the remaining cofactor is good and has no prime >k. Its scale is X/product q_i, with log scale (theta−S)log k. By the size-biased lemma its good-integer count is multiplied by the probability that the largest PD(rho) part is at most 1/(theta−S). This probability depends only on the total residual log-scale, not on which selected factors were Artin. It is continuous in positive thresholds, since individual size-biased masses are continuous and the largest is one of countably many such masses. The two prime selections on each compact size interval contribute reciprocal-prime densities A and rho respectively. Dividing by j! for unordered factors and normalizing yields the claim, since A+rho=1. To remove the compact restriction near S=theta, the cofactor is <=k^epsilon: count one of the selected large primes last with Chebyshev, bounding the contribution by
+```
+ O( X/log k * sum_(m<=k^epsilon) f(m)/m ) = O(epsilon^rho X/(log k)^A).
+```
+The other large primes contribute only a bounded product of reciprocal sums on [k,X], since theta is fixed and j<=floor(theta)+1. Near an individual t_i=1, first stay away from S=theta, then its bounded reciprocal-prime interval has vanishing mass. This controls all boundary limits. The same proof gives the residual PD(rho) partition conditioned to have largest part at most 1/(theta−S), independently of the selected colors. Thus the cutoff creates a constraint on the *small* factor partition, while the colors of the exposed large factors are asymptotically restored to their ambient density.
