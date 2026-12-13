@@ -51,3 +51,14 @@ Here is a direct proof without an independence assumption. Repeated primes >k ar
  O( X/log k * sum_(m<=k^epsilon) f(m)/m ) = O(epsilon^rho X/(log k)^A).
 ```
 The other large primes contribute only a bounded product of reciprocal sums on [k,X], since theta is fixed and j<=floor(theta)+1. Near an individual t_i=1, first stay away from S=theta, then its bounded reciprocal-prime interval has vanishing mass. This controls all boundary limits. The same proof gives the residual PD(rho) partition conditioned to have largest part at most 1/(theta−S), independently of the selected colors. Thus the cutoff creates a constraint on the *small* factor partition, while the colors of the exposed large factors are asymptotically restored to their ambient density.
+
+
+## In the large-exponent limit the whole factor partition returns to PD(1)
+
+Take k→infinity at each fixed theta, then theta→infinity, in that order. For a fixed number of sampled large factors, now use u_i=log p_i/log X and write S_i=sum_(h<=i)u_h. In a compact region where every u_i>0 and S_j<1, all selected factors are above the wheel cutoff once theta is large enough. Dividing by their product leaves the same sifted cofactor problem at exponent theta(1−S_j). The factorial intensity is consequently
+```
+      [B(theta(1−S_j))/B(theta)] product_i du_i/u_i ,
+```
+using the positive leading coefficient B of the [all-scale equation](https://github.com/eliottcassidy2000/math/commit/fe0cda224d333bc5d236af9dc2185c8b7bdc8f12). This also follows by the fixed-theta integral argument above, now summing over any other above-cutoff factors. The compact uniformity follows by bounding the cofactor's small residual range with the same epsilon^rho estimate. Since B tends to a nonzero constant, the displayed ratio tends to one uniformly on each such compact region. Size-biasing cancels the u_i factors, leaving density product_i 1/(1−S_(i−1)), the stick-breaking law with independent uniform fractions. Its integral is one, so the finite-dimensional and l¹ tail argument from the lemma proves an iterated PD(1) limit. Any fixed number of the macroscopic sampled factors retain independent Bernoulli(A) Artin labels by the fixed-scale color result.
+
+At fixed theta the count of Artin labels among above-cutoff factors is therefore the binomial thinning of the *total* above-cutoff count, conditional on the latter. In particular the count generating functions obey G_Artin(s)=G_all(rho+A s), complementing [the marked delay equation](https://github.com/eliottcassidy2000/abstract-structures/commit/d86208cc6b50cb54caa59a1f6c262ce2f3b80c8e). None of these iterated limits is uniform for theta growing alongside k.
