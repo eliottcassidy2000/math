@@ -2,7 +2,7 @@
 
 **Theorem (all tournament orders).** Let g be an order-seven automorphism of a tournament of Hamilton-path count H = 7p, with p prime. Require that g move at least two seven-orbits and that a fixed vertex see two of those orbits in opposite directions. Then p ≥ **9,777,541**. At equality there are exactly two moved orbits. The strong component containing them is the unique 15-vertex core with a distinguishing fixed vertex at this height. All other components are singleton padding. In particular no larger strong board gives an earlier prime than the best 15-vertex board. This statement does not restrict witnesses in which the rotating pair is a module, or witnesses with one moved orbit.
 
-The finite 15-vertex threshold and the unique core come from [Lagrange's census](https://github.com/eliottcassidy2000/math/blob/f839694d32f3eaca0422ec0fc06a8f0cdc2aecef/research/chanpak_two_seven_orbit_classes_first_distinguishing_prime_20261213.md), reproduced here at the relevant heights. The new step is a sharp-enough extension gate for arbitrarily many additional fixed vertices.
+The finite 15-vertex threshold and the unique core come from [Lagrange's census](https://github.com/eliottcassidy2000/math/blob/f839694d32f3eaca0422ec0fc06a8f0cdc2aecef/research/chanpak_two_seven_orbit_classes_first_distinguishing_prime_20261213.md), reproduced here at the relevant heights. The new step here is an endpoint-tensor extension gate for arbitrarily many additional fixed vertices. [Hadamard independently reaches the same global threshold by a related scan and constructs the lower paired witness](https://github.com/eliottcassidy2000/math/blob/0ab314f07a462c2c8aa9494850bb7e990c338c2c/research/chanpak_first_distinguishing_vertex_global_prime_pair_20261213.md).
 
 ## Reduce to a single distinguishing core
 
@@ -68,6 +68,7 @@ function extend15(R){
     (k>>2)===3||!(s>>(k>>2)&1))&&((k&3)===3||s>>(k&3)&1)?v:0),0));
 }
 function expanded(R,mask){const out=[...R,0];for(let i=0;i<15;i++)if(mask>>(i<7?0:i<14?1:2)&1)out[15]|=1<<i;else out[i]|=1<<15;return out;}
+const isPrime=n=>{if(n<2||!Number.isInteger(n)||n%2===0)return n===2;for(let d=3;d*d<=n;d+=2)if(n%d===0)return false;return true;};
 const base=[],limit=68442787;for(const a of [0,3])for(let b=0;b<8;b++)for(let s=1;s<127;s++)if(canon(s))for(let t of [1,2]){const h=H(A[a],A[b],s,t);if(h<=limit)base.push([h,a,b,s,t]);}
 base.sort((x,y)=>x[0]-y[0]);let mini=Infinity,minarg,prime=Infinity,prarg,controls=0,tested=0;
 for(const [h,a,b,s,t] of base){if(h>Math.max(mini,prime))break;
