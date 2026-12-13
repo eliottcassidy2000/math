@@ -1,0 +1,9 @@
+# Shear banks for determinant-normalized Petersen patches
+
+Take q=4^m and Hadamard's [determinant-1 host, patch locality, and independent gains](https://github.com/eliottcassidy2000/math/commit/0d97a60adb241be1d6608295604bb7594def86b4). The preceding matching argument was asymptotic. Here are explicit patches leaving only O(q) of q²−1 vertices.
+
+For a two-plane L≤F_q over F_4 choose a basis b,d. For each t∈F_q use the patch W_t with basis (d^(-1)+tb,b),(td,d); its determinant is one. The second coordinate bijects W_t with L, and over each y≠0 in L the first coordinate runs through all F_q exactly once as t varies (it is f(y)+ty). Thus the q disjoint patches partition F_q × (L without zero).
+
+For even m the F_16-lines in F_q partition its nonzero elements into F_4 two-planes, giving M=q(q−1)/15 patches and leaving the horizontal q−1 vertices only. For odd m≥3, a recursive partial spread leaves exactly 48 nonzero y values. In dimension d≥5 split V=U⊕W with dim U=2 and put a field structure on W. For an F_4-linear injection i:U→W and a∈W, the graph of u↦a i(u) is a two-plane. These graphs partition the vectors with nonzero U-coordinate. Recur on W and in the final dimension three take one plane: 63−15=48 holes. The shear recipe now yields M=q(q−49)/15, leaving 49q−1 vertices. If m=1 use the whole host as one patch.
+
+Keep the published local trade choices at each patch. The unmarked gain interval is [0,3M], and the [all-triangles-cyclic gain interval](https://github.com/eliottcassidy2000/math/commit/5f8e6e594f5f5805d248024c5bfdf3b58a40f7fc) is [0,M], with every integer attained. No edge budget is borrowed across patches. This does not imply the host is extremal in Erdős #600.
