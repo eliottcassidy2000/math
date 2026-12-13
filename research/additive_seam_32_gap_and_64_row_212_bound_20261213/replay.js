@@ -18,3 +18,9 @@ const q=64,inc=31,flats=126;
 let bound=0;while(inc*bound<52*flats)bound+=2;
 if(bound!==212)throw Error("bound");
 console.log({rows,bound});
+
+const E=31*212-63*104;
+const lower=Math.ceil((212-104-E)/32),upper=Math.floor((212-104+E)/32);
+const odds=63-(212-63*lower);
+if(E!==20||lower!==3||upper!==4||odds!==40||[0,32].includes(odds))throw Error("directional parity");
+console.log({excluded:212,E,lower,upper,odds,newBound:214});
