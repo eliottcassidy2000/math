@@ -21,3 +21,9 @@ If M is independent of q and all its masks are <2^h for fixed h, every individua
     P_q log q/q → 2 Σ_{d∈M} 2^(−w(d)),
     A_q/q → Σ_{k:2^k−1∈M} 2^(−k).
 The difference between the two limits after doubling the second equals precisely 2 times the mass of the non-prefix masks. Thus fixed low-bit masks pay a strict extra price for displacements that can never be an adjacency in the identity order.
+
+## Rank rigidity at maximal successor coverage
+
+The prefix words d_1,d_2,… are linearly independent over F₂: their highest occupied bits are distinct. Consequently a rank-r linear kernel captures asymptotic fraction at most 1−2^(−r) of all successors. The only kernel attaining this in a sequence of boards is eventually the low-r-bit space: if any d_1,…,d_r is absent, the coverage weight misses the maximum by at least 2^(−r−1), before the vanishing displacement error. All d_1,…,d_r together span exactly that low-bit space. Its odd masks' weights give the exact prime-price coefficient
+    lim P_q log q/q = 2·(1/2)(1+1/2)^(r−1) = (3/2)^(r−1).
+Thus e.g. rank three maximizing the actual successor fraction approaches 7/8 and pays (9/4)q/log q prime-sum pairs. This asymptotic rigidity does not claim the small-width Pareto front can be read off from the limit.
