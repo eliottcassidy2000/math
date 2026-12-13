@@ -26,6 +26,12 @@ Indeed a square factor may use its full exponent interval, containing 2e_i+1 con
 
 For composite s the same proof has a quotient form. In either sign layer choose the exponent parities as above; let L_i be the resulting interval lengths and g_i their step in C_s. If for every nontrivial quotient of size d|s the sum of [min(L_i, d/gcd(d,g_i))−1] over i is at least d−1, then the layer fills. Otherwise the stabilizer of a proper sumset would give a quotient in which the projected sumset is aperiodic and Kneser's lower bound forces at least d elements, a contradiction.
 
+## Typical primes hit both targets at every prescribed fixed residual
+
+Fix any odd m≡3 mod 4, not necessarily prime, and set x=(p+m)/4 for primes p≡1 mod 4. For a density-one subset of these p, x has a prime factor in every reduced residue class modulo m. A single factor ell≡−1 then supplies the first graph target, while a possibly different single factor ell≡−p supplies the second.
+
+To see the density assertion, fix one reduced class c mod m, and take a finite set Q of odd primes ell≡c mod m. For large p, the condition ell|x is exactly the nonzero prime class p≡−m mod ell. By the prime number theorem in fixed progressions and CRT, the relative density of p avoiding every ell in Q is Π_(ell∈Q)(1−1/(ell−1)). The sum of reciprocal primes in the class c diverges, so the product tends to zero as Q increases. This gives density one by taking a finite union over c. The argument also works inside any fixed compatible reduced prime progression, omitting the finitely many ell dividing its modulus. A finite list of fixed residuals m can thus all work simultaneously on a density-one set. Each distinct m gives a distinct Type I solution because x is its unique p-free denominator. This does not control the exceptional primes or replace the conjecture.
+
 ## Examples and check
 
 For p=61 and x=18, m=11 and x=2·3² supply B=5 across two different directions. The two targets yield both (18,122,549) and (18,100,54900). For p=4201≡1 mod 840 one can use x=1053=3⁴·13 and m=11, with d=3 at the first target, giving (1053,403296,141556896).
