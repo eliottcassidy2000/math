@@ -69,3 +69,17 @@ Parmenides' criterion gives a unique global peak at zero. To verify the local or
 κ₄ = α u p (q²−u²) = −α u p (a²−1)q² < 0.
 ```
 For example, when computing κ₄ the variance-zero relation reduces it to E[Y⁴]−4μE[Y³]+3μ⁴, with signed moments. Thus the log modulus first decreases at order four and the centered phase starts at order three. The annulus proof above applies unchanged. At a=3 this is exactly the fair case, while a=2 has critical bias 1−1/√2. This extension is still an offline shell-pairing rate.
+
+## Critical spare ratio: the same sharp power for guarded tiles
+
+In the full a-tile model with a≥2 and any fixed p∈(0,1), put s=2p^a≠1, D=s(1+aq/p)−1. Whenever D≥0 set g=aD/(1−s)², the positive-side threshold of the [exact guard criterion](https://github.com/eliottcassidy2000/abstract-structures/commit/a07cbc05eb2b65eb1de1e90fc23ad75b7baa97ef). For h unused marks with |h−gm|=O(√m), including the case g=0,D=0,
+```
+R(m,h) = Θ(m^(1/8) |1−2p^a|^m).
+```
+This covers fair pair tiles with about four spares per tile, as well as fair triple tiles with no spares. The case D<0,g=0 has strictly quadratic damping and is not this transition.
+
+To check the cubic order, reverse the word as above, put u=aq, α=1/(1−s), β=s/(1−s) and d=p−q. The normalized reversed tile is the signed measure α Bin(a,q)−β δ₀; the reversed spare is Bernoulli(q). The threshold identity is g pq=α u(βu−p). The tile's third cumulant is α[u p d−3βu²p+β(1+2β)u³] by the binomial moments; adding g spare cumulants gives
+```
+κ₃, per tile at critical ratio = αβ u² [(1+2β)u − (2p+q)].
+```
+If s<1 then βu≥p by g≥0, and the bracket is at least (a−1)q>0. If s>1 then β<−1, so the bracket is negative. In both cases the cubic is nonzero. Variance is zero by the threshold identity. For g>0, the upper bound (1+g x)(1−x)^g in the guard criterion, with x=2pq(1−cos θ), has logarithm −g(g+1)x²/2+O(x³). Hence the first modulus decay is exactly quartic: the upper bound forces a strictly negative fourth log coefficient and the variance already vanishes. For g=0 use the explicit fourth cumulant in the previous section. The strict global peak is inherited from the guard criterion. An O(√m) shift of h adds only an O(√m θ²) term to log modulus and changes cumulants by O(√m), just as in the guarded-XOR proof. This verifies all conditions of the same annulus argument.
