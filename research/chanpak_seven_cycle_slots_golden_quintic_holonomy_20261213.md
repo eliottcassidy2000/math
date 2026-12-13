@@ -35,7 +35,7 @@ This complements the archive's [target-selected modulus-30 and induced two-verte
 
 ## Two coupled Paley blocks can reach 7p after all
 
-The one-module obstruction is sharp about homogeneity, not about the internal Paley orientation. Take two disjoint copies A,B of Paley(7), oriented by differences {1,2,4} within each, and let A_i→B_j exactly when j−i lies in {2,3,4,5,6} modulo 7. The rotation on both copies simultaneously is an automorphism, but neither copy is a homogeneous module. The exact count is
+The one-module obstruction is sharp about homogeneity, not about the internal Paley orientation. The prime cofactor was already recorded in the [Session 197 synchronized-orbit construction](https://github.com/eliottcassidy2000/math/blob/f16281faad9c430dd66f9fc121fedc9c39c9dfd8/session197/orbit-wildcard/PROOF.md#6-two-synchronized-paley-orbits-give-a-module-indecomposable-7p-graph); the calculation here locates it in the parallel/opposite census. See the [subsequent all-order window](https://github.com/eliottcassidy2000/math/blob/6951d9215c7dbfe498da4e963b5656c4088778e7/research/chanpak_two_rotations_two_fixed_vertices_cutoff_20261213.md) for extensions with fixed vertices. Take two disjoint copies A,B of Paley(7), oriented by differences {1,2,4} within each, and let A_i→B_j exactly when j−i lies in {2,3,4,5,6} modulo 7. The rotation on both copies simultaneously is an automorphism, but neither copy is a homogeneous module. The exact count is
 
     H = 15,144,269 = 7 · 2,163,467,    with 2,163,467 prime.
 
