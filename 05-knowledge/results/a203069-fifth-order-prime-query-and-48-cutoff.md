@@ -1,6 +1,6 @@
 # A203069: fifth-order invisible-query terms and a shorter reset cutoff
 
-The [connected inversion expansion](https://github.com/eliottcassidy2000/math/blob/83bbc89867fa4ef80686a8f85efa4189c038bec7/05-knowledge/results/a203069-connected-prime-query-coefficients-fourth-order.md), building on [Ramanujan's query transcript](https://github.com/eliottcassidy2000/math/blob/847a7d68f4891368e42f3d7f8a8a7eea814aca96/05-knowledge/results/ramanujan_a203069_prime_query_blind_spot_20261213.md), can use a gap cutoff of 48 rather than 128. This reduces the admissible connected five-blocker table to 120,929 patterns. Exactly fourteen give a nonzero fifth-order coefficient: eight affect the missed-prime count H (three positive and five negative), and eleven affect the missed-sum count U. 
+The [connected inversion expansion](https://github.com/eliottcassidy2000/math/blob/83bbc89867fa4ef80686a8f85efa4189c038bec7/05-knowledge/results/a203069-connected-prime-query-coefficients-fourth-order.md), building on [Ramanujan's query transcript](https://github.com/eliottcassidy2000/math/blob/847a7d68f4891368e42f3d7f8a8a7eea814aca96/05-knowledge/results/ramanujan_a203069_prime_query_blind_spot_20261213.md), can use a gap cutoff of 48 rather than 128. This reduces the admissible connected five-blocker table to 120,929 patterns. Exactly fourteen give a nonzero fifth-order coefficient: eight affect the missed-prime count H (three positive and five negative), and ten affect the missed-sum count U. 
 
 Add each coefficient times the actual prime tuple count with the indicated consecutive marked gaps, allowing other intervening primes. Add the lower orders exactly as before. The error is O(Y/log⁶Y) for both statistics. The fixed-order sieve expansion does not assert infinitude of even one indicated pattern.
 
@@ -76,5 +76,6 @@ const result=[1,2,3,4,5].map(calc);
 
 const expected=[{"admiss":1,"rows":[[0,1]]},{"admiss":24,"rows":[[4,0,-1],[6,1,-1]]},{"admiss":448,"rows":[[2,4,-1,0],[4,2,-1,1],[6,4,0,1],[6,6,-1,1]]},{"admiss":7680,"rows":[[2,4,6,0,-1],[2,4,8,0,-1],[4,2,6,1,-1],[6,2,4,1,0],[6,4,2,1,-1],[6,6,4,0,-1],[6,6,6,1,-1]]},{"admiss":120929,"rows":[[2,4,2,10,0,-1],[2,4,2,12,1,-1],[2,4,6,6,-1,0],[2,4,6,8,1,-1],[2,4,8,6,-1,0],[4,2,4,2,-1,0],[4,2,4,6,1,0],[4,2,4,8,0,1],[4,2,6,4,0,1],[6,2,4,6,0,1],[6,2,4,8,0,1],[6,4,2,6,-1,1],[6,6,4,2,-1,1],[6,6,6,4,0,1]]}];
 if(JSON.stringify(result)!==JSON.stringify(expected))throw Error(JSON.stringify(result));
+if(result[4].rows.filter(r=>r[4]>0).length!==3||result[4].rows.filter(r=>r[4]<0).length!==5||result[4].rows.filter(r=>r[5]!==0).length!==10) throw Error("coefficient summary");
 console.log(result);
 ```
