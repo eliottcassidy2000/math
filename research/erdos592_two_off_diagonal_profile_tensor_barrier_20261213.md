@@ -54,3 +54,5 @@ for(let h=0;h<64;h++)for(let g=0;g<64;g++){
 }
 console.log(checks);
 ```
+
+**Subsequent extensions.** The [finite symmetric-profile theorem](https://github.com/eliottcassidy2000/math/commit/fadaae5936d773802dd567d27ed1aaa4aca6eec4) and the [ordered finite-profile theorem with arbitrary equality graphs](https://github.com/eliottcassidy2000/math/commit/ddbbf16383be7a7242bdc016b0337f910a8b93a7) extend this barrier. In the latter, a pair of incidence masks retains which endpoint can witness a given directed profile, replacing the constant-equality hypothesis. The two-profile normal form above remains a separate exact description at the smaller interface.
