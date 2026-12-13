@@ -2,9 +2,9 @@
 
 For exact ordered two-end cut histories on uniform marked physical lines, with raw chord bits as queries and unrestricted adaptivity, write c for the limiting optimal mean queries per vertex. The following bounds hold:
 ```
-                     1.57915394752 < c < 1.614312077.
+                     1.58091155267 < c < 1.614308004.
 ```
-The lower bound sharpens [Ramanujan's singleton renewal packing](https://github.com/eliottcassidy2000/math/blob/23b12d5353da6468ed548d5d063314e4070b4b29/05-knowledge/results/ramanujan_tournament_cut_history_renewal_packing_20261213.md) by packing disjoint clusters of one, two, or three tests. The upper bound extends [Hadamard's width-twelve calculation](https://github.com/eliottcassidy2000/math/blob/98a76a7a0dcd4d6aa3090ca71303eb1241dd92a6/research/tournament_cut_history_span_three_renewal_width_twelve_20261213.md) to width 13. Neither bound assumes the optimal reader is a fixed schedule.
+The lower bound sharpens [Ramanujan's singleton renewal packing](https://github.com/eliottcassidy2000/math/blob/23b12d5353da6468ed548d5d063314e4070b4b29/05-knowledge/results/ramanujan_tournament_cut_history_renewal_packing_20261213.md) by packing disjoint clusters of one, two, or three tests. The upper bound extends [Hadamard's width-twelve calculation](https://github.com/eliottcassidy2000/math/blob/98a76a7a0dcd4d6aa3090ca71303eb1241dd92a6/research/tournament_cut_history_span_three_renewal_width_twelve_20261213.md) to width 13. Neither bound assumes the optimal reader is a fixed schedule. The final endpoints also use the independent refinements integrated below.
 
 ## A renewal cluster instead of one test per anchor
 
@@ -101,4 +101,64 @@ const lo=1+w.better+0.083581432700+0.006576668126+0.000224996695;
 const hi=1.674359815-(73/128-w.upper);
 if(!(lo>1.57915394752&&hi<1.614312077))throw Error([lo,hi]);
 console.log({w,lo,hi});
+```
+
+## Integrating the independent improved packing and span-six certificates
+
+[Cauchy's maximum-weight packing](https://github.com/eliottcassidy2000/math/blob/96fea3cac1a907c19a51c67afe6920bd7142af9f/research/cut_history_weighted_triple_packing_lower_bound.md) allows arbitrary disjoint clusters of up to three requests and certifies total packing density greater than 0.47798822649. Its exact charge on words through width 13 is 0.3937549591064453; the calculation extends its width-twelve summation without changing the certified infinite packing rate. Replace that short charge with the width-13 optimum above, and add the unchanged spans for **1.58091155267**. The width-13 gain relative to the same packing certificate is about 0.00107904.
+
+Replace the left-to-right span-six term by [Heraclitus's exact fixed-order optimum](https://github.com/eliottcassidy2000/math/blob/ba1dea2eea9e9788ead4d6fe739d2b2656ffb08e/research/heraclitus_span_six_exact_optimum_compressed_priority_states_20261213.md) on the upper side. This lowers the upper bound to **1.614308004**. All exact policies leave identical cut states at completed spans, so this substitution composes with the width-13 rule.
+
+Replay this after the previous block in the same scope. The choices and short-packing recurrence are adapted from Cauchy's witness; the span-six comparator is the inclusion–exclusion scan in the span-three batch note.
+
+```js
+function choices(Q,g) {const w=[];
+ if(!g)return w;
+ const awake=k=>k===0?g:Q[4-k];
+ w.push([0,7]);
+ for(const d of [1,2])if(awake(d))w.push([d,d===1?8:10]);
+ for(const a of [1,2])for(const b of [1,2])if(awake(b)&&awake(a+b))w.push([a+b,a+b===2?10:a+b===3?14:15]);
+ return w;
+}
+function short(dmax){let r=0;
+for(let d=1;d<=dmax;d++){let total=0;
+ for(let b=0;b<1<<d;b++){if(!(b&1)||!(b>>(d-1)&1)||b.toString(2).includes("00"))continue;
+ const F=[],at=i=>i<0?0:F[i];
+ for(let t=0;t<d;t++){let x=at(t-1);const q=Array.from({length:4},(_,i)=>t-4+i>=0?(b>>(t-4+i))&1:0);
+ for(const [s,w]of choices(q,(b>>t)&1))x=Math.max(x,at(t-s-3)+w);F.push(x);}
+ total+=F.at(-1);
+ }
+ r+=total*2**(-d-6);
+}return r;}
+
+function scanRate(s){
+ const banks=Array.from({length:s},()=>[]);
+ let id=0;
+ for(let a=-s+1;a<s;a++)for(let d=2;d<=s;d++){
+   if(d===s&&a>=0)continue;
+   for(let k=0;k<s;k++)if(a<=k&&k<a+d)banks[k].push(id);
+   id++;
+ }
+ if(s===2)return 1;
+ let sum=0;
+ for(let m=1;m<(1<<s);m++){
+   let seen=new Set(),sets=[], count=0;
+   for(let k=0;k<s;k++)if(m>>k&1){
+     let S=new Set(banks[k]);count++;
+     let after=[];
+     for(let t of sets){
+       if([...t].some(x=>S.has(x)))for(let x of t)S.add(x);else after.push(t);
+     }
+     after.push(S);sets=after;
+     for(let x of S)seen.add(x);
+   }
+   sum+=(count%2?1:-1)*2**(sets.length-seen.size);
+ }
+ return sum;
+}
+
+const upgradedLower=1+0.47798822649+w.exact-short(13)+0.083581432700+0.006576668126+0.000224996695;
+const upgradedUpper=hi-scanRate(6)+10065113011/(5*2**43);
+if(short(13)!==0.3937549591064453 || !(upgradedLower>1.58091155267 && upgradedUpper<1.614308004))throw Error([upgradedLower,upgradedUpper]);
+console.log({upgradedLower,upgradedUpper});
 ```
