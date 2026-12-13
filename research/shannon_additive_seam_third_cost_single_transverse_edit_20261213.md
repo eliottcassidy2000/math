@@ -29,3 +29,18 @@ Extend [the second-level decoder](https://github.com/eliottcassidy2000/math/comm
 Thus the seven elevated opposite pairs identify K^⊥, and the unique equal pair among them identifies φ. For every other normal, the more expensive side contains x. Those normals span the dual, so the full mask is recoverable. There are exactly q−8 optimal affine halves, one for each normal outside K^⊥. The quadratic baseline elevation at the seven exceptional normals must be retained; treating every unedited half as optimal would wrongly predict that the partition is invisible.
 
 There is just one unlabeled third-cost graph. Remove the edited vertex, leaving the short clique of its own fiber and seven full cliques. The vertex is adjacent to the entire short clique and to exactly four of the seven full cliques, namely those on which φ has the opposite value. The remaining three full cliques are separate components.
+
+## Exact robustness of the half-cost observer
+
+Count a corrupted scalar half cost as one error. For a profile with one-row edit (A,x,φ), write A=K^⊥ and index its opposite half-cost pairs by nonzero normals a. Up to a common baseline, the pair is the sum of:
+1. the same elevation q²/64 in both entries when a∈A;
+2. an elevation q/4 on side a(x) when a≠φ.
+
+For two profiles write d=x+x' and J=A△A'. A normal in J contributes two differences, since q²/64>q/4. Outside J, a normal not equal to either edit form contributes two differences iff a(d)=1. A normal outside J equal to exactly one edit form contributes one difference, while a normal equal to both contributes zero. These rules give the exact Hamming distance between any two profiles.
+
+Consequences, each sharp:
+- Distinct edit forms can yield distance 2: keep A,x fixed and change φ. One corrupted scalar can therefore make the full mask ambiguous.
+- Distinct A have profile distance at least 16: two distinct 3-spaces intersect in dimension at most two. Equality is realized at intersection dimension two by using the same x and choosing each edit form outside the intersection in its own A. Thus the fiber direction can be recovered after up to **seven** arbitrary scalar errors even when the rest of the mask cannot.
+- Distinct x have profile distance at least q−2. Start with q differences from the two entries at each of q/2 normals with a(d)=1. Normals in J cannot decrease this count, and the erased normals decrease it by at most two in total. Equality is realized with the same A and φ and with φ(d)=1. Thus the edited row is recoverable after up to **q/2−2** arbitrary scalar errors.
+
+The error radii are exact: a received word halfway between a minimizing pair of distinct profiles gives ambiguity at the next radius. The rigidity theorem and this decoding statement concern named affine halves, not costs on an unlabeled multiset of halves.
