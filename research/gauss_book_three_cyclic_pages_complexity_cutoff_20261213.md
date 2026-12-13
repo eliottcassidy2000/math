@@ -37,3 +37,59 @@ for(let b=0;b<64;b++){const E=K.filter((_,i)=>b>>i&1),[n,F]=H(4,E);
 const C=Array.from({length:5},(_,i)=>[i,(i+1)%5]);assert(cone(5,C)===4);
 console.log({cases,cones,pentagon:4});
 ```
+
+## Fixed-parameter repair: enumerate only branching link bits
+
+For an arbitrary marked triangle set let t be the number of edges lying in at least three marked triangles. The exact weighted loss on a deck-reversing double is computable in `4^t poly(input)` time, without requiring the cover to be connected. Thus the hardness above needs a growing collection of high-book edges; sparse exceptions to book two are tractable.
+
+At each incidence of an edge e with its endpoint v put a bit b(v,e) for whether the edge points out at (v,0). For an edge uv, its voltage is `1+b(u,e)+b(v,e)` over F₂. For a face f with incident edges e and e' at corner v, put `c(v,f)=1+b(v,e)+b(v,e')`. The sum of these three corner bits is exactly the face voltage. It must therefore be even for the face to lift, and then the face is cyclic exactly when all its corners are zero. A branch vertex of a link is precisely one endpoint incidence of a high-book edge. Guess the bits at these 2t incidences, then split each branch vertex into one degree-one copy per incident link edge, keeping its guessed bit at each copy.
+
+In each resulting link component the only constraints are:
+* a cycle has XOR of its corner bits equal to its length mod two;
+* a path with both endpoint bits fixed has XOR equal to its length plus the XOR of the pins;
+* a path with at most one pin allows any corner word.
+These are necessary by telescoping the edge equations, and sufficient by propagating from a fixed endpoint, or choosing one starting bit when none is fixed. Each corner belongs to at most one parity equation. This is the key property restored by conditioning.
+
+Make one auxiliary vertex per constrained component, with its required parity, and one even vertex per triangle. Connect them by an edge for each corner; attach unconstrained corners to a single dummy vertex whose prescribed parity makes the total demand even. Each auxiliary corner edge has cost half the weight of its triangle. An even triangle vertex of degree three selects zero or two edges. Thus the total weighted transitive cost is exactly the cost of a minimum join for the odd-demand set, allowing parallel edges. Minimize over the guesses; a minimum join can be computed in polynomial time by shortest paths and weighted perfect matching with nonnegative costs. Propagating the recovered corner bits reconstructs every local orientation and then its voltage cover. This gives an exact algorithm independent of the number or overlap pattern of link cycles. It doesn't impose a connectivity condition on the output cover.
+
+The extra replay compares the complete projected feasible corner languages, not just the optima, on two fixtures with one and two original branch edges (5,120 assignments in all).
+
+```js
+function compare(F){
+ let n=Math.max(...F.flat())+1;
+ const edges=Array.from({length:n},()=>[]);
+ F.forEach((t,i)=>t.forEach((v,j)=>edges[v].push([t[(j+1)%3],t[(j+2)%3],3*i+j])));
+ const pins=[],nodes=[], constraints=[];
+ edges.forEach((E,v)=>{
+  const L=Array.from({length:n},()=>[]);for(const [x,y,c] of E){L[x].push([y,c]);L[y].push([x,c])}
+  nodes.push(L);
+  const S=new Map();for(const [i,x] of L.entries())if(x.length>=3){S.set(i,pins.length);pins.push([v,i]);}
+  const seen=new Set();
+  const search=(u,w,c)=>{const ds=[], ps=[];let at=u,to=w,id=c;
+   for(;;){A(!seen.has(id));seen.add(id);ds.push(id);
+    if(S.has(to)){ps.push(S.get(to));break}
+    const next=L[to].find(([k,c])=>c!==id);
+    if(!next||seen.has(next[1]))break;
+    [at,to,id]=[to,...next];
+   }
+   return {ds,ps};
+  };
+  for(let i=0;i<n;i++)if(L[i].length!==2)for(const [j,c] of L[i])if(!seen.has(c)){
+   const r=search(i,j,c);
+   if(S.has(i)&&r.ps.length===1){r.ps.push(S.get(i));constraints.push(r)}
+  }
+  for(const [i,j,c] of E)if(!seen.has(c)){const r=search(i,j,c);A(r.ps.length===0);constraints.push(r)}
+ });
+ let plain=Infinity,split=Infinity, checks=0;
+ for(let x=0;x<4**F.length;x++){
+  const c=Array(3*F.length).fill(0);let loss=0;
+  for(let i=0;i<F.length;i++){const k=(x>>(2*i))&3;if(k){loss++;for(let j=0;j<3;j++)c[3*i+j]=+(j!==k-1)}}
+  const ok=nodes.every(L=>{const b=Array(n).fill(null);for(let i=0;i<n;i++)if(b[i]===null){b[i]=0;const Q=[i];for(let k=0;k<Q.length;k++)for(const [y,j] of L[Q[k]]){const z=1^c[j]^b[Q[k]];if(b[y]===null){b[y]=z;Q.push(y)}else if(b[y]!==z)return false}}return true});
+  let rec=false;for(let a=0;a<1<<pins.length&&!rec;a++)rec=constraints.every(({ds,ps})=>ds.reduce((s,i)=>s^c[i],0)===ps.reduce((s,i)=>s^(1&a>>i),ds.length&1));
+  A(ok===rec);if(ok)plain=Math.min(plain,loss);if(rec)split=Math.min(split,loss);checks++;
+ }
+ return {triangles:F.length,pins:pins.length,checks,plain,split};
+}
+const A=x=>{if(!x)throw Error("split mismatch")};
+console.log([compare([[0,1,2],[0,1,3],[0,1,4],[0,2,3],[1,2,3]]),compare([[0,1,2],[0,1,3],[0,1,4],[0,2,3],[1,2,3],[2,3,4]])]);
+```
