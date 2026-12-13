@@ -86,3 +86,40 @@ const list=fs.readFileSync("05-knowledge/results/n7_class_reps_boxeph_S152.txt",
 if(list.length!==456)throw "need frozen order-7 representatives";
 const audit=eval(f.toString().replace("for(let n=1;n<=6;n++)for(let m=0;m<(1<<(n*(n-1)/2));m++){","for(let n=7;n<=7;n++)for(const m of list){")+";f()");
 console.log(audit);
+
+{
+function H(out,starts){
+const n=out.length,q=1<<n, dp=new Float64Array(n*q);
+for(const x of starts)dp[n*(1<<x)+x]=1;
+for(let M=1;M<q;M++){
+let cur=M;
+while(cur){let b=cur&-cur,x=31-Math.clz32(b),v=dp[n*M+x];cur^=b;if(!v)continue;
+let R=out[x]&~M;
+while(R){let d=R&-R;R^=d;dp[n*(M|d)+31-Math.clz32(d)]+=v;}
+}}
+let h=0;for(let i=0;i<n;i++)h+=dp[n*(q-1)+i];return h;
+}
+
+function board(A,B) {
+  const sizes=[A<0?1:7,B<0?1:7,1], types=[A,B,-1], n=sizes.reduce((x,y)=>x+y,0), lab=[];
+  for(let i=0;i<3;i++)for(let j=0;j<sizes[i];j++)lab.push([i,j]);
+  const out=lab.map(([i,x])=>lab.reduce((mask,[j,y],k)=>{
+    if(i!==j)return (j-i+3)%3===1?mask|1<<k:mask;
+    if(x===y)return mask;
+    return (types[i]===0?[1,2,3]:[1,2,4]).includes((y-x+7)%7)?mask|1<<k:mask;
+  },0));
+  return H(out,Array.from({length:n},(_,i)=>i));
+}
+const a=[board(0,0),board(0,1),board(1,0),board(1,1)], q=board(-1,-1), one=[board(-1,0),board(0,-1)];
+if(a[3]-a[2]-a[1]+a[0]!==196*q)throw "mixed";
+if(a[2]-a[0]!==14*one[0]||a[1]-a[0]!==14*one[1])throw "single";
+console.log({a,q,one});
+}
+function packing(S){
+ const a=(i,j)=>S.includes((j-i+7)%7), tri=[],c={3:0,5:0,7:0,d:0};
+ for(let i=0;i<7;i++)(function f(p,m){const k=p.length;if(k>=3&&k%2&&a(p.at(-1),i)){c[k]++;if(k===3)tri.push(m);}if(k===7)return;for(let j=i+1;j<7;j++)if(!(m>>j&1)&&a(p.at(-1),j))f(p.concat(j),m|1<<j);})([i],1<<i);
+ for(let i=0;i<tri.length;i++)for(let j=0;j<i;j++)if(!(tri[i]&tri[j]))c.d++;
+ return c;
+}
+const pack=[packing([1,2,3]),packing([1,2,4])]; console.log(pack);
+if(JSON.stringify(pack)!=='[{"3":14,"5":28,"7":17,"d":14},{"3":14,"5":42,"7":24,"d":7}]')throw "packing inventory";
