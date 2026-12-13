@@ -117,3 +117,53 @@ if(!(sum>1.56860832869&&sum<1.56860832870))throw Error(sum);
 console.log(JSON.stringify({d3,high,sum},null,2));
 
 ```
+
+## Weighted packing refinement: 1.58246919745
+
+Instead of packing only individual ORs in a long component, pack disjoint groups of at most ten consecutive cut positions. For a word w of length d let F(i) be the largest total exact local cost chargeable to banks starting at positions at least i. You may skip i, or choose the interval [i,j] when its ends are active and j−i<10. The term for selecting it is Opt(w[i..j])+F(j+3). The three-bit bank at j ends at j+2, which is why the next start is j+3. The selected groups ask only the corresponding subset of outputs. They are disjoint in raw coordinates, so every full reader must pay at least their summed exact cost even when everything outside each group is free. The single-cut option includes the old greedy packing as a special case; the gain is nonnegative for every component.
+
+Apply the weighted recurrence to lengths 11 through 24, using the exact whole-component calculation below those and retaining the old greedy packing on larger lengths. At length 24 alone there are 46,368 eligible words; the sum of the weighted improvements across lengths 11 to 24 is 0.013860868763003964 per vertex. The new lower bound for c_3 is 0.49208609993365826. Keeping the span-four to span-six terms unchanged therefore gives **c > 1.58246919745**. This does not assert the lower bound is optimal. Compare the independently improved [1.616621 upper bound](https://github.com/eliottcassidy2000/math/blob/98a76a7a0dcd4d6aa3090ca71303eb1241dd92a6/research/tournament_cut_history_span_three_renewal_width_twelve_20261213.md).
+
+```js
+
+function scan(D) {
+ const memo=new Map(),wordMemo=new Map();
+function wordCost(w){if(wordMemo.has(w))return wordMemo.get(w);let A=[],b=0;for(let i=0;i<w.length;i++)if(w[i]==='0')b^=1;else A.push((14<<i)|b);const v=f(A);wordMemo.set(w,v);return v;}
+ function f(A) {
+   if(!A.length)return 0;
+   const all=A.reduce((m,x)=>m|(x>>1),0), lsb=all&-all;
+   if(lsb!==1){const j=31-Math.clz32(lsb);A=A.map(x=>((x>>1>>j)<<1)|(x&1));return f(A);}
+   const key=A.join();if(memo.has(key))return memo.get(key);
+   let seen=A[0]>>1,next;
+   do {next=seen;for(const x of A)if(seen&(x>>1))next|=x>>1;if(next===seen)break;seen=next;}while(true);
+   let cost=Infinity;
+   if(seen!==all)cost=f(A.filter(x=>seen&(x>>1)))+f(A.filter(x=>!(seen&(x>>1))));
+   else for(let m=all;m;m&=m-1){
+     const bit=(m&-m)<<1,L=[],R=[];
+     for(const a of A)if(!(a&bit)){L.push(a);R.push(a);}else if(a&1){if((a^bit)>1)L.push(a^bit);}else if((a^bit)>1)R.push(a^bit);
+     cost=Math.min(cost,1+(f(L)+f(R))/2);
+   }
+   memo.set(key,cost);
+   return cost;
+ }
+ const rows=[];let exact=0,pack=0,covered=0,bonus=0;
+ for(let d=1;d<=D;d++){
+  let count=0,cost=0,np=0;
+  function *words(w){if(w.length===d){if(w.endsWith('1'))yield w;return;}yield*words(w+'1');if(w.endsWith('1')&&w.length+1<d)yield*words(w+'0');}
+  for(const w of words('1')){
+   let sign=0, last=-3,A=[];
+   for(let i=0;i<d;i++)if(w[i]==='0')sign^=1;else{A.push((14<<i)|sign);if(i-last>=3){last=i;np++;}}
+   count++;
+if(d<=10)cost+=wordCost(w);else{let H=new Float64Array(d+3);for(let i=d-1;i>=0;i--){H[i]=H[i+1];if(w[i]==='1') for(let j=i;j<Math.min(d,i+10);j++)if(w[j]==='1')H[i]=Math.max(H[i],wordCost(w.slice(i,j+1))+H[j+3]);}bonus+=(H[0]-1.75*(function(){let last=-3,p=0;for(let i=0;i<d;i++)if(w[i]==='1'&&i-last>=3){last=i;p++;}return p;})())/2**(d+4);}
+
+  }
+  const p=2**(-d-4);exact+=p*cost;if(d<=10)pack+=p*np;covered+=p*(d+2)*count;
+  rows.push({d,cost,count,np,exact,pack,covered,memo:memo.size,bonus,lower:exact+(1/4-pack)*7/4+bonus});
+ }
+ return rows;
+}
+
+const y=scan(24).at(-1);
+if(y.bonus!==0.013860868763003964 || y.count!==46368) throw Error(JSON.stringify(y));
+console.log(y.lower);
+```
