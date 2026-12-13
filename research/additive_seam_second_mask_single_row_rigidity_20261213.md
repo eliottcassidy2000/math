@@ -30,3 +30,22 @@ Each codimension-three subspace $K$ gives one optimal mask with all bad pairs in
 None is counted twice. A fixed row change toggles exactly $q/2$ edges, all incident to that row. Two different rows can share at most one changed edge, and for a fixed row the set of changes determines the covector difference. Finally distinct optimal masks from subspaces $K,K'$ have edge symmetric difference $q(|K|-|K\cap K'|)\ge q^2/16>q$ for $q\ge64$. Two single-row-edit radius-$q/2$ sets around different optimal masks therefore cannot meet.
 
 For example the optimal-half class at 64 rows has 4,999,680 such 248-error masks. At 32,768 rows the unrestricted second cost is 67,104,768, with 224,771,669,661,697,966,080 named masks. These are mask counts, not counts of covector lifts or of isomorphism classes.
+
+
+## The complete affine-half cost spectrum
+
+A second-minimizing mask has exactly **$q-7$ optimal affine halves**, compared with $2(q-8)$ for an optimal full mask. Let $K$ be the baseline fiber direction, $x$ the changed row, $\delta$ the row's covector change, and $A=M_0(q/2)$. The multiset on all $2q-2$ affine halves is
+$
+\begin{array}{c|r}
+\text{cost}&\text{multiplicity}\\ \hline
+A&q-7\\
+A+3q/16&q-16\\
+A+q/4&7\\
+A+q^2/64&7\\
+A+q^2/64+q/8&7.
+\end{array}
+$
+
+For each nonzero normal $a$, distinguish the two parallel halves by whether they contain $x$. If $a|_K\ne0$, both pullback halves have eight fibers of size $q/16$ and initial cost $A$. The one excluding $x$ stays optimal. The one containing $x$ also stays optimal if $a=\delta$, since no difference inside it sees $\delta$. For the seven other normals with $a|_K=\delta|_K$, the new row toggles $q/4$ edges in that half and none was bad: $\delta$ vanishes on $K\cap\ker a$. For the $q-16$ normals with $a|_K$ neither zero nor $\delta|_K$, that restriction is nonzero, so $q/32$ toggled edges were bad, giving increase $q/4-2(q/32)=3q/16$. The seven nonzero normals annihilating $K$ give four undivided fibers on each half, raising the baseline to $A+q^2/64$. On the side containing $x$ the edit toggles $q/16$ bad edges and $q/4$ edges in all, giving a further $q/8$.
+
+In particular $q-8$ of the optimal halves exclude the defect row, and precisely one contains it. The normal of that exceptional half is the row change itself. Direct pair counting at 64, 128 and 256 rows agrees with all five multiplicities.
