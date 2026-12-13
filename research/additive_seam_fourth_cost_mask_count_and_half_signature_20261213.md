@@ -1,0 +1,13 @@
+# Counting the cancelling two-edit fourth-cost masks
+
+Use the [fourth-cost classification in the optimal-half branch](https://github.com/eliottcassidy2000/math/blob/86872336b981f2895183e53f513b84ff42ee363f/research/additive_seam_fourth_cost_optimal_half_20261213.md), with q≥65536 and K the dimension n−3 fiber direction. Two edited names x,y lie in different fibers and each edit c_x,c_y has nonzero restriction to K and evaluates to one on d=x+y.
+
+The exact number of these masks is
+`[n choose 3]_2 · (7q²/16) · (q/2−4)^2`.
+There are 7q²/16 unordered cross-fiber row pairs. For each edited row there are q/2 covectors taking value one on d; exactly four of these lie in K-perp. Thus the two admissible choices are independent. There is no overcount: different optimal kernels' masks differ on at least q²/16 pairs, whereas two two-row edit sets together can touch at most 4q edges. Relative to the uniquely recovered optimal mask, the two edited centers have toggle degree q/2−1 (the shared comparison does not toggle) while every other vertex has toggle degree at most two. Values on all nonzero differences except d are read from the toggle mask, and the value on d is already known to be one.
+
+The named affine-half summary also separates equal edit covectors from unequal ones by the **number** of optimal halves. A normal h outside K-perp gives two optimal baseline halves. If h(d)=0, one half contains neither edited row, so it stays optimal. The other half is not optimal: both restrictions are nonzero (neither edit equals h, since both evaluate to one on d), and its changed stars are nonempty. Nor could its changed mask be a different optimum, by the same quadratic separation bound applied inside the half. Exactly q/2−4 normals are of this kind: q/2−1 nonzero normals annihilate d, of which three lie in K-perp.
+
+If h(d)=1, each side contains exactly one edited row. That side stays optimal exactly when the edit equals h, so these normals give one additional optimal half per edited row, *including both opposite halves if the two edits are equal*. Thus the total is always q/2−2; the **opposite pairing** carries the distinction: one opposite pair has both halves optimal when the edit covectors agree, and no opposite pair does otherwise. Normals in K-perp contribute no optimal halves: their baseline halves have excess (q/16)^2 from the four unsplit fibers, much larger than the O(q) edge changes. For different optimal half kernels the separation bound is the one already used in recovering the full kernel, scaled to half size.
+
+This describes all fourth-cost masks with an optimal half. It does not exclude unrelated masks without an optimal half.
