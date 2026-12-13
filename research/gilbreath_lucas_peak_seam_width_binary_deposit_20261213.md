@@ -43,3 +43,43 @@ for(let n=2;n<=100;n++)for(let a=2;a<=n;a++){
 }
 console.log(cuts);
 ```
+
+## Addendum: exact peak *streaming* width, not merely crossing width
+
+The concurrent [one-pass theorem](https://github.com/eliottcassidy2000/math/commit/d5f445e6d78feb48b1b582e99f19328e3b9ca39d) gives a state for each reachable pair of crossing count and completed parity. Its run-bin formula simplifies without scanning bins. Put $h(c)=\#\{s\in S\cap[c-a+1,c-1]:s\ge a+1\}$. Then the exact width at cut $c$ is
+```
+k(c)+1 + [c >= a] + [c >= a+1] min(k(c), h(c)+1).
+```
+For a crossing bin below the top bin, the trailing run is shorter than $a$: no completed interval can lie within it. Completed parity can vary only if an entire interval fits before the zero preceding the run. In bin zero that is possible exactly for $c\ge a+1$; in a bin with positive lower threshold $c-s$, it is possible iff $s\ge a+1$. Thresholds are sorted by *decreasing* $s$, so the duplicated lower bins are exactly the counted initial run of bins. For the top bin, completed parity can take both values iff $c\ge a$: runs of lengths $a-1$ and $a$ both attain the full crossing count, and, with zeros before the run, exactly the latter contains one completed interval. This handles the all-prefix case as well.
+
+This yields the global width in two binary prefix counts, without checking all cuts:
+
+- **$m\ge a$.** The reflected cut $c=m+1$ simultaneously maximizes $k$ and $h$ and has both indicator terms. If $m\ge2a-1$, all its crossing starts count towards $h$; if $a\le m\le2a-2$, it contains every start at least $a+1$. Thus the peak is $K+2+\min(K,h(m+1)+1)$, reaching the full doubled width when $m\ge2a-1$.
+- **$m=a-1$.** The peak is $K+2+[m\text{ even}]$. Cut $a$ has $k=K$ and exactly one extra state. Starting at cut $a+1$, at least the first start (0) is lost, and start 1 is also lost iff $m$ is odd; here $h=0$. For even $m$ the cut $a+1$ still has $k=K>0$ and gains the second extra state.
+- **$m\le a-2$.** The peak is $K+1+[m>0\text{ and }m\text{ even}]$. Cut $a-1$ attains the base. After the first completion cut $a$, at least one crossing has disappeared; after cut $a+1$, a second has disappeared if $m$ is odd. For even positive $m$, cut $a+1$ loses exactly one crossing and has $h=0$, so the extra state is attained. For $m=0$ the band is a single interval and its width is two.
+
+All three regimes agree with the earlier 42-site bottleneck and also locate the worst cut on the long-band side. Arithmetic bit counts concern known $n,a$ and cut position, not the cost of identifying that chart from the primes.
+
+The replay compares the simplified expression with the peer's run-bin formula at 173,800 cuts and checks the peak in all three regimes:
+```js
+const starts=(n,a)=>Array.from({length:n-a+1},(_,j)=>j).filter(j=>(j&(n-a))===j);
+let read=0;
+for(let n=2;n<=80;n++)for(let a=2;a<=n;a++){
+ const S=starts(n,a), m=n-a,K=S.filter(j=>j<=a-2).length;let peak=0;
+ for(let c=0;c<=n;c++){
+   const C=S.filter(j=>j<c&&j+a>c);
+   const bs=[0,...C.map(j=>c-j).reverse(),c+1], B=S.filter(j=>j+a<=c).map(j=>c-j);
+   const fromBins=bs.slice(0,-1).reduce((w,l,i)=>w+1+Number(l<=c-a-1||B.some(t=>l<t&&t<bs[i+1])),0);
+   const k=C.length,h=C.filter(j=>j>=a+1).length;
+   const count=k+1+Number(c>=a)+Number(c>a)*Math.min(k,h+1);
+   if(fromBins!==count)throw Error([n,a,c,fromBins,count]);peak=Math.max(peak,count);read++;
+ }
+ if(m>=a){
+   const h=S.filter(j=>j>=Math.max(a+1,m-a+2)).length;
+   if(peak!==K+2+Math.min(K,h+1))throw Error("right boundary");
+ }
+ if(m===a-1&&peak!==K+2+Number(m%2===0))throw Error("border regime");
+ if(a>=m+2&&peak!==K+1+Number(m>0&&m%2===0))throw Error("tall regime");
+}
+console.log(read);
+```
