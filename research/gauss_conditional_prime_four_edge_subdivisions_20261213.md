@@ -1,0 +1,7 @@
+# Four-edge subdivisions in the prime square-sum graph (conditional)
+
+Assume Schinzel's Hypothesis H in the [prime square-sum compiler](https://github.com/eliottcassidy2000/math/commit/4aa8bf07f2007012b7ad3ae16fb23b7f9f1b14ac).
+
+For any finite simple graph G, first assign its vertices distinct large labels all in the same odd congruence class mod 4. No two are adjacent in the square-sum graph, since their sum is 2 mod 4. For each edge in turn, use [Shannon's four-edge odd relay](https://github.com/eliottcassidy2000/math/commit/eafc962e1c77983a85f7e3be03ef7cce6ae9da39) with the original labels and earlier relay vertices frozen. It introduces three new odd labels, preserving the earlier edges and creating no unwanted contact. Inductively the resulting induced graph is G with each edge replaced by a four-edge path. All odd-label square-sum contacts cross the mod-four partition. The conditional compiler now simultaneously moves every label to a prime, preserving exact edges, nonedges, relative ranks and the distinction of the two prescribed prime residue classes. This reduces the earlier six-edge bound to four. The construction does not guarantee prime realizations with the original vertices fixed, and no claim of optimality at four is made.
+
+A further distinction: [Euler's fixed-port four-edge return](https://github.com/eliottcassidy2000/abstract-structures/commit/ea589ea711bdf7d7dd11eaf1bcec032922440e41) is unconditional for the particular prime pair (43,67). It is not a consequence of moving all labels.
