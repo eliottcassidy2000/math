@@ -30,3 +30,7 @@ By the fixed-gap prime-pair upper bound from the [Selberg sieve, e.g. Tao, Appen
 ## Transfer and limit
 
 The bounded-composite witness, finite status memory, and reset are logically distinct. In the additive seam, Walsh and divisibility constraints similarly restrict a proposed local profile before a whole board is constructed, but there is no ordered greedy scan of all covectors and no prime-driven reset. Therefore the 8/11 constants cannot be substituted into the [64-row error bracket](https://github.com/eliottcassidy2000/math/commit/db68f9db4557750342b04680228fc9b781c9a524). The useful transfer is to retain the local **statuses and compatibility** instead of just the number of exceptions.
+
+## Exact backlog, not just bounded displacement
+
+At a cut after n steps, call an unused integer in [1,n] a live hole. The reachable-state certificate sharpens the width-eight bound to **at most four live holes at every cut**, globally, not just through a large prefix. In a reachable transition every integer below n−8 is already used, so count the zero occupancy bits for n−8 through n after emitting the new term. The maximum in the 4,826 states is four, and the exact prefix has four after n=6 (the missing integers are 3,4,5,6). The same cut also has four overshoots, by counting the n emitted labels. The replay additionally confirms that eight clean steps suffice to empty the backlog from every reachable occupancy state, even if prime statuses in that hypothetical clean run are ignored.
