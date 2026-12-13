@@ -33,6 +33,18 @@ Two small exact values connect this seam to different older clocks. At k=1, the 
 
 The archive parallel is the [marked Singer mixed cycle](https://github.com/eliottcassidy2000/math/blob/0f1d2b474d2da58325d8df364c3b9248e2a1dddb/05-knowledge/results/fermat_singer_joint_two_three_cycle_monodromy_20261211.md): keep the wrap and the comparison before projecting. That result does not imply this Salem law. Nor is the mod-three carrier the full primorial wheel. Extra moduli, and actual prime gaps with no uniform raw cap, remain separate proof obligations.
 
+
+### The convergence exponent is sharp
+
+For the periodized vector V, the only two residual coordinates have the same exact value
+```
+E = (a−a²)(1+a)t r^k / (1−r^(k+1)).
+```
+The nearest translated exterior pairs lie at indices 1±(2k+2); their summed contribution is (1+a)t r^k, and the others form the geometric series. Therefore the Rayleigh quotient gives ρ(M_k(a))−1 ≥2E/||V||². The norm is bounded uniformly by the ℓ¹ norm of the infinite vector (periodization preserves its sum). Together with the positive-vector upper bound this gives ρ(M_k(a))−1 ≍ r^k. Finally (z/a)² M_k(a) ≤ M_k(z) ≤ (z/a) M_k(a) for z≤a, since edge lengths are one and two. Thus Λ√ρ(M_k(a)) ≤ λ_k ≤ Λρ(M_k(a)). In particular the previous error term is sharp in order:
+```
+λ_k − Λ ≍ (1−1/Λ)^k.
+```
+
 ## Replay
 
 Exact word classification on small caps, direct verification of the localized eigenvector equations to floating-point accuracy, and numerical rate checks (the bounds are proved above without those numerics).
