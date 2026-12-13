@@ -42,3 +42,30 @@ if(P.join()!=="-33554432,36569088,-3079168,64976,-465,1")
 const moment=(sign,k)=>P.reduce((z,c,i)=>z+(sign*c>0n?sign*c*16n**BigInt(i*k):0n),0n);
 for(const k of [0,1,2])if(moment(1n,k)!==moment(-1n,k))throw Error("cut equality");
 ```
+
+
+## Compact two-crossing witness: five blocks, width 68
+
+Take A=(3,4,16,16,29) and B=(2,7,10,21,28). Both have width sum 68 and squared-width sum 1378, so at the same inner width they have equal cut ranks and norm. The width-power difference is strictly negative at s=4/3, positive at s=8/5, and negative at s=59/30. The interval replay below proves the signs using only integer root bisection, including the strict boundary sign near s=4/3. There are at least two sign reversals in 4/3<s<2.
+
+For the upper bound, Q_A(t)−Q_B(t)=36t²−1836t+6768, where Q_A(t)=∏(t+a). Therefore g(t)=log(Q_A/Q_B) has at most two sign changes on the positive axis. Equal width sums and the [Mellin integral formula](https://github.com/eliottcassidy2000/math/commit/2c3125240401398d4f1a0f6d69e58614c550c4fa) make the width-power difference a nonzero smooth factor times ∫t^(s−1)g(t)dt for 1<s<2. This integral has at most as many distinct zeros as g has sign changes: if g has l switches and the transform l+1 zeros, find a nonzero linear combination of the l+1 corresponding powers vanishing at the l switch locations. Under log t these are distinct exponentials. Rolle induction gives at most l zeros counted with multiplicity, so the combination has precisely the simple prescribed zeros. After a global sign choice its product with g is nonnegative, with a positive integral, contradicting orthogonality. Hence this pair has exactly two strict primal reversals. This is a compact witness, not a minimum-width claim.
+
+```js
+const A=[3,4,16,16,29],B=[2,7,10,21,28],Q=10n**9n;
+for(const k of [1,2]) if(A.reduce((s,x)=>s+x**k,0)!==B.reduce((s,x)=>s+x**k,0))
+  throw Error("cut mismatch");
+const poly=L=>L.reduce((v,x)=>{const w=Array(v.length+1).fill(0);
+  v.forEach((c,i)=>{w[i]+=x*c;w[i+1]+=c;});return w;},[1]);
+const P=poly(B);if(poly(A).map((x,i)=>x-P[i]).join()!=="6768,-1836,36,0,0,0")
+  throw Error("quadratic difference");
+function low(x,a,b){
+  const v=BigInt(x)**BigInt(a)*Q**BigInt(b);
+  let l=0n,h=BigInt(x*x+1)*Q;
+  while(h-l>1n){const m=(h+l)>>1n;if(m**BigInt(b)<=v)l=m;else h=m;}
+  return l;
+}
+for(const [a,b,s] of [[4,3,-1],[8,5,1],[59,30,-1]]){
+  const m=A.reduce((z,x)=>z+low(x,a,b),0n)-B.reduce((z,x)=>z+low(x,a,b),0n);
+  if(BigInt(s)*m<=5n)throw Error("interval did not certify sign");
+}
+```
