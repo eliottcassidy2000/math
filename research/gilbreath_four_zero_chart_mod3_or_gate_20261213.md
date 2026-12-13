@@ -61,3 +61,9 @@ let grid=0;const t=x=>x*(x+1)/2;for(let x=-50;x<=50;x++)for(let y=-50;y<=50;y++)
 console.log({total,patterns,lifts,grid});
 ```
 </details>
+
+## Fibonacci overlap and Rule 30
+
+The one-tick XOR gate above has **two** allowable inverses exactly when y has no adjacent ones: the two complementary h words then avoid both alternating triples (010 and 101). Writing A_N for the number of length-N words avoiding 010, the exact number of attainable length-m outputs is A_(m+1)−F_(m+2), since each of the F_(m+2) doubly counted outputs must be counted once. The total image has entropy log λ, while the ambiguous layer has Fibonacci entropy log φ. All 16,382 outputs through width 13 were checked.
+
+This is the same marked family as in the [Rule 30 hole calculation](https://github.com/eliottcassidy2000/math/commit/52c542c4cd81992d99bd1b76779f1916957cde93), where neighboring hole products obstruct the one-step linear response. Here no adjacent ones labels a two-element preimage fiber; there it kills a nonlinear term. This is not a conjugacy of the two automata.
