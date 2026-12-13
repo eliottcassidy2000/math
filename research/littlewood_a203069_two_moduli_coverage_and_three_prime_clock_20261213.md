@@ -55,3 +55,30 @@ for (const [D,start,period,maxD,maxJ] of checks) {
 ## What transfers to the seam
 
 The useful comparison is **coverage versus a constrained local defect**, not the numerals eight and eleven. CRT rules out a globally missing residue through local successor constraints; it does not control the shape of the missed frontier along the way. For the [64-row seam proof](https://github.com/eliottcassidy2000/math/blob/3898b6f47885986a2c1e98fbb0c2fdb3612c9b90/research/littlewood_additive_seam_exact_64_by_anchored_groups_20261213.md), each small local half likewise carried an error count, but the new step was to control its *shape*: the eight-clique forces a bounded partition defect and any exceptional row exceeds the local budget. That is what eliminates both 52- and 54-error halves and determines the global minimum. No numerical displacement bound for the arithmetic sequence is used as a premise in the seam theorem.
+
+
+## An exact bridge: order the optimal seam masks by the arithmetic sequence
+
+The [64-row equality classification](https://github.com/eliottcassidy2000/math/blob/aaffb30873fb7a965554e4e2f2fcf68eab06b86f/research/additive_seam_exact_64_optimal_mask_rigidity.md) says every optimal mask has the 224 bad pairs within cosets of a three-dimensional binary subspace $U$. Thus for every nonzero direction $d$, calculate its span $w(d)=\max_x|\mathrm{pos}(x)-\mathrm{pos}(x+d)|$ for the arithmetic ordering. The width of the optimal mask for $U$ is simply $\max_{d\in U-\{0\}} w(d)$. There are 1,395 such $U$, so no optimization over arbitrary covectors is necessary. Here the order on the 64 addresses is obtained by retaining the values 1 to 64 in the greedy sequence, then subtracting one.
+
+The actual A203069 ordering has two narrowest optimal masks of width 17. The three-witness $\{3,5,7\}$ ordering has the same two narrowest masks, but their **whole bandwidth spectra differ**: 20 actual-order optimal masks have bandwidth exactly 30, compared with eight in the periodic model. Thus even the same displacement bound, jump bound and smallest optimal-mask bandwidth do not determine the spectrum of the joint read. With only $\{3,5\}$ witnesses, the narrowest optimal masks already require width 19. This extends [the earlier finite bandwidth calculations](https://github.com/eliottcassidy2000/translations/blob/721ce862ee7df251917ab0f81f068ae8b10f18b5/additive-seam/a203069-bandwidth-barrier.md) to all optimal masks by using the sharp equality theorem.
+
+```js
+const spectrum = (n=64,D=null)=>{
+ const isC=x=>{if(!(x&1))return false;if(D)return D.some(d=>x>d&&x%d===0);for(let d=3;d*d<=x;d+=2)if(x%d===0)return true;return false;}, used=new Set([1]),ord=[0];let x=1;
+ while(ord.length<n){let y=1;while(used.has(y)||!isC(x+y))y++;used.add(y);if(y<=n)ord.push(y-1);x=y;}
+ const pos=[];ord.forEach((x,i)=>pos[x]=i);
+ const width=Array.from({length:n},(_,d)=>Math.max(...ord.map(x=>Math.abs(pos[x]-pos[x^d]))));
+ const U=new Map(), hist={};for(let a=1;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++){
+  const S=[a,b,a^b,c,a^c,b^c,a^b^c].sort((x,y)=>x-y);
+  if(S.includes(0)||new Set(S).size!==7)continue;const k=S.join();
+  if(U.has(k))continue;const w=Math.max(...S.map(d=>width[d]));U.set(k,w);hist[w]=(hist[w]||0)+1;
+ }
+ return {ord,width,hist,subspaces:U.size,minimum:Math.min(...U.values()),minima:[...U].filter(([,v])=>v===Math.min(...U.values())).map(([k])=>k)};
+};
+const actual=spectrum(), wheel=spectrum(64,[3,5,7]), pair=spectrum(64,[3,5]);
+if(actual.subspaces!==1395 || actual.minimum!==17 || wheel.minimum!==17 ||
+   actual.minima.join("|")!==wheel.minima.join("|") || actual.hist[30]!==20 ||
+   wheel.hist[30]!==8 || pair.minimum!==19) throw Error("band spectrum");
+console.log(actual.hist,wheel.hist,pair.hist);
+```
