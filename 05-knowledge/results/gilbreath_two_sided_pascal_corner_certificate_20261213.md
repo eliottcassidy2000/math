@@ -179,3 +179,72 @@ int main(void){
 ```
 
 Expected: first=27720 in this 32,768-half-gap run (last prime 386119).
+
+## Mixed-height staircase repair at the first failed cap
+
+Do not increase the cone width everywhere. When a paired cap is still
+orange in a 24-column band and at depth at least 27,000, try deeper
+cones of heights 3 through 8 in order. Evaluate a cone only when the
+Cartesian product of its ancestor parity intervals has size at most
+256. Each evaluated maximum is exact over that local box, and can only
+tighten a valid upper bound. If the maximum is already as large as
+the old cap, no improvement is possible and the search may stop.
+
+This repairs the failure at 27,720 and certifies every depth through
+33,358. The first remaining cap of 2 appears at depth 33,359 (ending
+prime 393571). This is a sound finite guarded inference, not an
+all-depth result. The widths are deliberately unequal across the
+diagram: only unresolved cells pay for the older rows.
+
+C99 replay:
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#ifndef N
+#define N 40000
+#endif
+#define X 500000
+#define K 8
+static uint8_t s[X+1],p[K+1][N];
+static int P[N+2],u[K+1][N];
+static inline int mx(int a,int b){return a>b?a:b;}
+static inline int mn(int a,int b){return a<b?a:b;}
+static inline int near(int l,int h,int m){return m<l?l-m:m>h?m-h:(m-l)&1;}
+static inline int dest(int a,int b,int c,int d,int m){return mx(mx(abs(a-m),abs(b-m))-near(c,d,m),mx(abs(c-m),abs(d-m))-near(a,b,m));}
+static void box(int k,int j,int *z,const uint8_t *lo,const int *hi,int *best,int stop){
+ if(*best>=stop)return;
+ if(j==k+1){
+   int t[9];for(int i=0;i<=k;i++)t[i]=z[i];
+   for(int h=k;h>0;h--)for(int i=0;i<h;i++)t[i]=abs(t[i]-t[i+1]);
+   *best=mx(*best,t[0]);return;
+ }
+ for(int v=lo[j];v<=hi[j];v+=2){z[j]=v;box(k,j+1,z,lo,hi,best,stop);}
+}
+int main(void){
+ int n=0;for(int i=2;i<=X&&n<N+2;i++)if(!s[i]){P[n++]=i;if(i<=X/i)for(int j=i*i;j<=X;j+=i)s[j]=1;}
+ if(n!=N+2)return 1;
+ for(int i=0;i<N;i++){u[0][i]=(P[i+2]-P[i+1])/2;p[0][i]=u[0][i]&1;}
+ int first=-1, count=0;
+ for(int t=1;t<N;t++){
+   int h=t%(K+1),l=(t+K)%(K+1),k=(t+K-1)%(K+1);
+   for(int i=0;i<N-t;i++){
+    int m=mx(u[l][i]-p[l][i+1],u[l][i+1]-p[l][i]);
+    if(t>1){int a=p[k][i],b=u[k][i],c=p[k][i+2],d=u[k][i+2];m=mn(m,mx(dest(a,b,c,d,p[k][i+1]),dest(a,b,c,d,u[k][i+1])));}
+    p[h][i]=p[l][i]^p[l][i+1];
+    if(m>1&&i<24&&t>=27000)for(int d=3;d<=K&&d<=t&&m>1;d++){
+      int k0=(t-d)%(K+1),product=1;
+      for(int j=0;j<=d&&product<=256;j++)product*=1+(u[k0][i+j]-p[k0][i+j])/2;
+      if(product<=4096){int z[9],f=0;box(d,0,z,p[k0]+i,u[k0]+i,&f,m);m=mn(m,f);}
+    }
+    u[h][i]=m;
+    if((m&1)!=p[h][i])return 2;
+   }
+   if(u[h][0]>1){if(first<0){first=t;printf("prime %d\n",P[t+2]);}count++; if(count<10)printf("fail %d %d\n",t,u[h][0]);}
+ }
+ printf("N=%d last_prime=%d first=%d count=%d\n",N,P[N+1],first,count);
+}
+```
+Expected first=33359. For the four-step cap stated above, a sharpness
+example is (0,0,3,1,0), whose depth-four output is 2.
