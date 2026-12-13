@@ -15,6 +15,8 @@ The universal clipped-strip trace from the disjoint-cone note is stronger than n
 
 ## 2. Exact top-end spectrum from a prescribed numerical wall
 
+The one-point formula was independently reached by [Shannon's first-integer-toll analysis](https://github.com/eliottcassidy2000/math/blob/a485bd3330807df4fc9d35677b91022bba0829df/research/shannon_gilbreath_first_integer_toll_20261213.md). That note also gives a hole below the second-largest value; Section 3 here is the extension to simultaneous saturated observations and weighted objectives.
+
 Fix a nonnegative integer wall (w_0,…,w_j), not necessarily binary. Define
 
 $$
@@ -63,5 +65,7 @@ More generally target any nonzero nonnegative weights on cells, and add the corr
 ## 4. Checks and next obligation
 
 The two block formulas were exhaustively checked on all tapes over ({0,1,2,3}) of lengths 1 through 7 (21,844 tapes, 83,740 parity blocks). For each of the 254 binary wall words of lengths 1 through 7, exhaustive inverse column generation matched the maximum and the second largest (or its absence). To reproduce: enumerate each binary wall; iterate the column rule retaining distinct columns, with both signs when the minus is nonnegative; sort the final one-cell column values; compare the two largest with Section 2. For the block check, directly difference each tape; partition its left boundary by parity, then apply Section 1 from the base row of each block and compare the first bad index.
+
+For the conditional weighted extension, a deterministic finite check generated all 677 legal triangles across the 60 binary wall words of lengths 2–5, then tested 1,920 marked-objective instances. For each of 32 instances per wall, choose a subset of marked cells and one to four weighted target cells, retain only legal triangles meeting every marked maximum, and compare the two largest distinct objectives with the restricted-gap formula. All cases matched.
 
 The missing arithmetic result is a restriction on the actual scaled suffixes at the start of long odd-wall blocks, or on the true initial even base in a zero-wall block. The Pascal gap provides a falsification test and a sharp scale for one-sided estimates. A prime argument needs compatible joint states (or a stronger controlling invariant), not just a per-coordinate size bound, parity distribution, or a stationary cap.
