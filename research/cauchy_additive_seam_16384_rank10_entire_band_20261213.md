@@ -1,5 +1,7 @@
 # The entire subminimum 16,384-row band forces rank ten
 
+> **Status update:** The former bracket below is now closed by the stronger half-budget argument in [Euler’s proof](https://github.com/eliottcassidy2000/math/commit/fb0f3d3381d7a53353a495d6ed593d9422a1a752). The rank and mass constraints here diagnose the older relaxation; they are not surviving cases of the original 16,384-row problem.
+
 [Hadamard's coupled lower endpoint](https://github.com/eliottcassidy2000/math/blob/99d5bb513efd06eb715f6df16b9acf8b4ccca7d0/research/additive_seam_16384_signed_caps_coupled_degree_20261213.md) leaves **16,768,582–16,769,024**. It rules out both high-direction subspace sizes below the lower endpoint. Running the same feasibility test at the *upper* end rules out rank eleven throughout the whole remaining subminimum band. Rank ten is still open.
 
 More precisely any board beating the construction has a high-direction subspace of exactly 1,024 elements, and its 1,023 nonzero high directions must account for at least **6,793,691** bad pairs together. At the lower endpoint, if attained, those directions must account for at least **6,911,236** bad pairs. These are necessary conditions, not constructions or a stronger unconditional minimum.
