@@ -17,3 +17,38 @@ To show the translates span the kernel, decompose by simultaneous translation us
 Every occupied vertex of a nonzero real trade has support degree at least two by its zero signed degree. With at most five occupied edges, a connected support able to carry balanced weights must be an even cycle or a diamond: odd cycles do not admit alternating nonzero weights, and two separate cycle components would already require six edges. A diamond consists of two triangles sharing an edge: adding the degree equations at the two degree-three vertices and using the equations at their two private neighbors forces the shared weight to be zero. The only remaining possibility is an alternating four-cycle. Its adjacent directions are distinct. For its directional sums to vanish, opposite directions must repeat, but opposite weights have the same sign. This rules out all supports below six. The positive versus negative edges of an alternating hexagon are two binary matchings, so the binary minimum really is six.
 
 Now let a nonzero trade be the difference of two binary covector-seam masks. Its support has even parity on every affine two-plane, since each mask does. For any occupied edge uv there are q/2−1 affine two-planes through it; each must contain a distinct additional occupied edge. If there are only q/2 occupied edges, every pair of support edges must therefore lie in a common plane. Disjoint coplanar edges are parallel over F₂. If there is a disjoint pair, any nonparallel edge must meet both and so lies within their four vertices; any third parallel edge outside those four vertices would be disjoint from this nonparallel edge. Hence the whole support is either a parallel matching or lies in one four-vertex square. A parallel matching violates degree balance; a square has at most six edges. If there is no disjoint pair, the support is a star or a triangle, neither of which can have all signed degrees zero. For q≥16 that excludes equality q/2, and smaller sizes were already excluded by the plane count. The support size is even because every signed direction sum is zero and the weights are ±1. Thus at least q/2+2 edges change. This distinguishes arbitrary binary tomography from tomography of realizable seam masks; it does not settle the optimal seam distance.
+
+## Finite spanning replay
+
+The integer check uses modular elimination at 101. It takes just the translated hexagons needed for the Fourier spanning argument and verifies all ledger identities before eliminating. Finding the predicted rank modulo 101 also certifies that rank as a lower bound over the reals.
+
+```js
+
+function dot(a,b){let p=0;for(let x=a&b;x;x&=x-1)p^=1;return p;}
+function run(q){
+ const pairs=Array.from({length:q},()=>[]);
+ let m=0;for(let x=0;x<q;x++)for(let y=x+1;y<q;y++)pairs[x][y]=pairs[y][x]=m++;
+ const P=101,inv=Array(P);for(let x=1;x<P;x++)for(let y=1;y<P;y++)if(x*y%P===1)inv[x]=y;
+ const basis=[];let rank=0;
+ for(let h=1;h<q;h++){
+  const D=Array.from({length:q-1},(_,i)=>i+1).filter(d=>!dot(h,d));
+  const w=Array.from({length:q-1},(_,i)=>i+1).find(w=>dot(h,w)),u=D[0];
+  for(const v of D.slice(1))for(let t=0;t<q;t++){
+   const f=Array(m).fill(0),deg=Array(q).fill(0),dir=Array(q).fill(0);
+   let x=t,i=0;
+   for(const step of [u,v,w,u,v,w]){
+    const y=x^step,sign=(i++&1)?-1:1;
+    f[pairs[x][y]]=sign===1?1:P-1;deg[x]+=sign;deg[y]+=sign;dir[step]+=sign;x=y;
+   }
+   if(x!==t||f.filter(Boolean).length!==6||deg.some(Boolean)||dir.some(Boolean))throw Error("trade");
+   for(let j=0;j<m;j++)if(f[j]){
+    const b=basis[j],c=f[j];if(b){for(let k=j;k<m;k++)f[k]=(f[k]+P*P-c*b[k])%P;}
+    else {basis[j]=f.map(v=>v*inv[c]%P);rank++;break;}
+   }
+  }
+ }
+ if(rank!==(q-1)*(q/2-2))throw Error("rank");
+ return [q,rank];
+}
+console.log([8,16,32].map(run));
+```
