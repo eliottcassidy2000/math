@@ -65,3 +65,7 @@ return {banks,checks};
 }
 console.log(replay());
 ```
+
+## Exact support with one varying prime
+
+If common admissibility of the **union** is not required, remove the constraint n_whole_cube≥1. The same proof works verbatim for a nonnegative integer table, including zeros. Use no permanent holes when the table has a zero. Every active residue is then hit by some setting, so the union covers the chosen prime q, as it must. The setting x itself covers q exactly when W(x)=0. After the same dilation, every other prime has a positive factor independent of the setting. Therefore **one varying prime** suffices to program both the full support and the positive relative weights on that support, with the same exact copy criterion. For finite nonnegative rational weights first clear denominators. This gives an alternative to [Gauss's clause-prime support construction](https://github.com/eliottcassidy2000/math/commit/8e51aec35cbd3304b22cb8a2d9336107b53b65f4), not an assertion of bounded span, bounded gaps, or actual prime realizations.
