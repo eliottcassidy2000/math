@@ -17,3 +17,16 @@ If there are no other large subspaces, there are \(p^{e+1}\) complements of dime
 There is a different extreme: lift an e-spread of V/L from dimension \(2e\). All \(p^e+1\) subspaces then have dimension \(e+1\) and pairwise intersection exactly L. These are all the optimizers with uniform \((e+1)\)-dimensional rows: quotienting the common line recovers the spread. Both extreme families have total budget \(p^{2e+1}+p^{e+1}\), despite having different numbers of experiments and different shared null directions.
 
 More generally if b other large subspaces occur, the number of small complements must be \(p^{e+1}-p b\). In a fiber above a nonzero vector of V/U, a large W occupies a full affine copy of L and a small complement occupies one point. Thus all the large rows occupy distinct residues in U/L in every fixed nonzero fiber; for each remaining residue exactly p small rows must occupy its p individual sites. This is a concrete additional feasibility test for a mixed optimizer, not a claim that every count satisfying the divisibility condition is realizable.
+
+## Mixed rows are quantized in units of \(p^e\)
+
+The [concurrent equality classification](https://github.com/eliottcassidy2000/translations/commit/1b75b045603e0692bdf022019bdb5171f28bf78b) describes the same common-line geometry. Fourier transform across that line gives a strictly stronger constraint than counting one projected fiber. Write h for the number of large rows (including U) and s for the number of small rows in an odd-rank optimizer with a common line L. The indicator identity is
+\[
+\sum_{W\ {\rm large}}1_W+\sum_{W\ {\rm small}}1_W
+   =1_V+(h-1)1_L+s\,1_{\{0\}} .
+\]
+Each nonzero point outside L belongs to exactly one row; each nonzero point on L belongs to exactly the h large rows. Now take an additive character \(\xi\) nontrivial on L. The Fourier transform of the whole space, the line and every large row vanish. Each small row contributes either \(p^e\) or zero depending on whether \(\xi\) annihilates it. Thus **\(p^e\mid s\)**, and *exactly* \(s/p^e\) small rows are annihilated by every such \(\xi\). This means any partially mixed optimizer must use
+\[
+s=j p^e,\qquad h=1+(p-j)p^{e-1}
+\]
+for an integer \(1\le j\le p-1\); the endpoints are the two extremes. No single large-for-small swap is possible once \(e>1\). For rank three these values are all attainable: take a line spread of V/L (all lines in the two-dimensional quotient), lift it, and replace any chosen lifted plane other than U by its p distinct lines complementary to L. Each chosen plane is partitioned by those small lines outside L; no other plane's coverage is changed. For higher odd rank the divisibility is necessary; no sufficiency is asserted.
