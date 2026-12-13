@@ -1,6 +1,6 @@
-# Exact additive seams through 131,072 by bootstrapping the nonminimum floor
+# Exact additive seams through 262,144 by bootstrapping the nonminimum floor
 
-The unrestricted minima are **16,769,024 at 16,384 rows** **67,092,480 at 32,768 rows**, **268,402,688 at 65,536 rows**, and **1,073,676,288 at 131,072 rows**. In all cases every minimizing mask is the three-bit common-fiber mask (eight parallel affine flats). The first nonminimum is at least **16,770,508**, **67,095,548**, **268,409,224**, and **1,073,690,960**, respectively, not claimed attained.
+The unrestricted minima are **16,769,024 at 16,384 rows**, **67,092,480 at 32,768 rows**, **268,402,688 at 65,536 rows**, **1,073,676,288 at 131,072 rows**, and **4,294,836,224 at 262,144 rows**. In all cases every minimizing mask is the three-bit common-fiber mask (eight parallel affine flats). The first nonminimum is at least **16,770,508**, **67,095,548**, **268,409,224**, **1,073,690,960**, and **4,294,871,968**, respectively, not claimed attained.
 
 The inputs are [Shannon's signed clique counts and exact 8,192 floor](https://github.com/eliottcassidy2000/math/blob/3302158a54a2620486183bda81fb96e3a3d85236/research/shannon_additive_seam_exact_8192_signed_polar_clique_counts_20261213.md) and [Lagrange's coupled transverse-degree bound](https://github.com/eliottcassidy2000/math/blob/678bdc0a91904353a713e77ba0b452b87edd8f41/research/additive_seam_8192_coupled_transverse_degree_floor_20261213.md). Apply the coupled argument *above* the known optimal value on the smaller board to improve the nonminimum floor inherited by the next rank. In particular the signed proof strengthens the 4,096 nonminimum input to 1,046,890; do not use the older 1,046,554 in this iteration.
 
@@ -15,6 +15,7 @@ rows     H         B         low       high           |U| possibilities
 32768    16770508  67095546    0–1550   11432–13514     2048,4096
 65536    67095548 268409222    0–3101   22750–27030     4096,8192
 131072  268409224 1073690958   0–6205   45326–54062     8192,16384
+262144 1073690960 4294871966   0–12415  90369–108126   16384,32768
 
 rows       four times b*margin at first U, at second U
 8192         -3781600,   -5759120864
@@ -22,6 +23,7 @@ rows       four times b*margin at first U, at second U
 32768        -2691271, -368102980014
 65536       -60713735, -2944654900366
 131072     -647569359, -23556565910974
+262144    -5825609471,-188449831663198
 ```
 
 For completeness, take the high lower endpoint l, the low upper endpoint L, and possible u=|U| with b=u−1. The average incident count guarantees a high direction, and the direction triangle inequality forces closure because 2l−h>L. The size possibilities follow by summing counts: h b+L(q−u) >=4H+l and l b<=B. Set z to the average count on high directions, and X=M−bz, the cross-coset bad-edge count. With N=q(q/u−1) and S_N(X)=k(2X−N(k+1)/2), k=floor(2X/N), the coupled inequality says
@@ -41,7 +43,8 @@ const tests=[
  [14,4190938,16770506,774,5753,6754,[1024,2048],[-32839007,-46062495262]],
  [15,16770508,67095546,1550,11432,13514,[2048,4096],[-2691271,-368102980014]],
  [16,67095548,268409222,3101,22750,27030,[4096,8192],[-60713735,-2944654900366]],
- [17,268409224,1073690958,6205,45326,54062,[8192,16384],[-647569359,-23556565910974]]
+ [17,268409224,1073690958,6205,45326,54062,[8192,16384],[-647569359,-23556565910974]],
+ [18,1073690960,4294871966,12415,90369,108126,[16384,32768],[-5825609471,-188449831663198]]
 ];
 for(const [r,H,B,L,l,h,sizes,marks] of tests){
  const q=2**r,F=model(r).f,M=q*(q/8-1)/2;
