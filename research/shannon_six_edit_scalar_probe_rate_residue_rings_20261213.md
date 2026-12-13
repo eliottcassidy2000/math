@@ -2,7 +2,7 @@
 
 For d≥2 the sharp leading rate per row for detecting up to six scalar edits on known balanced colors over any Z/mZ is
     (d+1)/2 − (d+1)/[2(2d³+2d²+2d+1)].
-In the binary three-bit quotient this is 168/85. Fixed packets attain the rate, up to a bounded remainder, and deterministic adaptivity cannot improve detection.
+In the binary three-bit quotient this is 156/79. Fixed packets attain the rate, up to a bounded remainder, and deterministic adaptivity cannot improve detection.
 
 Use [four-edit type bounds](https://github.com/eliottcassidy2000/math/commit/4d7bb3ca37e5825e401243c6d110aef0b9460330) and [the five-edit separation](https://github.com/eliottcassidy2000/math/commit/aeaa96cd5b1484c71458495570e7239f8a587036). Work modulo any prime dividing m for lower bounds and lift collisions by m/p. The degree-d rows L are independent. Degree-(d+1) rows A have exactly one L neighbor and cannot meet each other. Degree-(d+1) rows B have no low neighbor and exactly one A neighbor; other degree-(d+1) rows are U. A central B response relation has nonzero coefficient on its A arm: a singleton response there could be canceled through A and its basis neighbor. Thus two B rows cannot meet. A response on their connecting edge can be continued down both arms B–A–L, yielding an invisible collection of at most six. If the A rows coincide, that A star routes both incoming responses simultaneously through its single low arm. If only the L rows coincide, the shared basis star cancels both responses. This handles all identifications.
 
