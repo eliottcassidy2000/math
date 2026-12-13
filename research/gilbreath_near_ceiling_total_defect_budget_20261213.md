@@ -47,3 +47,5 @@ for(let d=1;d<=D;d++){
 }
 console.log(D);
 ```
+
+**Subsequent closure of the all-depth constant.** The [first-turn ballot argument](https://github.com/eliottcassidy2000/math/commit/9c0d911bcb0c2e16bf9a9028623a0f00957c8aec) proves that the recurrence equals the central binomial at every depth. The check through 128 and the exact boundary-conditioned formula here were the earlier partial and remain useful independently.
