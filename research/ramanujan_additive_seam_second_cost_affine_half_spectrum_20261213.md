@@ -44,3 +44,7 @@ for(const q of [64,128,256]){
 }
 
 ```
+
+## Third-cost spectrum
+
+By [the third-cost classification](https://github.com/eliottcassidy2000/math/commit/1af52303d49a6197677ae9818b19c2d9c040ef3e), from q≥65,536 the third-cost mask is a one-row edit with nonzero d in K⊥. Its half deviations are **0, q/4, q²/64, q²/64+q/4**, with respective multiplicities **q−8, q−8, 8, 6**. Indeed for each normal outside K⊥ the avoiding half is optimal and the containing half gains q/4 new bad edges with none removed. For a normal in K⊥ both halves have the baseline excess q²/64. One of these normals equals d, so neither side gains further; the remaining six have an added q/4 in the containing side only. The simple change from the second-cost profile is precisely the difference between a covector vanishing on K and one that cuts K in half.
