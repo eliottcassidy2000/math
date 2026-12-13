@@ -58,7 +58,7 @@ The odd term has norm mass m/2, since a nonzero phase and its negative are disti
 #defects >= λ_min(Q)·m/4
             + (λ₂(L)/2)·[n₀+m/2−n₀²/n−Σ_j n_j²/(2n)] .
 ```
-This sees not only the usual signless-Laplacian frustration inside one nonzero residue pair, but also the Laplacian price of using different antipodal pairs. No loss vanishes just by changing phase labels inside a fixed orbit. This optional estimate complements the exact mass-only formula; that formula can often choose a sparse phase support instead.
+This sees not only the usual signless-Laplacian frustration inside one nonzero residue pair, but also the Laplacian price of using different antipodal pairs. The even-sector mixing term is unchanged by sign flips within any antipodal pair. This optional estimate complements the exact mass-only formula; that formula can often choose a sparse phase support instead.
 
 ## Replay
 
