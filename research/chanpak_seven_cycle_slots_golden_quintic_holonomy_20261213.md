@@ -33,6 +33,27 @@ Concretely, if h(S) is the number of directed Hamilton paths of the induced B[S]
 
 This complements the archive's [target-selected modulus-30 and induced two-vertex lifts](https://github.com/eliottcassidy2000/math/blob/5b3a4d681affd54c51cf19ad3fb6d5e626f3ea75/05-knowledge/results/forty_two_7p_plane_20261116/README.md): here the sevenfold factor is the order of a free action on paths, while selecting the quotient count remains a separate problem. The concrete next question is which primitive slot vectors land on the linear target p; in particular, can the Paley-forbidden prime lane be completed by one carousel with a four- or six-vertex marked quotient and a growing attachment? A positive answer needs actual slot vectors, not just a modular inverse.
 
+## Two coupled Paley blocks can reach 7p after all
+
+The one-module obstruction is sharp about homogeneity, not about the internal Paley orientation. Take two disjoint copies A,B of Paley(7), oriented by differences {1,2,4} within each, and let A_i→B_j exactly when j−i lies in {2,3,4,5,6} modulo 7. The rotation on both copies simultaneously is an automorphism, but neither copy is a homogeneous module. The exact count is
+
+    H = 15,144,269 = 7 · 2,163,467,    with 2,163,467 prime.
+
+Moreover the lower count p is an ordinary tournament count: the archive's [F1 separator formula](https://github.com/eliottcassidy2000/math/blob/acd0a9d8bd7e05640060f71fb3bcaa4c2208c162/05-knowledge/results/chanpak_moonshine_prime_blocks_20261118/POLYGON_COMPLETION_AND_PRIME_COUNTS.md) at positive addresses (1,1357847) gives 1357847+805621−1=2163467. This supplies an additional actual pair, not just a candidate prime.
+
+There is a small exhaustive result here. Normalize the first internal cyclic Paley orientation to {1,2,4}. The other internal orientation is then either the same ("parallel") or its converse ("opposite"). All the compatible cross edges are given by a subset D of Z/7 with A_i→B_j iff j−i ∈ D. Across the 256 choices, q=H/7 depends on the indicated case as follows (k=min(|D|,7−|D|)):
+
+| k | Parallel q | Opposite q |
+|---:|---|---|
+| 0 | 5103 | 5103 |
+| 1 | 675771 | 679023 |
+| 2 | 2163467 | 2178979 |
+| 3 | 3493371, 3512847, 3522239 | 3536499, 3541965 |
+
+Only the parallel k=2 entry is prime. To reproduce: fix the initial vertex at A_0 or B_0 and run the directed subset recurrence. The free diagonal rotation gives exactly one such representative of each seven-path orbit, so the sum of the two fixed-start values is q. All DP states fit in 32 bits: for a fixed starting and ending vertex there are at most 12! orders of the interior. The primality test below tries all possible divisors through the square root. It verifies 42 masks produce the prime (all 21 two-subsets and 21 complements in the parallel row).
+
+For this witness the common diagonal multiplier by 2 cannot also preserve the cross orientation, even after independent translations of the two copies: its induced affine map on differences has one fixed point and two orbits of length three, so it cannot preserve a two-element omitted set. This explains the loss of the specific Paley multiplier that formerly supplied the obstruction, without claiming the whole automorphism group has been classified. The next problem is to characterize the arithmetic range of coupled blocks, rather than presume that keeping a Paley subboard enforces the one-module divisibility.
+
 ## Projective comparison: why five gives twelve boards and seven gives eight
 
 There is a common calculation for A₅≅PSL₂(F₅) and GL(3,2)≅PSL₂(F₇). In PSL₂(F_q) for odd q, let the labels be the points of the projective line, and look at boards with one source, chosen as infinity. The group stabilizing infinity is the square-affine group of order q(q−1)/2: it acts on the finite line by translations and square dilations. Its odd part has size q·oddpart((q−1)/2). The board stabilizer is inside it and is odd, since no involution can preserve a tournament. The odd bound is attained: take all translations and the odd-order multiplicative subgroup U of the square dilations, and orient differences by one U-coset from each negated pair of U-cosets. The pairs are disjoint since −1 is not in U. Give infinity all outgoing arcs. The smallest orbit for this source-marked projective action is therefore
@@ -119,4 +140,49 @@ check(C(C(a,b),C(a,inv(b))).join()===[3,2,1,0,4].join(),"A5 word");
 return out;
 }
 console.log(replay());
+```
+
+### Coupled Paley blocks replay
+
+```js
+function census() {
+
+const pal=[1,2,4];const n=14,F=(1<<n)-1,all=new Uint32Array((F+1)*n);
+const pop=a=>{let c=0;for(;a;a&=a-1)c++;return c};
+function ht(A,i){
+ all.fill(0);all[(1<<i)*n+i]=1;
+ for(let s=1;s<F;s++){if(!(s>>i&1))continue;
+  for(let mm=s;mm;mm&=mm-1){const j=31-Math.clz32(mm&-mm),z=all[s*n+j];if(!z)continue;
+   for(let m=A[j]&~s;m;m&=m-1){const b=m&-m;all[(s|b)*n+31-Math.clz32(b)]+=z}
+  }
+ }return all.slice(F*n).reduce((a,b)=>a+b);
+}
+const build=(D,opp)=>Array.from({length:n},(_,i)=>{
+ let a=0;for(let j=0;j<n;j++)if(i!==j){
+  const d=(j-i+14)%7, s=i>=7, t=j>=7;
+  if(s===t?(s&&opp?[3,5,6]:pal).includes(d):!s?D>>d&1:!(D>>((7-d)%7)&1))a|=1<<j;
+ }return a;
+});
+const prime=x=>{if(x<=1)return false;for(let d=2;d*d<=x;d++)if(x%d===0)return false;return true};
+const results=[];
+for(let opp=0;opp<=1;opp++)for(let D=0;D<128;D++){
+ const A=build(D,opp),q=ht(A,0)+ht(A,7);
+ results.push({opp,D,k:pop(D),q,prime:prime(q)});
+}
+return results;
+}
+const rows=census(), P=2163467;
+if(rows.filter(v=>v.prime).length!==42 || rows.some(v=>v.prime && v.q!==P))
+  throw Error("coupled prime fiber");
+if(rows.find(v=>v.opp===0 && v.D===124).q!==P)throw Error("explicit pair");
+const expected=[
+  ["5103","675771","2163467","3493371,3512847,3522239"],
+  ["5103","679023","2178979","3536499,3541965"]
+];
+for(let o=0;o<2;o++)for(let k=0;k<4;k++){
+ const got=[...new Set(rows.filter(v=>v.opp===o && Math.min(v.k,7-v.k)===k).map(v=>v.q))].sort((a,b)=>a-b);
+ if(got.join()!==expected[o][k])throw Error("census row");
+}
+const F=u=>u<=0?1:u%2?F(Math.floor(u/2)):F(u/2)+u/2+(u/2)%2;
+if(F(1357846)!==805621 || 1357847+F(1357846)-1!==P)throw Error("lower target");
 ```
