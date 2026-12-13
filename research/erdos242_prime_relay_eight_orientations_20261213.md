@@ -36,3 +36,7 @@ for(let i=0;i<4;i++)for(const [p,q] of [[P[i],P[i+1]],[P[i+1],P[i]]]){
   console.log(String(p),String(q),String(x),...counts,[...F]);
 }
 ```
+
+## The minimum-peak four-edge relay gives the same directional warning
+
+Apply the same replay with P = [43n,857n,7607n,1229n,67n], the [minimum-peak private four-edge relay](https://github.com/eliottcassidy2000/math/commit/3f7039a92dbfd25dc3bc647870fc729bc8d03f30). The square denominator rows are 225, 2116, 2209 and 324. Again exactly one of eight orientations works, this time 857→43, and only Type I: 4/857=1/225+1/4500+1/1285500. The other seven orientations have zero completions in both types.
