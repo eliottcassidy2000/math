@@ -99,3 +99,11 @@ if(c19.eligible!==2||c19.total4!==2||c21.eligible!==0||p67.count!==766480||p67.m
 console.log({c19,c21,noncirc,p67});
 
 ```
+
+## Consequence at infinitely many levels
+
+The minimum-witness structure above works for every \(k\ge2\): in a proper substitution of a minimum \(S_k\) tournament the source-free quotient must have \(\gamma(Q)=k\), \(\gamma_t(Q)=k+1\), and exactly the possible sources of minimum dominating sets are inflated to directed triangles. If a vertex-transitive quotient is available at that minimum, all of its vertices are such sources, so
+\[
+                               f(k)\ \ge\ 3 f(k-1).
+\]
+The [Erdős probabilistic upper bound recorded by Graham–Spencer](https://doi.org/10.4153/CMB-1971-007-1) is \(f(k)=O(k^2 2^k)\), so this cannot hold for all sufficiently large k. Thus there are infinitely many k for which **no** order-minimal \(S_k\) tournament admits any nontrivial substitution over a vertex-transitive quotient. This does not require any claim on the asymptotic order of \(f(k)\) beyond the classical upper bound.
