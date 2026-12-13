@@ -32,6 +32,12 @@ For each pair of opposite halves, count the flagged k-flats in each half. If the
 
 The zero pairs recover W's annihilator, and the unique equal positive pair recovers λ. The lower-count halves in the unequal pairs contain x. Their q−9 normals span the full dual (a proper subspace contains at most q/2 normals), so these sides recover x uniquely. The full mask follows by the single-row classifier. The aggregate profile above needs no labels, but this inverse specifically uses the named affine flats, not just the histogram of flags.
 
+## Third cost: the same flags lose exactly seven possibilities
+
+[Hadamard's third-cost theorem](https://github.com/eliottcassidy2000/math/blob/1af52303d49a6197677ae9818b19c2d9c040ef3e/research/additive_seam_third_cost_one_row_annihilator_20261213.md) gives a one-row change with a nonzero λ vanishing on W for r≥16. Every surjective direction has λ nonzero on it, since λ is a nonzero form on the quotient. Thus no optimal flag through the edited row survives. The count is (2^(r−k)−1)A_k, including q−8 optimal halves.
+
+For 6≤k<r, named flags recover W and x exactly: the zero pairs identify the annihilator of W, and now all positive opposite pairs are unequal, with the zero side containing x. But the seven possible forms give identical flags and different masks. Exactly three extra binary edge reads are necessary in the worst case, since two permit at most four answers. They suffice: after recovering x and W, query its three incident edges in directions representing a quotient basis. These edges were clean in the baseline, so the answers specify λ. This contrasts with [Shannon's numerical half-cost decoder](https://github.com/eliottcassidy2000/math/commit/aac844f06014902553658d12c194a60e9284208b): the information loss here is caused by replacing each count with a single optimality flag.
+
 ## Three archive draws and what transfers
 
 - [Full versus fixed-Hamilton tilings](https://github.com/eliottcassidy2000/math/commit/15a6ad91ccbc8fce29e18794bc7e8598a545d1df) distinguishes a free marked edit from changing the reference Hamilton spine. Here the unique recovered reference is the optimal mask, not a Hamilton spine.
