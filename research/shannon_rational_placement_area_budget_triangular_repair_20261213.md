@@ -1,6 +1,6 @@
 # Dyadic shape probes: exact triangular area-budget threshold and integral repair
 
-Continue the [rational-placement collision ideal](https://github.com/eliottcassidy2000/math/commit/07a43af5188a80326efd9037cf1126b0a9ab036e) and [Euler's rectangular chart repair](https://github.com/eliottcassidy2000/math/commit/f41c9ca0c3d2ee05071a26d7749bd80fd96b159c). Instead of separately bounding the two widths, bound each **block area** by 2^B. The dyadic exponent chart is then the triangle i,j≥0, i+j≤B. Keep the unweighted row and column width histograms as part of the readout. The inner width is fixed.
+Continue the [rational-placement collision ideal](https://github.com/eliottcassidy2000/math/commit/07a43af5188a80326efd9037cf1126b0a9ab036e) and [Euler's rectangular chart repair](https://github.com/eliottcassidy2000/math/commit/f41c9ca0c3d2ee05071a26d7749bd80fd96b159c). Instead of separately bounding the two widths, bound each **block area** by 2^B. The dyadic exponent chart is then the triangle i,j≥0, i+j≤B. Keep the total retained area and the unweighted row and column width histograms as part of the readout. The inner width is fixed.
 
 ## Exact threshold and lattice
 
