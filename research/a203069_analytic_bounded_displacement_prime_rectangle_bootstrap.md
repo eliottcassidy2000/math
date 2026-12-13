@@ -48,3 +48,18 @@ The structural analogy with the [64-row seam](https://github.com/eliottcassidy20
 - [First-hit Ferrers clustering](https://github.com/eliottcassidy2000/math/blob/63e6bee4bcef96780dd6ed45d33d16877fa3b479/05-knowledge/results/gauss_erdos592_interval_first_hit_clusters_gap_14e10_20261212.md): compare an exact adjacent-cut ledger, not only a whole interval count.
 - [Klein cusp chart](https://github.com/eliottcassidy2000/math/blob/63e6bee4bcef96780dd6ed45d33d16877fa3b479/07-reflections/the-cusps-are-the-klein-group-hardness-is-the-genus.md): group-indexed conditions can distinguish an actual transition from a marginal count.
 - [Additive-energy spread](https://github.com/eliottcassidy2000/math/blob/63e6bee4bcef96780dd6ed45d33d16877fa3b479/07-reflections/additive-energy-is-the-spread-axis-klein-S175.md): pair multiplicity exposes structure missed by scalar occupancy, as in the residue collisions above.
+
+## The isolated-prime asymptotic needs no computed displacement constant
+
+[Shannon's isolated-prime pulse result](https://github.com/eliottcassidy2000/math/commit/fa5382b396c59d51eaf17483fe2dca88d25759d0) takes the reported sharp bound of eight as input. The bootstrap above lets one remove that input entirely. Choose any even absolute bound B for the displacement. The smallest unused number of the required parity at step j lies between \(j-B\) and j, by inverse displacement and pigeonhole. Thus a rejection entails an odd prime in \([2j-2B-1,\,2j+B-1]\) once j is large. After time T all used terms lie in \([1,T+B]\), and the holes there consist of B/2 of each parity. B consecutive nonrejections fill this prefix; one more sets the current number equal to its own index. A displacement is therefore within an O(B)-sized window of a prime in the translated sum coordinate.
+
+If \(P=2n-1\) has no other prime within \(10B+20\), the consecutive steps from \(n-2B-2\) through \(n-B-2\) have no rejection and synchronize the prefix. Natural steps then continue until n. At n the natural sum is P, so the rule instead reads
+\[
+a(n-1),a(n),a(n+1),a(n+2),a(n+3)
+ = n-1,\ n+2,\ n+1,\ n,\ n+3.
+\]
+The allowed sums P+2 and P+4 are composite by isolation, and the parity rails show there are no smaller unused allowed alternatives. The prefix synchronizes again. The [fixed-gap upper-bound sieve](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.538.pdf#page=5) bounds the number of nonisolated primes up to \(2X+O(1)\) by \(O(X/\log^2X)\), with constants depending on the absolute isolation radius. Each affects only O(B) positions. It follows analytically that
+\[
+a(n)=n+2\,1_{2n-1\ {\rm prime}}-2\,1_{2n-5\ {\rm prime}}
+\]
+outside \(O(X/\log^2 X)\) positions \(n\le X\), and that the displaced positions number \(2\pi(2X)+O(X/\log^2 X)\). In particular the offsets are aperiodic (an eventually periodic support of density zero would be finite), and the leading density is unchanged by forbidding finitely many additional sums. This derives the pulse law without the computer-assisted constant, not the sharp maximum displacement.
