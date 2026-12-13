@@ -2,7 +2,7 @@
 
 Extends the [bare-grid global insertion bound](https://github.com/eliottcassidy2000/math/commit/4222781d828c4e2a3d4442fc519bbaf9b70bbf77) and [Riemann's shore-supported routing](https://github.com/eliottcassidy2000/abstract-structures/blob/4c0062534b9c4b52400a9cdd9b742422f5a750de). Start with the bare tipped K_(2,b), T=2b tips. Every old edge is kept and all resulting edges must lie in one or two triangles.
 
-**Theorem.** For b>=3, the unrestricted gain is at most 2T+floor(b/2); without new shore edges the gain is at most 2T, even allowing purely tip-supported triangles. The unrestricted ceiling is attained whenever b>=6 is even. Thus the two-row case is linear, separated from the superlinear three-row construction.
+**Theorem.** For b>=3, the unrestricted gain is at most 2T+floor(b/2); without new shore edges the gain is at most 2T, even allowing purely tip-supported triangles. The unrestricted ceiling is attained for every b>=6 (the odd-width construction is below). Thus the two-row case is linear, separated from the superlinear three-row construction.
 
 ## Upper bound: distinguish the two types of spokes
 
@@ -21,3 +21,9 @@ Pair the columns into a cyclic list of at least three two-column blocks. In each
 To check page counts, the only pure-tip triangles consist of one row rim and its assigned apex: at any opposite-row vertex, there can be two cross neighbors in the previous block only if that tip is their named apex, one cross neighbor in the next block from its own outgoing rim, and one in its own block from the column link. The three blocks are distinct. Thus each row rim gets one pure page and its old A page; each oblique link gets its single pure page; column links get just their old B page. Each old arm gets one extra page from the corresponding rim or column link. Every B matching edge has exactly the two A witnesses; it gives just one additional page to each incident old cross edge and no tip-arm pages. All constraints follow.
 
 This concerns the bare grid only. A marked grid found in a larger #600 host need not have these exterior guards.
+
+## Attainment for odd b>=7
+
+Index the columns 0,…,b−1. On the top row set aside tip (top,0); on the bottom row set aside tip (bottom,1). For the remaining tips pair the top columns {1,2} and bottom columns {0,2} as block zero in the corresponding row. The remaining blocks, common to both rows, are {3,4},{5,6},…,{b−2,b−1}. There are at least three blocks. Make the same cyclic rim-and-apex construction, choosing the tip with the second listed column as apex in each block. Different block indices have disjoint column sets even across rows, so the oblique edges still have no original shore witness and every such edge belongs to exactly its own pure tip triangle. Add every column link as before.
+
+Match all B vertices except b_(b−1). Join the two set-aside tips to each other and also join each to this unmatched B vertex. The set-aside tips have no oblique edges and are from different rows and columns. Therefore their joining edge gets its sole page through the unmatched B vertex; each new spoke gets one page through its original A-vertex and one through the other set-aside tip. No B-matching edge gains a tip page because each tip with two column neighbors uses the unmatched column. Each old cross edge at the unmatched column uses exactly one spoke page, and all old arm counts remain at most two. The insertion count is b column links, b−1 row rims, 2(b−1) oblique links, three special edges and floor(b/2) B matching edges, totaling 4b+floor(b/2). Direct adjacency checks confirm the construction at b=7,9,11,21.
