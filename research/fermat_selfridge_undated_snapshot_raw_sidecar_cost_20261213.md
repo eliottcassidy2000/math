@@ -22,3 +22,38 @@ In the XOR difference under shift by 18, guards of periods dividing 18 cancel, l
 A raw bank only has to *meet* every folded support. Its positions are counted once after folding; tapping both antipodes cannot improve it. Within either parity of blocks, if every block contains a selected position, three suffice. If one block is empty, both other blocks need at least two selections, to hit every possible two-subset paired with that empty full block. Thus the optimal is exactly one from each of six blocks. Unfolding gives the six choices per residue class stated above.
 
 For a single parity bit, put c_i equal to the XOR of the coefficients at positions i and i+18. It must have dot product one with every folded support. Fix a full triple and vary the pair in a different triple of the same parity. Equality of these three products forces all three coefficients on the second triple to agree. This holds on every triple. The pair contributes zero, so the full triple's (constant) coefficient has to be one. Hence c_i=1 for every folded coordinate, exactly the condition of selecting one from each antipodal pair. This proof separates the binary output width (one bit) from the physical complexity of computing it (eighteen original taps).
+
+## One nonlinear bit at the six-tap minimum
+
+The six-tap bank (0,1,8,9,4,5) can be compressed to a single Boolean bit **quadratically**. On each parity apply NAE(a,b,c), the indicator that the three values are not all equal, and XOR the two results. Over F2, NAE(a,b,c)=a+b+c+ab+ac+bc. The formula gives opposite bits on every alias pair. Degree one cannot do so at six taps, by the 18-tap theorem, so degree two is sharp at the minimum width. Not all optimal raw banks admit this compression: exactly 2,916 of the 46,656 six-tap banks admit a degree-two bit. The census tests consistency of the 72 equations f(w)+f(shift18(w))=1 on the 21 monomials of degrees one and two (the constant cancels). This is an original-seed sidecar; it is not the evolving-cell readout degree.
+
+```js
+const M=[2,4,3,12,18,36,9], F=(1n<<36n)-1n;
+const R=M.map(m=>Array.from({length:m},(_,r)=>{let z=0n;for(let i=r;i<36;i+=m)z|=1n<<BigInt(i);return z;}));
+const W=[]; function gen(i,o,x,L){if(i===7){if(o===F)W.push([x,L]);return;}for(let j=0;j<R[i].length;j++)gen(i+1,o|R[i][j],x^R[i][j],L.concat(j));}gen(0,0n,0n,[]);
+const step=x=>((x<<1n)&F)^(x>>35n)^(x>>1n)^((x&1n)<<35n);
+const rot18=x=>((x<<18n)&F)|(x>>18n);
+const pop=x=>{let c=0;for(;x;x&=x-1n)c++;return c;};
+
+const I=new Map(W.map(([x],i)=>[x,i]));
+const pairs=W.map(([x],i)=>[i,I.get(rot18(x))]).filter(([i,j])=>i<j);
+if(pairs.length!==72)throw Error("pair support");
+const U=W.map(([x])=>Array.from({length:36},(_,j)=>Number(x>>BigInt(j)&1n)));
+const mon=[];for(let i=0;i<6;i++)mon.push(1<<i);
+for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)mon.push((1<<i)|(1<<j));
+const lift=Array.from({length:64},(_,x)=>mon.reduce((t,m,i)=>t|((x&m)===m?1<<i:0),0));
+const lhs=1<<21, rhs=lhs-1;
+const code=(u,b)=>b.reduce((x,j,i)=>x|(u[j]<<i),0);
+function fit(B){const v=U.map(u=>lift[code(u,B)]),span=new Int32Array(21);
+ for(const [i,j] of pairs){let x=v[i]^v[j]^lhs;while(x&rhs){const k=31-Math.clz32(x&rhs);
+  if(span[k])x^=span[k];else{span[k]=x;x=0;break;}}
+  if(x)return false;}
+ return true;
+}
+let count=0;function enumerate(B){let i=B.length;if(i===6){count+=fit(B);return;}
+ for(let p=i;p<36;p+=6)enumerate(B.concat(p));}
+enumerate([]);
+const B=[0,1,8,9,4,5], nae=(a,b,c)=>(a|b|c)^(a&b&c);
+const f=u=>nae(u[0],u[8],u[4])^nae(u[1],u[9],u[5]);
+if(count!==2916||pairs.some(([i,j])=>f(U[i])===f(U[j])))throw Error("quadratic sidecar");
+```
