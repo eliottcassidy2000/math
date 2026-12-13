@@ -1,0 +1,19 @@
+# Interval wheel readings replace exactly the rank of their boundary graph
+
+The [diamond-ring endpoint result](https://github.com/eliottcassidy2000/math/commit/eddb06daf9f7831630d86ddddc511966c13e610d) gives a one-bit saving from one final displacement. Here is the exact answer when wheel displacements are read on arbitrarily overlapping **nonwrapping intervals** of a marked traversal.
+
+**Theorem.** Let x_1,…,x_s be independent branch bits, with the same raw displacement increment 2m per high branch. On a common wheel, retain each interval's displacement after subtracting its known constant; dividing out the common gcd gives interval sums modulo the effective modulus P. Assume P>1; a blind register can simply be discarded. Form a graph on boundaries 0,…,s, putting an edge (l−1,r) for every observed sum x_l+…+x_r mod P. If the graph has c components, the sharp minimum of supplementary **fixed binary linear reads** is **c−1**. One local Pascal-mark read per selected diamond attains it. Thus the number of replaced reads is s+1−c, not the number of interval windows. The lower bound still holds with unreduced integer interval sums.
+
+## Sufficiency: connect the boundary components
+
+Let y_i be the prefix sum through i, with y_0=0 mod P. Each wheel read gives y_r−y_(l−1). Add adjacent edges (i−1,i) to connect the components, using a spanning tree of the quotient of the ordinary boundary path. This takes c−1 edges. A branch bit x_i gives the difference on that edge; it is a local binary mark of that diamond (its two branches exchange the long-step position). All prefix potentials, hence all their consecutive differences, are now determined modulo P. A bit is determined by its class mod P because 0 and 1 are distinct. This construction uses local reads, not an assumed ability to implement every linear functional by a single prescribed positive-depth prefix cut.
+
+## Necessity: alternate the sign on an invisible support
+
+The interval-incidence rows over F_2 have rank s+1−c. Indeed prefix sum is an invertible binary coordinate change on x, after which the rows are the graph's edge differences with initial potential pinned. Fewer than c−1 extra binary reads leave a nonzero δ in the common parity kernel. List its support in traversal order and assign alternating signs +1,−1,+1,… on that list. In every observed interval there are an even number of support sites; their signs sum to zero because they form a consecutive sublist. Realize the signed vector as the difference of two binary assignments. Their XOR is δ, so all supplemental reads agree, and every arithmetic interval sum agrees even over the integers. Overlap between windows is harmless; the linear order is what matters.
+
+## Two controls
+
+For the three interval reads [1,2], [3,4], [1,4], the boundary edges (0,2),(2,4),(0,4) close a cycle. On four branches they save only **two** reads; vertices 1 and 3 are isolated. If arbitrary *circular* windows crossing the cut are allowed, the conclusion can fail: three branches and the three two-element arcs give the pair sums x_1+x_2, x_2+x_3, x_3+x_1. On any odd effective modulus, these recover all three bits, although their parity rank is only two. The wrap arc is precisely the term not representable by one path difference without the total turn.
+
+This is a result for the unsieved full product of diamond choices, not for the prime-realizable subset after deleting intermediate nonunits. For the original endpoint-only wheel, there is just one boundary edge, so this recovers exactly the one-bit saving. For an ordered collection of checkpoints it also distinguishes true extra phase measurements from algebraically redundant windows.
