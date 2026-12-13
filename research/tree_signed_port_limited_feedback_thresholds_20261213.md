@@ -24,3 +24,16 @@ The same limiting formula holds along q→0 (the gap count is at most the number
 The sharp leading cost at fixed nonzero success is 1−max F(q)=0.69986863… times r (with an O(sqrt(r)) window). The first batch marks approximately 0.33406r. For comparison: limiting costs are 1 for one batch, 3/4 for two and 2/3 for unrestricted feedback, where the latter is the local-maxima law in the linked paper.
 
 These are exact reconstruction probabilities with exact joint score laws, not tests using finitely many random orientations.
+
+
+## Any fixed number of batches
+
+Set V_1(0)=0 and V_1(h)=1 for h>0. For b>=2 let V_b(h) be the largest expected number left unmarked by an exact b-batch procedure on h names. For a first batch of k names, the k+1 resulting gap lengths form a uniform weak composition of h-k, so V_b(h)=max_k (k+1) E[V_(b-1)(G)], with G one component of that composition. The uniform hidden permutation gives the upper bound; randomized selections attain it on every hidden order.
+
+Inductively V_b(h)/h tends to L_b, where L_1=0 and L_b is the maximum of (1-q)^2 sum_(h>=1) q^h V_(b-1)(h) over [0,1], with value L_(b-1) at q=1. For q in (0,1) this follows by geometric gap frequencies and truncation. At q tending to 1 use V_(b-1)(h)=L_(b-1)h+o(h) and the sublinear number of gaps; q tending to 0 has sublinear unmarked population.
+
+
+
+For fixed positive first-batch density, the same threshold holds for fixed positive success probability: truncate the first gaps at a fixed size. For the bounded gaps, the sum of optimal remaining-round values is a supermartingale across subsequent batches with conditional variances O(r), because gap replies are conditionally independent. The omitted long gaps account for an arbitrarily small fraction of names with high probability as the cutoff grows. Before the final batch, the potential is the number of nonempty gaps; the one-batch adjacency penalty forbids a linear excess over that count.
+
+A separate constructive coupling gives convergence to L_infinity=1/3. Assign independent uniform priorities and process m equal consecutive priority bins low to high, marking every name in the current bin not already isolated. An interior name survives exactly if its bin exceeds both immediate neighbors' bins. A neighbor in the current or a later bin is still present when deciding the batch, so the name cannot be isolated. Conversely, if both neighbors were in earlier bins, both must have been marked: neither could already be isolated while this unprocessed name was adjacent. This gives exact limiting omission density sum_(j=0 to m-1) (j/m)^2 / m = 1/3 - 1/(2m) + 1/(6m^2). After the last batch all unmarked names are isolated. This is a constructive bound, not an optimal finite-round claim.
