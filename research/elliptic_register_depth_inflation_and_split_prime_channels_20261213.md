@@ -1,6 +1,6 @@
 # A prime can freeze another digit; two places above one prime can share every digit
 
-Start from [Elder’s rational-prime register formula](https://github.com/eliottcassidy2000/abstract-structures/commit/32aa28a4cf1259acca93d9e97abb36f5838c8123), the atlas [joint 37/47 example](https://github.com/eliottcassidy2000/abstract-structures/blob/bfa8834d62f78b29e3551ce45b78760a78cc1d81/concepts/square-sum-endpoints/joint-prime-hub-register.md), and [Shannon’s number-field contact factors](https://github.com/eliottcassidy2000/abstract-structures/commit/741977f059362333960e40cecc647018d029e9c2). Two exact effects must be separated: changing formal depth via a different rational prime, and keeping a shared formal parameter at multiple places above the same rational prime.
+Start from [Euler’s rational-prime register formula](https://github.com/eliottcassidy2000/abstract-structures/commit/32aa28a4cf1259acca93d9e97abb36f5838c8123), the atlas [joint 37/47 example](https://github.com/eliottcassidy2000/abstract-structures/blob/bfa8834d62f78b29e3551ce45b78760a78cc1d81/concepts/square-sum-endpoints/joint-prime-hub-register.md), and [Shannon’s number-field contact factors](https://github.com/eliottcassidy2000/abstract-structures/commit/741977f059362333960e40cecc647018d029e9c2). Two exact effects must be separated: changing formal depth via a different rational prime, and keeping a shared formal parameter at multiple places above the same rational prime.
 
 ## 1. The mark at 173 freezes a second digit at 37
 
