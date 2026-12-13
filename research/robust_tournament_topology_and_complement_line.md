@@ -54,8 +54,34 @@ The odd/even split is also literal at the maximum of C₃. In the odd regular ca
 
 ## Replay and archive ledger
 
-An exact replay checked all 1,098 marked tilings at orders 3–6 (82 blue and 1,016 black), with ordered-pair threshold and triangle-flux assertions. For all 74 marked tilings through order 5 it also exhaustively minimized over the sets of arcs reversed on the dual board and recovered the directed shortest path length. The maximum for these orders is n−1. [Replay](robust_tournament_topology_replay.js).
+An exact replay checked all 1,098 marked tilings at orders 3–6 (86 blue and 1,012 black), with ordered-pair threshold and triangle-flux assertions. For all 74 marked tilings through order 5 it also exhaustively minimized over the sets of arcs reversed on the dual board and recovered the directed shortest path length. The maximum for these orders is n−1. The standalone replay is below.
 
 - [June S675 weighted boundary audit](https://github.com/eliottcassidy2000/math/blob/c07ef0ffb127f73c3689d700820d21c2af9c2295/07-reflections/metagraph-blue-black-even-odd-s675.md): a color assignment belongs to the physical line, not just an aggregated node pair. Retain the original marked line before dualizing.
 - [October scale-credit chart and three-presentation census](https://github.com/eliottcassidy2000/math/blob/c07ef0ffb127f73c3689d700820d21c2af9c2295/05-knowledge/results/scale_credit_and_tournament_compression_20261021a.md): a cancellation-free finite observable and Hamilton path presentations are distinct. Here the two order-seven circulants are an exact collision of the observable.
 - [November weak-cut scaffold](https://github.com/eliottcassidy2000/math/blob/c07ef0ffb127f73c3689d700820d21c2af9c2295/05-knowledge/results/tournament_weak_cut_symmetry_20261129/README.md): least outgoing cut for each size uses score prefixes. The marked endpoint constraint here replaces the global minimum with two linked forced-endpoint minima. Their difference, unlike a single global score statistic, is invertible.
+
+```js
+const replay=()=>{
+function arc(A,n,x,y){return (A[x]>>y)&1;}
+function topology(A,n){let d=A.map(a=>{let s=0;for(;a;a&=a-1)s++;return s;});let L=Array.from({length:n},()=>Array(n).fill(n));for(let S=1;S<(1<<n)-1;S++){let s=0,w=0;for(let x=0;x<n;x++)if(S>>x&1){s++;w+=d[x];}w-=s*(s-1)/2;for(let x=0;x<n;x++)if(S>>x&1)for(let y=0;y<n;y++)if(!(S>>y&1))L[x][y]=Math.min(L[x][y],w);}return [d,L]}
+function rev(A,n){return A.map((a,i)=>a^((1<<n)-1)^(1<<i))}
+function verify(n){let E=[];for(let i=0;i<n;i++)for(let j=i+2;j<n;j++)E.push([i,j]);let boards=[], close=0, blue=0, black=0, neutral=0, far=0;const req=(b)=>{if(!b)throw Error("check")};
+for(let mask=0;mask<1<<E.length;mask++){let A=Array(n).fill(0);for(let i=0;i<n-1;i++)A[i]|=1<<(i+1);E.forEach(([i,j],k)=>{if(mask>>k&1)A[i]|=1<<j;else A[j]|=1<<i});boards.push(A);}
+const len=boards.length;
+for(let k=0;k<len;k++){const A=boards[k],B=boards[len-1-k],D=rev(A,n);const [a,l]=topology(A,n),[b,m]=topology(B,n),[,d]=topology(D,n);
+for(let u=0;u<n;u++)for(let v=0;v<n;v++)if(u!==v){req(l[u][v]-l[v][u]===a[u]-a[v]);req(Math.abs(m[u][v]-d[u][v])<=1);}
+req(m[0][n-1]===d[0][n-1]+1&&m[n-1][0]===d[n-1][0]-1);
+const C=v=>-v.reduce((s,x)=>s+x*(x-1)/2,0);req(d[n-1][0]-(d[0][n-1]+1)===C(b)-C(a));
+if(C(a)===C(b)) neutral++;
+let isBlue=true;for(let [i,j] of E)if(arc(A,n,i,j)!==arc(A,n,n-1-j,n-1-i))isBlue=false;
+if(isBlue)blue++;else black++;
+let S=1,dist=0;while(!(S>>(n-1)&1)){let Y=S;for(let x=0;x<n;x++)if(S>>x&1)Y|=A[x];req(S!==Y);S=Y;dist++;}far=Math.max(far,dist);
+if(n<=5){let best=Infinity;for(let h=0;h<1<<(n*(n-1)/2);h++){let X=D.slice(),w=0,p=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++,p++)if(h>>p&1){X[i]^=1<<j;X[j]^=1<<i;w++;}if(w>=best)continue;if(X.every((bits,i)=>{let s=0;for(;bits;bits&=bits-1)s++;return s===b[i]}))best=w;}req(best===dist);close++;}
+}
+return [n,len,blue,black,neutral,far,close]
+}
+return [3,4,5,6].map(verify);
+};
+console.log(replay());
+function ham(steps){const n=7,k=1<<n;const F=Array.from({length:k},()=>Array(n).fill(0));for(let x=0;x<n;x++)F[1<<x][x]=1;for(let S=1;S<k;S++)for(let x=0;x<n;x++)if(S>>x&1)for(let y=0;y<n;y++)if(!(S>>y&1)&&steps.includes((y-x+n)%n))F[S|1<<y][y]+=F[S][x];return F[k-1].reduce((a,b)=>a+b,0);}if(ham([1,2,3])!==175||ham([1,2,4])!==189)throw new Error("Hamilton census");console.log([175,189]);
+```
