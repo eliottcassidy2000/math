@@ -5,7 +5,7 @@ Extend the [prime-price lower bound and maximum-coverage rigidity](https://githu
 coverage(I) = Σ_(i∈I) 2^(−i),
 price(I) = 2 Σ_[odd J⊆I] 2^(−wt(xor_(j∈J) d_j)).
 ```
-Here odd means J has odd cardinality. The exact least limiting prime-price coefficient for limiting successor coverage at least α is the minimum of price(I) over coverage(I)≥α, for 0≤α≤1−2^(−r). The coefficient is the number of prime-sum pairs divided by q/log q. Arbitrarily varying kernels are allowed. This is not a formula for the finite 64-row minimum.
+Here odd means J has odd cardinality. The exact least limiting prime-price coefficient for limiting successor coverage at least α is the minimum of price(I) over coverage(I)≥α, for 0≤α≤1−2^(−r). The coefficient counts distinct (XOR difference, prime sum) records divided by q/log q. An odd mask of weight w represents each record on 2^(w−1) unordered repair pairs; those pairs must be priced separately. Arbitrarily varying kernels are allowed. This is not a formula for the finite 64-row minimum.
 
 **Lower bound.** Along a subsequence realizing the liminf of the coefficient, extract a diagonal subsequence on which the membership of every fixed prefix d_i stabilizes. The stable prefix set I has size at most r since prefixes are independent. The coverage formula in the source and the geometric tail bound imply the coverage limit is coverage(I). For any fixed odd J⊆I its XOR is in the kernel eventually, and different J give different XOR masks. The fixed-mask prime progression formula pays the indicated total; other contributions are nonnegative. The same subsequence argument shows that the minimum in the statement is attained: take any infimizing sequence of index sets, stabilize membership, and use continuity of the geometric coverage sum and lower semicontinuity of the finite forced price.
 
@@ -15,4 +15,8 @@ Thus the sharp coefficient for a specified limiting coverage is not generally tw
 ```
 2·coverage({a,b,c}) + 2^(1−(a+c−b)).
 ```
-Indeed their triple XOR has precisely the lowest a bits and the consecutive bits in positions b through c−1 (numbering from zero). The term is the exact price of the first non-prefix forced by linear closure. For the covering-maximal rank-three set {1,2,3}, it gives 7/4+1/2=9/4 as in the source result.
+Indeed their triple XOR has precisely the lowest a bits and the consecutive bits in positions b through c−1 (numbering from zero). The term is the exact price of the first non-prefix forced by linear closure. For the covering-maximal rank-three set {1,2,3}, it gives 7/4+1/2=9/4 for records, not unordered pairs.
+
+## Corrected unordered-pair frontier
+
+For unordered pairs, every fixed odd mask pays coefficient one: multiply its record coefficient 2^(1−w) by its exact fiber size 2^(w−1). Thus for positive target α≤1−2^(−r), let k be the least integer with α≤1−2^(−k). The sharp least unordered-pair coefficient is 2^(k−1), when rank at most r is allowed. The stable-prefix lower bound above forces at least k prefixes and therefore at least 2^(k−1) distinct fixed odd masks. For rank *at most* r this bound is attained by the lowest k prefixes. At exact rank r the same lower bound applies, but the long-block padding argument for records does not bound unordered-pair costs, so no exact-rank attainment is claimed here. For α=0 the rank-at-most-r frontier is zero via the empty kernel.
