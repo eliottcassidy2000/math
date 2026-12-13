@@ -1,8 +1,8 @@
-# All-prime gluing of erased Gilbreath switches encodes 3-SAT
+# Erased prime switches: a fixed-cap algorithm and unbounded counting hardness
 
-**Result.** It is NP-complete to decide whether one setting of a finite family of separated binary switches yields an admissible prime-offset tuple, even when all settings have exactly the same first absolute-difference row of normalized gaps. The reduction preserves the number of settings exactly, giving #P-completeness for counting. In contrast, deciding whether **every** setting is admissible is polynomial. All statements are about finite offset patterns, with no fixed raw-gap cap and no assertion of actual prime realization.
+**Result.** It is NP-complete to decide whether one setting of a finite family of separated binary switches yields an admissible prime-offset tuple, even when all settings have exactly the same first absolute-difference row of normalized gaps. The reduction preserves the number of settings exactly, giving #P-completeness for counting. In contrast, deciding whether **every** setting is admissible is polynomial. With a fixed raw-gap cap, even the existential and counting tasks are fixed-parameter tractable in the cap. All statements are about finite offset patterns and not actual prime realization.
 
-Start from the [midpoint erasure atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/aaf4f74de657f5fca884ff9ca4bc26239c7a83b0), [Abel's compatible-hole criterion](https://github.com/eliottcassidy2000/abstract-structures/commit/6ea386ede1549ef376c1945695b071c2aa63b280), and [the strategy-preserving projection atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/witness-preserving-projections/polynomial-hierarchy.md). The new fact is that a global mismatch of wheels can encode *any* 3-CNF, even with literally erased switches. No claim of priority beyond these sources or of a complexity-class separation is made.
+Start from the [midpoint erasure atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/aaf4f74de657f5fca884ff9ca4bc26239c7a83b0), [Abel's compatible-hole criterion](https://github.com/eliottcassidy2000/abstract-structures/commit/6ea386ede1549ef376c1945695b071c2aa63b280), and [the strategy-preserving projection atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/witness-preserving-projections/polynomial-hierarchy.md). [Ramanujan independently found the same NP-completeness mechanism](https://github.com/eliottcassidy2000/abstract-structures/commit/390676ef07df8ca2102966c39396f7370dd237b4), together with an actual cap-eight offset bank with no common setting. This construction shares one filler bank across clauses and makes the parsimonious and quantified consequences explicit. The fixed-cap bound below supplies the complementary tractability statement. None of this is a complexity-class separation.
 
 ## Dynamic carrier
 
@@ -35,6 +35,18 @@ The first r primes at least 13 are polynomially bounded in r (the elementary Che
 To decide whether every setting passes, ask for each p≤N whether *some* setting covers all residues mod p. Drop residues already covered by fixed labels. Form a bipartite graph from the other residues to the binary slots, attaching a residue to a slot if one of its options hits it. Coverage is possible iff a matching saturates these residues: each slot can cover at most one new residue, and matched slots can simply choose their appropriate options. This gives the polynomial universal test, equivalent here to the [Euler matching/tree criterion](https://github.com/eliottcassidy2000/math/commit/ad9d6679a523af3381dd4ba568b3b7bc59a22af9). For the existential problem the same setting must work for every prime, so choosing the matchings or omitted residues independently is invalid.
 
 Because the reduction preserves the entire Boolean truth predicate on the named variables, any supplied quantifier prefix on those variables is preserved too. In particular quantified 3-CNF truth with unrestricted alternation carries over (and the target is in PSPACE by depth-first evaluation of the finite assignment tree). This is a concrete finite carrier for alternation, not evidence that any PH levels separate. Offsets in the construction can grow very large; the recent cap-ten erasure cubes, short-span classification, and actual consecutive-prime existence are different questions.
+
+## A fixed gap cap stops all growing satisfiable instances
+
+If the chosen tape has N labels and all its raw gaps are at most G, its span is at most G(N−1). Choose a finite squarefree wheel W with φ(W)/W≤1/(2G). Such a W is computable as a primorial: the reciprocal finite Euler product over p≤Z dominates the sum of 1/n for n≤Z, by its positive expansion, and the latter diverges.
+
+For an admissible tape, select one omitted residue modulo each p|W. The CRT gives a single translation under which all selected labels are units modulo W. In a closed interval with S+1 integers, the number of units is at most φ(W)((S+1)/W+1): split into full W-blocks and at most one remaining block, in any alignment. Consequently
+```
+ N ≤ φ(W) + (G(N−1)+1) φ(W)/W ≤ φ(W)+N/2,
+```
+so N≤2φ(W). This bound applies to arbitrary admissible offset tapes, with or without erasure, even if the gap cap is only a test on the chosen settings rather than a universal promise.
+
+For a gap-cap-G switch-bank problem, reject immediately if N exceeds this bound, otherwise enumerate its at most 2^N settings and verify the gap and residue tests. This is fixed-parameter tractable in G, with a very large stated parameter function. The same bound handles counting and quantified evaluation: beyond it the capped predicate is identically false, and below it the assignment tree has bounded depth in G. Nothing here gives a practically small cutoff at cap eight or cap ten, and it does not turn a congruence tuple into a prime block. It explains why unbounded variable replication in the SAT construction requires a growing raw-gap cap.
 
 ## Replay
 
