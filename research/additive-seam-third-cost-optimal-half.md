@@ -12,7 +12,7 @@ Use the [matched-half normalization](https://github.com/eliottcassidy2000/math/b
 
 If the d_a are even, none can be below r: a deficit of at least two forces each of the other seven to exceed r by at least two. At least four distances equal r. Three suffice for the published disjoint-support argument: their residuals are disjoint and their relative affine corrections are phase-constant; if a fiber were mixed after removing a common affine offset, three restrictions to it would use only two nonempty complementary parts and could not be disjoint. Thus b is an even phase word after an affine offset. The phase code gives all d_a=r and unique minimum corrections; assigning those corrections in every opposite row gives an optimal full baseline.
 
-If the d_a are odd, the only possible distance profiles are one r−1 and seven r+1, or all r+1. Indeed an r−3 deficit yields excess at least 18; a minimum r−1 forces the other seven to be at least r+1, and increasing any one by two uses the last allowance. More precisely *one r−1, six r+1, one r+3* is also numerically possible. We exclude both profiles different from the first as follows.
+If the d_a are odd, there are three numerical profiles: one r−1 and seven r+1; all r+1; or one r−1, six r+1, and one r+3. Indeed an r−3 deficit yields excess at least 18; a minimum r−1 forces the other seven to be at least r+1, and increasing one by two uses the last allowance. We exclude the latter two profiles as follows.
 
 For **all r+1**, choose minimizing residuals E_a. Pairwise symmetric differences have size at least 2r, so intersections have size at most one. The relative affine corrections must be phase-constant: a non-phase-affine word is balanced on every fiber, and adding two whole fiber indicators leaves its size 4r unchanged, which exceeds 2r+2. After a common affine offset, on a mixed fiber the restrictions of all eight residuals are just a fixed nonempty set and its nonempty complement. One of the two restrictions occurs at least four times and hence has size one. At most one residual uses the other restriction (its size is r−1>1). There cannot be two mixed fibers, since at least six residuals would then contain both singleton points, contradicting the intersection bound. There is at least one mixed fiber since r+1 is not a multiple of r. It follows that b (after offset) differs from a phase word in exactly one point. That phase word is even by the common odd parity. Its minimizing residuals partition the half into matched whole fibers; flipping one point makes one of their sizes r−1. This contradicts all r+1.
 
@@ -25,3 +25,38 @@ In the even case each nonminimizing opposite-half row adds at least 4r−2r=2r c
 For t edits from an optimal baseline, the total increase is at least 6rt−2 binom(t,2). Each edit alone toggles q/2 edges and at most r previously bad ones; only edges between edited rows can be counted in both single-row increments, changing their sum by at most two per pair. Thus 2≤t≤4 is impossible under the 8r budget. A genuine one-row edit adds 6r when its covector is nonzero on the common fiber direction, and 8r if its covector annihilates it (none of the originally bad within-fiber edges are then toggled). Both constructions leave an affine half avoiding the edited row optimal.
 
 For uniqueness, compare any two proposed optimal baselines on edges avoiding the two proposed edit centers. Every nonzero direction still occurs, so those edges determine the common fiber subspace. With the baseline fixed, the toggled star identifies the center, and its toggled directions determine the difference covector. The annihilator of a codimension-three fiber has exactly seven nonzero forms, proving the count.
+
+## Named affine halves decode the third level in this branch
+
+This extends [Riemann's decoder at the second attained level](https://github.com/eliottcassidy2000/math/blob/e286433f0b07f62f9740b24f6a428e04b3d2f46b/research/additive-seam-all-rank-second-mask-single-row-rigidity.md). Let K be the common fiber subspace, Δ the edited nonzero form in K⊥, x the changed row, and H₀ the half-board optimum. For a nonzero normal n, the two optimal-baseline half costs are both H₀ if n∉K⊥ and both H₀+q²/64 if n∈K⊥: in the latter case each half gets four whole fibers instead of halves of eight fibers. No edited edge was bad before the edit. If n=Δ none of the toggled edges belongs to either half. Otherwise q/4 belong to the half containing x (the simultaneous equations n(d)=0, Δ(d)=1), and none to the opposite half.
+
+Thus the seven nonzero normals on which neither half is optimal recover K⊥. The unique equal-cost pair recovers Δ (both of its costs are elevated, unlike at the second level). For every other normal the expensive side gives n(x); these normals span the dual and recover x uniquely. The affine half costs therefore determine the whole third-level mask within the optimal-half branch. The replay checks both levels' witness costs and every named half of one third-level witness at each listed size.
+
+```js
+
+const a=[0,1,3,6,7,4,5,2];
+function dot(a,b){
+ let p=0;for(let m=a&b;m;m&=m-1)p^=1;return p;
+}
+for(const q of [64,128,256]){
+ const r=q/16,H=8*r*(r-1)/2,M0=8*(2*r)*(2*r-1)/2,x0=q-3;
+ function board(edit) {
+  let m=0,s=Array.from({length:q},()=>[0,0]);
+  for(let x=0;x<q;x++)for(let y=x+1;y<q;y++){
+   const f=a[x&7]^a[y&7]^((x===x0||y===x0)?edit:0);
+   if(dot(f,x^y))continue;
+   m++;
+   for(let n=1;n<q;n++)if(!dot(n,x^y))s[n][dot(n,x)]++;
+  }
+  return {m,s};
+ }
+ const a0=board(0),a1=board(8),a2=board(3);
+ if(a0.m!==M0||a1.m!==M0+6*r||a2.m!==M0+8*r)throw Error("witness");
+ for(let n=1;n<q;n++){
+  const base=H+(n<8?q*q/64:0),expected=[base,base];
+  if(n!==3)expected[dot(n,x0)]+=q/4;
+  if(a2.s[n].join()!==expected.join())throw Error("named halves "+q+","+n);
+ }
+ console.log({q,costs:[a0.m,a1.m,a2.m],checkedHalves:2*(q-1)});
+}
+```
