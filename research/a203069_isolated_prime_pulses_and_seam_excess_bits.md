@@ -34,3 +34,28 @@ For 216 this means either zero or 32 of the 63 half-pair excesses are odd. For 2
 On the nonzero columns, the support of this affine bit is itself 16-divisible (it is an affine hyperplane, a linear hyperplane punctured at zero, the entire punctured space, or empty). Subtract b_h and divide all multiplicities by two. The resulting c_h=floor(a_h/2), with at most four extra copies of the same correcting column, is 8-divisible. Its total is even in both candidate cases: before correction it is 36 or 20 in either case. Polarizing again yields orthogonality of c_h mod2 to every degree-at-most-three monomial, hence the second bit is a degree-at-most-two Boolean function, with value zero at h=0. Thus every proposed 216- or 218-error search can parameterize the first two bits of the 63 pair excesses as one linear/affine layer and one quadratic layer, instead of independent integers. This constrains the endpoints but does not yet exclude either. The known 64-row bracket remains 216–224.
 
 The shared mechanism is finite local accounting: the prime pulse must clear all outstanding parity slots before it is isolated, while the seam excess must retain mutually compatible Walsh marginals before it is realizable. Number-theoretic isolation is not being used as a substitute for a seam compatibility proof.
+
+
+## The second-order correction detects three specific prime gaps
+
+Put T_d(X)=#{p≤2X : p and p+d are prime}, for d=2,4,6. Group primes into connected clusters when consecutive gaps are at most 128. Every prime in a cluster of at least three is part of a prime triple in a bounded interval of length 256: use two neighboring positions or the first or last three. The same fixed-tuple upper sieve gives O(X/log³ X) such primes and hence O(X/log³ X) affected sequence positions. Different clusters are separated enough for the previous reset argument to apply independently. Clusters intersecting the counting endpoint only matter in bounded windows because each displaced position needs a nearby prime.
+
+For a two-prime cluster P=2n−1 and P+2h, the path starts synchronized. A row below gives the sequence of displacements from n onwards before returning to zero; it follows by choosing the least unused value of the correct parity and rejecting sums P and P+2h only.
+```
+gap        displacement word           nonzero entries
+2          4,0,0,0,−4,0                2
+4          2,2,2,−2,−4,0                5
+6          2,0,−2,0                    2
+≥8         two separate 2,0,−2 pulses  4
+```
+For gap 6, the second prime is skipped: at its nominal position the previous term is still displaced, and the actual selected sum is P+4. In the last row the state has reset before the second prime can affect a computation. All tested sums in these pulses lie near the two prime positions. As before the distant primes cannot change them.
+
+Let D(X) count nonfixed positions through X. Summing singleton and pair pulses gives the exact second-order comparison
+```
+D(X) = 2π(2X) − 2T_2(X) + T_4(X) − 2T_6(X) + O(X/log³ X).
+```
+The count of displacement +4 is T_2+O(X/log³ X), and the count of displacement −4 is T_2+T_4+O(X/log³ X). Accordingly the signed displacement counts and D recover the counts of each of gaps 2,4,6 separately to O(X/log³ X). Nothing here proves a prime-pair asymptotic or establishes the assumed sharp displacement bound.
+
+## Update on the exact 64-row bracket
+
+After this note's endpoint filter, [Littlewood's anchored-group argument](https://github.com/eliottcassidy2000/math/blob/3898b6f47885986a2c1e98fbb0c2fdb3612c9b90/research/littlewood_additive_seam_exact_64_by_anchored_groups_20261213.md) ruled out 52 and 54 at 32 rows and closed the unrestricted 64-row bracket at 224. The low-bit conditions above remain valid necessary tests for those candidates, but they are now superseded by the sharper local exclusion in this dimension. Feeding H=224 into the [divisible-code iteration](additive_seam_64_divisible_lengths_216_floor.md) gives floors 908 at 128 rows, 3652 at 256, and 14640 at 512. These are lower bounds, not constructions.
