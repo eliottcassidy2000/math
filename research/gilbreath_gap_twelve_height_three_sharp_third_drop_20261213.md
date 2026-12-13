@@ -91,3 +91,51 @@ while(row.length>1){
 if(row[0]!==3||cut!==50)throw Error("apex");
 console.log("cap-12 third drop and all-wheel sharp witness verified");
 ```
+
+## The 19 clock is indispensable for this third drop
+
+Through 17, the crude length budget permits cut 54, but the exact Lucas test eliminates both cut 54 and cut 53. Thus **cap 2 at cut 53** already holds above 17. At cut 52, exactly eight normalized gap words pass the 17-wheel and have apex 3, in four reversal pairs, all arising from a shifted strip at row 19. All eight words cover all classes mod 19 and miss a class at every other prime. In particular no collection of replacement prime-wheel exclusions that omits 19 can certify the cut-51 result. This is a different indispensable-prime statement from [Gauss's bank for the second drop](https://github.com/eliottcassidy2000/math/commit/afe2730fb4ade0561a2739b6437fc2162fab3658). It does not claim that all the other primes in the third-drop bank are individually necessary.
+
+To reproduce, append the following to the replay. Require the marked 4 to be Lucas-selected (an odd apex always has such a mark). Glue actual left/right paths only when their combined parity offsets leave the marked contribution odd. Deduplicate by normalized top word, not by residue phase or by which 4 was marked. The 52-cut candidate test deliberately omits 19 until the final guard census.
+
+```js
+function target(Q, r, P, T, LIMIT=1e6) {
+ const g=graph(Q,4,3), C=SCC(g); const L=new Map; for(const c of C){if(c.length>1||g.get(c[0]).some(e=>e[0]===c[0]))throw 'seed cycle';const [v]=c;L.set(v,Math.max(0,...g.get(v).map(([w])=>1+L.get(w))));}
+ const m=r-2, maxL=Math.max(...L.values()); if(m>maxL)return {Q,r,m,marks:0};
+ const gcd=(a,b)=>b?gcd(b,a%b):a,on=Array.from({length:Q},(_,i)=>gcd(i,Q)===1);
+ const pU=Array.from({length:P},(_,i)=>gcd(i,P)===1); const table=new Map;function A(s){let found=table.get(s);if(found!==undefined)return found;let a=[...s].map(Number);while(a.length>1)a=a.slice(1).map((v,i)=>Math.abs(v-a[i]));table.set(s,a[0]);return a[0];}
+ const memo=new Map;
+ function extend(u,vp,s){const key=u+','+vp+','+s;if(memo.has(key)){const v=memo.get(key);if(v===-1)throw 'extend cycle';return v;}
+ if(memo.size>=LIMIT)throw 'size cap';memo.set(key,-1);let best=0,choice=-1;
+ for(let c=0;c<=5;c++){const v=(u+2*(c+1))%Q;const pz=(vp+2*(c+1))%P;if(!on[v]||!pU[pz])continue;const a=A(s+c);if(a!==1&&a!==4)continue;
+ const n=1+extend(v,pz,s.slice(1)+c);if(n>best){best=n;choice=c;}}
+ memo.set(key,best);return best;}
+ let marks=0,max=0,witness=null; const W=T-r+1, modulo=[23,29,31,37,41,43,47,53,59].filter(p=>p<=T+2); const hits=new Map, all=new Map; const bitAt=i=>(i&(W-1))===i;const cnt={};function visit(v,j,bit,s,x0){if(j===m){if(!bit)return;const u=Number(v.split(',')[0]), off=[0];for(const d of s)off.push(off.at(-1)+2*(1+Number(d))); const last=off.at(-1);
+ const ss=[...s].reverse().join('').slice(1);
+ function each(u,vp,s,n,start,dir,pre,word,emit){
+ if(n===0){emit(pre,word);return;}
+ for(let c=0;c<=5;c++){const v=(u+2*(c+1))%Q, pz=(vp+2*(c+1))%P;if(!on[v]||!pU[pz])continue; const a=A(s+c),t=s.slice(1)+c;
+ if((a!==1&&a!==4)||extend(v,pz,t)<n-1)continue;
+ each(v,pz,t,n-1,start+dir,dir,pre^+(a===4&&bitAt(start)),word+c,emit);}
+ }
+ for(let p0=0;p0<P;p0++){if(off.some(x=>!pU[(x+p0)%P]))continue;marks++;const pR=(p0+last)%P,pL=(P-p0)%P;
+ const aa=extend(u,pR,s.slice(1)),bb=extend((Q-x0)%Q,pL,ss);if(aa+bb+1<W)continue;
+ for(let i=Math.max(0,W-1-aa);i<=Math.min(W-1,bb);i++){if(!bitAt(i))continue;
+ each((Q-x0)%Q,pL,ss,i,i-1,-1,0,"",(a,L)=>each(u,pR,s.slice(1),W-1-i,i+1,1,0,"",(b,R)=>{
+ if(a===b){const g=[...L].reverse().join('')+s+R; const h=[0];for(const d of g)h.push(h.at(-1)+2*(1+Number(d)));
+ all.set(g,1); if(modulo.every(p=>new Set(h.map(x=>x%p)).size<p))hits.set(g,{g,span:h.at(-1),i,x0,p0});
+ }
+ }));}}
+ return;}
+ for(const [w,c,k] of g.get(v))if(L.get(w)>=m-j-1)visit(w,j+1,bit^+(k!==0&&((j&(m-1))===j)),s+c,x0);}
+ try{for(const [v,l] of L){if(l<m)continue;const [u,...s]=v.split(',').map(Number);const x0=(u+Q-s.reduce((x,y)=>x+2*(y+1),0))%Q;visit(v,0,0,s.join(''),x0);}}catch(e){return {Q,r,m,marks,max,witness,memo:memo.size,error:String(e)}}return {Q,r,T,marks,hot:all.size,admissible:hits.size,witness:[...hits.values()].slice(0,8),memo:memo.size};}
+
+for(const T of [53,54])if(target(2310,8,221,T).hot!==0)throw Error("17-wheel upper");
+if(target(2310,8,221,52).hot!==0)throw Error("wrong row origin");
+const z=target(2310,19,221,52);
+if(z.hot!==8||z.witness.length!==8)throw Error("eight candidates");
+for(const w of z.witness){const A=[0];for(const a of w.g)A.push(A.at(-1)+2*(1+Number(a)));
+ const guards=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53].filter(p=>new Set(A.map(x=>x%p)).size===p);
+ if(guards.join(",")!=="19")throw Error("indispensable prime");
+}
+```
