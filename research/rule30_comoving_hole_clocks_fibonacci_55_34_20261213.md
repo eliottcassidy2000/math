@@ -1,10 +1,10 @@
-# Rule 30 in the hole frame: Fibonacci cycles and a local doubling veto
+# Rule 120 (reset Rule 30) in the moving frame: Fibonacci cycles and a local doubling veto
 
-**Proved:** in a length-n right-anchored Rule 30 hole strip, the numbers of 1-, 2-, and 4-cycles are respectively 2F_(n+1), F_(n−2), F_(n−3) for n≥4 (F_0=0,F_1=1). All periods are powers of two. Once a suffix already has even period, no three successive additions on the left can all double that period.
+**Proved:** in a length-n right-anchored Rule 120 strip, the numbers of 1-, 2-, and 4-cycles are respectively 2F_(n+1), F_(n−2), F_(n−3) for n≥4 (F_0=0,F_1=1). All periods are powers of two. Once a suffix already has even period, no three successive additions on the left can all double that period.
 
 This follows the [half-scale staircase and hole rule](https://github.com/eliottcassidy2000/math/commit/52c542c4cd81992d99bd1b76779f1916957cde93) and the [unit-wall figurate dictionary](https://github.com/eliottcassidy2000/abstract-structures/blob/994138a57d1f9b9c778438110466c85a7da3b123/abstract-concepts/triangular-seed-curried-fold-and-gilbreath-unit-wall.md).
 
-Set h_i=1 XOR a_i in the usual Rule 30 convention a_i'=a_(i−1) XOR (a_i OR a_(i+1)). In a frame moving right one site per step, the update for holes is
+Set h_i=1 XOR a_i in the usual Rule 30 convention a_i'=a_(i−1) XOR (a_i OR a_(i+1)). The raw output is a'_i=h_(i−1) XOR (h_i h_(i+1)), i.e. Rule 120 applied to h. Ordinary Rule 30 sends background 1 to background 0, so one must not iterate this expression as the ordinary Rule 30 defect evolution. We study Rule 120 on defect bits, equivalently Rule 30 followed each tick by a complement reset of physical bits so the next input has background 1. In a frame moving right one site per step, this reset update is
 ```
 x_i'=x_i XOR (x_(i+1) x_(i+2)),  0≤i<n,
 x_n=x_(n+1)=0.
@@ -21,6 +21,6 @@ At width 12 this yields **55 + 34 = 89** short nontrivial cycles. More generally
 
 Suppose a suffix has period A and the next two cells to its left each double, giving periods 2A and 4A. The first new bit has exactly A ones in 2A times, because it complements under shift A. The second new bit complements under shift 2A, while the first is unchanged by that shift. Therefore in 4A times their product has exactly A ones: every first-bit 1 appears in exactly one of the two complementary pairs on the second bit. A third addition can double iff A is odd, i.e. iff A=1. This is a local gate on period multiplication, stronger than the crude bound by iterated factor two. It does not give a closed formula for maximum periods or count longer cycles.
 
-The contrast with the Gilbreath wall is exact. Both are driven one-register stacks. The unsigned fold loses information and a unit wall eventually enforces a binary Pascal clock. The Rule 30 hole update is a permutation in the marked frame, so the new bit cannot lose its initial choice and can extend its suffix period. A single hole is a fixed point in this frame, rather than a Pascal cone. One first needs an adjacent pair for interacting holes.
+The contrast with the Gilbreath wall is exact. Both are driven one-register stacks. The unsigned fold loses information and a unit wall eventually enforces a binary Pascal clock. The reset Rule 30 (Rule 120) update is a permutation in the marked frame, so the new bit cannot lose its initial choice and can extend its suffix period. A single hole is a fixed point in this frame, rather than a Pascal cone. One first needs an adjacent pair for interacting holes.
 
 **Replay:** exhaustively checked all strip states through width 22 for the three short-period formulas via cycle decomposition. The independent maximum periods at widths 18 through 22 were 1024,1024,2048,2048,4096; no asymptotic rate is inferred from them.
