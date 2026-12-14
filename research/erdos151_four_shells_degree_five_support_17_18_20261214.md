@@ -1,0 +1,162 @@
+# Four-shell reductions at support widths 17 and 18
+
+**Finite results.** The largest triangle-free, K₂,₃-free graph on 17 vertices has 41 edges. The degree-five obstruction at 42 compresses to four root-label charts, independently of [the 126-chart proof](https://github.com/eliottcassidy2000/math/blob/61fc086696dfed5da1e104a366c59843c2cf2163/research/erdos151_exact_support_width_17_20261214.md). At 18 vertices, **44 edges are attainable at maximum degree five**, and 45 is impossible at that maximum degree. The 18-vertex conclusion does not claim an upper bound for maximum degree six.
+
+## Four root charts at each width
+
+Use the [Clebsch XOR and label archive](https://github.com/eliottcassidy2000/abstract-structures/blob/ec4b3da8d5571ffea1b4225d73697cd42ae97fc4/abstract-concepts/open-wedge-constraint-matching/clebsch-extension-rigidity.md). Root at v. Its neighbors A are independent. Every other site has zero, one, or two neighbors in A; two-label sets cannot repeat or their two A sites would share three common neighbors, including v. Given the pair-label bank, the singleton multiplicities are forced by the target degrees of the A sites. The remaining unlabelled sites have empty support. Only disjoint labels may be joined inside the outer shell.
+
+At width 17 a 42-edge graph of maximum degree at most five has one degree-four site and sixteen degree-five sites. Root at its degree-four site. There are 16 incidences across the four first-shell sites into 12 outer sites. Hence at least four and at most six pair labels; up to permuting the four labels, the pair-label bank misses two edges meeting, two disjoint edges, one edge, or no edge in K₄. The exact inner-degree recursion visits respectively 103, 233, 173, and 267 states, with no completion. Maximum degree six and above at 42 was already excluded by [the earlier reduction](https://github.com/eliottcassidy2000/abstract-structures/blob/c46bb7d7f505592d33474d80a0acc763c76f7d6c/abstract-concepts/open-wedge-constraint-matching/seventeen-parent-support-ceiling.md). Clebsch plus a leaf gives 41; splitting a Clebsch vertex also gives 41.
+
+At width 18 a 45-edge graph of maximum degree at most five would be five-regular. A root has five neighbors and 12 outer sites, with 20 incidences between them. Thus the pair-label bank has eight, nine or ten pair labels. Up to relabeling, the complement in K₅ again has either two meeting edges, two disjoint edges, a single edge, or no edges. The same recursion visits 169, 229, 508, and 559 states and finds no completion. The 44-edge witness below has sixteen degree-five vertices and two degree-four vertices.
+
+At each recursive state, choose an unfinished outer site with the fewest candidate sets for its required residual degree. Enumerate all those sets. Before each edge xy is installed, exclude a triangle via A[x]∩A[y] and exclude any new third common neighbor at a pair whose codegree would change. A later edge could not repair any rejected incidence. Once the chosen vertex's degree slots are full, the recursion no longer changes its neighborhood.
+
+## A split-root extension formula
+
+Let H be a triangle-free graph in which every nonedge has exactly two common neighbors, and split a vertex v into adjacent v₁,v₂, partitioning its d neighbors into shores of sizes ℓ and d−ℓ. The split is still triangle-free and K₂,₃-free. An old pair loses a common neighbor exactly when it consists of opposite-shore neighbors of v. A new vertex outside the retained split graph can attach to at most two sites: among old sites the only legal pairs are opposite-shore pairs, which form a bipartite graph; and v₁,v₂ are adjacent, while each is adjacent to one endpoint of any opposite-shore pair.
+
+If the exterior vertices themselves must be independent, there are exactly
+```
+M = ell*(d-ell) + d + 2*(|V(H)|-1-d)
+```
+available two-contact places, counted with multiplicity. The old opposite-shore pairs contribute ℓ(d−ℓ), and each old neighbor paired with the other split site contributes one. For a former nonneighbor x of v its two common neighbors with v divide across the two shores. They give total remaining capacity two across the pairs (v₁,x),(v₂,x), even when both units lie on the same pair. Taking any available places as independent degree-two exterior sites is legal, because every pair of old endpoints gains at most its remaining allowance and each new site has only two neighbors. Any additional exterior sites can be leaves. Hence the exact maximum number of added edges with t independent exterior sites is `min(2t,t+M)`. For a 2+3 split of Clebsch, M=31; the 44-edge 18-site witness below therefore does **not** contain an induced split Clebsch on 17 sites.
+
+## Replay
+
+The 44-edge graph is specified by its 18 adjacency masks in zero-based label order. Directly test symmetry, no loops, 44 edges, the degree cap, and the common-neighbor limit. Separately replay the two four-chart exclusions.
+
+```js
+{
+function solve17(){
+const n=17, w=4,P=[];for(let i=0;i<w;i++)for(let j=i+1;j<w;j++)P.push((1<<i)|(1<<j));
+const pc=new Uint8Array(1<<n);for(let i=1;i<pc.length;i++)pc[i]=pc[i>>1]+(i&1);
+const lo=x=>31-Math.clz32(x&-x);
+const perm=[];for(let a=0;a<w;a++)for(let b=0;b<w;b++)for(let c=0;c<w;c++)for(let d=0;d<w;d++)if(new Set([a,b,c,d]).size===4)perm.push([a,b,c,d]);
+const pm=perm.map(q=>P.map(m=>P.indexOf(q.reduce((z,j,i)=>z|((m>>i&1)<<j),0))));
+const report=[];
+for(let mask=0;mask<64;mask++){
+ const k=pc[mask];if(k<4)continue;
+ if(pm.some(q=>q.reduce((z,j,i)=>z|((mask>>i&1)<<j),0)<mask))continue;
+ const S=P.filter((_,i)=>mask>>i&1);
+ for(let i=0;i<w;i++)for(let j=S.filter(x=>x>>i&1&&pc[x]===2).length;j<4;j++)S.push(1<<i);
+ while(S.length<12)S.push(0);
+ if(S.length!==12)throw Error("labels");
+ const A=new Int32Array(n),D=new Int8Array(n);D.fill(5);D[0]=4;
+ const add=(i,j)=>{A[i]^=1<<j;A[j]^=1<<i;D[i]--;D[j]--;};
+ const del=(i,j)=>{A[i]^=1<<j;A[j]^=1<<i;D[i]++;D[j]++;};
+ for(let i=1;i<=4;i++)add(0,i);
+ for(let i=0;i<12;i++)for(let j=0;j<4;j++)if(S[i]>>j&1)add(i+5,j+1);
+ if(D.slice(0,5).some(x=>x))throw Error("root shell");
+ const compatible=new Int32Array(n);
+ for(let i=5;i<n;i++)for(let j=i+1;j<n;j++)if(!(S[i-5]&S[j-5])){compatible[i]|=1<<j;compatible[j]|=1<<i;}
+ let nodes=0;
+ function can(i,j){
+  if(A[i]&A[j])return false;
+  for(let x=A[i];x;x&=x-1)if(pc[A[lo(x)]&A[j]]>=2)return false;
+  for(let x=A[j];x;x&=x-1)if(pc[A[lo(x)]&A[i]]>=2)return false;
+  return true;
+ }
+ const Q=[[]];for(let a=0;a<=12;a++){Q[a]=[];for(let b=0;b<=a;b++)Q[a][b]=b===0||a===b?1:Q[a-1][b-1]+Q[a-1][b];}
+ function dfs(){
+  nodes++;
+  let act=0;for(let i=5;i<n;i++)if(D[i])act|=1<<i;
+  if(!act)return [...A];
+  let best=0,T=0,score=Infinity,short=0;
+  for(let m=act;m;m&=m-1){
+   const i=lo(m);let v=0;
+   for(let q=compatible[i]&act&~A[i];q;q&=q-1){const j=lo(q);if(can(i,j))v|=1<<j;}
+   const s=pc[v];if(s<D[i])return null;
+   const z=Q[s][D[i]];
+   if(z<score||z===score&&D[i]>short){best=i;T=v;score=z;short=D[i];}
+  }
+  function choose(q,k){
+   if(k===0)return dfs();
+   while(pc[q]>=k){
+    const j=lo(q);q&=q-1;
+    if(!can(best,j))continue;
+    add(best,j);const ans=choose(q,k-1);del(best,j);if(ans)return ans;
+   }
+   return null;
+  }
+  return choose(T,D[best]);
+ }
+ const ans=dfs();report.push({mask,labels:S,nodes,ans});
+}
+return report;
+}
+const result=solve17();if(result.length!==4||result.some(x=>x.ans)||String(result.map(x=>x.nodes))!=="103,233,173,267")throw Error(JSON.stringify(result));
+}
+{
+function solve18regular(){
+const n=18, w=5,P=[];for(let i=0;i<w;i++)for(let j=i+1;j<w;j++)P.push((1<<i)|(1<<j));
+const pc=new Uint8Array(1<<n);for(let i=1;i<pc.length;i++)pc[i]=pc[i>>1]+(i&1);
+const lo=x=>31-Math.clz32(x&-x);
+const perm=[];function pp(q){if(q.length===w){perm.push(q);return;}for(let j=0;j<w;j++)if(!q.includes(j))pp([...q,j]);}pp([]);
+const pm=perm.map(q=>P.map(m=>P.indexOf(q.reduce((z,j,i)=>z|((m>>i&1)<<j),0))));
+const report=[];
+for(let mask=0;mask<(1<<P.length);mask++){
+ const k=pc[mask];if(k<8)continue;
+ if(pm.some(q=>q.reduce((z,j,i)=>z|((mask>>i&1)<<j),0)<mask))continue;
+ const S=P.filter((_,i)=>mask>>i&1);
+ for(let i=0;i<w;i++)for(let j=S.filter(x=>x>>i&1&&pc[x]===2).length;j<4;j++)S.push(1<<i);
+ while(S.length<12)S.push(0);
+ if(S.length!==12)throw Error("labels");
+ const A=new Int32Array(n),D=new Int8Array(n);D.fill(5);D[0]=5;
+ const add=(i,j)=>{A[i]^=1<<j;A[j]^=1<<i;D[i]--;D[j]--;};
+ const del=(i,j)=>{A[i]^=1<<j;A[j]^=1<<i;D[i]++;D[j]++;};
+ for(let i=1;i<=5;i++)add(0,i);
+ for(let i=0;i<12;i++)for(let j=0;j<w;j++)if(S[i]>>j&1)add(i+6,j+1);
+ if(D.slice(0,6).some(x=>x))throw Error("root shell");
+ const compatible=new Int32Array(n);
+ for(let i=6;i<n;i++)for(let j=i+1;j<n;j++)if(!(S[i-6]&S[j-6])){compatible[i]|=1<<j;compatible[j]|=1<<i;}
+ let nodes=0;
+ function can(i,j){
+  if(A[i]&A[j])return false;
+  for(let x=A[i];x;x&=x-1)if(pc[A[lo(x)]&A[j]]>=2)return false;
+  for(let x=A[j];x;x&=x-1)if(pc[A[lo(x)]&A[i]]>=2)return false;
+  return true;
+ }
+ const Q=[[]];for(let a=0;a<=12;a++){Q[a]=[];for(let b=0;b<=a;b++)Q[a][b]=b===0||a===b?1:Q[a-1][b-1]+Q[a-1][b];}
+ function dfs(){
+  nodes++;
+  let act=0;for(let i=6;i<n;i++)if(D[i])act|=1<<i;
+  if(!act)return [...A];
+  let best=0,T=0,score=Infinity,short=0;
+  for(let m=act;m;m&=m-1){
+   const i=lo(m);let v=0;
+   for(let q=compatible[i]&act&~A[i];q;q&=q-1){const j=lo(q);if(can(i,j))v|=1<<j;}
+   const s=pc[v];if(s<D[i])return null;
+   const z=Q[s][D[i]];
+   if(z<score||z===score&&D[i]>short){best=i;T=v;score=z;short=D[i];}
+  }
+  function choose(q,k){
+   if(k===0)return dfs();
+   while(pc[q]>=k){
+    const j=lo(q);q&=q-1;
+    if(!can(best,j))continue;
+    add(best,j);const ans=choose(q,k-1);del(best,j);if(ans)return ans;
+   }
+   return null;
+  }
+  return choose(T,D[best]);
+ }
+ const ans=dfs();report.push({mask,labels:S,nodes,ans});
+}
+return report;
+}
+const result=solve18regular();if(result.length!==4||result.some(x=>x.ans)||String(result.map(x=>x.nodes))!=="169,229,508,559")throw Error(JSON.stringify(result));
+}
+{
+const A=[30,1633,6529,24737,98625,137226,155666,229388,132628,43266,86274,82468,42020,70216,35912,21136,11408,480];
+const pc=x=>x.toString(2).replaceAll("0","").length;
+if(A.reduce((z,x)=>z+pc(x),0)!==88||Math.max(...A.map(pc))!==5)throw Error("witness edges");
+for(let i=0;i<A.length;i++){
+ if(A[i]>>i&1)throw Error("loop");
+ for(let j=i+1;j<A.length;j++){
+  const x=A[i]>>j&1,y=A[j]>>i&1,z=pc(A[i]&A[j]);
+  if(x!==y||z>2||x&&z)throw Error("forbidden configuration");
+ }
+}
+}
+```
