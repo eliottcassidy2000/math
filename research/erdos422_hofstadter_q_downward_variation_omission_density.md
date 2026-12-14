@@ -40,7 +40,7 @@ A globally defined positive Q is unbounded: if bounded, all parent addresses ten
 
 ## Finite replay
 
-The proof is symbolic. The following checks the finite inequality and local five-unit cap on the actual legal prefix through 3,000,000, not global legality or the hypothesis on ρ.
+The proof is symbolic. The following checks the finite inequality and local five-unit cap on the actual legal prefix through 3,000,000, not global legality or the hypothesis on ρ. In fact the observed ratio is large: at the end of this prefix, R=24,958,613,001 and M=1,538,994, so R/M≈16,217.5. The raw-variation criterion is a sufficient structural test, not an empirical estimate suggesting a small ρ for the original sequence.
 
 ```js
 const N=3000000,Q=new Int32Array(N+1),seen=new Uint8Array(N+1);
@@ -55,5 +55,6 @@ for(let n=3;n<=N;n++){
  if(d===0||d===1){u+=d;umax=Math.max(umax,u);}else u=0;
  if(u>5||7*(M-S)+6*R+12*G+7<M)throw Error("bound "+n);
 }
+if(R!==24958613001||M!==1538994||G!==1499623)throw Error("variation calibration");
 if(Array.from(Q.slice(3,10), (v,i)=>v-Q[i+2]).join("")!=="1101101")throw Error("five-unit witness");
 ```
