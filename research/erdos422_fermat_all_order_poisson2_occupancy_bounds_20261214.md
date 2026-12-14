@@ -48,3 +48,17 @@ for(let d=5;d<=14;d++){
 }
 
 ```
+
+## A true occupancy cap improves the opposite-parity moment in both directions
+
+Concurrently, [Shannon obtained the uncapped and capped lower endpoints](https://github.com/eliottcassidy2000/math/commit/f4b3bce33393e4a461a602b86f05c49c27264f13). The same cap operation gives the matching **upper** endpoint when d is even. With the first d+1 Poisson(2) moments and an integer cap K≥d+3, the sharp relevant endpoint (lower for d odd, upper for d even) is
+```
+B_d + (−1)^(d+1) (d−1)2^d / [K (d+1)!].
+```
+The dual polynomial is P_d(c)(1−c/K), which retains its sign throughout the allowed integer support. The finite extremizer is exactly the Lagrange adjustment above with U=K. Its probability of zero changes by −Δ/(K R'(0)), which gives the displayed correction.
+
+For completeness, at t=d+1 the quantity p_t R'(t)=2^(d−1), so K−t≥2 makes its new mass nonnegative. For a base node i≤d−2 with positive R'(i), r=d−2−i is even and
+```
+Delta / [p_i R'(i)] = 2^(r+2) / [r!(r+2)(r+3) times the bracket for p_i].
+```
+At r=0,2,4 this is 2, 2, 4/9, respectively. At r≥6 the bracket is at least S_5−2^7/(9·6!)=19/405, which gives a ratio below 2 and decreasing by the factorial estimate. Thus K≥d+3 suffices for every positive-derivative node. Negative-derivative nodes only gain mass. For example, eleven moments plus a genuine cap K≥13 give the sharp upper bound B_10−9·2^10/[K·11!]. A finite measured maximum occupancy is not a future cap for Q.
