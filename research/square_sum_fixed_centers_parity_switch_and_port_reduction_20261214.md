@@ -51,3 +51,13 @@ if(count!==306)throw Error(count);
 ## Immediate upper bounds from a four-residue table
 
 For C≡0,2,3,5 mod 8 there is a port-only bank of density 3/4 modulo 16. The allowed root-square residues are respectively {1,4,9}, {0,1,9}, {0,1,4}, {0,1,4}. Each listed residue has four root preimages mod 16, and checking its pair sums after subtraction of 2C excludes {0,1,4,9} mod 16. By the port reduction, every such fixed C with 2C nonsquare has upper coefficient at most 16/9, with the same stretched-exponential error. In particular it gives the upper bound for odd centers 3 and 5 without needing their leaf labels to fit any common modulo-16 palette. This last upper bound is not a sharpness claim for those centers.
+
+## The remaining port problem is a balanced-divisor question, at the missing scale
+
+For fixed nonsquare 2C set F(T)=T²−2C, an irreducible quadratic. For roots a,b between ηM and M, with fixed η>0, a conflicting port pair gives the factorization
+```
+(b²−2C) = (z−a)(z+a),   z²=a²+b²−2C.
+```
+The smaller divisor d=z−a is positive, of the parity of z+a, and lies between cη²M and M: use z+a≤(sqrt(2)+1)M and d²≤b²−2C. Conversely a divisor d whose paired divisor e=F(b)/d has e≡d mod 2 and (e−d)/2 is an admissible distinct root gives exactly one conflict. Thus a uniform o(M) estimate for these fixed-ratio divisor intervals would imply P_C(M)=M−o(M): at most o(M) upper-band roots are incident to a conflict, and the bottom ηM roots can be discarded before letting η→0. By the proved port reduction this would make the leading coefficient 1 for every fixed center with 2C nonsquare.
+
+The available [Ford–Qian Theorem 1](https://arxiv.org/pdf/1910.02832#page=2) stops at y≤x^(1−δ) for a divisor interval (y,2y]. The intervals needed here have y comparable to x=M, not below that range; their conjecture explicitly highlights the boundary case y=x/2. This is an exact transfer of a uniform balanced-divisor estimate, not an application of the subcritical theorem and not a coefficient-one claim for those fixed centers.
