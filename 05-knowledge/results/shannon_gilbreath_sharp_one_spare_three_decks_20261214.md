@@ -33,6 +33,24 @@ Moreover the orientation-adapted inward deletion *pinpoints* the first departure
 
 The one-spare threshold was also proved in parallel in the [seminar atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/fc0b7ac14c8ded00fbe9b15e3cc540269216e15a); the three-read reduction appeared independently in [this seminar proof](https://github.com/eliottcassidy2000/math/blob/d1c327d718a24b64a79285d2486c034f374dbcf1/research/gilbreath_one_spare_sharp_all_subset_winner_masks_20261214.md). The common-mask classification above extends both.
 
+
+## Euler's inverse coordinates have permutation-descent weights
+
+[Euler's integer inverse](https://github.com/eliottcassidy2000/abstract-structures/commit/0fbfa82b7f8df9249bb465e55f3c0341256fbf39) retains each row's minimum a_r and reconstructs upward by prefix or suffix summation. Here is a closed combinatorial interpretation of every coefficient. For a gap tape of length n and k prescribed strict rows followed by ties (or by exhaustion), let D_r be the number of permutations of r+1 letters with descent set exactly the right marks of the first r rows. Then the source span is exactly
+```
+sum_(r=0)^k binom(n,r+1) D_r a_r.
+```
+In particular the minimum uses all a_r=1. This makes the cost of a turn an ordinary descent-set enumeration.
+
+In the integration from a row of length N-1 to length N, at index i a right mark reads all lower indices j<i, and a left mark reads all j>=i, in addition to the row's constant term. Identify that lower index j with its original position after skipping i. A path to the constant at depth r therefore chooses an ordered list of r+1 distinct original positions: each next position is smaller than the last for R and larger for L. Conversely any such list is legal under the successive rank deletions. Choose the underlying r+1 positions and order them with that exact descent set. This yields the formula.
+
+There is also a pointwise refinement. Let D_(r,h) count those permutations whose first letter has rank h. The coefficient of a_r at original site i is
+```
+sum_(h=1)^(r+1) D_(r,h) binom(i-1,h-1) binom(n-i,r+1-h).
+```
+For five gaps, R,L has coefficient weights (5,10,20) and R,R has (5,10,10), recovering the two spans 35 and 25. For a pure direction word each D_r is 1; when the word alternates the D_r are the usual alternating-permutation counts. Pointwise coefficients and the full span are exact and require no prime-gap model.
+
+
 ## More general boundary read
 
 The mechanism is not large geometric growth. After fixing the preceding branch, a perturbation at the rightmost leaf of the cone enters along just one dependency path. It shifts the right parent by the full perturbation, and it cannot change the left parent's value. On the right-winning branch every derivative along that path is +1. The spare pool point supplies exactly that perturbation while preserving the number of input points. This is a local certificate that survives arbitrary depth; it does not produce any prescribed occupied slots in an actual block of consecutive primes.
