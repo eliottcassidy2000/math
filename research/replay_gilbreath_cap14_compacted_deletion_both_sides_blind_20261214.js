@@ -71,11 +71,21 @@ function exhaustive(E,N,F,stop){
  const T=[3,4,7,75,90,134,165,166];must(check(E,T));
  const c=new Set([16,39,51,55,64,72,80,99,103,106,113,114,115,116,117,118,119,120,121,122,123]),reads=x=>T.map((_,j)=>T.filter((_,i)=>i!==j).reduce((s,p)=>2*s+x[p],0));
  must(E.every(([x,y])=>reads(x).every(a=>reads(y).every(b=>c.has(a)!==c.has(b)))));
+ const cubic=[16,18,24,26,35,42,44,64,65,66,67,80,82,97,98,104], val=(a,ms)=>ms.reduce((z,i)=>z^Number((a&i)===i),0);
+ must(E.every(([x,y])=>reads(x).every(a=>reads(y).every(b=>val(a,cubic)!==val(b,cubic)))));
+ const quadratic=Array.from({length:128},(_,i)=>i).filter(i=>i.toString(2).replace(/0/g,'').length<=2), basis=new Map();
+ let inconsistent=false;
+ for(const[x,y]of E)for(const a of reads(x))for(const b of reads(y)){
+   let z=1n;quadratic.forEach((i,j)=>{if(((a&i)===i)!==((b&i)===i))z|=2n<<BigInt(j);});
+   while(z>1n){let i=z.toString(2).length-1;if(basis.has(i))z^=basis.get(i);else{basis.set(i,z);z=0n;break;}}
+   if(z===1n)inconsistent=true;
+ }
+ must(inconsistent);
 }
 {
  const {E,N}=data(57,10,44,1,true);must(E.length===12);
  exhaustive(E,N,[0,1,165,166],process.argv.includes('--full')?8:7);
- must(check(E,[0,1,7,91,98,153,164,165,166]));
+ must(check(E,[0,1,4,23,49,164,165,166]));
 }
 {
  const {E,N}=data(58,7,44,3,true);must(E.length===6);
