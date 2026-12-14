@@ -61,3 +61,11 @@ for(let n=2;n<=14;n+=2)for(let ra=0;ra<n;ra++)for(let rc=0;rc<n;rc++)if(gcd(gcd(
 if(count<400)throw Error("coverage");
 return count;
 ```
+
+## Optional extra iterated-log saving
+
+The [strengthened Jacobsthal conclusion](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Jacobsthal/Conclusions/IteratedLogBound.lean), with the interval quantifiers and bound defined in its [model](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Jacobsthal/Conclusions/IteratedLogModel.lean), divides the available interval length bound by (log log(3k))² when k is the number of bad primes. Since k²/(log log(3k))² is eventually increasing and here k≪log N/log log N, the same construction permits replacing every log N/log log N scale in the displayed guarantees by
+```
+log N / (log log N · log log log N)
+```
+for sufficiently large N. The nominal exponent 4 is unchanged. The Lean dependency was read; these square-sum deductions were not formalized in Lean.
