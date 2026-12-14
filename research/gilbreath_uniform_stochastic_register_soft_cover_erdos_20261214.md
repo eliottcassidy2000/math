@@ -4,7 +4,7 @@
 ```text
 D = O_q((1+log(1/ε)) ε^(−β(q)))   for some β(q)<1.
 ```
-At q=1/4 we can take β=50/53 ≈ 0.94340. No shared randomness is needed after choosing the finite bank. It can depend on the cut, and this does not construct a history-consistent online filter or approximate HMM for the generated process. It improves the exponent-1 upper bound at every full-support biased q; the [common-information lower bound](https://github.com/eliottcassidy2000/math/commit/33dd8733cf57bcc8e9de558085e97a7f566cfd4d) of about 0.610 at q=1/4 is not matched.
+At q=1/4 we can take β=50/53 ≈ 0.94340. No shared randomness is needed after choosing the finite bank. It can depend on the cut, and this does not construct a history-consistent online filter or approximate HMM for the generated process. Relative to the original exponent-1 upper bound this works for every full-support biased q. The concurrent [stratum-specific second-moment proof](https://github.com/eliottcassidy2000/math/commit/eac81d477a11c4d4fdc141dc0b0a010050239ae6) gives a stronger upper exponent 0.883770 at q=1/4. Here the additional reusable estimate is the uniform likelihood-truncation bound, with explicit separation between the Chernoff tail and codebook variance; the [common-information lower bound](https://github.com/eliottcassidy2000/math/commit/33dd8733cf57bcc8e9de558085e97a7f566cfd4d) of about 0.610 at q=1/4 is not matched.
 
 ## 1. The finite noisy-block bank: upgrade average error to maximum error
 
