@@ -125,3 +125,9 @@ if(Object.keys(mixed).length!==8||Object.values(mixed).some(([v])=>v!==1))throw 
 console.log({rows:rows.length,mixed});
 
 ```
+
+## Center-local strengthening
+
+It suffices to find a single degree-nine center v such that (i) every edge incident with v is in a triangle and (ii) every free edge from S=N(v) to V−N[v] has both endpoints of degree at most eight. Indeed (i) gives minimum degree one in the link, and (ii) is precisely where the ledger and core reductions use degree at most eight for a free-contact parent or an exceptional outsider. An inside edge of S is never free, since it forms a triangle with v. The wedge contradiction imposes no hypotheses on exterior degrees or exterior free-edge placement. In particular a maximum-degree vertex elsewhere may touch free edges entirely outside N[v]. The degree-nine graph need not satisfy the old global no-touch hypothesis. This still does not allow arbitrary markings on the selected cut.
+
+[Lagrange independently obtained the uncapped global no-touch case](https://github.com/eliottcassidy2000/math/blob/d2bbd1281966d90aa5500741943bee7bbd6497ce/research/erdos151_no_touch_degree_nine_no_budget_20261214.md) by the same six-cell wedge obstruction.
