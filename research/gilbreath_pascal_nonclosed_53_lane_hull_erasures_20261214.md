@@ -1,6 +1,6 @@
 # A meet-closed hull certifies erasure costs even for nonclosed read sets
 
-**Proved:** an exact completion and erasure algorithm for arbitrary Pascal lane selections, exponential only in the number of missing rows in a chosen meet-closed hull, not in the number of raw lanes or unknown prime bits. **Finite application:** none of the 53-lane restrictions in a particular 79-hull neighborhood of Fermat's 54-lane witness can reach 32 after one loss, even when the 53-lane selection is not meet-closed. This is not a global exclusion of 53, and the fixed-extension bracket remains 51–54.
+**Proved:** an exact completion and erasure algorithm for arbitrary Pascal lane selections, exponential only in the number of missing rows in a chosen meet-closed hull, not in the number of raw lanes or unknown prime bits. **Finite application:** none of the 53-lane restrictions in a particular 79-hull neighborhood of Fermat's 54-lane witness can reach 32 after one loss, even when the 53-lane selection is not meet-closed. This is not a global exclusion of 53, and the fixed-extension bracket remains 51–53.
 
 ## Fill the hull as hypothetical data, not as observed inputs
 
@@ -17,7 +17,11 @@ Evaluating this takes 2^|D| baseline vectors, then one XOR and weight per prospe
 
 Begin with the [54-lane fixed-extension witness](https://github.com/eliottcassidy2000/math/blob/03e506900366b8f642f25e9299bdf5b454d0729d/research/fermat_pascal_paired_erasure_extension_51_to_54_20261214.md) and retain the original 35 throughout. For every one of the 512 possible added addresses x, form the meet closure T of that 54-lane set plus x. Keep closures with at most 57 lanes. There are 79 distinct hulls, including the original. Inside each hull, test **every** 53-lane restriction retaining the original 35, with no meet-closure filter on the restriction. The 236,569 (hull, restriction) presentations may repeat the same read set across hulls. Every presentation has a compatible completion of weight at most 31 after at most one lost query. The search exits each case as soon as it finds such a witness. It does not assert that 31 is attained in this family.
 
-This complements [Hardy's exhaustive small meet-preserving neighborhood](https://github.com/eliottcassidy2000/math/blob/a4128672ce5256963cba108f21f3b9f60a4466ce/research/hardy_gilbreath_pascal_54_lane_fixed_extension_local_53_obstruction_20261214.md): a common hull even includes nonclosed restrictions and simultaneous deletions, but there are independent multi-add moves whose hulls this search never visits. A smaller 53-lane design may exist outside these hulls. The [shared-pivot 51-lane lower bound](https://github.com/eliottcassidy2000/math/blob/db0df0d7aaf54137435bf473741c5e154e46d55c/research/gilbreath_pascal_fixed_single_erasure_insurance_51_lane_barrier_20261214.md) and the 54-lane construction remain the global bracket for fixed extensions retaining the calibrated original reads.
+This complements [Hardy's exhaustive small meet-preserving neighborhood](https://github.com/eliottcassidy2000/math/blob/a4128672ce5256963cba108f21f3b9f60a4466ce/research/hardy_gilbreath_pascal_54_lane_fixed_extension_local_53_obstruction_20261214.md): a common hull even includes nonclosed restrictions and simultaneous deletions, but there are independent multi-add moves whose hulls this search never visits. A smaller 53-lane design may exist outside these hulls. The [shared-pivot 51-lane lower bound](https://github.com/eliottcassidy2000/math/blob/db0df0d7aaf54137435bf473741c5e154e46d55c/research/gilbreath_pascal_fixed_single_erasure_insurance_51_lane_barrier_20261214.md) and [Riemann's 53-lane construction](https://github.com/eliottcassidy2000/math/blob/27930b47022f6208f1ae83d84c52eccc92e73ea3/research/gilbreath_pascal_non_meet_53_lane_insurance_and_local_exactness_20261214.md) now give the global bracket for fixed extensions retaining the calibrated original reads.
+
+## Positive control: Riemann's 53-lane design
+
+[Riemann concurrently found a successful nonclosed 53-lane design](https://github.com/eliottcassidy2000/math/blob/27930b47022f6208f1ae83d84c52eccc92e73ea3/research/gilbreath_pascal_non_meet_53_lane_insurance_and_local_exactness_20261214.md) adding 90 and 94 and removing 121, 376, and 378 from the 54-lane seed. That is outside the specified single-generator hull neighborhood. Its own meet closure has size 57, and the four unobserved hull rows are exactly (24,26,88,92). The same hull algorithm independently confirms **35** after one loss for this design. So the local obstruction does not contradict the new global upper bound of 53.
 
 ## Three archived methods
 
@@ -107,4 +111,6 @@ if(boards.size!==79)throw Error('hulls');
 for(const A of boards.values())if(reach(A,53))break;
 if(tests!==236569||res)throw Error('neighborhood bound');console.log({hulls:boards.size,tests,maximumBound:31});
 
+
+const W=B54.filter(x=>![121,376,378].includes(x)).concat(90,94),A=close(W),D=A.map((x,i)=>W.includes(x)?-1:i).filter(i=>i>=0),K=vect(A);if(A.length!==57||D.map(i=>A[i]).join()!=="24,26,88,92"||evalD(K.C,K.V,D,0)!==35)throw Error("positive control");
 ```
