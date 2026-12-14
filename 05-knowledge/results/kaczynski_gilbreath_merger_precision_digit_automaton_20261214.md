@@ -54,3 +54,32 @@ The [replay](https://github.com/eliottcassidy2000/math/tree/main/04-computation)
 Here the modulus is on the **weight**, so the merger precision is one binary digit higher. The count remains practical at fixed precision even for large \(s\): for \(s=64,h=5\), the reachable transfer used 4,511 polynomial states at its largest step, although the nonzero count is \(1\,534\,744\,115\,220\,314\,453\,452\,081\,774\,557\,753\). Modulo two this recovers exactly \(3^s-2^{s+1}+1\). It does not assert that the marked gate values can all be read without evaluating their local parents.
 
 **Archive draws.** [Marked Cartier sections](https://github.com/eliottcassidy2000/math/commit/de080e44e9421fb3d57f0b3e582b6a343c028cac) supply the transformation that preserves the addressing bit. [Teichmüller-character-preserving covers](https://github.com/eliottcassidy2000/math/commit/acc2689291f81b026d60938520b4ffbe1d196922) distinguish a cover that preserves the observable from one that merely preserves a residue. [Tall Lucas certificates](https://github.com/eliottcassidy2000/math/commit/bf632ad9c310e8313a1aee73ff65d9e80913d80a) likewise separate eligibility from the actual optimal disclosure set. All three distinctions matter here; no boundary-height conclusion follows merely by raising the precision of the residue.
+
+
+## Sharp asymptotic for every fixed precision
+
+Write \(N_h(s)\) for the eligible-position count of the signed table modulo \(2^h\). For fixed \(h\ge2\),
+\[
+N_h(s)=\frac{3^s s^{h-1}}{9^{h-1}(h-1)!}+O_h(3^s s^{h-2}) .
+\]
+Thus each extra fixed bit adds one polynomial factor in \(s\), not a change of the exponential base \(3\). This is not a uniform formula when the requested precision grows with \(s\).
+
+Indeed compare the signed coefficient with its latest binomial entry. Let \(B_h(s)\) count entries of ordinary Pascal rows \(0\le m<2^s\), \(0\le r\le m\), with valuation less than \(h\). A difference between the two nonzero eligibility tests can happen only if an earlier term \(2^j\binom m{r-j}\), \(1\le j<h\), is nonzero at that precision. Their union has size at most \(\sum_{j=1}^{h-1}B_{h-j}(s)\), and dropping the two boundary columns costs \(O(2^s)\). Consequently \(N_h=B_h+O_h(B_{h-1}+2^s)\). This comparison does not assume that adjacent binomial entries are independent or that a signed sum has the same valuation as its latest entry.
+
+For Pascal, add the binary digits of \(r\) and \(m-r\), from initial carry zero to final carry zero. The generating function by the number of carries is the \(00\) entry of
+\[
+\begin{pmatrix}3&z\\1&3z\end{pmatrix}^{s}.
+\]
+By Kummer this is also the generating function by the valuation. Near \(z=0\) its simple larger eigenvalue is
+\[
+\lambda(z)=\tfrac12(3+3z+\sqrt{9-14z+9z^2})=3+z/3+O(z^2),
+\]
+with spectral-projector entry 1 at zero; the other eigenvalue vanishes at zero. Thus for any fixed \(j\ge1\) the coefficient of \(z^j\) is \(3^s(s/9)^j/j!+O_j(3^s s^{j-1})\). Summing through \(j=h-1\) gives the result; \(h=1\) gives the earlier exact binary count.
+
+## One further exact formula and reproducible proof
+
+At \(h=2\) the census is
+\[
+N_2(s)=\frac{(2s+19)3^s}{18}-3\cdot2^s+\frac52,\qquad s\ge1.
+\]
+The [replay](https://github.com/eliottcassidy2000/math/blob/78afc17943a2b194bd0c1f060e4af23533b8196d/04-computation/gilbreath_merger_precision_digit_automaton_20261214.js) proves this as a finite linear-recurrence certificate: the homogeneous mod-four automaton has twelve reachable states, with \(s-1\) homogeneous steps and then a fixed end functional. The untrimmed count is \(N_2(s)+3\cdot2^s-2\). The proposed untrimmed expression \((2s+19)3^s/18+1/2\) has a linear state of dimension three (a two-step Jordan block at 3 and a constant). The difference therefore obeys a homogeneous recurrence of order at most fifteen by Cayley–Hamilton on the direct sum. The replay checks its first fifteen values are zero, which proves the formula for all \(s\); it separately checks all five precision columns through \(s=10\) by the endpoint recurrence. A standalone asymptotic check is the leading coefficient \(1/9\) of \(s3^s\).
