@@ -46,3 +46,7 @@ console.log(checks,strong);
 ```
 
 This analysis uses full wild Galois modules, not counts over shallow query fields, and gives no height bound.
+
+## Restricted wild action and concurrent results
+
+[Parallel unmarked result over ramified bases](https://github.com/eliottcassidy2000/math/commit/c3e837410a7782442a6aac8e18289c64a76fab9c) gives the r=0 cyclic subgroup. [The exact wild inertia kernel](https://github.com/eliottcassidy2000/math/commit/481975c026a2f2cb0acf4b40bd54b5866a958c7e) gives a further distinct loss. For wild inertia alone, run the same marked orbit in M_n modulo its unramified Kummer kernel: the intertwining equations use only the chosen Galois subgroup, and valuation remains exact modulo 2^n since an unramified root cannot change the value group. Thus e in the minimal-mark rule is the order exponent of the image of u_n in that quotient. Over Q_2 this drops the unconditional ceiling on the 5-coordinate from n to n−1, regardless of the mark; no root label recovers the missing unramified bit. This is separate from the [partial tame mark](https://github.com/eliottcassidy2000/math/commit/e5bea4577c7a728607ef1cdecd216cc205f0936c) that buys a longer period on the thickness candidates.
