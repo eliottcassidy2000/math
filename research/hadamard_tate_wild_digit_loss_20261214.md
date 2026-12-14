@@ -1,0 +1,11 @@
+# A wild register completes the unmarked tame Tate data
+
+Start with the [unmarked tame classification](https://github.com/eliottcassidy2000/math/commit/f62c551c128bcfbc70692235769b10541d7b0b8a) and keep the *full base Galois module* at level p^j, not just its points over shallow extensions. Keep its cyclotomic subgroup and fixed Weil-pairing target, but not pointwise labels. Assume p is odd. Write q=p^m ω(1+p)^c, with c in Z_p. These are the two p-primary Kummer coordinates (m,c); ω has a unique p^j-th root among the Teichmüller units.
+
+At level p^j, determinant-one upper triangular transport gives the exact orbit (m,c) -> (a²m,a²c) modulo p^j, with a a unit modulo p^j. This uses precisely the same Kummer/coboundary calculation as the [finite tame rule](https://github.com/eliottcassidy2000/math/commit/3e370b8beaefa74bcb2357021bb54444c4575f36).
+
+Let v=v_p(m). If j>v, the ideal of the first coordinate identifies v. The tame comparison already identifies m up to multiplication by p^(2k), so agreement at this wild level forces k=0. At that point the admissible squares are exactly 1+p^(j−v)Z_p modulo p^j: the necessity is the first-coordinate equality and the sufficiency follows because squaring is an automorphism of 1+pZ_p. Consequently, with b=v_p(c) (b=∞ for c=0), the wild indistinguishability class of the principal coordinate is exactly
+    c + p^min(j, j−v+b) Z_p.
+Every residue in this coset is attained by a genuine split Tate parameter with the same m and ω. This is a sharp result, not merely a guaranteed precision bound. In particular the principal-unit digit loss is exactly max(0,v−b) when c is nonzero, capped by j. If c=0 the observed class is just zero mod p^j.
+
+One adaptive choice, j=v+r for any r≥1, therefore recovers m and at least r principal-unit digits without pointwise labels. Alternatively one can start from j=1 and raise j until the valuation coordinate is nonzero modulo p^j; that stopping index is v+1. All wild levels together with the unmarked tame data determine q exactly. This is an identifiability statement assuming the tame system already supplied the thickness class, not a finite method to infer that class from unbounded candidate heights, nor a global height theorem. The bounded-ramification counterexamples do not provide these full wild modules.
