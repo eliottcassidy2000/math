@@ -7,7 +7,7 @@ On labels 0,...,5 use the permutations as lists of destinations:
 P = (5,2,0,4,1,3)
 Q = (3,0,4,1,5,2)
 ```
-P is the spanning directed cycle (0,5,3,4,1,2); Q is the union of (0,3,1) and (2,4,5). Their joint support has no loops or antiparallel pair and extends to a tournament orientation. Use the weighted adjacency (C−1)P+Q, or its transpose if rows are starts and columns are ends of closing paths. Marginals are C. If Q crosses a cut, P also crosses and the outward mass is at least C. If Q does not cross, that cut separates its two triangles; P crosses twice, giving 2(C−1)≥C. Inbound mass is identical by balance.
+P is the spanning directed cycle (0,5,3,4,1,2); Q is the union of (0,3,1) and (2,4,5). Their joint support has no loops or antiparallel pair and extends to a tournament orientation. Use the weighted adjacency (C−1)P+Q, or its transpose if rows are starts and columns are ends of closing paths. Marginals are C. If Q crosses a cut, P also crosses and the outward mass is at least C. If Q does not cross, that cut separates its two triangles; P crosses three times in each direction, giving 3(C−1)≥C. Inbound mass is identical by balance.
 
 Nevertheless any permutation packet supported by this matrix must be P or Q. View the support as a degree-two bipartite graph between its six row and six column names. Its alternating components are the cycles of P^{-1}Q, and here there is only one: (0,5,1,2,3,4). There are exactly two perfect matchings, obtained by choosing one of the two alternating colors. Every decomposition into permutation packets therefore uses Q once (its edges must be accounted for), and Q is not a Hamilton cycle. This works even if repeated Hamilton packets were allowed, which is weaker than counting distinct physical Hamilton cycles.
 
