@@ -21,7 +21,7 @@ At s=2^r all submasks of the lower r bits are allowed, and the only other candid
 ```
 K(n,2^r) = 2^popcount(n mod 2^r) + bit_r(n+2^r).
 ```
-Changing n by 2^r preserves the first term and flips the second. Therefore this read is genuinely of least period 2^(r+1) when q∈(0,1) minus 1/2. If q=1/4, e.g., the two masses at paired phases with n mod 2^r=0 are 2^(-(s+1))/4 and 3·2^(-(s+1))/8 when p=1/2. For arbitrary forecast length k, the whole conditional law has period dividing the least power of two ≥k because all masks use s<k; the largest dyadic lag below k proves equality. When p=q=1/2 the one-site oscillations disappear, but this argument makes no finite-HMM claim for that special case.
+Changing n by 2^r preserves the first term and flips the second. Therefore this read is genuinely of least period 2^(r+1) when q∈(0,1) minus 1/2. If q=1/4, e.g., the two masses at paired phases with n mod 2^r=0 are 2^(-(s+1))/4 and 3·2^(-(s+1))/8 when p=1/2. For arbitrary forecast length k, the whole conditional law has period dividing the least power of two ≥k because all masks use s<k; the largest dyadic lag below k proves equality. When p=q=1/2 the exact two-state model below applies.
 
 ## No fixed hidden-state dimension
 
@@ -44,3 +44,9 @@ For p=1/2, the parity observations are exactly iid fair even without conditionin
 ## Replay
 
 The companion JS exhausts all cap-two suffixes of widths up to eight, with zero prefixes up to twenty, checking both marked reads against the literal integer difference triangle. It also checks hundreds of dyadic phase pairs with BigInt masks.
+
+## The exact two-state exception
+
+With all three input letters of positive probability, a finite-state hidden Markov model exists **if and only if** p=q=1/2. If p is biased, use the odd-event formula in the recurrence argument; if p is fair but q biased, use the height-two read. In the remaining case let J be the first odd input. The output lies in {0,2} strictly before J, is 1 at J, and lies in {0,1} forever after. Given J, the divided input bits before J and the fresh parity bits after J are independent fair bits. The output transforms each group by a unitriangular Pascal map with one new bit at each step (parity at J is fixed to 1). Therefore use two states: before J, emit 0 or 2 with probability 1/4 each and stay, or emit 1 with probability 1/2 and switch; after the switch emit 0 or 1 fairly forever. One state cannot suffice: 2 may occur before 1 but not after the first 1.
+
+[Rule 30 counterpart: exact support and entropy](https://github.com/eliottcassidy2000/math/commit/e4dd79fd0c0ab33212a357305e0906c6648b541f). [Runnable integer replay](https://github.com/eliottcassidy2000/math/commit/ffd5a56cdba5cfc5ddbbc1cff8e432c6210011b7), 206,640 exact marked reads and 465 opposite phase pairs.
