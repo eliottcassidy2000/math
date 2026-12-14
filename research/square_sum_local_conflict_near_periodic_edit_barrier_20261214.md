@@ -26,3 +26,8 @@ If a periodic candidate exceeds the certified optimum at center 23 or 287, [the 
 15643, 3812779, 345733, 3828422
 17483, 6946019, 493133, 6963502
 ```
+
+
+## Refinement: a polylogarithmic edit barrier
+
+The unrestricted [divisor-cluster argument](https://github.com/eliottcassidy2000/math/blob/55dde405207c5766612b3102fc3d6c4cde1252a0/research/square_sum_fixed_center_polylog_conflict_matching_20261214.md) sharpens the same **prescribed-pair** conclusion to Ω(X/(log X)^3). First keep one edge per b, retaining Ω(T/log T) edges. At a shared a, the factors z−b in the displayed factorization lie in a fixed-ratio interval [cT,CT]: b and z are O(T), and the chosen positive separation between the a and b ranges gives z−b≫T. Thus the degree is O(Δ(a²−D)), with the Hooley divisor-cluster function Δ. The [Nair–Tenenbaum moment](https://tenenb.perso.math.cnrs.fr/PPP/ShortSums.pdf#page=7) used in the unrestricted argument is taken over the full macroscopic a range, so imposing its residue class only decreases the sum. The polynomial a²−D is irreducible (D has an odd prime valuation) and has no fixed prime divisor. With t=21/10, Hölder on the number of represented a's bounds it below by Ω(T/(log T)^((2^t−1)/(t−1)+o(1))). The exponent is under 3. Choose one edge per represented a; the b's were already disjoint. This rules out even o(X/(log X)^3) repairs of a fixed periodic candidate above its periodic optimum.
