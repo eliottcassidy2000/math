@@ -24,7 +24,7 @@ For each active coordinate, an F₄ generator of the frequency kernel is (ω,ω�
 w0(m) = (n/2) [1−(−1/3)^m]        multiplicity C(k,m) 3^m
 w2(m) = (n/2) [1+(−1/3)^m/3]      multiplicity 3 C(k,m) 3^m .
 ```
-Add multiplicities if the weights coincide. The minimum nonzero weight is 4n/9: m=1 with two part constants suffices, and m=2 with no constants ties if available. The exact regular parity-repair guarantee is largest among these weights at the smallest mark: the part of the gain depending on the marked fraction decreases above 1/3. In particular the guaranteed additional count is at least the ceiling of (2/25)e(n−3)/(n−9/5). This does not replace the [stronger special-purpose progression-cube batch](https://github.com/eliottcassidy2000/math/blob/098a5db06a0baa2e8a1808f33fbb0dfc9b918162/research/erdos600_progression_cube_constant_fraction_tripartite_lift_20261214.md).
+Add multiplicities if the weights coincide. The minimum nonzero weight is 4n/9: m=1 with two part constants suffices, and m=2 with no constants ties if available. The exact regular parity-repair guarantee is largest among these weights at the smallest mark: the finite gain factor decreases throughout the relevant range 4/9≤marked fraction<1/2. For β in that range its logarithmic derivative is 1/β−2/(1−2β)+1/(1−β)+1/(1−β−1/n), which is negative for n≥9. In particular the guaranteed additional count is at least the ceiling of (2/25)e(n−3)/(n−9/5). This does not replace the [stronger special-purpose progression-cube batch](https://github.com/eliottcassidy2000/math/blob/098a5db06a0baa2e8a1808f33fbb0dfc9b918162/research/erdos600_progression_cube_constant_fraction_tripartite_lift_20261214.md).
 
 ## Norm lift: no nonconstant character survives
 
