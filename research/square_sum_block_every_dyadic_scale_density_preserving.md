@@ -59,3 +59,7 @@ for(let X=256;X<=65536;X*=2){
 for(let i=0;i<old.length;i++)for(let j=0;j<=i;j++)if(con(old[i],old[j]))throw Error([old[i],old[j]]);
 if(reports.length!==9)throw Error(reports);
 ```
+
+## Consequence of the density-one theorem
+
+The [sharp nonsquare-center theorem](https://github.com/eliottcassidy2000/math/blob/8ae8167166ef4a4171f7dc13e327c6394b207211/research/square_sum_fixed_nonsquare_centers_sharp_coefficient_one_20261214.md) gives natural density 1 for a single independent bank. Applying the insertion above shows that natural density 1 and an Ω(X^(1/3)) run at **every** sufficiently large dyadic scale can be achieved together, for every fixed positive center with 2C nonsquare. This strengthens the density corollary but does not change the edit estimate or imply a rate for the original density-one theorem.
