@@ -48,7 +48,7 @@ Define the homomorphism u=pi_K* pi_H^* between the Jacobians (pull back from C/H
 ```
 |H| |K| times squared projection = 2·12·5/8 = 15.
 ```
-For elliptic curves the adjoint for the canonical polarizations is the dual isogeny; therefore u is an isogeny of degree 15, not merely an equality of finite-field traces. If K instead fixes one of the three letters outside {a,b}, the two invariant lines are perpendicular and the same induced correspondence is zero. Thus the marking is essential even though the elliptic trace itself is unchanged. These statements concern this explicit correspondence; no uniqueness of an isogeny is being claimed.
+For elliptic curves the adjoint for the canonical polarizations is the dual isogeny; therefore u is an isogeny of degree 15, not merely an equality of finite-field traces. If K instead fixes one of the three letters outside {a,b}, the two invariant lines are perpendicular and the same induced correspondence is zero. Thus the marking is essential even though the elliptic trace itself is unchanged. This is also the minimum geometric isogeny degree: neither j is an algebraic integer, so the curves have no complex multiplication. Their geometric Hom group is free of rank one. A multiple n of a generator has degree n^2 times the generator degree. Since 15 is squarefree, the displayed map generates the Hom group up to sign. Its kernel is cyclic, because its order is squarefree.
 
 ## 3. The branch corrections
 
