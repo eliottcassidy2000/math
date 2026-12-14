@@ -86,3 +86,19 @@ h= u if r=0, v if r=1.
 In particular h=u+r(u+v) over F₂. If r=0, x_1=x_2 and the term −x_1−3x_2 is zero mod 4; if r=1 its high bit is x_1. This is why the linear carry must be included alongside the Q edges.
 
 There are exactly **two adaptive XOR reads** for the whole output: read r, then the chosen u or v. One cannot distinguish the four possible residue outputs because r,u,v are independent. There are exactly **three nonadaptive XOR reads**: read r,u,v. For necessity, every translation in the kernel of a fixed read bank must preserve the output for all inputs. It must preserve r, then preserve u on the r=0 half and v on the r=1 half. Since these are linear forms, that forces the translation into the common kernel of the three independent forms. This exhibits all four costs on one physical source class: adaptive/fixed individually named signs = 4/5; adaptive/fixed XORs of signs = 2/3. Actual prime signs need not realize every bit triple; no lower bound against clocks or arithmetic side information is asserted.
+
+## General joint parity-probe rule: pin the low bits for free in the lower bound
+
+Let the requested output be (Lx,q(x)), where L is a linear map of rank s and q is a binary quadratic, and probes can read arbitrary linear forms of x. The exact adaptive depth is
+```
+s + max over c in im L of D_parity(q restricted to {Lx=c}).
+```
+The upper bound first reads a basis of L. For the lower bound take any decision tree and restrict to a fixed fiber. On every original leaf the span of all queried forms contains the rows of L: otherwise an indistinguishable translation would change the low output. Inside the fiber at least s of those queries become dependent on earlier answers and can be pruned. Thus the restricted tree loses at least s levels along every path. This proves necessity even if the original optimal tree does not start by asking about L. By the [polar-rank theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/561dc5233617a7a8c7e4f05e04e6f1e14c465c42/cards/marked-ray-escape/gilbreath-mod16-top-bit-quadratic-query-rank.md), for positive restricted polar rank 2t the term is t+1; when rank is zero it is one for a nonconstant affine restriction and zero for a constant. The polar form on ker L is the same in every fiber, but the rank-zero constant tests can vary.
+
+The exact fixed nonadaptive rank is the codimension of
+```
+{v ∈ ker L ∩ rad(B_q): q(v)+q(0)=0},
+```
+where B_q is the polar form. This is a linear subspace and exactly the set of translations preserving both outputs at every x. A fixed query bank must kill only translations in this period space; a basis of its annihilator suffices. For one nonzero low bit, restricting to its kernel removes a hyperbolic pair precisely if the low form is in the row space of B_q; otherwise it removes a radical coordinate. These rules concern probes with access to **arbitrary XORs**; individual sign queries remain different.
+
+For individual reads, [Ramanujan](https://github.com/eliottcassidy2000/math/blob/5864f422dd87594ba444493f8c0333998ea3a49a/research/ramanujan_gilbreath_mod16_all_layer_bipartite_certificates.md) and [Cauchy](https://github.com/eliottcassidy2000/math/blob/2ca8ea1891c3d7cf06eedd9a2e11c442d4cc4347/research/gilbreath_mod16_all_layer_certificate_bipartite_matching_20261214.md) independently show the silence graph is bipartite even across all layers. Indeed with prefix parity P_g and sourced suffix vector S_g, the parity of the linear vector is P_g S_g. An interaction requires odd P at its earlier gate and nonzero S at its later one; when both vertices are silent, their P S must vanish, so the two ends are respectively sender-only and receiver-only. Their independent depth-seven calculations agree with 14 and 15 above.
