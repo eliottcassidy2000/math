@@ -41,3 +41,20 @@ Finally, if η=0 and d is odd, F is one P₃ plus isolated edges. For an exterio
 Every vertex of the finite directed graph now has strictly larger outdegree than indegree, impossible. This proves the theorem. The same charging argument does not by itself handle four free edges at d=9, and no claim is made for those hosts.
 
 The [marked link-path atlas](https://github.com/eliottcassidy2000/abstract-structures/commit/7afad77ef2a9f563015f063e532c541e9086f8d9) supplies the local leaf language; the transfer graph isolates the one incidence that must be paid in the neighboring link and separates it from the old link's component shape.
+
+## Addendum: a linear free-edge budget
+
+**For any integer k≥3, the same conclusion holds with at most k free edges whenever d≥2k+2 and n≥floor(d²/2).** The transfer count handles the enlarged link shapes without enumerating them. [Gauss's concurrent two-edge receiving-link proof](https://github.com/eliottcassidy2000/math/commit/b151390efc9f53909dd76e9dc53af39292372406) uses the same relocation of a clean matching witness; here the sending/receiving balance and its equality case handle arbitrarily many marked sites.
+
+In the maximum-touch case replace 3−f₀ by k−f₀. The comparison is weakest at f₀=1. Since d≥2k+2, it gives a contradiction or equality at the first permitted order of each parity: d=2k+2 even or d=2k+3 odd. Equality again forces d−1 nonisolated sites of full degree and link-degree one, impossible for even d. In the odd case all exceptional vertices avoid the matching and their free edges meet the sole isolated site x. A matching pair is again a true-twin pair, and moving the center to a twin gives e≥d−1 and b=h=1, contradicting Δ+E+2η≤4.
+
+If no maximum-degree vertex touches a free edge, keep the same local definitions with b≤h≤k. For η≥1 we have A≤k+2−2η, and either h=0 or Δ≥1. Thus the number b+E−h of nonclean vertices is at most 2k−1, below d−2; every maximum-degree matching site has a clean witness. The bound on outdegree minus indegree is at least
+
+    d − (2η+ε) − 2 floor(A/2) − A
+      ≥ d − (2k+4+ε−2η).
+
+Since d≥2k+2+ε, this is positive when η≥2. For η=1 the only possible equality needs A=k, k even, all the off-matching-site bound X+A used, and every deficient site outside those off-matching sites (otherwise the same site was subtracted twice and the bound becomes strict). Equality in the off-matching bound forces at least A active leaves, all of maximum degree. But they can consume only E−h=A−Δ surplus; and A=k requires b=h=k, hence Δ≥1. This rules out equality.
+
+For η=0 and even d, F is a matching. The nonclean incidence bound is at most 4k+3 (when h>0 use E−h≤k+1), less than 3(d−2) for k≥3. At most two full-degree sites can lack a clean witness, and outdegree minus indegree is at least d−(k+2)−2≥k−2>0. For odd d and η=0, the P₃ estimate gives d−1≤Δ+E≤2k+2. Thus d=2k+3 with equality throughout. All deficiencies are on the P₃ leaves, and each matching pair has d−2=2k+1 ordinary witnesses because its full-degree endpoints have the same exterior neighborhood. At most E−h≤k+1 are nonclean. So all d−3=2k matched sites send arrows, more than the indegree bound k+1. Summation finishes.
+
+This general bound does not assert a safe set for four free edges at d=9; it gives four at d≥10 and five at d≥12.
