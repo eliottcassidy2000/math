@@ -21,13 +21,20 @@ For example ψ₂(w) has its linear-in-t term 2t w; subtracting w² then dividin
 
 The Smith reduction of these 18 columns in L has ten nonzero entries: seven 1s and three 2s. With the three divided-read columns omitted, the nine nonzero entries are four 1s and five 2s. The free ranks in the desired kernel quotient are therefore 15−10 and 15−9; the torsion is unchanged by replacing L with that kernel, since its image under sum is free. Thus the replay computes a group invariant of actual charts, not a rank over a finite field. No higher-degree integral classification or wall descent is claimed.
 
-## Exact replay (JavaScript BigInt Smith operations)
+## Three-tent repair also works integrally through degree two
+
+Use [Kaczynski's three quadrant tents](https://github.com/eliottcassidy2000/math/blob/ef1b008d2972cbf63e20331d180ae52f400f15a6/research/gilbreath_physical_octagon_three_tent_minimal_rational_repair_20261214.md): on the selected quadrant take 2 min(U,V) and elsewhere zero, selecting both opposite-sign quadrants and either same-sign one. Each tent vanishes on both adjacent axis walls and changes by a multiple of twice the comparator across the inside wall. Thus it belongs to G.
+
+With these extra marks but **without** divided Frobenius, the 36 quadratic product columns have Smith factors nine 1s, three 2s and one 4, leaving Z² ⊕ (Z/2)³ ⊕ Z/4. After adding the divided read at 2 on the genuine marks and on the tents, all fifteen kernel directions are generated primitively: fifteen 1s, no residual free or finite part. This holds for either same-sign tent. Thus the already minimal rational repair is also a complete integral repair through quadratic degree, provided the one divided prime is retained. Higher integral degrees remain open.
+
+A tent has linear coefficients a,b on each sector, so its extra quadratic column is ((a−a²)/2,−ab,(b−b²)/2), and its translation term is the old generator multiplied by t. The extended replay below computes both variants.
 
 ```js
-function matrix(){
+function matrix(aug=false, rev=false){
  const S=[[1,1,1],[1,1,-1],[-1,1,-1],[-1,1,1],[-1,-1,1],[-1,-1,-1],[1,-1,-1],[1,-1,1]];
  const forms=S.map(([e,h,s])=>[[1,0],[0,1],[e,0],[0,h],[s*e,-s*h]]), cols=[];
- const mul=([a,b],[c,d])=>[a*c,a*d+b*c,b*d];
+ if(aug) for(let i=0;i<S.length;i++){const [e,h,s]=S[i]; for(const [E,H] of [[-1,1],[1,-1],rev?[-1,-1]:[1,1]]) forms[i].push(e===E&&h===H?(s>0?[0,2*h]:[2*e,0]):[0,0]);}
+const mul=([a,b],[c,d])=>[a*c,a*d+b*c,b*d];
  function coords(j,[a,b,c]){
    let r;
    if(j===0||j===4){r=[c,(a-c)/2];if(b!==-2*r[0]-2*r[1])throw Error("z");}
@@ -37,10 +44,11 @@ function matrix(){
    if(r.some(x=>!Number.isInteger(x)))throw Error([j,a,b,c,r]);return r;
  }
  function add(T){cols.push(T.flatMap((v,j)=>coords(j,v.map((x,k)=>T[(j+1)%8][k]-x))));}
- for(let i=0;i<5;i++)for(let j=i;j<5;j++)add(forms.map(f=>mul(f[i],f[j])));
+ for(let i=0;i<forms[0].length;i++)for(let j=i;j<forms[0].length;j++)add(forms.map(f=>mul(f[i],f[j])));
  add(S.map(([e])=>[(e-1)/2,0,0]));
  add(S.map(([e,h])=>[0,0,(h-1)/2]));
  add(S.map(([e,h,s])=>[(s*e-1)/2,e*h,(-s*h-1)/2]));
+ if(aug)for(let i=5;i<8;i++)add(forms.map(f=>{const [a,b]=f[i];return [(a-a*a)/2,-a*b,(b-b*b)/2];}));
  return cols;
 }
 function smith(cols){
@@ -68,7 +76,12 @@ function smith(cols){
  }
  return ds;
 }
-const want=[[1,1,1,1,1,1,1,2,2,2],[1,1,1,1,2,2,2,2,2]];
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const full=Array(15).fill(1), plain=[...Array(9).fill(1),2,2,2,4];
+for(const reverse of [false,true]){
+  const M=matrix(true,reverse);
+  if(!eq(smith(M),full)||!eq(smith(M.slice(0,36)),plain))throw Error("tent mismatch");
+}
 const C=matrix();
-if(JSON.stringify([smith(C),smith(C.slice(0,15))])!==JSON.stringify(want))throw Error("Smith mismatch");
+if(!eq(smith(C),[1,1,1,1,1,1,1,2,2,2])||!eq(smith(C.slice(0,15)),[1,1,1,1,2,2,2,2,2]))throw Error("Smith mismatch");
 ```
