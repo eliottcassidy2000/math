@@ -6,7 +6,7 @@ Fix m>=4. Let A_m(K) count the row indices Y<=K that occur as the first Type II 
 
 The [numerator-four count](https://github.com/eliottcassidy2000/math/blob/319d400bf4be8706c3430c9909439661bbc04080/research/erdos_straus_full_prefix_complete_m4_and_density_20261214.md) is its (8/3) special case. The new step is a finite subgroup diagnosis of *all* incompatible cofactors s, not just those where one residue class suffices. For fixed s>=3 and (s,m)=1 the incompatible primes q<=X with sq≡−1 (mod m) are
 
-    O_(m,s)(X (1+log log X)^(phi(s)-2) / (log X)^(2-1/I_s)),
+    O_(m,s)(X (1+log log X)^(I_s/2-1) / (log X)^(2-1/I_s)),
 
 where I_s is the smallest index of a subgroup of (Z/sZ)^* that excludes -1. For s=1 or 2 all sufficiently large prime-letter rows are compatible. This counts row indices that can be forced, not the distribution of first rows over input primes or a proof of the unrestricted conjecture.
 
@@ -16,7 +16,9 @@ For prime q>m and D=sq with 1<=s<m, q is fresh and the shared overlap is exactly
 
 Suppose S omits the distinguished element h=-1. Its stabilizer H cannot contain h since 0 is in S. In G/H the final sumset has trivial stabilizer and omits the coset of h. Every prime class outside H strictly grew the projected sumset at its step: if adding {0,g,-g} has no effect, translation by g already stabilizes the current finite sumset and continues to do so after every subsequent addition. The projected set starts with size 1 and ends at size <=[G:H]-1. Hence Y has at most [G:H]-2 prime factors outside H, counting multiplicity. Conversely is not claimed; this is an exact certificate needed for the upper sieve.
 
-The largest avoiding subgroup has fraction 1/I_s. To compute I_s, write the Sylow 2 subgroup of G as cyclic factors. If h has nonzero component on a factor of order 2^a, the component is its unique involution. Choose the smallest such a. Then I_s=2^a: projection to that factor works, while h belongs to 2^(a-1)G and hence dies in any quotient whose order is not divisible by 2^a. In CRT terms the exponent a is 1 if 4|s, and otherwise it is min over odd primes l|s of v_2(l-1). For instance s=3 gives the half-dimensional term, while s=5 gives denominator power 7/4 (up to the log-log factor).
+The largest avoiding subgroup has fraction 1/I_s. To compute I_s, write the Sylow 2 subgroup of G as cyclic factors. If h has nonzero component on a factor of order 2^a, the component is its unique involution. Choose the smallest such a. Then I_s=2^a: projection to that factor works, while h belongs to 2^(a-1)G and hence dies in any quotient whose order is not divisible by 2^a. In CRT terms the exponent a is 1 if 4|s, and otherwise it is min over odd primes l|s of v_2(l-1). For instance s=3 gives the half-dimensional term, while s=5 gives denominator power 7/4 with one log-log factor.
+
+For the subgroups of minimum index I_s, the quotient is in fact cyclic of order I_s: its image of h lies nontrivially in 2^(a-1)(G/H), so the exponent equals its order. Every intermediate signed sumset is symmetric, and never contains the unique nonzero self-inverse residue, the image of h. Hence each strict expansion adds at least two points. The number of prime factors outside H is therefore at most I_s/2-1. This group bound is sharp: repeat any generator I_s/2-1 times and its signed interval still omits the middle residue.
 
 ## Sieve with a bounded exceptional list
 
@@ -28,7 +30,7 @@ Use [Montgomery's arithmetic large sieve](https://personal.science.psu.edu/rcv4/
       <= sum_(j=0)^k (sum_(l<=z) 1/l)^j/j!
       = O_k((1+log log X)^k).
 
-There are finitely many H. Since |H|/|G|<=1/I_s and k<=phi(s)-2, the stated bound follows. In particular it is o(X/log X). The small groups s=1 and s=2 have h=0 and the pair (1,1) already works.
+There are finitely many H. For subgroups of minimum index use k=I_s/2-1. Larger-index subgroups have a strictly larger logarithmic denominator exponent, so their fixed log-log powers are absorbed. The stated bound follows. In particular it is o(X/log X). The small groups s=1 and s=2 have h=0 and the pair (1,1) already works.
 
 ## Count terminal row indices
 
