@@ -1,17 +1,17 @@
 # Exact statistical resolution of the fair-parity Gilbreath clock
 
 **PROVED, iid cap-two surrogate only.** The [zero-run forecast](https://github.com/eliottcassidy2000/math/commit/b41e23e5f524e286ca9b9f4b5fcbec93c56c6ec8) and the [cyclotomic rank card](https://github.com/eliottcassidy2000/abstract-structures/commit/28cbf937a93880d4e86cf165e3ef1a29ba878775) give exact memory lower bounds. Rank is not statistical resolution. With fair raw parity and biased divided even bits of probability q, let P(n,k) be the law of k forecasts after n initial zeros. For distinct n,n', put d=2^v₂(n'-n). The forecasts coincide through length d, and their **exact** total variation at the first unequal length is
-[
+```text
 d_{TV}(P(n,d+1),P(n',d+1))=2^{-(d+1)}q|1-2q|.
-]
+```
 Hence for k=L+1 with L a power of two, the minimum over distinct phases modulo 2L is exactly 2^-k q|1−2q|, realized precisely by opposite phases if 0<q<1 and q≠1/2. The result holds for irrational bias too. At these opposite phases relative entropy is also exact: 2^-k q(2q−1)log(q/(1−q)).
 
 ## Complete pairwise law reduction
 
 Let R_j=F₂[z]/(z^j) and B_j be the product Ber(q) law on its j coefficients. Let M_δ multiply by (1+z)^δ in R_j; negative δ makes sense. Define D_j(δ)=TV(B_j,(M_δ)_*B_j). Then
-[
-d_{TV}(P(n,k),P(n',k))=2^{-k}D_k(n'-n)+sum_{0le j<k}2^{-(j+1)}D_j(n'-n).
-]
+```text
+d_{TV}(P(n,k),P(n',k))=2^{-k}D_k(n'-n)+sum_{0<=j<k}2^{-(j+1)}D_j(n'-n).
+```
 The same mixture identity holds for relative entropy and squared Hellinger distance (using the same base/normalization on each side).
 
 Indeed after n zeros the unused raw tail is still iid. Its first odd position J is exactly the first forecast 1: before J, the zero/two values are the scaled binary Pascal transform of the divided even inputs; at J the unique entering odd bit gives 1; after J the maximum-height ancestry test excludes 2 and unitriangular injection of fresh fair parity gives iid fair output, independent of the prefix conditional on J. Thus J<k and J≥k are observable, disjoint strata whose respective weights are 2^−(J+1) and 2^−k, independent of n.
@@ -22,9 +22,11 @@ For δ of lowest set bit d, (1+z)^δ=1+z^d mod z^(2d) since δ/d is odd. For j�
 
 More generally for d<j≤2d write u=j−d. The first d bits are unchanged, and among the u high bits exactly the ones selected by their u low partners are toggled. If M has law Bin(u,q), D_j is E[TV(Ber(q)^M,Ber(1−q)^M)], an explicit finite binomial sum. For opposite phases at k=d+1, the Hellinger affinity is 1−2^-k q(1−2√(q(1−q))). Independent repetitions multiply affinities. For fixed q≠1/2, estimating this highest bit with fixed nontrivial accuracy therefore needs order 2^k independent **conditioned** forecasts: the converse follows from product TV ≤ sample count times one-sample TV; the upper bound follows from the affinity bound on binary testing error. Waiting for the initial zero histories on an unconditioned tape is not included.
 
+For the full infinite forecast, replace the finite mixture by the sum over j≥0 with weights 2^−(j+1). There is no remaining J=∞ atom. This gives the exact infinite-distance series, bounded by the tail 2^−(d+1).
+
 ## Archive and scope
 
-[Clock versus cokernel](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/period-vs-cokernel/README.md) separates period from an integral observable; here the additional observable is statistical separation. The [Ducci dual clock](https://github.com/eliottcassidy2000/math/commit/b736aa69c1729b9c7d7df1a008a02c9080ad8ffc) supplies the multiplier 1+z, now acting on a product law rather than counting its fixed space. Rule 30's [support/weight split](https://github.com/eliottcassidy2000/math/commit/e4dd79fd0c0ab33212a357305e0906c6648b541f) is a different recurrence and does not inherit the TV formula. For actual prime cones the deterministic marked gate survives; neither the product weights nor the 2^k sample statement transfers.
+[Clock versus cokernel](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/period-vs-cokernel/README.md) separates period from an integral observable; here the additional observable is statistical separation. The [Ducci dual clock](https://github.com/eliottcassidy2000/math/commit/b736aa69c1729b9c7d7df1a008a02c9080ad8ffc) supplies the multiplier 1+z, now acting on a product law rather than counting its fixed space. The contemporaneous [noise-cost result](https://github.com/eliottcassidy2000/abstract-structures/blob/07262100c90bdc5762406d4df3cb3219e43cb439/abstract-concepts/gilbreath-hidden-dyadic-clock-exact-rank-and-noise.md) independently obtains the first unequal block and the order of sample complexity. The additional result here is the exact divergence reduction at every horizon and every pair of phases, including a finite binomial law for the next range. Rule 30's [support/weight split](https://github.com/eliottcassidy2000/math/commit/e4dd79fd0c0ab33212a357305e0906c6648b541f) is a different recurrence and does not inherit the TV formula. For actual prime cones the deterministic marked gate survives; neither the product weights nor the 2^k sample statement transfers.
 
 ## Exact replay
 
