@@ -12,7 +12,7 @@ Let A=c_40, B=c_248. They are disjoint masks of size 16. The remaining bank T ha
 ```
 The two absolute values are independently maximized because A and B can be toggled separately. Thus after fixing the three T bits, each F gives a sum of two nonnegative functions, one on the 16 A bits and one on the 16 B bits, bounded by an explicit allowance. First discard an A or B assignment exceeding an allowance alone; then discard pairs exceeding a combined allowance. Check all 7,176 distances on the remaining pairs only. This is exact, not a random-center search.
 
-At radius 19, the only T choices surviving the one-bank filter are {185,313}, {313}, {185}, and the empty set. The combined quartet filters retain 4,536, 3,367,060, 7,559,352 and 15,985,808 pairs respectively. Every pair fails a final distance test. No parity or weight restriction is imposed in this exclusion. The following **16 marks** give a center of radius 20:
+At radius 19, the only T choices surviving the one-bank filter are {187,313}, {313}, {185}, and the empty set. The combined quartet filters retain 4,536, 3,367,060, 7,559,352 and 15,985,808 pairs respectively. Every pair fails a final distance test. No parity or weight restriction is imposed in this exclusion. The following **16 marks** give a center of radius 20:
 ```
 58,106,120,170,184,185,248,251,253,296,312,505,507,508,510,511
 ```
