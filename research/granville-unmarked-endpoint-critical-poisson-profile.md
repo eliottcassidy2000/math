@@ -14,3 +14,17 @@ Here Π_κ is a homogeneous Poisson process of intensity κ on the real line and
 **Read the unmarked law.** If w_r denotes the probability of residue r, then on a fixed central window the LLT gives Rw_r by summing φ over the standardized fiber and dividing by κ_n, up to o(1) in average absolute error. This converges in distribution under uniform r to the truncated Poisson sum divided by κ. The omitted average mass is precisely the order-statistic tail; Campbell's mean bounds the corresponding Poisson tail. Thus let T grow and apply the bounded continuous test min(1,z) to Rw_r. Total variation is exactly 1−E_r min(1,Rw_r). The limit has mean one and variance κ^(-1)∫φ²>0, giving positive TV and the zero large-κ limit; it is positive almost surely, so TV<1. For small κ, the probability of any point in a fixed central window tends to zero, and the expected contribution outside it is just the Gaussian tail, proving the one limit.
 
 The random translation here arises by averaging over residue labels. It does not assume any fresh randomness in the deterministic wheel. Independent retention is essential for the rank local limit; no true-prime counterpart is implied.
+
+## Shape and endpoint constants of the transition
+
+Write F(κ) for the limiting TV and S_κ for the normalized Poisson integral. Poisson thinning from a larger rate to a smaller one gives E[S_small | larger process]=S_large, so F decreases by convexity. It is strictly decreasing: on a positive-probability larger-rate configuration with enough mass in a finite window to exceed the smaller-rate threshold, retaining all of those points puts S_small above 1, while omitting sufficiently many central points puts it below 1 with positive conditional probability. The unthinned total tail mass tends to zero as the window increases, so both conditional events exist; strictness follows in the Jensen inequality for the absolute deviation.
+
+As κ→∞, the centered Poisson integral divided by sqrt(κ) obeys the Gaussian CLT (expand its exponential formula). Uniform integrability of the normalized absolute deviation follows from the exact second moment. With ∫φ²=1/(2sqrt π), this yields
+```
+F(κ) ~ 1/(2 π^(3/4) sqrt κ).
+```
+As κ→0, let a>0 solve φ(a)=κ. If there is a point in [−a,a], then S_κ≥1. This event has probability 1−exp(−2κa). Outside that event the entire contribution to E min(1,S_κ) is at most ∫_|t|>a φ(t) dt ~2κ/a. The two bounds give
+```
+1−F(κ) ~ 2κ sqrt(2 log(1/κ)).
+```
+In this model x~n log n, V~n, and Mertens gives P~e^(−γ_E)/log log n, so for D~τ sqrt(n) log n/log log n the rate is κ=2e^(−γ_E)/τ. The change-of-wheel argument above is why there is no boundary parameter in this unmarked profile, even though one survives in separately marked laws.
