@@ -51,3 +51,11 @@ for(let n=2;n<=4;n++){
 ```
 
 Thus the finite dictionary is strict: rotating the seam removes single-cell blind spots only when the statistic retains its labels. Uniform spectra preserve the additive gauge quotient in their traces, but even the higher coefficients cannot separate the rank-one row/column families. No identification with an absolute shtuka is implied.
+
+## Exactly two marked repairs after uniform traces
+
+Once the uniform trace quotient is available, **two** marked matching reads always suffice, for arbitrary real as well as binary boards. They are necessary for worst-case binary reconstruction even if the entire labeled bank of characteristic polynomials is provided beforehand.
+
+Indeed, any remaining difference has D[i,j]=a_i+b_j. A marked read of a diagonal rules out differences on those matched cells. Form the bipartite graph of marked cells, with a row and a column vertex for each index. On a marked edge one has a_i=−b_j; hence these potentials are constant (with opposite signs on the two sides) on each connected component. The union of the identity matching and an n-cycle matching is one alternating 2n-cycle. It connects everything, so the entire difference is zero. This argument uses only singleton coefficients and the trace quotient; the (n−1)^2+1 scalar trace bank above suffices without other spectrum coefficients. More generally any connected union of known-cell edges yields recovery.
+
+For necessity fix any uniform-spectrum transcript with constant trace k, 0<k<n. The strategy's one extra registration π is the same throughout that fiber. A full-row subset S and the full-column subset π(S) give the same marked answers in this registration, including all higher minors (rank at most one), but are different boards. So a single additional registration fails even if its position may depend on the whole preliminary spectral atlas. This includes n=2.
