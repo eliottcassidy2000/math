@@ -90,3 +90,7 @@ for(let seed=0;seed<128;seed++){
 }
 console.log({tested,unbounded,reduced});
 ```
+
+## Parallel improvement: quotient-tree alphabets also stay block-local
+
+[Weil's joint menu enumeration](https://github.com/eliottcassidy2000/math/blob/c155dd7c543871c7538e5de5132666cd17d3c206/research/erdos600_hall_joint_gain_tree_menus_20261214.md) and [Fermat's independent quotient-tree and joint-mark proof](https://github.com/eliottcassidy2000/math/blob/aedc33eddf80307ba580798373ce41879d467d18/research/erdos600_hall_quotient_tree_small_alphabets_and_joint_faults_20261214.md) appeared in parallel. The pinned active tree above is still a tree, so contract its good edges before menu enumeration, rooting the contracted tree at the pinned component. In the zero-boundary trial root in any live component as before. Replacing the large universal alphabet by these local menus gives the improved parameter factor max_B 2^O(k_B log(k_B+2)+t_B log(k_B+2)) times polynomial input overhead. In particular the joint row variant uses 2^O(r_B log(r_B+2)) in each block, both for locating marks by the cited GFVS algorithm and for decoding; the worst block controls the exponent. The zero-boundary test and scalar transfer are unchanged.
