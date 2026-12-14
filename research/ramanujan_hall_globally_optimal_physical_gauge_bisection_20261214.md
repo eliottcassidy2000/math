@@ -1,0 +1,26 @@
+# The physical Hall error can choose its own gauge
+
+Fix the set of exceptional rows to keep exactly. All other two-parent rows have strictly positive rational physical coefficients. Let OPT be the smallest physical operator-norm error from replacing the other rows by strictly positive coefficients that admit one common positive magnitude gauge. The global gauge is **not supplied**: for each rational error threshold, feasibility reduces to one rational linear program. OPT is attained over the reals, and polynomial-time bisection produces a rational gauge and proxy within any specified additive precision. This extends the [fixed-gauge column-load LP](https://github.com/eliottcassidy2000/math/blob/01cd5fde0bc5a693aa05f073b96fe7bc8e46bb8c/research/erdos600_hall_approximate_gain_defects_certified_decoder_20261214.md), not the search over which rows to mark.
+
+## A common gauge is a linear unknown at a fixed error
+
+Notation: c(e,v) is the physical coefficient at parent v of an unmarked row e. Use one gauge variable mu(v) per parent and one positive common scaled coefficient s(e) per unmarked row. The proxy coefficient is s(e)/mu(v). At trial error epsilon the worst-column bound is equivalent to
+```
+sum over unmarked e incident with v of |c(e,v)*mu(v) - s(e)|
+    <= epsilon*mu(v)                 for every v.
+```
+Linearize the absolute values by nonnegative slacks. Add mu(v) >= 1 and s(e) >= 1 for every relevant variable: this loses no solution because all quantities are homogeneous in the same simultaneous rescaling and the input is finite. Conversely any LP solution gives strictly positive proxy coefficients and, on division by mu(v), exactly the physical column error in question. The identity between worst column and induced l1-to-l1 error is exact, by testing unit coordinate vectors. Marked rows stay unchanged, so do not appear in the error LP.
+
+The upper endpoint can be the largest original unmarked column sum: take a common very small positive replacement coefficient on all unmarked incidences with all gauges equal. Bisection to additive eta needs O(log(upper/eta)) rational LP calls when eta is smaller than upper. Recover an actual rational feasible optimizer of the last LP. A proxy leakage certificate brackets true minimum leakage within the computed error, and evaluating an exact proxy optimizer on the true model loses at most twice this error, as in the fixed-gauge result. This bisection is over gauges for the prescribed marks, not over marked subsets.
+
+## Why no optimum is lost to gauges at infinity
+
+Take a sequence of positive gauged proxies with errors approaching the infimum. Their physical coefficients are bounded by the column error and the original coefficients. Pass to one subsequence along which every coefficient and every pairwise gauge ratio converges, the latter in [0,infinity]. Partition parents into classes for which mutual ratios tend to finite positive values. This is an equivalence relation by multiplication; the classes are totally ordered by asymptotic scale.
+
+Within each class choose finite reference gauges with those limiting ratios. The limiting physical proxy of any row internal to the class satisfies that class gauge, since both limiting physical coefficients were related by the same convergent ratio. If both vanish, increase the common scaled coefficient slightly; both errors decrease since originals are positive.
+
+For a cross-class row, call its endpoints low and high according to the scale ordering. At the high endpoint the limiting physical proxy is zero: it equals the low endpoint's bounded proxy times a gauge ratio tending to zero. Now choose class scales successively far apart in the same order. Keep the within-class ratios and positive corrected internal proxies. On a cross row set its low proxy coefficient to its original physical coefficient, and set its high coefficient by the chosen gauge. The high coefficient is strictly positive and can be made at most its original coefficient, simultaneously on all cross rows, by making the adjacent scale gaps sufficiently large. Each physical coefficient error is no larger than in the limiting proxy: at the low endpoint it is zero, and at the high endpoint it improves on replacement by zero. Therefore every column error is no larger than the limiting worst-column error, proving real attainment. Rational input still gives a rational witness at any rational feasible trial epsilon by the LP; no exact rational representation of the optimum is claimed.
+
+**Small check.** On two parents and two parallel exits with physical columns (1,1) and (1,2), fix their gauge ratio r so the proxy first column is r times the second. Feasibility is intersection of two l1 balls in first-column coordinates, so its minimum epsilon at this r is (|1-r|+|1-2r|)/(1+r). It is piecewise fractional linear and minimized at r=1/2 with epsilon=1/3. Gauge r=1 gives epsilon=1/2. Thus merely selecting the gauge can strictly improve the certified column error.
+
+**Dictionary.** A shared scale may look like a bilinear fitting nuisance in the physical matrix. Once the guarantee itself is made homogeneous in that scale, trial-threshold feasibility is polyhedral. Split scale classes address the noncompactness separately. This is an approximation theorem for the finite compact Hall interface, not Erdős #600’s asymptotic gap.
