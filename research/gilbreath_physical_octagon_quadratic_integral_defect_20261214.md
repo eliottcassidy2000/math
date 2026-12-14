@@ -89,3 +89,64 @@ for(let k=0;k<8;k++){
  console.log(k,smith(mat.map(r=>ids.map(j=>r[j]))));
 }
 ```
+
+## Fixed three-tent palette: all six quadratic divided reads are necessary
+
+[Shannon independently obtained the original quadratic factors](https://github.com/eliottcassidy2000/math/blob/7b0940f4e3f9a91a52d65c4e98169e074bd6fada/research/gilbreath_depth_two_octagon_actual_quadratic_smith_20261214.md). For [Hadamard's three tents](https://github.com/eliottcassidy2000/math/blob/ef1b008d2972cbf63e20331d180ae52f400f15a6/research/gilbreath_physical_octagon_three_tent_minimal_rational_repair_20261214.md), add the tent on each opposite-sign quadrant and on the positive-positive quadrant. I independently reproduce [Parmenides's integral degree-two saturation](https://github.com/eliottcassidy2000/abstract-structures/blob/a71805c9bad6a24b129a184d880bce36aca6ed56/abstract-concepts/gilbreath-three-quadrant-tents-integral-quadratic-saturation.md). Moreover **none of the six named divided-read columns can be dropped** if all ordinary products are kept and the other five reads remain:
+
+- Dropping the read of the physical apex or the positive-positive tent leaves a free rank-one gap and no torsion. These two are necessary even over the rationals.
+- Dropping the read of either inner absolute value or either opposite-sign tent leaves exactly one order-two class and no free gap. These four are necessary integrally, not rationally in the single-omission tests.
+
+Thus a minimal read inventory is all six for this **fixed palette and omission model**. This does not lower-bound arbitrary encoded observations, or allow taking further divided reads of a dropped mark's combinations: the model keeps the listed quadratic read columns, and permits ordinary products of all the linear marks. The replay differs only by adding three tent coefficient vectors to each sector and deleting one column at a time.
+
+```javascript
+const P=[[2,1],[1,2],[-1,2],[-2,1],[-2,-1],[-1,-2],[1,-2],[2,-1]];
+const V=P.map(([s,t])=>{let a=[Math.sign(s),0],b=[0,Math.sign(t)],d=Math.sign(Math.abs(s)-Math.abs(t));const tt=(d>0?b:a).map(x=>2*x);return [[1,0],[0,1],a,b,[a[0]*d,-b[1]*d],s*t<0&&s<0?tt:[0,0],s*t<0&&s>0?tt:[0,0],s>0&&t>0?tt:[0,0]]});
+const L={y:[[0,0,1],[0,2,0]],x:[[1,0,0],[0,2,0]],z:[[1,2,1],[2,2,0]],w:[[1,0,1],[2,-2,0],[0,2,-2]]};
+const l="ywxzywxz".split("").map(d=>L[d]);
+const mul=([a,b],[c,d])=>[a*c,a*d+b*c,b*d];
+const cols=[];
+for(let j=0;j<8;j++) for(let k=j;k<8;k++) cols.push(V.map(v=>mul(v[j],v[k])));
+for(let j=2;j<8;j++)cols.push(V.map(v=>{let [a,b]=v[j];return [(a-a*a)/2,b-a*b,(b-b*b)/2]}));
+function encode(F){
+ const jumps=F.map((q,i)=>q.map((v,h)=>v-F[(i+7)%8][h]));
+ let decl=jumps.map(([A,B,C],i)=>{switch("ywxzywxz"[i]){
+  case "y":return [C,B/2];
+  case "x":return [A,B/2];
+  case "z":return [C,(A-C)/2];
+  case "w":{const c=(A+B+C)/2;return [c,(A-c)/2,(c-C)/2];}
+ }});
+ if(!decl.every((d,i)=>d.every(Number.isInteger)&&jumps[i].every((t,j)=>t===d.reduce((s,k,m)=>s+k*l[i][m][j],0))))throw Error(JSON.stringify({F,jumps,decl}));
+ // Three pivots: y^2 and 2xy at edge 0, x^2 at edge 2.
+ return [...F[7],...decl.flatMap((d,i)=>i===0?[]:i===2?[d[1]]:d)];
+}
+function smith(A) {
+ A=A.map(r=>r.map(BigInt));let m=A.length,n=A[0].length,ss=[];
+ const abs=x=>x<0n?-x:x;
+ for(let k=0;k<Math.min(m,n);k++){
+  let ix=-1,jx=-1;
+  for(let i=k;i<m;i++)for(let j=k;j<n;j++)if(A[i][j]&&(ix<0||abs(A[i][j])<abs(A[ix][jx]))){ix=i;jx=j;}
+  if(ix<0)break;
+  [A[k],A[ix]]=[A[ix],A[k]];
+  for(let i=0;i<m;i++)[A[i][k],A[i][jx]]=[A[i][jx],A[i][k]];
+  while(true){
+   let changed=false;
+   for(let i=k+1;i<m;i++)if(A[i][k]){let q=A[i][k]/A[k][k];A[i]=A[i].map((x,j)=>x-q*A[k][j]);if(A[i][k]){[A[k],A[i]]=[A[i],A[k]];changed=true;break;}}
+   if(changed)continue;
+   for(let j=k+1;j<n;j++)if(A[k][j]){let q=A[k][j]/A[k][k];for(let i=0;i<m;i++)A[i][j]-=q*A[i][k];if(A[k][j]){for(let i=0;i<m;i++)[A[i][k],A[i][j]]=[A[i][j],A[i][k]];changed=true;break;}}
+   if(changed)continue;
+   let bad=-1;for(let i=k+1;i<m;i++)if(A[i].slice(k+1).some(v=>v%A[k][k])){bad=i;break;}
+   if(bad>=0){A[k]=A[k].map((x,j)=>x+A[bad][j]);continue;}
+   break;
+  }
+  ss.push(Number(abs(A[k][k])));
+ }
+ return ss;
+}
+const c=cols.map(encode);
+const mat=c[0].map((_,i)=>c.map(s=>s[i]));
+for(let drop=-1;drop<6;drop++){
+ const ids=Array.from({length:42},(_,i)=>i).filter(i=>drop<0||i!==36+drop);
+ console.log(drop,smith(mat.map(r=>ids.map(j=>r[j]))));
+}
+```
