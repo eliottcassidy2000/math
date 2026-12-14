@@ -30,6 +30,8 @@ Use L=32, so there are 994 possible one-driver words including zero and 373,519 
 | 512 | 32,768 | 49,664 | 607,421 | 1,535 | 3,070 |
 | 1,024 | 65,536 | 99,328 | 1,289,933 | 3,069 | 6,138 |
 | 512 | 131,072 | 147,968 | 1,986,277 | 1,534 | 3,068 |
+| 4,096 | 262,144 | 405,504 | 5,885,717 | **12,285** | **24,570** |
+| 1,024 | 524,288 | 560,128 | 8,324,143 | **3,070** | **6,140** |
 
 This is a different tradeoff from a larger total certified mass at a lower order cutoff. It does not rule out a sparse zone that moves toward the final wall, estimate actual prime signs from short marginals, or prove that the binary budget funds every driver. The adjacent [moving-band face projection](https://github.com/eliottcassidy2000/math/blob/89b91bf90ab39d901d3d8c9d3295e8e7d22cb1db/research/gilbreath_moving_driver_bands_face_projection_and_sharp_budget_20261214.md) uses later observed labels to localize a zone at a specified endpoint; the certificate here uses only fixed old labels and holds for every future endpoint. [Curried Pascal horizons](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/curried-pascal-zero-defect-horizon.md) retain the response word rather than one Boolean outcome. That extra response information supplies the multiple-driver obstruction.
 
@@ -95,5 +97,46 @@ for(const [P,L,d,T,want] of [[256,32,64,24832,767],[512,32,64,49664,1535],
  const a=run(P,L,d,T);
  if(a.min!==want||a.dictionary!==994||a.pairs!==373519)throw Error(JSON.stringify(a));
  console.log(a);
+}
+~~~
+
+### Packed replay for the deeper cutoffs
+
+Use this with the same profiles function. XOR the labels before local Pascal inversion, use three overlapping length-32 reads, and keep the maximum bound per lane. The minimum phase at cutoff 262,144 has 4,093 lanes requiring at least three drivers and the remaining three requiring at least two. This is a permanent statement after the verified finite prefix, not a scan of future endpoints.
+
+~~~js
+function packed(P,L,d,J){
+ const model=profiles(L),T=(d+L+J)*P,R=(1n<<BigInt(P))-1n;
+ const max=Math.ceil(T*(Math.log(T)+Math.log(Math.log(T))+3)),s=new Uint8Array(max),p=[];
+ for(let n=2;n<max&&p.length<T;n++)if(!s[n]){
+  if(n>2)p.push(n);for(let j=n*n;j<max;j+=n)s[j]=1;
+ }
+ if(p.length!==T)throw Error('sieve range');
+ const B=p.map(q=>(q>>1)&1);
+ const stages=[];
+ for(let h=1;h<P;h*=2){const q=BigInt(h),run=((1n<<q)-1n)<<q;let m=0n;for(let i=0;i<P;i+=2*h)m|=run<<BigInt(i);stages.push([q,m]);}
+ const lanes=new Uint32Array(P*P),cost=new Uint8Array(P*P);
+ let x=0n;
+ for(let j=0;j<(L+J)*P;j++){
+   x=((x<<1n)|BigInt(B[j]^B[j+d*P]))&R;
+   if(j<P)continue;
+   let y=x;
+   for(const [q,m] of stages)y^=(y<<q)&m;
+   const ystr=y.toString(2),a=j&(P-1),v=a*P;
+   for(let r=0;r<P;r++)lanes[v+r]=(lanes[v+r]<<1)|(ystr.charCodeAt(ystr.length-1-r)===49?1:0);
+   if(j>=L*P){
+     const cap=L===32?4294967295:(1<<L)-1;
+     for(let r=0;r<P;r++){const k=v+r;if(cost[k]<3)cost[k]=Math.max(cost[k],model.cost((lanes[k]&cap)>>>0));}
+   }
+ }
+ let min=Infinity,best,global=Array(4).fill(0),examples;
+ for(let a=0;a<P;a++){
+   const count=Array(4).fill(0);for(let r=0;r<P;r++){count[cost[a*P+r]]++;global[cost[a*P+r]]++;}
+   const score=count[1]+2*count[2]+3*count[3];if(score<min){min=score;best=a;examples=count;}
+ }
+ return {P,L,d,J,T,prime:p.at(-1),cutoff:d*P,min,best,examples,global,dictionary:model.d,pairs:model.d2};
+}
+for(const [P,d,want] of [[4096,64,12285],[1024,512,3070]]){
+ const a=packed(P,32,d,3);if(a.min!==want)throw Error(JSON.stringify(a));console.log(a);
 }
 ~~~
