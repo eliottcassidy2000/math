@@ -26,4 +26,4 @@ are both nonsquares. Their sum is c=2+8L². At p=3 the unit L gives c=1, with pa
 | 5,7,11,13,17 | 82 | 303 | 85,085 |
 | 5,7,11,13,17,19 | 37 | 1,272 | 1,616,615 |
 
-For the last wheel the best floor-one tent instead has cap 16,016, while the unrestricted walk frontier is already 29. A modular tent is not a consecutive prime run: any further prime not dividing its physical period mass eventually kills that particular repetition.
+For the last wheel the best floor-one tent instead has cap 7,734, while the unrestricted walk frontier is already 29. A modular tent is not a consecutive prime run: any further prime not dividing its physical period mass eventually kills that particular repetition.
