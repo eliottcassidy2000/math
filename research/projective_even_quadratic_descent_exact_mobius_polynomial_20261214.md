@@ -44,7 +44,7 @@ For the first layer put m=s/2. At X^1 the base m² cancels with −m·m. At X² 
 
 ## Independent replay
 
-All 65,556 masks over F4, F16, and F64 combined were checked by testing every trace-one translation directly, including empty and full banks. The generated counts agreed exactly with the polynomial.
+All 65,554 masks over F4, F16, and F64 combined were checked by testing every trace-one translation directly, including empty and full banks. The generated counts agreed exactly with the polynomial.
 
 ```javascript
 
