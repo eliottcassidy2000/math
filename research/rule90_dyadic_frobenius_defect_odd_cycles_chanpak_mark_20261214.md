@@ -50,8 +50,17 @@ On Z[[Z]] use the commuting ring endomorphisms phi_p: Z↦Z^p, fixing coefficien
     C_p(f)^q phi_p(C_q(f)) = C_q(f)^p phi_q(C_p(f))
                          = f^(pq)/phi_(pq)(f).
 
-At repeated p, C_p(f)^(p^(k−1)) is exactly the integral comparison whose first nontrivial layer we calculated. No choices of a scalar eigenline or extra residue phase are made on the overlaps. This is a finite test of the requirement “keep a common marked integral lift”: specialization at Z=1 is compatible with the Frobenius maps and the gluing identity, yet is not faithful on the repeated-prime comparison layer. The noncommutation here is between *forgetting the phase and detecting the first nonzero layer*, not a failure of the commuting Frobenius maps themselves.
+At repeated p, C_p(f)^(p^(k−1)) is exactly the integral comparison whose first nontrivial layer we calculated. No choices of a scalar eigenline or extra residue phase are made on the overlaps. This is a finite test of the requirement “keep a common marked integral lift”: for the marked line, use the Frobenius-stable localization Z[Z,(1+2Z^r)^(−1): r≥1]. Its 2-adic completion specializes both at Z=1 and at the marked three-cycle, and specialization at Z=1 intertwines the Frobenius lifts with the identity on Z_2. It retains the gluing identity but is not faithful on the repeated-prime comparison layer. We are not evaluating arbitrary formal power series at a unit. The noncommutation here is between *forgetting the phase and detecting the first nonzero layer*, not a failure of the commuting Frobenius maps themselves.
 
 This provides one concrete model of the distinct-prime compatibility and repeated-prime carry without a global positivity theorem, height bound, archimedean norm or absolute shtuka. Its integer characteristic-zero sector is exactly where the continuous axis and the discrete reduction stop being interchangeable.
 
 Archive draws: [repdigit rotation](https://github.com/eliottcassidy2000/math/blob/532ef5bceb0b695b5394d2bacbfc657f02255b18/05-knowledge/results/procgen_repunit_20260924_digits_rotation_repunits.md) suggested separating fixed and primitive rotation sectors; [marked Penrose dissection](https://github.com/eliottcassidy2000/math/blob/532ef5bceb0b695b5394d2bacbfc657f02255b18/05-knowledge/results/session71_dissection_norm_alignment_20261026/session71-penrose/REPORT.md) keeps side marks even when the product agrees; the [edge-rooted Moore grid](https://github.com/eliottcassidy2000/math/blob/532ef5bceb0b695b5394d2bacbfc657f02255b18/05-knowledge/results/moore57_gewirtz_exact_cover_20261124/moore-paired-branches.md) distinguishes the marginal and mixed summands before testing a purported equivalence. None supplies a prime-side height bound.
+
+
+## The continuous 2-adic coordinate of this discrete carry
+
+For a unit x in a 2-adically complete torsion-free chart with U=phi_2(x), put E=(x²−U)/(2U), so C_2(x)=1+2E. Then C_2(x)^2=1+4(E+E²). The continuous 2-adic interpolation of its repetitions is exp(t log(C_2(x)^2)) for t in Z_2. The normalized tangent is
+
+    log(C_2(x)^2)/4 ≡ E+E² mod 2.
+
+Only the linear term of log(1+4a)/4 survives modulo 2. Thus the extra square at 2 is the additive map E↦E²+E in the normalized tangent, with kernel F_2 on each characteristic-two residue field. It is invisible in the scalar residue field F_2 but can survive immediately in the rank-two field F_4. In the three-cycle sector, x=1+Z has C_2(x)=−1 and its interpolated tangent is zero exactly; x=1+2Z instead has normalized tangent one modulo two. For the scalar specialization x=3, the comparison square is 9 and its normalized tangent vanishes modulo two. This is a common continuous/discrete gluing test for the actual marked unit, not a definition of global shtukas.
