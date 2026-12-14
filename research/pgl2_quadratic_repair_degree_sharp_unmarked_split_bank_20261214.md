@@ -46,3 +46,19 @@ The small remaining fields are s=5 with d=4 and s=9 with d=4 or 8. Explicit choi
 These are the same size-optimal construction, with a finite stability check instead of the generic moment test. At d=2 the five-point theorem handles all split fields without any small-field qualification.
 
 For the smallest case d=2, the single-cycle criterion also shows **every stable six-set over odd quadratic fields descends**: one long cycle would have to include both eigenpoints, which the compensating inversion handles, and a longer cycle cannot fit. Stable size-seven classes also descend by the same size argument. The size-five obstruction is therefore genuinely isolated before the two-long-cycle layer. None of these results is a claim about arbitrary extension degree or a global absolute shtuka.
+
+## Exact number of size-optimal split banks
+
+Hardy's [two-subline rigidity proof](https://github.com/eliottcassidy2000/math/blob/565fab49f1af5d0137a8adb19b9ee835d8e7caa4/research/hardy_odd_quadratic_projective_exact_repair_spectrum_20261214.md) lets one count all the minimal banks, not merely exhibit one. For every power of two d≥4 dividing s−1 there are exactly
+$$
+ \frac{s-1}{4}
+$$
+projective classes with minimum repair multiplier d at the sharp size 2d+1. Remarkably this number is independent of d in the split lane.
+
+The lower-bound geometry already shows that any minimal bank has the normalized form X=H∪aH∪{∞}. Its stable return has norm a primitive generator of H. Multiplying the return by a scaling in H multiplies the norm by a square in H, so fix a single primitive ζ and assume N(a)=ζ without losing any bank. There are s+1 choices of a. Exactly two are bad:
+- a rational parameter solves a²=ζ. Its whole bank already lies in the rational chart.
+- a trace-zero parameter with a²=−ζ yields a scaling by a that exchanges H and aH, and composing this scaling's inverse with the return gives pure Frobenius.
+
+Since d≥4 divides s−1, −1 is a square in F_s. If ζ is a square the first equation has two rational roots and the trace-zero equation has none. If ζ is a nonsquare the first has no rational roots and the second has two nonrational roots with conjugates −a. These are exactly the cases where either a is rational or a² belongs to H: in the latter case a² is rational, so a^s=±a. For every remaining parameter the two distinct rational sublines F_s∪{∞} and aF_s∪{∞} are intrinsic: each meets the bank in d+1≥5 points, while any other rational subline meets each in at most two (a subline is determined by three of its points). Their common points are 0 and ∞, of which only ∞ belongs to the bank. Hence every projectivity identifying two such banks fixes both and is a scaling. The linear stabilizer is exactly H and every lift has norm order d, as above.
+
+For two parameters with N(a)=N(a')=ζ, scaling equivalence requires a'H=aH or a'H=a^−1H. The common norm restricts this to a' in {a,−a,ζ/a,−ζ/a}. All four are distinct for the good parameters. The s−1 good parameters therefore give exactly (s−1)/4 classes. This also removes the finite small-field qualifications from the exact count; the earlier two-moment proof is a separate intrinsic-point certificate for generic parameters.
