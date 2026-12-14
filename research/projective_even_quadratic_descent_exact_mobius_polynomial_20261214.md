@@ -75,3 +75,50 @@ return {s,b,n,normalized:answer,classes:answer.map(v=>v/s)};
 }
 console.log([main(1,0x7),main(2,0x13),main(3,0x43)]);
 ```
+
+## Addendum: exact relative 2-power degree, not just degree two
+
+Let K=F_(s^m), σ(x)=x^s, with s even and m≥2 a power of two. A nonsplit class, and only such a class among the normalized stable classes, is a u-invariant bank passing the same trace-period test 1∉Tr(L). The normal form is u=x^s+b, Tr(b)=1. To see its necessity, a lift with odd norm order can be powered to order m; otherwise its m-th power is a unipotent involution. Conjugate its unique fixed point to infinity. The affine slope has norm one and is normalized away by a scaling (the image of c↦c^(s−1) is the norm-one group). A further scaling in F_s normalizes the nonzero trace of b to 1. The Sylow and affine arguments of Sections 1–2 now give exactly s u-invariant representatives per nonsplit class. The m-th power is T₁ rather than the square; the Galois quotient still has 2-power order, and all the slope and trace computations are unchanged.
+
+There is an exact finite coefficient formula using only a lattice of invariant subspaces and fixed-space dimensions. Put A=Tr⁻¹(F₂)/F₂·1 and A₀=ker Tr/F₂·1. The endomorphism N=σ−1 on A is nilpotent. For each N-invariant W≤A, let H be its preimage in K. Give W=0 weight 1, nonzero W≤A₀ weight 0, and all other W weight alpha_d as above with d=dim_F₂(W/NW). For every divisor j of m put b_j=b+σb+⋯+σ^(j−1)b and
+
+    fixed_H(j) =
+        0, if b_j∉H+im(σ^j−1);
+        s^j |H ∩ im(σ^j−1)| / |H|, otherwise.
+
+Set c_H(1)=fixed_H(1) and c_H(j)=[fixed_H(j)−fixed_H(j/2)]/j for j>1. The exact projective obstruction polynomial, marking physical bank size, is
+
+    (1+t)/s · sum_(W invariant) alpha(W)
+                        product_(j|m)(1+t^(j|H|))^c_H(j).
+
+Indeed the module lattice of an interval U≤W has zero Möbius value unless NW⊆U. For a direct proof induct through the submodules of W/U: only submodules inside the kernel of induced N contribute, and their Gaussian Möbius sum is zero when that kernel is nonzero and proper. If induced N is zero, this is the ordinary Gaussian Möbius function. As NW lies in A₀, the weighted indicator formula reduces to the same hyperplane inversion on W/NW. Finally u^m=T₁ acts trivially on K/H, so its coset permutation has only 2-power cycle lengths dividing m. The displayed fixed formula solves the linear equation σ^j x−x+b_j∈H and divides by |H|. Thus no enumeration of banks is required.
+
+**Example.** For fourth-power Frobenius on F256 (s=4,m=4), the invariant-subspace calculation has just 37 subspaces. It gives 8 obstructed classes each at sizes 8 and 9, 120 each at sizes 16 and 17, and 150,270,089 each at sizes 128 and 129. Directly testing the trace-one shifts on all single and double unions of the 32 finite cycles verifies the first two coefficients. The full-generator square Frobenius on the same field is a different problem and has 6,435 at each middle size.
+
+```javascript
+
+function run(e,m,poly){
+const f=e*m,s=1<<e,q=1<<f,V=Array.from({length:q},(_,i)=>i);
+const mul=(a,b)=>{let r=0;while(b){if(b&1)r^=a;a<<=1;if(a&q)a^=poly;b>>=1;}return r;};
+const power=(x,j)=>{for(let i=0;i<e*j;i++)x=mul(x,x);return x;};const tr=x=>{let t=0;for(let j=0;j<m;j++)t^=power(x,j);return t;};
+const b=V.find(x=>tr(x)===1),up=(x,j)=>{for(let k=0;k<j;k++)x=power(x,1)^b;return x;};
+const A=V.filter(x=>(x&1)===0&&(tr(x)===0||tr(x)===1)).map(x=>x>>1);
+const add=(L,w)=>{if(L.includes(w))return L;return L.concat(L.map(v=>v^w));};
+const bag=[[0]],keys=new Set(["0"]);
+for(let i=0;i<bag.length;i++)for(const w of A)if(!bag[i].includes(w)){let L=bag[i];for(let j=0;j<m;j++)L=add(L,power(w<<1,j)>>1);L=L.slice().sort((a,b)=>a-b);const a=L.join();if(!keys.has(a)){keys.add(a);bag.push(L);}}
+const n=q/(2*m),res=Array(n+1).fill(0n);
+for(const W of bag){
+ const out=W.some(x=>tr(x<<1)===1);if(!out&&W.length!==1)continue;
+ const NV=new Set(W.map(x=>x^(power(x<<1,1)>>1)));const d=Math.log2(W.length/NV.size);let alpha=out?-1n:1n;if(out)for(let j=1;j<d;j++)alpha*=1n-(1n<<BigInt(j));
+ const H=new Set(W.flatMap(x=>[x<<1,(x<<1)^1])),P=Array(n+1).fill(0n);P[0]=1n;let last=0;
+ for(let j=1;j<=m;j*=2){let fx=0;for(const x of V)if(H.has(x^up(x,j)))fx++;fx/=H.size;const c=(fx-last)/j;last=fx;const w=j*H.size/(2*m);if(c && !Number.isInteger(w))throw Error("not on the cycle lattice");for(let t=0;t<c;t++)for(let k=n;k>=w;k--)P[k]+=P[k-w];}
+ P.forEach((v,i)=>res[i]+=v*alpha);
+}
+let qc=res.map(x=>{if(x%BigInt(s))throw Error("not integer");return Number(x/BigInt(s));});
+const cyc=[],seen=new Set();for(const x of V)if(!seen.has(x)){let y=x,c=[];do{seen.add(y);c.push(y);y=up(y,1);}while(y!==x);cyc.push(c);}
+const A1=V.filter(x=>tr(x)===1),N=cyc.length,small=[];
+for(const k of [1,2]){let v=0;for(let i=0;i<N;i++)for(let j=k===1?i:i+1;j<(k===1?i+1:N);j++){const Z=new Set([...cyc[i],...cyc[j]]);if(!A1.some(d=>[...Z].every(x=>Z.has(x^d))))v++;}if(v/s!==(qc[k]??0))throw Error("bad");small.push(v/s);}
+return {s,m,invariantSubspaces:bag.length,normalizedStart:small,counts:qc};
+}
+console.log([run(2,4,0x11b),run(3,2,0x43),run(1,8,0x11b)]);
+```
