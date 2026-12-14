@@ -9,7 +9,7 @@ Index slices by 5-exponent, rows by 2-exponent and columns by 3-exponent. One or
      2  1 -3        3 -6  3       -5  5  0
      2 -2  0       -2  2  0        0  0  0
 
-The 5-prefix cost alone is 34/4; sitewise maxima across all three directions give 90/8. In particular a quarter can occur even with the last 5-slice binary on both other axes; the denominator is created by the competing prefixes, not by a large support in that slice.
+The 5-prefix cost alone is 38/4; sitewise maxima across all three directions give 90/8. In particular a quarter can occur even with the last 5-slice binary on both other axes; the denominator is created by the competing prefixes, not by a large support in that slice.
 
 ## Finite certificate and exhaustiveness
 
