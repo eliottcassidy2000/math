@@ -42,3 +42,34 @@ Over \(\mathbb F_{2^8}\) the exact full-walk costs for \(k=1,\ldots,8\) are
 The first two additional coefficients do not improve the cost at all: shrinking the unit orbit is offset by a newly visible Frobenius period. This is a concrete partial-frame effect that the comparison of just the two endpoints does not expose.
 
 Three archive transfers: [the Collatz mod-27 marked rank clock](https://github.com/eliottcassidy2000/math/blob/cb0bce5556561d0ee35af2615ba93dd8c8f4e979/05-knowledge/results/fermat_collatz27_moore_pythagorean_elliptic_binary_clock_20261212.md) keeps a branch period distinct from what a residue can see; the [arithmetic continuation map's integral jets](https://github.com/eliottcassidy2000/math/blob/cb0bce5556561d0ee35af2615ba93dd8c8f4e979/05-knowledge/results/research_continuation_map_20261208.md) retain just a partial ordered comparison; the [definition-reconstruction ledger](https://github.com/eliottcassidy2000/math/blob/cb0bce5556561d0ee35af2615ba93dd8c8f4e979/05-knowledge/results/absolute_reconstruction_20261209/README.md) emphasizes marking multiplicity without assuming a geometric descent theorem. The jet model above is finite and proves no arithmetic conjecture.
+
+## Cumulative edits are a different objective, even with every prefix bound enforced
+
+The [average named/blind separation](https://github.com/eliottcassidy2000/math/blob/29844f070e403a9dfcd4aab5ce7a36a306f91c2d/research/projective_frobenius_basis_blind_prime_power_walk_exact_carry_cost_20261214.md#the-average-cost-has-a-separation-too) motivates a distinction for intermediate jets. The canonical selector is minimax at **every prefix**, but at intermediate precisions it does not minimize total edits subject to those same optimal prefix bounds.
+
+Its own total is cheap to compute exactly. At denomination \(W\) with smaller capacity \(S\), write \(C_-(x)\) for cumulative edits in the smaller selector through size \(x\), and let \(h\) be the unit. If \(x>S\), put \(j=\lceil(x-S)/W\rceil\). Then
+\[
+ C(x)=C_-(x-jW)+j\,[2W-h+C_-(S)-C_-(S-W+h)].
+\]
+Every copy of \(W\) contributes the same reset and an intervening tail of the old walk. Equivalently the bracket is the complete cost of a reset plus the repeated tail. Precompute these brackets in increasing denomination order, querying two smaller prefixes each time; thereafter any exact cumulative cost takes one downward pass. This is about the canonical selector and does not assume total optimality.
+
+For the actual minimum at a finite stock, put one vertex at each feasible occupancy vector of each size (one coordinate per denomination). Between consecutive sizes retain a transition iff its cost \(\sum_i W_i|a_i-b_i|\) is at most the proved optimal prefix bound for the target. This cost is the true minimum for the two occupancies: keep \(\min(a_i,b_i)\) named blocks at each denomination. Such minimal-overlap choices can be made at every step successively without constraining the next transition, since no terminal block names are prescribed. A layered shortest path therefore gives the exact total optimum among all physically named walks meeting all prefix bounds. This is the minimization counterpart of the [surviving-block counting rule](https://github.com/eliottcassidy2000/abstract-structures/blob/d2498bc347a2890cb75b85a344f327cdc191ee20/cards/marked-ray-escape/coherent-bank-walk-counting.md).
+
+For \(\mathbb F_{2^8}\) the complete finite result is:
+
+| Jet \(k\) | Canonical total | Least total under all sharp prefix budgets |
+|---|---:|---:|
+| 1,2,3 | 1538 | 1538 |
+| 4,5 | 1290 | 1082 |
+| 6 | 1066 | 938 |
+| 7 | 874 | 810 |
+| 8 | 746 | 746 |
+
+The difference starts early at \(k=4\). Here denominations \(2,4,8,16,32,64\) have stocks \(1,3,2,2,2,2\). Follow the canonical walk through size 30, where its cumulative cost is 74 and its occupancy is \((1,3,2,0,0,0)\). At sizes \(32,34,36,38,40\) use occupancies
+\[
+ (0,0,2,1,0,0),\ (1,0,2,1,0,0),\
+ (0,1,2,1,0,0),\ (1,1,2,1,0,0),\ (0,2,2,1,0,0).
+\]
+The added costs are \(30,2,6,2,6\) rather than \(30,2,6,2,14\), with exactly the same endpoint occupancy and the same worst step. In particular the walk can then resume the canonical choices of occupancy, retaining suitable actual blocks, and the saving survives. The fixed-frame panel can therefore require either a worst-step budget alone or a worst-step budget plus a cheaper entire itinerary.
+
+To replay the table: group the height masses by \(W_j(k)\) to get the stocks. Enumerate bounded occupancy vectors by size, start the empty vector at cost zero, and at each size update the least cost of a target occupancy by the minimum over the preceding occupancies with transition cost at most \(2L-2\). Sum the costs of the explicit greedy occupancies for the middle column. The weighted \(\ell^1\) transition is exact by the retained-block argument above.
