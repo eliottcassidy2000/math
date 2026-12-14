@@ -53,3 +53,68 @@ If a high 2-axis is present without a high 3-axis, the other axes are all binary
 - [Knight-torus defensive cuts](https://github.com/eliottcassidy2000/math/blob/8c626077a7544d289bc6145220a3e0192b0c98bb/04-computation/experiments/sixseven_20261006_knight_torus_block.py) quotient edge-blockers by point-group symmetry but retain orbit witnesses. Here the alternating orbit extension is uniquely forced rather than selected by a symmetry convention; that is what makes the norm descend without a correction.
 - [Pisano split/inert clocks](https://github.com/eliottcassidy2000/math/blob/8c626077a7544d289bc6145220a3e0192b0c98bb/04-computation/experiments/wall_sun_sun_20261014/pisano_facts.py) distinguish global return time from the individual fields’ clocks. In the present setting the simultaneous register is a sum of sitewise maxima, not a maximum of single-read totals. In either case swapping the two aggregations requires a proof.
 - [Type II code enumerator versus realizability](https://github.com/eliottcassidy2000/math/blob/8c626077a7544d289bc6145220a3e0192b0c98bb/01-canon/theorems/THM-487-the-72-frame.md) separates formal nonnegative data from an actual object. Here the analogous gap can be priced exactly: the first new negative-prefix pattern at the third threshold has the same raw degree as the second threshold and still pays one full H.
+
+## Exact fourth-threshold census
+
+A finite enumeration in the bounded-core quotient gives **seven** additional discrepancies up to sign at exactly 4H, independently of the bank. Through 4H, normalized minimum degrees are integral, with counts 1, 2, 4, 7 up to sign; the four relevant small-prime signatures all give the same census. This is an exact finite computation in addition to the analytic third-threshold classification.
+
+The code below reproduces the exhaustive check. It uses exponents 0..3 on the 2-axis and 0..2 on the 3-axis, deliberately retaining zero rows/columns even when a block has a smaller bound. For a 3-line represent its weights by (u,v−u,−v); the contribution of this direction before the sitewise max is 2(|u|+|v|). For a sole 2-axis, every entry is bounded by half the absolute mass budget because the line sums to zero. These facts prove the enumeration bounds. The last row is determined by the column sums. The final convolution joins the independent prime-free blocks and retains orientations until the end.
+
+~~~python
+from itertools import product
+from collections import Counter
+from fractions import Fraction
+
+def census(S):
+    s = len(S)
+    m = 4 if 2 in S else 1
+    n = 3 if 3 in S else 1
+    result = Counter({Fraction(0): 1})
+    for b in range(1, 5):
+        if any(b % p == 0 for p in S):
+            continue
+        cap = (4 * 2**s) // b
+        if n == 3:
+            h = cap // 2
+            rows = [(u, v-u, -v) for u in range(-h, h+1)
+                    for v in range(-h, h+1)
+                    if v % 3 == 0 and abs(u)+abs(v) <= h]
+        else:
+            h = cap // 2 if m == 4 else cap
+            rows = [(u,) for u in range(-h, h+1)]
+        if m == 4:
+            grids = (T + (tuple(-sum(R[j] for R in T) for j in range(n)),)
+                     for T in product(rows, repeat=3))
+        else:
+            grids = ((R,) for R in rows)
+        counts = Counter()
+        for A in grids:
+            cost = 0
+            for i, j in product(range(m), range(n)):
+                w = A[i][j]
+                if w % (2**max(i-1, 0)*3**max(j-1, 0)):
+                    break
+                M = abs(w)
+                if m == 4:
+                    a = sum(A[k][j] for k in range(i))
+                    M = max(M, abs(a)+abs(a+w))
+                if n == 3:
+                    a = sum(A[i][k] for k in range(j))
+                    M = max(M, abs(a)+abs(a+w))
+                cost += M
+            else:
+                if cost <= cap:
+                    counts[Fraction(b * cost, 2**s)] += 1
+        nxt = Counter()
+        for i, a in result.items():
+            for j, c in counts.items():
+                if i+j <= 4:
+                    nxt[i+j] += a*c
+        result = nxt
+    return result
+
+for S in ((), (2,), (3,), (2, 3)):
+    assert census(S) == {0: 1, 1: 2, 2: 4, 3: 8, 4: 14}
+~~~
+
+The empty small-prime signature stands for a nonempty bank all of whose primes exceed four.
