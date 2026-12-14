@@ -37,6 +37,18 @@ Equivalently normalize the two outlier equations to g₁(x)=g₂(x)=1. Then B co
 $$
  0\le B\le \left\lfloor \frac{\binom{s}{k-2}}{k-1}\right\rfloor .
 $$
-The marked difference of the two normalized outliers is essential; knowing only that the word has distance two does not give B. For a full direction set in the plane, for example, B records whether the line through the center and the two-outlier intersection is one of the two changed directions or an unchanged direction.
+The marked difference of the two normalized outliers is essential; knowing only that the word has distance two does not give B. In a plane B is one exactly when the line through the center and the two-outlier intersection has a direction present in the bank. It cannot have either outlier's direction, so a full direction set gives B=1 and the exact distance-two escape count 2q−4 whenever such a word exists.
 
 This is a finite affine comparison and a deletion–restriction stability law, not a result about more general non-MDS column banks or cross-prime gluing. The replay exhausts 160,645 affine cosets in 28 extended Reed–Solomon configurations, including 6,440 distance-two cases.
+
+## A full conic sees one quadratic character after two offsets
+
+For rank k=3 take the full projective conic bank, with normals (1,t,t²) for t∈F_q and (0,0,1) at infinity. Move the two outlier labels to 0 and infinity by the projective action on the parameter line. Then the normalized difference vector has form ν=(r,0,s), r,s nonzero. The span of the normals at distinct t,u in F_q^* contains ν exactly if tu=−s/r: the line through those normals has equation (tu,−(t+u),1)·x=0. So the secant count is the number of distinct unordered pairs of the involution t↦−s/(rt):
+$$
+ B=\begin{cases}
+ (q-3)/2,&q\text{ odd and }-s/r\text{ a square},\\
+ (q-1)/2,&q\text{ odd and }-s/r\text{ a nonsquare},\\
+ (q-2)/2,&q\text{ even}.
+ \end{cases}
+$$
+Thus on odd fields there are precisely two possible distance-two signed gaps, differing by one: (q−2)²−B. For odd q≥7 both occur, and the two classes have equal size: a distance-two word has a unique nearest codeword because the code distance is q−1≥6, and for each pair of outlier positions the nonzero normalized error ratio is equidistributed between squares and nonsquares. Over even q the gap has only one value at distance two. The quadratic character refers to the *marked ratio*, not to the size of the bank.
