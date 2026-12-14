@@ -1,0 +1,72 @@
+# A short unmarked endpoint has a Poisson–Gamma law for a typical exposed wheel unit
+
+**Independent growing-wheel retention only.** This is a conditional-on-the-start result (in probability over its wheel class), not just a mixture over start locations. It complements [Hadamard's fully marked short-step law](https://github.com/eliottcassidy2000/math/commit/f0397a2b203f4963699e117164591ee870059dcd) and [Euler's Bernoulli-polynomial wrapped-Gamma expansion](https://github.com/eliottcassidy2000/abstract-structures/commit/cf8d1c35f554601edbfc9311ce1bdf1ed02f89d6). Dropping the mark changes both the critical scale and the shape of the curve.
+
+## Model and result
+
+Work in odd-index coordinates, so j means a physical advance of 2j. Let W be a squarefree product of odd primes, let P=phi(W)/W→0, and choose the starting wheel class U uniformly among the units mod W. The positive index j is eligible iff U+j is a unit. Independently retain each eligible site with probability p→0. Let J_r be the position of the r-th further retained site, with r fixed. Write L=1/(pP), and take powers of two m with mp→lambda in (0,infinity). Assume p^(-1) grows faster than any fixed power of 1/P, as it does in the dyadic Granville model.
+
+If A is a uniform residue mod m independent of U, set
+```
+        Z_(r,U)(A) = m P(J_r mod m=A | U).
+```
+For a typical exposed U, the empirical distribution over residues A of these likelihoods converges weakly in probability to
+```
+        Z_r = lambda sum_(t in Pi) f_r(t),
+        f_r(t) = t^(r−1) exp(−t)/Gamma(r)  (t>0),
+```
+where Pi is a Poisson process on the positive real line with rate 1/lambda. In particular the conditional residue TV tends in probability to F_r(lambda)=E|Z_r−1|/2. For any fixed finite collection of r, the likelihoods converge jointly using the **same** Poisson cloud. The covariance of the limiting likelihoods is
+```
+        Cov(Z_r,Z_s) = lambda Gamma(r+s−1)/(2^(r+s−1) Gamma(r) Gamma(s)).
+```
+The fully marked wrapped-Gamma law uses an orderly progression of survivor indices. In this unmarked law eligible indices themselves have a random profile across a typical exposed start's residue classes; replacing them by a spaced lattice misses the effect.
+
+## 1. The exposed start still has the Gamma envelope in physical coordinates
+
+Let C_U(x) count the eligible j in (0,x]. For every fixed T, p C_U(tL)→t uniformly on [0,T] in probability over U. To see this, use the first and second factorial moments of broad windows, treating the allowed start as an additional fixed offset 0. For k distinct positive offsets, after dividing out the probability P that U is a unit, their joint probability is P^k times the normalized product
+```
+        prod_(q|W) (1−nu_q/q)/(1−1/q)^(k+1),
+        nu_q = number of distinct classes of 0,j_1,...,j_k mod q.
+```
+Truncate at y=c log L for small constant c. The small-prime modulus is at most L^(1/4), so averaging each j_i over any interval of length comparable to L gives the uniform CRT product with mean one. The product above y differs uniformly from one for distinct positive offsets: a collision prime divides one of the nonzero differences O(L), and the sum of reciprocal collision primes >y is O_k(log L/(y log y))=o(1). Noncollisions contribute O_k(1/y). Coincident offsets discarded in the small-prime average cost at most O_k((log y)^(k+1)/L). This proves the first two moments and the concentration at each fixed t, since PL=1/p→infinity. Monotonicity then gives compact-uniform-in-t convergence by a fixed grid.
+
+Given U, the exact mass at eligible j is p times the Binomial(C_U(j−1),p) probability of r−1. The law of small numbers, uniform for Poisson mean in [0,T+1], now gives
+```
+        P(J_r=j | U) = p [ f_r(j/L) + o_P(1) ]
+```
+on the eligible central sites. The uniform error sums to o_P(1) on (0,TL] because their number times p is tight. The exact probability of reaching the r-th success outside this window converges in probability to the Gamma tail, so we can subsequently send T to infinity. No assertion uniform in all starting wheel units is needed or made.
+
+## 2. Two independently sampled residue fibers decorrelate over the exposed unit
+
+Put H=L/m; then H is comparable to 1/P, H→infinity, and m grows faster than every fixed power of H. In a uniform residue A, the positions j=A+mh, on division by L, differ from h/H by at most 1/H. For bounded nontrivial intervals of t, the h-ranges consequently have lengths comparable to H. Consider jointly two independent uniform residues A and B **using the same U**. The eligible clouds in the two fibers converge jointly to independent Poisson processes of rate 1/lambda; the independence is what will yield concentration rather than merely a marginal law.
+
+Here are the mixed factorial moments. For fixed k specified offsets from the two fibers, use the preceding normalized CRT product with root 0. For primes at most y=c log H the CRT modulus is at most H^(1/4); independent h choices are asymptotically uniform there, even conditional on A and B, because m is coprime to the wheel. The normalized expected factor is one (condition on U being a unit, then each offset is uniform). With A≠B the two fibers do not intersect; discarding a=b entirely is legitimate for distributional convergence, and its total contribution to any fixed factorial moment is O_k(H^k/m)=o(1) even before eligibility. Repeated h choices within one fiber are excluded in the factorial moment; removing them from the truncated CRT average costs O_k((log y)^(k+1)/H). The same-fiber differences have form m(h_i−h_j), so their odd collision primes >y have total reciprocal O_k(log H/(y log y)) uniformly. The product of these factors can be pulled out with relative error o(1), without multiplying that error by the worst small-prime factor.
+
+The remaining collision pairs are with the root, or between two distinct residue fibers. Their differences D have the form A+mh, B+mh, or A−B+mh, all bounded in magnitude by O(L), and are nonzero in the factorial sum. For each squarefree d, conditioning on B if necessary gives P(d|D)≤1/d+1/m (up to a factor 1+o(1) if conditioned on A≠B; one can equivalently bound on the event while using the unconditioned average). Expand the majorant prod_(q>y,q|D)(1+C/q). Its mean minus one is
+```
+        O_C(1/y + (log L)^C/m),
+```
+since the first reciprocal sums are bounded by prod_(q>y)(1+C/q²)−1, and the 1/m error uses sum_(d≤O(L)) C^omega(d)/d ≪_C (log L)^C. The same bound works at any fixed power of the majorant by increasing C. Hölder combines the finitely many root and cross pairs; the tail away from collisions also has log O_k(1/y). The truncated small-prime factor is at most O_k((log y)^(k+1)), so the expected remaining tail error, including this factor, is o(1). The h interval endpoints shifted by A/m or B/m affect at most O(1) positions; the same mixed factorial estimates on fixed compact intervals or a thin outer strip remove this shift, and the root 0 itself is never counted.
+
+Thus the factorial moments are those of independent Poisson counts in both fibers and all prescribed disjoint intervals in each fiber: each interval's expected count is its length times HP→1/lambda. These moments determine the Poisson laws. This two-fiber calculation uses both the Palm root and the same hidden wheel phase. Treating one randomly chosen fiber as optically typical without the second calculation would not prove the result.
+
+## 3. From two fibers to a typical conditional TV
+
+For a fixed compact t-window and any bounded continuous test of the weighted likelihood vector, its expectation over the residue A and exposed class U converges by the one-fiber result. The second moment of the average over A is the two-fiber expectation, which converges to the square of that limiting mean. Hence the average converges in L2 over U. The Gamma approximation in step 1 gives negligible average error over residues, and the tails have mean Gamma tail in probability for the original vector and in expectation for the Poisson vector. Remove the truncation. For TV take the bounded continuous test min(1,z) and use mean-one likelihoods. This proves the claimed typical-exposed-start limit, not an annealed assertion obtained by averaging the endpoint probabilities first.
+
+In the actual *random* [Granville construction](https://arxiv.org/html/2612.17568v1), freeze the wheel in the interior of an original dyadic block and expose a start chosen uniformly from one period of eligible sites. Conditioning that site to be retained leaves the future choices independent. The allowed phase is uniform, the log varies negligibly over that period and the O(log x) observation window, and the varying Bernoulli probabilities can be coupled to the frozen p in each fixed central window at o(1) cost. The joint scale assumption holds because P is of order 1/log log x and p is of order 1/(P log x). The modulus in physical integer coordinates is 2m, so its critical scale is 2/p = P log x. This is a different short-step scale from the rank-n Gaussian endpoint and does not give a law for an adversarially specified phase, an actual unconditioned n-th start near a block boundary, or any actual prime.
+
+## The two ends and the longer-rank connection
+
+As lambda↓0, the Poisson-integral CLT and its second moment give
+```
+        F_r(lambda) ~ sqrt(lambda integral f_r(t)^2 dt/(2 pi)).
+```
+Thus the unmarked curve already has a square-root dense end for one success, unlike the polynomial wrapped-Gamma curve in the marked lattice spacing. As lambda↑infinity,
+```
+        1−F_r(lambda)
+          = [log lambda+(r−1) log log lambda−log Gamma(r)+1+o(1)]/lambda .
+```
+Indeed the interval with f_r≥1/lambda has upper endpoint log lambda+(r−1)log log lambda−log Gamma(r)+o(1), with lower endpoint tending to zero. One arrival in it supplies full overlap. Outside it the expected Gaussian-replacement (here Gamma) weight is (1+o(1))/lambda by the Gamma tail; the lower suppressed tail contributes o(1/lambda). Truncating the overlap of outside weights differs from their sum in expectation by at most half its squared mean: for weights 0≤w_i≤1, the first Bonferroni bound on 1−prod(1−w_i) is sum w_i−sum_(i<j)w_i w_j, and this product expression is at most min(1,sum w_i). Independence of disjoint Poisson ranges controls overlap between the central and outside events. This gives the constant +1, not solely the central support length.
+
+Finally take r→infinity *after* this fixed-r model limit and set lambda=ell sqrt(r). Under t=r+sqrt(r)u the Poisson rate becomes 1/ell and sqrt(r) f_r(r+sqrt(r)u)→phi(u) in L1. Thus these curves converge to the [Poisson–Gaussian transition](https://github.com/eliottcassidy2000/math/commit/8076e01db0e6f9079d3c96da69d887ad600c65) at parameter ell. This is a sequential-limit link, not a uniform theorem for growing r.
