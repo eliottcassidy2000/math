@@ -33,6 +33,19 @@ For large split p, Pr(V_p=0)=1−2/p, Pr(V_p=1)=2/p+O(p⁻²), and the contribut
 
 The reciprocal sum over split primes diverges (for instance from the prime number theorem in fixed progressions), so these finite products tend to zero. The order of limits matters: every use of Hooley is for a fixed polynomial, so **no uniformity in the marked modulus is assumed**. The upper hit density is zero. Equivalently, a linear first moment for divisor incidences can be carried by a vanishing fraction of arguments; averaging the conditional incidence mean before clipping at 1 would miss this.
 
+
+### The optimal tilt of this detector is Ford's exponent
+
+For any fixed 0<t<1 the same clipping bound uses min(1,z)≤z^t. At split p,
+```
+E[((1+V_p)/E_p)^t] = 1 − 2(1+t−2^t)/p + O_t(p^-2).
+```
+Taking all suitable split primes through Z, the fixed-field split-prime Mertens estimate gives a product of order (log Z)^−(1+t−2^t). The strongest exponent of this detector occurs at t*=−log(log 2)/log 2, where 2^t*=1/log 2. The exponent is
+```
+δ = 1 − (1+log log 2)/log 2.
+```
+This is the same constant that occurs in [Ford's integer divisor-interval theorem](https://annals.math.princeton.edu/2008/168-2/p01), here appearing as a fractional-moment distinction between argument density and incidence mass. In this proof Z is the **marked-prime cutoff**. It is not the physical X cutoff: for each Z, X goes to infinity first. The coincidence does not establish an error of order (log X)^−δ or the Ford–Qian critical-scale conjecture.
+
 ## 3. Natural density one and the leading star height
 
 Remove each root a that has a distinct positive partner b<a at a square contact, and also the finitely many roots that fail the basic port-label conditions or have a²≤D. This is an independent set: in each conflict the larger root was removed. For a∈(X/2,X] and b<a, the factorization
