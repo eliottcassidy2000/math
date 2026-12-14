@@ -1,0 +1,11 @@
+# Programmed factor columns reduce anchor packing to one item per on column
+
+This combines [the programmable consecutive-prime blocks](https://github.com/eliottcassidy2000/math/blob/998d941f0f581f26ff4ea2f7907c12fdf23f06c8/research/gilbreath_factor_bank_programmable_columns_rule90_20261214.md) with [the private-target packing rule](https://github.com/eliottcassidy2000/math/commit/1ae57fc84a1c2e00a1dc5a1908410f01503a0149).
+
+An anchor is a positive integer below the first launch, and covers a marked label if the gcd exceeds one. For a programmed block, the exact number of anchors bounded above by Y (Y below the first launch) is bin packing with product capacity Y: make one item qₐ for each active address column, and one item equal to the least prime factor of each individual label in an inactive column. An item exceeding Y means infeasibility. The active designated prime is the least factor of every label in that column because all other factors exceed the padded corridor width, and the width was chosen above qₐ.
+
+**Lower bound.** Choose one representative label per active column and all inactive labels. They are pairwise coprime. Assign every representative to an anchor covering it, then choose one common prime from that anchor and the representative. The chosen primes on each anchor are distinct, so their product divides the anchor. Replacing each chosen prime by the corresponding least factor decreases that product. This yields a packing into at most the number of anchors used.
+
+**Upper bound.** Use the product of the items in a bin as one anchor. In an active column the designated prime already covers every label; an inactive item covers its own label. All these gcd witnesses are proper because the anchor is smaller than every target.
+
+**Fixed-cap consequence.** Choose the qₐ first and then Y≥∏ₐqₐ. In the CRT avoidance step include every prime ≤Y, except for the active qₐ (where the designated phase is used). This is legal: small primes divide the spacing, and at larger primes the number of excluded residues is smaller than the prime. For arbitrarily long true-prime blocks with the same prescribed constant prime residue word, all-on is covered by one anchor ≤Y; any off column makes the full bank impossible under that same cap, regardless of the number of anchors. No density or independence of fold-selected marks is claimed.
