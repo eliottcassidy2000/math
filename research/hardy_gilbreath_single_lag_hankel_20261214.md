@@ -66,3 +66,11 @@ if(v!==707772817)throw Error("archival value");
 for(let d=2;d*d<=v;d++)if(v%d===0)throw Error("not prime");
 console.log(cases+" full-rank modular certificates, and archive prime "+v);
 ```
+
+## At lag 16 the exceptional ranks are exactly 31
+
+[The independent full-rank proof for nonunits](https://github.com/eliottcassidy2000/math/commit/34f8cb22b48a37897eadd3bfe1cc68be169a931f) makes the natural next question what actually happens at an algebraic unit. [A concurrent calculation](https://github.com/eliottcassidy2000/math/commit/1a466822085b6a0640993ebb94416666fe02a8a4) likewise identifies the alternating-mode zeros. The loss is exactly one dimension at each of these two biases, as follows.
+
+There are exactly two roots in (−1,0): substituting b=−x gives −x+2x²−2x⁸−x¹⁶ with two sign changes, and the three exact signs above already force two. Let b be either root. Its monic minimal polynomial divides the monic polynomial b¹⁵+2b⁷−2b−1, the negative of Q_3(b)/b. This reduces to X¹⁵+1 modulo 2, which is squarefree (its derivative is X¹⁴ and the constant term is 1). Hence the minimal polynomial has odd discriminant and Q(b) is unramified at 2. Every nontrivial subfield of a dyadic cyclotomic field is totally ramified at 2, so its intersection with Q(b) is trivial. The dyadic cyclotomic fields are Galois, so the dyadic cyclotomic polynomials keep their degrees over Q(b).
+
+Now for the orders 4, 8, 16 the folded difference coefficient is respectively Q_2(b)=b+b²−b⁴−b⁸, Q_1(b)=b−b⁴, and Q_0(b)=b−b². All are strictly negative for −1<b<0. At order 32 the primitive proof above works over Q(b) because z¹⁶+1 remains irreducible there. The trivial mode is positive. Thus only the order-two Fourier mode vanishes: the exact real Hankel rank is 31 at both biases, while the period stays 32. Rank 31 concerns a linear representation. It is not a claim that a 31-state nonnegative model exists. [Separate positive-model obstruction](https://github.com/eliottcassidy2000/math/commit/303b10601f66e9707e6f0947dd69845c89025ca0).
