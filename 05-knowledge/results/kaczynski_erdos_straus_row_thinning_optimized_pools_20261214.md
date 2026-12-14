@@ -1,0 +1,46 @@
+# Random thinning removes the deletion-entropy loss in the near-quarter row sieve
+
+[The conditional prime-pool sieve](https://github.com/eliottcassidy2000/math/commit/4e6681c686cbed36ccdbe3467cabcf6df9c5d459) gives a stretched-log exceptional bound for a restricted first denominator. Its [distinct-row version](https://github.com/eliottcassidy2000/math/commit/7b19d849b14d3156583ae420a4d5758e21ae6c94) deletes all possible small sets of rows by a union bound, paying extra logarithmic factors. Instead use one independent coin per **row**, not per factor tuple. This gets the full saving scale as the number of guaranteed distinct rows.
+
+**Theorem.** Fix \(A>0\), \(0<a\le A,\ a<1\), and \(w>1\). Let
+\[
+0<\eta<\min\!\left\{\frac{a\log w}{\log(1+w)},\frac{(1-a)\log w}{w}\right\},
+\qquad W=(\log X)^\eta .
+\]
+Apart from \(O_{A,a,w,\eta}(X e^{-W})\) exceptions, every prime \(p\equiv1\bmod4\) in \([X,2X]\) has at least \(\lfloor W\rfloor\) **distinct** smallest denominators in Erdős–Straus representations with \(0<4x-p\le(\log X)^A\). The certificates can be taken from the [single product target \(-1\) bank with no small-divisor conditioning](https://github.com/eliottcassidy2000/abstract-structures/commit/62ce929919778c83aeb3fa121dc02775852cf81a). The theorem is not a claim about every prime or about the unrestricted exceptional set.
+
+## Why averaging over a thinning costs no simultaneous CRT levels
+
+Use the parameters of the single-target bank. For each admissible row \(m\), let \(u_m\) be its expected tuple-witness mass in the independent CRT model; put \(\mu=\sum_m u_m\). Choose \(c>\eta/\log w\) with the strict overlap and transfer inequalities from the source. Then \(\mu/W\to\infty\), and \(\max_m u_m=o(1)\): the latter follows from the upper last-pool residue mass and \(c\log(1+w)<a\), using \(\phi(m)=m^{1-o(1)}\) uniformly on the specified row interval. Suppress each row with probability \(1/2\), independently, and write \(\mu'\) for the retained mass. With \(u_m\le1\) for large \(X\),
+\[
+\Pr(\mu'<\mu/4)\le
+e^{\mu/4}\prod_m(1+e^{-u_m})/2
+\le e^{-\kappa\mu},
+\qquad \kappa=(1-e^{-1})/2-1/4>0.
+\]
+Indeed \(1-e^{-u}\ge(1-e^{-1})u\) on \([0,1]\).
+
+For **each fixed good thinning**, the original argument gives \(O(Xe^{-4W})+X^{o(1)}\) integer exceptions. Apply its final last-pool trimming at mass \(4W\) instead of \(W\). The model's intersection sum and maximum neighbor mass only decrease in absolute terms: originally the sum is \(o(\mu)\), hence \(o(\mu')\) on good thinnings. Suen's bound still gives independent no-event probability \(\exp(-\Omega(\mu'))=o(e^{-40W})\). Active-label overflow, CRT truncation degrees, and floor-error budgets in the source are unchanged up to constants. Specifically the first-pool estimate is uniform on every subset of the original labels, the second Bonferroni degree remains \(O(W)\), and the two strict inequalities on powers of \(\log X\) continue to give \(X^{o(1)}\), uniformly over thinnings. There is **no summation of CRT moduli across different thinnings**: take the expectation of this uniform integer bound. On the exponentially rare bad thinnings use the trivial count \(O(X)\). Thus the average number of primes with no remaining certified row is \(O(Xe^{-4W})+X^{o(1)}\).
+
+For any particular prime \(p\), let \(R(p)\) be the number of distinctly certified rows in the original bank. The probability over thinning that it has no certified row is exactly \(2^{-R(p)}\), regardless of how many factor tuples certify any row. Therefore
+\[
+\sum_{\substack{X\le p\le2X\\p\equiv1\ (4)}}2^{-R(p)}
+\ll Xe^{-4W}+X^{o(1)}.
+\]
+Primes with \(R(p)<W\) each contribute at least \(2^{-W}\), which proves the asserted bound (with room in the exponential constant). This argument upgrades existence to a fractional-exponential moment of **physical rows** without a deletion-set entropy term.
+
+## Optimizing the stated pool budget; mixing widths cannot improve that budget
+
+For the coefficient model in the single-target proof, a pool of log–log width \(w>1\) earns \(\log w\) in the witness exponent, pays \(\log(1+w)\) in the overlap constraint, and pays \(w\) in the CRT width constraint. For any mixture of widths, write \(u=w/\log(1+w)\) and \(v=\log w/\log(1+w)\). The function \(v\) of \(u\) is strictly concave. In fact put \(\lambda=\log(1+w)\), \(h=\log w\); \(u\) is increasing, and the sign of the derivative of the slope \(dv/du\) is the sign of
+\[
+\lambda\left(\frac{h+1/w}{(1+w)^2}-\frac{\lambda}{w^2}\right)<0.
+\]
+To see negativity, \(h<\lambda\) and \(w<(1+2w)\lambda\) for \(w>1\). Jensen with weights proportional to each pool's \(\log(1+w)\) says that a common width at the same total CRT-width-to-overlap ratio gives at least as much witness exponent. This is a statement about the **two budget inequalities used in that proof**, not an upper bound on what other pool arguments might do.
+
+For common width the optimal \(a\) is the lesser of \(A\) and \(\log(1+w)/(w+\log(1+w))\). The unconstrained optimal width is the unique \(w_*>1\) solving
+\[
+w+\log(1+w)=w\log w\bigl(1+1/(1+w)\bigr);
+\]
+the difference has derivative \(-\log w(1+1/(1+w)^2)<0\). Numerically \(w_*=3.221740768\ldots\), \(A_*=\log(1+w_*)/(w_*+\log(1+w_*))=0.308934182\ldots\), giving the exponent supremum \(0.250949111\ldots\) in this budget. For \(A<A_*\), use the unique larger width satisfying \(\log(1+w)/(w+\log(1+w))=A\); the supremum there is \(A\log w/\log(1+w)\). This follows because that balancing value of \(a\) is decreasing in \(w\), \(\log w/\log(1+w)\) is increasing, and the unconstrained optimum decreases once \(w>w_*\). All actual sieve exponents remain strictly inside the budget. The same optimized range now works for a power-of-log **number of distinct smallest denominators** outside the corresponding exceptional set.
+
+**Archive draws.** The [Gilbreath-invisible higher-order sieve interactions](https://github.com/eliottcassidy2000/math/commit/9cf88dccfc597f075696d33e8aee93bc20f38412) show why thinning factor tuples would retain hidden dependencies; thinning physical rows is exact at the final average. The [twisted Pollock birthday laws](https://github.com/eliottcassidy2000/math/commit/c8a5a4a807c4f747dcee0e37907f156c3e1afad0) distinguish an event count from collisions in its observed projection. The [speed-independent trapezoid overlap](https://github.com/eliottcassidy2000/math/commit/feab0fdfe007f4ff911e9f6f51883e9bfecb8ba6) offers a separate case where two visible tradeoff parameters reduce to one invariant ratio, as in the Jensen step.
