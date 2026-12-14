@@ -1,6 +1,6 @@
 # The RH sign test needs only the unmarked quintic mod-p count
 
-Use the [weighted prime-knot sign criterion](https://github.com/eliottcassidy2000/math/blob/ae2e93715e885aecb75a16d2faa5ddb5da31680a/research/hadamard_gilbreath_quintic_one_log_rh_prime_knots_20261214.md) and the [zero-mean Artin branch trace](https://github.com/eliottcassidy2000/math/blob/ba0bbb466e68c38acaa35b989cfe9d2d276d0321/research/hadamard_gilbreath_quintic_wheel_regularized_elliptic_euler_product_20261214.md). Let W_p be the number of missed residues of x^4(x+1) in the plain field F_p. Forget the Pell/critical branch marker and do not pass to mod p^2. Then RH for 50.a3 is equivalent to the single inequality
+Use the [weighted prime-knot sign criterion](https://github.com/eliottcassidy2000/math/blob/ae2e93715e885aecb75a16d2faa5ddb5da31680a/research/hadamard_gilbreath_quintic_one_log_rh_prime_knots_20261214.md) and the [zero-mean Artin branch trace](https://github.com/eliottcassidy2000/math/blob/ba0bbb466e68c38acaa35b989cfe9d2d276d0321/research/hadamard_gilbreath_quintic_wheel_regularized_elliptic_euler_product_20261214.md). Let W_p be the number of missed residues of x^4(x+1) in the plain field F_p. Forget the critical branch marker and do not pass to mod p^2. Then RH for 50.a3 is equivalent to the single inequality
 ```
 sum_{5<p<=X} (30 W_p-11p) p^(-19/20) log(p) log(X/p) >= 0
 ```
