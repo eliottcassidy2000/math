@@ -29,3 +29,11 @@ B(k)=4M^2k^2-2Mk+2
 the real interval of k with \(X\le B(k)\le2X\) has length \(\asymp\sqrt X/M\). It tends to infinity because \(\epsilon<1/2\); rounding therefore leaves \(\gg X^{1/2-\epsilon}\) integer k. Its increments in the band are \(O(M\sqrt X)\). All these caps admit the same \(w\) and satisfy \(w-5\gg_\epsilon\log B\). Holding w fixed instead gives positively many caps on the square-root count scale for every fixed additive bonus.
 
 This replaces the double exponential height cost of matching a long list of wheels by a quadratic value evaluated on one primorial progression. The structural mark is not just a norm: the two Gaussian coordinates have no common inert prime anywhere in the progression.
+
+## Quantitative cap-count versus bonus
+
+The argument in fact gives the sharp constants of this particular wheel budget. Set K freely, choose the largest \(w\equiv1\bmod3\) with \((K-17\sqrt K)/16-4>w+1\), and then \(w=K/16-O(\sqrt K)\). For any fixed \(0<\eta\le1/2\), let K be the largest integer for which the odd primorial through K is at most \(X^\eta/100\). The prime number theorem gives \(K=(\eta+o(1))\log X\). The quadratic progression then contains \(\gg X^{1/2-\eta}\) caps in **every** sufficiently large dyadic interval \([X,2X]\), each with bonus at least
+\[
+\left(\frac{\eta}{16}-o(1)\right)\log X.
+\]
+For \(\eta=1/2\), the absolute slack 100 ensures at least one coefficient k in the progression even if the interval length does not tend to infinity. This gives the \((1/32-o(1))\log X\) bonus in *every* dyadic interval, not only an unbounded sequence. Independently, [Littlewood obtains the same parabolic identity](https://github.com/eliottcassidy2000/math/blob/6bdfe915d10ef4de0b884562244b78d9273b1428/research/gilbreath_parabolic_norm_equal_ramps_logarithmic_fifth_tail_20261214.md) in the equivalent parameter \(t=2s\). The extra conclusion here is the count throughout a specified interval, and its tradeoff against the achieved bonus.
