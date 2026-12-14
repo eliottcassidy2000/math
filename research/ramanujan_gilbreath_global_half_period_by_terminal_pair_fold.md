@@ -78,3 +78,9 @@ const out=check(42);
 if(out.counter || out.tested!==85620 || out.spikeSkipped!==346) throw Error('unexpected check');
 console.log(out.tested);
 ```
+
+## Sharpness at every dyadic scale
+
+For any dyadic L≥1, take defect ones on the two intervals [0,L−1] and [3L,4L−1], and choose a rail constant on blocks of length L with alternating block values. The last defect is j=4L−1, so P=4L. The rail is clean with exact period 2L=P/2, and the tape is outside the single-spike orbit. Thus the theorem's uniform half-period cannot be reduced.
+
+For L=1 the tape has defects at 0 and 3. The first flags are not adjacent, and all test rails vanish from time 1 onward; the clean rail is alternating. It is not a spike phase because the four spike phases at 3 are {3}, {2,3}, {1,3}, and {0,1,2,3}. To double L, copy each flag and rail bit into an aligned pair of sites (2i,2i+1). At even times the paired flag rows give internal checks zero and crossing checks exactly the smaller tape's checks. At odd times the flags occupy only right endpoints so no check is active. The rail period doubles. Finally, if I(g) were a spike phase, its exponent would have to be odd because its last two flags are both one. Applying Δ⁻¹ then gives D(g) as an even phase of the original last spike, and squaring the old difference decimates to one smaller step, Δ²D=DΔ′. Thus g itself would be in the smaller spike orbit, which it is not.
