@@ -6,9 +6,11 @@
 ```
 There is an explicit cap-one graph G_k on 3N vertices with 3q^(5k) edges. It blocks all cap-two single-edge insertions, all insertion-only repairs confined to one center, and all old-edge remote centers. Nevertheless, for any fixed b≥2, the maximum insertion-only gain at cap b is
 ```
-3(1−O_b(η_k)) F_b(N),
+3 F_b(N) + O_{q,b}(η_k F_b(N)),
 ```
 where F_b(N) is the maximum edge count on N vertices with every edge in at least one and at most b triangles. In particular, already at cap two it admits an insertion-only gain N^(2−o(1)). The large repair can even preserve cap one. These hosts are not cap-one extremizers.
+
+Weil [independently obtained the synchronized product and the cap-two asymptotic](https://github.com/eliottcassidy2000/math/blob/b02b57ef19eac5f4d928a84e7ab399e89e434e72/research/weil_erdos600_norm_product_zero_page_or_host_20261214.md). The additional estimate here handles every fixed cap, including the range where extra cross-part edges really are eligible.
 
 This uses [Ramanujan's quadratic norm lift](https://github.com/eliottcassidy2000/math/blob/d4d71c0884555891cf31f27e7c12135e0c21c094/research/ramanujan_erdos600_quadratic_norm_lift_vertical_batch_20261214.md) and the archive's [direct-product page ledger](https://github.com/eliottcassidy2000/abstract-structures/blob/93b82775eef11552842753c363161bbe2c0cdfae/abstract-concepts/direct-product-page-budget-thinned-fiber-repair.md). The critical distinction is that the *old edge condition* is a conjunction across coordinates, whereas a within-part *zero-codegree certificate* is a disjunction. Taking powers of the graph expands the repair reservoir rather than merely replicating its small vertical cliques.
 
@@ -35,4 +37,4 @@ such labels in a different part. The total number of any additionally admissible
 
 For any graph H with N vertices and between one and b pages on every edge, map its vertices to Z_k by a uniform random bijection. Each edge lands on a forbidden pair with probability η_k; a triangle with at least one such edge is bad with probability at most 3η_k. Retain the union of the edges of the good triangles. Every retained edge gets at least one triangle and at most b, because the entire result is a subgraph of H. Every edge not retained belongs to at least one bad triangle, so at most three edges per bad triangle are lost. The number of original triangles is at most be(H)/3. Therefore some bijection retains at least (1−3bη_k)e(H).
 
-Take H extremal independently in the three parts. This proves the gain is between 3(1−3bη_k)F_b(N) and 3F_b(N)+o(η_k F_b(N)). At b=1 the same lower construction works. The phenomenon is that a host with no local insertion at all still has an asymptotically full same-order reservoir on each part when moves are organized by whole triangles. This is a structural testbed, not the unrestricted extremal-gap theorem.
+Take H extremal independently in the three parts. This proves the gain is between 3(1−3bη_k)F_b(N) and 3F_b(N)+o(η_k F_b(N)). At b=1 the same lower construction works. Given H, the favorable labeling can also be found deterministically by conditional expectation: after each partial bijection, the survival probability of any named triangle can be computed by enumerating the remaining placements of its at most three unmapped labels. Choose each next image to avoid decreasing the expected number of surviving triangles; the same edge-loss bound follows. The phenomenon is that a host with no local insertion at all still has an asymptotically full same-order reservoir on each part when moves are organized by whole triangles. This is a structural testbed, not the unrestricted extremal-gap theorem.
