@@ -48,3 +48,13 @@ Choose x=t·1+εδy with the sign ε matching D_0. The fractional score Q=∑_(i
 If instead L>10^(−6)e, put y_i=(sgn(d_i−d)−mean sgn(d_i−d))/2. Then ∑d_i y_i=L/2 and y^T A y/2≥−e. Taking x=t·1+βy, β=10^(−7)δ, gives gain at least tβ L/2−β²e≥cδ e, which also dominates cδ² d sqrt(m). This handles high imbalance without invoking a spectral claim about the whole graph.
 
 Apply the [nonedge-pivot then clique rounding](https://github.com/eliottcassidy2000/math/blob/82fc58a7b169cbe16f10520ac62df39b007764be/research/erdos600_partial_blowup_positive_four_vertex_rounding_20261214.md) at loss at most 1/3. Positive multiplicities 1 or 2 keep every named triangle witness and create a true cap-two graph. At a bounded first-gap order n, the result forces F_1(n)/n²−F_1(m)/m²≥n^(−1/2−o(1)) for every fixed-interior parent m. It gives no upper bound on how many such uphill orders there are.
+
+## Addendum: nearly doubling intervals with a shrinking endpoint margin
+
+The proof in fact provides a universal c>0 in the correction cδ²F_1(m)/sqrt(m)−1/3, allowing δ to shrink. Use the [uphill-chain argument](https://github.com/eliottcassidy2000/each-problem/blob/5eeb6d94e2faccba6025412525d748a6aed1a6c2/erdos-600/macroscopic-clean-gap-windows.md) with this precise margin. For every fixed η∈(0,1/2) and ε>0, there are arbitrarily large m such that every integer n in [(1+η)m,(2−η)m] has first gap > n^(3/2−ε) (for ε≥3/2 use any smaller ε). More generally, fix 0<α<3/4 and 0<ε<3/2−2α. For arbitrarily large m, all integers n in
+```
+[m+ceil(m^(1/4+α)), 2m−ceil(m^(1/4+α))]
+```
+have first gap > n^(2α−ε).
+
+Indeed on the shrinking interval δ≥m^(−3/4+α), so the bonus is at least m^(2α−o(1)). If every sufficiently large parent m had a child n in its indicated interval whose gap was at most the threshold, then a(n)=F_1(n)/n² would exceed a(m) strictly by the positive bonus less the threshold. Iterating such children gives an unbounded strictly uphill sequence from a positive a(m), contrary to triangle removal. The fixed-margin case is the same with δ≥η. This is a statement for infinitely many parent intervals, not all sufficiently large orders.
