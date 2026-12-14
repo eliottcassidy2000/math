@@ -35,3 +35,17 @@ No smaller subset size can ever move, by sharp 3-transitivity. Over F₄ and F�
 Finally, each moved four-set class is generic. The exceptional anharmonic stabilizers give the unique harmonic and equianharmonic classes (coincident in characteristic three where appropriate), which are Frobenius-stable. A generic class has projective subset stabilizer of order four: the Klein four subgroup of S₄ acts trivially on the cross ratio, and the other six quotient phases are distinct. Thus the number of moved *labeled four-subsets* is (total classes minus fixed classes) times |PGL₂(F_q)|/4.
 
 This is a finite projective classification. The gap between named triples and unordered four-point configurations is located exactly; it is not a descent theorem for arbitrary Grassmann or absolute-shtuka charts.
+
+## Stable four-set classes always have stable charts
+
+The [size-eight nonsplit chart](https://github.com/eliottcassidy2000/math/blob/3a86186ce559f56d6a2323c78681e3b318c048d0/research/grassmann_F16_frobenius_stable_orbit_nonsplit_descent_20261214.md) shows that class stability need not imply chart stability. It cannot happen for four-subsets, in any finite field.
+
+More precisely, take a representative ordered four-tuple with ratio λ. The possible point permutations induced by φ on a stable chart in that projective class are exactly the conjugacy types of σ∈S₄ such that:
+- σ has order dividing d;
+- the image of σ in the anharmonic quotient S₄/V₄ sends λ to φ(λ) (choose the convention of reordering the tuple by σ).
+
+Necessity is immediate from the permutation of a stable chart. For sufficiency the ratio identity supplies a unique projectivity g taking the four φ-images to the σ-reordered points. Then T=gφ acts on the four points as σ, so T^d is a projectivity fixing three distinct points and is the identity. Lift T to a semilinear map on F_q². Its d-th power is a scalar, which lies in F_s because it commutes with T. Multiply the lift by a scalar whose norm cancels that value (finite-field norm surjectivity follows from cyclicity of the multiplicative groups). The adjusted lift now has d-th power one. The same averaging-polynomial argument as above, with d terms instead of three, supplies a fixed basis. In that basis T is φ, giving a stable chart already over F_q.
+
+To see that an admissible σ always exists, if φ fixes λ use the identity. Otherwise a stable anharmonic orbit supplies g₀∈S₃ with g₀(λ)=φ(λ). The g₀-cycle containing λ has length 2 or 3 and that length divides d. Its length equals the order of g₀, since g₀ itself has order 2 or 3. A transposition of S₃ lifts to a transposition of S₄ and a 3-cycle lifts to a 3-cycle, so the order need not grow. The obstruction at eight points is exactly what this order-preserving lift prevents here.
+
+For example, a stable but nonrational generic ratio of degree two permits a (2,1,1) cycle chart and permits a 4-cycle chart only when 4 divides d. A stable generic ratio of degree three permits the (3,1) chart. The number of stable ratio classes without a parameter representative in F_s is exactly B(s,d)−B(s,1); a lack of a rational ordered parameter is therefore strictly weaker than failure to descend the unordered chart. Thirteen direct field/power checks enumerate φ-stable four-subsets as unions of φ-cycles and recover every predicted fixed class.
