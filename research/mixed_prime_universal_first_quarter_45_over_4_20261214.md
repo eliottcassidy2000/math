@@ -1,6 +1,6 @@
 # The first quarter threshold is universal: 45/4, exactly when 2,3,5 are present
 
-At normalized degree at most 45/4, every mixed-prime bank has only integer and half-integer costs, **except** that a bank containing 2,3,5 has exactly two oriented discrepancies at 45/4 with odd quarter numerator. They are the unique footprint from the [exact 2,3,5 census](https://github.com/eliottcassidy2000/math/blob/b17427515680069a3e6fdb6ab1a8db864?raw=1), extended by the binary factors. Thus adding arbitrary extra primes cannot manufacture an earlier quarter, and leaving out any one of 2,3,5 removes this first quarter altogether. In the three-sheet bank H=120 and the threshold is 1350 base sites.
+At normalized degree at most 45/4, every mixed-prime bank has only integer and half-integer costs, **except** that a bank containing 2,3,5 has exactly two oriented discrepancies at 45/4 with odd quarter numerator. They are the unique footprint from the [exact 2,3,5 census](https://github.com/eliottcassidy2000/math/blob/902e26113ba4b4e398eebe1623f5a3ee5e586b9c/research/mixed_prime_first_quarter_cost_2_3_5_20261214.md), extended by the binary factors. Thus adding arbitrary extra primes cannot manufacture an earlier quarter, and leaving out any one of 2,3,5 removes this first quarter altogether. In the three-sheet bank H=120 and the threshold is 1350 base sites.
 
 ## Reduce all banks to two triple signatures
 
