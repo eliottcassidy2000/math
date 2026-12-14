@@ -1,0 +1,15 @@
+# A consecutive CRT overlap cluster needs only its local difference rows
+
+Extend the [one- and two-row overlap lifts](https://github.com/eliottcassidy2000/abstract-structures/commit/c281cd64ef7d417bb88b600d4c10c45b3e9113d6). Take a strict absolute-difference comparison chart on n raw sites, with any positive baseline realization of span H. Each site has a prescribed residue modulo m_i. Suppose all nontrivial pairwise gcd overlaps lie inside one block of k+1 consecutive sites. Put G=lcm_{i<j} gcd(m_i,m_j). Then all residue targets can be attained with the entire chart intact, at span at most
+
+    H + (n−1)(G−1) sum_{j=0}^{k−1} (n−2)_{down j}.
+
+For fixed cluster width the surcharge is polynomial, O_k(G n^k); the absolute placement uses a final translation and does not enlarge the span. This formulation permits genuine congruence cliques; if a prime divides the gcd of two adjacent overlaps, it automatically creates non-adjacent overlaps as well. No claim about consecutive primes is made.
+
+## Signed antidifference with one marked anchor at each level
+
+Reduce arbitrary representatives of the requested raw residues in the block modulo G. Run the fixed signed comparison chart on this little residue triangle: a child residue is the difference of its two parents, with the chart's prescribed sign. Retain the residue of the leftmost cell of each row r=1,...,k in that triangle. Those are k nested anchors. Given them, signed antidifference within the block reconstructs its first row of raw adjacent magnitudes modulo G. This is triangular with unit diagonal, no invertibility of a long signed step count is needed.
+
+Start by adding a number in [0,G−1] to the whole depth-k row, chosen to hit its anchor. All subsequent difference rows remain unchanged. Then reconstruct each successively higher row, stopping at depth 1. Once the deeper row's nonnegative perturbation is fixed, integrate its entries with the chart signs to obtain the change in the shallower row, initially with an arbitrary additive constant. Subtract the minimum of this integrated change and add a number in [0,G−1] to hit that row's anchor. Every change is now nonnegative, so the row's positive baseline values remain positive. The deeper row is exactly the desired absolute difference of the new row because each signed step has its prescribed sign and the required positive magnitude. This proves the chart is preserved through the reconstruction.
+
+If A_r is the greatest entry increase at depth r, then A_k<=G−1 and A_r<=(n−r−1)A_(r+1)+G−1 for 1<=r<k. The span of the integrated change is no larger than the sum of step magnitudes. Integrating depth 1 into the raw row increases the span by at most (n−1)A_1, giving the estimate. The raw differences inside the block now agree with all required differences modulo G, and hence modulo each pairwise gcd. Between any other sites there is no condition. The generalized CRT supplies one translation meeting all the original moduli; adding a multiple of their lcm makes it positive without changing the span.
