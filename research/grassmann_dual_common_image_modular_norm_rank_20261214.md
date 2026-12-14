@@ -41,3 +41,17 @@ Every factor exceeds one since d−k>k. For k<r≤d−k only the larger plane ha
 An exact binary RREF replay in dimensions 3 through 7 checked all 90 choices of (d,r,k) against the formula, counting the free planes by the rank of their projections and dividing by 2^r. It includes the ranks 64 and 112 above. The proof, rather than the replay, handles all q.
 
 This extends the [shared-seam atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/1985e0d265d76152cd74143af5499206c259ccdf/abstract-concepts/fano-modular-joint-return-rank-and-shared-seam.md). It is an exact operation on jointly marked permutation matrices, not a construction of an absolute shtuka or a statement about arithmetic Frobenius without a shared frame.
+
+## Full rectangular family: the rank and fixed-frame tests can diverge
+
+The same argument applies to the whole marked rectangle H=Hom(B,A) with V=A⊕C⊕B, dim A=a, dim B=b and dim C=d−a−b. This complements the [rectangular common-fixed-plane result](https://github.com/eliottcassidy2000/math/blob/d6e0a9cff624d0084460cd715f8f984a2a11b4c8/research/weil_rectangular_grassmann_returns_gap_and_minimal_frames_20261214.md). For a k-plane W put S=W∩A and U=π_B(W). The stabilizer consists of T with T(U)⊂S, since T only changes the A-component. For fixed S,U of dimensions s,u, passing to V/S writes W/S as a graph over a (k−s)-plane in C⊕B projecting onto U. The resulting multiplicity of its marked coset orbit is
+
+    q^((a−s)(k−s−u)+u(d−a−b−k+s+u)) [d−a−b choose k−s−u]_q.
+
+The factors count the plane over the projection, choices of its linear lift to A/S, and division by the orbit size q^((a−s)u). When s=a or u=0 several marked descriptions yield the same stabilizer H, so they should be added rather than read as distinct stabilizers.
+
+Freeness requires S=0 and U=B: if U≠B take a nonzero T killing U, and if S≠0 take a nonzero T with image in S. Thus the rectangular norm rank is
+
+    q^(ak+b(d−a−k)−ab) [d−a−b choose k−b]_q,
+
+supported on b≤k≤d−a. When b>a and k<d/2, the large-side rank exceeds the small-side rank exactly when a≤k≤d−b; otherwise both vanish. Where both ranks are positive, divide one by the other as above: the powers of q cancel, leaving the product over i=a,…,b−1 of (1−q^(−(d−k−i)))/(1−q^(−(k−i))), strictly greater than one. For a=b the ranks agree, and interchanging a,b reverses the gap by annihilator duality. For example in a 2-by-3 rectangle with d=6 and q=2, both point/hyperplane norm ranks vanish, although the common fixed-frame test separates. On complementary two- and four-planes the norm ranks are 0 and 4. This is a boundary of the modular polynomial observer, not a contradiction to the fixed-frame theorem.
