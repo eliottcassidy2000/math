@@ -67,3 +67,43 @@ check(one===9&&oneDeep===45&&last.join()==="0,1,2");
 ```
 
 The computation does not imply prime occurrence or any bound at the prime-2 wall.
+
+## Addendum: one reliable bit rescues compacted deletion
+
+Replace the Hamming conflict graph with the graph joining deletion-descendant sets that intersect. This graph can be colored with one reliable bit on a shortest width **8**, uniquely at depth **43**, offset **6**. The deepest valid chart is depth **47**, offset **0**, all ten cells. With a reliable bit, deletion thus costs *less* than a flip in this finite channel, despite being impossible without a reliable bit. The checksum must be supplied separately and itself remain intact.
+
+After the same enumerator, append:
+
+```js
+const S=shapes(), G=S[59].map(w=>w.slice(2).map((x,i)=>(x-w[i+1])/2));
+
+let w=G.map(g=>g.map(x=>x&1)), best=Infinity, opt=[],deep=-1, good=[];
+function isBip(A){
+ const c=[];for(let i=0;i<A.length;i++)if(c[i]===undefined){
+  c[i]=0;const q=[i];
+  for(const u of q)for(const v of A[u]){if(c[v]===undefined){c[v]=1-c[u];q.push(v)}else if(c[v]===c[u])return false;}
+ }
+ return true;
+}
+for(let d=0;w[0].length;d++){
+
+ const n=w[0].length;
+ for(let k=3;k<=n;k++)for(let j=0;j+k<=n;j++){
+  const A=w.map(()=>[]), B=new Map();
+  w.forEach((r,i)=>{
+   const u=r.slice(j,j+k).join(""), a=new Set;
+   for(let t=0;t<k;t++)a.add(u.slice(0,t)+u.slice(t+1));
+   for(const v of a){
+    const b=B.get(v)??[];
+    for(const h of b){A[i].push(h);A[h].push(i)}
+    b.push(i);B.set(v,b);
+   }
+  });
+  if(!isBip(A))continue;
+  if(k<best){best=k;opt=[]}if(k===best)opt.push([d,j,A]);
+  if(d>deep){deep=d;good=[]}if(d===deep)good.push([k,j]);
+ }
+ w=w.map(r=>r.slice(1).map((x,i)=>x^r[i]));
+}
+if(best!==8||deep!==47||JSON.stringify(opt.map(x=>x.slice(0,2)))!=="[[43,6]]"||JSON.stringify(good)!=="[[10,0]]")throw Error("deletion checksum");
+```
