@@ -64,3 +64,14 @@ For a unit x in a 2-adically complete torsion-free chart with U=phi_2(x), put E=
     log(C_2(x)^2)/4 ≡ E+E² mod 2.
 
 Only the linear term of log(1+4a)/4 survives modulo 2. Thus the extra square at 2 is the additive map E↦E²+E in the normalized tangent, with kernel F_2 on each characteristic-two residue field. It is invisible in the scalar residue field F_2 but can survive immediately in the rank-two field F_4. In the three-cycle sector, x=1+Z has C_2(x)=−1 and its interpolated tangent is zero exactly; x=1+2Z instead has normalized tangent one modulo two. For the scalar specialization x=3, the comparison square is 9 and its normalized tangent vanishes modulo two. This is a common continuous/discrete gluing test for the actual marked unit, not a definition of global shtukas.
+
+
+## Mixed cyclic lengths: loss on the thickened triangle is exactly one layer
+
+This combines the odd-sector calculation with [Euler's integral even-cycle test](https://github.com/eliottcassidy2000/abstract-structures/blob/6712b4eb54139480f40b30b51b924781803fee64/cards/marked-ray-escape/rule90-cyclic-integral-lifetime-and-cut-alias.md) and [Gauss's mixed carry ledger](https://github.com/eliottcassidy2000/math/blob/58d6a1ee600cd90e9018bc476ca4233005cc146b/research/rule90_carry_ledgers_tournament_digits_and_integral_frobenius_20261214.md). Let the period be 2^r d with d odd. In characteristic two the cyclic polynomial is (Z^d−1)^(2^r), so an irreducible factor f of Z^d−1 has thickness N=2^r. Multiplication by the unmarked normalized first defect has kernel dimension, over the base field F_2,
+
+    min(2^k−4,N)                on f=Z−1;
+    2                           on f=1+Z+Z² if 3 divides d;
+    0                           on all other factors.
+
+This follows by writing the multiplier as a unit times f^e on the f-primary piece; multiplication by f^e has kernel dimension deg(f) min(e,N). On the triangle sector the multiplier has precisely one f-factor. Thus the reduced triangle mode cancels, but at any nontrivial dyadic thickness the defect recovers N−1 of its N layers, even before adding a mark. On the same thick chart the marked-triangle multiplier is Z²(1+Z²)=Z²(1+Z)²: it has zero kernel on the entire triangle section, and loses only min(2,N) layers on the constant section. This is a rank statement about the normalized comparison, not a claim of six-functor gluing or actual-prime periodicity.
