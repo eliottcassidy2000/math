@@ -42,3 +42,9 @@ M−1
 so the first failed clean test does **not** license treating its descendants as permanently dead. The middle color M−2 occurs at depth one; the near-maximum is restored at depth four. Length five is minimal uniformly over all M≥4. To certify minimality, exhaust the 340 words of lengths at most four for 4≤M≤16 (4,420 direct triangle checks). For M>16, the unfolded rail/deficit ledger obeys e_t≤2^t≤8 and never reaches the midpoint, so one finite simulation per word (340 more) proves all larger caps at once. No depth at most three reaches a top-two apex after a middle-color cell.
 
 The exact infinite and finite-rank claims concern **clean** cones; the five-cell example is a sharp counterexample to extending them into permanent loss of color M−1. A usable next color ledger must keep the actual interior deficits or another recovery mark.
+
+## Replay and an exact example
+
+For the defect word (1,0,1,1), the independent check rows can be chosen as z²+z³ and 1+z². Their rank is two; the apex vector 1+z+z²+z³ is not in their span. Thus exactly four of the sixteen rail words yield a clean cone, and two of those reach M−1 (the apex flag is 1).
+
+An independent direct replay compared both rank predictions to the absolute-difference triangles for every four-color word through length seven at M=4,5,17. This is 65,532 tapes and 762 conditional defect-pattern counts, with exact agreement. In the finite-support infinite-tape case, the rightmost defect j≥1 gives the quantitative bound 2^(−floor((n−j)/2)) on cleanliness of the first n entries, for n>j: pick every other activation of the pair (j−1,j), whose test rows have increasing degrees. The infinite result is therefore not just a failure along a sparse subsequence.
