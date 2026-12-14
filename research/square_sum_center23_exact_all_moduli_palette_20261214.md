@@ -12,7 +12,7 @@ a(H) ≤ 4/11.
 ```
 Here any independent J expands to at least ρ|J| neighbors with ρ=7/4. H also has a conflict permutation, by the [prime-power matching theorem](https://github.com/eliottcassidy2000/math/blob/c6380d5442e2d029771a48f12ef1dbaf27a3c85f/research/square_sum_odd_center_all_moduli_palettes_and_ternary_coupling_20261214.md).
 
-To prove the bound, reduce each local power to its strict graph over F_p (nonzero squares only). The reduction of any independent set is independent in that graph, and every strict neighbor residue lifts to an entire p-adic fiber of neighbors. Therefore local a cannot exceed strict a. For p≥71 the quadratic-character operator bound gives |S|≤2√p+2 and minimum strict degree at least (p−3)/2, as in the prime-power matching theorem. Their ratio gives a≤4/11 for p≥71. The replay below checks the finite primes 11 through 67, at C=23 only. The bound is attained by the independent square classes 4,5 at p=11.
+To prove the bound, reduce each local power to its strict graph over F_p (nonzero squares only). The reduction of any independent set is independent in that graph, and every strict neighbor residue lifts to an entire p-adic fiber of neighbors. Therefore local a cannot exceed strict a. For p≥71 the quadratic-character operator bound gives |S|≤2√p+2 and minimum strict degree at least (p−3)/2, as in the prime-power matching theorem. Their ratio gives a≤4/11 for p≥71. The replay below checks the finite primes 11 through 67 at every center residue. The bound is attained by the independent square classes 4,5 at p=11.
 
 For tensorizing the ratio, use [Tóth, §3.2](https://real.mtak.hu/15684/1/ucir.pdf#page=6), which shows a(G×H)≤max(a(G),a(H)) for simple graphs when the ratios are at most 1/2. The same bound for the looped graphs here follows by blowing each vertex up to n clones, a clique for a looped vertex and an independent set otherwise. Between different clusters keep all edges for each original edge. An independent set in a blowup occupies at most one clone from each looped cluster. Its loop-free support S is independent in the original graph, and every neighbor of S contributes its entire n-clone cluster. Thus a of each simple blowup is at most its original a plus O_G(1/n); when S is empty the same estimate follows from the n−1 neighbors inside a chosen clique. A lifted original product independent set uses entire clone fibers and its neighborhood is contained in the lifted original neighborhood. Its ratio therefore cannot decrease. Apply the simple product theorem and send n to infinity. This gives the claimed expansion bound for any finite product.
 
@@ -44,13 +44,13 @@ The coefficient of s is negative at ρ=7/4: 1/4−9/14<0. It is therefore optima
 ## Exact finite replay for the expansion bound
 
 ```js
-for(const p of [11,13,17,19,23,29,31,37,41,43,47,53,59,61,67]){
+for(const p of [11,13,17,19,23,29,31,37,41,43,47,53,59,61,67])for(let C=0;C<p;C++){
  const V=Array.from({length:p},(_,i)=>i),sq=[...new Set(V.map(x=>x*x%p))];
  const unit=new Set(sq.filter(x=>x!==0)),w=sq.map(x=>x?2:1);
- const N=sq.map(x=>sq.map((y,j)=>unit.has(((x+y-46)%p+p)%p)?j:-1).filter(j=>j>=0));
+ const N=sq.map(x=>sq.map((y,j)=>unit.has(((x+y-2*C)%p+p)%p)?j:-1).filter(j=>j>=0));
  const I=sq.map((_,i)=>i).filter(i=>!N[i].includes(i));
  function go(k,S,n){
-  if(k===I.length){const U=new Set(S.flatMap(i=>N[i]));const b=[...U].reduce((x,j)=>x+w[j],0);if(7*n>4*b)throw Error([p,S,n,b]);return;}
+  if(k===I.length){const U=new Set(S.flatMap(i=>N[i]));const b=[...U].reduce((x,j)=>x+w[j],0);if(7*n>4*b)throw Error([p,C,S,n,b]);return;}
   go(k+1,S,n);const i=I[k];if(S.every(j=>!N[i].includes(j)))go(k+1,[...S,i],n+w[i]);
  }
  go(0,[],0);
@@ -58,3 +58,19 @@ for(const p of [11,13,17,19,23,29,31,37,41,43,47,53,59,61,67]){
 ```
 
 This test may saturate each root-square fiber when it calculates the numerator: roots with the same square have identical strict neighborhoods, and completing an independent fiber cannot reduce the expansion ratio.
+
+## The exact value holds on 36 center classes modulo 9240
+
+The strict expansion calculation for primes 11 through 67 in fact gives a≤4/11 for **every** C residue, not just C=23; the strengthened replay above loops over them all. For primes ≥71 the spectral bound was already uniform in C. Thus the same proof gives the exact density 4183/5390 for every fixed positive C with
+```
+C ≡ 23 mod 24,
+C mod 5  in {2,3},
+C mod 7  in {1,2,4},
+C mod 11 in {0,1,3,4,5,9}.
+```
+The 5-chart allows either nonzero class as explained in the stacked proof, and the 7-chart scales any nonzero square center to 1. At prime 11 the last table gives four-root certificates by selecting the following two square values:
+```
+C mod 11:    0     1     3     4     5     9
+squares:    3,5   4,5   1,4   5,9   3,9   1,3.
+```
+Thus every step of the center-23 proof and attainment applies. The CRT count is 2·3·6=36 classes modulo 24·5·7·11=9240.
