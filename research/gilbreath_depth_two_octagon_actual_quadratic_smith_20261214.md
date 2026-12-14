@@ -42,3 +42,34 @@ const G=oct();for(const H of [G.slice(0,15),G])console.log(diag(H));
 ```
 
 Related archive methods: [the dependent Newton lattice](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/dependent-frobenius-ladder-newton-defect-module.md) treats the mixed degree as a separate carrier; [the signed chart collision](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/minimal-frobenius-fold-seam-and-rule90-order-generator.md) supplies the actual wall ideal; [the physical marked comparator chart](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/guarded-computation/gilbreath-mod-four-tournament-source-pascal.md) explains why the order source cannot be recovered from the linear parity quotient.
+
+## The three quadrant tents repair degree two integrally
+
+Add [Hadamard's minimal rational repair](https://github.com/eliottcassidy2000/math/blob/ef1b008d2972cbf63e20331d180ae52f400f15a6/research/gilbreath_physical_octagon_three_tent_minimal_rational_repair_20261214.md): on quadrants I, II and IV, respectively, the added function is 2 min(|u|,|v|) on that quadrant and zero elsewhere. (The half-turn gives the alternative choice of III instead of I.) Each is in the repaired edge algebra: on an axis its jump is divisible by twice the axis form, and it has no discontinuity across its own diagonal. The formula jump there is a multiple of twice its wall form, so the same degree-two lattice applies. Include all products and divided quadratic reads on these three generators as well as the original generators.
+
+The resulting Smith list consists of **18 unit pivots**, i.e. the compatible degree-two module is generated **over Z**, not merely over Q. Without the divided read at 2 the augmented lattice has rank 16, with 12 unit pivots and 2,2,2,4 as its four other nonzero pivots. Its transverse defect without that read is therefore Z² ⊕ Z/4 ⊕ (Z/2)^3. With the divided read all of this disappears, not just the two free directions. Combining with the primitive linear result, the full slice with y retained also repairs integrally through degree two. No claim here is made for degree three or higher.
+
+```js
+function oct(){const pts=[[2,1],[1,2],[-1,2],[-2,1],[-2,-1],[-1,-2],[1,-2],[2,-1]];
+const L=pts.map(([a,b],sector)=>{let s=Math.sign(a),t=Math.sign(b),w=Math.sign(Math.abs(a)-Math.abs(b));return [[1,0],[0,1],[s,0],[0,t],[w*s,-w*t],...[0,1,3].map(k=>(sector>>1)!==k?[0,0]:w>0?[0,2*t]:[2*s,0])];});
+const mul=([a,b],[c,d])=>[a*c,a*d+b*c,b*d],sub=(a,b)=>a.map((x,i)=>x-b[i]);let out=[];
+for(let i=0;i<8;i++)for(let j=i;j<8;j++)out.push(L.map(l=>mul(l[i],l[j])));
+for(let i=2;i<8;i++)out.push(L.map(l=>{const a=l[i];return sub([a[0],0,a[1]],mul(a,a)).map(v=>v/2)}));
+const trans=[["minus"],["u"],["plus"],["v"],["minus"],["u"],["plus"],["v"]];
+const encode=board=>{let f=board[0].slice();for(let k=0;k<8;k++){const t=trans[k][0],[a,b,c]=sub(board[(k+1)%8],board[k]);let arr;
+if(t==="u")arr=[a,b/2];if(t==="v")arr=[c,b/2];if(t==="minus")arr=[a,(b+2*a)/2];if(t==="plus"){const w=(a+c-b)/2;arr=[(a-w)/2,(c-w)/2,w];}
+if(arr.some(v=>!Number.isInteger(v)))throw Error([t,a,b,c,arr]);f.push(...arr);}return f;};
+return out.map(encode);}
+function diag(C){let A=C[0].map((_,j)=>C.map(v=>BigInt(v[j]))),m=A.length,n=A[0].length,g=[];let q=0;
+for(;q<Math.min(m,n);q++){let i,j;for(i=q;i<m;i++){for(j=q;j<n&&!A[i][j];j++);if(j<n)break;}if(i===m)break;[A[q],A[i]]=[A[i],A[q]];for(let row of A)[row[q],row[j]]=[row[j],row[q]];
+while(true){let go=false;
+ for(i=q+1;i<m;i++)if(A[i][q]){let d=A[i][q]/A[q][q];for(j=q;j<n;j++)A[i][j]-=d*A[q][j];if(A[i][q]){[A[q],A[i]]=[A[i],A[q]];}go=true;break;}
+ if(go)continue;
+ for(j=q+1;j<n;j++)if(A[q][j]){let d=A[q][j]/A[q][q];for(i=q;i<m;i++)A[i][j]-=d*A[i][q];if(A[q][j])for(let row of A)[row[q],row[j]]=[row[j],row[q]];go=true;break;}
+ if(go)continue;
+ let bad=-1;for(i=q+1;i<m&&bad<0;i++)for(j=q+1;j<n;j++)if(A[i][j]%A[q][q]){bad=i;break;}
+ if(bad>=0){for(j=q;j<n;j++)A[q][j]+=A[bad][j];continue;}
+ break;
+}g.push(Number(A[q][q]<0n?-A[q][q]:A[q][q]));}return [m,n,g];}
+const H=oct();console.log(diag(H.slice(0,36)));console.log(diag(H));
+```
