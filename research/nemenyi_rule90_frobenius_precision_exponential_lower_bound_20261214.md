@@ -4,7 +4,7 @@ The [finite recognition theorem](https://github.com/eliottcassidy2000/math/blob/
 
 * For every prime p and h≥1, a nonexact seed passes at least D−h digits.
 * For p=2 and h≥3 there is a four-tap nonexact seed that passes 3D/2−h digits.
-* On the eight-clock, the four-tap seed 1+J²+J⁴+J⁶ passes **11 digits** (modulus 2048) yet has no exact lift. This puts the first universally decisive precision there between 12 and 16; minimality is not claimed.
+* On the eight-clock, the four-tap seed 1+J²+J⁴+J⁶ passes **11 digits** (modulus 2048) yet has no exact lift. The first universally decisive precision on that clock is exactly 12, by the finite exhaustion below.
 
 These are bounds for *recognition of the seed*, not an obstruction to a particular higher-digit representative alone.
 
@@ -72,4 +72,40 @@ for(let h=3;h<=7;h++){
  if(U.filter(x=>x%2n).length!==4)throw Error('seed');
  check(U,2,3*D/2-h);
 }
+```
+
+## Exact 12-digit stop on the eight-clock
+
+The eight-clock has only nine exact seeds: zero and the eight single shifts. At precision 8 (modulus 256), the only further seeds are bit masks 85 and 170, and they are shifts of each other. At precision 12 (modulus 4096) neither remains. This exhausts seed ambiguity, not just the particular 11-digit representative.
+
+The search expands a valid row a at precision r by adding 2^r b for a binary digit row b. Modulo 2^(r+1), the square is unchanged by that operation, while σ adds 2^r times the doubling image of b. Odd residual addresses must therefore vanish at the next precision, and each even address fixes just the XOR of its two preimage bits. The following exhaustion tries every compatible choice with neither sampling nor a cap on the number of states.
+
+```js
+function suitable(mask,stop){
+ const n=8;
+ function recur(a,r){
+  if(r===stop)return true;
+  const s=1<<r,v=new Int32Array(n);
+  for(let i=0;i<n;i++){
+   v[(2*i)%n]+=a[i];
+   for(let j=0;j<n;j++)v[(i+j)%n]-=a[i]*a[j];
+  }
+  for(let k=1;k<n;k+=2)if(v[k]%(2*s))return false;
+  for(let x=0;x<16;x++){
+   const b=a.slice();
+   for(let i=0;i<4;i++){
+    const bit=x>>i&1;
+    b[i]+=s*bit;b[i+4]+=s*(bit^(v[2*i]/s&1));
+   }
+   if(recur(b,r+1))return true;
+  }
+  return false;
+ }
+ return recur(Array.from({length:n},(_,i)=>mask>>i&1),1);
+}
+const extra=[];
+for(let m=1;m<256;m++)
+ if((m&(m-1))&&suitable(m,8))extra.push(m);
+if(String(extra)!=="85,170" || !suitable(85,11) || suitable(85,12))
+ throw Error('width-eight census');
 ```
