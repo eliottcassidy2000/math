@@ -21,6 +21,8 @@ Sums of words here are XOR. The banded Newton transfer can price the same combin
 ## Exact finite phase table for consecutive high addresses
 For K consecutive nonnegative addresses h,h−1,…,h−K+1, put L equal to the least power of two ≥K. The exact high presence bank depends only on h mod 2L. The labels use at most two adjacent quotients H,H−1 on division by L. If there are two, a high mask can select both (mask zero), just H (its least set bit), and just H−1 iff H is even. Indeed H−1⊆H precisely when H is odd. Every low mask below L combines independently with each permissible nonempty high profile. Thus one gets the entire bank, not merely pairwise implication rules, from the offset h mod L and the parity of H. This can be applied per length phase before taking a worst-case minimum on the prime tape.
 
+A useful exact corollary: the full consecutive panel [l,l+K−1] itself separates iff l is divisible by L=2^ceil(log₂ K). An interval is meet-closed iff the AND of all its entries equals its least entry l: if so every meet lies between l and its upper end. For l>0, the least set bit of l is among the bits lost as soon as the panel reaches l+2^v₂(l); before that boundary no set bit of l changes. For l=0 the condition is automatic. Thus full separation occurs in exactly one of the L starting phases, even though other phases can still contain proper meet-closed subpanels.
+
 All prices concern aligned symbolic slots. A minimizing set of pulses need not describe a legal integer path, and there is no moving-collar bound here. The replay checks 65,808 nonempty families and 698,674 presence cones through four bits, and 1,928 consecutive-label phase fixtures.
 
 ```js
