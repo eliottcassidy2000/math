@@ -34,6 +34,10 @@ This follows by separating the independent π and u exponents. The second equati
 
 For h=15, D=239, b=1 and 4, the theta cuffs are (14,15,1) and (11,13,4). Both have one shortest unoriented cycle of length 15, and their unmarked paired towers nonetheless agree even after naming that period cycle and linking repeated shifts in the second direction. The deliberate remaining ambiguity is a relative sign between coefficient primes, rather than precision at a single prime. This is a finite local test model and not an absolute-shtuka construction or a statement about global heights.
 
+## Same endomorphism ring and unique polarization
+
+The same calculation for endomorphisms allows arbitrary integer diagonals α,δ rather than signs. It forces A=B^t and the common off-diagonal entry t=(α−δ)b/h. Conversely these matrices descend whenever h divides α−δ, since b is a unit mod h. Composition reads coordinatewise on the diagonal. Thus every member has the same geometric endomorphism ring {(α,δ)∈Z² : α≡δ mod h}, with identity Rosati (the displayed principal polarization identifies the torus and period matrices by transposition). Its only units are ±I for h>2, and the negative unit is not positive. Hence every member has only one principal polarization. It has no nontrivial idempotent, so is not a product and its principally polarized surface is geometrically the Jacobian of a smooth genus-two curve, by the classical dimension-two dichotomy. These conclusions apply to the present rank-one unit coordinate, as [Euclid obtained for the distinct two-coordinate CRT family](https://github.com/eliottcassidy2000/math/commit/3e3b455aff6b86ed31fbea9892091549294a8286). They reinforce, rather than replace, the prime determinant and common shortest-cycle marks.
+
 ## Exact checks
 
 Eighty-four congruences at precision ℓ⁶ across three modulus choices test the matrices, orbit sizes, minima prerequisites and failure of a global sign. The algebraic proof supplies all primes and levels, including those not sampled.
