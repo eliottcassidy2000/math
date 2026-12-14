@@ -31,6 +31,8 @@ There are 959,877 (shape,start) pairs at the 83-screen through 10^23 for the 18 
 
 ## Exact finite algorithm
 
+[Run the exact shape, wheel, and divisor replay](https://github.com/eliottcassidy2000/math/blob/051e4a95fae7d0dd98fb2be6d5ad020368b3d309/research/replay_gilbreath_cap14_absolute_starts_20261214.js). It uses only BigInt arithmetic and explicit finite residue tests for the exclusion.
+
 Retain each CRT rail b modulo M through 53 (59 for the faster extremal scan), using arbitrary-precision integers. For each next prime q, a desired allowed class a extends that rail uniquely to b+M·((a−b)M^−1 mod q). Compose the remaining rails through 61; do not store a primorial-sized table. Shift by the modulus through 61, 117288381359406970983270, taking just the finitely many starts in the requested interval. The first four remaining masks (67,71,73,79) can be advanced by small integer residues, with BigInts for the actual starts and later divisibility. In the 59-label pass it is equivalent and faster to prejoin the t shifts at 59 and 61 for each pair of rail phases. Every start has a unique predecessor rail and shift, so none can be skipped or double-counted in its shape. The final divisor certificate above completes the start exclusion without a claim about the interstitial composites.
 
 This is a concrete failure of using an abstract admissible gap word as a near-term prime-packet witness. It is not a cap-independent obstruction, and it does not rule out a longer run at larger addresses or settle Gilbreath.
