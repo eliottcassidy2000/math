@@ -65,3 +65,11 @@ return out;
 }
 if(fixture().join()!=="708,1096,1656")throw Error("fixture");
 ```
+
+## Addendum: a rate at the fixed center
+
+The [physical-window prime-multiple gap sieve](https://github.com/eliottcassidy2000/math/blob/08055a3d48177f8504381d57bdc3c14751c46810/research/square_sum_subdivided_star_free_center_quantitative_20261214.md) strengthens the conclusion here to
+```
+H_3(r) ≤ (36/25)r² + O(r²/log log r).
+```
+Indeed take z=floor(log log M), L=floor(z/100), and choose one P=7 mod 24 in [4L,8L] for large M via the prime number theorem in this **fixed** progression. Thus P<z. Use Q=exp(log M/(200z)) and guard primes up to R=ceil(8PQL). These are exactly the physical-window sieve's parameters with ε=1/L: log R=log Q+O(log z), the small-prime modulus is at most a fixed power of log M, and P<z makes the same-residue condition on a pair of gaps simply q≡q′ mod ℓ for ℓ>z. The quoted proof therefore loses O(M/z) roots before intersecting with the independent bank, with no assumption on its distribution. The discarded bottom interval and multiples of P also cost O(M/z); no averaging over centers or conflict deletions are needed here. All leaves are O(PQM+(PQ)²)=o(M²). This supplies 5M/6−O(M/z) arms and hence the claimed one-sided rate on taking M=6r/5+O(r/log log r) with sufficient positive correction. This does not assert a matching lower bound for center three.
