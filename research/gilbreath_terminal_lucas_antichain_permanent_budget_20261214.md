@@ -26,7 +26,41 @@ The block sizes and phase word positions depend only on a and z=(floor(n/P)−1)
 Here is a standalone replay. The Pascal transform acts on bitmask labels by sending each subset coordinate to its supersets; each bit update uses only the source half of its dimension. To count maximal nodes, process the levels downwards and OR together the two halves when projecting the covered set to its parents.
 
 ```js
-undefined
+function bounds(P,L,bits) {
+  const lg=Math.log2(L), mask=Array.from({length:lg+1},(_,k)=>(1n<<BigInt(2**k))-1n);
+  const pop8=Uint8Array.from({length:256},(_,i)=>i.toString(2).replace(/0/g,"").length);
+  function pop(x){let w=0;for(;x;x>>=8n)w+=pop8[Number(x&255n)];return w;}
+  const layouts=Array.from({length:L},(_,z)=>{
+    const b=[];
+    for(let t=0;t<L;){
+      const h=(z+L-t)%L+1, m=Math.min(h&-h,2**(31-Math.clz32(L-t))), k=31-Math.clz32(m);
+      b.push([k,t]); t+=m;
+    }return b;
+  });
+  let W=L, witness;
+  for(let a=0;a<P;a++){
+    const table=mask.map((m,k)=>{
+      const len=2**k,res=[];let c=0n;
+      for(let t=0;t<L;t++){
+        c=((c<<1n)|BigInt(bits[a+P*t]))&m;
+        for(let j=1;j<len;j*=2)c=(c^(c<<BigInt(j)))&m;
+        if(t>=len-1)res.push(c);
+      }return res;
+    });
+    for(let z=0;z<L;z++){
+      const required=Array(lg+1).fill(0n);
+      for(const [k,t] of layouts[z])required[k]|=table[k][t];
+      let covered=0n,w=0;
+      for(let k=lg;k>=0;k--){
+        w+=pop(required[k]&~covered);
+        covered|=required[k];
+        if(k>0)covered=(covered|(covered>>BigInt(2**(k-1))))&mask[k-1];
+      }
+      if(w<W){W=w;witness=[a,z];}
+    }
+  }
+  return {W,uniform:W-P,witness};
+}
 const N=2000000,s=new Uint8Array((N>>1)+1),bits=[];
 for(let p=3;p*p<=N;p+=2)if(!s[p>>1])for(let j=p*p;j<=N;j+=2*p)s[j>>1]=1;
 for(let p=3;p<=N&&bits.length<131072;p+=2)if(!s[p>>1])bits.push((p>>1)&1);
@@ -38,3 +72,5 @@ for(const [P,L,W,toll] of [[16,2048,533,517],[32,2048,519,487],
 ```
 
 This refines a fixed-terminal-band partial theorem. It is not an all-origin parity certificate, which encounters [Weil's twin-prime obstruction](https://github.com/eliottcassidy2000/math/blob/028b76f47f0a7de9a046d45a4e9aba3e73274303/research/weil_gilbreath_parity_only_wall_certificate_would_imply_twin_primes_20261214.md), and gives no proven asymptotic rate for W on actual prime labels.
+
+**Scope of sharpness.** The antichain size is exact when higher-bit activations can be selected independently on each block. Give each maximal demand one column with that low mask and an arbitrary extension. Assign each lit node to one maximal descendant and activate that column in that block. Two distinct lit nodes of a single block have equal length and are incomparable, so no column is assigned to two demands in the block. This realizes every lit coefficient once. True Lucas activations are coupled, so this exactness is only for the relaxed problem.
