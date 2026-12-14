@@ -60,3 +60,14 @@ for(let e=0;e<30;e++){
  if(odd!==15*e+(e%2?7:6))throw Error("parity");
 }
 ```
+
+
+## Simultaneous exact counts at the direct and companion rows
+
+For the subfamily \(d\equiv131\bmod840\), the direct row at \(d\) can have **any positive count independently** of the displayed companion family, conditional on Dickson. At \(P=4145178241,d=131,r=263\) the literal counts are \((1,3)\), unconditionally.
+
+Choose \(X_d=(P+d)/4=3 q_d^{a_d}\lambda_d^{e_d}T_d\) with new private primes \(q_d\equiv1,\lambda_d\equiv-1\bmod d\). The residue of \(T_d\) is \((-1)^{e_d+1}/12\). The 2/3 residue condition in centered coordinates is now \(2^{-2z}3^{w-z}\equiv\pm1\bmod d\) with \(z,w\in\{-1,0,1\}\). Because the numerator plus denominator after clearing is at most 37, unique factorization forces \(z=w=0\). This leaves the original atlas count \((2a_d+1)(3e_d+2)/2\) for even \(e_d\), or \((2a_d+1)(3e_d+1)/2\) for odd \(e_d\), which realizes every positive integer.
+
+To impose both shapes, set \(P\equiv1\bmod16\): \(d\equiv3\bmod8\) and \(r\equiv7\bmod16\), hence \(X_d\) is odd and \(v_2(X_r)=1\). At 3, the three choices lifting \(P\equiv1\bmod3\) modulo 9 exclude at most two values to impose both exact valuations \(v_3(X_d)=v_3(X_r)=1\). At \(d\), the direct numerator is a unit and the companion valuation is forced to 1 by the next digit. At a prime dividing \(r\), the direct numerator \(d-1\) is a unit since \(\gcd(d-1,2d+1)\mid3\) and \(3\nmid r\). Private primes are all bigger than \(r\), so fixing one row at its private prime leaves the other numerator a unit. Thus the three linear forms \(P,T_d,T_r\) are units at frozen primes, and the others exceed 3, admitting at most three forbidden residues. Dickson again gives infinitude.
+
+For the finite witness \(X_d=3\cdot345431531\) and \(X_r=786\cdot1318441\); both cofactors and \(P\) are prime (trial division). Enumerating the centered divisor boxes yields two and six signed reads, respectively, before pairing by inversion.
