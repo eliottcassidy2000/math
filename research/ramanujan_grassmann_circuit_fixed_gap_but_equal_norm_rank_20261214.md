@@ -24,3 +24,18 @@ Apply coordinate-hyperplane inclusion–exclusion. When j coordinates are killed
 An original point cannot be free: its tensor read has rank at most m−1. For a dual point, freeness requires all m coordinate values to be nonzero, with their sum zero. There are ((q−1)^m+(−1)^m(q−1))/q such m-vectors by finite additive-character orthogonality. Each has q^(m+1) vector lifts; divide by q−1 for projectivization and then q^m for free orbits. This gives the claimed formula.
 
 In F₂, direct rank checks for m=3,4,5 give equal two-plane ranks 32, 208, 1280 respectively, even as the common fixed counts differ (19/35, 67/155, 235/651). So the marked fixed read and the marked matrix-product norm rank are genuinely distinct even at full arity. No absolute shtuka construction is asserted.
+
+## All precision layers for the same circuit
+
+The preceding cancellation gives a short formula for the *difference* of the entire orbit-size census, so there is no need to enumerate intermediate stabilizers. Write G_j=(q^j−1)/(q−1), H_h=(q−1)^(h−1), E_h=[H_h−(−1)^(h−1)]/q, and s_h=min(h,m−1). Let D(X) be the difference of the element-count polynomials (original minus dual), where a plane in an orbit of size q^j contributes X^j. Then
+```
+D(X) = Gaus(m,2) − Gaus(m+1,2)
+     + Σ_(h=1)^m binom(m,h) [
+         q^(m−1) H_h (G_(s_h) X^(s_h−1)+(G_m−G_(s_h)) X^s_h)
+       − q^m E_h (G_h X^(h−1)+(G_m−G_h) X^h) ].
+```
+Here Gaus denotes the Gaussian binomial, unlike G_j which counts lines. For each projection support of size h the projection-rank-two counts differ by exactly −q^(2m)E_h at orbit exponent h by the same Gaussian recursion. The dual rank-one cases with kernel line outside U' cancel precisely that term. The remaining original rank-one projection has H_h line choices; its kernel line inside the span of the h image vectors reduces rank by one, otherwise not. Those image vectors have rank s_h. There are q^(m−1) lifts per kernel line and projection. The remaining dual rank-one projection has E_h choices; the kernel line is within U', and reduces the h independent images exactly when in their span. Its lifts are q^m. Projection rank zero gives the displayed Gaussian difference.
+
+The coefficient [X^j]D divided by q^j is the difference in number of orbits of exponent j. On each orbit the sole nonzero Smith entry of the norm is the stabilizer size q^(m−j). For q=p^f, therefore, multiply the orbit-count differences by max(0,a−f(m−j)) and sum to get the difference of logarithmic image sizes modulo p^a.
+
+For m=3,q=2 the original orbit counts at sizes 1,2,4,8 are (19,60,64,32) and the dual ones are (35,36,72,32). The norm image logarithms agree at precision 1 (32 each), favor the larger plane chart at precision 2 (128 vs 136), then reverse at precision 3 (284 vs 276), remaining separated by eight at every later precision since both total orbit counts are 175. This is a different crossover from the [common-image case](https://github.com/eliottcassidy2000/math/blob/33792c5c47bfca2ea58bad9ce011a29cafde379d/research/grassmann_common_image_norm_prime_power_reversal_20261214.md): at the very first precision the circuit is invisible rather than favoring either side.
