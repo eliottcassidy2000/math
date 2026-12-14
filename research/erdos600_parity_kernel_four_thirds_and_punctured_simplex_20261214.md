@@ -1,0 +1,19 @@
+# Erdős #600: the parity-mark threshold is four-thirds, with a rigid exceptional code
+
+Let \(C\le\mathbf F_2^n\) be the kernel of the triangle–vertex incidence matrix of a cap-one graph on \(n\) vertices. A useful mark is a nonzero word of weight less than \(n/2\). Such a mark forces a gain in a regular graph by the [parity-cut same-order repair](https://github.com/eliottcassidy2000/math/blob/12b2cc3a3382c18ffa9f16a59c7a36c24e12c9ca/research/erdos600_same_order_gain_triangle_parity_cut_20261214.md), which used \(|C|>2n\) as a sufficient condition.
+
+**Result.** If the cap-one graph has an edge, \(|C|>4n/3\) already guarantees a useful mark. More precisely, whenever \(|C|>n\) and there is no useful mark, there is one vertex of each label in \(G\setminus K\) and no other vertices, where \(G=\mathbf F_2^{\dim C}\) and \(K\le G\) has codimension at least two. In particular \(n=2^{\dim C}-2^j\) with \(j\le\dim C-2\); at every other order \(|C|>n\) suffices. The bound \(4n/3\) is sharp without a lower bound on order, by a single triangle. This is a structural repair criterion, not a proof that extremizers meet it.
+
+## Invert the sign of every Fourier coefficient at once
+
+Choose a basis for \(C\). At each vertex its column in that basis is a label \(g\in G\); write \(m(g)\) for the label multiplicity. Each parameter \(u\in G\) defines the binary word with coordinates \(u\cdot g\). Using the unnormalized transform, \(\widehat m(0)=n\) and \(\widehat m(u)=n-2\operatorname{wt}(u)\). In the absence of a useful mark, put \(a_u=-\widehat m(u)\ge0\) at each \(u\ne0\).
+
+The multiplicity of zero is \((n-\sum_{u\ne0}a_u)/|G|\). It is nonnegative and less than one when \(|G|>n\). Thus \(m(0)=0\) and \(\sum a_u=n\). For any \(g\), inversion shows \(0\le m(g)\le 2n/|G|<2\), so multiplicities are all zero or one. Moreover \(m(g)=0\) iff every \(u\) with \(a_u>0\) satisfies \(u\cdot g=0\): the weighted character sum has to take its maximum \(n\). Therefore the missing labels form exactly the subspace \(K=\langle u:a_u>0\rangle^\perp\), as claimed. This argument applies to any binary linear code in the regime \(|C|>n\), even before the graph constraints.
+
+## The triangle obstruction and the exceptional quotient
+
+Every actual triangle has labels summing to zero because each basis mark is even on it. If \(K\) had codimension one, then every present label would have image 1 in \(G/K\) and no three present labels could sum to zero. But at least one triangle exists. Hence \(|K|\le |G|/4\) and \(n\ge3|G|/4\).
+
+Conversely, the abstract evaluation code on all of \(G\setminus K\) has weight \(|G|/2\) at nonzero \(u\in K^\perp\) and weight \(n/2\) at the other nonzero parameters, by summing characters on \(G\) and on \(K\). This is an exact code classification in the stated size regime, not a claim that every such code is realized as a **full** graph parity kernel. At equality \(|C|=4n/3\) the quotient has dimension two, and every triangle uses each of its three nonzero classes once. Since every edge is in a triangle, the graph is tripartite with three equal classes, each of size \(|K|\). For the single triangle the whole kernel is the length-three even code, of size four, with its only nonzero words of weight two.
+
+The [Apollonius parity-cube archive](https://github.com/eliottcassidy2000/math/blob/0fe0607cc7c2fcbf96666ac516a37f1b59e9a207/01-canon/theorems/THM-4718-galois-group-of-the-problem-of-apollonius-is-the-parity-cube.md) and the [product page-budget atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/93dd4f5e4e78ac37b8188b0017f076283cec2313/abstract-concepts/direct-product-page-budget-thinned-fiber-repair.md) motivate separating the binary marks that survive projection from the page checks. Here the projection onto \(G/K\) is forced by Fourier inversion, and the page triangles forbid the one-dimensional quotient.
