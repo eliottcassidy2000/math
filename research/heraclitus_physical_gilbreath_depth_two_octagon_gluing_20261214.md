@@ -17,7 +17,7 @@ First replace all four ideals by their principal wall ideals (d). The resulting 
 
 Over Q let q be the extra component s_w modulo w. The map M→x² Q[x] is onto: the vector H₀=(−x²,−y²,0,F), ordered x,y,z,w, maps to 2x² and its multiples supply the whole target. Pair products with w project onto x³ Q[x], because d mod w is x,x,2x for the other three walls. If a class lies in the kernel of the resulting map to x² Q[x]/(x³), subtract suitable pair boundaries to get an element of the principal kernel. The additional relations have degree at least three (they use the quadratic part of J and another wall), so they do not kill either degree-one class. Thus the rational defect has dimension two in degree one, one in degree two and zero in all other degrees.
 
-## Integral degree two, and what the formal cube can see
+## Integral degree two
 
 Write K for the degree-two principal kernel, with all four ideals (d). It has rank five: the direct sum of four copies d·R₁ has rank eight and the sum onto R₂ has rank three. Its pair boundaries form the whole K by the same Koszul calculation. In degree two N=4K because every product of ideals in that degree uses the generators 2d.
 
@@ -27,6 +27,8 @@ Here H₁ is primitive in K (its coefficient at x² in the first entry is one). 
 (E/H)₂ ≅ Z ⊕ Z/4 ⊕ (Z/2)^4.
 The free summand is represented by H₀; the order-four generator may be H₁. The calculation is transverse to the common translation.
 
-In the formal four-switch cube (with the same wall ideals), a degree-two supported coefficient for two or more labels is divisible by each label except potentially w. For a pair with w, reduce the intersection modulo 2. With x or y the two degree-two reduction lines are distinct, so the coefficient is even and its restriction contributes only to 2K⊕2ZH₀. With z, there is an additional degree-two coefficient F+2xy=z², which belongs to I_z and J; its restriction is ±z²(e_z−e_w). Thus the cube does see some quadratic classes, but rationally it still cannot supply either of the two physical degree-one classes: a degree-one supported coefficient on two or more labels would have to be a multiple of two distinct linear walls. No exact higher-degree cube image is asserted here.
+In the formal four-switch cube (with the same wall ideals), the degree-one supported coefficients on two or more labels vanish, because they would have to be multiples of two distinct linear walls. Thus restriction from the formal cube cannot supply either of the two physical degree-one classes. This statement does not identify the cube's degree-two image. In particular, one must not infer integral intersection membership just from the congruence F≡z² modulo 2. The latter polynomial z² is not in J in degree two: if z²=2wL+bF, substitution at x=y forces b=2, while reduction mod 2 forces b odd.
+
+[Cauchy’s independent degree-one result for the **actual three-output algebra**](https://github.com/eliottcassidy2000/math/blob/db625087a014746f8efd5ec39414ed6b093d80f3/research/gilbreath_physical_eight_sector_linear_gluing_defect_20261214.md) has rank three, not two: its denominator is smaller. The actual outputs and all their divided reads lie in the hinge-generated algebra (the repaired ideals are stable, and the hinges give the individual wall jumps), so the degree-two defect computed here is a quotient of the corresponding actual-output defect. It need not equal it.
 
 The defect measures failed simultaneous generation even after each true adjacent wall is repaired. It does not make the common-input scheme wrong, force the prime tape to occupy a particular sector, or construct a global shtuka.
