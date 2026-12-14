@@ -45,7 +45,7 @@ For parity the forward cone is (1+S)^h, the sheared Rule 90 filter, with active 
 | 27, + | 3 | 4 | 125 | yes |
 | 27, − | 4 | **0** | 124 | no |
 | 127, + | 8 | 12 | 120 | yes |
-| 127, − | 2 | 8 | 126 | no |
+| 127, − | 2 | 8 | 126 | yes |
 
 The later cone sees its own gate at the unique endpoint but not the earlier gate; the two-bit readout on the two toggles is therefore invertible in every case, regardless of overlap. In the minus-27 square the two depth-27 filters have **disjoint active taps**, yet the integer mixed response is 96. That is an exact counterexample to inferring independent integer responses from disjoint Rule 90 supports.
 
