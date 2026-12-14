@@ -37,3 +37,28 @@ for(let key=0;key<15625;key++){
   }
 }
 ```
+
+## Extended consecutive-prime audit
+
+Independently streamed the actual prime tape through 32,768 updates (last prime 386119). The largest suffix deficit was 2; the hot list was empty at every prefix and every actual next gap landed in the unit-height basin. Between updates 8193 and 32768, the smallest margin S+2−g was 8028, at update 8259 after prime 84761, with S=8052 and g=26. This extends the earlier finite replay and says nothing by itself about the infinite cap.
+
+```js
+const N=32768,s=new Uint8Array(410000),p=[];
+for(let j=2;j<s.length&&p.length<N+2;j++)if(!s[j]){
+  p.push(j);for(let t=j*j;t<s.length;t+=j)s[t]=1;
+}
+let A=new Uint32Array(N+3),B=new Uint32Array(N+3);A[0]=1;
+let maxE=0,minSlack=Infinity,minAt;
+for(let n=1;n<=N;n++){
+  let S=0,E=0;
+  for(let i=n-2;i>=0;--i){E=Math.max(E,A[i]-S);S+=A[i];}
+  maxE=Math.max(E,maxE);
+  const g=p[n+1]-p[n];
+  if(n>8192&&S+2-g<minSlack){minSlack=S+2-g;minAt=[n,p[n],g,S];}
+  B[0]=g;for(let i=0;i<n;i++)B[i+1]=Math.abs(B[i]-A[i]);
+  if(A[n-1]!==1||B[n]!==1||E>2||g>S+2)throw Error(n);
+  [A,B]=[B,A];
+}
+if(p.at(-1)!==386119||maxE!==2||minSlack!==8028||minAt.join()!=="8259,84761,26,8052")
+  throw Error("prime census");
+```
