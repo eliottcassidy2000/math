@@ -69,3 +69,43 @@ C(S,W)−G(S,W) = 3^S − Σ_(j=0)^(S−1) 3^(S−1−j) min(W,2^j).
 In particular if W=2^b, the extra cells count is exactly **W(3^(S−b)+1)/2**. This replaces the double sum by O(S) work for arbitrary widths as well. For a general W between 2^b and 2^(b+1), the excess is linear between those endpoints.
 
 Proof: the center histogram has multiplicity (3^(S−ceil(log₂ d))−1)/2 at a gap length d in range. For an interblock parent gap d=2^k(2g−1), the exponent k=v₂(d) is forced, and g=(d/2^k+1)/2. Summing the relevant high-digit multiplicities gives (3^(S−k−1−ceil(log₂ g))−1)/2. The equality k+ceil(log₂ g)=floor(log₂ d) holds including when g=1. So the parent interblock and center histograms agree whenever d is not a power of two. At d=2^j, the center histogram exceeds the parent interblock one by exactly 3^(S−1−j) (zero counts outside the indicated ranges). The base term 3^S accounts for all internal parent gaps and the boundary row/column, so subtracting the two weighted histograms proves the formula. The replay also verifies this difference at all 254 tested widths.
+
+## Two arbitrary target times: a four-state carry count and exact nesting
+
+Let B(n) be the eligible **gate center** set of one target n. For n≤m put d=m−n. On row a≤n, the common columns are the submasks of both n−a and m−a. Writing x=n−a gives the exact overlap
+```
+|B(n) ∩ B(m)| = Σ_(0≤x<n) 2^popcount(x AND (x+d)).
+```
+This is a digit dynamic program with just four states: process the bits of x from low to high, keeping the carry in x+d and the borrow in (n−1)−x. At each selected x bit double the branch weight precisely when both that bit and the corresponding x+d bit are 1; discard final nonzero borrows. This uses O(log(2+m)) arithmetic steps even if n and m are not close or dyadic. In particular it prices the chart *union* separately from [Gauss's dictionary of compressed sign profiles](https://github.com/eliottcassidy2000/math/blob/0767c4bbfaff43db07215514395607a6fcae5d2b/research/gilbreath_arbitrary_window_lucas_profile_dictionary_20261214.md), which assumes the lower residues are already supplied.
+
+For n<m, exact nesting is especially rigid:
+```
+B(n) ⊆ B(m)  iff  2^v₂(m−n) ≥ n .
+```
+Indeed if 2^v≥n, all x<n use only bits below the first nonzero bit of d, and addition preserves them. If 2^v<n, choose x=2^v; that occupied bit is erased by adding d and certifies a missing center. In particular, below a ceiling 2^S−1 the *only* positive earlier targets whose gate charts are entirely free are earlier all-ones depths. The width-16 last window at ceiling 4095 is therefore not a consequence of nesting 16 independent charts. The criterion concerns gate centers, not arbitrary encodings or accidental absences among the active half-modulus sites.
+
+For 27 and 127, the two gate counts are 155 and 2,059, the overlap is 101, so retaining depth 27 adds 54 centers. For 26 and 127, depth 26 by itself is smaller (147) but the overlap drops to 56, so it adds 91 centers instead. The 15 chart is wholly contained at 127. For 4080 and 4095, the shared centers are 137,505 and the union is 900,545, compared with 2,007,800 centers to cover *every* intervening time. These absolute-time cone intersections are a different use of 27 and 127 from the [translation overlap of Collatz parity reads](https://github.com/eliottcassidy2000/math/blob/b19a54483f0b16b7f9baee798c8d63b97cd09a89/research/hardy_collatz_27_127_signed_cubes_rule90_overlap_and_endpoint_order_20261214.md).
+
+```js
+function overlap(n,m){
+ const d=m-n,U=n-1;
+ if(n===0)return 0;
+ let W=Array.from({length:2},()=>Array(2).fill(0));W[0][0]=1;
+ for(let k=0;k<=Math.floor(Math.log2(Math.max(U,d,1)));k++){
+  const b=Math.floor(d/2**k)%2,e=Math.floor(U/2**k)%2,Z=Array.from({length:2},()=>Array(2).fill(0));
+  for(let c=0;c<2;c++)for(let u=0;u<2;u++)for(let x=0;x<2;x++){
+   const sum=x+b+c, y=sum%2, nC=sum>>1, nU=+(e-u-x<0);
+   Z[nC][nU]+=W[c][u]*(x&&y?2:1);
+  }W=Z;
+ }return W[0][0]+W[1][0];
+} 
+const pc=x=>{let v=0;for(;x;x&=x-1)v++;return v;};
+let checks=0;
+for(let m=1;m<=150;m++)for(let n=1;n<=m;n++){
+ let a=0,b=0,d=m-n;for(let x=0;x<n;x++){a+=2**pc(x&(x+d));b+=2**pc(x);}
+ if(overlap(n,m)!==a)throw Error('carry');
+ if((a===b)!==(d===0||(d&-d)>=n))throw Error('nest');
+ checks++;
+}
+console.log(checks); // 11325
+```
