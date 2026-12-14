@@ -21,3 +21,24 @@ The prime number theorem gives N∼0.1Y/log Y primes in [Y,1.1Y]. Partition the 
 Apply Dirichlet approximation to r/q with denominator bound B₀=C₀ X^(1/4), where C₀ is a sufficiently large constant for the balanced range. Obtain u,v≤O(B₀) with positive v and |v r/q−u|≤1/B₀. Use k=4uv, a=uq+vr, b=|uq−vr|. Then a²−b²=kn, while b²≤C² X/B₀² and a≫sqrt(X). Choosing C₀ large makes b²<2a−1 uniformly, which says a=ceil(sqrt(kn)). Also 2u,2v<q,r for large X, so a−b and a+b give proper divisors by gcd, even for q=r. Thus k=O(sqrt(X)) for every balanced input. This is the same approximation as the density-one argument, but balances even the denominator-one boundary instead of removing the exceptional fraction.
 
 The bound applies to arithmetic direct certificates, prompted by [the live-fold Hart replay](https://github.com/eliottcassidy2000/math/blob/d6c46ddbe1049fe416b712ebbf4f0282e52ada6c/research/gilbreath_actual_hot_hart_multiplier_square_bank_20261214.md). It does not show that the long Gilbreath fold selects any member of this exceptional family, or give a lower bound for other factoring methods.
+
+
+## Sharp tradeoff with a growing midpoint allowance
+
+The same exponent has a uniform two-parameter form. Put Y=sqrt(X) and L=J+1, where the permitted centers are ceil(sqrt(kn)) through ceil(sqrt(kn))+J. For sufficiently small absolute η>0 and **every** integer 1≤L≤ηY, the worst-case multiplier range on balanced semiprimes is
+
+`K_max(X,L) ≍ Y/L.`
+
+The upper implied constant can depend on the fixed balanced range. The lower bound holds for at least c·Y^(3/2) sqrt(L)/(log Y)^2 distinct products in [X,2X], with their factor gap in [A sqrt(LY), B sqrt(LY)] for fixed A,B.
+
+**Lower bound.** Repeat the preceding split test with Δ between A sqrt(LY) and B sqrt(LY). If k≤cY/L then k<q,r. The same inequality is (u q−v r)²≤8LM, now with M≤1.1Y sqrt(k)+L. For u=v it contradicts A²>8.8. If u≠v, use v≤2.2 sqrt(k)+2L/Y to obtain
+
+`vΔ ≤ 2.2 B sqrt(c)·Y + 2B η^(3/2)·Y.`
+
+Choose c sufficiently small and then η sufficiently small so this is ≤Y/2. But the allowed squared difference is at most
+
+`8LM ≤ (8.8 sqrt(cη)+8η²)Y² < Y²/4,`
+
+contradicting |u q−v r|≥Y/2. For the lower count, choose B (say 100A) and then shrink η further so B sqrt(LY)≤Y/1000. Partition [Y,1.1Y] into cells of width B sqrt(LY). Cauchy gives ≫ B·Y sqrt(LY)/log²Y pairs within cells. With explicit constants its lower coefficient is at least .04, for all large Y. Brun–Titchmarsh with gap cutoff A sqrt(LY) discards at most (.4+o(1))A·Y sqrt(LY)/log²Y, uniformly since log(A sqrt(LY))≥(1/2)log Y+O(1). Subtract to obtain the stated family.
+
+**Uniform upper bound.** In the Dirichlet argument take denominator limit B₀=ceil(C₀ sqrt(Y/L)) for a sufficiently large constant. Then b²≪ Y²/B₀², a≫Y, and a−sqrt(kn)=b²/(a+sqrt(kn))<L. Since a is integral, it lies within the allowed centers. Also u,v=O(B₀)=O(sqrt Y), so the candidate still gives a proper gcd, and k=O(B₀²)=O(Y/L). The endpoints of the tradeoff include the first-center worst case (L=1) and constant multiplier range with a square-root-size center budget. It does not say a tester must use every pair (k,center), nor that a fixed small residue wheel realizes this optimum.
