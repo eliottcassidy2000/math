@@ -105,3 +105,17 @@ if(count!==252||max!==3||[...bad].sort((a,b)=>a-b).join()!=="2,5,11")throw Error
 ```
 
 This is a finite marked comparison theorem. The three separate tests are: compatibility of named difference marks, projective equivalence after choosing a valid frame (including the zero determinant of a point paired with itself), and allowing or disallowing an ambient Frobenius. The theorem does not infer arithmetic descent over number fields.
+
+### First field at the six-phase threshold
+
+The F₇₃ witness is also the first finite field size admitting a six-phase non-semilinear alias. A six-phase unit power needs \(q\equiv1\bmod12\): \(6\mid q-1\), and \(u-1\) is even in odd characteristic, so \(4\mid q-1\). Below 73 the only prime powers to check are 13,25,37,49,61. The exponents must be \(1+j(q-1)/6\), for \(j=1,5\), retaining units and discarding any already-Frobenius exponent. The complete normalized moving-bank census is short:
+
+| \(q\) | Remaining exponents | Number of normalized banks with a mover |
+|---:|---|---|
+| 13 | 11 | 2 |
+| 25 | none (\(u=5\) is Frobenius) | 0 |
+| 37 | 7,31 | 0,0 |
+| 49 | 41 | 2 |
+| 61 | 11 | 2 |
+
+For each row retain the \(x\ne0,1\) winning \(f(x-1)=f(x)-1\); there are exactly two candidates in each listed exponent. Test the difference of the two candidates, then compare the frames of each possible subset containing a mover. In degree two, for 49, use \(\mathbb F_7[T]/(T^2-3)\) and permit applying Frobenius to the target before the frame check. All resulting candidates projectively or semilinearly match. At 73 there is the stated witness (and the inverse comparison with exponent 61 sends cross-ratio 5 to 33 in the same two distinct projective orbits). This cutoff is for *six phases*, not a claim that no higher-phase alias exists over a smaller field.
