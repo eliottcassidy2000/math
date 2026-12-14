@@ -1,0 +1,21 @@
+# Elliptic extension-trace aliases depend only on gcd(d,12)
+
+Start with the [universal fifth-extension wheel decoder](https://github.com/eliottcassidy2000/abstract-structures/commit/bd0b034695d77cf2794d266737779e35a7af9abb) and the [Eisenstein three-way alias](https://github.com/eliottcassidy2000/abstract-structures/commit/7d769fa4852875a306ed6a6c8e7ebf617d9996b2). Over a prime field the full extension-trace collision relation is more rigid than the general biquadratic cyclotomic bound: order 8 and 12 roots of unity cannot cause cross-field aliases.
+
+Let p>5 and let a be an integer in the Hasse interval. Write D_d(a,p)=α^d+ᾱ^d, where αᾱ=p and α+ᾱ=a. For all positive d, the collision relation of D_d on the Hasse candidates is exactly that of D_g with g=gcd(d,12). In particular all degrees coprime to 6 give an injective *signed extension-trace* read before the wheel's parity correction.
+
+**Why the two root fields must agree.** Suppose two candidates a,b have equal d-th traces. Since the powered pairs have the same product, choose roots α,β with α^d=β^d and β=ζα for a root of unity. If their two imaginary quadratic fields are distinct, the compositum has an automorphism fixing α and conjugating β. Thus β̄/β is a root of unity. But
+```
+b²/p = 2 + β/β̄ + β̄/β
+```
+is then a rational algebraic integer. This implies p|b, so b=0 by the Hasse bound and p>5. The automorphism fixing β and conjugating α gives a=0 as well, impossible for distinct fields. Inside a single imaginary quadratic field the order of ζ is 1,2,3,4 or 6. It divides d and hence gcd(d,12); equality already holds at that gcd. The reverse implication follows by taking further powers.
+
+In fact, the joint read at two degrees d,e has precisely the alias relation at gcd(d,e). For distinct candidates with equality at both degrees, the root matching must use the same conjugation: otherwise α/ᾱ would be a root of unity (its two compared ratios were roots of unity), forcing a=0. Trace zero has no distinct alias because its field is Q(√−p), whose only roots of unity are ±1. Therefore the same ratio must have order dividing both exponents, and the gcd result follows. The same argument handles any finite number of degree reads.
+
+## Consequences for the unmarked quintic wheel
+
+The field count produces U_d=D_d(a,p)+15[D_d(a,p) even] after the known size and mod-five terms are removed. For any degree d divisible by 5 and coprime to 6, this **one** count suffices for all p>5, not just at degree 5. Write d=5m and D_d=D_5(D_m(a,p),p^m). Modulo 5 the read is D_m(a,p), and D_5(z,p^m) is constant modulo 25 on each z-class modulo 5. Subtract its value on a representative of U_d mod 5; the remainder modulo 25 is 0 or 15, determining the hidden correction. Then invert the exact extension trace by the theorem. If additionally p>16 and gcd(d,p−1)=1, U_d modulo 25p is enough: after removing the correction, D_d(a,p)≡a^d mod p, and the centered representative is the unique Hasse candidate.
+
+In the opposite direction no fixed even d or fixed multiple of 3 is injective in the candidate-and-torsion model. The d=2 witness at p=17 propagates to every even degree. The d=3 witness at p=19 propagates to every multiple of three. For remaining degrees coprime to 6 but not divisible by 5, any unmarked alias between candidates obeying the 3-torsion congruence must have |a−b|=15. Indeed a−b divides the difference of the two integer polynomial values, which must be ±15 because the exact trace is injective. The 3-torsion congruence implies 3|a−b. Modulo 5 the trace is a permutation: choose the two roots in F_{25} and use gcd(d,24)=1 to invert their d-th powers (the elementary [Dickson permutation criterion](https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/a/6387/files/2017/08/HenkXiang_PP-1f8ea7n.pdf)). Thus 5|a−b as well. This last test is necessary, not a full classification of the remaining unmarked degrees.
+
+Exact replay at 106 primes p>5 below 600 checked 361,900 candidate/degree pairs through degree 55 against the gcd-of-12 partition; a separate map checked 26,320 unmarked candidate reads at degrees 5,25,35,55 for injectivity. This is an information statement about hypothetical traces at a fixed prime, not multiplicity of actual traces of the Bring quotient.
