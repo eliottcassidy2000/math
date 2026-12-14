@@ -30,7 +30,7 @@ The classification is exact for general binary corridors as well. For any propos
 
 Sieve the consecutive odd primes up to 2,000,000. For a given d retain maximal runs of fixed ending modulo 4 with at least d+1 primes. When consecutive **retained** runs have opposite colors, use the last d+1 primes of the first through the first d+1 primes of the next, including the intervening primes. Count odd cells whose full depth-d inputs fit in that corridor. This sample contains exact minima at depths 0 through 6, and no equality at depth 7 in the 57 sampled corridors there. For d=5, one minimal corridor runs from 147,949 to 148,151, with zero-based odd-cell offsets \(\{0,3,4,7\}\). At d=6 the corridor 398,917 to 399,079 has offsets \(\{0,2,4,6\}\). The minimum in the sampled depth-seven corridors is 12, not a no-equality claim beyond this finite search or under different corridor selection.
 
-\`\`\`js
+```js
 const X=2000000, comp=new Uint8Array(X+1),p=[];
 for(let i=2;i*i<=X;i++)if(!comp[i])for(let j=i*i;j<=X;j+=i)comp[j]=1;
 for(let i=3;i<=X;i+=2)if(!comp[i])p.push(i);
@@ -64,6 +64,6 @@ if(out[5][4].join()!=="147949,148151,0,3,4,7"||
    out[6][4].join()!=="398917,399079,0,2,4,6"||
    out[7].slice(1,4).join()!=="57,0,12")throw Error("audit");
 console.log(out);
-\`\`\`
+```
 
-**Archive transfer.** The [Pascal downset read](https://github.com/eliottcassidy2000/abstract-structures/blob/71d916ebeeb9d9afc18ff9c10200e846fd8c5cbf/abstract-concepts/gilbreath-pascal-audit-generalized-weights.md) and the [dyadic edit decoder](https://github.com/eliottcassidy2000/math/commit/e9ca57768224425146e18ce703a136ab1c88ba2f) both use marked addresses and halving, but neither is a support classification for prime corridors. The [squarefree multiplicity/gate bounds](https://github.com/eliottcassidy2000/abstract-structures/blob/51e7c2870c1c5496ec664f3df341da970d017df8/abstract-concepts/gilbreath-prime-row-odd-defects-short-intervals-corrected.md) count defects, not repair cost. Here the additional invariant is inclusion-minimality under divisibility. This concerns corridors away from the prime-3 apex as well as finite binary test words, with no iid assumption.
+**Archive transfer.** The [Pascal downset read](https://github.com/eliottcassidy2000/abstract-structures/blob/71d916ebeeb9d9afc18ff9c10200e846fd8c5cbf/abstract-concepts/gilbreath-pascal-audit-generalized-weights.md) and the [dyadic edit decoder](https://github.com/eliottcassidy2000/math/commit/e9ca57768224425146e18ce703a136ab1c88ba2f) both use marked addresses and halving, but neither is a support classification for prime corridors. The [short-interval gate bounds](https://github.com/eliottcassidy2000/abstract-structures/blob/51e7c2870c1c5496ec664f3df341da970d017df8/abstract-concepts/gilbreath-prime-row-odd-defects-short-intervals-corrected.md) count defects, not repair cost. Here the additional invariant is inclusion-minimality under divisibility. This concerns corridors away from the prime-3 apex as well as finite binary test words, with no iid assumption.
