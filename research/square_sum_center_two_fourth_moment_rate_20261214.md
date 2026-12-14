@@ -19,3 +19,16 @@ Repeated gaps contribute O(1/(nE^4)) to the normalized fourth moment: there are 
 Finally the same physical-window Bonferroni argument as before works for at most four distinct tests, with local rejection probabilities ≤4/l. Take truncation depth 100 log log M; the model tail is O((log M)^−20), by the factorial bound and the sum of reciprocal primes. Every divisor considered is ≤Z^(100 log log M+O(1))≤M^(1/4). The residue-count error is at most O(M^(1/4)(log M)^3) before dividing by window size M/W, using 4^ω(d)≤τ_4(d). This remains negligible after normalizing a fourth centered moment by E^4, since E≫1/log Z. Thus the fourth-moment bound holds on the physical interval as well. The zero-success fraction is O(z^−2) by Markov.
 
 The lost bottom interval M/L costs the same fraction z^−2. There are therefore (3/4)M−O(M/z²) valid arms, with the same collision-free labels and leaf height o(M²). The exact port matching gives the other side of the estimate. This does not classify variable centers or prove general square-sum Hamiltonicity.
+
+
+## Any fixed number of logarithmic powers
+
+The fourth-moment calculation in fact gives, for every fixed positive integer h,
+$$H(r)=16r^2/9+O_h\big(r^2/(\log\log r)^h\big).$$
+In particular h=3 improves on the signed two-gap error. Put L=z^h and use 2h distinct gaps; the same local formula now has 2h labelled coordinates. A term that uses marks of sizes s_1,…,s_j≥2 and covers all coordinates has Σ_i s_i≥2h, hence Σ_i(s_i−1)≥h. The sum over a prime carrying a mark of size s costs O_h(Σ_{l>z}l^(−s))=O_h(z^(1−s)). To bound the total rigorously, choose an inclusion-minimal subcollection of marks covering all coordinates; it has at most 2h members, each having a private coordinate. Sum those finitely many size patterns with the bound O_h(z^−h). All remaining prime marks multiply this by at most the exponential of O_h(Σ_{l>z}l^−2)=O_h(1). This avoids any unproved independence between the actual gap primes.
+
+The coincidence counting uses 2h successive progression bounds, still only a bounded total number of constants for fixed h. The discarded product d>Q^(1/4) now uses the product of all binom(2h,2) nonzero differences, bounded by Q^O_h(1), so its bound remains Q^(−1/16+o_h(1)). Tuples with repetitions cost O_h(1/(nE^(2h))), which is negligible. These statements concern the even centered moment of the full sum; its sign is nonnegative even though individual local coefficients may have either sign.
+
+For the physical truncation choose depth A_h log log M and Q=exp(log M/(B_h log log M)), with B_h sufficiently large in terms of A_h. Choose A_h large enough that the model truncation error is O_h((log M)^−(2h+3)); local rejection probabilities are at most 2h/l. For d≤M^(1/4) the rounding errors total at most O_h(M^(1/4)(log M)^(2h−1)) using (2h)^ω(d)≤τ_(2h)(d). After dividing by M/W and normalizing by E^(2h), both errors are o_h(z^−h). The exact label construction is unchanged since L≪Q and the leaves still have o(M²) height.
+
+The constants are not uniform in h, so this does not authorize choosing h growing with r. The increase in exponent comes from the number of named indices that must be covered by local defects after centering, not from iterating the two-gap estimate.
