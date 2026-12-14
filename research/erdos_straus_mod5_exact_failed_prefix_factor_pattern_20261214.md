@@ -1,0 +1,12 @@
+# The cofactor-five sieve loss has an exact two-pattern description
+
+For the fixed +1 prefix, let \(D=5q\) with \(q>m\) prime, \((m,5)=1\), \(m>5\), and \(Y=(5q+1)/m\) integral and sufficiently large. The [general subgroup sieve](https://github.com/eliottcassidy2000/math/blob/6110e9b2489a850b74ca9657ab48874b7ba33554/research/erdos_straus_full_prefix_all_numerators_subgroup_sieve_20261214.md) bounds the failed candidates by counting an exceptional prime factor outside an avoiding subgroup. At cofactor 5 one can identify **every** failure exactly, including multiplicity:
+
+* all prime factors of Y are 1 modulo 5; or
+* all but exactly one prime factor are 1 modulo 5, and the exceptional factor is **2 or 3 modulo 5 and occurs to exponent exactly one**.
+
+Since \(mY\equiv1\bmod5\), this also fixes the permissible pattern for each m. If \(m\equiv4\bmod5\), **every** candidate succeeds, not just density one. If \(m\equiv1\), the first pattern is the only failure. If \(m\equiv2,3\), only the second pattern is possible, and the exceptional prime is respectively 3 or 2 modulo 5.
+
+**Exact proof.** For large q the old overlap in the prefix is exactly 5, and compatibility is whether a signed divisor ratio hits −1 in \((\mathbb Z/5)^\times\). This order-four cyclic group has one involution, namely 4. An occurrence of a prime of class 4 immediately gives a witness. Any two occurrences in the classes {2,3}, whether on one prime or on two different primes, also give a witness: use signed factors so that their exponents in the cyclic group both equal 1 and sum to 2. If two occurrences are of the same prime, they can go on the same side of the divisor pair; if their classes differ, they are different primes and can go on opposite sides. Thus the coprime condition on the two products is respected. With no class 4 and at most one occurrence of either generator, the signed set is only \(\{1\}\) or \(\{1,2,3\}\), so it fails. Reading the total residue of Y gives the stated m dependence.
+
+In particular, at \(m\equiv1\bmod5\) one can delete the log-log factor from the general cofactor-five failure bound: in the proof of the cited sieve take no exceptional out-of-subgroup prime, so the bound is \(O_m(X/(\log X)^{7/4})\). The other two residues genuinely allow a single exceptional factor as a local pattern; this does not assert a matching lower bound among prime q. This is an exact classification of this prescribed-prefix lane, not of unrestricted Type II first rows or Erdős–Straus.
