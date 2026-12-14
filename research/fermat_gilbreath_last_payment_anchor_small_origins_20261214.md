@@ -28,7 +28,7 @@ The diagonal anchor is what converts this time bound into an exclusion. If **all
 
 The anchor for cap 15 ends at prime 593. The replay examines the actual first 1,048,576 half-gaps and only needs full rows through depth 96; earlier wall values are checked directly. No candidate height above 15 is screened by this cap. No claim is made of a better finite verification of Gilbreath than existing bigger full-array checks. This is a constructive certificate on where small origins *cannot* feed an orange, even if a larger origin were present.
 
-For an infinite proof of any tier using this method, one must bound the marked platelet lengths at the required shallow rows on the actual infinite tape, or compare their spatial position with a moving anchored wall 1. Stronger local models permit long divisible plateaus, and a finite maximum is not an asymptotic one.
+For an infinite proof of any tier using this method, one must bound the marked plateau lengths at the required shallow rows on the actual infinite tape, or compare their spatial position with a moving anchored wall 1. Stronger local models permit long divisible plateaus, and a finite maximum is not an asymptotic one.
 
 ```js
 function cert(N=1048576,L=17000000,cap=15,maxR=240){
@@ -71,3 +71,7 @@ return {N,lastPrime:P[N],computed,table};
 }
 console.log(cert());
 ```
+
+## Extended cap: 26 without reading the whole triangle
+
+Running the identical code as `cert(1048576,17000000,26,240)` certifies all raw origins through **26**, with 133 full rows, last possible positive payment 137, and the actual 1 at depth 138 (ending prime **811**). The same tape was used, so this is a wider source tier, not a longer prime prefix or an infinite exclusion. For cap 15 the 96-row resource bound still holds; intermediate caps 17–18 use 105 rows, caps 19–23 use 122, and caps 24–25 use 124. Their certified last-payment bounds are respectively 115, 126, and 128. This agrees with the smaller-tier independent envelope but uses the weaker transition condition and a single actual wall 1 after the deadline, rather than checking separate marked prefixes on every active birth row.
