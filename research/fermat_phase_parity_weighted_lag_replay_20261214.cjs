@@ -1,0 +1,56 @@
+// From Littlewood's weighted-lag census ebf7dbd. Parity correction: 896 times the least pair weight.
+function certify(weight){
+ const p=274177,sq=new Uint8Array(p),seen=new Uint8Array(p);
+ for(let i=0;i<p;i++)sq[i*i%p]=1;
+ const keep=[230600,211838,113579,173483,50230,213198,267043,42555,155399,94949,133547,135026];
+ const small=[513,724,2491,2255,1921,736,1336,1242,2493,79,911,453,1906,1517,31,2131,1623,2312,2096,2513,961], phases=[440,145,406,255], p1=2521;
+ const sq1=new Uint8Array(p1);for(let x=0;x<p1;x++)sq1[x*x%p1]=1;
+ const sqp=(a,n,p)=>{let z=1;for(;n;n=Math.floor(n/2),a=a*a%p)if(n%2)z=z*a%p;return z;};
+ const cols=phases.map((i,r)=>{if(i%4!==r)throw Error("CRT");const n=i+8,a=sqp(2,sqp(2,n-1,1260),p1),C=sqp(2,2*n+3,p1),F=(a*a+1)%p1;
+ return Array.from({length:p1},(_,k)=>{let x=(a+1+k*C)%p1;return sq1[(x*x-F+p1)%p1];});});
+ const M=Array.from({length:4},()=>Array(4).fill(0));
+ for(let g=1;g<=32;g++)for(let i=0;i<(g===32?32:64);i++){
+  const j=(i+g)%64;if((i>>2)===(j>>2)||i%4===j%4)continue;
+  M[i%4][j%4]+=weight[g-1];M[j%4][i%4]+=weight[g-1];
+ }
+ const h1=k=>M.reduce((s,m,a)=>s+m.reduce((z,v,b)=>z+(a<b&&cols[a][k]!==cols[b][k]?v:0),0),0);
+ const nEdges=Array.from({length:32},(_,i)=>i<3?16*(i+1):i===31?32:64);
+ const D=nEdges.reduce((a,b,i)=>a+b*weight[i],0);
+ function col(k){
+  let C=2**19%p,bits=[];
+  for(let i=0;i<64;i++){const x=(2+C*k)%p;bits.push(sq[(x*x-2+p)%p]);C=C*4%p;}
+  let charge=0;
+  for(let g=1;g<=32;g++)for(let i=0;i<(g===32?32:64);i++){
+   const j=(i+g)%64;if((i>>2)!==(j>>2)&&bits[i]!==bits[j])charge+=weight[g-1];
+  }
+  return charge;
+ }
+ const hist=new Int32Array(D+1);
+ let old=0,max=0,orbits=0;
+ for(let k=1;k<p;k++)if(!seen[k]){
+  let j=k;for(let t=0;t<16;t++){if(seen[j])throw Error("orbit");seen[j]=1;j=j*256%p;}
+  if(j!==k)throw Error("orbit length");
+  const h=col(k);hist[h]+=16;max=Math.max(max,h);orbits++;
+ }
+ hist[0]++;
+ for(const k of keep){const h=col(k);hist[h]--;old+=h;}
+ const HH=hist.slice();let oldSmall=0,maxSmall=0;
+ const used=new Set(small);
+ for(let k=0;k<p1;k++){const h=h1(k);if(used.has(k))oldSmall+=h;
+ else {HH[h]++;maxSmall=Math.max(maxSmall,h);}}
+ function bound(s,mixed){
+  let need=(2*s+1)*D+896*Math.min(...weight)-old-(mixed?oldSmall:0), h=mixed?Math.max(max,maxSmall):max,t=0; const H=mixed?HH:hist;
+  const indiv=need>0?Math.ceil(need/max):0;
+  while(need>0&&h>0){let x=Math.min(H[h],Math.ceil(need/h));t+=x;need-=x*h;h--;}
+  return need>0?null:t;
+ }
+ return {D,old,oldSmall,max,maxSmall,orbits,ntop:hist[max],table:[25,50,100,200,500,1000,10000].map(s=>[s,bound(s,false),bound(s,true)])};
+}
+const A=[43,67,59,51,74,58,64,58,44,60,60,72,67,71,60,81,66,45,75,70,58,48,62,62,73,59,61,73,61,57,63,67], B=[79,90,91,89,98,87,96,75,101,89,92,110,97,109,108,101,102,85,114,100,75,77,95,86,112,88,83,100,81,97,87,96], C=[82,92,96,85,92,86,103,88,103,89,87,108,97,103,104,95,102,87,114,97,80,87,93,88,100,97,81,93,81,101,85,94];
+const p=[A,B,C].map(certify);
+const best=[1,2,3,4,5].map(j=>[p[0].table[j][0],
+ Math.max(...p.map(q=>q.table[j][1])),Math.max(...p.map(q=>q.table[j][2]))]);
+if(String(best)!=="50,186,181,100,380,375,200,768,763,500,1936,1931,1000,3886,3881"||
+ p[0].D!==120000||p[0].max!==61800||p[0].maxSmall!==60352||p[0].ntop!==32||
+ p.some(z=>z.orbits!==17136))throw Error("weighted witness");
+console.log(best);
