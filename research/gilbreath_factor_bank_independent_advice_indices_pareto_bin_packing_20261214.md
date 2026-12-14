@@ -24,6 +24,16 @@ All three W_i must be <=1, an event of probability 1/8. They fit two bins if and
 `3 integral_0^1 [(1+max(x,1−x))^(−1)−1/2]^2 dx/(1+x)^2`.
 The part x>=1/2 is 1/216. For x<1/2, use x/((1+x)(2−x))=(−1/(1+x)+2/(2−x))/3, giving 1/12−log(2)/9 there. Subtract their sum from 1/8. For comparison, three independent indices attain the entire 1/8. There is no assumption of independent primes here: the independence used is only the limiting fixed-mark law. The comparison is a fixed-menu statement about a factor-aware oracle, not a cost bound on an actual live fold.
 
+## Many furnished marks at the critical free fraction
+
+The bank boundary has no leading-order fragmentation cost in [Ramanujan's critical many-mark window](https://github.com/eliottcassidy2000/math/blob/26fa7bfb7f0a85043dc23ff675715151f571bbcd/research/ramanujan_gilbreath_factor_advice_critical_many_mark_window.md). For any deterministic list let S be the total of its j cheapest costs and M their maximum. If A_b is the smallest common capacity making the list fit into b bins, then
+`S/b <= A_b <= S/b+M.`
+For the upper bound, repeatedly put the next item in a currently least-loaded bank. Immediately before the last item of whichever bank finishes largest, its previous load was at most the then-average load, bounded by S/b. The lower bound is additive.
+
+For fixed c>1 put p=1−1/c, sigma=sqrt(p(1−p)), and j=floor(kp+beta sqrt(k)). At the critical window the number of positive needed costs is sqrt(k)(beta−sigma Z)_+ in distribution, from the binomial count of zero costs. Positive costs on the right of zero have density 1/c² before conditioning on positivity. Consequently their first O(sqrt(k)) order statistics are of order k^(-1/2); the sum S converges to (c²/2)(beta−sigma Z)_+², as in the one-bank formula. In particular M=o_p(1). The deterministic inequality gives
+`A_b => (c²/(2b))(beta−sigma Z)_+²`
+for fixed b. Thus in this double limit separate bins and a pooled capacity b alpha have the same leading success probability even though their exact finite laws differ. For c=2, beta=0, alpha=1/2 the limit is Phi(sqrt(b)); for positive alpha and general beta it is Phi((sqrt(2b alpha)/c−beta)/sigma). With one shared index using exponent b alpha, the leading critical limit is the same; with one shared index at exponent alpha it remains the one-bank limit. These statements take the prime limit before the many-mark limit and make no claim about growing live-fold menus.
+
 ## Replay
 
 ```js
