@@ -70,3 +70,25 @@ Thus the unmarked curve already has a square-root dense end for one success, unl
 Indeed the interval with f_r≥1/lambda has upper endpoint log lambda+(r−1)log log lambda−log Gamma(r)+o(1), with lower endpoint tending to zero. One arrival in it supplies full overlap. Outside it the expected Gaussian-replacement (here Gamma) weight is (1+o(1))/lambda by the Gamma tail; the lower suppressed tail contributes o(1/lambda). Truncating the overlap of outside weights differs from their sum in expectation by at most half its squared mean: for weights 0≤w_i≤1, the first Bonferroni bound on 1−prod(1−w_i) is sum w_i−sum_(i<j)w_i w_j, and this product expression is at most min(1,sum w_i). Independence of disjoint Poisson ranges controls overlap between the central and outside events. This gives the constant +1, not solely the central support length.
 
 Finally take r→infinity *after* this fixed-r model limit and set lambda=ell sqrt(r). Under t=r+sqrt(r)u the Poisson rate becomes 1/ell and sqrt(r) f_r(r+sqrt(r)u)→phi(u) in L1. Thus these curves converge to the [Poisson–Gaussian transition](https://github.com/eliottcassidy2000/math/commit/8076e01db0e6f9079d3c96da69d887ad600c65) at parameter ell. This is a sequential-limit link, not a uniform theorem for growing r.
+
+## Joint residue packets: an ordered Poisson integral, not a product of marginals
+
+For k successive short steps, with fixed success counts r_1,...,r_k, record the k endpoint residues together (successive gap residues give the same TV by an invertible cumulative-sum change). At a typical exposed starting phase the joint likelihood under k uniform residues converges to
+```
+ Z = lambda^k sum [ prod_(i=1)^k f_(r_i)(t_i−t_(i−1)) ],
+```
+where the sum is over 0<t_1<...<t_k, t_i in the i-th independent rate-1/lambda Poisson cloud, and t_0=0. The limiting TV is E|Z−1|/2. The endpoint constraint is an ordered path across independent clouds, not a product of the single-endpoint likelihoods.
+
+To prove it, the exact probability of a specified ordered tuple of eligible sites is p^k times the product of the k binomial interval point probabilities for r_i−1 successes. The compact-uniform conditional counts give the product of Gamma increment densities with an o_P(p^k) error. The total central error is o_P(1) since the number of central eligible k-tuples is O_P(p^(−k)). Repeating the mixed CRT argument for 2k sampled residues gives the joint clouds and the variance step for the empirical law over k-tuples of residues. That argument depended only on a fixed number of fibers, with distinct residues except on an O_k(1/m) event. The thin hyperplanes t_i=t_(i+1) have zero limiting probability for points from independent clouds, so the ordered domain causes no discontinuity in the limit. Tails are bounded by the Gamma tail for the last endpoint.
+
+At the dense end lambda→0, put R_i=r_1+...+r_i. The joint TV is
+```
+  ~ sqrt(lambda sum_(i=1)^k integral f_(R_i)(t)^2 dt/(2 pi)).
+```
+Indeed expand each independent normalized Poisson measure as Lebesgue measure plus its compensated centered measure. The deterministic term is one, and the first-order terms are the independent centered integrals with weights f_(R_i), obtained by integrating all other positions. Terms of order at least two have total variance O(lambda²) by independence and the Poisson second-moment identity. All partial marginals are bounded Gamma-increment densities of total integral one and hence are square-integrable. The first-order terms jointly satisfy the Poisson CLT, and the variance bound justifies convergence of the rescaled first absolute moment.
+
+At the sparse end lambda→infinity the joint overlap obeys
+```
+             1−TV ~ (k log lambda)^k / (k! lambda^k).
+```
+In increment variables s_i=t_i−t_(i−1), put g(s)=−sum log f_(r_i)(s_i), and let V(x) be the volume of the positive sublevel set g≤x. Then V(x)~x^k/k!: scaling by x, the logarithmic terms vanish on the simplex interior, and the bound f_(r_i)(s)≤C_delta exp(−(1−delta)s) puts the scaled region inside a simplex enlarged by an arbitrarily small factor. With X=k log lambda, the expected number of paths individually contributing at least one to Z is V(X)/lambda^k. Their second factorial moment is negligible: any two distinct paths use j≥k+1 distinct points, each in an interval of length O(X); by independent-cloud factorial moments their total is bounded by a finite sum of terms O((X/lambda)^j). Thus the probability of any such path gives the displayed leading lower bound. Subthreshold paths have total expected weight integral_(g>X) exp(−g) ds, which equals exp(−X) integral_0^infinity exp(−u)(V(X+u)−V(X))du by parts. This is o(exp(−X) X^k) from the volume asymptotic and dominated convergence. Adding them cannot change the leading overlap. This separates the sparse cost of a k-hop packet from k unrelated one-hop estimates.
