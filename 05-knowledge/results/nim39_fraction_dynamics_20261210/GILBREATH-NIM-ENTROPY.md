@@ -1,5 +1,7 @@
 # A subexponential bound for sparse Gilbreath peaks
 
+**Stronger bound.** The [three-coordinate switch encoding](GILBREATH-SWITCH-CHAINS.md) improves the logarithm of the factor below to $O(s d^{0.918296}/\sqrt{\log d})$. The dyadic charging inequality, exact divisor reduction and phase restrictions below apply independently.
+
 **PROVED for arbitrary finite tapes.** The binary Sierpiński pattern of a single high entry tolerates subexponential contrast. More generally suppose every width-$(d+1)$ subword has at most $s$ marked entries. On a tape of length at least $d+1$, assume
 $$
  0\le g_i\le H,\qquad |g_i-Hb_i|\le M,\qquad b_i\in\{0,1\}
