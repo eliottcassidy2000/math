@@ -50,3 +50,7 @@ Make the arrangement of all pairwise equalities of these candidate forms plus th
 (m+s+2)^(O(s)) · poly(input size)
 ```
 decoder with at most O(m+s) labels per cut. This is XP in the hub count rather than FPT, but its exponent is linear in that count, and a growing number of faulty rows at a fixed hub set is allowed. If each hub has only a bounded menu of distinct scaled breakpoints and there is a bounded menu of hub-only output hyperplanes, the same count gives FPT in the hub count and these menu sizes. None of these improvements removes the leakage term of any faulty row.
+
+The hub proof also allows arbitrary-valence rows with **at most one free parent** and any number of hub parents. If the coefficient of the free site is a≠0, its unary breakpoint is the single affine form −(∑ b_j z_j)/a; if there is no free site it contributes a hub-only output hyperplane. The count of forms is still linear in the number of rows, irrespective of their arities. Rows with two or more free parents and additional hub terms are not covered by this extension.
+
+As a supplementary numerical check, on 120 four-variable trial objectives with two hubs, one good free–free difference and randomly generated rational mixed boundary rows and weighted unary terms, the full cube's arrangement-vertex minimum agreed with terminal-arrangement vertices followed by brute-force label assignments, to maximum observed floating deviation 3.6·10^(−15). This is a check, not the exact arithmetic proof.
