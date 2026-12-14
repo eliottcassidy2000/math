@@ -1,6 +1,6 @@
 # All optimal Pascal certificates come from odd buckets of a meet-closed support
 
-The [35-lane certificate at 84,047](https://github.com/eliottcassidy2000/math/blob/6842a96c1d7ef33f1bcf326b09ff2346935b86e1/research/gilbreath_pascal_35_lane_information_optimum_20261214.md) saturates a general information bound. Here is the complete equality criterion at every Boolean dimension.
+The [35-lane certificate at 84,047](https://github.com/eliottcassidy2000/math/blob/6842a96c1d7ef33f1bcf326b09ff2346935b86e1/research/gilbreath_pascal_35_lane_information_optimum_20261214.md) saturates a general information bound. Here is the complete equality criterion at every Boolean dimension. [Euler derived the criterion independently](https://github.com/eliottcassidy2000/abstract-structures/blob/5372290cd58f5d83dee261d682bf473db34e1a1d/cards/marked-ray-escape/pascal-raw-read-saturation-meet-closure.md) as these replays were being run.
 
 For a queried lane set Q, let k=|Q|. A free completion can have exactly the queried syndrome b_Q and k or fewer paid output cells. It requires **at least k** if and only if:
 
@@ -15,7 +15,7 @@ Let M be any rank-k binary measurement matrix. Choose k basis columns. A minimum
 
 In the Pascal measurement, the column at address u is the upper trace T(u)={q∈Q:u⊆q}. For u∈Q these k traces are distinct and form a basis: the corresponding submatrix is triangular with unit diagonal. A nonempty trace T(u) equals some T(q) with q∈Q exactly when its intersection m belongs to Q, in which case q=m. Indeed if T(q)=T(u), then q∈T(u) and q is contained in every element of T(u), so q=m. If Q is intersection-closed, every nonempty trace has this property. Conversely take u=q₁∩q₂; the intersection of T(u) is exactly u, so equality requires u∈Q.
 
-The disjoint bucket at q is made of output addresses with trace T(q). The syndrome of their all-odd pattern is exactly the parity of the Q-elements contained in each queried address. On the 35-lane actual witness all 35 buckets are odd. Their sizes are 15 of size 4, four of size 8, three of size 16, two of size 24 and eleven of size 32. They account for all 512 output positions. (The test below checks oddness independently of the mixed-block argument.)
+The disjoint bucket at q is made of output addresses with trace T(q). The syndrome of their all-odd pattern is exactly the parity of the Q-elements contained in each queried address. On the 35-lane actual witness all 35 buckets are odd. Their sizes are 16 of size 4, four of size 8, three of size 16, two of size 24 and ten of size 32. They account for all 512 output positions. (The test below checks oddness independently of the mixed-block argument.)
 
 For adaptive queries this classifies *each final transcript that attains the information bound*: the completed lanes at that leaf must be meet-closed, with the parity condition above. It gives a direct search condition for new optimally priced blocks. It does not guarantee that every prime block has a large such family or satisfy the independent height/cap checks.
 
