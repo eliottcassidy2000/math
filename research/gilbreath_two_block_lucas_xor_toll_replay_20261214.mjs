@@ -30,3 +30,7 @@ return {P,M,r,q,N,u,at,toll:u-r-1,one:one.size,two:two.size};
 const z=gate(64,256,31,30);
 if(z.u!==1277||z.N!==49216||z.at.join()!=="1,246")throw Error(JSON.stringify(z));
 console.log(z);
+
+const z2=gate(64,512,31,30);
+if(z2.u!==2555||z2.N!==98368||z2.at.join()!=="20,330")throw Error(JSON.stringify(z2));
+console.log(z2);
