@@ -36,7 +36,7 @@ For \(C\ge20\), use \(h\le P\) in (1) to obtain \((23-C)P+18D\le2T\). The global
 \[
  \sum_v d(v)^2/2=200n+40D+2\sum_v x_v^2\le ST.
 \]
-Let \(Q=\lfloor(ST-200n-40D)/2\rfloor\); then \(D\le P\le(Q+D)/2\) since \(\sum_vx_v^2\ge P+L\). At \(n=61\), the larger multiples allowed by \(e\le nS/6\) and \(3\mid e\) are exactly \(633,636,639,642,645,648\). Inserting \(D\) as a lower bound for \(P\) when \(C\le23\), and \((Q+D)/2\) as an upper bound when \(C>23\), makes the left side exceed \(2T\) by \(38,70,96,93,96,105\), respectively. Thus \(F_1(61)\le630\).
+Let \(Q=\lfloor(ST-200n-40D)/2\rfloor\); then \(D\le P\le(Q+D)/2\) since \(\sum_vx_v^2\ge P+L\). At \(n=61\), the larger multiples allowed by \(e\le nS/6\) and \(3\mid e\) are exactly \(633,636,639,642,645,648\). Inserting \(D\) as a lower bound for \(P\) when \(C\le23\), and \((Q+D)/2\) as an upper bound when \(C>23\), makes the left side exceed \(2T\) by \(38,70,96,78,85,117\), respectively. Thus \(F_1(61)\le630\).
 
 ## The boundary at 62: a small eigenspace cannot store the neighborhoods
 
