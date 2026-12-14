@@ -17,16 +17,26 @@ The [Siegel–Walfisz estimate](https://personal.science.psu.edu/rcv4/personal/P
 ```
 The progression sum follows from integral comparison in mesh 4ab, uniformly in the cell. The coprime harmonic sum is (log S)^2/ζ(2)+O(log S) by Möbius inversion; the combined progression error is O(S²/H). In contrast a single row weighs at most O(L S²/φ(m))+o(1)=o(1), uniformly. For the last step, φ(m)≥C m^(3/4) follows by factoring over primes: ℓ^(1/4)(1−1/ℓ)≥1 except for a fixed finite set of ℓ, and higher prime powers can only increase the corresponding factor.
 
-## Group by rows before taking the union bound
+## Randomly thin rows, not witnesses
 
-Retain a single common prefix of whole auxiliary primes until total weight first reaches λ=cL^4 for a small constant c>0 depending only on A. Overshoot is at most M/Y=o(1). Reduced row weights are still o(1). Greedily pack disjoint groups of rows with weight in [1,2], stopping each as soon as it reaches one. There are at least G=floor(λ/3) groups because each completed group costs ≤2 and the unused tail after packing has weight <1. Keep just G groups. This partition may depend on the cell, never on p within the cell.
+Retain a common prefix of whole auxiliary primes until total weight first reaches λ=cL^4 for a small fixed c>0 depending only on A; overshoot is at most M/Y=o(1). Reduced row weights still satisfy max_m w_m=o(1). For any subset J of rows, let μ_J=Σ_(m∈J)w_m. In [X,2X]∩{p≡r mod B}, upper Bonferroni at even k=ceil_even(C_A L^4) bounds integers avoiding the certificates from J by
+```
+(X/B) ( exp(−μ_J) + μ_J^(k+1)/(k+1)! ) + O((1+(M+1)Z)^k).
+```
+Each selection of distinct auxiliary primes and designated residues specifies a CRT class with O(1) floor error. The next elementary symmetric term gives the factorial remainder; choose the truncation constant so this is ≤exp(−3λ), uniformly in J. Write E_X=(1+(M+1)Z)^k. Both E_X and BE_X are X^o(1).
 
-If p has fewer than G/10 distinct witnessed rows, at least ceil(9G/10) groups are empty. Fix such a subset of groups and sieve against their union of rows. Its retained mass μ is between 9G/10 and λ+o(1). For each auxiliary prime q the forbidden residues are distinct; across different q the product density follows from CRT, not a hypothesis about the distribution of prime p. In [X,2X]∩{p≡r mod B}, upper Bonferroni at even k=ceil_even(C_A L^4) bounds integers avoiding those residues by
+Now include each **row** in J independently with probability θ. For a fixed integer n in the cell let R(n) count the distinct rows hit by its retained congruences. The probability, over J, that n avoids J is exactly (1−θ)^R(n), even if a row is hit by many primes. Averaging the uniform upper sieve over J gives
 ```
-(X/B) ( exp(−μ) + μ^(k+1)/(k+1)! ) + O((1+(M+1)Z)^k).
+Σ_(n in cell) (1−θ)^R(n)
+ ≤ (X/B) [ Π_m (1−θ+θ exp(−w_m)) + exp(−3λ) ] + O(E_X).
 ```
-Indeed each selection of primes and designated residues specifies a single CRT class, with an O(1) floor error, and the next elementary symmetric term is bounded by the stated factorial term. The truncation constant can be chosen so the factorial term is ≤exp(−2λ). Because k log Z=O(log X/L²) and B≤4 S^S=X^o(1), after summing even over all B cells and at most 2^G choices of groups, the total rounding error is X^o(1). The main term is O(X exp(−(0.9−log 2)G)); the factorial term contributes less. Hence sufficiently small c_A,d_A>0 work. Nonunit cells contain no prime p in [X,2X] for large X.
+For 0<θ<1 fixed, the product is at most exp(−θλ+o(λ)): use 1−e^(−w)=w+O(w²) and Σw²≤(max w)Σw=o(λ). For 0<u<1 fixed, R(n)≤uλ makes the summand at least (1−θ)^(uλ). Take θ=1−u to obtain the lower tail
+```
+# {n in cell: R(n)≤uλ}
+ ≤ (X/B) exp(−[1−u+u log u+o(1)] λ) + X^o(1).
+```
+The factorial error remains smaller, since −u log u≤1/e. The sub-power error is uniform in the cell and remains sub-power after summing over B cells. This proves the theorem and the stated Poisson-form rate **as an upper bound** relative to the guaranteed retained mass. No matching lower bound or Poisson law is asserted. Nonunit cells contain no prime p in [X,2X] for large X.
 
 ## What transfers
 
-A witness-sieve need not count witnesses as distinct output points. A useful intermediate hypothesis is that the mass of **one output** is less than one while the total mass grows. Build disjoint groups of outputs before applying the emptiness sieve, and union-bound over groups rather than the much larger ambient row set. This lower-tail method needs only an upper bound on emptiness, not a joint central limit theorem. Neither multiple witnesses on one row nor different algebraic descriptions of the same rational divisor can inflate the stated denominator count.
+The sieve estimates emptiness; independent sampling of whole output labels turns emptiness into the Laplace transform of the number of distinct outputs. Sampling witnesses instead counts duplicate contacts and does not produce this identity. The two assumptions are an additive row mass and a negligible maximum individual row mass. This lower-tail method needs no moment transfer to the primes or asymptotic independence of their output rows.
