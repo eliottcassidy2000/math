@@ -75,4 +75,22 @@ When d is even, F[L] is a P₃ and at least two isolated edges, with budget at m
 
 The receiving center a has c universal in its link, so e(F_a)≥d−1. Neither endpoint touches a free edge: any edge from one twin to an exterior neighbor has the other twin in its triangle. Its exceptional exterior vertices include x by the edge vx. A free edge counted at v but not incident to v can cross the boundary at a only if its old exterior endpoint sees a (the old L-side endpoint cannot lie in N(a), which meets L only at c). Such an old exterior endpoint must see both twins, spending two units of E_L. At most one remaining free edge was not accounted for in v's incident and crossing lists, since b≥k−2; if that occurs the original E_L budget is zero. Hence b_a≤2. The local budget, without assuming deficiencies at marks, now gives Δ+E+2η≤6, but E≥1 and η≥d−1−ceil(d/2)≥3. Contradiction.
 
-This proves the stronger stated range. It does not cover five free edges at order 40, or the case of arbitrary free-edge placements and budgets in #151.
+This proves the stated four-edge range. The next addendum handles five at order forty.
+
+## Final addendum: five free edges at order forty
+
+**For k≥5, at most k free edges suffice already at d≥2k−1.** In particular the order-40, degree-nine safe ten-set survives **five** free edges even when they are not disjoint. This removes the placement restriction in the [matching-only five-edge result](https://github.com/eliottcassidy2000/math/commit/ad071031d947f1db4f9d9c0dc56e205ab3c62693). The new step does not need true twins: a leaf with no spoiling exterior incidence already gives a universal vertex in the receiving link.
+
+Only d=2k−1 is new, and the no-touch case follows from d≥k+4. For a maximum center v touching a free edge, the exterior comparison in the preceding argument forces it to touch exactly one free edge vx, and forces b≥k−3. Write τ=k−1−b∈{0,1,2} and L=N(v)∖{x}. With the same D_L=Δ_L and E_L budgets, put X=2e(G[L])−|L|. Then
+
+    Δ_L + E_L + X ≤ 4−2τ.
+
+Here |L|=2k−2 is even, so X is even. The inequality comes from the same comparison: with no shortfall in b the incidence slack is 2k+3−d=4, and each lost exceptional vertex uses two units; touching a second free edge would use d units and exceed the slack.
+
+Call a **usable** leaf a of G[L] a full-degree site that sees no exceptional vertex and whose ordinary exterior neighbors all see its link parent c. Any deficient leaf spends one deficiency unit; any exceptional contact or ordinary contact lacking the parent spends a distinct E_L incidence. At an ordinary vertex a contact lacking the parent cannot lie on its witnessing edge. At least |L|−X sites are leaves, so at least |L|−(4−2τ) leaves are usable.
+
+Move the center to a usable a. It touches no free edge, and c is universal in its link (c sees v and every exterior neighbor of a). Let h_c count the old free edges from c to old exceptional vertices; h_c≤E_L. The new exceptional count is at most 1+h_c+τ: vx accounts for one; a formerly crossing free edge can matter only through c because a has no old exceptional neighbors and c is its only neighbor in L; there were at most τ unaccounted free edges. On the other hand its universal link has e≥d−1, giving η≥k−2, and E≥b_a. Its local inequality implies b_a≥2k−6.
+
+For k≥6 the upper bound is ≤1+(4−2τ)+τ≤5, below 2k−6. For k=5, if τ=2 then b_a≤3. If τ=1, only a parent with h_c≥2 could cause b_a≥4. There can be at most one, and its degree in G[L] is at most X+1≤3; at least six usable leaves exist, so choose another parent. If τ=0, only a parent with h_c≥3 could cause b_a≥4. Such a parent consumes at least three of the four budget units, so X≤1, hence X=0; this parent has just one link child. There are at least four usable leaves and at most one such parent. Again choose a different parent. This closes the last placement.
+
+Neither the six-free-edge case at d=9 nor the full Erdős–Gallai comparison follows from this argument.
