@@ -45,7 +45,7 @@ Adding 11 gives all integers ≥28. The gap 27 is genuine for this integer filli
 
 The construction asks for residue representatives in one active carrier, then combines them with a disjoint integer semigroup; it is not a claim that two fractional trades can be added in the same block without changing the norm. The method applies to other banks whenever a compact menu of residue representatives is available. No bound for unrestricted Erdős #600 follows.
 
-## Sharper concurrent cutoff: 171/8, entirely in block 1
+## Sharper cutoff: 19½, entirely in block 1
 
 Other constructions give all eighth-grid points from [172/8 with a reserved filler](https://github.com/eliottcassidy2000/math/blob/47cb7466e1cd089067fa97c96adc54bc776c831d/research/mixed_prime_2357_saturation_from_43_over_2_20261214.md) or [directly in block 1](https://github.com/eliottcassidy2000/math/blob/0a8f40dfb54b53278e5ae30c73e40c2909323327/research/mixed_prime_one_block_weighted_star_dyadic_saturation_20261214.md). One new mixed shift plugs the immediately preceding point. Use the footprint
 ```
@@ -70,4 +70,22 @@ for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++)for(let l=0;l<3;l++)
 }
 if(raw!==342)throw Error(raw);
 ```
-Thus combining the certificates gives a cutoff of 171/8. This does not exclude 170/8 or any earlier eighth-grid point.
+The same signed-star replay already cited above also gives every numerator from **156 through 170**: use its filters to record d≥156 (instead of d≥172) and verify 156≤d≤170 separately. For reproducibility the following witnesses are (numerator, center, signed weights in sheet order):
+```
+156  1  -6,-6,0,7
+157  -2  -4,-3,5,7
+158  9  -6,-6,-5,0
+159  2  -4,-3,5,7
+160  0  -6,-9,-5,0
+161  -6  6,3,5,7
+162  11  -6,-3,-5,0
+163  3  -4,3,-5,7
+164  6  -6,-9,-5,0
+165  0  -6,-3,5,7
+166  8  -4,-9,-5,0
+167  -4  -4,-3,5,7
+168  -1  -6,-9,-5,0
+169  -1  -6,-3,5,7
+170  7  -6,-9,-5,0
+```
+Combining these 15 witnesses, the new 171/8 mixed-shift witness, and the concurrent construction from 172/8 gives the cutoff **156/8 = 19½**. It does not exclude 155/8.
