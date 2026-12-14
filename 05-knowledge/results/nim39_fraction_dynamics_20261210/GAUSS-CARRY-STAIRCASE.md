@@ -42,7 +42,7 @@ $$
 $$
 Thus the coordinates are the numbers of right and stationary steps **remaining after** a comparison. The source time is determined by their sum. At $T=R$ the cap is outside the causal triangle. At $T=2R$ it is inside. Extract only the sum over $K_R$ in (2), including the factor two. It vanishes modulo four, while modulo eight it equals
 $$
- 4\bigoplus_{\ell=0}^{P-1}\ 
+ 4\bigoplus_{\ell=0}^{P-1}
    \bigoplus_{u:Q_{\ell u}=1}
    \left(E_{R-1-\ell}(i+P+u)\bmod2\right). \tag{3}
 $$

@@ -1,6 +1,6 @@
 # A subexponential bound for sparse Gilbreath peaks
 
-**Stronger bound.** The [three-coordinate switch encoding](GILBREATH-SWITCH-CHAINS.md) improves the logarithm of the factor below to $O(s d^{0.918296}/\sqrt{\log d})$. The dyadic charging inequality, exact divisor reduction and phase restrictions below apply independently.
+**Stronger bound.** The [three-coordinate switch encoding](GILBREATH-SWITCH-CHAINS.md) and [ordered-prefix entropy bound](GILBREATH-PREFIX-ENTROPY.md) improve the logarithm of the factor below to $O(s d^{0.883})$. The dyadic charging inequality, exact divisor reduction and phase restrictions below apply independently.
 
 **PROVED for arbitrary finite tapes.** The binary Sierpiński pattern of a single high entry tolerates subexponential contrast. More generally suppose every width-$(d+1)$ subword has at most $s$ marked entries. On a tape of length at least $d+1$, assume
 $$
@@ -51,7 +51,7 @@ Indeed use (3) for addresses of weight at least $h$. The remaining leaf addresse
 
 Store one majority direction for every bottom block and every color, with arbitrary fixed defaults for empty blocks or ties. Store also the set of times when the actual step disagrees with the indicated majority at a branching node. There is at most one visited node per time. From the fixed target decode backwards, using the fixed arc at each max node and the majority with its exception flag at each sum node. This reconstructs a unique path even though its color sequence was never stored. Hence a valid finite bound is
 $$
- F_s(d)=\min\left(2^d,\ 
+ F_s(d)=\min\left(2^d,
     \min_{1\le h\le k\le\log_2 n}
       2^{s2^k}\sum_{j=0}^{\min(n,sU)}\binom{n}{j}\right), \tag{4}
 $$

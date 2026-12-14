@@ -1,5 +1,7 @@
 # Three coordinates compress the switches of a Rule 90 path
 
+**Sharpening.** The [ordered-prefix entropy bound](GILBREATH-PREFIX-ENTROPY.md) improves the exponent below to less than $0.883$. It uses the two-chain encoding here and a restriction on successive binary places.
+
 **PROVED.** Strengthen [the sparse-peak error theorem (1)](GILBREATH-NIM-ENTROPY.md). Use $k=\lceil\log_2(d+1)\rceil$, $n=2^k$ and
 $$
  \alpha=H_2(1/3)=\log_2 3-2/3=0.9182958\ldots,\qquad

@@ -1,6 +1,7 @@
 """Strict chains in the carry-free triangle. No prime or random model needed."""
 from bisect import bisect_left
 from collections import defaultdict
+from fractions import Fraction
 from itertools import product
 from math import comb
 
@@ -90,11 +91,16 @@ def test_paths():
 
 
 if __name__ == "__main__":
+    p = Fraction(13, 40)
+    assert (1-p)**2 * (1-2*p) == Fraction(5103, 32000)
+    assert 2*p*p / (1+p) == Fraction(169, 1060) < Fraction(5103, 32000)
+    assert 1 - p*p == Fraction(1431, 1600)
+    assert 1060**1000 < 2**2649 * 169**1000
     print("path/offset/subsequence tests", test_paths())
     expected = (1, 2, 3, 6, 10, 19, 32, 59, 101, 182, 315, 558, 970, 1700)
     for k, length in enumerate(expected, 1):
         assert longest(k) == length
+        assert length**3 <= Fraction(1600, 1431) * Fraction(1060, 169)**k
         if k <= 10:
             assert full_grid(k) == length
         print(k, length)
-

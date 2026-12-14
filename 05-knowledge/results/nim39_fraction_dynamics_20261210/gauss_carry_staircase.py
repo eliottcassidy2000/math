@@ -113,4 +113,3 @@ if __name__ == "__main__":
     low, high, total = bracket(24)
     assert (low, high, total) == (162387682997, 162387701237, 282429536481)
     print("cylinder bracket", low, high, total, low/total, high/total)
-
