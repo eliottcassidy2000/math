@@ -38,3 +38,4 @@ for(let a=1;a<W;a++)if(P.slice(0,7).every(p=>a%p)){
 gap(W+first-prev);max=Math.max(max,run+head);
 if(!cut||max!==506042)throw Error("capped component");
 console.log({matches,overlap,unanimous,Q,classes,result,starts,witnesses,cap,max});
+undefined
