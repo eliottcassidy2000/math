@@ -6,7 +6,7 @@ Then
 ```
 H_F(r)/r² → 1  if and only if  C_i+C_j is nonsquare for every i,j,
 ```
-where i=j is included. More explicitly, any square off-diagonal center sum forces liminf H_F(r)/r²≥64/49, and a square double forces liminf≥25/16. This complements the [infinite prescribed-center construction](https://github.com/eliottcassidy2000/math/blob/06c30ca346e26c7b641e04ca24f7023830a2e633/research/square_sum_infinite_prescribed_center_families_density_one_20261214.md). If one insists on a disjoint union even on the centers, an off-diagonal square already forbids an embedding; the quantitative obstruction here concerns the broader problem where the core edges are allowed.
+where i=j is included. More explicitly, a square off-diagonal center sum or a square double forces liminf H_F(r)/r²≥25/16. This complements the [infinite prescribed-center construction](https://github.com/eliottcassidy2000/math/blob/06c30ca346e26c7b641e04ca24f7023830a2e633/research/square_sum_infinite_prescribed_center_families_density_one_20261214.md). If one insists on a disjoint union even on the centers, an off-diagonal square already forbids an embedding; the quantitative obstruction here concerns the broader problem where the core edges are allowed.
 
 ## Sufficiency and independent banks
 
@@ -18,7 +18,11 @@ Suppose C_i+C_j=D² with D a positive integer and i≠j. For every positive inte
 ```
 (2D+3t)²+(D+4t)²−(2D+5t)²=D² .
 ```
-Its two roots are admissible through cutoff M for M/4−O_D(1) successive t, except at most finitely many invalid ports. Place the first root on the i-root copy and the second on the j-root copy. These conflicts form a **matching in the two marked root copies**, since the root maps are injective separately; equality of some numbers between the two copies does not invalidate that matching. For any candidate embedding, at least one endpoint per matched pair must be omitted: if the labels were the same this already violates injectivity, and otherwise their sum would be a square giving a forbidden cross edge. Hence the two chosen r-element root sets together have at most (7/4)M+O_F(1) roots. Using M=floor(√(H_F(r)+max C_i)) gives H_F(r)≥(64/49)r²−O_F(r). This argument does not presume a common root bank and does not require the core edge to be absent.
+Set b(t)=D+4t and a(t)=2D+3t. For t not congruent to D mod 4, a lies outside the b class. In the two marked root copies use **both orientations** for each such t, one matching a on copy i to b on copy j and one matching b on copy i to a on copy j. These are disjoint in each copy, since both root maps are injective and the classes are disjoint. This gives 3M/8−O_D(1) conflicts. Both endpoints are admissible for all but finitely many t in the range b(t)≤M; any equality of the two port labels would itself forbid their joint selection.
+
+The unused b indices in each copy have t=4j+λ for λ≡D mod 4. When a(t) also belongs to the unused class, it is b(t′), where the new within-class index satisfies j′=(3j+c)/4 with c=(D−λ)/4. Translating j by c gives the same residual map x→3x/4 as in the uniform twice-square proof. Among the N=M/16+O_D(1) residual roots in each copy it gives a matching of size N/5−O_D(log(2M)): mark roots with floor(v₂(x)/2) odd and use their distinct forward targets. Use that matching in both orientations across the two copies, adding M/40−O_D(log(2M)) disjoint cross conflicts. Neither orientation spends a root already used by the first bank.
+
+Altogether this gives 2M/5−O_D(log(2M)) disjoint conflicts in the two marked copies. The two chosen r-element root sets together have at most 8M/5+O_F(log(2M)) roots. Using M=floor(√(H_F(r)+max C_i)) gives H_F(r)≥(25/16)r²−O_F(r log(2r)). The argument does not presume a common root bank and does not require the core edge to be absent.
 
 ## Square doubles
 
