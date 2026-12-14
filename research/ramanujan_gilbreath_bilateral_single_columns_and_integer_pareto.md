@@ -74,3 +74,11 @@ return {comparisons,integral};
 })();
 if(out.comparisons!==131328||out.integral!==21837)throw Error('unexpected');
 ```
+
+## A one-sided actual-prime exclusion from the length's trailing ones
+
+There is also a prime obstruction that does **not** assume the other rib is cheap. Let n be odd, let g=v₂(n+1), and assume the divided gaps have odd sum and are not constant. If one numerical staying toll is at most two, its initial gap must be 1: an initial 2 leaves only zero future charges, which by the leading-edge triangular recurrence forces the whole tape constant. The next and only charge is then 1 at some depth h>0. The complemented parity tape has even weight, and its edge on this side is a single one at h. Hence it is the truncated Lucas column at h.
+
+For h<2^g−1, its support has **odd** cardinality. Partition the indices into blocks of size 2^g: each full block has an even number of Lucas sites, since a low bit is free, and the last block is full except for its final all-one index. Removing that index makes the count odd. Thus h≥2^g−1. If n is not all ones in binary, the address h=2^g−1 itself has even nonzero support, with (n+1)/2^g−1 sites. So this lower bound on the *first possible unit charge* is exact even for a single side; at all-ones length, no address works at all.
+
+All gaps before h on the chosen side are 1, since the first deviation from a preceding constant word shows up at its own depth on that edge. Therefore on a marked prime run modulo 2m, if an odd prime ℓ∤m satisfies ℓ≤2^g and all the named primes exceed ℓ, this low toll is impossible on **either** side separately. The h consecutive gaps of size m would supply ℓ primes in an arithmetic progression of step 2m and hit a multiple of ℓ. This applies without a two-height assumption, but still requires odd total divided parity, odd number of inside gaps, and a nonconstant run. It does not turn a local staying-toll bound into a wall intersection theorem.
