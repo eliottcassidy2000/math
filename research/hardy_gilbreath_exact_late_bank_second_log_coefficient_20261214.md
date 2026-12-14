@@ -40,3 +40,14 @@ D1=−I1−I0=−∫_[e^(−2b),e^b] log(v) dv/(6b),
 D2=I2+I1−I0.
 ```
 These expansions are uniform near a: first omit v<L^(−6), then expand the denominator, using integrability of every fixed log moment; the omitted portion above v_0 contributes O(L^−6) relatively. Integration by parts gives the displayed D1. At b=a, D0'=0 and D1=0, D0''=(t−4s)/(6a), D1'=−(t−4s)/6. Another integration by parts gives D2(a)=∫_s^t log²(v)dv/(6a)=a(t−4s)/6. Expanding the middle mean equation gives a_L=a+a/L+O(L^−2), since the derivative of ∫_s^t log v dv is a(t−4s), and ∫_s^t log²v dv=a²(t−4s). Substitution yields D2(a)+aD1'(a)+(a²/2)D0''(a)=a(t−4s)/12. This controls an actual optimum, not just the clipped dual or the first rank correction.
+
+## Third coefficient and an exponential transfer error
+
+[Hadamard's independent moving-threshold calculation](https://github.com/eliottcassidy2000/math/blob/dd835b29b0728ebb7f725da70a72d85602b94439/research/gilbreath_late_anchor_next_log_term_moving_mixability_20261214.md) yields the same second coefficient. The smooth formula actually gives the third one as well:
+
+    saving/h = γ + κ/L² + κ₃/L³ + O(L⁻⁴),
+    κ₃ = a(t−4s)/2 − a²(t+8s)/18 = 0.278487252978386… .
+
+For verification write C=t−4s, B=t+8s and J_j(b)=∫_[e^(−2b),e^b] (log v)^j dv/(6b)=I_j+j I_(j−1) for j≥1. The unoptimized third coefficient is D3=−I3−I2+I1−3I0=−J3+2J2 at the root. At b=a, J1=0, J2=aC/6, J3=(a²B−3aC)/6, D2'=aB/6−C/3, D1''=−B/6+C/(6a), and D0'''=B/(6a)−C/(2a²). Inserting a_L=a+a/L+O(L⁻²), the unknown coefficient of L⁻² in a_L cancels because a D0''+D1'=0. The result is D3+a D2'+a²D1''/2+a³D0'''/6, giving the displayed κ₃. For the expansion remainder one can omit v<L^(−8) before termwise integration.
+
+Moreover the error in replacing actual prime packing by the unexpanded smooth formula is O(h exp(−c₁√L)) for some c₁>0. In the transfer proof take ε=exp(−c₁√L), with c₁ sufficiently small relative to the PNT constant. The per-cell margin is then of order hε³, still larger than the uniform prime-counting error for those cells. The floor loss ε⁻⁶ is negligible compared with hε. Lower bound and pairing rounding retain the same error. This is an error for the implicit formula, not for a truncation of its inverse-log expansion.
