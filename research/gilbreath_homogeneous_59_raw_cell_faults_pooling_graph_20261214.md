@@ -12,7 +12,7 @@ A disjoint frame realization (each raw address used at most once) loses at most 
 
 On the full triangle above the 18 homogeneous 59-label cap-14 shapes, the **1711 individual named cells** have minimum distance **225**. The closest pairs are (1,2) and (3,4) in zero-based enumerator order. No scheme, even unrestricted pooling of the same raw cells, can correct 113 physical flips: the two 112+1 balls overlap. Sending all the cells corrects 112.
 
-The certificate below gives disjoint realizations of optimal returned lengths at d=1,…,18 and all d=d0+18j with 5≤d0≤16 and 0≤j≤3. The three distance-18 blocks use separate raw cells *from each other and from every listed base code*. Within one physical chart, the same coordinate is never reused. At d=69, for example, **132 frames are optimal for correcting 34 raw-cell flips**, with at most two inputs per frame; the optimum is certified by the graph quotient above. For even d the constructions give the displayed true physical separation, without claiming a frame lower bound for even d from flips alone.
+The certificate below gives disjoint realizations of optimal returned lengths at d=1,…,18 and all d=d0+18j with 5≤d0≤16 and 0≤j≤3. An additional six bridge charts (recorded below) close the interval: **every distance d=1,…,54** meets the returned-length bound with disjoint raw addresses, as do some larger distances. The three distance-18 blocks use separate raw cells *from each other and from every listed base code*. Within one physical chart, the same coordinate is never reused. At d=69, for example, **132 frames are optimal for correcting 34 raw-cell flips**, with at most two inputs per frame; the optimum is certified by the graph quotient above. For even d the constructions give the displayed true physical separation, without claiming a frame lower bound for even d from flips alone.
 
 For the frame bound: in a list of binary encodings of 18 shapes, any bit contributes ≤81 to the sum over 153 pairs, and appending parity upgrades odd d to even d+1, giving the same lower bounds as in the returned-frame theorem (the small distances use the direct binary bounds there).
 
@@ -33,6 +33,7 @@ const distances=X=>Array.from({length:18},(_,i)=>i).flatMap(i=>
 const md=X=>Math.min(...distances(X).map(x=>x[2]));
 assert(U.length===1711&&md(U)===225);
 assert(JSON.stringify(distances(U).filter(x=>x[2]===225))==="[[1,2,225],[3,4,225]]");
+const bridge=[[17,[0,1],[[500,881],[1122,1303],[214,1674],[1417,1701],[1064,1468],[177,1616],[719,1222],[365,1346],[624,1127],[1362,1406],[375,1226],[658,1632],[389,1225],[1266,1488],[599,1133],[1322,1495],[490,1174],[1019,1666],[622,1213],[4,651],[182,1405],[656,1658],[731,1292],[1514,1689],[494,1100],[686,1424],[593,674],[425,1310],[317,1490],[1079,1159],[1396,1472],[589,694],[753,1425]]],[18,[0,2],[[1195,1607],[292,1631],[821,1105],[1022,1604],[1385,1558],[1234,1367],[414,1613],[159,1285],[1017,1705],[806,1249],[838,1522],[1695,1702],[1040,1392],[867,1614],[523,1217],[581,1569],[71,1595],[773,1529],[720,1197],[556,1615],[1115,1375],[713,1492],[919,938],[315,1205],[710,1551],[388,1670],[861,1511],[218,1601],[1094,1356],[1186,1239],[1142,1610],[6,1261],[1092,1478],[1244,1572]]],[19,[2],[[618,1550],[833,1293],[998,1455],[262,714],[112,328],[1040,1276],[1016,1696],[1517,1569],[1507,1623],[137,1316],[549,1394],[648,1551],[1278,1408],[1395,1552],[291,1067],[246,1295],[159,1197],[1365,1681],[896,1071],[385,840],[238,1656],[333,1709],[1003,1282],[345,1579],[806,1374],[546,797],[1207,1253],[1259,1591],[983,993],[575,1194],[178,1235],[1283,1667],[905,1617],[490,989],[555,1130],[779,1257],[702,1287]]],[20,[1,2],[[395,1691],[488,1232],[646,1702],[1049,1358],[1450,1605],[106,1128],[1453,1655],[1059,1445],[1276,1293],[1181,1551],[341,1549],[97,284],[1052,1623],[531,1316],[1279,1339],[400,1194],[1220,1273],[1547,1697],[755,1602],[1297,1422],[836,1524],[487,1212],[420,1277],[445,1028],[525,1011],[474,1652],[385,1696],[717,1288],[963,1018],[665,1621],[343,1708],[1039,1188],[397,715],[1421,1612],[1619,1672],[663,1398],[859,1594],[125,1234]]],[21,[0,2],[[459,1622],[819,1033],[557,1632],[1096,1268],[962,1550],[102,1348],[164,1024],[161,1586],[623,1279],[318,1546],[69,730],[1548,1662],[1280,1529],[1040,1455],[916,1119],[1167,1576],[953,1058],[606,1211],[940,1624],[775,1137],[367,1695],[1179,1531],[1083,1139],[181,1492],[1557,1615],[1221,1708],[527,1549],[631,1258],[713,850],[137,1099],[494,943],[822,1293],[122,1204],[729,1295],[1217,1651],[1105,1454],[800,1151],[497,1291],[598,1614],[1011,1302],[877,1642]]],[22,[0],[[436,1564],[376,1690],[133,900],[529,1293],[814,1560],[45,1594],[140,319],[1591,1669],[210,727],[851,1264],[184,849],[64,233],[1493,1593],[1475,1663],[1226,1529],[652,1696],[1168,1598],[87,1596],[325,1700],[795,912],[94,137],[1173,1671],[1644,1703],[571,1566],[530,1150],[752,1629],[1630,1683],[1183,1489],[549,1541],[289,1670],[875,1490],[826,1611],[241,1297],[1000,1637],[1239,1627],[722,1701],[1347,1628],[270,1189],[593,710],[917,1312],[1160,1574],[680,1468]]]];
 function code(T){
  const A=T.flat();assert(new Set(A).size===A.length&&A.every(i=>i>=0&&i<U.length));
  assert(T.every(e=>e.length===1||e.length===2));
@@ -43,6 +44,12 @@ function test(T,d){assert(md(code(T))===d&&T.length===length(d));}
 C.alone.forEach((T,i)=>test(T,i+1));
 C.blocks.forEach(T=>test(T,18));
 for(let d0=5;d0<=16;d0++)for(let j=0;j<=3;j++)test([...C.base[d0-1],...C.blocks.slice(0,j).flat()],d0+18*j);
+const hit=new Set([...Array(18)].map((_,i)=>i+1));
+for(let d0=5;d0<=16;d0++)for(let j=0;j<=3;j++)hit.add(d0+18*j);
+for(const [d,I,T] of bridge)for(let j=0;j<=I.length;j++){
+ const A=[...T,...I.slice(0,j).flatMap(i=>C.blocks[i])];test(A,d+18*j);hit.add(d+18*j);
+}
+assert(Array.from({length:54},(_,i)=>i+1).every(d=>hit.has(d)));
 ```
 
 This is a finite physical-read guarantee in the homogeneous shape model. It does not describe prime occurrence, errors in a shared computed input tape, or the prime-2 wall.
