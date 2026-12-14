@@ -47,3 +47,18 @@ For the lower bound, condition the infinity bit to be \(\epsilon\) and give the 
  |G|\bigl(\rho^2+(1-\rho)^2\bigr)^{J/2}.
 \]
 Condition on exactly \(m\) selected finite cycles to make the distribution uniform at size \(s\). That event has probability at least \(c/\sqrt{1+\min(m,N-m)}\) for an absolute \(c>0\), by Stirling at the mean. By complement assume \(m\le N/2\). When \(m\le\sqrt N\), the exponent of the bound is at most \(-(1-O(1/q))m\), using \(\log(1-2\rho(1-\rho))\le-2\rho(1-\rho)\). Since \(|G|<q^6\), the conditional failure probability is \(o(1)\) uniformly for \(m\ge(6+\delta)\log q\). For \(m>\sqrt N\) the exponent is at most \(-(1-O(1/q))m/2\), again giving uniform \(o(1)\). Each resulting bank with precisely the two-element linear stabilizer certifies an obstructed orbit, and the translated coset pair count converts the resulting fraction into the displayed asymptotic. Thus the translated estimate is not only sharp at the middle: it remains asymptotically sharp until the number of chosen cycles or unchosen cycles is only logarithmic.
+
+### Sharper sparse cutoff: seven chosen (and seven unchosen) four-cycles suffice
+
+In fact the uniform saturation holds for every \(\min(m,N-m)\ge7\) as \(q\to\infty\). The earlier Bernoulli estimate handles \(m\ge7\log q\) after complementing if needed. For \(7\le m\le7\log q\), count the graph constraints at fixed size instead of tilting to Bernoulli measure.
+
+For a given extra \(g\), at most \(L_1\le q/2+3\) finite-bit components are singletons: an isolated finite \(\tau\)-cycle requires all four sites to map within the same cycle, and there are at most \(2q+6\) such sites. The component touching infinity can add at most one more singleton after forgetting its infinity variable. Replace its prescribed bit by a free bit for an upper bound. Every other component has size \(k\ge2\) in finite bits, and there are at most \(N/2\) such components. For \(0<v\le1\), the number of invariant selections of \(m\) finite cycles is at most
+\[
+ v^{-m}(1+v)^{L_1}\prod_{k\ge2}(1+v^k)
+ \ \le\ v^{-m}\exp(L_1 v+Nv^2/2),
+\]
+where the product is over the nonsingleton components. Set \(v=\sqrt{m/N}\) and divide by \(\binom N m\ge(N/m)^m\). This bounds the probability of the extra projectivity by
+\[
+ (m/N)^{m/2}\exp(m/2+O(\sqrt m)).
+\]
+Summing over at most \(q^6\) projectivities is \(o(1)\) uniformly on \(7\le m\le7\log q\): in this interval the bound is at most \(q^6[(C\sqrt{\log q})/q]^m\) for an absolute constant \(C\). Its largest value over that interval occurs at \(m=7\) and tends to zero. Thus the translated count saturates even for a bounded number of selected four-cycles, with the proved cutoff seven rather than a growing guard.
