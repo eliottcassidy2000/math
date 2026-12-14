@@ -36,7 +36,7 @@ For a≥fr, the exact expression reduces to the constant f·Σ_j jδ_j. It is ne
 
 ## Binary example and bridge
 
-For d=6,k=2,l=4,r=2,q=2, the two charts have (A_0,A_1,A_2)=(59,180,64) and (155,36,112), respectively. Their norm-image exponents mod 2 are 64 and 112. **Mod 4 they are 308 and 260**. At every later precision the larger chart stays exactly 48 bits behind. The two distinct reads are the number of free H-orbits and the summed p-adic thickness of the nonzero invariant factors, not merely an alternative normalization of rank.
+For d=6,k=2,l=4,r=2,q=2, the two charts have (A_0,A_1,A_2)=(59,168,64) and (155,24,112), respectively. Their norm-image exponents mod 2 are 64 and 112. **Mod 4 they are 296 and 248**. At every later precision the larger chart stays exactly 48 bits behind. The two distinct reads are the number of free H-orbits and the summed p-adic thickness of the nonzero invariant factors, not merely an alternative normalization of rank.
 
 Compare the [marked Fano seam](https://github.com/eliottcassidy2000/abstract-structures/blob/1985e0d265d76152cd74143af5499206c259ccdf/abstract-concepts/fano-modular-joint-return-rank-and-shared-seam.md) and the [prime-power repeated-forest rule](https://github.com/eliottcassidy2000/math/blob/5543c9b6dd87771d473f8cecd279bcdb617eae20/research/erdos600_repeated_forest_prime_power_score_counts_20261214.md). The norm here weights a block by the size of a **stabilizer**, whereas the repetition count kills an orbit by its **length**. They impose complementary precision thresholds, not identical observables. The arithmetic application still requires a common frame; this is not an absolute-shtuka realization.
 
