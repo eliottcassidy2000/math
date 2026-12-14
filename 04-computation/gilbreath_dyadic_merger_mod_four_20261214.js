@@ -16,7 +16,7 @@ function read(b){
 }
 let checks=0;
 for(const k of [3,7,15,31,63,127])for(let t=0;t<400;t++){read(Array.from({length:k},(_,i)=>((t+1)*(i+3)**2+Math.floor(Math.sin(t*i+3)*27+27))%31));checks++;}
-const N=930000,s=new Uint8Array(N+1),ps=[];
+const N=3100000,s=new Uint8Array(N+1),ps=[];
 for(let p=2;p<=N;p++)if(!s[p]){
  ps.push(p);if(p*p<=N)for(let q=p*p;q<=N;q+=p)s[q]=1;
 }
@@ -30,3 +30,10 @@ for(const [first,expectL,expectR,expect] of [[571811,8,4,2],[929029,10,4,8]]){
  console.log({q,A,B,l,r,bit,merge:a[0]});
 }
 console.log({checks});
+
+for(const [first,expectedL,expectedR,expectedApex] of [[221173,5,5,6],[3041893,7,5,4]]){
+ const q=ps.slice(ps.indexOf(first),ps.indexOf(first)+10),g=q.slice(1).map((p,i)=>(p-q[i])/2),b=g.slice(1,-1);
+ const z=read(b);assert.equal(q[1]%105,67);assert.equal(b.map(x=>x&1).join(''),'0111011');
+ assert.equal(g[0],12);assert.equal(g.at(-1),6);assert.equal(z.l,expectedL);assert.equal(z.r,expectedR);
+ let a=g;while(a.length>1)a=tick(a);assert.equal(a[0],expectedApex);console.log({q,g,z,apex:a[0]});
+}
