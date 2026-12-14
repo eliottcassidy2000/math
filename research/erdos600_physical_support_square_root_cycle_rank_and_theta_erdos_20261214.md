@@ -32,6 +32,14 @@ If Q is prime, (k+1)C=binom(Q−1,k) is congruent to (−1)^k mod Q. Thus for Q 
 
 Neither construction gives the missing unrestricted #600 chart reduction.
 
+## A one-number input for the prime-modulus spectrum test
+
+The fractional-part law also simplifies [Riemann's physical spectrum test](https://github.com/eliottcassidy2000/math/commit/8902b65914ea6825dcf4a5ea8f1c83923bb4603f). Assume prime Q=p and p does not divide K+2. Define D=p eta. Then u(b)=p ell(b) is a nonnegative integer, and its residue mod p is a nonzero constant times b. In particular u is injective, including u(0)=0. The ordered vectors of h labels of total price at most h eta inject into the weak compositions of budget at most hD into h parts. Their count is therefore at most
+```
+binom(hD+h,h) <= [e(1+D)]^h.
+```
+Whenever binom(hD+h,h)-1<p, the spectrum test yields a physical h-bridge decoder every optimum of which uses all h bridges even though each individual port is surjective. Thus **bounding just the minimum positive price** by O(1/p) along a prime family would give h of order log p; even p eta=p^o(1) yields unbounded h. For D=1 the numerical certificate is binom(2h,h)-1<p. Conversely this criterion does not prove that eta is that small; an actual low-loss chart is still required. The statement concerns the price spectrum as the chart parameters grow, not the fixed-table cycle-rank bound above.
+
 ## Replay of the abstract identities
 
 Checks 260 connected bipartite hosts/table cases, 1,560 targets, and 60 mixed path kernels using positive subadditive test tables. The proof of physical asymmetry uses the integer edge maximum, not the test tables.
