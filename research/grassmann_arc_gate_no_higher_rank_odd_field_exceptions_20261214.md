@@ -1,0 +1,19 @@
+# The circuit's rank-k blocking exception stops at the projective line
+
+**Exact.** In the [circuit register criterion](https://github.com/eliottcassidy2000/math/blob/8d3f26d9a024898e19f59f66f857496bff7c96fc/research/ramanujan_grassmann_circuit_optimal_linear_register_arc_gate_20261214.md), for every field size q>2 and 3≤k<m, a k-dimensional register is impossible. Whenever an m-column arc of rank k exists, the optimum is therefore exactly k+1. In particular this gives k+1 throughout 3≤k<m≤q+1, and also for every existing arc above q+1. This is about the finite framed fixed-count read, not a global arithmetic object. The excluded fields are all fields larger than two, including even extension fields.
+
+## Construct the word that breaks the blocking condition
+
+Assume any k columns are independent. Put the generator matrix in systematic form [I_k | B]. Every entry of B is nonzero, because replacing one basis column by any column of B must still give a basis. Put r=m−k. Keep any two coordinates free and project the r remaining columns to those coordinates. Their projective slopes are nonzero and pairwise distinct: any repeated slope, together with the other k−2 basis columns, gives k dependent columns. Hence r≤q−1.
+
+Use any one column of B as a marked obstruction, and assign nonzero values to the first k−1 message coordinates so that their contribution to that column is zero. This is possible since a nonzero field admits a tuple of k−1≥2 nonzero summands of sum zero: use opposite pairs, and for odd length use a triple a,b,−a−b with a,b,a+b≠0. Absorb the nonzero B entries by rescaling. Now vary the last message coordinate over F_q*. The marked column is always nonzero because its only forbidden root is zero. Each other extra column forbids at most one of the q−1 choices. Since r−1≤q−2, a full-support codeword results. This is a constructive escape, not just a point count.
+
+The same proof gives a lower bound on the full-support census. With s=k−1, mark one column as before; the number of good prefixes with zero contribution is Z_s=((q−1)^s+(q−1)(−1)^s)/q, by Z_1=0 and Z_{s+1}=(q−1)^s−Z_s. Every nonzero prefix has at least q−1−r completions, and the Z_s special prefixes each have one more. Thus the count is at least (q−1)^s(q−1−r)+Z_s>0. For comparison, inclusion-exclusion with the rank of every column subset known gives its exact value (q−1) times Σ_{j=0}^{k−1}(−1)^j binom(m−1,j)q^(k−1−j).
+
+For an existing arc, append any independent row to get the admissible rank-(k+1) register: the k-column property survives and the blocking condition is inactive. For m≤q+1 a Vandermonde on distinct field points, with the last basis vector at infinity if used, supplies the arc. Over F₂ the slope bound implies r=1, and [I_k|1] contains a full-support word precisely for k odd; thus the only rank-k success with k≥3 over F₂ is m=k+1 odd. It is important that the projective-line case has s=1 and Z_s=0; it is exactly where this escape stops.
+
+## Cross-domain transfers
+
+- [Mixed-prime sheet fracture](https://github.com/eliottcassidy2000/math/commit/681b107ecb2343904049cc3d48970b3c49cabc58): its last margin comes from forcing an exact quantized deficit on one site before counting alternatives. The marked column likewise removes an entire forbidden root, not a fractional expected share.
+- [Erdős #600 remote matching](https://github.com/eliottcassidy2000/math/commit/2428948b41c13bf572a1641b7934eda7756ce418): a reserved palette works when the excluded and conflicting colors together cost at most palette size minus one. Here a chosen prefix supplies precisely that reserved slot.
+- [Unique-sink cube placement](https://github.com/eliottcassidy2000/math/commit/0f32a8bfe5440ba2527a78942e11c34695e8ff59): the projected pair condition determines occupancy but does not decide full coverage; here distinct slopes constrain the number of blockers, while the affine prefix still decides whether a blocker lands in the nonzero torus.
