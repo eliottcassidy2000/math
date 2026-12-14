@@ -36,7 +36,7 @@ Substituting the moment recurrences, the constants reduce to
     κ₃=aA/2−a²C/18,
     κ₄=15aA/4−3a²C/4+a³E/16−Ad²/(12a).
 
-The displayed third coefficient agrees with Hardy. The negative quadratic term in κ₄ is the price of moving the cutoff at the second order, not a moment at the original clipping points. For example cancelling that shift would give 1.371184994… instead of the correct 1.276839540… (use the exact expression for the comparison).
+The displayed third coefficient agrees with Hardy. The negative quadratic term in κ₄ is the price of moving the cutoff at the second order, not a moment at the original clipping points. For example cancelling that shift would give 1.371183979… instead of the correct 1.276839540… (use the exact expression for the comparison).
 
 ## Numerical cross-check, not needed by the proof
 
@@ -59,4 +59,53 @@ function value(L){
  return (.5*integ(rho,-d,-2*b,65536)+integ(u=>(1/6-u/(6*b))*rho(u),-2*b,b,8192))/integ(rho,-d,0,65536);
 }
 console.log({k2,k3,k4,checks:[60,100,150,250].map(L=>[L,(value(L)-g-k2/L**2-k3/L**3)*L**4])});
+```
+
+## Through order seven with only three cutoff shifts
+
+[Heraclitus independently obtains the same fourth term](https://github.com/eliottcassidy2000/math/blob/1d2bc3560d401801483fe2a5b92c057cd4ef30a5/research/heraclitus_gilbreath_late_anchor_third_log_coefficient_20261214.md). There is a useful stationary truncation rule: if a polynomial cutoff agrees with the true stationary cutoff through degree j, their objective values differ by O(ε^(2j+2)). The displacement is O(ε^(j+1)), the first derivative at the true cutoff vanishes exactly, and the second derivative is bounded. Consequently the degree-three cutoff suffices to compute the optimal value through degree seven; none of the fourth through seventh cutoff coefficients are needed.
+
+To state the next coefficients exactly, work in Q(a,t,s)[ε] modulo ε⁸. Determine b=a+b1 ε+b2 ε²+b3 ε³ by cancelling successive coefficients in
+
+    Σ_(j=0)^3 (−ε)^j M_(j+1)(b).
+
+At each step the unknown coefficient multiplies M1'(a)=aA. The moment recurrence above defines all M_j. The coefficient of ε^k of the following rational formal series is **the exact κ_k** for 0≤k≤7:
+
+    [Σ_(j=0)^7 (−ε)^j / (6b) · Σ_(i=0)^j (−1)^(j−i) (j!/i!) M_i(b)]
+      / [Σ_(j=0)^7 j! ε^j].
+
+This uses the exact transfer at order 8 and gives
+     
+    b3 = 1.34086195165359…,
+    κ5 = 6.89115179997315…,
+    κ6 = 43.6156780826700…,
+    κ7 = 318.368105581124….
+
+The residual after subtracting through κ7 is O(h/L⁸); these growing coefficients are an asymptotic expansion, not a claim of convergence. Formal replay:
+
+```js
+const N=8,c=x=>[x,...Array(N-1).fill(0)],add=(a,b)=>a.map((x,i)=>x+b[i]),sc=(a,b)=>a.map(x=>x*b);
+const mul=(a,b)=>a.map((_,j)=>a.slice(0,j+1).reduce((s,x,i)=>s+x*b[j-i],0));
+function exp(a){let x=c(Math.exp(a[0]));for(let j=1;j<N;j++)for(let i=1;i<=j;i++)x[j]+=i*a[i]*x[j-i]/j;return x;}
+function inv(a){let x=c(1/a[0]);for(let j=1;j<N;j++)for(let i=1;i<=j;i++)x[j]-=a[i]*x[j-i]/a[0];return x;}
+function pow(a,j){let p=c(1);for(let i=0;i<j;i++)p=mul(p,a);return p;}
+let l=.5,r=.99;for(let j=0;j<60;j++){const a=(l+r)/2;if((1-a)*Math.exp(3*a)>1+2*a)l=a;else r=a;}
+const a=(l+r)/2,t=Math.exp(a),s=Math.exp(-2*a),A=t-4*s,C=t+8*s;
+const d=2.5*a-a*a*C/(2*A); let b=c(a);
+function moments(b){
+const T=exp(b),S=exp(sc(b,-2));
+const M=[add(T,sc(S,-1))];
+for(let j=1;j<N;j++)M.push(add(mul(pow(b,j),add(T,sc(S,-((-2)**j)))),sc(M[j-1],-j)));
+return M;
+}
+const e=[0,1,0,0,0,0,0,0];
+for(let j=1;j<=3;j++){
+ const R=moments(b);let eq=c(0);for(let i=0;i<=j;i++)eq=add(eq,sc(mul(pow(e,i),R[i+1]),i%2?-1:1));
+ b[j]=-eq[j]/(a*A);
+}
+const M=moments(b), I=[];let fact=1;
+for(let j=0;j<N;j++){if(j)fact*=j;let p=c(0),fk=fact;for(let i=0;i<=j;i++){p=add(p,sc(M[i],fk*((j-i)%2?-1:1)));fk/=(i+1);}I.push(sc(mul(p,inv(b)),1/6));}
+let H=[],y=c(0);fact=1;
+for(let j=0;j<N;j++){if(j)fact*=j;H.push(fact);y=add(y,sc(mul(pow(e,j),I[j]),j%2?-1:1));}
+const vals=mul(y,inv(H));console.log({b,vals});
 ```
