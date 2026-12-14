@@ -17,3 +17,9 @@ For large successful rows the earlier proof gives a unique fresh q^e and D=sq^e 
 The odd-numerator Lucas examples are not in conflict: in their square lane s=1 and the discriminant is even rather than a negative odd fundamental discriminant. The parity of the numerator is therefore structural, not an artifact of how the earlier prime-power proof estimated sizes.
 
 As a finite check, exhausting all primitive pairs in 344 integral rows with m=4,8,...,40, 1<=s<m, D=sq² and q an odd prime at most 151 yielded 5,332 pairs and no compatible sum modulo s. The proof itself works for every odd R, not only primes.
+
+## Even cofactor extension: eliminate the other square lane at numerator five
+
+More generally let Delta be the negative fundamental discriminant of Q(sqrt(-s)). Whenever |Delta| divides s and every prime divisor of Y splits in this field, the same sign contradiction applies, since the terminal congruence forces c=-a modulo |Delta|. Odd primes dividing Y automatically split from the displayed norm identity; at 2 one needs either Y odd or the split quadratic character. In particular, writing s=d b² again, **every even b works regardless of m**: then 4|s, Y is odd, and |Delta| divides s, whether Delta=-d or -4d. This includes nonsquare s such as 8 or 12 as well as square cofactors.
+
+For m=5 and q an odd prime other than 5, the fresh-square multiplier s<5 is either 1 or 4, determined by q² modulo 5. The s=4 lane is impossible since its square factor is even; equivalently every divisor of (4q²+1)/5 is 1 modulo 4. Thus any large successful m=5 fresh-square terminal must have D=q² with q ≡ ±2 modulo 5. The Lucas examples witness this surviving cofactor, not the eliminated s=4 lane.
