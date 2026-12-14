@@ -1,0 +1,19 @@
+# Far-prime plateau: the largest wheel gap depends on order, not labels
+
+The [through-37 histogram](https://github.com/eliottcassidy2000/math/commit/61b673de6157ccb3d4afe5e010edfa3478216474) records the fully coupled addition of 29, 31, and 37. The important new distinction is that the labels need not be consecutive primes at all. This extends the [two-prime bridge update](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-wheel-two-prime-bridge-update.md).
+
+## General far-prime theorem
+
+Fix an old wheel of period M. Let L_j be its largest cyclic span of j consecutive positive unit-to-unit gaps and let f_j count its occurrences per period. Adjoin k distinct primes not dividing M, all **at least L_(k+1)**. Then the new maximum is exactly L_(k+1), and its multiplicity in one new period is **k! f_(k+1)**.
+
+In fact any k+1 successive old sites occupy a span at most L_k<L_(k+1). So no new prime can delete two of those sites under the same lift, and k primes cannot delete a run of k+1 sites. Thus a new gap merges at most k+1 old gaps. Conversely each maximizing (k+1)-gap old interval has k internal sites. All internal residues are distinct for each new prime, and distinct from both endpoints, even when a new prime equals the full span (only the endpoints can then coincide). Assign the k internal sites bijectively to the k marked primes. CRT gives exactly one lift of the interval in the enlarged period for each bijection, with endpoints surviving and all internal sites deleted. Conversely each maximum needs such a bijection, and has this type of old interval. Separate assignments are separate lifts.
+
+## Every choice of up to three added primes ≥29 has the same threshold
+
+In half-coordinates the given old wheel through 23 has L2=23, L3=29, L4=33 and f2=2, f3=1, f4=4. The first two entries follow from the cited replay. I also audited the maximizing four-gap words via a complete dictionary of 271,496 old eight-gap shapes; the four maxima are (11,3,4,15), (14,7,3,9), (9,3,7,14), (15,4,3,11). The old spans are cyclic.
+
+For any single prime ≥29 the exact new half-gap maximum is 23 (two occurrences). For **any two distinct primes ≥29** it is 29 (two occurrences), including the three unordered pairs from {29,31,37}. For **any three distinct primes ≥29** the maximum is 33 (24 occurrences). Here is the small extra argument needed when the far-prime theorem's literal threshold is not satisfied for three primes:
+- Among four consecutive deleted old sites a prime has to repeat, and their diameter is at most L3=29. The repeat can only occur at prime 29 and across the unique old triple gap word (14,1,14). The surrounding old endpoints in this case are 55,773,202 and 55,773,233, so a gap with four deletions would have length 31, not 33. Five deletions would require two overlapping four-site words each with their endpoints deleted by 29, impossible for adjacent old units.
+- The four length-33 words have interior offset triples (11,14,18), (14,21,24), (9,12,19), (15,19,22). No interior is congruent to either endpoint modulo 29 or 31. Thus all six bijections work for every choice of the three primes. This recovers the same 24 holes even when the three labels are moved.
+
+For the ten marked Gilbreath templates, a fixed template can occur at some wheel phase for **all** larger primes too: it has 39 offsets, so only 29,31,37 need separate checks beyond 23, and each template passes all three. Its own steps fit under these caps. Repeating it with all allowed wheels sites in the connectors shows that the exact **physical** cap for indefinite repetition is 46, 58, or 66 according only to whether one, two, or three primes ≥29 were added. Below the threshold the largest wheel hole repeats and confines any capped strip. Subcritical capacities can still depend strongly on which primes were used. This is a finite-wheel theorem, not prime realization.
