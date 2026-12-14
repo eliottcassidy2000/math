@@ -28,6 +28,7 @@ function tiers(N=262144,Gmax=12){
  for(let i=0;i+1<N;i++){let G=Math.max(g[i],g[i+1]),h=Math.abs(g[i]-g[i+1]);if(G>Gmax||h<2)continue;for(let q=G;q<=Gmax;q++)U[q][h]=1;}
  let t=0, n=N, x=g.slice();
  for(t=1;t<N;t++){
+    if(!U.some(row=>row.some(deadline=>deadline>=t)))break;
     for(let i=0;i+1<n;i++)x[i]=Math.abs(x[i+1]-x[i]);n--;
     let done=true;
     for(let h=2;h<=Gmax;h++){
