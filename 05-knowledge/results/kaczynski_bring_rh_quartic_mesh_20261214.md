@@ -29,3 +29,11 @@ Combining this with [Hadamard's unmarked test](https://github.com/eliottcassidy2
 Σ_(5<p≤n⁴) (30W_p−11p) p^(−19/20) log p · log(n⁴/p).
 ```
 A single count over F_p and a quartic deterministic mesh are enough; no exact signed trace or named critical point is needed for this all-scale test. Exact trace recovery, when needed, is a separate task.
+
+## Rational, unmarked quartic-area criterion
+
+The same sampling improvement works for [Hadamard's later rational area](https://github.com/eliottcassidy2000/math/blob/3e7c8946b97cea69d8675d4c5196656b2dbc5cb5/research/hadamard_gilbreath_quintic_rational_wheel_rh_prime_knots_20261214.md):
+
+    G(X)=Σ_(5<p≤X) (30W_p−11p)(X−p)/p.
+
+RH for E is equivalent to G(n⁴)≥0 for all sufficiently large integers n. This is simultaneously rational, unmarked, and quartically sampled. The forward implication follows from G(X)~(X/2)log log X under RH as in the cited proof. For the converse interpolate in X itself, rather than log X. Each newly active hinge has coefficient O(Y^(−1/2)) on [Y,Z]; hence its sum differs from the endpoint chord by O((Z−Y)(1+Z−Y)Y^(−1/2))=O(Y) on the quartic mesh. Thus G(X)/X is bounded below by a constant. Adding that constant makes it eventually nonnegative and adds only a pole at u=0 to its Mellin transform. An off-line zero of E would still force a logarithmic singularity for Re u>0 and hence, by the same Landau argument, a real one at the positive convergence abscissa; there log L(E,1+u) tends to minus infinity and cannot be canceled by the added pole at zero. This proves the converse. The general mesh bound X^(3/4+o(1)) again works by an O(X^ε) correction below any chosen off-line singularity.
