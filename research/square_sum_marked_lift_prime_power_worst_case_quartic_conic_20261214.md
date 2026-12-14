@@ -86,3 +86,21 @@ console.log(cases);
 - [Knight Paley torus](https://github.com/eliottcassidy2000/math/blob/c76dac97681b4ec10300978fff056ac21f246f31/05-knowledge/results/sixes_and_sevens_20261006.md): retain the action within the fiber rather than freezing a particular column.
 - [Smith/repunit bridges](https://github.com/eliottcassidy2000/math/blob/74586119df6c2836363f080cd5c5ab331e4c78a3/05-knowledge/results/session218_smith_repunit_totient_20261107/README.md): keep the fixed arithmetic core and the varying prime-power part distinct until the final CRT.
 - [Pollock two-shift conic observer](https://github.com/eliottcassidy2000/math/blob/4695920c997a432a049ba927f980276b6e68e40d/05-knowledge/results/fermat_gap_pollock_elliptic_correlation_weil_20261210.md): use the quadratic chart as an exact correlation read, not a numerical analogy; here its complete Fourier coefficients pay the real primitivity bill.
+
+## Addendum: a slowly increasing number of prime factors is allowed
+
+In fact the same worst-case bound holds for N=D₀Q with any Q coprime to D₀ and the fixed set of bad primes, provided, for some fixed η>0,
+```
+ω(Q) ≤ (2/3−η) log₂ log Q.
+```
+Prime powers contribute only one to ω(Q); there is no restriction on exponents. The constant can depend on η.
+
+Write w=ω(Q). By CRT the count on the full conic satisfies S_Q(0)=Q∏_(ℓ|Q)(1−χ_ℓ(D)/ℓ)≫_ε Q exp(−εw). The complete nonzero-frequency bound from the prime-power case multiplies to
+```
+|S_Q(m)| ≤ 2^w sqrt(Q) sqrt(gcd(Q,m₁,m₂)).
+```
+When a component frequency vanishes, its zero term satisfies the corresponding bound since its conic count is at most 2 times the local modulus. The smoothed box applies without change. Bound sqrt(gcd) by the sum of sqrt(h) over divisors h of the gcd. The weighted summation now costs at most
+```
+Σ_(h|Q) [h^(−3/2) + h^(−1/2)/p] ≪_ε exp(εw)
+```
+for each external p, including p=1. The first sum is bounded by ζ(3/2); for the second use ∏_(ℓ|Q)(1−ℓ^(−1/2))^(−1) and separate a fixed initial set of primes. The same fixed-small-prime argument justifies the displayed lower bound for S_Q(0). Thus the small-prime Fourier error is O_ε(2^w exp(εw)√Q π(R)). The large-prime proof has at most 2^w rather than two admissible p residues per quotient pair, and is otherwise identical, giving O(2^w(Q/R)²). Choose R=√Q(log Q)^(1/3). After dividing by the guaranteed full conic count, both errors are O_ε(2^w exp(2εw)/(log Q)^(2/3)), which tends to zero under the stated bound with ε sufficiently small in terms of η. The small-prime main-term budget remains strictly below the whole weight. This still leaves arbitrary products, such as a growing primorial, outside the result.
