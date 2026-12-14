@@ -83,3 +83,9 @@ for(let g=0;g<4096;g++){
 return {guard,averages,graphs,witnesses};
 })());
 ```
+
+## Degree-four transfer: pin the balance wire without an extra fiber size
+
+The [connected outerplanar cycle-wire realization](https://github.com/eliottcassidy2000/math/blob/a7fd313a5456b652d5939b9e43e592ea9d55ae8e/research/erdos600_exact_score_degree_four_cycle_wires_alphabet_k_plus_two_20261214.md) can use the same sparse sphere coefficients. Set \(x_j=2u_j-1\) now, as each wire is forced to carry a sign in \(\{-1,+1\}\). Thus a row \(\sum_j a_{ij}u_j=S_i\) has signed target \(T_i=2S_i-\sum_j a_{ij}\). Candidate wires all have a common even length \(W\ge4\); on the first register put \(3a_{1j}\) stations, and on every other register put \(a_{ij}\). Choose \(W\) large enough for these stations and fill the leftovers at the existing filler size.
+
+Let \(q=2L-M\). If \(q\ne0\), use one balance wire of length \(|q|W\), with exactly one station of the **first existing register size** and the rest filler. Prescribe signed first register count \(3T_1-\operatorname{sgn}(q)\) and all other targets \(T_i\). The cycle-wire low digit forces every wire constant at \(\pm1\). The high digits recover signed size counts before unpacking logical constraints. Modulo 3 of the first signed size count now distinguishes the two signs of the balance wire and pins it to \(-\operatorname{sgn}(q)\); subtract it and divide by 3. This is necessary in this proof order: using unsigned budget first with a free balance wire would also allow \(\sum_j u_j=M-L\). If \(q=0\) omit the extra wire and target \(3T_1\) instead. In both cases balance fixes \(\sum_j u_j=L\) before the group and sphere checks. Each satisfying sign vector again gives exactly one move. No new size, degree, or page is required for the pin. The number of base sites is \(O((M+|q|)W)=O_{k,h}(N^2U^h)\), so the same exponent applies on connected outerplanar cap-one bases of degree at most four, with only even cycles eligible.
