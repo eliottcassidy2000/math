@@ -18,7 +18,13 @@ The 2^m×2^m translate matrix is convolution on F₂^m. Its Walsh eigenvalues at
 ```
                ν̂(v) = (1−2q)^wt(J^T v).
 ```
-All are nonzero. Multiplication by the diagonal of positive past probabilities and the overall factor (1−p)^(2m) does not change rank. Any d-state HMM factorizes the full joint table across the fixed cut with inner dimension d, including the indicated subtable. This proves the lower bound; the rank of the whole table may be larger.
+All are nonzero. Multiplication by the diagonal of positive past probabilities and the overall factor (1−p)^(2m) does not change rank. Any d-state HMM factorizes the full joint table across the fixed cut with inner dimension d, including the indicated subtable. This proves the lower bound. For fair parity the whole table has exactly this rank, as shown next.
+
+## Fair parity: exact upper bound at the same finite horizon
+
+For p=1/2, define one canonical future law for every fixed even word w∈{0,2}^m. At each coordinate emit the letter of w with probability 1/2 and advance, or emit 1 with probability 1/2 and switch permanently to fair binary outputs. The law associated with the all-zero word is just fair binary output even before the switch. For a past with no odd output, draw w as its next m even-only outputs conditional on that whole block's inputs being even. The point of the first odd future input is independent of this auxiliary sample: one can draw an iid parity sequence and independent iid divided-even bits beforehand, using the latter only before the first odd. After the first odd the actual output is a fresh fair parity sequence. Thus the prescribed future law is the corresponding mixture of the 2^m canonical laws. A past containing a 1 is represented by the single all-zero canonical law. Hence the full table has ordinary rank and nonnegative rank exactly 2^m.
+
+This supplies a time-inhomogeneous HMM at horizon 2m whose maximum width is exactly 2^m. Before the cut, retain at most 2^t active divided raw prefixes at t<m plus one closed-gate state. At the transition crossing the cut, emit as usual then sample the m-letter canonical label using that updated prefix; if the gate closed use the all-zero label. After the cut store the unused suffix of the sampled word; on a 1 discard the rest and move to the equal-length all-zero label. None of these widths exceeds 2^m. This is finite-horizon optimal, without claiming the same constant for a clockless homogeneous implementation.
 
 ## Approximation: polynomial state cost, not a zero-run label bound
 
