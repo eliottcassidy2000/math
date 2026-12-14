@@ -13,3 +13,12 @@ $$X(t)=X+t A W-\left(t B(X,W)+25 A t^2/2\right)V.$$
 These are integer coordinates and their norm remains 2C: the cross term with V cancels the linear term and the quadratic contribution of W. Since A is an odd nonzero integer, for sufficiently large t the absolute coordinate values are positive and strictly increasing along the even t progression, with limiting ratio 3:4:5. Their first two labels are distinct, positive, and different from C. They give Ω_C(√M) conflicts with both port roots comparable to M and at most M. They even give a matching of that size: restrict t to a short fixed-ratio interval near its upper value so the a- and b-root ranges are disjoint; each increases strictly. This quadratic construction reaches the balanced scale of the divisor question, but its density in the root window vanishes. It does not prevent a leading coefficient of 1 at fixed nonsquare centers.
 
 The original offset matching and this quadratic family are thus separated by a rational null-axis test: affine moves can only remain in one perpendicular null plane; quadratic moves use the correction along V to preserve the norm.
+
+
+## A secondary lower term for every fixed center
+
+Let H_C(r) be the least height of a center-C induced subdivided r-star. The quadratic matching forces
+`H_C(r) ≥ r² + c_C r^(3/2)`
+for some c_C>0 and all sufficiently large r. Indeed choose a short interval of even parameters near a constant times √M such that both root sequences are at most M and their ranges are disjoint. For example, writing λ=25|A|/2, the leading roots are 3λt² and 4λt². Use t between 0.9√(M/(5λ)) and √(M/(5λ)); then the upper edge of the first root range is asymptotic to 0.6M while the lower edge of the second is asymptotic to 0.648M. The O_C(t) corrections are negligible, each sequence is strictly increasing, and there are Ω_C(√M) disjoint conflict edges. Any port bank through M must omit at least that many roots. With M=floor(√(H_C(r)+C)), we obtain r≤M−c√M. Since M≥r, this gives M≥r+c√r and the stated height lower bound after reducing the constant.
+
+In particular, even if a nonsquare center has leading coefficient 1, its height cannot equal r²+O(r). This argument is not uniform in C and does not give the same secondary lower term for the free-center optimum.
