@@ -1,0 +1,15 @@
+# A rotating contraction can make one marked intercept control the whole lattice
+
+The [scalar span theorem](https://github.com/eliottcassidy2000/math/blob/0db74bb4cb6e4a5621c60f57930694c8f37ee40d/research/marked_span_classifies_higher_rank_odd_prime_affine_intertwiners_20261214.md) admits an exact nonscalar upgrade if every contracting linear part is a scalar power of \(p\) times an integral unit matrix.
+
+Let \(M=\mathbf Z_p^d\), \(p\) odd, \(H(x)=x/2\), and \(F_j(x)=A_jx+c_j\), where \(A_j=p^{a_j}U_j\), \(a_j>0\) and \(U_j\in\mathrm{GL}(M)\). Take \(L\) to be the smallest saturated submodule containing all \(c_j\) and stable under every \(U_j^{\pm1}\). Then any continuous \(C\) commuting with the labels is exactly \(C(x)=x+D(\bar x)\), with \(D:M/L\to M\) continuous and satisfying
+\[
+ D(\bar x/2)=D(\bar x)/2,\qquad D(\bar A_j y)=A_j D(y).
+\]
+Conversely every such \(D\) gives a commuting map. In particular \(L=M\) implies rigidity and unique signed conjugacy. When \(L\ne M\), the remaining equations on \(D\), rather than a bare dimension count, decide rigidity.
+
+**Proof.** Write \(E=C-\mathrm{id}\). Its global period module \(T=\{t:E(x+t)=E(x)\ \forall x\}\) is a closed \(\mathbf Z_p\)-submodule (integer multiples and continuity). If \(t\in T\), then \(p^{a_j}t\in T\), and comparing the errors at \(F_j(x+U_j^{-1}t)\) and \(F_j(x)\) gives \(U_j^{-1}t\in T\) by injectivity of \(A_j\). The powers of \(U_j\) are periodic on each finite residue quotient, so \(U_j\) is a limit of nonpositive powers and \(U_jT=T\). Moreover if \(p^s v\in T\), for an iterate \(h\) with \(ha_j\ge s\) we have \(A_j^h v=U_j^h p^{ha_j}v\in T\). Compare errors at \(F_j^h(x+v)\) and \(F_j^h(x)\) and cancel \(A_j^h\). Hence \(v\in T\): the global period module *saturates*.
+
+As in the [marked common-image atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/dd4d0c78b63e7281a56c2301aa364a40006dd462/cards/marked-ray-escape/pascal-seam-two-stage-transition-rigidity.md), choose \(t>0\) so \(v_p(1-2^{-t})\ge a_j\); \(F_j\) and \(H^tF_jH^{-t}\) now have the same image coset. Their comparison gives a translation by \((1-2^{-t})c_j\) on that image. Pull back through the affine branch to deduce \(A_j^{-1}(1-2^{-t})c_j\in T\); since \(T\) is saturated and stable under \(U_j\), this implies \(c_j\in T\). Thus \(L\subseteq T\), and factoring \(E\) fixes precisely the quotient equations displayed above. Conversely those equations imply commutation because all intercepts vanish on the quotient. The empty branch list is the immediate case \(L=0\).
+
+For one branch on \(\mathbf Z_p^2\) with \(c=e_1\) and \(U(e_1)=e_2,\ U(e_2)=e_1\), the marked span from the intercept alone is a line, but its transported span is the whole plane. The unique intertwiner changing \(c\) to \(-c\) is negation. More generally a single branch suffices whenever the determinant of the Krylov columns \(c,Uc,\ldots,U^{d-1}c\) is nonzero over \(\mathbf Q_p\); no determinant-unit condition is needed at infinite precision. This is labeled affine-table rigidity, not a height bound or a theorem on actual integer orbits.
