@@ -41,6 +41,19 @@ The existing 7-chart inequalities then give an exact density (20+2β)/49 for the
 - [June unit-Hensel zipper](https://github.com/eliottcassidy2000/math/blob/a3e0b55e68e5bfd57ba7214bec248a77e8e2619e/poke-forum/posts/20260626-141444Z-lrc14-fiber-zipper-convergence/post.md): a unit condition is the mark that permits a unique higher-precision operation. The zero square type is intentionally not treated as a unit in this proof.
 - [November matching amplitude](https://github.com/eliottcassidy2000/math/blob/ef9692e8f4fd1b3b4915632f83439301d5eb479c/session197/path-polynomials/MATCHING_AMPLITUDE.md): a matching is a physical constraint, not a full block of edges. Here a single bijection already charges occupied source mass without inventing a complete bipartite relation.
 
+## All three 7-types and periodic integer root banks
+
+Apply [Erdős’s three 7-type transfer](https://github.com/eliottcassidy2000/math/commit/1bce26e04ccb520e0c7ecad85fe200dde2aaeaab) to the same prime-13 remainder β=4/13. Its expansion factor is ρ=9/4. For nonsquare center mod 7, 2−ρ≤0 makes the isolated-set inequality even stronger than in the original 11-tier, and gives exact density (2+2β)/7=34/91 at 7 and its remainder. If 7 divides the center, the remainder value β stays unchanged by the zero-type argument (6−ρ≥0). Restoring 5 and 2,3 gives the full table. Keep C≡23 mod 24, C≡2 or 3 mod 5, C nonsquare mod 11, C nonzero mod 19, and C zero or nonsquare mod 13:
+```
+7-type             exact density       classes mod 2282280   first center
+square unit        44489/57330          3780                   527
+nonsquare          6347/8190            3780                   167
+zero               181/234              1260                   3647
+```
+The CRT inventory follows because the three 7-types occur in 3,3,1 residues, and the independent chart counts at 24,5,11,13,19 are 1,2,5,7,18. The first centers are obtained by scanning the listed CRT period. For nonsquare 7, use every type-1 root at 7 under scaling to center 3, and type 4 only on the attaining 13-palette. For 7 dividing C the 13-palette suffices.
+
+All of these centers are 7 mod 8, so [the endpoint-only local-to-global lift](https://github.com/eliottcassidy2000/math/commit/df686299447d5eb0c3650f4b6b1162cb064a1b1f) upgrades the three values to exact maxima for **eventually periodic integer banks**, not merely certified palettes. They are not bounds for nonperiodic banks. Indeed [Lagrange’s large-prime isolation refinement](https://github.com/eliottcassidy2000/math/commit/b5588740e318d61f5b618c6a2c9fdd221868c20f) can enlarge these fixed-center congruence constructions in finite physical windows.
+
 ## Exact finite replay
 
 Wrap in a JavaScript function. It audits the support bound, the three remainder witnesses and the two finite CRT class inventories.
