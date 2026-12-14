@@ -94,3 +94,12 @@ Direct enumeration of the \(22^4\) normalized offset charts independently gave h
 \((51961,89410,63886,23766,4781,446,6)\) in increasing correction order.
 
 Three archive moves: [base-five phase-cut gluing](https://github.com/eliottcassidy2000/math/blob/ba1ddfbf4fa86895bb3aebc255c961d81619210f/05-knowledge/results/base5_phase_cut_fractal_and_tensor_carry_20261209.md) separates a closed reassociation from the actual transport constraints; [Rule 30 six-bit compression](https://github.com/eliottcassidy2000/math/blob/ba1ddfbf4fa86895bb3aebc255c961d81619210f/05-knowledge/results/rule30_six_bit_optimal_context_compression_20261209.md) separates low-order responses from the first missing interaction; [Petersen–Singer marked holonomy](https://github.com/eliottcassidy2000/math/blob/ba1ddfbf4fa86895bb3aebc255c961d81619210f/research/petersen_singer_determinant_fermat_and_sierpinski_cell_weights_20261213.md) keeps cycle comparisons on the physical marked carrier rather than counting endpoints alone. The gain constraints here are a finite affine test, not evidence for an unproved arithmetic comparison.
+
+### Independent replication at 37
+
+The same type tally produces two more first-four-moment pairs over \(\mathbb F_{37}\), using banks \((x,y,x+y,x+\lambda y,x+\mu y)\):
+
+- \((\lambda,\mu)=(3,15)\) versus \((4,17)\): only the connected \(1111,112,112,112,22\) tally changes, this time from **138 to 140**. The second-minus-first difference is \(2(z-1)^5\), the same magnitude as at 23 with opposite sign.
+- \((4,5)\) versus \((5,8)\): three connected types change by \(-4\) each: \(1111,1111,112,22,22\), \(1111,112,112,112,22\), and \(112,112,112,112,112\). Each has weight \((z-1)^5\), so the difference is \(-12(z-1)^5\). Here three distinct local partition signatures cooperate instead of one signature moving alone.
+
+To replay, set \(q=37\), replace \((3,m)\) in the displayed normal list by \((\lambda,\mu)\), and take the indicated tally differences. Both comparisons were also checked by independently enumerating the \(36^4\) normalized offset charts. Thus the fifth-moment phenomenon is not exclusive to field 23, nor to a single kind of disappearing marked arrangement.
