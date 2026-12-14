@@ -12,6 +12,15 @@ Now retain the loss at the named site throughout the [reserved-support mixed cut
 
 The [Fermat phase exceptional-branch replay](https://github.com/eliottcassidy2000/math/blob/b587720ef9c635a50168c9cec7ae9930d4f8d7db/research/fermat_phase_twenty_adaptive_reads_nine_patches_20261214.md) is a useful parallel: a coarse pass leaves a small named exceptional list, then a stronger test checks that list rather than strengthening every marginal price. Here the named variable is a lost-contact column, not the location of a possible lie.
 
+
+## Extension to shadow ten
+
+At n≥40, with exactly two free neighbors, shadow at most n−30 suffices if some active parent has **six** contacts into it. Use 20 outsiders avoiding both isolates. After the sponsor cap, six shadow contacts cost five additional slots at the named parent. The scalar calculation with this loss forces the four-edge active link again (43 rows); the reserved-support cut eliminates every simple-parent mask in each of the three possible positions of the named parent. No wedge billing is required for this six-contact case.
+
+If the active link is already a three-vertex path plus two disjoint edges, five contacts are enough when they occur at the **middle** of that path. The cut leaves 17 masks; the same exact wedge calculation excludes all 17. The other two positions do not clear this replay at five contacts.
+
+Also, the shadow-nine proof can be run for all 84 distributions of three extra lost slots across its seven active sites. All 84 pass the actual wedge test, independently matching [Kaczynski's distributed-loss theorem](https://github.com/eliottcassidy2000/math/blob/4d9ba100c8b4d4d332f90a1d7f6e44e45837505a/research/hadamard_erdos151_one_slot_shadow_and_two_isolates_shadow9_20261214.md). Our shadow-ten statement requires the concentration above.
+
 ## Exact replay
 
 The reserved-cut source is [Euler's pinned replay](https://github.com/eliottcassidy2000/each-problem/blob/063a095c8b2837b30f196faccd199bc6449c6178/erdos-151/typed-shadow-residual-mixed-flow.md). The final wedge search is adapted from [Hadamard's pinned replay](https://github.com/eliottcassidy2000/math/blob/30ea71ed7f8ecbd95f9323ae28544cfb7eeeaff8/research/hadamard_erdos151_two_free_neighbors_shadow8_exact_20261214.cjs). This replay disables its earlier numeric bill shortcut and checks actual incidence charts for all surviving masks.
@@ -235,4 +244,24 @@ for(const [k,i] of [0,1,3].entries()){
 }
 console.log({contactRows:R.length,masks,uncleared:0});
 
+const Q=residual(7,20,5);
+if(Q.length!==43||Q.some(r=>r[0]!==4))throw Error(JSON.stringify(Q));
+for(const i of [0,1,3]){
+ const CAP=base.map((v,j)=>v-5*+(i===j));
+ if(exact(7,20,LINK,CAP).length)throw Error("six-contact case "+i);
+}
+const center=base.map((v,j)=>v-4*+(j===0)),live20=exact(7,20,LINK,center);
+if(live20.length!==17)throw Error(JSON.stringify(live20));
+for(const w of new Set(live20.map(x=>x.toString(2).replaceAll("0","").length)))
+ if(check(w,20,center,live20).rows)throw Error("five contacts at the path middle");
+const E=[[0,1],[0,2],[3,4],[5,6]],base=[5,6,6,6,6,6,6],R=Array(7).fill(0),H={};let all=0,clean=0,n=0,bad=[];
+function go(i,l){if(i===7){if(l)return;
+ all++;const caps=base.map((v,j)=>v-R[j]),live=exact(7,21,E,caps);clean+=!live.length;
+ const left=[...new Set(live.map(x=>x.toString(2).replaceAll("0","").length))].reduce((a,w)=>a+check(w,21,caps,live).rows,0);
+ const key=R.filter(Boolean).sort((a,b)=>b-a).join("");
+ H[key]??=[0,0];H[key][0]+=!left;H[key][1]++;
+ if(left)bad.push([R.slice(),left]);else n++;
+ return;}
+ for(let x=0;x<=l;x++){R[i]=x;go(i+1,l-x);}}
+go(0,3);if(all!==84||n!==84||bad.length)throw Error(JSON.stringify({all,n,H,bad}));
 ```
