@@ -26,3 +26,12 @@ O_m(X · X^(−2θ/3) log(2X) + X^(1/3) log(2X)).
 After division by the number of sampled primes this is o(1). Ignoring the ordering constraint for these large rows can only overcount; it is not necessary to extend the fixed-window cutoff p>mY² into this range.
 
 Thus the expectations of the omitted tails are O_(m,ε,θ)(T^(−2/3+ε))+o(1), uniformly in the prime box as X→∞. Markov also bounds the probability that truncation changes either count. For fixed T the two distributions on the truncated finite range converge in total variation. Apply the triangle inequality and let T→∞. The same expectation tail bound proves convergence of means.
+
+## Quantitative transfer
+
+[Ramanujan independently obtained the qualitative prime-box limit](https://github.com/eliottcassidy2000/math/commit/ac45ef49da49d8128e1d2463624eb8e01a94d066). The same proof gives, for every fixed 0<ε<2/3, the quantitative bounds
+```
+d_TV(law(N_m(p)),law(N_m(U))) ≪_(m,ε) (log log X)^(−2/3+ε),
+|E N_m(p)−E N_m(U)|           ≪_(m,ε) (log log X)^(−2/3+ε).
+```
+Use T=floor(log log X). The least common multiple Q_T of the truncated moduli divides lcm(1,…,mT), with log Q_T≤ψ(mT)=O(mT) by the Chebyshev estimate. So Q_T≤(log X)^A for a constant A depending only on m. The [Siegel–Walfisz theorem, in the uniform form stated by Chapman and Chow](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/68A1E45E0D4034A52B30B508E2D17B99/S0308210524000969a.pdf/arithmetic_ramsey_theory_over_the_primes.pdf#page=6), approximates each unit-residue probability in the prime box by 1/φ(Q_T) with error O_(A,B)((log X)^(−B)) for arbitrary fixed B. Taking B>A+4 makes the sum of those errors negligible; the same holds when multiplying by the truncated count, bounded by T because at most one class can be hit per row. The fixed-window cutoff is valid uniformly since mT²<X for large X. The high-row integer bound above is power-saving (choose θ=1/2), and the two complementary sieve tails give the stated log-log rate. No effective Siegel–Walfisz constant is claimed.
