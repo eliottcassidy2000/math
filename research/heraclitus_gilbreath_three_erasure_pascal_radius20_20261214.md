@@ -78,3 +78,77 @@ int main(int argc,char**argv){
 }
 
 ```
+
+## Addendum: four-loss radius 22
+
+The same separation also closes the next radius. When allowing four erased rows, shift the entire quartet by **every XOR of at most two columns** (631 shifts). The full family has 59,536 masks. Radius 21 leaves 4,420,800 pairs after the separable filters, none surviving the full check. Radius 22 is attained by this center of even weight 16:
+```
+41,58,106,120,170,184,187,248,251,253,254,312,313,505,507,508
+```
+Thus when retaining the old survey, protecting 35 payments after any **four** losses needs **at least 57 total raw lanes**. This is still not a sufficient read layout. Radius 20 already discards every pair but 72 (all in the T={185} bank), and none passes the complete distance test.
+
+Generalized replay (compile as above, and run `./replay 4 21` and `./replay 4 22`; first NONE and second the listed witness). Moving the first failing distance to the front just reorders the full exact final test.
+```cpp
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <cstdio>
+#include <vector>
+#include <cstdlib>
+using namespace std;
+using U=uint64_t;
+const int Q[]={40,41,42,56,57,58,104,106,120,122,168,170,184,185,186,187,248,249,250,251,252,253,254,255,296,312,313,504,505,506,507,508,509,510,511};
+U c[35],row[35],A,B,T;
+void setup(){
+ for(int i=0;i<35;i++){
+  row[i]=1ULL<<i;
+  for(int j=0;j<i;j++)if((Q[i]&Q[j])==Q[j])row[i]^=row[j];
+  for(int j=0;j<=i;j++)if((row[i]>>j)&1)c[j]|=1ULL<<i;
+ }
+ A=c[0];B=c[16];T=((1ULL<<35)-1)^(A|B);
+ if((A&B)||__builtin_popcountll(A)!=16||__builtin_popcountll(B)!=16)abort();
+}
+int pc(U u){return __builtin_popcountll(u);}
+vector<U> subs(U m){vector<U> r;for(U s=m;;s=(s-1)&m){r.push_back(s);if(!s)return r;}}
+
+using S=pair<U,vector<unsigned char>>;
+void enumask(vector<U>&e,U v,int from,int left){e.push_back(v);if(!left)return;for(int i=from;i<35;i++)enumask(e,v^c[i],i+1,left-1);}
+int main(int argc,char**argv){
+ setup();int loss=atoi(argv[1]),r=atoi(argv[2]);
+ vector<U> E,F;enumask(E,0,0,loss);enumask(F,0,0,loss-2);
+ for(U t:subs(T)){
+  sort(F.begin(),F.end(),[&](U f,U g){int a=pc((t^f)&T),b=pc((t^g)&T);return a!=b?a>b:f<g;});
+  vector<U> fa,fb;vector<int> h;
+  for(U f:F){fa.push_back(f&A);fb.push_back(f&B);h.push_back(r-16-pc((t^f)&T));}
+  vector<S>av,bv;
+  auto fill=[&](U G,const auto&fg,auto&V){
+   vector<unsigned char> a(F.size());
+   for(U x:subs(G)){
+    bool ok=true;
+    for(size_t i=0;i<F.size();i++){
+       int d=abs(pc(x^fg[i])-8);
+       if(d>h[i]){ok=false;break;}
+       a[i]=d;
+    }
+    if(ok)V.push_back({x,a});
+   }
+  };
+  fill(A,fa,av);fill(B,fb,bv);
+  printf("t=%llu av=%zu bv=%zu\n",(unsigned long long)t,av.size(),bv.size());fflush(stdout);
+  U total=0;
+  for(const auto&[a,x]:av)for(const auto&[b,y]:bv){
+   bool ok=true;
+   for(size_t i=0;i<F.size();i++)if(x[i]+y[i]>h[i]){ok=false;break;}
+   if(!ok)continue;total++;
+   U u=a|b|t;
+   for(size_t i=0;i<E.size();i++)if(pc(u^E[i])>r){
+     if(i>0)swap(E[0],E[i]);ok=false;break;
+   }
+   if(ok){printf("YES covering %zu, center=%llu wt=%d: ",E.size(),(unsigned long long)u,pc(u));for(int i=0;i<35;i++)if(u>>i&1)printf("%d,",Q[i]);puts("");return 0;}
+  }
+  printf("post-quartets=%llu\n",(unsigned long long)total);
+ }
+ puts("NONE");
+}
+
+```
