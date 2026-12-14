@@ -45,6 +45,10 @@ In a negative simple cycle the positive reduced costs sum to less than 5/4. Ther
 
 The second exact check produces and verifies an integer potential on this box for weights 5s−1 (r=1) and 4s−1 (r=2): every edge has potential increment at most its edge weight. It covers 250,047 states and respectively 1,304,037 and 1,300,068 edges. No negative cycle exists in the box. Potentials cancel on a cycle, so the unbounded lattice has no negative cycle either, completing both lower bounds.
 
+## Every optimal periodic cover is a translate of the displayed template
+
+Confinement applies to zero-cost simple cycles as well as negative ones: on each such cycle the positive reduced costs cannot exceed the same negative budget, whose bound is **strictly** below 5/4. A zero-cost closed walk decomposes into zero-cost simple cycles because no cycle is negative. In the certified finite graph every zero-cost edge on a closed walk is tight for the integer potential. Iteratively delete vertices of zero tight indegree or outdegree. The surviving tight edges are exactly the five edges of 11000 for residue one, and the four edges of 1110 for residue two; the extra integer check below verifies the retained edge sets themselves. Thus all optimal periodic covers consist of repetitions of those words, up to cyclic translation and adding q uniform layers. At residue zero, equality means there is no slack. The centered period then satisfies T^N v=v for its period N, and T has no unit-circle eigenvalues, so v=0: the constant is unique.
+
 ## Integer replay
 
 The first block checks the negative budget using interval-enclosed coefficients. The second checks every finite edge after finding the candidate potential; its final inequality test is a certificate of the lower bound, independent of how that potential was found.
@@ -85,6 +89,29 @@ for(const r of [1,2]){
  let edges=0,lo=0;
  for(let i=0;i<N;i++){lo=Math.min(lo,dist[i]);walk(i,(j,w)=>{if(dist[j]>dist[i]+w)throw Error('bad certificate');edges++;});}
  console.log({r,N,edges,lo,rel});
+const inD=new Int32Array(N),outD=new Int32Array(N);
+ function incoming(j,fn) {
+  const b=Math.floor(j/(g*g))-R,d=j%g-R,bc=Math.floor(j/g);
+  for(let s=0;s<=6;s++){const a=r-b-d+s;if(a>=-R&&a<=R)fn((a+R)*g*g+bc,den*s-1);}
+ }
+ for(let i=0;i<N;i++)walk(i,(j,w)=>{if(dist[j]===dist[i]+w){outD[i]++;inD[j]++;}});
+ const q=[];const dead=new Uint8Array(N);for(let i=0;i<N;i++)if(!inD[i]||!outD[i]){dead[i]=1;q.push(i);}
+ for(let k=0;k<q.length;k++){
+  const i=q[k];walk(i,(j,w)=>{if(!dead[j]&&dist[j]===dist[i]+w&&--inD[j]===0){dead[j]=1;q.push(j);}});
+  incoming(i,(j,w)=>{if(!dead[j]&&dist[i]===dist[j]+w&&--outD[j]===0){dead[j]=1;q.push(j);}});
+ }
+ function id(a,b,c){return ((a+R)*g+b+R)*g+c+R;}
+ const word=r===1?[1,1,0,0,0]:[1,1,1,0], want=new Set();
+ for(let k=0;k<word.length;k++){
+  const w=Array.from({length:4},(_,j)=>word[(k+j)%word.length]);
+  want.add(id(w[0],w[1],w[2])+':'+id(w[1],w[2],w[3]));
+ }
+ let count=0;
+ for(let i=0;i<N;i++)if(!dead[i])walk(i,(j,w)=>{
+  if(!dead[j]&&dist[j]===dist[i]+w){if(!want.delete(i+':'+j))throw Error('extra critical edge');count++;}
+ });
+ if(want.size)throw Error('missing critical edge');
+ console.log({r,criticalCycleEdges:count});
 }
 ```
 
