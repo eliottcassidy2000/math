@@ -74,3 +74,17 @@ C mod 11:    0     1     3     4     5     9
 squares:    3,5   4,5   1,4   5,9   3,9   1,3.
 ```
 Thus every step of the center-23 proof and attainment applies. The CRT count is 2·3·6=36 classes modulo 24·5·7·11=9240.
+
+## Direct check of the 5-by-49-by-11 bank at C=23
+
+The square root of 23 mod 49 can be chosen as 11, whose inverse is 9. The following replay checks all 1,705,636 ordered pairs of the finite auxiliary bank, including self-pairs.
+```js
+const M=2695, m=(x,n)=>(x%n+n)%n, S=[];
+for(let t=0;t<M;t++){
+ const x=m((9*t)**2,49), j=(x-1)/7;
+ const P=x%7===4 || (x%7===1 && ((j>=1&&j<=3) || (j===0&&[4,5].includes(t*t%11))));
+ if(t*t%5===4 || (t*t%5===0&&P))S.push(t);
+}
+const Q=new Set(Array.from({length:M},(_,t)=>t*t%M));
+if(S.length!==1306||S.some(a=>S.some(b=>Q.has(m(a*a+b*b-46,M)))))throw Error("certificate");
+```
