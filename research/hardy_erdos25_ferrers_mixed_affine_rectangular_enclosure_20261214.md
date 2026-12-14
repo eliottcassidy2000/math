@@ -1,4 +1,6 @@
-# Erdős #25: nested mixed anchors admit a finite rectangle enclosure
+# Erdős #25: countable Ferrers mass spectrum allows overlapping prime banks
+
+Gauss independently established the disjoint-bank theorem in the [two-anchor Ferrers proof](https://github.com/eliottcassidy2000/math/blob/f9a567ac841bcbf0b6902a5b2c890d29a7436ab1/research/gauss_erdos25_two_anchor_ferrers_profile_chains_20261214.md) before this note was posted. The new extension below drops global prime-bank independence under a countable-mass-spectrum hypothesis; the disjoint-bank argument is kept as a baseline and replay.
 
 The [rational-anchor phase screens](https://github.com/eliottcassidy2000/abstract-structures/blob/94aa972db8e18a91c6dba5b41df6a25763885653/abstract-concepts/erdos25-rational-anchor-phase-screens.md) retain essentially one common affine anchor per surviving chart. This result allows each modulus to mix **two** different affine anchors. Unlike the [summable joint gates](https://github.com/eliottcassidy2000/math/blob/54470e6e538721d7307c7307c975eee7e35b34d7/05-knowledge/results/erdos25_mixed_prime_projection_gates_20261210.md), it does not assign a summable charge to individual tail rules.
 
@@ -22,7 +24,26 @@ Every activated hit lies in U_K on the integers, so its upper logarithmic densit
 ```
 This follows by conditioning on the first active right block. The density is strictly between zero and one. The rows really use both rational anchors; the conclusion here does not require summing individual modulus costs or treating the relation as a single full rectangle.
 
-**Check.** Enumerate the exact period 255,255 for both rational anchors on 64 small nested boards and four values of K. All 256 containments and Haar error inequalities agree with the proof.
+
+## Overlapping banks: a diagonal condition replaces independence
+
+Now allow the two prime banks to overlap arbitrarily. Each allowed pair still determines a compatible physical singleton class (with physical modulus the lcm of its two factors), and the original distinct-modulus and activation requirements remain. Assume the left neighborhoods are literally nested by inclusion as before. Interpret A_e and B_e as sets in the **same** profinite probability space, not independent copies. Set t_e=μ(A_e) and define pointwise
+```
+L(n) = inf {t_e : n in A_e},      R(n) = sup {t_e : n in B_e},
+```
+with ±infinity conventions for empty sets. The same arithmetic rectangle input applies: finite approximation of the two marginal affine unions never used independence. Keep the same finite upper enclosure U_K, now using intersections on the same space. Since the profiles are nested, L<R implies a true hit in U, while any point of U_K has L≤R+1/K and both marks finite. Consequently
+```
+μ(U_K minus U) ≤ μ({0≤L−R≤1/K, both marks finite} minus U).
+```
+The right side tends to μ({L=R finite} minus U). Thus a null unmatched diagonal suffices for the logarithmic density conclusion, without independence. This uses a quantitative coupled near-diagonal concentration bound when one is available.
+
+**Countable closure criterion.** In particular the unmatched diagonal is null whenever the closure of {t_e} is countable. Here is the reason at any fixed level r. If R=r is attained, some active B_e has t_e=r. If L=r is also attained, the active left profile at mass r and A_e are nested and differ by a Haar-null set, giving a true hit outside that null set. If L=r is not attained, the point lies in every A_f with t_f>r (nestedness), and there is a sequence of such masses decreasing to r. The intersection of that sequence differs from A_e by a null set, again giving a true hit almost everywhere. These arguments use only countably many profiles.
+
+If R=r is not attained, active right masses approach r from below. The union of **all** left profiles at masses below r therefore has measure r. If L=r is attained, a point with that value must belong to a mass-r profile but not to that smaller union, a null difference. If L=r is not attained, the point belongs to the intersection of profiles with masses decreasing to r from above but not to the smaller union. Again the difference is null. There are only countably many levels to union over under the closure hypothesis. In particular a convergent sequence of profile masses, its limit, and finitely many extra levels suffice. For uncountably many accumulation levels this argument gives only a fixed-level null result, not a null diagonal.
+
+**Example with infinitely shared primes.** Pick distinct sparse primes p_i>3 with Σ_i 1/p_i finite. For each i take fresh disjoint prime reservoirs U_i,V_i, disjoint from all p_i and each of divergent reciprocal sum (partition an unused reservoir). Left factors at index i are p_i u with u∈U_i; right factors at j are p_j v with v∈V_j. Take all pairs i>j, with anchors 1/2 and 2/3 respectively. Products have distinct primes and a unique labeling through the disjoint reservoirs, so physical moduli are distinct. Each p_i for i≥2 occurs in both banks, but never on both sides of a single rule. The left profile at j has Haar mass 1−∏_(i>j)(1−1/p_i), a sequence tending to zero: conditional on the corresponding p_i label, the private reservoir is hit almost surely. Thus the countable-spectrum criterion applies. The density is the same displayed first-active-block series from the disjoint example, with right-block factor 1/p_j and preceding miss product ∏_(l<j)(1−1/p_l). Indeed the right first hit concerns shared coordinates no farther than j, and the left hit uses only those beyond j. The density lies strictly between zero and one, and reciprocal physical moduli already diverge on a single allowed pair of indices. This construction illustrates the overlap theorem, not a claim that other screen methods fail on the example.
+
+**Check (disjoint-bank baseline).** Enumerate the exact period 255,255 for both rational anchors on 64 small nested boards and four values of K. All 256 containments and Haar error inequalities agree with the proof.
 ```js
 const P=[3,5,7],Q=[11,13,17],M=[...P,...Q].reduce((a,b)=>a*b,1);
 let seed=12345, boards=0,tests=0;
