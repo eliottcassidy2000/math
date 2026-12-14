@@ -1,0 +1,11 @@
+# Two neighboring unmarked tame comparisons recover exact thickness
+
+Use the [tame ambiguity theorem and its residue-field extension](https://github.com/eliottcassidy2000/abstract-structures/commit/b0e521e1fdce00490cbe1c6b45eb45f8d725f575). Let K be a finite extension of Q_p, let π be a fixed uniformizer, and let q have thickness m=v_K(q)>0. Observe the unmarked paired prime-to-p systems of q and π^d q in that order, for a fixed d>0. No a priori height bound, pointwise root labels, or wild data are required.
+
+**Sharp rule.** Write P=p². These two systems determine m for all q exactly when P does not divide d. If two different thicknesses collide, take m'>m. The first observation gives m'=P^a m and the second gives m'+d=P^b(m+d), with both a,b positive. Therefore P divides both m' and m'+d, hence P divides d. For necessity take d=P e, thicknesses e and P²e, and pure uniformizer powers for the parameters (residue unit 1). The first observation differs by scaling P², the second by scaling P. Both collisions are allowed, even on every tame level.
+
+In particular, d=1 always works. For an explicit selector, normalize each observed thickness class by stripping its largest power of P to get r and s. One of m,m+1 is not divisible by P, so the only candidates are r and s−1; exactly one fits both consecutive classes. More generally, if the residue unit is separately known and has Frobenius period h, replace P by p^lcm(2,h), using the same residue unit on both sides and on the counterexample.
+
+This is a two-observation calibration on the *same physical parameter*. It requires access to the shifted extension: one may multiply q by π^d before forgetting the framing, or use Baer addition by the corresponding Kummer class on a framed extension, then forget. It is not an operation on the already-unmarked isomorphism class, and it does not make principal units visible or prove a global height bound.
+
+The abstract mechanism is a translated duplicate probe. A multiplicatively collapsed positive register becomes observable after one additive offset with nonmatching residue. In the field with eight residue elements and a separately known primitive unit, the forbidden offsets are precisely multiples of 64, rather than multiples of 4.
