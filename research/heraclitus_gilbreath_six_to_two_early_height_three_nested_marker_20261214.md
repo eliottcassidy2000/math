@@ -25,3 +25,42 @@ After entry at row r the route stays at height three until row s. Thus the full 
 4 → 3 : residue 1 (parents 4 and 1).
 ```
 The first two alternatives reach three by row 3; only the last has a potentially growing r. This narrows what a further signed or marked span test has to address. It neither rules out a long moving row of that residue nor assumes the modular comparison signs are free. In contrast to the odd 6→3 case, the terminal long plateau is at an *odd* height; its divisibility by three cannot just be copied using Rule 90. The copied block in this proof is the earlier height-four block only.
+
+
+## Three local controls with actual consecutive primes
+
+The conditional-elimination discussion concerns the fixed wall only. All three residues above occur at the intermediate height-three step of real **interior** 6→2 cones. The following finite scan takes consecutive primes through 200,000, tests each cone with up to 24 gaps, and keeps a deepest witness per residue. The fixed-size universe is not an assertion about longer cones. All charges below are positive charges only, in order.
+
+| Entry to 3 | Prime interval | Depth of 2 | Positive charges from 6 |
+|---|---|---:|---|
+| 4→3 | 47041 through 47189 | 14 | 1,1,1,1 |
+| 5→3 | 34319 through 34429 | 9 | 1,2,1 |
+| 6→3 | 35449 through 35537 | 8 | 3,1 |
+
+The witnesses trace the larger parent and are not merely cones whose apex 2 happens to contain a gap of height 6. [Cauchy's concurrent reduction](https://github.com/eliottcassidy2000/math/blob/7c90506922bd6ac51f1b447380cbbd854889394b/research/gilbreath_height_six_phase_births_and_modular_cluster_fence_20261214.md) establishes the sublinear entry bound independently and also treats the fixed-row branches. The branch-dependent residue and three consecutive-prime controls above are the additional readouts here.
+
+```js
+function sixWitnesses(L=200000,W=24){
+ const v=new Uint8Array(L+1);for(let i=2;i*i<=L;i++)if(!v[i])for(let j=i*i;j<=L;j+=i)v[j]=1;
+ const p=[];for(let i=3;i<=L;i+=2)if(!v[i])p.push(i);
+ const g=p.slice(1).map((q,i)=>(q-p[i])/2),best={};
+ const a=new Int32Array(W),o=new Int32Array(W),track=new Int32Array(W);
+ for(let left=0;left<g.length;left++){
+  let n=Math.min(W,g.length-left);
+  for(let j=0;j<n;j++){a[j]=g[left+j];o[j]=a[j]===6?j:-1;track[j]=0;}
+  for(let d=1;n>1;d++,n--){
+   for(let j=0;j<n-1;j++){
+    const u=j+(a[j]<a[j+1]?1:0),hh=a[u], x=Math.abs(a[j]-a[j+1]);
+    o[j]=x>=2?o[u]:-1;
+    track[j]=x===3&&hh>3?hh:track[u];a[j]=x;
+   }
+   if(a[0]===2&&o[0]>=0&&track[0]>=4&&(!best[track[0]]||d>best[track[0]][0]))
+     best[track[0]]=[d,p[left],p[left+d+1],o[0],g.slice(left,left+d+1)];
+  }
+ }
+ return best;
+}
+const got=sixWitnesses();
+if(JSON.stringify(Object.values(got).map(v=>v.slice(0,4)))!==
+ JSON.stringify([[14,47041,47189,13],[9,34319,34429,6],[8,35449,35537,4]]))throw Error("six-origins census");
+```
