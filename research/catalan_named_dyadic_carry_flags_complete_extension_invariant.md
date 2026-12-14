@@ -25,7 +25,7 @@ If A and A' produce the same named flag K_e, then K_1=ker A=ker A'. The linear m
 
 Take H=C₂⊕C₄ and two named chords. Map them to the two indicated generators, and then interchange their assignments. Both unmarked groups are C₄⊕C₈; all state counts agree. But K₂ is the line of the first named chord in one chart and the second in the other. There is a third marking in which K₂ is their sum. Thus only one of three named nonzero parity words can have an order-four lift, and the Smith counts cannot say which. Two triangles and two isolated quota controls realize these maps exactly: put each mark on a triangle root and use the isolated quotas to impose the two cyclic orders.
 
-These are even-modulus algebraic chart invariants, not results about the odd physical Catalan loss, the numerical value of every marked optimum, or unrestricted Erdős #600. The same argument with 2 replaced by a prime p applies to uniform relations p e_j + a_j and the corresponding mod-p flag.
+These are even-modulus algebraic chart invariants, not results about the odd physical Catalan loss, the numerical value of every marked optimum, or unrestricted Erdős #600. For finite H the same argument with 2 replaced by a prime p gives the corresponding mod-p flag for uniform relations p e_j+a_j. With free integral factors at odd p, the extension criterion still uses the image of Aut(H), but the flag alone may fail: H=Z, p=5, one named chord, and marks 1 and 2 have the same flag but no integral automorphism of H changes one into the other modulo 5.
 
 ## Replay
 For H=C₂⊕C₄⊕C₈ and three named chords, checks 16,384 torsion-lift decisions and compares all 512 extension maps with their explicit flag-stabilizer orbits (106 classes).
