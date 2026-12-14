@@ -23,3 +23,16 @@ Example: choose any three distinct cosets of W in one trace-direction slice (q�
 - [Root perspective](https://github.com/eliottcassidy2000/abstract-structures/blob/1fc4d8ad6c20d13846545f0b8656e04476d12cb8/concepts/rooted-cycle-observations/README.md) separates a named anchor from an unmarked orbit. Infinity is part of the input here; dropping it would wrongly turn an affine result into a projective one.
 - [Integral permutation aliases](https://github.com/eliottcassidy2000/math/commit/4ebc3fda818ebfdfdf8fbcc23b2f7eb3773a9878) distinguish a common fixed count from a jointly named comparison. Here retaining the pair of lifts decides whether rational marks exist even though every eligible chart descends.
 - [Unique local four-fiber gluing](https://github.com/eliottcassidy2000/math/blob/84af02d2e2203869ff63af7b7c0d56990b944d8e/research/erdos600_four_fiber_unique_two_page_mask_36_20261214.md) shows that a marked common interface can force global compatibility of independently counted local objects. Here the common direction fixes the subgroup W and identifies the unique two lifts that can populate any finite coset.
+
+## Exact number of marked classes, including each inventory stratum
+
+Put Q=q/2. There are exactly binom(Q,m) projective classes with infinity marked that admit a normalized same-direction bank with m≥2 cycles. If classified by period dimension d=dim_F2(T/W), the count is the number of m-subsets of F₂^(f−1) whose additive period subgroup has dimension exactly d.
+
+Here is a direct count that does not assume maps between different banks inherit the stabilizer proof. If an affine equivalence has slope c, then it carries one difference span U to the other, both inside S, and U∩F_q has dimension at least two. Since 1 is there, Tr(c)∈F2; choosing w∈U∩F_q outside F2 gives Tr(cw)=wTr(c)∈F2 and hence Tr(c)=0. Now Tr(cu)=c∈F2 forces c=1. Thus such equivalences are translations, even across different directions. A translation by z sends the bank to another bank fixed by normalized τ precisely if Tr(z) is a period, hence belongs to T∩F_q. When this holds, the translated bank has the new common direction span(1,u+Tr(z)); this follows by evaluating x'+τ(x') at each translated point, where the variation remains in F2. (Using only translations that preserve the old W would miss half or more of the representatives.) It follows that an equivalence class has q·|T∩F_q|/|T|=q/2 normalized representatives, since Tr(T)=F2.
+
+There are Q possible trace-direction classes; each has Q four-cycles, since the trace stripe has 2q sites. Thus Q·binom(Q,m) normalized banks yield binom(Q,m) marked classes. The same division applies for a given d, showing the period stratum assertion. An exact formula for the stratum, if n=f−1, is
+
+    [n choose d]_2 · Σ_{e=d}^n [n−d choose e−d]_2
+       (−1)^(e−d) 2^((e−d)(e−d−1)/2) binom(2^(n−e), m/2^e),
+
+where Gaussian binomials count binary subspaces and an indivisible binomial argument gives zero. This is subspace Möbius inversion of the obvious count of m-subsets that are unions of cosets of an e-space. For odd m the period is always trivial; at m=2 the count recovers binom(q/2,2) with period order two.
