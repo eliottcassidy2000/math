@@ -103,3 +103,17 @@ function verify(){
 }
 console.log(verify());
 ```
+
+## Pure Frobenius dominance at fixed extension degree
+
+For fixed n≥2 as s grows, put N=s^n+1 and let c_σ be the number of cycles of pure Frobenius. Among projective classes of all subsets, the fraction fixed by σ is asymptotic to
+$$
+\frac{|\operatorname{PGL}_2(\mathbf F_{s^n})|}{|\operatorname{PGL}_2(\mathbf F_s)|}\,2^{c_\sigma-N}.
+$$
+At the middle size floor(N/2) the same equivalent acquires a factor **1/√n**. This extends the independently obtained [quadratic even-field asymptotic](https://github.com/eliottcassidy2000/abstract-structures/blob/7980acf5cab67dabe70968a8ed6dec8b620a9d4b/cards/marked-ray-escape/frobenius-orbit-asymptotics.md).
+
+For a nonidentity norm h of order b≥2, the fixed-power formula bounds every nonfinal power in a full nb-step average by s^(n/2)+1 (if n divides the power, it fixes at most two points until the final one). Thus it has at most N/(nb)+O(s^(n/2)) cycles. Pure Frobenius has N/n+O(s^(n/2)) cycles, so all other terms lose exponentially at the all-size count and at its middle coefficient. Ordinary averaging is likewise led by the identity, since any other projectivity fixes at most two points and has at most (N+2)/2 cycles.
+
+For the middle coefficient of the pure term, give each cycle an independent fair inclusion bit. The contribution from length-n cycles is n times a binomial with M=N/n+O(s^(n/2)) trials. The remaining cycle contribution T has variance O_n(s^(n/2)); with probability tending to one, |T−E T|=o(√N). It is asymptotically uniform modulo n because the s+1 singleton bits alone have that property: each nontrivial Fourier coefficient of their modular sum decays geometrically in s. On the appropriate residue and central event, the binomial local estimate is uniformly √(2/(π M))(1+o(1)); the exceptional event is negligible because the same binomial's largest point probability is O(1/√M). Thus the middle probability is asymptotic to n^−1√(2/(π M))=√(2/(π nN)), whereas the untwisted identity gives √(2/(π N)).
+
+More generally at any fixed interior density α, the fixed fraction has logarithm −(1−1/n)N H(α)+o(N), using natural logs. Pure Frobenius gives its coefficient exponent N H(α)/n+o(N); the singleton terms can handle the target residue modulo n, and all short cycles occupy only o(N) sites. For nonidentity norms of bounded order b, the same argument for an upper bound uses length nb cycles, since the number of short cycles is O(s^(n/2)): each short cycle contributes at least nb/2 to the sum of fixed-point counts over the nonfinal powers. The resulting exponent is at most N H(α)/(nb)+o(N). Norm orders beyond a sufficiently large fixed bound are handled by their all-size cycle bound, which is smaller than the pure coefficient exponent. This proves the interior statement without a congruence hypothesis on the selected size.
