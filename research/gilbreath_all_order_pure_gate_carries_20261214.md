@@ -50,3 +50,16 @@ for(let r=1;r<=12;r++){
 }
 console.log({checks,direct,examples});
 ```
+
+## Shorter construction: depth Θ(2^r), with an exact run criterion
+
+For a single source of weight 2 and r ordered gates, write the r+1 consecutive lattice increments as pairs `(x_h,y_h)`. The response **minus the flat value** is exactly the desired top-bit AND modulo 2^(r+2) if and only if:
+
+1. Each individual increment has odd binomial path count.
+2. Every run of ℓ consecutive increments, for 2≤ℓ≤r, has binomial valuation at least ℓ.
+
+Indeed, the full coefficient tests (1). Keep all gates except the ℓ−1 consecutive gates inside the run: its valuation must be at least r+2, which is exactly (2). Conversely every proper, nonempty subset of gates omits one or more runs, with valuation at least the total number omitted plus one; this is enough. The constant term additionally vanishes exactly when the whole run has binomial valuation ≥r+1.
+
+Now use increments `(0,1),(1,2),(2,4),...,(2^(r−1),2^r)`. Each is odd. A linear run of length ℓ contains ℓ−1 overlapping occupied binary columns in its two rail sums. The carry propagates through one more column occupied only by the upper rail, giving valuation exactly ℓ for ℓ≥2. This includes the whole run. The total depth is **3·2^r−2**, and source index is 2^r−1. Thus the pure cubic occurs at depth 22 instead of 126. This construction uses one column per boundary and deliberately propagates the *last* carry across a singleton, unlike the two-column guards above.
+
+No construction in this single-source, ordered-gate model can have asymptotically smaller depth. In the baseline-free variant the whole binomial has valuation ≥r+1; in a binomial of order N there can be at most floor(log₂N) binary carries. Thus N≥2^(r+1). If only reference-subtracted purity is required and r≥2, either length-r run must have duration ≥2^r, so N≥2^r+1. The proof also separates unchanged lower-order coefficients from true lower-order invisibility even when the constant is nonzero.
