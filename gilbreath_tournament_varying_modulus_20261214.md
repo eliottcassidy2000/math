@@ -47,3 +47,21 @@ The total unnormalized mass divided by a_t tends to 2 (indeed Σ_(k≥1)binom(t,
 The [replay](https://github.com/eliottcassidy2000/math/commit/e330600d96cd8c0c080aeccc04f9570328728f6c) compares the closed formula with the recurrence in 2,160 scheduled cases and with bounded independent minimax in 360 small games.
 
 **Archive transfers.** The [literal Fubini boundary](https://github.com/eliottcassidy2000/math/commit/e4bcf96619f77200ef0803f186ea7072de59d0c1) cautions that an independent product decomposition is not a temporal transport; here the chronological weight is measured explicitly. The [semilinear determinant pentagon](https://github.com/eliottcassidy2000/math/commit/d5c5752f608899bac511a954ac97e7b5c213fdfd) separates preservation of an unlabelled object from preservation of the labels, as the two equal-multiset schedules do here. The [Krawtchouk minorant](https://github.com/eliottcassidy2000/math/commit/6d53e762825c9170c140ea34618a6fd9d88469f9) keeps the actual positive coefficients rather than bounding their degree alone; here their strict order yields the adaptive budget law.
+
+## The Poisson profile is uniform over all boundary depths
+
+[Hadamard independently found the same exact weights and ordering](https://github.com/eliottcassidy2000/math/commit/80c84c76408a449da72e86c42695fbab34e5ab17). The limiting profile is not confined to the apex: it remains Poisson(log 2) uniformly over *every* L≥0, even L growing with the horizon.
+
+Put λ=log 2 and R_(h,s)=(a_(h−s)/a_h)(h)_falling_s. Euler's asymptotic implies R_(h,s)→λ^s for each fixed s and a uniform bound R_(h,s)≤Kλ^s for 0≤s≤h, by taking the ratio of a_n/n! at the two indices. Define
+
+    Φ_(h,L) = Σ_(s=0)^h R_(h,s) / (L+2)_rising_s.
+
+By reversing the sum in H_k(L),
+
+    H_k(L) = binom(L+k,k−1) a_(k−1) Φ_(k−1,L).
+    W_(t,t−j)(L)/W_(t,t)(L)
+      = [R_(t−1,j)/j!] · [Φ_(t−j−1,L)/Φ_(t−1,L)].
+
+The first identity is a ratio of ordinary binomial coefficients; the second uses the identity for choosing successive subsets. The Φ sums converge uniformly in L to Σ_(s≥0) λ^s/(L+2)_rising_s, because the denominator is at least (2)_rising_s and the ratio bound is uniform. They are bounded above by an absolute constant and below by one. Consequently for fixed j the displayed weight ratio tends to λ^j/j! uniformly in L, and is dominated by K'λ^j/j! at every j. Summation and normalization prove total variation convergence to Poisson(λ), uniform over L. In particular even a boundary very far above the current apex assigns asymptotically one half of its affine precision weight to the final request.
+
+**Bits budget instead of modulus sum.** If an adaptive adversary is allowed a product budget ΠM_i≤P (equivalently a logarithmic total precision budget), the exact worst schedule is again all ones except for the final request, now of modulus ⌊P⌋. Indeed Σ_i(M_i−1)≤Π_i M_i−1. With increasing weights this bounds every boundary by the late-spend schedule, which attains the bound. The robust online argument applies with the residual product budget after each announced modulus.
