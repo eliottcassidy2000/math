@@ -73,3 +73,16 @@ for(let i=0;i<F.length;i++){
 }
 console.log("64 policy/optimality checks; minima 4,4 and 14,15");
 ```
+
+## The same fixture costs two adaptive XOR reads and three fixed XOR reads
+
+[Euler's polar-rank result](https://github.com/eliottcassidy2000/abstract-structures/blob/561dc5233617a7a8c7e4f05e04e6f1e14c465c42/cards/marked-ray-escape/gilbreath-mod16-top-bit-quadratic-query-rank.md) treats the top bit. Here the **whole** normalized mod-4 correction has a simple exact selector. Write its output as r+2h with r,h bits. Direct carry calculation gives
+```
+r=x_1 XOR x_2,
+u=x_4 XOR x_5,
+v=x_0 XOR x_1 XOR x_5,
+h= u if r=0, v if r=1.
+```
+In particular h=u+r(u+v) over F₂. If r=0, x_1=x_2 and the term −x_1−3x_2 is zero mod 4; if r=1 its high bit is x_1. This is why the linear carry must be included alongside the Q edges.
+
+There are exactly **two adaptive XOR reads** for the whole output: read r, then the chosen u or v. One cannot distinguish the four possible residue outputs because r,u,v are independent. There are exactly **three nonadaptive XOR reads**: read r,u,v. For necessity, every translation in the kernel of a fixed read bank must preserve the output for all inputs. It must preserve r, then preserve u on the r=0 half and v on the r=1 half. Since these are linear forms, that forces the translation into the common kernel of the three independent forms. This exhibits all four costs on one physical source class: adaptive/fixed individually named signs = 4/5; adaptive/fixed XORs of signs = 2/3. Actual prime signs need not realize every bit triple; no lower bound against clocks or arithmetic side information is asserted.
