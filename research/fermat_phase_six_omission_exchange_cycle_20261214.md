@@ -104,3 +104,96 @@ if(wm!==18||non!==136758||pairmin!==136722||shift.join()!=="0,5,59"||new Set(orb
 return {wm,non,pairmin,shift,orbit:orbit.length,single};
 
 ```
+
+## Addendum: this cycle is the entire minimum-cut-weight layer
+
+All **64** optimal banks using only weight-18 omissions lie on the cycle. Therefore a different optimal component, if one exists, must use a slot of weight at least 20 (each cut of the two cycles has even weight). This conclusion does not depend on assuming the three witness banks represent all optimal banks.
+
+The 128 physical weight-18 slots are two multiplication-by-4 orbits, represented by 257 and 13735. Rotate any all-weight-18 solution to put one of those representatives in its bank; the scan allows all other physical weight-18 slots, without the retained-slot restriction until rotating back. For both roots, recurse through increasing addresses of the remaining five slots, rejecting a slot as soon as it touches a twice-spent edge. Across the two searches the partial-bank counts by size are 2, 246, 4253, 7133, 300, and 6. All six leaves belong to a single rotation orbit, and all 64 orbit members avoid the marked slots. This is an exhaustive scan of the lightest layer, not an inference from local component closure.
+
+[Lagrange's separate tiling](https://github.com/eliottcassidy2000/math/commit/b7aaf9dc1876992b937630434cd1a5d4776242b3) pairs physical slots by their role in moving windows. Those moving pairs are not pairs of disjoint named-edge cut supports.
+
+```js
+
+
+function sqpow(a,n,p){let z=1%p;for(;n;n=Math.floor(n/2),a=a*a%p)if(n%2)z=z*a%p;return z;}
+function board(p,o,n){
+ const a=sqpow(2,sqpow(2,n-1,o),p),C=sqpow(2,2*n+3,p);
+ return [a,C];
+}
+function bits(p,o,n,S){
+ const [a,C]=board(p,o,n),F=(a*a+1)%p,r=new Uint32Array(Math.ceil(p/32));
+ for(let k=0,x=(a+1)%p;k<p;k++,x=(x+C)%p)if(S[(x*x%p-F+p)%p])r[k>>5]|=1<<(k%32);
+ return r;
+}
+function pop(x){x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;}
+
+
+const A=[513,724,2491,2255,1921,736,1336,1242,2493,79,911,453,1906,1517,31,2131,1623,2312,2096,2513,961],B=[230600,211838,113579,173483,50230,213198,267043,42555,155399,94949];
+
+function words(p,o,L,Q){
+ const sq=new Uint8Array(p);for(let i=0;i<p;i++)sq[i*i%p]=1;
+ return Array.from({length:L},(_,i)=>{const[a,C]=board(p,o,i+8),F=(a*a+1)%p;return Q.reduce((z,k,j)=>{const x=(a+1+C*k)%p;return z|(sq[(x*x%p-F+p)%p]<<j);},0);});
+}
+
+const p=274177, o=128, square=new Uint8Array(p);
+for(let y=0;y<p;y++)square[y*y%p]=1;
+const M=Array.from({length:64},(_,i)=>bits(p,o,i+8,square));
+
+
+const keep=new Set(B.concat([133547,135026]));
+const ml=new Uint32Array(p),mh=new Uint32Array(p),w=new Uint8Array(p),claims=[];
+const b=(i,k)=>M[i][k>>5]>>>(k&31)&1;
+for(let k=1;k<p;k++){
+ let x=0,y=0;
+ for(let i=0;i<32;i++){x|=(b(i,k)^b((i+14)&63,k))<<i;y|=(b(i+32,k)^b((i+46)&63,k))<<i;}
+ ml[k]=x;mh[k]=y;w[k]=pop(x)+pop(y);
+ if(w[k]<=38)claims.push(k);
+}
+function scan(core){
+ let ul=0,uh=0,sl=0,sh=0,wt=0;
+ for(const k of core){sl|=ul&ml[k];sh|=uh&mh[k];ul|=ml[k];uh|=mh[k];wt+=w[k];}
+ return claims.filter(k=>w[k]+wt<=128&&!(ml[k]&sl)&&!(mh[k]&sh)&&!core.includes(k));
+}
+const core=[175224,117618,54417,166862];
+const bases=[core.concat([65077,77129]),core.concat([150639,242218])];
+
+bases.push([197643,65792,78287,43806,178804,106204]);
+
+
+const P=[];
+for(let i=0;i<claims.length;i++)if(w[claims[i]]===18)P.push(claims[i]);
+
+const representatives=[], classified=new Set();
+for(const k of P)if(!classified.has(k)){
+ representatives.push(k);for(let z=0,x=k;z<64;z++,x=x*4%p)classified.add(x);
+}
+const hit=[], nodes=Array(6).fill(0);
+for(const k of representatives){
+ const A=P.filter(q=>q!==k);
+ const stack=[k];
+ function rec(from,ul,uh,sl,sh){
+  nodes[stack.length-1]++;
+  if(stack.length===6){hit.push(stack.slice());return;}
+  for(let i=from;i<=A.length-(6-stack.length);i++){
+   const q=A[i],l=ml[q],h=mh[q];
+   if(l&sl||h&sh)continue;
+   stack.push(q);rec(i+1,ul|l,uh|h,sl|(ul&l),sh|(uh&h));stack.pop();
+  }
+ }
+ rec(0,ml[k],mh[k],0,0);
+}
+const all=new Set(),types=new Map();
+for(const S of hit){
+ const C=[];
+ for(let t=0,z=1;t<64;t++,z=z*4%p){
+  let a=S.map(k=>k*z%p).sort((a,b)=>a-b);
+  if(!a.some(k=>keep.has(k)))all.add(a.join());
+  C.push(a.join());
+ }
+ C.sort();types.set(C[0],new Set(C).size);
+}
+if(representatives.join()!=="257,13735"||classified.size!==128||nodes.join()!=="2,246,4253,7133,300,6"||hit.length!==6||all.size!==64||types.size!==1||types.get("1028,155884,211140,221904,230141,273107")!==64)throw Error("weight-18 classification");
+return {representatives,nodes,rooted:hit.length,total:all.size,types:[...types.entries()]};
+
+```
