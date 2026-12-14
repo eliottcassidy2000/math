@@ -30,6 +30,12 @@ u=(n+1)², Y=Am(n+1)(n+2), v=n(n+2)² .
 ```
 This recovers the archived example m=4,A=5: Y=132840, u=6561 and v=537920. It is a closed formula for every m,A, with no requirement that D is prime. The affine recurrence gives the relevant branch directly, rather than searching the intermediate solutions of a generalized Pell equation (compare [the standard norm-equation framework](https://math.stanford.edu/~conrad/154Page/handouts/genpell.pdf)).
 
+## An exact prefix obstruction: square orbit labels never qualify off the shortcut
+
+Suppose A is a square and the orbit state is not the seed. The coprime factors u,v of Y²/A are squares: write u=b²,v=c². Then D=(c−b)(c+b), with gcd(c−b,c+b) dividing 2. Here b≥Am²+1≥17, so 2(c+b)<Y=√A·bc. Every prime power in D therefore lies below Y: an odd prime power divides one factor, and the full 2-power in D divides twice one factor since in the even case the smaller 2-adic exponent is one. The exact [overlap identity](https://github.com/eliottcassidy2000/math/blob/8ea158c6390a49d667a430eb8957418519bde9fc/research/erdos_straus_fixed_row_numerator_periodicity_and_simultaneous_lifts_20261214.md) now gives g=D, so no new prime class opens that row in the frozen prefix. This extends [the obstruction at the first nonshortcut row](https://github.com/eliottcassidy2000/math/blob/9c8c9230f5c25abbccb4e16c684ad38dede94604/research/erdos_straus_first_nonshortcut_terminal_collision_sharp_quintic_20261214.md) to **every nonseed state of every square A orbit**.
+
+For any eligible collision, hu≡−Y mod g and u≡v mod g, so the equation Y²=Auv gives g|(A−h²) after cancelling the unit u². For a nonshortcut eligible collision A is nonsquare by the preceding argument, and hence g≤|A−h²|≤A²−A. This is an additional necessary test, not a sufficiency claim.
+
 ## Sparsity before the prime filter
 
 For fixed m, the first later state contributes exactly tau(A) pairs for every A with Am(Am²+1)(Am²+2)≤X. The largest such A is (X/m⁵)^(1/3)+O_m(1). Subsequent negative states have Y≥Am(Am²)^(2j), j≥2, since each upward step multiplies Y by at least Am². Thus later states altogether contribute O_m(X^(1/5) log² X), by summing tau(A) up to O_m(X^(1/5)) and allowing O_m(log X) steps. The elementary divisor sum gives
