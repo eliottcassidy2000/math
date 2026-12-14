@@ -1,0 +1,20 @@
+# Two easy primewise systems become hard when the same signs must serve both
+
+The [one-layer two-versus-three gate result](https://github.com/eliottcassidy2000/math/blob/4a43c6b3ed2f8101a66dd66ad233894ca9ac69c2/research/gilbreath_boolean_primewise_gluing_complexity_two_vs_three_gates_20261214.md) has a sharper mixed-clock form. Use only primes 2 and 3, one shared physical marked layer, and multiple positive source readouts. At 2 every meaningful test uses exactly three controls, each control appearing in just one test; at 3 each meaningful test uses two controls. Each prime separately is easy and always satisfiable on the constructed instances. Simultaneously attaining every local minimum valuation is NP-complete.
+
+## Reduction
+
+For each graph vertex put three gates, one for each possible color choice. At 2 require **odd parity** of its three choices. At 3 forbid both choices being 1 for every pair of colors at a vertex, and forbid simultaneous choice of the same color at the endpoints of each graph edge. The binary form x+y+1 is a unit modulo 3 precisely unless x=y=1. Thus the 2-clock is witnessed by setting every control to 1, and the 3-clock by setting every control to 0, but a shared assignment is exactly a proper 3-coloring. This is also a bijection of witnesses. Testing a proposed assignment is polynomial. More generally any normalized affine valuation-minimum problem at the prime 2 alone is Gaussian elimination, regardless of arity, since the nonzero element is 1. At prime 3 alone arity two is 2-SAT. Allowing arity three at prime 3 alone is already hard: replace the parity constraints by x+y+z≠0 mod 3, and keep the same binary constraints to enforce exactly one.
+
+## One physical comparison layer with positive sources
+
+Use a layer with index a=2^s−1 large enough for all controls and one unmarked constant gate, so all `B_j=C(a,j)` are odd. In the flat gauge a read is `F=Σ h_j(1−2m_j)`, where `h_j=B_j(w_j+w_(j+1))` and the extra gate has m_j=0. Pin surplus sites. Let V be the maximum 3-adic valuation among the B_j. For each read:
+
+- At 2 prescribe h_j mod 4. For an active parity row make the variable h_j odd exactly for its three sites and use the constant gate to set Σh_j=0 mod 4. Then F/2 mod 2 is the desired parity. For an inactive 2-clock take all variable h_j even and Σh_j odd.
+- At 3 prescribe each h_j as 3^V times a chosen residue modulo 3^(V+1). The marked coefficients of F/3^V are freely adjustable because −2 is invertible. The extra pinned h_j supplies the constant. At an inactive 3-clock take the reduced form to be 1.
+
+These prescriptions can be solved on the adjacent sums: B_j is a unit modulo 4; at 3 its valuation is ≤V, so the congruence for h_j can be divided by its p-part before finding the adjacent sum. Combine these adjacent-sum congruences by CRT and integrate left to right to get w_j residues. Take positive representatives in the physical signed gauge (or negate according to the fixed gauge before taking positive representatives). Coefficient sizes and layer depth are polynomial in graph size. Multiplying every source uniformly by 2 if even sources are desired only shifts the valuations and does not change the optimal Boolean addresses.
+
+This is a finite gluing obstruction with two actual primes and separately tractable test families, not a complexity classification of consecutive-prime Gilbreath rows or an obstruction to all global shtuka formalisms.
+
+Archive routes: [mixed-prime erasures](https://github.com/eliottcassidy2000/abstract-structures/commit/d4f9e663248eb4c22721d7adcf9d69b5ec98149e) distinguish channels that can individually repair data from sharing the same decoder; [Schur donor-color Cayley dictionary](https://github.com/eliottcassidy2000/abstract-structures/commit/90edb3f3fb786854542834aa70f3828b496195e9) motivates transferring a color as a local pattern rather than a scalar; [coupled Pascal banks](https://github.com/eliottcassidy2000/abstract-structures/commit/d2911125572b72594674133b9094e0048f48f677) distinguish the physical basis from the registers read on it.
