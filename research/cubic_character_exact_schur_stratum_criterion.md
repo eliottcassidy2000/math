@@ -22,4 +22,4 @@ sum_{p|d} v3(p−1) > max_{p|d} v3(ord_p(2)).
 ```
 This follows by CRT and the local p-power order lift; in particular the test depends on the radical, not the exponents. If every odd stratum passes, the exact cap-three and cap-four count is (m+1)/2−O(g)/6. Failure for one stratum is *not* an obstruction to a sharp combined packing: [the gcd 511 replay](https://github.com/eliottcassidy2000/math/blob/091c29fd9ec6207a6bf38ce9dc0990116e20bf13/research/mixed_cube_root_schur_packets_and_gcd511_sharp_20261214.md) uses cross-stratum triples. No conclusion about Satake parameter realization or an absolute shtuka is implied.
 
-Replay: for each prime p≡1 mod 3 with 19≤p<3000, enumerate 1≤t≤p−2 and store (pow(t,(p−1)//3,p), pow(1+t,(p−1)//3,p)). Each of the 207 tested primes yields all nine cells. The analytic bound, not the census, proves the assertion.
+Replay: for each prime p≡1 mod 3 with 19≤p<3000, enumerate 1≤t≤p−2 and store (pow(t,(p−1)//3,p), pow(1+t,(p−1)//3,p)). Each of the 205 tested primes yields all nine cells. The analytic bound, not the census, proves the assertion.
