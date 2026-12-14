@@ -104,3 +104,25 @@ After observing G_n and all earlier choices, the future Bernoulli variables are 
 The profile asymptotics above take the critical-scale limit first. There is also a direct statement outside the critical window: if mp→0 the conditional residue TV tends to zero in probability; if mp→infinity it tends to one. The latter follows immediately because a bounded physical window contains only O_P(1/p) eligible sites, whose image covers o_P(m) residues, while the endpoint mass outside that window can be made arbitrarily small.
 
 For mp→0 let H=L/m, so PH=1/(mp)→infinity. In any fixed compact t interval, the eligible count on one uniformly chosen residue fiber has mean asymptotic to PH times interval length and variance o((PH)^2), over U and that residue. Use the same first two factorial moments with the Palm root. For all m≤H² the bound log L=O(log H) makes the reciprocal tail collisions uniformly o(1) even for the root, after the split y=c log H. For m>H² the root collision average over the uniform residue has the divisor bound O(1/y+(log L)^C/m) from step 2 (now log L=O(log m)), and the differences within one fiber need no averaging. The diagonal variance is negligible because PH diverges. Approximate the compact Gamma function by step functions: the normalized weighted likelihood then converges to the corresponding truncated integral in probability, and min(1,likelihood) converges in mean since it is bounded. Remove the tails as before. The average over phases of conditional TV tends to zero, which implies convergence in probability over the exposed phase. This proves the one-endpoint cutoff without a lower bound on m and extends to the natural random exposed start via the same interior and phase transfer.
+
+## The constant-order packet correction: clipping costs less than any inverse log power
+
+This completes the remainder in [Euler's simplex expansion](https://github.com/eliottcassidy2000/abstract-structures/commit/b2a1c44df2985b7da0c4554d6fae9b6a6391c8e3). Write X=k log lambda, a_i=r_i−1, A=sum a_i, C=sum log Gamma(r_i), and let H_(k−1) be the harmonic number (H_0=0). Then
+```
+1−TV = lambda^(−k) [ X^k/k!
+       + X^(k−1)/(k−1)! (A log X + 1 − C − A H_(k−1))
+       + O(X^(k−2) log² X) ].
+```
+The new constant +1 inside the parentheses is the subthreshold Gaussian-replacement (here Gamma) mass. It does survive all shared-site clipping interactions.
+
+For every ordered path P let b_P=min(1, its likelihood weight). The exact overlap clips their total at one. First two Bonferroni bounds give
+```
+     0 ≤ E sum_P b_P − E min(1,sum_P b_P) ≤ E sum_(P<P') b_P b_(P').
+```
+This holds for infinite families by monotone exhaustion: 1−prod_P(1−b_P)≤min(1,sum b_P) and its first two alternating bounds have precisely these pair terms. If two paths share sites, their union uses j distinct points for some k+1≤j≤2k, with a finite number of choices of shared indices. The largest endpoint t_max of the union belongs to one of the paths. Each fixed Gamma density is bounded by a constant times exp(−s/2), so the product over the increments of that path is bounded by C_k exp(−t_max/2). Hence b_P b_(P')≤min(1,C_k lambda^k exp(−t_max/2)). Its integral over all j point positions is O_k((log lambda)^j) even if we drop the order constraints. Each factorial term has Poisson density lambda^(−j). Thus the total clipping discrepancy is O_k((log lambda/lambda)^(k+1)), which is negligible at the constant-order term (and indeed every inverse-log correction at scale lambda^(−k)). This includes central–subthreshold pairs and pairs that share k−1 of their sites.
+
+Now the full expected sum of the independently clipped weights is exactly
+```
+  lambda^(−k) [ V(X) + integral_0^infinity exp(−u) (V(X+u)−V(X)) du ].
+```
+Using Euler's expanded simplex volume, the integral gives X^(k−1)/(k−1)! + O(X^(k−2) log² X): on u≤X/2 expand the main polynomial, bound the lower terms uniformly using the exponential u weight, and use the exponential tail for u>X/2. The volume constant is −C−A H_(k−1); the clipped tail adds exactly +1. For k=1 this recovers the single-Gamma sparse expansion, while k>1 now includes the full collision bookkeeping.
