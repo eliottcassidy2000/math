@@ -40,7 +40,7 @@ if(a.nodes!==1502775||a.count!==5092||a.masks["11,13"]!==174||
 
 ## Raising the ceiling from 8 to 9 attaches one edge to the triangle
 
-At H=9, the same four singletons remain mandatory because the H=8 witnesses still apply. Exactly 5,810 depth-38 words survive the four mandatory tests (2,987,427 canonical visits). Their inclusion-minimal exhaustion sets are now the original three edges **and {11,19}**. Exactly two literal words have this new minimal exhaustion set. The three old minimal edges retain multiplicities 182 for {11,13}, 46 for {11,17}, and 2 for {13,17}.
+At H=9, the same four singletons remain mandatory because the H=8 witnesses still apply. Exactly 5,810 depth-38 words survive the four mandatory tests (2,987,427 canonical visits). Their inclusion-minimal exhaustion sets are now the original three edges **and {11,19}**. Exactly two literal words have this new minimal exhaustion set; one is `321232120123210132197013212223221232101` (apex 2). The three old minimal edges retain multiplicities 182 for {11,13}, 46 for {11,17}, and 2 for {13,17}.
 
 Thus at H=9 the minimal add-on sets are {11,13}, {11,17}, and {13,17,19}. Increasing the gap ceiling changes the proof choice without changing the first binary depth or minimum number of prime tests. In particular dropping 11 now requires three other optional tests instead of just two; there is still no individually mandatory test among 11,13,17,19. Exhaustion sets containing an unlisted larger prime do not help to cover an edge with exactly its named endpoints.
 
@@ -56,4 +56,4 @@ const triangle=[11,13,17].filter(p=>ex.includes(p)).length>=2;
 if(!triangle && !(H===9 && ex.includes(11) && ex.includes(19)))
  throw Error("uncovered");
 ```
-This verifies that every exhaustion set contains at least one declared minimal edge. The bags of size-two exhaustion sets supply the converse.
+This verifies that every exhaustion set contains at least one declared minimal edge. The size-two exhaustion sets supply the converse.
