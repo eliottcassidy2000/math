@@ -39,3 +39,14 @@ b_a ≤ 1 + floor(E_L/2) + (4−b) ≤ 1 + (b−2) + (4−b) = 3.
 Contradiction. The key distinction is selecting one crossing edge per **distinct old exceptional vertex**; the argument never charges the same old contact twice when several free edges share an exterior endpoint.
 
 The result makes no claim about six arbitrarily placed free edges or the unrestricted Erdős–Gallai problem.
+
+## General boundary gain
+
+The same proof gives the sufficient condition **k≥5 and d≥max(k+4,2k−2)** for at most k arbitrary free edges and n≥floor(d²/2). For d≥2k use the [preceding theorem](https://github.com/eliottcassidy2000/math/commit/d36282080415c72a6f6af040b521835413d85f30). Without touches, use its receiving-link bound d≥k+4. Thus there are two new degrees to check when a maximum-degree center meets a free edge.
+
+If t≥2 incident free edges, the same incidence comparison contradicts no extension: the nonisolated sites send at most (d−t)(d−2), while ordinary exterior vertices demand at least d²−2d−c−2(k−t), c=2+(d mod 2). At t=2 the difference is 2d−2k−c>0, and it increases with t. Thus t=1.
+
+- **Odd d=2k−1.** L has d−1 even sites; replace 4 by (d−1)/2 in the excess formula. The budget becomes Δ_L+E_L+2(e−(d−1)/2)≤2b+5−d≤4. At minimum e the link is a matching of at least four edges. With one more edge a P₃ is excluded by d−1>2, and the remaining nonmatching part is a single tree of order four, leaving at least two isolated edges. With two more edges there is no active leaf and the nonmatching part has at most four sites. The pair-spoil inequality now reads 2(d−2−w), so in all cases a full-degree twin pair exists. The same one-edge-per-exception charge gives b_a≤1+floor(E_L/2)+(k−1−b)≤k+floor((5−d)/2)=3.
+- **Even d=2k−2.** L has odd size d−1, and the budget relative to its minimum e is Δ_L+E_L+2(e−d/2)≤2b+3−d≤3. At minimum e there is a P₃, excluded since its deficit d−1 exceeds three. With one extra edge the deficiency-plus-surplus budget is at most one. Every active leaf costs one unit: spend its own deficiency or a private exterior incidence, charged outside the ordinary witnessing edge. A nontrivial tree has at least two active leaves, so all nonmatching components are cyclic. Total excess from link degree one is three, so the only one is a triangle. There are isolated pairs and none can be spoiled at cost one. Switching to a full-degree twin now gives b_a≤k+floor((3−d)/2)=2.
+
+In either parity the new link has excess X_a≥d−2 from its universal twin, contradicting X_a≤c+b_a. This gains one degree at k=5 and two degrees for every k≥6, without requiring the free edges to be disjoint.
