@@ -31,3 +31,12 @@ After paying for the menu this is O(X exp(−αkU/2)) plus X^(1/10+o(1)). The la
 ## What this can read in residue data
 
 For any fixed modulus and any fixed set of allowed integer heights, a long row restricted to those actual heights (for example 0 or 3, rather than merely 0 modulo 3) is covered uniformly throughout these depths. This includes all-zero windows. A residue-zero run with many large multiples does not have low mean and is not covered. The next obstruction is to retain enough arithmetic data to count those large multiples nontrivially, without silently substituting independent fair bits for an absolute-difference tape.
+
+## Two robustness variants with no bound on the exceptional heights
+
+Uniformly over r,s up to floor(αU/8), the same proof gives O_θ(X exp(−k/8)) starts satisfying either of the following at row r:
+
+* the row uses at most s distinct integer heights, entirely unspecified beforehand;
+* after removing at most s arbitrary cells, its remaining sum is at most kH.
+
+Use G=exp(αkU/(16(r+s))). For the first test pay (G+1)^s for the alphabet and s^k for its addresses. For the second pay at most (s+1)k^s(G+1)^s for the outlier positions and values, and retain the same stars-and-bars factor for all other cells. With the inverse-row seed costs included, the G factors total at most exp(αkU/16+O(r+s)); the additional address costs are exp(o(kU)). The menu stays below exp(αkU/4) for large X. Since r+s≤αU/4, the large-gap exponent is at least k/4; polynomial factors from windows and depths are absorbed by e^(k/8). The two-valued special case was independently treated in [Parmenides's inverse-row extension](https://github.com/eliottcassidy2000/math/blob/3ff349aac27af9a79e7c3214ae62c541b53ceeb5/research/gilbreath_near_logarithmic_prime_gap_variation_tail_20261214.md); here the alphabet and the number of uncontrolled outliers can both grow.
