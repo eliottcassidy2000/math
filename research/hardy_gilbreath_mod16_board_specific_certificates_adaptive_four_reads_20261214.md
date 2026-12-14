@@ -102,3 +102,28 @@ The exact fixed nonadaptive rank is the codimension of
 where B_q is the polar form. This is a linear subspace and exactly the set of translations preserving both outputs at every x. A fixed query bank must kill only translations in this period space; a basis of its annihilator suffices. For one nonzero low bit, restricting to its kernel removes a hyperbolic pair precisely if the low form is in the row space of B_q; otherwise it removes a radical coordinate. These rules concern probes with access to **arbitrary XORs**; individual sign queries remain different.
 
 For individual reads, [Ramanujan](https://github.com/eliottcassidy2000/math/blob/5864f422dd87594ba444493f8c0333998ea3a49a/research/ramanujan_gilbreath_mod16_all_layer_bipartite_certificates.md) and [Cauchy](https://github.com/eliottcassidy2000/math/blob/2ca8ea1891c3d7cf06eedd9a2e11c442d4cc4347/research/gilbreath_mod16_all_layer_certificate_bipartite_matching_20261214.md) independently show the silence graph is bipartite even across all layers. Indeed with prefix parity P_g and sourced suffix vector S_g, the parity of the linear vector is P_g S_g. An interaction requires odd P at its earlier gate and nonzero S at its later one; when both vertices are silent, their P S must vanish, so the two ends are respectively sender-only and receiver-only. Their independent depth-seven calculations agree with 14 and 15 above.
+
+### Depth seven: five adaptive XOR reads but seven fixed ones
+
+The concurrent [single-low-bit result of Heraclitus](https://github.com/eliottcassidy2000/math/blob/117db1dae693b023f21c62e9903ca1a8abe379/research/heraclitus_gilbreath_mod16_exact_joint_low_high_parity_query_cost_20261214.md) and [Hadamard's actual-fixture replay](https://github.com/eliottcassidy2000/abstract-structures/blob/623c3a6a1e2ef02b0313be6be2f1055350386135/abstract-concepts/gilbreath-mod16-two-bit-query-cost-and-actual-gate-certificates.md) find five adaptive XORs at depth seven. The fixed bank needs **seven**, for each of those two actual source-3 examples: the high polar rank is six, the low bit adds one independent linear direction, and the high bit vanishes on the resulting joint radical. At depth three the polar rank is two and the low form is already in the row space; one extra radical direction is instead forced by the high bit, giving three fixed XORs. The two mechanisms for a fixed-cost increment differ. Replay as a continuation of the earlier code:
+
+```js
+function fixedRank(A){
+ const n=A.G.length,L=A.G.reduce((s,x,i)=>s|((x.L&1)<<i),0);
+ const h=A.G.reduce((s,x,i)=>s|((mod(-x.L,4)>>1)<<i),0);
+ const Q=new Set(A.E.map(e=>e.join(","))),E=[],U=Array(n).fill(0);
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Number(Q.has([i,j].join(",")))^((L>>i&1)&(L>>j&1))){E.push([i,j]);U[i]|=1<<j;U[j]|=1<<i;}
+ const bit=x=>{let t=0;for(;x;x&=x-1)t^=1;return t;};
+ const P=Array(n).fill(0);for(let v of [...U,L])for(let i=0;i<n;i++)if(v>>i&1){if(P[i])v^=P[i];else{P[i]=v;break;}}
+ let plus=0;
+ for(let i=0;i<n;i++)if(!P[i]){
+  let x=1<<i;for(let j=n-1;j>=0;j--)if(P[j]&&bit(P[j]&x))x|=1<<j;
+  if(bit(L&x)||U.some(y=>bit(y&x)))throw Error("nullspace");
+  plus|=E.reduce((v,[s,t])=>v^((x>>s&1)&(x>>t&1)),bit(h&x));
+ }
+ return P.filter(Boolean).length+plus;
+}
+for(const [i,[p,q,j]] of F.entries())
+ if([fixedRank(chart(p,j)),fixedRank(chart(q,j))].join()!==(i?"7,7":"3,3"))throw Error("fixed parity rank");
+
+```
