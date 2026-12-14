@@ -73,3 +73,13 @@ let cases=0;for(let M=1;M<=20;M++)for(let d=1;d<=8;d++)for(let w=2;w<=9;w++){
 }
 if(cases!==1280)throw Error("coverage");
 ```
+
+## A full width-w row can carry w independent missing bits
+
+The same CRT construction gives a stronger row statement. With the cap row and the whole ordered residue tape prescribed, **any** target row 2z at width w can be programmed, where z is an arbitrary binary word; the only comparison-correction bits that depend on z are at the specified depth d. In particular w bits are necessary in the worst case to reconstruct the whole cap row, and w marked bits suffice in this family. This is not a lower bound for reading a single apex.
+
+Let epsilon be the unique binary word of length w+1 with epsilon_0=0 and epsilon_i XOR epsilon_(i+1)=z_i. In the core choose signed differences
+```
+        y_i-y_(i+1) = (-1)^i (-1)^epsilon_i (N−1+2 epsilon_i).
+```
+Take y_0 large enough for positivity and y_0≡c mod 2MQ, the same for all z. With N divisible by 2MQ these signed differences are −1,+1 alternately modulo 2MQ, independently of epsilon. Thus y_i alternates between c and c+1 modulo 2MQ, preserving the common mod-M tape and the opposite residues modulo each q|Q. The first difference row is N−1+2epsilon, so row two is exactly 2z. At the first difference the correction bits are (i mod 2) XOR epsilon_i; the first is fixed and the remaining w are a bijective chart. All following corrections vanish because the first row is entirely odd and subsequent rows are even. The same d−1 increasing cumulative inverses delay the chart, preserving the mod-2MQ tape and making every upstream correction independent of z. Any finitely requested bank of such rows can use one Q and one translate, using the same offset packing and Dickson argument. This programs an overlapping row, not merely isolated apices in separate packets.
