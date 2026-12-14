@@ -50,3 +50,11 @@ for(const w of [8,64,128,1024,2048,16384]){
  console.log({w,q,cell:a[q],latestOddAtLeast:q+2});
 }
 ```
+
+## No fixed prime row eventually lives in a proper multiple lattice
+
+For every fixed depth j≥0 and every modulus m≥2, the actual half-gap row has arbitrarily late entries not divisible by m. It also has arbitrarily late, arbitrarily long intervals all divisible by m. For the second assertion use [Shiu's strings of congruent consecutive primes](https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/S0024610799007863) with modulus 2m. Arbitrarily long raw intervals divisible by m propagate through any fixed depth (losing j endpoints).
+
+If row j were eventually divisible by m, the consecutive entries of row j−1 would be congruent, because their absolute difference is divisible by m. This would give a constant residue tail. It has to be zero by the long divisible intervals just described. Recurse to row zero: all sufficiently late half-gaps would be divisible by m, and hence all sufficiently late primes would be in a single residue class modulo 2m, contrary to Dirichlet (there are at least two reduced classes). This proves the claim.
+
+Consequently for every fixed W one can compute the height-five even-wall blackout cutoff by searching for an index q≥W with row-two value nonzero modulo 3; the search must terminate. This gives the crossed exclusion for **every fixed trailing white width**, not only the tabulated widths. More generally, a zero-toll plateau of exact height m≥2 supported from row j at lateral coordinate at most W cannot extend to depth j+q or beyond, where q is the first nonmultiple of m in row j at or after W: its ancestral interval necessarily contains q. This bounds an integer plateau in an anchored band by a single nonmultiple, without asserting a rate in W or a bound for moving unanchored bands.
