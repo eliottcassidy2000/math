@@ -32,3 +32,27 @@ The probability of parity agreement is \((1+(-1)^k(1-2p)^A)/2=1/2+o(1)\). The di
 u^{-k}(1+u)^A(1+u^2)^B=\exp(NH(\beta)/2)M^A.
 \]
 Divide by the identity coefficient, and multiply by the ratio \(s(s^2+1)\) of the large and the subfield projective-group orders. This proves the formula. It does not cover vanishing density, finite small decks, or a phase-rigidity classification.
+
+## Addendum: every fixed extension degree, both characteristics
+
+Fix \(n\ge2\) and let \(N=s^n+1\), again with \(k/N=\beta\) in a compact part of \((0,1)\). Let
+\[
+a_d=\frac1d\sum_{e\mid d}\mu(d/e)(s^e+1)\quad(d\mid n),\qquad
+u=(\beta/(1-\beta))^{1/n},\qquad p_d=u^d/(1+u^d).
+\]
+The fraction fixed under \(s\)-power Frobenius is asymptotic, relatively and uniformly, to
+\[
+\frac{|\operatorname{PGL}_2(\mathbf F_{s^n})|}{\sqrt n\,|\operatorname{PGL}_2(\mathbf F_s)|}
+\,\exp(-(1-1/n)NH(\beta))\,
+\prod_{\substack{d\mid n\\d<n}}\left(\frac{1+u^d}{(1+u^n)^{d/n}}\right)^{a_d}
+\,\exp\!\left(-\mathbf 1_{2\mid n}\frac{(p_{n/2}-\beta)^2}{2n\beta(1-\beta)}\right),
+\]
+where the last factor is interpreted as 1 for odd \(n\). The product keeps *all* proper subfield layers; keeping just the largest one need not give relative accuracy.
+
+Indeed, in [the all-degree coset census](https://github.com/eliottcassidy2000/math/blob/53aeaf1e3e86dd351a49df7badd1a1c0f775fb3a/research/pgl2_frobenius_coset_all_extension_degrees_cycle_read_20261214.md), any nonidentity norm has at most \(O_n(s^{n/2})\) points in cycles of length at most \(n\): count fixed points of the first \(n\) powers, with the \(n\)-th power having at most two, and any proper subfield arising from the others having size at most \(s^{n/2}\). Thus evaluation at \(u\) bounds all these other twisted coefficients by a factor \(\exp(-cN)\) relative to the pure-class evaluation, using strictly decreasing \(\log(1+u^j)/j\). The ordinary identity dominates as above.
+
+In the pure class \(a_d\) is the number of \(d\)-cycles. The short-cycle contribution \(X=\sum_{d<n}d\,\operatorname{Bin}(a_d,p_d)\) sums independent binomials over proper divisors. Its fluctuations are \(o(\sqrt N)\) in probability by the bound \(O_n(\sqrt N)\) on its variance. Its residues mod \(n\) are asymptotically uniform because the independent singleton binomial has \(s+1\) trials: every nontrivial root-of-unity coefficient tends to zero exponentially in \(s\). The \(n\)-cycle contribution is \(nY\) for \(Y\sim\operatorname{Bin}(a_n,\beta)\). On the matching residue, the deviation of the required \(Y\) from its mean is
+\[
+-\frac1n\sum_{d<n}d a_d(p_d-\beta)+o(\sqrt N).
+\]
+After division by \(\sqrt N\) the sum converges uniformly to \(p_{n/2}-\beta\) for even \(n\) and to zero for odd \(n\): only the subfield of index two can contribute at that scale. Uniform Stirling and the maximum point-mass bound for \(Y\) then give the Gaussian factor shown above, with local prefactor \(1/\sqrt{2\pi n N\beta(1-\beta)}\). Taking the coefficient-to-value conversion at \(u\) produces the displayed product, and dividing by the ordinary count yields the formula.
