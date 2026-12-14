@@ -12,7 +12,12 @@ Use ordinary half-gaps as row zero; subtracting one from all of them has no effe
 
 The half-gap rows are (5,12,3,10) and (21,12,3,10). Their first rows are (7,9,7) and (9,9,7); their penultimate rows are (2,2) and (0,2); their apices are 0 and 2. The only *odd* comparison whose sign differs is the first one. After the first row, all comparisons are between integers of the same parity. At the first row the differing comparison is live in the apex: it is the leftmost term, whose Pascal coefficient is 1.
 
-There is also a mod-16 witness at starts 14563 and 30211, verified below. Five primes are minimal for this kind of witness whenever the modulus is a multiple of 8 and we require the entire penultimate row to lie in {0,2}. For three primes that row is the raw half-gap row, and its entries agree mod 4 so must agree exactly. For four primes it is the first difference row. Each of its entries agrees up to sign mod 4, and 0 and 2 are not sign-equivalent mod 4. Thus that row also agrees exactly. Two primes give only one half-gap, so a 0 versus 2 collision already fails modulo four in the half-gap coordinate.
+A five-prime witness also survives **modulo 64**:
+
+    16897483  16897553  16897589  16897591  16897627
+    30821387  30821393  30821429  30821431  30821467
+
+Only the first half-gap changes, 35→3. The first differences are (17,17,17) versus (15,17,17); the penultimate rows are (0,0) versus (2,0); the apices are 0 versus 2. The same single odd sign differs in the first comparison. The direct sieve scan through 110 million found no five-prime collision at 128 or 256 under this cap condition; that finite result is not an obstruction at those moduli. There is also a mod-16 witness at starts 14563 and 30211, verified below. Five primes are minimal for this kind of witness whenever the modulus is a multiple of 8 and we require the entire penultimate row to lie in {0,2}. For three primes that row is the raw half-gap row, and its entries agree mod 4 so must agree exactly. For four primes it is the first difference row. Each of its entries agrees up to sign mod 4, and 0 and 2 are not sign-equivalent mod 4. Thus that row also agrees exactly. Two primes give only one half-gap, so a 0 versus 2 collision already fails modulo four in the half-gap coordinate.
 
 ## One conditional family for every fixed modulus
 
@@ -35,7 +40,7 @@ Thus conditional arbitrary fixed precision is not an inference from the two fini
 
 ## Replay
 
-Two literal consecutive-prime pairs are checked by trial division and reconstruction; the formal admissibility checks cover 1,024 moduli.
+Three literal consecutive-prime pairs are checked by trial division and reconstruction; the formal admissibility checks cover 1,024 moduli.
 
 ```js
 function rows(a){const out=[a];while(a.length>1){a=a.slice(1).map((v,i)=>Math.abs(v-a[i]));out.push(a);}return out;}
@@ -44,7 +49,8 @@ function gap(s){return s.slice(1).map((v,i)=>(v-s[i])/2);}
 function census(s){const t=[];for(let i=s[0];i<=s.at(-1);i++)if(prime(i))t.push(i);if(String(t)!==String(s))throw Error("not consecutive");}
 const ex=[
  [16,[14563,14591,14593,14621,14627],[30211,30223,30241,30253,30259]],
- [32,[278353,278363,278387,278393,278413],[883121,883163,883187,883193,883213]]
+ [32,[278353,278363,278387,278393,278413],[883121,883163,883187,883193,883213]],
+ [64,[16897483,16897553,16897589,16897591,16897627],[30821387,30821393,30821429,30821431,30821467]]
 ];
 for(const [m,s,t] of ex) {
  census(s);census(t);
