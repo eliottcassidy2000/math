@@ -35,3 +35,7 @@ console.log({comparisons,strict});
 ```
 
 Observed: `{"comparisons":11260,"strict":1044}`.
+
+## Prime-subsequence corollary
+
+[Shannon's shared tie-lattice theorem](https://github.com/eliottcassidy2000/math/blob/ec370ef0da4720aa630a4e00ed324debe94c71c8/05-knowledge/results/shannon_gilbreath_rare_turn_exact_period_and_frequency_20261214.md#prime-subsequence-consequence-no-reversal-within-this-particular-family) supplies an additional conclusion. At fixed n and k all directions have the same integer Newton evaluation lattice of degree at most k+1. Therefore their prime linear forms and singular series are identical. The direction-dependent leading factor for increasing prime tuples (intervening primes allowed) is just the integer cone volume. The monotone continuation is consequently also asymptotically best on prime subsequences, and the exact first-turn product in this note gives the prime-subsequence ratio as well. This is an asymptotic volume transfer, not a claim that the sorted-tail injection itself sends primes to primes or that finite cutoffs preserve their order.
