@@ -47,3 +47,23 @@ if (!(J>2*I && bound<.555671)) throw Error("constant");
 console.log({J,I,bound});
 ```
 For a rational enclosure of the quoted decimal, one may replace all exponentials by the first 25 Taylor terms with error at most 9·2^25/25! for these arguments (all have absolute value <2). The expression and dual proof do not depend on floating-point arithmetic.
+
+## Sharper combination: keep Shannon's actual singleton and allow a small charged deficit
+
+After the first argument, [Shannon's singleton-band bound](https://github.com/eliottcassidy2000/math/blob/412bb3ce86d5dbc7d74494674c029ee968f0dfb8/research/gilbreath_universal_anchor_singleton_band_slack_bound_20261214.md) improved the original result to 0.53649. Combining the perturbation with that actual-singleton charge gives **0.535745660…**. Unlike the maximum-weight dual above, this calculation allows individual triple rows a negative slack, but charges the deficit against the once-only singleton primes.
+
+Now let u, β, e be positive and put s=exp(−2u/3), t=exp(u/3), D=(t−s)/u. Use W=w+e·1_J with J=(s,t exp(−u(β+4e))), taking β+4e<1 and 1−3e≥β. W≤1. Let h be the cubic-scale prime count, M the number of anchor rows and σ=(2m/3−M)/h. As W's support agrees with w, the incidence count in Shannon's argument guarantees at least (3σ−2s−o(1))h rows with three positive factors. For any other row the slack relative to capacity 3 is nonnegative, because there are at most two positive weights and at most one actual singleton.
+
+Consider a triple row. If there is no positive-weight singleton, its W slack is at least 1−3e≥β. If the actual positive singleton has normalized size v, the old slack is at least |log(v/t)|/u: below t its singleton credit is that far from 1; above t the clipping from even that single factor removes that much from the un-clipped triple sum. For a singleton in J, the perturbation can consume at most 4e of this slack, leaving at least β by construction of J. For a positive singleton outside J, the perturbation consumes at most 2e, since the singleton is fixed and only the other two factors can rise. Its loss relative to the β target is bounded by
+
+    d(v) = (β+2e − |log(v/t)|/u)_+.
+
+Every singleton prime can be charged at most once. Summation by the prime number theorem, even allowing every prime for this charge, bounds the total deficit below β times the triple count by (h+o(h)) ∫d(v)dv, where
+
+    ∫ d(v)dv = (2t/u)(cosh(u(β+2e))−1).
+
+On the other hand, since the row sum with its actual singleton credit is at least 2 ΣW, the total slack is at most (2D−2e|J|−3σ+o(1))h. Comparing the bounds gives
+
+    limsup σ ≤ [2D−2e|J|+2sβ +(2t/u)(cosh(u(β+2e))−1)] / [3(1+β)].
+
+Taking u=209/100, β=43/500, e=83/5000 gives 0.535745660… (and in particular <0.535746). The proof works for any allowed parameters and does not rely on numerical optimization.
