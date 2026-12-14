@@ -48,3 +48,25 @@ const runs=[0,1,2,3,4,5,6,7,9].map(r=>Math.max(-1,
  ...Array.from({length:31},(_,B)=>B).filter(B=>certify(9,9-r,30-B))));
 if(String(runs)!=='-1,-1,4,8,12,15,19,22,29')throw Error(String(runs));
 ```
+
+
+## Uniform all-marks criterion at arbitrary maximum degree
+
+Set a=2u−Q and ε=m mod 2. Dropping the first term of the min in the sufficient inequality is conservative. For every allowed w≥max(0,a), failure then requires
+```
+2|E(H)| >= w²+(r−6)w+3a−ε.
+```
+The following minimum supplied a is sufficient, independent of d and of the status of **every other parent**:
+
+| isolated link sites r | ε=0 | ε=1 |
+|---:|---:|---:|
+| 0 | 6 | 6 |
+| 1 | 5 | 5 |
+| 2 | 3 | 4 |
+| 3 | 2 | 2 |
+| 4 | 1 | 2 |
+| at least 5 | 1 | 1 |
+
+For w≥8 the displayed edge lower bound already exceeds Mantel: subtract w²/2 on the doubled scale and use each row's minimum a. The resulting quadratic is positive at w=8 and increasing thereafter. For w≤7, compare its integer ceiling on the undoubled scale with U=(0,0,1,2,4,5,7,9) using the [sharp small-support bound](https://github.com/eliottcassidy2000/math/blob/1811294843988b8036a2449735eca98154b6c1f0/research/erdos151_exact_simple_support_density_7_8_9_20261214.md); every admissible w≥a is excluded. For r≥5 the weakest linear coefficient is r=5, so it suffices to check that value. When r=0 this recovers the [independent untouched-center +4 theorem](https://github.com/eliottcassidy2000/math/blob/352b6c1fa9a0bf9cdeb6b8e66b3955387bede055/research/hadamard_erdos151_unmarked_center_quadratic_plus4_20261214.md).
+
+At n=floor(d²/2), the parameter is a=r(d−2)+ε−(d mod 2)−2−2B. Thus even if *all* nonisolated parents are touched, a shadow on approximately half the total potential free-neighbor contacts is enough, with the explicit finite correction in the table. This uses the actual shadow, not its maximum r(d−1). As before, it does not force a favorable center or settle the full conjecture.
