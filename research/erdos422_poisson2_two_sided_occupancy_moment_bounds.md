@@ -16,7 +16,7 @@ With d even this is the maximum zero mass from d moments; with d odd it is the m
 
 The endpoints lie on opposite sides of exp(−2). Each endpoint at its own order d has distance asymptotic to 2^d/(d+1)!, by the alternating exponential tail; the previous-order endpoint therefore dominates the interval width.
 
-This complements the [record-repair stopping rule](https://github.com/eliottcassidy2000/math/commit/31d33206a496129bf297ebb0cf7f4c08794467f3) and the [distinct-visit atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/hofstadter-q-downward-variation-and-permanent-holes.md): even an exact occupancy interval describes the stopped histogram, not how many first visits will happen afterward. The finite-support enumeration below uses the usual [discrete moment linear program](https://doi.org/10.1016/0166-218X(90)90068-NGet) only as context; its exhaustion is given explicitly.
+This complements the [record-repair stopping rule](https://github.com/eliottcassidy2000/math/commit/31d33206a496129bf297ebb0cf7f4c08794467f3) and the [distinct-visit atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/hofstadter-q-downward-variation-and-permanent-holes.md): even an exact occupancy interval describes the stopped histogram, not how many first visits will happen afterward. The finite-support enumeration below uses the usual [discrete moment linear program](https://www.sciencedirect.com/science/article/pii/0166218X9090068N) only as context; its exhaustion is given explicitly.
 
 ## One polynomial, two signs, and matching laws
 
