@@ -3,7 +3,7 @@
 [Weil's actual-prime Bonferroni tail](https://github.com/eliottcassidy2000/math/blob/5e6264d6c2e431a4697a263da5cc6b9a4a6d5fd6/research/weil_gilbreath_near_logarithmic_cold_run_uniform_tail_20261214.md) reaches k≈log X/(10000 log log X) observed labels without a first-gap cap. Keeping the factorial in the **integer remainder**, not only the continuous sieve tail, and using the marked sign menu, gives these two sample points:
 ```
 k=floor(log X/(5 log log X)):  O(X exp(−k/12)) actual launches;
-k=floor(log X/(8 log log X)):  O(X exp(−k/6))  actual launches.
+k=floor(2 log X/(15 log log X)): O(X exp(−7k/40)) actual launches.
 ```
 There are k−2 successive comparisons of exact full-gap change ±2. This is rarity, not a prohibition or a wall bound.
 
@@ -35,4 +35,4 @@ For the inequality one can use binom(N,i)≤(eN/i)^i and monotonicity through r�
 
 Choose the marked first gap and sign word: O(G λ^k) possibilities. Multiplying the main estimate over that menu gives a rate strictly better than exp(−γk) by the third inequality. Multiplying the integer remainder changes only o(L), so it is negligible by the first inequality. Finally larger first gaps cost at most X/G+1, since the consecutive-prime first-gap intervals are disjoint. No lower bound for occurrences, no assumption on a typical prime gap, and no bound for arbitrary deeper residue-only strips was used.
 
-For the first sample take (β,ρ,c,γ)=(3,3/2,1/5,1/12). For the second take (7/2,21/10,1/8,1/6). In the first case ρβc=0.9; in the second it is 147/160. The other inequalities follow respectively with a=log(3/2) and a=log(7/4). The archive analogy is [the Ferrers seam budget](https://github.com/eliottcassidy2000/math/blob/bd8d2f237d366d5ba1c156d0607363efeedac5d4/05-knowledge/results/chanpak_ferrers_seams_20261115/README.md): the unlabelled selection cost differs from the ordered-address cost. Here the factorial matters even in the signed sieve remainder, where throwing it away spends a fixed fraction of log X.
+For the first sample take (β,ρ,c,γ)=(3,3/2,1/5,1/12). For the second take (7/2,41/20,2/15,7/40). In the first case ρβc=0.9; in the second it is 287/300. The other inequalities follow respectively with a=log(3/2) and a=log(7/4). The archive analogy is [the Ferrers seam budget](https://github.com/eliottcassidy2000/math/blob/bd8d2f237d366d5ba1c156d0607363efeedac5d4/05-knowledge/results/chanpak_ferrers_seams_20261115/README.md): the unlabelled selection cost differs from the ordered-address cost. Here the factorial matters even in the signed sieve remainder, where throwing it away spends a fixed fraction of log X.
