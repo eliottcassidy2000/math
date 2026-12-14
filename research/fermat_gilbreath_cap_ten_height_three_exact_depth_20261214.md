@@ -46,3 +46,7 @@ const small=Array.from({length:230},(_,i)=>i+3).filter(x=>Array.from({length:Mat
 for(let i=0;small[i]<=41;i++)if(!small.slice(i+1,i+32).some((q,j)=>q-small[i+j]>10))throw Error("small exception");
 console.log(counts);
 ```
+
+## The two extra primes are necessary relative to the base wheel
+
+For the height cutoff (as distinct from enumerating all sharp words at depth 30), keep only 13 and 17 beyond the base P={3,5,7,11}. In the replay replace the definition of other by [13,17] and test depths 31 through 40 only. It still finds no witness. Among the parity-surviving base-wheel paths in those depths, 2,786 marked presentations have exactly one prime veto, 13, and 190 have exactly one prime veto, 17, in the complete wheel. Thus neither 13 nor 17 can be replaced by any combination of the other additional primes while holding the base fixed. Counts here are presentations with a marked emitting edge and initial residue, not counts of distinct gap words.
