@@ -29,3 +29,7 @@ For the size claim, in a 2-core component with cycle rank r_i≥1, Σ(deg−2)=2
 - [Periodic complement terminal selector](https://github.com/eliottcassidy2000/math/blob/d4cc622a8ffbb79ca033ab3244da9fca3c805733/05-knowledge/results/overnight_rank_return_20261029/terminal_selector.py) distinguishes terminal names from a new global marking. Here paths may be suppressed structurally only while keeping both signed terminal labels and their total ledger.
 
 This concerns optimization in the marked resizing model. It does not settle the unrestricted Erdős #600 gap.
+
+## Articulation seams cost one sign, not an extra exponential factor
+
+For the fixed-minor bound, b can be replaced by the maximum order of one biconnected block of the simple skeleton, treating bridges as two-vertex blocks. Apply the separator decomposition separately to each block, and connect bags containing the shared articulation along the block-incidence forest. This keeps the maximum bag size, since an articulation is just one ternary boundary variable and does not force simultaneous enumeration of whole adjacent blocks. The same global total register joins all factors. In particular cacti and chains of arbitrarily many bounded-size cyclic cores have a polynomial-time optimizer even if their total cycle rank tends to infinity. Parallel path factors remain distinct numerical tables and do not change the block width.
