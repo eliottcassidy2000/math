@@ -32,11 +32,27 @@ function board(p,t) {
    seen.add(orb[u]);
   }
  if(seen.size!==r)throw Error("missing");
- let fibRank=null;
+
+ let ellipticPoints=3;
+ const cubes=new Int32Array(q);
+ for(let u=0;u<q;u++) cubes[pow(u,3)]++;
+ for(let y=0;y<q;y++)ellipticPoints+=cubes[y]*cubes[add(1,mul(p-1,y))];
+ if(ellipticPoints!==9*xs.length)throw Error("elliptic point identity");
+ let fibRank=null,goldenTriples=null;
  if(n===2&&t[0]===1&&t[1]===1){
   let a=0,b=1,j=0; do{[a,b]=[b,(a+b)%p];j++;}while(a&&j<=q);
   fibRank=j;
+  if(j===p+1 && j%3===0 && p!==2){
+   const covered=new Set(), scalars=reps.filter(u=>u<p);let used=0;
+   for(let k=0;k<j;k+=3)for(let s of scalars){
+    const A=mul(s,pow(p,k)), B=mul(s,pow(p,k+1)), C=mul(s,pow(p,k+2));
+    if(add(A,B)!==C)throw Error("golden relation");
+    for(let u of [A,B,C]){if(covered.has(orb[u]))throw Error("golden overlap");covered.add(orb[u]);}
+    used++;
+   }
+   if(covered.size!==r)throw Error("golden rail incomplete");goldenTriples=used;
+  }
  }
- return {p,n,h,r,transversals:xs.length,seed:x,triples:r/3,fibRank};
+ return {p,n,h,r,transversals:xs.length,seed:x,triples:r/3,fibRank,goldenTriples,ellipticPoints};
 }
 for(const [p,t] of cases)console.log(JSON.stringify(board(p,t)));
