@@ -47,3 +47,23 @@ function all9(){
  return r[0];
 } 
 console.log(JSON.stringify({out,all9:all9()}));
+
+function chartTest(F){
+ const {p,n,q,V,add,mul,pow}=F, inf=q;
+ const det=(a,b)=>a===inf?(b===inf?0:1):b===inf?p-1:add(a,mul(p-1,b));
+ const sub=(a,b)=>add(a,mul(p-1,b));
+ const key=x=>{const y=sub(1,x),a=pow(x,q-2),b=pow(y,q-2);return Math.min(x,y,a,b,sub(1,a),sub(1,b));};
+ let checked=0;
+ for(let e=1;e<=n;e++)if(n%e===0){
+  const seen=new Set(), cycles=[], a=p**e;
+  for(const x of V)if(!seen.has(x)){let c=[],y=x;do{c.push(y);seen.add(y);y=y===inf?inf:pow(y,a);}while(y!==x);if(c.length<=4)cycles.push(c);}
+  const keys=new Set();
+  function take(i,w){
+    if(w.length===4){const [A,B,C,D]=w;const u=mul(mul(det(D,B),det(C,A)),pow(mul(det(D,A),det(C,B)),q-2));keys.add(key(u));return;}
+    for(let j=i;j<cycles.length;j++)if(w.length+cycles[j].length<=4)take(j+1,[...w,...cycles[j]]);
+  }
+  take(0,[]);if(keys.size!==formula(a,n/e))throw Error(JSON.stringify({q,e,keys:[...keys]}));checked++;
+ }
+ return checked;
+}
+console.log({stableChartChecks:[field(2,[1,1]),field(2,[1,1,0]),field(2,[1,1,0,0]),field(3,[2,0]),field(3,[1,1,0]),field(5,[3,0])].map(chartTest).reduce((a,b)=>a+b,0)});
