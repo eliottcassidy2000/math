@@ -77,3 +77,17 @@ for(let C=0;C<77;C++)if(C%7===0||[3,5,6].includes(C%7)){
 }
 if(n!==24||tests!==20904)throw Error(JSON.stringify({n,tests}));
 ```
+
+## Prime-19 fallback: 70 further center classes
+
+The [sharper zero-fiber expansion theorem](https://github.com/eliottcassidy2000/math/blob/f8056499e05a6997f7a1cc67fe250b26c2fd4ccb/research/square_sum_palette_prime11_indispensable_and_prime19_fallback.md) gives \(\rho=13/6\) on \(H\) when \(C\) is a nonsquare modulo 11, and \(\alpha=6/19\) is attained when \(19\mid C\). In the nonsquare-7 proof, the middle bound \(1+\alpha-a+(2-\rho)r\) is now at most \(1+\alpha-a\), which is even stronger than the \(a/2\) discount required for equality at \((2+2\alpha)/7\). The zero-7 calculation still gives \(\alpha\), since \(1+(6-\rho)\alpha=7\alpha\). The square-7 case gives the already proved \(8/19\) before peeling.
+
+Thus, under the same conditions at 24 and 5, but with a nonsquare center modulo 11 and a zero center modulo 19, all three 7-types are again exact:
+
+| Center type modulo 7 | Density before peeling | All-moduli density | Center classes modulo 175560 |
+|---|---:|---:|---:|
+| Nonzero square | 8/19 | 1327/1710 | 30 |
+| Nonsquare | 50/133 | 9277/11970 | 30 |
+| Zero | 6/19 | 147/190 | 10 |
+
+For the new attainments replace the 11-palette by the six roots of \(5,16,17\) modulo 19. For the nonsquare-7 and zero-7 types this gives 50 and 42 roots, respectively, modulo \(7\cdot19=133\). A direct check of all \(3\cdot50^2+42^2=9264\) ordered residue pairs verifies these two constructions.
