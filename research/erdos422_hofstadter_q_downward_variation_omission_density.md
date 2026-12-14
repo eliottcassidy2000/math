@@ -40,21 +40,22 @@ A globally defined positive Q is unbounded: if bounded, all parent addresses ten
 
 ## Finite replay
 
-The proof is symbolic. The following checks the finite inequality and local five-unit cap on the actual legal prefix through 3,000,000, not global legality or the hypothesis on ρ. In fact the observed ratio is large: at the end of this prefix, R=24,958,613,001 and M=1,538,994, so R/M≈16,217.5. The raw-variation criterion is a sufficient structural test, not an empirical estimate suggesting a small ρ for the original sequence.
+The proof is symbolic. The following checks the finite inequality and local five-unit cap on the actual legal prefix through 3,000,000, not global legality or the hypothesis on ρ. In fact the observed ratio is large: at the end of this prefix, R=24,958,613,001 and M=1,538,994, so R/M≈16,217.5. The raw-variation criterion is a sufficient structural test, not an empirical estimate suggesting a small ρ for the original sequence. The distinct-value ledger at the same horizon has 1,428 first visits that set a record, 1,296,973 first visits below an existing record, and 240,593 still-unvisited values. These three counts add to the running maximum.
 
 ```js
 const N=3000000,Q=new Int32Array(N+1),seen=new Uint8Array(N+1);
-Q[1]=Q[2]=1; seen[1]=1; let M=1,S=1,R=0,G=0,u=0,umax=0;
+Q[1]=Q[2]=1; seen[1]=1; let M=1,S=1,R=0,G=0,u=0,umax=0,A=1,B=0;
 for(let n=3;n<=N;n++){
  const a=n-Q[n-1],b=n-Q[n-2];
  if(Math.min(a,b)<1||Math.max(a,b)>=n)throw Error("legality "+n);
- Q[n]=Q[a]+Q[b];M=Math.max(M,Q[n]);if(!seen[Q[n]]){seen[Q[n]]=1;S++;}
+ Q[n]=Q[a]+Q[b];if(!seen[Q[n]]){if(Q[n]>M)A++;else B++;seen[Q[n]]=1;S++;}M=Math.max(M,Q[n]);
  if(n===3)continue;
  const d=Q[n]-Q[n-1];
  if(d<0){G++;R-=d;}
  if(d===0||d===1){u+=d;umax=Math.max(umax,u);}else u=0;
  if(u>5||7*(M-S)+6*R+12*G+7<M)throw Error("bound "+n);
 }
+if(A!==1428||B!==1296973||M-A-B!==240593)throw Error("record versus repair");
 if(R!==24958613001||M!==1538994||G!==1499623)throw Error("variation calibration");
 if(Array.from(Q.slice(3,10), (v,i)=>v-Q[i+2]).join("")!=="1101101")throw Error("five-unit witness");
 ```
