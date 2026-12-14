@@ -1,0 +1,19 @@
+# Every polynomial-length half-gap shift has an unbounded number of defects
+
+Let b_i be the actual prime half-gap parities starting at prime 3. For every fixed A>1, the number of indices i≤floor(P^A) with b_i≠b_(i+P) tends to infinity as P→∞. This is unconditional. It differs from a Hamming bound on the prime signs: gaps of agreement between the defects permit fresh de-drifting separately, so we never charge one half-gap error as just one sign error. No uniform rate in P is asserted.
+
+## A periodic prime-sign block cannot span two fixed distinct powers
+
+Let c_i=χ₄(p_i), S(n)=sum_(i≤n)c_i and β the supremum of real parts of zeros of L(s,χ₄). Write Q=2P. Fix 1<α<γ. For all sufficiently large P, the sign tape cannot be Q-periodic on all ranks in [L,U]=[ceil(P^α),floor(P^γ)].
+
+Suppose it were periodic. Choose U'≤U with U'−L a multiple of Q and U'≥U−Q. Write m=(S(U')−S(L))/(U'−L). **Both endpoints are aligned by construction**, so there is no O(Q) endpoint term in this estimate of the mean. By the prime number theorem m=o(1). Also for β<1 and η small with β+η<1, the usual truncated-formula estimate gives m=O(U^(β+η−1)); hence |m| L=O(L^(β+η)). If β=1 use |m|≤1 for the same last bound.
+
+The centered rank sum S(n)−mn is periodic between L and U', hence is O(L^(β+η)) there by checking only the first Q terms of that interval, where n≈L. For the weighted race, the earlier portion up to p_L costs O(L^(β+2η)): use the standard bound for θχ(p_L) and the preceding bound on |m|L. Partial summation for the remaining primes retains this cost up to logarithms. Therefore on any fixed logarithmic window with both exponent endpoints strictly inside (α,γ), the β-normalized weighted race saves a fixed positive power of P after taking η small enough.
+
+Now apply [the compact spectral filter](https://github.com/eliottcassidy2000/math/blob/170169272f3a012b04ff6f5be20c6cb1aeaf0b86/research/gilbreath_unconditional_power_mismatch_spectral_filter_20261214.md) or [the independent Gaussian version](https://github.com/eliottcassidy2000/math/blob/f9fca12cac1bc2f8fff5ce18f7e8f3e9326a8a8f/research/gilbreath_unconditional_anchored_prime_mismatch_gaussian_centering_20261214.md). Those filters require the power saving on their window and m=o(1), not a period extending back to prime 3. The fixed near-edge spectral marker (or the square term when β=1/2) contradicts the saving. This proves the block exclusion, allowing an unknown starting phase.
+
+## Return to half-gap defects
+
+Suppose there were at most J defects along infinitely many shifts P, for some fixed J. Choose J+1 disjoint index intervals with exponent endpoints strictly between 1 and A, each bounded by two distinct fixed powers of P. One interval contains no half-gap shift defect. Inside it the ratios c_(i+P)/c_i do not change, because two successive ratios differ precisely at a half-gap shift defect. Since each ratio is ±1, applying it twice gives c_(i+2P)=c_i throughout an interval shortened by O(P) at the endpoints. A slightly smaller fixed-power interval is still available. This contradicts the block exclusion (there are only finitely many intervals to test). Thus every fixed J is eventually exceeded.
+
+This strengthens exact mismatch on the **gap** tape, without mistaking a changed parity bit for a bounded sign error. It supplies no rate that could yet be inserted into a growing-depth mod-three plateau argument for 6→2. For comparison, [Hadamard's Hamming margin](https://github.com/eliottcassidy2000/math/blob/6a6ac5a6252b1df68c085d39a23807e1f2e4f7b8/research/gilbreath_prime_sign_hamming_distance_from_periodic_templates_20261214.md) gives a polynomial count on the sign tape, and [the no-template white-suffix theorem](https://github.com/eliottcassidy2000/math/blob/8560861b2e6f62570d20cbee39c8306045e9b005/research/gilbreath_no_short_dyadic_wall_templates_after_small_prefix_20261214.md) uses exact agreement to derive a later periodic block.
