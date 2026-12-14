@@ -1,0 +1,28 @@
+# Finite-horizon hidden-state lower bound for the Gilbreath clock
+
+Start from [Hadamard's exact hidden-clock formula](https://github.com/eliottcassidy2000/math/commit/b41e23e5f524e286ca9b9f4b5fcbec93c56c6ec8) and [the reciprocal handoff rank check](https://github.com/eliottcassidy2000/abstract-structures/blob/b37edfc3eee31fe21dfff03eea35f83e0f0cca0c), which distinguishes a visible trace from linear probes of its missing mark. Here the old qualitative obstruction to finite states sharpens to a linear lower bound in observed horizon.
+
+For the iid cap-two tape, assume the odd mass is 1/2 and write u=1−2q, where q is the conditional mass of height 2 among even inputs. Take rational u in (−1,1) excluding 0 (the same conclusion holds for transcendental u in this interval). Put S=2^R, P=2S. **Any time-homogeneous hidden Markov model agreeing exactly with every prefix law up to length 5S−1 needs at least 2S states.** The observed parity sequence is still iid fair. This is an exact finite probability comparison, not an approximation lower bound, and no HMM assumption is made about prime gaps.
+
+## Every primitive dyadic mode is present
+
+Let f_s(n) be the conditional chance of height 2 at time n+s after n initial zeros. For a dyadic lag s, write n=l or n=l+s modulo 2s with 0≤l<s. Hadamard's formula gives
+```
+ f_s(l+s)−f_s(l) = B_s (u−1) u^(2^popcount(l)),
+ B_s = (1−p)^(s+1)/2,  p=1/2.
+```
+Indeed the mask count at l has the extra top bit and the count at l+s does not. For a primitive (2s)-th root ζ, a Fourier coefficient of f_s is therefore a nonzero scalar times
+```
+ A_s(ζ) = ∑_(l=0)^(s−1) u^(2^popcount(l)) ζ^l.
+```
+For nonzero rational u, this polynomial in ζ has rational coefficients and degree <s. The cyclotomic polynomial z^s+1 has degree s and cannot divide A_s. For transcendental u, view A_s(ζ) instead as a nonzero polynomial in u over the algebraic numbers: its degree-one coefficient is 1, contributed only by l=0. Thus *all* primitive modes, not just one mode proving least period, are present. More generally the exceptional u are contained in a countable set of algebraic roots, explicitly given by these polynomials; no assertion of failure at those values is made.
+
+## A finite observable rank witness
+
+Form a matrix with 0≤i<P indexing rows and (j,s) indexing columns, where 0≤j<P and s=1,2,4,…,S. Its entry is the probability of the event
+```
+ the first i+j outputs are zero, and output i+j+s equals 2.
+```
+These events only use prefixes of length at most 2P−2+S+1=5S−1. If a=P(X=0), the entry is a^(i+j) f_s(i+j). Strip the nonzero row and column factors a^i and a^j. For each s a circulant up to column reversal remains, with the shifted copies of f_s repeated on the P-grid. Its column span contains precisely the Fourier axes corresponding to nonzero modes. Summing the spans over s supplies all primitive modes of orders 2,4,…,P, and the constant axis (each f_s has positive mean). The rank is exactly P. In an HMM with state dimension d, write Q for the zero-symbol matrix, M for the total transition and R for the height-two matrix: the raw entry factors into row π Q^i and column Q^j M^s R 1. Thus d≥P from the finite law alone. The same proof, using the odd-event read, applies when the odd bias 1−2p is rational nonzero or transcendental and the zero mass is positive.
+
+For a finite spot check at u=1/2, all 511 primitive evaluations through s=256 are nonzero even after reducing modulo 65,537; the proof does not depend on this reduction. Matching the parity projection alone still needs only one state. Matching the exact integer-lift probabilities is what incurs the rank cost.
