@@ -1,4 +1,4 @@
-# Fresh-sheet invariance and the first fractional mixed-prime collision
+# Fresh-sheet invariance and the first fractional collision for every pair
 
 This extends Euler’s [overpartition bijection](https://github.com/eliottcassidy2000/math/blob/9c38a4531f38e025335ef02cdaf79b1b3edd2518/research/mixed_prime_collision_overpartition_bijection_20261214.md) and [11/2 footprint](https://github.com/eliottcassidy2000/math/blob/f07538b63faec38e54f40511f120c5f139d06a14/research/mixed_prime_first_fractional_overpartition_defect_20261214.md). In each bank normalize the minimum actual padded degree by that bank’s H=2^(t−1)∏p, and count oriented signed discrepancies. The same statements hold up to global sign. We use the [bounded-core prefix norm](https://github.com/eliottcassidy2000/math/blob/2a81371237324e1d6fa82df80b324b6c36b2b44f/research/mixed_prime_collision_finite_quotient_third_threshold_20261214.md).
 
@@ -14,7 +14,7 @@ The r-direction alone costs r+sum|A₀|/2^k, because its outgoing prefixes are A
 
 **Complete universal census through six.** The only relevant primes are 2,3,5. Remove 5 by the theorem through degree six. With both 2 and 3 present, Euler’s exact census now applies, whether or not 5 was in the bank: the single fractional type up to sign first appears at 11/2, with the same 2-by-3-direction footprint extended by all other binary factors. Without both, Euler’s one-direction theorem gives precisely the overpartition numbers through six and no fractional degree. A bank whose only small sheet is 5 is already covered directly by the one-direction theorem.
 
-## Exact other first fractures, for separated sheet primes
+## Exact first fracture for every pair of sheet primes
 
 For any two distinct sheet primes p<q, the following footprint, with rows indexed by p-exponent and columns by q-exponent, has minimum normalized cost p+q+1/2:
 
@@ -24,13 +24,13 @@ For any two distinct sheet primes p<q, the following footprint, with rows indexe
 
 It satisfies line sums and high-level divisibilities. The row totals of the sitewise-maximum norm are 2q+2, 2p+2q and 2p, with normalization divisor four. Additional sheets larger than the claimed cost are just alternating factors.
 
-**If q>2p+1, this is the first fractional cost, and the displayed footprint is unique up to global sign.** Work with budget K=p+q+1/2<3q/2. A b≥2 block cannot have a high q-slice, and hence can only contribute an integral normalized degree by stripping its binary q-axis and using the one-direction law. The same is true in b=1 if the q-axis is binary. If it is not, its only high q-slice is at exponent two. Its normalized absolute mass in array units is at most 2K<3q because it must be cancelled by the other slices. It therefore has exactly two sites, of magnitude q; neither can be at high p-exponent. Orient so this column is (q,−q,0,…) and denote it by A₂.
+**For every p<q, this is the first fractional cost, and the displayed footprint is unique up to global sign.** Work with budget K=p+q+1/2<2q. A b≥2 block cannot have a high q-slice, and hence can only contribute an integral normalized degree by stripping its binary q-axis and using the one-direction law. The same is true in b=1 if the q-axis is binary. If it is not, its only high q-slice is at exponent two. Its absolute mass in array units is at most 2K<4q because it must be cancelled by the other slices. The positive mass in this column is a positive multiple of q, and the column has sum zero. Thus the positive and negative masses are exactly q each: there are exactly two sites, each of magnitude q. Neither can be at high p-exponent. This use of integer signed mass, rather than the number of nonzero sites, removes any prime-separation hypothesis. Orient so this column is (q,−q,0,…) and denote it by A₂.
 
 Write A₀ for the first q-column. The q-direction alone costs q+sum|A₀|/2. If A₀ is supported at p-exponents 0,1 then all columns are there, and the whole trade again has integral cost. Otherwise A₀ has a high entry divisible by p, so its positive mass sum is an integer ≥p. Thus any fractional b=1 block costs at least p+q+1/2: in a two-axis array its degree is a half-integer (raw mass plus common padding divided by the normalization, or use |a|+|z|≡w mod 2 at every site). No other block fits alongside it at that first cost.
 
 At equality the positive mass of A₀ is exactly p, so A₀ is supported at exponents 0,1,2, say (x,y,z), |z|=p, with x+y=−z and x,y of the same weak sign. A₁=−A₀−A₂. The q-direction budget is p+q. In column zero, the only added p-padding is at exponent one and contributes |x|/2 to the normalized norm. In column one, the only possible added p-padding is again at exponent one, with normalized cost max(x,0)/2; column two adds none. For example, in column one the competing p and q prefix sums of absolute values at the middle site are q+x+p and q+|y|, respectively. The exact excess is (|x|+max(x,0))/2. This is 1/2 only for x=−1. Then z=p and y=1−p, giving the displayed array. Reversing the two original cycle inputs is the only remaining orientation freedom.
 
-The separation hypothesis is used in the two-site rigidity bound, not in the explicit construction. For unseparated pairs other than the known (2,3) case, the construction supplies an upper bound, not a uniqueness assertion.
+At (p,q)=(2,3) this reproduces the first 11/2 defect by a direct proof, without the exhaustive census (the enumerated integer counts through six are separate).
 
 ## Three sourced transfer tests
 
