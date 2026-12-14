@@ -191,3 +191,71 @@ return calc(Q);
 })();
 if(two.checked!==319465||JSON.stringify(two.success)!=="[[121,376,378,90,94]]")throw Error("two-swap sweep");
 ```
+
+## The next neighborhood: two other protected 53s, but no 52
+
+From the 53-lane witness, every two-out/one-in move retaining the original 35 still fails to reach 52. If either 90 or 94 is removed, the resulting set uses at most two addresses outside the 54-lane scaffold and is already excluded above. Otherwise the two removals must be among the 16 remaining old added lanes. Of their 120 pairs, 64 are ruled out by an old-loss parity case of weight at most 28: three extra bits can repair at most six payments. The remaining 56 pairs and 456 possible new outside addresses give 25,536 candidates. Exact three-bit bucket convolution rejects all of them. For an erasure of a new lane, its syndrome coordinate is unconstrained; for an erasure of an old lane, all three new bits are fixed and the old missing bit is freely completed. This covers the non-meet-closed neighborhood, not all 52-lane layouts.
+
+There are exactly two successful single exchanges of a remaining old added lane for a new outside lane, at the same total size 53: **236→126** and **362→314**. Keeping 90 and 94 fixed, those are the only such exchanges. Exchanging 90 or 94 would move within the earlier two-outside-lane class, where the 53-lane pattern was unique. These extra layouts do not change the 51–53 global bracket.
+
+For replay append this function to the prime/lane definitions above; the three-bit bounded-cost DP only retains syndromes with cost at most four above the old bucket minimum, because larger allowed costs are already accounted for by the three-pair bound.
+```js
+function nextNeighborhood(oneSwap){
+
+const Q=[8,9,10,40,41,42,56,57,58,72,73,74,76,78,104,105,106,108,120,121,122,168,170,184,185,186,187,232,236,248,249,250,251,252,253,254,255,296,297,312,313,360,361,362,376,378,504,505,506,507,508,509,510,511],n=Q.length,referenceDrop=[121,376,378],newPair=[90,94],mutable=Q.filter(x=>!initQ.includes(x)&&!referenceDrop.includes(x));
+const bit=Q.map((v,i)=>1n<<BigInt(i)),dep=Q.map((v,i)=>Q.slice(0,i).reduce((m,w,j)=>(v&w)===w?m|bit[j]:m,0n));
+function inv(b){let x=0n;for(let i=0;i<n;i++)if((+(!!(b&bit[i]))^(pc(x&dep[i])&1)))x|=bit[i];return x;}
+const full=inv(Q.reduce((m,v,i)=>lane[v]?m|bit[i]:m,0n)),col=new Map(Q.map((x,i)=>[x,inv(bit[i])]));
+function family(drop){let F=[full];for(const x of drop)F=F.concat(F.map(v=>v^col.get(x)));return F;}
+const bucket=Array.from({length:512},(_,y)=>Q.findIndex(r=>(y&r)===y));
+const XOR=Array.from({length:256},()=>new Uint8Array(256));
+for(let a=0;a<256;a++)for(let b=0;b<256;b++){
+ let x=0;for(let i=0;i<8;i++)if(a>>i&1)for(let j=0;j<8;j++)if(b>>j&1)x|=1<<(i^j);XOR[a][b]=x;
+}
+function tagTable(x){
+ const D=Q.map(()=>{const A=Array(16).fill(Infinity);A[0]=0;return A;});
+ for(let y=0;y<512;y++){
+  const q=4*+((y&x)===y)+2*+((y&94)===y)+ +((y&90)===y),c=D[bucket[y]],old=c.slice();
+  for(let j=0;j<16;j++)c[j^(8+q)]=Math.min(c[j^(8+q)],old[j]+1);
+ }
+ return D.map(c=>[0,1].map(p=>Array.from({length:3},(_,j)=>{let z=0;for(let v=0;v<8;v++)if(c[8*p+v]<=p+2*j)z|=1<<v;return z;})));
+}
+const tags=new Map(),stat={settings:0,rejectedBase:0,tested:0,success:[],bestCase:null};
+function encode(S){return {w:pc(S),par:Q.map((v,i)=>+(!!(S&bit[i])))};}
+function fails(S,table,allow){
+ if(S.w>=35)return false;
+ const limit=Math.floor((34-S.w)/2);
+ if(limit>=3)return true;
+ let A=1,B=1,C=1;
+ for(let i=0;i<n;i++){
+   const [a,b,c]=table[i][S.par[i]];
+   if(limit===2)C=XOR[C][a]|XOR[B][b]|XOR[A][c];
+   if(limit>=1)B=XOR[B][a]|XOR[A][b];
+   A=XOR[A][a];
+   if((limit===0?A:limit===1?B:C)===255)return true;
+ }
+ return (((limit===0?A:limit===1?B:C)&allow)!==0);
+}
+for(let i=0;i<mutable.length;i++)for(let j=oneSwap?i:i+1;j<(oneSwap?i+1:mutable.length);j++){
+ const drop=referenceDrop.concat(oneSwap?[mutable[i]]:[mutable[i],mutable[j]]),R=family(drop),old=Q.filter(x=>!drop.includes(x));
+ const tests=[...new Set(old.flatMap(e=>R.map(x=>x^col.get(e))))].map(encode).filter(x=>x.w<35).sort((a,b)=>a.w-b.w);
+ if(tests.some(x=>x.w<29)){stat.rejectedBase++;continue;}
+ stat.settings++;
+ const top=R.map(encode).filter(x=>x.w<35).sort((a,b)=>a.w-b.w);
+ for(let x=0;x<512;x++)if(!Q.includes(x)&&!newPair.includes(x)){
+   if(!tags.has(x))tags.set(x,tagTable(x));
+   const T=tags.get(x), key=lane[90]+2*lane[94]+4*lane[x], full=1<<key;
+   const e=Array.from({length:3},(_,i)=>full|(1<<(key^(1<<i))));
+   stat.tested++;
+   if(tests.some(v=>fails(v,T,full)))continue;
+   if(top.some(v=>e.some(a=>fails(v,T,a))))continue;
+   stat.success.push([drop,x]);
+ }
+}
+return stat;
+}
+const at52=nextNeighborhood(false),at53=nextNeighborhood(true);
+if(at52.tested!==25536||at52.success.length!==0||
+ at53.tested!==5928||JSON.stringify(at53.success)!=='[[[121,376,378,236],126],[[121,376,378,362],314]]')
+ throw Error("next neighborhood");
+```
