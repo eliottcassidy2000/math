@@ -37,3 +37,15 @@ Iterate and use the fixed-book upper bound a_b(n)→0 from the triangle removal 
 (1/2) a_b(m) ≤ ∑_(j≥1) g(m_j)/m_j².
 ```
 If g(n)≤n^(2−ε) for all sufficiently large n, the right side is O_(b,ε)(m^(−ε)), since cε/2>1. This contradicts F_b(m)≥F₁(m)=m^(2−o(1)), the Ruzsa–Szemerédi/Behrend lower bound used in the dyadic result. The key is to let the scale continue growing while the local two-clone defect becomes summable. The argument does not locate a large gap within a fixed interval of all starting sizes.
+
+## Behrend-scale strengthening
+
+If F₁(m)/m²≥exp(−B√log m) for a fixed Behrend constant B and all sufficiently large m, then for **every A>B**, and every fixed b, arbitrarily large n have
+```
+g(n) > n² exp(−A√log n).
+```
+Use the same argument with p_j=(J+j)^(−2/3) instead. The squared losses still sum to an arbitrarily small quantity as J grows. The lower bound on log(m_j/m) is c(j^(1/3)) for j≥J up to adjustment of the fixed constant (or use c[(J+j)^(1/3)−J^(1/3)] for all j), by summing log(1+p_i)≥p_i/2. The ceiling rounding loss remains summable. If all gaps were at most the displayed threshold, the tail inequality would give
+```
+a_b(m) ≪_{A,b,η} exp(−A(1−η)√log m)
+```
+for every 0<η<1. Indeed √(L+S)≥(1−η)√L+√(2η−η²)√S by Cauchy–Schwarz, and the residual weights in j are summable because S grows at least as a constant times j^(1/3) up to a fixed offset. Choose η with A(1−η)>B, a contradiction. In particular the limsup lower bound has the same square-root-log scale as the known lower bound for F₁ itself, rather than merely giving a separate statement for every fixed power ε.
