@@ -23,7 +23,7 @@ Reflect the word and path together if needed so the first deletion is left. Befo
 $$
  a_n=\Delta^n f_0,\qquad a_k=\Delta^k f_{l_k+d_{k+1}}\quad(0\le k<n).
 $$
-For any integer $z$ put $B_j(z)=[u^j](1+u)^z$ modulo two, using the formal power series for negative $z$. Then on **all** indices
+For any integer $z$ put $B_j(z)=[u^j]\,(1+u)^z$ modulo two, using the formal power series for negative $z$. Then on **all** indices
 $$
  f_i=\bigoplus_{j=0}^{n}a_j B_j(v_j-i).
 $$
@@ -112,4 +112,4 @@ The exact correction is local. A turn at even active height changes nothing. A t
 $$
  \text{total payment}+Z\ \ge\ C.
 $$
-In particular any wall violation of height at least two in the largest certified range would need $Z\ge8194-g_s$. Zero-sibling turns are genuinely independent of the board's resolving power. The alternating binary example has one at every turn. The remaining target is an arithmetic bound on these turns relative to the source gap, or a way of charging them to nearby positive losses. Neither a logarithmic integer toll on every path nor $x\ge3t$ follows here.
+In particular any wall violation of height at least two in the largest certified range would need $Z\ge8194-g_s$. The alternating binary example has one such event at every turn. The [Nim weights and actual four-cone comparison](NIM-TURN-MISMATCH.md) quantify how many mismatch bands a single step can serve. The remaining target is an arithmetic bound on unpaid turns relative to the source gap, or a way of charging them to nearby positive losses. Neither a logarithmic integer toll on every path nor $x\ge3t$ follows here.
