@@ -24,6 +24,18 @@ For each start charge the edited total Σy plus (1/L) times the original block's
 
 Now take L=floor(q/(1+C+M)) for large q and add q. The result is admissible and proves the stated error. Alternatively fix L and optimize over integer cyclic words in the explicit finite coordinate box, giving upper and lower brackets for α_r separated by (1+C+M)/L. For {0,1,3}, [the exact inverse-norm certificate](https://github.com/eliottcassidy2000/math/commit/a54750b3463dc5cfd3f0fdef915edd6d65ecd79c) supplies a rational K bound. The proof requires invertibility of the whole motif on the circle; control of only the neutral-mode quotient does not imply control of Σ|x_i| in the argument as written.
 
+## Joint schedules: a common-mode test suffices
+
+The same rate holds for several motifs sharing a schedule, provided their smallest-weight polynomials have **no common** zero on the unit circle. Individual polynomials may have many circle zeros. This separates the approximate-gap question from the [shared exact saturation theorem](https://github.com/eliottcassidy2000/math/commit/990212d46027b51ce30cef87ffe11b1b543702).
+
+Let h be the smallest motif size. Define α_r using just the signed r-cover constraints for motifs of size h. For their convolution symbols B_j, on the unit circle Σ_j B_j(z)B_j(z^−1) is strictly positive. Its reciprocal is analytic in some annulus. The Laurent functions
+```
+G_j(z)=B_j(z^−1)/Σ_l B_l(z)B_l(z^−1)
+```
+satisfy Σ G_j B_j=1 and have summable coefficients. For the common signed cover, x−r/h=Σ G_j*(B_j*x−r/h·B_j(1)); the terms in parentheses are the nonnegative slacks B_j*x−r. So mean |x| is bounded as above with K=Σ||G_j||₁. Patch using the maximum span of the active motifs; the seam edit handles them all at once. This again gives a period-L signed cover and a uniform lower cutoff −CL on its coordinates.
+
+For a discarded motif of size h'>h, after adding q the same constructed schedule covers it at least h'(q−CL). Choose L a sufficiently small fixed multiple of q, so for every discarded motif this is at least qh+r for large q. The lower bound was already forced by the smallest motifs. Thus **all** shared constraints have the same signed-limit and O(1/q) law, with the limit determined only by the smallest motifs. For example, {0,1} and {0,2} each have a unit-circle zero, but they have no common one, so qualify jointly. This section does not apply when the active family has a common neutral mode.
+
 **Seam replay (Node.js).** On 184,800 periodic signed-cover blocks of the motif {0,1,3}, checks that the patched word is admissible. The uniform bound is the averaging argument above, not extrapolated from this census.
 
 ```js
