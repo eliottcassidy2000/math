@@ -18,6 +18,18 @@ The large distances at lags 14 and 9 are respectively 136722 and 136758. For eac
 
 With one nonconstant omission, every nonzero slot cuts both parity components at lag 14, so the opposite deficit is 80. With no nonconstant omission it is 79. The [small cut capacity computation](https://github.com/eliottcassidy2000/math/blob/40612e3fb7461e18737447a2c1740c432e003cee/research/fermat_mixed_ceiling_small_rail_158_213_20261214.md) has 2,084,381 retained opposite-rectangle cuts and at most 99,548 per new slot. Summing the opposite demands gives small-slot lower bounds 158, 160 and 162 for zero, one and two nonconstant omissions respectively.
 
+## Global budget across zero, one, or two nonconstant omissions
+
+The same two weighted ledgers proving 169 at demand 81 can be reused unchanged at demands 79 and 80. In the published small-bank replay, parameterize `certify(W, limited, total, target)`, replace `81*105` by `target*105`, and replace `M=147` by `M=total-21`. Do not change either weight vector or the split at six versus seven additions from the orbit of raw slot 2. The exact residual demand after paying the maximal allowed charge is:
+
+| Opposite demand | Ruled-out total small slots | Deficit, ≤6 orbit additions | Deficit, ≥7 orbit additions |
+|---:|---:|---:|---:|
+| 79 | 163 | 89426766 | 91577015 |
+| 80 | 165 | 97431082 | 98874969 |
+| 81 | 168 | 435376 | 1172940 |
+
+The number of nonconstant large deletions can only be 0, 1, or 2. Treat slot 0 as removed, since it is constant. Adding the retained large bank sizes 274176, 274175 and 274174 to the respective small-prime lower bounds 164, 166 and 169 gives branch totals **274340**, **274341** and **274343**. Thus the global minimum is at least **274340**, regardless of how many large slots are kept. The 209 small-slot witness with two nonconstant large omissions gives **274383** total, equal to the [independent 207-slot small bank with no nonconstant large omissions](https://github.com/eliottcassidy2000/abstract-structures/blob/1f8fd83fe0e94c31ee4ec6b45c67f6584ee52032/abstract-concepts/fermat-phase-quotient/mixed-ceiling-global-budget-and-omission-types.md). The global fixed-bank bracket is **274340–274383**.
+
 ## Exact replay
 
 Enumerate the first raw cut up to rotation, then test each nonzero second slot for disjointness on lag 28. Normalize unordered pairs by rotating both cut slots. The bit board at local phase j tests whether ((2+2^{19}4^j k)^2-2) is a square mod 274177, including zero. The claim concerns the exact finite bank, not a primality conjecture.
