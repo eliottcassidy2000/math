@@ -1,0 +1,17 @@
+# The late-bank clipped dual is valid at every arity, with no remainder
+
+[The cubic constant](https://github.com/eliottcassidy2000/math/blob/9769ec272a53f96701b60414a831608c72db806f/research/gilbreath_late_anchor_exact_cubic_constant_complete_mixability_20261214.md) originally discarded bins of arity four or greater in estimating the dual. [The fixed-arity mixability result](https://github.com/eliottcassidy2000/math/blob/fb4d697076e2f78ae874745f54e453036e2e34a4/research/ramanujan_gilbreath_late_anchor_exact_cubic_constant_mixability.md) makes it useful to identify their exact cost in the mixed model: the same clipped dual is an exact finite lower bound with no discarded rows. Moreover an optimum close to that dual cannot use many four-factor bins at the natural quarter-power scale.
+
+Write x=P^(1/3), s=e^(−2a), t=e^a as in the cubic theorem, and weight each eligible prime q by w(q)=(clip(log(q/x),−2a,a)+2a)/(6a). For P> s^(−12) (about 2.91×10^7), any anchor below P can carry **at most three positive-weight primes**: four would exceed (s x)^4>P. Ignore every zero-weight factor when testing the weight. With zero to two positive factors the sum is at most one; with three, their product is <P and their unclipped normalized logs have negative sum. None is clipped from below, so high clipping preserves the inequality. The total weight of every anchor is at most one, regardless of how many zero-weight factors it contains. For any eligible finite factor set S this gives the honest finite constraint
+```
+minimum number of pre-P anchors ≥ ceil( Σ_(q∈S) w(q) ).
+```
+Here repeated factors can be removed because the all-factor bank only needs coverage. The argument needs no distribution assumption or lower cutoff on eligible primes.
+
+A bank's excess E above the unrounded weight sum is precisely its total nonnegative row slack after assigning each factor once, even if some rows become empty. A row containing four factors each in [cP^(1/4),CP^(1/4)] for fixed c,C>0 has **slack one** for sufficiently large P. Those four are all below s x, and their product ≥c^4P prevents any further positive-weight factor q>s x from fitting in the same row. Thus if a partition contains M such quarter-scale four-factor rows its cost is at least ceil(Σw+M). For a cover with repetitions the statement applies to rows assigned all four factors, not simply rows displaying them. This explains why the sharp isolated four-factor count does not automatically yield a saving in the mixed optimum.
+
+There is a separate uniform arity-four diagnostic. If a row with at least four assigned factors has three positive-weight factors, its slack is at least log(2)/(6a), since the additional factor costs at least log(2) in the unnormalized log capacity. If it carries at most one positive-weight factor its slack is at least 1/2. If it carries two and both are high, the row may be tight, but two additional assigned factors have product <x/t², so at least one is below P^(1/6)/t. More generally if a four-plus row has two positive factors not both high and slack ≤η, each has weight ≥1/2−η (as neither can exceed 1/2); hence each is ≥t e^(−6aη)x and one of the two additional factors is below e^(6aη)P^(1/6)/t. Since assigned factors are disjoint, for any fixed 0<η<min(1/2,log(2)/(6a)), the number of four-plus rows is at most
+```
+E/η + π(e^(6aη)P^(1/6)/t).
+```
+There is no analogous bound here for a model requiring incidence-word separation, and no statement about which marks the actual prime fold selects.
