@@ -4,6 +4,25 @@ The [sign-quotient band theorem](https://github.com/eliottcassidy2000/math/blob/
 
 Assume p is an odd prime with odd doubling order (p−1)/2, and s=v_p(2^((p−1)/2)−1)>=2. Write m_k=p^min(k−1,s−1) for the number of sign vertices at level k, and W=sum_{k=1}^t m_k. There is a packing in the sign quotient leaving at most 2 min(t,s−1) vertices, except when p=2 mod 3 and s is odd, when the bound is 4 min(t,s−1). A sign-quotient triple lifts to a pair of orbit triples. Thus the fraction that can be packed symmetrically tends to one down any such fixed tower. The lost number of orbit triples relative to the unrestricted counting upper bound is at most floor(4(s−1)/3) in the first case and floor(8(s−1)/3) in the second. The conclusion is conditional on the displayed delay and index existing at the given prime; no assertion about how often a larger delay occurs.
 
+## Exact restricted optimum: allow same-level triples and only the maximum cross-gap
+
+The unrestricted signed optimum at every delay was independently obtained by [Hadamard's adjacent-tag construction](https://github.com/eliottcassidy2000/abstract-structures/commit/1f94d7f944b84604cb02783316282ef68fac1b26). The rectangle instead answers a different question: **with shorter cross-gaps forbidden**, the precise optimum is
+```
+2 sum_(j=1)^(min(s−1,t)) floor( (sum_(k<=t, k=j mod (s−1)) m_k)/3 ),
+```
+where the inner sum is over positive levels k=j,j+(s−1),…. The upper bound is immediate since no allowed edge connects distinct chains. The schedule above matches this upper bound in the two small corner cases. Here is the repair that makes it exact also in the 2-by-2 case.
+
+Since Q and p are both 2 mod 3, instead leave a 5-by-5 corner. Tile all but the last five rows vertically, followed by all but the final five columns horizontally. In coordinates (i,j) counted from zero within the final 5-by-5 corner, the following eight bars leave exactly (2,2):
+```
+rows 0,1: columns 0..2 in each;
+columns 3,4: rows 0..2 in each;
+columns 0,1: rows 2..4 in each;
+rows 3,4: columns 2..4 in each.
+```
+Both extents are at least 23 in this branch. If more reserves are needed, untile one vertical triple in the center column above this corner. All four reserves are then in one column; the gap-s−1 absorber pairs them arbitrarily. As c=p^(s−1)=1 mod 3 in this branch, the unmodified modulo-three schedule uses either one or four reserves, so top leftovers are exactly the chain weight mod 3.
+
+For example, when p=1 mod 3 all m_k=1 mod 3. If t=(s−1)(3n+2), every chain ends with two unused sign vertices, exactly 2(s−1) in all. That loss is intrinsic to forbidding shorter gaps, even though adjacent absorbers can reach the full global counting bound. The 5-by-5 corner separates the geometry of residue rails from the arithmetic of their final remainders.
+
 ## A rectangle of phase digits
 
 At level k the sign quotient is represented by 1+pu with u modulo p^min(k−1,s−1). Indeed, signed powers of 2 supply exactly one element above each nonzero mod-p residue in the stable modulus p^s, and reduction transports the sign class. At any one level, an arithmetic progression of three phases gives a Schur triple: the two endpoints sum to twice the middle. For a stable level put Q=p^(s−2) and write u=a+Qb on a Q-column by p-row rectangle. Horizontal and vertical consecutive triples both work.
