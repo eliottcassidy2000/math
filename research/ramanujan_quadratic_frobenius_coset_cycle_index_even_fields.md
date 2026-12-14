@@ -25,3 +25,19 @@ For four points, normalize three to ∞,0,1, so projective classes are the S₃ 
 ((Q−2)²−4ε)/12.
 ```
 For Q=2 and 4 the number is zero; for Q=8 it is three, and it is positive for every Q≥8. Triple transitivity makes size four the first possible move. In particular the F₁₆ absence at sizes four and five is a small-field phenomenon, not the generic behavior of quadratic Frobenius. The argument compares projective classes and marked coset reads, not canonical arithmetic Frobenius frames.
+
+## Odd Q: same class weights, parity-sensitive cycle lengths
+
+The four families and all **fractions** above remain valid for odd Q; only the cycle lengths change in two cases. Put p=char K. The unipotent row is now
+```
+1, p^(Q/p), (2p)^((Q²−Q)/(2p)).
+```
+For split semisimple d even replace its shape by 1,1,(2d)^((Q²−1)/(2d)); for swapped d even use 2,(2d)^((Q²−1)/(2d)). All odd torus orders retain their previous shapes. The identity case is unchanged.
+
+The only possible semisimple square nonsplit even over K would be an involution, by the same eigenvalue-ratio argument. But det(gφ)^2, meaning the determinant of a representative of its square, lies in F_Q^× up to a square, and F_Q^× consists of squares in K. A nonsplit involution over K has trace zero and nonsquare determinant, since −1 is a square in K. So it is excluded. Torus roots and class fractions are as before. For d=2 there is one class for the ratio −1 but the centralizer doubles (both torus and eigenpoint swap), exactly canceling the apparent factor of two in Euler φ(2)/2. Off the eigenpoints, squaring now forces every even-d cycle to have length 2d. In the unipotent case the square is a nonzero translation, so s has order 2p; its p-th power is a quadratic semilinear involution fixing Q+1 points, one of them infinity. This gives the stated p-cycles. Direct enumeration of all 720 and 15,600 transformations for Q=3 and 5, respectively, reproduced these shapes and weights.
+
+For odd Q let r be the number of roots of x²−x+1 in K, and r₀ the number in F_Q. Explicitly r=1 in characteristic 3 and 2 otherwise; r₀=1 in characteristic 3, 2 if Q≡1 mod 3, and 0 otherwise. The four-point exchanged-pair formula becomes
+```
+(Q²−4Q+3+2(r−r₀))/12.
+```
+The ordinary cross-ratio average has numerator Q²+1+2r, since each involution now has one fixed parameter. The twisted numerator is 4Q−2+2r₀ by the trace-one and order-three tests. Thus Q=3 has no moved four-point class, Q=5 has exactly one, and all larger odd Q have a move first at size four. This complements the [independent even-field coset derivation](https://github.com/eliottcassidy2000/math/blob/2ba6d94d72545e1d4222637582a27f5e9e432984/research/pgl2_quadratic_frobenius_coset_exact_even_field_cycle_index_20261214.md).
