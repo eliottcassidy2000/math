@@ -23,3 +23,24 @@ Take two distinct q,q' in P_a. Normalized by E², the CRT joint probability is b
 There are (3/4)M−O(M/log log M) admissible roots with assigned leaves, counting the discarded bottom M/L. Gap values are at most 2Q, so the leaves have height O(MQ+Q²)=o(M²) and the ports have height at most M²−2. Take M=4r/3+O(r/log log r), with the implied positive correction chosen large enough, then discard excess whole arms. This proves the claimed rate while keeping the graph induced. Neither the free choice of the center nor all-order square-sum Hamiltonicity is addressed.
 
 **Finite alternative.** The [fixed menu at cutoff M/17 on math/main](https://github.com/eliottcassidy2000/math/blob/3c8273d8d962a48ed0448f7273088c88572b94c0/research/square_sum_subdivided_star_prime_only_seven_bands_4815_20261214.md) instead uses constant gaps at most 97, exact CRT counting and no prime-distribution input. It gives a weaker coefficient, but handles the opposite regime where the gaps must remain explicitly bounded.
+
+## Keep the negative pair factors: a sharper rate
+
+The stronger error in H(r) is
+```
+O(r² / ((log log r)² log log log r)).
+```
+Use the same physical sieve with z=floor(log log M) but take L=z³ instead of z. Neither the bound on the Bonferroni support nor its error estimates change, since log(2LQ)=(1+o(1))log Q. The improvement uses an exact cancellation in the gap-pair average.
+
+At a prime ℓ in (z,Z], two gaps forbidding distinct classes have normalized joint factor
+```
+a_ℓ = ℓ(ℓ−2)/(ℓ−1)² .
+```
+If q≡q' mod ℓ the normalized factor instead is ℓ/(ℓ−1), so the exact pair factor over all primes equals A times the divisor sum Σ_{d|q−q'} b(d), with A=∏ a_ℓ, b(d)=∏_{ℓ|d}1/(ℓ−2) for squarefree d supported in (z,Z]. This is for distinct gaps; the diagonal is still handled separately. For d≤(log Q)^6 use Siegel–Walfisz on Wd: for each fixed q, the number of q' in the same class mod d, including q itself for an upper bound, is at most (1+O((log Q)^−3))n/φ(d), uniformly. Indeed Wd is at most a fixed power of log Q and q>d. For larger d up to √Q, Brun–Titchmarsh gives O(n/φ(d)). The sum of b(d)/φ(d) for d>(log Q)^6 is O((log Q)^−3) via b(d)/φ(d)≪d^(−3/2), which follows by multiplying the prime-power factors (each prime exponent of d is one). For d>√Q, the sum of b(d) over divisors of each fixed nonzero q−q' is O(Q^(−1/4)) via the ordinary divisor bound and b(d)≪_ε d^(−1+ε). These estimates are absolute and uniform.
+
+Thus the normalized off-diagonal second moment is at most
+```
+A ∏_{z<ℓ≤Z} (1 + 1/((ℓ−2)(ℓ−1))) + O((log Q)^−3)
+  = ∏_{z<ℓ≤Z} (1 + 1/(ℓ−1)³) + O((log Q)^−3).
+```
+The identity is multiplication at each prime. The earlier O(1/z) bound dropped all negative distinct-class factors; retaining them cancels the quadratic term. The prime-cube tail is O(1/(z² log z)) by the usual upper bound π(x)≪x/log x and dyadic summation. The diagonal 1/(nE) and the physical Bonferroni errors are smaller than this. Accordingly the physical failure proportion is O(1/(z² log z)), uniformly in the pre-sieved class. The missing bottom interval M/L=M/z³ costs less. Inverting the resulting arm count (3/4)M−O(M/(z² log z)) gives the sharper error displayed above, using the same center and the same sharp lower coefficient.
