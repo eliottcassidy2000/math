@@ -70,3 +70,24 @@ This combines the proper-divisibility condition above with the [exact one-period
 Set u=3 when M≡2 mod 3, and u=1 otherwise. Then 1≤u<M and gcd(u,M)=1. Replace the last right entry K+1 by K+u, take x=(2d+1)K−u and y=x+M. The first split gives u and M−u. The next common driver 2K−u gives 2K−2u and 2K−M, both positive, the second a multiple of M and the first a nonmultiple of **every odd prime divisor** of M. This works even on the single period width; the post-split separation is below M.
 
 For admissibility, using the second prime as offset zero, the small-prime classes lie in {0, 2u, 2u−2M} for the high packet and {0,2u} for the low one. For p>3 the class count is ≤3; for p=2 there is just one class; at p=3, either u=3 or M≡0,1, so there are at most two. At each prime dividing 2M the two lists agree modulo that prime power and one can choose the same root-avoiding second-prime residue. Larger primes (past d+3) are handled by the number of prescribed positions. The CRT exclusion and the conditional Dickson step are as before. The integer formulas and mod-3 test were checked on 12,672 depth/modulus pairs. The arbitrary-depth consecutive-prime realization still uses Dickson.
+
+## Depth-nine witness with a nonzero multiple
+
+The following actual pair keeps all seven initial comparison rows and has exact common right drivers (1,1,0,0,1,0,6,5,1). The two left seeds are 18 and 12. The comparison at depth eight gives 4 and 2 (opposite units mod 3). The ninth gives **3 and 1**, both positive. Prime labels match mod 6, as opposed to the depth-eight fixture's stronger label agreement mod 24. This complements the depth-eleven zero-vs-positive fixture, without claiming a maximum depth.
+
+```js
+const X=[506291,506327,506329,506333,506339,506347,506351,506357,506381,506393,506417],Y=[16369853,16369877,16369879,16369883,16369889,16369897,16369901,16369907,16369931,16369943,16369967];
+const isPrime=n=>{if(n<2)return false;for(let q=2;q*q<=n;q++)if(n%q===0)return false;return true;};
+for(const p of [X,Y]){const q=[];for(let n=p[0];n<=p.at(-1);n++)if(isPrime(n))q.push(n);if(q.join()!==p.join())throw Error("not consecutive");}
+const gaps=p=>p.slice(1).map((v,i)=>(v-p[i])/2);
+const D=a=>a.slice(1).map((v,i)=>Math.abs(v-a[i]));
+let a=gaps(X),b=gaps(Y);
+if(!X.every((v,i)=>(v-Y[i])%6===0)||a.slice(1).join()!==b.slice(1).join())throw Error("input");
+for(let r=0;r<9;r++){
+ if(r<7&&(!(a[0]>a[1]&&b[0]>b[1])||!a.every((v,i)=>(v-b[i])%3===0)))throw Error("prefix");
+ if(r===7&&!(a[0]>a[1]&&b[0]<b[1]))throw Error("split");
+ if(r===8&&!(a[0]===4&&b[0]===2&&a[1]===1))throw Error("reflection");
+ a=D(a);b=D(b);
+}
+if(a[0]!==3||b[0]!==1)throw Error("apex");
+```
