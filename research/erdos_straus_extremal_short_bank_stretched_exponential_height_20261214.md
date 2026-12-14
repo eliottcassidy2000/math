@@ -17,3 +17,11 @@ For a fixed 0<b<1/2 put B=X^b. For each q≤B use the interval form of Brun–Ti
 The equality follows by partial summation of Σ_{q≤t} log q/(q−1)=log t+O(1); the positive reciprocal logarithm is of order 1/log X and its total variation is also O(1/log X). Powers a≥2 with q^a≤√X cost only O(X/log X), since Σ_q log q Σ_{a≥2} 1/φ(q^a) converges. Larger powers cost O_m(B√X log X)=o(X), as before. The rest of the lcm argument is unchanged.
 
 Thus for any fixed doubled fraction f∈(0,1], every b<1−exp(−f/2) works for p≥exp(c_{m,b,f}K^b) when at least f of the final-half prime-index rows double. In particular the exponent can be any number below **1−exp(−1/2)=0.393469…** for exact saturation, or below **1−exp(−1/4)=0.221199…** with the same order K/log K deficit dichotomy.
+
+## Averaging the marked first powers raises the exponent to one half
+
+Use the [Bombieri–Vinogradov theorem, recalled in Baier–Zhao](https://www.impan.pl/shop/en/publication/transaction/download/product/82297#page=1) on ℓ in (X/2,X]. For fixed b<1/2 and B=X^b, the summed error in the first-power count, weighted by log q, is O_A(X/log^A X) for any fixed A: first take the max progression error per modulus, then absorb the factor log X by increasing the theorem's saving. The asymptotic main term is
+`(li(X)−li(X/2)) Σ_{q≤B,q∤m} log q/(q−1) = (b/2+o(1))X`.
+The earlier estimates for powers a≥2 still cost o(X). Thus any fixed f>b suffices for log p≫K^b whenever an f fraction of marked rows double. In particular **for each fixed b<1/2, below exp(c_{m,b}K^b) the deficit is ≫_{m,b} K/log K**: choose a fixed f strictly between b and 1, and apply the two alternatives.
+
+One can also use the theorem's logarithmic margin at one half: choose a fixed B_0 large enough for the stated error and put B=√X/(log X)^B_0. Then the same estimates apply, the first-power price is (1/4+o(1))X, and the large exponent levels cost O(X log^(1−B_0) X)=o(X). Take f=3/4. It follows that below **exp(c_m √K/(log K)^B_0)** there is still a deficit of order K/log K. This is an averaged progression argument in the *prime indices of the short rows*, not a distribution assertion about the ambient prime p.
