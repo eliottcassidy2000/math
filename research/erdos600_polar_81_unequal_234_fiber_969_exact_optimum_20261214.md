@@ -58,13 +58,34 @@ const V=[...Array.from({length:6},(_,i)=>[0,i]),...Array.from({length:6},(_,i)=>
 const masks=V.map((v,i)=>V.reduce((m,w,j)=>m|(i!==j&&link(v,w)?1<<j:0),0));const L=V.map(([a,i,j])=>{const v=Array(7).fill(a===1?-1:0);v[0]=[0,2,1][a];if(a===0)v[i+1]=1;if(a===1)v[i+1]=0;if(a===2){v[i+1]=-1;v[j+1]=-1;}return v;});const R=[1,-1,-1,-1,0,0,0];const refl=L.map(x=>{const k=x[0]-x.slice(1,4).reduce((s,t,i)=>s+t*R[i+1],0);const y=x.map((u,i)=>u+k*R[i]);return L.findIndex(z=>z.join()==y.join());});const G0=Array.from({length:5},(_,i)=>V.map(([a,j,k])=>{const p=x=>x===i?i+1:x===i+1?i:x;return V.findIndex(([b,u,v])=>a===b&&(a!==2?u===p(j):u===Math.min(p(j),p(k))&&v===Math.max(p(j),p(k))));}));const G=[...G0,refl];for(const p of G){if(new Set(p).size!==27||p.includes(-1))throw Error("perm");for(let i=0;i<27;i++)for(let j=0;j<i;j++)if((masks[i]>>j&1)!==(masks[p[i]]>>p[j]&1))throw Error("aut");}
 const prep=(p,i,n)=>{const a=new Int32Array(1<<n);for(let s=1;s<a.length;s++){const b=s&-s; a[s]=a[s^b]|1<<p[i+31-Math.clz32(b)];}return a;};const T=G.map(p=>[prep(p,0,13),prep(p,13,14)]);const seen=new Uint8Array(1<<24),Q=new Int32Array(60000);const has=s=>seen[s>>>3]>>(s&7)&1, put=s=>seen[s>>>3]|=1<<(s&7);function orbit(s){Q[0]=s;let m=1;put(s);for(let i=0;i<m;i++)for(const [a,b] of T){const x=a[Q[i]&8191]|b[Q[i]>>>13];if(!has(x)){put(x);if(m===Q.length)throw Error("limit");Q[m++]=x;}}return m;}
 const all=(1<<27)-1, page=[];for(let i=0;i<27;i++)for(let j=i+1;j<27;j++)if(masks[i]>>j&1)for(let k=j+1;k<27;k++)if((masks[i]&masks[j])>>k&1)page.push((1<<i)|(1<<j)|(1<<k));const pc=x=>{x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24;};
-let best=969,bA=0,bB=0;const rows=[];for(let a=0;a<=8;a++){let nOrb=0,mOrb=0,leaf=0,exp=0,local=0;function evalA(A){nOrb++;mOrb=Math.max(mOrb,orbit(A));let ea=0;const X=[],AS=[];for(let i=0;i<27;i++){if(A>>i&1)ea+=pc(masks[i]&A);else{X.push(i);AS.push(pc(masks[i]&A));}}ea/=2;const base=1080-20*a+2*ea;
-function rec(i,k,B,eb,ab){if(!k){leaf++;const en=135-20*a+ea+eb+ab,BN=10*a-2*eb-ab;const ub=base+2*eb-Math.max(0,en-(BN>>1));if(ub<best)return;const N=all^(A|B);let pen=0;for(const p of page){const t=pc(p&N);if(t===3)pen+=3;else if(t===2&&(p&A))pen++;}exp++; const score=base+2*eb-pen;local=Math.max(local,score);if(score>best){best=score;bA=A;bB=B;}return;}for(let j=i;j<=X.length-k;j++)rec(j+1,k-1,B|1<<X[j],eb+pc(masks[X[j]]&B),ab+AS[j]);}
+const hits=[];let best=969,bA=0,bB=0;const rows=[];for(let a=0;a<=8;a++){let nOrb=0,mOrb=0,leaf=0,exp=0,local=0;function evalA(A){nOrb++;mOrb=Math.max(mOrb,orbit(A));let ea=0;const X=[],AS=[];for(let i=0;i<27;i++){if(A>>i&1)ea+=pc(masks[i]&A);else{X.push(i);AS.push(pc(masks[i]&A));}}ea/=2;const base=1080-20*a+2*ea;
+function rec(i,k,B,eb,ab){if(!k){leaf++;const en=135-20*a+ea+eb+ab,BN=10*a-2*eb-ab;const ub=base+2*eb-Math.max(0,en-(BN>>1));if(ub<best)return;const N=all^(A|B);let pen=0;for(const p of page){const t=pc(p&N);if(t===3)pen+=3;else if(t===2&&(p&A))pen++;}exp++; const score=base+2*eb-pen;local=Math.max(local,score);if(score===969)hits.push([A,B]);if(score>best){best=score;bA=A;bB=B;}return;}for(let j=i;j<=X.length-k;j++)rec(j+1,k-1,B|1<<X[j],eb+pc(masks[X[j]]&B),ab+AS[j]);}
 rec(0,a,0,0,0);}
-if(a===0)evalA(0);else for(let x=(1<<a)-1;x<=all;){if(!has(x))evalA(x);const c=x&-x,r=x+c;x=r|(((r^x)>>>2)/c|0);}rows.push([a,nOrb,mOrb,leaf,exp,local,best]);report(rows.at(-1));}return {rows,best,bA,bB,G};
+if(a===0)evalA(0);else for(let x=(1<<a)-1;x<=all;){if(!has(x))evalA(x);const c=x&-x,r=x+c;x=r|(((r^x)>>>2)/c|0);}rows.push([a,nOrb,mOrb,leaf,exp,local,best]);report(rows.at(-1));}return {rows,best,bA,bB,G,hits};
 };
 const result=certify(console.log);
 if(result.best!==969 || result.rows[8][1]!==135)throw Error("certificate mismatch");
 ```
 
 Archive transfers: the [continuation map's marked comparison discipline](https://github.com/eliottcassidy2000/math/blob/cb0bce5556561d0ee35af2615ba93dd8c8f4e979/05-knowledge/results/research_continuation_map_20261208.md) keeps a conclusion on the carrier where it is certified; [the \(p^2qr\) aliquot ledger](https://github.com/eliottcassidy2000/math/blob/cb0bce5556561d0ee35af2615ba93dd8c8f4e979/05-knowledge/results/aliquot_220_820_log_zeta_four_layers_20261209.md) suggests stripping the first two additive layers before evaluating the joint correction; the [Petersen cardinality dictionaries](https://github.com/eliottcassidy2000/math/blob/cb0bce5556561d0ee35af2615ba93dd8c8f4e979/05-knowledge/results/cardinality_bridges_20261018m.md) distinguish a real labeling map from a matching count. Here the maps are actual line reflections, the correction is a page penalty, and only that penalty needs full triangle data after the norm bounds.
+
+### Rigidity of the size assignment
+
+The optimum is unique up to automorphisms of this old host **as a fiber-size assignment**. The verifier yields just two attaining \(B\)'s after taking one representative for \(A\). Both are in the same orbit under the six displayed permutations. The orbit has **12,960 labeled assignments**, with seven fibers of each extreme size and thirteen size-three fibers. This does not assert uniqueness of each local page mask used at those sizes. Append this check in the same scope as the preceding \(\texttt{result}\):
+
+```js
+function permute(m,p){
+ let y=0;
+ for(;m;){const bit=m&-m;m^=bit;y|=1<<p[31-Math.clz32(bit)];}
+ return y;
+}
+const O=new Set(), Q=[result.hits[0]];
+const key=(a,b)=>a+":"+b;
+O.add(key(...Q[0]));
+for(let i=0;i<Q.length;i++)for(const p of result.G){
+ const [a,b]=Q[i],x=permute(a,p),y=permute(b,p),K=key(x,y);
+ if(!O.has(K)){O.add(K);Q.push([x,y]);}
+}
+if(result.hits.length!==2 || O.size!==12960 ||
+   result.hits.some(t=>!O.has(key(...t)))) throw Error("assignment rigidity");
+```
