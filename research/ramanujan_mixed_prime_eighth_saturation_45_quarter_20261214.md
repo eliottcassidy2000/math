@@ -44,3 +44,30 @@ A checkerboard of coefficient k≥0 at any block b>1 coprime to 210 has exact no
 Adding 11 gives all integers ≥28. The gap 27 is genuine for this integer filling scheme: the permitted positive summands through 27 are 11,13,17,19,23, all odd, none equal to 27, and a sum of at least three is ≥33. For any eighth-grid target, choose its unique listed phase representative. The required difference is an integer. If that integer were ≤27, the target could not exceed 145/8+27=45⅛. Thus every eighth-grid target ≥45¼ is attainable. This cutoff is exact for the specified representatives and checkerboard fill rule and may not be sharp for the unrestricted spectrum.
 
 The construction asks for residue representatives in one active carrier, then combines them with a disjoint integer semigroup; it is not a claim that two fractional trades can be added in the same block without changing the norm. The method applies to other banks whenever a compact menu of residue representatives is available. No bound for unrestricted Erdős #600 follows.
+
+## Sharper concurrent cutoff: 171/8, entirely in block 1
+
+Other constructions give all eighth-grid points from [172/8 with a reserved filler](https://github.com/eliottcassidy2000/math/blob/47cb7466e1cd089067fa97c96adc54bc776c831d/research/mixed_prime_2357_saturation_from_43_over_2_20261214.md) or [directly in block 1](https://github.com/eliottcassidy2000/math/blob/0a8f40dfb54b53278e5ae30c73e40c2909323327/research/mixed_prime_one_block_weighted_star_dyadic_saturation_20261214.md). One new mixed shift plugs the immediately preceding point. Use the footprint
+```
+-6B - T₂B - T₅B - T₇B + T₂T₃B.
+```
+Its normalized cost is 342/16=171/8. The alternate `−6B−T₂B−T₃B−T₅B−T₇B−T₂²B` gives the same cost by a genuinely different footprint. Both pass all line-sum and level divisibilities termwise. To check the first numerator directly, use mask j to shift B along the coordinates whose bits in j are one:
+```js
+const coeff = [[0,-6],[1,-2],[4,-5],[8,-7],[3,6]];
+function A(x) {
+ return coeff.reduce((sum,[mask,c])=>{
+   const y=x.map((a,j)=>a-((mask>>j)&1));
+   return sum+(y.every(a=>a===0||a===1)?c*(-1)**y.reduce((s,a)=>s+a,0):0);
+ },0);
+}
+let raw=0;
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++)for(let l=0;l<3;l++){
+ const x=[i,j,k,l], v=A(x);
+ raw+=Math.max(...x.map((a,d)=>{
+   let p=0; for(let b=0;b<a;b++){const y=x.slice();y[d]=b;p+=A(y);}
+   return Math.abs(p)+Math.abs(p+v);
+ }));
+}
+if(raw!==342)throw Error(raw);
+```
+Thus combining the certificates gives a cutoff of 171/8. This does not exclude 170/8 or any earlier eighth-grid point.
