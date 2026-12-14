@@ -25,3 +25,28 @@ An odd residue modulo M chooses one out of M/2 consecutive coordinates on the ma
 For η>0, fix finitely many offset j's. Every remaining prime eventually exceeds all their nonzero differences, so the probability that a selected r of them all survive is ∏_(B<p≤z)(1−r/p) = (d*)^r(1+o(1)), since Σ_(p>B)p^−2=o(1). Factorial joint probabilities determine the finite family of independent Bernoulli bits in the limit. Let the finite window grow; expected likelihood mass from its tails is the Gaussian tail (equivalently use uniform mark tails as above). This gives the Bernoulli-thinned wrapped law.
 
 If d*→0, the spacing tends to zero and the relevant offset window has length comparable to 1/d*, which tends to infinity. Exactly the [truncated CRT mixed-moment argument](https://github.com/eliottcassidy2000/math/commit/adadc4df0ebc58e5ce671fb999f94e8dc5a9004c) applies, with only remaining primes in each product. Its large-prime collision bound is unchanged, and discarding primes below B only shrinks the small-wheel period and the normalized truncated bound. This gives homogeneous Poisson points of rate λ and the same likelihood normalization. Letting η→0 in the displayed thinned-lattice law similarly uses ordinary Bernoulli rare-event convergence.
+
+## The partial mark changes the small-modulus decay from exponential to square root
+
+For fixed 0<η<1, let a decrease *after taking the limiting profile*. The likelihood's conditional mean given U is G_a(U)=a Σ_j φ(a(j+U)); Poisson summation gives G_a−1 uniformly O(exp(−2π²/a²)). The conditional variance of its centered part is (a²(1−η)/η)Σ_j φ(a(j+U))², asymptotic uniformly in U to a(1−η)/(2√π η). By the Lindeberg theorem the centered part divided by its standard deviation tends to standard normal: each summand is O(a), versus a total standard deviation of order √a. Uniform second moments justify mean absolute convergence. Thus partial-mark TV is asymptotic to √(a(1−η)/η)/(2π^(3/4)). The fully marked η=1 case instead has TV asymptotic to (2/π)exp(−2π²/a²), by integrating the first nonconstant Fourier harmonic. These are asymptotics of the limiting profile, not uniform error estimates for endpoint ranks.
+
+## Finite CRT replay
+
+Node.js; 960 exact triple-survival CRT checks on finite odd wheels with and without initial primes. This verifies the finite counting identity, not the analytic endpoint limit.
+
+```js
+"use strict";
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a;}
+let checks=0;
+for(const P of [[3,5,7],[5,7,11],[7,11,13],[3,5,7,11]])for(const M of [8,16,32]){
+ const Q=P.reduce((x,y)=>x*y,1);
+ for(let lo=-3;lo<=0;lo++)for(let j=lo+1;j<=lo+5;j++)for(let k=j+1;k<=j+4;k++){
+  const I=[lo,j,k];
+  let actual=0;
+  for(let a=0;a<Q;a++)if(I.every(v=>gcd(Math.abs(a+M*v),Q)===1))actual++;
+  const expected=P.reduce((x,p)=>x*(p-new Set(I.map(v=>((v%p)+p)%p)).size),1);
+  if(actual!==expected)throw Error([P,M,I,actual,expected]);checks++;
+ }
+}
+console.log(checks);
+```
