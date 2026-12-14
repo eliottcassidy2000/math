@@ -37,3 +37,29 @@ No prime gap theorem is needed for this inequality; parity at the anchor and act
 For a pointwise spacing, the [Baker–Harman–Pintz theorem](https://doi.org/10.1112/plms/83.3.532) gives g_n≪p_n^0.525; in a dyadic rank band it forces consecutive exceptional times to be at least (1−0.525−o(1))log₂N apart. Under a Cramér-scale gap cap this would sharpen pointwise to log₂N−O(loglog N), and the certificate's H would require only O(loglog p_n) bits. These are conditional improvements on the size of a supplied residue observer. They are not a proof of Cramér-scale gaps, uniform parity/divisibility runs, or unit height at any insufficiently specified index.
 
 The useful distinction from the [fixed-precision skipped-prime countermodel](https://github.com/eliottcassidy2000/math/blob/275d26871d3d27200aefab6ab1228c07d3db4a0d/research/gilbreath_infinite_anchored_countermodel_fixed_lower_chart_20261214.md) is that the preceding prefix is literally consecutive and retained at each observation, not replaced with a separate synthetic history.
+
+## Replay through depth 8,192
+
+The exceptional times in this range are exactly 1 and 3 (right-edge masses 3 and 9). At the other 8,190 depths a three-residue certificate exists at the chosen prior-gap precision. Each mass inequality is also checked against the exact consecutive-prime triangle. The theoretical density bound does not rely on this finite frequency.
+
+```js
+const N=8192,S=new Uint8Array(100000),P=[];
+for(let p=2;P.length<N+2;p++)if(!S[p]){P.push(p);if(p*p<S.length)for(let q=p*p;q<S.length;q+=p)S[q]=1;}
+let old=[1],A=[],sum=1,G=1,cert=0;
+for(let n=1;n<=N;n++){
+ const gap=P[n+1]-P[n],D=[gap],H=2**Math.ceil(Math.log2(2*G+1));let at=-1;
+ for(let t=0;t<n;t++){const z=D[t]-old[t];if(z<0)at=t;D.push(Math.abs(z));}
+ const M=D.reduce((a,b)=>a+b,0);
+ if(2*M<sum+gap+D.at(-1))throw Error("mass");
+ if((gap>=sum)!==(at<0))throw Error("affine");
+ if(at<0){if(M<2*n+1)throw Error("exception mass");if(A.length){const [j,W]=A.at(-1);if(gap*2**(n-j-1)<W)throw Error("spacing");}A.push([n,M]);}
+ else{
+  const out=D[at+1];
+  if(!(0<out&&2*out<H&&D.at(-1)<=G))throw Error("certificate");
+  cert++;
+ }
+ old=D;sum=M;G=Math.max(G,gap);
+}
+if(A.map(v=>v[0]).join()!=="1,3"||cert!==8190)throw Error([A,cert]);
+console.log({A,cert});
+```
