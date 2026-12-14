@@ -1,6 +1,6 @@
 # Three laminar phase registers are already hard, with unit-cost reads
 
-[Euler's two-family theorem](https://github.com/eliottcassidy2000/abstract-structures/commit/5daa966fff22a812dec053a9604cddab7f2d01a2) makes two laminar families of active sets tractable by dual graphic matroid intersection. Three are genuinely different: the decision problem for minimum additional phase-pair reads is NP-complete with a supplied three-family decomposition, squarefree anchor, and unit costs. Each family in the reduction has depth at most two after omitting singleton constraints.
+[Euler's two-family theorem](https://github.com/eliottcassidy2000/abstract-structures/commit/5daa966fff22a812dec053a9604cddab7f2d01a2) makes two laminar families of active sets tractable by dual graphic matroid intersection. Three are genuinely different: the decision problem for minimum additional phase-pair reads is NP-complete with a supplied three-family decomposition, squarefree anchor, and unit costs. Each family in the reduction has depth at most two after omitting singleton constraints, and the largest active layer can be bounded by six sites.
 
 ## A linear source instance
 
@@ -8,6 +8,8 @@ Use [perfect three-dimensional matching](https://cgi.di.uoa.gr/~sgk/teaching/gra
   (x,a_Y,a_Z), (b_X,y,b_Z), (c_X,c_Y,z);
   (b_X,c_Y,a_Z), (c_X,a_Y,b_Z).
 The first three are the external choices; the last two are disjoint and cover the six private symbols. Each external item meets both internal items. Hence a perfect matching of the new instance either uses both internal items at t or uses all three external items there: taking one external blocks both internal items and the other private symbols can only be covered by the remaining external items. This gives precisely the perfect matchings of the original instance. New parts are still balanced, and every two new items share at most one symbol by construction. Thus the linear version is NP-hard without any external promise about a source gadget.
+
+For the claimed bound on occurrences, use a degree-reduction step *before* this linearization. An original element x of occurrence d≥1 gets d copies x₁,…,x_d in its own part, one per original item. Put d−1 pairs (y_i,z_i) of fresh symbols in the other two parts. Add the two items (x_i,y_i,z_i) and (x_(i+1),y_i,z_i) for each 1≤i<d (reorder coordinates when x is not in the first part). Its private pairs consume d−1 copies in any perfect matching, leaving just one original occurrence eligible. Conversely if the free copy is x_t, cover pair i with x_i for i<t and with x_(i+1) for i≥t. Do this simultaneously at every original element (an original isolated element immediately gives a no-instance). Every copy now has at most three occurrences, and each private symbol has two. The three part sizes stay equal because each gadget increases all three by d−1. The subsequent five-item linearization preserves the degrees of the old symbols and gives degree two to every new private symbol. Hence every resulting bucket has at most three items.
 
 ## A cycle in each bucket
 
