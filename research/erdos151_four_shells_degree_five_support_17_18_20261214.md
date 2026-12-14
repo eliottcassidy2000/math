@@ -1,4 +1,4 @@
-# Exact support ceilings at widths 17, 18, and 19
+# Exact support ceilings at widths 17 through 20
 
 **Finite results.** The largest triangle-free, K₂,₃-free graph on 17 vertices has 41 edges. The degree-five obstruction at 42 compresses to four root-label charts, independently of [the 126-chart proof](https://github.com/eliottcassidy2000/math/blob/61fc086696dfed5da1e104a366c59843c2cf2163/research/erdos151_exact_support_width_17_20261214.md). At 18 vertices, **44 edges are attainable at maximum degree five**, and 45 is impossible at that maximum degree. The addendum below closes the maximum-degree-six case as well, proving the exact 18-site ceiling of 44.
 
@@ -173,7 +173,7 @@ The inner search adds only edges preserving the forbidden-subgraph constraints a
 
 ## Two larger witnesses and an exact extension spectrum of this core
 
-Use the displayed 44-edge witness with its zero-based labels. Its graph of eligible parent pairs consists of the nonedges with common-neighbor count at most one. The only triples in that graph are {0,17,j}, for 9≤j≤16, and there is no eligible four-clique. In this host the pair {0,17} has codegree zero, so it can be used twice. Thus a new vertex attached to {0,9,17} gives **47 edges on 19 sites**. Two distinct nonadjacent new vertices attached to {0,9,17} and {0,10,17} give **50 on 20**. The two newcomers share exactly their parents 0 and 17. The 19-site construction is extremal by the next section. The 20-site construction is a lower bound.
+Use the displayed 44-edge witness with its zero-based labels. Its graph of eligible parent pairs consists of the nonedges with common-neighbor count at most one. The only triples in that graph are {0,17,j}, for 9≤j≤16, and there is no eligible four-clique. In this host the pair {0,17} has codegree zero, so it can be used twice. Thus a new vertex attached to {0,9,17} gives **47 edges on 19 sites**. Two distinct nonadjacent new vertices attached to {0,9,17} and {0,10,17} give **50 on 20**. The two newcomers share exactly their parents 0 and 17. The 19-site construction is extremal by the next section. The 20-site construction is only a lower bound; a different chart attains 52, as shown below.
 
 More generally this particular 18-site core has five nonedges with codegree zero and 36 with codegree one, for 46 available common-neighbor slots. For t independent added sites the exact maximum of new edges is
 ```
@@ -199,3 +199,39 @@ g++ -O3 -std=c++20 -DORDER=19 -DDEG=7 -DUPPER=20 -DPREV=44 -DOUTERPREV=17 suppor
 ```
 
 Together with the explicit extension of the 44-edge chart, this gives the exact values 41, 44, 47 on widths 17, 18, 19. The certificate concerns triangle-free, K₂,₃-free support graphs; no transfer to an unrestricted marked host is assumed.
+
+
+## The unrestricted 20-site ceiling is 52
+
+The upper bound no longer needs an enumerator. In any triangle-free, K₂,₃-free graph of order n, minimum degree δ and maximum degree Δ, take a maximum-degree vertex. Its Δ neighbors are independent, and each has at least δ−1 other contacts. Across the remaining n−1−Δ sites the root codegree cap gives at most two contacts per site. Therefore
+```
+Delta*(delta+1) <= 2(n-1).
+```
+At 53 or more edges on 20 sites, deleting any vertex leaves at most 47 edges by the exact 19-site ceiling. Thus δ≥6 and Δ≥6, contradicting 42>38. The same inequality shows that any 52-edge extremizer has δ≥5 and Δ≤6, hence exactly four degree-six sites and sixteen degree-five sites.
+
+For sharpness, here is a 52-edge witness in adjacency-mask notation with zero-based site labels:
+```
+126, 1921, 30721, 100481, 168193, 401921, 607233, 667658, 337938, 622626, 38978, 525580, 263316, 33188, 426052, 26136, 131912, 82096, 545056, 264896
+```
+The [root-shell replay](https://github.com/eliottcassidy2000/math/blob/0ea5044e2f355004cca6f2f895a413bb9e31b486/04-computation/support_shell_exact_18_20261214.cpp), compiled with `-DORDER=20 -DDEG=6 -DUPPER=27 -DPREV=47 -DOUTERPREV=24`, finds it after 12,203 label banks and 4,245 calls to the inner search. To verify the witness, use the following shorter replay, which also tests an added site over {4,9,11} and thereby gives **55 on 21 sites**.
+
+```js
+const A=[126,1921,30721,100481,168193,401921,607233,667658,337938,622626,38978,525580,263316,33188,426052,26136,131912,82096,545056,264896];
+function verify(A,expect){
+ const pc=x=>x.toString(2).replaceAll("0","").length;
+ if(A.reduce((z,x)=>z+pc(x),0)!==2*expect)throw Error("edge count");
+ for(let i=0;i<A.length;i++){
+  if(A[i]>>i&1)throw Error("loop");
+  for(let j=i+1;j<A.length;j++){
+   const x=A[i]>>j&1,y=A[j]>>i&1,z=pc(A[i]&A[j]);
+   if(x!==y||z>2||x&&z)throw Error("forbidden pair");
+  }
+ }
+}
+verify(A,52);
+const T=[4,9,11],n=A.length;
+A.push(T.reduce((x,i)=>x|1<<i,0));
+for(const i of T)A[i]|=1<<n;
+verify(A,55);
+```
+The exact sequence is therefore 41, 44, 47, 52 on widths 17–20. At width 21 the same root inequality and vertex deletion show at most 57: 58 would require δ≥6, Δ≥6 and 42≤40. The remaining width-21 bracket is at least 55 and at most 57, with no optimality claimed here.
