@@ -34,3 +34,17 @@ The first column of a uniform element of SL₂(Z/N) is uniform among primitive r
 A successful cone column has size O(NT). As in the [positive-cone construction](https://github.com/eliottcassidy2000/math/blob/a14829c61533d0ab328fe028e8e7b346938463c9/research/square_sum_marked_conflict_height_four_positive_conjugator_20261214.md), complete it by a Bézout column of the same size and take the orbit-prescribed shear parameter modulo N with size O_C(N). The cone then gives positive distinct roots, and the quadratic conjugation gives height O_C(N⁴T²). This proves the quantile theorem.
 
 The [conjugacy atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/0a74db7f59b01ae1c257dc97a60df31fb2fcffc5/abstract-concepts/square-sum-periodic-palette-conjugacy-lift.md) keeps the mark invariant under centralizer choice. Here that invariance is exactly why a statement about random conjugators can be pushed to marks, while an adversarial example for a single chosen column cannot establish a lower bound for a mark.
+
+## Finite-N factorial moments remove the logarithm in every fixed mean moment
+
+In fact the tail estimate is uniform for all sufficiently large T with `T⁴ log(2T)≤c₁ log N`, for a small positive absolute c₁. Keep k=floor(T²/4), but use R=N^(1/k). In a chosen subset of k eligible primes p≤R, the product d of the primes is ≤N. To hit at least one cell at each of the k primes, the residue pair (a₀,c₀) must lie in one of at most T^(2k) CRT classes modulo d; each such pair has probability at most (1/d+1/N)²≤4/d². Therefore the union bound over subsets is at most
+```
+4 (T² ∑_(p>T) p^(−2))^k/k! ≤ exp(−c₂ T² log T).
+```
+The discarded large-prime bound remains O(T²(1/R+log(2NT)/N+T/N)). Since log R=(log N)/k and T⁴log(2T)≤c₁ log N, this is exp(−Ω(T² log T)) as well. This truncated argument uses CRT only at low enough product moduli; it avoids imposing simultaneous uniformity at the entire prime bank.
+
+For any fixed j>0 the uniform estimate and the published worst-case bound together give
+```
+E[(H_min(σ)/N⁴)^j] = O_(C,j)(1).
+```
+Indeed integrate the tail through T₀=floor((log N)^(1/5)), using the threshold K_C T² and the uniform exp(−cT²log T) tail. Beyond T₀ the remaining probability is exp(−Ω((log N)^(2/5)log log N)); the deterministic upper bound of order (log N/log log N)² for H_min/N⁴ makes its contribution negligible for every fixed j. Hence the logarithmic loss is needed only for the present worst-case proof, not for any of these fixed mean moments.
