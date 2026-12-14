@@ -46,3 +46,30 @@ return {n,last:p[n],odd,agree,notLucas,first,largestJump,seen,within32};
 }
 console.log(audit());
 ```
+
+## What the zero-bit route actually pays
+
+On every positive-depth odd route in a positive input tape, the *last* skipped sibling is a positive even top entry. So parity zero never means cost zero in this setting. Of the 8,177 odd wall entries in the replay above, 8,176 are at positive depth. Of these, 8,170 also pay a positive even sibling higher up, and 2,240 still admit residual above 1 if we charge only the final sibling at its exact height. The largest additional even bill is 124.
+
+There is a second consistency check. If a parity path takes a smaller integer parent at cells of heights summing to W, and its exact sibling bill is T, then g_j−T=h(0,d)−2W. This follows by telescoping the signed difference at every step. The replay checked it at every odd apex; 8,089 routes made at least one smaller-parent choice. This distinguishes a valid parity route from an integer explanation of the wall. It also shows why simply adding the compulsory positive first-row contact to a parity certificate still leaves unresolved routes.
+
+```js
+function audit(n=16384,L=200000){
+const s=new Uint8Array(L+1),p=[];
+for(let i=2;i*i<=L;i++)if(!s[i])for(let j=i*i;j<=L;j+=i)s[j]=1;
+for(let i=3;i<=L&&p.length<=n;i+=2)if(!s[i])p.push(i);
+if(p.length!==n+1)throw "sieve too short";
+const g=Int32Array.from(p.slice(1),(x,i)=>(x-p[i])/2),O=Int32Array.from(g,(x,i)=>i),P=O.slice(),T=new Int32Array(n),W=T.slice(),F=T.slice(),base=g.slice();
+let odd=0,agree=0,notLucas=0,first=null,largestJump=0,prev=-1,seen=0,within32=0,hotSeed=0,hiddenEven=0,hotAndHidden=0,wrong=0,largest=0,extraEven=0,extraAboveOne=0,maxExtra=0;
+for(let d=0;d<n;d++){
+ if(g[0]&1){odd++;const j=P[0];if(j<prev)throw "crossed";if(j>prev){seen++;if(prev>=0)largestJump=Math.max(largestJump,j-prev);}prev=j;
+ if(base[j]>=3)hotSeed++;if(T[0]>0)hiddenEven++;if(T[0]>F[0])extraEven++;if(base[j]-F[0]>1)extraAboveOne++;maxExtra=Math.max(maxExtra,T[0]-F[0]);if(base[j]>=3&&T[0]>0)hotAndHidden++;if(W[0]>0)wrong++;largest=Math.max(largest,T[0]);if(base[j]-T[0]!==g[0]-2*W[0])throw 'cost identity';if(j===O[0])agree++;if((j&d)!==j){notLucas++;if(!first)first=[d,p[d+1],j,p[j],p[j+1],O[0]];}if(Math.min(j,d-j)<32)within32++;
+ }
+ for(let a=0;a<n-d-1;a++){
+   const x=g[a],y=g[a+1];if(y>x)O[a]=O[a+1];if((x&1)===(y&1)){}else if(y&1){P[a]=P[a+1];T[a]=T[a+1]+x;W[a]=W[a+1]+Math.max(0,x-y);F[a]=d===0?x:F[a+1];}else{T[a]+=y;W[a]+=Math.max(0,y-x);if(d===0)F[a]=y;}g[a]=Math.abs(y-x);
+ }
+}
+return {n,last:p[n],odd,agree,notLucas,first,largestJump,seen,within32,hotSeed,hiddenEven,hotAndHidden,wrong,largest,extraEven,extraAboveOne,maxExtra};
+}
+console.log(audit());
+```
