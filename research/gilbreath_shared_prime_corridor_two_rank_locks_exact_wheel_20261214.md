@@ -6,17 +6,17 @@ Start from the [single joint corridor](https://github.com/eliottcassidy2000/math
 
 ## A two-lock gcd guard
 
-Take an even modulus M, 0<h<k, and labels q_j=p_(a+j) for j=0,…,k+L−1. Suppose q_i=q_(i+h)=q_(i+k) modulo M for 0≤i<L, and every gap in the full interval is at most M. Put d=gcd(h,k). The entire gap word is k-periodic: consecutive aligned labels give equality modulo M of two gaps in [1,M], hence exact equality. Likewise its prefix of length h+L−1 is h-periodic. These length conventions matter: Fine–Wilf applies to the **gap word** once
+Take an even modulus M, 0<h<k, and labels q_j=p_(a+j) for j=0,…,k+L−1. Suppose q_i=q_(i+h)=q_(i+k) modulo M for 0≤i<L, and every gap in the full interval is at most M. Put d=gcd(h,k). The entire **residue label word** is k-periodic, and its prefix of length h+L is also h-periodic. Hence it has both periods on a word of length at least h+k−d once
 
-    L ≥ k−d+1.
+    L ≥ k−d.
 
-At that threshold the prefix has periods h,k and length at least h+k−d. By [Fine–Wilf](https://doi.org/10.1090/S0002-9939-1965-0174934-9) it is d-periodic. It includes a full k-period, so d-periodicity extends to the whole corridor. With S the sum of the first d gaps, the two locks at i=0 now say that M divides (h/d)S and (k/d)S. Bézout gives M|S. For the least prime ell not dividing S, if q_0>ell then
+By [Fine–Wilf](https://doi.org/10.1090/S0002-9939-1965-0174934-9) that prefix is d-periodic. Since h≥d, it includes a full k-period. The multiple d|k makes the extended k-periodic label word d-periodic everywhere. Now lift to gaps: two aligned gaps have equal residues, and the cap puts both in [1,M], so they are exactly equal. The gap word is d-periodic and the stride S=q_d−q_0 is a multiple of M. For the least prime ell not dividing S, if q_0>ell then
 
     k+L ≤ d(ell−1).
 
 Indeed the labels at rank multiples of d are an exact arithmetic progression, and its first ell labels would occupy every residue mod ell. This bound uses the same phase on both tracks. Independently, comparing the two shifted tracks gives a (k−h)-lock of length L starting at q_h even below the threshold. For adjacent shifts that is L+1 consecutive primes spaced by M, so L≤ell−2 for ell the least prime not dividing M, without any restriction on k except k=h+1.
 
-The gcd step is not a claim that the label congruence word alone has exact period. At the threshold the lift is made on gaps, then the two initially marked stride sums remove the possible common phase.
+The order of operations buys one label: applying Fine–Wilf after taking differences would need L≥k−d+1. Periodic residue labels alone do not control the actual gap word; the cap is what makes their period an exact integer period.
 
 ## Exact shared wheel, M=8
 
@@ -47,19 +47,19 @@ const P=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83];
 function wheel(K){
  let best=Array.from({length:K+1},()=>Array(K+1).fill(0)),ex={};
  for(let k=2;k<=K;k++){
-  let g=new Int16Array(k),o=new Int16Array(100),used=new Int32Array(P.length);
+  let g=new Int16Array(k),o=new Int16Array(100),used=Array(P.length).fill(1n);
   function go(i,s){
    if(i<k){for(let x=2;x<=8;x+=2){g[i]=x;go(i+1,s+x)}return}
    if(s%8)return;
-   used.fill(1);
+   used.fill(1n);
    let R=1;
    for(;R<100;R++){
     o[R]=o[R-1]+g[(R-1)%k];let die=false;
     for(let j=0;j<P.length&&P[j]<=R+1;j++){
      const p=P[j];
-     if(p===R+1)for(let t=1;t<R;t++)used[j]|=1<<(o[t]%p);
-     used[j]|=1<<(o[R]%p);
-     if(used[j]===(1<<p)-1){die=true;break}
+     if(p===R+1)for(let t=1;t<R;t++)used[j]|=1n<<BigInt(o[t]%p);
+     used[j]|=1n<<BigInt(o[R]%p);
+     if(used[j]===(1n<<BigInt(p))-1n){die=true;break}
     }
     if(die)break;
    }
