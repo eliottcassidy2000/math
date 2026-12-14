@@ -106,3 +106,9 @@ for(const [w,bills] of [[4,2921],[5,198]]){
  console.log(w,z);
 }
 ```
+
+## A spanning link cover is enough
+
+The same replay applies if the actual link merely **contains** a spanning three-vertex path plus three independent edges as a subgraph and supplies at most 60 exterior contacts. Use the spanning subgraph only for the capacity and pair tests: it yields weaker upper bounds on residual slots and forbids fewer potential supports. The exact-two multiplicities, actual free mate edges, and forced wedge/triangle debits remain those of the original host. In particular this is **not** an argument that a set safe after deleting a link edge is safe before deleting it; no edge is deleted.
+
+Since an untouched center has no link isolate, a matching of four link edges can be extended to this spanning subgraph by joining the ninth site to any of its neighbors. Consequently the order-42 proof also covers a **six-edge link with a four-edge matching, even at zero ambient degree deficit**. Of six-edge links without isolates, the only forms with matching number three are a four-leaf star plus two disjoint edges, a three-leaf star plus a three-vertex path and an edge, and three disjoint three-vertex paths. To see completeness, distribute the three degree units above one: either one degree-four site, one degree-three and one degree-two site, or three degree-two sites. In the second case adjacency of the two higher sites gives a five-vertex tree with matching number two together with two disjoint edges. In the third case the components are paths or a triangle; all partitions of the three internal sites other than one per path give matching number four. These remaining shapes, without additional credit or deficits, are not decided by this replay.
