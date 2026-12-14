@@ -12,6 +12,10 @@ Every two integral quotient potentials connect by moves that increment or decrem
 
 One positive result across *all* missed classes follows immediately: if each feasible class passes the G=g test, membership for an exact target is a disjunction of arithmetic-interval tests. It is not a single maximization over independently chosen phases. If some class fails, the bound is still valid for that class, but its internal holes require another test. Besides the existing wheel graph and extrema solves, the certificate needs only one tight-edge SCC decomposition.
 
+### A first-radius certificate from two one-sided inverses
+
+At a fixed missed class, compute the first radius admitting a margin at least T and the first admitting a margin at most T, by the existing two one-sided inverses (reverse the objective for the second). The larger of those radii is the earliest possible exact radius: the feasible set grows with the radius. At that candidate radius, if the threshold-charge test certifies a rail and T lies on it, the candidate is **the** first exact radius. In particular, unit charges suffice. No assumption about charges at smaller radii is required. Across multiple allowed missed classes the minimum of their bracket radii is a global lower bound, attained if one of its minimizing classes passes the charge test. If none passes, further arithmetic is needed; this is a certificate, not a complete exact inverse.
+
 ## Actual-prime reference examples
 
 * For (19,23,29), fix endpoints and allow half-gap radius 1. Reject residue 0 mod 3. The exact plus-change rail is {0,1}: the middle can be 23 or 25, so the successful witnesses use different internal phases. The free charge is 1.
