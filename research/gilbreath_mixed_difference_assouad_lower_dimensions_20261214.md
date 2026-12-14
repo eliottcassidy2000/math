@@ -1,0 +1,21 @@
+# The local dimensions of mixed Gilbreath difference banks
+
+The [prefix carry theorem](https://github.com/eliottcassidy2000/math/commit/f934f38447fed7923cc10f485c9ae3252751c632) prices Hausdorff and upper box dimension from counts starting at scale one. Local dimensions need **all translated blocks of scales**. For [the same mixed base-eight half-difference sets](https://github.com/eliottcassidy2000/math/commit/4c8dd671a6ac5d91aa3e0a0a7f22c86db16bfb1e), the exact formula uses the maximum and minimum carry counts among those blocks. This concerns the supplied digit geometry, not occurrence in the prime array.
+
+For a fixed order itinerary let K be the set of sums Σ_{i≥1} d_i 8^(−i), with d_i from the appropriate reflected half-difference alphabet. All alphabets lie in [−7,7] and contain {−7,0,7}. Let N(j,l) count distinct sums with the next l digit positions after j, normalized so that their first position is 8^(−1). Then
+```
+dim_A K = lim_(l→∞) log(sup_j N(j,l))/(l log 8),
+dim_L K = lim_(l→∞) log(inf_j N(j,l))/(l log 8).
+```
+Here Assouad and lower dimension use the upper and lower power laws, respectively, for the number of radius-r balls needed to cover K inside any radius-R ball centered at a point of K; see [Fraser's definitions](https://arxiv.org/abs/1301.2934).
+
+**Why the local count is uniform even with overlap.** Put R=8^(−j) and r=8^(−j−l). For every x in K, the cover number of K intersected with [x−R,x+R] by intervals of radius r is at most a constant times N(j,l): only a bounded number of distinct prefix centers at depth j can contribute, since their spacing is at least R and their tails have radius at most R. Each contributing prefix has exactly N(j,l) block centers, whose remaining tails have radius at most r. For the reverse inequality keep one actual expansion of x and fix its first j+1 digits. That whole cylinder lies inside the local ball, since its diameter is at most 2R/8. It has N(j+1,l−1) different centers at depth j+l. Choose one infinite completion per center. Each radius-r interval can cover completions of at most five centers, because centers lie on the r-grid and each completion shifts its center by at most r. Finally N(j,l)≤15 N(j+1,l−1), since the first digit has at most 15 choices. The resulting comparability constants do not depend on x,j,l. Arbitrary radii follow by rounding each radius by at most a factor eight and using monotonicity; changing either block endpoint by one changes the count by at most 15.
+
+**Why the two limits exist.** Concatenating blocks counts at most the product, and at least a third of that product: the tail spans at most two units of the preceding block's grid, so each sum has at most three possible preceding centers. Thus the logarithm of the worst block count is subadditive. The logarithm of the smallest block count minus log 3 is superadditive. Fekete's lemma and the preceding local cover comparison give both formulas.
+
+**Two null sets with the same global dimension but different uniform lower dimension.** Call a two-branch scale a defect. It has exactly three reflected half-difference digits, so an all-defect block of l positions has exactly 3^l centers (the first differing digit has magnitude at least seven, and the later tail cannot cancel it). Every block has at least this many centers. A defect-free block has at least 8^l centers: its radius-8^(−l) cylinders cover [−1,1], by the good-alphabet covering property. Splitting a block into good runs and individual defects then gives 8^l times exp(−O(b+1)) when there are b defects.
+
+* Defects at powers of two give zero measure by the [nullity criterion](https://github.com/eliottcassidy2000/abstract-structures/commit/eea6eb78369f61a38c1eb913e74b1bbe01806f86), but every length-l block has only O(log(l+1)) defects. Both local dimensions are one.
+* Put a consecutive defect run of length m starting at scale 2^(m²), for each m≥2. The prefix density of defects is still zero, so the set is null with Hausdorff and both box dimensions one by the existing prefix theorem. However the arbitrarily long all-defect runs give lower dimension log_8 3, and arbitrarily long good runs give Assouad dimension one.
+
+So even zero density and full dimension do not control the worst local shortage of addresses.
