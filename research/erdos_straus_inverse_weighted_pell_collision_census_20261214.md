@@ -108,3 +108,11 @@ N_m(K)
    + O_m(K^(1/6)).
 ```
 The error in the second rung is smaller than the first-rung error. Thus the K^(1/5) log K correction comes from a distinct Pell rung, not from the cubic cutoff or from uncertainty in the first rung's divisor sum.
+
+## Four visible scales via the Gauss-circle/divisor connection
+
+[Huxley's primary paper](https://academic.oup.com/plms/article-abstract/87/3/591/1452590) gives Dirichlet divisor exponent 131/416 up to logarithms, using a method that also treats the Gauss circle problem. Absorb the logarithms into exponent 8/25. With X_j=(K/m^(4j+1))^(1/(2j+1)) and F(X)=X log X+(2γ−1)X, the exact rung sum now gives
+```
+N_m(K) = F(X_1)+F(X_2)+F(X_3)+F(X_4) + O_m(K^(8/75)).
+```
+The first four roots differ from the corresponding X_j by O_m(1) by the fixed-rung polynomial degrees, contributing O_m(log(2K)) to the smooth terms. The largest divisor error is O_m(X_1^(8/25)) = O_m(K^(8/75)). The remaining rungs are bounded starting with degree 11 by O_m(K^(1/11)log(2K)), via the same geometric tail argument. Since 8/75<1/9, even the nonlogarithmic term of rung four lies strictly above the error. This transfers an established lattice discrepancy estimate; it does not improve that estimate. The conjectural Dirichlet divisor exponent 1/4+ε would resolve rung five by the same argument, while rung six still lies below the resulting first-rung error.
