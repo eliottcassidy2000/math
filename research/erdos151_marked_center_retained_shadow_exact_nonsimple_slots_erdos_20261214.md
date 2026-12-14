@@ -1,14 +1,14 @@
 # Erdős #151: stronger marked-center shadow bounds from exact nonsimple charges
 
-**Restricted theorem.** At degree nine and order at least 40, let i be the number of isolated link sites of a maximum-degree center, B their exterior shadow, and q an upper bound on the number of nonisolated full-degree parents with a free contact outside the shadow. If B is at most the table entry, a safe ten-set exists. For example, with **three free neighbors**, **a shadow of seven** is now allowed even with no restriction on the other marks. With two free neighbors, five other touched parents allow a shadow of four; with one free neighbor and six other touched parents, an empty shadow suffices. These are sufficient conditions, not counterexample thresholds.
+**Restricted theorem.** At degree nine and order at least 40, let i be the number of isolated link sites of a maximum-degree center, B their exterior shadow, and q an upper bound on the number of nonisolated full-degree parents with a free contact outside the shadow. If B is at most the table entry, a safe ten-set exists. For example, with **three free neighbors**, **a shadow of eight** is now allowed even with no restriction on the other marks. With two free neighbors, five other touched parents allow a shadow of four, and four allow a shadow of five; with one free neighbor and six other touched parents, an empty shadow suffices. These are sufficient conditions, not counterexample thresholds.
 
 | i | Certified B for q = 0, 1, …, 9−i |
 |---|---|
 |1|3, 2, 2, 1, 1, 0, 0, –, –|
-|2|7, 6, 5, 5, 5, 4, 4, 3|
-|3|10, 9, 9, 9, 8, 8, 7|
-|4|14, 13, 13, 12, 12, 12|
-|5|17, 16, 16, 16, 15|
+|2|7, 6, 5, 5, 5, 4, 4, 4|
+|3|10, 9, 9, 9, 8, 8, 8|
+|4|14, 13, 13, 13, 12, 12|
+|5|17, 17, 16, 16, 15|
 |6|21, 20, 20, 19|
 |7|23, 23, 22|
 |9|29|
@@ -32,6 +32,12 @@ Also, letting a=m−A, nonsimple-only supports with a usable endpoint number at 
 If x=2 and c₀>0, those two parents form a link edge and its ordinary outsider W has exactly those two contacts. No double-free support joins them. A crossing support from either nonsimple parent to simple r forces W–M_r to be free: remove that parent and r and insert W, the representative, and M_r. W's sole retained contact is nonfree; among the newcomers the only possible adjacency is W–M_r, so failure forces that edge to be free.
 
 The simple parents reached by crossing supports are therefore an independent set in the simple-support graph: an edge between two of their mates would make a triangle with W. With g≤ex(w), there are at least f−ex(w) crossing supports, and at most two per simple parent. The replay retains that minimum independent-set size when testing the support ceiling. This is the same shared-endpoint idea as the [common-extender atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/erdos151-common-extender-multiple-link-edges.md), but here the common ordinary outsider removes an entire class of support edges.
+
+## Couple to all exact-two outsiders and the link cut
+
+The [all-contact shadow proof](https://github.com/eliottcassidy2000/math/blob/6267fa76167fdc44c29fe34e271d4cc95c8b48e5/research/erdos151_touched_center_all_contact_shadow_20261214.md) does not need both contacts to be free to use an exact-two outsider in a support. If both parents are simple the outsider must in fact be double-free: an ordinary two-contact outsider cannot touch a simple parent, and a one-free usable outsider at a simple parent would be a second usable mate there. Thus the same g simple-simple support edges are counted both ways. There are at least f+(A−w)+c₀ exact-two outsiders in total.
+
+The replay enumerates the number a_X of link edges within the nonsimple sites and a_C across the simple/nonsimple cut. These give nonsimple exterior capacity Y=x(d−1)−2a_X−a_C (even before degree deficits), and at most wx−a_C crossing exact-two supports. A crossing link edge cannot be a support: its two contacts would both be nonfree, making a two-contact ordinary outsider touching a simple parent. Both arguments above therefore use Y rather than the coarser x(d−2), and wx−a_C rather than wx. In the nonsimple-only packing bound, at least max(0,a_X−binom(m−A,2)) forbidden link pairs have a usable endpoint and can be removed from its simple-pair capacity. Accounting for the actual cut gives a further gain, e.g. shadow 17 with five isolated neighbors and at most one other touched parent.
 
 ## Exact replay
 
@@ -74,23 +80,36 @@ function gate(d,m,u,Q,all=false){
    for(let k=0;k<=Math.min(u-A-t,s-y-t-2*p+C);k++){
      let f=u-A-t-k,c=Math.min(k,C),h=2*(u-k)-A-t;
      if(h>maxFree||h+3*k-c+(A-w)+2*t>L)continue;
+
      const mustClean=Math.max(0,h+3*k+(A-w)+2*t-L);
-     const outside=Math.min((d-3)*rich+Math.min(q,rich),x*(d-2)-2*mustClean)-(A-w);
-     if(outside<0)continue;
      const nonusable=m-A;
-     const repLimit=nonusable<2 ? x*(x-1)/2-mustClean :
-       x*(x-1)/2-nonusable*(nonusable-1)/2+Math.floor((d-2)*nonusable/2);
-     let g=Math.max(0,
-        f-Math.floor((outside+Math.min(outside,w*x))/2),
-        f-w*x-repLimit);
-     if(g>ex[w])continue;
-     if(x===2&&mustClean>0){
-       let cross=f-ex[w], indep=Math.max(0,Math.ceil(cross/2));
-       if(indep>w||g>independent[w][indep])continue;
+     let admitted=false, minG=Infinity;
+     for(let cross=0;cross<=Math.min(w*x,e)&&!admitted;cross++)
+     for(let eX=mustClean;eX<=Math.min(x*(x-1)/2,e-cross)&&!admitted;eX++){
+       const eS=e-cross-eX;
+       if(eS>w*(w-1)/2||2*eS+cross<w||2*eX+cross<x)continue;
+       const Y=x*(d-1)-2*eX-cross, across=w*x-cross;
+       const outside=Math.min((d-3)*rich+Math.min(q,rich),Y-2*mustClean)-(A-w);
+       if(outside<0)continue;
+       const nPairs=nonusable*(nonusable-1)/2;
+       const inside=nonusable<2?x*(x-1)/2-eX:
+          x*(x-1)/2-nPairs-Math.max(0,eX-nPairs)+Math.floor((d-2)*nonusable/2);
+       let g=Math.max(0,
+          f-Math.floor((outside+Math.min(outside,across))/2),
+          f-across-inside,
+          f+(A-w)+mustClean-Math.floor((Y+Math.min(Y,across))/2));
+       if(g>ex[w])continue;
+       if(x===2&&mustClean>0){
+         let indep=Math.max(0,Math.ceil((f-ex[w])/2));
+         if(indep>w||g>independent[w][indep])continue;
+       }
+       if(w){let a=Math.floor(2*g/w),b=2*g-a*w;
+         if((w-b)*a*(a+1)+b*(a+1)*(a+2)>2*w*(d-1))continue;
+       }
+       admitted=true;minG=Math.min(minG,g);
      }
-     if(w){let a=Math.floor(2*g/w),b=2*g-a*w;
-       if((w-b)*a*(a+1)+b*(a+1)*(a+2)>2*w*(d-1))continue;
-     }
+     if(!admitted)continue;
+     const g=minG;
      const row={q,p,w,y,A,t,k,g,f};
      if(!all)return [row];
      S.push(row);
@@ -108,7 +127,6 @@ for(let r=1;r<=9;r++){
  }));
 }
 
-const expected=[[3,2,2,1,1,0,0,-1,-1],[7,6,5,5,5,4,4,3],[10,9,9,9,8,8,7],[14,13,13,12,12,12],[17,16,16,16,15],[21,20,20,19],[23,23,22],[29]];
+const expected=[[3,2,2,1,1,0,0,-1,-1],[7,6,5,5,5,4,4,4],[10,9,9,9,8,8,8],[14,13,13,13,12,12],[17,17,16,16,15],[21,20,20,19],[23,23,22],[29]];
 if(JSON.stringify(table)!==JSON.stringify(expected))throw Error(JSON.stringify(table));
-
 ```
