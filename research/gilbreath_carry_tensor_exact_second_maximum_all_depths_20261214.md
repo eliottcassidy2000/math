@@ -19,7 +19,7 @@ Take any positive-deficit k-tensor with deficit ≤U_k. In a fixed direction its
 
 **The two maxima A and Z must have distinct, parallel zero planes.** If they coincide, Y is merely a box of weight 2^l, too small. If their slopes are nonparallel, A⊕Z has deficit 2·3^(l−2). Toggling a box can reduce that deficit by at most 2^l, and for l≥5 the remaining deficit exceeds D_l+2:
 ```
-2·3^(l−2) − 2^l > (2^l+2)/3 ≥ D_l+2.
+2·3^(l−2) − 2^l > (2^l+4)/3 ≥ D_l+2.
 ```
 At l=4 use the sharper intersection. The box hits A's zero plane in six points because A⊕B has deficit four. It hits Z's plane in five or six. On rescaling the box to {0,1}^4 and the first plane to an all-one normal, the second normal agrees on one nonempty group and disagrees on its nonempty complement. Simultaneous membership specifies one ternary sum on each group separately, by adding and subtracting the equations. A split of sizes 1+3 has at most 1·3 simultaneous box points; a 2+2 split has at most 2·2. Thus A⊕Z has at least 6+5−2·4=3 ones in the box. The toggle adds at most 16−2·3=10 ones, leaving deficit at least 18−10=8>6=D₄+2. This finishes the exceptional step.
 
