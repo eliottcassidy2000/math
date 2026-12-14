@@ -90,3 +90,12 @@ for(const [B,want] of [[64,60],[128,125],[256,253],[512,509],[1024,1020]]){
 ~~~
 
 Archive draws: [the marked nine-chord prism](https://github.com/eliottcassidy2000/math/blob/2b5a849199f69e08b0706c37da5b46819f8e86b3/05-knowledge/results/nine_chord_prism_mod9_digit_cycles_square_sum_fold_20261208.md) distinguishes a fixed rung address from the moving labels, as the row alignment distinguishes the low phase from the moved row; [the Fibonacci covering radius](https://github.com/eliottcassidy2000/math/blob/2b5a849199f69e08b0706c37da5b46819f8e86b3/05-knowledge/results/rule30_free_transfer_uniform_fibonacci_covering_radius_20261211.md) motivates validating a whole family of possible shifts rather than one favorable alignment; [calibrated Smith phases](https://github.com/eliottcassidy2000/math/blob/2b5a849199f69e08b0706c37da5b46819f8e86b3/05-knowledge/results/three_mask_smith_calibrated_phase_identifiability_20261210.md) distinguish the addressed gauge from the actual surviving ambiguity, here a shared narrow column strip.
+
+
+## Retarded-pulse refinement: replace the period allowance by the actual shift spread
+
+[Shannon's one-pulse-per-mark theorem](https://github.com/eliottcassidy2000/math/blob/6c8ebf237ae8a564eba3c805cfd766a25e0e7af7/research/gilbreath_retarded_pascal_pulses_and_joint_prime_phase_tolls_20261214.md) appeared concurrently. It represents every early label as the XOR of at most r+H+1 Lucas columns, with read shifts n−e for 1≤e≤r+1, valid for i≤n−r−1. The row splice above combines with it directly and needs **no fixed P**. Instead use z=(n−1) mod B and write for the spliced index i:
+
+    n−e−i = B(Q−x) + ((z−y) mod B) − (e−1).
+
+Outside the same r-column strip ((z−y) mod B)<r, every pulse has the common high argument Q−x, and its Lucas test has rank one. The strip can add at most r to the rank of their XOR. Thus rank(M_z)≤H+2r+1, and for **every n≥1,048,576+r** the measured W_B=1020 gives H≥1019−2r (for r<B). This gives 1019 for the newest single gap, 519 for the newest 251 gaps, and 419 for the newest 301 gaps, on their respective indicated deadlines. This rank bound and Shannon's multi-phase support-union bounds are separate tests; use the stronger one for a given band and prefix.
