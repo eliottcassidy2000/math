@@ -46,3 +46,25 @@ This proof also works for arbitrary finite masks with uniquely latest first visi
 **Next proof test.** Attach actual-prime legality to a template with prescribed endpoints and prescribed interior just below the first candidate odd height. The dyadic closure identifies the necessary mod-4 port, and the mixed law calibrates the first hidden binary digit under formal toggles. One still needs an estimate for the *physical signed integer carry* on actual consecutive primes, without replacing the admissible single board by the span of many boards.
 
 Three separate archive side trails, not deductions from the transfer: a triangular-part partition count p_T(27)=127 in the [partition table](https://github.com/eliottcassidy2000/math/blob/1ba28ba43ce11056cf96f6d62bab5b40a98a0f26/05-knowledge/results/partition_bridge_23.out); the [Fibonacci clock at 127](https://github.com/eliottcassidy2000/math/blob/1ba28ba43ce11056cf96f6d62bab5b40a98a0f26/04-computation/experiments/wall_sun_sun_20261014/golden_fermat_check.out) has Pisano period 256; and a [Chan–Pak family](https://github.com/eliottcassidy2000/math/blob/1ba28ba43ce11056cf96f6d62bab5b40a98a0f26/05-knowledge/results/chanpak_prime_geometry_harmonic_19_37_20261208/README.md) where the odd part of H+1 is at least 127 beyond the k=2 case, instead of 3 or 5 in the inherited two-back-arc lines.
+
+## Same-endpoint legality: an explicit 3-adic veto for the overlapping impulses
+
+This is a different layer from the signed board's mod-3 span. The two input references are [Kaczynski's signed-board saturation](https://github.com/eliottcassidy2000/math/blob/41e3b09cd2e18a6e099e16e5329e9fcd5d33ff88/research/gilbreath_dyadic_coexisting_gate_interactions_erase_integral_defect_20261214.md) (rank 78, 113, 127 in depths of interaction 1, 2, 3) and [Hardy's corrected common-endpoint Collatz cubes](https://github.com/eliottcassidy2000/math/blob/b19a54483f0b16b7f9baee798c8d63b97cd09a89/research/hardy_collatz_27_127_signed_cubes_rule90_overlap_and_endpoint_order_20261214.md). The latter weights a forward contribution by the number of *later* odd steps. Our inverse formula instead has an earlier-odd denominator; both coincide after normalization.
+
+For sign ε∈{−1,1}, a length-N word c and fixed common terminal state y give an inverse
+\[
+x(c,y)=\epsilon\Phi(c\text{ padded by zeros})+2^N y\,3^{-\sum c_i}.
+\]
+With r independent XOR controls, the second term has full mixed difference divisible by 2^{N+r}. Indeed its expansion uses one factor of 2 for each changed parity-bit factor, and the XOR expansions supply enough additional powers for every control in the extracted coefficient. Thus the leading prefix-visit formula holds also for a common endpoint, for either sign and arbitrary y∈Z₂, provided every marked tape is supported before N. For singleton masks this recovers Hardy's sharp valuation b+r−1, including the actual (0,2,8) cube. It does not guarantee the inverses are integers at a common positive integer endpoint.
+
+There is a sharp gap between this 2-adic response and integer endpoint legality. On a **zero baseline**, consider two translates a,b of the whole depth-t impulse with m=2^(popcount(t)) ones. Even their two single-toggle words force
+\[
+  2^N y\equiv\epsilon\, 2^a B_t\equiv\epsilon\, 2^b B_t\pmod{3^m},
+\]
+where B_t=Σ_i 3^(number of later ones)·2^i is computed in the unshifted stencil; the chronologically last one makes B_t a unit at 3. The exact condition for those two single-toggle words to share an integer endpoint is therefore
+\[
+ b-a\equiv0\pmod{2\cdot3^{m-1}},
+\]
+using the order of 2 modulo 3^m (from v_3(4^s−1)=1+v_3(s), by binomial lifting). Sufficiency here is only for the two single-toggle words, not for the full cube: choose an endpoint in the shared residue class and take it large for positivity. The endpoint congruence suffices for a word by running the steps backwards: a final even step is undone by doubling, and a final odd step by (2y−ε)/3, integral by the last congruence, after which one divides out that factor of 3 to pass to the preceding congruence.
+
+Consequently **no two genuinely overlapping translates at either 27 or 127** can be optional whole-mask controls of a common integer endpoint on the zero baseline. At 27 the minimum separation even for just the two marginals is 28,697,814; at 127 it is 2·3^127. This veto applies even to offsets with the strongest 2-adic mixed response. It does not veto the singleton cubes or rule out all nonzero-baseline constructions. The immediate next question is which fixed odd positions on a nonzero baseline can cancel this ternary separation obstruction.
