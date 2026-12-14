@@ -26,7 +26,7 @@ For m=4 and prime D=q, the eligible witness count before collisions is τ(Y²), 
 ```
 [ τ(Y²) − Π_(ℓ^e||Y, ℓ≡1 mod3) (2e+1) ] / 2 .
 ```
-Here 3∤Y, and the character contributions at primes 2 mod 3 sum to 1 over their even-length exponent range from zero through 2e. The conditional fraction is Y^(−1+o(1)) on the successful rows in both branches, uniformly as a statement about these exact fixed-row limits: at least one class survives and at most τ(Y²)=Y^o(1) do. This supplements the count of which rows are attainable, without a claim about the unrestricted first-hit tail.
+Here 3∤Y, and the character contributions at primes 2 mod 3 sum to 1 over their exponent range from zero through the even endpoint 2e. The conditional fraction is Y^(−1+o(1)) on the successful rows in both branches, uniformly as a statement about these exact fixed-row limits: at least one class survives and at most τ(Y²)=Y^o(1) do. This supplements the count of which rows are attainable, without a claim about the unrestricted first-hit tail.
 
 ## The shortcut collision and a Pell counterexample
 
