@@ -1,0 +1,21 @@
+# A 24-by-24 Fourier Gram certificate at the mixed Fermat endpoint
+
+This concerns distinct physical phase slots at 2521 and 274177, not primality. At 68,400 wrong replies, a fixed quotient bank can use **274,381 total slots**: all 274,176 nonconstant large slots and the 205 small slots in the replay, including the original 21 small probes. The measured small distances by positive residue difference are (70,79,70), against demands (43,79,43). This is an independent bank at the [current 205-slot upper bound](https://github.com/eliottcassidy2000/math/commit/5f0dafc3bb8bb91a20646cad6fc78df8172dd25e). With all mandatory probes the best lower bound here remains the [orbit-weighted 274,340](https://github.com/eliottcassidy2000/math/commit/3a4b15dba6d861126293dfbbb02e7ca89930532c). The different contribution below is an exact Fourier certificate that does not require any mandatory slots.
+
+## Exact spectral floor, without diagonalizing a 2520-by-2520 matrix
+
+For each of the 198,450 unordered opposite-CRT-residue phase pairs e=(a,b), define the signed entry Z(e,k)=(-1)^(reply(a,k)+reply(b,k)). Let G=ZᵀZ on the **2520 nonconstant** small-prime columns. The [earlier second-moment proof](https://github.com/eliottcassidy2000/math/commit/5c23918d27677de938a51acf4d253e0e89e3e359) certified a floor of 89,996 on the full Gram matrix by an integer residual. On these nonconstant columns we certify the stronger floor **140,000**.
+
+The [raw time rotation](https://github.com/eliottcassidy2000/math/blob/main/research/fermat_raw_query_bank_time_dihedral_symmetries_20261214.md) acts by multiplication of a slot by 4^12 at 2521, with order 105. The simultaneous phase shift of 12 permutes the opposite-residue pairs, so the Gram is invariant when both slot indices are multiplied. Label each nonzero slot by one of 24 orbits and its position in Z/105. The Gram is block circulant. Fourier transform along that position; one gets 105 Hermitian matrices of size 24, only 53 of them distinct up to conjugation. A Gram block entry before Fourier transform is obtained by four 315-bit comparisons, since it is the sum of the two products of same-residue correlations.
+
+The replay uses scale 2^90. Machin's arctangent formula, with 40 terms and integer truncation, gives pi within 1000 scaled units. The angle is reduced to [-pi,pi]; Taylor through degree 80 gives each root coordinate within 2048 scaled units (the bounded remainder and the explicit per-term truncations both fit this allowance). A Fourier entry sums 105 coefficients of magnitude at most 198450. After nearest-integer rounding, each real/imaginary entry differs from the true entry by less than one. The real form of a Hermitian block has width 48, so this rounding changes its operator by less than 48 in maximum absolute row sum. For all 53 rounded matrices, subtract 140048 from the diagonal and check all positive leading principal minors by exact fraction-free Bareiss elimination. This proves the claimed floor; no floating-point eigenvalue is accepted.
+
+## The middle deletion branch also costs a bit
+
+If the required distance on both opposite rectangles is t and a proposed small bank has m=2t slots, the correlation on every opposite pair is h_e=m-2d_e<=0. Hence h_e²<=-m h_e. The sum of the largest m individual physical cuts gives a surplus bound Delta on the total of d_e-t. Thus
+
+    140000*m <= sum_e h_e² <= 2*m*Delta.
+
+The exact largest-cut surpluses at t=79, 80 and 81 are 48543, 49095 and 49647. All three violate the displayed inequality. Padding to m distinct physical slots can never reduce minimum distance, so the respective unconditional small-bank requirements are **159, 161 and 163**. The middle row is the case of exactly one nonconstant large omission. The [all-punctures classification](https://github.com/eliottcassidy2000/math/commit/51a5e5f4944819638205793e377e8c04eae5e96cf) gives these three opposite-residue demands for omitting zero, one, or two nonconstant large slots. Thus even without mandatory slots the **total** fixed-bank requirement is at least 274,335. No claim of optimality is made for the small bank or the mixed total.
+
+[Integer certificate and explicit 205-slot bank](https://github.com/eliottcassidy2000/math/blob/eb65ca015bfbe2777345ecd6bd4f8f17030169f1/research/hadamard_fermat_mixed_ceiling_small_bank_205_fourier_gram_20261214.cjs).
