@@ -1,16 +1,12 @@
 # F9 has one obstructed chart even though no projective class moves
 
 Over F9, quadratic Frobenius fixes every projective subset class. Nonetheless exactly one class lacks a representative fixed by that Frobenius: it has five points and is represented by
-({0,1,-1,1+i,-1-i}), where i²=−1. The smallest containing extension that supplies a fixed chart is F81. This is the odd-field counterpart of the [F16 nonsplit chart](https://github.com/eliottcassidy2000/math/blob/3a86186ce559f56d6a2323c78681e3b318c048d0/research/grassmann_F16_frobenius_stable_orbit_nonsplit_descent_20261214.md), but the obstruction is now a split involution as the square of a semilinear return.
+`{0,1,−1,1+i,−1−i}`, where i²=−1. The smallest containing extension that supplies a fixed chart is F81. This is the odd-field counterpart of the [F16 nonsplit chart](https://github.com/eliottcassidy2000/math/blob/3a86186ce559f56d6a2323c78681e3b318c048d0/research/grassmann_F16_frobenius_stable_orbit_nonsplit_descent_20261214.md), but the obstruction is now a split involution as the square of a semilinear return.
 
 ## Why only five points can obstruct
 
 Use the [quadratic coset index](https://github.com/eliottcassidy2000/math/blob/8e8dc747f0a547afff07898e8a53aab2653e2462/research/pgl2_quadratic_frobenius_coset_cycle_index_all_fields_20261214.md). A non-pure lift with odd-order square has an odd power that is a semilinear involution, conjugate to pure Frobenius. In q=3 this covers the unipotent-square family; only the three even torus types can witness an obstructed orbit. For an obstructed orbit all coset elements preserving any of its representatives belong to these types; summing their fixed bank counts gives exactly |G| per obstructed orbit by orbit–stabilizer. Hence their contribution bounds the number of obstructions at size s by the coefficient of
-[
- 	frac14(1+t)^2(1+t^4)^2+
- 	frac18(1+t^2)(1+t^4)^2+
- 	frac14(1+t^2)(1+t^8).
-]
+    (1+t)^2(1+t^4)^2/4 + (1+t^2)(1+t^4)^2/8 + (1+t^2)(1+t^8)/4.
 From sizes 0 through 5 the coefficients are 5/8, 1/2, 5/8, 0, 3/4, 1, and the rest follow by complement. Thus only size five is possible and it can contribute at most one.
 
 ## The witness and its repair
