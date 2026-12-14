@@ -28,6 +28,71 @@ If e₁<e₂, partition odd elements into A (below e₁) and B (below e₂ but n
 
 For D≥4 the maximum max(D+1,6) is attainable across the two options: an all-odd length D+1 chain loses at most two payments, and the four-bit board Q={0,1,3,5,8,15}, with even fibers 1 and 15 and the other four odd, retains four payments through every one-lane erasure. Unread padding coordinates do not change these floors. This is an information theorem for unrestricted completions, not prime reconstruction.
 
+## Stronger: a two-spare layout cannot retain a dominating read
+
+**Theorem.** Let k be odd, and let a Pascal read set in D bits contain a maximum that dominates every selected address. If it certifies k−2 after every single erasure, then
+```
+ k <= max(3D+1,11).
+```
+In particular a 37-lane redesign paying 35 after any loss cannot contain 511 on the nine-bit panel; it must have at least two maximal lanes. This also rules out sets with a dominating read smaller than 511. Quite independently, [Littlewood](https://github.com/eliottcassidy2000/math/blob/83fb4d916caea67d671eb29d672bee1a94bef5a2/research/gilbreath_pascal_meet_closed_one_erasure_two_short_rigidity_20261214.md) and [Kaczynski](https://github.com/eliottcassidy2000/math/blob/e5f728fbe57e5401d949be7bc700525978e6d08bc/research/gilbreath_pascal_meet_closed_one_erasure_two_loss_bound_20261214.md) obtained the meet-closed obstruction. Here the larger family has no closure assumption.
+
+Restrict to the subcube of the dominating read, since coordinates outside it are invisible and can be set to zero in all minimum completions. Denote the top by m. Its raw equation is total output parity. If that observed parity is even, deleting any row other than m leaves k−1 reads and requires weight at least k−2, which is odd. So the floor must be k−1 by the information bound. Every such deletion is meet-closed. The parent is then meet-closed for k≥4: if a pair lacked its meet, delete a row outside the pair and m and that same missing meet persists. Apply the preceding theorem.
+
+Suppose the top parity is odd. Use the k queried addresses as the column basis (unit triangular). Its basis-supported target vector t has weight at least k−2 and odd, so weight k or k−2. Any nonsingleton column can replace those of its support, toggling inactive positions when needed. In particular if the baseline already weighs k−2, every column has at most one more active than inactive coordinate, or it improves on the required minimum even with no erasure. Write M for inverse restricted zeta. When row a is erased, the old basis column a becomes the sum of the surviving coordinates of M e_a (its own coordinate in that relation equals 1 before deletion). For each a≠m the new basis-supported target has weight exactly k−2: it must be odd, and it has at most k−1 coordinates.
+
+**All active.** The restriction after the loss starts as all ones and toggles the surviving inverse column. Exactly one coordinate must turn off. Thus every non-top inverse column has only its diagonal and one upper cover. Each element has a unique upward path to m. The *output* address 0 has all its minimum-read basis coordinates equal to 1 (the raw column is all ones and each minimal basis row is independent of the others). That column cannot have weight greater than three, since otherwise using it instead of its support saves at least three. So the upward tree has at most three leaves, each of whose paths is a Boolean chain of length at most D+1. Their union contains every selected address, giving k≤3D+1.
+
+**Two inactive coordinates e₁,e₂.** When an active non-top a is erased, starting with zeros at E={e₁,e₂}, the surviving column toggles them into exactly one zero j. Its off-diagonal support is therefore E△{j}: either one inactive address, or both inactive addresses and one active address. Consequently (1) every active non-top lies below an inactive address, (2) it has at most one active cover, and (3) having an active cover requires an inactive cover as well (one unique active cover alone cancels all higher Möbius entries). For any column the difference between active and inactive weights is at most one, from the baseline argument. In particular at most three globally minimal addresses can be active, by the column at output 0.
+
+If the inactive addresses are incomparable, no active non-top can have an active cover. Otherwise the necessary inactive cover is e₁, while the active cover must lie below e₂. In the interval ending at e₂ that is a unique cover, so μ(e₂,a)=0, contradicting the required support with two inactive addresses. No two non-top active members can then be comparable: any intervening inactive member would force comparability of the two inactive members, and a chain of active members would use an active cover. Nor can an inactive address be below a non-top active one. All those active members are thus globally minimal. This gives at most three of them and possibly the active top.
+
+For e₁<e₂, partition the active **non-top** positions into A below e₁ and B below e₂ but not e₁. A is an antichain: a cover toward a higher A member is active and neither inactive address can be a cover on any branch, contradicting (3). Its elements are minimal. B is an antichain too, since its sole upper cover must be e₂, by the single-inactive support form. Every B member not above e₁ is either minimal or covers an A member (no intervening active B or inactive address is possible). An A member can support at most one such cover. Counting the globally minimal active positions therefore gives |A|≤3 and at most three B members not above e₁. Finally erase e₁ itself. Its target coordinate was zero, so the remaining basis has all active coordinates and one inactive one. The output column formerly indexed e₁ now has among its active coordinates every B member above e₁ (they all cover e₁). It can include at most two of them, or it improves on the required minimum just by replacing its support. We get at most eight active non-top addresses, two inactive addresses and possibly the active top: k≤11.
+
+The two tests are independent of observed number-theoretic constraints, and do not forbid 37 reads with several incomparable maximal addresses. A finite audit enumerated 540,886 candidates with a greatest read, odd k≥9 and at most two inactive basis positions in the four-bit cube; none survived every erasure (the theorem alone forbids k>13). This audit uses the independently stated one-short criterion above, not an assumption of meet closure.
+
+```js
+const wt=z=>{let k=0;for(;z;z&=z-1)k++;return k;};
+const sub=(i,j)=>(i&j)===i;
+function rankBits(Q,b,N){
+ const q=Q.slice().sort((a,b)=>a-b),n=q.length;
+ const B=q.map((v,i)=>q.reduce((z,w,j)=>z|(sub(v,w)?(1<<j):0),0)), D=[];
+ function solve(t){let x=0;for(let i=0;i<n;i++)if(t>>i&1){t^=B[i];x|=1<<i;}return x;}
+ for(let j=0;j<N;j++)D.push(solve(q.reduce((z,v,i)=>z|(sub(j,v)?1<<i:0),0)));
+ return [solve(b),D];
+}
+function test(Q,b,N){
+ const n=Q.length,[u,C]=rankBits(Q,b,N),m=wt(u);
+ if(m<n-1)return false;
+ if(m===n){
+   if(C.some(x=>wt(x)>2))return false;
+   const E=C.filter(x=>wt(x)===2);
+   return !E.some(x=>E.some(y=>!(x&y)));
+ }
+ const z=((1<<n)-1)^u;
+ if(C.some(x=>wt(x&u)>1+!!(x&z)))return false;
+ const E=C.filter(x=>wt(x)===3).map(x=>x^z),F=C.filter(x=>(x&z)&&wt(x)===2).map(x=>x^z);
+ return !E.some(x=>E.some(y=>!(x&y))||F.some(y=>!(x&y)));
+}
+
+let tests=0,best=0;
+for(let mask=0;mask<32768;mask++){
+ const Q=Array.from({length:15},(_,i)=>i).filter(i=>mask>>i&1).concat([15]),n=Q.length;
+ if(n<9||!(n&1))continue;
+ const ms=[0,...Q.map((_,i)=>1<<i)];for(let i=0;i<n;i++)for(let j=0;j<i;j++)ms.push((1<<i)|(1<<j));
+ for(const z of ms){
+  const t=((1<<n)-1)^z;
+  const b=Q.reduce((B,q,i)=>B|((Q.reduce((v,p,j)=>v^+(sub(p,q)&&((t>>j)&1)),0))<<i),0);
+  let ok=true;
+  for(let i=0;i<n&&ok;i++){
+   const R=Q.filter((_,j)=>j!==i),v=(b&((1<<i)-1))|((b>>(i+1))<<i);ok=test(R,v,16);
+  }
+  tests++;if(ok){best=Math.max(best,n);if(n>13)throw Error("bound");}
+ }
+}
+console.log({tests,best});
+
+```
+
 ## Replay and reference points
 
 The finite replay exhausts 6,561 three-bit row/transcript pairs. For comparison it also implements the one-short exact test, obtained independently by [Neményi](https://github.com/eliottcassidy2000/math/blob/61d10ade13414b0adde224e48f3d5c71efb5bed3/research/gilbreath_pascal_raw_lane_near_saturation_matching_and_three_column_boundary_20261214.md): in restricted column-basis coordinates, an all-ones target permits singletons and pair columns only, with no disjoint pair edges when the permitted saving is one. With one zero target coordinate, nonsingletons must include it; the other part has one or two coordinates. The two-active edges must intersect pairwise and each active singleton flag must be in every edge. The short structural proof for the latter: pick a set of distinct nonsingletons in a candidate savings word. On active coordinates draw the selected edges, retaining the singleton flags. A component with v active vertices, m edges and f flags contributes at most v−m−f≤1−f to savings, before paying for the odd inactive coordinate when needed. Positive components are unflagged trees with all active degrees odd and hence odd m. If there is just one positive component, overall savings needs a zero-contributing component of odd cost to cancel its inactive parity. Such a component must contain a flag, disjoint from a selected edge in the first component. Two positive components supply disjoint edges. The forbidden combinations each conversely give a saving by themselves. Active basis-supported fills and the inactive singleton account for all remaining bits.
