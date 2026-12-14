@@ -1,0 +1,14 @@
+# Exact sparse Hall leakage can encode MaxCut with equal exit weights
+
+Any finite simple graph G with n≥2 vertices and at least one edge can be encoded by a positive Hall partner and a sparse allowed set on one prime-valuation rail. Its exact inverse amplification determines MaxCut(G).
+
+Let J be the graph on \(N=2n\) vertices consisting of two disjoint copies of G. Choose \(B>e(J)\) and make the coarse exit graph the complete graph of base edge weight B plus edge weight 1 on each edge of J. Use single-parent exits as supplied by the rail realization below, so the total incident mass D is constant. For a signed support I, the layer formula of the [signed boundary theorem](https://github.com/eliottcassidy2000/math/blob/6a74f48998a912e55d52afa048ec1991189adbec/research/erdos600_hall_sparse_exit_signed_boundary_frustration_20261214.md) gives leakage \(D-2W_{\rm cut}(I)/|I|\) for its indicator, where \(W_{\rm cut}(I)\) counts weighted opposite-sign pairs. Any support of size k<N has \(W_{\rm cut}(I)/k\le Bk/4+e(J)/k\); the full balanced cut has at least \(BN/4\). To guarantee strict dominance uniformly in k it suffices to choose \(B>4e(J)\). On the full support, balance is forced since an unbalanced cut has at least one fewer base edge and the perturbation is at most e(J). A balanced cut attaining twice MaxCut(G) is obtained by taking any optimal cut in one copy and reversing its signs in the other. Thus the exact unscaled leakage is
+$$
+h=D-BN/2-4\operatorname{MaxCut}(G)/N.
+$$
+
+## Realize the shared exits in one rational rail
+
+Choose allowed exponents \(s_i=2^i\) (i=0,…,N−1), whose oriented nonzero differences are distinct. For each intended two-parent exit {i,j}, reserve a fresh translated block of width greater than \(4\cdot 2^N\), with center t, and add the two shifts \(t-s_i,t-s_j\) with the chosen equal coefficients to the Laurent partner. Those shifts make the two intended parents meet at t. This ensures only the intended pair meets, and every other output in that block is a one-parent exit. No custom one-parent shifts are necessary: every parent sees the same total exit mass D, twice the sum of the pair weights. Give the partner a positive constant term for the inside response. Reserve disjoint translated blocks using the new exponent span \(2^N\); all shifts can be positive. This exact construction uses a large exponent range and does not give a polynomial bit-complexity reduction in ordinary graph encodings.
+
+The signed signed layer identity says the saving per unit input is \(2W_{\rm cut}(I)/|I|\), so the same support and balance argument applies. Every shift and input exponent is nonnegative and the coefficients are positive integers: they are already valid source/target Hall masses on slopes \(2^j\), realizable by trees. This exposes the combinatorial cost of exact sparse gluing. It neither binds polynomial computational complexity under a particular encoding nor solves Erdős #600.
