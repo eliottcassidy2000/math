@@ -55,3 +55,17 @@ if(rows.length!==70||scaled!==9468410163n)throw Error("CRT density");
 console.log(rows.map(z=>[z.Q,z.F,z.good]));
 
 ```
+
+## Dropping the safe-prime restriction gives 99.80785%
+
+The complementary-pair proof above uses **only primality of q and q≡3 mod 4**, not primality of (q−1)/2. The cyclic logarithm exists at every prime q, and the nonsquare chart and forced-divisor reciprocity are unchanged. Thus remove the second primality test in the replay, keeping all 337 primes q≡3 mod 4 in [11,5000]. They are pairwise coprime and coprime to 840. The same exact CRT product now certifies **99.8078502793%** of the hard progression. In the replay replace the final density assertion by `if(rows.length!==337||scaled!==9980785027n)throw Error("CRT density");`. Intermediate checks (rounded here):
+
+| Maximum q | Number of ports | Certified relative density |
+|---:|---:|---:|
+|83|11|89.660955%|
+|263|28|96.646211%|
+|839|73|98.966734%|
+|2000|153|99.537197%|
+|5000|337|99.807850%|
+
+This high fraction is not in itself a novel qualitative density phenomenon: each q already permits p≡−1 mod q, since the second target is then 1, and ∑_{q≡3 mod 4}1/q diverges. That elementary one-class bank can approach density one with no specified finite efficiency. The point here is the explicit **finite** improved proportions from a cheap residue check, and exact reproduction of the previous five cases without an exhaustive divisor-multiset search. This is still not coverage of every class or an unrestricted exception theorem.
