@@ -63,3 +63,7 @@ for(let m=1;m<=5;m++)for(let h=1;h<=5;h++)if(m+h<=8)for(const w of [[3,4,1],[5,2
 }
 console.log(count);
 ```
+
+## Fair divided bits: remaining rectangular cases
+
+If q=1/2 the live bank needs only one law, since every translation of a fair fresh word is itself fair. This law assigns positive mass to a future containing 2, so is independent of the entire already-odd bank. Consequently both ranks are 2 if p=1/2. For biased p they are 2^m when m≤h, and 2^h+1 when m>h. The same rows are the nonnegative factorization. This agrees with [Neményi's parallel complete balanced-cut classification](https://github.com/eliottcassidy2000/math/commit/8f8b0c09ae9ca82fe76b210ca6baa58f510f1fdb), with the new unbalanced step being the change at m>h.
