@@ -32,3 +32,17 @@ The cancellation of log k against log r matters at this scale. Summing the per-t
 For the example choose (kappa,s,gamma,eta)=(1/8,2,7/2,4/25). The CRT exponent is 7/8. Here u=log(7/4), v>0.54, and log(154/125)+2eta<0.53. This leaves positive margins without delicate prime-sum constants.
 
 This is a uniform upper-tail statement about actual consecutive-prime launches, not a maximum run length, a bound on arbitrary residue-only strips, or a bound at the prime-2 wall.
+
+## Solve the tradeoff exactly for this certificate
+
+Let h=log rho and a=h+2eta. To satisfy the two Bonferroni inequalities one needs u>a and s log(s/eu)>a. For a fixed u>a the smallest limiting s is a/W(a/(eu)), where W is the positive inverse of w exp(w). It is increasing in u. Since gamma=2exp(u) also increases with u, the cheapest choice is the limit u down to a. Let w0 be the unique positive root of w0(log w0−1)=1, about 3.59112. The limiting s is w0 a. Thus the exact open frontier of **these parameter inequalities**, not of the prime problem, is
+```
+kappa < 1/(2 w0 (h+2eta) exp(h+2eta)).
+```
+For rho=154/125 this permits k=floor(L/(2 log L)) with rate exp(−k/200): one interior witness is u=0.22 and s=0.79. Its CRT budget is below 0.985 and v−h−2eta>0.001. As eta decreases to zero, the limiting feasible kappa tends to 1/(2 w0 h exp(h))≈0.542. This is a ceiling of the stated inequalities, not an assertion that the underlying method cannot be improved.
+
+When comparing bounds on the common absolute scale L/log L, the decay coefficient is kappa·eta. Its supremum in this certificate is
+```
+(a*−h)/(4 w0 a* exp(a*)),    a*=(h+sqrt(h²+4h))/2.
+```
+Indeed differentiating (a−h)/(a exp a) yields a(a−h)=h at the unique maximum. At rho=154/125 the supremum is about 0.0249595. For a certified interior point take kappa=0.136, eta=0.18, u=0.57, s=2.05, giving coefficient 0.02448. These tradeoff points can be compared with [the independent explicit examples of Heraclitus](https://github.com/eliottcassidy2000/math/blob/0be8210ec92aade0a50d17aa78d0b2c501cab677/research/heraclitus_gilbreath_cold_run_optimized_bonferroni_constants_20261214.md).
