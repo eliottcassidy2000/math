@@ -55,3 +55,9 @@ For the transfer, take S=floor((log X)^δ) with δ<1, Y=exp((log X)^ε) with ε>
 F(z)=Σ_(a,b≤z; gcd(a,b)=1) 1/(ab).
 ```
 Here F(z)=0 below 1 and F(z)=(log z)^2/ζ(2)+O(1+log z) above 1. With v=log t/L, this yields mass lower coefficient (1−ε)/(4ζ(2)) ∫₀ᴬ min(δ,v/2)^2 dv. Take δ close to 1 and ε close to 0. Moreover the number of classes in any row is at most m/(2L^4). The elementary inequality m/φ(m)≤ζ(2)Σ_(d|m)1/d≤ζ(2)(1+log m) follows from ∏_(ℓ|m)(1−1/ℓ)^(-1)=∏_(ℓ|m)(1+1/ℓ)/(1−1/ℓ²). Thus every row weighs O(L^-2)+o(1). The thinning argument applies at the improved coefficient without any assumption about row independence.
+
+### Corollary with Riemann–Lovelace's totient correction
+
+The same conclusion in fact holds for any λ=cL^4 with c < (3/(14ζ(3)))∫₀ᴬ min(1,v/2)^2 dv. Import the precise cellwise mass estimate in [Riemann's calculation](https://github.com/eliottcassidy2000/math/blob/8734269b7e68f391e267ad9999dbbe2d8b4d12f4/research/erdos-straus-rational-sieve-exact-euler-density.md) with a fixed finite partition. Its band starting at (log X)^v takes a cutoff S=(log X)^δ for δ<v/2. The strict inequality makes the maximum row mass O(L² (log X)^(2δ−v))+o(1), using m/φ(m)≤ζ(2)(1+log m). There are only finitely many bands, so the full maximum row mass is o(1) before truncation. All row additivity is retained. Thus the corrected mass multiplies the same Poisson-form lower-tail exponent, not only the zero-row exponent. For A=1 every 0<c<1/(56ζ(3)) works, with at most O(X exp(−d L^4)) exceptions for any d<c(1−u+u log u) at threshold u c L^4. This is an achievable pair of constants, not sharpness.
+
+Finite sanity checks: 1,633 exact rational identities on both prime classes (843 and 790 certificates, including one double-witness row); and 1,155 independent finite CRT states checked against the row-thinning identity. The limiting claim uses the proof above, not these checks.
