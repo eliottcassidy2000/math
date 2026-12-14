@@ -34,6 +34,14 @@ and proving the claim. The known (2,3) footprint is the first instance, not an e
 - [Marked integral lattice](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/marked-integral-lattice): use balance in the quotient lattice before bounding support. Here the absolute lattice mass advances by two units, not one; the Newton/Smith setting is an analogy, not this norm.
 - [Across-fold seams](https://github.com/eliottcassidy2000/abstract-structures/tree/main/concepts/cross-fold-seams): retain the paired signed prefixes instead of only the separate costs. The two cuts needed here are u_0 and U_1, not an automaton or prime-gap statement.
 
+## A first bound in the three-sheet quarter window
+
+For the bank {2,3,5}, there is no quarter (an odd numerator over four) below normalized cost 9. Thus the three-axis witness bounds the first quarter between 37/4 and 47/4.
+
+To see the lower bound, assume cost <9. A prime-free block b≥2 cannot use a high 5-level. Such a block, or any block with an entirely binary axis, contributes only a half-integer or integer. A quarter therefore requires the b=1 block to use all three high directions. Its only possible high 5-level is exponent 2. Write its slices as u, −u−d, d. The 5-direction cost alone is (||u||₁+||d||₁)/4. The high slice d has absolute mass at least 20. It cannot contain a high exponent of p=2 or 3: on such a p-slice, divisibility by 5p and balance on the remaining axis give absolute mass at least 10p; balance in the p-direction doubles that bound for d, making the normalized cost at least 5p≥10. Hence u must contain both a high 2-row and a high 3-column.
+
+In u, pick a high 3-column. If it has a nonzero high 2-entry, the entry is divisible by 6; cancellation first in that column and then on the other axis gives ||u||₁≥24. Otherwise the column is supported just at 2-levels 0,1, with absolute mass at least 6. The same two rows need at least 6 more mass outside that column, and the high 2-row has absolute mass at least 4 disjoint from both rows. Either way ||u||₁≥16. The 5-direction total is at least (20+16)/4=9, a contradiction. This bounds but does not locate the first quarter.
+ 
 ## Independent replay
 
 Compare the formula and the integrality bit to the original sitewise norm on 1,426 columns across twelve pairs. This is a check, not the proof of the universal bound.
