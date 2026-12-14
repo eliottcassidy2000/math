@@ -52,3 +52,27 @@ for(const z of grid(10)){
 ~~~
 
 This is about the binary cyclic four-clock, not the Klein group, larger binary residue fields, or the actual prime wall.
+
+
+## Sharp filtered stopping digit, not just the last bad seed
+
+The [general filtered bound](https://github.com/eliottcassidy2000/math/blob/6ed1967d72910a2384b1cccccd87fc3b7663f2e5/research/rule90_terminal_conductor_boundary_every_prime_filtered_precision_20261214.md) gives 4e+2 comparison digits sufficient to force e zero coefficient digits on this clock. The valuation calculation above closes the exact threshold: **3** comparison digits for e=1, and **4e** for every e≥2.
+
+For r≥3 let m=min(v₂(X),v₂(Y)). Both branches already give m≥1, and v₂(t/2)≥2m. Since the coefficients are X−t/2, Y+t/2, −X−t/2, and −Y+t/2, their common valuation is m (with valuations truncated at the modulus when necessary). In the ordinary branch the smallest m is A=floor((r+1)/4), attained by X=2^A, Y=0. In the exceptional branch at r=4l+3 with l≥1 it is l. Thus the minimum is 1 at r=3 and floor(r/4) at all r≥4.
+
+For an explicit last failing vector at e≥2 set l=e−1, r=4l+3, X=2^l, Y=2^(3l), and let t be the unique even solution t−t²≡2(Y²−X²) mod 2^r. Its valuation is 2l+1. Then XY and t²/4 are both 2^(4l) mod 2^(4l+1). This witnesses every claimed threshold sharply. A simple calculation can produce t: start at 0 and iterate t←2(Y²−X²)+t² modulo 2^r; on even t each iteration gains a binary digit.
+
+On the equally wide [Klein clock](https://github.com/eliottcassidy2000/math/blob/1a6de3316930fae477000e5c8a0077779e30f51a/research/rule90_elementary_four_eight_clock_exact_finite_census.md) the sharp comparison precision is instead **2e+1**. More generally for an elementary binary clock whose last primitive zero-augmentation solution occurs at precision R₀, it is 2(e−1)+R₀+1. There the address-squared map vanishes on the augmentation ideal, so dividing a solution of common coefficient valuation s by 2^s reduces its available precision by exactly 2s. Both the upper bound and sharp witness follow from the last primitive precision. In particular the elementary eight-clock uses **2e+2** at every e≥1, unlike the cyclic eight-clock's 12 digits already for one output digit.
+
+~~~js
+for(let e=2;e<=40;e++){
+ const l=BigInt(e-1),r=4n*l+3n,M=1n<<r,mask=M-1n;
+ const X=1n<<l,Y=1n<<(3n*l);
+ let t=0n;
+ for(let j=0n;j<=r;j++) t=(2n*(Y*Y-X*X)+t*t)&mask;
+ const a=X-t/2n,b=Y+t/2n,c=-X-t/2n,d=-Y+t/2n;
+ const E=[a*a+c*c+2n*b*d-a-c,2n*(a*b+c*d),b*b+d*d+2n*a*c-b-d,2n*(a*d+b*c)];
+ if(E.some(v=>(v&mask)!==0n)||[a,b,c,d].every(v=>v%(1n<<BigInt(e))===0n))
+  throw Error("filtered witness "+e);
+}
+~~~
