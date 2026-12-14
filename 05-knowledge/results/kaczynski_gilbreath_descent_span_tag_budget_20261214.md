@@ -1,6 +1,6 @@
 # Descent sets price the exact tagged Gilbreath span
 
-[Euler's positive boundary coordinates](https://github.com/eliottcassidy2000/abstract-structures/commit/0fbfa82b7f8df9249bb465e55f3c0341256fbf39) express every constant-direction row stack by repeated marked integration. [Hadamard's simplex budget](https://github.com/eliottcassidy2000/math/blob/626101806c8f0bc32dadbd04f1325c2ba12982ff/research/hadamard_gilbreath_left_run_simplex_height_20261214.md) treats an all-left stack. The exact cost for **any turning word** ending in a constant row is a binomial count times a permutation descent count. With CRT tags, the same coefficients give the exact smallest span and the entire reachable-span semigroup, not an approximation from only a marginal residue check.
+[Euler's positive boundary coordinates](https://github.com/eliottcassidy2000/abstract-structures/commit/0fbfa82b7f8df9249bb465e55f3c0341256fbf39) express every constant-direction row stack by repeated marked integration. [Hadamard's simplex budget](https://github.com/eliottcassidy2000/math/blob/626101806c8f0bc32dadbd04f1325c2ba12982ff/research/hadamard_gilbreath_left_run_simplex_height_20261214.md) treats an all-left stack. [Shannon independently gave the same descent coefficient and a pointwise refinement](https://github.com/eliottcassidy2000/math/blob/0a456b8e679f5b0e9e880a6470d107572e54f802/05-knowledge/results/shannon_gilbreath_sharp_one_spare_three_decks_20261214.md#eulers-inverse-coordinates-have-permutation-descent-weights). The exact cost for **any turning word** ending in a constant row is a binomial count times a permutation descent count. With CRT tags, the same coefficients give the exact smallest span and the entire reachable-span semigroup, not an approximation from only a marginal residue check.
 
 ## The coefficient is the number of legal orders of removed positions
 
@@ -29,3 +29,21 @@ and its exact generating series (counting gap rows) is z^S_min ∏_r (1−z^(Q C
 If g=gcd(C_0,…,C_k), all large spans in the class S_min modulo Qg are attainable, by the elementary numerical-semigroup argument: after dividing by g, the generators coprime jointly generate every residue modulo the least generator, and have nonnegative representatives in every residue (a finite cyclic semigroup of residues is a group); add copies of the least generator thereafter. Below that conductor the semigroup formula is exact. For primes p>k+1, the p-part of g is exactly that of w, because (r+1)binom(w,r+1)=w binom(w−1,r), while C_0=w. Thus only primes up through k+1 can remove prime factors from the obvious total-width step.
 
 Example with w=5 and Q=3: take all three marks to be −1 mod 3 in the RL stack. The representative b_r=2 doubles the minimal gap row to (2,10,16,20,22), so the supplied gap residues are (2,1,1,2,1). A lift preserving that tag frame must have span at least 70; the exact span set is 70+15 Z_≥0. Both the old untagged bound 35 and the aggregate residue alone miss the starting cost. Not every translated point residue pattern need be reduced at every tag prime, and none of these integer realizations is claimed to be a consecutive-prime sequence.
+
+## All masks: the leading count is the same in every compatible tag chart
+
+[Gauss's tie-rank theorem](https://github.com/eliottcassidy2000/math/blob/403d84aae9eca8f890b1cf68371ad8b48d1e40a3/research/gauss_gilbreath_deletion_span_and_tie_rank_20261214.md) gives the sharp exponent for a general realizable mask. There is also a uniform local limit on integer pools, with an explicit leading constant and a sharp compatibility test.
+
+Compile the tie equations A x=0 and the strict inequalities, as in the tie-rank theorem, and put V=ker_Q(A), L=V∩Z^m, d=dim V. Use the real span V_R. Let K be the bounded region in V_R cut out by 0<x_0<…<x_(m−1)≤1 and all the strict comparison inequalities. Its volume relative to the covolume-one measure for L is V_M>0. A residue vector mod Q is compatible exactly if it is in the image of L (equivalently, satisfies all equations in the *saturated* row lattice, not necessarily just the displayed equations modulo Q). In fact diagonalizing a basis for that saturated row lattice over the integers turns the constraints into coordinate zeroes, so there are exactly Q^d compatible tags.
+
+For any compatible tag and any integers P,Q≥1, the number of matching ordered selections in {1,…,P} is
+
+    V_M (P/Q)^d + O_M((1+P/Q)^(d−1)).
+
+Indeed the selected tag is one coset of QL, since L∩QZ^m=QL. In a fixed lattice basis and after scaling by Q, count a translate of the integer lattice in (P/Q)K. Tiling by unit cells changes the volume only near the finitely many faces of this fixed bounded polyhedron; their bounded-thickness neighborhoods meet O_M((1+P/Q)^(d−1)) cells, uniformly in the translate. Boundary inclusion conventions change only that error. Incompatible charts contain no matching selections. Thus when Q=o(P), the matching tuples are asymptotically equidistributed over all *compatible* charts, even with the modulus growing. This is not a distribution theorem for prime selections.
+
+For the constant-terminal row cone above, the free translation x_0 and the k+1 marks are integral lattice coordinates (marked integration and its inverse use only integer operations). Writing D=k+2 for their total dimension, the box condition is a simplex x_0+Σ C_r a_r≤P with all coordinates positive, so V_M=1/(D!∏ C_r). In compatible fixed tags the exact generating series for the cumulative count as P varies is
+
+    z^(b_start+S_min) / [(1−z)(1−z^Q)∏_r(1−z^(Q C_r))],
+
+where b_start is the least positive representative of the initial point's residue. The factors distinguish arbitrary box slack, a tagged translation, and the genuine height costs. They are not interchangeable.
