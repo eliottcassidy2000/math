@@ -44,3 +44,9 @@ function check(n,max) {
 for(const [n,counts] of [[2,[4,3,3,3,3]],[3,[8,8,8,8,8]],[4,[16,8,5,5,5]],[5,[32,32,32,32,32]],[6,[64,21,21,21,21]],[8,[256,48,16]]])
   if(check(n,counts.length).join()!==counts.join())throw Error(n);
 ```
+
+## Finite abelian groups and arbitrary residue prime
+
+The classification is not specific to a one-dimensional clock. Let G=P×M be any finite abelian group, with P its p-primary factor and |M| prime to p. On Z_p[G] take the ring endomorphism σ(g)=g^p. In each finite-field factor of F_p[M], every admissible mod-p stencil on P is zero or one group element of P times a nonzero field scalar. It has the same unique Teichmüller lift. Thus the total number is ∏_i [1+|P|(p^(e_i)−1)], with e_i the residue degrees of the prime-to-p factors. This applies to rectangular cyclic tori and finite abelian multiplication groups without identifying the different adjacency stencils.
+
+Indeed the prime-to-p group algebra splits into unramified rings by characters (the character values are roots of unity of prime-to-p order, and the Fourier denominator |M| is a unit). Let p^h be the exponent of P. After normalizing augmentation as above, W^(p^h)=1; character evaluation and inverse Fourier transform on P put each coefficient in (1/|P|)Z[ζ_(p^h)] ∩ O_i. The translated p-power cyclotomic polynomial is Eisenstein, so the same disjointness argument makes these coefficients ordinary integers. Parseval and augmentation again give a single group element. No corresponding classification for nonabelian groups is asserted; in that case the p-power map need not even define the required ring homomorphism.
