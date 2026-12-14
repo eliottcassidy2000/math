@@ -1,0 +1,32 @@
+# Actual large prime gaps rule out any fixed-depth cap handoff at the Gilbreath boundary
+
+The [dyadic cap-two handoff](https://github.com/eliottcassidy2000/abstract-structures/commit/c81edfb43390502bceeabaf8ab073dc6e2cbefb1) is exact once the required predecessor cone is bounded by two. The [five-cycle wheel argument](https://github.com/eliottcassidy2000/math/commit/46a19835a51ce9b238b07f0a31ab780adfaf6b2d) supplies such a handoff for a restricted input cap. Can a proof extend it by choosing a larger *fixed* depth in the actual prime table? No: an unconditional prime theorem supplies hot right edges at every fixed depth, **in the predecessor cone of the marked prime-3 apex**, not just in distant unrestricted windows. It also supplies two-sided hot contacts around one bounded strip.
+
+## A two-sided exact identity
+
+Write \(D\) for adjacent absolute difference. Take a positive central block \(b=(b_0,\ldots,b_{k-1})\) of half-gaps, with every entry \(\le C\), and put adjacent half-gaps \(A,B\) at its two ends. For \(1\le d\le k\) define the left and right charges
+\[
+L_d=\sum_{j=0}^{d-1}(D^j b)_0,\qquad
+R_d=\sum_{j=0}^{d-1}(D^j b)_{k-1-j}.
+\]
+If both \(A,B>(k+1)C\), then through depth \(k\) their two outer contacts are exactly \(A-L_d\) and \(B-R_d\), changing by at most \(C\) each level. All output cells wholly inside the strip are \(\le C\). The first cell with both hot inputs in its cone occurs at depth \(k+1\), and is exactly
+\[
+\big|A-B-(L_k-R_k)\big|,\qquad |L_k-R_k|\le(k-1)C .
+\]
+Proof: up to depth \(k\), each edge sees its own previous height followed by a cell of the isolated bounded block. Its charge is subtracted without changing sign because each total loss is at most \(kC\). At depth \(k\) the two contacts are adjacent, so the next update is their absolute difference. The final charges in \(L_k\) and \(R_k\) are the same one-cell apex of \(b\), giving the sharper bound. Reflection exchanges the charges; replacing both by a common count need not preserve the result. This is an exact variable-width two-spike seam, rather than two independent persistent orange marks.
+
+## The contacts occur on the actual consecutive-prime tape
+
+Use [Pintz, *On the ratio of consecutive gaps between primes*, Theorem 2 and its block construction](https://arxiv.org/pdf/1406.2658#page=11). For each fixed \(k_0\), it gives a bounded-diameter block of at least \(k_0\) consecutive primes, surrounded on both sides by gaps of diverging size; the ratio of the smaller outer gap to the maximum internal gap diverges. The block occurs at prime indices of order \(N\) for each sufficiently large \(N\). One may take a fixed finite upper bound on its length depending on \(k_0\), since the diameter is fixed. Denote the internal **half**-gaps by \(b\), the outer halves by \(A,B\), and fix \(k_0>d+1\) before taking \(N\) large.
+
+It follows that, for every fixed depth \(d\), the \(d\)-th half-gap row contains on the actual prime tape a bounded block of cells flanked in the same row by pairs of neighboring contacts of arbitrarily large height. In particular it is unbounded and has arbitrarily large jumps across an adjacent cell: the first internal cell after a hot contact is \(\le C\). This conclusion holds even after discarding any fixed initial prefix of primes. On either side of the block the short trace, divided by its outer gap, tends to a unit edge spike through every fixed number of levels; its finite correction is the displayed marked sum, not a free random drift. The hot heights at any fixed depth are asymptotically the outer gaps, since \(0\le L_d,R_d\le dC\). For the right gap \(B\) preceded by the bounded block, these hot heights are literally the **rightmost entries** of the triangle of the prime prefix ending at that gap's right prime.
+
+## Consequence at the boundary, not a counterexample to Gilbreath
+
+Take such a prefix, starting at prime \(3\) and ending at the prime after the large right gap. Its final half-gap apex has the depth-\(d\) rightmost hot entry in its depth-\(d\) predecessor row. Hence for every *fixed* choice of \(d\) and cap \(H\), there are arbitrarily late **actual boundary prefixes** whose entire depth-\(d\) predecessor row is not capped by \(H\). A route that demands one fixed global cooling depth for every prime prefix cannot apply to those prefixes. In particular the five-cycle certificate followed by a fixed dyadic repeat test cannot simply be invoked on all cones.
+
+There is also a necessary deep-charge bound in the terminal-fold model. If \(B\) is the new last half-gap and \(c_j\) are the right-edge drivers from the prefix before that gap, the first \(d\) such drivers each have size at most \(C\). If the conjectured new apex is at most one, the drivers **after** this fixed warm segment have to supply at least \(B-dC-1\) total mass: every fold \(y\mapsto |y-c|\) can decrease a nonnegative \(y\) by at most \(c\). Thus a proof has to either track a genuinely deep comparison of a large gap, or retain another coordinate carrying the same charge; a fixed shallow budget is quantitatively impossible.
+
+This leaves a useful falsifiable test for an adaptive seam. After the first crossing between the two hot contacts, the unknown quantity is \(A-B\) corrected by \(L_k-R_k\), not the maximum of the two gaps. Pintz's theorem supplies the two large gaps but does not bound their difference or its sign. Analyze when that signed seam has a legal continuation through the real deeper drivers. None of the foregoing claims that a leftmost apex ever exceeds one, and no claim is made that the bounded central gap cap from Pintz is five or any other specified small constant.
+
+**Archive draws.** [The rightmost binary impulse](https://github.com/eliottcassidy2000/math/commit/5629e3671a9c4333175bf35c7ceb962edeb856ba) locates the worst delayed synthetic spike; Pintz supplies a real bounded mouth next to an unbounded one. [Staircase Walsh cancellation and oblong fugacity](https://github.com/eliottcassidy2000/math/commit/34053d3a6ae56dc3159139c9bfd49c05a5c3cc5d) separates a signed difference from the size of the underlying terms, as the two-spike seam requires. [Metagraph partial odd-cycle packing](https://github.com/eliottcassidy2000/math/commit/ca38e476380f790c585c83a55550197cb7168705) separates what happens on the retained connected support from what can be inferred by completing it; the bounded strip is retained, not periodically padded.
