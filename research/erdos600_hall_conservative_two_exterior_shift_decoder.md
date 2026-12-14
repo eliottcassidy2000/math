@@ -67,3 +67,21 @@ for(let c=0;c<125;c++){
 }
 console.log("125 exact comparisons passed");
 ```
+
+
+## Bounded shift faults need not become terminals
+
+For the same normalized two-exterior model, suppose deleting k supplied rows makes the shift family a gradient. Keep the original h terminal coordinates. Use the gradient on the good rows to shift all exterior vertices as before. Each marked row is then a shifted difference `c|w_u−w_v−Δ_i(z)|` with a rational linear form Δ_i. It still contributes to leakage; at pinned z this table is Monge on the common ordered labels, since `|s−(t+c)|` is Monge for any fixed translation c.
+
+Define the at-most-3^k linear forms
+```
+ C = {Σ_i ε_i Δ_i : ε_i∈{−1,0,1}}.
+```
+In the active-zero graph every simple path or fundamental cycle uses each marked row at most once. Thus every active cycle imposes a zero of one form in C, and along a spanning tree of each active component all vertex values are one anchor form plus a member of C. Each component must be anchored whenever an original terminal is live: varying an unanchored component by a common scalar would add an independent null direction. Other anchors must agree after the corresponding path transport, giving terminal equations L−L′+D=0 with original anchor forms L,L′ and D∈C. The terminal-only rows still give their own equations. Conversely these path and cycle equations are exactly the elimination of the active component equations, so their rank on the live terminal set is h_live−1.
+
+Therefore no extra terminals are needed. Use those terminal hyperplanes in place of the old menu, and the free alphabet of evaluated forms L+D together with zero. The same exact min-cuts yield runtime
+```
+ 2^h · 3^{k max(h−1,0)} · (m+n+1)^{2 max(h−1,0)}
+      · poly(3^k,input bits).
+```
+In particular this is fixed-parameter in the number of shift faults for any fixed original terminal count: the polynomial exponent in m+n does not grow with k. With all terminal values zero, even the marked shifts vanish, so the old nonnegative LP still applies. Unlike a general gain-ungauged row, a marked shift does not interfere with the single ordered comparison used by the cut.
