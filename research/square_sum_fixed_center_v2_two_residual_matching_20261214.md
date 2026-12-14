@@ -25,3 +25,19 @@ For a path of ℓ≥1 edges, a matching of size ceil(ℓ/2) loses floor(ℓ/2) r
 H_C(r) ≥ (256/205)² r² − O_u(r).
 ```
 This refinement only uses path arithmetic: the partner map is injective and one in four residual links can run into another source.
+
+## Exact residual matching density: the coefficient is at least 25/16
+
+Let f(B)=(3B+5u)/4. The residual path graph uses the source class B≡b₀ mod 8. For every j≥1, the set of starting B for which the first j successive edges exist in the unrestricted arithmetic progression is exactly one residue class modulo 8·4^(j−1). Indeed it holds for j=1. If the class has been fixed through j edges, then as B runs through that class with step 8·4^(j−1), its j-th image runs with step 2·3^j. The images are odd, so exactly one in four starting points gives an image again in the source class modulo 8. This proves the next congruence and uniqueness.
+
+In the physical interval, discard a fixed lower interval B≤J with J>5u. Any edge with both ends above J descends. The number E_j of consecutive strings of j edges in the residual path graph through T is
+```
+E_j = T/(8·4^(j−1)) + O_u(1)
+```
+uniformly in j. To see the lower-boundary error, f^j(B)=5u+(3/4)^j(B−5u), so the requirement that the final image exceed J excludes at most O_u((4/3)^j) possible starting integers from the bottom, or O_u(1) points of the indicated residue class. The upper boundary excludes none beyond B≤T, by descent. There are no strings longer than O_u(log T), by the same iterate formula.
+
+For a path of e edges, the alternating sum over j of max(e−j+1,0) is ceil(e/2), its exact matching number. Sum over paths. The geometric series of the E_j main terms gives T/10; truncating it at the maximum possible string length costs O_u(log T) or less, since the displayed uniform bound forces the first absent term's main term to be O_u(1). Thus the residual matching number is **T/10+O_u(log T)**, or M/80+O_u(log M) in physical roots. Combined with the first bank, the full matching has M/5−O_u(log M) edges. This proves
+```
+H_C(r) ≥ (25/16)r² − O_u(r log(2r)).
+```
+The coefficient is a lower bound for the full physical graph; the exact matching statement concerns only this residual affine path family.
