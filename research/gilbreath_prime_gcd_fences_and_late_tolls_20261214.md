@@ -18,4 +18,18 @@ Consequently a height >=2 at the prime-3 wall at depth t with last positive paym
 
 In the other direction, every infinite route from a fixed origin must skip infinitely many siblings **not divisible by M** for any M>=2. Otherwise the path eventually stays in one column (it can only move left finitely often) and the next column would be zero modulo M forever. By the extreme-entry criterion the corresponding row tail would be zero modulo M, contradicting gcd one. Nonnegative counting toll and finite branching give uniform finite deadlines for each fixed origin and finite budget of such nonmultiple skips.
 
+## 3. The mod-three prime wheel excludes height-four origins too
+
+The only possible first skipped top gap for a height-four origin to reach height at least two is 1 or 2 (top gaps are positive). A neighboring pair of half-gaps (4,1) in either order is impossible in the actual tape: both entries are 1 mod 3 and two consecutive such steps cover all three prime residues mod 3. The exceptional prime 3 could only be the first of this triple; the actual first pair is (1,1). The other first cost, 2, leaves exactly height two and permits no later positive payment. Part 1 rules that out at the wall. Thus **every violation must start at a half-gap of at least five**.
+
+For height five, the first payment 2 is impossible because (5,2) in either order are both 2 mod 3, causing the same forbidden triple. A first payment of 3 is a one-payment path at height two, already excluded. The first payment is therefore 1. The pattern (1,2) is impossible: both initial gaps (5,1) are odd, and every later skipped height in that pattern is even. The expanding interval lemma mod 2 would keep the entire top interval odd, which the wall prefix refutes. The only possible payment lists are consequently (1,1) for final height three and (1,1,1) for final height two, with arbitrary zero stretches not yet excluded.
+
+## 4. A quantitative late-payment bound even for moving origins
+
+Fix a prime ell. At any wall depth t and for every positive wall height h divisible by ell, a route attaining h must have its final positive payment after row c_ell log log t for all sufficiently large t. There is no upper bound assumed on h or on the origin index.
+
+Indeed if the last positive payment is at row r, that row's entire first t−r+1 entries vanish modulo ell by part 1. If the top support contains a run of r+1 consecutive primes all in one class mod 2ell, its r gaps produce a zero modulo ell at row r−1. The first t−r+2 entries of row r−1 were constant mod ell (each of their adjacent differences in the row above is zero mod ell), so all those entries are zero. The same prime run also supplies a zero in every lower row, so induction forces every top gap in the support to be zero mod ell. The real first gap is 1, a contradiction. The r=0 assertion is direct.
+
+By [Maynard's Theorem 3.3](https://arxiv.org/abs/1405.2593), at fixed modulus 2ell there is a same-class string of at least floor(c log log x) consecutive prime gaps beginning below x and of total span O(log x), for all sufficiently large x. Use x=t/2, so the whole string is inside the first t+2 odd primes. If r is at most that many gaps we have the forbidden run. In particular this bound is universal for *even* violating half-gap heights by taking ell=2, and holds uniformly for any fixed finite set of prime factors. It is a restriction on the timing of the last payment, not a lower bound for the final payment's size.
+
 [Replay](https://github.com/eliottcassidy2000/math/blob/16329fb967e8da8a67026c0b2386af91ae73e0d5/research/gilbreath_prime_gcd_fences_and_late_tolls_20261214.js) checks the deterministic marked suffix and one-payment lock, not Shiu's analytic theorem.
