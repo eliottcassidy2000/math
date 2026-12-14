@@ -25,3 +25,15 @@ with absolute error constant, and is at least 1/27−O(1/N) whenever N≥120(D+1
 - [Circular chord metagraph](https://github.com/eliottcassidy2000/math/blob/17fec889c635afcdee6d7750133e3a2f18e07287/05-knowledge/results/circular_chord_tilings_gauss_metagraph_20261208.md) distinguishes an address from a displacement. Here the translation b sets an address, while its relevant cost is the mean remaining absolute displacement.
 - [Berggren–Moore observer lag](https://github.com/eliottcassidy2000/math/blob/17fec889c635afcdee6d7750133e3a2f18e07287/research/berggren-pythagorean-moore-observer-lag.md) separates dynamics from a chosen read. Here the exact binary kernel and the boundary cost of an approximate read are also inequivalent.
 - [Wild dyadic Frobenius lift counts](https://github.com/eliottcassidy2000/math/blob/17fec889c635afcdee6d7750133e3a2f18e07287/research/wild-dyadic-frobenius-antiisometry-lift-count.md) price a failure on the specific next layer. Here the extra ledger is not rank but the triangle rows that meet the mark once.
+
+## Optimize the marked fraction, not just the translation
+
+[Hadamard’s concurrent half-interval computation](https://github.com/eliottcassidy2000/each-problem/blob/0dc66009b621e73ad59d2657c90dfb9e95c206a5/erdos-600/approximate-parity-progression-aligned-intervals.md) is the choice β=1/3 and gives the same formula at that point, with relative gain 1/8−(9/4)μ/N. Put x=μ/N. For every β∈[1/4,1/3], provided the same shift spread is at most the interval lengths (true already at the no-wrap size N>40(1+max S) for large N), the limiting gain is
+
+    g(β,x) = (1−3β/2−x)/(1−β)² − 1.
+
+For x∈[0,1/16], differentiating shows the optimal density is β*=(1−4x)/3 in that interval. Round the corresponding interval length to the nearest integer. This gives
+
+    g(β*,x) = (1−16x)/(8(1+2x))
+
+up to O(1/N), uniformly on that range. The gain stays positive up to x=1/16 rather than x=1/18 from half-intervals. This threshold is exact for the translated-interval construction wherever the displacement bound applies: requiring g>0 is x<β/2−β², whose maximum over β is 1/16 at β=1/4. No optimality claim is made for disconnected marks, other triangle repairs, or the extremal problem.
