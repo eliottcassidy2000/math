@@ -1,0 +1,13 @@
+# The first two positive binary leakage values are separated
+
+In the full n-site model of [binary-weight Hall leakage](https://github.com/eliottcassidy2000/math/blob/4240a641f3a7ac7647c81f6c8b016e1a21a44251/research/erdos600_hall_binary_integer_universal_leakage_gap_sharp_20261214.md), rows may have one or two nonzero entries, with integer magnitudes 1 or 2. For every n≥2, the **second smallest distinct positive optimum** is
+$$
+\frac1{3\cdot 2^{n-2}-1}.
+$$
+It is attainable with positive coefficients and no unary rows even in the underlying-path model if parallel rows are permitted and n≥3.
+
+Take a primitive active-tree optimizer. Its k live magnitudes are powers of two, with minimum 1 and maximum \(2^K\). Every level from 0 through K occurs. If \(K\le n-2\), summing one of each level and bounding all remaining sites by \(2^K\) gives total mass at most \((n-K+1)2^K-1\le3\cdot2^{n-2}-1\). The integer output norm is at least one, giving the second-gap lower bound in this branch. If \(K=n-1\), the source mass is exactly \(2^n-1\). Unless the output norm is one (the first optimum), it is at least two, and \(2/(2^n-1)\ge1/(3\cdot2^{n-2}-1)\), with strict inequality for n≥2.
+
+For the upper example use an anchored path whose first \(n-2\) edges double the magnitude and whose last edge keeps it constant. A unit unary row at the initial site costs one on the transported vector; the mass is \(1+2+\cdots+2^{n-2}+2^{n-2}=3\cdot2^{n-2}-1\). This row matrix is invertible, and the unit-impulse column at the unary row has at least as much absolute mass as any other column: another impulse first appears at one path vertex with magnitude one, then its downstream amplification is no greater than the corresponding suffix of the unary impulse. The largest inverse-column mass therefore gives exactly the displayed optimum, including n=2. Alternatively the first-gap rigidity excludes \(1/(2^n-1)\) here, since the unique zero comparison on the final pair has unit ratio rather than 2. For n≥3 replace the initial unary by the extra parallel row \(|x_0+x_1|\). This still charges one to the same primitive vector. Full rank holds, and [sharp unary-free multigraph rigidity](https://github.com/eliottcassidy2000/math/blob/123ba9f7399d0a5e8d598ba11bf42e0736d08543/research/erdos600_hall_binary_parallel_unaryfree_sharp_gap_20261214.md) excludes the first optimum because the final edge cannot transport consecutive levels. The second-gap lower bound then proves equality.
+
+Consequently the first optimum is isolated by a factor tending to 4/3, despite sitting exponentially close to zero. This is a finite leakage-spectrum statement, not a general relative-approximation result or an Erdős #600 separation.
