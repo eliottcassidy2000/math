@@ -53,3 +53,25 @@ for(let C=2;C<=18;C++)for(let k=1;2*k<=C;k++){
 }
 console.log(A.slice(1,10).map(x=>x.join('/')),checked);
 ```
+
+## A certified enclosure for the limiting prefactor
+
+Writing d_k=A_{k+1}−A_k, the difference recurrence averages prior d_j from floor(k/2) and ceil(k/2) up through k−1, then divides by k. In fact
+```
+0 ≤ d_k ≤ 6/[(k+2)(k+3)].
+```
+The base d_1=1/2 is equality. Using telescoping at the next step, the even-k bound follows from (k+4)(k+2) ≥ (k+3)(k+2). For odd k, the mean of the reciprocal start terms is 1/(k+3)+1/(k+5). Subtract 1/(k+2) and divide by k. The desired comparison reduces to 2(k+4)(k+2) ≤ (2k+3)(k+5), or k≥1. Summing the bound gives A_infinity−A_k ≤ 6/(k+2).
+
+The following directed integer arithmetic encloses the limiting prefactor between **2.57313999719 and 2.57319999601**. This is the tail prefactor, not the leading mean coefficient.
+
+```js
+const N=100000,B=10n**24n,L=[0n,B],U=[0n,B],pl=[0n,0n,B],pu=[0n,0n,B];
+for(let k=2;k<=N;k++){
+ const m=k>>1,d=BigInt(2*k-2),v=k%2?1n:3n;
+ const lo=v*L[m]+4n*(pl[k]-pl[m+1]),hi=v*U[m]+4n*(pu[k]-pu[m+1]);
+ L[k]=lo/d;U[k]=(hi+d-1n)/d;pl[k+1]=pl[k]+L[k];pu[k+1]=pu[k]+U[k];
+}
+const den=BigInt(N+2);
+const low=L[N],high=U[N]+(6n*B+den-1n)/den;
+console.log(String(low),String(high));
+```
