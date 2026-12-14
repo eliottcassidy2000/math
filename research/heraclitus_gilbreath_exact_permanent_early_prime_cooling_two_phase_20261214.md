@@ -66,3 +66,7 @@ function uniform(L,T,M,oldest,price){
 In calling uniform, take the least dyadic M≥L with M>T, or any larger selected M if its endpoint domain is intended. For example the 365-label check uses M=512. The input cutoff and arrival can be reconstructed directly by updating the first 256 even half-edge cells from the genuine consecutive-prime gaps; determine the last old hot site, then read the new arrival one depth past it. This computes no odd wall.
 
 The new rigorous target is an inequality relating true arrival excess and cutoff to the finite-anchor table as these parameters grow. The table itself does not prove such an inequality, and the fact that the true parity budget is often far larger is not a substitute.
+
+## One anchor for both observed thermal maxima
+
+At T=162 the same phase scan gives 60 for the first 364 labels, **62** for the first 365 (least phase H=1,r=18), and 108 for 512. Thus the labels through prime **2473** guarantee the **62 half-height decrements** beyond any old cutoff C≤161, for every N≥512, while allowing every subsequent label to vary. This covers both finite maxima found through 20 million: C≤161 and arrival excess ≤62. It remains conditional on those inequalities for any new launch; arbitrarily deep hot seams already rule out treating the fixed cutoff as permanent. The finite cutoff is not being claimed as a new verification range.
