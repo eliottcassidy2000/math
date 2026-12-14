@@ -43,7 +43,7 @@ def scans(m, n, board):
     return out
 
 
-def flag(board):
+def flag(board, *, indexed=False):
     values = scans(8, 8, board)
     # Eight individual rows and seven column totals on the left children.
     base = [values[f"R{i}"] for i in range(8)]
@@ -71,6 +71,14 @@ def flag(board):
     assert len(set(selected)) == 24
     assert set(values) - set(selected) - {s for s in values if s[0] in "RC"} == {
         "S6", "S7", "S8", "D0", "D2", "D3"}
+    if indexed:
+        coord = {(6, i): base[i] for i in range(8)}
+        for n in range(3, 6):
+            for i in range(1 << (n-3)):
+                coord[n, i] = base[16-(1 << (n-2))+i]
+        for j, name in enumerate(selected):
+            coord[7+j//8, j % 8] = values[name]
+        return coord
     assert rank(base) == 15
     keep = base + [values[x] for x in selected if x not in ("S0", "D7")]
     assert rank(keep) == 37
