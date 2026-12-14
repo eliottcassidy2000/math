@@ -1,6 +1,6 @@
 # Random thinning removes the deletion-entropy loss in the near-quarter row sieve
 
-[The conditional prime-pool sieve](https://github.com/eliottcassidy2000/math/commit/4e6681c686cbed36ccdbe3467cabcf6df9c5d459) gives a stretched-log exceptional bound for a restricted first denominator. Its [distinct-row version](https://github.com/eliottcassidy2000/math/commit/7b19d849b14d3156583ae420a4d5758e21ae6c94) deletes all possible small sets of rows by a union bound, paying extra logarithmic factors. Instead use one independent coin per **row**, not per factor tuple. This gets the full saving scale as the number of guaranteed distinct rows.
+[The conditional prime-pool sieve](https://github.com/eliottcassidy2000/math/commit/4e6681c686cbed36ccdbe3467cabcf6df9c5d459) gives a stretched-log exceptional bound for a restricted first denominator. Its [distinct-row version](https://github.com/eliottcassidy2000/math/commit/7b19d849b14d3156583ae420a4d5758e21ae6c94) deletes all possible small sets of rows by a union bound, paying extra logarithmic factors. Use [Fermat's independently developed output-thinning operation for the quartic-log bank](https://github.com/eliottcassidy2000/math/commit/2159a3f20b264c60d2654ed1021341c6d4f768e0), now with the conditional stretched-log transfer: use one independent coin per **row**, not per factor tuple. This gets the full saving scale as the number of guaranteed distinct rows.
 
 **Theorem.** Fix \(A>0\), \(0<a\le A,\ a<1\), and \(w>1\). Let
 \[
