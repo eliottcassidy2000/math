@@ -69,3 +69,50 @@ return {small,rows};
 }
 console.log(check());
 ```
+
+## The 648-edge equality window
+
+The same check localizes any cap-one graph attaining 648 edges. Every high degree is 22, and there must be **31 through 35 high vertices**; equivalently, the aggregate negative charge L lies between 3 and 7.
+
+Indeed at e=648 the slack constants are T=216, C=26, D=28. The summed inequality becomes 2h−P≥24; together with P≥h, P≥28 and 10h+P≤432 this gives 26≤h≤39 and L≤26. Charge at least 3 requires a_v≥31, impossible. If r≥1 has charge 2, the necessary conditions are L≥12 and r(24−L)≤K=432−11h−r. Only (h,r,L,K)=(38,14,24,0) survives. There every charge-two vertex is adjacent to every negative vertex, since their k_v vanish and a_v≥24=L. There must be more than one negative vertex (each negative weight is at most ten). Any negative pair would then share at least 14 neighbors, whereas the lower degree of the pair permits at most nine common neighbors. This excludes charge two.
+
+For charge-one highs, L=h−28. The weighted cubic test uses shift 4.2 and Perron bounds 7,7.58,8.12 to exclude L=0,1,2. The centered trace uses the same pair budget at h=36,…,39, taking δ=7h−s+18L and s≥2(11h−216); it excludes all four cases. The remaining h=31,…,35 are not excluded here.
+
+```javascript
+function check(){
+let surviveHigher=0;
+for(let h=26;h<=39;h++)for(let r=1;r<=h;r++){
+ const P=h+r,L=P-28,K=432-11*h-r;
+ if(2*h-P>=24&&L>=12&&K>=0&&r*(24-L)<=K){if([h,r,L,K].join()!=="38,14,24,0") throw Error("extra possible charge");surviveHigher++;};
+}
+if(surviveHigher!==1)throw Error("degree 24 not excluded");
+const small=[];for(const [L,u] of [700,758,812].entries()){
+ const h=28+L,s=2*(11*h-216),c=420;
+ if((u-700)*(u+800)<90000*L||u+800+100*L>5*(u+800))throw Error("Perron test");
+ const v=(110-2*c)*s*10000+110*c*c*h+(u-110)*(u+c)**2;
+ if(v>=0)throw Error("cubic test");small.push(v);
+}
+const rows=[];
+for(let h=36;h<=39;h++){
+ let minimum=1e15,n=0,arg=null;
+ const lo=2*(11*h-216);
+ function calc(s,t,w){
+  if(s<lo||s%2||s>7*h+18*(h-28))return;
+  const delta=7*h+18*(h-28)-s;
+  const R=h*h*(-36*h+11*s)-2*h*(36*(s-h)+12*(t-s)+w-t)+(s-h)*(36*h+12*s+t);
+  const margin=12*h*R-2*delta*(578*h*h-(6*h+s)**2);n++;
+  if(margin<minimum){minimum=margin;arg=[s,t,w,delta];}
+ }
+ function rec(d,k,s,t,w){
+  if(s+11*k<lo)return;
+  if(d===11){calc(s+11*k,t+121*k,w+1331*k);return;}
+  for(let j=0;j<=k;j++)rec(d+1,k-j,s+j*d,t+j*d*d,w+j*d*d*d);
+ }
+ rec(h-30,h,0,0,0);rec(h-29,h-1,0,0,0);
+ if(minimum<=0||n===0)throw Error("trace test");
+ rows.push({h,n,minimum,arg});
+}
+return {small,rows};
+}
+console.log(check());
+```
