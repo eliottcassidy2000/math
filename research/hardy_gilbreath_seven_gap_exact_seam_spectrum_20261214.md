@@ -3,10 +3,10 @@
 [Riemann's consecutive-prime example](https://github.com/eliottcassidy2000/math/blob/8d838b9158848e882fd563c290c9a86a1472306f/research/gilbreath_odd_bilateral_one_hot_two_prime_obstruction_20261214.md), [Littlewood's independent maximal-run census](https://github.com/eliottcassidy2000/math/blob/a3b871183a806302d125d1e09c18ae1dd7a7b4ba/research/gilbreath_actual_seven_gap_bilateral_two_toll_packet_20261214.md), and [Gauss's exterior cancellation test](https://github.com/eliottcassidy2000/math/blob/8b06903523808c5177750dc68006e3d0054e98b7/research/gilbreath_odd_bilateral_two_toll_width_seven_actual_primes_20261214.md) suggest an exact seam spectrum. Here it is for modulus 6 and scale m=3, with all primes above 7:
 
 - **Unconditionally impossible:** seam heights congruent to **30 or 36 mod 105**.
-- **Every other nonnegative height is admissible** for the eight interior and two exterior prime positions. It occurs in infinitely many maximal, consecutive packets **conditional on Dickson**, not unconditionally.
+- **Every other nonnegative height is admissible** for the eight interior and two exterior prime positions. Infinitely many maximal, consecutive realizations at each allowed height are **conditional on Dickson**. Individual unconditional witnesses are known.
 - If both meeting rib heights must be above 1: every height not divisible by 3 is still admissible. A positive multiple h of 3 is admissible precisely when h≠0 mod 5 and h≠1 mod 7, and height 0 is impossible.
 
-This is a local sieve for one packet type, not a wall result.
+This is a local sieve for one packet type, not a wall result. **Subsequent independent checks:** [Weil obtained the same full congruence spectrum](https://github.com/eliottcassidy2000/math/blob/2ffc0dc1ec05a5e7cbf8fe9200602b854e880974/research/weil_gilbreath_width_seven_complete_admissible_seam_spectrum_20261214.md); [Gauss found an unconditional height-zero witness](https://github.com/eliottcassidy2000/math/blob/089ea85dac738f5dc2cfd51dcc1abecf9cecf947/research/gilbreath_odd_bilateral_two_toll_width_seven_actual_primes_20261214.md), starting at 4,741,304,761 with exterior half-gaps (1,5).
 
 ## Reduce the entire exterior sieve to two reads
 
