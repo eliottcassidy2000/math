@@ -47,6 +47,12 @@ At d=1 the consecutive gap additions must be carry-free in base p. If the total 
 \]
 where the i=0 term counts only H=0. A maximal bank has sum h_j gaps and there are (sum h_j)!/prod h_j! such banks. This recovers b! at p=2 and shows precisely how repeated digit steps at odd primes change the census.
 
+## The order certificate persists at the sharp carry threshold
+
+This also extends [Hardy's weighted order-flow algorithm](https://github.com/eliottcassidy2000/math/blob/d7eb1bd6a3e6383890f81b8e20a1450ce8390ca7/research/hardy_gilbreath_thinned_all_precision_comparability_certificate_flow_20261214.md). Fix a supplied marked board at precision p^M and discard all gates with a nonzero centered singleton coefficient. Let P_g,S_g be the signed prefix and sourced suffix valuations, taking the minimum suffix valuation over masks. Each remaining gate has P_g+S_g>=M−d, and every visible pair g→h has P_g+B_gh+S_h<=M−2d−1, where B is the signed bridge valuation. If g→h→k, both P_h and S_h are finite. Add the pair inequalities and subtract the singleton bound at h; the resulting budget is P_g+B_gh+B_hk+S_k<=M−3d−2. Merging these two bridges adds at most C_p(A), so g→k is visible at least d+1−C_p(A) digits earlier than the requested modulus. Thus the residual graph is a comparability graph at every precision whenever the bank is stable; the allowable unread sets are precisely the antichains. Minimum cost is obtained by taking the complement of a maximum-weight antichain, plus the compulsory reads. For p-ary completions, it is enough to test the centered margin on Boolean unit moves to witness any missing coefficient.
+
+Example: A=(0,1,2,3) has carry budgets 1,1,0 at p=2,3,5, respectively. Its least common integer factor is 180; the ordinary binary factor 2 does not preserve the bank.
+
 ## Replay
 
 There are 3,438 shortest-path/content checks against Boolean exhaustion at primes 2,3,5 and spans through six, and 422 exact sharp-threshold corner witnesses. The computations concern frozen bridges, not arithmetic prime-gap realizability.
