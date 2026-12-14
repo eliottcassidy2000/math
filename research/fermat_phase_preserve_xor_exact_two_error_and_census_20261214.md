@@ -24,7 +24,7 @@ Reduce the 48 marked K4 relative bits modulo the span of the original twelve sig
 
 ## Two-error bounds without preserving a designated bit
 
-The [general append-only lower bound](https://github.com/eliottcassidy2000/math/blob/3eb82434bab859434a69207e52a56fd1bc1d8f7e/research/fermat_phase_append_only_quotient_and_local_one_error_20261214.md) is five new slots for the whole quotient with two wrong replies. A seven-slot extension is **135642, 273654, 5070, 53089, 37904, 63790, 38**, giving exact cross-quotient distance five. For all 64 large-prime phases, an eight-slot extension is **273654, 5070, 53089, 37904, 63790, 38, 5, 3525**, giving overall distance five. Thus the resulting local brackets with no small-prime reads are **5–7** for the whole quotient and **5–8** for all 64 phases, not exact minima.
+The [general append-only lower bound](https://github.com/eliottcassidy2000/math/blob/3eb82434bab859434a69207e52a56fd1bc1d8f7e/research/fermat_phase_append_only_quotient_and_local_one_error_20261214.md) is five new slots for the whole quotient with two wrong replies. A seven-slot extension is **135642, 273654, 5070, 53089, 37904, 63790, 38**, giving exact cross-quotient distance five. For all 64 large-prime phases, a seven-slot extension is **172234, 115336, 140627, 74988, 85220, 34125, 2278**, giving overall distance five. Thus the resulting local brackets with no small-prime reads are **5–7** for the whole quotient and **5–7** for all 64 phases, not exact minima.
 
 ## Replay
 
@@ -113,7 +113,7 @@ if(rank!==11||String(zero)!=='0'||rep.length)throw Error('quotient rank');}
 const tests=[
  [[133547,135026,74434,76035,24777,257612],0],
  [[135642,273654,5070,53089,37904,63790,38],1],
- [[273654,5070,53089,37904,63790,38,5,3525],2]
+ [[172234,115336,140627,74988,85220,34125,2278],2]
 ];
 for(const [slots,type] of tests){
  const Z=words(274177,128,64,slots).map((x,i)=>x<<10|w2[i]);let min=99;
