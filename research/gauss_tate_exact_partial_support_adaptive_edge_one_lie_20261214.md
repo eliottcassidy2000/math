@@ -25,7 +25,7 @@ Fix all outside bits arbitrarily and answer every outside query truthfully, dele
 ```
 because 2^(−L)+L·2^(−B) is nonincreasing for L≤A≤B. Substituting M=k+2h+u yields exactly the claimed inequality. Erasures can be retried, and placing all e at the very start forces e extra attempts.
 
-On K5 this gives 9,9,8,7,7 for t=1,…,5, matching the exact replay. For h=0 it reduces to the ordinary binary sphere bound. For t≥2 and t≤2^(h+1)−1, it reduces to u=2. The result uses the ability to query any physical edge on the support and never uses a parity of several disjoint edges as one query.
+On K5 this gives 9,9,8,7,7 for t=1,…,5, matching the exact replay. For h=0 it reduces to the ordinary binary sphere bound. For t≥2 and t≤2^(h+1), it reduces to u=2. The result uses the ability to query any physical edge on the support and never uses a parity of several disjoint edges as one query.
 
 ## Archive transfers
 
