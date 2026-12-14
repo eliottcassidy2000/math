@@ -1,0 +1,45 @@
+# Erdős #151: six arbitrarily placed free edges at order 40
+
+**Theorem.** If G has maximum degree 9, n≥40, and at most six edges in no triangle, some degree-nine open neighborhood extends to a safe ten-set. “Safe” means that it contains no ambient-maximal clique of order at least two. No placement, matching or near-regularity restriction is needed. This extends [five arbitrary edges](https://github.com/eliottcassidy2000/math/commit/f74e91012da55d028fc3f1fdf8104dd59e8a8263); the unmarked-center case also has [an independent proof](https://github.com/eliottcassidy2000/math/commit/14fa701cbb8a5adb8fda2fbb781bf325d235b41e). [Unrestricted #151](https://conjectures.io/problems/erdos151-erdos-151) is still open.
+
+Assume no such extension. Write S=N(v), U=V−(S∪{v}) and F=G[S] at a degree-nine vertex v. Then |U|≥30. An exterior vertex is exceptional if it has a free edge to S, and otherwise ordinary. Every ordinary vertex must see an edge of F: otherwise S together with it contains neither a new free edge nor a new clique of order at least three, and every clique within S extends by v. It is clean if it is ordinary and sees exactly two sites in S. We use the [book-page and second-center ledger](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/book-page-budgets-to-clique-transversals.md).
+
+## A degree-nine center incident to a free edge
+
+If v has t incident free edges, then F has t isolated sites. The other 9−t sites can send at most 7 exterior incidences each. At least 30−(6−t) ordinary sites need two such contacts. For t≥2 this is impossible: (9−t)7 < 2(24+t). So t=1, with isolated site x. Put L=S−{x}. There are b≤5 exceptional exterior vertices, e edges in F[L], and deficiency Δ=Σ_(a∈L)(9−deg(a)). At every ordinary site designate an edge it sees in F[L]. The surplus E counts all remaining ordinary L-contacts and *all* exceptional L-contacts. Then
+```
+Δ + E + 2(e−4) ≤ 2b−4 ≤ 6.
+```
+This follows by totaling the L-to-U incidences, with baseline two per ordinary site and zero per exceptional site.
+
+Two cost rules act on disjoint coordinates. First, an isolated edge az of F[L] that is not a pair of full-degree true twins costs at least two in Δ+E: if w counts common exterior neighbors, the deficiencies plus private exterior incidences at a,z sum to 2(7−w). Any private incidence is outside the designated ordinary pair or exceptional, hence charged. Second, a leaf belonging to a nonmatching component costs one at its own site: either it is deficient, or its seven exterior contacts outnumber the at most six at its nonleaf parent. A contact missing its parent is never in the designated ordinary pair at that leaf. Distinct charged leaf sites on nonmatching components are distinct from every isolated edge, so the two charges do not overlap.
+
+We claim there is a full-degree true twin pair.
+* e=4: four isolated edges, at most three spoiled.
+* e=5: available budget Δ+E≤4. There is no P₃ component. Its two leaves send at least 8−Δ more exterior incidences in total than its center, whereas every designated edge within that component contributes zero to the difference and the remaining contributions cost E. Thus it would need Δ+E≥8. The excess 2e−8=2 excludes cycles and leaves a four-vertex tree and two isolated edges. The tree's two active leaves cost at least two, so at most one of the two isolated edges is spoiled.
+* e=6: available budget Δ+E≤2. With no active leaf, the nonmatching sites have degree at least two, hence there are at most four and at least two isolated edges. If there is an active leaf, at most one budget unit remains, so any isolated edge survives. There must be one: otherwise min degree one and eight vertices give at most two components (each has at least three vertices), but six edges require at least two; both are nontrivial trees and have at least four active leaves, impossible.
+* e=7: there is no surplus or deficiency. No active leaf can occur; at most six sites have degree at least two, leaving an isolated edge. Larger e is impossible.
+
+Choose the resulting full-degree twins a,z. Neither touches a free edge. Keep one crossing free edge for each of the b distinct exceptional exterior sites of v. Of those selected edges, only ones whose old exterior endpoint sees both twins can cross the new boundary at a: the only old L-site in N(a) is z itself, which has no free edge. Each such exterior endpoint costs two in E. In addition there is the old edge vx and at most 5−b unselected edges. Hence the new exceptional count b_a satisfies
+```
+b_a ≤ 1 + floor(E/2) + (5−b) ≤ 4.
+```
+In the new link the universal twin z gives excess X_a=2e(G[N(a)])−9≥7. The basic incidence identity gives X_a≤3+b_a≤7. Thus equality holds and the link is a **star**, not merely a graph with a universal vertex. Every vertex outside N[a] misses z by true twinness. At most four such sites see a free edge into N(a), so one of the at least thirty outside sites extends the star-link neighborhood safely. Contradiction.
+
+## No degree-nine vertex is incident to a free edge
+
+Use the [active-leaf transfer](https://github.com/eliottcassidy2000/math/commit/d36282080415c72a6f6af040b521835413d85f30). At each center let h count crossings that are free, b their distinct exterior endpoints, Δ the deficiency sum over S, X=2e(F)−9, and E total exterior excess, with baseline two at ordinary sites and zero at exceptional sites. Then
+```
+Δ+X+E ≤ 3+2b,     X≥1,     E≥h≥b.
+```
+Draw an arrow from v to each full-degree leaf a in F having a clean visitor. In the receiving link at a, v is a full-degree leaf whose parent is nonleaf (the clean visitor proves this). Every such active full-degree leaf has at least one exterior contact missing its parent: the leaf has seven neighbors outside the closed neighborhood, its parent at most six. Each such contact is surplus at an ordinary site or nonfree at an exceptional site, hence costs E−h. Charges for distinct receiving leaves are distinct incidences. In particular indegree≤E−h.
+
+If E−h≤6, every full-degree leaf has a clean visitor: its seven exterior neighbors otherwise all cost at least one unit in E−h. This gives outdegree≥9−X−Δ; hence outdegree minus indegree is at least 6−2b+h≥0. The only case E−h>6 has E−h=7, X=1, Δ=1, b=h=6. If a high leaf fails to find a clean visitor here, its seven exterior contacts are exactly the seven distinct nonclean sites consuming this residual budget, each costing one. Each of those sites can meet at most three high leaves (ordinary: its degree into S is three; exceptional: one nonfree incidence). Hence at most three high leaves fail, and outdegree≥9−1−1−3=4. But X=1 makes F a three-vertex path plus isolated edges, and only the two path leaves have nonleaf parent. Thus indegree≤2, yielding strict positive difference.
+
+In a finite directed graph these inequalities force equality at every center, so the special residual-seven case does not occur. In particular b=h=6, Δ+X+E=15, all nonleaves have link-degree two, all deficient sites are leaves of deficiency one, and all full-degree leaves are incoming leaves with nonleaf parent. At each active full-degree leaf there is exactly one outside contact missing its parent, by equality in the surplus charge.
+
+If any center has a full-degree leaf a, its parent z must have six exterior contacts all shared with a: a has seven, and only one misses z. Thus z is full-degree of link-degree two. Since both a,z are full-degree and a has no other link neighbor, a misses every marked inside endpoint. As all six free edges cross the boundary at a as well, a must see all six old exceptional outside sites. Its remaining exterior contact is its clean visitor, which also sees z. Therefore z sees exactly five of the old exceptional sites and that clean site. In the receiving link at a, z sees the old center, the clean site and those five exceptional sites, contrary to link-degree at most two.
+
+There are therefore no full-degree leaves at any center. Equality gives E=h=6. Every exceptional site sees only its free marked endpoint in S, and every ordinary site is clean. A full-degree site inside S must see all the distinct marked inside endpoints, since it has no contact to the exceptional sites and every free edge must cross its boundary. Each marked site is a deficient leaf of F, so there is at most one full-degree site in S. As Δ+X=9, X≥1 and each deficiency is one, there must be exactly one, with Δ=8 and X=1. It is the center z of the sole P₃. Its six exterior contacts are clean and each sees z and one of its P₃ leaves. In N(z) the old center v is full-degree with link-degree two (its neighbors there are precisely those two leaves). The same characterization forces v to be the center of a P₃ in this new link; yet each of those six exterior contacts joins one of its two purported leaves there. This makes at least one of them not a leaf. Contradiction.
+
+This proves the six-edge bound without changing the quadratic order threshold or relaxing the one-vertex extension requirement.
