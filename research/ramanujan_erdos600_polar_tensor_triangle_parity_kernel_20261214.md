@@ -1,0 +1,20 @@
+# One missing polar direction unlocks the entire binary parity kernel
+
+Let B be the 81-vertex Brouwer–Haemers graph and B⁻ its [single-direction-deleted norm lift](https://github.com/eliottcassidy2000/math/blob/e70951dee7b11976763dab3077d51ead9d511875/research/ramanujan_erdos600_norm_lift_brouwer_haemers_polar_direction_switch_20261214.md). Use the ordinary categorical tensor power (adjacency in every coordinate), and impose even parity on every cap-one triangle over F₂.
+
+**Theorem.** The parity kernel of B^⊗k is zero for every k≥1. That of (B⁻)^⊗k has dimension exactly 2k, and every mark is the XOR of independent even three-value functions in the deleted direction's tangent coordinate, one function per factor. With exactly ℓ nonzero constituent functions its support fraction is (1−(−1/3)^ℓ)/2. For k≥2 the least nonzero fraction below one half is 4/9. Mixed tensors have dimension twice the number of deleted-direction factors. These explicit statements do not assume graph extremality.
+
+## Binary Fourier read on ternary affine lines
+
+The vertices form F₃^(4k); a triangle consists of x,x+d,x+2d, with each d_j a permitted nonzero isotropic direction vector. Extend scalars to F₄ and take a primitive cube root ω. The triangle equation is a translation-invariant convolution, acting on the character ω^ℓ(x) by 1+ω^ℓ(d)+ω^(2ℓ(d)). This is zero exactly when ℓ(d)≠0. The characters form a basis (orthogonality over F₄; the group order is odd), so the kernel consists exactly of linear functionals whose values never sum to zero on an allowed direction tuple. Matrix rank does not change on extension of scalars.
+
+In a single factor with form Q(h)−tz, write ℓ=A(h)+bt+cz. The ten isotropic directions have representatives vertical and (h,1,Q(h)). A nonzero ℓ vanishes at either one or four of them. Indeed, if c=0 and A is nonzero, it vanishes on the vertical direction and on three finite representatives by a linear equation. If c=A=0 and b≠0, it vanishes only on vertical. For c≠0 complete the square in Q+A/c using its nondegenerate polar pairing, so the finite solutions form one norm level of size one or four, and vertical is nonzero. Every nonzero ℓ also takes some nonzero value on the isotropic directions. After deleting vertical it still does, since it vanished on at most four of ten. Including the two signs of each direction, a factor's possible value set is therefore:
+- {0} for the zero functional;
+- {1,−1} exactly for the two nonzero multiples of t in B⁻;
+- F₃ otherwise.
+
+If any factor has full value set, the sumset contains zero. If all are trivial it also contains zero. Two or more exceptional factors have sumset F₃ since {1,−1}+{1,−1}=F₃. Hence the surviving characters are exactly the two exceptional characters on one factor with all other factors trivial. For powers consisting only of B⁻ this gives the claimed 2k and the XOR description: the two nontrivial F₄ modes on one ternary coordinate descend precisely to the even binary functions of its three values. This argument also gives **2 times the number of deleted-direction factors in a mixed tensor**, since the other factors may be trivial.
+
+## Weights and applicability
+
+Every nonzero even function on three values has weight two. In the uniform product measure its binary sign has mean −1/3, so the XOR weight follows by multiplying ℓ such means. Below one half requires ℓ even, and the minimum is at ℓ=2. In particular the [regular-host parity-cut cloning formula](https://github.com/eliottcassidy2000/math/blob/12b2cc3a3382c18ffa9f16a59c7a36c24e12c9ca/research/erdos600_same_order_gain_triangle_parity_cut_20261214.md) obtains a gain asymptotic to 2e/25 on (B⁻)^⊗k using an explicit 4n/9 mark, even though the kernel dimension is only logarithmic in n. It gives no nonzero mark on B^⊗k, where the separate [factor rewire](https://github.com/eliottcassidy2000/math/blob/f8c09505914f4c7a3e55dd514d3fcb5abea21086/research/erdos600_brouwer_haemers_tensor_deletion_barrier_20261214.md) still works. Neither observation forces a parity mark in actual extremizers.
