@@ -23,7 +23,7 @@ Proof. At 2 all offsets are even. At an odd q dividing d the tail is linear: it 
 
     {0,2(t+1)} ∪ {4(t+1)+j²+(2t−1)j : j∈F_q}.
 
-At 3 the sets for t=0,1,2 are respectively {0,1,2}, {0,1,2}, {0,2}. At 5 all five input ratios miss a residue (see replay). This proves the classification. For the low seed b=1,d=2, the offsets are 0,6 and 12+2j², and the missing residues include 1 mod 3 and 3 mod 5. This is a literal square-class constraint, not a numerical analogy.
+At 3 the sets for t=0,1,2 are respectively {0,1,2}, {0,1,2}, {0,1}. At 5 all five input ratios miss a residue (see replay). This proves the classification. For the low seed b=1,d=2, the offsets are 0,6 and 12+2j², and the missing residues include 1 mod 3 and 3 mod 5. This is a literal square-class constraint, not a numerical analogy.
 
 An equivalent geometric proof viewpoint: the top half-gap ray has constant slope, so its integrated positions have quadratic profile. Attaching two equal gaps to that ray adds only two residue points, while changing the second difference from all zeros to a single persistent even spike. Compare [the four-zero figurate carry chart](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/figurate-four-zero-grid-curried-gilbreath-carry.md), [the growing two-sided admissible tent](https://github.com/eliottcassidy2000/math/blob/0325b82477402c7ebef9c4cd50a150b3e72b20ba/research/ramanujan_gilbreath_two_sided_triangular_ramp_admissibility.md) and [the first order correction to Rule 90](https://github.com/eliottcassidy2000/math/blob/2d340599d0b52224b99f2f2fe0b5d9958f954574/research/weil_rule90_order_cocycle_and_chanpak_dyadic_density_20261214.md): the persistent even spike projects to zero in the entire deep parity diagram.
 
