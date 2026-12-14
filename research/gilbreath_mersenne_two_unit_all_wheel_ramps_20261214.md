@@ -19,3 +19,20 @@ For a prime ell>=11 the quadratic has at most (ell+1)/2 values, since its leadin
 Smaller actual test not using the sufficient congruence n=1 mod 105: for k=3,n=2 the successive primes 34613,34631,34649,34651,34667 give half-gaps (9,9,1,8), producing apex 7 via the second 9 and tolls (1,0,1). Direct trial division verifies the displayed primes and all intervening integers. This 7 is a bulk Gilbreath height, not the Chan–Pak count obstruction.
 
 The oddness of k is forced by the opening doubled G modulo three; for these odd k, G is divisible by three, whereas the arrival is a Mersenne number. Existing small odd prime factors of G−1 close many anchored cases, but here G−1 has none. More local residue colors alone cannot prove expiry in this family. A wall proof needs the fixed initial prefix, a quantitative consequence of consecutiveness, or an independent height bound.
+
+## Exact terminal phases and the remaining height-six lanes
+
+For n>=7 the sufficient condition n=1 mod 105 can be replaced by the exact three-prime table:
+- Modulo 3, n is nonzero.
+- Modulo 5, if k=1 mod 4, n is 0,1 or 4; if k=3 mod 4 all n are allowed.
+- Modulo 7, if k=2 mod 3, n is not 2; otherwise all n are allowed.
+
+These are obtained by adding Q(n)−2 to the base image Q(F_ell) union {0,2G}; for n>=7 the unperturbed part already contains all Q classes at these primes. The allowed density is the product of the three factors. This is an exact classification of admissibility for the template, not an asymptotic occurrence frequency.
+
+The same geometry also gives both remaining source-six models off the wall. Take
+
+    (6,6, 2,6,10,...,2+4(n−2), 2+4(n−1)−d),   d in {1,2}.
+
+The first skipped gap is 2, the intervening plateau has height 4, and the last skipped value is d; the final apex is 4−d. Its prime offsets are 0,12, Q(j)=24+4j² for 0<=j<n, and Q(n)−2d. For ell>=11 the image plus three exceptional sites cannot fill the wheel. At 7 the base set is {0,3,4,5}; one more never fills it. At 3 and 5 the base sets are {0,1} and {0,2,3,4}, respectively. For d=1, n=0 mod 15 works; for d=2, n=1 mod 15 works. Again 2 is automatic. Thus both 6->3 and 6->2 admit arbitrarily long prescribed windows passing every local prime test. The d=1, n=3 instance is realized by the actual consecutive primes 315349,315361,315373,315377,315389,315407: its half-gaps are (6,6,2,6,9), and the apex 3 has payments (2,0,0,1).
+
+These are explicitly unanchored controls for the fixed-prefix and sublinear-period arguments; they do not dispute an anchored first-failure exclusion.
