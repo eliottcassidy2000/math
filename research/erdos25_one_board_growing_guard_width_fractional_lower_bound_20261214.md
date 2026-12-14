@@ -36,6 +36,17 @@ The last step uses t_j<=1. Consequently the actual fractional bill in packet j i
 ```
 e_k(P_j) J!/t_j^J >= (a_j/2) J!.
 ```
-The guards charged in different packets are distinct. If J is at least the quantity in the theorem, Stirling gives J! >= (log j)^(1+epsilon/2) eventually. The lower bounds then sum at least a constant times sum 1/[j(log j)^(1-epsilon/2)], which diverges. Every fixed cap meets that omission threshold eventually. More generally the proof gives the direct divergence criterion sum_j e_k(P_j) J_j!/t_j^J_j = infinity; the displayed omission scale is a sufficient obstruction, not an asserted optimal transition.
+The guards charged in different packets are distinct. If J is at least the quantity in the theorem, Stirling gives J! >= (log j)^(1+epsilon/2) eventually. The lower bounds then sum at least a constant times sum 1/[j(log j)^(1-epsilon/2)], which diverges. Every fixed cap meets that omission threshold eventually. More generally the proof gives the direct divergence criterion sum_j e_k(P_j) J_j!/t_j^J_j = infinity; the following fractional upper bound identifies the first-order transition as well.
 
 The generating quantity is a weighted k-set incidence sum, rather than the width of a single preferred guard. This parallels the archive's [marked-overlap divisor cover](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/erdos25-marked-overlaps-quantitative-divisor-covers.md) in retaining incidences, but deliberately obstructs all narrow purchases in one family. No logarithmic excess or counterexample is produced.
+
+## Matching fractional criterion and the first-order omission threshold
+
+For an upper bound buy every w_j-subset of the packet with coefficient 1/binom(k_j,w_j). Every k_j-set then receives exactly one unit of coverage. Its bill is at most
+```
+e_(w_j)(P_j)/binom(k_j,w_j) <= (t_j^k_j/k_j!) J_j!/t_j^J_j
+                            <= 2 e_(k_j)(P_j) J_j!/t_j^J_j.
+```
+The last step uses the distinct-draw bound from the construction. Together with the lower bound this is an exact finiteness criterion for fractional covers, independent of any allowance for auxiliary-prime guards, up to a factor two in each packet bill. The relative error can be made o(1) by taking smaller maximum prime weights in each packet.
+
+Because t_j tends to 1/2, Stirling also shows that if J_j <= (1-epsilon) log log j / log log log j eventually (with w_j>=1), the above upper bills are summable: J_j!/t_j^J_j is at most (log j)^(1-epsilon/2) eventually. In the opposite direction already proved they diverge. Thus the leading constant 1 in the omission scale is sharp for fractional covers on this board. This is quite different from the [integral Turán cost](https://github.com/eliottcassidy2000/math/commit/dc161c7154121b23691e92b390dda336ad144f64); our fractional upper bound makes no claim that an integral bank reaches the same threshold.
