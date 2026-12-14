@@ -51,3 +51,16 @@ The two-color construction is the mod-8 square-type cut in the example, as also 
 For the other two classes, we construct a dyadic self-conflicting point and show its marked pair lifts. At C≡7 mod 8 choose odd a with a²≡C+2 mod 16; this is possible since C+2 is 1 or 9. Then (a²−C)/2≡1 mod 8 is a 2-adic square and z=2 sqrt((a²−C)/2) gives a diagonal local point. Some odd prime 3 mod 4 divides C to odd order since C≡3 mod 4; at that unmarked prime, a choice of unit U of either quadratic type tunes the Hilbert sign. The CRT construction of section 1 now lifts x≡y≡a mod any 2^N to distinct large roots.
 
 At C≡1 mod 8, set a=sqrt(C) in Z₂ and z=0. If C is not an integer square, choose an odd prime dividing C to odd order; since that prime is unmarked, either Hilbert sign with D=2C is possible by choosing a suitable unit U and y=1, making V integral. If C=s² with s odd, use a=s. At 2 the symbol of U=−s against D is the supplementary symbol (2/s). When it is +1 choose all odd local signs +1. When it is −1 some odd prime p|s has (2/p)=−1. At that unmarked prime choose U=p,y=0,V=−2s²/p, all integral locally; its Hilbert sign is −1 by the odd-prime formula. Thus the product can always be repaired and the diagonal dyadic mark lifts to distinct real integer endpoints. This rules out every finite dyadic residue coloring for C≡1 or 7, not just the two-color cut.
+
+## A composite-modulus dichotomy: some finite periodic coloring exists exactly at nonnorm centers
+
+For odd C, the entire integer port graph has a proper coloring by residues modulo **some** finite integer M if and only if C is not a norm from Z[√2]. Equivalently, at least one odd prime p with (2/p)=−1 must occur to odd order in C. This classifies the existence of a periodic coloring, not the optimal number of colors when several primes can be used together.
+
+The easy direction follows from the single-prime construction above. For the converse, the stated characterization of positive odd norms is elementary. The ring Z[√2] is norm-Euclidean: round both coefficients in a division remainder, giving absolute norm at most 1/2. A split rational prime has an element of norm ±p by taking a greatest common divisor of p and r+√2 for a root r of 2 modulo p. The unit 1+√2 changes the norm sign. Inert prime valuations in norms are even, and any even power is the norm of the corresponding rational integer power. Thus the only obstruction is an odd inert valuation.
+
+If C is a norm, choose a,w with a²−2w²=C. Multiplication by the norm-one unit 3+2√2, after making the positive real embedding positive, makes a,w positive and arbitrarily large. Then (a,a,2w) is a genuine **diagonal** solution of x²+y²−z²=2C, with U=2w−a>0 once a²>2C. Write V=2w+a. Keep U fixed and apply the integral parabolic move
+```
+y′=a+kU,     V′=V+2ka+k²U,
+x′=(V′−U)/2, z′=(V′+U)/2.
+```
+It preserves y′²−UV′=2C. Taking k through large positive multiples of 2M makes x′ and y′ positive and distinct, and both remain congruent to a modulo M. This gives an actual same-residue edge for **every** composite period without any reciprocity or strong-approximation input. The diagonal solution is not itself a graph edge; the parabolic move is what turns it into arbitrarily large genuine edges.
