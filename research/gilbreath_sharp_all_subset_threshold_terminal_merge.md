@@ -53,3 +53,39 @@ for(let m=3;m<=8;m++){
 }
 console.log({pools,passes});
 ```
+
+## How many deletions a seam can cost
+
+The endpoint-overlap argument is quantitative without any agreement assumption. In row r≥1 (first comparison row r=1), let the prescribed marks at positions i and i+1 differ, with zero-based i. For any omissions d≤i and e≥i+r+3, the same pool interval p_(i+1),…,p_(i+r+2) gives position i of D_d and position i+1 of D_e. The two omission groups cannot both contain a successful deletion. The prescribed mask thus misses at least **min(i+1,m−i−r−2)** deletions. This beats the one-miss bound for interior shallow seams, and by counting supersets also bounds frequency on all m-subsets of any larger pool by 1 minus this number divided by m+1.
+
+All the seam tests combine in a simple interval rule. A mismatch (r,i) forbids any successful pair d,e with d≤i and e≥i+r+3. If such a pair is forbidden it stays forbidden when the interval [d,e] grows. Consequently any nonempty set of successful omissions sits inside an interval [d,e] containing **no** forbidden pair; it is enough to test its two endpoints. The length of the longest such interval is the exact capacity of the seam constraints alone (the whole interval is compatible), and an upper bound for actual success. This also captures joint effects of several seams; it is not a realizability claim. The terminal-merge test above supplies a separate one-miss bound when the seam tests are silent.
+
+The [concurrent atlas proof of the sharp all-subsets threshold](https://github.com/eliottcassidy2000/abstract-structures/commit/fc0b7ac14c8ded00fbe9b15e3cc540269216e15a) uses the same positivity bootstrap at each cell; [another independent proof](https://github.com/eliottcassidy2000/math/blob/d1c327d718a24b64a79285d2486c034f374dbcf1/research/gilbreath_one_spare_sharp_all_subset_winner_masks_20261214.md) also gets the three-read test. The quantitative seam count above is a separate conclusion.
+
+The following checks 8,031,876 mismatched adjacencies in realized omission masks from 87,296 pools.
+```js
+const rowMask=P=>{
+ let g=P.slice(1).map((z,i)=>z-P[i]), out=[];
+ while(g.length>1){let d=g.slice(1).map((z,i)=>z-g[i]);out.push(d.map(Math.sign));g=d.map(Math.abs);}
+ return out;
+};
+let count=0,pools=0;
+for(let m=4;m<=8;m++){
+ const walk=g=>{
+  if(g.length<m){for(let z=1;z<=4;z++)walk([...g,z]);return;}
+  const P=[0];for(const h of g)P.push(P[P.length-1]+h);
+  const cards=P.map((_,j)=>rowMask(P.filter((_,i)=>i!==j)));
+  const groups=new Map();for(const a of cards){const key=JSON.stringify(a);groups.set(key,(groups.get(key)||0)+1);}
+  for(const [k,n] of groups){
+   const a=JSON.parse(k);
+   for(let r=1;r<=a.length;r++)for(let i=0;i+1<a[r-1].length;i++)if(a[r-1][i]!==a[r-1][i+1]){
+     if(m+1-n<Math.min(i+1,m-i-r-2))throw Error(k);
+     count++;
+   }
+  }
+  pools++;
+ };
+ walk([]);
+}
+console.log({pools,count});
+```
