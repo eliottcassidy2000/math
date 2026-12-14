@@ -1,0 +1,28 @@
+# The prime-power shore support bound is sharp on simple bipartite graphs
+
+2026-12-14. The [Smith-state and zero-sum argument](https://github.com/eliottcassidy2000/math/blob/b15b3a9b350783d57f96908f079d18bee3db3704/research/hadamard_shore_catalan_dyadic_smith_support_20261214.md) bounds the support of a minimum-cost assignment for prime-power modulus m. For a connected balanced bipartite shore of cycle rank β, the state group is (Z/m)^(β+1), so the bound is (β+1)(m−1). **For any m≥2 and β≥0 there is a simple balanced bipartite example whose every optimum uses exactly (β+1)(m−1) nonzero edge labels.** The prime-power case proves sharpness of the group-theoretic bound in an actual incidence graph with only the mass target prescribed, not an arbitrary extra syndrome.
+
+This uses the model of nonnegative, edge-label-dependent costs with zero cost at label zero. It is **not** a sharpness example for ordinary marked-edge prices or for the physical Catalan rounding table. For p-groups the underlying zero-sum bound is [Olson's classical theorem](https://www.sciencedirect.com/science/article/pii/0022314X69900213); the issue here is realizing the sharp sequence under the shore constraints.
+
+## Parallel paths with mass pinned to their terminals
+
+Take β+1 internally disjoint paths of one odd length L≥max(3,m−1) between terminals s and t. Give every nonterminal vertex one private pendant neighbor. Both terminals have no added pendant. This is a simple balanced bipartite graph: the two terminals have opposite colors, and each internal vertex cancels its pendant in the shore imbalance. Pendant edges do not change the cycle rank of the parallel-path graph, which is β.
+
+Let σ_v be the bipartition sign with σ_s=+1 and σ_t=−1. Write vertex residues r_v=σ_v x_v. Along an edge directed from v to w its label r_v+r_w is σ_w(x_w−x_v), so fixing inexpensive signed increments is exactly fixing inexpensive labels. Make nonzero pendant labels cost a common M>(β+1)(m−1). Also make all nonzero labels on each path expensive except the increment +1 on its first m−1 edges, which costs one. Zero always costs zero. Prescribe W=1 mod m.
+
+Any assignment with no expensive labels has x equal across each pendant pair. Such pairs cancel in the total, so W=x_s−x_t. Each path therefore has sum of directed increments −W≡m−1. Its first m−1 edges contribute either 0 or 1, and all later increments are zero. The only possible integer sum in [0,m−1] in the required class is m−1. Hence all first m−1 edges on every path must be nonzero. Conversely that assignment exists: choose x_s=0 and propagate, with the terminal values matching across paths, and copy every internal value onto its pendant. Its cost is below M, so no optimum can use an expensive label. The optimum label support is forced.
+
+With general tables on the paths (keeping pendant labels zero), the same pinning gives a reusable min-plus reduction: optimize each path separately over increments summing to −W, then add those path costs. Vertex labels across the whole graph are reconstructed by fixing one terminal and integrating the increments.
+
+## Two boundaries
+
+* Even when all costs are symmetric under label negation, take cheap increments ±1 and prescribe W=−floor(m/2). The least absolute integer representative of −W is floor(m/2), forcing at least that many nonzero edges per path; that many +1 choices attain equality. Thus a linear dependence on m and β survives symmetry alone. This still does not enforce subadditivity.
+* In the *same* graph, with uniform price one for any nonzero label, the minimum support for W≠0 is only **one**. Put W at one pendant leaf. Support zero is impossible since the shore is connected and balanced. For odd m≥5 the residue assignments can be realized by [large central Catalan widths](https://github.com/eliottcassidy2000/abstract-structures/blob/68e10eb507ad95761d76a378fbdee71553dd7291/abstract-concepts/catalan-fibre-mass-residue-minimum-frustration.md), but the expensive label-specific prices generally are not the physical [subadditive loss table](https://github.com/eliottcassidy2000/math/blob/main/research/gauss_erdos600_catalan_shared_rounding_perfect_matching_budget_20261213.md). So the constructions separate objectives rather than imply a physical support lower bound.
+
+For example m=5 and β=2 use three length-five paths and their pendants. The general label-price optimum has 12 nonzero edges, the symmetric-table example has 6, and the unit-price optimum has 1. The construction works algebraically also at composite moduli; it does not assert that the p-group support upper bound remains valid there.
+
+### Archive comparisons
+
+- [Mass residue and the exact loose-edge cut](https://github.com/eliottcassidy2000/abstract-structures/blob/68e10eb507ad95761d76a378fbdee71553dd7291/abstract-concepts/catalan-fibre-mass-residue-minimum-frustration.md) gives the physical lift and is about the one-edge outcome here, not the label-table optimum.
+- [Signed-class compression by private prime rows](https://github.com/eliottcassidy2000/math/blob/4d7ba7da7a1a13c503d0807ecfa44b77b75a6646/research/catalan-signed-class-prime-budget-and-unbounded-examples.md) preserves zero edges while merging vertex classes. The present example forces edge multiplicity instead; changing labels on an already-loose edge may be expensive.
+- [The weighted rail consistency obstruction](https://github.com/eliottcassidy2000/math/blob/main/research/ramanujan_erdos600_prism_residue_rigidity_and_weighted_rail_obstruction_20261213.md) keeps consistency between parallel constraints. Here compatibility fixes only a shared terminal increment; exact pinning of that increment is what multiplies the path budgets. There is no unrestricted #600 conclusion.
