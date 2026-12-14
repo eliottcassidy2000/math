@@ -89,3 +89,25 @@ for(let i=0;i<Q.length;i++)for(const p of result.G){
 if(result.hits.length!==2 || O.size!==12960 ||
    result.hits.some(t=>!O.has(key(...t)))) throw Error("assignment rigidity");
 ```
+
+### The page split is rigid; the local masks are not
+
+For a fixed optimal size assignment, the following are the **labeled** counts of optimal local masks. In every row all masks attaining the edge optimum have the same triangle count. Thus the global split into one- and two-page edges is forced even though the physical masks are not.
+
+| Triple sizes | Old-page frequency | Local edges | Local triangles | Labeled local masks |
+|---|---:|---:|---:|---:|
+| 222 | 2 | 12 | 8 | 1 |
+| 224 | 2 | 16 | 8 | 36 |
+| 233 | 18 | 18 | 12 | 6 |
+| 234 | 6 | 20 | 12 | 162 |
+| 244 | 1 | 24 | 16 | 90 |
+| 334 | 7 | 25 | 14 | 432 |
+| 344 | 9 | 30 | 18 | 576 |
+
+To reproduce the finite tally, use the original local rectangle search, but retain all leaves of the known maximal edge count rather than just one maximum. For a row-column canonical B–C block, count its distinct labeled images under independent row and column permutations. At a leaf of the A-rectangle search, multiply this orbit size by \(a!/\prod_j m_j!\), with \(m_j\) the multiplicities of equal rectangles (including the empty rectangle). The sum of rectangle edge counts is the number of triangles at that leaf. Tally by this triangle number. This multiplication is necessary because local A rows and B–C labels are marked; it does not claim the masks are pairwise non-isomorphic. Every graph is counted exactly once in the canonical B–C class and its corresponding labeled A rows.
+
+The global triangle count is 596. Since \(e_1+e_2=969\) and \(e_1+2e_2=3\cdot596\), every optimal lift in this size family has **150 one-page edges and 819 two-page edges**, not merely the first construction. The number of optimal labeled masks on a fixed size assignment is
+\[
+ 36^2\,6^{18}\,162^6\,90\,432^7\,576^9=5\cdot2^{111}3^{87}.
+\]
+This factorization is valid because each old edge has a unique old page, so local prescriptions determine disjoint new edge sets and cannot create triangles across different old pages. If host labels and within-fiber labels are retained, multiplying by 12,960 gives \(25\cdot2^{116}3^{91}\) across the entire optimal family. This last count does not quotient the lifts by graph isomorphism.
