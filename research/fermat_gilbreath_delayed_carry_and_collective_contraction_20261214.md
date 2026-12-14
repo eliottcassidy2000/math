@@ -30,3 +30,14 @@ This lower bound is attained with no output ties, even if all left seeds must li
 The comparison word in the equal dyadic pieces is the reflected binary Gray word XOR the mask with first bit 0 and all later bits 1. If b_r is the ordinary binary subdivision digit, the first sign is b_1 and the r-th is 1 XOR b_(r−1) XOR b_r for r≥2: the next comparison is reversed exactly when the product of the earlier slopes is negative. Each neighboring seed changes only one named left-edge comparison, even though all pairwise distances can contract after enough common steps. This is a specific optimal latency result for marked integer folds, not a statement about physical prime-wall reachability.
 
 [Prime and Gray replay](fermat_gilbreath_delayed_carry_and_collective_contraction_20261214_replay.mjs) · [Full finite scanner](fermat_gilbreath_delayed_carry_and_collective_contraction_20261214_scan.mjs).
+
+## Two stricter depth-eleven prime witnesses
+
+The packed-sieve extension through 250,000,000 adds strict one-period splits at depth eleven. Unlike the contemporaneous depth-eleven tangent and post-carry divisibility results, here all ten earlier comparison rows agree and the eleventh comparison has opposite **nonzero** signs. Both pairs are independently checked by enumerating every integer between the first and last named prime by trial division.
+
+| starts | full prime label modulus | left seeds | earlier and final transported thresholds | apices |
+|---|---:|---|---|---|
+| 168,471,181 and 33,175,481 | 20 | 14, 24 | 13, 16 | 2, 8 |
+| 46,034,069 and 228,796,627 | 22 | 21, 32 | 20, 24 | 3, 8 |
+
+The common right half-gap tapes are respectively (4,3,8,7,8,7,2,3,4,3,3) and (3,1,9,12,21,5,7,5,3,4,3). The split is one half-gap period in each case (10 or 11), not just congruence on a smaller factor. The enlarged finite scan detected two strict comparisons at eleven under this model, and none at twelve or thirteen in its searched prefix; this is not a maximal-depth theorem. [Packed-sieve scanner](fermat_gilbreath_delayed_carry_and_collective_contraction_20261214_large_scan.mjs).
