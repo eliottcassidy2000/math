@@ -3,7 +3,7 @@
 Use the [physical 64-chamber fan](https://github.com/eliottcassidy2000/math/blob/56b1457156cce7de873a39a857b4143e68b21bec/research/ramanujan_gilbreath_depth_three_64_chambers_tournament_address_and_linear_defect.md), the [eight-cycle sign lift](https://github.com/eliottcassidy2000/math/blob/348c38f9592a5e1d246af04d7e51e954cdbdbf2a/research/gilbreath_64_physical_chambers_fourier_spectrum_20261214.md), and [Shannon's four-read mod-three certificate](https://github.com/eliottcassidy2000/math/blob/9545ec3ca89cc53037f5ad999dc30e658003a234/research/gilbreath_mod_three_exact_physical_chamber_read_budget_20261214.md). These are exact properties of the six signed increment probes up to overall sign. They do not control the distribution of actual prime windows in the chambers.
 
 1. A zero-error deterministic universal-square test mod 3 takes **five physical facet moves** in the worst case, even adaptively, if the start can be chosen freely. Four paid reads suffice along such a walk, allowing unmeasured intermediate chambers. This fixed walk works at every power of 3, and the move lower bound also holds at odd exponents.
-2. A **nonadaptive random physical edge** has an optimal worst-case rejection probability **4/9** with no false positives. Uniform edges only give 1/4. This is a comparison of the squared reads at the endpoints of a single *genuine* facet; with unrestricted pairs, the known optimum is [6/11](https://github.com/eliottcassidy2000/abstract-structures/blob/c2f489609fc8a62fea44caa2f88bcd27a119538c/abstract-concepts/gilbreath-optimal-two-random-physical-ternary-reads.md). The optimized physical edge law works at every 3^a and is optimal at all odd exponents. No adaptive one-move probability optimum is asserted.
+2. Two randomized reads separated by **one physical facet move** have optimal worst-case rejection probability **4/9** with no false positives, even if the move can adapt to the first read. Uniform edges only give 1/4. This is a comparison of the squared reads at the endpoints of a single *genuine* facet; with unrestricted pairs, the known optimum is [6/11](https://github.com/eliottcassidy2000/abstract-structures/blob/c2f489609fc8a62fea44caa2f88bcd27a119538c/abstract-concepts/gilbreath-optimal-two-random-physical-ternary-reads.md). The optimized physical edge law works at every 3^a and is optimal at all odd exponents.
 
 ## Exact geometry and the five-move transcript
 
@@ -50,6 +50,11 @@ At a higher power, remove the common valuation. If the normalized input is bad m
 ```
 The weighted law detects each with probability at least 2/3. If no off-endpoint digit survives at the tested precision, the input is universal at that precision. Scaling the mod-three bad inputs by 3^j gives the 4/9 upper bound for odd exponent 2j+1.
 
+
+## Adaptivity does not improve a single physical move
+
+At 3 any two equal squared outcomes can also arise from a good input: all-zero gives (0,0), and e₁ gives (1,1). Thus a zero-error rule must reject by seeing unequal squares. A deterministic adaptive strategy chooses chamber u and two neighboring chambers v₀,v₁, taking v_b after first bit b. There are 64·3²=576 strategies of this form. Consider the 18 bad inputs with middle coordinate nonzero (two have it alone, eight have one nonzero endpoint, and eight have both). Each of the 576 strategies rejects at most **eight** of these inputs. The enumeration below gives this exact maximum directly from the geometric forms. A uniform adversary on those 18 inputs bounds any randomized adaptive strategy by 8/18=4/9; the earlier nonadaptive law attains it. At every odd higher precision the same proof holds on the scaled test family (including the two scaled good inputs).
+
 ## Reproducible geometric walk enumeration
 
 ```js
@@ -72,7 +77,18 @@ const valid=Array.from({length:64},(_,i)=>i).filter(m=>m&&vectors.every(x=>{
 const a=forms.filter((_,k)=>(m>>k)&1).map(v=>mod(dot(v,x)**2));return a.every(z=>z===a[0])===good(x);}));
 let states=Array.from({length:64},(_,u)=>[u,1<<ids[u]]);
 const hit=[];for(let d=0;d<=5;d++){hit.push(states.filter(([u,m])=>valid.includes(m)).length);states=states.flatMap(([u,m])=>adj[u].map(v=>[v,m|1<<ids[v]]));}
-return {hit,forms};
+
+const badMiddle=vectors.filter(x=>x[1]!==0);
+let adaptiveMax=0;
+for(let u=0;u<64;u++)for(const v0 of adj[u])for(const v1 of adj[u]){
+ let hits=0;
+ for(const x of badMiddle){const b=mod(dot(all[u].v,x)**2);
+  if(b!==mod(dot(all[b?v1:v0].v,x)**2))hits++;}
+ adaptiveMax=Math.max(adaptiveMax,hits);
+}
+if(adaptiveMax!==8)throw Error("wrong adaptive census");
+
+return {hit,forms,adaptiveMax};
 }
 if (walkCertificate().hit.join() !== "0,0,0,0,0,128") throw Error("wrong walk census");
 ```
