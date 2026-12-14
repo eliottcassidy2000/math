@@ -42,3 +42,15 @@ Use odd t with cutoff M and even t with cutoff floor(M/2), with the same δ, B a
 Odd ports are 7 mod 8, odd-chart leaves 1 mod 4; even-chart ports and leaves are 14 and 6 mod 16. In the odd chart, port–port, leaf–leaf and center–leaf sums are nonsquares (respectively 6 mod 8, 2 mod 4, 3 mod 4). In the even chart those sums are respectively 12 mod 16, 12 mod 16 and 8 mod 16. For any mixed pair with odd-chart port the sum is 5 mod 8; for any mixed pair with odd-chart leaf it is 3 mod 4. Labels cannot coincide across the blocks or across the two types inside a block. Both sets of ports meet center 2, with no other edges.
 
 The resulting arm count is at least (3/4)(1−δ)(1−η)M−O_(B,C)(1): the passing property is periodic, with density ≥1−η in each parity, so the same density applies on any long interval. For large M the maximum label is at most M². For every fixed δ,η take M large enough to supply r arms and delete excess whole arms. Then let δ,η tend to zero to get limsup H(r)/r²≤16/9. The port matching gives the opposite liminf. There is no assumption about simultaneous primes of the form 2t+q: those numbers need only avoid the fixed CRT set of small primes.
+
+## Quantitative refinement
+
+In the above scheme set B=floor(sqrt(log M)), L=floor(log log B), and δ=1/L for large M. The primorial Q=exp(O(L)) is polylogarithmic in B. The [Siegel–Walfisz prime number theorem in small progressions](https://annals.math.princeton.edu/wp-content/uploads/annals-v161-n3-p11.pdf#page=7) now makes N∼B/(φ(Q)log B) uniform in the classes a chosen for all t≡b mod Q. The preceding Brun–Titchmarsh ratio is uniform for d≤√B because Qd≤B^(2/3) eventually. With Z=4BL, the diagonal contribution is O(φ(Q) log B sqrt(Z)/B)=o(1/L), and the large divisor contribution is O(B^(−1/8)). Thus the conditional failed fraction is O(1/L) uniformly in b. The whole test is periodic modulo the primorial through Z, which is exp(O(BL))=M^o(1). Its discrepancy on each chart interval is at most one period and hence o(M/L). The larger gap menu still gives leaf labels O(BM)=o(M²).
+
+In particular the constructed arm count is (3/4)M−O(M/log log log M). Taking M=(4/3)r+O(r/log log log r) with a sufficiently large positive constant, and combining with the matching lower bound, gives
+```
+H(r) = (16/9)r² + O(r² / log log log r).
+```
+The implied constants need not be effective in this refinement, and the statement is asymptotic. [Independent sharp leading constant and incidence check](https://github.com/eliottcassidy2000/math/blob/ea90b44964f5357d20b2ae6ea984e641c7689211/research/square_sum_center_two_subdivided_star_sharp_16_over_9_erdos_20261214.md).
+
+For an exact modest-size incidence check (not a test of the asymptotic error), choosing B=101, δ=1/5 and both normalized charts as above produced 43, 584 and 2,077 arms at M=1000,2000,4000 respectively. All 9,316,372 unordered vertex pairs across the three constructions matched the exact induced adjacency conditions. The small instances may have many failed guards; no high-density finite bound is inferred from them.
