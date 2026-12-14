@@ -59,3 +59,13 @@ The right side is 2, 2, and \(4/9\) at \(m=0,2,4\), and less than 2 for \(m\ge6\
 ## Measured seventh-moment upgrade
 
 For the same legal prefix of length \(2^{23}\) and band \([2^{20},2^{21})\), the observed hole fraction is 13.52558136%, and the measured seventh-degree minorant certifies 13.31705706%. Ninth and eleventh certify 13.51649602% and 13.52550767%. The observed largest occupancy was 12: this is a fact about the finite horizon, not a uniform cap for Q. Repeat visits after the stop still cannot repair a hole except on their first arrival, and no control of future first hits is inferred.
+
+## Readout in the measured binomial moments
+
+For arbitrary measured \(\mu_j=\mathbb E\binom Cj\) the same degree-d polynomial reads
+\[
+\sum_{j=0}^{d-2}(-1)^j\mu_j+
+\left(1-\frac{2}{d(d+1)}\right)\mu_{d-1}
+-\frac{d-1}{d+1}\mu_d.
+\]
+Indeed the evaluation at nodes 1 through d−2 vanishes, at d−1 it is \(-2/[d(d+1)]\), and at d it vanishes again; forward differences give the coefficients. Thus if each measured binomial moment through order d has absolute error at most \(\eta\), the certificate loses at most \(d\eta\). The improvement does not require delicate cancellation among huge coefficients in the natural binomial basis; large tail uncertainty would enter by changing the high empirical moments themselves.
