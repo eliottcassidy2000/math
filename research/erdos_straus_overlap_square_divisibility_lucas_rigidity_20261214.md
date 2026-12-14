@@ -25,3 +25,16 @@ Conversely for a prime even-index Lucas q>5 the identities give q²≡−1 mod 5
 ## Atlas transfer
 
 The [Lucas summand-graph card](https://github.com/eliottcassidy2000/abstract-structures/blob/5dfc170a82df742859fad6e2ecaf8bb3401aa5d5/abstract-concepts/lucas-summand-graph-fresh-square-type-ii.md) matches the compatible pair with existing Fibonacci summands. The new invariant is the exponent fraction in the **whole** prefix overlap: at least half of each terminal exponent being visible implies exact equality g=√D on any successful witness. Sources distinguish visibility of prime powers, visibility of the pair sum, and actual existence of the three denominators. The general Type II setting is the primitive reciprocal parameterization in [Elsholtz–Tao, §2](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1AB4837F744ED30E0F1243E65C2B646/S1446788712000468a.pdf/counting-the-number-of-solutions-to-the-erd-s-straus-equation-on-unit-fractions.pdf#page=14); the overlap-square criterion is specific to the fixed full prefix.
+
+
+## Uniform cutoff: cubic in the numerator, quadratic in the row index
+
+Suppose D>(m−1)³ and the terminal is compatible. It has a fresh prime power, since otherwise g=D while a+c≤Y+1<D. Every fresh exact prime power q^e has cofactor s≤m−1 (the least-multiplier argument). Two different fresh prime powers would have product at least (D/(m−1))²>D, impossible. Thus there is exactly one.
+
+The cofactor s divides L, since some multiple of s in the progression is at most s(m−1)<D. If e≥2, put r=ceil(e/2). Since floor(e/2)/e≥1/3,
+```
+q^(e−r) ≥ (D/s)^(1/3) > (m−1)/s.
+```
+Hence (m−1)q^r<D, so a multiple of q^r occurs earlier too. Consequently D=s q^e divides g², and the theorem applies. Thus beyond D>(m−1)³ the only compatible terminal forms are a fresh prime q with cofactor s and the exact cofactor test s|a+c, or the m=5 Lucas-prime square. In the exponent-one case g=s, so the test is also sufficient; there is no new search over p. In particular the remaining exceptional window has Y≤((m−1)³+1)/m, quadratic in m. One can keep the sharper bound D≤(m−1)³/s² on any non-square-overlap terminal with fresh exponent at least two, by tracking s in the same inequality. This shortens the [previous fifth-power cutoff](https://github.com/eliottcassidy2000/math/blob/730ec753e93e27c28f7e54e2e2a6b14a3742f3f8/research/erdos_straus_no_fresh_even_powers_multiple_four_numerator_20261214.md).
+
+An exact independent prefix replay with 4≤m≤40 and 1≤Y≤520 computed g by accumulating gcd(D,mv−1) with lcm. Of 19,240 rows, 7,788 had D|g². Enumerating coprime divisors of Y gave only (m,Y,D,g)=(5,10,49,7) and (5,442,2209,47), with pairs (2,5) and (13,34). This tests the overlap formulation directly rather than selecting prime-power rows beforehand.
