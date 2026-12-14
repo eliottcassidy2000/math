@@ -29,3 +29,15 @@ for(const [driver,seeds,t] of check){
 }
 console.log(check);
 ```
+
+The same seeds work when all columns are initialized **simultaneously**, not just at successive periodic resets. Direct check:
+```js
+for(const [driver,seeds,t] of check){
+ let a=[driver,...seeds],n=0;const seen=new Map(),out=[];
+ while(!seen.has(a.join())){
+  seen.set(a.join(),n++);out.push(a.at(-1));
+  a=a.map((x,i)=>i?Math.abs(x-a[i-1]):x);
+ }
+ if(least(out.slice(seen.get(a.join()))).length!==t)throw Error("simultaneous");
+}
+```
