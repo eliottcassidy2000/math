@@ -1,5 +1,7 @@
 # Erdős #600 at 62: the cap-one upper bound drops to 654
 
+**Stronger concurrent result:** [the cap-one bound is now 651](https://github.com/eliottcassidy2000/math/blob/13012b5dc87f1fd603d680e4d4b46057553222ec/research/erdos600_order62_cap_one_upper_651_20261214.md). This note keeps an independent exclusion of 657 and an alternate degree-profile filter.
+
 Combining two complementary reads of missed pages gives
 $$
  F_1(62)\le654.
