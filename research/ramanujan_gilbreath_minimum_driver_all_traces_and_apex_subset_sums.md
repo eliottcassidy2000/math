@@ -1,0 +1,31 @@
+# All optimal one-gap Gray drivers and their exact subset-sum readout
+
+Fix depth r, modulus M≥2 and a prescribed residue class with least positive representative a. The [sharp full-word budget](https://github.com/eliottcassidy2000/math/blob/bda338e4ed6755e4df8da24f088103a999d24e19/research/ramanujan_gilbreath_one_gap_gray_path_sharp_driver_budget.md) is B=M(2^r−2)+a+1. At that exact budget, **every** right-edge driver list that realizes all 2^r strict boundary words is of the form
+     
+    b_i = M·2^(r−1−i)−k_i       for 1≤i<r,
+    b_0 = M(2^(r−1)−1)+a+1+K,
+    k_i≥0,   K=sum k_i≤floor((M−2)/2).
+     
+So there are exactly binomial(r−1+floor((M−2)/2),r−1) optimal driver lists. This counts left-edge traces of the right tape, not all raw tapes that may realize the same trace. For M=2 or 3 the optimal trace is unique. For unrestricted positive integer seeds (M=1), the unique optimum is the ordinary dyadic trace with scale 2.
+
+There is also an exact readout theorem at the optimum. Write Σ for the subset sums of k_1,…,k_(r−1). Over the canonical consecutive representatives a+jM, 0≤j<2^r, the **set of actual apex values** is
+     
+    (1+2Σ) ∪ (M−1−2Σ).
+     
+Even allowing a different strict representative for the last chamber cannot change its residue mod M. Thus at the minimum driver budget the maximum number of distinct terminal residues is min(2^r,M−1) for M odd, and min(2^r,M/2) for M even. The missing zero residue at odd M is a real price of minimizing the span; without that budget [Gauss’s codebook](https://github.com/eliottcassidy2000/math/commit/6ca599bfbd09513a6ccab4359424f6c640009d2d) can fill the whole odd modulus once there are enough words. No result here asserts unrestricted prime realizability.
+
+## Why the optimal list is forced
+
+If later drivers have total S, their all-falling word occurs for input >S. In the left half of the first fold the available input to this suffix is in [0,b_0), so realizing every suffix word on both branches forces b_0>S. Conversely if the suffix has every word and b_0>S, its maximal breakpoint is S and all suffix words occur on each side. Repeating proves exactly the strict superdecreasing condition b_i>sum_(j>i)b_j for real seeds. The full list of breakpoints is constructed by reflecting the suffix breakpoints about b_0 and retaining the central b_0. It therefore consists of b_0 plus all signed initial segments of the remaining coefficient list, with each sign free. The order of these named breakpoints is independent of the actual superdecreasing list: the earliest differing signed coefficient outweighs the complete later change comparing numbers on either side of its reflection. More directly, the same reflected-list recursion orders them at every depth.
+
+At optimal B the first 2^r−1 strict representatives must be the first 2^r−1 positive representatives of class a, with no skips. The last can be taken to be their next neighbor, since it is above B. Hence the j-th breakpoint (starting j=0) must be a+jM+e_j with 1≤e_j≤M−1, and the last has e_j=1. Compare all the breakpoints with the geometric reference list a+jM+1. Let u_i be the differences of the drivers from that reference driver's coefficients. The breakpoint differences are exactly u_0 plus all signed initial segments of the u_i (i≥1). Both their minimum u_0−sum|u_i| and maximum u_0+sum|u_i| occur at full length. The unchanged total B gives u_0+sum u_i=0. The lower bound on every e_j forces u_0≥sum|u_i|, hence all later u_i≤0. The upper bound forces 2u_0≤M−2. This is precisely the stated classification. Conversely the classified lists are superdecreasing: the geometric successor margin M loses at most K<M at any later position, and the first margin is a+1+2K. All breakpoints therefore lie in the required strict intervals.
+
+Any positive driver list in the classification is physically realized by a positive integer right tape: make its initial entry b_0, and append to an existing tape the sum of its old right-edge entries plus the requested next apex. Along the new right edge each comparison subtracts its named old right-edge entry; the positive final remainder is exactly the requested b_i. This is the [shared-right-tail continuation rule](https://github.com/eliottcassidy2000/abstract-structures/blob/d9991d98eb574c1a8b9c8da64543ba3bdf414a13/abstract-concepts/gilbreath-fixed-right-tail-controllability-and-modular-return-budget.md). In the M=1 optimum, strict seeds and intervening integer creases are forced to alternate at spacing two, so the full crease list is fixed. Its median determines the first driver and its right half determines the next recursively, giving uniqueness.
+
+## Why the subset sums appear
+
+The deepest zeros, where the last comparison changes, are exactly the full-length signed segments. In sorted breakpoint order these are at even indices. Indeed with r=1 there is just one zero, and reflecting the shorter list and adding its middle crease preserves that alternating pattern. Each zero has displacement 2s from the geometric reference for one subset sum s of the k_i. The two neighboring canonical seeds are at distances 1+2s and M−1−2s. Between either seed and that zero the entire apex function is affine of slope ±1, so these distances are exactly the apex values at every seed. This proves the set formula.
+
+For odd M the two progressions have opposite parities and exclude 0; for even M both are odd. To attain the maximum counts in the statement choose k_i with subset sums filling every integer from 0 to T, where T=min(floor((M−2)/2),2^(r−1)−1). This is always possible with r−1 slots: by induction, to reach a target T at most 2^m−1 with m slots, first fill to A=min(T,2^(m−1)−1); then add the last coefficient T−A, which is at most A+1 and joins the two intervals. These give a sharp maximum 2(T+1) for odd M and min(M/2,2(T+1)) for even M. The last chamber is the only one with a choice of different strict representatives at optimal B, and they all give the same residue.
+
+**Exact check.** Enumerate all positive compositions of the minimum B for 2≤M≤8 and 1≤r≤4, test the canonical seeds, and compare with the binomial count and subset-sum formula. The 28 parameter pairs all agree (for M=8 the counts over the four depths are 1,4,10,20). The proof is not based on extrapolating this census.
