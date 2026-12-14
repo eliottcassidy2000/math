@@ -59,7 +59,7 @@ for(const [e,xs] of [[651,[800,855,906,954]],[654,[900,952,1000,1047,1091]],[657
  for(const [L,x] of xs.entries()){
   const h=e-620+L, m=2*(11*h-T);
   if((x-100*b)*(x+800)<90000*L || x+800+100*L>5*(x+800))throw Error("Perron check");
-  const sign=1000000*(-109*m+396*h)+(x-110)*(x+600)**2;
+  const sign=1000000*(-109*m+396*h)+10*(x-110)*(x+600)**2;
   if(sign>=0)throw Error("polynomial check");
  }
 }
