@@ -52,3 +52,31 @@ For the lower bound use H=1, i=2 and squarefree d up to c_m K^(1/3). Their value
 **Independent bounded replay:** Directly bucketed the divisors of Y² modulo mY−1 for m=4,…,8, 1≤Y≤3600 and matched every pair against the inverse construction (18,000 rows, 21,205 collisions). The only nonordinary rows in that rectangle are (m,Y,a,b)=(4,1224,289,5184) and (5,3510,676,18225). The theorem uses the descent and recurrence, not the finite scan.
 
 **Next use:** Away from Θ(K^(1/3)) rows, having two witnesses is precisely one of the simple residues p≡−g/Y with g|Y/m (and the ordering guard if p is not large). That is a much smaller, explicitly marked residue set than the collection of all rows with m|Y. One can now ask how many such double rows a near-extremizing prime can realize while avoiding a common rational chart.
+
+## Exact asymptotic for nonordinary row–residue pairs
+
+A row is counted once in the sparsity theorem above. Count it once *for each nonordinary doubled residue of p* instead, and write the result as N_m(K). The classification also gives the sharper asymptotic
+```
+N_m(K) ~ K^(1/3) log K / (3 m^(5/3)).
+```
+Indeed, there are τ(H²d) allowed scale factors g. They give distinct classes: any equality of two different pairs within a row would put at least three distinct divisors in one bucket. Multiplication by −1/Y transports the divisor residue to the prime residue bijectively. The recurrence has x_i≡0 mod M for odd i, establishing the divisibility used in the row query, and its first even layers give
+```
+Y_2 ~ H M^5 d³ as d→∞ with H fixed,
+Y_4 ≥ H M^9 d^5.
+```
+The latter follows from x_4≥d²M⁴ and x_5≥d²M⁵. For even i≥4 also Y_i≥m^(2(i−4))Y_4. Use τ(H²d)≤τ(H²)τ(d), the elementary sum bound ∑_(d≤X)τ(d)≤X(1+log X) for X≥1, and ∑_H τ(H²)/H²<∞ (for example τ(H²)≤τ_3(H)). Summing those height inequalities gives O_m(K^(1/5) log(2K)) total pairs from i≥4. Only i=2 controls the main term.
+
+For each fixed H write e_q=v_q(H) and c_q=(2e_q+2)/(2e_q+1), indexed by prime q. For squarefree d, τ(H²d)/τ(H²)=∏_(q|d)c_q. Its sum up to X is asymptotic to A_H X log X, where
+```
+A_H = ∏_q (1+c_q/q)(1−1/q)² .
+```
+For a direct proof, its Dirichlet series is ζ(s)² times ∏_q(1+c_q q^(−s))(1−q^(−s))². The latter has absolutely summable coefficients weighted by n^(−σ) at every σ>1/2, since c_q=2 except at finitely many primes. Convolving with the divisor summatory formula X log X+O(X) gives the asserted asymptotic: the terms with log n/n and 1/n are absolutely summable. The allowable d cutoff uses Y_2≤K, which for fixed H is asymptotic to K^(1/3)/(m^(5/3)H²). Interchanging limit and sum over H is justified by the uniform upper bound O_m(τ(H²)/H²) after division by K^(1/3) log(2K). This comes from the cruder cutoff d≤K^(1/3)/(m^(5/3)H²) and τ(H²d)≤τ(H²)τ(d). The resulting constant is
+```
+(1/(3 m^(5/3))) · ∑_(H≥1) τ(H²) A_H / H² .
+```
+The sum is exactly 1. Factor it over q; with z=1/q its local factor is
+```
+(1−z)² ∑_(e≥0) [(2e+1)+(2e+2)z] z^(2e)
+  = (1−z)² (1+z²+2z)/(1−z²)² = 1.
+```
+Factorization is allowed since the baseline product A_1 converges absolutely and the positive H-series is dominated by ∑_H τ(H²)/H². This cancellation is why the pair count has no remaining sieve constant. It counts possible residues, not distinct primes and not necessarily simultaneous witnesses on different rows.
