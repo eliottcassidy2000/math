@@ -1,0 +1,13 @@
+# Two low rib budgets on a dyadic word force constant gaps
+
+Use the [sharp one-sided parity price](https://github.com/eliottcassidy2000/math/commit/e29be53b6b40aa4532deb1a61d72e95866e8ddab). Let \(g\) be a length \(t=2^k\) word of positive multiples of \(m\); consider the costs of staying on each rib of the cone around this same inner word. These are the sums of the left and right edge heights of the inner word after division by \(m\), multiplied back by \(m\). **Both costs are at most \(2m\) if and only if the entire inner word is constantly \(m\) or constantly \(2m\).** No assumption is made about comparisons after leaving either rib.
+
+Let \(b\) be the top parity vector, \(P\) the lower Pascal matrix over \(\mathbb F_2\), and \(J\) reversal. The left read is \(\rho=Pb\); the right is \(\sigma=PJb\). At dyadic length, Lucas gives \(P=A^{\otimes k}\) with \(A=\begin{pmatrix}1&0\\1&1\end{pmatrix}\), and \(J\) is the tensor power of the two-bit swap. The identities \(A^2=I\) and \(AJA=A^\mathsf T\) at one bit give
+\[
+\sigma=P^\mathsf T\rho .
+\]
+In particular \(P^\mathsf T e_j\) is the indicator of the submasks of \(j\), always containing index zero.
+
+A left cost at most \(2m\) restricts \(\rho\) to \(0,e_0,e_0+e_j\) for \(j>0\) by the sharp bit sum. In the last case, \(\sigma=e_0+P^\mathsf T e_j\) is nonzero with zero first bit. Its right cost is therefore at least \(3m\), impossible. Thus \(b\) is all even or all odd. In the all-even case the first positive divided gap already costs at least two, forcing every later left edge height to be zero. In the all-odd case all later divided heights are even, and the initial odd positive height costs at least one, again forcing every later left edge height to be zero. Having every later left edge height zero forces a constant input: if a later site were the first different site, its first possible arrival at the left edge would carry the nonzero difference from the preceding constant word. Hence the only possibilities are the two claimed constants. Both attain the indicated bound.
+
+For an actual run of \(t+1\) consecutive odd primes all congruent modulo \(2m\), if there is an odd prime \(\ell\le t+1\) not dividing \(m\), and the primes of the run all exceed \(\ell\), neither constant is possible. The step would be \(2m\) or \(4m\), a unit modulo \(\ell\); the first \(\ell\) primes of the run would hit zero. Therefore at least one of the two staying costs is at least \(3m\), even though each separately can be smaller. This is a paired budget statement, not a lower bound for the seam height and not a wall-intersection claim.
