@@ -38,7 +38,7 @@ There are \(33,683\) tie-cut components. Thus at eight copies most of the pre-re
 D[j+1]=\max\left(D[j],\ \max_{\max(0,j-4)\le i\le j}
        \big(D[\max(0,i-1)]+v_{i-1}+v_j-\sum_{k=i}^j u_k\big)\right).
 \]
-Sum \(D[n]\) over the interior components for the saving. Compute the at most two endpoint component excesses with the published two-state decoder; a term \((m-1)\) times the repeated-seam vote must not be replaced by a new internal edge. This recursion was also checked against the original joint edit totals by subtracting the separately computed minima.
+Sum \(D[n]\) over the interior components for the saving. Compute the at most two endpoint component excesses with the published two-state decoder; the \(m-1\) actual seam observations aggregate into a terminal cost, not a new internal edge. This recursion was also checked against the original joint edit totals by subtracting the separately computed minima.
 
 ## Archive routes
 
