@@ -254,6 +254,8 @@ const center=base.map((v,j)=>v-4*+(j===0)),live20=exact(7,20,LINK,center);
 if(live20.length!==17)throw Error(JSON.stringify(live20));
 for(const w of new Set(live20.map(x=>x.toString(2).replaceAll("0","").length)))
  if(check(w,20,center,live20).rows)throw Error("five contacts at the path middle");
+
+{
 const E=[[0,1],[0,2],[3,4],[5,6]],base=[5,6,6,6,6,6,6],R=Array(7).fill(0),H={};let all=0,clean=0,n=0,bad=[];
 function go(i,l){if(i===7){if(l)return;
  all++;const caps=base.map((v,j)=>v-R[j]),live=exact(7,21,E,caps);clean+=!live.length;
@@ -264,4 +266,6 @@ function go(i,l){if(i===7){if(l)return;
  return;}
  for(let x=0;x<=l;x++){R[i]=x;go(i+1,l-x);}}
 go(0,3);if(all!==84||n!==84||bad.length)throw Error(JSON.stringify({all,n,H,bad}));
+}
+
 ```
