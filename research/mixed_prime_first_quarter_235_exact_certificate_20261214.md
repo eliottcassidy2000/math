@@ -75,4 +75,22 @@ assert tests == 686
 assert out == {90:2,94:2}
 ~~~
 
-The old archive comparison is [unequal first-carry depth](https://github.com/eliottcassidy2000/math/blob/76905bc87fe2f589f7c1748a8d88873b34c99b00/01-canon/theorems/THM-3446-weighted-depth-commuting-hensel-lattice-action.md): charge the two visible boundary slices first, then reconstruct the middle from cancellation, rather than independently choosing all three. The Hensel theorem concerns freedom of an action, not this finite minimum. Whether the first quarter for larger banks is again determined by the first three primes is a separate test.
+The old archive comparison is [unequal first-carry depth](https://github.com/eliottcassidy2000/math/blob/76905bc87fe2f589f7c1748a8d88873b34c99b00/01-canon/theorems/THM-3446-weighted-depth-commuting-hensel-lattice-action.md): charge the two visible boundary slices first, then reconstruct the middle from cancellation, rather than independently choosing all three. The Hensel theorem concerns freedom of an action, not this finite minimum. The first two quarter levels in this range are in fact independent of every additional prime.
+
+## Extension to every bank through 47/4
+
+**Universal census.** A bank containing 2,3,5 has exactly one quarter-denominator discrepancy up to sign at each of 45/4 and 47/4, and no other through 47/4. A bank not containing all three has no quarter-denominator discrepancy through 47/4.
+
+A quarter needs a block with at least three high directions. All such blocks with b≥2 are excluded by the two-high charge b(s+r): the sum of the two largest of three distinct primes is at least 8. In b=1, four high directions are excluded because the sum of the two largest would be at least 5+7=12. The same two-high charge leaves only high triples {2,3,5} and {2,3,7}; strip all other binary factors. For {2,3,7}, the high 7-slice B is forced binary in 2 and 3 and has amplitude 7, since 47/4<2·7. It lies at exponent two. The 7-prefix cost leaves ||D||₁≤19. With B fixed up to sign, the exact replay already given needs only this additional check:
+
+~~~python
+B = ((7,-7,0),(-7,7,0),(0,0,0),(0,0,0))
+choices = arrays(19,1)
+assert len(choices) == 79
+for D,d in choices:
+    C = tuple(tuple(-x-y for x,y in zip(R,S)) for R,S in zip(B,D))
+    n = norm((D,C,B))
+    assert n > 94 or n % 4 != 2
+~~~
+
+The displayed {2,3,5} costs cannot be combined with any other nonzero block through 47/4, since every nonzero block costs at least one. This proves the all-bank statement. It does not establish that the first quarter in every bank is supported on its three smallest primes when they differ from 2,3,5.
