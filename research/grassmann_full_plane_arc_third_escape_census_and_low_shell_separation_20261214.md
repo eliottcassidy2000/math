@@ -50,3 +50,30 @@ For the full distance-three census multiply each row by \(q^2\binom{q+1}{3}(q-1)
 - [Paley quartet cross-ratio and pole](https://github.com/eliottcassidy2000/math/blob/282841c7aaafb50846d7a3b2c0f5660209f6be84/05-knowledge/results/hadamard_paley_quartet_legendre_cross_ratio_exact_histogram_20261212.md): normalize the projective labels first, then retain the actual remaining affine mark. In the plane census the extra information is the three equalities, not just the marked direction set.
 - [Sierpiński boundary compatibility](https://github.com/eliottcassidy2000/math/blob/282841c7aaafb50846d7a3b2c0f5660209f6be84/05-knowledge/results/hopf_sierpinski_port_recovery_20261023/REPORT.md): check the overlap at named ports; separate successful edge counts do not certify compatible collisions. The missing-ray count keeps their joint multiplicities.
 - [Strong tournament two-reversal sphere](https://github.com/eliottcassidy2000/math/blob/282841c7aaafb50846d7a3b2c0f5660209f6be84/01-canon/theorems/THM-4239-all-n-strong-two-reversal-presentation-sphere-and-tail-fiber-product-boundary.md): a low-distance layer can have a product term that fails on a specific marked fiber; the right comparison keeps the distance layer and its exceptional fiber separate. Here a second, global multiplicity estimate is needed to isolate the low-distance shell.
+
+## Exact variance of the *escape count* for random nonzero offsets
+
+The [mean and pair-collision result](https://github.com/eliottcassidy2000/math/blob/4f373d0e5ba1bb4919704ca4afe6b9e2e317f681/research/grassmann_affine_plane_escape_shell_mean_and_collision_variance_20261214.md) separates the true correction from the count of pair incidences. Here the **actual escape count**, including all higher intersections, has a direction-independent variance as well. Fix any \(d\ge2\) missing directions, \(q>3\), and choose the \(d\) nonzero offsets independently and uniformly. Write
+\[
+ N=q-1,\quad f=1-N^{-1},\quad g=1-2N^{-1},\quad h=\frac{1}{N(N-2)},\quad P=f^{d-1},\quad n=d-2.
+\]
+Then \(\mathbb E A=dNP\) and
+\[
+ \begin{split}
+ \operatorname{Var} A={}&dNP(1-P)\\
+  &+dN(N-1)(g^{d-1}-P^2)\\
+  &+d(d-1)N^2f^2g^n\bigl(1+nh-(1+h)^n\bigr).
+ \end{split}
+\]
+In particular the aggregate escape counts on distinct named rays have nonpositive covariance (strict for \(d\ge4\)), even though individual cross-ray site pairs can have positive covariance.
+
+For two distinct sites on the same missing ray, each relevant offset must avoid two distinct nonzero values, giving joint probability \(g^{d-1}\). For sites on two different rays, the two corresponding changed lines give a joint factor \(f^2\). The other \(n\) changed lines usually give a factor \(g\) each, except when the difference of the two sites lies along a third missing direction: then that direction's two forbidden offsets coincide and its factor changes from \(g\) to \(f\). For each fixed third direction exactly \(N\) of the \(N^2\) ordered pairs on these two rays have such a difference, and these third-direction cases are disjoint. Thus their average joint probability is \(f^2g^n(1+nh)\), since \(f/g-1=Nh\). Subtract \(P^2=f^2g^n(1+h)^n\), sum the contributions from the two types of pairs and add the single-site variances.
+
+In the model \(q\to\infty\), \(d/(q-1)\to\alpha\in[0,1]\), the formula gives
+\[
+ \frac{\operatorname{Var} A}{(q-1)^2}
+ \longrightarrow
+ \alpha e^{-\alpha}(1-e^{-\alpha})
+ -e^{-2\alpha}\left(\alpha^2+\frac{\alpha^4}{2}\right).
+\]
+The two negative corrections come respectively from pairs on one ray and pairs on two rays. For the latter use \((1+h)^n=1+nh+\binom n2 h^2+O(n^3h^3)\). This is a statement about the offset sampling model; when \(2d<q\) it also describes uniform sampling of the actual distance shell. In that range the exact distance-three census shows that neither this variance nor the mean detects the characteristic. In fact the third factorial moment of its correction is \(0\) in odd characteristic and \(6/(q-1)^2\) in characteristic two. Independent enumeration at \((q,d)=(5,2),(5,3),(5,4),(7,3),(7,4)\) matched the variance formula.
