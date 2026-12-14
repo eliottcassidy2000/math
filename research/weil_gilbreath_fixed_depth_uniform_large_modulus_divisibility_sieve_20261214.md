@@ -8,7 +8,7 @@ Thus, optimizing with L=min(m,log X)^(1/(d+2)) gives
 
     A_d(m) ≪_(d,ε) (H/log X) · min(m,log X)^(−1/(d+2)).
 
-For literal zero entries, the middle term disappears, yielding A_d(0)≪_(d,ε) (H/log X)·(log X)^(−1/(d+1)). Both are upper bounds for **actual consecutive primes**, not just independently chosen residue lifts. On any band with ≫H/log X primes, fixed-depth rows are therefore sparse in divisibility whenever the tested modulus grows, with a constant uniform over m. This does not show a vanishing fraction for a fixed small prime or give a bound uniform as d grows.
+For **positive** multiples of m the last term disappears, and the resulting estimate holds for all L≥1. Choosing L=m^(1/(d+2)) gives O_(d,ε)((H/log X)·m^(−1/(d+2))) even when m exceeds log X. For literal zero entries, the middle term disappears, yielding A_d(0)≪_(d,ε) (H/log X)·(log X)^(−1/(d+1)). Both are upper bounds for **actual consecutive primes**, not just independently chosen residue lifts. On any band with ≫H/log X primes, fixed-depth rows are therefore sparse in divisibility whenever the tested modulus grows, with a constant uniform over m. This does not show a vanishing fraction for a fixed small prime or give a bound uniform as d grows.
 
 ## Truncate by the total gap budget, not a global maximum gap
 
@@ -18,7 +18,7 @@ Fix a complete sign choice for the depth-d absolute-difference formula. Its apex
 
 ## Average along the common increment that leaves every fold unchanged
 
-Write g=(u,u+v_1,...,u+v_d), so ℓ(g)=ℓ(0,v_1,...,v_d) is independent of u. Call the v's the shape. There are O_d(B^d/m+B^(d−1)) admissible shapes, since all |v_j|≤B and the coefficient of v_d is ±1. For ℓ=0 the count is O_d(B^(d−1)). The progression direction (1,...,1) is exactly the mark left invisible by every fold, but it changes each prime-offset distance.
+Write g=(u,u+v_1,...,u+v_d), so ℓ(g)=ℓ(0,v_1,...,v_d) is independent of u. Call the v's the shape. There are O_d(B^d/m+B^(d−1)) admissible shapes, since all |v_j|≤B and the coefficient of v_d is ±1. For ℓ=0 the count is O_d(B^(d−1)). For ℓ a strictly positive multiple of m, first fix its value. There are O_d(B/m) possible values and O_d(B^(d−1)) shapes for each. Thus the shape-rounding term vanishes for positive multiples. The progression direction (1,...,1) is exactly the mark left invisible by every fold, but it changes each prime-offset distance.
 
 For any single shape and admissible u, write the prime offsets as 0, 2g_0, 2(g_0+g_1), …, 2(g_0+···+g_d). Put k=d+2. The [Selberg upper-bound sieve, Theorem 30 and the fixed-dimension calculation in Theorem 32](https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/) give the uniform upper bound for its realizations in I
 
