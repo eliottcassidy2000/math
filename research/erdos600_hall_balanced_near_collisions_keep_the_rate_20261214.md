@@ -1,0 +1,13 @@
+# Fixing both shore counts does not stabilize Hall cancellation
+
+A finite Hall profile has two natural totals, \(\sum a_i\) and \(\sum b_i\). One might supply both totals for free before decoding the rest. This **does not change the finite-budget amplification exponent** in the [binomial binary rail](https://github.com/eliottcassidy2000/math/blob/7b8a6278473e141faea8a0e8944f2537d00c4eb4/research/erdos600_hall_tensor_binomial_sharp_finite_condition_20261214.md) or the [nonseparable Laplacian example](https://github.com/eliottcassidy2000/math/blob/36efdabf068f3648dad47913464caf9299b13236/research/erdos600_hall_nonseparable_laplacian_log_squared_condition_20261214.md). In fact one may prescribe agreement of any fixed finite number of integer slope moments, while retaining the same lower-bound order.
+
+Represent a signed discrepancy by its Laurent polynomial U in the prime variables. The moment of order j is \(\sum_r r^j\,U_r\), obtained by evaluating each prime variable at that prime to the power j. In particular the two shore totals are the moments j=0 and j=1. Take any finite integer set J of nonnegative moments to be held fixed. Let \(q\) be one of the primes of the construction and z its variable. Put \(D\) one larger than the width of the input exponent support in z, and multiply U by
+$$
+B_D(z)=\prod_{j\in J}(z^D-q^{jD}).
+$$
+This annihilates every named moment exactly. Distinct monomials in \(B_D\) give disjoint translates of the input support, so \(\|B_DU\|_1=\|B_D\|_1\|U\|_1\). For any fixed one or multiple partners, convolution commutes, and \(\sum_i\|P_i B_DU\|_1\le \|B_D\|_1\sum_i\|P_i U\|_1\). Hence the norm amplification cannot become smaller.
+
+For the cited lower witnesses the exponents are nonnegative and \(O(L)\), and their original shore budgets are at most \(\exp(O(L))\). Here \(D=O(L)\), the finite moment set is fixed, and the multiplier increases source masses and slope magnitudes by at most \(\exp(O_J(L))\). The new signed coefficients remain integral, the slopes remain positive integers, and both its positive and negative parts are valid Hall profiles. They can be realized by trees. Choosing L a smaller constant times log H keeps both shores within H, so the known sharp lower powers of log H are unchanged; upper bounds only get easier under the extra constraints. In particular, the near-collisions can have *equal* shore sizes on both sides, not merely individually bounded sizes.
+
+The mechanism keeps exact moment equalities by spaced copies before testing errors. It concerns full profile stability, not recovery from a single count or an Erdős #600 extremal result.
