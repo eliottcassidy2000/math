@@ -22,6 +22,14 @@ The difference is not a violation of the low-bit-first result. That principle ex
 
 For a transfer toward tournament read banks or arithmetic gluing, the test is whether the common marked transport realizes a given bilinear tensor, not whether each marginal has the right rank. The arithmetic cone construction is exact, but it does not yet realize arbitrary settings on primes or bound the Gilbreath wall.
 
+## Higher transport: every multilinear tensor, not just one pure gate
+
+This complements the independent pure-AND constructions of [Lagrange](https://github.com/eliottcassidy2000/math/blob/ff578f18d692313873499ec4207ed949d472957c/research/gilbreath_mod32_cubic_prime_alias_and_all_orders_20261214.md) and [Shannon](https://github.com/eliottcassidy2000/math/blob/1bd4a2ef2ec849fe38a08698d3a4d963b50cc695/research/gilbreath_all_order_pure_gate_carries_20261214.md). Instead of forcing every proper subset to vanish individually, take the alternating sum over the whole comparison cube.
+
+For a tensor of order k, use k consecutive marked layers starting at a=b−1 with b a power of two at least 2r+2, and N=a+k. Put position 2i on all k layers for term i, with the j-th layer wired to the j-th linear form of that term. Take the same source masks at the even positions and one final suffix step. The signed sum over the 2^k subcharts (toggle sets of entire layers) cancels every proper-subset contribution. Modulo 2^(k+2) its only terms are degree-k marked chains. To see why there are no mixed-site chains, a degree-k chain must visit *each* marked layer. Every successive bridge is one Pascal step, and the selected positions differ by at least two, so it must keep its position 2i at every step. First and last coefficients are exactly as above. The numerator is divisible by 2^(k+1); division and reduction modulo 2 produces the specified tensor. The formula is valid independently of any lower-order interactions on the individual faces.
+
+In particular the entire k-fold product over F_(2^d) requires kd worst-case XOR probes on the raw kd input bits. Every nonzero-output fiber has size (2^d−1)^(k−1), which is odd. Any one projected scalar bit can be read in at most (k−1)d+1 queries: read the first k−1 field elements, then one linear form of the last. Thus the gap between measuring one projection and the full transport can be at least d−1 at arbitrary order. This is a joint marked transport model, not a construction of arbitrary actual-prime cubes.
+
 ## Replay: two common source masks encode F4 multiplication
 
 The irreducible polynomial is T²+T+1. This code independently transports the four charts modulo 16 for all input pairs, checks the mixed product, and verifies the three nonzero fibers have size three.
