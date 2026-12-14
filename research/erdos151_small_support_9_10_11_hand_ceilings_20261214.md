@@ -1,6 +1,6 @@
-# Hand ceilings for nine, ten, and eleven simple-support parents
+# Hand ceilings for nine through sixteen simple-support parents
 
-Let a support carrier be a simple graph with no triangle and no K_(2,3). The exact maxima at orders 9, 10, and 11 are **14, 17, and 20** edges. At order nine there are exactly three extremal charts up to isomorphism. This extends [Euler's seven- and eight-parent proof](https://github.com/eliottcassidy2000/abstract-structures/blob/792cadd0fc0244acae32b0123e83744a10ee8839/abstract-concepts/open-wedge-constraint-matching/small-support-ceilings-without-enumeration.md). This carrier theorem feeds the Erdős #151 incidence ledger but does not settle that conjecture.
+Let a support carrier be a simple graph with no triangle and no K_(2,3). The exact maxima at orders 9 through 16 are **14, 17, 20, 24, 27, 31, 35, and 40** edges. At order nine there are exactly three extremal charts up to isomorphism. This extends [Euler's seven- and eight-parent proof](https://github.com/eliottcassidy2000/abstract-structures/blob/792cadd0fc0244acae32b0123e83744a10ee8839/abstract-concepts/open-wedge-constraint-matching/small-support-ceilings-without-enumeration.md). This carrier theorem feeds the Erdős #151 incidence ledger but does not settle that conjecture.
 
 ## One four-label chart
 
@@ -36,6 +36,20 @@ For Δ≥5 the neighborhood bound is at most 20: when Δ=5 use q≤5 on the five
 * If x,y are nonadjacent, at least one has B-degree three. Its three full neighbors use all three pairs avoiding its singleton label. Hence only the fourth full vertex can belong to a full edge: there can be at most one such edge. To achieve q=7 both singleton sites must then have B-degree three. If their singleton marks agree, their full neighborhoods agree and give three common neighbors. If they differ, their full triples have at least two sites in common because there are only four full vertices. But only one label pair avoids both distinct marks. Again impossible.
 
 A witness has B={5,6,7,8,9,10}, link edges 5–10,6–9,7–8,7–10,9–10 and in that order label sets 12,13,14,23,24,3. It has 4+5+11=20 edges.
+
+## Orders twelve through sixteen: the five-label chart is Clebsch
+
+The ceilings continue with **24, 27, 31, 35, and 40** at orders 12 through 16.
+
+For Δ≤4 use the degree sum. For Δ≥6, the bound Δ+2|B|+ex(B) gives no larger result at these sizes: at Δ=6 use the already proved ceilings on five through nine vertices, giving at most 21,25,29,34,38 respectively. At Δ≥7 the original neighborhood bound using Mantel already suffices (it decreases with Δ). Thus only Δ=5 remains. Each full site uses a distinct pair of five labels. Adjacent full sites use disjoint pairs, so the full graph embeds as a subgraph of the Petersen graph on the ten two-subsets. Deleting three sites from this cubic triangle-free graph leaves at most eight edges; deleting two leaves at most ten, with equality only if the deleted pair is adjacent; deleting one leaves twelve.
+
+* **n=12.** The six-vertex bound q≤7 and t≤12 give at most 24.
+* **n=13.** Reaching 28 would require t=14 and q=9. Then all seven sites in B are full, while their seven Petersen labels carry at most eight edges.
+* **n=14.** On eight sites q≤12. In fact any 12-edge carrier on eight sites is cubic: a degree-four root would need its three remaining sites to be full against its four independent neighbors, with two edges among those three, contradicting the full-induced matching. A degree of at least five is excluded by Euler's original neighborhood bound. Now t=16 gives q≤10 by the Petersen chart; t≤14 gives t+q≤26. At t=15 there is one singleton site. If q=12 the carrier is cubic and the seven full sites would need nine internal edges, impossible by the Petersen chart. This proves the bound 31.
+* **n=15.** Reaching 36 would require either t=18 and q≥13, or t=17 and q=14. The first has nine full labels and at most twelve edges. In the second, the nine-site extremal classification above forces the singleton to be the sole degree-four site of B: full sites have B-degree at most three at global degree five. The other eight sites induce ten edges, so their labels form the Petersen graph minus an adjacent pair, say 12 and 34. The four neighbors of the singleton are exactly the four full sites that have degree two in this restricted Petersen graph, with labels 35,45,15,25. Together they use every label, leaving none for the singleton. Contradiction.
+* **n=16.** Maximum degree five alone bounds the edge count by 40.
+
+All five upper bounds are attained inside one graph. Take the center, its five independent neighbors, and ten pair-sites, with edges between disjoint pair-sites and between a pair-site and its labels. This is the Clebsch graph. It has 40 edges. Triangle-freeness is immediate from the adjacencies. Two labels share the center and their unique pair-site. Two different pair-sites with a common label have that label and the complementary pair of their union as common neighbors; disjoint pair-sites have none. A label and a nonincident pair-site have two shared pair-neighbors, and an incident pair-site has none with that label. The center and each pair-site share its two labels. Thus there is no K_(2,3). Delete respectively a four-cycle (center, 1, 12, 2), the path (1, center, 2), the edge (center, 1), one vertex, or nothing. Since Clebsch is five-regular these leave 24, 27, 31, 35, and 40 edges.
 
 ## Witness check, and use in the contact count
 
