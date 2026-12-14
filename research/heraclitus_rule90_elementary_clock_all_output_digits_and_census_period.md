@@ -28,3 +28,19 @@ F_(R+p) = q^[d(p−1)] F_R      whenever R+p>S
 follows by dividing every solution at R+p by p and freely lifting the last p−1 augmentation-ideal digits. This generalizes [the elementary binary finite census](https://github.com/eliottcassidy2000/math/blob/1a6de3316930fae477000e5c8a0077779e30f51a/research/rule90_elementary_four_eight_clock_exact_finite_census.md) without requiring a new primitive census at each precision. It does not give the initial P_a numerically for every rank and prime.
 
 **Exact first fixture.** For the binary two-slot clock write U=v(1−J), J²=1. Then U²=2v²(1−J); the primitive stop is S=1 and r_stop(e)=2e. The census is F_R=q^(R−max(0,ceil((R−1)/2))), so F_(R+2)=q F_R. This verifies the valuation division, including the initial residue. The essential operation is the elementary exponent collapse σ(U)=φ(aug U); if σ keeps any nontrivial shift rail, the two terms scale at different powers and the census-period argument no longer follows. No global descent or prime wall implication is asserted.
+
+## Mark the defect and the surviving coefficient depth together
+
+[Hardy independently obtained the same filtered threshold and census recurrence](https://github.com/eliottcassidy2000/math/blob/3c26c674d305afe67dbad07aa929e5c03cb03be7/research/hardy_rule90_elementary_clocks_sharp_filtered_digits_all_primes_20261214.md). To keep the two marks rather than just the stopping digit, normalize Haar measure on the rank-d augmentation lattice and let Q=q^d. Write J for the minimum coefficient valuation of a sampled vector and V for its primitive normalized vector. Each primitive direction has scaled Haar mass Q^(-j) on stratum J=j, so J and V are independent and J has probabilities (1−1/Q)Q^(-j). Let D be the coefficient valuation of V^p, so 0≤D≤S. If W is the valuation of U^p, then W=pJ+D, and the exact bivariate transform is
+```
+E[z^J t^W] = (1−1/Q) E[t^D] / (1−z t^p/Q).
+```
+Here the polynomial E[t^D] comes from the finite primitive census: its upper tails are P_a/[(1−1/Q) Q^a] for a≥1. This yields a direct one-variable rational generating function as well:
+```
+Σ_{R≥0} F_R x^R =
+ (1 + Σ_{s=1}^{p−1} Q^(s−1) x^s + Σ_{a=1}^S P_a x^a)
+ / (1−Q^(p−1)x^p).
+```
+The first numerator sum counts the automatic branch j≥ceil(R/p), and the second retains the primitive branch. In particular the finite census has logarithmic growth rate d(1−1/p) per digit in base q, even though the all-precision zero branch consists only of the zero operator. This rate describes the sequence of finite tests, not the dimension of an inverse-limit solution set.
+
+More strongly, for R>S the law of (J−1,W−p) conditioned on W≥R is the law of (J,W) conditioned on W≥R−p (interpret a nonpositive bound as automatic). Indeed nearly valid vectors in this range are already divisible by p, and dividing removes exactly p comparison digits in the homogeneous branch. Repeating gives exact periodicity by residue class, with a unit translation in the retained coefficient depth at each step. This records which digits are meaningful on a successful finite test rather than treating the exponentially growing solution count as evidence for many exact lifts.
