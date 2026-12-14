@@ -1,0 +1,17 @@
+# A sharp orbit-budget bound for a single augmentation rank probe
+
+The [universal augmentation rank probe](https://github.com/eliottcassidy2000/math/blob/fd4b11acd7cd9dd888133a1391fd4b8bed89c0df/research/grassmann_generic_augmentation_single_rank_fixed_read_20261214.md) uses extension degree d for rank-d elementary abelian groups; the [rectangular Grassmann theorem](https://github.com/eliottcassidy2000/math/blob/38b95a5834453195252cbd4a1fe61578f03fac39/research/grassmann_rectangular_linear_rank_optimal_coefficient_register_20261214.md) uses the actual stabilizer geometry. Between these statements there is a sharp worst-case bound depending just on h, the number of distinct proper stabilizers.
+
+Let G=F_p^d act on a finite set. If h < (p^(m+1)−1)/(p−1), with 1≤m<d, one can choose coefficients in F_(p^m) so that a single linear augmentation rank recovers the joint fixed count by the usual formula. This threshold in h is best possible for every m<d. In the upper bound h may be replaced by the number of inclusion-maximal proper stabilizers that occur.
+
+## Turn the coefficient choice into a projective avoidance problem
+
+View the coefficients as a linear map from G* to F_(p^m). For an orbit with stabilizer H, the linear term on its regular quotient algebra is nonzero precisely when the coefficient map does not vanish identically on H^perp. It therefore suffices to choose a single line in each such H^perp and require the kernel K to miss the resulting projective point set S. If H lies in a larger proper stabilizer H', then H'^perp lies in H^perp, so it suffices to cover the maximal stabilizers.
+
+Here is an elementary sharp avoidance bound. Choose a subspace U of largest dimension that contains no point of S. If dim U≥d−m, take K to be any (d−m)-subspace of U. Otherwise, every one-dimensional extension of U contains a point of S (outside U). Such extensions are in bijection with projective points of G*/U. They have disjoint points outside U, so |S|≥(p^(d−dim U)−1)/(p−1)≥(p^(m+1)−1)/(p−1). Under the stated strict bound that is impossible. Choose the coefficient map with kernel K. On each nonfixed orbit the augmentation has nonzero linear part and the known rank identity follows by changing coordinates in the truncated orbit algebra.
+
+## Sharp example and a quantitative comparison
+
+Choose an (m+1)-subspace L of G*. For each projective point in L include exactly one orbit of size p with hyperplane stabilizer annihilated by that line. Every coefficient map to F_(p^m) has nontrivial kernel on L. On one of those rank-one quotient orbits the operator then has zero linear part and rank ≤p−2; it cannot meet the required p−1. Other orbits cannot exceed their required maximum rank, so the deficit cannot cancel. Thus no single degree-m probe works. This also shows why a simple union bound on random independent coefficients is not the exact threshold: projective lines inside a common small subspace make a sharp obstruction.
+
+For a fixed orbit of rank r, a uniformly random coefficient map misses the required tangent exactly with probability p^(−mr), since each of its m independent scalar coordinates must vanish on an r-space. Hence the probability of a successful probe is at least 1−Σ_H p^(−m codim H), over the maximal proper stabilizers. This is complementary to the deterministic projective bound and can be useful when all the proper stabilizers have large codimension. These are results for one modular rank identity, not for cross-prime gluing or a canonical absolute frame.
