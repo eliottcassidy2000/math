@@ -66,3 +66,9 @@ for(let n=3;n<=3001;n+=2){
 }
 text({checked:rows.length,examples:rows.filter(x=>[31,127,511,217,919].includes(x[0]))});
 ```
+
+## Exact prime density of perfect odd strata
+
+The prime strata satisfying this theorem have relative natural density **7/144** among the primes. This sharpens the [1/32 subfamily from literal cube-root packets](https://github.com/eliottcassidy2000/math/commit/3da4ea61f3bbbca02a4cd97811fa1b1b9fa2d7b7), which further imposed p≡7 mod 8 and excluded order divisible by three.
+
+For a prime p, divisibility of |Q_p| by three is equivalent to p≡1 mod 3 with 2 a cube mod p, exactly complete splitting in E=Q(ζ₃, 2^(1/3)), of degree six. For j=v₂(p−1), odd doubling order means complete splitting in K_j=Q(ζ_(2^j), 2^(1/2^j)) but not in L_j=K_j(ζ_(2^(j+1))). Both fields are Galois of 2-power degree, unramified outside 2. Each intersects E trivially: the intersection is Galois and has degree dividing both six and a power of two; the only possible quadratic subfield of E is Q(√−3), ramified at 3. Thus the Chebotarev density on exact j is 1/6 of the original odd-order density on exact j. Summing is justified because the tail j≥J is contained in p≡1 mod 2^J, whose relative natural density tends to zero. The odd-order densities sum to the classical Hasse value 7/24 (see [Moree's computation with these fields](https://guests.mpim-bonn.mpg.de/moree/surva.pdf#page=23)). Multiplying by 1/6 gives 7/144.
