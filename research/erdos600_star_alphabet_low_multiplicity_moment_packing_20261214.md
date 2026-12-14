@@ -106,3 +106,11 @@ function audit() {
 }
 console.log(audit());
 ```
+
+## Composition with the sphere labels and dyadic unit-slot lift
+
+Two concurrent refinements compose with the count guard. Combining [sphere-coded labels](https://github.com/eliottcassidy2000/math/blob/1d65164e437ce1fe8ade76d2de7dcbb69ed7cd18/research/erdos600_exact_score_sphere_coded_alphabet_leaf_exponent_20261214.md) with the [dyadic unit-slot lift](https://github.com/eliottcassidy2000/math/blob/7e3a58fd0a425702e21d6c5194eb8faf9a0462f1/research/weil_erdos600_exact_score_dyadic_alphabet_compressed_clique_20261214.md) gives **ceil(k/h)+1 dyadic sizes and N^(h+2)·exp(O_(k,h)(√log N)) explicit base vertices**.
+
+For the size bound, let L=log N≥1, m=ceil(exp(√L)) and s=ceil(√L)+4. The box {0,…,m−1}^s has at most s m² squared-norm layers; some layer contains at least m^(s−2)/s≥N points. The last inequality follows from (s−2)log m≥L+2√L and exp(2√L)≥s. Enumerating the whole box costs N·exp(O(√log N)) times a polylogarithmic factor. Encoding each selected vector in radix (k−1)m+1 produces labels bounded by U=N·exp(O_k(√log N)): expand s·log((k−1)m+1)≤L+O_k(√L). A mean of k−1 labels lifts coordinatewise without carry, and if it is a chosen point in that same norm layer, all k−1 points agree by the zero sum of squared distances.
+
+Use only the first-moment registers from above with these labels and upper bound U. Omit the global squared moment; put the binary group read above the first-moment digits in the first bundle, and then add its own highest total-count digit D exactly as above. This guard needs no helper signs or prior promises. After it and the binary group read fix all counts, the sphere-mean property replaces the global squared-defect test. The largest register coefficient is O_k(U^h), since both the group weights and H depend only on k. The dyadic realization reads the very same linear registers: its first register uses a private pair of frozen size-one vertices per unit of coefficient, so it changes the number of helper vertices only by a constant factor. The remaining registers use sizes B,…,B^(d−1), with common center/balancing size B^d and B a power of two. Hence O_k(N² U^h) base vertices and d+1 sizes, as claimed. The bound applies to the compact graph and does not require its expanded order or its page cap to be small.
