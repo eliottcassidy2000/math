@@ -27,6 +27,10 @@ Suppose ell>=2d(k+1)+1. For each i in {0,1,d,d+1}, the k+1 steps starting at i,i
 
 Every positive-slack site in a cyclic cover of odd parameters can therefore be followed by at most 2d(k+1) zero-slack sites before the next positive one. A completely tight cycle is impossible by the same argument on its periodic extension. Each positive slack is an integer of at least one, so mean slack is at least 1/N. Dividing by four gives equality with the construction. Moreover at equality the slack is one at exactly every N-th site and zero elsewhere. The first-order constant for every fixed odd d is therefore 1/(4d) in m(rho_d(m)−m/4), sharpening the order statement.
 
+## Rigidity at odd parameters
+
+Every optimal periodic cover in the odd case is a translate and repetition of the exhibited one-seam word. Indeed the slack pattern is forced, so after shifting it into phase, subtract the exhibited periodic word from any other optimal word to obtain a periodic sequence y with (1+S)(1+S^d)y=0, where S is the shift. Set v=(1+S^d)y. The first factor makes v alternating. On an even common period its alternating sum is also zero because d is odd and v=y+S^d y. Hence v=0, and y_(i+d)=−y_i; in particular y has period 2d. The exhibited word contains a zero and has period N≡1 mod 2d. Repeating that zero through all N-translates samples all 2d phases of y, and nonnegativity of the competing cover says y>=0 on every phase. Its antisymmetry forces y=0. This uses periodicity of the competitor; no claim about all nonperiodic schedules of the same asymptotic density is needed.
+
 ## Replay
 
 The proof covers every d and m; this checks the explicit periodic words on a finite grid of parameters, including every kind of parity and seam.
