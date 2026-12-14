@@ -79,3 +79,38 @@ console.log(out);
 ```
 
 This isolates the continuous global-mod-two repair. Allowing additional discontinuous marks or asking for the entire repaired facet algebra is a different problem, as is an integer-wall proof.
+
+
+## No cubic mark is needed if the continuous, not-mod-two-global intermediate is retained
+
+Under the same ambient-read convention the **entire continuous even sector is recovered with 25 linear and 29 quadratic additions, and no cubic addition**. Only the read at 2 is needed. After the quadratic repair, ordinary products of doubled linear and doubled quadratic hats give 4P_3. After adding diagonal multiples, the remaining degree-three quotient is one-dimensional over F2 by the shelling. Choose a stable linear spline k whose square has nonzero class in degree two of P/(2P+R_+P) (one exists by the exact rank-two calculation). Because this is the face algebra of a simplicial sphere with a linear system of parameters, the pairing between degrees one and two into degree three is perfect over F2. Alternatively the explicit binary matrix check below supplies the pairing witness without using that theorem. There is a ray hat g such that \(gk^2\) is the nonzero top class.
+
+Now \(\delta_2(2k)=\psi_2(k)-2k^2\) is continuous by the stable-jump condition. It need not be one global polynomial mod 2, and is retained as an intermediate. Multiplication by the already available \(2g\) yields the valid element
+\[
+2g\,\delta_2(2k)\ \in C_3.
+\]
+After halving and taking the top mod-two class its value is \(gk^2\ne0\). This fills the only remaining cubic direction. The shelling generates C over the diagonal ring through degree three, so nothing new is required in higher degrees. This is a containment/recovery statement about C inside the ambient divided closure, not a claim that the intermediate algebra itself remains in C. If every intermediate is required to remain globally equal mod 2, this cubic construction does not apply.
+
+Explicit replay: run the preceding matrix code up to (but not including) its final `return out`, then substitute the following to find the witness. The global linear parameters multiplied by all degree-two face monomials have rank 289 in the 290-dimensional cubic space. The first stable kernel vector k paired with the hat on ray (0,0,1) raises that rank to 290.
+
+```js
+const m3=[];for(let i=0;i<rays.length;i++)m3.push([i,i,i]);
+for(const {u,v} of E.values()){m3.push([u,u,v]);m3.push([u,v,v]);}
+for(const f of F)m3.push(f.slice().sort((a,b)=>a-b));
+const key=a=>a.slice().sort((a,b)=>a-b).join(","), M3=new Map(m3.map((a,i)=>[key(a),i]));
+const m2=[...rays.map((_,i)=>[i,i]),...[...E.values()].map(({u,v})=>[u,v])];
+const K3=[];
+for(let d=0;d<3;d++)for(const mon of m2){
+ let b=0n;
+ for(let j=0;j<rays.length;j++)if(rays[j][d]&1){
+  const i=M3.get(key([...mon,j]));if(i!==undefined)b^=1n<<BigInt(i);
+ }
+ K3.push(b);
+}
+const j=rays.findIndex(r=>r.join(",")==="0,0,1"); let w=0n;
+for(let i=0;i<rays.length;i++)if(basis[0][i]&1n){
+ const k=M3.get(key([i,i,j]));if(k!==undefined)w^=1n<<BigInt(k);
+}
+if(m3.length!==290||rank(K3)!==289||rank([...K3,w])!==290)throw Error("cubic witness");
+return {basis:0,hat:rays[j],rank:rank([...K3,w])};
+```
