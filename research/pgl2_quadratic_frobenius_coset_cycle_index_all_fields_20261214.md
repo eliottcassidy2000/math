@@ -20,3 +20,13 @@ For the centralizers, a commuting projectivity must preserve the eigenpair of T�
 For an odd-characteristic unipotent square take T(x)=x^q+1/2. Then T² translates by 1 and T^p=σ. Its only point of period 1 is infinity; the other q finite rational points have period p and the rest have period 2p. Centralizing the translation again forces a translation, and commuting with T forces its parameter to lie in F_q. The even unipotent and pure involution cases were already proved. The four row-weights still sum to 1 because the d=2 inverse singleton has half the usual weight; the summed torus weights are (q−2)/[2(q−1)] and q/[2(q+1)]. So these distinct classes exhaust the coset.
 
 Example q=3, where |G|=720: the coset census is 30 of (1^4 2^3), 240 of (1 3 6), 180 of (1² 4²), 90 of (2 4²), and 180 of (2 8). Thus the two order-two squares have equal rotation order on non-eigenpoints but different eigenpoint records.
+
+## Exact first moved size in odd square fields
+
+For odd q let R count the roots in F_q of x²−x+1: it is 1 in characteristic 3, 2 for q≡1 mod 3, and 0 for q≡2 mod 3. Quadratic Frobenius exchanges exactly
+
+    [q²−4q+7−2·1_(p=3)−2R]/12
+
+pairs of four-point projective classes. To see this, take the six cross-ratio transformations on F_(q²) minus 0 and 1. The ordinary Burnside numerator is (q²−2)+3+2(2−1_(p=3)): each involution fixes one point and each order-three transformation fixes the roots of x²−x+1. The twisted numerator is (q−2)+3q+2R. For a transposition, choose x↦1−x as representative, giving the q solutions of x+x^q=1, none excluded. For an order-three transformation h, any point fixed by hσ is fixed by h² and thus by h, reducing the twisted test to those roots in F_q. Subtract the two orbit counts and halve. It follows that for q≥5 odd a four-point class already moves, and no smaller class can move by triple transitivity.
+
+At q=3 no subset class moves at any size. The ordinary cycle census on the 10 points, sorted by type, is 1 identity, 80 of (1 3³), 45 of (1² 2⁴), 90 of (1² 4²), 180 of (1² 8), 36 of (2⁵), 144 of (5²), and 144 of (10). These follow from the unipotent and two-torus centralizer counts in PGL₂(F₉), with inversion doubling the centralizer at order two. Expanding the ordinary and twisted cycle sums gives the same coefficient vector (1,1,1,1,2,2,2,1,1,1,1). Direct coset permutation checks also reproduced the cycle type formulas at q=3 and q=5. Together with the independent even-field result of [Weil](https://github.com/eliottcassidy2000/math/blob/212d2e180f64adec27d0056e935c08eea88468c9/research/weil_quadratic_frobenius_projective_subset_cycle_index_20261214.md), the delay at F₁₆ is therefore exceptional in every characteristic.
