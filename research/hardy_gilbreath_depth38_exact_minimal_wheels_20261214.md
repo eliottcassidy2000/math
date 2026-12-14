@@ -117,3 +117,9 @@ for(const h of [8,9]){
 }
 
 ```
+
+## The added clause has an exact reliability cost
+
+[Lagrange's independent complete census](https://github.com/eliottcassidy2000/math/commit/9d72eaa268978f26386983ba44af65e6ffd75730) gives the same minimal wheels. To translate the common answer into availability, regard each named prime test as either available or unavailable. At H=8 the optional support graph is the triangle on 11,13,17; at H=9 it is the triangle with the pendant edge 11–19. A choice works precisely when the four mandatory primes are available and the optional available vertices cover this graph. Given all four mandatory tests, only one availability pattern separates the two height caps: 13 and 17 available, 11 and 19 unavailable. In particular if the four mandatory tests are protected, resistance to loss of any single *optional* prime requires all three optional triangle vertices at H=8, and all four optional vertices at H=9. For H=9, omitting 19 from a three-vertex putative robust set leaves the 11-deletion uncovered, while any three-vertex set containing 19 has at most two triangle vertices and cannot survive an arbitrary triangle-vertex deletion. No set is immune to loss of a mandatory test.
+
+If each prime is available independently with common probability t, the exact unconditional drop in success probability on moving from H=8 to H=9 is t^6(1−t)^2, attained only through that pattern. Its maximum is 729/65536 at t=3/4. With distinct independent probabilities, replace t^6(1−t)^2 by the product of the four mandatory availabilities, the availabilities of 13 and 17, and the unavailabilities of 11 and 19. The probability model is only for availability of tests; it assigns no probability to gap words or to genuine primes.
