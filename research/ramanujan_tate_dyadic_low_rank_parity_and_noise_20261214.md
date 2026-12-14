@@ -26,7 +26,7 @@ If g is **odd**, every read functional defines an alternating form on odd-dimens
 ```
 m_U ≥ min{m : 2^(m−g)≥m}.
 ```
-The bounds coincide except possibly when g=2^k−k for odd k≥3 (equality in the latter test), where at most one bit is unsettled. In particular g=7 has exact budget 11; g=5 is bounded between 8 and 9. Without the odd-rank radical argument, any known rank-one fiber still gives 2^(m−g+1)≥m+1, and deleting any two bits gives the clean lower bound g+2. The one-erasure result is uniform in all ranks g≥3.
+The bounds coincide except possibly when g=2^k−k for odd k≥3 (equality in the latter test), where at most one bit is unsettled. In particular g=7 has exact budget 11; g=5 is bounded between 8 and 9 by this general argument. The [concurrent rank-five analysis](https://github.com/eliottcassidy2000/math/commit/d865003da009a00709cc63d5d77ee891b10308ca) proves 9 by excluding the two remaining quotient types. Without the odd-rank radical argument, any known rank-one fiber still gives 2^(m−g+1)≥m+1, and deleting any two bits gives the clean lower bound g+2. The one-erasure result is uniform in all ranks g≥3.
 
 The [older blue tiling code](https://github.com/eliottcassidy2000/math/blob/fc13beb056250016c9307348a367fbf45060d47f/01-canon/theorems/THM-477-the-blue-code.md) also identifies missing marks as an explicit linear quotient, but there the hypotenuse is a coordinate defect. Here a whole alternating low-rank tensor can hide, so Frobenius parity, not a single coordinate list, prices the repair. The [rank-conditioned stabilizer census](https://github.com/eliottcassidy2000/math/commit/12bd0223b3b46109b9fbc50af621aed600aded16) determines known-target ambiguity dimensions, a different question from a universal binary bank.
 
