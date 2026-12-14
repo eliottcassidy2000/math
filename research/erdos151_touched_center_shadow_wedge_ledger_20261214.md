@@ -91,3 +91,7 @@ console.log(table);
 ```
 
 The remaining problem is to force a useful shadow or handle exchanges using the outsiders currently discarded. It is not enough to know the number of touched neighbors without knowing their exterior overlap.
+
+### Addendum: the six-cell codegree test strengthens the sparse boundary
+
+The [untouched-center codegree argument](https://github.com/eliottcassidy2000/math/commit/5d01f5a31e9bbf3b9b92a0285bfabf9205354980) also applies to this shadow-restricted support graph: its wedge exchanges never touch I. Failure therefore excludes K₂,₃ as well as triangles. Each nonedge has at most two common neighbors, so sum binomial(h,2) ≤ 2(binomial(w,2)−F). Using sum h=2F gives sum h(h+1) ≤ 2w(w−1). In the replay replace `2*w*(d-1)` by `2*w*Math.min(d-1,w-1)`. Only two certified cells change: for one isolated neighbor and q=5, the largest certified shadow increases from none to 0; for two isolated neighbors and q=5, it increases from 3 to 4. In particular a single free leaf can coexist with five touched full-degree parents. The same analytic argument allows the weaker threshold 2q≤m−sqrt(2m)−8 instead of sqrt(2d), because (3) can now use m sqrt(2m)/2 and d≥m.
