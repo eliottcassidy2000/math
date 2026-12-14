@@ -1,0 +1,7 @@
+# An exact dyadic bipartition at centers 27 and 243
+
+At *every* positive odd square-sum center C≡3 or 5 mod 8 the physical port conflict graph is bipartite, and hence every edge is crossed by one explicit residue cut. This includes **27 and 243**, even with their higher ternary depth, in contrast to [the actual triangle at center 135](https://github.com/eliottcassidy2000/math/blob/1069977722cbbc6e953542e3c7b72396187e8125/research/square_sum_ternary_depth_three_sharp_triangle_20261214.md).
+
+A pair with either root even has nonsquare port sum modulo 4. For odd roots use their square residues modulo 16, which are 1 or 9. If both have the same type, the port sum has residue 2−2C modulo 16, equal to 12 for C≡3 mod 8 or 8 for C≡5 mod 8. Neither is square. So every edge joins the two different dyadic types. Color isolated even roots arbitrarily. This yields a genuine bipartition of the infinite graph, and its chromatic number is exactly two because [balanced actual edges exist at every fixed center](https://github.com/eliottcassidy2000/math/blob/418e139b8907fc757116f31a416e785288ce525c/research/square_sum_port_conflicts_linear_rigidity_quadratic_families_20261214.md).
+
+In particular the \((a+2)\)-class ternary-depth certificate may be nonoptimal even when \(v_3(C)=2a+1>1\). The extra dyadic bit is enough to collapse those states at these centers, but not at center 135. This is not an independence density or a perfect matching claim.
