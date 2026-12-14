@@ -1,0 +1,33 @@
+# Exact criterion for perfect Schur packing of doubling orbits
+
+Let d>1 be odd, U=(Z/dZ)^× and Q=U/<2>. A Schur triple is three distinct classes of Q containing representatives A,B,A+B. **Q has a perfect disjoint Schur packing if and only if 3 divides |Q|.** This works whether the doubling order is odd or even. Only the odd strata count in the reflection-clock application.
+
+[Satake's mixed lift](https://github.com/eliottcassidy2000/math/commit/1ab02759b9397772385581746e1c7b3b43b4c429) transports an existing perfect base matching; [Euler's cube-root packets](https://github.com/eliottcassidy2000/abstract-structures/commit/e1430a64abcae7b627bdad425bff0649ca3315fe) and [Kaczynski's mixed CRT version](https://github.com/eliottcassidy2000/math/commit/091c29fd9ec6207a6bf38ce9dc0990116e20bf13) obtain packets when a suitable actual cube root escapes doubling. Ramanujan suggested the broader character test. Here is why that test always finds its seed whenever an order-three character of Q exists.
+
+## The one-seed theorem
+
+Necessity is cardinality. If 3 divides |Q|, choose any order-three character χ on Q and pull it back to U. Over CRT write χ=∏χ_j with characters on the prime-power factors. We will find a unit x such that 1+x is a unit and χ(x),χ(1+x) are the two nonidentity cube roots. The three cosets represented by 1,x,1+x then each have a different χ-value. Multiply the actual relation 1+x=1+x by a unit representative of each class of ker(χ:Q→μ₃). The translates partition Q because each of the three classes parametrizes an entire distinct fiber.
+
+If any local χ_j(2)=z≠1, use x≡−2 on that factor and x≡1 on every other factor. Every order-three character kills −1. Hence χ(x)=z and χ(1+x)=∏_{i≠j}χ_i(2)=z⁻¹, using χ(2)=1. This is phase cancellation at the integer relation itself; no common local seed is assumed.
+
+Otherwise choose a nontrivial local factor χ_j with χ_j(2)=1. Its prime p is not 3: 2 generates the units modulo every 3-power (ord_(3^a)(2)=2·3^(a−1), by binomial valuation). For p≠3 a cubic character factors through F_p^× because the principal-unit kernel is a p-group. Hence p≡1 mod 3. The cases p=7 and 13 cannot have nontrivial χ_j killing 2: their doubling orders are 3 and 12 and their quotient orders 2 and 1. Thus p≥19.
+
+Let λ=χ_j on F_p^× and let ω be one primitive cube root in C. In the sum over x≠0,−1, expand the two indicators for λ(x)=ω and λ(1+x)=ω² as 1/3 times a sum of three characters with unit-modulus coefficients. The constant term contributes p−2. The four single-character terms have modulus 1 each by complete orthogonality with one nonzero value removed. The four two-character terms are Jacobi sums after x↦−x. The two terms with trivial product have modulus 1 each and the other two have modulus √p each. For the former use y=x/(1−x), whose values omit −1, and for the latter use the Gauss-product identity and |G(ψ)|=√p for nontrivial ψ; see [Conrad, Gauss and Jacobi sums](https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf). This gives at least (p−8−2√p)/9>0 such x. Lift any one to the prime power and take x≡1 at all other factors. The other factors all kill 2 in this branch, so the required two global colors follow.
+
+This proves the result for **each** nontrivial cubic character of Q, not merely one appropriately chosen character.
+
+## Small witness beyond primitive-cube-root packets
+
+At p=919 the doubling order is 153: 2^153=1 mod 919, whereas 2^51=52 and 2^9=512. The index is 6 and every actual cube root lies in the cyclic doubling subgroup. Yet 1+10=11 is rainbow under x↦x^306: the values are 1,52,866. Thus the six orbit classes tile by two translates of that one seed. The distinction is between an element of order three *in the quotient* and an actual order-three representative *before quotienting*.
+
+At d=7·73, the relative CRT phase mod 3 is precisely a cubic character killing global doubling although neither local quotient has order divisible by 3. On one factor put x=−2, on the other x=1. In the CRT coordinates with fixed local orbits, the relative phase lies in Z/c with c=gcd(ord_7(2),ord_73(2))=3. More generally for coprime odd moduli with odd local doubling orders, the two sheets represented by (a,±2^t b) glue by
+  (a,2^t b) + (a,−2^(t+1)b) = (2a,−2^t b).
+The relative phase on the three ports is t,t+1,t−1; swapping both signs in the second coordinate gives the opposite sheet. Taking the two triples centered at each consecutive phase block of size three packs all but 2(c mod 3) classes of this paired fiber, the sharp count within the paired fiber by cardinality. If 3|c it packs the paired fiber perfectly.
+
+## Consequences and scope
+
+On each odd additive-order stratum d|g with 3 dividing its unit-orbit count q_d, all q_d classes pack. In particular if every odd stratum has this divisibility, the [reflection-clock bound](https://github.com/eliottcassidy2000/math/commit/5813ae3adf3ccc94f16ac886cf287054caeb969f) is sharp at both 3 and 4 hops, with optimum (m+1)/2−O(g)/6. For the single prime-power case g=919^a, ord_(919^j)(2) grows at every j: 2^153 ≡ 629516 mod 919² (different from 1), so there are 6 classes at every stage, and the optimum is (m+1)/2−a. Prime-power lifting itself is already in Satake's work; the unconditional existence of a base seed is the new input.
+
+For 7^a·73^b, ord_(7^i)(2)=3·7^(i−1), ord_(73^j)(2)=9·73^(j−1) by the same valuation step. So each mixed cell has 48 classes. The sharp g=511 certificate of Kaczynski also transports to the union of any chosen three additive-order strata 7^i, 73^j, 7^i73^j: in CRT, restrict to the additive subgroup of that order. On each normalized local coordinate, reduction to its underlying prime preserves doubling-orbit distinctions on units and is bijective on orbit classes in each of the three strata, by the order formulas. To lift a Schur relation, keep zero coordinates zero. At each prime there are either no nonzero coordinates, two (lift one and force the other with sign as required), or three (lift the first two and add); exact normalized reductions ensure nonzero entries remain units. Thus 19 triples use 57 of the 58 classes in the selected three strata. Match min(a,b) distinct pairs of pure strata with their cells. Each other mixed cell supplies 16 triples, and each unmatched pure 73-power supplies two (1+5=6 and 9+13=22 give six distinct doubling orbits mod 73). This gives at least 16ab+2b+min(a,b) disjoint triples, and the overall upper bound remains floor((48ab+2a+8b)/3). The full pure-to-mixed optimization is not settled for every a,b by this argument.
+
+This is an exact finite orbit-gluing theorem, not an analytic transfer to absolute shtukas or a result about consecutive primes.
