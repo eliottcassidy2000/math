@@ -40,3 +40,22 @@ For approximation, first mix the matching law with an arbitrarily small fixed fr
 ## Conditional use for Hofstadter Q
 
 For a target band, evaluate the degree-d minorant with the *measured* binomial moments, and subtract the proportion of previously unseen labels whose first visits occur after the stop. If the first seven moments tend to Poisson(2) and late first hits are negligible, this guarantees \(2/15\) rather than \(1/9\) permanent holes in the asymptotic band. Neither assumption is proved. The point of the exact moment calculation is to identify which statistics would actually improve a certified statement: a new odd moment can help, while the next even moment cannot do so without a tail or support bound.
+
+## When a true occupancy cap makes the even moment useful
+
+If \(C\le K\) for an integer \(K\ge d+3\), the sharp bound for the first \(d+1\) moments is instead
+\[
+\Pr(C=0)\ \ge\ B_d+\frac{(d-1)2^d}{K(d+1)!}.
+\]
+Multiply the odd minorant \(P_d(c)\) by \(1-c/K\); it remains a minorant on the capped integers. Its moment expectation is the displayed value: \(cP_d(c)\) vanishes on the odd extremal support, its leading coefficient is \(-1/[(d-2)!d(d+1)]\), and the extra prescribed raw moment exceeds that of the odd extremizer by \(2^d\).
+
+For sharpness let \(G=\prod_{v\in V_d}(x-v)\). Add mass \(2^d/G(K)\) at \(K\) and change the old weights by \(-2^d/((K-v)G'(v))\). This is the Lagrange operation above, so the moments match and the law has only contact nodes. Here it is nonnegative already for \(K\ge d+3\): if \(G'(v)<0\) the weight increases; this includes the zero-weight nodes \(d-3,d\). For \(v=d+1\) the positivity threshold is \(K-v\ge2\). For the other positive \(G'\) nodes \(v=i\), \(m=d-2-i\) is even. The required threshold is
+\[
+K-i\ge
+\frac{2^{m+2}}{m!(m+2)(m+3)\,[\sum_{k=0}^m(-2)^k/k!-2^{m+1}/((m+3)m!)]}.
+\]
+The right side is 2, 2, and \(4/9\) at \(m=0,2,4\), and less than 2 for \(m\ge6\) by the bracket bound \(>1/10\) and decreasing factorial ratio. Thus all weights are legal. This prices exactly how an even moment becomes informative when arbitrarily high escape spikes are forbidden.
+
+## Measured seventh-moment upgrade
+
+For the same legal prefix of length \(2^{23}\) and band \([2^{20},2^{21})\), the observed hole fraction is 13.52558136%, and the measured seventh-degree minorant certifies 13.31705706%. Ninth and eleventh certify 13.51649602% and 13.52550767%. The observed largest occupancy was 12: this is a fact about the finite horizon, not a uniform cap for Q. Repeat visits after the stop still cannot repair a hole except on their first arrival, and no control of future first hits is inferred.
