@@ -8,7 +8,7 @@ Let the transverse variables x,y,z be the three signed increments. A radial face
     center (1,1,−1),      outer rays (1,0,−1) and (0,0,−1);
     central negatives of those two pairs.
      
-For each pair, set all other repaired jump coefficients to zero. The polynomial of the weak jump is nonzero at the pair's shared center and zero at both outer rays. Take the two coefficients in inverse proportion with signs making the center return cancel (the replay specifies an integer normalization). The four resulting jump classes are independent in the quotient, so four genuinely quadratic marks suffice after the linear repair in degree two. This does not assert higher-degree or integral saturation at depth three.
+For each pair, set all other repaired jump coefficients to zero. The polynomial of the weak jump is nonzero at the pair's shared center and zero at both outer rays. Take the two coefficients in inverse proportion with signs making the center return cancel (the replay specifies an integer normalization). The four resulting jump classes are independent in the quotient, so four genuinely quadratic marks suffice after the linear repair in degree two. The two-facet support is sharp for each nonzero quotient class: the only two individually balanced weak edges (with both endpoint evaluations zero) already lie in the divided-linear image. These are the rays (±1,∓1,±1) joined to the middle coordinate ray (0,∓1,0). Any one-facet jump would have to be one of those. This does not assert higher-degree or integral saturation at depth three.
 
 ## Why a weighted graph sees all the constraints
 
@@ -90,6 +90,12 @@ const src=f.rays.map((_,i)=>D.map(r=>r[i]));
 const endpointColumns=W.map(e=>f.rays.map((_,j)=>j===e.i?e.a:j===e.j?-e.b:0));
 const balance=c=>f.rays.every((_,j)=>endpointColumns.reduce((a,e,k)=>a+c[k]*e[j],0)===0);
 if (W.length!==48||smith(endpointColumns).length!==20||smith(src).length!==24||!src.every(balance)) throw Error("base ranks");
+const singletonCandidates=W.flatMap((e,i)=>!e.a&&!e.b?[i]:[]);
+if(singletonCandidates.length!==2)throw Error("singletons");
+for(const i of singletonCandidates){
+ const s=Array(W.length).fill(0);s[i]=1;
+ if(smith([...src,s]).length!==24)throw Error("unexpected singleton class");
+}
 const fixtures=[
  [[1,1,1],[1,0,0],[0,0,1]],
  [[1,1,-1],[1,0,-1],[0,0,-1]],
