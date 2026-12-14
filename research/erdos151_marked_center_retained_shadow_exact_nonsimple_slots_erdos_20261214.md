@@ -6,11 +6,11 @@
 |---|---|
 |1|3, 2, 2, 1, 1, 0, 0, –, –|
 |2|7, 6, 5, 5, 5, 4, 4, 4|
-|3|10, 9, 9, 9, 8, 8, 8|
-|4|14, 13, 13, 13, 12, 12|
-|5|17, 17, 16, 16, 15|
-|6|21, 20, 20, 19|
-|7|23, 23, 22|
+|3|10, 10, 9, 9, 9, 8, 8|
+|4|14, 14, 14, 13, 13, 13|
+|5|17, 17, 17, 16, 16|
+|6|21, 21, 20, 20|
+|7|24, 23, 23|
 |9|29|
 
 This refines the [shadow ledger](https://github.com/eliottcassidy2000/math/blob/0f94fffa5d58891563c9cf4107938b8e9dcd3360/research/erdos151_touched_center_shadow_wedge_ledger_20261214.md) and its [codegree](https://github.com/eliottcassidy2000/math/blob/343e9065a18e32ea6b878237a9cefacd947ade4c/research/erdos151_touched_center_shadow_wedge_ledger_20261214.md) and [exact small-support](https://github.com/eliottcassidy2000/math/blob/28b23cb6d5426edfa5b1ea06eab275eb6fdd9606/research/erdos151_touched_center_shadow_exact_support_ceiling_20261214.md) variants. The unrestricted [problem](https://conjectures.io/problems/erdos151-erdos-151) remains open.
@@ -38,6 +38,10 @@ The simple parents reached by crossing supports are therefore an independent set
 The [all-contact shadow proof](https://github.com/eliottcassidy2000/math/blob/6267fa76167fdc44c29fe34e271d4cc95c8b48e5/research/erdos151_touched_center_all_contact_shadow_20261214.md) does not need both contacts to be free to use an exact-two outsider in a support. If both parents are simple the outsider must in fact be double-free: an ordinary two-contact outsider cannot touch a simple parent, and a one-free usable outsider at a simple parent would be a second usable mate there. Thus the same g simple-simple support edges are counted both ways. There are at least f+(A−w)+c₀ exact-two outsiders in total.
 
 The replay enumerates the number a_X of link edges within the nonsimple sites and a_C across the simple/nonsimple cut. These give nonsimple exterior capacity Y=x(d−1)−2a_X−a_C (even before degree deficits), and at most wx−a_C crossing exact-two supports. A crossing link edge cannot be a support: its two contacts would both be nonfree, making a two-contact ordinary outsider touching a simple parent. Both arguments above therefore use Y rather than the coarser x(d−2), and wx−a_C rather than wx. In the nonsimple-only packing bound, at least max(0,a_X−binom(m−A,2)) forbidden link pairs have a usable endpoint and can be removed from its simple-pair capacity. Accounting for the actual cut gives a further gain, e.g. shadow 17 with five isolated neighbors and at most one other touched parent.
+
+## Repeated pairs form a matching
+
+The [repeat-matching observation](https://github.com/eliottcassidy2000/each-problem/blob/940a9148bc983ab49db263f3c8a3618557cfb822/erdos-151/marked-shadow-distinct-pairs-and-repeat-matching.md) tightens the nonsimple count further. Three representatives on one pair replace those two parents, and two doubled pairs sharing a parent replace their three parents by four representatives. In either case every newcomer clique is extended by the common omitted parent. Thus repeated pairs form a matching, each with exactly two representatives. Among double-free outsiders only pairs of nonusable parents can repeat, so there are at most binom(x,2)−a_X+floor((m−A)/2) nonsimple-only double-free outsiders. In the all-contact version, at most floor(x/2) repetitions are possible. In that version keep ordinary representatives on nonsimple link edges distinct from the others: ordinary exact-two representatives occupy such edges, whereas a nonordinary exact-two representative cannot use one because it has a free contact. This yields the second pair-count bound in the replay without simply deleting the ordinary representatives' positions. The exact link-cut test and the repeat-matching screen together give, for example, shadow 14 with four isolated neighbors and two other touched parents, and shadow 17 with five isolated neighbors and two other touched parents.
 
 ## Exact replay
 
@@ -91,13 +95,12 @@ function gate(d,m,u,Q,all=false){
        const Y=x*(d-1)-2*eX-cross, across=w*x-cross;
        const outside=Math.min((d-3)*rich+Math.min(q,rich),Y-2*mustClean)-(A-w);
        if(outside<0)continue;
-       const nPairs=nonusable*(nonusable-1)/2;
-       const inside=nonusable<2?x*(x-1)/2-eX:
-          x*(x-1)/2-nPairs-Math.max(0,eX-nPairs)+Math.floor((d-2)*nonusable/2);
+       const inside=x*(x-1)/2-eX+Math.floor(nonusable/2);
        let g=Math.max(0,
           f-Math.floor((outside+Math.min(outside,across))/2),
           f-across-inside,
-          f+(A-w)+mustClean-Math.floor((Y+Math.min(Y,across))/2));
+          f+(A-w)+mustClean-Math.floor((Y+Math.min(Y,across))/2),
+          f+(A-w)-across-(x*(x-1)/2-eX+Math.floor(x/2)));
        if(g>ex[w])continue;
        if(x===2&&mustClean>0){
          let indep=Math.max(0,Math.ceil((f-ex[w])/2));
@@ -127,6 +130,6 @@ for(let r=1;r<=9;r++){
  }));
 }
 
-const expected=[[3,2,2,1,1,0,0,-1,-1],[7,6,5,5,5,4,4,4],[10,9,9,9,8,8,8],[14,13,13,13,12,12],[17,17,16,16,15],[21,20,20,19],[23,23,22],[29]];
+const expected=[[3,2,2,1,1,0,0,-1,-1],[7,6,5,5,5,4,4,4],[10,10,9,9,9,8,8],[14,14,14,13,13,13],[17,17,17,16,16],[21,21,20,20],[24,23,23],[29]];
 if(JSON.stringify(table)!==JSON.stringify(expected))throw Error(JSON.stringify(table));
 ```
