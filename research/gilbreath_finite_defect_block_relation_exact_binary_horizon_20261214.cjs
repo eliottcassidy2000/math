@@ -64,3 +64,29 @@ for(let j=0;j<6;j++)for(let e=2**j;e<2**(j+1);e++)for(let N=j;N<=35;N++){
 }
 const big=compact(0b100000001n,8,10n**30n+7n);
 console.log({checked,big:big.map(String)});
+function checkPeriodic(){
+let checked=0;
+for(let Q of [1,2,4,8])for(let iter=0;iter<25;iter++){
+  const m=BigInt((53*iter+6781)%(2**Q)), f=BigInt((151*iter+4217)%(2**Q));
+  const bit=i=>1n<<BigInt(i);
+  for(let N=0;N<=36;N+=3){
+   let d=Array.from({length:N+1},(_,i)=>Number((m>>BigInt(i%Q)^f>>BigInt(i))&1n)), expect=[],actual=[];
+   function row(i,t,k=0,extra=false){let w=0n;for(let s=t;;s=(s-1)&t){w^=bit(i+s+k);if(!s)break;}return extra?w^(w<<BigInt(Q)):w;}
+   for(let t=0;t<=N;t++){for(let i=0;i<d.length-1;i++)if(d[i]&&d[i+1])expect.push(row(i,t+1));d=d.slice(1).map((v,i)=>v^d[i]);}
+   d=Array.from({length:N+1},(_,i)=>Number((m>>BigInt(i%Q)^f>>BigInt(i))&1n));
+   for(let t=0;t<Math.min(Q,N+1);t++){for(let i=0;i<d.length-1;i++)if(d[i]&&d[i+1])actual.push(row(i,t+1));d=d.slice(1).map((v,i)=>v^d[i]);}
+   let g=f;
+   for(let t=0;t<Q;t++){
+    for(let i=0;i<Q-1;i++)if((g>>BigInt(i)&3n)===3n){
+      for(let k=0;i+t+1+k+Q<=N;k+=Q)actual.push(row(i,t+1,k,true));
+    }
+    g^=g>>1n;
+   }
+   function basis(a){const b=Array(N+1).fill(0n);for(let x of a)for(let i=0;i<=N&&x;i++)if(x&bit(i)){if(b[i])x^=b[i];else{b[i]=x;break;}}return b;}
+   const aa=basis(actual).filter(Boolean).length,bb=basis(expect).filter(Boolean).length,cc=basis([...actual,...expect]).filter(Boolean).length;
+   if(aa!==bb||aa!==cc)throw Error(JSON.stringify({Q,iter,N}));checked++;
+  }
+}
+return checked;
+}
+console.log({periodicPrefixChecks:checkPeriodic()});
