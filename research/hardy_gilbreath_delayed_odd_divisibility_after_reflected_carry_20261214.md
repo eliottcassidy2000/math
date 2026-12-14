@@ -62,3 +62,11 @@ for(let d=2;d<=66;d++)for(let m=3;m<=75;m++){
  assert(a[0]===2*K-2&&b[0]===K);
 }
 ```
+
+## Addendum: exactly one period, all odd prime divisors simultaneously
+
+This combines the proper-divisibility condition above with the [exact one-period sign split](https://github.com/eliottcassidy2000/math/blob/cd1ee960f51fae0679b1cd4a1976a6a9196398ce/research/gilbreath_delayed_carry_depth_nine_exact_one_period_20261214.md). It also keeps the positive-multiple condition that is absent from the [deeper actual 0-vs-10 witness](https://github.com/eliottcassidy2000/math/blob/bf69ac3ce599e1a14ce621a2f682f7caa927b9d8/research/gilbreath_depth_eleven_delayed_odd_divisibility_carry_20261214.md).
+
+Set u=3 when M≡2 mod 3, and u=1 otherwise. Then 1≤u<M and gcd(u,M)=1. Replace the last right entry K+1 by K+u, take x=(2d+1)K−u and y=x+M. The first split gives u and M−u. The next common driver 2K−u gives 2K−2u and 2K−M, both positive, the second a multiple of M and the first a nonmultiple of **every odd prime divisor** of M. This works even on the single period width; the post-split separation is below M.
+
+For admissibility, using the second prime as offset zero, the small-prime classes lie in {0, 2u, 2u−2M} for the high packet and {0,2u} for the low one. For p>3 the class count is ≤3; for p=2 there is just one class; at p=3, either u=3 or M≡0,1, so there are at most two. At each prime dividing 2M the two lists agree modulo that prime power and one can choose the same root-avoiding second-prime residue. Larger primes (past d+3) are handled by the number of prescribed positions. The CRT exclusion and the conditional Dickson step are as before. The integer formulas and mod-3 test were checked on 12,672 depth/modulus pairs. The arbitrary-depth consecutive-prime realization still uses Dickson.
