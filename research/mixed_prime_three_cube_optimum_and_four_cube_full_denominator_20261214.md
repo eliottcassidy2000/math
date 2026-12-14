@@ -35,3 +35,20 @@ In particular, for three individual primes p<q<r the four-cube choice c=q+1 has 
     r + p/2 + 3q/2 + 3/4.
 
 The best three-cube split for those primes is r|pq, at cost r+pq+3/4. The improvement pq−p/2−3q/2 is positive for every p≥2,q≥3. For 2,3,5 the four-cube construction is the unique known minimizer from the finite exhaustion: the signed coefficients of its untranslated and three single-axis translated cubes are −4,−2,−3,−5 before absorbing the shift signs. They are recovered by the full three-direction outgoing prefix of the minimizing array. Thus the apparently irregular first quarter is a balanced local three-shift mark with one paid base cube, not a separate numerical coincidence. For other prime triples this is an explicit upper bound on the first quarter, not a global minimality claim.
+
+## Odd-dimensional singleton stars and the median rule
+
+[Euler’s concurrent unit-star law](https://github.com/eliottcassidy2000/math/blob/48a426be8ba2ff7a790c22ce1c4de387766b1ae7/research/mixed_prime_star_cube_linear_cost_full_denominator_20261214.md) uses a unit base for even numbers of groups and merges a pair of shifts when the number of groups is odd. A larger base can fix odd parity **without merging any shifts**.
+
+Let the number s of singleton shifts be odd, and let p<q be the smallest two primes. For an active subset I, put R(I)=sum_I a−max_I a, or zero for empty I. There are N=2^s−s−1 positive residuals, an even number. The only positive residuals at most q are p and q: a subset of size at least three has residual at least p+q. There are s−1 subsets with residual p and s−2 with residual q. Thus the smallest positive c giving odd loss numerator is c=q+1: for c≤q everything below c has even multiplicity, while at q+1 the odd number of residual-q pairs changes parity. The exact cost at this choice is
+
+    sum p_i − (q+1)
+      + [(q+1)(s+1) + (q+1−p)(s−1) + (s−2)] / 2^(s−1).
+
+Indeed, compared with c on all N positive residuals, the two shortfalls are c−p and c−q with the indicated multiplicities. The resulting numerator has odd parity. For every odd s≥5 this cost is strictly below sum p_i, since the bracket divided by q+1 is less than 2s+(s−2)/(q+1)<2^(s−1). Euler’s merge-two unit star costs at least sum p_i in this range: it increases the shift sum by pq−p−q≥1, and the correction for a unit base is strictly less than two. Hence the unmerged weighted star strictly improves the merge-two bound for all odd s≥5. For s=3 it gives the four-cube formula above.
+
+For arbitrary groups, view R as a multiset on the 2^s base sites, using the multiplicities in the exact formula. If C(c) is the cost at base amplitude c, then
+
+    C(c+1)−C(c) = 1 − #{sites with R>c}/2^(s−1).
+
+Thus the unrestricted optimum is the median of the residuals (with the full interval allowed in case of a plateau). The full denominator requires the additional mark sum min(c,R) odd. Since C is convex in c, the constrained optimum is the cheapest of the closest eligible amplitudes on either side of the median interval, or any eligible amplitude inside it. The same upper-tail count simultaneously updates the cost and the parity. This is a finite weighted median rule on active subsets, not a claim of an efficient algorithm for all subset sums or of optimality over arbitrary arrays.
