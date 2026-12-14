@@ -24,8 +24,8 @@ and put \(E=0\) on every other orbit. This is well-defined because the return mu
 
 For a proper span, contraction does matter to period saturation. Take \(F(x,y)=(x+p^B,y)\) and let
 \[
- E(x,y)=(y\,\mathbf1_{\,y\in\mathbf Z_p^\times,\ x/y\equiv0\pmod{p^B}},0).
+ E(x,y)=(p^B y\,\mathbf1_{\,y\in\mathbf Z_p^\times,\ x/y\equiv0\pmod{p^B}},0).
 \]
-The indicator is locally constant and fixed by simultaneous scaling by \(2\). Thus \(E\) obeys both equations, even though \(E(0,1)\ne E(1,1)\) and \(p^B(1,0)\) is a period. For this example, at unit \(y\), \(C\) is the identity on all residue disks except \(x\equiv0\pmod{p^B}\), which it translates to the disk \(x\equiv y\pmod{p^B}\); hence that particular example need not be bijective. If a bijection is desired, multiply the first component of \(E\) by \(p^B\); the affected disk is then preserved and translated bijectively, and nonsaturation persists.
+The indicator is locally constant and fixed by simultaneous scaling by \(2\). Thus \(E\) obeys both equations, but \(E(0,1)\ne E(1,1)\) even though \(p^B(1,0)\) is a period. The map \(C(x,y)=(x,y)+E(x,y)\) is a homeomorphism: each affected \(x\)-disk is preserved and translated by \(p^B y\), so its inverse subtracts the same term.
 
 The atlas's relative-clock card motivates evaluating a full return instead of replacing the clock by a contraction; the prime-budget card motivates pricing the lost valuation at its own prime; the equal-form gluing card cautions that rational span need not saturate a proper integral period lattice. These are continuous labeled affine maps and modular approximations, not parity-guarded Collatz descent or an absolute shtuka.
