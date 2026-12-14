@@ -4,7 +4,7 @@ Use the [marked K₄ contact inverse](https://github.com/eliottcassidy2000/abstr
 ```
 s + 1 + min(q, ceil(2√s)).
 ```
-For example at width 9 (q=8), request four contacts at offsets 0,1,8,9: they take **9** wall reads, versus **12** for four consecutive contacts. If the width has just one nonzero binary digit, the analogous minimum is s+1 by spacing the requested contacts by that digit. These are results of the cap-two model, not a proof about consecutive prime gaps.
+For example at width 9 (q=8), request four contacts at offsets 0,1,8,9: they take **9** wall reads, versus **10** for four consecutive contacts. If the width has just one nonzero binary digit, the analogous minimum is s+1 by spacing the requested contacts by that digit. These are results of the cap-two model, not a proof about consecutive prime gaps.
 
 ## A cylinder with either a missing column or every column occupied
 
