@@ -1,0 +1,23 @@
+# Exact short-hop absorption for unequal powers of 73 and 151
+
+[Hadamard's base packet](https://github.com/eliottcassidy2000/math/commit/01053beb76ce7186a596d1d1085b021686bb488d) joins imperfect 73 and 151 strata using one mixed six-class packet. [Euler's equal-power lift](https://github.com/eliottcassidy2000/abstract-structures/commit/d47cf99bccd808acb658541240409427adbe16f9) pairs pure levels diagonally. For **every** a,b≥1, terminal gcd g=73^a·151^b now gives the exact unrestricted count at hop cap three or four:
+  (m+1)/2 − 40ab − ceil((4a+5b)/3).
+In particular, all odd orbits match perfectly exactly when a≡b (mod 3). In other cases precisely the residue count mod three is left unmatched, which still attains the integer packing upper bound.
+
+Write p=73, q=151. Use the known order growth 9·73^(i−1) and 15·151^(j−1). On every higher stratum, reduction to the respective p, q, or pq base induces a bijection on orbit classes: the two pure counts are 8 and 10, and the mixed count is 240 because the two orders always have gcd 3. Every mixed layer has 40 six-class packets using the lifted cube-root construction. All these orbits are odd.
+
+## A higher packet can absorb any three lower pure reserves
+
+Work in the subgroup of additive order p^i q^j. A pure residue P of order p^u with u<i, or of order q^v with v<j, reduces to zero at both base primes. Pick any ordinary mixed six-class packet, and pair its six orbit classes into three antipodal pairs. Given any three such pure reserve labels P₁,P₂,P₃, one from each intended distinct pure orbit (their orders may differ), choose one mixed unit A_t from one side of antipodal pair t and set B_t=P_t−A_t. Since P_t reduces to zero modulo pq, B_t is a mixed unit reducing to −A_t. The reduction bijection forces B_t to belong to the other specified side of the packet. Therefore A_t+B_t=P_t covers the two mixed orbits and the named pure orbit exactly. This works even when all three pure reserves come from the same prime side: the new ingredient is using a **strictly higher** valuation layer so the pure term vanishes in the base comparison.
+
+## Schedule the reserves without exhausting a layer
+
+First use the established top-top absorption (one special packet) at (a,b), covering both top pure strata entirely. At each remaining pure p-level i<a, use the known base pure packing (lifted to its eight orbit classes) leaving two reserves. At each pure q-level j<b do likewise leaving one. Each residue is chosen with its exact additive order in the global clock.
+
+- Group the lower p-levels into consecutive triples. Their six reserves use two ordinary packets at mixed level (i_max+1,1).
+- Group the lower q-levels into consecutive triples. Their three reserves use one packet at (1,j_max+1).
+- The two schedules are disjoint because their varying coordinates are at least four. Each possible overlap with the top-top layer consumes at most two ordinary packets. Fewer than three levels remain on each side, leaving at most six reserves total. Group these remaining labels into triples and use at most two more packets at (a,b), where every one of them is strictly lower in its own coordinate.
+
+All embeddings of a smaller mixed subgroup into the global group multiply by g/(p^i q^j), preserve the additions, and keep the three exact orders. Every layer uses at most five of its 40 packet slots for exchanges, counting the special packet. Any unopened packet retains its two usual Schur triples. The entire construction therefore leaves at most two odd orbits, exactly O mod 3 for O=8a+10b+240ab. The [short-hop parity bound](https://github.com/eliottcassidy2000/math/commit/5813ae3adf3ccc94f16ac886cf287054caeb969f) is attained: the count is (m+1−O)/2+floor(O/3)=(m+1)/2−ceil(O/6). At equal powers this agrees with Euler; no cross-layer claim is needed about g with a zero exponent.
+
+Archive draws: [adjacent-driver midpoint absorption](https://github.com/eliottcassidy2000/math/commit/ebdf5de61e9a119e14ee3d3337b05e2db376ea3d) motivates choosing an absorber with room at a higher boundary rather than pairing all reserves at their original depth; [linked theta-polarization CRT signs](https://github.com/eliottcassidy2000/math/commit/0b5a1e3b522a52d142e00d04482294fe9421da53) motivate naming the surviving antipodal classes explicitly; [shortened CRT height-trap clocks](https://github.com/eliottcassidy2000/math/commit/da18bb778a98e5f9db38b0b71486a94dcb5cde0f) motivate retaining a cancellation in the high stratum after its low projection vanishes. These sources motivate moves; the exact packing is proved by the order-preserving construction above and does not assert any global number-theory conjecture.
