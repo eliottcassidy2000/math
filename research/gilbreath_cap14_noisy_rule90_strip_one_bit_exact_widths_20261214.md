@@ -120,3 +120,100 @@ const audit=[57,58].map(report).map(({n,tri,tri2,colors,adaptive,frames,singleto
 if(JSON.stringify(cell)!=="[[57,0,10,[[42,1],[42,3],[43,0],[43,1],[43,2],[43,3],[44,1]]],[57,1,14,[[40,1],[41,0],[41,1]]],[57,2,18,[[38,0]]],[57,3,null,[]],[58,0,7,[[42,3],[42,5],[44,3]]],[58,1,10,[[44,1],[44,2]]],[58,2,13,[[43,0],[43,1]]],[58,3,18,[[37,1],[39,0]]]]"||JSON.stringify(audit)!=="[[57,[84,92,94,[16,19,18]],null,3,14,[[40,1],[41,0],[41,1]],true],[58,[33,37,38,[16,19,18]],null,3,10,[[44,1],[44,2]],false]]")throw Error(JSON.stringify({cell,audit}));
 
 ~~~
+
+## Addendum: price the reliable checksum on the two shortest 58-label flip-proof cuts
+
+The six-input checksum count below refers to **error-free auxiliary raw reads** feeding the reliable checksum, while the thirteen transmitted parity cells can contain one flipped bit. It is not the six-tap solution to a raw erasure. On each row-43 cut (offsets 0 and 1) there are 28 shape pairs with overlapping strip error balls. Testing the resulting conflicts on projected **raw tap words** gives exactly six clean mixed-plane taps for an arbitrary Boolean checksum, and exactly seven for an XOR. An explicit cubic suffices on each listed six-tap bank. Tap IDs are 3i+b, with bit b of half-gap i.
+
+| Strip offset | Six taps with a cubic | Seven taps, XOR all seven |
+|---:|:---|:---|
+| 0 | 3,17,54,119,142,165 | 3,17,57,86,101,147,165 |
+| 1 | 3,17,65,107,142,165 | 3,21,71,86,111,155,165 |
+
+For a fixed tap bank the checksum must differ across every projected conflict. If there is a loop, branch on a tap separating its preimages; every valid extension takes at least one of those. If all loops have vanished but bipartiteness (or the all-ones target in the difference-column span) still fails, allow any additional tap, since it can remove a cycle or supply an independent column. Memoize unordered supports and increase the allowed size to prove the minima. The cubic rows below use monomial index m for the product over the set bits of m in the listed tap order. No degree lower bound across all six-tap banks is asserted here.
+
+This is a separate replay: prepend the same pinned shapes() definition, and run this addendum alone, not concatenated with the previous replay.
+
+~~~js
+function framed(S,n,d,j,k){
+ const X=S[n].map(w=>w.slice(1).flatMap((v,i)=>{let h=(v-w[i])/2;return [h&1,h>>1&1,h>>2&1];}));
+ const F=new Map();
+ X.forEach((x,i)=>{let p=x.filter((_,j)=>j%3===0);for(let b=0;b<d;b++)p=p.slice(1).map((v,k)=>v^p[k]);
+  const a=p.slice(j,j+k).join('');if(!F.has(a))F.set(a,[]);F.get(a).push(i);});
+ if([...F.values()].some(x=>x.length>2))throw Error("not doubletons");
+ const E=[...F.values()].filter(x=>x.length===2);
+ const D=E.map(([u,v])=>X[u].flatMap((x,p)=>x===X[v][p]?[]:[p]));
+ return {X,E,D,d,j,k,n};
+}
+const f57=[[42,1],[42,3],[43,0],[43,1],[43,2],[43,3],[44,1]],f58=[[42,3],[42,5],[44,3]];
+function sm({X,E,D}){
+ const A=Array.from({length:X[0].length},(_,p)=>D.reduce((s,e,i)=>e.includes(p)?s|(1<<i):s,0));
+ let dead=[];
+ for(let i=0;i<D.length;i++)if(D[i].length<=3)dead.push(D[i]);
+ return {A,dead,degs:D.map(x=>x.length).sort((a,b)=>a-b)};
+}
+function bip(E,X,T,noisy=false) {
+ let graph=new Map(),col=new Map();function edge(a,b){if(a===b)return false;if(!graph.has(a))graph.set(a,new Set);if(!graph.has(b))graph.set(b,new Set);graph.get(a).add(b);graph.get(b).add(a);return true;}
+ for(const [u,v] of E){
+  const a=T.reduce((s,p,i)=>s+(X[u][p]<<i),0),b=T.reduce((s,p,i)=>s+(X[v][p]<<i),0);
+  if(!noisy){if(!edge(a,b))return false;continue;}
+  const A=[a,...T.map((_,i)=>a^(1<<i))],B=[b,...T.map((_,i)=>b^(1<<i))];
+  for(const x of A)for(const y of B)if(!edge(x,y))return false;
+ }
+ for(const x of graph.keys())if(!col.has(x)){
+  const q=[x];col.set(x,0);
+  for(const t of q)for(const y of graph.get(t)){
+   if(!col.has(y)){col.set(y,1-col.get(t));q.push(y);}
+   else if(col.get(y)===col.get(t))return false;
+  }
+ }
+ return true;
+}
+function xor(E,X,T){
+ const A=new Map();
+ for(const [u,v] of E){
+  let mask=T.reduce((s,p,i)=>s|((X[u][p]^X[v][p])<<i),0),rhs=1;
+  while(mask){let b=mask&-mask; if(!A.has(b)){A.set(b,[mask,rhs]);break;}const [m,r]=A.get(b);mask^=m;rhs^=r;}
+  if(!mask&&rhs)return false;
+ }
+ return true;
+}
+
+const F=shapes();
+function make(n,d,j,k){
+ const X=F[n].map(w=>w.slice(1).flatMap((v,i)=>{const h=(v-w[i])/2;return [h&1,h>>1&1,h>>2&1];}));
+ const Q=X.map(x=>{let r=x.filter((_,i)=>i%3===0);for(let a=0;a<d;a++)r=r.slice(1).map((y,i)=>y^r[i]);return r.slice(j,j+k);});
+ const E=[];
+ for(let a=0;a<Q.length;a++)for(let b=0;b<a;b++)if(Q[a].reduce((s,x,i)=>s+(x^Q[b][i]),0)<=2)E.push([a,b]);
+ const D=E.map(([u,v])=>X[u].flatMap((x,i)=>x!==X[v][i]?[i]:[]));
+ return {n,d,j,k,X,E,D};
+}
+function find(f,lin){
+ const {X,E,D}=f,L=X[0].length,all=Array.from({length:L},(_,i)=>i),which=lin?xor:bip;
+ let trials=[];
+ for(let k=1;k<=7;k++){
+  const seen=new Set();
+  function rec(T){
+   if(seen.has(T.join()))return;seen.add(T.join());
+   let bad=null;
+   for(let x of D)if(!x.some(i=>T.includes(i))&&(!bad||x.length<bad.length))bad=x;
+   if(!bad&&which(E,X,T))return T;
+   if(T.length===k)return;
+   for(let i of bad??all)if(!T.includes(i)){const a=rec([...T,i].sort((a,b)=>a-b));if(a)return a;}
+  }
+  const z=rec([]);trials.push(seen.size);if(z)return {z,trials};
+ }
+ return {trials};
+}
+
+const results=[[58,43,0,13],[58,43,1,13]].map(M=>{const f=make(...M);return {M,edges:f.E.length,any:find(f,false),xor:find(f,true)};});
+if(JSON.stringify(results)!=="[{\"M\":[58,43,0,13],\"edges\":28,\"any\":{\"z\":[3,17,54,119,142,165],\"trials\":[3,7,39,295,3879,3428]},\"xor\":{\"z\":[3,17,57,86,101,147,165],\"trials\":[3,7,39,295,3879,54055,339019]}},{\"M\":[58,43,1,13],\"edges\":28,\"any\":{\"z\":[3,17,65,107,142,165],\"trials\":[3,7,39,295,3879,3525]},\"xor\":{\"z\":[3,21,71,86,111,155,165],\"trials\":[3,7,39,295,3879,54055,726273]}}]")throw Error(JSON.stringify(results));
+const polynomials=[{"z":[58,43,0,13],"T":[3,17,54,119,142,165],"U":[3,17,57,86,101,147,165],"anf":{"d":3,"ans":[2,3,6,10,12,16,18,26,32,34]},"pure":true},{"z":[58,43,1,13],"T":[3,17,65,107,142,165],"U":[3,21,71,86,111,155,165],"anf":{"d":3,"ans":[1,4,6,8,10,12,14,16,20,24,32,34,36]},"pure":true}];
+for(const {z,T,U,anf} of polynomials){
+ const {X,E}=make(...z);
+ const F=x=>{const w=T.reduce((s,p,i)=>s|(x[p]<<i),0);return anf.ans.reduce((s,m)=>s^+((m&w)===m),0);};
+ if(E.some(([a,b])=>(F(X[a])^F(X[b]))!==1))throw Error('cubic');
+ if(E.some(([a,b])=>U.reduce((s,p)=>s^X[a][p]^X[b][p],0)!==1))throw Error('full indicated XOR');
+}
+
+~~~
