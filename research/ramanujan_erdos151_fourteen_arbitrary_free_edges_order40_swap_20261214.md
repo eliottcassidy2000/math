@@ -54,3 +54,21 @@ Here A=7. The common bound is positive unless b=12 and b₀=4: indeed it is at l
 Pick a zero-T exception y. At least one of its neighbors is an isolate, so y has at most eight neighbors in U. It cannot meet two members of each of the six disjoint clean classes. Take a class it meets in at most one vertex, discard one endpoint a of the corresponding link edge and both isolates, and add the three clean sites and y. Old cliques extend by v; cliques not using y but using a clean site extend by a. Since y has no retained T-neighbor and sees at most one added site, the only new possible clique through it is a single edge in U, not free. Hence the set is safe, completing the proof.
 
 No graph census or claim of sharpness of fourteen is used.
+
+## Addendum: fifteen arbitrary free edges suffice
+
+The same setup in fact handles f<=15. The isolate bound is still t<=3. The t=0 argument is unchanged. At t=3 the generic bound is positive unless u=30,b=12,b₀=9,D=0. There the capacity gives X<=3, and X is even, so the bound before eliminating X is C−4e>=3−X>0.
+
+At t=2, f<=15, all cases with b<=11 are already strict in the generic bound (its right side is at least 36−5b/2−3b₀/2). The b=12 case of the fourteen-edge proof needs one adjustment: at most **one** edge in U might now be free. Choose a zero-T exceptional y not incident to that edge (there are four choices), and use the same three-clean-site exchange. When b=13 all fifteen free edges are accounted for, so none lies in U. If no clean class has four sites, each full class (three clean sites) must meet any given zero-T outsider y in at least two neighbors, else the preceding swap works. Each y has at most eight neighbors in U, so there are at most four full classes. If b₀=0 the generic bound is already positive. For b₀>0 we obtain
+```
+C <= 2e+4,   C−2e >= 34−2b−b₀+D >=4.
+```
+Equality forces b₀=4 and four full classes, and every zero-T outsider spends all eight possible U-neighbors in those classes. Thus the four zero-T outsiders are independent. Add any three to T to get a safe ten-set.
+
+At t=1 with b<=12 use the original proof. At b=13 it applies with at most one free edge in U: only the last equality exchange uses edges there, and in that case the useful parent has at least three simple mates (five marks on at most two parents). Choose two whose possible edges to the zero-T site are not the one free edge in U.
+
+It remains t=1, b=14; again no edge in U is free. Write g_e for the clean count on each active link edge e and put F=Σ_e(2−g_e), nonnegative if the three-clean-site move fails. The incidence inequality gives F<=2+b₀−D<=3. Let S_* be the number of simple exceptions whose unique T-parent is a free neighbor, and let s_a count these simple exceptions at a. The earlier inequality on non-simple exceptions now reads z<=2+b₀−D−F. At most eight exceptions, including all b₀ zero-T sites, can use their free edge to the isolate. Thus S_*>=b−z−8>=4−b₀+D+F. On the other hand, each parent has s_a<=2 (three mates give the swap), and an incident edge e=ac must satisfy s_a+g_e<=2. Indeed any combination of three from the clean class and simple mates at a gives the swap: all simple mates are independent and are nonadjacent to any clean site that sees their free parent. Sum over incidences to obtain
+```
+S_* <= Σ_a s_a deg_(G[T])(a) <= 2F.
+```
+Consequently F>=4−b₀+D. The only possibility is b₀=1,F=3,D=0 with equality in these inequalities. Every positive parent is then a link leaf, with s_a=2−g_e for its unique edge; every deficient edge has both endpoints marked. If a parent has two simple mates, add them and the zero-T exception after omitting that parent and the isolate. If not, choose a deficient edge with one clean site and a simple mate at one endpoint, omit that endpoint and the isolate, and add the clean site, simple mate and zero-T exception. The first two added vertices are nonadjacent, as are the two-mate pair in the other case. The zero-T exception therefore creates at most edges within U, which are not free. All remaining cliques extend as in the original swap proof. This proves the fifteen-edge result, still with no claim of sharpness.
