@@ -17,7 +17,7 @@ Let \(\gamma\) be Euler's constant, and set
 \beta_a=\tfrac14\mathbb E\!\left[aV(1-\gamma-\log(aV))\right],\qquad
 \mu_X=C(AL-\log L)W_X+\beta_a L.
 \]
-Then the vector \(((R_i-\mu_X)/L)_i\) tends to three independent centered Gaussians of variance \(CAa\). Equivalently each normalization by \(\sqrt{CAa}\,L\) yields a standard normal. The same limit holds with priority tie-breaking on a row with several labels. This is an all-residual statistic for the **single-auxiliary-prime certificates** only, not for all representations of \(4/p\).
+Then the vector \(((R_i-\mu_X)/L)_i\) tends to three independent centered Gaussians of variance \(CAa\). Equivalently each normalization by \(\sqrt{CAa}\,L\) yields a standard normal. Priority tie-breaking on a row with several labels has the same Gaussian fluctuations but different centers, computed below. This is an all-residual statistic for the **single-auxiliary-prime certificates** only, not for all representations of \(4/p\).
 
 ## High contacts remain Gaussian
 
@@ -37,7 +37,7 @@ R_i-C_i^{>L}
 =\sum_{\substack{m\le M\\m\equiv3\ (4)}}
 \left(1-e^{-\lambda_m}-{\bf1}_{m>L}\lambda_m\right)+o_P(L).
 \]
-Coinciding labels can be removed at cost \(o_P(L)\) above \(\delta L\) by the two-factor bound \(O(L\sum_{m>\delta L}2^{\omega(m)}/\phi(m)^2)=o(L)\); below it trivially costs \(O(\delta L)\). This permits the claimed tie-breaking variant.
+A single witness belonging to several labels can be assigned priority at cost \(o_P(L)\) above \(\delta L\), by the bound \(O(L\sum_{m>\delta L}2^{\omega(m)}/\phi(m)^2)=o(L)\); below it the row loss trivially costs \(O(\delta L)\). In contrast distinct witness primes can mark the same row with different labels at order \(L\). Assigning priority **to the entire row** therefore requires the additional correction below.
 
 ## Compute the deterministic saturation constant
 
@@ -49,3 +49,12 @@ On a compact interval of \(m/L\), the joint empirical law of \(m/L\) and \(m/\ph
 For \(z>0\), the integral with \(z=aV\) equals \(z(1-\gamma-\log z)\). For example, truncate at \(R\), differentiate in \(z\), and use \(\int_{z/R}^\infty e^{-t}dt/t+\log(z/R)\to-\gamma\); integrate the resulting \(-\gamma-\log z\) from zero. Absolute domination for the original combined integrand is supplied by \(1\) on \((0,1)\) and \(z^2/(2u^2)\) on \((1,\infty)\). This proves the displayed center. In particular the deterministic \(O(L)\) saturation term cannot be dropped if one wants a centered, rather than shifted, Gaussian at the fluctuation scale.
 
 **Archive draws.** The [odd quartic double-star saturation](https://github.com/eliottcassidy2000/math/commit/0ef75f6c1f8e0f70b6d49eb15a9b0af4d7a2d438) gives a reminder that the first surplus contacts can change the true observable after a saturation wall. The [twisted completion coupon law](https://github.com/eliottcassidy2000/math/commit/b9bb9cdcbb2f30b00cdd7d945b966c95e9ec93d9) counts physical centers rather than attempted coupons. The [Hadwiger direction-factor result](https://github.com/eliottcassidy2000/math/commit/7343634d9d0081f8eb4b226c895d133074b0d86c) illustrates that restricted test data can still isolate the correct factor; here bounded mixed moments retain exactly the occupancy information without resolving a huge simultaneous modulus.
+
+
+### Priority among entire rows
+
+Fix an order of the three labels. For priority position \(i=1,2,3\), use the separate center
+\[
+C(AL-\log L)W_X+\left[\beta_a-Ca\bigl(i\log i-(i-1)\log(i-1)\bigr)\right]L ,
+\]
+with \(0\log0=0\). The limiting Gaussian vector and covariance are unchanged. Indeed on the compact saturation window the count assigned to \(i\) is the occupied count for the union of the first \(i\) labels minus that for the union of the first \(i-1\). The preceding polynomial argument for a union has rate \(i\lambda_m\) except where targets of a *single* witness coincide. The total expected intensity difference from those coincidences is \(o(L)\) above \(\delta L\) by the same tail. Hence the compact-window integrand is \(e^{-(i-1)z/u}-e^{-iz/u}\), and the same low/high truncations apply (high collisions between distinct labels and witnesses are bounded by the corresponding pair count summed over the nine ordered label pairs). Subtract the baseline \(z/u\) above \(1\) and take the difference of the two \(F(z)=z(1-\gamma-\log z)\) integrals at \(iz\) and \((i-1)z\). This gives the stated correction and explains why priority was harmless above the saturation cutoff, yet does move the Gaussian center when the whole window is retained.
