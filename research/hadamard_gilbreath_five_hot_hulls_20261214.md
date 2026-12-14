@@ -37,3 +37,7 @@ One more extension gives no survivor. The only extra prime to check on these ext
 There is also a distinct wheel-only result. The smaller wheel {3,5,7,11,13,17,23} has 18, 6, 2, 0 bad candidates at depths 36 to 39 (2,090,310 visited nodes), giving binary depth 39 for that wheel. Thus extending the four-hot quota costs two layers for full admissibility but three for this smaller prime bank. The deeper 38 conclusion above uses the larger checks, not the smaller wheel.
 
 Structural input: the [marked-read atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/research/marked-read-frontiers.md). In this instance the count mode tells us how many hot gaps are forced; the marked-position mode tells us which cones can pass *both* the folding and wheel tests. The extension from ten marked words removes the need to restart the search at either later depth.
+
+At depth 38, the two small-wheel survivors are reversals of `010120210122322125201343432101232105420`. Each exhausts **only 19**. Since the small wheel leaves exactly those two, adjoining 19 gives the sharp cutoff. Conversely 19 is mandatory in *every* sufficient wheel, not just in this extension of the small wheel. This is quota-sensitive: the five-hot result brings back 19, whereas 19 was unnecessary under the four-hot quota at its first binary depth.
+
+[Replay](../04-computation/hadamard_gilbreath_five_hot_hulls_20261214.js).
