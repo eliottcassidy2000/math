@@ -12,7 +12,7 @@ For odd n, the constant line and sum-zero space split orthogonally. Registered t
 
 ## Two bits suffice for path counts, and one can fail even with all coefficients
 
-Modulo four the single traces for the anchored 3-cycle registrations already give the exact integers 1,2,3. By the [path-selector theorem](https://github.com/eliottcassidy2000/abstract-structures/commit/eb3d51aa0800bc0c31a0fe58003636b401962133), they recover the entire labeled simple-path polynomial. Modulo two, even *all* coefficients may fail. At n=6 take the transitive orientation and switch its alternating parity sites: its count becomes 41 instead of 1. At n=8 the lexicographic upper-triangle mask 42 (least significant bit first, 1 means i→j for i<j) has all outdegrees odd. Switching vertex 2 gives 165 paths instead of 31, without changing any registered spectrum over F₂.
+Modulo four the single traces for the anchored 3-cycle registrations already give the exact integers 0,1,2,3. By the [path-selector theorem](https://github.com/eliottcassidy2000/abstract-structures/commit/eb3d51aa0800bc0c31a0fe58003636b401962133), they recover the entire labeled simple-path polynomial. Modulo two, even *all* coefficients may fail. At n=6 take the transitive orientation and switch its alternating parity sites: its count becomes 41 instead of 1. At n=8 the lexicographic upper-triangle mask 42 (least significant bit first, 1 means i→j for i<j) has all outdegrees odd. Switching vertex 2 gives 165 paths instead of 31, without changing any registered spectrum over F₂.
 
 This identifies a field-specific information loss, not merely loss from reading too few polynomial coefficients. The always-safe cyclic rotation from exact triangle traces is different from the larger mod-two cut-switching action, which can change the Chan–Pak observable.
 
@@ -34,3 +34,9 @@ let A=make(6,0),B=make(8,42),c=A.map(r=>r.reduce((a,b)=>a^b,0));
 if(B.some(r=>r.reduce((a,b)=>a^b,0)!==1))throw Error('not constant parity');
 if(JSON.stringify([H(A),H(switchAt(A,c)),H(B),H(switchAt(B,[0,0,1,0,0,0,0,0]))])!=='[1,41,31,165]')throw Error('path counts');
 ```
+
+## Labeled census and a mixed trace/geometry repair
+
+Let N=binom(n,2). At even order the vector of outdegree parities ranges uniformly over its affine hyperplane of prescribed total: flipping an edge adds e_i+e_j, and these span the even-sum subspace. Thus for n≡0 mod4 there are 2^(N−n+2) boards in the large fibers, making 2^(N−2n+3) such fibers. The remaining 2^N−2^(N−n+2) boards are singleton fibers. At n≡2 mod4 there are exactly 2^(N−1) pairs, and at odd n there are 2^N singletons.
+
+Instead of obtaining the second bit by working modulo 4, one can keep the parity trace and add one geometric flag for each anchored triangle: was it cyclic? The cyclic traces are exactly 0 and 3; the transitive traces are 1 and 2. This one flag encodes the missing bit exactly, so the reconstruction of the entire labeled path polynomial is unchanged. In particular, among two cut-equivalent tournaments, equal *anchored* triangle cyclicity is already equivalent to an exact trace match and hence to the safe cyclic reordering of strong components. No full lift of the registered characteristic polynomials is required.
