@@ -15,3 +15,15 @@ for(let n=4;n<=N;n++){
  if(milestones.has(n))console.log({n,M,E,A,B,A0,A1,A2,U,F,J,R});
 }
 if(M!==1538994||J!==1537566||B!==1296973||A0!==71||A1!==36||F!==1373||R!==24958613001)throw Error("census");
+
+// Use one million as the label bound and lambda=22/25.
+const tagged=new Uint8Array(1000001);tagged[1]=tagged[2]=1;
+let mx=2,first=0,stop=0,early=2,late=0;
+for(let n=4;n<=N;n++){
+ const q=Q[n];mx=Math.max(mx,q);
+ if(!first&&mx>1000000)first=n;
+ if(!stop&&22*mx>25000000)stop=n;
+ if(q<=1000000&&!tagged[q]){tagged[q]=1;if(stop)late++;else early++;}
+}
+if(first!==1805618||stop!==2099847||early!==863479||late!==39)throw Error("stopped repair census");
+console.log({first,stop,unvisitedAtStop:1000000-early,late,unvisitedAtEnd:1000000-early-late});
