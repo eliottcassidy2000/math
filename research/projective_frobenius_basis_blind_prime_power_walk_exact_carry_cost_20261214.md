@@ -25,3 +25,13 @@ The obstruction is therefore not lack of sizes in the binary tower. It is the si
 - [Necklace normal-basis addresses](https://github.com/eliottcassidy2000/math/blob/9a45eb6faf36a865b7e9443c70ec04706c58dbaa/research/projective_frobenius_compact_actual_bank_via_normal_basis_necklace_rank_20261214.md) permit individual cycles; here the unit action merges them into valuation layers.
 - [Exact Beatty division](https://github.com/eliottcassidy2000/math/blob/a551081f3b038f2c87cb9398e1068cad5a338584/05-knowledge/results/session125_origin32_numeration_20261031/numeration/BEATTY_BRIDGE.md) distinguishes canonical digits from represented size. The binary index here increments uniformly while the base-q size need not.
 - [Prime-power first split layers](https://github.com/eliottcassidy2000/abstract-structures/blob/8397597bd1f7f1fc268cd94549c72d57c09565d6/abstract-concepts/prime-power-frobenius-descent-first-split-layers.md) use valuation of period spaces to restrict a descent test; the valuation here is of the coordinate polynomial and imposes a different, exact carry cost.
+
+## The average cost has a separation too
+
+For q=2 and D=2^a, put M=2^(D−1)−1, the number of two-point increments. The unique blind walk has total edit cost
+     
+    (D−2)·2^D + 2,
+
+since t trailing ones occur on exactly 2^(D−2−t) transitions and each costs 2^(t+2)−2. Its mean therefore grows as 2D.
+
+The named walk's mean is at most 2a. To see this, let W=2^j be the one denomination added at a step of Hadamard's selector. Before that addition, the strictly smaller stock is full in the corresponding recursive frame. The old target is thus congruent mod W to S_<W=2^(W/2)−2 (including W=2). Since W divides 2^(W/2), the new target y is divisible by W. The edit therefore costs at most 2·min(D,2^v₂(y))−2. Summing this bound over y=2,4,…,2^D−2 gives a·2^D−2D+2, by the geometric frequencies of the two-adic valuation, which is at most 2aM. Thus losing the frame costs a factor at least on the order of D/log D even when amortizing over all possible sizes, not only at the single worst seam.
