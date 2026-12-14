@@ -31,6 +31,16 @@ Let B=floor(sqrt(log X)), so B≥max A eventually. For j≤B outside A, use the 
 
 The remaining launches meet both requirements. Finally, a prime factor shared by two odd labels divides their nonzero half-difference. This proves the asserted physical-radius obstruction even if the factor bank sees every odd label in its radius.
 
+## 4. Logarithmic isolation on both sides
+
+In fact, replace sqrt(log X) above by floor(c log X) for some c>0 depending on A, and require **no other prime on either side** within twice this distance. Keep the same power-size roughness. To see this, do not drop every prime up to 2B in Step 3. Instead start sifting at a sufficiently large fixed prime threshold depending on A and k. For an integer j with 0<|j|≤B outside A, define F(j)=∏_{a∈{0}∪A}(j−a), a nonzero integer. With r=k+2, the local roots are all distinct except at primes dividing F(j) or the fixed differences between the offsets in {0}∪A. The ratio of a collision factor to a full r-root factor is at most 1+C_r/ℓ above the fixed threshold. Therefore the upper sieve yields, with a constant uniform in j,
+
+`O_A(X(log y)^−r ∏_{ℓ | F(j)}(1+C_r/ℓ) + D log^{C_r'} X)`.
+
+The average collision product over these j is bounded. Indeed, write G(m)=∏_{ℓ | m}(1+C_r/ℓ) for m nonzero, and bound the product by ∏_{a∈{0}∪A}G(j−a). Hölder reduces this to bounding ∑_{0<|m|≤B+max A} G(m)^(k+1) by O_A(B). Each local factor of that power is at most 1+C'_r/ℓ, so expanding into squarefree divisors and summing multiples bounds the mean by a constant times ∑_{d squarefree}(C'_r)^ω(d)/d², which converges. Thus the total number of unwanted other prime neighbors is O_A(B δ^−r X/log^r X) plus a negligible error. After choosing δ using Step 2, choose c small enough to spend less than another quarter of the lower bound. The argument works for negative j with no change to the weights, since all labels in question are positive and exceed z.
+
+A fixed reduced starting phase P≡b mod W can also be prescribed provided b+2a is coprime to W for each a in A and the pattern is admissible at primes not dividing W. In Step 1 use progression b mod W and sieve only primes not dividing W. The residue count uses moduli Wd (still below the Bombieri–Vinogradov level for large X), and the lower main constant changes. Unrestricted upper bounds in Steps 2–4 remain valid. This allows finite wheel-based mask selection on each allowed phase and an entirely blank short prime tape, not selection by a long fold.
+
 ## Scope
 
 The construction is unconditional and holds in every sufficiently large dyadic interval. It does not identify the addresses selected by the actual absolute-difference fold, establish a Cramér-scale maximum gap, or decide Gilbreath. It isolates the missing step sharply: any proof using a bounded (or sufficiently small power-size) physical shared-factor search has to use a structural property distinguishing fold-selected hotspots from arbitrary fixed admissible masks.
