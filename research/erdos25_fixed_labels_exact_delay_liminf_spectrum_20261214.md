@@ -1,0 +1,29 @@
+# Erdős #25: exact delay spectrum with the moduli and labels fixed
+
+Take any increasing distinct moduli m_i and fixed residues 0≤a_i<m_i. The standard/fast excluded rows are B_i={a_i+t m_i:t≥1}, as in [Erdős #25](https://conjectures.io/problems/erdos25-erdos-25). An additional delay cuts off B_i below an integer T_i≥m_i. Let δ be the unactivated Haar survivor measure, equivalently the decreasing limit of fixed-prefix survivor densities. Let λ be the lower logarithmic density of the fast survivor set.
+
+**Result.** For every γ∈[λ,δ] there is one sequence of finite delays, nondecreasing in i, for which the lower logarithmic survivor density is γ and the upper logarithmic survivor density is δ. No modulus or residue is changed. In fact the set of subsequential logarithmic densities is exactly [γ,δ]. The same assertions hold separately for natural density on replacing λ by the fast lower natural density. The lower-density choices for the two notions are not asserted simultaneous.
+
+This is a characterization for the **arbitrary additional delay variant**, not a counterexample or solution to the original prescribed-first-term question. A strict interval is conditional on a fast/Haar discrepancy. It makes the late-hit problem into a sharp robustness test: for fixed labels, **every** additional delay has logarithmic density if and only if the fast lower logarithmic density already equals the Haar value.
+
+## One row has a uniform cost, and a frozen prefix supplies a reset
+
+Use normalized observation D_X(E)=H_X^(-1)∑_(n≤X,n∈E)1/n with H_X=∑_(n≤X)1/n. Its limiting values are the same as with log X. For the natural version use D_X(E)=|E∩[1,X]|/X. Uniformly in X, adding row i changes any survivor observation by at most 1/m_i in either normalization: the t-th eligible integer is at least t m_i, so the removed harmonic mass is at most H_floor(X/m_i)/m_i, and the natural count is at most floor(X/m_i). Additional delays and previous rows can only reduce these charges.
+
+All delayed survivors lie between the fast survivor and each of their own finite-prefix survivors. Consequently every lower value is at least λ, and every upper value at most δ. For fixed finite rows, the observation converges to their Haar survivor value after activation; initial delays affect only finitely many inputs. Freezing a finite prefix therefore permits a cutoff S at which its observation is arbitrarily close to that prefix's Haar density, which is at least δ. Keep future rows asleep through S. Repeating the reset creates limsup δ, independent of how the next trough is chosen.
+
+## Interior targets: cross the desired infimum one row at a time
+
+Assume λ<γ<δ. At a stage with prefix 1,…,i−1 assigned, choose a reset time S and then a fresh release threshold L>S, also later than all previously assigned activation times and preserved trough cutoffs. Temporarily add only row i at time max(L,m_i); choose L sufficiently large that the resulting survivor satisfies D_X>γ for **all** X≥L. To see it can be done, first leave row i in its fast form: the finite-prefix observation tends to a value ≥δ>γ, and delaying it can only increase survival.
+
+For j≥i let D_X(j) be the observation after releasing rows i,…,j each at time max(L,m_h) for its index h, leaving every later row asleep. Define b_j=inf_(X≥L)D_X(j). These numbers decrease and any one step changes them by at most 1/m_j. If all the future rows were released under the same rule, its survivor values would differ from the fast survivor only below a single finite cutoff (past L and the first opportunities of the already assigned finite prefix). Its lower limit is therefore λ<γ. At some finite X its observation is below γ, and only finitely many rows can be active by that X. Hence there is a first finite j with b_j<γ. We had b_i≥γ, so j>i and
+```
+γ−1/m_j ≤ b_j < γ.
+```
+Assign precisely this prefix, record a cutoff X≥L with D_X(j)<γ, and delay everything further beyond that cutoff until the next stage. The lower bound γ−1/m_j holds throughout the current stage, including the waiting interval before the next release threshold. Indices tend to infinity and moduli tend to infinity. Thus the global liminf is γ, while the preserved resets give limsup δ. Every row is assigned at a finite stage, and thresholds are nondecreasing.
+
+## Endpoints and scope
+
+At γ=λ, after a reset choose any sufficiently late fast trough with value at most λ+ε. Above the release threshold and the finite old activation cutoff the fast and temporarily fully released systems coincide, so their normalized difference at sufficiently late troughs is o(1). Assign the finite prefix active by that trough; the fast survivor gives the global lower bound λ. Let ε→0. At γ=δ use increasing finite delays T_i at least i times the least common multiple of the first i moduli (and large enough for the first fast opportunity). If exactly i rows are active through cutoff X, the actual hits are contained in their fully periodic union, which has discrepancy at most its period divided by X for natural observations. Each fixed prefix gives the other bound. This yields natural density δ, and also logarithmic density δ. The case λ=δ follows directly by squeezing for every schedule.
+
+Finally normalized survivor observations change by o(1) between consecutive integer cutoffs, even though membership may jump. Thus every number between their liminf and limsup is a subsequential limit and there are no other limits. This interpolation uses the **uniform per-row charge**, not any bound on total reciprocal mass, CRT rank, or number of primes in a modulus. The [primewise compression result](https://github.com/eliottcassidy2000/math/blob/86a7e0c7fa04a7a91f755aa5cf7a8711afa52d8b/research/erdos25_primewise_compression_sharp_worst_avoidance_20261214.md) varies labels to find a worst Haar survivor mass; here labels stay fixed and only the arithmetic lower limit varies.
