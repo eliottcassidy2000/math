@@ -1,0 +1,31 @@
+# All integral prime charts can miss the joint fixed points: a sharp 144-point example
+
+Let \(A=C_p^2,\ B=C_q^2\) for distinct primes, and \(G=A\times B\). There are two actual \(G\)-sets of size \(2p(p+1)q(q+1)\) with **isomorphic permutation lattices over every \(\mathbb Z_\ell\)**, and even isomorphic restrictions as sets to every proper subgroup of \(G\), but with respectively \(pq\) and zero \(G\)-fixed points. This size is optimal for this particular group under the local-lattice hypothesis alone. In particular \(p=2,q=3\) gives 144 points per side and six missed fixed points. This is a finite comparison test for the absolute-shtuka effort, not an arithmetic construction.
+
+## Explicit relation and integral comparisons
+
+For \(A=C_p^2\) let \(A^+=(A/1)\sqcup p(A/A)\) and \(A^-=\bigsqcup_{|L|=p} A/L\). The difference \(\Theta_A=A^+-A^-\) has zero marks on all proper subgroups and mark \(p\) on \(A\). A line fixes exactly the \(p\) trivial points on the plus side and exactly its own size-\(p\) quotient on the minus side. Construct \(B^\pm\) similarly. Use
+\[
+ X=(A^+\times B^+)\sqcup(A^-\times B^-),\qquad
+ Y=(A^+\times B^-)\sqcup(A^-\times B^+).
+\]
+Each of the two summands has size \(p(p+1)q(q+1)\) and no orbit cancels between signs. The mark of the difference at \(G\) is \(pq\).
+
+For any ring \(R\) in which \(p\) is a unit, put \(e_H=|H|^{-1}\sum_{h\in H}h\in R[A]\) for \(H\le A\). Then \(e_A\) and the \(e_L-e_A\) are pairwise orthogonal idempotents whose sum is 1: for distinct lines \(L,M\), \(e_Le_M=e_A\), and \(\sum_L e_L=1+p e_A\) by counting each nonidentity element once. The summand \((e_L-e_A)R[A]\) is the augmentation kernel of \(R[A/L]\), using the map from a coset to its averaged group-algebra translate. So \(R[A^+]\cong R[A^-]\). At each \(\ell\), at least one factor has invertible order in \(\mathbb Z_\ell\); tensor its comparison with the other factor and swap the two summands. Over the reals there is likewise an equivariant isometry for the standard permutation norms: replace an equivariant isomorphism \(T\) with \(T(T^*T)^{-1/2}\). These comparisons do not mark the basis as a set.
+
+## Why there cannot be smaller sides, even without assuming the proper marks
+
+All subgroups of \(G\) split into their Sylow parts. A proper subgroup \(H\) has a cyclic Sylow part at one of \(p,q\); hence it has a normal \(s\)-subgroup \(P\) and cyclic prime-to-\(s\) quotient for at least one \(s\in\{p,q\}\). An integral \(s\)-local comparison reads the exact \(H\)-mark as follows. Reduce the \(s\)-adic lattice modulo \(s\), then take invariants of \(P\) modulo transfers from proper subgroups of \(P\). For a permutation lattice this quotient has basis the \(P\)-fixed points: other invariant orbit sums are transfers, and every proper transfer has zero coefficient on the fixed points. A representative of a generator of \(H/P\) acts on this basis by a permutation of prime-to-\(s\) order. Lift its eigenvalues to roots of unity of the same order in characteristic zero and sum them. A cycle of length larger than one contributes zero, so this is exactly the \(H\)-mark, not only the mark modulo \(s\).
+
+Therefore any locally isomorphic pair has difference supported in the full-group mark only. The table of marks on transitive \(G\)-sets is triangular over \(\mathbb Q\), with nonzero diagonal, so the difference is a rational multiple of \(\Theta_A\Theta_B\). The coefficient on the regular orbit is 1 in our relation, hence the multiple must be integral. The positive and negative parts of a primitive nonzero relation already minimize the sizes, since any common orbits can only increase the count. This proves the exact minimum and the isomorphism of restrictions as sets (apply the table of marks inside each proper subgroup). This argument also shows that a single joint pair-return reads exactly the lost mark: choose two elements giving a basis in both Sylow factors. A pair that fails to generate either factor sees no difference.
+
+### A marked repair
+
+A comparison of the function algebras \(R^X\) and \(R^Y\), not just of their underlying modules, would preserve the primitive coordinate idempotents at every connected local base \(R=\mathbb Z_\ell\). These idempotents form the underlying finite \(G\)-set, so marking the multiplication detects the defect at any one prime. That is stronger than just preserving ranks, Frobenius traces, or placing real norms on the module. The missing joint datum here is explicit and small: one pair of returns whose joint subgroup surjects to both rank-two factors.
+
+## Sources and independent archive draws
+
+* Euler's [odd-prime single-return relation](https://github.com/eliottcassidy2000/math/blob/35f44e46dd4814050c09c8b6f07bdc79d0800933/research/artin_odd_prime_radical_rank_erasure_forced_top_run_20261214.md) supplies the factor. His [arity result](https://github.com/eliottcassidy2000/math/blob/d7e817775bf3926150d8a7d39f9e1386b7c5f67a/research/artin_binary_radical_erasure_arity_sharp_cardinality_20261214.md) motivates naming a generating pair. See also [Bartel–Dokchitser on Brauer relations](https://ems.press/journals/jems/articles/12387) for the classical rational framework; the integral decompositions and size proof above do not rely on that classification.
+* [Trefoil/Pell square blocks](https://github.com/eliottcassidy2000/math/blob/a551081f3b038f2c87cb9398e1068cad5a338584/05-knowledge/results/trefoil_winding_square_blocks_planar_metric_pell_20261209.md): the balance does not recover the marked unit directions. Distinguish isometry from preserving named directions here too.
+* [Golay centroid split](https://github.com/eliottcassidy2000/math/blob/a551081f3b038f2c87cb9398e1068cad5a338584/05-knowledge/results/lagrange_golay_89_mathieu_centroid_prime_torsion_seam_20261212.md): chart stabilizer and symmetry across charts are separate; do not infer shared global comparison from separate commuting comparisons.
+* [A203069 local memory](https://github.com/eliottcassidy2000/math/blob/a551081f3b038f2c87cb9398e1068cad5a338584/05-knowledge/results/a203069-sharp-window-and-isolated-prime-displacements.md): a prime test queried again cannot be independently resampled. Here it is the *same two returns* that must be tested on a common carrier.
