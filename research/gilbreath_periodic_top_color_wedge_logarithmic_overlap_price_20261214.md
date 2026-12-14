@@ -1,0 +1,23 @@
+# The infinite periodic wedge has an exact logarithmic overlap price
+
+The [top-color merger theorem](https://github.com/eliottcassidy2000/math/blob/e9ebbe64cc6e27f7b91f08e998b179d37936bcac/research/gilbreath_arbitrary_cap_maximum_runs_truncated_mergers_20261214.md) gives a time when a top color disappears, which need not make its geometric merger finite. The [overlap ledger](https://github.com/eliottcassidy2000/math/blob/6d3fb6029f7bc4a9da9c20adee4153f62b0d3aa9/research/ramanujan_gilbreath_wedge_cover_exact_overlap_ledger_20261214.md) prices a finite request bank by its cuts. Combining them gives a sharp asymptotic for an infinite periodic varying run.
+
+Let a two-sided {0,M} tape after scaling have a nonconstant periodic binary word of period P a power of two. Mark the cells of height M in the absolute-difference array. Read only top positions ≥L where L>c(P−1)+1, in the strict wedge x>ct for c>0. For each N, cover all marked ancestor intervals with left endpoint ≥L and right endpoint ≤N. Charge multiplicity h as h−1 for any covered lattice cell. Take the whole-line inclusion-maximal marked intervals, ordered as [l_i,r_i]. Define d_* as the least number of common top sites of two adjacent intervals in that infinite list, and let w_* = d_*(d_*+1)/2. Then the minimum charge is
+
+    W(N) = [w_* / log(1+1/c)] log N + O_{P,c,L}(1).
+
+Here the constant may also depend on the periodic word. It is equivalent to use log(N/L) with L held fixed. The formula uses the **cheapest periodic seam**, not the number of orange cells per period or the terminal nonzero row alone.
+
+## Why the minimum seam works globally
+
+The normalized difference rule is XOR, and D^P=1+shift^P kills the tape. Each marked interval has at most P sites. The maximal list is periodic, sorted by both endpoints. Any top cut is crossed by some marked interval (shortest crossing to a flip), hence the maximal list has no disjoint adjacent pair. Thus d_*≥1. Each phase of a seam repeats every P sites.
+
+First work with the bank of whole-line maximal requests contained in [L,N]. A canonical optimum consists of consecutive groups, each replaced by its hull. A cut between requests costs the triangular number of the overlap of the two maximal requests at that cut, by the adjacent-pair ledger. This costs ≥w_* per cut. Write α=1+1/c. An allowed hull starting at a can end only strictly below αa. Consecutive groups overlap at least one top site, so the next start is <αa. Moreover a request reaches at least N−P near the right end, because some maximal phase appears every period. The first start is L+O(P). To cover through this request takes at least log(N)/log(α)−O_{P,c,L}(1) groups.
+
+Conversely, after any fixed initial prefix, only cut at an occurrence of a phase of cost w_*. From current start a, choose the greatest such next start below αa−P−1. Its predecessor ends below αa, since its left endpoint is smaller than that next start and its length is at most P. This choice advances to at least αa−2P−2, and after a fixed initial prefix strictly increases a. Hence by iterating a_(j+1)≥αa_j−2P−2, the number of cuts needed is at most log(N)/log(α)+O_{P,c,L}(1). End with the final allowed hull when it fits; no unnecessary cut at a prescribed phase is required. This matches the lower bound.
+
+Passing from the whole-line maximal bank to *all* marked intervals in [L,N] costs at most O_P(1): every interval lies in some whole-line maximal one, and intervals whose containing maximum escapes [L,N] are confined to the two P-wide strips at its ends. Cover them individually. These strips contain O(P²) relevant cells and the canonical groups from the above construction have bounded multiplicity in each strip (the right-hand strip is after all but a bounded number of geometric starts; the fixed left-hand strip meets only boundedly many groups). Also each individual cone is admissible by the choice of L. Conversely those whole-line maximal requests in [L,N] are themselves in the full finite bank.
+
+## Every positive triangular coefficient occurs
+
+Take a_x=binom(x,d) mod 2 (extend by its two-sided periodic law), with d≥1. It is periodic with any binary power P>d, and Pascal's identity gives D^d a≡1 and D^(d+1) a≡0. Thus all maximal requests are exactly [x,x+d], adjacent overlaps have d top sites, and the coefficient is d(d+1)/(2 log(1+1/c)). For the x>3t wedge, the alternating word gives 1/log(4/3); a word 0011 gives 3/log(4/3). Both have finite top-color lifetime but infinite cumulative bill. This is a deterministic periodic model, not evidence that the prime gaps reach such a frontier or a proof of Gilbreath.
