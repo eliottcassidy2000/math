@@ -42,3 +42,15 @@ assert [q for q in product(range(1,7),repeat=3)
 ```
 
 Independent scan by convolution of ordinary divisor residues (no centered-box formula for the full count): 37 qualifying primes below 30 million, least count six, and equality with C at exactly 28 (all 28 had prime W). First progression class was P≡170521 mod212520. This scan is corroboration, not the proof.
+
+## Update: seven and eight distinguish opposite prime-square roots
+
+[Ramanujan’s strictness result](https://github.com/eliottcassidy2000/math/blob/08b22aa263ef0feec9e7f6aa8eea57843001622e/research/ramanujan_erdos242_collision_ports_11_23_exact_counts_20261214.md) shows any additional cofactor pair contributes. Keeping its exact residue multiplicity closes the first gap: **the count is seven or eight exactly when (h,u,v)=(1,1,1) and W=q² with q prime** on the stated hard phase. It is seven for q≡−5 mod23, eight for q≡5 mod23. Thus the stripped square’s residue alone loses one count.
+
+For counts below nine the previous monotone test uses cap 8: the three B-values at (8,1,1),(1,8,1),(1,1,8) are all at least nine. Inside [1,7]^3 the only C<9 is C(1,1,1)=6; the only smooth candidate is still P=505. Let H(t) count the 81 marked choices (x,y,w,j), each in [-1,1], with exponent t modulo 22. Its full deck is
+```
+[5,4,5,4,3,1,2,3,5,4,5,4,5,4,5,3,2,1,3,4,5,4].
+``
+Each additional centered reciprocal pair in W² with exponent labels ±t adds H(11−t)=H(11+t) representations (these are equal by inversion). Every H(t) is positive. If τ(W²)≥9 the count is at least nine, so the only composite cases to check are W=q²,q³. The exponent of W at baseline is 10. For q² the exponent of q is 5 or 16, giving H(6)=2 or H(17)=1 additional representations. These are residues 5 and −5 of q itself. For q³ the exponent is 18, and the two additional centered pairs (at the first and second powers) add H(15)+H(19)=3+4. This proves the classification. The smallest witnesses found for each sign by ascending q are (q,P)=(2111,1176468721) for seven and (1109,324688561) for eight. Primality in both pairs was checked by trial division. No assertion of infinitely many of either sign: here P is quadratic in q, not an affine Dickson tuple.
+
+For the additional finite cap, replace the cap-7 cutoffs by (8,1,1),(1,8,1),(1,1,8) and enumerate [1,7]^3 in the printed replay. The z=0 counts at the three cutoffs are 9,10,10. Grouped C<9 occurs only at (1,1,1), and the smooth congruence with B<9 has only (2,1,1), as before.
