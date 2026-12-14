@@ -81,3 +81,19 @@ if(String(best)!=="50,185,180,100,379,374,200,768,763,500,1936,1930,1000,3886,38
  p.some(z=>z.orbits!==17136))throw Error("weighted witness");
 console.log(best);
 ```
+
+## Parity addendum
+
+The [parity argument for low errors](https://github.com/eliottcassidy2000/math/commit/b196b8fa18c2b0488489ed068930c2e5d3d13091) also strengthens the weighted census. After **all** retained and added reads, give each of the 64 reply words its Hamming parity. Same-parity words have even distance, so their required distance is at least 2s+2, not 2s+1. A two-color cut on 64 sites cuts at most 1024 pairs even before excluding within-block pairs. Hence at least 1920−1024=896 cross-block pairs must pay one extra unit. Their total weight is at least the sum of the 896 smallest cross-block weights, with multiplicities. That gives credits of 49,536, 75,584 and 77,168 for the three vectors above. These are rigorous credits without solving a weighted max-cut or assuming a particular parity profile.
+
+In the replay add `const parity=nEdges.flatMap((n,i)=>Array(n).fill(weight[i])).sort((a,b)=>a-b).slice(0,896).reduce((s,x)=>s+x,0);` after computing D. In `bound` replace `(2*s+1)*D-old` by `(2*s+1)*D+parity-old` and update the expected rows for the entrywise maxima:
+
+| s | New at 274177 only | New at either prime |
+|---:|---:|---:|
+| 50 | 186 | 181 |
+| 100 | 380 | 375 |
+| 200 | 768 | 763 |
+| 500 | 1,936 | 1,931 |
+| 1,000 | 3,886 | 3,881 |
+
+As before, these are necessary bounds, not constructions.
