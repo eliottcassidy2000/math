@@ -28,3 +28,15 @@ As κ→0, let a>0 solve φ(a)=κ. If there is a point in [−a,a], then S_κ≥
 1−F(κ) ~ 2κ sqrt(2 log(1/κ)).
 ```
 In this model x~n log n, V~n, and Mertens gives P~e^(−γ_E)/log log n, so for D~τ sqrt(n) log n/log log n the rate is κ=2e^(−γ_E)/τ. The change-of-wheel argument above is why there is no boundary parameter in this unmarked profile, even though one survives in separately marked laws.
+
+## Exact slope without differencing the profile
+
+Let Y_κ=Σ_{t∈Π_κ} φ(t), unnormalized, and write F(κ)=κ^-1 E[(κ−Y_κ)_+]. The exact derivative is
+```
+κ F'(κ) = −∫ E[(κ−Y_κ) 1_{0<κ−Y_κ≤φ(t)}] dt .
+```
+For the Gaussian the right side is −2 E[B sqrt(2 log(φ(0)/B)) 1_{0<B≤φ(0)}], with B=κ−Y_κ. Thus the derivative only reads the mass within one jump of the threshold. To derive it, couple Poisson processes by their increasing intensity. For the numerator G, differentiating the threshold and applying the finite-first-moment compound Poisson generator gives
+```
+G'(κ) = P(Y_κ<κ) − ∫ E min(φ(t),(κ−Y_κ)_+) dt.
+```
+The generator step follows first with |t| bounded, and truncating omitted jumps costs at most h∫_|t|>T φ(t) in an intensity increment h, since the positive-part function is 1-Lipschitz. The threshold differentiation holds since Y_κ has no atoms: conditional on at least one point in a bounded interval, one point is continuous and φ is nonconstant with finite preimages there, and the probability of an empty interval tends to zero as it grows. The Poisson insertion identity (Mecke or direct conditional counting on finite intervals) gives E[Y_κ 1_{Y_κ<κ}]=κ∫φ(t)P(Y_κ+φ(t)<κ)dt. Substitute in κF'=G'−F to obtain the displayed formula. It is strictly negative: any open subinterval of (0,∞) has positive Y_κ probability by placing finitely many chosen small jumps in a bounded window, excluding the other points there, and requiring a small remaining tail (positive probability by its vanishing mean). In particular the window immediately below κ that is less than one Gaussian jump wide has positive mass. This gives a local monotonicity certificate stronger than comparing the two endpoint asymptotics.
