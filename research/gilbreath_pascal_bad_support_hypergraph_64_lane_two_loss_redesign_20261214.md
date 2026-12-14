@@ -119,3 +119,19 @@ if(A.length!==63||score(A).raw!==43||score(A).guar!==35||
  throw Error("63 and fixed-67 checks");
 console.log({redesigned:score(A),retaining35:score(fixed)});
 ```
+
+Neutral exchanges improve the retaining-all-35 version from 67 to **66**. Start with the explicitly checked fixed-67 layout and use
+```
+(132; 164), (124; 132), (16; 128,160).
+```
+This layout pays 45 before losses, and at least 35 after any two. In the replay append:
+```js
+let retaining=fixed;
+for(const [v,...E]of [[132,164],[124,132],[16,128,160]]){
+ retaining=retaining.filter(x=>!E.includes(x)).concat(v).sort((a,b)=>a-b);
+ if(!old35.every(x=>retaining.includes(x))||!retaining.every(x=>retaining.every(y=>retaining.includes(x&y)))||score(retaining).guar!==35)
+  throw Error("non-retaining intermediate layout");
+}
+if(retaining.length!==66||score(retaining).raw!==45)throw Error("fixed-66 fixture");
+console.log({fixed66:score(retaining)});
+```
