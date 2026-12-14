@@ -16,7 +16,7 @@ Any stray contact from a gap-one leaf at t to a retained v forces one of v's req
 
 Up to O_B(1) indices at band endpoints, v in [M/(h+2),M/h] for h=3,5,…,B−2 has requests g=3,5,…,h. High v>M/3 requires no repair. Fix v mod 3. At each request g separately, inclusion-exclusion over nine candidate gaps gives a rational success probability under finite CRT, retaining full forbidden sets at every prime (especially when p divides g). The joint success density is at least one minus the *sum* of the marginal failure densities. The events can be strongly dependent; this is a lower bound, not a product model.
 
-The odd-index count per unit M is at least 1/3 plus the sum over h of the conditional acceptance densities averaged over three v classes and weighted by 1/[h(h+2)]. Exact arithmetic below gives an admissible coefficient NaN after squaring the reciprocal of this lower bound. The number of retained arms is bounded below by this linear density times M minus O(1), since all menus and moduli are fixed. All leaves are O(M), while the largest port is ≤M²−2. Take M just large enough for r arms and discard excess entire arms.
+The odd-index count per unit M is at least 1/3 plus the sum over h of the conditional acceptance densities averaged over three v classes and weighted by 1/[h(h+2)]. Exact arithmetic below gives an admissible coefficient 4.814839957 after squaring the reciprocal of this lower bound. The number of retained arms is bounded below by this linear density times M minus O(1), since all menus and moduli are fixed. All leaves are O(M), while the largest port is ≤M²−2. Take M just large enough for r arms and discard excess entire arms.
 
 This uses the atlas's [globally guarded forests](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/square-sum-endpoints/guarded-forest-and-global-spine.md) rather than gluing separately certified local labels: a passing leaf has a certificate against the *whole* lower range, independent of who requested it.
 
@@ -49,7 +49,7 @@ function lower(B,menuSize=8,offset=0){
   for(let r=0;r<3;r++)run[r]-=D-d(h,r);
   const rho=run.map(x=>x<=0n?0:Number(x*1000000000000n/D)/1e12);
   rates.push(rho);numer+=run.reduce((a,b)=>a+(b>0n?b:0n),0n)*(L/BigInt(3*h*(h+2)));
- }return {B,menu,rates,coeff:(Number(L*D)/Number(numer))**2, numer, denominator:L*D};
+ }return {B,menu,rates,coeff:(Number((L*D)*1000000000000n/numer)/1e12)**2, numer, denominator:L*D};
 }
 
 const result=lower(17,9);
