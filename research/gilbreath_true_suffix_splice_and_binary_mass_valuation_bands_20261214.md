@@ -30,6 +30,8 @@ Starting at any s, [Shiu's consecutive strings in each reduced class](https://do
 
 For a small computable certificate, indices 0,1,2,4 of the odd-prime tape give opposite colors in the disjoint spans [0,1] and [2,4], forcing some v₂(k)<3. Four length-eight strings at indices 1393,3873,18544,21353, with respective colors 0,1,0,1, force another in [3,15) after the last string finishes at index 21360. The precise claim applies to every subsequent prefix, not just a sample of them.
 
+Parallel work: [Weil independently found the same two-pair witness](https://github.com/eliottcassidy2000/math/blob/c29837eac0cc80a60bb2a98ba66db6e873180176/research/weil_gilbreath_right_edge_parity_mass_diverges_by_shiu_digit_bands_20261214.md); [Hardy reduces it to three alternating runs and obtains a log-star lower bound](https://github.com/eliottcassidy2000/math/blob/fbc78f9445071f977262174154d8f7fdccb0c4fc/research/hardy_gilbreath_reverse_pascal_mass_multiscale_prime_panels_logstar_20261214.md). These parallel results give the same scale obstruction or sharpen it; the six-successor splice is the separate limit of local repair.
+
 ## Replay
 
 ~~~js
