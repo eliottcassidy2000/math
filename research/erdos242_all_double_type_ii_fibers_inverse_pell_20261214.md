@@ -42,11 +42,11 @@ This is a count of possible doubly occupied residue fibers, not their occurrence
 
 ## Count the classes, not only the rows
 
-Put X=K^(1/3)/m^(5/3). The number of nonbasic doubled **row–residue classes** through K is
+Put X₁=K^(1/3)/m^(5/3), X₂=K^(1/5)/m^(9/5), and F(x)=x log x+(2γ−1)x, where γ is Euler’s constant. The number of nonbasic doubled **row–residue classes** through K is
 ```
-X log X + (2γ−1)X + O_m(K^(1/5) log²(2K)).
+F(X₁) + F(X₂) + O_m(K^(1/6)).
 ```
-Here γ is Euler’s constant. At level 1 there are tau(w) distinct classes for each w≤X+Oₘ(1): different g give different pairs, and no class contains three divisors. The Dirichlet divisor estimate (also recorded in [Jiang, Section 6](https://arxiv.org/html/2609.09204v1#S6)) gives the displayed main terms and an O(sqrt X) error; changing the endpoint by Oₘ(1) costs at most Oₘ(sqrt X) using tau(w)≤2 sqrt(w). For r≥2, sum tau(w) over w≤K^(1/5) at each of Oₘ(log K) levels. The inverse is deterministic and the class has only two entries, so there is no double counting.
+For each r the number is exactly the sum of tau(w) up to the largest w with m w A_r B_r ≤ K. The class has only two entries, and the inverse of the ladder is deterministic, so there is no double counting. Both A_r and B_r are degree-r polynomials in N with leading coefficient one. Thus for r=1 and r=2 the two endpoints are X₁+Oₘ(1) and X₂+Oₘ(1). The elementary Dirichlet divisor estimate (also in [Jiang, Section 6](https://arxiv.org/html/2609.09204v1#S6)) gives F(X₁) and F(X₂) with total error Oₘ(sqrt X₁+sqrt X₂), including bounded endpoint shifts by tau(w)≤2 sqrt(w). The r=3 tail is Oₘ(K^(1/7) log(2K)); summing r≥4 costs Oₘ(K^(1/9) log²(2K)). Both fit inside Oₘ(K^(1/6)). The whole level-2 term, at scale K^(1/5) log K, is therefore visible above the error. This strengthens [Littlewood’s independent level-1 expansion](https://github.com/eliottcassidy2000/math/commit/38e47b80bf9fd91f55c528358c7a241341f5f6b9); his note also treats m=2 and m=3.
 
 An actual prime example in the first nonbasic row is p=42899. The two solutions at Y=1224 have denominator triples (10727,52508376,1948987368) and (10728,52508376,108663167); both were checked by exact integer cross-multiplication. More generally the residue condition is p≡−m g A² modulo mY−1, since Y⁻¹≡m there.
 
