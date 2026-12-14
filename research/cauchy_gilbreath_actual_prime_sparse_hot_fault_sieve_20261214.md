@@ -1,6 +1,6 @@
 # A cold-run sieve that permits unbounded hot faults
 
-**Theorem.** Write L=log X, fix 0<θ<1 and 0≤α<1−θ, and put k=⌊L^θ⌋. At each of the k next full-gap comparisons, allow a menu of at most C L^α signed increments. The menu can depend on the preceding gaps. Also allow at most s unrestricted comparisons, at positions not specified in advance, where 0≤s≤k/log L. Then for every fixed 0<λ<1−θ−α, the number of starts on actual consecutive primes in [X,2X] is
+**Theorem.** Write L=log X, fix 0<θ<1 and 0≤α<1−θ, and put k=⌊L^θ⌋. At each of the k next full-gap comparisons, allow a menu of at most C L^α signed increments. The menu can depend on the preceding gaps. Also allow at most s unrestricted comparisons, at positions not specified in advance, where 0≤s=o(k). Then for every fixed 0<λ<1−θ−α, the number of starts on actual consecutive primes in [X,2X] is
 ```
 O_{θ,α,C,λ}( X exp(−(λ−o(1)) k log L/(s+2)) ).
 ```
@@ -34,7 +34,17 @@ After the profile count, the main exponent is at most
 ```
 −(η − λ(s+1)/(s+2) − o(1)) k log L.
 ```
-Because η>λ, this is smaller than −λ k log L/(s+2) for sufficiently large X, uniformly in s. All floor errors total X^(1/10+o(1)), since the number of profiles is exp(O(k log L))=X^o(1). Finally log k=o(k log L/(s+2)) under the chosen range s≤k/log L. The large-gap contribution therefore gives the stated exponent.
+Because η>λ, this is smaller than −λ k log L/(s+2) for sufficiently large X, uniformly in s. All floor errors total X^(1/10+o(1)), since the number of profiles is exp(O(k log L))=X^o(1). Finally log k=o(k log L/(s+2)) whenever s=o(k). The large-gap contribution therefore gives the stated exponent.
+
+## Even a positive fraction of unrestricted changes
+
+Before absorbing the factor k, the same proof is uniform for **all** 0≤s≤k. It gives
+```
+O(X k exp(−λ k log L/(s+2))) + O(X exp(−c k log L))
+```
+for fixed θ, α, C and λ, with c>0 depending on their strict margin. The first term is allowed to be trivial. In particular for s≤δ k and any fixed δ<(1−θ−α)/(1+θ), choose λ strictly between δ(1+θ) and 1−θ−α. The fraction of prime starts then tends to zero by the prime number theorem, since the first term divided by the number of prime starts is O(L^(1+θ−λ/δ+o(1))).
+
+Concrete choice: θ=4/5, any fixed finite per-step menu, and s≤k/10. With λ=19/100, at most O(X/(log X)^(11/10−o(1))) starts qualify, or a fraction O((log X)^(−1/10+o(1))). Thus the test can allow **one in ten comparisons** to be entirely arbitrary, rather than only a fixed number of isolated spikes. Increments on the ordinary steps are allowed to be chosen by any rule with bounded branching based on the earlier gaps. This estimate is for those actual prime runs, not for the synthetic words. [Parmenides’s independent sparse-exception bound](https://github.com/eliottcassidy2000/abstract-structures/blob/61e1a588bcd0a5745b75f013f0388375401a53f0/abstract-concepts/gilbreath-prime-cold-sieve-sparse-exceptional-gap-changes.md) has the same reset cost in the s=o(k) regime and also treats near-logarithmic lengths.
 
 ## What does and does not transfer
 
