@@ -1,0 +1,13 @@
+# Exact parity preference under fresh uniform Gilbreath folds
+
+The [two-rail convolution](https://github.com/eliottcassidy2000/abstract-structures/commit/c7319f137eec299b0a75f7523b948424fa8a9fcf) measures time, not which physical rail finishes first. Start from a whole integer interval [L,L+w] inside [0,C], w≥2, and draw each driver independently uniformly from 0,…,C.
+
+**Mark law.** At odd starting width, the first-finished rail is fair even conditional on the first-finish time. At even width w=2m, the probability that the rail opposite the initial lower endpoint's parity finishes first is (1+p_m)/2, with p_1=1 and
+    p_m = (Σ_{j=1}^{m−1} p_max(j,m−j))/(2m−1).
+More generally for any event E in the first-finish time, the joint probability of E and the favored rail is [Pr(E)+Pr(E and widths stay even until 2)]/2. The other rail finishes after an independent geometric wait of parameter 1/(C+1), also independent of the marked choice.
+
+Track α, the original parity label on the current lower endpoint. A translation leaves α unchanged. An exterior reflection adds w mod 2. A strict interior fold at offset j from the lower endpoint changes α by j mod 2 and gives interval [0,max(j,w−j)]. For odd w the two mirror offsets give the same new interval and opposite α, with equal probabilities. This makes the mark fair conditional on the new state, elapsed time and width itinerary; future maps just add a bit depending on the fold and interval, so fairness persists. For even w, all exterior folds and all strict shrinks that stay even preserve α. At a strict shrink from w, each of the interior offsets is equally likely even after waiting at varying locations, because every specific offset has hazard 1/(C+1) per trial. This proves the recurrence, and the probabilities conditional on the time event E. At width two, α is the rail still containing the two endpoints, so the opposite rail has finished. Thereafter the single center driver is needed, with constant hazard 1/(C+1).
+
+**Size of the bias.** For every m≥2,
+    2/[3m(m−1)] ≤ p_m ≤ 2/[m(m+1)].
+For u_m=1/[m(m+1)], the ratio of the right side of the recurrence to u_m is 2(m−1)/(2m−1) for odd m and 2m(m+1)/((m+2)(2m−1)) for even m. Both are at most one, so 2u is a supersolution starting at m=1. For v_m=1/[m(m−1)] the ratio is 2m/(2m−1) for odd m≥3, and (4k²−4k+2)/((k−1)(4k−1)) for even m=2k≥4. Both are at least one, so (2/3)v is a subsolution matching p_2=1/3. All ratios follow by telescoping the sums 1/[j(j±1)]. Thus the physical rail bias is of order m^−2. The next values are p_3=2/15 and p_4=3/35. This is a fresh-uniform model, not a prime-gap law.
