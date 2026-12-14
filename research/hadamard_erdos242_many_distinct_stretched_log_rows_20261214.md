@@ -1,0 +1,9 @@
+# Stretched-log many distinct near-quarter denominators
+
+The [conditional prime-pool sieve](https://github.com/eliottcassidy2000/math/commit/4e6681c686cbed36ccdbe3467cabcf6df9c5d459) is robust to deletion of whole rows. In its notation take η>0 as there and W=(log X)^η. Outside O_A(X exp(−c_A W)) exceptions, every prime p≡1 mod 4 has at least floor(W/L²) **distinct** smallest denominators in 0<4x−p≤(log X)^A, with L=log log X. This statement is intentionally restricted to the progression used by the bank.
+
+Indeed, the expected model witness mass in each individual row m is at most
+    C L 16^k D_m/φ(m) ≪ L 16^k S^(−2) = o(1),
+after making c in k=⌊cL⌋ sufficiently small, as permitted by the proof. This follows from the upper residue bound in the last pool and the full reciprocal masses in the earlier pools. Delete any prescribed R=floor(W/L²) rows. Their aggregate loss is o(R) and the retained mean is still far larger than W, uniformly in the CRT cell. The dependency bound only improves. The overflow bound, conditional sieve, and floor errors from the original proof work uniformly with this fixed deleted subset; the number of available labels per prime can only shrink. Thus for every deletion the number of p whose remaining rows all fail is O_A(X exp(−W))+X^o(1), with a uniform constant.
+
+If p has at most R witnessed rows, some deletion of at most R rows erases all of them. The number of possible deletions is at most (M+1)^(R+1)=exp(O(W/L)), since M is polylogarithmic. This costs o(W) in the exponent, giving the stated result. Each surviving m names a different x and the divisor identity verifies that x is strictly smaller than both other denominators. Many factor tuples on the same denominator are counted only once. This is a lower-tail bound for certified rows, not an all-prime theorem or a limiting distribution.
