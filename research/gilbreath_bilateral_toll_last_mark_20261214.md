@@ -10,7 +10,7 @@
 ```
 The quotient is integral, as it is the sum of signed unit steps.
 
-For the first seam, the tolls are exactly the columns of the interior gap tape above. Whenever neither rib reflects and both losses are minimal (2m), the first seam is exactly the original exterior gap difference in absolute value; the complete paired second charge cancels. Before applying this equality, distinguish a near-cap greedy rib from an arbitrary reflected rib: a reflected value need not equal its seed less the total column toll. This is a classification of potential low-budget seams, not a theorem that a wall spine reaches one.
+For the first seam, the tolls are exactly the columns of the interior gap tape above. If both column sums take the two-mark minimum 2m, the entire effect on either exterior seed G is the same double fold F(G)=||G−m|−m|, because the zero tolls act by identity. The first seam is exactly |F(G_left)−F(G_right)| even if either rib reflects. In particular F(G)=G on [0,m], F(G)=2m−G on [m,2m], and F(G)=G−2m on [2m,∞). In either common increasing branch, this reduces to the original exterior gap difference in absolute value. Do not subtract the full column toll along a path that reflects. This is a classification of potential low-budget seams, not a theorem that a wall spine reaches one.
 
 **Reusable readout.** Left-to-right transport through an interior tape with left edge e also supplies a magnitude bound a_j≤sum_k binom(j,k)e_k. For each row, use x_(j+1)≤x_j+|x_(j+1)−x_j|, and then iterate Pascal's recursion. It is sharp simultaneously for every j on tapes seeded by a nonnegative e using equality (all rows weakly increasing). The unweighted edge sum alone does not upper-bound the maximum: tape (0,1,2) has edge sum 1. This distinguishes the ledger that prices a path from the one that bounds the heights it sees.
 
@@ -30,7 +30,7 @@ Write the modeled positions as 2m(b+prefix sum) modulo W. For each q|W it suffic
 
 Complements [Shannon's dyadic exclusion](https://github.com/eliottcassidy2000/math/commit/3084301562f99f752ab0629af91e0f6c045e0794). In a nonconstant positive tape with both normalized edge charges at most two, both edge words equal e_0=e_r=1 (all other entries zero). The inverse binary Pascal transform is itself, so the top parity is 1+binom(j,r) mod 2. The right edge yields the same word in reverse. More precisely the possible depths are **the nonzero low-bit truncations of n at each non-leading set bit**: for L the least power of two >r, the condition is n≥L+r and n≡r mod L.
 
-Indeed the binary sequence s_j=binom(j,r) mod 2 first takes value 1 at r. A palindromic length-n prefix must have n≥2r+1>L, or n=L+1 in the edge case 2r=L (either way its length exceeds L). The support modulo L consists of masks containing r and is symmetric under j↦L−1+r−j, which reflects the free bits. It has minimal period L: a proper period on the cyclic group would imply period L/2, impossible since r has its highest bit at L/2, whereas the sequence has at least one 1. A reflection on the prefix of length n is thus a reflection of the entire cyclic support; composing it with the named reflection gives a translation, forcing n≡r mod L. Conversely these conditions give the palindrome, and the exact positive tape a_j=1+s_j in {1,2} attains both edge charges: its positive-depth rows are all binary, so the Pascal bits specify exact values. Thus each listed r is attainable on formal tapes. On the actual prime runs above keep only r≤ell−2. In particular at lengths divisible by a power of two ≥ell−1, at least one rib pays a third unit, whether or not the length itself is a power of two. This is a local result, not a guarantee of meeting a wall spine.
+Indeed the binary sequence s_j=binom(j,r) mod 2 first takes value 1 at r. A palindromic length-n prefix must have n≥2r+1>L. The support modulo L consists of masks containing r and is symmetric under j↦L−1+r−j, which reflects the free bits. It has minimal period L: a proper period on the cyclic group would imply period L/2, impossible since r has its highest bit at L/2, whereas the sequence has at least one 1. A reflection on the prefix of length n is thus a reflection of the entire cyclic support; composing it with the named reflection gives a translation, forcing n≡r mod L. Conversely these conditions give the palindrome, and the exact positive tape a_j=1+s_j in {1,2} attains both edge charges: its positive-depth rows are all binary, so the Pascal bits specify exact values. Thus each listed r is attainable on formal tapes. On the actual prime runs above keep only r≤ell−2. In particular at lengths divisible by a power of two ≥ell−1, at least one rib pays a third unit, whether or not the length itself is a power of two. This is a local result, not a guarantee of meeting a wall spine.
 
 ## Exact finite replay (JS)
 
@@ -54,4 +54,18 @@ let cases=0;for(let n=1;n<=8;n++)for(let w=0;w<3**n;w++){
  let v=w;const a=Array.from({length:n},()=>{let x=1+v%3;v=Math.floor(v/3);return x});
  audit(a);cases++;
 }console.log(cases);
+```
+
+Additional Lucas replay (32,640 exact pairs):
+
+```js
+let count=0;
+for(let n=2;n<=256;n++)for(let r=1;r<n;r++){
+  let L=1;while(L<=r)L*=2;
+  const pal=Array.from({length:n},(_,j)=>(j&r)===r)
+    .every((v,j)=>v===(((n-1-j)&r)===r));
+  if(pal!==(n>=L+r&&n%L===r))throw Error(`${n},${r}`);
+  count++;
+}
+console.log(count);
 ```
