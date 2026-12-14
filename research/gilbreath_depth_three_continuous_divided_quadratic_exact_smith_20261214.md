@@ -1,6 +1,6 @@
 # Exact continuous quadratic torsion after every available linear divided read
 
-On the actual 64 depth-three fold chambers, take the saturated integral **linear** lattice (e.g. [the 25 localized doubled hats with the genuine marks](https://github.com/eliottcassidy2000/math/blob/8a1f28c1faf1cd6f27ad227efd21a1da59cac2a/research/gilbreath_depth_three_integral_localized_hats_and_rescaled_face_ring_20261214.md)). Generate under multiplication and all divided reads. In transverse degree two, intersect the result with the ordinary **continuous** integral piecewise polynomials. The remaining quotient is
+On the actual 64 depth-three fold chambers, take the saturated integral **linear** lattice (e.g. [the 25 localized doubled hats with the genuine marks](https://github.com/eliottcassidy2000/math/blob/8a1f28c1faf1cd6f57f8a937255fcfef466580c3/research/gilbreath_depth_three_integral_localized_hats_and_rescaled_face_ring_20261214.md)). Generate under multiplication and all divided reads. In transverse degree two, intersect the result with the ordinary **continuous** integral piecewise polynomials. The remaining quotient is
 ```
 (Z/2)^88 ⊕ (Z/4)^29.
 ```
