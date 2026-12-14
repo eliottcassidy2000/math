@@ -27,6 +27,10 @@ For fixed s modulo 15 the entire candidate ordering stabilizes at s≥256. Indee
 
 Choose the separation of the two starting sites to be a sufficiently large multiple of M. At each odd small prime dividing M the two cumulative site sets already agree modulo that prime, so the same omitted residue works. At primes not dividing M choose the separation modulo that prime by CRT to align an omitted residue of each set (this includes 7). Larger primes cannot be covered by the union of ten sites. Guard the unprescribed sites inside the two disjoint intervals by distinct new large primes, using the standard CRT isolation and one further translating parameter. This is an unconditional admissible construction of ten prescribed prime forms; simultaneous primality and actual consecutive windows then follow only under Dickson. No bound here concerns the prime-3 apex.
 
+## Two real nondyadic optimum witnesses
+
+At M=24 the two lists below have half-gaps (6,1,8,1) and (6,1,8,13), so H=13 and larger physical span 56. At M=40 the half-gaps are (1,12,3,12) and (21,12,3,12), giving H=21 and larger physical span 96. These attain both objectives, unconditionally. They were found in a sieve through two million, then certified by the independent trial division code below.
+
 ## Replay
 
 The search computes exactly the admissible part under the span cutoff, then drops dominated pairs. It checks all 127 even s below 256 and one representative for each of the fifteen stable classes.
@@ -68,4 +72,23 @@ for(let s=2;s<286;s+=2){
  if(JSON.stringify(got)!==JSON.stringify(expect))throw Error([s,got,expect]);checked++;
 }
 console.log(checked);
+```
+
+```js
+const witnesses=[
+ [24, [2099,2111,2113,2129,2131], [248627,248639,248641,248657,248683],13,56],
+ [40, [1670831,1670833,1670857,1670863,1670887], [1963471,1963513,1963537,1963543,1963567],21,96]
+];
+function prime(n){if(n<2)return false;for(let j=2;j*j<=n;j++)if(n%j===0)return false;return true;}
+for(const [M,A,B,H,S] of witnesses){
+ for(const P of [A,B]){
+  let Q=[];for(let p=P[0];p<=P.at(-1);p++)if(prime(p))Q.push(p);
+  if(String(P)!==String(Q))throw Error("not consecutive");
+ }
+ if(A.some((p,i)=>(p-B[i])%M))throw Error("residues");
+ const G=[A,B].map(P=>P.slice(1).map((x,i)=>(x-P[i])/2));
+ if(Math.max(...G.flat())!==H||2*Math.max(...G.map(g=>g.reduce((x,y)=>x+y,0)))!==S)throw Error("frontier");
+ const pair=G.map(g=>{for(let t=0;t<2;t++)g=g.slice(1).map((x,i)=>Math.abs(x-g[i]));return g});
+ if(pair.flat().some(x=>x!==0&&x!==2)||Math.abs(pair[0][0]-pair[0][1])===Math.abs(pair[1][0]-pair[1][1]))throw Error("cap");
+}
 ```
