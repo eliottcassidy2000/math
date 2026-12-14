@@ -4,6 +4,8 @@
 
 The graph is a tree. Traversing it is different from iterating a six-cycle. The correspondence identifies states, allowed changes of address, and divisibility tests. It gives no assertion about long-run Collatz convergence or loss on general Gilbreath paths.
 
+The [Pythagorean chart and binary lift](HALF-PRIME-TRIANGLES.md#each-of-the-six-states-contains-a-full-binary-coordinate) give arbitrarily many independent binary digits within every marked state. The [six signed conjugacies at 27](COLLATZ-27-ODD.md) use the same two coordinates. With both exit primes the table has 61 independent group factors of order six.
+
 ## Recovering the mark from actual comparisons
 
 Use the first representative for 27 from [the all-order gain theorem](GILBREATH-CHANPAK-100.md). The old outmasks are $(4,1,34,7,15,91,31)$ with vertices numbered from zero. The new vertex beats $0,2,4$. Write $H$ for the old Hamiltonian path count. Ignore permutations of exterior transitive padding. Relative to this representative the coordinates are
