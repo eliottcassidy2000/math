@@ -1,0 +1,10 @@
+# Exact optimization of singleton-star centers
+
+Use the [center-loss formula](https://github.com/eliottcassidy2000/math/blob/8f8e56e06c1d64a9df31213b43573a6fcbbd219d/research/mixed_prime_three_cube_optimum_and_four_cube_full_denominator_20261214.md) and the [residual polynomial](https://github.com/eliottcassidy2000/math/blob/c031c4fdc3facebec77063e714bfa7f506daf492/research/mixed_prime_odd_bank_second_prime_center_witness_20261214.md) in the forward direction. Initialize B[0]=1 and G=0. For each increasing sheet prime p, add B to G, then update B[x]←B[x]+B[x−p] in descending order, skipping the final update. G[h] counts nonempty subsets with residual h=sum−max. At center amplitude c the exact scaled cost is
+     
+    2^(s−1)(sum of primes+c) − L(c),
+    L(c)=c(2^s−1)−sum_(h<c) (c−h)G[h].
+
+Full denominator is precisely L(c) odd. Truncate B,G to indices below C to preserve all center tests through C. Cumulative counts and first moments give all tests in linear time after G is built. For the global optimum within this family, take C equal to the sum M of all primes except the largest; beyond M the loss is constant and the cost strictly increases. This is O(sM) integer operations and O(M) registers of O(s+log(M+1)) bits, pseudopolynomial rather than exponential in the number of subsets.
+
+**Four-sheet closed form.** Let p<q<r<u, with sum S. Among the 16 residuals there are five zeros, three p, and two q; the others exceed q. The unconstrained optimum is the median interval [p,q]. For c≤p the loss is 11c; for p≤c≤q it is 3p+8c. If p is odd, every integer in [p,q] is eligible and optimal, at S−3p/8. If p=2, the entire interval fails parity. The best eligible center below is c=1, at S−3/8. At c=q+1 the loss is still even, since exactly six residuals exceed q. Any eligible center above q is at least q+2, and each step above q raises cost by at least 1−6/8=1/4. It pays at least 1/2 over the median cost, larger than the 3/8 premium at c=1. Thus c=1 is the unique eligible optimum when p=2. In particular 133H/8 is optimal within the four-singleton star on 2,3,5,7; arbitrary trade shapes are not covered.
