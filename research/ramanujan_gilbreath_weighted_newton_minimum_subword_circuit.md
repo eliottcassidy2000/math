@@ -1,0 +1,18 @@
+# Counting and weighting minimum Newton subwords
+
+Parmenides's [deletion-only repair](https://github.com/eliottcassidy2000/abstract-structures/blob/a04983219f1c094bc8b9621212b9f62714e10ed2/abstract-concepts/gilbreath-newton-deletion-only-weight-stability.md) finds one minimum word inside a periodic word of numerical Newton order r. There can be many: at period 16 and order 12, the word 1111111111110000 contains **81** distinct minimum subwords of weight four. Here is a linear-size circuit counting **all** repairs, allowing nonuniform costs and prescribed pins.
+
+For length P=2^s and r<P, let the address weights be z_0,…,z_(P−1). Sum the monomials ∏_(i in U) z_i over minimum supports U of order r. The recursion is:
+- r=0: return the product of all weights.
+- r<m=P/2: replace each pair (z_i,z_(i+m)) by its **product**, then recurse at order r.
+- r≥m: replace each pair by its **sum**, then recurse at order r−m.
+
+For r<m the two half-words must be identical, so the same selected address contributes both weights. For r≥m the XOR of the two halves must have leading order r−m. To attain minimum weight, that XOR must itself be minimum and exactly one of the two lifts must be chosen at each of its selected addresses; any doubly used address would add two unnecessary ones. These choices are independent. This proves the recursion. Note the important distinction from the canonical XOR decoder: a pair with **two** ones in the supplied word can still supply a lift for a different minimum subword.
+
+Evaluating with zero at forbidden sites and one elsewhere counts every legal deletion repair, including arbitrary pins of required kept sites by extracting coefficients or using the fact that supports have fixed size. More directly, to force a specified set of sites, give those sites an extra marker and read its maximum possible degree; if all pins can be satisfied, its top degree gives their exact count. With max-plus in place of sum/product the same recurrence keeps maximum total site value instead of counting repairs; forbidden sites are −∞. This prices the minimum *weighted deletion cost* among minimum-weight Newton repairs, with a witness by backtracking. It also prices nearest minimum words with unequal flip costs, by subtracting the cost of the all-zero target and assigning to a selected site the resulting change in score. For uniform sampling, evaluate the arithmetic circuit with available-site indicators, choose any sum branch proportionally to its count, and make the product-branch choices independently. These operations take O(P) circuit work.
+
+## A sharp block formula
+
+When r=P−2^t, there are t low zero bits and s−t high one bits. Thus a minimum support picks one member of each lane modulo 2^t, and the number contained in the given word is the product of the 2^t lane occupancies. Each occupancy is odd: XOR along the high bits leaves the constant-one t-bit table. For a given excess weight E, the largest count is attained by spreading E/2 additional pairs as evenly as possible among the lanes, respecting their common capacity. All such occupancies can be realized in the same Newton order. The product statement follows either from the circuit or from the elementary exchange inequality for replacing odd occupancies x<y−2 by x+2,y−2. At P=16,t=2 the example above has occupancy 3 in each of four lanes, giving 3⁴=81.
+
+Exact enumeration compared both the repair count and the optimal nonuniform retained score with literal subword inclusion for every nonzero word on periods 2,4,8,16 (65,808 words). This gives an exact combinatorial observer for candidate periodic labels, not a bound on how long actual consecutive primes follow any candidate.
