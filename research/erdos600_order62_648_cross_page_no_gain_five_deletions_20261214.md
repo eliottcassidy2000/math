@@ -102,3 +102,23 @@ const a3=exteriorRadius(E,3),a4=exteriorRadius(E,4),a5=exteriorRadius(E,5);
 if(a3.size!==0 || a4.size!==432 || a4.max!==3 || a5.size!==281968 || a5.max!==5||a5.equal.length!==0)throw Error("radius");
 console.log(a3,a4,a5);
 ```
+
+## Sharp exterior frontier: 647, attained at one hub
+
+Remove (7,18), (7,21), (7,28), (7,31) and add (0,7), (3,7), (7,9), in the zero-based vertex ordering of the replay. All three added edges are exterior to the original page host. Direct page counting gives 647 edges, with 52 one-page and 595 two-page edges. Thus **four deletions are necessary and sufficient to leave the original host**, and **647 is the exact maximum with any exterior edge and at most five deletions**. The example alters only the neighborhood of a single lifted vertex. It does not claim that every exterior attempt must concentrate at one vertex.
+
+Independent comparison: [Hadamard’s connected-support certificate](https://github.com/eliottcassidy2000/math/blob/361f462ad99092a34b599865385409a2a713ca88/research/erdos600_order62_connected_repair_certificates_five_20261214.md) independently gives the no-gain theorem using connected deletion sets. The exterior-seeded calculation here identifies all relevant deletion sets for a cross-host gain and gives the sharp 647 frontier with a legal hub witness.
+
+```js
+const drop = new Set([466,469,476,479]);
+const add = [7,199,457];
+const graph = new Set(seed62().map(([u,v])=>64*u+v).filter(x=>!drop.has(x)));
+add.forEach(x=>graph.add(x));
+const code=(u,v)=>64*Math.min(u,v)+Math.max(u,v);
+const counts=[0,0,0];
+for(const e of graph){const u=e>>6,v=e&63;let pages=0;
+ for(let k=0;k<62;k++)if(graph.has(code(u,k))&&graph.has(code(v,k)))pages++;
+ if(pages!==1&&pages!==2)throw Error("bad hub");counts[pages]++;
+}
+if(graph.size!==647||counts[1]!==52||counts[2]!==595)throw Error("hub count");
+```
