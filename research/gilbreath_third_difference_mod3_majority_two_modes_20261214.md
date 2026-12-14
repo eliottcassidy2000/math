@@ -34,6 +34,42 @@ These are lengths in **input labels**; subtract three to convert any length≥3 
 
 For B=12 the full wheel result is an unconditional bound of 30 successive third differences divisible by 3 on any actual prime corridor above 17 satisfying the gap cap. The observed c=1 maximum seven labels is attained by consecutive primes from 121327 to 121367, so that **four** successive divisible third differences are best possible in that branch and cap. Removing the cap in the finite prime scan, the largest lengths are 13 / 13 / 22. The mixed c=2 record is 22 labels from 3813773 to 3814127, i.e. 19 third differences. The classification and wheel bounds do not bound the run when gaps and location are unrestricted, and do not decide the distinguished wall.
 
+## Exact admissible extremizers at gap caps 10 and 12
+
+At full gap cap 10 the cap-33 wheel relaxation for c=2 tightens to **32 input labels** when testing all possible local obstructions. At cap 12 it stays **33**, but only **two** maximum-length gap words survive, and they are reversals. One is
+```
+6,8,6,4,2,10,8,10,2,10,2,10,2,10,8,6,4,2,4,6,8,10,8,10,8,6,4,6,8,6,4,12.
+```
+Enumerate gap words once, rather than once per wheel phase. For each odd prime ℓ≤31 store the occupied residue set of cumulative offsets; append a gap and reject the branch if any set fills. At most 33 labels are possible by the already proved 17-wheel bound, so primes >33 cannot obstruct admissibility, and parity already handles 2. For cap 12 the three mode maxima over all admissible words are (14,7,33) with respectively (7,2,2) extremal words. At cap 10 they are (4,7,32), with (1,2,4) extremal words. When prime labels exceed 31, these are exact upper bounds with no local-wheel constraints left out. Under Dickson every listed admissible pattern can occur as genuine consecutive primes without changing the gaps: force every unselected interior position composite by independent private CRT factors above the entire span, and apply Dickson to the selected tuple in that progression. Thus this finite gap-cap analysis reaches the precise local arithmetic obstruction. It leaves a large gap between the unconditional upper and the actual observed lower in the c=2 branch.
+
+```js
+
+function strips(B,c,limit){
+ const ps=[3,5,7,11,13,17,19,23,29,31], full=ps.map(p=>(2**p-1)|0);
+ const masks=new Int32Array(ps.length).fill(1),ct=Array(limit+1).fill(0),R=Array.from({length:limit+1},()=>new Int32Array(ps.length)),word=[];
+ const next=Array.from({length:B+1},(_,g)=>Array.from({length:B/2},(_,i)=>2*i+2).filter(h=>!g||Math.abs(g-h)%3===c));
+ let max=0,best=[],nodes=0,fullWords=[];
+ function go(n,g,L){
+  ct[n]++;nodes++;
+  if(n>max){max=n;best=word.slice();fullWords=[];}if(n===max)fullWords.push(word.join(','));
+  if(n===limit)return;
+  scan: for(const h of next[g]){
+   const U=L+h, a=R[n];
+   for(let j=0;j<ps.length;j++){let w=masks[j]|(1<<(U%ps[j]));if(w===full[j])continue scan;a[j]=w;}
+   const old=masks.slice();masks.set(a);word.push(h);go(n+1,h,U);word.pop();masks.set(old);
+  }
+ }
+ go(1,0,0);return{B,c,max,best,fullWords,tail:ct.slice(Math.max(0,max-4),max+1),nodes};
+}
+
+const frames=[];for(const B of [10,12])frames.push([0,1,2].map(c=>strips(B,c,34)));
+if(frames.map(t=>t.map(x=>x.max).join()).join(';')!=='4,7,32;14,7,33'||
+frames[1][2].fullWords.length!==2||
+frames[1][2].fullWords[0].split(',').reverse().join()!==frames[1][2].fullWords[1])throw Error('admissible modes');
+console.log(frames);
+
+```
+
 ## Replay
 
 ```js
