@@ -59,3 +59,9 @@ const both=[...off[0],...off[1].map(v=>v+best[0])];
 for(const p of [41,43,47,53,59,61,67,71,73])
  if(allowed(both,p).length===0)throw Error("inadmissible");
 ```
+
+## The connecting gaps cannot remain under cap 9
+
+This finite-wheel density construction expressly allows long spacers. If the **whole** strip instead has normalized cap 9, every half-step is at most 10. Just the wheel through 13 then disconnects the half-coordinate line. Modulo 15,015 the consecutive unit gaps greater than 10 are exactly (2777,2788) and (12227,12238), both of length 11. Thus the largest connected component has half-coordinate span 9,439, and the other type has span 5,554. This is exact for the wheel through 13 alone, by taking every available site in the longer component. Skipping available sites cannot bridge a gap of length 11. A cap-nine strip passing the larger wheel therefore has physical span at most 18,878, so in particular it cannot contain two of the marked extremal triangles. This is a physical boundary obstruction, not a new cap for actual primes or a claim about which triangles approach the boundary.
+
+The short replay is to scan integers 1 through 15,016, retain those coprime to 15,015, and record adjacent differences exceeding 10. Translation of the common forbidden classes by CRT does not change either maximum span. The [cap-six five-hot result](https://github.com/eliottcassidy2000/math/commit/141def889f9696286430b150edb0e92e27db577d) also uses disconnected wheel geometry, for a different template family.
