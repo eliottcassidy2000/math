@@ -1,0 +1,16 @@
+# Shared exits with odd cycles: an exact signed boundary formula
+
+The [even-sublattice weighted boundary law](https://github.com/eliottcassidy2000/math/blob/1b0769499bd9ed54ba3da4d26083eb9a49a2e6ee/research/erdos600_hall_even_sublattice_leakage_weighted_cheeger_20261214.md) uses one coarse checkerboard to cancel every shared exit. For a wider symmetric jump set a checkerboard need not exist. The exact replacement is a boundary minimum with a penalty for edges whose endpoints receive the same sign.
+
+In normalized signed walk coordinates, use pairs of jumps ±v, each with probability \(c_v>0\) per sign, where \(2\sum_v c_v=1\). Assume the chosen v have distinct nonzero classes mod \(2\mathbb Z^d\); thus a midpoint exit belongs to at most two allowed parents in \(2S\). On the coarse lattice join x to x+v with weight \(c_v\). For a nonempty \(B\subseteq S\) and signs \(\sigma:B\to\{\pm1\}\), set
+$$
+J(B,\sigma)=\sum_{e\in\partial B}c_e+2\sum_{\substack{xy\text{ internal to } B\\\sigma_x=\sigma_y}}c_{xy}.
+$$
+The boundary includes all edges in the full coarse lattice, not just edges inside S. The exact full-output inverse scale is
+$$ C(2S)=\left[1+\delta+\min_{\varnothing\ne B\subseteq S,\,\sigma}J(B,\sigma)/|B|\right]^{-1}.$$
+
+Indeed the output on the allowed set has norm exactly \((1+\delta)\|u\|_1\). Each distinct midpoint output has absolute mass \(c_{xy}|u_x+u_y|\), with u set to zero outside S. Write \(u_x=\sigma_x b_x\) with \(b_x=|u_x|\), and let \(B_t=\{x:b_x>t\}\). For opposite signs, \(|u_x+u_y|=|b_x-b_y|\) charges precisely the boundary as t varies. For like signs, \(|u_x+u_y|=b_x+b_y\) charges a boundary once and a joint interval twice. This layer decomposition gives the lower bound on leakage per mass, and an optimal signed indicator realizes equality. When the coarse graph is bipartite, a single sign choice kills all internal penalties, recovering the ordinary boundary formula.
+
+**First frustrated example.** Use jumps \(\pm e_1,\pm e_2,\pm(e_1+e_2)\), each with probability \(1/6\), and \(S=\{0,e_1,e_1+e_2\}\). All three internal comparisons give a triangle. A singleton has leakage ratio 1; a pair has minimum \(5/6\); the full triangle has boundary weight 2 and a minimum one monochromatic edge, giving ratio \(7/9\). Thus its optimum is \(1/(1+\delta+7/9)\), not the unfrustrated value \(1/(1+\delta+2/3)\).
+
+This last three-jump example is stated for signed convolution after modulation. An ordinary Hall partner has nonnegative Laurent coefficients, and the three displayed jumps cannot **all** be sent to negative coefficients by one character, since the character value on \(e_1+e_2\) is the product of its values on the axes. There is nevertheless a direct Hall realization: take the unmodulated positive partner \(1+\delta+\sum_v c_v(z^v+z^{-v})\). Its output on \(2S\) has diagonal norm \(1+\delta\), and the shared-exit output has the same absolute sum \(c_v|u_x+u_y|\) as above. For rational coefficients clear fixed mass and slope denominators. Signed indicators become actual differences of integer Hall profiles after a common scaling. The formula describes this sparse full-output read, not general finite-window cancellation or the Erdős #600 gap.
