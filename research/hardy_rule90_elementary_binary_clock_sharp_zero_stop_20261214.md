@@ -19,3 +19,19 @@ To attain k, give one nontrivial character Fourier value 2^k and all others zero
 For k≥4, choose an affine hyperplane C in the dual vector space not containing 0. Give each character in C value 2^(k−1), except one character with value −2^(k−1), and give all others zero. Every Walsh numerator after division by 2^(k−1) is a sum of an even number of odd terms, so the stencil is integral (the remaining denominator is 2). Its identity coefficient is 2^(k−2)−1, which is odd. Augmentation is zero. Squaring removes the one sign flip: the transform is 2^(2k−2) times the indicator of C. Inverse Walsh of that indicator has exactly two nonzero entries, ±1/2. Therefore the square has valuation exactly 2k−3, as desired. The construction uses ordinary integer coefficients and applies over every O without change.
 
 The exact all-precision lift in the zero-augmentation branch is the zero stencil. These false passes do not concern the nonzero-augmentation stopping thresholds or assert any prime wall result.
+
+### Literal convolution replay (k=1,…,8)
+```js
+for(let k=1;k<=8;k++){
+ const n=1<<k;
+ const sg=x=>{let b=0;while(x){x&=x-1;b^=1;}return b?-1:1;};
+ const u=Array.from({length:n},(_,g)=>{
+  if(k<=3)return sg(g&1);
+  let v=0;for(let z=1;z<n;z+=2)v+=sg(z&g)*(z===1?-1:1);
+  return v/2;
+ });
+ const square=Array.from({length:n},(_,g)=>u.reduce((sum,x,i)=>sum+x*u[i^g],0));
+ const v=Math.min(...square.filter(Boolean).map(z=>{let r=0;while(z%2===0){z/=2;r++;}return r;}));
+ if(v!==Math.max(k,2*k-3)||u.reduce((a,b)=>a+b)!==0||!u.some(x=>x%2!==0))throw Error(k);
+}
+```
