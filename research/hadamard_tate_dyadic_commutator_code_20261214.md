@@ -1,0 +1,13 @@
+# Exact dyadic top-bit code of the irreducible Tate anchor
+
+Start with the [simultaneous I,D anchors](https://github.com/eliottcassidy2000/math/commit/018124c1b63fc587e0b6e89917a6681a9ba56a38) and the [dyadic one-digit bound](https://github.com/eliottcassidy2000/math/commit/5bde58bbbcf9c236b86a24006d8ec98ae031e640). Let D be symmetric with irreducible characteristic polynomial mod 2. Put R=Z/2^j, j≥2, and E=F_2[D mod 2], a field of size 2^g. Write the symmetric matrix of Kummer entries as C in M^(g×g), where M=K^×/(K^×)^(2^j) is written additively.
+
+**Exact ambiguity.** The visible matrices are not missing one bit independently in each position. Let `Cbar` mean the matrix with entries in the F₂-vector space 2^(j−1)M obtained by multiplying C by 2^(j−1). Then the entire collision set is
+
+    C + { B Cbar + Cbar B : B in E }.
+
+Thus every diagonal entry is exact. The remaining ambiguity is a binary linear code carried on the pairs i<k, and all Kummer components use the same code parameter B. If F= {B in E : B commutes with Cbar}, its dimension is g−[F:F₂]. Here F is a subfield: under a basis of the finite top-layer vector space it is the intersection of centralizers of ordinary binary matrices with E. Nonzero elements retain their inverses. In particular the ambiguity has at most g−1 bits, instead of one bit per entry. In rank two it is either zero or one bit.
+
+**Proof.** Since D is cyclic mod 2, its centralizer over R is R[D], all of whose elements are symmetric. The allowed A satisfy A²=1. At j=2 their residues are 1 and the full set is 1+2B. At j≥3 write A=1+2Z. Then Z(Z+1)=0 mod 2^(j−2). The centralizer comes from the unramified integer ring Z₂[D], so one of Z,Z+1 is a unit, forcing A≡±1 mod 2^(j−1). Conversely every ±I+2^(j−1)B is allowed. On Kummer matrices the congruence expands to the displayed linear rule: the quadratic term vanishes, the overall sign cancels, and multiplication by 2^(j−1) makes the remaining arithmetic binary. The diagonal of B Cbar + Cbar B is zero by symmetry. At j=1 the allowed comparison is simply I.
+
+**Same-depth repair by one vector.** A fourth chart shifted by vv^T, for any v with nonzero reduction mod 2, removes the entire dyadic code at the same depth. Its extra condition is [B,vv^T]=0 in characteristic two, which holds precisely when Bv belongs to F₂v. The field E acts regularly on F₂^g, so for v≠0 that forces B to be a scalar in F₂. Scalar parameters act trivially on every Kummer entry. This trades an extra depth for one rank-one perturbation. It uses linked pre-quotient charts, not information supplied by an ordinary Tate tower.
