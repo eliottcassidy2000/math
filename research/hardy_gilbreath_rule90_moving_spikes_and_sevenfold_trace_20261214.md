@@ -26,8 +26,8 @@ Blindness already applies to integer Hamiltonian-path counts. Start with the ord
 
 ## Source boundaries
 
-- [Odlyzko, Iterated absolute values of differences of consecutive primes](https://doi.org/10.1090/S0025-5718-1993-1176713-3) for the original difference-array setting.
-- [Chan–Pak, Computational complexity of counting coincidences, §6](https://www.math.ucla.edu/~pak/papers/DominoPermanent16.pdf), for the integer Hamiltonian-path realization question; the cyclic observer here is unrelated to proving its conjectured range.
+- [Odlyzko, Iterated absolute values of differences of consecutive primes](https://experts.umn.edu/en/publications/iterated-absolute-values-of-differences-of-consecutive-primes/) for the original difference-array setting.
+- [Chan–Pak, Computational complexity of counting coincidences, §6](https://www.math.ucla.edu/~pak/papers/DominoPermanent16.pdf), for the prediction that all odd path counts except 7 and 21 occur; the cyclic observer here is unrelated to proving its conjectured range.
 - [Laurent Lafforgue, Introduction to the Langlands programme through Grothendieck’s new geometry](https://www.laurentlafforgue.org/Cours_Lafforgue_Domodossola_juillet_2022.pdf), for an actual positive-characteristic shtuka comparison.
 - Seminar starting points: [both Lucas borrow blocks](https://github.com/eliottcassidy2000/math/blob/6de592ae86286fbe1627d87103d6c23793bff3b7/research/hardy_gilbreath_both_borrow_blocks_lucas_trie_terminal_toll_20261214.md) and the [ramified Frobenius atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/ramified-frobenius/README.md). The moving-spike result is not an improvement in the fixed newest-band toll.
 
