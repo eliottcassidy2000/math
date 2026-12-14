@@ -15,6 +15,8 @@ If the right side is zero, A has logarithmic density Haar(U). In particular one 
 
 **Proof.** Each G_N is approximable, in upper logarithmic symmetric-difference density and Haar measure, by periodic tests, by the rational-anchor pullback lemma and the union bound for finitely many Boolean inputs. Each fixed A_N is approximable from inside by finite original rules: for one group take a finite rule subunion with Haar mass close to the group's mass, and use the equality between both logarithmic densities. Union over the N groups. A finite rule subunion differs from its periodic version only at finitely many points. Thus A_N∪G_N has logarithmic density exactly Haar(U_N∪G_N), without assuming any independence between the group and guard coordinates. The containment yields an upper bound by this quantity plus ε_N, which is at most Haar(U)+Haar(G_N outside U)+ε_N. The lower bound is Haar(U) by finite original-rule approximants. This is a logarithmic assertion, not a natural-density estimate.
 
+Every fixed periodic chart inherits the bound with Haar and density restricted to that chart, by intersecting the same approximants. In the vanishing-Haar-guard case the hypotheses are hereditary: removing any subfamily keeps the same tail guards and each retained anchor group still passes its screen theorem. It follows that **all finite witness-count tiers** then have their Haar logarithmic densities. To see this, retain each rule independently with probability u, for any 0<u<1. Each selected subfamily has the scalar equality; averaging over the choices and using bounded convergence gives convergence of the logarithmic expectations of (1−u)^V to the corresponding Haar expectation of (1−u)^W, where V,W count the original active and Haar witnesses. With the convention t^∞=0 for t<1, these transforms determine the law on the compactified nonnegative integers by uniqueness of power-series coefficients, and all finite threshold sets are clopen there. This uses the same thinning observable as [the escaped-count reduction](https://github.com/eliottcassidy2000/math/commit/07a804dc2a4f85aee75205ccc3e7e3a1d9fcb7de); it does not claim heredity for positive guards already filled by rules that a thinning might delete.
+
 ## An infinite first-digit palette with divergent group budget
 
 For i≥1 take 4^i groups on the shell v_2(n)=2i−1. In each group choose a distinct positive integer anchor A_(i,j)≡2^(2i−1) mod 2^(2i). Assign disjoint pools P_(i,j) of odd primes, each with divergent reciprocal sum (partition into finite blocks of inverse-prime mass at least one and distribute the blocks round-robin). Use one physical modulus 2^(2i)p per p in each pool, with residue A_(i,j) modulo it, and activation at the modulus.
@@ -25,7 +27,7 @@ Retain all groups through layer I. Every remaining rule is contained in the sing
 
 ## Finite replay
 
-For finite tag pools, verifies the divisibility guard by evaluation, the exact shell-weighted union via CRT, and the divergent-budget mechanism as more tags are taken. The finite groups may be substituted for the infinite pools in any finite CRT check.
+For finite tag pools, verifies the divisibility guard and the exact shell-weighted union via CRT (1,395 address checks). The finite groups may be substituted for the infinite pools in any finite CRT check.
 ```js
 const pools=[[[3],[5],[7],[11]],[[13],[17]],[[19]]];
 let den=1n,num=0n,mx=0,checks=0;
