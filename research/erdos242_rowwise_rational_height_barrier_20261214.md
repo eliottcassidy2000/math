@@ -46,11 +46,7 @@ The order of this error is sharp. Each prime modulus ℓ in (K,mK−1] with ℓ 
 
 ## Partially labeled windows
 
-If at most E rows have no height-H label, the same upper bound holds with the extra term
-```
-sqrt(E*K) * (1+log K)^(3/2).
-```
-Indeed Cauchy–Schwarz bounds the uncovered-row sum of tau by the square root of E times the sum of tau² up to K. The elementary estimate tau(n)² ≤ tau_4(n) holds factor by factor, since (e+1)² ≤ binomial(e+3,3). Counting the first three factors of an ordered factorization gives the sum of tau_4 at most K(1+log K)³. Thus E=o(K/log³ K) is sufficient to keep the same slope, alongside the height condition. No such label coverage is assumed for arbitrary primes.
+If at most E rows have no height-H label, the same upper bound holds with an extra O(E log(2K)) term. Use [Ramanujan’s continued-fraction meter](https://github.com/eliottcassidy2000/math/blob/1980bf7a5efc812c131e4b10d79b9bc8f62392d5/research/ramanujan_erdos_straus_short_type_ii_continued_fractions_prime_banks_20261213.md), also used in [Fermat’s finite-menu partial-label argument](https://github.com/eliottcassidy2000/math/commit/f7ff82c68715c6b4e6d7708bc1fb3a282c90368d). For each row, put D=mY−1 and r=−p mod D in [0,D). After passing to the primitive pair (a,c), write rc−a=jD. Then gcd(j,c)=1 and 0<r/D−j/c=a/(Dc)<1/(2c²), since ac≤Y and m≥4. Legendre's criterion makes j/c a convergent of r/D. Thus the exceptional row has only O(log D) possibilities. This permits E=o(K/log K) unlabeled rows while the height grows as above, without any consensus assumption for the rows that do get labels. No such label coverage is claimed for arbitrary primes.
 
 Exact checks: the single-ray partition was checked for every Q≤160 and Y≤1024 (163840 pairs), and the displayed example was checked by integer cross-multiplication. These checks are supplementary; neither is used in the proof.
 
