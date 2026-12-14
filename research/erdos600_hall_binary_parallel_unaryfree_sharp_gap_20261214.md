@@ -1,0 +1,9 @@
+# Named parallel rows restore the full binary gap without unary exits
+
+The [universal positive gap for binary coefficients](https://github.com/eliottcassidy2000/math/blob/4240a641f3a7ac7647c81f6c8b016e1a21a44251/research/erdos600_hall_binary_integer_universal_leakage_gap_sharp_20261214.md) is \(1/(2^n-1)\), while its simple unary-free version is larger. In the intermediate model permitting parallel two-parent rows but no unaries, the universal value is attained for every \(n\ge2\). Moreover the equality cases for positive coefficients are rigid.
+
+Use a path with rows \(|2x_i+x_{i+1}|\), and add \(|x_0+x_1|\) in parallel on the first pair. The vector \(x_i=(-2)^i\) costs one and has mass \(2^n-1\). The first two comparisons force their endpoints to be zero in the kernel and the remaining path propagates zero. The universal gap then gives equality.
+
+Conversely at equality take a primitive active-tree minimizer. The universal mass estimate forces one vertex at each exponent \(0,\ldots,n-1\) and exactly one unit of total output. The active tree joins consecutive exponent levels and fixes alternating signs. The sole nonzero row must join exponents 0 and 1: any comparison with both exponents positive has even output, and an exponent-zero site against exponent ≥2 cannot cost one. For opposite signed magnitudes 1 and 2 this offending row must have weights (1,1). Its endpoints are already joined by the (2,1) zero comparison, so the witness uses genuinely parallel rows. All other rows vanish, making them precisely consecutive-level comparisons with the doubling weights, possibly repeated. Conversely repeats of those zero rows preserve equality.
+
+Thus the sharp unary-free multigraph case is a doubling path with one named first-pair mismatch. Treating the coarse parent graph as a forest loses that two-row magnitude holonomy. This is about the compact Hall interface, not Erdős #600's graph extremum.
