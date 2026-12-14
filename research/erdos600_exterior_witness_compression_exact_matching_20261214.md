@@ -1,0 +1,13 @@
+# When the hole graph is C₆-free, witness compression is exactly a matching
+
+Fix a bipartite graph B on shores A and D, and require each of its edges to have exactly one exterior triangle witness in a cap-one host with this prescribed cross graph. Let Z be the bipartite graph of missing cross edges. Form a graph R whose vertices are edges of B. Join two edges in R precisely when they have disjoint endpoints and both crossed comparisons between their endpoints are holes in Z.
+
+If Z has no \(C_6\), the **minimum possible number of exterior witnesses is exactly**
+$$e(B)-\nu(R),$$
+where \(\nu\) is the ordinary matching number. This is also a lower bound for any actual host with that cross graph and exterior witnesses, without assuming the shores or witnesses are independent. The new test specifies which individual pages can share a witness, rather than bounding their total reuse.
+
+Indeed, by the [missing-rectangle constraint](https://github.com/eliottcassidy2000/math/blob/b49ce8b30cadf365af70606e4ada83c991f8d367/research/erdos600_witness_count_missing_rectangle_budget_20261214.md), pages sharing one witness form an induced matching in B. Three such pages would force all six off-diagonal pairs of a \(3\times3\) rectangle to be holes; those pairs form a \(C_6\). Hence each exterior witness can support only one page or a pair joined in R. Its paired pages must be disjoint as vertices of R from every other such pairing, giving the lower bound. Conversely take a maximum matching of R, merge its paired pages, and leave every other page single. Keep the base shores independent and add one new independent witness for each merged or single group, adjacent exactly to the group's shore endpoints. A witness's group is an induced matching, so there are no spare triangles within its four contacts. Witnesses are independent and B itself is bipartite. Thus each cross edge and every spoke lies in exactly one triangle, verifying equality without an additional structural assumption.
+
+**Exact interpolation through partial crowns.** If the holes themselves form a matching of size h, relabel them \(a_i d_i\), \(1\le i\le h\). The only pairings in R are \(a_i d_j\) with \(a_j d_i\) for \(i\ne j\le h\); each is an isolated R-edge. Thus the exact minimum is
+$$|A||D|-h-\binom h2.$$
+For a balanced full crown h=|A|=|D| this specializes to half the cross edges. With only a partial matching of holes, the savings are quadratic in the number of missing diagonal rows, not proportional to the total page count. The exact formula is about the designed cross core; it does not settle Erdős #600.
