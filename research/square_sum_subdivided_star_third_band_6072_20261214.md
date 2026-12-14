@@ -52,3 +52,81 @@ if(1000n*denom**2n>=6072n*num**2n)throw Error("coefficient");
 console.log({middle:Number(N)/Number(D),bottom:Number(B)/Number(F),coefficient:(Number(denom)/Number(num))**2,fixture:bank(2001).length});
 
 ```
+
+## Two independently chosen passing gaps improve the coefficient to 5.554
+
+For each bottom index, separate the two requests before gluing them. For (a=3v+4), use the gap menu (A=(3,9,11,17,23,27)). For (b=5v+12), choose menu according to (v\bmod3):
+
+| v mod 3 | b mod 3 | Menu at b |
+|---|---|---|
+|0|0|11,17,23,29|
+|1|2|3,9,27,81|
+|2|1|3,9,11,17,23,27|
+
+All chosen powers of 3 occur only at a nonzero target mod 3; all chosen prime gaps occur where (2t+q\not\equiv0\bmod3). Therefore the earlier no-stray-contact proof applies verbatim. A shared target keeps any one of the proposed passing gaps. For CRT at (b), do not assume one forbidden root per prime: at prime 5, (10v+24+q) is constant and can forbid all residues. The replay retains the full forbidden residue set, covering this special case.
+
+The exact bottom densities in the three rows are approximately 0.8041727089, 0.8811814197, 0.9391703125. Their average is 0.8748414803, with the middle density unchanged. Consequently the new height bound is **(5.554+o(1))r²**, since the coefficient is about 5.5536781434. These are fixed finite CRT menus, and the (O(1)) count error is uniform in (M).
+
+The first replay is the construction with the new bottom menus. The second computes their joint density by inclusion-exclusion independently at both targets.
+
+```js
+
+const Q=[3,9,11,17,23,27,29,41,81];
+const prime=p=>{for(let j=2;j*j<=p;j++)if(p%j===0)return false;return p>=2};
+const P=[];for(let p=5;p<7*Math.max(...Q);p+=2)if(prime(p))P.push(p);
+const G=(q,t)=>P.every(p=>p>=7*q||p===q||(2*t+q)%p!==0);
+function bank(M){
+ const T=new Map(),low=[];
+ const QA=[3,9,11,17,23,27], QB=[[11,17,23,29],[3,9,27,81],[3,9,11,17,23,27]];
+ for(let v=3;3*v+4<=M;v+=2)if(5*v>=M){
+   const t=3*v+4,q=Q.find(q=>G(q,t));if(q){low.push(v);T.set(t,q);}
+ }
+ for(let v=3;5*v<M;v+=2)if(7*v>=M&&5*v+12<=M){
+    const a=3*v+4,b=5*v+12;
+    const x=QA.find(q=>G(q,a)),y=QB[v%3].find(q=>G(q,b));
+    if(x&&y){low.push(v);T.set(a,x);T.set(b,y);}
+ }
+ const U=[[2,-1]];
+ for(const t of [...low,...Array.from({length:(M+1)>>1},(_,i)=>2*i+1).filter(t=>t>=3&&3*t+4>M)]){
+   const q=T.get(t)??1,i=U.length;U.push([t*t-2,0],[q*(2*t+q)+2,i]);
+ }
+ return U;
+}
+for(const M of [...Array.from({length:180},(_,i)=>i+1),501,1001,2001]){
+ const V=bank(M);if(new Set(V.map(([x])=>x)).size!==V.length)throw Error("repeated "+M);
+ for(let i=0;i<V.length;i++)for(let j=0;j<i;j++){
+   const s=V[i][0]+V[j][0];if(Number.isInteger(Math.sqrt(s))!==(V[i][1]===j))throw Error([M,i,j,V[i],V[j]]);
+ }
+}
+
+```
+
+```js
+
+const prime=p=>{for(let j=2;j*j<=p;j++)if(p%j===0)return false;return p>=2};
+function both(QA,QB){
+ const P=[];for(let p=5;p<7*Math.max(...QA,...QB);p+=2)if(prime(p))P.push(p);
+ const FA=QA.map(q=>P.map(p=>p<7*q&&p!==q?Array.from({length:p},(_,v)=>v).filter(v=>(6*v+8+q)%p===0):[]));
+ const FB=QB.map(q=>P.map(p=>p<7*q&&p!==q?Array.from({length:p},(_,v)=>v).filter(v=>(10*v+24+q)%p===0):[]));
+ function mix(F){
+  let U=[];for(let m=1;m<(1<<F.length);m++){
+   let i=0,A=[];for(let j=0;j<F.length;j++)if((m>>j)&1){i++;A.push(F[j]);}
+   U.push([i%2?1n:-1n,P.map((_,z)=>[...new Set(A.flatMap(g=>g[z]))])]);
+  }return U;
+ }
+ let z=0n,D=P.reduce((a,p)=>a*BigInt(p),1n);
+ for(const [s,A] of mix(FA))for(const [t,B] of mix(FB)){
+  let a=1n;for(let i=0;i<P.length;i++)a*=BigInt(P[i]-new Set([...A[i],...B[i]]).size);z+=s*t*a;
+ }
+ return [z,D];
+}
+const QA=[3,9,11,17,23,27], QB=[[11,17,23,29],[3,9,27,81],[3,9,11,17,23,27]];
+const r=QB.map(B=>both(QA,B));
+let S=[0n,1n];for(const [n,d] of r)S=[S[0]*d+n*S[1],S[1]*d];
+S[1]*=3n;
+if(S[0]*1000000000n<=874841480n*S[1])throw Error('bottom density');
+const rate=35000000000n+7n*990104540n+3n*874841480n;
+if(1000n*105000000000n**2n>=5554n*rate**2n)throw Error('coefficient');
+console.log({r:r.map(([a,b])=>Number(a)/Number(b)),total:Number(S[0]*1000000000000n/S[1])/1e12,coefficient:1/(1/3+0.9901045402988676/15+(Number(S[0]*1000000000000n/S[1])/1e12)/35)**2});
+
+```
