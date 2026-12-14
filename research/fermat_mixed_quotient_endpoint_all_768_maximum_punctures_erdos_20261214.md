@@ -6,6 +6,10 @@ Crucially, every one of those pairs intersects on **each parity component of lag
 
 There is one exceptional orbit for the adjacent rectangles. Representative `873,95041` requires 44,45,44,45 on adjacent CRT residues cyclically, instead of 45 throughout, up to simultaneous rotation of residues. The 210-slot construction has at least 73 on adjacent rectangles and works for all twelve types. Below that upper bound it is not known whether the exceptional type actually improves the optimum.
 
+## Transfer of the new 169–209 bracket
+
+The [169 lower certificate and 209-slot witness](https://github.com/eliottcassidy2000/math/blob/1de0f0167127095efe954efbe51abddb7e251c1f/research/fermat_mixed_ceiling_small_bank_169_to_209_20261214.md) were stated for the chosen deletion pair 257,95373, but both transfer to **every** maximum-size large puncture. The lower certificate assigns weights only to opposite-residue pairs, which have the same required 81 throughout the census. The upper witness satisfies 45 on every adjacent rectangle and 81 on every opposite one, hence satisfies also the exceptional alternating adjacent profile. Thus the universal bracket is **169–209**; the 162–210 provenance below is retained as the earlier bound.
+
 ## Why the cross-lag obstruction matters
 
 For raw slot k write (M_h(k)) for the starting phases j whose replies differ between j and j+h. Along the lag-14 cycles, the lag-28 mask is the XOR of two consecutive lag-14 cuts. If two slots are disjoint at lag 14, color each lag-14 edge blank, A or B. They are disjoint at lag 28 as well exactly when A and B are never adjacent in those cyclic words. The census gives a stronger failure: a lag-28-disjoint pair necessarily shares a lag-14 edge in each of the two parity cycles.
