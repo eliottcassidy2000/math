@@ -25,3 +25,32 @@ Choose one odd prime p not dividing A, with p=O(log(2+μ_patch)). Such a p exist
 Cut the top gap word at each marked column so every inherited patch has pure comparison signs through depth two. For indexing, a change between adjacent products at i and i+1 uses the three signs at i,i+1,i+2, so a cut between top indices i and i+1 removes that change from any single inherited patch. The same cut works for a second-row change at that index. There are at most K+1 patches. Those with mean exceeding 2μ account for fewer than half the L gap positions by the total mass bound. Every remaining patch has length O(μ log(2+μ)), yielding the theorem. On the prime-rank band μ=O(log N) by the prime number theorem and L is of order N^v.
 
 This establishes that genuine curvature is already abundant in two rows of the actual tape. It does not propagate those defects to a prescribed wall apex or show that their effects survive signed cancellation.
+
+## Tie-optimized prime replay
+
+A 16-state dynamic program retains the last two signs of each row. A phase defect at index i is exactly a mismatch between signs i and i−2. This verifies minima 64, 682, and 7,197 on the first 100, 1,000, and 10,000 odd-prime half-gaps, respectively. These are finite checks, not asserted asymptotic densities.
+
+```js
+function minimum(g){
+ const y=g.slice(1).map((v,i)=>Math.abs(v-g[i]));
+ const a=g.slice(1).map((v,i)=>Math.sign(v-g[i]));
+ const b=y.slice(1).map((v,i)=>Math.sign(v-y[i]));
+ let old=Array(16).fill(Infinity);old[0]=0;
+ for(let i=0;i<a.length;i++){
+  const z=Array(16).fill(Infinity);
+  for(let st=0;st<16;st++)if(Number.isFinite(old[st]))for(let u=0;u<2;u++)for(let v=0;v<2;v++){
+    if(a[i]&&2*u-1!==a[i])continue;if(i<b.length&&b[i]&&2*v-1!==b[i])continue;
+    const pay=i>=2&&((u!==((st>>2)&1))||(i<b.length&&v!==((st>>3)&1)));
+    const dest=((st&3)<<2)|u|(v<<1);
+    z[dest]=Math.min(z[dest],old[st]+Number(pay));
+  }
+  old=z;
+ }return Math.min(...old);
+}
+const top=300000,S=new Uint8Array(top+1);for(let i=2;i*i<=top;i++)if(!S[i])for(let j=i*i;j<=top;j+=i)S[j]=1;
+const ps=[];for(let i=3;i<=top;i+=2)if(!S[i])ps.push(i);
+const out=[100,1000,10000].map(n=>{const g=ps.slice(1,n+1).map((x,i)=>(x-ps[i])/2);return [n,minimum(g)]});
+
+if(out.join("|")!=="100,64|1000,682|10000,7197")throw Error("counts");
+console.log(out);
+```
