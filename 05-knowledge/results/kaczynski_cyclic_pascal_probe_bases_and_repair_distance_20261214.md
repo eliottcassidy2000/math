@@ -37,3 +37,12 @@ If 128|N, let w_(u,0),w_(u,1) be the two physical read counts above u mod 64. Th
                 min_(r mod 4) Σ_(u≡r) min(w_(u,0),w_(u,1)) ).
 
 For t≥1 adversarial read erasures, the exact required number is **64(t+1)** whenever t+1≤2(N/128), and otherwise it is impossible. Indeed every group needs t+1 reads by the first term; take exactly that many per group, balanced across the two sheets. There are N/128 physical coordinates per sheet, and the second term is then 16 floor((t+1)/2)≥t+1. For t=0 the minimum is instead 68 by the noiseless recursion. If 128 does not divide N, the code is just e-periodic and the exact condition is t+1 physical reads in each of its e residue classes. This exact budget reveals the distinction between one opposite-sheet mark for a noiseless bit and a safety margin at every base address when even one probe may disappear.
+
+In the robust case there is also an exact labelled-bank count. Put m=N/128, r=t+1≥2 and
+```
+P_(m,r)(z) = Σ_(max(0,r−m)≤j≤min(m,r))
+                binom(m,j) binom(m,r−j) z^min(j,r−j).
+```
+Each base group in a minimum bank has exactly r physical probes. Its split is counted by P; its contribution toward the relative-sheet distance is min(j,r−j). There are 16 groups in each phase and four independent phases. Hence the number of minimum robust banks is (Σ_(s≥r)[z^s] P_(m,r)(z)^16)^4. For one erasure and m=1 this is 1 (read the entire period). For m>1 it distinguishes the many ways of filling the same base address with repeated physical coordinates from the choices that actually protect its phase increment.
+
+The weighted min-distance recursion was also checked directly against all nonzero words in 22 small binary, ternary and quinary cases with nonuniform probe multiplicities.
