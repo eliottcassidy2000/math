@@ -88,3 +88,14 @@ for P,Q,Ufac in [
     N=P*X
     assert sum(d<N and (d+N)%263==0 for d in D)==3
 ```
+
+## The maximal total prime multiplicity is ten on actual hard inputs
+
+Counting multiplicity rather than divisors, the same scan gives exactly one formal exponent pattern with sum E_i>10: (15), with log 38. It cannot occur on the hard progression. Indeed, P=3144U−263≡1 mod840 implies U≡26 mod35, and in particular U≡5 mod7. But a fifteenth power in the nonzero residues mod7 is a cube and therefore ±1. Thus the maximum total multiplicity is 10, attained by the certified shape (9,1). No unproved primality conjecture is needed.
+
+Replay addendum:
+
+```python
+assert {E:A for E,(t,A) in rows.items() if sum(E)>10 and A}=={(15,):[(38,)]}
+assert {pow(q,15,7) for q in range(1,7)} == {1,6}
+```
