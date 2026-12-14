@@ -34,6 +34,12 @@ Use the interpolation without reflection with a virtual first left deletion. Onl
 
 Let $P$ count positive payments. Delete all windows meeting such steps. At most $(D+2)P$ disappear. On an unpaid window the active height $h$ stays constant. For $h>0$ the entire top row consists of multiples of $h$ by [the gcd cut](GILBREATH-ROUTE-GCD.md). For even $h$, including zero, its binary row vanishes by triangular inversion. For odd $h$ the direction word alone recovers the binary row. Start at 1 and extend by the unique bit keeping each new apex odd. Thus if $(D+2)P<L_D$ the odd unpaid windows span the whole space, since otherwise a nonzero mask would kill them all. At $D=64$ there are at least $8159-6600=1559$ detections of **each** nonzero mask after 100 payments. This gives a binary linear code of dimension 65 and distance at least 1559 on the surviving positions. Different masks can detect the same positions.
 
+**Late version.** The same proof after discarding all $m\le d$ gives minimum distance at least
+$$
+ \left\lceil (B-D-\lfloor d/B\rfloor)/2\right\rceil-1.
+$$
+All discarded terms share the vertical span in [the wall calculation, equation (4)](GILBREATH-WALL-RESCUE.md). Its dimension after differencing is at most $\lfloor d/B\rfloor$, also when just the first $B-D$ columns are retained. At $D=64$ one can discard the first **50,331,648** steps. The distance is still at least 6623, greater than $66\cdot100$. Thus even if all the early arithmetic estimates were exhausted on shallow cuts, the 65 independent unpaid words would still have to appear later.
+
 ## The exact polynomial of a repeated direction word
 
 **PROVED.** Suppose an unpaid path at positive height $h$ repeats a length-$k$ pattern with $a$ left additions per period, $0<a<k$. Read its top row after dividing by $h$ and reducing modulo two. On every valid consecutive $k+1$ cells this row $u$ satisfies
