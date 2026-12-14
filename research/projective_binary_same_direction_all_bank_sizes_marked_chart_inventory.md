@@ -1,0 +1,25 @@
+# The same-direction affine bank has exactly one rationally populated chart
+
+Extend [Riemann's two-cycle stabilizer and chart inventory](https://github.com/eliottcassidy2000/math/blob/28c93f377f5651a3eef251680838b4a416239335/research/pgl2_binary_two_cycle_full_stabilizer_and_chart_fixed_mark_inventory_20261214.md) to an arbitrary number m≥2 of cycles sharing the same direction, **retaining infinity as a named point** whether or not it belongs to the bank. The affine stabilizer is always purely translational, and in every containing extension exactly one rational chart class has any rational finite bank members. That class has exactly 2m such members.
+
+Let K=F_(q²), q=2^f, Tr(x)=x+x^q, and τ(x)=x^q+a with Tr(a)=1. Choose a finite bank point x, set u=x+τ(x), and put W=span_F2(1,u). A same-direction bank is a union of m cosets of W; their representatives have the same trace modulo F2. After subtracting x the whole bank lies in S=Tr^(-1)(F2) and contains W. On the quotient S/W ≅ F_q/F2 let R be its finite subset of occupied cosets, and write T for the inverse image in S of the additive period group of R. Then T is exactly the bank's translation stabilizer.
+
+## The slope cannot survive a bank spanning two planes
+
+Let U be the F2-linear span of all differences between bank points. It contains W, lies in S, and has dimension ≥3 because m≥2. A slope c of an affine bank symmetry satisfies cU=U, so U is a vector space over L=F2(c); because 1∈U, L⊂U. If L⊂F_q then Tr(cu)=c, which must be 0 or 1: hence c=1.
+
+If L is not a subfield of F_q, quadratic Frobenius acts on L as a nontrivial involution. Its trace onto the fixed subfield L₀ is surjective, while Tr(U)⊂F2, forcing L₀=F2 and L=F4. In this case Tr(c)=1 for c∉F2. For any w∈U∩F_q, Tr(cw)=w forces w∈F2. Since Tr(U) has dimension one, U then has dimension at most two, contradicting m≥2. This avoids any census and separates the role of the affine mark from Riemann's unmarked non-affine exclusion at m=2.
+
+## Chart inventory
+
+Every lift in the fixed Frobenius coset is t_b τ with b∈T. Its square translates by 1+Tr(b), so precisely half the lifts have order two and half order four (T contains u with trace one). Conjugation by a bank translation t_c replaces b by b+Tr(c); thus the lifts fall into pairs b,b+1. In the containing field F_(q^(2j)), the chart realizes a lift iff that lift's norm order 1 or 2 divides j. Indeed an affine chart x↦λx+d conjugates the lift to pure q-power Frobenius exactly when λ∈F_q* and d^q−d=λ(a+b); this equation is solvable precisely when the absolute relative trace to F_q of its right side is zero, i.e. j(1+Tr(b))=0. Quotienting by rational affine changes of target coordinates gives one chart class per stabilizer-conjugacy class of eligible lifts.
+
+The classes thus number |T|/4 for odd j and |T|/2 for even j. Before rational quotient they give q(q−1)/2 or q(q−1) distinct normalized banks with the infinity mark, respectively: for each eligible lift the conjugating chart equation has q(q−1) solutions, and each resulting bank receives |T| such solutions over all eligible lifts. A finite point x+w is fixed by t_b τ iff b=u+Tr(w). The only populated pair of lifts is b=u,u+1, which is always eligible and contributes exactly two fixed points per W-coset. Every other rational chart class has no finite rational bank point. If infinity is included, add one to all these rational-member counts.
+
+Example: choose any three distinct cosets of W in one trace-direction slice (q≥8). A three-element set in the binary quotient has no nontrivial additive period, so T=W. In the original extension the unique chart class has six rational finite members. Over an even-degree containing extension there are two chart classes, with finite inventories six and zero. For four cosets the quotient period can be trivial or of order four; this changes the number of available charts but never the unique populated class.
+
+## Archive transfers
+
+- [Root perspective](https://github.com/eliottcassidy2000/abstract-structures/blob/1fc4d8ad6c20d13846545f0b8656e04476d12cb8/concepts/rooted-cycle-observations/README.md) separates a named anchor from an unmarked orbit. Infinity is part of the input here; dropping it would wrongly turn an affine result into a projective one.
+- [Integral permutation aliases](https://github.com/eliottcassidy2000/math/commit/4ebc3fda818ebfdfdf8fbcc23b2f7eb3773a9878) distinguish a common fixed count from a jointly named comparison. Here retaining the pair of lifts decides whether rational marks exist even though every eligible chart descends.
+- [Unique local four-fiber gluing](https://github.com/eliottcassidy2000/math/blob/84af02d2e2203869ff63af7b7c0d56990b944d8e/research/erdos600_four_fiber_unique_two_page_mask_36_20261214.md) shows that a marked common interface can force global compatibility of independently counted local objects. Here the common direction fixes the subgroup W and identifies the unique two lifts that can populate any finite coset.
