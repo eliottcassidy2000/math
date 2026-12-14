@@ -91,3 +91,7 @@ Thus, under the same conditions at 24 and 5, but with a nonsquare center modulo 
 | Zero | 6/19 | 147/190 | 10 |
 
 For the new attainments replace the 11-palette by the six roots of \(5,16,17\) modulo 19. For the nonsquare-7 and zero-7 types this gives 50 and 42 roots, respectively, modulo \(7\cdot19=133\). A direct check of all \(3\cdot50^2+42^2=9264\) ordered residue pairs verifies these two constructions.
+
+## Upgrade to all eventually periodic integer banks
+
+The [endpoint local–global theorem at centers 7 mod 8](https://github.com/eliottcassidy2000/math/blob/df686299447d5eb0c3650f4b6b1162cb064a1b1f/research/square_sum_periodic_palettes_integer_lifting_20261214.md) applies to every center class in both tables. An eventually periodic independent set of physical roots has a certified finite refinement of the same density. Thus all six entries are exact also among **eventually periodic integer root banks**. In particular this includes the nonsquare-at-7 values **597/770** and **9277/11970**. The equivalence does not bound nonperiodic banks; the [isolated-port recovery theorem](https://github.com/eliottcassidy2000/math/blob/b5588740e318d61f5b618c6a2c9fdd221868c20f/research/square_sum_fixed_center_large_prime_isolated_ports_20261214.md) exhibits the gap at center 23.
