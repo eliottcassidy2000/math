@@ -19,7 +19,7 @@ For *any maximal* width-seven run of this cheapest binary-height type modulo 6, 
 ```
 for inside phase 1. The terms are obtained by solving F(4)=2 or F(5)=1; there is no other way the residues can agree. Both cases with L=4 are impossible on actual primes: for (4,2) the extended offsets (-8,0,6,12,18,30,36,42,48,52) exhaust mod 7; for (4,8) replace 52 by 64 and they exhaust mod 5. Thus if a seam cancels, the two meeting heights are both exactly 1. In particular, if both ribs are still orange at the first meeting, their seam is nonzero (not necessarily above 1).
 
-The remaining pairs (1,5) and (7,5) pass local admissibility. There are only ten offsets, so one need check 2,3,5,7; neither exhausts any of these. One may combine the admissible phases with the prescribed mod-6 class 1, and add separate new prime divisors to every unwanted intervening odd offset using CRT. This gives consecutive realizations of the two remaining pairs **conditional on Dickson**, not an unconditional assertion of a zero seam at width seven.
+The remaining pairs (1,5) and (7,5) pass local admissibility. There are only ten offsets, so one need check 2,3,5,7; neither exhausts any of these. One may combine the admissible phases with the prescribed mod-6 class 1, and add separate new prime divisors to every unwanted intervening odd offset using CRT. This gives consecutive realizations of the two remaining pairs **conditional on Dickson**, not a prime-existence proof. However the pair (1,5) is now realized unconditionally at A=4,741,304,761: the exact prime offsets in [A−2,A+58] are -2,0,6,12,18,30,36,42,48,58. The outside primes are 4,741,304,759 and 4,741,304,819, both 5 mod 6. The interior run is maximal and the first seam is exactly zero, with both meeting heights 1. This proves the cancellation restriction is sharp, without settling realization of the other pair (7,5).
 
 ## Exact small replay
 
@@ -40,3 +40,12 @@ console.log(O.map(h=>A+h));
 ```
 
 Archive draws: [rooted error-bank](https://github.com/eliottcassidy2000/math/commit/e0aed462816c25132a6679b21765f5a0ff3c69ae) distinguishes a short replay certificate from the larger search that found it; [offsets beyond a Collatz slope](https://github.com/eliottcassidy2000/math/commit/741fb5105ec7faf5c37d860494f2f44556c5080b) distinguish a polyphase pattern from its admissible translate; [ordered prime comparisons in Habiro charts](https://github.com/eliottcassidy2000/math/commit/1612d4d845f9293f51aba11befd50cae6551d0ab) motivate keeping the actual outside primes and comparison routes, not just the shared bill.
+
+For the zero seam, reuse fac above:
+```js
+const V=4741304761,S=new Set([-2,0,6,12,18,30,36,42,48,58]);
+for(let h=-2;h<=58;h+=2)if((fac(V+h)===V+h)!==S.has(h))throw Error(h);
+let z=[1,3,3,3,6,3,3,3,5];
+while(z.length>1)z=z.slice(1).map((w,j)=>Math.abs(w-z[j]));
+if(z[0]!==0)throw Error("zero seam");
+```
