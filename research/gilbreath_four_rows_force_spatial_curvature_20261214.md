@@ -23,3 +23,17 @@ No assumption that y_s is contained in {0,h}, or even that heights are bounded, 
 If the first four rows had the asserted spatial forms, one of the five bits θ_0,...,θ_4 would occur at least three times. Use the prefix ending at its third occurrence. For its length s≤4 we have k≥2. Choose fixed a,b with max(u,v/2)<a<b<v and use q=floor(N^a/16). The trim by k(q−1) does not touch [N^a,N^b] for large N. The [unconditional actual-prime affine-rank theorem](https://github.com/eliottcassidy2000/abstract-structures/blob/4f18045a987e35a758d504e2a0694c1a36db321e/abstract-concepts/gilbreath-growing-affine-rank-and-fold-cube-divided-carry.md) with width one supplies at least one odd entry of y_s there. The left side of the charge is at least q², while the right side is O(N^v log N) by the prime number theorem. This contradicts 2a>v. The proof uses the same four-row chart throughout; choosing a different gauge for each endpoint would not model the signs of the actual fold.
 
 More generally for any single prefix of subpower depth s≤N^τ with τ<a<b<v, choose q=floor(N^a/(4 max(1,s))). The same argument, when the affine-rank theorem applies on [N^a,N^b] (it does if τ<b with slack), gives k log q≤s log 2+v log N+O(log log N). Thus even a single genuinely homogeneous deep chart can only resonate at a fraction of order 1/log N above logarithmic depth. Using every prefix is what gives the fixed four-row unconditional obstruction. Separating a power band into any fixed number of disjoint narrower power subbands also forces the number of curvature-defect addresses in the first four rows to tend to infinity. Neither conclusion is a lower bound on how those defects hit one chosen origin.
+
+The following replay checks the phase/gauge identity (not the analytic prime input).
+
+```js
+function step(a,s){return a.slice(1).map((v,i)=>v+s*a[i]);}
+for(let s=1;s<=12;s++)for(let mask=0;mask<1<<s;mask++){
+ const g=Array.from({length:s+10},(_,i)=>(7*i*i+3*i+1)%23);
+ let y=g.slice(),theta=0,k=0,outer=mask.toString(2).replaceAll('0','').length%2;
+ for(let t=0;t<s;t++){if(theta===outer)k++;theta^=mask>>t&1;y=step(y,-1).map((v,i)=>(i%2&&(mask>>t&1)?-v:v))}
+ let w=g.map((v,i)=>i%2&&outer?-v:v);for(let t=0;t<s;t++)w=step(w,t<k?-1:1);
+ if(y.join()!==w.join()&&y.join()!==w.map(v=>-v).join())throw Error('incorrect prefix factorization');
+}
+console.log('8,190 phase words through depth twelve checked up to global sign');
+```
