@@ -95,3 +95,10 @@ console.log(result);
 ```
 
 The result describes integral tuple compatibility after supplying three extra marked outputs. It does not make those outputs available from the unmarked Gilbreath wall, provide a global Frobenius/shtuka construction, or impose an integer-height bound.
+
+
+## Optimal homogeneous read count once the six linear marks are supplied
+
+Fix the three-tent linear algebra as a starting point. The first added reads must supply at least six independent **quadratic** values, even if arbitrary compatible quadratic functions are allowed. Indeed the ordinary-product gap in transverse degree two is Z² ⊕ Z/4 ⊕ (Z/2)³, whose quotient by 2 has dimension six. Higher-degree reads cannot change that degree. The six named first divided reads attain this minimum. Once transverse degree two is full, ordinary products already fill degree three. After all possible ordinary products of lower degrees, the transverse degree-four gap is (Z/4)², so at least two independent quartic values are still needed even if those values need not come from divided reads. The second divided reads of the two opposite-sign tents supply them. This agrees with [Fermat's quartic replay](https://github.com/eliottcassidy2000/math/blob/2c3a215ed15d5d38321d4b4bee086d66715d93b0/research/fermat_physical_gilbreath_octagon_all_degree_integral_repair_20261214.md), and strengthens a fixed-palette omission check: the bound is on arbitrary added homogeneous values at the named degree. Supplying separate homogeneous components in one nonhomogeneous object does not count as just one value here. By a common-variable reduction, no fewer full-coordinate homogeneous oracle values could suffice either.
+
+Replay variation: choose tent quadrant indices [0,1,3] in the above script to retain the positive-positive tent and the two opposite-sign tents. Insert all first reads only at degree 2. At degree 4 append `cols[1][i].map(z=>del(del(z,2),2))` for i=6,7 individually and together. Starting with neither second read leaves the factors (4,4); either alone leaves (4); both leave no nonunit factors. The ranks are 34 in all four cases.
