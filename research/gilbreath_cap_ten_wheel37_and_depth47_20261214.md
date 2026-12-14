@@ -35,3 +35,17 @@ for (const [n,count] of [[49,252612],[48,363096]]) {
 }
 ```
 The start ≤41 cases all lie in the initial 29-prime run. Once all cells at depth 46 are binary, later differences are binary. At depth 47 one may also verify this via the two endpoints of the row-31 ancestry line: dividing its even heights by two gives a binary row; 16 iterations of absolute differences then read the XOR of just the endpoints by the Pascal identity at a power of two. This is a bounded-window result and does not prove anything about the left wall of the unrestricted Gilbreath array.
+
+## Sharpness at depth 45: exactly two admissible words up to reversal
+
+The next scan, with 47 sites, visits **559,632 presentations** and finds exactly four oriented hot words, in two reversal pairs. Below are representatives, written as half-gaps rather than normalized gaps. Both span 292 physically, and both have height two at depth 45.
+```
+5 1 2 3 4 3 2 1 5 1 5 4 5 1 5 1 5 4 5 1 5 4 5 4 5 4 3 3 2 4 3 5 3 3 4 3 2 1 2 3 1 5 1 2 1 5
+5 1 2 3 4 3 2 1 5 1 5 4 5 1 5 1 5 4 5 1 5 4 5 4 5 4 3 3 2 4 5 3 3 3 4 3 2 1 2 3 1 5 1 2 1 5
+```
+Re-run the linked pairScan with sieve(47).cs and n=47. Assert 559632 presentations and four distinct hot words, then compare the returned four words with the above two and their reversals. The actual absolute-difference operation (subtract one from each half-gap before starting) verifies their apex independently. To check full admissibility, form all 47 cumulative half-offsets and test the odd primes through 47; the numbers of **omitted** classes at (3,5,7,11,13,17,19,23,29,31,37,41,43,47) are
+```
+1 1 1 1 1 1 1 1 2 2 5 11 8 14
+1 1 1 1 1 1 1 1 2 3 4 10 8 13
+```
+All subsequent primes are automatic. Therefore depth 46 is the exact universal binary cutoff in the **admissible-window model**. Dickson's conjecture, with separate CRT guards for each skipped interior position, would also make it the exact cutoff for actual prime windows; we have not exhibited actual occurrences of either depth-45 word. This is not a claim about unrestricted Gilbreath.
