@@ -1,6 +1,6 @@
 # A prime can pass every marked residue check and still overshoot the Gilbreath wall
 
-**PROVED necessary condition; FINITE-EXACT certificate through one million half-gaps.** Consecutiveness is not interchangeable with primality of the listed points. Two tests sharpen that separation: changing one endpoint can leave the complete signed-fold and residue data unchanged, and omitting just one actual prime realizes the first unresolved low-origin profile.
+**PROVED necessary condition; FINITE-EXACT certificate through ten million half-gaps.** Consecutiveness is not interchangeable with primality of the listed points. Two tests sharpen that separation: changing one endpoint can leave the complete signed-fold and residue data unchanged, and omitting just one actual prime realizes the first unresolved low-origin profile.
 
 ## Same marked triangle, different integer outcome
 
@@ -108,4 +108,43 @@ function certificate(N,limit){
 const got=certificate(1000000,16000000);
 if(got.lastPrime!==15485917||got.max!==20||got.maxRange.join()!=='270898,270917'||got.survive.length)throw Error(JSON.stringify(got));
 
+```
+
+## Independent packed replay through ten million half-gaps
+
+Fermat independently derived the same residue-one condition and [checked through depth 1,048,575](https://github.com/eliottcassidy2000/math/blob/36bd981d6514f31aa8474d14da926d46b45bb17f/research/gilbreath_height_five_mod_three_bridge_linear_census_20261214.md). Extending the exact computation to **10,000,000** half-gaps, ending at prime **179,424,697**, still leaves **zero** surviving even wall depths. The longest qualifying row-one run is still **20**. The longest wall white run has **24** cells, at indices 1,451,839 to 1,451,862 inclusive. The smallest strictly positive separation between the previous odd index and the maximum row-one run is 1, attained at wall index 8 with comparison 7 versus 6. The packed sieve below and block butterflies are an alternative replay.
+
+For a *first* even failure, [Gauss](https://github.com/eliottcassidy2000/math/blob/e66742deb5df4c5bc4284faa04eada42e350e3d8/research/gilbreath_first_even_failure_forces_rightmost_mod_three_strip_20261214.md) places the bridge at the extreme right and [Hardy](https://github.com/eliottcassidy2000/math/blob/b8f0e94662422db52fbdcbabd6841bf31f95bb7d/research/hardy_gilbreath_height_five_white_run_endpoint_20261214.md) further identifies the nonmultiple immediately before its row-two block. The anywhere-run scan here does not assume a first failure. The outstanding infinite issue is the exceptional alignment of a long moving run and a much longer white blackout. No asymptotic exclusion or check of higher origin heights is claimed.
+
+```js
+function scan(N,cap){
+  const sieve=new Uint8Array((cap>>>4)+1);
+  const marked=x=>sieve[x>>>4]>>((x>>>1)&7)&1;
+  for(let p=3;p*p<=cap;p+=2)if(!marked(p))
+    for(let x=p*p;x<=cap;x+=2*p)sieve[x>>>4]|=1<<((x>>>1)&7);
+  const w=new Uint8Array(N),L=new Uint16Array(N);
+  let pos=0,p0=3,h0=-1,run=0,max=0,maxRange=[],lastPrime=0;
+  for(let p=5;p<=cap&&pos<N;p+=2)if(!marked(p)){
+    const h=(p-p0)/2;
+    if(pos>0){
+      run=Math.abs(h-h0)%3===1?run+1:0;
+      if(run>max){max=run;maxRange=[pos-run,pos-1];}
+      L[pos]=max;
+    }
+    w[pos++]=h&1;p0=p;h0=h;lastPrime=p;
+  }
+  if(pos!==N)throw Error('cap');
+  for(let b=1;b<N;b*=2)for(let i=0;i<N;i+=2*b)
+    for(let j=i+b;j<Math.min(N,i+2*b);j++)w[j]^=w[j-b];
+  let last=-1,white=0,whiteRange=[],survive=0,closest=[];
+  for(let n=0;n<N;n++){
+    if(w[n]){last=n;continue;}
+    if(n-last>white){white=n-last;whiteRange=[last+1,n];}
+    if(n>=3&&last<=L[n])survive++;
+    if(n>=3&&(!closest.length||last-L[n]<closest[0]))closest=[last-L[n],n,last,L[n]];
+  }
+  return {N,lastPrime,max,maxRange,white,whiteRange,survive,closest};
+}
+const ten=scan(10000000,185000000);
+if(ten.lastPrime!==179424697||ten.max!==20||ten.maxRange.join()!=='270898,270917'||ten.white!==24||ten.whiteRange.join()!=='1451839,1451862'||ten.survive||ten.closest.join()!=='1,8,7,6')throw Error(JSON.stringify(ten));
 ```
