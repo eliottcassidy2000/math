@@ -35,4 +35,12 @@ Choose distinct right primes q_j in a reciprocal-summable subsequence of one pro
 ```
 strictly between zero and 1/2. The exact argument also works with arbitrary independently assigned residues, including choices not coming from a fixed integer or rational anchor.
 
+## 4. Every fixed witness threshold, locally in residue charts
+
+Under the native one-rule-per-modulus convention, the theorem also holds for the predicate “at least k distinct physical rules are active and hit,” for each fixed positive integer k, even after intersecting with any fixed periodic chart. Its density is the Haar mass of the corresponding unactivated predicate in that chart.
+
+In a retained row with s_q finite, let a_min be the smallest used p-exponent for each p. The reciprocal sum of *all* original p-powers for that p is <=p^(−a_min)/(1−1/p)<=2r_(p,q), since one of the minimal-exponent cylinders is included. Therefore literal physical rules may be truncated with an arbitrarily small timed tail, not just their maximal supports. In a retained row with s_q infinite, remove any finite set of left primes and consider the chance of losing all future p-cylinder hits. It is zero by the product formula. Thus almost every point of R_q has infinitely many distinct left witnesses, and finite actual rules already certify any fixed multiplicity threshold on all but arbitrarily small Haar mass of R_q. A finite union of retained rows can be bracketed by finite periodic objects at every threshold: for a saturated row use k witnesses from a finite panel for the lower bracket and count the whole R_q as k witnesses for the upper bracket. Truncating each summable row handles the other case. Restricting each bracket to a fixed periodic chart preserves its density and does not increase the global error.
+
+If the full row mass sum is finite, the previous timed upper tail estimate applies to any threshold discrepancy. If the bounded-incidence mass sum diverges, remove any finite number of rows and reapply Hölder. Almost every profinite point then has infinitely many distinct rows hit; finite genuine rules approximate this at each fixed threshold. The same finite periodic lower brackets work after restricting to any chart. Thus no independence of arithmetic integer samples is needed.
+
 **Scope.** No claim for unrestricted prime incidence with a divergent unweighted row mass sum but no saturating fractional packing. This is a restricted result for [Erdős problem 25](https://www.erdosproblems.com/25), not an answer to it.
