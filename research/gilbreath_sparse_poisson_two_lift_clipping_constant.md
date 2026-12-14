@@ -28,3 +28,24 @@ On [0,H], zero or one point incurs no clipping. The chance of exactly two points
  = 2−π²/6.
 ```
 Half this value gives 1−π²/12. Restore the central-hit event and its probability to obtain the formula. This distinguishes a single large lift, small exterior mass, and the first genuine collision of two subunit lifts.
+
+## The first geometric correction to this pair constant
+
+The parallel [two-lift calculation](https://github.com/eliottcassidy2000/math/commit/721b5a705836f66b2381251310300ef13a7c6f04) agrees at leading order. The Gaussian curvature of the exterior weights gives a further term:
+```
+E[(T−1)_+]
+ = η² [ 1−π²/12 − (3−ζ(2)−ζ(3))/r² + o(r^(−2)) ].
+```
+Take the earlier cutoff H=5 log r. The clipping error from points beyond H is O(η²e^(−H)), and the three-or-more term is O((ηH)^3), since it is bounded by the expected point count restricted to counts at least three. The error from replacing exp(−ηH) by one in the pair term is also negligible at order η²/r². Thus the loss is η²/2 times the exact pair integral with weights w_r, up to o(η²/r²).
+
+Put ε=1/r². Since w_r(y)=e^(−y) exp(−ε y²/2), the pair integrand has derivative at ε=0, except on a null boundary, equal to
+```
+−(u² e^(−u)+v² e^(−v))/2 · 1{e^(−u)+e^(−v)>1}.
+```
+This same nonnegative magnitude dominates the difference quotient by the Lipschitz property of the positive part and monotonicity of the weights. It is integrable: the section length for fixed u is −log(1−e^(−u)). The derivative of the integral is therefore
+```
+∫_0^∞ u² e^(−u) log(1−e^(−u)) du
+ = −2 Σ_(k≥1) 1/[k(k+1)^3]
+ = −2(3−ζ(2)−ζ(3)).
+```
+Multiplication by η²/2 gives the correction above. It is separate from the full exterior mean t: ζ(3) enters through curvature of **clipping**, not through the mass of an individual surviving lift.
