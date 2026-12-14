@@ -25,3 +25,13 @@ Write D=|δ_u|≥2 and L=ceil((D−1)/(Δ−2)). If δ_u=D then N=P+D−1, so P�
 For equality choose one unmatched root u, P=ceil((g−1)/(Δ−2)) positive pairs and N=P+g−1 negative pairs. Each positive pair gets between 1 and Δ−1 negative children, possible since P≤N≤(Δ−1)P. Use one selected negative child to carry each next positive pair along a chain; the other negative pairs terminate. Start the first positive pair at u. For each matched pair a−b, join its parent to a and join its children from b. This constructs one tree of maximum degree at most Δ. The displayed matching leaves only u unmatched and therefore is maximum. Its sole defect is 1−P+N=g. No other roots impose constraints.
 
 For a given modulus m≥2, the minimum forest passing charge one modulo m but failing it over Z is consequently the same formula with g=m. Composite moduli require their entire multiplicity, not merely the proper-prime tests. This is a classification of the local charge guard, not an unrestricted Erdős #600 construction.
+
+## Sharp finite precision ladder
+
+For forests of order at most N and degree at most Δ≥3, test charge one modulo a collection of moduli with least common multiple L≥2. These tests certify an integral solution for *every* such forest if and only if
+$$
+ N<2L+4\left\lceil\frac{L-1}{\Delta-2}\right\rceil-1.
+$$
+If the tests fail to certify it, the minimum tree for g=L is a counterexample to the certification, not a failure of the individual tests. The subcubic cases are concrete: at 37 sites one can pass mod 7 and fail mod 49, and 289 sites are necessary and sufficient to pass mod 49 and fail mod 343. Here 289 is 17², but the mechanism is the alternating matching-pair bound, not a Fermat-prime criterion.
+
+The decoder is linear-time in the forest order (arithmetic on O(log N)-bit integers): use a leaf-greedy maximum matching, then memoize the two directed evaluations per matched pair. Their dependency graph has no directed cycle, because every dependency follows an alternating nonbacktracking walk in the forest. After evaluating the unmatched residuals take their gcd. The separator costs no search over residues.
