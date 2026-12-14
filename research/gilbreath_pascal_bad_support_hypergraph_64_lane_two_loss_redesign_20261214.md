@@ -91,3 +91,31 @@ if(A.length!==64||score(A).raw!==43||score(A).guar!==35)throw Error("final certi
 console.log({counts,hit,hist,final:score(A)});
 
 ```
+
+## Neutral exchanges bring the redesign to 63
+
+The 64-lane redesign itself has no direct safe deletion, even allowing non-meet-closed reduced sets. Instead take three neutral exchanges and then one reducing exchange. Lists below mean (add; remove...):
+
+    (121; 74), (18; 12), (256; 41), (314; 250,251).
+
+The resulting **63-lane** set is meet-closed, pays 43 un-erased, and pays at least 35 after any two losses. It needs 1,008 raw label bits (16 per lane). The no-loss upshot does not prove a global minimum; the search of neutral neighbors was deliberately limited. Its final lanes are
+
+    0,2,4,6,8,9,10,16,18,24,26,28,30,32,34,40,42,56,57,58,64,68,72,73,80,96,104,106,120,121,122,128,136,160,164,168,170,184,185,186,187,232,248,249,252,253,256,264,280,282,284,286,296,312,314,328,329,504,505,507,508,509,511.
+
+There is also an improvement under the stronger condition of retaining the original 35: apply (14; 66,70) **directly to the 68-lane parent** to produce a verified **67-lane** layout retaining all 35. It pays 45 un-erased and at least 35 under any two losses. Some of the original 35 are not retained in the 63-lane design, so these are separate upper bounds.
+
+Append this to the replay above:
+```js
+for(const mv of [[121,74],[18,12],[256,41],[314,250,251]]){
+ const [a,...del]=mv;
+ A=A.filter(u=>!del.includes(u)).concat(a).sort((x,y)=>x-y);
+ if(!A.every(x=>A.every(y=>A.includes(x&y)))||score(A).guar<35)throw Error("neutral redesign");
+}
+const fixed=Q.filter(x=>x!==66&&x!==70).concat(14).sort((a,b)=>a-b);
+const old35=[40,41,42,56,57,58,104,106,120,122,168,170,184,185,186,187,248,249,250,251,252,253,254,255,296,312,313,504,505,506,507,508,509,510,511];
+if(A.length!==63||score(A).raw!==43||score(A).guar!==35||
+   fixed.length!==67||!old35.every(x=>fixed.includes(x))||
+   !fixed.every(x=>fixed.every(y=>fixed.includes(x&y)))||score(fixed).guar!==35)
+ throw Error("63 and fixed-67 checks");
+console.log({redesigned:score(A),retaining35:score(fixed)});
+```
