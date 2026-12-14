@@ -44,6 +44,16 @@ For fixed m,H, a modulus above 2H² whose prime factors are at most 2H² has a f
 
 The order of this error is sharp. Each prime modulus ℓ in (K,mK−1] with ℓ ≡ −1 modulo m is isolated even in the graph joining rows with any common divisor above 1: a second multiple in the window would have multiplier at least m+1. Give these isolated rows residue −1 and the others residue −m. CRT and Dirichlet realize the assignment, and the prime number theorem in arithmetic progressions gives order K/log K such rows. The near-agreement theorem is distinct from the stronger pointwise count.
 
+## Partially labeled windows
+
+If at most E rows have no height-H label, the same upper bound holds with the extra term
+```
+sqrt(E*K) * (1+log K)^(3/2).
+```
+Indeed Cauchy–Schwarz bounds the uncovered-row sum of tau by the square root of E times the sum of tau² up to K. The elementary estimate tau(n)² ≤ tau_4(n) holds factor by factor, since (e+1)² ≤ binomial(e+3,3). Counting the first three factors of an ordered factorization gives the sum of tau_4 at most K(1+log K)³. Thus E=o(K/log³ K) is sufficient to keep the same slope, alongside the height condition. No such label coverage is assumed for arbitrary primes.
+
+Exact checks: the single-ray partition was checked for every Q≤160 and Y≤1024 (163840 pairs), and the displayed example was checked by integer cross-multiplication. These checks are supplementary; neither is used in the proof.
+
 ## Archive transfers and next gap
 
 - [March divisor/totient telescopes](https://github.com/eliottcassidy2000/math/blob/8e1cf562ee7dc022c6e058da3f32d7ce0aeb2d06/05-knowledge/results/new_telescopes_s90cq.out): separate prime-power local behavior from an aggregate sum. Their numerical prime-run patterns do not bound Type II multiplicity.
