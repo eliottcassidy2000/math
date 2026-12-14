@@ -27,3 +27,16 @@ In the order of the four triples as displayed in the statement, the following no
 The first is even an actual prime subsequence: 3,5,7,11,13,23. With 2 included, its final left entry is 3. It skips 17 and 19 and is therefore **not** a counterexample to Gilbreath. Rather it isolates the arithmetic that a larger palette must use: generic congruence admissibility, or primality of the selected sites by itself, cannot replace consecutiveness.
 
 The [small deterministic replay](replay_hardy_gilbreath_mod3_gap_ten_four_motifs_20261214.js) exhausts the admissible two- and three-gap windows, and confirms each displayed word is a shortest first failure when only its named orientation may occur.
+
+## Which of these contacts do the actual primes use?
+
+All four occur among **consecutive** primes, so forbidding them globally is not an arithmetic route to the conjecture. Sieve and scan to 10⁶ gives:
+
+| Normalized motif | First consecutive-prime occurrence | Count, last prime ≤10⁶ |
+|---|---|---:|
+| 215 | 277, 281, 283, 293 | 232 |
+| 451 | 401, 409, 419, 421 | 230 |
+| 154 | 1151, 1153, 1163, 1171 | 254 |
+| 512 | 181, 191, 193, 197 | 244 |
+
+All four entire prime prefixes still have leading ones (direct replay). The necessary next step is to distinguish an interior high motif from one whose influence survives to the edge. The four motifs form one exact two-mark square: reversal swaps whether the 4 is on the left or right of the first-difference pair; complementing the normalized gap alphabet by x↦6−x reverses the increasing/decreasing mark of that swing. Both transformations preserve the difference value and preserve the condition that successive prime residues may avoid zero mod 3 (with initial residue transformed appropriately). The two marks are geometrical; the actual prime sequence is not asserted symmetric.
