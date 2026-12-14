@@ -96,6 +96,29 @@ Here $b_j=g_j\bmod2$. The knight changes checkerboard color, so the edge reads a
 
 Finally if $P$ is dyadic then $z=(1+S)^{P-1}b$ and the parity of eight adjacent chart bits is $(1+S)^7 z=(1+S)^{P+6}b$. Thus **the invertible boards occur exactly at odd cells of row $P+6$**. Case 3 gives both colors even for arbitrary rows within its range. An odd height need not be one, and the [folded integer endpoint obstruction](../../../research/gilbreath_fair_eight_copy_control_and_folded_endpoint_moments_20261214.md) remains.
 
+## The shortest possible block of starts occurs arbitrarily late
+
+**PROVED.** The growing-depth theorem above has a sharper counterpart on shallow rows. On every sufficiently large interval $[X,X+X^\theta]$, $7/12<\theta<1$, there are **65 consecutive starting ranks** already giving affine dimension 64 for the board of spacing ratio eight at any fixed depth $t$ and $d=1$. This is the minimum possible number of boards. The threshold depends on $t,\theta$. In contrast the earlier arbitrary-depth estimate gives no such cutoff on the number of starts.
+
+Use the [monochromatic cluster construction](../../../research/hardy_gilbreath_fixed_depth_transitions_from_monochromatic_prime_clusters_20261214.md) from [Maynard, Theorem 3.4](https://arxiv.org/pdf/1405.2593#page=3), and the [triangular marker argument for affine rank](../../../research/heraclitus_gilbreath_collar_local_affine_rank_20261214.md). For any fixed $L$ obtain $L+1$ primes of one class modulo four in the first third, a prime of the other class in the middle third and enough later primes in the last third. All primes in the first run are consecutive. At the first class change after the run there is a rank $j$ with
+$$
+ b_{j-L}=\cdots=b_{j-1}=0,\qquad b_j=1 .
+$$
+Any nonzero binary polynomial $F$ of degree $f$ on $b$ has its corresponding first one at $j-f$ following the zero stretch. For every $f+md\le L$, take the $m+1$ starts
+$$
+ j-f-md,\ j-f-(m-1)d,\ \ldots,\ j-f
+$$
+on the filtered word $Fb$. Their stride-$d$ length-$m$ vectors begin with zero and then have their first one successively in the last through the first coordinate. They affinely span, regardless of the remaining bits. Take $F=(1+S)^t$, $m=64$, and apply the invertible Pascal board map. This also applies to lag charts with $F=1+S+\cdots+S^{P-1}$. The unit stride matters to the conclusion about *consecutive* starts.
+
+**One endpoint for many shifts.** The same $j$ satisfies $b_j\ne b_{j-P}$ for every $1\le P\le L$ simultaneously. More generally the single marker above certifies all filters and spacings with $f+md\le L$. This works on growing scales with many disjoint certificates in $[X/2,4X]$. For each fixed sufficiently small $\epsilon>0$ the following counts hold for all sufficiently large $X$ with a small enough absolute $c>0$.
+
+| allowed $L$ | at least this many disjoint marker neighborhoods |
+|---|---:|
+| $\lfloor c\log\log X\rfloor$ | $X^{5/12-\epsilon}$ |
+| $\lfloor c\log\log\log X\rfloor$ | $X^{14/15-\epsilon}$ |
+
+For the first line use the [many starts and nearby opposite color](../../../research/gilbreath_actual_shallow_rows_bicolor_lower_bound_from_prime_clusters.md) with a run long enough for $L$ zero gaps. Map each of $X^{1-o(1)}$ starts to the **first** change after its run. Each change is charged by $O(X^{7/12+\epsilon/3})$ starts by the short-interval estimate there. For the second line use the [long maximal runs with distinct exits](../../../research/gilbreath_modular_run_boundaries_almost_all_short_intervals_20261214.md) at modulus two with $\epsilon/2$. In both cases greedily separate the resulting ranks by $2L+2$, costing only $O(L+1)$ in the count. This leaves the full input neighborhoods from rank $j-L$ through $j+L+1$ disjoint. All those later endpoints fit by prime counting. These short lags give polynomial counts. The logarithmic theorem handles shifts as large as $N^{1-\delta}$, where a monochromatic marker of the required length is unavailable.
+
 ## Finite scale
 
 **FINITE-EXACT.** Using odd primes through 100,000, the first attaining prefix lengths for affine dimension 64 are below. A start moves by one prime rank. The vertical stride is $8d$. Each entry also gives affine dimension 39 for the line scan by that time.
@@ -108,4 +131,3 @@ Finally if $P$ is dyadic then $z=(1+S)^{P-1}b$ and the parity of eight adjacent 
 | 27 | 65 | 66 | 65 | 68 | 66 | 69 | 66 |
 
 The chart windows for every $1\le P\le128$ reach affine dimension eight by the first 18 starts, with 18 needed at $P=28$. Among the 168 undirected knight edges on the full board, 84 recover the circulant bit. These are observations in the indicated finite universe. Run **python3 -B half_prime_triangles.py** for the [integer-row computation](half_prime_triangles.py).
-

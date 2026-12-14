@@ -36,6 +36,32 @@ def marks():
     print("113 to 127", euclid(113, 127))
 
 
+def lift_tests():
+    """Joint binary and odd lifts of each marked exponent, by modular powers."""
+    def read(e, k, modulus):
+        m = 1 << (k+4)
+        a = 78557*pow(2, e, m) + 1
+        b = 78557*pow(3, (e+1)//2, m*modulus) + 2
+        s = (b*b-a*a) % m
+        assert s % 16 == 0
+        return s//16, b % modulus
+
+    for base in range(3, 37, 6):
+        for k in range(1, 11):
+            n = 1 << k
+            first = base
+            while first < k+3:
+                assert read(first, k, 1) != read(first+36*n, k, 1)
+                first += 36
+            vals = [read(first+36*j, k, 1)[0] for j in range(2*n)]
+            assert len(set(vals[:n])) == n and vals[:n] == vals[n:]
+        k, modulus = 3, (19*37)**2
+        n = (1 << k)*19*37
+        pairs = {read(base+36*j, k, modulus) for j in range(1, n+1)}
+        assert len(pairs) == n and len({y for x, y in pairs}) == 703
+    print("all six lifts, 1 to 10 bits, joint 8 x 19 x 37 period", n)
+
+
 def insert(pivots, x):
     while x:
         k = x.bit_length()
@@ -171,6 +197,7 @@ def units_and_knights():
 
 if __name__ == "__main__":
     marks()
+    lift_tests()
     primes = odd_primes(100000)
     half = [(y-x)//2 for x, y in zip(primes, primes[1:])]
     print(len(primes), "odd primes ending with", primes[-1])
@@ -178,4 +205,3 @@ if __name__ == "__main__":
     boards(half)
     mesh_ranks()
     units_and_knights()
-

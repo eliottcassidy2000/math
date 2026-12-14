@@ -56,4 +56,3 @@ All sixteen cosets among the four subgroups give optimal 43-label sets. Any pres
 The [63 probes on a closed knight tour](KNIGHT.md) are a separate minimum on arbitrary boards. The link here is the actual circulant map and its missing bit. The two minima count different objects.
 
 Run **python3 -B palette_8_two_losses.py** in this directory for the [standard-library exhaustion](palette_8_two_losses.py), which uses the [fixed-field score](palette_8_knight.py).
-

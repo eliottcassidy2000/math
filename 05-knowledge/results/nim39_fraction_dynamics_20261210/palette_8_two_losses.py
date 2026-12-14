@@ -135,4 +135,3 @@ if __name__ == "__main__":
     nested_witness()
     obstruction()
     frontier(cosets())
-

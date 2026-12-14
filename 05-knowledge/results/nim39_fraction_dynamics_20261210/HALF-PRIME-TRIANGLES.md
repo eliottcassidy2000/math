@@ -44,6 +44,36 @@ Hence **every legal fixed-gain flip changes the chart**, including the neutral s
 
 The label convention enters through the choice of exponent for the arm. It does not give an intrinsic direction to an unlabelled tournament. For the two arms, adding 18 fixes the input residue and negates the centered exit at 19. It also switches which Euclidean parameter is even.
 
+## Each of the six states contains a full binary coordinate
+
+**PROVED.** This time keep order and do not remove the common scale. In each fixed state write $e=e_0+36h$ with $e_0\in\{3,9,15,21,27,33\}$ and $h\ge0$. Evaluate the four-zero grid on the raw input and exit:
+$$
+ T_{(Y_e-1)/2}-T_{(M_e-1)/2}=\frac{Y_e^2-M_e^2}{8}=2W_h.
+$$
+This cell is always even. For **every** $k\ge1$, from the first index with $e\ge k+3$ onward, $W_h\bmod2^k$ takes every value exactly once per $2^k$ steps in $h$. This is its exact eventual period and the indicated starting index is sharp. The three divisibility tests that label the six states leave all these higher bits free.
+
+Indeed $78557\equiv5\bmod8$, so $M_e\equiv1\bmod8$ while $Y_e$ is $1$ or $-1\bmod8$. Remove the input term temporarily, putting
+$$
+ V_h=(Y_e^2-1)/16,\qquad V_h-W_h=78557\cdot2^{e-3}(1+78557\cdot2^{e-1}).
+$$
+For $r\ge1$ the factor multiplying $Y_e-2$ at displacement $r$ is $(3^{18})^r$. As $3^{18}\equiv9\bmod16$,
+$$
+ v_2(Y_{e+36r}-Y_e)=3+v_2(r).
+$$
+Odd powers preserve the initial valuation and each squaring adds one. The corresponding sum has valuation one. Factoring the difference of squares gives the exact isometry
+$$
+ v_2(V_{h+r}-V_h)=v_2(r).
+$$
+Thus $V$ permutes every finite binary precision. The omitted term has valuation exactly $e-3$. For $e<k+3$ its change at displacement $2^k$ has valuation $e-3<k$, so that step cannot yet repeat $W_h$ at precision $k$.
+
+**Independence of the two odd lifts.** For $a,c\ge1$ the [exit orders at 19 and 37](GILBREATH-27-CLOCKS.md#a-sharp-higher-precision-repair) show that $Y_e\bmod 19^a37^c$ separates $h$ modulo $D=19^{a-1}37^{c-1}$ within one fixed state. Thus in any $2^k D$ successive steps beyond the binary threshold, the pair
+$$
+ (W_h\bmod2^k,\;Y_e\bmod19^a37^c)
+$$
+visits the entire product of the two allowed sets **exactly once**, by the Chinese remainder theorem. The statement describes exact finite frequencies.
+
+The signed grid value changes sign when the input and exit exchange order. The primitive positive triangle still retains the valuation because the common gcd is odd. If $E_h$ is its even leg, $E_h=8|W_h|/\gcd(M_e,Y_e)^2$. In **each** of the six states the limiting proportion with $v_2(E_h)=3+s$ is $2^{-s-1}$ for every $s\ge0$, even conditional on any fixed permitted odd lift above. Thus the bipartition of the marked tree determines which parameter is even, while leaving the valuation of that even parameter unbounded. The [checker](half_prime_triangles.py) tests precisions through ten and the joint period 5,624 at $(k,a,c)=(3,2,2)$.
+
 ## Exact switch counts on the infinite prime tape
 
 Let $p_0=3,p_1=5,\ldots$ run through the odd primes, $g_i=(p_{i+1}-p_i)/2$ and $b_i=g_i\bmod2$. Fix $P\ge1$ and make the triangle at $i$ from $(p_i,p_{i+P})$. Its bit $z_i$ obeys
@@ -91,4 +121,3 @@ Take $X=P^{1+\eta}$. The [local sign estimate at width one](GILBREATH-LOG-MISMAT
 A long constant stretch of each chart could create many cross pairs with few adjacent switches. This is why the pair bound alone does not improve the logarithm for actual gaps. The [sampled-board theorem](PRIME-BOARD-SPAN.md) instead forces switches in every nonzero linear reading of whole windows.
 
 **FINITE-EXACT.** For all 9,591 odd primes up to 100,000 and each $1\le P\le128$, the minimum of the two chart counts over the experiment was 3,966 and the minimum number of adjacent switches was 4,475. The [checker](half_prime_triangles.py) tests both forms of the pairing on the first 128 adjacent pairs per lag, and the six-state chart on 72 exponents. Run **python3 -B half_prime_triangles.py** in this directory.
-
