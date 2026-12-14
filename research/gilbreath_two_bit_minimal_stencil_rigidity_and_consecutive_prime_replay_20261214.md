@@ -38,6 +38,12 @@ At depth six the other **4,919** minimal windows have the cubic, and the first i
 
 This distinguishes the signed linear label read from its binary address, as in the [staircase address/survival split](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-staircase-address-survival.md). In particular it is not a proof of height one on the prime-2 wall or of sign availability on all actual prime windows.
 
+## Chan–Pak marked clock: the two actual-prime depth-six stencils reverse rank
+
+Apply [Ramanujan's intrinsic outdegree-rise/no-return transfer](https://github.com/eliottcassidy2000/math/blob/5a6d98da8dbb4f78079d4af851171797c77ca585/research/ramanujan_chan_pak_rule90_integer_lift_signed_clock_rank.md). The two adjacent-bit extremizers have weight lists (a,2a) and (a,a,a). After the specified integer normalization, their polynomials are P=(1−X^a)(1−X^(2a)) and C=(1−X^a)^3, identical over F₂. This uses two versus three marked blocks, so there is no claim of equal unmarked counts across those block counts.
+
+For odd p write the clock length m=p^v u with p∤u, and put g=gcd(a,u), G=gcd(2a,u). The roots of X^u−1 shared with X^a−1 are g in number, and there are G−g additional roots shared with X^(2a)−1. Thus P has nullity g·min(p^v,2)+(G−g), while C has nullity g·min(p^v,3). When p∤m and G>g the product has strictly lower rank; when p|m and G=g the cubic has strictly lower rank. The other cases tie since a is a power of two. In particular over F₃ the stencils attained by the two genuine depth-six prime packets have ranks (0,2) on the four-clock and (1,0) on the three-clock. This gives two transfers for the same binary read with an exact signed rank reversal. It does not give an ordinary-count selector, a shtuka descent, or a bound on the prime wall.
+
 ## Replay
 
 Build a strictness flag recursively for each node, and transpose the actual signed difference updates to read coefficients only for strict cones. No signs are assigned by hand.
