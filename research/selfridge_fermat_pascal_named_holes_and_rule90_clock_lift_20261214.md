@@ -18,7 +18,13 @@ The Pascal check is an XOR of previously computed bits. It restores a missing re
 
 ## A clock width trichotomy
 
-Let R_n=Z_2[T]/(T^n−1) and sigma(T)=T². Seek sigma(U)=U² with U≡T+T^−1 mod 2. For n odd the unique exact lift is the folded binomial from the Dreamer note. If n=2m with m odd, there is also a unique exact lift. If 4 divides n, no lift exists already modulo 8, though a lift modulo 4 always exists. In particular the Selfridge period 36 fails here, while its period-18 divisor succeeds via the odd 9-clock. An arithmetic exponent cover and this integral Frobenius test are not the same notion.
+Let R_n=Z_2[T]/(T^n−1) and sigma(T)=T². Seek sigma(U)=U² with U≡T+T^−1 mod 2. For n odd the unique exact lift is the folded binomial below. If n=2m with m odd, there is also a unique exact lift. If 4 divides n, no lift exists already modulo 8, though a lift modulo 4 always exists. In particular the Selfridge period 36 fails here, while its period-18 divisor succeeds via the odd 9-clock. An arithmetic exponent cover and this integral Frobenius test are not the same notion.
+
+For odd n write L=2^(r−1) and use its inverse modulo n. At precision 2^r the exact answer is
+`U=(T^(1/L)+T^(−1/L))^L`.
+Indeed A_j=T^(1/2^j)+T^(−1/2^j) satisfies A_(j+1)^2=A_j+2. If two ring elements agree modulo 2, their 2^j-th powers agree modulo 2^(j+1), by repeated squaring. Thus A_j^(2^j) stabilize digit by digit; shifting j by one shows sigma(U)=U². At each step sigma is bijective on the binary ring and uniquely forces the new bit, proving uniqueness. The same construction includes n=1, where U=0.
+
+For odd n>=3 there are exactly min(n,L+1) nonzero taps modulo 2^r. Before folding the interior term k has coefficient binom(L,k) of valuation r−1−v_2(k), by binom(L,k)=(L/k)binom(L−1,k−1) with the last factor odd. The endpoints have valuation zero. Terms collide exactly when their k indices agree modulo n. If two interior colliding terms have the same maximal v_2(k)=v, their distance is a multiple of 2^(v+1)n. The intermediate k+2^v n has larger valuation, contradiction. The endpoints do not collide since n does not divide L. Thus no least-valuation term cancels after folding. The proof gives the nested tap counts at every precision; dyadic time permutes rather than enlarges the exact support. This is a finite carrier obstruction and count, not an absolute shtuka.
 
 For 4|n project by imposing T^4=1. At width four write A=T+T³ and U=A+2V. Since sigma(A)=2T² and A²=2+2T², the modulo-4 equation forces sigma(V)=1 modulo 2. Thus the sum of V's even coefficients is 1 and its odd sum is 0. Consequently AV=T+T³ modulo 2. In U²=A²+4(AV+V²) mod 8, V²=sigma(V) mod 2 has no odd coefficients, but AV contributes 4 at both odd positions. The image of sigma has no odd powers on the four-clock, contradiction. For every width a modulo-4 lift is A+2, since sigma(A)=A²−2, with the relevant A=T+T^−1.
 
