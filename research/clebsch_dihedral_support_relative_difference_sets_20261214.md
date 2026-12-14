@@ -16,7 +16,7 @@ Since 19 is odd, use the split representation Z/38 ≅ Z/19 × Z/2. A lift selec
 ```
 402, 78, 312, 240, 163, 23, 356, 141, 329
 ```
-in the displayed P order. They have rank eight over F₂. Thus the only sign assignments satisfying even these parity checks are constant; these give zero crossing pairs rather than two and are impossible. This excludes a cyclic (19,2,9,2) lift and hence the associated 76-vertex chart, **not** general 76-vertex support graphs. The next admissible cyclic size from the order-two test is k=13, m=40; it is not settled here.
+in the displayed P order. They have rank eight over F₂. Thus the only sign assignments satisfying even these parity checks are constant; these give zero crossing pairs rather than two and are impossible. This excludes a cyclic (19,2,9,2) lift and hence the associated 76-vertex chart, **not** general 76-vertex support graphs. The next admissible cyclic size from the order-two test is k=13, m=40; the addendum excludes it by a single cycle, without a lift search.
 
 ## Replay of projections and parity rank
 
@@ -45,3 +45,14 @@ for(let x of rows)for(let i=8;i>=0;i--)if(x>>i&1){
 }
 if(rank!==8||String(rows)!=="402,78,312,240,163,23,356,141,329")throw Error("parity rank");
 ```
+
+
+## The next candidate fails on a four-cycle
+
+For k=13 the parameter equation gives m=40. A cyclic lift would project to a (40,13,4) difference set. [Đoković's small-order normal-form table](https://arxiv.org/pdf/0707.2173#page=6) lists one affine type, represented by
+```
+0,1,2,4,5,8,13,14,17,19,24,26,34.
+```
+This projection contains the full coset {4,14,24,34} of the order-four subgroup. That property is invariant under affine equivalence. The four directed +10 differences around this coset exhaust all projected +10 presentations, since the difference multiplicity is four. In a lift to Z/80 each of these four edge differences must be either 10 or 50. Summing around the actual lifted four-cycle must give zero. If t of the four are 50, their sum is 40(1+t), so t must be odd. But a relative lift requires exactly two of each difference, i.e. t=2. Contradiction.
+
+This is the carry version of the parity test: for odd m the index-two cyclic cover splits and the equations are homogeneous; here the lift around the projected cycle has an odd carry, while balanced signs require an even one. It blocks the putative 160-site dihedral chart from this cyclic relative difference set, not other graphs of that order. No claim about the first larger cyclic construction is made.
