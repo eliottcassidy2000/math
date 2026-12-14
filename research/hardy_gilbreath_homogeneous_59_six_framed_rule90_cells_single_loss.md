@@ -20,3 +20,7 @@ if(W.length!==18||count.join()!=='0,0,74,11,59,6,3')throw Error('six-cell distan
 ```
 
 This is a framed, finite homogeneous shape bank, not a way to recover unrestricted prime history.
+
+## Related one-flip bracket
+
+With arbitrary singleton placements and no checksum, one unflagged wrong bit can be corrected using the nine coordinates `[[27,19],[41,8],[29,20],[28,9],[56,1],[33,22],[34,17],[45,12],[41,13]]` (order (depth,offset)). The same literal replay with this address array gives minimum pair distance exactly three. Seven bits or fewer cannot work: the 18 radius-one balls would need 18·8>2^7 words already at length seven (padding a shorter valid code by fixed coordinates preserves distance). Thus this observation model has an 8–9 bit bracket for one flip. No nonexistence claim is made at eight.
