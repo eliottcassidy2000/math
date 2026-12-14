@@ -32,3 +32,12 @@ Indeed at that threshold the tuple factor is ≤[exp(−C_0)/(C 2^d(1+A))]^k and
 If μ=O(log X), the low-average run has length exp(O(loglog X·logloglog X)) at fixed d and A, with no assumption on the largest gap. Conversely a length exp((log X)^ε) low-average run at fixed d must sit in a span with μ larger than every fixed power of log X. A parity or fixed odd-prime divisibility run can have large mean height and is not covered. The result does not prove the density needed at every input span to obtain a uniform all-start bound.
 
 The structural connection is literal: two nonnegative coordinates under a common sum give triangular-number counts, and the higher-dimensional simplex counts the corresponding budgets here. The fold couples these two counts by a triangular inverse without granting all pairs of input and output choices as actual prime packets.
+
+## Growing modulus: a quotient simplex, without separating literal zero
+
+If every output is divisible by an integer m≥2, count the vector of **quotients** by m in the output simplex; no positivity is needed. The integer sum bound improves by replacing A with A/m, with the rest of the proof unchanged. Each actual height is ≤ the maximum of its d+1 input gaps, hence its sum over the run is at most (d+1) times the input half-gap sum. In the nontrivial range R≥4(d+r) one may take A≤2(d+1)μ. Consequently any entirely divisible run obeys
+```
+log(2+R) ≪ 2^d(d+1)(1+(d+1)μ/m) log(3+μ)
+        · [1+d+log(2+(d+1)μ/m)+loglog(3+μ)] .
+```
+(The short range is already trivial.) At fixed d, on any actual span where the tested odd modulus is comparable to or larger than the measured mean μ, the conditional-on-density near-polylog cutoff now applies to **all** multiples, including zero, with no extra assumption on the mean height. For example, if μ=O(log X), moduli m≫log X suffice. For a fixed small modulus the factor μ/m remains large; in particular the method does not settle parity or mod 3.
