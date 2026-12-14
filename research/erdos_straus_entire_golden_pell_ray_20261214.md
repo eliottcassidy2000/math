@@ -24,3 +24,15 @@ This is a conjugacy over the rationals with explicit integral image, not just a 
 ## Rigidity of the square-seed chart
 
 For integer a≥2 the ratio of the positive factors is (a+s/w)/(a−s/w). For k≥1 the recurrence gives a²/(a²+1)<s/w<1. If a=2 the factor ratio exceeds 2; if a=3 it lies strictly between 5/3 and 2; if a≥5 it is strictly below 3/2. No ratio of two distinct consecutive Fibonacci numbers lies in any of these ranges. The case k=0 is checked by the factors a−1,a+1, which differ by 2; the only such consecutive positive Fibonacci pair is (3,5). Therefore a=4 is the sole square-seed parameter with consecutive Fibonacci factors on any odd rung. For m≥4 it forces m=4,n=1. This uniqueness is for these named factors, not all possible factorizations of D.
+
+
+## Cassini gives the actual residue and every finite compatibility test
+
+There is no need to compute the large square when reading the prime class. Write u=F_a, v=F_(a+1), a=6k+4. The recipe p≡−4s² modulo uv reads p≡−(v−u)². Cassini gives v²≡1 mod u because a is even, and u²≡−1 mod v because a+1 is odd. Consequently the entire ray has the signed rail rule
+$$
+p\equiv -1\pmod{F_{6k+4}},\qquad
+p\equiv +1\pmod{F_{6k+5}}.
+$$
+This recovers 3739 modulo 4895 at k=1. It also gives an exact graph on levels: levels i,j are compatible iff both cross-gcds gcd(6i+4,6j+5) and gcd(6i+5,6j+4) are 1. Indeed the factors are odd, so opposite signs can agree modulo their gcd only when that gcd is 1; Fibonacci strong divisibility and the odd index in each comparison give the criterion. Equal-sign rails never conflict. For example the first nonordinary level k=1 (indices 10,11) and k=5 (indices 34,35) conflict because gcd(10,35)=5; they would prescribe opposite signs modulo F_5=5.
+
+A finite family is simultaneously realized as doubled rows by arbitrarily large primes iff every pair passes this test: the generalized Chinese remainder theorem arranges the residues, the combined class is a unit, and Dirichlet plus the atlas ordering cutoff completes it. For any prescribed number of levels one may even choose all subsequent indices coprime to the previous indices' primes ≥5 (at most two forbidden residue classes per prime for k); the prime 3 never divides any ray index, and 2 cannot divide an odd rail. Thus arbitrarily many golden double rows can coexist, despite almost-sure finiteness. This is a finite compatibility statement, not the existence of a single prime with infinitely many rows.
