@@ -16,7 +16,7 @@ Let D=Σ_(z∈S)(d−deg_G(z)). Let E count exterior surplus: for ordinary w cha
 ```
 D + E + 2(e−ceil(d/2)) ≤ 2+2b.
 ```
-If b=1 then D,E are each at least one. Whenever D+E≤2, there are **no** ordinary surplus incidences. At b=0 this is the case if D=E=0. At b=1 it follows because D=E=1 and the exceptional vertex has exactly x as its neighbor in S; only x can be degree-deficient.
+If b=1 then D,E are each at least one. The two tight regimes used below have **no** ordinary surplus incidences. For b=0 we use this only when D=E=0. For b=1 it holds whenever D+E≤2, because then D=E=1 and the exceptional vertex has exactly x as its neighbor in S; only x can be degree-deficient.
 
 Two leaf observations sharpen the earlier scalar budget:
 
@@ -31,4 +31,4 @@ For odd d, e=(d+1)/2 would give a path on three vertices and isolated edges. Its
 
 Finally choose an ordinary exterior vertex w with exactly two neighbors a,c in S. There are at least |U|−E such vertices, since each other exterior vertex contributes at least one to E. Its two neighbors are adjacent. If a has degree d, the link at a contains the induced path v,c,w (there is no edge vw), contradicting the established link shapes. The same applies to c. In the odd case D≤1, so a,c cannot both have degree below d. In the even case D≤3, so at most one link matching edge can have two such ends. Its exterior capacity is at most d−3, whereas |U|−E≥d²/2−d−4>d−3. Both contradictions prove the theorem.
 
-With two free edges the endpoint localization in observation 2 can genuinely fail: distinct marked coordinates can pay for the two leaves of a residual path. The proof above does not rule out that configuration or certify the rest of order 40.
+With two free edges the endpoint localization in observation 2 no longer follows from the same budget: distinct marked coordinates could pay for the two leaves of a residual path. The proof above does not rule out that configuration or certify the rest of order 40.
