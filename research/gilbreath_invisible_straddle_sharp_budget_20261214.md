@@ -9,7 +9,7 @@ Take the two lists
     6510967  6511003  6511007  6511013  6511019  6511027  6511031  6511033  6511049
    10435531 10435543 10435547 10435553 10435559 10435567 10435571 10435573 10435589
 
-They agree positionwise modulo 12 and have common right half-gap tape (2,3,3,4,2,1,8). The left seeds are 18 and 6. The common driver is (2,1,1,0,1,0,4); the six strict falls use total 5, and the final driver is 4. Thus the left values entering the final fold are 13 and 1. They emerge as 9 and 3. All seven previous half-gap rows (including the top) have matching comparison signs wherever a comparison produces the next row before the apex, and **every row including both apices agrees modulo 6**. In particular the complete parity diagrams are the same. This is an interior overlap, not a counterexample on the prime-2 boundary.
+They agree positionwise modulo 12 and have common right half-gap tape (2,3,3,4,2,1,8). The left seeds are 18 and 6. The common driver is (2,1,1,0,0,0,5); the first six comparisons all fall on the same side and subtract total 4. Thus the left values entering the final fold are 14 and 2. They emerge as 9 and 3. All seven previous half-gap rows (including the top) have matching comparison signs wherever a comparison produces the next row before the apex, and **every row including both apices agrees modulo 6**. In particular the complete parity diagrams are the same. This is an interior overlap, not a counterexample on the prime-2 boundary.
 
 Modulo 12, another pair of depth five in the replay has left seeds 33 and 9, common right tape (3,3,1,3,15), and apices 18 and 6. The replay checked eight pairs by trial division and all entries of their difference arrays. The search was bounded; no extremal-depth claim is made.
 
@@ -23,7 +23,7 @@ This is simultaneously sharp for every M≥2 and s≥1 on positive integer half-
 
 For adjacent lifts (k=1), an opposite-sign fold either exposes the difference in the next modular row or merges the integer states permanently; it cannot hide two distinct successors. For the first non-merging invisible straddle the sharp initial separation is 2M if M is even and 3M if M is odd. Both the mod-6 and mod-12 prime fixtures above attain the even bound.
 
-## One-bit repair on a fixed marked overlap
+## When the existing modular reads suffice
 
 If an *exact* right tape is shared and the original unknown left seed is known to lie in a known interval of diameter strictly less than (1+c)M, then for each residue transcript, all nonmerged surviving histories have the same strict orientation whenever any two of them differ strictly across the driver. More precisely, any pair that straddles while their entire modular transcripts agree must merge by that step, by the sharp bound above with s=1. Thus among distinct output heights the modular record cannot silently switch the strict branch. This statement does not make residues determine the integer height. It says exactly where a threshold-based certificate may compare charts without paying for a new direction bit. For multiple residue registers use their lcm; the parity factor belongs to that combined modulus, not to each register separately.
 
