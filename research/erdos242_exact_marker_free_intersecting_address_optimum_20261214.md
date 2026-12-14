@@ -47,3 +47,31 @@ To prove this, pair each smaller odd size j<m with the larger odd size k−1−j
 If the optimum retains W visible addresses, the universally collision-free two-list count is exactly \(2W\prod_j(f_j+1)\) given the prescribed auxiliary depth box. The count is optimal under the requirement of safety for **every** legal auxiliary bank, not a limit on what a chosen quadratic marker or a favorable bank can realize. The denominator identities remain unconditional; the prescribed fixed-sign prime-input families still use Dickson.
 
 The three useful archive comparisons were the [Pollock heavy-flat Hall reduction](https://github.com/eliottcassidy2000/math/commit/ac376eef3d51bf8ba4c270c326653c92ddb6160d), the [Mathieu complement pairing calculation](https://github.com/eliottcassidy2000/math/commit/123688e2d9bcd18f4143fa302e4e1cb52b793e22), and the [poisoning DAG in tournament deletion](https://github.com/eliottcassidy2000/math/commit/37aa4c3eb503542c4ff91709f119918c8ab37970). The common move is to strip away forced coordinates and solve only the compatible residual parts; here those parts are independent weighted cross-intersection problems.
+
+## Retention law: binary versus genuinely deeper boxes
+
+There is a sharp change between a box of binary marks and even one fixed extra exponent per port. For a uniform bound e≥2 and k→∞, let \(\rho=2\sqrt e/(1+e)<1\). The fraction of eligible addresses **discarded** by the optimal marker-free family is
+\[
+ (1+o(1))\sqrt{\frac{2}{\pi k}}\,\rho^k
+ \begin{cases}
+  (e+1)/(2(e-1)),&k\text{ even},\\
+  \sqrt e/(e-1),&k\text{ odd}.
+ \end{cases}
+\]
+Indeed the optimum takes majority supports and, at an even tie, exactly half the middle layer by weight. Ignoring the bounded per-support signed parity correction, its loss is the lower tail of \(\mathrm{Bin}(k,e/(1+e))\), with half the tie mass if k is even. The total signed correction in the count is O(2^k), negligible compared with the lost mass of order \((2\sqrt e)^k/\sqrt k\). Relative to the lower central mass, the successive tail ratios tend to \(1/e\) and are bounded above by \(1/e\). Their geometric sum, with Stirling's formula for the central binomial coefficient, gives the constants.
+
+For all-binary bounds the fraction retained is exactly 1/2 when k≥2 is even. When k=2m+1 is odd, its count above one half is
+\[
+ \binom{2m}{m}\cdot
+ \begin{cases}
+   1/2,&m\text{ even},\\
+   (m-1)/(2(m+1)),&m\text{ odd}.
+ \end{cases}
+\]
+This follows by summing the alternating binomial half-tail in the exact odd-layer formula. Thus at odd dimensions the retained fraction is \(1/2+(1+o(1))/\sqrt{2\pi k}\), not exponentially close to one. The binary restriction qualitatively changes the collision-free capacity.
+
+More generally, with unequal bounds a simple dimension-free certificate is
+\[
+ \text{discarded fraction}\ \le\ 3\prod_i\frac{2\sqrt{e_i}}{e_i+1}.
+\]
+Before parity conditioning the support is an independent Bernoulli vector with success probabilities e_i/(e_i+1). If \(Z=\sum_i(2\mathbf1_{i\in S}-1)\log e_i\), every discarded heavy-threshold address satisfies Z≤0; since the exact optimizer is no worse, its discard fraction is bounded by the same tail. Markov applied to \(e^{-Z/2}\) gives the product. Conditioning on odd exponent parity costs at most a factor 3: parity has probability 1/2 when any bound is odd, and otherwise at least (1−3^(−k))/2. Thus deeper coordinates buy suppression multiplicatively even when many other coordinates remain binary.
