@@ -84,3 +84,29 @@ ok([[57,19],[19,51],[51,57]].every(([a,b])=>
   Q.some(([u,v])=>(u===a&&v===b)||(u===b&&v===a))));
 console.log("six quadratic taps; eight affine taps; zero-fill triangle");
 ```
+
+## Addendum: hiding the index at six taps costs exactly one degree
+
+[Fermat's polarized repair](https://github.com/eliottcassidy2000/math/blob/0320ff383f3eaa2e30e3d3e02ccee2f09aa0f473/research/fermat_gilbreath_cap14_polarized_blind_erasure_20261214.md) shows that defaults 7 and 56 (with the first listed tap as least significant bit) are the only possibilities at six taps when neither side knows the erased index. It supplies a cubic. Neither default permits even a quadratic. Here are small certificates, independent of a black-box rank computation:
+
+| Fill mask | Nine observation pairs |
+| --- | --- |
+| 7 | (61,3), (63,19), (53,19), (45,19), (1,49), (1,53), (1,17), (49,55), (47,55) |
+| 56 | (61,17), (60,19), (1,48), (0,49), (49,55), (49,54), (43,55), (42,55), (16,19) |
+
+Every pair must get opposite checksum bits. For each row of this table, XOR the nine constraints. Each degree-one or degree-two monomial appears an even number of times across the 18 endpoints, so the left side is zero for *every* quadratic. The right side is 1. The constant term cancels too. Thus the exact degree at the six-tap minimum moves from two with a marked erasure to three with fixed polarized fills and both sides blind.
+
+Append this verification to the replay above:
+
+```js
+const rows=[{"f":7,"obstruction":[[61,3],[63,19],[53,19],[45,19],[1,49],[1,53],[1,17],[49,55],[47,55]]},{"f":56,"obstruction":[[61,17],[60,19],[1,48],[0,49],[49,55],[49,54],[43,55],[42,55],[16,19]]}];
+for(const {f,obstruction:W} of rows){
+  const masks=[0,1,2,4,8,16,32];
+  const fill=(x,a)=>(x&~a)|(f&a);
+  for(const [u,v] of W)ok(z.some(([x,y])=>masks.some(a=>masks.some(b=>
+    fill(x,a)===u&&fill(y,b)===v || fill(x,a)===v&&fill(y,b)===u))));
+  ok(W.length%2===1);
+  for(let s=0;s<64;s++)if(s.toString(2).replace(/0/g,'').length<=2)
+    ok(W.reduce((p,[u,v])=>p^Number((s&u)===s)^Number((s&v)===s),0)===0);
+}
+```
