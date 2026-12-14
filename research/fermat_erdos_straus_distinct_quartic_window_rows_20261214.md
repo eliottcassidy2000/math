@@ -40,3 +40,18 @@ The factorial error remains smaller, since −u log u≤1/e. The sub-power error
 ## What transfers
 
 The sieve estimates emptiness; independent sampling of whole output labels turns emptiness into the Laplace transform of the number of distinct outputs. Sampling witnesses instead counts duplicate contacts and does not produce this identity. The two assumptions are an additive row mass and a negligible maximum individual row mass. This lower-tail method needs no moment transfer to the primes or asymptotic independence of their output rows.
+
+## Transfer the variable-cutoff coefficient without overloading a row
+
+One can use any fixed c<C_A for λ=cL^4, where
+```
+C_A = [1/(4 ζ(2))] ∫₀ᴬ min(1,v/2)² dv.
+```
+In particular C_A=A³/(48 ζ(2)) for 0<A≤2. This is the variable-cutoff coefficient [independently obtained for zero rows](https://github.com/eliottcassidy2000/abstract-structures/commit/bf44bb3e82da17ead005ecd1df8efd19881a125c), now transferred to a positive density of the quartic row scale at rate 1−u+u log u. This uses only 1/φ(m)≥1/m, so does not require the later totient-weight improvement.
+
+For the transfer, take S=floor((log X)^δ) with δ<1, Y=exp((log X)^ε) with ε>0 fixed, and allow a,b only if m≥2L^4 max(a,b)^2. Keep the same B and Z. All distinctness and CRT arguments are unchanged. The uniformly summed errors in the progression mass are bounded by Σ_(a,b≤S) O(1/[L^4 max(a,b)^2])=O(log S/L^4), even when the lower bound exceeds M (those pairs contribute zero). The summed integral of 1/m is exactly
+```
+(1/4) ∫₁ᴹ F(min(S, sqrt(t/(2L^4)))) dt/t,
+F(z)=Σ_(a,b≤z; gcd(a,b)=1) 1/(ab).
+```
+Here F(z)=0 below 1 and F(z)=(log z)^2/ζ(2)+O(1+log z) above 1. With v=log t/L, this yields mass lower coefficient (1−ε)/(4ζ(2)) ∫₀ᴬ min(δ,v/2)^2 dv. Take δ close to 1 and ε close to 0. Moreover the number of classes in any row is at most m/(2L^4). The elementary inequality m/φ(m)≤ζ(2)Σ_(d|m)1/d≤ζ(2)(1+log m) follows from ∏_(ℓ|m)(1−1/ℓ)^(-1)=∏_(ℓ|m)(1+1/ℓ)/(1−1/ℓ²). Thus every row weighs O(L^-2)+o(1). The thinning argument applies at the improved coefficient without any assumption about row independence.
