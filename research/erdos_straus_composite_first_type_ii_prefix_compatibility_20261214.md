@@ -41,3 +41,22 @@ There are finitely many choices of s,r,j,k in terms of m. For each, this is a no
 ## Exact small checks
 
 For primes q<500 with q≡1 mod4, the m=4,s=3 test gave 32 compatible and 12 incompatible terminal rows in 44 cases. Exhausting all primitive pairs agrees with the prime-factor criterion. At the explicit prime 3697 the seven primitive pairs from rows 1–3 all fail, and the reciprocal identity at row 4 verifies by integer multiplication. For q=73, Y=55 demonstrates a compatible odd row by c=5; evenness of Y is not the exact criterion.
+
+## Addendum: complete classification for m=4 in the +1 prefix class
+
+For m=4, the terminal row Y can be prescribed in this common +1 prefix class **exactly** in the following two cases:
+1. D=4Y−1 is prime.
+2. D=3q with q>3 prime and Y has a prime divisor that is 2 mod 3.
+
+In particular **no fresh prime square or higher prime power opens a terminal row** for the Erdős–Straus numerator 4 in this class. This is compatible with fresh-square lanes for other numerators, where the local constraints are different.
+
+For D≤16 the only rows are D=3,7,11,15, covered explicitly. Above 16 at most one prime power is fresh, and if none is fresh then g=D blocks the row. Write a fresh power as q^e||D. Its least multiplier s must satisfy s q^e=D and is one of 1,3. For q>3 and e≥2 the earlier lcm contains q^{e−1}, since its first multiplier is at most 3; it also contains s. The overlap therefore requires s q^{e−1}|a+c. Put A=max(a,c), B=min(a,c) and u=Y/A as before. Then
+```
+u ≤ 2Y/(s q^{e−1}) = q/2 + 1/(2s q^{e−1}),
+u ≤ (q−1)/2,     B≤u,     q^{e−1}|4uB+1.
+```
+If e≥3 the final positive quantity is at most (q−1)²+1<q², impossible. If e=2, necessarily s=3, and Y=(3q²+1)/4 is odd and not divisible by 3. For any prime ℓ|Y the residue −3 is the nonzero square (3q)² modulo ℓ, so ℓ≡1 mod3 (equivalently, x²+x+1 has a nontrivial root modulo ℓ). All a,c are then 1 mod3, contradicting the necessary shared factor 3 in a+c.
+
+The remaining small prime q=3 with a fresh power has s=1 and odd exponent e. For e≥3 the earlier lcm contains 3, and Y=(3·(3^((e−1)/2))²+1)/4 has the same property that every prime factor is 1 mod3. Again a+c is not divisible by 3. Hence only exponent one survives, yielding the two displayed cases.
+
+A direct check on the 1,228 primes 5≤q<10,000 found no compatible primitive pair at D=3q²; the norm argument establishes that exclusion for every q. The obstruction is local to the chosen prefix class. For example it does not say that an arbitrary prime p can never first hit at a row whose modulus is 3q².
