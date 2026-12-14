@@ -5,7 +5,7 @@ The actual-prime delayed carry in [Hadamard's depth-eight overlap](https://githu
     M(2^r−2)+2,   M≥2, when the residue class may be chosen;
     2(2^r−1),    with no residue restriction (M=1).
      
-The optimal tapes can use the class 1 mod M. The chambers are visited in a reflected Gray order. At M=2 every selected apex is actually 1, so even the **integer** apex misses the whole boundary word. This is an integer-tape result, not a claim that the sharp tape is a consecutive-prime window or that a prime wall can realize all those words.
+For a *prescribed* class with least positive representative a (1≤a≤M), the exact M≥2 budget is M(2^r−2)+a+1. The chambers are visited in a reflected Gray order. At M=2 every selected apex is actually 1, so even the **integer** apex misses the whole boundary word. This is an integer-tape result, not a claim that the sharp tape is a consecutive-prime window or that a prime wall can realize all those words.
 
 The [staircase address-versus-survival atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-staircase-address-survival.md) keeps a route distinct from its toll. Here variation of one input walks every address without requiring a multidimensional independent sign cube, much like the [actual fold-fan tournament dictionary](https://github.com/eliottcassidy2000/math/blob/791d1f5142e0fc76858b827b9ea9d9558520609a/research/ramanujan_gilbreath_depth_three_64_chambers_tournament_address_and_linear_defect.md) separates bit labels from the edges actually traveled.
 
@@ -13,7 +13,7 @@ The [staircase address-versus-survival atlas](https://github.com/eliottcassidy20
 
 Fix a right tape of length r, let b_i be its left-hand entry at depth i (0≤i<r), and let B=sum_i b_i. The variable boundary recurrence is F_0(x)=x, F_(i+1)(x)=|F_i(x)−b_i|. For each declared strict sign word the allowed x are one interval, since after fixing signs each step is affine of slope ±1 and each new inequality imposes one half-line. Full realizability requires each driver to be positive. The all-falling word (left above the driver at every step) occurs precisely for x>B, and for all x>B it is the only word.
 
-To visit all 2^r words in a residue class mod M, there must therefore be at least 2^r−1 positive representatives strictly below B. Their least possible values start at 1 and are spaced at least M, so B≥M(2^r−2)+2. With M=1 one still needs an integer breakpoint strictly between any two successive representatives with different strict words: all possible breakpoints are integers because the affine pieces have slope ±1 and integer intercepts. The preterminal representatives are consequently spaced by at least two, giving B≥2(2^r−1).
+To visit all 2^r words in a residue class mod M, there must therefore be at least 2^r−1 positive representatives strictly below B. Their least possible values start at a and are spaced at least M, so B≥M(2^r−2)+a+1. With M=1 one still needs an integer breakpoint strictly between any two successive representatives with different strict words: all possible breakpoints are integers because the affine pieces have slope ±1 and integer intercepts. The preterminal representatives are consequently spaced by at least two, giving B≥2(2^r−1).
 
 ## Sharp geometric right tape
 
@@ -30,6 +30,8 @@ A scaled dyadic driver list M·(2^(k−1),…,1) produces breakpoint positions M
 The leftmost crease is in the positive domain. These 2^r−1 genuine creases delimit all 2^r words because no strict word can occupy two intervals. At a crease, a single comparison flips: otherwise the same point would be the image of two shorter dyadic crease levels, whereas the reflected list and the middle crease are disjoint. Equivalently the word list consists of a reversed shorter list followed by its forward copy with the opposite first sign, which is the reflected Gray recursion.
 
 Pick x_j=1+jM, 0≤j<2^r. Each lies strictly in its chamber as M≥2, and the tape has the same full top residues for every x_j. The apex values alternate 1 and M−1: the crease values alternate 0 and M, with the first crease having value zero and the final slope ascending. For M=2 this is identically 1; all modular rows agree as well in characteristic two. For M=1 just use the construction at M=2, with the positive odd samples, which are all in the only residue class and attain its sharper lower bound.
+
+For a prescribed class a instead of 1, add a−1 to every g_j and every x_j. Only b_0 changes, by the same amount; every subsequent boundary height and all signs remain unchanged. This attains the sharper class-specific budget.
 
 ### Conditional prime interpretation
 
