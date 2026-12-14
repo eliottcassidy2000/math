@@ -44,3 +44,13 @@ for(const [h,k,d,wheel,count,w] of tab){
  if(b.nodes>=2000000||b.hits.length||b.hist[d-1]!==count)throw Error("count "+h+","+k);
 }
 console.log({tab,w2,w3,w7,extra});
+
+// Four-hot exchange: the five singleton exhaustions and the paired one.
+const x=[[3,"2200321020223014444030120222323200201"],[5,"1202104040104016102212222010221232221"],[7,"3401013212234312322125523221231012232"],[11,"0123213123131321312321234345012321016"],[13,"0123221231250543210123210212310101612"]],pair="2152321232216521231012321021232101613";
+for(const [p,w] of x)check(w,p,6,4,36);
+function exact(w){let r=[...w].map(Number),s=[0];if(w.length!==37||r.some(g=>g>6)||r.filter(g=>g>=4).length>4)throw Error("word");for(let g of r)s.push(s.at(-1)+2*(g+1));while(r.length>1)r=r.slice(1).map((g,i)=>Math.abs(g-r[i]));return [r[0],ps.filter(p=>new Set(s.map(a=>a%p)).size===p)];}
+const [ap,pairPrimes]=exact(pair);
+if(ap<2||pairPrimes.join()!=="17,23")throw Error("pair exhaustion");
+const alt=run(0,2000000,[3,5,7,11,13,23],36,1,6,4);
+if(alt.nodes!==692562||alt.hits.length||alt.hist[35]!==2)throw Error("alternative wheel");
+console.log({altWheel:[3,5,7,11,13,23],x,pair});
