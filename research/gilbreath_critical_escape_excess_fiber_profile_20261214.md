@@ -40,3 +40,31 @@ The radius condition recovers the earlier [exact full-height-one suffix basin](h
 Start at prime 3. Use the positive half-gaps as the input row; on each extension set d_1 to the new half-gap and let the remaining drivers be the previous right-edge entries in order of increasing depth. F_j(0) is exactly the new apex on that normalized array. I replayed the exact support recurrence on the first **8,192** nonempty prefixes, ending at prime **84,053**. Every one had R=1. On the first 1,000 prefixes I independently computed every multiplicity band by the displayed recurrence, checking its support, exact mass and endpoint parity. This is finite evidence of the stronger support condition, not just verification of the apex. It connects to the earlier [last-reflection hot-site formula](https://github.com/eliottcassidy2000/math/commit/21f16d3) by identifying the positive remainder as the support boundary of a whole level measure.
 
 A suitable infinite statement would prove that every right edge of the actual prime-gap triangle obeys the reverse complete-sequence condition, and that each incoming half-gap fits its predecessor's total edge budget plus one. The plain condition is not inductive over arbitrary integer tapes: old edge (2,1) passes and seed 3 fits, but the new edge (3,1,0) fails at its first coordinate. Thus the prime argument must constrain the *new edge's* budget or pair its hot excess on the offending levels. The profile separates those two tasks exactly.
+
+## Truncated replay of 3,785,084 actual prime prefixes
+
+Only the first 192 entries of each right edge need be stored. Inductively every omitted older driver is 0 or 1. If the measured R at row 191 is at most 1, so is the current endpoint height, and all later binary drivers keep both values at most 1. This is a proof of the discarded rows in the finite replay, not an assumption about them. At short orders use the full available edge.
+
+The code below certified **3,785,084** consecutive prefixes through **63,999,979**, with no failure. The deepest occurrence of a radius above 1 *within* an update was row **169**, at prime **20,831,803**; the excess there cools before the stored cut. The row number is zero-based, with the new half-gap at row 0. This extends the numerical certification to the full band profile, not just the apex.
+
+```js
+const limit=64000000, K=192, composite=new Uint8Array((limit+1)>>1);
+for(let p=3;p*p<=limit;p+=2)
+  if(!composite[p>>1])
+    for(let j=(p*p)>>1;j<composite.length;j+=p) composite[j]=1;
+let old=new Int32Array(K), row=new Int32Array(K);
+let last=3, n=0, maxBadRow=0, maxAt=0;
+for(let p=5;p<limit;p+=2) if(!composite[p>>1]){
+  let h=(p-last)>>1, R=h, bad=R>1?0:-1, k=Math.min(n,K-1);
+  row[0]=h;
+  for(let i=0;i<k;i++){
+    const d=old[i];
+    h=Math.abs(h-d); row[i+1]=h; R=Math.max(d,R-d);
+    if(R>1) bad=i+1;
+  }
+  if(R>1 || h>1) throw Error(JSON.stringify({p,n,R,h}));
+  if(bad>maxBadRow){ maxBadRow=bad; maxAt=p; }
+  [old,row]=[row,old]; last=p; n++;
+}
+console.log({n,last,maxBadRow,maxAt});
+```
