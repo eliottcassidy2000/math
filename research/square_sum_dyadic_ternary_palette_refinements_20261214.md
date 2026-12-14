@@ -1,4 +1,4 @@
-# Two new center palettes and an exact dyadic capacity
+# A new center palette and an exact dyadic capacity
 
 For odd C≡7 mod 8, the exact certified palette density **over all powers of two** is 5/8. With the ternary chart one obtains density **13/18 for C≡2 mod 3**. The 13/18 is a lower bound on all-moduli palette density, not an optimality claim there. It gives induced-star height coefficient at most 324/169, with the [stretched-exponential relative error from private leaf transfer](https://github.com/eliottcassidy2000/math/blob/5884ecc31d170227e4c6c282c266d3cda559ac31/research/square_sum_fixed_centers_parity_switch_and_port_reduction_20261214.md). The first example is C=23. All odd centers have nonsquare 2C. The [previous combined classification](https://github.com/eliottcassidy2000/math/blob/c6380d5442e2d029771a48f12ef1dbaf27a3c85f/research/square_sum_odd_center_all_moduli_palettes_and_ternary_coupling_20261214.md) handled the attainment of its corresponding upper envelopes for C≡3,5 mod 8.
 
