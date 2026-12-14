@@ -21,6 +21,57 @@ Q_gh = binom(3,0) binom(3,3) binom(1,0) = 1 mod 2.
 ```
 So the four frozen choices (0,0),(1,0),(0,1),(1,1) give **6,6,6,14 modulo 16**. They are identical modulo 8. Reading just tested one-gate effects on the flat chart misses this entire joint bit. The example is a physical paired-comparison toggle in a frozen cone, not a claim that those sources or sign settings come from an actual prime row.
 
+## Actual consecutive-prime witnesses, without ties
+
+Two **whole** depth-three cones already show the joint gap. Their consecutive prime lists are
+```
+5717, 5737, 5741, 5743, 5749
+7741, 7753, 7757, 7759, 7789
+```
+and their half-gap rows are (10,2,1,3) and (6,2,1,15). Their whole prime labels agree mod 8; their complete half-gap residues mod 4 agree. With the **entire** full-gap row as source, the signed flat term is 8 mod 16 in both. In backward order (a,j), the signs at every gate with L_g≠0 mod 4 agree (masked record x10x10, where x means individually invisible and 1 is a negative comparison). Still the actual full-gap apices are 12 and 20, hence 12 and 4 mod 16. Every comparison is strict. Individual linear gate reads, even all of them together with the flat term, do not determine the next bit on actual prime cones.
+
+There is also a tie-free distance-seven **named single-source** example with prime lists
+```
+941023,941027,941041,941093,941099,941117,941119,941123,941131
+6037639,6037643,6037657,6037693,6037699,6037709,6037711,6037723,6037739
+```
+The prime labels agree mod 8. Their exact marked half-gap at index 3 is 3 in both. All eleven individually visible signs for that source agree, but its two integer transport coefficients are 3 and −1. The marked contributions from the full source 6 are 18 and −6, hence 2 and 10 mod 16. In particular this is a counterexample even with an identical fully signed source, not merely a source residue. Both pairs are interior cones, not the red wall starting at prime 2.
+
+Finite replay (using trial division in every named interval and exact integer propagation):
+```js
+const fixtures=[
+ [[5717,5737,5741,5743,5749],[7741,7753,7757,7759,7789],null,[12,4]],
+ [[941023,941027,941041,941093,941099,941117,941119,941123,941131],
+  [6037639,6037643,6037657,6037693,6037699,6037709,6037711,6037723,6037739],3,[2,10]]
+];
+function prime(n){if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;}
+function bin(n,k){if(k<0||k>n)return 0;let z=1;for(let i=1;i<=k;i++)z=z*(n-i+1)/i;return z;}
+function read(p,mark){
+ const check=[];for(let n=p[0];n<=p.at(-1);n++)if(prime(n))check.push(n);
+ if(check.join()!=p.join())throw Error("prime packet");
+ const g=p.slice(1).map((x,i)=>(x-p[i])/2),N=g.length-1,signs=[];
+ let y=g.slice();for(let t=0;t<N;t++){const z=y.slice(1).map((x,i)=>x-y[i]);
+ if(z.includes(0))throw Error("tie");signs.push(z.map(Math.sign));y=z.map(Math.abs);}
+ const f=g.map((z,i)=>mark===null||i===mark?z:0),w=f.map((z,i)=>(N-i)%2?-z:z);
+ let flat=0,mask="",c=[1];for(let i=0;i<=N;i++)flat+=2*bin(N,i)*w[i];
+ for(let a=0;a<N;a++){
+   const n=Array(a+2).fill(0);
+   for(let j=0;j<=a;j++){
+    let L=0;for(let i=j;i<=N;i++)L+=bin(N-a,i-j)*w[i];
+    const sign=signs[N-1-a][j];mask+=((L*bin(a,j))&3)?+(sign<0):"x";
+    n[j]-=c[j]*sign;n[j+1]+=c[j]*sign;
+   }c=n;
+ }
+ return [flat&15,mask,2*f.reduce((t,z,i)=>t+z*c[i],0)&15,g];
+}
+for(const [p,q,mark,want] of fixtures){
+ if(p.some((v,i)=>(v-q[i])%8))throw Error("labels");
+ const a=read(p,mark),b=read(q,mark);
+ if(a[0]!==b[0]||a[1]!==b[1]||[a[2],b[2]].join()!=want.join()||
+   (mark!==null&&a[3][mark]!==b[3][mark]))throw Error("ledger");
+}
+```
+
 ## Exact sign certificates for this precision
 
 Subtract the known flat answer and divide by 4; the correction is now a vector-valued quadratic polynomial over Z/4, with each quadratic coefficient equal to twice its Q vector. Draw an undirected interaction edge for each nonzero Q vector. Once a set R of physical comparison signs has been read, the unread signs need no further queries **iff both** hold:
