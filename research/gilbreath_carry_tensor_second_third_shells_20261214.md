@@ -50,3 +50,9 @@ function check(){
 }
 console.log(check());
 ```
+
+## Consequence on the actual anchored prime parity tape
+
+At every coordinate take the **two symbols other than the apex symbol**. In the Lucas chart these choices fix all bits of n−r to 1, hence r=1, and let the spatial address vary freely. The resulting binary subcube is exactly the sequence of adjacent top-parity transitions (the first difference row). On an odd-apex mask, every passive two-symbol factor includes the apex symbol, therefore its intersection with this binary subcube fixes one of the two addresses. A mask in the minimum/second/third shell has respectively 0/2/3 active axes, so the transitions are contained in a binary face of dimension 0/2/3. Their number is odd (their XOR is the apex); therefore it is at most 1/3/7, respectively. This does not just bound a formal comparison count: it is a necessary feature of the actual top parity tape if one of the sparse cases occurs.
+
+The first 17 actual odd-prime half-gaps are (1,1,2,1,2,1,2,3,1,3,2,1,2,3,3,1,3). They already contain ten parity transitions. Hence **any odd Gilbreath wall cell at a dyadic depth at least 16 misses all three sparse shells**. This is an unconditional comparison-mask restriction on the actual prime tape, but it does not distinguish an odd apex of height 1 from 3 or more.
