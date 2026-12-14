@@ -213,9 +213,9 @@ if(m!==309)throw Error("weighted cap96");
 
 ## A named exclusion around the current nine-cut witness
 
-Let W be Gauss's nine nonzero omissions 11009, 1028, 61814, 65085, 211140, 44701, 155884, 221904, 273107. No capacity-three ten-pack can retain three members of W. For each of the 84 triples from W, start with that triple and search for seven more cuts, with no restriction on whether the remaining six members of W can be selected. The search discards only cuts that hit a saturated named edge, exceed the remaining weight budget even using minimum weight for other positions, or cannot meet the even/odd parity budgets. Hence this is a full extension test of the 84 triples, not a claim that simple local swaps cannot work. It leaves ten-packs sharing at most two members of W unresolved.
+Let W be Gauss's nine nonzero omissions 11009, 1028, 61814, 65085, 211140, 44701, 155884, 221904, 273107. No capacity-three ten-pack can retain two members of W. For each of the 36 pairs from W, start with that pair and search for eight more cuts, with no restriction on whether the remaining seven members of W can be selected. The search discards only cuts that hit a saturated named edge, exceed the remaining weight budget even using minimum weight for other positions, or cannot meet the even/odd parity budgets. Hence this is a full extension test of the 84 triples, not a claim that simple local swaps cannot work. It leaves ten-packs sharing at most two members of W unresolved.
 
-Run the integer replay with argument `6`. In the last layer it exhausts 84 triples and 63,004,602 recursion calls without a witness. The earlier layers in the same program check larger overlaps as controls.
+Run the integer replay with argument `7`. In the last layer it exhausts 36 pairs and 703,588,618 recursion calls without a witness. The earlier layers in the same program check larger overlaps as controls.
 
 ```cpp
 #include <bits/stdc++.h>
