@@ -23,6 +23,21 @@ Zero-probability atoms can be discarded. If some depth is at least H, it is the 
 
 For anchors 0,1 there are no exceptional primes and A=e^gamma. For 0,2 the only exceptional prime is 2, with B_2=4 and compensator (1-1/2)=1/2, yielding A=2e^gamma. For 0,4 the common depth-one atom at 2 has ratio 4, while the split tail attains ratio 8; hence B_2=8 and A=4e^gamma. In general with 0 and integer D≠0, at each p with p^h exactly dividing D the local possible ratios are (1-1/p)^(-1)p^j for the diagonal depths j<h, and maximum p^h(1-1/p)^(-1) for the block with both depths at least h (by rescaling and then taking precisely one positive flag). Therefore A=|D| e^gamma. These examples count peaks; the L² constants depend on the shared depth differently.
 
+## Closed form: the closest anchor maximizes a product of distances
+
+[Laurent independently obtained the exact endpoint constant with a finite digit-trie evaluation](https://github.com/eliottcassidy2000/math/commit/ee4ada0154827a4eaa4c6c73acf53e13622b341d). The evaluation does not require enumerating atoms. For j>=1 eligible anchors at p define
+```
+D_p = max_(i eligible) sum_(l eligible, l != i) v_p(c_i-c_l).
+B_p = (1-1/p)^(1-j) p^D_p.
+```
+For any positive atom choose a deepest anchor i. All shallow coordinates satisfy v_l<=v_p(c_i-c_l) by the ultrametric inequality, since v_i=m>=v_l. Also h>=1, bounding the factor 1-h/p by 1-1/p. This gives the proposed ceiling on R_p. Move sufficiently deep toward an anchor maximizing D_p. Every other depth becomes exactly v_p(c_i-c_l), and h=1, so equality holds on a positive-measure cylinder. For j=0 put D_p=0 and B_p=1. Thus the exceptional factor is p^D_p (1-1/p)^(s-max(j,1)).
+
+In particular for distinct integer anchors a_1,...,a_s, put J_i=product_(l!=i)|a_i-a_l|. The exact constant needs only a single lcm:
+```
+A = exp((s-1) gamma) lcm(J_1,...,J_s).
+```
+A different anchor can maximize at each prime. For {0,2,5}, the three J_i are 10,6,15; the constant is 30 e^(2 gamma), not 15 e^(2 gamma). This adds an arithmetic dictionary to the digit-trie computation: the product of local peaks measures the lcm of the absolute derivatives at the roots of the monic integer-root polynomial. No such dividend is asserted for the density of the activated board itself.
+
 ## Matching moment squeeze
 
 At good p the local peak is b_p=(1-1/p)^(-(s-1)), reached exactly when one of the s flags is positive. Prime factors are independent under Q. For p>q log q the local ratio is bounded above by 1+O_s(1/p), and E_Q(R_p-1)^2=O_s(p^-2). Taylor expansion about 1 for x>=0 up to that bound (including x=0) gives E_Q R_p^q <= 1+O_s(q²/p²) because E_Q R_p=1 and the second derivative is O_s(q²). Consequently the prime tail's contribution to log ||R||_q is O_s(q sum_{p>q log q} p^-2)=o(1), even summing over all integers. The early factors can be bounded by their peaks. [Mertens's product formula](https://doi.org/10.1515/crll.1874.78.46), with log(q log q)~log q, gives the upper leading coefficient A.
@@ -51,6 +66,25 @@ for(const p of [2,3,5,7,11])for(let D=1;D<=256;D++){
  const prob=v=>p**(-v)*(v===H?1:1-1/p);
  const peak=Math.max(...[...atoms].map(([key,c])=>c/m/key.split(',').map(Number).map(prob).reduce((a,b)=>a*b)));
  if(Math.abs(peak/(p**h/(1-1/p))-1)>1e-11)throw Error([p,D,peak]);checks++;
+}
+console.log({checks});
+```
+
+The following independently checks the peak formula on 640 banks of two through six anchors.
+
+```js
+let checks=0;
+function vp(n,p){let v=0;while(n%p===0){n/=p;v++;}return v;}
+for(const p of [2,3,5,7,11])for(let j=0;j<128;j++){
+ const a=[0,1,2,3,4,5].slice(0,2+j%5).map((x,i)=>x+(j%17+1)*x*x+3*(j%5)*i);
+ const D=a.map(x=>a.filter(y=>x!==y).reduce((s,y)=>s+vp(x-y,p),0));
+ const H=1+Math.max(...a.flatMap(x=>a.filter(y=>x!==y).map(y=>vp(x-y,p))));
+ const m=p**H, atoms=new Map();
+ function val(x){let v=0;while(v<H&&x%p===0){x/=p;v++;}return v;}
+ for(let x=0;x<m;x++){const v=a.map(y=>val(x-y)),key=v.join(',');atoms.set(key,(atoms.get(key)??0)+1);}
+ const prob=v=>p**(-v)*(v===H?1:1-1/p);
+ const peak=Math.max(...[...atoms].map(([key,c])=>c/m/key.split(',').map(Number).map(prob).reduce((z,b)=>z*b,1)));
+ if(Math.abs(peak/((1-1/p)**(1-a.length)*p**Math.max(...D))-1)>1e-11)throw Error([p,a,peak,D]);checks++;
 }
 console.log({checks});
 ```
