@@ -24,7 +24,7 @@ Two words first differing at zero-based index j have 101-adic distance 101^(-j),
 \[
 A r^j(1-2r)/(1-r)\quad\text{and}\quad A r^j/(1-r).
 \]
-The real bound follows by subtracting at most the geometric tail, since 0<r<1/2; the 101-adic bound follows from the unique leading unit. Thus the two normalized closures are canonically identified by the same switches. The correspondence is bi-Hölder in the precise sense
+The real bound follows by subtracting at most the geometric tail, since 0<r<1/2; the 101-adic bound follows from the unique leading unit. Thus the two normalized limit sets are canonically identified by the same switches. The correspondence is bi-Hölder in the precise sense
 \[
 |F_\infty(\varepsilon)-F_\infty(\eta)|\asymp
 |F_{101}(\varepsilon)-F_{101}(\eta)|_{101}^{\log(1/r)/\log101}.
@@ -42,3 +42,5 @@ The lower bound is the first baseline summand in the series and nonnegative rema
 Consequently the number of distinct count values at most X in this cube, allowing arbitrary depth, is Theta(X^(log 2/log 1372)). This gives a sharp real size law alongside Euler's [coverage of all finite unit residues by changing depth](https://github.com/eliottcassidy2000/abstract-structures/blob/93d7e11a4dcb737c156b36b6729d2cfc8a6a48e7/cards/marked-ray-escape/chanpak-primitive-cube-depth-residue-coverage.md). In particular, equating the two notions of coverage would be wrong: every finite unit residue occurs, but exact integer values of the cube have zero natural density. A Chan–Pak selector needs more physical channels, not a finer clock on this cube alone.
 
 For the absolute-shtuka program this is a test object: real and local precision are linked quantitatively because they share one address and normalization. The coding argument does not construct Frobenius over Spec Z, or give positivity of arithmetic correspondences.
+
+As a finite check, the exact integer formulas give 8,188 distinct within-depth counts in the stated size intervals at depths 2–12 (all switch words).
