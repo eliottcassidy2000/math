@@ -13,11 +13,15 @@ Use the same admissible shapes, cap 14, mode 2, trusted Rule 90 block at depth 4
 
 **At 57 the single-bit obstruction disappears but the full-gap obstruction does not.** The opposing-tip support pairs `{0,1}` and `{165,166}` force four endpoint taps and rule out erasure of either associated gap. The old singleton shape collisions have the same tip. None of the 164 choices of a fifth bit repairs all erasures, even with arbitrary nonlinear checksums. The six taps `0,1,21,49,165,166` work using only XORs of surviving bits, chosen as a function of the erased bit.
 
+**Zero-fill variant at 58.** The [compacted-read witness](https://github.com/eliottcassidy2000/math/blob/949153486c4c2683cc48e033b111cd1c7ff0b015/research/weil_gilbreath_cap14_erasure_blind_suffix_decision_20261214.md) also works with a fixed three-input majority on taps `43,84,127` and a zero in place of the missing bit, including when no tap is missing. All six opposite-tip pairs separate under each of those four tests. With one erasure, this is AND of the surviving bits; with none, it is majority, so the encoder need not know whether any bit vanished.
+
 ### Why the tip is binary, and what the wheel buys
 
 Mode 2 here is `abs(raw[i+1]-raw[i]) % 3 === 2`. Raw gaps are even, and the nonzero adjacent gap differences satisfying that constraint below the cap are 2 and 8. Thus the first difference of the half-gap row has values 1 and 4; the second has values 0 and 3. All remaining rows stay in {0,3}. Dividing those late rows by 3 turns the rule into **exact XOR**, not just a parity shadow. In particular the tip is three times the GF(2) Pascal functional at depth n-2 on the initial half-gap parity tape.
 
 Without the prime wheel, even this cap and mode do not restrict the initial parity tape: choose each half-gap from the four-cycle `1–2–6–5–1`, whose alternating edges toggle or preserve parity, one of each available at every vertex. Eight additional raw low bits are necessary and sufficient **without erasure** on that class for either trusted block. To see this, identify a row-t output at position j with the polynomial `z^j(1+z)^t` over GF(2). The least number of extra low bits is the minimum Hamming weight of `(1+z)^(n-2)` plus a linear combination of the trusted block polynomials. This also lower bounds nonlinear decoding: knowing the block and those raw bits determines the target linear functional on all tapes iff that functional is in their span. Enumerating the 1024 or 128 block masks gives weight eight in both cases; for 57 one minimum support is `0,7,16,23,32,39,48,55`; for 58 it is `0,8,16,24,32,40,48,56`. This lower bound is for raw *low-bit* taps, not mixed planes. The exact late rule by itself does not explain the small mixed-bit capped certificates.
+
+This also explains why the original capped suffix's successor flag agrees with the tip. Peel off the last trial half-gap and form the incoming right edge. Its first entry is at most 7, its second is 1 or 4, and all later entries are 0 or 3. For the reserve update `r -> max(b,r-b)` the second entry leaves r at most 6. As soon as a 3 appears on the incoming edge, r becomes 3 and stays there, and all entries after the last 3 are zero, so trimming the tail does not change the trial's folded value. The incoming edge has at least one 3 on every shape in both censuses (checked below). Thus the flag is exactly tip 3; the argument makes no claim about the altered edge after prepending another gap.
 
 ### Exact replay
 
@@ -30,6 +34,14 @@ for (const [n,k,j,count,count0,all,cross] of [[57,10,1,200,80,24,12],[58,7,3,72,
  const G=S[n].map(w=>w.slice(1).map((v,i)=>(v-w[i])/2));
  const X=G.map(g=>g.flatMap(x=>[x&1,x>>1&1,x>>2&1]));
  const F=new Map(), tips=[];
+ for(const g of G){
+   let a=g.slice(0,-1), has3=false;
+   for(let i=0;a.length;i++){
+     if(i>=2 && a.at(-1)===3)has3=true;
+     a=a.slice(1).map((v,p)=>Math.abs(v-a[p]));
+   }
+   assert(has3);
+ }
  G.forEach((g,i)=>{
    let a=g, key;
    for(let t=0;a.length>1;t++){
@@ -76,6 +88,11 @@ for (const [n,k,j,count,count0,all,cross] of [[57,10,1,200,80,24,12],[58,7,3,72,
  }else{
    assert(V.filter(t=>C[t]===full).join()==='84');
    assert((C[0]^C[68])===full);
+   const T=[43,84,127];
+   for (const e of [-1,...T]){
+     const b=u=>Number(T.reduce((s,t)=>s+(t===e?0:X[u][t]),0)>=2);
+     assert(E.every(([u,v])=>b(u)!==b(v)));
+   }
  }
  const p=(d,j)=>{let x=0n;for(let i=0;i<=d;i++)if((i&d)===i)x|=1n<<BigInt(i+j);return x;};
  let min=Infinity;
