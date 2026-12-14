@@ -1,6 +1,6 @@
 # One flag curve recovers the signed bank with four control sheets
 
-**Exact.** Given an upper bound L on the sum of the old sheets, append two positive and two negative control primes, all larger than every old prime, and read only the full-denominator flag of the resulting signed star. This one curve determines the entire original signed bank, including unknown ranks and empty or singleton sign groups. It uses O(L+1) integer center flags in three prescribed intervals; the intervals need not cover the large gaps between controls. It needs no original flag curve, cost magnitude, physical scale, or exact tail value. This trades more control sheets for fewer separately configured curves.
+**Exact.** Given an upper bound L on the sum of the old sheets, append two positive and two negative control primes, all larger than every old prime, and read only the full-denominator flag of the resulting signed star. This one curve determines the entire original signed bank, including unknown ranks and empty or singleton sign groups. It uses O(L+1) integer center flags in two prescribed intervals; the intervals need not cover the large gaps between controls. It needs no original flag curve, cost magnitude, physical scale, or exact tail value. This trades more control sheets for fewer separately configured curves.
 
 ## Four separated spectral bands
 
@@ -13,7 +13,7 @@ b:     P_−(x)G_+(x⁻¹)
 −a:    G_−(x)P_+(x⁻¹)
 b−a:   P_−(x)P_+(x⁻¹)
 ```
-Here labels are the additive shifts of the listed polynomials. Each unshifted factor product lies in [−L,L]. Pairwise distances between band centers exceed 2L+2, so the bands cannot collide. Read only the three noncentral bands, adding one adjacent flag location at each end for the second difference. This proof allows bands 0, b, or −a to vanish. The cross band b−a never vanishes.
+Here labels are the additive shifts of the listed polynomials. Each unshifted factor product lies in [−L,L]. Pairwise distances between band centers exceed 2L+2, so the bands cannot collide. One can read the three noncentral bands (and the last section shows how to omit one), adding one adjacent flag location at each end for the second difference. This proof allows bands 0, b, or −a to vanish. The cross band b−a never vanishes.
 
 ## Recover both signs without factoring
 
@@ -30,5 +30,9 @@ The [earlier signed two-curve tomography](https://github.com/eliottcassidy2000/m
 ## Archive draws
 
 - [The half-twist CRT owner template](https://github.com/eliottcassidy2000/math/blob/f07538b63faec38e54f40511f120c5f139d06a14/04-computation/lrc_three_p_half_twist_eight_owner_template_thm3469.py) keeps old components distinct by moving their addresses. Here the shifts must be separated by the whole old support, not just a single sheet.
-- [Rooted and unrooted tournament subset decks](https://github.com/eliottcassidy2000/math/blob/f07538b63faec38e54f40511f120c5f139d06a14/05-knowledge/results/tournament_subset_deck_hierarchy_scout_codex_20260821.out) separate different marked views of the same object; the three band reads retain the same unknown sign groups instead of solving unrelated reconstructions.
+- [Rooted and unrooted tournament subset decks](https://github.com/eliottcassidy2000/math/blob/f07538b63faec38e54f40511f120c5f139d06a14/05-knowledge/results/tournament_subset_deck_hierarchy_scout_codex_20260821.out) separate different marked views of the same object; the band reads retain the same unknown sign groups instead of solving unrelated reconstructions.
 - [Guarded ternary and 998001 replay](https://github.com/eliottcassidy2000/math/blob/f07538b63faec38e54f40511f120c5f139d06a14/05-knowledge/results/guarded_ternary_collatz_reciprocity_998001_20261209/replay.cjs) distinguishes an address guard from the information coded inside it. The empty exponent gaps play that role here, so only the occupied windows need sampling.
+
+## Only two bands are necessary
+
+The cross band, multiplied by x to the positive sheet sum, is the ordinary unsigned product P_all: every factor 1+x^(−p) becomes x^(−p)(1+x^p). It recovers the entire **unsigned** bank by greedy cancellation: the least positive exponent of a nonempty product is its smallest prime, with coefficient one; divide out that factor and repeat. The b-band divided by the cross band supplies the positive signed group by the ratio algorithm. Subtract this group from the unsigned bank to recover the negative group. Thus the b and b−a windows alone suffice. No assumption of unique subset sums or integer factorization is needed.
