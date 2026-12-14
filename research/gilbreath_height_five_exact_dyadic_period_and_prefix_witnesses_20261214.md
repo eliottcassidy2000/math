@@ -18,6 +18,17 @@ A direct sieve through 18,000,000 gives a disagreement at j≤6 for every P=2^k 
 ```
 A sufficient infinite target is a first mismatch for every large dyadic P at an offset O(P): together with the established sublinear upper bound for s, it would close **only origin height five**. More general (o(P^{1/θ})) mismatch scales suffice for any of the fixed exponents θ>7/12 when the corresponding bound is available. No theorem proving such a growing family of mismatches is used.
 
+## Transporting rare seeds to rare first-failure signatures
+
+The [affordable-origin sieve](https://github.com/eliottcassidy2000/math/blob/1aa1cf3baa0f7b34641500104d3e4b48deb97f5b/research/gilbreath_rare_affordable_origin_quadratic_loglog_20261214.md) counts origins, not endpoints, so a multiplicity bound is needed before it can be used at the wall. The [right-edge strip](https://github.com/eliottcassidy2000/math/blob/e66742deb5df4c5bc4284faa04eada42e350e3d8/research/gilbreath_first_even_failure_forces_rightmost_mod_three_strip_20261214.md), [Hardy’s predecessor veto](https://github.com/eliottcassidy2000/math/blob/b8f0e94662422db52fbdcbabd6841bf31f95bb7d/research/hardy_gilbreath_height_five_white_run_endpoint_20261214.md) and [separated signatures](https://github.com/eliottcassidy2000/math/blob/5223c6f9c06f16e3eb09113e838669bb2f3c345c/research/gilbreath_height_five_endpoint_signatures_sparse_20261214.md) give that bound.
+
+Consider surviving height-five **first-failure signatures with a physical marked bridge**, not an assertion that a first failure exists. In addition to the two terminal strip tests and the timing test, require that the rightmost row-s cell has an actual height-5 top source paying the first two unit charges and then zeros to row s. This condition is necessary for a genuine height-five first failure. For a physical endpoint prime in [X,2X], put ℓ=log log X. The number of such surviving signatures is at most
+```
+(X/log X) exp(−(1/(2 log 2)+o(1)) ℓ²).
+```
+
+Indeed the terminal bridge starts from a marked top origin j inside [N−s,N], where N is the candidate endpoint depth and s the last odd wall depth. In a sufficiently large dyadic band of N all candidate endpoints share the same s, and the predecessor veto separates any two endpoints by at least s. For a fixed seed index j, all associated endpoints in that band lie in [j,j+s]. There are at most two, including both endpoints. By PNT the endpoints over physical [X,2X] lie in a bounded number of dyadic index bands. Also s=o(N), so every such origin has its prime in [X/2,2X] for large X, by PNT (for example p_⌊(1−ε)N⌋/p_N→1−ε for fixed ε). Finally the lower timing bound gives s≫(log log X)^(1/θ) for fixed θ<1, so the real bridge lasts past floor(log₂(log X/3)) steps and pays at most three units on that initial portion. The fixed-seed affordable-origin sieve applies on a bounded covering of [X/2,2X], preserving its coefficient. Multiplying by the bounded origin-to-endpoint multiplicity proves the claim. No statistical independence or classification of all failed endpoints is assumed. In particular, the same estimate is not yet proved for a list built from the residue conditions alone without a physical bridge.
+
 Replay (does not compute the integer triangle):
 ```js
 function offsets(L){
