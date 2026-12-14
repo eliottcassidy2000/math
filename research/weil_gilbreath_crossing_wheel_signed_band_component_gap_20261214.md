@@ -24,6 +24,81 @@ The five consecutive primes 313,317,331,337,347 have anchors at indices 0,2,4. I
 
 The three inputs used here are the [overlap atlas's common seam](https://github.com/eliottcassidy2000/abstract-structures/blob/1a84f2d9d0bf30240399e61226fc144481e9f64e/abstract-concepts/gilbreath-overlapping-spans-potential-radius-and-seam-gluing.md), [the exact wheel-rail gap example](https://github.com/eliottcassidy2000/math/blob/2b98236f1902036615f5b979383b8c071a2294fd/research/gilbreath_wheel_exact_margin_rail_inverse_20261214.md), and [the protected two-diagonal parity read](https://github.com/eliottcassidy2000/abstract-structures/blob/504d2a99b88b9e751bc92ca457adb6e99c15f253/abstract-concepts/wheel-floating-span-parity-slices.md). The gap bound is independent of whether integer determinant or Smith data recover a separate sign bit. It does not control several unrelated quota rows, or gaps after merging different wheel classes.
 
+## Extension: unknown wheel phases by Euclid's threshold lift
+
+The independently developed [zero-cycle mark lemma and the same prime fixture](https://github.com/eliottcassidy2000/abstract-structures/blob/1ef39dd5054b26707d420ae1eb38e8f0c5729a48/abstract-concepts/gilbreath-overlap-unit-marked-rail-and-zero-cycle-torsion.md) use a different legal rounding order. The band ceiling and fast witness above apply also when the inner wheel word is **not** fixed. Use [Euclid's threshold graph](https://github.com/eliottcassidy2000/math/blob/12ad8b521aa335e99dcf877d963a5486ee43fa7a/research/gilbreath_unknown_wheel_phases_threshold_lift_overlapping_spans_20261214.md): for one shared missed CRT class, the integral row H_(i,r)=floor((z_i-r)/W) has exactly one unit drop, which must be allowed. The identity z_i=W−1+Σ_r H_(i,r) lifts the comparison by repeating the original prefix coefficient on every threshold of its row. Compute zero cycles and J on this **lifted** difference graph, not on the original position graph. The same band guarantee and first-block LP ceiling follow at integer q (the LP uses the linear lifted score). Its graph size is polynomial in the numerical wheel. One need not list the unknown wheel words, and the unit steps project to actual integer-prefix changes within the shared wheel class. The test covers bands satisfying the stated width, not arbitrary exact margins or several independent rows. With B−A≥J−1 it is enough to check that the lifted real interval meets the band. On a narrower band one still has a meaningful exact obstruction if the containing affine rail misses it.
+
+In the 313–347 fixture the phase is in fact forced without prescribing any inner residues: the anchors already occupy both nonzero mod-3 classes. The two equal-shift interior labels initially occupy opposite nonzero mod-3 classes, so allowing either nonzero shift residue would put one interior label in the forbidden zero class. In half-gap units the lifted graph has J=12 and exactly the two scores 0,12 at radius 3. Hence [1,11] fails even with unknown phases, one short of the 12-integer guarantee. An additional random lifted replay ran 1,024 tests on wheels 3, 5 and 15; of 524 feasible cases, 203 attained the positive gap bound.
+
+### Lifted replay
+
+This first checks the exact graph of Euclid's threshold lift against the complete enumerated support, rather than comparing only extrema.
+
+```js
+
+const md=(a,m)=>(a%m+m)%m;
+function graph(d,locks,W,miss,k){
+ const N=(d.length+1)*W+1, O=N-1, es=[];
+ function put(u,v,c){es.push([u,v,c]);}
+ const at=(i,r)=>W*i+r;
+ function abs(i,j,c){for(let r=0;r<W;r++)put(at(i,md(r-c,W)),at(j,r),-Math.floor((r-c)/W));}
+ let h=0;
+ for(let j=0;j<=d.length;j++){
+  if(j){abs(j-1,j,k);abs(j,j-1,k);abs(j,j-1,d[j-1]-1);h+=2*d[j-1];}
+  for(let r=0;r<W;r++){
+   let u=at(j,r), v=at(j,(r+1)%W), wrap=+(r===W-1);
+   put(u,v,wrap);
+   if(miss.some(([p,a])=>md(h+2*r,p)===a))put(v,u,-wrap);
+  }
+ }
+ for(let [i,j,b] of locks){abs(i,j,b);abs(j,i,-b);}
+ for(let r=0;r<W;r++){put(O,r,-+(r>0));put(r,O,+(r>0));}
+ return {N,es};
+}
+function feasible({N,es}){
+ const a=Array(N).fill(0);
+ for(let k=0;k<N;k++){
+  let d=false;
+  for(let [u,v,c] of es)if(a[u]+c<a[v]){a[v]=a[u]+c;d=true;}
+  if(!d)return true;
+ }
+ return false;
+}
+
+function audit(d,s,L,W,miss,k) {
+ const {N,es}=graph(d,L,W,miss,k); if(!feasible({N,es}))return null;
+ const f=Array(N).fill(0),Q=Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>i===j?0:Infinity));
+ for(let j=0;j<d.length;j++)for(let r=0;r<W;r++){f[j*W+r]-=s[j];f[(j+1)*W+r]+=s[j];}
+ for(const [u,v,c] of es) Q[u][v]=Math.min(Q[u][v],c);
+ for(let k=0;k<N;k++)for(let i=0;i<N;i++)for(let j=0;j<N;j++)Q[i][j]=Math.min(Q[i][j],Q[i][k]+Q[k][j]);
+ const C=Array(N).fill(0),cl=Q.map((q,i)=>q.findIndex((v,j)=>v+Q[j][i]===0));
+ for(let i=0;i<N;i++)C[cl[i]]+=f[i];C[cl[N-1]]=0;
+ const J=Math.max(...C.map(Math.abs)),z=[0],h=[0],V=new Set();
+ for(const p of d)h.push(h.at(-1)+2*p);
+ function rec(i,t){
+   if(miss.some(([p,a])=>md(h[i]+2*z[i],p)===a))return;
+   if(L.some(([u,v,h])=>Math.max(u,v)===i&&z[v]-z[u]!==h))return;
+   if(i===d.length){V.add(t);return;}
+   for(let v=Math.max(1-d[i],-k);v<=k;v++){z[i+1]=z[i]+v;rec(i+1,t+s[i]*v);}
+ }rec(0,0);
+ const x=[...V].sort((a,b)=>a-b);if(!x.length)throw Error("empty");
+ const b=x.slice(1).reduce((r,y,i)=>Math.max(r,y-x[i]),0);
+ if(b>J)throw Error(JSON.stringify({d,s,L,W,miss,k,b,J,x}));
+ return {b,J,x};
+}
+let seed=351;const R=n=>(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>7)%n);
+let cnt=0,sharp=0,unknown=0;
+for(let t=0;t<1024;t++){
+ const n=2+R(4), d=Array.from({length:n},()=>1+R(7)),s=d.map(()=>R(2)?1:-1),W=[3,5,15][R(3)],k=R(5),L=[[0,n,0]];
+ if(n>3) L.push([1,n-1,R(3)-1]);const miss=W===15?[[3,1+R(2)],[5,1+R(4)]]:[[W,1+R(W-1)]];
+ const a=audit(d,s,L,W,miss,k);if(!a)continue;
+ cnt++;sharp+=+(a.b>0&&a.b===a.J);
+}
+const cold=audit([2,7,3,5],[1,-1,1,-1],[[0,2,0],[2,4,0],[1,3,0]],3,[[3,2]],3);
+if(cold?.J!==12||cold?.x.join()!=="0,12")throw Error(JSON.stringify(cold));
+console.log({cnt,sharp,cold});
+```
+
 ## Replay (JavaScript)
 
 ```js
