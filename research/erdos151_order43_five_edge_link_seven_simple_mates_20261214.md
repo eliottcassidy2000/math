@@ -1,0 +1,21 @@
+# Erdős #151 at order 43: the five-edge link cannot have seven simple mates
+
+**Restricted theorem.** If a graph of maximum degree nine has at least 43 vertices and an untouched degree-nine center, keep its nine neighbors S and any 33 outsiders. If its link has five edges and the resulting center has at least seven simple mates, a safe ten-set exists in the original graph. In the unresolved five-edge link case it therefore suffices to examine at most six simple mates. This is not unrestricted #151; the proof uses no structural assumption on the rest of the graph.
+
+Use the [exact two-contact support model](https://github.com/eliottcassidy2000/math/blob/21ac6008c7335220c75159946f144d2636a5d1cb/research/hadamard_erdos151_unmarked_center_order44_20261214.md). A simple mate M_a has a single free contact a in S. A support representative D_ab has exactly two contacts a,b; neither is required to be free. An exact pair involving a simple parent cannot repeat (two representatives plus that parent's mate would replace the parents safely). The graph H on the w simple parents, keeping all such supports between them, is triangle-free and K_(2,3)-free by the marked wedge obstruction. Use the [checked ceilings](https://github.com/eliottcassidy2000/math/blob/28b23cb6d5426edfa5b1ea06eab275eb6fdd9606/research/erdos151_touched_center_shadow_exact_support_ceiling_20261214.md): on seven, eight and nine sites they are 9,12,14.
+
+## Contact equality
+
+The contact supply of S is at most 62, so the number of outsiders with at least three contacts is at most w−4. At least 37−2w outsiders have exactly two contacts. The nonsimple sites have at most seven slots each; hence H has at least 5w−26 edges. For w=8 or 9 this exceeds the exact ceiling. For w=7 equality is forced: H has nine edges, at least fourteen exact two-contact outsiders touch the two nonsimple sites, and those sites have only fourteen contact slots. Thus each nonsimple parent x or y has an exact representative with every simple parent, and none of these fourteen representatives uses both nonsimple parents. Pair uniqueness and the fourteen saturated slots are essential here.
+
+## A rebate for a free mate pair, paid for by that same pair
+
+Let F be the **actual free-edge graph** among the seven mates, which includes the nine forced edges of H. For each pair a,b of simple parents and each z∈{x,y}, use the wedge z–a,z–b: swap z,a,b for D_za,D_zb,M_a,M_b. Each mate misses the representative having its own parent. The only possible newcomer cycle is a four-cycle, hence no triangle; the newcomers have no retained contacts. The representatives share z, so their edge, if present, is not free. If M_aM_b is not free, one crossed representative–mate edge must be free. It uniquely identifies its wedge (through z) and is never an internal H wedge's blocker. Consequently these two outside centers consume at least 2(21−|E(F)|) distinct free mate slots. A pair in F exempts exactly two wedges but spends exactly two slots of its own, so the unknown graph F cancels from the total bound.
+
+The internal wedges of H consume a further sum_a binom(deg_H(a),2) distinct slots. Indeed their mate pair shares the middle simple mate as a common neighbor and cannot be free; a crossed blocker serving two internal wedges would give a triangle of supports. At nine edges on seven sites this wedge sum is at least 15 (balanced degrees 3,3,3,3,2,2,2). Thus mates must collectively use at least
+```
+2|E(F)| + 2(21−|E(F)|) + 15 = 57
+```
+degree slots besides their seven parent contacts. They have only 7·8=56 available. The contradiction removes w=7 without needing to classify H at its edge ceiling.
+
+Together with the [six-or-more-edge link reduction](https://github.com/eliottcassidy2000/math/blob/02fcf31c375214d6011e0d17e86c6eb18eb69577/research/erdos151_untouched_degree_nine_center_order_46_20261214.md), a remaining untouched center at order 43 must have link P3 plus three independent edges and between four and six simple mates. The touched-center shadow ranges remain separate. The useful abstraction is a capacity charge that exactly pays for its own exemption; unlike deleting all covered wedges, it cannot use the same mate-pair slack twice.
