@@ -26,6 +26,14 @@ For primitive integers, gcd(S,B)=1 because S modulo a,b,a+b reduces to b²,a²,b
 
 More quantitatively, among primitive integer pairs a>b>0 with a≤H, the smallest j−1728 has order H⁻⁴. In a fixed neighborhood of t*=1+√3, j−1728 is comparable to (a/b−t*)², by the angular formula and the nonzero derivative of θ in t=a/b. In that neighborhood the nonzero integer a²−2ab−2b²=(a−t*b)(a−(1−√3)b) forces |a/b−t*|≫b⁻²; outside it j−1728 is bounded away from zero. For the matching direction take x+y√3=(2+√3)^k and a=x+y,b=y. Then a²−2ab−2b²=1 and the pairs are primitive. Their heights grow geometrically with bounded ratios, giving the matching upper bound at every sufficiently large H. This is the Pell approximation to the angle that balances the two j sheets, not a dynamical claim about the underlying gaps.
 
+The height constant is also exact: liminf_{a→∞} a⁴(j−1728)=1728, with b allowed to vary over the primitive pairs. Write t=a/b, δ=t−t*, and d=a²−2ab−2b². The derivative θ'(t) is −√3/[2(t²+t+1)], and j−1728=1728 tan²(6(θ−π/12)). Since d=b²δ(2√3+δ) and t*²/(t*²+t*+1)=2/3, Taylor expansion gives
+```
+a⁴(j−1728) / d² → 1728
+```
+along every sequence with t→t*. Any bounded normalized sequence must approach t*; since d is a nonzero integer, its liminf cannot be smaller. The positive Pell powers give d=1 and attain the limit. In fact any sequence attaining the limit must eventually have d=1: d=−1 is impossible modulo 3 after writing d=(a−b)²−3b².
+
+[Riemann's concurrent proof](https://github.com/eliottcassidy2000/math/commit/1012c5f0c613636c6fe9c25049b5af536e7083a6) also proves the rational involution, twist and non-integrality, by a different route, and checks that all primitive width pairs arise from actual Farey parents. The Pell height bound and sharp liminf above are a further refinement.
+
 ## Exact replay (optional)
 
 ```js
