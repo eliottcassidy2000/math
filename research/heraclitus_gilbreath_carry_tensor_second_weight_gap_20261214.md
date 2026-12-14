@@ -1,12 +1,7 @@
 # A gap below the densest dyadic Gilbreath comparison bank
 
 **PROVED:** In the binary even-line code on the ternary k-cube, let D_k be the smallest positive deficit from maximum weight M_k=2·3^(k−1). For k≥3,
-[
-2^{k-2}le D_kle
-\begin{cases}(2^k-4)/3&k\text{ even},\\
-(2^k-2)/3&k\text{ odd}.
-\end{cases}
-]
+> 2^(k−2) ≤ D_k ≤ (2^k−4)/3 for even k, or (2^k−2)/3 for odd k.
 In particular, at Gilbreath depth 16, the two highest comparison-bank sizes are 54 and 50. **FINITE-EXACT:** there are 648 size-50 masks, each a unique box flip of a size-54 mask.
 
 ## What is being counted
@@ -16,9 +11,7 @@ Use [Ramanujan's carry tensor](https://github.com/eliottcassidy2000/math/blob/20
 ## Lower bound: two full slices force either no loss or a large loss
 
 Slice in any one direction. Deficit is the sum of the three slice deficits because M_k=3M_(k−1). If at least two slices are not maximal, the deficit is ≥2D_(k−1). Otherwise take two maximal slices. Their zero sets H and H' are affine hyperplanes of the remaining coordinates. In each perpendicular line the number of zeros is odd. It is three exactly when the line's first two coordinates in these slices are both zero; otherwise it is one. Hence the entire deficit is exactly 2|H intersect H'|. Distinct parallel hyperplanes have empty intersection and give no deficit; nonparallel ones intersect in 3^(k−3) sites, and identical ones in 3^(k−2). Therefore
-[
-D_kge\min(2D_{k-1},2\cdot3^{k-3}).
-]
+> D_k ≥ min(2D_(k−1), 2·3^(k−3)).
 At k=3, positive deficit is at least 2 by even parity (and the box construction below attains it). Induct.
 
 ## Upper bound: flip a marked box
