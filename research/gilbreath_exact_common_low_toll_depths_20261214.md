@@ -1,0 +1,14 @@
+# Exact common pulse depths for two low-toll ribs
+
+This refines [paired dyadic rigidity](https://github.com/eliottcassidy2000/math/commit/3084301562f99f752ab0629af91e0f6c045e0794) and [Gauss's integer last-mark rule](https://github.com/eliottcassidy2000/math/blob/cadbe7c89a2dcadb12f4a39ca6be99e4f1a83253/research/gilbreath_bilateral_toll_last_mark_20261214.md). Work with a nonconstant word of \(t\) positive divided gaps, so that actual gaps are multiples of \(m\). Both edge sums can be at most two only with first gap 1 at each end and exactly one later unit toll on each side. The two later tolls occur at the same depth \(r\). In fact the possible depths are **exactly** the nonzero binary suffixes of \(t\) cut immediately after a set bit below its highest bit:
+\[
+1\le r<t,\qquad
+t\equiv r\pmod{2^{\lfloor\log_2 r\rfloor+1}}.
+\]
+There are \(\mathrm{popcount}(t)-1\) such depths. Each is attained in the positive \(\{1,2\}\) palette, without a primality claim.
+
+To see the common mark directly, the first nonzero entry of an integer row reaches the appropriate edge at the first possible later depth, unchanged. Hence if an edge is zero at every subsequent depth of its cone, the entire next row is zero. Thus the last depth with a nonzero edge on either side is the last nonzero row, which is constant; both sides pay the same last amount there. If the original word is nonconstant, that depth is positive, so positivity at depth zero and the budget of two give the indicated two unit marks.
+
+The two Pascal edge bit vectors are both \(e_0+e_r\). Inverting the left one gives the top parity string \(b_i=1+\binom{i}{r}\bmod2\). The other edge has the same two marks exactly when this string is a palindrome. Put \(B=2^{\lfloor\log_2 r\rfloor+1}\). The sequence \(\binom{i}{r}\bmod2\) is periodic with least period B: Lucas describes its active residues as the supermasks of r, and the top bit required by r rules out period B/2. Its active residues are \(r+\operatorname{submasks}(B-1-r)\). Reflecting across \(i\mapsto r-1-i\bmod B\) preserves them by complementing the free bits. If \(t<B\), the first active index r has a reflection strictly before r, impossible. If \(t\ge B\), the palindrome condition tests every residue of the period, so reflection across \(t-1-i\) works exactly when its composition with the known reflection is a period. This is \(t\equiv r\bmod B\). In that case choosing the positive divided gap 1 on odd parity and 2 on even parity makes every positive-depth row binary; thus the parity ledger is the exact integer ledger and realizes both two-unit budgets. Large outside seeds can ensure both ribs stay on their original sides until the seam.
+
+For actual prime runs with neither reflection, any such two-toll tapes have equal paid totals, so the seam read reduces to the absolute difference of their exterior seeds. The theorem does not supply those prime tapes or bound that exterior mismatch.
