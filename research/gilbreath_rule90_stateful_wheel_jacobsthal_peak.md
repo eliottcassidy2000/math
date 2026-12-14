@@ -58,3 +58,37 @@ for(const [Q,want] of [[3,3],[5,2],[15,9],[21,9],[35,4],[105,15],[1155,24],[5005
 }
 console.log({words});
 ```
+
+## How many high symbols are actually necessary at the optimal peak?
+
+[Shannon's concurrent derivation](https://github.com/eliottcassidy2000/math/commit/01ec739e8de6e790a5067058a408ce36592bf690) also obtains the phase gap and cumulative span. A different resource is the number of distinct physical symbols kept at the same optimal peak. Greedy next-safe can use many more than necessary. For a candidate set H⊆{1,…,G(Q)}, draw the edge t→t+k mod Q between safe states for each k∈H. Arbitrary bit words are encodable with a fixed suitable start iff this graph contains a directed cycle: zeros insert pauses, and an indefinitely repeatable one step needs a cycle in a finite graph. Conversely arbitrary finite all-one words imply a directed cycle even if the start can vary. The cap value G(Q) must occur in H (a cycle cannot cross the maximal gap otherwise). If 3|Q only multiples of 3 need consideration. This criterion separates peak, total span, and hardware palette size: compressing the palette can increase total span, since the walk can skip safe addresses.
+
+At Q=5005, the optimal peak is 17. The next-safe rule uses 13 different high multipliers, but four suffice, namely {5,6,15,17}. No bank of three or fewer attains that peak, by checking all candidate banks containing 17. At Q=105 the minimum is three, with {3,9,15}; next-safe uses four. At Q=1155 it is five, with {3,9,15,18,24}; next-safe uses seven. These are exact finite state counts, with acyclicity tested by removing vertices of zero in-degree. They are not claims about arbitrary nonalternating rails.
+
+```js
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function opt(Q){
+ const S=[];for(let t=0;t<Q;t++)if(gcd(4*t-1,Q)===1&&gcd(4*t+1,Q)===1)S.push(t);
+ const id=new Int32Array(Q).fill(-1);S.forEach((t,i)=>id[t]=i);
+ const G=Math.max(...S.map((t,i)=>(S[i+1]??Q)-t));
+ const D=Q%3?1:3,A=[];for(let k=D;k<G;k+=D)A.push(k);
+ const E=Array.from({length:G+1},(_,k)=>S.map(t=>id[(t+k)%Q]));
+ let checks=0;
+ function cycle(C){
+  checks++;
+  const T=new Int32Array(S.length);
+  for(const k of C)for(const j of E[k])if(j>=0)T[j]++;
+  const queue=[];for(let i=0;i<S.length;i++)if(!T[i])queue.push(i);
+  for(let p=0;p<queue.length;p++)for(const k of C){const j=E[k][queue[p]];if(j>=0&&--T[j]===0)queue.push(j);}
+  return queue.length<S.length;
+ }
+ for(let n=1;n<=7;n++){
+  function go(k,C){
+   if(C.length===n-1)return cycle([...C,G])?[...C,G]:null;
+   for(let j=k;j<=A.length-(n-1-C.length);j++){const p=go(j+1,[...C,A[j]]);if(p)return p;}
+  }
+  const a=go(0,[]);if(a)return {Q,G,a,checks,greedy:[...new Set(S.map((t,i)=>(S[i+1]??Q)-t))].sort((a,b)=>a-b)};
+ }
+}
+for(const Q of [3,5,7,15,21,35,105,165,385,1155,5005,15015])console.log(opt(Q));
+```
