@@ -27,3 +27,7 @@ If 3 is absent (probability \(1/2\)), the two local generators have independent 
 \end{array}
 \]
 Combining the local and counting tables gives \(7/8\) norm passes and \(3/4\) marked local passes, with error \(O(1/\log X)\) in the proportions at discriminant bound \(X\). The precise false positives come from the \(\mathbb Q_3(\sqrt3)\) completions. The multiplicative carrier has one extra independent squareclass read, but this distinction is local at 3: it does not certify lifts over the global field or change Erdős #600.
+
+## Requiring the very same norm point at 3
+
+The [common-point fiber-product test](https://github.com/eliottcassidy2000/math/blob/88a862d2b641cbec9f99c4f86abdb94dd330c76c/research/hall_paired_quartic_common_norm_point_at_three_20261214.md) requires even residue degree, or ramification index divisible by 4 together with square 3. In a multiquadratic completion at 3, the ramification index is at most 2, so only the first option occurs. In the displayed table the unramified quadratic and biquadratic columns pass, giving density **5/8** of nonreal biquadratic fields. Hence the three successive tests have densities **7/8, 3/4, 5/8**: the first lost eighth is the completion by sqrt(3), and the next lost eighth is the completion by sqrt(−3). For imaginary quadratic fields under the earlier radicand ordering these are **5/8, 1/2, 3/8**. The last statistic is a synchronized test *only at 3*; this does not assert everywhere local solubility of the fiber product.
