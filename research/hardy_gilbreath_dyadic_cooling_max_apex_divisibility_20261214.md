@@ -41,3 +41,33 @@ let last=w;for(let i=0;i<31;i++)last=step(last);
 if(p!==317||!last.every(x=>x===1)||vanish(w)!==32)throw Error("wheel tape");
 console.log("Passed exact cap censuses, analytic witnesses, and the 32-gap wheel tape.");
 ```
+
+
+## Stronger endpoint theorem, exact ceiling probability, and caps three and five
+
+The preceding local lemma actually holds in a stronger form for **real** \(H>0\): an apex equals \(H\) if and only if every top entry on its ancestor interval is either \(0\) or \(H\), and the scaled binary Pascal read there is odd. Induct on depth as before, but use endpoint rigidity instead of parity. One parent is \(H\), so all but the new extreme of the zero parent's top window lie in \(\{0,H\}\) by induction. If that extreme were strictly interior, only the corresponding extreme branch could see it; at each fold that branch's value is either the original \(x\) or \(H-x\), since its sibling subtree has binary-scaled data. Both values are strictly interior. Therefore the zero parent forces the missing entry to be an endpoint too. Conversely, on endpoint data the signless difference is XOR after scaling.
+
+For an independent identically distributed input supported on \([0,H]\), put \(a=\Pr(X=0)\), \(b=\Pr(X=H)\), and let \(w=2^{\operatorname{popcount}(t)}\). The exact probability of a depth-\(t\) ceiling hit is
+\[
+(a+b)^{t+1-w}\,\frac{(a+b)^w-(a-b)^w}{2}.
+\]
+The \(w\) cells with odd Pascal coefficients must have an odd number of \(H\)'s, and all other ancestors may independently use either endpoint. This is not a formula for a near-ceiling event or for an actual prime tape.
+
+On a dyadic ring \(N\ge4\), cap three has sharp cooling time \(2N-2\), and cap five has sharp cooling time \(2N-1\). If the sum of the original entries is even, parity becomes uniform already at \(N-2\): the Pascal kernel then has ones at exactly the even offsets, and the two index parity sums agree. For cap three this leaves normalized cap one, and for cap five it leaves normalized cap two, so both vanish by \(2N-2\) in this branch. For odd total sum, row \(N-1\) is all odd. If the original tape is all endpoints it is a scaled binary tape and dies by \(N\). Otherwise the endpoint theorem rules out the original full cap at row \(N-1\). At cap three that makes the row constant 1; at cap five it leaves normalized cap one. Thus the upper bounds follow. The cap-five bound is attained by the cap-four seed. At cap three take a 3 at site zero and a 1 at site one, all else zero. The row at \(N-2\) is all odd because the binary parity tape consists of two adjacent ones. Exactly one ancestor window at that depth misses the 1: the window from site 2 through site 0, whose lone 3 is at the extreme. It contributes a 3, whereas every other position is a 1. One binary impulse after normalization takes \(N\) more steps, giving equality.
+
+```js
+function value(a,ring=false){let t=0;while(ring?a.some(Boolean):a.length>1){a=Array.from({length:a.length-(ring?0:1)},(_,i)=>Math.abs(a[i]-a[(i+1)%a.length]));t++;}return ring?t:a[0];}
+for(let d=0;d<=7;d++){let hits=0;for(let j=0;j<4**(d+1);j++){
+ const a=Array.from({length:d+1},(_,i)=>(j>>(2*i))&3);
+ if(value(a)===3){if(a.some(x=>x!==0&&x!==3))throw Error("endpoint");hits++;}
+ }if(hits!==2**d)throw Error("count");}
+for(let N=4;N<=256;N*=2){
+ const a=Array(N).fill(0);a[0]=3;a[1]=1;if(value(a,true)!==2*N-2)throw Error("cap3");
+ const b=Array(N).fill(0);[b[0],b[1],b[2]]=[4,2,1];if(value(b,true)!==2*N-1)throw Error("cap5");
+}
+for(const [N,H] of [[4,3],[8,3],[4,5]]){
+ let best=0;for(let j=0;j<(H+1)**N;j++){let x=j;const a=Array.from({length:N},()=>{const v=x%(H+1);x=Math.floor(x/(H+1));return v;});best=Math.max(best,value(a,true));}
+ if(best!==2*N-(H===3?2:1))throw Error("ring census");
+}
+console.log("Maximum cones through depth 7, exact small-ring censuses, and sharp seeds through 256 verified.");
+```
