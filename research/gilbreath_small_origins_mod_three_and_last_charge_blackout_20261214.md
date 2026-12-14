@@ -27,3 +27,26 @@ For wall depth at least three, a raw 5 with an orange descendant first needs a t
 A zero second toll would require two adjacent 1s or two adjacent 5s on the raw row, since it compares one of the first two inputs to the next new one. Each pair exhausts the classes mod 3; the only possible beginning exception, the actual (1,1), cannot be next to a raw 5 there because the next gap is 2. A second toll of 2 would leave height 2 and force row two even, but the fixed initial (1,1,2) gives odd row-two entry 1. Therefore the second toll is also 1. Reading the new raw neighbor off the absolute difference gives, up to reversal, **(5,1,2), (4,5,1), (6,5,1)**, with the path using the indicated 5→4→3. For the rest, a final 3 requires all zero siblings; a final 2 requires exactly one height-1 sibling, with its charge entering no earlier than the last zero block of the wall parity tape. If this is the first orange cell, the last-charge blackout sharpens the condition for final 3 too. These are restrictions on a small remaining source tier, not full elimination of height 5.
 
 Connections: [Euler's parity-rise budget](https://github.com/eliottcassidy2000/abstract-structures/blob/d326a42a28101cfa687ecb8b177b8125ced825f2/cards/marked-ray-escape/gilbreath-boundary-residue-rise-budget.md), [unimodular route gcd](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-unimodular-toll-route-gcd.md), [cap-two reset horizons](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/guarded-computation/gilbreath-cap-two-no-hidden-cancellation.md) and [cut-shared Rule 90 gluing](https://github.com/eliottcassidy2000/abstract-structures/blob/main/abstract-concepts/gilbreath-terminal-cut-common-borrow-register.md). The first gives the exact arithmetic budget, the second supplies the integer inverse, and the reset horizon locates where the charge can still occur on the actual black/white wall.
+
+## Mixed-modulus separator: height five cannot reach an odd orange wall
+
+The final-3 branch above is impossible at **every width**. Its remaining sibling tolls vanish, so the entire second row would be divisible by 3, whereas its leftmost entry is 1. The entire suffix condition is stronger than the parity-only route: it uses modulus 3 on the height-3 branch itself. Thus an orange wall cell of odd height needs a raw origin of at least 6.
+
+For the final-2 branch, let the wall depth be N and s<N be the latest odd depth on the same left wall. Put w=N−s. There is just one charge of 1 after depth two. Let that charge enter row d. All later siblings are zero, so row d is even and d>s. Just before that charge the route still has height 3. Its left index x at depth d−1 obeys x≤N−(d−1)≤w. All row-two inputs in its ancestor interval [x,x+d−3] are multiples of 3. Any row-two entry q≥w with q≤s−2 and value not divisible by 3 is in that interval (because x≤w and x+d−3≥s−2), and excludes the route. This is an overlap between a modulo-two deadline on the wall and a modulo-three obstruction along its interior.
+
+For example, the actual second-row entry at q=64 is 2. Consequently a height-five origin cannot contribute any orange wall cell when the latest odd wall depth lies within 64 steps and is at least 66. The analogous pairs (permitted trailing width, minimum latest-odd depth) are (8,10), (128,130), (1024,1026), (2048,2050), and (16384,16389). These use only a fixed finite prime prefix, not a census of those later endpoints. No bound on the length of the trailing zero block of the actual wall is established.
+
+```js
+const p=[];
+for(let x=3;p.length<16400;x+=2){
+ let prime=true;
+ for(let d=3;d*d<=x;d+=2)if(x%d===0){prime=false;break;}
+ if(prime)p.push(x);
+}
+const D=a=>a.slice(1).map((x,i)=>Math.abs(x-a[i]));
+const a=D(D(p.slice(1).map((x,i)=>(x-p[i])/2)));
+for(const w of [8,64,128,1024,2048,16384]){
+ const q=a.findIndex((x,i)=>i>=w&&x%3!==0);
+ console.log({w,q,cell:a[q],latestOddAtLeast:q+2});
+}
+```
