@@ -46,3 +46,18 @@ P=\operatorname{lcm}_{\ell\ {\rm labeled}}\operatorname{ord}_{\ell^{a_\ell}}(p^2
 with the empty lcm and the order at modulus one both set to one. Then this hybrid reads thickness uniformly **if and only if \(B<k+2P\)**.
 
 Indeed the degree-\(p^k\) field of the [optimal wild probe](https://github.com/eliottcassidy2000/abstract-structures/commit/6324750303b83fa67db7064dc1f57995cc4748dc) reads \(\min(k,r)\); if \(k=0\) this is the vacuous read. The unresolved tail starts at \(k\). The unmarked charts supply \(s\) and parity of \(r\), and the normalized labels distinguish two exponents of the same parity precisely when their difference is not a multiple of \(2P\). If \(B\ge k+2P\), take \(m=p^k,\ m'=p^{k+2P}\) and common principal unit \(w=1+p\). These measures agree in the unmarked comparison. In each labeled rail \(v_\ell(m)=0\) and the integer residues agree modulo \(\ell^{a_\ell}\), so the entire pointwise-labeled diagrams agree by the theorem. In the \(p\)-primary sector the norm confines all observable quotient coordinates to order at most \(p^k\). The ratio \(q'/q\) is a \(p^k\)-th power of a base element, so the same single geometric lift as in the [functor theorem](https://github.com/eliottcassidy2000/math/commit/a019d0ba06904ac33ded523ecbb66a60706cef9f) identifies all permitted point diagrams and all full modules through that depth. Thus adaptive mixing under these query caps cannot improve the threshold. The restriction on where labels are available matters: a field permitted for one sector does not lift another sector's labeling cap.
+
+
+## Partial labels trade exactly against principal-unit depth
+
+[Hadamard's principal-unit orbit](https://github.com/eliottcassidy2000/math/commit/df64b813315251610721f8329d6ec0700780f055) is the unmarked endpoint of another exact trade. Write \(q=p^m\omega(1+p)^c\), let \(v=v_p(m)\), \(b=v_p(c)\). Suppose \(m\) is already known (e.g. from one of the hybrid reads), or take the unmarked tame system and a full paired wild level \(p^j\) with \(j>v\), which itself determines \(m\). In the full wild module, insist that comparisons also fix \(\mu_{p^h}\) pointwise for some \(0\le h\le j\). Set
+\[
+D=\max\{h,j-\min(j,v)\}.
+\]
+When \(D>0\), the principal-unit coordinates indistinguishable from \(c\) are exactly the coset
+\[
+c+p^{\min(j,b+D)}\mathbb Z_p .
+\]
+When \(D=0\), the reduction modulo \(p^j\) is determined up to multiplication by a square unit. Equivalently one reads truncated valuation and, when nonzero, the quadratic character of the first nonzero digit. For \(p=3\) that character identifies that digit completely; in general it need not. If \(c\equiv0\bmod p^j\), the zero class stays a singleton at that precision in either case.
+
+Proof: the determinant-one comparison of extensions multiplies both Kummer coordinates by \(\alpha^2\), where \(\alpha\in(\mathbb Z/p^j)^\times\). Keeping \(\mu_{p^h}\) pointwise asks \(\alpha\equiv1\bmod p^h\). Fixing \(m\) asks \(\alpha^2\equiv1\bmod p^{j-\min(j,v)}\) when that exponent is positive. For odd \(p\), the squares of the allowed \(\alpha\) are exactly the units congruent to \(1\bmod p^D\) if \(D>0\): every such unit has a square root congruent to one at that depth, and squaring the marked \(\alpha\) preserves its depth. For \(D=0\) the allowed units are all squares, with the usual residue-field criterion. Multiplying \(c\) by those units proves both necessity and realization. In particular, to determine \(c\bmod p^n\) with \(n>b\), \(D>0\) and \(j\ge n\), the exact condition is \(\max\{h,j-v\}\ge n-b\). This says precisely how many labels buy back the digits lost by declining a deeper wild module. It assumes access to the full finite Galois module; it is not a claim about point diagrams.
