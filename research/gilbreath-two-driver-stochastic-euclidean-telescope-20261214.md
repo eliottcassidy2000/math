@@ -43,6 +43,10 @@ V_odd  = (1−r)s₀ z²/(1−(1−s₀)²z²).
 ```
 Multiply the reduced clock by G, retaining matching sort. There is no justification for treating unconditioned prime drivers as this Markov chain. A prime-side use would require an actual renewal or conditional domination theorem for the colored gap process near the anchored prime 3.
 
+## Exact shuffle with fixed counts
+
+Set U=u,V=v as formal marking variables rather than pz,qz. The same rational recursion gives the generating function G(u,v) of first-hit words, weighting each word by its letter counts. Appending an arbitrary suffix contributes 1/(1−u−v). Therefore the exact probability that a uniformly shuffled word with m letters a and n letters B resets by its end is [u^m v^n] G(u,v)/(1−u−v) divided by binom(m+n,m). For reset by time k, extract only the degree ≤k part of G before multiplying by the suffix factor. This gives the finite-bank counterpart to Neményi's large-bank shuffle asymptotic and needs no independence within the shuffle.
+
 ## Three remote archive reads
 
 - [Calkin–Wilf/Berggren ordinal transducers](https://github.com/eliottcassidy2000/math/blob/27ca02f81b3d81c25670c184265231853a5e4526/04-computation/calkin_wilf_berggren_ordinal_thm4057.py): the subtractive Euclidean address drives two registers with one transfer word, without conflating the reversed address.
@@ -51,7 +55,7 @@ Multiply the reduced clock by G, retaining matching sort. There is no justificat
 
 ## Replay
 
-The direct interval DP truncates after 620 steps at z≤.94, giving deterministic truncation error at most .94^621 (<2e−17); the comparison itself uses floating point. The derivation of the formulas above is exact.
+The direct interval DP truncates after 620 steps at z≤.94, giving deterministic truncation error at most .94^621 (<3e−17); the comparison itself uses floating point. The replay covers 819 distribution evaluations against an independent endpoint chain and 38,157 mean-bound cases. The derivation of the formulas above is exact.
 
 ```js
 const assert=(x,m)=>{if(!x)throw Error(JSON.stringify(m))};
