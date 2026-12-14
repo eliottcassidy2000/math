@@ -65,3 +65,11 @@ if(A.length!==2||B.length!==6)throw Error('witness');
 console.log({A,B});
 
 ```
+
+## The two baseline minima characterize prime cofactors
+
+On the unaugmented progression, put U=X_11/3 and V=X_23/66. They are coprime to their marked factors, are greater than 1, and satisfy U≡−1 mod 11 and V≡2 mod 23. Regardless of factorization, each admits the three centered ratios its whole value, 1, and its inverse. Using only these ratios gives the same baseline 2 and 6 decompositions as in the prime-cofactor computation. In fact **the first count equals 2 exactly when U is prime, and the second equals 6 exactly when V is prime**.
+
+For row 23 the fixed skeleton on 2,3,11 covers every exponent of 2: u−v−3w for u,v,w in {−1,0,1} ranges over all integers from −5 to 5, a complete set mod 11. The p sign permits either sign at each exponent. Thus every additional centered ratio of a composite V supplies an extra successful centered vector. Inversion sends an additional ratio to another additional ratio, so this supplies an extra unordered decomposition.
+
+For row 11, project residues to the order-five quotient by {±1} and label it with the image of 3 as unit. The fixed skeleton covers precisely quotient classes 0,±1, with both signs available from the p factor. If U=A·B with A,B>1, take the centered ratio A if its projected class is 0 or ±1. Otherwise its class is ±2, and the ratio A/B lands in ±1 because U projects to zero. Both are legitimate centered ratios (they correspond to divisors UA or A² of U²), and the chosen one is outside {U,1,U⁻¹}: A=B would make U a square, impossible for U≡−1 mod 11. This again gives an additional inverse pair. Accordingly the simultaneous baseline count pair (2,6) on this progression is not merely implied by, but equivalent to, primality of the two normalized cofactors for prime p.
