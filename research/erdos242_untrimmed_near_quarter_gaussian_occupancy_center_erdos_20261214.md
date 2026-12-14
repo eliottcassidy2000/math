@@ -21,6 +21,8 @@ Both converge absolutely, and \(\gamma\) below denotes Euler's constant. Then
 \]
 In particular \(\mathbb E H-\mathbb E R=CT\log T+O(T)\). These are distinct rows of the stated **one-target** certificate, not all decompositions, not an all-prime assertion, and not a centering claim for the [three-target law](https://github.com/eliottcassidy2000/abstract-structures/commit/d92048c815575f7aecb6aece4b6544d33caa9fdc).
 
+[Weil’s concurrent untrimmed law](https://github.com/eliottcassidy2000/math/commit/ff9f2981ee7c31011602baa7b09d83ab128a8dd7) independently proves the saturation correction to order \(L\) and also gives the variance asymptotic. The additional result here is the closed centering expansion through order \(T\) with \(o(T)\) error, via the size-biased Euler product in the final section.
+
 ## Row saturation transfers to actual primes
 
 For auxiliary \(q\), the eligible categories \(m\) occupy distinct reduced residue classes \(-m\bmod q\), since \(q>M\). In the independent model each \(q\) selects at most one eligible category, with probability \(1/(q-1)\) per category, independently across \(q\). Write \(a_{qm}=1/(q-1)\) when \(q\equiv-1\bmod m\), zero otherwise, and \(\lambda_m=\sum_q a_{qm}\). Uniform Siegel–Walfisz from the [baseline sieve](https://github.com/eliottcassidy2000/math/commit/149465a8b9a3935fc96d4214045d24db0e34a24f) gives \(\lambda_m=T/\phi(m)+O((\log X)^{-K})\) for every fixed \(K\).
