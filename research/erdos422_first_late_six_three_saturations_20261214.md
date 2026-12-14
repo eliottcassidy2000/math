@@ -52,3 +52,18 @@ for(const [a,b,W] of rows){
  if(max>=7)throw Error([a,b,W]);
 }
 ```
+
+## Addendum: an upstream bound that grows with the return index
+
+Both rebound tests can be placed at or before row n−10. To see this for the seven at c, first rule out Q(n−4)=7. If that value were 7, the saturation at n−5 would give Q(r)=6 at r=n−4−Q(n−6), since the other first address at row n−4 is one. The only possible r before the first late six are 9, 10, 11. At the saturated row n−5 its predecessor address is thus r−1, so the backward inequality with e=0 gives Q(n−7)≤Q(r−1)≤6, a contradiction. Consequently Q(n−4)≥8 and c+1≤n−10. The other rebound ends exactly at j=n−10.
+
+Write B=Q(c+1), L=Q(j−1). The two pairs of successive values are
+```
+(7,B),             (L,n−2−B),     with L≤B−7
+```
+by the backward read through the saturated row j+1. Here Q(δ)≤δ is legitimate since δ is an earlier positive index of the defined recurrence. Let J be the greatest upward increment through row n−10, and R the greatest consecutive ratio there. These two pairs give
+```
+B−7 ≤ J,           n+5−2B ≤ J,     hence n ≤ 3J+9;
+B ≤ 7R,             n−2−B ≤ R(B−7), hence n ≤ 7R²+2.
+```
+Equivalently a first late six forces an upstream rise of size at least ceil((n−9)/3) and an upstream ratio at least √((n−2)/7). The two bounds may be witnessed by different pairs. These are conditional horizon tests on actual upstream jumps, not assumptions that the jumps remain uniformly small. They are specific to the six stencil and permit earlier sevens, unlike the separate [quantitative first-low-return analysis for thresholds 8–16](https://github.com/eliottcassidy2000/math/commit/177034324de26f8cc319ff1db261696d18551213).
