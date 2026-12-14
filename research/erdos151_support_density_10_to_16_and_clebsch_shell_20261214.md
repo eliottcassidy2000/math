@@ -100,11 +100,19 @@ function exact(n,target){
 
 for(const [n,m] of [[10,18],[11,21],[13,28]])if(exact(n,m).yes)throw Error("upper");
 const V=Array.from({length:32},(_,x)=>x).filter(x=>pop(x)%2===0);
-const order=[0,15,17,30,3,12],out=[];
-for(let k=0;k<=6;k++){
+const order=[0,15,17,30,3,12,18,29,5,10,20,27,6,9,23,24],out=[];
+for(let k=0;k<=16;k++){
  const P=V.filter(x=>!order.slice(0,k).includes(x));let m=0;
  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)m+= +(pop(P[i]^P[j])===4);
  out.push(m);
 }
-if(out.join()!=="40,35,31,27,24,20,17")throw Error(out);
+if(out.join()!=="40,35,31,27,24,20,17,14,12,9,7,5,4,2,1,0,0")throw Error(out);
 ```
+
+## Addendum: the same nested chain is extremal at every width through sixteen
+
+Continue the deletion list with 18,29,5,10,20,27,6,9,23,24. The full edge-count list, from width 16 down to the empty graph, is
+```
+40,35,31,27,24,20,17,14,12,9,7,5,4,2,1,0,0.
+```
+The widths seven through nine are the exact [small support ceilings](https://github.com/eliottcassidy2000/math/blob/1811294843988b8036a2449735eca98154b6c1f0/research/erdos151_exact_simple_support_density_7_8_9_20261214.md). For six sites, a putative eight edges force maximum degree at least three. Maximum degree at least four gives fewer than eight by the root-neighbor bound, and at degree three the two second-shell sites must each see two of the three first-shell sites and also be adjacent to each other. Their two-subsets overlap, giving a triangle. At width five, Mantel equality for six edges is K₂,₃; alternatively a degree-three pivot leaves room for at most five and higher degree is weaker. Width at most four follows directly from Mantel. Thus this single chain attains the extremal maximum **at every width 0–16**, not only at those widths computed by the search. It is a nested sequence for the triangle/codegree support obstruction, not a nested construction of counterexamples to #151.
