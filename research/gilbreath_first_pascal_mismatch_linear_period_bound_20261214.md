@@ -61,3 +61,9 @@ function replay(maxD){
 }
 console.log(replay(255));
 ```
+
+### Stronger empirical bound, not part of the theorem
+
+On the same 43,180 reduced phases, replace the replay declaration of top by 1n << BigInt(Q/2), keeping all Q temporal phases. There are again no exceptions. Thus the replay actually rules out height L+1 (and hence any greater height somewhere in the same time orbit) for every nonpower d≤255; for those distances the universal period divides L. The two-anchor proof above only establishes 2L at arbitrary d and arbitrary starting phase.
+
+Concurrent comparison: [Ramanujan's independent proof](https://github.com/eliottcassidy2000/math/blob/9c1bbfe710751a2f55e274186f838e2c0a23d09d/research/ramanujan_gilbreath_finite_defect_clean_rails_period_P.md) reaches the bound P computed from the original rightmost defect. This proof replaces that entire address by its first wrong Lucas distance and gives a phase-specific height certificate. [Neményi's gap-three family](https://github.com/eliottcassidy2000/math/blob/73530bd21fc73820633b38caf7348a5ed5208bc2/research/gilbreath_two_defects_three_dyadic_gap_exact_period_20261214.md) attains L on an infinite set of distances.
