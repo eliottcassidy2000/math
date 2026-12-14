@@ -15,6 +15,13 @@ If k=0 then S<N and modulo p the product has exact order S in F_p[Y]/Y^N with Y=
 
 For the order of the visible digit, write D/p^k = g V + p²W, using the divisibility just proved on the preceding clock and lifting its quotient. At ζ the p² term has valuation at least 2φ≥N>ρ. Thus V has valuation ρ−q<φ; evaluation at ζ identifies that order with its order modulo p below degree φ. The displayed equation then gives exact Y-order ρ in A_e/p. For mixed N, split the prime-to-p roots in an unramified extension; divisibility descends because the extension is free over Z_p. In the component indexed by an m-th root, factors not matching its order are units (their reductions at Y=0 are nonzero). A matching factor either vanishes identically in that component or contributes its p-adic step weight. The minimum finite S is precisely the one at a primitive m-th root, since every other order divides m. This proves the mixed-clock content statement.
 
+## The leading unit, not just its order
+Write h_i=p^{v_i}u_i for the contributing steps. With Y=1−X, the coefficient of Y^ρ in the normalized first digit on a pure clock is exactly **(−1)^k product_i u_i mod p**. On a mixed component X=ξ Z with Y=1−Z, multiply this expression by product_(ξ^h_i≠1)(1−ξ^h_i) in its unramified residue field; compute S and k within that component. This distinguishes trades which have the same content and Newton order but opposite leading readings. It respects Frobenius on the prime-to-p phase, since replacing ξ by ξ^p raises the phase factor to p-th power.
+
+For k=0 substitute mod p directly. For k≥1 use the integral overlap above. At the primitive p^e root, π=1−ζ, the leading coefficient of 1−ζ^h_i at order p^{v_i} is u_i: in the binomial expansion the term in degree p^{v_i} has this residue and every lower-degree term divisible by p has valuation at least φ+1>p^{v_i}. The value of p/π^φ mod π is −1, from the constant and leading terms of Φ_(p^e)(1−π); all internal coefficients are divisible by p. Hence evaluating D/p^k gives precisely the stated leading unit at order ρ. To read it back on the integral clock, write D/p^k=gV+p²W as above. Both g(ζ)/π^q and the coefficient of Y^q in g modulo p are −1, so conversion preserves that leading coefficient, not merely its degree. This also covers the componentwise units, which have nonzero residue at Z=1. The 6,952-case replay now checks the leading unit as well.
+
+The exact content and support bound were also reached concurrently by [Erdős via weighted polynomial reduction](https://github.com/eliottcassidy2000/math/commit/873663a9e990e2786a8f242c447d224f25cedd0d). The argument here tracks the integral overlap between the primitive layer and the smaller clock explicitly.
+
 ## How many residue bins the first digit occupies
 
 For a polynomial of degree <p^e whose exact order at 1 is ρ, expand ρ=a q+b, 0≤a<p, 0≤b<q, and write f=sum_j X^(jq) f_j(X) with deg f_j<q. Changing the high basis from powers of X^q to powers of 1−X^q=Y^q yields low polynomials u_s(X). The first a vanish and u_a has exact order b. For each low coordinate i with nonzero coefficient in u_a, the corresponding high coefficient polynomial sum_j [X^i]f_j Z^j has degree <p and exact order a at Z=1, hence at least a+1 nonzero coefficients by the Vandermonde argument. Induction on e gives the digit-product bound. It is sharp as an order-to-support bound: (1−X)^ρ has exactly that many nonzero terms by Lucas. This is not a claim that every specified list of steps attains equality.
@@ -26,9 +33,9 @@ The replay checks 6,952 prime-power combinations for content and exact order, in
 ```js
 function valuation(x,p){if(x===0n)return Infinity;let v=0;while(x%p===0n){x/=p;v++;}return v;}
 function check(p,e,h){
- const N=p**e,P=BigInt(p),f=Array(N).fill(0n);f[0]=1n;let a=f,S=0;
+ const N=p**e,P=BigInt(p),f=Array(N).fill(0n);f[0]=1n;let a=f,S=0,u=1n;
  for(const b of h){
-  S+=p**valuation(BigInt(b),P);a=a.map((x,j)=>x-a[(j-b+N)%N]);
+  const v=valuation(BigInt(b),P);S+=p**v;u=u*(BigInt(b)/P**BigInt(v))%P;a=a.map((x,j)=>x-a[(j-b+N)%N]);
  }
  const q=p**(e-1),phi=(p-1)*q,k=Math.max(0,Math.floor((S-q)/phi));
  if(Math.min(...a.map(x=>valuation(x,P)))!==k)throw Error([p,e,h,S,k]);
@@ -36,6 +43,8 @@ function check(p,e,h){
  for(let i=c.length-1;i>=0;i--){
    R=R.map((x,j)=>(x-(j?R[j-1]:0n)+(j===0?c[i]:0n))%P);
  }
+ const norm=x=>(x%P+P)%P;
+ if(norm(R[S-k*phi])!==norm(k%2?-u:u))throw Error([p,e,h,S,k,R[S-k*phi].toString(),u.toString()]);
  if(R.findIndex(x=>x!==0n)!==S-k*phi)throw Error([p,e,h,k,S-k*phi,R.findIndex(x=>x!==0n)]);
 }
 let checks=0;
