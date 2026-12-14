@@ -1,6 +1,6 @@
 # A bounded wheel surrogate can retain the actual prime anchor and fail forever
 
-**PROVED for wheel-screened integer sequences, not for primes.** For every finite prime prefix beginning at 2 and every finite wheel, there is an increasing integer sequence extending that exact prefix such that:
+**PROVED for wheel-screened integer sequences, not for primes.** For every finite prime prefix containing 2 and 3 and every finite wheel, there is an increasing integer sequence extending that exact prefix such that:
 - No new entry is divisible by any wheel prime.
 - The raw gaps are bounded and eventually constant (and even after the first gap).
 - The absolute-difference left wall has an odd value greater than one in every sufficiently late window of some fixed length. In fact its eventual time period is a power of two.
@@ -9,7 +9,7 @@ This answers a limitation not addressed by the [actual consecutive-prime all-hot
 
 ## Construction and the inverse bound
 
-If necessary extend the prescribed prefix honestly by finitely many primes, stopping at a prime P larger than every wheel prime and at least 3. Write g_0,…,g_k for the raw gaps of this prefix, with g_0=1. Every subsequent gap is a constant C, an even multiple of the wheel product. All new integers are P+jC and avoid the wheel primes. Choose C−g_k>2^k. Set u(t,j) to be the difference array started at row Dg (the second difference row from the integer sequence). It has u(0,k)=C−g_k=:M, with zero at every site to its right. This right edge stays M forever and everything further right stays zero.
+If the last prescribed prime does not exceed every wheel prime, append a single bridge entry P that is prime and larger than the wheel primes and the prescribed prefix; otherwise take P to be the last prescribed prime. This bridge need not be the next consecutive prime. Write g_0,…,g_k for the raw gaps up to P, with g_0=1. Every subsequent gap is a constant C, an even multiple of the wheel product. All appended integers after the bridge (if any) are P+jC and avoid the wheel primes. Choose C−g_k>2^k. Set u(t,j) to be the difference array started at row Dg (the second difference row from the integer sequence). It has u(0,k)=C−g_k=:M, with zero at every site to its right. This right edge stays M forever and everything further right stays zero.
 
 Let y(t)=u(t,0). The identity u(t+1,j)=|u(t,j+1)−u(t,j)| implies the reverse inequality u(t,j+1)≤u(t+1,j)+u(t,j). Induction gives
 ```
