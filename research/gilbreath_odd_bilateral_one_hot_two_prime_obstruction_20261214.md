@@ -29,3 +29,23 @@ function seen(n,h,p){
 if(seen(5,1,5)!==5 || seen(11,3,7)!==7 ||
    seen(5,1,7)===7 || seen(51,3,5)!==4)throw Error("wheel");
 ```
+
+## Dropping the total-parity restriction: exact actual examples
+
+Lagrange noted that even divided total allows width 3 and proposed the sole width-7 candidate. In fact, without a total-parity condition the preceding two exclusions still leave *only* n=3,h=1 and n=7,h=3: h=1 now needs merely n odd, and h=3 needs n≡3 mod 4, so the first omitted shorter widths are precisely 3 and 7. Both are actually attained at m=3. The width-3 consecutive-prime block is 2393, 2399, 2411, 2417. I found the width-7 block
+
+    97773421, 97773427, 97773433, 97773439,
+    97773451, 97773457, 97773463, 97773469.
+
+The divided gaps are (1,1,1,2,1,1,1); both edge reads are (1,0,0,1,0,0,0), hence both physical tolls are 6. This is an unconditional witness, not an invocation of Dickson. The elementary replay verifies every integer in both spans by trial division and recomputes the edge reads.
+
+```js
+const prime=n=>{if(n<2)return false;for(let j=2;j*j<=n;j++)if(n%j===0)return false;return true};
+for(const [lo,hi,want] of [[2393,2417,"1,2,1"],[97773421,97773469,"1,1,1,2,1,1,1"]]){
+ const p=[];for(let n=lo;n<=hi;n++)if(prime(n))p.push(n);
+ let g=p.slice(1).map((v,i)=>(v-p[i])/6),l=0,r=0;
+ if(String(g)!==want||p.some(x=>x%6!==p[0]%6))throw Error("not a prime run");
+ while(g.length){l+=g[0];r+=g.at(-1);g=g.slice(1).map((v,i)=>Math.abs(v-g[i]));}
+ if(l!==2||r!==2)throw Error("not a cheap pair");
+}
+```
