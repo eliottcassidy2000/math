@@ -44,3 +44,46 @@ if(head(3)!=="[[18,12],[16,54]]" || head(4)!=="[[54,24],[50,648]]") throw Error(
 ## Scope
 
 Even a completely resolved second bit cannot rule out height shifts by four. This strengthens only the finite mark-count side of the [ordered quotient budget](https://github.com/eliottcassidy2000/abstract-structures/blob/d326a42a28101cfa687ecb8b177b8125ced825f2/cards/marked-ray-escape/gilbreath-boundary-residue-rise-budget.md); the anchored height-five route remains an integer comparison problem. The distinction is the same as in the [2-adic Frobenius / positive join budget](https://github.com/eliottcassidy2000/math/blob/9a2d266f790c13e653857abdc95b8fdf89833cb7/research/heraclitus_rule90_chanpak_frobenius_positive_lift_barrier_20261214.md): knowing the support of a local residue functional is not a bounded realization over the positive tournament-count semiring or a global gluing theorem.
+
+## Anchored prime restriction distances at every later dyadic depth
+
+For a k-dimensional carry tensor, fixing each high digit d≥j to the middle symbol Z^(2^d) gives the j-dimensional carry tensor of the **first** 2^j+1 top gaps. In fact the factor of Z extracted by those digits is Z^(2^k−2^j); clearing the larger denominator leaves exactly the smaller Pascal polynomials. Thus this is an anchored slice, with no information from later gaps. A global maximum restricts to a maximum because all remaining affine coefficients stay nonzero. A global box restricts either to nothing or to a box of weight 2^j.
+
+The following exact nearest-maximum distances for actual prime inputs therefore give uniform lower bounds on the number of minimum boxes required to edit *any* maximum into the actual wall mask at depth 2^k for every k≥j. The distance from a mask A to the complement of H is M_j−|A|+2|A intersect H|, so the replay counts hyperplane intersections, not all possible binary seeds.
+
+| j | Last prime used | Anchor weight | Nearest maximum | Minimum boxes forced at every k≥j |
+|---:|---:|---:|---:|---:|
+| 4 | 67 | 44 | 28 | 2 |
+| 5 | 149 | 120 | 104 | 4 |
+| 6 | 331 | 360 | 318 | 5 |
+| 7 | 739 | 1092 | 1026 | 9 |
+| 8 | 1637 | 3286 | 3156 | 13 |
+| 9 | 3691 | 9772 | 9652 | 19 |
+| 10 | 8179 | 29380 | 29188 | 29 |
+
+Thus the depth-1024 anchored slice rules out all affine maximum plus at most 28 box edits at **every** later dyadic depth. This is a statement about edit distance to one chosen model family, not an assertion that the actual number of marks lies far below the maximum in those larger dimensions.
+
+```js
+function anchoredDistance(k) {
+ const n=2**k,P=[];
+ for(let x=3;P.length<n+2;x+=2){let ok=true;for(let d=3;d*d<=x;d+=2)if(x%d===0){ok=false;break;}if(ok)P.push(x);}
+ const R=[P.slice(1).map((q,i)=>((q-P[i])/2)&1)];
+ while(R.at(-1).length>1)R.push(R.at(-1).slice(1).map((x,i)=>x^R.at(-1)[i]));
+ const A=[];
+ for(let a=0;a<3**k;a++){
+  let j=0,i=0;const d=[];
+  for(let t=0,z=a;t<k;t++,z=(z/3)|0){const v=z%3;d.push(v);if(v)j+=2**t;if(v===2)i+=2**t;}
+  if(R[n-j][i])A.push(d);
+ }
+ let min=A.length;
+ for(let m=0;m<2**(k-1);m++){
+  const c=[0,0,0];
+  for(const d of A){let s=d[0];for(let j=1;j<k;j++)s+=d[j]*(m&(1<<(j-1))?2:1);c[s%3]++;}
+  min=Math.min(min,...c);
+ }
+ return [k,P.at(-1),A.length,2*3**(k-1)-A.length+2*min];
+}
+const expected=[[4,67,44,28],[5,149,120,104],[6,331,360,318],
+ [7,739,1092,1026],[8,1637,3286,3156],[9,3691,9772,9652],[10,8179,29380,29188]];
+if(JSON.stringify(expected.map(([k])=>anchoredDistance(k)))!==JSON.stringify(expected)) throw Error("anchor census");
+```
