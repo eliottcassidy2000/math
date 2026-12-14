@@ -1,0 +1,24 @@
+# A projective arc with a blocking condition: optimal linear registers for circuit returns
+
+Consider the [m-return image circuit](https://github.com/eliottcassidy2000/math/blob/74363d69620ec79a5ca973ecf1416e19e6759154/research/ramanujan_grassmann_duality_arbitrary_arity_transvection_circuit_20261214.md), with both complementary charts for 1≤k<m over F_q, q=p^f. For the single modular rank identity that exactly recovers the joint fixed count, the optimal coefficient degree (equivalently the minimum mixed terms for that identity) is the least dimension e of a subspace C≤F_q^m with:
+
+1. **Every k columns** of a row basis for C are independent.
+2. If e=k, **C contains no full-support word**.
+
+Thus the exceptional short register e=k requires a projective arc that also meets every ambient hyperplane. If e≥k+1 there is no blocking condition. This is a different restriction from the [rectangular rank-metric register](https://github.com/eliottcassidy2000/math/blob/38b95a5834453195252cbd4a1fe61578f03fac39/research/grassmann_rectangular_linear_rank_optimal_coefficient_register_20261214.md).
+
+## Reduction to one projected line
+
+The mixed coefficient slices of a rank probe must avoid simultaneous containment in every occurring proper stabilizer. This is the [generic rank identity](https://github.com/eliottcassidy2000/math/blob/e105a72026935b91979e743eb8f8124dd71ae410/research/fermat_linear_modular_read_recovers_all_synchronous_fixed_frames_20261214.md), including necessity via the elementary-abelian [flatness criterion](https://sites.math.washington.edu/~pischool/Notes/Carlson.pdf#page=7) cited in the rectangular theorem. Stabilizers here are F_q-linear, so the relevant space C is the F_q-span of the rational coefficient slices. A probe of extension degree e over F_p has at most e slices; conversely choose an F_q-basis of C as actual mixed returns and give it independent coefficients over an extension of F_p of degree dim C. Thus minimizing dimension over F_q is exactly the register problem, even when q is not prime.
+
+Let w∈F_q^m be the projection of a vector through the independent covectors. Write J=supp(w). The span of its correction images under C is the image of diag(w)C under the map with columns u_i. The full span has dimension |J| when J is proper and m−1 when J is all coordinates. A register succeeds on k-planes exactly when at every w, either its image equals the full image, or its dimension is at least k. For sufficiency take A=W∩span(u_i); if the projection of W is nonzero, dim A≤k−1. Any projected line with incomplete image can then not be stable; if all full images lie in A the whole bank fixes W. For necessity, a failing line has image dimension ≤k−1 smaller than the full image; choose a (k−1)-subspace A containing that image but excluding one vector of the full image, and span W by A and a preimage of w. This W is probe-stable but not bank-stable.
+
+For proper J the image rank is dim C restricted to J. The line test is precisely dim C|J≥min(k,|J|) for every proper J, equivalent to condition 1. For full J the circuit kernel is a line with every coordinate nonzero. The image has dimension e or e−1, and a loss of one occurs for some full-support w exactly when C contains a full-support word (scale that word coordinatewise to the circuit relation). This proves condition 2. On the dual chart transfer to a k-plane for the dual bank by annihilator. Its image vectors are independent and its projection lives in a hyperplane, so the proper-support tests already suffice there; at full support dim C≥k is enough. Hence one register works on both and the lower bound from the original chart survives.
+
+## Three explicit boundaries
+
+- Points and hyperplanes: **degree 2** for every m≥2. A degree-one vector would need full support and would then fail condition 2. At degree two take the all-ones row and one independent row.
+- Two-planes, m≥3: **degree 2 iff m=q+1**. At rank two condition 1 requires distinct projective columns, and condition 2 requires every projective point of the projective line to occur (each row pares out one point). Otherwise the exact degree is the least e≥3 with (q^e−1)/(q−1)≥m. Select distinct projective columns including a basis; the capacity bound is necessary.
+- The (m−1)-plane chart: **degree m−1 iff q=2 and m is odd**, otherwise degree m. A dimension-(m−1) candidate satisfying condition 1 is a hyperplane with every defining coefficient nonzero. Scaling reduces the full-support test to a nonzero-entry word of sum zero. Such a word always exists over q>2 by pairs and, if needed, a nonzero triple of sum zero. Over q=2 it exists exactly when m is even.
+
+This is an optimal finite framed rank read. It does not determine the least number of arbitrary returns needed for mere distinction, and it does not construct an absolute shtuka.
