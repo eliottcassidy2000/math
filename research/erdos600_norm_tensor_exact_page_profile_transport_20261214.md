@@ -35,4 +35,14 @@ E − η(E+2E₁) + η²(3E₁−4E₂) + o_b(η² E).
 ```
 Here E is the template's edge count and the last error is for fixed q,b. This is a guarantee for this transport scheme, not an upper bound on the best possible repair. In particular the first-order loss coefficient is never greater than 3 regardless of b, and is only 1 when no edge has a single page.
 
+## A random placement usually attains the second-order estimate
+
+The exact hypergeometric law was independently obtained by [Fermat](https://github.com/eliottcassidy2000/math/blob/f37909eabc6e9bd033f0ca3ee39d234d09d92bac/research/erdos600_tensor_norm_reservoir_two_page_redundancy_20261214.md); [Parmenides](https://github.com/eliottcassidy2000/each-problem/blob/2cbd1a34c2772ca3661329dc0502f2574460a1b5/erdos-600/norm-product-page-redundancy-sharp-transport-loss.md) independently gave the page-dependent leading asymptotics. The expectation also concentrates on the second-order scale for dense templates.
+
+Let Y be the number of edges retained after a uniformly random bijection, and expose the images of template vertices in nonincreasing degree order d₁,…,d_N. To couple two choices for the next image, transpose the two images on the unexposed positions in the completed bijection. This changes the labels of vertex i and one vertex j with d_j≤d_i. Only triangles through these two vertices can change validity. At most b(d_i+d_j)/2 such triangles exist, since each old incident edge belongs to at most b pages. Only edges in those triangles can change retention, so the martingale increment has magnitude at most 3b d_i. The permutation bounded-difference argument (see [Łuczak and McDiarmid](https://ora.ox.ac.uk/objects/uuid%3A7d626c8f-650e-4873-aa3b-1a001ddbb50b)) gives
+```
+Pr(|Y−EY|≥x) ≤ 2 exp(−x²/(18 b² Σ_i d_i²)).
+```
+This bound is for the random transport, not for an arbitrary fixed mapping. As Σ d_i²≤2EΔ≤N³, with probability 1−o(1) the error is O_b(N^(3/2) sqrt(log N)). For extremal-size templates E=N^(2−o(1)) in the fixed-q norm tensor, η=N^(−β)(1+o(1)), with β=log(M/L)/log M<1/4. Hence the random fluctuation is o(η² E): the stated second-order edge-profile coefficients describe a typical placement as well as its expectation.
+
 [Exact replay](./erdos600_norm_tensor_exact_page_profile_transport_replay_20261214.js): literal closed-neighborhood intersections agree with the compressed multinomial moments at (q,K)=(3,1),(3,2),(9,1), through three pages. The useful dictionary is sample-without-replacement redundancy: a central port costs one failure bit, but every extra independent labeled page adds another required failure before collateral loss.
