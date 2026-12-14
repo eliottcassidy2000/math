@@ -52,3 +52,7 @@ for(let d=8;d<=1000;d++){
  if(eps===1&&!(budget(d-5)===0&&budget(d-4)===1))throw Error(d);
 }
 ```
+
+## Local form without a global free-edge budget
+
+When no free edge meets any degree-d vertex, the entire first argument works with **no global cap on the size of the free matching**: require only b_v≤d−2 at every maximum-degree center. The all-neighborhood bound X≤c uses the matching and the absence of full-degree free endpoints, not the total number of edges. In the even equality case at a deficient twin, at most |N(a)|=d−1 outside vertices can have a free edge into N(a), again by the global matching condition, so there are still at least n−2d+1>d+1 candidates for the nonadjacent pair. This gives a safe (d+1)-set for either parity, and a degree-d neighborhood extension for odd d. Compare the [local collision budget](https://github.com/eliottcassidy2000/each-problem/blob/67f74f94a30491d9c6a922cd3a169d5c66a1cbef/erdos-151/local-free-endpoint-collision-budget.md); the extra gain here is the debit of the already-used exceptional slot at each distinct marked site.
