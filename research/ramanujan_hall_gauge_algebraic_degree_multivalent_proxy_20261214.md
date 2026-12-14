@@ -1,0 +1,22 @@
+# The optimal Hall proxy error has bounded algebraic degree
+
+The globally optimized physical gauge LP has a stronger form: **on n parent columns, its minimum error is an algebraic number of degree at most n**, even for arbitrary row valence provided each replaced row has a prescribed positive shape. The degree depends on the number of physical columns, not on the number of exit rows. See the [two-parent gauge LP and real attainment](https://github.com/eliottcassidy2000/math/blob/ae8a7ebd2896b5611bcc87ea91cdcb11dc41fd6c/research/ramanujan_hall_globally_optimal_physical_gauge_bisection_20261214.md) and [independent irrational cycle example](https://github.com/eliottcassidy2000/math/blob/b9dedb3a418e1bcba72b1f8d3af891ef380386f5/research/erdos600_hall_optimize_approximate_gauge_by_lifted_lp_20261214.md).
+
+## Prescribed shapes extend to higher-valence rows
+
+On the actual support of each unmarked row e let its original physical coefficients c(e,v) and prescribed shape w(e,v) be strictly positive rationals. The proxy has physical coefficient s(e) w(e,v)/mu(v), where both row and parent scales are positive. For a trial epsilon linearize
+```
+sum over e incident with v of |c(e,v) mu(v) - w(e,v) s(e)|
+    <= epsilon mu(v).
+```
+As before all scale variables can be bounded below by 1 by one common rescaling. Marked rows remain exact. The LP is polynomial in the represented support even when it contains higher-valence rows. This does not assert that an exact **leakage decoder** exists for arbitrary shapes; the result is for the physical proxy approximation.
+
+Attainment still holds. Pass to converging coefficient and extended pairwise-scale ratios. In each unmarked row look at the least relative-scale class met by its support. On that class the limiting vector has the specified shape in the finite class gauge, and all higher classes have zero proxy coefficients in the limit. This follows by dividing coefficient/shape ratios by their inverse parent-scale ratios. If the least-class scaled row coefficient is zero, make it small and positive, decreasing all least-class errors. Otherwise preserve it. Now separate classes by large but finite common factors. Define each row's scaled amplitude by the amplitude already chosen on its least class. Every coefficient in a higher class then becomes positive but smaller than its original positive coefficient. Its error decreases from the old limiting error at proxy coefficient zero. Doing this simultaneously for all finite incidences proves attainment while retaining exact supports. The same argument works with fixed signs and strictly positive magnitudes.
+
+## Degree bound from only n parameter-bearing rows
+
+Write all the lifted LP inequalities as A(epsilon)z <= b, with lower bounds of 1 on both kinds of scales and 0 on slacks. Only the n column-budget rows contain epsilon; all other coefficient rows and the right-hand side are rational and constant. The feasible polyhedron is pointed since all its variables are bounded below, so any nonempty instance has a basic feasible vertex. For each possible square basis, its determinant and the augmented determinants for testing feasibility in every row are polynomials in epsilon of degree at most n, by multilinearity in rows. When a tested row duplicates a basis row, its residual is identically zero and need not be included. For a tested row outside the basis, the augmented determinant still has just the original n possible parameter-bearing rows.
+
+The signs of all nonzero such polynomials are constant on every component of the complement of their real roots. There the existence of a basic feasible solution is constant, by Cramer's rule. Hence a positive finite threshold separating infeasible from feasible must be a root of one of these rational polynomials, proving the bound. A zero optimum has degree one. After clearing denominators per input row, the integer polynomials also have polynomial logarithmic height: for an order-d determinant with coefficient magnitudes at most B, bound each coefficient by d! 2^n max(1,B)^d. This is a finite certificate structure, not an instruction to enumerate the bases.
+
+**Structural distinction.** The deformation parameter is charged once per parent. Adding thousands of higher-valence rows can enlarge the state space and number of active sets without enlarging the algebraic degree bound at fixed parent count. This does not settle #600’s extremal limit.
