@@ -38,4 +38,6 @@ Sweeping all 32,769 jumps h=0,...,32,768 from the **one** measured antidiagonal 
 
 The separate row-94 cap applies on the entire tested actual prime prefix. Combining it with the budget on every certified rank gives the hypotheses of the upper/lower-half criterion in [§10](https://arxiv.org/html/2612.17568v1#S10) on those ranks, hence the complete antidiagonal and its exact next-gap interval there. Existing direct finite verification in that paper goes farther; the gain here is a robust analytic certification of the parity half for **every ending extension of one measured anchor**, and a separate shallow check for the height half.
 
-[Exact standalone replay](https://github.com/eliottcassidy2000/math/blob/main/04-computation/gilbreath_one_anchor_affine_parity_sweep_20261214.js).
+[Exact standalone replay](https://github.com/eliottcassidy2000/math/commit/9744c67394bdb6c62c73678d4d58a0b3a69f5901).
+
+**Close the finite interval with just a second anchor.** Measuring the parity antidiagonal at rank 49,152 as well, the exact minimum over all bits following that second anchor is at least 7,948 at **each** of the final 341 ranks 65,196 through 65,536 (minimum attained at rank 65,208). The two measured anchors therefore certify every paying-band budget from rank 32,768 through 65,536 inclusive, **32,769 ranks**, with the original 56 bound on normalized gaps. The shallow cap proof plus this parity proof gives completeness on the whole finite interval. The replay includes both the inverse-series check and the separate actual height sweep.
