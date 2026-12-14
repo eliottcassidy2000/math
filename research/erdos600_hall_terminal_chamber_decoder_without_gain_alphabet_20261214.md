@@ -34,3 +34,19 @@ If the shared-exit graph is bipartite and there are only two-parent rows, arbitr
 When the earlier parameters are k magnitude-faulty rows and t parity-pinned parents, take all their endpoints or pins as terminals. Gauge the magnitudes and switch the unpinned bipartition. Good rows meeting a pin merely introduce breakpoints at plus or minus its terminal value. Use labels ±z_i, ±1,0 and order signed values by enumerating signs and the order of magnitudes. This gives the same terminal-chamber logic as an alternative 2^O((k+t) log(k+t+2)) decoder; the gain-tree menu may have the better dependence when t is much larger than k.
 
 The [change-of-size atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/rooted-size-change/README.md) distinguishes the freely transported fiber from the marked seam. Here only terminal **order and output signs**, not a separate global product for every free label, must be guessed.
+
+## Enumerate intersections directly: many faulty rows, or a few arbitrary hubs
+
+There is no need to enumerate all terminal chambers explicitly. List the O(s²+k) hyperplanes for pairwise terminal-label equalities, comparison with 0 or the box boundaries, and exceptional-row zeros. Every vertex of every terminal chamber is the intersection of s independent hyperplanes from this common list. Test all such intersections in the terminal cube, using the label cut appropriate to each point. Hence the bound can be replaced by
+```
+binom(O(s²+k),s) · poly(input size).
+```
+This is polynomial in the number of faulty rows for every fixed terminal count s, even when arbitrarily many higher-valence rows are supported there. It is not claimed FPT in s alone.
+
+The same argument extends the [single gain-hub theorem](https://github.com/eliottcassidy2000/math/blob/f669b952088635502e58bbf8b5aaeeb985e90080/research/erdos600_hall_single_gain_hub_polynomial_decoder_20261214.md) to an arbitrary supplied hub set of size s, with **no bound** on the number of arbitrary incident joint faults. Suppose deletion of the hubs leaves signed-gauge-consistent two-parent rows. Gauge the free vertices so that free–free edges are positive multiples of a difference, and bound all transformed variables in [−1,1]. A boundary row before pinning reads |a y_u+b z_v| with free coordinate y_u, terminal coordinate z_v, and a nonzero. Its unary breakpoint after pinning is the linear form −(b/a)z_v. Use the O(m+s) such linear forms, together with 0, ±1 and the terminal coordinates, as the list of candidate free labels. For a fixed terminal vector retain those in the cube. The active-equality proof is unchanged: an equal-value component of free variables at a cell vertex must contain a bound, 0, or one of these unary breakpoints.
+
+Make the arrangement of all pairwise equalities of these candidate forms plus the O(m) hub-only output zeros. In a chamber the list of in-range forms, its ordering, and all evaluation signs are fixed. For any fixed assignment of form indices the trial cost is again affine. Taking the lower envelope and then enumerating arrangement vertices therefore yields an exact
+```
+(m+s+2)^(O(s)) · poly(input size)
+```
+decoder with at most O(m+s) labels per cut. This is XP in the hub count rather than FPT, but its exponent is linear in that count, and a growing number of faulty rows at a fixed hub set is allowed. If each hub has only a bounded menu of distinct scaled breakpoints and there is a bounded menu of hub-only output hyperplanes, the same count gives FPT in the hub count and these menu sizes. None of these improvements removes the leakage term of any faulty row.
