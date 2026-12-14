@@ -30,6 +30,19 @@ At p=2 use index-two parity slices for each cyclic coordinate directly. Write U=
 
 Translate that coset to the subgroup. The retained representative V solves the comparison internally modulo p^(r−1). Induction therefore restricts its seed to one coset of p^(r−2)(pH). Conversely, suppose a seed is contained in a coset of p^(r−1)H and translate into the subgroup. By induction lift the seed on pH modulo p^(r−1). Its remaining error is entirely in O[pH]. Add p^(r−1)W on the larger clock: the next digit of its p-th power does not change, while σ maps O[H] onto O[pH] because coefficient Frobenius is an automorphism. Thus the error's next digit can always be removed. The base r=1 is the freshman's dream. Translating back preserves the equation. This proves necessity and sufficiency.
 
+## Sharp precision for every retained unit digit
+
+The same peeling gives more than a seed test. For r≥s+1, any unit solution modulo p^r agrees with its unique exact lift modulo p^(r−s). Each subgroup step spends at most one digit; after s steps, the remaining unramified scalar is forced to its Teichmüller value. Consequently, for every requested number e≥2 of retained digits, precision **s+e is both sufficient and necessary** throughout the nonzero-augmentation branch (for nontrivial H). This holds even when the unit seed itself is already a monomial.
+
+For sharpness, choose g of order p^s and an integer t≥1. Set
+```
+L_j = 1 + p^t(g^(p^j)−1),   0≤j≤s,   L_s=1,
+U = ∏_(j=0)^(s−1) L_j^(p^(s−1−j)).
+```
+Then σ(L_j)=L_(j+1), so σ(U)/U^p=L_0^(−p^s) by telescoping. Coefficients of U−1 have minimum valuation t: the final factor has exact valuation t above 1, and all earlier factors raised to multiples of p are 1 modulo p^(t+1). The minimum coefficient valuation of L_0^(p^s)−1 is exactly t+s. This follows by iterating the binomial leading term. In the only tied case p=2,t=1, the first square divided by four reduces to (g−1)+(g−1)^2=g(g−1), nonzero; further squares have untied leading term. Since multiplying by a unit preserves coefficient divisibility, U satisfies the comparison exactly through t+s digits, but has only t digits of agreement with the exact lift 1 of its seed. Take t=e−1.
+
+This retained-digit threshold is different from the period and count of prolongations with a finite vector fixed. It also does not apply to the zero-augmentation branch. The replay includes 45 literal checks of the telescoping witnesses.
+
 ## The first wild layer's finite vectors
 
 On an elementary abelian p-group, the first restriction already forces an exact monomial seed. Fix its nonzero augmentation residue and a rail. Divide by the exact Teichmüller scalar and the rail and adjust the augmentation to 1 with a multiple of p^r. A putative lift is now 1+W with W divisible by p and exact augmentation zero. If W has coefficient valuation t≥1, the valuation of (1+W)^p−1 is exactly t+1. For p odd this is the leading binomial term. For p=2 and t=1, write W=2Z; the divided difference is Z+Z², and Z² is zero modulo 2 because augmentation is zero and every group element squares to 1. Hence for r≥2 the lifts around each exact monomial are precisely perturbations in p^(r−1) times the augmentation kernel. There are q^(|H|−1) such vectors, of which only the exact monomial can retain all its current digits at r+1. That extends the unit calculation in [Gauss's first wild clock census](https://github.com/eliottcassidy2000/math/blob/5f0bba9dc1133e43b06d80dc804c34109c9caa24/research/rule90_first_wild_clock_exact_finite_lift_counts_20261214.md); the zero branch is separate. The [all-abelian exact classification](https://github.com/eliottcassidy2000/math/blob/6e074cc49082e34b25cc010dd91184fe3c82865f/research/rule90_arbitrary_stencil_frobenius_lifts_abelian_group_rings_20261214.md) remains the limit, not a claim about physical tournament realizability or an absolute shtuka.
@@ -83,5 +96,18 @@ function run(p,ns,deep){
  console.log(JSON.stringify({p,ns,mod2:alive,hist}));
 }
 for(const [p,ns,r] of [[2,[2,2],4],[2,[4,2],3],[2,[8],3],[2,[4,4],0],[3,[3],4],[3,[3,3],0],[3,[9],0],[5,[5],0]])run(p,ns,r);
+
+
+function cyclicWitness(p,s,t){
+ const n=p**s,M=BigInt(p)**BigInt(s+t+1),m=BigInt(p)**BigInt(s+t),pt=BigInt(p)**BigInt(t);
+ const id=Array(n).fill(0n);id[0]=1n;
+ const mul=(a,b)=>{const z=Array(n).fill(0n);for(let i=0;i<n;i++)if(a[i])for(let j=0;j<n;j++)if(b[j])z[(i+j)%n]=(z[(i+j)%n]+a[i]*b[j])%M;return z;};
+ const pow=(a,b)=>{let z=id;for(;b;b>>=1,a=mul(a,a))if(b&1)z=mul(z,a);return z;};
+ let u=id;for(let j=0;j<s;j++){const a=id.slice();a[0]=1n-pt;a[p**j]=pt;u=mul(u,pow(a,p**(s-1-j)));}
+ const v=pow(u,p);for(let j=0;j<n;j++)v[(p*j)%n]-=u[j];
+ if(u.some((x,i)=>(x-id[i])%pt)||u.every((x,i)=>(x-id[i])%(pt*BigInt(p))===0n)||
+    v.some(x=>x%m)||v.every(x=>x%M===0n))throw Error("sharp retained depth");
+}
+for(const [p,s] of [[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3],[5,1],[5,2]])for(let t=1;t<=5;t++)cyclicWitness(p,s,t);
 
 ```
