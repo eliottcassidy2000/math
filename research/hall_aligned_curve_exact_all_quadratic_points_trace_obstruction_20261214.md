@@ -35,3 +35,17 @@ Since k² is rational, k is either rational or purely imaginary. In either case 
 If k is rational, then r² is rational and r cannot also be rational, because r²+1=3k² has no rational solution (already no Q_2 point). Hence r is purely imaginary. Now rw is rational, so P0 is rational. The finite rational x-coordinates on E0 are −1,0,2; x=−1 would give r=0. At x=0 one gets r²=−1/3 and k²=2/9, impossible for rational k. At x=2 one gets r²=−1 and k=0, also contrary to k≠0. This exhausts the possibilities.
 
 So the exact locally aligned density 19/160 from the earlier note yields **no** nondegenerate quadratic global alignment. This does not contradict the infinite quadratic common lifts of the two individual curves at the *ordered-root forgetful map*: here the much stronger requirement is equality of their marked images on the norm conic.
+
+## Sharp minimum degree for a nondegenerate aligned lift
+
+The minimum number-field degree is **four**. An odd-degree number field has a real embedding, excluded by the real obstruction, and the quadratic classification excludes nondegenerate points in degree two. Degree four is attained, for example, with
+```
+r=1,   k=√6/3,   w=√(−7)
+```
+over Q(√6,√−7). More generally every nonexceptional rational r produces a genuinely biquadratic field
+```
+Q( √((r²+1)/3), √(−3r⁴−3r²−1) ).
+```
+The first radical is real and cannot be rational, since otherwise the quotient conic would have a rational point; the second is imaginary and so gives an independent quadratic squareclass. The first local obstruction thus proves these fields really have degree four, while the trace argument proves that no smaller degree can realize a nondegenerate alignment.
+
+There are infinitely many distinct such biquadratic fields. The [integer-r squarefree-part construction](https://github.com/eliottcassidy2000/math/blob/77529c2fd962dd6a6180705bd05aa73a9bc2c43b/research/hall_both_quartics_global_point_equivalence_and_quadratic_lift_families_20261214.md) gives infinitely many distinct imaginary subfields Q(√(−3r⁴−3r²−1)); a degree-four field can contain only finitely many quadratic subfields. This argument requires no claim about density or primitive quartic realizations.
