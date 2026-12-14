@@ -1,0 +1,27 @@
+# Independently shifted Tate digits share one lie budget
+
+Let \(\ell\) be an odd coefficient prime, \(j\ge1\), and let the secret be a residue modulo \(\ell^j\). A query adds an independently chosen shift and reads the valuation (truncated at \(j\)) and the Legendre sign of the first nonzero digit. With at most \(s\) false replies **in total**, the optimal adaptive worst-case number of queries satisfies
+\[
+j\log_2\ell+s\log_2\log_2\ell+O_s(j).
+\]
+In particular the logarithmic lie surcharge is paid once, not once per digit. This is the full residue space at fixed queried depth, without linkage between charts. It extends the [one-digit sharp result](https://github.com/eliottcassidy2000/math/blob/b0a707fe9570faf7c963d595ab47b83536bc75fd/research/ramanujan_tate_paley_digit_adaptive_lie_budget_20261214.md).
+
+## A digit search that charges for the mistakes it sees
+
+Given a verified prefix, cancel it in your shifts. Each choice of next shift gives a genuine Legendre column on the next digit: compress all higher valuations to zero, then merge zero into \(+\) for *information* queries. To test a candidate digit for equality, use the shift that makes the column zero there and keep zero separate. Repeat this equality test \(2s+1\) times and take a majority. This is a reliably checked digit without auditing or charging every information reply.
+
+Put \(\alpha=1/\max(2,\log_2\ell)\). Give candidate \(x\) weight \(\alpha^{e_x}\), where \(e_x\) is its disagreement count on the binary information replies so far. Confirmed wrong candidates are removed. Say the weight sum is \(W\) and the maximum weight is at most \(M\). Exact Legendre covariance (as in the one-digit result) gives some column with raw signed imbalance at most \(\sqrt{MW}\), and merging zero adds at most \(M\). For either received sign the new weight sum satisfies
+\[
+W'\le aW+\tfrac12(\sqrt{MW}+M),\qquad a=(1+\alpha)/2\le3/4,
+\]
+since disagreeing multiplies weight by \(\alpha\). Thus \(\sqrt{W'}\le\sqrt a\sqrt W+\sqrt M\). Over a block with this same bound \(M\) it contracts the starting \(\sqrt W\) by \(a^{h/2}\) and adds at most \(\sqrt M/(1-\sqrt a)\).
+
+First use \(\lceil\log_2\ell\rceil\) information probes with \(M=1\), starting at \(W=\ell\). This leaves \(W=O(1)\), since \((1+\alpha)^{\lceil\log_2\ell\rceil}=O(1)\). Test every zero-disagreement candidate by the reliable test; there are only boundedly many. If none passes, delete them, leaving \(M\le\alpha\). At stage \(r\ge1\), use \(\lceil\log_2(1/\alpha)\rceil\) additional information probes. By induction the starting weight is \(O_s(\alpha^{r-1})\); now \(M\le\alpha^r\) and \(a^{\lceil\log_2(1/\alpha)\rceil}=O(\alpha)\), giving final weight \(O_s(\alpha^r)\). Test and delete the at most \(O_s(1)\) candidates with \(e_x\le r\), unless the correct digit passes. At \(r=s\) the true digit necessarily qualifies, because agreement counters exclude the auxiliary equality tests. If acceptance occurs at stage \(r>0\), the true digit had counter at least \(r\) at the previous checkpoint (and exactly \(r\) by acceptance), so at least \(r\) lies were actually spent on this digit's information replies. The reliable equality tests never certify a wrong prefix.
+
+Restart the same construction on the next digit after acceptance. The stages of different digits use disjoint information replies, so the sum of their acceptance-stage indices is at most \(s\). There are \(j\) initial stages and at most \(s\) additional stages in total. Verification costs \(O_s(1)\) per stage. This gives the asserted shared upper bound with an error constant uniform in \(j\).
+
+## Lower bound: spend no lies until the last digit
+
+In a verified-for-the-adversary prefix cylinder, keep a set of possible next digits with their entire suffixes free. If a query fails to cancel the chosen prefix, it yields a constant answer throughout the cylinder. Otherwise discard the one digit that cancels further and choose the larger nonzero sign branch. From \(u\) candidate digits this leaves at least \((u-1)/2\), without consuming a lie or seeing a higher digit. Starting at \(\ell\), the adversary can spend \(\max(0,\lfloor\log_2\ell\rfloor-2)\) such queries and still keep a nonempty set with free suffix (in fact at least two digits for \(\ell\ge3\)). Choose any surviving digit as the next prefix. Repeat for \(j-1\) digits; the strategy cannot have stopped during this process because a full suffix survives. On the final digit, the single-digit adversarial lower bound applies with all \(s\) lies still available; queries outside the fixed final prefix are constant and do not improve its lower bound. The additive loss is \(O_s(j)\). The upper strategy and lower adversary need not use the same prefix decisions.
+
+Method draws: [Gilbreath's noisy interval lists](gilbreath-noisy-interval-long-lists-terminal-silent-three-contact-recovery.md) separate a small list from its reliable audit; the [A203069 local-cluster calculation](../05-knowledge/results/a203069-fourth-order-prime-query-blind-spots.md) uses synchronization to reset what must be kept from earlier encounters; the [dyadic Collatz address clock](https://github.com/eliottcassidy2000/math/blob/8c4b1523ce6c72769e1808eaa464c22c04c3dc83/05-knowledge/results/chanpak_collatz_norm_clock_20261115/dyadic_clock.py) distinguishes address order from the way digit data are sampled. These are different carriers. No assertion is made about linked chart queries, actual field-count noise, or a bound on thickness.
