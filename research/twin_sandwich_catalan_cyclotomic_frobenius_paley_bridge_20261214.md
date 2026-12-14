@@ -48,3 +48,38 @@ For j=1 reduce lambda=9/8 to 65 in F73 and put x=z+22. The split curve is E: y²
 There is a second, compatible realization of alpha on E_2 itself. The rational point A=(33,28) has order 7 and alpha(A)=(45,28)=2A. Thus the rational 7-line has two 3-orbits and a fixed zero. Mark the seven vertices by mA and orient m→n when n−m is 1,2,4 mod 7. Then alpha preserves the orientation, and the zero and its out-neighbors give exactly the source-plus-directed-cycle on four vertices. The seven-vertex tournament is the Paley tournament; it is indecomposable, and deletion of any vertex is still indecomposable (direct subset checks suffice since translations act transitively). Thus it is **not critical** in the usual deletion sense. Seven is the minimum size of any indecomposable extension of this marked source-plus-cycle retaining the order-three symmetry and its fixed root: below seven, all other vertices are fixed, and the sole orbit of size three remains a module. Its Hamilton-path count is 189 by direct replay. Frobenius on the rational 7-points themselves is identity: it is the CM automorphism alpha, transported from the twisted 2-torsion return, that acts as multiplication by 2 there.
 
 Finally, the global polynomial Z³−4 gives a compatible finite Artin carrier for the local cycle: its splitting field is Q(cuberoot(2), zeta_3), and at 73 multiplying its geometric roots by 51 identifies them with the nonzero twisted 2-torsion x-coordinates. Over Q the group is S3; at 11, Z³−4 has one root and an irreducible quadratic, so the return is a transposition. Over Q(zeta_3) it is cyclic and an orientation can be retained. This is the [marked Artin-frame test](https://github.com/eliottcassidy2000/math/blob/76d030fe6527951eab7d4c137a980e9ac40e7ab5/05-knowledge/results/gestalten_absolute_artin_shtuka_first_sector_20261208.md): a local orientation that works at one prime is not automatically an orientation on the unmarked global object. It does not descend the Legendre twist family with its marked tournament over the absolute base.
+
+For a wider concrete case j=2 use the two genuine twin pairs (5,7) and (17,19), centers 6 and 18. The cross-ratio is 36/35 and Phi_12(6)=1261=13·97 gives its two special primes, neither being 73. Its *wider* stencil has no primitive-twelfth-root zero, consistent with the odd-j qualification.
+
+## Small exact replay
+
+```js
+const p=73, mod=x=>(x%p+p)%p;
+const inv=x=>{for(let j=1;j<p;j++)if(mod(x*j)===1)return j;throw Error("inverse");};
+function count(B){let n=1;for(let x=0;x<p;x++)for(let y=0;y<p;y++)n+=+(mod(y*y-x*x*x-B)===0);return n;}
+if([63,33,59].map(count).join()!=="64,91,67")throw Error("point count");
+function plus(P,Q){
+ if(!P)return Q;if(!Q)return P;
+ const [a,b]=P,[c,d]=Q;
+ if(a===c&&mod(b+d)===0)return null;
+ const s=a===c?mod(3*a*a*inv(2*b)):mod((d-b)*inv(c-a));
+ const x=mod(s*s-a-c);return [x,mod(s*(a-x)-b)];
+}
+const A=[33,28],G=[null];for(let i=0;i<7;i++)G.push(plus(G.at(-1),A));
+if(G[7]!==null||!G.slice(1,7).every(Boolean)||G[2].join()!==[mod(8*A[0]),A[1]].join())throw Error("7-line");
+let roots=[51,43,52];if(roots.some((x,i)=>mod(x**3+63)||mod(8*x)!==roots[(i+1)%3]))throw Error("Frob cycle");
+const arc=(x,y)=>[1,2,4].includes((y-x+7)%7);
+for(const V of [[0,1,2,3,4,5,6],[1,2,3,4,5,6]]){
+ for(let m=1;m<(1<<V.length)-1;m++){
+  const U=V.filter((_,i)=>m>>i&1),W=V.filter((_,i)=>!(m>>i&1));
+  if(U.length>1&&W.every(x=>U.every(y=>arc(y,x)===arc(U[0],x))))throw Error("module");
+ }
+}
+let H=0;function walk(w){if(w.length===7){H++;return;}for(let x=0;x<7;x++)if(!w.includes(x)&&(!w.length||arc(w.at(-1),x)))walk([...w,x]);}walk([]);
+if(H!==189)throw Error("Hamilton count");
+let wheel=[0,0];for(let x=0;x<3960;x++){
+ wheel[0]+=+(x%6===0&&![4,6].includes(x%10)&&![1,10].includes(x%11));
+ wheel[1]+=+(x%30===15&&![2,4,7,9].includes(x%11));
+}
+if(wheel.join()!=="324,84")throw Error("wheel counts");
+```
