@@ -1,0 +1,5 @@
+# Local compensated three-mark exposure for Erdős #151
+
+Let d≥8 and s=n−floor(d²/2)≥0. For each maximum-degree vertex v count k_v free edges at v and b_v distinct exterior vertices joined by a free edge to N(v). If k_v+b_v≤s+3 for all such v, some degree-d neighborhood extends to a safe (d+1)-set, without any bound on the total number of free edges.
+
+Use the [three-outlet proof](https://github.com/eliottcassidy2000/math/commit/264db2660566ceaecdd3013effcdedfa6ea2d4a7). At a center with k_v>0 the clean exterior demand is 2(u−b_v)≥2(u0+k_v−3), where u0=floor(d²/2)−d−1. The identical pair capacities and equality switch apply: they do not use edges away from this center. If no maximum-degree vertex meets a free edge, put c=max(0,b_v−s). The exact crossing budget is D+E+2q≤2+2b_v−2s≤2+2c with c≤3. If c>0 then D≥1 and E≥b_v≥c; the receiving bound satisfies E−b_v≤E−c. All the three-outlet estimates need only these inequalities and u≥u0. This gives the result. Compare [Riemann’s uncompensated local bound at larger degrees](https://github.com/eliottcassidy2000/math/commit/6f361b5155e6fc3333876e813d178c33aca74039). This is a restricted case, not the full Erdős problem.
