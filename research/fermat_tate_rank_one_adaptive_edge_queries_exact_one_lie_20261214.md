@@ -26,6 +26,22 @@ That branch costs at most g−1+j+ceil(log₂(L_j+1))≤g+k. Thus each later cyc
 
 The result concerns only the full-support rank-one ambiguity and one global lie. It does not identify the optimum for higher rank, larger lie budgets, or other read models. Because the retained observable is a cut, the proof applies to any binary cut-reading problem with access to every edge of the complete graph.
 
+## Partial support: the exact extra cost of pendant bits
+
+For a known rank-one target whose binary support has size t in ambient rank g, put z=g−t. Among the t supported vertices the ambiguity is a complete-graph cut; each of the z outside vertices contributes an independent bit, read by any incident supported–outside edge. Outside–outside edges are zero. Thus the allowed query model, ignoring redundant choices, is K_t with z pendant edges attached to the reference root. This uses the rank-one cut description of [Hadamard's noisy bank](https://github.com/eliottcassidy2000/math/commit/bf4e4d91883e2d9858bc8dd02e23858e1f0e9925).
+
+For g≥2 the exact one-lie cost is again g+k, but the least k now satisfies
+```
+k ≥ z,       t−1 ≤ 2^(k+1) − 2^(z+1) − (k−z).
+```
+Visible erasures still add exactly their budget. This is not the sum of separately optimal recovery budgets; for (g,t)=(5,3) it is eight reads instead of nine.
+
+**Lower bound by closure capacity.** Follow the all-zero transcript and build a spanning forest by keeping each query that merges components. The others are closures (including repetitions in the multigraph). If the j-th closure is asked while the graph has c components, exactly g−c+j questions have then been asked. Let L_j be the number of previously *bridging* forest edges on the path it closes. Counterfactually reply one at this closure after the same preceding zeros. The all-zero cut fits using its lie now. Also, for each of these L_j bridges, the cut across that bridge fits: it takes a single earlier lie on that bridge and its new reply is truthful. Each choice has 2^(c−1) variants by independently flipping the old connected components. These distinct alternatives need at least c−1+ceil(log₂(L_j+1)) further binary answers, so L_j≤2^(k+1−j)−1. This argument depends on the physical edge restriction, unlike the ordinary transcript bound.
+
+On the actual zero branch the final graph must be connected and bridgeless; otherwise some nonzero cut could be concealed by at most one lie. Each pendant therefore needs its own closure of capacity one, at one of the first k closure slots. To maximize the capacity available for core forest edges, reserve the last z positive-capacity slots for those pendant closures. The sum of the remaining capacities is 2^(k+1)−2^(z+1)−(k−z). It must cover the t−1 core forest edges. This proves both inequalities.
+
+**Matching upper bound.** Read an entire spanning tree first: the pendant edges plus a bouquet of core paths with the same capacity partition as above, using at most k−z core groups. Check the core closures in that order, then repeat each pendant edge once. The first odd cycle reveals that the lie was in that group's edges; bisection finds it, and all other tree readings are correct. A pendant disagreement is a length-two cycle and needs just one truthful repeat. In either case stop buying further checks. A closure at index j leaves at most k+1−j extra queries, exactly the capacity used in the construction. If all checks pass, the tree readings are true. This meets the bound. At full support z=0 it gives the same slope as [Hadamard's concurrent all-rank path-prefix proof](https://github.com/eliottcassidy2000/math/commit/e451facd498a5a3bf2300b14a69d1645e17423f4), but the reserved pendant slots are necessary when the support is partial.
+
 ## Exact replay
 
 Checks all hidden cuts for g=2,…,10 and every possible single-lie position up to the promised worst-case budget, including no lie: 13,272 runs.
