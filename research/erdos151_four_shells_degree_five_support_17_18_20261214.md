@@ -1,6 +1,6 @@
 # Four-shell reductions at support widths 17 and 18
 
-**Finite results.** The largest triangle-free, K₂,₃-free graph on 17 vertices has 41 edges. The degree-five obstruction at 42 compresses to four root-label charts, independently of [the 126-chart proof](https://github.com/eliottcassidy2000/math/blob/61fc086696dfed5da1e104a366c59843c2cf2163/research/erdos151_exact_support_width_17_20261214.md). At 18 vertices, **44 edges are attainable at maximum degree five**, and 45 is impossible at that maximum degree. The 18-vertex conclusion does not claim an upper bound for maximum degree six.
+**Finite results.** The largest triangle-free, K₂,₃-free graph on 17 vertices has 41 edges. The degree-five obstruction at 42 compresses to four root-label charts, independently of [the 126-chart proof](https://github.com/eliottcassidy2000/math/blob/61fc086696dfed5da1e104a366c59843c2cf2163/research/erdos151_exact_support_width_17_20261214.md). At 18 vertices, **44 edges are attainable at maximum degree five**, and 45 is impossible at that maximum degree. The addendum below closes the maximum-degree-six case as well, proving the exact 18-site ceiling of 44.
 
 ## Four root charts at each width
 
@@ -160,3 +160,23 @@ for(let i=0;i<A.length;i++){
 }
 }
 ```
+
+
+## The unrestricted 18-site ceiling is 44
+
+The 44-edge witness is globally extremal, not only optimal at maximum degree five. Suppose there are at least 45 edges.
+
+* At maximum degree at least seven, root at a maximum-degree vertex with independent neighborhood. If its degree is seven, the ten outer sites induce at most 17 edges; allowing two root-neighbor labels per outer site gives at most 7+20+17=44. For root degree Δ≥8 the outer shell has at most nine sites and hence at most 14 edges, giving at most 48−Δ≤40. These outer ceilings are the [previous small-width bounds](https://github.com/eliottcassidy2000/math/blob/181e191303fadd66df465c9ae6bc76f5ca2fa27b/research/erdos151_small_support_9_10_11_hand_ceilings_20261214.md).
+* At maximum degree six, delete edges not meeting a chosen degree-six root until exactly 45 remain. Every site must now have degree at least four, since deleting it leaves a 17-site chart with at most 41 edges. The root has six independent neighbors and eleven outer sites. At most 20 edges lie in those outer sites, so the total label incidence is at least 19. Thus there are between eight and eleven pair labels, distinct as before. The [standalone C++ replay](https://github.com/eliottcassidy2000/math/blob/0ea5044e2f355004cca6f2f895a413bb9e31b486/04-computation/support_shell_exact_18_20261214.cpp) takes pair-label banks up to permutations of the six labels, and singleton multiplicities up to the stabilizer of each bank. Unlabelled sites are then fixed. It excludes all **896** banks, calling the inner recursion **277,341** times. Compile with `g++ -std=c++20 -O3 support_shell_exact_18_20261214.cpp -o support` and run `./support 45`.
+
+The inner search adds only edges preserving the forbidden-subgraph constraints and each upper degree cap. It also keeps the lower residual degree at each vertex: at least four in the full chart, and at least e(B)−17 inside the eleven-site outer chart since its vertex deletion has order ten. After choosing all not-yet-fixed edges from a site, remove that site from the active pool. If the sum of the other sites' current available degree capacities is T, choosing k edges at the removed site leaves at most T−k capacity for edges still to be placed. This justifies the degree-sum pruning without assuming the outer graph is regular. Maximum degree five was handled by the four charts above.
+
+## Two larger witnesses and an exact extension spectrum of this core
+
+Use the displayed 44-edge witness with its zero-based labels. Its graph of eligible parent pairs consists of the nonedges with common-neighbor count at most one. The only triples in that graph are {0,17,j}, for 9≤j≤16, and there is no eligible four-clique. In this host the pair {0,17} has codegree zero, so it can be used twice. Thus a new vertex attached to {0,9,17} gives **47 edges on 19 sites**. Two distinct nonadjacent new vertices attached to {0,9,17} and {0,10,17} give **50 on 20**. The two newcomers share exactly their parents 0 and 17. These are lower bounds on the unrestricted ceilings at those two widths.
+
+More generally this particular 18-site core has five nonedges with codegree zero and 36 with codegree one, for 46 available common-neighbor slots. For t independent added sites the exact maximum of new edges is
+```
+max_{0 <= z <= min(t,2)} [ t + 2z + min(t−z,46−3z) ].
+```
+Here z is the number of three-contact additions; they must use distinct triples and each spends one slot at {0,17}, so z≤2. Each triple consumes three slots. A two-contact addition consumes one, and unused sites can be leaves. After fixing up to two distinct triples, every remaining pair slot can be spent independently on two-contact additions: different new neighborhoods then share at most two old vertices. Thus the upper bound is attained. This is an exact induced-core extension result, not a general edge ceiling at larger widths.
