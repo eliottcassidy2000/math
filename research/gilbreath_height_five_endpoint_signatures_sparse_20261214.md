@@ -1,0 +1,13 @@
+# Height-five first-failure signatures occupy a vanishing fraction of depths
+
+A signature is a **necessary-test candidate**, not an assertion that there is or will be a first failure. Work with the actual odd-prime half-gap tape anchored at 3, and its exact Rule 90 left-wall parity tape. For each N, let s be its latest earlier odd wall depth. Call N a late tier-five signature if:
+
+1. the wall at N is even and s obeys the necessary window of [Ramanujan](https://github.com/eliottcassidy2000/math/commit/7a1b4db1d2cfa2ef68979b90430b6214f276d9a6);
+2. row two is divisible by 3 on [N−s,N−2], the [rightmost first-failure test](https://github.com/eliottcassidy2000/math/commit/e66742deb5df4c5bc4284faa04eada42e350e3d8);
+3. row two is not divisible by 3 at N−s−1, when that index exists, by [Hardy's second endpoint](https://github.com/eliottcassidy2000/math/commit/b8f0e94662422db52fbdcbabd6841bf31f95bb7d). Indeed the skipped sibling has value 1 immediately to the left of the marked 3 at row s. If its row-two cone were all divisible by 3, the sibling would be divisible by 3 also. All of that cone except the new left endpoint is in the required strip.
+
+**Theorem.** For any fixed 7/12<θ<1, the number of such signatures through X is O_θ(X/(log log X)^(1/θ)). In fact on every sufficiently large dyadic band [Y,2Y] containing a signature, all the signatures have the same latest earlier odd depth s, and they are separated by at least s.
+
+**Proof.** The upper timing bound gives s≤C_θ(2Y)^θ<Y on the whole band. Thus s must be the actual last odd wall position before Y, independent of the candidate N: if two candidates had different choices of s, the larger would be a black entry inside the earlier candidate's white block. If N<N' are successive signatures in [Y,2Y], their required row-two divisible intervals are [N−s,N−2] and [N'−s,N'−2]. The second interval's left predecessor N'−s−1 is explicitly nondivisible, so it must exceed N−2. This is N'−N≥s. Consequently there are at most 1+floor(Y/s) signatures in the band. The lower timing bound s≫_θ(log log Y)^(1/θ) gives the band estimate. Sum dyadically above sqrt(X), and bound the shorter initial range trivially.
+
+Equivalently, the longest-blackout test picks one wall clock per dyadic band, and Hardy's endpoint picks at most one address from any sufficiently long row-two divisible run. No independence of prime residues or of the two tests is used. In particular, zeros in only one of these two projections do not yield the bound: imposing both timing and an anchored endpoint is what gives sparsity. Sparsity does not imply emptiness, so this does not close height five or the conjecture.
