@@ -25,4 +25,38 @@ In particular at most three triple marks occur, and deleting at most one chosen 
 
 With the same five-edge link, u=32 and L≤62. When w≤6, E≤4. A mark of size four therefore requires E=4 and exactly four high outsiders, each with exactly three contacts: the four complements of singletons on four witness parents. On these four parents every three-subset must contain a link edge, because those four representatives have entirely nonfree contacts and an independent three-parent support would allow a single-vertex extension. In P3 plus three K2's, the induced link on the four witness parents must consequently be a matching of size two. Indeed, if it has at most one edge or has two adjacent edges, it contains an independent triple; no other graph on four sites can occur as an induced subgraph of this link. In particular there is at most one potential four-way mark, on the full set of four high outsiders. No mark of rank at least five can occur.
 
-The [bicircular atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/37059f8e416b0234901db6d037895452c10c5b9f/concepts/marked-link-extension/bicircular-rank-and-clique-marks.md) retains the clique witnesses along with the parent matching. This revision uses the contact excess to bound the dimension of that witness before any enumeration. It does not claim that excluding the tetrahedral mark alone closes order 42.
+The [bicircular atlas](https://github.com/eliottcassidy2000/abstract-structures/blob/37059f8e416b0234901db6d037895452c10c5b9f/concepts/marked-link-extension/bicircular-rank-and-clique-marks.md) retains the clique witnesses along with the parent matching. This revision uses the contact excess to bound the dimension of that witness before any enumeration. The independent [exact-face swap](https://github.com/eliottcassidy2000/each-problem/blob/a6df24d0d8b569eebd2ce8a96231365849e3bc81/erdos-151/order-42-all-outsiders-triple-marks.md) subsequently excludes even these four-way marks at an untouched order-42 center. The present contribution is the geometric classification of potential witnesses and the sharper single-deletion pair-only localization with at most two high outsiders.
+
+## Exact structural replay
+
+The triple loop overapproximates actual adjacency: it accepts any pairwise-intersecting support triple with empty total intersection, after routing every low member to a nonsimple link edge. All 299,880 choices of nonsimple parents and two exact-three supports have a common hit for their triple marks, with at most three marks. On the fixed labeled link, exactly nine four-parent witness sets pass the every-triple-has-an-edge test.
+
+```js
+
+const link=[[0,1],[1,2],[3,4],[5,6],[7,8]].map(([a,b])=>(1<<a)|(1<<b));
+const bits=n=>{let k=0;while(n){n&=n-1;k++;}return k;};
+const sets=k=>Array.from({length:512},(_,i)=>i).filter(i=>bits(i)===k);
+let marks=0,cases=0;
+for(const X of sets(3)){
+ const low=link.filter(e=>(X&e)===e),T=sets(3);
+ for(let i=0;i<T.length;i++)for(let j=i;j<T.length;j++){
+  const Q=[...low,T[i],T[j]];let n=0, spine=(1<<Q.length)-1;
+  for(let a=0;a<Q.length;a++)for(let b=a+1;b<Q.length;b++)for(let c=b+1;c<Q.length;c++){
+    if(!(Q[a]&Q[b])||!(Q[a]&Q[c])||!(Q[b]&Q[c])||(Q[a]&Q[b]&Q[c]))continue;
+    n++;spine&=(1<<a)|(1<<b)|(1<<c);
+  }
+  if(n&&!spine)throw Error('no common hit');
+  marks=Math.max(marks,n);cases++;
+ }
+}
+let fours=0;
+for(const Q of sets(4)){
+ const edges=link.filter(e=>(e&Q)===e);
+ const covers=sets(3).filter(t=>(t&Q)===t).every(t=>edges.some(e=>(e&t)===e));
+ const matching=edges.length===2&&(edges[0]&edges[1])===0;
+ if(covers!==matching)throw Error('four-set');
+ if(covers)fours++;
+}
+if(cases!==299880||marks!==3||fours!==9)throw Error({cases,marks,fours});
+
+```
