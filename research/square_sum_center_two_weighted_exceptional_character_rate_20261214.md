@@ -4,11 +4,11 @@ Let H(r) be the minimum maximum label of an induced square-sum subdivided r-star
 ```
 16r²/9 − O(r) ≤ H(r) ≤ 16r²/9 + O(r² exp(−c(log r·log log r)^(1/3))).
 ```
-This upgrades [Lagrange's exact weighted pair identity and fixed-logarithmic rates](https://github.com/eliottcassidy2000/math/blob/82e3b218a6feff3e418576ac9ed0b890e9a316f4/research/square_sum_center_two_weighted_gap_moments_all_log_rates_20261214.md). Higher moments are not needed for the sharper rate. The extra input is to retain the possible exceptional character as a named mark, then choose the gap class with its favorable sign. We use the same induced labels and sharp lower packing as the [center-two theorem](https://github.com/eliottcassidy2000/math/blob/ea90b44964f5357d20b2ae6ea984e641c7689211/research/square_sum_center_two_subdivided_star_sharp_16_over_9_erdos_20261214.md).
+This upgrades [the exact weighted pair identity and fixed-logarithmic rates](https://github.com/eliottcassidy2000/math/blob/82e3b218a6feff3e418576ac9ed0b890e9a316f4/research/square_sum_center_two_weighted_gap_moments_all_log_rates_20261214.md). Higher moments are not needed for the sharper rate. The extra input is to retain the possible exceptional character as a named mark, then choose the gap class with its favorable sign. We use the same induced labels and sharp lower packing as the [center-two theorem](https://github.com/eliottcassidy2000/math/blob/ea90b44964f5357d20b2ae6ea984e641c7689211/research/square_sum_center_two_subdivided_star_sharp_16_over_9_erdos_20261214.md).
 
 ## A prime gap bank with exponentially accurate pair comparisons
 
-Set U=(log M·log log M)^(1/3), Q=exp(U²), L=exp(U/100), Z=2LQ. By the uniform prime number theorem retaining the exceptional term (e.g. [Fiorilli, equation (1.4)](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/tlm3.12030)), there is at most one marked primitive real character χ₀ of conductor f, with real zero β, in the applicable range. After partial summation, uniformly for Q≤y≤2Q and v≤exp(δU), the prime count up to y in a reduced class b mod v is
+Set U=(log M·log log M)^(1/3), Q=exp(U²), L=exp(U/100), Z=2LQ. By the uniform prime number theorem retaining the exceptional term (e.g. [Drappeau–Fiorilli, equation (1.4)](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/tlm3.12030)), there is at most one marked primitive real character χ₀ of conductor f, with real zero β, in the applicable range. After partial summation, uniformly for Q≤y≤2Q and v≤exp(δU), the prime count up to y in a reduced class b mod v is
 ```
 [Li(y) − 1_(f|v) χ₀(b) Li(y^β)]/φ(v) + O(Q exp(−c₀U))
 ```
