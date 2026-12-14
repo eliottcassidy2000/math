@@ -19,6 +19,22 @@ Indeed 1−F=E min(1,W_lambda). An occupied central interval contributes exactly
 ```
 This follows from the first two inclusion-exclusion terms for a union of independent events of probabilities w_i, then by limits for countably many jumps. The outside expected total mass is 2 upperPhi(t), and the expected pair product sum is half its square by the second Poisson factorial moment. This proves the first estimate; the second follows by Gaussian integration by parts, upperPhi(t)=phi(t)(t^(-1)+O(t^(-3))), and expansion of t.
 
+### The first nonlinear clipping coefficient
+
+The residual error in the exact central-plus-tail formula also has a coefficient:
+```
+ E[(W_out−1)_+] ~ (1−pi²/12) (2 lambda/t)^2,
+```
+where W_out is the sum of normalized outside jumps alone. In particular the error in replacing sparse overlap by the central hit plus the *unclipped* exterior mean is negative, with this size (times exp(−2 lambda t)).
+
+To see it, the outside jump size w=phi(x)/lambda belongs to (0,1), and the image intensity is delta times (1+2 log(1/w)/t²)^(-1/2) dw/w, where delta=2 lambda/t. First keep only jumps w≥epsilon for fixed epsilon>0. Their intensity is O_epsilon(delta); a positive excess requires at least two jumps, and configurations with more jumps contribute O_epsilon(delta³) since every jump is at most one. After division by delta² only the unordered-pair integral remains. For the removed jump sum B and the retained sum S, the extra excess is at most S B + sum_(i<j, removed) w_i w_j. This follows from the previous inclusion-exclusion bound treating S as one jump when S<1; when S≥1, the extra is B≤SB. The expected extra is O(delta² epsilon), since the removed expected sum is at most delta epsilon and the retained at most delta. Let t→infinity for each fixed epsilon and then epsilon→0. The limiting integral is
+```
+ (1/2) integral_0^1 integral_0^1 (u+v−1)_+ du dv/(uv)
+ = (1/2) integral_0^1 [1 + (1−u)log(1−u)/u] du
+ = 1−pi²/12.
+```
+This separates the pair interaction from all of the linear Gaussian tail terms, which are larger in the sparse asymptotic expansion.
+
 ## Dense side: the first correction is negative
 
 Put mu_j=integral phi^j=(2pi)^((1−j)/2)/sqrt(j). Then
