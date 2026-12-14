@@ -31,7 +31,7 @@ if(live(a,b,two))pair(a,b,two);
 }return[n,tested,wins.size,[...wins.values()].slice(0,6)];}
 const out=pairScan(sieve(50).cs,50);
 if(out[1]!==178638||out[2]!==0)throw Error(out);
-const pr=[];for(let n=3;n<500;n+=2){let ok=true;for(let p=3;p*p<=n;p+=2)if(n%p===0){ok=false;break}if(ok)pr.push(n);}
+const pr=[];for(let n=3;n<5000;n+=2){let ok=true;for(let p=3;p*p<=n;p+=2)if(n%p===0){ok=false;break}if(ok)pr.push(n);}
 for(let i=0;pr[i]<=41;i++)if(!pr.slice(i+1,i+50).some((p,j)=>p-pr[i+j]>10))throw Error("small prime exception");
 const w=pr.filter(p=>4201<=p&&p<=4289).slice(1).map((p,i)=>{const a=pr.indexOf(4201);return(p-pr[a+i])/2-1;});
 for(let n=w.length-1;n>0;n--)for(let i=0;i<n;i++)w[i]=Math.abs(w[i+1]-w[i]);
