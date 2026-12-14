@@ -47,3 +47,7 @@ for(const C of [0,8]){
 }
 if(count!==306)throw Error(count);
 ```
+
+## Immediate upper bounds from a four-residue table
+
+For C≡0,2,3,5 mod 8 there is a port-only bank of density 3/4 modulo 16. The allowed root-square residues are respectively {1,4,9}, {0,1,9}, {0,1,4}, {0,1,4}. Each listed residue has four root preimages mod 16, and checking its pair sums after subtraction of 2C excludes {0,1,4,9} mod 16. By the port reduction, every such fixed C with 2C nonsquare has upper coefficient at most 16/9, with the same stretched-exponential error. In particular it gives the upper bound for odd centers 3 and 5 without needing their leaf labels to fit any common modulo-16 palette. This last upper bound is not a sharpness claim for those centers.
