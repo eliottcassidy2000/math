@@ -29,3 +29,14 @@ The two-edge failure probability is ω=d(d−1)/((N−1)(N−2)). For a cap-one 
 - [Single-flip coupon cores](https://github.com/eliottcassidy2000/math/blob/0785d0df926e48eb5ba9181efbb15dbc1da63642/05-knowledge/results/shannon_twisted_coupon_single_flip_core_20261212.md) suggested counting overlaps rather than treating all candidate witnesses as independent. Here two pages require a joint two-pair failure after the shared edge is confirmed allowed.
 - [Petersen invariants from metagraph checks](https://github.com/eliottcassidy2000/math/blob/0785d0df926e48eb5ba9181efbb15dbc1da63642/04-computation/petersen_check_s20fd.py) makes the distinction between degree data and genuinely triangular data explicit: regularity controls wedge probability; the one-coordinate triple ledger is needed for the last inclusion–exclusion term.
 - [Lonely-runner tournament clock](https://github.com/eliottcassidy2000/math/blob/0785d0df926e48eb5ba9181efbb15dbc1da63642/07-reflections/H-as-a-loneliness-meter-s26.md) distinguishes what an observable really detects from a suggestive correlation. Here we price covered edges, not the number of good triangles alone.
+
+## Exact all-page correction by sampling without replacement
+
+Condition on distinct positions x,y of the endpoints. If xy is forbidden the edge is lost. If xy is allowed, put U=N_forbidden(x)∪N_forbidden(y), which avoids x,y. For an edge with s old pages, its s distinct page vertices are a uniformly sampled ordered s-tuple from the N−2 remaining positions. No page survives exactly when all s land in U. Thus the exact conditional loss is (|U|)_s/(N−2)_s, with falling factorials and a zero numerator if |U|<s. Averaging yields the exact formula
+```
+loss probability for s pages =
+    η + (1/[N(N−1)]) sum_(x!=y : allowed) (2d−codeg_forbidden(x,y))_s/(N−2)_s .
+```
+In particular, for each fixed s≥2 the correction beyond η is O_s(η^s), not merely O(η²). This is exact even when other edges' page events are heavily dependent.
+
+For the tensor norm reservoir the sum groups by three coordinate types. Including identical labels before forming the individual forbidden neighborhoods, their intersection sizes in a single coordinate are Λ if the two labels coincide, q³−q if their horizontal marks agree and vertical marks differ, and q³−2q+2 if their horizontal marks differ. Multiply these sizes across coordinates. For an allowed pair, neither endpoint belongs to that intersection, so no diagonal subtraction is needed. If their type counts are i,j,l with i+j+l=k, then they are allowed exactly when j≥1. For a fixed first endpoint their multiplicity is the multinomial k!/(i!j!l!) times (q−1)^j(q³−q)^l. Therefore the full expected retained edge count depends only on the page-count histogram of H and a finite multinomial sum, not the shape or overlaps of its triangle system. The number (not the expected number) attained by the best placement may of course depend on additional structure.
