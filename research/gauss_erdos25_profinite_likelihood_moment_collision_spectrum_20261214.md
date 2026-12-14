@@ -34,6 +34,14 @@ Here are matching obstructions that use only increasing valuation events. At a l
 
 In particular the phase-screen Ferrers bracketing error O(1/L) on independent tapes becomes O(L^(−β)) on the same-integer tapes for any β<β_*. Thin reciprocal collision sets may leave **no positive power**. For example, at large dyadic scales 2^j select floor(2^j/j³) primes from each block, possible by the prime number theorem. Their reciprocal sum converges but their abscissa is one. Take α=0 everywhere and β_p=p on this set, β_p=1 elsewhere. Every collision depth is exactly one. Both anchors meet the summable phase-screen criterion, yet no uniform positive Hölder power exists, even for increasing events. This does not create a density defect: absolute continuity still gives an o(1) bracket transfer.
 
+## The opposite order cone: decreasing events have a linear bound exactly at absolute continuity
+
+This extends [Neményi's rational-anchor decreasing comparison](https://github.com/eliottcassidy2000/math/commit/3ca7140a2cc4034accac6acadcbbd808a6991ad0). For all decreasing valuation events E, a single bound P(E)≤C Q(E) holds if and only if Σ_collision 1/p<∞. Thus the example above loses every positive power on increasing events but still has a uniform linear comparison on decreasing events.
+
+Locally, any nonempty decreasing event contains the all-zero tuple, of Q-mass u^j. At large p the TV errors are O_k(p^(-2)) off the collision set and O_k(1/p) on it. Dividing these errors by u^j gives a one-prime linear comparison factor 1+O_k(p^(-2)) or 1+O_k(1/p), respectively. The finitely many small primes have finite factors by the same all-zero bound, irrespective of exact coincidences at arbitrary depth. Layer cake extends the local estimates to nonnegative decreasing functions; successive integration preserves monotonicity in the other coordinates, so the factors multiply. The product is finite if the reciprocal collision sum is finite. For infinite-coordinate events, average the indicator over Q on the tail. The resulting finite-head functions are decreasing, converge Q-almost surely, and hence also P-almost surely by absolute continuity. Bounded convergence transfers the bound.
+
+Conversely, take the decreasing event that all flags are zero at every collision prime in a finite set, skipping p≤k. If j_p tapes use p and d_p distinct first residues occur there, its exact ratio is the product of (1−d_p/p)/(1−1/p)^(j_p), which is 1+(j_p−d_p)/p+O_k(p^(-2)) at each prime. Since j_p−d_p≥1, these products are unbounded when the collision reciprocal sum diverges. A general Ferrers error is an upper-minus-lower strip, not a decreasing event, so this criterion does not replace the sharp power for arbitrary strips.
+
 ## Exact two-tape calibration
 
 With u=1−1/p and s=v_p(α−β) finite, the local likelihood moment equals
