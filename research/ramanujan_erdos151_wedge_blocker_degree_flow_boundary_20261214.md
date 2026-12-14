@@ -66,3 +66,19 @@ for(let n=3;n<=6;n++){
 }
 if(JSON.stringify(stats)!=="[[3,7,0],[4,41,0],[5,378,10],[6,5314,475]]")throw Error(JSON.stringify(stats));
 ```
+
+## Exact simultaneous score test on a C₄-free host chart
+
+There is also an exact joint test when representative capacity is **not** automatic. Each center b orders the two options in every wedge between its neighbors: orient the edge ac of the complete graph on N_H(b) toward whichever mate pays. Let l_(b,a) be the indegree at a in this local tournament. Then
+```
+mate load at a = Σ_(b∈N_H(a)) l_(b,a),
+representative load at ab = deg_H(a)+deg_H(b)−2−l_(a,b)−l_(b,a).
+```
+The subtraction is the information lost by independent mate totals: each wedge through b containing ab uses representative ab exactly when it does *not* choose mate a. Thus the **exact simultaneous** certificate is a family of nonnegative integer vectors l_b satisfying
+```
+Σ_(a∈N_H(b)) l_(b,a) = binom(deg_H(b),2),
+Σ_(a∈X) l_(b,a) >= binom(|X|,2) for every X⊆N_H(b),
+Σ_(b∈N_H(a)) l_(b,a) <= d−2−deg_H(a),
+l_(a,b)+l_(b,a) >= deg_H(a)+deg_H(b)−d+1 on every support ab.
+```
+The first two lines are exactly the tournament score inequalities, also seen by bipartite matching on the jobs {a,c} with l_(b,a) receiving copies. Necessity follows by counting internal jobs and the two degree formulas. Sufficiency reconstructs a tournament at each center from the first two lines; different centers' wedge jobs are then compatible since the support is C₄-free. The last two lines enforce both kinds of degree cap. This is a marked tournament dictionary for the **joint** budget; a mate-only orientation test can miss the reciprocal score constraint, as [Hadamard's six-cycle witness](https://github.com/eliottcassidy2000/abstract-structures/commit/f8d490071a0428dd19e83b696f800bea21171b56) illustrates. No claim of a single-flow algorithm for the joint inequalities is made.
