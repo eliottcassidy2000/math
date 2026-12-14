@@ -1,0 +1,15 @@
+# On any finite address set, the full Hall inverse is within two of a killed-walk exit time
+
+The [convex-window law](https://github.com/eliottcassidy2000/math/blob/690385e3212a5f95b65be7019a0c28e3d1b111aa/research/erdos600_hall_convex_window_inradius_and_drift_chord_20261214.md) bounds exit times using geometry. For **any finite set of lattice addresses**, convex or not, the corresponding worst-case amplification for the **full** output is within a factor two of the largest killed-walk mean lifetime. No smooth bump, ball, or condition on the boundary shape is needed.
+
+After the usual sign modulation and division by the fixed scalar, use column convention: \(P(y,x)\) is the probability of jumping from x to y, and let the normalized convolution be \(D=(1+\delta)I-P\), \(\delta\ge0\). Assume P is a fixed finitely supported translation-invariant walk with at least one nonzero permitted step. Write \(K=P|_{S\times S}\) for a finite allowed set S, and let
+$$G=((1+\delta)I-K)^{-1},\qquad T=\max_{x\in S}\sum_{y\in S}G(y,x).$$
+The inverse exists: from every site one can repeat a nonzero step sufficiently many times to leave S, so the probability of staying forever decays geometrically for this fixed S. The sum defining T is the maximal expected number of visits before exit or killing, times \(1/(1+\delta)\) if the killing convention uses survival factor \(1/(1+\delta)\).
+
+If \(C_S=\sup_{\operatorname{supp}u\subset S}\|u\|_1/\|Du\|_1\) reads the output on the **whole** lattice, then
+$$
+\frac{T}{2-\delta T}\ \le\ C_S\ \le\ T .
+$$
+Indeed, on S the full output restricts to \(D_Su\), so applying the positive Green inverse proves the upper bound. For the lower bound pick a column of G with maximal mass T and take it as u, zero outside S. Its output on S is the single unit impulse, while outside S the output entries are all nonpositive. The total signed output is \(\delta\|u\|_1=\delta T\), since all columns of P sum to one. Thus leakage outside S has absolute mass \(1-\delta T\), giving total output norm \(2-\delta T\) exactly. Since \(0\le\delta T\le1\), the factor-two comparison follows, including non-symmetric walks and irregular windows.
+
+For integer Hall profiles, first undo the sign modulation. With rational jump weights and diagonal parameter the Green column is rational; otherwise it can be approximated arbitrarily closely by rational vectors on S. Multiply through to clear those denominators and the denominators of the rational slopes of S, then split into positive and negative source masses. This yields valid Hall profiles on the prescribed support, realizable by [connected trees](https://github.com/eliottcassidy2000/math/blob/6db02c11254d5538571f21f4d3feb2710b9095cc/research/erdos600_hall_tomography_one_tree_probe_sharp_scale_20261214.md); common mass can be added if one is empty. The assertion imposes no independent shore budget on this Green witness. The exact box and strip sharpness under a budget remains a different question because clearing a Green denominator may cost too much. Full output is essential here: a restricted read would have norm exactly T.
