@@ -83,3 +83,59 @@ for a, f, g in [(1,673,2203),(3,661,2243)]:
 ## What transfers
 
 The rank truncation repurposes the archive's [short rank-shift packing for consecutive prime gaps](https://github.com/eliottcassidy2000/math/blob/8b26f5ef2c0195f7916caee2aac1c5ca7b7be180/research/gilbreath_prime_gap_small_rank_shift_sieve_mismatch_packing_20261214.md). Here a two-prime witness is enough, because a common factor imposes **two distinct modular restrictions**: one on the old prime's phase and one on the displacement. Dropping either loses the summable 1/ell² main term. The proof gives a testable division of labor for the Rule 90/debt approach: a uniform fixed-width bank needs an actual relation between the hot-site mark and these double-residue obstructions; fixed congruence information alone does not provide it. The finite [4,016-rank hot-mask audit](https://github.com/eliottcassidy2000/math/blob/6c961d44af1968f492fb5b8588f3eda152457e08/research/gilbreath_shared_factor_reach_and_endpoint_conditioned_crt_20261214.md) concerns a different, selected set. No theorem about that set or the leading wall follows from this result.
+
+## The fold really can name a locally private label (finite replay)
+
+The asymptotic conclusions above concern fixed masks. A separate calculation carries the mark through on actual consecutive primes. Use the last nonbinary driver of the old right edge as cutoff (all later drivers are 0 or 1). For the prefix of drivers through that cutoff use the actual fold F, its exact excess radius R, and its core ending at S. Test the hypothetical one-short reserve from the [sparse-cut audit](https://github.com/eliottcassidy2000/math/blob/f243af84daff6676dfc5d5ee77df579fefb26eef/research/gilbreath_sparse_jump_wheel_fold_inverse_decoder_20261214.md): require g=(next−P)/2≤S, F(g)≤R−1, and a<g with F(a)=R. In these three cases R=2, F(a)=2, F(g)=1:
+
+| P | Next | Hot a | n=P+2a factored | Full menu 1..B | Exact nearest sharing rank |
+|---:|---:|---:|---|---:|---:|
+| 3354649 | 3354667 | 2 | 1433 × 2341 | 3 | 1138 |
+| 3915259 | 3915277 | 6 | 1487 × 2633 | 16 | 341 |
+| 3892151 | 3892159 | 1 | 1949 × 1997 | 32 | 261 |
+
+The bank includes paid as well as unpaid sites and both past and future launches, but only offsets in the stated menu; duplicate copies of the target integer cannot certify it. In each case the real successor is already paid at cap 1. These show that the actual fold can select a wheel-surviving, locally private composite in this sense; they give no unboundedness for fold-selected masks and do not force a failure of Gilbreath.
+
+A standalone verification using the prime right-edge induction (no forecast of the future row):
+
+```js
+const N=4000000,K=192, composite=new Uint8Array(N+1),p=[];
+for(let x=2;x<=N;x++) if(!composite[x]){
+  p.push(x);
+  for(let j=x*x;j<=N;j+=x) composite[j]=1;
+}
+const checks=new Map([
+ [3354649,[3354667,2,1433,2341,3,1138,46]],
+ [3915259,[3915277,6,1487,2633,16,341,36]],
+ [3892151,[3892159,1,1949,1997,32,261,49]]
+]);
+const ok=b=>{if(!b)throw Error('certificate mismatch');};
+let old=new Int32Array(K), row=new Int32Array(K), done=0;
+for(let i=2;i<p.length;i++){
+  const P=p[i-1],Q=p[i],g=(Q-P)/2,k=Math.min(i-2,K-1);
+  if(checks.has(P)){
+    const [next,a,f,h,B,r,expectedS]=checks.get(P), n=P+2*a;
+    let j=k-1; while(j>=0 && old[j]<=1)j--;
+    let S=0,R=0;
+    for(let u=0;u<=j;u++){const d=old[u]; S+=d; R=Math.max(d,R-d);}
+    const F=t=>{for(let u=0;u<=j;u++)t=Math.abs(t-old[u]); return t;};
+    ok(next===Q && a<g && g<=S && S===expectedS && R===2 &&
+       F(a)===2 && F(g)===1 && f*h===n && !composite[f] && !composite[h]);
+    ok(i-1-r>=0 && i-1+r<p.length);
+    let best=Infinity;
+    for(let t=i-1-r;t<=i-1+r;t++) for(let b=1;b<=B;b++){
+      const m=p[t]+2*b;
+      if(m!==n && (m%f===0 || m%h===0)) best=Math.min(best,Math.abs(t-i+1));
+    }
+    ok(best===r); done++;
+  }
+  let t=g,R=g; row[0]=t;
+  for(let u=0;u<k;u++){const d=old[u];t=Math.abs(t-d);row[u+1]=t;R=Math.max(d,R-d);}
+  // The discarded old suffix is binary by induction and the new state
+  // is already in [0,1] here. Hence every discarded new driver is binary.
+  ok(R<=1); [old,row]=[row,old];
+}
+ok(done===3);
+```
+
+Parallel general rank results: [Euclid's independent power-rank transfer and fixed-rank lower density](https://github.com/eliottcassidy2000/math/blob/b33f7ef2b50c922773533b203e878e943ccf85ac/research/gilbreath_finite_prime_rank_factor_bank_positive_density_escape_20261214.md), and [Fermat's polylogarithmic asymptotic-count version](https://github.com/eliottcassidy2000/math/blob/18311889f04de18cbbdb2791a8ae7ccec46c3814/research/fermat_gilbreath_prime_rank_factor_banks_rough_sieve_20261214.md). The three fold-marked checks above ask a different question than a preassigned mask in either result.
