@@ -74,3 +74,36 @@ if(result.map(a=>[a.cases,a.cap,a.capPairs,a.minimumSaturating].join()).join(";"
 console.log({Q,N,total,mks:starts.map(S=>S.length),eventFirst:events[0],global: G.map((z,i)=>[i,z]).filter(([,z])=>z),result});
 
 ```
+
+## The saturation price for several consecutive marks
+
+[Hadamard's independent bridge census](https://github.com/eliottcassidy2000/math/commit/a21453740856442d94831a669315309344800556) finds exactly the same 17 feasible placements at physical cap 36 and none newly opened at 38. [Ramanujan's independent graph](https://github.com/eliottcassidy2000/math/commit/9f7cc0c02b52ae440f9221f2bed73ff1e2381f10) establishes the acyclic structure and at most four marks. Retain the gap-18 count as a weight on every feasible edge. This gives the following additional exact cost:
+
+| Number of consecutive marked cones | Minimum number of physical gaps ≥36 between them (cap 36 or 38) |
+|---:|---:|
+| 2 | 1 |
+| 3 | 7 |
+| 4 | 8 |
+
+At cap 36 the forced gaps equal 36, and selecting every available connector site attains the lower bound. At cap 38 a skipped site might turn a 36 into a 38, but still cannot put two distinct 36-unit holes inside one gap. No new edge opens at 38, so the lower count for gaps ≥36 persists and is again attained by the cap-36 construction. All four maximum-length paths have family word five–two–two–five and mandatory gap counts 1,6,1. One path of type/start-class pairs is
+```
+(2,105795748) → (8,108115454) → (6,3430873) → (5,5750579).
+```
+These are classes modulo Q, with representatives always lifted to the first valid strictly succeeding occurrence in positive position. An added whole lap would cross a 40-unit wheel gap, so there are no different cap-36 or cap-38 edges from delaying by a wheel period. The selected bridges concatenate: adjoining connectors share the *same* fixed marked cone, so they do not overlap internally or change that cone. Both the gap-count lower bound and attainment are about the specified finite wheel; actual primes inherit only the lower bound on those named paths.
+
+The weighted graph replay is obtained by inserting the following before the last console.log of the script above:
+```js
+const E=cases.flat().filter(x=>x.K<=19), key=(i,x)=>i+"@"+x;
+const D=new Map();
+for(const e of E){const s=key(e.i,e.x);if(!D.has(s))D.set(s,[]);D.get(s).push(e);}
+if(E.length!==17||E.some(e=>e.K!==18))throw Error("not the 17 cap-18 edges");
+const min=[Infinity,Infinity,Infinity,Infinity,Infinity],num=min.map(()=>0);
+function path(v,k,paid,seen,types){
+ if(seen.includes(v))throw Error("cycle");
+ num[k]++;min[k]=Math.min(min[k],paid);
+ if(k>=4&&(k!==4||types!=="FTTF"||paid!==8))throw Error("four-mark structure");
+ for(const e of D.get(v)??[])path(key(e.j,e.y),k+1,paid+e.z[18],seen.concat(v),types+(e.j<6?"F":"T"));
+}
+for(const v of D.keys())path(v,1,0,[],Number(v.split("@")[0])<6?"F":"T");
+if(min.slice(2).join()!=="1,7,8"||num.slice(2).join()!=="17,12,4")throw Error("chain costs");
+```
