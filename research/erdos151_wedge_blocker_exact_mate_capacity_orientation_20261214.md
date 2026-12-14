@@ -85,3 +85,16 @@ for(let n=1;n<=5;n++){
 }
 if(checks!==439)throw Error(checks);
 ```
+
+## Addendum: the representative budgets on a cycle are an order-ideal problem
+
+The mate-only Hall criterion need not handle simultaneous representative caps, as illustrated by [Hadamard's six-cycle example](https://github.com/eliottcassidy2000/abstract-structures/commit/f8d490071a0428dd19e83b696f800bea21171b56). On a support cycle of any length n≥5, the combined problem does have an exact simple dictionary. Label vertices cyclically mod n. At the wedge centered at i set x_i=1 when representative (i−1,i) pays with a mark to mate i+1, and x_i=0 when representative (i,i+1) pays toward mate i−1. Then the exact two load families are
+```
+mate j:               x_(j−1) + 1 − x_(j+1),
+representative i,i+1: 1 − x_i + x_(i+1).
+```
+These expressions count all chosen marks; there are no squares for n≥5. Thus a mate capacity of one imposes x_(j−1)≤x_(j+1), and a representative capacity of one imposes x_(i+1)≤x_i. Capacity zero pins the two corresponding variables to opposite values as specified by the load-zero identity, and capacity at least two imposes no condition. After propagating these pins, collapse the mutually implied vertices. Feasible bit words are exactly the upward-closed subsets of the resulting implication poset, with forced values retained. This is the same order-ideal dictionary that governs [oriented tournament shuffle fibers](https://github.com/eliottcassidy2000/math/commit/d1060649fc18cde951d480c5a8f62e1e398fdda3), on a different carrier.
+
+For unit mate caps at every vertex, step-two implication cycles give two choices when n is odd and four when n is even. Unit representative caps at every edge force the entire word constant; exactly two choices remain for both parities. This shows that the two constraints cannot in general be solved by checking just the mate slots, even on very sparse support.
+
+A broader separation that also holds with squares: each cyclic square choice costs one unit at every participating representative, as well as one unit at every participating mate. Thus both types of square debt can be deducted in advance; remaining decisions concern only lone wedges. With general representative capacities the two families of debts on a lone wedge remain coupled, so the mate-only Hall test alone is insufficient.
