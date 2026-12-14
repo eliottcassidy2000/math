@@ -39,3 +39,19 @@ In either case at most one degree-d site in S is irregular, and Δ≤2 since E�
 Finally take any degree-d v. Its link is now a union of cliques. Every clean exterior vertex again needs two deficient neighbors. In both parities the local budget yields Δ≤4 (use E≥f≥b and b≤2) and E≤6. At most four sites can supply both incidences, each with exterior degree at most d−2. Hence |U|−E≤2(d−2), again a contradiction: already at d=8 the lower bound is 17 and the upper bound 12, and their difference increases thereafter. This finishes both parities.
 
 The same proof makes no claim for three free edges: the additional active leaves can change the shape of the residual forest, and there need not be a globally identifiable marked path.
+
+## Addendum: degrees six and seven
+
+The same conclusion in fact holds for **every d≥6**. When a free edge hits a degree-d vertex, use the [independent endpoint theorem](https://github.com/eliottcassidy2000/math/commit/9389f2dbc08bbc909dc396f215852123a43fa64f), which includes the exact d=7 equality case. Assume below that both free edges miss all degree-d vertices and that no extension is safe.
+
+**d=6.** The even link classification is unchanged. If a P₄ occurs, the marked-leaf argument still limits the eligible sites to three, so |U|−E≤3(d−2)/2=6; but |U|≥11 and E≤4. Thus all links are matchings. Every clean exterior vertex meets two deficient sites. A deficient site has at most d−3=3 cross incidences (one edge to v, one matching edge and at least one degree deficiency). Consequently |U|≤E+3Δ/2≤9, since E+Δ≤6. This again contradicts |U|≥11.
+
+**d=7.** A link with the minimal edge count can have P₃ rather than P₅. For its two leaves L and center z, the earlier inequality now gives an exact chain:
+```
+6−Δ ≤ cross(L)−cross(z) ≤ E ≤ 6−Δ
+```
+Here the left coefficient is d−1=6, because 2(d−2)−(d−3)=d−1. Thus every inequality is an equality. In particular b=2, both free edges cross this link boundary, and **every exceptional outside vertex has all of its neighbors in S among the two leaves**: equality in the bound cross(L)−cross(z)≤E requires each exceptional exterior contribution to equal its entire incidence count. If the two free edges are disjoint, the two leaves are the distinct marks and are both deficient. If the free edges meet, their shared endpoint lies in S and is one of the leaves. In either arrangement, call both the P₃ and P₅ configurations irregular. For an irregular v, the global marked-leaf argument still shows at most one degree-d neighbor can be irregular: when the marks are distinct, no regular site is adjacent to either exterior endpoint and at most the center of the P₃ sees both marks; when the mark is shared, only its path neighbor can be irregular. The P₅ proof above is unchanged, with “irregular” allowing P₃ at neighboring sites.
+
+Hence the clean exterior witnesses of an irregular v need both incidences in at most Δ+1 eligible sites. Each has at most five cross incidences. Using Δ+E≤6 and E≥2 for either kind of irregular link, we obtain |U|≤E+5(Δ+1)/2≤29/2<16, a contradiction. So all degree-seven links are clique unions with e=(d+3)/2, hence Δ+E≤4. Only deficient sites support clean exterior witnesses, giving |U|≤E+5Δ/2≤10<16, again impossible.
+
+Thus the two-edge bound holds at d=6 and 7 as well, including the previously unresolved placement with both free edges missing all maximum-degree vertices.
