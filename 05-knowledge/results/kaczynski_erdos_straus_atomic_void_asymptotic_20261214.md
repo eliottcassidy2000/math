@@ -60,3 +60,22 @@ by splitting at \(z=(kB)^{1/k}\), giving the displayed constant. The switch is a
 **Comparison.** If the pattern uses only the priority-first label, availability is deterministic and the atomic void is exactly exponential in \(t\). If it requires the second label but not the third, the bad condition is \(R=1\bmod m\) (priority \(0,+,-\)); the same proof replaces probability \(2/(q-1)\) by \(1/(q-1)\) and leaves the leading constant unchanged. Thus the rate drop is tied to dependence on the moving residue marks, not merely to the number of witnesses. For patterns requiring the last label, including a pattern missing one of the earlier labels, the bad condition is again \(R^2=1\).
 
 **Archive draws.** The [Charlier rare-bank majorants](https://github.com/eliottcassidy2000/math/commit/dbada96951f61a28d09c9649cc887467c7bbfb70) make a sharp probability cost appear after retaining the correct object; here that object is the lower tail of a shared intensity. The [crossed theta divisor Gram](https://github.com/eliottcassidy2000/math/commit/44541d5ab6846690af7732d4367c5ca6907151b4) uses common local prime marks rather than independent products of marginals. The [dyadic Petersen projection centers](https://github.com/eliottcassidy2000/math/commit/0bd711fd12adf6f309bfc090ab0a7aa9571cae5e) separate linear exclusions from a larger ambient mark count; here rare low-energy environments, not the average available rows, govern the void event.
+
+
+## Which residues does a void actually force?
+
+Condition on the total atomic cluster count being zero; equivalently tilt the Haar distribution by \(\exp(-tS_k(R))/P_k(t)\). For \(r=1,3\) set \(z_r=(kA_{3r})^{1/k}\), and fix a compact positive interval \(I\subset(0,\infty)\). In this conditioned environment,
+\[
+\frac{\log t}{H}\#\{q\equiv r\bmod4:\ q/H\in I,\ R_q^2=1\bmod q\}
+\ \xrightarrow{\;P\;}\ 
+\frac{k}{2}|I\cap(0,z_r)|.
+\]
+Thus below the residue-dependent cutoff asymptotically almost every prime on this scale has been forced into a root class; above it asymptotically almost none have. This is an empirical statement over primes in a fixed rescaled interval, not a claim about a particular critical prime.
+
+For a proof insert \(\exp(\theta\log t\cdot N_I)\) for the indicated prime count \(N_I\) in both Laplace bounds, with fixed \(\theta\) near zero. Choose \(\xi<\inf I\), so the early event does not restrict the insertion. The same products and error bounds apply; the relevant root-class summand now has its log cost divided by \(\log t\) shifted from \(1/k\) to \(1/k-\theta\). The log moment generating function under the conditioned law, divided by \(H\), therefore tends to
+\[
+\frac{k}{2}\int_I
+\left[\min(A_{3r}z^{-k},1/k)
+-\min(A_{3r}z^{-k},1/k-\theta)\right]dz.
+\]
+This function is differentiable at zero since the only equality location is \(z=z_r\), a set of measure zero. Its derivative is the constant in the empirical claim. The positive and negative Chernoff bounds at sufficiently small fixed \(\theta\) prove convergence, and give an exponentially small probability in \(H\) for each fixed deviation. Thus the cutoff is not just an optimization in a bound: it describes the typical arithmetic environment of a void.
