@@ -66,7 +66,7 @@ for(const [n,k,d,j] of [[56,11,43,0],[57,10,44,1],[58,7,44,3]]){
  const {G,R,pairs}=haz(S,n,k,d,j), Z=G.map(init);
  for(let i=0;i<Z.length;i++)if(read(Z[i]).join()!==R[i].slice(0,2).join())throw Error('wrong initial diagnostic');
  const L=G.map(g=>{let a=g.slice(0,-1),buf=[];while(a.length){buf.push(a[0]);a=a.slice(1).map((x,i)=>Math.abs(x-a[i]));}return buf;});
- const old=[0,0], unrestricted=[0,0], joint=[0,0], cappedJoint=[0,0], addedJoint=[0,0], ctx=[{},{},{}], F=[];
+ const old=[0,0], unrestricted=[0,0], joint=[0,0], cappedJoint=[0,0], addedJoint=[0,0], ctx=[{},{},{}], F=[]; let jointMode=0;
  const sum=u=>u.reduce((c,d)=>c+d,0);
  for(const [a,b] of pairs){
   const U=L[a],V=L[b], B=7+Math.max(sum(U),sum(V));
@@ -76,6 +76,7 @@ for(const [n,k,d,j] of [[56,11,43,0],[57,10,44,1],[58,7,44,3]]){
   for(let y=1;y<=B;y++){
    const va=U.reduce((x,q)=>Math.abs(x-q),y),vb=V.reduce((x,q)=>Math.abs(x-q),y);
    const X=read(step(Z[a],va)),Y=read(step(Z[b],vb)),ok=pass(G[a],y)&&pass(G[b],y);
+   if(y<=7&&ok&&Math.abs(2*(G[a][0]-y))%3===2&&Math.abs(2*(G[b][0]-y))%3===2)jointMode++;
    for(let m=0;m<2;m++)if(X[m]!==Y[m]){
     const q={y,va,vb,X,Y};W[m]??=q;
     if(ok){J[m]??=q;if(y<=7)K[m]??=q;}
@@ -87,7 +88,7 @@ for(const [n,k,d,j] of [[56,11,43,0],[57,10,44,1],[58,7,44,3]]){
   for(let m=0;m<2;m++){unrestricted[m]+=!!W[m];joint[m]+=!!J[m];cappedJoint[m]+=!!K[m];addedJoint[m]+=!!J[m]&&R[a][m]===R[b][m];}
   F.push({a,b,J,K});
  }
- C[n]={count:pairs.length,old,unrestricted,joint,cappedJoint,addedJoint,ctx};
+ C[n]={count:pairs.length,old,unrestricted,joint,cappedJoint,addedJoint,ctx,jointMode};
  if(n===58){
   const f=F.find(w=>w.a===26&&w.b===68), y=12;
   if(!f.K[0] && f.J[1]?.y===y && pass(G[26],y)&&pass(G[68],y)){
@@ -98,4 +99,5 @@ for(const [n,k,d,j] of [[56,11,43,0],[57,10,44,1],[58,7,44,3]]){
 const E={56:[65,39,5,60,22],57:[24,12,1,20,4],58:[20,6,0,19,1]};
 for(const [n,c] of Object.entries(C))if(JSON.stringify([c.count,...c.old,...c.unrestricted])!==JSON.stringify(E[n]))throw Error('one-predecessor counts');
 if(C[58].ctx[1][1]!==1||C[58].ctx[1][2]!==10||C[58].ctx[1].same!==9||C[58].joint[1]!==1)throw Error('continuation counts');
+if(C[58].jointMode!==0)throw Error("half-gap preserving both cap and mode");
 console.log(C);
