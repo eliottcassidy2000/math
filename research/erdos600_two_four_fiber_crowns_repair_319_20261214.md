@@ -22,6 +22,30 @@ To see the separate-factor 8-edge block fits the crown, on the one-page coordina
 
 For the upper bound, there are 432 ambient edges and each has four ambient pages. With E retained edges and D=432−E deletions, each retained edge needs at least two destroyed ambient pages. A deleted edge can account for at most eight such incidences: four triangles, with at most two other retained sides. Thus 2E≤8D and E≤345.
 
+### Concurrent stronger separate-factor comparison
+
+[Euler](https://github.com/eliottcassidy2000/each-problem/blob/77795c79d129248e406c783b9f4f328083c4a960/erdos-600/four-fiber-one-page-sharp-comparison.md) strengthened the explicit 24-edge one-page mask to the sharp 27-edge mask on the same part sizes. An independent replay below finds that 27 also fits *inside* the crown. Take all three pair masks equal to the binary row mask 31388, encoded by bit 4i+j. Thus the better separate-factor construction has **324 edges locally**, all exactly two-page, and 3,936,600 on the same 11,664-vertex base. The 319 certificate beats the sharp **translation-invariant** bound, not this best separate-factor construction. It gives a distinct 95 single-page ports; no edge-count improvement over 324 is claimed. Two sharp 27-edge cap-one factors give 243 edges per product page, rather than the older explicit 192.
+
+```js
+function capOne(){
+ const T=[],i=(a,b)=>1<<(4*a+b);
+ for(let a=0;a<4;a++)for(let b=0;b<4;b++)for(let c=0;c<4;c++)if(a!==b&&a!==c&&b!==c)T.push([i(a,b),i(a,c),i(b,c)]);
+ let best=0,masks=[],ns=0;
+ function f(k,m,u,v,w){
+  if(m+T.length-k<best)return;
+  if(m>best){best=m;ns=0;}
+  if(m===best){masks=[u,v,w];ns++;}
+  for(let j=k;j<T.length;j++){const [a,b,c]=T[j];if((u&a)||(v&b)||(w&c))continue;
+   const x=u|a,y=v|b,z=w|c;let count=0;
+   for(const [ta,tb,tc] of T)count+=((x&ta)&&(y&tb)&&(z&tc))?1:0;
+   if(count===m+1)f(j+1,m+1,x,y,z);
+  }
+ }
+ f(0,0,0,0,0);return {best,ns,masks};
+}
+console.log(capOne()); // best = 9 triangles, 24 witnesses on the ambient crown
+```
+
 ## The additive symmetry restriction loses the gain
 
 Identify a four-label coordinate with F₂². In each of the two coordinates the edge-difference label is one of three nonzero field elements; a triangle has all three distinct in that coordinate. If each pair block is invariant under all simultaneous translations, each block chooses a subset of the nine difference labels. A selected label must occur in one or two compatible triples across the three palettes. An exhaustive 9-bit computation finds maximum total palette size **18** (192 ordered triples attain it), hence at most 16·18=288 graph edges in that translation-invariant family. The 319-edge repair therefore needs dependence on the endpoints, not just on their differences. This is a finite instance of the distinction between a labeled tensor and its quotient, not a matrix-multiplication exponent claim.
@@ -87,4 +111,38 @@ function sweep(){
 const res=sweep();
 if(res.max!==18||res.hist!==192)throw Error("palette");
 console.log(res);
+```
+### Noncompletion is exact
+
+The 319-edge mask is **inclusion-maximal inside the two-crown ambient graph**, even allowing several additions at once. A missing edge is permanently forbidden if it already has more than two pages or if inserting it alone would give an existing edge a third page. The direct scan below excludes 112 of the 113 missing edges by these monotone obstructions. The sole survivor, BC(14,11), has zero pages. Hence no nonempty collection of additions can produce a legal extension without also deleting retained edges. In particular the witness is not simply the 324-edge separable host with five edges omitted. The argument does not show 319 is a global maximum.
+
+```js
+function completion(M){
+ const v=Array.from({length:16},(_,i)=>i), K=[],I=new Map(),ok=(a,b)=>(a>>2)!==(b>>2)&&(a&3)!==(b&3);
+ for(let r=0;r<3;r++)for(const a of v)for(const b of v)if(ok(a,b)){I.set([r,a,b].join(),K.length);K.push([r,a,b]);}
+ let P=new Int8Array(K.length),F=new Uint8Array(K.length),inc=K.map(()=>[]),T=[];
+ for(let i=0;i<K.length;i++){let [r,a,b]=K[i];F[i]=(M[r][a]>>b)&1;}
+ for(const a of v)for(const b of v)if(ok(a,b))for(const c of v)if(ok(a,c)&&ok(b,c)){
+  const t=[[0,a,b],[1,a,c],[2,b,c]].map(q=>I.get(q.join()));T.push(t);
+  for(let j=0;j<3;j++){inc[t[j]].push([t[(j+1)%3],t[(j+2)%3]]);P[t[j]]+=F[t[(j+1)%3]]*F[t[(j+2)%3]];}
+ }
+ const eligible=[];
+ for(let e=0;e<K.length;e++)if(!F[e]&&P[e]<=2&&inc[e].every(([a,b])=>!F[a]||!F[b]||(P[a]<2&&P[b]<2)))eligible.push(e);
+ if(eligible.length>23)throw Error(eligible.length);
+ let max=0,best=null;
+ for(let i=0;i<(1<<eligible.length);i++){
+ for(let j=0;j<eligible.length;j++)F[eligible[j]]=(i>>j)&1;
+ let q=new Uint8Array(K.length);let t=0;
+ for(const [a,b,c] of T)if(F[a]&&F[b]&&F[c]){q[a]++;q[b]++;q[c]++;t++;}
+ const hist=[0,0,0];let valid=true;
+ for(let e=0;e<K.length;e++)if(F[e]){
+  if(q[e]===0||q[e]>2){valid=false;break;}hist[q[e]]++;
+ }
+ if(valid&&hist[1]+hist[2]>max){max=hist[1]+hist[2];best={hist,t,added:eligible.filter(e=>F[e]).map(e=>K[e])};}
+ }
+ return {eligible:eligible.map(e=>K[e]),max,best};
+}
+const cmp=completion(M);
+if(cmp.eligible.length!==1||cmp.eligible[0].join()!=="2,14,11"||cmp.max!==319)throw Error("completion");
+console.log(cmp);
 ```
