@@ -16,6 +16,10 @@ The exact replay below starts each phase in Z and each raw large-prime slot avai
 
 Contrast the [19-read product relaxation with freely chosen coordinate predicates](https://github.com/eliottcassidy2000/math/blob/3550f81198995facd9707376db3958a098706627/research/fermat_phase_19_product_relaxation_and_raw_slot_obstruction_20261214.md). Factoring the ledgers does not require block ordering the questions. Here the inability to recover the shared residue cleanly at a one-way transition is an obstruction to ordering, not to product state descriptions.
 
+## Truthful-path strengthening
+
+For the established depth-20 budget, a return to the large prime is necessary on at least one entirely truthful path, even if a protocol may interleave without restriction after any prefix that has no clean phase. In `go` accept `!Z.length` immediately rather than only the empty state. This relaxes the search by granting all continuations on paths that can no longer be truthful. At a possible truthful switch, the same mod-four, volume, and isolated 315-phase slice tests remain necessary. The revised exact results at budgets (20 no repeats, 20 repeats, 21 no repeats) are (false, 7362 evaluated states, 12613 memo hits), (false, 21798, 32474), (true, 819, 847). Success at 21 is only in the relaxation. Gauss had proved the analogous truthful-path requirement at depth 19.
+
 ## Exact replay
 
 ```js
@@ -71,3 +75,5 @@ if(JSON.stringify(a)!==JSON.stringify(expected))throw Error(JSON.stringify(a));
 console.log(a);
 
 ```
+
+For the truthful-path variant change the empty-state check to `if(!Z.length)return true;` and change the three expected tuples to those in the strengthening above.
