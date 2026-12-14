@@ -28,10 +28,14 @@ For q>2, choose any surjection b:[q]→{0,1}, and apply the same marks to the bi
 
 ## Clique tilings and what they certify
 
-Use the natural additive group of horizontal labels. Translating all h(z) by a fixed horizontal vector preserves compatibility. For each z, the translates run through every horizontal word once, so the q^(2k) translates of a maximum clique are disjoint and partition the whole eligibility host. In particular, disjoint templates with at most q^k vertices per connected component can be placed with no loss, one per translated clique (or packed together up to that capacity). This is a placement statement, not a cap guarantee for the template or a claim about the unrestricted extremal gap.
+Use the natural additive group of horizontal labels. Translating all h(z) by a fixed horizontal vector preserves compatibility. For each z, the translates run through every horizontal word once, so the q^(2k) translates of a maximum clique are disjoint and partition the whole eligibility host. In particular, templates whose connected components fit in q^(2k) bins of capacity q^k can be placed with no loss, one bin per translated clique. This is a placement statement, not a cap guarantee for the template or a claim about the unrestricted extremal gap.
 
 ## Archive transfers
 
 - [Moore charts and induced square-sum prefixes](https://github.com/eliottcassidy2000/math/blob/17fec889c635afcdee6d7750133e3a2f18e07287/05-knowledge/results/moore57_thirteen_20261125/MOORE-CHART.md) motivate distinguishing the strongest possible embedding from a coordinatewise witness; the pair condition above supplies the full clique certificate.
 - [Fibonacci/phyllotaxis sampler](https://github.com/eliottcassidy2000/math/blob/17fec889c635afcdee6d7750133e3a2f18e07287/04-computation/fibonacci_resonance_deep.py) suggests separating coordinate projection from global coverage: the binary projection alone loses vertical distinctions, which are exactly restored in the equal-projection case.
 - [Rule 30 wrap-prefix atlas](https://github.com/eliottcassidy2000/math/blob/17fec889c635afcdee6d7750133e3a2f18e07287/01-canon/theorems/THM-3493-rule30-dyadic-wrap-atlas.md) keeps a boundary direction across scales. Here the binary cube has no constant horizontal direction, showing that such a direction cannot be assumed as a recursive seam.
+
+## Small binary check
+
+A direct exhaustive pair-test scan over the 2, 16, and 4,096 possible lists of coordinatewise independent binary truth tables in dimensions one, two, and three gave respectively 2, 12, and 744 cliques on the fixed labels. Among these, respectively 0, 0, and 64 had no constant coordinate. The example above supplies a symbolic witness; the enumeration is only a finite check.
