@@ -73,3 +73,27 @@ for(let k=0;k<=7;k++){
 ```
 
 This reads gluing on all physical depth-two sectors and says nothing about actual orange heights. It does not assert the same invariant factors after quotienting out sectors by their named apex formula.
+
+## Three quadrant tents give a complete integral repair in degree two
+
+[Hadamard's three tents](https://github.com/eliottcassidy2000/math/blob/ef1b008d2972cbf63e20331d180ae52f400f15a6/research/gilbreath_physical_octagon_three_tent_minimal_rational_repair_20261214.md) give a rational repair. They also give the **full integral degree-two lattice**, with just the divided read at 2, for any choice of three. Indeed the sum of the four tents is A+B-C, so all choices generate the same algebra. Without divided reads the tent-enlarged defect is \(\mathbf Z^2\oplus\mathbf Z/4\oplus(\mathbf Z/2)^3\): Smith rank 25 with nonunit entries 2,2,2,4. With the divided read at 2 the rank is 27 and each invariant factor is 1, so the defect vanishes. This closes degree two only, not higher integral degrees.
+
+To reproduce, after the helper definitions and Smith routine, run the following block separately:
+
+```js
+
+ const out=[];
+ for(let skip of [-1,0,1,2,3]){
+ const data=sector.map((q,i)=>{
+  if(skip<0)return q;
+  let extra=[];for(let k=0;k<4;k++)if(k!==skip)extra.push(k===(i>>1)?sub(add(q[3],q[4]),q[5]):[0,0,0]);
+  return [...q,...extra];
+ });
+ const obs=[];for(let i=0;i<data[0].length;i++)for(let j=i;j<data[0].length;j++)obs.push(data.map(y=>P(y[i],y[j])));
+ const D=[];for(let i=3;i<data[0].length;i++)D.push(data.map(y=>del(y[i])));
+ const build=O=>O.map(o=>[...o[0],...ell.flatMap((l,i)=>coords(sub(o[i],o[(i+7)%8]),l))]);
+ const s0=smith(build(obs)),s1=smith(build([...obs,...D]));
+ out.push({skip,r0:s0.length,t0:s0.filter(k=>k>1),r1:s1.length,t1:s1.filter(k=>k>1)});
+ }
+ console.log(out);
+```
