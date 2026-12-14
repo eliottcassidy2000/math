@@ -1,0 +1,31 @@
+# Unbounded baskets of integral surfaces with identical paired Tate towers
+
+The [determinant-23 theta pair](https://github.com/eliottcassidy2000/math/commit/82debb16fda4451d3706f4f1e490df133dca1a71) and the [two-coordinate slope pair](https://github.com/eliottcassidy2000/math/commit/4e4b5905425e7f0766df9061f80d296b5416e32f) are not isolated. There are arbitrarily large fibers in rank two, even without imposing an isomorphism of polarizations in the second construction. The two families have separate reasons for the ambiguity: rational rescaling of squared cuff lengths, and locally independent signs.
+
+## I. Theta graphs with one cuff fixed at 1
+
+Let M>1 be odd and D=4M²−1. For every divisor s of M with s≤sqrt(M), take the theta lengths
+\[
+   \big(2s^2-1,\;2(M/s)^2-1,\;1\big)
+\]
+and its cycle matrix \(Q_s=\left(\begin{smallmatrix}2s^2&1\\1&2(M/s)^2\end{smallmatrix}\right)\). The determinant is always D. These forms are congruent over every \(\mathbb Z_\ell\).
+
+Indeed \(\operatorname{diag}(s,s^{-1})\) carries \(Q_1\) to \(Q_s\) by congruence, so already works whenever \(\ell\nmid s\), including at 2. If \(\ell\mid s\), then \(\ell\) is odd and \(-D\equiv1\bmod\ell\). Both forms are unimodular and split mod ell: a nondegenerate binary form over an odd field has an isotropic line when its negative determinant is square. Choosing paired isotropic vectors gives the same hyperbolic Gram matrix over the residue field. Lift the congruence successively: at depth n, for current Gram G and residual E=(target−G)/ell^n, take the correction \(I+\ell^n G^{-1}E/2\). This is possible at each n because G and 2 are units.
+
+The shortest nonzero integral length in \(Q_s\) is \(2s^2\), attained on the first coordinate. If just one coordinate is nonzero this follows from the ordering of the diagonal; if both are nonzero use \(2xy\ge -x^2-y^2\), obtaining a lower bound \((2s^2-1)x^2+(2(M/s)^2-1)y^2\ge 2s^2\). Thus the forms are pairwise integrally nonisometric. In the pure-uniformizer construction the [split uniformization and polarization formula](https://arxiv.org/abs/1705.08212) attaches a principally polarized surface. Each coefficient-local congruence gives block diagonal symplectic conjugacy of the whole Tate tower as in the determinant-23 example. The integral tropicalization distinguishes the polarizations, also after finite base change. Smith form diag(1,D) is the same for all these period lattices, so the underlying unpolarized variety is a fixed product of two Tate curves with periods \(\pi,\pi^D\).
+
+With M squarefree and k distinct odd prime factors the construction gives \(2^{k-1}\) distinct polarizations with identical paired Tate data, all built by gluing two pants along three cuffs. For M=105 the four shortest lengths are 2,18,50,98 at the common determinant 44,099. There is no assertion that these are the only polarizations with those data.
+
+## II. Exact sign budget in a two-coordinate family
+
+Fix any odd M>1 and use slopes e in \((\mathbb Z/M)^\times\). Let \(L_e=\{(x,y)\in\mathbb Z^2:y\equiv ex\bmod M\}\). This is exactly the list of index-M sublattices with both coordinate projections onto \(\mathbb Z\): the first projection lets one solve for y up to the vertical step, whose size is M by the index, and the second projection makes the slope a unit. On L_e use the two forms I and \(\operatorname{diag}(1,2)\). In each integral basis write their matrices \(Q_e,N_e\) and form symmetric split periods with entries \(\pi^{Q_{e,ij}}u^{N_{e,ij}}\) for a nontorsion principal unit u. The two multiplicative coordinates are independent. The valuation matrix is positive definite, so the same construction gives principal polarizations.
+
+**Integral comparison.** Over a finite extension, any unpolarized isomorphism would give period and torus basis changes. Eliminating the torus change from the two period equations makes the period change intertwine \(Q_e^{-1}N_e\) and \(Q_f^{-1}N_f\). In ambient coordinates the resulting rational matrix commutes with \(\operatorname{diag}(1,2)\), so is diagonal. Both projections are exactly \(\mathbb Z\), forcing both entries to be signs. Therefore the surfaces are geometrically isomorphic if and only if \(f\equiv\pm e\bmod M\). The converse uses that same diagonal sign to preserve both forms and the pairing.
+
+**Local lattice comparison.** A simultaneous \(\mathbb Z_\ell\)-isometry of the two forms likewise conjugates the ambient diagonal operator and is diagonal; preservation of I forces its entries to be signs. Conversely signs give local isometries exactly when \(f\equiv\pm e\bmod \ell^{v_\ell(M)}\). At primes not dividing M the lattices coincide with the full ambient lattice. At primes dividing M, the choices can be made independently. This proves the size of each simultaneous local *lattice* genus in this slope family after integral identification; no converse about arbitrary Galois intertwiners is needed. All members of such a genus certainly have identical integral paired Tate systems at every coefficient prime: their shared local change of basis conjugates both Kummer blocks at once.
+
+For k distinct prime divisors of M, the local genus of any unit slope contains exactly \(2^k\) slopes, or \(2^{k-1}\) geometrically distinct unpolarized surfaces. The signs are recovered relative to the last one if the local orientations at the other k−1 prime factors are retained. More explicitly fix the representative agreeing with the base slope at the last factor; each determinant sign of a local isometry reads one independent binary coordinate on the remaining factors. Forget one of these k−1 signs and the two corresponding geometric classes are indistinguishable by these retained sign coordinates. This is a claim about those orientation marks, not a lower bound for all possible markings.
+
+## Replay and boundary
+
+For all odd M from 3 to 399, a replay checked the common determinant and shortest lengths of 381 theta forms and counted 666 CRT sign roots, modulo one overall sign per basket. This is a finite check of the explicit arithmetic, not a substitute for the congruence and integral arguments. The constructions explain why taking more coefficient primes or deeper finite torsion levels cannot enforce one simultaneous integral gauge. They do not identify global absolute shtukas.
