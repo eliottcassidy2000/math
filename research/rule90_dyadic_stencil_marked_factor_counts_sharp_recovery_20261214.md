@@ -29,7 +29,7 @@ versus three copies of 2^r and T copies of 2^(r+1).
 ```
 They have exactly the same number of factors, same initial r marks, same total D, and identical named kernels at this precision. Appending common unit shifts gives ambiguities at all larger totals without uncapping the already saturated factors. For r=0, a first unequal mark and a later difference in the other direction force two saturated positions each at least T+1 in one list, thus D≥2T+2; two ones plus T twos versus T+1 twos attains it. Adding a shared one extends that alias too.
 
-For p=3, k=1 the factor count changes the first ambiguity from D=8 to **D=22**: (1,1,4,4,4,4) and (2,2,2,4,4,4) each have six factors. Their two low cyclotomic factors saturate in both lists, and the order-four factors saturate or match exactly as the formula prescribes.
+For p=3, k=1 the factor count changes the first ambiguity from D=8 to **D=18**: (1,1,4,4,4,4) and (2,2,2,4,4,4) each have six factors. Their two low cyclotomic factors saturate in both lists, and the order-four factors saturate or match exactly as the formula prescribes.
 
 ## Why taking the inverse-limit kernel alone loses the mark
 
