@@ -36,3 +36,18 @@ When log(2K)≤A_m (log log X)^(1/3) for fixed A_m, both the largest intersectio
 For integers in (X,2X], every CRT class contributes its uniform prediction times X with absolute error O(1), even if d grows. Consequently the fraction of integers missing the same residue tests is at most exp(−μ′)+o(exp(−2μ′))+O(X^(-1) exp(O_m(log³(2K)))). Choose c_m small so the last error is O(X^(-1/2)). Every prime missing the bank belongs to this integer set. Dividing by the number of primes instead of the number of integers costs O(log X), which proves the claimed one-sided estimate. No lower bound on prime misses follows by this integer majorant.
 
 **Atlas dictionary.** The [finite CRT gluing card](https://github.com/eliottcassidy2000/abstract-structures/blob/d9ae29c02506b5200ada915b6e40664e79323ac0/abstract-concepts/finite-rational-menu-crt-gluing.md) compares chart labels by their local overlaps. Here the row moduli are coprime, so overlaps are exact at each order. The [graded resolution warning](https://github.com/eliottcassidy2000/abstract-structures/blob/b92851543b1c57e42be22d18d629f26292fa77aa/abstract-concepts/graded-count-transfer-and-discrepancy-resolution.md) then says how many such grades are necessary: stop when the next elementary symmetric term is below the rare miss probability itself, not merely when it is small in absolute terms.
+
+## Weighted Bombieri–Vinogradov improves the two-sided window
+
+The relative transfer holds for every fixed A>0 in the larger range
+```
+log(2K) ≤ A sqrt(log log X / log log log X),     K→∞.
+```
+Keep the same r. Each squarefree product d encodes one subset of row primes and R_d=∏_(q|d)C_q hit classes. Let E(d) be the maximum individual-class prime-count error in (X,2X], with main term (li(2X)−li(X))/φ(d). All used moduli are exp(O_m(log³(2K)))=X^o(1). [Bombieri–Vinogradov](https://www.cambridge.org/core/journals/mathematika/article/abs/on-the-large-sieve/4AE92826645F6F3393D30AF0D2767346) gives ∑ E(d)≪_D X/(log X)^D for every fixed D, while Brun–Titchmarsh gives E(d)≪X/φ(d) on this range. Cauchy–Schwarz gives
+```
+∑ R_d E(d) ≤ (∑ E(d))^(1/2) · (∑ R_d² E(d))^(1/2),
+∑ R_d² E(d) ≪ X ∑_(j≤r) (1/j!) (∑_q C_q²/(q−1))^j.
+```
+For Y a prime power, τ(Y²)≤τ_3(Y) and τ_3(Y)²≤τ_9(Y); for the second inequality, each pair of ordered three-part exponent lists are the margins of some 3×3 nonnegative integer array, and different margins cannot share that array. Multiplicativity gives C_q²≤τ_9(Y). Sum even over all Y≤K and use the nine harmonic factors to obtain ∑ C_q²/(q−1)≪_m log^9(2K). The entire truncated j-sum is therefore exp(O_m(log²(2K) log log(3K))), at most a fixed power of log X in the displayed range. Choose D sufficiently large; after dividing by the number of primes, the arithmetic error is smaller than any specified negative power of log X. The independent miss product is at least exp(−O_m(log²(2K))), much larger than that error. Replacing the li normalization by the actual count multiplies the model main term only by 1+o(1), after the arithmetic error has been handled additively.
+
+Averaging by product modulus sees the square moment of the class counts rather than charging each class by the same worst-case discrepancy. The integer-majorant range remains one-sided.
