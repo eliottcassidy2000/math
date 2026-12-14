@@ -1,50 +1,48 @@
 # Row-wise rational switching does not beat the Erdős–Straus short-bank slope
 
-**Restricted theorem for Erdős #242.** Fix (mge4), an integer window (Kge1), and a prime (p>mK^2). Suppose that for each (1le Yle K), (pmod (mY-1)) can be represented by a nonzero reduced signed rational (arepsilon s/t) of height (max(s,t)le H), with (s,t>0) and (t) invertible modulo (mY-1). The rational is allowed to change arbitrarily from row to row and with (K,p).
+**Restricted theorem for Erdős #242.** Fix integers m ≥ 4, K ≥ 1, H ≥ 1 and a prime p > mK². Suppose that in each row 1 ≤ Y ≤ K, the residue p modulo mY−1 has a nonzero reduced signed rational representative εs/t of height max(s,t) ≤ H. Here ε is ±1, s,t are positive, and t is invertible modulo mY−1. The representative can change arbitrarily from row to row and with K and p.
 
-Let (R=lfloor2H/(m-1)floor), (B=R^2(H+1)), and (T=min(B,K)). The number of unordered Type II solutions with smaller scaled denominator (Yle K) is at most
+Let R = floor(2H/(m−1)), B = R²(H+1), and T = min(B,K). The number of unordered Type II solutions with smaller scaled denominator Y ≤ K is at most
 ```
 K + floor(K/m) + sum_{1 <= Y <= T} tau(Y).
 ```
-More precisely, each row **above** (B) has at most (1+1_{mmid Y}) solutions. The bound is (K+lfloor K/mfloor+O_m(H^3log(2H))). In particular the maximum asymptotic slope is (1+1/m) even with arbitrary rational switching and growing height (H=o((K/log K)^{1/3})). For (m=4) this is **5/4**. No hypothesis has been proved for general primes, and the Erdős–Straus conjecture is not settled.
+Each row above B has at most one solution, or two when m divides Y. The error term is Oₘ(H³ log(2H)). In particular the maximum asymptotic slope is 1+1/m even with arbitrary rational switching and growing height H = o((K/log K)^(1/3)). For m=4 this is **5/4**. This theorem does not treat arbitrary primes or prove Erdős–Straus.
 
-## The rays are disjoint on each row
+## The rays partition their divisibility support
 
-Use [Jiang’s Type II parametrization, section 6](https://arxiv.org/html/2609.09204v1#S6) and the [fixed-rational square-divisor classification](https://github.com/eliottcassidy2000/each-problem/blob/d8239f57f0f6e857152efc75a0a60d48b1b4bf89/erdos-242/short-type-ii-rational-bank-square-divisor-rays.md). Write (Y=ach), (gcd(a,c)=1). The rational congruence gives the integral equation
+Use [Jiang’s Type II parametrization, Section 6](https://arxiv.org/html/2609.09204v1#S6) and the [fixed-rational square-divisor classification](https://github.com/eliottcassidy2000/each-problem/blob/d8239f57f0f6e857152efc75a0a60d48b1b4bf89/erdos-242/short-type-ii-rational-bank-square-divisor-rays.md). Write Y=ach, with gcd(a,c)=1. The rational congruence gives
 ```
-ta + εsc = j(mach-1).
+ta + εsc = j(mach−1).
 ```
-For (j=0), necessarily (arepsilon=-1) and ((a,c)=(s,t)), giving at most the one contribution (1_{stmid Y}).
-
-For (j
-e0), (|j|le R) and at least one of (ah,ch) is at most (R): divide the equation by (Y), use (m-1/Yge m-1), and bound the two terms (t/(ch),s/(ah)). If (ahle R), solve
+If j=0, then ε=−1 and (a,c)=(s,t), giving the contribution 1 if st divides Y and 0 otherwise. If j is nonzero, divide by Y and use m−1/Y ≥ m−1 to get |j| ≤ R and min(ah,ch) ≤ R. For ah ≤ R, rewrite as
 ```
-c(jmah-εs) = ta+j.
+c(jmah−εs) = ta+j.
 ```
-A nonzero coefficient gives (cle HR+R) and hence (Yle B). If it vanishes, both sides vanish, so (j=-ta), (arepsilon=-1), (s=mt a^2h), and (t=1) by coprimality. The symmetric (chle R) branch gives the same result with the rational inverted. Thus above the cutoff the only nonzero-(j) case is (-mQ) or (-1/(mQ)), with rays indexed by (d^2mid Q):
+A nonzero coefficient gives c ≤ HR+R and Y ≤ B. If it vanishes, both sides vanish, so j=−ta, ε=−1, s=mt a²h, and t=1 by coprimality. The symmetric ch ≤ R branch gives the same conclusion with the rational inverted. Thus above the cutoff a nonzero j requires −mQ or −1/(mQ), with rays indexed by d² dividing Q:
 ```
 Y = (Q/d)c,   gcd(c,d)=1.
 ```
-
-For a prime power (q^eVert Q), put (v=v_q(Y)) and (k=v_q(d)). If (k=0), the requirement is (vge e). If (k>0), coprimality forces (v=e-k). Therefore the unique possible (k) is (max(0,e-v)), and it exists exactly when (vgelceil e/2ceil). The square-divisor rays **partition** the multiples of (Q/u), with (u=prod_{q^eVert Q}q^{lfloor e/2floor}); they do not pile up on a single row. The row count from all stable terms in the active case is exactly
+For a prime power q^e exactly dividing Q, put v = v_q(Y) and k = v_q(d). If k=0 then v≥e; if k>0 then coprimality forces v=e−k. So k must be max(0,e−v), and this choice exists exactly when v≥ceil(e/2). Thus the square-divisor rays **partition** the multiples of Q/u, where u is the largest integer with u² dividing Q. They do not pile up on a row. The stable terms in the active case are exactly
 ```
 1_{mQ divides Y} + 1_{Q/u divides Y},
 ```
-which is bounded by (1+1_{mmid Y}). This local domination is why stitching arbitrary rational residues cannot improve the slope, even without a compatibility or consensus argument.
+which is bounded by 1 plus the indicator that m divides Y. This pointwise domination covers arbitrary switching; it does not need a rational-consensus hypothesis.
 
-For small rows, Jiang’s divisor bound is pointwise: for each (amid Y), the actual (p) uniquely determines (1le cle Y/a) in a residue class modulo (mY-1). Hence at most (	au(Y)) solutions. The same rational (-m) on every row already gives the baseline (K+lfloor K/mfloor): the nonzero ray has (a=h=1,c=Y) and the zero ray appears when (mmid Y). Dirichlet supplies primes (p>mK^2) in that admissible progression.
+For exceptional rows, Jiang’s divisor bound is pointwise: each a dividing Y determines c in one residue class modulo mY−1 and in the range 1 ≤ c ≤ Y/a, so there are at most tau(Y) solutions. The same rational −m on every row gives the baseline: the nonzero ray has a=h=1 and c=Y, and the zero ray contributes when m divides Y. The progression is admissible since m is coprime to every mY−1; Dirichlet supplies primes above mK².
 
-## Why the height cutoff is genuinely cubic as a rowwise statement
+## The rowwise height cutoff has the right cubic order
 
-Fix (m) and let (a) grow. Set (s=ma-1), (t=ma-2), (c=ta+1), (Y=ac). This is a **positive** rational with (j=1), (H=ma-1), and (Ysim H^3/m^2). The identity is (ta+sc=mac-1). We have (gcd(a,c)=gcd(t,s)=1) and (gcd(st,mY-1)=1): reduce the latter modulus modulo (t) and modulo (s), obtaining (s) and (ta), respectively. Dirichlet gives the desired prime for this individual row. This shows that no uniform (o(H^3)) cutoff eliminates every nonresonant row. It does **not** show the same extremum under a bound on the rational height of all the other rows.
+Fix m and let a grow. Set s=ma−1, t=ma−2, c=ta+1, and Y=ac. This is a positive rational with j=1, H=ma−1, and Y asymptotic to H³/m². The identity is ta+sc=mac−1. Both gcd(a,c) and gcd(t,s) are 1. The modulus mY−1 reduces to s modulo t and to ta modulo s, so it is coprime to st. Dirichlet supplies the needed prime for this individual row. Thus no uniform o(H³) cutoff eliminates every nonresonant row **in the rowwise statement**; this does not prove matching growth with a low-height label on all other rows.
 
-Example: (m=4,a=3,s/t=11/10,Y=93,p=35951), with denominators (9012,3343443,3347900924).
+Example: m=4, a=3, s/t=11/10, Y=93, p=35951, with denominators 9012, 3343443, and 3347900924.
 
-## A separate compatibility consequence for fixed height
+## Fixed-height compatibility: a graph with one almost-spanning component
 
-Join rows when their moduli share a divisor exceeding (2H^2). Any two adjacent signed rationals agree: the common divisor divides the cross-determinant, whose absolute value is at most (2H^2). Choose an anchor prime (ell_0>2H^2) not dividing (m). Every row with a divisor (d) in ((2H^2,K/ell_0]) connects to an anchor row: the congruence (mY'-1equiv0modoperatorname{lcm}(d,ell_0)) has a positive solution (Y'le K). All anchor rows agree. For fixed (H,m), a modulus exceeding (2H^2) and made of primes (le2H^2) has a first divisor crossing (2H^2), of size at most (4H^4). So for large (K) the rows not accounted for have a prime factor (>K/ell_0) times a cofactor at most (mell_0), or bounded modulus. The prime counting bound gives (O_{m,H}(K/log K)) exceptional rows.
+Compare [Fermat’s independent finite-menu agreement argument](https://github.com/eliottcassidy2000/math/commit/c654d72463bc37f8d992a2d77c8c362f4d2110b4). Join rows if their moduli share a divisor greater than 2H². Adjacent labels agree since the divisor divides the cross-determinant, which has absolute value at most 2H². Choose a prime anchor L>2H² not dividing m. Every row with a divisor d between 2H² and K/L, excluding the lower endpoint, connects to some anchor row: mY′−1 is divisible by lcm(d,L) for some 1 ≤ Y′ ≤ K. Anchor rows all agree.
 
-The order of this error cannot generally be reduced: primes (ellin(K,mK-1]) with (ellequiv-1mod m) are isolated row moduli. A second multiple in the window would have multiplier at least (m+1). Give these rows (-1) and all other rows (-m); CRT and Dirichlet realize the bank. The prime number theorem in arithmetic progressions gives (asymp_m K/log K) such rows. This compatibility statement is independent of, and weaker for counting than, the pointwise ray domination.
+For fixed m,H, a modulus above 2H² whose prime factors are at most 2H² has a first divisor crossing 2H² of size at most 4H⁴. Thus for large K, the only possible exceptions have bounded modulus or are a prime greater than K/L times a cofactor at most mL. The prime counting bound gives O_{m,H}(K/log K) exceptions.
+
+The order of this error is sharp. Each prime modulus ℓ in (K,mK−1] with ℓ ≡ −1 modulo m is isolated even in the graph joining rows with any common divisor above 1: a second multiple in the window would have multiplier at least m+1. Give these isolated rows residue −1 and the others residue −m. CRT and Dirichlet realize the assignment, and the prime number theorem in arithmetic progressions gives order K/log K such rows. The near-agreement theorem is distinct from the stronger pointwise count.
 
 ## Archive transfers and next gap
 
