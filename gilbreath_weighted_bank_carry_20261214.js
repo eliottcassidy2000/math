@@ -32,6 +32,15 @@ console.log(JSON.stringify({checks,t,normalizedRate:t[2].root/Math.sqrt(t[0].roo
 
 // Entropy profile. All finite counts here are exact binary64 integers:
 // for seven digits 2*36^7 is below 2^53. Only the logs/divisions are approximate.
+function unitLog(t){
+ const z=(t-1)/(t+1),z2=z*z;let u=z,total=0;
+ for(let j=0;j<18;j++){total+=u/(2*j+1);u*=z2;}
+ return 2*total;
+}
+const LN2=unitLog(2);
+function posLog(x){let k=0;while(x<1){x*=2;k--;}while(x>=2){x*=0.5;k++;}
+ return unitLog(x)+k*LN2;
+}
 function H(S,n){
  const P=8**n;let v=new Float64Array(P);v[0]=1;let mass=1;
  const ds=[...d(S)];
@@ -41,9 +50,9 @@ function H(S,n){
  }
  let lo=0,hi=0;for(let j=0;j<P;j++){
   const x=v[j]/mass,y=(v[j]+v[(j+1)%P])/(2*mass);
-  if(x)lo-=x*Math.log(x);if(y)hi-=y*Math.log(y);
+  if(x)lo-=x*posLog(x);if(y)hi-=y*posLog(y);
  }
  return [lo,hi];
 }
-const entropy=[A,B].map(S=>{const x=H(S,6),y=H(S,7);return y.map((v,i)=>(v-x[i])/Math.log(8));});
+const entropy=[A,B].map(S=>{const x=H(S,6),y=H(S,7);return y.map((v,i)=>(v-x[i])/(3*LN2));});
 console.log(JSON.stringify({entropy}));
