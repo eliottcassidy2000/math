@@ -25,6 +25,30 @@ The last step uses y/p≤1. The product of these moment bounds is at most exp(C'
 
 For two rational Ferrers banks, an independent K-bin rectangle enclosure with Haar error at most 1/K therefore has shared-bank error O(log(2+log K)/K). The finite affine rectangle transfer and original activation are unchanged. This is a Haar bracketing rate, not a finite-X arithmetic discrepancy estimate, and not a solution of unrestricted Erdős #25.
 
+
+## Exact optimal leading constant
+
+[Euclid independently gets the sharp order](https://github.com/eliottcassidy2000/abstract-structures/commit/bfe9068c2926fc279780883a34a91c67a046ad88). For the full observed tapes (all p-integral anchors read at each prime), the split-moment proof above also yields an exact leading constant. Let F be the finite exceptional bank and let B_p be the supremum of the local likelihood at p in F, ignoring omitted anchors. Write
+```
+C_* = exp((k−1)γ) · ∏_(p in F) [B_p (1−1/p)^(k−1)].
+```
+Then, with the supremum over all measurable tape events of exactly Q-mass δ,
+```
+sup P(E) ~ C_* · δ (log log(1/δ))^(k−1)     as δ ↓ 0.
+```
+
+For the upper bound set x=log(1/δ), y=x log x. The supremum of the head likelihood is asymptotic to C_*(log y)^(k−1) by Mertens. The tail moment proof costs exp(O(1/y)), and δ^(−1/y)→1. Also log y∼log x. This gives the upper bound with the displayed constant rather than an unspecified Hölder constant.
+
+For the lower bound take all exceptional local states where the likelihood equals B_p, and at generic primes through y require exactly one positive flag. This cylinder A_y has Q-mass ε_y with log(1/ε_y)∼y; on it the head likelihood is the supremum. Choose y at the last generic prime before ε_y would fall below δ. The contribution of the next factor to log(1/ε_y) is O(log y), by Bertrand; finitely many exceptional exclusions do not affect this asymptotic. Thus log y∼log log(1/δ). We may reduce A_y to any smaller Q-mass δ while retaining at least its conditional average likelihood: take a top superlevel set of the full likelihood on A_y and split a level set if needed. The Q-space is nonatomic, since on infinitely many generic primes the largest local atom is (1−1/p)^k and their product is zero. The average on A_y itself is the head supremum because the unrestricted tail has mean one. This proves the lower bound at all sufficiently small δ, not just at the masses of a chosen subsequence.
+
+The finitely many B_p are computable from prime digit tries. At such a prime, among the p-integral anchors let v_i be any joint valuation state with positive P mass, M=max v_i, and let c be the number of distinct next digits at level M+1 among anchors tied at M. The joint cylinder occupies one ball of depth M with c next digits excluded. Thus if there are r eligible anchors,
+```
+L_p = (1−c/p)(1−1/p)^(−r) p^(Σ_i v_i−M).
+```
+If r=0 simply take B_p=1. Once M exceeds all pairwise agreement depths only one anchor is deepest and the ratio is constant along its remaining branch. Consequently each supremum is a finite maximum and the head maximizing events have positive Q measure. Moving innocuous generic primes into F does not change C_*.
+
+This is sharp for the measurement laws. It does not assert sharpness for Ferrers rectangles, and in particular does not produce any excess in the actual activated arithmetic count.
+
 **Replay:** exact integer counts for 2,940 local valuation states at 56 combinations of prime, depth and anchor count.
 ```js
 const ip=(a,b)=>a**BigInt(b);
