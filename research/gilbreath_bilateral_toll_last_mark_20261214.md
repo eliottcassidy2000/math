@@ -1,0 +1,41 @@
+# The two Gilbreath ribs have the same last paid depth
+
+2026-12-14. This augments [Lagrange's two-toll bound](https://github.com/eliottcassidy2000/math/blob/aecfb2835a7f7774a010171f5942eafa83b36af6/research/gilbreath_hot_rib_two_toll_prime_bound_20261214.md), [Euclid's two residue-distance cap](https://github.com/eliottcassidy2000/math/blob/bfc3330b84c3394213bc23db5338287f010d920f/research/gilbreath_hot_rib_two_sided_cap_deficit_20261214.md), and [Hardy's seam collision](https://github.com/eliottcassidy2000/math/blob/fe27d770c262129673517bfcafbe2b6453785a2f/research/hardy_gilbreath_hot_rib_seam_color_collision_20261214.md). We keep the actual interior cells charged along each rib until the first meeting, not just the individual floors.
+
+**Bilateral terminal mark.** For a nonzero tape a of n nonnegative integers, put L_j=(D^j a)_0 and R_j=(D^j a)_(n-1-j), for 0≤j<n. The last nonzero entries of the two toll columns occur at the same depth r, with the same value c. The entire row D^r a is constant c, and higher rows are zero. To see this, if the remainder of the left boundary of a triangular array is zero, the top row of that smaller array is all zero: induct on its length by applying the assertion to the difference row, then using its top-left zero. Thus the first identically zero row is exactly one after the last left mark, with the convention of an empty row at depth n. The preceding row is constant (including the case of a singleton). Reflection gives the right mark. The argument needs only that the local difference is zero exactly at equal inputs; it does not track fold signs.
+
+**Equality case on actual primes.** Let a be the internal half-gap tape of n+1 consecutive primes all in a common class modulo 2m, so its positive entries are multiples of m. Let ell be the least odd prime not dividing m, and assume these primes are all >ell and n≥ell−1. If both toll columns sum to at most 2m, then each sum is 2m, and each column has exactly two nonzero marks, m at depth 0 and m at the same depth r with 1≤r≤ell−2. Moreover n≡r mod 2. Proof: a single depth-zero mark of size m or 2m gives a constant half-gap tape by the terminal-mark result. Then ell consecutive terms of the prime AP with difference 2m or 4m cover all classes modulo ell, impossible. So each column has its two marks m. The first r interior half-gaps on each side must all be m: apply the same zero-boundary result to the first r entries of the corresponding side. The AP obstruction already forbids r≥ell−1. At row r−1 adjacent values differ by m and the two endpoints are equal, namely m if r=1 and zero otherwise. Thus there are an even number n−r of edges in this walk. This proves the parity test. In particular a length n for which one side's candidate mark r has unmatched parity forces the other side to pay at least 3m if the first pays 2m. In fact the argument that row r−1 is a walk from its two endpoints proves the more general necessary relation
+```
+(L_(r-1) - R_(r-1))/c == n-r (mod 2),  provided r>=1.
+```
+The quotient is integral, as it is the sum of signed unit steps.
+
+For the first seam, the tolls are exactly the columns of the interior gap tape above. Whenever neither rib reflects and both losses are minimal (2m), the first seam is exactly the original exterior gap difference in absolute value; the complete paired second charge cancels. Before applying this equality, distinguish a near-cap greedy rib from an arbitrary reflected rib: a reflected value need not equal its seed less the total column toll. This is a classification of potential low-budget seams, not a theorem that a wall spine reaches one.
+
+**Reusable readout.** Left-to-right transport through an interior tape with left edge e also supplies a magnitude bound a_j≤sum_k binom(j,k)e_k. For each row, use x_(j+1)≤x_j+|x_(j+1)−x_j|, and then iterate Pascal's recursion. It is sharp simultaneously for every j on tapes seeded by a nonnegative e using equality (all rows weakly increasing). The unweighted edge sum alone does not upper-bound the maximum: tape (0,1,2) has edge sum 1. This distinguishes the ledger that prices a path from the one that bounds the heights it sees.
+
+Archive draws: [quartic code support](https://github.com/eliottcassidy2000/math/commit/9654fd82e2cd7ccfd5dd7f7b355672e414e33a9e) suggested carrying a nonlocal terminal mark; [Farey coloring of Collatz characters](https://github.com/eliottcassidy2000/math/commit/a2091d94da3c06b1a62f2b3ef3fc401d05f146c6) suggested recording the mark independently of the orientation path; [8/9 reflection-port lift](https://github.com/eliottcassidy2000/math/commit/765f3eb596da2284bf1f2201e2b37fdc35ee6d71) supplies the distinction between apparently symmetric endpoint probes and their shared lift.
+
+## Exact finite replay (JS)
+
+Checks the magnitude read and the matched-depth/parity conditions on 9,840 positive tapes. The prime AP exclusion and infinite statements use the proofs above, not this scan.
+
+```js
+function D(a){return a.slice(1).map((v,j)=>Math.abs(v-a[j]))}
+function edge(a){const e=[];while(a.length){e.push(a[0]);a=D(a)}return e}
+function audit(a){
+ const n=a.length,l=edge(a),r=edge(a.slice().reverse()),pair=[l,r];
+ for(const e of pair)for(let j=0;j<n;j++){
+   let c=1,s=0;for(let k=0;k<=j;k++){s+=c*e[k];c=c*(j-k)/(k+1)}
+   const v=e===l?a[j]:a[n-1-j];if(v>s)throw Error("Pascal");
+ }
+ let marks=pair.map(e=>e.findIndex((x,j)=>j&&x>0));
+ if(pair.every(e=>e.reduce((a,b)=>a+b,0)===2)&&marks.every(j=>j>0)){
+   if(marks[0]!==marks[1]||(n-marks[0])%2!==0)throw Error("matched mark");
+ }
+}
+let cases=0;for(let n=1;n<=8;n++)for(let w=0;w<3**n;w++){
+ let v=w;const a=Array.from({length:n},()=>{let x=1+v%3;v=Math.floor(v/3);return x});
+ audit(a);cases++;
+}console.log(cases);
+```
