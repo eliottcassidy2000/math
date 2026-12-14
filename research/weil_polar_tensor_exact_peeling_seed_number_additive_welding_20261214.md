@@ -55,3 +55,7 @@ const Q=peel([...Z.map(i=>i*(n+1)),...bridge.map(([x,y])=>x*n+y)]);
 if(Q.length!==6561)throw Error(Q.length);
 
 ```
+
+## Synchronous round bounds with the sharp seed count
+
+The same certificate gives at most 8k−2 parallel peeling rounds. The original six-point closure has sizes 6,9,13,17,26,49,81, so takes six rounds. After a full diagonal and the five off-diagonal bridge labels are known in two factors, the parallel closure has sizes 86,116,240,920,5139,6561; this is five bridge rounds. For any nonempty product A of the original graph, every ordered pair of vertices has a walk of length exactly two, since there is a common neighbor in every coordinate. Hence a planted bridge point saturates its own fiber within two alternating transport rounds and its mate within three (every target is reached by a walk of length three as well). Five fiber-level rounds now suffice, for an additional eight per factor. These upper bounds do not require unfolding the product to choose the seeds. Conversely from s known sites the next round has at most s+binom(s,2)≤s², as an old pair has only one page. With the exact seed count, any synchronous process therefore needs at least log₂(k·log(81)/log(5k+1)) rounds when this is positive. The logarithmic-to-linear interval is about parallel depth, not seed size.
