@@ -42,7 +42,7 @@ because log log y=(1−θ)l−log l+O(1) and log log z=log l+log 4. In particula
 
 ## Budget B: j=⌊L/(10000 l)⌋
 
-Take k=j+2, M=2j, G=exp(k/2), z=L^4, y=L^128, and r=32k. The word menu is at most (27/2)^j: compare the coefficient binom(3j,j) at 1/2 in (1+1/2)^(3j) and multiply by 2^j. The collision cost is O(k^3/(z log z))=o(1), and μ=(log 32+o(1))k<4k by the same theorem. Since e/8<e^(-1), the truncation remainder is at most exp(−r). The CRT error for one tuple has log ≤ (32·129/10000+o(1)) L < L/2; the count of offset tuples is X^o(1). For the main term, log 32−log(27/2)−1/2 >1/2, so their summed contribution is O(X exp(−k/2)). The large-first-gap count gives the same bound. This proves part 2.
+Take k=j+2, M=2j, G=exp(k/2), z=L^4, y=L^160, and r=32k. The word menu is at most (27/2)^j: compare the coefficient binom(3j,j) at 1/2 in (1+1/2)^(3j) and multiply by 2^j. The collision cost is O(k^3/(z log z))=o(1), and μ=(log 40+o(1))k<4k by the same theorem. Since e/8<e^(-1), the truncation remainder is at most exp(−r). The CRT error for one tuple has log ≤ (32·161/10000+o(1)) L < 3L/5; the count of offset tuples is X^o(1). For the main term, log 40−log(27/2)−1/2 >1/2, so their summed contribution is O(X exp(−k/2)). The large-first-gap count gives the same bound. This proves part 2.
 
 ## Structural handoff and limits
 
