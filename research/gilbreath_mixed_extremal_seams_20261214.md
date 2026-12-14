@@ -4,7 +4,7 @@
 
 **At most one cone.** In any consecutive prime strip above 23 with all physical prime gaps at most **32**, at most one of the ten named templates can occur. The conclusion does not impose a hot quota on the strip. More generally this holds for increasing odd integer sites, all coprime to the wheel product through 23, with the same gap cap.
 
-Use half-coordinates, so each normalized digit g contributes step g+1; an actual odd site p can be written 2x. Since 2 is invertible modulo every odd wheel prime, x lies among wheel units. For two 38-gap words, overlap or abutment requires a suffix-prefix match with positive shift h≤38 (empty string when h=38). Each of the 168 matches, including 100 abutments, exhausts both 19 and 23; thus starts in the same tape have strictly separated gap and vertex supports.
+Use integer half-coordinates x=(p+Q)/2, where p is the odd site and Q is the odd wheel modulus. Then 2x≡p modulo Q, so x is a wheel unit precisely when p is, and a normalized digit g gives step g+1. The choice of Q changes this coordinate only by a common translation and never changes a gap. For two 38-gap words, overlap or abutment requires a suffix-prefix match with positive shift h≤38 (empty string when h=38). Each of the 168 matches, including 100 abutments, exhausts both 19 and 23; thus starts in the same tape have strictly separated gap and vertex supports.
 
 For genuinely separated templates, put s=half of the physical distance from the first template’s last site to the next template’s first. Write a for the first template’s total half-span and M_p(w) for residues missed by its relative offsets. A legal joint translation exists modulo p exactly if
 `s + a ∈ M_p(w) − M_p(v) mod p`.
