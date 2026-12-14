@@ -47,3 +47,32 @@ const first=check(3,3,2,true),fam=[];
 for(let g=3;g<=31;g+=2)fam.push(check(g,g));
 if(first.cutN!==510||first.facts!==2||fam.length!==15)throw Error('clock census');console.log({first,families:fam.length,last:fam.at(-1).n});
 ```
+
+## Without a Hamilton cycle already present, the first obstruction is order seven
+
+There is also a simple oriented counterexample on seven vertices, which passes both cut and parity but has **no** supported Hamilton cycle. Take
+
+    P=(0 1 2)(3 4 5 6),      Q=(0 3 1 5)(2 4 6).
+
+Both are odd. They are arc-disjoint and their joint support is oriented. The only cuts not crossed by one of the colors are its own component cuts. At P's component cut the Q arcs from {0,1,2} all go outward; at Q's component cut the P arcs from {2,4,6} all go outward. All other cuts get at least one from each. The alternating permutation P^(-1)Q is the single circuit (0,6,1,4,5,2,3), so no matching but P and Q is available and neither is Hamilton.
+
+Order seven is minimal for **simple** oriented supports even without the supported-Hamilton hypothesis. At n≤5 all supported permutations are Hamilton. At n=6 if neither packet is Hamilton then each is two triangles. The first packet's triangle arcs already occupy every unordered pair within each of its triangles. Simplicity and orientation force the second color to alternate between those two groups, so it has even cycles and (since 2-cycles are forbidden) it must be Hamilton after all. The parity-positive cut test is therefore sufficient at n=6. For weighted oriented supports allowing repeated arcs, exhaustive enumeration at n=6 also yields no counterexample: fix the first non-Hamilton color to two triangles by conjugation; of the 10 oriented two-triangle second permutations, 9 pass cuts and all 9 admit a two-Hamilton decomposition. The replay also gives the order-seven and eight census in both versions. This weighted order-six assertion is computational, whereas the simple order-six proof is direct.
+
+```js
+function perm(n,cb){
+ const p=[],u=new Uint8Array(n);function rec(i){if(i===n){cb(p);return;}for(let j=0;j<n;j++)if(!u[j]){u[j]=1;p.push(j);rec(i+1);p.pop();u[j]=0;}}rec(0);
+}
+function cc(P){let a=0,v=0;for(let i=0;i<P.length;i++)if(!(v>>i&1)){a++;for(let j=i;!(v>>j&1);j=P[j])v|=1<<j;}return a;}
+function orient(P,Q){for(let i=0;i<P.length;i++){if(P[i]===i||Q[i]===i)return false;for(const j of [P[i],Q[i]])if([P[j],Q[j]].includes(i))return false;}return true;}
+function valid(P,Q){const n=P.length;for(let m=1;m<(1<<n)-1;m++){
+ let k=0;for(let i=0;i<n;i++)if(m>>i&1)k+=(1-(m>>P[i]&1))+(1-(m>>Q[i]&1));if(k<2)return false;
+ }return true;}
+function decomp(P,Q){const n=P.length;for(let m=0;m<1<<n;m++){const R=P.map((v,i)=>m>>i&1?Q[i]:v);if(new Set(R).size!==n||cc(R)!==1)continue;const S=Q.map((v,i)=>m>>i&1?P[i]:v);if(cc(S)===1)return true;}return false;}
+function start(a,b){return Array.from({length:a+b},(_,i)=>i<a?(i+1)%a:a+(i-a+1)%b);}
+const out=[];
+for(const [a,b] of [[3,3],[3,4],[3,5],[4,4]]){const P=start(a,b);let possible=0,cut=0,bad=0,fixture;
+ perm(a+b,Q=>{if(cc(Q)!==2||!orient(P,Q))return;possible++;if(!valid(P,Q))return;cut++;if(!decomp(P,Q)){bad++;fixture??=Q.slice();}});
+ out.push({a,b,possible,cut,bad,fixture});
+}
+if(out[0].possible!==10||out[0].cut!==9||out[0].bad!==0||out[1].bad!==36)throw Error('small census');console.log(out);
+```
