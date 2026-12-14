@@ -44,3 +44,28 @@ w+\log(1+w)=w\log w\bigl(1+1/(1+w)\bigr);
 the difference has derivative \(-\log w(1+1/(1+w)^2)<0\). Numerically \(w_*=3.221740768\ldots\), \(A_*=\log(1+w_*)/(w_*+\log(1+w_*))=0.308934182\ldots\), giving the exponent supremum \(0.250949111\ldots\) in this budget. For \(A<A_*\), use the unique larger width satisfying \(\log(1+w)/(w+\log(1+w))=A\); the supremum there is \(A\log w/\log(1+w)\). This follows because that balancing value of \(a\) is decreasing in \(w\), \(\log w/\log(1+w)\) is increasing, and the unconstrained optimum decreases once \(w>w_*\). All actual sieve exponents remain strictly inside the budget. The same optimized range now works for a power-of-log **number of distinct smallest denominators** outside the corresponding exceptional set.
 
 **Archive draws.** The [Gilbreath-invisible higher-order sieve interactions](https://github.com/eliottcassidy2000/math/commit/9cf88dccfc597f075696d33e8aee93bc20f38412) show why thinning factor tuples would retain hidden dependencies; thinning physical rows is exact at the final average. The [twisted Pollock birthday laws](https://github.com/eliottcassidy2000/math/commit/c8a5a4a807c4f747dcee0e37907f156c3e1afad0) distinguish an event count from collisions in its observed projection. The [speed-independent trapezoid overlap](https://github.com/eliottcassidy2000/math/commit/feab0fdfe007f4ff911e9f6f51883e9bfecb8ba6) offers a separate case where two visible tradeoff parameters reduce to one invariant ratio, as in the Jensen step.
+
+
+## Reach the optimized exponent up to a log–log factor
+
+One can use the endpoint \(\eta_*(A)\) of the preceding optimized budget, paying only a fixed power of \(L=\log\log X\), instead of losing any fixed power of \(\log X\). Specifically there exists a finite \(B_A\) such that, with
+\[
+W_*=(\log X)^{\eta_*(A)}L^{-B_A},
+\]
+outside \(O_A(Xe^{-W_*})\) exceptions every \(p\equiv1\bmod4\) has at least \(\lfloor W_*\rfloor\) distinct certified near-quarter rows in the same window. The endpoint statement is for this existing witness family. It is not a proof of a pure endpoint exponent without the log–log factor.
+
+**Change the first-pool estimate rather than force uniform equidistribution at a lower endpoint.** Choose the optimized \(a,w\) as above, \(c_*=\eta_*(A)/\log w\), so \(c_*w=1-a\) and \(c_*\log(1+w)=a\). Instead of a fixed positive initial log–log exponent, begin the first pool at log–log height \(4\log L\), and take
+\[
+k=\lfloor c_*L-\rho\log L\rfloor
+\]
+first pools with width \(w\), for a fixed \(\rho\) satisfying \(\rho w>12\) and \(\rho\log(1+w)>5\). Their primes begin at \(\exp(L^4)\); their largest log-prime is at most \(e^{(1-a)L}L^{4-\rho w}\). In the last pool keep a fixed log–log band strictly between \((1-a)L\) and \((1-\eta_*)L\), possible since \(\eta_*<a\).
+
+The first-pool lower total reciprocal mass is \(w+O(L^{-4})\) by prime reciprocal summation, with no residue restriction. In a specified progression modulo a row residual \(m\asymp e^{aL}\) we only need an **upper** reciprocal mass bound \(O((1+w)/\phi(m))\) in one free pool at a time. [Montgomery–Vaughan's Brun–Titchmarsh inequality](https://doi.org/10.1112/S0025579300004708) gives this by partial summation: throughout the first pools \(\log q\ge L^4\gg\log m\). In computing the total event mass, impose the sole product congruence in the last pool, where ordinary Siegel–Walfisz still works. This separates the purpose of the two estimates. Requiring Siegel–Walfisz in the first pools down to \(\exp(L^4)\) would not be justified for these moduli.
+
+The model mean is \(\gg Lw^k\gg e^{\eta_* L}L^{1-\rho\log w}\). For the intersection sum in Suen, enforcing the congruence in one free pool costs the Brun–Titchmarsh upper factor only once, even when the free pool is among the earliest ones. Summing the shared-subset choices gives the same bound \(O(L(1+w)^k/\phi(m))\) per event, up to a harmless fixed constant (even an additional polynomial factor \(L\) would be absorbed by the chosen margin). Using the elementary uniform bound \(m/\phi(m)\ll\log\log(3m)\), this is \(o(1)\). The unconditional neighbor mass is negligible because of the \(\exp(L^4)\) first endpoint. Each individual row's model mass is \(O(Lw^k/\phi(m))=o(1)\) since \(\eta_*<a\).
+
+For the integer transfer expose only up to \(T_1=\lceil e^{aL}L^3\rceil\) active first-pool primes; their mean is \(O(e^{aL}L)\), so the source's binomial tail is negligible relative to \(e^{-100W_*}\). First-stage floor errors remain \(X^{o(1)}\) since
+\[
+T_1\log q_{\max}\ll e^L L^{7-\rho w}=o(\log X).
+\]
+The last-stage floor errors do also, because its top exponent \(\gamma\) is strictly below \(1-\eta_*\) and the truncation has degree \(O(W_*)\). Choose \(B_A>\rho\log w+3\), so the mean is much larger than \(W_*\); the [conditional integer transfer](https://github.com/eliottcassidy2000/math/commit/4e6681c686cbed36ccdbe3467cabcf6df9c5d459) and the row-thinning proof above now apply with \(W_*\). The gain comes from shifting only the *upper* first-pool bound to Brun–Titchmarsh, while preserving the last pool that supplies the actual lower mass.
