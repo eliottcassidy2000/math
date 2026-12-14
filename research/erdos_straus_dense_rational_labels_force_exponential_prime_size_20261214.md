@@ -16,4 +16,4 @@ m^J ≤ |v*p−u*| ≤ H(|p|+1).
 ```
 Now A≤mJ+m and K<q(U+1)(A+1), giving the displayed bound. No primality, density theorem or inverse assumption on v* is needed. The same proof gives the stronger exact lcm obstruction if that number is computed rather than lower-bounded.
 
-This adds an ambient-height axis to the chart threshold: for p of polynomial height and polylogarithmically many holes, sufficiently low labels do not merely agree on almost all rows; such an assignment cannot exist at all unless the integer p itself fits in the allowed chart. Arbitrarily large primes in the known square-root counterexample are therefore not an incidental choice.
+This adds an ambient-height axis to the chart threshold: for p of polynomial height and polylogarithmically many holes, sufficiently low labels do not merely agree on almost all rows; such an assignment cannot exist at all unless the integer p itself fits in the allowed chart. At the square-root scale itself this bound need not constrain the size of p.
