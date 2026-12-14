@@ -1,0 +1,77 @@
+# An exact chart-obstruction polynomial in every even quadratic field
+
+This turns the [translated-coset upper bound](https://github.com/eliottcassidy2000/abstract-structures/blob/c96a492ab5a8e91f64ac65f99ed21fb607cd6232/cards/marked-ray-escape/quadratic-descent-obstruction.md) and the [two-cycle asymptotic](https://github.com/eliottcassidy2000/math/blob/8da4bfcda0cf4f871e6fcc66c6bbf76872f348ac/research/pgl2_quadratic_descent_obstruction_sparse_two_cycles_20261214.md) into an exact formula at every size. The method is the additive-period version of the [full binary tower argument](https://github.com/eliottcassidy2000/math/blob/921b629fb68b5eddf6bb1f6f1be1f09ef4cd7162/research/projective_frobenius_nonsplit_binary_tower_exact_profile_20261214.md).
+
+Let s=2^e, K=F_(s²), σ(x)=x^s. A projective subset class is obstructed if it is fixed by σ as a class but has no σ-fixed representative under PGL₂(K). Let C_k be the number of obstructed classes at size 4k; the same count holds at size 4k+1, and all other sizes have zero count. With X a variable marking four points and Gaussian binomial [a choose b]_2, define
+
+    F_0(X) = (1+X)^(s²/4),
+    F_d(X) = (1+X^(2^(d−1)))^(s/2)
+             (1+X^(2^d))^((s²/2^(d+1)−s/2)/2),       1≤d≤e,
+    alpha_d = (−1)^d product_(i=1)^(d−1)(2^i−1).
+
+Then the exact polynomial is
+
+    sum_k C_k X^k = (F_0 + sum_(d=1)^e 2^(e−d) [e−1 choose d−1]_2 alpha_d F_d)/s.
+
+In particular C_0=C_1=0 and C_2=s²(s−2)/32. For s≥4 the first obstruction sizes are **eight and nine**, with exact counts 1 over F16, 12 over F64, and 112 over F256, per size. Over F64 the count at size 32 or 33 is 1,542. This is a descent count, not the count of classes Frobenius moves.
+
+## 1. The exact period test
+
+Any obstructed class has a representative fixed by u(x)=x^s+b with relative trace Tr(b)=1, by the translated coset classification. Then u²=T₁ (translation by 1); u fixes infinity and has four-cycles otherwise. For a u-invariant bank S, write L={d:T_d(S)=S}, including the convention that translations fix infinity. It is σ-stable and contains F₂·1. The exact condition for splitting is **1∈Tr(L)**.
+
+Indeed in the semilinear stabilizer take a Sylow 2-subgroup P containing u. It fixes a point of the odd-sized line, necessarily infinity. Its multiplier-and-field-exponent image injects into the order-two field group since K^× is odd, and contains (1,σ). Every lift of order two can be conjugated into P without changing its field exponent. In P any lift is T_d u with d∈L, and its square is T_(1+Tr(d)). An order-two lift gives a descended chart by linear Galois descent (normalize a matrix lift by the surjective scalar norm first); the reverse implication is immediate.
+
+## 2. Exactly s normalized banks per obstructed class
+
+The following also works with a power-of-two relative field degree, replacing squares by the degree-th iterate and using the relative trace. If a projectivity identifies two normalized banks, conjugate the transported cyclic 2-subgroup into a target Sylow 2-subgroup containing u. Multiply the conjugator by a power of u to remove its field exponent. The revised projectivity carries the unique fixed point of its transported T₁ to infinity, so it is affine, and its conjugated semilinear lift has multiplier one. Hence it has form x↦a x+d with a∈F_s^×.
+
+For a given S, put W=Tr(L). The image aS+d is normalized exactly when (1+a^(−1))b+(σ−1)(a^(−1)d) lies in L. Its trace condition is 1+a^(−1)∈W. Since 1∉W, there are |W| admissible multipliers, and each yields s·|L∩ker Tr| choices of d. Thus s·|L| affine maps send S to normalized representatives.
+
+An admissible affine map stabilizing S has aL=L and thus aW=W. If a≠1, then multiplication by a−1 maps W bijectively onto W. But admissibility implies a−1∈W by multiplying 1+a^(−1) by a. This would force 1∈W, contradiction. Therefore the affine stabilizer has precisely |L| elements, all translations. Divide to obtain exactly s representatives. This derivation does not assume generic projective stabilizers. It also proves the optional infinity toggle directly.
+
+## 3. Count the normalized banks by subspace inversion
+
+Let A=Tr⁻¹(F₂)/F₂·1, an e-dimensional F₂-space with hyperplane A₀=ker Tr/F₂·1. For a bank S write J=(L∩Tr⁻¹(F₂))/F₂·1. The indicator of obstruction is 1 precisely when J≤A₀. Möbius invert on subspaces W≤A: write the indicator as sum_(W≤J) alpha(W). Then alpha(0)=1; alpha(W)=0 for nonzero W≤A₀; for a d-space W not contained in A₀,
+
+    alpha(W) = sum_(U≤W∩A₀) mu(U,W)
+             = − product_(i=1)^(d−1)(1−2^i) = alpha_d.
+
+The equality follows by the Gaussian binomial theorem with the usual subspace Möbius coefficients. There are 2^(e−d)[e−1 choose d−1]_2 such W, obtained by first selecting their hyperplane intersection and then an outside direction modulo it.
+
+For W=0, any normalized finite bank is a union of u four-cycles, giving F_0. For W outside A₀ let H be its preimage in Tr⁻¹(F₂), of size 2^(d+1). Requiring W≤J means the finite bank is periodic by H. On K/H, u is an involution. A fixed coset solves x^s+x+b∈H; precisely |H|/2 choices of the right-hand target in H have trace one, and each gives s preimages before dividing by |H|. Thus there are s/2 singleton cosets; the remaining cosets pair. Their physical sizes are 2^(d+1) and 2^(d+2), respectively, yielding F_d. Summation gives the numerator, and division by s from Section 2 gives the claimed count.
+
+For the first layer put m=s/2. At X^1 the base m² cancels with −m·m. At X² the first two correcting terms have weights −m and m(m−1)/2 and coefficients m(m−1) and m. Hence the coefficient before division is m³(m−1)/2. When s=2 the formula gives no obstructions in any size.
+
+## Independent replay
+
+All 65,556 masks over F4, F16, and F64 combined were checked by testing every trace-one translation directly, including empty and full banks. The generated counts agreed exactly with the polynomial.
+
+```javascript
+
+function main(e,p){
+const s=1<<e,q=s*s,V=Array.from({length:q},(_,x)=>x);
+function mul(a,b){let r=0;while(b){if(b&1)r^=a;a<<=1;if(a&q)a^=p;b>>=1;}return r;}
+function tau(x){for(let i=0;i<e;i++)x=mul(x,x);return x;}
+const tr=x=>tau(x)^x,b=V.find(x=>tr(x)===1),u=x=>tau(x)^b;
+const C=[],cid=new Int32Array(q).fill(-1);
+for(const x of V)if(cid[x]<0){let y=x;const c=[];do{cid[y]=C.length;c.push(y);y=u(y);}while(x!==y);C.push(c);}
+const n=C.length,answer=Array(n+1).fill(0),choice=new Uint8Array(1<<n);
+for(let mask=0;mask<choice.length;mask++){
+ let split=false;
+ for(const d of V)if(tr(d)===1 && V.every(x=>((mask>>>cid[x])&1)===((mask>>>cid[x^d])&1))){split=true;break;}
+ if(!split){let h=0,k=mask;while(k){k&=k-1;h++;}answer[h]++;}
+}
+const bin=(n,k)=>{if(k<0||k>n)return 0n;let r=1n;for(let i=1;i<=k;i++)r=r*BigInt(n-i+1)/BigInt(i);return r;};
+const gauss=(n,k)=>{let a=1n,b=1n;for(let i=0;i<k;i++){a*=2n**BigInt(n-i)-1n;b*=2n**BigInt(k-i)-1n;}return a/b;};
+for(let k=0;k<=n;k++){
+ let t=bin(n,k);
+ for(let d=1;d<=e;d++){const g=(1n<<BigInt(e-d))*gauss(e-1,d-1);let a=-1n;for(let i=1;i<d;i++)a*=1n-(1n<<BigInt(i));
+ const i=1<<(d-1),j=(q/(1<<(d+1))-s/2)/2;
+ if(k%i===0){let y=0n;for(let h=0;h<=s/2;h++)if((k/i-h)%2===0)y+=bin(s/2,h)*bin(j,(k/i-h)/2);t+=a*g*y;}
+ }
+ if(BigInt(answer[k])!==t||t%BigInt(s))throw Error(JSON.stringify({s,k,finite:answer[k],formula:String(t)}));
+}
+return {s,b,n,normalized:answer,classes:answer.map(v=>v/s)};
+}
+console.log([main(1,0x7),main(2,0x13),main(3,0x43)]);
+```
