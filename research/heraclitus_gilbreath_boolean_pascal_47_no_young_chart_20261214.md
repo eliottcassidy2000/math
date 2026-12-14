@@ -22,7 +22,7 @@ To decide whether |E|≤b, hold a forced-unpaid set H, a forbidden set N, and a 
 
 Run both branches even after one success. At the optimal budget, any funded terminal has exactly twelve charged ancestors; otherwise it would give the already excluded smaller solution. It cannot be extended by another unpaid address at that budget. The full replay visits 7,517 nodes and yields 24 distinct unpaid charge sets. Twenty-two fund precisely 35 addresses and two fund 36. Deleting maximal paid addresses until 35 remain yields exactly 52 distinct ideal masks. This deletion lists every possible 35-address paid subideal; any paid address outside a chosen subideal can be removed in some maximal-first order. Keeping all twelve charged addresses is valid, since they themselves form an ideal on the unpaid subposet and no strict subset can pay 35.
 
-For a candidate ordered axis (a,b,c) whose bit weights are 1,2,4, fix all other bits. Each nonempty weight fiber must be an initial numeric segment of 0,…,7. Test the 9·8·7 candidate ordered triples independently. The mask can be a three-axis Young ideal exactly if three passing triples cover the nine bits disjointly: a coordinate downset is equivalent to the three kinds of fibers being initial segments. No optimal mask passes this exact cover. For the explicit 47-address witness below, the only legal triples are (0,1,8), (0,7,8), (1,7,8), (2,7,8); they share bit 8. Thus the strict separation is not an accident of the original axis order. A three-axis Young chart has cost at least 48 under *any* bit re-marking (and at most 52 by the original chart).
+For a candidate ordered axis (a,b,c) whose bit weights are 1,2,4, fix all other bits. Each nonempty weight fiber must be an initial numeric segment of 0,…,7. Test the 9·8·7 candidate ordered triples independently. The mask can be a three-axis Young ideal exactly if three passing triples cover the nine bits disjointly: a coordinate downset is equivalent to the three kinds of fibers being initial segments. No optimal mask passes this exact cover. For the explicit 47-address witness below, the only legal triples are (0,1,8), (0,7,8), (1,7,8), (2,7,8); they share bit 8. Thus the strict separation is not an accident of the original axis order. The **exact best re-marked three-axis Young cost is 48**. The exclusion of all 47-cell cases gives the lower bound for arbitrary axis orderings. Among the 280 unordered partitions into internally increasing triples the exact search found an attaining chart: x=(0,4,5), y=(1,3,6), z=(2,7,8), each triple listed from least to most significant. Its nonempty z slices have row lengths (6,6,6,5,5), (2,2,2,2,1), (2,2,1), (2,2,1), (1), of sizes 28,9,5,5,1. The short replay below checks the attainment directly, so the 280-chart search is not required as a lower-bound premise.
 
 ## Replays
 
@@ -75,6 +75,13 @@ function solve(limit){
 }
 let tail=0,deficit=-Infinity;
 for(let i=D.length-2;i>=h*L-1;i--){deficit=Math.max(deficit,D[i]-tail);if(D[i]&2)tail+=2;}
+const axes=[0,4,5,1,3,6,2,7,8], shape=[[6,6,6,5,5],[2,2,2,2,1],[2,2,1],[2,2,1],[1]];
+let cells48=0,paid48=0;
+for(let z=0;z<shape.length;z++)for(let y=0;y<shape[z].length;y++)for(let x=0;x<shape[z][y];x++){
+ const u=x+8*y+64*z,a=axes.reduce((t,j,i)=>t+(((u>>i)&1)<<j),0);
+ cells48++;paid48+=row[a];
+}
+if(cells48!==48||paid48!==35)throw Error("Young witness");
 if(p[N]!==84047||p[N+1]-p[N]!==6||G!==72||deficit!==2||D.at(-1)!==1)throw Error("prime wall fixture");
 for(let k=11;k<=12;k++){
  const o=solve(k);console.log({k,...o});if((k===11&&o.witness)||(k===12&&o.cost!==47))throw Error('wrong optimum');
