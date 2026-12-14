@@ -40,3 +40,35 @@ for(let n=1;n<=12;n++)for(let bits=1;bits<1<<n;bits++){
 }
 console.log(tested); // 8178
 ```
+
+## Actual-prime parity-cost census
+
+For the first 40,000 consecutive-prime prefixes starting at 3, the full parity-cost recurrence reduces the largest-gap bound on 39,994 prefixes; however, in 39,988 prefixes the relaxed apex is still above 1. The first such prefix ends at 31, where the relaxed value is 2 and the true normalized apex is 0. At the final prime 479,951 the values are relaxed 21, true normalized 1, and largest half-gap 56. Largest relaxed value in this finite census: 39. The parity bound is useful, but the discarded even costs matter already at the first small failure.
+
+```js
+function parityPrefix(N,Q=600000) {
+const sieve=new Uint8Array(Q+1),P=[];
+for(let p=2;p<=Q&&P.length<N+2;p++)if(!sieve[p]){P.push(p);for(let j=p*p;j<=Q;j+=p)sieve[j]=1;}
+if(P.length<N+2)throw Error("size");
+const b=new Uint8Array(N),h=new Int32Array(N),v=new Int32Array(N),orig=new Int32Array(N),originStats={};
+let max=0,mx=0,nweak=0,first=null,last=null,dropAt=0,total=0;
+for(let i=0;i<N;i++){
+ let f=(P[i+2]-P[i+1])/2,p=f%2,u=f,o=i;
+ max=Math.max(max,f);
+ for(let j=0;j<i;j++){
+   const left=h[j],lx=b[j],lo=orig[j], v0=v[j];
+   h[j]=u;b[j]=p;orig[j]=o;v[j]=f;
+   if(left-p>=u-lx){u=left-p;o=lo;}else{u-=lx;}
+   p^=lx;f=Math.abs(f-v0);
+ }
+ h[i]=u;b[i]=p;orig[i]=o;v[i]=f;
+ if(u<f||((u-f)&1))throw Error("bounds");
+ if(u>1){nweak++;first??={i:i+1,prime:P[i+2],u,actual:f,origin:o};}
+ if(u<max)dropAt++;
+ mx=Math.max(mx,u);total+=u;
+ last={i:i+1,prime:P[i+2],u,actual:f,max,origin:o,age:i-o};
+}
+return{N,nweak,first,last,dropAt,mx,mean:total/N};
+}
+console.log(parityPrefix(40000));
+```
