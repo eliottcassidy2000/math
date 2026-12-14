@@ -1,5 +1,7 @@
 # Row-wise rational switching does not beat the Erdős–Straus short-bank slope
 
+**Update:** [Gauss’s universal short Type II count](https://github.com/eliottcassidy2000/math/commit/e1501f012abd1b258115955d2acef891b35a8944) supersedes the multiplicity ceiling below without rational-label assumptions. The pointwise square-divisor partition, the sharp cubic rowwise example and the rational-compatibility graph remain useful as structural statements.
+
 **Restricted theorem for Erdős #242.** Fix integers m ≥ 4, K ≥ 1, H ≥ 1 and a prime p > mK². Suppose that in each row 1 ≤ Y ≤ K, the residue p modulo mY−1 has a nonzero reduced signed rational representative εs/t of height max(s,t) ≤ H. Here ε is ±1, s,t are positive, and t is invertible modulo mY−1. The representative can change arbitrarily from row to row and with K and p.
 
 Let R = floor(2H/(m−1)), B = R²(H+1), and T = min(B,K). The number of unordered Type II solutions with smaller scaled denominator Y ≤ K is at most
