@@ -64,3 +64,41 @@ if([bottom,mid,top].map(x=>x.map(String).join("/")).join()!=="1758/3505,-10729/2
 ```
 
 Archive parallels: [curried Euler/Zeckendorf seams](https://github.com/eliottcassidy2000/math/blob/ed4d23ae4e8c1d683aa69d3d38e25cf15b6d5ab5/05-knowledge/results/curried_euler_zeckendorf_seam_20261209.md) show when an interface cannot collapse to a scalar; here one coordinate plus sign symmetry makes collapse exact. [Rooted size change](https://github.com/eliottcassidy2000/abstract-structures/blob/main/concepts/rooted-size-change/README.md) keeps the actual boundary mark when changing the internal carrier. [The noisy Gram prolongation](https://github.com/eliottcassidy2000/math/blob/6c648841fecabceaf54c4639dc56de002dfff7de/05-knowledge/results/shannon_dyadic_gram_exact_prolongation_two_hidden_digits_20261212.md) similarly separates the local quadratic comparison from the seam information needed to glue it.
+
+## Corollary: pay for the largest local defect budget, not their sum
+
+The block-tree recursion also accepts the marked solver as a local oracle in any block. Add the child messages as unary costs. In an anchored-zero block, use its usual root-normalized alphabet with the boundary label fixed at zero. In an anchored-unit block, normalize the boundary y-coordinate to one in the magnitude gauge, and pin it to that label; the resulting physical boundary is μ_v, so divide the optimum by μ_v. The anchored chamber-vertex argument above still gives a single active tree, so the same marked alphabet is exact. A fixed boundary contributes only a unary or constant at its incident rows and does not need to be enumerated. Thus total running time is the **sum** of the marked running times for the individual blocks, with only polynomial additional work. Time is fixed-parameter in the maximum local budgets k and t, even if their global sums are arbitrarily large. For an even block the LP costs polynomial time independently of its local magnitude budget.
+
+## Global exact replay for the eight-parent example
+
+```js
+const E=[[0,1,2,3],[1,2,3,5],[2,0,7,2],[2,3,2,3],[3,4,5,7],[4,5,11,3],[5,2,2,11],[5,6,3,2],[6,7,5,3],[7,5,2,7]];
+const abs=x=>x<0n?-x:x;
+const gcd=(x,y)=>y?gcd(y,x%y):abs(x);
+const F=(n,d=1n)=>{let g=gcd(n,d);return [n/g,d/g]};
+const add=([a,b],[c,d])=>F(a*d+c*b,b*d);
+const mul=([a,b],c,d=1n)=>F(a*c,b*d);
+const zero=[0n,1n];
+let best=null, cert=null, checked=0;
+function evalX(X,T){
+ let num=zero, den=zero;
+ for(const [u,v,a,b] of E){const z=add(mul(X[u]??zero,BigInt(a)),mul(X[v]??zero,BigInt(b)));num=add(num,[abs(z[0]),z[1]])}
+ for(const z of X)if(z)den=add(den,[abs(z[0]),z[1]]);
+ let h=F(num[0]*den[1],num[1]*den[0]);
+ if(best===null||h[0]*best[1]<best[0]*h[1]){best=h;cert=T}
+ checked++;
+}
+for(let v=0;v<8;v++){let X=Array(8);X[v]=F(1n);evalX(X,[v]);}
+for(let mask=1;mask<(1<<E.length);mask++){
+ const T=E.filter((_,i)=>mask>>i&1);
+ const V=new Set(T.flatMap(([u,v])=>[u,v]));
+ if(V.size!==T.length+1)continue;
+ const X=Array(8),s=T[0][0];X[s]=F(1n);
+ for(let i=0;i<T.length;i++)for(const [u,v,a,b] of T){
+  if(X[u]&&!X[v])X[v]=mul(X[u],-BigInt(a),BigInt(b));
+  if(X[v]&&!X[u])X[u]=mul(X[v],-BigInt(b),BigInt(a));
+ }
+ if([...V].every(v=>X[v]))evalX(X,mask);
+}
+if(best.map(String).join("/")!=="1677/1402"||checked!==297)throw Error([best.map(String),cert,checked]);
+```
