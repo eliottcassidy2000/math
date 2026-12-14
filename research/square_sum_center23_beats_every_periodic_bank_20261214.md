@@ -62,6 +62,19 @@ for (const M of [512,2048,8192,32768]) {
 
 There also exists one infinite independent set with upper asymptotic density at least the displayed lower bound. Each fixed root a has only finitely many neighbors, since they come from the finitely many divisors of a²−46 (which never vanishes). At stage j choose M_j arbitrarily large, retain an independent bank supplied above, and delete everything at most M_(j−1) and the finitely many neighbors of the retained earlier stages. Make these deletions o(M_j) and take the union. This conclusion concerns upper density, not natural density.
 
+## Stronger: combine the incidence and large-prime screens
+
+[The large-prime argument](https://github.com/eliottcassidy2000/math/blob/b5588740e318d61f5b618c6a2c9fdd221868c20f/research/square_sum_fixed_center_large_prime_isolated_ports_20261214.md) already recovers at least half of every omitted fixed residue class. On either of the fixed windows [1,M/2] and (M/2,M] the same proof recovers at least half of its length in each residue class: replace M/q by the window length divided by q in the CRT main term, keep the same O(M) errors and prime cutoff, and note that the total logarithmic mass is twice that length divided by q times log M, up to O(M).
+
+To improve this joint bound, inside R require gcd(a²−46,35)=1. Both 5 and 7 split; excluding their two root residues has costs 3/5 and 5/7, so the refined candidate set has density (1/18)(3/5)(5/7)=1/42. Use q=288·35 and the same argument for G_r. The omitted root factors at split primes 5 and 7 divide the mean by (5+1)/(5−1) and (7+1)/(7−1); their product is 2. The primitive check for G_r persists since its constant coefficient is now coprime to 2,3,5,7. Thus the mean incidence per candidate is halved on precisely these classes. Apply the incidence screen to the refined set on (M/2,M] and the large-prime screen on the other omitted roots. All the added roots from either screen are isolated in the entire physical window, so their union introduces no new edge.
+
+Writing J=∫_(1/2)^1 asinh(1/t)dt, this gives
+```
+liminf P_23(M)/M ≥ (1+D)/2 + (1/4−kJ/2)/42
+                 ≈ 0.8896883833.
+```
+In particular the resulting height bound is <(1.264+o(1))r² (coefficient about 1.2633514), improving the pure large-prime coefficient ≈1.268065. The note's first bound is the stand-alone incidence transfer; the combined bound is stronger. The infinite-upper-density construction also applies with the improved coefficient.
+
 ## Next test
 
 Repeat the incidence integral for the omitted classes with v₃(a²−46)=2 by splitting the denominator into three possible powers of 3, and retain joint a/b residue labels rather than paying for all neighbors. A proof using that refined matrix could improve the bound; a bound on the number of degrees greater than zero at the full balanced scale remains a different analytic task.
