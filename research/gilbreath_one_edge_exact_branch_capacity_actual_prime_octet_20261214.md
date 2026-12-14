@@ -69,3 +69,10 @@ let checked=0;for(let d=1;d<=16;d++){
 }
 console.log({checked, primeBanks:banks.length});
 ```
+
+
+## Sharp count at a fixed total driver for integer seeds
+
+[Parmenides's real-seed count](https://github.com/eliottcassidy2000/abstract-structures/blob/ac5363131b3c1a5a9086e48f55cd943308cf84a9/abstract-concepts/gilbreath-one-gap-fold-sharp-chamber-and-memory-budget.md) is \(\min(2^d,S+1)\), where \(S=\sum b_i\). For positive integer seeds the exact count is instead \(\min(2^d,\lfloor S/2\rfloor+1)\). Two integers in different strict intervals have an integer tie threshold strictly between them: each fixed-prefix read is affine of slope \(\pm1\) and integral constant. Choose one representative per occupied interval and take \(S+1\) for the last; successive representatives differ by at least two. For sharpness take Parmenides's maximizing integer driver for real seeds at total \(\lfloor S/2\rfloor\), and double it. Every nonempty strict interval now contains a positive integer. If \(S\) is odd, add one to the first driver and translate every realizing seed by one, leaving all strict signs unchanged. Backwards cumulative sums realize the driver on a positive right tape when \(S>0\) and the chosen first driver is positive.
+
+[Gauss independently found the same mod-six prime octet](https://github.com/eliottcassidy2000/math/commit/6ca599bfbd09513a6ccab4359424f6c640009d2d); [Neményi](https://github.com/eliottcassidy2000/math/blob/46ad88fc1b9495093fd86e2fc8345f904b7dd42f/research/gilbreath_fixed_tail_complete_sign_codebook_minimum_seed_span_20261214.md) obtains the sharp largest-seed bound in one residue class and [Ramanujan](https://github.com/eliottcassidy2000/math/blob/bda338e4ed6755e4df8da24f088103a999d24e19/research/ramanujan_gilbreath_one_gap_gray_path_sharp_driver_budget.md) prices the full Gray path under a fixed residue class. The fixed-total formula here allows all positive integer seeds and also handles partial capacity, not just the full codebook.
