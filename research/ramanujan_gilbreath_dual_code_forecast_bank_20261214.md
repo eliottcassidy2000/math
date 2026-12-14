@@ -8,6 +8,8 @@
 ```
 exists uniformly in the cut. Both terms are strictly less than the unrestricted sampling exponent 2/(3−B). At q=1/4, take d=181/400: H≈0.99348001, F≈0.72878448, and the exponent is less than **0.881**. This improves the [parallel upper bound 0.883769…](https://github.com/eliottcassidy2000/math/commit/7d8d6e2adc24f76b180727db88bd2d050d455525). The [Walsh-shell lower bound](https://github.com/eliottcassidy2000/math/commit/a0d42c7577b4519858e6a7a34177309bacfd7174) still leaves a gap.
 
+The mismatch-conditioned refinement in section 3 improves the quarter-bias upper exponent further to **below 0.8701**.
+
 ## 1. Replace sampling with a whole subspace
 
 Complement the output if q>1/2, then make X,Y conditionally independent binary symmetric outputs of one fair latent bit u, with crossover a=(1−√c)/2. Denote their joint marginal by P and the one-site product at u by R_u. The one-bit average relative second-moment optimum is already [known to be sharp](https://github.com/eliottcassidy2000/math/commit/91ee91da5118b23c131249e45bed0f81a57c5f10); do not change the one-site split.
@@ -40,6 +42,28 @@ Use the [known-cut factorization and error allocation](https://github.com/eliott
 Distribute the minimum over the maximum. The branch with F peaks no higher than at the crossing with x, i.e. 2/(3−F). The branch with H peaks no higher than at its crossing with the ordinary-sampling line, i.e. 2H/(2−B+H). This proves the result. The strict gain follows from F<B (unique maximum before d) and H<1. The supplied d is rational and the numerical margin can also be checked by bounding ordinary logarithms with the series for 2 atanh((x−1)/(x+1)).
 
 **Next test.** The remaining rate is a weighted-enumerator optimization, not a search over alternate one-bit latent distributions. Explicit code families or a better uniform simulation bound can be inserted in exactly the same first-1 budget.
+
+## 3. Combine the code with the mismatch conditioning
+
+The [parallel mismatch-stratum argument](https://github.com/eliottcassidy2000/math/commit/a863c316b6a7f3dc50751044eb6c10f994807a87) improves the independent-sampling upper bound. It is compatible with dual expurgation and improves the bound here too.
+
+Let r=1−min(q,1−q) be the agreement probability and let b²=4c/(1+c)². The agreement set A is iid Bernoulli(r), *independently of the latent word*, under both the target and every synthesized bank. Conditioned on A, an agreeing first bit has sign bias ±b given the latent bit; a disagreeing first bit is fair. Hence the conditional χ² loss is exactly
+```
+ Σ_{0≠w∈C^perp : supp(w)⊆A} (b²)^wt(w).
+```
+Use the same random m-dimensional primal as above. Condition on the good event that the dual has no nonzero word lighter than dn, whose probability is ≥3/4 when m≥Hn+O(log(n+1)). For a fixed A, the conditional expected χ² loss over the good codes is at most (4/3)2^−m times the sum over **all** masks contained in A with weight ≥dn, weighted by b² per occupied site. The factor 4/3 is valid without independence of the good event and any dual incidence. Cauchy–Schwarz inside each A turns this into an upper bound for conditional TV; it is important to take the square root before averaging over A.
+
+For any u≥1 the all-mask sum after truncation is ≤u^(−dn)(1+u b²)^|A|. Thus the average joint TV over good codes is at most a constant times
+```
+ 2^(−m/2) · u^(−dn/2) · (1−r+r√(1+u b²))^n.
+```
+Some fixed good code does at least this well. The same common-XOR shifts make the conditional row error uniform. The iid sampling argument conditioned on A gives the competing bank with u=1 and no distance constraint, as in the linked parallel result. Therefore the formula in section 2 still holds with
+```
+ B = 2 log₂(1−r+r√(1+b²)),
+ F = 2 log₂(1−r+r√(1+u b²)) − d log₂ u,
+ H = h(d).
+```
+At q=1/4 take d=883/2000, u=4/3, r=3/4, b²=8/9. Then the two branches are 0.8700069… and 0.8700126…, giving a quarter-bias upper exponent **below 0.8701**. The [current Walsh-projector lower exponent](https://github.com/eliottcassidy2000/abstract-structures/commit/0cd68afcf42e1be03b001b68829261a6fff435d7) is log₂ φ≈0.694242. This is an achievable interval, not a sharp equality. In this version the two sources of improvement are distinct: likelihood averaging over the revealed agreement set, and the impossibility of a low-weight dual direction in a good code.
 
 ## Replay
 
