@@ -8,7 +8,7 @@ In a cap-one graph G on n vertices with e edges, select W of size k≤n/2. Write
 
 Uniformly random donors among the n−k surviving vertices give the exact expected gain
 ```
-R(k)(e−3T)−e,   R(k)=n(n−1)/[(n−k)(n−k−1)].
+R(k)(e−3T)−e,   R(k)=[n(n−1)−2k]/[(n−k)(n−k−1)].
 ```
 Indeed a surviving edge's expected fiber product is 1+2k/(n−k)+k(k−1)/[(n−k)(n−k−1)] = R(k). In terms of vertex volume and the signed parity defect, T=D(W)/4+(T₁−T₃)/2. Thus the exact gain can also be written
 ```
@@ -17,7 +17,7 @@ G_regular(k) = e k(n−3)(n−2k) / [2n(n−k)(n−k−1)].
 ```
 The triangle parity penalty is signed: an odd triangle entirely inside W is a credit relative to the volume bill, not a second kind of crossing loss. The saving needs neither exact regularity nor exact parity.
 
-For instance allow r exceptional triangle rows and suppose the other triangle equations have binary kernel dimension d≥16 log₂(2n). The [systematic shortening argument](https://github.com/eliottcassidy2000/math/blob/80030bf9ad6c63c809caeeb0716c2c6896c77f6d/research/erdos600_triangle_parity_large_kernel_quantitative_gain_20261214.md) still supplies d/16≤k and n−2k≥floor(d/2)≥d/3; it only used the code dimension. Here T₁−T₃≤r. If Δ≤(1+d/(36n))·2e/n, the degree penalty is at most half the ideal gain: after cancelling R(k), the ideal gain is e k(n−3)(n−2k)/(2n²(n−1)), at least e k d/(12n²) for n≥5; the volume charge is at most (3/4)k(2e/n)d/(36n)=e k d/(24n²). Thus the gain is at least **e d²/(384n²)−9r** (using R(k)≤6 for n≥4). In particular a linear dimension can tolerate a small fixed proportion of broken triangle equations and a small fixed degree spread. This does not establish such a shortened kernel on extremizers.
+For instance allow r exceptional triangle rows and suppose the other triangle equations have binary kernel dimension d≥16 log₂(2n). The [systematic shortening argument](https://github.com/eliottcassidy2000/math/blob/80030bf9ad6c63c809caeeb0716c2c6896c77f6d/research/erdos600_triangle_parity_large_kernel_quantitative_gain_20261214.md) still supplies d/16≤k and n−2k≥floor(d/2)≥d/3; it only used the code dimension. Here T₁−T₃≤r. If Δ≤(1+d/(36n))·2e/n, the degree penalty is at most half the ideal gain: after dividing by R(k), the ideal gain is at least e k(n−3)(n−2k)/(2n²(n−1)), at least e k d/(12n²) for n≥5; the volume charge is at most (3/4)k(2e/n)d/(36n)=e k d/(24n²). Thus the gain is at least **e d²/(384n²)−9r** (using R(k)≤6 for n≥4). In particular a linear dimension can tolerate a small fixed proportion of broken triangle equations and a small fixed degree spread. This does not establish such a shortened kernel on extremizers.
 
 ## Spectral obstruction, even with the best donors
 
