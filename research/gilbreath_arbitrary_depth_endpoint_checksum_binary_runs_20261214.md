@@ -36,6 +36,18 @@ For K=b−2 an index j can contribute only if the binomial has at most K borrows
 \]
 The upper bound uses at most b−1 distinct nearby coefficient shifts for every surviving binomial. Both bounds are uniform in the positions and sizes of the gaps between the set bits of N. In particular every sparse binary address family, not only powers of two or their neighbors, has a bounded flat budget at each fixed precision. The signed remainder of the prime-wall identity is untouched. The theorem does not say the immediate next prime, or an integer wall height, is identified by these labels.
 
+## The borrow-polynomial factor is genuinely needed
+
+For K=b−2>=1 set L=ceil(log2(K+1)), with L at least 1. Let h_low count the set bits of N below L, and r_high count its transitions from 0 to 1 whose zero is at bit L or above. Then
+\[
+W_b(n)\ \ge\ 2^{h-h_{\rm low}-K}\binom{r_{\rm high}}{K}.
+\]
+The right side is understood to be zero when fewer than K transitions are available.
+
+Choose exactly K such transitions. Distinct 01 transitions occupy disjoint bit pairs. At each chosen pair put a 1 of j at the zero and a 0 of j at the one, so its borrow starts and stops within that pair. At unchosen positions use any submask of the remaining high bits; below L set all bits of j to zero. The resulting j has exactly K borrows and is divisible by 2^L. Its anchor coefficient at i=j−1 is variable. For every offset 0<=u<=K, adding u to j keeps all its bits at and above L unchanged. The subtraction automaton above L with an incoming borrow cannot have fewer outgoing borrows than the same automaton starting with none: its update is monotone in the incoming bit. So v2 binom(N,j+u) is at least K whenever j+u<=N (impossible terms are zero). Every shifted coefficient other than the leading one has an extra factor of at least 2. Thus none cancels its leading valuation K. Different choices count different j, by the identified borrow pairs and the free high bits.
+
+For a typical s-bit address, r_high is of order s and h_low is bounded in terms of b. The lower and upper bounds therefore give W_b(n)=Theta_b(2^h s^(b−2)) in probability for fixed b>=3. This shows why the polynomial factor cannot be removed from the uniform estimate at a higher precision. It does not invoke a statistical model for any prime gaps.
+
 ## Replay
 
 The replay uses the independent polynomial recurrence for D^n and its cumulative sum. It checks 28,672 depth/precision pairs through 4096 and b=8, including the two exact low-precision formulas.
